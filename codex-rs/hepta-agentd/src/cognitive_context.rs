@@ -9,6 +9,7 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 use std::sync::Mutex;
+#[cfg(test)]
 use std::sync::OnceLock;
 use std::time::Duration;
 use std::time::Instant;
@@ -51,8 +52,28 @@ struct ContextPlanLeaseV1 {
     expires_at: Instant,
 }
 
-static CONTEXT_PLAN_LEASES: OnceLock<Mutex<BTreeMap<String, ContextPlanLeaseV1>>> = OnceLock::new();
-static MONOTONIC_ORIGIN: OnceLock<Instant> = OnceLock::new();
+/// Owned by the serving Agentd instance. Nothing in this registry survives a
+/// process restart or grants a capability to perform effects.
+#[derive(Debug)]
+pub(crate) struct ContextPlanningHostV1 {
+    leases: Mutex<BTreeMap<String, ContextPlanLeaseV1>>,
+    started: Instant,
+}
+
+impl Default for ContextPlanningHostV1 {
+    fn default() -> Self {
+        Self {
+            leases: Mutex::default(),
+            started: Instant::now(),
+        }
+    }
+}
+
+#[cfg(test)]
+pub(crate) fn test_context_plans() -> &'static ContextPlanningHostV1 {
+    static TEST_PLANS: OnceLock<ContextPlanningHostV1> = OnceLock::new();
+    TEST_PLANS.get_or_init(ContextPlanningHostV1::default)
+}
 
 #[cfg(test)]
 pub(crate) async fn read(
@@ -64,6 +85,7 @@ pub(crate) async fn read(
     ranker: Option<&Arc<PinnedCognitiveRanker>>,
 ) -> Result<CognitiveContextSnapshot, CognitiveContextError> {
     read_with_retrieval_context_and_learning(
+        test_context_plans(),
         store,
         owner,
         body_generation,
@@ -88,6 +110,7 @@ pub(crate) async fn read_with_retrieval_context(
     current_retrieval: Option<&Arc<dyn CurrentMemoryRetrievalContext>>,
 ) -> Result<CognitiveContextSnapshot, CognitiveContextError> {
     read_with_retrieval_context_and_learning(
+        test_context_plans(),
         store,
         owner,
         body_generation,
@@ -103,6 +126,7 @@ pub(crate) async fn read_with_retrieval_context(
 
 #[allow(clippy::too_many_arguments)]
 pub(crate) async fn read_with_retrieval_context_and_learning(
+    context_plans: &ContextPlanningHostV1,
     store: &CognitiveStore,
     owner: &AgentId,
     body_generation: u64,
@@ -113,7 +137,7 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
     learning_sink: Option<&Arc<CognitiveRetrievalLearningSink>>,
     request_id: Option<u64>,
 ) -> Result<CognitiveContextSnapshot, CognitiveContextError> {
-    let response = core::read_with_retrieval_context_and_learning(
+    let (response, cut) = core::read_with_retrieval_context_and_learning(
         store,
         owner,
         body_generation,
@@ -149,7 +173,8 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
     pre_plan.plan = None;
     let encoded_context = serde_json::to_vec(&pre_plan)
         .map_err(|error| CognitiveStoreError::Invalid(error.to_string()))?;
-    let observed_at_micros = monotonic_now_micros()?;
+    let observed_at_micros = u64::try_from(context_plans.started.elapsed().as_micros())
+        .map_err(|error| CognitiveStoreError::Unavailable(error.to_string()))?;
     let expires_at_micros = observed_at_micros
         .checked_add(1_000_000)
         .ok_or_else(|| conflict("context plan monotonic expiry overflow"))?;
@@ -181,7 +206,11 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
         ));
     }
 
+    // The wrapper awaits live authorities after the core read. Retain and
+    // recheck the original owner cut before registering a publication lease.
+    core::revalidate_owner_cut(store, owner, &cut).await?;
     register_plan_lease(
+        context_plans,
         owner,
         body_generation,
         &response,
@@ -211,6 +240,7 @@ pub(crate) async fn revalidate(
     ranker: Option<&Arc<PinnedCognitiveRanker>>,
 ) -> Result<CognitiveContextRevalidation, CognitiveContextError> {
     revalidate_with_retrieval_context(
+        test_context_plans(),
         store,
         owner,
         snapshot_digest,
@@ -227,6 +257,7 @@ pub(crate) async fn revalidate(
 
 #[allow(clippy::too_many_arguments)]
 pub(crate) async fn revalidate_with_retrieval_context(
+    context_plans: &ContextPlanningHostV1,
     store: &CognitiveStore,
     owner: &AgentId,
     snapshot_digest: &str,
@@ -243,6 +274,7 @@ pub(crate) async fn revalidate_with_retrieval_context(
         current_retrieval_digest(current_retrieval, owner, body_generation).await?;
     let ranker_policy_digest = current_ranker_policy_digest(ranker, owner, body_generation).await?;
     validate_plan_lease(
+        context_plans,
         owner,
         body_generation,
         snapshot_digest,
@@ -346,6 +378,7 @@ fn plan_lease_key(
 }
 
 fn register_plan_lease(
+    context_plans: &ContextPlanningHostV1,
     owner: &AgentId,
     body_generation: u64,
     response: &CognitiveContextSnapshot,
@@ -369,19 +402,18 @@ fn register_plan_lease(
         plan,
     );
     let now = Instant::now();
-    let mut leases = CONTEXT_PLAN_LEASES
-        .get_or_init(|| Mutex::new(BTreeMap::new()))
+    let mut leases = context_plans
+        .leases
         .lock()
         .map_err(|_| conflict("context plan lease registry lock poisoned"))?;
     leases.retain(|_, value| value.expires_at > now);
-    if leases.len() >= CONTEXT_PLAN_LEASE_CAPACITY {
-        if let Some(oldest) = leases
+    if leases.len() >= CONTEXT_PLAN_LEASE_CAPACITY
+        && let Some(oldest) = leases
             .iter()
             .min_by_key(|(_, value)| value.expires_at)
             .map(|(key, _)| key.clone())
-        {
-            leases.remove(&oldest);
-        }
+    {
+        leases.remove(&oldest);
     }
     leases.insert(key, lease);
     Ok(())
@@ -389,6 +421,7 @@ fn register_plan_lease(
 
 #[allow(clippy::too_many_arguments)]
 fn validate_plan_lease(
+    context_plans: &ContextPlanningHostV1,
     owner: &AgentId,
     body_generation: u64,
     snapshot_digest: &str,
@@ -409,8 +442,8 @@ fn validate_plan_lease(
         plan,
     );
     let now = Instant::now();
-    let leases = CONTEXT_PLAN_LEASES
-        .get_or_init(|| Mutex::new(BTreeMap::new()))
+    let leases = context_plans
+        .leases
         .lock()
         .map_err(|_| conflict("context plan lease registry lock poisoned"))?;
     let lease = leases
@@ -483,15 +516,6 @@ async fn current_ranker_policy_digest(
     Ok(Some(observation.policy_digest))
 }
 
-fn monotonic_now_micros() -> Result<u64, CognitiveContextError> {
-    let micros = MONOTONIC_ORIGIN
-        .get_or_init(Instant::now)
-        .elapsed()
-        .as_micros();
-    u64::try_from(micros)
-        .map_err(|error| CognitiveStoreError::Unavailable(error.to_string()).into())
-}
-
 fn push_bytes(bytes: &mut Vec<u8>, value: &[u8]) {
     bytes.extend_from_slice(&u64::try_from(value.len()).unwrap_or(u64::MAX).to_be_bytes());
     bytes.extend_from_slice(value);
@@ -538,7 +562,9 @@ mod integrity_tests {
             items: vec![],
             plan: Some(original.clone()),
         };
+        let issuer = ContextPlanningHostV1::default();
         register_plan_lease(
+            &issuer,
             &owner,
             1,
             &response,
@@ -552,10 +578,41 @@ mod integrity_tests {
             },
         )
         .unwrap();
+        assert!(
+            validate_plan_lease(
+                &issuer,
+                &owner,
+                1,
+                &response.snapshot_digest,
+                &response.read_digest,
+                0,
+                &[],
+                &original,
+                None,
+                None,
+            )
+            .is_ok()
+        );
+        assert!(
+            validate_plan_lease(
+                &ContextPlanningHostV1::default(),
+                &owner,
+                1,
+                &response.snapshot_digest,
+                &response.read_digest,
+                0,
+                &[],
+                &original,
+                None,
+                None,
+            )
+            .is_err()
+        );
         let mut substituted = original;
         substituted.plan_receipt_digest = Digest32::of_bytes(b"substituted").to_string();
         assert!(
             validate_plan_lease(
+                &issuer,
                 &owner,
                 1,
                 &response.snapshot_digest,

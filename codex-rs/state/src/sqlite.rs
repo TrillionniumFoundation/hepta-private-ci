@@ -24,8 +24,17 @@ use sqlx::sqlite::SqlitePoolOptions;
 use sqlx::sqlite::SqliteSynchronous;
 use std::path::Path;
 use std::path::PathBuf;
+use std::str::FromStr;
 use std::time::Duration;
 use std::time::Instant;
+
+fn durable_evidence_url_options(database_url: &str) -> Result<SqliteConnectOptions, Error> {
+    Ok(SqliteConnectOptions::from_str(database_url)?
+        .foreign_keys(true)
+        .journal_mode(SqliteJournalMode::Wal)
+        .synchronous(SqliteSynchronous::Full)
+        .pragma("recursive_triggers", "ON"))
+}
 
 const LOGS_DB_FILENAME: &str = "logs_2.sqlite";
 const GOALS_DB_FILENAME: &str = "goals_1.sqlite";
@@ -303,12 +312,36 @@ impl SqliteConfig {
             .journal_mode(SqliteJournalMode::Wal)
             .synchronous(SqliteSynchronous::Full)
             .foreign_keys(true)
+            // REPLACE performs an implicit DELETE. Its delete triggers run only
+            // with recursive triggers enabled; do not depend on build defaults.
+            // Set this on connection creation so every pool reconnect is fenced.
+            .pragma("recursive_triggers", "ON")
             .busy_timeout(Duration::from_secs(5))
             .log_statements(LevelFilter::Off);
         SqlitePoolOptions::new()
             .max_connections(5)
             .connect_with(options)
             .await
+    }
+
+    /// Open an owner-scoped durable evidence database specified by a SQLite URL.
+    /// This preserves URI connection modes while enforcing WAL, full sync, and foreign keys.
+    pub async fn open_durable_evidence_url(database_url: &str) -> Result<SqlitePool, Error> {
+        let options = durable_evidence_url_options(database_url)?.create_if_missing(true);
+        SqlitePoolOptions::new()
+            .max_connections(4)
+            .connect_with(options)
+            .await
+    }
+
+    /// Configure a lazy pool for an existing owner database, preserving any
+    /// connection lifecycle callbacks supplied by the caller.
+    pub fn open_existing_lazy_durable_evidence_url(
+        database_url: &str,
+        pool_options: SqlitePoolOptions,
+    ) -> Result<SqlitePool, Error> {
+        let options = durable_evidence_url_options(database_url)?.create_if_missing(false);
+        Ok(pool_options.connect_lazy_with(options))
     }
 
     /// Checkpoint a private recovery candidate after all validation handles close.
@@ -379,5 +412,67 @@ impl SqliteConfig {
             .max_connections(1)
             .connect_with(options)
             .await
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::SqliteConfig;
+    use crate::runtime::test_support::unique_temp_dir;
+    use codex_utils_absolute_path::test_support::PathExt;
+    use pretty_assertions::assert_eq;
+
+    #[tokio::test]
+    async fn durable_evidence_pool_enables_recursive_triggers_on_each_connection()
+    -> anyhow::Result<()> {
+        let home = unique_temp_dir();
+        std::fs::create_dir(&home)?;
+        let _cleanup = scopeguard::guard(home.clone(), |home| {
+            let _ = std::fs::remove_dir_all(home);
+        });
+        let config = SqliteConfig::new_for_testing(home.as_path().abs());
+        let pool = config
+            .open_durable_evidence_pool(&home.join("evidence.sqlite3"))
+            .await?;
+        let mut first = pool.acquire().await?;
+        let mut second = pool.acquire().await?;
+        for connection in [&mut *first, &mut *second] {
+            let enabled: i64 = sqlx::query_scalar("PRAGMA recursive_triggers")
+                .fetch_one(connection)
+                .await?;
+            assert_eq!(enabled, 1);
+        }
+        drop((first, second));
+        pool.close().await;
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn durable_evidence_url_pools_enable_recursive_triggers_on_each_connection()
+    -> anyhow::Result<()> {
+        let home = unique_temp_dir();
+        std::fs::create_dir(&home)?;
+        let _cleanup = scopeguard::guard(home.clone(), |home| {
+            let _ = std::fs::remove_dir_all(home);
+        });
+        let database_url = format!("sqlite://{}", home.join("evidence-url.sqlite3").display());
+        let eager = SqliteConfig::open_durable_evidence_url(&database_url).await?;
+        let lazy = SqliteConfig::open_existing_lazy_durable_evidence_url(
+            &database_url,
+            sqlx::sqlite::SqlitePoolOptions::new().max_connections(2),
+        )?;
+        for (kind, pool) in [("eager", eager), ("lazy", lazy)] {
+            let mut first = pool.acquire().await?;
+            let mut second = pool.acquire().await?;
+            for connection in [&mut *first, &mut *second] {
+                let enabled: i64 = sqlx::query_scalar("PRAGMA recursive_triggers")
+                    .fetch_one(connection)
+                    .await?;
+                assert_eq!(enabled, 1, "{kind} durable URL pool connection");
+            }
+            drop((first, second));
+            pool.close().await;
+        }
+        Ok(())
     }
 }

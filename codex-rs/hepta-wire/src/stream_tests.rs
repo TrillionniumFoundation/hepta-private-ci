@@ -5,6 +5,8 @@ use codex_hepta_types::StableId;
 
 use crate::WireEnvelope;
 use crate::WireEnvelopeV2;
+use crate::WireV2Error;
+use crate::WireVersion;
 
 fn stable(value: &str) -> Result<StableId, Box<dyn Error>> {
     Ok(StableId::new(value)?)
@@ -55,6 +57,31 @@ fn consecutive_v1_and_v2_frames_decode_from_one_chunk() -> Result<(), Box<dyn Er
     assert_eq!(decoded.len(), 2);
     assert_eq!(decoded[0].version(), WireVersion::V1);
     assert_eq!(decoded[1].version(), WireVersion::V2);
+    Ok(())
+}
+
+#[test]
+fn coalesced_frames_keep_only_the_partial_suffix() -> Result<(), Box<dyn Error>> {
+    let frame =
+        WireEnvelopeV2::new(stable("s")?, stable("p")?, Generation::new(1)?, vec![7])?.encode();
+    assert_eq!(
+        decode_frame(&frame[..6]),
+        Err(DecodeFrameError::V2(WireV2Error::Truncated)),
+    );
+    let cut = frame.len() - 1;
+    let mut first_feed = frame.repeat(64);
+    first_feed.extend_from_slice(&frame[..cut]);
+
+    let mut decoder = StreamingDecoder::new();
+    let complete = decoder.push(&first_feed)?;
+    assert_eq!(complete.len(), 64);
+    assert!(complete.iter().all(|envelope| envelope.payload() == [7]));
+    assert_eq!(decoder.buffered_len(), cut);
+
+    let last = decoder.push(&frame[cut..])?;
+    assert_eq!(last.len(), 1);
+    assert_eq!(last[0].payload(), [7]);
+    assert_eq!(decoder.buffered_len(), 0);
     Ok(())
 }
 

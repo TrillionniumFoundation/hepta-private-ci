@@ -580,11 +580,14 @@ async fn list_apps_emits_updates_and_returns_after_both_lists_load() -> Result<(
     ];
 
     let tools = vec![connector_tool("beta", "Beta App")?];
-    let (server_url, server_handle) = start_apps_server_with_delays(
-        connectors.clone(),
+    let directory_ready = Arc::new(tokio::sync::Semaphore::new(0));
+    let (server_url, server_handle, _) = start_apps_server_with_delays_and_control_inner(
+        connectors,
         tools,
-        Duration::from_millis(300),
         Duration::ZERO,
+        Duration::ZERO,
+        "chatgpt-token",
+        Some(Arc::clone(&directory_ready)),
     )
     .await?;
 
@@ -634,6 +637,8 @@ async fn list_apps_emits_updates_and_returns_after_both_lists_load() -> Result<(
 
     let first_update = read_app_list_updated_notification(&mut mcp).await?;
     assert_eq!(first_update.data, expected_accessible);
+    // Release the directory only after the accessible-only update is observed.
+    directory_ready.add_permits(2);
 
     let expected_merged = vec![
         AppInfo {

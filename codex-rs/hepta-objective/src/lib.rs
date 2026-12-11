@@ -76,6 +76,7 @@ pub use objective_admission::ObjectiveSourceAuthenticationV1;
 pub use objective_admission::admit_and_compile_objective_v1;
 pub use objective_admission::admit_objective_v1;
 pub use objective_admission::canonical_objective_intent_digest_v1;
+pub use objective_admission::compile_admitted_objective_for_replay_v1;
 pub use objective_admission::compile_admitted_objective_v1;
 pub use objective_function_v1::DecodedObjectiveFunctionV1;
 pub use objective_function_v1::MAX_OBJECTIVE_FUNCTION_V1_BYTES;

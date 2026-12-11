@@ -63,6 +63,7 @@ impl LedgerWitnessStore {
         header.extend_from_slice(binding.as_array());
         let checksum = Digest32::of_bytes(&header);
         header.extend_from_slice(checksum.as_array());
+        file.seek(SeekFrom::Start(0))?;
         file.write_all(&header)
             .and_then(|()| file.sync_all())
             .map_err(|_| DurableLedgerError::Indeterminate)?;

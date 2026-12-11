@@ -419,6 +419,7 @@ impl LearningArtifactOwnerService {
         let mut transaction = match checkpoint {
             Some(recovery) => {
                 let rebuilt = rebuild_transaction(
+                    &self.host,
                     preview,
                     &staged,
                     &self.withdrawal_registry,
@@ -669,6 +670,7 @@ fn validate_request_against_checkpoint(
 }
 
 fn rebuild_transaction(
+    host: &LearningArtifactOwnerHost,
     mut transaction: ArtifactPublicationTransactionV1,
     staged: &ArtifactRegistry,
     withdrawals: &DatasetWithdrawalRegistry,
@@ -683,14 +685,15 @@ fn rebuild_transaction(
         checkpoint.phase,
         ArtifactPublicationPhaseV1::RegistryDurable,
     ) {
-        transaction.record_registry_durable(
-            staged,
-            checkpoint
-                .registry_receipt
-                .ok_or(LearningArtifactOwnerServiceError::CheckpointShape)?,
-            withdrawals,
-            request.now,
-        )?;
+        let receipt = checkpoint
+            .registry_receipt
+            .ok_or(LearningArtifactOwnerServiceError::CheckpointShape)?;
+        // The checkpoint describes what was persisted; recheck the actual
+        // snapshot before publishing a witness or acknowledging recovery.
+        if host.read_durable_registry(receipt)?.snapshot() != staged.snapshot() {
+            return Err(LearningArtifactOwnerServiceError::CheckpointMismatch);
+        }
+        transaction.record_registry_durable(staged, receipt, withdrawals, request.now)?;
     }
     if phase_at_least(checkpoint.phase, ArtifactPublicationPhaseV1::WitnessDurable) {
         let witness = &request.signed_current_head.witness;

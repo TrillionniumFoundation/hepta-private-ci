@@ -1,0 +1,44 @@
+[
+  {
+    "stage": "test_v3",
+    "argv": [
+      "/home/qq/HeptaRuntimeTasks/wsp-neuron-edit-3a475058/tools/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-neuron",
+      "--offline",
+      "--locked",
+      "--test-threads",
+      "2",
+      "--config-file",
+      "/home/qq/HeptaRuntimeTasks/wsp-neuron-edit-3a475058/isolated-nextest.toml"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "1c4fca7a11be1b30bff72e9d70377845412eb001c97fce42833ef35fde2748a7"
+  },
+  {
+    "stage": "fix_v3",
+    "argv": [
+      "/home/qq/HeptaRuntimeTasks/wsp-neuron-edit-3a475058/tools/bin/just",
+      "fix",
+      "-p",
+      "codex-hepta-neuron",
+      "--offline",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "6cdc6dacd3d2a9eac72d52849c053ec0193a112551c773a3911d32d5530c9500"
+  },
+  {
+    "stage": "fmt_v3",
+    "argv": [
+      "/home/qq/HeptaRuntimeTasks/wsp-neuron-edit-3a475058/tools/bin/just",
+      "fmt"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

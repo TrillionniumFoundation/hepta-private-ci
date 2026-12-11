@@ -1,12 +1,11 @@
 use super::*;
 
 use std::fs;
-use std::sync::atomic::AtomicU64;
-use std::sync::atomic::Ordering;
 
 use codex_hepta_types::Generation;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
+use tempfile::TempDir;
 
 use crate::ArtifactKind;
 use crate::DatasetWithdrawalScopeV1;
@@ -16,28 +15,8 @@ use crate::RegistryHeadWitnessV1;
 use crate::TrustedArtifactSignerV1;
 use crate::admit_manifest_at_withdrawal_head_v3;
 use crate::test_support::FixtureValue;
+use crate::test_support::artifact_test_dir;
 
-static NEXT_TEST_DIR: AtomicU64 = AtomicU64::new(1);
-
-struct TestDir(PathBuf);
-impl TestDir {
-    fn new() -> Self {
-        let id = NEXT_TEST_DIR.fetch_add(1, Ordering::Relaxed);
-        let path = std::env::temp_dir().join(format!(
-            "hepta-artifact-service-qualification-{}-{id}",
-            std::process::id()
-        ));
-        fs::create_dir(&path).fixture("create unique service test dir");
-        Self(path)
-    }
-}
-impl Drop for TestDir {
-    fn drop(&mut self) {
-        if let Err(error) = fs::remove_dir_all(&self.0) {
-            eprintln!("artifact test cleanup failed: {error}");
-        }
-    }
-}
 fn id(value: &str) -> StableId {
     StableId::new(value.to_owned()).fixture("stable id")
 }
@@ -117,11 +96,11 @@ fn manifest() -> LearningArtifactManifestV2 {
         expires_at: 1_000,
     }
 }
-fn configuration(directory: &TestDir) -> LearningArtifactOwnerServiceConfigV1 {
+fn configuration(directory: &TempDir) -> LearningArtifactOwnerServiceConfigV1 {
     let withdrawals = DatasetWithdrawalRegistry::new_scoped(scope());
     let scope_digest = withdrawals.scope_digest().fixture("scope digest");
     LearningArtifactOwnerServiceConfigV1 {
-        root: directory.0.clone(),
+        root: directory.path().to_owned(),
         trust: trust(&key(), scope_digest),
         writer_lease: lease(&key(), scope_digest),
         required_current_head: None,
@@ -182,7 +161,7 @@ fn publish_request(service: &LearningArtifactOwnerService) -> LearningArtifactPu
         now: 20,
     }
 }
-fn assert_no_publication_files(directory: &TestDir) {
+fn assert_no_publication_files(directory: &TempDir) {
     for name in [
         "transactions",
         "payloads",
@@ -191,7 +170,7 @@ fn assert_no_publication_files(directory: &TestDir) {
         "heads",
     ] {
         assert_eq!(
-            fs::read_dir(directory.0.join(name))
+            fs::read_dir(directory.path().join(name))
                 .fixture("read owner directory")
                 .count(),
             0,
@@ -202,7 +181,7 @@ fn assert_no_publication_files(directory: &TestDir) {
 
 #[test]
 fn named_owner_service_publishes_retries_and_reopens_from_current_head() {
-    let directory = TestDir::new();
+    let directory = artifact_test_dir();
     let mut config = configuration(&directory);
     let mut service = LearningArtifactOwnerService::open(config.clone()).fixture("open service");
     let request = publish_request(&service);
@@ -242,7 +221,7 @@ fn named_owner_service_publishes_retries_and_reopens_from_current_head() {
 
 #[test]
 fn owner_service_bad_signature_has_no_durable_side_effect() {
-    let directory = TestDir::new();
+    let directory = artifact_test_dir();
     let mut service =
         LearningArtifactOwnerService::open(configuration(&directory)).fixture("service");
     let valid = publish_request(&service);
@@ -261,7 +240,7 @@ fn owner_service_bad_signature_has_no_durable_side_effect() {
 
 #[test]
 fn owner_service_payload_drift_has_no_durable_side_effect() {
-    let directory = TestDir::new();
+    let directory = artifact_test_dir();
     let mut service =
         LearningArtifactOwnerService::open(configuration(&directory)).fixture("service");
     let mut request = publish_request(&service);
@@ -275,7 +254,7 @@ fn owner_service_payload_drift_has_no_durable_side_effect() {
 
 #[test]
 fn owner_service_proposed_head_mismatch_is_rejected_before_prepare() {
-    let directory = TestDir::new();
+    let directory = artifact_test_dir();
     let mut service =
         LearningArtifactOwnerService::open(configuration(&directory)).fixture("service");
     let mut request = publish_request(&service);
@@ -292,7 +271,7 @@ fn owner_service_proposed_head_mismatch_is_rejected_before_prepare() {
 
 #[test]
 fn owner_service_terminal_retry_rejects_payload_and_head_drift() {
-    let directory = TestDir::new();
+    let directory = artifact_test_dir();
     let mut service =
         LearningArtifactOwnerService::open(configuration(&directory)).fixture("service");
     let request = publish_request(&service);
@@ -324,7 +303,7 @@ fn owner_service_terminal_retry_rejects_payload_and_head_drift() {
 
 #[test]
 fn owner_service_shutdown_closes_admission_without_losing_fence() {
-    let directory = TestDir::new();
+    let directory = artifact_test_dir();
     let config = configuration(&directory);
     let mut service = LearningArtifactOwnerService::open(config.clone()).fixture("service");
     let request = publish_request(&service);
@@ -348,7 +327,7 @@ fn owner_service_shutdown_closes_admission_without_losing_fence() {
 
 #[test]
 fn owner_service_refuses_new_id_after_corrupt_checkpoint() {
-    let directory = TestDir::new();
+    let directory = artifact_test_dir();
     let mut service =
         LearningArtifactOwnerService::open(configuration(&directory)).fixture("service");
     let request = publish_request(&service);
@@ -363,7 +342,7 @@ fn owner_service_refuses_new_id_after_corrupt_checkpoint() {
             20,
         )
         .fixture("prepare");
-    let path = fs::read_dir(directory.0.join("transactions"))
+    let path = fs::read_dir(directory.path().join("transactions"))
         .fixture("read checkpoints")
         .next()
         .fixture("one checkpoint")
@@ -382,7 +361,7 @@ fn owner_service_refuses_new_id_after_corrupt_checkpoint() {
 
 #[test]
 fn owner_service_time_cannot_regress() {
-    let directory = TestDir::new();
+    let directory = artifact_test_dir();
     let mut service =
         LearningArtifactOwnerService::open(configuration(&directory)).fixture("service");
     let mut request = publish_request(&service);
@@ -396,7 +375,7 @@ fn owner_service_time_cannot_regress() {
 
 #[test]
 fn owner_service_rotation_resumes_without_recreating_prepared() {
-    let directory = TestDir::new();
+    let directory = artifact_test_dir();
     let mut config = configuration(&directory);
     let service = LearningArtifactOwnerService::open(config.clone()).fixture("service");
     let mut request = publish_request(&service);
@@ -438,8 +417,89 @@ fn owner_service_rotation_resumes_without_recreating_prepared() {
 }
 
 #[test]
+fn owner_service_reopens_registry_before_resuming_publication() {
+    let directory = artifact_test_dir();
+    let config = configuration(&directory);
+    let service = LearningArtifactOwnerService::open(config.clone()).fixture("service");
+    let request = publish_request(&service);
+    let withdrawals = service.withdrawal_registry();
+    let mut transaction = service
+        .host
+        .begin_publication(
+            request.operation_id.clone(),
+            request.admission.clone(),
+            withdrawals,
+            service.registry(),
+            request.expected_registry_predecessor_head,
+            request.now,
+        )
+        .fixture("prepare");
+    let mut staged = service.registry().clone();
+    service
+        .host
+        .stage_compatibility_registration(&transaction, &mut staged, request.now)
+        .fixture("stage registry");
+    service
+        .host
+        .ensure_payload_durable(&mut transaction, &staged, &request.payload, request.now)
+        .fixture("persist payload");
+    let receipt = service
+        .host
+        .ensure_registry_durable(
+            &mut transaction,
+            &staged,
+            withdrawals,
+            config.storage_binding,
+            request.now,
+        )
+        .fixture("persist registry");
+    drop(service);
+
+    let path = directory.path().join("registries").join(format!(
+        "{}-{}.snapshot",
+        receipt.head_digest, receipt.file_digest
+    ));
+    let original = fs::read(&path).fixture("read durable registry");
+    let mut changed = original.clone();
+    changed[0] ^= 1;
+    fs::write(&path, changed).fixture("corrupt registry after checkpoint");
+
+    let mut reopened = LearningArtifactOwnerService::open(config).fixture("reopen");
+    let result = reopened.publish(request.clone());
+    assert!(
+        matches!(
+            result,
+            Err(LearningArtifactOwnerServiceError::Host(
+                ArtifactOwnerHostError::Storage(crate::ArtifactStorageError::Corrupt)
+            ))
+        ),
+        "{result:?}"
+    );
+    assert_eq!(reopened.recovery_required(), Some(&request.operation_id));
+    assert_eq!(
+        reopened
+            .host
+            .recover_publication(&request.operation_id)
+            .fixture("read checkpoint")
+            .fixture("checkpoint remains")
+            .checkpoint
+            .phase,
+        ArtifactPublicationPhaseV1::RegistryDurable
+    );
+    assert!(
+        reopened
+            .host
+            .discover_current_head(request.now)
+            .fixture("read current head")
+            .is_none()
+    );
+    fs::write(path, original).fixture("restore the exact registry");
+    reopened.publish(request).fixture("retry after restoration");
+}
+
+#[test]
 fn owner_service_readiness_requires_a_live_writer_lease() {
-    let directory = TestDir::new();
+    let directory = artifact_test_dir();
     let service = LearningArtifactOwnerService::open(configuration(&directory)).fixture("service");
     assert!(service.status(20).ready);
     assert!(!service.status(19).ready);
@@ -448,7 +508,7 @@ fn owner_service_readiness_requires_a_live_writer_lease() {
 
 #[test]
 fn owner_service_fences_current_view_until_interrupted_publication_is_reconciled() {
-    let directory = TestDir::new();
+    let directory = artifact_test_dir();
     let mut config = configuration(&directory);
     let service = LearningArtifactOwnerService::open(config.clone()).fixture("service");
     let request = publish_request(&service);
@@ -483,7 +543,7 @@ fn owner_service_fences_current_view_until_interrupted_publication_is_reconciled
             request.now,
         )
         .fixture("persist registry");
-    service
+    let durable_witness = service
         .host
         .ensure_witness_durable(
             &mut transaction,
@@ -509,6 +569,37 @@ fn owner_service_fences_current_view_until_interrupted_publication_is_reconciled
         Err(LearningArtifactOwnerServiceError::RecoveryRequired(operation_id))
             if operation_id == request.operation_id
     ));
+    let path = directory.path().join("witnesses").join(format!(
+        "{}-{}.witness",
+        request.signed_current_head.witness.generation.get(),
+        durable_witness.witness_digest
+    ));
+    let original = fs::read(&path).fixture("read durable witness");
+    let mut corrupted = original.clone();
+    corrupted[0] ^= 1;
+    fs::write(&path, corrupted).fixture("corrupt witness but not signed current record");
+    let result = reopened.publish(request.clone());
+    assert!(
+        matches!(
+            result,
+            Err(LearningArtifactOwnerServiceError::Host(
+                ArtifactOwnerHostError::Storage(crate::ArtifactStorageError::Corrupt)
+            ))
+        ),
+        "{result:?}"
+    );
+    assert_eq!(reopened.recovery_required(), Some(&request.operation_id));
+    assert_eq!(
+        reopened
+            .host
+            .recover_publication(&request.operation_id)
+            .fixture("read checkpoint")
+            .fixture("pending checkpoint")
+            .checkpoint
+            .phase,
+        ArtifactPublicationPhaseV1::WitnessDurable
+    );
+    fs::write(path, original).fixture("restore exact witness");
     let receipt = reopened
         .publish(request.clone())
         .fixture("reconcile exact request");
@@ -525,7 +616,7 @@ fn owner_service_fences_current_view_until_interrupted_publication_is_reconciled
 
 #[test]
 fn owner_service_readonly_ack_survives_expiry_and_shutdown_without_mutation() {
-    let directory = TestDir::new();
+    let directory = artifact_test_dir();
     let mut service =
         LearningArtifactOwnerService::open(configuration(&directory)).fixture("service");
     let mut request = publish_request(&service);
@@ -543,7 +634,8 @@ fn owner_service_readonly_ack_survives_expiry_and_shutdown_without_mutation() {
     let snapshot = || {
         let mut files = std::collections::BTreeMap::new();
         for category in ["transactions", "payloads", "registries", "heads"] {
-            for entry in fs::read_dir(directory.0.join(category)).fixture("list durable files") {
+            for entry in fs::read_dir(directory.path().join(category)).fixture("list durable files")
+            {
                 let path = entry.fixture("durable entry").path();
                 files.insert(path.clone(), fs::read(path).fixture("durable bytes"));
             }

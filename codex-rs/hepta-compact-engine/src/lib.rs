@@ -2,6 +2,7 @@
 
 #![forbid(unsafe_code)]
 
+pub mod durable_v2;
 mod qualified;
 
 use std::collections::BTreeMap;

@@ -6,6 +6,12 @@ common --repo_env=ASPECT_TOOLS_TELEMETRY=-all
 common --xcode_version_config=//:disable_xcode
 
 common --disk_cache=~/.cache/bazel-disk-cache
+
+# Bazel 9.0 asynchronous cache uploads can outlive per-action metadata
+# (bazelbuild/bazel#30683; observed in the V8 canary upload path).
+# Finish uploads before the action returns, including keyless CI fallback.
+# Local uploads also become synchronous; cache reads/writes remain enabled.
+common --remote_cache_async=false
 common --repo_contents_cache=~/.cache/bazel-repo-contents-cache
 common --repository_cache=~/.cache/bazel-repo-cache
 common --remote_cache_compression
@@ -179,10 +185,18 @@ common:ci-linux --config=ci-bazel
 common:ci-linux --build_metadata=TAG_os=linux
 common:ci-linux --platforms=//:rbe
 
+# Preserve the pinned GNU platform for target and execution-toolchain
+# selection when its actions run on the native Linux GitHub runner.
+common:ci-linux-native --config=ci-linux
+common:ci-linux-native --extra_execution_platforms=//:rbe
+
 # On mac, we can run all the build actions remotely but test actions locally.
 common:ci-macos --config=ci-bazel
 common:ci-macos --build_metadata=TAG_os=macos
 common:ci-macos --strategy=TestRunner=darwin-sandbox,local
+
+# Keep CI's Darwin test policy when build actions run on the hosted Mac.
+common:ci-macos-native --config=ci-macos
 
 # On Windows, use Linux remote execution for build actions but keep test actions
 # on the Windows runner so Bazel's normal test sharding and flaky-test retries

@@ -20,6 +20,7 @@ use crate::AuthBusAuthorityError;
 use crate::AuthBusAuthorityStore;
 use crate::AuthPolicy;
 use crate::AuthorityCheckpoint;
+use crate::AuthorityOperationalSnapshot;
 use crate::IssuerPurpose;
 use crate::IssuerRecord;
 use crate::IssuerRegistration;
@@ -82,6 +83,15 @@ impl AuthBusAuthorityHost {
                 .await?;
         }
         Ok(())
+    }
+
+    /// Inspect the local checkpoint and reservation backlog without reconciling
+    /// storage. The cutoff is for diagnostics, not a trusted-time observation.
+    pub async fn operational_snapshot(
+        &self,
+        expiry_cutoff_ms: u64,
+    ) -> Result<AuthorityOperationalSnapshot, AuthBusAuthorityError> {
+        self.store.operational_snapshot(expiry_cutoff_ms).await
     }
 
     async fn finish<T>(

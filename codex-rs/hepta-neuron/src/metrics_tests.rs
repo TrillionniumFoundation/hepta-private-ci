@@ -5,6 +5,8 @@ use std::path::PathBuf;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
 
+use pretty_assertions::assert_eq;
+
 static NEXT: AtomicU64 = AtomicU64::new(0);
 
 struct Fixture(PathBuf);
@@ -79,6 +81,30 @@ fn group_commit_and_reopen_preserve_sequence_chain() {
             .final_sequence,
         3
     );
+}
+
+#[test]
+fn positioned_empty_file_initializes_a_recoverable_metrics_ledger() {
+    let fixture = Fixture::new();
+    let mut file = fixture.file();
+    file.seek(SeekFrom::Start(4_096))
+        .expect("position empty file");
+    let mut writer = NeuronMetricsGroupCommitWriterV1::open(file, scope(), generation())
+        .expect("initialize positioned empty file");
+    let metric = event(/*value*/ 1);
+    let receipt = writer
+        .append_group(std::slice::from_ref(&metric))
+        .expect("commit");
+    drop(writer);
+
+    let reopened = NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
+        .expect("reopen");
+    assert_eq!(reopened.recorded_sequence(), receipt.final_sequence);
+    assert_eq!(
+        reopened.completed_execution_count(),
+        receipt.committed_events
+    );
+    assert!(reopened.contains_committed_plan(metric.plan_digest));
 }
 
 #[test]

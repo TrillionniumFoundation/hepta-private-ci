@@ -443,12 +443,12 @@ fn validate_payload(manifest: &ArtifactManifest, bytes: &[u8]) -> Result<(), Art
     Ok(())
 }
 
-enum LockKind {
+pub(super) enum LockKind {
     Shared,
     Exclusive,
 }
 
-struct LockedFile(File);
+pub(super) struct LockedFile(pub(super) File);
 
 impl Drop for LockedFile {
     fn drop(&mut self) {
@@ -459,7 +459,7 @@ impl Drop for LockedFile {
     }
 }
 
-fn lock(file: File, kind: LockKind) -> Result<LockedFile, ArtifactStorageError> {
+pub(super) fn lock(file: File, kind: LockKind) -> Result<LockedFile, ArtifactStorageError> {
     if !file.metadata()?.is_file() {
         return Err(ArtifactStorageError::NotRegular);
     }

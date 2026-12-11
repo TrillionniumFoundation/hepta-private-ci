@@ -25,12 +25,19 @@
     {
       "typeName": "FinalUseAuthority",
       "sourcePath": "codex-rs/hepta-contracts/src/final_use.rs",
+      "additionalSourcePaths": [
+        "codex-rs/hepta-contracts/src/final_use_claim.rs",
+        "codex-rs/hepta-contracts/src/final_use_controlled.rs"
+      ],
       "privilegedMethods": {
         "open_state_dir": "final_use_open_state",
         "open_state_dir_with_clock": "final_use_open_state",
         "open_state_dir_with_trust": "final_use_open_state",
         "update_revocations": "final_use_revocation_update",
         "claim": "final_use_claim_raw",
+        "claim_controlled": "final_use_controlled_claim",
+        "open_state_dir_with_control_profile": "final_use_controlled_open",
+        "refresh_controlled_revocations": "final_use_controlled_refresh",
         "with_verified_use": "final_use_delivery_raw",
         "with_dispatch_boundary": "final_use_dispatch_raw",
         "open_state_dir_with_issuer_keys": "final_use_open_state",
@@ -181,13 +188,14 @@
     {
       "id": "final_use_claim_raw",
       "typeMarker": "FinalUseAuthority",
-      "definitionPath": "codex-rs/hepta-contracts/src/final_use.rs",
+      "definitionPath": "codex-rs/hepta-contracts/src/final_use_claim.rs",
       "callPatterns": [
         "\\.\\s*claim\\s*\\(",
         "FinalUseAuthority\\s*::\\s*claim\\s*\\("
       ],
       "allowedCallers": [
         "codex-rs/hepta-automation/src/authorized_effect.rs",
+        "codex-rs/hepta-contracts/src/final_use.rs",
         "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs",
         "codex-rs/hepta-memory/src/production_writer.rs",
         "codex-rs/hepta-ndu/src/owner.rs",
@@ -196,6 +204,35 @@
         "codex-rs/hepta-prompt-registry/src/durable.rs",
         "codex-rs/hepta-runtime/src/organs.rs"
       ]
+    },
+    {
+      "id": "final_use_controlled_open",
+      "typeMarker": "FinalUseAuthority",
+      "definitionPath": "codex-rs/hepta-contracts/src/final_use_controlled.rs",
+      "callPatterns": [
+        "FinalUseAuthority\\s*::\\s*open_state_dir_with_control_profile\\s*\\("
+      ],
+      "allowedCallers": []
+    },
+    {
+      "id": "final_use_controlled_claim",
+      "typeMarker": "FinalUseAuthority",
+      "definitionPath": "codex-rs/hepta-contracts/src/final_use_claim.rs",
+      "callPatterns": [
+        "\\.\\s*claim_controlled\\s*\\(",
+        "FinalUseAuthority\\s*::\\s*claim_controlled\\s*\\("
+      ],
+      "allowedCallers": []
+    },
+    {
+      "id": "final_use_controlled_refresh",
+      "typeMarker": "FinalUseAuthority",
+      "definitionPath": "codex-rs/hepta-contracts/src/final_use_controlled.rs",
+      "callPatterns": [
+        "\\.\\s*refresh_controlled_revocations\\s*\\(",
+        "FinalUseAuthority\\s*::\\s*refresh_controlled_revocations\\s*\\("
+      ],
+      "allowedCallers": []
     },
     {
       "id": "final_use_delivery",
@@ -286,7 +323,9 @@
         "FinalUseApprovalVerifier\\s*::\\s*new\\s*\\(",
         "FinalUseApprovalVerifier\\s*::\\s*new_with_keys\\s*\\("
       ],
-      "allowedCallers": []
+      "allowedCallers": [
+        "codex-rs/hepta-contracts/src/final_use_controlled.rs"
+      ]
     },
     {
       "id": "final_use_approval_verify",
@@ -299,7 +338,8 @@
         "FinalUseApprovalVerifier\\s*::\\s*verify_with_key_id\\s*\\("
       ],
       "allowedCallers": [
-        "codex-rs/hepta-bao-adapter/src/final_use_host.rs"
+        "codex-rs/hepta-bao-adapter/src/final_use_host.rs",
+        "codex-rs/hepta-contracts/src/final_use_controlled.rs"
       ]
     },
     {
@@ -311,6 +351,7 @@
         "FinalUseRevocationFeedVerifier\\s*::\\s*new_with_keys\\s*\\("
       ],
       "allowedCallers": [
+        "codex-rs/hepta-contracts/src/final_use_controlled.rs",
         "codex-rs/hepta-matrixd/src/final_use.rs"
       ]
     },
