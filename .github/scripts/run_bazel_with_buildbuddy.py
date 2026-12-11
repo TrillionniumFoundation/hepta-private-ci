@@ -368,8 +368,9 @@ def windows_target_patterns(args: Sequence[str], env: Mapping[str, str]):
 def run_with_generic_cache(
     command: Sequence[str], env: Mapping[str, str]
 ) -> tuple[int, bool]:
-    """Identify the provider's exact pre-analysis failure without losing output."""
+    """Identify a generic cache outage without retrying a failed source test."""
     unavailable = False
+    source_failed = False
     # A failed query can emit a partial target list. Only the chosen attempt may
     # put its stdout into the caller's query/shard pipeline.
     with TemporaryFile() as output:
@@ -384,20 +385,30 @@ def run_with_generic_cache(
             assert process.stderr is not None
             for line in process.stderr:
                 print(line, file=sys.stderr, end="", flush=True)
+                if line.startswith(("FAIL:", "TIMEOUT:", "error[", "error:")):
+                    source_failed = True
                 if (
-                    "RemoteExecutionCapabilitiesException:" in line
-                    and "StatusRuntimeException: UNAVAILABLE:" in line
+                    line.startswith("ERROR:")
+                    and "https://buildbuddy.io/contact" in line
                     and (
-                        "Error computing the main repository mapping:" in line
+                        (
+                            "RemoteExecutionCapabilitiesException:" in line
+                            and "StatusRuntimeException: UNAVAILABLE:" in line
+                            and (
+                                "Error computing the main repository mapping:" in line
+                                or "Error loading option @" in line
+                                or "no such package '@@" in line
+                            )
+                        )
                         or (
-                            "error loading package" in line.lower()
-                            and "no such package '@@" in line
+                            " failed: Failed to query remote execution capabilities: UNAVAILABLE:"
+                            in line
                         )
                     )
                 ):
                     unavailable = True
             status = process.wait()
-        retry_local = status > 0 and unavailable
+        retry_local = status > 0 and unavailable and not source_failed
         if not retry_local:
             output.seek(0)
             shutil.copyfileobj(output, sys.stdout.buffer)
@@ -415,22 +426,45 @@ def main() -> None:
             file=sys.stderr,
         )
     else:
-        host_description = (
-            "OpenAI tenant" if uses_openai_host(env) else "generic"
-        )
+        host_description = "OpenAI tenant" if uses_openai_host(env) else "generic"
         print(
             f"Using {host_description} BuildBuddy configuration: {config}.",
             file=sys.stderr,
         )
 
-    if config == GENERIC_REMOTE_CONFIG and command_name in {
-        "build",
-        "test",
-        "coverage",
-        "query",
-        "cquery",
-        "aquery",
-    }:
+    prefix = args[: args.index("--")] if "--" in args else args
+    explicit_remote = any(
+        arg.split("=", 1)[0]
+        in {
+            "--remote_executor",
+            "--remote_cache",
+            "--experimental_remote_downloader",
+            "--bes_backend",
+            "--remote_header",
+        }
+        for arg in prefix
+    ) or any(
+        option_contains_value(prefix, "--config", name)
+        for name in (
+            "remote",
+            "buildbuddy-generic-rbe",
+            "buildbuddy-openai",
+            "buildbuddy-openai-rbe",
+        )
+    )
+    if (
+        config == GENERIC_REMOTE_CONFIG
+        and not explicit_remote
+        and command_name
+        in {
+            "build",
+            "test",
+            "coverage",
+            "query",
+            "cquery",
+            "aquery",
+        }
+    ):
         with windows_target_patterns(bazel_command(*args, env=env), env) as (
             command,
             _,
@@ -438,10 +472,10 @@ def main() -> None:
             status, retry_local = run_with_generic_cache(command, env)
         if not retry_local:
             raise SystemExit(status)
-        # Only cache-only requests can fail over. Preserve the complete target
-        # set and native ABI; do not retry a compile/test or a remote execution.
+        # Only our generic cache-only requests can fail over. Preserve the
+        # complete roster, local execution policies and target ABI.
         print(
-            "Generic BuildBuddy is unavailable before Bazel analysis; retrying without remote caching and downloads.",
+            "Generic BuildBuddy is unavailable; retrying native Bazel without its cache or downloader.",
             file=sys.stderr,
             flush=True,
         )

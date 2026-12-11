@@ -292,24 +292,56 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
             ],
         )
 
-    def test_generic_mapping_outage_discards_partial_targets_for_local_retry(self) -> None:
+    def test_generic_mapping_outage_discards_partial_targets_for_local_retry(
+        self,
+    ) -> None:
+        provider = " please contact support at https://buildbuddy.io/contact"
         outage = (
             "ERROR: Error computing the main repository mapping: "
             "RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE:"
+            + provider
         )
         for diagnostic, status, expected in (
             (outage, 1, True),
             (
                 "ERROR: error loading package under directory '': "
                 "no such package '@@rules_platform+//platform_data': "
-                "RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE:",
+                "RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE:"
+                + provider,
                 1,
                 True,
             ),
+            (
+                "ERROR: @llvm//config:experimental_stub_libgcc_s :: Error loading option "
+                "@llvm//config:experimental_stub_libgcc_s: "
+                "RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE:"
+                + provider,
+                1,
+                True,
+            ),
+            (
+                "ERROR: D:/o/external/rules_rs++crate+crates/BUILD.bazel:6457:6:"
+                " no such package '@@rules_rs++crate+crates__tonic-prost-0.14.3//': "
+                "RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE:"
+                + provider,
+                1,
+                True,
+            ),
+            (
+                "ERROR: bazel/rules/BUILD.bazel:10:25: Testing //bazel/rules:example failed: "
+                "Failed to query remote execution capabilities: UNAVAILABLE:"
+                + provider,
+                1,
+                True,
+            ),
+            (outage + "\nFAIL: //codex-rs:real_source_test", 1, False),
+            (outage + "\nTIMEOUT: //codex-rs:real_source_test", 1, False),
+            (outage + "\nerror[E0308]: mismatched types", 1, False),
+            (outage.removesuffix(provider), 1, False),
             ("error: test returned UNAVAILABLE", 1, False),
             (
                 "ERROR: Compilation failed: RemoteExecutionCapabilitiesException: "
-                "io.grpc.StatusRuntimeException: UNAVAILABLE:",
+                "io.grpc.StatusRuntimeException: UNAVAILABLE:" + provider,
                 1,
                 False,
             ),
@@ -329,9 +361,13 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                         [sys.executable, "-c", source], os.environ
                     )
                 self.assertEqual(result, (status, expected))
-                self.assertEqual(output.getvalue().splitlines(), [] if expected else [b"//:first"])
+                self.assertEqual(
+                    output.getvalue().splitlines(), [] if expected else [b"//:first"]
+                )
 
-    def test_generic_outage_retries_complete_native_windows_build_without_key(self) -> None:
+    def test_generic_outage_retries_complete_native_windows_build_without_key(
+        self,
+    ) -> None:
         args = [
             "wrapper",
             "test",
@@ -363,7 +399,9 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
             mock.patch.object(sys, "argv", args),
             mock.patch.object(os, "environ", environment),
             mock.patch.object(
-                run_bazel_with_buildbuddy, "run_with_generic_cache", return_value=(1, True)
+                run_bazel_with_buildbuddy,
+                "run_with_generic_cache",
+                return_value=(1, True),
             ) as remote,
             mock.patch.object(subprocess, "run", side_effect=run_native) as native,
             mock.patch.object(sys, "stderr", io.StringIO()),
@@ -373,6 +411,33 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
         self.assertEqual(result.exception.code, 37)
         remote.assert_called_once()
         native.assert_called_once()
+
+    def test_generic_cache_fallback_does_not_change_explicit_remote_options(
+        self,
+    ) -> None:
+        environment = {"BUILDBUDDY_API_KEY": "fake-key"}
+        for option in (
+            "--remote_executor=grpcs://custom.example",
+            "--remote_cache=grpcs://custom.example",
+            "--config=buildbuddy-openai",
+            "--config=remote",
+            "--config=ci-linux",
+        ):
+            with (
+                self.subTest(option=option),
+                mock.patch.object(
+                    sys, "argv", ["wrapper", "build", option, "//:example"]
+                ),
+                mock.patch.object(os, "environ", environment),
+                mock.patch.object(
+                    run_bazel_with_buildbuddy, "run_with_generic_cache"
+                ) as retry,
+                mock.patch.object(os, "execvpe") as execute,
+                mock.patch.object(sys, "stderr", io.StringIO()),
+            ):
+                run_bazel_with_buildbuddy.main()
+                retry.assert_not_called()
+                self.assertIn(option, execute.call_args.args[1])
 
     def test_main_preserves_spaced_argument_and_child_exit_status(self) -> None:
         spaced_arg = (
