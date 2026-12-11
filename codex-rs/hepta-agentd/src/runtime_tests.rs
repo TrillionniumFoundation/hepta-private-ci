@@ -1069,3 +1069,6 @@ async fn generation_monitor_honors_host_cancellation_during_readiness_probe()
     result?;
     Ok(())
 }
+
+#[path = "runtime_federation_profile_tests.rs"]
+mod federation_profile_tests;
