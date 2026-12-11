@@ -1,0 +1,53 @@
+{
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-B",
+      "-c",
+      "from pathlib import Path\nimport hashlib,runpy,sys\np=Path(\"/home/qian-qi/.local/state/wsp-safe-q79-blind256-20261204-v2\")\nassert hashlib.sha256((p/'EXECUTION_PLAN.json').read_bytes()).hexdigest()=='abf503afac9b0ee4e4c6f156aea1c0828dddd2118036f35a7fb5136f610b69fe'\nassert hashlib.sha256((p/'runner.py').read_bytes()).hexdigest()=='004a59ad8836e91c2d4b7bc33f59375b33903652152d784c01115a94af8f621c'\nsys.path.insert(0,str(p));sys.argv=[str(p/'runner.py'),'draw']\nrunpy.run_path(str(p/'runner.py'),run_name='__main__')\n"
+    ],
+    "cwd": "/home/qian-qi/.local/state/wsp-safe-q79-blind256-20261204-v2",
+    "idempotency_key": "wsp-safe-q79-blind256-draw-once-20261204-v2",
+    "timeout_seconds": 45,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 19
+  },
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"from pathlib import Path\\nimport hashlib,runpy,sys\\np=Path(\\\"/home/qian-qi/.local/state/wsp-safe-q79-blind256-20261204-v2\\\")\\nassert hashlib.sha256((p/'EXECUTION_PLAN.json').read_bytes()).hexdigest()=='abf503afac9b0ee4e4c6f156aea1c0828dddd2118036f35a7fb5136f610b69fe'\\nassert hashlib.sha256((p/'runner.py').read_bytes()).hexdigest()=='004a59ad8836e91c2d4b7bc33f59375b33903652152d784c01115a94af8f621c'\\nsys.path.insert(0,str(p));sys.argv=[str(p/'runner.py'),'draw']\\nrunpy.run_path(str(p/'runner.py'),run_name='__main__')\\n\"\n    ],\n    \"created_unix_ms\": 1796433754402,\n    \"cwd\": \"/home/qian-qi/.local/state/wsp-safe-q79-blind256-20261204-v2\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a243cbb922-e37d-c9db\",\n    \"idempotency_key\": \"wsp-safe-q79-blind256-draw-once-20261204-v2\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a243cbb922-e37d-c9db\",\n    \"request_digest\": \"a47e5d2f1dc035a25124ca4d82e4b8da981f6c8c5b157e2286aa1b201313e032\",\n    \"request_fingerprint\": 11853013726229706146,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a243cbb922-e37d-c9db\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a243cbb922-e37d-c9db\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "terminal": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1796433755818,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a243cbb922-e37d-c9db\",\n  \"launch_nonce\": \"06aac534a811576948be5f9e7c3df451\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 428,\n      \"stored\": 428\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "read": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a243cbb922-e37d-c9db\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22737461747573223a2022434f4d504c4554455f4f4e455f44524157222c202272656365697074223a207b2270617468223a20222f686f6d652f7169616e2d71692f2e6c6f63616c2f73746174652f7773702d736166652d7137392d626c696e643235362d32303236313230342d76322f647261772f524553554c542e6a736f6e222c20226279746573223a203638392c2022736861323536223a202238363734383966363333353634356639373931646662313739663533363863363230646231336365326530376464656637613165343031373863366562343964227d2c20227363686564756c6573223a207b2270617468223a20222f686f6d652f7169616e2d71692f2e6c6f63616c2f73746174652f7773702d736166652d7137392d626c696e643235362d32303236313230342d76322f647261772f5343484544554c45532e6a736f6e222c20226279746573223a203331313333382c2022736861323536223a202262663364626161366261613361333233643735343266336163646262646561643133396466616262656661613062373230623631353166626164336364363034227d7d0a\",\n    \"eof\": true,\n    \"next_offset\": 428,\n    \"offset\": 0,\n    \"size\": 428,\n    \"text\": \"{\\\"status\\\": \\\"COMPLETE_ONE_DRAW\\\", \\\"receipt\\\": {\\\"path\\\": \\\"/home/qian-qi/.local/state/wsp-safe-q79-blind256-20261204-v2/draw/RESULT.json\\\", \\\"bytes\\\": 689, \\\"sha256\\\": \\\"867489f6335645f9791dfb179f5368c620db13ce2e07ddef7a1e40178c6eb49d\\\"}, \\\"schedules\\\": {\\\"path\\\": \\\"/home/qian-qi/.local/state/wsp-safe-q79-blind256-20261204-v2/draw/SCHEDULES.json\\\", \\\"bytes\\\": 311338, \\\"sha256\\\": \\\"bf3dbaa6baa3a323d7542f3acdbbdead139dfabbefaa0b720b6151fbad3cd604\\\"}}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  }
+}
