@@ -453,7 +453,7 @@ jobs:
     timeout-minutes: 30
     name: Platform result
     needs: shard
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     steps:
       - name: Confirm test shards passed
