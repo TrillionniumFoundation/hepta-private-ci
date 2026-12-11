@@ -179,11 +179,26 @@ jobs:
           set -euo pipefail
           archive_dir="${RUNNER_TEMP}/nextest-archive"
           mkdir -p "${archive_dir}"
+          archive_zstd_level=0
+          if [[ "${RUNNER_OS}" == "macOS" ]]; then
+            archive_zstd_level=9
+            df -Pk "${CARGO_TARGET_DIR}" "${RUNNER_TEMP}" || true
+          fi
           cargo nextest archive \
             --target "${CODEX_CI_TARGET}" \
             --cargo-profile "${CODEX_CI_PROFILE}" \
             --timings \
+            --zstd-level "${archive_zstd_level}" \
             --archive-file "${archive_dir}/${NEXTEST_ARCHIVE_FILE}"
+
+      - name: Record archive disk usage (macOS)
+        if: ${{ always() && runner.os == 'macOS' }}
+        continue-on-error: true
+        shell: bash
+        run: |
+          df -Pk "${CARGO_TARGET_DIR}" "${RUNNER_TEMP}"
+          du -sk "${CARGO_TARGET_DIR}" "${CI_BUILD_ROOT}/sccache" \
+            "$HOME/.cargo/registry" "${RUNNER_TEMP}/nextest-archive"
 
       - name: Build runtime test helpers
         if: ${{ runner.os == 'Linux' || runner.os == 'Windows' }}
