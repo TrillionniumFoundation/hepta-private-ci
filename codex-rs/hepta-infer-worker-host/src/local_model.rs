@@ -935,6 +935,7 @@ impl LoadReservation {
             .checked_add(remaining_reserved)
             .and_then(|value| value.checked_add(state.reserved_transient_bytes))
             .ok_or(LocalModelError::ArithmeticOverflow)?;
+        let exceeds_capacity = total > state.maximum_aggregate_memory_bytes;
         state.reserved_load_bytes = remaining_reserved;
         state.loaded_bytes = next_loaded;
         let record = state
@@ -942,7 +943,7 @@ impl LoadReservation {
             .get_mut(&self.model_id)
             .ok_or(LocalModelError::ResourceState)?;
         record.resident_bytes = resident_bytes;
-        if total > state.maximum_aggregate_memory_bytes {
+        if exceeds_capacity {
             record.state = ModelResourceState::RepairRequired;
             state.fenced = true;
             self.active = false;
