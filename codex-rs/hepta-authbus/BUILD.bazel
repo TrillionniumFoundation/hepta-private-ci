@@ -17,7 +17,7 @@ rust_library(
     testonly = True,
     srcs = glob(["src/**/*.rs"]),
     aliases = crate_aliases(
-        DEP_DATA[native.package_name()],
+        DEP_DATA[package_name()],
         RESOLVED_PLATFORMS,
         normal = True,
         normal_dev = True,
