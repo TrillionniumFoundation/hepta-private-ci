@@ -247,3 +247,103 @@ fn indeterminate_append_prevents_reads_from_stale_in_memory_history() -> TestRes
     );
     Ok(())
 }
+
+#[test]
+fn append_file_capacity_rejects_without_writing_or_advancing_then_reopens() -> TestResult {
+    let fixture = tempfile::NamedTempFile::new()?;
+    let scope = digest(b"file-capacity");
+    let mut journal = DurableIterationTerminalJournalV1::bootstrap_new(
+        open(fixture.path())?,
+        scope,
+        /*writer_fence*/ 29,
+        /*maximum_records*/ 4,
+    )?;
+    let initial_bytes = std::fs::read(fixture.path())?;
+    let first_input = terminal("proposal:file-capacity:first", b"first")?;
+    let mut encoded = first_input.clone();
+    encoded.sequence = 1;
+    let frame_length = u64::try_from(encode_frame(&mut encoded)?.len())?;
+    let exact_capacity = u64::try_from(initial_bytes.len())? + frame_length;
+
+    assert_eq!(
+        journal.append_with_file_capacity(first_input.clone(), exact_capacity - 1),
+        Err(DurableIterationJournalErrorV1::Capacity)
+    );
+    assert_eq!(std::fs::read(fixture.path())?, initial_bytes);
+    assert_eq!(journal.record_count(), 0);
+    assert!(journal.frame_digests.is_empty());
+    assert!(!journal.poisoned);
+    assert_eq!(journal.lookup(&first_input)?, None);
+
+    let first = journal.append_with_file_capacity(first_input.clone(), exact_capacity)?;
+    assert_eq!(first.sequence, 1);
+    assert_eq!(std::fs::metadata(fixture.path())?.len(), exact_capacity);
+    assert_eq!(
+        journal.append_with_file_capacity(first_input.clone(), exact_capacity)?,
+        first
+    );
+    let durable_bytes = std::fs::read(fixture.path())?;
+    let identities = journal.by_identity.clone();
+    let frames = journal.frame_digests.clone();
+    let second_input = terminal("proposal:file-capacity:second", b"second")?;
+    assert_eq!(
+        journal.append_with_file_capacity(second_input.clone(), exact_capacity),
+        Err(DurableIterationJournalErrorV1::Capacity)
+    );
+    assert_eq!(std::fs::read(fixture.path())?, durable_bytes);
+    assert_eq!(journal.by_identity, identities);
+    assert_eq!(journal.frame_digests, frames);
+    assert!(!journal.poisoned);
+
+    let second = journal.append(second_input.clone())?;
+    assert_eq!(second.sequence, 2);
+    assert_eq!(second.predecessor_frame_digest, first.frame_digest);
+    drop(journal);
+    let reopened = DurableIterationTerminalJournalV1::reopen(
+        open(fixture.path())?,
+        scope,
+        /*writer_fence*/ 29,
+        /*maximum_records*/ 4,
+    )?;
+    assert_eq!(reopened.lookup(&first_input)?, Some(&first));
+    assert_eq!(reopened.lookup(&second_input)?, Some(&second));
+    Ok(())
+}
+
+#[test]
+fn append_file_capacity_rejection_keeps_later_write_failure_indeterminate() -> TestResult {
+    let fixture = tempfile::NamedTempFile::new()?;
+    let scope = digest(b"capacity-then-io");
+    let mut journal = DurableIterationTerminalJournalV1::bootstrap_new(
+        open(fixture.path())?,
+        scope,
+        /*writer_fence*/ 31,
+        /*maximum_records*/ 4,
+    )?;
+    let first_input = terminal("proposal:capacity-io:first", b"first")?;
+    let first = journal.append(first_input.clone())?;
+    let bytes = std::fs::read(fixture.path())?;
+    let next = terminal("proposal:capacity-io:next", b"next")?;
+    assert_eq!(
+        journal.append_with_file_capacity(next.clone(), u64::try_from(bytes.len())?),
+        Err(DurableIterationJournalErrorV1::Capacity)
+    );
+    assert_eq!(journal.lookup(&first_input)?, Some(&first));
+    assert!(!journal.poisoned);
+
+    let read_only = File::open(fixture.path())?;
+    journal.file = LockedFile(read_only);
+    assert!(matches!(
+        journal.append(next),
+        Err(DurableIterationJournalErrorV1::Indeterminate(_))
+    ));
+    assert!(journal.poisoned);
+    assert_eq!(journal.record_count(), 1);
+    assert_eq!(journal.frame_digests, vec![first.frame_digest]);
+    assert!(matches!(
+        journal.lookup(&first_input),
+        Err(DurableIterationJournalErrorV1::Poisoned)
+    ));
+    assert_eq!(std::fs::read(fixture.path())?, bytes);
+    Ok(())
+}

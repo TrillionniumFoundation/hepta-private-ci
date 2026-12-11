@@ -244,7 +244,18 @@ impl DurableIterationTerminalJournalV1 {
 
     pub fn append(
         &mut self,
+        receipt: IterationPlasticityTerminalReceiptV1,
+    ) -> Result<IterationPlasticityTerminalReceiptV1, DurableIterationJournalErrorV1> {
+        self.append_with_file_capacity(receipt, MAX_FILE_BYTES)
+    }
+
+    // Keep admission and the actual durable write in one path. A narrower
+    // private ceiling permits small boundary fixtures; it cannot raise the
+    // production ceiling or change the on-disk header.
+    fn append_with_file_capacity(
+        &mut self,
         mut receipt: IterationPlasticityTerminalReceiptV1,
+        maximum_file_bytes: u64,
     ) -> Result<IterationPlasticityTerminalReceiptV1, DurableIterationJournalErrorV1> {
         if self.poisoned {
             return Err(DurableIterationJournalErrorV1::Poisoned);
@@ -265,6 +276,15 @@ impl DurableIterationTerminalJournalV1 {
             self.frame_digests.last().copied().unwrap_or(Digest32::ZERO);
         receipt.frame_digest = Digest32::ZERO;
         let frame = encode_frame(&mut receipt)?;
+        let physical_length = self.file.metadata()?.len();
+        let frame_length =
+            u64::try_from(frame.len()).map_err(|_| DurableIterationJournalErrorV1::Capacity)?;
+        let next_length = physical_length
+            .checked_add(frame_length)
+            .ok_or(DurableIterationJournalErrorV1::Capacity)?;
+        if next_length > maximum_file_bytes.min(MAX_FILE_BYTES) {
+            return Err(DurableIterationJournalErrorV1::Capacity);
+        }
         let write_result = self
             .file
             .seek(SeekFrom::End(0))
