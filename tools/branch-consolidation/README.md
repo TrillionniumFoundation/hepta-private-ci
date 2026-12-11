@@ -83,3 +83,12 @@ Merge-base discovery, frozen heads, ancestry eligibility, HIA and explicit
 preservation, destination checks, and independently restored full backups remain
 mandatory. Application still uses exact ref leases and main-retention checks.
 The option is valid only for planning and cannot change an existing plan at apply.
+
+## Long Git stages
+
+Full history fetches, bundle creation and verification, complete object enumeration,
+independent restoration, and strict object checking each default to a 7,200-second
+timeout. Set `--long-git-timeout-seconds SECONDS` to a positive integer for a
+different per-command budget; the chosen value is recorded in the plan or receipt.
+An expired stage aborts without authorizing deletion. Atomic deletion and recovery
+pushes keep their existing 300-second timeout.

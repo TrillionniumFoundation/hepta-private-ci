@@ -1,4 +1,5 @@
 """Real local Git remotes exercise backup, ancestry, races and atomic deletion."""
+from contextlib import redirect_stderr
 from contextlib import redirect_stdout
 from pathlib import Path
 import io
@@ -615,6 +616,121 @@ class RetirementTests(unittest.TestCase):
         self.assertEqual(receipt["branchesDeleted"], [])
         self.assertIn({"branch": "merged", "reason": "ref_changed_or_absent"}, receipt["skipped"])
         self.assertEqual(tool.remote_heads(self.root)["merged"], before["unmerged"])
+
+    def test_long_timeout_reaches_backup_and_apply_without_extending_pushes(self):
+        observed = []
+        original_run = subprocess.run
+
+        def recording_run(command, *args, **kwargs):
+            if command[:2] == ["git", "-C"]:
+                observed.append((command[3:], kwargs.get("timeout")))
+            return original_run(command, *args, **kwargs)
+
+        with patch.object(tool.subprocess, "run", recording_run):
+            plan = tool.plan_retirement(
+                self.root, self.out, long_git_timeout_seconds=901,
+            )
+            receipt = tool.apply_retirement(
+                self.root, self.out, tool.sha256(self.out / "plan.json"),
+                long_git_timeout_seconds=902,
+            )
+        self.assertTrue(plan["backupVerification"]["independent"])
+        self.assertEqual(plan["longGitTimeoutSeconds"], 901)
+        self.assertEqual(receipt["longGitTimeoutSeconds"], 902)
+        self.assertEqual(receipt["branchesDeleted"], ["merged"])
+        for prefix, expected in (
+            (["fetch", "--no-tags", "origin"], [901, 902]),
+            (["bundle", "create"], [901]),
+            (["bundle", "verify"], [901, 902]),
+            (["-c", "fetch.fsckObjects=true", "fetch"], [901]),
+            (["fsck", "--full", "--strict", "--no-reflogs"], [901]),
+            (["rev-list", "--objects", "--no-object-names", "--stdin"], [901, 901]),
+            (["push", "--atomic", "--porcelain"], [300]),
+        ):
+            self.assertEqual(
+                [timeout for command, timeout in observed if command[:len(prefix)] == prefix],
+                expected, prefix,
+            )
+
+    def timeout_git_runner(self, stage):
+        original_run = subprocess.run
+
+        def timing_out_run(command, *args, **kwargs):
+            operation = command[3:] if command[:2] == ["git", "-C"] else []
+            if (
+                (stage == "bundle-create" and operation[:2] == ["bundle", "create"])
+                or (stage == "restore-fetch" and operation[:3] == [
+                    "-c", "fetch.fsckObjects=true", "fetch",
+                ])
+                or (stage == "strict-fsck" and operation[:1] == ["fsck"])
+                or (stage == "origin-fetch" and operation[:3] == [
+                    "fetch", "--no-tags", "origin",
+                ])
+            ):
+                # Use the same timeout and subprocess options on every platform.
+                # Only the selected operation is replaced by an actual slow child.
+                return original_run(
+                    [sys.executable, "-c", "import time; time.sleep(10)"], *args, **kwargs,
+                )
+            return original_run(command, *args, **kwargs)
+
+        return timing_out_run
+
+    def test_real_backup_stage_timeouts_never_publish_a_verified_plan(self):
+        before = tool.remote_heads(self.root)
+        for stage in ("bundle-create", "restore-fetch", "strict-fsck"):
+            with self.subTest(stage=stage):
+                output = self.home / f"timed-out-{stage}"
+                with patch.object(tool.subprocess, "run", self.timeout_git_runner(stage)):
+                    with self.assertRaises(subprocess.TimeoutExpired):
+                        tool.plan_retirement(
+                            self.root, output, long_git_timeout_seconds=1,
+                        )
+                self.assertFalse((output / "plan.json").exists())
+                self.assertFalse((output / "SHA256SUMS").exists())
+                self.assertFalse(list(output.glob("independent-restore-*")))
+                self.assertEqual(tool.remote_heads(self.root), before)
+
+    def test_real_apply_fetch_timeout_never_deletes_refs(self):
+        _, digest = self.prepare()
+        before = tool.remote_heads(self.root)
+        with patch.object(tool.subprocess, "run", self.timeout_git_runner("origin-fetch")):
+            with self.assertRaises(subprocess.TimeoutExpired):
+                tool.apply_retirement(
+                    self.root, self.out, digest, long_git_timeout_seconds=1,
+                )
+        self.assertEqual(tool.remote_heads(self.root), before)
+        self.assertFalse((self.out / "receipt.json").exists())
+
+    def test_cli_records_explicit_long_timeout_for_plan_and_apply(self):
+        arguments = ["retirement", "plan", "--root", str(self.root),
+                     "--output", str(self.out), "--long-git-timeout-seconds", "901"]
+        with patch.object(sys, "argv", arguments), patch.dict(os.environ, {"GITHUB_OUTPUT": ""}):
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(tool.main(), 0)
+        plan = json.loads((self.out / "plan.json").read_text())
+        self.assertEqual(plan["longGitTimeoutSeconds"], 901)
+        arguments[1] = "apply"
+        arguments += ["--expected-plan-sha256", tool.sha256(self.out / "plan.json")]
+        with patch.object(sys, "argv", arguments):
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(tool.main(), 0)
+        receipt = json.loads((self.out / "receipt.json").read_text())
+        self.assertEqual(receipt["longGitTimeoutSeconds"], 901)
+        self.assertEqual(receipt["branchesDeleted"], ["merged"])
+
+    def test_cli_refuses_unbounded_or_nonpositive_timeouts_before_planning(self):
+        before = tool.remote_heads(self.root)
+        for value in ("0", "-1", "nan", "inf", "1.5"):
+            with self.subTest(value=value):
+                arguments = ["retirement", "plan", "--root", str(self.root),
+                             "--output", str(self.out), "--long-git-timeout-seconds", value]
+                with patch.object(sys, "argv", arguments), redirect_stderr(io.StringIO()):
+                    with self.assertRaises(SystemExit) as error:
+                        tool.main()
+                self.assertEqual(error.exception.code, 2)
+                self.assertFalse(self.out.exists())
+        self.assertEqual(tool.remote_heads(self.root), before)
 
 
 if __name__ == "__main__":

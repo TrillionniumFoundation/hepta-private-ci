@@ -16,6 +16,7 @@ REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
 REMOTE_URL = f"https://github.com/{REPOSITORY}.git"
 SCHEMA = "hepta.branch-retirement.v1"
 MAX_REMOTE_HEADS = 20_000
+DEFAULT_LONG_GIT_TIMEOUT_SECONDS = 7_200
 
 
 class RefSafetyError(RuntimeError):
@@ -25,10 +26,12 @@ class RefSafetyError(RuntimeError):
 def git(
     root: Path, *args: str, check: bool = True, input_text: str | None = None,
     env: dict[str, str] | None = None,
+    timeout_seconds: int = 300,
 ) -> subprocess.CompletedProcess[str]:
     result = subprocess.run(
         ["git", "-C", str(root), *args], capture_output=True, text=True,
-        encoding="utf-8", errors="surrogateescape", timeout=300, input=input_text, env=env,
+        encoding="utf-8", errors="surrogateescape", timeout=timeout_seconds,
+        input=input_text, env=env,
     )
     if check and result.returncode:
         raise RefSafetyError(f"git {args[0]} failed: {result.stderr[-4000:]}")
@@ -98,17 +101,26 @@ def remote_default(root: Path) -> str:
     raise RefSafetyError("Cannot identify the live remote default branch")
 
 
-def fetch_heads(root: Path) -> None:
-    git(root, "fetch", "--no-tags", "origin", "+refs/heads/*:refs/remotes/origin/*")
+def fetch_heads(
+    root: Path, *, long_git_timeout_seconds: int = DEFAULT_LONG_GIT_TIMEOUT_SECONDS,
+) -> None:
+    git(
+        root, "fetch", "--no-tags", "origin", "+refs/heads/*:refs/remotes/origin/*",
+        timeout_seconds=long_git_timeout_seconds,
+    )
 
 
-def verify_independent_backup(root: Path, bundle: Path, heads: dict[str, str]) -> dict[str, Any]:
+def verify_independent_backup(
+    root: Path, bundle: Path, heads: dict[str, str], *,
+    long_git_timeout_seconds: int = DEFAULT_LONG_GIT_TIMEOUT_SECONDS,
+) -> dict[str, Any]:
     """Prove frozen refs and their complete object graph restore without the source."""
     roots = "\n".join(sorted(set(heads.values()))) + "\n"
     source_env = dict(os.environ, GIT_NO_REPLACE_OBJECTS="1", GIT_NO_LAZY_FETCH="1")
     source_objects = set(git(
         root, "rev-list", "--objects", "--no-object-names", "--stdin",
         input_text=roots, env=source_env,
+        timeout_seconds=long_git_timeout_seconds,
     ).stdout.splitlines())
     isolated_env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
     isolated_env.update({
@@ -122,6 +134,7 @@ def verify_independent_backup(root: Path, bundle: Path, heads: dict[str, str]) -
         git(
             restored, "-c", "fetch.fsckObjects=true", "fetch", "--no-tags",
             "--no-write-fetch-head", str(bundle.resolve()), "+refs/*:refs/*", env=isolated_env,
+            timeout_seconds=long_git_timeout_seconds,
         )
         if any((restored / "objects" / "info" / name).exists()
                for name in ("alternates", "http-alternates")):
@@ -138,10 +151,14 @@ def verify_independent_backup(root: Path, bundle: Path, heads: dict[str, str]) -
         if any(restored_refs.get(f"refs/remotes/origin/{name}") != sha for name, sha in heads.items()):
             raise RefSafetyError("Independent backup restore does not match every frozen head")
         git(restored, "update-ref", "--no-deref", "HEAD", heads["main"], env=isolated_env)
-        git(restored, "fsck", "--full", "--strict", "--no-reflogs", env=isolated_env)
+        git(
+            restored, "fsck", "--full", "--strict", "--no-reflogs", env=isolated_env,
+            timeout_seconds=long_git_timeout_seconds,
+        )
         restored_objects = set(git(
             restored, "rev-list", "--objects", "--no-object-names", "--stdin",
             input_text=roots, env=isolated_env,
+            timeout_seconds=long_git_timeout_seconds,
         ).stdout.splitlines())
         if restored_objects != source_objects:
             raise RefSafetyError("Independent backup restore has a different reachable object graph")
@@ -161,12 +178,13 @@ def verify_independent_backup(root: Path, bundle: Path, heads: dict[str, str]) -
 def plan_retirement(
     root: Path, output: Path, *, preserve_branches: tuple[str, ...] = (),
     skip_unmerged_previews: bool = False,
+    long_git_timeout_seconds: int = DEFAULT_LONG_GIT_TIMEOUT_SECONDS,
 ) -> dict[str, Any]:
     remote_url = validated_remote_url(root)
     if git(root, "rev-parse", "--is-shallow-repository").stdout.strip() != "false":
         raise RefSafetyError("Full backup requires complete history; shallow repositories are refused")
     output.mkdir(parents=True, exist_ok=False)
-    fetch_heads(root)
+    fetch_heads(root, long_git_timeout_seconds=long_git_timeout_seconds)
     heads = remote_heads(root)
     default = remote_default(root)
     preserved = set(preserve_branches)
@@ -215,8 +233,14 @@ def plan_retirement(
     if remote_heads(root) != heads or remote_default(root) != default:
         raise RefSafetyError("Remote changed before backup; no cleanup authorized")
     bundle = output / "all-branches.bundle"
-    git(root, "bundle", "create", str(bundle.resolve()), "--all")
-    git(root, "bundle", "verify", str(bundle.resolve()))
+    git(
+        root, "bundle", "create", str(bundle.resolve()), "--all",
+        timeout_seconds=long_git_timeout_seconds,
+    )
+    git(
+        root, "bundle", "verify", str(bundle.resolve()),
+        timeout_seconds=long_git_timeout_seconds,
+    )
     bundled = {}
     for line in git(root, "bundle", "list-heads", str(bundle.resolve())).stdout.splitlines():
         sha, ref = line.split(" ", 1)
@@ -224,13 +248,16 @@ def plan_retirement(
     for name, sha in heads.items():
         if bundled.get(f"refs/remotes/origin/{name}") != sha:
             raise RefSafetyError("Backup does not contain every frozen branch")
-    backup_verification = verify_independent_backup(root, bundle, heads)
+    backup_verification = verify_independent_backup(
+        root, bundle, heads, long_git_timeout_seconds=long_git_timeout_seconds,
+    )
     plan = {
         "schema": SCHEMA, "repository": REPOSITORY,
         "remoteUrl": remote_url,
         "main": heads["main"], "defaultBranch": default, "branches": rows,
         "preserveBranches": sorted(preserved),
         "skipUnmergedPreviews": skip_unmerged_previews,
+        "longGitTimeoutSeconds": long_git_timeout_seconds,
         "bundleSha256": sha256(bundle), "backupVerified": True,
         "backupVerification": backup_verification,
         "allHeadsRetainedByMain": all(row["ancestorOfMain"] for row in rows),
@@ -312,7 +339,10 @@ def restore_original_heads(
     return after
 
 
-def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dict[str, Any]:
+def apply_retirement(
+    root: Path, output: Path, expected_plan_sha256: str, *,
+    long_git_timeout_seconds: int = DEFAULT_LONG_GIT_TIMEOUT_SECONDS,
+) -> dict[str, Any]:
     path = output / "plan.json"
     if sha256(path) != expected_plan_sha256:
         raise RefSafetyError("Plan digest mismatch")
@@ -335,8 +365,11 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
     ):
         raise RefSafetyError("Independent backup restoration proof is absent or does not match the plan")
     validated_remote_url(root, expected_url=plan["remoteUrl"])
-    git(root, "bundle", "verify", str(bundle.resolve()))
-    fetch_heads(root)
+    git(
+        root, "bundle", "verify", str(bundle.resolve()),
+        timeout_seconds=long_git_timeout_seconds,
+    )
+    fetch_heads(root, long_git_timeout_seconds=long_git_timeout_seconds)
     current = remote_heads(root)
     default = remote_default(root)
     preserved = set(plan.get("preserveBranches", []))
@@ -361,6 +394,7 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
     receipt: dict[str, Any] = {
         "schema": "hepta.branch-retirement-receipt.v1", "planSha256": expected_plan_sha256,
         "main": current["main"], "defaultBranch": default,
+        "longGitTimeoutSeconds": long_git_timeout_seconds,
         "requestedDeletions": [name for name, _ in deletions], "skipped": skipped,
         "branchesDeleted": [], "sourceChangesMade": False, "singleMainRefVerified": False,
     }
@@ -425,12 +459,28 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
     return receipt
 
 
+def positive_timeout_seconds(value: str) -> int:
+    seconds = int(value)
+    if seconds <= 0:
+        raise argparse.ArgumentTypeError("Timeout must be a positive number of seconds")
+    return seconds
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["plan", "apply"])
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--expected-plan-sha256")
+    parser.add_argument(
+        "--long-git-timeout-seconds", type=positive_timeout_seconds,
+        default=DEFAULT_LONG_GIT_TIMEOUT_SECONDS,
+        help=(
+            "Per-command timeout for full fetch, bundle creation/verification, independent "
+            "restore, strict fsck and object enumeration (default: %(default)s seconds); "
+            "expiry still aborts the operation"
+        ),
+    )
     parser.add_argument(
         "--preserve-branch", action="append", default=[],
         help="Additional exact branch to preserve; HIA names and source trees are always preserved",
@@ -447,6 +497,7 @@ def main() -> int:
         result = plan_retirement(
             args.root, args.output, preserve_branches=tuple(args.preserve_branch),
             skip_unmerged_previews=args.skip_unmerged_previews,
+            long_git_timeout_seconds=args.long_git_timeout_seconds,
         )
         print(json.dumps({"branches": len(result["branches"]), "main": result["main"]}))
         if os.environ.get("GITHUB_OUTPUT"):
@@ -457,7 +508,10 @@ def main() -> int:
             raise RefSafetyError("An independently retained plan digest is required")
         if args.preserve_branch:
             raise RefSafetyError("Additional preservation rules must be frozen when creating the plan")
-        result = apply_retirement(args.root, args.output, args.expected_plan_sha256)
+        result = apply_retirement(
+            args.root, args.output, args.expected_plan_sha256,
+            long_git_timeout_seconds=args.long_git_timeout_seconds,
+        )
         print(json.dumps(result))
     return 0
 
