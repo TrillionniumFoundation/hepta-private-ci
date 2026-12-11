@@ -21,6 +21,7 @@ import posixpath
 import re
 import subprocess
 import sys
+import tempfile
 import tomllib
 from dataclasses import dataclass
 from functools import lru_cache
@@ -48,6 +49,101 @@ def git(root: Path, *args: str) -> bytes:
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
     ).stdout
+
+
+class ExactTree:
+    """Read immutable blobs through one Git process for one exact tree.
+
+    Paths come from NUL-delimited ls-tree output. Only their validated object
+    IDs enter the line-delimited batch protocol, so unusual filenames and blob
+    payloads cannot become additional requests. No filters or worktree reads run.
+    """
+
+    def __init__(self, root: Path, revision: str):
+        if not OID.fullmatch(revision):
+            raise ValueError("revision must be an exact Git SHA")
+        self.root = root
+        self.revision = revision
+        self.entries: dict[str, tuple[str, str]] = {}
+        for record in git(root, "ls-tree", "-r", "-z", revision).split(b"\0"):
+            if not record:
+                continue
+            header, raw_path = record.split(b"\t", 1)
+            _mode, kind, object_id = header.decode("ascii").split()
+            if not OID.fullmatch(object_id):
+                raise ValueError("invalid exact-tree object identity")
+            path = raw_path.decode("utf-8")
+            if path in self.entries:
+                raise ValueError("duplicate exact-tree path")
+            self.entries[path] = (kind, object_id)
+        self.process = None
+        self.errors = None
+
+    def __enter__(self):
+        self.errors = tempfile.TemporaryFile()
+        try:
+            self.process = subprocess.Popen(
+                [
+                    "git",
+                    "--no-replace-objects",
+                    "-C",
+                    str(self.root),
+                    "cat-file",
+                    "--batch",
+                ],
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=self.errors,
+            )
+        except BaseException:
+            self.errors.close()
+            raise
+        return self
+
+    def __exit__(self, error_type, _error, _traceback):
+        try:
+            try:
+                self.process.stdin.close()
+            except BrokenPipeError:
+                pass
+            self.process.stdout.close()
+            returncode = self.process.wait()
+            self.errors.seek(0)
+            errors = self.errors.read()
+        finally:
+            self.errors.close()
+        if error_type is None and returncode:
+            raise subprocess.CalledProcessError(
+                returncode, self.process.args, stderr=errors
+            )
+
+    def read(self, path: str) -> bytes:
+        entry = self.entries.get(path)
+        if entry is None or entry[0] != "blob":
+            raise subprocess.CalledProcessError(
+                1,
+                ["git", "cat-file", f"{self.revision}:{path}"],
+                stderr=b"exact-tree path is not an available blob",
+            )
+        if self.process is None:
+            raise RuntimeError("exact-tree reader is not open")
+        object_id = entry[1]
+        try:
+            self.process.stdin.write(object_id.encode("ascii") + b"\n")
+            self.process.stdin.flush()
+        except BrokenPipeError as error:
+            raise subprocess.CalledProcessError(
+                1, self.process.args, stderr=b"Git batch reader stopped"
+            ) from error
+        header = self.process.stdout.readline(128)
+        match = re.fullmatch(rb"([0-9a-f]{40}) blob ([0-9]+)\n", header)
+        if match is None or match[1].decode("ascii") != object_id:
+            raise ValueError("Git batch response differs from the exact-tree blob")
+        size = int(match[2])
+        payload = self.process.stdout.read(size)
+        if len(payload) != size or self.process.stdout.read(1) != b"\n":
+            raise ValueError("incomplete Git batch blob")
+        return payload
 
 
 @dataclass(frozen=True)
@@ -225,6 +321,8 @@ def embedded_inputs(
     revision: str,
     owners: dict[str, str],
     source_inputs: frozenset[tuple[str, str]] = frozenset(),
+    *,
+    tree: ExactTree | None = None,
 ):
     """Read exact-tree includes without executing candidate build scripts.
 
@@ -234,11 +332,10 @@ def embedded_inputs(
     and byte payloads are not parsed as Rust. Comments may over-select. Both old
     and new graphs retain removed edges. Cycles are bounded by (path, owner).
     """
-    tracked = set(
-        git(root, "ls-tree", "-r", "--name-only", "-z", revision)
-        .decode("utf-8")
-        .split("\0")
-    )
+    if tree is None:
+        with ExactTree(root, revision) as reader:
+            return embedded_inputs(root, revision, owners, source_inputs, tree=reader)
+    tracked = set(tree.entries)
     result = subprocess.run(
         [
             "git",
@@ -281,7 +378,7 @@ def embedded_inputs(
     @lru_cache(maxsize=None)
     def references(path: str):
         try:
-            text = git(root, "show", f"{revision}:{path}").decode("utf-8")
+            text = tree.read(path).decode("utf-8")
         except (subprocess.CalledProcessError, UnicodeDecodeError):
             # A comment can mention a nonexistent fragment. Preserve unknown
             # input dependence instead of either breaking unrelated prose work
@@ -338,17 +435,16 @@ def embedded_inputs(
 
 
 def graph(root: Path, revision: str) -> Graph:
-    if not OID.fullmatch(revision):
-        raise ValueError("revision must be an exact Git SHA")
-    paths = set(
-        git(root, "ls-tree", "-r", "--name-only", "-z", revision)
-        .decode("utf-8")
-        .split("\0")
-    )
+    with ExactTree(root, revision) as tree:
+        return _graph(root, revision, tree)
+
+
+def _graph(root: Path, revision: str, tree: ExactTree) -> Graph:
+    paths = set(tree.entries)
 
     @lru_cache(maxsize=None)
     def load(path: str) -> dict:
-        return tomllib.loads(git(root, "show", f"{revision}:{path}").decode("utf-8"))
+        return tomllib.loads(tree.read(path).decode("utf-8"))
 
     root_manifest = load(f"{WORKSPACE}/Cargo.toml")
     workspace = root_manifest["workspace"]
@@ -434,7 +530,7 @@ def graph(root: Path, revision: str) -> Graph:
     # semantics. Keep the conservative escape hatch instead of guessing.
     conservative = bool(root_manifest.get("replace"))
     source_inputs = cargo_source_inputs(manifests, owners)
-    inputs, opaque = embedded_inputs(root, revision, owners, source_inputs)
+    inputs, opaque = embedded_inputs(root, revision, owners, source_inputs, tree=tree)
     # Build scripts are programs, not just include! declarations. They can read
     # an input under another Cargo owner's directory, even without an include
     # macro. Do not execute them or trust candidate-declared input lists while
