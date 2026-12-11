@@ -165,6 +165,7 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
         self,
     ) -> None:
         self.env.update(
+            GITHUB_ACTIONS="true",
             GITHUB_REPOSITORY="TrillionniumFoundation/hepta-private-ci",
             BUILDBUDDY_API_KEY="recording-probe-key",
             # These simulated Unix configurations still start in Git Bash on
@@ -190,7 +191,7 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
                 self.assertEqual(len(calls), 1)
                 args = calls[0]
                 self.assertIn(f"--config={config}", args)
-                self.assertIn("--config=buildbuddy-generic", args)
+                self.assertIn("--config=buildbuddy-generic-native", args)
                 self.assertNotIn("--config=buildbuddy-generic-rbe", args)
                 self.assertNotIn("--jobs=128", args)
                 self.assertIn("--jobs=HOST_CPUS", args)
@@ -205,6 +206,29 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
                 self.assertEqual(len(calls), 1)
                 self.assertIn("--jobs=4", calls[0])
                 self.assertNotIn("--jobs=HOST_CPUS", calls[0])
+
+    def test_private_native_failure_returns_once_without_retry(self) -> None:
+        self.env.update(
+            GITHUB_ACTIONS="true",
+            GITHUB_REPOSITORY="TrillionniumFoundation/hepta-private-ci",
+            BUILDBUDDY_API_KEY="recording-probe-key",
+            BAZEL_PROBE_FAIL="1",
+            # The simulated Linux lane still starts in Git Bash on Windows.
+            # Keep Bazel labels intact when that shell launches native tools.
+            MSYS2_ARG_CONV_EXCL="//",
+        )
+        for runner in ("Linux", "Windows"):
+            with self.subTest(runner=runner):
+                self.log.unlink(missing_ok=True)
+                self.env["RUNNER_OS"] = runner
+                result, calls = self.run_wrapper("--", "test", "--", "//fake:target")
+                self.assertEqual(result.returncode, 37, result.stdout + result.stderr)
+                self.assertEqual(len(calls), 1)
+                self.assertIn("--config=buildbuddy-generic-native", calls[0])
+                self.assertEqual(
+                    calls[0][calls[0].index("--") + 1 :], ["//fake:target"]
+                )
+                self.assertIn("undefined symbol: __stack_chk_fail", result.stdout)
 
     def test_keyless_cross_uses_msvc_exec_and_gnullvm_target(self) -> None:
         result, calls = self.run_wrapper(
