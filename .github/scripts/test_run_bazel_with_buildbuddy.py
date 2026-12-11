@@ -433,11 +433,23 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                     run_bazel_with_buildbuddy, "run_with_generic_cache"
                 ) as retry,
                 mock.patch.object(os, "execvpe") as execute,
+                mock.patch.object(
+                    subprocess, "run", return_value=SimpleNamespace(returncode=0)
+                ) as run_native,
                 mock.patch.object(sys, "stderr", io.StringIO()),
             ):
-                run_bazel_with_buildbuddy.main()
+                if os.name == "nt":
+                    with self.assertRaises(SystemExit) as result:
+                        run_bazel_with_buildbuddy.main()
+                    self.assertEqual(result.exception.code, 0)
+                    command = run_native.call_args.args[0]
+                    execute.assert_not_called()
+                else:
+                    run_bazel_with_buildbuddy.main()
+                    command = execute.call_args.args[1]
+                    run_native.assert_not_called()
                 retry.assert_not_called()
-                self.assertIn(option, execute.call_args.args[1])
+                self.assertIn(option, command)
 
     def test_main_preserves_spaced_argument_and_child_exit_status(self) -> None:
         spaced_arg = (
