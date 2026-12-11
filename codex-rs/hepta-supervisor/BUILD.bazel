@@ -1,7 +1,14 @@
-load("//:defs.bzl", "codex_rust_crate")
+load("@crates//:data.bzl", "DEP_DATA")
+load("@crates//:defs.bzl", "RESOLVED_PLATFORMS", "all_crate_deps")
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test")
+load("//:defs.bzl", "WINDOWS_RUSTC_LINK_FLAGS", "codex_rust_crate", "workspace_root_test")
+load("//bazel/rules:crate_aliases.bzl", "crate_aliases")
 
 codex_rust_crate(
     name = "hepta-supervisor",
+    binary_library_targets = {
+        "hepta-supervisor-production-caller": ":hepta-supervisor-production-authority-lib",
+    },
     crate_name = "codex_hepta_supervisor",
     # This target serially exercises two- and five-pair process fleets.
     # The five-minute default has cut off real adoption on macOS ARM.
@@ -10,6 +17,171 @@ codex_rust_crate(
         "hepta-supervisor-supervisor_hol_qualification-test": "long",
     },
     test_data_extra = glob(["fixtures/robrix-control-v2/**"]),
+)
+
+# Feature variants are explicit: the ordinary product library and sibling
+# binaries retain their default feature set.
+_CRATE_DATA = DEP_DATA[package_name()]
+
+_LIB_SOURCES = glob(
+    ["src/**/*.rs"],
+    exclude = _CRATE_DATA["binaries"].values(),
+)
+
+_QUALIFICATION_FEATURES = [
+    "qualification",
+    "production-authority",
+]
+
+_UNIX_ONLY = select({
+    "@platforms//os:windows": ["@platforms//:incompatible"],
+    "//conditions:default": [],
+})
+
+rust_library(
+    name = "hepta-supervisor-production-authority-lib",
+    srcs = _LIB_SOURCES,
+    aliases = crate_aliases(_CRATE_DATA, RESOLVED_PLATFORMS),
+    crate_features = ["production-authority"],
+    crate_name = "codex_hepta_supervisor",
+    crate_root = "src/lib.rs",
+    edition = "2024",
+    rustc_env = {"BAZEL_PACKAGE": package_name()},
+    visibility = ["//visibility:private"],
+    deps = all_crate_deps(),
+)
+
+rust_library(
+    name = "hepta-supervisor-qualification-lib",
+    testonly = True,
+    srcs = _LIB_SOURCES,
+    aliases = crate_aliases(_CRATE_DATA, RESOLVED_PLATFORMS),
+    crate_features = _QUALIFICATION_FEATURES,
+    crate_name = "codex_hepta_supervisor",
+    crate_root = "src/lib.rs",
+    edition = "2024",
+    rustc_env = {"BAZEL_PACKAGE": package_name()},
+    visibility = ["//visibility:private"],
+    deps = all_crate_deps(),
+)
+
+# Compile the metrics CLI under the same explicit features without enabling
+# metrics or production authority in the ordinary hepta-supervisord binary.
+rust_binary(
+    name = "hepta-supervisord-qualification-bin",
+    testonly = True,
+    srcs = glob(["src/**/*.rs"]),
+    aliases = crate_aliases(_CRATE_DATA, RESOLVED_PLATFORMS),
+    crate_features = _QUALIFICATION_FEATURES,
+    crate_name = "hepta_supervisord",
+    crate_root = "src/main.rs",
+    edition = "2024",
+    rustc_env = {
+        "BAZEL_PACKAGE": package_name(),
+        "CARGO_BIN_NAME": "hepta-supervisord",
+    },
+    target_compatible_with = _UNIX_ONLY,
+    visibility = ["//visibility:private"],
+    deps = [":hepta-supervisor-qualification-lib"] + all_crate_deps(),
+)
+
+rust_test(
+    name = "hepta-supervisor-qualification-unit-tests-bin",
+    aliases = crate_aliases(
+        _CRATE_DATA,
+        RESOLVED_PLATFORMS,
+        normal = True,
+        normal_dev = True,
+    ),
+    crate = ":hepta-supervisor-qualification-lib",
+    crate_features = _QUALIFICATION_FEATURES,
+    data = glob(["fixtures/robrix-control-v2/**"]),
+    rustc_env = {"BAZEL_PACKAGE": package_name()},
+    rustc_flags = WINDOWS_RUSTC_LINK_FLAGS + [
+        "--remap-path-prefix=../codex-rs=",
+        "--remap-path-prefix=codex-rs=",
+    ],
+    tags = ["manual"],
+    visibility = ["//visibility:private"],
+    deps = all_crate_deps(
+        normal = True,
+        normal_dev = True,
+    ),
+)
+
+workspace_root_test(
+    name = "hepta-supervisor-qualification-unit-tests",
+    test_bin = ":hepta-supervisor-qualification-unit-tests-bin",
+    workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
+)
+
+rust_test(
+    name = "hepta-supervisor-control-plane-qualification-test-bin",
+    srcs = ["tests/qualification_256.rs"],
+    aliases = crate_aliases(
+        _CRATE_DATA,
+        RESOLVED_PLATFORMS,
+        normal = True,
+        normal_dev = True,
+    ),
+    crate_features = _QUALIFICATION_FEATURES,
+    crate_name = "supervisor_control_plane_qualification",
+    crate_root = "tests/qualification_256.rs",
+    edition = "2024",
+    rustc_env = {"BAZEL_PACKAGE": package_name()},
+    rustc_flags = WINDOWS_RUSTC_LINK_FLAGS,
+    tags = ["manual"],
+    target_compatible_with = _UNIX_ONLY,
+    visibility = ["//visibility:private"],
+    deps = [":hepta-supervisor-qualification-lib"] + all_crate_deps(
+        normal = True,
+        normal_dev = True,
+    ),
+)
+
+workspace_root_test(
+    name = "hepta-supervisor-control-plane-qualification-test",
+    target_compatible_with = _UNIX_ONLY,
+    test_bin = ":hepta-supervisor-control-plane-qualification-test-bin",
+    workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
+)
+
+rust_test(
+    name = "hepta-supervisor-production-caller-feature-test-bin",
+    srcs = ["tests/production_caller.rs"],
+    aliases = crate_aliases(
+        _CRATE_DATA,
+        RESOLVED_PLATFORMS,
+        normal = True,
+        normal_dev = True,
+    ),
+    crate_features = ["production-authority"],
+    crate_name = "supervisor_production_caller_feature",
+    crate_root = "tests/production_caller.rs",
+    data = [":hepta-supervisor-production-caller"],
+    edition = "2024",
+    rustc_env = {
+        "BAZEL_PACKAGE": package_name(),
+        "CARGO_BIN_EXE_hepta-supervisor-production-caller": "$(rlocationpath :hepta-supervisor-production-caller)",
+    },
+    rustc_flags = WINDOWS_RUSTC_LINK_FLAGS,
+    tags = ["manual"],
+    target_compatible_with = _UNIX_ONLY,
+    visibility = ["//visibility:private"],
+    deps = [":hepta-supervisor-production-authority-lib"] + all_crate_deps(
+        normal = True,
+        normal_dev = True,
+    ),
+)
+
+workspace_root_test(
+    name = "hepta-supervisor-production-caller-feature-test",
+    runfile_env = {
+        ":hepta-supervisor-production-caller": "CARGO_BIN_EXE_hepta-supervisor-production-caller",
+    },
+    target_compatible_with = _UNIX_ONLY,
+    test_bin = ":hepta-supervisor-production-caller-feature-test-bin",
+    workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
 )
 
 # Caller evidence inspected by the Hepta contracts tests.
