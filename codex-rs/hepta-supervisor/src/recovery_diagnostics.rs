@@ -312,9 +312,9 @@ mod tests {
             H7H89ProductionTransition::Upgrade,
             "release-v1",
             "release-v2",
-            3,
-            7,
-            11,
+            /*expected_control_revision*/ 3,
+            /*expected_lifecycle_generation*/ 7,
+            /*authority_epoch*/ 11,
             SignedIntentStatus::RecoveryRequired,
         )
         .expect("intent");
@@ -324,10 +324,10 @@ mod tests {
             "release-v1",
             "release-v2",
             Some("release-v1".to_string()),
-            None,
-            None,
-            4,
-            7,
+            /*source_binding*/ None,
+            /*target_binding*/ None,
+            /*expected_release_state_generation*/ 4,
+            /*expected_lifecycle_generation*/ 7,
         )
         .expect("transaction")
         .with_authority(intent.grant_sha256.clone(), intent.authority_epoch)
@@ -398,10 +398,10 @@ mod tests {
             "release-v1",
             "release-v2",
             Some("release-v1".to_string()),
-            None,
-            None,
-            4,
-            7,
+            /*source_binding*/ None,
+            /*target_binding*/ None,
+            /*expected_release_state_generation*/ 4,
+            /*expected_lifecycle_generation*/ 7,
         )
         .expect("unsigned transaction")
         .with_phase(ReleaseTransactionPhase::RecoveryRequired)

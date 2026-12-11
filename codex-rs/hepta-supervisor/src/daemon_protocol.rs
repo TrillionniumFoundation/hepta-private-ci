@@ -504,7 +504,10 @@ mod tests {
 
     #[test]
     fn exact_v2_mutation_request_json_is_frozen() {
-        let request = SupervisordRequest::new(41, SupervisordMethod::Restart { fence: fence() });
+        let request = SupervisordRequest::new(
+            /*request_id*/ 41,
+            SupervisordMethod::Restart { fence: fence() },
+        );
         let encoded = serde_json::to_string(&request).expect("serialize request");
         assert_eq!(
             encoded,
@@ -521,7 +524,7 @@ mod tests {
     #[test]
     fn exact_v2_upgrade_and_success_payload_json_are_frozen() {
         let request = SupervisordRequest::new(
-            42,
+            /*request_id*/ 42,
             SupervisordMethod::Upgrade {
                 fence: fence(),
                 release_id: ReleaseId::parse("agentd-v2").expect("fixed release"),
@@ -646,7 +649,10 @@ mod tests {
 
     #[test]
     fn request_validation_rejects_schema_identity_and_incoherent_fences() {
-        let mut request = SupervisordRequest::new(1, SupervisordMethod::Drain { fence: fence() });
+        let mut request = SupervisordRequest::new(
+            /*request_id*/ 1,
+            SupervisordMethod::Drain { fence: fence() },
+        );
         assert_eq!(request.validate(), Ok(()));
         request.schema_version = 1;
         assert_eq!(
@@ -663,7 +669,11 @@ mod tests {
         let mut incoherent = fence();
         incoherent.runtime_generation = None;
         assert_eq!(
-            SupervisordRequest::new(2, SupervisordMethod::Drain { fence: incoherent }).validate(),
+            SupervisordRequest::new(
+                /*request_id*/ 2,
+                SupervisordMethod::Drain { fence: incoherent }
+            )
+            .validate(),
             Err(SupervisordRequestValidationError::InvalidRequest)
         );
     }
@@ -671,7 +681,7 @@ mod tests {
     #[test]
     fn strict_wire_rejects_unknown_fields_and_bad_typed_identities() {
         let valid = serde_json::to_value(SupervisordRequest::new(
-            7,
+            /*request_id*/ 7,
             SupervisordMethod::Restart { fence: fence() },
         ))
         .expect("serialize request");
@@ -697,7 +707,7 @@ mod tests {
         }
 
         let mut bad_release = serde_json::to_value(SupervisordRequest::new(
-            8,
+            /*request_id*/ 8,
             SupervisordMethod::Upgrade {
                 fence: fence(),
                 release_id: ReleaseId::parse("agentd-v2").expect("fixed release"),

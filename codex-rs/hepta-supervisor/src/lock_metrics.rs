@@ -88,9 +88,9 @@ impl Histogram {
             count,
             total_nanos: self.total_nanos.load(Ordering::Relaxed),
             max_nanos: self.max_nanos.load(Ordering::Relaxed),
-            p50_upper_bound_nanos: quantile_upper_bound(&buckets, count, 50),
-            p95_upper_bound_nanos: quantile_upper_bound(&buckets, count, 95),
-            p99_upper_bound_nanos: quantile_upper_bound(&buckets, count, 99),
+            p50_upper_bound_nanos: quantile_upper_bound(&buckets, count, /*percentile*/ 50),
+            p95_upper_bound_nanos: quantile_upper_bound(&buckets, count, /*percentile*/ 95),
+            p99_upper_bound_nanos: quantile_upper_bound(&buckets, count, /*percentile*/ 99),
         }
     }
 }

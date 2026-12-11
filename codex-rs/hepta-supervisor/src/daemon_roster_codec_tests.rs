@@ -4,7 +4,7 @@ use std::io::Write;
 
 #[test]
 fn byte_admission_preserves_the_prior_buffer_on_rejection() -> std::io::Result<()> {
-    let mut output = BoundedBytes::new(9);
+    let mut output = BoundedBytes::new(/*limit*/ 9);
     output.write_all(b"ordinary")?;
     assert!(output.write_all(b"xx").is_err());
     assert_eq!(output.bytes, b"ordinary");

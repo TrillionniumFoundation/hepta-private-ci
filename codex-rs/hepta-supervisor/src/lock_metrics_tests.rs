@@ -18,7 +18,7 @@ fn histogram_quantiles_are_bounded_and_monotone() {
 
 #[tokio::test]
 async fn guard_records_wait_and_hold_for_each_class() {
-    let mutex = InstrumentedMutex::new(0_u64);
+    let mutex = InstrumentedMutex::new(/*value*/ 0_u64);
     {
         let mut guard = mutex.lock(SupervisorLockClass::Mutation).await;
         *guard += 1;

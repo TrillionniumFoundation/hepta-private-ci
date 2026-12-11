@@ -40,9 +40,9 @@ fn intent(status: SignedIntentStatus) -> Result<SignedSupervisorIntent> {
         H7H89ProductionTransition::Upgrade,
         "release-v1",
         "release-v2",
-        1,
-        2,
-        3,
+        /*expected_control_revision*/ 1,
+        /*expected_lifecycle_generation*/ 2,
+        /*authority_epoch*/ 3,
         status,
     )?)
 }
@@ -54,12 +54,15 @@ fn transaction(phase: ReleaseTransactionPhase) -> Result<DurableReleaseTransacti
         "release-v1",
         "release-v2",
         Some("release-v1".to_string()),
-        None,
-        None,
-        1,
-        2,
+        /*source_binding*/ None,
+        /*target_binding*/ None,
+        /*expected_release_state_generation*/ 1,
+        /*expected_lifecycle_generation*/ 2,
     )?
-    .with_authority(Sha256Digest::for_bytes(b"durability-grant"), 3)?
+    .with_authority(
+        Sha256Digest::for_bytes(b"durability-grant"),
+        /*authority_epoch*/ 3,
+    )?
     .with_phase(phase)?)
 }
 
@@ -69,7 +72,7 @@ fn lease() -> Result<ProcessLease> {
         agent_id: agent()?,
         spawn_generation: 1,
         release_id: ReleaseId::parse("release-v1")?,
-        identity: ProcessIdentity::new(55, "durability-process")?,
+        identity: ProcessIdentity::new(/*system_id*/ 55, "durability-process")?,
     })
 }
 
@@ -172,7 +175,7 @@ fn release_transaction_and_restart_record_never_report_success_without_durabilit
         with_qualification_fault("restart_journal.file_write", ErrorKind::StorageFull, || {
             claim_restart(
                 restart_dir.path(),
-                3,
+                /*maximum_attempts*/ 3,
                 Duration::from_secs(300),
                 Duration::from_millis(10),
             )
@@ -193,7 +196,7 @@ fn release_transaction_and_restart_record_never_report_success_without_durabilit
 
     claim_restart(
         restart_dir.path(),
-        3,
+        /*maximum_attempts*/ 3,
         Duration::from_secs(300),
         Duration::from_millis(10),
     )
@@ -202,13 +205,13 @@ fn release_transaction_and_restart_record_never_report_success_without_durabilit
     let rename = with_qualification_fault("restart_journal.rename", ErrorKind::Other, || {
         claim_restart(
             restart_dir.path(),
-            3,
+            /*maximum_attempts*/ 3,
             Duration::from_secs(300),
             Duration::from_millis(10),
         )
     });
     assert!(rename.is_err());
-    let recovered = recover_restart_budget(restart_dir.path(), 3)
+    let recovered = recover_restart_budget(restart_dir.path(), /*maximum_attempts*/ 3)
         .expect("read predecessor")
         .expect("previously completed budget");
     assert_eq!(recovered.attempts, 1);

@@ -79,7 +79,7 @@ async fn two_hundred_fifty_six_agent_control_plane_records_lock_latency() -> any
 
     let client = SupervisordClient::new(socket.clone())?;
     assert_eq!(client.health().await?.registered_agents, 256);
-    assert_eq!(client.roster(256).await?.len(), 256);
+    assert_eq!(client.roster(/*limit*/ 256).await?.len(), 256);
 
     for chunk in agents.chunks(32) {
         let mut reads = JoinSet::new();

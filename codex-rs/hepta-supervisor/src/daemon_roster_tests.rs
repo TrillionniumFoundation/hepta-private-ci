@@ -18,19 +18,25 @@ fn response(payload: SupervisordPayload, request_id: u64) -> SupervisordResponse
 
 #[test]
 fn legacy_roster_request_and_small_response_bytes_are_unchanged() -> TestResult {
-    let request = SupervisordRequest::new(9, SupervisordMethod::Roster { limit: 1 });
+    let request = SupervisordRequest::new(
+        /*request_id*/ 9,
+        SupervisordMethod::Roster { limit: 1 },
+    );
     assert_eq!(
         serde_json::to_string(&request)?,
         r#"{"schema_version":2,"request_id":9,"method":{"type":"roster","limit":1}}"#
     );
-    let empty = response(SupervisordPayload::Roster { agents: Vec::new() }, 9);
+    let empty = response(
+        SupervisordPayload::Roster { agents: Vec::new() },
+        /*request_id*/ 9,
+    );
     assert_eq!(encode_response(&empty)?,
         b"{\"schema_version\":2,\"request_id\":9,\"payload\":{\"type\":\"roster\",\"agents\":[]}}\n");
     let small = response(
         SupervisordPayload::Roster {
-            agents: statuses(1)?,
+            agents: statuses(/*count*/ 1)?,
         },
-        10,
+        /*request_id*/ 10,
     );
     let mut previous_encoding = serde_json::to_vec(&small)?;
     previous_encoding.push(b'\n');
@@ -40,12 +46,12 @@ fn legacy_roster_request_and_small_response_bytes_are_unchanged() -> TestResult 
 
 #[test]
 fn ordinary_256_roster_pages_preserve_every_item_and_the_real_frame_bound() -> TestResult {
-    let original = statuses(256)?;
+    let original = statuses(/*count*/ 256)?;
     let legacy = response(
         SupervisordPayload::Roster {
             agents: original.clone(),
         },
-        10,
+        /*request_id*/ 10,
     );
     let wire = encode_response(&legacy)?;
     let decoded: SupervisordResponse = serde_json::from_slice(&wire)?;
@@ -60,7 +66,12 @@ fn ordinary_256_roster_pages_preserve_every_item_and_the_real_frame_bound() -> T
     loop {
         pages += 1;
         assert!(pages <= crate::daemon_protocol::MAX_SUPERVISORD_ROSTER_PAGE_REQUESTS);
-        let payload = page_from_statuses(&epoch()?, 256, cursor.as_ref(), original.clone())?;
+        let payload = page_from_statuses(
+            &epoch()?,
+            /*limit*/ 256,
+            cursor.as_ref(),
+            original.clone(),
+        )?;
         let expected = payload.clone();
         let wire = encode_response(&response(payload, 10 + pages as u64))?;
         assert!(wire.len() as u64 <= MAX_SUPERVISORD_CONTROL_FRAME_BYTES);
@@ -96,9 +107,17 @@ fn ordinary_256_roster_pages_preserve_every_item_and_the_real_frame_bound() -> T
 
 #[test]
 fn stable_snapshot_can_continue_but_a_real_status_change_cannot() -> TestResult {
-    let original = statuses(5)?;
-    let payload = page_from_statuses(&epoch()?, 5, /*cursor*/ None, original.clone())?;
-    let wire = encode_with_limit(&response(payload, 1), 2_500)?;
+    let original = statuses(/*count*/ 5)?;
+    let payload = page_from_statuses(
+        &epoch()?,
+        /*limit*/ 5,
+        /*cursor*/ None,
+        original.clone(),
+    )?;
+    let wire = encode_with_limit(
+        &response(payload, /*request_id*/ 1),
+        /*frame_limit*/ 2_500,
+    )?;
     let page: SupervisordResponse = serde_json::from_slice(&wire)?;
     let SupervisordPayload::RosterPage {
         next_cursor: Some(cursor),
@@ -108,21 +127,29 @@ fn stable_snapshot_can_continue_but_a_real_status_change_cannot() -> TestResult 
         return Err(std::io::Error::other("fixture expected a continuation").into());
     };
     assert!(matches!(
-        page_from_statuses(&epoch()?, 5, Some(&cursor), original.clone())?,
+        page_from_statuses(&epoch()?, /*limit*/ 5, Some(&cursor), original.clone())?,
         SupervisordPayload::RosterPage { .. }
     ));
     let mut changed = original;
     changed[4].lifecycle_generation = 2;
     changed[4].control_fence.lifecycle_generation = 2;
-    let result = page_from_statuses(&epoch()?, 5, Some(&cursor), changed)?;
+    let result = page_from_statuses(&epoch()?, /*limit*/ 5, Some(&cursor), changed)?;
     assert!(matches!(result, SupervisordPayload::Error { code, .. } if code == "roster_changed"));
     Ok(())
 }
 
 #[test]
 fn one_item_that_cannot_fit_has_a_bounded_explicit_error() -> TestResult {
-    let payload = page_from_statuses(&epoch()?, 1, /*cursor*/ None, statuses(1)?)?;
-    let wire = encode_with_limit(&response(payload, 1), 512)?;
+    let payload = page_from_statuses(
+        &epoch()?,
+        /*limit*/ 1,
+        /*cursor*/ None,
+        statuses(/*count*/ 1)?,
+    )?;
+    let wire = encode_with_limit(
+        &response(payload, /*request_id*/ 1),
+        /*frame_limit*/ 512,
+    )?;
     assert!(wire.len() <= 512);
     let decoded: SupervisordResponse = serde_json::from_slice(&wire)?;
     assert!(
