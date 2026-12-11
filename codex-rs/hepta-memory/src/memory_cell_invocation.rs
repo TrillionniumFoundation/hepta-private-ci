@@ -25,6 +25,8 @@ pub struct MemoryCellAdmissionV1 {
     claim: MemoryCellSourceClaimV1,
     binding: MemoryCellSourceBindingV1,
     lease_id: String,
+    generation: u64,
+    fencing_token: String,
     occurrence: String,
 }
 
@@ -116,6 +118,8 @@ impl ProductionDurableWriter {
             claim: claim.clone(),
             binding,
             lease_id: self.lease_id().to_string(),
+            generation: self.generation(),
+            fencing_token: self.lease.fencing_token().to_string(),
             occurrence,
         })
     }
@@ -202,7 +206,11 @@ impl ProductionDurableWriter {
         tx: &mut Transaction<'_, Sqlite>,
         admission: &MemoryCellAdmissionV1,
     ) -> Result<(), MemoryCellSourceError> {
-        if self.lease_id() != admission.lease_id {
+        // A lease id survives takeover; an admission stays with its original fence.
+        if self.lease_id() != admission.lease_id
+            || self.generation() != admission.generation
+            || self.lease.fencing_token() != admission.fencing_token
+        {
             return Err(MemoryCellSourceError::Invalid("admission owner changed"));
         }
         let payload = serde_json::to_string(&admission.binding)
