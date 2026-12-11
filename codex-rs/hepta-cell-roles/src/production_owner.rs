@@ -718,11 +718,9 @@ impl CellProductionOwnerV1 for InMemoryCellProductionOwnerV1 {
             generation: self.definition.generation,
             predecessor_digest: step.state_predecessor_digest,
             successor_digest: step.state_successor_digest,
-            checkpoint_digest: Digest32::of_parts(&[
-                b"hepta.cell-role.in-memory.checkpoint.v1",
-                step.state_successor_digest.as_array(),
-                self.artifact.state_checkpoint_digest.as_array(),
-            ]),
+            // This in-memory owner addresses a committed checkpoint by its
+            // state digest, matching restore_state and recovery_receipt.
+            checkpoint_digest: step.state_successor_digest,
             step_receipt_digest: step_digest,
             committed: true,
             authority: AuthorityPosture::DENY_ALL,
@@ -926,9 +924,7 @@ impl RoleQualificationOwnerV1 for InMemoryCellProductionOwnerV1 {
         let rollback = if kind == RoleQualificationFaultKindV1::Rollback {
             self.rollback()
                 .map(|receipt| receipt.content_digest())
-                .unwrap_or_else(|_| {
-                    Digest32::of_parts(&[b"hepta.cell-role.rollback.unavailable.v1"])
-                })
+                .map_err(|_| RoleQualificationOwnerErrorV1::FaultUnavailable)?
         } else {
             Digest32::of_parts(&[
                 b"hepta.cell-role.rollback.not-requested.v1",
@@ -1040,6 +1036,10 @@ mod tests {
         let commit = owner.commit_successor_state(&step).expect("commit");
         assert!(commit.committed);
         assert_eq!(owner.phase(), CellProductionPhaseV1::Ready);
+        let restored = owner
+            .restore_state(commit.checkpoint_digest)
+            .expect("restore committed checkpoint");
+        assert_eq!(restored.checkpoint_digest, commit.checkpoint_digest);
         assert!(owner.replay(&step).expect("replay").matched);
         assert!(owner.recover_restart().expect("restart").recovered);
         let rollback = owner.rollback().expect("rollback");
@@ -1063,6 +1063,10 @@ mod tests {
             artifact.origin,
             RoleQualificationEvidenceOriginV1::RepositoryQualification
         );
+        assert!(matches!(
+            owner.exercise_fault(RoleQualificationFaultKindV1::Rollback),
+            Err(RoleQualificationOwnerErrorV1::FaultUnavailable)
+        ));
         let step = RoleQualificationOwnerV1::step(&mut owner, digest(41)).expect("step");
         assert_eq!(step.state_predecessor_digest, digest(35));
         let fault = owner
