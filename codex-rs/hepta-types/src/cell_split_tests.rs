@@ -1,4 +1,6 @@
 use super::*;
+use pretty_assertions::assert_eq;
+use pretty_assertions::assert_ne;
 
 fn id(value: &str) -> StableId {
     StableId::new(value).expect("valid test id")
