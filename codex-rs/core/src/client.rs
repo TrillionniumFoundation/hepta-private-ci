@@ -1994,7 +1994,13 @@ impl ModelClientSession {
                 .await
                 .map_err(model_provider_policy_error)?;
                 let ephemeral_binding = ephemeral_input.map(|prepared| {
-                    let (item, binding, final_use_guard) = prepared.into_parts();
+                    let (mut item, binding, final_use_guard) = prepared.into_parts();
+                    // Newly rendered fragments follow the same provider metadata
+                    // policy as the base request before its wire binding is finalized.
+                    self.client.prepare_response_items_for_request(
+                        std::slice::from_mut(&mut item),
+                        &client_setup.api_provider,
+                    );
                     ephemeral_final_use_guard = final_use_guard;
                     let request = effective_request.get_or_insert_with(|| request.clone());
                     request.prompt_cache_key = None;

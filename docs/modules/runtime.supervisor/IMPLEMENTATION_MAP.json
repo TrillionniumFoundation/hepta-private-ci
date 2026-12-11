@@ -43,7 +43,8 @@
       "operation": "start_instance",
       "nativeSymbol": "pub fn start(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "15e5832a642b71c7758bf0916da249b384f06e61"
     },
     {
       "designOperation": "observe_health",
@@ -71,7 +72,8 @@
       "operation": "observe_health",
       "nativeSymbol": "pub fn tick(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "15e5832a642b71c7758bf0916da249b384f06e61"
     },
     {
       "designOperation": "drain",
@@ -99,7 +101,8 @@
       "operation": "drain",
       "nativeSymbol": "pub fn drain(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "15e5832a642b71c7758bf0916da249b384f06e61"
     },
     {
       "designOperation": "stop_instance",
@@ -122,7 +125,8 @@
       "operation": "stop_instance",
       "nativeSymbol": "pub fn stop(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "15e5832a642b71c7758bf0916da249b384f06e61"
     },
     {
       "designOperation": "kill_instance",
@@ -145,7 +149,8 @@
       "operation": "kill_instance",
       "nativeSymbol": "pub fn kill(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "15e5832a642b71c7758bf0916da249b384f06e61"
     },
     {
       "designOperation": "restart_instance",
@@ -168,7 +173,8 @@
       "operation": "restart_instance",
       "nativeSymbol": "pub fn restart(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "15e5832a642b71c7758bf0916da249b384f06e61"
     },
     {
       "designOperation": "load_next",
@@ -201,7 +207,8 @@
       "operation": "load_next",
       "nativeSymbol": "pub fn upgrade(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "15e5832a642b71c7758bf0916da249b384f06e61"
     },
     {
       "designOperation": "rollback_release",
@@ -224,7 +231,8 @@
       "operation": "rollback_release",
       "nativeSymbol": "pub fn rollback(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "15e5832a642b71c7758bf0916da249b384f06e61"
     },
     {
       "designOperation": "signed_upgrade",
@@ -257,7 +265,8 @@
       "operation": "signed_upgrade",
       "nativeSymbol": "pub fn apply_production_grant(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "15e5832a642b71c7758bf0916da249b384f06e61"
     },
     {
       "designOperation": "signed_rollback",
@@ -290,7 +299,8 @@
       "operation": "signed_rollback",
       "nativeSymbol": "pub fn apply_production_grant(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "15e5832a642b71c7758bf0916da249b384f06e61"
     },
     {
       "designOperation": "reconcile_signed_intent",
@@ -323,7 +333,8 @@
       "operation": "reconcile_signed_intent",
       "nativeSymbol": "pub fn resolve_production_recovery(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "15e5832a642b71c7758bf0916da249b384f06e61"
     }
   ],
   "repositoryControlledGaps": [],
@@ -369,12 +380,19 @@
     "codex-rs/hepta-agentd",
     "codex-rs/hepta-automation",
     "codex-rs/hepta-fleet",
-    "codex-rs/hepta-supervisor"
+    "codex-rs/hepta-supervisor",
+    "codex-rs/hepta-supervisor/src/release_transaction.rs",
+    "codex-rs/hepta-supervisor/src/signed_authority.rs",
+    "codex-rs/hepta-supervisor/src/supervisor.rs",
+    "codex-rs/hepta-supervisor/src/supervisor_tests.rs",
+    "codex-rs/hepta-supervisor/src/unix_tests.rs",
+    "docs/modules/runtime.supervisor/TECHNICAL.md"
   ],
   "observedAtHead": {
     "commit": "949c2012d591a86bc42a7b1d332557be6a6ee174",
     "tree": "5e7caba994ceccb7333eef6b0c6bb0e619699638",
     "interpretation": "final exact repository-controlled source observation for runtime.supervisor convergence: typed Agentd drain and admitted-handler barrier, durable automation classification, production unsigned-release denial when a verifier is configured, unified release transaction/re-admission, transition-aware signed terminal recovery, durable bounded explicit and automatic restart semantics, expanded readiness gates, and recovery hydration that preserves durable authority state across process faults. Product activation, deployed trust roots, target-host qualification and independent acceptance remain external."
   },
-  "sourceIdentityPolicy": "candidate_or_exact_observation_v1"
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "mappingSourceIdentityMode": "exact_blob"
 }

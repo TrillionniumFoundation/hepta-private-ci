@@ -67,7 +67,7 @@
       "designOperation": "compatibility_authoritative_provider",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "7b84d401b71d24f547a8c2de0e4d5c4117253ecb"
+      "sourceBlob": "b188a755c78a6f73d06eb1848495d1babc479aad"
     },
     {
       "operation": "durable_cognitive_snapshot",
@@ -109,7 +109,7 @@
         "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
         "codex-rs/hepta-agentd/src/cognitive_ranker.rs"
       ],
-      "sourceBlob": "494043d2e03a7f738ad1de3a065766a4423cef0b"
+      "sourceBlob": "ccb799894b52e03ababd9bd64e04881df52d9dcd"
     },
     {
       "operation": "adapt_authoritative_read_to_canonical_shadow_v1",
@@ -129,7 +129,7 @@
           "path": "codex-rs/hepta-cognitive-read/src/authoritative.rs"
         }
       ],
-      "sourceBlob": "7b84d401b71d24f547a8c2de0e4d5c4117253ecb"
+      "sourceBlob": "b188a755c78a6f73d06eb1848495d1babc479aad"
     }
   ],
   "repositoryControlledGaps": [
@@ -281,13 +281,13 @@
       "role": "owner_read_adapter",
       "blobSha": "3fc00b99c1f4a63e35712b4307f782179c815471",
       "sourcePath": "codex-rs/hepta-agentd/src/cognitive_context.rs",
-      "nativeSymbol": "pub(crate) async fn read("
+      "nativeSymbol": "pub(crate) async fn read_with_retrieval_context_and_learning("
     },
     {
       "role": "owner_final_use_revalidation",
       "blobSha": "3fc00b99c1f4a63e35712b4307f782179c815471",
       "sourcePath": "codex-rs/hepta-agentd/src/cognitive_context.rs",
-      "nativeSymbol": "pub(crate) async fn revalidate("
+      "nativeSymbol": "pub(crate) async fn revalidate_with_retrieval_context("
     },
     {
       "role": "control_protocol",
@@ -340,6 +340,29 @@
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
     "codex-rs/Cargo.toml",
-    "codex-rs/hepta-cognitive-read"
-  ]
+    "codex-rs/hepta-agent-protocol/src/lib.rs",
+    "codex-rs/hepta-agentd/src/client.rs",
+    "codex-rs/hepta-agentd/src/cognitive_context.rs",
+    "codex-rs/hepta-agentd/src/cognitive_context_budget_tests.rs",
+    "codex-rs/hepta-agentd/src/cognitive_context_tests.rs",
+    "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+    "codex-rs/hepta-agentd/src/cognitive_ranker_tests.rs",
+    "codex-rs/hepta-agentd/src/state_isolation_tests.rs",
+    "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+    "codex-rs/hepta-cognitive-read",
+    "codex-rs/hepta-cognitive-read/src/authoritative.rs",
+    "codex-rs/hepta-cognitive-read/src/authoritative_tests.rs",
+    "codex-rs/hepta-cognitive-read/src/ids.rs",
+    "codex-rs/hepta-cognitive-read/src/ids_tests.rs",
+    "codex-rs/hepta-cognitive-read/src/v2.rs",
+    "codex-rs/hepta-cognitive-read/src/v2_tests.rs",
+    "codex-rs/hepta-infer-core/src/native_control.rs",
+    "codex-rs/hepta-infer-core/src/native_control_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+    "codex-rs/hepta-memory/src/lane_c_snapshot.rs",
+    "codex-rs/hepta-memory/src/lane_c_snapshot_tests.rs",
+    "docs/modules/cognitive.read/TECHNICAL.md"
+  ],
+  "mappingSourceIdentityMode": "exact_blob"
 }

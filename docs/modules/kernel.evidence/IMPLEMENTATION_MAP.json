@@ -34,7 +34,8 @@
       "sourcePathExists": true,
       "designOperation": "append_receipt",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "96a2e70141900db02cadfde08c208294d8618068"
     },
     {
       "operation": "query_claim",
@@ -49,7 +50,8 @@
       "sourcePathExists": true,
       "designOperation": "query_claim",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "96a2e70141900db02cadfde08c208294d8618068"
     },
     {
       "operation": "verify_chain",
@@ -64,7 +66,8 @@
       "sourcePathExists": true,
       "designOperation": "verify_chain",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "96a2e70141900db02cadfde08c208294d8618068"
     },
     {
       "operation": "recovery_snapshot",
@@ -85,7 +88,8 @@
           "role": "product_restore_verifier",
           "path": "codex-rs/hepta-agentd/src/evidence_frontier.rs"
         }
-      ]
+      ],
+      "sourceBlob": "f49f75782c4733354db709157d6fbe5c8a18452c"
     },
     {
       "operation": "append_provider_effect_intent",
@@ -99,7 +103,8 @@
       "sourcePathExists": true,
       "designOperation": "append_provider_effect_intent",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "45b1794ee80a8e4b1067b7b8fd86cb2f2d08c241"
     },
     {
       "operation": "reconcile_provider_effect_lookup",
@@ -113,7 +118,8 @@
       "sourcePathExists": true,
       "designOperation": "reconcile_provider_effect_lookup",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "45b1794ee80a8e4b1067b7b8fd86cb2f2d08c241"
     }
   ],
   "repositoryControlledGaps": [
@@ -185,5 +191,25 @@
       "path": "docs/modules/kernel.evidence/TECHNICAL.md",
       "object": "9e6543e32181d385de16565949449dd026b4343e"
     }
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "c4c2e3cc616b2bd4e5780e8efdf427aa83a62ddb",
+    "tree": "5888a9c7d27f34705fd005248129688be4e9b45d"
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-agentd/src/evidence_frontier.rs",
+    "codex-rs/hepta-agentd/src/evidence_host.rs",
+    "codex-rs/hepta-agentd/tests/kernel_evidence_product.rs",
+    "codex-rs/hepta-evidence",
+    "codex-rs/hepta-evidence/src/provider_effect_store.rs",
+    "codex-rs/hepta-evidence/src/provider_effect_tests.rs",
+    "codex-rs/hepta-evidence/src/qualification.rs",
+    "codex-rs/hepta-evidence/src/qualification_tests.rs",
+    "codex-rs/hepta-evidence/src/recovery_frontier.rs",
+    "docs/modules/kernel.evidence/TECHNICAL.md"
   ]
 }
