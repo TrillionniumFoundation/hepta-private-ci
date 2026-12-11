@@ -90,6 +90,7 @@ const MATRIX_DISPATCH_SCHEMA_SOURCES: &[&str] = &[
     include_str!("../migrations/0012_matrix_terminal_any_entered_attempt.sql"),
     include_str!("../migrations/0013_matrix_inbox_recovery.sql"),
     include_str!("../migrations/0016_outbox_fragment_length_index.sql"),
+    include_str!("../migrations/0017_remove_legacy_outbox_message_index.sql"),
 ];
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, thiserror::Error)]

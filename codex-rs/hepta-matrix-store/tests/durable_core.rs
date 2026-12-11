@@ -1267,3 +1267,202 @@ async fn enqueue_checks_current_binding_after_exact_historical_duplicates() -> T
     store.close().await;
     Ok(())
 }
+
+#[tokio::test]
+async fn legacy_message_index_upgrade_preserves_fragments_and_reopen() -> TestResult {
+    let temp = TempDir::new()?;
+    let agent_id = agent(FIRST_AGENT)?;
+    let layout = layout(&temp, &agent_id)?;
+    fs::create_dir_all(layout.matrix_root())?;
+    let database_path = layout.matrix_root().join("matrix_1.sqlite3");
+    let sqlite_home =
+        codex_utils_absolute_path::AbsolutePathBuf::try_from(layout.matrix_root().to_path_buf())?;
+    let sqlite = codex_state::SqliteConfig::from_sqlite_home(sqlite_home);
+    let pool = sqlite.open_durable_evidence_pool(&database_path).await?;
+    // Construct the actual pre-upgrade schema through its original checksummed migrations.
+    sqlx::migrate!("./migrations").run_to(16, &pool).await?;
+    let room_id = room("!index-upgrade:example.test")?;
+    let draft = outbox_draft(
+        &agent_id,
+        &room_id,
+        "retained-stream",
+        OutboxKind::TextDelta,
+        b"before",
+        20,
+    )?;
+    let payload_sha256 = codex_hepta_contracts::Sha256Digest::for_bytes(&draft.payload);
+    let mut transaction = pool.begin_with("BEGIN IMMEDIATE").await?;
+    sqlx::query(
+        "INSERT INTO matrix_meta (singleton, schema_version, owner_agent_id) VALUES (1, 1, ?)",
+    )
+    .bind(agent_id.as_str())
+    .execute(&mut *transaction)
+    .await?;
+    sqlx::query(
+        "INSERT INTO room_bindings (
+            room_id, owner_agent_id, agent_user_id, revision, generation, changed_at_ms
+         ) VALUES (?, ?, '@agent:example.test', 1, 1, 10)",
+    )
+    .bind(room_id.as_str())
+    .bind(agent_id.as_str())
+    .execute(&mut *transaction)
+    .await?;
+    let outbox_id = sqlx::query(
+        "INSERT INTO outbox_messages (
+            stable_txn_id, room_id, kind, payload, payload_sha256, logical_txn_count,
+            binding_revision, generation, state, attempts, next_attempt_at_ms,
+            lease_until_ms, created_at_ms, updated_at_ms, sent_event_id, logical_outbox_id
+         ) VALUES (?, ?, 'text_delta', ?, ?, 1, 1, 1, 'pending', 0, 20, NULL, 20, 20, NULL, ?)",
+    )
+    .bind(draft.txn_id.as_str())
+    .bind(room_id.as_str())
+    .bind(&draft.payload)
+    .bind(payload_sha256.as_str())
+    .bind(&draft.logical_outbox_id)
+    .execute(&mut *transaction)
+    .await?
+    .last_insert_rowid();
+    sqlx::query(
+        "INSERT INTO outbox_txns (
+            txn_id, logical_outbox_id, revision, outbox_id, room_id, kind,
+            fragment, fragment_sha256, binding_revision, generation
+         ) VALUES (?, ?, 1, ?, ?, 'text_delta', ?, ?, 1, 1)",
+    )
+    .bind(draft.txn_id.as_str())
+    .bind(&draft.logical_outbox_id)
+    .bind(outbox_id)
+    .bind(room_id.as_str())
+    .bind(&draft.payload)
+    .bind(payload_sha256.as_str())
+    .execute(&mut *transaction)
+    .await?;
+    sqlx::query(
+        "INSERT INTO change_log (kind, room_id, event_id, txn_id, recorded_at_ms)
+         VALUES ('outbox_enqueued', ?, NULL, ?, 20)",
+    )
+    .bind(room_id.as_str())
+    .bind(draft.txn_id.as_str())
+    .execute(&mut *transaction)
+    .await?;
+    transaction.commit().await?;
+    let old_index_count: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM sqlite_schema WHERE name = 'outbox_txns_by_message'",
+    )
+    .fetch_one(&pool)
+    .await?;
+    assert_eq!(old_index_count, 1);
+    let previous_version: i64 = sqlx::query_scalar("SELECT MAX(version) FROM _sqlx_migrations")
+        .fetch_one(&pool)
+        .await?;
+    assert_eq!(previous_version, 16);
+    pool.close().await;
+
+    let store = MatrixDurableStore::open(&layout, MatrixDurableConfig::default()).await?;
+    let retained = store
+        .outbox_for_txn(&draft.txn_id)
+        .await?
+        .ok_or("missing pre-upgrade fragment")?;
+    assert_eq!(retained.payload, draft.payload);
+    assert_eq!(retained.stable_txn_id, draft.txn_id);
+    assert_eq!(retained.logical_txn_count, 1);
+    assert_eq!(
+        store.enqueue_outbox(&draft).await?,
+        OutboxDisposition::Duplicate(retained)
+    );
+    let mut conflicting = draft.clone();
+    conflicting.payload = b"changed".to_vec();
+    assert_eq!(
+        store.enqueue_outbox(&conflicting).await,
+        Err(MatrixDurableError::Conflict)
+    );
+    assert_eq!(
+        store.next_outbox_revision(&draft.logical_outbox_id).await?,
+        2
+    );
+    let mut next = draft.clone();
+    next.revision = 2;
+    next.txn_id = transaction_id(&next.logical_outbox_id, next.revision)?;
+    next.payload = b"after".to_vec();
+    next.created_at_ms = 21;
+    assert!(matches!(
+        store.enqueue_outbox(&next).await?,
+        OutboxDisposition::Coalesced(_)
+    ));
+    let combined = store
+        .outbox_for_txn(&next.txn_id)
+        .await?
+        .ok_or("missing post-upgrade fragment")?;
+    assert_eq!(combined.payload, b"beforeafter");
+    assert_eq!(combined.logical_txn_count, 2);
+    assert_eq!(combined.stable_txn_id, draft.txn_id);
+    let changes = store.read_changes(0, 10).await?;
+    assert!(!changes.gap);
+    assert_eq!(changes.events.len(), 2);
+    assert_eq!(changes.events[0].txn_id.as_ref(), Some(&draft.txn_id));
+    assert_eq!(changes.events[1].txn_id.as_ref(), Some(&next.txn_id));
+    store.close().await;
+
+    let store = MatrixDurableStore::open(&layout, MatrixDurableConfig::default()).await?;
+    assert_eq!(store.outbox_for_txn(&next.txn_id).await?, Some(combined));
+    assert!(matches!(
+        store.enqueue_outbox(&draft).await?,
+        OutboxDisposition::Duplicate(_)
+    ));
+    assert_eq!(
+        store.next_outbox_revision(&draft.logical_outbox_id).await?,
+        3
+    );
+    store.close().await;
+    let pool = sqlite.open_durable_evidence_pool(&database_path).await?;
+    let old_index_count: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM sqlite_schema WHERE name = 'outbox_txns_by_message'",
+    )
+    .fetch_one(&pool)
+    .await?;
+    assert_eq!(old_index_count, 0);
+    let length_index_count: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM sqlite_schema
+         WHERE name = 'outbox_txns_fragment_bytes_by_message' AND type = 'index'",
+    )
+    .fetch_one(&pool)
+    .await?;
+    assert_eq!(length_index_count, 1);
+    let unique_index_count: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM pragma_index_list('outbox_txns') WHERE \"unique\" = 1",
+    )
+    .fetch_one(&pool)
+    .await?;
+    assert_eq!(unique_index_count, 2);
+    let fragment_bytes: i64 = sqlx::query_scalar(
+        "SELECT COALESCE(SUM(length(fragment)), 0) FROM outbox_txns WHERE outbox_id = ?",
+    )
+    .bind(outbox_id)
+    .fetch_one(&pool)
+    .await?;
+    assert_eq!(fragment_bytes, 11);
+    let applied: i64 =
+        sqlx::query_scalar("SELECT success FROM _sqlx_migrations WHERE version = 17")
+            .fetch_one(&pool)
+            .await?;
+    assert_eq!(applied, 1);
+    assert_eq!(
+        sqlx::query_scalar::<_, i64>("PRAGMA synchronous")
+            .fetch_one(&pool)
+            .await?,
+        2
+    );
+    assert_eq!(
+        sqlx::query_scalar::<_, i64>("PRAGMA foreign_keys")
+            .fetch_one(&pool)
+            .await?,
+        1
+    );
+    assert_eq!(
+        sqlx::query_scalar::<_, String>("PRAGMA journal_mode")
+            .fetch_one(&pool)
+            .await?,
+        "wal"
+    );
+    pool.close().await;
+    Ok(())
+}
