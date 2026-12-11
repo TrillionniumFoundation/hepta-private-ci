@@ -275,6 +275,7 @@ pub use plasticity_host::VerifiedPlasticityOwnerEvidenceV1;
 pub use plasticity_host::bootstrap_agentd_plasticity_writer_v1;
 pub use plasticity_host::propose_agentd_plasticity_v1;
 pub use plasticity_host::reopen_agentd_plasticity_writer_v1;
+pub use plasticity_host::replay_agentd_plasticity_v1;
 pub use plasticity_host::resolve_agentd_plasticity_admission_v1;
 pub use plasticity_host::resolve_agentd_plasticity_owner_evidence_set_v1;
 pub use plasticity_host::resume_agentd_plasticity_writer_v1;
