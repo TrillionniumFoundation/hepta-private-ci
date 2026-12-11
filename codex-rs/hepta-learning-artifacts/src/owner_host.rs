@@ -58,6 +58,9 @@ mod current_reader;
 
 #[path = "owner_pft_sidecars.rs"]
 mod pft_sidecars;
+#[path = "owner_withdrawal_floor.rs"]
+mod withdrawal_floor;
+
 pub(crate) use pft_sidecars::PublicationPayloadV1;
 
 pub use current_reader::ArtifactOwnerCurrentReaderV1;
@@ -1507,6 +1510,7 @@ pub enum ArtifactOwnerHostError {
     SignerRevoked,
     WriterLeaseContext,
     WriterFenceBusy,
+    WithdrawalFloorConflict,
     RegistryPredecessorMismatch,
     CurrentHeadContext,
     CurrentHeadConflict,
