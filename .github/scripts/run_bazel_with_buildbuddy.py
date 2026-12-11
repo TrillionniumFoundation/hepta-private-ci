@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -365,6 +366,12 @@ def windows_target_patterns(args: Sequence[str], env: Mapping[str, str]):
         path.unlink()
 
 
+def is_source_failure(line: str) -> bool:
+    return line.startswith(("FAIL:", "TIMEOUT:", "error[", "error:")) or bool(
+        re.match(r"^//\S+\s+(?:\(cached\)\s+)?(?:FAILED|TIMEOUT)\b", line)
+    )
+
+
 def run_with_generic_cache(
     command: Sequence[str], env: Mapping[str, str]
 ) -> tuple[int, bool]:
@@ -385,7 +392,7 @@ def run_with_generic_cache(
             assert process.stderr is not None
             for line in process.stderr:
                 print(line, file=sys.stderr, end="", flush=True)
-                if line.startswith(("FAIL:", "TIMEOUT:", "error[", "error:")):
+                if is_source_failure(line):
                     source_failed = True
                 if (
                     line.startswith("ERROR:")
@@ -408,6 +415,15 @@ def run_with_generic_cache(
                 ):
                     unavailable = True
             status = process.wait()
+        if status > 0 and unavailable and not source_failed:
+            # Bazel test summaries and compiler diagnostics can also be on
+            # stdout. Keep those failures terminal before discarding a partial
+            # query result or trying the native command without the cache.
+            output.seek(0)
+            source_failed = any(
+                is_source_failure(line.decode("utf-8", errors="replace"))
+                for line in output
+            )
         retry_local = status > 0 and unavailable and not source_failed
         if not retry_local:
             output.seek(0)

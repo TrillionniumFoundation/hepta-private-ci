@@ -365,6 +365,46 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                     output.getvalue().splitlines(), [] if expected else [b"//:first"]
                 )
 
+    def test_source_failure_on_either_stream_prevents_generic_cache_fallback(
+        self,
+    ) -> None:
+        outage = (
+            "ERROR: Error computing the main repository mapping: "
+            "RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: "
+            "UNAVAILABLE: please contact support at https://buildbuddy.io/contact"
+        )
+        for diagnostic in (
+            "FAIL: //codex-rs:real_source_test",
+            "TIMEOUT: //codex-rs:real_source_test",
+            "error[E0308]: mismatched types",
+            "error: linking with rust-lld failed",
+            "//codex-rs:real_source_test                 FAILED in 0.1s",
+            "//codex-rs:real_source_test                 TIMEOUT in 60.0s",
+            "//codex-rs:real_source_test        (cached) FAILED in 0.1s",
+        ):
+            for stream in ("stdout", "stderr"):
+                with self.subTest(diagnostic=diagnostic, stream=stream):
+                    source = (
+                        "import sys; print('//:partial'); "
+                        f"print({diagnostic!r}, file=sys.{stream}); "
+                        f"print({outage!r}, file=sys.stderr); sys.exit(1)"
+                    )
+                    output = io.BytesIO()
+                    with (
+                        mock.patch.object(
+                            sys, "stdout", SimpleNamespace(buffer=output)
+                        ),
+                        mock.patch.object(sys, "stderr", io.StringIO()),
+                    ):
+                        result = run_bazel_with_buildbuddy.run_with_generic_cache(
+                            [sys.executable, "-c", source], os.environ
+                        )
+                    self.assertEqual(result, (1, False))
+                    expected = ["//:partial"]
+                    if stream == "stdout":
+                        expected.append(diagnostic)
+                    self.assertEqual(output.getvalue().decode().splitlines(), expected)
+
     def test_generic_outage_retries_complete_native_windows_build_without_key(
         self,
     ) -> None:
