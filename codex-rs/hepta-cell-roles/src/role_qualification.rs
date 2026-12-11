@@ -27,6 +27,10 @@ use crate::role_gates::CellRoleMetricReceiptV1;
 #[path = "role_qualification_bindings.rs"]
 mod bindings;
 
+#[path = "role_qualification_prepared.rs"]
+mod prepared;
+pub use prepared::RoleQualificationPreparedV1;
+
 #[cfg(test)]
 #[path = "role_qualification_binding_tests.rs"]
 mod binding_tests;
@@ -437,6 +441,8 @@ impl RoleQualificationHarnessV1 {
     /// Ask the existing owner to reload, execute one bounded step, and
     /// exercise one fault scenario, then bind the results to the frozen
     /// profile/baseline and an external evaluator receipt.
+    /// This compatibility path checks only a nonzero evaluator receipt digest.
+    /// Use preparation and typed finalization to validate independent evaluation.
     pub fn qualify<O: RoleQualificationOwnerV1>(
         &self,
         owner: &mut O,
@@ -473,50 +479,9 @@ impl RoleQualificationHarnessV1 {
         Ok(receipt)
     }
 
-    /// Qualification path with a typed independent evaluator receipt.  The
-    /// evaluator signs/records the digest of all owner evidence before its
-    /// own receipt is attached, preventing circular self-approval.
-    pub fn qualify_with_independent_evaluator<O: RoleQualificationOwnerV1>(
-        &self,
-        owner: &mut O,
-        input_frontier_digest: Digest32,
-        metric_receipt: &CellRoleMetricReceiptV1,
-        fault_kind: RoleQualificationFaultKindV1,
-        evaluator: &RoleIndependentEvaluatorReceiptV1,
-    ) -> Result<RoleQualificationReceiptV1, RoleQualificationErrorV1> {
-        self.validate_bindings()?;
-        let components =
-            self.collect_components(owner, input_frontier_digest, metric_receipt, fault_kind)?;
-        let evidence_digest = components.evidence_digest();
-        evaluator.validate_against(&self.definition, evidence_digest)?;
-        if evaluator.proposer_id != metric_receipt.proposer_id {
-            return Err(RoleQualificationErrorV1::Binding("evaluator proposer"));
-        }
-        let definition_digest = components.definition_digest;
-        let receipt = RoleQualificationReceiptV1 {
-            cell_id: self.definition.cell_id.clone(),
-            generation: self.definition.generation,
-            role: self.definition.role,
-            definition_digest,
-            artifact_receipt_digest: components.artifact.content_digest(),
-            step_receipt_digest: components
-                .step
-                .content_digest()
-                .map_err(RoleQualificationErrorV1::Contract)?,
-            metric_receipt_digest: components.metric_receipt_digest,
-            fault_receipt_digest: components.fault.content_digest(),
-            evaluator_receipt_digest: evaluator.content_digest(),
-            origin: components.artifact.origin,
-            authority: AuthorityPosture::DENY_ALL,
-        };
-        receipt.validate()?;
-        Ok(receipt)
-    }
-
-    /// Compute the exact pre-evaluator evidence digest that an independent
-    /// evaluator must bind.  Owners can call this after collecting their
-    /// durable artifact, step, metric, and fault receipts; the evaluator then
-    /// submits a typed [`RoleIndependentEvaluatorReceiptV1`] carrying it.
+    /// Validate supplied receipts and compute their pre-evaluator digest
+    /// without invoking the owner. Typed qualification uses preparation to
+    /// retain the exact records consumed by finalization.
     pub fn evidence_bundle_digest(
         &self,
         artifact: &RoleQualificationArtifactReceiptV1,
@@ -726,6 +691,8 @@ fn digest_parts(domain: &[u8], parts: &[&[u8]]) -> Digest32 {
 
 #[cfg(test)]
 mod tests {
+    use pretty_assertions::assert_eq;
+
     use super::*;
     use crate::role_gates::CellRoleMetricKindV1;
     use codex_hepta_types::CellCapabilityProfileV1;
@@ -957,39 +924,32 @@ mod tests {
         let definition = definition();
         let harness =
             RoleQualificationHarnessV1::new(definition.clone(), profile()).expect("harness");
-        let mut evidence_owner = FixtureOwner {
+        let mut owner = FixtureOwner {
             definition: definition.clone(),
         };
         let input = digest(50);
-        let artifact = evidence_owner.reload_artifact().expect("artifact");
-        let step = evidence_owner.step(input).expect("step");
         let metric = metric_receipt(&definition);
-        let fault = evidence_owner
-            .exercise_fault(RoleQualificationFaultKindV1::Rollback)
-            .expect("fault");
-        let evaluated_receipt_digest = harness
-            .evidence_bundle_digest(&artifact, &step, &metric, &fault)
-            .expect("evidence digest");
+        let prepared = harness
+            .prepare_independent_evaluation(
+                &mut owner,
+                input,
+                &metric,
+                RoleQualificationFaultKindV1::Rollback,
+            )
+            .expect("prepared evidence");
         let evaluator = RoleIndependentEvaluatorReceiptV1 {
             cell_id: definition.cell_id.clone(),
             generation: definition.generation,
             role: definition.role,
             evaluator_id: id("independent.observer"),
             proposer_id: id("memory-read.proposer"),
-            evaluated_receipt_digest,
+            evaluated_receipt_digest: prepared.evidence_digest(),
             disposition: RoleIndependentEvaluatorDispositionV1::InsufficientEvidence,
             evidence_digest: digest(52),
             authority: AuthorityPosture::DENY_ALL,
         };
-        let mut owner = FixtureOwner { definition };
         let receipt = harness
-            .qualify_with_independent_evaluator(
-                &mut owner,
-                input,
-                &metric,
-                RoleQualificationFaultKindV1::Rollback,
-                &evaluator,
-            )
+            .qualify_with_independent_evaluator(prepared, &evaluator)
             .expect("typed evaluation");
         assert_eq!(receipt.evaluator_receipt_digest, evaluator.content_digest());
     }
@@ -999,37 +959,31 @@ mod tests {
         let definition = definition();
         let harness =
             RoleQualificationHarnessV1::new(definition.clone(), profile()).expect("harness");
-        let mut evidence_owner = FixtureOwner {
+        let mut owner = FixtureOwner {
             definition: definition.clone(),
         };
         let input = digest(50);
-        let artifact = evidence_owner.reload_artifact().expect("artifact");
-        let step = evidence_owner.step(input).expect("step");
         let metric = metric_receipt(&definition);
-        let fault = evidence_owner
-            .exercise_fault(RoleQualificationFaultKindV1::Rollback)
-            .expect("fault");
+        let prepared = harness
+            .prepare_independent_evaluation(
+                &mut owner,
+                input,
+                &metric,
+                RoleQualificationFaultKindV1::Rollback,
+            )
+            .expect("prepared evidence");
         let evaluator = RoleIndependentEvaluatorReceiptV1 {
             cell_id: definition.cell_id.clone(),
             generation: definition.generation,
             role: definition.role,
             evaluator_id: id("memory-read.proposer"),
             proposer_id: id("memory-read.proposer"),
-            evaluated_receipt_digest: harness
-                .evidence_bundle_digest(&artifact, &step, &metric, &fault)
-                .expect("evidence digest"),
+            evaluated_receipt_digest: prepared.evidence_digest(),
             disposition: RoleIndependentEvaluatorDispositionV1::Retain,
             evidence_digest: digest(53),
             authority: AuthorityPosture::DENY_ALL,
         };
-        let mut owner = FixtureOwner { definition };
-        let result = harness.qualify_with_independent_evaluator(
-            &mut owner,
-            input,
-            &metric,
-            RoleQualificationFaultKindV1::Rollback,
-            &evaluator,
-        );
+        let result = harness.qualify_with_independent_evaluator(prepared, &evaluator);
         assert_eq!(result, Err(RoleQualificationErrorV1::EvaluatorIsProposer));
     }
 
