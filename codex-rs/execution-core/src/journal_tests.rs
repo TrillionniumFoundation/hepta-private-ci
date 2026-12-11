@@ -1,3 +1,5 @@
+use pretty_assertions::assert_eq;
+
 use super::*;
 
 fn digest(index: u64) -> String {
@@ -149,8 +151,8 @@ fn mutating_action_rejects_missing_final_use_and_stale_generation() {
     let last = journal.events().last().unwrap().digest().unwrap();
     binding.final_use = FinalUse::NotGranted;
     let started = ExecutionStarted {
-        binding: successor(binding.clone(), &last),
-        reservation_digest: reservation_digest.clone(),
+        binding: successor(binding, &last),
+        reservation_digest,
         approval_receipt_digest: None,
         started_at_unix_ms: 100,
     };

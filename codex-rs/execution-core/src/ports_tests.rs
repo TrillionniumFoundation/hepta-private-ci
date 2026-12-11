@@ -1,6 +1,8 @@
 //! Source-only contract tests; no physical model, tool or FinalUse authority.
 
 use super::ports::*;
+use pretty_assertions::assert_eq;
+
 use super::*;
 
 fn dig(n: u8) -> String {
@@ -214,7 +216,7 @@ fn checked_handle_retains_verified_start_identity_without_granting_effect() {
     assert_eq!(checked.start_record_digest(), last_digest);
     assert_eq!(checked.binding().operation_id, operation_id);
     let observation = ExecutionObservationV1 {
-        operation_id: operation_id.clone(),
+        operation_id,
         start_record_digest: last_digest,
         status: PortTerminal::Succeeded,
         terminal_observation_digest: Some(dig(23)),

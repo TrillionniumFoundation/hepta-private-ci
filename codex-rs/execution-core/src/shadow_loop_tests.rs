@@ -1,3 +1,5 @@
+use pretty_assertions::assert_eq;
+
 use super::*;
 use crate::Currentness;
 use crate::EXECUTION_SCHEMA_VERSION;

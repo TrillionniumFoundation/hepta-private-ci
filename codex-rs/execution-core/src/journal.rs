@@ -26,8 +26,10 @@ pub trait EffectReceiptVerifier {
     fn verify_effect(&self, receipt: &EffectReceipt) -> Result<(), ExecutionError>;
 }
 
-/// Bounded, volatile journal for one operation. Production must commit each
-/// accepted event to an append-only durable ledger before emitting/using it.
+/// Volatile journal for one operation. Each serialized record is size-limited,
+/// but the event vector has no aggregate event or byte budget. Consumers must
+/// bound admitted work and commit each accepted event to an append-only durable
+/// ledger before emitting or using it.
 #[derive(Debug, Default)]
 pub struct ExecutionJournal {
     events: Vec<ExecutionRecord>,

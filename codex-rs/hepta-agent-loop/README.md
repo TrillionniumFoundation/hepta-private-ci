@@ -61,5 +61,6 @@ retention during recompilation and reject revoked or foreign context. Semantic
 summarization, persisted product continuation and same-model task quality
 remain outside this adapter qualification.
 
-Run just test -p codex-hepta-agent-loop --features context-v2 for both the
-loop and actual context-compiler integration tests (16 tests at this revision).
+The default crate suite runs 26 existing tests. Run
+`just test -p codex-hepta-agent-loop --features context-v2` to include the four
+context-compiler adapter tests, for 30 tests at this revision.
