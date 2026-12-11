@@ -1274,20 +1274,9 @@ impl MatrixDurableStore {
             }
             return Err(MatrixDurableError::Conflict);
         }
-        if sync_v2_tombstone::is_room_tombstoned_tx(
-            &mut transaction,
-            &draft.room_id,
-            draft.binding_revision,
-            draft.generation,
-        )
-        .await?
-        {
-            return Err(MatrixDurableError::AccessDenied);
-        }
-        // The tombstone check above remains valid on this same BEGIN IMMEDIATE
-        // transaction: no other writer can change it before this enqueue commits.
-        // Check the binding identity without repeating that database query.
-        require_binding_identity(
+        // Read both admission checks in one worker request on the same reserved
+        // writer transaction. Exact historical duplicates remain handled above.
+        require_enqueue_binding(
             &mut transaction,
             &self.owner_agent_id,
             &draft.room_id,
@@ -2762,6 +2751,53 @@ struct OutboxFragment {
     payload: Vec<u8>,
     binding_revision: u64,
     generation: u64,
+}
+
+async fn require_enqueue_binding(
+    transaction: &mut Transaction<'_, Sqlite>,
+    owner_agent_id: &AgentId,
+    room_id: &MatrixRoomId,
+    revision: u64,
+    generation: u64,
+) -> Result<(), MatrixDurableError> {
+    let row = sqlx::query(
+        "SELECT owner_agent_id, revision, generation,
+                EXISTS(
+                    SELECT 1 FROM matrix_sync_mutations_v2
+                    WHERE tombstone_scope_kind = 'room' AND tombstone_scope_id = ?
+                      AND (tombstone_reason_kind = 'room_replacement'
+                           OR (tombstone_reason_kind = 'room_leave'
+                               AND binding_revision = ? AND generation = ?))
+                ) AS room_tombstoned
+         FROM room_bindings WHERE room_id = ?",
+    )
+    .bind(room_id.as_str())
+    .bind(to_i64(revision)?)
+    .bind(to_i64(generation)?)
+    .bind(room_id.as_str())
+    .fetch_optional(&mut **transaction)
+    .await
+    .map_err(unavailable)?
+    .ok_or(MatrixDurableError::AccessDenied)?;
+    // Keep the existing tombstone-before-identity error order. Missing bindings
+    // are denied by the query above, independently of the tombstone decision.
+    if row
+        .try_get::<i64, _>("room_tombstoned")
+        .map_err(unavailable)?
+        == 1
+    {
+        return Err(MatrixDurableError::AccessDenied);
+    }
+    let owner: String = row.try_get("owner_agent_id").map_err(unavailable)?;
+    let stored_revision = to_u64(row.try_get("revision").map_err(unavailable)?)?;
+    let stored_generation = to_u64(row.try_get("generation").map_err(unavailable)?)?;
+    if owner != owner_agent_id.as_str()
+        || stored_revision != revision
+        || stored_generation != generation
+    {
+        return Err(MatrixDurableError::AccessDenied);
+    }
+    Ok(())
 }
 
 async fn require_binding_identity(
