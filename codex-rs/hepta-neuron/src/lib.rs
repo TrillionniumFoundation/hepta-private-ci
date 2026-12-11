@@ -15,6 +15,7 @@ use codex_hepta_types::FixedQ32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
+mod barrier_event;
 mod cell;
 mod cell_batch;
 mod cell_binding;
@@ -52,6 +53,11 @@ mod sparse;
 mod task_head_native;
 mod weight_edit;
 mod witness;
+
+pub use barrier_event::BarrierEventErrorV1;
+pub use barrier_event::BarrierEventLawV1;
+pub use barrier_event::BarrierToleranceV1;
+pub use barrier_event::validate_joint_barrier_events_v1;
 
 pub use cell::commit_cell_step;
 pub use cell::decide_cell;
