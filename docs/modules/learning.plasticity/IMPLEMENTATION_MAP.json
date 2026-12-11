@@ -128,7 +128,7 @@
       "designOperation": "plan_cell_split_v1",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "a02fff5d9b220d79d51e9e8749b759cf3c300835"
+      "sourceBlob": "17dc8627ce127fddd6ee56ef948b23b66855c96e"
     },
     {
       "operation": "verify_cell_split_v1",
@@ -143,7 +143,7 @@
       "designOperation": "verify_cell_split_v1",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "a02fff5d9b220d79d51e9e8749b759cf3c300835"
+      "sourceBlob": "17dc8627ce127fddd6ee56ef948b23b66855c96e"
     },
     {
       "operation": "durableproposalregistry",
@@ -222,7 +222,7 @@
       "designOperation": "parameter_mutation_policy",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "faedfdd2e5ebe46e0227fb0cdd3b8b52a652b32a"
+      "sourceBlob": "263844f4dc23082ffa2d521ed281402c256db00a"
     },
     {
       "operation": "agentd_process_bootstrap",
@@ -473,7 +473,7 @@
       "designOperation": "topology_governed_admission",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "67293895c1de5d3edac98afcd1b8835317e3f656"
+      "sourceBlob": "760922b6a6f259bc71c454ac42f98d0668efcc76"
     },
     {
       "operation": "durable_topology_registry",
@@ -489,7 +489,7 @@
       "designOperation": "durable_topology_registry",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "b108ad1c24514bf395733570493e6527cf71dfd4"
+      "sourceBlob": "42f04f13ad8fa5bca19e5ad3d025ac1081923719"
     },
     {
       "operation": "authenticated_topology_product_composition",
@@ -625,7 +625,7 @@
           "role": "declared_module_dependency_not_callsite_proof"
         }
       ],
-      "sourceBlob": "0aed92de2962cb525017633f99dccba5cc1fef99"
+      "sourceBlob": "96c74d042d205ce8dfac8b495b2ecfa047e8833c"
     },
     {
       "operation": "runtime_topology_recovery",
@@ -651,7 +651,7 @@
           "role": "declared_module_dependency_not_callsite_proof"
         }
       ],
-      "sourceBlob": "0aed92de2962cb525017633f99dccba5cc1fef99"
+      "sourceBlob": "96c74d042d205ce8dfac8b495b2ecfa047e8833c"
     },
     {
       "operation": "runtime_structural_canary_fault_rollback",
@@ -682,7 +682,7 @@
           "role": "declared_module_dependency_not_callsite_proof"
         }
       ],
-      "sourceBlob": "0aed92de2962cb525017633f99dccba5cc1fef99"
+      "sourceBlob": "96c74d042d205ce8dfac8b495b2ecfa047e8833c"
     },
     {
       "operation": "retained_parameter_product_replay",
@@ -757,12 +757,36 @@
   ],
   "sourceObjects": [
     {
+      "path": "codex-rs/hepta-agentd/src/control_engineering_terminal_journal.rs",
+      "object": "69dfa8ef546d74910260549eae3ebe0cd488c1eb"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/control_engineering_terminal_journal_tests.rs",
+      "object": "bffa8b56b3feff67dd3a9ad2a9ec61bbba805061"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/control_engineering_terminal_records.rs",
+      "object": "2fe4435b87aea239d7d31dc2d4dece738d1420a3"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "object": "195e82c91834e96414d4961b0b0908b33d73bb39"
+    },
+    {
       "path": "codex-rs/hepta-agentd/src/plasticity_anchor_journal.rs",
       "object": "6047dadb9bfa88708cc229943b9324b713df7739"
     },
     {
       "path": "codex-rs/hepta-agentd/src/plasticity_host.rs",
       "object": "cc1a2179ae84ed5e82e744567b3680b581af7f0f"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_host_replay.rs",
+      "object": "6cd531278b77d1d65dd8be37dad0a9c69afc7bfa"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_host_replay_tests.rs",
+      "object": "759eea2e8aea6f249f4833f2592a1c2eac6d495d"
     },
     {
       "path": "codex-rs/hepta-agentd/src/plasticity_learning_producer.rs",
@@ -777,12 +801,40 @@
       "object": "fb9c6fb46c18c84a894feb3c3ab4d83cb3e13dc5"
     },
     {
+      "path": "codex-rs/hepta-agentd/src/plasticity_process_files.rs",
+      "object": "0d763c3ff509e182fe3d423448277f4026031fa0"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_process_files_tests.rs",
+      "object": "f9aa538a9627a4d4fcd8592495ec31525aa54697"
+    },
+    {
       "path": "codex-rs/hepta-agentd/src/plasticity_runtime.rs",
       "object": "d988c2d74d3c7ca7b7a25db4ddae3198aff81501"
     },
     {
+      "path": "codex-rs/hepta-agentd/src/plasticity_runtime_budget_tests.rs",
+      "object": "f5b147486cf14fe6caa1adc265af205f78afcd06"
+    },
+    {
       "path": "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
       "object": "a00d55c65849b1c7dd7c8f38c602c9a03f9b7541"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_runtime_limits.rs",
+      "object": "ab31cd47438b211eeddf7da1fe9235aeaa3d9d4a"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_runtime_owner.rs",
+      "object": "c7b98733dc7e3f2bc84c6d7f6a7f97e2f2eeedbd"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_runtime_scheduler_tests.rs",
+      "object": "1f32a6d4f5e5eeb65ea35860d35c4a3c31b9e88d"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime.rs",
+      "object": "fed881195915e697f48486126630a749e08f7871"
     },
     {
       "path": "codex-rs/hepta-agentd/src/topology_plasticity_host.rs",
@@ -794,11 +846,11 @@
     },
     {
       "path": "codex-rs/hepta-contracts",
-      "object": "2298faa4119cca48c35f354949279de7b8a19fe7"
+      "object": "9e76a90320cde4180dc3820b785d12f0517cb76f"
     },
     {
       "path": "codex-rs/hepta-control-plane",
-      "object": "ea512d7e58473a675879cc6b3e321e7df3e059e6"
+      "object": "25abf03f4f6b3442765b2ebefb905b10cd84b50a"
     },
     {
       "path": "codex-rs/hepta-evidence",
@@ -806,11 +858,19 @@
     },
     {
       "path": "codex-rs/hepta-intelligence-eval",
-      "object": "5b80591f6fb9fa41b1dea7c72baf15bc72a1e4e8"
+      "object": "2834007e07e2b4faacbff9a3f9cd8818dc75e568"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/plasticity_product.rs",
       "object": "e277358058959b024c76f462c9e0acd2146841dc"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/plasticity_product_replay.rs",
+      "object": "5b11aacd3c7e153c02aad717a2256fcc2909455f"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/plasticity_product_replay_tests.rs",
+      "object": "fba7dbc33a5bff8fca4bdffb082396901e570147"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/plasticity_product_tests.rs",
@@ -826,11 +886,11 @@
     },
     {
       "path": "codex-rs/hepta-learning-artifacts",
-      "object": "0485e829c1af1fa1328ff46cdd6c36126bc9eb88"
+      "object": "5468514d79680b9b53d023be0e183a7fdb4c4592"
     },
     {
       "path": "codex-rs/hepta-learning-ledger",
-      "object": "fb72bfccec08ef454ed6b7d32a7f73f42c761d4a"
+      "object": "7724846a00347981bdf3e9554f21252de0975c19"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/signed_evidence_tests.rs",
@@ -838,19 +898,19 @@
     },
     {
       "path": "codex-rs/hepta-ndu",
-      "object": "1eb99a9d4275e1937af3e759f094c0ec86413acf"
+      "object": "f56c38e97c31f0805b108b6077b387d11994b23f"
     },
     {
       "path": "codex-rs/hepta-neuron",
-      "object": "3d01dce81adb2b7b68b2f23d1be910e3933bf8a8"
+      "object": "7bce46de21a0b40f80cee13e06fe328960381c15"
     },
     {
       "path": "codex-rs/hepta-plasticity",
-      "object": "e793fd5fcf5d3938568c5ae44196f9357597b35b"
+      "object": "071abd81e0607d39613882769f9ea6772bb04835"
     },
     {
       "path": "codex-rs/hepta-plasticity/src/cell_split.rs",
-      "object": "a02fff5d9b220d79d51e9e8749b759cf3c300835"
+      "object": "17dc8627ce127fddd6ee56ef948b23b66855c96e"
     },
     {
       "path": "codex-rs/hepta-plasticity/src/cell_split_codec.rs",
@@ -874,11 +934,11 @@
     },
     {
       "path": "codex-rs/hepta-plasticity/src/lib_tests.rs",
-      "object": "e6713c80fbae67debffcf6abe4a0b76c6f6dcd8b"
+      "object": "ebd586ef84b079237fbd0527abfb4680e98c465a"
     },
     {
       "path": "codex-rs/hepta-plasticity/src/parameter_mutation_policy_v1.rs",
-      "object": "faedfdd2e5ebe46e0227fb0cdd3b8b52a652b32a"
+      "object": "263844f4dc23082ffa2d521ed281402c256db00a"
     },
     {
       "path": "codex-rs/hepta-plasticity/src/parameter_v2.rs",
@@ -890,11 +950,11 @@
     },
     {
       "path": "codex-rs/hepta-plasticity/src/topology_governance.rs",
-      "object": "67293895c1de5d3edac98afcd1b8835317e3f656"
+      "object": "760922b6a6f259bc71c454ac42f98d0668efcc76"
     },
     {
       "path": "codex-rs/hepta-plasticity/src/topology_registry.rs",
-      "object": "b108ad1c24514bf395733570493e6527cf71dfd4"
+      "object": "42f04f13ad8fa5bca19e5ad3d025ac1081923719"
     },
     {
       "path": "codex-rs/hepta-plasticity/src/topology_v2.rs",
@@ -902,11 +962,11 @@
     },
     {
       "path": "codex-rs/hepta-runtime/src/lib.rs",
-      "object": "0aed92de2962cb525017633f99dccba5cc1fef99"
+      "object": "96c74d042d205ce8dfac8b495b2ecfa047e8833c"
     },
     {
       "path": "codex-rs/hepta-runtime/src/organs_tests.rs",
-      "object": "8d9b121c9e3c703c8ebd0412ca7487b3748c441b"
+      "object": "8655e4d653a91fbbd7420e1312d9ec0d5b9b7f9b"
     },
     {
       "path": "docs/modules/learning.plasticity/TECHNICAL.md",
@@ -915,73 +975,13 @@
     {
       "path": "qualification/lane-f-shadow/tests/plasticity_structural_canary.rs",
       "object": "0ba0c909396cfdee1a315e889f7708b785594dc6"
-    },
-    {
-      "path": "codex-rs/hepta-agentd/src/control_engineering_terminal_journal.rs",
-      "object": "69dfa8ef546d74910260549eae3ebe0cd488c1eb"
-    },
-    {
-      "path": "codex-rs/hepta-agentd/src/control_engineering_terminal_journal_tests.rs",
-      "object": "bffa8b56b3feff67dd3a9ad2a9ec61bbba805061"
-    },
-    {
-      "path": "codex-rs/hepta-agentd/src/control_engineering_terminal_records.rs",
-      "object": "2fe4435b87aea239d7d31dc2d4dece738d1420a3"
-    },
-    {
-      "path": "codex-rs/hepta-agentd/src/lib.rs",
-      "object": "195e82c91834e96414d4961b0b0908b33d73bb39"
-    },
-    {
-      "path": "codex-rs/hepta-agentd/src/plasticity_runtime_budget_tests.rs",
-      "object": "f5b147486cf14fe6caa1adc265af205f78afcd06"
-    },
-    {
-      "path": "codex-rs/hepta-agentd/src/plasticity_runtime_limits.rs",
-      "object": "ab31cd47438b211eeddf7da1fe9235aeaa3d9d4a"
-    },
-    {
-      "path": "codex-rs/hepta-agentd/src/plasticity_runtime_owner.rs",
-      "object": "c7b98733dc7e3f2bc84c6d7f6a7f97e2f2eeedbd"
-    },
-    {
-      "path": "codex-rs/hepta-agentd/src/plasticity_runtime_scheduler_tests.rs",
-      "object": "1f32a6d4f5e5eeb65ea35860d35c4a3c31b9e88d"
-    },
-    {
-      "path": "codex-rs/hepta-agentd/src/runtime.rs",
-      "object": "fed881195915e697f48486126630a749e08f7871"
-    },
-    {
-      "path": "codex-rs/hepta-agentd/src/plasticity_host_replay.rs",
-      "object": "6cd531278b77d1d65dd8be37dad0a9c69afc7bfa"
-    },
-    {
-      "path": "codex-rs/hepta-agentd/src/plasticity_host_replay_tests.rs",
-      "object": "759eea2e8aea6f249f4833f2592a1c2eac6d495d"
-    },
-    {
-      "path": "codex-rs/hepta-agentd/src/plasticity_process_files.rs",
-      "object": "0d763c3ff509e182fe3d423448277f4026031fa0"
-    },
-    {
-      "path": "codex-rs/hepta-agentd/src/plasticity_process_files_tests.rs",
-      "object": "f9aa538a9627a4d4fcd8592495ec31525aa54697"
-    },
-    {
-      "path": "codex-rs/hepta-intelligence/src/plasticity_product_replay.rs",
-      "object": "5b11aacd3c7e153c02aad717a2256fcc2909455f"
-    },
-    {
-      "path": "codex-rs/hepta-intelligence/src/plasticity_product_replay_tests.rs",
-      "object": "fba7dbc33a5bff8fca4bdffb082396901e570147"
     }
   ],
   "mappingSourceIdentityMode": "exact_blob",
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "4a02fab70bb100e393d1f50c3761cc3489052293",
-    "tree": "15052274a08d666e61bfcd84ab22fdab0c310714"
+    "commit": "dbb486fe000916b752a144016c9e951849a8c40e",
+    "tree": "370c7b671c56858ce7904b15507d07baf98825ea"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
