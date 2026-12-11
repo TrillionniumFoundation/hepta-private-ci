@@ -139,6 +139,10 @@ async fn two_hundred_fifty_six_agent_control_plane_records_lock_latency() -> any
     assert!(snapshot.read.hold.count >= 258);
     assert!(snapshot.mutation.hold.count >= 64);
     assert!(snapshot.read.wait.max_nanos > 0);
+    assert_eq!(
+        rejection_classes,
+        std::collections::BTreeMap::from([("daemon:no_previous_command".to_string(), 64_u64)])
+    );
     Ok(())
 }
 

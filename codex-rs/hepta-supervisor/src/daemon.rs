@@ -819,8 +819,8 @@ async fn handle_mutation<D: ProcessDriver>(
     let agent_id = fence.agent_id.clone();
     let accepted_state_digest = fence.state_digest.clone();
     let mut supervisor = state.supervisor.lock(SupervisorLockClass::Mutation).await;
-    let actual = match agent_status_locked(&state, &supervisor, &agent_id) {
-        Ok(actual) => actual,
+    let (admitted, actual) = match agent_record_and_status_locked(&state, &supervisor, &agent_id) {
+        Ok(observed) => observed,
         Err(error) => {
             return safe_rejection(error, /*actual*/ None, /*mutation_started*/ false);
         }
@@ -888,6 +888,23 @@ async fn handle_mutation<D: ProcessDriver>(
             );
         }
     };
+
+    if matches!(&prepared, PreparedMutation::Restart)
+        && supervisor.new_owner_restart_has_no_command(&agent_id, &admitted)
+        && let Ok((current, refreshed)) =
+            agent_record_and_status_locked(&state, &supervisor, &agent_id)
+        && current == admitted
+        && control_fence_matches(&fence, &refreshed.control_fence)
+    {
+        // Both complete fleet admissions bracket fresh absence checks. This
+        // path only returns the existing rejection: it cannot write a budget,
+        // advance a revision, adopt a process, or execute a mutation.
+        return safe_rejection(
+            SupervisorError::NoPreviousCommand(agent_id),
+            Some(refreshed),
+            /*mutation_started*/ false,
+        );
+    }
 
     let preflight = match &prepared {
         PreparedMutation::Start(_) => supervisor.preflight_start(&agent_id),
@@ -990,17 +1007,27 @@ fn agent_status_locked<D: ProcessDriver>(
     supervisor: &Supervisor<D>,
     agent_id: &AgentId,
 ) -> Result<SupervisordAgentStatus, SupervisorError> {
+    agent_record_and_status_locked(state, supervisor, agent_id).map(|(_, status)| status)
+}
+
+#[cfg(unix)]
+fn agent_record_and_status_locked<D: ProcessDriver>(
+    state: &DaemonState<D>,
+    supervisor: &Supervisor<D>,
+    agent_id: &AgentId,
+) -> Result<(codex_hepta_fleet::AgentRecord, SupervisordAgentStatus), SupervisorError> {
     let record = state
         .registry
         .load()?
         .agent(agent_id)
         .cloned()
         .ok_or_else(|| SupervisorError::UnknownAgent(agent_id.clone()))?;
-    status_from(
+    let status = status_from(
         &state.supervisor_epoch,
         &record,
         supervisor.snapshot(agent_id),
-    )
+    )?;
+    Ok((record, status))
 }
 
 #[cfg(any(unix, test))]
