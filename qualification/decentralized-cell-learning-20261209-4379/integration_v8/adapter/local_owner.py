@@ -159,11 +159,39 @@ class Unit:
         return self._put('withdrawn', request, True)
 
     def _active(self, request, memo):
-        if request not in memo:
-            x = self._get('input', request)
-            memo[request] = (not self._get('withdrawn', request, True)
-                             and not self._get('revoked', x['grant'], True)
-                             and all(self._active(p, memo) for p in x['parents']))
+        # A legal sealed history can outgrow Python's call stack. Keep the same
+        # ordered, short-circuit dependency check in an explicit DFS stack.
+        stack = [(request, None, 0)]
+        visiting = set()
+        while stack:
+            current, parents, index = stack[-1]
+            if current in memo:
+                stack.pop()
+                visiting.discard(current)
+                continue
+            if parents is None:
+                x = self._get('input', current)
+                if (self._get('withdrawn', current, True)
+                        or self._get('revoked', x['grant'], True)):
+                    memo[current] = False
+                    continue
+                parents = x['parents']
+                visiting.add(current)
+                stack[-1] = (current, parents, 0)
+            if index == len(parents):
+                memo[current] = True
+                continue
+            parent = parents[index]
+            if parent in memo:
+                if not memo[parent]:
+                    memo[current] = False
+                else:
+                    stack[-1] = (current, parents, index + 1)
+            else:
+                # The public callbacks only admit existing sealed parents;
+                # a cycle therefore indicates an inconsistent stored history.
+                need(parent not in visiting, 'cyclic history')
+                stack.append((parent, None, 0))
         return memo[request]
 
     def _current(self, request):
