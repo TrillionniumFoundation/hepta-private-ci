@@ -26,7 +26,8 @@ jobs:
     # Hosted macOS runs the full suite with bounded native test parallelism.
     # Intel can exceed 90 minutes while running the unchanged full suite.
     # Allow the job to finish and upload its Bazel diagnostics.
-    timeout-minutes: ${{ matrix.os == 'macos-15-intel' && 150 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
+    # Private cache-fallback runs compile LLVM and V8 before the full suite.
+    timeout-minutes: ${{ matrix.os == 'macos-15-intel' && 150 || github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -436,7 +437,8 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   clippy:
-    timeout-minutes: 60
+    # Cold native builds must finish before the complete lint target set runs.
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -527,7 +529,8 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   verify-release-build:
-    timeout-minutes: 60
+    # Preserve release-mode compile coverage when the remote cache is unavailable.
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || 60 }}
     strategy:
       fail-fast: false
       matrix:
