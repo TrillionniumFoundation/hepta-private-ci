@@ -263,7 +263,7 @@ fn checkpoint_increment(
     *operations = operations
         .checked_add(1)
         .ok_or(OperatorClosureError::Arithmetic)?;
-    if *operations > control.max_operations() || *operations % CHECKPOINT_INTERVAL == 0 {
+    if *operations > control.max_operations() || (*operations).is_multiple_of(CHECKPOINT_INTERVAL) {
         control.checkpoint(*operations)?;
     }
     Ok(())
