@@ -426,6 +426,19 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                 1,
                 True,
             ),
+            (
+                "WARNING: Uploading BEP referenced local file: UNAVAILABLE:" + provider,
+                1,
+                True,
+            ),
+            (
+                "WARNING: Uploading BEP referenced local file: UNAVAILABLE:"
+                + provider
+                + "\nFAIL: //codex-rs:real_source_test",
+                1,
+                False,
+            ),
+            ("WARNING: Uploading BEP referenced local file: UNAVAILABLE", 1, False),
             (outage + "\nFAIL: //codex-rs:real_source_test", 1, False),
             (outage + "\nTIMEOUT: //codex-rs:real_source_test", 1, False),
             (outage + "\nerror[E0308]: mismatched types", 1, False),
@@ -509,7 +522,12 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
             "//first:target",
             "//second:target",
         ]
-        environment = {"RUNNER_OS": "Windows", "BUILDBUDDY_API_KEY": "fake-key"}
+        environment = {
+            "RUNNER_OS": "Windows",
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_REPOSITORY": run_bazel_with_buildbuddy.PRIVATE_CI_REPOSITORY,
+            "BUILDBUDDY_API_KEY": "fake-key",
+        }
 
         def run_native(command, *, env, check):
             self.assertNotIn("BUILDBUDDY_API_KEY", env)
@@ -542,6 +560,7 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                 run_bazel_with_buildbuddy.main()
         self.assertEqual(result.exception.code, 37)
         remote.assert_called_once()
+        self.assertIn("--config=buildbuddy-generic-native", remote.call_args.args[0])
         native.assert_called_once()
 
     def test_generic_cache_fallback_does_not_change_explicit_remote_options(
@@ -552,6 +571,8 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
             "--remote_executor=grpcs://custom.example",
             "--remote_cache=grpcs://custom.example",
             "--config=buildbuddy-openai",
+            "--config=buildbuddy-generic",
+            "--config=buildbuddy-generic-native",
             "--config=remote",
             "--config=ci-linux",
         ):

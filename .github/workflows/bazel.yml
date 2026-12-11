@@ -246,7 +246,7 @@ jobs:
     # Split the native Windows Bazel test leg across separate Windows hosts.
     # Build actions and host-loaded proc macros use the same MSVC ABI as the
     # test binaries, avoiding cross-ABI native archive linkage.
-    timeout-minutes: 60
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:

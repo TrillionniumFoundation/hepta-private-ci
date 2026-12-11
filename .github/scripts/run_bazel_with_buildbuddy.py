@@ -463,26 +463,28 @@ def run_with_generic_cache(
                 print(line, file=sys.stderr, end="", flush=True)
                 if is_source_failure(line):
                     source_failed = True
-                if (
-                    line.startswith("ERROR:")
-                    and "https://buildbuddy.io/contact" in line
-                    and (
-                        (
-                            "RemoteExecutionCapabilitiesException:" in line
-                            and "StatusRuntimeException: UNAVAILABLE:" in line
-                            and (
-                                "Error computing the main repository mapping:" in line
-                                or "Error loading option @" in line
-                                or "no such package '@@" in line
-                            )
-                        )
-                        or (
-                            " failed: Failed to query remote execution capabilities: UNAVAILABLE:"
-                            in line
-                        )
-                    )
+                if unavailable or "https://buildbuddy.io/contact" not in line:
+                    continue
+                if line.startswith(
+                    "WARNING: Uploading BEP referenced local file: UNAVAILABLE:"
                 ):
                     unavailable = True
+                elif line.startswith("ERROR:"):
+                    repository_mapping_failed = (
+                        "RemoteExecutionCapabilitiesException:" in line
+                        and "StatusRuntimeException: UNAVAILABLE:" in line
+                        and (
+                            "Error computing the main repository mapping:" in line
+                            or "Error loading option @" in line
+                            or "no such package '@@" in line
+                        )
+                    )
+                    capabilities = (
+                        "Failed to query remote execution capabilities: UNAVAILABLE:"
+                    )
+                    unavailable = (
+                        repository_mapping_failed or f" failed: {capabilities}" in line
+                    )
             status = process.wait()
         if status > 0 and unavailable and not source_failed:
             # Bazel test summaries and compiler diagnostics can also be on
@@ -532,13 +534,15 @@ def main() -> None:
         option_contains_value(prefix, "--config", name)
         for name in (
             "remote",
+            GENERIC_REMOTE_CONFIG,
+            PRIVATE_NATIVE_REMOTE_CONFIG,
             "buildbuddy-generic-rbe",
             "buildbuddy-openai",
             "buildbuddy-openai-rbe",
         )
     )
     if (
-        config == GENERIC_REMOTE_CONFIG
+        config in {GENERIC_REMOTE_CONFIG, PRIVATE_NATIVE_REMOTE_CONFIG}
         and not explicit_remote
         and command_name
         in {
@@ -560,7 +564,8 @@ def main() -> None:
         # Only our generic cache-only requests can fail over. Preserve the
         # complete roster, local execution policies and target ABI.
         print(
-            "Generic BuildBuddy is unavailable; retrying native Bazel without its cache or downloader.",
+            "Generic BuildBuddy is unavailable; retrying the same native Bazel "
+            "command without its cache, downloader, or event upload.",
             file=sys.stderr,
             flush=True,
         )
