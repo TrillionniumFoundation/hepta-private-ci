@@ -160,6 +160,7 @@ def verify_independent_backup(root: Path, bundle: Path, heads: dict[str, str]) -
 
 def plan_retirement(
     root: Path, output: Path, *, preserve_branches: tuple[str, ...] = (),
+    skip_unmerged_previews: bool = False,
 ) -> dict[str, Any]:
     remote_url = validated_remote_url(root)
     if git(root, "rev-parse", "--is-shallow-repository").stdout.strip() != "false":
@@ -199,7 +200,9 @@ def plan_retirement(
             if bases.returncode not in (0, 1):
                 raise RefSafetyError("Cannot compute merge bases")
             row["mergeBases"] = bases.stdout.splitlines()
-            if len(row["mergeBases"]) == 1:
+            if skip_unmerged_previews:
+                row["unmergedPreviewStatus"] = "skipped_by_request"
+            elif len(row["mergeBases"]) == 1:
                 row["changedPaths"] = git(
                     root, "diff", "--name-only", "-z", row["mergeBases"][0], sha,
                 ).stdout.rstrip("\0").split("\0")
@@ -227,6 +230,7 @@ def plan_retirement(
         "remoteUrl": remote_url,
         "main": heads["main"], "defaultBranch": default, "branches": rows,
         "preserveBranches": sorted(preserved),
+        "skipUnmergedPreviews": skip_unmerged_previews,
         "bundleSha256": sha256(bundle), "backupVerified": True,
         "backupVerification": backup_verification,
         "allHeadsRetainedByMain": all(row["ancestorOfMain"] for row in rows),
@@ -431,11 +435,18 @@ def main() -> int:
         "--preserve-branch", action="append", default=[],
         help="Additional exact branch to preserve; HIA names and source trees are always preserved",
     )
+    parser.add_argument(
+        "--skip-unmerged-previews", action="store_true",
+        help="When planning, skip unmerged path diffs and merge-tree previews; retain all safety checks",
+    )
     args = parser.parse_args()
+    if args.action != "plan" and args.skip_unmerged_previews:
+        raise RefSafetyError("--skip-unmerged-previews is only valid when planning")
     validated_remote_url(args.root)
     if args.action == "plan":
         result = plan_retirement(
             args.root, args.output, preserve_branches=tuple(args.preserve_branch),
+            skip_unmerged_previews=args.skip_unmerged_previews,
         )
         print(json.dumps({"branches": len(result["branches"]), "main": result["main"]}))
         if os.environ.get("GITHUB_OUTPUT"):

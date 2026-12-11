@@ -1,5 +1,7 @@
 """Real local Git remotes exercise backup, ancestry, races and atomic deletion."""
+from contextlib import redirect_stdout
 from pathlib import Path
+import io
 import json
 import os
 import subprocess
@@ -550,6 +552,69 @@ class RetirementTests(unittest.TestCase):
             tool.verify_independent_backup(self.root, self.out / "all-branches.bundle", heads)
         self.assertEqual(plan["backupVerification"]["frozenHeadCount"], len(heads))
         self.assertFalse(list(self.out.glob("independent-restore-*")))
+
+    def test_skip_previews_preserves_frozen_refs_protection_and_independent_backup(self):
+        main = tool.remote_heads(self.root)["main"]
+        tool.git(self.remote, "update-ref", "refs/heads/hia/keep", main)
+        tool.git(self.remote, "update-ref", "refs/heads/ordinary-kept", main)
+        before = tool.remote_heads(self.root)
+        preserved = ("ordinary-kept",)
+        normal = tool.plan_retirement(self.root, self.out, preserve_branches=preserved)
+        skipped_output = self.home / "skipped-backup"
+        original_git = tool.git
+
+        def no_preview_commands(root, *args, **kwargs):
+            self.assertNotIn(args[0], ("diff", "merge-tree"))
+            return original_git(root, *args, **kwargs)
+
+        with patch.object(tool, "git", no_preview_commands):
+            skipped = tool.plan_retirement(
+                self.root, skipped_output, preserve_branches=preserved,
+                skip_unmerged_previews=True,
+            )
+        normal_rows = {row["branch"]: row for row in normal["branches"]}
+        self.assertFalse(normal["skipUnmergedPreviews"])
+        self.assertIn("mergePreview", normal_rows["unmerged"])
+        self.assertEqual(normal_rows["unmerged"]["changedPaths"], ["unique.txt"])
+        self.assertTrue(skipped["skipUnmergedPreviews"])
+        self.assertEqual(skipped["backupVerification"], normal["backupVerification"])
+        self.assertTrue(skipped["backupVerification"]["independent"])
+        for row in skipped["branches"]:
+            expected = dict(normal_rows[row["branch"]])
+            actual = dict(row)
+            if not row["ancestorOfMain"]:
+                self.assertEqual(actual.pop("unmergedPreviewStatus"), "skipped_by_request")
+                for key in ("changedPaths", "mergePreview", "mergePreviewClean"):
+                    self.assertNotIn(key, actual)
+                    expected.pop(key, None)
+            self.assertEqual(actual, expected)
+        receipt = tool.apply_retirement(
+            self.root, skipped_output, tool.sha256(skipped_output / "plan.json"),
+        )
+        self.assertEqual(receipt["branchesDeleted"], ["merged"])
+        self.assertEqual(tool.remote_heads(self.root), {k: v for k, v in before.items() if k != "merged"})
+
+    def test_cli_skip_previews_is_plan_only_and_changed_heads_remain_protected(self):
+        arguments = ["retirement", "plan", "--root", str(self.root),
+                     "--output", str(self.out), "--skip-unmerged-previews"]
+        with patch.object(sys, "argv", arguments), patch.dict(os.environ, {"GITHUB_OUTPUT": ""}):
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(tool.main(), 0)
+        plan = json.loads((self.out / "plan.json").read_text())
+        digest = tool.sha256(self.out / "plan.json")
+        self.assertTrue(plan["skipUnmergedPreviews"])
+        before = tool.remote_heads(self.root)
+        arguments[1] = "apply"
+        arguments += ["--expected-plan-sha256", digest]
+        with patch.object(sys, "argv", arguments):
+            with self.assertRaisesRegex(tool.RefSafetyError, "only valid when planning"):
+                tool.main()
+        self.assertEqual(tool.remote_heads(self.root), before)
+        tool.git(self.remote, "update-ref", "refs/heads/merged", before["unmerged"])
+        receipt = tool.apply_retirement(self.root, self.out, digest)
+        self.assertEqual(receipt["branchesDeleted"], [])
+        self.assertIn({"branch": "merged", "reason": "ref_changed_or_absent"}, receipt["skipped"])
+        self.assertEqual(tool.remote_heads(self.root)["merged"], before["unmerged"])
 
 
 if __name__ == "__main__":

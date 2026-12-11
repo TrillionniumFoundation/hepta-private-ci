@@ -70,3 +70,16 @@ verified bundle itself in durable storage.
 Applying requires this independent restoration proof to match the frozen plan,
 as well as the unchanged bundle and independently retained plan digest. Old plans
 that only passed verification inside the source repository must be regenerated.
+
+## Optional unmerged previews
+
+`plan --skip-unmerged-previews` omits the informational path diffs and `merge-tree`
+previews for unmerged branches. The default still generates those previews when
+there is one merge base. The plan records `skipUnmergedPreviews` and marks each
+unmerged row `unmergedPreviewStatus: skipped_by_request` when the option is used.
+Skipped rows contain no generated diff or merge-preview fields.
+
+Merge-base discovery, frozen heads, ancestry eligibility, HIA and explicit
+preservation, destination checks, and independently restored full backups remain
+mandatory. Application still uses exact ref leases and main-retention checks.
+The option is valid only for planning and cannot change an existing plan at apply.
