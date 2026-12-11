@@ -59,7 +59,27 @@ mapping observer and performance example. They are not activated by this change.
 The current normal package and cross-crate test entry remains the qualification
 path for the adapted implementation.
 
-The registered module-operation inventory remains distinct from these additive
-source interfaces. Source integration and successful ordinary regressions do not
-satisfy scientific acceptance, future-window efficacy, deployment performance,
-coverage thresholds, mutation scores, production activation or release gates.
+Source integration and successful ordinary regressions do not satisfy scientific
+acceptance, future-window efficacy, deployment performance, coverage thresholds,
+mutation scores, production activation or release gates.
+
+## Source inventory and compatibility
+
+The implementation map inventories the 31 crate-root free functions, including
+compatibility aliases, and the existing pinned-payload loader operation. Each
+operation binds an exact source blob. This inventory describes source interfaces;
+it does not certify that a caller derived targets or outcomes from the ledger.
+
+V3 remains additive. Existing default V2, target-builder, owner-terminal and
+pinned-loader APIs remain available to current consumers. The historical
+`compatibility-api` feature policy is superseded by this compatibility decision.
+The cross-crate contract test links both surfaces.
+
+The original dedicated workflow, receipt and mutation scripts, performance
+example and dated hardening report remain available in the merged original
+history. They are not active qualification entry points. A nonzero mutation
+process exit, a log hash, or percentiles from two to five observations do not
+establish the original coverage, mutation, performance or scientific claims.
+Current ordinary tests and compiler checks retain their existing assertions,
+timeouts and independent source identities; source-map validation proves source
+navigation and declared bindings only.
