@@ -1,0 +1,77 @@
+--- reviewed/run_native_cube_once_v1.py
++++ frozen/run_native_cube_once_v1.py
+@@ -199,6 +199,8 @@
+         stdout, stderr = out/(name+'.stdout'), out/(name+'.stderr')
+         process = None
+         failure = None
++        cleanup_error = None
++        child_reaped = False
+         try:
+             with stdout.open('xb') as so, stderr.open('xb') as se:
+                 process = subprocess.Popen([str(binary)], stdin=subprocess.PIPE, stdout=so, stderr=se,
+@@ -211,9 +213,16 @@
+                         os.killpg(process.pid, signal.SIGKILL)
+                     except ProcessLookupError:
+                         pass
+-                    process.communicate()
++                    try:
++                        process.communicate(timeout=5)
++                    except BaseException as cleanup_exc:
++                        cleanup_error = type(cleanup_exc).__name__+': '+str(cleanup_exc)
++                    finally:
++                        child_reaped = process.returncode is not None
+                     raise
+         finally:
++            child_reaped = process is not None and process.returncode is not None
++            cleanup_incomplete = process is not None and not child_reaped
+             waited_wall = time.monotonic()-before_wall
+             row = {'name': name, 'exit_code': None if process is None else process.returncode,
+                    'full_waited_child_CPU_seconds': cpu(resource.RUSAGE_CHILDREN)-before_cpu,
+@@ -221,9 +230,11 @@
+                    'request': {'bytes': len(data), 'sha256': sha(data)},
+                    'stdout': pin(stdout) if stdout.exists() else None,
+                    'stderr': pin(stderr) if stderr.exists() else None,
+-                   'exception': failure}
++                   'exception': failure, 'child_reaped': child_reaped,
++                   'cleanup_error': cleanup_error, 'cleanup_incomplete': cleanup_incomplete,
++                   'cost_partial': cleanup_incomplete}
+             calls.append(row); snapshot(out/'RESULT.json', result)
+-        need(process is not None and failure is None and waited_wall <= wall_cap, 'complete per-invocation wall gate')
++        need(process is not None and child_reaped and failure is None and waited_wall <= wall_cap, 'complete per-invocation wall gate')
+         need(row['full_waited_child_CPU_seconds'] <= cap, 'complete per-invocation CPU gate')
+         return process.returncode, stdout.read_bytes()
+ 
+@@ -283,23 +294,29 @@
+         cost = {'complete_waited_child_CPU_seconds': child_cpu, 'full_owner_CPU_seconds': owner_cpu,
+                 'combined_CPU_seconds': child_cpu+owner_cpu, 'owner_wall_seconds_since_module_entry': wall,
+                 'maximum_owner_rss_KiB': resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}
+-        within = (all(finite_nonnegative(v) for v in cost.values())
++        cost_partial = any(call['cost_partial'] for call in calls)
++        within = (not cost_partial and all(finite_nonnegative(v) for v in cost.values())
+                   and child_cpu <= BOUNDS['aggregate_child_CPU_seconds']
+                   and child_cpu+owner_cpu <= BOUNDS['combined_CPU_seconds']
+                   and wall <= BOUNDS['owner_wall_seconds'])
+         result['complete_cost'] = cost
++        result['cost_partial'] = cost_partial
++        result['all_launched_children_reaped'] = not cost_partial
+         result['final_aggregate_budget_gate_passed'] = within
+         result['cost_scope'] = 'Full owner RUSAGE_SELF includes startup/imports, full input validation, all complete waited child commands, exact comparison, refusal construction, all output file hashes and input rechecks. Wall starts at first module time call. Final small RESULT/COMPLETE_COST serialization/hash/print/exit excluded; evidence archive and transfer are separately measured. Child costs are not added twice.'
+         result['temporary_refusal_request_storage'] = 'Complete original ACTUAL_REQUEST is pinned once; each exact mutated input is deterministically reconstructed by the pinned owner source and its name. Whole request SHA/bytes and complete stdout/stderr are retained. No unretained model selection or edit is attempted.'
+         if not within:
+-            result['status'] = 'FAILED_FINAL_COMPLETE_BUDGET_GATE'
+-            error = RuntimeError('complete final budget exceeded')
++            result['status'] = ('FAILED_INCOMPLETE_CHILD_CLEANUP' if cost_partial
++                                else 'FAILED_FINAL_COMPLETE_BUDGET_GATE')
++            error = RuntimeError('unreaped owned child; cost partial' if cost_partial
++                                 else 'complete final budget exceeded')
+         snapshot(out/'RESULT.json', result)
+         snapshot(out/'COMPLETE_COST.json', {'status': result['status'], 'protocol_sha256': sha(plan_raw),
+             'result': pin(out/'RESULT.json'), 'owner_source': plan['owner_source'],
+             'verification_source': plan['verification_source'], 'cost': cost,
+             'complete_invocation_count': len(calls), 'typed_refusals': len(controls),
+-            'within_budgets': within, 'work': result.get('exact_parity', {}).get('native_work'),
++            'within_budgets': within, 'cost_partial': cost_partial,
++            'all_launched_children_reaped': not cost_partial, 'work': result.get('exact_parity', {}).get('native_work'),
+             'exact_comparisons': result.get('exact_parity', {}).get('comparisons')})
+         print(json.dumps({'status': result['status'], 'cost': cost, 'result': pin(out/'RESULT.json'),
+                           'complete_cost': pin(out/'COMPLETE_COST.json')}, sort_keys=True), flush=True)

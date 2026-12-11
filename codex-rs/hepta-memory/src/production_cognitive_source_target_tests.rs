@@ -253,6 +253,9 @@ impl crate::FinalUseProductionOutboxTarget for LostAckTarget {
                 CognitiveSourceTerminalObservation::Quarantined { reason } => {
                     ProductionTerminalObservation::Quarantined { reason }
                 }
+                CognitiveSourceTerminalObservation::Indeterminate { reason } => {
+                    ProductionTerminalObservation::Indeterminate { reason }
+                }
                 CognitiveSourceTerminalObservation::Unavailable { reason } => {
                     ProductionTerminalObservation::Unavailable { reason }
                 }
@@ -298,10 +301,10 @@ async fn destination_recomputes_full_semantics_and_deduplicates_exact_replay() {
 #[tokio::test]
 async fn predecessor_mismatch_is_deterministic_not_applied_inside_destination_transaction() {
     let temp = TempDir::new().expect("temp");
-    let store = store(&temp).await;
-    let owner = store.owner_agent_id().clone();
+    let database = store(&temp).await;
+    let owner = database.owner_agent_id().clone();
     let target =
-        CognitiveSourceOutboxTarget::new(store, CognitiveAccess::agent_private(owner.clone()))
+        CognitiveSourceOutboxTarget::new(database, CognitiveAccess::agent_private(owner.clone()))
             .expect("target");
 
     let operation_id = "operation:cognitive-predecessor-mismatch";
@@ -310,14 +313,37 @@ async fn predecessor_mismatch_is_deterministic_not_applied_inside_destination_tr
     let intent = operation(&owner, operation_id, &payload, &draft, Some(predecessor));
     let request = direct_request(&intent, payload);
 
-    assert!(matches!(
-        target.dispatch(request.clone()).await,
-        ProductionTargetOutcome::NotApplied { .. }
-    ));
+    let first = target.dispatch(request.clone()).await;
+    assert!(matches!(first, ProductionTargetOutcome::NotApplied { .. }));
+    drop(target);
+    let reopened =
+        CognitiveSourceOutboxTarget::new(store(&temp).await, CognitiveAccess::agent_private(owner))
+            .expect("reopened target");
     assert_eq!(
-        target.observe_terminal(&request).await,
+        reopened.observe_terminal(&request).await,
         CognitiveSourceTerminalObservation::NotApplied
     );
+    assert_eq!(reopened.dispatch(request).await, first);
+}
+
+#[tokio::test]
+async fn absent_destination_record_does_not_prove_an_operation_was_not_applied() {
+    let temp = TempDir::new().expect("temp");
+    let store = store(&temp).await;
+    let owner = store.owner_agent_id().clone();
+    let target =
+        CognitiveSourceOutboxTarget::new(store, CognitiveAccess::agent_private(owner.clone()))
+            .expect("target");
+
+    let operation_id = "operation:cognitive-not-yet-entered";
+    let (draft, payload) = source_payload(operation_id, b"not-yet-entered");
+    let intent = operation(&owner, operation_id, &payload, &draft, None);
+    let request = direct_request(&intent, payload);
+
+    assert!(matches!(
+        target.observe_terminal(&request).await,
+        CognitiveSourceTerminalObservation::Indeterminate { .. }
+    ));
 }
 
 #[tokio::test]
