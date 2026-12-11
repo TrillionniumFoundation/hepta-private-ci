@@ -93,6 +93,7 @@ jobs:
           sha256sum /usr/bin/ssh-keygen
 
       - name: bazel test //...
+        id: bazel_execution
         env:
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
         shell: bash
@@ -205,6 +206,18 @@ jobs:
             //codex-rs/app-server:app-server-all-test \
             //codex-rs/app-server:app-server-all-wine-exec-test \
             //codex-rs/exec-server:exec-server-capability_discovery-test
+
+      - name: Capture unverified MODULE.bazel.lock evidence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          python_bin=python3
+          if [[ "${RUNNER_OS}" == "Windows" ]]; then
+            python_bin=python
+          fi
+          "${python_bin}" .github/scripts/capture_module_lock_evidence.py \
+            --build-outcome '${{ steps.bazel_execution.outcome }}' \
+            --prior-status '${{ job.status }}'
 
       - name: Upload Bazel execution logs
         if: always() && !cancelled()
@@ -342,6 +355,18 @@ jobs:
           ./.github/scripts/report-windows-loader-faults.ps1
           ./.github/scripts/probe-windows-fs-helper-loader.ps1
 
+      - name: Capture unverified MODULE.bazel.lock evidence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          python_bin=python3
+          if [[ "${RUNNER_OS}" == "Windows" ]]; then
+            python_bin=python
+          fi
+          "${python_bin}" .github/scripts/capture_module_lock_evidence.py \
+            --build-outcome '${{ steps.windows_test_shard.outcome }}' \
+            --prior-status '${{ job.status }}'
+
       - name: Upload Bazel execution logs
         if: always() && !cancelled()
         continue-on-error: true
@@ -404,6 +429,7 @@ jobs:
           cache-scope: bazel-${{ github.job }}
 
       - name: bazel test //...
+        id: bazel_execution
         env:
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
         shell: bash
@@ -434,6 +460,18 @@ jobs:
             "${bazel_test_args[@]}" \
             -- \
             "${bazel_targets[@]}"
+
+      - name: Capture unverified MODULE.bazel.lock evidence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          python_bin=python3
+          if [[ "${RUNNER_OS}" == "Windows" ]]; then
+            python_bin=python
+          fi
+          "${python_bin}" .github/scripts/capture_module_lock_evidence.py \
+            --build-outcome '${{ steps.bazel_execution.outcome }}' \
+            --prior-status '${{ job.status }}'
 
       - name: Upload Bazel execution logs
         if: always() && !cancelled()
@@ -500,6 +538,7 @@ jobs:
           cache-scope: bazel-${{ github.job }}
 
       - name: bazel build --config=clippy lint targets
+        id: bazel_execution
         env:
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
         shell: bash
@@ -532,6 +571,18 @@ jobs:
             "${bazel_clippy_args[@]}" \
             -- \
             "${bazel_targets[@]}"
+
+      - name: Capture unverified MODULE.bazel.lock evidence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          python_bin=python3
+          if [[ "${RUNNER_OS}" == "Windows" ]]; then
+            python_bin=python
+          fi
+          "${python_bin}" .github/scripts/capture_module_lock_evidence.py \
+            --build-outcome '${{ steps.bazel_execution.outcome }}' \
+            --prior-status '${{ job.status }}'
 
       - name: Upload Bazel execution logs
         if: always() && !cancelled()
@@ -594,6 +645,7 @@ jobs:
           cache-scope: bazel-${{ github.job }}
 
       - name: bazel build verify-release-build targets
+        id: bazel_execution
         env:
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
         shell: bash
@@ -649,6 +701,18 @@ jobs:
             --build_metadata=TAG_job=verify-bwrap \
             -- \
             //codex-rs/bwrap:bwrap
+
+      - name: Capture unverified MODULE.bazel.lock evidence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          python_bin=python3
+          if [[ "${RUNNER_OS}" == "Windows" ]]; then
+            python_bin=python
+          fi
+          "${python_bin}" .github/scripts/capture_module_lock_evidence.py \
+            --build-outcome '${{ steps.bazel_execution.outcome }}' \
+            --prior-status '${{ job.status }}'
 
       - name: Upload Bazel execution logs
         if: always() && !cancelled()

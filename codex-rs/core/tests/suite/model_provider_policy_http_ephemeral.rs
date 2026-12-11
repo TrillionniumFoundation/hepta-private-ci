@@ -125,7 +125,7 @@ impl EphemeralModelInputContributor for GuardedEphemeralInput {
                 digest(b"guarded-source-binding"),
                 digest(b"guarded-final-use-marker"),
                 "guarded-final-use-marker",
-                4,
+                /*claimed_token_count*/ 4,
             )?;
             Ok(Some(proposal.with_final_use_guard(Box::new(
                 RejectingFinalUseGuard {
@@ -155,7 +155,7 @@ impl EphemeralModelInputContributor for TestEphemeralInput {
                 model_context_window: input.model_context_window,
             });
         if self.deactivate_policy {
-            self.policy.set_active(false);
+            self.policy.set_active(/*active*/ false);
         }
         let proposal = (|| {
             Ok(Some(EphemeralModelInputProposal::new(
@@ -167,7 +167,7 @@ impl EphemeralModelInputContributor for TestEphemeralInput {
                 digest(b"test-source-binding"),
                 digest(marker.as_bytes()),
                 marker,
-                3,
+                /*claimed_token_count*/ 3,
             )?))
         })();
         Box::pin(std::future::ready(proposal))
@@ -199,9 +199,9 @@ fn attached_http_send_changes_only_the_physical_request() -> Result<()> {
             sse(vec![ev_response_created("resp-1"), ev_completed("resp-1")]),
         )
         .await;
-        let policy = ProviderPolicyState::new(true, TestDecision::Allow);
+        let policy = ProviderPolicyState::new(/*active*/ true, TestDecision::Allow);
         policy.terminal_release.add_permits(4);
-        let input = TestEphemeralInput::new(Arc::clone(&policy), false);
+        let input = TestEphemeralInput::new(Arc::clone(&policy), /*deactivate_policy*/ false);
         let test = test_codex()
             .with_model_info_override("gpt-5.5", |model| {
                 model.context_window = Some(10_000);
@@ -241,7 +241,7 @@ fn attached_http_send_changes_only_the_physical_request() -> Result<()> {
 fn final_use_guard_runs_after_policy_admission_and_before_http_dispatch() -> Result<()> {
     run_http_policy_test(async {
         let server = start_mock_server().await;
-        let policy = ProviderPolicyState::new(true, TestDecision::Allow);
+        let policy = ProviderPolicyState::new(/*active*/ true, TestDecision::Allow);
         policy.terminal_release.add_permits(4);
         let calls = Arc::new(AtomicUsize::new(0));
         let guard_calls = Arc::new(AtomicUsize::new(0));
@@ -286,9 +286,9 @@ fn active_ephemeral_input_forces_sensitive_http_when_websockets_are_enabled() ->
             sse(vec![ev_response_created("resp-1"), ev_completed("resp-1")]),
         )
         .await;
-        let policy = ProviderPolicyState::new(true, TestDecision::Allow);
+        let policy = ProviderPolicyState::new(/*active*/ true, TestDecision::Allow);
         policy.terminal_release.add_permits(4);
-        let input = TestEphemeralInput::new(Arc::clone(&policy), false);
+        let input = TestEphemeralInput::new(Arc::clone(&policy), /*deactivate_policy*/ false);
         let test = test_codex()
             .with_config(|config| {
                 config.model_provider.supports_websockets = true;
@@ -355,9 +355,9 @@ fn ephemeral_http_does_not_follow_redirects() -> Result<()> {
                 .insert_header("location", format!("{}/v1/responses", redirected.uri())),
         )
         .await;
-        let policy = ProviderPolicyState::new(true, TestDecision::Allow);
+        let policy = ProviderPolicyState::new(/*active*/ true, TestDecision::Allow);
         policy.terminal_release.add_permits(4);
-        let input = TestEphemeralInput::new(Arc::clone(&policy), false);
+        let input = TestEphemeralInput::new(Arc::clone(&policy), /*deactivate_policy*/ false);
         let test = test_codex()
             .with_config(|config| {
                 config.model_provider.request_max_retries = Some(0);
@@ -389,7 +389,7 @@ fn frozen_policy_and_single_claimant_rules_fail_closed_before_send() -> Result<(
             [(true, 1usize, 1usize), (false, 2usize, 0usize)]
         {
             let server = start_mock_server().await;
-            let policy = ProviderPolicyState::new(true, TestDecision::Block);
+            let policy = ProviderPolicyState::new(/*active*/ true, TestDecision::Block);
             let inputs = (0..claimant_count)
                 .map(|_| TestEphemeralInput::new(Arc::clone(&policy), deactivate_policy))
                 .collect::<Vec<_>>();
@@ -433,8 +433,8 @@ fn inactive_policy_preserves_provider_retry_without_proposals() -> Result<()> {
             ],
         )
         .await;
-        let policy = ProviderPolicyState::new(false, TestDecision::Block);
-        let input = TestEphemeralInput::new(Arc::clone(&policy), false);
+        let policy = ProviderPolicyState::new(/*active*/ false, TestDecision::Block);
+        let input = TestEphemeralInput::new(Arc::clone(&policy), /*deactivate_policy*/ false);
         let test = test_codex()
             .with_config(|config| config.model_provider.stream_max_retries = Some(1))
             .with_extensions(extensions(Arc::clone(&policy), &[Arc::clone(&input)]))

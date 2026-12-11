@@ -28,7 +28,7 @@ use tokio::sync::oneshot;
 use tokio::time::timeout;
 
 fn user_input(text: &str) -> TurnInputRequest {
-    user_input_with_client_id(text, None)
+    user_input_with_client_id(text, /*client_id*/ None)
 }
 
 fn user_input_with_client_id(text: &str, client_id: Option<&str>) -> TurnInputRequest {

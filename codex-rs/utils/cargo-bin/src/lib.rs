@@ -54,7 +54,7 @@ pub fn cargo_bin(name: &str) -> Result<PathBuf, CargoBinError> {
     }
     // Legacy Cargo tests place binaries beside the test executable, or one
     // level above its deps directory. Resolve that bounded location directly:
-    // assert_cmd 2.2 panics when an optional binary is absent.
+    // keep optional lookup fallible and return the binary path, not a runner command.
     let mut path =
         std::env::current_exe().map_err(|source| CargoBinError::CurrentExe { source })?;
     path.pop();

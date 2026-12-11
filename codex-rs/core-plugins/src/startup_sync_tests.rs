@@ -16,8 +16,8 @@ use wiremock::ResponseTemplate;
 use wiremock::matchers::header_exists;
 use wiremock::matchers::method;
 use wiremock::matchers::path;
-#[cfg(unix)]
-use zip::HasZipMetadata;
+use zip::System;
+use zip::ZipArchive;
 use zip::ZipWriter;
 use zip::write::SimpleFileOptions;
 
@@ -1506,6 +1506,37 @@ fn curated_repo_backup_archive_zip_bytes(sha: &str) -> Vec<u8> {
     writer.finish().expect("finish zip writer").into_inner()
 }
 
+#[test]
+fn extract_zipball_rejects_symlink_entries() {
+    let cursor = std::io::Cursor::new(Vec::new());
+    let mut writer = ZipWriter::new(cursor);
+    let options = SimpleFileOptions::default().system(System::Unix);
+    writer
+        .add_symlink("root/link", "../../outside", options)
+        .expect("add symlink entry");
+    let bytes = writer.finish().expect("finish zip").into_inner();
+    {
+        let mut archive =
+            ZipArchive::new(std::io::Cursor::new(&bytes)).expect("read symlink fixture");
+        let entry = archive.by_name("root/link").expect("read symlink entry");
+        assert!(
+            entry.is_symlink(),
+            "fixture must contain a real symlink entry"
+        );
+    }
+    let destination = tempdir().expect("destination");
+
+    let err = extract_zipball_to_dir(&bytes, destination.path())
+        .expect_err("symlink archive entries must be rejected");
+    assert!(err.contains("is a symlink"));
+    assert_eq!(
+        std::fs::symlink_metadata(destination.path().join("link"))
+            .expect_err("rejected symlink must not be created")
+            .kind(),
+        std::io::ErrorKind::NotFound
+    );
+}
+
 #[cfg(unix)]
 #[test]
 fn extract_zipball_masks_special_permission_bits() {
@@ -1513,24 +1544,34 @@ fn extract_zipball_masks_special_permission_bits() {
 
     let cursor = std::io::Cursor::new(Vec::new());
     let mut writer = ZipWriter::new(cursor);
+    let entry_mode = 0o107755;
+    // unix_permissions() masks special bits before the archive is written.
     let options = SimpleFileOptions::default()
-        .system(zip::System::Unix)
-        .external_attributes(/*external_perms*/ 0o104755_u32 << 16);
+        .system(System::Unix)
+        .external_attributes(/*external_perms*/ entry_mode << 16);
     writer
         .start_file("root/plugin", options)
         .expect("start executable entry");
     writer.write_all(b"plugin").expect("write plugin");
     let bytes = writer.finish().expect("finish zip").into_inner();
-    // Inspect the original archive attributes: ZIP 9's unix_mode() already
-    // clears special bits, while the direct permission test covers our mask.
-    let mut archive = ZipArchive::new(std::io::Cursor::new(&bytes)).expect("read fixture");
-    let raw_mode = archive
-        .by_index(/*file_number*/ 0)
-        .expect("fixture entry")
-        .get_metadata()
-        .external_attributes
-        >> 16;
-    assert_ne!(raw_mode & 0o4000, 0, "fixture must contain SUID");
+    {
+        let mut archive =
+            ZipArchive::new(std::io::Cursor::new(&bytes)).expect("read permission fixture");
+        let entry = archive
+            .by_name("root/plugin")
+            .expect("read executable entry");
+        // unix_mode() is sanitized by zip; check the original archive attributes first.
+        assert_eq!(
+            entry.external_attributes() >> 16,
+            entry_mode,
+            "fixture must preserve SUID/SGID/sticky bits before extraction"
+        );
+        assert_eq!(
+            entry.unix_mode(),
+            Some(entry_mode & !0o7000),
+            "zip must mask special bits in its reported Unix mode"
+        );
+    }
     let destination = tempdir().expect("destination");
 
     extract_zipball_to_dir(&bytes, destination.path()).expect("extract archive");
