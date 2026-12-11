@@ -1,0 +1,62 @@
+{
+  "adoption": false,
+  "claim": "weight realizability of repair on exposed finite stored-law graphs only; not general WSP or BP replacement",
+  "failure": "retain exact infeasibility or validation failure; do not relax constraints",
+  "frozen_before_candidate_solve_ns": 1796394300123855400,
+  "head_layout": "3 continuation rows by 49 (48 hidden and bias); all other parameters frozen",
+  "hidden_holdout": false,
+  "inputs": {
+    "audit_0000": {
+      "bytes": 1405599,
+      "path": "/workspace/scratch/119312d02645/runtime_wsp/native08-source-recovery/actual-run-20261204-v1/output/01-audit-0000.json",
+      "sha256": "01220459c4159809f8d6928e6ec44bd410462ad1a45582877f9ca10d670b99d9"
+    },
+    "audit_0032": {
+      "bytes": 1109705,
+      "path": "/workspace/scratch/119312d02645/runtime_wsp/native08-source-recovery/actual-run-20261204-v1/output/02-audit-0032.json",
+      "sha256": "91d09152b17daa81e366a7eefdf9203328ecdd5ed47777d06571d48fc8ff0948"
+    },
+    "counterexamples": {
+      "bytes": 5906,
+      "path": "/workspace/scratch/764c601b28c4/analysis/ndu-cost-source/COUNTEREXAMPLES.json",
+      "sha256": "26f4041e01aeb7d31b03d694ceef4adc779448c195b82de7e53088a343195929"
+    },
+    "joint_model": {
+      "bytes": 641488,
+      "path": "/workspace/scratch/119312d02645/wsp_q147_compiler_20261204/output/CANDIDATE_APPROVED.json",
+      "sha256": "1ef287f2a0bbe286116d85167541371377b3e17a6e18846c4447d5e9d9d109f7"
+    },
+    "joint_response": {
+      "bytes": 131630,
+      "path": "/workspace/scratch/764c601b28c4/analysis/ndu-cost-source/inputs/combined.response.json.gz",
+      "sha256": "a2c31b536d5fdf12e54b59e26127d64cb2787864b993cb3ea576cb26c9f397fd"
+    }
+  },
+  "interventions": [
+    {
+      "from": 4,
+      "state": 46,
+      "to": 3,
+      "world": 1
+    },
+    {
+      "from": 4,
+      "state": 67,
+      "to": 3,
+      "world": 1
+    }
+  ],
+  "limits": {
+    "blas_threads": 1,
+    "cpu_affinity": 1
+  },
+  "margin": "1/1048576",
+  "objective": "minimize L1 delta with L-infinity <=16, L1 <=128",
+  "other_actions": "exactly retain joint policy",
+  "parent_research_commit": "a73409d59a9c03a4c9feef38dee0dad2521cc83b",
+  "schema": "hepta.ndu-retention-q147-plan.v1",
+  "script_sha256": "0ff901bb943d0f706f21355ae7ab60c30fb39a4561bc447e58e858f8f8ccc1ae",
+  "solver": "one scipy HiGHS LP; 30 seconds maximum; internal margin twice final margin",
+  "solver_calls_max": 1,
+  "training_steps": 0
+}

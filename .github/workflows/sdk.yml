@@ -45,7 +45,8 @@ jobs:
 
   sdks:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    # Cold native builds must finish before the SDK integration tests run.
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || 60 }}
     environment:
       name: bazel
       deployment: false

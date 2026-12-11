@@ -235,6 +235,13 @@ fn missing_terminal_usage_can_be_completed_without_changing_the_outcome() {
         .settle_native("r1", output(NativeRunStatus::Completed, Some(27)))
         .unwrap();
     assert_eq!(
+        control.settle_native(
+            /*request_id*/ "r1",
+            output(NativeRunStatus::Completed, None)
+        ),
+        Err(Error::Conflict)
+    );
+    assert_eq!(
         control.settle_native("r1", output(NativeRunStatus::Completed, Some(26))),
         Err(Error::Conflict)
     );
