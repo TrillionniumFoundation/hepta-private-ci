@@ -80,6 +80,14 @@ impl<D: ProcessDriver> Supervisor<D> {
         };
         let mut report = TickReport::default();
         for (agent_id, record) in snapshot.agents {
+            if crate::recovery_empty::is_new_empty_owner(&supervisor.registry, &agent_id, &record)?
+            {
+                // All initial slot fields already match the no-op recovery path.
+                continue;
+            }
+            // An owner with state retains the original recovery sequence. Check
+            // all peers before it can adopt, write, transition or stop a process.
+            supervisor.registry.load()?;
             let result = supervisor.with_slot(&agent_id, |supervisor, slot| {
                 // Durable control state is safety-critical and must always be
                 // hydrated even when exact process adoption/revalidation
@@ -113,6 +121,9 @@ impl<D: ProcessDriver> Supervisor<D> {
                 Err(error) => return Err(error),
             }
         }
+        // Never expose the daemon after skipping empty owners without a final
+        // full current admission check. This is not a rollback of recovery.
+        supervisor.registry.load()?;
         Ok((supervisor, report))
     }
 

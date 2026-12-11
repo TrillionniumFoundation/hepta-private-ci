@@ -26,6 +26,7 @@ mod production_caller;
 mod qualification_faults;
 mod recovery;
 mod recovery_diagnostics;
+mod recovery_empty;
 mod release;
 mod release_transaction;
 mod restart_budget;
