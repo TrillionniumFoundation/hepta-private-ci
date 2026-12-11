@@ -6,6 +6,7 @@
 //! remain outside this component.
 
 use std::collections::BTreeMap;
+use std::collections::BTreeSet;
 use std::error::Error as StdError;
 use std::fmt;
 use std::fs;
@@ -14,6 +15,8 @@ use std::fs::OpenOptions;
 use std::fs::TryLockError;
 use std::io::Read;
 use std::io::Write;
+#[cfg(unix)]
+use std::os::unix::fs::MetadataExt;
 #[cfg(unix)]
 use std::os::unix::fs::OpenOptionsExt;
 use std::path::Path;
@@ -58,6 +61,9 @@ mod current_reader;
 
 #[path = "owner_pft_sidecars.rs"]
 mod pft_sidecars;
+#[path = "owner_withdrawal_floor.rs"]
+mod withdrawal_floor;
+
 pub(crate) use pft_sidecars::PublicationPayloadV1;
 
 pub use current_reader::ArtifactOwnerCurrentReaderV1;
@@ -444,16 +450,21 @@ impl LearningArtifactOwnerHost {
         let verifier = ArtifactOwnerVerifierV1::new(trust)?;
         let verified_lease = verifier.verify_writer_lease(&lease, now)?;
         let fence_path = root.join("writer").join("owner.lock");
+        match owner_file_metadata(&fence_path) {
+            Ok(_) | Err(ArtifactOwnerHostError::Io(std::io::ErrorKind::NotFound)) => {}
+            Err(error) => return Err(error),
+        }
         let mut options = OpenOptions::new();
         options.read(true).write(true).create(true);
         #[cfg(unix)]
         options.mode(0o600);
-        let writer_fence = options.open(fence_path)?;
+        let writer_fence = options.open(&fence_path)?;
         match writer_fence.try_lock() {
             Ok(()) => {}
             Err(TryLockError::WouldBlock) => return Err(ArtifactOwnerHostError::WriterFenceBusy),
             Err(TryLockError::Error(error)) => return Err(error.into()),
         }
+        verify_owner_file(&writer_fence, &fence_path)?;
         Ok(Self {
             root,
             writer_fence,
@@ -483,6 +494,10 @@ impl LearningArtifactOwnerHost {
         &self,
         now: u64,
     ) -> Result<VerifiedArtifactWriterLeaseV1, ArtifactOwnerHostError> {
+        verify_owner_file(
+            &self.writer_fence,
+            &self.root.join("writer").join("owner.lock"),
+        )?;
         self.verifier.verify_writer_lease(&self.lease, now)
     }
 
@@ -599,7 +614,7 @@ impl LearningArtifactOwnerHost {
         ) {
             Ok(digest) => (digest, bytes.len() as u64),
             Err(crate::ArtifactStorageError::AlreadyExists) => {
-                let file = File::open(self.root.join(&relative))?;
+                let file = open_owner_file(&self.root.join(&relative))?;
                 let loaded = read_candidate_payload(
                     file.try_clone()?,
                     staged_registry,
@@ -653,7 +668,7 @@ impl LearningArtifactOwnerHost {
             match write_registry_snapshot_beneath(&self.root, &relative, registry, binding) {
                 Ok(receipt) => receipt,
                 Err(crate::ArtifactStorageError::AlreadyExists) => {
-                    let file = File::open(self.root.join(&relative))?;
+                    let file = open_owner_file(&self.root.join(&relative))?;
                     let reopened = read_registry_snapshot(file.try_clone()?, expected)?;
                     if reopened.snapshot().head_digest != expected.head_digest {
                         return Err(ArtifactOwnerHostError::CheckpointMismatch);
@@ -750,7 +765,7 @@ impl LearningArtifactOwnerHost {
         ) {
             Ok(receipt) => receipt,
             Err(crate::ArtifactStorageError::AlreadyExists) => {
-                let file = File::open(self.root.join(&relative))?;
+                let file = open_owner_file(&self.root.join(&relative))?;
                 let reopened =
                     read_registry_head_witness(file.try_clone()?, expected_receipt, &requirement)?;
                 if reopened != signed.witness {
@@ -824,7 +839,8 @@ impl LearningArtifactOwnerHost {
             witness.generation,
             witness_receipt.witness_digest,
         ));
-        if read_registry_head_witness(File::open(path)?, witness_receipt, &requirement)? != *witness
+        if read_registry_head_witness(open_owner_file(&path)?, witness_receipt, &requirement)?
+            != *witness
         {
             return Err(ArtifactOwnerHostError::CurrentHeadConflict);
         }
@@ -892,7 +908,7 @@ impl LearningArtifactOwnerHost {
             "{}-{}.snapshot",
             receipt.head_digest, receipt.file_digest
         ));
-        Ok(read_registry_snapshot(File::open(path)?, receipt)?)
+        Ok(read_registry_snapshot(open_owner_file(&path)?, receipt)?)
     }
 
     /// Return the authenticated exact registry view backing the newest signed
@@ -953,29 +969,34 @@ impl LearningArtifactOwnerHost {
     pub fn recovery_required_operations(
         &self,
     ) -> Result<Vec<ArtifactOwnerPublicationCheckpointV1>, ArtifactOwnerHostError> {
-        let mut latest: BTreeMap<StableId, ArtifactOwnerPublicationCheckpointV1> = BTreeMap::new();
+        let mut operation_ids = BTreeSet::new();
         for entry in fs::read_dir(self.root.join("transactions"))? {
             let entry = entry?;
-            let metadata = fs::symlink_metadata(entry.path())?;
+            let path = entry.path();
+            let metadata = fs::symlink_metadata(&path)?;
             if metadata.file_type().is_symlink() || !metadata.is_file() {
                 return Err(ArtifactOwnerHostError::CheckpointMismatch);
             }
-            if entry.path().extension().and_then(|value| value.to_str()) != Some("checkpoint") {
+            if path.extension().and_then(|value| value.to_str()) != Some("checkpoint") {
                 continue;
             }
-            let checkpoint =
-                decode_checkpoint(&read_small_record(&entry.path(), MAX_SMALL_RECORD_BYTES)?)?;
-            match latest.get(&checkpoint.operation_id) {
-                Some(existing) if phase_code(existing.phase) >= phase_code(checkpoint.phase) => {}
-                Some(_) | None => {
-                    latest.insert(checkpoint.operation_id.clone(), checkpoint);
-                }
+            let checkpoint = decode_checkpoint(&read_small_record(&path, MAX_SMALL_RECORD_BYTES)?)?;
+            if path != self.checkpoint_path(&checkpoint.operation_id, checkpoint.phase) {
+                return Err(ArtifactOwnerHostError::CheckpointMismatch);
+            }
+            operation_ids.insert(checkpoint.operation_id);
+        }
+        // Startup and explicit recovery must agree on the latest valid phase.
+        let mut pending = Vec::new();
+        for operation_id in operation_ids {
+            let recovery = self
+                .recover_publication(&operation_id)?
+                .ok_or(ArtifactOwnerHostError::CheckpointMissing)?;
+            if recovery.checkpoint.phase != ArtifactPublicationPhaseV1::Acknowledged {
+                pending.push(recovery.checkpoint);
             }
         }
-        Ok(latest
-            .into_values()
-            .filter(|checkpoint| checkpoint.phase != ArtifactPublicationPhaseV1::Acknowledged)
-            .collect())
+        Ok(pending)
     }
 
     pub fn recover_publication(
@@ -984,17 +1005,20 @@ impl LearningArtifactOwnerHost {
     ) -> Result<Option<ArtifactOwnerRecoveryV1>, ArtifactOwnerHostError> {
         let mut latest = None;
         let mut missing_seen = false;
-        let mut invariant: Option<(Digest32, Digest32, Digest32, Digest32)> = None;
+        let mut invariant = None;
         for phase in ordered_phases() {
             let path = self.checkpoint_path(operation_id, phase);
-            if !path.exists() {
-                missing_seen = true;
-                continue;
-            }
+            let bytes = match read_small_record(&path, MAX_SMALL_RECORD_BYTES) {
+                Ok(bytes) => bytes,
+                Err(ArtifactOwnerHostError::Io(std::io::ErrorKind::NotFound)) => {
+                    missing_seen = true;
+                    continue;
+                }
+                Err(error) => return Err(error),
+            };
             if missing_seen {
                 return Err(ArtifactOwnerHostError::CheckpointGap);
             }
-            let bytes = read_small_record(&path, MAX_SMALL_RECORD_BYTES)?;
             let checkpoint = decode_checkpoint(&bytes)?;
             if checkpoint.operation_id != *operation_id || checkpoint.phase != phase {
                 return Err(ArtifactOwnerHostError::CheckpointMismatch);
@@ -1003,6 +1027,7 @@ impl LearningArtifactOwnerHost {
                 checkpoint.intent_digest,
                 checkpoint.admission_digest,
                 checkpoint.withdrawal_scope_digest,
+                checkpoint.withdrawal_head_digest,
                 checkpoint.expected_registry_predecessor_head,
             );
             if invariant.is_some_and(|value| value != key) {
@@ -1436,12 +1461,48 @@ fn read_small_record(path: &Path, limit: usize) -> Result<Vec<u8>, ArtifactOwner
     open_small_record(path, limit).map(|(_, bytes)| bytes)
 }
 
+fn owner_file_metadata(path: &Path) -> Result<fs::Metadata, ArtifactOwnerHostError> {
+    let located = fs::symlink_metadata(path)?;
+    if !located.is_file() {
+        return Err(ArtifactOwnerHostError::PathBoundary);
+    }
+    #[cfg(unix)]
+    if located.nlink() != 1 || located.mode() & 0o077 != 0 {
+        return Err(ArtifactOwnerHostError::PathBoundary);
+    }
+    Ok(located)
+}
+
+fn verify_owner_file(file: &File, path: &Path) -> Result<(), ArtifactOwnerHostError> {
+    let located = owner_file_metadata(path)?;
+    let opened = file.metadata()?;
+    if !opened.is_file() {
+        return Err(ArtifactOwnerHostError::PathBoundary);
+    }
+    #[cfg(unix)]
+    if (opened.dev(), opened.ino()) != (located.dev(), located.ino())
+        || opened.nlink() != 1
+        || opened.mode() & 0o077 != 0
+    {
+        return Err(ArtifactOwnerHostError::PathBoundary);
+    }
+    #[cfg(not(unix))]
+    let _ = located;
+    Ok(())
+}
+
+fn open_owner_file(path: &Path) -> Result<File, ArtifactOwnerHostError> {
+    owner_file_metadata(path)?;
+    let file = File::open(path)?;
+    verify_owner_file(&file, path)?;
+    Ok(file)
+}
+
 fn open_small_record(path: &Path, limit: usize) -> Result<(File, Vec<u8>), ArtifactOwnerHostError> {
-    let metadata = fs::symlink_metadata(path)?;
-    if metadata.file_type().is_symlink() || !metadata.is_file() || metadata.len() > limit as u64 {
+    let mut file = open_owner_file(path)?;
+    if file.metadata()?.len() > limit as u64 {
         return Err(ArtifactOwnerHostError::Capacity);
     }
-    let mut file = File::open(path)?;
     match file.try_lock_shared() {
         Ok(()) => {}
         Err(TryLockError::WouldBlock) => return Err(ArtifactOwnerHostError::WriterFenceBusy),
@@ -1449,6 +1510,7 @@ fn open_small_record(path: &Path, limit: usize) -> Result<(File, Vec<u8>), Artif
     }
     let mut bytes = Vec::new();
     (&mut file).take(limit as u64 + 1).read_to_end(&mut bytes)?;
+    verify_owner_file(&file, path)?;
     let _ = file.unlock();
     if bytes.len() > limit {
         return Err(ArtifactOwnerHostError::Capacity);
@@ -1535,6 +1597,7 @@ pub enum ArtifactOwnerHostError {
     SignerRevoked,
     WriterLeaseContext,
     WriterFenceBusy,
+    WithdrawalFloorConflict,
     RegistryPredecessorMismatch,
     CurrentHeadContext,
     CurrentHeadConflict,
@@ -1748,6 +1811,31 @@ mod tests {
         .fixture("fence is released");
     }
 
+    #[cfg(unix)]
+    #[test]
+    fn live_owner_rejects_nonprivate_fence_metadata() {
+        use std::os::unix::fs::PermissionsExt;
+
+        let directory = artifact_test_dir();
+        let key = signer();
+        let scope_digest = withdrawal_scope().digest();
+        let owner = LearningArtifactOwnerHost::open(
+            directory.path(),
+            trust(&key, scope_digest),
+            lease(&key, scope_digest),
+            20,
+        )
+        .fixture("owner");
+        owner.require_current_writer(20).fixture("private fence");
+        let fence_path = directory.path().join("writer").join("owner.lock");
+        fs::set_permissions(fence_path, fs::Permissions::from_mode(0o640))
+            .fixture("model metadata drift");
+        assert!(matches!(
+            owner.require_current_writer(20),
+            Err(ArtifactOwnerHostError::PathBoundary)
+        ));
+    }
+
     #[test]
     fn owner_host_checkpoint_recovery_requires_exact_snapshot() {
         let directory = artifact_test_dir();
@@ -1809,6 +1897,19 @@ mod tests {
             .resume_publication(snapshot, 21)
             .fixture("exact snapshot resumes");
         assert_eq!(resumed.phase(), ArtifactPublicationPhaseV1::PayloadDurable);
+        assert_eq!(
+            reopened
+                .recovery_required_operations()
+                .fixture("startup recovery"),
+            vec![recovery.checkpoint],
+        );
+        let operation = id("operation");
+        let prepared = reopened.checkpoint_path(&operation, ArtifactPublicationPhaseV1::Prepared);
+        fs::remove_file(prepared).fixture("model a missing earlier phase");
+        assert!(matches!(
+            reopened.recovery_required_operations(),
+            Err(ArtifactOwnerHostError::CheckpointGap)
+        ));
     }
 
     #[test]

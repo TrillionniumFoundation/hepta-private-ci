@@ -29,6 +29,44 @@ fn spec(issuer_id: &str, epoch: u64, key: &SigningKey) -> IssuerSpec {
 }
 
 #[tokio::test]
+async fn the_issuer_store_retains_revoked_epochs() {
+    let (_root, store) = store().await;
+    let key = SigningKey::from_bytes(&[11; 32]);
+    let issuer = id("issuer:tombstone");
+    let epoch = Generation::new(1).expect("generation");
+    store
+        .enroll_issuer(IssuerPurpose::Message, spec("issuer:tombstone", 1, &key))
+        .await
+        .expect("enroll issuer");
+    store
+        .revoke_issuer(
+            IssuerPurpose::Message,
+            &issuer,
+            epoch,
+            /*expected_revision*/ 1,
+        )
+        .await
+        .expect("revoke issuer");
+
+    let rejection = sqlx::query("DELETE FROM authbus_issuer_registry WHERE issuer_id = ?")
+        .bind(issuer.as_str())
+        .execute(&store.pool)
+        .await
+        .expect_err("issuer epoch must not be erased");
+    assert!(matches!(
+        rejection,
+        sqlx::Error::Database(err) if err.message() == "AuthBus issuer tombstones cannot be deleted",
+    ));
+    assert!(
+        store
+            .message_issuer(&issuer, epoch)
+            .await
+            .expect("revoked epoch remains recorded")
+            .revoked
+    );
+}
+
+#[tokio::test]
 async fn issuer_rotation_revocation_and_retirement_are_monotonic() {
     let (_root, store) = store().await;
     let old_key = SigningKey::from_bytes(&[11; 32]);

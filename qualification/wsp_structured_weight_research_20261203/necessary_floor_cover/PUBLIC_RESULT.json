@@ -1,0 +1,168 @@
+{
+  "actual_result": {
+    "bytes": 9595,
+    "path": "/tmp/wsp-20a6-neuron/necessary_floor_cover_v1/actual_v1/RESULT.json",
+    "sha256": "6ae0219a5d3bc71c10527a0e09a1a54d2fe9d0d21f27bfb9afc30535e600f7df"
+  },
+  "all_inputs_original16_seen_development_graphs": true,
+  "candidate_feasibility_proven": false,
+  "conditional_proved_action_cut": "If an actual source49 head in the original sphere meets every stated floor, its winner at IID_006 state7 must be WAIT1. This follows from complete N=[1,5] and strict exclusion of WINNER5. It does not assert existence.",
+  "execution_cost": {
+    "child_complete_cost": {
+      "bytes": 89,
+      "path": "/tmp/wsp-20a6-neuron/necessary_floor_cover_v1/actual_v1/COMPLETE_COST.json",
+      "sha256": "1ad2c6de21468ada4d59068a1a9ae3babf9782e86214c367b8cf7303e81eccaf"
+    },
+    "child_maxrss_KiB": 182292,
+    "child_reaped": true,
+    "child_result": {
+      "bytes": 9595,
+      "path": "/tmp/wsp-20a6-neuron/necessary_floor_cover_v1/actual_v1/RESULT.json",
+      "sha256": "6ae0219a5d3bc71c10527a0e09a1a54d2fe9d0d21f27bfb9afc30535e600f7df"
+    },
+    "combined_CPU_seconds": 10.235512,
+    "complete_cost_exists": true,
+    "complete_cost_parse_error": null,
+    "cost_scope": "whole waited child plus total owner RUSAGE_SELF from process startup through final pre-receipt measurement; subsequent receipt assembly/write and owner exit excluded; phase subset separately retained",
+    "exit_code": 0,
+    "external_timeout": false,
+    "failure_file_exists": false,
+    "no_automatic_restart": true,
+    "owner_CPU_seconds": 0.053603,
+    "owner_phase_CPU_seconds": 0.016748856,
+    "owner_pre_phase_CPU_seconds": 0.036854144,
+    "parse_error": null,
+    "protocol_sha256": "40e3cab72e8ef03459d29c2f987e15e66de7b4c4f9a8ff7faf4ef3390d2a4e89",
+    "result_protocol_and_source_match": true,
+    "result_status": "COMPLETE_FINITE_COVER_INCONCLUSIVE_NOT_FEASIBILITY",
+    "source": {
+      "bytes": 14429,
+      "path": "/tmp/wsp-20a6-neuron/necessary_floor_cover_v1/search_cover.py",
+      "sha256": "5f4ce0b9af4857bdc6857cf3689c915f26beb5b45b27b6f2d0ea2d6701fb76a3"
+    },
+    "status": "COMPLETE_WITHIN_BUDGET",
+    "waited_child_CPU_seconds": 10.181909,
+    "wall_seconds": 10.24793874900206
+  },
+  "global_original_ball_exclusion": false,
+  "goal": "Fixed cce6 Q147/H49/B49 and original radius, L=U on M134 and V0cc outside. No fresh128 fitting.",
+  "larger_neural_ball_claim": false,
+  "nodes": [
+    {
+      "beta_float_display": 0.17985728561994752,
+      "certificate": {
+        "bytes": 29410,
+        "path": "/tmp/wsp-20a6-neuron/necessary_floor_cover_v1/actual_v1/PARENT_SINGLETON/CERTIFICATE_256_PRIVATE.json",
+        "sha256": "78b9e696aba8bb6a7c4b21b9ba1643e8c7bcfbc24d96492b03bf1f0c7ca9f399"
+      },
+      "g_squared_float_display": 0.15482789101837124,
+      "lambda": {
+        "bytes": 21832,
+        "path": "/tmp/wsp-20a6-neuron/necessary_floor_cover_v1/actual_v1/PARENT_SINGLETON/LAMBDA_256.f64le",
+        "sha256": "92049dff0ab205f3b8c8ab5d4f04d1d505fd297d78ef40e79a5141a78259e7bb"
+      },
+      "node": "PARENT_SINGLETON",
+      "ratio_to_original_radius_squared_float_display": 0.5443668731161092,
+      "required_radius_squared_float_display": 0.2089329188546334,
+      "row_count": 2729,
+      "rows": {
+        "bytes": 365368,
+        "path": "/tmp/wsp-20a6-neuron/necessary_floor_cover_v1/actual_v1/PARENT_SINGLETON/ROWS_PRIVATE.json.gz",
+        "sha256": "3a68d0c6264f4311374bf5e9109f59bb1cd841530bfe5ef5bdd11fdd156ced71"
+      },
+      "strict_original_ball_exclusion": false,
+      "sweeps_completed": 256
+    },
+    {
+      "beta_float_display": 0.17985728561994752,
+      "certificate": {
+        "bytes": 29518,
+        "path": "/tmp/wsp-20a6-neuron/necessary_floor_cover_v1/actual_v1/WINNER_1/CERTIFICATE_256_PRIVATE.json",
+        "sha256": "8f30ab97ee174371768c91c67b98d2236930e8443a870cb9460ff9ae04c611c8"
+      },
+      "g_squared_float_display": 0.15482789101837124,
+      "lambda": {
+        "bytes": 21840,
+        "path": "/tmp/wsp-20a6-neuron/necessary_floor_cover_v1/actual_v1/WINNER_1/LAMBDA_256.f64le",
+        "sha256": "88bffd692b846e0ab561585845cddc8c275a89f72a0edbea662ac44c481fa74f"
+      },
+      "node": "WINNER_1",
+      "ratio_to_original_radius_squared_float_display": 0.5443668731161092,
+      "required_radius_squared_float_display": 0.2089329188546334,
+      "row_count": 2730,
+      "rows": {
+        "bytes": 365620,
+        "path": "/tmp/wsp-20a6-neuron/necessary_floor_cover_v1/actual_v1/WINNER_1/ROWS_PRIVATE.json.gz",
+        "sha256": "6ac4ea1243769297fe99bb28de569dd1babba5ac6d069b82c48712e4cb1bf954"
+      },
+      "strict_original_ball_exclusion": false,
+      "sweeps_completed": 256
+    },
+    {
+      "beta_float_display": 0.5040860236831413,
+      "certificate": {
+        "bytes": 33704,
+        "path": "/tmp/wsp-20a6-neuron/necessary_floor_cover_v1/actual_v1/WINNER_5/CERTIFICATE_016_PRIVATE.json",
+        "sha256": "a2b936fa76c44b676aef264f3661df156c61739ac4a0b735d435eebd3e2c7043"
+      },
+      "g_squared_float_display": 0.3449960975563771,
+      "lambda": {
+        "bytes": 21840,
+        "path": "/tmp/wsp-20a6-neuron/necessary_floor_cover_v1/actual_v1/WINNER_5/LAMBDA_016.f64le",
+        "sha256": "3133ccdf4d95a82b5c5bdb928e4411bdba83475a588d2d05491705889c2efa88"
+      },
+      "node": "WINNER_5",
+      "ratio_to_original_radius_squared_float_display": 1.919021972533118,
+      "required_radius_squared_float_display": 0.7365379523783064,
+      "row_count": 2730,
+      "rows": {
+        "bytes": 365625,
+        "path": "/tmp/wsp-20a6-neuron/necessary_floor_cover_v1/actual_v1/WINNER_5/ROWS_PRIVATE.json.gz",
+        "sha256": "797d09593ab6ff0af918f5c60a5218269c47519ce77cc8909d7f25205a9a229f"
+      },
+      "strict_original_ball_exclusion": true,
+      "sweeps_completed": 16
+    }
+  ],
+  "parent_rows": 2729,
+  "publication_role": "Post-run aggregate companion; executed source/protocol/raw outputs remain byte-identical.",
+  "remaining_blocker": "All-floor feasibility in remaining WAIT leaf is unresolved; numeric search failure is not feasibility.",
+  "schema": "hepta-necessary-floor-finite-cover-public-summary-v1",
+  "selected_state": {
+    "action_1": "WAIT",
+    "action_5": "fixed research-graph terminal channel; legacy label PUT is not a financial Put claim",
+    "complete_necessary_actions": [
+      1,
+      5
+    ],
+    "state": 7,
+    "world": "IID_006"
+  },
+  "work": {
+    "current_action_equations": 8688,
+    "current_edge_terms": 4134,
+    "current_stored_Bellman_states_checked": 8688,
+    "current_stored_argmax_rows_checked": 8688,
+    "dual_canonical_AT_products": 528,
+    "dual_coordinate_visits": 1441184,
+    "dual_nonzero_axpy": 37941,
+    "exact_certificate_coefficient_terms": 90846,
+    "exact_dual_certificates_checked": 13,
+    "necessary_action_equations": 14963,
+    "necessary_action_sets_constructed": 8688,
+    "necessary_edge_terms": 9449,
+    "neural_backpropagations": 0,
+    "neural_optimizer_steps": 0,
+    "new_QP": 0,
+    "new_Q_RN_forwards": 0,
+    "new_dual_searches": 3,
+    "new_hidden_forwards": 0,
+    "new_models": 0,
+    "new_policy_DP_solves": 0,
+    "new_worlds": 0,
+    "old_OUTER_rows_rebuilt": 6161,
+    "selected_singleton_N_OUTER_rows": 2729,
+    "stored_oracle_edge_terms_checked": 9449,
+    "stored_oracle_state_equations_checked": 8688
+  }
+}
