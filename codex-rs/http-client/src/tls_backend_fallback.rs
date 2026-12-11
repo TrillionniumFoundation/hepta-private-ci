@@ -1,6 +1,6 @@
 //! Narrow TLS backend fallback for delegated requests that select their route per destination.
 //!
-//! Native TLS remains the default. A recognized connection-time protocol negotiation failure can
+//! Native TLS remains the default. A recognized connection-time TLS handshake failure can
 //! select rustls for one HTTPS origin and outbound route without changing other destinations.
 
 use std::collections::HashMap;
@@ -15,6 +15,9 @@ use crate::OutboundProxyRoute;
 const MAX_CACHED_RUSTLS_DESTINATIONS: usize = 16;
 // Schannel maps TLS alert 70 (protocol_version) to SEC_E_UNSUPPORTED_FUNCTION.
 const SCHANNEL_PROTOCOL_VERSION_ERROR: i32 = 0x8009_0302_u32 as i32;
+// Schannel can report a rejected handshake message as SEC_E_ILLEGAL_MESSAGE. This is not
+// a unique protocol-version alert; accept only its structured OS status, never generic text.
+const SCHANNEL_HANDSHAKE_MESSAGE_ERROR: i32 = 0x8009_0326_u32 as i32;
 
 #[derive(Clone, Default)]
 pub(crate) struct RustlsClientCache {
@@ -116,7 +119,7 @@ pub(crate) fn has_tls_error(error: &(dyn Error + 'static)) -> bool {
 }
 
 fn has_retryable_tls_error(error: &(dyn Error + 'static)) -> bool {
-    let mut recognized_negotiation_failure = false;
+    let mut recognized_handshake_failure = false;
     let mut certificate_failure = false;
 
     walk_error_chain(error, /*depth*/ 0, &mut |error| {
@@ -161,16 +164,23 @@ fn has_retryable_tls_error(error: &(dyn Error + 'static)) -> bool {
             == Some(SCHANNEL_PROTOCOL_VERSION_ERROR)
             || message.contains("(os error -2146893054)")
             || message.contains("0x80090302");
+        // Windows ARM can expose this status for the protocol-alert handshake fixture.
+        // Certificate failures still veto fallback across the complete error chain below.
+        let is_schannel_handshake_message_error = error
+            .downcast_ref::<std::io::Error>()
+            .and_then(std::io::Error::raw_os_error)
+            == Some(SCHANNEL_HANDSHAKE_MESSAGE_ERROR);
         if is_macos_protocol_version_error
             || is_linux_protocol_version_error
             || is_rustls_protocol_version_error
             || is_schannel_protocol_version_error
+            || is_schannel_handshake_message_error
         {
-            recognized_negotiation_failure = true;
+            recognized_handshake_failure = true;
         }
     });
 
-    recognized_negotiation_failure && !certificate_failure
+    recognized_handshake_failure && !certificate_failure
 }
 
 fn walk_error_chain(
