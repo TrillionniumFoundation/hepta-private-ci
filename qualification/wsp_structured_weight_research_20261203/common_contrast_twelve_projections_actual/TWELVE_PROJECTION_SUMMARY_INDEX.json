@@ -1,0 +1,3827 @@
+{
+  "RN_work": {
+    "exact_add_calls": 15325632,
+    "exact_mul_calls": 15325632,
+    "full_rows_completed": 312768
+  },
+  "all_fixed_arms_retained": true,
+  "all_previously_seen": true,
+  "all_twelve_arms_losslessly_split": [
+    {
+      "bytes": 25584,
+      "ordinal": 0,
+      "path": "ARM_00_COMPLETE_SUMMARY.json",
+      "sha256": "d3182cffca7af63b3f79bea6b8d08867e38fd3240582f6574c705710b3f3b834"
+    },
+    {
+      "bytes": 29223,
+      "ordinal": 1,
+      "path": "ARM_01_COMPLETE_SUMMARY.json",
+      "sha256": "ba748fe79bb3f818d7225b2163aa73a3c586c19e0b52694b686a50cc196a667e"
+    },
+    {
+      "bytes": 25582,
+      "ordinal": 2,
+      "path": "ARM_02_COMPLETE_SUMMARY.json",
+      "sha256": "af6216a83017f615a1826e9d3d8e051363cacf379dc6a0721466969ca1f34d6f"
+    },
+    {
+      "bytes": 29221,
+      "ordinal": 3,
+      "path": "ARM_03_COMPLETE_SUMMARY.json",
+      "sha256": "2692ff3592f42826ec5e925b8cd3dfe0d96db4527ee3199c101503a217398bbf"
+    },
+    {
+      "bytes": 25588,
+      "ordinal": 4,
+      "path": "ARM_04_COMPLETE_SUMMARY.json",
+      "sha256": "8ab274f1788b30a3abd0881687a9b9d9d76e56045065094bd370d0b6f30794a9"
+    },
+    {
+      "bytes": 29252,
+      "ordinal": 5,
+      "path": "ARM_05_COMPLETE_SUMMARY.json",
+      "sha256": "1800225735ad8934348e296b800ca2fc9223ca70b6ec43096b7a6705f6c845d5"
+    },
+    {
+      "bytes": 25586,
+      "ordinal": 6,
+      "path": "ARM_06_COMPLETE_SUMMARY.json",
+      "sha256": "38adba664b80c82d95f88a36210edaa8e1eb466fbf433a9373b32e4f6e66218f"
+    },
+    {
+      "bytes": 29251,
+      "ordinal": 7,
+      "path": "ARM_07_COMPLETE_SUMMARY.json",
+      "sha256": "500a5799b592fd41c82671a97fe41d717b8d00565ddb0bb7b199d8a780347795"
+    },
+    {
+      "bytes": 25936,
+      "ordinal": 8,
+      "path": "ARM_08_COMPLETE_SUMMARY.json",
+      "sha256": "c743e1e904a570de2fbda36bd9cc419790a2cb2a91245b2064dd725244079ece"
+    },
+    {
+      "bytes": 29374,
+      "ordinal": 9,
+      "path": "ARM_09_COMPLETE_SUMMARY.json",
+      "sha256": "099f4fa945d9fff3f03208161ba62abf4cbb0ae6b7cd6fe22b0f6c72cec97d27"
+    },
+    {
+      "bytes": 25934,
+      "ordinal": 10,
+      "path": "ARM_10_COMPLETE_SUMMARY.json",
+      "sha256": "972f484fcfbb9159c98b9821fadc7a968289b6e8a778b54ab5a041d55e052b75"
+    },
+    {
+      "bytes": 29370,
+      "ordinal": 11,
+      "path": "ARM_11_COMPLETE_SUMMARY.json",
+      "sha256": "8938841c2167c678a5cced2781ba1816cd6e21b8174555e6cc9a51c5fdaa1c94"
+    }
+  ],
+  "complete_original_summary": {
+    "bytes": 510541,
+    "sha256": "ef8719950611370d51ab64e9e0722d4e4e58904b899386016cc2f4aa3a8ab3a7"
+  },
+  "construction_result": {
+    "bytes": 69780,
+    "sha256": "69cbfd73c2cf3e4e5f3a62aace871bf6d0ef017971cefbc5afd33ae6198e92d4"
+  },
+  "limits": [
+    "All sixteen worlds, including the old development subset, are already seen.",
+    "The twelve complete models were fixed before any of these quality outcomes were observed.",
+    "None passes the reference strict root and all-state nondecrease gate in any world.",
+    "The reference gate is a counterfactual comparison, not an executed native transaction.",
+    "All six COMMON_ONLY models preserve every actual continuation pair order and winner.",
+    "Factorial interaction is a contrast of four stored-word models, including individual rounding; it is not a causal or additive attribution.",
+    "The common/contrast parameter norms differ; no matched-radius rescaling or winner selection is performed.",
+    "No fresh generalization, physical Reset, financial Call/Put or general NDU claim."
+  ],
+  "new_entropy": 0,
+  "new_native_transactions": 0,
+  "paired": {
+    "all_fixed_comparisons_reported": true,
+    "factorial_interactions": [
+      {
+        "arm": "FULL_RAW__DIRECT_KKT",
+        "groups": {
+          "ALL16_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "4492ef5c32a8fee7df97332528c1cd65e13cdeef5c1f3179bac8c99"
+            },
+            "negative": 3,
+            "positive": 7,
+            "zero": 6
+          },
+          "DEV_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "8000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "37a7daf7ed6dd254af6336865203166b7b86ae6bcebab3f426d4b5"
+            },
+            "negative": 1,
+            "positive": 2,
+            "zero": 1
+          },
+          "IID_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "80000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "29997367efbb2007d101ba5499ae459eb11ba5ad1eee3de0f062049"
+            },
+            "negative": 0,
+            "positive": 5,
+            "zero": 3
+          },
+          "OOD_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "8000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "1af97bf442eddee00e9578d08f1387c7302139423d30f398ca66c5"
+            },
+            "negative": 3,
+            "positive": 2,
+            "zero": 3
+          },
+          "TRAIN_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "40000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "d9500a013fb5c9482a1dd4b554016100bd32d3dd195f27fe274cfb"
+            },
+            "negative": 2,
+            "positive": 5,
+            "zero": 5
+          }
+        },
+        "worlds": [
+          {
+            "arm": "FULL_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1881,
+              "sha256": "c9e8a355e446afe41d66e3db5199925722810c084caa43e1e593a9a1499bed9a"
+            },
+            "negative_states": 26,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 42,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "10000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-b08310be113364405ec8a94dc52dae9c28a84a92ec6946550393f9"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "16661d18156a8d4e4e2103ea442f7ebffd9436ca5"
+            },
+            "root_interaction": {
+              "denominator_hex": "10000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "b08310be113e974eead35e946c54bf1e1dca62524c68107068bbf9"
+            },
+            "states": 803,
+            "world": "IID_000",
+            "zero_states": 735
+          },
+          {
+            "arm": "FULL_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1389,
+              "sha256": "36faeb7924ca8fac9f64417ad8e4baa9f0d211ca5115da449cd776b1f934f16a"
+            },
+            "negative_states": 2,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 36,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-4751222bb35a3daabeaecd8158ac62d16329a25a05b8d4a821715"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "65f3cbb026d954202ec33a312f84a691fbab15a21"
+            },
+            "root_interaction": {
+              "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "4751222bb366fc2434b3a8abdcb23b38a94f92eed7f84a0ad5b35"
+            },
+            "states": 510,
+            "world": "IID_001",
+            "zero_states": 472
+          },
+          {
+            "arm": "FULL_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 418,
+              "sha256": "619dffd83fe674bd2842ac2942cffe581ed674550e5d71c70f01e6873a749d9c"
+            },
+            "negative_states": 0,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 0,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 399,
+            "world": "IID_002",
+            "zero_states": 399
+          },
+          {
+            "arm": "FULL_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1118,
+              "sha256": "43ad264bbfe30d20789ecee7f6b229059a98406bf62f4054a94b7e8f08b116d0"
+            },
+            "negative_states": 28,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 35,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000",
+              "numerator_hex": "d96b32f84f0306d8c66488f298d88f7ac7886591"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "10000000000000000000000000000000000000000",
+              "numerator_hex": "daf2501a76e9e81dc01ac6a0af905559cf1609b"
+            },
+            "root_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000",
+              "numerator_hex": "1871d2227e6e144f9b63dae16b7c5df078da41f"
+            },
+            "states": 334,
+            "world": "IID_003",
+            "zero_states": 271
+          },
+          {
+            "arm": "FULL_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1327,
+              "sha256": "b8a28dacac0c34f0885a8c7a31ea697a677c360afdc35fb7c089b0810bb47c6f"
+            },
+            "negative_states": 33,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 23,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 557,
+            "world": "IID_004",
+            "zero_states": 501
+          },
+          {
+            "arm": "FULL_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 746,
+              "sha256": "4ab6b5d6fc3b6ee59dbbdfa647c2fdcb4c39b6d46522f503d617418016ce20d4"
+            },
+            "negative_states": 0,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 0,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 819,
+            "world": "IID_005",
+            "zero_states": 819
+          },
+          {
+            "arm": "FULL_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 2485,
+              "sha256": "4e57c444d7f651d4bb440713fe9696a47a5dabb6a3cee84d1968b7231aaaae07"
+            },
+            "negative_states": 34,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 80,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "190642c5c7ffeaf74b2870c36dad2c2ec346b752c6312c560415ab"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "38a80359e9e3b7cc7d2be2580c58a85f2f0dc35a8d0121692a67"
+            },
+            "root_interaction": {
+              "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "1fa1c09421e3ccd5320371949eab7c306bc70c07c6cff513265155"
+            },
+            "states": 801,
+            "world": "IID_006",
+            "zero_states": 687
+          },
+          {
+            "arm": "FULL_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1295,
+              "sha256": "62e8a124399e037d5a12114d47cfe3f9f5492fd49ba7980f935ec1a454391f06"
+            },
+            "negative_states": 45,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 22,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000",
+              "numerator_hex": "12575ae2f2bd5349c9aca85f57bd68a187297234d"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000",
+              "numerator_hex": "3d898422e0b1faf9437ce5c035ff2bfcd58329bf"
+            },
+            "root_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000",
+              "numerator_hex": "c6d672e7d9baa32d811ca80c3422d5ce39822aab"
+            },
+            "states": 503,
+            "world": "IID_007",
+            "zero_states": 436
+          },
+          {
+            "arm": "FULL_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1427,
+              "sha256": "9d1c3d7df083db201e4d692eb5b1572974d6c6d6cc3248ec612eeb741a53c01f"
+            },
+            "negative_states": 30,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 48,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000",
+              "numerator_hex": "-2b1ba065b447de00bcee255e7c65d859cfb8f025"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "40000000000000000000000000000000000000000",
+              "numerator_hex": "-5b97097320c4ef683652c9aa4cba06121210cb7f"
+            },
+            "root_interaction": {
+              "denominator_hex": "40000000000000000000000000000000000000000",
+              "numerator_hex": "-55fc8a7b8353366bc767eed53ee555e729eeb35"
+            },
+            "states": 508,
+            "world": "OOD_000",
+            "zero_states": 430
+          },
+          {
+            "arm": "FULL_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 2004,
+              "sha256": "d0809336489957ac155307e65400e63b995be66a788a016f41a02173cda37a4f"
+            },
+            "negative_states": 14,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 90,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000",
+              "numerator_hex": "63a1cb944680d7838d892de870bb31e01b76a11"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000",
+              "numerator_hex": "6de925032a2fd546f8f989c4beb9cc4102a4abed"
+            },
+            "root_interaction": {
+              "denominator_hex": "8000000000000000000000000000000000000000",
+              "numerator_hex": "19ebc2127971f1f3b0083db98deb8648c03b5077"
+            },
+            "states": 409,
+            "world": "OOD_001",
+            "zero_states": 305
+          },
+          {
+            "arm": "FULL_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 364,
+              "sha256": "bff6707a74fceee7052b07bbfe91224d77461d92cb322ecf61e1667ca2ce7671"
+            },
+            "negative_states": 0,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 0,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 381,
+            "world": "OOD_002",
+            "zero_states": 381
+          },
+          {
+            "arm": "FULL_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 2698,
+              "sha256": "7d190036e3b021f780acc270b91662dd635eaf19532a50fc6f82c376e202a486"
+            },
+            "negative_states": 71,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 102,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-11f4938bbcffd9630f4eea886e674a7d975dd70b82c11bbf57d8db"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "800000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-1cf23b63683864cfb8dc38c2e714bae329f9508d5ce860f263461b"
+            },
+            "root_interaction": {
+              "denominator_hex": "1000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-27efe33b1370f03c626986fd5fc22b48bc94ca0f370fa6256eb35b"
+            },
+            "states": 684,
+            "world": "OOD_003",
+            "zero_states": 511
+          },
+          {
+            "arm": "FULL_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1338,
+              "sha256": "990ab07978cf999c854affbbdd7c39cfe3d971714e6628245d5a2826c2ccdb0a"
+            },
+            "negative_states": 15,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 38,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "2fe314c9d96411255407a5635889805d01fc23d2f352e350f2dd"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "40000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "4f4961f61bd48250baba19d11c64d06cd2fcc39a3e01a20b2019"
+            },
+            "root_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "10d42730e95edf81d96e0c1e11909c15649f6ea9604b3a4db8d87"
+            },
+            "states": 394,
+            "world": "OOD_004",
+            "zero_states": 341
+          },
+          {
+            "arm": "FULL_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 900,
+              "sha256": "89742729568569b2c1006a3061ff7c2b3d629ffcffad0566f61d7d065c6fba2b"
+            },
+            "negative_states": 33,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 6,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 422,
+            "world": "OOD_005",
+            "zero_states": 383
+          },
+          {
+            "arm": "FULL_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 343,
+              "sha256": "e2aca8a988588cf86ebb3b03eb3750c0bffce0b5c5ed8471d270bf291e2e91c5"
+            },
+            "negative_states": 0,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 0,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 239,
+            "world": "OOD_006",
+            "zero_states": 239
+          },
+          {
+            "arm": "FULL_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 2138,
+              "sha256": "7eed8fb7a604e3a8cac5d49660be6790420e45f58ed3988fdeb2fe54cfdc0b90"
+            },
+            "negative_states": 90,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 3,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "6a59fc97d6a7731961e807e996603f5bb85178ac0aa08f7fbe5"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-6a59fc97d6a7731961e807e996603f5bb85178ac0aa08f7fbe5"
+            },
+            "states": 925,
+            "world": "OOD_007",
+            "zero_states": 832
+          }
+        ]
+      },
+      {
+        "arm": "FULL_RAW__PGD_FIXED",
+        "groups": {
+          "ALL16_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "4492ef5c32a8fee7df97332528c1cd65e13cdeef5c1f3179bac8c99"
+            },
+            "negative": 3,
+            "positive": 7,
+            "zero": 6
+          },
+          "DEV_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "8000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "37a7daf7ed6dd254af6336865203166b7b86ae6bcebab3f426d4b5"
+            },
+            "negative": 1,
+            "positive": 2,
+            "zero": 1
+          },
+          "IID_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "80000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "29997367efbb2007d101ba5499ae459eb11ba5ad1eee3de0f062049"
+            },
+            "negative": 0,
+            "positive": 5,
+            "zero": 3
+          },
+          "OOD_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "8000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "1af97bf442eddee00e9578d08f1387c7302139423d30f398ca66c5"
+            },
+            "negative": 3,
+            "positive": 2,
+            "zero": 3
+          },
+          "TRAIN_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "40000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "d9500a013fb5c9482a1dd4b554016100bd32d3dd195f27fe274cfb"
+            },
+            "negative": 2,
+            "positive": 5,
+            "zero": 5
+          }
+        },
+        "worlds": [
+          {
+            "arm": "FULL_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1881,
+              "sha256": "f998273632baf137beffd5908ccb48ffa25b8af14e20a1c2f3354e2ab6d49a37"
+            },
+            "negative_states": 26,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 42,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "10000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-b08310be113364405ec8a94dc52dae9c28a84a92ec6946550393f9"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "16661d18156a8d4e4e2103ea442f7ebffd9436ca5"
+            },
+            "root_interaction": {
+              "denominator_hex": "10000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "b08310be113e974eead35e946c54bf1e1dca62524c68107068bbf9"
+            },
+            "states": 803,
+            "world": "IID_000",
+            "zero_states": 735
+          },
+          {
+            "arm": "FULL_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1388,
+              "sha256": "82d68e9156696ea5848704b33618d5a2c73cab09e4b6729fe90e9891b232bde2"
+            },
+            "negative_states": 2,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 36,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-4751222bb35a3daabeaecd8158ac62d16329a25a05b8d4a821715"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "65f3cbb026d954202ec33a312f84a691fbab15a21"
+            },
+            "root_interaction": {
+              "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "4751222bb366fc2434b3a8abdcb23b38a94f92eed7f84a0ad5b35"
+            },
+            "states": 510,
+            "world": "IID_001",
+            "zero_states": 472
+          },
+          {
+            "arm": "FULL_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 417,
+              "sha256": "eab326997640e2b600d1dbb7136cb6bb069af8071d515fcc733cc19e3eeb9ad5"
+            },
+            "negative_states": 0,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 0,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 399,
+            "world": "IID_002",
+            "zero_states": 399
+          },
+          {
+            "arm": "FULL_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1118,
+              "sha256": "0717899575e913156c167818c54d263ee148a3bc5326f461da744e67b4c0616b"
+            },
+            "negative_states": 28,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 35,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000",
+              "numerator_hex": "d96b32f84f0306d8c66488f298d88f7ac7886591"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "10000000000000000000000000000000000000000",
+              "numerator_hex": "daf2501a76e9e81dc01ac6a0af905559cf1609b"
+            },
+            "root_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000",
+              "numerator_hex": "1871d2227e6e144f9b63dae16b7c5df078da41f"
+            },
+            "states": 334,
+            "world": "IID_003",
+            "zero_states": 271
+          },
+          {
+            "arm": "FULL_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1326,
+              "sha256": "3477ffd5337e8d5378f86ffe1b5fee8e40438a46a68b6c0ad3ac83751b76c17d"
+            },
+            "negative_states": 33,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 23,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 557,
+            "world": "IID_004",
+            "zero_states": 501
+          },
+          {
+            "arm": "FULL_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 745,
+              "sha256": "5cce80868fc8743055c4e0af66ba1df936c633ace10eddb003c23feab36d85ab"
+            },
+            "negative_states": 0,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 0,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 819,
+            "world": "IID_005",
+            "zero_states": 819
+          },
+          {
+            "arm": "FULL_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 2484,
+              "sha256": "e6026cf340ce9522a5565b698595b3f4177df693cf76b96af206be8968fb80d8"
+            },
+            "negative_states": 34,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 80,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "190642c5c7ffeaf74b2870c36dad2c2ec346b752c6312c560415ab"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "38a80359e9e3b7cc7d2be2580c58a85f2f0dc35a8d0121692a67"
+            },
+            "root_interaction": {
+              "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "1fa1c09421e3ccd5320371949eab7c306bc70c07c6cff513265155"
+            },
+            "states": 801,
+            "world": "IID_006",
+            "zero_states": 687
+          },
+          {
+            "arm": "FULL_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1295,
+              "sha256": "fbfca5ffc03bc93c32da3fd065ce96943f73ad0cd3733a44377e3ebbd694a061"
+            },
+            "negative_states": 45,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 22,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000",
+              "numerator_hex": "12575ae2f2bd5349c9aca85f57bd68a187297234d"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000",
+              "numerator_hex": "3d898422e0b1faf9437ce5c035ff2bfcd58329bf"
+            },
+            "root_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000",
+              "numerator_hex": "c6d672e7d9baa32d811ca80c3422d5ce39822aab"
+            },
+            "states": 503,
+            "world": "IID_007",
+            "zero_states": 436
+          },
+          {
+            "arm": "FULL_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1426,
+              "sha256": "fc89a8ba9ac180d7c7a2157a44dfe069bed72bcec8a66a8efdc1ee7d48915783"
+            },
+            "negative_states": 30,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 48,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000",
+              "numerator_hex": "-2b1ba065b447de00bcee255e7c65d859cfb8f025"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "40000000000000000000000000000000000000000",
+              "numerator_hex": "-5b97097320c4ef683652c9aa4cba06121210cb7f"
+            },
+            "root_interaction": {
+              "denominator_hex": "40000000000000000000000000000000000000000",
+              "numerator_hex": "-55fc8a7b8353366bc767eed53ee555e729eeb35"
+            },
+            "states": 508,
+            "world": "OOD_000",
+            "zero_states": 430
+          },
+          {
+            "arm": "FULL_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 2002,
+              "sha256": "00493c29d25cd9a00e00ad23aeee27d95e09b10406082f0cea5701cda62d695a"
+            },
+            "negative_states": 14,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 89,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000",
+              "numerator_hex": "63a1cb944680d7838d892de870bb31e01b76a11"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000",
+              "numerator_hex": "6de925032a2fd546f8f989c4beb9cc4102a4abed"
+            },
+            "root_interaction": {
+              "denominator_hex": "8000000000000000000000000000000000000000",
+              "numerator_hex": "19ebc2127971f1f3b0083db98deb8648c03b5077"
+            },
+            "states": 409,
+            "world": "OOD_001",
+            "zero_states": 306
+          },
+          {
+            "arm": "FULL_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 364,
+              "sha256": "a072df7089d5bd67d496e0f6042e9b20ed2a3378cf5335177396864829b9b235"
+            },
+            "negative_states": 0,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 0,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 381,
+            "world": "OOD_002",
+            "zero_states": 381
+          },
+          {
+            "arm": "FULL_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 2697,
+              "sha256": "9e20a0066eb9f6cee0d40d3a489ae35efae165fa81939070ce3f2b8e39ad3abd"
+            },
+            "negative_states": 71,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 102,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-11f4938bbcffd9630f4eea886e674a7d975dd70b82c11bbf57d8db"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "800000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-1cf23b63683864cfb8dc38c2e714bae329f9508d5ce860f263461b"
+            },
+            "root_interaction": {
+              "denominator_hex": "1000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-27efe33b1370f03c626986fd5fc22b48bc94ca0f370fa6256eb35b"
+            },
+            "states": 684,
+            "world": "OOD_003",
+            "zero_states": 511
+          },
+          {
+            "arm": "FULL_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1338,
+              "sha256": "df7f8ae290b81f772cfbf845f2d3f7c6b548be200d58cb25444eccb796ab6757"
+            },
+            "negative_states": 15,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 38,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "2fe314c9d96411255407a5635889805d01fc23d2f352e350f2dd"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "40000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "4f4961f61bd48250baba19d11c64d06cd2fcc39a3e01a20b2019"
+            },
+            "root_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "10d42730e95edf81d96e0c1e11909c15649f6ea9604b3a4db8d87"
+            },
+            "states": 394,
+            "world": "OOD_004",
+            "zero_states": 341
+          },
+          {
+            "arm": "FULL_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 900,
+              "sha256": "41d438297b91ea6acd28db5fa6c15a2fd6459392de683e645b284b88197c998c"
+            },
+            "negative_states": 33,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 6,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 422,
+            "world": "OOD_005",
+            "zero_states": 383
+          },
+          {
+            "arm": "FULL_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 343,
+              "sha256": "f2a6d4c95f56fd178f2de99e3ff79e8891d8f4ff29c94867719b831e250f6ac5"
+            },
+            "negative_states": 0,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 0,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 239,
+            "world": "OOD_006",
+            "zero_states": 239
+          },
+          {
+            "arm": "FULL_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 2138,
+              "sha256": "8ff4728ebe253d975566e49caff0df8b0030c241983d70caf02b3a481812334b"
+            },
+            "negative_states": 90,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 3,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "6a59fc97d6a7731961e807e996603f5bb85178ac0aa08f7fbe5"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-6a59fc97d6a7731961e807e996603f5bb85178ac0aa08f7fbe5"
+            },
+            "states": 925,
+            "world": "OOD_007",
+            "zero_states": 832
+          }
+        ]
+      },
+      {
+        "arm": "FIXED_B_RAW__DIRECT_KKT",
+        "groups": {
+          "ALL16_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "45a26a7345ac8e54bbd0ce939de4121f370d3ea26c1f3179bac8c99"
+            },
+            "negative": 3,
+            "positive": 7,
+            "zero": 6
+          },
+          "DEV_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "8000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "37a7daf7ed6dd254af6336865203166b7b86ae6bcebab3f426d4b5"
+            },
+            "negative": 1,
+            "positive": 2,
+            "zero": 1
+          },
+          "IID_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "80000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "2aa8ee7f02beaf74ad3b55c30ed08a5806ec05602eee3de0f062049"
+            },
+            "negative": 0,
+            "positive": 5,
+            "zero": 3
+          },
+          "OOD_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "8000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "1af97bf442eddee00e9578d08f1387c7302139423d30f398ca66c5"
+            },
+            "negative": 3,
+            "positive": 2,
+            "zero": 3
+          },
+          "TRAIN_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "c0000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "29ce7cf74ef5a52a641f335074e286e97949e76c84c1d77fa75e6f1"
+            },
+            "negative": 2,
+            "positive": 5,
+            "zero": 5
+          }
+        },
+        "worlds": [
+          {
+            "arm": "FIXED_B_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1900,
+              "sha256": "3eead7d8c82ead3894b9d0acc9c7bd6cbb4d6cc8026faad7ba4a485b1b1bc32e"
+            },
+            "negative_states": 28,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 42,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "10000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-b08310be113364405ec8a94dc52dae9c28a84a92ec6946550393f9"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "16661d18156a8d4e4e2103ea442f7ebffd9436ca5"
+            },
+            "root_interaction": {
+              "denominator_hex": "10000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "b08310be113e974eead35e946c54bf1e1dca62524c68107068bbf9"
+            },
+            "states": 803,
+            "world": "IID_000",
+            "zero_states": 733
+          },
+          {
+            "arm": "FIXED_B_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1413,
+              "sha256": "7f2b8511ea7b1b652db170e60ac9f70ce764518de1ff3fce7ffd4b6cfce24bfe"
+            },
+            "negative_states": 2,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 37,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-4751222bb35a3daabeaecd8158ac62d16329a25a05b8d4a821715"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "65f3cbb026d954202ec33a312f84a691fbab15a21"
+            },
+            "root_interaction": {
+              "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "4751222bb366fc2434b3a8abdcb23b38a94f92eed7f84a0ad5b35"
+            },
+            "states": 510,
+            "world": "IID_001",
+            "zero_states": 471
+          },
+          {
+            "arm": "FIXED_B_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 422,
+              "sha256": "b863f6175d3e5f5ba7d581273281f12a9fe2d1aaff0ccf205757e9cf282ec027"
+            },
+            "negative_states": 0,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 0,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 399,
+            "world": "IID_002",
+            "zero_states": 399
+          },
+          {
+            "arm": "FIXED_B_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1032,
+              "sha256": "772b5fe8b2ed0e895fe7ecd5c522aadd6278f19a691ad3cca246de37abeb1ea1"
+            },
+            "negative_states": 28,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 39,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "10000000000000000000000000000000000000000",
+              "numerator_hex": "-127ece93581fd812bd4ff49568dc117464939f5"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "10000000000000000000000000000000000000000",
+              "numerator_hex": "127ece93581fd812bd4ff49568dc117464939f5"
+            },
+            "states": 334,
+            "world": "IID_003",
+            "zero_states": 267
+          },
+          {
+            "arm": "FIXED_B_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1279,
+              "sha256": "e0f0aaf92e6d56515013263cb95c72a728532c27ad9eff0b85c85895600ae2bd"
+            },
+            "negative_states": 31,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 22,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 557,
+            "world": "IID_004",
+            "zero_states": 504
+          },
+          {
+            "arm": "FIXED_B_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 752,
+              "sha256": "a8225bd2019d5aab8f272bec281b3e06209827112dab8da633a89f88468c967a"
+            },
+            "negative_states": 0,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 0,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 819,
+            "world": "IID_005",
+            "zero_states": 819
+          },
+          {
+            "arm": "FIXED_B_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 2510,
+              "sha256": "f7cf368903654c90bab5b903206f179ddf6c7909c1056d57b6932c4c9eadd4c2"
+            },
+            "negative_states": 34,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 84,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "190642c5c7ffeaf74b2870c36dad2c2ec346b752c6312c560415ab"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "38a80359e9e3b7cc7d2be2580c58a85f2f0dc35a8d0121692a67"
+            },
+            "root_interaction": {
+              "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "1fa1c09421e3ccd5320371949eab7c306bc70c07c6cff513265155"
+            },
+            "states": 801,
+            "world": "IID_006",
+            "zero_states": 683
+          },
+          {
+            "arm": "FIXED_B_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1307,
+              "sha256": "ba5a5229b3c3e45b82207a61adb877c436dcf05d553d61bfc194c5cec8d701fa"
+            },
+            "negative_states": 45,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 22,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000",
+              "numerator_hex": "12575ae2f2bd5349c9aca85f57bd68a187297234d"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000",
+              "numerator_hex": "3d898422e0b1faf9437ce5c035ff2bfcd58329bf"
+            },
+            "root_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000",
+              "numerator_hex": "c6d672e7d9baa32d811ca80c3422d5ce39822aab"
+            },
+            "states": 503,
+            "world": "IID_007",
+            "zero_states": 436
+          },
+          {
+            "arm": "FIXED_B_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1558,
+              "sha256": "fe263e0a77062e1fe4f0a7247015e849160a68e4f416fc71871a9111fdd64df3"
+            },
+            "negative_states": 39,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 48,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000",
+              "numerator_hex": "-2b1ba065b447de00bcee255e7c65d859cfb8f025"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "40000000000000000000000000000000000000000",
+              "numerator_hex": "-5b97097320c4ef683652c9aa4cba06121210cb7f"
+            },
+            "root_interaction": {
+              "denominator_hex": "40000000000000000000000000000000000000000",
+              "numerator_hex": "-55fc8a7b8353366bc767eed53ee555e729eeb35"
+            },
+            "states": 508,
+            "world": "OOD_000",
+            "zero_states": 421
+          },
+          {
+            "arm": "FIXED_B_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1948,
+              "sha256": "504a1ef3e366a3051c742b4ae2ee6963ca9311d46f6e806c37e6b70c84b225d7"
+            },
+            "negative_states": 14,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 87,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000",
+              "numerator_hex": "63a1cb944680d7838d892de870bb31e01b76a11"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000",
+              "numerator_hex": "6de925032a2fd546f8f989c4beb9cc4102a4abed"
+            },
+            "root_interaction": {
+              "denominator_hex": "8000000000000000000000000000000000000000",
+              "numerator_hex": "19ebc2127971f1f3b0083db98deb8648c03b5077"
+            },
+            "states": 409,
+            "world": "OOD_001",
+            "zero_states": 308
+          },
+          {
+            "arm": "FIXED_B_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 369,
+              "sha256": "db4c24cca32a152393efc0afc5d2ab7ffca55ce93a2470b033f653b1b4ae220d"
+            },
+            "negative_states": 0,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 0,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 381,
+            "world": "OOD_002",
+            "zero_states": 381
+          },
+          {
+            "arm": "FIXED_B_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 2702,
+              "sha256": "0cc3911f4ed498d1943442ce14590cdab1dfbda1e3a0957b031eae073532ea3b"
+            },
+            "negative_states": 74,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 97,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-11f4938bbcffd9630f4eea886e674a7d975dd70b82c11bbf57d8db"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "800000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-1cf23b63683864cfb8dc38c2e714bae329f9508d5ce860f263461b"
+            },
+            "root_interaction": {
+              "denominator_hex": "1000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-27efe33b1370f03c626986fd5fc22b48bc94ca0f370fa6256eb35b"
+            },
+            "states": 684,
+            "world": "OOD_003",
+            "zero_states": 513
+          },
+          {
+            "arm": "FIXED_B_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1344,
+              "sha256": "feb91b2c33cdc9edd4c0653018ed26f01b6ecd12560bc5f322b8e910e099bdeb"
+            },
+            "negative_states": 15,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 38,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "2fe314c9d96411255407a5635889805d01fc23d2f352e350f2dd"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "40000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "4f4961f61bd48250baba19d11c64d06cd2fcc39a3e01a20b2019"
+            },
+            "root_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "10d42730e95edf81d96e0c1e11909c15649f6ea9604b3a4db8d87"
+            },
+            "states": 394,
+            "world": "OOD_004",
+            "zero_states": 341
+          },
+          {
+            "arm": "FIXED_B_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 880,
+              "sha256": "969943c90eceb064a18125a1b980c08b44d976b8bd4c04ba892eb8e2d6fc4296"
+            },
+            "negative_states": 26,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 6,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 422,
+            "world": "OOD_005",
+            "zero_states": 390
+          },
+          {
+            "arm": "FIXED_B_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 347,
+              "sha256": "d2cc5ff6741f03b03cbe867daa071570ad0e00dd6f0035b2eccc120cb5f480e8"
+            },
+            "negative_states": 0,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 0,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 239,
+            "world": "OOD_006",
+            "zero_states": 239
+          },
+          {
+            "arm": "FIXED_B_RAW__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 2146,
+              "sha256": "7ccdee02829522d0b1aca72e38d0b19b4ad094538347d3e31c48a79a5af01bc1"
+            },
+            "negative_states": 90,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 3,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "6a59fc97d6a7731961e807e996603f5bb85178ac0aa08f7fbe5"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-6a59fc97d6a7731961e807e996603f5bb85178ac0aa08f7fbe5"
+            },
+            "states": 925,
+            "world": "OOD_007",
+            "zero_states": 832
+          }
+        ]
+      },
+      {
+        "arm": "FIXED_B_RAW__PGD_FIXED",
+        "groups": {
+          "ALL16_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "45a26a7345ac8e54bbd0ce939de4121f370d3ea26c1f3179bac8c99"
+            },
+            "negative": 3,
+            "positive": 7,
+            "zero": 6
+          },
+          "DEV_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "8000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "37a7daf7ed6dd254af6336865203166b7b86ae6bcebab3f426d4b5"
+            },
+            "negative": 1,
+            "positive": 2,
+            "zero": 1
+          },
+          "IID_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "80000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "2aa8ee7f02beaf74ad3b55c30ed08a5806ec05602eee3de0f062049"
+            },
+            "negative": 0,
+            "positive": 5,
+            "zero": 3
+          },
+          "OOD_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "8000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "1af97bf442eddee00e9578d08f1387c7302139423d30f398ca66c5"
+            },
+            "negative": 3,
+            "positive": 2,
+            "zero": 3
+          },
+          "TRAIN_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "c0000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "29ce7cf74ef5a52a641f335074e286e97949e76c84c1d77fa75e6f1"
+            },
+            "negative": 2,
+            "positive": 5,
+            "zero": 5
+          }
+        },
+        "worlds": [
+          {
+            "arm": "FIXED_B_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1898,
+              "sha256": "c1a70c14162bd801d165451c3b9212026b5f27fc64a1198e47a3669d0220fb38"
+            },
+            "negative_states": 28,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 42,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "10000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-b08310be113364405ec8a94dc52dae9c28a84a92ec6946550393f9"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "16661d18156a8d4e4e2103ea442f7ebffd9436ca5"
+            },
+            "root_interaction": {
+              "denominator_hex": "10000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "b08310be113e974eead35e946c54bf1e1dca62524c68107068bbf9"
+            },
+            "states": 803,
+            "world": "IID_000",
+            "zero_states": 733
+          },
+          {
+            "arm": "FIXED_B_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1409,
+              "sha256": "d311d225da7f91de988b5d064460fe9cdece3ccad67fca7d631f561c37f83cba"
+            },
+            "negative_states": 2,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 37,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-4751222bb35a3daabeaecd8158ac62d16329a25a05b8d4a821715"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "65f3cbb026d954202ec33a312f84a691fbab15a21"
+            },
+            "root_interaction": {
+              "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "4751222bb366fc2434b3a8abdcb23b38a94f92eed7f84a0ad5b35"
+            },
+            "states": 510,
+            "world": "IID_001",
+            "zero_states": 471
+          },
+          {
+            "arm": "FIXED_B_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 419,
+              "sha256": "ef602f947380a982590ce4c96c19c538c966918f7d8c380c092bdcaf156d8097"
+            },
+            "negative_states": 0,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 0,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 399,
+            "world": "IID_002",
+            "zero_states": 399
+          },
+          {
+            "arm": "FIXED_B_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1029,
+              "sha256": "4429d7aa0418a03143ba6982e9ce5d171a08cac405e9d90de5e7a106a8f7ec52"
+            },
+            "negative_states": 28,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 39,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "10000000000000000000000000000000000000000",
+              "numerator_hex": "-127ece93581fd812bd4ff49568dc117464939f5"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "10000000000000000000000000000000000000000",
+              "numerator_hex": "127ece93581fd812bd4ff49568dc117464939f5"
+            },
+            "states": 334,
+            "world": "IID_003",
+            "zero_states": 267
+          },
+          {
+            "arm": "FIXED_B_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1274,
+              "sha256": "28bec309dfa26c0a96bdf31a364244dec79d5d5529f874a54e38048818c6b219"
+            },
+            "negative_states": 31,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 22,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 557,
+            "world": "IID_004",
+            "zero_states": 504
+          },
+          {
+            "arm": "FIXED_B_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 749,
+              "sha256": "fed762a423b74bf7a83147e2f5bf38b2aa97b0c917973f7b72b324f6fb8c1ccd"
+            },
+            "negative_states": 0,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 0,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 819,
+            "world": "IID_005",
+            "zero_states": 819
+          },
+          {
+            "arm": "FIXED_B_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 2506,
+              "sha256": "90acd1edd131554b8362c7187792fa2856578e98eaf382e606f199fa070ca358"
+            },
+            "negative_states": 34,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 84,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "190642c5c7ffeaf74b2870c36dad2c2ec346b752c6312c560415ab"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "38a80359e9e3b7cc7d2be2580c58a85f2f0dc35a8d0121692a67"
+            },
+            "root_interaction": {
+              "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "1fa1c09421e3ccd5320371949eab7c306bc70c07c6cff513265155"
+            },
+            "states": 801,
+            "world": "IID_006",
+            "zero_states": 683
+          },
+          {
+            "arm": "FIXED_B_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1302,
+              "sha256": "35623a7f1f0eac90e12e3d163983b96829004a20c6db287f8a719784a1a94b3a"
+            },
+            "negative_states": 45,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 22,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000",
+              "numerator_hex": "12575ae2f2bd5349c9aca85f57bd68a187297234d"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000",
+              "numerator_hex": "3d898422e0b1faf9437ce5c035ff2bfcd58329bf"
+            },
+            "root_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000",
+              "numerator_hex": "c6d672e7d9baa32d811ca80c3422d5ce39822aab"
+            },
+            "states": 503,
+            "world": "IID_007",
+            "zero_states": 436
+          },
+          {
+            "arm": "FIXED_B_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1553,
+              "sha256": "f431837fad10d11e18f7b5bdcb93cfb93e4db022c344a412346e531a3066ee5b"
+            },
+            "negative_states": 39,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 48,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000",
+              "numerator_hex": "-2b1ba065b447de00bcee255e7c65d859cfb8f025"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "40000000000000000000000000000000000000000",
+              "numerator_hex": "-5b97097320c4ef683652c9aa4cba06121210cb7f"
+            },
+            "root_interaction": {
+              "denominator_hex": "40000000000000000000000000000000000000000",
+              "numerator_hex": "-55fc8a7b8353366bc767eed53ee555e729eeb35"
+            },
+            "states": 508,
+            "world": "OOD_000",
+            "zero_states": 421
+          },
+          {
+            "arm": "FIXED_B_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1944,
+              "sha256": "a3482cd4681c9caf15ddb48916e082d0b9517b93bd8915989ef74009bb051a52"
+            },
+            "negative_states": 14,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 87,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000",
+              "numerator_hex": "63a1cb944680d7838d892de870bb31e01b76a11"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000",
+              "numerator_hex": "6de925032a2fd546f8f989c4beb9cc4102a4abed"
+            },
+            "root_interaction": {
+              "denominator_hex": "8000000000000000000000000000000000000000",
+              "numerator_hex": "19ebc2127971f1f3b0083db98deb8648c03b5077"
+            },
+            "states": 409,
+            "world": "OOD_001",
+            "zero_states": 308
+          },
+          {
+            "arm": "FIXED_B_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 366,
+              "sha256": "cf68894d194bb3cb634fa22562cae0a90ed3a515b1f17933741d70b21c1254e5"
+            },
+            "negative_states": 0,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 0,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 381,
+            "world": "OOD_002",
+            "zero_states": 381
+          },
+          {
+            "arm": "FIXED_B_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 2697,
+              "sha256": "b256aa46e9dd9e450ab2ba41fd29d07f9fe379795605ab9bbbfd092ad984b419"
+            },
+            "negative_states": 74,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 97,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-11f4938bbcffd9630f4eea886e674a7d975dd70b82c11bbf57d8db"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "800000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-1cf23b63683864cfb8dc38c2e714bae329f9508d5ce860f263461b"
+            },
+            "root_interaction": {
+              "denominator_hex": "1000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-27efe33b1370f03c626986fd5fc22b48bc94ca0f370fa6256eb35b"
+            },
+            "states": 684,
+            "world": "OOD_003",
+            "zero_states": 513
+          },
+          {
+            "arm": "FIXED_B_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1340,
+              "sha256": "de39d6507adbec4ef049edf775c3cded1d032595bb14a914b4fc3bfb36e8dc9e"
+            },
+            "negative_states": 15,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 38,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "2fe314c9d96411255407a5635889805d01fc23d2f352e350f2dd"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "40000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "4f4961f61bd48250baba19d11c64d06cd2fcc39a3e01a20b2019"
+            },
+            "root_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "10d42730e95edf81d96e0c1e11909c15649f6ea9604b3a4db8d87"
+            },
+            "states": 394,
+            "world": "OOD_004",
+            "zero_states": 341
+          },
+          {
+            "arm": "FIXED_B_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 877,
+              "sha256": "79bc329967362ce3ca02a24258fbf4b48b24bc94e406af3345b27598633b604c"
+            },
+            "negative_states": 26,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 6,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 422,
+            "world": "OOD_005",
+            "zero_states": 390
+          },
+          {
+            "arm": "FIXED_B_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 345,
+              "sha256": "4bb55afc4c05f655d968c14ccd20ab4cf18620f964bdc9f28b5979c1fce8d1cb"
+            },
+            "negative_states": 0,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 0,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 239,
+            "world": "OOD_006",
+            "zero_states": 239
+          },
+          {
+            "arm": "FIXED_B_RAW__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 2141,
+              "sha256": "720d76030800c2b467b027ee106184e818fca0dbf2d4a949b89629184b5b71bb"
+            },
+            "negative_states": 90,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 3,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "6a59fc97d6a7731961e807e996603f5bb85178ac0aa08f7fbe5"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-6a59fc97d6a7731961e807e996603f5bb85178ac0aa08f7fbe5"
+            },
+            "states": 925,
+            "world": "OOD_007",
+            "zero_states": 832
+          }
+        ]
+      },
+      {
+        "arm": "FIXED_B_CALIBRATED__DIRECT_KKT",
+        "groups": {
+          "ALL16_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "47878fa8248ff570ca702ea7254d724df62ffed4007bccc86110d65"
+            },
+            "negative": 4,
+            "positive": 7,
+            "zero": 5
+          },
+          "DEV_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "8000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "2f5818652e986bf241de54af3e09069716a19b90952f1d3afba1f1"
+            },
+            "negative": 1,
+            "positive": 2,
+            "zero": 1
+          },
+          "IID_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "80000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "2e322a8381ca4c415c0bd344b25455e752f4a3f41e2304dab96e955"
+            },
+            "negative": 1,
+            "positive": 5,
+            "zero": 2
+          },
+          "OOD_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "8000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "19556524a2c5a92f6e645b6272f91c66a33b5adfe258c7eda7a241"
+            },
+            "negative": 3,
+            "positive": 2,
+            "zero": 3
+          },
+          "TRAIN_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "c0000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "2fdb83758d43bf77a981044f8648ef026adf310bb5e43e2ae33fddd"
+            },
+            "negative": 3,
+            "positive": 5,
+            "zero": 4
+          }
+        },
+        "worlds": [
+          {
+            "arm": "FIXED_B_CALIBRATED__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1817,
+              "sha256": "744b1f83ec0a641dcf3d88ce000e1501e0e6ff38497867e185cc85ba06869aac"
+            },
+            "negative_states": 23,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 40,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "10000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-b08310be113364405ec8a94dc52dae9c28a84a92ec6946550393f9"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "16661d18156a8d4e4e2103ea442f7ebffd9436ca5"
+            },
+            "root_interaction": {
+              "denominator_hex": "10000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "b08310be113e974eead35e946c54bf1e1dca62524c68107068bbf9"
+            },
+            "states": 803,
+            "world": "IID_000",
+            "zero_states": 740
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1423,
+              "sha256": "d79da2185f001ae501feabec2db21800df7619a150bf272462e1f93bb2efd5d7"
+            },
+            "negative_states": 2,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 38,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-4751222bb35a3daabeaecd8158ac62d16329a25a05b8d4a821715"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "65f3cbb026d954202ec33a312f84a691fbab15a21"
+            },
+            "root_interaction": {
+              "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "4751222bb366fc2434b3a8abdcb23b38a94f92eed7f84a0ad5b35"
+            },
+            "states": 510,
+            "world": "IID_001",
+            "zero_states": 470
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 516,
+              "sha256": "26b03aaa0a01d2807ca03f14f2c496f341948e0a1600f10415b215563b4d5306"
+            },
+            "negative_states": 0,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 4,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 399,
+            "world": "IID_002",
+            "zero_states": 395
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1270,
+              "sha256": "3a53735a88425c822a81ca575fd89b7fceba916bbda17afe22c56a34ec1b9042"
+            },
+            "negative_states": 52,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 29,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000",
+              "numerator_hex": "df0276011170dca0a575c7ce6f84b3d3c2e4e561"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "10000000000000000000000000000000000000000",
+              "numerator_hex": "daf2501a76e9e81dc01ac6a0af905559cf1609b"
+            },
+            "root_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000",
+              "numerator_hex": "-41025e69a86f482e55b012dbff45e79f3cedbb1"
+            },
+            "states": 334,
+            "world": "IID_003",
+            "zero_states": 253
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1871,
+              "sha256": "e1112d6769f21f5d47afdbe28b62bb7ca280d0de8de596b79f69637e267d7ae4"
+            },
+            "negative_states": 55,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 33,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "4000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "d75ffdb49c3f510edb980a8935155f74079f96cb89c6d5682ab75"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "c778c8c5011ba0b7b2bfdf384e22ff6341fce0cca21adabff50d"
+            },
+            "root_interaction": {
+              "denominator_hex": "4000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "24683255f682f31cfef67725803769e190053ec66fea49597a97cb"
+            },
+            "states": 557,
+            "world": "IID_004",
+            "zero_states": 469
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 778,
+              "sha256": "93914a4e192af5003c3ce6ae8d08f5a25cee643660210bccdc1c88ef4d0201b1"
+            },
+            "negative_states": 0,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 0,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 819,
+            "world": "IID_005",
+            "zero_states": 819
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 2548,
+              "sha256": "8997566d1bed4ae3e71958c3c83f8671d7100f6cc17a067e18c753cf49cb9591"
+            },
+            "negative_states": 45,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 78,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "19e38c61bd8a291d73b1c7e8eef7f88a95676b8066e340b8c2ccff"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "38a80359e9e3b7cc7d2be2580c58a85f2f0dc35a8d0121692a67"
+            },
+            "root_interaction": {
+              "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "1ec476f82c598eaf097a1a6f1d60afd499a657da261de0b0679a01"
+            },
+            "states": 801,
+            "world": "IID_006",
+            "zero_states": 678
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1439,
+              "sha256": "54942ac0188f4567b149d236055608deff372e676567b31b934e10dac2a98bc3"
+            },
+            "negative_states": 46,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 22,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "200000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "5e558aec2d3d86649be676edcd51612c518e30cc4916e339da8b"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "80000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "5d36b853d300123ed399c6fb42a8b54fe61326d22edfaf74c4b5"
+            },
+            "root_interaction": {
+              "denominator_hex": "200000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "1168556631ec2c296b280a4ff3d51741346be6a7c7267da993849"
+            },
+            "states": 503,
+            "world": "IID_007",
+            "zero_states": 435
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1564,
+              "sha256": "46925e698ad09c253f222dd8d1534026c33438e967af6b07441f4bea70955881"
+            },
+            "negative_states": 39,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 48,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000",
+              "numerator_hex": "-2b1ba065b447de00bcee255e7c65d859cfb8f025"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "40000000000000000000000000000000000000000",
+              "numerator_hex": "-5b97097320c4ef683652c9aa4cba06121210cb7f"
+            },
+            "root_interaction": {
+              "denominator_hex": "40000000000000000000000000000000000000000",
+              "numerator_hex": "-55fc8a7b8353366bc767eed53ee555e729eeb35"
+            },
+            "states": 508,
+            "world": "OOD_000",
+            "zero_states": 421
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 2013,
+              "sha256": "35748e8f98eb77a3261360a2b3cbfc41cd033ffd31c3a46fae27b294605d9501"
+            },
+            "negative_states": 15,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 100,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000",
+              "numerator_hex": "56865a1eb85f3dd64ac563f9a4bb31e01b76a11"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000",
+              "numerator_hex": "6de925032a2fd546f8f989c4beb9cc4102a4abed"
+            },
+            "root_interaction": {
+              "denominator_hex": "8000000000000000000000000000000000000000",
+              "numerator_hex": "1a202fd84faa785a65134ce1491b8648c03b5077"
+            },
+            "states": 409,
+            "world": "OOD_001",
+            "zero_states": 294
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 375,
+              "sha256": "792d1bf3dcb3838b05547e8134d993d01726e32001e4fd51c42663131885d823"
+            },
+            "negative_states": 0,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 0,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 381,
+            "world": "OOD_002",
+            "zero_states": 381
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 3016,
+              "sha256": "cd14c429a9aa1929dacf137cc12bab2048a518cb9ede43a5118ee421e91caf6e"
+            },
+            "negative_states": 71,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 137,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-fe7a130706696e50507aecadbecdf1d0a77f8a927e8f014351457"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "800000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-1cf23b63683864cfb8dc38c2e714bae329f9508d5ce860f263461b"
+            },
+            "root_interaction": {
+              "denominator_hex": "1000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-29fcd596600a32ba6cb0c2baf23c96a9497aa87191e7d1d09177df"
+            },
+            "states": 684,
+            "world": "OOD_003",
+            "zero_states": 476
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1350,
+              "sha256": "cd7beff5099c3d1b4243d1d1912c73efeed56afd5144eae51c7b22f39e0ac435"
+            },
+            "negative_states": 15,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 38,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "2fe314c9d96411255407a5635889805d01fc23d2f352e350f2dd"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "40000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "4f4961f61bd48250baba19d11c64d06cd2fcc39a3e01a20b2019"
+            },
+            "root_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "10d42730e95edf81d96e0c1e11909c15649f6ea9604b3a4db8d87"
+            },
+            "states": 394,
+            "world": "OOD_004",
+            "zero_states": 341
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1121,
+              "sha256": "4c0db515207430f30794a79db79c7b1bfe8ab9318ad76701002ec6289486dee2"
+            },
+            "negative_states": 41,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 11,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 422,
+            "world": "OOD_005",
+            "zero_states": 370
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 423,
+              "sha256": "5f1a227f541c1c5cc1a5b549bd75a2810808ff020df8c922eccbc0dec7c1a256"
+            },
+            "negative_states": 0,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 6,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 239,
+            "world": "OOD_006",
+            "zero_states": 233
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__DIRECT_KKT",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 2138,
+              "sha256": "805dc6563deed242adc932bd268fab7c62ec8908a5b837ada0bcf019fa6eec89"
+            },
+            "negative_states": 92,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 3,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "6a59fc97d6a7731961e807e996603f5bb85178ac0aa08f7fbe5"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-6a59fc97d6a7731961e807e996603f5bb85178ac0aa08f7fbe5"
+            },
+            "states": 925,
+            "world": "OOD_007",
+            "zero_states": 830
+          }
+        ]
+      },
+      {
+        "arm": "FIXED_B_CALIBRATED__PGD_FIXED",
+        "groups": {
+          "ALL16_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "47878fa8248ff570ca702ea7254d724df62ffed4007bccc86110d65"
+            },
+            "negative": 4,
+            "positive": 7,
+            "zero": 5
+          },
+          "DEV_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "8000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "2f5818652e986bf241de54af3e09069716a19b90952f1d3afba1f1"
+            },
+            "negative": 1,
+            "positive": 2,
+            "zero": 1
+          },
+          "IID_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "80000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "2e322a8381ca4c415c0bd344b25455e752f4a3f41e2304dab96e955"
+            },
+            "negative": 1,
+            "positive": 5,
+            "zero": 2
+          },
+          "OOD_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "8000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "19556524a2c5a92f6e645b6272f91c66a33b5adfe258c7eda7a241"
+            },
+            "negative": 3,
+            "positive": 2,
+            "zero": 3
+          },
+          "TRAIN_SEEN": {
+            "mean_root_interaction": {
+              "denominator_hex": "c0000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "2fdb83758d43bf77a981044f8648ef026adf310bb5e43e2ae33fddd"
+            },
+            "negative": 3,
+            "positive": 5,
+            "zero": 4
+          }
+        },
+        "worlds": [
+          {
+            "arm": "FIXED_B_CALIBRATED__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1813,
+              "sha256": "bd0999da67b0f1a310510ed70d0c9c0d293ae2140aaa9b7503b24c5d7e30221b"
+            },
+            "negative_states": 23,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 40,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "10000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-b08310be113364405ec8a94dc52dae9c28a84a92ec6946550393f9"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "16661d18156a8d4e4e2103ea442f7ebffd9436ca5"
+            },
+            "root_interaction": {
+              "denominator_hex": "10000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "b08310be113e974eead35e946c54bf1e1dca62524c68107068bbf9"
+            },
+            "states": 803,
+            "world": "IID_000",
+            "zero_states": 740
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1418,
+              "sha256": "addee14a0d31e6dd4ddde0d29698c45b390e13cca7683eced17409727c270b7f"
+            },
+            "negative_states": 2,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 38,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-4751222bb35a3daabeaecd8158ac62d16329a25a05b8d4a821715"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "65f3cbb026d954202ec33a312f84a691fbab15a21"
+            },
+            "root_interaction": {
+              "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "4751222bb366fc2434b3a8abdcb23b38a94f92eed7f84a0ad5b35"
+            },
+            "states": 510,
+            "world": "IID_001",
+            "zero_states": 470
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 513,
+              "sha256": "6b6c86dc392a4c3101fbdb0a4e9506b94aad2f5c9ff1b3d4d9edd75b85cbce1e"
+            },
+            "negative_states": 0,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 4,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 399,
+            "world": "IID_002",
+            "zero_states": 395
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1265,
+              "sha256": "1f3372129d1c2cc1a2d91d94d835054fc35fe18a2ad07a56546f6ff2611fd378"
+            },
+            "negative_states": 52,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 29,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000",
+              "numerator_hex": "df0276011170dca0a575c7ce6f84b3d3c2e4e561"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "10000000000000000000000000000000000000000",
+              "numerator_hex": "daf2501a76e9e81dc01ac6a0af905559cf1609b"
+            },
+            "root_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000",
+              "numerator_hex": "-41025e69a86f482e55b012dbff45e79f3cedbb1"
+            },
+            "states": 334,
+            "world": "IID_003",
+            "zero_states": 253
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1866,
+              "sha256": "f91dde842404571fc1f5e5be3d7e874dab29d99f78e862f8cdd29b3604761bee"
+            },
+            "negative_states": 55,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 33,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "4000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "d75ffdb49c3f510edb980a8935155f74079f96cb89c6d5682ab75"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "c778c8c5011ba0b7b2bfdf384e22ff6341fce0cca21adabff50d"
+            },
+            "root_interaction": {
+              "denominator_hex": "4000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "24683255f682f31cfef67725803769e190053ec66fea49597a97cb"
+            },
+            "states": 557,
+            "world": "IID_004",
+            "zero_states": 469
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 775,
+              "sha256": "aa5a0f210eb92f62479a36a0a7145b4f6adcf60199ffe26a61b6f18edf612724"
+            },
+            "negative_states": 0,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 0,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 819,
+            "world": "IID_005",
+            "zero_states": 819
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 2542,
+              "sha256": "a0092eb289c5e7979660d50482b9c1f93139b3d6e530b3a9b771d41a9b0e365c"
+            },
+            "negative_states": 45,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 78,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "19e38c61bd8a291d73b1c7e8eef7f88a95676b8066e340b8c2ccff"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "38a80359e9e3b7cc7d2be2580c58a85f2f0dc35a8d0121692a67"
+            },
+            "root_interaction": {
+              "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "1ec476f82c598eaf097a1a6f1d60afd499a657da261de0b0679a01"
+            },
+            "states": 801,
+            "world": "IID_006",
+            "zero_states": 678
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1434,
+              "sha256": "dc83218b3e4e03a74ac108982cbb7327072f23a3492540c4e90bf490d6315366"
+            },
+            "negative_states": 46,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 22,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "200000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "5e558aec2d3d86649be676edcd51612c518e30cc4916e339da8b"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "80000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "5d36b853d300123ed399c6fb42a8b54fe61326d22edfaf74c4b5"
+            },
+            "root_interaction": {
+              "denominator_hex": "200000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "1168556631ec2c296b280a4ff3d51741346be6a7c7267da993849"
+            },
+            "states": 503,
+            "world": "IID_007",
+            "zero_states": 435
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1560,
+              "sha256": "f4f402ac46f0912e890b5c9bc6c2e906bdf140413f9eb94b62503fd0a9bb17bc"
+            },
+            "negative_states": 39,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 48,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000",
+              "numerator_hex": "-2b1ba065b447de00bcee255e7c65d859cfb8f025"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "40000000000000000000000000000000000000000",
+              "numerator_hex": "-5b97097320c4ef683652c9aa4cba06121210cb7f"
+            },
+            "root_interaction": {
+              "denominator_hex": "40000000000000000000000000000000000000000",
+              "numerator_hex": "-55fc8a7b8353366bc767eed53ee555e729eeb35"
+            },
+            "states": 508,
+            "world": "OOD_000",
+            "zero_states": 421
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 2008,
+              "sha256": "10cc7b60559ad3de4afafd735513cc8e31cb532973b173870ccdee6e265277d0"
+            },
+            "negative_states": 15,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 100,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000",
+              "numerator_hex": "56865a1eb85f3dd64ac563f9a4bb31e01b76a11"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "20000000000000000000000000000000000000000",
+              "numerator_hex": "6de925032a2fd546f8f989c4beb9cc4102a4abed"
+            },
+            "root_interaction": {
+              "denominator_hex": "8000000000000000000000000000000000000000",
+              "numerator_hex": "1a202fd84faa785a65134ce1491b8648c03b5077"
+            },
+            "states": 409,
+            "world": "OOD_001",
+            "zero_states": 294
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 372,
+              "sha256": "0f1b1a1bbcc5642e5c8dd815631af8ced9d3ae699f5ae831057ae9381310102f"
+            },
+            "negative_states": 0,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 0,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 381,
+            "world": "OOD_002",
+            "zero_states": 381
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 3010,
+              "sha256": "5246a15825d69b4ad65b45edee37f67e5ff5178b8406a4e3d0283a5237a91ea2"
+            },
+            "negative_states": 71,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 137,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-fe7a130706696e50507aecadbecdf1d0a77f8a927e8f014351457"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "800000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-1cf23b63683864cfb8dc38c2e714bae329f9508d5ce860f263461b"
+            },
+            "root_interaction": {
+              "denominator_hex": "1000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-29fcd596600a32ba6cb0c2baf23c96a9497aa87191e7d1d09177df"
+            },
+            "states": 684,
+            "world": "OOD_003",
+            "zero_states": 476
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1345,
+              "sha256": "228a880d9c60721adf1fe26bbd1badda3ad2ef38b56b040a7a783304936772bf"
+            },
+            "negative_states": 15,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 38,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "2fe314c9d96411255407a5635889805d01fc23d2f352e350f2dd"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "40000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "4f4961f61bd48250baba19d11c64d06cd2fcc39a3e01a20b2019"
+            },
+            "root_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "10d42730e95edf81d96e0c1e11909c15649f6ea9604b3a4db8d87"
+            },
+            "states": 394,
+            "world": "OOD_004",
+            "zero_states": 341
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 1122,
+              "sha256": "15d27d276ac88e0959d224778cbe3657197cbdfd9528330bdcf0aab0356b1a0b"
+            },
+            "negative_states": 43,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 11,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 422,
+            "world": "OOD_005",
+            "zero_states": 368
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 419,
+              "sha256": "386c54c0848e97bdd5adb21015be9e923543da15726b1450d7ed176224bbe361"
+            },
+            "negative_states": 0,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 6,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "states": 239,
+            "world": "OOD_006",
+            "zero_states": 233
+          },
+          {
+            "arm": "FIXED_B_CALIBRATED__PGD_FIXED",
+            "definition": "V_FULL - V_COMMON_ONLY - V_CONTRAST_ONLY + V_KEEP",
+            "full_file": {
+              "bytes": 2133,
+              "sha256": "c8273ecc80b16f4e5020fd75ec92a0488e8f9395a91faf3dd284e36253969b51"
+            },
+            "negative_states": 92,
+            "not_causal_share_or_additive_performance": true,
+            "positive_states": 3,
+            "root": 0,
+            "root_fee_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "6a59fc97d6a7731961e807e996603f5bb85178ac0aa08f7fbe5"
+            },
+            "root_gross_interaction": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "root_interaction": {
+              "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "-6a59fc97d6a7731961e807e996603f5bb85178ac0aa08f7fbe5"
+            },
+            "states": 925,
+            "world": "OOD_007",
+            "zero_states": 830
+          }
+        ]
+      }
+    ],
+    "model_selection": false,
+    "same_teacher_component_direct_minus_PGD": [
+      {
+        "groups": {
+          "ALL16_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "negative": 0,
+            "positive": 0,
+            "zero": 16
+          },
+          "DEV_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "negative": 0,
+            "positive": 0,
+            "zero": 4
+          },
+          "IID_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "negative": 0,
+            "positive": 0,
+            "zero": 8
+          },
+          "OOD_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "negative": 0,
+            "positive": 0,
+            "zero": 8
+          },
+          "TRAIN_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "negative": 0,
+            "positive": 0,
+            "zero": 12
+          }
+        },
+        "left": "FULL_RAW__DIRECT_KKT___COMMON_ONLY",
+        "per_world_difference": {
+          "IID_000": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_001": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_002": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_003": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_004": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_005": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_006": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_007": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_000": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_001": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_002": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_003": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_004": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_005": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_006": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_007": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          }
+        },
+        "right": "FULL_RAW__PGD_FIXED___COMMON_ONLY"
+      },
+      {
+        "groups": {
+          "ALL16_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "negative": 0,
+            "positive": 0,
+            "zero": 16
+          },
+          "DEV_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "negative": 0,
+            "positive": 0,
+            "zero": 4
+          },
+          "IID_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "negative": 0,
+            "positive": 0,
+            "zero": 8
+          },
+          "OOD_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "negative": 0,
+            "positive": 0,
+            "zero": 8
+          },
+          "TRAIN_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "negative": 0,
+            "positive": 0,
+            "zero": 12
+          }
+        },
+        "left": "FULL_RAW__DIRECT_KKT___CONTRAST_ONLY",
+        "per_world_difference": {
+          "IID_000": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_001": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_002": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_003": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_004": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_005": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_006": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_007": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_000": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_001": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_002": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_003": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_004": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_005": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_006": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_007": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          }
+        },
+        "right": "FULL_RAW__PGD_FIXED___CONTRAST_ONLY"
+      },
+      {
+        "groups": {
+          "ALL16_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "negative": 0,
+            "positive": 0,
+            "zero": 16
+          },
+          "DEV_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "negative": 0,
+            "positive": 0,
+            "zero": 4
+          },
+          "IID_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "negative": 0,
+            "positive": 0,
+            "zero": 8
+          },
+          "OOD_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "negative": 0,
+            "positive": 0,
+            "zero": 8
+          },
+          "TRAIN_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "negative": 0,
+            "positive": 0,
+            "zero": 12
+          }
+        },
+        "left": "FIXED_B_RAW__DIRECT_KKT___COMMON_ONLY",
+        "per_world_difference": {
+          "IID_000": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_001": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_002": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_003": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_004": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_005": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_006": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_007": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_000": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_001": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_002": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_003": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_004": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_005": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_006": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_007": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          }
+        },
+        "right": "FIXED_B_RAW__PGD_FIXED___COMMON_ONLY"
+      },
+      {
+        "groups": {
+          "ALL16_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "10000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "369965fe2740a59d61716b78619075db7c934a3d644aabbbb82b5"
+            },
+            "negative": 0,
+            "positive": 1,
+            "zero": 15
+          },
+          "DEV_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "negative": 0,
+            "positive": 0,
+            "zero": 4
+          },
+          "IID_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "8000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "369965fe2740a59d61716b78619075db7c934a3d644aabbbb82b5"
+            },
+            "negative": 0,
+            "positive": 1,
+            "zero": 7
+          },
+          "OOD_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "negative": 0,
+            "positive": 0,
+            "zero": 8
+          },
+          "TRAIN_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "4000000000000000000000000000000000000000000000000000000",
+              "numerator_hex": "123321ff626ae1df207b23d2cb30274929866e1476c38e93e80e7"
+            },
+            "negative": 0,
+            "positive": 1,
+            "zero": 11
+          }
+        },
+        "left": "FIXED_B_RAW__DIRECT_KKT___CONTRAST_ONLY",
+        "per_world_difference": {
+          "IID_000": {
+            "denominator_hex": "1000000000000000000000000000000000000000000000000000000",
+            "numerator_hex": "369965fe2740a59d61716b78619075db7c934a3d644aabbbb82b5"
+          },
+          "IID_001": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_002": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_003": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_004": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_005": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_006": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_007": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_000": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_001": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_002": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_003": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_004": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_005": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_006": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_007": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          }
+        },
+        "right": "FIXED_B_RAW__PGD_FIXED___CONTRAST_ONLY"
+      },
+      {
+        "groups": {
+          "ALL16_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "negative": 0,
+            "positive": 0,
+            "zero": 16
+          },
+          "DEV_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "negative": 0,
+            "positive": 0,
+            "zero": 4
+          },
+          "IID_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "negative": 0,
+            "positive": 0,
+            "zero": 8
+          },
+          "OOD_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "negative": 0,
+            "positive": 0,
+            "zero": 8
+          },
+          "TRAIN_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "negative": 0,
+            "positive": 0,
+            "zero": 12
+          }
+        },
+        "left": "FIXED_B_CALIBRATED__DIRECT_KKT___COMMON_ONLY",
+        "per_world_difference": {
+          "IID_000": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_001": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_002": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_003": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_004": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_005": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_006": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_007": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_000": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_001": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_002": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_003": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_004": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_005": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_006": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_007": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          }
+        },
+        "right": "FIXED_B_CALIBRATED__PGD_FIXED___COMMON_ONLY"
+      },
+      {
+        "groups": {
+          "ALL16_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "negative": 0,
+            "positive": 0,
+            "zero": 16
+          },
+          "DEV_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "negative": 0,
+            "positive": 0,
+            "zero": 4
+          },
+          "IID_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "negative": 0,
+            "positive": 0,
+            "zero": 8
+          },
+          "OOD_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "negative": 0,
+            "positive": 0,
+            "zero": 8
+          },
+          "TRAIN_SEEN": {
+            "mean_difference": {
+              "denominator_hex": "1",
+              "numerator_hex": "0"
+            },
+            "negative": 0,
+            "positive": 0,
+            "zero": 12
+          }
+        },
+        "left": "FIXED_B_CALIBRATED__DIRECT_KKT___CONTRAST_ONLY",
+        "per_world_difference": {
+          "IID_000": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_001": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_002": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_003": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_004": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_005": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_006": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "IID_007": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_000": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_001": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_002": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_003": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_004": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_005": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_006": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          },
+          "OOD_007": {
+            "denominator_hex": "1",
+            "numerator_hex": "0"
+          }
+        },
+        "right": "FIXED_B_CALIBRATED__PGD_FIXED___CONTRAST_ONLY"
+      }
+    ]
+  },
+  "production_authorized": false,
+  "protocol": {
+    "bytes": 142536,
+    "sha256": "9852a6bbadffff2ff4c32360d149e27590a0c78ab3bd9c2cbcee036beab287d3"
+  },
+  "result": {
+    "bytes": 761969,
+    "sha256": "405081f629d09e28c92c47e5aca1c356cca7751e40deb6937648d5980aff0c62"
+  },
+  "schema": "hepta-twelve-projection-complete-public-summary-v1",
+  "split_is_metadata_only_no_metric_recalculation": true,
+  "status": "COMPLETE_FIXED_TWELVE_PROJECTION_SEEN16_VALIDATION",
+  "unequal_component_norms_no_rescale": true,
+  "whole_cost": {
+    "accepted_complete": true,
+    "archive": {
+      "bytes": 4449887,
+      "sha256": "850eb7db732d56970f09944ecdd58f096fb1530466f850dc88dcd4ba7393eafa"
+    },
+    "archive_error": null,
+    "automatic_retries": 0,
+    "checks": {
+      "child_clean_exit": true,
+      "complete_CPU_wall_gate": true,
+      "complete_evidence": true,
+      "complete_or_failed_evidence_archived": true,
+      "emergency_reserve_created_before_child": true,
+      "emergency_reserve_released_for_final_receipt": true,
+      "original_inputs_still_bound": true,
+      "sources_still_bound": true,
+      "workspace_device_and_capacity_preflight": true
+    },
+    "child_exit": 0,
+    "child_launch_to_reap_wall_seconds": 70.74954530200193,
+    "child_reaped": true,
+    "cleanup": null,
+    "complete_cost": {
+      "bytes": 1824,
+      "sha256": "fe8e3f1af08a24e82decbdfb1b08cbcd6011673ea4dbb69f80e7a6a96037c7a2"
+    },
+    "cost_partial_if_child_not_reaped": false,
+    "emergency_reserve": {
+      "bytes": 1048576,
+      "sha256": "c1047b8ae5e1339e467a3eb8540107e521b7469da581470281c93e5c021367f0"
+    },
+    "evidence_error": null,
+    "execution_error": null,
+    "launch_attempts": 1,
+    "owner_entry_wall_seconds": 71.58067691500037,
+    "phase": "VALIDATE_FIXED_TWELVE_PROJECTIONS",
+    "protocol_sha256": "9852a6bbadffff2ff4c32360d149e27590a0c78ab3bd9c2cbcee036beab287d3",
+    "reserve_release_error": null,
+    "result": {
+      "bytes": 761969,
+      "sha256": "405081f629d09e28c92c47e5aca1c356cca7751e40deb6937648d5980aff0c62"
+    },
+    "schema": "hepta-twelve-projection-validation-portable-owner-v1",
+    "scientific_source": {
+      "bytes": 22867,
+      "sha256": "b240d9e934f68ce1d48bbefad49cb5d744ecd457ddbc8e7a07a2c970a44fb1a1"
+    },
+    "scope": "Complete source-audited fixed direct child and owner; unknown descendants are not runtime-attested. Post-child hashing/archive wall is an acceptance gate, not an asynchronous watchdog.",
+    "snapshot_exclusions": "Only this final small receipt serialization/write/readback/print/exit. All source/input/output hashing, full twelve-projection receipt checks, logs, reserve and archive are included.",
+    "source": {
+      "bytes": 23062,
+      "sha256": "f68bca7166c70690d410c9b01c958d03b14d6084b85a49990d20f1f385bcd09c"
+    },
+    "status": "COMPLETE_WITHIN_BUDGET",
+    "storage_preflight": {
+      "free_bytes_before_reserve": 3637448704,
+      "output_parent_resolved": "/home/agent/wsp-20a6-storage/wsp-20a6-root-recovery/common_contrast_ablation_v1",
+      "output_st_dev": 41,
+      "storage_reference_st_dev": 41,
+      "tmp_st_dev": 39
+    },
+    "waited_child_CPU_seconds": 70.37651,
+    "whole_CPU_seconds": 71.42855,
+    "whole_owner_CPU_seconds": 1.0520399999999999
+  },
+  "work": {
+    "actual_source49_readout_rows": 312768,
+    "conditional_stopping_upper_checks": 52128,
+    "continuation_winner_state_checks": 104256,
+    "entropy_draws": 0,
+    "exact_G_C_state_equalities": 104256,
+    "exact_factorial_state_combinations": 52128,
+    "exact_objective_gradient_scalar_products": 0,
+    "exact_objective_terms": 0,
+    "exact_policy_state_equations": 104256,
+    "exact_surrogate_affine_dot_products": 0,
+    "exact_surrogate_affine_scalar_products": 0,
+    "fixed_models_checked": 12,
+    "legal_continuation_pair_order_checks": 29412,
+    "new_backbone_backpropagation": 0,
+    "new_backbone_forward": 0,
+    "new_candidate_proposals": 0,
+    "new_optimizer_steps": 0,
+    "new_oracle_DP": 0,
+    "new_policy_DP": 192,
+    "new_worlds": 0,
+    "original_archive_member_hashes": 544,
+    "policy_edge_terms": 55869,
+    "saved_KEEP_Bellman_equalities": 0,
+    "saved_oracle_Bellman_equalities": 0,
+    "saved_oracle_action_edge_terms": 0,
+    "states_loaded": 8688,
+    "stored_full_policy_states_reused": 52128,
+    "stored_stopping_cover_equations": 8688,
+    "teacher_RNE64_midpoint_checks": 0
+  }
+}
