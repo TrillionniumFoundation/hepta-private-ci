@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 from typing import Any
 
 REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
@@ -21,10 +22,13 @@ class RefSafetyError(RuntimeError):
     """The requested ref operation cannot be proved safe."""
 
 
-def git(root: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
+def git(
+    root: Path, *args: str, check: bool = True, input_text: str | None = None,
+    env: dict[str, str] | None = None,
+) -> subprocess.CompletedProcess[str]:
     result = subprocess.run(
         ["git", "-C", str(root), *args], capture_output=True, text=True,
-        encoding="utf-8", errors="surrogateescape", timeout=300,
+        encoding="utf-8", errors="surrogateescape", timeout=300, input=input_text, env=env,
     )
     if check and result.returncode:
         raise RefSafetyError(f"git {args[0]} failed: {result.stderr[-4000:]}")
@@ -98,10 +102,68 @@ def fetch_heads(root: Path) -> None:
     git(root, "fetch", "--no-tags", "origin", "+refs/heads/*:refs/remotes/origin/*")
 
 
+def verify_independent_backup(root: Path, bundle: Path, heads: dict[str, str]) -> dict[str, Any]:
+    """Prove frozen refs and their complete object graph restore without the source."""
+    roots = "\n".join(sorted(set(heads.values()))) + "\n"
+    source_env = dict(os.environ, GIT_NO_REPLACE_OBJECTS="1", GIT_NO_LAZY_FETCH="1")
+    source_objects = set(git(
+        root, "rev-list", "--objects", "--no-object-names", "--stdin",
+        input_text=roots, env=source_env,
+    ).stdout.splitlines())
+    isolated_env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    isolated_env.update({
+        "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull,
+        "GIT_NO_REPLACE_OBJECTS": "1", "GIT_NO_LAZY_FETCH": "1",
+        "GIT_ALLOW_PROTOCOL": "file", "GIT_TERMINAL_PROMPT": "0",
+    })
+    with tempfile.TemporaryDirectory(prefix="independent-restore-", dir=bundle.parent) as temporary:
+        restored = Path(temporary)
+        git(restored, "init", "--bare", "--template=", env=isolated_env)
+        git(
+            restored, "-c", "fetch.fsckObjects=true", "fetch", "--no-tags",
+            "--no-write-fetch-head", str(bundle.resolve()), "+refs/*:refs/*", env=isolated_env,
+        )
+        if any((restored / "objects" / "info" / name).exists()
+               for name in ("alternates", "http-alternates")):
+            raise RefSafetyError("Independent backup restore contains object alternates")
+        if list((restored / "objects" / "pack").glob("*.promisor")) or (
+            git(restored, "rev-parse", "--is-shallow-repository", env=isolated_env).stdout.strip() != "false"
+        ):
+            raise RefSafetyError("Independent backup restore is partial or shallow")
+        restored_refs = dict(
+            line.split(" ", 1) for line in git(
+                restored, "for-each-ref", "--format=%(refname) %(objectname)", env=isolated_env,
+            ).stdout.splitlines()
+        )
+        if any(restored_refs.get(f"refs/remotes/origin/{name}") != sha for name, sha in heads.items()):
+            raise RefSafetyError("Independent backup restore does not match every frozen head")
+        git(restored, "update-ref", "--no-deref", "HEAD", heads["main"], env=isolated_env)
+        git(restored, "fsck", "--full", "--strict", "--no-reflogs", env=isolated_env)
+        restored_objects = set(git(
+            restored, "rev-list", "--objects", "--no-object-names", "--stdin",
+            input_text=roots, env=isolated_env,
+        ).stdout.splitlines())
+        if restored_objects != source_objects:
+            raise RefSafetyError("Independent backup restore has a different reachable object graph")
+    return {
+        "schema": "hepta.branch-backup-restoration.v1", "independent": True,
+        "frozenHeadCount": len(heads),
+        "frozenHeadsSha256": hashlib.sha256(
+            json.dumps(heads, sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest(),
+        "reachableObjectCount": len(source_objects),
+        "reachableObjectsSha256": hashlib.sha256(
+            ("\n".join(sorted(source_objects)) + "\n").encode("ascii")
+        ).hexdigest(),
+    }
+
+
 def plan_retirement(
     root: Path, output: Path, *, preserve_branches: tuple[str, ...] = (),
 ) -> dict[str, Any]:
     remote_url = validated_remote_url(root)
+    if git(root, "rev-parse", "--is-shallow-repository").stdout.strip() != "false":
+        raise RefSafetyError("Full backup requires complete history; shallow repositories are refused")
     output.mkdir(parents=True, exist_ok=False)
     fetch_heads(root)
     heads = remote_heads(root)
@@ -159,12 +221,14 @@ def plan_retirement(
     for name, sha in heads.items():
         if bundled.get(f"refs/remotes/origin/{name}") != sha:
             raise RefSafetyError("Backup does not contain every frozen branch")
+    backup_verification = verify_independent_backup(root, bundle, heads)
     plan = {
         "schema": SCHEMA, "repository": REPOSITORY,
         "remoteUrl": remote_url,
         "main": heads["main"], "defaultBranch": default, "branches": rows,
         "preserveBranches": sorted(preserved),
         "bundleSha256": sha256(bundle), "backupVerified": True,
+        "backupVerification": backup_verification,
         "allHeadsRetainedByMain": all(row["ancestorOfMain"] for row in rows),
         "sourceChangesMade": False, "branchesDeleted": [],
     }
@@ -254,6 +318,18 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
         raise RefSafetyError("Wrong plan schema or repository")
     if not plan.get("backupVerified") or sha256(bundle) != plan["bundleSha256"]:
         raise RefSafetyError("Backup missing or changed")
+    verification = plan.get("backupVerification", {})
+    frozen_heads = {row["branch"]: row["sha"] for row in plan["branches"]}
+    frozen_digest = hashlib.sha256(
+        json.dumps(frozen_heads, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+    if not isinstance(verification, dict) or (
+        verification.get("schema") != "hepta.branch-backup-restoration.v1"
+        or verification.get("independent") is not True
+        or verification.get("frozenHeadCount") != len(frozen_heads)
+        or verification.get("frozenHeadsSha256") != frozen_digest
+    ):
+        raise RefSafetyError("Independent backup restoration proof is absent or does not match the plan")
     validated_remote_url(root, expected_url=plan["remoteUrl"])
     git(root, "bundle", "verify", str(bundle.resolve()))
     fetch_heads(root)

@@ -1,7 +1,9 @@
 """Real local Git remotes exercise backup, ancestry, races and atomic deletion."""
 from pathlib import Path
 import json
+import os
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -488,6 +490,66 @@ class RetirementTests(unittest.TestCase):
         self.assertFalse(receipt["recoveryComplete"])
         self.assertIn("selected repository", receipt["restorationAttempts"][0]["error"])
         self.assertEqual(receipt["branchesUnrestored"][0]["expectedSha"], plan["main"])
+
+    def incremental_bundle(self):
+        heads = tool.remote_heads(self.root)
+        tool.git(self.root, "update-ref", "refs/remotes/origin/main", heads["unmerged"])
+        bundle = self.home / "incremental.bundle"
+        tool.git(self.root, "bundle", "create", str(bundle),
+                 "refs/remotes/origin/main", f"^{heads['main']}")
+        tool.git(self.root, "bundle", "verify", str(bundle))
+        return bundle, {"main": heads["unmerged"]}
+
+    def test_same_repository_verification_does_not_qualify_an_incremental_backup(self):
+        bundle, heads = self.incremental_bundle()
+        with self.assertRaises(tool.RefSafetyError):
+            tool.verify_independent_backup(self.root, bundle, heads)
+        self.assertFalse(list(self.home.glob("independent-restore-*")))
+
+    def test_inherited_alternates_cannot_supply_missing_backup_objects(self):
+        bundle, heads = self.incremental_bundle()
+        env = dict(os.environ, GIT_ALTERNATE_OBJECT_DIRECTORIES=str(self.root / ".git" / "objects"))
+        result = subprocess.run(
+            [sys.executable, "-B", "-c",
+             "import json, sys\nfrom pathlib import Path\n"
+             "import hepta_branch_consolidation as tool\n"
+             "try:\n tool.verify_independent_backup(Path(sys.argv[1]), Path(sys.argv[2]), json.loads(sys.argv[3]))\n"
+             "except tool.RefSafetyError as error:\n print(error)\n raise SystemExit(0)\n"
+             "raise SystemExit(1)\n",
+             str(self.root), str(bundle), json.dumps(heads)],
+            text=True, capture_output=True, env=env, timeout=30,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("failed", result.stdout)
+        self.assertFalse(list(self.home.glob("independent-restore-*")))
+
+    def test_shallow_repository_is_refused_before_backup(self):
+        shallow = self.home / "shallow"
+        tool.git(self.home, "clone", "--depth=1", "--branch=main", self.remote.as_uri(), str(shallow))
+        tool.git(shallow, "remote", "set-url", "origin", str(self.remote))
+        self.assertEqual(tool.git(shallow, "rev-parse", "--is-shallow-repository").stdout.strip(), "true")
+        with self.assertRaisesRegex(tool.RefSafetyError, "shallow repositories are refused"):
+            tool.plan_retirement(shallow, self.out)
+        self.assertFalse(self.out.exists())
+
+    def test_legacy_backup_without_independent_restore_cannot_be_applied(self):
+        plan, _ = self.prepare()
+        plan.pop("backupVerification")
+        path = self.out / "plan.json"
+        path.write_text(json.dumps(plan))
+        before = tool.remote_heads(self.root)
+        with self.assertRaisesRegex(tool.RefSafetyError, "Independent backup restoration proof"):
+            tool.apply_retirement(self.root, self.out, tool.sha256(path))
+        self.assertEqual(tool.remote_heads(self.root), before)
+
+    def test_independent_restore_checks_every_frozen_head(self):
+        plan, _ = self.prepare()
+        heads = tool.remote_heads(self.root)
+        heads["merged"] = heads["unmerged"]
+        with self.assertRaisesRegex(tool.RefSafetyError, "every frozen head"):
+            tool.verify_independent_backup(self.root, self.out / "all-branches.bundle", heads)
+        self.assertEqual(plan["backupVerification"]["frozenHeadCount"], len(heads))
+        self.assertFalse(list(self.out.glob("independent-restore-*")))
 
 
 if __name__ == "__main__":

@@ -52,3 +52,21 @@ upload artifacts or configure their retention. Keep the verified bundle and
 receipts in durable storage before retirement. Historical objects also remain in
 `main` ancestry. A deleted name can be restored using the exact branch/SHA pair
 in `plan.json`; the bundle contains `refs/remotes/origin/<original-name>`.
+
+## Independent backup verification
+
+Planning rejects shallow repositories and restores the bundle into a newly
+created bare repository with an empty template. Restoration uses only the local
+bundle: inherited Git configuration and object-directory variables are removed,
+network protocols and lazy fetching are disabled, and alternates, promisor packs,
+and shallow state are refused. Every frozen remote ref must match exactly.
+
+The restored repository must pass full strict object verification. Its reachable
+object IDs must equal those reached from the same frozen heads in the source.
+The plan records the frozen-ref digest, object count and object-set digest only
+after these checks pass. The temporary restoration is then removed; retain the
+verified bundle itself in durable storage.
+
+Applying requires this independent restoration proof to match the frozen plan,
+as well as the unchanged bundle and independently retained plan digest. Old plans
+that only passed verification inside the source repository must be regenerated.
