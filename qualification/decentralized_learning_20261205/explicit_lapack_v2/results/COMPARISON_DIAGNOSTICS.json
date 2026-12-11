@@ -1,0 +1,42 @@
+{
+  "qr64_svd64_candidate_fp32_weight_matches": 96,
+  "qr64_svd64_candidate_comparisons": 96,
+  "qr64_svd64_max_precast_coefficient_difference": 1.2272266758373007e-08,
+  "qr64_svd64_selected_fresh_mse_exact_matches": 24,
+  "fresh_comparison_count": 24,
+  "qr32_better_than_gram32_own_lambda": 24,
+  "qr32_better_than_gram32_fixed_svd_lambda": 24,
+  "local_mean_worse_than_svd64_own_lambda": 24,
+  "qr32_relative_mse_change_vs_svd64_range": [
+    -0.005910153111905347,
+    0.02295282694594669
+  ],
+  "condition_number64_range": [
+    72188.33184604371,
+    866737.1953824358
+  ],
+  "packed_numeric_payload_bytes_all_four_shards": {
+    "gram32": 5600,
+    "gram64": 11200,
+    "qr32": 5616,
+    "qr64": 11232
+  },
+  "provenance_digest_bytes": 4096,
+  "selected_lbfgs_success": 2,
+  "selected_lbfgs_count": 12,
+  "selected_lbfgs_maxiter_hits": 10,
+  "all_lbfgs_success": 55,
+  "all_lbfgs_count": 96,
+  "grid_solve_seconds_sum": {
+    "svd64": 0.019541017980373,
+    "gram32": 0.006476651004049927,
+    "gram64": 0.00630064497818239,
+    "qr32": 0.01905709302809555,
+    "qr64": 0.01668415499443654,
+    "local_head_average": 0.053017648970126174,
+    "lbfgs_head": 3.4894522189497366
+  },
+  "fit_wall_seconds_after_imports": 4.759985046999645,
+  "evaluate_wall_seconds_after_imports": 3.856600343999162,
+  "scope": "Twelve fixed encoders, three training seeds, synthetic four-way non-IID shards, six fresh datasets shared across arms; descriptive finite-run findings, not statistical population claims."
+}

@@ -1,0 +1,202 @@
+{
+  "schema": "hepta.state-probe.v1-failure-independent-diagnosis.v1",
+  "input_sha256": {
+    "/tmp/hepta-continuation-67ad8f/state_probe/fit_v1/FAILED_SOLVE.npz": "ecd2d66e30a6fa2207df9c11c3c59ff81fa5636f5cf01045259731c84eeee7f4",
+    "/tmp/hepta-continuation-67ad8f/state_probe/fit_v1/FAILED_SOLVE.json": "027ace51625bc85ade78a9005d25c38b500bf5975cd690d69762c1b903b8d7b1",
+    "/tmp/hepta-continuation-67ad8f/state_probe/fit_v1/EXECUTION_RECEIPT.json": "39e114358da055000b9c7a04712f528facba545e946bb9a536660e8670f5ae4c",
+    "/tmp/hepta-continuation-67ad8f/state_probe/fit_v1/SOURCE_SEAL.json": "437036b7c0ce93385fc3b58d6419f820f810e308110bc746ce7a7d899c1fd7c6"
+  },
+  "script_sha256": "bb2b9dd70ec806c99d9f8de63b007943a2be01c914a98cc6b7f24c1a66af33dd",
+  "context": {
+    "seed": 65201,
+    "graph": "dense",
+    "representation": "state28",
+    "lambda_index": 0,
+    "lambda_value": 0.0
+  },
+  "original_execution_receipt": {
+    "started_at_utc": "2026-12-06T03:01:36.635510+00:00",
+    "mode": "fit",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "observed_threads_after_numeric_initialization": 1,
+    "status": "failed",
+    "error": "ArithmeticError('precast solve stationarity gate failed')",
+    "context": {
+      "seed": 65201,
+      "graph": "dense",
+      "representation": "state28",
+      "lambda_index": 0,
+      "lambda_value": 0.0
+    },
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/hepta-continuation-67ad8f/state_probe/state_probe.py\", line 572, in main\n    fit_all(args, source, model, initialize)\n  File \"/tmp/hepta-continuation-67ad8f/state_probe/state_probe.py\", line 293, in fit_all\n    grid.append(SOLVER.solve_head(d, y, penalty, lam))\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/hepta-continuation-67ad8f/circuit_adaptive/adaptive.py\", line 194, in solve_head\n    raise ArithmeticError(\"precast solve stationarity gate failed\")\nArithmeticError: precast solve stationarity gate failed\n",
+    "wall_seconds_after_imports": 0.6982911730010528,
+    "cpu_seconds_after_imports": 0.695219496,
+    "peak_rss_kib": 62484,
+    "counts": {
+      "forward_calls": 9,
+      "forward_episodes": 424,
+      "head_fits": 57
+    }
+  },
+  "shape": [
+    128,
+    58
+  ],
+  "lambda": 0.0,
+  "reported_and_recomputed_rank": 40,
+  "relative_cutoff": 2.842170943040401e-14,
+  "absolute_cutoff": 2.378010217862027e-13,
+  "singular_values_archived": [
+    8.3668796336302,
+    7.61589415255832,
+    1.8270967091035428,
+    1.5935101981142588,
+    0.46605835375707216,
+    0.44746203736459345,
+    0.2197674994194585,
+    0.19403348383223193,
+    0.14623882414590955,
+    0.1342642730646592,
+    0.11984832685942307,
+    0.10306856475449212,
+    0.08385489097842784,
+    0.08191782155092732,
+    0.06437882738972703,
+    0.06330280983413854,
+    0.05144891547616799,
+    0.05127875623477556,
+    0.047680506599453054,
+    0.036852172329376896,
+    0.03580668164708847,
+    0.03163772386720919,
+    0.025350210204417044,
+    0.02453260574437321,
+    0.022611743407688262,
+    0.02127889365073792,
+    0.013139444245404697,
+    0.012952427586821084,
+    0.0068377398239868456,
+    0.006433617684236634,
+    0.003294510904187129,
+    0.003192767773212106,
+    0.0004150493766538978,
+    0.00029073197779815757,
+    4.639242953223319e-06,
+    3.655352854810546e-06,
+    2.9475175310279475e-08,
+    2.8064154216789456e-08,
+    6.040884473822435e-11,
+    5.854061046524511e-11,
+    9.068628221887065e-14,
+    7.032847624574981e-14,
+    8.297441078853849e-16,
+    8.297441078853849e-16,
+    8.297441078853849e-16,
+    8.297441078853849e-16,
+    8.297441078853849e-16,
+    8.297441078853849e-16,
+    8.297441078853849e-16,
+    8.297441078853849e-16,
+    8.297441078853849e-16,
+    8.297441078853849e-16,
+    8.297441078853849e-16,
+    8.297441078853849e-16,
+    8.297441078853849e-16,
+    8.297441078853849e-16,
+    8.297441078853849e-16,
+    7.75145235106229e-16
+  ],
+  "smallest_retained_singular_value": 5.854061046524511e-11,
+  "condition_on_retained_space": 142924365959.55075,
+  "first_discarded_singular_value": 9.068628221887065e-14,
+  "normalized_stationarity_numpy": 2.1670884377984173e-06,
+  "normalized_stationarity_exact_dyadic": {
+    "numerator": "1017063431282835884615470550026656611445533500768306066202794093383245433",
+    "denominator": "469322531346509846299882865620817211433993216004435587764015925917353599041536"
+  },
+  "normalized_stationarity_exact_as_float": 2.167088437805937e-06,
+  "max_gradient_coordinate_numpy": 57,
+  "max_abs_weight64": 2387854338.1406064,
+  "l2_weight64": 2495563244.954968,
+  "largest_weight_coordinates": [
+    {
+      "column": 16,
+      "weight64": -2387854338.1406064,
+      "max_abs_design_column": 1.2559397966072083e-09,
+      "column_l2_norm": 5.162609344145824e-09,
+      "max_abs_coordinate_contribution": 2.999001291771953
+    },
+    {
+      "column": 45,
+      "weight64": 725030254.4244558,
+      "max_abs_design_column": 1.3877787807814457e-09,
+      "column_l2_norm": 5.612823197937299e-09,
+      "max_abs_coordinate_contribution": 1.0061816025148327
+    },
+    {
+      "column": 15,
+      "weight64": 17320408.547190018,
+      "max_abs_design_column": 3.7481129311345285e-07,
+      "column_l2_norm": 1.5388715760561854e-06,
+      "max_abs_coordinate_contribution": 6.491884724825592
+    },
+    {
+      "column": 17,
+      "weight64": -3796294.1269489233,
+      "max_abs_design_column": 1.8228149024912543e-12,
+      "column_l2_norm": 7.475751368854517e-12,
+      "max_abs_coordinate_contribution": 6.919941508842523e-06
+    },
+    {
+      "column": 46,
+      "weight64": 1544644.485014032,
+      "max_abs_design_column": 2.0803129184565616e-12,
+      "column_l2_norm": 8.363081565559956e-12,
+      "max_abs_coordinate_contribution": 3.213343876597374e-06
+    },
+    {
+      "column": 44,
+      "weight64": -1350462.027093477,
+      "max_abs_design_column": 3.9612757518625585e-07,
+      "column_l2_norm": 1.6381766565385246e-06,
+      "max_abs_coordinate_contribution": 0.5349552481736548
+    },
+    {
+      "column": 14,
+      "weight64": -285258.2219896234,
+      "max_abs_design_column": 4.5929482439532876e-05,
+      "column_l2_norm": 0.00019008221683344353,
+      "max_abs_coordinate_contribution": 13.101762497604778
+    },
+    {
+      "column": 43,
+      "weight64": -10292.734530338843,
+      "max_abs_design_column": 4.6838977141305804e-05,
+      "column_l2_norm": 0.00019841633216295966,
+      "max_abs_coordinate_contribution": 0.48210115738806997
+    }
+  ],
+  "precast_mse": 0.06500180603773811,
+  "deployed_fp32_mse": 0.06500182439873416,
+  "max_abs_precast_vs_deployed_prediction_gap": 1.392332174887656e-06,
+  "max_abs_deployed_prediction": 1.0954532623291016,
+  "branch_rows": [
+    70,
+    58
+  ],
+  "penalized_slopes": 56,
+  "unpenalized_intercept_columns": [
+    28,
+    57
+  ],
+  "new_solve_calls": 0,
+  "new_svd_calls": 0,
+  "task_forward_calls": 0,
+  "fresh_files_read": 0,
+  "wall_seconds": 0.11330341998836957,
+  "failure_confirmed": true
+}

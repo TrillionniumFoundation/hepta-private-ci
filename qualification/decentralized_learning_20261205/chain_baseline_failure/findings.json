@@ -1,0 +1,257 @@
+{
+  "run_id": 43729710156,
+  "run_attempt": 1,
+  "source_commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+  "source_tree": "4c554367bbbff5a8a7183b30eb37a7e321a561cb",
+  "run_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/43729710156",
+  "run_created_at_utc": "2026-11-15T15:24:31Z",
+  "run_conclusion": "failure",
+  "method": "Read original job logs plus three GitHub artifacts with verified SHA-256; inspect source files at the same commit, verifying Git blob IDs.",
+  "observations": [
+    {
+      "job_name": "protocol-contract",
+      "job_id": 132859243682,
+      "job_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/43729710156/job/132859243682",
+      "artifact_id": 14170447697,
+      "artifact_name": "head-protocol-contract-59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88-1",
+      "archive_bytes": 7273362,
+      "archive_sha256": "d8d652b3809663ead3aee0cadac934d3e8182de6e0c8b76dc237686b0a805a7e",
+      "confirmation_report_sha256": "c28c5df85d4808d4ecab9713410ff62aa7b4440c757eb3508120df65788212ba",
+      "confirmation_report_bytes": 13561594,
+      "actual_failure": "CONFIRMATION_TARGET",
+      "all_named_tests_passed": true,
+      "named_tests_count": 5,
+      "native_execution_completed": true,
+      "acceptance_stages": {
+        "service_report": {
+          "status": "passed",
+          "error": null
+        },
+        "sustained_report": {
+          "status": "passed",
+          "error": null
+        },
+        "confirmation_report": {
+          "status": "failed",
+          "error": "CONFIRMATION_TARGET"
+        }
+      },
+      "host_errors": [],
+      "native_child_exit": 1,
+      "systemd_run_exit": 1,
+      "final_host_errors": [],
+      "host_limits": {
+        "cpu.max": "25000 100000",
+        "cpu.max.burst": "0",
+        "memory.max": "2147483648",
+        "memory.swap.max": "0",
+        "pids.max": "256"
+      },
+      "report_top_level_flags": {
+        "finite_target_met": false,
+        "invariant_target_met": true,
+        "same_packet_sequence_in_both_runs": true,
+        "public_network_ready": false,
+        "work_profile_qualified": false,
+        "production_activation": false
+      },
+      "phases": [
+        {
+          "mode": "attack-free-baseline",
+          "workers": 0,
+          "requested_window_ns": 4000000000,
+          "client_confirmed_transactions": 1,
+          "client_confirmed_before_original_window_end": true,
+          "finite_business_target_met": true,
+          "invariant_target_met": true,
+          "no_attack_accepted": true,
+          "independent_client_confirmation_present": true,
+          "observed_success_latency_ns": 3208801738,
+          "business_start_delay_ns": 68810106,
+          "unconfirmed_latency_lower_bound_ns": null,
+          "verification_errors": []
+        },
+        {
+          "mode": "from-zero-pressure",
+          "workers": 16,
+          "requested_window_ns": 4000000000,
+          "client_confirmed_transactions": 0,
+          "client_confirmed_before_original_window_end": false,
+          "finite_business_target_met": false,
+          "invariant_target_met": true,
+          "no_attack_accepted": true,
+          "independent_client_confirmation_present": false,
+          "observed_success_latency_ns": null,
+          "business_start_delay_ns": 94368956,
+          "unconfirmed_latency_lower_bound_ns": 3905631044,
+          "verification_errors": []
+        }
+      ]
+    },
+    {
+      "job_name": "cross-arch-cost (x64)",
+      "job_id": 132859243670,
+      "job_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/43729710156/job/132859243670",
+      "artifact_id": 14167774072,
+      "artifact_name": "cost-x64-59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88-1",
+      "archive_bytes": 10290039,
+      "archive_sha256": "84ec49c1810177f7c7f2d96102a43a0116918ef4f26a9977975404e8f8d0e7c4",
+      "confirmation_report_sha256": "8431147ae5fa7142492265391fc2548c2f3acb4ab143729ca875113471852ecf",
+      "confirmation_report_bytes": 15338406,
+      "actual_failure": "CONFIRMATION_TARGET",
+      "all_named_tests_passed": true,
+      "named_tests_count": 5,
+      "native_execution_completed": true,
+      "acceptance_stages": {
+        "service_report": {
+          "status": "passed",
+          "error": null
+        },
+        "sustained_report": {
+          "status": "passed",
+          "error": null
+        },
+        "confirmation_report": {
+          "status": "failed",
+          "error": "CONFIRMATION_TARGET"
+        }
+      },
+      "host_errors": [],
+      "native_child_exit": 1,
+      "systemd_run_exit": 1,
+      "final_host_errors": [],
+      "host_limits": {
+        "cpu.max": "25000 100000",
+        "cpu.max.burst": "0",
+        "memory.max": "2147483648",
+        "memory.swap.max": "0",
+        "pids.max": "256"
+      },
+      "report_top_level_flags": {
+        "finite_target_met": false,
+        "invariant_target_met": true,
+        "same_packet_sequence_in_both_runs": true,
+        "public_network_ready": false,
+        "work_profile_qualified": false,
+        "production_activation": false
+      },
+      "phases": [
+        {
+          "mode": "attack-free-baseline",
+          "workers": 0,
+          "requested_window_ns": 4000000000,
+          "client_confirmed_transactions": 1,
+          "client_confirmed_before_original_window_end": true,
+          "finite_business_target_met": true,
+          "invariant_target_met": true,
+          "no_attack_accepted": true,
+          "independent_client_confirmation_present": true,
+          "observed_success_latency_ns": 2799224340,
+          "business_start_delay_ns": 116983,
+          "unconfirmed_latency_lower_bound_ns": null,
+          "verification_errors": []
+        },
+        {
+          "mode": "from-zero-pressure",
+          "workers": 16,
+          "requested_window_ns": 4000000000,
+          "client_confirmed_transactions": 0,
+          "client_confirmed_before_original_window_end": false,
+          "finite_business_target_met": false,
+          "invariant_target_met": true,
+          "no_attack_accepted": true,
+          "independent_client_confirmation_present": false,
+          "observed_success_latency_ns": null,
+          "business_start_delay_ns": 73335556,
+          "unconfirmed_latency_lower_bound_ns": 3926664444,
+          "verification_errors": []
+        }
+      ]
+    },
+    {
+      "job_name": "cross-arch-cost (arm64)",
+      "job_id": 132859243865,
+      "job_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/43729710156/job/132859243865",
+      "artifact_id": 14168246168,
+      "artifact_name": "cost-arm64-59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88-1",
+      "archive_bytes": 9977480,
+      "archive_sha256": "67a484748a141d9357cf40eb76a510232664bb57ceeeffc0a42bf6da06dde5fe",
+      "confirmation_report_sha256": "5669f2aa7ddb7383973de561d17ba2ae35812cf1b919862b5ac9dc71c4ed4dc0",
+      "confirmation_report_bytes": 16408886,
+      "actual_failure": "CONFIRMATION_TARGET",
+      "all_named_tests_passed": true,
+      "named_tests_count": 5,
+      "native_execution_completed": true,
+      "acceptance_stages": {
+        "service_report": {
+          "status": "passed",
+          "error": null
+        },
+        "sustained_report": {
+          "status": "passed",
+          "error": null
+        },
+        "confirmation_report": {
+          "status": "failed",
+          "error": "CONFIRMATION_TARGET"
+        }
+      },
+      "host_errors": [],
+      "native_child_exit": 1,
+      "systemd_run_exit": 1,
+      "final_host_errors": [],
+      "host_limits": {
+        "cpu.max": "25000 100000",
+        "cpu.max.burst": "0",
+        "memory.max": "2147483648",
+        "memory.swap.max": "0",
+        "pids.max": "256"
+      },
+      "report_top_level_flags": {
+        "finite_target_met": false,
+        "invariant_target_met": true,
+        "same_packet_sequence_in_both_runs": true,
+        "public_network_ready": false,
+        "work_profile_qualified": false,
+        "production_activation": false
+      },
+      "phases": [
+        {
+          "mode": "attack-free-baseline",
+          "workers": 0,
+          "requested_window_ns": 4000000000,
+          "client_confirmed_transactions": 1,
+          "client_confirmed_before_original_window_end": true,
+          "finite_business_target_met": true,
+          "invariant_target_met": true,
+          "no_attack_accepted": true,
+          "independent_client_confirmation_present": true,
+          "observed_success_latency_ns": 1805062533,
+          "business_start_delay_ns": 166773,
+          "unconfirmed_latency_lower_bound_ns": null,
+          "verification_errors": []
+        },
+        {
+          "mode": "from-zero-pressure",
+          "workers": 16,
+          "requested_window_ns": 4000000000,
+          "client_confirmed_transactions": 0,
+          "client_confirmed_before_original_window_end": false,
+          "finite_business_target_met": false,
+          "invariant_target_met": true,
+          "no_attack_accepted": true,
+          "independent_client_confirmation_present": false,
+          "observed_success_latency_ns": null,
+          "business_start_delay_ns": 5700513,
+          "unconfirmed_latency_lower_bound_ns": 3994299487,
+          "verification_errors": [
+            "PUBLIC_REQUEST_DEADLINE"
+          ]
+        }
+      ]
+    }
+  ],
+  "verdict": "The three jobs fail at the same deliberate fail-closed business-confirmation acceptance predicate, backed by a measured finite-window confirmation shortfall under pressure. No compiler, format, named-native-test or Host setup failure is indicated by these artifacts. Detailed runtime bottleneck attribution remains unresolved.",
+  "no_ci_rerun": true,
+  "no_gate_changes": true
+}

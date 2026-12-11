@@ -1,0 +1,34 @@
+{
+  "schema": "chain-confirmation-recomputation-receipts-v1",
+  "execution": "actual local Python runs; no Rust/native/model execution",
+  "source_sha256": "b36c49f95b6a74b52c49a10ed7d8d84e57deff65d4e77668964d4e5c5ec58e74",
+  "runs": [
+    {
+      "argv": [
+        "python3",
+        "analyze_confirmation_budget.py",
+        "--verify-zips"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "cpu_seconds": 0.711786287,
+        "original_gate_status": "FAILED_OPEN",
+        "runs": 3,
+        "wall_seconds": 0.7118577260043821
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "analyze_confirmation_budget.py"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "cpu_seconds": 0.34249828400000004,
+        "original_gate_status": "FAILED_OPEN",
+        "runs": 3,
+        "wall_seconds": 0.3432309440031531
+      }
+    }
+  ]
+}

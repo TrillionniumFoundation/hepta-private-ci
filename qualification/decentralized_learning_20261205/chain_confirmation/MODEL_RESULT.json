@@ -1,0 +1,304 @@
+{
+  "actual_fd_path_race": {
+    "actual_os_calls_executed": true,
+    "current_path_identity_matches": false,
+    "current_path_limit_text": "max 100000\n",
+    "kernel": "6.18.64",
+    "old_fd_identity_still_matches": true,
+    "old_fd_limit_text": "25000 100000\n",
+    "scope": "ordinary private filesystem inode/path mechanism only; no cgroup or production mutation"
+  },
+  "cgroup_mutations": 0,
+  "conditional_candidate_exploration": {
+    "accepted": 101,
+    "assumptions": [
+      "all policy mutations synchronously change the published generation before a checkpoint can observe the new state",
+      "current-task and current-path inputs come from a trusted atomic backend observation",
+      "backend incarnation is nonreused and failures are observable"
+    ],
+    "does_not_prove": [
+      "Linux hook coverage",
+      "atomicity of any real ioctl/syscall",
+      "Rust memory ordering",
+      "performance",
+      "original 4-second gate"
+    ],
+    "event_alphabet": [
+      "policy_bad",
+      "policy_restore",
+      "task_out",
+      "task_inside",
+      "mount_shadow",
+      "restore_path",
+      "restart_backend",
+      "unknown",
+      "deadline"
+    ],
+    "false_acceptances": 0,
+    "fresh_reacquire_control": true,
+    "max_trace_length": 4,
+    "refused": 7280,
+    "saturation_refuses": true,
+    "traces": 7381
+  },
+  "gpu_seconds": 0,
+  "native_original_gate_reruns": 0,
+  "original_gate_status": "FAILED_OPEN",
+  "process_cpu_seconds": 0.21073870299999997,
+  "production_activation": false,
+  "publication_order_races": [
+    {
+      "first_counterexample": null,
+      "invalid_payload_accepted_under_old_generation": 0,
+      "schedules": 20,
+      "writer_protocol": "invalidate_before_write"
+    },
+    {
+      "first_counterexample": [
+        "read_begin",
+        "write_begin",
+        "write_payload",
+        "read_payload",
+        "read_end",
+        "write_end"
+      ],
+      "invalid_payload_accepted_under_old_generation": 3,
+      "schedules": 20,
+      "writer_protocol": "publish_only_after_write"
+    }
+  ],
+  "schema": "chain-resource-contract-counterexamples-v1",
+  "status": "LOGIC_COUNTEREXAMPLES_REPRODUCED_NO_KERNEL_BACKEND",
+  "unsafe_design_counterexamples": [
+    {
+      "candidate_accepts": true,
+      "final_world": {
+        "backend_instance": 1,
+        "backend_known": true,
+        "deadline_live": true,
+        "owner_generation": 0,
+        "parent_at_path": 1,
+        "policy_valid": false,
+        "published_generation": 1,
+        "task_incarnation": 1,
+        "task_inside": true,
+        "truth_generation": 1,
+        "watcher_passed": true,
+        "watcher_pending": true
+      },
+      "name": "passed_boolean_ignores_quota_change",
+      "reference_accepts": false,
+      "trace": [
+        "full_acquire",
+        "policy_bad",
+        "checkpoint"
+      ],
+      "violated_scope": "existing stable-world fresh-observation requirement"
+    },
+    {
+      "candidate_accepts": true,
+      "final_world": {
+        "backend_instance": 1,
+        "backend_known": true,
+        "deadline_live": true,
+        "owner_generation": 0,
+        "parent_at_path": 1,
+        "policy_valid": false,
+        "published_generation": 1,
+        "task_incarnation": 1,
+        "task_inside": true,
+        "truth_generation": 1,
+        "watcher_passed": true,
+        "watcher_pending": true
+      },
+      "name": "owner_epoch_does_not_cover_external_write",
+      "reference_accepts": false,
+      "trace": [
+        "full_acquire",
+        "policy_bad",
+        "checkpoint"
+      ],
+      "violated_scope": "existing stable-world fresh-observation requirement"
+    },
+    {
+      "candidate_accepts": true,
+      "final_world": {
+        "backend_instance": 1,
+        "backend_known": true,
+        "deadline_live": true,
+        "owner_generation": 0,
+        "parent_at_path": 1,
+        "policy_valid": false,
+        "published_generation": 1,
+        "task_incarnation": 1,
+        "task_inside": true,
+        "truth_generation": 1,
+        "watcher_passed": true,
+        "watcher_pending": true
+      },
+      "name": "notification_not_delivered_yet",
+      "reference_accepts": false,
+      "trace": [
+        "full_acquire",
+        "policy_bad",
+        "checkpoint"
+      ],
+      "violated_scope": "existing stable-world fresh-observation requirement"
+    },
+    {
+      "candidate_accepts": true,
+      "final_world": {
+        "backend_instance": 1,
+        "backend_known": true,
+        "deadline_live": true,
+        "owner_generation": 0,
+        "parent_at_path": 2,
+        "policy_valid": true,
+        "published_generation": 0,
+        "task_incarnation": 1,
+        "task_inside": true,
+        "truth_generation": 0,
+        "watcher_passed": true,
+        "watcher_pending": false
+      },
+      "name": "watcher_drained_but_mount_shadow_is_not_notified",
+      "reference_accepts": false,
+      "trace": [
+        "full_acquire",
+        "mount_shadow",
+        "drop_watch",
+        "checkpoint"
+      ],
+      "violated_scope": "existing stable-world fresh-observation requirement"
+    },
+    {
+      "candidate_accepts": true,
+      "final_world": {
+        "backend_instance": 1,
+        "backend_known": true,
+        "deadline_live": true,
+        "owner_generation": 0,
+        "parent_at_path": 1,
+        "policy_valid": true,
+        "published_generation": 0,
+        "task_incarnation": 1,
+        "task_inside": false,
+        "truth_generation": 0,
+        "watcher_passed": true,
+        "watcher_pending": false
+      },
+      "name": "policy_generation_without_actual_task",
+      "reference_accepts": false,
+      "trace": [
+        "full_acquire",
+        "task_out",
+        "checkpoint"
+      ],
+      "violated_scope": "existing stable-world fresh-observation requirement"
+    },
+    {
+      "candidate_accepts": true,
+      "final_world": {
+        "backend_instance": 1,
+        "backend_known": true,
+        "deadline_live": true,
+        "owner_generation": 0,
+        "parent_at_path": 2,
+        "policy_valid": true,
+        "published_generation": 0,
+        "task_incarnation": 1,
+        "task_inside": true,
+        "truth_generation": 0,
+        "watcher_passed": true,
+        "watcher_pending": false
+      },
+      "name": "old_fd_identity_without_current_path",
+      "reference_accepts": false,
+      "trace": [
+        "full_acquire",
+        "mount_shadow",
+        "checkpoint"
+      ],
+      "violated_scope": "existing stable-world fresh-observation requirement"
+    },
+    {
+      "candidate_accepts": true,
+      "final_world": {
+        "backend_instance": 2,
+        "backend_known": true,
+        "deadline_live": true,
+        "owner_generation": 0,
+        "parent_at_path": 1,
+        "policy_valid": true,
+        "published_generation": 0,
+        "task_incarnation": 1,
+        "task_inside": true,
+        "truth_generation": 0,
+        "watcher_passed": true,
+        "watcher_pending": false
+      },
+      "name": "numeric_generation_reused_after_restart",
+      "reference_accepts": false,
+      "trace": [
+        "full_acquire",
+        "restart_backend",
+        "checkpoint"
+      ],
+      "violated_scope": "new V2 nonresurrection obligation"
+    },
+    {
+      "candidate_accepts": true,
+      "final_world": {
+        "backend_instance": 1,
+        "backend_known": true,
+        "deadline_live": true,
+        "owner_generation": 0,
+        "parent_at_path": 1,
+        "policy_valid": true,
+        "published_generation": 0,
+        "task_incarnation": 1,
+        "task_inside": true,
+        "truth_generation": 4,
+        "watcher_passed": true,
+        "watcher_pending": true
+      },
+      "name": "wrapped_generation_revives_old_epoch",
+      "reference_accepts": false,
+      "trace": [
+        "full_acquire",
+        "policy_bad",
+        "policy_restore",
+        "policy_bad",
+        "policy_restore",
+        "checkpoint"
+      ],
+      "violated_scope": "new V2 nonresurrection obligation"
+    },
+    {
+      "candidate_accepts": true,
+      "final_world": {
+        "backend_instance": 1,
+        "backend_known": true,
+        "deadline_live": true,
+        "owner_generation": 0,
+        "parent_at_path": 1,
+        "policy_valid": false,
+        "published_generation": 0,
+        "task_incarnation": 1,
+        "task_inside": true,
+        "truth_generation": 1,
+        "watcher_passed": true,
+        "watcher_pending": true
+      },
+      "name": "same_candidate_with_one_missing_policy_hook",
+      "reference_accepts": false,
+      "trace": [
+        "full_acquire",
+        "policy_bad",
+        "checkpoint"
+      ],
+      "violated_scope": "existing stable-world fresh-observation requirement"
+    }
+  ],
+  "wall_seconds": 0.2137337120002485
+}
