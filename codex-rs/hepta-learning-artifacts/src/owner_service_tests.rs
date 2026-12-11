@@ -417,6 +417,87 @@ fn owner_service_rotation_resumes_without_recreating_prepared() {
 }
 
 #[test]
+fn owner_service_reopens_registry_before_resuming_publication() {
+    let directory = artifact_test_dir();
+    let config = configuration(&directory);
+    let service = LearningArtifactOwnerService::open(config.clone()).fixture("service");
+    let request = publish_request(&service);
+    let withdrawals = service.withdrawal_registry();
+    let mut transaction = service
+        .host
+        .begin_publication(
+            request.operation_id.clone(),
+            request.admission.clone(),
+            withdrawals,
+            service.registry(),
+            request.expected_registry_predecessor_head,
+            request.now,
+        )
+        .fixture("prepare");
+    let mut staged = service.registry().clone();
+    service
+        .host
+        .stage_compatibility_registration(&transaction, &mut staged, request.now)
+        .fixture("stage registry");
+    service
+        .host
+        .ensure_payload_durable(&mut transaction, &staged, &request.payload, request.now)
+        .fixture("persist payload");
+    let receipt = service
+        .host
+        .ensure_registry_durable(
+            &mut transaction,
+            &staged,
+            withdrawals,
+            config.storage_binding,
+            request.now,
+        )
+        .fixture("persist registry");
+    drop(service);
+
+    let path = directory.path().join("registries").join(format!(
+        "{}-{}.snapshot",
+        receipt.head_digest, receipt.file_digest
+    ));
+    let original = fs::read(&path).fixture("read durable registry");
+    let mut changed = original.clone();
+    changed[0] ^= 1;
+    fs::write(&path, changed).fixture("corrupt registry after checkpoint");
+
+    let mut reopened = LearningArtifactOwnerService::open(config).fixture("reopen");
+    let result = reopened.publish(request.clone());
+    assert!(
+        matches!(
+            result,
+            Err(LearningArtifactOwnerServiceError::Host(
+                ArtifactOwnerHostError::Storage(crate::ArtifactStorageError::Corrupt)
+            ))
+        ),
+        "{result:?}"
+    );
+    assert_eq!(reopened.recovery_required(), Some(&request.operation_id));
+    assert_eq!(
+        reopened
+            .host
+            .recover_publication(&request.operation_id)
+            .fixture("read checkpoint")
+            .fixture("checkpoint remains")
+            .checkpoint
+            .phase,
+        ArtifactPublicationPhaseV1::RegistryDurable
+    );
+    assert!(
+        reopened
+            .host
+            .discover_current_head(request.now)
+            .fixture("read current head")
+            .is_none()
+    );
+    fs::write(path, original).fixture("restore the exact registry");
+    reopened.publish(request).fixture("retry after restoration");
+}
+
+#[test]
 fn owner_service_readiness_requires_a_live_writer_lease() {
     let directory = artifact_test_dir();
     let service = LearningArtifactOwnerService::open(configuration(&directory)).fixture("service");
