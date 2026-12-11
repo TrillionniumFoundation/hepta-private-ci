@@ -88,6 +88,12 @@ def _workspace_root_test_impl(ctx):
     }
     if ctx.attr.test_threads:
         env["RUST_TEST_THREADS"] = str(ctx.attr.test_threads)
+    if is_windows and ctx.attr.windows_required_test_namespaces:
+        for namespace in ctx.attr.windows_required_test_namespaces:
+            if not namespace.endswith("::") or "," in namespace or "\n" in namespace or "\r" in namespace:
+                fail("Required Windows test namespaces must be comma-free prefixes ending in ::")
+        env["CODEX_BAZEL_REQUIRED_TEST_NAMESPACES"] = ",".join(ctx.attr.windows_required_test_namespaces)
+        env["RUST_TEST_THREADS"] = "1"
 
     return [
         DefaultInfo(
@@ -161,6 +167,7 @@ workspace_root_test = rule(
             mandatory = True,
         ),
         "test_threads": attr.int(),
+        "windows_required_test_namespaces": attr.string_list(),
         "workspace_root_marker": attr.label(
             allow_single_file = True,
             mandatory = True,
@@ -204,6 +211,7 @@ def codex_rust_crate(
         unit_test_dependency_replacements = {},
         unit_test_deps_extra = [],
         unit_test_features = [],
+        windows_unit_test_namespaces = [],
         binary_test_target_compatible_with = [],
         integration_test_timeout = None,
         integration_test_timeout_overrides = {},
@@ -278,6 +286,9 @@ def codex_rust_crate(
             them Bazel's default three attempts.
         test_tags: Tags applied to unit + integration test targets.
             Typically used to disable the sandbox, but see https://bazel.build/reference/be/common-definitions#common.tags
+        windows_unit_test_namespaces: Nonempty namespace prefixes required in the full
+            Windows unit-test roster. Opted-in wrappers default to one test thread;
+            explicit libtest arguments retain their normal precedence.
         test_threads: Optional Rust test thread limit for sharded integration tests.
         unit_test_timeout: Optional Bazel timeout for the unit-test target
             generated from `src/**/*.rs`.
@@ -431,6 +442,7 @@ def codex_rust_crate(
             name = unit_test_name,
             env = test_env,
             test_bin = ":" + unit_test_binary,
+            windows_required_test_namespaces = windows_unit_test_namespaces,
             workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
             tags = test_tags,
             **unit_test_kwargs

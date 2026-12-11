@@ -1,0 +1,274 @@
+{
+  "scope": "Independent review extension: simultaneous coupled layer in a release-stop branch, fixed current laws",
+  "cases": [
+    {
+      "drive": [
+        -2.0,
+        -0.5,
+        -8.0,
+        1.0
+      ],
+      "regimes": [
+        "positive_reset_gap",
+        "positive_reset_gap",
+        "release_into_stopping_region",
+        "positive_reset_gap"
+      ],
+      "primal_error": 1.5987211554602254e-14,
+      "gradient_checks": [
+        {
+          "parameter": "drive",
+          "step": 0.0001,
+          "analytic": -0.13484567567440334,
+          "independent_fd": -0.13484567569221895,
+          "error": 1.781561009828181e-11
+        },
+        {
+          "parameter": "drive",
+          "step": 1e-05,
+          "analytic": -0.13484567567440334,
+          "independent_fd": -0.1348456756700145,
+          "error": 4.388850394221322e-12
+        },
+        {
+          "parameter": "gains",
+          "step": 0.0001,
+          "analytic": 0.29772949174590774,
+          "independent_fd": 0.2977294916628459,
+          "error": 8.306183518769217e-11
+        },
+        {
+          "parameter": "gains",
+          "step": 1e-05,
+          "analytic": 0.29772949174590774,
+          "independent_fd": 0.29772949177164776,
+          "error": 2.5740021225573173e-11
+        },
+        {
+          "parameter": "links",
+          "step": 0.0001,
+          "analytic": -0.008979779584432794,
+          "independent_fd": -0.008979779579920688,
+          "error": 4.512105966636426e-12
+        },
+        {
+          "parameter": "links",
+          "step": 1e-05,
+          "analytic": -0.008979779584432794,
+          "independent_fd": -0.008979779564377566,
+          "error": 2.0055228311388618e-11
+        },
+        {
+          "parameter": "minimum_costs",
+          "step": 0.0001,
+          "analytic": -0.003921986003125393,
+          "independent_fd": -0.003921986835297986,
+          "error": 8.321725929877344e-10
+        },
+        {
+          "parameter": "minimum_costs",
+          "step": 1e-05,
+          "analytic": -0.003921986003125393,
+          "independent_fd": -0.003921986024835178,
+          "error": 2.170978501137011e-11
+        },
+        {
+          "parameter": "laws",
+          "step": 0.0001,
+          "analytic": -0.08975409528419914,
+          "independent_fd": -0.08975409528710898,
+          "error": 2.909839036391304e-12
+        },
+        {
+          "parameter": "laws",
+          "step": 1e-05,
+          "analytic": -0.08975409528419914,
+          "independent_fd": -0.08975409528932941,
+          "error": 5.130271207853809e-12
+        }
+      ]
+    },
+    {
+      "drive": [
+        -2.0,
+        -0.5,
+        -12.0,
+        1.0
+      ],
+      "regimes": [
+        "positive_reset_gap",
+        "positive_reset_gap",
+        "release_into_stopping_region",
+        "positive_reset_gap"
+      ],
+      "primal_error": 6.217248937900877e-15,
+      "gradient_checks": [
+        {
+          "parameter": "drive",
+          "step": 0.0001,
+          "analytic": -0.13392119368064265,
+          "independent_fd": -0.13392119370125855,
+          "error": 2.0615897877718226e-11
+        },
+        {
+          "parameter": "drive",
+          "step": 1e-05,
+          "analytic": -0.13392119368064265,
+          "independent_fd": -0.13392119366795185,
+          "error": 1.269079286103647e-11
+        },
+        {
+          "parameter": "gains",
+          "step": 0.0001,
+          "analytic": 0.33013046182812655,
+          "independent_fd": 0.33013046178531624,
+          "error": 4.28103108518485e-11
+        },
+        {
+          "parameter": "gains",
+          "step": 1e-05,
+          "analytic": 0.33013046182812655,
+          "independent_fd": 0.3301304618563705,
+          "error": 2.824396272416152e-11
+        },
+        {
+          "parameter": "links",
+          "step": 0.0001,
+          "analytic": -0.03776596538713875,
+          "independent_fd": -0.037765965392733136,
+          "error": 5.594386065510548e-12
+        },
+        {
+          "parameter": "links",
+          "step": 1e-05,
+          "analytic": -0.03776596538713875,
+          "independent_fd": -0.037765965377190014,
+          "error": 9.948736279241643e-12
+        },
+        {
+          "parameter": "minimum_costs",
+          "step": 0.0001,
+          "analytic": 0.18225353970899238,
+          "independent_fd": 0.18225353991319082,
+          "error": 2.041984359379967e-10
+        },
+        {
+          "parameter": "minimum_costs",
+          "step": 1e-05,
+          "analytic": 0.18225353970899238,
+          "independent_fd": 0.18225353966005994,
+          "error": 4.8932441432114615e-11
+        },
+        {
+          "parameter": "laws",
+          "step": 0.0001,
+          "analytic": 0.2939218180500804,
+          "independent_fd": 0.29392181804865913,
+          "error": 1.4212520049738941e-12
+        },
+        {
+          "parameter": "laws",
+          "step": 1e-05,
+          "analytic": 0.2939218180500804,
+          "independent_fd": 0.29392181799536843,
+          "error": 5.471195718698141e-11
+        }
+      ]
+    },
+    {
+      "drive": [
+        -2.0,
+        -0.5,
+        -18.0,
+        1.0
+      ],
+      "regimes": [
+        "positive_reset_gap",
+        "positive_reset_gap",
+        "release_into_stopping_region",
+        "positive_reset_gap"
+      ],
+      "primal_error": 1.3322676295501878e-14,
+      "gradient_checks": [
+        {
+          "parameter": "drive",
+          "step": 0.0001,
+          "analytic": -0.02550547580241594,
+          "independent_fd": -0.025505475803599964,
+          "error": 1.1840251001871138e-12
+        },
+        {
+          "parameter": "drive",
+          "step": 1e-05,
+          "analytic": -0.02550547580241594,
+          "independent_fd": -0.025505475775844385,
+          "error": 2.6571553984888752e-11
+        },
+        {
+          "parameter": "gains",
+          "step": 0.0001,
+          "analytic": 0.2078755874621496,
+          "independent_fd": 0.20787558750456903,
+          "error": 4.2419429080453597e-11
+        },
+        {
+          "parameter": "gains",
+          "step": 1e-05,
+          "analytic": 0.2078755874621496,
+          "independent_fd": 0.20787558744350673,
+          "error": 1.864286502950563e-11
+        },
+        {
+          "parameter": "links",
+          "step": 0.0001,
+          "analytic": -0.1708868491552646,
+          "independent_fd": -0.17088684915567143,
+          "error": 4.068412273738886e-13
+        },
+        {
+          "parameter": "links",
+          "step": 1e-05,
+          "analytic": -0.1708868491552646,
+          "independent_fd": -0.17088684915456118,
+          "error": 7.034095528268836e-13
+        },
+        {
+          "parameter": "minimum_costs",
+          "step": 0.0001,
+          "analytic": -0.04460734413425691,
+          "independent_fd": -0.04460734408073819,
+          "error": 5.351872417458381e-11
+        },
+        {
+          "parameter": "minimum_costs",
+          "step": 1e-05,
+          "analytic": -0.04460734413425691,
+          "independent_fd": -0.04460734414624134,
+          "error": 1.1984427339406523e-11
+        },
+        {
+          "parameter": "laws",
+          "step": 0.0001,
+          "analytic": -0.13755188571543217,
+          "independent_fd": -0.13755188571440424,
+          "error": 1.0279277429248168e-12
+        },
+        {
+          "parameter": "laws",
+          "step": 1e-05,
+          "analytic": -0.13755188571543217,
+          "independent_fd": -0.13755188572606158,
+          "error": 1.0629414015639327e-11
+        }
+      ]
+    }
+  ],
+  "max_primal_error": 1.5987211554602254e-14,
+  "max_vjp_error": 8.321725929877344e-10,
+  "source_sha256": {
+    "/workspace/scratch/b8510cbbf9fb/math_work/coupled_boundary/layer.py": "98cb4f715d51c9905e120c4e911cbbc6caeaa8c5dd4b0a455e3a71f52d7af52d",
+    "/workspace/scratch/b8510cbbf9fb/math_work/coupled_boundary/oracle.py": "699cb8f6edec773546358c2617211aa9c679179c74a0d119ae4d6e9d72361f34",
+    "/workspace/scratch/b8510cbbf9fb/math_work/coupled_boundary/UPSTREAM_MANIFEST.json": "39c4cbd9c7160a1c3a492b39af7f155a611b299914da97871339f0a7959a01c8",
+    "/workspace/scratch/b8510cbbf9fb/repo_audit/review_coupled_boundary.py": "bcd8b053ac1a8d18e86169f85a38ec3a34dcecce2b79decbc311392b6173540e"
+  }
+}

@@ -143,20 +143,24 @@ mod tests {
     #[test]
     fn negotiation_is_intersection_with_minor_downgrade() {
         let local = AgentdCapabilitySet::new(vec![
-            capability("memory.read", 1, 3),
-            capability("future", 2, 1),
+            capability("memory.read", /*major*/ 1, /*minor*/ 3),
+            capability("future", /*major*/ 2, /*minor*/ 1),
         ])
         .expect("local");
         let remote = AgentdCapabilitySet::new(vec![
-            capability("memory.read", 1, 1),
-            capability("future", 1, 9),
-            capability("remote.only", 1, 1),
+            capability("memory.read", /*major*/ 1, /*minor*/ 1),
+            capability("future", /*major*/ 1, /*minor*/ 9),
+            capability("remote.only", /*major*/ 1, /*minor*/ 1),
         ])
         .expect("remote");
         let negotiated = negotiate_capabilities(&local, &remote).expect("negotiated");
         assert_eq!(
             negotiated.capabilities,
-            vec![capability("memory.read", 1, 1)]
+            vec![capability(
+                "memory.read",
+                /*major*/ 1,
+                /*minor*/ 1
+            )]
         );
     }
 
@@ -164,11 +168,11 @@ mod tests {
     fn duplicate_and_invalid_ids_are_rejected() {
         assert!(
             AgentdCapabilitySet::new(vec![
-                capability("memory.read", 1, 0),
-                capability("memory.read", 1, 1),
+                capability("memory.read", /*major*/ 1, /*minor*/ 0),
+                capability("memory.read", /*major*/ 1, /*minor*/ 1),
             ])
             .is_err()
         );
-        assert!(AgentdCapability::new("memory/read", 1, 0).is_err());
+        assert!(AgentdCapability::new("memory/read", /*major*/ 1, /*minor*/ 0).is_err());
     }
 }

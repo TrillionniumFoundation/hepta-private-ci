@@ -5483,7 +5483,11 @@ mod tests {
             })
         }
         fn marker(turn_id: &str) -> EventMsg {
-            marker_state(turn_id, 0, TurnRecoveryCandidateState::Ready)
+            marker_state(
+                turn_id,
+                /*generation*/ 0,
+                TurnRecoveryCandidateState::Ready,
+            )
         }
         fn marker_state(
             turn_id: &str,
@@ -5537,14 +5541,14 @@ mod tests {
         bound_marker(
             &mut stale_same_id,
             "same-id",
-            0,
+            /*generation*/ 0,
             TurnRecoveryCandidateState::Ready,
         );
         assert_eq!(stale_same_id.recovery_candidate_turn_id(), Some("same-id"));
 
         stale_same_id.handle_event(&marker_state(
             "same-id",
-            1,
+            /*generation*/ 1,
             TurnRecoveryCandidateState::Unready,
         ));
         assert_eq!(stale_same_id.recovery_candidate_turn_id(), None);
@@ -5554,7 +5558,7 @@ mod tests {
         bound_marker(
             &mut stale_same_id,
             "same-id",
-            1,
+            /*generation*/ 1,
             TurnRecoveryCandidateState::Ready,
         );
         assert_eq!(stale_same_id.recovery_candidate_turn_id(), Some("same-id"));
@@ -5563,14 +5567,14 @@ mod tests {
         bound_marker(
             &mut stale_same_id,
             "same-id",
-            0,
+            /*generation*/ 0,
             TurnRecoveryCandidateState::Ready,
         );
         assert_eq!(stale_same_id.recovery_candidate_turn_id(), None);
         bound_marker(
             &mut stale_same_id,
             "same-id",
-            1,
+            /*generation*/ 1,
             TurnRecoveryCandidateState::Ready,
         );
         assert_eq!(stale_same_id.recovery_candidate_turn_id(), Some("same-id"));
@@ -5584,7 +5588,7 @@ mod tests {
             bound_marker(
                 &mut builder,
                 "recoverable",
-                0,
+                /*generation*/ 0,
                 TurnRecoveryCandidateState::Ready,
             );
             builder.handle_event(&abort("recoverable", reason.clone()));
@@ -5595,7 +5599,7 @@ mod tests {
             );
             builder.handle_event(&marker_state(
                 "recoverable",
-                0,
+                /*generation*/ 0,
                 TurnRecoveryCandidateState::InterruptedConfirmed,
             ));
             assert_eq!(
@@ -5609,25 +5613,25 @@ mod tests {
             bound_marker(
                 &mut builder,
                 "recoverable",
-                0,
+                /*generation*/ 0,
                 TurnRecoveryCandidateState::Ready,
             );
             builder.handle_event(&marker_state(
                 "recoverable",
-                1,
+                /*generation*/ 1,
                 TurnRecoveryCandidateState::Unready,
             ));
             builder.handle_event(&abort("recoverable", reason));
             bound_marker(
                 &mut builder,
                 "recoverable",
-                1,
+                /*generation*/ 1,
                 TurnRecoveryCandidateState::InterruptedConfirmed,
             );
             assert_eq!(builder.recovery_candidate_turn_id(), Some("recoverable"));
             builder.handle_event(&marker_state(
                 "recoverable",
-                2,
+                /*generation*/ 2,
                 TurnRecoveryCandidateState::Unready,
             ));
             assert_eq!(builder.recovery_candidate_turn_id(), None);
@@ -5642,7 +5646,7 @@ mod tests {
             bound_marker(
                 &mut builder,
                 "terminal",
-                0,
+                /*generation*/ 0,
                 TurnRecoveryCandidateState::Ready,
             );
             builder.handle_event(&abort("terminal", reason));
@@ -5654,7 +5658,7 @@ mod tests {
         bound_marker(
             &mut rolled_back,
             "rollback",
-            0,
+            /*generation*/ 0,
             TurnRecoveryCandidateState::Ready,
         );
         rolled_back.handle_event(&EventMsg::ThreadRolledBack(ThreadRolledBackEvent {

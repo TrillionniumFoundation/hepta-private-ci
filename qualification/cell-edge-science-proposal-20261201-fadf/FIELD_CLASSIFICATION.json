@@ -1,0 +1,250 @@
+{
+  "schema": "hepta.cell-edge-comparison.field-review-proposal.v1",
+  "state": "REVIEW_ONLY_NOT_A_REGISTRATION",
+  "original_protocol_blob": "d6c4316a93c066aeabcda57afdb19c79956331ea",
+  "original_preflight_blob": "d7fcc2f764f1b421e771a82cec224141e27c70dd",
+  "original_readback_blob": "185e4fdbcb79bff8267b0cc09c2ccd13144a1908",
+  "class_definitions": {
+    "R": "仓库已有原件可填写的有限事实；不代表整个binding合格",
+    "D": "可自主决定、先于结果冻结的设计",
+    "F": "必须实际取得的来源/执行/独立owner事实，不能由metadata创造；不等于一律必须用户手填"
+  },
+  "source_refs": {
+    "P": {
+      "git_blob": "d6c4316a93c066aeabcda57afdb19c79956331ea",
+      "preparation_reference_path": "references/PROTOCOL.json",
+      "immutable_blob_api": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/d6c4316a93c066aeabcda57afdb19c79956331ea"
+    },
+    "C": {
+      "git_blob": "d7fcc2f764f1b421e771a82cec224141e27c70dd",
+      "preparation_reference_path": "references/preflight.cjs",
+      "immutable_blob_api": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/d7fcc2f764f1b421e771a82cec224141e27c70dd"
+    },
+    "H": {
+      "git_blob": "2cfb141575b66b2def5d7779d38adc9c28a8cb03",
+      "preparation_reference_path": "references/cell_head_ridge.rs",
+      "immutable_blob_api": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/2cfb141575b66b2def5d7779d38adc9c28a8cb03"
+    },
+    "O": {
+      "git_blob": "9e3238ac015961dc5151a15f4bf54398c8b6a1ef",
+      "preparation_reference_path": "references/cell_edge_objective.rs",
+      "immutable_blob_api": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/9e3238ac015961dc5151a15f4bf54398c8b6a1ef"
+    },
+    "F": {
+      "git_blob": "958577504eb36d1932f90e54ad7e9e153a03f937",
+      "preparation_reference_path": "references/FLAT_CONTROL_README.md",
+      "immutable_blob_api": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/958577504eb36d1932f90e54ad7e9e153a03f937"
+    },
+    "T": {
+      "git_blob": "d99cb3dd0ea7d2ea88132c25b82bdb14d9dfc452",
+      "preparation_reference_path": "references/FROZEN_TASK_README.md",
+      "immutable_blob_api": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/d99cb3dd0ea7d2ea88132c25b82bdb14d9dfc452"
+    },
+    "E": {
+      "git_blob": "fe211c62cbdc4f8213ba71005f2e11c55f102023",
+      "preparation_reference_path": "references/EXPOSED_PANEL_IDENTITIES.json",
+      "immutable_blob_api": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/fe211c62cbdc4f8213ba71005f2e11c55f102023"
+    },
+    "B": {
+      "preparation_reference_path": "references/cell_head.rs",
+      "git_blob": "43e2259fd71a000c953cad69b85f024e506de1e3",
+      "immutable_blob_api": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/43e2259fd71a000c953cad69b85f024e506de1e3"
+    },
+    "Q": {
+      "preparation_reference_path": "references/shared_encoder.rs",
+      "git_blob": "195d93e81308b33662dc4dcba0516aa1d5071f3e",
+      "immutable_blob_api": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/195d93e81308b33662dc4dcba0516aa1d5071f3e"
+    }
+  },
+  "fields": [
+    {
+      "path": "required_bindings.dataset_and_license",
+      "classes": ["R", "F"],
+      "source_refs": ["T", "P"],
+      "decision_draft": "固定公开文件/revision/声明及source notices；自然轨迹与benchmark分开",
+      "proof_gate": "逐task/trace/patch/environment真实适用许可与lineage；私人数据才另需主体/用途授权",
+      "original_binding_mutated": false,
+      "fully_bound": false
+    },
+    {
+      "path": "required_bindings.task_group_manifest",
+      "classes": ["R", "D", "F"],
+      "source_refs": ["T", "E"],
+      "decision_draft": "固定source/repo/issue/input簇、exposure角色与不重roll的排序/分组规则",
+      "proof_gate": "实际各role成员及duplicate/ambiguous/excluded清单；new final cohort仍缺",
+      "original_binding_mutated": false,
+      "fully_bound": false
+    },
+    {
+      "path": "required_bindings.semantic_or_structured_encoder",
+      "classes": ["D", "F"],
+      "source_refs": ["P", "H"],
+      "decision_draft": "最多64维实际agent可见输入，真实结构/语义特征与训练限定预处理；不使用hash作feature",
+      "proof_gate": "source/executable/实际feature bytes与全部拒绝语义；不能用合成全0或摘要填补",
+      "original_binding_mutated": false,
+      "fully_bound": false
+    },
+    {
+      "path": "required_bindings.actual_parent_and_upstream_artifacts",
+      "classes": ["D", "F"],
+      "source_refs": ["P", "H"],
+      "decision_draft": "训练并集≤256、最多两个initial fit attempts、共用获取成本与prior角色",
+      "proof_gate": "新cohort真实artifact、训练历史与计量；不是e632源码SHA",
+      "original_binding_mutated": false,
+      "fully_bound": false
+    },
+    {
+      "path": "required_bindings.feature_matched_flat_native_controls",
+      "classes": ["R", "F"],
+      "source_refs": ["F"],
+      "decision_draft": "引用259原生/0skip证据，原subject与flat实际source分别记录",
+      "proof_gate": "新adapter/维度/实际artifact在新完整native source中的parity与refusal资格",
+      "original_binding_mutated": false,
+      "fully_bound": false
+    },
+    {
+      "path": "required_bindings.capacity_fair_ensemble_recipe",
+      "classes": ["D", "F"],
+      "source_refs": ["P", "O", "B", "Q"],
+      "decision_draft": "固定active可训练P=3(D+1)，另计uncertainty整行D+1及threshold；K2共同ridge fit/单bias/无新trainable combiner；原typed gates保证全部prefix<2^67，实际typed backend可返回未舍入i128 partial",
+      "proof_gate": "原type/shape/range/encoder/generation gates、完整覆盖/唯一bias和最终output-range拒绝均不变；不接任意raw partial；放宽边界需重证或恢复prefix逐项检查；新增组织工作全计，NOT_IMPLEMENTED不可执行",
+      "original_binding_mutated": false,
+      "fully_bound": false
+    },
+    {
+      "path": "required_bindings.native_task_and_paired_cost_evaluator",
+      "classes": ["R", "D", "F"],
+      "source_refs": ["T", "E"],
+      "decision_draft": "复用FrozenTask/TestSpec/OCI身份与原完整task范围；y0/y1实际官方结果",
+      "proof_gate": "原task/evaluator成功与失败原件、真实producer与meter绑定；脚本/wheel通过不替代",
+      "original_binding_mutated": false,
+      "fully_bound": false
+    },
+    {
+      "path": "required_bindings.primary_metric_thresholds_and_multiplicity",
+      "classes": ["D", "F"],
+      "source_refs": ["P"],
+      "decision_draft": "唯一primary=frozen parent；完整paired outcomes，task/group增益均>0；5≤G≤20 exact whole-cluster sign-flip单侧p≤0.05含ties，全部2^G符号有理数枚举；retention n10=0；其余比较描述性，不从final选设置",
+      "proof_gate": "实际独立群组/paired exchangeability前提、实际N与effect/power在结果前绑定；元数据不证明统计前提，不事后变组/丢ties/扩G/改权重",
+      "original_binding_mutated": false,
+      "fully_bound": false
+    },
+    {
+      "path": "required_bindings.independent_new_final_owner",
+      "classes": ["D", "F"],
+      "source_refs": ["P", "C"],
+      "decision_draft": "新的plan/input/candidate/owner namespace及一次claim/consume/撤销规则",
+      "proof_gate": "真实独立owner和未被消耗的future成员/权限/回执，不复用旧digits",
+      "original_binding_mutated": false,
+      "fully_bound": false
+    },
+    {
+      "path": "required_bindings.full_cost_and_failure_retention_runner",
+      "classes": ["R", "D", "F"],
+      "source_refs": ["F", "P"],
+      "decision_draft": "全部attempt、cold/warm、shared allocation、无重试、真实总预算/失败保留",
+      "proof_gate": "生产者/容器/远端teacher实际测量owner；现有工程wrapper CPU不充当全域meter",
+      "original_binding_mutated": false,
+      "fully_bound": false
+    },
+    {
+      "path": "objective.lambda_and_price_schedule",
+      "classes": ["D"],
+      "source_refs": ["O", "H"],
+      "decision_draft": "待审六设置：alpha_q24={65536,1048576,16777216}; price_q24={0,256}，仅配0–1目标",
+      "proof_gate": "目标/feature编码与全预算签入正式计划前不能运行；不称最优或真实硬件价格",
+      "original_binding_mutated": false,
+      "fully_bound": false
+    },
+    {
+      "path": "objective.lambda_with_n_rule",
+      "classes": ["D"],
+      "source_refs": ["O", "H"],
+      "decision_draft": "ridge_q24=checked_mul(N_r,alpha_q24)，N_r为实际原等权fit行数；原范围拒绝",
+      "proof_gate": "精确Q24、N_r与行序绑定；无舍入/饱和/用用户或Cell计数代换",
+      "original_binding_mutated": false,
+      "fully_bound": false
+    },
+    {
+      "path": "objective.duplicate_and_cluster_weighting",
+      "classes": ["D", "F"],
+      "source_refs": ["P", "H", "T"],
+      "decision_draft": "预结果确定canonical输入/lineage代表；保留冲突与所有失败成本；原selector Parent objective等权",
+      "proof_gate": "真实duplicate/cluster manifest；任意加权/聚合不能只写metadata即声称实现",
+      "original_binding_mutated": false,
+      "fully_bound": false
+    },
+    {
+      "path": "objective.task_target_mapping_and_units",
+      "classes": ["D", "F"],
+      "source_refs": ["H", "T"],
+      "decision_draft": "两固定producer，action_width2；targets=[2^24*y0,2^24*y1,2^23*(y0+y1)]",
+      "proof_gate": "两路完整真实outcome；UNKNOWN训练label停止admission，不缩N或补0",
+      "original_binding_mutated": false,
+      "fully_bound": false
+    },
+    {
+      "path": "allocation.unit_of_analysis",
+      "classes": ["D"],
+      "source_refs": ["P", "T"],
+      "decision_draft": "task是paired效用单位；N_r/N_input/G/U_auth/registered-trained-routed-adopted Cells分列",
+      "proof_gate": "真实组与主体计数仍必须读回；cluster计数不自动等于独立样本量",
+      "original_binding_mutated": false,
+      "fully_bound": false
+    },
+    {
+      "path": "allocation.parent_and_upstream_training",
+      "classes": ["D", "F"],
+      "source_refs": ["P"],
+      "decision_draft": "initial/upstream/adaptation训练并集≤256，初始角色同一冻结群组",
+      "proof_gate": "实际eligible IDs/labels/artifacts/成本，先于结果冻结",
+      "original_binding_mutated": false,
+      "fully_bound": false
+    },
+    {
+      "path": "allocation.adaptation_training",
+      "classes": ["D", "F"],
+      "source_refs": ["P", "H"],
+      "decision_draft": "首轮一个冻结N；候选拟合最多44attempts含initial两个；禁止复制行充数",
+      "proof_gate": "实际入选行及target完整性；多个N需另冻结完整全尝试预算",
+      "original_binding_mutated": false,
+      "fully_bound": false
+    },
+    {
+      "path": "allocation.candidate_selection",
+      "classes": ["D", "F"],
+      "source_refs": ["P"],
+      "decision_draft": "独立source/issue群组，最多六设置、一次选候选、无append search",
+      "proof_gate": "实际selection manifest与全attempt ledger，不使用retention/final反馈调参",
+      "original_binding_mutated": false,
+      "fully_bound": false
+    },
+    {
+      "path": "allocation.old_task_retention",
+      "classes": ["D", "F"],
+      "source_refs": ["P", "T"],
+      "decision_draft": "新cohort未fit/selection的旧能力任务；n10_ret=0；软件P2P另列",
+      "proof_gate": "真实parent/candidate同题outcomes；旧61regression失败保持终态",
+      "original_binding_mutated": false,
+      "fully_bound": false
+    },
+    {
+      "path": "allocation.one_time_final",
+      "classes": ["D", "F"],
+      "source_refs": ["P", "E"],
+      "decision_draft": "新owner、一次消耗；排除旧digits与开发MONAI3837；强跨repo声明排除11开发repo",
+      "proof_gate": "实际fresh cohort/independent owner/source rights；不以改row_id重新定义untouched",
+      "original_binding_mutated": false,
+      "fully_bound": false
+    }
+  ],
+  "authority": "DENY_ALL",
+  "admitted_datasets": 0,
+  "scientific_execution_permitted": false,
+  "actions_in_this_preparation": {
+    "model_calls": 0,
+    "task_executions": 0,
+    "old_final_reads": 0,
+    "chain_operations": 0
+  }
+}

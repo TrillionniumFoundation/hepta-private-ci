@@ -341,7 +341,7 @@ mod operation_intent_tests {
             "provider.matrix",
             b"payload",
             b"scope",
-            7,
+            /*generation*/ 7,
             Some(b"predecessor"),
         );
         let expected = base.semantic_digest();
@@ -352,7 +352,7 @@ mod operation_intent_tests {
                 "provider.matrix",
                 b"payload",
                 b"scope",
-                7,
+                /*generation*/ 7,
                 Some(b"predecessor"),
             ),
             intent(
@@ -361,7 +361,7 @@ mod operation_intent_tests {
                 "provider.matrix",
                 b"payload",
                 b"scope",
-                7,
+                /*generation*/ 7,
                 Some(b"predecessor"),
             ),
             intent(
@@ -370,7 +370,7 @@ mod operation_intent_tests {
                 "provider.other",
                 b"payload",
                 b"scope",
-                7,
+                /*generation*/ 7,
                 Some(b"predecessor"),
             ),
             intent(
@@ -379,7 +379,7 @@ mod operation_intent_tests {
                 "provider.matrix",
                 b"other",
                 b"scope",
-                7,
+                /*generation*/ 7,
                 Some(b"predecessor"),
             ),
             intent(
@@ -388,7 +388,7 @@ mod operation_intent_tests {
                 "provider.matrix",
                 b"payload",
                 b"other",
-                7,
+                /*generation*/ 7,
                 Some(b"predecessor"),
             ),
             intent(
@@ -397,7 +397,7 @@ mod operation_intent_tests {
                 "provider.matrix",
                 b"payload",
                 b"scope",
-                8,
+                /*generation*/ 8,
                 Some(b"predecessor"),
             ),
             intent(
@@ -406,7 +406,7 @@ mod operation_intent_tests {
                 "provider.matrix",
                 b"payload",
                 b"scope",
-                7,
+                /*generation*/ 7,
                 Some(b"other-predecessor"),
             ),
             intent(
@@ -415,8 +415,8 @@ mod operation_intent_tests {
                 "provider.matrix",
                 b"payload",
                 b"scope",
-                7,
-                None,
+                /*generation*/ 7,
+                /*predecessor*/ None,
             ),
         ] {
             assert_ne!(expected, changed.semantic_digest());
@@ -431,8 +431,8 @@ mod operation_intent_tests {
             StableId::new("destination").expect("destination"),
             Digest32::ZERO,
             Digest32::of_bytes(b"scope"),
-            Generation::new(1).expect("generation"),
-            None,
+            Generation::new(/*value*/ 1).expect("generation"),
+            /*expected_predecessor*/ None,
         );
         assert!(matches!(result, Err(OperationError::InvalidDigest(_))));
     }

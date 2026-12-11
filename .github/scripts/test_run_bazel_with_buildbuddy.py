@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 
+import io
 import json
 import os
+import shutil
 import subprocess
 import sys
+import textwrap
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from unittest import mock
 
 import run_bazel_with_buildbuddy
 
@@ -186,6 +191,178 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                 *args[2:],
             ],
         )
+
+    def test_private_native_v8_preserves_complete_artifact_configuration(self) -> None:
+        environment = {
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+            "BUILDBUDDY_API_KEY": "test-only-token",
+        }
+        for runner, config, platform, target, cpu in (
+            ("Linux", "ci-v8-native", "linux_amd64", "x86_64-unknown-linux-gnu", "x64"),
+            (
+                "Linux",
+                "ci-v8-native",
+                "linux_arm64",
+                "aarch64-unknown-linux-gnu",
+                "arm64",
+            ),
+            (
+                "Linux",
+                "ci-v8-native",
+                "linux_amd64_musl",
+                "x86_64-unknown-linux-musl",
+                "x64",
+            ),
+            (
+                "Linux",
+                "ci-v8-native",
+                "linux_arm64_musl",
+                "aarch64-unknown-linux-musl",
+                "arm64",
+            ),
+            ("macOS", "ci-macos-native", "macos_amd64", "x86_64-apple-darwin", "x64"),
+            (
+                "macOS",
+                "ci-macos-native",
+                "macos_arm64",
+                "aarch64-apple-darwin",
+                "arm64",
+            ),
+        ):
+            for sandbox in (False, True):
+                kind = "sandbox_release_pair" if sandbox else "release_pair"
+                label = f"//third_party/v8:rusty_v8_{kind}_{target.replace('-', '_')}"
+                for command in ("build", "cquery"):
+                    with self.subTest(
+                        runner=runner, target=target, sandbox=sandbox, command=command
+                    ):
+                        args = [
+                            command,
+                            f"--platforms=@llvm//platforms:{platform}",
+                            "--config=rusty-v8-upstream-libcxx",
+                            f"--config=v8-target-{cpu}",
+                            f"--config={config}",
+                            *([] if sandbox else ["--config=v8-release-compat"]),
+                            label if command == "build" else f"set({label})",
+                        ]
+                        self.assertEqual(
+                            run_bazel_with_buildbuddy.bazel_args_with_remote_config(
+                                args, environment | {"RUNNER_OS": runner}
+                            ),
+                            [
+                                command,
+                                "--config=buildbuddy-generic-native",
+                                "--remote_header=x-buildbuddy-api-key=test-only-token",
+                                *args[1:],
+                            ],
+                        )
+
+    def test_private_native_v8_failure_is_propagated_without_wrapper_retry(
+        self,
+    ) -> None:
+        environment = {
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+            "RUNNER_OS": "Linux",
+            "BUILDBUDDY_API_KEY": "test-only-token",
+        }
+        args = [
+            "wrapper",
+            "build",
+            "--config=ci-v8-native",
+            "--platforms=@llvm//platforms:linux_amd64_musl",
+            "//third_party/v8:rusty_v8_release_pair_x86_64_unknown_linux_musl",
+        ]
+        with (
+            mock.patch.object(sys, "argv", args),
+            mock.patch.object(os, "environ", environment),
+            mock.patch.object(
+                run_bazel_with_buildbuddy, "run_with_generic_cache"
+            ) as retry,
+            mock.patch.object(os, "execvpe", side_effect=SystemExit(37)) as execute,
+            mock.patch.object(
+                subprocess, "run", return_value=SimpleNamespace(returncode=37)
+            ) as native,
+            mock.patch.object(sys, "stderr", io.StringIO()),
+        ):
+            with self.assertRaises(SystemExit) as result:
+                run_bazel_with_buildbuddy.main()
+        self.assertEqual(result.exception.code, 37)
+        retry.assert_not_called()
+        if os.name == "nt":
+            native.assert_called_once()
+            execute.assert_not_called()
+            command = native.call_args.args[0]
+        else:
+            execute.assert_called_once()
+            native.assert_not_called()
+            command = execute.call_args.args[1]
+        self.assertIn("--config=buildbuddy-generic-native", command)
+        self.assertEqual(command[-3:], args[-3:])
+
+    def test_v8_native_failures_do_not_enter_the_existing_macos_rbe_retry(self) -> None:
+        bash = shutil.which("bash")
+        self.assertIsNotNone(bash, "The checked-in CI shell requires bash")
+        workflow = (
+            Path(__file__).resolve().parents[2] / ".github/workflows/v8-canary.yml"
+        ).read_text()
+        step = workflow.split("      - name: Build Bazel V8 release pair\n", 1)[1]
+        step = step.split("      - name: Stage release pair\n", 1)[0]
+        shell = textwrap.dedent(step.split("        run: |\n", 1)[1])
+        for config, status, expected_calls in (
+            ("ci-macos-native", 0, 1),
+            ("ci-macos-native", 1, 1),
+            ("ci-macos-native", 37, 1),
+            ("ci-macos", 37, 3),
+        ):
+            with self.subTest(config=config, status=status):
+                with TemporaryDirectory(
+                    prefix="ordinary v8 caller fixture "
+                ) as directory:
+                    root = Path(directory)
+                    fake = root / ".github/scripts/run_bazel_with_buildbuddy.py"
+                    fake.parent.mkdir(parents=True)
+                    fake.write_text(
+                        "#!/usr/bin/env bash\n"
+                        "printf 'fixture-bazel-call:%s\\n' \"$*\"\n"
+                        'exit "$FAKE_BAZEL_STATUS"\n',
+                        newline="\n",
+                    )
+                    fake.chmod(0o700)
+                    environment = os.environ | {
+                        "RUNNER_OS": "macOS",
+                        "TARGET": "aarch64-apple-darwin",
+                        "PLATFORM": "macos_arm64",
+                        "V8_CPU": "arm64",
+                        "SANDBOX": "true",
+                        "BAZEL_CONFIG": config,
+                        "FAKE_BAZEL_STATUS": str(status),
+                    }
+                    result = subprocess.run(
+                        [
+                            bash,
+                            "-c",
+                            "git() { printf '%s\\n' fixture-commit; }\n" + shell,
+                        ],
+                        cwd=root,
+                        env=environment,
+                        check=False,
+                        capture_output=True,
+                        text=True,
+                        timeout=20,
+                    )
+                    self.assertEqual(result.returncode, status, result.stderr)
+                    calls = [
+                        line
+                        for line in result.stdout.splitlines()
+                        if line.startswith("fixture-bazel-call:")
+                    ]
+                    self.assertEqual(len(calls), expected_calls, result.stdout)
+                    if expected_calls == 1:
+                        self.assertNotIn("shutdown", calls[0])
+                    else:
+                        self.assertIn("shutdown", calls[1])
 
     def test_native_availability_profile_is_private_workflow_only(self) -> None:
         env = {
@@ -380,6 +557,205 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                 "--program-arg",
             ],
         )
+
+    def test_generic_mapping_outage_discards_partial_targets_for_local_retry(
+        self,
+    ) -> None:
+        provider = " please contact support at https://buildbuddy.io/contact"
+        outage = (
+            "ERROR: Error computing the main repository mapping: "
+            "RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE:"
+            + provider
+        )
+        for diagnostic, status, expected in (
+            (outage, 1, True),
+            (
+                "ERROR: error loading package under directory '': "
+                "no such package '@@rules_platform+//platform_data': "
+                "RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE:"
+                + provider,
+                1,
+                True,
+            ),
+            (
+                "ERROR: @llvm//config:experimental_stub_libgcc_s :: Error loading option "
+                "@llvm//config:experimental_stub_libgcc_s: "
+                "RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE:"
+                + provider,
+                1,
+                True,
+            ),
+            (
+                "ERROR: D:/o/external/rules_rs++crate+crates/BUILD.bazel:6457:6:"
+                " no such package '@@rules_rs++crate+crates__tonic-prost-0.14.3//': "
+                "RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE:"
+                + provider,
+                1,
+                True,
+            ),
+            (
+                "ERROR: bazel/rules/BUILD.bazel:10:25: Testing //bazel/rules:example failed: "
+                "Failed to query remote execution capabilities: UNAVAILABLE:"
+                + provider,
+                1,
+                True,
+            ),
+            (outage + "\nFAIL: //codex-rs:real_source_test", 1, False),
+            (outage + "\nTIMEOUT: //codex-rs:real_source_test", 1, False),
+            (outage + "\nerror[E0308]: mismatched types", 1, False),
+            (outage.removesuffix(provider), 1, False),
+            ("error: test returned UNAVAILABLE", 1, False),
+            (
+                "ERROR: Compilation failed: RemoteExecutionCapabilitiesException: "
+                "io.grpc.StatusRuntimeException: UNAVAILABLE:" + provider,
+                1,
+                False,
+            ),
+            (outage, 0, False),
+        ):
+            with self.subTest(diagnostic=diagnostic, status=status):
+                source = (
+                    f"import sys; print('//:first'); "
+                    f"print({diagnostic!r}, file=sys.stderr); sys.exit({status})"
+                )
+                output = io.BytesIO()
+                with (
+                    mock.patch.object(sys, "stdout", SimpleNamespace(buffer=output)),
+                    mock.patch.object(sys, "stderr", io.StringIO()),
+                ):
+                    result = run_bazel_with_buildbuddy.run_with_generic_cache(
+                        [sys.executable, "-c", source], os.environ
+                    )
+                self.assertEqual(result, (status, expected))
+                self.assertEqual(
+                    output.getvalue().splitlines(), [] if expected else [b"//:first"]
+                )
+
+    def test_source_failure_on_either_stream_prevents_generic_cache_fallback(
+        self,
+    ) -> None:
+        outage = (
+            "ERROR: Error computing the main repository mapping: "
+            "RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: "
+            "UNAVAILABLE: please contact support at https://buildbuddy.io/contact"
+        )
+        for diagnostic in (
+            "FAIL: //codex-rs:real_source_test",
+            "TIMEOUT: //codex-rs:real_source_test",
+            "error[E0308]: mismatched types",
+            "error: linking with rust-lld failed",
+            "//codex-rs:real_source_test                 FAILED in 0.1s",
+            "//codex-rs:real_source_test                 TIMEOUT in 60.0s",
+            "//codex-rs:real_source_test        (cached) FAILED in 0.1s",
+        ):
+            for stream in ("stdout", "stderr"):
+                with self.subTest(diagnostic=diagnostic, stream=stream):
+                    source = (
+                        "import sys; print('//:partial'); "
+                        f"print({diagnostic!r}, file=sys.{stream}); "
+                        f"print({outage!r}, file=sys.stderr); sys.exit(1)"
+                    )
+                    output = io.BytesIO()
+                    with (
+                        mock.patch.object(
+                            sys, "stdout", SimpleNamespace(buffer=output)
+                        ),
+                        mock.patch.object(sys, "stderr", io.StringIO()),
+                    ):
+                        result = run_bazel_with_buildbuddy.run_with_generic_cache(
+                            [sys.executable, "-c", source], os.environ
+                        )
+                    self.assertEqual(result, (1, False))
+                    expected = ["//:partial"]
+                    if stream == "stdout":
+                        expected.append(diagnostic)
+                    self.assertEqual(output.getvalue().decode().splitlines(), expected)
+
+    def test_generic_outage_retries_complete_native_windows_build_without_key(
+        self,
+    ) -> None:
+        args = [
+            "wrapper",
+            "test",
+            "--config=ci-windows",
+            "--platforms=//:windows_x86_64_msvc",
+            "--",
+            "//first:target",
+            "//second:target",
+        ]
+        environment = {"RUNNER_OS": "Windows", "BUILDBUDDY_API_KEY": "fake-key"}
+
+        def run_native(command, *, env, check):
+            self.assertNotIn("BUILDBUDDY_API_KEY", env)
+            self.assertFalse(check)
+            self.assertIn("--platforms=//:windows_x86_64_msvc", command)
+            self.assertIn(
+                "--extra_toolchains=//:local_windows_msvc_cc_toolchain", command
+            )
+            self.assertFalse(any("buildbuddy" in argument for argument in command))
+            name = next(
+                part.split("=", 1)[1]
+                for part in command
+                if part.startswith("--target_pattern_file=")
+            )
+            self.assertEqual(Path(name).read_text().splitlines(), args[-2:])
+            return SimpleNamespace(returncode=37)
+
+        with (
+            mock.patch.object(sys, "argv", args),
+            mock.patch.object(os, "environ", environment),
+            mock.patch.object(
+                run_bazel_with_buildbuddy,
+                "run_with_generic_cache",
+                return_value=(1, True),
+            ) as remote,
+            mock.patch.object(subprocess, "run", side_effect=run_native) as native,
+            mock.patch.object(sys, "stderr", io.StringIO()),
+        ):
+            with self.assertRaises(SystemExit) as result:
+                run_bazel_with_buildbuddy.main()
+        self.assertEqual(result.exception.code, 37)
+        remote.assert_called_once()
+        native.assert_called_once()
+
+    def test_generic_cache_fallback_does_not_change_explicit_remote_options(
+        self,
+    ) -> None:
+        environment = {"BUILDBUDDY_API_KEY": "fake-key"}
+        for option in (
+            "--remote_executor=grpcs://custom.example",
+            "--remote_cache=grpcs://custom.example",
+            "--config=buildbuddy-openai",
+            "--config=remote",
+            "--config=ci-linux",
+        ):
+            with (
+                self.subTest(option=option),
+                mock.patch.object(
+                    sys, "argv", ["wrapper", "build", option, "//:example"]
+                ),
+                mock.patch.object(os, "environ", environment),
+                mock.patch.object(
+                    run_bazel_with_buildbuddy, "run_with_generic_cache"
+                ) as retry,
+                mock.patch.object(os, "execvpe") as execute,
+                mock.patch.object(
+                    subprocess, "run", return_value=SimpleNamespace(returncode=0)
+                ) as run_native,
+                mock.patch.object(sys, "stderr", io.StringIO()),
+            ):
+                if os.name == "nt":
+                    with self.assertRaises(SystemExit) as result:
+                        run_bazel_with_buildbuddy.main()
+                    self.assertEqual(result.exception.code, 0)
+                    command = run_native.call_args.args[0]
+                    execute.assert_not_called()
+                else:
+                    run_bazel_with_buildbuddy.main()
+                    command = execute.call_args.args[1]
+                    run_native.assert_not_called()
+                retry.assert_not_called()
+                self.assertIn(option, command)
 
     def test_main_preserves_spaced_argument_and_child_exit_status(self) -> None:
         spaced_arg = (

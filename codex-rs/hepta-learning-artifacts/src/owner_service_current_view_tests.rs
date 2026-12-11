@@ -30,7 +30,7 @@ fn next_request(
         service.withdrawal_registry(),
         service.withdrawal_registry().head_digest(),
         candidate,
-        20,
+        /*now*/ 20,
     )
     .fixture("next admission");
     let operation = id(&format!("operation-{name}"));
@@ -40,13 +40,13 @@ fn next_request(
         service.withdrawal_registry(),
         service.registry(),
         predecessor,
-        20,
+        /*now*/ 20,
     )
     .fixture("next preview");
     let mut staged = service.registry().clone();
     service
         .host
-        .stage_compatibility_registration(&preview, &mut staged, 20)
+        .stage_compatibility_registration(&preview, &mut staged, /*now*/ 20)
         .fixture("next registry preview");
     let mut signed = SignedCurrentArtifactHeadV1 {
         withdrawal_scope_digest: service
@@ -96,10 +96,10 @@ fn current_view_rechecks_original_head_expiry_and_scheduled_signer_revocation() 
         }
         service.publish(request).fixture("actual publication");
         let view = service
-            .current_registry_view(20)
+            .current_registry_view(/*now*/ 20)
             .fixture("opaque current view");
         let before = store_bytes(&directory);
-        let status = service.status(20);
+        let status = service.status(/*now*/ 20);
         service
             .revalidate_current_registry_view(&view, if scheduled { 39 } else { 30 })
             .fixture("still within original authority");
@@ -121,10 +121,10 @@ fn current_view_rechecks_original_head_expiry_and_scheduled_signer_revocation() 
             ));
         }
         assert!(matches!(
-            service.revalidate_current_registry_view(&view, 19),
+            service.revalidate_current_registry_view(&view, /*now*/ 19),
             Err(LearningArtifactOwnerServiceError::NonMonotonicTime)
         ));
-        assert_eq!(service.status(20), status);
+        assert_eq!(service.status(/*now*/ 20), status);
         assert_eq!(store_bytes(&directory), before);
     }
 }
@@ -138,7 +138,7 @@ fn current_view_is_bound_to_live_storage_trust_key_and_epoch() {
         .publish(publish_request(&original))
         .fixture("original publication");
     let original_view = original
-        .current_registry_view(20)
+        .current_registry_view(/*now*/ 20)
         .fixture("original opaque view");
     for change in 0..4 {
         let directory = artifact_test_dir();
@@ -174,20 +174,20 @@ fn current_view_is_bound_to_live_storage_trust_key_and_epoch() {
             .publish(request)
             .fixture("real replacement publication");
         let current = service
-            .current_registry_view(20)
+            .current_registry_view(/*now*/ 20)
             .fixture("replacement current view");
         let before = store_bytes(&directory);
-        let status = service.status(20);
+        let status = service.status(/*now*/ 20);
         assert!(
             service
-                .revalidate_current_registry_view(&original_view, 20)
+                .revalidate_current_registry_view(&original_view, /*now*/ 20)
                 .is_err()
         );
         service
-            .revalidate_current_registry_view(&current, 20)
+            .revalidate_current_registry_view(&current, /*now*/ 20)
             .fixture("own live view");
         assert_eq!(store_bytes(&directory), before);
-        assert_eq!(service.status(20), status);
+        assert_eq!(service.status(/*now*/ 20), status);
     }
 }
 
@@ -199,27 +199,29 @@ fn current_view_rejects_advanced_head_and_real_reopened_recovery_fence() {
     service
         .publish(publish_request(&service))
         .fixture("first publication");
-    let old = service.current_registry_view(20).fixture("old view");
-    let next = next_request(&service, "candidate-next", 2);
+    let old = service
+        .current_registry_view(/*now*/ 20)
+        .fixture("old view");
+    let next = next_request(&service, "candidate-next", /*generation*/ 2);
     service
         .publish(next.clone())
         .fixture("second real publication");
     let before = store_bytes(&directory);
     assert!(matches!(
-        service.revalidate_current_registry_view(&old, 20),
+        service.revalidate_current_registry_view(&old, /*now*/ 20),
         Err(LearningArtifactOwnerServiceError::Host(
             ArtifactOwnerHostError::CurrentHeadConflict
         ))
     ));
     let current = service
-        .current_registry_view(20)
+        .current_registry_view(/*now*/ 20)
         .fixture("new current view");
     service
-        .revalidate_current_registry_view(&current, 20)
+        .revalidate_current_registry_view(&current, /*now*/ 20)
         .fixture("current head");
     assert_eq!(store_bytes(&directory), before);
 
-    let pending = next_request(&service, "candidate-pending", 3);
+    let pending = next_request(&service, "candidate-pending", /*generation*/ 3);
     service
         .host
         .begin_publication(
@@ -228,7 +230,7 @@ fn current_view_rejects_advanced_head_and_real_reopened_recovery_fence() {
             service.withdrawal_registry(),
             service.registry(),
             pending.expected_registry_predecessor_head,
-            20,
+            /*now*/ 20,
         )
         .fixture("actual durable prepared operation");
     config.required_current_head = Some(next.signed_current_head);
@@ -237,12 +239,12 @@ fn current_view_rejects_advanced_head_and_real_reopened_recovery_fence() {
     let reopened = LearningArtifactOwnerService::open(config).fixture("owner recovery");
     assert_eq!(reopened.recovery_required(), Some(&pending.operation_id));
     let before = store_bytes(&directory);
-    let status = reopened.status(21);
+    let status = reopened.status(/*now*/ 21);
     assert!(
-        matches!(reopened.revalidate_current_registry_view(&current, 21),
+        matches!(reopened.revalidate_current_registry_view(&current, /*now*/ 21),
         Err(LearningArtifactOwnerServiceError::RecoveryRequired(operation))
             if operation == pending.operation_id)
     );
     assert_eq!(store_bytes(&directory), before);
-    assert_eq!(reopened.status(21), status);
+    assert_eq!(reopened.status(/*now*/ 21), status);
 }

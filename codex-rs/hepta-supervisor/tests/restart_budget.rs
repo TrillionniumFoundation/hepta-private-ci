@@ -247,6 +247,27 @@ fn unexpected_agent_crashes_back_off_and_stop_after_three_restarts() -> Result<(
                         if *attempt == expected_attempt
                 ))
         );
+        let snapshot = supervisor.snapshot(&agent_id).expect("snapshot");
+        assert_eq!(
+            snapshot
+                .events
+                .iter()
+                .filter(|event| matches!(
+                    &event.kind,
+                    SupervisorEventKind::AutomaticRestartQueued { attempt }
+                        if *attempt == expected_attempt
+                ))
+                .count(),
+            1
+        );
+        assert_eq!(
+            snapshot
+                .events
+                .iter()
+                .filter(|event| matches!(event.kind, SupervisorEventKind::RestartQueued))
+                .count(),
+            index + 1
+        );
         assert_eq!(control.spawn_count(&agent_id), index + 1);
 
         assert_eq!(

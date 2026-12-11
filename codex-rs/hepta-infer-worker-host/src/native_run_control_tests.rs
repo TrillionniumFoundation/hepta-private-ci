@@ -53,8 +53,10 @@ fn admission() -> NativeAdmission {
 #[tokio::test]
 async fn reopened_dispatch_and_completed_duplicate_never_connect_to_provider() {
     let (driver, path) = fixture("reopen");
-    let mut control = DurableInferenceControl::open(&path, 8).unwrap();
-    control.reserve_native(request(&driver), 1).unwrap();
+    let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
+    control
+        .reserve_native(request(&driver), /*maximum_in_flight*/ 1)
+        .unwrap();
     control
         .dispatch_native(
             "r1",
@@ -80,7 +82,7 @@ async fn reopened_dispatch_and_completed_duplicate_never_connect_to_provider() {
         )
         .unwrap();
     drop(control);
-    let mut control = DurableInferenceControl::open(&path, 8).unwrap();
+    let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
     let cancellation = CancellationToken::new();
     // The nonexistent socket makes any accidental second dispatch fail.
     let unknown = driver
@@ -88,7 +90,7 @@ async fn reopened_dispatch_and_completed_duplicate_never_connect_to_provider() {
             &mut control,
             admission(),
             "prompt".to_string(),
-            None,
+            /*context_query*/ None,
             &cancellation,
         )
         .await
@@ -106,7 +108,7 @@ async fn reopened_dispatch_and_completed_duplicate_never_connect_to_provider() {
                 &mut control,
                 admission(),
                 "prompt".to_string(),
-                None,
+                /*context_query*/ None,
                 &cancellation
             )
             .await
@@ -119,7 +121,7 @@ async fn reopened_dispatch_and_completed_duplicate_never_connect_to_provider() {
                 &mut control,
                 admission(),
                 "changed prompt".to_string(),
-                None,
+                /*context_query*/ None,
                 &cancellation
             )
             .await
@@ -138,14 +140,14 @@ async fn reopened_dispatch_and_completed_duplicate_never_connect_to_provider() {
     };
     control.settle_native("r1", terminal.clone()).unwrap();
     drop(control);
-    let mut control = DurableInferenceControl::open(&path, 8).unwrap();
+    let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
     assert_eq!(
         driver
             .run(
                 &mut control,
                 admission(),
                 "prompt".to_string(),
-                None,
+                /*context_query*/ None,
                 &cancellation
             )
             .await
@@ -160,7 +162,7 @@ async fn reopened_dispatch_and_completed_duplicate_never_connect_to_provider() {
 async fn pre_dispatch_cancellation_and_connection_failure_release_without_usage_claims() {
     for cancelled in [true, false] {
         let (driver, path) = fixture(if cancelled { "cancel" } else { "connection" });
-        let mut control = DurableInferenceControl::open(&path, 8).unwrap();
+        let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
         let cancellation = CancellationToken::new();
         if cancelled {
             cancellation.cancel();
@@ -171,7 +173,7 @@ async fn pre_dispatch_cancellation_and_connection_failure_release_without_usage_
                     &mut control,
                     admission(),
                     "prompt".to_string(),
-                    None,
+                    /*context_query*/ None,
                     &cancellation
                 )
                 .await
@@ -182,14 +184,14 @@ async fn pre_dispatch_cancellation_and_connection_failure_release_without_usage_
         assert_eq!(stopped.observation, None);
         assert!(stopped.pre_dispatch_stop.is_some());
         drop(control);
-        let mut control = DurableInferenceControl::open(&path, 8).unwrap();
+        let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
         assert!(
             driver
                 .run(
                     &mut control,
                     admission(),
                     "prompt".to_string(),
-                    None,
+                    /*context_query*/ None,
                     &CancellationToken::new()
                 )
                 .await
@@ -207,8 +209,10 @@ async fn reopened_explicit_dispatch_rejection_never_connects_or_becomes_unknown(
     use codex_hepta_infer_core::durable_control::native::NativeDispatchRejectionStatus;
 
     let (driver, path) = fixture("rejected-reopen");
-    let mut control = DurableInferenceControl::open(&path, 8).unwrap();
-    control.reserve_native(request(&driver), 1).unwrap();
+    let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
+    control
+        .reserve_native(request(&driver), /*maximum_in_flight*/ 1)
+        .unwrap();
     control
         .dispatch_native(
             "r1",
@@ -246,13 +250,13 @@ async fn reopened_explicit_dispatch_rejection_never_connects_or_becomes_unknown(
         .unwrap();
     drop(control);
 
-    let mut control = DurableInferenceControl::open(&path, 8).unwrap();
+    let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
     let error = driver
         .run(
             &mut control,
             admission(),
             "prompt".to_string(),
-            None,
+            /*context_query*/ None,
             &CancellationToken::new(),
         )
         .await
@@ -274,15 +278,24 @@ async fn reopened_explicit_dispatch_rejection_never_connects_or_becomes_unknown(
 #[test]
 fn intelligence_handoff_is_committed_to_native_admission_identity() {
     let socket = std::path::Path::new("/tmp/native-owner.sock");
-    let none = native_source_payload_digest("prompt", &None, socket, 5000, None).unwrap();
+    let none = native_source_payload_digest(
+        "prompt", &None, socket, /*timeout_ms*/ 5000, /*intelligence*/ None,
+    )
+    .unwrap();
     let original = NativeIntelligenceRunBinding {
         run_id: "intelligence-run".to_string(),
         expected_revision: 2,
         context_digest: "a".repeat(64),
         envelope_digest: "b".repeat(64),
     };
-    let bound =
-        native_source_payload_digest("prompt", &None, socket, 5000, Some(&original)).unwrap();
+    let bound = native_source_payload_digest(
+        "prompt",
+        &None,
+        socket,
+        /*timeout_ms*/ 5000,
+        Some(&original),
+    )
+    .unwrap();
     assert_ne!(none, bound);
     for field in 0..4 {
         let mut changed = original.clone();
@@ -294,7 +307,14 @@ fn intelligence_handoff_is_committed_to_native_admission_identity() {
         }
         assert_ne!(
             bound,
-            native_source_payload_digest("prompt", &None, socket, 5000, Some(&changed)).unwrap()
+            native_source_payload_digest(
+                "prompt",
+                &None,
+                socket,
+                /*timeout_ms*/ 5000,
+                Some(&changed)
+            )
+            .unwrap()
         );
     }
     assert_eq!(
@@ -310,4 +330,75 @@ fn intelligence_handoff_is_committed_to_native_admission_identity() {
             .unwrap()
         )
     );
+}
+
+#[test]
+fn persistent_history_separates_identity_without_changing_default_domains() {
+    let socket = std::path::Path::new("/tmp/native-owner.sock");
+    let intelligence = NativeIntelligenceRunBinding {
+        run_id: "history-intelligence".to_string(),
+        expected_revision: 2,
+        context_digest: "a".repeat(64),
+        envelope_digest: "b".repeat(64),
+    };
+    for binding in [None, Some(&intelligence)] {
+        let original = native_source_payload_digest(
+            "prompt", &None, socket, /*timeout_ms*/ 5000, binding,
+        )
+        .unwrap();
+        assert_eq!(
+            bind_thread_history(original.clone(), /*persistent*/ false).unwrap(),
+            original
+        );
+        let persistent = bind_thread_history(original.clone(), /*persistent*/ true).unwrap();
+        assert_ne!(persistent, original);
+        assert_eq!(
+            persistent,
+            bind_thread_history(original, /*persistent*/ true).unwrap()
+        );
+    }
+}
+
+#[tokio::test]
+async fn changing_history_mode_rejects_before_connecting_or_mutating_journal() {
+    use codex_hepta_infer_core::durable_control::Error as ControlError;
+
+    for original_persistent in [false, true] {
+        let (driver, path) = fixture(if original_persistent {
+            "history-persistent"
+        } else {
+            "history-ephemeral"
+        });
+        let mut original = request(&driver);
+        original.payload_digest =
+            bind_thread_history(original.payload_digest, original_persistent).unwrap();
+        let mut journal = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
+        let record = journal
+            .reserve_native(original, /*maximum_in_flight*/ 1)
+            .unwrap();
+        let before = std::fs::read(&path).unwrap();
+        let changed = if original_persistent {
+            driver
+        } else {
+            driver.with_persistent_thread_history()
+        };
+        let error = changed
+            .run(
+                &mut journal,
+                admission(),
+                "prompt".into(),
+                /*context_query*/ None,
+                &CancellationToken::new(),
+            )
+            .await
+            .unwrap_err();
+        assert_eq!(
+            error.downcast_ref::<ControlError>(),
+            Some(&ControlError::Conflict)
+        );
+        assert_eq!(journal.native_record("r1"), Some(&record));
+        assert_eq!(std::fs::read(&path).unwrap(), before);
+        drop(journal);
+        std::fs::remove_file(path).unwrap();
+    }
 }

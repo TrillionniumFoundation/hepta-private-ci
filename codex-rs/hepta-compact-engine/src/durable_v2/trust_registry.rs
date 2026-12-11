@@ -425,7 +425,9 @@ mod tests {
 
     #[test]
     fn forged_root_tampering_and_trailing_bytes_are_rejected() {
-        let (root, bytes) = signed(1, None, None);
+        let (root, bytes) = signed(
+            /*sequence*/ 1, /*predecessor*/ None, /*revoked*/ None,
+        );
         let other = SigningKey::from_bytes(&[9; 32]);
         assert!(
             VerifiedCompactionTrustRegistryV1::verify(other.verifying_key().to_bytes(), &bytes)
@@ -452,11 +454,13 @@ mod tests {
 
     #[test]
     fn historical_validity_does_not_resurrect_a_revoked_signer() {
-        let (root, bytes) = signed(1, None, None);
+        let (root, bytes) = signed(
+            /*sequence*/ 1, /*predecessor*/ None, /*revoked*/ None,
+        );
         let first =
             VerifiedCompactionTrustRegistryV1::verify(root.verifying_key().to_bytes(), &bytes)
                 .expect("first");
-        let (_, bytes) = signed(2, Some(first.manifest_digest()), Some(50));
+        let (_, bytes) = signed(/*sequence*/ 2, Some(first.manifest_digest()), Some(50));
         let second =
             VerifiedCompactionTrustRegistryV1::verify(root.verifying_key().to_bytes(), &bytes)
                 .expect("second");
@@ -464,11 +468,15 @@ mod tests {
         let entry = &first.manifest().entries[0];
         entry
             .enrollment
-            .validate_historical_at(20)
+            .validate_historical_at(/*accepted_at*/ 20)
             .expect("historical evidence");
-        assert!(second.readmit_principal(entry, 50).is_err());
-        assert!(second.validate_current_at(1000).is_err());
-        let (_, bytes) = signed(3, Some(second.manifest_digest()), None);
+        assert!(second.readmit_principal(entry, /*now*/ 50).is_err());
+        assert!(second.validate_current_at(/*now*/ 1000).is_err());
+        let (_, bytes) = signed(
+            /*sequence*/ 3,
+            Some(second.manifest_digest()),
+            /*revoked*/ None,
+        );
         let third =
             VerifiedCompactionTrustRegistryV1::verify(root.verifying_key().to_bytes(), &bytes)
                 .expect("signed but invalid transition");
