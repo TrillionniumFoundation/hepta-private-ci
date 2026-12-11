@@ -284,3 +284,20 @@ fn typed_split_binds_to_generic_runtime_delta() {
         .expect("runtime candidate");
     candidate.validate().expect("validated runtime candidate");
 }
+
+#[test]
+fn copy_transform_requires_matching_schema_and_no_mapping() {
+    let mut value = split();
+    value.state.recurrent = transform(/*seed*/ 120, CellStateTransformKindV1::Copy);
+    assert_eq!(
+        value.validate_plan(),
+        Err(CellSplitContractErrorV1::StateSchemaMismatch("recurrent state"))
+    );
+    value.state.recurrent.target_schema_digest = value.state.recurrent.source_schema_digest;
+    value.validate_plan().expect("same-schema copy");
+    value.state.recurrent.mapping_digest = digest(200);
+    assert_eq!(
+        value.validate_plan(),
+        Err(CellSplitContractErrorV1::UnexpectedTransformDigest("recurrent state"))
+    );
+}
