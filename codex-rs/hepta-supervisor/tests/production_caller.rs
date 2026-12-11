@@ -103,7 +103,7 @@ fn normal_signed_request_preserves_its_json_and_shape() -> anyhow::Result<()> {
 }
 
 async fn observe_request(
-    listener: UnixListener,
+    mut listener: UnixListener,
     expected: ProductionCallerRequest,
 ) -> anyhow::Result<()> {
     let stream = tokio::time::timeout(Duration::from_secs(10), listener.accept()).await??;
