@@ -50,7 +50,7 @@
       "operation": "prepare_intelligence_run",
       "designOperation": "prepare_intelligence_run",
       "nativeSymbol": "prepare_intelligence_run",
-      "sourcePath": "codex-rs/hepta-intelligence/src/canonical.rs",
+      "sourcePath": "codex-rs/hepta-intelligence/src/canonical_continuation.rs",
       "mappingClass": "owner_native",
       "delegatedCallees": [
         {
@@ -512,6 +512,70 @@
       "delegatedCallees": [],
       "tests": [],
       "authority": "none"
+    },
+    {
+      "operation": "decide_authenticated_intuition_v3",
+      "designOperation": "decide_authenticated_intuition_v3",
+      "nativeSymbol": "decide_authenticated_intuition_v3",
+      "sourcePath": "codex-rs/hepta-intelligence/src/intuition_qualification_v3.rs",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "state": "source_navigation_only_product_binding_not_proved",
+      "authority": "none",
+      "tests": [],
+      "sourcePathExists": true
+    },
+    {
+      "operation": "decide_authenticated_intuition_with_proof_v3",
+      "designOperation": "decide_authenticated_intuition_with_proof_v3",
+      "nativeSymbol": "decide_authenticated_intuition_with_proof_v3",
+      "sourcePath": "codex-rs/hepta-intelligence/src/intuition_qualification_v3.rs",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "state": "source_navigation_only_product_binding_not_proved",
+      "authority": "none",
+      "tests": [],
+      "sourcePathExists": true
+    },
+    {
+      "operation": "group_cell_observation_from_evidence_v1",
+      "designOperation": "group_cell_observation_from_evidence_v1",
+      "nativeSymbol": "group_cell_observation_from_evidence_v1",
+      "sourcePath": "codex-rs/hepta-intelligence/src/neuron_observation.rs",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "state": "source_navigation_only_product_binding_not_proved",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-intelligence/src/neuron_observation_tests.rs"
+      ],
+      "sourcePathExists": true
+    },
+    {
+      "operation": "run_shadow_pipeline_v3",
+      "designOperation": "run_shadow_pipeline_v3",
+      "nativeSymbol": "run_shadow_pipeline_v3",
+      "sourcePath": "codex-rs/hepta-intelligence/src/pipeline_v3.rs",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "state": "source_navigation_only_product_binding_not_proved",
+      "authority": "none",
+      "tests": [],
+      "sourcePathExists": true
+    },
+    {
+      "operation": "suspend_after_ndu",
+      "designOperation": "suspend_after_ndu",
+      "nativeSymbol": "suspend_after_ndu",
+      "sourcePath": "codex-rs/hepta-intelligence/src/canonical_continuation.rs",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "state": "source_navigation_only_product_binding_not_proved",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-intelligence/src/canonical_continuation_tests.rs"
+      ],
+      "sourcePathExists": true
     }
   ],
   "productCallers": [
@@ -605,6 +669,14 @@
       "object": "c2c55e42fd4045bba7727f4546349aaf8ddc4238"
     },
     {
+      "path": "codex-rs/hepta-intelligence/src/canonical_continuation.rs",
+      "object": "91a5172d41ccb264aaaadb3875d64cc8a82ede9f"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/canonical_continuation_tests.rs",
+      "object": "7e50d914aa43eb3e366276166f30375a8aa37e5b"
+    },
+    {
       "path": "codex-rs/hepta-intelligence/src/canonical_tests.rs",
       "object": "932472a3e8b1de936280c788134917f4104d2d8b"
     },
@@ -621,6 +693,10 @@
       "object": "8ea881cf551be8e8e0ca7b34d94f6162bead8b47"
     },
     {
+      "path": "codex-rs/hepta-intelligence/src/intuition_qualification_v3.rs",
+      "object": "40161e3c560b02d61da60c4de1725db6b4178359"
+    },
+    {
       "path": "codex-rs/hepta-intelligence/src/lib.rs",
       "object": "6015026bfd07cb98a3cb62f9da044921f9e73065"
     },
@@ -631,6 +707,14 @@
     {
       "path": "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs",
       "object": "64ce0c612f4212fa0465177a74036b1cf3667e22"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/neuron_observation.rs",
+      "object": "219b550851dbcdd239498a89af268b749d00471d"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/neuron_observation_tests.rs",
+      "object": "b282505a72919e655f3d19963590eecbf104853e"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/neuron_runtime.rs",
@@ -659,6 +743,10 @@
     {
       "path": "codex-rs/hepta-intelligence/src/pipeline_v2_tests.rs",
       "object": "9ff211c350b7b782a43d04c5f47dbd895f745623"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/pipeline_v3.rs",
+      "object": "15c1e916832d014c70feaadfca899fb842580a03"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/plasticity_product.rs",

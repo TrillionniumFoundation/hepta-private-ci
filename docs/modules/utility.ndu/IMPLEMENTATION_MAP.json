@@ -13,7 +13,7 @@
     "codex-rs/hepta-ndu"
   ],
   "authorityDelta": "none",
-  "productCallerState": "request_local_read_only_established_authenticated_owner_source_candidate_not_product_composed",
+  "productCallerState": "request_local_read_only_source_composed_current_execution_pending_authenticated_owner_source_candidate_not_product_composed",
   "productionWriterState": "durable_writer_source_candidate_not_selected_or_activated",
   "operations": [
     {
@@ -532,7 +532,7 @@
     "independentAcceptance": false,
     "activation": false,
     "release": false,
-    "requestLocalReadOnlyProductExecutionProved": true,
+    "requestLocalReadOnlyProductExecutionProved": false,
     "authenticatedOwnerSourceImplemented": true,
     "authenticatedProductionProductExecutionProved": false,
     "productionWriterSourceImplemented": true,
@@ -564,7 +564,7 @@
   "productionProductCallerState": "not_established",
   "productCallerProfiles": {
     "requestLocalReadOnly": {
-      "state": "established",
+      "state": "source_composed_current_execution_pending",
       "callChain": [
         "codex-rs/hepta-agentd/src/cognitive_context.rs::read",
         "codex-rs/hepta-control-plane/src/planner_context.rs::plan_observed_context",
@@ -690,6 +690,56 @@
     {
       "path": "docs/modules/utility.ndu/TECHNICAL.md",
       "object": "ad0623f414e9ef4e53a5f431b9fe4a0625c09001"
+    }
+  ],
+  "historicalExecutionAssertions": [
+    {
+      "claim": "requestLocalReadOnlyProductExecutionProved",
+      "assertedValue": true,
+      "historicalMap": {
+        "commit": "8914a46dfc5984532f03dd2d559bf547ca4f1e69",
+        "tree": "1bd6444d2d980a9fdf06358dbee973b34722f0e1",
+        "path": "docs/modules/utility.ndu/IMPLEMENTATION_MAP.json",
+        "blob": "6515d2a2f8e9054f12cbea36ed28e0abc41dfba6"
+      },
+      "historicalDeclaredSourceBase": {
+        "commit": "e8e81b7d541a81e75635cc1c0a713edaedb999d5",
+        "tree": "aaa6e4ecb7d45d01ea88f93b6a716e7dca3cf395"
+      },
+      "retainedMap": {
+        "commit": "492c8b654d929e0ff88c8991659edf93e3b4ee92",
+        "path": "docs/modules/utility.ndu/IMPLEMENTATION_MAP.json",
+        "blob": "0e8b30848604c045e2cb7b1e89bae008d4772e32"
+      },
+      "retainedDeclaredSourceBase": {
+        "commit": "8914a46dfc5984532f03dd2d559bf547ca4f1e69",
+        "tree": "1bd6444d2d980a9fdf06358dbee973b34722f0e1"
+      },
+      "retainedCallerProfile": {
+        "state": "established",
+        "callChain": [
+          "codex-rs/hepta-agentd/src/cognitive_context.rs::read",
+          "codex-rs/hepta-control-plane/src/planner_context.rs::plan_observed_context",
+          "codex-rs/hepta-control-plane/src/planner_ndu.rs::evaluate_prepared_plan_with_ndu",
+          "codex_hepta_ndu::evaluate_candidates_with_policy"
+        ],
+        "authority": "deny_all",
+        "nonClaim": "request-local read-only/planning composition is not the authenticated production NDU owner/caller"
+      },
+      "evidenceState": "historical_assertion_without_a_located_execution_receipt",
+      "qualifiesCurrentCandidate": false,
+      "observedBeforeThisCorrection": {
+        "commit": "e80650dc69f3961554d02586ab253b5fc3e64f81",
+        "tree": "0215328d99c1e9501ef3f65746b655e3cae46e25",
+        "path": "docs/modules/utility.ndu/IMPLEMENTATION_MAP.json",
+        "blob": "6ec46107229f4c7e7eefeb7e69a9120ee75ed33d",
+        "sourceBase": {
+          "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+          "tree": "e047970da52b7482c71818ad726d30b73178b95a"
+        },
+        "assertedValue": true,
+        "observationOnlyMigrationDidNotEstablishExecution": true
+      }
     }
   ]
 }
