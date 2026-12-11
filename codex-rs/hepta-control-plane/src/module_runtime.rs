@@ -804,15 +804,18 @@ mod tests {
         let snapshot = registry
             .rollback_active_to_predecessor_content(
                 &id("memory.retrieval"),
-                Generation::new(2).unwrap(),
-                Generation::new(3).unwrap(),
+                Generation::new(/*value*/ 2).unwrap(),
+                Generation::new(/*value*/ 3).unwrap(),
                 digest("rollback-evidence"),
             )
             .expect("rollback");
         assert_eq!(snapshot.active[0].generation.get(), 3);
         assert_eq!(snapshot.active[0].implementation_digest, digest("v1"));
         let record = registry
-            .record(&id("memory.retrieval"), Generation::new(3).unwrap())
+            .record(
+                &id("memory.retrieval"),
+                Generation::new(/*value*/ 3).unwrap(),
+            )
             .expect("new rollback record");
         assert!(record.handoff_digest.is_none());
     }
@@ -828,10 +831,10 @@ mod tests {
         registry.register_candidate(other).expect("other");
         let other_id = id("other.module");
         registry
-            .enter_shadow(&other_id, Generation::new(1).unwrap())
+            .enter_shadow(&other_id, Generation::new(/*value*/ 1).unwrap())
             .expect("shadow");
         registry
-            .enter_canary(&other_id, Generation::new(1).unwrap())
+            .enter_canary(&other_id, Generation::new(/*value*/ 1).unwrap())
             .expect("canary");
         assert!(matches!(
             registry.promote_after_handoff(

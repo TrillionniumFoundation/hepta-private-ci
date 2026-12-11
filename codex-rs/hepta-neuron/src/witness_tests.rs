@@ -60,7 +60,7 @@ fn scope() -> JournalScope {
 }
 
 fn generation() -> Generation {
-    checked(Generation::new(1))
+    checked(Generation::new(/*value*/ 1))
 }
 
 fn anchor(sequence: u64) -> JournalAnchor {
@@ -125,7 +125,7 @@ fn wrong_scope_generation_and_corruption_never_reinitialize_history() {
     );
     assert_eq!(checked(fs::read(fixture.path())), original);
 
-    let generation_two = checked(Generation::new(2));
+    let generation_two = checked(Generation::new(/*value*/ 2));
     assert_eq!(
         FileAnchorWitnessStore::open(
             fixture.file(),

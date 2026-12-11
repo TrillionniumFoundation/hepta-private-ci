@@ -193,7 +193,7 @@ mod tests {
         LearningArtifactManifestV2 {
             artifact_id: id("artifact-v3"),
             kind: ArtifactKind::Model,
-            generation: Generation::new(1).fixture("valid generation"),
+            generation: Generation::new(/*value*/ 1).fixture("valid generation"),
             provenance_mode: ProvenanceModeV1::DatasetDerived,
             source_dataset_digests: vec![dataset],
             lineage_digests: vec![digest("lineage")],

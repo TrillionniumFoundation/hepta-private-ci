@@ -121,7 +121,7 @@ fn applicability() -> OperatorApplicabilityCertificateV1 {
         holder_constants_digest: digest("holder-constants"),
         state_lipschitz_digest: digest("state-lipschitz"),
         action_lipschitz_digest: digest("action-lipschitz"),
-        ellipticity_nu_lcb: FixedQ32::from_raw(1),
+        ellipticity_nu_lcb: FixedQ32::from_raw(/*raw*/ 1),
         control_interval_millis: 100,
         evaluator_id: id("evaluator"),
         evaluator_credential_digest: digest("evaluator"),
@@ -138,9 +138,9 @@ fn regularity() -> OperatorRegularityAssessmentV1 {
         reconstruction_gain_q32: FixedQ32::ONE,
         monotonicity_violations: 0,
         positivity_violations: 0,
-        holder_residual_q32: FixedQ32::from_raw(10),
-        action_lipschitz_residual_q32: FixedQ32::from_raw(10),
-        ood_false_acceptance_q32: FixedQ32::from_raw(10),
+        holder_residual_q32: FixedQ32::from_raw(/*raw*/ 10),
+        action_lipschitz_residual_q32: FixedQ32::from_raw(/*raw*/ 10),
+        ood_false_acceptance_q32: FixedQ32::from_raw(/*raw*/ 10),
         error_components: vec![
             OperatorErrorComponentV1 {
                 component_id: id("model"),
