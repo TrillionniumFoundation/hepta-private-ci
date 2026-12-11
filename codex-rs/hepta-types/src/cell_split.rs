@@ -684,6 +684,16 @@ impl CellBundleInheritanceV1 {
                 .map(|binding| binding.organ_adapter_digest),
             "organ adapter",
         )?;
+        validate_shared_mode(
+            self.cell_adapter_mode,
+            self.children.iter().map(|binding| binding.cell_adapter_digest),
+            "cell adapter",
+        )?;
+        validate_shared_mode(
+            self.head_mode,
+            self.children.iter().map(|binding| binding.head_digest),
+            "head",
+        )?;
         Ok(())
     }
 }

@@ -301,3 +301,30 @@ fn copy_transform_requires_matching_schema_and_no_mapping() {
         Err(CellSplitContractErrorV1::UnexpectedTransformDigest("recurrent state"))
     );
 }
+
+#[test]
+fn shared_cell_adapters_require_one_digest() {
+    let mut value = split();
+    value.validate_plan().expect("distinct mutable adapters");
+    value.inheritance.cell_adapter_mode = CellBundleModeV1::SharedImmutable;
+    assert_eq!(
+        value.validate_plan(),
+        Err(CellSplitContractErrorV1::InheritanceModeMismatch("cell adapter"))
+    );
+    value.inheritance.children[1].cell_adapter_digest =
+        value.inheritance.children[0].cell_adapter_digest;
+    value.validate_plan().expect("shared adapter identity");
+}
+
+#[test]
+fn shared_heads_require_one_digest() {
+    let mut value = split();
+    value.validate_plan().expect("distinct mutable heads");
+    value.inheritance.head_mode = CellBundleModeV1::SharedImmutable;
+    assert_eq!(
+        value.validate_plan(),
+        Err(CellSplitContractErrorV1::InheritanceModeMismatch("head"))
+    );
+    value.inheritance.children[1].head_digest = value.inheritance.children[0].head_digest;
+    value.validate_plan().expect("shared head identity");
+}
