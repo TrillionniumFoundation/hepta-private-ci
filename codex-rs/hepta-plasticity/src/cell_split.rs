@@ -273,7 +273,7 @@ fn build_unverified_plan(
         &request.plan_id,
         &signal.signal_id,
         signal.candidate_generation,
-        None,
+        /*operation*/ None,
     )?;
     let change_id = candidate_id(
         b"change",
