@@ -87,3 +87,118 @@ fn local_read_rejects_a_symlinked_control_file() {
     std::os::unix::fs::symlink(target, path).expect("fixture symlink");
     assert!(registry.load_agent(&record.manifest.agent_id).is_err());
 }
+
+#[test]
+fn warmed_manifest_reads_observe_changed_bytes_with_the_same_length_and_mtime() {
+    let (_temp, registry, record) = fixture();
+    let path = record.layout.agent_config();
+    let original = fs::read(path).expect("original manifest");
+    let modified = fs::metadata(path)
+        .expect("manifest metadata")
+        .modified()
+        .expect("manifest timestamp");
+    let mut expected = record.clone();
+    expected.manifest.resources.memory_limit_mib = 8_192;
+    let updated = toml::to_string(&expected.manifest).expect("updated manifest");
+    assert_eq!(updated.len(), original.len());
+    fs::write(path, updated).expect("update same-length manifest");
+    fs::OpenOptions::new()
+        .write(true)
+        .open(path)
+        .expect("manifest for timestamp")
+        .set_times(fs::FileTimes::new().set_modified(modified))
+        .expect("restore original timestamp");
+    assert_eq!(
+        fs::metadata(path)
+            .expect("updated metadata")
+            .modified()
+            .expect("updated timestamp"),
+        modified
+    );
+    assert_eq!(
+        registry
+            .load_agent(&record.manifest.agent_id)
+            .expect("fresh local manifest"),
+        expected
+    );
+    assert_eq!(
+        registry
+            .load()
+            .expect("fresh global manifest")
+            .agent(&record.manifest.agent_id),
+        Some(&expected)
+    );
+
+    expected.manifest.schema_version = 2;
+    fs::write(
+        path,
+        toml::to_string(&expected.manifest).expect("invalid schema manifest"),
+    )
+    .expect("replace manifest schema");
+    assert!(matches!(
+        registry.load_agent(&record.manifest.agent_id),
+        Err(crate::FleetRegistryError::Corrupt(_))
+    ));
+}
+
+#[cfg(unix)]
+#[test]
+fn warmed_manifest_reads_revalidate_the_workspace_filesystem() {
+    let (temp, registry, record) = fixture();
+    let workspace = record.manifest.workspace.as_path();
+    let moved = temp.path().join("moved-workspace");
+    fs::rename(workspace, &moved).expect("move the original workspace");
+    std::os::unix::fs::symlink(&moved, workspace).expect("redirect the unchanged workspace path");
+    assert!(registry.load_agent(&record.manifest.agent_id).is_err());
+    assert!(registry.load().is_err());
+}
+
+#[cfg(unix)]
+#[test]
+fn warmed_manifest_reads_revalidate_private_directory_permissions() {
+    use std::os::unix::fs::PermissionsExt;
+
+    let (_temp, registry, record) = fixture();
+    fs::set_permissions(
+        record.layout.matrix_root(),
+        fs::Permissions::from_mode(/*mode*/ 0o755),
+    )
+    .expect("change private directory permissions");
+    assert!(matches!(
+        registry.load_agent(&record.manifest.agent_id),
+        Err(crate::FleetRegistryError::Corrupt(_))
+    ));
+    assert!(registry.load().is_err());
+}
+
+#[test]
+fn warmed_global_reads_reject_a_new_workspace_overlap() {
+    let (temp, registry, record) = fixture();
+    let workspace = temp.path().join("peer-workspace");
+    fs::create_dir(&workspace).expect("peer workspace");
+    let workspace = workspace.canonicalize().expect("canonical peer workspace");
+    let peer_id = AgentId::parse("019153a4-3088-7e03-a56a-9b1964f75dd3").expect("peer identity");
+    let peer_manifest = AgentManifest::new(
+        peer_id.clone(),
+        WorkspaceBinding::new(&workspace, registry.layout().fleet_root()).expect("peer binding"),
+        ResourceBudget::local_default(),
+    )
+    .expect("peer manifest");
+    let mut peer = registry.register(peer_manifest).expect("register peer");
+    registry.load().expect("warm both manifest entries");
+
+    peer.manifest.workspace = record.manifest.workspace;
+    fs::write(
+        peer.layout.agent_config(),
+        toml::to_string(&peer.manifest).expect("overlapping manifest"),
+    )
+    .expect("update peer workspace");
+    assert_eq!(
+        registry.load_agent(&peer_id).expect("owner-local read"),
+        peer
+    );
+    assert!(matches!(
+        registry.load(),
+        Err(crate::FleetRegistryError::WorkspaceConflict { .. })
+    ));
+}
