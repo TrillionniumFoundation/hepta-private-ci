@@ -1,3 +1,5 @@
+use pretty_assertions::assert_eq;
+
 use super::*;
 use crate::release_transaction::DurableReleaseTransaction;
 use crate::release_transaction::RELEASE_TRANSACTION_FILE;
