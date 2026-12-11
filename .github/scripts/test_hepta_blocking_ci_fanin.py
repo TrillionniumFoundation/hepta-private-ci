@@ -25,6 +25,13 @@ class BlockingCiFanInTests(unittest.TestCase):
                 self.assertNotIn("codespell", allowed)
                 check(needs_with_skips(allowed), native, full)
 
+    def test_full_repository_changes_require_native_reverse_consumer_success(self):
+        needs = needs_with_skips({"lightweight"})
+        check(needs, "true", "true")
+        needs["hepta-scoped"]["result"] = "skipped"
+        with self.assertRaisesRegex(ValueError, "did not succeed"):
+            check(needs, "true", "true")
+
     def test_missing_or_noncanonical_scope_is_never_static(self):
         for native, full in (
             (None, "false"),
