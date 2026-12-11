@@ -265,11 +265,11 @@
     {
       "operation": "agentd_plasticity_runtime_owner",
       "nativeSymbol": "PlasticityRuntimeOwnerV1",
-      "sourcePath": "codex-rs/hepta-agentd/src/plasticity_runtime.rs",
+      "sourcePath": "codex-rs/hepta-agentd/src/plasticity_runtime_owner.rs",
       "state": "named_agentd_runtime_bootstrap_creates_long_lived_owner_and_state_held_producer_generation_fenced_bounded_queue_restart_reconcile_tested_not_target_host_qualified",
       "authority": "proposal_registry_only",
       "tests": [
-        "codex-rs/hepta-agentd/src/plasticity_runtime.rs::tests::runtime_queue_capacity_is_bounded",
+        "codex-rs/hepta-agentd/src/plasticity_runtime_budget_tests.rs::runtime_queue_capacity_is_bounded",
         "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs::agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently"
       ],
       "sourcePathExists": true,
@@ -720,6 +720,22 @@
   ],
   "sourceObjects": [
     {
+      "path": "codex-rs/hepta-agentd/src/control_engineering_terminal_journal.rs",
+      "object": "69dfa8ef546d74910260549eae3ebe0cd488c1eb"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/control_engineering_terminal_journal_tests.rs",
+      "object": "bffa8b56b3feff67dd3a9ad2a9ec61bbba805061"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/control_engineering_terminal_records.rs",
+      "object": "2fe4435b87aea239d7d31dc2d4dece738d1420a3"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "object": "23f5cd3896402bdfd3d2c39a1b1b26eb7b945256"
+    },
+    {
       "path": "codex-rs/hepta-agentd/src/plasticity_anchor_journal.rs",
       "object": "6047dadb9bfa88708cc229943b9324b713df7739"
     },
@@ -741,11 +757,31 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/plasticity_runtime.rs",
-      "object": "1402328c18c13c8501e75d64030ed6ae426c7f12"
+      "object": "d988c2d74d3c7ca7b7a25db4ddae3198aff81501"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_runtime_budget_tests.rs",
+      "object": "f5b147486cf14fe6caa1adc265af205f78afcd06"
     },
     {
       "path": "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
-      "object": "6f0cf1eb973dbca69ba191aa282f802f0063ef54"
+      "object": "8ee48c363fd8b4ebc01855a5437c3b9677c6812c"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_runtime_limits.rs",
+      "object": "ab31cd47438b211eeddf7da1fe9235aeaa3d9d4a"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_runtime_owner.rs",
+      "object": "c7b98733dc7e3f2bc84c6d7f6a7f97e2f2eeedbd"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_runtime_scheduler_tests.rs",
+      "object": "1f32a6d4f5e5eeb65ea35860d35c4a3c31b9e88d"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime.rs",
+      "object": "fed881195915e697f48486126630a749e08f7871"
     },
     {
       "path": "codex-rs/hepta-agentd/src/topology_plasticity_host.rs",
@@ -889,13 +925,22 @@
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
     "codex-rs/Cargo.toml",
+    "codex-rs/hepta-agentd/src/control_engineering_terminal_journal.rs",
+    "codex-rs/hepta-agentd/src/control_engineering_terminal_journal_tests.rs",
+    "codex-rs/hepta-agentd/src/control_engineering_terminal_records.rs",
+    "codex-rs/hepta-agentd/src/lib.rs",
     "codex-rs/hepta-agentd/src/plasticity_anchor_journal.rs",
     "codex-rs/hepta-agentd/src/plasticity_host.rs",
     "codex-rs/hepta-agentd/src/plasticity_learning_producer.rs",
     "codex-rs/hepta-agentd/src/plasticity_owner_evidence.rs",
     "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs",
     "codex-rs/hepta-agentd/src/plasticity_runtime.rs",
+    "codex-rs/hepta-agentd/src/plasticity_runtime_budget_tests.rs",
     "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+    "codex-rs/hepta-agentd/src/plasticity_runtime_limits.rs",
+    "codex-rs/hepta-agentd/src/plasticity_runtime_owner.rs",
+    "codex-rs/hepta-agentd/src/plasticity_runtime_scheduler_tests.rs",
+    "codex-rs/hepta-agentd/src/runtime.rs",
     "codex-rs/hepta-agentd/src/topology_plasticity_host.rs",
     "codex-rs/hepta-agentd/tests/plasticity_process_e2e.rs",
     "codex-rs/hepta-contracts",
