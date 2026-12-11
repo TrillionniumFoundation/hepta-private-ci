@@ -68,7 +68,7 @@ struct Fixture {
 impl Fixture {
     fn new() -> TestResult<Self> {
         let cell = StableId::new("cell:independent-stats-decide")?;
-        let generation = Generation::new(1)?;
+        let generation = Generation::new(/*value*/ 1)?;
         let space = Digest32::of_bytes(b"five-input-to-two-feature-projection");
         let weights = vec![0, 0, 0, 0, Q / 3, 0, 3, 5];
         let bias = vec![0, 0, Q / 7, Q / 2];
@@ -230,8 +230,8 @@ fn disjoint_action_moments_match_per_row_fit_and_real_cold_readout() -> TestResu
         )
     );
     let holdout = vec![
-        sample(cold.head(), 10, [0, -Q / 2], vec![Q, 0])?,
-        sample(cold.head(), 11, [0, Q / 2], vec![0, Q])?,
+        sample(cold.head(), /*id*/ 10, [0, -Q / 2], vec![Q, 0])?,
+        sample(cold.head(), /*id*/ 11, [0, Q / 2], vec![0, Q])?,
     ];
     let scored = fit.evaluate_holdout(cold.head(), &holdout)?;
     assert_eq!(
@@ -242,7 +242,7 @@ fn disjoint_action_moments_match_per_row_fit_and_real_cold_readout() -> TestResu
         let before = f
             .parent
             .head()
-            .evaluate(&sample(f.parent.head(), 12, xy, vec![Q, 0])?.features)?;
+            .evaluate(&sample(f.parent.head(), /*id*/ 12, xy, vec![Q, 0])?.features)?;
         let after = cold.head().evaluate(&row.features)?;
         assert_eq!(
             (after.value_q24, after.uncertainty_q24, after.abstain),

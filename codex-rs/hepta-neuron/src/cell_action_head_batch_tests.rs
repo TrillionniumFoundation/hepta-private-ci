@@ -106,7 +106,7 @@ struct Fixture {
 impl Fixture {
     fn new() -> Self {
         let encoder = d("two-coordinate-projection");
-        let generation = Generation::new(3).unwrap();
+        let generation = Generation::new(/*value*/ 3).unwrap();
         Self {
             heads: vec![
                 cold_head("decide-a", encoder, generation, Q),

@@ -44,15 +44,23 @@ fn artifact(generation: Generation, encoder: Digest32) -> (Vec<u8>, CellActionHe
         0, // uncertainty
     ];
     let bias = vec![0, -Q / 2, Q / 4, 0];
-    let digest =
-        canonical_cell_head_digest_v1(&cell, generation, encoder, 5, 2, &weights, &bias, 3 * Q / 4);
+    let digest = canonical_cell_head_digest_v1(
+        &cell,
+        generation,
+        encoder,
+        /*input_width*/ 5,
+        /*action_width*/ 2,
+        &weights,
+        &bias,
+        3 * Q / 4,
+    );
     let head = CellHeadV1::new(
         cell,
         generation,
         encoder,
         digest,
-        5,
-        2,
+        /*input_width*/ 5,
+        /*action_width*/ 2,
         weights,
         bias,
         3 * Q / 4,
@@ -86,8 +94,8 @@ fn request(binding: &CellActionHeadBindingV1) -> CellActionHeadRequestV1 {
 
 #[test]
 fn nonzero_identity_owner_preserves_every_coordinate_including_fraction_and_boundary() {
-    let generation = Generation::new(7).unwrap();
-    let encoder = identity(generation, 5);
+    let generation = Generation::new(/*value*/ 7).unwrap();
+    let encoder = identity(generation, /*width*/ 5);
     let values = vec![1, Q / 3, Q, 7 * Q, 8 * Q];
     let input = SharedEncoderRequestV1 {
         request_id: StableId::new("identity-boundary-input").unwrap(),
@@ -113,8 +121,8 @@ fn nonzero_identity_owner_preserves_every_coordinate_including_fraction_and_boun
 
 #[test]
 fn static_coordinates_survive_generation_but_instance_recipe_and_requests_do_not() {
-    let generation = Generation::new(7).unwrap();
-    let mut encoder = identity(generation, 5);
+    let generation = Generation::new(/*value*/ 7).unwrap();
+    let mut encoder = identity(generation, /*width*/ 5);
     assert_eq!(
         encoder.encoder_digest().to_string(),
         "ebca8fecbaccf82118cf7793abca8ecea5747348b617938398de7960bc1cc32a"
@@ -123,22 +131,25 @@ fn static_coordinates_survive_generation_but_instance_recipe_and_requests_do_not
         encoder.recipe_digest().to_string(),
         "8156ec8f3c7ad8afda635cdf057435be104fefd2cbd50def5199cba1022d7f63"
     );
-    let next = identity(generation.next().unwrap(), 5);
+    let next = identity(generation.next().unwrap(), /*width*/ 5);
     assert_eq!(encoder.encoder_digest(), next.encoder_digest());
     assert_ne!(encoder.recipe_digest(), next.recipe_digest());
     for other in [
-        identity(generation, 6),
+        identity(generation, /*width*/ 6),
         CellActivationIdentityEncoderV1::new(
             Digest32::of_bytes(b"another-source-semantics"),
             generation,
-            5,
+            /*input_width*/ 5,
         )
         .unwrap(),
     ] {
         assert_ne!(encoder.encoder_digest(), other.encoder_digest());
         assert_ne!(encoder.recipe_digest(), other.recipe_digest());
     }
-    assert!(CellActivationIdentityEncoderV1::new(Digest32::ZERO, generation, 5).is_err());
+    assert!(
+        CellActivationIdentityEncoderV1::new(Digest32::ZERO, generation, /*input_width*/ 5)
+            .is_err()
+    );
     for width in [4, 257] {
         assert_eq!(
             CellActivationIdentityEncoderV1::new(profile(), generation, width),
@@ -183,7 +194,10 @@ fn static_coordinates_survive_generation_but_instance_recipe_and_requests_do_not
 fn cold_identity_head_evaluates_all_nonzero_coordinates_in_each_real_generation() {
     for raw_generation in [3, 4] {
         let generation = Generation::new(raw_generation).unwrap();
-        let (bytes, spec) = artifact(generation, identity(generation, 5).encoder_digest());
+        let (bytes, spec) = artifact(
+            generation,
+            identity(generation, /*width*/ 5).encoder_digest(),
+        );
         let mut port =
             FrozenCellActionHeadV1::from_activation_identity_bytes(&bytes, spec).unwrap();
         assert_eq!(port.binding().feature_generation, generation);
@@ -231,9 +245,12 @@ fn cold_identity_head_evaluates_all_nonzero_coordinates_in_each_real_generation(
 
 #[test]
 fn cold_factory_refuses_relabelled_source_width_abi_and_oversized_artifacts() {
-    let generation = Generation::new(3).unwrap();
+    let generation = Generation::new(/*value*/ 3).unwrap();
     for mutation in 0..7 {
-        let (mut bytes, mut spec) = artifact(generation, identity(generation, 5).encoder_digest());
+        let (mut bytes, mut spec) = artifact(
+            generation,
+            identity(generation, /*width*/ 5).encoder_digest(),
+        );
         match mutation {
             0 => spec.source_profile_digest = Digest32::of_bytes(b"wrong-source-profile"),
             1 => spec.source_input_width = 6,
@@ -258,8 +275,11 @@ fn cold_factory_refuses_relabelled_source_width_abi_and_oversized_artifacts() {
 
 #[test]
 fn identity_success_does_not_bypass_actual_dense_output_bounds() {
-    let generation = Generation::new(3).unwrap();
-    let (bytes, spec) = artifact(generation, identity(generation, 5).encoder_digest());
+    let generation = Generation::new(/*value*/ 3).unwrap();
+    let (bytes, spec) = artifact(
+        generation,
+        identity(generation, /*width*/ 5).encoder_digest(),
+    );
     let mut port = FrozenCellActionHeadV1::from_activation_identity_bytes(&bytes, spec).unwrap();
     let mut input = request(port.binding());
     input.input_q24[2] = 8 * Q; // Value becomes 8Q + Q/4, outside head bounds.

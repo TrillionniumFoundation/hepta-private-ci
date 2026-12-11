@@ -34,7 +34,7 @@ impl SharedEncoderDriver for Identity {
 fn base(calls: &Arc<AtomicUsize>) -> SharedEncoderOwnerV1<Identity> {
     SharedEncoderOwnerV1::new(
         Digest32::of_bytes(b"actual-identity-vector-driver"),
-        Generation::new(2).unwrap(),
+        Generation::new(/*value*/ 2).unwrap(),
         Identity {
             calls: calls.clone(),
         },
@@ -116,7 +116,9 @@ fn real_cold_upstream_relu_feeds_the_original_downstream_head() {
         Some(upstream.head_digest())
     );
     let digest = driver.binding().encoder_digest;
-    let mut owner = driver.into_owner(Generation::new(3).unwrap()).unwrap();
+    let mut owner = driver
+        .into_owner(Generation::new(/*value*/ 3).unwrap())
+        .unwrap();
     let downstream = head(
         "numeric-downstream",
         digest,
@@ -157,7 +159,9 @@ fn direct_path_does_not_call_the_upstream_that_would_refuse() {
     let cell = StableId::new("downstream").unwrap();
     let direct =
         CellEdgeEncoderV1::new(base(&calls), CellEdgeSourceV1::Direct { input_width: 1 }).unwrap();
-    let mut owner = direct.into_owner(Generation::new(3).unwrap()).unwrap();
+    let mut owner = direct
+        .into_owner(Generation::new(/*value*/ 3).unwrap())
+        .unwrap();
     let batch = encode(&mut owner, &cell, vec![2 * Q]).unwrap();
     assert_eq!(batch.feature_vector_q24(), &[2 * Q]);
     assert_eq!(owner.into_driver().cost().upstream_head_attempts, 0);
@@ -169,7 +173,9 @@ fn direct_path_does_not_call_the_upstream_that_would_refuse() {
         vec![vec![8 * Q], vec![0], vec![0]],
     );
     let driver = CellEdgeEncoderV1::new(source, artifact_source(invalid_output)).unwrap();
-    let mut owner = driver.into_owner(Generation::new(3).unwrap()).unwrap();
+    let mut owner = driver
+        .into_owner(Generation::new(/*value*/ 3).unwrap())
+        .unwrap();
     assert!(encode(&mut owner, &cell, vec![2 * Q]).is_err());
     let driver = owner.into_driver();
     assert_eq!(
@@ -197,13 +203,13 @@ fn absent_mismatched_and_oversized_sources_refuse_before_encoding() {
         Err(CellEdgeError::Artifact)
     ));
     let encoder = base(&calls).encoder_digest();
-    let generation = Generation::new(2).unwrap();
+    let generation = Generation::new(/*value*/ 2).unwrap();
     let other_encoder = Digest32::of_bytes(b"another-real-encoder");
     for (encoder, generation, width, error) in [
         (other_encoder, generation, 2, CellEdgeError::Binding),
         (
             encoder,
-            Generation::new(3).unwrap(),
+            Generation::new(/*value*/ 3).unwrap(),
             2,
             CellEdgeError::Binding,
         ),
@@ -232,7 +238,9 @@ fn wrong_base_width_and_abstaining_upstream_retain_failed_call_costs() {
         vec![vec![Q, 0], vec![0; 2], vec![Q, 0]],
     );
     let driver = CellEdgeEncoderV1::new(source, artifact_source(upstream)).unwrap();
-    let mut owner = driver.into_owner(Generation::new(3).unwrap()).unwrap();
+    let mut owner = driver
+        .into_owner(Generation::new(/*value*/ 3).unwrap())
+        .unwrap();
     let cell = StableId::new("downstream").unwrap();
     for values in [vec![Q], vec![Q, 0]] {
         assert!(encode(&mut owner, &cell, values).is_err());

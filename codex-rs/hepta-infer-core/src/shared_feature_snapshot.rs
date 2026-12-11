@@ -250,7 +250,7 @@ mod tests {
     fn binding() -> FeatureSnapshotBindingV1 {
         FeatureSnapshotBindingV1 {
             sharing_scope_id: checked(StableId::new("scope:shared.1")),
-            generation: checked(Generation::new(4)),
+            generation: checked(Generation::new(/*value*/ 4)),
             fence: 11,
             encoder_digest: Digest32::of_bytes(b"encoder"),
             tokenizer_digest: Digest32::of_bytes(b"tokenizer"),
@@ -286,7 +286,7 @@ mod tests {
             Err(FeatureSnapshotError::BindingMismatch)
         ));
         changed = key.clone();
-        changed.generation = checked(Generation::new(5));
+        changed.generation = checked(Generation::new(/*value*/ 5));
         assert!(snapshot.share(&changed).is_err());
         changed = key.clone();
         changed.sharing_scope_id = checked(StableId::new("scope:other"));
@@ -389,7 +389,7 @@ mod tests {
             Err(FeatureSnapshotError::BindingMismatch)
         ));
         metadata.encoder_digest = key.encoder_digest;
-        metadata.generation = checked(Generation::new(5));
+        metadata.generation = checked(Generation::new(/*value*/ 5));
         assert!(snapshot.request_view(&key, metadata).is_err());
         metadata.generation = key.generation;
         metadata.expected_output_width = 513;

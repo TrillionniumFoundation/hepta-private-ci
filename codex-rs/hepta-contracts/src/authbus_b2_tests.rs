@@ -5,7 +5,14 @@ fn digest(label: &str) -> Sha256Digest {
 }
 
 fn subject() -> SubjectRef {
-    SubjectRef::new("tenant-b2", "workspace-b2", "agent-b2", "authbusd", 11).expect("subject")
+    SubjectRef::new(
+        "tenant-b2",
+        "workspace-b2",
+        "agent-b2",
+        "authbusd",
+        /*generation*/ 11,
+    )
+    .expect("subject")
 }
 
 fn principal() -> Principal {
@@ -276,8 +283,14 @@ fn b2_subject_epochs_and_fences_reject_stale_values() {
     assert!(admission.validate().is_err());
 
     let mut operation = operation_ref();
-    operation.subject = SubjectRef::new("tenant-b2", "workspace-b2", "agent-b2", "authbusd", 12)
-        .expect("new subject");
+    operation.subject = SubjectRef::new(
+        "tenant-b2",
+        "workspace-b2",
+        "agent-b2",
+        "authbusd",
+        /*generation*/ 12,
+    )
+    .expect("new subject");
     assert!(operation.validate().is_err());
 
     let mut session = peer_session();
@@ -298,49 +311,89 @@ fn b2_subject_epochs_and_fences_reject_stale_values() {
 fn b2_quota_reservation_cas_is_terminal_and_idempotent() {
     let held = reservation();
     assert!(
-        held.transition(0, 5, QuotaReservationState::DispatchAttempted)
-            .is_err()
+        held.transition(
+            /*expected_revision*/ 0,
+            /*authority_epoch*/ 5,
+            QuotaReservationState::DispatchAttempted
+        )
+        .is_err()
     );
     assert!(
-        held.transition(1, 4, QuotaReservationState::DispatchAttempted)
-            .is_err()
+        held.transition(
+            /*expected_revision*/ 1,
+            /*authority_epoch*/ 4,
+            QuotaReservationState::DispatchAttempted
+        )
+        .is_err()
     );
     let attempted = held
-        .transition(1, 5, QuotaReservationState::DispatchAttempted)
+        .transition(
+            /*expected_revision*/ 1,
+            /*authority_epoch*/ 5,
+            QuotaReservationState::DispatchAttempted,
+        )
         .expect("mark dispatch attempt");
     assert_eq!(attempted.revision, 2);
     assert_eq!(attempted.state, QuotaReservationState::DispatchAttempted);
     let accepted = attempted
-        .transition(2, 5, QuotaReservationState::DispatchAccepted)
+        .transition(
+            /*expected_revision*/ 2,
+            /*authority_epoch*/ 5,
+            QuotaReservationState::DispatchAccepted,
+        )
         .expect("accept dispatch");
     assert_eq!(accepted.revision, 3);
     assert_eq!(accepted.state, QuotaReservationState::DispatchAccepted);
     let partial = accepted
-        .transition(3, 5, QuotaReservationState::PartiallyConsumed)
+        .transition(
+            /*expected_revision*/ 3,
+            /*authority_epoch*/ 5,
+            QuotaReservationState::PartiallyConsumed,
+        )
         .expect("record partial consumption");
     assert_eq!(partial.revision, 4);
     assert_eq!(partial.state, QuotaReservationState::PartiallyConsumed);
     assert_eq!(
         partial
-            .transition(4, 5, QuotaReservationState::PartiallyConsumed)
+            .transition(
+                /*expected_revision*/ 4,
+                /*authority_epoch*/ 5,
+                QuotaReservationState::PartiallyConsumed
+            )
             .expect("idempotent replay"),
         partial
     );
     assert!(
         partial
-            .transition(4, 5, QuotaReservationState::Held)
+            .transition(
+                /*expected_revision*/ 4,
+                /*authority_epoch*/ 5,
+                QuotaReservationState::Held
+            )
             .is_err()
     );
 
     let uncertain = accepted
-        .transition(3, 5, QuotaReservationState::Indeterminate)
+        .transition(
+            /*expected_revision*/ 3,
+            /*authority_epoch*/ 5,
+            QuotaReservationState::Indeterminate,
+        )
         .expect("indeterminate");
     let refunded = uncertain
-        .transition(4, 5, QuotaReservationState::Refunded)
+        .transition(
+            /*expected_revision*/ 4,
+            /*authority_epoch*/ 5,
+            QuotaReservationState::Refunded,
+        )
         .expect("refund after reconciliation");
     assert!(
         refunded
-            .transition(5, 5, QuotaReservationState::Held)
+            .transition(
+                /*expected_revision*/ 5,
+                /*authority_epoch*/ 5,
+                QuotaReservationState::Held
+            )
             .is_err()
     );
 }
@@ -435,7 +488,8 @@ fn b2_quota_reservation_transition_matrix_is_closed() {
         for &to in &states {
             let mut current = reservation();
             current.state = from;
-            let result = current.transition(1, 5, to);
+            let result =
+                current.transition(/*expected_revision*/ 1, /*authority_epoch*/ 5, to);
             assert_eq!(
                 result.is_ok(),
                 from.can_transition_to(to),
@@ -471,16 +525,28 @@ fn b2_provider_status_cas_is_fail_closed() {
     let status = provider_status();
     assert!(
         status
-            .transition(2, 5, ProviderStatusKind::Degraded)
+            .transition(
+                /*expected_revision*/ 2,
+                /*authority_epoch*/ 5,
+                ProviderStatusKind::Degraded
+            )
             .is_err()
     );
     assert!(
         status
-            .transition(3, 4, ProviderStatusKind::Degraded)
+            .transition(
+                /*expected_revision*/ 3,
+                /*authority_epoch*/ 4,
+                ProviderStatusKind::Degraded
+            )
             .is_err()
     );
     let degraded = status
-        .transition(3, 5, ProviderStatusKind::Degraded)
+        .transition(
+            /*expected_revision*/ 3,
+            /*authority_epoch*/ 5,
+            ProviderStatusKind::Degraded,
+        )
         .expect("new provider observation");
     assert_eq!(degraded.revision, 4);
     assert_eq!(degraded.status, ProviderStatusKind::Degraded);

@@ -28,7 +28,7 @@ impl SharedEncoderDriver for IdentityEncoder {
 
 fn parent() -> TestResult<CellHeadV1> {
     let cell = StableId::new("cell:retained")?;
-    let generation = Generation::new(1)?;
+    let generation = Generation::new(/*value*/ 1)?;
     let encoder = Digest32::of_bytes(b"retention-test-identity");
     let weights = vec![Q, 0, 0];
     let bias = vec![0, 0, Q / 2];

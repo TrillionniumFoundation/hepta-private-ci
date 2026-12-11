@@ -115,7 +115,7 @@ fn publish_request(service: &LearningArtifactOwnerService) -> LearningArtifactPu
         service.withdrawal_registry(),
         service.withdrawal_registry().head_digest(),
         manifest(),
-        20,
+        /*now*/ 20,
     )
     .fixture("admission");
     let preview = ArtifactPublicationTransactionV1::begin(
@@ -124,13 +124,13 @@ fn publish_request(service: &LearningArtifactOwnerService) -> LearningArtifactPu
         service.withdrawal_registry(),
         service.registry(),
         predecessor,
-        20,
+        /*now*/ 20,
     )
     .fixture("preview");
     let mut staged = service.registry().clone();
     service
         .host
-        .stage_compatibility_registration(&preview, &mut staged, 20)
+        .stage_compatibility_registration(&preview, &mut staged, /*now*/ 20)
         .fixture("preview registration");
     let mut signed = SignedCurrentArtifactHeadV1 {
         withdrawal_scope_digest: service
@@ -191,7 +191,7 @@ fn named_owner_service_publishes_retries_and_reopens_from_current_head() {
         receipt
     );
     let current_view = service
-        .current_registry_view(20)
+        .current_registry_view(/*now*/ 20)
         .fixture("authenticated current view");
     assert_eq!(
         current_view.receipt().head_digest,
@@ -199,7 +199,7 @@ fn named_owner_service_publishes_retries_and_reopens_from_current_head() {
     );
     assert!(!current_view.witness_digest().is_zero());
     assert!(!current_view.trust_digest().is_zero());
-    assert_eq!(service.status(20).terminal_replays, 1);
+    assert_eq!(service.status(/*now*/ 20).terminal_replays, 1);
     config.required_current_head = Some(request.signed_current_head);
     config.now = 21;
     drop(service);
@@ -211,7 +211,7 @@ fn named_owner_service_publishes_retries_and_reopens_from_current_head() {
     assert!(reopened.recovery_required().is_none());
     assert_eq!(
         reopened
-            .current_registry_view(21)
+            .current_registry_view(/*now*/ 21)
             .fixture("reopened current view")
             .receipt()
             .head_digest,
@@ -232,7 +232,7 @@ fn owner_service_bad_signature_has_no_durable_side_effect() {
         Err(LearningArtifactOwnerServiceError::RequestMismatch)
     ));
     assert_no_publication_files(&directory);
-    assert!(service.status(20).ready);
+    assert!(service.status(/*now*/ 20).ready);
     service
         .publish(valid)
         .fixture("valid request after rejection");
@@ -308,8 +308,8 @@ fn owner_service_shutdown_closes_admission_without_losing_fence() {
     let mut service = LearningArtifactOwnerService::open(config.clone()).fixture("service");
     let request = publish_request(&service);
     service.begin_shutdown();
-    assert!(!service.status(20).ready);
-    assert!(service.status(20).draining);
+    assert!(!service.status(/*now*/ 20).ready);
+    assert!(service.status(/*now*/ 20).draining);
     assert!(matches!(
         service.publish(request),
         Err(LearningArtifactOwnerServiceError::ShuttingDown)
@@ -322,7 +322,7 @@ fn owner_service_shutdown_closes_admission_without_losing_fence() {
     ));
     drop(service);
     let reopened = LearningArtifactOwnerService::open(config).fixture("reopen after drain");
-    assert!(reopened.status(21).ready);
+    assert!(reopened.status(/*now*/ 21).ready);
 }
 
 #[test]
@@ -339,7 +339,7 @@ fn owner_service_refuses_new_id_after_corrupt_checkpoint() {
             service.withdrawal_registry(),
             service.registry(),
             request.expected_registry_predecessor_head,
-            20,
+            /*now*/ 20,
         )
         .fixture("prepare");
     let path = fs::read_dir(directory.path().join("transactions"))
@@ -350,7 +350,7 @@ fn owner_service_refuses_new_id_after_corrupt_checkpoint() {
         .path();
     fs::write(path, b"invalid checkpoint\n").fixture("inject corrupt checkpoint");
     assert!(service.publish(request.clone()).is_err());
-    assert!(!service.status(20).ready);
+    assert!(!service.status(/*now*/ 20).ready);
     let mut other = request;
     other.operation_id = id("different-operation");
     assert!(matches!(
@@ -387,7 +387,7 @@ fn owner_service_rotation_resumes_without_recreating_prepared() {
             service.withdrawal_registry(),
             service.registry(),
             request.expected_registry_predecessor_head,
-            20,
+            /*now*/ 20,
         )
         .fixture("prepare under original lease");
     drop(service);
@@ -413,7 +413,7 @@ fn owner_service_rotation_resumes_without_recreating_prepared() {
         reopened.publish(request).fixture("replay after rotation"),
         receipt
     );
-    assert!(reopened.status(21).ready);
+    assert!(reopened.status(/*now*/ 21).ready);
 }
 
 #[test]
@@ -501,9 +501,9 @@ fn owner_service_reopens_registry_before_resuming_publication() {
 fn owner_service_readiness_requires_a_live_writer_lease() {
     let directory = artifact_test_dir();
     let service = LearningArtifactOwnerService::open(configuration(&directory)).fixture("service");
-    assert!(service.status(20).ready);
-    assert!(!service.status(19).ready);
-    assert!(!service.status(1_001).ready);
+    assert!(service.status(/*now*/ 20).ready);
+    assert!(!service.status(/*now*/ 19).ready);
+    assert!(!service.status(/*now*/ 1_001).ready);
 }
 
 #[test]
@@ -703,7 +703,7 @@ fn uncertain_withdrawal_persistence_fences_use_until_exact_reconciliation() {
         .publish(request.clone())
         .fixture("initial publication");
     let view = owner
-        .current_registry_view(20)
+        .current_registry_view(/*now*/ 20)
         .fixture("initial owner view");
 
     let floor = root.path().join("writer/withdrawal-floor-v1");
@@ -714,13 +714,13 @@ fn uncertain_withdrawal_persistence_fences_use_until_exact_reconciliation() {
         owner.withdrawal_registry().head_digest(),
         next.head_digest()
     );
-    assert!(!owner.status(20).ready);
+    assert!(!owner.status(/*now*/ 20).ready);
     assert!(matches!(
-        owner.current_registry_view(20),
+        owner.current_registry_view(/*now*/ 20),
         Err(LearningArtifactOwnerServiceError::WithdrawalDurabilityUnknown)
     ));
     assert!(matches!(
-        owner.revalidate_current_registry_view(&view, 20),
+        owner.revalidate_current_registry_view(&view, /*now*/ 20),
         Err(LearningArtifactOwnerServiceError::WithdrawalDurabilityUnknown)
     ));
     assert!(matches!(
@@ -732,8 +732,8 @@ fn uncertain_withdrawal_persistence_fences_use_until_exact_reconciliation() {
     owner
         .install_withdrawal_frontier(next)
         .fixture("exact retry");
-    assert!(owner.status(20).ready);
+    assert!(owner.status(/*now*/ 20).ready);
     owner
-        .revalidate_current_registry_view(&view, 20)
+        .revalidate_current_registry_view(&view, /*now*/ 20)
         .fixture("revalidate after the durable retry");
 }

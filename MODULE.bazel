@@ -357,6 +357,14 @@ crate.from_cargo(
 bazel_dep(name = "zstd", version = "1.5.7")
 
 crate.annotation(
+    # The pinned lint nightly predates the stable MaybeUninit slice accessors.
+    # Preserve their checked-slice behavior without changing the lint compiler.
+    crate = "rama-core",
+    patch_args = ["-p1"],
+    patches = ["//patches:rama_core_maybe_uninit_slice.patch"],
+    repositories = ["crates"],
+)
+crate.annotation(
     # The Windows lint toolchain cannot reliably materialize blake3's native x86 assembly archives.
     crate = "blake3",
     crate_features_select = {

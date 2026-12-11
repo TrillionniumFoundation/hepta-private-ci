@@ -71,7 +71,11 @@ fn action_only_artifact_does_not_turn_legacy_statistics_into_an_action_only_cert
             AuthorityPosture::DENY_ALL,
         )
     );
-    assert!(zero_bound.gap_upper_bound.is_at_most(0, 0));
+    assert!(
+        zero_bound
+            .gap_upper_bound
+            .is_at_most(/*mantissa*/ 0, /*binary_exponent*/ 0)
+    );
     assert_ne!(zero_bound.profile, action_fit.receipt().objective_profile);
 
     let mut varying_value_targets = zero_value_targets;
@@ -95,7 +99,11 @@ fn action_only_artifact_does_not_turn_legacy_statistics_into_an_action_only_cert
     );
     assert_eq!(varying_bound.trained_outputs, parent.action_width() + 1);
     assert_eq!(varying_bound.authority, AuthorityPosture::DENY_ALL);
-    assert!(!varying_bound.gap_upper_bound.is_at_most(0, 0));
+    assert!(
+        !varying_bound
+            .gap_upper_bound
+            .is_at_most(/*mantissa*/ 0, /*binary_exponent*/ 0)
+    );
     assert_eq!(candidate.to_bytes()?, bytes);
     Ok(())
 }

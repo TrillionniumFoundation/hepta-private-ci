@@ -98,7 +98,7 @@ fn resource_axis(name: &str, class: ConstraintClass) -> ObjectiveResourceAxisPro
 fn objective_profile() -> ObjectiveAdmissionProfileV1 {
     ObjectiveAdmissionProfileV1 {
         profile_id: id("objective.profile.readonly.v1"),
-        profile_revision: revision(1),
+        profile_revision: revision(/*value*/ 1),
         expected_input_schema_digest: digest("schema-v1"),
         expected_normalization_profile_digest: digest("normalization-v1"),
         principal_scope_digest: digest("principal-scope"),
@@ -182,7 +182,7 @@ fn objective_profile() -> ObjectiveAdmissionProfileV1 {
             abstention_axis: id("risk.abstention.value"),
             abstention_rules: vec![ObjectiveAbstentionRuleProfileV1 {
                 source_rule: "ask".to_string(),
-                value: FixedQ32::from_raw(1),
+                value: FixedQ32::from_raw(/*raw*/ 1),
             }],
         },
     }
@@ -269,7 +269,7 @@ fn objective_context(
     envelope: &ObjectiveSourceEnvelopeV1,
 ) -> ObjectiveAdmissionContextV1 {
     ObjectiveAdmissionContextV1 {
-        revision: revision(7),
+        revision: revision(/*value*/ 7),
         now_unix_micros: NOW_MICROS,
         selected_profile_digest: must(profile.digest()),
         source_authentication: ObjectiveSourceAuthenticationV1::Principal {
@@ -281,10 +281,10 @@ fn objective_context(
 
 fn cognitive_snapshot() -> CognitiveSnapshot {
     must(build_snapshot(
-        generation(1),
+        generation(/*value*/ 1),
         vec![MemoryRecord {
             record_id: id("memory.fact.001"),
-            revision: revision(1),
+            revision: revision(/*value*/ 1),
             kind: MemoryKind::Fact,
             content_digest: digest("remembered-fact"),
             predecessor_digest: None,

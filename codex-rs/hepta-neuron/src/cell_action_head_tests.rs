@@ -60,7 +60,7 @@ impl Fixture {
     fn new(uncertainty: i64) -> Self {
         let cell = StableId::new("decide-cell").unwrap();
         let encoder = Digest32::of_bytes(b"actual-two-coordinate-projection");
-        let generation = Generation::new(3).unwrap();
+        let generation = Generation::new(/*value*/ 3).unwrap();
         let weights = vec![Q, 0, 0, Q, Q, Q, 0, 0];
         let bias = vec![0, 0, 0, uncertainty];
         let digest = canonical_cell_head_digest_v1(

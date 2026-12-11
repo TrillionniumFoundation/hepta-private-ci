@@ -51,7 +51,7 @@ fn fixture(
     threshold: i64,
 ) -> TestResult<Fixture> {
     let cell = StableId::new("cell:local-partition")?;
-    let generation = Generation::new(7)?;
+    let generation = Generation::new(/*value*/ 7)?;
     let encoder = Digest32::of_bytes(b"authored numeric identity encoder");
     let head = CellHeadV1::new(
         cell.clone(),
@@ -121,7 +121,7 @@ fn uneven_ranges_and_final_signed_truncation_match_the_original_kernel() -> Test
         for (i, weight) in weights[..width].iter_mut().enumerate() {
             *weight = (i as i64 + 1) * Q;
         }
-        let f = fixture(values.clone(), weights, vec![0; 4], 0)?;
+        let f = fixture(values.clone(), weights, vec![0; 4], /*threshold*/ 0)?;
         parity(&f)?;
         assert_eq!(
             f.head.evaluate(&f.batch)?.action_logits_q24[0],
@@ -131,11 +131,11 @@ fn uneven_ranges_and_final_signed_truncation_match_the_original_kernel() -> Test
     for sign in [-1, 1] {
         let mut weights = vec![0; 16];
         weights[..4].fill(sign * (Q - 1));
-        let f = fixture(vec![1; 4], weights, vec![0; 4], 0)?;
+        let f = fixture(vec![1; 4], weights, vec![0; 4], /*threshold*/ 0)?;
         parity(&f)?;
         assert_eq!(
             f.head
-                .evaluate_partitioned_local_v1(&f.batch, 4)?
+                .evaluate_partitioned_local_v1(&f.batch, /*partitions*/ 4)?
                 .action_logits_q24[0],
             sign * 3
         );
@@ -149,8 +149,20 @@ fn large_unrounded_partials_cancel_without_i64_or_output_clamping() -> TestResul
     let mut weights = vec![0; 4 * width];
     weights[..width / 2].fill(M);
     weights[width / 2..width].fill(-M);
-    let f = fixture(vec![M; width], weights, vec![M, -M, 0, 0], 0)?;
-    let partial = accumulate(&f.head, f.batch.feature_vector_q24(), 0, 0, 0, width / 4)?;
+    let f = fixture(
+        vec![M; width],
+        weights,
+        vec![M, -M, 0, 0],
+        /*threshold*/ 0,
+    )?;
+    let partial = accumulate(
+        &f.head,
+        f.batch.feature_vector_q24(),
+        /*row*/ 0,
+        /*slot*/ 0,
+        /*start*/ 0,
+        width / 4,
+    )?;
     assert_eq!(
         partial.sum,
         i128::from(M) * CELL_HEAD_Q24_SCALE + 1024 * i128::from(M) * i128::from(M)
@@ -169,7 +181,9 @@ fn bias_all_output_rows_and_abstain_boundaries_are_preserved() -> TestResult {
     for threshold in [M, M - 1] {
         let f = fixture(vec![0; 4], vec![0; 16], vec![M, -M, M, M], threshold)?;
         parity(&f)?;
-        let output = f.head.evaluate_partitioned_local_v1(&f.batch, 4)?;
+        let output = f
+            .head
+            .evaluate_partitioned_local_v1(&f.batch, /*partitions*/ 4)?;
         assert_eq!(output.action_logits_q24.as_ref(), &[M, -M]);
         assert_eq!(
             (output.value_q24, output.uncertainty_q24, output.abstain),
@@ -188,13 +202,18 @@ fn bias_all_output_rows_and_abstain_boundaries_are_preserved() -> TestResult {
         );
         parity(&f)?;
     }
-    let negative = fixture(vec![0; 4], vec![0; 16], vec![0, 0, 0, -1], 0)?;
+    let negative = fixture(
+        vec![0; 4],
+        vec![0; 16],
+        vec![0, 0, 0, -1],
+        /*threshold*/ 0,
+    )?;
     assert_eq!(
         negative.head.evaluate(&negative.batch),
         Err(CellHeadError::OutputRangeViolation)
     );
     parity(&negative)?;
-    let wide = fixture(vec![0; 4], vec![0; 72], vec![1; 18], 1)?;
+    let wide = fixture(vec![0; 4], vec![0; 72], vec![1; 18], /*threshold*/ 1)?;
     parity(&wide)?;
     assert_eq!(wide.head.evaluate(&wide.batch)?.action_logits_q24.len(), 16);
     Ok(())
@@ -202,7 +221,7 @@ fn bias_all_output_rows_and_abstain_boundaries_are_preserved() -> TestResult {
 
 #[test]
 fn original_identity_refusals_and_partition_bounds_are_preserved() -> TestResult {
-    let f = fixture(vec![1; 4], vec![0; 16], vec![0; 4], 0)?;
+    let f = fixture(vec![1; 4], vec![0; 16], vec![0; 4], /*threshold*/ 0)?;
     for (cell, generation, encoder, width, error) in [
         (
             "cell:local-partition",
@@ -237,10 +256,13 @@ fn original_identity_refusals_and_partition_bounds_are_preserved() -> TestResult
         let generation = Generation::new(generation)?;
         let weights = vec![0; 4 * width];
         let bias = vec![0; 4];
-        let digest =
-            canonical_cell_head_digest_v1(&cell, generation, encoder, width, 2, &weights, &bias, 0);
+        let digest = canonical_cell_head_digest_v1(
+            &cell, generation, encoder, width, /*action_width*/ 2, &weights, &bias,
+            /*abstain_threshold_q24*/ 0,
+        );
         let head = CellHeadV1::new(
-            cell, generation, encoder, digest, width, 2, weights, bias, 0,
+            cell, generation, encoder, digest, width, /*action_width*/ 2, weights, bias,
+            /*abstain_threshold_q24*/ 0,
         )?;
         assert_eq!(head.evaluate(&f.batch), Err(error.clone()));
         for k in [1, 2, 4] {
@@ -256,9 +278,11 @@ fn original_identity_refusals_and_partition_bounds_are_preserved() -> TestResult
             Err(CellHeadPartitionErrorV1::InvalidPartitionCount(k))
         );
     }
-    let narrow = fixture(vec![0; 2], vec![0; 8], vec![0; 4], 0)?;
+    let narrow = fixture(vec![0; 2], vec![0; 8], vec![0; 4], /*threshold*/ 0)?;
     assert_eq!(
-        narrow.head.evaluate_partitioned_local_v1(&narrow.batch, 4),
+        narrow
+            .head
+            .evaluate_partitioned_local_v1(&narrow.batch, /*partitions*/ 4),
         Err(CellHeadPartitionErrorV1::InvalidPartitionCount(4))
     );
     assert_eq!(f.forwards.load(Ordering::SeqCst), 1);
@@ -267,10 +291,31 @@ fn original_identity_refusals_and_partition_bounds_are_preserved() -> TestResult
 
 #[test]
 fn local_reduction_requires_every_exact_range_and_slot_once() -> TestResult {
-    let f = fixture(vec![1; 4], vec![1; 16], vec![0; 4], 0)?;
-    let first = accumulate(&f.head, f.batch.feature_vector_q24(), 0, 0, 0, 2)?;
-    let second = accumulate(&f.head, f.batch.feature_vector_q24(), 0, 1, 2, 4)?;
-    assert_eq!(reduce_partials(4, 2, &[first.clone(), second.clone()])?, 4);
+    let f = fixture(vec![1; 4], vec![1; 16], vec![0; 4], /*threshold*/ 0)?;
+    let first = accumulate(
+        &f.head,
+        f.batch.feature_vector_q24(),
+        /*row*/ 0,
+        /*slot*/ 0,
+        /*start*/ 0,
+        /*end*/ 2,
+    )?;
+    let second = accumulate(
+        &f.head,
+        f.batch.feature_vector_q24(),
+        /*row*/ 0,
+        /*slot*/ 1,
+        /*start*/ 2,
+        /*end*/ 4,
+    )?;
+    assert_eq!(
+        reduce_partials(
+            /*width*/ 4,
+            /*partitions*/ 2,
+            &[first.clone(), second.clone()]
+        )?,
+        4
+    );
     let mut overlap = second.clone();
     overlap.start = 1;
     let mut gap = second.clone();
@@ -283,7 +328,7 @@ fn local_reduction_requires_every_exact_range_and_slot_once() -> TestResult {
         vec![first, gap],
     ] {
         assert_eq!(
-            reduce_partials(4, 2, &parts),
+            reduce_partials(/*width*/ 4, /*partitions*/ 2, &parts),
             Err(CellHeadPartitionErrorV1::IncompleteCoverage)
         );
     }
@@ -294,16 +339,21 @@ fn local_reduction_requires_every_exact_range_and_slot_once() -> TestResult {
 fn typed_constructor_limits_required_by_the_prefix_proof_remain_active() -> TestResult {
     let mut weights = vec![0; 16];
     weights[0] = M + 1;
-    let parameter = fixture(vec![0; 4], weights, vec![0; 4], 0)
+    let parameter = fixture(vec![0; 4], weights, vec![0; 4], /*threshold*/ 0)
         .err()
         .ok_or("expected parameter refusal")?;
     assert_eq!(
         parameter.downcast_ref::<CellHeadError>(),
         Some(&CellHeadError::ParameterRangeViolation)
     );
-    let input = fixture(vec![M + 1; 4], vec![0; 16], vec![0; 4], 0)
-        .err()
-        .ok_or("expected input refusal")?;
+    let input = fixture(
+        vec![M + 1; 4],
+        vec![0; 16],
+        vec![0; 4],
+        /*threshold*/ 0,
+    )
+    .err()
+    .ok_or("expected input refusal")?;
     assert_eq!(
         input.downcast_ref::<SharedEncoderError>(),
         Some(&SharedEncoderError::InputRangeViolation)

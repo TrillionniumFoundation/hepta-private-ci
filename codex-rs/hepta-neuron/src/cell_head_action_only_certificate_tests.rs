@@ -33,8 +33,8 @@ fn cold_parameters(
 
 fn two_rows(head: &CellHeadV1) -> TestResult<Vec<CellHeadFitSampleV1>> {
     Ok(vec![
-        sample(head, 30, [-Q, 0], vec![Q, 0])?,
-        sample(head, 31, [Q, 0], vec![0, Q])?,
+        sample(head, /*id*/ 30, [-Q, 0], vec![Q, 0])?,
+        sample(head, /*id*/ 31, [Q, 0], vec![0, Q])?,
     ])
 }
 
@@ -94,7 +94,11 @@ fn same_cold_artifact_has_distinct_action_and_full_target_certificates() -> Test
     let full_fit = full_stats.fit(f.parent.head(), &plan)?;
     assert_eq!(full_fit.artifact().to_bytes()?, cold.to_bytes()?);
     let full_zero = full_stats.certify_affine_gap(&cold, 2 * Q as u64)?;
-    assert!(full_zero.gap_upper_bound.is_at_most(0, 0));
+    assert!(
+        full_zero
+            .gap_upper_bound
+            .is_at_most(/*mantissa*/ 0, /*binary_exponent*/ 0)
+    );
     assert_ne!(full_zero.profile, action.profile);
     assert_ne!(full_zero.statistics_digest, action.statistics_digest);
     assert_ne!(
@@ -180,7 +184,7 @@ fn exact_tick_bound_and_frozen_tail_checks_apply_to_real_cold_candidate_bytes() 
         Err(CellHeadRidgeError::Binding)
     );
     assert_eq!(
-        stats.certify_affine_gap(&tick, 0),
+        stats.certify_affine_gap(&tick, /*ridge_q24*/ 0),
         Err(CellHeadRidgeError::Plan)
     );
     Ok(())

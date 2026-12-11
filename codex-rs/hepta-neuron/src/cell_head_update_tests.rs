@@ -65,7 +65,7 @@ impl Fixture {
         let mut definition = definition();
         let feature_space = canonical_shared_encoder_space_digest_v1(&definition.runtime)?;
         let cell = id("cell");
-        let generation = Generation::new(1)?;
+        let generation = Generation::new(/*value*/ 1)?;
         let weights = vec![0; 6];
         let bias = vec![0, 0, Q / 2];
         let digest = canonical_cell_head_digest_v1(
