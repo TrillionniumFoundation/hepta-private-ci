@@ -5,9 +5,11 @@
 use std::fmt;
 
 use codex_extension_api::ExtensionRegistryBuilder;
+use codex_extension_api::ModelProviderExactTokenizerHost;
 
 mod context_runtime_v2;
 mod legacy;
+mod provider_bound;
 
 pub use context_runtime_v2::ContextCompilerRuntimeAttachmentMetadataV2;
 pub use context_runtime_v2::ContextCompilerRuntimeAttachmentV2;
@@ -70,6 +72,42 @@ impl PromptRuntimeHost {
         legacy::PromptRuntimeHost::new(capability_id, prepare, dispatch, record).map(|host| Self {
             inner: PromptRuntimeHostInner::Legacy(host),
         })
+    }
+
+    pub fn new_provider_bound<P, D, R>(
+        capability_id: impl Into<String>,
+        prepare: P,
+        dispatch: D,
+        record: R,
+        exact_tokenizer: ModelProviderExactTokenizerHost,
+    ) -> Result<Self, PromptRuntimeError>
+    where
+        P: Fn(PromptRuntimePrepareRequest) -> PromptRuntimePrepareFuture + Send + Sync + 'static,
+        D: Fn(PromptRuntimeDispatchRecordV1) -> PromptRuntimeDispatchFuture + Send + Sync + 'static,
+        R: Fn(PromptRuntimeTerminalRecordV1) -> PromptRuntimeRecordFuture + Send + Sync + 'static,
+    {
+        legacy::PromptRuntimeHost::new_provider_bound(
+            capability_id, prepare, dispatch, record, exact_tokenizer,
+        ).map(|host| Self { inner: PromptRuntimeHostInner::Legacy(host) })
+    }
+
+    #[must_use]
+    pub fn with_exact_tokenizer(mut self, exact_tokenizer: ModelProviderExactTokenizerHost) -> Self {
+        self.inner = match self.inner {
+            PromptRuntimeHostInner::Legacy(host) =>
+                PromptRuntimeHostInner::Legacy(host.with_exact_tokenizer(exact_tokenizer)),
+            PromptRuntimeHostInner::ContextCompilerV2(host) =>
+                PromptRuntimeHostInner::ContextCompilerV2(host.with_exact_tokenizer(exact_tokenizer)),
+        };
+        self
+    }
+
+    #[must_use]
+    pub fn exact_tokenizer_capability_id(&self) -> Option<&str> {
+        match &self.inner {
+            PromptRuntimeHostInner::Legacy(host) => host.exact_tokenizer_capability_id(),
+            PromptRuntimeHostInner::ContextCompilerV2(host) => host.exact_tokenizer_capability_id(),
+        }
     }
 
     #[must_use]

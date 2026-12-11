@@ -9,6 +9,7 @@ use std::future::Future;
 use std::pin::Pin;
 use std::sync::Arc;
 
+use codex_extension_api::ModelProviderExactTokenizerHost;
 use codex_extension_api::ModelProviderSha256Digest;
 use codex_hepta_contracts::ProviderInvocationIntent;
 use codex_hepta_contracts::ProviderInvocationReceipt;
@@ -408,6 +409,7 @@ pub struct ContextCompilerRuntimeHostV2 {
     final_use: Arc<FinalUseFn>,
     dispatch: Arc<DispatchFn>,
     record: Arc<RecordFn>,
+    exact_tokenizer: Option<ModelProviderExactTokenizerHost>,
 }
 
 impl ContextCompilerRuntimeHostV2 {
@@ -449,7 +451,17 @@ impl ContextCompilerRuntimeHostV2 {
             final_use: Arc::new(final_use),
             dispatch: Arc::new(dispatch),
             record: Arc::new(record),
+            exact_tokenizer: None,
         })
+    }
+
+    pub(crate) fn with_exact_tokenizer(mut self, exact_tokenizer: ModelProviderExactTokenizerHost) -> Self {
+        self.exact_tokenizer = Some(exact_tokenizer);
+        self
+    }
+
+    pub(crate) fn exact_tokenizer_capability_id(&self) -> Option<&str> {
+        self.exact_tokenizer.as_ref().map(ModelProviderExactTokenizerHost::capability_id)
     }
 
     async fn prepare(
@@ -497,6 +509,7 @@ impl PartialEq for ContextCompilerRuntimeHostV2 {
             && Arc::ptr_eq(&self.final_use, &other.final_use)
             && Arc::ptr_eq(&self.dispatch, &other.dispatch)
             && Arc::ptr_eq(&self.record, &other.record)
+            && self.exact_tokenizer == other.exact_tokenizer
     }
 }
 

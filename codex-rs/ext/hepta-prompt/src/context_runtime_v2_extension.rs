@@ -1,3 +1,4 @@
+use crate::provider_bound;
 use super::ContextCompilerRuntimeAttachmentMetadataV2;
 use super::ContextCompilerRuntimeDispatchV2;
 use super::ContextCompilerRuntimeFinalUseV2;
@@ -5,6 +6,10 @@ use super::ContextCompilerRuntimeHostErrorV2;
 use super::ContextCompilerRuntimeHostV2;
 use super::ContextCompilerRuntimePrepareRequestV2;
 use super::ContextCompilerRuntimeTerminalV2;
+use codex_extension_api::ContextContributor;
+use codex_extension_api::ExtensionFuture;
+use codex_extension_api::PromptFragment;
+use codex_extension_api::TurnContextContributionInput;
 use codex_extension_api::EphemeralModelInputContext;
 use codex_extension_api::EphemeralModelInputContributor;
 use codex_extension_api::EphemeralModelInputFinalUseGuard;
@@ -57,6 +62,21 @@ struct ContextCompilerRuntimeTurnStateV2 {
 #[derive(Clone)]
 struct ContextCompilerRuntimeExtensionV2 {
     host: ContextCompilerRuntimeHostV2,
+}
+
+impl ContextContributor for ContextCompilerRuntimeExtensionV2 {
+    fn contribute_turn_context<'a>(
+        &'a self,
+        input: TurnContextContributionInput<'a>,
+    ) -> ExtensionFuture<'a, Vec<PromptFragment>> {
+        Box::pin(async move {
+            // Core captures the tokenizer before physical-send input preparation.
+            if let Some(tokenizer) = &self.host.exact_tokenizer {
+                provider_bound::install_turn_tokenizer(input.turn_store, tokenizer);
+            }
+            Vec::new()
+        })
+    }
 }
 
 impl EphemeralModelInputContributor for ContextCompilerRuntimeExtensionV2 {
@@ -231,6 +251,11 @@ impl ModelProviderPolicyContributor for ContextCompilerRuntimeExtensionV2 {
                     lease: Box::new(ContextCompilerNoopLeaseV2),
                 });
             }
+            if let Some(tokenizer) = &self.host.exact_tokenizer
+                && let Some(blocked) = provider_bound::check_tokenization(&input, tokenizer)
+            {
+                return Ok(blocked);
+            }
             let state = input
                 .turn_store
                 .get_or_init(ContextCompilerRuntimeTurnStateV2::default);
@@ -319,6 +344,9 @@ pub(crate) fn install_context_compiler_runtime_v2<C: Sync>(
     host: ContextCompilerRuntimeHostV2,
 ) {
     let extension = Arc::new(ContextCompilerRuntimeExtensionV2 { host });
+    if extension.host.exact_tokenizer.is_some() {
+        builder.prompt_contributor(extension.clone());
+    }
     builder.ephemeral_model_input_contributor(extension.clone());
     builder.model_provider_policy_contributor(extension);
 }
@@ -478,3 +506,7 @@ fn policy_error(error: ContextCompilerRuntimeHostErrorV2) -> ModelProviderPolicy
 #[cfg(test)]
 #[path = "context_runtime_v2_extension_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "context_runtime_v2_tokenizer_tests.rs"]
+mod tokenizer_tests;
