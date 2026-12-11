@@ -204,6 +204,13 @@ pub struct AppServerModelDriver {
     observation_owner: Option<Arc<NativeTurnObservationOwnerV1>>,
 }
 
+struct NativeRunRequest<'a> {
+    request_id: &'a str,
+    prompt: String,
+    context_query: Option<String>,
+    intelligence: Option<&'a NativeIntelligenceRunBinding>,
+}
+
 #[derive(Clone)]
 struct CodexTurnBinding {
     intent: CodexOperationIntent,
@@ -485,13 +492,16 @@ impl AppServerModelDriver {
     async fn run_once(
         &self,
         control: &mut DurableInferenceControl,
-        request_id: &str,
-        prompt: String,
-        context_query: Option<String>,
-        intelligence: Option<&NativeIntelligenceRunBinding>,
+        request: NativeRunRequest<'_>,
         cancellation: &CancellationToken,
         pending_capture: &mut Option<PendingNativeTurn>,
     ) -> Result<NativeRunOutput> {
+        let NativeRunRequest {
+            request_id,
+            prompt,
+            context_query,
+            intelligence,
+        } = request;
         if prompt.is_empty() || prompt.len() > MAX_PROMPT_BYTES {
             return Err("prompt must contain 1..32768 bytes".into());
         }
