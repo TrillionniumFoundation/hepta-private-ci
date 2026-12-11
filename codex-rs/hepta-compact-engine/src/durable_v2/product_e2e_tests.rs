@@ -1,4 +1,6 @@
 use std::collections::BTreeMap;
+use std::path::Path;
+use std::time::Instant;
 
 use codex_hepta_cognitive_types::CognitiveSnapshot;
 use codex_hepta_cognitive_types::MemoryKind;
@@ -443,6 +445,120 @@ pub(super) fn sealed_publication(
 
 fn database_url(temp: &TempDir) -> String {
     format!("sqlite://{}", temp.path().join("product-e2e.db").display())
+}
+
+#[tokio::test]
+#[ignore = "opt-in full durable publication and cold reopen profile"]
+async fn full_publication_reopen_profile() {
+    const SAMPLES: usize = 16;
+    let initial_rss = profile_peak_rss_kib();
+    let mut publishes = [0; SAMPLES];
+    let mut reopens = [0; SAMPLES];
+    let mut total_payload_bytes = 0;
+    let mut total_archive_bytes = 0;
+    let mut database_growth = 0;
+    let mut wal_growth = 0;
+
+    for offset in 0..SAMPLES {
+        let owner = id(&format!("agent:full-profile:{offset}"));
+        let fixture = ProductTrustFixture::new(&owner);
+        let temp = TempDir::new().expect("profile temporary directory");
+        let url = database_url(&temp);
+        let database = temp.path().join("product-e2e.db");
+        let wal = temp.path().join("product-e2e.db-wal");
+        let now = NOW + offset as u64;
+        let root_key = fixture.root.verifying_key().to_bytes();
+        let publication = sealed_publication(
+            &fixture,
+            &["memory:profile:a", "memory:profile:b"],
+            1,
+            1,
+            None,
+            "full-profile",
+        );
+        let checkpoint = publication.candidate().checkpoint().checkpoint_digest;
+        let coordinator = MemoryCheckpointCoordinatorV2::open(
+            &url,
+            owner.as_str(),
+            root_key,
+            &fixture.manifest_bytes,
+            "lease:full-profile",
+            1,
+            NOW + 600,
+            now,
+        )
+        .await
+        .expect("open profile owner");
+        let database_before = profile_file_bytes(&database);
+        let wal_before = profile_file_bytes(&wal);
+
+        let start = Instant::now();
+        let receipt = coordinator
+            .publish_verified_checkpoint("operation:full-profile", &publication, NOW + 500, now)
+            .await
+            .expect("publish profile checkpoint");
+        publishes[offset] = start.elapsed().as_micros();
+        assert_eq!(receipt.disposition, DurableCompactionDisposition::Inserted);
+        assert_eq!(receipt.checkpoint_digest, checkpoint);
+        total_payload_bytes += receipt.metrics.payload_bytes;
+        total_archive_bytes += receipt.metrics.durable_archive_bytes;
+        database_growth += profile_file_bytes(&database).saturating_sub(database_before);
+        wal_growth += profile_file_bytes(&wal).saturating_sub(wal_before);
+        drop(coordinator);
+
+        let start = Instant::now();
+        let reopened = MemoryCheckpointCoordinatorV2::open(
+            &url,
+            owner.as_str(),
+            root_key,
+            &fixture.manifest_bytes,
+            "lease:full-profile",
+            1,
+            NOW + 700,
+            now + 1,
+        )
+        .await
+        .expect("reopen profile owner");
+        let recovered = reopened
+            .recover_current_checkpoint("scope:e2e", "purpose:e2e", now + 1)
+            .await
+            .expect("recover profile checkpoint")
+            .expect("profile checkpoint exists");
+        reopens[offset] = start.elapsed().as_micros();
+        assert_eq!(recovered.checkpoint_digest(), checkpoint);
+    }
+
+    publishes.sort_unstable();
+    reopens.sort_unstable();
+    let ranks = [50_usize, 95, 99].map(|percentile| (SAMPLES * percentile).div_ceil(100) - 1);
+    let publish_micros = ranks.map(|rank| publishes[rank]);
+    let cold_reopen_micros = ranks.map(|rank| reopens[rank]);
+    let final_rss = profile_peak_rss_kib();
+    println!(
+        "COMPACTION_FULL_PROFILE samples={SAMPLES} publish_p50_p95_p99_us={publish_micros:?} \
+         cold_reopen_p50_p95_p99_us={cold_reopen_micros:?} total_payload_bytes={total_payload_bytes} \
+         total_archive_bytes={total_archive_bytes} db_growth_bytes={database_growth} \
+         wal_growth_bytes={wal_growth} peak_rss_before_kib={initial_rss:?} peak_rss_after_kib={final_rss:?}"
+    );
+}
+
+fn profile_file_bytes(path: &Path) -> u64 {
+    match std::fs::metadata(path) {
+        Ok(metadata) => metadata.len(),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => 0,
+        Err(error) => panic!("read profile file size for {}: {error}", path.display()),
+    }
+}
+
+fn profile_peak_rss_kib() -> Option<u64> {
+    std::fs::read_to_string("/proc/self/status")
+        .ok()?
+        .lines()
+        .find_map(|line| line.strip_prefix("VmHWM:"))?
+        .split_whitespace()
+        .next()?
+        .parse()
+        .ok()
 }
 
 #[tokio::test]

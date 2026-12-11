@@ -19,6 +19,7 @@ use crate::durable_v2::durable::DurableCompactionOutboxEventV1;
 use crate::durable_v2::durable::PublicationFenceV2;
 use crate::durable_v2::durable::validate_text_identity;
 use crate::durable_v2::durable::verify_publication_fence;
+use crate::operational_contract::MutationFenceContextV1;
 
 pub const MEMORY_CHECKPOINT_COORDINATOR_CALLER_V2: &str = "memory.checkpoint-coordinator.v2";
 
@@ -332,17 +333,22 @@ impl MemoryCheckpointCoordinatorV2 {
             retain_source_until_unix_seconds,
             now_unix_seconds,
         )?;
+        let fence = self.publication_fence(now_unix_seconds);
+        let context = MutationFenceContextV1::new(
+            self.owner_id(),
+            fence.root_key_digest,
+            fence.manifest_digest,
+            fence.lease_token_digest,
+            fence.lease_epoch,
+            fence.now_unix_seconds,
+        )
+        .map_err(|_| CompactionCoordinatorErrorV2::Invalid("invalid publication fence context"))?;
         reserve_publication(
             &self.metadata,
-            self.owner_id(),
-            self.root_key_digest,
-            self.active_registry_digest(),
-            self.lease_token_digest,
-            self.lease_epoch,
+            &context,
             idempotency_key,
             publication,
             retain_source_until_unix_seconds,
-            now_unix_seconds,
         )
         .await?;
         let receipt = self
@@ -351,7 +357,7 @@ impl MemoryCheckpointCoordinatorV2 {
                 idempotency_key,
                 publication,
                 retain_source_until_unix_seconds,
-                self.publication_fence(now_unix_seconds),
+                fence,
             )
             .await?;
         finalize_publication(
@@ -360,7 +366,7 @@ impl MemoryCheckpointCoordinatorV2 {
             idempotency_key,
             receipt.publication_digest,
             now_unix_seconds,
-            &self.publication_fence(now_unix_seconds),
+            &fence,
         )
         .await?;
         Ok(receipt)
@@ -792,20 +798,18 @@ async fn acquire_fence_tx(
     Ok(())
 }
 
-#[allow(clippy::too_many_arguments)]
 async fn reserve_publication(
     pool: &SqlitePool,
-    owner_id: &str,
-    root: Digest32,
-    manifest: Digest32,
-    lease_token: Digest32,
-    lease_epoch: u64,
+    fence: &MutationFenceContextV1,
     idempotency_key: &str,
     publication: &VerifiedCompactionPublicationV1,
     retain_source_until: u64,
-    now: u64,
 ) -> Result<(), CompactionCoordinatorErrorV2> {
     validate_text_identity("idempotency key", idempotency_key)?;
+    let owner_id = fence.owner_id();
+    let root = fence.root_key_digest();
+    let manifest = fence.manifest_digest();
+    let now = fence.execution_now_unix_seconds();
     let mut connection = pool
         .begin_with("BEGIN IMMEDIATE")
         .await
@@ -817,8 +821,8 @@ async fn reserve_publication(
             &PublicationFenceV2 {
                 root_key_digest: root,
                 manifest_digest: manifest,
-                lease_token_digest: lease_token,
-                lease_epoch,
+                lease_token_digest: fence.lease_token_digest(),
+                lease_epoch: fence.lease_epoch(),
                 now_unix_seconds: now,
             },
         )
