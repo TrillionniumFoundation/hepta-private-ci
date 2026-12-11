@@ -1,0 +1,311 @@
+{
+  "actual_work": {
+    "Gram_block_builds": 0,
+    "PGD_49x49_matvecs": 49152,
+    "PGD_complete_updates": 16384,
+    "PGD_gradient_evaluations": 16384,
+    "PGD_matvec_logical_scalar_products": 118013952,
+    "PGD_projection_decisions": 16384,
+    "actual_source49_readout_rows": 0,
+    "all_six_exact_endpoint_certificates_computed": 6,
+    "candidate_models_written": 6,
+    "complete_original_candidate_bytes_reproduced": 3,
+    "diagnostic_constant_squared_error_terms": 55980,
+    "diagnostic_constant_surrogate_base_affine_rows": 6220,
+    "diagnostic_constant_surrogate_scalar_products": 914340,
+    "direct_norm_function_evaluations": 1,
+    "entropy_draws": 0,
+    "exact_objective_gradient_scalar_products": 1298304,
+    "exact_objective_terms": 26496,
+    "exact_surrogate_affine_dot_products": 26496,
+    "exact_surrogate_affine_scalar_products": 1298304,
+    "lost_diagnostic_constants_recomputed": 3,
+    "new_backbone_backpropagation": 0,
+    "new_backbone_forward": 0,
+    "new_oracle_DP": 0,
+    "new_policy_DP": 0,
+    "new_unstarted_algorithm_calls": 2,
+    "new_unstarted_candidate_proposals": 2,
+    "new_worlds": 0,
+    "original_archive_member_hashes": 544,
+    "original_complete_certificate_cores_reproduced": 3,
+    "retained_PGD_complete_trajectories_verified": 2,
+    "retained_PGD_updates_recorded_not_reexecuted": 32768,
+    "retained_algorithm_endpoints_reused": 4,
+    "retained_direct_endpoints_not_resolved": 2,
+    "retained_numeric_weight_words_verified": 18660,
+    "saved_KEEP_Bellman_equalities": 8688,
+    "saved_oracle_Bellman_equalities": 17376,
+    "saved_oracle_action_edge_terms": 23030,
+    "shared_symmetric_eigendecompositions": 0,
+    "states_loaded": 8688,
+    "teacher_RNE64_midpoint_checks": 18825,
+    "truncated_original_candidate_prefix_reproduced": 1
+  },
+  "arms": [
+    {
+      "algorithm_execution_origin": "RETAINED_ORIGINAL_ENDPOINT_NO_OPTIMIZER_REPLAY",
+      "arm": "FULL_RAW__DIRECT_KKT",
+      "delta_squared": {
+        "denominator_hex": "100000000000000000000000000000000",
+        "numerator_hex": "24af76e3bb39ef1de9b08a2d51ba3cc9"
+      },
+      "delta_squared_over_R0_squared_approx": 0.3733689545947961,
+      "direct_near_optimal_threshold_pass": true,
+      "global_objective_gap_upper": {
+        "denominator_hex": "16f46800f417860f9f651b86656820af9a8d9c4800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "869388a665bd2855823ea5b36da8a6564588c02198af85dc033d35c5936cb7236e36a476dcea3e57d1a1dbe5e6d3d37bbd93b0563a51ae8fb0f6189"
+      },
+      "global_objective_gap_upper_approx": 1.894336512034354e-26,
+      "model": {
+        "bytes": 384633,
+        "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/mechanical_recovery_v1/actual_v1/scientific/FULL_RAW__DIRECT_KKT/CANDIDATE_PRIVATE.MODEL.json",
+        "sha256": "c987b0590cff8d4260cbe64a28e4ceae1b69a74cc83ddef0a500f4edaeb184d6"
+      },
+      "objective_J": {
+        "denominator_hex": "f0e97749aa15db9eb97000000000000000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "1a0ee839b4640449589e0631eb6d954a10837e00e34b40470cef96df6ab036d229025ddca5679459b1ef"
+      },
+      "objective_J_approx": 0.006760309139659256,
+      "original_radius_squared": {
+        "denominator_hex": "400000000000000000000000000000000",
+        "numerator_hex": "189053baa73e6ed91862fce8a6508ba89"
+      },
+      "solver": "DIRECT_KKT",
+      "status": "VALID_ENDPOINT",
+      "teacher": "FULL_RAW"
+    },
+    {
+      "algorithm_execution_origin": "RETAINED_ORIGINAL_ENDPOINT_NO_OPTIMIZER_REPLAY",
+      "arm": "FULL_RAW__PGD_FIXED",
+      "delta_squared": {
+        "denominator_hex": "100000000000000000000000000000000",
+        "numerator_hex": "24972eda518a924487f83b93115ed4c9"
+      },
+      "delta_squared_over_R0_squared_approx": 0.3724036186091565,
+      "direct_near_optimal_threshold_pass": null,
+      "global_objective_gap_upper": {
+        "denominator_hex": "23ed101fb5c8e9635adc434174548f82e8cf0fc96d4c44dfd5bfd97e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "75aed61f77e9fa163c8a4d95c2bb4cb8fbcfc6341b2920e3adb8c27ac08e39b34388af09b3690c091ccbb73faaa69397cdc2f7ad67969693770d83f6530c85aa4d58d4201"
+      },
+      "global_objective_gap_upper_approx": 3.1239527419277324e-06,
+      "model": {
+        "bytes": 384629,
+        "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/mechanical_recovery_v1/actual_v1/scientific/FULL_RAW__PGD_FIXED/CANDIDATE_PRIVATE.MODEL.json",
+        "sha256": "625f26c919cfe5fef24f8c8d5dd227fe6444a108f422e52efb30f7680a39d1f1"
+      },
+      "objective_J": {
+        "denominator_hex": "1b1a43d1e3227581db43000000000000000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "2ee7a866599e4c222cb706ca1da2e64694e5f96c232668b2e0ef5f4bc691d3036441c242a322c325415b"
+      },
+      "objective_J_approx": 0.0067603232016406525,
+      "original_radius_squared": {
+        "denominator_hex": "400000000000000000000000000000000",
+        "numerator_hex": "189053baa73e6ed91862fce8a6508ba89"
+      },
+      "solver": "PGD_FIXED",
+      "status": "VALID_ENDPOINT",
+      "teacher": "FULL_RAW"
+    },
+    {
+      "algorithm_execution_origin": "RETAINED_ORIGINAL_ENDPOINT_NO_OPTIMIZER_REPLAY",
+      "arm": "FIXED_B_RAW__DIRECT_KKT",
+      "delta_squared": {
+        "denominator_hex": "100000000000000000000000000000000",
+        "numerator_hex": "24c2168405575511cc02394a7456fd49"
+      },
+      "delta_squared_over_R0_squared_approx": 0.3741093557927556,
+      "direct_near_optimal_threshold_pass": true,
+      "global_objective_gap_upper": {
+        "denominator_hex": "11eef140beb260bc3486fd80ff39598930bea218400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "6e00bf037f9e0ba434e31be06a4e8ea81c092b63d66c0ff69ed3416ba6f16be1735d7b7b6609e36a42334fcc029f3f9d83abd895335a56aa0ce5cec5"
+      },
+      "global_objective_gap_upper_approx": 1.9819956448946667e-26,
+      "model": {
+        "bytes": 384630,
+        "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/mechanical_recovery_v1/actual_v1/scientific/FIXED_B_RAW__DIRECT_KKT/CANDIDATE_PRIVATE.MODEL.json",
+        "sha256": "7707f357bb0b045eafd13bb33a23c88f37c207bcdd701b9fd8c779020a3ee529"
+      },
+      "objective_J": {
+        "denominator_hex": "536481e844b8cc05b65800000000000000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "988f3104bfebfb1632376edf8a3341a90d2f169b9bdfce2d1d6249d7f625d14780d63e6fd2db3fb72f7"
+      },
+      "objective_J_approx": 0.007146136190940842,
+      "original_radius_squared": {
+        "denominator_hex": "400000000000000000000000000000000",
+        "numerator_hex": "189053baa73e6ed91862fce8a6508ba89"
+      },
+      "solver": "DIRECT_KKT",
+      "status": "VALID_ENDPOINT",
+      "teacher": "FIXED_B_RAW"
+    },
+    {
+      "algorithm_execution_origin": "RETAINED_ORIGINAL_ENDPOINT_NO_OPTIMIZER_REPLAY",
+      "arm": "FIXED_B_RAW__PGD_FIXED",
+      "delta_squared": {
+        "denominator_hex": "100000000000000000000000000000000",
+        "numerator_hex": "24a8e2c13d7af827e1aaf0e1af1be4c9"
+      },
+      "delta_squared_over_R0_squared_approx": 0.3731074124062326,
+      "direct_near_optimal_threshold_pass": null,
+      "global_objective_gap_upper": {
+        "denominator_hex": "ebd5d081c8fbf1c5c850c6f73ce6beb97645478809d119616b535c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "31d9d17c48e8404ce0a135219b369b55026744cdf830b918eba8306b1ad0e7014c94c771f44caa6096a1fad7ae7fbadfac4ff48095a57c272b44f28ec3032f2b6fe2522f"
+      },
+      "global_objective_gap_upper_approx": 3.2254031853157985e-06,
+      "model": {
+        "bytes": 384630,
+        "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/mechanical_recovery_v1/actual_v1/scientific/FIXED_B_RAW__PGD_FIXED/CANDIDATE_PRIVATE.MODEL.json",
+        "sha256": "030b6682aac34690acca8e8b0255446b6b96a865142bb18f8936cf93420b2c28"
+      },
+      "objective_J": {
+        "denominator_hex": "2b33bff3b4a86c3ee5000000000000000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "4f08de33ad6e8a80192034a29a741ed625022ee1a6961fa3622f1921cb3b7443a7546104e3b0c69815"
+      },
+      "objective_J_approx": 0.0071461508507859395,
+      "original_radius_squared": {
+        "denominator_hex": "400000000000000000000000000000000",
+        "numerator_hex": "189053baa73e6ed91862fce8a6508ba89"
+      },
+      "solver": "PGD_FIXED",
+      "status": "VALID_ENDPOINT",
+      "teacher": "FIXED_B_RAW"
+    },
+    {
+      "algorithm_execution_origin": "PREDECLARED_PREVIOUSLY_UNSTARTED_SUFFIX",
+      "arm": "FIXED_B_CALIBRATED__DIRECT_KKT",
+      "delta_squared": {
+        "denominator_hex": "100000000000000000000000000000000",
+        "numerator_hex": "30ecb5be0fcb562eed523d7108fdad09"
+      },
+      "delta_squared_over_R0_squared_approx": 0.4979348958080192,
+      "direct_near_optimal_threshold_pass": true,
+      "global_objective_gap_upper": {
+        "denominator_hex": "159abc3d21f805b459c892605f710fb45539fc800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "de34969db1e0bdb90486190a637246c39a14461553cbc253075210c45970b6b472127d3789a261b04d549f5e51c9fa2921454b111ecfdf83fe2d25"
+      },
+      "global_objective_gap_upper_approx": 3.323319737074494e-26,
+      "model": {
+        "bytes": 384631,
+        "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/mechanical_recovery_v1/actual_v1/scientific/FIXED_B_CALIBRATED__DIRECT_KKT/CANDIDATE_PRIVATE.MODEL.json",
+        "sha256": "2e2a007c3c972978733e6300adc4705aab8eea4b3af609ab87c841325c6d5617"
+      },
+      "objective_J": {
+        "denominator_hex": "878353196fac4b89484f000000000000000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "fc8ddbd74ea6a91c6c5ad76a26cd21b2a0dc06d071c34280c80cfaeb66a44d9d9e940c69e0c297d9604b"
+      },
+      "objective_J_approx": 0.007280037260614098,
+      "original_radius_squared": {
+        "denominator_hex": "400000000000000000000000000000000",
+        "numerator_hex": "189053baa73e6ed91862fce8a6508ba89"
+      },
+      "solver": "DIRECT_KKT",
+      "status": "VALID_ENDPOINT",
+      "teacher": "FIXED_B_CALIBRATED"
+    },
+    {
+      "algorithm_execution_origin": "PREDECLARED_PREVIOUSLY_UNSTARTED_SUFFIX",
+      "arm": "FIXED_B_CALIBRATED__PGD_FIXED",
+      "delta_squared": {
+        "denominator_hex": "100000000000000000000000000000000",
+        "numerator_hex": "30d359d98c98a9045e59d5a5a8d26b89"
+      },
+      "delta_squared_over_R0_squared_approx": 0.49692672005219757,
+      "direct_near_optimal_threshold_pass": null,
+      "global_objective_gap_upper": {
+        "denominator_hex": "1a1e7d8d41d8aa648a9743f23ec7ae32c68ed5b1a1ce9fa620d3ac200000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "368d1548f538180b7335b7d35b2dc75880e056b921462b7fbce831a7a4e14a2d016e4d5e82f913031630d618603efe5ce7b75e68ef0f264aafeb26dc3954def899418c3f"
+      },
+      "global_objective_gap_upper_approx": 1.991798425128858e-06,
+      "model": {
+        "bytes": 384619,
+        "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/mechanical_recovery_v1/actual_v1/scientific/FIXED_B_CALIBRATED__PGD_FIXED/CANDIDATE_PRIVATE.MODEL.json",
+        "sha256": "528ec6280f88b7c0121d49b7ea5d3e5933560fe62cfa18ef1091accca4812d6e"
+      },
+      "objective_J": {
+        "denominator_hex": "43c1a98cb7d625c4a427800000000000000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "7e46fdfd2f46c8b06867026f68527959fc3ca448aa316ae9a6df957e0dc507346f83e961d2360b7142c3"
+      },
+      "objective_J_approx": 0.007280051395880496,
+      "original_radius_squared": {
+        "denominator_hex": "400000000000000000000000000000000",
+        "numerator_hex": "189053baa73e6ed91862fce8a6508ba89"
+      },
+      "solver": "PGD_FIXED",
+      "status": "VALID_ENDPOINT",
+      "teacher": "FIXED_B_CALIBRATED"
+    }
+  ],
+  "complete_child_cost": {
+    "bytes": 2576,
+    "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/mechanical_recovery_v1/actual_v1/scientific/COMPLETE_COST.json",
+    "sha256": "e6a4a8d8cfef7d322aef3ec254964fcac868a492f209fe65f2d427c92dc69eba"
+  },
+  "complete_owner_cost": {
+    "bytes": 3367,
+    "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/mechanical_recovery_v1/actual_v1/EXTERNAL_COST.json",
+    "sha256": "15f4b0a33b82144554c38da03f431806359d1d2c6fe079ebc8aae2e8b927c85b"
+  },
+  "complete_scientific_result": {
+    "bytes": 39666,
+    "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/mechanical_recovery_v1/actual_v1/scientific/RESULT.json",
+    "sha256": "a3470b132cba11811625a34c409c05b925d9db88e6a28f2569286a82750b1d6a"
+  },
+  "decisions": {
+    "all_six_retained": true,
+    "deployment_or_adoption_authorized": false,
+    "new_RN_policy_quality_validation_calls": 0,
+    "new_holdout_entropy_draws": 0,
+    "quality_based_selection": false
+  },
+  "frozen_protocol": {
+    "bytes": 37033,
+    "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/mechanical_recovery_v1/PROTOCOL_HOME_STORAGE_FROZEN.json",
+    "sha256": "dac7b509bf0a7da50839e89337357e773fc3fe5ae910bf0424e4209d441dd5b5"
+  },
+  "original_failed_run_complete_CPU_seconds": null,
+  "original_failed_run_complete_wall_seconds": null,
+  "original_failed_run_remains_failed": true,
+  "owner_source": {
+    "bytes": 30086,
+    "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/mechanical_recovery_v1/run_once.py",
+    "sha256": "b0702eac3ca007f3e7cfebeb7e2e65272d74b24be9252ea34986f58f93cad494"
+  },
+  "prior_capacity_preflight_refusal_scientific_children": 0,
+  "same_teacher_contrasts": [
+    {
+      "PGD_minus_direct_objective_J_approx": 1.406198139616778e-08,
+      "PGD_minus_direct_objective_J_exact": {
+        "denominator_hex": "43c1a98cb7d625c4a42780000000000000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "ffc3449ab0b61027518a6aa1fe329ef388a590d647f78204750105398d6c219bf45af84cc4982b"
+      },
+      "teacher": "FULL_RAW"
+    },
+    {
+      "PGD_minus_direct_objective_J_approx": 1.4659845097444515e-08,
+      "PGD_minus_direct_objective_J_exact": {
+        "denominator_hex": "f0e97749aa15db9eb97000000000000000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "3b40acaeb286a5b53a8c119a91d38f65eb3a8ea5b5b21783950ac7fc82dc79c9d34f548cd4426c1"
+      },
+      "teacher": "FIXED_B_RAW"
+    },
+    {
+      "PGD_minus_direct_objective_J_approx": 1.413526639852086e-08,
+      "PGD_minus_direct_objective_J_exact": {
+        "denominator_hex": "504dd26de35c9e8a3dd000000000000000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "130b4bcb344e746a2de651af4c7292bc010a018df87cc1014be3f96bb49e5f15332bb6517ab0161"
+      },
+      "teacher": "FIXED_B_CALIBRATED"
+    }
+  ],
+  "schema": "hepta-matched-six-mechanical-recovery-safe-summary-v1",
+  "scientific_source": {
+    "bytes": 30330,
+    "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/mechanical_recovery_v1/recover_fit.py",
+    "sha256": "fc08feaa23f46c1e689c2b61915291b8d1e42a28d029c3e30ddd8cfbc463da3b"
+  },
+  "scope": "Aggregate objective/certificate and artifact identity only. Exact head surrogate optimization, not neural-network end-to-end quality or matched total-compute efficiency: original partial run full cost is unknown. No original H/model/target/graph bytes included.",
+  "status": "SIX_FIXED_ENDPOINTS_AND_EXACT_TRAINING_CERTIFICATES_COMPLETE_NDU_VALIDATION_NOT_EXECUTED",
+  "whole_recovery_CPU_seconds": 6.868544,
+  "whole_recovery_wall_seconds": 6.898834423998778
+}

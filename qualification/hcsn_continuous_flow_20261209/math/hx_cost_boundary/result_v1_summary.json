@@ -1,0 +1,90 @@
+{
+  "passed": true,
+  "expected_rows": {
+    "inverse": 42,
+    "states": 210,
+    "activity": 336
+  },
+  "actual_rows": {
+    "inverse": 42,
+    "states": 210,
+    "activity": 336
+  },
+  "checks": 2934,
+  "failed_checks": 0,
+  "exceptions": 0,
+  "rejections_passed": 20,
+  "rejections": 20,
+  "risk_trace_rows": 6,
+  "wall_seconds": 20.455919009000354,
+  "max_normalized_error_by_gate": {
+    "b0": 3.0894832575182943e-17,
+    "threshold": 4.4636129268782665e-14,
+    "boundary": 4.4213484983160065e-14,
+    "residual": 2.6936531911113782e-12,
+    "value": 3.0778822285192543e-12,
+    "matching": 1.277162036044518e-10,
+    "gradient": 3.3862017113500684e-13,
+    "risk": 3.3862017113500684e-13,
+    "flow": 1.588758173665888e-12,
+    "flow_gradient": 7.338955124466935e-13
+  },
+  "max_gated_relative_error_by_gate": {
+    "b0": 3.1269093719482605e-17,
+    "threshold": 0,
+    "boundary": 4.474748437168309e-14,
+    "residual": 0,
+    "value": 6.231164231443606e-09,
+    "matching": 0,
+    "gradient": 2.486513683032172e-12,
+    "risk": 4.357861768055366e-13,
+    "flow": 5.201434714171413e-12,
+    "flow_gradient": 5.775153184148589e-12
+  },
+  "negative_controls": [
+    {
+      "configuration": "short",
+      "type": "wrong_stationary_rho_for_current_only",
+      "maximum_normalized_separation": 0.00359487622912053,
+      "required_above": 0.001,
+      "passed": true
+    },
+    {
+      "configuration": "short",
+      "type": "omitted_reset_gap_cost_chain",
+      "maximum_normalized_separation": 0.11164610905239582,
+      "required_above": 0.0001,
+      "passed": true
+    },
+    {
+      "configuration": "baseline",
+      "type": "wrong_stationary_rho_for_current_only",
+      "maximum_normalized_separation": 0.004728647308419142,
+      "required_above": 0.001,
+      "passed": true
+    },
+    {
+      "configuration": "baseline",
+      "type": "omitted_reset_gap_cost_chain",
+      "maximum_normalized_separation": 0.06433577121688527,
+      "required_above": 0.0001,
+      "passed": true
+    },
+    {
+      "configuration": "long",
+      "type": "wrong_stationary_rho_for_current_only",
+      "maximum_normalized_separation": 0.006932878016140124,
+      "required_above": 0.001,
+      "passed": true
+    },
+    {
+      "configuration": "long",
+      "type": "omitted_reset_gap_cost_chain",
+      "maximum_normalized_separation": 0.041875200661996834,
+      "required_above": 0.0001,
+      "passed": true
+    }
+  ],
+  "result_sha256": "ee3941b526c89c2edfb78e9812765c726af1474dc9c28b8f1a11d173c131a703",
+  "manifest_sha256": "efef73c9c31ac5a9d6ead1969bfffe7dbb76a02ef5add9b77c32b1acfd543cd2"
+}

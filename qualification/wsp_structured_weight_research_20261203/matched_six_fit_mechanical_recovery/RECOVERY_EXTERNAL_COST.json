@@ -1,0 +1,73 @@
+{
+  "accepted_complete": true,
+  "archive": {
+    "bytes": 53233215,
+    "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/mechanical_recovery_v1/actual_v1/COMPLETE_OR_FAILED_MECHANICAL_RECOVERY_PRIVATE.zip",
+    "sha256": "2d426be6131ce1fbe586e6f831c8f9c47bb9cb96baeacbec6e9c649034b4dc6f"
+  },
+  "archive_error": null,
+  "automatic_retries": 0,
+  "checks": {
+    "child_clean_exit": true,
+    "complete_CPU_wall_gate": true,
+    "complete_evidence": true,
+    "complete_or_failed_evidence_archived": true,
+    "emergency_reserve_created_before_child": true,
+    "emergency_reserve_released_for_final_receipt": true,
+    "original_inputs_and_failed_prefix_still_bound": true,
+    "sources_still_bound": true,
+    "workspace_device_and_capacity_preflight": true
+  },
+  "child_exit": 0,
+  "child_launch_to_reap_wall_seconds": 3.784459351998521,
+  "child_reaped": true,
+  "cleanup": null,
+  "complete_cost": {
+    "bytes": 2576,
+    "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/mechanical_recovery_v1/actual_v1/scientific/COMPLETE_COST.json",
+    "sha256": "e6a4a8d8cfef7d322aef3ec254964fcac868a492f209fe65f2d427c92dc69eba"
+  },
+  "cost_partial_if_child_not_reaped": false,
+  "emergency_reserve": {
+    "bytes": 1048576,
+    "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/mechanical_recovery_v1/actual_v1/EMERGENCY_RECEIPT_RESERVE.bin",
+    "sha256": "c1047b8ae5e1339e467a3eb8540107e521b7469da581470281c93e5c021367f0"
+  },
+  "evidence_error": null,
+  "execution_error": null,
+  "launch_attempts": 1,
+  "original_complete_CPU_seconds": null,
+  "original_complete_wall_seconds": null,
+  "owner_entry_wall_seconds": 6.898834423998778,
+  "protocol_sha256": "dac7b509bf0a7da50839e89337357e773fc3fe5ae910bf0424e4209d441dd5b5",
+  "reserve_release_error": null,
+  "result": {
+    "bytes": 39666,
+    "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/mechanical_recovery_v1/actual_v1/scientific/RESULT.json",
+    "sha256": "a3470b132cba11811625a34c409c05b925d9db88e6a28f2569286a82750b1d6a"
+  },
+  "schema": "hepta-matched-six-mechanical-recovery-portable-owner-v1",
+  "scientific_source": {
+    "bytes": 30330,
+    "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/mechanical_recovery_v1/recover_fit.py",
+    "sha256": "fc08feaa23f46c1e689c2b61915291b8d1e42a28d029c3e30ddd8cfbc463da3b"
+  },
+  "scope": "This recovery only. Portable source-audited direct child; unknown descendants are not runtime-attested. Post-child hashing/archive wall is an acceptance gate, not an asynchronous watchdog.",
+  "snapshot_exclusions": "Only final bounded receipt serialization/write/readback/print/exit; all setup, reserve creation/release, input/source/output checks and archive included.",
+  "source": {
+    "bytes": 30086,
+    "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/mechanical_recovery_v1/run_once.py",
+    "sha256": "b0702eac3ca007f3e7cfebeb7e2e65272d74b24be9252ea34986f58f93cad494"
+  },
+  "status": "COMPLETE_MECHANICAL_RECOVERY_WITHIN_BUDGET",
+  "storage_preflight": {
+    "free_bytes_before_reserve": 4004163584,
+    "output_parent_resolved": "/home/agent/wsp-20a6-storage/wsp-20a6-neuron/matched_head_training_v1/mechanical_recovery_v1",
+    "output_st_dev": 41,
+    "storage_reference_st_dev": 41,
+    "tmp_st_dev": 39
+  },
+  "waited_child_CPU_seconds": 3.730587,
+  "whole_CPU_seconds": 6.868544,
+  "whole_owner_CPU_seconds": 3.137957
+}

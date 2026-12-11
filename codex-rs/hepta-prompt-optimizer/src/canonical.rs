@@ -14,7 +14,7 @@ use std::fmt;
 use codex_hepta_kg::KnowledgeGenerationV2;
 use codex_hepta_kg::KnowledgeRelationKindV2;
 use codex_hepta_kg::KnowledgeRelationQueryV2;
-use codex_hepta_kg::query_relations;
+use codex_hepta_kg::query_relations_external;
 use codex_hepta_learning_ledger::CandidateSetCompletenessReceiptV1;
 use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
 use codex_hepta_learning_ledger::LearningEvidenceVerifierV1;
@@ -581,7 +581,7 @@ pub fn select_portfolio_v1(
         .iter()
         .map(|row| row.binding.factor_id.clone())
         .collect::<Vec<_>>();
-    let relation_result = query_relations(
+    let (relation_result, _) = query_relations_external(
         graph,
         KnowledgeRelationQueryV2 {
             query_id: request.graph_query_id,
@@ -601,6 +601,7 @@ pub fn select_portfolio_v1(
             ],
             maximum_edges: MAX_CANONICAL_INTERACTION_EDGES,
         },
+        None,
     )
     .map_err(|e| CanonicalPromptError::KnowledgeGraph(format!("{e:?}")))?;
     if relation_result.omitted_count != 0 {
