@@ -79,7 +79,55 @@ there is one merge base. The plan records `skipUnmergedPreviews` and marks each
 unmerged row `unmergedPreviewStatus: skipped_by_request` when the option is used.
 Skipped rows contain no generated diff or merge-preview fields.
 
-Merge-base discovery, frozen heads, ancestry eligibility, HIA and explicit
-preservation, destination checks, and independently restored full backups remain
-mandatory. Application still uses exact ref leases and main-retention checks.
+With only `--skip-unmerged-previews`, merge-base discovery, frozen heads, ancestry
+eligibility, HIA and explicit preservation, destination checks, and independently
+restored full backups remain mandatory. Application still uses exact ref leases
+and main-retention checks.
 The option is valid only for planning and cannot change an existing plan at apply.
+
+## Optional unmerged analysis
+
+`plan --skip-unmerged-analysis` also omits informational `merge-base --all`
+discovery for heads that are not ancestors of the frozen main. This reduces
+planning work when many unmerged branches have large or complex histories.
+The default retains all existing diagnostics; `--skip-unmerged-previews` alone
+continues to discover merge bases.
+
+The plan records `skipUnmergedAnalysis`. Each skipped unmerged row records
+`unmergedAnalysisStatus: skipped_by_request` and
+`unmergedPreviewStatus: skipped_with_analysis`. It has no `mergeBases`, changed
+paths, or merge-preview fields, so omitted diagnostics are not reported as empty
+or clean results. An unmerged head remains ineligible for retirement.
+
+Every head still passes actual ancestry validation, frozen local-ref and commit
+checks, tree recording, and HIA/explicit-preservation checks. The complete remote
+inventory and default branch must still match immediately before backup. Full
+bundle creation, frozen-ref checks, independent restoration, strict object checks,
+and source/restored object-set equality remain mandatory. Apply-time validation,
+atomic pushes, exact leases, and recovery behavior are unchanged. This option is
+valid only for `plan`; it cannot be supplied to `apply`.
+
+## Optional batch inventory
+
+`plan --batch-inventory` obtains frozen tracking-ref SHAs, object types, and tree
+IDs with one real `git for-each-ref` query. Every frozen name must be present at
+its exact SHA and identify a commit with a tree. A real `git rev-list` of the
+frozen main produces its complete ancestor set, including all merge parents;
+each frozen head's membership determines the same ancestry eligibility.
+The default continues to query each head individually. No historical inventory
+or ancestor cache is reused, and the plan records `batchInventory`.
+
+HIA and explicit-preservation checks still run for each head. This option does
+not omit diagnostics; combine it with `--skip-unmerged-analysis` when desired.
+The final complete remote inventory and default-branch equality check, full
+bundle and independent restoration proofs, apply-time ancestry checks, atomic
+leases, and recovery are unchanged. The option is valid only for `plan`.
+
+## Long Git stages
+
+Full history fetches, bundle creation and verification, complete object enumeration,
+independent restoration, and strict object checking each default to a 7,200-second
+timeout. Set `--long-git-timeout-seconds SECONDS` to a positive integer for a
+different per-command budget; the chosen value is recorded in the plan or receipt.
+An expired stage aborts without authorizing deletion. Atomic deletion and recovery
+pushes keep their existing 300-second timeout.
