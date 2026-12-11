@@ -125,10 +125,10 @@ mod tests {
             sensor_ids: vec![id("sensor-b"), id("sensor-a")],
             action_ids: vec![id("action-b"), id("action-a")],
             samples: vec![
-                sample("s-aa", "sensor-a", "action-a", 10, "e-aa"),
-                sample("s-ab", "sensor-a", "action-b", 20, "e-ab"),
-                sample("s-ba", "sensor-b", "action-a", 30, "e-ba"),
-                sample("s-bb", "sensor-b", "action-b", 40, "e-bb"),
+                sample("s-aa", "sensor-a", "action-a", /*value*/ 10, "e-aa"),
+                sample("s-ab", "sensor-a", "action-b", /*value*/ 20, "e-ab"),
+                sample("s-ba", "sensor-b", "action-a", /*value*/ 30, "e-ba"),
+                sample("s-bb", "sensor-b", "action-b", /*value*/ 40, "e-bb"),
             ],
         }
     }
