@@ -83,7 +83,8 @@ fn lease_publication_and_removal_are_fresh_read_only_observations() -> anyhow::R
 }
 
 #[test]
-fn lease_read_error_retains_other_blockers_without_exposing_filesystem_detail() -> anyhow::Result<()> {
+fn lease_read_error_retains_other_blockers_without_exposing_filesystem_detail() -> anyhow::Result<()>
+{
     let dir = tempfile::tempdir()?;
     tests::unresolved_state(dir.path());
     let context = RecoveryDiagnosticContext::default();

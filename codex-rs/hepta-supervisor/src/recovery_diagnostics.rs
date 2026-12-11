@@ -302,7 +302,9 @@ mod tests {
     use crate::release_transaction::write_release_transaction;
     use crate::signed_intent::write_intent;
 
-    pub(super) fn unresolved_state(run_root: &Path) -> (SignedSupervisorIntent, DurableReleaseTransaction) {
+    pub(super) fn unresolved_state(
+        run_root: &Path,
+    ) -> (SignedSupervisorIntent, DurableReleaseTransaction) {
         let agent = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").expect("fixed agent");
         let intent = SignedSupervisorIntent::new(
             Sha256Digest::for_bytes(b"grant"),
