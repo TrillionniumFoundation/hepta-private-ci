@@ -37,6 +37,7 @@ pub(super) struct Fixture {
     pub claim: MemoryCellSourceClaimV1,
 }
 
+#[cfg(test)]
 pub(super) async fn fixture() -> Fixture {
     let temp = TempDir::new().unwrap();
     let fleet = HeptaFleetRoot::parse(temp.path().to_path_buf()).unwrap();
