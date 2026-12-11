@@ -1,0 +1,114 @@
+{
+  "DP_calls": 0,
+  "all_historical_exclusion_proven": false,
+  "archives": [
+    {
+      "bytes": 1211657,
+      "name": "Hepta_Q147_Fresh2048_Source_Freeze_20261202.zip",
+      "sha256": "cd1f0c2ac7511ccc98981e95d3199e7585c7ea93d4c5c66bcde9cef8a21197f4",
+      "verified_members": 62
+    },
+    {
+      "bytes": 424967,
+      "name": "Hepta_Q147_Fresh2048_Once_Draw_20261202.zip",
+      "sha256": "17566f3e62a0641a5349551b4ecea0f1293b30b0863f269c14db815b7f0d3e7f",
+      "verified_members": 12
+    }
+  ],
+  "documented_missing_original_schedules": 512,
+  "extracted": {
+    "DRAW_SEAL.json": {
+      "bytes": 927,
+      "sha256": "57491a5f6e20a7e7435af4148a8aaf5ea73443642ed4bcdebf93eee5b832b4fd"
+    },
+    "HISTORY_128_FULL_MINUS_ID.json": {
+      "bytes": 8578,
+      "sha256": "be6fdfefa5418a80669b15b2196b015f1db09be616edd18d9772bbea7ae681f6"
+    },
+    "KNOWN_13_FIELDS_HISTORY.json": {
+      "bytes": 1006878,
+      "sha256": "786c4b2d9d34bbee3052c1c9ea52f8e4ef629c9b60e715887f63d41997847d81"
+    },
+    "KNOWN_SCHEDULE13_UNION.json": {
+      "bytes": 1144094,
+      "sha256": "69afe89f4e2106ef4418d7dfbb8ecadcdcdf412fb99e514947e753d4965b1ecc"
+    },
+    "LOST_512_EVIDENCE_AVAILABILITY.json": {
+      "bytes": 1737,
+      "sha256": "e09800259aa3426a7a704ed543f1cecfc7642ed1b128c409b764c121f5bdfc6f"
+    },
+    "SCHEDULES.private.json": {
+      "bytes": 2889219,
+      "sha256": "7105619fb8ac77628f3689ac7a06eaeed00abb6ae20870a7656cb1fdfc0da392"
+    },
+    "SEEDS.private.bin": {
+      "bytes": 65536,
+      "sha256": "2423fdc4f1898ea318bdb56e01588db5b5c6b08d4a7faa9c423e6f9167915571"
+    }
+  },
+  "fields": [
+    "schema",
+    "deadline",
+    "initial_budget",
+    "target_tick",
+    "duration",
+    "drive",
+    "reliability",
+    "read_price",
+    "read_delay",
+    "prior_distance",
+    "latency_price",
+    "repair_price",
+    "failure_probability"
+  ],
+  "historical2048_unique13": 2048,
+  "historical_full_minus_id_count": 128,
+  "historical_known13_count": 15028,
+  "known_schedule13_union_count": 17076,
+  "model_forward_calls": 0,
+  "new_entropy_calls": 0,
+  "newly_generated_potential_worlds": 0,
+  "numpy": "2.3.5",
+  "original_training": {
+    "train": {
+      "overlaps_with_historical2048": 0,
+      "present_in_old_known13": 64,
+      "schedule13_count": 64,
+      "world_count": 64
+    },
+    "validation": {
+      "overlaps_with_historical2048": 0,
+      "present_in_old_known13": 16,
+      "schedule13_count": 16,
+      "world_count": 16
+    }
+  },
+  "quality_results_read_or_run": 0,
+  "reconstructed_existing_rows": 2048,
+  "schema": "fit53-historical-public-schedule-audit-v1",
+  "scope": "Historical public-source reconstruction only. No candidate, outcome or generalization selection.",
+  "selected_current_worlds": [
+    {
+      "domain": "IID",
+      "domain_index": 0,
+      "id": "hepta-fit53-common-c64-d64-g64-46f2-20261202/v1/IID/0",
+      "ordinal": 0,
+      "public": {
+        "bytes": 986,
+        "sha256": "1b51c51f450a0c4acea6c8b20750aa0a9dbf89762d505b797952dc96c160caab"
+      },
+      "schedule13_sha256": "096faa068574c6fc594b459d89928fb95cb3fb041917c7bfbdba821548f7125e"
+    },
+    {
+      "domain": "OOD",
+      "domain_index": 0,
+      "id": "hepta-fit53-common-c64-d64-g64-46f2-20261202/v1/OOD/0",
+      "ordinal": 32,
+      "public": {
+        "bytes": 984,
+        "sha256": "16cf08ada19c85c54116326ec6492119b8e9704a67852dd6c14e31ee04c1ef2d"
+      },
+      "schedule13_sha256": "b8f8163d22d848bced0943bb3e0879bebc6f7dddb2a3dc7a930981450a3ad630"
+    }
+  ]
+}
