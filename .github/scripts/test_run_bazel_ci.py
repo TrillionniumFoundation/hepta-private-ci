@@ -213,6 +213,9 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
             GITHUB_REPOSITORY="TrillionniumFoundation/hepta-private-ci",
             BUILDBUDDY_API_KEY="recording-probe-key",
             BAZEL_PROBE_FAIL="1",
+            # RUNNER_OS is simulated; Git Bash still runs on Windows.
+            # Preserve the literal Bazel label across its native boundary.
+            MSYS2_ARG_CONV_EXCL="//",
         )
         for runner in ("Linux", "Windows"):
             with self.subTest(runner=runner):
