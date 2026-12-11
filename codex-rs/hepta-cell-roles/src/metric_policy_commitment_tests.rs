@@ -1,3 +1,5 @@
+use pretty_assertions::assert_eq;
+
 use super::RoleMetricAcceptancePolicyV1;
 use super::RoleMetricDecisionDispositionV1;
 use super::RoleMetricDirectionV1;

@@ -24,6 +24,13 @@ use crate::role_gates::CellRoleGateErrorV1;
 use crate::role_gates::CellRoleMetricProfileV1;
 use crate::role_gates::CellRoleMetricReceiptV1;
 
+#[path = "role_qualification_bindings.rs"]
+mod bindings;
+
+#[cfg(test)]
+#[path = "role_qualification_binding_tests.rs"]
+mod binding_tests;
+
 pub const ROLE_QUALIFICATION_HARNESS_SCHEMA_V1: &str = "hepta.cell-role.qualification-harness.v1";
 
 /// Provenance of a qualification input.  `TargetHostMeasurement` is an
@@ -419,22 +426,12 @@ impl RoleQualificationHarnessV1 {
         definition: CellDefinitionV2,
         metric_profile: CellRoleMetricProfileV1,
     ) -> Result<Self, RoleQualificationErrorV1> {
-        definition
-            .validate()
-            .map_err(RoleQualificationErrorV1::Definition)?;
-        metric_profile
-            .validate()
-            .map_err(RoleQualificationErrorV1::Metric)?;
-        if definition.role != metric_profile.role {
-            return Err(RoleQualificationErrorV1::RoleMismatch {
-                expected: definition.role,
-                actual: metric_profile.role,
-            });
-        }
-        Ok(Self {
+        let harness = Self {
             definition,
             metric_profile,
-        })
+        };
+        harness.validate_bindings()?;
+        Ok(harness)
     }
 
     /// Ask the existing owner to reload, execute one bounded step, and
@@ -448,6 +445,7 @@ impl RoleQualificationHarnessV1 {
         fault_kind: RoleQualificationFaultKindV1,
         evaluator_receipt_digest: Digest32,
     ) -> Result<RoleQualificationReceiptV1, RoleQualificationErrorV1> {
+        self.validate_bindings()?;
         require_digest(input_frontier_digest, "input frontier")?;
         require_digest(evaluator_receipt_digest, "evaluator receipt")?;
 
@@ -486,6 +484,7 @@ impl RoleQualificationHarnessV1 {
         fault_kind: RoleQualificationFaultKindV1,
         evaluator: &RoleIndependentEvaluatorReceiptV1,
     ) -> Result<RoleQualificationReceiptV1, RoleQualificationErrorV1> {
+        self.validate_bindings()?;
         let components =
             self.collect_components(owner, input_frontier_digest, metric_receipt, fault_kind)?;
         let evidence_digest = components.evidence_digest();
@@ -525,6 +524,7 @@ impl RoleQualificationHarnessV1 {
         metric_receipt: &CellRoleMetricReceiptV1,
         fault: &RoleQualificationFaultReceiptV1,
     ) -> Result<Digest32, RoleQualificationErrorV1> {
+        self.validate_bindings()?;
         artifact.validate_against(&self.definition)?;
         step.validate()
             .map_err(RoleQualificationErrorV1::Contract)?;
@@ -572,6 +572,7 @@ impl RoleQualificationHarnessV1 {
         metric_receipt: &CellRoleMetricReceiptV1,
         fault_kind: RoleQualificationFaultKindV1,
     ) -> Result<RoleQualificationComponentsV1, RoleQualificationErrorV1> {
+        self.validate_bindings()?;
         require_digest(input_frontier_digest, "input frontier")?;
         let owner_definition = owner.definition();
         let owner_definition_digest = owner_definition
@@ -732,16 +733,17 @@ mod tests {
     use codex_hepta_types::CellStepStatusV1;
     use codex_hepta_types::CellUpdateModeV1;
 
-    fn id(value: &str) -> StableId {
+    pub(super) fn id(value: &str) -> StableId {
         StableId::new(value).expect("stable id")
     }
 
-    fn digest(seed: u8) -> Digest32 {
+    pub(super) fn digest(seed: u8) -> Digest32 {
         Digest32::of_bytes(&[seed])
     }
 
-    fn definition() -> CellDefinitionV2 {
+    pub(super) fn definition() -> CellDefinitionV2 {
         let role = CellRoleV1::MemoryRead;
+        let metric_profile = profile();
         let capability = CellCapabilityProfileV1 {
             role,
             observation_schema_digest: digest(1),
@@ -754,9 +756,9 @@ mod tests {
             persistence_class: CellPersistenceClassV1::Checkpointed,
             update_mode: CellUpdateModeV1::InferenceOnly,
             fallback_role: None,
-            objective_digest: digest(7),
+            objective_digest: metric_profile.objective_digest,
             resource_budget_digest: digest(8),
-            evaluation_profile_digest: digest(9),
+            evaluation_profile_digest: metric_profile.content_digest().expect("metric profile"),
             authority: AuthorityPosture::DENY_ALL,
         };
         CellDefinitionV2 {
@@ -770,14 +772,14 @@ mod tests {
             state_schema_digest: digest(3),
             port_abi_digest: digest(13),
             owner_module: id("hepta.memory.read.owner"),
-            objective_digest: digest(7),
+            objective_digest: metric_profile.objective_digest,
             fallback_role: None,
             evidence_owner: id("learning.eval.memory-read"),
             authority: AuthorityPosture::DENY_ALL,
         }
     }
 
-    fn profile() -> CellRoleMetricProfileV1 {
+    pub(super) fn profile() -> CellRoleMetricProfileV1 {
         CellRoleMetricProfileV1::standard_for_role(
             CellRoleV1::MemoryRead,
             digest(20),
@@ -787,7 +789,7 @@ mod tests {
         )
     }
 
-    fn metric_receipt(definition: &CellDefinitionV2) -> CellRoleMetricReceiptV1 {
+    pub(super) fn metric_receipt(definition: &CellDefinitionV2) -> CellRoleMetricReceiptV1 {
         let profile = profile();
         let metrics = CellRoleMetricKindV1::standard_for_role(CellRoleV1::MemoryRead)
             .iter()
@@ -814,8 +816,8 @@ mod tests {
         }
     }
 
-    struct FixtureOwner {
-        definition: CellDefinitionV2,
+    pub(super) struct FixtureOwner {
+        pub(super) definition: CellDefinitionV2,
     }
 
     impl RoleQualificationOwnerV1 for FixtureOwner {
