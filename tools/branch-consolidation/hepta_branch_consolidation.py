@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 from typing import Any
 
 REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
@@ -21,10 +22,13 @@ class RefSafetyError(RuntimeError):
     """The requested ref operation cannot be proved safe."""
 
 
-def git(root: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
+def git(
+    root: Path, *args: str, check: bool = True, input_text: str | None = None,
+    env: dict[str, str] | None = None,
+) -> subprocess.CompletedProcess[str]:
     result = subprocess.run(
         ["git", "-C", str(root), *args], capture_output=True, text=True,
-        encoding="utf-8", errors="surrogateescape", timeout=300,
+        encoding="utf-8", errors="surrogateescape", timeout=300, input=input_text, env=env,
     )
     if check and result.returncode:
         raise RefSafetyError(f"git {args[0]} failed: {result.stderr[-4000:]}")
@@ -37,6 +41,22 @@ def sha256(path: Path) -> str:
         for block in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+def validated_remote_url(root: Path, *, expected_url: str | None = None) -> str:
+    """Bind every expanded read/write destination to the selected repository."""
+    fetch_urls = git(root, "remote", "get-url", "--all", "origin").stdout.splitlines()
+    push_urls = git(root, "remote", "get-url", "--push", "--all", "origin").stdout.splitlines()
+    allowed = {REMOTE_URL}
+    if REMOTE_URL.startswith("https://github.com/"):
+        allowed.add(REMOTE_URL.removesuffix(".git"))
+    if len(fetch_urls) != 1 or len(push_urls) != 1 or any(
+        url not in allowed for url in fetch_urls + push_urls
+    ):
+        raise RefSafetyError("Origin requires one read URL and one push URL for the selected repository")
+    if expected_url is not None and fetch_urls[0] != expected_url:
+        raise RefSafetyError("Remote changed after planning")
+    return fetch_urls[0]
 
 
 def ancestor(root: Path, older: str, newer: str) -> bool:
@@ -82,9 +102,69 @@ def fetch_heads(root: Path) -> None:
     git(root, "fetch", "--no-tags", "origin", "+refs/heads/*:refs/remotes/origin/*")
 
 
+def verify_independent_backup(root: Path, bundle: Path, heads: dict[str, str]) -> dict[str, Any]:
+    """Prove frozen refs and their complete object graph restore without the source."""
+    roots = "\n".join(sorted(set(heads.values()))) + "\n"
+    source_env = dict(os.environ, GIT_NO_REPLACE_OBJECTS="1", GIT_NO_LAZY_FETCH="1")
+    source_objects = set(git(
+        root, "rev-list", "--objects", "--no-object-names", "--stdin",
+        input_text=roots, env=source_env,
+    ).stdout.splitlines())
+    isolated_env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    isolated_env.update({
+        "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull,
+        "GIT_NO_REPLACE_OBJECTS": "1", "GIT_NO_LAZY_FETCH": "1",
+        "GIT_ALLOW_PROTOCOL": "file", "GIT_TERMINAL_PROMPT": "0",
+    })
+    with tempfile.TemporaryDirectory(prefix="independent-restore-", dir=bundle.parent) as temporary:
+        restored = Path(temporary)
+        git(restored, "init", "--bare", "--template=", env=isolated_env)
+        git(
+            restored, "-c", "fetch.fsckObjects=true", "fetch", "--no-tags",
+            "--no-write-fetch-head", str(bundle.resolve()), "+refs/*:refs/*", env=isolated_env,
+        )
+        if any((restored / "objects" / "info" / name).exists()
+               for name in ("alternates", "http-alternates")):
+            raise RefSafetyError("Independent backup restore contains object alternates")
+        if list((restored / "objects" / "pack").glob("*.promisor")) or (
+            git(restored, "rev-parse", "--is-shallow-repository", env=isolated_env).stdout.strip() != "false"
+        ):
+            raise RefSafetyError("Independent backup restore is partial or shallow")
+        restored_refs = dict(
+            line.split(" ", 1) for line in git(
+                restored, "for-each-ref", "--format=%(refname) %(objectname)", env=isolated_env,
+            ).stdout.splitlines()
+        )
+        if any(restored_refs.get(f"refs/remotes/origin/{name}") != sha for name, sha in heads.items()):
+            raise RefSafetyError("Independent backup restore does not match every frozen head")
+        git(restored, "update-ref", "--no-deref", "HEAD", heads["main"], env=isolated_env)
+        git(restored, "fsck", "--full", "--strict", "--no-reflogs", env=isolated_env)
+        restored_objects = set(git(
+            restored, "rev-list", "--objects", "--no-object-names", "--stdin",
+            input_text=roots, env=isolated_env,
+        ).stdout.splitlines())
+        if restored_objects != source_objects:
+            raise RefSafetyError("Independent backup restore has a different reachable object graph")
+    return {
+        "schema": "hepta.branch-backup-restoration.v1", "independent": True,
+        "frozenHeadCount": len(heads),
+        "frozenHeadsSha256": hashlib.sha256(
+            json.dumps(heads, sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest(),
+        "reachableObjectCount": len(source_objects),
+        "reachableObjectsSha256": hashlib.sha256(
+            ("\n".join(sorted(source_objects)) + "\n").encode("ascii")
+        ).hexdigest(),
+    }
+
+
 def plan_retirement(
     root: Path, output: Path, *, preserve_branches: tuple[str, ...] = (),
+    skip_unmerged_previews: bool = False,
 ) -> dict[str, Any]:
+    remote_url = validated_remote_url(root)
+    if git(root, "rev-parse", "--is-shallow-repository").stdout.strip() != "false":
+        raise RefSafetyError("Full backup requires complete history; shallow repositories are refused")
     output.mkdir(parents=True, exist_ok=False)
     fetch_heads(root)
     heads = remote_heads(root)
@@ -120,7 +200,9 @@ def plan_retirement(
             if bases.returncode not in (0, 1):
                 raise RefSafetyError("Cannot compute merge bases")
             row["mergeBases"] = bases.stdout.splitlines()
-            if len(row["mergeBases"]) == 1:
+            if skip_unmerged_previews:
+                row["unmergedPreviewStatus"] = "skipped_by_request"
+            elif len(row["mergeBases"]) == 1:
                 row["changedPaths"] = git(
                     root, "diff", "--name-only", "-z", row["mergeBases"][0], sha,
                 ).stdout.rstrip("\0").split("\0")
@@ -142,12 +224,15 @@ def plan_retirement(
     for name, sha in heads.items():
         if bundled.get(f"refs/remotes/origin/{name}") != sha:
             raise RefSafetyError("Backup does not contain every frozen branch")
+    backup_verification = verify_independent_backup(root, bundle, heads)
     plan = {
         "schema": SCHEMA, "repository": REPOSITORY,
-        "remoteUrl": git(root, "remote", "get-url", "origin").stdout.strip(),
+        "remoteUrl": remote_url,
         "main": heads["main"], "defaultBranch": default, "branches": rows,
         "preserveBranches": sorted(preserved),
+        "skipUnmergedPreviews": skip_unmerged_previews,
         "bundleSha256": sha256(bundle), "backupVerified": True,
+        "backupVerification": backup_verification,
         "allHeadsRetainedByMain": all(row["ancestorOfMain"] for row in rows),
         "sourceChangesMade": False, "branchesDeleted": [],
     }
@@ -176,7 +261,7 @@ def verify_post_push_main(
 
 def restore_original_heads(
     root: Path, deletions: list[tuple[str, str]], before: dict[str, str] | None,
-    receipt: dict[str, Any],
+    receipt: dict[str, Any], *, expected_remote_url: str,
 ) -> dict[str, str] | None:
     """Recover absent original refs without replacing any concurrently recreated ref."""
     attempts: list[dict[str, Any]] = []
@@ -191,6 +276,7 @@ def restore_original_heads(
             )
             continue
         try:
+            validated_remote_url(root, expected_url=expected_remote_url)
             result = git(
                 root, "push", "--porcelain", f"--force-with-lease=refs/heads/{name}:",
                 "origin", f"{sha}:refs/heads/{name}", check=False,
@@ -236,8 +322,19 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
         raise RefSafetyError("Wrong plan schema or repository")
     if not plan.get("backupVerified") or sha256(bundle) != plan["bundleSha256"]:
         raise RefSafetyError("Backup missing or changed")
-    if git(root, "remote", "get-url", "origin").stdout.strip() != plan["remoteUrl"]:
-        raise RefSafetyError("Remote changed after planning")
+    verification = plan.get("backupVerification", {})
+    frozen_heads = {row["branch"]: row["sha"] for row in plan["branches"]}
+    frozen_digest = hashlib.sha256(
+        json.dumps(frozen_heads, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+    if not isinstance(verification, dict) or (
+        verification.get("schema") != "hepta.branch-backup-restoration.v1"
+        or verification.get("independent") is not True
+        or verification.get("frozenHeadCount") != len(frozen_heads)
+        or verification.get("frozenHeadsSha256") != frozen_digest
+    ):
+        raise RefSafetyError("Independent backup restoration proof is absent or does not match the plan")
+    validated_remote_url(root, expected_url=plan["remoteUrl"])
     git(root, "bundle", "verify", str(bundle.resolve()))
     fetch_heads(root)
     current = remote_heads(root)
@@ -271,14 +368,18 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
         args = ["push", "--atomic", "--porcelain"]
         args += [f"--force-with-lease=refs/heads/{name}:{sha}" for name, sha in deletions]
         args += ["origin"] + [f":refs/heads/{name}" for name, _ in deletions]
+        receipt["pushAttempted"] = False
         try:
+            validated_remote_url(root, expected_url=plan["remoteUrl"])
+            receipt["pushAttempted"] = True
             result = git(root, *args, check=False)
             receipt["pushExitCode"] = result.returncode
             receipt["pushOutput"] = result.stdout + result.stderr
             if result.returncode:
                 receipt["error"] = "Atomic deletion rejected; no permissions or protection bypass attempted"
         except (RefSafetyError, OSError, subprocess.TimeoutExpired) as error:
-            receipt["error"] = f"Deletion push outcome could not be confirmed: {error}"
+            state = "outcome could not be confirmed" if receipt["pushAttempted"] else "was not sent"
+            receipt["error"] = f"Deletion push {state}: {error}"
         after = None
         try:
             after = remote_heads(root, require_main=False)
@@ -296,7 +397,9 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
                 "path": str(bundle.resolve()), "sha256": plan["bundleSha256"],
                 "refPrefix": "refs/remotes/origin/",
             }
-            after = restore_original_heads(root, deletions, after, receipt)
+            after = restore_original_heads(
+                root, deletions, after, receipt, expected_remote_url=plan["remoteUrl"],
+            )
             if receipt["branchesUnrestored"]:
                 receipt["error"] += "; some original heads remain unrestored; use the verified bundle"
     else:
@@ -332,12 +435,18 @@ def main() -> int:
         "--preserve-branch", action="append", default=[],
         help="Additional exact branch to preserve; HIA names and source trees are always preserved",
     )
+    parser.add_argument(
+        "--skip-unmerged-previews", action="store_true",
+        help="When planning, skip unmerged path diffs and merge-tree previews; retain all safety checks",
+    )
     args = parser.parse_args()
-    if git(args.root, "remote", "get-url", "origin").stdout.strip() not in (REMOTE_URL, REMOTE_URL.removesuffix(".git")):
-        raise RefSafetyError("CLI is restricted to the user-selected repository")
+    if args.action != "plan" and args.skip_unmerged_previews:
+        raise RefSafetyError("--skip-unmerged-previews is only valid when planning")
+    validated_remote_url(args.root)
     if args.action == "plan":
         result = plan_retirement(
             args.root, args.output, preserve_branches=tuple(args.preserve_branch),
+            skip_unmerged_previews=args.skip_unmerged_previews,
         )
         print(json.dumps({"branches": len(result["branches"]), "main": result["main"]}))
         if os.environ.get("GITHUB_OUTPUT"):
