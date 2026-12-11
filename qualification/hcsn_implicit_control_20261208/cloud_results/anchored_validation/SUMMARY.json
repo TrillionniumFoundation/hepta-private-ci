@@ -1,0 +1,433 @@
+{
+  "verified_files": 65,
+  "launch": {
+    "success": true,
+    "stages": [
+      {
+        "script": "qualify.py",
+        "timed_out": false,
+        "returncode": 0
+      },
+      {
+        "script": "train_validation.py",
+        "timed_out": false,
+        "returncode": 0
+      }
+    ],
+    "elapsed_seconds": 202.66583404199997
+  },
+  "success": true,
+  "scope": "Validation-only mechanism repair, one seed and five epochs; no held-out score, general superiority, FP32 qualification or no-BP claim.",
+  "official_test_accessed": false,
+  "elapsed_seconds": 196.89193034100003,
+  "shared_initialization": [
+    {
+      "pricing": "live",
+      "shared_original_initialization_and_fit_only_calibration_seconds": 5.570871410999985,
+      "anchored_offset_conversion_seconds": 0.03270722100000967,
+      "scale_min": 1.1072464658746103e-06,
+      "scale_max": 1.5622307621975985e-05,
+      "paired_initial_validation_logit_maximum_difference": 2.7755575615628914e-16,
+      "paired_initial_function_preflight_seconds": 2.868827269999997
+    },
+    {
+      "pricing": "frozen",
+      "shared_original_initialization_and_fit_only_calibration_seconds": 2.6967573990000346,
+      "anchored_offset_conversion_seconds": 0.011433753999995133,
+      "scale_min": 3.0510181697223858e-09,
+      "scale_max": 1.6666428325440126e-08,
+      "paired_initial_validation_logit_maximum_difference": 3.3306690738754696e-16,
+      "paired_initial_function_preflight_seconds": 1.3543311120000112
+    }
+  ],
+  "rows": [
+    {
+      "pricing": "live",
+      "coordinates": "original",
+      "epochs_completed": 5,
+      "trainable_parameters": 206,
+      "optimizer_steps": 120,
+      "gradient_clipped_steps": 120,
+      "selected_epoch": 0,
+      "history": [
+        {
+          "epoch": 0,
+          "elapsed_seconds": 1.3347491150000224,
+          "cross_entropy": 2.2895608977707558,
+          "accuracy": 0.06755852842809365,
+          "maximum_mass_error": 8.881784197001252e-16,
+          "minimum_state": 0.0
+        },
+        {
+          "epoch": 1,
+          "elapsed_seconds": 12.236923392999984,
+          "cross_entropy": 8.585163797606285,
+          "accuracy": 0.09632107023411371,
+          "maximum_mass_error": 1.1102230246251565e-15,
+          "minimum_state": 0.0
+        },
+        {
+          "epoch": 2,
+          "elapsed_seconds": 23.08923592399998,
+          "cross_entropy": 2.998304629131083,
+          "accuracy": 0.10434782608695652,
+          "maximum_mass_error": 8.881784197001252e-16,
+          "minimum_state": 0.0
+        },
+        {
+          "epoch": 3,
+          "elapsed_seconds": 33.55595361000002,
+          "cross_entropy": 3.531800949034275,
+          "accuracy": 0.09565217391304348,
+          "maximum_mass_error": 8.881784197001252e-16,
+          "minimum_state": 0.0
+        },
+        {
+          "epoch": 4,
+          "elapsed_seconds": 44.51184750700003,
+          "cross_entropy": 2.399804425042728,
+          "accuracy": 0.09565217391304348,
+          "maximum_mass_error": 1.1102230246251565e-15,
+          "minimum_state": 0.0
+        },
+        {
+          "epoch": 5,
+          "elapsed_seconds": 54.60110433199998,
+          "cross_entropy": 3.212737462936632,
+          "accuracy": 0.09565217391304348,
+          "maximum_mass_error": 8.881784197001252e-16,
+          "minimum_state": 0.0
+        }
+      ],
+      "first_step": {
+        "before_ce": 2.289654953028821,
+        "gradient_norm": 62.04882218854706,
+        "clipping_factor": 0.08058170685023733,
+        "gradient_norm_by_group": {
+          "input": 0.006240739404641197,
+          "bias": 27.84024727568095,
+          "direct": 33.850944137695684,
+          "boundary": 29.085603471587824,
+          "level": 13.972154438466942,
+          "boundary_bias": 23.338410015180273,
+          "decay_raw": 7.000500334844228,
+          "initial_boundary": 17.14245377408434,
+          "initial_control": 0.0009506489383795021,
+          "readout": 0.5842034529267607,
+          "offset": 0.06063617937697187
+        },
+        "after_ce": 39.9913314983438
+      },
+      "fit_and_validation_seconds": 54.602612592000014,
+      "final_fit_metrics": {
+        "cross_entropy": 3.2113022196058547,
+        "accuracy": 0.09601600266711119,
+        "maximum_mass_error": 1.1102230246251565e-15,
+        "minimum_state": 0.0
+      },
+      "final_parameter_change_by_group": {
+        "input": 1.3862875324022783,
+        "bias": 0.0711960407332913,
+        "direct": 0.1142803724190819,
+        "boundary": 0.09036630403322186,
+        "level": 0.24026886196697944,
+        "boundary_bias": 0.06179771723689044,
+        "decay_raw": 0.2636258166722793,
+        "initial_boundary": 0.06264219865925429,
+        "initial_control": 0.08505251685999325,
+        "readout": 0.4352509309821596,
+        "offset": 0.36265500520727206
+      }
+    },
+    {
+      "pricing": "live",
+      "coordinates": "anchored",
+      "epochs_completed": 5,
+      "trainable_parameters": 206,
+      "optimizer_steps": 120,
+      "gradient_clipped_steps": 0,
+      "selected_epoch": 5,
+      "history": [
+        {
+          "epoch": 0,
+          "elapsed_seconds": 1.1650984860000335,
+          "cross_entropy": 2.2895608977707558,
+          "accuracy": 0.06755852842809365,
+          "maximum_mass_error": 8.881784197001252e-16,
+          "minimum_state": 0.0
+        },
+        {
+          "epoch": 1,
+          "elapsed_seconds": 12.245493076000002,
+          "cross_entropy": 1.768986450830793,
+          "accuracy": 0.4020066889632107,
+          "maximum_mass_error": 8.881784197001252e-16,
+          "minimum_state": 0.0
+        },
+        {
+          "epoch": 2,
+          "elapsed_seconds": 23.153554366000037,
+          "cross_entropy": 1.5833753618235262,
+          "accuracy": 0.4394648829431438,
+          "maximum_mass_error": 1.1102230246251565e-15,
+          "minimum_state": 0.0
+        },
+        {
+          "epoch": 3,
+          "elapsed_seconds": 33.94906197700004,
+          "cross_entropy": 1.3652403941636762,
+          "accuracy": 0.5672240802675586,
+          "maximum_mass_error": 1.1102230246251565e-15,
+          "minimum_state": 0.0
+        },
+        {
+          "epoch": 4,
+          "elapsed_seconds": 44.94754409800004,
+          "cross_entropy": 1.233801772570192,
+          "accuracy": 0.5973244147157191,
+          "maximum_mass_error": 1.1102230246251565e-15,
+          "minimum_state": 0.0
+        },
+        {
+          "epoch": 5,
+          "elapsed_seconds": 55.60180519900001,
+          "cross_entropy": 1.1685197096266964,
+          "accuracy": 0.6046822742474917,
+          "maximum_mass_error": 1.1102230246251565e-15,
+          "minimum_state": 0.0
+        }
+      ],
+      "first_step": {
+        "before_ce": 2.289654953028821,
+        "gradient_norm": 0.5803223878017778,
+        "clipping_factor": 1.0,
+        "gradient_norm_by_group": {
+          "input": 0.00624957086468348,
+          "bias": 0.0010892036986421439,
+          "direct": 0.001103970935502447,
+          "boundary": 0.08665438644997125,
+          "level": 0.10604521767281913,
+          "boundary_bias": 0.0005914454789091278,
+          "decay_raw": 0.005135478972586382,
+          "initial_boundary": 0.0006626637223390881,
+          "initial_control": 1.1142843845425416e-07,
+          "readout": 0.560601580736671,
+          "offset": 0.060636179376971876
+        },
+        "after_ce": 2.250121123764406
+      },
+      "fit_and_validation_seconds": 55.604586611,
+      "final_fit_metrics": {
+        "cross_entropy": 1.13937411485232,
+        "accuracy": 0.639939989998333,
+        "maximum_mass_error": 1.1102230246251565e-15,
+        "minimum_state": 0.0
+      },
+      "final_parameter_change_by_group": {
+        "input": 2.6941164330387126,
+        "bias": 1.0800672579755557,
+        "direct": 1.9474025427030093,
+        "boundary": 1.7024148957630514,
+        "level": 2.413650757867274,
+        "boundary_bias": 1.0400954024203224,
+        "decay_raw": 1.8303884411317495,
+        "initial_boundary": 1.184952891904444,
+        "initial_control": 2.0580774617767856,
+        "readout": 1.7739684287783486,
+        "offset": 1.4679983018717877
+      }
+    },
+    {
+      "pricing": "frozen",
+      "coordinates": "original",
+      "epochs_completed": 5,
+      "trainable_parameters": 198,
+      "optimizer_steps": 120,
+      "gradient_clipped_steps": 120,
+      "selected_epoch": 0,
+      "history": [
+        {
+          "epoch": 0,
+          "elapsed_seconds": 0.5863057749999712,
+          "cross_entropy": 2.3132669089045392,
+          "accuracy": 0.09966555183946488,
+          "maximum_mass_error": 9.992007221626409e-16,
+          "minimum_state": 0.0
+        },
+        {
+          "epoch": 1,
+          "elapsed_seconds": 6.066757873999961,
+          "cross_entropy": 463.7050911496973,
+          "accuracy": 0.09632107023411371,
+          "maximum_mass_error": 8.881784197001252e-16,
+          "minimum_state": 0.0
+        },
+        {
+          "epoch": 2,
+          "elapsed_seconds": 11.891698112999961,
+          "cross_entropy": 302.7899043411829,
+          "accuracy": 0.09565217391304348,
+          "maximum_mass_error": 1.1102230246251565e-15,
+          "minimum_state": 0.0
+        },
+        {
+          "epoch": 3,
+          "elapsed_seconds": 17.984638706,
+          "cross_entropy": 325.1842070694901,
+          "accuracy": 0.10434782608695652,
+          "maximum_mass_error": 1.1102230246251565e-15,
+          "minimum_state": 0.0
+        },
+        {
+          "epoch": 4,
+          "elapsed_seconds": 23.70326571800001,
+          "cross_entropy": 130.7144886404029,
+          "accuracy": 0.10367892976588629,
+          "maximum_mass_error": 1.1102230246251565e-15,
+          "minimum_state": 0.0
+        },
+        {
+          "epoch": 5,
+          "elapsed_seconds": 29.270935646999988,
+          "cross_entropy": 131.28430482623205,
+          "accuracy": 0.10434782608695652,
+          "maximum_mass_error": 1.1102230246251565e-15,
+          "minimum_state": 0.0
+        }
+      ],
+      "first_step": {
+        "before_ce": 2.330090648399504,
+        "gradient_norm": 3382.1170105592864,
+        "clipping_factor": 0.0014783639904797886,
+        "gradient_norm_by_group": {
+          "input": 0.01337076741578145,
+          "bias": 1512.35780515483,
+          "direct": 1620.0256241236002,
+          "boundary": 1451.0847822630863,
+          "level": 805.9955864088474,
+          "boundary_bias": 1353.1962306168623,
+          "decay_raw": 405.71311156959644,
+          "initial_boundary": 1332.661537105833,
+          "readout": 0.6672900274129419,
+          "offset": 0.05888487978644427
+        },
+        "after_ce": 1837.9667379772864
+      },
+      "fit_and_validation_seconds": 29.27254273799997,
+      "final_fit_metrics": {
+        "cross_entropy": 131.3428718495969,
+        "accuracy": 0.10401733622270379,
+        "maximum_mass_error": 1.1102230246251565e-15,
+        "minimum_state": 0.0
+      },
+      "final_parameter_change_by_group": {
+        "input": 0.5104958158953836,
+        "bias": 0.11139277328359305,
+        "direct": 0.15717760255195493,
+        "boundary": 0.16197929804576763,
+        "level": 0.29051720587825175,
+        "boundary_bias": 0.11456311949829354,
+        "decay_raw": 0.1607469121595115,
+        "initial_boundary": 0.11635695560758727,
+        "readout": 0.4335977205364318,
+        "offset": 0.4755082248598897
+      }
+    },
+    {
+      "pricing": "frozen",
+      "coordinates": "anchored",
+      "epochs_completed": 5,
+      "trainable_parameters": 198,
+      "optimizer_steps": 120,
+      "gradient_clipped_steps": 0,
+      "selected_epoch": 5,
+      "history": [
+        {
+          "epoch": 0,
+          "elapsed_seconds": 0.5913770760000148,
+          "cross_entropy": 2.3132669089045392,
+          "accuracy": 0.09966555183946488,
+          "maximum_mass_error": 9.992007221626409e-16,
+          "minimum_state": 0.0
+        },
+        {
+          "epoch": 1,
+          "elapsed_seconds": 6.568511548000004,
+          "cross_entropy": 1.668192231317412,
+          "accuracy": 0.43411371237458196,
+          "maximum_mass_error": 8.881784197001252e-16,
+          "minimum_state": 0.0
+        },
+        {
+          "epoch": 2,
+          "elapsed_seconds": 12.594334797000045,
+          "cross_entropy": 1.488779320425919,
+          "accuracy": 0.5311036789297658,
+          "maximum_mass_error": 8.881784197001252e-16,
+          "minimum_state": 0.0
+        },
+        {
+          "epoch": 3,
+          "elapsed_seconds": 18.118962402000022,
+          "cross_entropy": 1.3795138095731387,
+          "accuracy": 0.6,
+          "maximum_mass_error": 1.1102230246251565e-15,
+          "minimum_state": 0.0
+        },
+        {
+          "epoch": 4,
+          "elapsed_seconds": 24.032208002000004,
+          "cross_entropy": 1.3561192104150828,
+          "accuracy": 0.6167224080267558,
+          "maximum_mass_error": 9.992007221626409e-16,
+          "minimum_state": 0.0
+        },
+        {
+          "epoch": 5,
+          "elapsed_seconds": 29.302694188000032,
+          "cross_entropy": 1.3283927405112954,
+          "accuracy": 0.6013377926421405,
+          "maximum_mass_error": 9.992007221626409e-16,
+          "minimum_state": 0.0
+        }
+      ],
+      "first_step": {
+        "before_ce": 2.330090648399504,
+        "gradient_norm": 0.8128974379228666,
+        "clipping_factor": 1.0,
+        "gradient_norm_by_group": {
+          "input": 0.011800735648079388,
+          "bias": 0.0008008206364901729,
+          "direct": 0.0008577398923013633,
+          "boundary": 0.3062031446276982,
+          "level": 0.23346927695982223,
+          "boundary_bias": 0.000312959112807989,
+          "decay_raw": 0.0024011988773679433,
+          "initial_boundary": 0.00065660170999064,
+          "readout": 0.7133860225933449,
+          "offset": 0.05888487978644427
+        },
+        "after_ce": 2.275216284608592
+      },
+      "fit_and_validation_seconds": 29.30520579800003,
+      "final_fit_metrics": {
+        "cross_entropy": 1.3137537268729182,
+        "accuracy": 0.5852642107017836,
+        "maximum_mass_error": 1.1102230246251565e-15,
+        "minimum_state": 0.0
+      },
+      "final_parameter_change_by_group": {
+        "input": 1.4513727329465176,
+        "bias": 1.6298444181648861,
+        "direct": 2.345352126158784,
+        "boundary": 1.298814107145187,
+        "level": 1.6811335888191756,
+        "boundary_bias": 0.7849784386141888,
+        "decay_raw": 0.7131429235635419,
+        "initial_boundary": 0.785108590784309,
+        "readout": 1.776519412337281,
+        "offset": 1.3909761479431517
+      }
+    }
+  ]
+}

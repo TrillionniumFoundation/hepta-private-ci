@@ -1,0 +1,149 @@
+{
+  "model": "AC boundary controller with implicit positive relative diffusion and delayed reset",
+  "cpu": true,
+  "training_steps": 0,
+  "parameter_blocks": {
+    "input_bias": [
+      0,
+      2
+    ],
+    "input_amplitude": [
+      2,
+      4
+    ],
+    "dimensionless_direct_weights": [
+      4,
+      16
+    ],
+    "dimensionless_boundary_weights": [
+      16,
+      28
+    ],
+    "physical_boundary_level_weights": [
+      28,
+      32
+    ],
+    "dimensionless_boundary_bias": [
+      32,
+      34
+    ],
+    "boundary_decay": [
+      34,
+      36
+    ],
+    "initial_scaled_log_boundary": [
+      36,
+      38
+    ],
+    "initial_forced_input": [
+      38,
+      40
+    ]
+  },
+  "python": "3.14.4",
+  "numpy": "2.3.5",
+  "scipy": "1.16.3",
+  "source_seal": {
+    "sealed_at_utc": "2026-12-05T05:12:10.935145+00:00",
+    "executed": false,
+    "candidate_observed": false,
+    "cpu_budget_seconds": 180,
+    "threads": 1,
+    "training_steps": 0,
+    "independent_review": "hx_theory read full source, physical units, all reverse chains and initialization before execution; no blocker found. Root added only AC interpolation explanation to protocol.",
+    "sha256": {
+      "PROTOCOL.md": "9b49861ff3cedbe3bece3c2428d4c97a1de4a63fb66f37d730e93c405b486068",
+      "study.py": "4f411537eecd061a6936e163810932aebd9cdf222e23ab27c36c2a88fe5cbd36",
+      "../dynamic_flux_qualification/study.py": "35d722c1729cd5e4e44229004b1e2f023651331dce846684e8ad2d8e72343e3f",
+      "../hx_reset_bridge/study.py": "3e362cceeda9164d729ad2f782f448cc783a1c5e258b0035973ef02b8d1cf7de",
+      "../hx_reset_bridge/native_source/contract-edit/contract_edit.py": "d78b0eb9a20e67d45e4e85728e8e003f3e7bc7b165d0527e68990243101cfc6b",
+      "../hx_reset_bridge/native_source/theory/he_xiong_reference.py": "0a82fa1bd8bd8802a5c351a9b8a2e3223b3a7ca9d50acd8f12cbd1ce9141b78d"
+    }
+  },
+  "beta": 0.003076923076923077,
+  "horizon": 3.0,
+  "active_nodes": 104,
+  "physical_model": {
+    "direct_J": "-beta * dimensionless_direct_weights",
+    "boundary_K": "beta * dimensionless_boundary_weights",
+    "log_boundary": "beta * scaled_log_boundary",
+    "physical_leak": 1.0,
+    "physical_rest_anchor": 0.0,
+    "boundary_reference": 0.0
+  },
+  "primary_loss": 0.06049867693559777,
+  "gates": {
+    "mass_conservation": true,
+    "state_and_rate_nonnegative": true,
+    "bounded_observations": true,
+    "strictly_positive_finite_boundary": true,
+    "physical_coordinate_identity": true,
+    "nontrivial_boundary_motion": true,
+    "all_forty_gradients": true,
+    "missing_velocity_detected": true,
+    "missing_level_state_credit_detected": true
+  },
+  "all_primary_gates_pass": true,
+  "primary_gradient_max_abs_error": 2.513327948538979e-10,
+  "gradient_max_abs_errors_by_fd_step": [
+    2.513997949399327e-08,
+    2.513327948538979e-10,
+    6.882823466985294e-12
+  ],
+  "negative_control_max_abs_errors": [
+    0.000785357977354767,
+    0.0011759927002441958
+  ],
+  "physical_log_boundary_max_motion": 0.00976920155580389,
+  "physical_log_boundary_max_speed": 0.009624203173555555,
+  "physical_boundary_range": [
+    0.9938650499762345,
+    1.0092735041719818
+  ],
+  "coordinate_identity_max_abs_error": 1.1102230246251565e-16,
+  "mass_error": 7.771561172376096e-15,
+  "minimum_state": 2.6409624497183712e-51,
+  "minimum_rate": 0.0,
+  "input_range": [
+    -4.819847630860039,
+    12.244943094102156
+  ],
+  "refinement": [
+    {
+      "left_dt": 0.01,
+      "right_dt": 0.005,
+      "count_max_abs": 0.00167473755292602,
+      "loss_abs": 6.550207779749267e-05,
+      "output_common_max_abs": 0.0003130000186041815,
+      "scaled_log_boundary_common_max_abs": 0.0030892229048746778
+    },
+    {
+      "left_dt": 0.005,
+      "right_dt": 0.0025,
+      "count_max_abs": 0.0008401247921534516,
+      "loss_abs": 3.2348388545565265e-05,
+      "output_common_max_abs": 0.00015738161648459759,
+      "scaled_log_boundary_common_max_abs": 0.0015401898411802062
+    },
+    {
+      "left_dt": 0.01,
+      "right_dt": 0.0025,
+      "count_max_abs": 0.0025148623450794716,
+      "loss_abs": 9.785046634305794e-05,
+      "output_common_max_abs": 0.0004703782499407283,
+      "scaled_log_boundary_common_max_abs": 0.004629394236697504
+    }
+  ],
+  "refined_losses": [
+    0.06049867693559777,
+    0.060433174857800274,
+    0.06040082646925471
+  ],
+  "minimum_raw_equity": 0.0005926961995863868,
+  "reward_rounding_clip_count": 0,
+  "warnings": [],
+  "arrays_sha256": "d5d89d8bc62c6ea0627f13f474151bbad22b5474cfc70ec7819c21c50dc99a2f",
+  "arrays_bytes": 732616,
+  "main_seconds_excludes_imports_and_final_json": 8.790224721014965,
+  "continuous_physics_or_task_advantage_certified": false
+}

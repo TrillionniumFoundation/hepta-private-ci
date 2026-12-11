@@ -221,32 +221,35 @@ fn update_max(target: &AtomicU64, value: u64) {
 
 #[cfg(test)]
 mod tests {
-    use std::sync::Arc;
+    use std::future::Future;
+    use std::task::Poll;
 
     use super::*;
 
     #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
     async fn records_contention_wait_and_hold_without_changing_serialization() {
-        let lock = Arc::new(MeasuredMutex::with_thresholds(
+        let lock = MeasuredMutex::with_thresholds(
             "test",
             0_u64,
             Duration::from_millis(1),
             Duration::from_millis(1),
-        ));
-        let held = lock.clone();
-        let first = tokio::spawn(async move {
-            let mut guard = held.lock().await;
-            *guard = 1;
-            tokio::time::sleep(Duration::from_millis(10)).await;
-        });
-        tokio::time::sleep(Duration::from_millis(1)).await;
-        let waited = lock.clone();
-        let second = tokio::spawn(async move {
-            let mut guard = waited.lock().await;
-            *guard += 1;
-        });
-        first.await.expect("first lock task");
-        second.await.expect("second lock task");
+        );
+        let mut first = lock.lock().await;
+        *first = 1;
+        let second = lock.lock();
+        tokio::pin!(second);
+        // Poll the actual acquisition while the first guard is held, so the
+        // contender is queued before the measured hold interval begins.
+        std::future::poll_fn(|context| {
+            assert!(second.as_mut().poll(context).is_pending());
+            Poll::Ready(())
+        })
+        .await;
+        tokio::time::sleep(Duration::from_millis(10)).await;
+        drop(first);
+        let mut second = second.await;
+        *second += 1;
+        drop(second);
 
         assert_eq!(*lock.lock().await, 2);
         let telemetry = lock.telemetry();

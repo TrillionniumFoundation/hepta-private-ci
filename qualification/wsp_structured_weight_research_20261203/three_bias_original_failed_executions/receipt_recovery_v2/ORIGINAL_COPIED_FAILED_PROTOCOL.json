@@ -1,0 +1,69 @@
+{
+  "all_graphs_seen_development": true,
+  "automatic_retry": false,
+  "budgets": {
+    "OS_CPU_hard_seconds": 10,
+    "address_space_bytes": 1073741824,
+    "alarm_wall_seconds": 20,
+    "minimum_free_bytes": 2147483648,
+    "physical_receipt_reserve_bytes": 1048576,
+    "successful_CPU_snapshot_seconds": 5,
+    "successful_main_wall_snapshot_seconds": 10
+  },
+  "cases": 6,
+  "clearance_order": [
+    "0",
+    "2^-30"
+  ],
+  "cost_scope": "getrusage CPU through snapshot includes imports; main-entry wall excludes startup; final small serialization/readback/fsync/stdout excluded explicitly. Unknown failures remain unknown.",
+  "inputs": {
+    "/tmp/wsp-20a6-runtime/qualification/wsp_transaction_integration_20261203/strict_improvement_plan_v1/actual_strict_complete_v2/IID_000.COMPILED.private.hnplan": {
+      "bytes": 303120,
+      "sha256": "8ed5a75af55661a5cb6cd97fbb119733822d32e4e3c7e3c075d575db3a09b679"
+    },
+    "/tmp/wsp-20a6-runtime/qualification/wsp_transaction_integration_20261203/strict_improvement_plan_v1/actual_strict_complete_v2/IID_001.COMPILED.private.hnplan": {
+      "bytes": 198928,
+      "sha256": "ad7b56f7ae7d3ef8ea631e6a0a87098319841351e9a893532649907b6c5e1aa4"
+    },
+    "/tmp/wsp-20a6-runtime/qualification/wsp_transaction_integration_20261203/strict_improvement_plan_v1/actual_strict_two_graphs_v2/inputs/ORIGINAL.MODEL.json": {
+      "bytes": 384628,
+      "sha256": "cce6d9e9a1b9a2f17c2fbe3668fedccdaba6de3499d32bb3bd737c656efd9c1b"
+    }
+  },
+  "local_python_metadata": {
+    "bytes": 31028464,
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "resolved": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+    "version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+  },
+  "maximum_subsets": 1794,
+  "method": {
+    "bytes": 3438,
+    "sha256": "61ddcffec65da673ebd51d91813c01fc1c5bec23a856fdffc8f35ed7d2329251"
+  },
+  "model_path": "/tmp/wsp-20a6-runtime/qualification/wsp_transaction_integration_20261203/strict_improvement_plan_v1/actual_strict_two_graphs_v2/inputs/ORIGINAL.MODEL.json",
+  "new_native_execution_authorized": false,
+  "peer": {
+    "bytes": 5694,
+    "sha256": "0041f632d7df9add30c88e182a4bddcaf78b1c39e6dbc3c419173ac5fcd70e35"
+  },
+  "root_review": "Read complete source/method and reviewed peer. Input pins checked against original stored semantic wires. Unique create-only six-case run authorized.",
+  "schema": "hepta.three-bias.six-fixed-case-protocol.v1",
+  "scientific_work": "Exact restricted-family difference constraints, positive-cycle Farkas or convex KKT certificates; no new value/forward/gradient/QR/entropy/checkpoints.",
+  "source": {
+    "bytes": 13663,
+    "sha256": "22e50edfc07f98dde21627dcbeedbde7cfb9f4679af3ed7676aab00aa52ed913"
+  },
+  "source_change_after_peer": false,
+  "status": "FROZEN_AFTER_STATIC_REVIEW",
+  "world_order": [
+    "IID_000",
+    "IID_001",
+    "BOTH_ORIGINAL_GOALS"
+  ],
+  "world_wires": {
+    "IID_000": "/tmp/wsp-20a6-runtime/qualification/wsp_transaction_integration_20261203/strict_improvement_plan_v1/actual_strict_complete_v2/IID_000.COMPILED.private.hnplan",
+    "IID_001": "/tmp/wsp-20a6-runtime/qualification/wsp_transaction_integration_20261203/strict_improvement_plan_v1/actual_strict_complete_v2/IID_001.COMPILED.private.hnplan"
+  }
+}
