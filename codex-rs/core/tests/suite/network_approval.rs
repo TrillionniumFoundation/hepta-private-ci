@@ -1771,6 +1771,13 @@ async fn remote_guardian_network_decisions_are_scoped_to_each_request_and_enviro
     let test = managed_network_unified_exec_test(&server).await?;
     let remote = test.executor_environment().selection().clone();
     assert_eq!(remote.environment_id, REMOTE_ENVIRONMENT_ID);
+    let remote_shell = test
+        .executor_environment()
+        .environment()
+        .info()
+        .await?
+        .shell;
+    assert_eq!(remote_shell.name, "bash");
     let session_call_id = "remote-guardian-session-approval";
     let session_command = remote_network_proxy_request_command("REMOTE_GUARDIAN_SESSION");
     let session_probe_call_id = "remote-guardian-session-probe";
@@ -1809,14 +1816,17 @@ async fn remote_guardian_network_decisions_are_scoped_to_each_request_and_enviro
     ];
 
     let mut scripted_responses = Vec::with_capacity(cases.len() * 3 + 4);
-    for (call_id, command, _, rationale, approved) in &cases {
+    for (call_id, command, environment, rationale, approved) in &cases {
         if *call_id == "local-guardian-deny" {
             scripted_responses.push(sse(vec![
                 ev_response_created("resp-remote-guardian-session-approval-parent"),
                 ev_function_call(
                     session_call_id,
                     "exec_command",
-                    &serde_json::to_string(&network_exec_args(&session_command))?,
+                    &serde_json::to_string(&network_exec_args_for_environment(
+                        &session_command,
+                        REMOTE_ENVIRONMENT_ID,
+                    ))?,
                 ),
                 ev_completed("resp-remote-guardian-session-approval-parent"),
             ]));
@@ -1831,7 +1841,10 @@ async fn remote_guardian_network_decisions_are_scoped_to_each_request_and_enviro
             ev_function_call(
                 call_id,
                 "exec_command",
-                &serde_json::to_string(&network_exec_args(command))?,
+                &serde_json::to_string(&network_exec_args_for_environment(
+                    command,
+                    &environment.environment_id,
+                ))?,
             ),
             ev_completed(&format!("resp-{call_id}-parent")),
         ]));
@@ -1857,7 +1870,10 @@ async fn remote_guardian_network_decisions_are_scoped_to_each_request_and_enviro
         ev_function_call(
             session_probe_call_id,
             "exec_command",
-            &serde_json::to_string(&network_exec_args(&session_probe_command))?,
+            &serde_json::to_string(&network_exec_args_for_environment(
+                &session_probe_command,
+                REMOTE_ENVIRONMENT_ID,
+            ))?,
         ),
         ev_completed("resp-remote-guardian-session-probe-parent"),
     ]));
@@ -1931,7 +1947,7 @@ async fn remote_guardian_network_decisions_are_scoped_to_each_request_and_enviro
         let command = if environment.environment_id == LOCAL_ENVIRONMENT_ID {
             local_shell.derive_exec_args(command, /*use_login_shell*/ false)
         } else {
-            vec!["/bin/sh".to_string(), "-c".to_string(), command.clone()]
+            vec![remote_shell.path.clone(), "-c".to_string(), command.clone()]
         };
         expected_actions.push(json!({
             "host": NETWORK_TEST_HOST,
@@ -2090,7 +2106,7 @@ async fn owner_network_policy_follows_the_selected_remote_command() -> Result<()
             } else {
                 remote_network_proxy_request_command(&marker)
             };
-            let mut args = network_exec_args(&command);
+            let mut args = network_exec_args_for_environment(&command, REMOTE_ENVIRONMENT_ID);
             args["environment_id"] = json!(REMOTE_ENVIRONMENT_ID);
             if suffix == "ESCALATED" {
                 args["sandbox_permissions"] = json!("require_escalated");
@@ -2371,7 +2387,7 @@ fn network_fetch_args(environment_id: &str) -> Value {
     let command = format!(
         "python3 -c \"import urllib.request; opener = urllib.request.build_opener(urllib.request.ProxyHandler()); print('OK:' + opener.open('http://{NETWORK_TEST_HOST}', timeout=2).read().decode(errors='replace'))\""
     );
-    let mut args = network_exec_args(&command);
+    let mut args = network_exec_args_for_environment(&command, environment_id);
     args["environment_id"] = json!(environment_id);
     args
 }
@@ -2677,4 +2693,12 @@ async fn wait_for_turn_complete(test: &TestCodex) {
         matches!(event, EventMsg::TurnComplete(_))
     })
     .await;
+}
+
+fn network_exec_args_for_environment(command: &str, environment_id: &str) -> Value {
+    let mut args = network_exec_args(command);
+    if environment_id == REMOTE_ENVIRONMENT_ID {
+        args["shell"] = json!("bash");
+    }
+    args
 }
