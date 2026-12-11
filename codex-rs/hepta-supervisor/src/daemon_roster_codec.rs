@@ -104,22 +104,8 @@ pub(crate) fn bounded_json(
 }
 
 #[cfg(test)]
-mod tests {
-    use super::BoundedBytes;
-    use pretty_assertions::assert_eq;
-    use std::io::Write;
-
-    #[test]
-    fn byte_admission_preserves_the_prior_buffer_on_rejection() -> std::io::Result<()> {
-        let mut output = BoundedBytes::new(9);
-        output.write_all(b"ordinary")?;
-        assert!(output.write_all(b"xx").is_err());
-        assert_eq!(output.bytes, b"ordinary");
-        assert_eq!(output.bytes.capacity(), 9);
-        assert!(output.overflowed);
-        Ok(())
-    }
-}
+#[path = "daemon_roster_codec_tests.rs"]
+mod tests;
 
 #[cfg(test)]
 pub(crate) mod test_support {
