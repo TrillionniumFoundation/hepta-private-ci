@@ -1,7 +1,24 @@
+load("@crates//:defs.bzl", "all_crate_deps")
+load("@rules_rust//rust:defs.bzl", "rust_library")
 load("//:defs.bzl", "codex_rust_crate")
 
 codex_rust_crate(
     name = "hepta-authbus",
     compile_data = glob(["migrations/**"]),
     crate_name = "codex_hepta_authbus",
+)
+
+# Only Evidence's tests can request the isolated, real retirement fixture.
+# The default product library retains no qualification feature.
+rust_library(
+    name = "hepta-authbus-qualification-retirement-lib",
+    testonly = True,
+    srcs = glob(["src/**/*.rs"]),
+    compile_data = glob(["migrations/**"]),
+    crate_features = ["qualification-issuer-retirement"],
+    crate_name = "codex_hepta_authbus",
+    crate_root = "src/lib.rs",
+    edition = "2024",
+    visibility = ["//codex-rs/hepta-evidence:__pkg__"],
+    deps = all_crate_deps(normal_dev = True),
 )
