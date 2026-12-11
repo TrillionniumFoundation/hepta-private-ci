@@ -1,10 +1,9 @@
-use codex_hepta_authbus::AuthBusAuthorityStore;
 use codex_hepta_authbus::Error;
-use codex_hepta_authbus::IssuerPurpose;
 use codex_hepta_authbus::IssuerRegistration;
 use codex_hepta_authbus::IssuerSpec;
 use codex_hepta_authbus::SignedMessage;
 use codex_hepta_authbus::SignedMessageClaims;
+use codex_hepta_authbus::retire_message_issuer_in_isolated_store;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use codex_state::SqliteConfig;
@@ -175,38 +174,13 @@ async fn issuer_retirement_proof_prunes_replay_rows_but_tombstone_prevents_resur
         .unwrap();
     external = pending;
 
-    let authority = AuthBusAuthorityStore::open(&temp.path().join("authbus-authority.sqlite"))
-        .await
-        .unwrap();
-    authority
-        .enroll_issuer(
-            IssuerPurpose::Message,
-            IssuerSpec {
-                issuer_id: issuer.issuer_id.clone(),
-                key_epoch: issuer.key_epoch,
-                verifying_key: key.verifying_key(),
-            },
-        )
-        .await
-        .unwrap();
-    authority
-        .revoke_issuer(
-            IssuerPurpose::Message,
-            &issuer.issuer_id,
-            issuer.key_epoch,
-            1,
-        )
-        .await
-        .unwrap();
-    let retirement = authority
-        .retire_issuer_epoch(
-            IssuerPurpose::Message,
-            &issuer.issuer_id,
-            issuer.key_epoch,
-            2,
-        )
-        .await
-        .unwrap();
+    let retirement = retire_message_issuer_in_isolated_store(IssuerSpec {
+        issuer_id: issuer.issuer_id.clone(),
+        key_epoch: issuer.key_epoch,
+        verifying_key: key.verifying_key(),
+    })
+    .await
+    .unwrap();
 
     let retirement_pending = store
         .retire_authbus_replay_epoch(&retirement, external)

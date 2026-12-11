@@ -13,6 +13,10 @@ doctest = false
 [lints]
 workspace = true
 
+[features]
+default = []
+qualification-issuer-retirement = ["dep:tempfile"]
+
 [dependencies]
 codex-hepta-types = { path = "../hepta-types" }
 codex-state = { workspace = true }
@@ -21,6 +25,7 @@ ed25519-dalek = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
 sqlx = { workspace = true }
+tempfile = { workspace = true, optional = true }
 thiserror = { workspace = true }
 tokio = { workspace = true, features = ["rt", "sync"] }
 
