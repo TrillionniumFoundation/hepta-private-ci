@@ -43,6 +43,12 @@ elif command == 'query':
         sys.stdout.buffer.write(b'//codex-rs/fake:library\\r\\n')
     else:
         print('//codex-rs/fake:library')
+elif '--config=buildbuddy-generic-rbe' in sys.argv[1:] and os.environ.get('BAZEL_PROBE_REMOTE_ERROR'):
+    print(os.environ['BAZEL_PROBE_REMOTE_ERROR'])
+    sys.exit(2)
+elif command == 'build' and os.environ.get('BAZEL_PROBE_LOCAL_FAIL') == '1' and not os.environ.get('BUILDBUDDY_API_KEY'):
+    print('error: local lint build failed')
+    sys.exit(37)
 elif os.environ.get('BAZEL_PROBE_TIMEOUT_LOG'):
     print('//fake:timed-out                 TIMEOUT in 60.0s')
     print('  ' + Path(os.environ['BAZEL_PROBE_TIMEOUT_LOG']).as_posix())
@@ -56,6 +62,15 @@ elif os.environ.get('BAZEL_PROBE_FAIL') == '1':
     print('FAIL: //fake:target')
     sys.exit(37)
 """
+
+
+CAPABILITY_UNAVAILABLE = (
+    "Error in download_and_extract: "
+    "com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: "
+    "io.grpc.StatusRuntimeException: UNAVAILABLE: "
+    "there was an issue with your request - please contact support at "
+    "https://buildbuddy.io/contact"
+)
 
 
 class RunBazelCiIntegrationTest(unittest.TestCase):
@@ -213,6 +228,9 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
             GITHUB_REPOSITORY="TrillionniumFoundation/hepta-private-ci",
             BUILDBUDDY_API_KEY="recording-probe-key",
             BAZEL_PROBE_FAIL="1",
+            # RUNNER_OS is simulated; Git Bash still runs on Windows.
+            # Preserve the literal Bazel label across its native boundary.
+            MSYS2_ARG_CONV_EXCL="//",
         )
         for runner in ("Linux", "Windows"):
             with self.subTest(runner=runner):
@@ -445,13 +463,14 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
         self.assertIn("--skip_incompatible_explicit_targets", build)
         self.assertEqual(build[build.index("--") + 1 :], ["//codex-rs/fake:library"])
 
-    def run_argument_lint(self) -> subprocess.CompletedProcess[str]:
+    def run_argument_lint(self, *args: str) -> subprocess.CompletedProcess[str]:
         return subprocess.run(
             [
                 self.bash,
                 str(SCRIPTS / "run-argument-comment-lint-bazel.sh"),
                 "--config=argument-comment-lint",
                 "--platforms=//:local_windows",
+                *args,
             ],
             env=self.env,
             check=False,
@@ -492,6 +511,168 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
             if arg.startswith("--target_pattern_file=")
         )
         self.assertFalse(Path(pattern_file).exists())
+
+    def configure_private_lint(self, error: str) -> None:
+        self.env.update(
+            GITHUB_ACTIONS="true",
+            GITHUB_REPOSITORY="TrillionniumFoundation/hepta-private-ci",
+            BUILDBUDDY_API_KEY="test-only-token",
+            BAZEL_PROBE_REMOTE_ERROR=error,
+        )
+
+    def lint_calls(self) -> list[list[str]]:
+        return [
+            json.loads(line)
+            for line in self.log.read_text(encoding="utf-8").splitlines()
+        ]
+
+    def test_windows_argument_lint_capability_outage_uses_complete_native_build(
+        self,
+    ) -> None:
+        self.configure_private_lint(CAPABILITY_UNAVAILABLE)
+        targets = [
+            f"//long_package_{index:04d}/native_component:library"
+            for index in range(900)
+        ]
+        targets.append("//路径:library")
+        roster = self.root / "query labels.txt"
+        roster.write_bytes(("\r\n".join(targets) + "\r\n").encode("utf-8"))
+        self.env.update(
+            BAZEL_PROBE_QUERY_FILE=str(roster),
+            BAZEL_PROBE_ARGV_LIMIT="32767",
+        )
+        result = self.run_argument_lint(
+            "--keep_going", "--build_metadata=COMMIT_SHA=fixed"
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        calls = self.lint_calls()
+        self.assertEqual(len(calls), 3)
+        query, remote, local = calls
+        self.assertIn("query", query)
+        self.assertIn("--config=buildbuddy-generic-rbe", remote)
+        self.assertIn("--host_platform=//:rbe", remote)
+        for args in (remote, local):
+            for flag in (
+                "build",
+                "--config=argument-comment-lint",
+                "--keep_going",
+                "--build_metadata=COMMIT_SHA=fixed",
+                "--skip_incompatible_explicit_targets",
+            ):
+                self.assertIn(flag, args)
+            self.assertEqual(args[args.index("--") + 1 :], targets)
+        for flag in (
+            "--config=ci-windows",
+            "--host_platform=//:local_windows_msvc",
+            "--platforms=//:windows_x86_64_gnullvm",
+            "--extra_execution_platforms=//:windows_x86_64_msvc",
+            "--extra_toolchains=//:windows_gnullvm_tests_on_msvc_host_toolchain",
+            "--extra_toolchains=//:local_windows_msvc_cc_toolchain",
+            "--repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=0",
+        ):
+            self.assertIn(flag, local)
+        for name in (
+            "INCLUDE",
+            "LIB",
+            "LIBPATH",
+            "UniversalCRTSdkDir",
+            "VCToolsInstallDir",
+            "WindowsSdkDir",
+        ):
+            self.assertIn(f"--action_env={name}", local)
+            self.assertIn(f"--host_action_env={name}", local)
+        self.assertIn(
+            f"--action_env=PATH={self.env['CODEX_BAZEL_WINDOWS_PATH']}", local
+        )
+        self.assertIn(
+            f"--host_action_env=PATH={self.env['CODEX_BAZEL_WINDOWS_PATH']}", local
+        )
+        for flag in (
+            "--config=buildbuddy-generic-rbe",
+            "--config=ci-windows-cross",
+            "--host_platform=//:rbe",
+            "--shell_executable=/bin/bash",
+            "--action_env=PATH=/usr/bin:/bin",
+            "--host_action_env=PATH=/usr/bin:/bin",
+        ):
+            self.assertNotIn(flag, local)
+        self.assertFalse(any(arg.startswith("--remote_header=") for arg in local))
+        output = result.stdout + result.stderr
+        self.assertIn(CAPABILITY_UNAVAILABLE, output)
+        self.assertEqual(
+            output.count("running the complete Windows lint build locally once"), 1
+        )
+
+    def test_windows_argument_lint_does_not_retry_other_or_mixed_failures(self) -> None:
+        for error in (
+            "ERROR: repository download failed",
+            "UNAVAILABLE: please contact https://buildbuddy.io/contact",
+            "RemoteExecutionCapabilitiesException: INTERNAL: https://buildbuddy.io/contact",
+            "RemoteExecutionCapabilitiesException: UNAVAILABLE: another service",
+            CAPABILITY_UNAVAILABLE + "\nerror[E0308]: mismatched types",
+            CAPABILITY_UNAVAILABLE
+            + "\nERROR: fake/BUILD.bazel:1:1: Compiling //fake:target failed: (Exit 2)",
+        ):
+            with self.subTest(error=error):
+                self.log.unlink(missing_ok=True)
+                self.configure_private_lint(error)
+                result = self.run_argument_lint()
+                self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+                self.assertEqual(len(self.lint_calls()), 2)
+                self.assertIn(error, result.stdout + result.stderr)
+                self.assertNotIn(
+                    "running the complete Windows lint build locally once",
+                    result.stdout,
+                )
+
+    def test_windows_argument_lint_native_failure_is_not_retried_or_hidden(
+        self,
+    ) -> None:
+        self.configure_private_lint(CAPABILITY_UNAVAILABLE)
+        self.env["BAZEL_PROBE_LOCAL_FAIL"] = "1"
+        result = self.run_argument_lint()
+        self.assertEqual(result.returncode, 37, result.stdout + result.stderr)
+        self.assertEqual(len(self.lint_calls()), 3)
+        self.assertIn(CAPABILITY_UNAVAILABLE, result.stdout + result.stderr)
+        self.assertIn("error: local lint build failed", result.stdout + result.stderr)
+
+    def test_windows_argument_lint_preserves_explicit_caller_policies(self) -> None:
+        for option in (
+            "--platforms=//:custom-target",
+            "--config=remote",
+            "--remote_executor=grpcs://example.invalid",
+            "--bazelrc=explicit.bazelrc",
+            "--spawn_strategy=remote",
+        ):
+            with self.subTest(option=option):
+                self.log.unlink(missing_ok=True)
+                self.configure_private_lint(CAPABILITY_UNAVAILABLE)
+                result = self.run_argument_lint(option)
+                self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+                calls = self.lint_calls()
+                self.assertEqual(len(calls), 2)
+                self.assertIn(option, calls[-1])
+
+    def test_windows_argument_lint_fallback_is_private_ci_caller_only(self) -> None:
+        for changes in (
+            {"GITHUB_REPOSITORY": "other/repository"},
+            {"GITHUB_ACTIONS": "false"},
+        ):
+            with self.subTest(changes=changes):
+                self.log.unlink(missing_ok=True)
+                self.configure_private_lint(CAPABILITY_UNAVAILABLE)
+                self.env.update(changes)
+                result = self.run_argument_lint()
+                self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+                self.assertEqual(len(self.lint_calls()), 2)
+
+    def test_windows_argument_lint_remote_success_is_not_repeated(self) -> None:
+        self.configure_private_lint("")
+        result = self.run_argument_lint()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        calls = self.lint_calls()
+        self.assertEqual(len(calls), 2)
+        self.assertIn("--config=buildbuddy-generic-rbe", calls[-1])
 
     def test_authenticated_cross_keeps_linux_build_actions_and_windows_tests(
         self,
