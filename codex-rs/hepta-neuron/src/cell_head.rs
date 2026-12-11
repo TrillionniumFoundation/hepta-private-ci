@@ -8,6 +8,10 @@ use codex_hepta_types::StableId;
 
 use crate::SharedFeatureBatchV1;
 
+#[path = "cell_head_partition.rs"]
+mod partition;
+pub use partition::CellHeadPartitionErrorV1;
+
 const CELL_HEAD_Q24_SCALE: i128 = 1_i128 << 24;
 
 /// Maximum magnitude accepted for Q24 inputs, parameters, and outputs.
