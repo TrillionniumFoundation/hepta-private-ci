@@ -2,6 +2,7 @@
 
 use std::path::Path;
 use std::time::Duration;
+use std::time::Instant;
 
 use codex_hepta_contracts::AgentId;
 use codex_hepta_fleet::AgentManifest;
@@ -18,6 +19,7 @@ use tokio_util::sync::CancellationToken;
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn two_hundred_fifty_six_agent_control_plane_records_lock_latency() -> anyhow::Result<()> {
+    let fixture_started = Instant::now();
     let temp = tempfile::Builder::new()
         .prefix("hsup-metrics-")
         .tempdir_in("/tmp")?;
@@ -36,17 +38,44 @@ async fn two_hundred_fifty_six_agent_control_plane_records_lock_latency() -> any
         agents.push(agent_id);
     }
 
+    eprintln!(
+        "registered 256 fixture agents in {:?}",
+        fixture_started.elapsed()
+    );
     let socket = registry.layout().supervisor_socket().to_path_buf();
     let metrics = temp.path().join("supervisor-lock-metrics.json");
     let cancellation = CancellationToken::new();
+    let _cancel_on_exit = cancellation.clone().drop_guard();
     let daemon_cancellation = cancellation.clone();
     let daemon_root = root.clone();
     let metrics_for_daemon = metrics.clone();
-    let daemon = tokio::spawn(async move {
-        run_supervisord_qualification(daemon_root, daemon_cancellation, None, metrics_for_daemon)
-            .await
+    let startup_started = Instant::now();
+    let mut daemon = tokio::spawn(async move {
+        let result = run_supervisord_qualification(
+            daemon_root,
+            daemon_cancellation,
+            /*production_grant_verifier*/ None,
+            metrics_for_daemon,
+        )
+        .await;
+        eprintln!(
+            "fixture daemon returned after {:?}: {:?}",
+            startup_started.elapsed(),
+            result
+        );
+        result
     });
-    wait_for_path(&socket).await?;
+    tokio::select! {
+        result = &mut daemon => {
+            result??;
+            anyhow::bail!("supervisord exited before its socket was ready");
+        }
+        ready = wait_for_path(&socket) => ready?,
+    }
+    eprintln!(
+        "fixture daemon socket ready after {:?}",
+        startup_started.elapsed()
+    );
 
     let client = SupervisordClient::new(socket.clone())?;
     assert_eq!(client.health().await?.registered_agents, 256);
