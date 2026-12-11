@@ -268,7 +268,7 @@ fn score_floor_applies_to_every_returned_selection() {
     }];
     let high = candidate(record(1), RetrievalChannelV1::Lexical, 1);
     let mut low = candidate(record(2), RetrievalChannelV1::Lexical, 2);
-    low.normalized_score = FixedQ32::from_raw(1);
+    low.normalized_score = FixedQ32::from_raw(/*raw*/ 1);
     let packet = recall(&cue, &policy, vec![high, low])
         .unwrap_or_else(|error| panic!("valid recall: {error}"));
     assert_eq!(packet.disposition, RecallDispositionV1::Recalled);

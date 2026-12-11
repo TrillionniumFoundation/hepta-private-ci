@@ -937,7 +937,7 @@ mod tests {
             owner_id: id("planner"),
             revision: Revision::new(1).expect("revision"),
             objective_digest: digest("objective"),
-            body_generation: Generation::new(1).expect("generation"),
+            body_generation: Generation::new(/*value*/ 1).expect("generation"),
             configuration_digest: digest("configuration"),
             observed_at_micros: 90,
             expires_at_micros: 500,
@@ -965,7 +965,7 @@ mod tests {
     fn snapshot_request() -> SnapshotRequestV1 {
         SnapshotRequestV1 {
             objective_digest: digest("objective"),
-            body_generation: Generation::new(1).expect("generation"),
+            body_generation: Generation::new(/*value*/ 1).expect("generation"),
             configuration_digest: digest("configuration"),
             revocation_frontier_digest: digest("revocations"),
             snapshot_policy_digest: digest("snapshot-policy"),

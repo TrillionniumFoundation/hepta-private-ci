@@ -248,6 +248,6 @@ fn signed_qualification_e2e_binds_plan_holdout_roles_and_trust() {
     assert!(!decision.decision.authority.grants_any());
 
     let mut tampered = bundle;
-    tampered.metrics[0].candidate.lower = FixedQ32::from_raw(99);
+    tampered.metrics[0].candidate.lower = FixedQ32::from_raw(/*raw*/ 99);
     assert!(decide_with_signed_evidence_v2(tampered, roles, &evidence, &verifier, 50).is_err());
 }

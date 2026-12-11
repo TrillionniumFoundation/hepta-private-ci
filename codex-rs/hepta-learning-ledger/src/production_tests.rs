@@ -318,7 +318,7 @@ fn credit_batch() -> CreditAllocationBatchV1 {
         episode_id: id("episode"),
         outcome_id: id("outcome-2"),
         allocator: principal("allocator"),
-        terminal_outcome: FixedQ32::from_raw(120),
+        terminal_outcome: FixedQ32::from_raw(/*raw*/ 120),
         allocations: vec![
             CreditAllocationV1 {
                 target_id: id("artifact-a"),
@@ -329,7 +329,7 @@ fn credit_batch() -> CreditAllocationBatchV1 {
                 credit: FixedQ32::from_raw(50),
             },
         ],
-        conservation_residual: FixedQ32::from_raw(10),
+        conservation_residual: FixedQ32::from_raw(/*raw*/ 10),
         support_digest: digest("credit-support"),
         finalized: true,
     }

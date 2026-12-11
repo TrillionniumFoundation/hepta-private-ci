@@ -46,7 +46,7 @@ fn snapshot_and_receipt() -> (GlobalStateSnapshotV1, FeasiblePlanReceiptV1) {
     let snapshot = must(collect_snapshot(
         SnapshotRequestV1 {
             objective_digest: digest("objective"),
-            body_generation: must(Generation::new(1)),
+            body_generation: must(Generation::new(/*value*/ 1)),
             configuration_digest: digest("configuration"),
             revocation_frontier_digest: digest("revocations"),
             snapshot_policy_digest: digest("snapshot-policy"),

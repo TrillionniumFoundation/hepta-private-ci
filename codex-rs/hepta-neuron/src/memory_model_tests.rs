@@ -54,7 +54,7 @@ fn artifact_bytes() -> Vec<u8> {
 fn configurations(
     artifact: &MemoryCellArtifactV1,
 ) -> (SparseConfig, NeuronRuntimeConfigV1, Vec<u8>) {
-    let generation = checked(Generation::new(1));
+    let generation = checked(Generation::new(/*value*/ 1));
     let encoder = Digest32::of_bytes(b"fixture.numeric.encoder");
     let preprocessing = Digest32::of_bytes(b"fixture.numeric.preprocessing");
     let manifest = checked(serde_json::to_vec(&serde_json::json!({
@@ -319,7 +319,7 @@ fn actual_memory_port_commits_and_recovers_with_durable_independent_witness() {
     );
     let mut stale =
         checked(owner.model_request(&input(3, second.tick.checkpoint_after, [Q24, Q24])));
-    stale.generation = checked(Generation::new(2));
+    stale.generation = checked(Generation::new(/*value*/ 2));
     assert_eq!(port.execute(&stale), Err(NeuronModelError::Rejected));
     let invalid = input(3, second.tick.checkpoint_after, [2 * Q24, 0]);
     assert_eq!(

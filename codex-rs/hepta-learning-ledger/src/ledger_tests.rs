@@ -389,7 +389,7 @@ fn atomic_credit_batch_enforces_terminal_value_and_conservation() {
         ))),
     );
     let mut nonconserving = atomic_credit_batch("auth-outcome-1", 120);
-    nonconserving.conservation_residual = FixedQ32::from_raw(9);
+    nonconserving.conservation_residual = FixedQ32::from_raw(/*raw*/ 9);
     assert_eq!(
         must_err(wrong.append(LedgerEvent::CreditBatchV2(nonconserving))),
         LedgerError::CreditConservation
