@@ -35,40 +35,44 @@ fn signed_request() -> anyhow::Result<ProductionCallerRequest> {
     let mut runtime = H7QualificationRuntime::new();
     let event = codex_hepta_memory::H7TrajectoryEvent::new(
         "caller-request-trajectory",
-        1,
+        /*event_seq*/ 1,
         "reload",
-        100,
-        true,
-        1,
-        1,
-        1,
+        /*reward_bps*/ 100,
+        /*safety_ok*/ true,
+        /*authority_epoch*/ 1,
+        /*owner_epoch*/ 1,
+        /*generation*/ 1,
         Sha256Digest::for_bytes(b"caller-request-fence"),
     )?;
     runtime.append_trajectory_event(event)?;
     runtime.evaluate_trajectory("caller-request-trajectory")?;
-    let artifact =
-        runtime.propose_artifact("caller-request-artifact", "caller-request-trajectory", 1)?;
-    let h7_envelope = H7ArtifactSigner::from_seed("caller-h7", 1, [7; 32])?.sign(
+    let artifact = runtime.propose_artifact(
+        "caller-request-artifact",
+        "caller-request-trajectory",
+        /*generation*/ 1,
+    )?;
+    let h7_envelope = H7ArtifactSigner::from_seed("caller-h7", /*signer_epoch*/ 1, [7; 32])?.sign(
         &artifact,
-        None,
+        /*ope*/ None,
         H7SignedArtifactTransition::Reload,
-        0,
-        None,
-        100,
-        200,
+        /*expected_runtime_generation*/ 0,
+        /*predecessor_artifact_sha256*/ None,
+        /*issued_at_unix_seconds*/ 100,
+        /*expires_at_unix_seconds*/ 200,
     )?;
-    let grant = H7H89ProductionGrantSigner::from_seed("caller-policy", 4, [9; 32])?.sign(
-        &agent,
-        "release-v1",
-        "release-v2",
-        H7H89ProductionTransition::Upgrade,
-        &h7_envelope,
-        7,
-        9,
-        11,
-        100,
-        200,
-    )?;
+    let grant =
+        H7H89ProductionGrantSigner::from_seed("caller-policy", /*signer_epoch*/ 4, [9; 32])?.sign(
+            &agent,
+            "release-v1",
+            "release-v2",
+            H7H89ProductionTransition::Upgrade,
+            &h7_envelope,
+            /*expected_control_revision*/ 7,
+            /*expected_lifecycle_generation*/ 9,
+            /*authority_epoch*/ 11,
+            /*issued_at_unix_seconds*/ 100,
+            /*expires_at_unix_seconds*/ 200,
+        )?;
     Ok(ProductionCallerRequest {
         fence: SupervisordControlFence {
             agent_id: agent,

@@ -80,7 +80,7 @@ fn two_real_pairs_restart_one_without_peer_pid_churn() -> Result<()> {
     let _pair_product_test_guard = PAIR_PRODUCT_TEST_LOCK
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
-    let mut fixture = PairFleet::new(2)?;
+    let mut fixture = PairFleet::new(/*count*/ 2)?;
     fixture.start_all()?;
     fixture.wait_ready(Duration::from_secs(60))?;
     let target = fixture.agents[0].clone();
@@ -124,7 +124,7 @@ fn five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash() -> Resu
     let _pair_product_test_guard = PAIR_PRODUCT_TEST_LOCK
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
-    let mut fixture = PairFleet::new(5)?;
+    let mut fixture = PairFleet::new(/*count*/ 5)?;
     let started = Instant::now();
     fixture.warm_first_pair()?;
     eprintln!(
@@ -153,7 +153,7 @@ fn five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash() -> Resu
     drop(old);
     let (recovered, report) = Supervisor::recover(
         fixture.registry.clone(),
-        UnixProcessDriver::new(64).map_err(anyhow::Error::msg)?,
+        UnixProcessDriver::new(/*log_channel_capacity*/ 64).map_err(anyhow::Error::msg)?,
         test_config(),
         Instant::now(),
     )?;
@@ -315,7 +315,7 @@ impl PairFleet {
         }
         let (supervisor, report) = Supervisor::recover(
             registry.clone(),
-            UnixProcessDriver::new(64).map_err(anyhow::Error::msg)?,
+            UnixProcessDriver::new(/*log_channel_capacity*/ 64).map_err(anyhow::Error::msg)?,
             test_config(),
             Instant::now(),
         )?;

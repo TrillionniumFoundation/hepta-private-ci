@@ -15,13 +15,13 @@ fn identity(
 
 #[test]
 fn complete_pages_validate_the_snapshot_digest_and_order() -> TestResult {
-    let original = statuses(2)?;
-    let snapshot = identity(&original, 2)?;
+    let original = statuses(/*count*/ 2)?;
+    let snapshot = identity(&original, /*limit*/ 2)?;
     let cursor = SupervisordRosterCursor {
         snapshot: snapshot.clone(),
         after_agent_id: original[0].agent_id.clone(),
     };
-    let mut assembly = Assembly::new(2);
+    let mut assembly = Assembly::new(/*limit*/ 2);
     assert_eq!(
         assembly.append(
             snapshot.clone(),
@@ -40,13 +40,13 @@ fn complete_pages_validate_the_snapshot_digest_and_order() -> TestResult {
 
 #[test]
 fn duplicate_or_incomplete_pages_never_yield_a_partial_roster() -> TestResult {
-    let original = statuses(2)?;
-    let snapshot = identity(&original, 2)?;
+    let original = statuses(/*count*/ 2)?;
+    let snapshot = identity(&original, /*limit*/ 2)?;
     let cursor = SupervisordRosterCursor {
         snapshot: snapshot.clone(),
         after_agent_id: original[0].agent_id.clone(),
     };
-    let mut assembly = Assembly::new(2);
+    let mut assembly = Assembly::new(/*limit*/ 2);
     assembly.append(snapshot.clone(), original[..1].to_vec(), Some(cursor))?;
     assert!(
         assembly
@@ -57,7 +57,7 @@ fn duplicate_or_incomplete_pages_never_yield_a_partial_roster() -> TestResult {
             )
             .is_err()
     );
-    let mut fresh = Assembly::new(2);
+    let mut fresh = Assembly::new(/*limit*/ 2);
     assert!(
         fresh
             .append(snapshot, original[..1].to_vec(), /*next_cursor*/ None)
@@ -68,21 +68,21 @@ fn duplicate_or_incomplete_pages_never_yield_a_partial_roster() -> TestResult {
 
 #[test]
 fn changed_payload_and_nonadvancing_cursor_are_rejected() -> TestResult {
-    let original = statuses(2)?;
-    let snapshot = identity(&original, 2)?;
+    let original = statuses(/*count*/ 2)?;
+    let snapshot = identity(&original, /*limit*/ 2)?;
     let cursor = SupervisordRosterCursor {
         snapshot: snapshot.clone(),
         after_agent_id: original[1].agent_id.clone(),
     };
     assert!(
-        Assembly::new(2)
+        Assembly::new(/*limit*/ 2)
             .append(snapshot.clone(), original[..1].to_vec(), Some(cursor),)
             .is_err()
     );
     let mut changed = original;
     changed[1].lifecycle_generation = 2;
     changed[1].control_fence.lifecycle_generation = 2;
-    let mut assembly = Assembly::new(2);
+    let mut assembly = Assembly::new(/*limit*/ 2);
     assembly.append(snapshot, changed, /*next_cursor*/ None)?;
     assert!(assembly.finish().is_err());
     Ok(())
@@ -91,11 +91,11 @@ fn changed_payload_and_nonadvancing_cursor_are_rejected() -> TestResult {
 #[test]
 fn received_byte_accounting_admits_only_the_original_aggregate_bound() -> TestResult {
     assert_eq!(
-        checked_total(MAX_SUPERVISORD_ROSTER_BYTES - 1, 1)?,
+        checked_total(MAX_SUPERVISORD_ROSTER_BYTES - 1, /*frame*/ 1)?,
         MAX_SUPERVISORD_ROSTER_BYTES
     );
-    assert!(checked_total(MAX_SUPERVISORD_ROSTER_BYTES, 1).is_err());
-    assert!(checked_total(usize::MAX, 1).is_err());
+    assert!(checked_total(MAX_SUPERVISORD_ROSTER_BYTES, /*frame*/ 1).is_err());
+    assert!(checked_total(usize::MAX, /*frame*/ 1).is_err());
     Ok(())
 }
 
@@ -207,16 +207,16 @@ mod socket {
         let temporary = tempfile::tempdir()?;
         let socket_path = temporary.path().join("roster.sock");
         let listener = UnixListener::bind(&socket_path)?;
-        let original = statuses(2)?;
+        let original = statuses(/*count*/ 2)?;
         let server = tokio::spawn(serve(
             listener,
             original.clone(),
             Duration::ZERO,
             /*change_after_first*/ false,
-            2,
+            /*page_cap*/ 2,
         ));
         let client = SupervisordClient::new(socket_path)?;
-        assert_eq!(client.roster(2).await?, original);
+        assert_eq!(client.roster(/*limit*/ 2).await?, original);
         assert_eq!(server.await??, 3);
         Ok(())
     }
@@ -228,15 +228,15 @@ mod socket {
         let listener = UnixListener::bind(&socket_path)?;
         let server = tokio::spawn(serve(
             listener,
-            statuses(2)?,
+            statuses(/*count*/ 2)?,
             Duration::from_millis(150),
             /*change_after_first*/ false,
-            2,
+            /*page_cap*/ 2,
         ));
         let mut client = SupervisordClient::new(socket_path)?;
         client.timeout = Duration::from_millis(250);
         let error = client
-            .roster(2)
+            .roster(/*limit*/ 2)
             .await
             .err()
             .ok_or_else(|| std::io::Error::other("shared deadline did not expire"))?;
@@ -252,14 +252,14 @@ mod socket {
         let listener = UnixListener::bind(&socket_path)?;
         let server = tokio::spawn(serve(
             listener,
-            statuses(2)?,
+            statuses(/*count*/ 2)?,
             Duration::ZERO,
             /*change_after_first*/ true,
-            2,
+            /*page_cap*/ 2,
         ));
         let client = SupervisordClient::new(socket_path)?;
         let error = client
-            .roster(2)
+            .roster(/*limit*/ 2)
             .await
             .err()
             .ok_or_else(|| std::io::Error::other("changed snapshot unexpectedly succeeded"))?;
@@ -275,14 +275,14 @@ mod socket {
         let listener = UnixListener::bind(&socket_path)?;
         let server = tokio::spawn(serve(
             listener,
-            statuses(18)?,
+            statuses(/*count*/ 18)?,
             Duration::ZERO,
             /*change_after_first*/ false,
-            16,
+            /*page_cap*/ 16,
         ));
         let client = SupervisordClient::new(socket_path)?;
         let error = client
-            .roster(18)
+            .roster(/*limit*/ 18)
             .await
             .err()
             .ok_or_else(|| std::io::Error::other("page request bound was not enforced"))?;

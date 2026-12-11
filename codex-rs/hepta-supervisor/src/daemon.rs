@@ -176,7 +176,12 @@ pub async fn run_supervisord(
     fleet_root: HeptaFleetRoot,
     cancellation: CancellationToken,
 ) -> Result<(), SupervisorError> {
-    run_supervisord_inner(fleet_root, cancellation, None).await
+    run_supervisord_inner(
+        fleet_root,
+        cancellation,
+        /*production_grant_verifier*/ None,
+    )
+    .await
 }
 
 /// Production entry point for a daemon whose trust root was pinned by an
@@ -202,8 +207,13 @@ async fn run_supervisord_inner(
     cancellation: CancellationToken,
     production_grant_verifier: Option<H7H89ProductionGrantVerifier>,
 ) -> Result<(), SupervisorError> {
-    run_supervisord_inner_with_metrics(fleet_root, cancellation, production_grant_verifier, None)
-        .await
+    run_supervisord_inner_with_metrics(
+        fleet_root,
+        cancellation,
+        production_grant_verifier,
+        /*lock_metrics_output*/ None,
+    )
+    .await
 }
 
 /// Runs the same daemon with advisory, classified lock snapshots.
@@ -249,8 +259,8 @@ async fn run_supervisord_inner_with_metrics(
     }
     let layout = registry.layout().clone();
     let instance = SingleInstanceLock::acquire(layout.supervisor_lock())?;
-    let driver =
-        UnixProcessDriver::new(256).map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+    let driver = UnixProcessDriver::new(/*log_channel_capacity*/ 256)
+        .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
     let (supervisor, recovery) = Supervisor::recover(
         registry.clone(),
         driver,
@@ -469,10 +479,10 @@ async fn serve_connection(
             write_response(
                 &mut writer,
                 error_response(
-                    0,
+                    /*request_id*/ 0,
                     "invalid_frame",
                     "request is not valid supervisord control JSON",
-                    None,
+                    /*actual*/ None,
                 ),
             )
             .await?;
@@ -484,13 +494,13 @@ async fn serve_connection(
             request.request_id,
             "unsupported_schema",
             "unsupported supervisord control schema",
-            None,
+            /*actual*/ None,
         ),
         Err(SupervisordRequestValidationError::InvalidRequest) => error_response(
             request.request_id,
             "invalid_frame",
             "request is not valid supervisord control JSON",
-            None,
+            /*actual*/ None,
         ),
         Ok(()) => SupervisordResponse {
             schema_version: SUPERVISORD_CONTROL_SCHEMA_VERSION,
@@ -1831,7 +1841,8 @@ mod tests {
         let path = registry.layout().supervisor_socket().to_path_buf();
         let lock_path = registry.layout().supervisor_lock().to_path_buf();
         let instance = SingleInstanceLock::acquire(&lock_path).expect("claim fleet lock");
-        let driver = UnixProcessDriver::new(256).expect("native process driver");
+        let driver =
+            UnixProcessDriver::new(/*log_channel_capacity*/ 256).expect("native process driver");
         let (supervisor, recovery) = Supervisor::recover(
             registry.clone(),
             driver,
@@ -1939,9 +1950,9 @@ mod tests {
             crate::H7H89ProductionTransition::Upgrade,
             "release-v1",
             "release-v2",
-            0,
+            /*expected_control_revision*/ 0,
             record.lifecycle.generation,
-            1,
+            /*authority_epoch*/ 1,
             crate::signed_intent::SignedIntentStatus::Queued,
         )
         .expect("signed intent");
@@ -1952,7 +1963,7 @@ mod tests {
         let daemon = tokio::spawn(run_supervisord_inner(
             fleet_root.clone(),
             cancellation.clone(),
-            None,
+            /*production_grant_verifier*/ None,
         ));
         let client =
             crate::SupervisordClient::new(registry.layout().supervisor_socket().to_path_buf())

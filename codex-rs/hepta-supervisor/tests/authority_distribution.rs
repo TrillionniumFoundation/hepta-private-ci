@@ -23,17 +23,20 @@ const AGENT_ID: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
 fn pinned_bundle_rotation_rejects_predecessor_and_accepts_current_signer() -> anyhow::Result<()> {
     let envelope = h7_envelope()?;
     let agent = AgentId::parse(AGENT_ID).context("fixed AgentId")?;
-    let old_signer = H7H89ProductionGrantSigner::from_seed("release-policy", 3, [3; 32])
-        .context("old signer")?;
-    let current_signer = H7H89ProductionGrantSigner::from_seed("release-policy", 4, [4; 32])
-        .context("current signer")?;
-    let h7_signer = H7ArtifactSigner::from_seed("h7-policy", 9, [7; 32]).context("H7 signer")?;
+    let old_signer =
+        H7H89ProductionGrantSigner::from_seed("release-policy", /*signer_epoch*/ 3, [3; 32])
+            .context("old signer")?;
+    let current_signer =
+        H7H89ProductionGrantSigner::from_seed("release-policy", /*signer_epoch*/ 4, [4; 32])
+            .context("current signer")?;
+    let h7_signer = H7ArtifactSigner::from_seed("h7-policy", /*signer_epoch*/ 9, [7; 32])
+        .context("H7 signer")?;
     let bundle = ProductionAuthorityBundle::new(
         current_signer.signer_id(),
         current_signer.signer_epoch(),
         current_signer.verifying_key(),
         "h7-policy",
-        9,
+        /*h7_signer_epoch*/ 9,
         h7_signer.verifying_key(),
     )
     .context("bundle")?;
@@ -44,7 +47,7 @@ fn pinned_bundle_rotation_rejects_predecessor_and_accepts_current_signer() -> an
     let (_, verifier) = ProductionAuthorityBundle::load_pinned(&path, &bundle.bundle_sha256)
         .context("load pinned bundle")?;
 
-    let old_grant = grant(&old_signer, &envelope, &agent, 11)?;
+    let old_grant = grant(&old_signer, &envelope, &agent, /*authority_epoch*/ 11)?;
     assert_eq!(
         verifier.verify(
             &old_grant,
@@ -52,15 +55,20 @@ fn pinned_bundle_rotation_rejects_predecessor_and_accepts_current_signer() -> an
             &agent,
             "release-v1",
             "release-v2",
-            5,
-            7,
-            11,
-            150,
+            /*expected_control_revision*/ 5,
+            /*expected_lifecycle_generation*/ 7,
+            /*expected_authority_epoch*/ 11,
+            /*now_unix_seconds*/ 150,
         ),
         Err(ProductionAuthorityError::SignerEpochMismatch)
     );
 
-    let current_grant = grant(&current_signer, &envelope, &agent, 11)?;
+    let current_grant = grant(
+        &current_signer,
+        &envelope,
+        &agent,
+        /*authority_epoch*/ 11,
+    )?;
     verifier
         .verify(
             &current_grant,
@@ -68,10 +76,10 @@ fn pinned_bundle_rotation_rejects_predecessor_and_accepts_current_signer() -> an
             &agent,
             "release-v1",
             "release-v2",
-            5,
-            7,
-            11,
-            150,
+            /*expected_control_revision*/ 5,
+            /*expected_lifecycle_generation*/ 7,
+            /*expected_authority_epoch*/ 11,
+            /*now_unix_seconds*/ 150,
         )
         .context("current signer grant")?;
     Ok(())
@@ -81,23 +89,31 @@ fn pinned_bundle_rotation_rejects_predecessor_and_accepts_current_signer() -> an
 fn wrong_signer_stale_grant_and_authority_epoch_rollover_fail_closed() -> anyhow::Result<()> {
     let envelope = h7_envelope()?;
     let agent = AgentId::parse(AGENT_ID).context("fixed AgentId")?;
-    let current_signer = H7H89ProductionGrantSigner::from_seed("release-policy", 4, [4; 32])
-        .context("current signer")?;
-    let wrong_signer = H7H89ProductionGrantSigner::from_seed("other-policy", 4, [8; 32])
-        .context("wrong signer")?;
-    let h7_signer = H7ArtifactSigner::from_seed("h7-policy", 9, [7; 32]).context("H7 signer")?;
+    let current_signer =
+        H7H89ProductionGrantSigner::from_seed("release-policy", /*signer_epoch*/ 4, [4; 32])
+            .context("current signer")?;
+    let wrong_signer =
+        H7H89ProductionGrantSigner::from_seed("other-policy", /*signer_epoch*/ 4, [8; 32])
+            .context("wrong signer")?;
+    let h7_signer = H7ArtifactSigner::from_seed("h7-policy", /*signer_epoch*/ 9, [7; 32])
+        .context("H7 signer")?;
     let bundle = ProductionAuthorityBundle::new(
         current_signer.signer_id(),
         current_signer.signer_epoch(),
         current_signer.verifying_key(),
         "h7-policy",
-        9,
+        /*h7_signer_epoch*/ 9,
         h7_signer.verifying_key(),
     )
     .context("bundle")?;
     let verifier = bundle.verifier().context("bundle verifier")?;
 
-    let wrong_grant = grant(&wrong_signer, &envelope, &agent, 11)?;
+    let wrong_grant = grant(
+        &wrong_signer,
+        &envelope,
+        &agent,
+        /*authority_epoch*/ 11,
+    )?;
     assert_eq!(
         verifier.verify(
             &wrong_grant,
@@ -105,15 +121,20 @@ fn wrong_signer_stale_grant_and_authority_epoch_rollover_fail_closed() -> anyhow
             &agent,
             "release-v1",
             "release-v2",
-            5,
-            7,
-            11,
-            150,
+            /*expected_control_revision*/ 5,
+            /*expected_lifecycle_generation*/ 7,
+            /*expected_authority_epoch*/ 11,
+            /*now_unix_seconds*/ 150,
         ),
         Err(ProductionAuthorityError::SignerMismatch)
     );
 
-    let stale_epoch = grant(&current_signer, &envelope, &agent, 10)?;
+    let stale_epoch = grant(
+        &current_signer,
+        &envelope,
+        &agent,
+        /*authority_epoch*/ 10,
+    )?;
     assert_eq!(
         verifier.verify(
             &stale_epoch,
@@ -121,10 +142,10 @@ fn wrong_signer_stale_grant_and_authority_epoch_rollover_fail_closed() -> anyhow
             &agent,
             "release-v1",
             "release-v2",
-            5,
-            7,
-            11,
-            150,
+            /*expected_control_revision*/ 5,
+            /*expected_lifecycle_generation*/ 7,
+            /*expected_authority_epoch*/ 11,
+            /*now_unix_seconds*/ 150,
         ),
         Err(ProductionAuthorityError::AuthorityEpochFence {
             expected: 11,
@@ -139,11 +160,11 @@ fn wrong_signer_stale_grant_and_authority_epoch_rollover_fail_closed() -> anyhow
             "release-v2",
             H7H89ProductionTransition::Upgrade,
             &envelope,
-            5,
-            7,
-            11,
-            100,
-            120,
+            /*expected_control_revision*/ 5,
+            /*expected_lifecycle_generation*/ 7,
+            /*authority_epoch*/ 11,
+            /*issued_at_unix_seconds*/ 100,
+            /*expires_at_unix_seconds*/ 120,
         )
         .context("expired grant shape")?;
     assert_eq!(
@@ -153,10 +174,10 @@ fn wrong_signer_stale_grant_and_authority_epoch_rollover_fail_closed() -> anyhow
             &agent,
             "release-v1",
             "release-v2",
-            5,
-            7,
-            11,
-            150,
+            /*expected_control_revision*/ 5,
+            /*expected_lifecycle_generation*/ 7,
+            /*expected_authority_epoch*/ 11,
+            /*now_unix_seconds*/ 150,
         ),
         Err(ProductionAuthorityError::Expired)
     );
@@ -226,11 +247,11 @@ fn grant(
             "release-v2",
             H7H89ProductionTransition::Upgrade,
             envelope,
-            5,
-            7,
+            /*expected_control_revision*/ 5,
+            /*expected_lifecycle_generation*/ 7,
             authority_epoch,
-            110,
-            190,
+            /*issued_at_unix_seconds*/ 110,
+            /*expires_at_unix_seconds*/ 190,
         )
         .context("grant")
 }
@@ -239,13 +260,13 @@ fn h7_envelope() -> anyhow::Result<H7SignedArtifactEnvelope> {
     let mut runtime = H7QualificationRuntime::new();
     let event = codex_hepta_memory::H7TrajectoryEvent::new(
         "authority-distribution-trajectory",
-        1,
+        /*event_seq*/ 1,
         "reload",
-        100,
-        true,
-        1,
-        1,
-        1,
+        /*reward_bps*/ 100,
+        /*safety_ok*/ true,
+        /*authority_epoch*/ 1,
+        /*owner_epoch*/ 1,
+        /*generation*/ 1,
         Sha256Digest::for_bytes(b"authority-distribution-fence"),
     )
     .context("trajectory event")?;
@@ -259,19 +280,19 @@ fn h7_envelope() -> anyhow::Result<H7SignedArtifactEnvelope> {
         .propose_artifact(
             "authority-distribution-artifact",
             "authority-distribution-trajectory",
-            1,
+            /*generation*/ 1,
         )
         .context("artifact")?;
-    H7ArtifactSigner::from_seed("h7-policy", 9, [7; 32])
+    H7ArtifactSigner::from_seed("h7-policy", /*signer_epoch*/ 9, [7; 32])
         .context("H7 signer")?
         .sign(
             &artifact,
-            None,
+            /*ope*/ None,
             H7SignedArtifactTransition::Reload,
-            0,
-            None,
-            100,
-            200,
+            /*expected_runtime_generation*/ 0,
+            /*predecessor_artifact_sha256*/ None,
+            /*issued_at_unix_seconds*/ 100,
+            /*expires_at_unix_seconds*/ 200,
         )
         .context("H7 envelope")
 }
