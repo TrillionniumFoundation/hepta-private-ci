@@ -560,9 +560,7 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                 run_bazel_with_buildbuddy.main()
         self.assertEqual(result.exception.code, 37)
         remote.assert_called_once()
-        self.assertIn(
-            "--config=buildbuddy-generic-native", remote.call_args.args[0]
-        )
+        self.assertIn("--config=buildbuddy-generic-native", remote.call_args.args[0])
         native.assert_called_once()
 
     def test_generic_cache_fallback_does_not_change_explicit_remote_options(

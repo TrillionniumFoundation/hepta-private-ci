@@ -479,8 +479,12 @@ def run_with_generic_cache(
                             or "no such package '@@" in line
                         )
                     )
-                    capabilities = "Failed to query remote execution capabilities: UNAVAILABLE:"
-                    unavailable = repository_mapping_failed or f" failed: {capabilities}" in line
+                    capabilities = (
+                        "Failed to query remote execution capabilities: UNAVAILABLE:"
+                    )
+                    unavailable = (
+                        repository_mapping_failed or f" failed: {capabilities}" in line
+                    )
             status = process.wait()
         if status > 0 and unavailable and not source_failed:
             # Bazel test summaries and compiler diagnostics can also be on
