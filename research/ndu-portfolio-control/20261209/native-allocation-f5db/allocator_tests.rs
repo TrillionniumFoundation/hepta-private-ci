@@ -1,4 +1,4 @@
-use super::{allocate, AllocationError};
+use super::{AllocationError, allocate};
 
 #[test]
 fn exhaustive_global_optima_including_linear_and_congested_channels() {
