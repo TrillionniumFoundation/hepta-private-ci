@@ -65,6 +65,7 @@ impl AuthBusAuthorityStore {
         tx.commit().await.map_err(storage)
     }
 
+    #[cfg(test)]
     pub async fn last_trusted_time(
         &self,
     ) -> Result<Option<TrustedTimeSample>, AuthBusAuthorityError> {
@@ -340,6 +341,9 @@ pub(crate) async fn advance_time(
         }
         if sample.source_revision == prior.source_revision && sample != &prior {
             return Err(AuthBusAuthorityError::TimeConflict);
+        }
+        if sample == &prior {
+            return Ok(());
         }
     }
     sqlx::query(

@@ -6,7 +6,7 @@ use std::fmt;
 use std::time::Duration;
 
 use codex_hepta_authbus::AuthBusAuthorityError;
-use codex_hepta_authbus::AuthBusAuthorityHost;
+use codex_hepta_authbus::AuthBusEffectPort;
 use codex_hepta_authbus::QuotaReservation;
 use codex_hepta_authbus::ReservationRequest;
 use codex_hepta_authbus::SettlementStatus;
@@ -85,6 +85,13 @@ pub struct BaoAuthBusAdmission {
     pub operation_id: StableId,
     pub amount: u64,
     pub expires_at_ms: u64,
+}
+
+/// One provider request paired with its host-selected admission. This grouping
+/// carries borrowed inputs only; it does not validate or issue authority.
+pub struct BaoAuthBusRead<'a> {
+    pub admission: &'a BaoAuthBusAdmission,
+    pub request: &'a BaoReadRequest,
 }
 
 /// Independent evidence producer used by the product host. AuthBus verifies
@@ -232,14 +239,14 @@ impl BaoClient {
     /// kernel final-use claim -> provider observation -> signed settlement.
     pub async fn consume_kv_v2_with_authbus<E: BaoAuthBusEvidenceProvider>(
         &self,
-        authbus: &AuthBusAuthorityHost,
-        admission: &BaoAuthBusAdmission,
+        authbus: &AuthBusEffectPort<'_>,
+        read: BaoAuthBusRead<'_>,
         authority: &FinalUseAuthority,
         grant: &SignedFinalUseGrant,
-        request: &BaoReadRequest,
         evidence: &mut E,
         consumer: impl FnOnce(&[u8]) -> Result<(), ()>,
     ) -> Result<BaoSecretReceipt, BaoAuthBusError> {
+        let BaoAuthBusRead { admission, request } = read;
         if admission.policy_revision == 0
             || admission.expected_quota_revision == 0
             || admission.amount == 0
@@ -507,7 +514,7 @@ fn segmented(value: &str) -> bool {
     value.len() <= 1024 && value.split('/').all(component)
 }
 async fn settle_observed<E: BaoAuthBusEvidenceProvider>(
-    authbus: &AuthBusAuthorityHost,
+    authbus: &AuthBusEffectPort<'_>,
     evidence: &mut E,
     reservation: &QuotaReservation,
     status: SettlementStatus,
@@ -535,20 +542,7 @@ async fn settle_observed<E: BaoAuthBusEvidenceProvider>(
         terminal_evidence_digest,
         time.wall_time_ms(),
     )?;
-    let issuer = match authbus
-        .settlement_issuer(&signed.claims.issuer_id, signed.claims.key_epoch)
-        .await
-    {
-        Ok(issuer) => issuer,
-        Err(error) => {
-            return Err(BaoAuthBusError::SettlementPending {
-                reservation_id: reservation.reservation_id.clone(),
-                receipt,
-                control_error: error.to_string(),
-            });
-        }
-    };
-    if let Err(error) = authbus.settle(&issuer, &signed, time).await {
+    if let Err(error) = authbus.settle(&signed, time).await {
         return Err(BaoAuthBusError::SettlementPending {
             reservation_id: reservation.reservation_id.clone(),
             receipt,
