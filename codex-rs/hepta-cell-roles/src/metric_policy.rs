@@ -21,6 +21,13 @@ use crate::CellRoleMetricKindV1;
 use crate::CellRoleMetricProfileV1;
 use crate::CellRoleMetricReceiptV1;
 
+#[path = "metric_policy_commitment.rs"]
+mod commitment;
+
+#[cfg(test)]
+#[path = "metric_policy_commitment_tests.rs"]
+mod commitment_tests;
+
 pub const ROLE_METRIC_POLICY_SCHEMA_V1: &str = "hepta.cell-role.metric-policy.v1";
 pub const ROLE_METRIC_DECISION_SCHEMA_V1: &str = "hepta.cell-role.metric-decision.v1";
 
@@ -92,6 +99,11 @@ impl RoleMetricAcceptancePolicyV1 {
         thresholds: Vec<RoleMetricThresholdV1>,
     ) -> Result<Self, RoleMetricPolicyErrorV1> {
         profile.validate()?;
+        if Self::threshold_commitment(profile.role, &thresholds)?
+            != profile.acceptance_policy_digest
+        {
+            return Err(RoleMetricPolicyErrorV1::PolicyCommitmentMismatch);
+        }
         let mut policy = Self {
             role: profile.role,
             profile_digest: profile.content_digest()?,
@@ -135,6 +147,11 @@ impl RoleMetricAcceptancePolicyV1 {
             if !self.thresholds.iter().any(|item| item.kind == *required) {
                 return Err(RoleMetricPolicyErrorV1::MissingMetric(*required));
             }
+        }
+        if Self::threshold_commitment(self.role, &self.thresholds)?
+            != profile.acceptance_policy_digest
+        {
+            return Err(RoleMetricPolicyErrorV1::PolicyCommitmentMismatch);
         }
         if self.policy_digest.is_zero() || self.policy_digest != self.content_digest() {
             return Err(RoleMetricPolicyErrorV1::PolicyDigestMismatch);
@@ -360,6 +377,7 @@ pub enum RoleMetricPolicyErrorV1 {
     MissingMetric(CellRoleMetricKindV1),
     MetricSetMismatch,
     PolicyBinding,
+    PolicyCommitmentMismatch,
     PolicyDigestMismatch,
     ReceiptBinding,
     DecisionBinding,
@@ -389,39 +407,37 @@ mod tests {
         Digest32::from_array([seed; 32])
     }
 
-    fn profile() -> CellRoleMetricProfileV1 {
+    pub(super) fn profile() -> CellRoleMetricProfileV1 {
+        let role = CellRoleV1::Representation;
+        let commitment = RoleMetricAcceptancePolicyV1::threshold_commitment(role, &thresholds(role))
+            .expect("threshold commitment");
         CellRoleMetricProfileV1::standard_for_role(
-            CellRoleV1::Representation,
+            role,
             digest(1),
             digest(2),
-            digest(3),
+            commitment,
             digest(4),
         )
     }
 
-    fn policy(profile: &CellRoleMetricProfileV1) -> RoleMetricAcceptancePolicyV1 {
-        RoleMetricAcceptancePolicyV1::new(
-            profile,
-            profile
-                .required_metrics
-                .iter()
-                .map(|kind| RoleMetricThresholdV1 {
-                    kind: *kind,
-                    direction: if kind.permits_negative() {
-                        RoleMetricDirectionV1::AtMost
-                    } else {
-                        RoleMetricDirectionV1::AtMost
-                    },
-                    threshold_value: 900_000,
-                    tolerance: 0,
-                    minimum_sample_count: 2,
-                })
-                .collect(),
-        )
-        .expect("policy")
+    pub(super) fn thresholds(role: CellRoleV1) -> Vec<RoleMetricThresholdV1> {
+        CellRoleMetricKindV1::standard_for_role(role)
+            .iter()
+            .map(|kind| RoleMetricThresholdV1 {
+                kind: *kind,
+                direction: RoleMetricDirectionV1::AtMost,
+                threshold_value: 900_000,
+                tolerance: 0,
+                minimum_sample_count: 2,
+            })
+            .collect()
     }
 
-    fn receipt(
+    pub(super) fn policy(profile: &CellRoleMetricProfileV1) -> RoleMetricAcceptancePolicyV1 {
+        RoleMetricAcceptancePolicyV1::new(profile, thresholds(profile.role)).expect("policy")
+    }
+
+    pub(super) fn receipt(
         profile: &CellRoleMetricProfileV1,
         sample_count: u64,
         value: i64,
