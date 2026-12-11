@@ -12,6 +12,7 @@ mod durable;
 #[allow(unused_imports)]
 #[path = "fenced_coordinator_final.rs"]
 mod fenced_coordinator;
+mod operational_error;
 mod publication;
 #[allow(clippy::too_many_arguments)]
 mod qualified;
@@ -34,6 +35,9 @@ pub use durable::DurableCompactionError;
 pub use durable::DurableCompactionOutboxEventV1;
 pub use fenced_coordinator::MEMORY_CHECKPOINT_COORDINATOR_CALLER_V2;
 pub use fenced_coordinator::MemoryCheckpointCoordinatorV2;
+pub use operational_error::CompactionErrorClassV1;
+pub use operational_error::CompactionErrorSemanticsV1;
+pub use operational_error::CompactionRecoveryDirectiveV1;
 pub use publication::CompactionNonceBindingV1;
 pub use publication::CompactionPublicationEvidenceV1;
 pub use publication::CompactionPublicationRequestV1;
