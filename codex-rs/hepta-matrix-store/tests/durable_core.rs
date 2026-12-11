@@ -1176,3 +1176,94 @@ fn canonical_transaction_type_is_used_by_public_store_models() -> TestResult {
     let _: MatrixTransactionId = txn;
     Ok(())
 }
+
+#[tokio::test]
+async fn enqueue_checks_current_binding_after_exact_historical_duplicates() -> TestResult {
+    let temp = TempDir::new()?;
+    let agent_id = agent(FIRST_AGENT)?;
+    let layout = layout(&temp, &agent_id)?;
+    let store = MatrixDurableStore::open(&layout, MatrixDurableConfig::default()).await?;
+    let room_id = room("!enqueue-binding:example.test")?;
+    let draft = outbox_draft(
+        &agent_id,
+        &room_id,
+        "retained-item",
+        OutboxKind::Final,
+        b"retained",
+        20,
+    )?;
+    assert_eq!(
+        store.enqueue_outbox(&draft).await,
+        Err(MatrixDurableError::AccessDenied)
+    );
+    bind_room(&store, &room_id, &user("@agent:example.test")?, 10).await?;
+    for (revision, generation, expected) in [
+        (2, 1, MatrixDurableError::AccessDenied),
+        (1, 2, MatrixDurableError::AccessDenied),
+        (u64::MAX, 1, MatrixDurableError::Invalid),
+        (1, u64::MAX, MatrixDurableError::Invalid),
+    ] {
+        let mut rejected = draft.clone();
+        rejected.binding_revision = revision;
+        rejected.generation = generation;
+        assert_eq!(store.enqueue_outbox(&rejected).await, Err(expected));
+    }
+    assert!(store.pending_outbox(10).await?.is_empty());
+    assert!(matches!(
+        store.enqueue_outbox(&draft).await?,
+        OutboxDisposition::Enqueued(_)
+    ));
+    let rebind = RoomBindingDraft {
+        room_id: room_id.clone(),
+        agent_user_id: user("@agent:example.test")?,
+        expected_revision: Some(1),
+        generation: 2,
+        changed_at_ms: 30,
+    };
+    assert_eq!(
+        store.bind_room(&rebind).await,
+        Err(MatrixDurableError::Conflict)
+    );
+    let claimed = store.claim_outbox(21, 30, 1).await?;
+    assert_eq!(claimed.len(), 1);
+    store
+        .mark_outbox_sent(
+            &claimed[0].stable_txn_id,
+            claimed[0].attempts,
+            &event("$retained-enqueue-item")?,
+            22,
+        )
+        .await?;
+    let binding = store.bind_room(&rebind).await?;
+    assert_eq!((binding.revision, binding.generation), (2, 2));
+    assert!(matches!(
+        store.enqueue_outbox(&draft).await?,
+        OutboxDisposition::Duplicate(_)
+    ));
+    let mut conflicting = draft.clone();
+    conflicting.payload = b"different".to_vec();
+    assert_eq!(
+        store.enqueue_outbox(&conflicting).await,
+        Err(MatrixDurableError::Conflict)
+    );
+    let mut next = outbox_draft(
+        &agent_id,
+        &room_id,
+        "current-item",
+        OutboxKind::Final,
+        b"current",
+        40,
+    )?;
+    assert_eq!(
+        store.enqueue_outbox(&next).await,
+        Err(MatrixDurableError::AccessDenied)
+    );
+    next.binding_revision = binding.revision;
+    next.generation = binding.generation;
+    assert!(matches!(
+        store.enqueue_outbox(&next).await?,
+        OutboxDisposition::Enqueued(_)
+    ));
+    store.close().await;
+    Ok(())
+}
