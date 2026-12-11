@@ -356,6 +356,45 @@ impl<D: ProcessDriver> Supervisor<D> {
         Ok(())
     }
 
+    /// A read-only rejection shortcut for a never-started owner. Any state,
+    /// drift or read error keeps the original complete restart preflight.
+    #[cfg(unix)]
+    pub(crate) fn new_owner_restart_has_no_command(
+        &self,
+        agent_id: &AgentId,
+        admitted: &AgentRecord,
+    ) -> bool {
+        let Some(slot) = self.slots.get(agent_id) else {
+            return false;
+        };
+        if slot.runtime.is_some()
+            || slot.last_command.is_some()
+            || slot.active_release.is_some()
+            || slot.previous_release.is_some()
+            || slot.release_change.is_some()
+            || slot.deferred_agent_action.is_some()
+            || slot.release_transaction.is_some()
+            || slot.signed_intent.is_some()
+            || slot.restart_pending
+            || slot.restart_after_exit
+            || slot.restart_not_before.is_some()
+            || slot.restart_window_started_at.is_some()
+            || slot.restart_window_started_unix_millis.is_some()
+            || slot.restart_retry_at.is_some()
+            || slot.restart_automatic
+            || slot.restart_exhausted
+            || slot.restart_attempt != 0
+            || slot.control_revision != 0
+            || slot.release_state_generation != 0
+        {
+            return false;
+        }
+        matches!(
+            crate::recovery_empty::is_new_empty_owner(&self.registry, agent_id, admitted),
+            Ok(true)
+        )
+    }
+
     #[cfg(unix)]
     pub(crate) fn preflight_restart(&self, agent_id: &AgentId) -> Result<(), SupervisorError> {
         let record = self.record(agent_id)?;

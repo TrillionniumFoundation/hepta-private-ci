@@ -8,7 +8,7 @@ use crate::release_transaction::ReleaseTransactionPhase;
 use crate::release_transaction::write_release_transaction;
 use crate::restart_journal::RESTART_JOURNAL_FILE;
 
-fn run_files(
+pub(super) fn run_files(
     registry: &FleetRegistry,
     agent_id: &AgentId,
 ) -> anyhow::Result<BTreeMap<PathBuf, Vec<u8>>> {
