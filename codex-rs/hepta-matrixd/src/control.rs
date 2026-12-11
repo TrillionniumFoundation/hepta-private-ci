@@ -878,26 +878,55 @@ mod tests {
     async fn health_tracks_real_task_state_and_owner_uds_serves_exact_identity() -> TestResult {
         let mut builder = tempfile::Builder::new();
         builder.prefix("hmx-");
-        // Keep the fixture on the caller's private filesystem when the real
-        // socket fits. Retain the short root on Darwin and for long Linux TMPDIRs.
-        #[cfg(target_os = "linux")]
-        let temp = {
-            let candidate = builder.tempdir()?;
+        // An explicit short root must be usable as given; do not silently
+        // fall back to a different filesystem when the caller selects it.
+        let temp = if let Some(socket_tmp) = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR") {
+            let socket_tmp = std::path::PathBuf::from(socket_tmp);
+            if !socket_tmp.is_absolute() {
+                return Err(
+                    "HEPTA_TEST_SOCKET_TMPDIR must be an absolute existing directory".into(),
+                );
+            }
+            let socket_tmp = socket_tmp.canonicalize()?;
+            if !socket_tmp.is_dir() {
+                return Err("HEPTA_TEST_SOCKET_TMPDIR must be a directory".into());
+            }
+            let candidate = builder.tempdir_in(socket_tmp)?;
             let layout = layout(&candidate, &agent_id()?)?;
             if layout
                 .matrixd_control_socket()
                 .as_os_str()
                 .as_encoded_bytes()
                 .len()
-                < 108
+                >= 104
             {
-                candidate
-            } else {
+                return Err("fixture socket exceeds portable Unix limit".into());
+            }
+            candidate
+        } else {
+            // Keep the caller's private filesystem when the real socket fits.
+            // Retain the short root on Darwin and for long Linux TMPDIRs.
+            #[cfg(target_os = "linux")]
+            {
+                let candidate = builder.tempdir()?;
+                let layout = layout(&candidate, &agent_id()?)?;
+                if layout
+                    .matrixd_control_socket()
+                    .as_os_str()
+                    .as_encoded_bytes()
+                    .len()
+                    < 108
+                {
+                    candidate
+                } else {
+                    builder.tempdir_in("/tmp")?
+                }
+            }
+            #[cfg(not(target_os = "linux"))]
+            {
                 builder.tempdir_in("/tmp")?
             }
         };
-        #[cfg(not(target_os = "linux"))]
-        let temp = builder.tempdir_in("/tmp")?;
         let fake = Arc::new(FakeTransport::default());
         let (state, connections) = state(&temp, fake).await?;
         let socket = layout(&temp, &agent_id()?)?
