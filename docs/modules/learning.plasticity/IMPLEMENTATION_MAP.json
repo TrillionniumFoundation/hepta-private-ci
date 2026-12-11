@@ -233,7 +233,11 @@
       "tests": [
         "codex-rs/hepta-agentd/tests/plasticity_process_e2e.rs::supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descriptor",
         "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs::tests::descriptor_digest_rejects_byte_substitution",
-        "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs::tests::mutable_owner_hardlink_alias_is_rejected"
+        "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs::tests::mutable_owner_hardlink_alias_is_rejected",
+        "codex-rs/hepta-agentd/src/plasticity_process_files_tests.rs::bounded_bootstrap_read_accepts_exact_limit_and_rejects_larger_input",
+        "codex-rs/hepta-agentd/src/plasticity_process_files_tests.rs::bootstrap_input_requires_an_absolute_nonempty_regular_file",
+        "codex-rs/hepta-agentd/src/plasticity_process_files_tests.rs::existing_bootstrap_writer_preserves_contents_and_updates_the_open_file",
+        "codex-rs/hepta-agentd/src/plasticity_process_files_tests.rs::bootstrap_read_only_handle_reads_the_selected_regular_file"
       ],
       "sourcePathExists": true,
       "designOperation": "agentd_process_bootstrap",
@@ -756,6 +760,14 @@
       "object": "9916ec5ab7751b981738d993bd441480fd672b29"
     },
     {
+      "path": "codex-rs/hepta-agentd/src/plasticity_process_files.rs",
+      "object": "0d763c3ff509e182fe3d423448277f4026031fa0"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_process_files_tests.rs",
+      "object": "f9aa538a9627a4d4fcd8592495ec31525aa54697"
+    },
+    {
       "path": "codex-rs/hepta-agentd/src/plasticity_runtime.rs",
       "object": "d988c2d74d3c7ca7b7a25db4ddae3198aff81501"
     },
@@ -934,6 +946,8 @@
     "codex-rs/hepta-agentd/src/plasticity_learning_producer.rs",
     "codex-rs/hepta-agentd/src/plasticity_owner_evidence.rs",
     "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs",
+    "codex-rs/hepta-agentd/src/plasticity_process_files.rs",
+    "codex-rs/hepta-agentd/src/plasticity_process_files_tests.rs",
     "codex-rs/hepta-agentd/src/plasticity_runtime.rs",
     "codex-rs/hepta-agentd/src/plasticity_runtime_budget_tests.rs",
     "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
