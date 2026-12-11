@@ -158,7 +158,10 @@ async fn registry_requests_do_not_log_sensitive_urls_or_response_headers() -> Re
         "validate-cookie-secret",
         "validate-location-secret",
     ] {
-        assert!(!logs.contains(secret), "logs exposed {secret}:\n{logs}");
+        assert!(
+            !logs.contains(secret),
+            "captured logs contained sensitive test data"
+        );
     }
 
     Ok(())
