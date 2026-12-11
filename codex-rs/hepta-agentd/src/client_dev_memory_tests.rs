@@ -28,7 +28,7 @@ fn fixture() -> anyhow::Result<(tempfile::TempDir, UnixListener, AgentdClient)> 
     let directory = tempfile::tempdir()?;
     let socket = directory.path().canonicalize()?.join("record.sock");
     let listener = UnixListener::bind(&socket)?;
-    let client = AgentdClient::new(socket, identity()?, 1)?;
+    let client = AgentdClient::new(socket, identity()?, /*spawn_generation*/ 1)?;
     assert_eq!(client.timeout, Duration::from_secs(2));
     Ok((directory, listener, client))
 }

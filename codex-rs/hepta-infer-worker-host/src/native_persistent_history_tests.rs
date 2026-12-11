@@ -43,7 +43,7 @@ pub(super) async fn observe_thread_read(
                 opt_out_notification_methods: Vec::new(),
                 channel_capacity: 32,
             },
-            64,
+            /*event_channel_capacity*/ 64,
         ),
     )
     .await??;
@@ -113,7 +113,7 @@ pub(super) async fn exercise_ephemeral_unavailable(
         actual,
         actual.turn_id.as_deref(),
         Some(previous.clone()),
-        false,
+        /*cancel*/ false,
     )?;
     let before = std::fs::read(&path)?;
     let config = &driver.config;
@@ -134,7 +134,7 @@ pub(super) async fn exercise_ephemeral_unavailable(
         timeout: config.timeout,
     })?
     .with_observation_owner(Arc::clone(&capture))?;
-    let mut journal = DurableInferenceControl::open(&path, 8)?;
+    let mut journal = DurableInferenceControl::open(&path, /*capacity*/ 8)?;
     let recovered = recovery
         .run(
             &mut journal,
@@ -159,13 +159,13 @@ pub(super) async fn exercise_ephemeral_unavailable(
     let mut probe = actual.request.clone();
     probe.request_id = "ephemeral-must-retain-slot".into();
     assert_eq!(
-        journal.reserve_native(probe, 1),
+        journal.reserve_native(probe, /*maximum_in_flight*/ 1),
         Err(ControlError::CapacityExceeded)
     );
     assert!(capture.get(&actual.request.request_id)?.is_none());
     assert_eq!(capture.capacity_refusals()?, 0);
     drop(journal);
-    let reopened = DurableInferenceControl::open(&path, 8)?;
+    let reopened = DurableInferenceControl::open(&path, /*capacity*/ 8)?;
     assert_eq!(
         reopened.native_record(&actual.request.request_id),
         Some(&record)
@@ -219,7 +219,7 @@ async fn persistent_history_reconciles_real_authorized_turn_without_redrive() ->
     let authority_directory = tempfile::tempdir()?;
     let (authorizer, issuer) = crate::final_use_authorizer::tests::independent_test_authorizer(
         authority_directory.path(),
-        1,
+        /*expected_claims*/ 1,
     )
     .await?;
     let driver = AppServerModelDriver::new(NativeWorkerConfig {
@@ -235,7 +235,10 @@ async fn persistent_history_reconciles_real_authorized_turn_without_redrive() ->
         driver.observation_owner.is_none(),
         "history opt-in grants no capture"
     );
-    let mut journal = DurableInferenceControl::open(temporary.path().join("actual.journal"), 8)?;
+    let mut journal = DurableInferenceControl::open(
+        temporary.path().join("actual.journal"),
+        /*capacity*/ 8,
+    )?;
     let accepted = driver
         .run(
             &mut journal,

@@ -144,18 +144,18 @@ async fn interruption_waits_for_only_its_published_terminalizer_generation() {
             Some(7),
         ));
 
-    let wait = session.wait_for_interrupted_recovery_fence("interrupted-turn", 7);
+    let wait = session.wait_for_interrupted_recovery_fence("interrupted-turn", /*epoch*/ 7);
     tokio::pin!(wait);
     assert_eq!(wait.as_mut().now_or_never(), None);
     assert_eq!(
         session
-            .wait_for_interrupted_recovery_fence("interrupted-turn", 8)
+            .wait_for_interrupted_recovery_fence("interrupted-turn", /*epoch*/ 8)
             .now_or_never(),
         Some(Some(()))
     );
     assert_eq!(
         session
-            .wait_for_interrupted_recovery_fence("another-turn", 7)
+            .wait_for_interrupted_recovery_fence("another-turn", /*epoch*/ 7)
             .now_or_never(),
         Some(Some(()))
     );

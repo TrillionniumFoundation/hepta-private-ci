@@ -125,7 +125,7 @@ fn decision(
         },
         vec![OwnerSummaryV1 {
             owner_id: owner.clone(),
-            revision: Revision::new(1)?,
+            revision: Revision::new(/*value*/ 1)?,
             objective_digest: objective,
             body_generation: generation,
             configuration_digest: objective,
@@ -176,13 +176,13 @@ fn decision(
         uncertainty_digest: objective,
         disposition: PlanningEvaluationDispositionV1::InfeasibleExplicitAbstain,
     })?;
-    let receipt = crate::finalize_plan(&snapshot, &prepared, &evaluation, 100)?;
+    let receipt = crate::finalize_plan(&snapshot, &prepared, &evaluation, /*now_micros*/ 100)?;
     let envelope = PlannerDecisionEnvelopeV1::from_sealed_plan(
         &snapshot,
         &prepared,
         &evaluation,
         &receipt,
-        100,
+        /*now_micros*/ 100,
     )?;
     Ok((envelope, receipt))
 }
@@ -471,7 +471,7 @@ fn every_partial_frame_position_stops_at_last_complete_boundary() -> Result<(), 
     let header = super::codec::Header::genesis(digest(b"store"));
     let entry = super::codec::make_entry(
         header.store_id,
-        1,
+        /*sequence*/ 1,
         super::RecordKind::Decision,
         digest(b"record"),
         body.receipt_digest(),

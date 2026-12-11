@@ -526,7 +526,7 @@ mod tests {
                 window_started_unix_millis: Some(2_000),
             },
             now,
-            1_000,
+            /*now_unix_millis*/ 1_000,
         );
         assert_eq!(attempts, RESTART_ATTEMPT_BUDGET);
         assert_eq!(started, Some(now));

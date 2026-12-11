@@ -1397,7 +1397,7 @@ async fn reconcile_intelligence_start_unknown(
                 binding.run_id.clone(),
                 revision,
                 AgentRunPhase::Indeterminate,
-                false,
+                /*terminal_observed*/ false,
             )
             .await
     {

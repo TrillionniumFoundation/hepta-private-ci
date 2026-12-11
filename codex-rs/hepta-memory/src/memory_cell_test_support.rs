@@ -48,8 +48,8 @@ pub(super) async fn fixture() -> Fixture {
     let authority = ProductionAuthorityLease::from_verified_parts(
         owner.clone(),
         Sha256Digest::for_bytes(b"test-issued-grant"),
-        1,
-        1,
+        /*authority_epoch*/ 1,
+        /*owner_epoch*/ 1,
         now_unix_seconds().unwrap() + 3600,
         ProductionAuthorityToken::from_verified_bytes(b"test-issued-token".to_vec()).unwrap(),
     )
@@ -61,7 +61,7 @@ pub(super) async fn fixture() -> Fixture {
             authority,
             verifier.clone(),
             "memory-cell-test",
-            1,
+            /*generation*/ 1,
         )
         .await
         .unwrap(),

@@ -89,7 +89,7 @@ async fn dev_native_memory_default_off_keeps_original_store() -> anyhow::Result<
     let agent = fleet.register("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c21", "default-off")?;
     let before = initial_cut(&agent).await?;
     fleet.start(&agent)?;
-    let (client, _) = fleet.wait_ready(&agent, 1).await?;
+    let (client, _) = fleet.wait_ready(&agent, /*generation*/ 1).await?;
     assert!(
         client
             .remember_dev_native_record(record_input::record(&agent.agent_id, "default-off")?)
@@ -157,7 +157,7 @@ async fn dev_native_memory_real_owner_serializes_writes_and_revokes() -> anyhow:
         assert_eq!(error.kind(), std::io::ErrorKind::PermissionDenied);
     }
     start_owned(&mut fleet, &agent, &owner)?;
-    let (client, _) = fleet.wait_ready(&agent, 1).await?;
+    let (client, _) = fleet.wait_ready(&agent, /*generation*/ 1).await?;
     let boot = owner.current().await?;
     assert_eq!(boot.phase, Phase::Ready);
     assert_eq!(boot.revision, 3);
@@ -175,7 +175,11 @@ async fn dev_native_memory_real_owner_serializes_writes_and_revokes() -> anyhow:
     }
     let other = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c23")?;
     let grant = client
-        .memory_federation_grant(other, MemoryFederationScopeKind::AgentPrivate, 60)
+        .memory_federation_grant(
+            other,
+            MemoryFederationScopeKind::AgentPrivate,
+            /*lifetime_seconds*/ 60,
+        )
         .await;
     let revoke = client
         .memory_federation_revoke(
@@ -270,7 +274,7 @@ async fn dev_native_memory_wrong_initial_cut_stays_pending_without_write() -> an
     let mut owner = OwnerFixture::start(&agent.agent_id, &wrong)?;
     start_owned(&mut fleet, &agent, &owner)?;
     assert!(
-        fleet.wait_ready(&agent, 1).await.is_err(),
+        fleet.wait_ready(&agent, /*generation*/ 1).await.is_err(),
         "stale operator cut reached readiness"
     );
     let pending = owner.current().await?;

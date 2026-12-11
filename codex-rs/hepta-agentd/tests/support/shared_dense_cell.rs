@@ -18,7 +18,7 @@ use std::sync::atomic::AtomicUsize;
 use std::sync::atomic::Ordering;
 
 pub(super) fn admission() -> SharedDenseUpdateAdmissionV1 {
-    let generation = Generation::new(1).unwrap();
+    let generation = Generation::new(/*value*/ 1).unwrap();
     let weights = vec![0; 4];
     let bias = vec![0, 0, 0, Q / 2];
     let head_digest = canonical_cell_head_digest_v1(

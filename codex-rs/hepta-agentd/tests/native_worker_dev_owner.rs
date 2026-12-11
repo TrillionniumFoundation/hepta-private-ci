@@ -153,7 +153,7 @@ async fn native_worker_live_capture_reaches_separate_dev_owner_and_cold_memory()
     fleet
         .supervisor
         .start(&agent.agent_id, command, Instant::now())?;
-    let (_client, _) = fleet.wait_ready(&agent, 1).await?;
+    let (_client, _) = fleet.wait_ready(&agent, /*generation*/ 1).await?;
     let boot = owner.current().await?;
     assert_eq!(boot.phase, Phase::Ready);
     assert_eq!(boot.revision, 3);

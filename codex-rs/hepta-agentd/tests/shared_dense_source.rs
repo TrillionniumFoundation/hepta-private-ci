@@ -52,7 +52,7 @@ async fn source_projection_uses_real_consent_signed_ledger_and_durable_readback(
             &purpose(),
             &ledger,
             &oversized,
-            50
+            /*now*/ 50
         )
         .await,
         Err(SharedDenseSourceError::Binding("dataset receipt bound"))
@@ -72,10 +72,12 @@ async fn source_projection_uses_real_consent_signed_ledger_and_durable_readback(
             pending_outcomes: data.snapshot.pending_outcomes,
             censored_outcomes: data.snapshot.censored_outcomes,
         },
-        50,
+        /*now*/ 50,
     )
     .unwrap();
-    ledger.revalidate_dataset_snapshot(&forged, 50).unwrap();
+    ledger
+        .revalidate_dataset_snapshot(&forged, /*now*/ 50)
+        .unwrap();
     assert!(matches!(
         freeze_shared_dense_source_v1(
             &source.store,
@@ -84,7 +86,7 @@ async fn source_projection_uses_real_consent_signed_ledger_and_durable_readback(
             &purpose(),
             &ledger,
             &forged,
-            50
+            /*now*/ 50
         )
         .await,
         Err(SharedDenseSourceError::Binding("current owner dataset"))
@@ -96,7 +98,7 @@ async fn source_projection_uses_real_consent_signed_ledger_and_durable_readback(
         &purpose(),
         &ledger,
         &data,
-        50,
+        /*now*/ 50,
     )
     .await
     .unwrap();
@@ -120,7 +122,7 @@ async fn source_projection_uses_real_consent_signed_ledger_and_durable_readback(
         &purpose(),
         &recovered,
         &data,
-        50,
+        /*now*/ 50,
     )
     .await
     .unwrap();
@@ -133,7 +135,13 @@ async fn source_projection_uses_real_consent_signed_ledger_and_durable_readback(
         .unwrap();
     assert!(
         frozen
-            .revalidate(&source.store, &source.consumer, &purpose(), &recovered, 50)
+            .revalidate(
+                &source.store,
+                &source.consumer,
+                &purpose(),
+                &recovered,
+                /*now*/ 50
+            )
             .await
             .is_err()
     );
@@ -209,7 +217,7 @@ async fn source_projection_refuses_missing_permission_wrong_source_and_overlap()
                 &purpose(),
                 &ledger,
                 &data,
-                50
+                /*now*/ 50
             )
             .await
             .is_err()
@@ -242,7 +250,7 @@ async fn signed_terminal_values_use_explicit_nearest_even_not_clipping() {
             &purpose(),
             &ledger,
             &data,
-            50,
+            /*now*/ 50,
         )
         .await;
         match expected {

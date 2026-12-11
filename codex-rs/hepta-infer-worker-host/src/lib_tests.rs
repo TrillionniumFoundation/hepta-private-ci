@@ -47,7 +47,13 @@ fn terminal_success_requires_exact_authority_binding() {
         consumed_tokens: 64,
         terminal_observed: true,
     };
-    let Ok(receipt) = execute(1_000, request, lease, reservation, Some(observation)) else {
+    let Ok(receipt) = execute(
+        /*now_ms*/ 1_000,
+        request,
+        lease,
+        reservation,
+        Some(observation),
+    ) else {
         panic!("exact binding must succeed");
     };
     assert_eq!(receipt.status, TerminalStatus::Succeeded);
@@ -60,7 +66,13 @@ fn revoked_lease_is_rejected() {
     let (request, mut lease, reservation) = fixture();
     lease.revoked = true;
     assert_eq!(
-        execute(1_000, request, lease, reservation, None),
+        execute(
+            /*now_ms*/ 1_000,
+            request,
+            lease,
+            reservation,
+            /*observation*/ None
+        ),
         Err(Error::LeaseRevoked)
     );
 }
@@ -70,7 +82,13 @@ fn payload_drift_is_rejected() {
     let (mut request, lease, reservation) = fixture();
     request.prompt_digest = digest(b"drifted-prompt");
     assert_eq!(
-        execute(1_000, request, lease, reservation, None),
+        execute(
+            /*now_ms*/ 1_000,
+            request,
+            lease,
+            reservation,
+            /*observation*/ None
+        ),
         Err(Error::PayloadMismatch)
     );
 }
@@ -83,7 +101,13 @@ fn unobserved_terminal_state_is_indeterminate() {
         consumed_tokens: 32,
         terminal_observed: false,
     };
-    let Ok(receipt) = execute(1_000, request, lease, reservation, Some(observation)) else {
+    let Ok(receipt) = execute(
+        /*now_ms*/ 1_000,
+        request,
+        lease,
+        reservation,
+        Some(observation),
+    ) else {
         panic!("unobserved state must map to an indeterminate receipt");
     };
     assert_eq!(receipt.status, TerminalStatus::Indeterminate);
@@ -94,7 +118,13 @@ fn unobserved_terminal_state_is_indeterminate() {
 fn timeout_never_becomes_success() {
     let (request, lease, reservation) = fixture();
     assert_eq!(
-        execute(2_000, request, lease, reservation, None),
+        execute(
+            /*now_ms*/ 2_000,
+            request,
+            lease,
+            reservation,
+            /*observation*/ None
+        ),
         Err(Error::RequestExpired)
     );
 }
@@ -108,7 +138,13 @@ fn token_limit_is_enforced() {
         terminal_observed: true,
     };
     assert_eq!(
-        execute(1_000, request, lease, reservation, Some(observation)),
+        execute(
+            /*now_ms*/ 1_000,
+            request,
+            lease,
+            reservation,
+            Some(observation)
+        ),
         Err(Error::TokenLimitExceeded)
     );
 }

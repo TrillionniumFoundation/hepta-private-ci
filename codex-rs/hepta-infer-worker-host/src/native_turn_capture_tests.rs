@@ -78,7 +78,7 @@ fn capture_rejects_changed_payload_identity_transport_and_terminal() {
                         "turn-a",
                         TurnStatus::Completed,
                     ))),
-                    8,
+                    /*connection_id*/ 8,
                     Some("test-app-server".into()),
                     Some("/home/agent".into()),
                 )
@@ -96,7 +96,7 @@ fn capture_rejects_changed_payload_identity_transport_and_terminal() {
     assert!(
         AppServerModelDriver::new(wrong)
             .unwrap()
-            .with_observation_owner(Arc::new(owner(1024)))
+            .with_observation_owner(Arc::new(owner(/*maximum_payload_bytes*/ 1024)))
             .is_err()
     );
 }
@@ -122,7 +122,7 @@ fn unsuccessful_settlement_and_capacity_never_publish_a_success_sample() {
             .unwrap();
         assert!(owner.get("message-a").unwrap().is_none());
     }
-    let bounded = owner(1);
+    let bounded = owner(/*maximum_payload_bytes*/ 1);
     let (pending, output) = pending();
     bounded
         .publish(&config(), "message-a", pending, &output)

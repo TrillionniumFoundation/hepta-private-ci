@@ -1734,7 +1734,7 @@ mod tests {
         .await;
         let mut client = RemoteAppServerClient::connect_with_bounded_events(
             test_remote_connect_args(websocket_url),
-            1,
+            /*event_channel_capacity*/ 1,
         )
         .await
         .expect("bounded remote client should connect");

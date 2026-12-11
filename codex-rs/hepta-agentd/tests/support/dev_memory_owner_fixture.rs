@@ -264,7 +264,7 @@ impl OwnerFixture {
     }
 
     pub(crate) async fn current(&self) -> anyhow::Result<Head> {
-        let request = self.request(None, Action::Current)?;
+        let request = self.request(/*expected*/ None, Action::Current)?;
         let raw = serde_json::to_vec(&request)?;
         let reply = tokio::time::timeout(Duration::from_secs(3), async {
             let mut stream = tokio::net::UnixStream::connect(&self.config.socket).await?;
@@ -295,7 +295,7 @@ impl OwnerFixture {
         self.verify(
             &request,
             serde_json::from_value(response["reply"].clone())?,
-            0,
+            /*uid*/ 0,
         )
     }
 

@@ -108,12 +108,12 @@ async fn dense_artifact_cold_load_and_advisory_use_revalidate_each_real_owner() 
                 &owner,
                 (&mut parent_encoder, &mut candidate_encoder),
                 admission.clone(),
-                50,
+                /*now*/ 50,
             )
             .await
             .unwrap();
         let candidate = session
-            .propose(&ledger, &owner, &registry, 50)
+            .propose(&ledger, &owner, &registry, /*now*/ 50)
             .await
             .unwrap()
             .unwrap();
@@ -149,7 +149,13 @@ async fn dense_artifact_cold_load_and_advisory_use_revalidate_each_real_owner() 
         )
         .unwrap();
         let model = host
-            .load(candidate.clone(), &ledger, &registry, pinned.bytes(), 50)
+            .load(
+                candidate.clone(),
+                &ledger,
+                &registry,
+                pinned.bytes(),
+                /*now*/ 50,
+            )
             .await
             .unwrap();
         let request = SharedEncoderRequestV1 {
@@ -166,7 +172,7 @@ async fn dense_artifact_cold_load_and_advisory_use_revalidate_each_real_owner() 
                 &registry,
                 &mut candidate_encoder,
                 &request,
-                50,
+                /*now*/ 50,
             )
             .await
             .unwrap();
@@ -182,9 +188,15 @@ async fn dense_artifact_cold_load_and_advisory_use_revalidate_each_real_owner() 
         let mut tampered = bytes.clone();
         tampered[0] ^= 1;
         assert!(
-            host.load(candidate.clone(), &ledger, &registry, &tampered, 50)
-                .await
-                .is_err()
+            host.load(
+                candidate.clone(),
+                &ledger,
+                &registry,
+                &tampered,
+                /*now*/ 50
+            )
+            .await
+            .is_err()
         );
         assert!(
             host.predict(
@@ -193,7 +205,7 @@ async fn dense_artifact_cold_load_and_advisory_use_revalidate_each_real_owner() 
                 &registry,
                 &mut parent_encoder,
                 &request,
-                50
+                /*now*/ 50
             )
             .await
             .is_err()
@@ -205,7 +217,13 @@ async fn dense_artifact_cold_load_and_advisory_use_revalidate_each_real_owner() 
         );
         assert!(
             wrong_cell
-                .load(candidate.clone(), &ledger, &registry, &bytes, 50)
+                .load(
+                    candidate.clone(),
+                    &ledger,
+                    &registry,
+                    &bytes,
+                    /*now*/ 50
+                )
                 .await
                 .is_err()
         );
@@ -229,7 +247,7 @@ async fn dense_artifact_cold_load_and_advisory_use_revalidate_each_real_owner() 
                     &revoked,
                     &mut candidate_encoder,
                     &request,
-                    50
+                    /*now*/ 50
                 )
                 .await,
                 Err(SharedDenseCellError::Binding("artifact registry"))
@@ -259,7 +277,7 @@ async fn dense_artifact_cold_load_and_advisory_use_revalidate_each_real_owner() 
                 );
                 let head = ledger.witness_frontier().unwrap().anchor.chain_digest;
                 ledger
-                    .append_outcome(head, correction, &signed, 50)
+                    .append_outcome(head, correction, &signed, /*now*/ 50)
                     .unwrap();
                 source
                     .store
@@ -275,13 +293,13 @@ async fn dense_artifact_cold_load_and_advisory_use_revalidate_each_real_owner() 
                 &registry,
                 &mut candidate_encoder,
                 &request,
-                50
+                /*now*/ 50
             )
             .await
             .is_err()
         );
         assert!(
-            host.load(candidate, &ledger, &registry, &bytes, 50)
+            host.load(candidate, &ledger, &registry, &bytes, /*now*/ 50)
                 .await
                 .is_err()
         );

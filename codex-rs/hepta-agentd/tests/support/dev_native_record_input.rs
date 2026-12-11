@@ -41,7 +41,7 @@ pub(crate) fn record(owner: &AgentId, name: &str) -> anyhow::Result<String> {
         deadline_ms: 123456789,
         app_server_binding: Some(AppServerRequestBinding {
             source_admission_digest: Digest32::of_bytes(b"synthetic admission"),
-            agent_generation: Generation::new(1)?,
+            agent_generation: Generation::new(/*value*/ 1)?,
             session_id: StableId::new("synthetic-session")?,
             client_user_message_id: StableId::new(
                 params.client_user_message_id.context("fixture message")?,

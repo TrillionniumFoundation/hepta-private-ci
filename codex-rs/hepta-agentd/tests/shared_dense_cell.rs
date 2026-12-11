@@ -99,17 +99,17 @@ async fn actual_shared_source_updates_native_parent_through_owner_and_replays_ex
                 &owner,
                 (&mut parent_encoder, &mut candidate_encoder),
                 admission.clone(),
-                50,
+                /*now*/ 50,
             )
             .await
             .unwrap();
         let candidate = session
-            .propose(&ledger, &owner, &registry, 50)
+            .propose(&ledger, &owner, &registry, /*now*/ 50)
             .await
             .unwrap()
             .unwrap();
         let replay = session
-            .propose(&ledger, &owner, &registry, 50)
+            .propose(&ledger, &owner, &registry, /*now*/ 50)
             .await
             .unwrap()
             .unwrap();
@@ -146,7 +146,7 @@ async fn actual_shared_source_updates_native_parent_through_owner_and_replays_ex
             .unwrap();
         assert!(
             session
-                .propose(&ledger, &owner, &registry, 50)
+                .propose(&ledger, &owner, &registry, /*now*/ 50)
                 .await
                 .is_err(),
             "cached candidate must not bypass current permission"
@@ -213,7 +213,7 @@ async fn native_admission_and_failure_replay_keep_scope_budget_and_retention_clo
                 &owner,
                 (&mut parent_encoder, &mut candidate_encoder),
                 admission.clone(),
-                50,
+                /*now*/ 50,
             )
             .await;
         match attack {
@@ -225,7 +225,9 @@ async fn native_admission_and_failure_replay_keep_scope_budget_and_retention_clo
                 let mut session = admitted.unwrap();
                 for _ in 0..2 {
                     assert!(matches!(
-                        session.propose(&ledger, &owner, &registry, 50).await,
+                        session
+                            .propose(&ledger, &owner, &registry, /*now*/ 50)
+                            .await,
                         Err(SharedDenseCellError::Cell(CellExecutionError::InvalidInput))
                     ));
                 }
@@ -241,7 +243,9 @@ async fn native_admission_and_failure_replay_keep_scope_budget_and_retention_clo
                     }))
                     .unwrap();
                 assert!(matches!(
-                    session.propose(&ledger, &owner, &registry, 50).await,
+                    session
+                        .propose(&ledger, &owner, &registry, /*now*/ 50)
+                        .await,
                     Err(SharedDenseCellError::Cell(
                         CellExecutionError::CommitConflict
                     ))

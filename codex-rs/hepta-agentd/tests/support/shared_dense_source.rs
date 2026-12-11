@@ -161,7 +161,9 @@ pub(super) fn collect(
             &decision_signing_payload_v2(&request).unwrap(),
         );
         let head = owner.witness_frontier().unwrap().anchor.chain_digest;
-        let receipt = owner.append_decision(head, request, &signed, 50).unwrap();
+        let receipt = owner
+            .append_decision(head, request, &signed, /*now*/ 50)
+            .unwrap();
         let mut observed = outcome(
             &format!("dense-{index}.outcome-record"),
             &format!("dense-{index}.outcome"),
@@ -176,7 +178,7 @@ pub(super) fn collect(
             &outcome_signing_payload_v2(&observed),
         );
         owner
-            .append_outcome(receipt.chain_digest, observed, &signed, 50)
+            .append_outcome(receipt.chain_digest, observed, &signed, /*now*/ 50)
             .unwrap();
     }
 }
@@ -194,5 +196,5 @@ pub(super) fn freeze(owner: &LedgerWriter) -> DatasetSnapshotReceiptV3 {
         LearningEvidenceRoleV1::Evaluator,
         &payload,
     );
-    owner.freeze_dataset(plan, &signed, 50).unwrap()
+    owner.freeze_dataset(plan, &signed, /*now*/ 50).unwrap()
 }

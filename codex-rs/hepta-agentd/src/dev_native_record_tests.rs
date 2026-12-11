@@ -63,7 +63,7 @@ fn synthetic_record(params: TurnStartParams) -> anyhow::Result<Value> {
         deadline_ms: 123456789,
         app_server_binding: Some(AppServerRequestBinding {
             source_admission_digest: Digest32::of_bytes(b"synthetic admission"),
-            agent_generation: Generation::new(1)?,
+            agent_generation: Generation::new(/*value*/ 1)?,
             session_id: StableId::new("synthetic-session")?,
             client_user_message_id: StableId::new(
                 params.client_user_message_id.context("fixture message")?,
@@ -129,8 +129,8 @@ async fn fixture() -> anyhow::Result<(
     let grant = ProductionAuthorityLease::from_verified_parts(
         owner.clone(),
         Sha256Digest::for_bytes(b"test-only owner grant"),
-        1,
-        1,
+        /*authority_epoch*/ 1,
+        /*owner_epoch*/ 1,
         SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs() + 3600,
         ProductionAuthorityToken::from_verified_bytes(b"test-only opaque owner token".to_vec())?,
     )?;
@@ -153,7 +153,7 @@ async fn fixture() -> anyhow::Result<(
             grant,
             verifier,
             "synthetic-native-record",
-            1,
+            /*generation*/ 1,
         )
         .await?,
     );
@@ -164,8 +164,8 @@ fn prepared() -> anyhow::Result<PreparedDevNativeRecordV1> {
     PreparedDevNativeRecordV1::prepare(
         serde_json::to_string(&synthetic_record(plain_request())?)?,
         &owner()?,
-        1,
-        1730000000,
+        /*generation*/ 1,
+        /*saved_at_unix_seconds*/ 1730000000,
     )
 }
 
@@ -190,8 +190,8 @@ fn native_record_preparation_rejects_corrupt_or_ambiguous_inputs() -> anyhow::Re
             PreparedDevNativeRecordV1::prepare(
                 serde_json::to_string(&changed)?,
                 &owner()?,
-                1,
-                1730000000,
+                /*generation*/ 1,
+                /*saved_at_unix_seconds*/ 1730000000,
             )
             .is_err(),
             "{field}"
@@ -199,11 +199,41 @@ fn native_record_preparation_rejects_corrupt_or_ambiguous_inputs() -> anyhow::Re
     }
     let raw = serde_json::to_string(&original)?;
     let duplicate = raw.replacen("{", "{\"generation\":1,", 1);
-    assert!(PreparedDevNativeRecordV1::prepare(duplicate, &owner()?, 1, 1730000000).is_err());
-    assert!(PreparedDevNativeRecordV1::prepare(raw.clone(), &owner()?, 1, 0).is_err());
-    assert!(PreparedDevNativeRecordV1::prepare(raw, &owner()?, 0, 1730000000).is_err());
     assert!(
-        PreparedDevNativeRecordV1::prepare(" ".repeat(65537), &owner()?, 1, 1730000000,).is_err()
+        PreparedDevNativeRecordV1::prepare(
+            duplicate,
+            &owner()?,
+            /*generation*/ 1,
+            /*saved_at_unix_seconds*/ 1730000000
+        )
+        .is_err()
+    );
+    assert!(
+        PreparedDevNativeRecordV1::prepare(
+            raw.clone(),
+            &owner()?,
+            /*generation*/ 1,
+            /*saved_at_unix_seconds*/ 0
+        )
+        .is_err()
+    );
+    assert!(
+        PreparedDevNativeRecordV1::prepare(
+            raw,
+            &owner()?,
+            /*generation*/ 0,
+            /*saved_at_unix_seconds*/ 1730000000
+        )
+        .is_err()
+    );
+    assert!(
+        PreparedDevNativeRecordV1::prepare(
+            " ".repeat(65537),
+            &owner()?,
+            /*generation*/ 1,
+            /*saved_at_unix_seconds*/ 1730000000,
+        )
+        .is_err()
     );
     let mut params = plain_request();
     params.environments = None;
@@ -211,8 +241,8 @@ fn native_record_preparation_rejects_corrupt_or_ambiguous_inputs() -> anyhow::Re
         PreparedDevNativeRecordV1::prepare(
             serde_json::to_string(&synthetic_record(params)?)?,
             &owner()?,
-            1,
-            1730000000,
+            /*generation*/ 1,
+            /*saved_at_unix_seconds*/ 1730000000,
         )
         .is_err()
     );
@@ -222,8 +252,8 @@ fn native_record_preparation_rejects_corrupt_or_ambiguous_inputs() -> anyhow::Re
         PreparedDevNativeRecordV1::prepare(
             serde_json::to_string(&synthetic_record(params)?)?,
             &owner()?,
-            1,
-            1730000000,
+            /*generation*/ 1,
+            /*saved_at_unix_seconds*/ 1730000000,
         )
         .is_err()
     );

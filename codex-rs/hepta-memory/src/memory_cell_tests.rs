@@ -36,7 +36,7 @@ async fn memory_cell_real_owner_commit_and_persistent_replay() {
         authority,
         f.verifier,
         "memory-cell-test",
-        1,
+        /*generation*/ 1,
     )
     .await
     .unwrap();
@@ -187,7 +187,7 @@ async fn memory_cell_correction_fences_pending_read_and_old_training_root() {
         .correct_with_kg(
             &f.access,
             &f.claim.production.write.memory.id.memory_id,
-            1,
+            /*expected_revision*/ 1,
             &source,
             &revision(&source),
             &KgFactSetDraft::default(),
@@ -249,7 +249,7 @@ async fn memory_cell_withdrawal_and_authority_revocation_fence_pending_use() {
         .forget_with_kg(
             &f.access,
             &f.claim.production.write.memory.id.memory_id,
-            1,
+            /*expected_revision*/ 1,
             &source,
             &draft,
         )

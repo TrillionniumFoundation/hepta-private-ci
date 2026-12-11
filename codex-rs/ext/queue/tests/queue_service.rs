@@ -788,7 +788,7 @@ async fn exact_reconcile_is_one_idempotent_queue_admission() -> anyhow::Result<(
     let first = service
         .reconcile(
             thread_id,
-            None,
+            /*rollout_path*/ None,
             input.clone(),
             digest.clone(),
             QueueReconcileMode::AllowIfAbsent,
@@ -807,7 +807,7 @@ async fn exact_reconcile_is_one_idempotent_queue_admission() -> anyhow::Result<(
     let second = service
         .reconcile(
             thread_id,
-            None,
+            /*rollout_path*/ None,
             input,
             digest,
             QueueReconcileMode::ReconcileOnly,
@@ -877,8 +877,12 @@ async fn two_queue_services_across_state_runtimes_submit_one_exact_binding() -> 
         Arc::new(NoopExtensionEventSink),
     );
     let (first_result, second_result) = tokio::join!(
-        first.start(test.codex.as_ref(), Some(item.id.clone()), None),
-        second.start(test.codex.as_ref(), Some(item.id), None),
+        first.start(
+            test.codex.as_ref(),
+            Some(item.id.clone()),
+            /*trace*/ None
+        ),
+        second.start(test.codex.as_ref(), Some(item.id), /*trace*/ None),
     );
     let results = [first_result, second_result];
     assert!(results.iter().any(Result::is_ok));
@@ -962,7 +966,7 @@ async fn caller_abort_after_core_started_keeps_exact_authority_until_persistence
         let queued_item_id = item.id.clone();
         async move {
             owner
-                .start(codex.as_ref(), Some(queued_item_id), None)
+                .start(codex.as_ref(), Some(queued_item_id), /*trace*/ None)
                 .await
         }
     });
@@ -981,7 +985,11 @@ async fn caller_abort_after_core_started_keeps_exact_authority_until_persistence
 
     tokio::time::sleep(Duration::from_millis(400)).await;
     let competing = competitor
-        .start(test.codex.as_ref(), Some(item.id.clone()), None)
+        .start(
+            test.codex.as_ref(),
+            Some(item.id.clone()),
+            /*trace*/ None,
+        )
         .await
         .expect_err("expired SQLite time alone must not bypass the owned process lock");
     assert!(matches!(
@@ -1074,7 +1082,7 @@ async fn core_error_after_started_never_releases_ambiguous_dispatch() -> anyhow:
         let queued_item_id = item.id.clone();
         async move {
             owner
-                .start(codex.as_ref(), Some(queued_item_id), None)
+                .start(codex.as_ref(), Some(queued_item_id), /*trace*/ None)
                 .await
         }
     });
@@ -1087,7 +1095,11 @@ async fn core_error_after_started_never_releases_ambiguous_dispatch() -> anyhow:
     wait_for_path(&entered).await?;
     tokio::time::sleep(Duration::from_millis(400)).await;
     let competing = competitor
-        .start(test.codex.as_ref(), Some(item.id.clone()), None)
+        .start(
+            test.codex.as_ref(),
+            Some(item.id.clone()),
+            /*trace*/ None,
+        )
         .await
         .expect_err("expired SQLite lease must not bypass active Core ownership");
     assert!(matches!(
@@ -1109,7 +1121,11 @@ async fn core_error_after_started_never_releases_ambiguous_dispatch() -> anyhow:
     assert!(response.requests().is_empty());
     tokio::time::sleep(Duration::from_millis(400)).await;
     let competing = competitor
-        .start(test.codex.as_ref(), Some(item.id.clone()), None)
+        .start(
+            test.codex.as_ref(),
+            Some(item.id.clone()),
+            /*trace*/ None,
+        )
         .await
         .expect_err("an ambiguous Core error must retain the process fence beyond lease expiry");
     assert!(matches!(
@@ -1170,7 +1186,11 @@ async fn completion_panic_retains_exact_authority_in_settlement_guardian() -> an
     };
 
     let error = owner
-        .start(test.codex.as_ref(), Some(item.id.clone()), None)
+        .start(
+            test.codex.as_ref(),
+            Some(item.id.clone()),
+            /*trace*/ None,
+        )
         .await
         .expect_err("completion panic must be surfaced without dropping authority");
     assert!(
@@ -1190,7 +1210,11 @@ async fn completion_panic_retains_exact_authority_in_settlement_guardian() -> an
     .await?;
     tokio::time::sleep(Duration::from_millis(400)).await;
     let competing = competitor
-        .start(test.codex.as_ref(), Some(item.id.clone()), None)
+        .start(
+            test.codex.as_ref(),
+            Some(item.id.clone()),
+            /*trace*/ None,
+        )
         .await
         .expect_err("lease expiry must not bypass the panic guardian's process lock");
     assert!(matches!(
@@ -1333,7 +1357,11 @@ async fn rollout_flush_before_dispatch_db_completion_recovers_without_resubmit()
     };
 
     let error = crashing
-        .start(test.codex.as_ref(), Some(item.id.clone()), None)
+        .start(
+            test.codex.as_ref(),
+            Some(item.id.clone()),
+            /*trace*/ None,
+        )
         .await
         .expect_err("fault must interrupt after Core persisted admission");
     assert!(
@@ -1357,7 +1385,7 @@ async fn rollout_flush_before_dispatch_db_completion_recovers_without_resubmit()
         Arc::new(NoopExtensionEventSink),
     );
     let recovered = restarted
-        .start(test.codex.as_ref(), Some(item.id), None)
+        .start(test.codex.as_ref(), Some(item.id), /*trace*/ None)
         .await?;
     assert!(matches!(recovered, StartIfIdleSubmission::Started { .. }));
     assert!(restarted.list(thread_id).await?.is_empty());
@@ -1378,7 +1406,7 @@ async fn exact_reconcile_rejects_expected_digest_drift_without_a_row() -> anyhow
     let error = service
         .reconcile(
             thread_id,
-            None,
+            /*rollout_path*/ None,
             structured_user_input("Matrix event"),
             "0".repeat(64),
             QueueReconcileMode::AllowIfAbsent,
@@ -1420,7 +1448,12 @@ async fn raw_queue_store_enqueue_cannot_bypass_reconcile_reservation() -> anyhow
         .await
         .expect_err("raw trait enqueue must observe the reservation");
     assert!(matches!(error, ThreadStoreError::Conflict { .. }));
-    assert!(queue.list_page(thread_id, 0, 1).await?.is_empty());
+    assert!(
+        queue
+            .list_page(thread_id, /*offset*/ 0, /*limit*/ 1)
+            .await?
+            .is_empty()
+    );
     Ok(())
 }
 
@@ -1437,7 +1470,7 @@ async fn exact_reconcile_conflicting_payload_fails_before_second_admission() -> 
     service
         .reconcile(
             thread_id,
-            None,
+            /*rollout_path*/ None,
             first,
             first_digest,
             QueueReconcileMode::AllowIfAbsent,
@@ -1452,7 +1485,7 @@ async fn exact_reconcile_conflicting_payload_fails_before_second_admission() -> 
     let error = service
         .reconcile(
             thread_id,
-            None,
+            /*rollout_path*/ None,
             conflicting,
             conflicting_digest,
             QueueReconcileMode::AllowIfAbsent,

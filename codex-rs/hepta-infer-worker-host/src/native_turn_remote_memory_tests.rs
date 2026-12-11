@@ -55,8 +55,8 @@ async fn actual_writer_receipt(
     let authority = ProductionAuthorityLease::from_verified_parts(
         owner.clone(),
         Sha256Digest::for_bytes(b"controlled-worker-receipt-grant"),
-        1,
-        1,
+        /*authority_epoch*/ 1,
+        /*owner_epoch*/ 1,
         now + 3600,
         ProductionAuthorityToken::from_verified_bytes(b"controlled-worker-receipt-token".to_vec())?,
     )?;
@@ -286,7 +286,7 @@ async fn native_dev_owner_rejects_changed_full_receipts_and_lost_replies_without
                 .is_err()
         );
     }
-    let lost = exchange(observed, record, None).await?;
+    let lost = exchange(observed, record, /*response*/ None).await?;
     assert!(
         lost.err()
             .ok_or("lost reply accepted")?

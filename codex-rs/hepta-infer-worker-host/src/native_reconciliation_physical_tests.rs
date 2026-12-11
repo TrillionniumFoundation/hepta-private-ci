@@ -25,9 +25,9 @@ pub(super) fn seed_history(
     observation: Option<NativeRunOutput>,
     cancel: bool,
 ) -> Result<NativeRunRecord> {
-    let mut journal = DurableInferenceControl::open(path, 8)?;
+    let mut journal = DurableInferenceControl::open(path, /*capacity*/ 8)?;
     let request_id = &actual.request.request_id;
-    journal.reserve_native(actual.request.clone(), 1)?;
+    journal.reserve_native(actual.request.clone(), /*maximum_in_flight*/ 1)?;
     journal.dispatch_native(
         request_id,
         actual.dispatch.clone().ok_or("missing actual dispatch")?,
@@ -201,7 +201,7 @@ pub(super) async fn exercise_reconciliation(
             case.observed.then_some(previous),
             case.cancel,
         )?;
-        let mut reopened = DurableInferenceControl::open(&path, 8)?;
+        let mut reopened = DurableInferenceControl::open(&path, /*capacity*/ 8)?;
         assert_eq!(
             reopened.native_record(&actual.request.request_id),
             Some(&before)
@@ -268,7 +268,7 @@ pub(super) async fn exercise_reconciliation(
             Some(&settled)
         );
         drop(reopened);
-        let mut reopened = DurableInferenceControl::open(&path, 8)?;
+        let mut reopened = DurableInferenceControl::open(&path, /*capacity*/ 8)?;
         assert_eq!(
             reopened.native_record(&actual.request.request_id),
             Some(&settled)
@@ -276,7 +276,9 @@ pub(super) async fn exercise_reconciliation(
         let mut slot_probe = actual.request.clone();
         slot_probe.request_id = format!("unused-recovery-slot-{}", case.name);
         assert_eq!(
-            reopened.reserve_native(slot_probe, 1)?.state,
+            reopened
+                .reserve_native(slot_probe, /*maximum_in_flight*/ 1)?
+                .state,
             NativeReservationState::Reserved
         );
         assert!(capture.get(&actual.request.request_id)?.is_none());
@@ -288,11 +290,11 @@ pub(super) async fn exercise_reconciliation(
         &wrong_path,
         actual,
         Some("different-recorded-turn"),
-        None,
-        false,
+        /*observation*/ None,
+        /*cancel*/ false,
     )?;
     let before_bytes = std::fs::read(&wrong_path)?;
-    let mut reopened = DurableInferenceControl::open(&wrong_path, 8)?;
+    let mut reopened = DurableInferenceControl::open(&wrong_path, /*capacity*/ 8)?;
     assert!(
         recovery
             .run(
@@ -315,12 +317,12 @@ pub(super) async fn exercise_reconciliation(
     let mut slot_probe = actual.request.clone();
     slot_probe.request_id = "wrong-turn-must-retain-slot".to_string();
     assert_eq!(
-        reopened.reserve_native(slot_probe, 1),
+        reopened.reserve_native(slot_probe, /*maximum_in_flight*/ 1),
         Err(ControlError::CapacityExceeded)
     );
     assert_eq!(std::fs::read(&wrong_path)?, before_bytes);
     drop(reopened);
-    let reopened = DurableInferenceControl::open(&wrong_path, 8)?;
+    let reopened = DurableInferenceControl::open(&wrong_path, /*capacity*/ 8)?;
     assert_eq!(
         reopened.native_record(&actual.request.request_id),
         Some(&before)

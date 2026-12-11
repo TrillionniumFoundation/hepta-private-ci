@@ -16,6 +16,8 @@ use wiremock::ResponseTemplate;
 use wiremock::matchers::header_exists;
 use wiremock::matchers::method;
 use wiremock::matchers::path;
+#[cfg(unix)]
+use zip::HasZipMetadata;
 use zip::ZipWriter;
 use zip::write::SimpleFileOptions;
 
@@ -1344,13 +1346,33 @@ fn read_extracted_backup_archive_git_sha_rejects_path_traversal_ref() {
 
 #[test]
 fn curated_archive_entry_types_must_match_files_and_directories() {
-    assert!(supported_zip_entry_type(None, false));
-    assert!(supported_zip_entry_type(Some(0o755), true));
-    assert!(supported_zip_entry_type(Some(0o100644), false));
-    assert!(supported_zip_entry_type(Some(0o040755), true));
-    assert!(!supported_zip_entry_type(Some(0o040755), false));
-    assert!(!supported_zip_entry_type(Some(0o100644), true));
-    assert!(!supported_zip_entry_type(Some(0o010644), false));
+    assert!(supported_zip_entry_type(
+        /*unix_mode*/ None, /*is_directory*/ false
+    ));
+    assert!(supported_zip_entry_type(
+        Some(0o755),
+        /*is_directory*/ true
+    ));
+    assert!(supported_zip_entry_type(
+        Some(0o100644),
+        /*is_directory*/ false
+    ));
+    assert!(supported_zip_entry_type(
+        Some(0o040755),
+        /*is_directory*/ true
+    ));
+    assert!(!supported_zip_entry_type(
+        Some(0o040755),
+        /*is_directory*/ false
+    ));
+    assert!(!supported_zip_entry_type(
+        Some(0o100644),
+        /*is_directory*/ true
+    ));
+    assert!(!supported_zip_entry_type(
+        Some(0o010644),
+        /*is_directory*/ false
+    ));
 }
 
 #[test]
@@ -1482,4 +1504,40 @@ fn curated_repo_backup_archive_zip_bytes(sha: &str) -> Vec<u8> {
         .expect("write plugin manifest");
 
     writer.finish().expect("finish zip writer").into_inner()
+}
+
+#[cfg(unix)]
+#[test]
+fn extract_zipball_masks_special_permission_bits() {
+    use std::os::unix::fs::PermissionsExt;
+
+    let cursor = std::io::Cursor::new(Vec::new());
+    let mut writer = ZipWriter::new(cursor);
+    let options = SimpleFileOptions::default()
+        .system(zip::System::Unix)
+        .external_attributes(/*external_perms*/ 0o104755_u32 << 16);
+    writer
+        .start_file("root/plugin", options)
+        .expect("start executable entry");
+    writer.write_all(b"plugin").expect("write plugin");
+    let bytes = writer.finish().expect("finish zip").into_inner();
+    // Inspect the original archive attributes: ZIP 9's unix_mode() already
+    // clears special bits, while the direct permission test covers our mask.
+    let mut archive = ZipArchive::new(std::io::Cursor::new(&bytes)).expect("read fixture");
+    let raw_mode = archive
+        .by_index(/*file_number*/ 0)
+        .expect("fixture entry")
+        .get_metadata()
+        .external_attributes
+        >> 16;
+    assert_ne!(raw_mode & 0o4000, 0, "fixture must contain SUID");
+    let destination = tempdir().expect("destination");
+
+    extract_zipball_to_dir(&bytes, destination.path()).expect("extract archive");
+    let mode = std::fs::metadata(destination.path().join("plugin"))
+        .expect("plugin metadata")
+        .permissions()
+        .mode();
+    assert_eq!(mode & 0o7000, 0, "SUID/SGID/sticky bits must be masked");
+    assert_eq!(mode & 0o777, 0o755);
 }

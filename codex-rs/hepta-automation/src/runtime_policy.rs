@@ -143,9 +143,9 @@ mod tests {
     #[test]
     fn retry_backoff_is_exponential_and_capped() {
         let policy = AutomationRuntimePolicyV1::default();
-        assert_eq!(policy.retry_delay_ms(1), 250);
-        assert_eq!(policy.retry_delay_ms(2), 500);
-        assert_eq!(policy.retry_delay_ms(8), 5_000);
+        assert_eq!(policy.retry_delay_ms(/*consecutive_failure*/ 1), 250);
+        assert_eq!(policy.retry_delay_ms(/*consecutive_failure*/ 2), 500);
+        assert_eq!(policy.retry_delay_ms(/*consecutive_failure*/ 8), 5_000);
         assert_eq!(policy.retry_delay_ms(u8::MAX), 5_000);
     }
 
