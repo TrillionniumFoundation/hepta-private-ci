@@ -1540,10 +1540,16 @@ fn extract_zipball_masks_special_permission_bits() {
         let entry = archive
             .by_name("root/plugin")
             .expect("read executable entry");
+        // unix_mode() is sanitized by zip; check the original archive attributes first.
+        assert_eq!(
+            entry.external_attributes() >> 16,
+            entry_mode,
+            "fixture must preserve SUID/SGID/sticky bits before extraction"
+        );
         assert_eq!(
             entry.unix_mode(),
-            Some(entry_mode),
-            "fixture must preserve SUID/SGID/sticky bits before extraction"
+            Some(entry_mode & !0o7000),
+            "zip must mask special bits in its reported Unix mode"
         );
     }
     let destination = tempdir().expect("destination");
