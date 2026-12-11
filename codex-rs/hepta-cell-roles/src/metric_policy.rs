@@ -399,6 +399,8 @@ impl From<CellRoleGateErrorV1> for RoleMetricPolicyErrorV1 {
 
 #[cfg(test)]
 mod tests {
+    use pretty_assertions::assert_eq;
+
     use super::*;
     use crate::role_gates::CellRoleMetricV1;
     use codex_hepta_types::AuthorityPosture;
@@ -409,8 +411,9 @@ mod tests {
 
     pub(super) fn profile() -> CellRoleMetricProfileV1 {
         let role = CellRoleV1::Representation;
-        let commitment = RoleMetricAcceptancePolicyV1::threshold_commitment(role, &thresholds(role))
-            .expect("threshold commitment");
+        let commitment =
+            RoleMetricAcceptancePolicyV1::threshold_commitment(role, &thresholds(role))
+                .expect("threshold commitment");
         CellRoleMetricProfileV1::standard_for_role(
             role,
             digest(1),

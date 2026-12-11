@@ -117,7 +117,8 @@ fn finalization_revalidates_the_current_harness_bindings() {
 #[test]
 fn preparation_rejects_binding_drift_before_any_owner_action() {
     let definition = definition();
-    let mut harness = RoleQualificationHarnessV1::new(definition.clone(), profile()).expect("harness");
+    let mut harness =
+        RoleQualificationHarnessV1::new(definition.clone(), profile()).expect("harness");
     let mut owner = StatefulOwner::new(definition.clone());
     harness.metric_profile.future_window_digest = digest(/*seed*/ 91);
     let result = harness.prepare_independent_evaluation(

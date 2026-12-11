@@ -105,7 +105,10 @@ fn public_binding_drift_fails_before_any_owner_call() {
         RoleQualificationFaultKindV1::CheckpointRestart,
         digest(/*seed*/ 51),
     );
-    assert_eq!(result, Err(RoleQualificationErrorV1::Binding("metric profile")));
+    assert_eq!(
+        result,
+        Err(RoleQualificationErrorV1::Binding("metric profile"))
+    );
     assert_eq!(owner.calls, [0, 0, 0]);
 }
 
