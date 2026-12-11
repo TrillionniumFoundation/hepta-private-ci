@@ -195,7 +195,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "6740841eebb1c4a540971989cf1e6dcf0db3deb6"
+      "sourceBlob": "d00981d06b3cc5242cd8220109b240dd8d32a090"
     },
     {
       "operation": "solve_backward_regression",
@@ -263,7 +263,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "91e51909b9231686e8218e1f5564c3025859418b"
+      "sourceBlob": "23e9ef7089e59b5e7fdeafd1a8a8d26751deebc6"
     },
     {
       "operation": "NduProjectionJournalV1",
@@ -313,7 +313,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "3cc7db74bac5014b1ed5a8c50c4e8da7f98bc75f"
+      "sourceBlob": "4e71c9bb2a127d356994ac1bb82740bd8489e59f"
     },
     {
       "operation": "NduProjectionStoreV1",
@@ -362,7 +362,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "7ffa8e5f0e4dff4ae6031e3c3d3bf9b1d391ad7e"
+      "sourceBlob": "4fb64e91b45e3653b77a59f6f5ed3e2650929b0e"
     },
     {
       "operation": "admit_ndu_coefficient_profile",
@@ -615,13 +615,13 @@
       "sourcePath": "codex-rs/hepta-agentd/src/cognitive_context.rs",
       "nativeSymbol": "read_with_retrieval_context_and_learning",
       "state": "read_only_source_composition_current_execution_pending",
-      "blobSha": "3fc00b99c1f4a63e35712b4307f782179c815471"
+      "blobSha": "0fb4262247d7dc3b13f5a8f723550eaef66a4df8"
     },
     {
       "sourcePath": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
       "nativeSymbol": "read_with_retrieval_context_and_learning",
       "state": "read_only_source_composition_current_execution_pending",
-      "blobSha": "4e3d21695929f1459d96df6f22355e532ed03806"
+      "blobSha": "9a8fb277d3c568821c67afb6c11669c632e651a6"
     },
     {
       "sourcePath": "codex-rs/hepta-control-plane/src/authenticated_context.rs",
@@ -633,15 +633,15 @@
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
-      "object": "3fc00b99c1f4a63e35712b4307f782179c815471"
+      "object": "0fb4262247d7dc3b13f5a8f723550eaef66a4df8"
     },
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
-      "object": "4e3d21695929f1459d96df6f22355e532ed03806"
+      "object": "9a8fb277d3c568821c67afb6c11669c632e651a6"
     },
     {
       "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
-      "object": "1781996175ec7f16f44b9f58ac3e2c2bd41358af"
+      "object": "d2ed9bc10b0b0c217c91aac3f59d9eb9715941fc"
     },
     {
       "path": "codex-rs/hepta-agentd/src/state_control.rs",
@@ -787,9 +787,39 @@
     }
   ],
   "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
     "codex-rs/hepta-agentd/src/cognitive_context.rs",
     "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+    "codex-rs/hepta-agentd/src/intelligence_product.rs",
     "codex-rs/hepta-agentd/src/state_control.rs",
-    "codex-rs/hepta-control-plane/src/authenticated_context.rs"
-  ]
+    "codex-rs/hepta-contracts/src/final_use.rs",
+    "codex-rs/hepta-control-plane/src/authenticated_context.rs",
+    "codex-rs/hepta-ndu",
+    "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+    "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+    "codex-rs/hepta-ndu/src/covariance.rs",
+    "codex-rs/hepta-ndu/src/covariance_tests.rs",
+    "codex-rs/hepta-ndu/src/evaluator.rs",
+    "codex-rs/hepta-ndu/src/evaluator_tests.rs",
+    "codex-rs/hepta-ndu/src/owner.rs",
+    "codex-rs/hepta-ndu/src/owner_tests.rs",
+    "codex-rs/hepta-ndu/src/preference.rs",
+    "codex-rs/hepta-ndu/src/preference_tests.rs",
+    "codex-rs/hepta-ndu/src/projection_journal.rs",
+    "codex-rs/hepta-ndu/src/projection_journal_tests.rs",
+    "codex-rs/hepta-ndu/src/projection_store.rs",
+    "codex-rs/hepta-ndu/src/projection_store_tests.rs",
+    "codex-rs/hepta-ndu/src/protocol.rs",
+    "codex-rs/hepta-ndu/src/protocol_tests.rs",
+    "codex-rs/hepta-ndu/src/z_conversion.rs",
+    "codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+    "docs/modules/utility.ndu/TECHNICAL.md"
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "507b00b1a829e87280bc8ffe1235382221833e35",
+    "tree": "f881c174e107a4d21e58d50cfc5465293d29078a"
+  }
 }

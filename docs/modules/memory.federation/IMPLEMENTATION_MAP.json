@@ -38,7 +38,8 @@
         "codex-rs/hepta-memory/src/cognitive_runtime.rs",
         "codex-rs/hepta-agentd/src/runtime.rs",
         "codex-rs/ext/hepta-memory/src/cognitive/federation.rs"
-      ]
+      ],
+      "sourceBlob": "69cd87406922c03a67aa51ae29ab8ac1ee2ccd5f"
     },
     {
       "operation": "observe_cancellation",
@@ -52,7 +53,8 @@
       "sourcePathExists": true,
       "designOperation": "observe_cancellation",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "69cd87406922c03a67aa51ae29ab8ac1ee2ccd5f"
     }
   ],
   "repositoryControlledGaps": [
@@ -150,13 +152,20 @@
   },
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "5610253971f4fbf84471cc1bd95fc6c473c38b9e",
-    "tree": "3ae650aab340cb45e98871eaddae18296ebd80ef"
+    "commit": "bb7283792d78b06c16524a0ddad2c8a6c35c09b9",
+    "tree": "71c8ac001a6e0ddf9d37b86ee7b54a051ae7d3d2"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
     "codex-rs/Cargo.toml",
-    "codex-rs/hepta-memory-federation"
+    "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+    "codex-rs/hepta-agentd/src/runtime.rs",
+    "codex-rs/hepta-memory-federation",
+    "codex-rs/hepta-memory-federation/src/v2.rs",
+    "codex-rs/hepta-memory-federation/src/v2_tests.rs",
+    "codex-rs/hepta-memory/src/cognitive_runtime.rs",
+    "codex-rs/hepta-memory/src/cognitive_runtime_tests.rs",
+    "docs/modules/memory.federation/TECHNICAL.md"
   ],
   "productCallers": [
     {
@@ -203,5 +212,6 @@
       "path": "docs/modules/memory.federation/TECHNICAL.md",
       "object": "cfe666c5e0d3fbc76b86382b6c3c738bd065a335"
     }
-  ]
+  ],
+  "mappingSourceIdentityMode": "exact_blob"
 }

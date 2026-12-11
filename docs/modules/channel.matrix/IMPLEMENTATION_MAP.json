@@ -40,7 +40,8 @@
       "operation": "admit_event",
       "nativeSymbol": "pub async fn process_event(",
       "sourcePath": "codex-rs/hepta-matrixd/src/runtime.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "1c52894e751ce08d12ca6010c95252ee6c3424b9"
     },
     {
       "designOperation": "prepare_send",
@@ -63,7 +64,8 @@
       "operation": "prepare_send",
       "nativeSymbol": "pub async fn dispatch_outbox_once<",
       "sourcePath": "codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "6ec2fff5685d41c853bcf28f5b5ce5cccc773fbc"
     },
     {
       "designOperation": "observe_send",
@@ -86,7 +88,8 @@
       "operation": "observe_send",
       "nativeSymbol": "pub async fn commit_response(",
       "sourcePath": "codex-rs/hepta-matrix-sdk/src/sync.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "a75031edf9ebffd4bf0b805e9846b40632ba06a1"
     }
   ],
   "repositoryControlledGaps": [
@@ -123,5 +126,23 @@
   "sourceRoot": [
     "codex-rs/hepta-matrix-sdk",
     "codex-rs/hepta-matrixd"
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "c4c2e3cc616b2bd4e5780e8efdf427aa83a62ddb",
+    "tree": "5888a9c7d27f34705fd005248129688be4e9b45d"
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-matrix-sdk",
+    "codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs",
+    "codex-rs/hepta-matrix-sdk/src/sync.rs",
+    "codex-rs/hepta-matrix-sdk/tests/final_poll_regressions.rs",
+    "codex-rs/hepta-matrixd",
+    "codex-rs/hepta-matrixd/src/runtime.rs",
+    "codex-rs/hepta-matrixd/src/tests.rs",
+    "docs/modules/channel.matrix/TECHNICAL.md"
   ]
 }

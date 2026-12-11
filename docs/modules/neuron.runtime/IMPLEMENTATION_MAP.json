@@ -49,7 +49,8 @@
           "symbol": "AnchorWitnessStore",
           "role": "source_declaration"
         }
-      ]
+      ],
+      "sourceBlob": "0c94f12fa2316380117c7f6dd5225701da2804cc"
     },
     {
       "operation": "inference_control_model_port",
@@ -69,7 +70,8 @@
           "symbol": "inference.control::NeuronFeatureReceiptV1",
           "role": "source_declaration"
         }
-      ]
+      ],
+      "sourceBlob": "4a18bed8ebb8299de2e23001f89924a14a6ecf03"
     },
     {
       "operation": "sparse_journal",
@@ -84,7 +86,8 @@
       "sourcePathExists": true,
       "designOperation": "sparse_journal",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "fa75d62606c535b2408eeb875a51d435a3c7bcf9"
     },
     {
       "operation": "anchor_witness_store",
@@ -98,7 +101,8 @@
       "sourcePathExists": true,
       "designOperation": "anchor_witness_store",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "e9e4e7301a7a244c54afc681befd8796b23e496b"
     },
     {
       "operation": "plasticity_statistics",
@@ -112,7 +116,8 @@
       "sourcePathExists": true,
       "designOperation": "plasticity_statistics",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "e8918cea2b8eee409bbdc122c0fa4fdd42a2edca"
     },
     {
       "operation": "deletion_rebuild_admission",
@@ -126,7 +131,8 @@
       "sourcePathExists": true,
       "designOperation": "deletion_rebuild_admission",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "4c7d8a6d22b7daabc65e80e2d4f39b03737c6bf5"
     },
     {
       "operation": "qualification_surfaces",
@@ -140,7 +146,8 @@
       "sourcePathExists": true,
       "designOperation": "qualification_surfaces",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "95e5db16f8d9b4264cb5108b7249912b1926ef10"
     },
     {
       "operation": "canonical_neuron_protocols",
@@ -154,7 +161,8 @@
       "sourcePathExists": true,
       "designOperation": "canonical_neuron_protocols",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "1c5b783f268c8ad5c14f723cb065d318b1d0d217"
     },
     {
       "operation": "population_sparse_v2",
@@ -168,7 +176,8 @@
       "sourcePathExists": true,
       "designOperation": "population_sparse_v2",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "641633af99c0ea5e9a9df390c3330d788487ee95"
     }
   ],
   "repositoryControlledGaps": [
@@ -308,5 +317,40 @@
       "path": "docs/modules/neuron.runtime/TECHNICAL.md",
       "object": "aff785fa12439d958f035ca8a069029004864c24"
     }
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "bb7283792d78b06c16524a0ddad2c8a6c35c09b9",
+    "tree": "71c8ac001a6e0ddf9d37b86ee7b54a051ae7d3d2"
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-agentd/src/neuron_runtime.rs",
+    "codex-rs/hepta-infer-core/src/neuron_feature.rs",
+    "codex-rs/hepta-intelligence/src/neuron_runtime.rs",
+    "codex-rs/hepta-neuron",
+    "codex-rs/hepta-neuron/src/deletion.rs",
+    "codex-rs/hepta-neuron/src/deletion_tests.rs",
+    "codex-rs/hepta-neuron/src/inference_control.rs",
+    "codex-rs/hepta-neuron/src/inference_control_tests.rs",
+    "codex-rs/hepta-neuron/src/journal.rs",
+    "codex-rs/hepta-neuron/src/journal_anchor_tests.rs",
+    "codex-rs/hepta-neuron/src/journal_segment_tests.rs",
+    "codex-rs/hepta-neuron/src/plasticity.rs",
+    "codex-rs/hepta-neuron/src/plasticity_tests.rs",
+    "codex-rs/hepta-neuron/src/population_v2.rs",
+    "codex-rs/hepta-neuron/src/population_v2_tests.rs",
+    "codex-rs/hepta-neuron/src/protocol.rs",
+    "codex-rs/hepta-neuron/src/protocol_tests.rs",
+    "codex-rs/hepta-neuron/src/qualification.rs",
+    "codex-rs/hepta-neuron/src/qualification_tests.rs",
+    "codex-rs/hepta-neuron/src/runtime.rs",
+    "codex-rs/hepta-neuron/src/runtime_tests.rs",
+    "codex-rs/hepta-neuron/src/runtime_types.rs",
+    "codex-rs/hepta-neuron/src/witness.rs",
+    "codex-rs/hepta-neuron/src/witness_tests.rs",
+    "docs/modules/neuron.runtime/TECHNICAL.md"
   ]
 }

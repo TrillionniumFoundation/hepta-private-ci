@@ -34,7 +34,7 @@
       "designOperation": "durable_run_start_journal",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "adf96585c3efb947e35ae73cc096ca1d18d40a78"
+      "sourceBlob": "47a814b0c9ca649b770d6010ef296ffd7506bd0a"
     },
     {
       "operation": "append_decision",
@@ -67,7 +67,7 @@
           "symbol": "LearningEvidenceVerifierV1"
         }
       ],
-      "sourceBlob": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa"
+      "sourceBlob": "f90f44ecc679680e4ae11fa9f17943b50ff24d4f"
     },
     {
       "operation": "append_outcome",
@@ -83,7 +83,7 @@
       "designOperation": "append_outcome",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa"
+      "sourceBlob": "f90f44ecc679680e4ae11fa9f17943b50ff24d4f"
     },
     {
       "operation": "append_credit_batch",
@@ -100,7 +100,7 @@
       "designOperation": "append_credit_batch",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa"
+      "sourceBlob": "f90f44ecc679680e4ae11fa9f17943b50ff24d4f"
     },
     {
       "operation": "append_unlearning",
@@ -116,7 +116,7 @@
       "designOperation": "append_unlearning",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa"
+      "sourceBlob": "f90f44ecc679680e4ae11fa9f17943b50ff24d4f"
     },
     {
       "operation": "freeze_dataset",
@@ -131,7 +131,7 @@
       "designOperation": "freeze_dataset",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa"
+      "sourceBlob": "f90f44ecc679680e4ae11fa9f17943b50ff24d4f"
     },
     {
       "operation": "revalidate_dataset_snapshot",
@@ -146,7 +146,7 @@
       "designOperation": "revalidate_dataset_snapshot",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa"
+      "sourceBlob": "f90f44ecc679680e4ae11fa9f17943b50ff24d4f"
     },
     {
       "operation": "rotate_segment",
@@ -162,7 +162,7 @@
       "designOperation": "rotate_segment",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa"
+      "sourceBlob": "f90f44ecc679680e4ae11fa9f17943b50ff24d4f"
     },
     {
       "operation": "ledger_witness_store",
@@ -178,7 +178,7 @@
       "designOperation": "ledger_witness_store",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "ba44274288e20aa82a9fbb49967d6b520ae07d3c"
+      "sourceBlob": "af0c935c3a3a0a7641e2e2d1a8c079811679a662"
     },
     {
       "operation": "activate_learning_trust",
@@ -266,7 +266,7 @@
       "designOperation": "sync_directory_handle",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa"
+      "sourceBlob": "f90f44ecc679680e4ae11fa9f17943b50ff24d4f"
     },
     {
       "operation": "LedgerWriter::rotate_trust",
@@ -280,7 +280,7 @@
         "codex-rs/hepta-learning-ledger/src/production_tests.rs"
       ],
       "delegatedCallees": [],
-      "sourceBlob": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa"
+      "sourceBlob": "f90f44ecc679680e4ae11fa9f17943b50ff24d4f"
     },
     {
       "operation": "measure_ledger_recovery_work",
@@ -309,7 +309,7 @@
       "state": "source_implemented_bounded_candidate_profile_not_deployment_qualified",
       "authority": "none",
       "sourcePathExists": true,
-      "sourceBlob": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa"
+      "sourceBlob": "f90f44ecc679680e4ae11fa9f17943b50ff24d4f"
     }
   ],
   "repositoryControlledGaps": [
@@ -502,5 +502,41 @@
       "path": "docs/modules/learning.ledger/TECHNICAL.md",
       "object": "9ddcc6bf01d6ce9a61a804f0c38fdbfa3d690d54"
     }
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "bb7283792d78b06c16524a0ddad2c8a6c35c09b9",
+    "tree": "71c8ac001a6e0ddf9d37b86ee7b54a051ae7d3d2"
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs",
+    "codex-rs/hepta-intelligence/src/evaluated_shadow.rs",
+    "codex-rs/hepta-intelligence/src/evaluated_shadow_segment_tests.rs",
+    "codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs",
+    "codex-rs/hepta-intelligence/src/outcome_credit_v2.rs",
+    "codex-rs/hepta-learning-ledger",
+    "codex-rs/hepta-learning-ledger/src/causal_v2.rs",
+    "codex-rs/hepta-learning-ledger/src/causal_v2_tests.rs",
+    "codex-rs/hepta-learning-ledger/src/checkpoint.rs",
+    "codex-rs/hepta-learning-ledger/src/checkpoint_tests.rs",
+    "codex-rs/hepta-learning-ledger/src/durable.rs",
+    "codex-rs/hepta-learning-ledger/src/ledger_tests.rs",
+    "codex-rs/hepta-learning-ledger/src/production.rs",
+    "codex-rs/hepta-learning-ledger/src/production_tests.rs",
+    "codex-rs/hepta-learning-ledger/src/protocol.rs",
+    "codex-rs/hepta-learning-ledger/src/protocol_tests.rs",
+    "codex-rs/hepta-learning-ledger/src/recovery_work.rs",
+    "codex-rs/hepta-learning-ledger/src/run_start.rs",
+    "codex-rs/hepta-learning-ledger/src/run_start_tests.rs",
+    "codex-rs/hepta-learning-ledger/src/segments.rs",
+    "codex-rs/hepta-learning-ledger/src/signed_evidence.rs",
+    "codex-rs/hepta-learning-ledger/src/trust_distribution.rs",
+    "codex-rs/hepta-learning-ledger/src/trust_distribution_tests.rs",
+    "codex-rs/hepta-learning-ledger/src/witness.rs",
+    "codex-rs/hepta-learning-ledger/src/witness_tests.rs",
+    "docs/modules/learning.ledger/TECHNICAL.md"
   ]
 }

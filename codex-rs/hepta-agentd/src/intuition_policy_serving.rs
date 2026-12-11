@@ -173,7 +173,7 @@ pub(crate) fn authenticate_canonical_intuition(
         if let Err(source) = final_check {
             return Err(
                 crate::AgentdIntuitionServiceErrorV1::AdmissionFailedAfterPolicy {
-                    receipt: committed,
+                    receipt: Box::new(committed),
                     source: Box::new(source),
                 }
                 .into(),

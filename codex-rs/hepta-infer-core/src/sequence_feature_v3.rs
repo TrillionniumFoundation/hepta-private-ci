@@ -386,6 +386,7 @@ impl SequenceFeatureCacheV3 {
         self.snapshots.len()
     }
 
+    /// Returns whether the cache retains no snapshots.
     #[must_use]
     pub fn is_empty(&self) -> bool {
         self.snapshots.is_empty()
