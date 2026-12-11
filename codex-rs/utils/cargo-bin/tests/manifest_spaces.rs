@@ -21,7 +21,7 @@ const FIXTURE: &[u8] = b"test fixture (never used as a production binary)";
 fn manifest_only_runfiles_resolve_the_exact_helper_with_spaces_in_physical_path()
 -> Result<(), Box<dyn Error>> {
     if env::var_os(CHILD_ENV).is_some() {
-        let physical = env::current_dir()?
+        let physical = fs::canonicalize(env::current_dir()?)?
             .join("with spaces")
             .join("codex-windows-sandbox-setup.exe");
         // Exercise the pinned public parser under both Cargo and Bazel. An

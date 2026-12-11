@@ -3,8 +3,10 @@
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
+import textwrap
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -189,6 +191,178 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                 *args[2:],
             ],
         )
+
+    def test_private_native_v8_preserves_complete_artifact_configuration(self) -> None:
+        environment = {
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+            "BUILDBUDDY_API_KEY": "test-only-token",
+        }
+        for runner, config, platform, target, cpu in (
+            ("Linux", "ci-v8-native", "linux_amd64", "x86_64-unknown-linux-gnu", "x64"),
+            (
+                "Linux",
+                "ci-v8-native",
+                "linux_arm64",
+                "aarch64-unknown-linux-gnu",
+                "arm64",
+            ),
+            (
+                "Linux",
+                "ci-v8-native",
+                "linux_amd64_musl",
+                "x86_64-unknown-linux-musl",
+                "x64",
+            ),
+            (
+                "Linux",
+                "ci-v8-native",
+                "linux_arm64_musl",
+                "aarch64-unknown-linux-musl",
+                "arm64",
+            ),
+            ("macOS", "ci-macos-native", "macos_amd64", "x86_64-apple-darwin", "x64"),
+            (
+                "macOS",
+                "ci-macos-native",
+                "macos_arm64",
+                "aarch64-apple-darwin",
+                "arm64",
+            ),
+        ):
+            for sandbox in (False, True):
+                kind = "sandbox_release_pair" if sandbox else "release_pair"
+                label = f"//third_party/v8:rusty_v8_{kind}_{target.replace('-', '_')}"
+                for command in ("build", "cquery"):
+                    with self.subTest(
+                        runner=runner, target=target, sandbox=sandbox, command=command
+                    ):
+                        args = [
+                            command,
+                            f"--platforms=@llvm//platforms:{platform}",
+                            "--config=rusty-v8-upstream-libcxx",
+                            f"--config=v8-target-{cpu}",
+                            f"--config={config}",
+                            *([] if sandbox else ["--config=v8-release-compat"]),
+                            label if command == "build" else f"set({label})",
+                        ]
+                        self.assertEqual(
+                            run_bazel_with_buildbuddy.bazel_args_with_remote_config(
+                                args, environment | {"RUNNER_OS": runner}
+                            ),
+                            [
+                                command,
+                                "--config=buildbuddy-generic-native",
+                                "--remote_header=x-buildbuddy-api-key=test-only-token",
+                                *args[1:],
+                            ],
+                        )
+
+    def test_private_native_v8_failure_is_propagated_without_wrapper_retry(
+        self,
+    ) -> None:
+        environment = {
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+            "RUNNER_OS": "Linux",
+            "BUILDBUDDY_API_KEY": "test-only-token",
+        }
+        args = [
+            "wrapper",
+            "build",
+            "--config=ci-v8-native",
+            "--platforms=@llvm//platforms:linux_amd64_musl",
+            "//third_party/v8:rusty_v8_release_pair_x86_64_unknown_linux_musl",
+        ]
+        with (
+            mock.patch.object(sys, "argv", args),
+            mock.patch.object(os, "environ", environment),
+            mock.patch.object(
+                run_bazel_with_buildbuddy, "run_with_generic_cache"
+            ) as retry,
+            mock.patch.object(os, "execvpe", side_effect=SystemExit(37)) as execute,
+            mock.patch.object(
+                subprocess, "run", return_value=SimpleNamespace(returncode=37)
+            ) as native,
+            mock.patch.object(sys, "stderr", io.StringIO()),
+        ):
+            with self.assertRaises(SystemExit) as result:
+                run_bazel_with_buildbuddy.main()
+        self.assertEqual(result.exception.code, 37)
+        retry.assert_not_called()
+        if os.name == "nt":
+            native.assert_called_once()
+            execute.assert_not_called()
+            command = native.call_args.args[0]
+        else:
+            execute.assert_called_once()
+            native.assert_not_called()
+            command = execute.call_args.args[1]
+        self.assertIn("--config=buildbuddy-generic-native", command)
+        self.assertEqual(command[-3:], args[-3:])
+
+    def test_v8_native_failures_do_not_enter_the_existing_macos_rbe_retry(self) -> None:
+        bash = shutil.which("bash")
+        self.assertIsNotNone(bash, "The checked-in CI shell requires bash")
+        workflow = (
+            Path(__file__).resolve().parents[2] / ".github/workflows/v8-canary.yml"
+        ).read_text()
+        step = workflow.split("      - name: Build Bazel V8 release pair\n", 1)[1]
+        step = step.split("      - name: Stage release pair\n", 1)[0]
+        shell = textwrap.dedent(step.split("        run: |\n", 1)[1])
+        for config, status, expected_calls in (
+            ("ci-macos-native", 0, 1),
+            ("ci-macos-native", 1, 1),
+            ("ci-macos-native", 37, 1),
+            ("ci-macos", 37, 3),
+        ):
+            with self.subTest(config=config, status=status):
+                with TemporaryDirectory(
+                    prefix="ordinary v8 caller fixture "
+                ) as directory:
+                    root = Path(directory)
+                    fake = root / ".github/scripts/run_bazel_with_buildbuddy.py"
+                    fake.parent.mkdir(parents=True)
+                    fake.write_text(
+                        "#!/usr/bin/env bash\n"
+                        "printf 'fixture-bazel-call:%s\\n' \"$*\"\n"
+                        'exit "$FAKE_BAZEL_STATUS"\n',
+                        newline="\n",
+                    )
+                    fake.chmod(0o700)
+                    environment = os.environ | {
+                        "RUNNER_OS": "macOS",
+                        "TARGET": "aarch64-apple-darwin",
+                        "PLATFORM": "macos_arm64",
+                        "V8_CPU": "arm64",
+                        "SANDBOX": "true",
+                        "BAZEL_CONFIG": config,
+                        "FAKE_BAZEL_STATUS": str(status),
+                    }
+                    result = subprocess.run(
+                        [
+                            bash,
+                            "-c",
+                            "git() { printf '%s\\n' fixture-commit; }\n" + shell,
+                        ],
+                        cwd=root,
+                        env=environment,
+                        check=False,
+                        capture_output=True,
+                        text=True,
+                        timeout=20,
+                    )
+                    self.assertEqual(result.returncode, status, result.stderr)
+                    calls = [
+                        line
+                        for line in result.stdout.splitlines()
+                        if line.startswith("fixture-bazel-call:")
+                    ]
+                    self.assertEqual(len(calls), expected_calls, result.stdout)
+                    if expected_calls == 1:
+                        self.assertNotIn("shutdown", calls[0])
+                    else:
+                        self.assertIn("shutdown", calls[1])
 
     def test_native_availability_profile_is_private_workflow_only(self) -> None:
         env = {

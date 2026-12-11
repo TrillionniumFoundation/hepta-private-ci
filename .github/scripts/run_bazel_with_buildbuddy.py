@@ -28,6 +28,7 @@ NATIVE_CI_CONFIGS = {
     "ci-bazel",
     "ci-linux-native",
     "ci-macos-native",
+    "ci-v8-native",
     "ci-windows",
     "clippy",
     "argument-comment-lint",
