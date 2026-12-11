@@ -191,6 +191,7 @@ def codex_rust_crate(
         build_script_data = [],
         compile_data = [],
         binary_compile_data_extra = {},
+        binary_library_targets = {},
         lib_data_extra = [],
         rustc_flags_extra = [],
         binary_rustc_flags_extra = {},
@@ -247,6 +248,9 @@ def codex_rust_crate(
         compile_data: Non-Rust compile-time data for the library target.
         binary_compile_data_extra: Mapping from binary names to extra non-Rust
             compile-time data for those binary targets.
+        binary_library_targets: Explicit own-library variant per binary name.
+            Replaces only this crate's library dependency for that binary; all
+            build-script and other dependency edges retain their normal targets.
         lib_data_extra: Extra runtime data for the library target.
         binary_rustc_flags_extra: Mapping from binary names to extra rustc
             flags for those binary targets.
@@ -333,6 +337,12 @@ def codex_rust_crate(
     }) if test_data_windows_extra else []
 
     lib_srcs = crate_srcs or native.glob(["src/**/*.rs"], exclude = binaries.values(), allow_empty = True)
+
+    if binary_library_targets and not lib_srcs:
+        fail("binary_library_targets requires this crate's library sources")
+    for binary in binary_library_targets:
+        if binary not in binaries:
+            fail("binary_library_targets names an unknown binary: {}".format(binary))
 
     maybe_deps = []
 
@@ -446,6 +456,12 @@ def codex_rust_crate(
     cargo_env = {}
     cargo_env_runfiles = {}
     for binary, main in binaries.items():
+        binary_library = binary_library_targets.get(binary, name)
+        binary_maybe_deps = [
+            binary_library if dependency == name else dependency
+            for dependency in maybe_deps
+        ]
+
         #binary = binary.replace("-", "_")
         sanitized_binaries.append(binary)
         cargo_env_runfiles[":" + binary] = "CARGO_BIN_EXE_" + binary
@@ -455,7 +471,7 @@ def codex_rust_crate(
             crate_name = binary.replace("-", "_"),
             crate_root = main,
             aliases = crate_aliases(crate_data, RESOLVED_PLATFORMS),
-            deps = all_crate_deps() + maybe_deps + deps_extra,
+            deps = all_crate_deps() + binary_maybe_deps + deps_extra,
             edition = crate_edition,
             # Keep per-binary Cargo link behavior scoped to the matching
             # generated rust_binary instead of leaking it to sibling binaries.

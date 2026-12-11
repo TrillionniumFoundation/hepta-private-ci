@@ -388,7 +388,7 @@ async fn signed_upgrade_reaches_durable_queue_with_current_borrowed_slot() -> an
     let owner_state = fixture
         .state
         .supervisor
-        .lock()
+        .lock(SupervisorLockClass::Read)
         .await
         .production_mutation_state(&fixture.before.agent_id)
         .context("owner state")?

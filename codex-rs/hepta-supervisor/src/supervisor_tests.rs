@@ -43,6 +43,13 @@ use crate::SupervisorEventKind;
 use crate::TickReport;
 use crate::driver::SpawnedProcess;
 
+#[path = "recovery_empty_tests.rs"]
+mod recovery_empty_tests;
+
+#[cfg(unix)]
+#[path = "restart_rejection_tests.rs"]
+mod restart_rejection_tests;
+
 #[path = "matrix_restart_recovery_tests.rs"]
 mod matrix_restart_recovery_tests;
 
