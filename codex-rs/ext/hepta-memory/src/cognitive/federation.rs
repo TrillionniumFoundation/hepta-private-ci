@@ -540,7 +540,8 @@ fn combine_cognitive_materials(
     let federated_value = serde_json::from_str::<Value>(&federated.content).ok()?;
     let local_memory = compact_local_memory(local_value.get("memories")?.as_array()?.first()?)?;
     let memory = federated_value.get("memories")?.as_array()?.first()?;
-    let federated_memory = match federated_value.get("schema_version")?.as_u64()? {
+    let schema_version = federated_value.get("schema_version")?.as_u64()?;
+    let federated_memory = match schema_version {
         2 => compact_federated_memory(memory)?,
         3 | 4 => compact_federated_memory_v3(memory)?,
         _ => return None,
@@ -550,13 +551,19 @@ fn combine_cognitive_materials(
         "requested_peers",
         "completed_peers",
         "failed_peers",
-        "partial_peers",
         "truncated_peers",
         "omitted_peer_candidates",
         "truncated_items",
     ] {
         federation_coverage.get(field)?.as_u64()?;
     }
+    // V2/V3 did not report partial peers. Preserve that absence rather than
+    // claiming those snapshots observed zero partial peers.
+    let partial_peers = match (schema_version, federation_coverage.get("partial_peers")) {
+        (2 | 3, None) => None,
+        (_, Some(value)) => Some(value.as_u64()?),
+        _ => return None,
+    };
     let failures = federation_coverage.get("failures")?.as_object()?;
     for field in [
         "discovery_unavailable",
@@ -571,11 +578,10 @@ fn combine_cognitive_materials(
     // counts; x.d/e/a/i/t retain discovery/deadline/authority/integrity/
     // transport failures. The full source coverage remains in both the source
     // binding and final-use guard. Do not raise the physical attachment budget.
-    let compact_coverage = json!({
+    let mut compact_coverage = json!({
         "r": federation_coverage.get("requested_peers")?,
         "c": federation_coverage.get("completed_peers")?,
         "f": federation_coverage.get("failed_peers")?,
-        "p": federation_coverage.get("partial_peers")?,
         "t": federation_coverage.get("truncated_peers")?,
         "o": federation_coverage.get("omitted_peer_candidates")?,
         "i": federation_coverage.get("truncated_items")?,
@@ -587,6 +593,9 @@ fn combine_cognitive_materials(
             "t": failures.get("transport_unavailable")?,
         },
     });
+    if let Some(partial_peers) = partial_peers {
+        compact_coverage["p"] = json!(partial_peers);
+    }
     let mut memories = [local_memory, federated_memory];
     // V3 stores complete SHA-256 strings once. Each h is an index into sha256,
     // including citation h fields. This is lossless interning, not truncation:
@@ -1061,7 +1070,7 @@ mod tests {
         );
         assert_eq!(payload["f"]["c"], serde_json::json!(1));
         assert_eq!(payload["f"]["f"], serde_json::json!(1));
-        assert_eq!(payload["f"]["p"], serde_json::json!(0));
+        assert!(payload["f"].get("p").is_none());
         assert_eq!(
             payload["f"]["x"]["t"],
             serde_json::json!(1),
@@ -1119,7 +1128,7 @@ mod tests {
     }
 
     #[test]
-    fn combined_proposal_accepts_v4_and_preserves_partial_peer_coverage() {
+    fn combined_proposal_distinguishes_legacy_and_v4_partial_peer_coverage() {
         let temp = tempfile::tempdir().expect("tempdir");
         let workspace = temp.path().canonicalize().expect("workspace");
         let session_store = ExtensionData::new("combined-v4-session");
@@ -1158,6 +1167,30 @@ mod tests {
         let payload =
             serde_json::from_str::<serde_json::Value>(&combined.content).expect("combined payload");
         assert_eq!(payload["f"]["p"], serde_json::json!(1));
+
+        let mut material = compact_federated_material_v4(1);
+        let mut legacy_payload = serde_json::from_str::<serde_json::Value>(&material.content)
+            .expect("federated attachment");
+        legacy_payload["coverage"]
+            .as_object_mut()
+            .expect("coverage object")
+            .remove("partial_peers");
+        material.content = serde_json::to_string(&legacy_payload).expect("V4 without coverage");
+        material.content_sha256 = Sha256Digest::for_bytes(material.content.as_bytes());
+        material.claimed_token_count = u32::try_from(material.content.len()).expect("V4 length");
+        assert!(combine_cognitive_materials(&input, local_material(0), material).is_none());
+
+        let mut legacy = compact_federated_material_v4(1);
+        legacy_payload["schema_version"] = serde_json::json!(3);
+        legacy.content = serde_json::to_string(&legacy_payload).expect("original V3 attachment");
+        legacy.content_sha256 = Sha256Digest::for_bytes(legacy.content.as_bytes());
+        legacy.claimed_token_count = u32::try_from(legacy.content.len()).expect("V3 length");
+        let combined = combine_cognitive_materials(&input, local_material(0), legacy)
+            .expect("V3 attachment never had partial peer coverage");
+        assert_eq!(combined.source, COMBINED_COGNITIVE_SOURCE);
+        let payload =
+            serde_json::from_str::<serde_json::Value>(&combined.content).expect("combined payload");
+        assert!(payload["f"].get("p").is_none());
     }
 
     #[test]
@@ -1223,7 +1256,6 @@ mod tests {
                 "requested_peers": 2,
                 "completed_peers": 1,
                 "failed_peers": 1,
-                "partial_peers": 0,
                 "truncated_peers": 0,
                 "omitted_peer_candidates": 0,
                 "truncated_items": 0,
