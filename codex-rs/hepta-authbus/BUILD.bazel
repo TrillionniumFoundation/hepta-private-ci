@@ -1,6 +1,8 @@
-load("@crates//:defs.bzl", "all_crate_deps")
+load("@crates//:data.bzl", "DEP_DATA")
+load("@crates//:defs.bzl", "RESOLVED_PLATFORMS", "all_crate_deps")
 load("@rules_rust//rust:defs.bzl", "rust_library")
 load("//:defs.bzl", "codex_rust_crate")
+load("//bazel/rules:crate_aliases.bzl", "crate_aliases")
 
 codex_rust_crate(
     name = "hepta-authbus",
@@ -14,11 +16,20 @@ rust_library(
     name = "hepta-authbus-qualification-retirement-lib",
     testonly = True,
     srcs = glob(["src/**/*.rs"]),
+    aliases = crate_aliases(
+        DEP_DATA[native.package_name()],
+        RESOLVED_PLATFORMS,
+        normal = True,
+        normal_dev = True,
+    ),
     compile_data = glob(["migrations/**"]),
     crate_features = ["qualification-issuer-retirement"],
     crate_name = "codex_hepta_authbus",
     crate_root = "src/lib.rs",
     edition = "2024",
     visibility = ["//codex-rs/hepta-evidence:__pkg__"],
-    deps = all_crate_deps(normal_dev = True),
+    deps = all_crate_deps(
+        normal = True,
+        normal_dev = True,
+    ),
 )
