@@ -45,7 +45,7 @@ def allowed_skipped(native: str | None, full_repo: str | None) -> set[str]:
         allowed.add("hepta-contract-gate")
     if not is_full:
         allowed.update(FULL_REPO_ONLY)
-    if not (has_native and not is_full):
+    if not has_native:
         allowed.add("hepta-scoped")
     if has_native:
         allowed.add("lightweight")
