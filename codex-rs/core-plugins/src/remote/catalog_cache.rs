@@ -124,19 +124,37 @@ pub(crate) fn write_cached_directory_plugins(
     auth: &CodexAuth,
     scope: RemotePluginScope,
     plugins: &[RemotePluginDirectoryItem],
-) {
+) -> std::io::Result<()> {
     let Some(cache_key) = RemotePluginCatalogCacheKey::new(config, auth, scope) else {
-        return;
+        return Ok(());
     };
     let cache_path = cache_path(codex_home, &cache_key);
-    let Ok(contents) = serde_json::to_string_pretty(&RemotePluginCatalogDiskCache {
+    let contents = serde_json::to_string_pretty(&RemotePluginCatalogDiskCache {
         schema_version: REMOTE_PLUGIN_CATALOG_DISK_CACHE_SCHEMA_VERSION,
         fetched_at: Some(codex_utils_time::Timestamp::now()),
         plugins: plugins.to_vec(),
-    }) else {
-        return;
-    };
-    let _ = codex_utils_path::write_atomically(&cache_path, &contents);
+    })
+    .map_err(std::io::Error::other)?;
+    // A Windows reader may temporarily deny replacement of an existing file
+    // without FILE_SHARE_DELETE. Retry only that transient error class while
+    // preserving atomic publication and propagating persistent failures.
+    let mut attempts_left = if cfg!(windows) { 8 } else { 1 };
+    loop {
+        match codex_utils_path::write_atomically(&cache_path, &contents) {
+            Ok(()) => return Ok(()),
+            Err(error) => {
+                attempts_left -= 1;
+                if attempts_left == 0
+                    || !cfg!(windows)
+                    || !matches!(error.raw_os_error(), Some(5) | Some(32))
+                    || !cache_path.is_file()
+                {
+                    return Err(error);
+                }
+                std::thread::sleep(Duration::from_millis(25));
+            }
+        }
+    }
 }
 
 pub(crate) fn remove_cached_directory_plugins(
