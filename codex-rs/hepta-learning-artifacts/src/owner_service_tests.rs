@@ -543,7 +543,7 @@ fn owner_service_fences_current_view_until_interrupted_publication_is_reconciled
             request.now,
         )
         .fixture("persist registry");
-    service
+    let durable_witness = service
         .host
         .ensure_witness_durable(
             &mut transaction,
@@ -569,6 +569,37 @@ fn owner_service_fences_current_view_until_interrupted_publication_is_reconciled
         Err(LearningArtifactOwnerServiceError::RecoveryRequired(operation_id))
             if operation_id == request.operation_id
     ));
+    let path = directory.path().join("witnesses").join(format!(
+        "{}-{}.witness",
+        request.signed_current_head.witness.generation.get(),
+        durable_witness.witness_digest
+    ));
+    let original = fs::read(&path).fixture("read durable witness");
+    let mut corrupted = original.clone();
+    corrupted[0] ^= 1;
+    fs::write(&path, corrupted).fixture("corrupt witness but not signed current record");
+    let result = reopened.publish(request.clone());
+    assert!(
+        matches!(
+            result,
+            Err(LearningArtifactOwnerServiceError::Host(
+                ArtifactOwnerHostError::Storage(crate::ArtifactStorageError::Corrupt)
+            ))
+        ),
+        "{result:?}"
+    );
+    assert_eq!(reopened.recovery_required(), Some(&request.operation_id));
+    assert_eq!(
+        reopened
+            .host
+            .recover_publication(&request.operation_id)
+            .fixture("read checkpoint")
+            .fixture("pending checkpoint")
+            .checkpoint
+            .phase,
+        ArtifactPublicationPhaseV1::WitnessDurable
+    );
+    fs::write(path, original).fixture("restore exact witness");
     let receipt = reopened
         .publish(request.clone())
         .fixture("reconcile exact request");
