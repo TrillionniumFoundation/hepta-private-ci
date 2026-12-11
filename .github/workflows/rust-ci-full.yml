@@ -107,7 +107,8 @@ jobs:
     runs-on: ${{ matrix.runs_on || matrix.runner }}
     # Windows can compile the complete lint graph locally when remote cache is unavailable.
     # This bounds the build job; target coverage and strict lint behavior are unchanged.
-    timeout-minutes: ${{ matrix.name == 'Windows' && 60 || 30 }}
+    # Linux also exhausted its job budget during the cold LLVM build; macOS is unchanged.
+    timeout-minutes: ${{ matrix.name == 'Linux' && 120 || matrix.name == 'Windows' && 60 || 30 }}
     environment:
       name: bazel
       deployment: false
