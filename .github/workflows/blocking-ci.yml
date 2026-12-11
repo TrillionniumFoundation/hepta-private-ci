@@ -54,6 +54,7 @@ jobs:
           python3 -m unittest -v scripts.test_hepta_readiness_semantics
           python3 .github/scripts/test_hepta_blocking_ci_fanin.py
           python3 .github/scripts/test_hepta_runner_disk.py
+          python3 -m unittest discover -s qa/hepta-p0-p7-readiness -p 'test_*.py' -v
           args=(--head "$HEAD_SHA" --github-output "$GITHUB_OUTPUT")
           if [ "$EVENT_NAME" = "pull_request" ]; then
             args+=(--base "$BASE_SHA")
