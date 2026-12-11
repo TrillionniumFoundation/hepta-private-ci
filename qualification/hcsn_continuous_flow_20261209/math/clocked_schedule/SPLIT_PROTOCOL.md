@@ -1,0 +1,6 @@
+# Dynamic disagreement under one shared schedule
+
+With the trigger-locked reset, jump from .20 to .50 at T=.053. The fixed objectives are those in model.py. Verify interval inequalities even when the complex spectral mode is enclosed only in a rectangle with real part [1.92,1.96] and imaginary part [7.41,7.45]. Require upper critical time for B below .052 and lower critical time for A above .056. Check the strict positive lower bound for B at initial state -30 using an exit at -10. Require discounted slack above .01. The root itself must be enclosed using an independent interval Taylor bound at the center of the original radius .02 disk.
+
+For the illustrative discrete check, use reflected grids on [-31,1] with 1600,3200,6400 intervals and 100,200,400 equal pre-switch steps. Feed the exact post-switch stationary values as terminal data and solve the pre-switch variational inequality on all states by implicit policy iteration. Because T is below d, every pre-switch trigger has the same immediate cost. Require no stopping anywhere before the switch in A and a nonempty initial stopping region in B covering -30 but excluding zero. Require all discrete residuals below 1e-8. Record the rightmost stopping midpoint as a diagnostic. The proof does not require the dynamic stopping region to be connected.
+

@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.hcsn.full-retrieval-and-independent-audit.sanitized.v1",
+  "all_three_archives_complete": true,
+  "packages": [
+    {
+      "package": "original_18_fits",
+      "logical_files": 167,
+      "additional_export_manifests": 1,
+      "complete_retrieval": true,
+      "all_recorded_file_hashes_verified": true,
+      "archive_bytes": 260606,
+      "archive_sha256": "9ea22f7e88005c44945955b5177d805cd16f43a7abee3bcf1412fd0e5fa73b14"
+    },
+    {
+      "package": "paired_48_fits",
+      "logical_files": 235,
+      "additional_export_manifests": 1,
+      "complete_retrieval": true,
+      "all_recorded_file_hashes_verified": true,
+      "archive_bytes": 592575,
+      "archive_sha256": "b4ba6e6a0be7f59d8ed1d3d9444d6a4c160cceca3e8d3ec696cff4599d676d82"
+    },
+    {
+      "package": "quality_panel",
+      "logical_files": 330,
+      "additional_export_manifests": 1,
+      "complete_retrieval": true,
+      "all_recorded_file_hashes_verified": true,
+      "archive_bytes": 17099526,
+      "archive_sha256": "cf97209f5c883e85335247bdcd270bef2bc77843163078cb3b9b843f1d696f83"
+    }
+  ],
+  "original_18_fit_seals_verified": true,
+  "paired_48_fits_and_8_warmups_independently_verified": true,
+  "quality_40_candidates_19_calibrations_22_native_heads_18_pairs_independently_verified": true,
+  "independent_audit_sha256": {
+    "original_18_fit": "d2ee067fa59733fc7503e7b245acf70532886ecb9de44b6591f083afc77d1650",
+    "paired_48_fit": "541f7aa3266f6ca0e67f7aa1d54aa3bcf2da1e76063b540612a681b16dcc81f2",
+    "full_quality": "153bd426d91c2539c8dacd165dbc3b7fa60b85ef8a44db4357b9ea2aa748bead"
+  },
+  "same_lambda_argmax_vectors_all_equal": true,
+  "cross_solver_logit_bits_and_float32_heads_differ": true,
+  "validation_selection_unchanged": true,
+  "new_fits_during_retrieval_or_independent_audit": 0,
+  "new_native_forwards_during_retrieval_or_independent_audit": 0,
+  "prior_failures_preserved": true,
+  "paired_scope": "The frozen readout implementations on a shared Linux CPU; not whole-network training, an isolated BP-overhead measurement, or a multimodal benchmark."
+}
