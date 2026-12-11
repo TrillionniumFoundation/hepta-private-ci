@@ -3,7 +3,6 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use ed25519_dalek::Signature;
-use ed25519_dalek::VerifyingKey;
 
 use crate::AuthBusAuthorityError;
 use crate::push_id;
@@ -13,7 +12,6 @@ pub enum SettlementStatus {
     Completed,
     Rejected,
 }
-
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct SettlementEvidenceClaims {

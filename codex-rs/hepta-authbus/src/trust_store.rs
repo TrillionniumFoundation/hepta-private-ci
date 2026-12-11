@@ -182,7 +182,6 @@ impl AuthBusAuthorityStore {
         })
     }
 
-
     pub async fn observe_trusted_time_attestation(
         &self,
         attestation: &SignedTrustedTimeAttestation,

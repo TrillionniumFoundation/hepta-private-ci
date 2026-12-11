@@ -60,9 +60,9 @@ impl AuthBusAuthorityHost {
         checkpoint_path: PathBuf,
         owner_id: &str,
     ) -> Result<Self, AuthBusAuthorityError> {
-        let store = AuthBusAuthorityStore::open(database_path).await?;
         let (checkpoint, external) =
             AuthorityCheckpointFile::open(checkpoint_path, database_path, owner_id)?;
+        let store = AuthBusAuthorityStore::open(database_path).await?;
         match store.authority_checkpoint().await? {
             None => store.initialize_authority_checkpoint(external).await?,
             Some(_) => {
@@ -83,6 +83,10 @@ impl AuthBusAuthorityHost {
         };
         host.sync_checkpoint().await?;
         Ok(host)
+    }
+
+    pub(crate) async fn close(&self) {
+        self.store.pool.close().await;
     }
 
     pub async fn sync_checkpoint(&self) -> Result<(), AuthBusAuthorityError> {
@@ -197,7 +201,6 @@ impl AuthBusAuthorityHost {
     ) -> Result<IssuerRegistration, AuthBusAuthorityError> {
         self.store.message_issuer(issuer_id, key_epoch).await
     }
-
 
     pub async fn create_policy(
         &self,
