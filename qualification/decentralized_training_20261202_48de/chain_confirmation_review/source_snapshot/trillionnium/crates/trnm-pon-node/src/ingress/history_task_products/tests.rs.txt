@@ -1,0 +1,229 @@
+//! Native importer component controls. The injected resource callback below is
+//! a test cancellation instrument, not a production Host identity or grant.
+//! Public `HistoryTaskProductSession::receive` always acquires the real Host.
+use super::*;
+use crate::{ingress::history_import, Settings};
+use std::{sync::atomic::{AtomicUsize, Ordering}, time::Duration};
+
+struct Fixture {
+    root: tempfile::TempDir,
+    settings: Settings,
+    packets: Vec<crate::Packet>,
+    node: Node,
+    clock: u64,
+}
+fn fixture(count: u64) -> Fixture {
+    let root = tempfile::tempdir().unwrap();
+    let clock = crate::ingress::now().unwrap();
+    let settings = Settings::development(Some(clock - 100)).unwrap();
+    let mut producer = Node::open(&root.path().join("producer"), settings.clone(), 1).unwrap();
+    let packets = (1..=count)
+        .map(|height| producer.mine(vec![], settings.genesis_time() + height * 10, clock).unwrap())
+        .collect();
+    let node = Node::open(&root.path().join("verifier"), settings.clone(), 1).unwrap();
+    Fixture { root, settings, packets, node, clock }
+}
+fn page(settings: &Settings, packet: &crate::Packet, tip: Hash) -> Page {
+    let id = packet.id().unwrap();
+    Page {
+        schema: "pon-native-history-v1".into(),
+        network: hex::encode(settings.network()),
+        parameters: hex::encode(settings.parameters()),
+        genesis: hex::encode(settings.genesis()),
+        tip: hex::encode(tip),
+        after: hex::encode(packet.header.parent),
+        packets: vec![hex::encode(packet.encode().unwrap())],
+        next: hex::encode(id),
+        complete: id == tip,
+    }
+}
+fn controlled(
+    session: &mut HistoryTaskProductSession<'_>,
+    page: Page,
+    after: Hash,
+    clock: u64,
+    resource: &(dyn Fn() -> Result<()> + Sync),
+    observation: Option<&HistoryImportObserver>,
+) -> Result<Hash> {
+    session.observations.clear();
+    let native = history_import::receive_observed_with_task_products(
+        history_import::Owner::Exclusive(session.node),
+        page,
+        session.tip,
+        after,
+        clock,
+        history_import::Control { deadline: session.deadline, resource },
+        observation,
+        Some(Capture { facts: &session.facts, observations: &mut session.observations }),
+    );
+    history_import::finish_with_resource(native, session.deadline, resource)
+}
+
+#[test]
+fn independent_session_replays_fresh_challenges_and_matches_native_raw_state() {
+    let mut f = fixture(2);
+    let tip = f.packets[1].id().unwrap();
+    let mut raw = Node::open(&f.root.path().join("raw-control"), f.settings.clone(), 1).unwrap();
+    assert_ne!(f.packets[0].header.challenge(), f.packets[1].header.challenge());
+    let deadline = Instant::now() + Duration::from_secs(20);
+    let mut session = HistoryTaskProductSession::new(
+        &mut f.node, "127.0.0.1:1".parse().unwrap(), tip, deadline,
+    ).unwrap();
+    assert!(session.cache_software_bytes() >= 3 * 4096 * 4);
+    assert!(session.cache_software_bytes() < 64 * 1024);
+    for (index, packet) in f.packets.iter().enumerate() {
+        let actual = controlled(&mut session, page(&f.settings, packet, tip), packet.header.parent, f.clock, &|| Ok(()), None).unwrap();
+        let expected = history_import::receive(
+            history_import::Owner::Exclusive(&mut raw), page(&f.settings, packet, tip),
+            tip, packet.header.parent, f.clock,
+            history_import::Control { deadline, resource: &|| Ok(()) },
+        ).unwrap();
+        assert_eq!(actual, expected);
+        let observation = &session.last_work_observations()[0];
+        assert!(observation.native_packet_call_succeeded && observation.transcript_completed);
+        assert_eq!(observation.product_reused, index != 0);
+        assert_eq!(observation.product_reconstruction_completed, index == 0);
+    }
+    drop(session);
+    assert_eq!(f.node.stats().unwrap(), raw.stats().unwrap());
+    assert_eq!(f.node.read_active().unwrap(), raw.read_active().unwrap());
+    assert_eq!(f.node.read_active().unwrap().0, tip);
+}
+
+#[test]
+fn warm_product_cannot_replace_current_resource_parent_or_product_checks() {
+    let mut f = fixture(2);
+    let tip = f.packets[1].id().unwrap();
+    let mut session = HistoryTaskProductSession::new(
+        &mut f.node, "127.0.0.1:1".parse().unwrap(), tip, Instant::now() + Duration::from_secs(20),
+    ).unwrap();
+    let first = &f.packets[0];
+    controlled(&mut session, page(&f.settings, first, tip), first.header.parent, f.clock, &|| Ok(()), None).unwrap();
+    let before = session.node.stats().unwrap();
+    let second = &f.packets[1];
+    let error = controlled(&mut session, page(&f.settings, second, tip), second.header.parent, f.clock, &|| Err("TEST_RESOURCE_REVOKED".into()), None).unwrap_err();
+    assert_eq!(error.to_string(), "TEST_RESOURCE_REVOKED");
+    assert!(session.last_work_observations().is_empty());
+    let mut wrong_parent = page(&f.settings, second, tip);
+    wrong_parent.after = hex::encode(f.settings.genesis());
+    let error = controlled(&mut session, wrong_parent, f.settings.genesis(), f.clock, &|| Ok(()), None).unwrap_err();
+    assert_eq!(error.to_string(), "PAGE_PARENT");
+    let mut forged = second.clone();
+    let at = 4 + 2 * trnm_crypto_primitives::pon_work::CELLS * 4;
+    let value = u32::from_le_bytes(forged.proof[at..at + 4].try_into().unwrap());
+    let changed = ((u128::from(value) + 1) % trnm_crypto_primitives::pon_work::Q) as u32;
+    forged.proof[at..at + 4].copy_from_slice(&changed.to_le_bytes());
+    let error = controlled(&mut session, page(&f.settings, &forged, tip), forged.header.parent, f.clock, &|| Ok(()), None).unwrap_err();
+    assert_eq!(error.to_string(), "WORK:Product");
+    let observed = &session.last_work_observations()[0];
+    assert!(observed.product_reused && observed.transcript_completed);
+    assert!(!observed.native_packet_call_succeeded);
+    assert_eq!(session.node.stats().unwrap(), before);
+    controlled(&mut session, page(&f.settings, second, tip), second.header.parent, f.clock, &|| Ok(()), None).unwrap();
+    assert!(session.last_work_observations()[0].product_reused);
+}
+
+#[test]
+fn warm_session_resource_cancellation_stops_actual_fresh_w1_and_preserves_state() {
+    let mut f = fixture(2);
+    let tip = f.packets[1].id().unwrap();
+    let mut session = HistoryTaskProductSession::new(
+        &mut f.node, "127.0.0.1:1".parse().unwrap(), tip, Instant::now() + Duration::from_secs(20),
+    ).unwrap();
+    let first = &f.packets[0];
+    controlled(&mut session, page(&f.settings, first, tip), first.header.parent, f.clock, &|| Ok(()), None).unwrap();
+    let before = session.node.stats().unwrap();
+    let observer = HistoryImportObserver::new();
+    let work_calls = AtomicUsize::new(0);
+    let resource = || {
+        // Observe the actual W1 phase rather than guessing all earlier CPU
+        // reserve/owner checks. The third W1 callback is inside fresh noise
+        // expansion, after BeforeReplay and the first noise boundary.
+        let in_work = observer.snapshot().packets.iter().any(|packet| {
+            packet.phases.iter().any(|phase| phase.phase == super::super::public_v3::SubmitPhase::Work && phase.started && !phase.completed)
+        });
+        if in_work && work_calls.fetch_add(1, Ordering::SeqCst) == 2 {
+            Err("TEST_W1_RESOURCE_REVOKED".into())
+        } else {
+            Ok(())
+        }
+    };
+    let second = &f.packets[1];
+    let error = controlled(&mut session, page(&f.settings, second, tip), second.header.parent, f.clock, &resource, Some(&observer)).unwrap_err();
+    assert_eq!(error.to_string(), "TEST_W1_RESOURCE_REVOKED");
+    let observed = &session.last_work_observations()[0];
+    assert!(observed.exact_inputs_found && observed.transcript_entered);
+    assert!(!observed.transcript_completed && !observed.native_packet_call_succeeded);
+    assert_eq!(observed.publication, "none");
+    assert_eq!(session.node.stats().unwrap(), before);
+    controlled(&mut session, page(&f.settings, second, tip), second.header.parent, f.clock, &|| Ok(()), None).unwrap();
+    assert!(session.last_work_observations()[0].product_reused);
+}
+
+#[test]
+fn new_sessions_and_other_nodes_start_cold_without_refunding_cpu_or_deadline() {
+    let mut f = fixture(3);
+    let address = "127.0.0.1:1".parse().unwrap();
+    let deadline = Instant::now() + Duration::from_secs(20);
+    let tip = f.packets[1].id().unwrap();
+    let mut session = HistoryTaskProductSession::new(&mut f.node, address, tip, deadline).unwrap();
+    for packet in &f.packets[..2] {
+        controlled(&mut session, page(&f.settings, packet, tip), packet.header.parent, f.clock, &|| Ok(()), None).unwrap();
+    }
+    let original_account = session.node.public_service_cpu_domain().unwrap();
+    drop(session);
+    let third = &f.packets[2];
+    let tip = third.id().unwrap();
+    let mut session = HistoryTaskProductSession::new(&mut f.node, address, tip, deadline).unwrap();
+    controlled(&mut session, page(&f.settings, third, tip), third.header.parent, f.clock, &|| Ok(()), None).unwrap();
+    assert!(!session.last_work_observations()[0].product_reused);
+    assert!(session.node.public_service_cpu_domain().unwrap().shares_domain_with(&original_account));
+    drop(session);
+    let mut other = Node::open(&f.root.path().join("other-verifier"), f.settings.clone(), 1).unwrap();
+    let first = &f.packets[0];
+    let tip = first.id().unwrap();
+    let mut session = HistoryTaskProductSession::new(&mut other, address, tip, deadline).unwrap();
+    controlled(&mut session, page(&f.settings, first, tip), first.header.parent, f.clock, &|| Ok(()), None).unwrap();
+    assert!(!session.last_work_observations()[0].product_reused);
+    drop(session);
+    assert!(HistoryTaskProductSession::new(&mut other, address, tip, Instant::now()).is_err());
+}
+
+#[test]
+fn public_session_uses_real_fixed_host_or_refuses_before_any_work() {
+    let mut f = fixture(2);
+    let source = "127.0.0.1:1".parse().unwrap();
+    let host = crate::host_kernel_parent::require_host_kernel_budget(
+        source, Some(crate::host_kernel_parent::FIXED_PUBLIC_KERNEL_PARENT),
+    );
+    assert!(!matches!(host, Ok(None)));
+    let tip = f.packets[1].id().unwrap();
+    let mut session = HistoryTaskProductSession::new(
+        &mut f.node, source, tip, Instant::now() + Duration::from_secs(20),
+    ).unwrap();
+    if host.is_err() {
+        let packet = &f.packets[0];
+        let observer = HistoryImportObserver::new();
+        let error = session.receive(page(&f.settings, packet, tip), packet.header.parent, f.clock, Some(&observer)).unwrap_err();
+        let snapshot = observer.snapshot();
+        assert_eq!(snapshot.host_checks[0].calls_rejected, 1);
+        assert!(session.last_work_observations().is_empty());
+        assert!(snapshot.packets.is_empty());
+        println!("public task-product session: real fixed Host unavailable; refused before W1: {error}");
+        return;
+    }
+    for (index, packet) in f.packets.iter().enumerate() {
+        let observer = HistoryImportObserver::new();
+        assert_eq!(session.receive(page(&f.settings, packet, tip), packet.header.parent, f.clock, Some(&observer)).unwrap(), packet.id().unwrap());
+        let snapshot = observer.snapshot();
+        assert_eq!(snapshot.measurement_failures, 0);
+        assert_eq!(snapshot.host_checks[0].calls_accepted, 1);
+        assert_eq!(snapshot.host_checks[3].calls_accepted, 1);
+        assert!(snapshot.host_checks[2].calls_accepted > 0);
+        let work = &session.last_work_observations()[0];
+        assert!(work.transcript_completed && work.native_packet_call_succeeded);
+        assert_eq!(work.product_reused, index != 0);
+    }
+    assert_eq!(session.node.read_active().unwrap().0, tip);
+    println!("public task-product session: actual fixed Host guarded two distinct challenge replays; second product reused; no 4s pressure qualification");
+}

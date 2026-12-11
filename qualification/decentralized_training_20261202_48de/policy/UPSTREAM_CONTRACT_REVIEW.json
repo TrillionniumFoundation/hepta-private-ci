@@ -1,0 +1,81 @@
+{
+  "source_contracts": [
+    {
+      "path": "common/agents/weight_space_programming_agent.py",
+      "git_blob": "e16bba201e3aa64db7f215ba28ae0dbdc8ceca4a",
+      "url": "https://github.com/LAVA-LAB/COOL-MC/blob/4788369830edb55a2bed65ca9126dab53d3b4139/common/agents/weight_space_programming_agent.py",
+      "inspected_line_ranges": [
+        [
+          360,
+          385
+        ],
+        [
+          434,
+          438
+        ],
+        [
+          712,
+          722
+        ]
+      ],
+      "contract": "Weights and inputs converted to NumPy float32; matrix-vector plus bias, hidden ReLU only; action argmax from network forward."
+    },
+    {
+      "path": "common/safe_gym/action_mapper.py",
+      "git_blob": "5f59c8772a625700a1a7667f253e3fa8cb2234e5",
+      "url": "https://github.com/LAVA-LAB/COOL-MC/blob/4788369830edb55a2bed65ca9126dab53d3b4139/common/safe_gym/action_mapper.py",
+      "inspected_line_ranges": [
+        [
+          24,
+          34
+        ]
+      ],
+      "contract": "Action names sorted when added; indices use this sorted order."
+    },
+    {
+      "path": "common/agents/bc_nn_agent.py",
+      "git_blob": "5624b7e98f273ac2abdca48205edb080ae3468e9",
+      "url": "https://github.com/LAVA-LAB/COOL-MC/blob/4788369830edb55a2bed65ca9126dab53d3b4139/common/agents/bc_nn_agent.py",
+      "inspected_line_ranges": [
+        [
+          16,
+          70
+        ]
+      ],
+      "contract": "PyTorch linear layers, hidden ReLU and final linear; NumPy input fallback converts tensor to float32."
+    }
+  ],
+  "checkpoint_lineage": {
+    "step2": {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_deepseek-v4-pro_s1/wsp_step2.json",
+      "git_blob": "f2c99bf8c8b9b02dccab322289f2cc782810c015",
+      "url": "https://github.com/LAVA-LAB/COOL-MC/blob/4788369830edb55a2bed65ca9126dab53d3b4139/wsp_experiments/runs/rq1_frozen_lake_deepseek-v4-pro_s1/wsp_step2.json",
+      "accuracy": 100,
+      "round": 0,
+      "all_layers_equal_step1": true
+    },
+    "history": {
+      "path": "wsp_experiments/runs/rq1_frozen_lake_deepseek-v4-pro_s1/wsp_history.json",
+      "git_blob": "47a73ab596b860748b886588df033186daa38862",
+      "url": "https://github.com/LAVA-LAB/COOL-MC/blob/4788369830edb55a2bed65ca9126dab53d3b4139/wsp_experiments/runs/rq1_frozen_lake_deepseek-v4-pro_s1/wsp_history.json",
+      "events": [
+        {
+          "phase": "create",
+          "round": 0,
+          "summary": "initial weights written (self-check 16/16 states as intended)"
+        },
+        {
+          "phase": "dataset",
+          "round": 0,
+          "summary": "accuracy 100.00%"
+        },
+        {
+          "phase": "model checking",
+          "round": 0,
+          "summary": "Pmax=? [ F pos=15 ] = 0.822231"
+        }
+      ]
+    }
+  },
+  "execution_scope": "Read the pinned upstream sources and lineage, but did not import the upstream application or run PyTorch/Storm. NumPy binary32 and exact representability checks are in the independent review."
+}

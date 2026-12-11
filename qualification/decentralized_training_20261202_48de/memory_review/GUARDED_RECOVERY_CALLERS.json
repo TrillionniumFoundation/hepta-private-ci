@@ -1,0 +1,123 @@
+{
+  "status": "PASS_TARGETED_SOURCE_CALLER_PROOF",
+  "head": "01d04b0a2e17b63d02768991135b8566b8dc85ad",
+  "inventory_count": 49,
+  "boundary_count": 8,
+  "coverage": "full Git tree identifier prefilter plus all modified/untracked Rust sources",
+  "not_run": [
+    "Rust compilation",
+    "Rust tests",
+    "rustfmt",
+    "unmodified caller boundaries"
+  ],
+  "authority_granted": false,
+  "results": [
+    {
+      "id": "memory_production_writer_open",
+      "symbol": "ProductionDurableWriter::open_with_live_verifier",
+      "callPattern": null,
+      "receiverType": null,
+      "receiverMethods": [],
+      "productCallers": [
+        "codex-rs/hepta-agentd/src/production_writer_recovery.rs"
+      ]
+    },
+    {
+      "id": "cognitive_store_recovery_open",
+      "symbol": "CognitiveStore::open_with_recovery",
+      "callPattern": null,
+      "receiverType": null,
+      "receiverMethods": [],
+      "productCallers": [
+        "codex-rs/hepta-agentd/src/production_writer_host.rs"
+      ]
+    },
+    {
+      "id": "cognitive_store_recovery_guarded_open",
+      "symbol": "CognitiveStore::open_with_recovery_guarded",
+      "callPattern": null,
+      "receiverType": null,
+      "receiverMethods": [],
+      "productCallers": [
+        "codex-rs/hepta-agentd/src/production_writer_recovery.rs"
+      ]
+    },
+    {
+      "id": "cognitive_production_mutation_capability",
+      "symbol": "ProductionDurableWriter::cognitive_mutation_capability",
+      "callPattern": "\\bcognitive_mutation_capability\\s*\\(",
+      "receiverType": null,
+      "receiverMethods": [],
+      "productCallers": [
+        "codex-rs/hepta-agentd/src/production_writer_recovery.rs"
+      ]
+    },
+    {
+      "id": "agentd_production_writer_host",
+      "symbol": "AgentdProductionWriterHost::open",
+      "callPattern": null,
+      "receiverType": null,
+      "receiverMethods": [],
+      "productCallers": []
+    },
+    {
+      "id": "agentd_production_writer_guarded_recovery",
+      "symbol": "AgentdProductionWriterHost::open_with_recovery_guarded",
+      "callPattern": null,
+      "receiverType": null,
+      "receiverMethods": [],
+      "productCallers": []
+    },
+    {
+      "id": "final_use_claim",
+      "symbol": "claim_final_use",
+      "callPattern": null,
+      "receiverType": null,
+      "receiverMethods": [],
+      "productCallers": [
+        "codex-rs/hepta-agentd/src/browser_servo.rs",
+        "codex-rs/hepta-bao-adapter/src/https_consumer.rs",
+        "codex-rs/hepta-memory/src/cognitive_store_publication.rs"
+      ]
+    },
+    {
+      "id": "final_use_guarded_effect",
+      "symbol": "FinalUseAuthority::with_verified_effect",
+      "callPattern": "\\bauthority\\s*\\.\\s*with_verified_effect\\s*\\(",
+      "receiverType": null,
+      "receiverMethods": [],
+      "productCallers": [
+        "codex-rs/hepta-automation/src/authorized_effect.rs",
+        "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs",
+        "codex-rs/hepta-memory/src/cognitive_store_publication.rs"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "codex-rs/hepta-agentd/examples/h4_persistent_writer.rs": "e8e8bede46d115a9d0336a5997b4be99ac671407ef195974d52fd8f169783b5d",
+    "codex-rs/hepta-agentd/src/app_runtime.rs": "313af76d8751af231db4146c0db07b75c53993b5894cbbf755f523ba8276698d",
+    "codex-rs/hepta-agentd/src/browser_servo.rs": "4facc25f5d33daceb7da4b1e3e3c9316c4af510189741461950088dfd21ecbcf",
+    "codex-rs/hepta-agentd/src/config.rs": "513a55381519c8560c994fe56462d613e9cd0b43b1337a47cfd5874368e86c77",
+    "codex-rs/hepta-agentd/src/lib.rs": "fb19d7b1751c71931fbf865e89d190c729e1c3720a023ddadde8f38aa2cd9655",
+    "codex-rs/hepta-agentd/src/production_writer_host.rs": "eee1b3ad0fc9ac5bfe0023eb122bae44f10e6aa32ddd1dd403ad0ec61a95b5b6",
+    "codex-rs/hepta-agentd/src/production_writer_recovery.rs": "5eda29e8d22c6d08a9013be2ceb06a2e78f179603ba850632a77281a660eaea0",
+    "codex-rs/hepta-agentd/src/runtime.rs": "0857855ad5cd11955cd626d8f31fdce145fe68170efae1b7f143c7e494cbdf86",
+    "codex-rs/hepta-agentd/src/state.rs": "fdc201b9abb6a78563a2bf4ac5230f2e7abdb317a7533998c52795e6b0fb4844",
+    "codex-rs/hepta-agentd/tests/cognitive_store_product_writer.rs": "0e05afe012768f935bd2eb611d05f6146ea22a30a42698bc4b15ea489a704737",
+    "codex-rs/hepta-automation/src/authorized_effect.rs": "1d4327ecb0855a24402484160df4ad321d11732219546b962a4a297dc526e725",
+    "codex-rs/hepta-bao-adapter/src/https_consumer.rs": "78ebb074a9a9a1fc359be8bbf760f50dbd3fa2f644863556075947c6b0009e20",
+    "codex-rs/hepta-cognitive-store/src/production.rs": "dfae498fc9bec9cd8d25f281e835035b112a945fb6135be5817ee8d14d798a45",
+    "codex-rs/hepta-contracts/src/final_use.rs": "0c15ccb2541340cf48a790fdb2019334859f5bb36d984453bd57b4177bac14aa",
+    "codex-rs/hepta-contracts/src/final_use_tests.rs": "ed0576ebdc3424fe6f6db4f3d6b5ad5a8688052714d9c104c467799530944371",
+    "codex-rs/hepta-contracts/src/lib.rs": "0a8f62cd80f73c4d893e06cbf09d209debac8a102ef89046a163fd4fd62a884c",
+    "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs": "10f58a0d05aea618fc54f14300053b94dd8a3ac7f8cf070a02aa53a9fcea3857",
+    "codex-rs/hepta-memory/src/cognitive_store.rs": "40da8c5130472db8cd527ce66c720541cd675a8ad207b702dbff7f5a78f76412",
+    "codex-rs/hepta-memory/src/cognitive_store_publication.rs": "b37362090c4e0178285c910c3692a0c127f4bccc4e77c9c91b372d168644d5de",
+    "codex-rs/hepta-memory/src/cognitive_store_publication_tests.rs": "2aae66719f04b4cabb149ef87c9bee002a3b2ab23d876ea2533b99708bead97d",
+    "codex-rs/hepta-memory/src/cognitive_store_recovery.rs": "09e454096281aea89bf73ebeedd01b98e1ef944cd914bd3d8c4f90694d80c6f8",
+    "codex-rs/hepta-memory/src/cognitive_store_recovery_read_only.rs": "930050a22cf813f23163a78299afbeecb7957e5a80517f0b1c83cff412a0e305",
+    "codex-rs/hepta-memory/src/cognitive_store_recovery_tests.rs": "6d282ca61bd2c20ec808dc54a2223801e101464c2fa9696fffc5af8303e5ddb7",
+    "codex-rs/hepta-memory/src/production_replay_grant_test_support.rs": "8e5f29d3c61dd85fed81d589d9cb353f0fc27c97b7fb76aba429b084e28a4676",
+    "codex-rs/hepta-memory/src/production_writer.rs": "4b0c6e6a4aa27003d9d9bb4e2bc6951805c7af3c3b545945b624378093538b69"
+  }
+}

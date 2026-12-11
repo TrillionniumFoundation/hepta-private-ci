@@ -1,0 +1,79 @@
+{
+  "schema": "exact-two-cell-concurrency-v1",
+  "source_sha256": "1f75ca67b8d8781c7ae914b2adad97e7e54ce59ece4a90a4f4c3d8a072819673",
+  "arithmetic": "Python Fraction; dyadic Q24-representable counterexamples",
+  "independent_local_candidate_losses": [
+    "0",
+    "0"
+  ],
+  "synchronous_cycle": [
+    {
+      "u": "1",
+      "v": "1",
+      "output": "1",
+      "loss": "1"
+    },
+    {
+      "u": "2",
+      "v": "2",
+      "output": "4",
+      "loss": "4"
+    },
+    {
+      "u": "1",
+      "v": "1",
+      "output": "1",
+      "loss": "1"
+    },
+    {
+      "u": "2",
+      "v": "2",
+      "output": "4",
+      "loss": "4"
+    },
+    {
+      "u": "1",
+      "v": "1",
+      "output": "1",
+      "loss": "1"
+    },
+    {
+      "u": "2",
+      "v": "2",
+      "output": "4",
+      "loss": "4"
+    },
+    {
+      "u": "1",
+      "v": "1",
+      "output": "1",
+      "loss": "1"
+    }
+  ],
+  "recomputed_serial_result": {
+    "u": "2",
+    "v": "1",
+    "output": "2",
+    "loss": "0"
+  },
+  "half_damping_counterexample": {
+    "before": {
+      "u": "1/2",
+      "v": "1/2",
+      "output": "1/4",
+      "loss": "49/16"
+    },
+    "after": {
+      "u": "9/4",
+      "v": "9/4",
+      "output": "81/16",
+      "loss": "2401/256"
+    }
+  },
+  "all_counterexample_parameters_and_outputs_in_q24_domain": true,
+  "reference_read_set_refuses_second_stale_candidate": true,
+  "native_runtime_executed": false,
+  "production_adoption_owner_implemented": false,
+  "task_usefulness_or_reward_proven": false,
+  "wall_nanoseconds": 193862
+}

@@ -1,0 +1,26 @@
+--- a/codex-rs/hepta-memory/src/cognitive_store_recovery.rs
++++ b/codex-rs/hepta-memory/src/cognitive_store_recovery.rs
+@@ -199,12 +199,8 @@
+                     "cognitive recovery root is redirected".to_string(),
+                 )
+             })?;
+-        // Keep the outer owner alive through error reconciliation as well as
+-        // publication. The candidate future must not consume the only guard.
+-        let exclusive_guard = std::sync::Arc::new(
+-            CognitiveStoreOpenGuard::acquire_exclusive(&canonical_root)
+-                .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?,
+-        );
++        let exclusive_guard = CognitiveStoreOpenGuard::acquire_exclusive(&canonical_root)
++            .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
+         let source_path = resolve_active_database_path(&canonical_root)
+             .map_err(|error| CognitiveRecoveryError::Indeterminate(error.to_string()))?;
+         let sqlite_home = AbsolutePathBuf::try_from(canonical_root.clone())
+@@ -338,7 +334,7 @@
+                 pool,
+                 owner_agent_id: layout.agent_id().clone(),
+                 path: candidate.clone(),
+-                _open_guard: Some(std::sync::Arc::clone(&exclusive_guard)),
++                _open_guard: Some(std::sync::Arc::new(exclusive_guard)),
+             })
+         }
+         .await;
