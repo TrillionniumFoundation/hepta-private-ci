@@ -511,7 +511,18 @@ fn migrate_private_directory(parent: &Path, name: &str) -> Result<(), FleetRegis
                     final_path.display()
                 )));
             }
-            set_private_directory_permissions(&final_path)?;
+            // Preserve the fresh physical-directory observation and the
+            // original sync even when no permission mutation is needed.
+            #[cfg(unix)]
+            let already_private = {
+                use std::os::unix::fs::PermissionsExt;
+                metadata.permissions().mode() & 0o7777 == 0o700
+            };
+            #[cfg(not(unix))]
+            let already_private = false;
+            if !already_private {
+                set_private_directory_permissions(&final_path)?;
+            }
             sync_directory(parent)?;
             return Ok(());
         }
