@@ -23,27 +23,24 @@ use codex_utils_absolute_path::AbsolutePathBuf;
 
 use crate::TestResult;
 use crate::effect;
-use crate::observer::Observer;
 use crate::owners::Signing;
 use crate::owners::digest;
 use crate::owners::{self};
 
 pub(super) struct DriverHost {
     pub root: tempfile::TempDir,
-    pub identity: AgentdIdentity,
     pub handle: SharedTerminalRuntimeHandleV1,
     pub signing: Arc<Signing>,
     pub policy: Sha256Digest,
     pub original: NativeTerminalDecisionV1,
     pub intelligence: NativeIntelligenceRunBinding,
     pub driver: AppServerModelDriver,
-    registry: FleetRegistry,
     runtime: tokio::task::JoinHandle<Result<(), AgentdError>>,
     issuer: tokio::task::JoinHandle<TestResult<()>>,
 }
 
 impl DriverHost {
-    pub async fn start(base_url: &str) -> TestResult<Self> {
+    pub async fn start(base_url: &str) -> TestResult<(Self, AgentdIdentity, FleetRegistry)> {
         // The Observer requires protected socket ancestry even under a
         // group-writable umask.
         let mut fixture = tempfile::Builder::new();
@@ -223,33 +220,21 @@ impl DriverHost {
         .with_turn_start_authorizer(Arc::new(authorizer));
         let (original, intelligence) =
             admit(&handle, &signing, &identity, &registry, "capture-first").await?;
-        Ok(Self {
-            root,
+        Ok((
+            Self {
+                root,
+                handle,
+                signing,
+                policy,
+                original,
+                intelligence,
+                driver,
+                runtime,
+                issuer,
+            },
             identity,
-            handle,
-            signing,
-            policy,
-            original,
-            intelligence,
-            driver,
             registry,
-            runtime,
-            issuer,
-        })
-    }
-
-    pub async fn admit_next(&mut self) -> TestResult<()> {
-        let (original, intelligence) = admit(
-            &self.handle,
-            &self.signing,
-            &self.identity,
-            &self.registry,
-            "capture-recovery",
-        )
-        .await?;
-        self.original = original;
-        self.intelligence = intelligence;
-        Ok(())
+        ))
     }
 
     pub fn request(&self) -> NativeIntelligenceLearningRunV1 {
@@ -262,20 +247,6 @@ impl DriverHost {
             context_query: None,
             intelligence: self.intelligence.clone(),
         }
-    }
-
-    pub fn learning(
-        &self,
-        observer: Arc<Observer>,
-        timeout: Duration,
-    ) -> TestResult<NativeTerminalLearningV1> {
-        NativeTerminalLearningV1::new(
-            self.handle.clone(),
-            self.policy.clone(),
-            self.original.clone(),
-            observer,
-            timeout,
-        )
     }
 
     pub async fn records(&self) -> TestResult<Vec<LedgerRecord>> {
@@ -297,7 +268,7 @@ impl DriverHost {
     }
 }
 
-async fn admit(
+pub(super) async fn admit(
     handle: &SharedTerminalRuntimeHandleV1,
     signing: &Signing,
     identity: &AgentdIdentity,

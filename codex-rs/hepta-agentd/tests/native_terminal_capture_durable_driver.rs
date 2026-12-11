@@ -6,6 +6,7 @@
 
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
+use std::task::Poll;
 use std::time::Duration;
 
 use codex_hepta_agentd::SharedTerminalRuntimeRecoveryV1;
@@ -37,13 +38,12 @@ async fn actual_driver_journals_before_observer_and_cold_recovery_never_resubmit
 -> TestResult<()> {
     let server = responses::start_mock_server().await;
     let first = response::mount_response(&server, "durable-first").await;
-    let mut host = host::DriverHost::start(&server.uri())
+    let (mut host, identity, registry) = host::DriverHost::start(&server.uri())
         .await
         .map_err(|error| format!("durable capture fixture startup: {error}"))?;
     let journal = host.root.path().join("durable-native.journal");
     let mut control = DurableInferenceControl::open(&journal, 8)?;
-    let observer =
-        observer::Observer::new(Arc::clone(&host.signing), observer::ObserverMode::Censored);
+    let observer = observer::Observer::new(Arc::clone(&host.signing), Poll::Ready(()));
     let endpoint = endpoint::Endpoint::start(
         &host.root.path().join("observer"),
         Arc::clone(&observer),
@@ -144,7 +144,16 @@ async fn actual_driver_journals_before_observer_and_cold_recovery_never_resubmit
 
     // A second real physical task obtains a signed Observer response which is
     // persisted independently, but its reply is deliberately held past deadline.
-    host.admit_next().await?;
+    let (original, intelligence) = host::admit(
+        &host.handle,
+        &host.signing,
+        &identity,
+        &registry,
+        "capture-recovery",
+    )
+    .await?;
+    host.original = original;
+    host.intelligence = intelligence;
     let second = response::mount_response(&server, "durable-timeout").await;
     let endpoint_dir = host.root.path().join("observer-timeout");
     let endpoint = endpoint::Endpoint::start(

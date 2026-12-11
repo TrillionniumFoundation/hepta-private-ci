@@ -116,7 +116,7 @@ pub(crate) struct Fixture {
     pub config: AgentdConfig,
     pub state: Arc<AgentdState>,
     pub learning: Arc<IntuitionPolicyLearningSink>,
-    pub signing: Signing,
+    pub(super) signing: Signing,
     pub source: Arc<CognitiveStore>,
     pub handle: SharedTerminalRuntimeHandleV1,
     pub cancellation: CancellationToken,
@@ -157,7 +157,7 @@ impl Fixture {
         )
         .expect("real config");
         let identity = config.identity().clone();
-        let now = crate::authbus_ingress::now_ms().expect("native millisecond clock");
+        let now = owners::now_ms().expect("native millisecond clock");
         let (learning, signing) = learning(&canonical.join("learning"), mode, now);
         let pins = AgentdIntuitionPolicyPinsV2 {
             policy_profile_digest: digest("native-policy-profile"),
