@@ -87,6 +87,13 @@ pub struct BaoAuthBusAdmission {
     pub expires_at_ms: u64,
 }
 
+/// One provider request paired with its host-selected admission. This grouping
+/// carries borrowed inputs only; it does not validate or issue authority.
+pub struct BaoAuthBusRead<'a> {
+    pub admission: &'a BaoAuthBusAdmission,
+    pub request: &'a BaoReadRequest,
+}
+
 /// Independent evidence producer used by the product host. AuthBus verifies
 /// every returned signature; the Bao adapter never owns trusted-time or
 /// settlement signing keys.
@@ -233,13 +240,13 @@ impl BaoClient {
     pub async fn consume_kv_v2_with_authbus<E: BaoAuthBusEvidenceProvider>(
         &self,
         authbus: &AuthBusEffectPort<'_>,
-        admission: &BaoAuthBusAdmission,
+        read: BaoAuthBusRead<'_>,
         authority: &FinalUseAuthority,
         grant: &SignedFinalUseGrant,
-        request: &BaoReadRequest,
         evidence: &mut E,
         consumer: impl FnOnce(&[u8]) -> Result<(), ()>,
     ) -> Result<BaoSecretReceipt, BaoAuthBusError> {
+        let BaoAuthBusRead { admission, request } = read;
         if admission.policy_revision == 0
             || admission.expected_quota_revision == 0
             || admission.amount == 0

@@ -587,12 +587,8 @@ async fn authbus_host(
         .path()
         .join("authbus-authority-checkpoint.json");
 
-    let owner = AuthBusAuthorityOwner::bootstrap_new(
-        &database,
-        checkpoint,
-        "bao-product-owner",
-    )
-    .await?;
+    let owner =
+        AuthBusAuthorityOwner::bootstrap_new(&database, checkpoint, "bao-product-owner").await?;
     let admin = owner.admin();
     let effects = owner.effects();
     let mut evidence = AuthBusEvidence::new(now);
@@ -672,10 +668,12 @@ async fn authbus_product_path_reserves_fences_final_use_and_settles_observed_cos
     let receipt = client
         .consume_kv_v2_with_authbus(
             &effects,
-            &admission,
+            BaoAuthBusRead {
+                admission: &admission,
+                request: &request,
+            },
             &authority,
             &grant,
-            &request,
             &mut evidence,
             |bytes| {
                 assert_eq!(bytes, SECRET.as_bytes());
@@ -685,7 +683,11 @@ async fn authbus_product_path_reserves_fences_final_use_and_settles_observed_cos
         .await
         .unwrap();
     assert_eq!(receipt.secret_sha256, request.expected_secret_sha256);
-    let quota = authbus.read().quota_snapshot(&admission.quota_key).await.unwrap();
+    let quota = authbus
+        .read()
+        .quota_snapshot(&admission.quota_key)
+        .await
+        .unwrap();
     assert_eq!((quota.available, quota.reserved, quota.consumed), (0, 0, 1));
     task.await.unwrap().unwrap();
 }
@@ -717,10 +719,12 @@ async fn authbus_timeout_keeps_quota_held_as_indeterminate() {
     let result = client
         .consume_kv_v2_with_authbus(
             &effects,
-            &admission,
+            BaoAuthBusRead {
+                admission: &admission,
+                request: &request,
+            },
             &authority,
             &grant,
-            &request,
             &mut evidence,
             |_| Ok(()),
         )
@@ -732,7 +736,11 @@ async fn authbus_timeout_keeps_quota_held_as_indeterminate() {
             ..
         })
     ));
-    let quota = authbus.read().quota_snapshot(&admission.quota_key).await.unwrap();
+    let quota = authbus
+        .read()
+        .quota_snapshot(&admission.quota_key)
+        .await
+        .unwrap();
     assert_eq!((quota.available, quota.reserved, quota.consumed), (0, 1, 0));
     task.abort();
     let _ = task.await;
