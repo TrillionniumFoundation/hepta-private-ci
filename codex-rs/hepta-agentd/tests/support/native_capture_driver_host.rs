@@ -92,7 +92,7 @@ impl DriverHost {
         let now = owners::now_ms()?;
         let (writer, signing) = owners::learning(
             &canonical.join("learning"),
-            owners::WitnessMode::Writable,
+            |witness, _binding| Ok(witness),
             now,
         )?;
         let learning = Arc::new(IntuitionPolicyLearningSink::new(writer));
