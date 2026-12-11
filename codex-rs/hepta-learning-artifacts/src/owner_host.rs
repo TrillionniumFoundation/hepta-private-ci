@@ -853,6 +853,13 @@ impl LearningArtifactOwnerHost {
             }
         }
         let receipt = matched.ok_or(ArtifactOwnerHostError::CheckpointMissing)?;
+        self.read_durable_registry(receipt)
+    }
+
+    pub(crate) fn read_durable_registry(
+        &self,
+        receipt: RegistrySnapshotReceipt,
+    ) -> Result<ArtifactRegistry, ArtifactOwnerHostError> {
         let path = self.root.join("registries").join(format!(
             "{}-{}.snapshot",
             receipt.head_digest, receipt.file_digest
