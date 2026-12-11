@@ -2,7 +2,6 @@
 
 import json
 import os
-import shutil
 import subprocess
 import sys
 from contextlib import contextmanager
@@ -10,7 +9,6 @@ from collections.abc import Mapping
 from collections.abc import Sequence
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from tempfile import TemporaryFile
 
 
 OPENAI_REPOSITORY = "openai/codex"
@@ -18,6 +16,23 @@ OPENAI_REPOSITORY = "openai/codex"
 # also select the matching remote executor endpoint.
 GENERIC_REMOTE_CONFIG = "buildbuddy-generic"
 OPENAI_REMOTE_CONFIG = "buildbuddy-openai"
+PRIVATE_CI_REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
+PRIVATE_NATIVE_REMOTE_CONFIG = "buildbuddy-generic-native"
+# Only these checked-in configurations preserve native execution. An unknown
+# caller configuration keeps the original strict remote policy.
+NATIVE_CI_CONFIGS = {
+    "ci",
+    "ci-bazel",
+    "ci-linux-native",
+    "ci-macos-native",
+    "ci-windows",
+    "clippy",
+    "argument-comment-lint",
+    "v8-release-compat",
+    "v8-target-x64",
+    "v8-target-arm64",
+    "rusty-v8-upstream-libcxx",
+}
 # These CI configurations require remote build execution. The wrapper supplies
 # an RBE configuration, which also includes the common `remote` settings.
 REMOTE_EXECUTION_CONFIGS = {
@@ -116,6 +131,56 @@ def uses_remote_execution(args: Sequence[str]) -> bool:
     return any(arg in REMOTE_EXECUTION_CONFIGS for arg in args[:separator_idx])
 
 
+def is_private_native_invocation(args: Sequence[str], env: Mapping[str, str]) -> bool:
+    """Keep cache-only availability defaults out of caller-owned remote policies."""
+    if (
+        env.get("GITHUB_ACTIONS") != "true"
+        or env.get("GITHUB_REPOSITORY") != PRIVATE_CI_REPOSITORY
+        or env.get("RUNNER_OS") not in {"Linux", "macOS", "Windows"}
+    ):
+        return False
+
+    prefix = args[: args.index("--")] if "--" in args else args
+    for idx, arg in enumerate(prefix):
+        option, separator, value = arg.partition("=")
+        if option == "--config":
+            if not separator:
+                if idx + 1 == len(prefix):
+                    return False
+                value = prefix[idx + 1]
+            if value not in NATIVE_CI_CONFIGS:
+                return False
+        if option in {
+            "--bazelrc",
+            "--strategy",
+            "--strategy_regexp",
+            "--spawn_strategy",
+            "--genrule_strategy",
+        }:
+            return False
+        if option.startswith(
+            (
+                "--remote_",
+                "--noremote_",
+                "--experimental_remote_",
+                "--noexperimental_remote_",
+                "--incompatible_remote_",
+                "--noincompatible_remote_",
+                "--bes_",
+                "--nobes_",
+            )
+        ) and option not in {
+            "--experimental_remote_repo_contents_cache",
+            "--noexperimental_remote_repo_contents_cache",
+            "--remote_download_outputs",
+            "--remote_download_minimal",
+            "--remote_download_toplevel",
+            "--remote_download_all",
+        }:
+            return False
+    return True
+
+
 def remote_config(args: Sequence[str], env: Mapping[str, str]) -> str | None:
     if not env.get("BUILDBUDDY_API_KEY"):
         return None
@@ -123,6 +188,8 @@ def remote_config(args: Sequence[str], env: Mapping[str, str]) -> str | None:
     config = OPENAI_REMOTE_CONFIG if uses_openai_host(env) else GENERIC_REMOTE_CONFIG
     if uses_remote_execution(args):
         config += "-rbe"
+    elif config == GENERIC_REMOTE_CONFIG and is_private_native_invocation(args, env):
+        config = PRIVATE_NATIVE_REMOTE_CONFIG
     return config
 
 
@@ -365,134 +432,34 @@ def windows_target_patterns(args: Sequence[str], env: Mapping[str, str]):
         path.unlink()
 
 
-def run_with_generic_cache(
-    command: Sequence[str], env: Mapping[str, str]
-) -> tuple[int, bool]:
-    """Identify a generic cache outage without retrying a failed source test."""
-    unavailable = False
-    source_failed = False
-    # A failed query can emit a partial target list. Only the chosen attempt may
-    # put its stdout into the caller's query/shard pipeline.
-    with TemporaryFile() as output:
-        with subprocess.Popen(
-            command,
-            env=env,
-            stdout=output,
-            stderr=subprocess.PIPE,
-            text=True,
-            errors="replace",
-        ) as process:
-            assert process.stderr is not None
-            for line in process.stderr:
-                print(line, file=sys.stderr, end="", flush=True)
-                if line.startswith(("FAIL:", "TIMEOUT:", "error[", "error:")):
-                    source_failed = True
-                if (
-                    line.startswith("ERROR:")
-                    and "https://buildbuddy.io/contact" in line
-                    and (
-                        (
-                            "RemoteExecutionCapabilitiesException:" in line
-                            and "StatusRuntimeException: UNAVAILABLE:" in line
-                            and (
-                                "Error computing the main repository mapping:" in line
-                                or "Error loading option @" in line
-                                or "no such package '@@" in line
-                            )
-                        )
-                        or (
-                            " failed: Failed to query remote execution capabilities: UNAVAILABLE:"
-                            in line
-                        )
-                    )
-                ):
-                    unavailable = True
-            status = process.wait()
-        retry_local = status > 0 and unavailable and not source_failed
-        if not retry_local:
-            output.seek(0)
-            shutil.copyfileobj(output, sys.stdout.buffer)
-        return status, retry_local
-
-
 def main() -> None:
     args = invocation_args(sys.argv[1:])
-    env = os.environ
-    config = remote_config(args, env)
-    command_name = next((arg for arg in args if not arg.startswith("-")), None)
+    config = remote_config(args, os.environ)
     if config is None:
         print(
             "BuildBuddy key unavailable; using local Bazel configuration.",
             file=sys.stderr,
         )
     else:
-        host_description = "OpenAI tenant" if uses_openai_host(env) else "generic"
+        host_description = (
+            "OpenAI tenant" if uses_openai_host(os.environ) else "generic"
+        )
         print(
             f"Using {host_description} BuildBuddy configuration: {config}.",
             file=sys.stderr,
         )
 
-    prefix = args[: args.index("--")] if "--" in args else args
-    explicit_remote = any(
-        arg.split("=", 1)[0]
-        in {
-            "--remote_executor",
-            "--remote_cache",
-            "--experimental_remote_downloader",
-            "--bes_backend",
-            "--remote_header",
-        }
-        for arg in prefix
-    ) or any(
-        option_contains_value(prefix, "--config", name)
-        for name in (
-            "remote",
-            "buildbuddy-generic-rbe",
-            "buildbuddy-openai",
-            "buildbuddy-openai-rbe",
-        )
-    )
-    if (
-        config == GENERIC_REMOTE_CONFIG
-        and not explicit_remote
-        and command_name
-        in {
-            "build",
-            "test",
-            "coverage",
-            "query",
-            "cquery",
-            "aquery",
-        }
-    ):
-        with windows_target_patterns(bazel_command(*args, env=env), env) as (
-            command,
-            _,
-        ):
-            status, retry_local = run_with_generic_cache(command, env)
-        if not retry_local:
-            raise SystemExit(status)
-        # Only our generic cache-only requests can fail over. Preserve the
-        # complete roster, local execution policies and target ABI.
-        print(
-            "Generic BuildBuddy is unavailable; retrying native Bazel without its cache or downloader.",
-            file=sys.stderr,
-            flush=True,
-        )
-        env = env.copy()
-        env.pop("BUILDBUDDY_API_KEY", None)
-
-    with windows_target_patterns(bazel_command(*args, env=env), env) as (
+    with windows_target_patterns(bazel_command(*args), os.environ) as (
         command,
         target_file,
     ):
         if os.name == "nt" or target_file is not None:
             # Wait for the real child so its pattern file stays available and
             # its failure status reaches CI without CRT exec argument splitting.
-            result = subprocess.run(command, env=env, check=False)
+            result = subprocess.run(command, check=False)
             raise SystemExit(result.returncode)
 
-        os.execvpe(command[0], command, env)
+        os.execvp(command[0], command)
 
 
 if __name__ == "__main__":

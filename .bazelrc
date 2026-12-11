@@ -64,6 +64,15 @@ common:buildbuddy-generic --bes_results_url=https://app.buildbuddy.io/invocation
 common:buildbuddy-generic --remote_cache=grpcs://remote.buildbuddy.io
 common:buildbuddy-generic --experimental_remote_downloader=grpcs://remote.buildbuddy.io
 
+# Private native CI executes locally when the optional cache is unavailable.
+# BES uploads may be incomplete during an outage; command/test exit statuses
+# and GitHub step logs remain authoritative. RBE keeps its existing policy.
+common:buildbuddy-generic-native --config=buildbuddy-generic
+common:buildbuddy-generic-native --experimental_remote_downloader_local_fallback
+common:buildbuddy-generic-native --remote_local_fallback
+common:buildbuddy-generic-native --incompatible_remote_local_fallback_for_remote_cache
+common:buildbuddy-generic-native --bes_upload_mode=fully_async
+
 # Add remote execution on the generic host.
 common:buildbuddy-generic-rbe --config=buildbuddy-generic
 common:buildbuddy-generic-rbe --config=remote
