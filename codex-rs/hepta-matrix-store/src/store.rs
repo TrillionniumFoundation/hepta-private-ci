@@ -1284,7 +1284,10 @@ impl MatrixDurableStore {
         {
             return Err(MatrixDurableError::AccessDenied);
         }
-        require_current_binding(
+        // The tombstone check above remains valid on this same BEGIN IMMEDIATE
+        // transaction: no other writer can change it before this enqueue commits.
+        // Check the binding identity without repeating that database query.
+        require_binding_identity(
             &mut transaction,
             &self.owner_agent_id,
             &draft.room_id,
@@ -2761,7 +2764,7 @@ struct OutboxFragment {
     generation: u64,
 }
 
-async fn require_current_binding(
+async fn require_binding_identity(
     transaction: &mut Transaction<'_, Sqlite>,
     owner_agent_id: &AgentId,
     room_id: &MatrixRoomId,
@@ -2785,6 +2788,17 @@ async fn require_current_binding(
     {
         return Err(MatrixDurableError::AccessDenied);
     }
+    Ok(())
+}
+
+async fn require_current_binding(
+    transaction: &mut Transaction<'_, Sqlite>,
+    owner_agent_id: &AgentId,
+    room_id: &MatrixRoomId,
+    revision: u64,
+    generation: u64,
+) -> Result<(), MatrixDurableError> {
+    require_binding_identity(transaction, owner_agent_id, room_id, revision, generation).await?;
     if sync_v2_tombstone::is_room_tombstoned_tx(transaction, room_id, revision, generation).await? {
         return Err(MatrixDurableError::AccessDenied);
     }
