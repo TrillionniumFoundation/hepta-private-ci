@@ -20,10 +20,7 @@ pub struct RuntimeLimitsV1 {
 }
 
 impl RuntimeLimitsV1 {
-    pub fn new(
-        max_duration_millis: u64,
-        max_operations: u64,
-    ) -> Result<Self, ProfileError> {
+    pub fn new(max_duration_millis: u64, max_operations: u64) -> Result<Self, ProfileError> {
         if max_duration_millis == 0
             || max_duration_millis > MAX_PROFILE_DURATION_MILLIS
             || max_operations == 0
@@ -152,9 +149,7 @@ impl TrainingProfileV1 {
         self.digest
     }
 
-    pub fn start_work(
-        &self,
-    ) -> Result<(WorkControlV1, WorkCancellationV1), WorkControlError> {
+    pub fn start_work(&self) -> Result<(WorkControlV1, WorkCancellationV1), WorkControlError> {
         self.runtime.start()
     }
 }
@@ -261,9 +256,7 @@ impl WorldModelProfileV1 {
         self.digest
     }
 
-    pub fn start_work(
-        &self,
-    ) -> Result<(WorkControlV1, WorkCancellationV1), WorkControlError> {
+    pub fn start_work(&self) -> Result<(WorkControlV1, WorkCancellationV1), WorkControlError> {
         self.runtime.start()
     }
 }
@@ -303,23 +296,26 @@ mod tests {
 
     #[test]
     fn training_digest_changes_with_behavioral_fields() {
-        let runtime = RuntimeLimitsV1::new(1_000, 10_000).unwrap();
+        let runtime = RuntimeLimitsV1::new(
+            /*max_duration_millis*/ 1_000, /*max_operations*/ 10_000,
+        )
+        .unwrap();
         let first = TrainingProfileV1::new(
-            Generation::new(1).unwrap(),
+            Generation::new(/*value*/ 1).unwrap(),
             hash("objective"),
             hash("sensor"),
-            7,
-            2,
+            /*dataset_frontier*/ 7,
+            /*minimum_samples_per_cell*/ 2,
             FixedQ32::ZERO,
             runtime,
         )
         .unwrap();
         let second = TrainingProfileV1::new(
-            Generation::new(1).unwrap(),
+            Generation::new(/*value*/ 1).unwrap(),
             hash("objective"),
             hash("sensor"),
-            7,
-            3,
+            /*dataset_frontier*/ 7,
+            /*minimum_samples_per_cell*/ 3,
             FixedQ32::ZERO,
             runtime,
         )
@@ -329,14 +325,17 @@ mod tests {
 
     #[test]
     fn world_profile_rejects_out_of_range_uncertainty() {
-        let runtime = RuntimeLimitsV1::new(1_000, 10_000).unwrap();
+        let runtime = RuntimeLimitsV1::new(
+            /*max_duration_millis*/ 1_000, /*max_operations*/ 10_000,
+        )
+        .unwrap();
         assert_eq!(
             WorldModelProfileV1::new(
-                Generation::new(1).unwrap(),
+                Generation::new(/*value*/ 1).unwrap(),
                 hash("objective"),
                 hash("sensor"),
-                7,
-                2,
+                /*dataset_frontier*/ 7,
+                /*minimum_support_per_state_action*/ 2,
                 FixedQ32::from_raw(FixedQ32::ONE.raw() + 1),
                 runtime,
             ),

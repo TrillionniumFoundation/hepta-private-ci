@@ -161,7 +161,10 @@ mod tests {
 
     #[test]
     fn op_05_controlled_fit_honors_cancellation() {
-        let (control, cancellation) = crate::WorkControlV1::new(1_000, 100).unwrap();
+        let (control, cancellation) = crate::WorkControlV1::new(
+            /*max_duration_millis*/ 1_000, /*max_operations*/ 100,
+        )
+        .unwrap();
         cancellation.cancel();
         assert!(matches!(
             fit_tabular_operator_strict_controlled_v3(plan(), &control),
@@ -177,7 +180,7 @@ mod tests {
         let prediction =
             predict_tabular_operator_indexed_v2(&artifact, &id("sensor-b"), &id("action-a"))
                 .expect("supported cell");
-        assert_eq!(prediction.value, FixedQ32::from_raw(30));
+        assert_eq!(prediction.value, FixedQ32::from_raw(/*raw*/ 30));
         assert!(prediction.synthetic);
         assert!(!prediction.authority.grants_any());
     }

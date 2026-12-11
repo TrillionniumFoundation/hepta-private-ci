@@ -110,10 +110,10 @@ impl PreparedTabularPayloadV3 {
         owner: &LedgerWriter,
         now: u64,
     ) -> Result<LoadedTabularOperatorV1, FinalUseError> {
-        self.control.checkpoint(0)?;
+        self.control.checkpoint(/*completed_operations*/ 0)?;
         owner.revalidate_dataset_snapshot(&self.dataset, now)?;
         let loaded = LoadedTabularOperatorV1::from_pinned_payload(&self.bytes, &self.pin)?;
-        self.control.checkpoint(0)?;
+        self.control.checkpoint(/*completed_operations*/ 0)?;
         owner.revalidate_dataset_snapshot(&self.dataset, now)?;
         Ok(loaded)
     }
@@ -129,7 +129,7 @@ pub fn verify_tabular_operator_plan_v3(
     now: u64,
 ) -> Result<(VerifiedTabularOperatorPlanV3, WorkCancellationV1), FinalUseError> {
     let (control, cancellation) = profile.start_work()?;
-    control.checkpoint(0)?;
+    control.checkpoint(/*completed_operations*/ 0)?;
     if input.samples.is_empty() || input.samples.len() > crate::learned::MAX_QUALIFIED_SAMPLES {
         return Err(FinalUseError::Learned(
             crate::LearnedOperatorError::SampleLimit.into(),
@@ -183,7 +183,7 @@ pub fn fit_tabular_operator_verified_v3(
         maximum_absolute_error,
         control,
     } = verified;
-    control.checkpoint(0)?;
+    control.checkpoint(/*completed_operations*/ 0)?;
     owner.revalidate_dataset_snapshot(&dataset, now)?;
     let operations = u64::try_from(plan.samples.len()).map_err(|_| FinalUseError::Arithmetic)?;
     let artifact = fit_tabular_operator_strict_controlled_v3(plan, &control)?;
@@ -204,7 +204,7 @@ pub fn revalidate_tabular_candidate_for_publication_v3(
     fitted: FittedTabularCandidateV3,
     now: u64,
 ) -> Result<PublicationReadyTabularCandidateV3, FinalUseError> {
-    fitted.control.checkpoint(0)?;
+    fitted.control.checkpoint(/*completed_operations*/ 0)?;
     owner.revalidate_dataset_snapshot(&fitted.dataset, now)?;
     if fitted.artifact.authority != AuthorityPosture::DENY_ALL {
         return Err(FinalUseError::Binding("candidate authority"));
@@ -222,10 +222,10 @@ impl PublicationReadyTabularCandidateV3 {
         owner: &LedgerWriter,
         now: u64,
     ) -> Result<PreparedTabularPayloadV3, FinalUseError> {
-        self.control.checkpoint(0)?;
+        self.control.checkpoint(/*completed_operations*/ 0)?;
         owner.revalidate_dataset_snapshot(&self.dataset, now)?;
         let bytes = encode_tabular_payload_v1(&self.artifact)?;
-        self.control.checkpoint(0)?;
+        self.control.checkpoint(/*completed_operations*/ 0)?;
         owner.revalidate_dataset_snapshot(&self.dataset, now)?;
         let pin = TabularPayloadPinV1 {
             payload_digest: Digest32::of_bytes(&bytes),
@@ -311,7 +311,7 @@ pub fn verify_world_model_dataset_v3(
     now: u64,
 ) -> Result<(VerifiedWorldModelDatasetV3, WorkCancellationV1), FinalUseError> {
     let (control, cancellation) = profile.start_work()?;
-    control.checkpoint(0)?;
+    control.checkpoint(/*completed_operations*/ 0)?;
     if input.samples.is_empty() {
         return Err(WorldModelError::EmptyDataset.into());
     }
@@ -353,7 +353,7 @@ pub fn fit_transition_model_verified_v3(
         profile,
         control,
     } = verified;
-    control.checkpoint(0)?;
+    control.checkpoint(/*completed_operations*/ 0)?;
     owner.revalidate_dataset_snapshot(&dataset, now)?;
     let operations = u64::try_from(input.samples.len()).map_err(|_| FinalUseError::Arithmetic)?;
     let model = fit_transition_model_controlled_v3(
@@ -363,8 +363,8 @@ pub fn fit_transition_model_verified_v3(
         &control,
     )?;
     for estimate in &model.estimates {
-        let support = usize::try_from(estimate.sample_count)
-            .map_err(|_| FinalUseError::Arithmetic)?;
+        let support =
+            usize::try_from(estimate.sample_count).map_err(|_| FinalUseError::Arithmetic)?;
         if support < profile.minimum_support_per_state_action() {
             return Err(FinalUseError::Binding("world minimum support"));
         }
@@ -386,7 +386,7 @@ pub fn revalidate_world_model_candidate_for_publication_v3(
     fitted: FittedWorldModelCandidateV3,
     now: u64,
 ) -> Result<PublicationReadyWorldModelCandidateV3, FinalUseError> {
-    fitted.control.checkpoint(0)?;
+    fitted.control.checkpoint(/*completed_operations*/ 0)?;
     owner.revalidate_dataset_snapshot(&fitted.dataset, now)?;
     if fitted.model.authority != AuthorityPosture::DENY_ALL {
         return Err(FinalUseError::Binding("world candidate authority"));
@@ -426,8 +426,8 @@ fn validate_tabular_error_budget(
     maximum_absolute_error: FixedQ32,
     control: &WorkControlV1,
 ) -> Result<(), FinalUseError> {
-    let budget = u128::try_from(maximum_absolute_error.raw())
-        .map_err(|_| FinalUseError::Arithmetic)?;
+    let budget =
+        u128::try_from(maximum_absolute_error.raw()).map_err(|_| FinalUseError::Arithmetic)?;
     for (index, cell) in artifact.cells.iter().enumerate() {
         if index % 256 == 0 {
             control.checkpoint(u64::try_from(index).map_err(|_| FinalUseError::Arithmetic)?)?;
@@ -447,8 +447,7 @@ fn validate_world_uncertainty_budget(
     maximum_uncertainty: FixedQ32,
     control: &WorkControlV1,
 ) -> Result<(), FinalUseError> {
-    let budget = u64::try_from(maximum_uncertainty.raw())
-        .map_err(|_| FinalUseError::Arithmetic)?;
+    let budget = u64::try_from(maximum_uncertainty.raw()).map_err(|_| FinalUseError::Arithmetic)?;
     for (index, estimate) in model.estimates.iter().enumerate() {
         if index % 256 == 0 {
             control.checkpoint(u64::try_from(index).map_err(|_| FinalUseError::Arithmetic)?)?;

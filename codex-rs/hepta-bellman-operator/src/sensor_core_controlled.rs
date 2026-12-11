@@ -28,7 +28,7 @@ pub fn build_sensor_core_controlled_v2(
     mut design: SensorCoreDesignV1,
     control: &WorkControlV1,
 ) -> Result<OperatorSensorCoreManifestV1, ControlledSensorCoreError> {
-    control.checkpoint(0)?;
+    control.checkpoint(/*completed_operations*/ 0)?;
     for digest in [
         design.state_axis_digest,
         design.candidate_design_digest,
@@ -54,10 +54,9 @@ pub fn build_sensor_core_controlled_v2(
         .windows(2)
         .find(|adjacent| adjacent[0].point_id == adjacent[1].point_id)
     {
-        return Err(OperatorClosureError::DuplicateSensorId(
-            adjacent[0].point_id.to_string(),
-        )
-        .into());
+        return Err(
+            OperatorClosureError::DuplicateSensorId(adjacent[0].point_id.to_string()).into(),
+        );
     }
     let dimensions = design.candidates[0].coordinates.len();
     if !(1..=MAX_DIMENSIONS).contains(&dimensions) {
@@ -89,8 +88,8 @@ pub fn build_sensor_core_controlled_v2(
     let seed_bytes: [u8; 8] = design.seed_digest.as_array()[..8]
         .try_into()
         .map_err(|_| OperatorClosureError::InternalInvariant)?;
-    let candidate_count = u64::try_from(design.candidates.len())
-        .map_err(|_| OperatorClosureError::Arithmetic)?;
+    let candidate_count =
+        u64::try_from(design.candidates.len()).map_err(|_| OperatorClosureError::Arithmetic)?;
     let first_index = usize::try_from(u64::from_be_bytes(seed_bytes) % candidate_count)
         .map_err(|_| OperatorClosureError::Arithmetic)?;
     let mut selected_flags = vec![false; design.candidates.len()];
@@ -369,9 +368,12 @@ mod tests {
             candidate_design_digest: Digest32::of_bytes(b"design"),
             seed_digest: Digest32::of_bytes(b"seed"),
             requested_count: 2,
-            candidates: vec![point("a", 1, 1), point("b", 1, 1)],
+            candidates: vec![point("a", /*x*/ 1, /*y*/ 1), point("b", /*x*/ 1, /*y*/ 1)],
         };
-        let (control, _) = WorkControlV1::new(1_000, 100).unwrap();
+        let (control, _) = WorkControlV1::new(
+            /*max_duration_millis*/ 1_000, /*max_operations*/ 100,
+        )
+        .unwrap();
         assert!(matches!(
             build_sensor_core_controlled_v2(design, &control),
             Err(ControlledSensorCoreError::Operator(
@@ -389,12 +391,15 @@ mod tests {
             seed_digest: Digest32::of_bytes(b"seed"),
             requested_count: 2,
             candidates: vec![
-                point("a", 0, 0),
-                point("b", FixedQ32::ONE.raw(), 0),
-                point("c", 0, FixedQ32::ONE.raw()),
+                point("a", /*x*/ 0, /*y*/ 0),
+                point("b", FixedQ32::ONE.raw(), /*y*/ 0),
+                point("c", /*x*/ 0, FixedQ32::ONE.raw()),
             ],
         };
-        let (control, cancellation) = WorkControlV1::new(1_000, 1_000).unwrap();
+        let (control, cancellation) = WorkControlV1::new(
+            /*max_duration_millis*/ 1_000, /*max_operations*/ 1_000,
+        )
+        .unwrap();
         cancellation.cancel();
         assert!(matches!(
             build_sensor_core_controlled_v2(design, &control),
@@ -410,13 +415,20 @@ mod tests {
             candidate_design_digest: Digest32::of_bytes(b"declared-design"),
             seed_digest: Digest32::of_bytes(b"seed"),
             requested_count: 2,
-            candidates: vec![point("a", 0, 0), point("b", 7, 0), point("c", 1, 1)],
+            candidates: vec![
+                point("a", /*x*/ 0, /*y*/ 0),
+                point("b", /*x*/ 7, /*y*/ 0),
+                point("c", /*x*/ 1, /*y*/ 1),
+            ],
         }
     }
 
     #[test]
     fn finite_coverage_and_mesh_ratio_round_conservatively() {
-        let (control, _) = WorkControlV1::new(1_000, 1_000).unwrap();
+        let (control, _) = WorkControlV1::new(
+            /*max_duration_millis*/ 1_000, /*max_operations*/ 1_000,
+        )
+        .unwrap();
         let manifest = build_sensor_core_controlled_v2(three_point_design(), &control).unwrap();
         // The remaining point is sqrt(2) raw units from the selected pair;
         // the separation lower bound is 3, so ceil((2 * 2^32) / 3) is exact.
@@ -429,14 +441,27 @@ mod tests {
     #[test]
     fn manifest_binds_unselected_candidate_identity() {
         let mut design = three_point_design();
-        let (control, _) = WorkControlV1::new(1_000, 1_000).unwrap();
+        let (control, _) = WorkControlV1::new(
+            /*max_duration_millis*/ 1_000, /*max_operations*/ 1_000,
+        )
+        .unwrap();
         let first = build_sensor_core_controlled_v2(design.clone(), &control).unwrap();
-        let unselected = design.candidates.iter_mut().find(|point| {
-            !first.selected_points.iter().any(|selected| selected.point_id == point.point_id)
-        }).unwrap();
+        let unselected = design
+            .candidates
+            .iter_mut()
+            .find(|point| {
+                !first
+                    .selected_points
+                    .iter()
+                    .any(|selected| selected.point_id == point.point_id)
+            })
+            .unwrap();
         // Appending x preserves the a/b/c sort position, coordinates and seed.
         unselected.point_id = StableId::new(format!("{}x", unselected.point_id)).unwrap();
-        let (control, _) = WorkControlV1::new(1_000, 1_000).unwrap();
+        let (control, _) = WorkControlV1::new(
+            /*max_duration_millis*/ 1_000, /*max_operations*/ 1_000,
+        )
+        .unwrap();
         let second = build_sensor_core_controlled_v2(design, &control).unwrap();
         assert_eq!(first.selected_points, second.selected_points);
         assert_eq!(first.hull_digest, second.hull_digest);
@@ -447,7 +472,10 @@ mod tests {
 
     #[test]
     fn short_operation_budget_is_checked_before_scan_work() {
-        let (control, _) = WorkControlV1::new(1_000, 1).unwrap();
+        let (control, _) = WorkControlV1::new(
+            /*max_duration_millis*/ 1_000, /*max_operations*/ 1,
+        )
+        .unwrap();
         assert!(matches!(
             build_sensor_core_controlled_v2(three_point_design(), &control),
             Err(ControlledSensorCoreError::WorkControl(
@@ -455,5 +483,4 @@ mod tests {
             ))
         ));
     }
-
 }

@@ -98,15 +98,32 @@ fn trust() -> LearningEvidenceTrustV1 {
         objective_digest: digest("objective"),
         authority_epoch: 7,
         signers: vec![
-            trusted("generator", "generator-controller", /*seed*/ 1, LearningEvidenceRoleV1::Generator),
-            trusted("observer", "observer-controller", /*seed*/ 2, LearningEvidenceRoleV1::Observer),
-            trusted("evaluator", "evaluator-controller", /*seed*/ 3, LearningEvidenceRoleV1::Evaluator),
+            trusted(
+                "generator",
+                "generator-controller",
+                /*seed*/ 1,
+                LearningEvidenceRoleV1::Generator,
+            ),
+            trusted(
+                "observer",
+                "observer-controller",
+                /*seed*/ 2,
+                LearningEvidenceRoleV1::Observer,
+            ),
+            trusted(
+                "evaluator",
+                "evaluator-controller",
+                /*seed*/ 3,
+                LearningEvidenceRoleV1::Evaluator,
+            ),
         ],
     }
 }
 
 fn principal(name: &str) -> AuthenticatedPrincipalV1 {
-    trust().signers.into_iter()
+    trust()
+        .signers
+        .into_iter()
         .find(|signer| signer.principal.principal_id == id(name))
         .expect("fixture principal is root-authorized")
         .principal
@@ -135,7 +152,7 @@ fn activated_trust() -> ActivatedLearningTrustV1 {
         signature: [0; 64],
     };
     signed.signature = signing.sign(&signed.signing_bytes().unwrap()).to_bytes();
-    activate_learning_trust(&root, signed, None, NOW).unwrap()
+    activate_learning_trust(&root, signed, /*previous*/ None, NOW).unwrap()
 }
 
 fn sign(
@@ -198,7 +215,10 @@ impl Fixture {
 
     fn create_file(&self, name: &str) -> File {
         let mut options = File::options();
-        options.read(/*read*/ true).write(/*write*/ true).create_new(/*create_new*/ true);
+        options
+            .read(/*read*/ true)
+            .write(/*write*/ true)
+            .create_new(/*create_new*/ true);
         #[cfg(unix)]
         {
             use std::os::unix::fs::OpenOptionsExt;
@@ -226,13 +246,19 @@ impl Fixture {
 
     fn writer(&self) -> LedgerWriter {
         let binding = digest("final-use-v3-ledger-binding");
-        let ledger = DurableLedger::create(self.create_file("ledger"), binding, /*maximum_frame_records*/ 64).unwrap();
+        let ledger =
+            DurableLedger::create(self.create_file("ledger"), binding, /*max_records*/ 64).unwrap();
         let witness = LedgerWitnessStore::create(self.create_file("witness"), binding).unwrap();
         let ledger_directory = self.directory();
         let witness_directory = self.directory();
         LedgerWriter::from_durable(
-            ledger, witness, activated_trust(), &ledger_directory, &witness_directory,
-        ).unwrap()
+            ledger,
+            witness,
+            activated_trust(),
+            &ledger_directory,
+            &witness_directory,
+        )
+        .unwrap()
     }
 }
 
@@ -314,7 +340,7 @@ fn collect(owner: &mut LedgerWriter, prefix: &str, value: i64) -> StableId {
     let outcome = outcome(
         &format!("{prefix}.outcome-record"),
         outcome_id.as_str(),
-        None,
+        /*predecessor*/ None,
         &format!("{prefix}.episode"),
         value,
     );
@@ -329,12 +355,7 @@ fn collect(owner: &mut LedgerWriter, prefix: &str, value: i64) -> StableId {
     outcome_id
 }
 
-fn qualified_dataset() -> (
-    Fixture,
-    LedgerWriter,
-    DatasetSnapshotReceiptV3,
-    StableId,
-) {
+fn qualified_dataset() -> (Fixture, LedgerWriter, DatasetSnapshotReceiptV3, StableId) {
     let fixture = Fixture::new();
     let mut owner = fixture.writer();
     let first_outcome = collect(&mut owner, "first", /*value*/ 0);
@@ -345,7 +366,12 @@ fn qualified_dataset() -> (
         inclusion_policy_digest: digest("inclusion-policy"),
     };
     let payload = dataset_freeze_signing_payload_v2(&owner.snapshot().unwrap(), &plan).unwrap();
-    let evidence = sign(owner.verifier(), "evaluator", LearningEvidenceRoleV1::Evaluator, &payload);
+    let evidence = sign(
+        owner.verifier(),
+        "evaluator",
+        LearningEvidenceRoleV1::Evaluator,
+        &payload,
+    );
     let receipt = owner.freeze_dataset(plan, &evidence, NOW).unwrap();
     assert_eq!(receipt.snapshot.source_record_digests.len(), 4);
     assert_eq!(receipt.snapshot.pending_outcomes, 0);
@@ -355,7 +381,10 @@ fn qualified_dataset() -> (
 }
 
 fn runtime() -> RuntimeLimitsV1 {
-    RuntimeLimitsV1::new(/*maximum_training_operations*/ 10_000, /*deadline_after_millis*/ 1_000_000).unwrap()
+    RuntimeLimitsV1::new(
+        /*max_duration_millis*/ 10_000, /*max_operations*/ 1_000_000,
+    )
+    .unwrap()
 }
 
 fn training_profile(
@@ -367,7 +396,7 @@ fn training_profile(
         receipt.snapshot.objective_digest,
         digest("sensor-core"),
         receipt.snapshot.eligible_frontier,
-        /*minimum_support*/ 1,
+        /*minimum_samples_per_cell*/ 1,
         maximum_absolute_error,
         runtime(),
     )
@@ -421,7 +450,9 @@ fn append_correction(owner: &mut LedgerWriter, predecessor: &StableId) {
         &outcome_signing_payload_v2(&correction),
     );
     let head = owner.witness_frontier().unwrap().anchor.chain_digest;
-    owner.append_outcome(head, correction, &signed, NOW).unwrap();
+    owner
+        .append_outcome(head, correction, &signed, NOW)
+        .unwrap();
 }
 
 fn world_input(
@@ -458,7 +489,7 @@ fn world_profile(receipt: &DatasetSnapshotReceiptV3) -> WorldModelProfileV1 {
         receipt.snapshot.objective_digest,
         digest("sensor-core"),
         receipt.snapshot.eligible_frontier,
-        /*minimum_support*/ 1,
+        /*minimum_support_per_state_action*/ 1,
         FixedQ32::ZERO,
         runtime(),
     )
@@ -573,8 +604,7 @@ fn world_v3_enforces_uncertainty_and_keeps_raw_model_private() {
     .unwrap();
     assert!(!cancellation.is_cancelled());
     let fitted = fit_transition_model_verified_v3(&owner, verified, NOW).unwrap();
-    let ready =
-        revalidate_world_model_candidate_for_publication_v3(&owner, fitted, NOW).unwrap();
+    let ready = revalidate_world_model_candidate_for_publication_v3(&owner, fitted, NOW).unwrap();
     assert!(!ready.model_digest().is_zero());
     assert_eq!(ready.dataset_digest(), receipt.snapshot.dataset_digest);
     assert_eq!(ready.profile_digest(), profile.digest());
@@ -598,8 +628,13 @@ fn tabular_v3_revalidates_after_ready_before_preparation() {
     let (_fixture, mut owner, receipt, predecessor) = qualified_dataset();
     let profile = training_profile(&receipt, FixedQ32::ONE);
     let (verified, _) = verify_tabular_operator_plan_v3(
-        &owner, tabular_input(&receipt, /*varying_targets*/ false), &profile, receipt, NOW,
-    ).unwrap();
+        &owner,
+        tabular_input(&receipt, /*varying_targets*/ false),
+        &profile,
+        receipt,
+        NOW,
+    )
+    .unwrap();
     let fitted = fit_tabular_operator_verified_v3(&owner, verified, NOW).unwrap();
     let ready = revalidate_tabular_candidate_for_publication_v3(&owner, fitted, NOW).unwrap();
     append_correction(&mut owner, &predecessor);
@@ -614,8 +649,13 @@ fn tabular_v3_revalidates_prepared_payload_before_load() {
     let (_fixture, mut owner, receipt, predecessor) = qualified_dataset();
     let profile = training_profile(&receipt, FixedQ32::ONE);
     let (verified, _) = verify_tabular_operator_plan_v3(
-        &owner, tabular_input(&receipt, /*varying_targets*/ false), &profile, receipt, NOW,
-    ).unwrap();
+        &owner,
+        tabular_input(&receipt, /*varying_targets*/ false),
+        &profile,
+        receipt,
+        NOW,
+    )
+    .unwrap();
     let fitted = fit_tabular_operator_verified_v3(&owner, verified, NOW).unwrap();
     let ready = revalidate_tabular_candidate_for_publication_v3(&owner, fitted, NOW).unwrap();
     let prepared = ready.prepare_pinned_payload(&owner, NOW).unwrap();
@@ -631,8 +671,13 @@ fn tabular_v3_cancellation_remains_effective_during_final_handoff() {
     let (_fixture, owner, receipt, _) = qualified_dataset();
     let profile = training_profile(&receipt, FixedQ32::ONE);
     let (verified, cancellation) = verify_tabular_operator_plan_v3(
-        &owner, tabular_input(&receipt, /*varying_targets*/ false), &profile, receipt.clone(), NOW,
-    ).unwrap();
+        &owner,
+        tabular_input(&receipt, /*varying_targets*/ false),
+        &profile,
+        receipt.clone(),
+        NOW,
+    )
+    .unwrap();
     let fitted = fit_tabular_operator_verified_v3(&owner, verified, NOW).unwrap();
     let ready = revalidate_tabular_candidate_for_publication_v3(&owner, fitted, NOW).unwrap();
     cancellation.cancel();
@@ -642,8 +687,13 @@ fn tabular_v3_cancellation_remains_effective_during_final_handoff() {
     ));
 
     let (verified, cancellation) = verify_tabular_operator_plan_v3(
-        &owner, tabular_input(&receipt, /*varying_targets*/ false), &profile, receipt, NOW,
-    ).unwrap();
+        &owner,
+        tabular_input(&receipt, /*varying_targets*/ false),
+        &profile,
+        receipt,
+        NOW,
+    )
+    .unwrap();
     let fitted = fit_tabular_operator_verified_v3(&owner, verified, NOW).unwrap();
     let ready = revalidate_tabular_candidate_for_publication_v3(&owner, fitted, NOW).unwrap();
     let prepared = ready.prepare_pinned_payload(&owner, NOW).unwrap();
