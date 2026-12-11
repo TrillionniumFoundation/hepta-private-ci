@@ -8,6 +8,8 @@ use codex_hepta_cognitive_types::lane_c::LaneCGenerationVectorV1;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::Generation;
 
+use crate::ContradictionEvidenceV1;
+use crate::ContradictionPolarityV1;
 use crate::EngramDynamicsPolicyV1;
 use crate::EngramNodeV1;
 use crate::EngramPopulationV1;
@@ -93,7 +95,7 @@ fn candidate(number: u64, channel: RetrievalChannelV1, rank: u32) -> RetrievalCh
         normalized_score: FixedQ32::ONE,
         ood: ProbabilityQ32::ZERO,
         support_digest: digest(&format!("support:{number}:{channel:?}")),
-        contradiction_group_digest: None,
+        contradiction_evidence: None,
         generation_vector_digest: cue().snapshot_key.vector_digest,
     }
 }
@@ -377,7 +379,7 @@ fn plain_assignment_replays_deterministic_selection_after_rehash() {
         maximum_ood: other.maximum_ood,
         channels: other.channels.clone(),
         support_digests: other.support_digests.clone(),
-        contradiction_group_digests: other.contradiction_group_digests.clone(),
+        contradiction_evidence: other.contradiction_evidence.clone(),
     };
     recall.packet.packet_digest = recall.packet.compute_packet_digest();
     recall.receipt_digest = recall.compute_receipt_digest();
@@ -461,14 +463,20 @@ fn rehashed_hnmf_cannot_bypass_ood() {
     )
     .expect("OOD recall");
     observe_retrieval_assignment(&cue, &policy, &input, &recall).expect("valid OOD abstention");
-    recall.packet.disposition = RecallDispositionV1::Recalled;
-    let union = crate::build_candidate_union_from_generated(&cue, &policy, &input).expect("union");
-    recall.packet.selections = crate::engram::select_engram_candidates(
-        &union.union,
-        &policy,
-        recall.packet.engram.as_ref().expect("receipt"),
+    let mut permissive_policy = policy.clone();
+    permissive_policy.maximum_ood = ProbabilityQ32::ONE;
+    let permissive = recall_generated_with_engram(
+        &cue,
+        &permissive_policy,
+        &input,
+        &engram(),
+        &EngramDynamicsPolicyV1::product_default().expect("dynamics"),
     )
-    .1;
+    .expect("permissive OOD fixture");
+    recall.packet.disposition = RecallDispositionV1::Recalled;
+    recall.packet.selections = permissive.packet.selections;
+    recall.packet.engram = permissive.packet.engram;
+    recall.packet.distinct_channels = permissive.packet.distinct_channels;
     recall.packet.packet_digest = recall.packet.compute_packet_digest();
     recall.receipt_digest = recall.compute_receipt_digest();
     recall.validate().expect("structurally valid OOD selection");
@@ -485,7 +493,14 @@ fn hnmf_assignment_preserves_both_owner_dynamics_contradiction_postures() {
     let mut batches = input.batches;
     for batch in &mut batches {
         for candidate in &mut batch.candidates {
-            candidate.contradiction_group_digest = Some(digest("shared-contradiction"));
+            candidate.contradiction_evidence = Some(ContradictionEvidenceV1 {
+                proposition_digest: digest("shared-contradiction"),
+                polarity: if candidate.record.record_id == id("memory:1") {
+                    ContradictionPolarityV1::Supports
+                } else {
+                    ContradictionPolarityV1::Opposes
+                },
+            });
         }
     }
     let input = GeneratedCandidateInputV1::new(batches).expect("contradictory input");
@@ -502,5 +517,82 @@ fn hnmf_assignment_preserves_both_owner_dynamics_contradiction_postures() {
             RecallDispositionV1::Recalled
         };
         assert_eq!(recall.packet.disposition, expected);
+    }
+}
+
+#[test]
+fn assignment_replays_score_and_ood_admission_with_full_enumeration() {
+    for reject_by_score in [true, false] {
+        let cue = cue();
+        let mut policy = policy();
+        policy.minimum_total_score = FixedQ32::ONE;
+        policy.maximum_ood = ProbabilityQ32::ZERO;
+        let mut excluded = candidate(
+            /*number*/ 2,
+            RetrievalChannelV1::Entity,
+            /*rank*/ 1,
+        );
+        if reject_by_score {
+            excluded.normalized_score = FixedQ32::ZERO;
+        } else {
+            excluded.ood = ProbabilityQ32::ONE;
+        }
+        let proposition = digest("admitted-proposition");
+        excluded.contradiction_evidence = Some(ContradictionEvidenceV1 {
+            proposition_digest: proposition,
+            polarity: ContradictionPolarityV1::Opposes,
+        });
+        let mut included = candidate(
+            /*number*/ 1,
+            RetrievalChannelV1::Lexical,
+            /*rank*/ 1,
+        );
+        included.contradiction_evidence = Some(ContradictionEvidenceV1 {
+            proposition_digest: proposition,
+            polarity: ContradictionPolarityV1::Supports,
+        });
+        let input = GeneratedCandidateInputV1::new(vec![
+            batch(
+                RetrievalGeneratorOwnerV1::CognitiveLexical,
+                vec![included],
+                RetrievalSourceCompletenessV1::Exhausted,
+            ),
+            batch(
+                RetrievalGeneratorOwnerV1::CognitiveEntity,
+                vec![excluded],
+                RetrievalSourceCompletenessV1::Exhausted,
+            ),
+        ])
+        .expect("complete input");
+        for with_engram in [false, true] {
+            let recall = if with_engram {
+                recall_generated_with_engram(
+                    &cue,
+                    &policy,
+                    &input,
+                    &engram(),
+                    &EngramDynamicsPolicyV1::product_default().expect("dynamics"),
+                )
+            } else {
+                crate::recall_generated(&cue, &policy, &input)
+            }
+            .expect("admitted recall");
+            assert_eq!(recall.packet.disposition, RecallDispositionV1::Recalled);
+            assert_eq!(recall.packet.distinct_channels, 1);
+            assert_eq!(recall.packet.omitted_count, 1);
+            assert_eq!(recall.packet.selections.len(), 1);
+            assert_eq!(recall.packet.selections[0].record_id, id("memory:1"));
+            if let Some(engram) = &recall.packet.engram {
+                assert_eq!(engram.resources.candidate_records, 1);
+                assert_eq!(engram.coverage, ProbabilityQ32::ONE);
+            }
+            let observation =
+                observe_retrieval_assignment(&cue, &policy, &input, &recall).expect("assignment");
+            assert_eq!(observation.enumerated_candidates.len(), 2);
+            assert_eq!(observation.legal_candidates.len(), 2);
+            assert_eq!(observation.selected_candidates.len(), 1);
+            assert_eq!(observation.omitted_by_policy_limits, 0);
+            assert!(observation.causal_eligible());
+        }
     }
 }
