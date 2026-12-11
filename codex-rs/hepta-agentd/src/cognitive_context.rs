@@ -144,9 +144,11 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
         query,
         limit,
         ranker,
-        current_retrieval,
-        learning_sink,
-        request_id,
+        core::RetrievalContextInputs {
+            current_retrieval,
+            learning_sink,
+            request_id,
+        },
     )
     .await?;
 
@@ -228,33 +230,6 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
     Ok(response)
 }
 
-#[cfg(test)]
-pub(crate) async fn revalidate(
-    store: &CognitiveStore,
-    owner: &AgentId,
-    snapshot_digest: &str,
-    read_digest: &str,
-    omitted_records: u64,
-    items: &[CognitiveContextItem],
-    plan: Option<&CognitiveContextPlan>,
-    ranker: Option<&Arc<PinnedCognitiveRanker>>,
-) -> Result<CognitiveContextRevalidation, CognitiveContextError> {
-    revalidate_with_retrieval_context(
-        test_context_plans(),
-        store,
-        owner,
-        snapshot_digest,
-        read_digest,
-        omitted_records,
-        items,
-        plan,
-        ranker,
-        1,
-        None,
-    )
-    .await
-}
-
 #[allow(clippy::too_many_arguments)]
 pub(crate) async fn revalidate_with_retrieval_context(
     context_plans: &ContextPlanningHostV1,
@@ -288,11 +263,13 @@ pub(crate) async fn revalidate_with_retrieval_context(
     core::revalidate_with_retrieval_context(
         store,
         owner,
-        snapshot_digest,
-        read_digest,
-        omitted_records,
-        items,
-        Some(plan),
+        core::RevalidationInput {
+            snapshot_digest,
+            read_digest,
+            omitted_records,
+            items,
+            plan: Some(plan),
+        },
         ranker,
         body_generation,
         current_retrieval,
