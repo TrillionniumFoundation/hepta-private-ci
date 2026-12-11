@@ -16,6 +16,8 @@ doctest = false
 # not enable HeptaCognitiveWrite by default.
 default = ["production-cognitive-write"]
 production-cognitive-write = []
+# Adds an opt-in read-only response to the existing signed ObjectiveStart route.
+frozen-credit-preview = []
 # Adds the qualification-only turn-lifecycle witness seam on top of the real
 # product mutation profile. It never substitutes for production authority.
 qualification-cognitive-write = ["production-cognitive-write"]
@@ -49,6 +51,7 @@ codex-features = { workspace = true }
 codex-hepta-agent-protocol = { workspace = true }
 codex-hepta-automation = { workspace = true }
 codex-hepta-bellman-operator = { path = "../hepta-bellman-operator" }
+codex-hepta-compact-engine = { path = "../hepta-compact-engine" }
 codex-hepta-learning-artifacts = { path = "../hepta-learning-artifacts" }
 codex-hepta-intelligence = { path = "../hepta-intelligence" }
 codex-hepta-intuition = { path = "../hepta-intuition" }
@@ -74,6 +77,7 @@ codex-hepta-memory-retrieval = { path = "../hepta-memory-retrieval" }
 codex-hepta-memory-extension = { workspace = true }
 codex-hepta-paths = { workspace = true }
 codex-model-provider = { workspace = true }
+codex-otel = { workspace = true }
 codex-hepta-plasticity = { path = "../hepta-plasticity" }
 codex-protocol = { workspace = true }
 codex-uds = { workspace = true }
@@ -97,6 +101,14 @@ tokio = { workspace = true, features = [
     "time",
 ] }
 tokio-util = { workspace = true }
+tracing = { workspace = true }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { workspace = true, features = ["fs"] }
+
+[target.'cfg(windows)'.dependencies]
+codex-utils-path = { workspace = true }
+winapi-util = { workspace = true }
 
 [dev-dependencies]
 codex-hepta-learning-ledger = { path = "../hepta-learning-ledger", features = ["qualification-legacy-write"] }
@@ -104,7 +116,7 @@ codex-hepta-operations = { workspace = true }
 codex-hepta-cognitive-types = { path = "../hepta-cognitive-types" }
 codex-hepta-infer-core = { path = "../hepta-infer-core" }
 app_test_support = { workspace = true }
-codex-hepta-infer-worker-host = { path = "../hepta-infer-worker-host" }
+codex-hepta-infer-worker-host = { path = "../hepta-infer-worker-host", default-features = false }
 codex-hepta-context-compiler = { path = "../hepta-context-compiler" }
 codex-hepta-supervisor = { workspace = true }
 codex-utils-cargo-bin = { workspace = true }

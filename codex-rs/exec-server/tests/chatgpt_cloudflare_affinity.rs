@@ -15,6 +15,7 @@ use std::sync::mpsc;
 use std::thread;
 use std::time::Duration;
 
+use anyhow::Context;
 use codex_exec_server::HttpRedirectPolicy;
 use codex_exec_server::HttpRequestParams;
 use codex_exec_server::HttpRequestResponse;
@@ -348,7 +349,9 @@ async fn initialize_exec_server(server: &mut ExecServerHarness) -> anyhow::Resul
             })?,
         )
         .await?;
-    let _: Value = wait_for_response(server, initialize_id).await?;
+    let _: Value = wait_for_response(server, initialize_id)
+        .await
+        .context("Cloudflare affinity initialization response should return")?;
     server
         .send_notification("initialized", serde_json::json!({}))
         .await
@@ -374,7 +377,9 @@ async fn execute_http_request(
             })?,
         )
         .await?;
-    wait_for_response(server, response_id).await
+    wait_for_response(server, response_id)
+        .await
+        .with_context(|| format!("Cloudflare affinity HTTP request {request_id} should return"))
 }
 
 async fn wait_for_response<T>(

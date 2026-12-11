@@ -21,6 +21,7 @@ class SourceBuildOutputs:
     bwrap_bin: Path | None
     codex_command_runner_bin: Path | None
     codex_windows_sandbox_setup_bin: Path | None
+    codex_fs_helper_bin: Path | None
 
 
 def build_source_binaries(
@@ -34,12 +35,14 @@ def build_source_binaries(
     bwrap_bin: Path | None,
     codex_command_runner_bin: Path | None,
     codex_windows_sandbox_setup_bin: Path | None,
+    codex_fs_helper_bin: Path | None,
 ) -> SourceBuildOutputs:
     validate_prebuilt_resource_inputs(
         spec,
         bwrap_bin=bwrap_bin,
         codex_command_runner_bin=codex_command_runner_bin,
         codex_windows_sandbox_setup_bin=codex_windows_sandbox_setup_bin,
+        codex_fs_helper_bin=codex_fs_helper_bin,
     )
     binaries = source_binaries_for_target(
         spec,
@@ -50,6 +53,7 @@ def build_source_binaries(
         build_codex_command_runner=spec.is_windows and codex_command_runner_bin is None,
         build_codex_windows_sandbox_setup=spec.is_windows
         and codex_windows_sandbox_setup_bin is None,
+        build_codex_fs_helper=spec.is_windows and codex_fs_helper_bin is None,
     )
     if binaries:
         cmd = [
@@ -100,6 +104,10 @@ def build_source_binaries(
             codex_windows_sandbox_setup_bin,
             output_dir / "codex-windows-sandbox-setup.exe" if spec.is_windows else None,
         ),
+        codex_fs_helper_bin=resolve_output_path(
+            codex_fs_helper_bin,
+            output_dir / "codex-fs-helper.exe" if spec.is_windows else None,
+        ),
     )
     validate_source_outputs(outputs)
     return outputs
@@ -114,6 +122,7 @@ def source_binaries_for_target(
     build_bwrap: bool,
     build_codex_command_runner: bool,
     build_codex_windows_sandbox_setup: bool,
+    build_codex_fs_helper: bool,
 ) -> list[str]:
     binaries = []
     if build_entrypoint:
@@ -126,6 +135,8 @@ def source_binaries_for_target(
         binaries.append("codex-command-runner")
     if build_codex_windows_sandbox_setup:
         binaries.append("codex-windows-sandbox-setup")
+    if build_codex_fs_helper:
+        binaries.append("codex-fs-helper")
     return binaries
 
 
@@ -135,6 +146,7 @@ def validate_prebuilt_resource_inputs(
     bwrap_bin: Path | None,
     codex_command_runner_bin: Path | None,
     codex_windows_sandbox_setup_bin: Path | None,
+    codex_fs_helper_bin: Path | None,
 ) -> None:
     if bwrap_bin is not None and not spec.is_linux:
         raise RuntimeError("--bwrap-bin is only supported for Linux targets.")
@@ -145,6 +157,10 @@ def validate_prebuilt_resource_inputs(
     if codex_windows_sandbox_setup_bin is not None and not spec.is_windows:
         raise RuntimeError(
             "--codex-windows-sandbox-setup-bin is only supported for Windows targets."
+        )
+    if codex_fs_helper_bin is not None and not spec.is_windows:
+        raise RuntimeError(
+            "--codex-fs-helper-bin is only supported for Windows targets."
         )
 
 
@@ -189,6 +205,7 @@ def validate_source_outputs(outputs: SourceBuildOutputs) -> None:
         outputs.bwrap_bin,
         outputs.codex_command_runner_bin,
         outputs.codex_windows_sandbox_setup_bin,
+        outputs.codex_fs_helper_bin,
     ]:
         if path is not None and not path.is_file():
             raise RuntimeError(f"cargo build did not produce expected binary: {path}")

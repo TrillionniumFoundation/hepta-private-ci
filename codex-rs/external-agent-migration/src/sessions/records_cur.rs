@@ -97,7 +97,14 @@ pub(super) fn read_session_import(
 ) -> io::Result<ParsedSessionImport> {
     let file = File::open(path)?;
     let fallback_timestamp = fallback_cwd.and_then(|_| file_modified_at_seconds(&file));
-    let mut reader = BufReader::new(file);
+    parse_session_import(BufReader::new(file), fallback_cwd, fallback_timestamp)
+}
+
+pub(super) fn parse_session_import(
+    mut reader: impl BufRead,
+    fallback_cwd: Option<&Path>,
+    fallback_timestamp: Option<i64>,
+) -> io::Result<ParsedSessionImport> {
     let mut cwd = None;
     let mut messages = Vec::new();
     let mut line = String::new();

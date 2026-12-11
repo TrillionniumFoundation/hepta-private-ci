@@ -30,6 +30,8 @@ use tracing::debug;
 use tracing::instrument::WithSubscriber;
 
 use crate::ProcessId;
+use crate::authorized_read_error::AuthorizedReadFailure;
+use crate::authorized_read_error::AuthorizedReadRpcError;
 use crate::client::http_client::response_body_stream::MAX_QUEUED_HTTP_BODY_BYTES;
 use crate::client::http_client::response_body_stream::QueuedHttpBodyDelta;
 use crate::client_api::ExecServerClientConnectOptions;
@@ -880,6 +882,21 @@ impl ExecServerClient {
         self.call(FS_READ_FILE_AUTHORIZED_METHOD, &params).await
     }
 
+    pub(crate) async fn fs_read_file_authorized_classified(
+        &self,
+        params: FsReadFileAuthorizedParams,
+    ) -> Result<FsReadFileResponse, AuthorizedReadRpcError> {
+        let rpc_client = self
+            .rpc_client()
+            .await
+            .map_err(AuthorizedReadRpcError::unclassified)?;
+        map_authorized_read_rpc_result(
+            rpc_client
+                .call(FS_READ_FILE_AUTHORIZED_METHOD, &params)
+                .await,
+        )
+    }
+
     pub async fn fs_open(&self, params: FsOpenParams) -> Result<FsOpenResponse, ExecServerError> {
         self.call(FS_OPEN_METHOD, &params).await
     }
@@ -1192,6 +1209,16 @@ impl ExecServerClient {
         let rpc_client = self.inner.rpc_client().await?;
         map_rpc_call_result(rpc_client.call_for_cleanup(method, params).await)
     }
+}
+
+fn map_authorized_read_rpc_result<T>(
+    result: Result<T, RpcCallError>,
+) -> Result<T, AuthorizedReadRpcError> {
+    let failure = match &result {
+        Err(RpcCallError::Server(error)) => AuthorizedReadFailure::from_rpc_error(error),
+        _ => None,
+    };
+    map_rpc_call_result(result).map_err(|error| AuthorizedReadRpcError { failure, error })
 }
 
 fn map_rpc_call_result<T>(result: Result<T, RpcCallError>) -> Result<T, ExecServerError> {
@@ -1714,6 +1741,57 @@ async fn handle_server_notification(
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn authorized_read_call_preserves_only_recognized_metadata_and_transport_behavior() {
+        use super::AuthorizedReadFailure;
+        use super::RpcCallError;
+        use super::map_authorized_read_rpc_result;
+
+        let failure = AuthorizedReadFailure::BoundExceeded;
+        let error =
+            map_authorized_read_rpc_result::<()>(Err(RpcCallError::Server(failure.rpc_error())))
+                .expect_err("typed server error");
+        assert_eq!(error.failure, Some(failure));
+        let error = map_authorized_read_rpc_result::<()>(Err(RpcCallError::Closed))
+            .expect_err("closed transport");
+        assert_eq!(error.failure, None);
+        assert!(matches!(
+            error.error,
+            super::ExecServerError::Disconnected(_)
+        ));
+        assert!(map_authorized_read_rpc_result(Ok(())).is_ok());
+    }
+
+    #[test]
+    fn authorized_read_call_does_not_classify_old_or_unrecognized_peer_errors() {
+        for data in [
+            None,
+            Some(
+                serde_json::json!({"method": "fs/readFileAuthorized", "version": 2, "kind": "permissionDenied"}),
+            ),
+            Some(
+                serde_json::json!({"method": "fs/readFileAuthorized", "version": 1, "kind": "unknown"}),
+            ),
+            Some(
+                serde_json::json!({"method": "fs/readFileAuthorized", "version": 1, "kind": "boundExceeded"}),
+            ),
+        ] {
+            let error = super::map_authorized_read_rpc_result::<()>(Err(
+                super::RpcCallError::Server(codex_exec_server_protocol::JSONRPCErrorError {
+                    code: -32600,
+                    message: "secret peer detail".to_string(),
+                    data,
+                }),
+            ))
+            .expect_err("unrecognized metadata remains an error");
+            assert_eq!(error.failure, None);
+            assert!(matches!(
+                error.error,
+                super::ExecServerError::Server { code: -32600, .. }
+            ));
+        }
+    }
+
     use codex_exec_server_protocol::JSONRPCMessage;
     use codex_exec_server_protocol::JSONRPCNotification;
     use codex_exec_server_protocol::JSONRPCResponse;
@@ -2075,26 +2153,42 @@ mod tests {
 
     #[cfg(windows)]
     #[tokio::test]
-    async fn connect_stdio_command_initializes_json_rpc_client_on_windows() {
+    async fn connect_stdio_command_initializes_json_rpc_client_on_windows() -> anyhow::Result<()> {
+        let tempdir = tempfile::tempdir()?;
+        // Keep the one-second handshake independent of PowerShell startup. The
+        // final read keeps this real stdio peer alive until the client closes it.
+        std::fs::write(
+            tempdir.path().join("stdio-server.cmd"),
+            concat!(
+                "@echo off\r\n",
+                "set /p _initialize=\r\n",
+                "echo {\"id\":1,\"result\":{\"sessionId\":\"stdio-test\"}}\r\n",
+                "set /p _initialized=\r\n",
+                "set /p _keepalive=\r\n",
+            ),
+        )?;
         let client = ExecServerClient::connect_stdio_command(StdioExecServerConnectArgs {
             command: StdioExecServerCommand {
-                program: "powershell".to_string(),
+                program: "cmd.exe".to_string(),
                 args: vec![
-                    "-NoProfile".to_string(),
-                    "-Command".to_string(),
-                    "$null = [Console]::In.ReadLine(); [Console]::Out.WriteLine('{\"id\":1,\"result\":{\"sessionId\":\"stdio-test\"}}'); $null = [Console]::In.ReadLine(); Start-Sleep -Seconds 60".to_string(),
+                    "/D".to_string(),
+                    "/Q".to_string(),
+                    "/C".to_string(),
+                    "stdio-server.cmd".to_string(),
                 ],
                 env: HashMap::new(),
-                cwd: None,
+                cwd: Some(tempdir.path().to_path_buf()),
             },
             client_name: "stdio-test-client".to_string(),
-            initialize_timeout: Duration::from_secs(1),
+            // A cold PowerShell process can take longer than one second to start.
+            initialize_timeout: super::INITIALIZE_TIMEOUT,
             resume_session_id: None,
         })
         .await
         .expect("stdio client should connect");
 
         assert_eq!(client.session_id().as_deref(), Some("stdio-test"));
+        Ok(())
     }
 
     #[cfg(unix)]

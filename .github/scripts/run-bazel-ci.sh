@@ -52,7 +52,9 @@ if [[ -n "${BAZEL_OUTPUT_USER_ROOT:-}" ]]; then
 fi
 
 run_bazel() (
-  if [[ "${RUNNER_OS:-}" == "Windows" ]]; then
+  # CI tests can select a different platform's configuration on this host.
+  # Use the native transport for an MSYS shell regardless of that selection.
+  if [[ "${RUNNER_OS:-}" == "Windows" || "${OSTYPE:-}" == msys* ]]; then
     # Bash writes its full array without spawning a native process with that
     # array. A large target roster can exceed Windows' native argv limit before
     # Python or Bazel starts; only the transport path crosses this boundary.
@@ -95,6 +97,13 @@ case "${RUNNER_OS:-}" in
     ;;
 esac
 
+if [[ "${GITHUB_REPOSITORY:-}" == TrillionniumFoundation/hepta-private-ci &&
+      ( "${RUNNER_OS:-}" == "Linux" || "${RUNNER_OS:-}" == "macOS" ) ]]; then
+  # The pinned RBE images cannot be pulled by this repository. Preserve the
+  # target and test policies, using BuildBuddy for cache and reporting only.
+  ci_config="${ci_config}-native"
+fi
+
 print_bazel_test_log_tails() {
   local console_log="$1"
   local testlogs_dir
@@ -134,9 +143,9 @@ print_bazel_test_log_tails() {
   while IFS= read -r target; do
     failed_targets+=("$target")
   done < <(
-    grep -E '^(FAIL: //|ERROR: .* Testing //)' "$console_log" \
-      | sed -E 's#^FAIL: (//[^ ]+).*#\1#; s#^ERROR: .* Testing (//[^ ]+) failed:.*#\1#' \
-      | sort -u
+    sed -nE 's#^(FAIL|TIMEOUT): (//[^[:space:]]+).*#\2#p;
+        s#^ERROR: .* Testing (//[^[:space:]]+) failed:.*#\1#p;
+        s#^[[:space:]]*(//[^[:space:]]+)[[:space:]]+(\(cached\)[[:space:]]+)?(FAILED|TIMEOUT)([[:space:]].*)?$#\1#p' "$console_log" | sort -u
   )
 
   if [[ ${#failed_targets[@]} -eq 0 ]]; then
@@ -149,11 +158,30 @@ print_bazel_test_log_tails() {
     rel_path="${rel_path/://}"
     local test_log="${testlogs_dir}/${rel_path}/test.log"
     local reported_test_log
-    reported_test_log="$(grep -F "FAIL: ${target} " "$console_log" | sed -nE 's#.* \(see (.*[\\/]test\.log)\).*#\1#p' | head -n 1 || true)"
-    if [[ -n "$reported_test_log" ]]; then
-      reported_test_log="${reported_test_log//\\//}"
-      test_log="$reported_test_log"
-    fi
+    reported_test_log="$(awk -v target="$target" '
+      {
+        path_line = $0
+        gsub(/\\/, "/", path_line)
+      }
+      ($1 == "FAIL:" || $1 == "TIMEOUT:") && $2 == target &&
+        match(path_line, / [(]see .*\/test[.]log[)]/) {
+          print substr($0, RSTART + 6, RLENGTH - 7)
+          exit
+      }
+      summary && path_line ~ /^[[:space:]]+[^[:space:]].*\/test[.]log[[:space:]]*$/ {
+        sub(/^[[:space:]]+/, "")
+        sub(/[[:space:]]+$/, "")
+        print
+        exit
+      }
+      { summary = $1 == target && ($2 == "FAILED" || $2 == "TIMEOUT" ||
+                    ($2 == "(cached)" && ($3 == "FAILED" || $3 == "TIMEOUT"))) }
+    ' "$console_log")"
+    reported_test_log="${reported_test_log//\\//}"
+    case "$reported_test_log" in
+      *"/../"* | *"/./"*) ;;
+      *"/$rel_path/test.log" | *"/$rel_path/"*"/test.log") test_log="$reported_test_log" ;;
+    esac
 
     echo "::group::Bazel test log tail for ${target}"
     if [[ -f "$test_log" ]]; then
@@ -318,6 +346,31 @@ if [[ "${RUNNER_OS:-}" == "Windows" && $windows_cross_compile -eq 1 && -z "${BUI
   post_config_bazel_args+=(--jobs=8)
 fi
 
+# Bazel's default 800 remote jobs can exhaust native threads on a hosted Mac
+# during release-build cache lookups as well as before a full test run.
+default_jobs=""
+if [[ "$ci_config" == *-native ]]; then
+  default_jobs=HOST_CPUS
+elif [[ "$ci_config" == "ci-macos" && -n "${BUILDBUDDY_API_KEY:-}" &&
+      ( "${bazel_args[0]}" == "build" ||
+        ( "${bazel_args[0]}" == "test" && " ${bazel_targets[*]} " == *" //... "* ) ) ]]; then
+  default_jobs=128
+fi
+if [[ -n "$default_jobs" ]]; then
+  has_jobs_override=0
+  for arg in "${bazel_args[@]}"; do
+    case "$arg" in
+      --jobs|--jobs=*|-j|-j[0-9]*)
+        has_jobs_override=1
+        break
+        ;;
+    esac
+  done
+  if [[ $has_jobs_override -eq 0 ]]; then
+    post_config_bazel_args+=("--jobs=$default_jobs")
+  fi
+fi
+
 if [[ -n "${BAZEL_REPO_CONTENTS_CACHE:-}" ]]; then
   # Windows self-hosted runners can run multiple Bazel jobs concurrently. Give
   # each job its own repo contents cache so they do not fight over the shared
@@ -415,7 +468,9 @@ trap 'rm -f "$bazel_console_log"' EXIT
 bazel_run_args=(
   "${bazel_args[@]}"
 )
-if [[ -n "${BUILDBUDDY_API_KEY:-}" ]]; then
+if [[ "$ci_config" == *-native && -n "${BUILDBUDDY_API_KEY:-}" ]]; then
+  echo "Using native Bazel execution with BuildBuddy caching."
+elif [[ -n "${BUILDBUDDY_API_KEY:-}" ]]; then
   echo "BuildBuddy API key is available; using remote Bazel configuration."
 else
   echo "BuildBuddy API key is not available; using local Bazel configuration."

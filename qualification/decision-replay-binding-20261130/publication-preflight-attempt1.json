@@ -1,0 +1,19 @@
+{
+  "audit_recorded": true,
+  "job_id": "1a22a27edce-ffbe-6203",
+  "stderr": {
+    "eof": true,
+    "next_offset": 210,
+    "offset": 0,
+    "size": 210,
+    "text": "Traceback (most recent call last):\n  File \"<string>\", line 11, in <module>\n    assert head=='a679b4e66d102b004f54533893b50f3fa1d55a00'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "stdout": {
+    "eof": true,
+    "next_offset": 0,
+    "offset": 0,
+    "size": 0,
+    "text": ""
+  },
+  "explanation": "The first bundle attempt asserted the active native repository HEAD was still a679. A separate owner's new commit had advanced it, so packaging stopped before any GitHub mutation. The retry reads immutable a679 Git objects explicitly and still verifies every GitHub preimage."
+}

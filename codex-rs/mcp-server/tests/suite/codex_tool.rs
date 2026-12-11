@@ -28,6 +28,7 @@ use wiremock::ResponseTemplate;
 use wiremock::matchers::method;
 use wiremock::matchers::path;
 
+use core_test_support::fs_wait;
 use core_test_support::skip_if_no_network;
 use mcp_test_support::McpProcess;
 use mcp_test_support::create_apply_patch_sse_response;
@@ -145,7 +146,9 @@ async fn exec_command_approval_triggers_elicitation() -> anyhow::Result<()> {
         )?)
     );
 
-    // Accept the `git init` request by responding to the elicitation.
+    assert!(!created_file.exists(), "command ran before approval");
+
+    // Approve the file-creation command by responding to the elicitation.
     mcp_process
         .send_response(
             elicitation_request_id,
@@ -190,7 +193,10 @@ async fn exec_command_approval_triggers_elicitation() -> anyhow::Result<()> {
         codex_response
     );
 
-    assert!(created_file.is_file(), "created file should exist");
+    // The mock can finish the turn after exec_command yields a live process,
+    // before that approved process has created the file.
+    let created_file = fs_wait::wait_for_path_exists(created_file, DEFAULT_READ_TIMEOUT).await?;
+    assert!(created_file.is_file(), "created path should be a file");
 
     Ok(())
 }

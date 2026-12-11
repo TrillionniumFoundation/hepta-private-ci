@@ -63,6 +63,42 @@ impl CurrentMemoryRetrievalContext for SwitchingContext {
     }
 }
 
+struct MutatingOwnerContext {
+    owner: AgentId,
+    store: CognitiveStore,
+    context: RetrievalExecutionContextV1,
+    mutate_on_call: usize,
+    calls: AtomicUsize,
+}
+
+impl CurrentMemoryRetrievalContext for MutatingOwnerContext {
+    fn current(
+        &self,
+        owner: &AgentId,
+        body_generation: u64,
+    ) -> Result<RetrievalExecutionContextV1, String> {
+        if owner != &self.owner || body_generation != 1 {
+            return Err("wrong retrieval host identity".to_string());
+        }
+        if self.calls.fetch_add(1, Ordering::SeqCst) == self.mutate_on_call {
+            tokio::runtime::Handle::current()
+                .block_on(self.store.append_source(
+                    &CognitiveAccess::agent_private(owner.clone()),
+                    &SourceDraft {
+                        scope: CognitiveScope::AgentPrivate,
+                        kind: LedgerSourceKind::ExplicitMemoryDirective,
+                        event_key: "source-during-context-validation".to_string(),
+                        content:
+                            b"owner source changed during external context validation".to_vec(),
+                        observed_at_unix_seconds: 100,
+                    },
+                ))
+                .map_err(|error| error.to_string())?;
+        }
+        Ok(self.context.clone())
+    }
+}
+
 async fn fixture(
     suffix: u16,
 ) -> (
@@ -75,6 +111,9 @@ async fn fixture(
     let temp = tempfile::tempdir().unwrap();
     let fleet = temp.path().join("fleet");
     std::fs::create_dir_all(&fleet).unwrap();
+    // The macOS TMPDIR may contain /var -> /private/var indirection.
+    // Resolve the fixture parent; production canonical-path checks remain strict.
+    let fleet = std::fs::canonicalize(&fleet).unwrap();
     let owner = AgentId::parse(format!("00000000-0000-4000-8000-{suffix:012}")).unwrap();
     let layout = HeptaFleetRoot::parse(fleet).unwrap().layout().agent(&owner);
     let store = CognitiveStore::open(&layout).await.unwrap();
@@ -255,6 +294,7 @@ async fn final_use_revalidation_rejects_changed_hnmf_context() {
         .await
         .unwrap();
     let accepted = crate::cognitive_context::revalidate_with_retrieval_context(
+        crate::cognitive_context::test_context_plans(),
         &store,
         &owner,
         &snapshot.snapshot_digest,
@@ -280,6 +320,7 @@ async fn final_use_revalidation_rejects_changed_hnmf_context() {
         calls: Arc::new(AtomicUsize::new(0)),
     });
     let rejected = crate::cognitive_context::revalidate_with_retrieval_context(
+        crate::cognitive_context::test_context_plans(),
         &store,
         &owner,
         &snapshot.snapshot_digest,
@@ -298,4 +339,96 @@ async fn final_use_revalidation_rejects_changed_hnmf_context() {
             codex_hepta_memory::CognitiveStoreError::Conflict(_)
         ))
     ));
+}
+
+#[tokio::test]
+async fn owner_drift_during_hnmf_publication_validation_fails_closed() {
+    let (_temp, store, owner, context, _) = fixture(134).await;
+    let provider: Arc<dyn CurrentMemoryRetrievalContext> = Arc::new(MutatingOwnerContext {
+        owner: owner.clone(),
+        store: store.clone(),
+        context,
+        mutate_on_call: 1,
+        calls: AtomicUsize::new(0),
+    });
+    let result =
+        read_with_retrieval_context(&store, &owner, 1, "lemon", 4, None, Some(&provider)).await;
+    assert!(
+        matches!(
+            &result,
+            Err(CognitiveContextError::Store(
+                codex_hepta_memory::CognitiveStoreError::Conflict(_)
+            ))
+        ),
+        "owner drift must fail publication: {result:?}"
+    );
+}
+
+#[tokio::test]
+async fn owner_drift_during_hnmf_final_use_validation_fails_closed() {
+    let (_temp, store, owner, context, _) = fixture(135).await;
+    let stable: Arc<dyn CurrentMemoryRetrievalContext> = Arc::new(SwitchingContext {
+        owner: owner.clone(),
+        generation: 1,
+        first: context.clone(),
+        later: context.clone(),
+        switch_after_first: false,
+        calls: Arc::new(AtomicUsize::new(0)),
+    });
+    let response = read_with_retrieval_context(&store, &owner, 1, "lemon", 4, None, Some(&stable))
+        .await
+        .unwrap();
+    let mutating: Arc<dyn CurrentMemoryRetrievalContext> = Arc::new(MutatingOwnerContext {
+        owner: owner.clone(),
+        store: store.clone(),
+        context,
+        mutate_on_call: 1,
+        calls: AtomicUsize::new(0),
+    });
+    let result = crate::cognitive_context::revalidate_with_retrieval_context(
+        crate::cognitive_context::test_context_plans(),
+        &store,
+        &owner,
+        &response.snapshot_digest,
+        &response.read_digest,
+        response.omitted_records,
+        &response.items,
+        response.plan.as_ref(),
+        None,
+        1,
+        Some(&mutating),
+    )
+    .await;
+    assert!(
+        matches!(
+            &result,
+            Err(CognitiveContextError::Store(
+                codex_hepta_memory::CognitiveStoreError::Conflict(_)
+            ))
+        ),
+        "owner drift must fail final use: {result:?}"
+    );
+}
+
+#[tokio::test]
+async fn owner_drift_during_hnmf_wrapper_validation_fails_closed() {
+    let (_temp, store, owner, context, _) = fixture(136).await;
+    let provider: Arc<dyn CurrentMemoryRetrievalContext> = Arc::new(MutatingOwnerContext {
+        owner: owner.clone(),
+        store: store.clone(),
+        context,
+        mutate_on_call: 2,
+        calls: AtomicUsize::new(0),
+    });
+    let result =
+        read_with_retrieval_context(&store, &owner, 1, "lemon", 4, None, Some(&provider)).await;
+    assert!(
+        matches!(
+            &result,
+            Err(CognitiveContextError::Store(
+                codex_hepta_memory::CognitiveStoreError::Conflict(_)
+            ))
+        ),
+        "owner drift must fail publication: {result:?}"
+    );
 }

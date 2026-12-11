@@ -1,0 +1,80 @@
+{
+  "argv": [
+    "/home/qian-qi/.cargo/bin/just",
+    "test",
+    "-p",
+    "codex-http-client",
+    "--lib",
+    "protocol_alert_survives_a_large_client_hello_without_tcp_reset",
+    "--locked",
+    "--offline"
+  ],
+  "cwd": "/home/qian-qi/work/tls-alert-fixture-3346/repo/codex-rs",
+  "started_unix": 1796009457.137104,
+  "source": {
+    "base": "e82fc1b599618b0922f7950dd820180f3eda03e2",
+    "production_unchanged": true,
+    "original_tls_fixture_sha256": "41c1caf8ea03ac2b1a350cf8d03ae0ce91e4723f7ad043d723a7ae9ea788782f",
+    "files": [
+      {
+        "path": "codex-rs/http-client/src/route_aware_tls_fallback_tests.rs",
+        "bytes": 19907,
+        "sha256": "118597ce48530eaaf1c6700a3c604547c57ea362d4bf0d9a748733ae744aed74"
+      },
+      {
+        "path": "codex-rs/http-client/src/route_aware_tls_alert_drain_tests.rs",
+        "bytes": 1692,
+        "sha256": "863231fe003b1564474f2f3aeb7481fb2f27a1a14ef83efb5b13657a4c4c768d"
+      }
+    ]
+  },
+  "fresh_target": "/home/qian-qi/work/tls-alert-fixture-3346/target",
+  "ended_unix": 1796009512.397572,
+  "exit_code": 100,
+  "source_unchanged": true,
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "bytes": 13928,
+    "sha256": "fb4e3c45db417ac7bc14cdc51160fea4b462c19792f4deb7ab5645a91f889bbf"
+  },
+  "summary": [
+    "        route_aware_client_pool::tls_fallback_tests::alert_drain_tests::protocol_alert_survives_a_large_client_hello_without_tcp_reset",
+    "",
+    "    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 83 filtered out; finished in 0.01s",
+    "",
+    "  stderr \u2500\u2500\u2500",
+    "",
+    "    thread 'route_aware_client_pool::tls_fallback_tests::alert_drain_tests::protocol_alert_survives_a_large_client_hello_without_tcp_reset' (3657937) panicked at http-client/src/route_aware_tls_alert_drain_tests.rs:40:5:",
+    "    the fixture must deliver a TLS alert and clean EOF, not a TCP reset: Err(Os { code: 104, kind: ConnectionReset, message: \"Connection reset by peer\" })",
+    "    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+    "",
+    "   RETRY 2/2 [         ] codex-http-client route_aware_client_pool::tls_fallback_tests::alert_drain_tests::protocol_alert_survives_a_large_client_hello_without_tcp_reset",
+    "  TRY 2 FAIL [   0.012s] codex-http-client route_aware_client_pool::tls_fallback_tests::alert_drain_tests::protocol_alert_survives_a_large_client_hello_without_tcp_reset",
+    "  stdout \u2500\u2500\u2500",
+    "",
+    "    running 1 test",
+    "    test route_aware_client_pool::tls_fallback_tests::alert_drain_tests::protocol_alert_survives_a_large_client_hello_without_tcp_reset ... FAILED",
+    "",
+    "    failures:",
+    "",
+    "    failures:",
+    "        route_aware_client_pool::tls_fallback_tests::alert_drain_tests::protocol_alert_survives_a_large_client_hello_without_tcp_reset",
+    "",
+    "    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 83 filtered out; finished in 0.01s",
+    "",
+    "  stderr \u2500\u2500\u2500",
+    "",
+    "    thread 'route_aware_client_pool::tls_fallback_tests::alert_drain_tests::protocol_alert_survives_a_large_client_hello_without_tcp_reset' (3657940) panicked at http-client/src/route_aware_tls_alert_drain_tests.rs:40:5:",
+    "    the fixture must deliver a TLS alert and clean EOF, not a TCP reset: Err(Os { code: 104, kind: ConnectionReset, message: \"Connection reset by peer\" })",
+    "    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+    "",
+    "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+    "     Summary [   0.026s] 1 test run: 0 passed, 1 failed, 83 skipped",
+    "  TRY 2 FAIL [   0.012s] codex-http-client route_aware_client_pool::tls_fallback_tests::alert_drain_tests::protocol_alert_survives_a_large_client_hello_without_tcp_reset",
+    "error: test run failed",
+    "error: recipe `test` failed on line 89 with exit code 100"
+  ]
+}

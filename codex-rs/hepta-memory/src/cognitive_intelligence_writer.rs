@@ -27,6 +27,18 @@ use crate::StableMemoryId;
 use crate::cognitive_store::unavailable;
 use crate::framing::frame_part;
 
+#[path = "cognitive_fact_digest_batch.rs"]
+mod fact_digest_batch;
+
+#[path = "cognitive_canonical_identity_memo.rs"]
+mod canonical_identity_memo;
+
+#[path = "cognitive_fact_set_digest.rs"]
+mod fact_set_digest;
+
+use fact_set_digest::FactSetDigestParts;
+use fact_set_digest::fact_set_digest_from_parts;
+
 const EXTRACTOR_CONTRACT: &str = "structured_cognitive_kg_v1";
 pub(crate) const LEGACY_ZERO_FACT_CONTRACT: &str = "legacy_memory_api_zero_v1";
 const MAX_ENTITIES: usize = 64;
@@ -61,6 +73,11 @@ pub(crate) struct CanonicalFactSet {
     pub(crate) digest: Sha256Digest,
     pub(crate) entities: Vec<CanonicalEntityFact>,
     pub(crate) relations: Vec<CanonicalRelationFact>,
+}
+
+pub(crate) struct CorrectionTarget<'a> {
+    pub(crate) memory_id: &'a StableMemoryId,
+    pub(crate) expected_revision: u64,
 }
 
 impl CognitiveStore {
@@ -142,8 +159,10 @@ impl CognitiveStore {
             .correct_with_kg_tx(
                 &mut transaction,
                 access,
-                memory_id,
-                expected_revision,
+                CorrectionTarget {
+                    memory_id,
+                    expected_revision,
+                },
                 source,
                 draft,
                 facts,
@@ -153,12 +172,15 @@ impl CognitiveStore {
         Ok(receipt)
     }
 
+    #[allow(
+        clippy::too_many_arguments,
+        reason = "the caller-owned SQLite transaction and exact correction binding stay explicit at the atomic owner boundary"
+    )]
     pub(crate) async fn correct_with_kg_tx(
         &self,
         transaction: &mut Transaction<'_, Sqlite>,
         access: &CognitiveAccess,
-        memory_id: &StableMemoryId,
-        expected_revision: u64,
+        target: CorrectionTarget<'_>,
         source: &SourceDraft,
         draft: &MemoryRevisionDraft,
         facts: &KgFactSetDraft,
@@ -179,8 +201,8 @@ impl CognitiveStore {
             .revise_memory_revision_tx(
                 transaction,
                 access,
-                memory_id,
-                expected_revision,
+                target.memory_id,
+                target.expected_revision,
                 &bound_draft,
             )
             .await?;
@@ -481,32 +503,23 @@ pub(crate) async fn verify_revision_fact_digests(
     pool: &SqlitePool,
     owner: &codex_hepta_contracts::AgentId,
 ) -> Result<(), CognitiveStoreError> {
-    let rows = sqlx::query(
-        "SELECT s.memory_id, s.memory_revision, s.extractor_contract,
-                s.fact_set_sha256, s.source_id, s.source_revision,
-                s.entity_count, s.relation_count, m.content_sha256,
-                m.scope_kind, m.workspace_sha256
-         FROM kg_revision_fact_sets s
-         JOIN memory_revisions m
-           ON m.memory_id = s.memory_id AND m.revision = s.memory_revision
-         WHERE m.owner_agent_id = ?
-         ORDER BY s.memory_id, s.memory_revision",
-    )
-    .bind(owner.as_str())
-    .fetch_all(pool)
-    .await
-    .map_err(unavailable)?;
-    for row in rows {
-        let extractor_contract: String = row.try_get("extractor_contract").map_err(unavailable)?;
+    let mut reader = fact_digest_batch::FactDigestReader::new(pool, owner).await?;
+    let mut expected_ids = canonical_identity_memo::ExpectedIdentities::default();
+    #[cfg(test)]
+    let mut canonical_elapsed = std::time::Duration::ZERO;
+    while let Some((row, entity_rows, relation_rows)) = reader.next().await? {
+        #[cfg(test)]
+        let verify_started = std::time::Instant::now();
+        let extractor_contract: &str = row.try_get("extractor_contract").map_err(unavailable)?;
         if extractor_contract == "legacy_pre_g3_empty_v1" {
             continue;
         }
-        let memory_id: String = row.try_get("memory_id").map_err(unavailable)?;
+        let memory_id: &str = row.try_get("memory_id").map_err(unavailable)?;
         let memory_revision_i64: i64 = row.try_get("memory_revision").map_err(unavailable)?;
         let memory_revision = u64::try_from(memory_revision_i64).map_err(|_| {
             CognitiveStoreError::Corrupt("negative KG fact-set memory revision".to_string())
         })?;
-        let source_id: String = row.try_get("source_id").map_err(unavailable)?;
+        let source_id: &str = row.try_get("source_id").map_err(unavailable)?;
         let source_revision_i64: i64 = row.try_get("source_revision").map_err(unavailable)?;
         let source_revision = u64::try_from(source_revision_i64).map_err(|_| {
             CognitiveStoreError::Corrupt("negative KG fact-set source revision".to_string())
@@ -516,36 +529,23 @@ pub(crate) async fn verify_revision_fact_digests(
             row.try_get("workspace_sha256").map_err(unavailable)?,
         )
         .map_err(CognitiveStoreError::Corrupt)?;
-        let entity_rows = sqlx::query(
-            "SELECT entity_key, canonical_entity_id, entity_type, label,
-                    source_id, source_revision
-             FROM kg_revision_entities
-             WHERE memory_id = ? AND memory_revision = ?
-             ORDER BY entity_key",
-        )
-        .bind(&memory_id)
-        .bind(memory_revision_i64)
-        .fetch_all(pool)
-        .await
-        .map_err(unavailable)?;
         let declared_entities: i64 = row.try_get("entity_count").map_err(unavailable)?;
         if declared_entities != to_i64_len(entity_rows.len(), "entity count")? {
             return Err(CognitiveStoreError::Corrupt(
                 "KG fact-set entity count changed after publication".to_string(),
             ));
         }
-        let mut entities = Vec::with_capacity(entity_rows.len());
-        for entity in entity_rows {
-            let key: String = entity.try_get("entity_key").map_err(unavailable)?;
-            let canonical_id: String =
-                entity.try_get("canonical_entity_id").map_err(unavailable)?;
-            if canonical_id != canonical_entity_id(owner, &scope, &key) {
+        let mut entities: Vec<[&str; 4]> = Vec::with_capacity(entity_rows.len());
+        for entity in &entity_rows {
+            let key: &str = entity.try_get("entity_key").map_err(unavailable)?;
+            let canonical_id: &str = entity.try_get("canonical_entity_id").map_err(unavailable)?;
+            if !expected_ids.entity_matches(owner, &scope, key, canonical_id) {
                 return Err(CognitiveStoreError::Corrupt(
                     "stored KG entity identity failed canonical recomputation".to_string(),
                 ));
             }
             if entity
-                .try_get::<String, _>("source_id")
+                .try_get::<&str, _>("source_id")
                 .map_err(unavailable)?
                 != source_id
                 || entity
@@ -557,59 +557,43 @@ pub(crate) async fn verify_revision_fact_digests(
                     "KG entity fact does not bind the fact-set citation".to_string(),
                 ));
             }
-            entities.push(CanonicalEntityFact {
+            entities.push([
                 key,
-                canonical_entity_id: canonical_id,
-                entity_type: entity.try_get("entity_type").map_err(unavailable)?,
-                label: entity.try_get("label").map_err(unavailable)?,
-            });
+                canonical_id,
+                entity.try_get("entity_type").map_err(unavailable)?,
+                entity.try_get("label").map_err(unavailable)?,
+            ]);
         }
-        let relation_rows = sqlx::query(
-            "SELECT relation_key, canonical_relation_id, from_entity_key,
-                    from_canonical_entity_id, to_entity_key,
-                    to_canonical_entity_id, relation, source_id, source_revision
-             FROM kg_revision_relations
-             WHERE memory_id = ? AND memory_revision = ?
-             ORDER BY relation_key",
-        )
-        .bind(&memory_id)
-        .bind(memory_revision_i64)
-        .fetch_all(pool)
-        .await
-        .map_err(unavailable)?;
         let declared_relations: i64 = row.try_get("relation_count").map_err(unavailable)?;
         if declared_relations != to_i64_len(relation_rows.len(), "relation count")? {
             return Err(CognitiveStoreError::Corrupt(
                 "KG fact-set relation count changed after publication".to_string(),
             ));
         }
-        let mut relations = Vec::with_capacity(relation_rows.len());
-        for relation_row in relation_rows {
-            let from_canonical_entity_id: String = relation_row
+        let mut relations: Vec<[&str; 7]> = Vec::with_capacity(relation_rows.len());
+        for relation_row in &relation_rows {
+            let from_canonical_entity_id: &str = relation_row
                 .try_get("from_canonical_entity_id")
                 .map_err(unavailable)?;
-            let to_canonical_entity_id: String = relation_row
+            let to_canonical_entity_id: &str = relation_row
                 .try_get("to_canonical_entity_id")
                 .map_err(unavailable)?;
-            let relation: String = relation_row.try_get("relation").map_err(unavailable)?;
-            let canonical_id: String = relation_row
+            let relation: &str = relation_row.try_get("relation").map_err(unavailable)?;
+            let canonical_id: &str = relation_row
                 .try_get("canonical_relation_id")
                 .map_err(unavailable)?;
-            if canonical_id
-                != canonical_relation_id(
-                    owner,
-                    &scope,
-                    &from_canonical_entity_id,
-                    &relation,
-                    &to_canonical_entity_id,
-                )
-            {
+            if !expected_ids.relation_matches(
+                owner,
+                &scope,
+                (from_canonical_entity_id, relation, to_canonical_entity_id),
+                canonical_id,
+            ) {
                 return Err(CognitiveStoreError::Corrupt(
                     "stored KG relation identity failed canonical recomputation".to_string(),
                 ));
             }
             if relation_row
-                .try_get::<String, _>("source_id")
+                .try_get::<&str, _>("source_id")
                 .map_err(unavailable)?
                 != source_id
                 || relation_row
@@ -621,36 +605,42 @@ pub(crate) async fn verify_revision_fact_digests(
                     "KG relation fact does not bind the fact-set citation".to_string(),
                 ));
             }
-            relations.push(CanonicalRelationFact {
-                key: relation_row.try_get("relation_key").map_err(unavailable)?,
-                canonical_relation_id: canonical_id,
-                from_entity_key: relation_row
+            relations.push([
+                relation_row.try_get("relation_key").map_err(unavailable)?,
+                canonical_id,
+                relation_row
                     .try_get("from_entity_key")
                     .map_err(unavailable)?,
                 from_canonical_entity_id,
-                to_entity_key: relation_row.try_get("to_entity_key").map_err(unavailable)?,
+                relation_row.try_get("to_entity_key").map_err(unavailable)?,
                 to_canonical_entity_id,
                 relation,
-            });
+            ]);
         }
         let content_sha256 = row
-            .try_get::<String, _>("content_sha256")
+            .try_get::<&str, _>("content_sha256")
             .map_err(unavailable)?;
         let expected = fact_set_digest_from_parts(FactSetDigestParts {
-            memory_id: &memory_id,
+            memory_id,
             memory_revision,
-            content_sha256: &content_sha256,
-            source_id: &source_id,
+            content_sha256,
+            source_id,
             source_revision,
-            extractor_contract: &extractor_contract,
+            extractor_contract,
             entities: &entities,
             relations: &relations,
         });
-        let stored: String = row.try_get("fact_set_sha256").map_err(unavailable)?;
+        let stored: &str = row.try_get("fact_set_sha256").map_err(unavailable)?;
         if expected.as_str() != stored {
             return Err(CognitiveStoreError::Corrupt(
                 "KG fact-set digest failed canonical recomputation".to_string(),
             ));
+        }
+        #[cfg(test)]
+        {
+            let elapsed = verify_started.elapsed();
+            canonical_elapsed += elapsed;
+            reader.record_verification(elapsed);
         }
     }
     let active_shapes = sqlx::query(
@@ -666,7 +656,7 @@ pub(crate) async fn verify_revision_fact_digests(
          ORDER BY r.scope_kind, r.workspace_sha256, e.canonical_entity_id",
     )
     .bind(owner.as_str())
-    .fetch_all(pool)
+    .fetch_all(&mut *reader.transaction)
     .await
     .map_err(unavailable)?;
     let mut shapes = BTreeMap::<(String, String), (String, String)>::new();
@@ -694,6 +684,9 @@ pub(crate) async fn verify_revision_fact_digests(
             )));
         }
     }
+    reader.finish().await?;
+    #[cfg(test)]
+    expected_ids.report(canonical_elapsed);
     Ok(())
 }
 
@@ -846,66 +839,6 @@ pub(crate) fn occurrence_edge_id(memory: &str, revision: i64, relation_key: &str
         )
         .as_str()
     )
-}
-
-struct FactSetDigestParts<'a> {
-    memory_id: &'a str,
-    memory_revision: u64,
-    content_sha256: &'a str,
-    source_id: &'a str,
-    source_revision: u64,
-    extractor_contract: &'a str,
-    entities: &'a [CanonicalEntityFact],
-    relations: &'a [CanonicalRelationFact],
-}
-
-fn fact_set_digest_from_parts(parts: FactSetDigestParts<'_>) -> Sha256Digest {
-    let FactSetDigestParts {
-        memory_id,
-        memory_revision,
-        content_sha256,
-        source_id,
-        source_revision,
-        extractor_contract,
-        entities,
-        relations,
-    } = parts;
-    let mut hasher = Sha256::new();
-    frame_part(&mut hasher, b"hepta:cognitive:kg-fact-set:v1");
-    frame_part(&mut hasher, memory_id.as_bytes());
-    frame_part(&mut hasher, &memory_revision.to_be_bytes());
-    frame_part(&mut hasher, content_sha256.as_bytes());
-    frame_part(&mut hasher, extractor_contract.as_bytes());
-    frame_part(&mut hasher, source_id.as_bytes());
-    frame_part(&mut hasher, &source_revision.to_be_bytes());
-    frame_part(
-        &mut hasher,
-        &u64::try_from(entities.len())
-            .unwrap_or(u64::MAX)
-            .to_be_bytes(),
-    );
-    for entity in entities {
-        frame_part(&mut hasher, entity.key.as_bytes());
-        frame_part(&mut hasher, entity.canonical_entity_id.as_bytes());
-        frame_part(&mut hasher, entity.entity_type.as_bytes());
-        frame_part(&mut hasher, entity.label.as_bytes());
-    }
-    frame_part(
-        &mut hasher,
-        &u64::try_from(relations.len())
-            .unwrap_or(u64::MAX)
-            .to_be_bytes(),
-    );
-    for relation in relations {
-        frame_part(&mut hasher, relation.key.as_bytes());
-        frame_part(&mut hasher, relation.canonical_relation_id.as_bytes());
-        frame_part(&mut hasher, relation.from_entity_key.as_bytes());
-        frame_part(&mut hasher, relation.from_canonical_entity_id.as_bytes());
-        frame_part(&mut hasher, relation.to_entity_key.as_bytes());
-        frame_part(&mut hasher, relation.to_canonical_entity_id.as_bytes());
-        frame_part(&mut hasher, relation.relation.as_bytes());
-    }
-    finish_digest(hasher)
 }
 
 pub(crate) fn framed_digest(domain: &[u8], parts: &[&[u8]]) -> Sha256Digest {

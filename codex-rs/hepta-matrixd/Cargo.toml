@@ -19,6 +19,11 @@ name = "codex-hepta-matrixd"
 path = "src/main.rs"
 test = false
 
+[[bin]]
+name = "hepta-agent-chat-host"
+path = "src/bin/hepta-agent-chat-host.rs"
+test = false
+
 [[test]]
 name = "real_synapse_e2e"
 path = "tests/real_synapse_e2e.rs"
@@ -56,12 +61,17 @@ tokio = { workspace = true, features = [
 ] }
 tokio-util = { workspace = true, features = ["rt"] }
 
+[target.'cfg(unix)'.dependencies]
+rustix = { workspace = true, features = ["fs", "process"] }
+
 [dev-dependencies]
+ed25519-dalek = { workspace = true }
 anyhow = { workspace = true }
 app_test_support = { workspace = true }
 codex-hepta-paths = { workspace = true }
 codex-hepta-supervisor = { workspace = true }
 core_test_support = { workspace = true }
+futures = { workspace = true }
 matrix-sdk = { workspace = true }
 pretty_assertions = { workspace = true }
 reqwest = { workspace = true }
@@ -73,5 +83,6 @@ tokio = { workspace = true, features = [
     "sync",
     "time",
 ] }
+tokio-tungstenite = { workspace = true }
 url = { workspace = true }
 wiremock = { workspace = true }

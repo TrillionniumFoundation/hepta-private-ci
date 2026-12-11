@@ -26,6 +26,26 @@ use super::WORKSPACE_ROOT_FLAG;
 use super::WRITE_ROOTS_JSON_FLAG;
 use super::create_windows_sandbox_command_args_for_permission_profile;
 use super::parse_windows_sandbox_wrapper_args;
+use super::set_filesystem_helper_system_root;
+
+#[test]
+fn filesystem_helper_gets_one_os_owned_system_root() {
+    let mut env = HashMap::from([
+        (
+            "SYSTEMROOT".to_string(),
+            "incorrect fixture root".to_string(),
+        ),
+        (
+            "systemroot".to_string(),
+            "duplicate fixture root".to_string(),
+        ),
+        ("TEMP".to_string(), "fixture temp".to_string()),
+    ]);
+    set_filesystem_helper_system_root(&mut env).expect("read the Windows system directory");
+    assert!(Path::new(&env["SystemRoot"]).is_absolute());
+    assert_eq!(env["TEMP"], "fixture temp");
+    assert_eq!(env.len(), 2);
+}
 
 #[test]
 fn windows_wrapper_args_round_trip() {

@@ -677,6 +677,17 @@ pub struct TaskFlowCommandResult {
 }
 
 impl AutomationStore {
+    /// Reserve the writer before reading a snapshot that will be used to
+    /// append events. SQLite cannot wait to upgrade a stale read snapshot.
+    pub(crate) async fn begin_taskflow_write(
+        &self,
+    ) -> Result<Transaction<'_, Sqlite>, TaskFlowError> {
+        self.taskflow_pool()
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .map_err(|_| TaskFlowError::Unavailable)
+    }
+
     /// Registers an immutable versioned definition.  A same-version exact
     /// replay is idempotent; a changed digest or a non-monotonic generation is
     /// rejected before any row is written.
@@ -689,11 +700,7 @@ impl AutomationStore {
         definition.validate()?;
         self.validate_taskflow_fence(fence)?;
         let json = definition.canonical_json()?;
-        let mut tx = self
-            .taskflow_pool()
-            .begin()
-            .await
-            .map_err(|_| TaskFlowError::Unavailable)?;
+        let mut tx = self.begin_taskflow_write().await?;
         let existing = sqlx::query(
             "SELECT definition_digest, definition_json, registered_generation
              FROM taskflow_definitions
@@ -820,11 +827,7 @@ impl AutomationStore {
         validate_text(workflow_id, "workflow_id", MAX_ID_BYTES)?;
         validate_text(&thread_id, "thread_id", MAX_ID_BYTES)?;
         validate_digest(definition_digest, "definition digest")?;
-        let mut tx = self
-            .taskflow_pool()
-            .begin()
-            .await
-            .map_err(|_| TaskFlowError::Unavailable)?;
+        let mut tx = self.begin_taskflow_write().await?;
         let definition_row = sqlx::query(
             "SELECT definition_json, definition_digest FROM taskflow_definitions
              WHERE owner_agent_id = ? AND workflow_id = ? AND version = ?
@@ -976,11 +979,7 @@ impl AutomationStore {
         let expires = now_ms
             .checked_add(lease_duration_ms)
             .ok_or_else(|| invalid("lease duration overflows timestamp"))?;
-        let mut tx = self
-            .taskflow_pool()
-            .begin()
-            .await
-            .map_err(|_| TaskFlowError::Unavailable)?;
+        let mut tx = self.begin_taskflow_write().await?;
         let row =
             sqlx::query("SELECT * FROM taskflow_runs WHERE owner_agent_id = ? AND run_id = ?")
                 .bind(self.taskflow_owner_agent_id().as_str())
@@ -996,7 +995,7 @@ impl AutomationStore {
         // Keep this audit in the same transaction as the projection update so
         // no concurrent writer can alter the chain between verification and
         // the eventual append.
-        verify_taskflow_event_chain_tx(&mut tx, &run).await?;
+        let fence_history = verify_taskflow_event_chain_tx(&mut tx, &run).await?;
         if run.state.terminal() {
             return Err(TaskFlowError::Conflict(
                 "terminal TaskFlow run cannot be claimed".to_string(),
@@ -1054,12 +1053,13 @@ impl AutomationStore {
                 "provider absence must be durably requeued before run takeover".to_string(),
             ));
         }
-        if let Some(previous_generation) = run.generation
+        // A requeue clears the projection fence, not the verified history.
+        if let Some(previous_generation) = fence_history.generation
             && fence.generation <= previous_generation
         {
             return Err(TaskFlowError::StaleFence);
         }
-        if let Some(previous_epoch) = run.owner_epoch
+        if let Some(previous_epoch) = fence_history.owner_epoch
             && fence.owner_epoch < previous_epoch
         {
             return Err(TaskFlowError::StaleFence);
@@ -1174,11 +1174,7 @@ impl AutomationStore {
         validate_text(&command.command_id, "command_id", MAX_ID_BYTES)?;
         self.validate_taskflow_fence(&command.fence)?;
         let command_digest = command.digest()?;
-        let mut tx = self
-            .taskflow_pool()
-            .begin()
-            .await
-            .map_err(|_| TaskFlowError::Unavailable)?;
+        let mut tx = self.begin_taskflow_write().await?;
         let row =
             sqlx::query("SELECT * FROM taskflow_runs WHERE owner_agent_id = ? AND run_id = ?")
                 .bind(self.taskflow_owner_agent_id().as_str())
@@ -1910,23 +1906,19 @@ fn taskflow_run_from_row(
     Ok(run)
 }
 
+const TASKFLOW_VERIFY_PAGE_ROWS: usize = 256;
+
 const TASKFLOW_EVENT_CHAIN_QUERY: &str =
     "SELECT event_seq, command_id, command_digest, transition, payload_json,
             revision, state_digest, previous_event_digest, event_digest,
             owner_id, owner_epoch, generation, fencing_token
-     FROM taskflow_events WHERE owner_agent_id = ? AND run_id = ? ORDER BY event_seq";
+     FROM taskflow_events
+     WHERE owner_agent_id = ? AND run_id = ? AND event_seq >= ?
+     ORDER BY event_seq LIMIT ?";
 
-pub(crate) async fn verify_taskflow_event_chain_tx(
-    tx: &mut sqlx::Transaction<'_, sqlx::Sqlite>,
-    run: &TaskFlowRun,
-) -> Result<(), TaskFlowError> {
-    let rows = sqlx::query(TASKFLOW_EVENT_CHAIN_QUERY)
-        .bind(run.owner_agent_id.as_str())
-        .bind(&run.run_id)
-        .fetch_all(&mut **tx)
-        .await
-        .map_err(|_| TaskFlowError::Unavailable)?;
-    verify_taskflow_event_rows(run, &rows)
+pub(crate) struct TaskFlowFenceHistory {
+    owner_epoch: Option<u64>,
+    generation: Option<u64>,
 }
 
 /// Load and verify one TaskFlow definition inside a caller-owned read
@@ -1990,13 +1982,13 @@ pub(crate) async fn load_taskflow_run_tx(
     Ok(Some(run))
 }
 
-fn verify_taskflow_event_rows(
+pub(crate) async fn verify_taskflow_event_chain_tx(
+    tx: &mut sqlx::Transaction<'_, sqlx::Sqlite>,
     run: &TaskFlowRun,
-    rows: &[sqlx::sqlite::SqliteRow],
-) -> Result<(), TaskFlowError> {
-    if rows.is_empty() {
-        return Err(corrupt("TaskFlow run has no event history"));
-    }
+) -> Result<TaskFlowFenceHistory, TaskFlowError> {
+    let mut expected_seq = 1_u64;
+    // Read even corrupt nonpositive sequence numbers on the first page.
+    let mut first_seq_in_page = i64::MIN;
     let mut previous = ZERO_DIGEST.to_string();
     let mut last_state = None;
     let mut last_revision = 0_u64;
@@ -2010,171 +2002,194 @@ fn verify_taskflow_event_rows(
     // at which the tuple may change; takeover still permits a strictly newer
     // generation while historical events retain their prior tuple.
     let mut current_event_fence: Option<(String, u64, u64, String)> = None;
-    for (index, row) in rows.iter().enumerate() {
-        let expected_seq =
-            u64::try_from(index + 1).map_err(|_| corrupt("event sequence overflow"))?;
-        let event_seq = to_u64(
-            row.try_get("event_seq")
-                .map_err(|_| corrupt("event sequence column"))?,
-        )?;
-        if event_seq != expected_seq {
-            return Err(corrupt("TaskFlow event sequence has a gap"));
+    loop {
+        // One lookahead row distinguishes the real tail from a page boundary.
+        let rows = sqlx::query(TASKFLOW_EVENT_CHAIN_QUERY)
+            .bind(run.owner_agent_id.as_str())
+            .bind(&run.run_id)
+            .bind(first_seq_in_page)
+            .bind((TASKFLOW_VERIFY_PAGE_ROWS + 1) as i64)
+            .fetch_all(&mut **tx)
+            .await
+            .map_err(|_| TaskFlowError::Unavailable)?;
+        if rows.is_empty() {
+            return Err(corrupt("TaskFlow run has no event history"));
         }
-        let command_id: String = row
-            .try_get("command_id")
-            .map_err(|_| corrupt("event command id column"))?;
-        let command_digest: String = row
-            .try_get("command_digest")
-            .map_err(|_| corrupt("event command digest column"))?;
-        let transition: String = row
-            .try_get("transition")
-            .map_err(|_| corrupt("event transition column"))?;
-        let payload: String = row
-            .try_get("payload_json")
-            .map_err(|_| corrupt("event payload column"))?;
-        let revision = to_u64(
-            row.try_get("revision")
-                .map_err(|_| corrupt("event revision column"))?,
-        )?;
-        if revision < last_revision {
-            return Err(corrupt("TaskFlow event revisions are not monotonic"));
-        }
-        let state_digest: String = row
-            .try_get("state_digest")
-            .map_err(|_| corrupt("event state digest column"))?;
-        let owner_id: Option<String> = row
-            .try_get("owner_id")
-            .map_err(|_| corrupt("event owner id column"))?;
-        let owner_epoch = row
-            .try_get::<Option<i64>, _>("owner_epoch")
-            .map_err(|_| corrupt("event owner epoch column"))?
-            .map(to_u64)
-            .transpose()?;
-        let generation = row
-            .try_get::<Option<i64>, _>("generation")
-            .map_err(|_| corrupt("event generation column"))?
-            .map(to_u64)
-            .transpose()?;
-        let fencing_token: Option<String> = row
-            .try_get("fencing_token")
-            .map_err(|_| corrupt("event fencing token column"))?;
-        let has_fence = owner_id.is_some()
-            || owner_epoch.is_some()
-            || generation.is_some()
-            || fencing_token.is_some();
-        if has_fence {
-            let owner_id = owner_id
-                .as_deref()
-                .ok_or_else(|| corrupt("TaskFlow event fence tuple is incomplete"))?;
-            validate_text(owner_id, "event owner id", MAX_ID_BYTES)?;
-            let owner_epoch =
-                owner_epoch.ok_or_else(|| corrupt("TaskFlow event fence tuple is incomplete"))?;
-            let generation =
-                generation.ok_or_else(|| corrupt("TaskFlow event fence tuple is incomplete"))?;
-            let fencing_token = fencing_token
-                .as_deref()
-                .ok_or_else(|| corrupt("TaskFlow event fence tuple is incomplete"))?;
-            if owner_epoch == 0 || generation == 0 {
-                return Err(corrupt("TaskFlow event fence contains zero epoch"));
+        let has_more = rows.len() > TASKFLOW_VERIFY_PAGE_ROWS;
+        for (index, row) in rows.iter().take(TASKFLOW_VERIFY_PAGE_ROWS).enumerate() {
+            let event_seq = to_u64(
+                row.try_get("event_seq")
+                    .map_err(|_| corrupt("event sequence column"))?,
+            )?;
+            if event_seq != expected_seq {
+                return Err(corrupt("TaskFlow event sequence has a gap"));
             }
-            if run.owner_epoch.is_some_and(|current| owner_epoch > current)
-                || run.generation.is_some_and(|current| generation > current)
-            {
-                return Err(corrupt(
-                    "TaskFlow event fence is newer than the run projection",
-                ));
+            let command_id: String = row
+                .try_get("command_id")
+                .map_err(|_| corrupt("event command id column"))?;
+            let command_digest: String = row
+                .try_get("command_digest")
+                .map_err(|_| corrupt("event command digest column"))?;
+            let transition: String = row
+                .try_get("transition")
+                .map_err(|_| corrupt("event transition column"))?;
+            let payload: String = row
+                .try_get("payload_json")
+                .map_err(|_| corrupt("event payload column"))?;
+            let revision = to_u64(
+                row.try_get("revision")
+                    .map_err(|_| corrupt("event revision column"))?,
+            )?;
+            if revision < last_revision {
+                return Err(corrupt("TaskFlow event revisions are not monotonic"));
             }
-            validate_text(fencing_token, "event fencing token", MAX_ID_BYTES)?;
-            if maximum_owner_epoch.is_some_and(|previous| owner_epoch < previous)
-                || maximum_generation.is_some_and(|previous| generation < previous)
-            {
-                return Err(corrupt("TaskFlow event fence regresses across generations"));
-            }
-            let event_fence = (
-                owner_id.to_string(),
-                owner_epoch,
-                generation,
-                fencing_token.to_string(),
-            );
-            if transition == "lease_claimed" {
-                // A claim event is the sole lease-identity transition.  A
-                // replay of an unexpired claim emits no event, while a
-                // takeover must advance generation strictly.
-                if let Some((_, previous_epoch, previous_generation, _)) =
-                    current_event_fence.as_ref()
+            let state_digest: String = row
+                .try_get("state_digest")
+                .map_err(|_| corrupt("event state digest column"))?;
+            let owner_id: Option<String> = row
+                .try_get("owner_id")
+                .map_err(|_| corrupt("event owner id column"))?;
+            let owner_epoch = row
+                .try_get::<Option<i64>, _>("owner_epoch")
+                .map_err(|_| corrupt("event owner epoch column"))?
+                .map(to_u64)
+                .transpose()?;
+            let generation = row
+                .try_get::<Option<i64>, _>("generation")
+                .map_err(|_| corrupt("event generation column"))?
+                .map(to_u64)
+                .transpose()?;
+            let fencing_token: Option<String> = row
+                .try_get("fencing_token")
+                .map_err(|_| corrupt("event fencing token column"))?;
+            let has_fence = owner_id.is_some()
+                || owner_epoch.is_some()
+                || generation.is_some()
+                || fencing_token.is_some();
+            if has_fence {
+                let owner_id = owner_id
+                    .as_deref()
+                    .ok_or_else(|| corrupt("TaskFlow event fence tuple is incomplete"))?;
+                validate_text(owner_id, "event owner id", MAX_ID_BYTES)?;
+                let owner_epoch = owner_epoch
+                    .ok_or_else(|| corrupt("TaskFlow event fence tuple is incomplete"))?;
+                let generation = generation
+                    .ok_or_else(|| corrupt("TaskFlow event fence tuple is incomplete"))?;
+                let fencing_token = fencing_token
+                    .as_deref()
+                    .ok_or_else(|| corrupt("TaskFlow event fence tuple is incomplete"))?;
+                if owner_epoch == 0 || generation == 0 {
+                    return Err(corrupt("TaskFlow event fence contains zero epoch"));
+                }
+                if run.owner_epoch.is_some_and(|current| owner_epoch > current)
+                    || run.generation.is_some_and(|current| generation > current)
                 {
-                    if generation <= *previous_generation {
-                        return Err(corrupt("TaskFlow lease claim generation does not advance"));
+                    return Err(corrupt(
+                        "TaskFlow event fence is newer than the run projection",
+                    ));
+                }
+                validate_text(fencing_token, "event fencing token", MAX_ID_BYTES)?;
+                if maximum_owner_epoch.is_some_and(|previous| owner_epoch < previous)
+                    || maximum_generation.is_some_and(|previous| generation < previous)
+                {
+                    return Err(corrupt("TaskFlow event fence regresses across generations"));
+                }
+                let event_fence = (
+                    owner_id.to_string(),
+                    owner_epoch,
+                    generation,
+                    fencing_token.to_string(),
+                );
+                if transition == "lease_claimed" {
+                    // A claim event is the sole lease-identity transition.  A
+                    // replay of an unexpired claim emits no event, while a
+                    // takeover must advance generation strictly.
+                    if let Some((_, previous_epoch, previous_generation, _)) =
+                        current_event_fence.as_ref()
+                    {
+                        if generation <= *previous_generation {
+                            return Err(corrupt(
+                                "TaskFlow lease claim generation does not advance",
+                            ));
+                        }
+                        if owner_epoch < *previous_epoch {
+                            return Err(corrupt("TaskFlow lease claim owner epoch regresses"));
+                        }
                     }
-                    if owner_epoch < *previous_epoch {
-                        return Err(corrupt("TaskFlow lease claim owner epoch regresses"));
+                    current_event_fence = Some(event_fence);
+                } else {
+                    // Every command/indeterminate event is written while the
+                    // lease is held.  Requiring the exact tuple prevents an
+                    // owner or fencing token from being swapped in-place while
+                    // preserving the old event digest.
+                    if current_event_fence.as_ref() != Some(&event_fence) {
+                        return Err(corrupt("TaskFlow event fence does not match active lease"));
                     }
                 }
-                current_event_fence = Some(event_fence);
+                maximum_owner_epoch = Some(maximum_owner_epoch.unwrap_or(0).max(owner_epoch));
+                maximum_generation = Some(maximum_generation.unwrap_or(0).max(generation));
             } else {
-                // Every command/indeterminate event is written while the
-                // lease is held.  Requiring the exact tuple prevents an
-                // owner or fencing token from being swapped in-place while
-                // preserving the old event digest.
-                if current_event_fence.as_ref() != Some(&event_fence) {
-                    return Err(corrupt("TaskFlow event fence does not match active lease"));
+                // `Resume` keeps its command/event name when sticky cancellation
+                // converts the waiting run directly to terminal `Cancelled`.
+                // That legacy shape is fence-less like the other terminal rows,
+                // but it can only be the final row of a cancelled projection.
+                let sticky_cancel_resume = transition == "resumed"
+                    && !has_more
+                    && index + 1 == rows.len()
+                    && run.state == TaskFlowRunState::Cancelled
+                    && run.cancel_requested;
+                if !(matches!(
+                    transition.as_str(),
+                    "succeeded"
+                        | "failed"
+                        | "cancelled"
+                        | "reconciled"
+                        | "requeued_proven_absent"
+                        | "cancelled_proven_absent"
+                ) || expected_seq == 1 && transition == "run_created"
+                    || sticky_cancel_resume)
+                {
+                    // Non-terminal transitions and lease claims must carry the fence
+                    // that authorized them.  Terminal events are intentionally
+                    // fence-less because the projection clears its lease atomically.
+                    return Err(corrupt("TaskFlow non-terminal event is missing fence"));
                 }
             }
-            maximum_owner_epoch = Some(maximum_owner_epoch.unwrap_or(0).max(owner_epoch));
-            maximum_generation = Some(maximum_generation.unwrap_or(0).max(generation));
-        } else {
-            // `Resume` keeps its command/event name when sticky cancellation
-            // converts the waiting run directly to terminal `Cancelled`.
-            // That legacy shape is fence-less like the other terminal rows,
-            // but it can only be the final row of a cancelled projection.
-            let sticky_cancel_resume = transition == "resumed"
-                && index == rows.len() - 1
-                && run.state == TaskFlowRunState::Cancelled
-                && run.cancel_requested;
-            if !(matches!(
-                transition.as_str(),
-                "succeeded"
-                    | "failed"
-                    | "cancelled"
-                    | "reconciled"
-                    | "requeued_proven_absent"
-                    | "cancelled_proven_absent"
-            ) || index == 0 && transition == "run_created"
-                || sticky_cancel_resume)
-            {
-                // Non-terminal transitions and lease claims must carry the fence
-                // that authorized them.  Terminal events are intentionally
-                // fence-less because the projection clears its lease atomically.
-                return Err(corrupt("TaskFlow non-terminal event is missing fence"));
+            let stored_previous: String = row
+                .try_get("previous_event_digest")
+                .map_err(|_| corrupt("event predecessor column"))?;
+            if stored_previous != previous {
+                return Err(corrupt("TaskFlow event predecessor digest mismatch"));
             }
+            let stored_digest: String = row
+                .try_get("event_digest")
+                .map_err(|_| corrupt("event digest column"))?;
+            let computed = event_digest(
+                &previous,
+                &run.run_id,
+                event_seq,
+                &command_id,
+                &command_digest,
+                &transition,
+                &payload,
+                revision,
+                &state_digest,
+            )?;
+            if stored_digest != computed.as_str() {
+                return Err(corrupt("TaskFlow event digest mismatch"));
+            }
+            validate_digest_string(&state_digest, "event state digest")?;
+            previous = stored_digest;
+            last_state = Some(state_digest);
+            last_revision = revision;
+            expected_seq = expected_seq
+                .checked_add(1)
+                .ok_or_else(|| corrupt("event sequence overflow"))?;
         }
-        let stored_previous: String = row
-            .try_get("previous_event_digest")
-            .map_err(|_| corrupt("event predecessor column"))?;
-        if stored_previous != previous {
-            return Err(corrupt("TaskFlow event predecessor digest mismatch"));
+        if !has_more {
+            break;
         }
-        let stored_digest: String = row
-            .try_get("event_digest")
-            .map_err(|_| corrupt("event digest column"))?;
-        let computed = event_digest(
-            &previous,
-            &run.run_id,
-            event_seq,
-            &command_id,
-            &command_digest,
-            &transition,
-            &payload,
-            revision,
-            &state_digest,
-        )?;
-        if stored_digest != computed.as_str() {
-            return Err(corrupt("TaskFlow event digest mismatch"));
-        }
-        validate_digest_string(&state_digest, "event state digest")?;
-        previous = stored_digest;
-        last_state = Some(state_digest);
-        last_revision = revision;
+        first_seq_in_page = to_i64(expected_seq)?;
     }
     if last_revision != run.revision || last_state.as_deref() != Some(run.state_digest.as_str()) {
         return Err(corrupt("TaskFlow event tail does not match run projection"));
@@ -2197,7 +2212,10 @@ fn verify_taskflow_event_rows(
             ));
         }
     }
-    Ok(())
+    Ok(TaskFlowFenceHistory {
+        owner_epoch: maximum_owner_epoch,
+        generation: maximum_generation,
+    })
 }
 
 /// Audits every TaskFlow row during automation-store open.  The regular
@@ -2233,83 +2251,145 @@ pub(crate) async fn verify_taskflow_store(
         return Err(TaskFlowError::StaleFence);
     }
 
-    let definition_rows = sqlx::query(
-        "SELECT workflow_id, version, definition_digest, definition_json,
-                registered_generation, registered_at_ms
-         FROM taskflow_definitions
-         WHERE owner_agent_id = ? ORDER BY workflow_id, version",
-    )
-    .bind(expected_owner.as_str())
-    .fetch_all(&mut *tx)
-    .await
-    .map_err(|_| TaskFlowError::Unavailable)?;
-    let mut definitions = BTreeMap::new();
-    for row in definition_rows {
-        let workflow_id: String = row
-            .try_get("workflow_id")
-            .map_err(|_| corrupt("TaskFlow definition workflow id column"))?;
-        let version = to_u32(
-            row.try_get("version")
-                .map_err(|_| corrupt("TaskFlow definition version column"))?,
-        )?;
-        let stored_digest = parse_digest(
-            row.try_get("definition_digest")
-                .map_err(|_| corrupt("TaskFlow definition digest column"))?,
-            "TaskFlow definition digest",
-        )?;
-        let json: String = row
-            .try_get("definition_json")
-            .map_err(|_| corrupt("TaskFlow definition JSON column"))?;
-        let registered_generation = to_u64(
-            row.try_get("registered_generation")
-                .map_err(|_| corrupt("TaskFlow definition generation column"))?,
-        )?;
-        if registered_generation == 0 {
-            return Err(corrupt(
-                "TaskFlow definition registration generation is zero",
-            ));
-        }
-        // Read the timestamp as well so a negative/directly tampered value is
-        // rejected even when SQLite's CHECK constraints were bypassed.
-        to_u64(
-            row.try_get("registered_at_ms")
-                .map_err(|_| corrupt("TaskFlow definition timestamp column"))?,
-        )?;
-        let definition: TaskFlowDefinition = serde_json::from_str(&json)
-            .map_err(|_| corrupt("TaskFlow definition JSON is invalid"))?;
-        definition.validate()?;
-        if definition.workflow_id != workflow_id
-            || definition.version != version
-            || definition.definition_digest != stored_digest
-        {
-            return Err(corrupt("TaskFlow definition row key or digest mismatch"));
-        }
-        verify_persisted_definition(&definition, stored_digest.as_str())?;
-        definitions.insert((workflow_id, version), stored_digest);
-    }
-
-    let run_rows = sqlx::query(
-        "SELECT * FROM taskflow_runs
-         WHERE owner_agent_id = ? ORDER BY run_id",
-    )
-    .bind(expected_owner.as_str())
-    .fetch_all(&mut *tx)
-    .await
-    .map_err(|_| TaskFlowError::Unavailable)?;
-    for row in run_rows {
-        let run = taskflow_run_from_row(&row, expected_owner)?;
-        let definition_digest = definitions
-            .get(&(run.workflow_id.clone(), run.workflow_version))
-            .ok_or_else(|| corrupt("TaskFlow run references a missing definition"))?;
-        if definition_digest != &run.definition_digest {
-            return Err(corrupt(
-                "TaskFlow run definition digest does not match registry",
-            ));
-        }
-        verify_taskflow_event_chain_tx(&mut tx, &run).await?;
-    }
+    verify_taskflow_definition_pages(&mut tx, expected_owner).await?;
+    verify_taskflow_run_pages(&mut tx, expected_owner).await?;
     tx.commit().await.map_err(|_| TaskFlowError::Unavailable)?;
     Ok(())
+}
+
+async fn verify_taskflow_definition_pages(
+    tx: &mut Transaction<'_, Sqlite>,
+    expected_owner: &AgentId,
+) -> Result<(), TaskFlowError> {
+    let mut after: Option<(String, u32)> = None;
+    let limit = TASKFLOW_VERIFY_PAGE_ROWS as i64;
+    loop {
+        let query = match &after {
+            Some((workflow_id, version)) => sqlx::query(
+                "SELECT workflow_id, version, definition_digest, definition_json,
+                        registered_generation, registered_at_ms
+                 FROM taskflow_definitions
+                 WHERE owner_agent_id = ? AND (workflow_id, version) > (?, ?)
+                 ORDER BY workflow_id, version LIMIT ?",
+            )
+            .bind(expected_owner.as_str())
+            .bind(workflow_id)
+            .bind(i64::from(*version))
+            .bind(limit),
+            None => sqlx::query(
+                "SELECT workflow_id, version, definition_digest, definition_json,
+                        registered_generation, registered_at_ms
+                 FROM taskflow_definitions
+                 WHERE owner_agent_id = ? ORDER BY workflow_id, version LIMIT ?",
+            )
+            .bind(expected_owner.as_str())
+            .bind(limit),
+        };
+        let rows = query
+            .fetch_all(&mut **tx)
+            .await
+            .map_err(|_| TaskFlowError::Unavailable)?;
+        for row in &rows {
+            let workflow_id: String = row
+                .try_get("workflow_id")
+                .map_err(|_| corrupt("TaskFlow definition workflow id column"))?;
+            let version = to_u32(
+                row.try_get("version")
+                    .map_err(|_| corrupt("TaskFlow definition version column"))?,
+            )?;
+            let stored_digest = parse_digest(
+                row.try_get("definition_digest")
+                    .map_err(|_| corrupt("TaskFlow definition digest column"))?,
+                "TaskFlow definition digest",
+            )?;
+            let json: String = row
+                .try_get("definition_json")
+                .map_err(|_| corrupt("TaskFlow definition JSON column"))?;
+            let registered_generation = to_u64(
+                row.try_get("registered_generation")
+                    .map_err(|_| corrupt("TaskFlow definition generation column"))?,
+            )?;
+            if registered_generation == 0 {
+                return Err(corrupt(
+                    "TaskFlow definition registration generation is zero",
+                ));
+            }
+            // Read the timestamp as well so a negative/directly tampered value is
+            // rejected even when SQLite's CHECK constraints were bypassed.
+            to_u64(
+                row.try_get("registered_at_ms")
+                    .map_err(|_| corrupt("TaskFlow definition timestamp column"))?,
+            )?;
+            let definition: TaskFlowDefinition = serde_json::from_str(&json)
+                .map_err(|_| corrupt("TaskFlow definition JSON is invalid"))?;
+            definition.validate()?;
+            if definition.workflow_id != workflow_id
+                || definition.version != version
+                || definition.definition_digest != stored_digest
+            {
+                return Err(corrupt("TaskFlow definition row key or digest mismatch"));
+            }
+            verify_persisted_definition(&definition, stored_digest.as_str())?;
+            after = Some((workflow_id, version));
+        }
+        if rows.len() < TASKFLOW_VERIFY_PAGE_ROWS {
+            return Ok(());
+        }
+    }
+}
+
+async fn verify_taskflow_run_pages(
+    tx: &mut Transaction<'_, Sqlite>,
+    expected_owner: &AgentId,
+) -> Result<(), TaskFlowError> {
+    let mut after = None::<String>;
+    let limit = TASKFLOW_VERIFY_PAGE_ROWS as i64;
+    loop {
+        let query = match &after {
+            Some(run_id) => sqlx::query(
+                "SELECT * FROM taskflow_runs WHERE owner_agent_id = ? AND run_id > ?
+                 ORDER BY run_id LIMIT ?",
+            )
+            .bind(expected_owner.as_str())
+            .bind(run_id)
+            .bind(limit),
+            None => sqlx::query(
+                "SELECT * FROM taskflow_runs WHERE owner_agent_id = ?
+                 ORDER BY run_id LIMIT ?",
+            )
+            .bind(expected_owner.as_str())
+            .bind(limit),
+        };
+        let rows = query
+            .fetch_all(&mut **tx)
+            .await
+            .map_err(|_| TaskFlowError::Unavailable)?;
+        for row in &rows {
+            let run = taskflow_run_from_row(row, expected_owner)?;
+            // Definitions are already verified in this same read snapshot.
+            let definition_digest: String = sqlx::query_scalar(
+                "SELECT definition_digest FROM taskflow_definitions
+                 WHERE owner_agent_id = ? AND workflow_id = ? AND version = ?",
+            )
+            .bind(expected_owner.as_str())
+            .bind(&run.workflow_id)
+            .bind(i64::from(run.workflow_version))
+            .fetch_optional(&mut **tx)
+            .await
+            .map_err(|_| TaskFlowError::Unavailable)?
+            .ok_or_else(|| corrupt("TaskFlow run references a missing definition"))?;
+            if definition_digest != run.definition_digest.as_str() {
+                return Err(corrupt(
+                    "TaskFlow run definition digest does not match registry",
+                ));
+            }
+            verify_taskflow_event_chain_tx(tx, &run).await?;
+            after = Some(run.run_id);
+        }
+        if rows.len() < TASKFLOW_VERIFY_PAGE_ROWS {
+            return Ok(());
+        }
+    }
 }
 
 fn validate_text(value: &str, label: &str, max_bytes: usize) -> Result<(), TaskFlowError> {

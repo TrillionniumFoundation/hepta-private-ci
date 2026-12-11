@@ -5,6 +5,7 @@ use std::sync::atomic::Ordering;
 use std::time::Duration;
 use std::time::SystemTime;
 
+use anyhow::Context;
 use anyhow::Result;
 use codex_core::config::Config;
 use codex_core::config::ConfigBuilder;
@@ -338,9 +339,19 @@ async fn sandboxed_shell_classification_respects_review_scope() -> Result<()> {
     let score_progress = thread_store
         .get::<GuardianV2ScoreProgress>()
         .expect("Guardian v2 should track score progress per thread");
-    let latest_scored_tool_call = score_progress
-        .latest_scored_tool_call
-        .load(Ordering::Acquire);
+    let previous_tool_call = score_progress.latest_tool_call.load(Ordering::Acquire);
+    // The fixture can observe the risk score before the asynchronous scorer
+    // publishes its completion counter. Settle that call before adding another.
+    tokio::time::timeout(Duration::from_secs(5), async {
+        while score_progress
+            .latest_scored_tool_call
+            .load(Ordering::Acquire)
+            < previous_tool_call
+        {
+            tokio::task::yield_now().await;
+        }
+    })
+    .await?;
     let turn_store = ExtensionData::new("turn-1");
     let tool_name = ToolName::plain("exec_command");
     let payload = ToolPayload::Function {
@@ -363,13 +374,13 @@ async fn sandboxed_shell_classification_respects_review_scope() -> Result<()> {
 
     assert_eq!(
         score_progress.latest_tool_call.load(Ordering::Acquire),
-        latest_scored_tool_call + 1
+        previous_tool_call + 1
     );
     assert_eq!(
         score_progress
             .latest_scored_tool_call
             .load(Ordering::Acquire),
-        latest_scored_tool_call
+        previous_tool_call
     );
     Ok(())
 }
@@ -800,7 +811,8 @@ async fn sample_configured_conversation_history(
             /*request_index*/ 0,
         ),
     )
-    .await?;
+    .await
+    .context("Guardian mock did not observe the classification request")?;
     Ok((request.body_json(), test, registry))
 }
 
@@ -824,7 +836,8 @@ impl GuardianFailureFixture {
                 tokio::task::yield_now().await;
             }
         })
-        .await?;
+        .await
+        .context("Guardian fixture did not receive the initial risk score")?;
 
         Ok(Self {
             test,
@@ -1188,7 +1201,9 @@ max_recent_non_user_entries = 8
             .latest_scored_tool_call
             .load(Ordering::Acquire)
             == 0
-            || metrics.0.lock().unwrap().len() < 9
+            // Wait for all seven token, two classification, and four
+            // truncation samples before issuing a review on this metrics sink.
+            || metrics.0.lock().unwrap().len() < 13
         {
             tokio::task::yield_now().await;
         }

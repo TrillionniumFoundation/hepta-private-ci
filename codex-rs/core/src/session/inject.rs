@@ -2,6 +2,7 @@ use super::TurnInput as PendingTurnInput;
 use super::session::Session;
 use super::turn_context::TurnContext;
 use crate::codex_thread::InjectIfRunningError;
+use crate::tasks::TERMINALIZER_WATCHDOG_TIMEOUT;
 use codex_features::Feature;
 use codex_history::CodexHarnessMetadata;
 use codex_history::ResponseItemEnvelope;
@@ -9,6 +10,7 @@ use codex_protocol::error::CodexErr;
 use codex_protocol::error::Result as CodexResult;
 use codex_protocol::models::ResponseItem;
 use codex_protocol::protocol::InterAgentCommunication;
+use tokio::time::Instant;
 
 impl Session {
     /// Accepts model-visible mailbox input only after revoking any recovery
@@ -248,41 +250,86 @@ impl Session {
     }
 
     /// Injects items into active work, or records them without starting a turn.
-    #[expect(
-        clippy::await_holding_invalid_type,
-        reason = "the active-turn guard is the atomic ownership fence across this awaited state transition"
-    )]
     pub(crate) async fn inject_no_new_turn(
         &self,
         items: Vec<ResponseItem>,
         current_turn_context: Option<&TurnContext>,
     ) {
+        if self
+            .try_inject_no_new_turn(items, current_turn_context)
+            .await
+            .is_some()
+        {
+            tracing::error!("active turn or terminalization prevented idle context injection");
+        }
+    }
+
+    /// The detached subagent watcher can observe completion without becoming
+    /// a turn owner itself. Retry only when routing did not mutate the thread.
+    pub(crate) async fn inject_subagent_notification(&self, item: ResponseItem) {
+        let deadline = Instant::now() + TERMINALIZER_WATCHDOG_TIMEOUT;
+        let mut pending = vec![item];
+        let mut retried_without_fence = false;
+        loop {
+            let Some(items) = self
+                .try_inject_no_new_turn(pending, /*current_turn_context*/ None)
+                .await
+            else {
+                return;
+            };
+            if Instant::now() >= deadline {
+                break;
+            }
+            if let Some(completion) = self.pending_admission_fence_completion() {
+                if tokio::time::timeout_at(deadline, completion).await.is_err() {
+                    break;
+                }
+                retried_without_fence = false;
+            } else if std::mem::replace(&mut retried_without_fence, true) {
+                break;
+            }
+            pending = items;
+        }
+        tracing::error!(
+            "turn ownership did not settle before subagent notification could be recorded"
+        );
+    }
+
+    /// Returns the original items only for a transient ownership change
+    /// before any queue, recovery, or rollout mutation.
+    #[expect(
+        clippy::await_holding_invalid_type,
+        reason = "the active-turn guard is the atomic ownership fence across this awaited state transition"
+    )]
+    async fn try_inject_no_new_turn(
+        &self,
+        items: Vec<ResponseItem>,
+        current_turn_context: Option<&TurnContext>,
+    ) -> Option<Vec<ResponseItem>> {
         let items = match self.inject_if_running(items).await {
-            Ok(()) => return,
+            Ok(()) => return None,
             Err(InjectIfRunningError::NoActiveTurn(items)) => items,
             Err(InjectIfRunningError::RecoveryRevocation(err)) => {
                 tracing::error!(%err, "failed to revoke turn recovery before injecting context");
-                return;
+                return None;
             }
         };
-        if self.shutdown_started() || self.has_pending_task_terminalization() {
-            tracing::error!(
-                "session is terminalizing or shutting down; idle context injection was not recorded"
-            );
-            return;
+        if self.has_pending_task_terminalization() && !self.shutdown_started() {
+            return Some(items);
         }
         let active = self.active_turn.lock().await;
-        if self.shutdown_started() || self.has_pending_task_terminalization() || active.is_some() {
-            tracing::error!(
-                "active turn or terminalization fence changed while preparing an idle context injection; items were not recorded"
-            );
-            return;
+        if self.shutdown_started() {
+            tracing::error!("session is shutting down; idle context injection was not recorded");
+            return None;
+        }
+        if self.has_pending_task_terminalization() || active.is_some() {
+            return Some(items);
         }
         let consumed_recovery = match self.consume_recovery_candidate_for_mutation().await {
             Ok(consumed_recovery) => consumed_recovery,
             Err(err) => {
                 tracing::error!(%err, "failed to consume turn recovery before idle context injection");
-                return;
+                return None;
             }
         };
         let default_turn_context;
@@ -298,6 +345,7 @@ impl Session {
             self.settle_consumed_recovery_status();
         }
         drop(active);
+        None
     }
 }
 

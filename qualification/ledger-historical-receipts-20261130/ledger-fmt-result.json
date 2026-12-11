@@ -1,0 +1,40 @@
+{
+  "started_unix": 1796002942.9474971,
+  "command": [
+    "/home/qian-qi/.cargo/bin/just",
+    "fmt"
+  ],
+  "source_before": {
+    "codex-rs/hepta-learning-ledger/src/historical_append.rs": "ca6046619328eb16ff8289cc04f1ea59fb5bacf132c1d1ee099209cfb099a62a",
+    "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs": "66d1dc9e7aac04cdb02e450a86c32a8aff8292963c019266beb886daca4a3e0d",
+    "codex-rs/hepta-learning-ledger/src/production.rs": "dbeed43a3393711f4ffe757e5127f9937be6820153fbd8008f95a0ee08f46db6",
+    "codex-rs/hepta-learning-ledger/src/production_tests.rs": "79265ced3318e8405d9306043ecbabfe06ca3405fa272cacde75432c81ae8d70",
+    "codex-rs/hepta-learning-ledger/src/lib.rs": "72ab35b46c526d7d139787e178ff9d80e0d3b58b9e0fe0e33930cf5e4ed822a3"
+  },
+  "test_clippy_fix": "--- tested-v3\n+++ after-just-fix\n@@ -206,7 +206,7 @@\n         Some(expected_history(&writer, &acknowledged, HistoricalAppendStateV1::WitnessAcknowledged)));\n     assert_eq!(must(writer.historical_outcome_receipt(acknowledged.chain_digest, &outcome, &outcome_evidence)),\n         Some(expected_history(&writer, &committed, HistoricalAppendStateV1::LedgerCommittedUnacknowledged)));\n-    assert!(matches!(writer.append_outcome(acknowledged.chain_digest, outcome.clone(), &outcome_evidence, 91),\n+    assert!(matches!(writer.append_outcome(acknowledged.chain_digest, outcome, &outcome_evidence, 91),\n         Err(ProductionLedgerError::Evidence(_))));\n     assert_eq!(persistent_state(&fixture, &writer), before);\n     assert_eq!(before.0, poisoned.0);\n",
+  "returncode": 0,
+  "ended_unix": 1796002943.0745869,
+  "source_after": {
+    "codex-rs/hepta-learning-ledger/src/historical_append.rs": "0c15ee47e27f1b293e83545c436fd31a32be382d0a690053ca9b5fdfbe77db0b",
+    "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs": "677b27fa07b1f2284df2cf3235fab44ffa690eb4591a3fdbf67bf25b75e2218c",
+    "codex-rs/hepta-learning-ledger/src/production.rs": "dbeed43a3393711f4ffe757e5127f9937be6820153fbd8008f95a0ee08f46db6",
+    "codex-rs/hepta-learning-ledger/src/production_tests.rs": "79265ced3318e8405d9306043ecbabfe06ca3405fa272cacde75432c81ae8d70",
+    "codex-rs/hepta-learning-ledger/src/lib.rs": "72ab35b46c526d7d139787e178ff9d80e0d3b58b9e0fe0e33930cf5e4ed822a3"
+  },
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "changed_files": [
+    "codex-rs/hepta-learning-ledger/src/historical_append.rs",
+    "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs"
+  ],
+  "diff_check": {
+    "returncode": 0,
+    "output": ""
+  },
+  "patch": {
+    "path": "/home/qian-qi/work/ledger-history-20261130-3346/evidence/ledger-historical-receipts.patch",
+    "bytes": 31360,
+    "sha256": "cb63fdec529bc96bc3dd8a1ea189b3e912eecc4937b86a89f1d4f3090286c8e0"
+  },
+  "stat": " .../hepta-learning-ledger/src/historical_append.rs | 210 ++++++++\n .../src/historical_append_tests.rs                 | 558 +++++++++++++++++++++\n codex-rs/hepta-learning-ledger/src/lib.rs          |   2 +\n codex-rs/hepta-learning-ledger/src/production.rs   |   5 +\n .../hepta-learning-ledger/src/production_tests.rs  |   3 +\n 5 files changed, 778 insertions(+)\n",
+  "status": " A codex-rs/hepta-learning-ledger/src/historical_append.rs\n A codex-rs/hepta-learning-ledger/src/historical_append_tests.rs\n M codex-rs/hepta-learning-ledger/src/lib.rs\n M codex-rs/hepta-learning-ledger/src/production.rs\n M codex-rs/hepta-learning-ledger/src/production_tests.rs\n"
+}

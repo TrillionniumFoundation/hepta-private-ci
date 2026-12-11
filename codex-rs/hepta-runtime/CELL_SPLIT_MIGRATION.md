@@ -1,0 +1,64 @@
+# CellSplit migration owner
+
+`cell_split.rs` is the small state-owner implementation behind the existing
+`OrganStateMigrationV1` runtime seam. It accepts an already committed parent
+checkpoint and a bounded, independently selected candidate list. It prepares
+all children before publishing any child state.
+
+The parent recurrent state, eligibility state, optimizer state, cache and
+in-flight message inventory are included in the snapshot. The snapshot refuses
+to start while messages remain in flight, and each child must return the exact
+parent selected-weight digest plus a candidate-generation-bound cache and
+message fence. The owner never changes the selected digest and has no selected
+child or activation field.
+
+Persistent owners use a logically append-only JSON journal envelope with a
+hash-chain head and a witness digest. Each envelope is replaced atomically
+after writing a temporary file, calling `sync_all`, and renaming. Writers hold
+the adjacent journal lock while comparing the current head and replacing the
+envelope. An existing writer never recreates a missing journal. A prepared,
+migrating or failed envelope is quarantined on restart; it is never inferred to
+have committed. Child failure leaves the predecessor available for the seam's
+rollback callback. Rollback restores the complete parent state, while an
+uncertain rollback quarantines the owner.
+
+Journal V2 binds the complete ordered split plan and the independently supplied
+writer-handoff identity in both the hash-chain record and the envelope witness.
+Reopen and every journal compare-and-swap verify those identities before using
+the retained state. A different child transform, candidate weight, migration,
+rollback, child order or handoff cannot reinterpret an existing journal.
+Parent generations must have a representable strict successor; the final
+transition from `u64::MAX - 1` to `u64::MAX` is valid, but a saturated self-transition
+is rejected.
+
+Journal V1 has no retained plan/handoff identity and is rejected without changing
+its bytes. It cannot be automatically upgraded from caller-supplied identities.
+Recovery requires independently established original state and a separately
+authorized new generation, while preserving the original journal. The transient
+in-memory snapshot format remains V1.
+
+On Unix, a successful persistent write also synchronizes the containing
+directory. Creation and reopening synchronize its full ancestry to cover
+directories that `lock_journal` creates automatically. Once this directory
+chain is established, later writes by the same live owner synchronize only
+the parent changed by the rename. Sequence 1 is acknowledged only after the
+initial full synchronization; reopening establishes the full chain before
+returning an owner regardless of the retained sequence. The state directory
+and the path to it must remain stable while an owner is live; adjacent file
+locks also require this to identify the same writer domain. The filesystem and device must
+honor their synchronization contract. Non-Unix publication retains its existing
+atomic-file behavior; this implementation does not claim directory durability
+on those platforms.
+
+If synchronization fails after rename, publication is indeterminate: the new
+envelope may already be visible. `JournalDurabilityUnknown` refuses the success
+acknowledgement, quarantines an existing in-memory owner, and prevents its
+error/rollback path from rewriting the uncertain result. Reopening holds the
+journal lock and synchronizes the visible entry before returning. A remaining
+storage error refuses reopening; a successful reopen reads the same complete
+envelope without creating a second attempt. Prepared and migrating envelopes
+still reopen quarantined. An already committed visible envelope can be
+reconciled as committed once synchronization succeeds.
+
+This is a deterministic state-transfer reference. It does not execute a model,
+publish topology, select candidates, or provide target-host durability evidence.

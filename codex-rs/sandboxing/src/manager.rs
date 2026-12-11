@@ -152,6 +152,9 @@ pub struct SandboxTransformRequest<'a> {
 pub struct SandboxDirectSpawnTransformRequest<'a> {
     pub transform: SandboxTransformRequest<'a>,
     pub workspace_roots: &'a [AbsolutePathBuf],
+    /// Use this executable for the Windows wrapper when the child is not
+    /// itself capable of dispatching the wrapper command.
+    pub windows_wrapper_exe: Option<&'a AbsolutePathBuf>,
     pub windows_sandbox_proxy_settings_mode: codex_windows_sandbox::WindowsSandboxProxySettingsMode,
 }
 
@@ -505,12 +508,14 @@ impl SandboxManager {
         codex_home: &Path,
     ) -> Result<SandboxExecRequest, SandboxTransformError> {
         let workspace_roots = request.workspace_roots;
+        let windows_wrapper_exe = request.windows_wrapper_exe;
         let proxy_settings_mode = request.windows_sandbox_proxy_settings_mode;
         let mut request = self.transform(request.transform)?;
         if request.sandbox == SandboxType::WindowsRestrictedToken {
             wrap_windows_sandbox_exec_request_for_direct_spawn(
                 &mut request,
                 workspace_roots,
+                windows_wrapper_exe,
                 codex_home,
                 proxy_settings_mode,
             )?;
@@ -523,6 +528,7 @@ impl SandboxManager {
 fn wrap_windows_sandbox_exec_request_for_direct_spawn(
     request: &mut SandboxExecRequest,
     workspace_roots: &[AbsolutePathBuf],
+    windows_wrapper_exe: Option<&AbsolutePathBuf>,
     codex_home: &Path,
     proxy_settings_mode: codex_windows_sandbox::WindowsSandboxProxySettingsMode,
 ) -> Result<(), SandboxTransformError> {
@@ -619,7 +625,8 @@ fn wrap_windows_sandbox_exec_request_for_direct_spawn(
         );
 
     request.command = Vec::with_capacity(1 + wrapper_args.len());
-    request.command.push(source.to_string_lossy().into_owned());
+    let wrapper = windows_wrapper_exe.map_or(source.as_path(), AbsolutePathBuf::as_path);
+    request.command.push(wrapper.to_string_lossy().into_owned());
     request.command.append(&mut wrapper_args);
     request.sandbox = SandboxType::None;
     request.arg0 = None;

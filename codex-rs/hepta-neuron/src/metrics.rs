@@ -1,421 +1,472 @@
-//! Bounded, generation-fenced metrics WAL for the neuron worker.
+//! A non-authorizing, generation-scoped group-commit metrics ledger.
 //!
-//! The host owns the file, and every append is fsynced before its receipt is
-//! returned. A group shares one sync. Torn final frames are removed on reopen;
-//! complete corrupt frames fail closed. Metrics never grant effect authority.
+//! File locks fence cooperating writers. A digest chain detects damaged complete
+//! records, and only a physically incomplete trailing frame may be truncated.
+//! This is not an external anti-rollback oracle or a production release gate.
 
 use std::collections::BTreeMap;
-use std::error::Error as StdError;
 use std::fmt;
 use std::fs::File;
-use std::fs::OpenOptions;
 use std::fs::TryLockError;
 use std::io::Read;
 use std::io::Seek;
 use std::io::SeekFrom;
 use std::io::Write;
-use std::path::Path;
 
-use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
-use codex_hepta_types::StableId;
 
-const MAGIC: &[u8; 8] = b"HNMETW01";
-const HEADER_BYTES: u64 = 8 + 32 + 8;
-const MAX_EVENTS: usize = 65_536;
-const MAX_BODY_BYTES: usize = 512;
-const MAX_ID_BYTES: usize = 128;
+const MAGIC: &[u8; 8] = b"HNMTV001";
+const HEADER_LEN: usize = 48;
+const FRAME_BODY_LEN: usize = 157;
+const FRAME_LEN: usize = 4 + FRAME_BODY_LEN + 32;
+const MAX_LEDGER_BYTES: usize = 64 * 1024 * 1024;
+const MAX_GROUP_EVENTS: usize = 256;
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum NeuronMetricsErrorV1 {
+    Busy,
+    NotRegular,
+    ScopeMismatch,
+    Corrupt,
+    InvalidEvent,
+    DuplicatePlan,
+    Capacity,
+    Poisoned,
+    Io(std::io::ErrorKind),
+}
+
+impl fmt::Display for NeuronMetricsErrorV1 {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "{self:?}")
+    }
+}
+
+impl std::error::Error for NeuronMetricsErrorV1 {}
+
+impl From<std::io::Error> for NeuronMetricsErrorV1 {
+    fn from(error: std::io::Error) -> Self {
+        Self::Io(error.kind())
+    }
+}
 
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub struct NeuronMetricEventV1 {
-    pub event_id: StableId,
-    pub generation: Generation,
+pub struct NeuronBatchMetricV1 {
     pub plan_digest: Digest32,
     pub execution_digest: Digest32,
     pub request_count: u32,
     pub elapsed_micros: u64,
-    pub cpu_micros: u64,
-    pub rss_bytes: u64,
+    pub observed_cpu_micros: u64,
+    pub observed_rss_bytes: u64,
     pub p95_micros: u64,
     pub p99_micros: u64,
     pub lock_wait_micros: u64,
-    pub recovered: bool,
+    /// Bit 0=CPU, bit 1=RSS, bit 2=lock wait were really sampled.
+    /// Unset means unavailable; the corresponding numeric field must be zero.
+    pub measurements_mask: u8,
 }
 
-impl NeuronMetricEventV1 {
-    fn validate(&self, generation: Generation) -> Result<(), MetricsError> {
-        if self.generation != generation {
-            return Err(MetricsError::StaleGeneration);
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum PlanRecord {
+    Intent(u32),
+    Complete,
+}
+
+impl PlanRecord {
+    fn may_follow(self, previous: Option<&Self>, request_count: u32) -> bool {
+        match previous {
+            None => true,
+            Some(Self::Intent(expected)) => self == Self::Complete && request_count == *expected,
+            Some(Self::Complete) => false,
         }
-        if self.event_id.as_str().is_empty() || self.event_id.as_str().len() > MAX_ID_BYTES {
-            return Err(MetricsError::InvalidEvent("event id"));
+    }
+}
+
+fn dispatch_intent_digest(plan: Digest32) -> Digest32 {
+    Digest32::of_parts(&[
+        b"hepta.neuron.metrics.dispatch-intent.v1\0",
+        plan.as_array(),
+    ])
+}
+
+impl NeuronBatchMetricV1 {
+    fn record(&self) -> Result<PlanRecord, NeuronMetricsErrorV1> {
+        self.validate()?;
+        if self.execution_digest != dispatch_intent_digest(self.plan_digest) {
+            return Ok(PlanRecord::Complete);
         }
-        if self.plan_digest.is_zero() || self.execution_digest.is_zero() {
-            return Err(MetricsError::InvalidEvent("event digest"));
+        if self.elapsed_micros != 0
+            || self.p95_micros != 0
+            || self.p99_micros != 0
+            || self.measurements_mask != 0
+        {
+            return Err(NeuronMetricsErrorV1::InvalidEvent);
         }
-        if self.request_count == 0 || self.request_count > 256 {
-            return Err(MetricsError::InvalidEvent("request count"));
-        }
-        if self.p95_micros > self.p99_micros {
-            return Err(MetricsError::InvalidEvent("latency quantiles"));
+        Ok(PlanRecord::Intent(self.request_count))
+    }
+
+    fn validate(&self) -> Result<(), NeuronMetricsErrorV1> {
+        if self.plan_digest.is_zero()
+            || self.execution_digest.is_zero()
+            || !(1..=256).contains(&self.request_count)
+            || self.p95_micros > self.p99_micros
+            || self.measurements_mask & !0b111 != 0
+            || (self.measurements_mask & 0b001 == 0 && self.observed_cpu_micros != 0)
+            || (self.measurements_mask & 0b010 == 0 && self.observed_rss_bytes != 0)
+            || (self.measurements_mask & 0b100 == 0 && self.lock_wait_micros != 0)
+        {
+            return Err(NeuronMetricsErrorV1::InvalidEvent);
         }
         Ok(())
     }
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
-pub struct MetricsCommitReceiptV1 {
-    pub event_id: StableId,
-    pub sequence: u64,
-    pub scope_digest: Digest32,
-    pub generation: Generation,
-    pub event_digest: Digest32,
-    pub authority: AuthorityPosture,
-}
-
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub enum MetricsError {
-    InvalidScope,
-    InvalidEvent(&'static str),
-    StaleGeneration,
-    DuplicateConflict,
-    Capacity,
-    CorruptHeader,
-    CorruptFrame,
-    Busy,
-    NotRegular,
-    Poisoned,
-    Io(std::io::ErrorKind),
+pub struct NeuronMetricsCommitV1 {
+    pub first_sequence: u64,
+    pub final_sequence: u64,
+    pub final_digest: Digest32,
+    pub committed_events: usize,
+    pub data_syncs: u32,
+    pub recovered_partial_tail: bool,
 }
 
-impl fmt::Display for MetricsError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{self:?}")
-    }
-}
-impl StdError for MetricsError {}
-impl From<std::io::Error> for MetricsError {
-    fn from(value: std::io::Error) -> Self {
-        Self::Io(value.kind())
-    }
-}
-
-struct LockedMetricFile(File);
-impl LockedMetricFile {
-    fn acquire(file: File) -> Result<Self, MetricsError> {
-        if !file.metadata()?.is_file() {
-            return Err(MetricsError::NotRegular);
-        }
-        match file.try_lock() {
-            Ok(()) => Ok(Self(file)),
-            Err(TryLockError::WouldBlock) => Err(MetricsError::Busy),
-            Err(TryLockError::Error(error)) => Err(error.into()),
-        }
-    }
-}
-impl Drop for LockedMetricFile {
-    fn drop(&mut self) {
-        let _ = self.0.unlock();
-    }
-}
-
-/// A single scope/generation owner. Each append_group call performs at most
-/// one sync for its new records and returns non-authorizing receipts.
+/// One live writer owns the file lock for its lifetime. After any uncertain
+/// write/sync, the owner poisons itself instead of acknowledging or retrying.
 pub struct NeuronMetricsGroupCommitWriterV1 {
-    file: LockedMetricFile,
+    file: File,
     scope_digest: Digest32,
     generation: Generation,
-    entries: BTreeMap<StableId, (Digest32, u64)>,
+    length: usize,
+    sequence: u64,
+    head: Digest32,
+    plans: BTreeMap<Digest32, PlanRecord>,
+    recovered_partial_tail: bool,
     poisoned: bool,
 }
 
 impl NeuronMetricsGroupCommitWriterV1 {
     pub fn open(
-        path: impl AsRef<Path>,
+        mut file: File,
         scope_digest: Digest32,
         generation: Generation,
-    ) -> Result<Self, MetricsError> {
+    ) -> Result<Self, NeuronMetricsErrorV1> {
         if scope_digest.is_zero() {
-            return Err(MetricsError::InvalidScope);
+            return Err(NeuronMetricsErrorV1::ScopeMismatch);
         }
-        let path = path.as_ref();
-        let file = OpenOptions::new()
-            .read(true)
-            .write(true)
-            .create(true)
-            .open(path)?;
-        let mut locked = LockedMetricFile::acquire(file)?;
-        let header = header(scope_digest, generation);
-        let file_len = locked.0.metadata()?.len();
-        if file_len == 0 {
-            locked.0.write_all(&header)?;
-            locked.0.sync_all()?;
-            #[cfg(unix)]
-            if let Some(parent) = path.parent().filter(|p| !p.as_os_str().is_empty()) {
-                File::open(parent)?.sync_all()?;
-            }
-        } else {
-            if file_len < HEADER_BYTES {
-                return Err(MetricsError::CorruptHeader);
-            }
-            let mut actual = [0_u8; HEADER_BYTES as usize];
-            locked.0.seek(SeekFrom::Start(0))?;
-            locked.0.read_exact(&mut actual)?;
-            if actual != header {
-                return Err(MetricsError::CorruptHeader);
-            }
+        if !file.metadata()?.is_file() {
+            return Err(NeuronMetricsErrorV1::NotRegular);
+        }
+        match file.try_lock() {
+            Ok(()) => {}
+            Err(TryLockError::WouldBlock) => return Err(NeuronMetricsErrorV1::Busy),
+            Err(TryLockError::Error(error)) => return Err(error.into()),
         }
 
-        let mut entries = BTreeMap::new();
-        let length = locked.0.metadata()?.len();
-        let mut offset = HEADER_BYTES;
-        while offset < length {
-            let remaining = length - offset;
-            if remaining < 4 {
-                truncate_tail(&mut locked.0, offset)?;
-                break;
-            }
-            let mut len_bytes = [0; 4];
-            locked.0.seek(SeekFrom::Start(offset))?;
-            locked.0.read_exact(&mut len_bytes)?;
-            let body_len = u32::from_be_bytes(len_bytes) as usize;
-            if !(1..=MAX_BODY_BYTES).contains(&body_len) {
-                return Err(MetricsError::CorruptFrame);
-            }
-            let frame_len = 4 + body_len as u64 + 32;
-            if remaining < frame_len {
-                truncate_tail(&mut locked.0, offset)?;
-                break;
-            }
-            let mut body = vec![0_u8; body_len];
-            let mut checksum = [0_u8; 32];
-            locked.0.read_exact(&mut body)?;
-            locked.0.read_exact(&mut checksum)?;
-            if Digest32::of_bytes(&body) != Digest32::from_array(checksum) {
-                return Err(MetricsError::CorruptFrame);
-            }
-            let event = decode_event(&body)?;
-            event
-                .validate(generation)
-                .map_err(|_| MetricsError::CorruptFrame)?;
-            let event_digest = Digest32::of_bytes(&body);
-            let sequence = u64::try_from(entries.len() + 1).map_err(|_| MetricsError::Capacity)?;
-            if entries
-                .insert(event.event_id, (event_digest, sequence))
-                .is_some()
-                || entries.len() > MAX_EVENTS
-            {
-                return Err(MetricsError::CorruptFrame);
-            }
-            offset += frame_len;
+        let size =
+            usize::try_from(file.metadata()?.len()).map_err(|_| NeuronMetricsErrorV1::Capacity)?;
+        if size > MAX_LEDGER_BYTES {
+            return Err(NeuronMetricsErrorV1::Capacity);
         }
-        locked.0.seek(SeekFrom::End(0))?;
+        if size == 0 {
+            let mut header = Vec::with_capacity(HEADER_LEN);
+            header.extend_from_slice(MAGIC);
+            header.extend_from_slice(scope_digest.as_array());
+            header.extend_from_slice(&generation.get().to_be_bytes());
+            file.seek(SeekFrom::Start(0))?;
+            file.write_all(&header)?;
+            file.sync_data()?;
+            return Ok(Self {
+                file,
+                scope_digest,
+                generation,
+                length: HEADER_LEN,
+                sequence: 0,
+                head: Digest32::ZERO,
+                plans: BTreeMap::new(),
+                recovered_partial_tail: false,
+                poisoned: false,
+            });
+        }
+
+        file.seek(SeekFrom::Start(0))?;
+        let mut data = Vec::with_capacity(size);
+        (&mut file)
+            .take((MAX_LEDGER_BYTES + 1) as u64)
+            .read_to_end(&mut data)?;
+        if data.len() != size
+            || size < HEADER_LEN
+            || &data[..8] != MAGIC
+            || &data[8..40] != scope_digest.as_array()
+            || &data[40..48] != generation.get().to_be_bytes().as_slice()
+        {
+            return Err(NeuronMetricsErrorV1::ScopeMismatch);
+        }
+
+        let mut offset = HEADER_LEN;
+        let mut sequence = 0_u64;
+        let mut head = Digest32::ZERO;
+        let mut plans = BTreeMap::new();
+        while offset < data.len() {
+            if data.len() - offset < 4 {
+                break;
+            }
+            let stored_len = u32::from_be_bytes(
+                data[offset..offset + 4]
+                    .try_into()
+                    .map_err(|_| NeuronMetricsErrorV1::Corrupt)?,
+            ) as usize;
+            if stored_len != FRAME_BODY_LEN {
+                return Err(NeuronMetricsErrorV1::Corrupt);
+            }
+            if data.len() - offset < FRAME_LEN {
+                break;
+            }
+            let body = &data[offset + 4..offset + 4 + FRAME_BODY_LEN];
+            let checksum = Digest32::of_parts(&[b"hepta.neuron.metrics.frame.v1\0", body]);
+            if &data[offset + 4 + FRAME_BODY_LEN..offset + FRAME_LEN] != checksum.as_array() {
+                return Err(NeuronMetricsErrorV1::Corrupt);
+            }
+            let stored_sequence = u64::from_be_bytes(
+                body[..8]
+                    .try_into()
+                    .map_err(|_| NeuronMetricsErrorV1::Corrupt)?,
+            );
+            if stored_sequence != sequence + 1 || &body[8..40] != head.as_array() {
+                return Err(NeuronMetricsErrorV1::Corrupt);
+            }
+            let number = |offset| {
+                body[offset..offset + 8]
+                    .try_into()
+                    .map(u64::from_be_bytes)
+                    .map_err(|_| NeuronMetricsErrorV1::Corrupt)
+            };
+            let digest = |offset| {
+                body[offset..offset + 32]
+                    .try_into()
+                    .map(Digest32::from_array)
+                    .map_err(|_| NeuronMetricsErrorV1::Corrupt)
+            };
+            let event = NeuronBatchMetricV1 {
+                plan_digest: digest(40)?,
+                execution_digest: digest(72)?,
+                request_count: u32::from_be_bytes(
+                    body[104..108]
+                        .try_into()
+                        .map_err(|_| NeuronMetricsErrorV1::Corrupt)?,
+                ),
+                elapsed_micros: number(108)?,
+                observed_cpu_micros: number(116)?,
+                observed_rss_bytes: number(124)?,
+                p95_micros: number(132)?,
+                p99_micros: number(140)?,
+                lock_wait_micros: number(148)?,
+                measurements_mask: body[156],
+            };
+            let record = event.record().map_err(|_| NeuronMetricsErrorV1::Corrupt)?;
+            if !record.may_follow(plans.get(&event.plan_digest), event.request_count) {
+                return Err(NeuronMetricsErrorV1::Corrupt);
+            }
+            plans.insert(event.plan_digest, record);
+            sequence = stored_sequence;
+            head = checksum;
+            offset += FRAME_LEN;
+        }
+
+        let recovered = offset < size;
+        if recovered {
+            file.set_len(offset as u64)?;
+            file.sync_data()?;
+        }
+        file.seek(SeekFrom::End(0))?;
         Ok(Self {
-            file: locked,
+            file,
             scope_digest,
             generation,
-            entries,
+            length: offset,
+            sequence,
+            head,
+            plans,
+            recovered_partial_tail: recovered,
             poisoned: false,
         })
     }
 
-    #[must_use]
-    pub fn event_count(&self) -> usize {
-        self.entries.len()
-    }
-
-    pub fn append(
-        &mut self,
-        event: NeuronMetricEventV1,
-    ) -> Result<MetricsCommitReceiptV1, MetricsError> {
-        self.append_group(vec![event])?
-            .pop()
-            .ok_or(MetricsError::InvalidEvent("empty group"))
-    }
-
-    /// Only new records are written. An exact duplicate receives its original
-    /// receipt; the same event ID with changed metrics is rejected.
     pub fn append_group(
         &mut self,
-        events: Vec<NeuronMetricEventV1>,
-    ) -> Result<Vec<MetricsCommitReceiptV1>, MetricsError> {
+        events: &[NeuronBatchMetricV1],
+    ) -> Result<NeuronMetricsCommitV1, NeuronMetricsErrorV1> {
+        self.append_records(events, /*dispatch_intent*/ false)
+    }
+
+    /// Fsync a dispatch witness before invoking a backend. An unresolved
+    /// witness stays recorded on reopen and blocks another dispatch.
+    pub fn record_dispatch_intent(
+        &mut self,
+        plan_digest: Digest32,
+        request_count: u32,
+    ) -> Result<NeuronMetricsCommitV1, NeuronMetricsErrorV1> {
+        let event = NeuronBatchMetricV1 {
+            plan_digest,
+            execution_digest: dispatch_intent_digest(plan_digest),
+            request_count,
+            elapsed_micros: 0,
+            observed_cpu_micros: 0,
+            observed_rss_bytes: 0,
+            p95_micros: 0,
+            p99_micros: 0,
+            lock_wait_micros: 0,
+            measurements_mask: 0,
+        };
+        self.append_records(&[event], /*dispatch_intent*/ true)
+    }
+
+    fn append_records(
+        &mut self,
+        events: &[NeuronBatchMetricV1],
+        dispatch_intent: bool,
+    ) -> Result<NeuronMetricsCommitV1, NeuronMetricsErrorV1> {
         if self.poisoned {
-            return Err(MetricsError::Poisoned);
+            return Err(NeuronMetricsErrorV1::Poisoned);
         }
-        if events.is_empty() || events.len() > MAX_EVENTS {
-            return Err(MetricsError::Capacity);
+        if events.is_empty() || events.len() > MAX_GROUP_EVENTS {
+            return Err(NeuronMetricsErrorV1::Capacity);
         }
-        let mut pending = BTreeMap::<StableId, (Digest32, u64)>::new();
-        let mut frames = Vec::new();
-        let mut receipts = Vec::with_capacity(events.len());
+        let mut batch_plans = BTreeMap::new();
         for event in events {
-            event.validate(self.generation)?;
-            let body = encode_event(&event);
-            if body.len() > MAX_BODY_BYTES {
-                return Err(MetricsError::InvalidEvent("frame too large"));
+            let record = event.record()?;
+            if matches!(record, PlanRecord::Intent(_)) != dispatch_intent {
+                return Err(NeuronMetricsErrorV1::InvalidEvent);
             }
-            let event_digest = Digest32::of_bytes(&body);
-            let old = pending
-                .get(&event.event_id)
-                .or_else(|| self.entries.get(&event.event_id));
-            let sequence = if let Some((recorded_digest, sequence)) = old {
-                if *recorded_digest != event_digest {
-                    return Err(MetricsError::DuplicateConflict);
-                }
-                *sequence
-            } else {
-                if self.entries.len() + pending.len() >= MAX_EVENTS {
-                    return Err(MetricsError::Capacity);
-                }
-                let sequence = u64::try_from(self.entries.len() + pending.len() + 1)
-                    .map_err(|_| MetricsError::Capacity)?;
-                frames.extend_from_slice(&(body.len() as u32).to_be_bytes());
-                frames.extend_from_slice(&body);
-                frames.extend_from_slice(event_digest.as_array());
-                pending.insert(event.event_id.clone(), (event_digest, sequence));
-                sequence
-            };
-            receipts.push(MetricsCommitReceiptV1 {
-                event_id: event.event_id,
-                sequence,
-                scope_digest: self.scope_digest,
-                generation: self.generation,
-                event_digest,
-                authority: AuthorityPosture::DENY_ALL,
-            });
+            if !record.may_follow(self.plans.get(&event.plan_digest), event.request_count)
+                || batch_plans.insert(event.plan_digest, record).is_some()
+            {
+                return Err(NeuronMetricsErrorV1::DuplicatePlan);
+            }
         }
-        if !frames.is_empty() {
+        let bytes_needed = self.next_group_length(events.len())?;
+        let mut buffer = Vec::with_capacity(events.len() * FRAME_LEN);
+        let first = self
+            .sequence
+            .checked_add(1)
+            .ok_or(NeuronMetricsErrorV1::Capacity)?;
+        let mut sequence = self.sequence;
+        let mut previous = self.head;
+        for event in events {
+            sequence = sequence
+                .checked_add(1)
+                .ok_or(NeuronMetricsErrorV1::Capacity)?;
+            let mut body = Vec::with_capacity(FRAME_BODY_LEN);
+            body.extend_from_slice(&sequence.to_be_bytes());
+            body.extend_from_slice(previous.as_array());
+            body.extend_from_slice(event.plan_digest.as_array());
+            body.extend_from_slice(event.execution_digest.as_array());
+            body.extend_from_slice(&event.request_count.to_be_bytes());
+            for value in [
+                event.elapsed_micros,
+                event.observed_cpu_micros,
+                event.observed_rss_bytes,
+                event.p95_micros,
+                event.p99_micros,
+                event.lock_wait_micros,
+            ] {
+                body.extend_from_slice(&value.to_be_bytes());
+            }
+            body.push(event.measurements_mask);
+            if body.len() != FRAME_BODY_LEN {
+                return Err(NeuronMetricsErrorV1::Corrupt);
+            }
+            let checksum = Digest32::of_parts(&[b"hepta.neuron.metrics.frame.v1\0", &body]);
+            buffer.extend_from_slice(&(FRAME_BODY_LEN as u32).to_be_bytes());
+            buffer.extend_from_slice(&body);
+            buffer.extend_from_slice(checksum.as_array());
+            previous = checksum;
+        }
+        let result = (|| -> Result<(), std::io::Error> {
+            if self.file.metadata()?.len() != self.length as u64 {
+                return Err(std::io::Error::other("metrics length drift"));
+            }
+            self.file.write_all(&buffer)?;
+            self.file.sync_data()
+        })();
+        if result.is_err() {
             self.poisoned = true;
-            self.file.0.seek(SeekFrom::End(0))?;
-            self.file.0.write_all(&frames)?;
-            self.file.0.sync_all()?;
-            self.entries.extend(pending);
-            self.poisoned = false;
+            return Err(NeuronMetricsErrorV1::Poisoned);
         }
-        Ok(receipts)
+        self.length = bytes_needed;
+        self.sequence = sequence;
+        self.head = previous;
+        self.plans.extend(batch_plans);
+        Ok(NeuronMetricsCommitV1 {
+            first_sequence: first,
+            final_sequence: sequence,
+            final_digest: previous,
+            committed_events: events.len(),
+            data_syncs: 1,
+            recovered_partial_tail: self.recovered_partial_tail,
+        })
+    }
+
+    /// Check the current durable ledger's configured byte budget before an
+    /// external effect. This does not reserve space or predict successful I/O;
+    /// append_group repeats the check and still requires a successful sync.
+    pub fn preflight_group_append(&self, event_count: usize) -> Result<(), NeuronMetricsErrorV1> {
+        self.next_group_length(event_count).map(|_| ())
+    }
+
+    fn next_group_length(&self, event_count: usize) -> Result<usize, NeuronMetricsErrorV1> {
+        if self.poisoned {
+            return Err(NeuronMetricsErrorV1::Poisoned);
+        }
+        if event_count == 0 || event_count > MAX_GROUP_EVENTS {
+            return Err(NeuronMetricsErrorV1::Capacity);
+        }
+        let next_length = event_count
+            .checked_mul(FRAME_LEN)
+            .and_then(|len| len.checked_add(self.length))
+            .ok_or(NeuronMetricsErrorV1::Capacity)?;
+        if next_length > MAX_LEDGER_BYTES {
+            return Err(NeuronMetricsErrorV1::Capacity);
+        }
+        Ok(next_length)
+    }
+
+    pub fn scope_digest(&self) -> Digest32 {
+        self.scope_digest
+    }
+
+    pub fn generation(&self) -> Generation {
+        self.generation
+    }
+
+    pub fn recorded_sequence(&self) -> u64 {
+        self.sequence
+    }
+
+    pub fn contains_committed_plan(&self, plan_digest: Digest32) -> bool {
+        self.plans.get(&plan_digest) == Some(&PlanRecord::Complete)
+    }
+
+    pub fn contains_recorded_plan(&self, plan_digest: Digest32) -> bool {
+        self.plans.contains_key(&plan_digest)
+    }
+
+    pub fn completed_execution_count(&self) -> usize {
+        self.plans
+            .values()
+            .filter(|record| **record == PlanRecord::Complete)
+            .count()
+    }
+
+    pub fn recovered_partial_tail(&self) -> bool {
+        self.recovered_partial_tail
     }
 }
 
-fn header(scope_digest: Digest32, generation: Generation) -> [u8; HEADER_BYTES as usize] {
-    let mut bytes = [0_u8; HEADER_BYTES as usize];
-    bytes[..8].copy_from_slice(MAGIC);
-    bytes[8..40].copy_from_slice(scope_digest.as_array());
-    bytes[40..48].copy_from_slice(&generation.get().to_be_bytes());
-    bytes
-}
-
-fn truncate_tail(file: &mut File, length: u64) -> Result<(), MetricsError> {
-    file.set_len(length)?;
-    file.sync_all()?;
-    Ok(())
-}
-
-fn encode_event(event: &NeuronMetricEventV1) -> Vec<u8> {
-    let name = event.event_id.as_str().as_bytes();
-    let mut bytes = Vec::with_capacity(2 + name.len() + 8 + 64 + 4 + 48 + 1);
-    bytes.extend_from_slice(&(name.len() as u16).to_be_bytes());
-    bytes.extend_from_slice(name);
-    bytes.extend_from_slice(&event.generation.get().to_be_bytes());
-    bytes.extend_from_slice(event.plan_digest.as_array());
-    bytes.extend_from_slice(event.execution_digest.as_array());
-    bytes.extend_from_slice(&event.request_count.to_be_bytes());
-    for value in [
-        event.elapsed_micros,
-        event.cpu_micros,
-        event.rss_bytes,
-        event.p95_micros,
-        event.p99_micros,
-        event.lock_wait_micros,
-    ] {
-        bytes.extend_from_slice(&value.to_be_bytes());
+impl Drop for NeuronMetricsGroupCommitWriterV1 {
+    fn drop(&mut self) {
+        let _ = self.file.unlock();
     }
-    bytes.push(u8::from(event.recovered));
-    bytes
-}
-
-fn decode_event(bytes: &[u8]) -> Result<NeuronMetricEventV1, MetricsError> {
-    let mut position = 0;
-    let id_len = read_u16(bytes, &mut position)? as usize;
-    if id_len == 0 || id_len > MAX_ID_BYTES {
-        return Err(MetricsError::CorruptFrame);
-    }
-    let id_bytes = read_slice(bytes, &mut position, id_len)?;
-    let event_id = std::str::from_utf8(id_bytes)
-        .ok()
-        .and_then(|name| StableId::new(name).ok())
-        .ok_or(MetricsError::CorruptFrame)?;
-    let generation =
-        Generation::new(read_u64(bytes, &mut position)?).map_err(|_| MetricsError::CorruptFrame)?;
-    let plan_digest = read_digest(bytes, &mut position)?;
-    let execution_digest = read_digest(bytes, &mut position)?;
-    let request_count = read_u32(bytes, &mut position)?;
-    let elapsed_micros = read_u64(bytes, &mut position)?;
-    let cpu_micros = read_u64(bytes, &mut position)?;
-    let rss_bytes = read_u64(bytes, &mut position)?;
-    let p95_micros = read_u64(bytes, &mut position)?;
-    let p99_micros = read_u64(bytes, &mut position)?;
-    let lock_wait_micros = read_u64(bytes, &mut position)?;
-    let recovered = match read_slice(bytes, &mut position, 1)?[0] {
-        0 => false,
-        1 => true,
-        _ => return Err(MetricsError::CorruptFrame),
-    };
-    if position != bytes.len() {
-        return Err(MetricsError::CorruptFrame);
-    }
-    Ok(NeuronMetricEventV1 {
-        event_id,
-        generation,
-        plan_digest,
-        execution_digest,
-        request_count,
-        elapsed_micros,
-        cpu_micros,
-        rss_bytes,
-        p95_micros,
-        p99_micros,
-        lock_wait_micros,
-        recovered,
-    })
-}
-
-fn read_slice<'a>(
-    data: &'a [u8],
-    position: &mut usize,
-    count: usize,
-) -> Result<&'a [u8], MetricsError> {
-    let end = position
-        .checked_add(count)
-        .ok_or(MetricsError::CorruptFrame)?;
-    let result = data.get(*position..end).ok_or(MetricsError::CorruptFrame)?;
-    *position = end;
-    Ok(result)
-}
-
-fn read_u16(data: &[u8], pos: &mut usize) -> Result<u16, MetricsError> {
-    let bytes: [u8; 2] = read_slice(data, pos, 2)?
-        .try_into()
-        .map_err(|_| MetricsError::CorruptFrame)?;
-    Ok(u16::from_be_bytes(bytes))
-}
-fn read_u32(data: &[u8], pos: &mut usize) -> Result<u32, MetricsError> {
-    let bytes: [u8; 4] = read_slice(data, pos, 4)?
-        .try_into()
-        .map_err(|_| MetricsError::CorruptFrame)?;
-    Ok(u32::from_be_bytes(bytes))
-}
-fn read_u64(data: &[u8], pos: &mut usize) -> Result<u64, MetricsError> {
-    let bytes: [u8; 8] = read_slice(data, pos, 8)?
-        .try_into()
-        .map_err(|_| MetricsError::CorruptFrame)?;
-    Ok(u64::from_be_bytes(bytes))
-}
-fn read_digest(data: &[u8], pos: &mut usize) -> Result<Digest32, MetricsError> {
-    let bytes: [u8; 32] = read_slice(data, pos, 32)?
-        .try_into()
-        .map_err(|_| MetricsError::CorruptFrame)?;
-    Ok(Digest32::from_array(bytes))
 }
 
 #[cfg(test)]

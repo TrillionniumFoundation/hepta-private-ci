@@ -31,6 +31,7 @@ use crate::RuntimeComposition;
 mod control;
 
 pub(crate) struct AgentdState {
+    pub(crate) context_plans: crate::cognitive_context::ContextPlanningHostV1,
     pub(crate) intelligence_product:
         std::sync::OnceLock<Arc<crate::AgentdIntelligenceProductRunnerV1>>,
     pub(crate) intelligence_invocation:
@@ -41,11 +42,13 @@ pub(crate) struct AgentdState {
     pub(crate) cognitive_retrieval_learning:
         std::sync::OnceLock<Arc<crate::CognitiveRetrievalLearningSink>>,
     pub(crate) intuition_policy: std::sync::OnceLock<Arc<crate::AgentdIntuitionPolicyHostV1>>,
+    pub(crate) intuition_serving_profile: crate::intuition_policy_serving::ServingProfile,
     pub(crate) authbus: std::sync::OnceLock<Arc<crate::authbus_ingress::TextIngress>>,
     pub(crate) production_operations: std::sync::OnceLock<Arc<crate::AgentdProductionWriterHost>>,
     pub(crate) evidence: std::sync::OnceLock<Arc<crate::evidence_host::EvidenceHost>>,
     pub(crate) automation_effect:
         std::sync::OnceLock<Arc<crate::automation_effect_host::AgentdAutomationEffectHost>>,
+    pub(crate) objective_input_owner: std::sync::OnceLock<Arc<crate::AgentdObjectiveInputOwnerV1>>,
     pub(crate) objective_runtime:
         std::sync::OnceLock<Arc<crate::objective_runtime::ObjectiveRuntimeHost>>,
     plasticity_runtime: std::sync::OnceLock<
@@ -74,10 +77,70 @@ struct RuntimeState {
 }
 
 impl AgentdState {
+    /// Read the actual lifecycle owner; a caller-supplied receipt is insufficient.
+    pub(crate) fn native_terminal_capture_run(
+        &self,
+        observation: &crate::NativeTerminalObservationV1,
+    ) -> Result<crate::NativeTerminalRunBindingV1, AgentdError> {
+        use crate::NativeTerminalPhysicalStatusV1;
+        let invalid = || AgentdError::Invalid("native capture run binding".to_string());
+        if observation.agent_id != self.identity.agent_id
+            || observation.spawn_generation != self.identity.spawn_generation
+        {
+            return Err(invalid());
+        }
+        let generation = self
+            .runtime
+            .lock()
+            .map_err(poisoned_state)?
+            .current_generation;
+        let receipt = self
+            .runs
+            .lock()
+            .map_err(poisoned_state)?
+            .run(observation.run_id.as_str())
+            .ok_or_else(invalid)?;
+        let phase = match observation.physical_status {
+            NativeTerminalPhysicalStatusV1::Completed => crate::RunPhase::Succeeded,
+            NativeTerminalPhysicalStatusV1::Failed => crate::RunPhase::Failed,
+            NativeTerminalPhysicalStatusV1::Interrupted => crate::RunPhase::Cancelled,
+        };
+        if !receipt.terminal_observed
+            || receipt.phase != phase
+            || receipt.generation != generation
+            || receipt.revision <= observation.handoff_revision
+            || receipt.context_digest.as_deref()
+                != Some(observation.context_digest.to_string().as_str())
+            || receipt.compilation_receipt_digest.as_deref()
+                != Some(observation.envelope_digest.to_string().as_str())
+        {
+            return Err(invalid());
+        }
+        Ok(crate::NativeTerminalRunBindingV1 {
+            terminal_revision: receipt.revision,
+            generation: receipt.generation,
+            authority_epoch: receipt.authority_epoch,
+            fence_digest: receipt.fence_digest.parse().map_err(|_| invalid())?,
+            deadline_ms: receipt.deadline_ms,
+        })
+    }
+
     pub(crate) fn new(
         identity: AgentdIdentity,
         registry: FleetRegistry,
         event_capacity: usize,
+    ) -> Result<Self, AgentdError> {
+        let profile = crate::intuition_policy_serving::ServingProfile::from_environment()?;
+        Self::new_with_intuition_profile(identity, registry, event_capacity, profile)
+    }
+
+    /// Inject the immutable profile at startup. Tests and embedded development
+    /// hosts select compatibility explicitly, without mutating process globals.
+    pub(crate) fn new_with_intuition_profile(
+        identity: AgentdIdentity,
+        registry: FleetRegistry,
+        event_capacity: usize,
+        intuition_serving_profile: crate::intuition_policy_serving::ServingProfile,
     ) -> Result<Self, AgentdError> {
         let mut events = EventBuffer::new(event_capacity)?;
         events.push(AgentdEventKind::Bootstrapped);
@@ -86,12 +149,13 @@ impl AgentdState {
             generation: identity.spawn_generation,
         });
         let configuration_material = format!(
-            "{}|{}|{}|{}|{}",
+            "{}|{}|{}|{}|{}|{}",
             identity.agent_id,
             identity.spawn_generation,
             identity.workspace.display(),
             identity.home_root.display(),
-            identity.run_root.display()
+            identity.run_root.display(),
+            intuition_serving_profile.as_str()
         );
         let ports_material = format!(
             "{}|{}|{}",
@@ -127,18 +191,21 @@ impl AgentdState {
         })?;
         let prompt_pipeline = Arc::new(prompt_pipeline);
         Ok(Self {
+            context_plans: crate::cognitive_context::ContextPlanningHostV1::default(),
             authbus: std::sync::OnceLock::new(),
             intelligence_product: std::sync::OnceLock::new(),
             intelligence_invocation: std::sync::OnceLock::new(),
             evidence: std::sync::OnceLock::new(),
             automation_effect: std::sync::OnceLock::new(),
             objective_runtime: std::sync::OnceLock::new(),
+            objective_input_owner: std::sync::OnceLock::new(),
             cognitive_ranker: std::sync::OnceLock::new(),
             production_operations: std::sync::OnceLock::new(),
             cognitive_retrieval_context: std::sync::OnceLock::new(),
             cognitive_retrieval_learning: std::sync::OnceLock::new(),
             plasticity_runtime: std::sync::OnceLock::new(),
             intuition_policy: std::sync::OnceLock::new(),
+            intuition_serving_profile,
             runtime: Mutex::new(RuntimeState {
                 current_generation: identity.spawn_generation,
                 lifecycle: AgentLifecycle::Starting,
@@ -566,40 +633,65 @@ impl AgentdState {
             && runtime.app_server_ready
             && !runtime.fenced)
     }
+
     pub(crate) fn canonical_intelligence_enabled(&self) -> bool {
         self.intelligence_product.get().is_some() && self.intelligence_invocation.get().is_some()
     }
 
-    /// Prepare the exact durable Objective through the configured canonical
-    /// seven-owner composition, then atomically freeze its run/context identity
-    /// into the sole Agentd run coordinator. None is explicit compatibility
-    /// mode: both the runner and host-owned invocation provider must be present
-    /// before canonical execution is attempted or advertised.
+    pub(crate) fn require_intuition_host_configuration(&self) -> Result<(), AgentdError> {
+        self.intuition_serving_profile
+            .require_host(
+                self.intuition_policy
+                    .get()
+                    .is_some_and(|host| host.is_product_ready()),
+            )
+            .map_err(|code| AgentdError::Invalid(code.to_string()))
+    }
+
+    /// Prepare through the existing seven-owner composition, then retain the
+    /// authenticated policy receipt through run/context admission. No-host
+    /// compatibility is possible only under an explicit development profile.
     pub(crate) async fn start_canonical_intelligence(
         &self,
         record: &RunStartRecordV1,
-    ) -> Result<Option<crate::AgentdIntelligenceAdmittedOutcomeV1>, AgentdError> {
+    ) -> Result<Option<crate::intuition_policy_service::CanonicalIntuitionAdmissionV2>, AgentdError>
+    {
+        // This check precedes every early return, including an entirely absent
+        // canonical composition. The inner serving gate alone cannot guard it.
+        self.require_intuition_host_configuration()?;
         let (Some(runner), Some(provider)) = (
             self.intelligence_product.get(),
             self.intelligence_invocation.get(),
         ) else {
+            if self.intuition_policy.get().is_some()
+                || self.intelligence_product.get().is_some()
+                || self.intelligence_invocation.get().is_some()
+            {
+                return Err(AgentdError::Protocol(
+                    "agentd.intuition.service.canonical_composition_required".to_string(),
+                ));
+            }
             return Ok(None);
         };
 
+        // The caller authenticates ObjectiveStart; repeat the current trust and Fleet
+        // checks at the host-owned provider boundary before any owner work.
+        self.require_current_run_start(record)?;
         let invocation = provider.build(&self.identity, record)?;
         invocation.validate(&self.identity, record)?;
+        let crate::AgentdIntelligenceInvocationV1 {
+            request,
+            inputs,
+            intuition_product,
+        } = invocation;
+        let episode_id = request.run_id.clone();
+        let run_snapshot_digest = request.snapshot.digest();
+        let intuition_request = inputs.intuition_request.clone();
 
-        // Freeze only the small immutable composition while holding the run
-        // lock. Owner execution is allowed to block without monopolizing run
-        // lifecycle operations.
-        let composition = self
-            .runs
-            .lock()
-            .map_err(poisoned_state)?
-            .composition()
-            .clone();
+        // Carry the current, authenticated durable generation and fence into both
+        // the prepared run snapshot and its context attachment.
         let outcome = runner
-            .prepare_for_composition(&composition, invocation.request, invocation.inputs)
+            .prepare_for_run_start(record, request, inputs)
             .await
             .map_err(|error| {
                 AgentdError::Protocol(format!(
@@ -607,11 +699,23 @@ impl AgentdState {
                 ))
             })?;
 
-        match outcome {
+        let policy_now = self.require_current_run_start(record)?;
+        let authenticated_intuition =
+            crate::intuition_policy_serving::authenticate_canonical_intuition(
+                self,
+                intuition_product,
+                intuition_request,
+                episode_id,
+                run_snapshot_digest,
+                &outcome,
+                policy_now,
+            )?;
+
+        // All fallible operations after policy commit stay inside this result.
+        // The final conversion retains the receipt on every failure, including
+        // either freshness check, run-lock acquisition and context attachment.
+        let admission = (|| match outcome {
             crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {
-                // Owner preparation is asynchronous. Revalidate the durable
-                // signed Objective and Fleet fence again after it completes,
-                // twice as the compatibility path does at its final boundary.
                 let first_now = self.require_current_run_start(record)?;
                 let second_now = self.require_current_run_start(record)?;
                 let now_ms = first_now.max(second_now);
@@ -653,18 +757,23 @@ impl AgentdState {
                         },
                     )
                     .map_err(run_error)?;
-                Ok(Some(crate::AgentdIntelligenceAdmittedOutcomeV1::Ready {
+                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Ready {
                     prepared,
                     run_receipt,
-                }))
+                })
             }
             crate::AgentdIntelligenceProductOutcomeV1::Abstained => {
-                Ok(Some(crate::AgentdIntelligenceAdmittedOutcomeV1::Abstained))
+                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Abstained)
             }
             crate::AgentdIntelligenceProductOutcomeV1::SlowPath => {
-                Ok(Some(crate::AgentdIntelligenceAdmittedOutcomeV1::SlowPath))
+                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::SlowPath)
             }
-        }
+        })();
+        crate::intuition_policy_service::finish_canonical_admission(
+            admission,
+            authenticated_intuition,
+        )
+        .map(Some)
     }
 
     /// Revalidate a durable run-start record against the current owner trust,

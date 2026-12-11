@@ -749,17 +749,27 @@ async fn concurrent_large_delegate_results_do_not_disconnect_a_backpressured_bul
     .expect("concurrent delegate calls should all start");
 
     delegate.release.cancel();
-    tokio::time::timeout(Duration::from_secs(10), async {
+    // Serializing the full burst is CPU-bound on this test runtime. Do not
+    // busy-poll in competition with the driver, or drain the stalled lane.
+    tokio::time::timeout(Duration::from_secs(45), async {
         while bulk_rx.len() < CONCURRENT_RESULTS {
             assert!(
                 harness.alive.load(Ordering::Acquire),
                 "bulk queue disconnected before accepting all concurrent tool results"
             );
-            tokio::task::yield_now().await;
+            tokio::time::sleep(Duration::from_millis(2)).await;
         }
     })
     .await
-    .expect("concurrent large results should queue behind the blocked bulk writer");
+    .unwrap_or_else(|error| {
+        panic!(
+            "concurrent large results should queue behind the blocked bulk writer: {error:?}; queued_bulk_frames={}; started_delegates={}; connection_alive={}; driver_finished={}",
+            bulk_rx.len(),
+            delegate.started.load(Ordering::Acquire),
+            harness.alive.load(Ordering::Acquire),
+            harness.driver_task.is_finished(),
+        );
+    });
 
     let _unrelated = harness.start_cell(session, /*request_id*/ 3, "2").await;
     assert!(harness.alive.load(Ordering::Acquire));

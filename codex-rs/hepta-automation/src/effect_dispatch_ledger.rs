@@ -6,6 +6,7 @@
 //! fact. Keeping both immutable lets recovery repair the TaskFlow step without
 //! ever inferring terminality from process-local control flow.
 
+use codex_hepta_contracts::ProviderEffectKey;
 use codex_hepta_contracts::Sha256Digest;
 use sqlx::Row;
 
@@ -57,6 +58,7 @@ pub(crate) struct EffectDispatchAttempt {
     pub(crate) attempt: u32,
     pub(crate) intent_digest: Sha256Digest,
     pub(crate) payload_digest: Sha256Digest,
+    pub(crate) provider_effect_key: Option<ProviderEffectKey>,
     pub(crate) binding_digest: Sha256Digest,
     pub(crate) destination_id: String,
     pub(crate) authority_epoch: u64,
@@ -82,6 +84,7 @@ impl AutomationStore {
         attempt: u32,
         intent_digest: &Sha256Digest,
         payload_digest: &Sha256Digest,
+        provider_effect_key: Option<&ProviderEffectKey>,
         binding_digest: &Sha256Digest,
         destination_id: &str,
         authority_epoch: u64,
@@ -94,8 +97,9 @@ impl AutomationStore {
             "INSERT INTO taskflow_effect_dispatch_attempts (
                 owner_agent_id, run_id, step_id, attempt, intent_digest,
                 payload_digest, binding_digest, destination_id, authority_epoch,
-                grant_id, grant_nonce_digest, record_command_id, started_at_ms
-             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                grant_id, grant_nonce_digest, record_command_id, started_at_ms,
+                provider_effect_key
+             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         )
         .bind(self.taskflow_owner_agent_id().as_str())
         .bind(run_id)
@@ -110,6 +114,7 @@ impl AutomationStore {
         .bind(grant_nonce_digest.as_str())
         .bind(record_command_id)
         .bind(to_i64(started_at_ms)?)
+        .bind(provider_effect_key.map(ProviderEffectKey::as_str))
         .execute(self.taskflow_pool())
         .await;
 
@@ -136,6 +141,7 @@ impl AutomationStore {
                     })?;
                 if existing.intent_digest != *intent_digest
                     || existing.payload_digest != *payload_digest
+                    || existing.provider_effect_key.as_ref() != provider_effect_key
                     || existing.binding_digest != *binding_digest
                     || existing.destination_id != destination_id
                     || existing.record_command_id != record_command_id
@@ -369,7 +375,14 @@ fn effect_attempt_from_row(
             ));
         }
     };
+    let provider_effect_key = row
+        .try_get::<Option<String>, _>("provider_effect_key")
+        .map_err(|_| TaskFlowError::Corrupt("effect provider identity column".to_string()))?
+        .map(ProviderEffectKey::parse)
+        .transpose()
+        .map_err(|_| TaskFlowError::Corrupt("effect provider identity".to_string()))?;
     Ok(EffectDispatchAttempt {
+        provider_effect_key,
         run_id: row
             .try_get("run_id")
             .map_err(|_| TaskFlowError::Corrupt("effect run id".to_string()))?,
@@ -533,6 +546,8 @@ mod tests {
         let payload = Sha256Digest::for_bytes(b"effect-payload");
         let binding = Sha256Digest::for_bytes(b"effect-binding");
         let nonce = Sha256Digest::for_bytes(b"effect-nonce");
+        let provider_effect_key =
+            ProviderEffectKey::for_operation("provider:test", "effect-run", "work").expect("key");
         let started = store
             .begin_effect_dispatch_attempt(
                 "effect-run",
@@ -540,6 +555,7 @@ mod tests {
                 1,
                 &intent,
                 &payload,
+                Some(&provider_effect_key),
                 &binding,
                 "provider:test",
                 7,
@@ -550,7 +566,13 @@ mod tests {
             )
             .await
             .expect("begin attempt");
-        assert!(matches!(started, EffectDispatchStart::Inserted(_)));
+        let EffectDispatchStart::Inserted(attempt) = started else {
+            panic!("expected a new effect attempt");
+        };
+        assert_eq!(
+            attempt.provider_effect_key.as_ref(),
+            Some(&provider_effect_key)
+        );
 
         let unknown = Sha256Digest::for_bytes(b"provider-unknown");
         let first = store
@@ -585,6 +607,10 @@ mod tests {
             .expect("pending after reopen");
         assert_eq!(pending.len(), 1);
         assert_eq!(pending[0].grant_id, "grant-1");
+        assert_eq!(
+            pending[0].provider_effect_key.as_ref(),
+            Some(&provider_effect_key)
+        );
 
         let terminal = Sha256Digest::for_bytes(b"provider-terminal");
         let settled = reopened

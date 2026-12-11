@@ -41,6 +41,7 @@ pub async fn run(
 ) -> Result<(), AgentdError> {
     let production_operations = config.take_production_operations();
     let plasticity_bootstrap = config.take_plasticity_runtime_bootstrap();
+    let shared_terminal_runtime = config.take_shared_terminal_runtime();
     let trust_file = config
         .authbus_trust_file()
         .map(std::path::Path::to_path_buf);
@@ -79,6 +80,7 @@ pub async fn run(
     let intuition_policy_host = config.intuition_policy_host();
     let intelligence_product = config.intelligence_product_runner();
     let intelligence_invocation = config.intelligence_invocation_provider();
+    let objective_input_owner = config.objective_input_owner();
     let (identity, registry, writer_lock) = config.into_parts();
     let _writer_lock = writer_lock;
     let federation_owner_layouts = registry
@@ -114,6 +116,12 @@ pub async fn run(
     if let Some(provider) = intelligence_invocation {
         state.intelligence_invocation.set(provider).map_err(|_| {
             AgentdError::Invalid("intelligence invocation provider already attached".to_string())
+        })?;
+    }
+    if let Some(owner) = objective_input_owner {
+        owner.require_identity(&identity)?;
+        state.objective_input_owner.set(owner).map_err(|_| {
+            AgentdError::Invalid("objective input owner already attached".to_string())
         })?;
     }
     if let Some(current) = retrieval_context {
@@ -194,10 +202,9 @@ pub async fn run(
             .await?
         }
     };
-    // The writer-enabled qualification binary must never start in a
-    // degraded CognitiveRuntime state.  The default/production binary keeps
-    // the existing availability-tolerant behavior; only the explicit
-    // compile-time qualification profile takes this fail-closed startup gate.
+    // Both profiles require the critical cognitive owner for readiness.
+    // Reject before binding sockets instead of waiting for a readiness state
+    // the daemon cannot reach without that owner.
     let cognitive_runtime = require_cognitive_runtime_for_profile(cognitive_runtime)?;
     if let Some(store) = cognitive_runtime.available_store() {
         state.attach_cognitive_store(Arc::clone(store))?;
@@ -292,6 +299,12 @@ pub async fn run(
                 owner.run(Arc::clone(&state), cancellation.clone()),
             )?;
         }
+        if let Some(owner) = shared_terminal_runtime {
+            tasks.spawn_required(
+                "shared-terminal-owner",
+                owner.run(Arc::clone(&state), cancellation.clone()),
+            )?;
+        }
         spawn_automation_service(
             &mut tasks,
             automation_store,
@@ -349,7 +362,13 @@ fn require_cognitive_runtime_for_profile(
 fn require_cognitive_runtime_for_profile(
     runtime: CognitiveRuntime,
 ) -> Result<CognitiveRuntime, AgentdError> {
-    Ok(runtime)
+    if runtime.available_store().is_some() {
+        Ok(runtime)
+    } else {
+        Err(AgentdError::Protocol(
+            "critical cognitive owner unavailable".to_string(),
+        ))
+    }
 }
 
 async fn open_automation_store_after_generation_fence<Open, OpenFuture>(

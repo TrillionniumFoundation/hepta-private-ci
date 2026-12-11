@@ -4,7 +4,7 @@ on:
   workflow_call:
 
 env:
-  WINDOWS_BINARIES: "codex codex-code-mode-host codex-responses-api-proxy codex-windows-sandbox-setup codex-command-runner codex-app-server"
+  WINDOWS_BINARIES: "codex codex-code-mode-host codex-responses-api-proxy codex-windows-sandbox-setup codex-command-runner codex-fs-helper codex-app-server"
 
 permissions:
   contents: read
@@ -42,14 +42,14 @@ jobs:
           - runner: windows-x64
             target: x86_64-pc-windows-msvc
             bundle: helpers
-            binaries: "codex-windows-sandbox-setup codex-command-runner"
+            binaries: "codex-windows-sandbox-setup codex-command-runner codex-fs-helper"
             runs_on:
               group: ${{ github.event.repository.name }}-runners
               labels: ${{ github.event.repository.name }}-windows-x64
           - runner: windows-arm64
             target: aarch64-pc-windows-msvc
             bundle: helpers
-            binaries: "codex-windows-sandbox-setup codex-command-runner"
+            binaries: "codex-windows-sandbox-setup codex-command-runner codex-fs-helper"
             runs_on:
               group: ${{ github.event.repository.name }}-runners
               labels: ${{ github.event.repository.name }}-windows-arm64
@@ -87,7 +87,7 @@ jobs:
           Write-Host "Total RAM: $ramGiB GiB"
           Write-Host "Disk usage:"
           Get-PSDrive -PSProvider FileSystem | Format-Table -AutoSize Name, @{Name='Size(GB)';Expression={[math]::Round(($_.Used + $_.Free) / 1GB, 1)}}, @{Name='Free(GB)';Expression={[math]::Round($_.Free / 1GB, 1)}}
-      - uses: dtolnay/rust-toolchain@e081816240890017053eacbb1bdf337761dc5582 # 1.95.0
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
         with:
           targets: ${{ matrix.target }}
 
@@ -388,16 +388,18 @@ jobs:
               bundle_dir="$(mktemp -d)"
               runner_src="$dest/codex-command-runner-${target}.exe"
               setup_src="$dest/codex-windows-sandbox-setup-${target}.exe"
-              if [[ -f "$runner_src" && -f "$setup_src" ]]; then
+              fs_helper_src="$dest/codex-fs-helper-${target}.exe"
+              if [[ -f "$runner_src" && -f "$setup_src" && -f "$fs_helper_src" ]]; then
                 cp "$dest/$base" "$bundle_dir/$base"
                 cp "$runner_src" "$bundle_dir/codex-command-runner.exe"
                 cp "$setup_src" "$bundle_dir/codex-windows-sandbox-setup.exe"
+                cp "$fs_helper_src" "$bundle_dir/codex-fs-helper.exe"
                 # Use an absolute path so bundle zips land in the real dist
                 # dir even when 7z runs from a temp directory.
                 (cd "$bundle_dir" && 7z a "$repo_root/$dest/${base}.zip" .)
               else
                 echo "warning: missing sandbox binaries; falling back to single-binary zip"
-                echo "warning: expected $runner_src and $setup_src"
+                echo "warning: expected $runner_src, $setup_src and $fs_helper_src"
                 (cd "$dest" && 7z a "${base}.zip" "$base")
               fi
               rm -rf "$bundle_dir"

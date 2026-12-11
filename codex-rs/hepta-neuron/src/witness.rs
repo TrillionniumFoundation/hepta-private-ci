@@ -70,6 +70,11 @@ pub struct FileAnchorWitnessStore {
 }
 
 impl FileAnchorWitnessStore {
+    #[cfg(test)]
+    pub(crate) fn snapshot_bytes(&mut self) -> std::io::Result<Vec<u8>> {
+        crate::journal_lock::snapshot_bytes(&mut self.file)
+    }
+
     pub fn open(
         file: File,
         scope: JournalScope,

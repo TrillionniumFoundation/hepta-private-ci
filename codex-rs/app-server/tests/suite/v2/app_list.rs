@@ -183,6 +183,7 @@ async fn list_apps_uses_external_chatgpt_auth() -> Result<()> {
         Duration::ZERO,
         Duration::ZERO,
         &access_token,
+        /*directory_ready*/ None,
     )
     .await?;
 
@@ -579,11 +580,14 @@ async fn list_apps_emits_updates_and_returns_after_both_lists_load() -> Result<(
     ];
 
     let tools = vec![connector_tool("beta", "Beta App")?];
-    let (server_url, server_handle) = start_apps_server_with_delays(
-        connectors.clone(),
+    let directory_ready = Arc::new(tokio::sync::Semaphore::new(0));
+    let (server_url, server_handle, _) = start_apps_server_with_delays_and_control_inner(
+        connectors,
         tools,
-        Duration::from_millis(300),
         Duration::ZERO,
+        Duration::ZERO,
+        "chatgpt-token",
+        Some(Arc::clone(&directory_ready)),
     )
     .await?;
 
@@ -633,6 +637,8 @@ async fn list_apps_emits_updates_and_returns_after_both_lists_load() -> Result<(
 
     let first_update = read_app_list_updated_notification(&mut mcp).await?;
     assert_eq!(first_update.data, expected_accessible);
+    // Release the directory only after the accessible-only update is observed.
+    directory_ready.add_permits(2);
 
     let expected_merged = vec![
         AppInfo {
@@ -1204,13 +1210,17 @@ async fn list_apps_force_refetch_patches_updates_from_cached_snapshots() -> Resu
         },
     ];
     let initial_tools = vec![connector_tool("beta", "Beta App")?];
-    let (server_url, server_handle, server_control) = start_apps_server_with_delays_and_control(
-        initial_connectors,
-        initial_tools,
-        Duration::from_millis(300),
-        Duration::ZERO,
-    )
-    .await?;
+    let directory_ready = Arc::new(tokio::sync::Semaphore::new(0));
+    let (server_url, server_handle, server_control) =
+        start_apps_server_with_delays_and_control_inner(
+            initial_connectors,
+            initial_tools,
+            Duration::ZERO,
+            Duration::ZERO,
+            "chatgpt-token",
+            Some(Arc::clone(&directory_ready)),
+        )
+        .await?;
 
     let codex_home = TempDir::new()?;
     write_connectors_config(codex_home.path(), &server_url)?;
@@ -1259,6 +1269,7 @@ async fn list_apps_force_refetch_patches_updates_from_cached_snapshots() -> Resu
         }]
     );
 
+    directory_ready.add_permits(1);
     let warm_second_update = read_app_list_updated_notification(&mut mcp).await?;
     assert_eq!(
         warm_second_update.data,
@@ -1403,6 +1414,7 @@ async fn list_apps_force_refetch_patches_updates_from_cached_snapshots() -> Resu
         is_enabled: true,
         plugin_display_names: Vec::new(),
     }];
+    directory_ready.add_permits(1);
     let second_update = read_app_list_updated_notification(&mut mcp).await?;
     assert_eq!(second_update.data, expected_final);
 
@@ -1458,6 +1470,7 @@ struct AppsServerState {
     expected_account_id: String,
     response: Arc<StdMutex<serde_json::Value>>,
     directory_delay: Duration,
+    directory_ready: Option<Arc<tokio::sync::Semaphore>>,
 }
 
 #[derive(Clone)]
@@ -1546,6 +1559,7 @@ async fn start_apps_server_with_delays_and_control(
         directory_delay,
         tools_delay,
         "chatgpt-token",
+        /*directory_ready*/ None,
     )
     .await
 }
@@ -1556,6 +1570,7 @@ async fn start_apps_server_with_delays_and_control_inner(
     directory_delay: Duration,
     tools_delay: Duration,
     expected_bearer: &str,
+    directory_ready: Option<Arc<tokio::sync::Semaphore>>,
 ) -> Result<(String, JoinHandle<()>, AppsServerControl)> {
     let response = Arc::new(StdMutex::new(
         json!({ "apps": connectors, "next_token": null }),
@@ -1566,6 +1581,7 @@ async fn start_apps_server_with_delays_and_control_inner(
         expected_account_id: "account-123".to_string(),
         response: response.clone(),
         directory_delay,
+        directory_ready,
     };
     let state = Arc::new(state);
     let server_control = AppsServerControl {
@@ -1608,6 +1624,14 @@ async fn list_directory_connectors(
 ) -> Result<impl axum::response::IntoResponse, StatusCode> {
     if state.directory_delay > Duration::ZERO {
         tokio::time::sleep(state.directory_delay).await;
+    }
+
+    if let Some(directory_ready) = &state.directory_ready {
+        directory_ready
+            .acquire()
+            .await
+            .map_err(|_| StatusCode::SERVICE_UNAVAILABLE)?
+            .forget();
     }
 
     let bearer_ok = headers

@@ -174,6 +174,14 @@ impl FederatedEvidenceItemV2 {
     }
 }
 
+/// Completeness of one authenticated peer observation.
+///
+/// `Complete` means the peer proved a terminal non-empty result within the
+/// requested bound without known omission. `Partial` means coverage cannot be
+/// proven exhaustive, including an exact top-K ceiling, source-side omission,
+/// truncation, or a post-I/O authority invalidation. `Empty` is a terminal,
+/// valid zero-result observation at the bound frontier. `Indeterminate` has no
+/// admissible terminal observation.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum FederatedCompletenessV2 {
     Complete,
@@ -438,6 +446,8 @@ pub struct FederatedCoverageV2 {
     pub requested_peers: u32,
     pub completed_peers: u32,
     pub failed_peers: u32,
+    /// Terminal peer observations that cannot prove complete coverage.
+    pub partial_peers: u32,
     pub truncated_peers: u32,
     pub omitted_peer_candidates: u32,
     pub truncated_items: u32,
@@ -471,6 +481,7 @@ impl FederatedResultV2 {
         }
         if self.coverage.requested_peers != 1
             || u64::from(self.coverage.completed_peers) + u64::from(self.coverage.failed_peers) != 1
+            || self.coverage.partial_peers > self.coverage.completed_peers
             || self.coverage.truncated_peers != 0
             || self.coverage.omitted_peer_candidates != 0
             || self.coverage.failures.total() != u64::from(self.coverage.failed_peers)
@@ -490,11 +501,20 @@ impl FederatedResultV2 {
                 || self.remote_response_digest.is_some()
                 || self.authority_observation_digest.is_some()
                 || self.coverage.failed_peers != 1
+                || self.coverage.partial_peers != 0
                 || self.coverage.truncated_items != 0
             {
                 return Err(FederationV2Error::InvalidCompleteness);
             }
         } else {
+            if self.coverage.partial_peers
+                != u32::from(matches!(
+                    self.completeness,
+                    FederatedCompletenessV2::Partial
+                ))
+            {
+                return Err(FederationV2Error::InvalidCompleteness);
+            }
             if self.observed_frontier.is_none()
                 || self.remote_response_digest.is_none()
                 || self.authority_observation_digest.is_none()
@@ -559,6 +579,7 @@ impl FederatedResultV2 {
         push_u64(&mut bytes, u64::from(self.coverage.requested_peers));
         push_u64(&mut bytes, u64::from(self.coverage.completed_peers));
         push_u64(&mut bytes, u64::from(self.coverage.failed_peers));
+        push_u64(&mut bytes, u64::from(self.coverage.partial_peers));
         push_u64(&mut bytes, u64::from(self.coverage.truncated_peers));
         push_u64(&mut bytes, u64::from(self.coverage.omitted_peer_candidates));
         push_u64(&mut bytes, u64::from(self.coverage.truncated_items));
@@ -650,6 +671,7 @@ where
                     requested_peers: 1,
                     completed_peers: 0,
                     failed_peers: 1,
+                    partial_peers: 0,
                     truncated_peers: 0,
                     omitted_peer_candidates: 0,
                     truncated_items: 0,
@@ -746,6 +768,10 @@ where
                     requested_peers: 1,
                     completed_peers: 1,
                     failed_peers: 0,
+                    partial_peers: u32::from(matches!(
+                        completeness,
+                        FederatedCompletenessV2::Partial
+                    )),
                     truncated_peers: 0,
                     omitted_peer_candidates: 0,
                     truncated_items: u32::try_from(truncated_items).unwrap_or(u32::MAX),
@@ -775,14 +801,21 @@ where
     T: FederationTransportV2 + ?Sized,
     C: FederationAttemptControlV2 + ?Sized,
 {
-    let mut transport_future = transport.send_once(query);
+    // Delay adapter construction until the first stop check has passed.
+    let mut transport_future = std::pin::pin!(async { transport.send_once(query).await });
     let mut stop_future = control.wait_for_stop(query, lease);
     poll_fn(|context| {
         if let Poll::Ready(reason) = stop_future.as_mut().poll(context) {
             return Poll::Ready(Err(stop_reason_error(reason)));
         }
         match transport_future.as_mut().poll(context) {
-            Poll::Ready(result) => Poll::Ready(result),
+            Poll::Ready(result) => {
+                // The ready poll itself may have crossed the deadline or observed cancellation.
+                if let Poll::Ready(reason) = stop_future.as_mut().poll(context) {
+                    return Poll::Ready(Err(stop_reason_error(reason)));
+                }
+                Poll::Ready(result)
+            }
             Poll::Pending => Poll::Pending,
         }
     })
@@ -799,14 +832,21 @@ where
     A: FederationAuthorityV2 + ?Sized,
     C: FederationAttemptControlV2 + ?Sized,
 {
-    let mut authority_future = authority.revalidate(query, lease);
+    // Delay authority adapter construction until the first stop check has passed.
+    let mut authority_future = std::pin::pin!(async { authority.revalidate(query, lease).await });
     let mut stop_future = control.wait_for_stop(query, lease);
     poll_fn(|context| {
         if let Poll::Ready(reason) = stop_future.as_mut().poll(context) {
             return Poll::Ready(Err(stop_reason_error(reason)));
         }
         match authority_future.as_mut().poll(context) {
-            Poll::Ready(result) => Poll::Ready(result),
+            Poll::Ready(result) => {
+                // The ready poll itself may have crossed the deadline or observed cancellation.
+                if let Poll::Ready(reason) = stop_future.as_mut().poll(context) {
+                    return Poll::Ready(Err(stop_reason_error(reason)));
+                }
+                Poll::Ready(result)
+            }
             Poll::Pending => Poll::Pending,
         }
     })

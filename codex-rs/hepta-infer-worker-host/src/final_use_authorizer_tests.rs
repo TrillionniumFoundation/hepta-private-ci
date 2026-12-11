@@ -1,13 +1,12 @@
 use super::*;
 
 use std::os::unix::fs::PermissionsExt;
-use std::time::SystemTime;
-use std::time::UNIX_EPOCH;
 
-use codex_hepta_contracts::FinalUseGrant;
-use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
 use tokio::net::UnixListener;
+
+#[path = "final_use_issuer_test_support.rs"]
+mod issuer_fixture;
 
 fn binding(label: u8) -> FinalUseBinding {
     FinalUseBinding {
@@ -38,6 +37,7 @@ fn config(root: &Path, socket: PathBuf, verifying_key: [u8; 32]) -> FinalUseAuth
         revocation_revision: 1,
         revoked_grant_ids: BTreeSet::new(),
         issuer_timeout_ms: 2_000,
+        issuer_process_identity: None,
     }
 }
 
@@ -56,53 +56,9 @@ async fn serve_once(
     nonce: u8,
     denial_reason: Option<&str>,
 ) -> Result<()> {
-    let (mut stream, _) = listener.accept().await?;
-    let mut length = [0_u8; 4];
-    stream.read_exact(&mut length).await?;
-    let request_len = usize::try_from(u32::from_be_bytes(length))?;
-    if request_len == 0 || request_len > MAX_REQUEST_BYTES {
-        return Err("invalid test authority request length".into());
-    }
-    let mut request_bytes = vec![0_u8; request_len];
-    stream.read_exact(&mut request_bytes).await?;
-    let request: IssuerRequest = serde_json::from_slice(&request_bytes)?;
-    if request.schema_version != AUTHORITY_PORT_SCHEMA_VERSION
-        || request.operation != AUTHORITY_PORT_OPERATION
-    {
-        return Err("unexpected authority request protocol".into());
-    }
-
-    let grant = match signer {
-        Some(signer) => {
-            let now = u64::try_from(SystemTime::now().duration_since(UNIX_EPOCH)?.as_millis())?;
-            let grant = FinalUseGrant {
-                schema_version: 1,
-                signer_id: "authority-owner".to_string(),
-                authority_epoch: head.authority_epoch,
-                grant_id: format!("grant-{nonce}"),
-                nonce: [nonce; 32],
-                binding: request.binding,
-                not_before_unix_ms: now.saturating_sub(1_000),
-                expires_at_unix_ms: now
-                    .checked_add(60_000)
-                    .ok_or("test grant expiry overflow")?,
-            };
-            let signature = signer.sign(&grant.signing_bytes()?).to_bytes().to_vec();
-            Some(SignedFinalUseGrant { grant, signature })
-        }
-        None => None,
-    };
-    let response = IssuerResponse {
-        schema_version: AUTHORITY_PORT_SCHEMA_VERSION,
-        revocations: head,
-        grant,
-        denial_reason: denial_reason.map(str::to_string),
-    };
-    let response_bytes = serde_json::to_vec(&response)?;
-    let response_len = u32::try_from(response_bytes.len())?;
-    stream.write_all(&response_len.to_be_bytes()).await?;
-    stream.write_all(&response_bytes).await?;
-    stream.flush().await?;
+    let (stream, _) = listener.accept().await?;
+    let (reader, writer) = stream.into_split();
+    issuer_fixture::serve_connection(reader, writer, signer, head, nonce, denial_reason).await?;
     Ok(())
 }
 
@@ -211,6 +167,62 @@ fn connected_issuer_peer_uid_must_match_configured_owner() {
         .checked_add(1)
         .unwrap_or_else(|| owner.saturating_sub(1));
     assert!(validate_issuer_peer_uid(other, owner).is_err());
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn linux_issuer_process_pin_checks_each_field() -> Result<()> {
+    let snapshot = IssuerProcessSnapshot {
+        pid: 1,
+        start_time_ticks: 1,
+        executable_sha256: "a".repeat(64),
+        cgroup_sha256: "b".repeat(64),
+        boot_id_sha256: "c".repeat(64),
+    };
+    let expected = IssuerProcessIdentityConfig {
+        executable_sha256: snapshot.executable_sha256.clone(),
+        cgroup_sha256: snapshot.cgroup_sha256.clone(),
+        boot_id_sha256: snapshot.boot_id_sha256.clone(),
+    };
+    validate_issuer_process_snapshot(&snapshot, &expected)?;
+    let mut wrong_executable = expected.clone();
+    wrong_executable.executable_sha256 = "1".repeat(64);
+    assert!(validate_issuer_process_snapshot(&snapshot, &wrong_executable).is_err());
+    let mut wrong_cgroup = expected.clone();
+    wrong_cgroup.cgroup_sha256 = "2".repeat(64);
+    assert!(validate_issuer_process_snapshot(&snapshot, &wrong_cgroup).is_err());
+    let mut wrong_boot = expected;
+    wrong_boot.boot_id_sha256 = "3".repeat(64);
+    assert!(validate_issuer_process_snapshot(&snapshot, &wrong_boot).is_err());
+    assert!(validate_connected_issuer_process(None, Some(&wrong_boot)).is_err());
+    Ok(())
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn linux_production_open_keeps_legacy_config_and_rejects_an_invalid_pin() -> Result<()> {
+    let directory = tempfile::tempdir()?;
+    std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(0o700))?;
+    let signer = SigningKey::from_bytes(&[46; 32]);
+    let config_path = directory.path().join("authority.json");
+    let mut value = config(
+        directory.path(),
+        directory.path().join("unused.sock"),
+        signer.verifying_key().to_bytes(),
+    );
+    let legacy = serde_json::to_vec(&value)?;
+    std::fs::write(&config_path, legacy)?;
+    std::fs::set_permissions(&config_path, std::fs::Permissions::from_mode(0o600))?;
+    drop(UnixFinalUseAuthorizer::open(&config_path)?);
+
+    value.issuer_process_identity = Some(IssuerProcessIdentityConfig {
+        executable_sha256: String::new(),
+        cgroup_sha256: "1".repeat(64),
+        boot_id_sha256: "2".repeat(64),
+    });
+    std::fs::write(&config_path, serde_json::to_vec(&value)?)?;
+    assert!(UnixFinalUseAuthorizer::open(&config_path).is_err());
+    Ok(())
 }
 
 /// Bounded test issuer over the production Unix protocol. Only this separate

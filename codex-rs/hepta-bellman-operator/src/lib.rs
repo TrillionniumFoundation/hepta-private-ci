@@ -33,6 +33,7 @@ pub use loaded::TabularPayloadPinV1;
 pub use loaded::encode_tabular_payload_v1;
 mod learned_strict;
 mod reference;
+mod work_control;
 mod world_model;
 
 pub use authenticated::AuthenticatedApplicabilityAdmissionV2;
@@ -55,8 +56,10 @@ pub use learned::TabularOperatorPlanV1;
 pub use learned::TabularOperatorPredictionV1;
 pub use learned::TabularOperatorSampleV1;
 pub use learned::fit_tabular_operator;
+pub use learned::fit_tabular_operator_controlled_v3;
 pub use learned::predict_tabular_operator;
 pub use learned_strict::StrictLearnedOperatorError;
+pub use learned_strict::fit_tabular_operator_strict_controlled_v3;
 pub use learned_strict::fit_tabular_operator_strict_v2;
 pub use learned_strict::predict_tabular_operator_indexed_v2;
 pub use reference::ApplicabilityDecisionV1;
@@ -77,6 +80,9 @@ pub use reference::admit_operator_regularity;
 pub use reference::build_sensor_core;
 pub use reference::evaluate_bellman_reference;
 pub use reference::validate_applicability_certificate;
+pub use work_control::WorkCancellationV1;
+pub use work_control::WorkControlError;
+pub use work_control::WorkControlV1;
 pub use world_model::TabularWorldModelV1;
 pub use world_model::TransitionBranchV1;
 pub use world_model::TransitionEstimateV1;
@@ -84,6 +90,7 @@ pub use world_model::WorldModelError;
 pub use world_model::WorldModelPredictionV1;
 pub use world_model::WorldModelSampleV1;
 pub use world_model::fit_transition_model;
+pub use world_model::fit_transition_model_controlled_v3;
 pub use world_model::predict_transition;
 
 const MAX_SAMPLES: usize = 16_384;
@@ -243,13 +250,15 @@ pub fn train(request: TrainingRequest) -> Result<BellmanOperatorArtifact, Error>
 
 fn mul_q32(left: FixedQ32, right: FixedQ32) -> Result<FixedQ32, Error> {
     let product = i128::from(left.raw()) * i128::from(right.raw());
-    let adjusted = if product >= 0 {
-        product + SCALE / 2
+    let quotient = product / SCALE;
+    let twice_remainder = (product % SCALE).abs() * 2;
+    let rounded = if twice_remainder > SCALE || (twice_remainder == SCALE && quotient % 2 != 0) {
+        quotient + product.signum()
     } else {
-        product - SCALE / 2
+        quotient
     };
     Ok(FixedQ32::from_raw(
-        i64::try_from(adjusted / SCALE).map_err(|_| Error::Arithmetic)?,
+        i64::try_from(rounded).map_err(|_| Error::Arithmetic)?,
     ))
 }
 
@@ -285,7 +294,9 @@ fn digest_artifact(
     regularity: &RegularityProfile,
 ) -> Digest32 {
     let mut bytes = Vec::new();
-    bytes.extend_from_slice(b"hepta.bellman-operator.artifact.v1");
+    // V2 identifies the nearest-ties-even arithmetic profile. Rebuild legacy
+    // artifacts rather than treating a V1 digest as a pin for this profile.
+    bytes.extend_from_slice(b"hepta.bellman-operator.artifact.v2");
     push_id(&mut bytes, &request.artifact_id);
     push_id(&mut bytes, &request.producer_id);
     bytes.extend_from_slice(&request.generation.get().to_be_bytes());

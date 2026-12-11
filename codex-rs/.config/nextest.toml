@@ -11,6 +11,9 @@ path = "junit.xml"
 [profile.local]
 inherits = "default"
 
+[profile.local.junit]
+path = "junit.xml"
+
 [test-groups.app_server_protocol_codegen]
 max-threads = 1
 
@@ -111,3 +114,16 @@ filter = 'package(codex-hepta-operations) & test(growing_history_keeps_early_ide
 test-group = 'hepta_durable_capacity'
 slow-timeout = { period = "30s", terminate-after = 20 }
 retries = 0
+
+# The 256-instance workload registers real durable state and competes with
+# the paired-process fixture for the same filesystem and subprocess budget.
+[[profile.default.overrides]]
+filter = 'package(codex-hepta-supervisor) & test(qualifies_256_instances_fault_waves_and_global_lock_hol)'
+test-group = 'hepta_durable_capacity'
+slow-timeout = { period = "30s", terminate-after = 20 }
+retries = 0
+
+[[profile.default.overrides]]
+filter = 'package(codex-hepta-supervisor) & binary(paired_process_product)'
+test-group = 'hepta_durable_capacity'
+slow-timeout = { period = "30s", terminate-after = 6 }

@@ -102,6 +102,7 @@ impl AdaptiveAnchorJournalV1 {
             return Err(AdaptiveAnchorJournalErrorV1::Capacity);
         }
         if length == 0 {
+            file.0.seek(SeekFrom::Start(0))?;
             file.0.write_all(&expected_header)?;
             file.0.sync_all()?;
         } else {
@@ -313,7 +314,9 @@ mod tests {
 
     #[test]
     fn journal_preserves_committed_anchor_across_reopen_and_generation_rollover() {
-        let file = tempfile().expect("journal");
+        let mut file = tempfile().expect("journal");
+        file.seek(SeekFrom::Start(4_096))
+            .expect("position empty file");
         let scope = digest(b"scope");
         let magic = *b"HPAJ0001";
         let first = AdaptiveAnchorV1 {

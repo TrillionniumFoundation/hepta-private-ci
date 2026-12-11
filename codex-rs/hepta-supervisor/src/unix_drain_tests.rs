@@ -11,6 +11,7 @@ use codex_hepta_contracts::AgentId;
 use codex_hepta_fleet::AgentLifecycle;
 
 use super::AgentHealthProbeIdentity;
+use super::parse_agent_drain_response;
 use super::query_agent_drain_once;
 use crate::ProcessDriverError;
 
@@ -85,14 +86,14 @@ fn missing_or_closed_socket_never_becomes_a_drain_acknowledgement() -> TestResul
 fn malformed_or_wrong_generation_drain_frames_still_reject() -> TestResult {
     let temp = tempfile::tempdir()?;
     let identity = identity(&temp)?;
-    assert!(exchange(&identity, b"not-json\n".to_vec())?.is_err());
-    assert!(exchange(&identity, b"{}".to_vec())?.is_err());
+    assert!(parse_agent_drain_response(&identity, 17, b"not-json\n").is_err());
+    assert!(parse_agent_drain_response(&identity, 17, b"{}").is_err());
     let mut response = acknowledgement(&identity);
     response.current_generation = 8;
-    assert!(exchange(&identity, frame(&response)?)?.is_err());
+    assert!(parse_agent_drain_response(&identity, 17, &frame(&response)?).is_err());
     response.current_generation = 9;
     response.request_id = 16;
-    assert!(exchange(&identity, frame(&response)?)?.is_err());
+    assert!(parse_agent_drain_response(&identity, 17, &frame(&response)?).is_err());
     Ok(())
 }
 

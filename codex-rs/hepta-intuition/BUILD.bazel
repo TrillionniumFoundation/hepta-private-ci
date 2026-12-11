@@ -2,5 +2,7 @@ load("//:defs.bzl", "codex_rust_crate")
 
 codex_rust_crate(
     name = "hepta-intuition",
+    compile_data = ["testdata/production_contract_v2.json"],
+    crate_features = ["legacy-intuition-api"],
     crate_name = "codex_hepta_intuition",
 )

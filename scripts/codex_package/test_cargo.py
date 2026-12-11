@@ -24,6 +24,7 @@ class SourceBinariesForTargetTest(unittest.TestCase):
                 build_bwrap=False,
                 build_codex_command_runner=False,
                 build_codex_windows_sandbox_setup=False,
+                build_codex_fs_helper=False,
             ),
             [],
         )
@@ -40,6 +41,7 @@ class SourceBinariesForTargetTest(unittest.TestCase):
                 build_bwrap=False,
                 build_codex_command_runner=False,
                 build_codex_windows_sandbox_setup=False,
+                build_codex_fs_helper=False,
             ),
             [],
         )
@@ -56,6 +58,7 @@ class SourceBinariesForTargetTest(unittest.TestCase):
                 build_bwrap=False,
                 build_codex_command_runner=False,
                 build_codex_windows_sandbox_setup=False,
+                build_codex_fs_helper=False,
             ),
             [],
         )
@@ -70,8 +73,9 @@ class SourceBinariesForTargetTest(unittest.TestCase):
                 build_bwrap=False,
                 build_codex_command_runner=True,
                 build_codex_windows_sandbox_setup=True,
+                build_codex_fs_helper=True,
             ),
-            ["codex-command-runner", "codex-windows-sandbox-setup"],
+            ["codex-command-runner", "codex-windows-sandbox-setup", "codex-fs-helper"],
         )
 
     def test_missing_code_mode_host_is_built_for_app_server(self) -> None:
@@ -84,6 +88,7 @@ class SourceBinariesForTargetTest(unittest.TestCase):
                 build_bwrap=False,
                 build_codex_command_runner=False,
                 build_codex_windows_sandbox_setup=False,
+                build_codex_fs_helper=False,
             ),
             ["codex-code-mode-host"],
         )
@@ -95,6 +100,7 @@ class SourceBinariesForTargetTest(unittest.TestCase):
             code_mode_host = touch_file(root / "codex-code-mode-host.exe")
             command_runner = touch_file(root / "codex-command-runner.exe")
             sandbox_setup = touch_file(root / "codex-windows-sandbox-setup.exe")
+            fs_helper = touch_file(root / "codex-fs-helper.exe")
 
             outputs = build_source_binaries(
                 TARGET_SPECS["x86_64-pc-windows-msvc"],
@@ -106,12 +112,14 @@ class SourceBinariesForTargetTest(unittest.TestCase):
                 bwrap_bin=None,
                 codex_command_runner_bin=command_runner,
                 codex_windows_sandbox_setup_bin=sandbox_setup,
+                codex_fs_helper_bin=fs_helper,
             )
 
         self.assertEqual(outputs.entrypoint_bin, entrypoint)
         self.assertEqual(outputs.code_mode_host_bin, code_mode_host)
         self.assertEqual(outputs.codex_command_runner_bin, command_runner)
         self.assertEqual(outputs.codex_windows_sandbox_setup_bin, sandbox_setup)
+        self.assertEqual(outputs.codex_fs_helper_bin, fs_helper)
 
 
 def touch_file(path: Path) -> Path:

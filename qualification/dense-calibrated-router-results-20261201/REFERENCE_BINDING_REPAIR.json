@@ -1,0 +1,94 @@
+{
+  "schema": "hepta.historical-workflow-binding-repair.v1",
+  "parent_commit": "918f45490bfa6cf87964d187f7e5481fa70c19f0",
+  "immutable_development_publication": "6b7d2311ebdb9ce29625a193d17c244f01ebac02",
+  "frozen_selection_directory_changed": false,
+  "final_attempt_or_archive_changed": false,
+  "native_model_executions": 0,
+  "acceptance_checker_changed": false,
+  "workflow_added_or_restored": false,
+  "metadata_change": "Replace an unscoped historical path with the actual source commit, Git blob, filename and run URL. Every other JSON value is identical.",
+  "original_readback": {
+    "bytes": 9775,
+    "sha256": "0f61a169f3f10e0e4e1481abe59d87470eead04b500dfe3dfde8157d88768980",
+    "git_blob": "8f7618afe15abed9c9bdcd899f6a59ae04250463"
+  },
+  "original_readback_gzip": {
+    "bytes": 3661,
+    "sha256": "2279f7615af51afb05425a9efe461bb20b9bca06079bf483732717f8657864d9",
+    "git_blob": "e7c9f93a85029b77672ff2efb3ebc74c187c3bc0"
+  },
+  "current_readback": {
+    "bytes": 10376,
+    "sha256": "a6629223ec4469d499ef07f5d2d2c46f4da1d6e280c9091a04a74f0bd81f0fff",
+    "git_blob": "1a13635b38f4480f4532594cc20225a3a7158a6e"
+  },
+  "historical_workflow": {
+    "bytes": 2197,
+    "sha256": "fef122b6cf4fb16aad43286e0f2e3fe2290c51d0bc4b38c000c93ca94ae24f55",
+    "git_blob": "68bc145dfc6276f6ea8bf81b9bbc0edff84c35f2"
+  },
+  "historical_workflow_source": "30d4f13e517ffad9e72efd46b8f63c6517e74250",
+  "original_failed_job": {
+    "run": 46579056485,
+    "job": 142409061199,
+    "status": "failure",
+    "log": {
+      "bytes": 1934368,
+      "sha256": "56c387ee7a231d4abcf85266bf3d25622dda0b7f7b2085eae982aa5e0e10a21a",
+      "git_blob": "42119952205953574d9895b7e019547acf370688"
+    },
+    "log_gzip": {
+      "bytes": 214735,
+      "sha256": "cac27ae2c936a4718b1b58d8b335476db24e996365489c774fa6eca3b317c0e5",
+      "git_blob": "bb7225896735912090bdbc72d949a59570fcfcab"
+    }
+  },
+  "original_failure_reproduced_locally": true,
+  "after_repair_validation": {
+    "status": "passed",
+    "checks": [
+      {
+        "name": "docs-verify",
+        "argv": [
+          "python3",
+          "scripts/hepta-docs.py",
+          "verify",
+          "--profile",
+          "development"
+        ],
+        "returncode": 0,
+        "wall_seconds": 2.4923982199998136,
+        "stdout": "{\"adaptiveSpecifications\": 6, \"cnsOrgans\": 24, \"cnsReferenceGaps\": 22, \"contracts\": 205, \"dataDomains\": 67, \"declaredLeaseCount\": 1, \"externallyAttestedLeaseCount\": 0, \"historicalEvidenceRevalidated\": false, \"hnmfReferenceGaps\": 18, \"leaseActivationEvaluated\": false, \"leasedPathCount\": 1, \"legacyPaths\": 0, \"moduleTechnicalDocuments\": 40, \"modules\": 40, \"paperSources\": 4, \"planVersion\": \"8.0.0\", \"protocols\": 58, \"readinessDocumentationGaps\": 54, \"readinessProtocols\": 31, \"readinessSpecifications\": 9, \"sourceBindings\": 40, \"status\": \"PASS_HEPTA_DEVELOPMENT_DOCS_V8\", \"touchedLeaseCount\": 0, \"unresolvedPathConflicts\": 0, \"verificationProfile\": \"development\", \"workPackages\": 91}\n",
+        "stderr": ""
+      },
+      {
+        "name": "just-fmt",
+        "argv": [
+          "/workspace/scratch/fadf42de35d0/task-tools/bin/just",
+          "fmt",
+          "--base",
+          "918f45490bfa6cf87964d187f7e5481fa70c19f0"
+        ],
+        "returncode": 0,
+        "wall_seconds": 0.682700668000507,
+        "stdout": "No changed files need formatting. Use --all for a full repository check.\n",
+        "stderr": ""
+      },
+      {
+        "name": "diff-check",
+        "argv": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "returncode": 0,
+        "wall_seconds": 0.3316984089997277,
+        "stdout": "",
+        "stderr": ""
+      }
+    ],
+    "tests_or_model_executions_after_fmt": false
+  },
+  "authority": "DENY_ALL"
+}

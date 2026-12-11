@@ -23,13 +23,16 @@ jobs:
     # signal without putting PR latency back on the critical path. When
     # Code-mode unit tests run on every Bazel target. When authenticated RBE
     # is available, the Windows-cross shards exercise the source-built V8 path.
-    timeout-minutes: 60
+    # Hosted macOS runs the full suite with bounded native test parallelism.
+    # Intel can exceed 90 minutes while running the unchanged full suite.
+    # Allow the job to finish and upload its Bazel diagnostics.
+    timeout-minutes: ${{ matrix.os == 'macos-15-intel' && 150 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:
         include:
           # macOS
-          - os: macos-15
+          - os: xcode-27
             target: aarch64-apple-darwin
           - os: macos-15-intel
             target: x86_64-apple-darwin
@@ -78,6 +81,16 @@ jobs:
         shell: bash
         run: ./scripts/check-module-bazel-lock.sh
 
+      - name: Install native Linux test tools
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends openssh-client bubblewrap
+          test -x /usr/bin/ssh-keygen
+          dpkg-query -W -f='${Package} ${Version}\n' openssh-client
+          sha256sum /usr/bin/ssh-keygen
+
       - name: bazel test //...
         env:
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
@@ -92,6 +105,19 @@ jobs:
             -//codex-rs/v8-poc:v8-poc-unit-tests
           )
 
+          if [[ "${RUNNER_OS}" == "Linux" ]]; then
+            # These targets are still required; their native steps below
+            # provide system OpenSSH or working nested user namespaces.
+            bazel_targets+=(
+              -//codex-rs/hepta-operator-acceptance:hepta-operator-acceptance-tests
+              -//codex-rs/core:core-all-test
+              -//codex-rs/core:core-all-wine-exec-test
+              -//codex-rs/app-server:app-server-all-test
+              -//codex-rs/app-server:app-server-all-wine-exec-test
+              -//codex-rs/exec-server:exec-server-capability_discovery-test
+            )
+          fi
+
           bazel_wrapper_args=(
             --print-failed-action-summary
             --print-failed-test-logs
@@ -102,12 +128,72 @@ jobs:
             --test_verbose_timeout_warnings
             --build_metadata=COMMIT_SHA=${GITHUB_SHA}
           )
+          if [[ "${RUNNER_OS}" == "macOS" ]]; then
+            # Darwin has a short Unix socket address limit. Use an owned,
+            # canonical temporary directory rather than the long runner alias.
+            mac_test_tmpdir="$(mktemp -d /private/tmp/bz.XXXXXX)"
+            bazel_test_args+=(
+              "--test_env=CODEX_BAZEL_MAC_TEST_TMPDIR=${mac_test_tmpdir}"
+              "--sandbox_writable_path=${mac_test_tmpdir}"
+            )
+            # Limit contention among native tests without reducing remote
+            # build concurrency or filtering test targets.
+            if [[ "${{ matrix.os }}" == "macos-15-intel" ]]; then
+              bazel_test_args+=(--local_test_jobs=2)
+            else
+              bazel_test_args+=(--local_test_jobs=4)
+            fi
+          fi
           ./.github/scripts/run-bazel-ci.sh \
             "${bazel_wrapper_args[@]}" \
             -- \
             "${bazel_test_args[@]}" \
             -- \
             "${bazel_targets[@]}"
+
+      - name: Run operator acceptance with native OpenSSH
+        if: ${{ !cancelled() && runner.os == 'Linux' }}
+        env:
+          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+        shell: bash
+        run: |
+          ./.github/scripts/run-bazel-ci.sh \
+            --print-failed-action-summary \
+            --print-failed-test-logs \
+            -- \
+            test \
+            --strategy=TestRunner=sandboxed \
+            --test_tag_filters=-argument-comment-lint \
+            --nocache_test_results \
+            --build_metadata=COMMIT_SHA=${GITHUB_SHA} \
+            --build_metadata=TAG_job=native-openssh-test \
+            -- \
+            //codex-rs/hepta-operator-acceptance:hepta-operator-acceptance-tests
+
+      - name: Run Core, App Server, and Exec Server integration tests with native user namespaces
+        if: ${{ !cancelled() && runner.os == 'Linux' }}
+        env:
+          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+        shell: bash
+        run: |
+          ./.github/scripts/run-bazel-ci.sh \
+            --print-failed-action-summary \
+            --print-failed-test-logs \
+            -- \
+            test \
+            --strategy=TestRunner=local \
+            --test_env=PATH \
+            --test_tag_filters=-argument-comment-lint \
+            --test_verbose_timeout_warnings \
+            --nocache_test_results \
+            --build_metadata=COMMIT_SHA=${GITHUB_SHA} \
+            --build_metadata=TAG_job=native-core-integration-test \
+            -- \
+            //codex-rs/core:core-all-test \
+            //codex-rs/core:core-all-wine-exec-test \
+            //codex-rs/app-server:app-server-all-test \
+            //codex-rs/app-server:app-server-all-wine-exec-test \
+            //codex-rs/exec-server:exec-server-capability_discovery-test
 
       - name: Upload Bazel execution logs
         if: always() && !cancelled()
@@ -177,6 +263,7 @@ jobs:
         run: python .github/scripts/llvm_header_parser_smoke.py --bazel-msvc
 
       - name: bazel test shard
+        id: windows_test_shard
         env:
           BAZEL_TEST_SHARD: ${{ matrix.shard }}
           BAZEL_TEST_SHARD_COUNT: 4
@@ -230,6 +317,14 @@ jobs:
             -- \
             "${selected_targets[@]}"
 
+      - name: Report Windows loader fault modules
+        if: failure() && steps.windows_test_shard.outcome == 'failure' && !cancelled()
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          ./.github/scripts/report-windows-loader-faults.ps1
+          ./.github/scripts/probe-windows-fs-helper-loader.ps1
+
       - name: Upload Bazel execution logs
         if: always() && !cancelled()
         continue-on-error: true
@@ -247,7 +342,7 @@ jobs:
     timeout-minutes: 30
     # Preserve the existing required-check surface while the real work happens
     # in the sharded Windows jobs above.
-    if: always()
+    if: ${{ !cancelled() }}
     needs: test-windows-shard
     runs-on: ubuntu-24.04
     name: Bazel test on windows-latest for x86_64-pc-windows-msvc
@@ -352,7 +447,7 @@ jobs:
           # that the Bazel test job uses.
           - os: ubuntu-24.04
             target: x86_64-unknown-linux-gnu
-          - os: macos-15
+          - os: xcode-27
             target: aarch64-apple-darwin
           - os: windows-latest
             target: x86_64-pc-windows-msvc
@@ -439,7 +534,7 @@ jobs:
         include:
           - os: ubuntu-24.04
             target: x86_64-unknown-linux-gnu
-          - os: macos-15
+          - os: xcode-27
             target: aarch64-apple-darwin
           - os: windows-latest
             target: x86_64-pc-windows-msvc

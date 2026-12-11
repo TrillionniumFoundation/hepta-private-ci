@@ -6,19 +6,12 @@
 
 #![forbid(unsafe_code)]
 
+// `CanonicalRunOutcomeV1` intentionally keeps its bounded ready envelope inline.
+// Boxing that public product boundary would add heap allocation and break the
+// stable API solely to satisfy a size heuristic; the enum is constructed once
+// and consumed immediately at the Agentd handoff.
+#[allow(clippy::large_enum_variant)]
 mod canonical;
-mod cell_ndu_selection;
-
-pub use cell_ndu_selection::CellNduCandidateEvidenceV1;
-pub use cell_ndu_selection::CellNduEvaluationReceiptV1;
-pub use cell_ndu_selection::CellNduEvaluationRequestV1;
-pub use cell_ndu_selection::CellNduExecutionReceiptV1;
-pub use cell_ndu_selection::CellNduSelectionDecisionV1;
-pub use cell_ndu_selection::CellNduSelectionErrorV1;
-pub use cell_ndu_selection::CellSelectionTokenV1;
-pub use cell_ndu_selection::evaluate_cell_ndu_v1;
-pub use cell_ndu_selection::execute_cell_ndu_v1;
-pub use cell_ndu_selection::select_cell_ndu_v1;
 
 pub use canonical::AdvisoryDecisionReceiptV1;
 pub use canonical::AdvisoryDecisionV1;
@@ -27,6 +20,7 @@ pub use canonical::CanonicalFreshnessOracleV1;
 pub use canonical::CanonicalIntelligenceError;
 pub use canonical::CanonicalIntelligenceRunRequestV1;
 pub use canonical::CanonicalIntelligenceSnapshotV1;
+pub use canonical::CanonicalNduPrefixV1;
 pub use canonical::CanonicalOwnerPortsV1;
 pub use canonical::CanonicalPortDecisionV1;
 pub use canonical::CanonicalPortFailureClassV1;
@@ -49,13 +43,20 @@ pub use canonical::assemble_context;
 pub use canonical::build_legal_candidates;
 pub use canonical::decide_boundary;
 pub use canonical::prepare_intelligence_run;
+pub use canonical::suspend_after_ndu;
 pub use canonical::validate_current_snapshot;
 
+mod cell_circuit_route;
 mod evaluated_shadow;
 mod ndu_stochastic_admission;
+mod neuron_observation;
 mod neuron_runtime;
 mod outcome_credit_v2;
 
+pub use cell_circuit_route::CellCircuitBranchV1;
+pub use cell_circuit_route::CellCircuitDecisionV1;
+pub use cell_circuit_route::CellCircuitRouteErrorV1;
+pub use cell_circuit_route::CellCircuitRoutePolicyV1;
 pub use evaluated_shadow::EvaluatedShadowError;
 pub use evaluated_shadow::EvaluatedShadowReceiptV1;
 pub use evaluated_shadow::EvaluatedShadowRequestV1;
@@ -116,6 +117,7 @@ pub use topology_product::topology_evaluation_signing_payload_v1;
 pub use topology_product::topology_generation_signing_payload_v1;
 
 mod intuition_qualification;
+mod intuition_qualification_v3;
 
 pub use intuition_qualification::AuthenticatedIntuitionDecisionV1;
 pub use intuition_qualification::AuthenticatedIntuitionDecisionV2;
@@ -128,6 +130,12 @@ pub use intuition_qualification::QualifiedEvaluatedShadowRequestV2;
 pub use intuition_qualification::decide_authenticated_intuition_v1;
 pub use intuition_qualification::decide_authenticated_intuition_v2;
 pub use intuition_qualification::run_qualified_evaluated_shadow_v2;
+pub use intuition_qualification_v3::AuthenticatedIntuitionDecisionV3;
+pub use intuition_qualification_v3::IntuitionQualificationErrorV3;
+pub use intuition_qualification_v3::IntuitionQualificationProofV3;
+pub use intuition_qualification_v3::decide_authenticated_intuition_v3;
+pub use intuition_qualification_v3::decide_authenticated_intuition_with_proof_v3;
+pub use neuron_observation::group_cell_observation_from_evidence_v1;
 pub use neuron_runtime::run_neuron_tick_v1;
 
 mod capability_snapshot;
@@ -153,13 +161,21 @@ pub use prompt_pipeline::compile_exercised_prompt_context_v1;
 pub use prompt_pipeline::observe_prompt_delivery_v1;
 pub use prompt_pipeline::prepare_prompt_delivery_v1;
 
+mod ndu_snapshot;
 mod pipeline_v2;
+mod pipeline_v3;
 mod prompt_delivery;
 
+pub use ndu_snapshot::NduSnapshotRefError;
+pub use ndu_snapshot::NduSnapshotRefV1;
 pub use pipeline_v2::LaneFRunRequestV2;
 pub use pipeline_v2::LaneFShadowPipelineReceiptV2;
 pub use pipeline_v2::PipelineErrorV2;
 pub use pipeline_v2::run_shadow_pipeline_v2;
+pub use pipeline_v3::LaneFRunRequestV3;
+pub use pipeline_v3::LaneFShadowPipelineReceiptV3;
+pub use pipeline_v3::PipelineErrorV3;
+pub use pipeline_v3::run_shadow_pipeline_v3;
 pub use prompt_delivery::PromptRegistryCompilationErrorV2;
 pub use prompt_delivery::PromptRegistryCompilationRequestV2;
 pub use prompt_delivery::PromptRegistryCompiledContextV2;

@@ -30,6 +30,16 @@ fn find_python() -> Option<String> {
     None
 }
 
+// These fixtures only need the standard library. Do not load runner-local
+// site initialization, user packages, or Python startup environment overrides.
+#[cfg(unix)]
+fn isolated_python_args(args: impl IntoIterator<Item = String>) -> Vec<String> {
+    ["-I".to_string(), "-S".to_string()]
+        .into_iter()
+        .chain(args)
+        .collect()
+}
+
 fn setsid_available() -> bool {
     if cfg!(windows) {
         return false;
@@ -212,58 +222,6 @@ async fn wait_for_python_repl_ready(
 }
 
 #[cfg(unix)]
-async fn wait_for_python_repl_ready_via_probe(
-    writer: &tokio::sync::mpsc::Sender<Vec<u8>>,
-    output_rx: &mut tokio::sync::broadcast::Receiver<Vec<u8>>,
-    timeout_ms: u64,
-    newline: &str,
-) -> anyhow::Result<Vec<u8>> {
-    let mut collected = Vec::new();
-    let marker = "__codex_pty_ready__";
-    let deadline = tokio::time::Instant::now() + tokio::time::Duration::from_millis(timeout_ms);
-    let probe_window = tokio::time::Duration::from_millis(if cfg!(windows) { 750 } else { 250 });
-
-    while tokio::time::Instant::now() < deadline {
-        writer
-            .send(format!("print('{marker}'){newline}").into_bytes())
-            .await?;
-
-        let probe_deadline = tokio::time::Instant::now() + probe_window;
-        loop {
-            let now = tokio::time::Instant::now();
-            if now >= deadline || now >= probe_deadline {
-                break;
-            }
-            let remaining = std::cmp::min(
-                deadline.saturating_duration_since(now),
-                probe_deadline.saturating_duration_since(now),
-            );
-            match tokio::time::timeout(remaining, output_rx.recv()).await {
-                Ok(Ok(chunk)) => {
-                    collected.extend_from_slice(&chunk);
-                    if String::from_utf8_lossy(&collected).contains(marker) {
-                        return Ok(collected);
-                    }
-                }
-                Ok(Err(tokio::sync::broadcast::error::RecvError::Lagged(_))) => continue,
-                Ok(Err(tokio::sync::broadcast::error::RecvError::Closed)) => {
-                    anyhow::bail!(
-                        "PTY output closed while waiting for Python REPL readiness: {:?}",
-                        String::from_utf8_lossy(&collected)
-                    );
-                }
-                Err(_) => break,
-            }
-        }
-    }
-
-    anyhow::bail!(
-        "timed out waiting for Python REPL readiness in PTY: {:?}",
-        String::from_utf8_lossy(&collected)
-    );
-}
-
-#[cfg(unix)]
 fn process_exists(pid: i32) -> anyhow::Result<bool> {
     let result = unsafe { libc::kill(pid, 0) };
     if result == 0 {
@@ -298,7 +256,12 @@ async fn wait_for_marker_pid(
         let remaining = deadline.saturating_duration_since(now);
         let chunk = tokio::time::timeout(remaining, output_rx.recv())
             .await
-            .map_err(|_| anyhow::anyhow!("timeout waiting for PTY output"))??;
+            .map_err(|_| {
+                anyhow::anyhow!(
+                    "timed out waiting for marker {marker:?} in PTY output: {:?}",
+                    String::from_utf8_lossy(&collected)
+                )
+            })??;
         collected.extend_from_slice(&chunk);
 
         let text = String::from_utf8_lossy(&collected);
@@ -894,15 +857,17 @@ fn assert_pty_shutdown_with_detached_child(
     let (session, child_pid) = runtime.block_on(async {
         let marker = "__codex_detached_pid:";
         // The detached child retains the slave descriptors but outlives the
-        // original process group. Its alarm bounds a regressed runtime drop.
+        // original process group. Configure the terminal in its owner before
+        // forking; the detached child only needs to observe input readiness.
+        // Its alarm bounds a regressed runtime drop.
         let script = format!(
             r"import os, select, signal, time, tty
 signal.alarm(10)
+tty.setraw(0)
 if os.fork() == 0:
     os.setsid()
     signal.signal(signal.SIGHUP, signal.SIG_IGN)
     signal.alarm(10)
-    tty.setraw(0)
     print('{marker}' + str(os.getpid()), flush=True)
     select.select([0], [], [])
     print('__codex_input_ready__', flush=True)
@@ -914,7 +879,7 @@ time.sleep(10)
         let env_map: HashMap<String, String> = std::env::vars().collect();
         let spawned = spawn_pty_process(
             &python,
-            &["-c".to_string(), script],
+            &isolated_python_args(["-c".to_string(), script]),
             Path::new("."),
             &env_map,
             &None,
@@ -1055,7 +1020,7 @@ fn pty_terminate_allows_runtime_shutdown_with_full_output_channel() -> anyhow::R
                 ..
             } = spawn_pty_process(
                 &python,
-                &["-c".to_string(), script.to_string()],
+                &isolated_python_args(["-c".to_string(), script.to_string()]),
                 Path::new("."),
                 &env_map,
                 &None,
@@ -1119,7 +1084,7 @@ async fn pty_dropped_output_receiver_keeps_draining_child() -> anyhow::Result<()
             ..
         } = spawn_pty_process(
             &python,
-            &["-c".to_string(), script.to_string()],
+            &isolated_python_args(["-c".to_string(), script.to_string()]),
             Path::new("."),
             &env_map,
             &None,
@@ -1128,7 +1093,9 @@ async fn pty_dropped_output_receiver_keeps_draining_child() -> anyhow::Result<()
         )
         .await?;
         drop(stdout_rx);
-        let code = tokio::time::timeout(std::time::Duration::from_secs(2), exit_rx).await??;
+        // Leave room for the child's ten-second alarm to produce a failing
+        // exit status if its large write stops draining.
+        let code = tokio::time::timeout(std::time::Duration::from_secs(12), exit_rx).await??;
         assert_eq!(code, 0, "child should finish even when output is discarded");
     }
     Ok(())
@@ -1156,7 +1123,7 @@ print('__complete__', flush=True)
     let env_map: HashMap<String, String> = std::env::vars().collect();
     let spawned = spawn_pty_process(
         &python,
-        &["-c".to_string(), script.to_string()],
+        &isolated_python_args(["-c".to_string(), script.to_string()]),
         Path::new("."),
         &env_map,
         &None,
@@ -1173,7 +1140,8 @@ print('__complete__', flush=True)
     drop(writer);
     session.close_stdin();
 
-    let (output, code) = collect_output_until_exit(output_rx, exit_rx, /*timeout_ms*/ 5_000).await;
+    // Let the child's ten-second alarm report a stuck transfer before the harness times out.
+    let (output, code) = collect_output_until_exit(output_rx, exit_rx, /*timeout_ms*/ 12_000).await;
     assert_eq!(
         (code, String::from_utf8_lossy(&output).trim()),
         (0, "__complete__")
@@ -1391,14 +1359,26 @@ async fn pty_preserving_inherited_fds_keeps_python_repl_running() -> anyhow::Res
     let preserved_fd = unsafe { std::fs::File::from_raw_fd(fds[1]) };
 
     let mut env_map: HashMap<String, String> = std::env::vars().collect();
+    // Exercise the interactive process and inherited fd, not Python's terminal
+    // UI. A plain terminal avoids PyREPL's redraw traffic on slower runners.
+    env_map.insert("TERM".to_string(), "dumb".to_string());
     env_map.insert(
         "PRESERVED_FD".to_string(),
         preserved_fd.as_raw_fd().to_string(),
     );
 
+    let ready_marker = "__codex_preserved_pty_ready__";
+    let args = vec![
+        "-i".to_string(),
+        "-q".to_string(),
+        "-c".to_string(),
+        format!(
+            "import os; os.fstat(int(os.environ['PRESERVED_FD'])); print('{ready_marker}', flush=True)"
+        ),
+    ];
     let spawned = spawn_pty_process(
         &python,
-        &[],
+        &isolated_python_args(args),
         Path::new("."),
         &env_map,
         &None,
@@ -1412,19 +1392,18 @@ async fn pty_preserving_inherited_fds_keeps_python_repl_running() -> anyhow::Res
     let (session, mut output_rx, exit_rx) = combine_spawned_output(spawned);
     let writer = session.writer_sender();
     let newline = "\n";
-    let mut output = wait_for_python_repl_ready_via_probe(
-        &writer,
-        &mut output_rx,
-        /*timeout_ms*/ 5_000,
-        newline,
-    )
-    .await?;
+    // A literal sent through the PTY can be echoed before Python evaluates
+    // it. Wait for output from the interpreter's startup command instead.
+    wait_for_python_repl_ready(&mut output_rx, /*timeout_ms*/ 5_000, ready_marker).await?;
     let marker = "__codex_preserved_py_pid:";
     writer
-        .send(format!("import os; print('{marker}' + str(os.getpid())){newline}").into_bytes())
+        .send(
+            format!("import os; print('{marker}' + str(os.getpid()), flush=True){newline}")
+                .into_bytes(),
+        )
         .await?;
 
-    let python_pid = match wait_for_marker_pid(&mut output_rx, marker, /*timeout_ms*/ 2_000).await {
+    let python_pid = match wait_for_marker_pid(&mut output_rx, marker, /*timeout_ms*/ 5_000).await {
         Ok(pid) => pid,
         Err(err) => {
             session.terminate();
@@ -1436,10 +1415,10 @@ async fn pty_preserving_inherited_fds_keeps_python_repl_running() -> anyhow::Res
         "expected python pid {python_pid} to stay alive after prompt output"
     );
 
-    writer.send(format!("exit(){newline}").into_bytes()).await?;
-    let (remaining_output, code) =
-        collect_output_until_exit(output_rx, exit_rx, /*timeout_ms*/ 5_000).await;
-    output.extend_from_slice(&remaining_output);
+    writer
+        .send(format!("raise SystemExit(0){newline}").into_bytes())
+        .await?;
+    let (_, code) = collect_output_until_exit(output_rx, exit_rx, /*timeout_ms*/ 5_000).await;
 
     assert_eq!(code, 0, "expected python to exit cleanly");
 

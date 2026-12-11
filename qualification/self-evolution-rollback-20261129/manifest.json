@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.audit.self-evolution-rollback.manifest.v1",
+  "base_commit": "4e7e4be101d6ef01421cb78c07312d1bc42262d5",
+  "evidence_uncompressed_sha256": "66e34367f0fa24faff43143911e732b5a24c80a0a336377a7fa6b3ab633ccc16",
+  "evidence_gzip_sha256": "1f28afaa31f5a1c6e2945114c382ef476e51bf64220f6d45e6edd475e97baf2a",
+  "evidence_base64_file_sha256": "cf7d8338058d77ada3c4c615360f735c3e6c88056fd3e3832ee5856abea42fe9",
+  "source_identities": [
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/closure_tests.rs",
+      "sha256": "ec51262c18fb3b059c80dfce2b2b0ffe44418535cb9bc241f704d9fac8ba2d7f",
+      "git_blob_sha": "fbc7c1fe6abe05457008d6f3ce4afc8d990c44f1"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/durable_holdout_tests.rs",
+      "sha256": "e329fbda699594201cd6cd0ff915bf12b97ba8b083c5dcf3c217ce217553b922",
+      "git_blob_sha": "9c0f17040b4bac480f58b991f614f714f3ec62f1"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/fenced_holdout_file_tests.rs",
+      "sha256": "110881a80b71b713eb951627f5fbb9390b90ccd20cec9f56497b29f774033162",
+      "git_blob_sha": "ce6b0f0abecee349ae25543b289a64fd69eaa2a0"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/fenced_holdout_tests.rs",
+      "sha256": "ba3c01b77610e9628db8d706c995c3ee63f9b8e1a3dcb7b154511b898ef1a598",
+      "git_blob_sha": "4cdfe5bc2a242dd9962e51e101e42f2bad503ca1"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/holdout_journal.rs",
+      "sha256": "3dc164aa0b6abfafd78f3f68fd8f6abf9d03510fa91c55f762c3cbb6d8fc290d",
+      "git_blob_sha": "046ae58ab5c55336aa2682701a024f5f59a8b17f"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/longitudinal_time_tests.rs",
+      "sha256": "cedf2c365714f692f439e0d13f5add9c68223a9caa919a9dc62d44783193f466",
+      "git_blob_sha": "a0475e5638f7602ed235b49c911e3341583dfb1f"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/ndu_convergence_tests.rs",
+      "sha256": "af293eb084713668cd24f46e7293712d64172b037e6ffe5319dc3cdebe6fe5b5",
+      "git_blob_sha": "6b355640ef7f5c74a4062f9c3b30f11f7cfaefa2"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/ndu_well_posedness_tests.rs",
+      "sha256": "ecbcad1c697663c83bff390f4a59764ee82acccb0cfa9a197769c6c06f369bd0",
+      "git_blob_sha": "d2d64dd82528d6ec76dc9ae42b4c9e9398d0a06d"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/self_evolution_selection.rs",
+      "sha256": "d3d419399b44efead7b6192fe5aec761bcd31e254d4a40d5fa56409fbc9a2534",
+      "git_blob_sha": "4ffefa4d018ac1b262ac66ce872158a775a36d8a"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/sequential_tests.rs",
+      "sha256": "d99b6f518671ce3e5acf89fa9d230e69245e94b0a4c842ff30b4ba26544fc594",
+      "git_blob_sha": "a44b7bc44d13b92439dfdd57dd32189062ace58c"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/signed_qualification_e2e_tests.rs",
+      "sha256": "d9b17c176a7b33eee5fc39cf7a862aa0c7daa8a27fd3ca71f1dd76b43e32a943",
+      "git_blob_sha": "1214e31a267f0ffc78721dd2d2418ceb10d30462"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/self_evolution_rollback_tests.rs",
+      "sha256": "90c57a4d87deb2f1feee1d559c4e44dda0ee9aebc83339456c33a8fb141dc5a8",
+      "git_blob_sha": "8ad6f985b41af25e49433b93a5491c53675fbcef"
+    }
+  ],
+  "final_tests": {
+    "passed": 122,
+    "skipped": 0,
+    "command": "just test -p codex-hepta-intelligence-eval",
+    "full_workspace": false
+  },
+  "strict_fix_exit": 0,
+  "fmt_exit": 0
+}

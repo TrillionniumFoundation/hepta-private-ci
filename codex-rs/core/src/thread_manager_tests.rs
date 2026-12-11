@@ -1281,6 +1281,112 @@ async fn shutdown_all_threads_bounded_submits_shutdown_to_every_thread() {
 }
 
 #[tokio::test]
+async fn bounded_shutdown_preserves_replacement_runtime() -> anyhow::Result<()> {
+    #[derive(Default)]
+    struct FirstThreadStop {
+        blocked: std::sync::atomic::AtomicBool,
+        entered: tokio::sync::Notify,
+        release: tokio::sync::Notify,
+    }
+
+    impl codex_extension_api::ThreadLifecycleContributor<Config> for FirstThreadStop {
+        fn on_thread_stop<'a>(
+            &'a self,
+            _input: codex_extension_api::ThreadStopInput<'a>,
+        ) -> codex_extension_api::ExtensionFuture<'a, ()> {
+            Box::pin(async move {
+                if !self.blocked.swap(true, Ordering::AcqRel) {
+                    self.entered.notify_one();
+                    self.release.notified().await;
+                }
+            })
+        }
+    }
+
+    let temp_dir = tempdir()?;
+    let mut config = test_config().await;
+    config.codex_home = temp_dir.path().join("codex-home").abs();
+    config.cwd = config.codex_home.abs();
+    std::fs::create_dir_all(&config.codex_home)?;
+    let stop = Arc::new(FirstThreadStop::default());
+    let mut extensions = codex_extension_api::ExtensionRegistryBuilder::new();
+    extensions.thread_lifecycle_contributor(stop.clone());
+    let auth = AuthManager::from_auth_for_testing(CodexAuth::from_api_key("dummy"));
+    let state_db = init_state_db(&config).await;
+    let manager = ThreadManager::new(
+        &config,
+        Arc::clone(&auth),
+        build_models_manager(&config, auth),
+        crate::CodexAppsToolsCache::default(),
+        SessionSource::Exec,
+        Arc::new(codex_exec_server::EnvironmentManager::default_for_tests()),
+        Arc::new(extensions.build()),
+        Arc::new(crate::test_support::EmptyUserInstructionsProvider),
+        /*analytics_events_client*/ None,
+        thread_store_from_config(&config, state_db.clone()),
+        local_agent_graph_store_from_state_db(state_db.as_ref()),
+        TEST_INSTALLATION_ID.to_string(),
+        /*attestation_provider*/ None,
+        /*external_time_provider*/ None,
+    );
+    let original = manager
+        .start_thread(StartThreadOptions::new(config.clone()))
+        .await?;
+    let thread_id = original.thread_id;
+    original.thread.ensure_rollout_materialized().await;
+    original.thread.session.flush_rollout().await?;
+
+    // Leave the bounded caller suspended while another owner removes the old
+    // runtime and resumes the same saved thread.
+    let deadline = Duration::from_secs(10);
+    let shutdown = manager.shutdown_all_threads_bounded(deadline);
+    tokio::pin!(shutdown);
+    tokio::time::timeout(deadline, async {
+        tokio::select! {
+            report = &mut shutdown => anyhow::bail!("shutdown finished before the stop gate: {report:?}"),
+            () = stop.entered.notified() => Ok(()),
+        }
+    })
+    .await??;
+    stop.release.notify_one();
+    tokio::time::timeout(deadline, original.thread.wait_until_terminated()).await?;
+    let removed = manager
+        .remove_thread_if_matches(&thread_id, &original.thread)
+        .await
+        .ok_or_else(|| anyhow::anyhow!("original runtime was not registered"))?;
+    assert!(Arc::ptr_eq(&removed, &original.thread));
+
+    let control = manager.agent_control();
+    assert_eq!(
+        control
+            .resume_agent_from_rollout(config, thread_id, SessionSource::Exec)
+            .await?,
+        thread_id,
+    );
+    let replacement = manager.get_thread(thread_id).await?;
+    assert!(!Arc::ptr_eq(&replacement, &original.thread));
+    assert_eq!(
+        tokio::time::timeout(deadline, shutdown).await?,
+        ThreadShutdownReport {
+            completed: vec![thread_id],
+            ..Default::default()
+        }
+    );
+    assert!(Arc::ptr_eq(
+        &manager.get_thread(thread_id).await?,
+        &replacement
+    ));
+    assert_eq!(
+        manager
+            .shutdown_all_threads_bounded(deadline)
+            .await
+            .completed,
+        vec![thread_id]
+    );
+    Ok(())
+}
+
+#[tokio::test]
 async fn code_mode_session_provider_is_shared_across_threads() {
     let temp_dir = tempdir().expect("tempdir");
     let mut config = test_config().await;

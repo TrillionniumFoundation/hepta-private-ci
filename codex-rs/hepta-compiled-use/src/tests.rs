@@ -1,0 +1,264 @@
+use super::action::ACTION_PAYLOAD_OFFSET;
+use super::*;
+
+fn digest(value: &[u8]) -> Digest32 {
+    Digest32::of_bytes(value)
+}
+fn grant() -> CapabilityGrantV1 {
+    CapabilityGrantV1 {
+        digest: digest(b"grant"),
+        allowed: 1 | 2 | 4 | 8 | 16,
+    }
+}
+fn verifier() -> ActionVerifierV1 {
+    ActionVerifierV1 {
+        generation: 7,
+        grant: grant(),
+    }
+}
+fn click(sequence: u64) -> ActionFrameV1 {
+    ActionFrameV1 {
+        generation: 7,
+        sequence,
+        capability_digest: grant().digest,
+        arguments: ActionArgumentsV1::Click {
+            target_digest: digest(b"element"),
+            x: 3,
+            y: 4,
+        },
+    }
+}
+
+#[test]
+fn fixed_abi_round_trips_without_executable_payload() {
+    let frame = click(1).encode().expect("encode");
+    assert_eq!(frame.len(), ACTION_FRAME_BYTES_V1);
+    assert!(frame[ACTION_PAYLOAD_OFFSET + 40..].iter().all(|b| *b == 0));
+    assert_eq!(ActionFrameV1::decode(&frame).expect("decode"), click(1));
+}
+
+#[test]
+fn queue_is_bounded_and_sequence_fenced() {
+    let mut queue = SharedMemoryQueueV1::new(verifier(), 1).expect("queue");
+    queue.push(click(1)).expect("first");
+    assert_eq!(queue.push(click(3)), Err(ActionErrorV1::SequenceMismatch));
+    assert_eq!(queue.push(click(2)), Err(ActionErrorV1::QueueFull));
+    assert_eq!(queue.pop().expect("pop").frame(), &click(1));
+    queue.push(click(2)).expect("second");
+}
+
+#[test]
+fn queue_does_not_remove_a_malformed_head() {
+    let mut queue = SharedMemoryQueueV1::new(verifier(), 2).expect("queue");
+    queue
+        .push_batch(&[click(1), click(2)])
+        .expect("queue frames");
+    queue.frames.front_mut().expect("head")[ACTION_PAYLOAD_OFFSET + 40] = 1;
+    let before = queue.frames.clone();
+
+    assert_eq!(queue.pop(), Err(ActionErrorV1::NonCanonicalPadding));
+    assert_eq!(queue.frames, before);
+    assert_eq!(queue.next_sequence, 3);
+}
+
+#[test]
+fn current_verifier_rejections_retain_the_queue_in_order() {
+    let initial = verifier();
+    let mut queue = SharedMemoryQueueV1::new(initial, 2).expect("queue");
+    queue
+        .push_batch(&[click(1), click(2)])
+        .expect("queue frames");
+    let before = queue.frames.clone();
+
+    let invalid = ActionVerifierV1 {
+        grant: CapabilityGrantV1 {
+            allowed: u16::MAX,
+            ..initial.grant
+        },
+        ..initial
+    };
+    let stale = ActionVerifierV1 {
+        generation: initial.generation - 1,
+        ..initial
+    };
+    let rotated = ActionVerifierV1 {
+        grant: CapabilityGrantV1 {
+            digest: digest(b"new grant"),
+            ..initial.grant
+        },
+        ..initial
+    };
+    let narrowed = ActionVerifierV1 {
+        grant: CapabilityGrantV1 {
+            allowed: CapabilityV1::Scroll as u16,
+            ..initial.grant
+        },
+        ..initial
+    };
+
+    for (current, error) in [
+        (invalid, ActionErrorV1::InvalidCapabilityGrant),
+        (stale, ActionErrorV1::GenerationMismatch),
+        (rotated, ActionErrorV1::CapabilityDenied),
+        (narrowed, ActionErrorV1::CapabilityDenied),
+    ] {
+        assert_eq!(queue.pop_with_current_verifier(current), Err(error));
+        assert_eq!(queue.frames, before);
+        assert_eq!(queue.next_sequence, 3);
+    }
+
+    let click_only = ActionVerifierV1 {
+        grant: CapabilityGrantV1 {
+            allowed: CapabilityV1::Click as u16,
+            ..initial.grant
+        },
+        ..initial
+    };
+    for sequence in 1..=2 {
+        assert_eq!(
+            queue
+                .pop_with_current_verifier(click_only)
+                .expect("pop")
+                .frame(),
+            &click(sequence)
+        );
+    }
+    assert_eq!(
+        queue.pop_with_current_verifier(initial),
+        Err(ActionErrorV1::QueueEmpty)
+    );
+}
+
+#[test]
+fn a_widened_current_grant_does_not_replace_the_queue_grant() {
+    let current = verifier();
+    let initial = ActionVerifierV1 {
+        grant: CapabilityGrantV1 {
+            allowed: CapabilityV1::Scroll as u16,
+            ..current.grant
+        },
+        ..current
+    };
+    let mut queue = SharedMemoryQueueV1::new(initial, 1).expect("queue");
+    let frame = click(1).encode().expect("frame");
+    queue.frames.push_back(frame);
+
+    assert_eq!(
+        queue.pop_with_current_verifier(current),
+        Err(ActionErrorV1::CapabilityDenied)
+    );
+    assert_eq!(queue.frames.front(), Some(&frame));
+}
+
+#[test]
+fn batch_preserves_prefix_and_sequence_after_a_late_rejection() {
+    let mut queue = SharedMemoryQueueV1::new(verifier(), 3).expect("queue");
+    queue.push(click(1)).expect("prefix");
+    let mut wrong_grant = click(3);
+    wrong_grant.capability_digest = digest(b"other");
+
+    assert_eq!(
+        queue.push_batch(&[click(2), wrong_grant]),
+        Err(ActionErrorV1::CapabilityDenied)
+    );
+    assert_eq!(
+        queue.push_batch(&[click(2), click(4)]),
+        Err(ActionErrorV1::SequenceMismatch)
+    );
+    assert_eq!(
+        queue.push_batch(&[click(2), click(3), click(4)]),
+        Err(ActionErrorV1::QueueFull)
+    );
+    assert_eq!(queue.len(), 1);
+
+    queue.push_batch(&[click(2), click(3)]).expect("retry");
+    for sequence in 1..=3 {
+        assert_eq!(
+            queue.pop().expect("verified frame").frame(),
+            &click(sequence)
+        );
+    }
+    assert!(queue.is_empty());
+}
+
+#[test]
+fn batch_limits_and_sequence_overflow_leave_queue_unchanged() {
+    let mut queue = SharedMemoryQueueV1::new(verifier(), MAX_QUEUE_CAPACITY).expect("queue");
+    let oversized = vec![click(1); MAX_PROPOSAL_ACTIONS + 1];
+    assert_eq!(queue.push_batch(&[]), Err(ActionErrorV1::ProposalLimit));
+    assert_eq!(
+        queue.push_batch(&oversized),
+        Err(ActionErrorV1::ProposalLimit)
+    );
+    assert_eq!(queue.next_sequence, 1);
+    queue.next_sequence = u64::MAX - 1;
+
+    assert_eq!(
+        queue.push_batch(&[click(u64::MAX - 1), click(u64::MAX)]),
+        Err(ActionErrorV1::SequenceMismatch)
+    );
+    assert!(queue.is_empty());
+    assert_eq!(queue.next_sequence, u64::MAX - 1);
+}
+
+#[test]
+fn verifier_rejects_wrong_capability_and_generation() {
+    let mut action = click(1);
+    action.capability_digest = digest(b"other");
+    assert_eq!(
+        verifier().verify(&action),
+        Err(ActionErrorV1::CapabilityDenied)
+    );
+    action = click(1);
+    action.generation = 8;
+    assert_eq!(
+        verifier().verify(&action),
+        Err(ActionErrorV1::GenerationMismatch)
+    );
+}
+
+#[test]
+fn malformed_padding_and_digest_are_rejected() {
+    let mut frame = click(1).encode().expect("encode");
+    frame[ACTION_PAYLOAD_OFFSET + 40] = 1;
+    assert_eq!(
+        ActionFrameV1::decode(&frame),
+        Err(ActionErrorV1::NonCanonicalPadding)
+    );
+    let mut frame = click(1).encode().expect("encode");
+    frame[56] ^= 1;
+    assert_eq!(
+        ActionFrameV1::decode(&frame),
+        Err(ActionErrorV1::DigestMismatch)
+    );
+}
+
+#[test]
+fn compiled_plan_is_proposal_only_and_sequence_bound() {
+    let proposal = propose_compiled_use_v1(verifier(), vec![click(1), click(2)]).expect("proposal");
+    assert_eq!(proposal.actions.len(), 2);
+    assert!(!proposal.authority.grants_any());
+    assert!(!proposal.proposal_digest.is_zero());
+    assert_eq!(
+        propose_compiled_use_v1(verifier(), vec![click(1), click(3)]),
+        Err(ActionErrorV1::SequenceMismatch)
+    );
+    verify_compiled_use_proposal_v1(verifier(), &proposal).expect("verify proposal");
+    let mut tampered = proposal;
+    tampered.actions[0].arguments = ActionArgumentsV1::Click {
+        target_digest: digest(b"other-element"),
+        x: 9,
+        y: 9,
+    };
+    assert_eq!(
+        verify_compiled_use_proposal_v1(verifier(), &tampered),
+        Err(ActionErrorV1::DigestMismatch)
+    );
+}
+
+#[test]
+fn default_sandbox_never_executes() {
+    let mut sandbox = DenyByDefaultSandboxV1;
+    let verified = verifier().verify_and_bind(&click(1)).expect("verified");
+    assert_eq!(sandbox.submit(verified), Err(SandboxErrorV1::NotConfigured));
+}

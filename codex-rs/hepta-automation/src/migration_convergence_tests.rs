@@ -1,22 +1,23 @@
+use codex_state::SqliteConfig;
+use codex_utils_absolute_path::AbsolutePathBuf;
 use sqlx::migrate::Migrate;
+use tempfile::TempDir;
 
 use super::*;
 
-async fn historical_pool(displaced: bool) -> (SqlitePool, tempfile::TempDir) {
-    // Keep the test's actual SQLite file and WAL alive until after pool.close().
-    // Routing through the canonical shim preserves strict Clippy on Windows.
-    let directory = tempfile::tempdir().expect("private historical SQLite fixture");
-    let root = directory
+async fn historical_pool(displaced: bool) -> (SqlitePool, TempDir) {
+    // Keep an isolated SQLite home alive for the entire historical replay.
+    // Use the same audited connection shim as the durable automation owner;
+    // in-memory PoolOptions::connect bypasses its connection policy.
+    let home = tempfile::tempdir().expect("isolated historical SQLite home");
+    let canonical_home = home
         .path()
         .canonicalize()
-        .expect("canonical SQLite fixture root");
-    let db_path = root.join("historical-automation.sqlite3");
-    let config = codex_state::SqliteConfig::new_for_testing(
-        codex_utils_absolute_path::AbsolutePathBuf::try_from(root)
-            .expect("canonical fixture root must be absolute"),
-    );
-    let pool = config
-        .open_read_write_pool(&db_path)
+        .expect("canonical historical SQLite home");
+    let sqlite_home =
+        AbsolutePathBuf::try_from(canonical_home.clone()).expect("absolute historical SQLite home");
+    let pool = SqliteConfig::new_for_testing(sqlite_home)
+        .open_durable_evidence_pool(&canonical_home.join("historical.sqlite3"))
         .await
         .expect("SQLite owner");
     let mut connection = pool.acquire().await.expect("owner connection");
@@ -56,26 +57,27 @@ async fn historical_pool(displaced: bool) -> (SqlitePool, tempfile::TempDir) {
             .expect("historical branch migration");
     }
     drop(connection);
-    (pool, directory)
+    (pool, home)
 }
 
 #[tokio::test]
 async fn historical_sqlite_shim_keeps_parallel_owner_fixtures_isolated() {
-    let (canonical, canonical_root) = historical_pool(false).await;
-    let (displaced, displaced_root) = historical_pool(true).await;
-    assert_ne!(canonical_root.path(), displaced_root.path());
-    assert!(canonical_root.path().join("historical-automation.sqlite3").is_file());
-    assert!(displaced_root.path().join("historical-automation.sqlite3").is_file());
+    let (canonical, canonical_home) = historical_pool(/*displaced*/ false).await;
+    let (displaced, displaced_home) = historical_pool(/*displaced*/ true).await;
+    assert_ne!(canonical_home.path(), displaced_home.path());
+    assert!(canonical_home.path().join("historical.sqlite3").is_file());
+    assert!(displaced_home.path().join("historical.sqlite3").is_file());
 
     let original_displaced: Vec<Vec<u8>> =
         sqlx::query_scalar("SELECT checksum FROM _sqlx_migrations ORDER BY version")
             .fetch_all(&displaced)
             .await
             .expect("independent displaced migration history");
-    sqlx::query("UPDATE _sqlx_migrations SET checksum = x'00' WHERE version = 4")
+    let mutation = sqlx::query("UPDATE _sqlx_migrations SET checksum = x'00' WHERE version = 4")
         .execute(&canonical)
         .await
         .expect("corrupt only the canonical test fixture");
+    assert_eq!(mutation.rows_affected(), 1);
     let still_displaced: Vec<Vec<u8>> =
         sqlx::query_scalar("SELECT checksum FROM _sqlx_migrations ORDER BY version")
             .fetch_all(&displaced)
@@ -90,7 +92,7 @@ async fn historical_sqlite_shim_keeps_parallel_owner_fixtures_isolated() {
 #[tokio::test]
 async fn both_historical_branches_converge_without_rewriting_checksums() {
     for displaced in [false, true] {
-        let (pool, _source_root) = historical_pool(displaced).await;
+        let (pool, _history_home) = historical_pool(displaced).await;
         let before: Vec<Vec<u8>> =
             sqlx::query_scalar("SELECT checksum FROM _sqlx_migrations ORDER BY version")
                 .fetch_all(&pool)
@@ -144,7 +146,7 @@ async fn unknown_or_dirty_history_is_not_relabelled() {
         "UPDATE _sqlx_migrations SET checksum = x'00' WHERE version=4",
         "UPDATE _sqlx_migrations SET success=0 WHERE version=5",
     ] {
-        let (pool, _source_root) = historical_pool(true).await;
+        let (pool, _history_home) = historical_pool(true).await;
         sqlx::query(mutation)
             .execute(&pool)
             .await
@@ -167,9 +169,8 @@ async fn reopen_persisted_history(displaced: bool, after_rebind: bool) {
     let temp = tempfile::tempdir().expect("private owner root");
     let root = temp.path().join("owner");
     std::fs::create_dir(&root).expect("owner directory");
-    // The persisted SQLite owner requires the exact canonical root on Windows.
-    let root = root.canonicalize().expect("canonical private owner root");
-    let (pool, _source_root) = historical_pool(displaced).await;
+    let root = root.canonicalize().expect("canonical owner directory");
+    let (pool, _history_home) = historical_pool(displaced).await;
     let before: Vec<Vec<u8>> =
         sqlx::query_scalar("SELECT checksum FROM _sqlx_migrations ORDER BY version")
             .fetch_all(&pool)
@@ -231,7 +232,7 @@ async fn displaced_cut_after_rebind_reopens() {
 
 #[tokio::test]
 async fn occupied_relocation_rolls_back_all_history_rebinding() {
-    let (pool, _source_root) = historical_pool(/*displaced*/ true).await;
+    let (pool, _history_home) = historical_pool(/*displaced*/ true).await;
     sqlx::query("INSERT INTO _sqlx_migrations(version,description,installed_on,success,checksum,execution_time) SELECT 17,description,installed_on,success,checksum,execution_time FROM _sqlx_migrations WHERE version=4")
         .execute(&pool).await.expect("inject conflicting target identity");
     let before: Vec<(i64, Vec<u8>)> =
@@ -247,4 +248,91 @@ async fn occupied_relocation_rolls_back_all_history_rebinding() {
             .expect("after rollback");
     assert_eq!(before, after);
     pool.close().await;
+}
+
+#[tokio::test]
+async fn circuit_v20_owner_reopens_without_rewriting_either_checksum() {
+    let (pool, _history_home) = historical_pool(false).await;
+    let mut connection = pool.acquire().await.expect("legacy connection");
+    for migration in MIGRATOR
+        .iter()
+        .filter(|migration| (6..=19).contains(&migration.version))
+    {
+        connection
+            .apply("_sqlx_migrations", migration)
+            .await
+            .expect("common legacy migration");
+    }
+    let mut circuit = MIGRATOR
+        .iter()
+        .find(|migration| migration.version == 21)
+        .expect("exact Circuit V2 migration")
+        .clone();
+    circuit.version = 20;
+    connection
+        .apply("_sqlx_migrations", &circuit)
+        .await
+        .expect("original Circuit V2 v20");
+    let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").expect("owner ID");
+    sqlx::query(
+        "INSERT INTO circuit_v2_definitions VALUES (?, 'retained', 1, 'digest', '{}', NULL, 0)",
+    )
+    .bind(owner.as_str())
+    .execute(&mut *connection)
+    .await
+    .expect("legacy owner record");
+    drop(connection);
+
+    let root = tempfile::tempdir().expect("isolated destination root");
+    let destination = root.path().canonicalize().expect("canonical path");
+    sqlx::query("VACUUM INTO ?")
+        .bind(
+            destination
+                .join(AUTOMATION_DB_FILENAME)
+                .to_str()
+                .expect("path"),
+        )
+        .execute(&pool)
+        .await
+        .expect("durable legacy snapshot");
+    pool.close().await;
+
+    let provider = MIGRATOR
+        .iter()
+        .find(|migration| migration.version == 20)
+        .expect("canonical provider identity migration");
+    for _ in 0..2 {
+        let store = AutomationStore::open_root(destination.clone(), owner.clone())
+            .await
+            .expect("public owner reopen");
+        let adopted: Vec<(i64, Vec<u8>)> = sqlx::query_as(
+            "SELECT version, checksum FROM _sqlx_migrations WHERE version IN (20, 21) ORDER BY version",
+        )
+        .fetch_all(&store.pool)
+        .await
+        .expect("both exact migration identities");
+        assert_eq!(
+            adopted,
+            [
+                (20, provider.checksum.to_vec()),
+                (21, circuit.checksum.to_vec())
+            ]
+        );
+        let stored: String = sqlx::query_scalar(
+            "SELECT definition_json FROM circuit_v2_definitions WHERE owner_agent_id = ? AND circuit_id = 'retained'",
+        )
+        .bind(owner.as_str())
+        .fetch_one(&store.pool)
+        .await
+        .expect("original Circuit V2 row");
+        assert_eq!(stored, "{}");
+        let provider_columns: i64 = sqlx::query_scalar(
+            "SELECT count(*) FROM pragma_table_info('taskflow_effect_dispatch_attempts') WHERE name = 'provider_effect_key'",
+        )
+        .fetch_one(&store.pool)
+        .await
+        .expect("canonical provider identity column");
+        assert_eq!(provider_columns, 1);
+        store.close().await;
+    }
 }

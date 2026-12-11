@@ -50,12 +50,31 @@ use crate::MemoryRevisionDraft;
 use crate::QueuedReceipt;
 use crate::SourceDraft;
 use crate::StableMemoryId;
+use crate::cognitive_intelligence_writer::CorrectionTarget;
 use crate::local_lease_outbox::InheritedQueuedReceipt;
 use crate::local_lease_outbox::dispatch_operation_digest;
 #[cfg(test)]
 use crate::local_lease_outbox::legacy_dispatch_operation_digest;
 use crate::operation_claims;
 use crate::operation_claims::DurableDispatchClaim;
+
+#[path = "production_cognitive_readback.rs"]
+mod cognitive_readback;
+pub use cognitive_readback::ProductionCognitiveCommitAcknowledgementV1;
+pub use cognitive_readback::ProductionCognitiveMutationQueryV1;
+pub use cognitive_readback::ProductionCognitiveQueryFuture;
+pub use cognitive_readback::ProductionCognitiveReadFuture;
+pub use cognitive_readback::ProductionCognitiveReadbackError;
+
+#[path = "production_cognitive_marker.rs"]
+mod cognitive_marker;
+
+#[path = "production_reconciliation_cursor.rs"]
+mod reconciliation_cursor;
+#[path = "production_terminal_journal.rs"]
+mod terminal_journal;
+
+use terminal_journal::TerminalObservation;
 
 /// Schema version of the externally-authorized H4 writer boundary.
 pub const PRODUCTION_DURABLE_WRITER_SCHEMA_VERSION: u32 = 1;
@@ -356,6 +375,35 @@ pub trait ProductionCognitiveMutation:
     production_cognitive_mutation_sealed::Sealed + Send + Sync
 {
     fn owner_agent_id(&self) -> &AgentId;
+
+    /// Prepare historical query coordinates before committing a remember.
+    /// This grants no permission and does not append any durable record.
+    fn prepare_remember_query<'a>(
+        &'a self,
+        access: &'a CognitiveAccess,
+        source: &'a SourceDraft,
+        draft: &'a MemoryDraft,
+        facts: &'a KgFactSetDraft,
+    ) -> ProductionCognitiveQueryFuture<'a>;
+
+    /// Commit only if the exact prepared owner/generation/input still matches.
+    /// An existing committed occurrence retains the original duplicate-write rejection.
+    fn remember_prepared<'a>(
+        &'a self,
+        query: &'a ProductionCognitiveMutationQueryV1,
+        access: &'a CognitiveAccess,
+        source: &'a SourceDraft,
+        draft: &'a MemoryDraft,
+        facts: &'a KgFactSetDraft,
+    ) -> ProductionCognitiveMutationFuture<'a>;
+
+    /// Read a historical commit through the current owner of the same lease.
+    /// None is only this observation cut, never a retry or source-use capability.
+    fn read_remember_commit<'a>(
+        &'a self,
+        access: &'a CognitiveAccess,
+        query: &'a ProductionCognitiveMutationQueryV1,
+    ) -> ProductionCognitiveReadFuture<'a>;
 
     fn remember_with_kg<'a>(
         &'a self,
@@ -896,51 +944,66 @@ impl ProductionDurableWriter {
     where
         T: FinalUseProductionOutboxTarget + ?Sized,
     {
+        self.reconcile_target_batch_with_cursor(
+            target,
+            limit,
+            &reconciliation_cursor::ReconciliationCursor::default(),
+        )
+        .await
+    }
+
+    async fn reconcile_target_batch_with_cursor<T>(
+        &self,
+        target: &T,
+        limit: usize,
+        cursor: &reconciliation_cursor::ReconciliationCursor,
+    ) -> Result<usize, ProductionWriterError>
+    where
+        T: FinalUseProductionOutboxTarget + ?Sized,
+    {
         self.verify_authority().await?;
         if !(1..=256).contains(&limit) {
             return Err(ProductionWriterError::Invalid(
                 "reconcile batch limit must be 1..=256".to_string(),
             ));
         }
-        let operation_ids = sqlx::query_scalar::<_, String>(
-            "SELECT o.operation_id
-             FROM cognitive_operation_ledger o
-             WHERE o.lease_id = ? AND o.destination_id = ?
-               AND (
-                   SELECT e.event_kind
-                   FROM cognitive_local_events e
-                   WHERE e.lease_id = o.lease_id
-                     AND e.occurrence_key = o.operation_id
-                   ORDER BY e.event_sequence DESC
-                   LIMIT 1
-               ) IN ('indeterminate', 'reconcile_still_indeterminate')
-             ORDER BY o.prepared_at_unix_seconds, o.operation_id
-             LIMIT ?",
-        )
-        .bind(self.lease_id())
-        .bind(target.destination_id())
-        .bind(i64::try_from(limit).map_err(|_| {
-            ProductionWriterError::Invalid("reconcile batch limit overflow".to_string())
-        })?)
-        .fetch_all(&self.store.pool)
-        .await
-        .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
-
-        let mut reconciled = 0_usize;
-        for operation_id in operation_ids {
+        let mut observed = std::collections::BTreeSet::new();
+        let mut reconciled = 0;
+        for _ in 0..limit {
+            let Some(operation_id) = cursor.reserve_next(self, target.destination_id()).await?
+            else {
+                break;
+            };
+            // A short cycle cannot amplify the observer calls in one pass.
+            if !observed.insert(operation_id.clone()) {
+                break;
+            }
             let request = self
                 .reconciliation_request(&operation_id, target.destination_id())
                 .await?;
             match target.observe_terminal(&request).await {
-                ProductionTerminalObservation::Applied { .. } => {
-                    self.reconcile(&operation_id, LocalReconcileOutcome::Committed)
-                        .await?;
+                ProductionTerminalObservation::Applied { receipt } => {
+                    self.reconcile_terminal_observation(
+                        &request,
+                        TerminalObservation::Committed { receipt: &receipt },
+                    )
+                    .await?;
                     reconciled += 1;
                 }
-                ProductionTerminalObservation::NotApplied { .. }
-                | ProductionTerminalObservation::Quarantined { .. } => {
-                    self.reconcile(&operation_id, LocalReconcileOutcome::Rejected)
-                        .await?;
+                ProductionTerminalObservation::NotApplied { reason } => {
+                    self.reconcile_terminal_observation(
+                        &request,
+                        TerminalObservation::NotApplied { reason: &reason },
+                    )
+                    .await?;
+                    reconciled += 1;
+                }
+                ProductionTerminalObservation::Quarantined { reason } => {
+                    self.reconcile_terminal_observation(
+                        &request,
+                        TerminalObservation::Quarantined { reason: &reason },
+                    )
+                    .await?;
                     reconciled += 1;
                 }
                 ProductionTerminalObservation::Indeterminate { .. } => {
@@ -1350,13 +1413,8 @@ impl ProductionDurableWriter {
         };
         let outcome = future.await;
         let settled = if inherited_from_generation.is_some() {
-            self.settle_inherited_dispatch_outcome(
-                request,
-                &receipt.occurrence_key,
-                dispatch_claim_event_id,
-                outcome,
-            )
-            .await
+            self.settle_inherited_dispatch_outcome(request, dispatch_claim_event_id, outcome)
+                .await
         } else {
             self.settle_dispatch_outcome(
                 request,
@@ -1399,14 +1457,16 @@ impl ProductionDurableWriter {
     async fn settle_inherited_dispatch_outcome(
         &self,
         request: ProductionDispatchRequest,
-        occurrence_key: &str,
         dispatch_claim_event_id: String,
         outcome: ProductionTargetOutcome,
     ) -> Result<ProductionDispatchReceipt, ProductionWriterError> {
         match outcome {
             ProductionTargetOutcome::Committed { receipt } => {
                 let local = self
-                    .reconcile(occurrence_key, LocalReconcileOutcome::Committed)
+                    .reconcile_terminal_observation(
+                        &request,
+                        TerminalObservation::Committed { receipt: &receipt },
+                    )
                     .await?;
                 Ok(ProductionDispatchReceipt {
                     request,
@@ -1420,7 +1480,10 @@ impl ProductionDurableWriter {
             }
             ProductionTargetOutcome::NotApplied { reason } => {
                 let local = self
-                    .reconcile(occurrence_key, LocalReconcileOutcome::Rejected)
+                    .reconcile_terminal_observation(
+                        &request,
+                        TerminalObservation::NotApplied { reason: &reason },
+                    )
                     .await?;
                 Ok(ProductionDispatchReceipt {
                     request,
@@ -1434,7 +1497,10 @@ impl ProductionDurableWriter {
             }
             ProductionTargetOutcome::Rejected { reason } => {
                 let local = self
-                    .reconcile(occurrence_key, LocalReconcileOutcome::Rejected)
+                    .reconcile_terminal_observation(
+                        &request,
+                        TerminalObservation::Rejected { reason: &reason },
+                    )
                     .await?;
                 Ok(ProductionDispatchReceipt {
                     request,
@@ -1537,6 +1603,43 @@ impl ProductionCognitiveMutation for ProductionCognitiveMutationCapability {
         self.writer.store().owner_agent_id()
     }
 
+    fn prepare_remember_query<'a>(
+        &'a self,
+        access: &'a CognitiveAccess,
+        source: &'a SourceDraft,
+        draft: &'a MemoryDraft,
+        facts: &'a KgFactSetDraft,
+    ) -> ProductionCognitiveQueryFuture<'a> {
+        Box::pin(self.prepare_remember_readback(access, source, draft, facts))
+    }
+
+    fn remember_prepared<'a>(
+        &'a self,
+        query: &'a ProductionCognitiveMutationQueryV1,
+        access: &'a CognitiveAccess,
+        source: &'a SourceDraft,
+        draft: &'a MemoryDraft,
+        facts: &'a KgFactSetDraft,
+    ) -> ProductionCognitiveMutationFuture<'a> {
+        Box::pin(async move {
+            let current = self
+                .prepare_remember_readback(access, source, draft, facts)
+                .await?;
+            if &current != query {
+                return Err(ProductionWriterError::StaleReceipt.into());
+            }
+            self.remember_with_kg(access, source, draft, facts).await
+        })
+    }
+
+    fn read_remember_commit<'a>(
+        &'a self,
+        access: &'a CognitiveAccess,
+        query: &'a ProductionCognitiveMutationQueryV1,
+    ) -> ProductionCognitiveReadFuture<'a> {
+        Box::pin(self.read_remember_readback(access, query))
+    }
+
     fn remember_with_kg<'a>(
         &'a self,
         access: &'a CognitiveAccess,
@@ -1608,8 +1711,10 @@ impl ProductionCognitiveMutation for ProductionCognitiveMutationCapability {
                 .correct_with_kg_tx(
                     &mut transaction,
                     access,
-                    memory_id,
-                    expected_revision,
+                    CorrectionTarget {
+                        memory_id,
+                        expected_revision,
+                    },
                     source,
                     draft,
                     facts,
@@ -1808,6 +1913,7 @@ impl ProductionCognitiveMutationCapability {
             external_effect: false,
         };
         receipt.receipt_sha256 = receipt.compute_receipt_sha256();
+        cognitive_marker::insert_in_transaction(transaction, &receipt).await?;
         Ok(receipt)
     }
 }
@@ -1853,8 +1959,36 @@ fn production_cognitive_input_digest<T: Serialize + ?Sized>(
     Ok(Sha256Digest::for_bytes(&bytes))
 }
 
+struct ProductionCognitiveOperationContext<'a> {
+    grant_digest: &'a Sha256Digest,
+    authority_epoch: u64,
+    owner_epoch: u64,
+    lease_id: &'a str,
+    generation: u64,
+}
+
 fn production_cognitive_operation_digest(
     writer: &ProductionDurableWriter,
+    mutation_kind: &str,
+    input_payload_sha256: &Sha256Digest,
+    expected_predecessor_revision: Option<u64>,
+) -> Sha256Digest {
+    production_cognitive_operation_digest_for_context(
+        ProductionCognitiveOperationContext {
+            grant_digest: &writer.authority.grant_digest,
+            authority_epoch: writer.authority.authority_epoch,
+            owner_epoch: writer.authority.owner_epoch,
+            lease_id: writer.lease_id(),
+            generation: writer.generation(),
+        },
+        mutation_kind,
+        input_payload_sha256,
+        expected_predecessor_revision,
+    )
+}
+
+fn production_cognitive_operation_digest_for_context(
+    context: ProductionCognitiveOperationContext<'_>,
     mutation_kind: &str,
     input_payload_sha256: &Sha256Digest,
     expected_predecessor_revision: Option<u64>,
@@ -1865,11 +1999,11 @@ fn production_cognitive_operation_digest(
     digest_framed(
         b"hepta:production-cognitive-mutation-operation:v1",
         &[
-            writer.authority.grant_digest.as_str().as_bytes(),
-            &writer.authority.authority_epoch.to_be_bytes(),
-            &writer.authority.owner_epoch.to_be_bytes(),
-            writer.lease_id().as_bytes(),
-            &writer.generation().to_be_bytes(),
+            context.grant_digest.as_str().as_bytes(),
+            &context.authority_epoch.to_be_bytes(),
+            &context.owner_epoch.to_be_bytes(),
+            context.lease_id.as_bytes(),
+            &context.generation.to_be_bytes(),
             mutation_kind.as_bytes(),
             input_payload_sha256.as_str().as_bytes(),
             &predecessor,
@@ -2148,6 +2282,7 @@ impl ProductionOutboxDispatcher {
 pub struct ProductionFinalUseOutboxDispatcher {
     final_use: FinalUseAuthority,
     target: Arc<dyn FinalUseProductionOutboxTarget>,
+    reconciliation_cursor: Arc<reconciliation_cursor::ReconciliationCursor>,
 }
 
 impl fmt::Debug for ProductionFinalUseOutboxDispatcher {
@@ -2164,7 +2299,11 @@ impl ProductionFinalUseOutboxDispatcher {
         final_use: FinalUseAuthority,
         target: Arc<dyn FinalUseProductionOutboxTarget>,
     ) -> Self {
-        Self { final_use, target }
+        Self {
+            final_use,
+            target,
+            reconciliation_cursor: Arc::default(),
+        }
     }
 
     pub fn destination_id(&self) -> &str {
@@ -2197,7 +2336,11 @@ impl ProductionFinalUseOutboxDispatcher {
         limit: usize,
     ) -> Result<usize, ProductionWriterError> {
         writer
-            .reconcile_target_batch(self.target.as_ref(), limit)
+            .reconcile_target_batch_with_cursor(
+                self.target.as_ref(),
+                limit,
+                &self.reconciliation_cursor,
+            )
             .await
     }
 }
@@ -2448,6 +2591,10 @@ fn now_unix_seconds() -> Result<u64, ProductionWriterError> {
         .map(|duration| duration.as_secs())
         .map_err(|error| ProductionWriterError::Invalid(format!("system clock failed: {error}")))
 }
+
+#[cfg(test)]
+#[path = "production_cognitive_readback_tests.rs"]
+mod cognitive_readback_tests;
 
 #[cfg(test)]
 mod tests {
@@ -3493,18 +3640,14 @@ mod final_use_dispatch_tests {
     use std::sync::atomic::Ordering;
     use tempfile::TempDir;
 
-    fn agent() -> AgentId {
-        AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2cff").expect("agent")
-    }
+    type FixtureResult<T> = Result<T, Box<dyn std::error::Error>>;
 
-    async fn store(temp: &TempDir) -> CognitiveStore {
+    async fn store(temp: &TempDir) -> FixtureResult<CognitiveStore> {
         let root = temp.path().join("fleet-final-use");
-        std::fs::create_dir_all(&root).expect("fleet root");
-        let fleet = HeptaFleetRoot::parse(root.canonicalize().expect("canonical root"))
-            .expect("fleet root");
-        CognitiveStore::open(&fleet.layout().agent(&agent()))
-            .await
-            .expect("store")
+        std::fs::create_dir_all(&root)?;
+        let fleet = HeptaFleetRoot::parse(root.canonicalize()?)?;
+        let agent = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2cff")?;
+        Ok(CognitiveStore::open(&fleet.layout().agent(&agent)).await?)
     }
 
     struct FinalUseVerifier;
@@ -3563,40 +3706,34 @@ mod final_use_dispatch_tests {
         operation_id: &str,
         destination: &str,
         payload: &str,
-    ) -> OperationIntentV1 {
-        OperationIntentV1::new(
-            StableId::new(operation_id).expect("operation id"),
-            StableId::new(owner.as_str()).expect("subject"),
-            StableId::new(destination).expect("destination"),
+    ) -> FixtureResult<OperationIntentV1> {
+        Ok(OperationIntentV1::new(
+            StableId::new(operation_id)?,
+            StableId::new(owner.as_str())?,
+            StableId::new(destination)?,
             Digest32::of_bytes(payload.as_bytes()),
             Digest32::of_bytes(b"scope:production-test"),
-            codex_hepta_types::Generation::new(1).expect("policy generation"),
+            codex_hepta_types::Generation::new(1)?,
             None,
-        )
-        .expect("operation intent")
+        )?)
     }
 
-    fn production_authority(owner: AgentId) -> ProductionAuthorityLease {
-        ProductionAuthorityLease::from_verified_parts(
+    fn production_authority(owner: AgentId) -> FixtureResult<ProductionAuthorityLease> {
+        Ok(ProductionAuthorityLease::from_verified_parts(
             owner,
             Sha256Digest::for_bytes(b"production-grant"),
             31,
             41,
-            now_unix_seconds().expect("clock") + 3_600,
-            ProductionAuthorityToken::from_verified_bytes(b"production-token".to_vec())
-                .expect("token"),
-        )
-        .expect("authority")
+            now_unix_seconds()? + 3_600,
+            ProductionAuthorityToken::from_verified_bytes(b"production-token".to_vec())?,
+        )?)
     }
 
-    fn test_nonce(label: &str) -> [u8; 32] {
-        let now_nanos = SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .expect("clock")
-            .as_nanos();
+    fn test_nonce(label: &str) -> FixtureResult<[u8; 32]> {
+        let now_nanos = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
         let material = format!("{label}:{now_nanos}:{}", std::process::id());
         let digest = <sha2::Sha256 as sha2::Digest>::digest(material.as_bytes());
-        digest.into()
+        Ok(digest.into())
     }
 
     fn signed_final_use(
@@ -3604,11 +3741,8 @@ mod final_use_dispatch_tests {
         binding: FinalUseBinding,
         grant_id: &str,
         nonce: [u8; 32],
-    ) -> SignedFinalUseGrant {
-        let now_ms = SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .expect("clock")
-            .as_millis() as u64;
+    ) -> FixtureResult<SignedFinalUseGrant> {
+        let now_ms = SystemTime::now().duration_since(UNIX_EPOCH)?.as_millis() as u64;
         let grant = FinalUseGrant {
             schema_version: 1,
             signer_id: "final-use-owner".to_string(),
@@ -3619,21 +3753,139 @@ mod final_use_dispatch_tests {
             not_before_unix_ms: now_ms.saturating_sub(1_000),
             expires_at_unix_ms: now_ms + 30_000,
         };
-        let signature = issuer
-            .sign(&grant.signing_bytes().expect("signing bytes"))
-            .to_bytes()
-            .to_vec();
-        SignedFinalUseGrant { grant, signature }
+        let signature = issuer.sign(&grant.signing_bytes()?).to_bytes().to_vec();
+        Ok(SignedFinalUseGrant { grant, signature })
+    }
+
+    #[derive(Debug, Default)]
+    struct UnavailableObserver {
+        observed: std::sync::Mutex<Vec<String>>,
+        dispatches: AtomicUsize,
+    }
+
+    impl ProductionOutboxTarget for UnavailableObserver {
+        fn dispatch<'a>(
+            &'a self,
+            _request: ProductionDispatchRequest,
+        ) -> ProductionDispatchFuture<'a> {
+            self.dispatches.fetch_add(1, Ordering::SeqCst);
+            Box::pin(async {
+                ProductionTargetOutcome::Indeterminate {
+                    reason: "fixture outcome pending".to_string(),
+                }
+            })
+        }
+    }
+
+    impl FinalUseProductionOutboxTarget for UnavailableObserver {
+        fn destination_id(&self) -> &str {
+            "destination:cognitive-store"
+        }
+
+        fn observe_terminal<'a>(
+            &'a self,
+            request: &'a ProductionDispatchRequest,
+        ) -> ProductionTerminalObservationFuture<'a> {
+            let Ok(mut observed) = self.observed.lock() else {
+                return Box::pin(async {
+                    ProductionTerminalObservation::Unavailable {
+                        reason: "observer fixture lock was poisoned".to_string(),
+                    }
+                });
+            };
+            observed.push(request.occurrence_key.clone());
+            Box::pin(async {
+                ProductionTerminalObservation::Unavailable {
+                    reason: "fixture observer unavailable".to_string(),
+                }
+            })
+        }
     }
 
     #[tokio::test]
-    async fn final_use_is_consumed_at_target_entry_and_binding_mismatch_never_calls_target() {
-        let temp = TempDir::new().expect("temp");
-        let store = store(&temp).await;
+    async fn repeated_reconciliation_visits_later_indeterminate_operations() -> FixtureResult<()> {
+        let temp = TempDir::new()?;
+        let store = store(&temp).await?;
         let owner = store.owner_agent_id().clone();
         let writer = ProductionDurableWriter::open(
             store,
-            production_authority(owner.clone()),
+            production_authority(owner.clone())?,
+            &FinalUseVerifier,
+            "production:h4:reconcile-fairness",
+            1,
+        )
+        .await?;
+
+        let authority_dir = temp.path().join("final-use-authority");
+        std::fs::create_dir(&authority_dir)?;
+        std::fs::set_permissions(&authority_dir, std::fs::Permissions::from_mode(0o700))?;
+        let issuer = SigningKey::from_bytes(&[83; 32]);
+        let final_use = FinalUseAuthority::open_state_dir(
+            &authority_dir,
+            "final-use-owner".to_string(),
+            issuer.verifying_key().to_bytes(),
+            FinalUseRevocations {
+                authority_epoch: 71,
+                revision: 1,
+                revoked_grant_ids: BTreeSet::new(),
+            },
+        )?;
+        let target = Arc::new(UnavailableObserver::default());
+        let dispatcher = ProductionFinalUseOutboxDispatcher::attach(final_use, target.clone());
+        let occurrences = ["occurrence:fairness:a", "occurrence:fairness:b"];
+        let payload = r#"{"fact":"fixture"}"#;
+        for key in occurrences {
+            let queued = writer
+                .prepare_operation(
+                    bound_operation(&owner, key, target.destination_id(), payload)?,
+                    "memory.write",
+                    payload,
+                )
+                .await?;
+            let binding = writer
+                .final_use_binding(&queued, target.destination_id())
+                .await?;
+            let grant = signed_final_use(&issuer, binding.clone(), key, test_nonce(key)?)?;
+            let outcome = dispatcher
+                .dispatch(&writer, &grant, &binding, queued)
+                .await?;
+            assert_eq!(outcome.state, LocalOutcomeState::Indeterminate);
+        }
+
+        assert_eq!(dispatcher.reconcile(&writer, 1).await?, 0);
+        assert_eq!(dispatcher.clone().reconcile(&writer, 1).await?, 0);
+        assert_eq!(dispatcher.reconcile(&writer, 3).await?, 0);
+
+        let observed = target
+            .observed
+            .lock()
+            .map_err(|_| std::io::Error::other("observer fixture lock was poisoned"))?
+            .clone();
+        assert_eq!(
+            observed,
+            [
+                occurrences[0],
+                occurrences[1],
+                occurrences[0],
+                occurrences[1]
+            ]
+        );
+        assert_eq!(target.dispatches.load(Ordering::SeqCst), 2);
+        for key in occurrences {
+            assert_eq!(writer.status(key).await?, LocalOutcomeState::Indeterminate);
+        }
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn final_use_is_consumed_at_target_entry_and_binding_mismatch_never_calls_target()
+    -> FixtureResult<()> {
+        let temp = TempDir::new().expect("temp");
+        let store = store(&temp).await?;
+        let owner = store.owner_agent_id().clone();
+        let writer = ProductionDurableWriter::open(
+            store,
+            production_authority(owner.clone())?,
             &FinalUseVerifier,
             "production:h4:final-use",
             1,
@@ -3669,7 +3921,7 @@ mod final_use_dispatch_tests {
                     "occurrence:final-use:1",
                     target.destination_id(),
                     payload_one,
-                ),
+                )?,
                 "memory.write",
                 payload_one,
             )
@@ -3683,8 +3935,8 @@ mod final_use_dispatch_tests {
             &issuer,
             binding.clone(),
             "final-use-good",
-            test_nonce("final-use-good"),
-        );
+            test_nonce("final-use-good")?,
+        )?;
         let dispatched = dispatcher
             .dispatch(&writer, &signed, &binding, queued)
             .await
@@ -3700,7 +3952,7 @@ mod final_use_dispatch_tests {
                     "occurrence:final-use:2",
                     target.destination_id(),
                     payload_two,
-                ),
+                )?,
                 "memory.write",
                 payload_two,
             )
@@ -3715,8 +3967,8 @@ mod final_use_dispatch_tests {
             &issuer,
             bad_binding.clone(),
             "final-use-bad-destination",
-            test_nonce("final-use-bad-destination"),
-        );
+            test_nonce("final-use-bad-destination")?,
+        )?;
         assert!(matches!(
             dispatcher
                 .dispatch(&writer, &bad_signed, &bad_binding, queued_bad.clone())
@@ -3744,16 +3996,18 @@ mod final_use_dispatch_tests {
             .claim(&bad_signed, &bad_binding)
             .expect("nonce remains unused");
         drop(token);
+        Ok(())
     }
 
     #[tokio::test]
-    async fn durable_dispatch_claim_is_idempotent_and_renewable_before_entry() {
+    async fn durable_dispatch_claim_is_idempotent_and_renewable_before_entry() -> FixtureResult<()>
+    {
         let temp = TempDir::new().expect("temp");
-        let store = store(&temp).await;
+        let store = store(&temp).await?;
         let owner = store.owner_agent_id().clone();
         let writer = ProductionDurableWriter::open(
             store,
-            production_authority(owner.clone()),
+            production_authority(owner.clone())?,
             &FinalUseVerifier,
             "production:h4:claim-lease",
             1,
@@ -3768,7 +4022,7 @@ mod final_use_dispatch_tests {
                     "occurrence:claim-lease",
                     "destination:cognitive-store",
                     payload,
-                ),
+                )?,
                 "memory.write",
                 payload,
             )
@@ -3792,16 +4046,18 @@ mod final_use_dispatch_tests {
         assert_eq!(renewed.attempt, 1);
         assert!(renewed.lease_expires_at_unix_ms > first.lease_expires_at_unix_ms);
         assert_ne!(renewed.claim_sha256, first.claim_sha256);
+        Ok(())
     }
 
     #[tokio::test]
-    async fn queued_identity_survives_owner_handoff_and_dispatches_once_under_new_final_use() {
+    async fn queued_identity_survives_owner_handoff_and_dispatches_once_under_new_final_use()
+    -> FixtureResult<()> {
         let temp = TempDir::new().expect("temp");
-        let store = store(&temp).await;
+        let store = store(&temp).await?;
         let owner = store.owner_agent_id().clone();
         let old = ProductionDurableWriter::open(
             store.clone(),
-            production_authority(owner.clone()),
+            production_authority(owner.clone())?,
             &FinalUseVerifier,
             "production:h4:queued-handoff",
             1,
@@ -3816,7 +4072,7 @@ mod final_use_dispatch_tests {
                     "occurrence:queued-handoff",
                     "destination:cognitive-store",
                     handoff_payload,
-                ),
+                )?,
                 "memory.write",
                 handoff_payload,
             )
@@ -3841,7 +4097,7 @@ mod final_use_dispatch_tests {
             Sha256Digest::for_bytes(b"production-grant-next"),
             31,
             42,
-            now_unix_seconds().expect("clock") + 7_200,
+            now_unix_seconds()? + 7_200,
             ProductionAuthorityToken::from_verified_bytes(b"production-token-next".to_vec())
                 .expect("token"),
         )
@@ -3890,8 +4146,8 @@ mod final_use_dispatch_tests {
             &issuer,
             binding.clone(),
             "final-use-handoff",
-            test_nonce("final-use-handoff"),
-        );
+            test_nonce("final-use-handoff")?,
+        )?;
         let result = dispatcher
             .dispatch(&successor, &signed, &binding, inherited)
             .await
@@ -3921,5 +4177,34 @@ mod final_use_dispatch_tests {
             max_attempt, 2,
             "successor takeover must advance the durable dispatch attempt"
         );
+        let (generation, payload): (i64, String) = sqlx::query_as(
+            "SELECT generation, payload_json FROM cognitive_local_events
+             WHERE occurrence_key = 'occurrence:queued-handoff'
+               AND event_kind = 'reconcile_committed'",
+        )
+        .fetch_one(&successor.store.pool)
+        .await?;
+        let expected = serde_json::json!({
+            "schema_version": 1,
+            "namespace": "production_terminal_observation",
+            "lease_id": result.request.lease_id,
+            "operation_id": result.request.occurrence_key,
+            "destination_id": result.request.operation_destination_id,
+            "operation_semantic_sha256": result.request.operation_semantic_sha256,
+            "payload_sha256": result.request.payload_sha256,
+            "operation_digest": result.request.operation_digest,
+            "observation": {
+                "disposition": "committed",
+                "receipt": "target:committed",
+            },
+        });
+        pretty_assertions::assert_eq!(
+            (
+                generation,
+                serde_json::from_str::<serde_json::Value>(&payload)?
+            ),
+            (2, expected)
+        );
+        Ok(())
     }
 }

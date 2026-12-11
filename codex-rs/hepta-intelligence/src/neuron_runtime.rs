@@ -5,22 +5,23 @@
 //! journal/witness/calibration checks.
 
 use codex_hepta_neuron::AnchorWitnessStore;
-use codex_hepta_neuron::NeuronModelPort;
+use codex_hepta_neuron::InferenceControlModelPort;
+use codex_hepta_neuron::NeuronInferenceControlPort;
 use codex_hepta_neuron::NeuronRuntime;
 use codex_hepta_neuron::NeuronRuntimeError;
 use codex_hepta_neuron::NeuronRuntimeOutputV1;
 use codex_hepta_neuron::NeuronTickInputV1;
 
-pub fn run_neuron_tick_v1<W, M>(
+pub fn run_neuron_tick_v1<W, P>(
     runtime: &mut NeuronRuntime<W>,
-    model: &mut M,
+    model: &mut InferenceControlModelPort<'_, P>,
     tick: NeuronTickInputV1,
 ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError>
 where
     W: AnchorWitnessStore,
-    M: NeuronModelPort,
+    P: NeuronInferenceControlPort,
 {
-    runtime.tick(model, tick)
+    runtime.tick_with_inference_control(model, tick)
 }
 
 #[cfg(test)]

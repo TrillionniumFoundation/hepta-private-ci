@@ -665,6 +665,16 @@ pub fn collect_snapshot(
     let mut unavailable_owner_ids = Vec::new();
     let mut expiry = request.expires_at_micros;
     for summary in &owner_summaries {
+        if request
+            .required_owner_ids
+            .binary_search(&summary.owner_id)
+            .is_err()
+        {
+            return Err(PlannerError::DuplicateOwner(format!(
+                "unexpected owner summary outside required-owner set: {}",
+                summary.owner_id
+            )));
+        }
         require_digest(summary.configuration_digest, "owner configuration")?;
         require_digest(summary.source_frontier_digest, "owner source frontier")?;
         require_digest(summary.support_digest, "owner support")?;
@@ -819,6 +829,13 @@ pub fn bind_ndu_plan_evaluation_v1(
     require_digest(input.evaluation_policy_digest, "NDU policy")?;
     require_digest(input.evaluation_digest, "NDU evaluation")?;
     require_digest(input.uncertainty_digest, "NDU uncertainty")?;
+    let projected_candidates = input
+        .evaluated_candidate_ids
+        .len()
+        .saturating_add(input.rejected_candidate_ids.len());
+    if projected_candidates > MAX_CANDIDATES || input.pareto_candidate_ids.len() > MAX_CANDIDATES {
+        return Err(PlannerError::LimitExceeded("NDU candidate projection"));
+    }
     input.evaluated_candidate_ids.sort();
     input.rejected_candidate_ids.sort();
     input.pareto_candidate_ids.sort();
@@ -1039,6 +1056,11 @@ fn validate_snapshot_for_planning(
     if snapshot.snapshot_digest != digest_snapshot(snapshot) {
         return Err(PlannerError::PreparedPlanMismatch);
     }
+    if now_micros < snapshot.collected_at_micros {
+        return Err(PlannerError::InvalidTime(
+            "clock precedes snapshot collection",
+        ));
+    }
     if now_micros >= snapshot.expires_at_micros {
         return Err(PlannerError::SnapshotExpired);
     }
@@ -1075,6 +1097,14 @@ fn validate_candidates(
         if candidate.final_payload_digests.len() > MAX_PAYLOADS_PER_CANDIDATE {
             return Err(PlannerError::LimitExceeded("candidate payloads"));
         }
+        if candidate.resource_costs.len() > MAX_RESOURCE_RESERVATIONS {
+            return Err(PlannerError::LimitExceeded("candidate resource axes"));
+        }
+        if candidate.candidate_id.as_str() == "abstain"
+            && !candidate.final_payload_digests.is_empty()
+        {
+            return Err(PlannerError::AbstainUnavailable);
+        }
         if candidate
             .final_payload_digests
             .iter()
@@ -1085,7 +1115,16 @@ fn validate_candidates(
         candidate.required_owner_ids.sort();
         reject_duplicate_ids(&candidate.required_owner_ids, PlannerError::DuplicateOwner)?;
         candidate.final_payload_digests.sort();
-        candidate.final_payload_digests.dedup();
+        if candidate
+            .final_payload_digests
+            .windows(2)
+            .any(|pair| pair[0] == pair[1])
+        {
+            return Err(PlannerError::DuplicateCandidate(format!(
+                "candidate {} contains a duplicate final payload digest",
+                candidate.candidate_id
+            )));
+        }
         candidate.resource_costs.sort();
         for window in candidate.resource_costs.windows(2) {
             if window[0].axis == window[1].axis {

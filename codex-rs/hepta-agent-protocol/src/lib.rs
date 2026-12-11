@@ -5,6 +5,7 @@
 mod authbus;
 mod capabilities;
 mod evidence;
+pub mod frozen_credit;
 pub use authbus::AuthBusObjectiveBody;
 pub use authbus::AuthBusObjectiveIngress;
 pub use authbus::AuthBusTextBody;
@@ -1239,6 +1240,28 @@ mod tests {
             serde_json::from_slice::<AgentdPayload>(&response_bytes)
                 .expect("parse effect response"),
             response
+        );
+    }
+
+    #[test]
+    fn effect_reconcile_rejects_unsupported_chain_extension() {
+        let wire = r#"{"state":"indeterminate","effect":null}"#;
+        let expected = AutomationEffectReconcileSnapshot {
+            state: AutomationEffectReconcileState::Indeterminate,
+            effect: None,
+        };
+        assert_eq!(
+            serde_json::from_str::<AutomationEffectReconcileSnapshot>(wire)
+                .expect("parse the current reconcile snapshot"),
+            expected,
+        );
+
+        let with_chain = r#"{"state":"indeterminate","effect":null,"chain":null}"#;
+        let error = serde_json::from_str::<AutomationEffectReconcileSnapshot>(with_chain)
+            .expect_err("an unsupported chain field must not be silently ignored");
+        assert!(
+            error.to_string().contains("unknown field `chain`"),
+            "{error}"
         );
     }
 

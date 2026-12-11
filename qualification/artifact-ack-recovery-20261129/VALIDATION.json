@@ -1,0 +1,113 @@
+{
+  "canonical_base": "5a56dcd08da438ee17a79e60ba2001e04d3f7db6",
+  "local_projection_commit": "182b1b8",
+  "versions": {
+    "rustc": {
+      "executable": "/tmp/c157b0961ca8-toolchain/toolchain/bin/rustc",
+      "returncode": 0,
+      "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+      "stderr": ""
+    },
+    "cargo": {
+      "executable": "/tmp/c157b0961ca8-toolchain/toolchain/bin/cargo",
+      "returncode": 0,
+      "stdout": "cargo 1.96.0 (30a34c682 2026-05-25)",
+      "stderr": ""
+    },
+    "just": {
+      "executable": "/tmp/c157b0961ca8-toolchain/toolchain/bin/just",
+      "returncode": 0,
+      "stdout": "just 1.51.0",
+      "stderr": ""
+    },
+    "cargo-nextest": {
+      "executable": "/tmp/c157b0961ca8-toolchain/toolchain/bin/cargo-nextest",
+      "returncode": 0,
+      "stdout": "cargo-nextest 0.9.103 (d2e7b879f 2025-08-25)\nrelease: 0.9.103\ncommit-hash: d2e7b879fb79975e8b47a8e3ce569b651e6381c0\ncommit-date: 2025-08-25\nhost: x86_64-unknown-linux-gnu",
+      "stderr": ""
+    },
+    "cargo-clippy": {
+      "executable": "/tmp/c157b0961ca8-toolchain/toolchain/bin/cargo-clippy",
+      "returncode": 0,
+      "stdout": "clippy 0.1.96 (ac68faa20c 2026-05-25)",
+      "stderr": ""
+    }
+  },
+  "runs": [
+    {
+      "kind": "test",
+      "cwd": "/dev/shm/ci-learning-20261129/validation",
+      "argv": [
+        "/tmp/c157b0961ca8-toolchain/toolchain/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-learning-artifacts",
+        "--lib",
+        "--offline"
+      ],
+      "environment": {
+        "CARGO_HOME": "/workspace/scratch/c157b0961ca8/native-cargo-home",
+        "CARGO_TARGET_DIR": "/home/agent/ci-learning-build",
+        "CARGO_BUILD_JOBS": "1",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_PROFILE_TEST_DEBUG": "0",
+        "CARGO_PROFILE_DEV_DEBUG": "0",
+        "PATH_prefix": "/tmp/c157b0961ca8-toolchain/toolchain/bin"
+      },
+      "exit_code": 0,
+      "log": "/dev/shm/ci-learning-20261129/evidence/artifact-recovery-tests.log",
+      "summary": "123 passed, 1 existing ignored child worker; owner_host_process_kill_reopen_matrix passed",
+      "source_sha256": {
+        "codex-rs/hepta-learning-artifacts/src/owner_service.rs": "6be09824a55e0326959cfd68d1cc1d3081a2e56bd357cdbea1f554299da9a66f",
+        "codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs": "528ef76c0a3aa3f1aaa1399445af4249fca92cc6e2ecd29526dab9d6b86eae8a"
+      },
+      "log_sha256": "d7ef4a930ccc312de0be377f7098f0286b27af5bc6cd7005e9f46cbc02baa872"
+    },
+    {
+      "kind": "clippy_fix",
+      "cwd": "/dev/shm/ci-learning-20261129/validation",
+      "argv": [
+        "/tmp/c157b0961ca8-toolchain/toolchain/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-learning-artifacts",
+        "--allow-no-vcs",
+        "--offline"
+      ],
+      "environment": {
+        "CARGO_HOME": "/workspace/scratch/c157b0961ca8/native-cargo-home",
+        "CARGO_TARGET_DIR": "/home/agent/ci-learning-build",
+        "CARGO_BUILD_JOBS": "1",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_PROFILE_TEST_DEBUG": "0",
+        "CARGO_PROFILE_DEV_DEBUG": "0",
+        "PATH_prefix": "/tmp/c157b0961ca8-toolchain/toolchain/bin"
+      },
+      "exit_code": 0,
+      "log": "/dev/shm/ci-learning-20261129/evidence/artifact-recovery-clippy.log",
+      "source_sha256": {
+        "codex-rs/hepta-learning-artifacts/src/owner_service.rs": "548590651465f2b307579a362d81d102e064c570e9ae2bccf655fcba0ac547d7",
+        "codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs": "528ef76c0a3aa3f1aaa1399445af4249fca92cc6e2ecd29526dab9d6b86eae8a"
+      },
+      "autofix_changed_delivered_source": false,
+      "warnings": "40 pre-existing expect warnings in cell_parameter_bundle_tests.rs; vendored dalek unsafe warnings; unused patches outside focused workspace graph",
+      "log_sha256": "f5d420ed933e942bfb64d42779a8aecec8085434b0e2bd016ad3686997f2e871"
+    },
+    {
+      "kind": "fmt",
+      "cwd": "/dev/shm/ci-learning-20261129/source",
+      "argv": [
+        "/tmp/c157b0961ca8-toolchain/toolchain/bin/just",
+        "fmt"
+      ],
+      "environment": {
+        "PATH_prefix": "/tmp/c157b0961ca8-toolchain/toolchain/bin"
+      },
+      "exit_code": 0,
+      "output": "empty successful formatter output; git diff --check exited 0"
+    }
+  ],
+  "validation_projection": "Main source dependencies and original justfile/run-nextest.py; scoped workspace removes app/runtime packages. No mock artifact owner. Minimal nextest local profile has fail-fast=false,retries=0,test-threads=2. Production manifests/locks/configs unchanged.",
+  "last_code_change_after_test": "A six-line public trust_digest getter forwarding the already authenticated host getter was added after the 123-test run. Final delivered source including that getter was compiled by successful clippy/fix; no test rerun after fmt/fix.",
+  "target_cleanup": "Owned reproducible local target was removed after all local commands ended because tmpfs caused memory pressure; code, source archive and logs retained."
+}

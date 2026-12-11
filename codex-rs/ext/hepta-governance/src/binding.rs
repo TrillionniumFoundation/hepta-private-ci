@@ -44,7 +44,7 @@ pub(crate) fn tool_action(input: &ToolPolicyInput<'_>) -> Result<ToolAction, Too
     })
 }
 
-fn tool_action_source(source: &ToolCallSource) -> ToolActionSource {
+pub(crate) fn tool_action_source(source: &ToolCallSource) -> ToolActionSource {
     match source {
         ToolCallSource::Direct => ToolActionSource::Direct,
         ToolCallSource::DirectPlaintextMessage => ToolActionSource::DirectPlaintextMessage,

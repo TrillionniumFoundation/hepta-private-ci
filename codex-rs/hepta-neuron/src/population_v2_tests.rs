@@ -1,4 +1,5 @@
 use super::*;
+use pretty_assertions::assert_eq;
 
 fn checked<T, E: std::fmt::Debug>(value: Result<T, E>) -> T {
     match value {
@@ -146,5 +147,98 @@ fn every_activation_requires_a_registered_temporal_projection() {
     assert_eq!(
         invalid.digest().err(),
         Some(PopulationSparseError::InvalidConfig)
+    );
+}
+
+fn projection_and_inhibition_configs() -> (PopulationSparseConfigV2, PopulationSparseConfigV2) {
+    let mut projection = config();
+    projection.projection = (0..projection.activation_width)
+        .map(|target_activation| TemporalProjectionEdgeV2 {
+            source_temporal: 0,
+            target_activation,
+            weight_q24: Q / 2,
+        })
+        .collect();
+    let mut inhibition = projection.clone();
+    projection.projection.push(TemporalProjectionEdgeV2 {
+        source_temporal: 1,
+        target_activation: 0,
+        weight_q24: Q / 4,
+    });
+    inhibition.inhibition.push(InhibitoryEdge {
+        source: 1,
+        target: 0,
+        weight_q24: Q / 4,
+    });
+    (projection, inhibition)
+}
+
+#[test]
+fn projection_and_inhibition_parameters_have_distinct_identities() {
+    let (projection, inhibition) = projection_and_inhibition_configs();
+    let projection_digest = checked(projection.digest());
+    let inhibition_digest = checked(inhibition.digest());
+    let projected = checked(population_sparse_tick_v2(&projection, &tick(1, 10), None));
+    let inhibited = checked(population_sparse_tick_v2(&inhibition, &tick(1, 10), None));
+    assert_ne!(projected.1.activation_q24, inhibited.1.activation_q24);
+    assert_ne!(projection_digest, inhibition_digest);
+}
+
+#[test]
+fn a_projection_cannot_be_reinterpreted_as_inhibition_on_resume() {
+    let (projection, inhibition) = projection_and_inhibition_configs();
+    let prior = checked(population_sparse_tick_v2(&projection, &tick(1, 10), None)).0;
+    assert_eq!(
+        population_sparse_tick_v2(&inhibition, &tick(2, 20), Some(&prior)),
+        Err(PopulationSparseError::ConfigDrift)
+    );
+}
+
+#[test]
+fn edge_order_does_not_change_parameter_identity_or_execution() {
+    let (mut projection, _) = projection_and_inhibition_configs();
+    projection.inhibition = vec![
+        InhibitoryEdge {
+            source: 0,
+            target: 1,
+            weight_q24: Q / 2,
+        },
+        InhibitoryEdge {
+            source: 1,
+            target: 0,
+            weight_q24: Q / 4,
+        },
+    ];
+    let mut reordered = projection.clone();
+    reordered.projection.reverse();
+    reordered.inhibition.reverse();
+    assert_eq!(checked(projection.digest()), checked(reordered.digest()));
+    let prior = checked(population_sparse_tick_v2(&projection, &tick(1, 10), None)).0;
+    assert_eq!(
+        checked(population_sparse_tick_v2(
+            &projection,
+            &tick(2, 20),
+            Some(&prior)
+        )),
+        checked(population_sparse_tick_v2(
+            &reordered,
+            &tick(2, 20),
+            Some(&prior)
+        ))
+    );
+}
+
+#[test]
+fn unframed_v2_checkpoint_requires_explicit_migration() {
+    let (projection, _) = projection_and_inhibition_configs();
+    let mut old = checked(population_sparse_tick_v2(&projection, &tick(1, 10), None)).0;
+    // This is the actual identity of both parameter configurations on the
+    // unframed implementation. The numerical state is unchanged by framing.
+    old.config =
+        checked("8108423dcf9407431c342d50601065c43864520b88d6dfaa6272d8f51cb9fb67".parse());
+    old.digest = checked(old.calculate_digest());
+    assert_eq!(
+        population_sparse_tick_v2(&projection, &tick(2, 20), Some(&old)),
+        Err(PopulationSparseError::ConfigDrift)
     );
 }

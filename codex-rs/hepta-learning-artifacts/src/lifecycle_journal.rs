@@ -79,6 +79,7 @@ pub struct ArtifactLifecycleJournalReceiptV2 {
 pub struct ArtifactLifecycleJournalV2 {
     records: Vec<ArtifactLifecycleJournalRecordV2>,
     states: BTreeMap<StableId, ArtifactLifecycleStateV1>,
+    producers: BTreeMap<StableId, StableId>,
     event_digests: BTreeMap<StableId, Digest32>,
     head_digest: Digest32,
 }
@@ -88,6 +89,7 @@ impl Default for ArtifactLifecycleJournalV2 {
         Self {
             records: Vec::new(),
             states: BTreeMap::new(),
+            producers: BTreeMap::new(),
             event_digests: BTreeMap::new(),
             head_digest: Digest32::ZERO,
         }
@@ -129,6 +131,14 @@ impl ArtifactLifecycleJournalV2 {
             || event.occurred_at > actor.expires_at
         {
             return Err(ArtifactLifecycleJournalError::ActorBindingMismatch);
+        }
+        // Origin is an immutable artifact fact, independent of the current
+        // actor's role or credentials. Replacing it would let the producer
+        // become its own evaluator or selector under a different declaration.
+        if let Some(original) = self.producers.get(&event.artifact_id)
+            && original != producer_id
+        {
+            return Err(ArtifactLifecycleJournalError::ProducerIdentityMismatch);
         }
         let event_digest = validate_artifact_lifecycle_transition(producer_id, &event)?;
         if let Some(existing_digest) = self.event_digests.get(&event.event_id) {
@@ -179,6 +189,9 @@ impl ArtifactLifecycleJournalV2 {
             actor,
             event: event.clone(),
         };
+        self.producers
+            .entry(event.artifact_id.clone())
+            .or_insert_with(|| producer_id.clone());
         self.states
             .insert(event.artifact_id.clone(), event.next_state);
         self.event_digests
@@ -315,6 +328,7 @@ pub enum ArtifactLifecycleJournalError {
     HeadMismatch,
     InvalidActorEvidence,
     ActorBindingMismatch,
+    ProducerIdentityMismatch,
     ActorRoleDenied,
     StatePredecessorMismatch,
     EventIdentityConflict,
@@ -337,6 +351,7 @@ impl StdError for ArtifactLifecycleJournalError {
             Self::HeadMismatch
             | Self::InvalidActorEvidence
             | Self::ActorBindingMismatch
+            | Self::ProducerIdentityMismatch
             | Self::ActorRoleDenied
             | Self::StatePredecessorMismatch
             | Self::EventIdentityConflict
@@ -353,6 +368,10 @@ impl From<ArtifactClosureError> for ArtifactLifecycleJournalError {
         Self::Transition(value)
     }
 }
+
+#[cfg(test)]
+#[path = "lifecycle_producer_binding_tests.rs"]
+mod producer_binding_tests;
 
 #[cfg(test)]
 mod tests {

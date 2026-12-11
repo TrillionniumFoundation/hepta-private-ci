@@ -44,3 +44,20 @@ impl Drop for LockedFile {
         let _ = self.0.unlock();
     }
 }
+
+#[cfg(test)]
+pub(crate) fn snapshot_bytes(file: &mut File) -> std::io::Result<Vec<u8>> {
+    use std::io::Read;
+    use std::io::Seek;
+    use std::io::SeekFrom;
+
+    // Windows does not let a second handle read the locked range.
+    let position = file.stream_position()?;
+    file.rewind()?;
+    let mut bytes = Vec::new();
+    let read = file.read_to_end(&mut bytes);
+    let restore = file.seek(SeekFrom::Start(position));
+    read?;
+    restore?;
+    Ok(bytes)
+}

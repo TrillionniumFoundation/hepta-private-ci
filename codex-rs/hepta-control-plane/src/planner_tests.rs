@@ -169,6 +169,36 @@ fn coherent_snapshot_prepares_finalizes_and_emits_authority_free_grant_requests(
 }
 
 #[test]
+fn undeclared_owner_summary_cannot_affect_snapshot() {
+    let required = summary(OwnerReadinessV1::Ready, 990, 1_900);
+    let unexpected = OwnerSummaryV1 {
+        owner_id: id("undeclared"),
+        ..summary(OwnerReadinessV1::Ready, 995, 1_100)
+    };
+
+    let error = must_err(collect_snapshot(
+        snapshot_request(),
+        vec![required, unexpected],
+    ));
+    assert!(
+        matches!(error, PlannerError::DuplicateOwner(message) if message.contains("undeclared"))
+    );
+}
+
+#[test]
+fn duplicate_final_payloads_are_not_silently_canonicalized() {
+    let snapshot = must(collect_snapshot(
+        snapshot_request(),
+        vec![summary(OwnerReadinessV1::Ready, 990, 1_900)],
+    ));
+    let mut request = planning_request(1);
+    request.candidates[1].final_payload_digests = vec![digest("payload"), digest("payload")];
+
+    let error = must_err(prepare_plan(&snapshot, request));
+    assert!(matches!(error, PlannerError::DuplicateCandidate(message) if message.contains("work")));
+}
+
+#[test]
 fn missing_or_stale_required_owner_blocks_global_planning() {
     let missing = must(collect_snapshot(snapshot_request(), Vec::new()));
     assert_eq!(

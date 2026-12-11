@@ -1,0 +1,64 @@
+{
+  "started_unix": 1796001600.971479,
+  "source_projection_head": "888ea80a3ed1ffcaf732fb09a198672a447e710e",
+  "formatter_context": {
+    "justfile": {
+      "source": "canonical a679 HEAD git blob, read-only copy for formatter context",
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"
+    },
+    "scripts/format.py": {
+      "source": "canonical a679 HEAD git blob, read-only copy for formatter context",
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5"
+    },
+    "scripts/just-shell.py": {
+      "source": "canonical a679 HEAD git blob, read-only copy for formatter context",
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"
+    },
+    "codex-rs/Cargo.toml": {
+      "source": "canonical a679 HEAD git blob, read-only copy for formatter context",
+      "sha256": "31c8a6618d71beb195f4b4186c1a65a96fc18c0b8be29bf8b502cc5e1260eb85"
+    },
+    "codex-rs/rust-toolchain.toml": {
+      "source": "canonical a679 HEAD git blob, read-only copy for formatter context",
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380"
+    },
+    "codex-rs/rustfmt.toml": {
+      "source": "canonical a679 HEAD git blob, read-only copy for formatter context",
+      "sha256": "384d5d8a1366a86cd6fc01aecde2b0a5806a9e77073ff53abd97b4f6cad94d1c"
+    }
+  },
+  "command": [
+    "/home/qian-qi/.cargo/bin/just",
+    "fmt"
+  ],
+  "source_before": {
+    "codex-rs/hepta-agentd/src/lib.rs": "de08a844f05c027655ed5f21fbe5b1ac2e736c40f8ae96cc796d445ea16bdbe7",
+    "codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs": "668cbf8993e48793640a7645c881851b65bee76cc69292623369220243819421",
+    "codex-rs/hepta-agentd/tests/decision_replay_binding.rs": "eec463b4d202db2d4f9327f1ff71eb83597ffc176130bd99e64e685d9ab8283b"
+  },
+  "post_test_edit": "Removed only pretty_assertions::assert_eq import; assertions now use Rust standard assert_eq. Reverted transient manifest dependency. Native full-workspace final source tests pending with CI owner.",
+  "returncode": 0,
+  "ended_unix": 1796001601.0555615,
+  "source_after": {
+    "codex-rs/hepta-agentd/src/lib.rs": "f0c3904ce0f0a2f0234a2af9600461926c42fe9beac0d79e242973ec7942ed1b",
+    "codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs": "75b2f6ee92f16c703f6cc61316fcd888670275157b39c429b4eec8d829782eaf",
+    "codex-rs/hepta-agentd/tests/decision_replay_binding.rs": "aafe12f5dd9fc4172ca4fea2e67c7c346a4ca77e76b75ffcdfc66fb183ac81b3"
+  },
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "changed_files": [
+    "codex-rs/hepta-agentd/src/lib.rs",
+    "codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs",
+    "codex-rs/hepta-agentd/tests/decision_replay_binding.rs"
+  ],
+  "diff_check": {
+    "returncode": 0,
+    "output": ""
+  },
+  "patch": {
+    "path": "/home/qian-qi/work/decision-replay-binding-20261130-3346/evidence/decision-replay-binding.patch",
+    "bytes": 31760,
+    "sha256": "ab6a3a66ee2e62571e58b5874f8a04a63603894a5bfa08cde4399ab210ae8b19"
+  },
+  "status": " M codex-rs/hepta-agentd/src/lib.rs\n A codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs\n A codex-rs/hepta-agentd/tests/decision_replay_binding.rs\n",
+  "manifest_unmodified": true
+}

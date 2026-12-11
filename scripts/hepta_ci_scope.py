@@ -71,6 +71,17 @@ FILE_GROUPS = {
     },
 }
 
+# These integration fixtures cross production Bazel dependency boundaries
+# that Cargo's dev-dependency feature set does not fully exercise. Keep the
+# full Bazel matrix active for either source path.
+BAZEL_SENSITIVE_TESTS = frozenset(
+    {
+        "codex-rs/hepta-agentd/tests/plasticity_process_e2e.rs",
+        "codex-rs/hepta-automation/tests/automation.rs",
+    }
+)
+
+
 CANONICAL_DOC_GROUPS = {
     "docs/modules/MODULES.json": {"lifecycle"},
     "docs/architecture/ARCHITECTURE.json": set(GROUPS),
@@ -91,14 +102,23 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
             or path.startswith("/")
             or ".." in parts
             or "\\" in path
-            or "\x00" in path
+            or any(ord(char) < 32 or ord(char) == 127 for char in path)
         ):
             raise ValueError(f"invalid repository path: {path!r}")
 
-        if path in DERIVED_ONLY_DOCS or path.startswith(
-            "qualification/module-execution-dossiers/detail/"
-        ):
+        if path in DERIVED_ONLY_DOCS:
             derived = True
+            continue
+
+        if path.startswith("qualification/module-execution-dossiers/detail/"):
+            derived = True
+            # A generated markdown dossier is prose. An unfamiliar or
+            # executable input in this directory is NOT a derived-only view.
+            # Fail closed to full native CI rather than allowing its suffix
+            # to bypass the usual unknown-source fallback.
+            if PurePosixPath(path).suffix != ".md":
+                selected.update(GROUPS)
+                full_repo = True
             continue
 
         if path in {"README.md", "CONTRIBUTING.md"} or (
@@ -135,6 +155,13 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
             selected.update(FILE_GROUPS[path])
             continue
 
+        if path in BAZEL_SENSITIVE_TESTS:
+            # Exercise the Bazel product dependency boundary as well as native
+            # owner tests; this fixture has a known Cargo/Bazel feature split.
+            selected.update(GROUPS)
+            full_repo = True
+            continue
+
         if len(parts) > 2 and parts[0] == "codex-rs":
             package = parts[1]
             if package in PACKAGE_GROUPS:
@@ -163,14 +190,18 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
             derived = True
             continue
 
-        if (
-            path.startswith("scripts/hepta")
-            or path.startswith("scripts/test_hepta")
-            or (
-                len(parts) == 3
-                and path.startswith("scripts/tests/test_hepta")
-                and PurePosixPath(path).suffix == ".py"
+        # Only direct Python helpers may take the derived-only fast path.
+        # A nested module or non-Python executable whose name happens to
+        # begin with hepta/test_hepta must retain the full native fallback.
+        if PurePosixPath(path).suffix == ".py" and (
+            (
+                len(parts) == 2
+                and (
+                    path.startswith("scripts/hepta")
+                    or path.startswith("scripts/test_hepta")
+                )
             )
+            or (len(parts) == 3 and path.startswith("scripts/tests/test_hepta"))
         ):
             derived = True
             continue

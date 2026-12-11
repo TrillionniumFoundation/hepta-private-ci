@@ -139,6 +139,7 @@ pub struct VerifiedCurrentRegistryViewV1 {
     registry: ArtifactRegistry,
     witness_digest: Digest32,
     trust_digest: Digest32,
+    signed_head: crate::SignedCurrentArtifactHeadV1,
 }
 
 impl VerifiedCurrentRegistryViewV1 {
@@ -147,13 +148,19 @@ impl VerifiedCurrentRegistryViewV1 {
         registry: ArtifactRegistry,
         witness_digest: Digest32,
         trust_digest: Digest32,
+        signed_head: crate::SignedCurrentArtifactHeadV1,
     ) -> Self {
         Self {
             receipt,
             registry,
             witness_digest,
             trust_digest,
+            signed_head,
         }
+    }
+
+    pub(crate) fn signed_head(&self) -> &crate::SignedCurrentArtifactHeadV1 {
+        &self.signed_head
     }
 
     #[must_use]
@@ -171,7 +178,9 @@ impl VerifiedCurrentRegistryViewV1 {
         self.trust_digest
     }
 
-    pub(crate) fn registry(&self) -> &ArtifactRegistry {
+    /// Inspect the authenticated registry without granting mutation or publication.
+    #[must_use]
+    pub fn registry(&self) -> &ArtifactRegistry {
         &self.registry
     }
 }
@@ -224,6 +233,26 @@ impl RevalidatingCandidate {
         consume: impl FnOnce(&[u8]) -> T,
     ) -> Result<T, PinnedCandidateLoadError> {
         self.with_verified_registry(current.receipt, current.registry, consume)
+    }
+
+    /// Check the authenticated view or permanently close this cache if view
+    /// acquisition failed. Forward the acquisition result instead of falling
+    /// back to a previously verified view. Errors never invoke the consumer.
+    pub fn with_current_result<T>(
+        &mut self,
+        current: Result<VerifiedCurrentRegistryViewV1, PinnedCandidateLoadError>,
+        consume: impl FnOnce(&[u8]) -> T,
+    ) -> Result<T, PinnedCandidateLoadError> {
+        match current {
+            Ok(current) => self.with_current(current, consume),
+            Err(error) => {
+                if self.unavailable {
+                    return Err(PinnedCandidateLoadError::Unavailable);
+                }
+                self.unavailable = true;
+                Err(error)
+            }
+        }
     }
 
     fn with_verified_registry<T>(

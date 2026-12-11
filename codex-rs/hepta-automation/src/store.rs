@@ -1222,6 +1222,9 @@ async fn verify_store(pool: &SqlitePool, owner_agent_id: &AgentId) -> Result<(),
     verify_taskflow_store(pool, owner_agent_id)
         .await
         .map_err(map_taskflow_verify_error)?;
+    crate::circuit_v2::verify_circuit_v2_store(pool, owner_agent_id)
+        .await
+        .map_err(map_taskflow_verify_error)?;
     Ok(())
 }
 
@@ -1273,7 +1276,13 @@ fn unavailable(_error: impl std::fmt::Display) -> AutomationError {
 
 fn create_private_directory(path: &Path) -> Result<(), AutomationError> {
     fs::create_dir_all(path).map_err(unavailable)?;
-    if path.canonicalize().map_err(unavailable)? != path {
+    let canonical = path.canonicalize().map_err(unavailable)?;
+    #[cfg(not(windows))]
+    if canonical != path {
+        return Err(AutomationError::Invalid);
+    }
+    #[cfg(windows)]
+    if !windows_canonical_root_without_reparse(&canonical, path).map_err(unavailable)? {
         return Err(AutomationError::Invalid);
     }
     #[cfg(unix)]
@@ -1281,6 +1290,68 @@ fn create_private_directory(path: &Path) -> Result<(), AutomationError> {
         use std::os::unix::fs::PermissionsExt;
         fs::set_permissions(path, fs::Permissions::from_mode(0o700)).map_err(unavailable)?;
     }
+    Ok(())
+}
+
+// std::fs::canonicalize uses a verbatim device prefix on Windows even when
+// the caller supplied the exact same ordinary drive or UNC root. That prefix
+// alone is not a redirect; symbolic links and junctions still fail closed.
+#[cfg(windows)]
+fn windows_canonical_root_without_reparse(
+    canonical: &Path,
+    requested: &Path,
+) -> std::io::Result<bool> {
+    use std::os::windows::fs::MetadataExt;
+    use std::path::Component;
+    use std::path::Prefix;
+
+    let mut resolved = canonical.components();
+    let mut supplied = requested.components();
+    let (Some(Component::Prefix(left)), Some(Component::Prefix(right))) =
+        (resolved.next(), supplied.next())
+    else {
+        return Ok(false);
+    };
+    let same_prefix = match (left.kind(), right.kind()) {
+        (
+            Prefix::Disk(left) | Prefix::VerbatimDisk(left),
+            Prefix::Disk(right) | Prefix::VerbatimDisk(right),
+        ) => left == right,
+        (
+            Prefix::UNC(left_host, left_share) | Prefix::VerbatimUNC(left_host, left_share),
+            Prefix::UNC(right_host, right_share) | Prefix::VerbatimUNC(right_host, right_share),
+        ) => left_host == right_host && left_share == right_share,
+        _ => false,
+    };
+    if !same_prefix || !resolved.eq(supplied) {
+        return Ok(false);
+    }
+
+    const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x0400;
+    for ancestor in requested.ancestors().take_while(|path| path.is_absolute()) {
+        if fs::symlink_metadata(ancestor)?.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
+            return Ok(false);
+        }
+    }
+    Ok(true)
+}
+
+#[cfg(all(test, windows))]
+#[test]
+fn windows_private_root_rejects_redirect_but_accepts_verbatim() -> std::io::Result<()> {
+    let temporary = tempfile::tempdir()?;
+    let root = temporary.path().join("owner");
+    fs::create_dir(&root)?;
+    let canonical = root.canonicalize()?;
+    assert!(windows_canonical_root_without_reparse(&canonical, &root)?);
+    assert!(create_private_directory(&root).is_ok());
+
+    let unrelated = temporary.path().join("different-owner");
+    fs::create_dir(&unrelated)?;
+    assert!(!windows_canonical_root_without_reparse(
+        &unrelated.canonicalize()?,
+        &root,
+    )?);
     Ok(())
 }
 
@@ -1339,6 +1410,9 @@ async fn reconcile_legacy_migration_ids(pool: &SqlitePool) -> Result<(), Automat
         let relocated = match version {
             4 => 17,
             5 => 18,
+            // Only the exact earlier Circuit V2 checksum can occupy this slot.
+            // The canonical provider identity migration still runs at version 20.
+            20 => 21,
             _ => return Err(AutomationError::Corrupt),
         };
         if !MIGRATOR.iter().any(|migration| {

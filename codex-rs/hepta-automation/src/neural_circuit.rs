@@ -336,7 +336,11 @@ pub fn validate_circuit_successor_v1(
     if current.circuit_id != successor.circuit_id {
         return Err(invalid("circuit successor changes stable circuit identity"));
     }
-    if successor.version != current.version.saturating_add(1) {
+    let next_version = current
+        .version
+        .checked_add(1)
+        .ok_or_else(|| invalid("circuit version is exhausted; no successor can be admitted"))?;
+    if successor.version != next_version {
         return Err(invalid("circuit successor version is not monotone by one"));
     }
     if successor.predecessor_digest.as_ref() != Some(&current.circuit_digest) {
@@ -543,6 +547,38 @@ mod tests {
         )
         .expect("widened successor shape");
         assert!(validate_circuit_successor_v1(&current, &widened).is_err());
+    }
+
+    #[test]
+    fn final_representable_circuit_version_is_terminal() {
+        let template = v1();
+        let make_circuit = |version, predecessor| {
+            NeuralCircuitCandidateV1::new(
+                template.circuit_id.clone(),
+                version,
+                Some(predecessor),
+                template.entry_node.clone(),
+                template.nodes.clone(),
+                template.edges.clone(),
+                template.capability_set.clone(),
+                template.route_policy_digest.clone(),
+                template.parameter_bundle_digest.clone(),
+                template.resource_profile_digest.clone(),
+            )
+            .expect("valid circuit fixture")
+        };
+
+        let penultimate = make_circuit(u32::MAX - 1, digest("prior-circuit"));
+        let last = make_circuit(u32::MAX, penultimate.circuit_digest.clone());
+        validate_circuit_successor_v1(&penultimate, &last).expect("last valid increment");
+
+        let exhausted = make_circuit(u32::MAX, last.circuit_digest.clone());
+        assert_eq!(
+            validate_circuit_successor_v1(&last, &exhausted),
+            Err(invalid(
+                "circuit version is exhausted; no successor can be admitted"
+            ))
+        );
     }
 
     #[test]

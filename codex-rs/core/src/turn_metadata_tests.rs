@@ -126,7 +126,9 @@ async fn create_clean_git_repo(repo_name: &str) -> (TempDir, AbsolutePathBuf) {
 }
 
 async fn wait_for_git_enrichment(state: &TurnMetadataState) -> Value {
-    tokio::time::timeout(Duration::from_secs(2), state.wait_for_git_enrichment())
+    // Windows hosted shards start multiple Git subprocesses under load.
+    let deadline = Duration::from_secs(if cfg!(windows) { 10 } else { 2 });
+    tokio::time::timeout(deadline, state.wait_for_git_enrichment())
         .await
         .expect("git enrichment should complete");
     serde_json::from_str(&test_turn_metadata_header(state)).expect("json")

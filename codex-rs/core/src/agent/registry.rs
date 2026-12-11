@@ -57,6 +57,12 @@ pub(crate) struct AgentMetadata {
     pub(crate) agent_role: Option<String>,
 }
 
+impl AgentMetadata {
+    fn counts_against_spawn_budget(&self) -> bool {
+        self.agent_id.is_some() && !self.agent_path.as_ref().is_some_and(AgentPath::is_root)
+    }
+}
+
 fn format_agent_nickname(name: &str, nickname_reset_count: usize) -> String {
     match nickname_reset_count {
         0 => name.to_string(),
@@ -124,9 +130,8 @@ impl AgentRegistry {
                 .thread_paths
                 .remove(&thread_id)
                 .and_then(|agent| active_agents.agent_tree.remove(agent.path.as_str()))
-                .is_some_and(|metadata| {
-                    !metadata.agent_path.as_ref().is_some_and(AgentPath::is_root)
-                })
+                .as_ref()
+                .is_some_and(AgentMetadata::counts_against_spawn_budget)
         };
         if removed_counted_agent {
             self.total_count.fetch_sub(1, Ordering::AcqRel);
@@ -220,18 +225,17 @@ impl AgentRegistry {
             .unwrap_or_else(std::sync::PoisonError::into_inner)
             .agent_tree
             .values()
-            .filter(|metadata| {
-                metadata.agent_id.is_some()
-                    && !metadata.agent_path.as_ref().is_some_and(AgentPath::is_root)
-            })
+            .filter(|metadata| metadata.counts_against_spawn_budget())
             .cloned()
             .collect()
     }
 
-    fn register_spawned_thread(&self, agent_metadata: AgentMetadata) {
+    /// Return the number of displaced or unused reservations to release.
+    fn register_spawned_thread(&self, agent_metadata: AgentMetadata) -> usize {
         let Some(thread_id) = agent_metadata.agent_id else {
-            return;
+            return 1;
         };
+        let mut slots_to_release = usize::from(!agent_metadata.counts_against_spawn_budget());
         let mut active_agents = self
             .active_agents
             .lock()
@@ -249,16 +253,23 @@ impl AgentRegistry {
             .insert(thread_id, RegisteredAgent::new(key.clone()))
             && previous_agent.path != key
         {
-            active_agents
-                .agent_tree
-                .remove(previous_agent.path.as_str());
+            slots_to_release += usize::from(
+                active_agents
+                    .agent_tree
+                    .remove(previous_agent.path.as_str())
+                    .as_ref()
+                    .is_some_and(AgentMetadata::counts_against_spawn_budget),
+            );
         }
-        if let Some(previous_metadata) = active_agents.agent_tree.insert(key, agent_metadata)
-            && let Some(previous_thread_id) = previous_metadata.agent_id
-            && previous_thread_id != thread_id
-        {
-            active_agents.thread_paths.remove(&previous_thread_id);
+        if let Some(previous_metadata) = active_agents.agent_tree.insert(key, agent_metadata) {
+            slots_to_release += usize::from(previous_metadata.counts_against_spawn_budget());
+            if let Some(previous_thread_id) = previous_metadata.agent_id
+                && previous_thread_id != thread_id
+            {
+                active_agents.thread_paths.remove(&previous_thread_id);
+            }
         }
+        slots_to_release
     }
 
     fn reserve_agent_nickname(&self, names: &[&str], preferred: Option<&str>) -> Option<String> {
@@ -385,7 +396,10 @@ impl SpawnReservation {
     pub(crate) fn commit(mut self, agent_metadata: AgentMetadata) {
         self.reserved_agent_nickname = None;
         self.reserved_agent_path = None;
-        self.state.register_spawned_thread(agent_metadata);
+        let slots_to_release = self.state.register_spawned_thread(agent_metadata);
+        self.state
+            .total_count
+            .fetch_sub(slots_to_release, Ordering::AcqRel);
         self.active = false;
     }
 }

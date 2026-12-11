@@ -47,7 +47,9 @@ impl FleetAuthorityPort {
     }
 
     /// Same concrete owner mutation as `issue`, but returns the canonical
-    /// non-authorizing audit witness for durable evidence composition.
+    /// non-authorizing audit witness for durable evidence composition. The
+    /// caller's observed time cannot move the allocation clock; host validity
+    /// and capacity are checked at the final authority verification time.
     pub fn issue_with_witness(
         &self,
         ledger: &mut LeaseLedger,
@@ -62,8 +64,11 @@ impl FleetAuthorityPort {
             .verify_use(lease_id, expected_lease_revision, &binding)
             .map_err(FleetAuthorityError::Authority)?;
         let (result, witness) =
-            dispatch_authority_lease_with_witness(&self.verifier, token, &binding, |_| {
-                ledger.issue(now_ms, grant)
+            dispatch_authority_lease_with_witness(&self.verifier, token, &binding, |witness| {
+                if now_ms > witness.verified_at_unix_ms {
+                    return Err(LeaseLedgerError::InvalidTime);
+                }
+                ledger.issue(witness.verified_at_unix_ms, grant)
             })
             .map_err(FleetAuthorityError::Authority)?;
         let receipt = result.map_err(FleetAuthorityError::Fleet)?;
@@ -196,56 +201,76 @@ mod tests {
 
     fn ledger() -> Result<LeaseLedger, LeaseLedgerError> {
         let mut ledger = LeaseLedger::new();
-        ledger
-            .admit_host(HostObservation {
-                host_id: "host-one".into(),
-                failure_domain_id: "rack-one".into(),
-                generation: 1,
-                observed_at_ms: 1_000,
-                valid_until_ms: 10_000,
-                capacity: Resources {
-                    cpu_millis: 1_000,
-                    memory_bytes: 1 << 20,
-                    accelerator_millis: 1_000,
-                },
-            })?;
+        ledger.admit_host(HostObservation {
+            host_id: "host-one".into(),
+            failure_domain_id: "rack-one".into(),
+            generation: 1,
+            observed_at_ms: 1_000,
+            valid_until_ms: 10_000,
+            capacity: Resources {
+                cpu_millis: 1_000,
+                memory_bytes: 1 << 20,
+                accelerator_millis: 1_000,
+            },
+        })?;
         Ok(ledger)
+    }
+
+    fn registry_for_grant(
+        directory: &std::path::Path,
+        grant: &AllocationGrant,
+    ) -> FixtureResult<AuthorityLeaseRegistry> {
+        std::fs::set_permissions(directory, std::fs::Permissions::from_mode(0o700))?;
+        let registry = AuthorityLeaseRegistry::open_state_dir_with_clock(
+            directory,
+            "security-authority".into(),
+            AuthorityLeaseFrontier::for_empty_epoch(7)?,
+            Arc::new(FixedClock(2_000)),
+        )?;
+        registry.put_lease(
+            AuthorityLease {
+                schema_version: 1,
+                lease_id: "fleet-issue-one".into(),
+                authority_epoch: 7,
+                revision: 1,
+                binding: FleetAuthorityPort::binding_for_issue(grant)?,
+                issued_at_unix_ms: 1_000,
+                expires_at_unix_ms: 8_000,
+            },
+            0,
+        )?;
+        Ok(registry)
     }
 
     #[test]
     fn allocation_issue_consumes_exact_live_kernel_authority_lease() -> FixtureResult<()> {
         let directory = tempfile::tempdir()?;
-        std::fs::set_permissions(
-            directory.path(),
-            std::fs::Permissions::from_mode(0o700),
-        )?;
-        let registry = AuthorityLeaseRegistry::open_state_dir_with_clock(
-            directory.path(),
-            "security-authority".into(),
-            AuthorityLeaseFrontier::for_empty_epoch(7)?,
-            Arc::new(FixedClock(2_000)),
-        )?;
         let grant = grant();
-        let binding = FleetAuthorityPort::binding_for_issue(&grant)?;
-        registry
-            .put_lease(
-                AuthorityLease {
-                    schema_version: 1,
-                    lease_id: "fleet-issue-one".into(),
-                    authority_epoch: 7,
-                    revision: 1,
-                    binding,
-                    issued_at_unix_ms: 1_000,
-                    expires_at_unix_ms: 8_000,
-                },
-                0,
-            )?;
+        let registry = registry_for_grant(directory.path(), &grant)?;
         let port = FleetAuthorityPort::new(registry.verifier());
         let mut ledger = ledger()?;
-        let (receipt, witness) = port
-            .issue_with_witness(&mut ledger, "fleet-issue-one", 1, 2_000, grant.clone())?;
+        assert_eq!(
+            port.issue(
+                &mut ledger,
+                "fleet-issue-one",
+                /*expected_lease_revision*/ 1,
+                /*now_ms*/ 2_001,
+                grant.clone(),
+            )
+            .err(),
+            Some(FleetAuthorityError::Fleet(LeaseLedgerError::InvalidTime))
+        );
+        assert!(ledger.get(&grant.allocation_id).is_none());
+        let (receipt, witness) = port.issue_with_witness(
+            &mut ledger,
+            "fleet-issue-one",
+            /*expected_lease_revision*/ 1,
+            /*now_ms*/ 1_999,
+            grant.clone(),
+        )?;
         assert_eq!(receipt.allocation_id, "allocation-one");
         assert_eq!(witness.boundary, VerifiedUseBoundaryV1::DispatchEntry);
+        assert_eq!(witness.verified_at_unix_ms, 2_000);
         assert_eq!(witness.authority_epoch, 7);
         match witness.authority_ref {
             VerifiedUseAuthorityRefV1::AuthorityLease(reference) => {
@@ -263,6 +288,30 @@ mod tests {
                 .err(),
             Some(FleetAuthorityError::Authority(AuthorityLeaseError::Revoked))
         );
+        Ok(())
+    }
+
+    #[test]
+    fn an_earlier_caller_time_cannot_extend_the_allocation_window() -> FixtureResult<()> {
+        let directory = tempfile::tempdir()?;
+        let mut expiring_grant = grant();
+        expiring_grant.expires_at_ms = 2_000;
+        let registry = registry_for_grant(directory.path(), &expiring_grant)?;
+        let port = FleetAuthorityPort::new(registry.verifier());
+        let mut ledger = ledger()?;
+        let allocation_id = expiring_grant.allocation_id.clone();
+        assert_eq!(
+            port.issue(
+                &mut ledger,
+                "fleet-issue-one",
+                /*expected_lease_revision*/ 1,
+                /*now_ms*/ 1_999,
+                expiring_grant,
+            )
+            .err(),
+            Some(FleetAuthorityError::Fleet(LeaseLedgerError::InvalidTime))
+        );
+        assert!(ledger.get(&allocation_id).is_none());
         Ok(())
     }
 

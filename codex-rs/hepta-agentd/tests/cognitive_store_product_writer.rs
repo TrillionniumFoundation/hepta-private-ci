@@ -10,7 +10,9 @@ use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
 
 use codex_hepta_agentd::AgentdConfig;
+use codex_hepta_agentd::AgentdError;
 use codex_hepta_agentd::AgentdProductionWriterHost;
+use codex_hepta_agentd::compaction_checkpoint_host::AgentdCompactionCheckpointHostV1;
 use codex_hepta_cognitive_store::CognitiveAccess;
 use codex_hepta_cognitive_store::CognitiveRecoveryRequirement;
 use codex_hepta_cognitive_store::CognitiveScope;
@@ -25,6 +27,9 @@ use codex_hepta_cognitive_store::MemoryVerification;
 use codex_hepta_cognitive_store::ProductionAuthorityLease;
 use codex_hepta_cognitive_store::ProductionAuthorityToken;
 use codex_hepta_cognitive_store::ProductionAuthorityVerifier;
+use codex_hepta_cognitive_store::ProductionDurableWriter;
+#[cfg(feature = "qualification-cognitive-write")]
+use codex_hepta_cognitive_store::ProductionWriterError;
 use codex_hepta_cognitive_store::SourceDraft;
 use codex_hepta_cognitive_store::bind_canonical_event_to_durable_receipt;
 use codex_hepta_cognitive_types::hnmf::ContractDigestV1;
@@ -40,6 +45,11 @@ use codex_hepta_cognitive_types::hnmf::PrivacyClassV1;
 use codex_hepta_cognitive_types::hnmf::ProvenanceRefV1;
 use codex_hepta_cognitive_types::hnmf::RetentionPolicyV1;
 use codex_hepta_cognitive_types::hnmf::SpanRangeV1;
+use codex_hepta_compact_engine::durable_v2::COMPACTION_TRUST_SCHEMA_VERSION;
+use codex_hepta_compact_engine::durable_v2::CompactionTrustRoleV1;
+use codex_hepta_compact_engine::durable_v2::CompactionTrustedPrincipalV1;
+use codex_hepta_compact_engine::durable_v2::SignedCompactionTrustManifestV1;
+use codex_hepta_compact_engine::durable_v2::TrustEnrollmentV1;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_fleet::AgentLifecycle;
@@ -47,13 +57,19 @@ use codex_hepta_fleet::AgentManifest;
 use codex_hepta_fleet::FleetRegistry;
 use codex_hepta_fleet::ResourceBudget;
 use codex_hepta_fleet::WorkspaceBinding;
+#[cfg(feature = "qualification-cognitive-write")]
+use codex_hepta_memory::LocalLeaseOutboxError;
 use codex_hepta_memory::LocalOutcomeState;
 use codex_hepta_paths::HeptaFleetRoot;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::StableId;
+use ed25519_dalek::Signer;
+use ed25519_dalek::SigningKey;
 use tempfile::TempDir;
 
 #[tokio::test]
 #[cfg(feature = "qualification-cognitive-write")]
-async fn agentd_product_host_commits_through_canonical_cognitive_store()
+async fn agentd_product_host_persists_queued_intent_and_fences_release()
 -> Result<(), Box<dyn Error>> {
     let temp = TempDir::new()?;
     let fleet_root = temp.path().join("fleet");
@@ -106,12 +122,33 @@ async fn agentd_product_host_commits_through_canonical_cognitive_store()
 
     let after = host.writer().recovery_anchor().await?;
     assert_ne!(after, before);
+    let release = host.writer().release().await;
+    assert!(matches!(
+        release,
+        Err(ProductionWriterError::Local(LocalLeaseOutboxError::IllegalTransition(ref reason)))
+            if reason.contains("occurrence:product-writer:1")
+    ));
+    assert_eq!(
+        host.writer().status(&queued.occurrence_key).await?,
+        LocalOutcomeState::Queued
+    );
+    assert_eq!(host.writer().recovery_anchor().await?, after);
+    let settled = host
+        .writer()
+        .rollback_occurrence(
+            &queued.occurrence_key,
+            "qualification fixture never dispatched",
+        )
+        .await?;
+    assert_eq!(settled.state, LocalOutcomeState::RolledBack);
+    assert!(!settled.external_effect);
     host.writer().release().await?;
+    let released = host.writer().recovery_anchor().await?;
+    assert_ne!(released, after);
     drop(host);
 
     let reopened = DurableCognitiveStore::open(&layout).await?;
-    let reopened_anchor = reopened.recovery_anchor().await?;
-    assert_ne!(reopened_anchor, before);
+    assert_eq!(reopened.recovery_anchor().await?, released);
     Ok(())
 }
 
@@ -142,8 +179,7 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
     )?;
 
     let store = DurableCognitiveStore::open(&config.identity().layout).await?;
-    let expected = store.recovery_anchor().await?;
-    drop(store);
+    let before_acquisition = store.recovery_anchor().await?;
 
     let authority = ProductionAuthorityLease::from_verified_parts(
         owner.clone(),
@@ -173,6 +209,43 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
         },
     );
 
+    let predecessor = ProductionDurableWriter::open_with_live_verifier(
+        store.clone(),
+        authority.clone(),
+        Arc::clone(&verifier),
+        "agentd-product-recovery-test",
+        1,
+    )
+    .await?;
+    let expected = predecessor.recovery_anchor().await?;
+    assert_eq!(expected.profile, before_acquisition.profile);
+    assert_eq!(expected.owner_agent_id, before_acquisition.owner_agent_id);
+    assert_eq!(expected.schema_digest, before_acquisition.schema_digest);
+    assert_ne!(expected.state_digest, before_acquisition.state_digest);
+    // Reopen the same active lease rather than creating a new generation.
+    let source_path = store.path().to_path_buf();
+    drop(predecessor);
+    store.close().await;
+    let retained_source = fs::read(&source_path)?;
+
+    let stale = AgentdProductionWriterHost::open_with_recovery(
+        &config,
+        CognitiveRecoveryRequirement::ExactCurrentCut(&before_acquisition),
+        authority.clone(),
+        Arc::clone(&verifier),
+        "agentd-product-recovery-test",
+        1,
+    )
+    .await;
+    let stale_error = stale.err().ok_or("pre-acquisition cut was accepted")?;
+    assert!(
+        stale_error
+            .to_string()
+            .contains("recovery candidate differs from independently retained current cut"),
+        "unexpected stale cut rejection: {stale_error}"
+    );
+    assert_eq!(fs::read(&source_path)?, retained_source);
+
     let host = AgentdProductionWriterHost::open_with_recovery(
         &config,
         CognitiveRecoveryRequirement::ExactCurrentCut(&expected),
@@ -184,6 +257,60 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
     .await?;
     let recovered_anchor = host.writer().recovery_anchor().await?;
     assert_eq!(recovered_anchor, expected);
+    assert_eq!(host.writer().generation(), 1);
+    assert_eq!(host.writer().lease_id(), "agentd-product-recovery-test");
+    host.writer().verify_current_authority().await?;
+    assert_eq!(host.writer().recovery_anchor().await?, expected);
+
+    let compaction_now = now_unix_seconds()?;
+    let compaction_root = SigningKey::from_bytes(&[41; 32]);
+    let evaluator = SigningKey::from_bytes(&[42; 32]);
+    let evaluator_implementation = Digest32::of_bytes(b"qualification evaluator");
+    let mut compaction_manifest = SignedCompactionTrustManifestV1 {
+        schema_version: COMPACTION_TRUST_SCHEMA_VERSION,
+        owner_id: StableId::new(owner.as_str().to_string())?,
+        sequence: 1,
+        predecessor_manifest_digest: None,
+        valid_from_unix_seconds: compaction_now,
+        valid_until_unix_seconds: compaction_now + 300,
+        entries: vec![CompactionTrustedPrincipalV1 {
+            enrollment: TrustEnrollmentV1 {
+                schema_version: COMPACTION_TRUST_SCHEMA_VERSION,
+                role: CompactionTrustRoleV1::Evaluator,
+                key_id: StableId::new("compact:qualification:key".to_string())?,
+                trust_epoch: 1,
+                valid_from_unix_seconds: compaction_now,
+                valid_until_unix_seconds: compaction_now + 300,
+                revoked_at_unix_seconds: None,
+                predecessor_key_digest: None,
+                implementation_digest: evaluator_implementation,
+                attestation_digest: Digest32::of_bytes(b"qualification attestation"),
+                verifying_key: evaluator.verifying_key().to_bytes(),
+            },
+            principal_id: StableId::new("compact:qualification:principal".to_string())?,
+            subject_id: StableId::new("compact:qualification:subject".to_string())?,
+            artifact_digest: evaluator_implementation,
+        }],
+        signature: [0; 64],
+    };
+    compaction_manifest.signature = compaction_root
+        .sign(&compaction_manifest.signing_bytes()?)
+        .to_bytes();
+    let compaction_database = root.join("compact.db");
+    let compaction = AgentdCompactionCheckpointHostV1::open(
+        Arc::new(host.clone()),
+        &format!("sqlite://{}", compaction_database.display()),
+        compaction_root.verifying_key().to_bytes(),
+        &[compaction_manifest.encode()?],
+        "compact:qualification:owner",
+        1,
+        compaction_now + 120,
+        compaction_now,
+    )
+    .await?;
+    assert_eq!(compaction.owner_agent_id(), owner.as_str());
+    assert_eq!(compaction.reconcile_startup(compaction_now).await?, 0);
+    assert_eq!(host.writer().recovery_anchor().await?, expected);
 
     let now = i64::try_from(now_unix_seconds()?)?;
     let access = CognitiveAccess::agent_private(owner.clone());
@@ -384,6 +511,10 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
 
     let cut_before_revoked_write = host.writer().recovery_anchor().await?;
     authority_live.store(false, Ordering::SeqCst);
+    assert!(matches!(
+        compaction.reconcile_startup(compaction_now + 1).await,
+        Err(AgentdError::ProductionWriter(_))
+    ));
     let revoked_content = "This write must be rejected after live revocation.";
     let revoked_source = SourceDraft {
         scope: scope.clone(),
@@ -421,6 +552,7 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
     );
     authority_live.store(true, Ordering::SeqCst);
     host.writer().release().await?;
+    drop(compaction);
     drop(host);
 
     let reopened = DurableCognitiveStore::open(&config.identity().layout).await?;

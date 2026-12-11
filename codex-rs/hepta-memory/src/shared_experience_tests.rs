@@ -363,3 +363,150 @@ async fn last_active_revision_can_be_revoked_and_stays_revoked_after_restart() {
             .is_err()
     );
 }
+
+#[tokio::test]
+async fn observed_grant_retains_real_expiry_across_wait_and_restart() {
+    let temp = tempfile::tempdir().unwrap();
+    let owner = agent_id(10);
+    let owner_layout = layout(&temp, &owner);
+    let store = CognitiveStore::open(&owner_layout).await.unwrap();
+    let access = CognitiveAccess::agent_private(owner);
+    let citation = store
+        .append_source(
+            &access,
+            &source(
+                CognitiveScope::AgentPrivate,
+                "expiry.source",
+                "qualification observation",
+            ),
+        )
+        .await
+        .unwrap();
+    let memory = store
+        .remember_memory(
+            &access,
+            &MemoryDraft {
+                stable_key: "expiry.memory".into(),
+                revision: memory_revision(
+                    CognitiveScope::AgentPrivate,
+                    "qualification only",
+                    citation,
+                ),
+            },
+        )
+        .await
+        .unwrap();
+    let request = SharedExperienceGrantV1 {
+        memory_id: memory.id.memory_id,
+        memory_revision: 1,
+        consumer: FederationConsumerAccess::new(agent_id(11), workspace("expiry.consumer")),
+        purpose: SharedExperiencePurposeV1::Replay {
+            parameter_scope: "qualification.time".into(),
+            artifact_consumer: agent_id(11),
+        },
+        expires_at_unix_seconds: now().unwrap() + 4,
+    };
+    let granted = store
+        .grant_shared_experience(&access, &request, 0)
+        .await
+        .unwrap();
+    let observed = store
+        .read_shared_experience(&request.consumer, granted.policy_id(), &request.purpose)
+        .await
+        .unwrap();
+    assert_eq!(observed, granted);
+    assert_eq!(
+        observed.expires_at_unix_seconds(),
+        request.expires_at_unix_seconds
+    );
+    let original = observed.clone();
+    observed
+        .revalidate_time_window(request.expires_at_unix_seconds - 1)
+        .unwrap();
+    assert!(
+        observed
+            .revalidate_time_window(request.expires_at_unix_seconds)
+            .is_err()
+    );
+    let before: Vec<(i64, i64, i64)> = sqlx::query_as(
+        "SELECT revision,expires_at,revoked FROM shared_experience_use_events ORDER BY revision",
+    )
+    .fetch_all(&store.pool)
+    .await
+    .unwrap();
+    let wait =
+        u64::try_from((request.expires_at_unix_seconds - now().unwrap()).max(0)).unwrap() + 1;
+    tokio::time::sleep(std::time::Duration::from_secs(wait)).await;
+    assert!(observed.revalidate_time_window(now().unwrap()).is_err());
+    assert_eq!(observed, original, "a time check cannot renew the receipt");
+    let after: Vec<(i64, i64, i64)> = sqlx::query_as(
+        "SELECT revision,expires_at,revoked FROM shared_experience_use_events ORDER BY revision",
+    )
+    .fetch_all(&store.pool)
+    .await
+    .unwrap();
+    assert_eq!(before, after);
+    store.pool.close().await;
+    drop(store);
+    let reopened = CognitiveStore::open(&owner_layout).await.unwrap();
+    assert!(
+        reopened
+            .revalidate_shared_experience(&observed)
+            .await
+            .is_err()
+    );
+}
+
+#[tokio::test]
+async fn time_window_check_includes_memory_expiry_but_never_substitutes_for_revocation_read() {
+    let temp = tempfile::tempdir().unwrap();
+    let owner = agent_id(12);
+    let store = CognitiveStore::open(&layout(&temp, &owner)).await.unwrap();
+    let access = CognitiveAccess::agent_private(owner);
+    let citation = store
+        .append_source(
+            &access,
+            &source(
+                CognitiveScope::AgentPrivate,
+                "short-source",
+                "qualification observation",
+            ),
+        )
+        .await
+        .unwrap();
+    let memory_expiry = now().unwrap() + 30;
+    let mut revision = memory_revision(CognitiveScope::AgentPrivate, "bounded source", citation);
+    revision.valid_to_unix_seconds = Some(memory_expiry);
+    let memory = store
+        .remember_memory(
+            &access,
+            &MemoryDraft {
+                stable_key: "short-memory".into(),
+                revision,
+            },
+        )
+        .await
+        .unwrap();
+    let request = SharedExperienceGrantV1 {
+        memory_id: memory.id.memory_id,
+        memory_revision: 1,
+        consumer: FederationConsumerAccess::new(agent_id(13), workspace("short-source.consumer")),
+        purpose: SharedExperiencePurposeV1::Recall,
+        expires_at_unix_seconds: memory_expiry + 60,
+    };
+    let receipt = store
+        .grant_shared_experience(&access, &request, 0)
+        .await
+        .unwrap();
+    receipt.revalidate_time_window(memory_expiry - 1).unwrap();
+    assert!(receipt.revalidate_time_window(memory_expiry).is_err());
+    store
+        .revoke_shared_experience(&access, &receipt)
+        .await
+        .unwrap();
+    receipt.revalidate_time_window(now().unwrap()).unwrap();
+    assert!(
+        store.revalidate_shared_experience(&receipt).await.is_err(),
+        "the time-only snapshot check cannot discover or override an owner revocation"
+    );
+}

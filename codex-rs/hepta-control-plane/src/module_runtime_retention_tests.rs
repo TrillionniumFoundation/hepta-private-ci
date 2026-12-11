@@ -239,33 +239,56 @@ fn compaction_cannot_reopen_bootstrap_for_a_retired_identity() {
 }
 
 #[test]
-fn failed_rollback_is_atomic_including_generation_fences() {
-    let mut registry = RuntimeModuleRegistryV1::new();
-    let mut first = abi("moving-writer", 1, None);
-    first.state_class = RuntimeModuleStateClassV1::Stateful;
-    first.authoritative_domains.insert(id("original-domain"));
-    promote(&mut registry, first.clone());
-    let mut second = abi("moving-writer", 2, Some(&first));
-    second.state_class = RuntimeModuleStateClassV1::Stateful;
-    second.authoritative_domains.insert(id("new-domain"));
-    promote(&mut registry, second.clone());
-    let mut other = abi("other-writer", 1, None);
-    other.state_class = RuntimeModuleStateClassV1::Stateful;
-    other.authoritative_domains.insert(id("original-domain"));
-    promote(&mut registry, other);
-    let before = registry.clone();
-    assert!(matches!(
-        registry.rollback_active_to_predecessor_content(
-            &second.module_id,
-            second.generation,
-            generation(3),
-            Digest32::of_bytes(b"rollback"),
-        ),
-        Err(RuntimeModuleRegistryError::AuthoritativeWriterConflict(_))
-    ));
-    assert_eq!(registry.records, before.records);
-    assert_eq!(registry.active, before.active);
-    assert_eq!(registry.generation_fences, before.generation_fences);
+fn rollback_without_handoff_leaves_both_generations_and_the_next_epoch_unchanged() {
+    fn mark_stateful(candidate: &mut RuntimeModuleAbiV1) {
+        candidate.state_class = RuntimeModuleStateClassV1::Stateful;
+    }
+
+    fn mark_external(candidate: &mut RuntimeModuleAbiV1) {
+        candidate.state_class = RuntimeModuleStateClassV1::ExternalStateful;
+    }
+
+    fn mark_writer(candidate: &mut RuntimeModuleAbiV1) {
+        candidate.authoritative_domains.insert(id("facts"));
+    }
+
+    fn mark_effect(candidate: &mut RuntimeModuleAbiV1) {
+        candidate.effect_scope.insert(id("publish"));
+    }
+
+    let needs_handoff: [fn(&mut RuntimeModuleAbiV1); 4] =
+        [mark_stateful, mark_external, mark_writer, mark_effect];
+    for mark in needs_handoff {
+        for mark_predecessor in [true, false] {
+            let mut registry = RuntimeModuleRegistryV1::new();
+            let mut first = abi("writer", 1, None);
+            let mut second = abi("writer", 2, Some(&first));
+            mark(if mark_predecessor {
+                &mut first
+            } else {
+                &mut second
+            });
+            promote(&mut registry, first);
+            promote(&mut registry, second.clone());
+
+            let before = registry.clone();
+            assert_eq!(
+                registry.rollback_active_to_predecessor_content(
+                    &second.module_id,
+                    second.generation,
+                    generation(3),
+                    Digest32::of_bytes(b"regression"),
+                ),
+                Err(RuntimeModuleRegistryError::MissingWriterHandoff)
+            );
+            assert_eq!(registry.records, before.records);
+            assert_eq!(registry.active, before.active);
+            assert_eq!(registry.generation_fences, before.generation_fences);
+            registry
+                .register_candidate(abi("writer", 3, Some(&second)))
+                .expect("the next generation remains available");
+        }
+    }
 }
 
 #[test]

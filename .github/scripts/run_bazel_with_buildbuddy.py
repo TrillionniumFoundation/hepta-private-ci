@@ -16,6 +16,23 @@ OPENAI_REPOSITORY = "openai/codex"
 # also select the matching remote executor endpoint.
 GENERIC_REMOTE_CONFIG = "buildbuddy-generic"
 OPENAI_REMOTE_CONFIG = "buildbuddy-openai"
+PRIVATE_CI_REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
+PRIVATE_NATIVE_REMOTE_CONFIG = "buildbuddy-generic-native"
+# Only these checked-in configurations preserve native execution. An unknown
+# caller configuration keeps the original strict remote policy.
+NATIVE_CI_CONFIGS = {
+    "ci",
+    "ci-bazel",
+    "ci-linux-native",
+    "ci-macos-native",
+    "ci-windows",
+    "clippy",
+    "argument-comment-lint",
+    "v8-release-compat",
+    "v8-target-x64",
+    "v8-target-arm64",
+    "rusty-v8-upstream-libcxx",
+}
 # These CI configurations require remote build execution. The wrapper supplies
 # an RBE configuration, which also includes the common `remote` settings.
 REMOTE_EXECUTION_CONFIGS = {
@@ -114,6 +131,56 @@ def uses_remote_execution(args: Sequence[str]) -> bool:
     return any(arg in REMOTE_EXECUTION_CONFIGS for arg in args[:separator_idx])
 
 
+def is_private_native_invocation(args: Sequence[str], env: Mapping[str, str]) -> bool:
+    """Keep cache-only availability defaults out of caller-owned remote policies."""
+    if (
+        env.get("GITHUB_ACTIONS") != "true"
+        or env.get("GITHUB_REPOSITORY") != PRIVATE_CI_REPOSITORY
+        or env.get("RUNNER_OS") not in {"Linux", "macOS", "Windows"}
+    ):
+        return False
+
+    prefix = args[: args.index("--")] if "--" in args else args
+    for idx, arg in enumerate(prefix):
+        option, separator, value = arg.partition("=")
+        if option == "--config":
+            if not separator:
+                if idx + 1 == len(prefix):
+                    return False
+                value = prefix[idx + 1]
+            if value not in NATIVE_CI_CONFIGS:
+                return False
+        if option in {
+            "--bazelrc",
+            "--strategy",
+            "--strategy_regexp",
+            "--spawn_strategy",
+            "--genrule_strategy",
+        }:
+            return False
+        if option.startswith(
+            (
+                "--remote_",
+                "--noremote_",
+                "--experimental_remote_",
+                "--noexperimental_remote_",
+                "--incompatible_remote_",
+                "--noincompatible_remote_",
+                "--bes_",
+                "--nobes_",
+            )
+        ) and option not in {
+            "--experimental_remote_repo_contents_cache",
+            "--noexperimental_remote_repo_contents_cache",
+            "--remote_download_outputs",
+            "--remote_download_minimal",
+            "--remote_download_toplevel",
+            "--remote_download_all",
+        }:
+            return False
+    return True
+
+
 def remote_config(args: Sequence[str], env: Mapping[str, str]) -> str | None:
     if not env.get("BUILDBUDDY_API_KEY"):
         return None
@@ -121,6 +188,8 @@ def remote_config(args: Sequence[str], env: Mapping[str, str]) -> str | None:
     config = OPENAI_REMOTE_CONFIG if uses_openai_host(env) else GENERIC_REMOTE_CONFIG
     if uses_remote_execution(args):
         config += "-rbe"
+    elif config == GENERIC_REMOTE_CONFIG and is_private_native_invocation(args, env):
+        config = PRIVATE_NATIVE_REMOTE_CONFIG
     return config
 
 
@@ -238,6 +307,34 @@ def bazel_args_with_remote_config(
     if config is None:
         configured_args = bazel_args_without_remote_execution(args, env)
     else:
+        configuration_args = args[: args.index("--")] if "--" in args else args
+        if (
+            env.get("RUNNER_OS") == "Windows"
+            and not uses_remote_execution(args)
+            and not any(
+                option_contains_value(configuration_args, "--config", name)
+                for name in (
+                    *(
+                        option.removeprefix("--config=")
+                        for option in REMOTE_EXECUTION_CONFIGS
+                    ),
+                    "remote",
+                    f"{GENERIC_REMOTE_CONFIG}-rbe",
+                    f"{OPENAI_REMOTE_CONFIG}-rbe",
+                )
+            )
+            and not any(
+                arg == "--remote_executor" or arg.startswith("--remote_executor=")
+                for arg in configuration_args
+            )
+            and option_contains_value(
+                configuration_args, "--platforms", "//:windows_x86_64_msvc"
+            )
+        ):
+            # Authentication selects cache/BES endpoints, not the native ABI.
+            # Cache-only MSVC builds need the same existing local C/C++ toolchain
+            # as keyless builds; credentialed RBE configurations stay unchanged.
+            args = bazel_args_without_remote_execution(args, env)
         # `remote_config()` returns a configuration only when this key is present.
         api_key = env["BUILDBUDDY_API_KEY"]
         remote_args = [

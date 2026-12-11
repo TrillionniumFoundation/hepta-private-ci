@@ -106,54 +106,40 @@ fn export_reopen_roundtrip_and_bad_frame_rejection() {
 fn file_wal_syncs_frames_and_repairs_torn_tail() {
     let directory = must(tempdir());
     let path = directory.path().join("scope-lanes.wal");
+    let first = envelope("scope-a", "owner-a", 1, "first");
+    let second = envelope("scope-a", "owner-a", 1, "second");
+    let third = envelope("scope-a", "owner-a", 1, "after-recovery");
     {
         let mut wal = must(ScopeLaneFileWalV1::open(&path));
-        must(wal.append(envelope("scope-a", "owner-a", 1, "first")));
-        must(wal.append(envelope("scope-a", "owner-a", 1, "second")));
+        assert_eq!(must(wal.append(first.clone())).sequence, 1);
+        assert_eq!(must(wal.append(second.clone())).sequence, 2);
         let size_before_duplicate = must(std::fs::metadata(&path)).len();
-        must(wal.append(envelope("scope-a", "owner-a", 1, "second")));
+        must(wal.append(second.clone()));
         assert_eq!(must(std::fs::metadata(&path)).len(), size_before_duplicate);
     }
 
     let complete_len = must(std::fs::metadata(&path)).len();
     {
-        let mut append = must(OpenOptions::new().append(true).open(&path));
-        append
-            .write_all(&[0, 0, 0, 64, 0xaa, 0xbb])
-            .expect("torn tail");
-        append.flush().expect("flush torn tail");
+        let mut file = must(OpenOptions::new().append(true).open(&path));
+        must(file.write_all(&[0, 0, 0, 64, 0xaa, 0xbb]));
+        must(file.sync_all());
     }
     {
-        let wal = must(ScopeLaneFileWalV1::open(&path));
+        let mut wal = must(ScopeLaneFileWalV1::open(&path));
         assert_eq!(wal.wal().record_count(), 2);
-    }
-    assert_eq!(must(std::fs::metadata(&path)).len(), complete_len);
-}
-
-#[test]
-fn file_wal_repairs_incomplete_length_before_new_commits() {
-    let directory = must(tempdir());
-    let path = directory.path().join("partial-length-scope-lanes.wal");
-    {
-        let mut writer = must(ScopeLaneFileWalV1::open(&path));
-        must(writer.append(envelope("scope-a", "owner-a", 1, "first")));
-    }
-    let committed_len = must(std::fs::metadata(&path)).len();
-    {
-        let mut interrupted = must(OpenOptions::new().append(true).open(&path));
-        must(interrupted.write_all(&[0, 0, 0]));
-        must(interrupted.sync_all());
+        assert_eq!(must(std::fs::metadata(&path)).len(), complete_len);
+        assert_eq!(must(wal.append(third.clone())).sequence, 3);
     }
 
-    // Reopening must truncate an incomplete frame-length prefix on Windows
-    // as well as Unix, and it must not acknowledge the uncommitted tail.
-    let mut recovered = must(ScopeLaneFileWalV1::open(&path));
-    assert_eq!(must(std::fs::metadata(&path)).len(), committed_len);
-    assert_eq!(recovered.wal().record_count(), 1);
-    must(recovered.append(envelope("scope-a", "owner-a", 1, "second")));
-    drop(recovered);
     let reopened = must(ScopeLaneFileWalV1::open(&path));
-    assert_eq!(reopened.wal().record_count(), 2);
+    let entries = reopened
+        .wal()
+        .entries(digest("scope-a"))
+        .expect("scope present");
+    assert_eq!(entries.len(), 3);
+    assert_eq!(entries[0].envelope, first);
+    assert_eq!(entries[1].envelope, second);
+    assert_eq!(entries[2].envelope, third);
 }
 
 #[test]
@@ -194,10 +180,7 @@ fn poisoned_scope_writer_cannot_acknowledge_even_an_old_duplicate() {
         writer.append(envelope("scope-a", "owner-a", 1, "second")),
         Err(ScopeLaneWalError::Poisoned)
     );
-    assert_eq!(
-        writer.append(first.clone()),
-        Err(ScopeLaneWalError::Poisoned)
-    );
+    assert_eq!(writer.append(first), Err(ScopeLaneWalError::Poisoned));
     assert_eq!(must(std::fs::metadata(&path)).len(), durable_len);
     drop(writer);
 
@@ -205,6 +188,32 @@ fn poisoned_scope_writer_cannot_acknowledge_even_an_old_duplicate() {
     assert_eq!(recovered.wal().record_count(), 1);
     must(recovered.append(envelope("scope-a", "owner-a", 1, "second")));
     assert_eq!(recovered.wal().record_count(), 2);
+}
+
+#[test]
+fn file_wal_repairs_incomplete_length_before_new_commits() {
+    let directory = must(tempdir());
+    let path = directory.path().join("partial-length-scope-lanes.wal");
+    {
+        let mut writer = must(ScopeLaneFileWalV1::open(&path));
+        must(writer.append(envelope("scope-a", "owner-a", 1, "first")));
+    }
+    let committed_len = must(std::fs::metadata(&path)).len();
+    {
+        let mut interrupted = must(OpenOptions::new().append(true).open(&path));
+        must(interrupted.write_all(&[0, 0, 0]));
+        must(interrupted.sync_all());
+    }
+
+    // Reopening must truncate an incomplete frame-length prefix on Windows
+    // as well as Unix, and it must not acknowledge the uncommitted tail.
+    let mut recovered = must(ScopeLaneFileWalV1::open(&path));
+    assert_eq!(must(std::fs::metadata(&path)).len(), committed_len);
+    assert_eq!(recovered.wal().record_count(), 1);
+    must(recovered.append(envelope("scope-a", "owner-a", 1, "second")));
+    drop(recovered);
+    let reopened = must(ScopeLaneFileWalV1::open(&path));
+    assert_eq!(reopened.wal().record_count(), 2);
 }
 
 #[cfg(unix)]
@@ -256,7 +265,7 @@ fn torn_tail_recovery_can_append_again_without_overwriting_predecessor() {
         assert_eq!(must(writer.append(first.clone())).sequence, 1);
     }
     let committed_len = must(std::fs::metadata(&path)).len();
-    // Simulate an interrupted, fsynced partial physical frame.
+    // Simulate an interrupted, durable physical frame.
     {
         let mut partial = must(OpenOptions::new().append(true).open(&path));
         must(partial.write_all(&[0, 0, 0, 64, 0xab]));
@@ -269,14 +278,11 @@ fn torn_tail_recovery_can_append_again_without_overwriting_predecessor() {
         assert_eq!(must(recovered.append(second.clone())).sequence, 2);
     }
     let replay = must(ScopeLaneFileWalV1::open(&path));
-    let entries = replay.wal().entries(digest("scope-a"));
-    assert_eq!(entries.map(|rows| rows.len()), Some(2));
-    assert_eq!(
-        entries.and_then(|rows| rows.first()).map(|row| &row.envelope),
-        Some(&first)
-    );
-    assert_eq!(
-        entries.and_then(|rows| rows.get(1)).map(|row| &row.envelope),
-        Some(&second)
-    );
+    let entries = replay
+        .wal()
+        .entries(digest("scope-a"))
+        .expect("scope present");
+    assert_eq!(entries.len(), 2);
+    assert_eq!(entries[0].envelope, first);
+    assert_eq!(entries[1].envelope, second);
 }

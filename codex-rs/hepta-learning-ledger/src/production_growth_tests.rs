@@ -4,6 +4,14 @@
 use super::*;
 use std::time::Instant;
 
+#[track_caller]
+fn must<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
+    match result {
+        Ok(value) => value,
+        Err(error) => panic!("unexpected error: {error:?}"),
+    }
+}
+
 fn percentile_ns(samples: &mut [u128], percentile: usize) -> u128 {
     samples.sort_unstable();
     samples[(samples.len() - 1) * percentile / 100]
@@ -40,21 +48,30 @@ fn optional_number(value: Option<u64>) -> String {
 fn signed_product_history_curve_append_lookup_reopen_and_exact_retry() {
     let fixture = Fixture::new();
     let directory = fixture.directory();
-    let ledger = DurableLedger::create(fixture.file("ledger"), binding(), 8192).unwrap();
-    let witness = LedgerWitnessStore::create(fixture.file("witness"), binding()).unwrap();
-    let mut writer =
-        LedgerWriter::from_durable(ledger, witness, activated_trust(), &directory, &directory)
-            .unwrap();
+    let ledger = must(DurableLedger::create(
+        fixture.file("ledger"),
+        binding(),
+        8192,
+    ));
+    let witness = must(LedgerWitnessStore::create(
+        fixture.file("witness"),
+        binding(),
+    ));
+    let mut writer = must(LedgerWriter::from_durable(
+        ledger,
+        witness,
+        activated_trust(),
+        &directory,
+        &directory,
+    ));
     let first = decision();
     let signed = sign(
         writer.verifier(),
         "generator",
         LearningEvidenceRoleV1::Generator,
-        &decision_signing_payload_v2(&first).unwrap(),
+        &must(decision_signing_payload_v2(&first)),
     );
-    let original = writer
-        .append_decision(Digest32::ZERO, first.clone(), &signed, 50)
-        .unwrap();
+    let original = must(writer.append_decision(Digest32::ZERO, first.clone(), &signed, 50));
     let mut predecessor = original.chain_digest;
     let mut committed = 1;
     for records in [64_usize, 256, 1024, 4096] {
@@ -69,12 +86,10 @@ fn signed_product_history_curve_append_lookup_reopen_and_exact_retry() {
                 writer.verifier(),
                 "generator",
                 LearningEvidenceRoleV1::Generator,
-                &decision_signing_payload_v2(&last).unwrap(),
+                &must(decision_signing_payload_v2(&last)),
             );
             let started = Instant::now();
-            let receipt = writer
-                .append_decision(predecessor, last.clone(), &evidence, 50)
-                .unwrap();
+            let receipt = must(writer.append_decision(predecessor, last.clone(), &evidence, 50));
             append_samples.push(started.elapsed().as_nanos());
             predecessor = receipt.chain_digest;
         }
@@ -85,56 +100,48 @@ fn signed_product_history_curve_append_lookup_reopen_and_exact_retry() {
         for index in 0..100 {
             let record = if index % 2 == 0 { &first } else { &last };
             let started = Instant::now();
-            writer
-                .verify_active_decision_binding(&record.record_id, &record.episode_id)
-                .unwrap();
+            must(writer.verify_active_decision_binding(&record.record_id, &record.episode_id));
             lookup_samples.push(started.elapsed().as_nanos());
         }
-        let frontier = writer.witness_frontier().unwrap();
+        let frontier = must(writer.witness_frontier());
         assert_eq!(frontier.anchor.sequence, records as u64);
-        let before_disk = fixture.file("ledger").metadata().unwrap().len();
-        let before_witness = fixture.file("witness").metadata().unwrap().len();
+        let before_disk = must(fixture.file("ledger").metadata()).len();
+        let before_witness = must(fixture.file("witness").metadata()).len();
         let mut retry_samples = Vec::with_capacity(32);
         for _ in 0..32 {
             let started = Instant::now();
-            let retry = writer
-                .append_decision(Digest32::ZERO, first.clone(), &signed, 50)
-                .unwrap();
+            let retry = must(writer.append_decision(Digest32::ZERO, first.clone(), &signed, 50));
             retry_samples.push(started.elapsed().as_nanos());
             assert_eq!(retry.disposition, AppendDisposition::IdempotentReplay);
             assert_eq!(retry.chain_digest, original.chain_digest);
         }
-        assert_eq!(writer.witness_frontier().unwrap(), frontier);
+        assert_eq!(must(writer.witness_frontier()), frontier);
+        assert_eq!(must(fixture.file("ledger").metadata()).len(), before_disk);
         assert_eq!(
-            fixture.file("ledger").metadata().unwrap().len(),
-            before_disk
-        );
-        assert_eq!(
-            fixture.file("witness").metadata().unwrap().len(),
+            must(fixture.file("witness").metadata()).len(),
             before_witness
         );
         let rss_before_reopen_kib = process_rss_kib();
         drop(writer);
         let trust = activated_trust();
         let started = Instant::now();
-        let ledger = DurableLedger::recover(
+        let ledger = must(DurableLedger::recover(
             fixture.file("ledger"),
             binding(),
             8192,
             LedgerRecovery::Acknowledged(frontier.anchor),
-        )
-        .unwrap();
-        let witness = LedgerWitnessStore::recover(fixture.file("witness"), binding()).unwrap();
-        writer =
-            LedgerWriter::from_durable(ledger, witness, trust, &directory, &directory).unwrap();
+        ));
+        let witness = must(LedgerWitnessStore::recover(
+            fixture.file("witness"),
+            binding(),
+        ));
+        writer = must(LedgerWriter::from_durable(
+            ledger, witness, trust, &directory, &directory,
+        ));
         let reopen_ns = started.elapsed().as_nanos();
-        assert_eq!(writer.witness_frontier().unwrap(), frontier);
-        writer
-            .verify_active_decision_binding(&first.record_id, &first.episode_id)
-            .unwrap();
-        let retry = writer
-            .append_decision(Digest32::ZERO, first.clone(), &signed, 50)
-            .unwrap();
+        assert_eq!(must(writer.witness_frontier()), frontier);
+        must(writer.verify_active_decision_binding(&first.record_id, &first.episode_id));
+        let retry = must(writer.append_decision(Digest32::ZERO, first.clone(), &signed, 50));
         assert_eq!(retry.chain_digest, original.chain_digest);
         // A recovered cache must not admit a same-ID, different-body replay.
         let mut changed = first.clone();
@@ -143,14 +150,14 @@ fn signed_product_history_curve_append_lookup_reopen_and_exact_retry() {
             writer.verifier(),
             "generator",
             LearningEvidenceRoleV1::Generator,
-            &decision_signing_payload_v2(&changed).unwrap(),
+            &must(decision_signing_payload_v2(&changed)),
         );
         assert!(
             writer
                 .append_decision(Digest32::ZERO, changed, &changed_evidence, 50)
                 .is_err()
         );
-        assert_eq!(writer.witness_frontier().unwrap(), frontier);
+        assert_eq!(must(writer.witness_frontier()), frontier);
         println!(
             concat!(
                 "HEPTA_LEDGER_GROWTH_V1 {{\"records\":{},\"append_samples\":{},",

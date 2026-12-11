@@ -1,0 +1,350 @@
+{
+  "after": {
+    "argv": [
+      "/home/qian-qi/.cargo/bin/just",
+      "test",
+      "-p",
+      "codex-http-client",
+      "--locked",
+      "--offline"
+    ],
+    "cwd": "/home/qian-qi/work/tls-alert-fixture-3346/repo/codex-rs",
+    "ended_unix": 1796009631.9875464,
+    "exit_code": 0,
+    "source": {
+      "base": "e82fc1b599618b0922f7950dd820180f3eda03e2",
+      "files": [
+        {
+          "bytes": 19212,
+          "git_blob": "6661e72023fa118bfd2bf9d5f9cec69d15696b92",
+          "path": "codex-rs/http-client/src/route_aware_tls_fallback_tests.rs",
+          "sha256": "6d3fafe2bf3581da8f52b48b55e62ff1aa880ea39977253877854262f01a7e21"
+        },
+        {
+          "bytes": 3655,
+          "git_blob": "096571cc77a6c418dd7f6bc4fd0724691672ebcd",
+          "path": "codex-rs/http-client/src/route_aware_tls_alert_fixture.rs",
+          "sha256": "173fb4ae73089d1f8b86d783160fedebbd347958f0b1eac43bece153e2fa074b"
+        },
+        {
+          "bytes": 1692,
+          "git_blob": "42820f841dac6b1b095eed3b1fcd20f3a9cd910c",
+          "path": "codex-rs/http-client/src/route_aware_tls_alert_drain_tests.rs",
+          "sha256": "863231fe003b1564474f2f3aeb7481fb2f27a1a14ef83efb5b13657a4c4c768d"
+        }
+      ],
+      "original_large_record_regression_unchanged": true,
+      "production_unchanged": true
+    },
+    "source_unchanged": true,
+    "started_unix": 1796009627.7162104,
+    "stderr": {
+      "bytes": 16490,
+      "sha256": "b88c775a024da34f17edf594078003c2447219434044361d4635ed8ab6c842bd"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "summary": [
+      "        PASS [   0.016s] codex-http-client transport::tests::disabled_request_logging_suppresses_transport_url_and_body",
+      "        PASS [   0.056s] codex-http-client outbound_proxy::tests::redirect_coverage_tests::route_aware_pool_retains_credentials_for_same_origin_and_route",
+      "        PASS [   0.066s] codex-http-client outbound_proxy::tests::route_aware_pool_logs_only_the_final_redirect_outcome",
+      "        PASS [   0.055s] codex-http-client route_aware_client_pool::tests::request_failures_classify_real_untrusted_certificate_handshakes",
+      "        PASS [   0.054s] codex-http-client route_aware_client_pool::tests::tls_fallback_pool_reselects_routes_for_each_redirect_hop",
+      "        PASS [   0.004s] codex-http-client::ca_env rejects_empty_pem_file_with_hint",
+      "        PASS [   0.015s] codex-http-client transport::tests::enabled_request_logging_emits_transport_url_and_body",
+      "        PASS [   0.004s] codex-http-client::ca_env rejects_malformed_pem_with_hint",
+      "        PASS [   0.055s] codex-http-client outbound_proxy::tests::redirect_coverage_tests::route_aware_pool_strips_credentials_on_cross_origin_redirect",
+      "        PASS [   0.035s] codex-http-client tls_backend_fallback::tests::cached_rustls_clients_are_reused_for_the_same_outbound_route",
+      "        PASS [   0.072s] codex-http-client route_aware_client_pool::tests::forwards_exact_urls_and_caches_clients_by_resolved_route",
+      "        PASS [   0.080s] codex-http-client client_builder::pinned_https_tests::pinned_https_isolates_ambient_authority_and_redirects",
+      "        PASS [   0.025s] codex-http-client::ca_env accepts_openssl_trusted_certificate",
+      "        PASS [   0.027s] codex-http-client::ca_env accepts_bundle_with_crl",
+      "        PASS [   0.041s] codex-http-client tls_backend_fallback::tests::evicting_a_destination_removes_its_unshared_route_client",
+      "        PASS [   0.026s] codex-http-client::ca_env falls_back_to_ssl_cert_file",
+      "        PASS [   0.041s] codex-http-client tls_backend_fallback::tests::cached_rustls_destinations_remain_bounded_while_sharing_a_route_client",
+      "        PASS [   0.039s] codex-http-client tls_backend_fallback::tests::rustls_fallback_decisions_are_scoped_to_origin_and_outbound_route",
+      "        PASS [   0.017s] codex-http-client::ca_env uses_codex_ca_cert_env",
+      "        PASS [   0.023s] codex-http-client::ca_env prefers_codex_ca_cert_over_ssl_cert_file",
+      "        PASS [   0.026s] codex-http-client::ca_env handles_multi_certificate_bundle",
+      "        PASS [   0.085s] codex-http-client route_aware_client_pool::tests::no_redirect_pool_returns_redirect_response",
+      "        PASS [   0.071s] codex-http-client route_aware_client_pool::tls_fallback_tests::default_pool_does_not_retry_a_native_tls_protocol_failure",
+      "        PASS [   0.086s] codex-http-client outbound_proxy::redirect_integration_tests::route_aware_pool_re_resolves_redirects_and_logs_only_final_outcome",
+      "        PASS [   0.097s] codex-http-client route_aware_client_pool::tests::cached_tls_backend_only_changes_its_destination_and_route",
+      "        PASS [   0.080s] codex-http-client route_aware_client_pool::tls_fallback_tests::does_not_retry_a_non_replayable_streaming_request",
+      "        PASS [   0.081s] codex-http-client route_aware_client_pool::tls_fallback_tests::does_not_retry_a_cached_rustls_tls_protocol_failure",
+      "        PASS [   0.107s] codex-http-client outbound_proxy::tests::redirect_coverage_tests::route_aware_pool_sanitizes_redirected_failure_logs",
+      "        PASS [   0.088s] codex-http-client route_aware_client_pool::tls_fallback_tests::retries_a_tls_protocol_failure_when_request_url_contains_certificate_markers",
+      "        PASS [   0.090s] codex-http-client route_aware_client_pool::tls_fallback_tests::retries_a_native_tls_protocol_failure_once_with_rustls",
+      "        PASS [   0.067s] codex-http-client::ca_env posts_to_tls13_server_using_custom_ca_bundle",
+      "        PASS [   0.103s] codex-http-client route_aware_client_pool::tls_fallback_tests::retries_a_native_tls_failure_after_another_request_caches_rustls",
+      "        PASS [   0.101s] codex-http-client route_aware_client_pool::tls_fallback_tests::successful_rustls_fallback_replays_the_request_and_reuses_the_destination",
+      "        PASS [   0.074s] codex-http-client::ca_env posts_to_token_origin_through_tls_intercepting_proxy_with_custom_ca_bundle",
+      "        PASS [   0.145s] codex-http-client route_aware_client_pool::tests::disabled_pool_logging_does_not_expose_request_or_response_data",
+      "        PASS [   0.145s] codex-http-client route_aware_client_pool::tests::rejects_redirects_beyond_the_limit",
+      "        PASS [   0.382s] codex-http-client route_aware_client_pool::tests::bounds_cached_routes_and_rebuilds_an_evicted_route",
+      "        PASS [   2.006s] codex-http-client route_aware_client_pool::tests::request_timeout_is_shared_across_redirect_hops",
+      "────────────",
+      "     Summary [   2.021s] 94 tests run: 94 passed, 0 skipped"
+    ]
+  },
+  "archive": {
+    "bytes": 22788,
+    "members": 38,
+    "sha256": "b65b844fb7862c8ab921c047735aa1173cf61c3313fb1d239292e0126dd5ae11"
+  },
+  "before": {
+    "argv": [
+      "/home/qian-qi/.cargo/bin/just",
+      "test",
+      "-p",
+      "codex-http-client",
+      "--lib",
+      "protocol_alert_survives_a_large_client_hello_without_tcp_reset",
+      "--locked",
+      "--offline"
+    ],
+    "cwd": "/home/qian-qi/work/tls-alert-fixture-3346/repo/codex-rs",
+    "ended_unix": 1796009512.397572,
+    "exit_code": 100,
+    "fresh_target": "/home/qian-qi/work/tls-alert-fixture-3346/target",
+    "source": {
+      "base": "e82fc1b599618b0922f7950dd820180f3eda03e2",
+      "files": [
+        {
+          "bytes": 19907,
+          "path": "codex-rs/http-client/src/route_aware_tls_fallback_tests.rs",
+          "sha256": "118597ce48530eaaf1c6700a3c604547c57ea362d4bf0d9a748733ae744aed74"
+        },
+        {
+          "bytes": 1692,
+          "path": "codex-rs/http-client/src/route_aware_tls_alert_drain_tests.rs",
+          "sha256": "863231fe003b1564474f2f3aeb7481fb2f27a1a14ef83efb5b13657a4c4c768d"
+        }
+      ],
+      "original_tls_fixture_sha256": "41c1caf8ea03ac2b1a350cf8d03ae0ce91e4723f7ad043d723a7ae9ea788782f",
+      "production_unchanged": true
+    },
+    "source_unchanged": true,
+    "started_unix": 1796009457.137104,
+    "stderr": {
+      "bytes": 13928,
+      "sha256": "fb4e3c45db417ac7bc14cdc51160fea4b462c19792f4deb7ab5645a91f889bbf"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "summary": [
+      "        route_aware_client_pool::tls_fallback_tests::alert_drain_tests::protocol_alert_survives_a_large_client_hello_without_tcp_reset",
+      "",
+      "    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 83 filtered out; finished in 0.01s",
+      "",
+      "  stderr ───",
+      "",
+      "    thread 'route_aware_client_pool::tls_fallback_tests::alert_drain_tests::protocol_alert_survives_a_large_client_hello_without_tcp_reset' (3657937) panicked at http-client/src/route_aware_tls_alert_drain_tests.rs:40:5:",
+      "    the fixture must deliver a TLS alert and clean EOF, not a TCP reset: Err(Os { code: 104, kind: ConnectionReset, message: \"Connection reset by peer\" })",
+      "    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+      "",
+      "   RETRY 2/2 [         ] codex-http-client route_aware_client_pool::tls_fallback_tests::alert_drain_tests::protocol_alert_survives_a_large_client_hello_without_tcp_reset",
+      "  TRY 2 FAIL [   0.012s] codex-http-client route_aware_client_pool::tls_fallback_tests::alert_drain_tests::protocol_alert_survives_a_large_client_hello_without_tcp_reset",
+      "  stdout ───",
+      "",
+      "    running 1 test",
+      "    test route_aware_client_pool::tls_fallback_tests::alert_drain_tests::protocol_alert_survives_a_large_client_hello_without_tcp_reset ... FAILED",
+      "",
+      "    failures:",
+      "",
+      "    failures:",
+      "        route_aware_client_pool::tls_fallback_tests::alert_drain_tests::protocol_alert_survives_a_large_client_hello_without_tcp_reset",
+      "",
+      "    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 83 filtered out; finished in 0.01s",
+      "",
+      "  stderr ───",
+      "",
+      "    thread 'route_aware_client_pool::tls_fallback_tests::alert_drain_tests::protocol_alert_survives_a_large_client_hello_without_tcp_reset' (3657940) panicked at http-client/src/route_aware_tls_alert_drain_tests.rs:40:5:",
+      "    the fixture must deliver a TLS alert and clean EOF, not a TCP reset: Err(Os { code: 104, kind: ConnectionReset, message: \"Connection reset by peer\" })",
+      "    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+      "",
+      "────────────",
+      "     Summary [   0.026s] 1 test run: 0 passed, 1 failed, 83 skipped",
+      "  TRY 2 FAIL [   0.012s] codex-http-client route_aware_client_pool::tls_fallback_tests::alert_drain_tests::protocol_alert_survives_a_large_client_hello_without_tcp_reset",
+      "error: test run failed",
+      "error: recipe `test` failed on line 89 with exit code 100"
+    ]
+  },
+  "finalization": {
+    "after": [
+      {
+        "bytes": 19212,
+        "git_blob": "6661e72023fa118bfd2bf9d5f9cec69d15696b92",
+        "path": "codex-rs/http-client/src/route_aware_tls_fallback_tests.rs",
+        "sha256": "6d3fafe2bf3581da8f52b48b55e62ff1aa880ea39977253877854262f01a7e21"
+      },
+      {
+        "bytes": 3761,
+        "git_blob": "7d392ed7a97fbcdfe5652047d2d0b23c8f75e415",
+        "path": "codex-rs/http-client/src/route_aware_tls_alert_fixture.rs",
+        "sha256": "d82beca67aebba19d80433e788b129f6d5981da6f01f4cda33f06c90fc79f4ad"
+      },
+      {
+        "bytes": 1692,
+        "git_blob": "42820f841dac6b1b095eed3b1fcd20f3a9cd910c",
+        "path": "codex-rs/http-client/src/route_aware_tls_alert_drain_tests.rs",
+        "sha256": "863231fe003b1564474f2f3aeb7481fb2f27a1a14ef83efb5b13657a4c4c768d"
+      }
+    ],
+    "before": {
+      "base": "e82fc1b599618b0922f7950dd820180f3eda03e2",
+      "files": [
+        {
+          "bytes": 19212,
+          "git_blob": "6661e72023fa118bfd2bf9d5f9cec69d15696b92",
+          "path": "codex-rs/http-client/src/route_aware_tls_fallback_tests.rs",
+          "sha256": "6d3fafe2bf3581da8f52b48b55e62ff1aa880ea39977253877854262f01a7e21"
+        },
+        {
+          "bytes": 3655,
+          "git_blob": "096571cc77a6c418dd7f6bc4fd0724691672ebcd",
+          "path": "codex-rs/http-client/src/route_aware_tls_alert_fixture.rs",
+          "sha256": "173fb4ae73089d1f8b86d783160fedebbd347958f0b1eac43bece153e2fa074b"
+        },
+        {
+          "bytes": 1692,
+          "git_blob": "42820f841dac6b1b095eed3b1fcd20f3a9cd910c",
+          "path": "codex-rs/http-client/src/route_aware_tls_alert_drain_tests.rs",
+          "sha256": "863231fe003b1564474f2f3aeb7481fb2f27a1a14ef83efb5b13657a4c4c768d"
+        }
+      ],
+      "original_large_record_regression_unchanged": true,
+      "production_unchanged": true
+    },
+    "commands": [
+      {
+        "argv": [
+          "/home/qian-qi/.cargo/bin/just",
+          "fix",
+          "-p",
+          "codex-http-client",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0,
+        "stderr": {
+          "bytes": 6006,
+          "path": "final-fix-v1.stderr",
+          "sha256": "cb3b9494a5480cafc401d9b5ee8133ab6216bbf438ed141019f64d3cacb107c1"
+        },
+        "stdout": {
+          "bytes": 0,
+          "path": "final-fix-v1.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "argv": [
+          "/home/qian-qi/.cargo/bin/just",
+          "fmt"
+        ],
+        "exit_code": 2,
+        "stderr": {
+          "bytes": 378,
+          "path": "final-fmt-v1.stderr",
+          "sha256": "b3e00ce5d79d1fcfaeb6481f437905a854d3a3a5dace4b23823cf143697f0eee"
+        },
+        "stdout": {
+          "bytes": 0,
+          "path": "final-fmt-v1.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "argv": [
+          "/home/qian-qi/.cargo/bin/just",
+          "fmt"
+        ],
+        "exit_code": 0,
+        "stderr": {
+          "bytes": 0,
+          "path": "final-fmt-v2.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "path": "final-fmt-v2.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ],
+    "diff_check": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "diff_stat": " .../src/route_aware_tls_alert_drain_tests.rs       |  47 +++++++++\n .../src/route_aware_tls_alert_fixture.rs           | 114 +++++++++++++++++++++\n .../src/route_aware_tls_fallback_tests.rs          |  25 ++---\n 3 files changed, 169 insertions(+), 17 deletions(-)\n",
+    "ended_unix": 1796009896.3159237,
+    "exact_parent_object_hydration": [
+      {
+        "git_blob": "dc6257b501e9e652971c3b4444734247e1e16949",
+        "path": "codex-rs/hepta-supervisor/src/driver.rs"
+      },
+      {
+        "git_blob": "91a2b74109678e62758f342911a11543e1663b5a",
+        "path": "codex-rs/hepta-supervisor/src/tick.rs"
+      },
+      {
+        "git_blob": "c62c86d2301a49cccdf21dcfb17beaa468cd7475",
+        "path": "codex-rs/hepta-supervisor/src/matrix.rs"
+      },
+      {
+        "git_blob": "d5f11d742a8e9ff3d64090070e93c602ea387d37",
+        "path": "codex-rs/hepta-supervisor/src/process_deadline.rs"
+      },
+      {
+        "git_blob": "69641c92676f38ccc70748519643ef777dba16c2",
+        "path": "codex-rs/hepta-supervisor/src/unix.rs"
+      },
+      {
+        "git_blob": "08bd574d700bbceda5c9625ded35604572a0f2b7",
+        "path": "codex-rs/hepta-supervisor/src/unix_process.rs"
+      },
+      {
+        "git_blob": "b4472d5ba937534fafb7f1e73c01254035d464f2",
+        "path": "codex-rs/hepta-supervisor/src/process_deadline_exit_tests.rs"
+      },
+      {
+        "git_blob": "6e2a8a4cffbca4cf8b46272c631f78f068c6d72d",
+        "path": "codex-rs/hepta-supervisor/src/unix_exit_log_tests.rs"
+      }
+    ],
+    "started_unix": 1796009768.1225863,
+    "tests_after_final_fix_or_fmt": false,
+    "unrelated_tool_changes_preserved_then_reverted": []
+  },
+  "macos_exact_head_qualification": "PENDING",
+  "parent": "e82fc1b599618b0922f7950dd820180f3eda03e2",
+  "production_tls_policy_changed": false,
+  "review_sha256": "e8b275f0c916369df7a867b5fe78e0f105c674fb7342a985d6cf1410b3bc7726",
+  "schema": "tls-alert-fixture-qualification-v1",
+  "source": [
+    {
+      "bytes": 19212,
+      "git_blob": "6661e72023fa118bfd2bf9d5f9cec69d15696b92",
+      "path": "codex-rs/http-client/src/route_aware_tls_fallback_tests.rs",
+      "sha256": "6d3fafe2bf3581da8f52b48b55e62ff1aa880ea39977253877854262f01a7e21"
+    },
+    {
+      "bytes": 3761,
+      "git_blob": "7d392ed7a97fbcdfe5652047d2d0b23c8f75e415",
+      "path": "codex-rs/http-client/src/route_aware_tls_alert_fixture.rs",
+      "sha256": "d82beca67aebba19d80433e788b129f6d5981da6f01f4cda33f06c90fc79f4ad"
+    },
+    {
+      "bytes": 1692,
+      "git_blob": "42820f841dac6b1b095eed3b1fcd20f3a9cd910c",
+      "path": "codex-rs/http-client/src/route_aware_tls_alert_drain_tests.rs",
+      "sha256": "863231fe003b1564474f2f3aeb7481fb2f27a1a14ef83efb5b13657a4c4c768d"
+    }
+  ]
+}

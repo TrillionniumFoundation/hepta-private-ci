@@ -1,7 +1,9 @@
 mod common;
 
 use std::collections::HashMap;
+use std::time::Duration;
 
+use anyhow::Context;
 use codex_exec_server::EnvironmentInfo;
 use codex_exec_server::EnvironmentStatus;
 use codex_exec_server::EnvironmentStatusKind;
@@ -18,6 +20,7 @@ use codex_exec_server_protocol::JSONRPCMessage;
 use codex_exec_server_protocol::JSONRPCResponse;
 use codex_exec_server_protocol::ProcessSandboxType;
 use codex_utils_path_uri::PathUri;
+use common::exec_server::EVENT_TIMEOUT;
 use common::exec_server::exec_server;
 use common::exec_server::exec_server_with_env;
 use pretty_assertions::assert_eq;
@@ -695,13 +698,21 @@ async fn exec_server_dedupes_retried_process_write_ids() -> anyhow::Result<()> {
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn exec_server_resumes_detached_session_without_killing_processes() -> anyhow::Result<()> {
     let mut server = exec_server().await?;
+    // Keep the process alive until the test terminates it, independently of
+    // the time it takes the runner to reconnect to the existing session.
     let process_argv = if cfg!(windows) {
-        vec!["cmd.exe", "/D", "/C", "ping -n 6 127.0.0.1 >NUL"]
+        vec![
+            "powershell.exe",
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$null = [Console]::In.ReadLine()",
+        ]
     } else {
-        vec!["/bin/sh", "-c", "sleep 5"]
+        vec!["/bin/sh", "-c", "IFS= read -r line"]
     };
     let process_env = if cfg!(windows) {
-        serde_json::json!({ "PATH": std::env::var("PATH")? })
+        serde_json::to_value(std::env::vars().collect::<HashMap<_, _>>())?
     } else {
         serde_json::json!({})
     };
@@ -714,18 +725,11 @@ async fn exec_server_resumes_detached_session_without_killing_processes() -> any
             })?,
         )
         .await?;
-    let response = server
-        .wait_for_event(|event| {
-            matches!(
-                event,
-                JSONRPCMessage::Response(JSONRPCResponse { id, .. }) if id == &initialize_id
-            )
-        })
-        .await?;
-    let JSONRPCMessage::Response(JSONRPCResponse { result, .. }) = response else {
-        panic!("expected initialize response");
-    };
-    let initialize_response: InitializeResponse = serde_json::from_value(result)?;
+    let initialize = server
+        .wait_for_response(&initialize_id)
+        .await
+        .context("initialize original session")?;
+    let initialize_response: InitializeResponse = serde_json::from_value(initialize.result)?;
 
     server
         .send_notification("initialized", serde_json::json!({}))
@@ -740,44 +744,55 @@ async fn exec_server_resumes_detached_session_without_killing_processes() -> any
                 "cwd": PathUri::from_host_native_path(std::env::current_dir()?)?,
                 "env": process_env,
                 "tty": false,
-                "pipeStdin": false,
+                "pipeStdin": true,
                 "arg0": null
             }),
         )
         .await?;
-    let _ = server
-        .wait_for_event(|event| {
-            matches!(
-                event,
-                JSONRPCMessage::Response(JSONRPCResponse { id, .. }) if id == &process_start_id
-            )
-        })
-        .await?;
+    server
+        .wait_for_response(&process_start_id)
+        .await
+        .context("start process in original session")?;
 
     server.disconnect_websocket().await?;
     server.reconnect_websocket().await?;
 
-    let resume_initialize_id = server
-        .send_request(
-            "initialize",
-            serde_json::to_value(InitializeParams {
-                client_name: "exec-server-test".to_string(),
-                resume_session_id: Some(initialize_response.session_id.clone()),
-            })?,
-        )
-        .await?;
-    let response = server
-        .wait_for_event(|event| {
-            matches!(
-                event,
-                JSONRPCMessage::Response(JSONRPCResponse { id, .. }) if id == &resume_initialize_id
-            )
-        })
-        .await?;
-    let JSONRPCMessage::Response(JSONRPCResponse { result, .. }) = response else {
-        panic!("expected resume initialize response");
-    };
-    let resumed_response: InitializeResponse = serde_json::from_value(result)?;
+    // Sending close does not wait for the server to release the old attachment.
+    // Match the production client's transient-error handling without extending
+    // the original response deadline or accepting any other registry error.
+    let resume = tokio::time::timeout(EVENT_TIMEOUT, async {
+        loop {
+            let resume_initialize_id = server
+                .send_request(
+                    "initialize",
+                    serde_json::to_value(InitializeParams {
+                        client_name: "exec-server-test".to_string(),
+                        resume_session_id: Some(initialize_response.session_id.clone()),
+                    })?,
+                )
+                .await?;
+            let response = server
+                .wait_for_event(|event| match event {
+                    JSONRPCMessage::Response(response) => response.id == resume_initialize_id,
+                    JSONRPCMessage::Error(response) => response.id == resume_initialize_id,
+                    _ => false,
+                })
+                .await?;
+            match response {
+                JSONRPCMessage::Response(response) => break Ok(response),
+                JSONRPCMessage::Error(response) if response.error.code == -32010 => {
+                    tokio::time::sleep(Duration::from_millis(25)).await;
+                }
+                JSONRPCMessage::Error(response) => {
+                    anyhow::bail!("reattach to original session: {:?}", response.error);
+                }
+                _ => unreachable!("wait only accepts responses for the resume request"),
+            }
+        }
+    })
+    .await
+    .context("timed out reattaching to original session")??;
+    let resumed_response: InitializeResponse = serde_json::from_value(resume.result)?;
     assert_eq!(resumed_response, initialize_response);
 
     server
@@ -795,18 +810,11 @@ async fn exec_server_resumes_detached_session_without_killing_processes() -> any
             }),
         )
         .await?;
-    let response = server
-        .wait_for_event(|event| {
-            matches!(
-                event,
-                JSONRPCMessage::Response(JSONRPCResponse { id, .. }) if id == &process_read_id
-            )
-        })
-        .await?;
-    let JSONRPCMessage::Response(JSONRPCResponse { result, .. }) = response else {
-        panic!("expected process/read response");
-    };
-    let process_read_response: ReadResponse = serde_json::from_value(result)?;
+    let read = server
+        .wait_for_response(&process_read_id)
+        .await
+        .context("read original process after reattach")?;
+    let process_read_response: ReadResponse = serde_json::from_value(read.result)?;
     assert!(process_read_response.failure.is_none());
     assert!(!process_read_response.exited);
     assert!(!process_read_response.closed);
@@ -819,18 +827,11 @@ async fn exec_server_resumes_detached_session_without_killing_processes() -> any
             }),
         )
         .await?;
-    let response = server
-        .wait_for_event(|event| {
-            matches!(
-                event,
-                JSONRPCMessage::Response(JSONRPCResponse { id, .. }) if id == &terminate_id
-            )
-        })
-        .await?;
-    let JSONRPCMessage::Response(JSONRPCResponse { result, .. }) = response else {
-        panic!("expected process/terminate response");
-    };
-    let terminate_response: TerminateResponse = serde_json::from_value(result)?;
+    let terminate = server
+        .wait_for_response(&terminate_id)
+        .await
+        .context("terminate original process after reattach")?;
+    let terminate_response: TerminateResponse = serde_json::from_value(terminate.result)?;
     assert_eq!(terminate_response, TerminateResponse { running: true });
 
     server.shutdown().await?;

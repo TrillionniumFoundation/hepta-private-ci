@@ -4,8 +4,8 @@
   "module": "learning.plasticity",
   "generatedFrom": "docs/modules/learning.plasticity/IMPLEMENTATION_MAP.json",
   "sourceBase": {
-    "commit": "8914a46dfc5984532f03dd2d559bf547ca4f1e69",
-    "tree": "1bd6444d2d980a9fdf06358dbee973b34722f0e1"
+    "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+    "tree": "e047970da52b7482c71818ad726d30b73178b95a"
   },
   "current": {
     "sourceRootPresent": true,
@@ -70,6 +70,26 @@
       "sourcePath": "codex-rs/hepta-plasticity/src/topology_v2.rs",
       "tests": [
         "codex-rs/hepta-plasticity/src/topology_v2.rs::tests::topology_verifier_rejects_duplicate_module_operation_with_drift"
+      ]
+    },
+    {
+      "operation": "plan_cell_split_v1",
+      "state": "source_implemented_proposal_only_independent_roles_and_fail_closed_guardrails",
+      "sourcePath": "codex-rs/hepta-plasticity/src/cell_split.rs",
+      "tests": [
+        "codex-rs/hepta-plasticity/src/cell_split_tests.rs::planner_emits_all_operations_and_no_change_competitor",
+        "codex-rs/hepta-plasticity/src/cell_split_tests.rs::planner_rejects_missing_signal_evidence_rollback_and_holdout",
+        "codex-rs/hepta-plasticity/src/cell_split_tests.rs::planner_rejects_stale_generation_and_generator_selection",
+        "codex-rs/hepta-plasticity/src/cell_split_tests.rs::planner_rejects_non_independent_roles_and_tampering",
+        "codex-rs/hepta-plasticity/src/cell_split_tests.rs::planner_is_deterministic_and_does_not_select"
+      ]
+    },
+    {
+      "operation": "verify_cell_split_v1",
+      "state": "source_implemented_deterministic_reconstruction_and_deny_all_validation",
+      "sourcePath": "codex-rs/hepta-plasticity/src/cell_split.rs",
+      "tests": [
+        "codex-rs/hepta-plasticity/src/cell_split_tests.rs::planner_rejects_non_independent_roles_and_tampering"
       ]
     },
     {

@@ -2087,10 +2087,21 @@ impl TestAppServerBuilder {
                     .file_name()
                     .context("code-mode host executable should have a filename")?,
             );
-            for (source, destination) in [
+            let staged_binaries = [
                 (&program, &staged_program),
                 (&code_mode_host_program, &staged_host),
-            ] {
+            ];
+            #[cfg(target_os = "windows")]
+            let filesystem_helper =
+                codex_utils_cargo_bin::find_resource!("../../codex-resources/codex-fs-helper.exe")
+                    .context("locate the packaged Windows filesystem helper")?;
+            #[cfg(target_os = "windows")]
+            let staged_filesystem_helper = install_dir.path().join("codex-fs-helper.exe");
+            #[cfg(target_os = "windows")]
+            let staged_binaries = staged_binaries
+                .into_iter()
+                .chain([(&filesystem_helper, &staged_filesystem_helper)]);
+            for (source, destination) in staged_binaries {
                 std::fs::hard_link(source, destination)
                     .or_else(|_| std::fs::copy(source, destination).map(|_| ()))
                     .with_context(|| format!("stage executable {}", source.display()))?;

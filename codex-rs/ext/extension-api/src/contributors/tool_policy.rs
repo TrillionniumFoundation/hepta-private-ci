@@ -72,3 +72,26 @@ pub struct ToolPolicyTerminalInput<'a> {
     pub outcome: ToolCallOutcome,
     pub host_accepted: bool,
 }
+
+/// Metadata committed by the host from its actual returned tool output before
+/// PostToolUse feedback. This carries no plaintext or effect authority and is
+/// not a complete provider response.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum ToolTerminalMaterial {
+    /// No normal handler output exists at this terminal boundary.
+    NoMaterial,
+    /// The handler returned output but exposes no supported typed projection.
+    Unsupported,
+    /// The host declined to materialize a projection within its bounds.
+    Oversize,
+    /// Digest and byte count of the bounded canonical V1 JSON projection.
+    Observed {
+        sha256: [u8; 32],
+        canonical_bytes: usize,
+    },
+}
+
+impl ToolTerminalMaterial {
+    /// Maximum canonical JSON bytes committed by the bounded V1 projection.
+    pub const MAX_CANONICAL_BYTES: usize = 64 * 1024;
+}

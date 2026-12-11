@@ -21,7 +21,11 @@ describe("Codex", () => {
 
     try {
       const thread = client.startThread();
-      const result = await thread.runStreamed("Hello, world!");
+      // The first test also starts the real CLI; allow cold runner startup
+      // while still cancelling the subprocess before Jest's deadline.
+      const result = await thread.runStreamed("Hello, world!", {
+        signal: AbortSignal.timeout(15_000),
+      });
 
       const events: ThreadEvent[] = [];
       for await (const event of result.events) {
@@ -60,7 +64,7 @@ describe("Codex", () => {
       cleanup();
       await close();
     }
-  });
+  }, 20_000);
 
   it("sends previous items when runStreamed is called twice", async () => {
     const { url, close, requests } = await startResponsesTestProxy({

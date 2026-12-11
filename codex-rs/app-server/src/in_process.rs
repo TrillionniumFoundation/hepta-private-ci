@@ -112,6 +112,7 @@ fn server_notification_requires_delivery(notification: &ServerNotification) -> b
     matches!(
         notification,
         ServerNotification::TurnCompleted(_)
+            | ServerNotification::ProcessExited(_)
             | ServerNotification::ThreadQueueChanged(_)
             | ServerNotification::ThreadSettingsUpdated(_)
             | ServerNotification::ExternalAgentConfigImportCompleted(_)
@@ -489,6 +490,7 @@ async fn start_uninitialized(args: InProcessStartArgs) -> IoResult<InProcessClie
                 remote_control_handle: None,
                 plugin_startup_tasks: crate::PluginStartupTasks::Start,
                 turn_queue_capacity: None,
+                external_session_observation: None,
                 hepta: HeptaExtensionBindings::absent(),
             }));
             let mut thread_created_rx = processor.thread_created_receiver();
@@ -1019,6 +1021,32 @@ mod tests {
             .await
             .expect("in-process runtime should shutdown cleanly");
         assert!(completed.load(Ordering::Acquire));
+    }
+
+    #[test]
+    fn known_process_exits_are_not_dropped_from_the_in_process_queue() {
+        use codex_app_server_protocol::ProcessExitedNotification;
+        use codex_app_server_protocol::ProcessOutputDeltaNotification;
+        use codex_app_server_protocol::ProcessOutputStream;
+
+        assert!(server_notification_requires_delivery(
+            &ServerNotification::ProcessExited(ProcessExitedNotification {
+                process_handle: "process".to_string(),
+                exit_code: 23,
+                stdout: String::new(),
+                stdout_cap_reached: false,
+                stderr: String::new(),
+                stderr_cap_reached: false,
+            })
+        ));
+        assert!(!server_notification_requires_delivery(
+            &ServerNotification::ProcessOutputDelta(ProcessOutputDeltaNotification {
+                process_handle: "process".to_string(),
+                stream: ProcessOutputStream::Stdout,
+                delta_base64: "YQ==".to_string(),
+                cap_reached: false,
+            })
+        ));
     }
 
     #[test]

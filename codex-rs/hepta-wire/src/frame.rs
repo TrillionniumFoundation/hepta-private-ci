@@ -61,20 +61,26 @@ impl DecodedEnvelope {
 }
 
 pub fn decode_frame(encoded: &[u8]) -> Result<DecodedEnvelope, DecodeFrameError> {
+    match read_frame_version(encoded)? {
+        WireVersion::V1 => WireEnvelope::decode(encoded)
+            .map(DecodedEnvelope::V1)
+            .map_err(DecodeFrameError::V1),
+        WireVersion::V2 => WireEnvelopeV2::decode(encoded)
+            .map(DecodedEnvelope::V2)
+            .map_err(DecodeFrameError::V2),
+    }
+}
+
+pub(crate) fn read_frame_version(encoded: &[u8]) -> Result<WireVersion, DecodeFrameError> {
     if encoded.len() < 6 {
         return Err(DecodeFrameError::Truncated);
     }
     if encoded[..4] != *b"HPTA" {
         return Err(DecodeFrameError::Magic);
     }
-    let version = u16::from_be_bytes([encoded[4], encoded[5]]);
-    match version {
-        1 => WireEnvelope::decode(encoded)
-            .map(DecodedEnvelope::V1)
-            .map_err(DecodeFrameError::V1),
-        2 => WireEnvelopeV2::decode(encoded)
-            .map(DecodedEnvelope::V2)
-            .map_err(DecodeFrameError::V2),
+    match u16::from_be_bytes([encoded[4], encoded[5]]) {
+        1 => Ok(WireVersion::V1),
+        2 => Ok(WireVersion::V2),
         other => Err(DecodeFrameError::Version(other)),
     }
 }

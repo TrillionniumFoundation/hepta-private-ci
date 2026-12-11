@@ -1,14 +1,12 @@
 use std::fmt::Debug;
 use std::fs;
 use std::fs::File;
-use std::path::PathBuf;
-use std::sync::atomic::AtomicU64;
-use std::sync::atomic::Ordering;
 
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use pretty_assertions::assert_eq;
+use tempfile::TempDir;
 
 use super::*;
 use crate::ArtifactEvent;
@@ -17,39 +15,14 @@ use crate::ArtifactRegistry;
 use crate::ArtifactState;
 use crate::CreateOnlyArtifactFile;
 use crate::StateChange;
+use crate::test_support::artifact_test_dir;
 use crate::write_candidate_payload;
 use crate::write_registry_snapshot;
-
-static NEXT_DIRECTORY: AtomicU64 = AtomicU64::new(0);
 
 fn must<T, E: Debug>(result: Result<T, E>) -> T {
     match result {
         Ok(value) => value,
         Err(error) => panic!("unexpected test fixture error: {error:?}"),
-    }
-}
-
-struct TestDirectory(PathBuf);
-
-impl TestDirectory {
-    fn new(label: &str) -> Self {
-        let sequence = NEXT_DIRECTORY.fetch_add(1, Ordering::Relaxed);
-        let path = std::env::temp_dir().join(format!(
-            "hepta-pinned-{label}-{}-{sequence}",
-            std::process::id()
-        ));
-        must(fs::create_dir(&path));
-        Self(path)
-    }
-
-    fn path(&self, name: &str) -> PathBuf {
-        self.0.join(name)
-    }
-}
-
-impl Drop for TestDirectory {
-    fn drop(&mut self) {
-        let _ = fs::remove_dir_all(&self.0);
     }
 }
 
@@ -89,38 +62,39 @@ fn binding() -> Digest32 {
 }
 
 fn write_payload(
-    directory: &TestDirectory,
+    directory: &TempDir,
     registry: &ArtifactRegistry,
     manifest: &ArtifactManifest,
     bytes: &[u8],
 ) {
     must(write_candidate_payload(
-        must(CreateOnlyArtifactFile::create(directory.path("payload"))),
+        must(CreateOnlyArtifactFile::create(
+            directory.path().join("payload"),
+        )),
         registry,
         &manifest.artifact_id,
         bytes,
     ));
 }
 
-fn write_snapshot(
-    directory: &TestDirectory,
-    registry: &ArtifactRegistry,
-) -> RegistrySnapshotReceipt {
+fn write_snapshot(directory: &TempDir, registry: &ArtifactRegistry) -> RegistrySnapshotReceipt {
     must(write_registry_snapshot(
-        must(CreateOnlyArtifactFile::create(directory.path("snapshot"))),
+        must(CreateOnlyArtifactFile::create(
+            directory.path().join("snapshot"),
+        )),
         registry,
         binding(),
     ))
 }
 
 fn load(
-    directory: &TestDirectory,
+    directory: &TempDir,
     registry_receipt: RegistrySnapshotReceipt,
     manifest: ArtifactManifest,
 ) -> Result<LoadedPinnedCandidate, PinnedCandidateLoadError> {
     load_pinned_candidate(
-        must(File::open(directory.path("snapshot"))),
-        must(File::open(directory.path("payload"))),
+        must(File::open(directory.path().join("snapshot"))),
+        must(File::open(directory.path().join("payload"))),
         PinnedCandidateSpec {
             registry_receipt,
             manifest,
@@ -130,7 +104,7 @@ fn load(
 
 #[test]
 fn loads_exact_pinned_manifest_and_payload() {
-    let directory = TestDirectory::new("valid");
+    let directory = artifact_test_dir();
     let bytes = b"policy-v1";
     let expected_manifest = manifest("policy", 1, None, bytes);
     let mut registry = ArtifactRegistry::new();
@@ -154,7 +128,7 @@ fn loads_exact_pinned_manifest_and_payload() {
 
 #[test]
 fn wrong_epoch_binding_is_rejected() {
-    let directory = TestDirectory::new("epoch");
+    let directory = artifact_test_dir();
     let bytes = b"policy-v1";
     let expected_manifest = manifest("policy", 1, None, bytes);
     let mut registry = ArtifactRegistry::new();
@@ -173,7 +147,7 @@ fn wrong_epoch_binding_is_rejected() {
 
 #[test]
 fn objective_and_compatibility_drift_are_pin_mismatches() {
-    let directory = TestDirectory::new("manifest-drift");
+    let directory = artifact_test_dir();
     let bytes = b"policy-v1";
     let expected_manifest = manifest("policy", 1, None, bytes);
     let mut registry = ArtifactRegistry::new();
@@ -198,7 +172,7 @@ fn objective_and_compatibility_drift_are_pin_mismatches() {
 
 #[test]
 fn revoked_ancestor_blocks_loading() {
-    let directory = TestDirectory::new("ancestor-revoked");
+    let directory = artifact_test_dir();
     let bytes = b"policy-v2";
     let predecessor = manifest("policy-v1", 1, None, b"policy-v1");
     let expected_manifest = manifest("policy-v2", 2, Some("policy-v1"), bytes);
@@ -228,7 +202,7 @@ fn revoked_ancestor_blocks_loading() {
 
 #[test]
 fn quarantined_candidate_blocks_loading() {
-    let directory = TestDirectory::new("quarantined");
+    let directory = artifact_test_dir();
     let bytes = b"policy-v1";
     let expected_manifest = manifest("policy", 1, None, bytes);
     let mut registry = ArtifactRegistry::new();
@@ -252,14 +226,14 @@ fn quarantined_candidate_blocks_loading() {
 
 #[test]
 fn tampered_payload_is_rejected() {
-    let directory = TestDirectory::new("payload-tamper");
+    let directory = artifact_test_dir();
     let bytes = b"policy-v1";
     let expected_manifest = manifest("policy", 1, None, bytes);
     let mut registry = ArtifactRegistry::new();
     register(&mut registry, "register-policy", expected_manifest.clone());
     write_payload(&directory, &registry, &expected_manifest, bytes);
     let receipt = write_snapshot(&directory, &registry);
-    must(fs::write(directory.path("payload"), b"tampered!"));
+    must(fs::write(directory.path().join("payload"), b"tampered!"));
 
     assert!(matches!(
         load(&directory, receipt, expected_manifest),
@@ -270,21 +244,21 @@ fn tampered_payload_is_rejected() {
 }
 
 fn write_view(
-    directory: &TestDirectory,
+    directory: &TempDir,
     registry: &ArtifactRegistry,
     name: &str,
 ) -> (File, RegistrySnapshotReceipt) {
     let receipt = must(write_registry_snapshot(
-        must(CreateOnlyArtifactFile::create(directory.path(name))),
+        must(CreateOnlyArtifactFile::create(directory.path().join(name))),
         registry,
         binding(),
     ));
-    (must(File::open(directory.path(name))), receipt)
+    (must(File::open(directory.path().join(name))), receipt)
 }
 
 #[test]
 fn cached_consumer_observes_revocation_before_use_and_cannot_revive_from_backup() {
-    let directory = TestDirectory::new("cached-revoke");
+    let directory = artifact_test_dir();
     let bytes = b"cached-policy";
     let selected = manifest("policy", 1, None, bytes);
     let mut registry = ArtifactRegistry::new();
@@ -310,7 +284,7 @@ fn cached_consumer_observes_revocation_before_use_and_cannot_revive_from_backup(
     );
     assert_eq!(
         cached.with_unverified_current(
-            must(File::open(directory.path("snapshot"))),
+            must(File::open(directory.path().join("snapshot"))),
             original,
             |_| panic!("backup revived consumer")
         ),
@@ -321,7 +295,7 @@ fn cached_consumer_observes_revocation_before_use_and_cannot_revive_from_backup(
 #[test]
 fn cached_consumer_rejects_longer_fork_and_backwards_frontier() {
     for fork in [false, true] {
-        let directory = TestDirectory::new("cached-history");
+        let directory = artifact_test_dir();
         let selected = manifest("policy", 1, None, b"value");
         let mut registry = ArtifactRegistry::new();
         register(&mut registry, "register", selected.clone());
@@ -338,7 +312,7 @@ fn cached_consumer_rejects_longer_fork_and_backwards_frontier() {
             register(&mut forked, "fork-3", manifest("fork-3", 1, None, b"three"));
             write_view(&directory, &forked, "fork")
         } else {
-            (must(File::open(directory.path("snapshot"))), old)
+            (must(File::open(directory.path().join("snapshot"))), old)
         };
         assert_eq!(
             cached.with_unverified_current(file, receipt, |_| panic!("bad history consumed")),
@@ -350,7 +324,7 @@ fn cached_consumer_rejects_longer_fork_and_backwards_frontier() {
 #[test]
 fn cached_consumer_rejects_new_scope_and_corrupt_current_file_without_calling_consumer() {
     for scope_change in [false, true] {
-        let directory = TestDirectory::new("cached-corrupt");
+        let directory = artifact_test_dir();
         let selected = manifest("policy", 1, None, b"value");
         let mut registry = ArtifactRegistry::new();
         register(&mut registry, "register", selected.clone());
@@ -361,7 +335,7 @@ fn cached_consumer_rejects_new_scope_and_corrupt_current_file_without_calling_co
         if scope_change {
             current.binding = Digest32::of_bytes(b"different-host");
         } else {
-            must(fs::write(directory.path("current"), b"truncated"));
+            must(fs::write(directory.path().join("current"), b"truncated"));
         }
         assert!(
             cached
@@ -370,11 +344,33 @@ fn cached_consumer_rejects_new_scope_and_corrupt_current_file_without_calling_co
         );
         assert_eq!(
             cached.with_unverified_current(
-                must(File::open(directory.path("snapshot"))),
+                must(File::open(directory.path().join("snapshot"))),
                 old,
                 |_| ()
             ),
             Err(PinnedCandidateLoadError::Unavailable)
         );
     }
+}
+
+#[test]
+fn current_view_acquisition_failure_permanently_closes_cached_consumer() {
+    let directory = artifact_test_dir();
+    let selected = manifest("policy", 1, None, b"value");
+    let mut registry = ArtifactRegistry::new();
+    register(&mut registry, "register", selected.clone());
+    write_payload(&directory, &registry, &selected, b"value");
+    let old = write_snapshot(&directory, &registry);
+    let mut cached = RevalidatingCandidate::new(must(load(&directory, old, selected)));
+
+    let error = PinnedCandidateLoadError::from(ArtifactStorageError::Unavailable);
+    assert_eq!(
+        cached.with_current_result(Err(error), |_| panic!("failed acquisition consumed")),
+        Err::<(), _>(error)
+    );
+    let (file, current) = write_view(&directory, &registry, "current");
+    assert_eq!(
+        cached.with_unverified_current(file, current, |_| panic!("closed cache consumed")),
+        Err::<(), _>(PinnedCandidateLoadError::Unavailable)
+    );
 }

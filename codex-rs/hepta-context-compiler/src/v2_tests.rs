@@ -707,6 +707,10 @@ fn serialization_validates_real_bytes_and_tokenizes_final_payload() {
     let compiled = compile_v2(request(vec![trusted], 100))
         .unwrap_or_else(|error| panic!("valid compilation: {error}"));
 
+    let item_debug = format!("{realized:?}");
+    assert!(item_debug.contains("content_bytes: 20"));
+    assert!(!item_debug.contains(&format!("{:?}", realized.content)));
+
     let serialization = record_serialization(
         &compiled,
         &profile(),
@@ -723,6 +727,9 @@ fn serialization_validates_real_bytes_and_tokenizes_final_payload() {
         serialization.receipt().payload_digest(),
         Digest32::of_bytes(serialization.payload())
     );
+    let serialization_debug = format!("{serialization:?}");
+    assert!(serialization_debug.contains("serialized_token_count: 27"));
+    assert!(!serialization_debug.contains(&format!("{:?}", serialization.payload())));
 }
 
 #[test]
@@ -842,6 +849,20 @@ fn provider_receipt_bound_to_exact_payload_and_pre_dispatch_witness_creates_deli
         25,
     )
     .unwrap_or_else(|error| panic!("valid delivery evidence: {error}"));
+    let typed_delivery = observe_delivery_with_stamp(
+        &preparation,
+        &attachment,
+        &serialization,
+        &profile(),
+        ContextDeliveryStampV2 {
+            delivery_id: id("delivery:1"),
+            observed_unix_ms: 25,
+        },
+        &provider,
+        &delivery_verifier(),
+    )
+    .unwrap_or_else(|error| panic!("valid typed delivery evidence: {error}"));
+    assert_eq!(delivery, typed_delivery);
 
     assert_eq!(
         delivery.disposition(),
@@ -865,6 +886,57 @@ fn provider_receipt_bound_to_exact_payload_and_pre_dispatch_witness_creates_deli
         snapshot.snapshot_digest()
     );
     assert_eq!(delivery.authority(), AuthorityPosture::DENY_ALL);
+
+    let archive = preparation
+        .canonical_archive_bytes()
+        .expect("archived preparation");
+    assert_eq!(
+        archive,
+        preparation
+            .canonical_archive_bytes()
+            .expect("stable archive bytes")
+    );
+    let archived: serde_json::Value = serde_json::from_slice(&archive).expect("archive JSON");
+    assert_eq!(
+        archived["schema"],
+        "hepta.context-delivery-preparation-archive.v2"
+    );
+    assert_eq!(
+        archived["preparation_digest"],
+        preparation.preparation_digest().to_string()
+    );
+    assert_eq!(
+        archived["payload_digest"],
+        delivery.payload_digest().to_string()
+    );
+
+    let evidence = delivery
+        .canonical_evidence_bytes()
+        .expect("terminal evidence");
+    assert_eq!(
+        evidence,
+        delivery
+            .canonical_evidence_bytes()
+            .expect("stable terminal bytes")
+    );
+    let recorded: serde_json::Value = serde_json::from_slice(&evidence).expect("evidence JSON");
+    assert_eq!(recorded["schema"], "hepta.context-delivery-evidence.v2");
+    assert_eq!(recorded["disposition"], "delivered");
+    assert_eq!(
+        recorded["receipt_digest"],
+        delivery.receipt_digest().to_string()
+    );
+    assert_eq!(
+        recorded["preparation_digest"],
+        archived["preparation_digest"]
+    );
+    assert_eq!(recorded["payload_digest"], archived["payload_digest"]);
+    for object in [&archived, &recorded] {
+        assert!(object.get("payload").is_none());
+        assert!(object.get("authority").is_none());
+        assert!(object.get("provider_request").is_none());
+    }
+
     delivery
         .validate_for(&preparation, &attachment, &serialization, &profile())
         .unwrap_or_else(|error| panic!("valid delivery receipt: {error}"));
@@ -1426,4 +1498,216 @@ fn tokenizer_generation_secret_and_profile_drift_fail_closed() {
         ),
         Err(ContextCompilerV2Error::ModelProfileMismatch)
     );
+}
+
+#[test]
+fn empty_context_attachment_still_requires_request_snapshot_domains() {
+    let compiled = compile_v2(request(Vec::new(), 100)).expect("empty compilation");
+    let serialization = record_serialization(
+        &compiled,
+        &profile(),
+        id("serialization:empty"),
+        Vec::new(),
+        &FramingSerializer { overhead: 1 },
+        &ByteTokenizer,
+    )
+    .expect("framing-only serialization");
+    for (scope, domain) in [
+        (digest("other-scope"), digest("authority-domain")),
+        (digest("scope"), digest("other-domain")),
+    ] {
+        let raw = ContextAdmissionSnapshotV2::new(
+            id("snapshot:foreign"),
+            scope,
+            domain,
+            20,
+            1,
+            Vec::new(),
+            true,
+            None,
+        )
+        .expect("snapshot shape");
+        let snapshot = verify_admission_snapshot_v2(raw, &verifier()).expect("verified snapshot");
+        assert_eq!(
+            build_attachment(
+                &compiled,
+                &serialization,
+                &profile(),
+                &snapshot,
+                id("attachment:empty")
+            ),
+            Err(ContextCompilerV2Error::SnapshotDomainMismatch),
+        );
+    }
+}
+
+#[test]
+fn attachment_preserves_each_candidates_authenticated_revocation_frontier() {
+    let initial = verified_snapshot(
+        "snapshot:initial-frontier",
+        /*observed_unix_ms*/ 10,
+        /*revocation_epoch*/ 2,
+        vec![id("admission:other")],
+    );
+    let (trusted, realized) = candidate(
+        "item:trusted",
+        ContextRoleV2::TrustedInstruction,
+        /*token_count*/ 20,
+        FixedQ32::ONE,
+        &initial,
+    );
+    let compiled = compile_v2(request(vec![trusted], /*token_budget*/ 100)).expect("compilation");
+    let serialization = record_serialization(
+        &compiled,
+        &profile(),
+        id("serialization:admission-frontier"),
+        vec![realized],
+        &FramingSerializer { overhead: 0 },
+        &ByteTokenizer,
+    )
+    .expect("serialization");
+    for (epoch, revoked, expected) in [
+        (
+            2,
+            Vec::new(),
+            ContextCompilerV2Error::RevocationFrontierMismatch,
+        ),
+        (
+            2,
+            vec![id("admission:other"), id("admission:new")],
+            ContextCompilerV2Error::RevocationFrontierMismatch,
+        ),
+        (
+            3,
+            Vec::new(),
+            ContextCompilerV2Error::RevocationResurrection("admission:other".to_string()),
+        ),
+    ] {
+        let current = verified_snapshot(
+            "snapshot:attachment-fork",
+            /*observed_unix_ms*/ 20,
+            epoch,
+            revoked,
+        );
+        assert_eq!(
+            build_attachment(
+                &compiled,
+                &serialization,
+                &profile(),
+                &current,
+                id("attachment:fork")
+            ),
+            Err(expected)
+        );
+    }
+    let current = verified_successor_snapshot(
+        "snapshot:attachment-successor",
+        /*observed_unix_ms*/ 20,
+        /*revocation_epoch*/ 3,
+        vec![id("admission:other"), id("admission:new")],
+        &initial,
+    )
+    .expect("cumulative successor");
+    assert!(
+        build_attachment(
+            &compiled,
+            &serialization,
+            &profile(),
+            &current,
+            id("attachment:successor")
+        )
+        .is_ok()
+    );
+}
+
+#[test]
+fn delivery_preparation_preserves_attachment_cumulative_revocation_frontier() {
+    let initial = verified_snapshot("snapshot:initial", 10, 1, Vec::new());
+    let (trusted, realized) = candidate(
+        "item:trusted",
+        ContextRoleV2::TrustedInstruction,
+        20,
+        FixedQ32::ONE,
+        &initial,
+    );
+    let compiled = compile_v2(request(vec![trusted], 100)).expect("compilation");
+    let serialization = record_serialization(
+        &compiled,
+        &profile(),
+        id("serialization:frontier"),
+        vec![realized],
+        &FramingSerializer { overhead: 0 },
+        &ByteTokenizer,
+    )
+    .expect("serialization");
+    let attachment_snapshot =
+        verified_snapshot("snapshot:attachment", 20, 2, vec![id("admission:other")]);
+    let attachment = build_attachment(
+        &compiled,
+        &serialization,
+        &profile(),
+        &attachment_snapshot,
+        id("attachment:frontier"),
+    )
+    .expect("attachment");
+    for (epoch, revoked, expected) in [
+        (
+            2,
+            Vec::new(),
+            ContextCompilerV2Error::RevocationFrontierMismatch,
+        ),
+        (
+            2,
+            vec![id("admission:other"), id("admission:new")],
+            ContextCompilerV2Error::RevocationFrontierMismatch,
+        ),
+        (
+            3,
+            Vec::new(),
+            ContextCompilerV2Error::RevocationResurrection("admission:other".to_string()),
+        ),
+    ] {
+        let current = verified_snapshot("snapshot:fork", 30, epoch, revoked);
+        assert_eq!(
+            prepare_delivery_v2(
+                &compiled,
+                &serialization,
+                &attachment,
+                &profile(),
+                &current,
+                id("preparation:fork")
+            ),
+            Err(expected),
+        );
+    }
+    // Refreshing time and advancing through more than one verified successor are valid.
+    let refreshed = verified_successor_snapshot(
+        "snapshot:refresh",
+        30,
+        2,
+        vec![id("admission:other")],
+        &attachment_snapshot,
+    )
+    .expect("same frontier refresh");
+    let next = verified_successor_snapshot(
+        "snapshot:next",
+        40,
+        3,
+        vec![id("admission:other"), id("admission:new")],
+        &refreshed,
+    )
+    .expect("cumulative successor");
+    for snapshot in [refreshed, next] {
+        assert!(
+            prepare_delivery_v2(
+                &compiled,
+                &serialization,
+                &attachment,
+                &profile(),
+                &snapshot,
+                id("preparation:valid"),
+            )
+            .is_ok()
+        );
+    }
 }

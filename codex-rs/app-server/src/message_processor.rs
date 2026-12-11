@@ -286,6 +286,7 @@ pub(crate) struct MessageProcessorArgs {
     pub(crate) remote_control_handle: Option<RemoteControlHandle>,
     pub(crate) plugin_startup_tasks: crate::PluginStartupTasks,
     pub(crate) turn_queue_capacity: Option<NonZeroUsize>,
+    pub(crate) external_session_observation: Option<crate::ExternalSessionObservationHost>,
     pub(crate) hepta: HeptaExtensionBindings,
 }
 
@@ -312,6 +313,7 @@ impl MessageProcessor {
             remote_control_handle,
             plugin_startup_tasks,
             turn_queue_capacity,
+            external_session_observation,
             hepta,
         } = args;
         let hepta = hepta.validated();
@@ -587,6 +589,7 @@ impl MessageProcessor {
                 analytics_events_client,
                 arg0_paths,
                 codex_home: config.codex_home.to_path_buf(),
+                external_session_observation,
             });
         let environment_processor =
             EnvironmentRequestProcessor::new(thread_manager.environment_manager());
@@ -1655,9 +1658,12 @@ impl MessageProcessor {
                     .login_account(request_id.clone(), params)
                     .await
             },
-            ClientRequest::BedrockDiscover { .. } | ClientRequest::BedrockSetup { .. } => Err(
-                crate::error_code::method_not_found("Amazon Bedrock setup is not implemented"),
-            ),
+            ClientRequest::BedrockDiscover { params, .. } => {
+                processor.account_processor.bedrock_discover(params).await
+            },
+            ClientRequest::BedrockSetup { params, .. } => {
+                processor.account_processor.bedrock_setup(params).await
+            },
             ClientRequest::LogoutAccount { .. } => {
                 processor.account_processor
                     .logout_account(request_id.clone())

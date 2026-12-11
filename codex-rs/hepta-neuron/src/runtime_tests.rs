@@ -1,8 +1,12 @@
 use super::*;
 
+use crate::SparseError;
 use std::fs;
 use std::fs::File;
 use std::fs::OpenOptions;
+use std::io::Seek;
+use std::io::SeekFrom;
+use std::io::Write;
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::sync::Mutex;
@@ -13,6 +17,18 @@ use std::sync::atomic::Ordering;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use pretty_assertions::assert_eq;
+
+#[path = "runtime_binding_tests.rs"]
+mod binding_tests;
+
+#[path = "runtime_bound_tests.rs"]
+mod bound_tests;
+
+#[path = "runtime_export_tests.rs"]
+mod export_tests;
+
+#[path = "runtime_prepared_tests.rs"]
+mod prepared_tests;
 
 const Q: i64 = 1 << 24;
 static NEXT: AtomicU64 = AtomicU64::new(0);
@@ -63,6 +79,8 @@ impl Drop for Fixture {
 struct MemoryWitness {
     current: Arc<Mutex<Option<JournalAnchor>>>,
     fail_next: Arc<AtomicBool>,
+    fail_current: Arc<AtomicBool>,
+    cas_calls: Arc<AtomicU64>,
 }
 
 impl MemoryWitness {
@@ -73,6 +91,9 @@ impl MemoryWitness {
 
 impl AnchorWitnessStore for MemoryWitness {
     fn current(&self) -> Result<Option<JournalAnchor>, WitnessStoreError> {
+        if self.fail_current.swap(false, Ordering::SeqCst) {
+            return Err(WitnessStoreError::Unavailable);
+        }
         self.current
             .lock()
             .map(|value| *value)
@@ -84,6 +105,7 @@ impl AnchorWitnessStore for MemoryWitness {
         expected: Option<JournalAnchor>,
         next: JournalAnchor,
     ) -> Result<(), WitnessStoreError> {
+        self.cas_calls.fetch_add(1, Ordering::SeqCst);
         if self.fail_next.swap(false, Ordering::SeqCst) {
             return Err(WitnessStoreError::Unavailable);
         }
@@ -307,6 +329,141 @@ fn canonical_runtime_commits_model_bound_calibrated_signal_and_recovers() {
 }
 
 #[test]
+fn invalid_successor_sequence_or_clock_never_reaches_model_port() {
+    let fixture = Fixture::new();
+    let native = native_config();
+    let config = runtime_config(&native);
+    let witness = MemoryWitness::default();
+    let mut runtime = checked(NeuronRuntime::bootstrap(
+        fixture.file(),
+        native,
+        scope(),
+        /*max_records*/ 16,
+        config,
+        witness.clone(),
+    ));
+    let mut model = FakeModel::new();
+    let first = checked(runtime.tick(&mut model, input(1, Digest32::ZERO)));
+    let predecessor = first.tick.checkpoint_after;
+    assert_eq!(model.calls, 1);
+
+    // A valid predecessor digest must not authorize skipping logical time.
+    let skipped = input(3, predecessor);
+    assert!(matches!(
+        runtime.tick(&mut model, skipped),
+        Err(NeuronRuntimeError::Journal(JournalError::Mechanism(
+            SparseError::Sequence
+        )))
+    ));
+    assert_eq!(model.calls, 1, "skipped successor invoked model");
+
+    // The correct sequence with a backwards clock is equally invalid.
+    let mut stale_clock = input(2, predecessor);
+    stale_clock.monotonic_time_micros = 1_000;
+    assert!(matches!(
+        runtime.tick(&mut model, stale_clock),
+        Err(NeuronRuntimeError::Journal(JournalError::Mechanism(
+            SparseError::Clock
+        )))
+    ));
+    assert_eq!(model.calls, 1, "stale clock invoked model");
+    assert_eq!(
+        checked(runtime.current_anchor()).unwrap().checkpoint_digest,
+        predecessor
+    );
+    assert_eq!(
+        checked(witness.current()).unwrap().checkpoint_digest,
+        predecessor
+    );
+
+    // Neither rejection poisoned the journal or consumed a request slot.
+    let second = checked(runtime.tick(&mut model, input(2, predecessor)));
+    assert_eq!(model.calls, 2);
+    assert_eq!(second.tick.checkpoint_before, predecessor);
+}
+
+#[test]
+fn wrong_journal_context_or_body_never_reaches_model_port() {
+    let fixture = Fixture::new();
+    let native = native_config();
+    let config = runtime_config(&native);
+    let mut runtime = checked(NeuronRuntime::bootstrap(
+        fixture.file(),
+        native,
+        scope(),
+        /*max_records*/ 16,
+        config,
+        MemoryWitness::default(),
+    ));
+    let mut model = FakeModel::new();
+    let mut wrong_first = input(1, Digest32::ZERO);
+    wrong_first.subject_id = checked(StableId::new("subject.foreign"));
+    assert!(matches!(
+        runtime.tick(&mut model, wrong_first),
+        Err(NeuronRuntimeError::Journal(JournalError::ContextMismatch))
+    ));
+    assert_eq!(model.calls, 0, "foreign initial scope invoked model");
+
+    let first = checked(runtime.tick(&mut model, input(1, Digest32::ZERO)));
+    let predecessor = first.tick.checkpoint_after;
+    assert_eq!(model.calls, 1);
+
+    let mut wrong_subject = input(2, predecessor);
+    wrong_subject.subject_id = checked(StableId::new("subject.foreign"));
+    assert!(matches!(
+        runtime.tick(&mut model, wrong_subject),
+        Err(NeuronRuntimeError::Journal(JournalError::ContextMismatch))
+    ));
+    assert_eq!(model.calls, 1);
+
+    let mut wrong_objective = input(2, predecessor);
+    wrong_objective.objective_digest = Digest32::of_bytes(b"foreign-objective");
+    assert!(matches!(
+        runtime.tick(&mut model, wrong_objective),
+        Err(NeuronRuntimeError::Journal(JournalError::ContextMismatch))
+    ));
+    assert_eq!(model.calls, 1);
+
+    let mut wrong_body = input(2, predecessor);
+    wrong_body.body_generation = Some(2);
+    assert!(matches!(
+        runtime.tick(&mut model, wrong_body),
+        Err(NeuronRuntimeError::Journal(JournalError::Mechanism(
+            SparseError::ScopeDrift
+        )))
+    ));
+    assert_eq!(model.calls, 1);
+    assert_eq!(checked(runtime.current_anchor()).unwrap().sequence, 1);
+
+    checked(runtime.tick(&mut model, input(2, predecessor)));
+    assert_eq!(model.calls, 2);
+}
+
+#[test]
+fn full_neuron_journal_never_invokes_model_again() {
+    let fixture = Fixture::new();
+    let native = native_config();
+    let config = runtime_config(&native);
+    let mut runtime = checked(NeuronRuntime::bootstrap(
+        fixture.file(),
+        native,
+        scope(),
+        /*max_records*/ 1,
+        config,
+        MemoryWitness::default(),
+    ));
+    let mut model = FakeModel::new();
+    let first = checked(runtime.tick(&mut model, input(1, Digest32::ZERO)));
+    assert_eq!(model.calls, 1);
+    assert!(matches!(
+        runtime.tick(&mut model, input(2, first.tick.checkpoint_after)),
+        Err(NeuronRuntimeError::Journal(JournalError::Capacity))
+    ));
+    assert_eq!(model.calls, 1, "full journal invoked model");
+    assert_eq!(checked(runtime.current_anchor()).unwrap().sequence, 1);
+}
+
+#[test]
 fn witness_failure_after_commit_reconciles_without_reinvoking_model() {
     let fixture = Fixture::new();
     let native = native_config();
@@ -337,6 +494,94 @@ fn witness_failure_after_commit_reconciles_without_reinvoking_model() {
         recovered.tick.checkpoint_after,
         current_anchor.checkpoint_digest
     );
+}
+
+#[test]
+fn interrupted_first_publication_requires_the_independent_exact_anchor() {
+    let fixture = Fixture::new();
+    let independent = Fixture::new();
+    let native = native_config();
+    let config = runtime_config(&native);
+    let independent_witness = MemoryWitness::default();
+    let mut reference = checked(NeuronRuntime::bootstrap(
+        independent.file(),
+        native.clone(),
+        scope(),
+        /*max_records*/ 16,
+        config.clone(),
+        independent_witness.clone(),
+    ));
+    let mut model = FakeModel::new();
+    checked(reference.tick(&mut model, input(1, Digest32::ZERO)));
+    let expected = checked(independent_witness.current()).expect("reference checkpoint");
+
+    let interrupted_witness = MemoryWitness::default();
+    let mut interrupted = checked(NeuronRuntime::bootstrap(
+        fixture.file(),
+        native.clone(),
+        scope(),
+        /*max_records*/ 16,
+        config.clone(),
+        interrupted_witness.clone(),
+    ));
+    interrupted_witness.fail_next_compare_and_swap();
+    assert!(matches!(
+        interrupted.tick(&mut model, input(1, Digest32::ZERO)),
+        Err(NeuronRuntimeError::WitnessAfterCommit { .. })
+    ));
+    drop(interrupted);
+    assert_eq!(checked(interrupted_witness.current()), None);
+
+    let wrong = JournalAnchor {
+        checkpoint_digest: Digest32::of_bytes(b"unrelated checkpoint"),
+        ..expected
+    };
+    assert!(matches!(
+        NeuronRuntime::recover_bootstrap_anchored(
+            fixture.file(),
+            native.clone(),
+            scope(),
+            /*max_records*/ 16,
+            config.clone(),
+            wrong,
+            interrupted_witness.clone(),
+        ),
+        Err(NeuronRuntimeError::Journal(JournalError::AnchorMismatch))
+    ));
+    assert_eq!(checked(interrupted_witness.current()), None);
+
+    let recovered = checked(NeuronRuntime::recover_bootstrap_anchored(
+        fixture.file(),
+        native.clone(),
+        scope(),
+        /*max_records*/ 16,
+        config.clone(),
+        expected,
+        interrupted_witness.clone(),
+    ));
+    assert_eq!(checked(recovered.current_anchor()), Some(expected));
+    assert_eq!(checked(interrupted_witness.current()), Some(expected));
+
+    checked(reference.tick(&mut model, input(2, expected.checkpoint_digest)));
+    drop(reference);
+    let mut later_journal = independent.file();
+    checked(later_journal.seek(SeekFrom::End(0)));
+    checked(later_journal.write_all(b"torn tail"));
+    checked(later_journal.sync_all());
+    let before = checked(fs::read(independent.0.join("journal")));
+    let absent_witness = MemoryWitness::default();
+    let recovery = NeuronRuntime::recover_bootstrap_anchored(
+        later_journal,
+        native,
+        scope(),
+        /*max_records*/ 16,
+        config,
+        expected,
+        absent_witness.clone(),
+    );
+    assert!(recovery.is_err());
+    assert_eq!(checked(absent_witness.current()), None);
+    assert_eq!(checked(fs::read(independent.0.join("journal"))), before);
 }
 
 #[test]
@@ -513,4 +758,172 @@ fn deletion_rebuild_starts_fresh_successor_generation_without_old_state() {
         rebuilt_first.tick.checkpoint_after,
         predecessor.checkpoint_digest
     );
+}
+
+#[test]
+fn witness_preflight_drift_never_invokes_model_or_writes_journal() {
+    let fixture = Fixture::new();
+    let native = native_config();
+    let config = runtime_config(&native);
+    let witness = MemoryWitness::default();
+    let mut runtime = checked(NeuronRuntime::bootstrap(
+        fixture.file(),
+        native,
+        scope(),
+        /*max_records*/ 16,
+        config,
+        witness.clone(),
+    ));
+    let mut model = FakeModel::new();
+    let first = checked(runtime.tick(&mut model, input(1, Digest32::ZERO)));
+    let anchor = checked(runtime.current_anchor()).expect("committed anchor");
+    let before = checked(runtime.journal.snapshot_bytes());
+    let advanced = JournalAnchor {
+        sequence: 2,
+        checkpoint_digest: Digest32::of_bytes(b"independently acknowledged successor"),
+    };
+    *checked(witness.current.lock()) = Some(advanced);
+
+    let rejected = runtime.tick(&mut model, input(2, first.tick.checkpoint_after));
+    assert_eq!(
+        model.calls, 1,
+        "stale witness allowed another model invocation"
+    );
+    assert_eq!(checked(runtime.journal.snapshot_bytes()), before);
+    assert!(matches!(
+        rejected,
+        Err(NeuronRuntimeError::Witness(WitnessStoreError::Conflict))
+    ));
+    assert_eq!(checked(runtime.current_anchor()), Some(anchor));
+    assert_eq!(checked(witness.current()), Some(advanced));
+
+    // A preflight rejection neither commits nor enters post-commit reconciliation.
+    *checked(witness.current.lock()) = Some(anchor);
+    checked(runtime.tick(&mut model, input(2, first.tick.checkpoint_after)));
+    assert_eq!(model.calls, 2);
+}
+
+#[test]
+fn witness_preflight_unavailable_never_invokes_model_or_writes_journal() {
+    for committed in [false, true] {
+        let fixture = Fixture::new();
+        let native = native_config();
+        let config = runtime_config(&native);
+        let witness = MemoryWitness::default();
+        let mut runtime = checked(NeuronRuntime::bootstrap(
+            fixture.file(),
+            native,
+            scope(),
+            /*max_records*/ 16,
+            config,
+            witness.clone(),
+        ));
+        let mut model = FakeModel::new();
+        let (sequence, predecessor) = if committed {
+            let first = checked(runtime.tick(&mut model, input(1, Digest32::ZERO)));
+            (2, first.tick.checkpoint_after)
+        } else {
+            (1, Digest32::ZERO)
+        };
+        let calls_before = model.calls;
+        let before = checked(runtime.journal.snapshot_bytes());
+        let anchor_before = checked(runtime.current_anchor());
+        witness.fail_current.store(true, Ordering::SeqCst);
+
+        let rejected = runtime.tick(&mut model, input(sequence, predecessor));
+        assert_eq!(
+            model.calls, calls_before,
+            "unavailable witness reached model"
+        );
+        assert_eq!(checked(runtime.journal.snapshot_bytes()), before);
+        assert!(matches!(
+            rejected,
+            Err(NeuronRuntimeError::Witness(WitnessStoreError::Unavailable))
+        ));
+        assert_eq!(checked(runtime.current_anchor()), anchor_before);
+
+        // The exact tick can proceed once the independent store is readable.
+        checked(runtime.tick(&mut model, input(sequence, predecessor)));
+        assert_eq!(model.calls, calls_before + 1);
+    }
+}
+
+#[test]
+fn witness_preflight_partial_cold_chain_never_reexecutes_an_acknowledged_tick() {
+    let fixture = Fixture::new();
+    let native = native_config();
+    let config = runtime_config(&native);
+    let generation = native.generation;
+    let open_witness = || {
+        checked(crate::FileAnchorWitnessStore::open(
+            fixture.named_file("witness"),
+            scope(),
+            generation,
+            /*max_records*/ 16,
+        ))
+    };
+    let final_anchor = {
+        let mut runtime = checked(NeuronRuntime::bootstrap(
+            fixture.file(),
+            native.clone(),
+            scope(),
+            /*max_records*/ 2,
+            config.clone(),
+            open_witness(),
+        ));
+        let mut model = FakeModel::new();
+        let first = checked(runtime.tick(&mut model, input(1, Digest32::ZERO)));
+        let second = checked(runtime.tick(&mut model, input(2, first.tick.checkpoint_after)));
+        checked(runtime.rollover(fixture.named_file("successor"), /*max_records*/ 2));
+        let third = checked(runtime.tick(&mut model, input(3, second.tick.checkpoint_after)));
+        checked(runtime.tick(&mut model, input(4, third.tick.checkpoint_after)));
+        assert_eq!(model.calls, 4);
+        checked(runtime.current_anchor()).expect("fully acknowledged chain")
+    };
+    let witness_before = checked(fs::read(fixture.0.join("witness")));
+    let mut recovered = checked(NeuronRuntime::recover_chain_root(
+        fixture.file(),
+        native.clone(),
+        scope(),
+        /*max_records*/ 2,
+        config.clone(),
+        open_witness(),
+    ));
+    let partial_anchor = checked(recovered.current_anchor()).expect("root segment anchor");
+    assert_eq!(partial_anchor.sequence, 2);
+    // A mistakenly supplied fresh successor must not authorize replaying work
+    // already covered by the independent durable sequence-four witness.
+    checked(recovered.rollover(fixture.named_file("fork"), /*max_records*/ 2));
+    let fork_before = checked(recovered.journal.snapshot_bytes());
+    assert_eq!(checked(recovered.witness.snapshot_bytes()), witness_before);
+    let mut model = FakeModel::new();
+    let rejected = recovered.tick(&mut model, input(3, partial_anchor.checkpoint_digest));
+    assert_eq!(
+        model.calls, 0,
+        "incomplete cold recovery reexecuted a model request"
+    );
+    assert_eq!(checked(recovered.journal.snapshot_bytes()), fork_before);
+    assert_eq!(checked(recovered.witness.snapshot_bytes()), witness_before);
+    assert!(matches!(
+        rejected,
+        Err(NeuronRuntimeError::Witness(WitnessStoreError::Conflict))
+    ));
+    assert_eq!(checked(recovered.current_anchor()), Some(partial_anchor));
+    drop(recovered);
+    assert_eq!(checked(fs::read(fixture.0.join("witness"))), witness_before);
+
+    // Reopening and recovering the real chain still permits its next tick.
+    let mut recovered = checked(NeuronRuntime::recover_chain_root(
+        fixture.file(),
+        native,
+        scope(),
+        /*max_records*/ 2,
+        config,
+        open_witness(),
+    ));
+    checked(recovered.recover_next_segment(fixture.named_file("successor"), /*max_records*/ 2));
+    assert_eq!(checked(recovered.current_anchor()), Some(final_anchor));
+    checked(recovered.rollover(fixture.named_file("continuation"), /*max_records*/ 2));
+    checked(recovered.tick(&mut model, input(5, final_anchor.checkpoint_digest)));
+    assert_eq!(model.calls, 1);
 }

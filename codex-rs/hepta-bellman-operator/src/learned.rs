@@ -17,9 +17,13 @@ use codex_hepta_types::FixedQ32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
+use crate::WorkControlError;
+use crate::WorkControlV1;
+
 const MAX_ACTIONS: usize = 128;
 const MAX_CELLS: usize = 262_144;
-const MAX_SAMPLES: usize = 1_000_000;
+pub(crate) const MAX_COMPATIBILITY_SAMPLES: usize = 100_000;
+const MAX_QUALIFIED_SAMPLES: usize = 1_000_000;
 const MAX_SENSORS: usize = 4_096;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -95,6 +99,8 @@ pub enum LearnedOperatorError {
     MissingCell { sensor: String, action: String },
     InsufficientCellSamples { sensor: String, action: String },
     UnsupportedCell,
+    WorkControl(WorkControlError),
+    InvalidArtifact,
     Arithmetic,
 }
 
@@ -104,7 +110,20 @@ impl fmt::Display for LearnedOperatorError {
     }
 }
 
-impl StdError for LearnedOperatorError {}
+impl StdError for LearnedOperatorError {
+    fn source(&self) -> Option<&(dyn StdError + 'static)> {
+        match self {
+            Self::WorkControl(error) => Some(error),
+            _ => None,
+        }
+    }
+}
+
+impl From<WorkControlError> for LearnedOperatorError {
+    fn from(value: WorkControlError) -> Self {
+        Self::WorkControl(value)
+    }
+}
 
 #[derive(Default)]
 struct CellAccumulator {
@@ -115,9 +134,29 @@ struct CellAccumulator {
     evidence: Vec<Digest32>,
 }
 
+/// Compatibility fit with a deliberately reduced default sample ceiling.
 pub fn fit_tabular_operator(
-    mut plan: TabularOperatorPlanV1,
+    plan: TabularOperatorPlanV1,
 ) -> Result<TabularOperatorArtifactV1, LearnedOperatorError> {
+    fit_tabular_operator_inner(plan, /*control*/ None, MAX_COMPATIBILITY_SAMPLES)
+}
+
+/// Qualification fit for larger datasets. The caller must supply a live work
+/// control; cancellation, deadline and operation budget are checked throughout
+/// the sample and cell loops rather than only before entering the operation.
+pub fn fit_tabular_operator_controlled_v3(
+    plan: TabularOperatorPlanV1,
+    control: &WorkControlV1,
+) -> Result<TabularOperatorArtifactV1, LearnedOperatorError> {
+    fit_tabular_operator_inner(plan, Some(control), MAX_QUALIFIED_SAMPLES)
+}
+
+fn fit_tabular_operator_inner(
+    mut plan: TabularOperatorPlanV1,
+    control: Option<&WorkControlV1>,
+    sample_limit: usize,
+) -> Result<TabularOperatorArtifactV1, LearnedOperatorError> {
+    checkpoint(control, /*completed_operations*/ 0)?;
     for (label, digest) in [
         ("operator objective", plan.objective_digest),
         ("operator dataset", plan.dataset_digest),
@@ -131,7 +170,7 @@ pub fn fit_tabular_operator(
         || plan.action_ids.is_empty()
         || plan.action_ids.len() > MAX_ACTIONS
         || plan.minimum_samples_per_cell == 0
-        || plan.minimum_samples_per_cell > MAX_SAMPLES
+        || plan.minimum_samples_per_cell > sample_limit
     {
         return Err(LearnedOperatorError::InvalidGrid);
     }
@@ -141,7 +180,7 @@ pub fn fit_tabular_operator(
         .checked_mul(plan.action_ids.len())
         .filter(|count| *count <= MAX_CELLS)
         .ok_or(LearnedOperatorError::InvalidGrid)?;
-    if plan.samples.is_empty() || plan.samples.len() > MAX_SAMPLES {
+    if plan.samples.is_empty() || plan.samples.len() > sample_limit {
         return Err(LearnedOperatorError::SampleLimit);
     }
     normalize_ids(&mut plan.sensor_ids)?;
@@ -162,7 +201,10 @@ pub fn fit_tabular_operator(
     let mut seen_evidence = BTreeSet::new();
     let mut groups: BTreeMap<(StableId, StableId), CellAccumulator> = BTreeMap::new();
     let mut sample_binding = b"hepta.bellman-operator.tabular-samples.v1".to_vec();
-    for sample in &plan.samples {
+    for (sample_index, sample) in plan.samples.iter().enumerate() {
+        if sample_index % 1_024 == 0 {
+            checkpoint(control, sample_index)?;
+        }
         require_digest(sample.evidence_digest, "operator training sample")?;
         if !seen_evidence.insert(sample.evidence_digest) {
             return Err(LearnedOperatorError::DuplicateEvidence);
@@ -211,8 +253,18 @@ pub fn fit_tabular_operator(
     }
 
     let mut cells = Vec::with_capacity(expected_cells);
+    let mut completed_cells = 0_usize;
     for sensor_id in &plan.sensor_ids {
         for action_id in &plan.action_ids {
+            if completed_cells.is_multiple_of(256) {
+                checkpoint(
+                    control,
+                    plan.samples
+                        .len()
+                        .checked_add(completed_cells)
+                        .ok_or(LearnedOperatorError::Arithmetic)?,
+                )?;
+            }
             let key = (sensor_id.clone(), action_id.clone());
             let Some(mut group) = groups.remove(&key) else {
                 return Err(LearnedOperatorError::MissingCell {
@@ -255,17 +307,30 @@ pub fn fit_tabular_operator(
                 maximum_target,
                 evidence_digest,
             });
+            completed_cells += 1;
         }
     }
     if !groups.is_empty() {
         return Err(LearnedOperatorError::InvalidGrid);
     }
+    checkpoint(
+        control,
+        plan.samples
+            .len()
+            .checked_add(completed_cells)
+            .ok_or(LearnedOperatorError::Arithmetic)?,
+    )?;
 
     let sample_digest = Digest32::of_bytes(&sample_binding);
-    let mut artifact_bytes = b"hepta.bellman-operator.tabular-artifact.v1".to_vec();
+    let mut artifact_bytes = b"hepta.bellman-operator.tabular-artifact.v2".to_vec();
     push_id(&mut artifact_bytes, &plan.artifact_id);
     push_id(&mut artifact_bytes, &plan.producer_id);
     artifact_bytes.extend_from_slice(&plan.generation.get().to_be_bytes());
+    artifact_bytes.extend_from_slice(
+        &u64::try_from(plan.minimum_samples_per_cell)
+            .map_err(|_| LearnedOperatorError::Arithmetic)?
+            .to_be_bytes(),
+    );
     for digest in [
         plan.objective_digest,
         plan.dataset_digest,
@@ -302,6 +367,7 @@ pub fn predict_tabular_operator(
     sensor_id: &StableId,
     action_id: &StableId,
 ) -> Result<TabularOperatorPredictionV1, LearnedOperatorError> {
+    validate_tabular_artifact(artifact).map_err(|_| LearnedOperatorError::InvalidArtifact)?;
     let cell = artifact
         .cells
         .iter()
@@ -317,6 +383,87 @@ pub fn predict_tabular_operator(
         synthetic: true,
         authority: AuthorityPosture::DENY_ALL,
     })
+}
+
+fn checkpoint(
+    control: Option<&WorkControlV1>,
+    completed_operations: usize,
+) -> Result<(), LearnedOperatorError> {
+    if let Some(control) = control {
+        control.checkpoint(
+            u64::try_from(completed_operations).map_err(|_| LearnedOperatorError::Arithmetic)?,
+        )?;
+    }
+    Ok(())
+}
+
+/// Check the bounded sufficient statistics shared by direct and persisted
+/// inference. This does not authenticate the training digest: persisted use
+/// still requires an independently selected payload pin and current lineage.
+pub(crate) fn validate_tabular_artifact(
+    artifact: &TabularOperatorArtifactV1,
+) -> Result<(), crate::TabularPayloadError> {
+    use crate::TabularPayloadError;
+
+    if artifact.authority.grants_any() {
+        return Err(TabularPayloadError::Authority);
+    }
+    if [
+        artifact.artifact_digest,
+        artifact.objective_digest,
+        artifact.dataset_digest,
+        artifact.sensor_core_digest,
+        artifact.training_profile_digest,
+    ]
+    .into_iter()
+    .any(Digest32::is_zero)
+    {
+        return Err(TabularPayloadError::Binding);
+    }
+    if artifact.cells.is_empty() || artifact.cells.len() > MAX_CELLS {
+        return Err(TabularPayloadError::Bounds);
+    }
+    if artifact.cells.windows(2).any(|pair| {
+        (&pair[0].sensor_id, &pair[0].action_id) >= (&pair[1].sensor_id, &pair[1].action_id)
+    }) {
+        return Err(TabularPayloadError::Grid);
+    }
+    let mut sensors = BTreeMap::<&StableId, usize>::new();
+    let mut actions = BTreeSet::new();
+    let mut evidence = BTreeSet::new();
+    let mut samples = 0_u64;
+    for cell in &artifact.cells {
+        if cell.sample_count == 0
+            || cell.evidence_digest.is_zero()
+            || !evidence.insert(cell.evidence_digest)
+            || cell.minimum_target > cell.mean_target
+            || cell.mean_target > cell.maximum_target
+        {
+            return Err(TabularPayloadError::Grid);
+        }
+        let count = i128::from(cell.sample_count);
+        let minimum = i128::from(cell.minimum_target.raw());
+        let maximum = i128::from(cell.maximum_target.raw());
+        let attainable_minimum = round_ratio((count - 1) * minimum + maximum, count)
+            .map_err(|_| TabularPayloadError::Grid)?;
+        let attainable_maximum = round_ratio(minimum + (count - 1) * maximum, count)
+            .map_err(|_| TabularPayloadError::Grid)?;
+        if !(attainable_minimum..=attainable_maximum).contains(&i128::from(cell.mean_target.raw()))
+        {
+            return Err(TabularPayloadError::Grid);
+        }
+        *sensors.entry(&cell.sensor_id).or_default() += 1;
+        actions.insert(&cell.action_id);
+        samples += u64::from(cell.sample_count);
+    }
+    if sensors.len() > MAX_SENSORS
+        || actions.len() > MAX_ACTIONS
+        || samples > MAX_QUALIFIED_SAMPLES as u64
+        || sensors.values().any(|count| *count != actions.len())
+    {
+        return Err(TabularPayloadError::Grid);
+    }
+    Ok(())
 }
 
 fn digest_cell(

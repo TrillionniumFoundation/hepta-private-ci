@@ -8,6 +8,7 @@ use anyhow::anyhow;
 use codex_exec_server_protocol::JSONRPCMessage;
 use codex_exec_server_protocol::JSONRPCNotification;
 use codex_exec_server_protocol::JSONRPCRequest;
+use codex_exec_server_protocol::JSONRPCResponse;
 use codex_exec_server_protocol::RequestId;
 use futures::SinkExt;
 use futures::StreamExt;
@@ -29,7 +30,7 @@ use tokio_tungstenite::tungstenite::Message;
 
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(10);
 const CONNECT_RETRY_INTERVAL: Duration = Duration::from_millis(25);
-const EVENT_TIMEOUT: Duration = Duration::from_secs(5);
+pub(crate) const EVENT_TIMEOUT: Duration = Duration::from_secs(5);
 
 pub(crate) struct ExecServerHarness {
     codex_home: TempDir,
@@ -207,6 +208,26 @@ impl ExecServerHarness {
         self.next_event_with_timeout(EVENT_TIMEOUT).await
     }
 
+    pub(crate) async fn wait_for_response(
+        &mut self,
+        id: &RequestId,
+    ) -> anyhow::Result<JSONRPCResponse> {
+        match self
+            .wait_for_event(|event| match event {
+                JSONRPCMessage::Response(response) => &response.id == id,
+                JSONRPCMessage::Error(response) => &response.id == id,
+                _ => false,
+            })
+            .await?
+        {
+            JSONRPCMessage::Response(response) => Ok(response),
+            JSONRPCMessage::Error(response) => {
+                anyhow::bail!("exec-server rejected request {id:?}: {:?}", response.error)
+            }
+            _ => unreachable!("wait only accepts responses for the requested ID"),
+        }
+    }
+
     pub(crate) async fn wait_for_event<F>(
         &mut self,
         mut predicate: F,
@@ -244,7 +265,7 @@ impl ExecServerHarness {
         Ok(())
     }
 
-    async fn next_event_with_timeout(
+    pub(crate) async fn next_event_with_timeout(
         &mut self,
         timeout_duration: Duration,
     ) -> anyhow::Result<JSONRPCMessage> {

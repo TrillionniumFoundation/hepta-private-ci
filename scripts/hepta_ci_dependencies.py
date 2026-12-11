@@ -13,7 +13,10 @@ from __future__ import annotations
 
 import argparse
 import fnmatch
+import hashlib
+import importlib.util
 import json
+import os
 import posixpath
 import re
 import subprocess
@@ -99,7 +102,7 @@ INCLUDE_LITERAL = re.compile(
 )
 
 
-MODULE_PATH = re.compile(r"#\s*\[\s*path\s*=")
+MODULE_PATH = re.compile(r"#\s*\[\s*(?:r#)?path\s*=")
 OUTLINED_MODULE = re.compile(r"\bmod\s+(?:r#)?([A-Za-z_][A-Za-z0-9_]*)\s*;")
 INLINE_MODULE = re.compile(r"\bmod\s+(?:r#)?[A-Za-z_][A-Za-z0-9_]*\s*\{")
 
@@ -116,7 +119,7 @@ def module_source_inputs(path: str, text: str, tracked: set[str]):
     """
     targets = set()
     opaque = bool(INLINE_MODULE.search(text)) and bool(MODULE_PATH.search(text))
-    opaque |= bool(re.search(r"#\s*\[\s*cfg_attr\b", text)) and bool(
+    opaque |= bool(re.search(r"#\s*\[\s*(?:r#)?cfg_attr\b", text)) and bool(
         re.search(r"\bpath\s*=", text)
     )
     directory = posixpath.dirname(path)
@@ -592,6 +595,28 @@ def plan(
     )
 
 
+def execution_shard(selected: dict, index: int, count: int) -> dict:
+    """Partition exact Cargo owners without narrowing a full-workspace fallback."""
+    if not 1 <= count <= 4 or not 0 <= index < count:
+        raise ValueError("expected 1-4 shards and a zero-based index")
+    packages = selected["packages"]
+    if packages != sorted(set(packages)):
+        raise ValueError("Cargo impact packages must be unique and sorted")
+    if selected["full_workspace"]:
+        assigned = packages if index == 0 else []
+    else:
+        assigned = packages[index::count]
+    return {
+        "index": index,
+        "count": count,
+        "packages": assigned,
+        "full_selected_packages": len(packages),
+        "coverage_digest": hashlib.sha256(
+            json.dumps(packages, separators=(",", ":")).encode("utf-8")
+        ).hexdigest(),
+    }
+
+
 def execution_command(selected: dict, action: str) -> list[str] | None:
     """Apply one exact-revision impact plan to each native check."""
     if action == "plan" or not selected["packages"]:
@@ -644,6 +669,8 @@ def main() -> None:
     parser.add_argument(
         "--full", action="store_true", help="explicitly qualify the entire workspace"
     )
+    parser.add_argument("--shard-count", type=int, default=1)
+    parser.add_argument("--shard-index", type=int, default=0)
     parser.add_argument("--github-output", type=Path)
     parser.add_argument(
         "--record-output",
@@ -661,7 +688,26 @@ def main() -> None:
         parser.error("checkout differs from --tested")
     git(args.root, "diff", "--no-ext-diff", "--quiet", "HEAD", "--")
     selected = plan(args.root, args.base, args.tested, force_full=args.full)
+    try:
+        shard = execution_shard(selected, args.shard_index, args.shard_count)
+    except ValueError as error:
+        parser.error(str(error))
     payload = {"tested_sha": args.tested, "base_sha": args.base, **selected}
+    if args.shard_count > 1:
+        payload["execution_shard"] = shard
+    action = "test" if args.run else args.action
+    runtime = None
+    binary_plan = []
+    if action == "test" and shard["packages"]:
+        spec = importlib.util.spec_from_file_location(
+            "hepta_ci_runtime_binaries",
+            Path(__file__).with_name("hepta_ci_runtime_binaries.py"),
+        )
+        runtime = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(runtime)
+        binary_plan = runtime.binary_plan(shard["packages"])
+        if binary_plan:
+            payload["test_binary_builds"] = runtime.build_commands(binary_plan)
     text = json.dumps(payload, sort_keys=True) + "\n"
     print(text, end="")
     if args.output:
@@ -670,8 +716,25 @@ def main() -> None:
     if args.github_output:
         with args.github_output.open("a", encoding="utf-8") as stream:
             stream.write(f"has_packages={str(bool(selected['packages'])).lower()}\n")
-    command = execution_command(selected, "test" if args.run else args.action)
+    command = execution_command({**selected, "packages": shard["packages"]}, action)
     if command is not None:
+        environment = None
+        if binary_plan:
+            try:
+                artifacts = runtime.build_binaries(
+                    args.root / WORKSPACE, binary_plan, args.record_output
+                )
+            finally:
+                git(args.root, "diff", "--no-ext-diff", "--quiet", "HEAD", "--")
+            payload["runtime_binary_artifacts"] = artifacts
+            git(args.root, "diff", "--no-ext-diff", "--quiet", "HEAD", "--")
+            text = json.dumps(payload, sort_keys=True) + "\n"
+            print(text, end="")
+            if args.output:
+                args.output.write_text(text, encoding="utf-8")
+            environment = runtime.test_environment(
+                artifacts, shard["packages"], os.environ
+            )
         if args.record_output:
             command = [
                 sys.executable,
@@ -681,7 +744,9 @@ def main() -> None:
                 "--",
                 *command,
             ]
-        result = subprocess.run(command, cwd=args.root / WORKSPACE, check=False)
+        result = subprocess.run(
+            command, cwd=args.root / WORKSPACE, env=environment, check=False
+        )
         git(args.root, "diff", "--no-ext-diff", "--quiet", "HEAD", "--")
         raise SystemExit(
             result.returncode if result.returncode >= 0 else 128 - result.returncode

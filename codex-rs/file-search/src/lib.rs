@@ -167,6 +167,24 @@ pub fn create_session(
     reporter: Arc<dyn SessionReporter>,
     cancel_flag: Option<Arc<AtomicBool>>,
 ) -> anyhow::Result<FileSearchSession> {
+    create_session_with_walker(
+        search_directories,
+        options,
+        reporter,
+        cancel_flag,
+        walker_worker,
+    )
+}
+
+fn create_session_with_walker(
+    search_directories: Vec<PathBuf>,
+    options: FileSearchOptions,
+    reporter: Arc<dyn SessionReporter>,
+    cancel_flag: Option<Arc<AtomicBool>>,
+    walk: impl FnOnce(Arc<SessionInner>, Option<ignore::overrides::Override>, Injector<IndexedEntry>)
+    + Send
+    + 'static,
+) -> anyhow::Result<FileSearchSession> {
     let FileSearchOptions {
         limit,
         exclude,
@@ -211,7 +229,7 @@ pub fn create_session(
     thread::spawn(move || matcher_worker(matcher_inner, work_rx, nucleo));
 
     let walker_inner = inner.clone();
-    thread::spawn(move || walker_worker(walker_inner, override_matcher, injector));
+    thread::spawn(move || walk(walker_inner, override_matcher, injector));
 
     Ok(FileSearchSession { inner })
 }
@@ -419,8 +437,17 @@ fn walker_worker(
     override_matcher: Option<ignore::overrides::Override>,
     injector: Injector<IndexedEntry>,
 ) {
+    index_files(&inner, override_matcher, injector, |_| {});
+    let _ = inner.work_tx.send(WorkSignal::WalkComplete);
+}
+
+fn index_files(
+    inner: &SessionInner,
+    override_matcher: Option<ignore::overrides::Override>,
+    injector: Injector<IndexedEntry>,
+    on_indexed: impl Fn(&str) + Sync,
+) {
     let Some(first_root) = inner.search_directories.first() else {
-        let _ = inner.work_tx.send(WorkSignal::WalkComplete);
         return;
     };
 
@@ -458,6 +485,7 @@ fn walker_worker(
         let injector = injector.clone();
         let cancelled = inner.cancelled.clone();
         let shutdown = inner.shutdown.clone();
+        let on_indexed = &on_indexed;
 
         Box::new(move |entry| {
             let entry = match entry {
@@ -482,6 +510,7 @@ fn walker_worker(
                         cols[0] = Utf32String::from(relative_path);
                     },
                 );
+                on_indexed(relative_path);
             }
             n += 1;
             if n >= CHECK_INTERVAL {
@@ -493,7 +522,6 @@ fn walker_worker(
             ignore::WalkState::Continue
         })
     });
-    let _ = inner.work_tx.send(WorkSignal::WalkComplete);
 }
 
 fn matcher_worker(
@@ -831,22 +859,55 @@ mod tests {
 
     #[test]
     fn session_streams_updates_before_walk_complete() {
-        let dir = create_temp_tree(/*file_count*/ 600);
+        let dir = create_temp_tree(/*file_count*/ 24);
         let reporter = Arc::new(RecordingReporter::default());
-        let session = create_session(
+        let (first_file_indexed, wait_for_index) = crossbeam_channel::bounded(1);
+        let (resume_walk, wait_for_partial_result) = crossbeam_channel::bounded(1);
+        let session = create_session_with_walker(
             vec![dir.path().to_path_buf()],
-            FileSearchOptions::default(),
+            FileSearchOptions {
+                threads: NonZero::<usize>::MIN,
+                ..FileSearchOptions::default()
+            },
             reporter.clone(),
             /*cancel_flag*/ None,
+            move |inner, overrides, injector| {
+                let first_file = AtomicBool::new(true);
+                index_files(&inner, overrides, injector, |path| {
+                    // Ignore the empty path for the search root itself. Hold
+                    // the only walker after indexing a file that will match.
+                    if path.starts_with("file-0") && first_file.swap(false, Ordering::Relaxed) {
+                        let _ = first_file_indexed.send(());
+                        let _ = wait_for_partial_result.recv();
+                    }
+                });
+                let _ = inner.work_tx.send(WorkSignal::WalkComplete);
+            },
         )
         .expect("session");
 
+        wait_for_index
+            .recv_timeout(Duration::from_secs(5))
+            .expect("a file was indexed");
         session.update_query("file-0");
-        let completed = reporter.wait_for_complete(Duration::from_secs(5));
-
-        assert!(completed);
-        let updates = reporter.updates();
-        assert!(updates.iter().any(|snapshot| !snapshot.walk_complete));
+        let streamed = reporter.wait_until(
+            &reporter.updates,
+            &reporter.update_cv,
+            Duration::from_secs(5),
+            |updates| {
+                updates.iter().any(|snapshot| {
+                    snapshot.query == "file-0"
+                        && !snapshot.matches.is_empty()
+                        && !snapshot.walk_complete
+                })
+            },
+        );
+        resume_walk.send(()).expect("allow traversal to continue");
+        assert!(
+            streamed,
+            "a result must be published before walk completion"
+        );
+        assert!(reporter.wait_for_complete(Duration::from_secs(5)));
     }
 
     #[test]

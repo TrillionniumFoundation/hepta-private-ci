@@ -85,7 +85,7 @@ pub struct ModelLoadObservation {
     pub terminal_observed: bool,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum ExecutionStatus {
     Succeeded,
     Failed,
@@ -126,6 +126,7 @@ pub enum Error {
     RequestCapacity,
     ModelAlreadyLoaded,
     ModelNotLoaded,
+    IndeterminateLifecycle,
     ModelMismatch,
     PayloadMismatch,
     TokenLimit,
@@ -147,8 +148,29 @@ impl fmt::Display for Error {
 
 impl StdError for Error {}
 
+impl Error {
+    fn has_unknown_driver_effect(&self) -> bool {
+        matches!(self, Self::DriverFailure(_) | Self::IndeterminateLifecycle)
+    }
+}
+
 pub trait ModelDriver {
+    /// Load errors follow the same unknown-effect classification as [Self::run].
     fn load(&mut self, manifest: &ModelManifest) -> Result<DriverModelHandle, Error>;
+
+    /// Budget-aware drivers can reject the load before changing backend state.
+    /// Existing drivers remain compatible; the worker still checks their returned usage.
+    fn load_with_budget(
+        &mut self,
+        manifest: &ModelManifest,
+        _remaining_memory_bytes: u64,
+    ) -> Result<DriverModelHandle, Error> {
+        self.load(manifest)
+    }
+
+    /// DriverFailure and IndeterminateLifecycle do not establish physical
+    /// terminality. Other errors may be returned only before physical dispatch
+    /// or after the driver has positively observed termination.
     fn run(
         &mut self,
         handle: &DriverModelHandle,
@@ -160,6 +182,8 @@ pub trait ModelDriver {
 #[derive(Debug)]
 struct LoadedModel {
     manifest: ModelManifest,
+    #[cfg(test)]
+    normalizer_digest: Option<Digest32>,
     handle: DriverModelHandle,
     active_requests: usize,
 }
@@ -170,6 +194,7 @@ pub struct InferenceWorker<D: ModelDriver> {
     generation: u64,
     grant: ResourceGrant,
     driver: D,
+    poisoned: bool,
     models: BTreeMap<String, LoadedModel>,
     active_requests: BTreeMap<String, String>,
 }
@@ -192,6 +217,7 @@ impl<D: ModelDriver> InferenceWorker<D> {
             generation,
             grant,
             driver,
+            poisoned: false,
             models: BTreeMap::new(),
             active_requests: BTreeMap::new(),
         })
@@ -215,10 +241,38 @@ impl<D: ModelDriver> InferenceWorker<D> {
         if self.models.len() >= model_limit {
             return Err(Error::ModelCapacity);
         }
-        let handle = self.driver.load(&manifest)?;
-        validate_identity(&handle.opaque_id, "model handle")?;
-        if handle.observed_memory_bytes > self.grant.maximum_memory_bytes {
-            self.driver.unload(handle)?;
+        let resident_memory_bytes = self.models.values().try_fold(0_u64, |total, loaded| {
+            total
+                .checked_add(loaded.handle.observed_memory_bytes)
+                .ok_or(Error::ArithmeticOverflow)
+        })?;
+        let remaining_memory_bytes = self
+            .grant
+            .maximum_memory_bytes
+            .checked_sub(resident_memory_bytes)
+            .filter(|remaining| *remaining > 0)
+            .ok_or(Error::ModelCapacity)?;
+        let handle = self
+            .driver
+            .load_with_budget(&manifest, remaining_memory_bytes)
+            .inspect_err(|error| {
+                if error.has_unknown_driver_effect() {
+                    self.poisoned = true;
+                }
+            })?;
+        if let Err(error) = validate_identity(&handle.opaque_id, "model handle") {
+            if self.driver.unload(handle).is_err() {
+                self.poisoned = true;
+                return Err(Error::IndeterminateLifecycle);
+            }
+            return Err(error);
+        }
+        // Do not rely on the driver to honor the budget it was given.
+        if handle.observed_memory_bytes > remaining_memory_bytes {
+            if self.driver.unload(handle).is_err() {
+                self.poisoned = true;
+                return Err(Error::IndeterminateLifecycle);
+            }
             return Err(Error::ModelCapacity);
         }
         let observation = ModelLoadObservation {
@@ -232,10 +286,31 @@ impl<D: ModelDriver> InferenceWorker<D> {
             manifest.model_id.clone(),
             LoadedModel {
                 manifest,
+                #[cfg(test)]
+                normalizer_digest: None,
                 handle,
                 active_requests: 0,
             },
         );
+        Ok(observation)
+    }
+
+    #[cfg(test)]
+    fn load_model_for_batch(
+        &mut self,
+        now_ms: u64,
+        manifest: ModelManifest,
+        normalizer_digest: Digest32,
+    ) -> Result<ModelLoadObservation, Error> {
+        if normalizer_digest.is_zero() {
+            return Err(Error::InvalidDigest("normalizer"));
+        }
+        let observation = self.load_model(now_ms, manifest)?;
+        let loaded = self
+            .models
+            .get_mut(&observation.model_id)
+            .ok_or(Error::ModelNotLoaded)?;
+        loaded.normalizer_digest = Some(normalizer_digest);
         Ok(observation)
     }
 
@@ -293,27 +368,43 @@ impl<D: ModelDriver> InferenceWorker<D> {
         let observed = self.driver.run(&loaded.handle, &request);
         self.active_requests.remove(&request.request_id);
         loaded.active_requests = loaded.active_requests.saturating_sub(1);
+        // Opaque driver errors cannot prove that the model is idle. Keep the
+        // original error, but fence future physical work until owner recovery.
+        if observed
+            .as_ref()
+            .is_err_and(Error::has_unknown_driver_effect)
+        {
+            self.poisoned = true;
+        }
         let observed = observed?;
+        // Clear request bookkeeping above without treating it as proof that
+        // an unobserved backend execution ended.
+        if !observed.terminal_observed {
+            self.poisoned = true;
+        }
         if observed.consumed_tokens > request.maximum_tokens
             || observed.consumed_tokens > request.reservation_maximum_tokens
         {
+            self.poisoned = true;
             return Err(Error::TokenLimit);
         }
         if observed.observed_memory_bytes > self.grant.maximum_memory_bytes {
+            self.poisoned = true;
             return Err(Error::ModelCapacity);
         }
         let (status, output_digest, terminal_observed) = if !observed.terminal_observed {
             (ExecutionStatus::Indeterminate, None, false)
         } else if observed.succeeded {
-            let output = observed
+            observed
                 .output_digest
-                .as_ref()
-                .ok_or(Error::MissingTerminalOutput)?;
-            validate_digest(output, "output")?;
+                .as_deref()
+                .ok_or(Error::MissingTerminalOutput)
+                .and_then(|output| validate_digest(output, "output"))
+                .inspect_err(|_| self.poisoned = true)?;
             (ExecutionStatus::Succeeded, observed.output_digest, true)
         } else {
             if let Some(output) = &observed.output_digest {
-                validate_digest(output, "output")?;
+                validate_digest(output, "output").inspect_err(|_| self.poisoned = true)?;
             }
             (ExecutionStatus::Failed, observed.output_digest, true)
         };
@@ -343,7 +434,12 @@ impl<D: ModelDriver> InferenceWorker<D> {
             return Err(Error::ActiveRequests);
         }
         let loaded = self.models.remove(model_id).ok_or(Error::ModelNotLoaded)?;
-        self.driver.unload(loaded.handle)?;
+        if self.driver.unload(loaded.handle).is_err() {
+            // Physical unload may have occurred despite the error. Forbid any
+            // further use of this worker until its owner reconciles/restarts.
+            self.poisoned = true;
+            return Err(Error::IndeterminateLifecycle);
+        }
         Ok(ModelUnloadObservation {
             model_id: model_id.to_string(),
             worker_generation: self.generation,
@@ -352,6 +448,9 @@ impl<D: ModelDriver> InferenceWorker<D> {
     }
 
     fn validate_current_grant(&self, now_ms: u64) -> Result<(), Error> {
+        if self.poisoned {
+            return Err(Error::IndeterminateLifecycle);
+        }
         validate_grant(now_ms, &self.grant)
     }
 }
@@ -477,6 +576,8 @@ pub struct NeuronFeatureExecutionObservation {
     pub drive_q24: Vec<i64>,
     pub prediction_q24: Vec<i64>,
     pub observed_memory_bytes: u64,
+    /// Disjoint from resident memory. Batch rows include logical Q24 input and
+    /// outputs; shared inputs are charged once at the cohort level.
     pub transient_allocation_bytes: u64,
     pub queue_age_micros: u64,
     pub latency_micros: u64,
@@ -487,6 +588,7 @@ pub struct NeuronFeatureExecutionObservation {
 /// The driver must report the actual encoder/head identities and resource
 /// measurements observed for this invocation.
 pub trait NeuronFeatureDriver: ModelDriver {
+    /// The error-terminality contract of [ModelDriver::run] also applies here.
     fn run_neuron_features(
         &mut self,
         handle: &DriverModelHandle,
@@ -501,10 +603,19 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
         model_id: &str,
         request: NeuronFeatureRequest,
     ) -> Result<NeuronFeatureExecutionObservation, Error> {
+        self.run_neuron_features_borrowed(now_ms, model_id, &request)
+    }
+
+    fn run_neuron_features_borrowed(
+        &mut self,
+        now_ms: u64,
+        model_id: &str,
+        request: &NeuronFeatureRequest,
+    ) -> Result<NeuronFeatureExecutionObservation, Error> {
         self.validate_current_grant(now_ms)?;
         validate_identity(model_id, "model")?;
         validate_request(now_ms, &request.authorization)?;
-        validate_neuron_feature_request(&request)?;
+        validate_neuron_feature_request(request)?;
         if self
             .active_requests
             .contains_key(&request.authorization.request_id)
@@ -515,6 +626,14 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
         if self.active_requests.len() >= request_limit {
             return Err(Error::RequestCapacity);
         }
+        let other_residents_bytes = self
+            .models
+            .iter()
+            .filter(|(id, _)| id.as_str() != model_id)
+            .try_fold(0_u64, |total, (_, model)| {
+                total.checked_add(model.handle.observed_memory_bytes)
+            })
+            .ok_or(Error::ArithmeticOverflow)?;
         let loaded = self.models.get_mut(model_id).ok_or(Error::ModelNotLoaded)?;
         if request.authorization.model_digest != loaded.manifest.model_digest
             || request.authorization.reservation_model_digest != loaded.manifest.model_digest
@@ -522,7 +641,13 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
         {
             return Err(Error::ModelMismatch);
         }
-        let payload_digest = canonical_neuron_feature_payload_digest(&request);
+        if request.authorization.maximum_tokens > loaded.manifest.maximum_tokens
+            || request.authorization.maximum_tokens
+                > request.authorization.reservation_maximum_tokens
+        {
+            return Err(Error::TokenLimit);
+        }
+        let payload_digest = canonical_neuron_feature_payload_digest(request);
         if request.authorization.payload_digest != payload_digest
             || request.authorization.lease_payload_digest != payload_digest
         {
@@ -530,13 +655,13 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
         }
         if request.authorization.cancelled {
             return Ok(NeuronFeatureExecutionObservation {
-                request_id: request.authorization.request_id,
-                reservation_id: request.authorization.reservation_id,
+                request_id: request.authorization.request_id.clone(),
+                reservation_id: request.authorization.reservation_id.clone(),
                 worker_generation: self.generation,
                 manifest: loaded.manifest.clone(),
-                encoder_digest: request.encoder_digest,
-                head_digest: request.head_digest,
-                input_digest: request.input_digest,
+                encoder_digest: request.encoder_digest.clone(),
+                head_digest: request.head_digest.clone(),
+                input_digest: request.input_digest.clone(),
                 status: ExecutionStatus::Cancelled,
                 drive_q24: Vec::new(),
                 prediction_q24: Vec::new(),
@@ -548,6 +673,29 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
             });
         }
 
+        // Keep the caller-owned input allocation and every other loaded
+        // model in the envelope. Only the selected model and its transient
+        // allocations can use the remaining bytes.
+        let input_bytes = neuron_q24_bytes(request.feature_vector_q24.capacity())
+            .ok_or(Error::ArithmeticOverflow)?;
+        let output_floor = neuron_q24_bytes(request.expected_output_width)
+            .and_then(|bytes| bytes.checked_mul(2))
+            .ok_or(Error::ArithmeticOverflow)?;
+        let available_bytes = self
+            .grant
+            .maximum_memory_bytes
+            .checked_sub(other_residents_bytes)
+            .and_then(|bytes| bytes.checked_sub(input_bytes))
+            .ok_or(Error::ModelCapacity)?;
+        if loaded
+            .handle
+            .observed_memory_bytes
+            .checked_add(output_floor)
+            .is_none_or(|bytes| bytes > available_bytes)
+        {
+            return Err(Error::ModelCapacity);
+        }
+
         loaded.active_requests = loaded
             .active_requests
             .checked_add(1)
@@ -556,30 +704,70 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
             request.authorization.request_id.clone(),
             model_id.to_string(),
         );
-        let observed = self.driver.run_neuron_features(&loaded.handle, &request);
+        let observed = self.driver.run_neuron_features(&loaded.handle, request);
         self.active_requests
             .remove(&request.authorization.request_id);
         loaded.active_requests = loaded.active_requests.saturating_sub(1);
+        // Opaque driver errors cannot prove that the model is idle. Keep the
+        // original error, but fence future physical work until owner recovery.
+        if observed
+            .as_ref()
+            .is_err_and(Error::has_unknown_driver_effect)
+        {
+            self.poisoned = true;
+        }
         let observed = observed?;
-        if observed.observed_memory_bytes > self.grant.maximum_memory_bytes {
+        // Clear request bookkeeping above without treating it as proof that
+        // an unobserved backend execution ended.
+        if !observed.terminal_observed {
+            self.poisoned = true;
+        }
+        let actual_output_bytes = observed
+            .drive_q24
+            .capacity()
+            .checked_add(observed.prediction_q24.capacity())
+            .and_then(neuron_q24_bytes);
+        let selected_resident_bytes = loaded
+            .handle
+            .observed_memory_bytes
+            .max(observed.observed_memory_bytes);
+        let selected_total_bytes = actual_output_bytes.and_then(|output| {
+            selected_resident_bytes.checked_add(output.max(observed.transient_allocation_bytes))
+        });
+        if selected_total_bytes.is_none_or(|total| total > available_bytes) {
+            self.poisoned = true;
             return Err(Error::ModelCapacity);
+        }
+        // Every observation must identify the invoked encoder and head, including failures.
+        if observed.encoder_digest != request.encoder_digest
+            || observed.head_digest != request.head_digest
+        {
+            self.poisoned = true;
+            return Err(Error::FeatureOutputMismatch);
         }
         let status = if !observed.terminal_observed {
             ExecutionStatus::Indeterminate
         } else if observed.succeeded {
-            validate_neuron_feature_output(&request, &observed)?;
+            validate_neuron_feature_output(request, &observed)
+                .inspect_err(|_| self.poisoned = true)?;
             ExecutionStatus::Succeeded
         } else {
             ExecutionStatus::Failed
         };
+        if status != ExecutionStatus::Succeeded
+            && (!observed.drive_q24.is_empty() || !observed.prediction_q24.is_empty())
+        {
+            self.poisoned = true;
+            return Err(Error::FeatureOutputMismatch);
+        }
         Ok(NeuronFeatureExecutionObservation {
-            request_id: request.authorization.request_id,
-            reservation_id: request.authorization.reservation_id,
+            request_id: request.authorization.request_id.clone(),
+            reservation_id: request.authorization.reservation_id.clone(),
             worker_generation: self.generation,
             manifest: loaded.manifest.clone(),
             encoder_digest: observed.encoder_digest,
             head_digest: observed.head_digest,
-            input_digest: request.input_digest,
+            input_digest: request.input_digest.clone(),
             status,
             drive_q24: observed.drive_q24,
             prediction_q24: observed.prediction_q24,
@@ -601,56 +789,70 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
         model_id: &str,
         request: NeuronFeatureRequest,
     ) -> Result<NeuronFeatureReceiptV1, Error> {
-        let request_copy = request.clone();
-        let observed = self.run_neuron_features(now_ms, model_id, request)?;
-        let generation =
-            Generation::new(observed.worker_generation).map_err(|_| Error::FeatureContract)?;
-        let control_request = NeuronFeatureRequestV1 {
-            request_id: StableId::new(request_copy.authorization.request_id)
-                .map_err(|_| Error::FeatureContract)?,
-            generation,
-            model_id: StableId::new(observed.manifest.model_id.clone())
-                .map_err(|_| Error::FeatureContract)?,
-            encoder_digest: parse_digest32(&request_copy.encoder_digest)?,
-            head_digest: parse_digest32(&request_copy.head_digest)?,
-            weights_digest: parse_digest32(&request_copy.weights_digest)?,
-            input_digest: parse_digest32(&request_copy.input_digest)?,
-            feature_vector_q24: request_copy.feature_vector_q24,
-            expected_output_width: request_copy.expected_output_width,
-        };
-        let runtime_tuple = NeuronModelRuntimeTupleV1 {
-            model_id: control_request.model_id.clone(),
-            model_manifest_digest: parse_digest32(&observed.manifest.model_digest)?,
-            weights_digest: parse_digest32(&observed.manifest.weights_digest)?,
-            tokenizer_digest: parse_digest32(&observed.manifest.tokenizer_digest)?,
-            preprocessor_digest: parse_digest32(&observed.manifest.preprocessor_digest)?,
-            quantization_digest: parse_digest32(&observed.manifest.quantization_digest)?,
-            runtime_digest: parse_digest32(&observed.manifest.runtime_digest)?,
-            device_digest: parse_digest32(&observed.manifest.device_digest)?,
-        };
-        let status = match observed.status {
-            ExecutionStatus::Succeeded => NeuronFeatureTerminalStatusV1::Succeeded,
-            ExecutionStatus::Failed => NeuronFeatureTerminalStatusV1::Failed,
-            ExecutionStatus::Cancelled => NeuronFeatureTerminalStatusV1::Cancelled,
-            ExecutionStatus::Indeterminate => NeuronFeatureTerminalStatusV1::Indeterminate,
-        };
-        build_neuron_feature_receipt_v1(
-            &control_request,
-            runtime_tuple,
-            NeuronFeatureObservationV1 {
-                encoder_digest: parse_digest32(&observed.encoder_digest)?,
-                head_digest: parse_digest32(&observed.head_digest)?,
-                drive_q24: observed.drive_q24,
-                prediction_q24: observed.prediction_q24,
-                observed_memory_bytes: observed.observed_memory_bytes,
-                transient_allocation_bytes: observed.transient_allocation_bytes,
-                queue_age_micros: observed.queue_age_micros,
-                latency_micros: observed.latency_micros,
-                status,
-            },
-        )
-        .map_err(|_| Error::FeatureContract)
+        let observed = self.run_neuron_features_borrowed(now_ms, model_id, &request)?;
+        let dispatched = observed.status != ExecutionStatus::Cancelled;
+        project_neuron_feature_receipt_v1(request, observed).inspect_err(|_| {
+            if dispatched {
+                self.poisoned = true;
+            }
+        })
     }
+}
+
+/// Shared, authority-free V1 observation projection, used by both single
+/// requests and admitted native batches. This does not create a signed
+/// independent evaluator or final-use authorization.
+pub(crate) fn project_neuron_feature_receipt_v1(
+    request: NeuronFeatureRequest,
+    observed: NeuronFeatureExecutionObservation,
+) -> Result<NeuronFeatureReceiptV1, Error> {
+    let generation =
+        Generation::new(observed.worker_generation).map_err(|_| Error::FeatureContract)?;
+    let control_request = NeuronFeatureRequestV1 {
+        request_id: StableId::new(request.authorization.request_id)
+            .map_err(|_| Error::FeatureContract)?,
+        generation,
+        model_id: StableId::new(observed.manifest.model_id.clone())
+            .map_err(|_| Error::FeatureContract)?,
+        encoder_digest: parse_digest32(&request.encoder_digest)?,
+        head_digest: parse_digest32(&request.head_digest)?,
+        weights_digest: parse_digest32(&request.weights_digest)?,
+        input_digest: parse_digest32(&request.input_digest)?,
+        feature_vector_q24: request.feature_vector_q24,
+        expected_output_width: request.expected_output_width,
+    };
+    let runtime_tuple = NeuronModelRuntimeTupleV1 {
+        model_id: control_request.model_id.clone(),
+        model_manifest_digest: parse_digest32(&observed.manifest.model_digest)?,
+        weights_digest: parse_digest32(&observed.manifest.weights_digest)?,
+        tokenizer_digest: parse_digest32(&observed.manifest.tokenizer_digest)?,
+        preprocessor_digest: parse_digest32(&observed.manifest.preprocessor_digest)?,
+        quantization_digest: parse_digest32(&observed.manifest.quantization_digest)?,
+        runtime_digest: parse_digest32(&observed.manifest.runtime_digest)?,
+        device_digest: parse_digest32(&observed.manifest.device_digest)?,
+    };
+    let status = match observed.status {
+        ExecutionStatus::Succeeded => NeuronFeatureTerminalStatusV1::Succeeded,
+        ExecutionStatus::Failed => NeuronFeatureTerminalStatusV1::Failed,
+        ExecutionStatus::Cancelled => NeuronFeatureTerminalStatusV1::Cancelled,
+        ExecutionStatus::Indeterminate => NeuronFeatureTerminalStatusV1::Indeterminate,
+    };
+    build_neuron_feature_receipt_v1(
+        &control_request,
+        runtime_tuple,
+        NeuronFeatureObservationV1 {
+            encoder_digest: parse_digest32(&observed.encoder_digest)?,
+            head_digest: parse_digest32(&observed.head_digest)?,
+            drive_q24: observed.drive_q24,
+            prediction_q24: observed.prediction_q24,
+            observed_memory_bytes: observed.observed_memory_bytes,
+            transient_allocation_bytes: observed.transient_allocation_bytes,
+            queue_age_micros: observed.queue_age_micros,
+            latency_micros: observed.latency_micros,
+            status,
+        },
+    )
+    .map_err(|_| Error::FeatureContract)
 }
 
 fn parse_digest32(value: &str) -> Result<Digest32, Error> {
@@ -691,6 +893,10 @@ fn validate_neuron_feature_request(value: &NeuronFeatureRequest) -> Result<(), E
     Ok(())
 }
 
+fn neuron_q24_bytes(elements: usize) -> Option<u64> {
+    u64::try_from(elements.checked_mul(std::mem::size_of::<i64>())?).ok()
+}
+
 fn validate_neuron_feature_output(
     request: &NeuronFeatureRequest,
     value: &DriverNeuronFeatureObservation,
@@ -711,6 +917,103 @@ fn validate_neuron_feature_output(
     validate_digest(&value.head_digest, "head")?;
     Ok(())
 }
+
+/// The pre-dispatch floor already counts physical inputs and retained outputs.
+/// Row reports include outputs and distinct scratch buffers, so subtract only
+/// the output floor before adding scratch across the cohort. These reports are
+/// not measured process RSS.
+#[cfg(test)]
+fn neuron_batch_memory_fits_grant<'a>(
+    observations: impl IntoIterator<Item = &'a DriverNeuronFeatureObservation>,
+    admission_floor: u64,
+    loaded_selected_bytes: u64,
+    output_width: usize,
+    maximum_bytes: u64,
+) -> bool {
+    let Some(row_output_bytes) = output_width
+        .checked_mul(2)
+        .and_then(|elements| elements.checked_mul(std::mem::size_of::<i64>()))
+        .and_then(|bytes| u64::try_from(bytes).ok())
+    else {
+        return false;
+    };
+    let mut selected_peak = loaded_selected_bytes;
+    let mut extra_scratch = 0_u64;
+    for observation in observations {
+        selected_peak = selected_peak.max(observation.observed_memory_bytes);
+        let Some(extra) = observation
+            .transient_allocation_bytes
+            .checked_sub(row_output_bytes)
+        else {
+            return false;
+        };
+        let Some(total) = extra_scratch.checked_add(extra) else {
+            return false;
+        };
+        extra_scratch = total;
+    }
+    admission_floor
+        .checked_add(selected_peak - loaded_selected_bytes)
+        .and_then(|bytes| bytes.checked_add(extra_scratch))
+        .is_some_and(|total| total <= maximum_bytes)
+}
+
+// Keep experimental physical batch dispatch private until signed Final-use
+// authorization and an independently owned model artifact loader are wired.
+#[cfg(test)]
+#[path = "model_worker_batch.rs"]
+mod batch;
+#[cfg(test)]
+pub(crate) use batch::NeuronFeatureBatchDriver;
+#[cfg(test)]
+pub(crate) use batch::NeuronFeatureBatchItemObservationV2;
+
+#[cfg(test)]
+#[path = "model_worker_gated.rs"]
+mod gated_cpu;
+
+#[path = "model_worker_shared_v2.rs"]
+mod shared_v2;
+#[cfg(test)]
+pub(crate) use shared_v2::NeuronSharedFeatureBatchDriverV2;
+pub use shared_v2::SharedNeuronFeatureRequestV2;
+pub use shared_v2::SharedNeuronFeatureResultV2;
+pub use shared_v2::SharedNeuronFeatureResultV3;
+pub use shared_v2::canonical_shared_neuron_payload_digest_v3;
+
+/// Compatibility wrapper for the draft V2 request shape. New admissions use
+/// the V3 digest to bind the normalizer and all Cell identity fields.
+#[deprecated(note = "use canonical_shared_neuron_payload_digest_v3")]
+pub fn canonical_shared_neuron_payload_digest_v2(
+    request: &SharedNeuronFeatureRequestV2,
+) -> Result<String, Error> {
+    canonical_shared_neuron_payload_digest_v3(request)
+}
+
+#[cfg(test)]
+#[path = "model_worker_public_q24_tests.rs"]
+mod public_q24_tests;
+
+#[path = "model_worker_sequence_v3.rs"]
+mod sequence_cpu_v3;
+pub use sequence_cpu_v3::SequenceAttentionPolicyV3;
+pub use sequence_cpu_v3::SequenceBatchObservationV3;
+pub use sequence_cpu_v3::SequenceCellHeadV3;
+pub use sequence_cpu_v3::SequenceCellObservationV3;
+pub use sequence_cpu_v3::SequenceHeadBindingV3;
+pub use sequence_cpu_v3::SequenceHeadParametersV3;
+pub use sequence_cpu_v3::SequenceReadErrorV3;
+pub use sequence_cpu_v3::SequenceReadFenceV3;
+pub use sequence_cpu_v3::evaluate_sequence_heads_v3;
+
+#[path = "model_worker_stem_v4.rs"]
+mod frozen_stem_v4;
+pub use frozen_stem_v4::FrozenProjectionProfileV4;
+pub use frozen_stem_v4::FrozenQ24ProjectionStemV4;
+pub use frozen_stem_v4::StemPhysicalBatchReceiptV4;
+pub use frozen_stem_v4::StemPhysicalErrorV4;
+pub use frozen_stem_v4::StemSourceSequenceV4;
+pub use frozen_stem_v4::canonical_stem_source_digest_v4;
 
 #[cfg(test)]
 #[path = "model_worker_tests.rs"]

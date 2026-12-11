@@ -3,9 +3,8 @@ use std::collections::BTreeSet;
 use std::future::Future;
 
 use codex_hepta_contracts::Sha256Digest;
-use codex_hepta_kg::KnowledgeGenerationV2;
 use codex_hepta_kg::KnowledgeRelationQueryV2;
-use codex_hepta_kg::query_relations;
+use codex_hepta_kg::VerifiedKnowledgeGenerationV2;
 use codex_hepta_types::StableId;
 use serde::Serialize;
 use sqlx::Row;
@@ -44,9 +43,15 @@ pub const MAX_RETRIEVAL_CHANNEL_CANDIDATES: usize = 32;
 pub const MAX_RETRIEVAL_RESULTS: usize = 4;
 pub(crate) const MAX_RETRIEVAL_OWNER_CHANNELS: usize = 7;
 
+struct RetrievalGeneration {
+    verified: VerifiedKnowledgeGenerationV2,
+    // Outer None is not yet loaded; Some(None) is a legacy projection.
+    compact_supports: Option<Option<BTreeMap<String, (String, i64)>>>,
+}
+
 // Scratch space for one SQLite read transaction, never shared across requests.
-// Each selected scope/generation is materialized once across relation channels.
-type RetrievalGenerations = BTreeMap<(String, i64), KnowledgeGenerationV2>;
+// Each scope/generation and its support index are prepared once across channels.
+type RetrievalGenerations = BTreeMap<(String, i64), RetrievalGeneration>;
 
 const RRF_K: u64 = 60;
 const RRF_SCALE: u64 = 1_000_000;
@@ -212,7 +217,7 @@ impl CognitiveStore {
         Ok(citation)
     }
 
-    async fn read_citation_tx(
+    pub(crate) async fn read_citation_tx(
         &self,
         transaction: &mut Transaction<'_, Sqlite>,
         access: &CognitiveAccess,
@@ -337,16 +342,29 @@ impl CognitiveStore {
         access: &CognitiveAccess,
         scope: &CognitiveScope,
         request: &RetrievalRequest,
-    ) -> Result<(RetrievalBatch, u64), CognitiveStoreError> {
+    ) -> Result<(RetrievalBatch, u64, bool), CognitiveStoreError> {
         self.authorize(access, scope)?;
         let fts_query = self.validate_retrieval_request(access, request)?;
         let mut transaction = self.pool.begin().await.map_err(unavailable)?;
-        let mut batch = self
-            .retrieve_memory_candidates_tx(&mut transaction, access, request, &fts_query)
+        let generated = self
+            .generate_retrieval_for_scope_tx(&mut transaction, access, scope, request, &fts_query)
             .await?;
-        batch
-            .candidates
-            .retain(|candidate| candidate.memory.scope == *scope);
+        let channels_exhausted = generated.exhausted();
+        let mut candidates = self
+            .resolve_retrieval_tx(
+                &mut transaction,
+                access,
+                request,
+                generated.ranked,
+                MAX_RETRIEVAL_OWNER_CHANNELS * MAX_RETRIEVAL_CHANNEL_CANDIDATES,
+            )
+            .await?;
+        let owner_exhausted = channels_exhausted && candidates.len() <= MAX_RETRIEVAL_RESULTS;
+        candidates.truncate(MAX_RETRIEVAL_RESULTS);
+        let batch = RetrievalBatch {
+            query_sha256: Sha256Digest::for_bytes(request.query.as_bytes()),
+            candidates,
+        };
 
         let (scope_kind, workspace_sha256) = scope.database_parts();
         let memory_frontier: i64 = sqlx::query_scalar(
@@ -365,7 +383,7 @@ impl CognitiveStore {
             )
         })?;
         transaction.commit().await.map_err(unavailable)?;
-        Ok((batch, memory_frontier))
+        Ok((batch, memory_frontier, owner_exhausted))
     }
 
     async fn retrieve_memory_candidates_tx(
@@ -593,20 +611,29 @@ impl CognitiveStore {
         Ok((Some(generation), generation_sha256))
     }
 
-    async fn memory_fts_channel_tx(
+    async fn memory_fts_channel_scoped_tx(
         &self,
         transaction: &mut Transaction<'_, Sqlite>,
         access: &CognitiveAccess,
         fts_query: &str,
         now: i64,
+        exact_scope: Option<&CognitiveScope>,
     ) -> Result<ChannelOutput<MemoryKey>, CognitiveStoreError> {
+        let exact_scope_kind = exact_scope.map(|scope| scope.database_parts().0);
+        let exact_workspace = exact_scope.and_then(|scope| scope.database_parts().1);
         let rows = sqlx::query(
             "SELECT f.memory_id, f.revision FROM memory_fts f
              JOIN memory_heads h ON h.memory_id = f.memory_id AND h.revision = f.revision
              JOIN memory_revisions r ON r.memory_id = f.memory_id AND r.revision = f.revision
              WHERE memory_fts MATCH ? AND r.owner_agent_id = ?
-               AND (r.scope_kind = 'agent_private' OR
-                    (r.scope_kind = 'workspace_private' AND r.workspace_sha256 = ?))
+               AND (
+                    (? IS NULL AND (
+                        r.scope_kind = 'agent_private' OR
+                        (r.scope_kind = 'workspace_private' AND r.workspace_sha256 = ?)
+                    ))
+                    OR
+                    (? IS NOT NULL AND r.scope_kind = ? AND r.workspace_sha256 IS ?)
+               )
                AND r.verification = 'verified' AND r.lifecycle = 'active'
                AND r.valid_from_unix_seconds <= ?
                AND (r.valid_to_unix_seconds IS NULL OR ? < r.valid_to_unix_seconds)
@@ -614,7 +641,11 @@ impl CognitiveStore {
         )
         .bind(fts_query)
         .bind(self.owner_agent_id.as_str())
+        .bind(exact_scope_kind)
         .bind(access.workspace_sha256().map(Sha256Digest::as_str))
+        .bind(exact_scope_kind)
+        .bind(exact_scope_kind)
+        .bind(exact_workspace)
         .bind(now)
         .bind(now)
         .bind(channel_limit())
@@ -629,6 +660,7 @@ impl CognitiveStore {
         })
     }
 
+    #[cfg(test)]
     async fn entity_fts_channel_tx(
         &self,
         transaction: &mut Transaction<'_, Sqlite>,
@@ -636,6 +668,19 @@ impl CognitiveStore {
         fts_query: &str,
         now: i64,
     ) -> Result<ChannelOutput<EntitySeed>, CognitiveStoreError> {
+        self.entity_fts_channel_scoped_tx(transaction, access, fts_query, now, None)
+            .await
+    }
+
+    async fn entity_fts_channel_scoped_tx(
+        &self,
+        transaction: &mut Transaction<'_, Sqlite>,
+        access: &CognitiveAccess,
+        fts_query: &str,
+        now: i64,
+        exact_scope: Option<&CognitiveScope>,
+    ) -> Result<ChannelOutput<EntitySeed>, CognitiveStoreError> {
+        let exact_projection_scope = exact_scope.map(CognitiveScope::projection_key);
         let workspace_scope = access
             .workspace_sha256()
             .map(|workspace_sha256| CognitiveScope::WorkspacePrivate {
@@ -665,7 +710,11 @@ impl CognitiveStore {
                ON s.projection_scope = p.projection_scope
               AND s.generation = p.generation
              WHERE kg_revision_entity_fts MATCH ?
-               AND (p.projection_scope = 'agent_private' OR p.projection_scope = ?)
+               AND (
+                    (? IS NULL AND (p.projection_scope = 'agent_private' OR p.projection_scope = ?))
+                    OR
+                    (? IS NOT NULL AND p.projection_scope = ?)
+               )
                AND k.valid_from_unix_seconds <= ?
                AND (k.valid_to_unix_seconds IS NULL OR ? < k.valid_to_unix_seconds)
                AND r.owner_agent_id = ? AND r.verification = 'verified'
@@ -675,7 +724,10 @@ impl CognitiveStore {
                       f.memory_id, f.memory_revision, f.entity_key LIMIT ?",
         )
         .bind(fts_query)
+        .bind(exact_projection_scope.as_deref())
         .bind(workspace_scope)
+        .bind(exact_projection_scope.as_deref())
+        .bind(exact_projection_scope.as_deref())
         .bind(now)
         .bind(now)
         .bind(self.owner_agent_id.as_str())
@@ -797,18 +849,29 @@ impl CognitiveStore {
                 continue;
             };
 
-            let generation =
-                match generations.entry((seed.projection_scope.clone(), seed.generation)) {
-                    std::collections::btree_map::Entry::Vacant(entry) => entry.insert(
-                        load_canonical_generation_tx(
-                            transaction,
-                            &seed.projection_scope,
-                            seed.generation,
-                        )
-                        .await?,
-                    ),
-                    std::collections::btree_map::Entry::Occupied(entry) => entry.into_mut(),
-                };
+            let prepared = match generations.entry((seed.projection_scope.clone(), seed.generation))
+            {
+                std::collections::btree_map::Entry::Vacant(entry) => {
+                    let generation = load_canonical_generation_tx(
+                        transaction,
+                        &seed.projection_scope,
+                        seed.generation,
+                    )
+                    .await?;
+                    let verified =
+                        VerifiedKnowledgeGenerationV2::new(generation).map_err(|error| {
+                            CognitiveStoreError::Corrupt(format!(
+                                "persisted KG generation failed canonical V2 validation: {error}"
+                            ))
+                        })?;
+                    entry.insert(RetrievalGeneration {
+                        verified,
+                        compact_supports: None,
+                    })
+                }
+                std::collections::btree_map::Entry::Occupied(entry) => entry.into_mut(),
+            };
+            let generation = prepared.verified.generation();
             if generation.generation_digest.to_string() != generation_sha256.as_str() {
                 return Err(CognitiveStoreError::Corrupt(
                     "KG product query generation digest diverged from persisted semantics"
@@ -834,13 +897,12 @@ impl CognitiveStore {
                 Some(kind) => vec![crate::cognitive_kg_store::canonical_relation_kind(
                     kind.relation(),
                 )?],
-                None => generation
-                    .edges
+                None => prepared
+                    .verified
+                    .relation_kinds()
                     .iter()
-                    .map(|edge| edge.identity.relation.clone())
-                    .filter(|kind| !typed_kinds.contains(kind))
-                    .collect::<BTreeSet<_>>()
-                    .into_iter()
+                    .filter(|kind| !typed_kinds.contains(*kind))
+                    .cloned()
                     .collect(),
             };
             // An empty KG query filter means all relations; an empty generic
@@ -848,9 +910,9 @@ impl CognitiveStore {
             if relation_kinds.is_empty() {
                 continue;
             }
-            let query_result = query_relations(
-                generation,
-                KnowledgeRelationQueryV2 {
+            let query_result = prepared
+                .verified
+                .query_relations(KnowledgeRelationQueryV2 {
                     query_id: StableId::new("query:cognitive-retrieval-graph-v2").map_err(
                         |error| {
                             CognitiveStoreError::Corrupt(format!(
@@ -867,23 +929,27 @@ impl CognitiveStore {
                             "graph retrieval limit exceeds u32".to_string(),
                         )
                     })?,
-                },
-            )
-            .map_err(|error| {
-                CognitiveStoreError::Corrupt(format!(
-                    "persisted KG generation failed canonical V2 query: {error}"
-                ))
-            })?;
+                })
+                .map_err(|error| {
+                    CognitiveStoreError::Corrupt(format!(
+                        "persisted KG generation failed canonical V2 query: {error}"
+                    ))
+                })?;
             if query_result.omitted_count != 0 {
                 limit = RetrievalLimitObservation::LimitReached;
             }
 
-            let compact_supports = load_compact_edge_support_index_tx(
-                transaction,
-                &seed.projection_scope,
-                seed.generation,
-            )
-            .await?;
+            let compact_supports = match &mut prepared.compact_supports {
+                Some(index) => index,
+                unloaded @ None => unloaded.insert(
+                    load_compact_edge_support_index_tx(
+                        transaction,
+                        &seed.projection_scope,
+                        seed.generation,
+                    )
+                    .await?,
+                ),
+            };
             for edge in query_result.edges {
                 for support in edge.supports {
                     let (memory_id, revision) = if let Some(index) = compact_supports.as_ref() {
@@ -992,25 +1058,38 @@ impl CognitiveStore {
             .collect()
     }
 
-    async fn recency_channel_tx(
+    async fn recency_channel_scoped_tx(
         &self,
         transaction: &mut Transaction<'_, Sqlite>,
         workspace: Option<&str>,
         now: i64,
+        exact_scope: Option<&CognitiveScope>,
     ) -> Result<ChannelOutput<MemoryKey>, CognitiveStoreError> {
+        let exact_scope_kind = exact_scope.map(|scope| scope.database_parts().0);
+        let exact_workspace = exact_scope.and_then(|scope| scope.database_parts().1);
         let rows = sqlx::query(
             "SELECT r.memory_id, r.revision FROM memory_heads h
              JOIN memory_revisions r ON r.memory_id = h.memory_id AND r.revision = h.revision
              WHERE r.owner_agent_id = ?
-               AND (r.scope_kind = 'agent_private' OR
-                    (r.scope_kind = 'workspace_private' AND r.workspace_sha256 = ?))
+               AND (
+                    (? IS NULL AND (
+                        r.scope_kind = 'agent_private' OR
+                        (r.scope_kind = 'workspace_private' AND r.workspace_sha256 = ?)
+                    ))
+                    OR
+                    (? IS NOT NULL AND r.scope_kind = ? AND r.workspace_sha256 IS ?)
+               )
                AND r.verification = 'verified' AND r.lifecycle = 'active'
                AND r.valid_from_unix_seconds <= ?
                AND (r.valid_to_unix_seconds IS NULL OR ? < r.valid_to_unix_seconds)
              ORDER BY r.recorded_at_unix_seconds DESC, r.memory_id, r.revision LIMIT ?",
         )
         .bind(self.owner_agent_id.as_str())
+        .bind(exact_scope_kind)
         .bind(workspace)
+        .bind(exact_scope_kind)
+        .bind(exact_scope_kind)
+        .bind(exact_workspace)
         .bind(now)
         .bind(now)
         .bind(channel_limit())

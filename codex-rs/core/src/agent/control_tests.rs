@@ -67,6 +67,9 @@ use codex_thread_store::LocalThreadStoreConfig;
 use codex_thread_store::PersistContext;
 use codex_thread_store::ThreadStore;
 use codex_utils_path_uri::PathUri;
+use core_test_support::responses::mount_sse_once;
+use core_test_support::responses::sse_completed;
+use core_test_support::responses::start_mock_server;
 use core_test_support::responses::strip_response_item_ids;
 use pretty_assertions::assert_eq;
 use tempfile::TempDir;
@@ -79,12 +82,15 @@ async fn test_config_with_cli_overrides(
     mut cli_overrides: Vec<(String, TomlValue)>,
 ) -> (TempDir, Config) {
     let home = TempDir::new().expect("create temp dir");
+    let workspace = home.path().join("workspace");
+    std::fs::create_dir(&workspace).expect("create isolated agent test workspace");
     cli_overrides.push((
         "model".to_string(),
         TomlValue::String("gpt-5.5".to_string()),
     ));
     let config = ConfigBuilder::without_managed_config_for_tests()
         .codex_home(home.path().to_path_buf())
+        .fallback_cwd(Some(workspace))
         .cli_overrides(cli_overrides)
         .build()
         .await
@@ -180,6 +186,35 @@ struct AgentControlHarness {
 impl AgentControlHarness {
     async fn new() -> Self {
         let (home, config) = test_config().await;
+        Self::new_with_config(home, config).await
+    }
+
+    async fn new_with_mock_model(server: &wiremock::MockServer) -> Self {
+        let (home, mut config) = test_config().await;
+        // Input recording is local; do not make it wait on a real provider's startup prewarm.
+        config.model_provider.base_url = Some(format!("{}/v1", server.uri()));
+        config.model_provider.supports_websockets = false;
+        let _ = mount_sse_once(server, sse_completed("test-message-recorded")).await;
+        Self::new_with_config(home, config).await
+    }
+
+    async fn new_with_tree_model(
+        home: TempDir,
+        mut config: Config,
+        server: &wiremock::MockServer,
+    ) -> Self {
+        // Tree persistence needs only completed fixture prompts. An external
+        // request or a one-shot response can leave sibling turns racing cleanup.
+        config.model_provider.base_url = Some(format!("{}/v1", server.uri()));
+        config.model_provider.supports_websockets = false;
+        wiremock::Mock::given(wiremock::matchers::method("POST"))
+            .and(wiremock::matchers::path("/v1/responses"))
+            .respond_with(
+                wiremock::ResponseTemplate::new(200)
+                    .set_body_raw(sse_completed("tree-fixture-turn"), "text/event-stream"),
+            )
+            .mount(server)
+            .await;
         Self::new_with_config(home, config).await
     }
 
@@ -387,6 +422,13 @@ async fn persist_thread_for_tree_resume(thread: &Arc<CodexThread>, message: &str
         .session
         .abort_all_tasks(TurnAbortReason::Interrupted)
         .await;
+    // An existing finish/abort owner intentionally outlives ordinary abort callers.
+    // Observe its completion before writing this durable, idle-only fixture.
+    if let Some(completion) = thread.pending_admission_fence_completion() {
+        timeout(Duration::from_secs(10), completion)
+            .await
+            .expect("terminal cleanup should finish before persisting resume context");
+    }
     thread
         .inject_response_items(vec![user_message(message)])
         .await
@@ -629,7 +671,8 @@ async fn subscribe_status_updates_on_shutdown() {
 
 #[tokio::test]
 async fn send_input_submits_user_message() {
-    let harness = AgentControlHarness::new().await;
+    let server = start_mock_server().await;
+    let harness = AgentControlHarness::new_with_mock_model(&server).await;
     let (thread_id, thread) = harness.start_thread().await;
 
     let submission_id = harness
@@ -971,7 +1014,8 @@ async fn resume_agent_from_rollout_does_not_reopen_v2_descendants() {
     let (home, mut config) = test_config().await;
     let _ = config.features.enable(Feature::MultiAgentV2);
     let _ = config.features.enable(Feature::Sqlite);
-    let harness = AgentControlHarness::new_with_config(home, config).await;
+    let server = start_mock_server().await;
+    let harness = AgentControlHarness::new_with_tree_model(home, config, &server).await;
     let (parent_thread_id, parent_thread) = harness.start_thread().await;
     let worker_path = AgentPath::root().join("worker").expect("worker path");
     let worker_thread_id = harness
@@ -1089,7 +1133,8 @@ async fn resume_agent_from_rollout_does_not_reopen_v2_descendants() {
 
 #[tokio::test]
 async fn spawn_agent_creates_thread_and_sends_prompt() {
-    let harness = AgentControlHarness::new().await;
+    let server = start_mock_server().await;
+    let harness = AgentControlHarness::new_with_mock_model(&server).await;
     let thread_id = harness
         .control
         .spawn_agent(
@@ -1448,7 +1493,8 @@ async fn spawn_agent_numeric_fork_from_compacted_paginated_parent_clamps_to_prov
 #[tokio::test]
 async fn spawn_agent_can_fork_parent_thread_history_with_sanitized_items() {
     let managed_fragment = "<managed_developer_instructions>\nParent developer instructions.\n</managed_developer_instructions>";
-    let harness = AgentControlHarness::new().await;
+    let server = start_mock_server().await;
+    let harness = AgentControlHarness::new_with_mock_model(&server).await;
     let mut parent_config = harness.config.clone();
     let _ = parent_config.features.enable(Feature::MultiAgentV2);
     parent_config.developer_instructions = Some("Parent developer instructions.".to_string());
@@ -1599,27 +1645,43 @@ async fn spawn_agent_can_fork_parent_thread_history_with_sanitized_items() {
         .flush_rollout()
         .await
         .expect("parent rollout should flush");
-    let child_thread_id = harness
-        .control
-        .spawn_agent_with_metadata(
-            child_config,
-            text_input("child task"),
-            Some(SessionSource::SubAgent(SubAgentSource::ThreadSpawn {
-                parent_thread_id,
-                depth: 1,
-                agent_path: None,
-                agent_nickname: None,
-                agent_role: None,
-            })),
-            SpawnAgentOptions {
-                fork_parent_spawn_call_id: Some(parent_spawn_call_id.clone()),
-                fork_mode: Some(SpawnAgentForkMode::FullHistory),
-                ..Default::default()
-            },
-        )
+    // Inspect the completed fork before AgentControl can deliver its initial turn.
+    let child_known_threads = harness.manager.list_thread_ids().await;
+    let child_startup = harness.manager.pause_next_startup_before_delivery();
+    let child_spawn = harness.control.spawn_agent_with_metadata(
+        child_config,
+        text_input("child task"),
+        Some(SessionSource::SubAgent(SubAgentSource::ThreadSpawn {
+            parent_thread_id,
+            depth: 1,
+            agent_path: None,
+            agent_nickname: None,
+            agent_role: None,
+        })),
+        SpawnAgentOptions {
+            fork_parent_spawn_call_id: Some(parent_spawn_call_id.clone()),
+            fork_mode: Some(SpawnAgentForkMode::FullHistory),
+            ..Default::default()
+        },
+    );
+    tokio::pin!(child_spawn);
+    timeout(Duration::from_secs(5), async {
+        tokio::select! {
+            _ = &mut child_spawn => panic!("fork spawn completed before startup delivery was released"),
+            () = child_startup.wait_until_entered() => {}
+        }
+    })
+    .await
+    .expect("fork startup should reach the delivery boundary");
+    let child_started_threads = harness
+        .manager
+        .list_thread_ids()
         .await
-        .expect("forked spawn should succeed")
-        .thread_id;
+        .into_iter()
+        .filter(|thread_id| !child_known_threads.contains(thread_id))
+        .collect::<Vec<_>>();
+    assert_eq!(child_started_threads.len(), 1);
+    let child_thread_id = child_started_threads[0];
 
     let child_thread = harness
         .manager
@@ -1706,6 +1768,15 @@ async fn spawn_agent_can_fork_parent_thread_history_with_sanitized_items() {
         "full-history forked child should preserve the parent diff baseline"
     );
 
+    child_startup.release();
+    let delivered_thread_id = timeout(Duration::from_secs(5), &mut child_spawn)
+        .await
+        .expect("fork startup should finish after delivery is released")
+        .expect("forked spawn should succeed")
+        .thread_id;
+    assert_eq!(delivered_thread_id, child_thread_id);
+    wait_for_recorded_user_message(child_thread.as_ref(), "child task").await;
+
     let mut no_hint_child_config = harness.config.clone();
     let _ = no_hint_child_config.features.enable(Feature::MultiAgentV2);
     no_hint_child_config.developer_instructions = Some(String::new());
@@ -1713,27 +1784,42 @@ async fn spawn_agent_can_fork_parent_thread_history_with_sanitized_items() {
         .multi_agent_v2
         .subagent_developer_instructions = Some(String::new());
     no_hint_child_config.multi_agent_v2.subagent_usage_hint_text = Some(String::new());
-    let no_hint_child_thread_id = harness
-        .control
-        .spawn_agent_with_metadata(
-            no_hint_child_config,
-            text_input("child task without hints"),
-            Some(SessionSource::SubAgent(SubAgentSource::ThreadSpawn {
-                parent_thread_id,
-                depth: 1,
-                agent_path: None,
-                agent_nickname: None,
-                agent_role: None,
-            })),
-            SpawnAgentOptions {
-                fork_parent_spawn_call_id: Some(parent_spawn_call_id.clone()),
-                fork_mode: Some(SpawnAgentForkMode::FullHistory),
-                ..Default::default()
-            },
-        )
+    let no_hint_known_threads = harness.manager.list_thread_ids().await;
+    let no_hint_startup = harness.manager.pause_next_startup_before_delivery();
+    let no_hint_spawn = harness.control.spawn_agent_with_metadata(
+        no_hint_child_config,
+        text_input("child task without hints"),
+        Some(SessionSource::SubAgent(SubAgentSource::ThreadSpawn {
+            parent_thread_id,
+            depth: 1,
+            agent_path: None,
+            agent_nickname: None,
+            agent_role: None,
+        })),
+        SpawnAgentOptions {
+            fork_parent_spawn_call_id: Some(parent_spawn_call_id.clone()),
+            fork_mode: Some(SpawnAgentForkMode::FullHistory),
+            ..Default::default()
+        },
+    );
+    tokio::pin!(no_hint_spawn);
+    timeout(Duration::from_secs(5), async {
+        tokio::select! {
+            _ = &mut no_hint_spawn => panic!("fork spawn completed before startup delivery was released"),
+            () = no_hint_startup.wait_until_entered() => {}
+        }
+    })
+    .await
+    .expect("fork startup should reach the delivery boundary");
+    let no_hint_started_threads = harness
+        .manager
+        .list_thread_ids()
         .await
-        .expect("forked spawn should honor an empty subagent usage hint")
-        .thread_id;
+        .into_iter()
+        .filter(|thread_id| !no_hint_known_threads.contains(thread_id))
+        .collect::<Vec<_>>();
+    assert_eq!(no_hint_started_threads.len(), 1);
+    let no_hint_child_thread_id = no_hint_started_threads[0];
     let no_hint_child_thread = harness
         .manager
         .get_thread(no_hint_child_thread_id)
@@ -1771,7 +1857,14 @@ async fn spawn_agent_can_fork_parent_thread_history_with_sanitized_items() {
         "empty child developer instructions should preserve unrelated developer fragments"
     );
 
-    wait_for_recorded_user_message(child_thread.as_ref(), "child task").await;
+    no_hint_startup.release();
+    let delivered_thread_id = timeout(Duration::from_secs(5), &mut no_hint_spawn)
+        .await
+        .expect("fork startup should finish after delivery is released")
+        .expect("forked spawn should succeed")
+        .thread_id;
+    assert_eq!(delivered_thread_id, no_hint_child_thread_id);
+    wait_for_recorded_user_message(no_hint_child_thread.as_ref(), "child task without hints").await;
 
     let _ = harness
         .control
@@ -2148,7 +2241,8 @@ async fn spawn_agent_full_fork_legacy_compaction_rebuilds_child_instructions_onc
             Some("Parent developer instructions."),
         ),
     ] {
-        let harness = AgentControlHarness::new().await;
+        let model = start_mock_server().await;
+        let harness = AgentControlHarness::new_with_mock_model(&model).await;
         let mut parent_config = harness.config.clone();
         let _ = parent_config.features.enable(Feature::MultiAgentV2);
         parent_config.developer_instructions = parent_developer_instructions.map(str::to_string);
@@ -2283,14 +2377,16 @@ async fn spawn_agent_full_fork_legacy_compaction_rebuilds_child_instructions_onc
             .get_thread(child_thread_id)
             .await
             .expect("child thread should be registered");
-        while child_thread
-            .session
-            .reference_context_item()
-            .await
-            .is_none()
-        {
-            tokio::task::yield_now().await;
-        }
+        // The first turn sets its reference context before recording input.
+        wait_for_recorded_user_message(&child_thread, "child task").await;
+        assert!(
+            child_thread
+                .session
+                .reference_context_item()
+                .await
+                .is_some(),
+            "{case}: the child must have rebuilt its reference context"
+        );
         let history = child_thread.session.clone_history().await;
         let mut instruction_count = 0;
         let mut managed_instructions = Vec::new();
@@ -2458,27 +2554,43 @@ async fn spawn_agent_fork_last_n_turns_keeps_only_recent_turns() {
         .await
         .expect("parent rollout should flush");
 
-    let child_thread_id = harness
-        .control
-        .spawn_agent_with_metadata(
-            harness.config.clone(),
-            text_input("child task"),
-            Some(SessionSource::SubAgent(SubAgentSource::ThreadSpawn {
-                parent_thread_id,
-                depth: 1,
-                agent_path: None,
-                agent_nickname: None,
-                agent_role: None,
-            })),
-            SpawnAgentOptions {
-                fork_parent_spawn_call_id: Some(parent_spawn_call_id.clone()),
-                fork_mode: Some(SpawnAgentForkMode::LastNTurns(2)),
-                ..Default::default()
-            },
-        )
+    // The fork baseline precedes the first child turn rebuilding its context.
+    let child_known_threads = harness.manager.list_thread_ids().await;
+    let child_startup = harness.manager.pause_next_startup_before_delivery();
+    let child_spawn = harness.control.spawn_agent_with_metadata(
+        harness.config.clone(),
+        text_input("child task"),
+        Some(SessionSource::SubAgent(SubAgentSource::ThreadSpawn {
+            parent_thread_id,
+            depth: 1,
+            agent_path: None,
+            agent_nickname: None,
+            agent_role: None,
+        })),
+        SpawnAgentOptions {
+            fork_parent_spawn_call_id: Some(parent_spawn_call_id.clone()),
+            fork_mode: Some(SpawnAgentForkMode::LastNTurns(2)),
+            ..Default::default()
+        },
+    );
+    tokio::pin!(child_spawn);
+    timeout(Duration::from_secs(5), async {
+        tokio::select! {
+            _ = &mut child_spawn => panic!("fork spawn completed before startup delivery was released"),
+            () = child_startup.wait_until_entered() => {}
+        }
+    })
+    .await
+    .expect("fork startup should reach the delivery boundary");
+    let child_started_threads = harness
+        .manager
+        .list_thread_ids()
         .await
-        .expect("forked spawn should keep only the last two turns")
-        .thread_id;
+        .into_iter()
+        .filter(|thread_id| !child_known_threads.contains(thread_id))
+        .collect::<Vec<_>>();
+    assert_eq!(child_started_threads.len(), 1);
+    let child_thread_id = child_started_threads[0];
 
     let child_thread = harness
         .manager
@@ -2511,6 +2623,15 @@ async fn spawn_agent_fork_last_n_turns_keeps_only_recent_turns() {
             .is_none(),
         "last-N forked child should rebuild context after truncating the cached prefix"
     );
+
+    child_startup.release();
+    let delivered_thread_id = timeout(Duration::from_secs(5), &mut child_spawn)
+        .await
+        .expect("fork startup should finish after delivery is released")
+        .expect("forked spawn should succeed")
+        .thread_id;
+    assert_eq!(delivered_thread_id, child_thread_id);
+    wait_for_recorded_user_message(child_thread.as_ref(), "child task").await;
 
     let _ = harness
         .control
@@ -3595,7 +3716,8 @@ async fn resume_thread_subagent_restores_stored_metadata() {
 
 #[tokio::test]
 async fn resume_agent_from_rollout_reads_archived_rollout_path() {
-    let harness = AgentControlHarness::new().await;
+    let server = start_mock_server().await;
+    let harness = AgentControlHarness::new_with_mock_model(&server).await;
     let child_thread_id = harness
         .control
         .spawn_agent(
@@ -3644,7 +3766,9 @@ async fn resume_agent_from_rollout_reads_archived_rollout_path() {
 
 #[tokio::test]
 async fn resume_agent_from_paginated_rollout_loads_model_context() {
-    let harness = AgentControlHarness::new().await;
+    let server = start_mock_server().await;
+    let (home, config) = test_config().await;
+    let harness = AgentControlHarness::new_with_tree_model(home, config, &server).await;
     let (parent_thread_id, parent_thread) = harness.start_paginated_thread().await;
     let child_thread_id = harness
         .spawn_anonymous_child(
@@ -3703,7 +3827,9 @@ async fn resume_agent_from_paginated_rollout_loads_model_context() {
 
 #[tokio::test]
 async fn list_agent_subtree_thread_ids_includes_anonymous_and_closed_descendants() {
-    let harness = AgentControlHarness::new().await;
+    let server = start_mock_server().await;
+    let (home, config) = test_config().await;
+    let harness = AgentControlHarness::new_with_tree_model(home, config, &server).await;
     let (parent_thread_id, _parent_thread) = harness.start_thread().await;
     let worker_path = AgentPath::root().join("worker").expect("worker path");
     let reviewer_path = AgentPath::root().join("reviewer").expect("reviewer path");
@@ -3788,11 +3914,15 @@ async fn list_agent_subtree_thread_ids_includes_anonymous_and_closed_descendants
         .await
         .expect("reviewer spawn should succeed");
 
-    let _ = harness
-        .control
-        .shutdown_live_agent(no_path_grandchild_thread_id)
-        .await
-        .expect("no-path grandchild shutdown should succeed");
+    timeout(
+        Duration::from_secs(15),
+        harness
+            .control
+            .shutdown_live_agent(no_path_grandchild_thread_id),
+    )
+    .await
+    .expect("no-path grandchild shutdown should finish")
+    .expect("no-path grandchild shutdown should succeed");
 
     let mut worker_subtree_thread_ids = harness
         .manager
@@ -3889,7 +4019,9 @@ async fn list_agent_subtree_thread_ids_finds_live_descendants_of_unloaded_root()
 
 #[tokio::test]
 async fn shutdown_agent_tree_closes_live_descendants() {
-    let harness = AgentControlHarness::new().await;
+    let server = start_mock_server().await;
+    let (home, config) = test_config().await;
+    let harness = AgentControlHarness::new_with_tree_model(home, config, &server).await;
     let (parent_thread_id, _parent_thread) = harness.start_thread().await;
 
     let child_thread_id = harness
@@ -3933,6 +4065,8 @@ async fn shutdown_agent_tree_closes_live_descendants() {
         .get_thread(grandchild_thread_id)
         .await
         .expect("grandchild thread should exist");
+    wait_for_recorded_user_message(&child_thread, "hello child").await;
+    wait_for_recorded_user_message(&grandchild_thread, "hello grandchild").await;
     persist_thread_for_tree_resume(&child_thread, "child persisted").await;
     persist_thread_for_tree_resume(&grandchild_thread, "grandchild persisted").await;
     wait_for_live_thread_spawn_children(&harness.control, parent_thread_id, &[child_thread_id])
@@ -4018,6 +4152,8 @@ async fn shutdown_agent_tree_closes_descendants_when_started_at_child() {
         .get_thread(grandchild_thread_id)
         .await
         .expect("grandchild thread should exist");
+    wait_for_recorded_user_message(&child_thread, "hello child").await;
+    wait_for_recorded_user_message(&grandchild_thread, "hello grandchild").await;
     persist_thread_for_tree_resume(&child_thread, "child persisted").await;
     persist_thread_for_tree_resume(&grandchild_thread, "grandchild persisted").await;
     wait_for_live_thread_spawn_children(&harness.control, parent_thread_id, &[child_thread_id])
@@ -4065,7 +4201,9 @@ async fn shutdown_agent_tree_closes_descendants_when_started_at_child() {
 
 #[tokio::test]
 async fn resume_agent_from_rollout_does_not_reopen_closed_descendants() {
-    let harness = AgentControlHarness::new().await;
+    let server = start_mock_server().await;
+    let (home, config) = test_config().await;
+    let harness = AgentControlHarness::new_with_tree_model(home, config, &server).await;
     let (parent_thread_id, parent_thread) = harness.start_thread().await;
 
     let child_thread_id = harness
@@ -4110,6 +4248,8 @@ async fn resume_agent_from_rollout_does_not_reopen_closed_descendants() {
         .await
         .expect("grandchild thread should exist");
     persist_thread_for_tree_resume(&parent_thread, "parent persisted").await;
+    wait_for_recorded_user_message(&child_thread, "hello child").await;
+    wait_for_recorded_user_message(&grandchild_thread, "hello grandchild").await;
     persist_thread_for_tree_resume(&child_thread, "child persisted").await;
     persist_thread_for_tree_resume(&grandchild_thread, "grandchild persisted").await;
     wait_for_live_thread_spawn_children(&harness.control, parent_thread_id, &[child_thread_id])
@@ -4160,7 +4300,9 @@ async fn resume_agent_from_rollout_does_not_reopen_closed_descendants() {
 
 #[tokio::test]
 async fn resume_closed_child_reopens_open_descendants() {
-    let harness = AgentControlHarness::new().await;
+    let server = start_mock_server().await;
+    let (home, config) = test_config().await;
+    let harness = AgentControlHarness::new_with_tree_model(home, config, &server).await;
     let (parent_thread_id, parent_thread) = harness.start_thread().await;
 
     let child_thread_id = harness
@@ -4205,6 +4347,8 @@ async fn resume_closed_child_reopens_open_descendants() {
         .await
         .expect("grandchild thread should exist");
     persist_thread_for_tree_resume(&parent_thread, "parent persisted").await;
+    wait_for_recorded_user_message(&child_thread, "hello child").await;
+    wait_for_recorded_user_message(&grandchild_thread, "hello grandchild").await;
     persist_thread_for_tree_resume(&child_thread, "child persisted").await;
     persist_thread_for_tree_resume(&grandchild_thread, "grandchild persisted").await;
     wait_for_live_thread_spawn_children(&harness.control, parent_thread_id, &[child_thread_id])
@@ -4302,6 +4446,8 @@ async fn resume_agent_from_rollout_reopens_open_descendants_after_manager_shutdo
         .await
         .expect("grandchild thread should exist");
     persist_thread_for_tree_resume(&parent_thread, "parent persisted").await;
+    wait_for_recorded_user_message(&child_thread, "hello child").await;
+    wait_for_recorded_user_message(&grandchild_thread, "hello grandchild").await;
     persist_thread_for_tree_resume(&child_thread, "child persisted").await;
     persist_thread_for_tree_resume(&grandchild_thread, "grandchild persisted").await;
     wait_for_live_thread_spawn_children(&harness.control, parent_thread_id, &[child_thread_id])
@@ -4348,7 +4494,9 @@ async fn resume_agent_from_rollout_reopens_open_descendants_after_manager_shutdo
 
 #[tokio::test]
 async fn resume_agent_from_rollout_uses_edge_data_when_descendant_metadata_source_is_stale() {
-    let harness = AgentControlHarness::new().await;
+    let server = start_mock_server().await;
+    let harness = AgentControlHarness::new_with_mock_model(&server).await;
+    let _ = mount_sse_once(&server, sse_completed("grandchild-turn-recorded")).await;
     let (parent_thread_id, parent_thread) = harness.start_thread().await;
 
     let child_thread_id = harness
@@ -4393,6 +4541,8 @@ async fn resume_agent_from_rollout_uses_edge_data_when_descendant_metadata_sourc
         .await
         .expect("grandchild thread should exist");
     persist_thread_for_tree_resume(&parent_thread, "parent persisted").await;
+    wait_for_recorded_user_message(&child_thread, "hello child").await;
+    wait_for_recorded_user_message(&grandchild_thread, "hello grandchild").await;
     persist_thread_for_tree_resume(&child_thread, "child persisted").await;
     persist_thread_for_tree_resume(&grandchild_thread, "grandchild persisted").await;
     wait_for_live_thread_spawn_children(&harness.control, parent_thread_id, &[child_thread_id])
@@ -4524,6 +4674,8 @@ async fn resume_agent_from_rollout_skips_descendants_when_parent_resume_fails() 
         .await
         .expect("grandchild thread should exist");
     persist_thread_for_tree_resume(&parent_thread, "parent persisted").await;
+    wait_for_recorded_user_message(&child_thread, "hello child").await;
+    wait_for_recorded_user_message(&grandchild_thread, "hello grandchild").await;
     persist_thread_for_tree_resume(&child_thread, "child persisted").await;
     persist_thread_for_tree_resume(&grandchild_thread, "grandchild persisted").await;
     wait_for_live_thread_spawn_children(&harness.control, parent_thread_id, &[child_thread_id])

@@ -12,6 +12,10 @@ use tokio::io::unix::AsyncFd;
 use tokio::sync::mpsc;
 use tokio::task::JoinHandle;
 
+#[cfg(all(test, target_os = "linux"))]
+#[path = "unix_io_tests.rs"]
+mod tests;
+
 pub(crate) enum StdinCloseBehavior {
     SendEof,
     NoEof,
@@ -35,8 +39,12 @@ impl PtyIo {
         // Async tasks can be aborted even when a detached child keeps the PTY open
         // or the output channel is full; blocking read/send tasks cannot.
         // AsyncFd panics if the current runtime has no I/O driver.
-        let fd = std::panic::catch_unwind(move || AsyncFd::new(File::from(fd)))
-            .map_err(|_| io::Error::other("PTY I/O requires a Tokio runtime with I/O enabled"))??;
+        let fd = std::panic::catch_unwind(move || {
+            // SAFETY: this owned duplicate remains valid and is never replaced
+            // or closed while the AsyncFd (including its Arc users) owns it.
+            unsafe { AsyncFd::register(File::from(fd)) }
+        })
+        .map_err(|_| io::Error::other("PTY I/O requires a Tokio runtime with I/O enabled"))??;
         Ok(Self { fd: Arc::new(fd) })
     }
 
@@ -95,14 +103,20 @@ impl PtyIo {
 
 async fn write_all(fd: &AsyncFd<File>, mut bytes: &[u8]) -> io::Result<()> {
     while !bytes.is_empty() {
-        match fd
-            .async_io(Interest::WRITABLE, |mut file| file.write(bytes))
-            .await
-        {
-            Ok(0) => return Err(io::ErrorKind::WriteZero.into()),
-            Ok(count) => bytes = &bytes[count..],
-            Err(err) if err.kind() == io::ErrorKind::Interrupted => continue,
-            Err(err) => return Err(err),
+        let write = fd
+            .writable()
+            .await?
+            .try_io(|inner| inner.get_ref().write(bytes));
+        match write {
+            Ok(Ok(0)) => return Err(io::ErrorKind::WriteZero.into()),
+            Ok(Ok(count)) => {
+                bytes = &bytes[count..];
+                tokio::task::consume_budget().await;
+            }
+            Ok(Err(err)) if err.kind() != io::ErrorKind::Interrupted => return Err(err),
+            // A hung-up PTY can report writable continuously while write returns EAGAIN.
+            // Yield between retries so dropping the process can abort this task.
+            _ => tokio::task::yield_now().await,
         }
     }
     Ok(())

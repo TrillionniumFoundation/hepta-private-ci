@@ -444,6 +444,97 @@ fn adversarial_mixed_delta_matches_full_rebuild_canonically() {
 }
 
 #[test]
+fn bounded_query_clones_only_selected_edges_and_counts_every_omission() {
+    let graph = build_complete_generation(
+        generation(1),
+        input(
+            vec![
+                node("a", "a"),
+                node("b", "b"),
+                node("c", "c"),
+                node("d", "d"),
+            ],
+            vec![
+                edge("a", "b", KnowledgeRelationKindV2::Causes, "edge-ab"),
+                edge("a", "c", KnowledgeRelationKindV2::Causes, "edge-ac"),
+                edge("a", "d", KnowledgeRelationKindV2::Causes, "edge-ad"),
+            ],
+        ),
+    )
+    .unwrap_or_else(|error| panic!("valid graph: {error}"));
+    let query = KnowledgeRelationQueryV2 {
+        query_id: id("query:bounded-copy"),
+        generation_digest: graph.generation_digest,
+        seed_node_ids: vec![id("node:a")],
+        relation_kinds: vec![KnowledgeRelationKindV2::Causes],
+        valid_at_unix_seconds: None,
+        maximum_edges: 1,
+    };
+
+    let (measured, work) = query_relations_with_work(&graph, query.clone())
+        .unwrap_or_else(|error| panic!("valid measured query: {error}"));
+    let ordinary = query_relations(&graph, query)
+        .unwrap_or_else(|error| panic!("valid ordinary query: {error}"));
+
+    assert_eq!(measured, ordinary);
+    assert_eq!(measured.edges, graph.edges[..1]);
+    assert_eq!(measured.omitted_count, 2);
+    assert_eq!(work.validated_nodes, 4);
+    assert_eq!(work.validated_edges, 3);
+    assert_eq!(work.validated_supports, 7);
+    assert_eq!(work.relation_edges_scanned, 3);
+    assert_eq!(work.matching_edges, 3);
+    assert_eq!(work.selected_edges_cloned, 1);
+    assert_eq!(work.selected_supports_cloned, 1);
+    assert_eq!(work.omitted_edges, 2);
+}
+
+#[test]
+fn bounded_temporal_query_counts_only_visible_omissions() {
+    let mut ended = edge("a", "c", KnowledgeRelationKindV2::Causes, "ended");
+    ended.supports[0].valid_to_unix_seconds = Some(200);
+    let graph = build_complete_generation(
+        generation(1),
+        input(
+            vec![
+                node("a", "a"),
+                node("b", "b"),
+                node("c", "c"),
+                node("d", "d"),
+            ],
+            vec![
+                edge("a", "b", KnowledgeRelationKindV2::Causes, "edge-ab"),
+                ended,
+                edge("a", "d", KnowledgeRelationKindV2::Causes, "edge-ad"),
+            ],
+        ),
+    )
+    .unwrap_or_else(|error| panic!("valid timed graph: {error}"));
+    let query = KnowledgeRelationQueryV2 {
+        query_id: id("query:bounded-timed"),
+        generation_digest: graph.generation_digest,
+        seed_node_ids: vec![id("node:a")],
+        relation_kinds: vec![KnowledgeRelationKindV2::Causes],
+        valid_at_unix_seconds: Some(200),
+        maximum_edges: 1,
+    };
+    let (measured, work) = query_relations_with_work(&graph, query.clone())
+        .unwrap_or_else(|error| panic!("valid measured timed query: {error}"));
+    let ordinary = query_relations(&graph, query)
+        .unwrap_or_else(|error| panic!("valid ordinary timed query: {error}"));
+
+    assert_eq!(ordinary, measured);
+    assert_eq!(measured.edges, graph.edges[..1]);
+    assert_eq!(measured.omitted_count, 1);
+    assert_eq!(work.relation_edges_scanned, 3);
+    assert_eq!(work.relation_supports_inspected, 3);
+    assert_eq!(work.matching_edges, 2);
+    assert_eq!(work.selected_edges_cloned, 1);
+    assert_eq!(work.selected_supports_cloned, 1);
+    assert_eq!(work.omitted_edges, 1);
+}
+
+#[test]
 fn query_result_digest_binds_complete_request_even_when_edges_match() {
     let graph = build_complete_generation(
         generation(1),
@@ -484,4 +575,258 @@ fn query_result_digest_binds_complete_request_even_when_edges_match() {
         assert_ne!(baseline.request_digest, changed.request_digest);
         assert_ne!(baseline.result_digest, changed.result_digest);
     }
+}
+
+#[test]
+fn generation_validation_rejects_conflicting_support_identity_with_valid_digest() {
+    for on_edge in [false, true] {
+        let mut graph = build_complete_generation(
+            generation(1),
+            input(
+                vec![node("a", "a"), node("b", "b")],
+                vec![edge("a", "b", KnowledgeRelationKindV2::Supports, "ab")],
+            ),
+        )
+        .expect("canonical graph with one support per node and edge");
+        let supports = if on_edge {
+            &mut graph.edges[0].supports
+        } else {
+            &mut graph.nodes[0].supports
+        };
+        let mut conflicting = supports[0].clone();
+        conflicting.source_fact_digest = digest("different-fact-with-the-same-source-revision");
+        supports.push(conflicting);
+        supports.sort();
+        graph.generation_digest = compute_generation_digest(&graph);
+        assert_eq!(
+            graph.validate(),
+            Err(KnowledgeGenerationErrorV2::DuplicateSupport),
+        );
+    }
+}
+
+#[test]
+fn generation_validation_rejects_reordered_nodes_and_edges_with_valid_digest() {
+    let canonical = build_complete_generation(
+        generation(1),
+        input(
+            vec![node("a", "a"), node("b", "b")],
+            vec![
+                edge("a", "b", KnowledgeRelationKindV2::Supports, "ab"),
+                edge("b", "a", KnowledgeRelationKindV2::Contradicts, "ba"),
+            ],
+        ),
+    )
+    .expect("canonical graph");
+    let mut unordered_nodes = canonical.clone();
+    unordered_nodes.nodes.reverse();
+    unordered_nodes.generation_digest = compute_generation_digest(&unordered_nodes);
+    assert_eq!(
+        unordered_nodes.validate(),
+        Err(KnowledgeGenerationErrorV2::NonCanonicalNodeOrder),
+    );
+
+    let mut unordered_edges = canonical;
+    unordered_edges.edges.reverse();
+    unordered_edges.generation_digest = compute_generation_digest(&unordered_edges);
+    assert_eq!(
+        unordered_edges.validate(),
+        Err(KnowledgeGenerationErrorV2::NonCanonicalEdgeOrder),
+    );
+}
+
+#[test]
+fn complete_source_cut_can_revoke_an_endpoint_and_its_last_edge_support_together() {
+    let mut revoked_node = node("b", "b");
+    revoked_node.supports[0].tombstoned = true;
+    let mut revoked_edge = edge("a", "b", KnowledgeRelationKindV2::Supports, "ab");
+    let active_node = node("a", "a");
+    assert_eq!(
+        build_complete_generation(
+            generation(1),
+            input(
+                vec![active_node.clone(), revoked_node.clone()],
+                vec![revoked_edge.clone()]
+            ),
+        ),
+        Err(KnowledgeGenerationErrorV2::UnknownEdgeNode),
+    );
+    revoked_edge.supports[0].tombstoned = true;
+    let expected =
+        build_complete_generation(generation(1), input(vec![active_node.clone()], Vec::new()))
+            .expect("graph after the two removals");
+    assert_eq!(
+        build_complete_generation(
+            generation(1),
+            input(vec![active_node, revoked_node], vec![revoked_edge]),
+        ),
+        Ok(expected),
+    );
+}
+
+#[test]
+fn indexed_relation_queries_preserve_full_scan_receipts_and_request_errors() {
+    let mut time_scoped = node("b", "b");
+    time_scoped.supports[0].valid_from_unix_seconds = Some(10);
+    time_scoped.supports[0].valid_to_unix_seconds = Some(20);
+    let mut support_edge = edge("a", "b", KnowledgeRelationKindV2::Supports, "ab");
+    support_edge.supports[0].valid_from_unix_seconds = Some(5);
+    support_edge.supports[0].valid_to_unix_seconds = Some(15);
+    let mut later_support = support("ab-later", /*tombstoned*/ false);
+    later_support.valid_from_unix_seconds = Some(15);
+    later_support.valid_to_unix_seconds = Some(25);
+    support_edge.supports.push(later_support);
+    let graph = build_complete_generation(
+        generation(1),
+        input(
+            vec![node("a", "a"), time_scoped, node("c", "c")],
+            vec![
+                support_edge,
+                edge("a", "a", KnowledgeRelationKindV2::Contradicts, "aa"),
+                edge("c", "b", KnowledgeRelationKindV2::Causes, "cb"),
+            ],
+        ),
+    )
+    .expect("canonical graph for temporal queries on incident and self-loop edges");
+    let indexed = VerifiedKnowledgeGenerationV2::new(graph.clone()).expect("verified index");
+
+    for at in [
+        None,
+        Some(9),
+        Some(10),
+        Some(14),
+        Some(15),
+        Some(20),
+        Some(25),
+    ] {
+        for seeds in [
+            vec![],
+            vec![id("node:a")],
+            vec![id("node:a"), id("node:b")],
+            vec![id("node:missing")],
+            vec![id("node:b"), id("node:b")],
+        ] {
+            for kinds in [
+                vec![],
+                vec![KnowledgeRelationKindV2::Supports],
+                vec![KnowledgeRelationKindV2::Causes; 2],
+            ] {
+                for maximum_edges in [0, 1, 2, 8] {
+                    let query = KnowledgeRelationQueryV2 {
+                        query_id: id("query:indexed-parity"),
+                        generation_digest: graph.generation_digest,
+                        seed_node_ids: seeds.clone(),
+                        relation_kinds: kinds.clone(),
+                        valid_at_unix_seconds: at,
+                        maximum_edges,
+                    };
+                    assert_eq!(
+                        indexed.query_relations(query.clone()),
+                        query_relations(&graph, query)
+                    );
+                }
+            }
+        }
+    }
+
+    let mut tampered = graph;
+    tampered.nodes[0].payload_digest = digest("different-payload");
+    assert!(matches!(
+        VerifiedKnowledgeGenerationV2::new(tampered),
+        Err(KnowledgeGenerationErrorV2::DigestMismatch("generation"))
+    ));
+}
+
+#[test]
+fn sparse_indexed_queries_only_inspect_incident_edges_and_their_endpoints() {
+    let nodes = (0..128)
+        .map(|index| node(&format!("n{index:03}"), "payload"))
+        .collect();
+    let edges = (0..127)
+        .map(|index| {
+            edge(
+                &format!("n{index:03}"),
+                &format!("n{:03}", index + 1),
+                KnowledgeRelationKindV2::Supports,
+                &format!("e{index:03}"),
+            )
+        })
+        .collect();
+    let graph = build_complete_generation(generation(1), input(nodes, edges))
+        .expect("chain with two incident edges at the selected seed");
+    let indexed = VerifiedKnowledgeGenerationV2::new(graph.clone()).expect("verified index");
+    let query = KnowledgeRelationQueryV2 {
+        query_id: id("query:sparse-indexed"),
+        generation_digest: graph.generation_digest,
+        seed_node_ids: vec![id("node:n064")],
+        relation_kinds: vec![],
+        valid_at_unix_seconds: Some(10),
+        maximum_edges: 1,
+    };
+    let reference = query_relations(&graph, query.clone()).expect("full-scan receipt");
+    let (observed, work) = indexed
+        .query_relations_with_work(query)
+        .expect("indexed receipt");
+    assert_eq!(observed, reference);
+    assert_eq!(
+        (
+            work.validated_nodes,
+            work.validated_edges,
+            work.validated_supports
+        ),
+        (0, 0, 0)
+    );
+    assert_eq!(
+        (
+            work.relation_edges_scanned,
+            work.visibility_nodes_scanned,
+            work.omitted_edges
+        ),
+        (2, 3, 1)
+    );
+}
+
+#[test]
+fn generation_query_and_publication_keep_v2_digest_bytes() {
+    let relation = KnowledgeRelationKindV2::Custom(id("relation:custom"));
+    let mut a = node("a", "a-v1");
+    a.supports[0].valid_from_unix_seconds = Some(-2);
+    a.supports[0].valid_to_unix_seconds = Some(3);
+    let graph = build_complete_generation(
+        generation(1),
+        input(
+            vec![node("b", "b-v1"), a],
+            vec![edge("a", "b", relation.clone(), "edge-ab-v1")],
+        ),
+    )
+    .expect("valid generation");
+    let publication = publish_generation(None, &graph).expect("valid publication");
+    let result = query_relations(
+        &graph,
+        KnowledgeRelationQueryV2 {
+            query_id: id("query:persisted-receipt"),
+            generation_digest: graph.generation_digest,
+            seed_node_ids: vec![id("node:a")],
+            relation_kinds: vec![relation],
+            valid_at_unix_seconds: Some(1),
+            maximum_edges: 4,
+        },
+    )
+    .expect("valid query");
+    assert_eq!(result.edges.len(), 1);
+    assert_eq!(
+        [
+            graph.generation_digest,
+            publication.publication_digest,
+            result.request_digest,
+            result.result_digest,
+        ]
+        .map(|digest| digest.to_string()),
+        [
+            "ac5a5151e445dd01fa084cca226b535face4c58f54360e7bd6e15666dafef011",
+            "92e8b3fc5bf7376940f34760ca6ecd6fc1041f45fb13877c5044ffc2c0de722c",
+            "49f1cdb5948ec8afd976cfe5c8d6b30eed99a3512e020675e2c18f562e3c7b31",
+            "9ca353c0c6b5e2e1851c8bc4357118c6937356bc2842c0bedcd5c127a3c525a1",
+        ],
+    );
 }

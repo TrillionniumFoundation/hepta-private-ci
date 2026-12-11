@@ -82,6 +82,13 @@ def build_package_dir(
             is_windows=True,
         )
 
+    if inputs.codex_fs_helper_bin is not None:
+        copy_executable(
+            inputs.codex_fs_helper_bin,
+            resources_dir / "codex-fs-helper.exe",
+            is_windows=True,
+        )
+
     metadata = {
         "layoutVersion": LAYOUT_VERSION,
         "version": version,
@@ -154,6 +161,7 @@ def validate_package_dir(
             [
                 Path("codex-resources") / "codex-command-runner.exe",
                 Path("codex-resources") / "codex-windows-sandbox-setup.exe",
+                Path("codex-resources") / "codex-fs-helper.exe",
             ]
         )
 

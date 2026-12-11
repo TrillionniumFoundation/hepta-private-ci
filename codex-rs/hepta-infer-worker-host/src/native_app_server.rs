@@ -71,10 +71,44 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use codex_utils_absolute_path::AbsolutePathBuf;
 
+#[path = "native_turn_capture.rs"]
+mod capture;
 #[path = "native_run_control.rs"]
 mod control;
+pub use capture::NativeObservedTurnV1;
+pub use capture::NativeTurnCaptureCapacityV1;
+pub use capture::NativeTurnObservationOwnerV1;
+use capture::PendingNativeTurn;
 pub use control::NativeAdmission;
 pub use control::NativeIntelligenceRunBinding;
+
+#[path = "native_terminal_learning.rs"]
+mod learning;
+pub use learning::NativeIntelligenceLearningRunV1;
+pub use learning::NativeLearningCaptureV1;
+pub use learning::NativeLearningRunOutputV1;
+pub use learning::NativeTerminalLearningV1;
+pub use learning::NativeTerminalObserverV1;
+#[path = "native_terminal_observer_wire.rs"]
+mod observer_wire;
+pub use observer_wire::NATIVE_OBSERVER_SCHEMA_V1;
+pub use observer_wire::NativeObserverOperationV1;
+pub use observer_wire::NativeObserverPayloadV1;
+pub use observer_wire::NativeObserverRequestV1;
+pub use observer_wire::NativeObserverResponseStateV1;
+pub use observer_wire::NativeObserverResponseV1;
+
+#[path = "native_terminal_observer_transport.rs"]
+mod observer_transport;
+pub use observer_transport::UnixNativeObserverConfigV1;
+pub use observer_transport::UnixNativeTerminalObserverV1;
+
+#[path = "native_terminal_durable_learning.rs"]
+mod durable_learning;
+pub use durable_learning::NativeDurableCaptureV1;
+pub use durable_learning::NativeDurableLearningRunOutputV1;
+pub use durable_learning::NativeDurableTerminalLearningV1;
+
 use tokio::time::Instant;
 use tokio::time::timeout;
 use tokio::time::timeout_at;
@@ -82,11 +116,32 @@ use tokio_util::sync::CancellationToken;
 
 const MAX_PROMPT_BYTES: usize = 32 * 1024;
 const MAX_OUTPUT_BYTES: usize = 1024 * 1024;
+const MAX_STOP_REASON_BYTES: usize = 4096;
 const RPC_TIMEOUT: Duration = Duration::from_secs(5);
 const INTERRUPT_GRACE: Duration = Duration::from_secs(3);
 const TURN_START_RECONCILE_GRACE: Duration = Duration::from_secs(2);
 const LOCAL_CANCELLED: &str = "cancelled";
 const LOCAL_DEADLINE_ELAPSED: &str = "deadline elapsed";
+
+fn truncate_utf8(value: &str, maximum_bytes: usize) -> &str {
+    let mut end = value.len().min(maximum_bytes);
+    while !value.is_char_boundary(end) {
+        end -= 1;
+    }
+    &value[..end]
+}
+
+fn append_stop_reason(existing: Option<String>, note: String) -> String {
+    let Some(existing) = existing.filter(|reason| !reason.is_empty()) else {
+        return truncate_utf8(&note, MAX_STOP_REASON_BYTES).to_string();
+    };
+    let note = truncate_utf8(&note, MAX_STOP_REASON_BYTES.saturating_sub(2));
+    let existing = truncate_utf8(
+        &existing,
+        MAX_STOP_REASON_BYTES.saturating_sub(note.len() + 2),
+    );
+    format!("{existing}; {note}")
+}
 
 #[cfg(test)]
 struct FinalRevalidationTestHook {
@@ -146,6 +201,7 @@ pub struct NativeWorkerConfig {
 pub struct AppServerModelDriver {
     config: NativeWorkerConfig,
     turn_start_authorizer: Option<Arc<dyn TurnStartAuthorizer>>,
+    observation_owner: Option<Arc<NativeTurnObservationOwnerV1>>,
 }
 
 #[derive(Clone)]
@@ -168,6 +224,7 @@ impl AppServerModelDriver {
         Ok(Self {
             config,
             turn_start_authorizer: None,
+            observation_owner: None,
         })
     }
 
@@ -176,6 +233,16 @@ impl AppServerModelDriver {
     pub fn with_turn_start_authorizer(mut self, authorizer: Arc<dyn TurnStartAuthorizer>) -> Self {
         self.turn_start_authorizer = Some(authorizer);
         self
+    }
+
+    /// Explicit local capture only; it grants no training/sharing permission.
+    pub fn with_observation_owner(
+        mut self,
+        owner: Arc<NativeTurnObservationOwnerV1>,
+    ) -> Result<Self> {
+        owner.require_config(&self.config)?;
+        self.observation_owner = Some(owner);
+        Ok(self)
     }
 
     /// Reconcile a previously prepared/dispatched operation without issuing a
@@ -405,6 +472,7 @@ impl AppServerModelDriver {
                     .to_string(),
             ),
         };
+        retain_reconciled_native_facts(&mut output, record.observation.as_ref());
         let _ =
             verify_owner_health(&mut output, owner.health(), Instant::now() + RPC_TIMEOUT).await;
         downgrade_for_owner_loss(&mut output);
@@ -422,6 +490,7 @@ impl AppServerModelDriver {
         context_query: Option<String>,
         intelligence: Option<&NativeIntelligenceRunBinding>,
         cancellation: &CancellationToken,
+        pending_capture: &mut Option<PendingNativeTurn>,
     ) -> Result<NativeRunOutput> {
         if prompt.is_empty() || prompt.len() > MAX_PROMPT_BYTES {
             return Err("prompt must contain 1..32768 bytes".into());
@@ -449,10 +518,11 @@ impl AppServerModelDriver {
                 );
             }
         }
-        let mut intelligence_revision = match intelligence {
+        let intelligence_handoff = match intelligence {
             Some(binding) => Some(require_intelligence_handoff(&owner, binding).await?),
             None => None,
         };
+        let mut intelligence_revision = intelligence_handoff.map(|handoff| handoff.revision);
         let ingress = owner.session_ingress().await?;
         let ingress_socket_path = ingress.socket_path;
         let socket_path = AbsolutePathBuf::from_absolute_path(ingress_socket_path.clone())?;
@@ -542,10 +612,10 @@ impl AppServerModelDriver {
             return Err("cancelled before model dispatch".into());
         }
         if let Some(binding) = intelligence {
-            let current_revision = require_intelligence_handoff(&owner, binding).await?;
-            if Some(current_revision) != intelligence_revision {
+            let current_handoff = require_intelligence_handoff(&owner, binding).await?;
+            if Some(current_handoff) != intelligence_handoff {
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
-                return Err("intelligence handoff revision changed before dispatch".into());
+                return Err("intelligence handoff fence changed before dispatch".into());
             }
         }
         let turn_params = TurnStartParams {
@@ -562,6 +632,9 @@ impl AppServerModelDriver {
         let turn_payload = serde_json::to_vec(&turn_params)?;
         let payload_digest = Digest32::of_bytes(&turn_payload);
         let user_input_digest = Digest32::of_bytes(&serde_json::to_vec(&turn_params.input)?);
+        let monotonic_deadline = Instant::now()
+            .checked_add(self.config.timeout)
+            .ok_or("native execution deadline overflow")?;
         let adapted_at_ms = unix_time_ms()?;
         let execution_timeout_ms = u64::try_from(self.config.timeout.as_millis())
             .map_err(|_| "native execution timeout does not fit u64 milliseconds")?;
@@ -606,7 +679,7 @@ impl AppServerModelDriver {
             .turn_start_authorizer
             .as_ref()
             .ok_or("runtime.codex turn/start final-use authorizer is required")?;
-        let claim_budget = remaining_before(adapter_intent.deadline_ms)?;
+        let claim_budget = remaining_before(adapter_intent.deadline_ms, monotonic_deadline)?;
         let verified_use = timeout(claim_budget, authorizer.claim(authority_binding.clone()))
             .await
             .map_err(|_| "final-use authority request exceeded runtime.codex deadline")??;
@@ -616,46 +689,28 @@ impl AppServerModelDriver {
             Digest32::from_array(verified_use.claimed_revocation_head_sha256()).to_string();
         let authority_witness = Digest32::from_array(verified_use.witness_sha256()).to_string();
 
-        let (_, pre_effect_abort) = control.dispatch_native_with_pre_effect_abort(
-            request_id,
-            NativeDispatch {
-                thread_id: started.thread.id.clone(),
-                model_provider: started.model_provider.clone(),
-                context_digest: control::digest(&serde_json::to_vec(
-                    &turn_params.additional_context,
-                )?),
-                owner_context_digest,
-                codex_payload_digest: Some(payload_digest.to_string()),
-                codex_request_digest: Some(request_receipt.request_digest.to_string()),
-                app_server_version: Some(app_server_version.clone()),
-                protocol_id: Some(APP_SERVER_V2_PROTOCOL_ID.to_string()),
-                codex_source_admission_digest: Some(source_admission_digest.to_string()),
-                codex_home_digest: Some(codex_home_digest.to_string()),
-                codex_connection_id: Some(connection_id),
-                codex_session_id: Some(started.thread.session_id.clone()),
-                codex_deadline_ms: Some(adapter_intent.deadline_ms),
-                codex_authority_epoch: Some(authority_epoch),
-                codex_revocation_revision: Some(revocation_revision),
-                codex_revocation_head_sha256: Some(revocation_head_digest.clone()),
-                codex_authority_witness_sha256: Some(authority_witness.clone()),
-            },
-        )?;
-        verify_persisted_dispatch_binding(
-            control,
-            request_id,
-            payload_digest,
-            request_receipt.request_digest,
-            source_admission_digest,
-            codex_home_digest,
-            connection_id,
-            &started.thread.session_id,
-            adapter_intent.deadline_ms,
-            authority_epoch,
-            revocation_revision,
-            &revocation_head_digest,
-            &authority_witness,
-            &app_server_version,
-        )?;
+        let expected_dispatch = NativeDispatch {
+            thread_id: started.thread.id.clone(),
+            model_provider: started.model_provider.clone(),
+            context_digest: control::digest(&serde_json::to_vec(&turn_params.additional_context)?),
+            owner_context_digest,
+            codex_payload_digest: Some(payload_digest.to_string()),
+            codex_request_digest: Some(request_receipt.request_digest.to_string()),
+            app_server_version: Some(app_server_version.clone()),
+            protocol_id: Some(APP_SERVER_V2_PROTOCOL_ID.to_string()),
+            codex_source_admission_digest: Some(source_admission_digest.to_string()),
+            codex_home_digest: Some(codex_home_digest.to_string()),
+            codex_connection_id: Some(connection_id),
+            codex_session_id: Some(started.thread.session_id.clone()),
+            codex_deadline_ms: Some(adapter_intent.deadline_ms),
+            codex_authority_epoch: Some(authority_epoch),
+            codex_revocation_revision: Some(revocation_revision),
+            codex_revocation_head_sha256: Some(revocation_head_digest),
+            codex_authority_witness_sha256: Some(authority_witness),
+        };
+        let (_, pre_effect_abort) =
+            control.dispatch_native_with_pre_effect_abort(request_id, expected_dispatch.clone())?;
+        verify_persisted_dispatch_binding(control, request_id, &expected_dispatch)?;
 
         if let Some(binding) = intelligence {
             let dispatched = match owner
@@ -679,7 +734,8 @@ impl AppServerModelDriver {
             // physical-send permit. A competing worker must not redispatch.
             if dispatched.phase != AgentRunPhase::Dispatched
                 || dispatched.idempotent
-                || dispatched.generation != self.config.generation
+                || Some(dispatched.generation)
+                    != intelligence_handoff.map(|handoff| handoff.generation)
                 || dispatched.terminal_observed
                 || dispatched.context_digest.as_deref() != Some(binding.context_digest.as_str())
                 || dispatched.compilation_receipt_digest.as_deref()
@@ -769,7 +825,16 @@ impl AppServerModelDriver {
             return Err("cancelled before model dispatch".into());
         }
 
-        let send_budget = remaining_before(adapter_intent.deadline_ms)?.min(RPC_TIMEOUT);
+        let send_budget = match remaining_before(adapter_intent.deadline_ms, monotonic_deadline) {
+            Ok(budget) => budget.min(RPC_TIMEOUT),
+            Err(error) => {
+                let stopped =
+                    control.abort_native_before_effect(pre_effect_abort, error.to_string());
+                let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+                stopped?;
+                return Err(error);
+            }
+        };
         let entered_use = match verified_use.enter(&authority_binding) {
             Ok(entered) if entered.matches(&authority_binding) => entered,
             Ok(_) => {
@@ -898,8 +963,14 @@ impl AppServerModelDriver {
             let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
             return Err(error.into());
         }
-        let deadline =
-            Instant::now() + observation_budget_from(unix_time_ms()?, binding.intent.deadline_ms);
+        let wall_now_ms = unix_time_ms()?;
+        let now = Instant::now();
+        let deadline = now
+            + remaining_budget(
+                wall_now_ms,
+                binding.intent.deadline_ms,
+                monotonic_deadline.saturating_duration_since(now),
+            );
         let result = self
             .observe(
                 &mut client,
@@ -910,20 +981,19 @@ impl AppServerModelDriver {
                 &binding,
             )
             .await;
-        if let Err(reason) = result {
-            output.boundary_status = classify_observation_failure(&reason);
+        if let Err(reason) = &result {
+            output.boundary_status = classify_observation_failure(reason);
             output.stop_reason = Some(reason.clone());
-            if let (Some(binding), Some(revision)) = (intelligence, intelligence_revision) {
-                if let Ok(cancelled) = owner
+            if let (Some(binding), Some(revision)) = (intelligence, intelligence_revision)
+                && let Ok(cancelled) = owner
                     .run_cancel(
                         binding.run_id.clone(),
                         revision,
                         reason.chars().take(512).collect(),
                     )
                     .await
-                {
-                    intelligence_revision = Some(cancelled.receipt.revision);
-                }
+            {
+                intelligence_revision = Some(cancelled.receipt.revision);
             }
             // Persist cancellation intent, but still interrupt if that write
             // fails. A failed journal write fences later admission/settlement.
@@ -964,10 +1034,7 @@ impl AppServerModelDriver {
                     .await
             {
                 let note = format!("Agentd indeterminate reconciliation required: {error}");
-                output.stop_reason = Some(match output.stop_reason.take() {
-                    Some(existing) => format!("{existing}; {note}"),
-                    None => note,
-                });
+                output.stop_reason = Some(append_stop_reason(output.stop_reason.take(), note));
             }
         }
         if output.terminal_observed {
@@ -995,11 +1062,19 @@ impl AppServerModelDriver {
                     commit_intelligence_terminal(&owner, binding, revision, &output).await
             {
                 let note = format!("Agentd terminal reconciliation required: {error}");
-                output.stop_reason = Some(match output.stop_reason.take() {
-                    Some(existing) => format!("{existing}; {note}"),
-                    None => note,
-                });
+                output.stop_reason = Some(append_stop_reason(output.stop_reason.take(), note));
             }
+        }
+        // Only a fresh terminal from this physical call can be published.
+        // run_bound publishes it after the original durable settlement succeeds.
+        if output.succeeded()
+            && let Ok(Some(event)) = result
+        {
+            *pending_capture = Some(PendingNativeTurn {
+                payload: turn_payload,
+                binding,
+                event,
+            });
         }
         Ok(output)
     }
@@ -1012,7 +1087,7 @@ impl AppServerModelDriver {
         cancellation: &CancellationToken,
         owner: Option<&AgentdClient>,
         binding: &CodexTurnBinding,
-    ) -> std::result::Result<(), String> {
+    ) -> std::result::Result<Option<RemoteAppServerObservedEvent>, String> {
         let mut health_tick = tokio::time::interval(Duration::from_millis(500));
         loop {
             let event = tokio::select! {
@@ -1030,7 +1105,7 @@ impl AppServerModelDriver {
             match event.event() {
                 AppServerEvent::ServerNotification(_) => {
                     if observe_event(output, &event, binding)? {
-                        return Ok(());
+                        return Ok(self.observation_owner.as_ref().map(|_| event));
                     }
                 }
                 AppServerEvent::ServerRequest(request) => {
@@ -1090,16 +1165,26 @@ fn final_use_binding(
     })
 }
 
-fn remaining_before(deadline_ms: u64) -> Result<Duration> {
-    let now_ms = unix_time_ms()?;
-    if now_ms >= deadline_ms {
+fn remaining_before(wall_deadline_ms: u64, monotonic_deadline: Instant) -> Result<Duration> {
+    let wall_now_ms = unix_time_ms()?;
+    let remaining = remaining_budget(
+        wall_now_ms,
+        wall_deadline_ms,
+        monotonic_deadline.saturating_duration_since(Instant::now()),
+    );
+    if remaining.is_zero() {
         return Err("runtime.codex request deadline elapsed before effect entry".into());
     }
-    Ok(Duration::from_millis(deadline_ms - now_ms))
+    Ok(remaining)
 }
 
-fn observation_budget_from(now_ms: u64, deadline_ms: u64) -> Duration {
-    Duration::from_millis(deadline_ms.saturating_sub(now_ms))
+fn remaining_budget(
+    wall_now_ms: u64,
+    wall_deadline_ms: u64,
+    monotonic_remaining: Duration,
+) -> Duration {
+    // A wall-clock correction must not extend the local signed request budget.
+    Duration::from_millis(wall_deadline_ms.saturating_sub(wall_now_ms)).min(monotonic_remaining)
 }
 
 fn classify_observation_failure(reason: &str) -> NativeBoundaryStatus {
@@ -1149,42 +1234,13 @@ async fn send_authorized_turn_start(
 fn verify_persisted_dispatch_binding(
     control: &DurableInferenceControl,
     request_id: &str,
-    payload_digest: Digest32,
-    request_digest: Digest32,
-    source_admission_digest: Digest32,
-    codex_home_digest: Digest32,
-    connection_id: u64,
-    session_id: &str,
-    deadline_ms: u64,
-    authority_epoch: u64,
-    revocation_revision: u64,
-    revocation_head_digest: &str,
-    authority_witness: &str,
-    app_server_version: &str,
+    expected: &NativeDispatch,
 ) -> Result<()> {
-    let dispatch = control
+    let persisted = control
         .native_record(request_id)
         .and_then(|record| record.dispatch.as_ref())
         .ok_or("runtime.codex dispatch binding was not durably published")?;
-    let payload_digest = payload_digest.to_string();
-    let request_digest = request_digest.to_string();
-    let source_admission_digest = source_admission_digest.to_string();
-    let codex_home_digest = codex_home_digest.to_string();
-    let exact = dispatch.codex_payload_digest.as_deref() == Some(payload_digest.as_str())
-        && dispatch.codex_request_digest.as_deref() == Some(request_digest.as_str())
-        && dispatch.codex_source_admission_digest.as_deref()
-            == Some(source_admission_digest.as_str())
-        && dispatch.codex_home_digest.as_deref() == Some(codex_home_digest.as_str())
-        && dispatch.codex_connection_id == Some(connection_id)
-        && dispatch.codex_session_id.as_deref() == Some(session_id)
-        && dispatch.codex_deadline_ms == Some(deadline_ms)
-        && dispatch.codex_authority_epoch == Some(authority_epoch)
-        && dispatch.codex_revocation_revision == Some(revocation_revision)
-        && dispatch.codex_revocation_head_sha256.as_deref() == Some(revocation_head_digest)
-        && dispatch.codex_authority_witness_sha256.as_deref() == Some(authority_witness)
-        && dispatch.app_server_version.as_deref() == Some(app_server_version)
-        && dispatch.protocol_id.as_deref() == Some(APP_SERVER_V2_PROTOCOL_ID);
-    if !exact {
+    if persisted != expected {
         return Err("durable runtime.codex dispatch binding changed before physical send".into());
     }
     Ok(())
@@ -1290,20 +1346,26 @@ async fn reconcile_intelligence_start_unknown(
             .await
     {
         let reason = output.stop_reason.take().unwrap_or_default();
-        output.stop_reason = Some(
-            format!("{reason}; Agentd reconciliation remains required: {error}")
-                .chars()
-                .take(1024)
-                .collect(),
-        );
+        output.stop_reason = Some(append_stop_reason(
+            Some(reason),
+            format!("Agentd reconciliation remains required: {error}"),
+        ));
     }
     output
+}
+
+// Control requests pin the process spawn generation. Run receipts instead
+// carry the Fleet lifecycle generation admitted for this intelligence run.
+#[derive(Clone, Copy, Eq, PartialEq)]
+struct IntelligenceHandoffFence {
+    revision: u64,
+    generation: u64,
 }
 
 async fn require_intelligence_handoff(
     owner: &AgentdClient,
     binding: &NativeIntelligenceRunBinding,
-) -> Result<u64> {
+) -> Result<IntelligenceHandoffFence> {
     if binding.run_id.is_empty()
         || binding.expected_revision == 0
         || binding.context_digest.is_empty()
@@ -1329,7 +1391,10 @@ async fn require_intelligence_handoff(
     {
         return Err("Agentd intelligence handoff is stale or mixed".into());
     }
-    Ok(run.revision)
+    Ok(IntelligenceHandoffFence {
+        revision: run.revision,
+        generation: run.generation,
+    })
 }
 
 async fn commit_intelligence_terminal(
@@ -1368,6 +1433,40 @@ async fn commit_intelligence_terminal(
         return Err("Agentd terminal receipt lost the intelligence handoff binding".into());
     }
     Ok(())
+}
+
+fn retain_reconciled_native_facts(
+    recovered: &mut NativeRunOutput,
+    previous: Option<&NativeRunOutput>,
+) {
+    let Some(previous) = previous else {
+        return;
+    };
+    // A thread read contains terminal truth but not turn-local token usage.
+    recovered.observed_output_tokens = recovered
+        .observed_output_tokens
+        .max(previous.observed_output_tokens);
+    if matches!(previous.owner_authority, NativeOwnerAuthority::Lost { .. }) {
+        recovered
+            .owner_authority
+            .clone_from(&previous.owner_authority);
+    }
+    if matches!(
+        previous.boundary_status,
+        NativeBoundaryStatus::Cancelled
+            | NativeBoundaryStatus::TimedOut
+            | NativeBoundaryStatus::Quarantined
+    ) {
+        recovered.boundary_status = previous.boundary_status;
+        if let Some(reason) = &previous.stop_reason
+            && recovered.stop_reason.as_ref() != Some(reason)
+        {
+            recovered.stop_reason = Some(append_stop_reason(
+                recovered.stop_reason.take(),
+                reason.clone(),
+            ));
+        }
+    }
 }
 
 async fn verify_owner_health(

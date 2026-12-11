@@ -1,0 +1,114 @@
+{
+  "schema": "hepta.calibrated-final.portable-review-validation.v1",
+  "original_review_blob": "ff1349de575bba0ea0726519820fb3d441161edf",
+  "archive_bytes_unchanged": true,
+  "archive_sha256": "87ca4efaa71e1285c924369deea242a02640d13158a6e7f162374f5859e5ac8d",
+  "original_failure_reproduced": true,
+  "working_directory_different_from_script_directory": true,
+  "no_extracted_attempt_directory": true,
+  "archive_only_recovered": true,
+  "explicit_clean_source_recovered": true,
+  "changed_archive_refused": true,
+  "optimized_python_refused": true,
+  "different_source_refused": true,
+  "commands": [
+    {
+      "name": "original-publication-layout",
+      "argv": [
+        "python3",
+        "-B",
+        "/workspace/scratch/fadf42de35d0/hepta-saved-final-portable-fadf-x8ts8sl9/original-review.py"
+      ],
+      "cwd": "/tmp",
+      "returncode": 1,
+      "wall_seconds": 0.05581295600040903,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "1705088dbe73fb5fdf3e1b428828539c4439574a460d1dad8e219fe72da20cf2"
+    },
+    {
+      "name": "portable-archive-only",
+      "argv": [
+        "python3",
+        "-B",
+        "/workspace/scratch/fadf42de35d0/hepta-saved-final-portable-fadf-x8ts8sl9/review_final_saved_predictions.py"
+      ],
+      "cwd": "/tmp",
+      "returncode": 0,
+      "wall_seconds": 0.20022474199959106,
+      "stdout_sha256": "35780341cfc0795370724e98c0f5c729741625ac3bbbaf07a529205c85d38a6c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "portable-source-verified",
+      "argv": [
+        "python3",
+        "-B",
+        "/workspace/scratch/fadf42de35d0/hepta-saved-final-portable-fadf-x8ts8sl9/review_final_saved_predictions.py",
+        "--source-checkout",
+        "/workspace/scratch/fadf42de35d0/final-source",
+        "--output",
+        "/workspace/scratch/fadf42de35d0/hepta-saved-final-portable-fadf-x8ts8sl9/source-verified.json"
+      ],
+      "cwd": "/tmp",
+      "returncode": 0,
+      "wall_seconds": 0.22936192300039693,
+      "stdout_sha256": "78cbce90570b510c146e8a495f58402969ad76dafb757af2a3dc6773f6fcfc67",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "changed-archive-refused",
+      "argv": [
+        "python3",
+        "-B",
+        "/workspace/scratch/fadf42de35d0/hepta-saved-final-portable-fadf-x8ts8sl9/review_final_saved_predictions.py",
+        "--archive",
+        "/workspace/scratch/fadf42de35d0/hepta-saved-final-portable-fadf-x8ts8sl9/changed.tar.gz",
+        "--output",
+        "/workspace/scratch/fadf42de35d0/hepta-saved-final-portable-fadf-x8ts8sl9/must-not-exist.json"
+      ],
+      "cwd": "/tmp",
+      "returncode": 1,
+      "wall_seconds": 0.050817043999813905,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "7f7fffb4b63997daa642e67e9ae673386cdf5a21889030aaf90fdfa5fc0340da"
+    },
+    {
+      "name": "optimization-refused",
+      "argv": [
+        "python3",
+        "-O",
+        "-B",
+        "/workspace/scratch/fadf42de35d0/hepta-saved-final-portable-fadf-x8ts8sl9/review_final_saved_predictions.py"
+      ],
+      "cwd": "/tmp",
+      "returncode": 2,
+      "wall_seconds": 0.14909777200045937,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "4cf6d074b6e92c9ac51dc9a256d47458d7cff2096f5402e44e0d0772f4f3e606"
+    },
+    {
+      "name": "wrong-source-refused",
+      "argv": [
+        "python3",
+        "-B",
+        "/workspace/scratch/fadf42de35d0/hepta-saved-final-portable-fadf-x8ts8sl9/review_final_saved_predictions.py",
+        "--source-checkout",
+        "/workspace/scratch/fadf42de35d0/portable-final-source"
+      ],
+      "cwd": "/tmp",
+      "returncode": 1,
+      "wall_seconds": 1.9346508389999144,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e0ed7213c1448eae6d39b5b9efd2f4ef14c5483f9c462f587c356bb967a1524e"
+    }
+  ],
+  "model_executions": 0,
+  "fits": 0,
+  "selection_changes": 0,
+  "final_reexecuted": false,
+  "native_source_changed": false,
+  "final_pool_consumed": true,
+  "primary_gate_passed": false,
+  "numerical_recount_and_all_original_diagnostic_checks_byte_identical": true,
+  "original_numerical_block_sha256": "320614da7045bf499ec80c4f40864c393619deb7d53a18863b138326b7a8f2ef"
+}

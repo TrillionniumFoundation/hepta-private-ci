@@ -68,7 +68,13 @@ pub struct MatrixAdoptSpec {
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum ProcessState {
-    Running { healthy: bool, drained: bool },
+    Running {
+        healthy: bool,
+        drained: bool,
+    },
+    /// The OS exit is known; retain bounded output capture before finalizing
+    /// the lifecycle. The exited identity must never receive another signal.
+    ExitedPendingLogs(ProcessExit),
     Exited(ProcessExit),
 }
 

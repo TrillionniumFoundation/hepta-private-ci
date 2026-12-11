@@ -3,7 +3,6 @@ mod common;
 #[path = "common/fake_bwrap.rs"]
 mod fake_bwrap;
 
-#[cfg(target_os = "linux")]
 use anyhow::Context as _;
 use codex_exec_server::CAPABILITY_ROOTS_DISCOVER_METHOD;
 use codex_exec_server::CapabilityRootDiscovery;
@@ -34,6 +33,9 @@ use common::exec_server::exec_server_with_env;
 #[cfg(target_os = "linux")]
 use fake_bwrap::write_fake_bwrap;
 use pretty_assertions::assert_eq;
+use std::time::Duration;
+
+const DISCOVERY_RESPONSE_TIMEOUT: Duration = Duration::from_secs(30);
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn discovers_a_complete_capability_bundle_in_one_request() -> anyhow::Result<()> {
@@ -505,7 +507,10 @@ async fn discover_roots(
             serde_json::to_value(CapabilityRootsDiscoverParams { roots })?,
         )
         .await?;
-    let response = server.next_event().await?;
+    let response = server
+        .next_event_with_timeout(DISCOVERY_RESPONSE_TIMEOUT)
+        .await
+        .with_context(|| format!("waiting for capability discovery response {request_id:?}"))?;
     let JSONRPCMessage::Response(JSONRPCResponse { id, result }) = response else {
         anyhow::bail!("expected discovery response, received {response:?}");
     };

@@ -59,6 +59,9 @@ pub struct SparseCheckpoint {
     // Private replay context. The persisted tick and `input` digest already bind
     // these bytes, so retaining them here does not change journal wire encoding.
     body: Digest32,
+    // Recomputed from each persisted tick and verified against its receipt on
+    // recovery. Retained across segment seeds; not a new V1 encoded field.
+    projection_count: u32,
     sequence: u64,
     monotonic_micros: u64,
     predecessor: Digest32,
@@ -177,6 +180,17 @@ impl SparseCheckpoint {
         self.sequence
     }
 
+    /// Last committed monotonic time. Hosts may reject stale incoming ticks
+    /// before invoking a potentially costly/external model port.
+    pub fn monotonic_micros(&self) -> u64 {
+        self.monotonic_micros
+    }
+
+    /// Existing subject/objective/body lineage digest, not effect authority.
+    pub fn body_digest(&self) -> Digest32 {
+        self.body
+    }
+
     /// Canonical digest of the recurrent temporal-state vector only.
     ///
     /// This is intentionally distinct from the full checkpoint digest so the
@@ -225,10 +239,21 @@ impl SparseCheckpoint {
         scope_digest: Digest32,
         objective_digest: Digest32,
     ) -> bool {
-        self.calculate_digest() == self.digest
-            && self.config == config_digest
+        self.matches_runtime_context(config_digest, self.predecessor, self.projection_count)
             && self.scope == scope_digest
             && self.objective == objective_digest
+    }
+
+    pub(crate) fn matches_runtime_context(
+        &self,
+        config_digest: Digest32,
+        predecessor: Digest32,
+        projection_count: u32,
+    ) -> bool {
+        self.calculate_digest() == self.digest
+            && self.config == config_digest
+            && self.predecessor == predecessor
+            && self.projection_count == projection_count
     }
 
     /// Diagonal local-head eligibility sufficient statistics, not model weights.
@@ -267,6 +292,45 @@ impl SparseCheckpoint {
         }
         Digest32::of_bytes(&bytes)
     }
+}
+
+/// Check the existing checkpoint binding and successor order without model
+/// outputs. Hosts can reject impossible work before encoding or dispatch; the
+/// numerical kernel repeats the same check before constructing a successor.
+pub(crate) fn validate_sparse_frontier(
+    config_digest: Digest32,
+    scope_digest: Digest32,
+    objective_digest: Digest32,
+    body_digest: Digest32,
+    sequence: u64,
+    monotonic_micros: u64,
+    previous: Option<&SparseCheckpoint>,
+) -> Result<(), SparseError> {
+    if let Some(prior) = previous {
+        if prior.calculate_digest() != prior.digest {
+            return Err(SparseError::InvalidCheckpoint);
+        }
+        if prior.config != config_digest {
+            return Err(SparseError::ConfigDrift);
+        }
+        if prior.scope != scope_digest
+            || prior.objective != objective_digest
+            || prior.body != body_digest
+        {
+            return Err(SparseError::ScopeDrift);
+        }
+        if prior.sequence.checked_add(1) != Some(sequence) {
+            return Err(SparseError::Sequence);
+        }
+        if monotonic_micros <= prior.monotonic_micros {
+            return Err(SparseError::Clock);
+        }
+    } else if sequence != 1 {
+        return Err(SparseError::Sequence);
+    } else if monotonic_micros == 0 {
+        return Err(SparseError::Clock);
+    }
+    Ok(())
 }
 
 /// Compute a complete successor without mutating the selected config or prior state.
@@ -310,35 +374,21 @@ pub fn sparse_tick(
         binding.extend_from_slice(&value.to_be_bytes());
     }
     let before = previous.map_or(Digest32::ZERO, SparseCheckpoint::digest);
-    if let Some(prior) = previous {
-        if prior.calculate_digest() != prior.digest {
-            return Err(SparseError::InvalidCheckpoint);
-        }
-        if prior.config != config_digest {
-            return Err(SparseError::ConfigDrift);
-        }
-        if prior.scope != input.scope_digest
-            || prior.objective != input.objective_digest
-            || prior.body != input.body_digest
-        {
-            return Err(SparseError::ScopeDrift);
-        }
-        if prior.sequence.checked_add(1) != Some(input.sequence) {
-            return Err(SparseError::Sequence);
-        }
-        if input.monotonic_micros <= prior.monotonic_micros {
-            return Err(SparseError::Clock);
-        }
-    } else if input.sequence != 1 {
-        return Err(SparseError::Sequence);
-    } else if input.monotonic_micros == 0 {
-        return Err(SparseError::Clock);
-    }
+    validate_sparse_frontier(
+        config_digest,
+        input.scope_digest,
+        input.objective_digest,
+        input.body_digest,
+        input.sequence,
+        input.monotonic_micros,
+        previous,
+    )?;
     let mut next = SparseCheckpoint {
         config: config_digest,
         scope: input.scope_digest,
         objective: input.objective_digest,
         body: input.body_digest,
+        projection_count: 0,
         sequence: input.sequence,
         monotonic_micros: input.monotonic_micros,
         predecessor: before,
@@ -403,6 +453,7 @@ pub fn sparse_tick(
         }
         projections += 1;
     }
+    next.projection_count = projections;
     next.digest = next.calculate_digest();
     let active_count = next.activation.iter().filter(|&&v| v > 0).count();
     let receipt = SparseSignalReceipt {
@@ -453,3 +504,7 @@ mod tests;
 #[cfg(test)]
 #[path = "sparse_body_scope_tests.rs"]
 mod body_scope_tests;
+
+#[cfg(test)]
+#[path = "cell_preflight_tests.rs"]
+mod cell_preflight_tests;

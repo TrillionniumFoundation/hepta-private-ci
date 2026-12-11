@@ -499,6 +499,11 @@ impl<D: ProcessDriver> Supervisor<D> {
                 log.bytes.truncate(self.config.max_log_bytes);
                 slot.logs.push(log);
             }
+            if matches!(&observation.state, ProcessState::ExitedPendingLogs(_)) {
+                runtime.healthy = false;
+                slot.matrix.runtime = Some(runtime);
+                return Ok(());
+            }
             if let ProcessState::Exited(exit) = observation.state {
                 let record = self.record(agent_id)?;
                 let lease = MatrixProcessLease {

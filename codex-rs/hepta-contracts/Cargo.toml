@@ -25,6 +25,14 @@ serde_json = { workspace = true }
 sha2 = { workspace = true }
 zeroize = { workspace = true }
 
+[target.'cfg(all(target_os = "linux", target_arch = "x86_64"))'.dependencies]
+# Use the upstream optimized fallback on CPUs without SHA extensions. The asm
+# crate does not support Windows, so keep this feature scoped to Linux x86_64.
+sha2 = { workspace = true, features = ["asm"] }
+
+[target.'cfg(windows)'.dependencies]
+codex-utils-path = { workspace = true }
+
 [dev-dependencies]
 codex-utils-cargo-bin = { workspace = true }
 pretty_assertions = { workspace = true }

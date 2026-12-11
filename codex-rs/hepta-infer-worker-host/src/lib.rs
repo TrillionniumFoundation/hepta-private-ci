@@ -7,17 +7,18 @@
 
 #![forbid(unsafe_code)]
 
+/// Logical shared encoder and private head residency accounting.
+pub mod composition;
+
 /// Model-manifest/grant state machine for native driver implementations.
 pub mod model_worker;
 
-/// Shared-feature neuron microbatch planning and production execution owner.
-pub mod neuron_microbatch;
-pub use neuron_microbatch::NeuronMicrobatchExecutionV1;
-pub use neuron_microbatch::NeuronMicrobatchWorkerError;
-pub use neuron_microbatch::NeuronMicrobatchWorkerV1;
-
 pub mod final_use_authorizer;
 pub mod native_app_server;
+pub mod neuron_microbatch;
+pub mod runtime_codex_attempt;
+pub mod runtime_codex_quarantine;
+pub mod runtime_codex_thread_lifecycle;
 
 use std::error::Error as StdError;
 use std::fmt;

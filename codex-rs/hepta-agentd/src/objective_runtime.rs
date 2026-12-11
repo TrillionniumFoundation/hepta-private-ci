@@ -52,6 +52,12 @@ const MAX_RUN_START_RECORDS: usize = 4_096;
 const RUN_START_DIRECTORY: &str = "objective-run-start-v1";
 const RUN_START_FILE: &str = "journal.bin";
 
+#[path = "objective_input.rs"]
+mod input;
+pub use input::AgentdObjectiveInputOwnerV1;
+pub use input::AgentdObservedObjectiveInputV1;
+pub use input::ObjectiveInputCapacityV1;
+
 pub(crate) enum ObjectiveStartResult {
     Admitted(ObjectiveRunAdmission),
     Conflict {
@@ -124,7 +130,14 @@ impl ObjectiveRuntimeHost {
                 continue;
             }
             if authentication_is_current(record, &trust, agentd.identity(), now_ms)? {
-                if agentd.canonical_intelligence_enabled() {
+                // A missing composition must not bypass Production through
+                // startup replay. Admission and recovery use the same profile.
+                agentd.require_intuition_host_configuration()?;
+                if agentd.canonical_intelligence_enabled()
+                    || agentd.intuition_policy.get().is_some()
+                    || agentd.intelligence_product.get().is_some()
+                    || agentd.intelligence_invocation.get().is_some()
+                {
                     // A RunStart publication predates the seven-owner handoff.
                     // Until that exact handoff is durably recovered, startup
                     // must wait for the authenticated ObjectiveStart retry
@@ -192,6 +205,24 @@ impl ObjectiveRuntimeHost {
         let artifact_set_digest = parse_digest(&request.body.artifact_set_digest, "artifact set")?;
         let run_id = StableId::new(&request.body.run_id)
             .map_err(|error| invalid(&format!("objective run id: {error}")))?;
+        let signed_body_digest = authenticated.claims().payload_digest;
+        let frozen_credit_preview_v1 = match request.body.frozen_credit_v1.as_ref() {
+            None => None,
+            #[cfg(feature = "frozen-credit-preview")]
+            Some(batch) => Some(
+                crate::objective_frozen_credit::propose(
+                    batch,
+                    objective_scope(agentd.identity()),
+                    Digest32::of_bytes(request.body.source_envelope_json.as_bytes()),
+                    model_tuple_digest,
+                    signed_body_digest,
+                    current_generation,
+                )
+                .map_err(|error| invalid(&format!("frozen credit preview: {error}")))?,
+            ),
+            #[cfg(not(feature = "frozen-credit-preview"))]
+            Some(_) => return Err(invalid("frozen credit preview is disabled")),
+        };
         let authentication = RunStartAuthenticationV1 {
             issuer_id: authenticated.claims().issuer_id.clone(),
             key_epoch: authenticated.claims().key_epoch.get(),
@@ -294,17 +325,50 @@ impl ObjectiveRuntimeHost {
             ));
         }
 
+        if frozen_credit_preview_v1.is_some()
+            && record.authentication.signed_body_digest != signed_body_digest
+        {
+            return Err(invalid(
+                "frozen credit replay body differs from the published body",
+            ));
+        }
+
+        // This is the only constructor boundary for typed objective observations.
+        // The exact record was published/read back and its real AuthBus identity
+        // was revalidated above. Capture does not claim later turn execution.
+        if let Some(owner) = agentd.objective_input_owner.get() {
+            match owner.observe(
+                agentd.identity(),
+                current_generation,
+                &record,
+                &published.publication,
+            )? {
+                input::CaptureDisposition::Captured | input::CaptureDisposition::AlreadyPresent => {
+                }
+                input::CaptureDisposition::CapacityRefused => {
+                    tracing::warn!(
+                        run_id = %record.snapshot.run_id,
+                        "optional objective input observation capacity refused"
+                    );
+                }
+            }
+        }
+
         let disposition = match record.disposition {
             RunStartObjectiveDispositionV1::Compiled => {
                 match agentd.start_canonical_intelligence(&record).await? {
-                    Some(crate::AgentdIntelligenceAdmittedOutcomeV1::Ready { .. }) => {
-                        "canonical_ready"
-                    }
-                    Some(crate::AgentdIntelligenceAdmittedOutcomeV1::Abstained) => {
-                        "canonical_abstained"
-                    }
-                    Some(crate::AgentdIntelligenceAdmittedOutcomeV1::SlowPath) => {
-                        "canonical_slow_path"
+                    Some(admission) => {
+                        // This terminal event is observational, not a durable
+                        // audit or transport acknowledgement. The in-process
+                        // result retains the full authenticated policy receipt.
+                        if let Some(policy) = admission.policy_receipt() {
+                            tracing::info!(
+                                policy_receipt_digest = %policy.service_receipt_digest,
+                                admission_binding_digest = ?admission.binding_digest(),
+                                "canonical intuition admission bound"
+                            );
+                        }
+                        admission.disposition()
                     }
                     None => {
                         agentd.start_current_run_start_record(&record)?;
@@ -322,10 +386,17 @@ impl ObjectiveRuntimeHost {
             publication_digest: published.publication.record_digest.to_string(),
             chain_digest: published.publication.chain_digest.to_string(),
             disposition: disposition.to_string(),
+            frozen_credit_preview_v1: frozen_credit_preview_v1
+                .filter(|_| permits_frozen_credit_preview(disposition)),
             idempotent: published.publication.disposition
                 == RunStartAppendDisposition::IdempotentReplay,
         }))
     }
+}
+
+/// The final canonical decision can abstain or defer an already compiled objective.
+fn permits_frozen_credit_preview(disposition: &str) -> bool {
+    matches!(disposition, "compiled" | "canonical_ready")
 }
 
 fn objective_payload(
@@ -572,6 +643,9 @@ fn authentication_is_current(
 fn store_error(error: codex_hepta_learning_ledger::RunStartStoreError) -> AgentdError {
     invalid(&format!("objective run-start journal: {error}"))
 }
+
+#[cfg(test)]
+pub(crate) use tests::record as test_run_start_record;
 
 #[cfg(test)]
 #[path = "objective_runtime_tests.rs"]

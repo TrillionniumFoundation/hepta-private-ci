@@ -3,8 +3,6 @@ use crate::legacy_core::config::Config;
 use crate::status::StatusAccountDisplay;
 use crate::text_formatting;
 use crate::width::display_width;
-use chrono::DateTime;
-use chrono::Local;
 use codex_protocol::account::PlanType;
 use codex_utils_path_uri::PathConvention;
 use codex_utils_path_uri::PathUri;
@@ -180,12 +178,20 @@ pub(crate) fn format_directory_display(directory: &Path, max_width: Option<usize
     formatted
 }
 
-pub(crate) fn format_reset_timestamp(dt: DateTime<Local>, captured_at: DateTime<Local>) -> String {
-    let time = dt.format("%H:%M").to_string();
-    if dt.date_naive() == captured_at.date_naive() {
+pub(crate) fn format_reset_timestamp(
+    dt: codex_utils_time::Timestamp,
+    captured_at: codex_utils_time::Timestamp,
+) -> String {
+    let dt = dt.local();
+    let captured_at = captured_at.local();
+    let time = dt.format(codex_utils_time::LocalFormat::Time);
+    if dt.date() == captured_at.date() {
         time
     } else {
-        format!("{time} on {}", dt.format("%-d %b"))
+        format!(
+            "{time} on {}",
+            dt.format(codex_utils_time::LocalFormat::DayMonth)
+        )
     }
 }
 
@@ -264,15 +270,16 @@ mod tests {
     async fn compose_agents_summary_includes_global_agents_path() {
         let codex_home = TempDir::new().expect("temp codex home");
         let cwd = TempDir::new().expect("temp cwd");
-        let global_agents_path = codex_home.path().join("global.md");
+        let global_agents_path = dunce::simplified(codex_home.path()).join("global.md");
         let config = test_config(&codex_home, &cwd).await;
 
+        // Instruction sources outside cwd retain their full native path under HOME too.
         assert_eq!(
             compose_agents_summary(
                 &config,
                 &[PathUri::from_abs_path(&global_agents_path.abs())]
             ),
-            format_directory_display(&global_agents_path, /*max_width*/ None)
+            global_agents_path.display().to_string()
         );
     }
 
@@ -280,12 +287,12 @@ mod tests {
     async fn compose_agents_summary_names_global_agents_override() {
         let codex_home = TempDir::new().expect("temp codex home");
         let cwd = TempDir::new().expect("temp cwd");
-        let override_path = codex_home.path().join("override.md");
+        let override_path = dunce::simplified(codex_home.path()).join("override.md");
         let config = test_config(&codex_home, &cwd).await;
 
         assert_eq!(
             compose_agents_summary(&config, &[PathUri::from_abs_path(&override_path.abs())]),
-            format_directory_display(&override_path, /*max_width*/ None)
+            override_path.display().to_string()
         );
     }
 
@@ -315,7 +322,7 @@ mod tests {
     async fn compose_agents_summary_orders_global_before_project_agents() {
         let codex_home = TempDir::new().expect("temp codex home");
         let cwd = TempDir::new().expect("temp cwd");
-        let global_agents_path = codex_home.path().join("global.md");
+        let global_agents_path = dunce::simplified(codex_home.path()).join("global.md");
         let project_agents_path = cwd.path().join("project.md");
         let config = test_config(&codex_home, &cwd).await;
 
@@ -326,11 +333,9 @@ mod tests {
                 PathUri::from_abs_path(&project_agents_path.clone().abs()),
             ],
         );
+        let expected_global_agents_path = global_agents_path.display().to_string();
         let mut paths = summary.split(", ");
-        assert_eq!(
-            paths.next(),
-            Some(format_directory_display(&global_agents_path, /*max_width*/ None).as_str())
-        );
+        assert_eq!(paths.next(), Some(expected_global_agents_path.as_str()));
         let project_path = paths.next().expect("project agents path");
         assert!(project_path.ends_with("project.md"));
         assert_eq!(paths.next(), None);

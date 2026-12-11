@@ -202,6 +202,8 @@ impl AuthorizedEffectIntent {
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct AuthorizedEffectPending {
+    /// Provider occurrence bound before dispatch, if the driver supplies one.
+    pub provider_effect_key: Option<ProviderEffectKey>,
     pub run_id: String,
     pub step_id: String,
     pub attempt: u32,
@@ -222,6 +224,7 @@ impl From<EffectDispatchAttempt> for AuthorizedEffectPending {
             attempt: value.attempt,
             intent_digest: value.intent_digest,
             payload_digest: value.payload_digest,
+            provider_effect_key: value.provider_effect_key,
             binding_digest: value.binding_digest,
             destination_id: value.destination_id,
             authority_epoch: value.authority_epoch,
@@ -275,6 +278,8 @@ pub struct AuthorizedEffectProviderReceipt {
 }
 
 pub struct AuthorizedEffectRequest<'a> {
+    /// The provider occurrence already recorded in the durable dispatch barrier.
+    pub provider_effect_key: Option<&'a ProviderEffectKey>,
     pub operation_intent: &'a OperationIntentV1,
     pub intent: &'a AuthorizedEffectIntent,
     pub intent_digest: &'a Sha256Digest,
@@ -290,6 +295,15 @@ pub struct AuthorizedEffectRequest<'a> {
 /// their own bounded I/O deadline and return `Indeterminate` after ambiguous
 /// provider contact.
 pub trait AuthorizedEffectDriver {
+    /// Return the provider occurrence key to pin before consuming final use.
+    /// Internal drivers without a provider status owner can leave it absent.
+    fn provider_effect_key(
+        &self,
+        _intent: &AuthorizedEffectIntent,
+    ) -> Result<Option<ProviderEffectKey>, AuthorizedEffectDriverError> {
+        Ok(None)
+    }
+
     fn dispatch(
         &mut self,
         request: &AuthorizedEffectRequest<'_>,
@@ -375,6 +389,13 @@ where
         else {
             return AuthorizedProviderEffectLookup::Unresolved;
         };
+        if pending
+            .provider_effect_key
+            .as_ref()
+            .is_some_and(|durable| durable != &key)
+        {
+            return AuthorizedProviderEffectLookup::Unresolved;
+        }
         let provider_intent = ProviderEffectIntent::new(key, pending.payload_digest.clone());
         match self.adapter.lookup_for_intent(&provider_intent).await {
             ProviderEffectLookup::Ack(ack) => {
@@ -627,6 +648,65 @@ impl AutomationStore {
         Ok(Some(step))
     }
 
+    /// Read a previously settled absence under the automation owner's local
+    /// fact boundary, including after the run has acquired a newer owner.
+    /// The provider evidence, immutable cancelled step and original requeue
+    /// command must agree. This does not settle an in-flight observation,
+    /// renew a lease, consume a grant, or authorize another provider attempt.
+    pub async fn read_settled_authorized_taskflow_effect_absence(
+        &self,
+        run_id: &str,
+        step_id: &str,
+        attempt: u32,
+    ) -> Result<Option<TaskFlowStepReceipt>, AuthorizedEffectError> {
+        let Some(durable) = self
+            .effect_dispatch_attempt(run_id, step_id, attempt)
+            .await?
+        else {
+            return Ok(None);
+        };
+        let Some(observation) = &durable.observation else {
+            return Ok(None);
+        };
+        if observation.kind != EffectDispatchObservationKind::ProvenAbsent {
+            return Ok(None);
+        }
+        let Some(step) = self
+            .read_settled_absent_taskflow_step(
+                run_id,
+                step_id,
+                attempt,
+                &observation.evidence_digest,
+                &effect_command_id("requeue-absent", &durable),
+            )
+            .await?
+        else {
+            return Ok(None);
+        };
+        let expected_command = match step.observation {
+            None => provider_absence_step_command_id(&durable),
+            Some(TaskFlowStepObservation::Indeterminate) => {
+                effect_command_id("step-absent-reconcile", &durable)
+            }
+            Some(TaskFlowStepObservation::Succeeded | TaskFlowStepObservation::Failed) => {
+                return Err(TaskFlowError::Conflict(
+                    "settled absence has a terminal provider observation".to_string(),
+                )
+                .into());
+            }
+        };
+        if step.intent_digest != durable.intent_digest
+            || step.payload_digest != durable.payload_digest
+            || step.last_command_id != expected_command
+        {
+            return Err(TaskFlowError::Conflict(
+                "settled absence differs from durable provider evidence".to_string(),
+            )
+            .into());
+        }
+        Ok(Some(step))
+    }
+
     /// Dispatch one already-claimed durable TaskFlow step through a final-use
     /// authorized provider seam.
     ///
@@ -712,6 +792,7 @@ impl AutomationStore {
             };
         }
 
+        let provider_effect_key = driver.provider_effect_key(intent)?;
         let token = authority
             .claim(signed_grant, expected_binding)
             .map_err(AuthorizedEffectError::FinalUse)?;
@@ -723,6 +804,7 @@ impl AutomationStore {
                 intent.attempt,
                 &intent_digest,
                 payload_digest,
+                provider_effect_key.as_ref(),
                 &binding_digest,
                 &expected_binding.destination_id,
                 signed_grant.grant.authority_epoch,
@@ -753,6 +835,7 @@ impl AutomationStore {
         };
 
         let request = AuthorizedEffectRequest {
+            provider_effect_key: durable.provider_effect_key.as_ref(),
             operation_intent: &operation_intent,
             intent,
             intent_digest: &intent_digest,
@@ -940,6 +1023,7 @@ impl AutomationStore {
                 intent.attempt,
                 &intent_digest,
                 payload_digest,
+                Some(&provider_intent.key),
                 &binding_digest,
                 &expected_binding.destination_id,
                 signed_grant.grant.authority_epoch,

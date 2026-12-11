@@ -3,16 +3,45 @@ use super::*;
 #[derive(Debug, Default)]
 struct Driver {
     fail_terminal: bool,
+    failed_terminal_has_logits: bool,
     indeterminate: bool,
     corrupt_neuron_head: bool,
+    feature_transient_bytes: Option<u64>,
+    load_error: Option<Error>,
+    run_observation: Option<DriverRunObservation>,
+    invalid_handle: bool,
+    fail_unload: bool,
     loaded: usize,
+    run_error: Option<Error>,
+    load_calls: usize,
+    received_memory_budgets: Vec<u64>,
+    run_calls: usize,
+    neuron_calls: usize,
+    unload_calls: usize,
 }
 
 impl ModelDriver for Driver {
+    fn load_with_budget(
+        &mut self,
+        manifest: &ModelManifest,
+        remaining_memory_bytes: u64,
+    ) -> Result<DriverModelHandle, Error> {
+        self.received_memory_budgets.push(remaining_memory_bytes);
+        self.load(manifest)
+    }
+
     fn load(&mut self, manifest: &ModelManifest) -> Result<DriverModelHandle, Error> {
+        self.load_calls += 1;
+        if let Some(error) = &self.load_error {
+            return Err(error.clone());
+        }
         self.loaded += 1;
         Ok(DriverModelHandle {
-            opaque_id: format!("handle.{}", manifest.model_id),
+            opaque_id: if self.invalid_handle {
+                "invalid handle".to_string()
+            } else {
+                format!("handle.{}", manifest.model_id)
+            },
             observed_memory_bytes: 1_024,
         })
     }
@@ -22,6 +51,13 @@ impl ModelDriver for Driver {
         _handle: &DriverModelHandle,
         _request: &WorkerRequest,
     ) -> Result<DriverRunObservation, Error> {
+        self.run_calls += 1;
+        if let Some(error) = &self.run_error {
+            return Err(error.clone());
+        }
+        if let Some(observation) = &self.run_observation {
+            return Ok(observation.clone());
+        }
         if self.indeterminate {
             return Ok(DriverRunObservation {
                 terminal_observed: false,
@@ -41,6 +77,10 @@ impl ModelDriver for Driver {
     }
 
     fn unload(&mut self, _handle: DriverModelHandle) -> Result<(), Error> {
+        self.unload_calls += 1;
+        if self.fail_unload {
+            return Err(Error::DriverFailure("unload indeterminate".to_string()));
+        }
         self.loaded = self.loaded.saturating_sub(1);
         Ok(())
     }
@@ -52,6 +92,10 @@ impl NeuronFeatureDriver for Driver {
         _handle: &DriverModelHandle,
         request: &NeuronFeatureRequest,
     ) -> Result<DriverNeuronFeatureObservation, Error> {
+        self.neuron_calls += 1;
+        if let Some(error) = &self.run_error {
+            return Err(error.clone());
+        }
         if self.indeterminate {
             return Ok(DriverNeuronFeatureObservation {
                 terminal_observed: false,
@@ -75,10 +119,18 @@ impl NeuronFeatureDriver for Driver {
             } else {
                 request.head_digest.clone()
             },
-            drive_q24: vec![1 << 24; request.expected_output_width],
-            prediction_q24: vec![0; request.expected_output_width],
+            drive_q24: if self.fail_terminal && !self.failed_terminal_has_logits {
+                Vec::new()
+            } else {
+                vec![1 << 24; request.expected_output_width]
+            },
+            prediction_q24: if self.fail_terminal && !self.failed_terminal_has_logits {
+                Vec::new()
+            } else {
+                vec![0; request.expected_output_width]
+            },
             observed_memory_bytes: 1_024,
-            transient_allocation_bytes: 2_048,
+            transient_allocation_bytes: self.feature_transient_bytes.unwrap_or(2_048),
             queue_age_micros: 11,
             latency_micros: 17,
         })
@@ -126,6 +178,82 @@ fn request() -> WorkerRequest {
         reservation_maximum_tokens: 64,
         cancelled: false,
     }
+}
+
+#[test]
+fn invalid_loaded_handle_is_cleaned_up_without_leaking_model_owner() {
+    let mut worker = InferenceWorker::new(
+        100,
+        "worker.invalid-handle".into(),
+        3,
+        grant(),
+        Driver {
+            invalid_handle: true,
+            ..Driver::default()
+        },
+    )
+    .expect("worker");
+    assert_eq!(
+        worker.load_model(100, manifest()),
+        Err(Error::InvalidIdentity("model handle"))
+    );
+    assert_eq!(worker.driver.loaded, 0);
+    assert!(worker.models.is_empty());
+    assert!(!worker.poisoned);
+}
+
+#[test]
+fn failed_unload_poison_worker_until_owner_reconciliation() {
+    let mut worker = InferenceWorker::new(
+        100,
+        "worker.unload-failure".into(),
+        3,
+        grant(),
+        Driver {
+            fail_unload: true,
+            ..Driver::default()
+        },
+    )
+    .expect("worker");
+    worker.load_model(100, manifest()).expect("load");
+    assert_eq!(
+        worker.unload_model(100, "model.1"),
+        Err(Error::IndeterminateLifecycle)
+    );
+    assert!(worker.poisoned);
+    assert_eq!(
+        worker.load_model(100, manifest()),
+        Err(Error::IndeterminateLifecycle)
+    );
+    assert_eq!(
+        worker.run_neuron_features(100, "model.1", neuron_feature_request()),
+        Err(Error::IndeterminateLifecycle)
+    );
+}
+
+#[test]
+fn failed_post_load_cleanup_poison_worker_instead_of_leaking_authority() {
+    let mut worker = InferenceWorker::new(
+        100,
+        "worker.cleanup-failure".into(),
+        3,
+        grant(),
+        Driver {
+            invalid_handle: true,
+            fail_unload: true,
+            ..Driver::default()
+        },
+    )
+    .expect("worker");
+    assert_eq!(
+        worker.load_model(100, manifest()),
+        Err(Error::IndeterminateLifecycle)
+    );
+    assert!(worker.poisoned);
+    assert_eq!(
+        worker.load_model(100, manifest()),
+        Err(Error::IndeterminateLifecycle)
+    );
 }
 
 #[test]
@@ -231,18 +359,132 @@ fn neuron_feature_path_rejects_payload_drift_and_driver_identity_drift() {
         worker.run_neuron_features(100, "model.1", changed),
         Err(Error::PayloadMismatch)
     );
+    assert_eq!(worker.driver.neuron_calls, 0);
+    let valid = worker
+        .run_neuron_features(100, "model.1", neuron_feature_request())
+        .expect("pre-dispatch rejection must leave the model available");
+    assert_eq!(valid.status, ExecutionStatus::Succeeded);
+    assert_eq!(worker.driver.neuron_calls, 1);
 
-    let driver = Driver {
-        corrupt_neuron_head: true,
-        ..Driver::default()
-    };
-    let mut worker =
-        InferenceWorker::new(100, "worker.2".to_string(), 3, grant(), driver).expect("worker");
+    for fail_terminal in [false, true] {
+        let driver = Driver {
+            fail_terminal,
+            corrupt_neuron_head: true,
+            ..Driver::default()
+        };
+        let mut worker = InferenceWorker::new(100, "worker.identity".into(), 3, grant(), driver)
+            .expect("worker");
+        worker.load_model(100, manifest()).expect("load");
+        assert_eq!(
+            worker.run_neuron_features(100, "model.1", neuron_feature_request()),
+            Err(Error::FeatureOutputMismatch)
+        );
+        assert_eq!(
+            worker.run_neuron_features(100, "model.1", neuron_feature_request()),
+            Err(Error::IndeterminateLifecycle)
+        );
+        assert_eq!(worker.driver.neuron_calls, 1);
+    }
+}
+
+#[test]
+fn neuron_feature_rejects_token_budget_without_backend_dispatch() {
+    let mut worker = InferenceWorker::new(
+        100,
+        "worker.tokens".to_string(),
+        3,
+        grant(),
+        Driver::default(),
+    )
+    .expect("worker");
+    worker.load_model(100, manifest()).expect("load");
+    let mut oversized = neuron_feature_request();
+    oversized.authorization.maximum_tokens = 129;
+    oversized.authorization.reservation_maximum_tokens = 129;
+    assert_eq!(
+        worker.run_neuron_features(100, "model.1", oversized),
+        Err(Error::TokenLimit)
+    );
+    let mut over_reservation = neuron_feature_request();
+    over_reservation.authorization.maximum_tokens = 65;
+    assert_eq!(
+        worker.run_neuron_features(100, "model.1", over_reservation),
+        Err(Error::TokenLimit)
+    );
+}
+
+#[test]
+fn neuron_feature_never_exposes_failed_driver_logits() {
+    let mut worker = InferenceWorker::new(
+        100,
+        "worker.failure".to_string(),
+        3,
+        grant(),
+        Driver {
+            fail_terminal: true,
+            failed_terminal_has_logits: true,
+            ..Driver::default()
+        },
+    )
+    .expect("worker");
     worker.load_model(100, manifest()).expect("load");
     assert_eq!(
         worker.run_neuron_features(100, "model.1", neuron_feature_request()),
         Err(Error::FeatureOutputMismatch)
     );
+    assert_eq!(
+        worker.run_neuron_features(100, "model.1", neuron_feature_request()),
+        Err(Error::IndeterminateLifecycle)
+    );
+    assert_eq!(worker.driver.neuron_calls, 1);
+}
+
+#[test]
+fn multi_model_resident_memory_cannot_exceed_total_worker_grant() {
+    let mut bounded = grant();
+    bounded.maximum_memory_bytes = 1024;
+    let mut worker = InferenceWorker::new(
+        100,
+        "worker.memory".to_string(),
+        3,
+        bounded,
+        Driver::default(),
+    )
+    .expect("worker");
+    worker.load_model(100, manifest()).expect("first load");
+    let mut second = manifest();
+    second.model_id = "model.2".to_string();
+    second.model_digest = "9".repeat(64);
+    assert_eq!(worker.load_model(100, second), Err(Error::ModelCapacity));
+    assert_eq!(worker.models.len(), 1);
+    assert_eq!(worker.driver.received_memory_budgets, [1024]);
+    assert_eq!(worker.driver.load_calls, 1);
+    assert_eq!(worker.driver.unload_calls, 0);
+    assert_eq!(worker.driver.loaded, 1);
+}
+
+#[test]
+fn load_passes_aggregate_remaining_budget_and_cleans_up_overreport() {
+    let mut bounded = grant();
+    bounded.maximum_memory_bytes = 1536;
+    let mut worker = InferenceWorker::new(
+        100,
+        "worker.memory".to_string(),
+        3,
+        bounded,
+        Driver::default(),
+    )
+    .expect("worker");
+    worker.load_model(100, manifest()).expect("first load");
+    let mut second = manifest();
+    second.model_id = "model.2".to_string();
+    second.model_digest = "9".repeat(64);
+    assert_eq!(worker.load_model(100, second), Err(Error::ModelCapacity));
+    assert_eq!(worker.driver.received_memory_budgets, [1536, 512]);
+    assert_eq!(worker.driver.load_calls, 2);
+    assert_eq!(worker.driver.unload_calls, 1);
+    assert_eq!(worker.models.len(), 1);
+    assert_eq!(worker.driver.loaded, 1);
 }
 
 #[test]
@@ -270,4 +512,314 @@ fn neuron_feature_worker_projects_exact_inference_control_receipt() {
     );
     assert!(!receipt.receipt_digest.is_zero());
     assert!(!receipt.authority.grants_any());
+}
+
+#[test]
+fn bounded_512d_neuron_request_retains_exact_receipt_semantics_after_move() {
+    let mut granted = grant();
+    granted.maximum_memory_bytes = 8_192;
+    let mut worker =
+        InferenceWorker::new(100, "worker.512".to_string(), 3, granted, Driver::default())
+            .expect("worker");
+    worker.load_model(100, manifest()).expect("load");
+    let mut request = neuron_feature_request();
+    request.feature_vector_q24 = vec![1 << 22; 512];
+    let expected_payload_digest = canonical_neuron_feature_payload_digest(&request);
+    request.authorization.payload_digest = expected_payload_digest.clone();
+    request.authorization.lease_payload_digest = expected_payload_digest;
+
+    let receipt = worker
+        .run_neuron_features_receipt(100, "model.1", request)
+        .expect("512D typed feature receipt");
+    assert_eq!(
+        receipt.status,
+        codex_hepta_infer_core::NeuronFeatureTerminalStatusV1::Succeeded
+    );
+    assert_eq!(receipt.drive_q24, vec![1 << 24; 5]);
+    assert!(!receipt.request_digest.is_zero());
+    assert!(!receipt.receipt_digest.is_zero());
+    assert!(!receipt.authority.grants_any());
+
+    let mut tampered = neuron_feature_request();
+    tampered.feature_vector_q24 = vec![1 << 22; 512];
+    tampered.authorization.payload_digest = canonical_neuron_feature_payload_digest(&tampered);
+    tampered.authorization.lease_payload_digest = tampered.authorization.payload_digest.clone();
+    tampered.feature_vector_q24[511] += 1;
+    assert_eq!(
+        worker.run_neuron_features_receipt(100, "model.1", tampered),
+        Err(Error::PayloadMismatch)
+    );
+}
+
+fn dispatch_single_request(
+    worker: &mut InferenceWorker<Driver>,
+    neuron: bool,
+) -> Result<ExecutionStatus, Error> {
+    if neuron {
+        worker
+            .run_neuron_features(100, "model.1", neuron_feature_request())
+            .map(|observed| observed.status)
+    } else {
+        worker
+            .run(100, "model.1", request())
+            .map(|observed| observed.status)
+    }
+}
+
+#[test]
+fn unknown_single_request_fences_later_physical_calls() {
+    for neuron in [false, true] {
+        for failure in [
+            None,
+            Some(Error::DriverFailure(
+                "response lost after dispatch".to_string(),
+            )),
+            Some(Error::IndeterminateLifecycle),
+        ] {
+            let mut worker = InferenceWorker::new(
+                100,
+                "worker.unknown".to_string(),
+                3,
+                grant(),
+                Driver {
+                    indeterminate: failure.is_none(),
+                    run_error: failure.clone(),
+                    ..Driver::default()
+                },
+            )
+            .expect("worker");
+            worker.load_model(100, manifest()).expect("load");
+            let first = dispatch_single_request(&mut worker, neuron);
+            match failure {
+                None => assert_eq!(first, Ok(ExecutionStatus::Indeterminate)),
+                Some(error) => assert_eq!(first, Err(error)),
+            }
+
+            // The in-memory request slots are bookkeeping, not evidence that
+            // the backend has stopped using the loaded model.
+            let retry = dispatch_single_request(&mut worker, neuron);
+            let unload = worker.unload_model(100, "model.1");
+            let mut another = manifest();
+            another.model_id = "model.next".to_string();
+            let load = worker.load_model(100, another);
+            assert_eq!(worker.driver.run_calls, usize::from(!neuron));
+            assert_eq!(worker.driver.neuron_calls, usize::from(neuron));
+            assert_eq!(
+                worker.driver.unload_calls, 0,
+                "unknown execution allowed unload"
+            );
+            assert_eq!(
+                worker.driver.load_calls, 1,
+                "unknown execution allowed another load"
+            );
+            assert_eq!(retry, Err(Error::IndeterminateLifecycle));
+            assert_eq!(unload, Err(Error::IndeterminateLifecycle));
+            assert_eq!(load, Err(Error::IndeterminateLifecycle));
+            assert!(worker.poisoned);
+            assert!(worker.active_requests.is_empty());
+            assert_eq!(worker.models["model.1"].active_requests, 0);
+        }
+    }
+}
+
+#[test]
+fn reported_single_feature_memory_fences_after_exceeding_the_grant() {
+    // 4096 grant - 1024 selected resident - 16 retained input.
+    for (transient, permitted) in [(3056, true), (3057, false), (u64::MAX, false)] {
+        let driver = Driver {
+            feature_transient_bytes: Some(transient),
+            ..Driver::default()
+        };
+        let mut worker =
+            InferenceWorker::new(100, "worker.memory".into(), 3, grant(), driver).expect("worker");
+        worker.load_model(100, manifest()).expect("load");
+        let result = worker.run_neuron_features(100, "model.1", neuron_feature_request());
+        assert!(worker.active_requests.is_empty());
+        assert_eq!(worker.models["model.1"].active_requests, 0);
+        if permitted {
+            assert_eq!(
+                result.expect("exact grant").status,
+                ExecutionStatus::Succeeded
+            );
+            assert!(!worker.poisoned);
+        } else {
+            assert_eq!(result, Err(Error::ModelCapacity));
+            assert_eq!(
+                worker.run_neuron_features(100, "model.1", neuron_feature_request()),
+                Err(Error::IndeterminateLifecycle)
+            );
+            assert!(worker.poisoned);
+        }
+        assert_eq!(worker.driver.neuron_calls, 1);
+    }
+}
+
+#[test]
+fn single_feature_budget_accounts_for_other_loaded_models_before_and_after_dispatch() {
+    // Two 1024-byte residents, 16 bytes of input and at least 80 bytes of output.
+    for (budget, transient, calls) in [(2143, 80, 0), (2144, 80, 1), (2144, 81, 1)] {
+        let mut granted = grant();
+        granted.maximum_memory_bytes = budget;
+        let driver = Driver {
+            feature_transient_bytes: Some(transient),
+            ..Driver::default()
+        };
+        let mut worker =
+            InferenceWorker::new(100, "worker.memory".into(), 3, granted, driver).expect("worker");
+        worker.load_model(100, manifest()).expect("selected model");
+        let mut second = manifest();
+        second.model_id = "model.2".to_string();
+        second.model_digest = "9".repeat(64);
+        worker.load_model(100, second).expect("other resident");
+
+        let result = worker.run_neuron_features(100, "model.1", neuron_feature_request());
+        if budget == 2144 && transient == 80 {
+            assert_eq!(
+                result.expect("exact budget").status,
+                ExecutionStatus::Succeeded
+            );
+        } else {
+            assert_eq!(result, Err(Error::ModelCapacity));
+        }
+        assert_eq!(worker.driver.neuron_calls, calls);
+        assert_eq!(worker.poisoned, transient == 81);
+        assert!(worker.active_requests.is_empty());
+        assert_eq!(worker.models["model.1"].active_requests, 0);
+    }
+}
+
+#[test]
+fn unknown_single_request_fence_preserves_known_safe_rejections_and_terminals() {
+    for neuron in [false, true] {
+        let mut worker = InferenceWorker::new(
+            100,
+            "worker.known".to_string(),
+            3,
+            grant(),
+            Driver {
+                run_error: Some(Error::ModelMismatch),
+                ..Driver::default()
+            },
+        )
+        .expect("worker");
+        worker.load_model(100, manifest()).expect("load");
+
+        // A concrete driver admission rejection does not imply an in-flight
+        // effect. Preserve its error and leave the worker available.
+        assert_eq!(
+            dispatch_single_request(&mut worker, neuron),
+            Err(Error::ModelMismatch)
+        );
+        assert!(!worker.poisoned);
+        worker.driver.run_error = None;
+        worker.driver.fail_terminal = true;
+        assert_eq!(
+            dispatch_single_request(&mut worker, neuron),
+            Ok(ExecutionStatus::Failed)
+        );
+        assert!(!worker.poisoned);
+
+        worker.driver.fail_terminal = false;
+        assert_eq!(
+            dispatch_single_request(&mut worker, neuron),
+            Ok(ExecutionStatus::Succeeded)
+        );
+        worker
+            .unload_model(100, "model.1")
+            .expect("known terminal permits unload");
+        assert_eq!(worker.driver.run_calls + worker.driver.neuron_calls, 3);
+        assert_eq!(worker.driver.unload_calls, 1);
+    }
+}
+
+#[test]
+fn unknown_load_fences_but_known_capacity_rejection_allows_retry() {
+    for (first_error, fenced) in [
+        (Error::DriverFailure("load result unavailable".into()), true),
+        (Error::IndeterminateLifecycle, true),
+        (Error::ModelCapacity, false),
+    ] {
+        let driver = Driver {
+            load_error: Some(first_error.clone()),
+            ..Driver::default()
+        };
+        let mut worker =
+            InferenceWorker::new(100, "worker.load".into(), 3, grant(), driver).expect("worker");
+        assert_eq!(worker.load_model(100, manifest()), Err(first_error));
+        assert!(worker.models.is_empty());
+        assert!(worker.active_requests.is_empty());
+        worker.driver.load_error = None;
+        let retry = worker.load_model(100, manifest());
+        if fenced {
+            assert_eq!(retry, Err(Error::IndeterminateLifecycle));
+            assert_eq!(worker.driver.load_calls, 1);
+        } else {
+            retry.expect("known admission rejection changed no backend state");
+            assert_eq!(worker.driver.load_calls, 2);
+        }
+    }
+}
+
+#[test]
+fn invalid_provider_observations_fence_without_reusing_the_backend() {
+    let ordinary = DriverRunObservation {
+        terminal_observed: true,
+        succeeded: true,
+        output_digest: Some("9".repeat(64)),
+        consumed_tokens: 16,
+        observed_memory_bytes: 1_024,
+    };
+    let cases = [
+        (
+            DriverRunObservation {
+                consumed_tokens: 65,
+                ..ordinary.clone()
+            },
+            Error::TokenLimit,
+        ),
+        (
+            DriverRunObservation {
+                observed_memory_bytes: 4_097,
+                ..ordinary.clone()
+            },
+            Error::ModelCapacity,
+        ),
+        (
+            DriverRunObservation {
+                output_digest: None,
+                ..ordinary.clone()
+            },
+            Error::MissingTerminalOutput,
+        ),
+        (
+            DriverRunObservation {
+                succeeded: false,
+                output_digest: Some("invalid".into()),
+                ..ordinary
+            },
+            Error::InvalidDigest("output"),
+        ),
+    ];
+    for (observation, expected) in cases {
+        let driver = Driver {
+            run_observation: Some(observation),
+            ..Driver::default()
+        };
+        let mut worker = InferenceWorker::new(100, "worker.observation".into(), 3, grant(), driver)
+            .expect("worker");
+        worker.load_model(100, manifest()).expect("load");
+        assert_eq!(worker.run(100, "model.1", request()), Err(expected));
+        assert!(worker.active_requests.is_empty());
+        assert_eq!(worker.models["model.1"].active_requests, 0);
+        assert_eq!(
+            worker.run(100, "model.1", request()),
+            Err(Error::IndeterminateLifecycle)
+        );
+        assert_eq!(
+            worker.unload_model(100, "model.1"),
+            Err(Error::IndeterminateLifecycle)
+        );
+        assert_eq!(worker.driver.run_calls, 1);
+        assert_eq!(worker.driver.unload_calls, 0);
+    }
 }

@@ -28,6 +28,7 @@ use codex_app_server_protocol::ThreadResumeResponse;
 use codex_app_server_protocol::ThreadRollbackParams;
 use codex_app_server_protocol::ThreadRollbackResponse;
 use codex_app_server_protocol::ThreadStartParams;
+use codex_app_server_protocol::ThreadStartResponse;
 use codex_app_server_protocol::TurnCompletedNotification;
 use codex_app_server_protocol::TurnStartParams;
 use codex_app_server_protocol::TurnStartResponse;
@@ -469,13 +470,15 @@ async fn guardian_v2_routes_scoped_tool_approvals(
         | ThreadLifecycle::RootRollback
         | ThreadLifecycle::RootRestriction
         | ThreadLifecycle::RootUserRestriction => {
-            let started = app_server
-                .start_thread(ThreadStartParams {
+            let request_id = app_server
+                .send_thread_start_request_with_auto_env(ThreadStartParams {
                     approval_policy: Some(AskForApproval::OnRequest),
                     approvals_reviewer: Some(requested_reviewer),
                     ..Default::default()
                 })
                 .await?;
+            let started: ThreadStartResponse =
+                timeout(TIMEOUT, app_server.read_response(request_id)).await??;
             assert_eq!(
                 (started.model.as_str(), started.approvals_reviewer),
                 (MODEL, ApprovalsReviewer::AutoReview)

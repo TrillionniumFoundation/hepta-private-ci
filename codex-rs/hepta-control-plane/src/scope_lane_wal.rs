@@ -296,12 +296,11 @@ pub struct ScopeLaneFileWalV1 {
 
 impl ScopeLaneFileWalV1 {
     pub fn open(path: impl AsRef<Path>) -> Result<Self, ScopeLaneWalError> {
+        // Windows append-only handles cannot truncate incomplete tails.
+        // Use write access there; the exclusive lock and append_frame's seek
+        // preserve append order. Keep kernel append mode on other platforms.
         let mut options = OpenOptions::new();
-        // On Windows, FILE_APPEND_DATA can deny SetEndOfFile when repairing a
-        // fsynced incomplete frame. Hold the exclusive WAL owner lock and use
-        // FILE_WRITE_DATA, with append_frame's explicit seek-to-end on writes.
-        // Retain O_APPEND on Unix alongside its no-follow inode protections.
-        options.create(true).read(true).truncate(false);
+        options.create(true).truncate(false).read(true);
         #[cfg(windows)]
         options.write(true);
         #[cfg(not(windows))]
@@ -676,7 +675,7 @@ fn read_slice<'a>(
 }
 
 fn read_digest(bytes: &[u8], offset: &mut usize) -> Result<Digest32, ScopeLaneWalError> {
-    let array: [u8; 32] = read_slice(bytes, offset, 32)?
+    let array: [u8; 32] = read_slice(bytes, offset, /*length*/ 32)?
         .try_into()
         .map_err(|_| ScopeLaneWalError::Truncated)?;
     Ok(Digest32::from_array(array))

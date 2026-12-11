@@ -4,6 +4,7 @@ use std::io::BufRead;
 use std::io::BufReader;
 use std::io::Write;
 use std::os::unix::net::UnixListener;
+use std::os::unix::net::UnixStream;
 use std::path::Path;
 use std::path::PathBuf;
 use std::sync::Mutex;
@@ -13,9 +14,11 @@ use std::time::Instant;
 use anyhow::Context;
 use anyhow::Result;
 use codex_hepta_agent_protocol::AGENTD_CONTROL_SCHEMA_VERSION;
+use codex_hepta_agent_protocol::AgentdMethod;
 use codex_hepta_agent_protocol::AgentdPayload;
 use codex_hepta_agent_protocol::AgentdRequest;
 use codex_hepta_agent_protocol::AgentdResponse;
+use codex_hepta_agent_protocol::DrainSnapshot;
 use codex_hepta_agent_protocol::HealthSnapshot;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::Sha256Digest;
@@ -151,6 +154,12 @@ fn five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash() -> Resu
         .map(|agent_id| fixture.pids(agent_id))
         .collect::<Result<_>>()?;
 
+    // A disconnected probe is a property of one connection, not a signal
+    // to exit either child before the new supervisor verifies its identity.
+    let sockets = fixture.registry.layout().agent(&fixture.agents[3]);
+    drop(UnixStream::connect(sockets.agentd_control_socket())?);
+    drop(UnixStream::connect(sockets.matrixd_control_socket())?);
+
     let old = fixture.supervisor.take().context("supervisor")?;
     drop(old);
     let (recovered, report) = Supervisor::recover(
@@ -195,6 +204,30 @@ fn five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash() -> Resu
     Ok(())
 }
 
+fn paired_product_tempdir() -> Result<tempfile::TempDir> {
+    let mut builder = tempfile::Builder::new();
+    builder.prefix("hsup-pairs-");
+
+    // Preserve Darwin's established short root. On other Unix platforms,
+    // prefer the caller's temporary filesystem for the executable copies
+    // when the production control socket still fits.
+    #[cfg(not(target_os = "macos"))]
+    {
+        let first = AgentId::parse(IDS[0])?;
+        if let Ok(candidate) = builder.tempdir()
+            && let Ok(root) = HeptaFleetRoot::parse(candidate.path().join("fleet"))
+            && std::os::unix::net::SocketAddr::from_pathname(
+                root.layout().agent(&first).agentd_control_socket(),
+            )
+            .is_ok()
+        {
+            return Ok(candidate);
+        }
+    }
+
+    Ok(builder.tempdir_in("/tmp")?)
+}
+
 struct PairFleet {
     _temp: tempfile::TempDir,
     registry: FleetRegistry,
@@ -205,13 +238,7 @@ struct PairFleet {
 
 impl PairFleet {
     fn new(count: usize) -> Result<Self> {
-        // The child fixtures bind the same compact control sockets as the
-        // product.  Keep the synthetic fleet under a short root so Darwin's
-        // SUN_LEN limit is exercised against production geometry, not the
-        // SSD harness's intentionally deep temporary directory.
-        let temp = tempfile::Builder::new()
-            .prefix("hsup-pairs-")
-            .tempdir_in("/tmp")?;
+        let temp = paired_product_tempdir()?;
         let root = HeptaFleetRoot::parse(temp.path().join("fleet"))?;
         let registry = FleetRegistry::initialize(root.clone())?;
         let mut agents = Vec::new();
@@ -227,7 +254,9 @@ impl PairFleet {
             agents.push(agent_id);
         }
         let release_id = ReleaseId::parse("paired-process-fixture-v1")?;
-        let fixture_binary = std::env::current_exe()?;
+        // Bazel may launch this test through a runfiles symlink. The registry
+        // must still receive the real regular test executable.
+        let fixture_binary = std::env::current_exe()?.canonicalize()?;
         let child_args = vec![
             "--exact".to_string(),
             "paired_child_process".to_string(),
@@ -532,11 +561,11 @@ fn run_agent_child() -> Result<()> {
     let socket = layout.agentd_control_socket().to_path_buf();
     prepare_fixture_socket(&socket)?;
     let listener = UnixListener::bind(&socket)?;
+    let mut admission_closed = false;
     for stream in listener.incoming() {
-        let mut reader = BufReader::new(stream?);
-        let mut bytes = Vec::new();
-        reader.read_until(b'\n', &mut bytes)?;
-        let request: AgentdRequest = serde_json::from_slice(&bytes)?;
+        let Some((stream, request)) = read_fixture_request::<AgentdRequest>(stream?)? else {
+            continue;
+        };
         let run_root = PathBuf::from(
             std::env::var_os("HEPTA_AGENT_RUN_ROOT").context("HEPTA_AGENT_RUN_ROOT")?,
         );
@@ -544,27 +573,55 @@ fn run_agent_child() -> Result<()> {
             PathBuf::from(std::env::var_os("HEPTA_AGENT_HOME").context("HEPTA_AGENT_HOME")?);
         let workspace = std::env::current_dir()?;
         let lifecycle = latest_lifecycle(&run_root)?;
-        let running = lifecycle.lifecycle == AgentLifecycle::Running;
+        let payload = if request.schema_version != AGENTD_CONTROL_SCHEMA_VERSION
+            || request.spawn_generation != spawn_generation
+        {
+            AgentdPayload::Error {
+                code: "invalid_fixture_envelope".to_string(),
+                message: "fixture schema or spawn generation does not match".to_string(),
+            }
+        } else {
+            match request.method {
+                AgentdMethod::Health => AgentdPayload::Health(HealthSnapshot {
+                    promotion_ready: true,
+                    ready: lifecycle.lifecycle == AgentLifecycle::Running && !admission_closed,
+                    fenced: false,
+                    lifecycle: lifecycle.lifecycle,
+                    process_id: std::process::id(),
+                    workspace,
+                    home_root,
+                    run_root,
+                }),
+                AgentdMethod::Drain
+                    if lifecycle.lifecycle == AgentLifecycle::Draining
+                        && spawn_generation.checked_add(2) == Some(lifecycle.generation) =>
+                {
+                    // This child admits no work. Acknowledge only the persisted
+                    // draining generation, never a Health response.
+                    admission_closed = true;
+                    AgentdPayload::Drain(DrainSnapshot {
+                        admission_closed,
+                        running_turns: 0,
+                        drained: true,
+                        lifecycle: lifecycle.lifecycle,
+                        fenced: false,
+                    })
+                }
+                _ => AgentdPayload::Error {
+                    code: "invalid_fixture_method_or_lifecycle".to_string(),
+                    message: "fixture supports health and the exact drain transition".to_string(),
+                },
+            }
+        };
         let response = AgentdResponse {
             schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
             request_id: request.request_id,
             agent_id: agent_id.clone(),
             spawn_generation,
             current_generation: lifecycle.generation,
-            payload: AgentdPayload::Health(HealthSnapshot {
-                promotion_ready: true,
-                ready: running,
-                fenced: false,
-                lifecycle: lifecycle.lifecycle,
-                process_id: std::process::id(),
-                workspace,
-                home_root,
-                run_root,
-            }),
+            payload,
         };
-        let mut stream = reader.into_inner();
-        serde_json::to_writer(&mut stream, &response)?;
-        stream.write_all(b"\n")?;
+        write_fixture_response(stream, &response)?;
     }
     Ok(())
 }
@@ -611,10 +668,9 @@ fn run_matrix_child() -> Result<()> {
     prepare_fixture_socket(&socket)?;
     let listener = UnixListener::bind(&socket)?;
     for stream in listener.incoming() {
-        let mut reader = BufReader::new(stream?);
-        let mut bytes = Vec::new();
-        reader.read_until(b'\n', &mut bytes)?;
-        let request: MatrixdRequest = serde_json::from_slice(&bytes)?;
+        let Some((stream, request)) = read_fixture_request::<MatrixdRequest>(stream?)? else {
+            continue;
+        };
         let response = MatrixdResponse {
             schema_version: MATRIXD_CONTROL_SCHEMA_VERSION,
             request_id: request.request_id,
@@ -633,10 +689,59 @@ fn run_matrix_child() -> Result<()> {
                 fenced: false,
             }),
         };
-        let mut stream = reader.into_inner();
-        serde_json::to_writer(&mut stream, &response)?;
-        stream.write_all(b"\n")?;
+        write_fixture_response(stream, &response)?;
     }
+    Ok(())
+}
+
+fn read_fixture_request<T: serde::de::DeserializeOwned>(
+    stream: UnixStream,
+) -> Result<Option<(UnixStream, T)>> {
+    let mut reader = BufReader::new(stream);
+    let mut frame = Vec::new();
+    match reader.read_until(b'\n', &mut frame) {
+        // An earlier probe can disconnect before delivering a full frame.
+        Ok(_) if !frame.ends_with(b"\n") => Ok(None),
+        Ok(_) => Ok(Some((reader.into_inner(), serde_json::from_slice(&frame)?))),
+        Err(error) if error.kind() == std::io::ErrorKind::ConnectionReset => Ok(None),
+        Err(error) => Err(error.into()),
+    }
+}
+
+fn write_fixture_response(mut stream: UnixStream, response: &impl serde::Serialize) -> Result<()> {
+    let mut payload = serde_json::to_vec(response)?;
+    payload.push(b'\n');
+    // A probe may time out and close its stream while the fixture is
+    // replying. Only that connection is gone, not the listening child.
+    if let Err(error) = stream.write_all(&payload)
+        && !matches!(
+            error.kind(),
+            std::io::ErrorKind::BrokenPipe | std::io::ErrorKind::ConnectionReset
+        )
+    {
+        return Err(error.into());
+    }
+    Ok(())
+}
+
+#[test]
+fn paired_fixture_survives_a_closed_probe() -> Result<()> {
+    for frame in [b"".as_slice(), b"{\"partial\"".as_slice()] {
+        let (stream, mut client) = UnixStream::pair()?;
+        client.write_all(frame)?;
+        drop(client);
+        assert!(read_fixture_request::<serde_json::Value>(stream)?.is_none());
+    }
+    let response = serde_json::json!({"ready": true});
+    let (stream, client) = UnixStream::pair()?;
+    drop(client);
+    write_fixture_response(stream, &response)?;
+
+    let (stream, client) = UnixStream::pair()?;
+    write_fixture_response(stream, &response)?;
+    let mut reply = String::new();
+    BufReader::new(client).read_line(&mut reply)?;
+    assert_eq!(reply, "{\"ready\":true}\n");
     Ok(())
 }
 

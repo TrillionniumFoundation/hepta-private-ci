@@ -1,11 +1,3 @@
-use std::collections::BTreeMap;
-use std::collections::BTreeSet;
-use std::io::ErrorKind;
-use std::path::PathBuf;
-use std::sync::Arc;
-
-use chrono::DateTime;
-use chrono::Utc;
 use codex_arg0::Arg0DispatchPaths;
 use codex_core::ThreadManager;
 use codex_core::config::ConfigOverrides;
@@ -22,7 +14,6 @@ use codex_external_agent_migration::sessions::SessionMetadataMode;
 use codex_external_agent_migration::sessions::append_existing_session;
 use codex_external_agent_migration::sessions::append_imported_session_connector_names;
 use codex_external_agent_migration::sessions::detect_imported_cla_session_connectors_by_source_path;
-use codex_external_agent_migration::sessions::prepare_validated_session_import_with_metadata_mode;
 use codex_external_agent_migration::sessions::record_completed_session_imports;
 use codex_models_manager::manager::RefreshStrategy;
 use codex_protocol::ThreadId;
@@ -42,8 +33,16 @@ use codex_thread_store::ThreadPersistenceMetadata;
 use codex_thread_store::ThreadStore;
 use codex_thread_store::UpdateThreadMetadataParams;
 use futures::StreamExt;
+use std::collections::BTreeMap;
+use std::collections::BTreeSet;
+use std::io::ErrorKind;
+use std::path::PathBuf;
+use std::sync::Arc;
 use tokio::sync::Semaphore;
 
+use super::session_observation::ExternalSessionObservationHost;
+use super::session_observation::SessionObservationImportContext;
+use super::session_observation::prepare_session_import;
 use crate::config_manager::ConfigManager;
 
 const SESSION_IMPORT_CONCURRENCY: usize = 5;
@@ -74,6 +73,7 @@ pub(super) struct ExternalAgentSessionImporter {
     thread_store: Arc<dyn ThreadStore>,
     config_manager: ConfigManager,
     arg0_paths: Arg0DispatchPaths,
+    observation_host: Option<ExternalSessionObservationHost>,
 }
 
 impl ExternalAgentSessionImporter {
@@ -84,6 +84,7 @@ impl ExternalAgentSessionImporter {
         thread_store: Arc<dyn ThreadStore>,
         config_manager: ConfigManager,
         arg0_paths: Arg0DispatchPaths,
+        observation_host: Option<ExternalSessionObservationHost>,
     ) -> Self {
         Self {
             codex_home,
@@ -94,6 +95,7 @@ impl ExternalAgentSessionImporter {
             thread_store,
             config_manager,
             arg0_paths,
+            observation_host,
         }
     }
 
@@ -103,6 +105,7 @@ impl ExternalAgentSessionImporter {
         mut item_result: ExternalAgentConfigImportItemResult,
         metadata_mode: SessionMetadataMode,
         mut connector_names_by_source_path: BTreeMap<PathBuf, Vec<String>>,
+        observation_context: SessionObservationImportContext,
     ) -> ExternalAgentConfigImportItemResult {
         if sessions.is_empty() {
             return item_result;
@@ -120,9 +123,10 @@ impl ExternalAgentSessionImporter {
         let import_results = futures::stream::iter(sessions)
             .map(|session| {
                 let importer = self.clone();
+                let observation_context = observation_context.clone();
                 async move {
                     importer
-                        .import_requested_session(session, metadata_mode)
+                        .import_requested_session(session, metadata_mode, observation_context)
                         .await
                 }
             })
@@ -261,10 +265,11 @@ impl ExternalAgentSessionImporter {
         &self,
         session: ExternalAgentSessionMigration,
         metadata_mode: SessionMetadataMode,
+        observation_context: SessionObservationImportContext,
     ) -> Result<Option<SessionImportOutcome>, SessionImportFailure> {
         let source_path = session.path.clone();
         let Some(pending_import) = self
-            .prepare_session_import(session, metadata_mode)
+            .prepare_session_import(session, metadata_mode, observation_context)
             .await
             .map_err(|failure| SessionImportFailure {
                 source_path: source_path.clone(),
@@ -367,16 +372,24 @@ impl ExternalAgentSessionImporter {
         &self,
         session: ExternalAgentSessionMigration,
         metadata_mode: SessionMetadataMode,
+        observation_context: SessionObservationImportContext,
     ) -> Result<Option<PendingSessionImport>, SessionImportStepFailure> {
         let codex_home = self.codex_home.clone();
+        let observation_host = self.observation_host.clone();
         tokio::task::spawn_blocking(move || {
-            prepare_validated_session_import_with_metadata_mode(&codex_home, session, metadata_mode)
+            prepare_session_import(
+                &codex_home,
+                session,
+                metadata_mode,
+                observation_context,
+                observation_host.as_ref(),
+            )
         })
         .await
-        .map_err(|err| {
+        .map_err(|_| {
             SessionImportStepFailure::new(
                 "session_preparation_task_failed",
-                format!("external agent session preparation task failed: {err}"),
+                "external agent session preparation task failed".to_string(),
             )
         })?
         .map_err(|err| {
@@ -453,7 +466,7 @@ impl ExternalAgentSessionImporter {
         } else {
             ThreadMemoryMode::Disabled
         };
-        let now = Utc::now();
+        let now = codex_utils_time::Timestamp::now();
         let create_params = CreateThreadParams {
             session_id: thread_id.into(),
             thread_id,
@@ -511,8 +524,8 @@ impl ExternalAgentSessionImporter {
             })
             .and_then(|(created_at, updated_at)| {
                 Some((
-                    DateTime::from_timestamp(created_at, /*nsecs*/ 0)?,
-                    DateTime::from_timestamp(updated_at, /*nsecs*/ 0)?,
+                    codex_utils_time::Timestamp::from_timestamp(created_at, /*nsecs*/ 0)?,
+                    codex_utils_time::Timestamp::from_timestamp(updated_at, /*nsecs*/ 0)?,
                 ))
             })
             .unwrap_or((now, now));

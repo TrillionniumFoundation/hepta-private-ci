@@ -159,6 +159,7 @@ impl AppServerModelDriver {
             return Ok(output);
         }
         let request_id = record.request.request_id;
+        let mut pending_capture = None;
         match self
             .run_once(
                 control,
@@ -167,6 +168,7 @@ impl AppServerModelDriver {
                 context_query,
                 intelligence,
                 cancellation,
+                &mut pending_capture,
             )
             .await
         {
@@ -175,9 +177,13 @@ impl AppServerModelDriver {
                     control.cancel_native(&request_id)?;
                 }
                 let settled = control.settle_native(&request_id, output)?;
-                settled.observation.ok_or_else(|| {
-                    "durable execution settlement omitted its normalized observation".into()
-                })
+                let output = settled
+                    .observation
+                    .ok_or("durable execution settlement omitted its normalized observation")?;
+                if let (Some(owner), Some(pending)) = (&self.observation_owner, pending_capture) {
+                    owner.publish(&self.config, &request_id, pending, &output)?;
+                }
+                Ok(output)
             }
             Err(error) => {
                 if control

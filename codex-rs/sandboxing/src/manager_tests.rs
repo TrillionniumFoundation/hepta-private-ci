@@ -528,6 +528,8 @@ fn transform_for_direct_spawn_windows_materializes_inner_helper() {
     let codex_home = tempfile::TempDir::new().expect("codex home");
     let helper_dir = tempfile::TempDir::new().expect("helper dir");
     let configured_helper = helper_dir.path().join("configured-codex-helper.exe");
+    let wrapper = AbsolutePathBuf::from_absolute_path(helper_dir.path().join("codex.exe"))
+        .expect("absolute wrapper path");
     std::fs::write(&configured_helper, b"helper").expect("write configured helper");
     let cwd = AbsolutePathBuf::from_absolute_path(helper_dir.path()).expect("absolute cwd");
     let cwd_uri = PathUri::from_abs_path(&cwd);
@@ -566,6 +568,7 @@ fn transform_for_direct_spawn_windows_materializes_inner_helper() {
         .transform_for_direct_spawn_with_codex_home(
             SandboxDirectSpawnTransformRequest {
                 workspace_roots: workspace_roots.as_slice(),
+                windows_wrapper_exe: Some(&wrapper),
                 windows_sandbox_proxy_settings_mode:
                     codex_windows_sandbox::WindowsSandboxProxySettingsMode::Preserve,
                 transform: SandboxTransformRequest {
@@ -605,7 +608,7 @@ fn transform_for_direct_spawn_windows_materializes_inner_helper() {
     assert_eq!(exec_request.sandbox, SandboxType::None);
     assert_eq!(
         exec_request.command.first(),
-        Some(&configured_helper.display().to_string())
+        Some(&wrapper.display().to_string())
     );
     assert!(
         exec_request

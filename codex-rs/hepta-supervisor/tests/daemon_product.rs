@@ -3,12 +3,14 @@
 use std::io::Read;
 use std::io::Write;
 use std::os::unix::fs::PermissionsExt;
+use std::path::PathBuf;
 use std::process::Child;
 use std::process::Command;
 use std::process::Stdio;
 use std::time::Duration;
 use std::time::Instant;
 
+use anyhow::Context;
 use anyhow::Result;
 use anyhow::ensure;
 use codex_hepta_contracts::AgentId;
@@ -23,14 +25,7 @@ const AGENT_ID: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn product_binary_is_single_instance_owner_only_and_bad_frames_are_isolated() -> Result<()> {
-    // The production fleet root is deliberately short enough for Darwin's
-    // Unix-domain socket limit.  The SSD build harness uses a much deeper TMP
-    // root, so keep this product test's synthetic fleet under a short root as
-    // well instead of testing an impossible deployment geometry.
-    let temp = tempfile::Builder::new()
-        .prefix("hsup-product-")
-        .tempdir_in("/tmp")?;
-    let root = temp.path().canonicalize()?;
+    let (_temp, root) = daemon_product_tempdir()?;
     let fleet_root = HeptaFleetRoot::parse(root.join("fleet"))?;
     let registry = FleetRegistry::initialize(fleet_root.clone())?;
     let workspace = root.join("workspace");
@@ -45,7 +40,7 @@ async fn product_binary_is_single_instance_owner_only_and_bad_frames_are_isolate
 
     let mut daemon = DaemonChild::spawn(fleet_root.as_path())?;
     let client = wait_for_daemon(&registry).await?;
-    let health = client.health().await?;
+    let health = client.health().await.context("initial daemon health")?;
     ensure!(health.ready && health.registered_agents == 1);
     let initial_epoch = health.supervisor_epoch;
     ensure!(
@@ -97,19 +92,30 @@ async fn product_binary_is_single_instance_owner_only_and_bad_frames_are_isolate
         "invalid frame reflected private request content"
     );
     ensure!(
-        client.health().await?.ready,
+        client
+            .health()
+            .await
+            .context("health after malformed frames")?
+            .ready,
         "malformed frame stopped daemon"
     );
     send_oversized_frame(registry.layout().supervisor_socket())?;
     ensure!(
-        client.health().await?.ready,
+        client
+            .health()
+            .await
+            .context("health after oversized frame")?
+            .ready,
         "oversized frame stopped daemon"
     );
 
     daemon.kill()?;
     let mut restarted = DaemonChild::spawn(fleet_root.as_path())?;
     let restarted_client = wait_for_daemon(&registry).await?;
-    let restarted_health = restarted_client.health().await?;
+    let restarted_health = restarted_client
+        .health()
+        .await
+        .context("health after daemon restart")?;
     ensure!(restarted_health.ready);
     ensure!(
         restarted_health.supervisor_epoch != initial_epoch,
@@ -121,13 +127,37 @@ async fn product_binary_is_single_instance_owner_only_and_bad_frames_are_isolate
     Ok(())
 }
 
+fn daemon_product_tempdir() -> Result<(tempfile::TempDir, PathBuf)> {
+    let mut builder = tempfile::Builder::new();
+    builder.prefix("hsup-product-");
+
+    // Keep Darwin's short root. Elsewhere prefer caller storage only when the
+    // real daemon socket fits after resolving any parent symlinks.
+    #[cfg(not(target_os = "macos"))]
+    if let Ok(candidate) = builder.tempdir()
+        && let Ok(root) = candidate.path().canonicalize()
+        && let Ok(fleet) = HeptaFleetRoot::parse(root.join("fleet"))
+        && std::os::unix::net::SocketAddr::from_pathname(fleet.layout().supervisor_socket()).is_ok()
+    {
+        return Ok((candidate, root));
+    }
+
+    let candidate = builder.tempdir_in("/tmp")?;
+    let root = candidate.path().canonicalize()?;
+    Ok((candidate, root))
+}
+
 fn send_bounded_frame(path: &std::path::Path, frame: &[u8]) -> Result<serde_json::Value> {
     let mut stream = std::os::unix::net::UnixStream::connect(path)?;
     stream.set_read_timeout(Some(Duration::from_secs(3)))?;
-    stream.write_all(frame)?;
-    stream.shutdown(std::net::Shutdown::Write)?;
+    stream
+        .write_all(frame)
+        .context("write bounded control frame")?;
+    // The newline completes this frame; the daemon may close after its reply.
     let mut response = Vec::new();
-    stream.read_to_end(&mut response)?;
+    stream
+        .read_to_end(&mut response)
+        .context("read bounded control response")?;
     ensure!(
         response.ends_with(b"\n"),
         "bad frame did not get bounded error"
@@ -149,8 +179,12 @@ fn assert_wire_error(value: &serde_json::Value, request_id: u64, code: &str) -> 
 fn send_oversized_frame(path: &std::path::Path) -> Result<()> {
     let mut stream = std::os::unix::net::UnixStream::connect(path)?;
     stream.set_write_timeout(Some(Duration::from_secs(3)))?;
-    stream.write_all(&vec![b'x'; 65_537])?;
-    stream.shutdown(std::net::Shutdown::Write)?;
+    stream
+        .write_all(&vec![b'x'; 65_537])
+        .context("write oversized control frame")?;
+    // The extra byte reaches the server's original take(MAX + 1) rejection.
+    // Dropping this peer closes it without requiring a successful half-close
+    // after the server has rejected the frame and closed its end.
     Ok(())
 }
 

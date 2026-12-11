@@ -2,8 +2,8 @@
 //!
 //! The original V1 functions remain available. This additive surface rejects
 //! duplicate underlying evidence even when callers relabel samples, and uses
-//! the artifact's canonical cell ordering for binary lookup after an O(n)
-//! validation on every call. Use LoadedTabularOperatorV1 for once-validated
+//! the artifact's canonical cell ordering for binary lookup after bounded
+//! structural validation on every call. Use LoadedTabularOperatorV1 for once-validated
 //! persisted candidates and O(log n) repeated lookups.
 
 use std::error::Error as StdError;
@@ -15,11 +15,29 @@ use crate::LearnedOperatorError;
 use crate::TabularOperatorArtifactV1;
 use crate::TabularOperatorPlanV1;
 use crate::TabularOperatorPredictionV1;
+use crate::WorkControlV1;
 use crate::fit_tabular_operator;
+use crate::fit_tabular_operator_controlled_v3;
+use crate::learned::validate_tabular_artifact;
 
 pub fn fit_tabular_operator_strict_v2(
     plan: TabularOperatorPlanV1,
 ) -> Result<TabularOperatorArtifactV1, StrictLearnedOperatorError> {
+    reject_duplicate_evidence(&plan)?;
+    Ok(fit_tabular_operator(plan)?)
+}
+
+pub fn fit_tabular_operator_strict_controlled_v3(
+    plan: TabularOperatorPlanV1,
+    control: &WorkControlV1,
+) -> Result<TabularOperatorArtifactV1, StrictLearnedOperatorError> {
+    reject_duplicate_evidence(&plan)?;
+    Ok(fit_tabular_operator_controlled_v3(plan, control)?)
+}
+
+fn reject_duplicate_evidence(
+    plan: &TabularOperatorPlanV1,
+) -> Result<(), StrictLearnedOperatorError> {
     let mut evidence = plan
         .samples
         .iter()
@@ -32,7 +50,7 @@ pub fn fit_tabular_operator_strict_v2(
     {
         return Err(StrictLearnedOperatorError::DuplicateEvidence);
     }
-    Ok(fit_tabular_operator(plan)?)
+    Ok(())
 }
 
 pub fn predict_tabular_operator_indexed_v2(
@@ -40,12 +58,8 @@ pub fn predict_tabular_operator_indexed_v2(
     sensor_id: &StableId,
     action_id: &StableId,
 ) -> Result<TabularOperatorPredictionV1, StrictLearnedOperatorError> {
-    if artifact.cells.windows(2).any(|adjacent| {
-        (&adjacent[0].sensor_id, &adjacent[0].action_id)
-            >= (&adjacent[1].sensor_id, &adjacent[1].action_id)
-    }) {
-        return Err(StrictLearnedOperatorError::NonCanonicalArtifact);
-    }
+    validate_tabular_artifact(artifact)
+        .map_err(|_| StrictLearnedOperatorError::NonCanonicalArtifact)?;
     let index = artifact
         .cells
         .binary_search_by(|cell| (&cell.sensor_id, &cell.action_id).cmp(&(sensor_id, action_id)))
@@ -154,6 +168,18 @@ mod tests {
             fit_tabular_operator_strict_v2(duplicate),
             Err(StrictLearnedOperatorError::DuplicateEvidence)
         );
+    }
+
+    #[test]
+    fn op_05_controlled_fit_honors_cancellation() {
+        let (control, cancellation) = crate::WorkControlV1::new(1_000, 100).unwrap();
+        cancellation.cancel();
+        assert!(matches!(
+            fit_tabular_operator_strict_controlled_v3(plan(), &control),
+            Err(StrictLearnedOperatorError::Learned(
+                LearnedOperatorError::WorkControl(crate::WorkControlError::Cancelled)
+            ))
+        ));
     }
 
     #[test]

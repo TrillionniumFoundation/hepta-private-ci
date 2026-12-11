@@ -66,6 +66,40 @@ fn output() -> NativeRunOutput {
     }
 }
 
+#[test]
+fn native_turn_budget_cannot_be_extended_by_wall_clock_rollback() {
+    let signed_deadline_ms = 10_000;
+    assert_eq!(
+        remaining_budget(7_500, signed_deadline_ms, Duration::from_secs(1)),
+        Duration::from_secs(1)
+    );
+    assert_eq!(
+        remaining_budget(7_500, signed_deadline_ms, Duration::ZERO),
+        Duration::ZERO
+    );
+    assert_eq!(
+        remaining_budget(9_750, signed_deadline_ms, Duration::from_secs(1)),
+        Duration::from_millis(250)
+    );
+    assert_eq!(
+        remaining_budget(10_001, signed_deadline_ms, Duration::from_secs(1)),
+        Duration::ZERO
+    );
+}
+
+#[test]
+fn appended_reconciliation_reason_stays_within_durable_utf8_byte_limit() {
+    let note = format!("grace observed: {}", "界".repeat(1024));
+    let reason = append_stop_reason(
+        Some(format!("provider interruption: {}", "界".repeat(1024))),
+        note.clone(),
+    );
+
+    assert!(reason.len() <= MAX_STOP_REASON_BYTES);
+    assert!(reason.is_char_boundary(reason.len()));
+    assert!(reason.ends_with(truncate_utf8(&note, MAX_STOP_REASON_BYTES - 2)));
+}
+
 fn terminal(thread: &str, turn: &str, status: TurnStatus) -> ServerNotification {
     ServerNotification::TurnCompleted(TurnCompletedNotification {
         thread_id: thread.to_string(),
@@ -376,6 +410,53 @@ async fn owner_timeout_and_terminal_first_selection_cannot_authorize_success() {
 }
 
 #[tokio::test]
+async fn late_reconciliation_preserves_usage_and_durable_restrictions() {
+    let mut completed = output();
+    observe_for_test(
+        &mut completed,
+        terminal("thread-a", "turn-a", TurnStatus::Completed),
+    )
+    .unwrap();
+    let mut previous = output();
+    previous.observed_output_tokens = Some(19);
+    previous.boundary_status = NativeBoundaryStatus::TimedOut;
+    previous.stop_reason = Some("request deadline elapsed".to_string());
+    let mut timed_out = completed.clone();
+    retain_reconciled_native_facts(&mut timed_out, Some(&previous));
+    verify_owner_health(
+        &mut timed_out,
+        async { Ok(ready_owner()) },
+        Instant::now() + RPC_TIMEOUT,
+    )
+    .await
+    .unwrap();
+    assert!(timed_out.terminal_observed);
+    assert_eq!(timed_out.status, NativeRunStatus::Completed);
+    assert_eq!(timed_out.observed_output_tokens, Some(19));
+    assert_eq!(timed_out.boundary_status, NativeBoundaryStatus::TimedOut);
+    assert_eq!(timed_out.stop_reason, previous.stop_reason);
+    assert!(!timed_out.succeeded());
+
+    previous.boundary_status = NativeBoundaryStatus::Quarantined;
+    previous.owner_authority = NativeOwnerAuthority::Lost {
+        reason: "original owner was fenced".to_string(),
+    };
+    retain_reconciled_native_facts(&mut completed, Some(&previous));
+    assert_eq!(
+        verify_owner_health(
+            &mut completed,
+            async { Ok(ready_owner()) },
+            Instant::now() + RPC_TIMEOUT,
+        )
+        .await,
+        Err("original owner was fenced".to_string())
+    );
+    assert_eq!(completed.owner_authority, previous.owner_authority);
+    assert_eq!(completed.boundary_status, NativeBoundaryStatus::Quarantined);
+    assert!(!completed.succeeded());
+}
+
+#[tokio::test]
 async fn success_requires_both_matching_completion_and_final_ready_owner() {
     let mut output = output();
     observe_for_test(
@@ -406,23 +487,32 @@ fn cognitive_final_use_revalidation_follows_durable_dispatch_and_precedes_turn_s
     let revalidation = source
         .find("owner.revalidate_cognitive_context(snapshot).await")
         .expect("final-use cognitive revalidation");
+    let final_use_entry = source
+        .find("verified_use.enter(&authority_binding)")
+        .expect("final-use permit entry");
     let turn_start = source
-        .find("client.request_typed::<TurnStartResponse>(ClientRequest::TurnStart")
+        .find("send_authorized_turn_start(&mut client, entered_use, turn_params)")
         .expect("physical turn start");
-    let durable_stop = source
+    let durable_stop = source[revalidation..]
         .find("control.abort_native_before_effect(")
-        .expect("durable pre-turn stop");
+        .map(|position| revalidation + position)
+        .expect("durable stop after failed revalidation");
+    let (run, authorized_sender) = source
+        .split_once("async fn send_authorized_turn_start(")
+        .expect("authorized turn start helper");
+    let physical_request = ".request_typed_observed(ClientRequest::TurnStart";
+    assert!(!run.contains(physical_request));
+    assert!(authorized_sender.contains(physical_request));
     assert!(durable_dispatch < revalidation);
-    assert!(revalidation < turn_start);
-    assert!(durable_stop < turn_start);
+    assert!(revalidation < durable_stop);
+    assert!(durable_stop < final_use_entry);
+    assert!(final_use_entry < turn_start);
 }
 
 #[cfg(unix)]
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone() -> Result<()> {
     use std::sync::Arc;
-    use std::time::SystemTime;
-    use std::time::UNIX_EPOCH;
 
     use codex_hepta_agentd::test_support::CognitiveTestHost;
     use codex_hepta_infer_core::durable_control::DurableInferenceControl;
@@ -442,16 +532,40 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     let server = responses::start_mock_server().await;
     let response = responses::sse(vec![
         responses::ev_response_created("resp-cognitive-worker"),
+        responses::ev_message_item_added("msg-cognitive-worker", ""),
+        responses::ev_output_text_delta("fresh context accepted"),
         responses::ev_assistant_message("msg-cognitive-worker", "fresh context accepted"),
         responses::ev_completed("resp-cognitive-worker"),
     ]);
     let response_mock = responses::mount_sse_once(&server, response).await;
 
-    let nonce = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
-    let root = std::env::temp_dir().join(format!("hepta-cognitive-worker-e2e-{nonce}"));
+    // Keep the real Unix socket within Darwin's address limit while retaining
+    // independent sibling paths for the agent state and the worker journal.
+    let temporary = tempfile::tempdir()?;
+    let root = temporary.path().join("h");
     let agent_id = codex_hepta_contracts::AgentId::parse(AGENT_ID)?;
-    let host =
-        CognitiveTestHost::start(root, agent_id, MODEL, &format!("{}/v1", server.uri())).await?;
+    // This is a physical Agentd/App Server integration test: a real
+    // source-built Codex CLI is required for hidden exec-server helpers.
+    // Never substitute the Rust test harness for the Codex executable.
+    let codex_executable = if let Some(path) = std::env::var_os("HEPTA_COGNITIVE_TEST_CODEX_EXE") {
+        std::path::PathBuf::from(path)
+    } else if codex_utils_cargo_bin::runfiles_available() {
+        let binary_name = format!("codex{}", std::env::consts::EXE_SUFFIX);
+        codex_utils_cargo_bin::resolve_bazel_runfile(
+            Some("codex-rs/cli"),
+            std::path::Path::new(&binary_name),
+        )?
+    } else {
+        codex_utils_cargo_bin::cargo_bin("codex")?
+    };
+    let host = CognitiveTestHost::start(
+        root,
+        agent_id,
+        MODEL,
+        &format!("{}/v1", server.uri()),
+        &codex_executable,
+    )
+    .await?;
     let _accepted_memory = host
         .seed_verified_memory("worker-final-use-accept", ACCEPT_MEMORY)
         .await?;
@@ -459,9 +573,18 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     let authority_directory = tempfile::tempdir()?;
     let (authorizer, issuer) = crate::final_use_authorizer::tests::independent_test_authorizer(
         authority_directory.path(),
-        3,
+        4,
     )
     .await?;
+    let capture = Arc::new(NativeTurnObservationOwnerV1::new(
+        host.agent_id().clone(),
+        1,
+        MODEL.to_string(),
+        NativeTurnCaptureCapacityV1 {
+            maximum_records: 1,
+            maximum_payload_bytes: 1024 * 1024,
+        },
+    )?);
     let driver = AppServerModelDriver::new(NativeWorkerConfig {
         agentd_socket: host.control_socket().to_path_buf(),
         agent_id: host.agent_id().clone(),
@@ -469,9 +592,11 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         model: MODEL.to_string(),
         timeout: Duration::from_secs(20),
     })?
-    .with_turn_start_authorizer(Arc::new(authorizer));
-    let journal = std::env::temp_dir().join(format!("hepta-cognitive-worker-e2e-{nonce}.journal"));
-    let mut durable = DurableInferenceControl::open(&journal, 8)?;
+    .with_turn_start_authorizer(Arc::new(authorizer))
+    .with_observation_owner(Arc::clone(&capture))?;
+    let journal = temporary.path().join("journal");
+    let mut durable = DurableInferenceControl::open(&journal, 8)
+        .map_err(|error| format!("open physical worker journal: {error}"))?;
 
     let accepted = driver
         .run(
@@ -499,6 +624,49 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     assert!(accepted_record.turn_id.is_some());
     assert_eq!(accepted_record.observation.as_ref(), Some(&accepted));
     assert_eq!(accepted_record.pre_dispatch_stop, None);
+
+    let captured = capture
+        .get(ACCEPT_REQUEST_ID)?
+        .ok_or("missing observed native turn")?;
+    assert_eq!(captured.owner(), host.agent_id());
+    assert_eq!(captured.generation(), 1);
+    assert_eq!(
+        captured.authority(),
+        codex_hepta_types::AuthorityPosture::DENY_ALL
+    );
+    let submitted: TurnStartParams = serde_json::from_slice(captured.request_payload())?;
+    assert_eq!(submitted.thread_id, accepted.thread_id);
+    assert_eq!(
+        submitted.client_user_message_id.as_deref(),
+        Some(ACCEPT_REQUEST_ID)
+    );
+    assert_eq!(
+        submitted.input,
+        vec![UserInput::Text {
+            text: "answer from the verified memory".into(),
+            text_elements: Vec::new(),
+        }]
+    );
+    assert!(String::from_utf8_lossy(captured.request_payload()).contains(ACCEPT_MEMORY));
+    let completed: TurnCompletedNotification = serde_json::from_slice(captured.terminal_payload())?;
+    assert_eq!(completed.thread_id, accepted.thread_id);
+    assert_eq!(completed.turn.id, accepted.turn_id);
+    assert_eq!(completed.turn.status, TurnStatus::Completed);
+    assert_eq!(
+        serde_json::from_slice::<NativeRunOutput>(captured.output_payload())?,
+        accepted
+    );
+    assert_eq!(
+        Digest32::of_bytes(captured.request_payload()).to_string(),
+        accepted_record
+            .dispatch
+            .as_ref()
+            .unwrap()
+            .codex_payload_digest
+            .as_ref()
+            .unwrap()
+            .as_str()
+    );
 
     assert_eq!(
         response_mock.requests().len(),
@@ -636,7 +804,8 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     );
 
     drop(durable);
-    let reopened = DurableInferenceControl::open(&journal, 8)?;
+    let mut reopened = DurableInferenceControl::open(&journal, 8)
+        .map_err(|error| format!("reopen journal after physical worker checks: {error}"))?;
     assert_eq!(
         reopened.native_record(ACCEPT_REQUEST_ID),
         Some(&accepted_record)
@@ -646,6 +815,63 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         reopened.native_record(CORRECTION_REQUEST_ID),
         Some(&correction_stopped)
     );
+
+    assert!(capture.get(RACE_REQUEST_ID)?.is_none());
+    assert!(capture.get(CORRECTION_REQUEST_ID)?.is_none());
+    let second_response = responses::sse(vec![
+        responses::ev_response_created("resp-native-capture-full"),
+        responses::ev_message_item_added("msg-native-capture-full", ""),
+        responses::ev_output_text_delta("capacity does not stop the model"),
+        responses::ev_assistant_message(
+            "msg-native-capture-full",
+            "capacity does not stop the model",
+        ),
+        responses::ev_completed("resp-native-capture-full"),
+    ]);
+    let second_mock = responses::mount_sse_once(&server, second_response).await;
+    let full_id = "native-capture-capacity-refusal";
+    let second = driver
+        .run(
+            &mut reopened,
+            NativeAdmission {
+                request_id: full_id.to_string(),
+                maximum_in_flight: 1,
+            },
+            "a separately authorized second turn".into(),
+            None,
+            &CancellationToken::new(),
+        )
+        .await?;
+    assert!(
+        second.succeeded(),
+        "full observation cache must not stop the real ordinary turn"
+    );
+    assert_eq!(second_mock.requests().len(), 1);
+    assert!(capture.get(full_id)?.is_none());
+    assert_eq!(capture.capacity_refusals()?, 1);
+    assert_eq!(
+        capture.get(ACCEPT_REQUEST_ID)?.unwrap().digest(),
+        captured.digest()
+    );
+    let replay = driver
+        .run(
+            &mut reopened,
+            NativeAdmission {
+                request_id: full_id.to_string(),
+                maximum_in_flight: 1,
+            },
+            "a separately authorized second turn".into(),
+            None,
+            &CancellationToken::new(),
+        )
+        .await?;
+    assert_eq!(replay, second);
+    assert_eq!(second_mock.requests().len(), 1);
+    assert!(
+        capture.get(full_id)?.is_none(),
+        "journal replay must not synthesize provenance"
+    );
+    assert_eq!(capture.capacity_refusals()?, 1);
     drop(reopened);
     let _ = std::fs::remove_file(&journal);
     issuer.await??;
@@ -764,3 +990,6 @@ fn final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift() {
         .is_err()
     );
 }
+
+#[path = "native_turn_capture_tests.rs"]
+mod capture_tests;

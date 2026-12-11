@@ -1,5 +1,7 @@
 use std::sync::Arc;
+use std::sync::OnceLock;
 use std::time::Duration;
+use std::time::Instant;
 
 use codex_exec_server_protocol::JSONRPCMessage;
 use codex_exec_server_protocol::JSONRPCRequest;
@@ -184,17 +186,23 @@ async fn request_queue_waits_for_dispatcher_admission_before_recording_telemetry
     ));
     let mut router = RpcRouter::new();
     let execution_started = Arc::new(Notify::new());
+    let execution_started_at = Arc::new(OnceLock::new());
     let release_execution = Arc::new(Notify::new());
     let notify_execution_started = Arc::clone(&execution_started);
+    let record_execution_start = Arc::clone(&execution_started_at);
     let wait_for_execution_release = Arc::clone(&release_execution);
     let route_setup_duration = Duration::from_millis(200);
     router.request(
         "test/queued",
         move |_handler: Arc<ExecServerHandler>, _params: ()| {
             let execution_started = Arc::clone(&notify_execution_started);
+            let started_at = Arc::clone(&record_execution_start);
             let release_execution = Arc::clone(&wait_for_execution_release);
             std::thread::sleep(route_setup_duration);
             async move {
+                started_at
+                    .set(Instant::now())
+                    .expect("request should execute once");
                 execution_started.notify_one();
                 release_execution.notified().await;
                 Ok::<_, codex_exec_server_protocol::JSONRPCErrorError>(())
@@ -299,6 +307,16 @@ async fn request_queue_waits_for_dispatcher_admission_before_recording_telemetry
         queue_duration >= Duration::from_millis(25),
         "queue latency should include the occupied admission lane"
     );
+    // The queue clock starts before span creation; use the same monotonic
+    // clock for the upper bound rather than comparing it with exported spans.
+    let elapsed_before_execution = execution_started_at
+        .get()
+        .expect("request execution start should be recorded")
+        .duration_since(queued_at);
+    assert!(
+        queue_duration <= elapsed_before_execution.saturating_sub(route_setup_duration),
+        "queue latency must exclude synchronous request decoding and route setup"
+    );
     assert_eq!(
         data_point
             .attributes()
@@ -336,11 +354,6 @@ async fn request_queue_waits_for_dispatcher_admission_before_recording_telemetry
     assert!(
         request_duration >= Duration::from_millis(25),
         "the end-to-end request span should include the admission wait"
-    );
-    assert!(
-        queue_duration
-            <= request_duration.saturating_sub(route_setup_duration) + Duration::from_millis(5),
-        "queue latency must exclude synchronous request decoding and route setup"
     );
 
     metrics.shutdown().expect("shutdown metrics");

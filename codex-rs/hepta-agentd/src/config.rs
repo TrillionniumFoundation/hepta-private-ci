@@ -81,6 +81,7 @@ pub struct AgentdConfig {
     evidence_recovery_frontier_file: Option<PathBuf>,
     evidence_recovery_frontier_trust_file: Option<PathBuf>,
     objective_profile_file: Option<PathBuf>,
+    objective_input_owner: Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>>,
     authbus_checkpoint_file: Option<PathBuf>,
     cognitive_ranker: Option<std::sync::Arc<crate::PinnedCognitiveRanker>>,
     production_operations: Option<crate::AgentdProductionOperationRuntimeConfig>,
@@ -89,6 +90,7 @@ pub struct AgentdConfig {
     cognitive_retrieval_context: Option<std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
     cognitive_retrieval_learning: Option<std::sync::Arc<crate::CognitiveRetrievalLearningSink>>,
     plasticity_bootstrap: Option<crate::PlasticityRuntimeBootstrapV1>,
+    shared_terminal_bootstrap: Option<crate::SharedTerminalRuntimeBootstrapV1>,
     intuition_policy_host: Option<std::sync::Arc<crate::AgentdIntuitionPolicyHostV1>>,
     intelligence_product_runner: Option<std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>>,
     intelligence_invocation_provider:
@@ -204,6 +206,7 @@ impl AgentdConfig {
             evidence_recovery_frontier_file: None,
             evidence_recovery_frontier_trust_file: None,
             objective_profile_file: None,
+            objective_input_owner: None,
             authbus_checkpoint_file: None,
             cognitive_ranker: None,
             production_operations: None,
@@ -212,6 +215,7 @@ impl AgentdConfig {
             cognitive_retrieval_context: None,
             cognitive_retrieval_learning: None,
             plasticity_bootstrap: None,
+            shared_terminal_bootstrap: None,
             intuition_policy_host: None,
             intelligence_product_runner: None,
             intelligence_invocation_provider: None,
@@ -467,6 +471,36 @@ impl AgentdConfig {
         self.plasticity_bootstrap.take()
     }
 
+    /// Attach learning for this exact workspace and generation, sharing the
+    /// configured product intuition sink's sole LedgerWriter instance.
+    pub fn with_shared_terminal_runtime(
+        mut self,
+        bootstrap: crate::SharedTerminalRuntimeBootstrapV1,
+    ) -> Result<Self, AgentdError> {
+        bootstrap.require_identity(&self.identity)?;
+        let host = self.intuition_policy_host.as_ref().ok_or_else(|| {
+            AgentdError::Invalid(
+                "configure the product intuition owner before shared terminal learning".into(),
+            )
+        })?;
+        bootstrap.require_policy_host(host)?;
+        if self.shared_terminal_bootstrap.is_some() {
+            return Err(AgentdError::Invalid(
+                "shared terminal runtime already configured".into(),
+            ));
+        }
+        self.shared_terminal_bootstrap = Some(bootstrap);
+        Ok(self)
+    }
+
+    pub(crate) fn take_shared_terminal_runtime(
+        &mut self,
+    ) -> Option<crate::shared_terminal_runtime::SharedTerminalRuntimeOwnerV1> {
+        self.shared_terminal_bootstrap
+            .take()
+            .map(crate::SharedTerminalRuntimeBootstrapV1::into_owner)
+    }
+
     /// Attach the authenticated current intuition-policy product caller.
     /// The caller is pinned to this exact Agentd identity/generation and owns
     /// no model, scorer, RNG or learning facts itself.
@@ -532,6 +566,28 @@ impl AgentdConfig {
         &self,
     ) -> Option<std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>> {
         self.intelligence_invocation_provider.clone()
+    }
+
+    /// Opt in to bounded observation of authenticated objective publications.
+    /// This attaches no encoder, Replay grant or model use authority.
+    pub fn with_objective_input_owner(
+        mut self,
+        owner: std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>,
+    ) -> Result<Self, AgentdError> {
+        owner.require_identity(&self.identity)?;
+        if self.objective_input_owner.is_some() {
+            return Err(AgentdError::Invalid(
+                "objective input owner already configured".to_string(),
+            ));
+        }
+        self.objective_input_owner = Some(owner);
+        Ok(self)
+    }
+
+    pub(crate) fn objective_input_owner(
+        &self,
+    ) -> Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>> {
+        self.objective_input_owner.clone()
     }
 
     pub fn identity(&self) -> &AgentdIdentity {

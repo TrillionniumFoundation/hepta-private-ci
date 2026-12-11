@@ -199,6 +199,14 @@ impl ShellSnapshotCache {
             "{startup}if ! eval \"unset {state_variables}\n{state_expansion}\" >/dev/null; then printf 'failed to restore shell snapshot\\n' >&2; fi\n{}",
             params.argv[2]
         );
+        if matches!(shell_type, ShellType::Bash) {
+            // Bash can treat a seccomp-denied getpeername as a remote shell
+            // and read .bashrc even with -p. Its state is already captured;
+            // suppress that startup path while preserving the sandbox.
+            prepared
+                .command
+                .insert(shell_start + 1, "--norc".to_string());
+        }
 
         Ok(())
     }

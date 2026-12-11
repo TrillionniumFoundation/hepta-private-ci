@@ -109,11 +109,24 @@ impl<D: ProcessDriver> Supervisor<D> {
                     record.lifecycle.generation,
                     SupervisorEventKind::RestartQueued,
                 );
+                slot.event(
+                    record.lifecycle.generation,
+                    SupervisorEventKind::AutomaticRestartQueued {
+                        attempt: claim.attempt,
+                    },
+                );
                 None
             }
             Err(RestartBudgetError::Exhausted) => {
                 slot.restart_pending = false;
                 slot.restart_not_before = None;
+                slot.restart_attempt = self.config.restart_max_attempts;
+                slot.event(
+                    record.lifecycle.generation,
+                    SupervisorEventKind::AutomaticRestartBudgetExhausted {
+                        attempts: self.config.restart_max_attempts,
+                    },
+                );
                 Some(SupervisorError::RestartBudgetExhausted(agent_id.clone()))
             }
             Err(error) => {
@@ -153,6 +166,10 @@ impl<D: ProcessDriver> Supervisor<D> {
             .poll(self.config.driver_poll_batch)
             .map_err(|error| driver_error(agent_id, error))?;
         self.push_logs(slot, observation.logs);
+        if matches!(&observation.state, ProcessState::ExitedPendingLogs(_)) {
+            runtime.healthy = false;
+            return Ok(RuntimeTickOutcome::Keep);
+        }
         if let ProcessState::Exited(exit) = observation.state {
             // Persist the automatic-restart claim before the lifecycle/lease
             // exit finalization. If supervisord crashes between these durable
