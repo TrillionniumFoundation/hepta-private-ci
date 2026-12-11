@@ -388,17 +388,15 @@ impl<D: ProcessDriver> Supervisor<D> {
             || slot.restart_pending
             || slot.restart_after_exit
             || slot.restart_not_before.is_some()
-            || slot.restart_window_started_at.is_some()
-            || slot.restart_window_started_unix_millis.is_some()
             || slot.restart_retry_at.is_some()
-            || slot.restart_automatic
-            || slot.restart_exhausted
             || slot.restart_attempt != 0
             || slot.control_revision != 0
             || slot.release_state_generation != 0
         {
             return false;
         }
+        // Main restart windows and exhaustion are authoritative in the fresh
+        // canonical restart record checked below, including companion state.
         matches!(
             crate::recovery_empty::is_new_empty_owner(&self.registry, agent_id, admitted),
             Ok(true)

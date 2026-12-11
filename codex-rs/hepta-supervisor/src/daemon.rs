@@ -128,6 +128,10 @@ use crate::signed_authority::authority_epoch_for_supervisor_epoch;
 #[path = "daemon_signed_outcome_tests.rs"]
 mod signed_outcome_tests;
 
+#[cfg(all(test, unix, feature = "qualification"))]
+#[path = "daemon_metrics_tests.rs"]
+mod metrics_tests;
+
 #[cfg(unix)]
 #[path = "daemon_roster.rs"]
 mod roster;
@@ -283,19 +287,19 @@ async fn run_supervisord_inner_with_metrics(
             }
         }
     });
-    let reporter = lock_metrics_output.as_ref().map(|path| {
-        tokio::spawn(report_lock_metrics(
+    let mut reporter = JoinSet::new();
+    if let Some(path) = lock_metrics_output.as_ref() {
+        reporter.spawn(report_lock_metrics(
             Arc::clone(&state),
             path.clone(),
             cancellation.clone(),
-        ))
-    });
+        ));
+    }
     let result = server.run().await;
     cancellation.cancel();
     let _ = ticker.join_next().await;
-    let report_result = match reporter {
+    let report_result = match reporter.join_next().await {
         Some(reporter) => reporter
-            .await
             .map_err(|error| SupervisorError::Invalid(format!("lock metrics reporter: {error}")))?,
         None => Ok(()),
     };
