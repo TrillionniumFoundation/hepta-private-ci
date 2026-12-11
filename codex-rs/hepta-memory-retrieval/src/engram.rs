@@ -28,6 +28,10 @@ use crate::RecallSelectionV1;
 use crate::RetrievalChannelCandidateV1;
 use crate::RetrievalPolicyV1;
 use crate::build_candidate_union;
+use crate::generation_bound::admitted_distinct_channel_count;
+use crate::generation_bound::contradiction_population_count;
+use crate::generation_bound::risk_admitted_entries;
+use crate::generation_bound::score_admitted_entries;
 
 pub const MAX_ENGRAM_NODES: usize = 4096;
 pub const MAX_ENGRAM_SYNAPSES: usize = 32_768;
@@ -767,7 +771,9 @@ pub fn settle_engram(
         .collect::<BTreeMap<_, _>>();
     let mut incoming_synapses = BTreeMap::new();
     for synapse in &snapshot.synapses {
-        if expanded.contains(&synapse.source_node_id) && expanded.contains(&synapse.target_node_id)
+        if synapse.weight != FixedQ32::ZERO
+            && expanded.contains(&synapse.source_node_id)
+            && expanded.contains(&synapse.target_node_id)
         {
             incoming_synapses
                 .entry(synapse.target_node_id.clone())
@@ -905,6 +911,7 @@ pub fn settle_engram(
         .iter()
         .filter(|synapse| {
             synapse.relation == SynapseRelationV1::Contradicts
+                && synapse.weight != FixedQ32::ZERO
                 && active_ids.contains(&synapse.source_node_id)
                 && active_ids.contains(&synapse.target_node_id)
         })
@@ -968,6 +975,34 @@ pub fn settle_engram(
     Ok(receipt)
 }
 
+pub(crate) fn build_admitted_union(
+    full: &CandidateUnionV1,
+    admitted: &[&CandidateUnionEntryV1],
+) -> Result<CandidateUnionV1, RecallErrorV1> {
+    let entries = admitted
+        .iter()
+        .map(|entry| (*entry).clone())
+        .collect::<Vec<_>>();
+    let distinct_channels = entries
+        .iter()
+        .flat_map(|entry| entry.channels.iter().copied())
+        .collect::<BTreeSet<_>>()
+        .len();
+    let mut value = CandidateUnionV1 {
+        cue_digest: full.cue_digest,
+        policy_digest: full.policy_digest,
+        generation_vector_digest: full.generation_vector_digest,
+        entries,
+        distinct_channels: u32::try_from(distinct_channels).unwrap_or(u32::MAX),
+        omitted_by_channel_limits: full.omitted_by_channel_limits,
+        union_digest: Digest32::ZERO,
+        authority: AuthorityPosture::DENY_ALL,
+    };
+    value.union_digest = value.compute_union_digest();
+    value.validate()?;
+    Ok(value)
+}
+
 pub fn recall_with_engram(
     cue: &MemoryCueV1,
     retrieval_policy: &RetrievalPolicyV1,
@@ -979,9 +1014,12 @@ pub fn recall_with_engram(
     retrieval_policy.validate().map_err(EngramErrorV1::Recall)?;
     let union =
         build_candidate_union(cue, retrieval_policy, candidates).map_err(EngramErrorV1::Recall)?;
-    let engram = settle_engram(cue, &union, engram_snapshot, dynamics_policy)?;
+    let score_admitted = score_admitted_entries(&union.entries, retrieval_policy);
+    let admitted = risk_admitted_entries(&score_admitted, retrieval_policy);
+    let admitted_union = build_admitted_union(&union, &admitted).map_err(EngramErrorV1::Recall)?;
+    let engram = settle_engram(cue, &admitted_union, engram_snapshot, dynamics_policy)?;
 
-    let (_, mut selections) = select_engram_candidates(&union, retrieval_policy, &engram);
+    let (_, mut selections) = select_engram_candidates(&admitted_union, retrieval_policy, &engram);
     let contradiction_policy = if dynamics_policy.contradiction_forces_abstention {
         EngramContradictionPolicy::ForceAbstention
     } else {
@@ -1009,7 +1047,7 @@ pub fn recall_with_engram(
         disposition,
         selections,
         omitted_count,
-        distinct_channels: union.distinct_channels,
+        distinct_channels: admitted_union.distinct_channels,
         engram: Some(engram),
         packet_digest: Digest32::ZERO,
         authority: AuthorityPosture::DENY_ALL,
@@ -1034,17 +1072,21 @@ pub(crate) fn engram_disposition(
     selections: &[RecallSelectionV1],
     contradiction_policy: EngramContradictionPolicy,
 ) -> RecallDispositionV1 {
-    let maximum_ood = union
-        .entries
-        .iter()
-        .map(|entry| entry.maximum_ood)
-        .max()
-        .unwrap_or(ProbabilityQ32::ZERO);
+    let score_admitted = score_admitted_entries(&union.entries, retrieval_policy);
+    let admitted = risk_admitted_entries(&score_admitted, retrieval_policy);
     let contradiction =
-        !engram.contradictions.is_empty() || contradiction_population_count(&union.entries) > 0;
-    let reason = if union.entries.is_empty() || engram.selected_support.is_empty() {
+        !engram.contradictions.is_empty() || contradiction_population_count(&admitted) > 0;
+    let reason = if union.entries.is_empty() {
         Some(RecallAbstentionReasonV1::NoCandidate)
-    } else if union.distinct_channels < retrieval_policy.minimum_distinct_channels {
+    } else if score_admitted.is_empty() {
+        Some(RecallAbstentionReasonV1::ScoreBelowFloor)
+    } else if admitted.is_empty() {
+        Some(RecallAbstentionReasonV1::OutOfDistribution)
+    } else if engram.selected_support.is_empty() {
+        Some(RecallAbstentionReasonV1::NoCandidate)
+    } else if admitted_distinct_channel_count(&admitted)
+        < usize::try_from(retrieval_policy.minimum_distinct_channels).unwrap_or(usize::MAX)
+    {
         Some(RecallAbstentionReasonV1::InsufficientChannelCoverage)
     } else if contradiction
         && (retrieval_policy.abstain_on_contradiction
@@ -1054,8 +1096,6 @@ pub(crate) fn engram_disposition(
             ))
     {
         Some(RecallAbstentionReasonV1::ContradictoryEvidence)
-    } else if maximum_ood > retrieval_policy.maximum_ood {
-        Some(RecallAbstentionReasonV1::OutOfDistribution)
     } else if selections.is_empty() {
         Some(RecallAbstentionReasonV1::ScoreBelowFloor)
     } else {
@@ -1108,7 +1148,7 @@ pub(crate) fn select_engram_candidates(
             maximum_ood: entry.maximum_ood,
             channels: entry.channels.clone(),
             support_digests: entry.support_digests.clone(),
-            contradiction_group_digests: entry.contradiction_group_digests.clone(),
+            contradiction_evidence: entry.contradiction_evidence.clone(),
         })
         .collect();
     (eligible_support, selections)
@@ -1162,7 +1202,11 @@ fn expand_nodes(
             break;
         }
         let mut next = BTreeSet::new();
-        for synapse in &snapshot.synapses {
+        for synapse in snapshot
+            .synapses
+            .iter()
+            .filter(|synapse| synapse.weight != FixedQ32::ZERO)
+        {
             let mut consider = Vec::new();
             if frontier.contains(&synapse.source_node_id) {
                 consider.push(synapse.target_node_id.clone());
@@ -1272,13 +1316,27 @@ fn active_confidence(active_nodes: &[ActiveEngramNodeV1]) -> Result<ProbabilityQ
     if active_nodes.is_empty() {
         return Ok(ProbabilityQ32::ZERO);
     }
-    let total = active_nodes.iter().try_fold(0_u128, |sum, node| {
-        sum.checked_add(u128::from(node.confidence.raw()))
-            .ok_or(EngramErrorV1::Arithmetic)
-    })?;
-    let average =
-        total / u128::try_from(active_nodes.len()).map_err(|_| EngramErrorV1::Arithmetic)?;
-    ProbabilityQ32::from_raw(u64::try_from(average).map_err(|_| EngramErrorV1::Arithmetic)?)
+    let mut activation_total = 0_u128;
+    let mut weighted_confidence = 0_u128;
+    for node in active_nodes {
+        let activation =
+            u128::try_from(node.activation.raw()).map_err(|_| EngramErrorV1::Arithmetic)?;
+        activation_total = activation_total
+            .checked_add(activation)
+            .ok_or(EngramErrorV1::Arithmetic)?;
+        weighted_confidence = weighted_confidence
+            .checked_add(
+                activation
+                    .checked_mul(u128::from(node.confidence.raw()))
+                    .ok_or(EngramErrorV1::Arithmetic)?,
+            )
+            .ok_or(EngramErrorV1::Arithmetic)?;
+    }
+    if activation_total == 0 {
+        return Err(EngramErrorV1::Arithmetic);
+    }
+    let raw = weighted_confidence / activation_total;
+    ProbabilityQ32::from_raw(u64::try_from(raw).map_err(|_| EngramErrorV1::Arithmetic)?)
         .map_err(|_| EngramErrorV1::Arithmetic)
 }
 
@@ -1304,16 +1362,6 @@ fn support_for_entry(entry: &CandidateUnionEntryV1) -> EngramSupportV1 {
         record_id: entry.record.record_id.clone(),
         record_revision: entry.record.revision,
     }
-}
-
-fn contradiction_population_count(entries: &[CandidateUnionEntryV1]) -> usize {
-    let mut groups = BTreeMap::<Digest32, usize>::new();
-    for entry in entries {
-        for group in &entry.contradiction_group_digests {
-            *groups.entry(*group).or_insert(0) += 1;
-        }
-    }
-    groups.values().filter(|count| **count > 1).count()
 }
 
 fn abs_fixed(value: FixedQ32) -> Result<FixedQ32, EngramErrorV1> {
