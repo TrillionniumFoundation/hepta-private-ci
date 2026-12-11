@@ -257,6 +257,7 @@ pub use objective_runtime::ObjectiveInputCapacityV1;
 pub use plasticity_host::AgentdPlasticityAdmissionInputV1;
 pub use plasticity_host::AgentdPlasticityAnchorStoreV1;
 pub use plasticity_host::AgentdPlasticityHostErrorV1;
+pub use plasticity_host::AgentdPlasticityOwnersV1;
 pub use plasticity_host::PlasticityOwnerEvidenceErrorV1;
 pub use plasticity_host::PlasticityOwnerEvidenceKindV1;
 pub use plasticity_host::PlasticityOwnerEvidencePolicyErrorV1;
