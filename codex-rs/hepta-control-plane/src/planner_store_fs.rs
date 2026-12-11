@@ -82,7 +82,7 @@ impl StoreFiles {
     }
 
     pub fn load(&self, options: &PlannerStoreOptionsV1) -> Result<Loaded, PlannerStoreError> {
-        self.check_capacity(options, 0, false)?;
+        self.check_capacity(options, /*additional*/ 0, /*new_segment*/ false)?;
         let bytes = read_bounded(&self.root.join("active.hcp"), options.maximum_bytes)?;
         let active = codec::decode_segment(&bytes)?;
         let active_frame_ends = active.frame_ends.clone();
