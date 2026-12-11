@@ -157,6 +157,98 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                     ],
                 )
 
+    def test_private_native_ci_selects_availability_profile_without_changing_payload(
+        self,
+    ) -> None:
+        env = {
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+            "RUNNER_OS": "Linux",
+            "BUILDBUDDY_API_KEY": "test-only-token",
+        }
+        args = [
+            "--noexperimental_remote_repo_contents_cache",
+            "run",
+            "--config",
+            "ci-linux-native",
+            "--remote_download_toplevel",
+            "//tool:main",
+            "--",
+            "--config=remote",
+            "--remote_executor=grpcs://caller.example",
+        ]
+        self.assertEqual(
+            run_bazel_with_buildbuddy.bazel_args_with_remote_config(args, env),
+            [
+                *args[:2],
+                "--config=buildbuddy-generic-native",
+                "--remote_header=x-buildbuddy-api-key=test-only-token",
+                *args[2:],
+            ],
+        )
+
+    def test_native_availability_profile_is_private_workflow_only(self) -> None:
+        env = {
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+            "RUNNER_OS": "Linux",
+            "BUILDBUDDY_API_KEY": "test-only-token",
+        }
+        for change in (
+            {"GITHUB_ACTIONS": "false"},
+            {"GITHUB_REPOSITORY": "contributor/codex"},
+            {"RUNNER_OS": "other"},
+        ):
+            with self.subTest(change=change):
+                self.assertEqual(
+                    run_bazel_with_buildbuddy.remote_config(
+                        ["build", "--config=ci-linux-native"], env | change
+                    ),
+                    "buildbuddy-generic",
+                )
+        self.assertIsNone(
+            run_bazel_with_buildbuddy.remote_config(
+                ["build", "--config=ci-linux-native"],
+                env | {"BUILDBUDDY_API_KEY": ""},
+            )
+        )
+
+    def test_native_availability_profile_preserves_caller_remote_policy(self) -> None:
+        env = {
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+            "RUNNER_OS": "Linux",
+            "BUILDBUDDY_API_KEY": "test-only-token",
+        }
+        for options in (
+            ["--config=remote"],
+            ["--config=custom"],
+            ["--config", "ci-linux"],
+            ["--bazelrc=caller.bazelrc"],
+            ["--remote_executor=grpcs://caller.example"],
+            ["--remote_cache", "grpcs://caller.example"],
+            ["--bes_upload_mode=wait_for_upload_complete"],
+            ["--noremote_local_fallback"],
+            ["--experimental_remote_require_cached"],
+            ["--strategy=TestRunner=remote"],
+            ["--spawn_strategy", "remote"],
+        ):
+            with self.subTest(options=options):
+                self.assertEqual(
+                    run_bazel_with_buildbuddy.remote_config(
+                        ["build", *options, "//tool:main"], env
+                    ),
+                    "buildbuddy-generic",
+                )
+        for config in ("ci-linux", "ci-macos", "ci-v8", "ci-windows-cross"):
+            with self.subTest(config=config):
+                self.assertEqual(
+                    run_bazel_with_buildbuddy.remote_config(
+                        ["test", f"--config={config}", "//tool:tests"], env
+                    ),
+                    "buildbuddy-generic-rbe",
+                )
+
     def test_same_repository_pull_request_selects_openai_host(self) -> None:
         with TemporaryDirectory() as temp_dir:
             self.assertEqual(
