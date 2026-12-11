@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import io
 import json
 import os
 import subprocess
@@ -7,6 +8,8 @@ import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from unittest import mock
 
 import run_bazel_with_buildbuddy
 
@@ -288,6 +291,75 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                 "--program-arg",
             ],
         )
+
+    def test_generic_mapping_outage_discards_partial_targets_for_local_retry(self) -> None:
+        outage = (
+            "ERROR: Error computing the main repository mapping: "
+            "RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE:"
+        )
+        for diagnostic, status, expected in (
+            (outage, 1, True),
+            ("error: test returned UNAVAILABLE", 1, False),
+            (outage, 0, False),
+        ):
+            with self.subTest(diagnostic=diagnostic, status=status):
+                source = (
+                    f"import sys; print('//:first'); "
+                    f"print({diagnostic!r}, file=sys.stderr); sys.exit({status})"
+                )
+                output = io.BytesIO()
+                with (
+                    mock.patch.object(sys, "stdout", SimpleNamespace(buffer=output)),
+                    mock.patch.object(sys, "stderr", io.StringIO()),
+                ):
+                    result = run_bazel_with_buildbuddy.run_with_generic_cache(
+                        [sys.executable, "-c", source], os.environ
+                    )
+                self.assertEqual(result, (status, expected))
+                self.assertEqual(output.getvalue().splitlines(), [] if expected else [b"//:first"])
+
+    def test_generic_outage_retries_complete_native_windows_build_without_key(self) -> None:
+        args = [
+            "wrapper",
+            "test",
+            "--config=ci-windows",
+            "--platforms=//:windows_x86_64_msvc",
+            "--",
+            "//first:target",
+            "//second:target",
+        ]
+        environment = {"RUNNER_OS": "Windows", "BUILDBUDDY_API_KEY": "fake-key"}
+
+        def run_native(command, *, env, check):
+            self.assertNotIn("BUILDBUDDY_API_KEY", env)
+            self.assertFalse(check)
+            self.assertIn("--platforms=//:windows_x86_64_msvc", command)
+            self.assertIn(
+                "--extra_toolchains=//:local_windows_msvc_cc_toolchain", command
+            )
+            self.assertFalse(any("buildbuddy" in argument for argument in command))
+            name = next(
+                part.split("=", 1)[1]
+                for part in command
+                if part.startswith("--target_pattern_file=")
+            )
+            self.assertEqual(Path(name).read_text().splitlines(), args[-2:])
+            return SimpleNamespace(returncode=37)
+
+        with (
+            mock.patch.object(sys, "argv", args),
+            mock.patch.object(os, "environ", environment),
+            mock.patch.object(
+                run_bazel_with_buildbuddy, "run_with_generic_cache", return_value=(1, True)
+            ) as remote,
+            mock.patch.object(subprocess, "run", side_effect=run_native) as native,
+            mock.patch.object(sys, "stderr", io.StringIO()),
+        ):
+            with self.assertRaises(SystemExit) as result:
+                run_bazel_with_buildbuddy.main()
+        self.assertEqual(result.exception.code, 37)
+        remote.assert_called_once()
+        native.assert_called_once()
 
     def test_main_preserves_spaced_argument_and_child_exit_status(self) -> None:
         spaced_arg = (

@@ -2,6 +2,7 @@
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 from contextlib import contextmanager
@@ -9,6 +10,7 @@ from collections.abc import Mapping
 from collections.abc import Sequence
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+from tempfile import TemporaryFile
 
 
 OPENAI_REPOSITORY = "openai/codex"
@@ -363,9 +365,44 @@ def windows_target_patterns(args: Sequence[str], env: Mapping[str, str]):
         path.unlink()
 
 
+def run_with_generic_cache(
+    command: Sequence[str], env: Mapping[str, str]
+) -> tuple[int, bool]:
+    """Identify the provider's exact pre-analysis failure without losing output."""
+    unavailable = False
+    # A failed query can emit a partial target list. Only the chosen attempt may
+    # put its stdout into the caller's query/shard pipeline.
+    with TemporaryFile() as output:
+        with subprocess.Popen(
+            command,
+            env=env,
+            stdout=output,
+            stderr=subprocess.PIPE,
+            text=True,
+            errors="replace",
+        ) as process:
+            assert process.stderr is not None
+            for line in process.stderr:
+                print(line, file=sys.stderr, end="", flush=True)
+                if (
+                    "Error computing the main repository mapping:" in line
+                    and "RemoteExecutionCapabilitiesException:" in line
+                    and "StatusRuntimeException: UNAVAILABLE:" in line
+                ):
+                    unavailable = True
+            status = process.wait()
+        retry_local = status > 0 and unavailable
+        if not retry_local:
+            output.seek(0)
+            shutil.copyfileobj(output, sys.stdout.buffer)
+        return status, retry_local
+
+
 def main() -> None:
     args = invocation_args(sys.argv[1:])
-    config = remote_config(args, os.environ)
+    env = os.environ
+    config = remote_config(args, env)
+    command_name = next((arg for arg in args if not arg.startswith("-")), None)
     if config is None:
         print(
             "BuildBuddy key unavailable; using local Bazel configuration.",
@@ -373,24 +410,49 @@ def main() -> None:
         )
     else:
         host_description = (
-            "OpenAI tenant" if uses_openai_host(os.environ) else "generic"
+            "OpenAI tenant" if uses_openai_host(env) else "generic"
         )
         print(
             f"Using {host_description} BuildBuddy configuration: {config}.",
             file=sys.stderr,
         )
 
-    with windows_target_patterns(bazel_command(*args), os.environ) as (
+    if config == GENERIC_REMOTE_CONFIG and command_name in {
+        "build",
+        "test",
+        "coverage",
+        "query",
+        "cquery",
+        "aquery",
+    }:
+        with windows_target_patterns(bazel_command(*args, env=env), env) as (
+            command,
+            _,
+        ):
+            status, retry_local = run_with_generic_cache(command, env)
+        if not retry_local:
+            raise SystemExit(status)
+        # Only cache-only requests can fail over. Preserve the complete target
+        # set and native ABI; do not retry a compile/test or a remote execution.
+        print(
+            "Generic BuildBuddy is unavailable before Bazel analysis; retrying without remote caching and downloads.",
+            file=sys.stderr,
+            flush=True,
+        )
+        env = env.copy()
+        env.pop("BUILDBUDDY_API_KEY", None)
+
+    with windows_target_patterns(bazel_command(*args, env=env), env) as (
         command,
         target_file,
     ):
         if os.name == "nt" or target_file is not None:
             # Wait for the real child so its pattern file stays available and
             # its failure status reaches CI without CRT exec argument splitting.
-            result = subprocess.run(command, check=False)
+            result = subprocess.run(command, env=env, check=False)
             raise SystemExit(result.returncode)
 
-        os.execvp(command[0], command)
+        os.execvpe(command[0], command, env)
 
 
 if __name__ == "__main__":
