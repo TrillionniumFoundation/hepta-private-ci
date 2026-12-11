@@ -200,7 +200,17 @@ impl DriverHost {
                 tokio::time::sleep(Duration::from_millis(10)).await;
             }
         })
-        .await??;
+        .await
+        .map_err(|error| {
+            format!(
+                "DriverHost::start readiness: {error}; control_socket={} ({} bytes); app_server_socket={} ({} bytes); runtime_finished={}",
+                identity.control_socket.display(),
+                identity.control_socket.as_os_str().as_encoded_bytes().len(),
+                record.layout.app_server_socket().display(),
+                record.layout.app_server_socket().as_os_str().as_encoded_bytes().len(),
+                runtime.is_finished(),
+            )
+        })??;
         let (authorizer, issuer) =
             effect::start(&canonical.join("effect"), agent.clone().to_string(), 2).await?;
         let driver = AppServerModelDriver::new(NativeWorkerConfig {
