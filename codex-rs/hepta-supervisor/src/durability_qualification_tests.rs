@@ -4,6 +4,7 @@ use std::time::Duration;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_fleet::ReleaseId;
+use pretty_assertions::assert_eq;
 
 use crate::DurableReleaseTransaction;
 use crate::H7H89ProductionTransition;
@@ -104,7 +105,7 @@ fn disk_full_and_fsync_fail_before_signed_intent_publication() {
 }
 
 #[test]
-fn rename_failure_preserves_predecessor_and_directory_sync_is_ambiguous_but_valid() {
+fn rename_failure_preserves_predecessor_and_lost_ack_keeps_valid_head() {
     let dir = tempfile::tempdir().expect("temporary directory");
     let prepared = intent(SignedIntentStatus::Prepared);
     write_intent(dir.path(), &prepared).expect("write predecessor");
@@ -120,11 +121,30 @@ fn rename_failure_preserves_predecessor_and_directory_sync_is_ambiguous_but_vali
         Some(prepared)
     );
 
-    let directory_sync =
-        with_qualification_fault("signed_intent.directory_sync", ErrorKind::Other, || {
+    let lost_ack =
+        with_qualification_fault("signed_intent.publication_ack", ErrorKind::Other, || {
             write_intent(dir.path(), &queued)
         });
-    assert!(directory_sync.is_err());
+    assert!(lost_ack.is_err());
+    assert_eq!(
+        read_intent(dir.path()).expect("read valid head"),
+        Some(queued)
+    );
+}
+
+#[cfg(unix)]
+#[test]
+fn signed_intent_directory_sync_failure_keeps_valid_published_head() {
+    let dir = tempfile::tempdir().expect("temporary directory");
+    let prepared = intent(SignedIntentStatus::Prepared);
+    write_intent(dir.path(), &prepared).expect("write predecessor");
+    let queued = prepared
+        .with_status(SignedIntentStatus::Queued)
+        .expect("queued");
+    let result = with_qualification_fault("signed_intent.directory_sync", ErrorKind::Other, || {
+        write_intent(dir.path(), &queued)
+    });
+    assert!(result.is_err());
     assert_eq!(
         read_intent(dir.path()).expect("read valid head"),
         Some(queued)
@@ -160,7 +180,7 @@ fn release_transaction_and_restart_record_never_report_success_without_durabilit
         });
     assert!(disk_full.is_err());
     assert!(
-        recover_restart_budget(restart_dir.path(), 3)
+        recover_restart_budget(restart_dir.path(), /*maximum_attempts*/ 3)
             .expect("read restart")
             .is_none()
     );
@@ -249,7 +269,11 @@ fn lease_write_hard_link_and_directory_sync_faults_are_fail_closed() {
         assert!(result.is_err(), "{point} must fail");
         assert!(read_lease(dir.path()).expect("read failed lease").is_none());
     }
+}
 
+#[cfg(unix)]
+#[test]
+fn lease_directory_sync_failure_keeps_valid_published_lease() {
     let dir = tempfile::tempdir().expect("temporary directory");
     let result = with_qualification_fault("process_lease.directory_sync", ErrorKind::Other, || {
         write_lease(dir.path(), &lease())
@@ -272,7 +296,9 @@ fn truncated_lease_restart_intent_and_transaction_are_rejected() {
             .expect("write truncated record");
         match file_name {
             "supervisor-process.json" => assert!(read_lease(dir.path()).is_err()),
-            RESTART_JOURNAL_FILE => assert!(recover_restart_budget(dir.path(), 3).is_err()),
+            RESTART_JOURNAL_FILE => {
+                assert!(recover_restart_budget(dir.path(), /*maximum_attempts*/ 3).is_err())
+            }
             crate::SIGNED_INTENT_FILE => assert!(read_intent(dir.path()).is_err()),
             RELEASE_TRANSACTION_FILE => assert!(read_release_transaction(dir.path()).is_err()),
             _ => unreachable!(),

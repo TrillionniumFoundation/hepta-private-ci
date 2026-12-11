@@ -1819,10 +1819,12 @@ mod tests {
                 CircuitEdgeV1::new("decide", "success"),
                 CircuitEdgeV1::new("decide", "failure"),
             ],
-            vec![],
-            digest("route"),
-            digest("parameters"),
-            digest("resources"),
+            crate::CircuitExecutionRequirementsV1 {
+                capability_set: vec![],
+                route_policy_digest: digest("route"),
+                parameter_bundle_digest: digest("parameters"),
+                resource_profile_digest: digest("resources"),
+            },
         )
         .expect("V1")
     }

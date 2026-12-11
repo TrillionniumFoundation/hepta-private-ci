@@ -95,6 +95,16 @@ impl CircuitEdgeV1 {
     }
 }
 
+/// Declared execution requirements bound into a circuit candidate's digest.
+/// This construction input does not grant the listed capabilities.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CircuitExecutionRequirementsV1 {
+    pub capability_set: Vec<String>,
+    pub route_policy_digest: Sha256Digest,
+    pub parameter_bundle_digest: Sha256Digest,
+    pub resource_profile_digest: Sha256Digest,
+}
+
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct NeuralCircuitCandidateV1 {
@@ -129,11 +139,14 @@ impl NeuralCircuitCandidateV1 {
         entry_node: impl Into<String>,
         mut nodes: Vec<CircuitNodeV1>,
         mut edges: Vec<CircuitEdgeV1>,
-        mut capability_set: Vec<String>,
-        route_policy_digest: Sha256Digest,
-        parameter_bundle_digest: Sha256Digest,
-        resource_profile_digest: Sha256Digest,
+        requirements: CircuitExecutionRequirementsV1,
     ) -> Result<Self, TaskFlowError> {
+        let CircuitExecutionRequirementsV1 {
+            mut capability_set,
+            route_policy_digest,
+            parameter_bundle_digest,
+            resource_profile_digest,
+        } = requirements;
         nodes.sort_by(|left, right| left.node_id.cmp(&right.node_id));
         edges.sort_by(|left, right| {
             left.from
@@ -451,10 +464,12 @@ mod tests {
                 CircuitEdgeV1::new("decide", "success"),
                 CircuitEdgeV1::new("decide", "failure"),
             ],
-            vec![],
-            digest("route-v1"),
-            digest("parameters-v1"),
-            digest("resources-v1"),
+            CircuitExecutionRequirementsV1 {
+                capability_set: vec![],
+                route_policy_digest: digest("route-v1"),
+                parameter_bundle_digest: digest("parameters-v1"),
+                resource_profile_digest: digest("resources-v1"),
+            },
         )
         .expect("v1 circuit")
     }
@@ -495,10 +510,12 @@ mod tests {
                 CircuitEdgeV1::new("decide", "success"),
                 CircuitEdgeV1::new("decide", "failure"),
             ],
-            vec![],
-            digest("route-v2"),
-            digest("parameters-v2"),
-            digest("resources-v1"),
+            CircuitExecutionRequirementsV1 {
+                capability_set: vec![],
+                route_policy_digest: digest("route-v2"),
+                parameter_bundle_digest: digest("parameters-v2"),
+                resource_profile_digest: digest("resources-v1"),
+            },
         )
         .expect("successor");
         validate_circuit_successor_v1(&current, &successor).expect("admitted successor");
@@ -515,10 +532,12 @@ mod tests {
             "observe",
             current.nodes.clone(),
             current.edges.clone(),
-            vec![],
-            digest("route-v2"),
-            digest("parameters-v2"),
-            digest("resources-v1"),
+            CircuitExecutionRequirementsV1 {
+                capability_set: vec![],
+                route_policy_digest: digest("route-v2"),
+                parameter_bundle_digest: digest("parameters-v2"),
+                resource_profile_digest: digest("resources-v1"),
+            },
         )
         .expect("wrong successor shape");
         assert!(validate_circuit_successor_v1(&current, &wrong).is_err());
@@ -540,10 +559,12 @@ mod tests {
                 CircuitEdgeV1::new("effect", "success"),
                 CircuitEdgeV1::new("effect", "failure"),
             ],
-            vec!["network.http".to_string()],
-            digest("route-v2"),
-            digest("parameters-v2"),
-            digest("resources-v1"),
+            CircuitExecutionRequirementsV1 {
+                capability_set: vec!["network.http".to_string()],
+                route_policy_digest: digest("route-v2"),
+                parameter_bundle_digest: digest("parameters-v2"),
+                resource_profile_digest: digest("resources-v1"),
+            },
         )
         .expect("widened successor shape");
         assert!(validate_circuit_successor_v1(&current, &widened).is_err());
@@ -560,10 +581,12 @@ mod tests {
                 template.entry_node.clone(),
                 template.nodes.clone(),
                 template.edges.clone(),
-                template.capability_set.clone(),
-                template.route_policy_digest.clone(),
-                template.parameter_bundle_digest.clone(),
-                template.resource_profile_digest.clone(),
+                CircuitExecutionRequirementsV1 {
+                    capability_set: template.capability_set.clone(),
+                    route_policy_digest: template.route_policy_digest.clone(),
+                    parameter_bundle_digest: template.parameter_bundle_digest.clone(),
+                    resource_profile_digest: template.resource_profile_digest.clone(),
+                },
             )
             .expect("valid circuit fixture")
         };
@@ -600,10 +623,12 @@ mod tests {
                 CircuitEdgeV1::new("a", "success"),
                 CircuitEdgeV1::new("b", "failure"),
             ],
-            vec![],
-            digest("route"),
-            digest("params"),
-            digest("resources"),
+            CircuitExecutionRequirementsV1 {
+                capability_set: vec![],
+                route_policy_digest: digest("route"),
+                parameter_bundle_digest: digest("params"),
+                resource_profile_digest: digest("resources"),
+            },
         );
         assert!(result.is_err());
     }

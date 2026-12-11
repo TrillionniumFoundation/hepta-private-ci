@@ -93,7 +93,17 @@ impl<D: ProcessDriver> Supervisor<D> {
                     .is_ok_and(|lease| lease.is_none())
                     && crate::lease::read_matrix_lease(record.layout.matrixd_process_lease())
                         .is_ok_and(|lease| lease.is_none());
-                let process_fault = supervisor.recover_slot(&agent_id, slot, &record, now).err();
+                let mut process_fault =
+                    supervisor.recover_slot(&agent_id, slot, &record, now).err();
+                // Exact main-process adoption may resolve a newer active release.
+                // Restore that release's Matrix window before orphan recovery can
+                // charge and persist another companion failure.
+                supervisor.restore_matrix_restart_budget(&agent_id, slot, &record, now)?;
+                if process_fault.is_none() {
+                    process_fault = supervisor
+                        .recover_matrix_companion(&agent_id, slot, &record, now)
+                        .err();
+                }
                 supervisor.recover_restart_budget(&agent_id, slot, now)?;
                 supervisor.recover_release_transaction(&agent_id, slot, now)?;
                 supervisor.recover_signed_intent(
