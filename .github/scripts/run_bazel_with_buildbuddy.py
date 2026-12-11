@@ -385,9 +385,15 @@ def run_with_generic_cache(
             for line in process.stderr:
                 print(line, file=sys.stderr, end="", flush=True)
                 if (
-                    "Error computing the main repository mapping:" in line
-                    and "RemoteExecutionCapabilitiesException:" in line
+                    "RemoteExecutionCapabilitiesException:" in line
                     and "StatusRuntimeException: UNAVAILABLE:" in line
+                    and (
+                        "Error computing the main repository mapping:" in line
+                        or (
+                            "error loading package" in line.lower()
+                            and "no such package '@@" in line
+                        )
+                    )
                 ):
                     unavailable = True
             status = process.wait()

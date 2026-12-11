@@ -299,7 +299,20 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
         )
         for diagnostic, status, expected in (
             (outage, 1, True),
+            (
+                "ERROR: error loading package under directory '': "
+                "no such package '@@rules_platform+//platform_data': "
+                "RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE:",
+                1,
+                True,
+            ),
             ("error: test returned UNAVAILABLE", 1, False),
+            (
+                "ERROR: Compilation failed: RemoteExecutionCapabilitiesException: "
+                "io.grpc.StatusRuntimeException: UNAVAILABLE:",
+                1,
+                False,
+            ),
             (outage, 0, False),
         ):
             with self.subTest(diagnostic=diagnostic, status=status):
