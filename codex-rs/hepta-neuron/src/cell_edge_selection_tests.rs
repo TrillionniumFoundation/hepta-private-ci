@@ -311,3 +311,6 @@ fn oversized_upstream_artifact_is_refused_before_factory_and_copy() {
     assert_eq!(factories.load(Ordering::SeqCst), 1);
     assert_eq!(calls.load(Ordering::SeqCst), 6);
 }
+
+#[path = "cell_edge_flat_tests.rs"]
+mod flat;
