@@ -25,6 +25,7 @@ use crate::LifecycleSnapshot;
 use crate::SessionIngress;
 use crate::SessionTransport;
 use crate::cognitive_context::CognitiveContextError;
+use crate::dev_native_record_diagnostics::DevNativeRecordStage;
 
 use super::AgentdState;
 use super::poisoned_state;
@@ -77,6 +78,20 @@ impl AgentdState {
                 runtime.fenced,
             )
         };
+        // These original methods write through the raw Store. They cannot run
+        // beside the new current-cut owner without consuming its exact Pending.
+        #[cfg(unix)]
+        if self.dev_native_record_host.get().is_some()
+            && matches!(
+                &method,
+                crate::AgentdMethod::MemoryFederationGrant { .. }
+                    | crate::AgentdMethod::MemoryFederationRevoke { .. }
+            )
+        {
+            return Err(AgentdError::Protocol(
+                "federation mutation is unavailable with the dev native Memory owner".to_string(),
+            ));
+        }
         let automation = self.automation.lock().map_err(poisoned_state)?.clone();
         let cognitive = self.cognitive.lock().map_err(poisoned_state)?.clone();
         // Automation remains an explicitly optional plane and therefore does
@@ -84,6 +99,47 @@ impl AgentdState {
         // represented by critical_stores_ready, which is frozen only after
         // owner-local startup completes under the generation fence.
         let payload = match method {
+            crate::AgentdMethod::DevNativeRecordRemember { record_json } => {
+                require_cognitive_control_ready(
+                    lifecycle,
+                    app_server_ready,
+                    critical_stores_ready,
+                    revocation_ready,
+                    required_ports_ready,
+                    admission_open,
+                    fenced,
+                )
+                .map_err(|_| {
+                    AgentdError::Protocol(
+                        DevNativeRecordStage::BeforeBeginControlReady
+                            .public_stage_message()
+                            .to_string(),
+                    )
+                })?;
+                #[cfg(unix)]
+                {
+                    let host = self.dev_native_record_host.get().ok_or_else(|| {
+                        AgentdError::Protocol(
+                            DevNativeRecordStage::BeforeBeginHostConfigured
+                                .public_stage_message()
+                                .to_string(),
+                        )
+                    })?;
+                    return host
+                        .remember(self, request_id, record_json)
+                        .await
+                        .map_err(|stage| {
+                            AgentdError::Protocol(stage.public_stage_message().to_string())
+                        });
+                }
+                #[cfg(not(unix))]
+                {
+                    let _ = record_json;
+                    return Err(AgentdError::Protocol(
+                        "dev native record persistence requires Unix".to_string(),
+                    ));
+                }
+            }
             crate::AgentdMethod::Capabilities => {
                 let mut capabilities = vec![
                     crate::AgentdCapability::new(
