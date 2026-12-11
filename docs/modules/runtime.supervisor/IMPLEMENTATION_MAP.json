@@ -335,6 +335,137 @@
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
       "sourcePathExists": true,
       "sourceBlob": "d86deeed3325b65dd15f16f7c35b5bf86781af31"
+    },
+    {
+      "operation": "forward_signed_request",
+      "designOperation": "forward_signed_request",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-supervisor/src/production_caller.rs",
+        "symbol": "pub async fn execute_production_caller(",
+        "buildTarget": "codex-hepta-supervisor"
+      },
+      "nativeSymbol": "pub async fn execute_production_caller(",
+      "sourcePath": "codex-rs/hepta-supervisor/src/production_caller.rs",
+      "sourcePathExists": true,
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-supervisor/src/daemon_client.rs",
+          "symbol": "pub async fn signed_upgrade(",
+          "role": "signed_request_transport"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/daemon_client.rs",
+          "symbol": "pub async fn signed_rollback(",
+          "role": "signed_request_transport"
+        }
+      ],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-supervisor/tests/production_caller.rs",
+          "kind": "normal_request_transport_and_outcome",
+          "command": "just test -p codex-hepta-supervisor --features production-authority --test production_caller --retries 0"
+        }
+      ],
+      "sourceSemantics": "Feature-gated typed adapter forwards the supplied fence, independently issued grant and signed H7 envelope through the current client; the daemon retains all authority and lifecycle validation. No grant issuance or release selection is performed.",
+      "authority": "none",
+      "state": "source_adapter_external_execution_unqualified",
+      "sourceBlob": "b6581ae7ef46476352fe1809bb509ee04cd68fef"
+    },
+    {
+      "operation": "observe_daemon_lock_latency",
+      "designOperation": "observe_daemon_lock_latency",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-supervisor/src/daemon.rs",
+        "symbol": "pub async fn run_supervisord_qualification(",
+        "buildTarget": "codex-hepta-supervisor"
+      },
+      "nativeSymbol": "pub async fn run_supervisord_qualification(",
+      "sourcePath": "codex-rs/hepta-supervisor/src/daemon.rs",
+      "sourcePathExists": true,
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-supervisor/src/lock_metrics.rs",
+          "symbol": "pub(crate) async fn lock(",
+          "role": "existing_mutex_observation"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/durable_publish.rs",
+          "symbol": "pub(crate) fn write_atomic(",
+          "role": "durable_snapshot_publication"
+        }
+      ],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-supervisor/tests/qualification_256.rs",
+          "kind": "normal_daemon_control_observation",
+          "command": "just test -p codex-hepta-supervisor --features qualification,production-authority --test qualification_256 --retries 0"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/lock_metrics_tests.rs",
+          "kind": "native_histogram_unit",
+          "command": "just test -p codex-hepta-supervisor --lib lock_metrics --retries 0"
+        }
+      ],
+      "sourceSemantics": "Explicit Unix qualification entry observes the existing daemon mutex by tick/read/mutation class and publishes advisory concurrent snapshots outside that mutex. No new production authority, deployed performance guarantee, or target-host receipt is created.",
+      "authority": "none",
+      "state": "source_adapter_external_execution_unqualified",
+      "sourceBlob": "8362f725698717912c9789d1fa872722a4ea1fbc"
+    },
+    {
+      "operation": "read_bounded_roster",
+      "designOperation": "read_bounded_roster",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-supervisor/src/daemon_client.rs",
+        "symbol": "pub async fn roster(",
+        "buildTarget": "codex-hepta-supervisor"
+      },
+      "nativeSymbol": "pub async fn roster(",
+      "sourcePath": "codex-rs/hepta-supervisor/src/daemon_client.rs",
+      "sourcePathExists": true,
+      "sourceBlob": "71c0f581aecf0d079a7a82e5d35e2a584f56d399",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-supervisor/src/daemon_client_roster.rs",
+          "symbol": "pub(super) async fn collect(",
+          "role": "bounded_complete_client_assembly"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/daemon_roster.rs",
+          "symbol": "pub(super) async fn page<D: ProcessDriver>(",
+          "role": "fresh_server_snapshot"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/daemon_roster_codec.rs",
+          "symbol": "pub(crate) fn snapshot(",
+          "role": "bounded_snapshot_identity"
+        }
+      ],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-supervisor/src/daemon_client_roster_tests.rs",
+          "kind": "normal_pagination_boundaries",
+          "command": "just test -p codex-hepta-supervisor --lib -E 'test(roster)' --retries 0"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/daemon_roster_tests.rs",
+          "kind": "normal_wire_compatibility",
+          "command": "just test -p codex-hepta-supervisor --lib -E 'test(roster)' --retries 0"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/tests/qualification_256.rs",
+          "kind": "normal_real_daemon_roster",
+          "command": "just test -p codex-hepta-supervisor --features qualification,production-authority --test qualification_256 --retries 0"
+        }
+      ],
+      "sourceSemantics": "Read-only roster preserves the original small wire representation, shares one absolute timeout, validates a fresh complete ordered snapshot on each page, bounds frames/items/requests/received bytes and discards incomplete or changed results.",
+      "authority": "none",
+      "state": "source_adapter_external_execution_unqualified"
     }
   ],
   "repositoryControlledGaps": [],

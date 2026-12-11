@@ -202,6 +202,16 @@ Build hepta-supervisord from codex-hepta-supervisor; its native CLI requires --f
 
 Supplying the complete external grant/H7 verifier tuple selects the production release-authority posture: ordinary owner-local `Upgrade` and `Rollback` compatibility RPCs are rejected and release changes must use signed variants. Fleet owns the immutable release catalog plus per-Agent allow/revoke markers. The supervisor snapshots their bounded aggregate admission frontier into every registered source/target transaction and rejects any frontier drift at final start/rollback/recovery use. The deterministic compatibility-binding digest proves the exact source/target pair and policy cut used by this transaction; it is not by itself an independent semantic-compatibility approval. External selection/compatibility policy, signer rotation and deployment remain separately governed evidence.
 
+The named `hepta-supervisor-production-caller` binary and
+`execute_production_caller` adapter are available only with the explicit
+`production-authority` feature. They forward an independently issued signed
+request to the existing daemon boundary without selecting a release or issuing
+a grant. The Unix qualification CLI can additionally publish classified lock
+snapshots through `--qualification-lock-metrics`; its normal entrypoint and
+the daemon's single serialization mutex remain unchanged. These source
+adapters do not establish deployed caller/writer composition or acceptance.
+See [the current adapter and measurement boundary](RECOVERY_AND_QUALIFICATION.md#9-current-repository-adapters-and-lock-observations).
+
 Current operating and state-format references:
 
 - [codex-rs/hepta-supervisor/src/main.rs](../../../codex-rs/hepta-supervisor/src/main.rs).
@@ -221,6 +231,12 @@ Current focused test sources (source references, not pass receipts):
 - [codex-rs/hepta-supervisor/src/daemon_platform_tests.rs](../../../codex-rs/hepta-supervisor/src/daemon_platform_tests.rs); named case: `unsupported_host_rejects_daemon_before_accessing_fleet_state`.
 - [codex-rs/hepta-supervisor/src/signed_intent_publish_tests.rs](../../../codex-rs/hepta-supervisor/src/signed_intent_publish_tests.rs); named case: `cross_directory_publish_rejects_without_changing_either_file`.
 - [codex-rs/hepta-agentd/src/runtime_tests.rs](../../../codex-rs/hepta-agentd/src/runtime_tests.rs) — App Server readiness/drain semantics and admission closure.
+
+The feature-specific normal tests are
+`just test -p codex-hepta-supervisor --features qualification,production-authority --lib --test authority_distribution --test production_caller --test qualification_256 --retries 0`.
+The named caller binary must be built from the same source and feature set.
+Lane B preserves the default library gate and adds this feature-specific
+coverage. This command does not execute the historical target-host plan driver.
 
 In `codex-rs`, run `just test -p codex-hepta-supervisor` and `just test -p codex-hepta-agentd`. Commands are invocations, not stored pass receipts. Exact-head and deterministic synthetic-merge workflows remain authoritative for the candidate.
 
@@ -396,8 +412,15 @@ This receipt records repository source bindings for the current documentation ca
 | `signed_upgrade` | `pub fn apply_production_grant(` | `codex-rs/hepta-supervisor/src/supervisor.rs` | `codex-rs/hepta-supervisor/src/signed_authority.rs`, `release_transaction.rs` |
 | `signed_rollback` | `pub fn apply_production_grant(` | `codex-rs/hepta-supervisor/src/supervisor.rs` | `codex-rs/hepta-supervisor/src/signed_authority.rs`, `release_transaction.rs` |
 | `reconcile_signed_intent` | `pub fn resolve_production_recovery(` | `codex-rs/hepta-supervisor/src/supervisor.rs` | `codex-rs/hepta-supervisor/src/signed_authority.rs`, `release_transaction.rs` |
+| `forward_signed_request` | `pub async fn execute_production_caller(` | `codex-rs/hepta-supervisor/src/production_caller.rs` | `codex-rs/hepta-supervisor/tests/production_caller.rs` |
+| `observe_daemon_lock_latency` | `pub async fn run_supervisord_qualification(` | `codex-rs/hepta-supervisor/src/daemon.rs` | `codex-rs/hepta-supervisor/tests/qualification_256.rs`, `src/lock_metrics.rs` |
+| `read_bounded_roster` | `pub async fn roster(` | `codex-rs/hepta-supervisor/src/daemon_client.rs` | `src/daemon_client_roster.rs`, `src/daemon_roster.rs`, `src/daemon_roster_codec.rs` |
 
 - `sourceBase` in the implementation map is historical provenance. The exact source-head or deterministic merge candidate is derived from Git by Lane B verification and is never hard-coded into a self-referential candidate file. The final repository-controlled implementation observation is separately pinned in `IMPLEMENTATION_MAP.json.observedAtHead`; verification accepts it only while every declared `observedSourcePaths` path is unchanged at the candidate head.
 - The daemon product never executes unsigned `Upgrade` or `Rollback`; those wire variants are compatibility rejection surfaces. Ordinary `Supervisor::upgrade/rollback` remain library-level qualification/fault-injection APIs.
 - Consumer callsites and durable owner stores remain an explicit follow-up when not listed above.
 - Production implementation, runtime composition, independent acceptance, activation, and release remain false until their separate evidence gates pass.
+
+The bounded roster transport and narrow read-only empty-owner admissions are
+specified in [sections 10 and 11 of the recovery runbook](RECOVERY_AND_QUALIFICATION.md#10-bounded-roster-transport).
+Their normal fixtures do not replace target-host deployment evidence.
