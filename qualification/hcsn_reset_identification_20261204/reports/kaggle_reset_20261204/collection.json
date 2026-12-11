@@ -1,0 +1,226 @@
+{
+  "ok": true,
+  "result": {
+    "account": "qiqian",
+    "account_identity_sha256": "4fcb4f97b7d29803f8581df82e872f7673990776ba71a151fff8a0a6897c6325",
+    "created_at": "2026-12-05T02:35:51.627255+00:00",
+    "digest": "2442d794ab0ca9a70433a307a712c4fe9af6901ec4dc04f7da53eb96a45ffd5f",
+    "effects": {
+      "submit": {
+        "at": "2026-12-05T02:36:19.787111+00:00",
+        "status": "confirmed"
+      }
+    },
+    "evaluation": {
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "account": "qiqian",
+          "account_identity_sha256": "4fcb4f97b7d29803f8581df82e872f7673990776ba71a151fff8a0a6897c6325",
+          "authenticated": true,
+          "blockers": [],
+          "completed_at": "2026-12-05T02:35:51.622420+00:00",
+          "notebook_scope_ready": false,
+          "observed_at": "2026-12-05T02:35:46.305876+00:00",
+          "provider": "kaggle",
+          "ready": true,
+          "resource": {
+            "accelerator": "T4",
+            "eligible": true,
+            "remaining_seconds": 107903.575
+          },
+          "submission_ready": true,
+          "submission_route": "SaveKernel.targetless-new-title.v1"
+        }
+      ],
+      "elapsed_seconds": 5.318,
+      "observed_at": "2026-12-05T02:35:51.622610+00:00",
+      "quota_is_allocation_guarantee": false,
+      "schema": "hepta-compute-evaluation-v1"
+    },
+    "events": [
+      {
+        "at": "2026-12-05T02:35:51.627264+00:00",
+        "event": "planned"
+      },
+      {
+        "at": "2026-12-05T02:36:18.300171+00:00",
+        "event": "execution_claimed"
+      },
+      {
+        "at": "2026-12-05T02:36:19.787140+00:00",
+        "event": "effect_intent_persisted",
+        "stage": "submit"
+      },
+      {
+        "at": "2026-12-05T02:36:24.364882+00:00",
+        "event": "effect_response_received",
+        "stage": "submit"
+      },
+      {
+        "at": "2026-12-05T02:36:29.024547+00:00",
+        "event": "observed_original_binding"
+      },
+      {
+        "at": "2026-12-05T02:36:54.786953+00:00",
+        "event": "observed_original_binding"
+      },
+      {
+        "at": "2026-12-05T02:38:46.909782+00:00",
+        "event": "observed_original_binding"
+      },
+      {
+        "at": "2026-12-05T02:40:57.045002+00:00",
+        "event": "observed_original_binding"
+      },
+      {
+        "at": "2026-12-05T02:42:42.016969+00:00",
+        "event": "observed_original_binding"
+      },
+      {
+        "at": "2026-12-05T02:44:25.390029+00:00",
+        "event": "observed_original_binding"
+      },
+      {
+        "at": "2026-12-05T02:46:45.380622+00:00",
+        "event": "observed_original_binding"
+      },
+      {
+        "at": "2026-12-05T02:48:36.984955+00:00",
+        "event": "observed_original_binding"
+      },
+      {
+        "at": "2026-12-05T02:50:37.101374+00:00",
+        "event": "observed_original_binding"
+      },
+      {
+        "at": "2026-12-05T02:52:21.187204+00:00",
+        "event": "observed_original_binding"
+      },
+      {
+        "at": "2026-12-05T02:54:34.815604+00:00",
+        "event": "observed_original_binding"
+      },
+      {
+        "at": "2026-12-05T02:54:53.077980+00:00",
+        "event": "observed_original_binding"
+      },
+      {
+        "at": "2026-12-05T02:55:17.480101+00:00",
+        "event": "artifacts_verified_and_retained"
+      },
+      {
+        "at": "2026-12-05T02:55:17.483585+00:00",
+        "event": "complete_and_resources_reconciled"
+      }
+    ],
+    "execution_configuration": {
+      "network": "disabled",
+      "visibility": "private_notebook"
+    },
+    "execution_source": {
+      "manifest_name": "hepta-execution-manifest.json",
+      "original_sha256": "53512e15da6b83934ce686fe4bdad408a78882acd49dfce19670467e61b4899f",
+      "path": "/home/qian-qi/.local/state/hepta-compute/jobs/1ff8050a509923b5804f1d95ba1bccc3fc35ee4f084d52980d1e4b70928f046d/execution.py",
+      "protocol": "kaggle-execution-manifest-v1",
+      "sha256": "8b925cc2d2e7dc92aa25223c27bd0a9811d04ed6ea9eb7ea1137ec8941f854af"
+    },
+    "intent": {
+      "accelerator": "T4",
+      "artifacts": [
+        "observations.npz",
+        "result.json"
+      ],
+      "kaggle_internet": false,
+      "kaggle_private": true,
+      "requested_account": "qiqian",
+      "requested_provider": "kaggle",
+      "source_sha256": "53512e15da6b83934ce686fe4bdad408a78882acd49dfce19670467e61b4899f",
+      "timeout": 900
+    },
+    "lease_until": 0,
+    "outcome": {
+      "accelerator_execution_verification": "requires_task_specific_artifact",
+      "accelerator_requested": "T4",
+      "compute_succeeded": true,
+      "provider_terminal_state": "COMPLETE"
+    },
+    "outputs": {
+      "directory": "/home/qian-qi/.local/state/hepta-compute/jobs/1ff8050a509923b5804f1d95ba1bccc3fc35ee4f084d52980d1e4b70928f046d/outputs",
+      "files": [
+        {
+          "bytes": 341,
+          "name": "hepta-execution-manifest.json",
+          "path": "/home/qian-qi/.local/state/hepta-compute/jobs/1ff8050a509923b5804f1d95ba1bccc3fc35ee4f084d52980d1e4b70928f046d/outputs/artifacts/hepta-execution-manifest.json",
+          "sha256": "ea5033119f7eb9ab87fd3f8144818d4256539dc16c75c84a1d34199193e5520f"
+        },
+        {
+          "bytes": 451296,
+          "name": "observations.npz",
+          "path": "/home/qian-qi/.local/state/hepta-compute/jobs/1ff8050a509923b5804f1d95ba1bccc3fc35ee4f084d52980d1e4b70928f046d/outputs/artifacts/observations.npz",
+          "sha256": "eeb484be33aff34cd43c9bdeaa189bc11106f3d524a58c80f863f6894331548e"
+        },
+        {
+          "bytes": 93335,
+          "name": "result.json",
+          "path": "/home/qian-qi/.local/state/hepta-compute/jobs/1ff8050a509923b5804f1d95ba1bccc3fc35ee4f084d52980d1e4b70928f046d/outputs/artifacts/result.json",
+          "sha256": "e1b47060984aed17fad8059face4624ce8a222bb8b8c2d5d3dcf75e454fd7ed7"
+        }
+      ],
+      "logs": {
+        "stdout": {
+          "bytes": 1571,
+          "complete": true,
+          "path": "/home/qian-qi/.local/state/hepta-compute/jobs/1ff8050a509923b5804f1d95ba1bccc3fc35ee4f084d52980d1e4b70928f046d/outputs/logs/stdout.log",
+          "provider_snapshot_sha256": "ab583ef8f0b14e3d8d47275c56e7cbc12d544b1fd80c4cbf181cae22ad3fb22d",
+          "redacted": false,
+          "sha256": "ab583ef8f0b14e3d8d47275c56e7cbc12d544b1fd80c4cbf181cae22ad3fb22d"
+        }
+      },
+      "missing_expected_artifacts": []
+    },
+    "provider": "kaggle",
+    "provider_request_id": "hc-1ff8050a509923b5804f1d95ba1bccc3fc35ee4f",
+    "provision_key": "hc-1ff8050a509923b5804f1d95ba1bccc3fc35ee4f",
+    "receipts": {
+      "observation": {
+        "event_count": 17,
+        "identity_verified": true,
+        "input_digest": "e35b4e204df35853f5a45336969c311c8fd9cec69fe59a3eab94e39661d51af1",
+        "kernel_id": 149695046,
+        "kernel_session_id": null,
+        "notebook_ref": "alexqipku/hepta-hc-1ff8050a509923b-060fd85109a9a586a3ef0673",
+        "notebook_version": 1,
+        "remote_effect_unknown": false,
+        "remote_state": "COMPLETE",
+        "remote_submission_state": "ACKNOWLEDGED",
+        "request_id": "hc-1ff8050a509923b5804f1d95ba1bccc3fc35ee4f",
+        "schema": "hepta-kaggle-job-v1",
+        "submission_state": "ACCEPTED",
+        "updated_at": "2026-12-05T02:54:53.041451+00:00"
+      },
+      "submit": {
+        "event_count": 5,
+        "identity_verified": false,
+        "input_digest": "e35b4e204df35853f5a45336969c311c8fd9cec69fe59a3eab94e39661d51af1",
+        "kernel_id": 149695046,
+        "kernel_session_id": null,
+        "notebook_ref": "alexqipku/hepta-hc-1ff8050a509923b-060fd85109a9a586a3ef0673",
+        "notebook_version": 1,
+        "remote_effect_unknown": false,
+        "remote_state": "UNKNOWN",
+        "remote_submission_state": "ACKNOWLEDGED",
+        "request_id": "hc-1ff8050a509923b5804f1d95ba1bccc3fc35ee4f",
+        "schema": "hepta-kaggle-job-v1",
+        "submission_state": "ACCEPTED",
+        "updated_at": "2026-12-05T02:36:24.316716+00:00"
+      }
+    },
+    "request_id": "hcsn-reset-mixture-20261204-v1",
+    "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+    "schema": "hepta-compute-job-v1",
+    "source": "/home/qian-qi/.local/state/hepta-compute/jobs/1ff8050a509923b5804f1d95ba1bccc3fc35ee4f084d52980d1e4b70928f046d/source.py",
+    "state": "COLLECTED",
+    "updated_at": "2026-12-05T02:55:17.483574+00:00"
+  }
+}
