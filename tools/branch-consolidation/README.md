@@ -4,10 +4,14 @@ Repository administration for the explicitly requested consolidation of
 `TrillionniumFoundation/hepta-private-ci`. The only development authority is
 `docs/DEVELOPMENT.md` on `main`; this directory is not a second development plan.
 
-The workflow attempts the default-branch change once with its own runtime token.
-A permission refusal is not bypassed. The live default and `main` are never deleted.
+The CLI reads the live default branch and never changes that setting. It requires
+exactly one expanded fetch URL and one expanded push URL for this repository,
+including Git's URL rewrite rules. It checks these before planning, applying,
+deleting, and each restoration attempt. Multiple or redirected write destinations
+are rejected; credentials and repository protections are never changed.
+The live default and `main` are never deleted.
 It freezes all branch heads, reports unmerged deltas and real Git merge previews,
-and verifies and uploads a full Git bundle before attempting any deletion.
+and creates and checks a local Git bundle before attempting any deletion.
 Only a frozen, unchanged head already retained by `main` is eligible. An explicit
 per-ref lease and an atomic push reject candidate-ref races or server protection failures.
 Unmerged, newly created, or advanced branches remain for content-level review.
@@ -43,8 +47,8 @@ or treats ancestry, a successful cleanup, or a CI job as source qualification.
 
 Run `python3 -m unittest -v test_hepta_branch_consolidation.py` in this directory.
 The CLI defaults to no action unless `plan` or `apply` is supplied; `apply` also
-requires the independently retained SHA-256 of `plan.json`. Backup artifact
-retention is 30 days. Preserve the bundle elsewhere before its artifact expires
-when a separate long-term backup is required. Historical objects also remain in
+requires the independently retained SHA-256 of `plan.json`. The CLI does not
+upload artifacts or configure their retention. Keep the verified bundle and
+receipts in durable storage before retirement. Historical objects also remain in
 `main` ancestry. A deleted name can be restored using the exact branch/SHA pair
 in `plan.json`; the bundle contains `refs/remotes/origin/<original-name>`.

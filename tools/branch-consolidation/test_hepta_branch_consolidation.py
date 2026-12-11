@@ -15,6 +15,9 @@ class RetirementTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.home = Path(self.temp.name)
         self.remote = self.home / "remote.git"
+        selected_remote = patch.object(tool, "REMOTE_URL", str(self.remote))
+        selected_remote.start()
+        self.addCleanup(selected_remote.stop)
         self.root = self.home / "work"
         self.remote.mkdir()
         self.root.mkdir()
@@ -412,6 +415,79 @@ class RetirementTests(unittest.TestCase):
         with patch.object(tool, "MAX_REMOTE_HEADS", 2):
             with self.assertRaisesRegex(tool.RefSafetyError, "excessive branch count"):
                 tool.remote_heads(self.root)
+
+
+    def test_additional_push_destination_is_rejected_before_planning(self):
+        before = tool.remote_heads(self.root)
+        tool.git(self.root, "remote", "set-url", "--add", "--push", "origin", str(self.remote))
+        tool.git(self.root, "remote", "set-url", "--add", "--push", "origin", str(self.home / "other.git"))
+        with self.assertRaisesRegex(tool.RefSafetyError, "one push URL"):
+            self.prepare()
+        self.assertEqual(tool.remote_heads(self.root), before)
+        self.assertFalse(self.out.exists())
+
+    def test_expanded_push_instead_of_destination_is_rejected(self):
+        before = tool.remote_heads(self.root)
+        other = self.home / "rewritten.git"
+        tool.git(self.root, "config", f"url.{other}.pushInsteadOf", str(self.remote))
+        self.assertEqual(
+            tool.git(self.root, "remote", "get-url", "--push", "--all", "origin").stdout.strip(),
+            str(other),
+        )
+        with self.assertRaisesRegex(tool.RefSafetyError, "selected repository"):
+            self.prepare()
+        self.assertEqual(tool.remote_heads(self.root), before)
+
+    def test_changed_push_destination_after_plan_is_rejected(self):
+        _, digest = self.prepare()
+        before = tool.remote_heads(self.root)
+        tool.git(self.root, "remote", "set-url", "--push", "origin", str(self.home / "other.git"))
+        with self.assertRaisesRegex(tool.RefSafetyError, "selected repository"):
+            tool.apply_retirement(self.root, self.out, digest)
+        self.assertEqual(tool.remote_heads(self.root), before)
+
+    def test_push_destination_is_rechecked_immediately_before_deletion(self):
+        _, digest = self.prepare()
+        before = tool.remote_heads(self.root)
+        original_default = tool.remote_default
+
+        def move_push_destination(root):
+            result = original_default(root)
+            tool.git(root, "remote", "set-url", "--push", "origin", str(self.home / "other.git"))
+            return result
+
+        with patch.object(tool, "remote_default", move_push_destination):
+            with self.assertRaisesRegex(tool.RefSafetyError, "was not sent"):
+                tool.apply_retirement(self.root, self.out, digest)
+        receipt = json.loads((self.out / "receipt.json").read_text())
+        self.assertFalse(receipt["pushAttempted"])
+        self.assertEqual(receipt["branchesDeleted"], [])
+        self.assertEqual(tool.remote_heads(self.root), before)
+
+    def test_restoration_does_not_follow_a_changed_push_destination(self):
+        plan, digest = self.prepare()
+        replacement = self.remote_commit()
+        original_git = tool.git
+        pushes = []
+
+        def change_destination_after_delete(root, *args, **kwargs):
+            result = original_git(root, *args, **kwargs)
+            if args and args[0] == "push":
+                pushes.append(args)
+                if "--atomic" in args:
+                    original_git(self.remote, "update-ref", "refs/heads/main", replacement)
+                    original_git(self.root, "remote", "set-url", "--push", "origin", str(self.home / "other.git"))
+            return result
+
+        with patch.object(tool, "git", change_destination_after_delete):
+            with self.assertRaisesRegex(tool.RefSafetyError, "retention verification failed"):
+                tool.apply_retirement(self.root, self.out, digest)
+        receipt = json.loads((self.out / "receipt.json").read_text())
+        self.assertEqual(len(pushes), 1)
+        self.assertEqual(receipt["branchesRestored"], [])
+        self.assertFalse(receipt["recoveryComplete"])
+        self.assertIn("selected repository", receipt["restorationAttempts"][0]["error"])
+        self.assertEqual(receipt["branchesUnrestored"][0]["expectedSha"], plan["main"])
 
 
 if __name__ == "__main__":

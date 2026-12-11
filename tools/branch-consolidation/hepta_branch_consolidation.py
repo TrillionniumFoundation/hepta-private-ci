@@ -39,6 +39,22 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def validated_remote_url(root: Path, *, expected_url: str | None = None) -> str:
+    """Bind every expanded read/write destination to the selected repository."""
+    fetch_urls = git(root, "remote", "get-url", "--all", "origin").stdout.splitlines()
+    push_urls = git(root, "remote", "get-url", "--push", "--all", "origin").stdout.splitlines()
+    allowed = {REMOTE_URL}
+    if REMOTE_URL.startswith("https://github.com/"):
+        allowed.add(REMOTE_URL.removesuffix(".git"))
+    if len(fetch_urls) != 1 or len(push_urls) != 1 or any(
+        url not in allowed for url in fetch_urls + push_urls
+    ):
+        raise RefSafetyError("Origin requires one read URL and one push URL for the selected repository")
+    if expected_url is not None and fetch_urls[0] != expected_url:
+        raise RefSafetyError("Remote changed after planning")
+    return fetch_urls[0]
+
+
 def ancestor(root: Path, older: str, newer: str) -> bool:
     result = git(root, "merge-base", "--is-ancestor", older, newer, check=False)
     if result.returncode not in (0, 1):
@@ -85,6 +101,7 @@ def fetch_heads(root: Path) -> None:
 def plan_retirement(
     root: Path, output: Path, *, preserve_branches: tuple[str, ...] = (),
 ) -> dict[str, Any]:
+    remote_url = validated_remote_url(root)
     output.mkdir(parents=True, exist_ok=False)
     fetch_heads(root)
     heads = remote_heads(root)
@@ -144,7 +161,7 @@ def plan_retirement(
             raise RefSafetyError("Backup does not contain every frozen branch")
     plan = {
         "schema": SCHEMA, "repository": REPOSITORY,
-        "remoteUrl": git(root, "remote", "get-url", "origin").stdout.strip(),
+        "remoteUrl": remote_url,
         "main": heads["main"], "defaultBranch": default, "branches": rows,
         "preserveBranches": sorted(preserved),
         "bundleSha256": sha256(bundle), "backupVerified": True,
@@ -176,7 +193,7 @@ def verify_post_push_main(
 
 def restore_original_heads(
     root: Path, deletions: list[tuple[str, str]], before: dict[str, str] | None,
-    receipt: dict[str, Any],
+    receipt: dict[str, Any], *, expected_remote_url: str,
 ) -> dict[str, str] | None:
     """Recover absent original refs without replacing any concurrently recreated ref."""
     attempts: list[dict[str, Any]] = []
@@ -191,6 +208,7 @@ def restore_original_heads(
             )
             continue
         try:
+            validated_remote_url(root, expected_url=expected_remote_url)
             result = git(
                 root, "push", "--porcelain", f"--force-with-lease=refs/heads/{name}:",
                 "origin", f"{sha}:refs/heads/{name}", check=False,
@@ -236,8 +254,7 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
         raise RefSafetyError("Wrong plan schema or repository")
     if not plan.get("backupVerified") or sha256(bundle) != plan["bundleSha256"]:
         raise RefSafetyError("Backup missing or changed")
-    if git(root, "remote", "get-url", "origin").stdout.strip() != plan["remoteUrl"]:
-        raise RefSafetyError("Remote changed after planning")
+    validated_remote_url(root, expected_url=plan["remoteUrl"])
     git(root, "bundle", "verify", str(bundle.resolve()))
     fetch_heads(root)
     current = remote_heads(root)
@@ -271,14 +288,18 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
         args = ["push", "--atomic", "--porcelain"]
         args += [f"--force-with-lease=refs/heads/{name}:{sha}" for name, sha in deletions]
         args += ["origin"] + [f":refs/heads/{name}" for name, _ in deletions]
+        receipt["pushAttempted"] = False
         try:
+            validated_remote_url(root, expected_url=plan["remoteUrl"])
+            receipt["pushAttempted"] = True
             result = git(root, *args, check=False)
             receipt["pushExitCode"] = result.returncode
             receipt["pushOutput"] = result.stdout + result.stderr
             if result.returncode:
                 receipt["error"] = "Atomic deletion rejected; no permissions or protection bypass attempted"
         except (RefSafetyError, OSError, subprocess.TimeoutExpired) as error:
-            receipt["error"] = f"Deletion push outcome could not be confirmed: {error}"
+            state = "outcome could not be confirmed" if receipt["pushAttempted"] else "was not sent"
+            receipt["error"] = f"Deletion push {state}: {error}"
         after = None
         try:
             after = remote_heads(root, require_main=False)
@@ -296,7 +317,9 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
                 "path": str(bundle.resolve()), "sha256": plan["bundleSha256"],
                 "refPrefix": "refs/remotes/origin/",
             }
-            after = restore_original_heads(root, deletions, after, receipt)
+            after = restore_original_heads(
+                root, deletions, after, receipt, expected_remote_url=plan["remoteUrl"],
+            )
             if receipt["branchesUnrestored"]:
                 receipt["error"] += "; some original heads remain unrestored; use the verified bundle"
     else:
@@ -333,8 +356,7 @@ def main() -> int:
         help="Additional exact branch to preserve; HIA names and source trees are always preserved",
     )
     args = parser.parse_args()
-    if git(args.root, "remote", "get-url", "origin").stdout.strip() not in (REMOTE_URL, REMOTE_URL.removesuffix(".git")):
-        raise RefSafetyError("CLI is restricted to the user-selected repository")
+    validated_remote_url(args.root)
     if args.action == "plan":
         result = plan_retirement(
             args.root, args.output, preserve_branches=tuple(args.preserve_branch),
