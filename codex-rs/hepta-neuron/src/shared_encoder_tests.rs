@@ -42,7 +42,7 @@ fn shared_encoder_request() -> SharedEncoderRequestV1 {
     let values = vec![1, 2, 3];
     SharedEncoderRequestV1 {
         request_id: id("execution:shared-encoder"),
-        generation: Generation::new(1).unwrap_or_else(|error| panic!("{error:?}")),
+        generation: Generation::new(/*value*/ 1).unwrap_or_else(|error| panic!("{error:?}")),
         encoder_digest: Digest32::of_bytes(b"encoder"),
         input_digest: canonical_shared_encoder_input_digest_v1(&values),
         input_features_q24: values,
@@ -52,7 +52,7 @@ fn shared_encoder_request() -> SharedEncoderRequestV1 {
 fn owner() -> SharedEncoderOwnerV1<FakeDriver> {
     must(SharedEncoderOwnerV1::new(
         Digest32::of_bytes(b"encoder"),
-        Generation::new(1).unwrap_or_else(|error| panic!("{error:?}")),
+        Generation::new(/*value*/ 1).unwrap_or_else(|error| panic!("{error:?}")),
         FakeDriver {
             calls: 0,
             output_features: vec![11, 12, 13, 14],
@@ -82,14 +82,14 @@ fn one_forward_is_shared_by_all_cells() {
 fn generation_and_digest_fences_fail_closed() {
     let mut owner = owner();
     let mut request = shared_encoder_request();
-    request.generation = Generation::new(2).unwrap_or_else(|error| panic!("{error:?}"));
+    request.generation = Generation::new(/*value*/ 2).unwrap_or_else(|error| panic!("{error:?}"));
     assert_eq!(
         owner.encode_for_cells(&request, &[id("cell:0")]),
         Err(SharedEncoderError::GenerationMismatch)
     );
 
     let mut request = shared_encoder_request();
-    request.generation = Generation::new(1).unwrap_or_else(|error| panic!("{error:?}"));
+    request.generation = Generation::new(/*value*/ 1).unwrap_or_else(|error| panic!("{error:?}"));
     request.encoder_digest = Digest32::of_bytes(b"other");
     assert_eq!(
         owner.encode_for_cells(&request, &[id("cell:0")]),
@@ -125,7 +125,7 @@ fn duplicate_cells_and_bad_output_are_rejected_before_sharing() {
     }
     let mut bad_owner = must(SharedEncoderOwnerV1::new(
         Digest32::of_bytes(b"encoder"),
-        Generation::new(1).unwrap_or_else(|error| panic!("{error:?}")),
+        Generation::new(/*value*/ 1).unwrap_or_else(|error| panic!("{error:?}")),
         BadDriver,
     ));
     assert_eq!(
@@ -159,7 +159,7 @@ fn stale_driver_request_or_generation_cannot_be_shared() {
     }
 
     let request = shared_encoder_request();
-    let other_generation = Generation::new(2).unwrap_or_else(|error| panic!("{error:?}"));
+    let other_generation = Generation::new(/*value*/ 2).unwrap_or_else(|error| panic!("{error:?}"));
     let cases = [
         (
             id("execution:wrong"),

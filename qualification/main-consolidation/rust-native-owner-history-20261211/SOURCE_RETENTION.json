@@ -6065,10 +6065,10 @@
     "junit_sha256": "ed0f729513ad4908eb61be1842e5cbcc9f36dd9c9f3a3f1dbd5a520abb0f8863"
   },
   "qualification_package": {
-    "path": "qualification/main-consolidation/rust-native-owner-history-20261211/native-qualification/qualified-source-and-results.tar.gz",
-    "git_blob": "e6bf8c8a03192253011b3ce94c58842882b4bdd7",
-    "sha256": "5b0b55f38e8cf063a581aa5d431bd475490d69f2ae04456ab2a0767b3f992239",
-    "bytes": 580756,
+    "path": "qualification/main-consolidation/rust-native-owner-history-20261211/native-qualification/qualified-source-and-results.tar.xz",
+    "git_blob": "bf35ec609e9cdeb15d23bfd04b071c63892cc4b2",
+    "sha256": "77c425f2fcd29d3583113d98ea3156a1c3da47edba4ac731fc44049435016e2c",
+    "bytes": 350700,
     "members": 112
   },
   "historical_assets": {
@@ -7307,5 +7307,28 @@
     "Final head still requires normal CI required and Architecture required success, with frozen source/base/tree verified before merge.",
     "This ledger does not authorize deletion alone; complete independent restore and fresh protection/dependency/ancestry/ref leases remain required.",
     "Provider snapshot #7927 and cargo-bin successor changes are not included."
-  ]
+  ],
+  "qualification_package_storage_history": {
+    "original": {
+      "path": "qualification/main-consolidation/rust-native-owner-history-20261211/native-qualification/qualified-source-and-results.tar.gz",
+      "git_blob": "e6bf8c8a03192253011b3ce94c58842882b4bdd7",
+      "sha256": "5b0b55f38e8cf063a581aa5d431bd475490d69f2ae04456ab2a0767b3f992239",
+      "bytes": 580756,
+      "members": 112,
+      "retained_at_commit": "0f8f365840282a76d75ee3fe91f00ac18b12882f",
+      "retention": "Original gzip blob remains reachable through the unchanged real parent history."
+    },
+    "current": {
+      "path": "qualification/main-consolidation/rust-native-owner-history-20261211/native-qualification/qualified-source-and-results.tar.xz",
+      "git_blob": "bf35ec609e9cdeb15d23bfd04b071c63892cc4b2",
+      "sha256": "77c425f2fcd29d3583113d98ea3156a1c3da47edba4ac731fc44049435016e2c",
+      "bytes": 350700,
+      "members": 112
+    },
+    "conversion": "Lossless change of outer compression from gzip to xz. The complete uncompressed tar byte stream is identical, including every member and tar metadata. No source file, test result, inventory or execution receipt was altered.",
+    "raw_tar_bytes": 3174400,
+    "raw_tar_sha256": "5ead3b08e8ac7778c62f89ae02f154fbf96cfcf6e5b525041ec1afa0437fb71f",
+    "historical_readback_note": "independent_qualification_readback.archive_sha256 continues to identify the original gzip that was actually reviewed. Its result is not a claim that the xz existed or was executed at that earlier time.",
+    "guard": "Current 512000-byte blob policy and exact allowlist remain unchanged."
+  }
 }

@@ -17,7 +17,7 @@ fn contract(actions: &[&str]) -> HeadLearningContractV1 {
         target_units_digest: Digest32::of_bytes(b"action-utility:q24"),
         objective_digest: Digest32::of_bytes(b"unit-weight-squared-error"),
         prior_digest: Digest32::of_bytes(b"zero-prior;lambda=1;bias=unregularized"),
-        generation: must(Generation::new(1)),
+        generation: must(Generation::new(/*value*/ 1)),
         feature_width: 2,
         action_ids: actions.iter().map(|id| must(StableId::new(*id))).collect(),
     }
@@ -118,7 +118,7 @@ fn semantic_pins_cannot_be_permuted_or_silently_changed() {
             3 => changed.target_units_digest = replacement,
             4 => changed.objective_digest = replacement,
             5 => changed.prior_digest = replacement,
-            _ => changed.generation = must(Generation::new(2)),
+            _ => changed.generation = must(Generation::new(/*value*/ 2)),
         }
         let right = must(HeadStatisticsV1::from_rows(
             changed,

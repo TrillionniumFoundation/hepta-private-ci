@@ -38,8 +38,8 @@ fn snapshot() -> CognitiveSnapshotKeyV1 {
         knowledge_fact_frontier: 5,
         tombstone_frontier: 1,
         source_ledger_frontier: 5,
-        knowledge_graph_generation: Generation::new(1).expect("generation"),
-        compact_checkpoint_generation: Generation::new(1).expect("generation"),
+        knowledge_graph_generation: Generation::new(/*value*/ 1).expect("generation"),
+        compact_checkpoint_generation: Generation::new(/*value*/ 1).expect("generation"),
         prompt_registry_revision: Revision::new(1).expect("revision"),
         retrieval_profile_digest: digest("retrieval"),
         encoder_preprocessor_digest: digest("encoder"),
@@ -258,8 +258,8 @@ fn source_or_permission_drift_requires_new_empty_state_and_rejects_old_restore()
 #[test]
 fn reset_cannot_regress_individual_graph_compaction_or_registry_generations() {
     let mut current = snapshot().vector;
-    current.knowledge_graph_generation = Generation::new(2).expect("generation");
-    current.compact_checkpoint_generation = Generation::new(2).expect("generation");
+    current.knowledge_graph_generation = Generation::new(/*value*/ 2).expect("generation");
+    current.compact_checkpoint_generation = Generation::new(/*value*/ 2).expect("generation");
     current.prompt_registry_revision = Revision::new(2).expect("revision");
     let memory = FastMemoryV1::new(
         config(),
@@ -267,8 +267,9 @@ fn reset_cannot_regress_individual_graph_compaction_or_registry_generations() {
     )
     .expect("new");
     let mut regressions = vec![current; 3];
-    regressions[0].knowledge_graph_generation = Generation::new(1).expect("generation");
-    regressions[1].compact_checkpoint_generation = Generation::new(1).expect("generation");
+    regressions[0].knowledge_graph_generation = Generation::new(/*value*/ 1).expect("generation");
+    regressions[1].compact_checkpoint_generation =
+        Generation::new(/*value*/ 1).expect("generation");
     regressions[2].prompt_registry_revision = Revision::new(1).expect("revision");
     for regression in regressions {
         assert_eq!(

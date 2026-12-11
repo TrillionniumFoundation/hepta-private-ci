@@ -204,10 +204,8 @@ jobs:
             target: aarch64-pc-windows-msvc
             profile: dev
 
-          # Also run representative release builds on Mac and Linux because
-          # there could be release-only build errors we want to catch.
-          # Hopefully this also pre-populates the build cache to speed up
-          # releases.
+          # Lint representative release configurations to catch profile-specific
+          # source and dependency errors.
           - runner: macos-15
             target: aarch64-apple-darwin
             profile: release
@@ -358,23 +356,17 @@ jobs:
         with:
           target: ${{ matrix.target }}
 
-      - name: Install cargo-chef
-        if: ${{ matrix.profile == 'release' }}
-        uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
-        with:
-          tool: cargo-chef@0.1.71
-
-      - name: Pre-warm dependency cache (cargo-chef)
-        if: ${{ matrix.profile == 'release' }}
+      - name: Verify tracked sources before Clippy
         shell: bash
-        run: |
-          set -euo pipefail
-          RECIPE="${RUNNER_TEMP}/chef-recipe.json"
-          cargo chef prepare --recipe-path "$RECIPE"
-          cargo chef cook --recipe-path "$RECIPE" --target ${{ matrix.target }} --release
+        run: git -C "${GITHUB_WORKSPACE}" diff --exit-code HEAD --
 
       - name: cargo clippy
-        run: cargo clippy --target ${{ matrix.target }} --tests --profile ${{ matrix.profile }} --timings -- -D clippy::correctness -D clippy::await_holding_lock -D clippy::await_holding_invalid_type
+        run: cargo clippy --locked --target ${{ matrix.target }} --tests --profile ${{ matrix.profile }} --timings -- -D clippy::correctness -D clippy::await_holding_lock -D clippy::await_holding_invalid_type
+
+      - name: Verify tracked sources after Clippy
+        if: always() && !cancelled()
+        shell: bash
+        run: git -C "${GITHUB_WORKSPACE}" diff --exit-code HEAD --
 
       - name: Upload Cargo timings (clippy)
         if: always()

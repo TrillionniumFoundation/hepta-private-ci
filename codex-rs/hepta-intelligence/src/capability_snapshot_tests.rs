@@ -147,13 +147,13 @@ fn optional_absence_keeps_existing_selection_and_hard_veto_semantics() {
         candidate_id: id("allowed"),
         legal: true,
         hard_veto: false,
-        score: codex_hepta_types::FixedQ32::from_raw(1),
+        score: codex_hepta_types::FixedQ32::from_raw(/*raw*/ 1),
         support_digest: Digest32::of_bytes(b"allowed"),
     };
     let mut vetoed = allowed.clone();
     vetoed.candidate_id = id("vetoed");
     vetoed.hard_veto = true;
-    vetoed.score = codex_hepta_types::FixedQ32::from_raw(100);
+    vetoed.score = codex_hepta_types::FixedQ32::from_raw(/*raw*/ 100);
     let plan = snapshot
         .compose_plan(
             id("plan"),

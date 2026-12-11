@@ -1636,7 +1636,7 @@ mod tests {
         ArtifactOwnerTrustV1 {
             registry_id: id("learning-artifacts"),
             withdrawal_scope_digest: scope_digest,
-            minimum_registry_generation: Generation::new(1).fixture("generation"),
+            minimum_registry_generation: Generation::new(/*value*/ 1).fixture("generation"),
             genesis_predecessor_head_digest: Digest32::ZERO,
             minimum_authority_epoch: 1,
             writer_signers: vec![trusted_signer(key)],
@@ -1674,7 +1674,7 @@ mod tests {
         LearningArtifactManifestV2 {
             artifact_id: id("candidate"),
             kind: ArtifactKind::Model,
-            generation: Generation::new(1).fixture("generation"),
+            generation: Generation::new(/*value*/ 1).fixture("generation"),
             provenance_mode: ProvenanceModeV1::DatasetDerived,
             source_dataset_digests: vec![digest("dataset")],
             lineage_digests: vec![digest("lineage")],
@@ -1705,7 +1705,7 @@ mod tests {
             binding: digest("binding"),
             witness: RegistryHeadWitnessV1 {
                 registry_id: id("learning-artifacts"),
-                generation: Generation::new(1).fixture("generation"),
+                generation: Generation::new(/*value*/ 1).fixture("generation"),
                 head_digest,
                 predecessor_head_digest: Digest32::ZERO,
                 authority_epoch: 1,
@@ -1965,7 +1965,7 @@ mod tests {
                 if stage == "head-effect" {
                     let requirement = RegistryHeadRequirementV1 {
                         registry_id: id("learning-artifacts"),
-                        minimum_generation: Generation::new(1).fixture("generation"),
+                        minimum_generation: Generation::new(/*value*/ 1).fixture("generation"),
                         expected_predecessor_head_digest: Digest32::ZERO,
                         minimum_authority_epoch: 1,
                         now: 20,
@@ -2160,7 +2160,7 @@ mod tests {
             binding: digest("binding"),
             witness: RegistryHeadWitnessV1 {
                 registry_id: id("learning-artifacts"),
-                generation: Generation::new(2).fixture("generation"),
+                generation: Generation::new(/*value*/ 2).fixture("generation"),
                 head_digest: digest("head-two"),
                 predecessor_head_digest: head_one.witness.head_digest,
                 authority_epoch: 2,
@@ -2204,7 +2204,7 @@ mod tests {
         stale_epoch.signature = new_key.sign(&stale_epoch.signing_bytes()).to_bytes();
         let requirement = RegistryHeadRequirementV1 {
             registry_id: id("learning-artifacts"),
-            minimum_generation: Generation::new(2).fixture("generation"),
+            minimum_generation: Generation::new(/*value*/ 2).fixture("generation"),
             expected_predecessor_head_digest: head_one.witness.head_digest,
             minimum_authority_epoch: 2,
             now: 30,
@@ -2233,7 +2233,7 @@ mod tests {
         let head = signed_head(&key, scope_digest, digest("head"));
         let requirement = RegistryHeadRequirementV1 {
             registry_id: id("learning-artifacts"),
-            minimum_generation: Generation::new(1).fixture("generation"),
+            minimum_generation: Generation::new(/*value*/ 1).fixture("generation"),
             expected_predecessor_head_digest: Digest32::ZERO,
             minimum_authority_epoch: 1,
             now: 20,

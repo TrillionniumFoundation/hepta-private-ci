@@ -53,6 +53,8 @@ jobs:
           python3 -m unittest -v scripts.tests.test_hepta_ci_scope scripts.tests.test_hepta_ci_dependencies
           python3 -m unittest -v scripts.test_hepta_readiness_semantics
           python3 .github/scripts/test_hepta_blocking_ci_fanin.py
+          python3 .github/scripts/test_hepta_runner_disk.py
+          python3 -m unittest discover -s qa/hepta-p0-p7-readiness -p 'test_*.py' -v
           args=(--head "$HEAD_SHA" --github-output "$GITHUB_OUTPUT")
           if [ "$EVENT_NAME" = "pull_request" ]; then
             args+=(--base "$BASE_SHA")
@@ -157,6 +159,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/hepta_ci_history.py --with-blobs --commit "$BASE_SHA"
 
+      - name: Reclaim unused SDKs and verify runner disk capacity
+        run: >-
+          python3 .github/scripts/hepta_runner_disk.py --phase prepare
+          --output "$RUNNER_TEMP/scoped-disk-prepare.json"
+
       - name: Prepare native test prerequisites before compilation
         run: |
           sudo apt-get update
@@ -189,6 +196,12 @@ jobs:
           --shard-count 4 --shard-index "$SHARD_INDEX"
           --output "$RUNNER_TEMP/cargo-impact.json" --run
 
+      - name: Record disk and target usage after native checks
+        if: always()
+        run: >-
+          python3 .github/scripts/hepta_runner_disk.py --phase after-tests
+          --output "$RUNNER_TEMP/scoped-disk-after-tests.json"
+
       - name: Retain dependency plan and real command output
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -197,6 +210,7 @@ jobs:
           path: |
             ${{ runner.temp }}/cargo-impact.json
             ${{ runner.temp }}/impact-test.json*
+            ${{ runner.temp }}/scoped-disk-*.json
           if-no-files-found: error
           retention-days: 14
 
@@ -255,7 +269,7 @@ jobs:
       - sdk
       - hepta-scoped
       - lightweight
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:

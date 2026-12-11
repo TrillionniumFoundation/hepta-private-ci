@@ -45,7 +45,7 @@ fn plan() -> SequentialPlan {
         },
         behavior_policy: digest("behavior"),
         evaluation_policy: digest("evaluation"),
-        observation_generation: must(Generation::new(1), "generation"),
+        observation_generation: must(Generation::new(/*value*/ 1), "generation"),
         outcome_watermark: 20,
         minimum_trajectories: 1,
         minimum_depth_ess: FixedQ32::ONE,
@@ -218,7 +218,9 @@ fn incomplete_or_unobserved_trajectories_are_insufficient_not_zero_reward() {
             SequentialEvidenceGap::CensoredTrajectory,
         ),
         (
-            |r| r.steps[1].observation_generation = must(Generation::new(2), "generation"),
+            |r| {
+                r.steps[1].observation_generation = must(Generation::new(/*value*/ 2), "generation")
+            },
             SequentialEvidenceGap::GenerationMismatch,
         ),
         (

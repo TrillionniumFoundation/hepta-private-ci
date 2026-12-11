@@ -189,7 +189,7 @@ fn native_config() -> SparseConfig {
     SparseConfig {
         model_digest: Digest32::of_bytes(b"head"),
         normalization_digest: Digest32::of_bytes(b"normalization"),
-        generation: checked(Generation::new(1)),
+        generation: checked(Generation::new(/*value*/ 1)),
         width: 5,
         top_k: 1,
         temporal_decay_q24: Q / 2,
@@ -726,12 +726,12 @@ fn deletion_rebuild_starts_fresh_successor_generation_without_old_state() {
     drop(old_runtime);
 
     let mut successor_native = native_config();
-    successor_native.generation = checked(Generation::new(2));
+    successor_native.generation = checked(Generation::new(/*value*/ 2));
     let successor_config = runtime_config(&successor_native);
     let plan = NeuronDeletionRebuildPlanV1 {
         rebuild_id: checked(StableId::new("neuron-rebuild:runtime")),
-        predecessor_generation: checked(Generation::new(1)),
-        successor_generation: checked(Generation::new(2)),
+        predecessor_generation: checked(Generation::new(/*value*/ 1)),
+        successor_generation: checked(Generation::new(/*value*/ 2)),
         predecessor_checkpoint_digest: predecessor.checkpoint_digest,
         withdrawal_registry_head_digest: Digest32::of_bytes(b"withdrawal-head"),
         withdrawal_event_digest: Digest32::of_bytes(b"withdrawal-event"),
