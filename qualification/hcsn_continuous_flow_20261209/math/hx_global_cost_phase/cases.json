@@ -1,0 +1,125 @@
+{
+  "schema": "hepta.hcsn.global-cost-phase.cases.v1",
+  "base": {
+    "sigma": 0.25,
+    "coupon": 6.39,
+    "principal": 61.68,
+    "recovery": 0.1,
+    "tax": 0.27
+  },
+  "configurations": [
+    {
+      "id": "gamma_half",
+      "r": 0.03125,
+      "delta": 0.046875,
+      "gamma": 0.5,
+      "eta": 2,
+      "maturity": 0.2,
+      "liquidity": 0.01,
+      "reset_gap": 0.12,
+      "delay": 0.05
+    },
+    {
+      "id": "gamma_one",
+      "r": 0.046875,
+      "delta": 0.03125,
+      "gamma": 1,
+      "eta": 1.5,
+      "maturity": 1,
+      "liquidity": 0.01,
+      "reset_gap": 0.2,
+      "delay": 0.1
+    },
+    {
+      "id": "gamma_two",
+      "r": 0.09375,
+      "delta": 0.046875,
+      "gamma": 2,
+      "eta": 1.5,
+      "maturity": 10,
+      "liquidity": 0,
+      "reset_gap": 0.35,
+      "delay": 0.2
+    }
+  ],
+  "observation_offset": 0.1,
+  "log_costs_small": [
+    -36,
+    -20,
+    -8,
+    -2
+  ],
+  "matched_offsets": [
+    -0.000001,
+    0,
+    0.000001
+  ],
+  "log_costs_active": [
+    -0.5,
+    -0.05,
+    -0.001,
+    -0.000001,
+    -1e-12,
+    -1e-18,
+    -1e-40,
+    -1e-120,
+    -1e-200
+  ],
+  "log_costs_phase_or_inactive": [
+    0,
+    1e-18,
+    0.1,
+    2
+  ],
+  "time_multipliers": [
+    0.5,
+    2,
+    7.5
+  ],
+  "expected_case_count": 60,
+  "expected_refusal_count": 13,
+  "gates": {
+    "threshold": {
+      "absolute": 2e-9
+    },
+    "constant": {
+      "normalized": 2e-10,
+      "relative": 2e-9,
+      "relative_floor": 1e-8
+    },
+    "state": {
+      "normalized": 2e-8,
+      "relative": 0.000002,
+      "relative_floor": 1e-10
+    },
+    "derivative": {
+      "normalized": 3e-8,
+      "relative": 0.000003,
+      "relative_floor": 1e-10
+    },
+    "flow": {
+      "normalized": 5e-8,
+      "relative": 0.000005,
+      "relative_floor": 1e-10
+    },
+    "log_state_absolute": 2e-8,
+    "log_flow_absolute": 2e-6,
+    "representability_nonzero_min_subnormals": 16,
+    "representability_zero_max_subnormals": 0.5,
+    "residual_normalized": 2e-11
+  },
+  "high_precision_digits": 80,
+  "high_precision_difference_factor": "1e-20",
+  "negative_control_flow_case_ids": [
+    "matched_1",
+    "small_3"
+  ],
+  "negative_control_flow_relative_gap": 0.001,
+  "negative_control_flow_reference_floor": 1e-8,
+  "domain": {
+    "minimum_ell": -40,
+    "maximum_ell": 4,
+    "minimum_active_abs_ell": 1e-200,
+    "maximum_generations": 256
+  }
+}
