@@ -557,6 +557,15 @@ rama_dns_bindgen_env = """{
     "LIBCLANG_PATH": "$(location @llvm-project//clang:libclang_interface_output)"
 }"""
 
+# The argument-comment lint uses nightly-2025-09-18. Preserve initialized-prefix
+# access without enabling unstable library features on third-party crates.
+crate.annotation(
+    crate = "rama-core",
+    patch_args = ["-p1"],
+    patches = ["//patches:rama_core_nightly_slice_compat.patch"],
+    version = "0.3.0",
+)
+
 # rules_rs 0.0.96 hoists values shared by every supplied select branch into
 # unconditional data/tools. Include empty branches for every other configured
 # triple so GNU headers and libclang never enter non-GNU target graphs.
