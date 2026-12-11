@@ -285,9 +285,11 @@ impl SupervisordClient {
             || count as u64 > MAX_SUPERVISORD_CONTROL_FRAME_BYTES
             || !response_bytes.ends_with(b"\n")
         {
-            return Err(SupervisorError::Invalid(
-                "supervisord returned an invalid bounded response".to_string(),
-            ));
+            let frame_limit = MAX_SUPERVISORD_CONTROL_FRAME_BYTES;
+            let newline_terminated = response_bytes.ends_with(b"\n");
+            return Err(SupervisorError::Invalid(format!(
+                "supervisord returned an invalid bounded response: method={method_name}, request_id={request_id}, received_bytes={count}, frame_limit={frame_limit}, newline_terminated={newline_terminated}"
+            )));
         }
         let response: SupervisordResponse = serde_json::from_slice(&response_bytes)
             .map_err(|error| SupervisorError::Invalid(format!("decode response: {error}")))?;

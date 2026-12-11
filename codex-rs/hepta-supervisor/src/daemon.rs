@@ -463,6 +463,14 @@ async fn write_response(
         .map_err(|error| SupervisorError::Invalid(format!("encode control response: {error}")))?;
     bytes.push(b'\n');
     if bytes.len() as u64 > MAX_SUPERVISORD_CONTROL_FRAME_BYTES {
+        #[cfg(feature = "qualification")]
+        eprintln!(
+            "qualification response frame: request_id={}, roster={}, encoded_bytes={}, frame_limit={}",
+            response.request_id,
+            matches!(&response.payload, SupervisordPayload::Roster { .. }),
+            bytes.len(),
+            MAX_SUPERVISORD_CONTROL_FRAME_BYTES,
+        );
         return Err(SupervisorError::Invalid(
             "supervisord response exceeded frame bound".to_string(),
         ));
