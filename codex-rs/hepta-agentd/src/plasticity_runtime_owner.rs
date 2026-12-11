@@ -50,27 +50,46 @@ impl PlasticityRuntimeOwnerV1 {
 
     pub(super) async fn next_command(&mut self) -> Option<PlasticityRuntimeCommandV1> {
         loop {
+            // Only Disconnected proves this receiver is drained. Empty can
+            // race with the final send/drop, and a closed receiver can still
+            // have outstanding permits that will deliver their last messages.
+            let parameter_open;
+            let topology_open;
             if self.prefer_parameter {
-                if let Ok(command) = self.parameter_receiver.try_recv() {
-                    self.prefer_parameter = false;
-                    return Some(PlasticityRuntimeCommandV1::Parameter(command));
-                }
-                if let Ok(command) = self.topology_receiver.try_recv() {
-                    self.prefer_parameter = true;
-                    return Some(PlasticityRuntimeCommandV1::Topology(command));
-                }
+                parameter_open = match self.parameter_receiver.try_recv() {
+                    Ok(command) => {
+                        self.prefer_parameter = false;
+                        return Some(PlasticityRuntimeCommandV1::Parameter(command));
+                    }
+                    Err(mpsc::error::TryRecvError::Empty) => true,
+                    Err(mpsc::error::TryRecvError::Disconnected) => false,
+                };
+                topology_open = match self.topology_receiver.try_recv() {
+                    Ok(command) => {
+                        self.prefer_parameter = true;
+                        return Some(PlasticityRuntimeCommandV1::Topology(command));
+                    }
+                    Err(mpsc::error::TryRecvError::Empty) => true,
+                    Err(mpsc::error::TryRecvError::Disconnected) => false,
+                };
             } else {
-                if let Ok(command) = self.topology_receiver.try_recv() {
-                    self.prefer_parameter = true;
-                    return Some(PlasticityRuntimeCommandV1::Topology(command));
-                }
-                if let Ok(command) = self.parameter_receiver.try_recv() {
-                    self.prefer_parameter = false;
-                    return Some(PlasticityRuntimeCommandV1::Parameter(command));
-                }
+                topology_open = match self.topology_receiver.try_recv() {
+                    Ok(command) => {
+                        self.prefer_parameter = true;
+                        return Some(PlasticityRuntimeCommandV1::Topology(command));
+                    }
+                    Err(mpsc::error::TryRecvError::Empty) => true,
+                    Err(mpsc::error::TryRecvError::Disconnected) => false,
+                };
+                parameter_open = match self.parameter_receiver.try_recv() {
+                    Ok(command) => {
+                        self.prefer_parameter = false;
+                        return Some(PlasticityRuntimeCommandV1::Parameter(command));
+                    }
+                    Err(mpsc::error::TryRecvError::Empty) => true,
+                    Err(mpsc::error::TryRecvError::Disconnected) => false,
+                };
             }
-            let parameter_open = !self.parameter_receiver.is_closed();
-            let topology_open = !self.topology_receiver.is_closed();
             if !parameter_open && !topology_open {
                 return None;
             }

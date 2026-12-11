@@ -319,3 +319,140 @@ async fn owner_shutdown_before_execution_does_not_append_either_kind() -> TestRe
     );
     Ok(())
 }
+
+#[tokio::test]
+async fn last_reserved_sends_drain_both_closed_queues_before_termination() -> TestResult {
+    let mut fixture = SchedulerFixture::new()?;
+    fixture.owner.prefer_parameter = false;
+    let deadline = Instant::now() + Duration::from_secs(5);
+    let parameter_permit = fixture
+        .handle
+        .parameter_sender
+        .clone()
+        .reserve_owned()
+        .await?;
+    let topology_permit = fixture
+        .handle
+        .topology_sender
+        .clone()
+        .reserve_owned()
+        .await?;
+    let (parameter_response, _parameter_receive) = oneshot::channel();
+    let parameter = ParameterCommandV1 {
+        request: Box::new(fixture.parameter.clone()),
+        now: 50,
+        deadline,
+        enqueued_at: Instant::now(),
+        _permits: fixture
+            .handle
+            .acquire_budgets(/*bytes*/ 1, /*work*/ 1, deadline)
+            .await?,
+        response: parameter_response,
+    };
+    let (topology_response, _topology_receive) = oneshot::channel();
+    let topology = TopologyCommandV1 {
+        request: Box::new(fixture.topology.clone()),
+        now: 50,
+        deadline,
+        enqueued_at: Instant::now(),
+        _permits: fixture
+            .handle
+            .acquire_budgets(/*bytes*/ 1, /*work*/ 1, deadline)
+            .await?,
+        response: topology_response,
+    };
+    let byte_budget = Arc::clone(&fixture.handle.byte_budget);
+    let work_budget = Arc::clone(&fixture.handle.work_budget);
+    drop(fixture.handle);
+    fixture.owner.parameter_receiver.close();
+    fixture.owner.topology_receiver.close();
+
+    // Closing admission does not revoke already acquired send permits. Poll
+    // the real consumer through Empty before the final permitted sends.
+    let mut next = Box::pin(fixture.owner.next_command());
+    assert!(
+        std::future::poll_fn(|cx| std::task::Poll::Ready(
+            std::future::Future::poll(next.as_mut(), cx).is_pending()
+        ))
+        .await
+    );
+    drop(parameter_permit.send(parameter));
+    drop(topology_permit.send(topology));
+    let first = tokio::time::timeout(Duration::from_secs(5), next)
+        .await?
+        .ok_or_else(|| std::io::Error::other("first final command was lost"))?;
+    let second = tokio::time::timeout(Duration::from_secs(5), fixture.owner.next_command())
+        .await?
+        .ok_or_else(|| std::io::Error::other("second final command was lost"))?;
+    let mut kinds = Vec::new();
+    for command in [first, second] {
+        match command {
+            PlasticityRuntimeCommandV1::Parameter(command) => {
+                assert_eq!(command.request.proposal_id, fixture.parameter.proposal_id);
+                kinds.push("parameter");
+            }
+            PlasticityRuntimeCommandV1::Topology(command) => {
+                assert_eq!(command.request.proposal_id, fixture.topology.proposal_id);
+                kinds.push("topology");
+            }
+        }
+    }
+    kinds.sort_unstable();
+    assert_eq!(kinds, vec!["parameter", "topology"]);
+    assert!(
+        tokio::time::timeout(Duration::from_secs(5), fixture.owner.next_command())
+            .await?
+            .is_none()
+    );
+    assert_eq!(byte_budget.available_permits(), DEFAULT_INFLIGHT_BYTES);
+    assert_eq!(work_budget.available_permits(), DEFAULT_INFLIGHT_WORK_UNITS);
+    Ok(())
+}
+
+#[tokio::test]
+async fn last_reserved_parameter_send_does_not_wait_for_other_queue_to_close() -> TestResult {
+    let mut fixture = SchedulerFixture::new()?;
+    let deadline = Instant::now() + Duration::from_secs(5);
+    let parameter_permit = fixture
+        .handle
+        .parameter_sender
+        .clone()
+        .reserve_owned()
+        .await?;
+    let topology_sender = fixture.handle.topology_sender.clone();
+    let (response, _receive) = oneshot::channel();
+    let parameter = ParameterCommandV1 {
+        request: Box::new(fixture.parameter.clone()),
+        now: 50,
+        deadline,
+        enqueued_at: Instant::now(),
+        _permits: fixture
+            .handle
+            .acquire_budgets(/*bytes*/ 1, /*work*/ 1, deadline)
+            .await?,
+        response,
+    };
+    drop(fixture.handle);
+    fixture.owner.parameter_receiver.close();
+    let mut next = Box::pin(fixture.owner.next_command());
+    assert!(
+        std::future::poll_fn(|cx| std::task::Poll::Ready(
+            std::future::Future::poll(next.as_mut(), cx).is_pending()
+        ))
+        .await
+    );
+    drop(parameter_permit.send(parameter));
+    let command = tokio::time::timeout(Duration::from_secs(5), next).await?;
+    let Some(PlasticityRuntimeCommandV1::Parameter(command)) = command else {
+        return Err(std::io::Error::other("last parameter command was not drained").into());
+    };
+    assert_eq!(command.request.proposal_id, fixture.parameter.proposal_id);
+    drop(command);
+    drop(topology_sender);
+    assert!(
+        tokio::time::timeout(Duration::from_secs(5), fixture.owner.next_command())
+            .await?
+            .is_none()
+    );
+    Ok(())
+}
