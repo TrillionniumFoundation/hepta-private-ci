@@ -1,0 +1,197 @@
+{
+  "scope": "Observed numerical failures in research references, not a model quality benchmark",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "source_sha256": {
+    "/workspace/scratch/99105bb6ddd1/hcsn-research/qualification/hcsn_rollover_audit_20261206/weight_edit/analytic_weight_edit.py": "b404ab1a99d1903dcfa7fbc3a96716ed4db4538c2d19771f9545d47e5e824760",
+    "stable_updates.py": "77fb8310bce3ef4b5b3c8a8dd13ea959f20891dee7dc9699297d310792aaa72d"
+  },
+  "projected_roundoff": {
+    "weight": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "protected_and_target_key": [
+      [
+        1.0
+      ],
+      [
+        1.0
+      ],
+      [
+        1.0
+      ]
+    ],
+    "target": [
+      [
+        1e-12
+      ]
+    ],
+    "old_delta": [
+      [
+        -20801.23565747723,
+        28415.0163382206,
+        -7613.780680743367
+      ]
+    ],
+    "old_update_norm": 36028.79701896397,
+    "old_target_residual": 1.7284841053187847e-12,
+    "old_protected_residual": 2.7284841053187847e-12,
+    "new_status": "approximate_no_op",
+    "new_delta": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "new_available_numerical_rank": 0
+  },
+  "inverse_cancellation": {
+    "sequence": [
+      {
+        "target": 1.0,
+        "old_weight": [
+          [
+            1e-08
+          ]
+        ],
+        "old_inverse_gram": [
+          [
+            0.0
+          ]
+        ],
+        "new_weight": [
+          [
+            1e-08
+          ]
+        ],
+        "new_information_factor": [
+          [
+            100000000.0
+          ]
+        ]
+      },
+      {
+        "target": 3.0,
+        "old_weight": [
+          [
+            1e-08
+          ]
+        ],
+        "old_inverse_gram": [
+          [
+            0.0
+          ]
+        ],
+        "new_weight": [
+          [
+            1.9999999999999997e-08
+          ]
+        ],
+        "new_information_factor": [
+          [
+            141421356.23730952
+          ]
+        ]
+      }
+    ],
+    "augmented_svd_reference": [
+      [
+        1.9999999999999994e-08
+      ]
+    ],
+    "old_final_absolute_error": 9.999999999999994e-09,
+    "new_final_absolute_error": 3.308722450212111e-24
+  },
+  "rounded_candidate_guard": {
+    "weight": [
+      [
+        9007199254740992.0,
+        0.0
+      ]
+    ],
+    "keys": [
+      [
+        0.0
+      ],
+      [
+        1.0
+      ]
+    ],
+    "protected": [
+      [
+        1.0
+      ],
+      [
+        1.0
+      ]
+    ],
+    "target": [
+      [
+        -1.0
+      ]
+    ],
+    "algebraic_delta": [
+      [
+        0.9999999999999998,
+        -1.0
+      ]
+    ],
+    "stored_delta": [
+      [
+        0.0,
+        -1.0
+      ]
+    ],
+    "algebraic_protected_residual": 2.220446049250313e-16,
+    "actual_protected_residual": 1.0,
+    "refused_at_preserve_atol_1e_12": true
+  },
+  "rounded_norm_budget": {
+    "weight": [
+      [
+        9007199254740992.0,
+        -9007199254740992.0
+      ]
+    ],
+    "keys": [
+      [
+        1.0
+      ],
+      [
+        1.0
+      ]
+    ],
+    "target": [
+      [
+        2.1
+      ]
+    ],
+    "algebraic_delta": [
+      [
+        1.0499999999999996,
+        1.0499999999999998
+      ]
+    ],
+    "stored_delta": [
+      [
+        2.0,
+        1.0
+      ]
+    ],
+    "algebraic_norm": 1.4849242404917493,
+    "stored_norm": 2.23606797749979,
+    "target_residual": 0.8999999999999999,
+    "refused_at_norm_budget_1_6": true
+  },
+  "complexity": {
+    "givens_per_row": "O(d^2 + d m)",
+    "readout_triangular_solve_per_update_call": "O(d^2 m)",
+    "state_memory": "O(d^2 + d m)"
+  },
+  "old_sealed_source_modified": false
+}
