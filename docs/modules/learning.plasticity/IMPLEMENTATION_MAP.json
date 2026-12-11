@@ -683,6 +683,39 @@
         }
       ],
       "sourceBlob": "0aed92de2962cb525017633f99dccba5cc1fef99"
+    },
+    {
+      "operation": "retained_parameter_product_replay",
+      "designOperation": "retained_parameter_product_replay",
+      "nativeSymbol": "replay_authenticated_parameter_plasticity_v1",
+      "sourcePath": "codex-rs/hepta-intelligence/src/plasticity_product_replay.rs",
+      "sourcePathExists": true,
+      "sourceBlob": "5b11aacd3c7e153c02aad717a2256fcc2909455f",
+      "mappingClass": "delegated_composition",
+      "state": "retained_only_current_authorization_rechecked_original_frame_and_current_anchor_kept_distinct_not_product_routed_or_target_host_qualified",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-intelligence/src/plasticity_product_replay_tests.rs::retained_replay_does_not_create_missing_history",
+        "codex-rs/hepta-intelligence/src/plasticity_product_replay_tests.rs::retained_replay_preserves_all_authenticated_dispositions",
+        "codex-rs/hepta-intelligence/src/plasticity_product_replay_tests.rs::retained_replay_after_reopen_keeps_original_frame_and_current_anchor",
+        "codex-rs/hepta-intelligence/src/plasticity_product_replay_tests.rs::retained_replay_requires_current_evidence_and_no_change_evaluator"
+      ],
+      "authority": "retained_proposal_anchor_recommit_only"
+    },
+    {
+      "operation": "agentd_retained_parameter_replay",
+      "designOperation": "agentd_retained_parameter_replay",
+      "nativeSymbol": "replay_agentd_plasticity_v1",
+      "sourcePath": "codex-rs/hepta-agentd/src/plasticity_host_replay.rs",
+      "sourcePathExists": true,
+      "sourceBlob": "6cd531278b77d1d65dd8be37dad0a9c69afc7bfa",
+      "mappingClass": "delegated_composition",
+      "state": "retained_only_current_authorization_rechecked_original_frame_and_current_anchor_kept_distinct_not_product_routed_or_target_host_qualified",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-agentd/src/plasticity_host_replay_tests.rs::retained_replay_rechecks_current_owner_frontier"
+      ],
+      "authority": "retained_proposal_anchor_recommit_only"
     }
   ],
   "repositoryControlledGaps": [
@@ -943,6 +976,8 @@
     "codex-rs/hepta-agentd/src/lib.rs",
     "codex-rs/hepta-agentd/src/plasticity_anchor_journal.rs",
     "codex-rs/hepta-agentd/src/plasticity_host.rs",
+    "codex-rs/hepta-agentd/src/plasticity_host_replay.rs",
+    "codex-rs/hepta-agentd/src/plasticity_host_replay_tests.rs",
     "codex-rs/hepta-agentd/src/plasticity_learning_producer.rs",
     "codex-rs/hepta-agentd/src/plasticity_owner_evidence.rs",
     "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs",
@@ -962,6 +997,8 @@
     "codex-rs/hepta-evidence",
     "codex-rs/hepta-intelligence-eval",
     "codex-rs/hepta-intelligence/src/plasticity_product.rs",
+    "codex-rs/hepta-intelligence/src/plasticity_product_replay.rs",
+    "codex-rs/hepta-intelligence/src/plasticity_product_replay_tests.rs",
     "codex-rs/hepta-intelligence/src/plasticity_product_tests.rs",
     "codex-rs/hepta-intelligence/src/topology_canary_product.rs",
     "codex-rs/hepta-intelligence/src/topology_product.rs",
