@@ -785,3 +785,48 @@ fn sparse_indexed_queries_only_inspect_incident_edges_and_their_endpoints() {
         (2, 3, 1)
     );
 }
+
+#[test]
+fn generation_query_and_publication_keep_v2_digest_bytes() {
+    let relation = KnowledgeRelationKindV2::Custom(id("relation:custom"));
+    let mut a = node("a", "a-v1");
+    a.supports[0].valid_from_unix_seconds = Some(-2);
+    a.supports[0].valid_to_unix_seconds = Some(3);
+    let graph = build_complete_generation(
+        generation(1),
+        input(
+            vec![node("b", "b-v1"), a],
+            vec![edge("a", "b", relation.clone(), "edge-ab-v1")],
+        ),
+    )
+    .expect("valid generation");
+    let publication = publish_generation(None, &graph).expect("valid publication");
+    let result = query_relations(
+        &graph,
+        KnowledgeRelationQueryV2 {
+            query_id: id("query:persisted-receipt"),
+            generation_digest: graph.generation_digest,
+            seed_node_ids: vec![id("node:a")],
+            relation_kinds: vec![relation],
+            valid_at_unix_seconds: Some(1),
+            maximum_edges: 4,
+        },
+    )
+    .expect("valid query");
+    assert_eq!(result.edges.len(), 1);
+    assert_eq!(
+        [
+            graph.generation_digest,
+            publication.publication_digest,
+            result.request_digest,
+            result.result_digest,
+        ]
+        .map(|digest| digest.to_string()),
+        [
+            "ac5a5151e445dd01fa084cca226b535face4c58f54360e7bd6e15666dafef011",
+            "92e8b3fc5bf7376940f34760ca6ecd6fc1041f45fb13877c5044ffc2c0de722c",
+            "49f1cdb5948ec8afd976cfe5c8d6b30eed99a3512e020675e2c18f562e3c7b31",
+            "9ca353c0c6b5e2e1851c8bc4357118c6937356bc2842c0bedcd5c127a3c525a1",
+        ],
+    );
+}
