@@ -71,6 +71,7 @@ pub struct LearningArtifactOwnerServiceStatusV1 {
 pub struct LearningArtifactOwnerService {
     host: LearningArtifactOwnerHost,
     withdrawal_registry: DatasetWithdrawalRegistry,
+    withdrawal_persistence_uncertain: bool,
     registry: ArtifactRegistry,
     storage_binding: Digest32,
     recovery_required: Option<StableId>,
@@ -131,9 +132,11 @@ impl LearningArtifactOwnerService {
         let recovery_required = recovery
             .first()
             .map(|checkpoint| checkpoint.operation_id.clone());
+        host.persist_withdrawal_floor(&config.withdrawal_registry, config.storage_binding)?;
         Ok(Self {
             host,
             withdrawal_registry: config.withdrawal_registry,
+            withdrawal_persistence_uncertain: false,
             registry,
             storage_binding: config.storage_binding,
             recovery_required,
@@ -162,6 +165,7 @@ impl LearningArtifactOwnerService {
         &self,
         now: u64,
     ) -> Result<VerifiedCurrentRegistryViewV1, LearningArtifactOwnerServiceError> {
+        self.require_durable_withdrawal_floor()?;
         if let Some(operation_id) = &self.recovery_required {
             return Err(LearningArtifactOwnerServiceError::RecoveryRequired(
                 operation_id.clone(),
@@ -182,6 +186,7 @@ impl LearningArtifactOwnerService {
         view: &VerifiedCurrentRegistryViewV1,
         now: u64,
     ) -> Result<(), LearningArtifactOwnerServiceError> {
+        self.require_durable_withdrawal_floor()?;
         if let Some(operation_id) = &self.recovery_required {
             return Err(LearningArtifactOwnerServiceError::RecoveryRequired(
                 operation_id.clone(),
@@ -226,6 +231,7 @@ impl LearningArtifactOwnerService {
         });
         LearningArtifactOwnerServiceStatusV1 {
             ready: !self.draining
+                && !self.withdrawal_persistence_uncertain
                 && self.recovery_required.is_none()
                 && now >= self.last_now
                 && now >= self.lease.issued_at
@@ -248,7 +254,9 @@ impl LearningArtifactOwnerService {
     }
 
     /// Install a same-scope monotonic prefix extension. Authentication and
-    /// durable distribution of this frontier are host duties.
+    /// durable distribution of this frontier are host duties. An uncertain
+    /// local write retains the new frontier and blocks use until an exact or
+    /// longer authenticated prefix is persisted.
     pub fn install_withdrawal_frontier(
         &mut self,
         next: DatasetWithdrawalRegistry,
@@ -267,6 +275,17 @@ impl LearningArtifactOwnerService {
             return Err(LearningArtifactOwnerServiceError::WithdrawalFrontierConflict);
         }
         self.withdrawal_registry = next;
+        self.withdrawal_persistence_uncertain = true;
+        self.host
+            .persist_withdrawal_floor(&self.withdrawal_registry, self.storage_binding)?;
+        self.withdrawal_persistence_uncertain = false;
+        Ok(())
+    }
+
+    fn require_durable_withdrawal_floor(&self) -> Result<(), LearningArtifactOwnerServiceError> {
+        if self.withdrawal_persistence_uncertain {
+            return Err(LearningArtifactOwnerServiceError::WithdrawalDurabilityUnknown);
+        }
         Ok(())
     }
 
@@ -296,6 +315,7 @@ impl LearningArtifactOwnerService {
         request: LearningArtifactPublishRequestV1,
         payload: PublicationPayloadV1<'_>,
     ) -> Result<ArtifactPublicationReceiptV1, LearningArtifactOwnerServiceError> {
+        self.require_durable_withdrawal_floor()?;
         if self.draining {
             return Err(LearningArtifactOwnerServiceError::ShuttingDown);
         }
@@ -419,6 +439,7 @@ impl LearningArtifactOwnerService {
         let mut transaction = match checkpoint {
             Some(recovery) => {
                 let rebuilt = rebuild_transaction(
+                    &self.host,
                     preview,
                     &staged,
                     &self.withdrawal_registry,
@@ -669,6 +690,7 @@ fn validate_request_against_checkpoint(
 }
 
 fn rebuild_transaction(
+    host: &LearningArtifactOwnerHost,
     mut transaction: ArtifactPublicationTransactionV1,
     staged: &ArtifactRegistry,
     withdrawals: &DatasetWithdrawalRegistry,
@@ -683,14 +705,15 @@ fn rebuild_transaction(
         checkpoint.phase,
         ArtifactPublicationPhaseV1::RegistryDurable,
     ) {
-        transaction.record_registry_durable(
-            staged,
-            checkpoint
-                .registry_receipt
-                .ok_or(LearningArtifactOwnerServiceError::CheckpointShape)?,
-            withdrawals,
-            request.now,
-        )?;
+        let receipt = checkpoint
+            .registry_receipt
+            .ok_or(LearningArtifactOwnerServiceError::CheckpointShape)?;
+        // The checkpoint describes what was persisted; recheck the actual
+        // snapshot before publishing a witness or acknowledging recovery.
+        if host.read_durable_registry(receipt)?.snapshot() != staged.snapshot() {
+            return Err(LearningArtifactOwnerServiceError::CheckpointMismatch);
+        }
+        transaction.record_registry_durable(staged, receipt, withdrawals, request.now)?;
     }
     if phase_at_least(checkpoint.phase, ArtifactPublicationPhaseV1::WitnessDurable) {
         let witness = &request.signed_current_head.witness;
@@ -762,6 +785,7 @@ pub enum LearningArtifactOwnerServiceError {
     Publication(ArtifactPublicationError),
     InvalidConfiguration,
     WithdrawalFrontierConflict,
+    WithdrawalDurabilityUnknown,
     RecoveryConflict,
     RecoveryRequired(StableId),
     RequestMismatch,

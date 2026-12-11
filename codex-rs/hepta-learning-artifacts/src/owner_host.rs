@@ -58,6 +58,9 @@ mod current_reader;
 
 #[path = "owner_pft_sidecars.rs"]
 mod pft_sidecars;
+#[path = "owner_withdrawal_floor.rs"]
+mod withdrawal_floor;
+
 pub(crate) use pft_sidecars::PublicationPayloadV1;
 
 pub use current_reader::ArtifactOwnerCurrentReaderV1;
@@ -734,11 +737,7 @@ impl LearningArtifactOwnerHost {
             file_digest: Digest32::of_bytes(&encoded),
             encoded_bytes: encoded.len(),
         };
-        let relative = PathBuf::from("witnesses").join(format!(
-            "{}-{}.witness",
-            signed.witness.generation.get(),
-            verified.witness_digest
-        ));
+        let relative = Self::witness_path(signed.witness.generation, verified.witness_digest);
         let receipt = match write_registry_head_witness_beneath(
             &self.root,
             &relative,
@@ -798,15 +797,41 @@ impl LearningArtifactOwnerHost {
         let current = self
             .discover_current_head(now)?
             .ok_or(ArtifactOwnerHostError::CurrentHeadConflict)?;
-        let status = transaction.status();
-        if status.registry_head_digest != Some(current.signed.witness.head_digest)
-            || status.witness_digest != Some(current.witness_digest)
+        let snapshot = transaction.snapshot();
+        let witness = &current.signed.witness;
+        let witness_receipt = snapshot
+            .witness_receipt
+            .ok_or(ArtifactOwnerHostError::CurrentHeadConflict)?;
+        if snapshot.registry_receipt.map(|receipt| receipt.head_digest) != Some(witness.head_digest)
+            || witness_receipt.witness_digest != current.witness_digest
+            || witness_receipt.binding != current.signed.binding
+        {
+            return Err(ArtifactOwnerHostError::CurrentHeadConflict);
+        }
+        // CURRENT and the independently persisted witness are separate files.
+        // Reopen the witness before acknowledging, including after a restart.
+        let requirement = RegistryHeadRequirementV1 {
+            registry_id: witness.registry_id.clone(),
+            minimum_generation: witness.generation,
+            expected_predecessor_head_digest: snapshot.intent.expected_registry_predecessor_head,
+            minimum_authority_epoch: witness.authority_epoch,
+            now,
+        };
+        let path = self.root.join(Self::witness_path(
+            witness.generation,
+            witness_receipt.witness_digest,
+        ));
+        if read_registry_head_witness(File::open(path)?, witness_receipt, &requirement)? != *witness
         {
             return Err(ArtifactOwnerHostError::CurrentHeadConflict);
         }
         let receipt = transaction.acknowledge(withdrawal_registry, now)?;
         self.persist_checkpoint(transaction)?;
         Ok(receipt)
+    }
+
+    fn witness_path(generation: Generation, witness_digest: Digest32) -> PathBuf {
+        PathBuf::from("witnesses").join(format!("{}-{witness_digest}.witness", generation.get()))
     }
 
     /// Recover an exact durable registry snapshot by its chain head.
@@ -853,6 +878,13 @@ impl LearningArtifactOwnerHost {
             }
         }
         let receipt = matched.ok_or(ArtifactOwnerHostError::CheckpointMissing)?;
+        self.read_durable_registry(receipt)
+    }
+
+    pub(crate) fn read_durable_registry(
+        &self,
+        receipt: RegistrySnapshotReceipt,
+    ) -> Result<ArtifactRegistry, ArtifactOwnerHostError> {
         let path = self.root.join("registries").join(format!(
             "{}-{}.snapshot",
             receipt.head_digest, receipt.file_digest
@@ -1500,6 +1532,7 @@ pub enum ArtifactOwnerHostError {
     SignerRevoked,
     WriterLeaseContext,
     WriterFenceBusy,
+    WithdrawalFloorConflict,
     RegistryPredecessorMismatch,
     CurrentHeadContext,
     CurrentHeadConflict,

@@ -417,6 +417,87 @@ fn owner_service_rotation_resumes_without_recreating_prepared() {
 }
 
 #[test]
+fn owner_service_reopens_registry_before_resuming_publication() {
+    let directory = artifact_test_dir();
+    let config = configuration(&directory);
+    let service = LearningArtifactOwnerService::open(config.clone()).fixture("service");
+    let request = publish_request(&service);
+    let withdrawals = service.withdrawal_registry();
+    let mut transaction = service
+        .host
+        .begin_publication(
+            request.operation_id.clone(),
+            request.admission.clone(),
+            withdrawals,
+            service.registry(),
+            request.expected_registry_predecessor_head,
+            request.now,
+        )
+        .fixture("prepare");
+    let mut staged = service.registry().clone();
+    service
+        .host
+        .stage_compatibility_registration(&transaction, &mut staged, request.now)
+        .fixture("stage registry");
+    service
+        .host
+        .ensure_payload_durable(&mut transaction, &staged, &request.payload, request.now)
+        .fixture("persist payload");
+    let receipt = service
+        .host
+        .ensure_registry_durable(
+            &mut transaction,
+            &staged,
+            withdrawals,
+            config.storage_binding,
+            request.now,
+        )
+        .fixture("persist registry");
+    drop(service);
+
+    let path = directory.path().join("registries").join(format!(
+        "{}-{}.snapshot",
+        receipt.head_digest, receipt.file_digest
+    ));
+    let original = fs::read(&path).fixture("read durable registry");
+    let mut changed = original.clone();
+    changed[0] ^= 1;
+    fs::write(&path, changed).fixture("corrupt registry after checkpoint");
+
+    let mut reopened = LearningArtifactOwnerService::open(config).fixture("reopen");
+    let result = reopened.publish(request.clone());
+    assert!(
+        matches!(
+            result,
+            Err(LearningArtifactOwnerServiceError::Host(
+                ArtifactOwnerHostError::Storage(crate::ArtifactStorageError::Corrupt)
+            ))
+        ),
+        "{result:?}"
+    );
+    assert_eq!(reopened.recovery_required(), Some(&request.operation_id));
+    assert_eq!(
+        reopened
+            .host
+            .recover_publication(&request.operation_id)
+            .fixture("read checkpoint")
+            .fixture("checkpoint remains")
+            .checkpoint
+            .phase,
+        ArtifactPublicationPhaseV1::RegistryDurable
+    );
+    assert!(
+        reopened
+            .host
+            .discover_current_head(request.now)
+            .fixture("read current head")
+            .is_none()
+    );
+    fs::write(path, original).fixture("restore the exact registry");
+    reopened.publish(request).fixture("retry after restoration");
+}
+
+#[test]
 fn owner_service_readiness_requires_a_live_writer_lease() {
     let directory = artifact_test_dir();
     let service = LearningArtifactOwnerService::open(configuration(&directory)).fixture("service");
@@ -462,7 +543,7 @@ fn owner_service_fences_current_view_until_interrupted_publication_is_reconciled
             request.now,
         )
         .fixture("persist registry");
-    service
+    let durable_witness = service
         .host
         .ensure_witness_durable(
             &mut transaction,
@@ -488,6 +569,37 @@ fn owner_service_fences_current_view_until_interrupted_publication_is_reconciled
         Err(LearningArtifactOwnerServiceError::RecoveryRequired(operation_id))
             if operation_id == request.operation_id
     ));
+    let path = directory.path().join("witnesses").join(format!(
+        "{}-{}.witness",
+        request.signed_current_head.witness.generation.get(),
+        durable_witness.witness_digest
+    ));
+    let original = fs::read(&path).fixture("read durable witness");
+    let mut corrupted = original.clone();
+    corrupted[0] ^= 1;
+    fs::write(&path, corrupted).fixture("corrupt witness but not signed current record");
+    let result = reopened.publish(request.clone());
+    assert!(
+        matches!(
+            result,
+            Err(LearningArtifactOwnerServiceError::Host(
+                ArtifactOwnerHostError::Storage(crate::ArtifactStorageError::Corrupt)
+            ))
+        ),
+        "{result:?}"
+    );
+    assert_eq!(reopened.recovery_required(), Some(&request.operation_id));
+    assert_eq!(
+        reopened
+            .host
+            .recover_publication(&request.operation_id)
+            .fixture("read checkpoint")
+            .fixture("pending checkpoint")
+            .checkpoint
+            .phase,
+        ArtifactPublicationPhaseV1::WitnessDurable
+    );
+    fs::write(path, original).fixture("restore exact witness");
     let receipt = reopened
         .publish(request.clone())
         .fixture("reconcile exact request");
@@ -543,3 +655,85 @@ fn owner_service_readonly_ack_survives_expiry_and_shutdown_without_mutation() {
 
 #[path = "owner_service_current_view_tests.rs"]
 mod current_view;
+
+fn next_withdrawal(config: &LearningArtifactOwnerServiceConfigV1) -> DatasetWithdrawalRegistry {
+    let mut next = config.withdrawal_registry.clone();
+    next.append(crate::DatasetWithdrawalNoticeV1 {
+        notice_id: id("new-withdrawal"),
+        dataset_digest: digest("withdrawn-dataset"),
+        source_tombstone_digest: digest("source-tombstone"),
+        authority_id: id("authority"),
+        credential_chain_digest: digest("credential-chain"),
+        signing_key_digest: digest("notice-signing-key"),
+        authority_epoch: 1,
+        issued_at: 20,
+    })
+    .fixture("append withdrawal notice");
+    next
+}
+
+#[test]
+fn owner_open_does_not_admit_a_withdrawal_prefix_rollback() {
+    let root = artifact_test_dir();
+    let mut config = configuration(&root);
+    let base = config.clone();
+    let next = next_withdrawal(&config);
+    let mut owner = LearningArtifactOwnerService::open(config.clone()).fixture("open");
+    owner
+        .install_withdrawal_frontier(next.clone())
+        .fixture("advance");
+    drop(owner);
+    assert!(LearningArtifactOwnerService::open(base).is_err());
+    config.withdrawal_registry = next.clone();
+    let reopened = LearningArtifactOwnerService::open(config).fixture("reopen with matching head");
+    assert_eq!(
+        reopened.withdrawal_registry().head_digest(),
+        next.head_digest()
+    );
+}
+
+#[test]
+fn uncertain_withdrawal_persistence_fences_use_until_exact_reconciliation() {
+    let root = artifact_test_dir();
+    let config = configuration(&root);
+    let next = next_withdrawal(&config);
+    let mut owner = LearningArtifactOwnerService::open(config).fixture("open");
+    let request = publish_request(&owner);
+    owner
+        .publish(request.clone())
+        .fixture("initial publication");
+    let view = owner
+        .current_registry_view(20)
+        .fixture("initial owner view");
+
+    let floor = root.path().join("writer/withdrawal-floor-v1");
+    let original = fs::read(&floor).fixture("original floor");
+    fs::write(&floor, b"incomplete floor").fixture("simulate torn storage");
+    assert!(owner.install_withdrawal_frontier(next.clone()).is_err());
+    assert_eq!(
+        owner.withdrawal_registry().head_digest(),
+        next.head_digest()
+    );
+    assert!(!owner.status(20).ready);
+    assert!(matches!(
+        owner.current_registry_view(20),
+        Err(LearningArtifactOwnerServiceError::WithdrawalDurabilityUnknown)
+    ));
+    assert!(matches!(
+        owner.revalidate_current_registry_view(&view, 20),
+        Err(LearningArtifactOwnerServiceError::WithdrawalDurabilityUnknown)
+    ));
+    assert!(matches!(
+        owner.publish(request),
+        Err(LearningArtifactOwnerServiceError::WithdrawalDurabilityUnknown)
+    ));
+
+    fs::write(&floor, original).fixture("restore exact previous durable bytes");
+    owner
+        .install_withdrawal_frontier(next)
+        .fixture("exact retry");
+    assert!(owner.status(20).ready);
+    owner
+        .revalidate_current_registry_view(&view, 20)
+        .fixture("revalidate after the durable retry");
+}
