@@ -3440,6 +3440,7 @@ version = "0.0.0"
 dependencies = [
  "anyhow",
  "app_test_support",
+ "base64 0.22.1",
  "codex-app-server",
  "codex-app-server-client",
  "codex-app-server-protocol",
@@ -3662,6 +3663,7 @@ dependencies = [
  "codex-hepta-contracts",
  "codex-hepta-types",
  "codex-hepta-wire",
+ "ed25519-dalek",
  "serde",
  "serde_json",
 ]
@@ -3815,6 +3817,8 @@ dependencies = [
  "codex-hepta-types",
  "ed25519-dalek",
  "pretty_assertions",
+ "serde",
+ "serde_json",
  "tempfile",
 ]
 
@@ -4133,6 +4137,7 @@ name = "codex-hepta-prompt-extension"
 version = "0.0.0"
 dependencies = [
  "codex-extension-api",
+ "codex-hepta-contracts",
  "codex-hepta-types",
  "codex-protocol",
  "tokio",

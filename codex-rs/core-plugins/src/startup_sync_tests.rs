@@ -1367,6 +1367,14 @@ fn curated_zip_extraction_rejects_symlink_entries() {
         )
         .expect("write symlink entry");
     let bytes = writer.finish().expect("finish archive").into_inner();
+    let mut archive = ZipArchive::new(std::io::Cursor::new(&bytes)).expect("open symlink archive");
+    assert!(
+        archive
+            .by_name("synthetic-repository/link")
+            .expect("symlink archive entry")
+            .is_symlink(),
+        "test fixture must encode a real symlink"
+    );
     let destination = tempdir().expect("staging directory");
 
     let failure =

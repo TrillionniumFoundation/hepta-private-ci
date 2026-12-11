@@ -33,7 +33,8 @@
       "sourcePathExists": true,
       "designOperation": "authenticate",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "662a80803809da386d396a086958b0a88e8db084"
     },
     {
       "operation": "admit_authbus_message",
@@ -45,7 +46,8 @@
       "sourcePathExists": true,
       "designOperation": "admit_authbus_message",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "d5819315f4f61098f0eeec1985f43c15e179bdc2"
     },
     {
       "operation": "enqueue_authbus_message",
@@ -57,7 +59,8 @@
       "sourcePathExists": true,
       "designOperation": "enqueue_authbus_message",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "345cfc1f415ce0c0be04142602115dea0bbf9423"
     }
   ],
   "repositoryControlledGaps": [
@@ -82,5 +85,21 @@
   "sourceRoot": [
     "codex-rs/hepta-authbus",
     "codex-rs/hepta-authbus-p1-3-qualification"
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "c4c2e3cc616b2bd4e5780e8efdf427aa83a62ddb",
+    "tree": "5888a9c7d27f34705fd005248129688be4e9b45d"
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-authbus",
+    "codex-rs/hepta-authbus-p1-3-qualification",
+    "codex-rs/hepta-authbus/src/signed.rs",
+    "codex-rs/hepta-evidence/src/authbus_outbox.rs",
+    "codex-rs/hepta-evidence/src/authbus_store.rs",
+    "docs/modules/auth.authbus/TECHNICAL.md"
   ]
 }

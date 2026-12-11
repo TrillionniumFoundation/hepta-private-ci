@@ -84,7 +84,7 @@ pub async fn run(
     let objective_input_owner = config.objective_input_owner();
     let memory_federation_host_profile = config.memory_federation_host_profile();
     let (identity, registry, writer_lock) = config.into_parts();
-    let _writer_lock = writer_lock;
+    let writer_lock = Arc::new(writer_lock);
     let federation_owner_layouts = registry
         .load()?
         .agents
@@ -299,7 +299,11 @@ pub async fn run(
         if let Some(owner) = plasticity_runtime {
             tasks.spawn_required(
                 "plasticity-owner",
-                owner.run(Arc::clone(&state), cancellation.clone()),
+                owner.run(
+                    Arc::clone(&state),
+                    cancellation.clone(),
+                    Arc::clone(&writer_lock),
+                ),
             )?;
         }
         if let Some(owner) = shared_terminal_runtime {

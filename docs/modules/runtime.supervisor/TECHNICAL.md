@@ -192,6 +192,8 @@ Negative tests cover denied capabilities, cross-owner writes, stale or revoked g
 
 The [module-specific implementation design](../../../qualification/module-execution-dossiers/detail/runtime.supervisor.md) specifies this module's algorithm, pilot ceilings and capacity fixtures. Those target ceilings are not measurements and must not be reported as enforcement of an unimplemented API. Current native limits belong to [codex-rs/hepta-supervisor/src/supervisor.rs](../../../codex-rs/hepta-supervisor/src/supervisor.rs) and the linked implementation components.
 
+Owner-record reads retain the global Fleet validation boundary. Fleet may reuse only pure manifest decoding for an exact match of freshly read source bytes; current filesystem permissions, canonical workspace bindings, lifecycle/release state and peer isolation are still validated. The 256-instance fault-wave and global-lock test remains in [supervisor_hol_qualification.rs](../../../codex-rs/hepta-supervisor/tests/supervisor_hol_qualification.rs) with its existing instance count, assertions and deadline. Candidate execution receipts, rather than this navigation note, establish its measured result.
+
 [Shared performance and capacity requirements](../README.md#shared-performance-and-capacity) define the measurement/overload obligations for a selected host.
 
 ## 11. Observability and operations

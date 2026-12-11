@@ -173,6 +173,16 @@ jobs:
         with:
           target: ${{ inputs.target }}
 
+      - name: Avoid discarded debug data in macOS test archives
+        if: ${{ runner.os == 'macOS' && inputs.profile == 'ci-test' }}
+        shell: bash
+        run: |
+          # ci-test already strips debuginfo from its executables. On macOS,
+          # generating it first retains unpacked object data beside hundreds
+          # of test binaries and can fill the disk while writing the archive.
+          # Keep the profile's assertions, overflow checks, and symbol table.
+          echo "CARGO_PROFILE_CI_TEST_DEBUG=0" >> "$GITHUB_ENV"
+
       - name: Build nextest archive
         shell: bash
         run: |
@@ -184,6 +194,8 @@ jobs:
             archive_zstd_level=9
             df -Pk "${CARGO_TARGET_DIR}" "${RUNNER_TEMP}" || true
           fi
+          df -h . "${archive_dir}"
+          trap 'df -h . "${archive_dir}"' EXIT
           cargo nextest archive \
             --target "${CODEX_CI_TARGET}" \
             --cargo-profile "${CODEX_CI_PROFILE}" \
