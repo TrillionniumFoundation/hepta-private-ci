@@ -686,7 +686,9 @@ impl CellBundleInheritanceV1 {
         )?;
         validate_shared_mode(
             self.cell_adapter_mode,
-            self.children.iter().map(|binding| binding.cell_adapter_digest),
+            self.children
+                .iter()
+                .map(|binding| binding.cell_adapter_digest),
             "cell adapter",
         )?;
         validate_shared_mode(

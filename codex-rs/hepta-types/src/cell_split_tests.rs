@@ -293,14 +293,18 @@ fn copy_transform_requires_matching_schema_and_no_mapping() {
     value.state.recurrent = transform(/*seed*/ 120, CellStateTransformKindV1::Copy);
     assert_eq!(
         value.validate_plan(),
-        Err(CellSplitContractErrorV1::StateSchemaMismatch("recurrent state"))
+        Err(CellSplitContractErrorV1::StateSchemaMismatch(
+            "recurrent state"
+        ))
     );
     value.state.recurrent.target_schema_digest = value.state.recurrent.source_schema_digest;
     value.validate_plan().expect("same-schema copy");
     value.state.recurrent.mapping_digest = digest(200);
     assert_eq!(
         value.validate_plan(),
-        Err(CellSplitContractErrorV1::UnexpectedTransformDigest("recurrent state"))
+        Err(CellSplitContractErrorV1::UnexpectedTransformDigest(
+            "recurrent state"
+        ))
     );
 }
 
@@ -311,7 +315,9 @@ fn shared_cell_adapters_require_one_digest() {
     value.inheritance.cell_adapter_mode = CellBundleModeV1::SharedImmutable;
     assert_eq!(
         value.validate_plan(),
-        Err(CellSplitContractErrorV1::InheritanceModeMismatch("cell adapter"))
+        Err(CellSplitContractErrorV1::InheritanceModeMismatch(
+            "cell adapter"
+        ))
     );
     value.inheritance.children[1].cell_adapter_digest =
         value.inheritance.children[0].cell_adapter_digest;
