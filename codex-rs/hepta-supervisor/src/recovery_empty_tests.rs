@@ -28,18 +28,45 @@ fn run_files(
 #[test]
 fn new_empty_owners_recover_without_processes_or_durable_writes() -> anyhow::Result<()> {
     let fleet = TestFleet::new()?;
-    let before = fleet.registry.load()?;
-    let first_files = run_files(&fleet.registry, &fleet.first)?;
-    let second_files = run_files(&fleet.registry, &fleet.second)?;
+    let root = fleet.registry.layout().fleet_root().clone();
+    // Match the daemon fixture's normal registration shape and roster size.
+    // Assert admission itself rather than only equal end states.
+    for index in 0..254_u16 {
+        let id = format!("018f4f72-{index:04x}-7{index:03x}-8{index:03x}-{index:012x}");
+        register_agent(
+            &fleet.registry,
+            &root,
+            fleet._temp.path(),
+            &id,
+            &format!("empty-workspace-{index:03}"),
+        )?;
+    }
+    let open_started = Instant::now();
+    let registry = FleetRegistry::open_existing(root)?;
+    eprintln!(
+        "empty roster fresh registry open: {:?}",
+        open_started.elapsed()
+    );
+    let before = registry.load()?;
+    assert_eq!(before.agents.len(), 256);
+    let admission_started = Instant::now();
+    let mut files_before = BTreeMap::new();
+    for (agent, admitted) in &before.agents {
+        assert_eq!(admitted.lifecycle.generation, 0);
+        assert!(crate::recovery_empty::is_new_empty_owner(
+            &registry, agent, admitted,
+        )?);
+        files_before.insert(agent.clone(), run_files(&registry, agent)?);
+    }
+    eprintln!(
+        "256 explicit empty admissions: {:?}",
+        admission_started.elapsed()
+    );
     let control = FakeControl::default();
-    let (supervisor, report) = Supervisor::recover(
-        fleet.registry.clone(),
-        control.driver(),
-        config(),
-        Instant::now(),
-    )?;
+    let (supervisor, report) =
+        Supervisor::recover(registry.clone(), control.driver(), config(), Instant::now())?;
     assert!(report.faults.is_empty());
-    for agent in [&fleet.first, &fleet.second] {
+    for agent in before.agents.keys() {
         let state = supervisor
             .snapshot(agent)
             .ok_or_else(|| anyhow::anyhow!("missing recovered owner"))?;
@@ -66,9 +93,10 @@ fn new_empty_owners_recover_without_processes_or_durable_writes() -> anyhow::Res
     assert!(world.processes.is_empty());
     assert_eq!(world.next_id, 0);
     drop(world);
-    assert_eq!(fleet.registry.load()?, before);
-    assert_eq!(run_files(&fleet.registry, &fleet.first)?, first_files);
-    assert_eq!(run_files(&fleet.registry, &fleet.second)?, second_files);
+    assert_eq!(registry.load()?, before);
+    for (agent, original) in files_before {
+        assert_eq!(run_files(&registry, &agent)?, original);
+    }
     Ok(())
 }
 
@@ -83,8 +111,26 @@ fn later_nonempty_owner_recovers_fresh_budget_and_terminal_transaction() -> anyh
         Instant::now(),
     )?;
     drop(empty);
-    // The first owner remains empty; the second now has real durable state.
+    // The first owner remains empty. A legal completed lifecycle attempt gives
+    // the second owner the nonzero generation required by release transactions.
+    let initial = fleet.registry.load_agent(&fleet.second)?;
+    let starting = fleet.registry.compare_and_transition(
+        &fleet.second,
+        initial.lifecycle.generation,
+        AgentLifecycle::Starting,
+    )?;
+    fleet.registry.compare_and_transition(
+        &fleet.second,
+        starting.generation,
+        AgentLifecycle::Stopped,
+    )?;
     let record = fleet.registry.load_agent(&fleet.second)?;
+    assert!(record.lifecycle.generation > 0);
+    assert!(!crate::recovery_empty::is_new_empty_owner(
+        &fleet.registry,
+        &fleet.second,
+        &record,
+    )?);
     let run_root = record.layout.run_root();
     crate::restart_budget::claim_restart(
         run_root,
@@ -100,8 +146,8 @@ fn later_nonempty_owner_recovers_fresh_budget_and_terminal_transaction() -> anyh
         /*rollback_predecessor*/ None,
         /*source_binding*/ None,
         /*target_binding*/ None,
-        /*expected_release_state_generation*/ 0,
-        /*expected_lifecycle_generation*/ 0,
+        record.release_state.generation,
+        record.lifecycle.generation,
     )?
     .with_phase(ReleaseTransactionPhase::Aborted)?;
     write_release_transaction(run_root, &transaction)?;
@@ -137,6 +183,58 @@ fn later_nonempty_owner_recovers_fresh_budget_and_terminal_transaction() -> anyh
         transaction_bytes
     );
     assert_eq!(fleet.registry.load()?, before);
+    assert!(
+        control
+            .world
+            .lock()
+            .map_err(|_| anyhow::anyhow!("fake world poisoned"))?
+            .processes
+            .is_empty()
+    );
+    Ok(())
+}
+
+#[test]
+fn lease_read_fault_keeps_original_classification_and_hydrates_budget() -> anyhow::Result<()> {
+    let fleet = TestFleet::new()?;
+    let record = fleet.registry.load_agent(&fleet.first)?;
+    let run_root = record.layout.run_root();
+    crate::restart_budget::claim_restart(
+        run_root,
+        /*maximum_attempts*/ 3,
+        Duration::from_secs(/*secs*/ 60),
+        Duration::from_millis(/*millis*/ 10),
+    )?;
+    let budget_before = std::fs::read(run_root.join(RESTART_JOURNAL_FILE))?;
+    // An ordinary filesystem type error must use the existing process-fault
+    // recovery path and cannot suppress the durable restart budget.
+    std::fs::create_dir(run_root.join("supervisor-process.json"))?;
+    assert!(matches!(
+        crate::lease::read_lease(run_root),
+        Err(SupervisorError::CorruptLease(_)),
+    ));
+    assert!(!crate::recovery_empty::is_new_empty_owner(
+        &fleet.registry,
+        &fleet.first,
+        &record,
+    )?);
+    let control = FakeControl::default();
+    let (recovered, report) = Supervisor::recover(
+        fleet.registry.clone(),
+        control.driver(),
+        config(),
+        Instant::now(),
+    )?;
+    assert_eq!(report.faults.len(), 1);
+    let state = recovered
+        .snapshot(&fleet.first)
+        .ok_or_else(|| anyhow::anyhow!("missing recovered owner"))?;
+    assert!(state.restart_pending);
+    assert_eq!(state.restart_attempt, 1);
+    assert_eq!(
+        std::fs::read(run_root.join(RESTART_JOURNAL_FILE))?,
+        budget_before
+    );
     assert!(
         control
             .world
