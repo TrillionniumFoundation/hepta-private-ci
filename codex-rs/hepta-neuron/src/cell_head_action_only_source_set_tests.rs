@@ -1,6 +1,9 @@
 use super::*;
 use pretty_assertions::assert_eq;
 
+#[path = "cell_head_action_only_source_set_subtraction_tests.rs"]
+mod subtraction;
+
 fn source(
     f: &Fixture,
     rows: &[CellHeadFitSampleV1],

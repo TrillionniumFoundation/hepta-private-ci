@@ -4,6 +4,9 @@ use pretty_assertions::assert_eq;
 #[path = "cell_head_update_statistics_tests.rs"]
 mod statistics;
 
+#[path = "cell_head_update_source_set_tests.rs"]
+mod source_set;
+
 fn replace_parent(f: &mut ActionFixture, weights: Vec<i64>, bias: Vec<i64>) -> TestResult {
     let old = f.data.parent.head();
     let digest = canonical_cell_head_digest_v1(
