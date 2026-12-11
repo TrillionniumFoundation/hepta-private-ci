@@ -38,7 +38,8 @@ const IDS: [&str; 5] = [
     "019153a4-3088-7e03-a56a-9b1964f75dd6",
 ];
 
-// Both product tests spawn real agentd+matrixd pairs. Running them in parallel
+// Both lifecycle tests spawn native child pairs with controlled Agentd/Matrixd
+// protocols. Running them in parallel
 // can make one test's bounded shutdown compete with the other's ten-child
 // adoption workload, which turns a lifecycle assertion into host-load timing.
 // Keep the product scenarios isolated while leaving their child processes and
@@ -177,13 +178,37 @@ fn five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash() -> Resu
         "all five exact process pairs must be adopted"
     );
 
+    let failed_agent = fixture.agents[0].clone();
+    let failed_before = fixture.pair_runtime_fence(&failed_agent)?;
+    assert_eq!(
+        (failed_before.agent_pid, failed_before.matrix_pid),
+        adopted[0],
+        "victim pair must retain its adopted process identities before the crash"
+    );
     let failed_matrix_pid = adopted[0].1;
     send_kill(failed_matrix_pid)?;
-    let failed_agent = fixture.agents[0].clone();
     fixture.wait_matrix_replaced(&failed_agent, failed_matrix_pid, Duration::from_secs(60))?;
     eprintln!(
         "paired-stage isolated_matrix_replaced elapsed={:?}",
         started.elapsed()
+    );
+    let failed_after = fixture.pair_runtime_fence(&failed_agent)?;
+    assert_eq!(
+        failed_after.agent_pid, failed_before.agent_pid,
+        "Matrix-only restart must preserve the victim Agent fence: agent_pid"
+    );
+    assert_eq!(
+        failed_after.spawn_generation, failed_before.spawn_generation,
+        "Matrix-only restart must preserve the victim Agent fence: spawn_generation"
+    );
+    assert_eq!(
+        failed_after.runtime_generation, failed_before.runtime_generation,
+        "Matrix-only restart must preserve the victim Agent fence: runtime_generation"
+    );
+    assert_eq!(
+        failed_after.matrix_attached_agent_generation,
+        failed_before.matrix_attached_agent_generation,
+        "Matrix-only restart must preserve the victim Agent fence: matrix_attached_agent_generation"
     );
     for (agent_id, expected) in fixture.agents.iter().skip(1).zip(before.iter().skip(1)) {
         assert_eq!(fixture.pids(agent_id)?, *expected, "peer pair changed");
