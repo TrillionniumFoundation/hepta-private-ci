@@ -30,7 +30,8 @@ use crate::durable_v2::SignedSemanticGenerationReceiptV1;
 use crate::durable_v2::TokenizationReceiptV1;
 use crate::durable_v2::TrustEnrollmentV1;
 
-pub(crate) const MAX_ARCHIVE_BYTES: usize = 64 * 1024 * 1024;
+pub(crate) const MAX_ARCHIVE_BYTES: usize =
+    crate::operational_contract::MAX_COMPACTION_ARCHIVE_BYTES_V2;
 const MAX_COLLECTION_ITEMS: usize = 65_536;
 const MAX_STRING_BYTES: usize = 4_096;
 
