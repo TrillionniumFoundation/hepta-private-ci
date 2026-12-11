@@ -3199,6 +3199,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "codex-execution-core"
+version = "0.0.0"
+dependencies = [
+ "pretty_assertions",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+]
+
+[[package]]
 name = "codex-experimental-api-macros"
 version = "0.0.0"
 dependencies = [
@@ -3421,6 +3431,18 @@ dependencies = [
  "thiserror 2.0.21",
  "tokio",
  "tracing",
+]
+
+[[package]]
+name = "codex-hepta-agent-loop"
+version = "0.0.0"
+dependencies = [
+ "codex-hepta-context-compiler",
+ "codex-hepta-types",
+ "pretty_assertions",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-util",
 ]
 
 [[package]]
@@ -3847,6 +3869,7 @@ name = "codex-hepta-learning-artifacts"
 version = "0.0.0"
 dependencies = [
  "codex-hepta-types",
+ "codex-utils-path",
  "ed25519-dalek",
  "pretty_assertions",
  "tempfile",
