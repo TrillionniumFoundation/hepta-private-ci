@@ -128,6 +128,13 @@ impl PopulationSparseConfigV2 {
     /// continuation; their adjacent edge tables could describe different laws
     /// with identical bytes. The durable V1 sparse profile is unchanged.
     pub fn digest(&self) -> Result<Digest32, PopulationSparseError> {
+        self.digest_with_temporal_decay(self.temporal_decay_q24)
+    }
+
+    fn digest_with_temporal_decay(
+        &self,
+        effective_temporal_decay_q24: i64,
+    ) -> Result<Digest32, PopulationSparseError> {
         self.validate()?;
         let mut bytes = b"hepta.neuron.population-sparse-config.q24.v2.length-framed.v1".to_vec();
         bytes.extend_from_slice(self.model_digest.as_array());
@@ -145,7 +152,7 @@ impl PopulationSparseConfigV2 {
             );
         }
         for value in [
-            self.temporal_decay_q24,
+            effective_temporal_decay_q24,
             self.inhibition_gain_q24,
             self.activity_decay_q24,
             self.target_activity_q24,
@@ -377,8 +384,55 @@ pub fn population_sparse_tick_v2(
     ),
     PopulationSparseError,
 > {
-    let config_digest = config.digest()?;
+    population_sparse_tick_v2_inner(
+        config, input, /*forwarded_temporal_q24*/ None, previous,
+    )
+}
+
+/// Borrow a shadow mechanism's temporal state while retaining the current V2
+/// length-framed identity, non-temporal computation and continuation fences.
+/// This matches a V2 tick with zero decay and the forwarded temporal drive.
+pub(crate) fn population_sparse_tick_v2_from_temporal_override(
+    config: &PopulationSparseConfigV2,
+    input: &PopulationSparseTickV2,
+    forwarded_temporal_q24: &[i64],
+    previous: Option<&PopulationSparseCheckpointV2>,
+) -> Result<
+    (
+        PopulationSparseCheckpointV2,
+        PopulationSparseSignalReceiptV2,
+    ),
+    PopulationSparseError,
+> {
+    population_sparse_tick_v2_inner(config, input, Some(forwarded_temporal_q24), previous)
+}
+
+fn population_sparse_tick_v2_inner(
+    config: &PopulationSparseConfigV2,
+    input: &PopulationSparseTickV2,
+    forwarded_temporal_q24: Option<&[i64]>,
+    previous: Option<&PopulationSparseCheckpointV2>,
+) -> Result<
+    (
+        PopulationSparseCheckpointV2,
+        PopulationSparseSignalReceiptV2,
+    ),
+    PopulationSparseError,
+> {
+    let effective_decay = if forwarded_temporal_q24.is_some() {
+        0
+    } else {
+        config.temporal_decay_q24
+    };
+    let config_digest = config.digest_with_temporal_decay(effective_decay)?;
     validate_input(config, input)?;
+    let drive_q24 = forwarded_temporal_q24.unwrap_or(&input.temporal_drive_q24);
+    if forwarded_temporal_q24.is_some()
+        && (drive_q24.len() != config.temporal_width
+            || drive_q24.iter().any(|value| !(-H..=H).contains(value)))
+    {
+        return Err(PopulationSparseError::InvalidInput);
+    }
     let before = previous.map_or(Digest32::ZERO, PopulationSparseCheckpointV2::digest);
     if let Some(prior) = previous {
         if prior.calculate_digest()? != prior.digest {
@@ -415,7 +469,7 @@ pub fn population_sparse_tick_v2(
     ] {
         binding.extend_from_slice(digest.as_array());
     }
-    for value in input.temporal_drive_q24.iter().chain(&input.prediction_q24) {
+    for value in drive_q24.iter().chain(&input.prediction_q24) {
         binding.extend_from_slice(&value.to_be_bytes());
     }
 
@@ -437,9 +491,9 @@ pub fn population_sparse_tick_v2(
     };
 
     let mut projections = 0_u32;
-    for (index, drive) in input.temporal_drive_q24.iter().enumerate() {
+    for (index, drive) in drive_q24.iter().enumerate() {
         let old = previous.map_or(0, |value| value.temporal[index]);
-        let raw = mul(config.temporal_decay_q24, old)
+        let raw = mul(effective_decay, old)
             .checked_add(*drive)
             .ok_or(PopulationSparseError::Arithmetic)?;
         next.temporal[index] = raw.clamp(-H, H);

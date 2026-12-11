@@ -260,7 +260,7 @@ pub(crate) async fn revalidate_with_retrieval_context(
         retrieval_context_digest,
         ranker_policy_digest,
     )?;
-    core::revalidate_with_retrieval_context(
+    let response = core::revalidate_with_retrieval_context(
         store,
         owner,
         core::RevalidationInput {
@@ -274,7 +274,22 @@ pub(crate) async fn revalidate_with_retrieval_context(
         body_generation,
         current_retrieval,
     )
-    .await
+    .await?;
+    // Live authority and store checks can suspend beyond the original lease.
+    // Recheck the same generation lease after the final await before release.
+    validate_plan_lease(
+        context_plans,
+        owner,
+        body_generation,
+        snapshot_digest,
+        read_digest,
+        omitted_records,
+        items,
+        plan,
+        retrieval_context_digest,
+        ranker_policy_digest,
+    )?;
+    Ok(response)
 }
 
 fn authenticated_records(
