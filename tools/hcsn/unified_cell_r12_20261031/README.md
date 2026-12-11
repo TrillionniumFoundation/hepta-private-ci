@@ -26,6 +26,8 @@
 
 已执行环境为 Python 3.12.14、NumPy 2.3.5、SciPy 1.17.0、PyTorch 2.10.0+cpu、mpmath 1.3.0、Rust 1.95.0。所有拟合限制一个计算线程。未执行 GPU 或焦耳计费。
 
+当前 `requirements.txt` 是新环境的维护安装基线，PyTorch 已更新到 `2.13.0+cpu`，修复 [GHSA-rrmf-rvhw-rf47](https://github.com/advisories/GHSA-rrmf-rvhw-rf47)。上段记录的原执行版本、旧 `FREEZE.json`、结果及归档哈希仍描述原实验；本次依赖维护没有重新训练、重算或重新认证这些结果。新拟合和新构建仍须建立自己的冻结，不能借用旧实验的通过结论。
+
 在本目录建立 Python 环境并安装 `requirements.txt`。PyTorch 的 CPU wheel 来自 `https://download.pytorch.org/whl/cpu`。原生编译器通过参数显式指定：
 
 ```bash
