@@ -18,8 +18,10 @@ separately from resolver authentication, so a valid receipt from the wrong owner
 cannot satisfy admission. The owner is attached explicitly through `AgentdConfig`, uses a bounded in-process
 queue and is fenced by the current Running/ready Agentd generation. No public plasticity
 wire method or fallback writer is created. `AgentdState::submit_parameter_plasticity_v1`
-and `submit_topology_plasticity_v1` are driven by the named non-test producer; the
-lifetime E2E proves first write, daemon restart, anchored reopen and idempotent replay
+and `submit_topology_plasticity_v1` call the state-held producer, whose
+`submit_parameter` and `submit_topology` methods forward to the bounded runtime handle.
+The lifetime E2E enters through the State methods and covers first write, daemon
+restart, anchored reopen and idempotent replay
 for both proposal registries. This source composition is not evidence that a deployed
 target host executed or accepted it, so product execution remains unproved.
 
@@ -43,11 +45,12 @@ anchored reopen reconciles the durable file with previously acknowledged history
 
 ## Topology proposal operations
 
-Topology proposal construction is also source-composed through the named
-`AgentdLearningPlasticityProducerV1::submit_topology` /
-`AgentdState::submit_topology_plasticity_v1` boundary, then
-`propose_authenticated_topology_plasticity_v1` and
-`propose_agentd_topology_plasticity_v1`. Every update binds a typed
+Topology proposal construction is also source-composed through
+`AgentdState::submit_topology_plasticity_v1`, followed by
+`AgentdLearningPlasticityProducerV1::submit_topology` and
+`PlasticityRuntimeHandleV1::propose_topology`. The long-lived owner then calls
+`propose_agentd_topology_plasticity_v1`, which invokes
+`propose_authenticated_topology_plasticity_v1`. Every update binds a typed
 `WriterHandoffPlanV1` with distinct owners, an advancing writer fence, source-store,
 migration, rollback and acknowledgement-contract digests. The complete governed
 proposal is persisted in `DurableTopologyProposalRegistryV1`, with the same
