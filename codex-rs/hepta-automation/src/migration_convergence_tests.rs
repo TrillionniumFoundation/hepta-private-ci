@@ -62,8 +62,8 @@ async fn historical_pool(displaced: bool) -> (SqlitePool, TempDir) {
 
 #[tokio::test]
 async fn historical_sqlite_shim_keeps_parallel_owner_fixtures_isolated() {
-    let (canonical, canonical_home) = historical_pool(false).await;
-    let (displaced, displaced_home) = historical_pool(true).await;
+    let (canonical, canonical_home) = historical_pool(/*displaced*/ false).await;
+    let (displaced, displaced_home) = historical_pool(/*displaced*/ true).await;
     assert_ne!(canonical_home.path(), displaced_home.path());
     assert!(canonical_home.path().join("historical.sqlite3").is_file());
     assert!(displaced_home.path().join("historical.sqlite3").is_file());
