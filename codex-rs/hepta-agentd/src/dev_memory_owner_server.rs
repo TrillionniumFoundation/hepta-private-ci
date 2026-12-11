@@ -144,7 +144,15 @@ pub async fn serve(root: &Path) -> anyhow::Result<()> {
                 stream.shutdown().await?;
                 Ok::<(), anyhow::Error>(())
             };
-            match tokio::time::timeout(Duration::from_secs(3), exchange).await {
+            // Shutdown can abandon network I/O, but not the synchronous
+            // persistence step. A lost reply follows the existing recovery path.
+            let result = tokio::select! {
+                biased;
+                status = &mut shutdown => { status?; break; }
+                _ = termination.recv() => break,
+                result = tokio::time::timeout(Duration::from_secs(3), exchange) => result,
+            };
+            match result {
                 Ok(Ok(())) => {}
                 Ok(Err(_)) | Err(_) => {
                     eprintln!("dev owner request rejected or reply incomplete");

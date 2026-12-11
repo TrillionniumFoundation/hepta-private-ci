@@ -3,6 +3,253 @@
   "description": "The files below are preserved byte for byte in the original ordinary branch commits that are parents of this integration. They are not checked out on the integration branch. The index covers files larger than the current checkout blob limit and exact frozen qualification material that is not intended for prose checking. No Rust source is omitted. In a full clone, use git show <originalCommit>:<path> to write the original bytes to an isolated reproduction directory, then check the byte count and SHA-256.",
   "files": [
     {
+      "path": "codex-rs/hepta-agentd/src/automation_effect_host.rs",
+      "bytes": 42662,
+      "sha256": "f07d51f7246d809d5c94bdb88c6ee819883283c007dabacbc6626a40061482ab",
+      "gitBlob": "a36277727b6f80bb7e5e8584a49ebe1bbe6a7fd2",
+      "originalCommit": "e989d51b0da0617aa20a1fccbcbcb4ad01571ff4",
+      "retentionReason": "immutable-qualification-material"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/automation_hcsn_host.rs",
+      "bytes": 11364,
+      "sha256": "61bbe234245eaa6ab10867cc844edb6db972a5e61dda0fd0e2a147beea8c54ee",
+      "gitBlob": "ecac5e302c7d216f76282a6088409a8384d721d3",
+      "originalCommit": "e989d51b0da0617aa20a1fccbcbcb4ad01571ff4",
+      "retentionReason": "immutable-qualification-material"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/automation_hcsn_host_tests.rs",
+      "bytes": 5230,
+      "sha256": "4cef73213fcdbe6fd1041df0b77a1d32ad56b694e0522b2482af2a098da5f0ad",
+      "gitBlob": "f0bfcbd4c605d10c9440ca53a960299ca6b7867f",
+      "originalCommit": "e989d51b0da0617aa20a1fccbcbcb4ad01571ff4",
+      "retentionReason": "immutable-qualification-material"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/prompt_final_use_tests.rs",
+      "bytes": 15500,
+      "sha256": "b9556045bc8bb0463fe2e3a657cefc2fb8537d342c303c6cbbfcecd4aa33c494",
+      "gitBlob": "e915d73078041161ce71bb127c6f0f1f32718794",
+      "gitMode": "100644",
+      "originalCommit": "958aa9a4668bdc118889313aa04f762e3051e6ef",
+      "retentionReason": "historical-prompt-qualification-fixture"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/prompt_runtime_tests.rs",
+      "bytes": 33942,
+      "sha256": "49de54948eb32c439dd5eb8e8b0e2a914a9aa2f90c7a01381089b0dd1ceebd36",
+      "gitBlob": "fd12a5e6579def15bde2611ea01a2897840836af",
+      "gitMode": "100644",
+      "originalCommit": "958aa9a4668bdc118889313aa04f762e3051e6ef",
+      "retentionReason": "historical-prompt-qualification-fixture"
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/hcsn_signed_worker.rs",
+      "bytes": 9398,
+      "sha256": "a79b73eacd241f6f5626a0175d2b792af7219f537c3c4fdfbef3989d78838e9b",
+      "gitBlob": "c77ffd4610c93f642296414006a90ca698618ef8",
+      "gitMode": "100644",
+      "originalCommit": "8524e52764650ecd0ff9b36c11900e27d2a0b672",
+      "retentionReason": "inactive-physical-hcsn-qualification"
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/hcsn_signed_worker.rs",
+      "bytes": 15525,
+      "sha256": "99b2885fa8bc4bd3c33e1198d2a2e4e2f529eb0eb64ed1f4e55d4087a814355e",
+      "gitBlob": "0af73a862ff573d7fcc15a5f3af65b837daeffb5",
+      "originalCommit": "e989d51b0da0617aa20a1fccbcbcb4ad01571ff4",
+      "retentionReason": "immutable-qualification-material"
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/support/hcsn_signed_recovery.rs",
+      "bytes": 8825,
+      "sha256": "5e07af751f27564118574ff301f1508cd82a7df9af84eca68ccfe05bfdd9d03b",
+      "gitBlob": "5bff9dc594ac514a2737f547c50738987457f82a",
+      "gitMode": "100644",
+      "originalCommit": "8524e52764650ecd0ff9b36c11900e27d2a0b672",
+      "retentionReason": "inactive-physical-hcsn-qualification"
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/support/hcsn_signed_worker.rs",
+      "bytes": 8727,
+      "sha256": "16bb26a0dd452c04e545337bda86c1e588c61c28a95f17719e6039de4153ee1a",
+      "gitBlob": "897ea1b4649569b2d6f3122e56a2cd157b0fc525",
+      "gitMode": "100644",
+      "originalCommit": "8524e52764650ecd0ff9b36c11900e27d2a0b672",
+      "retentionReason": "inactive-physical-hcsn-qualification"
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/support/hcsn_signed_worker.rs",
+      "bytes": 7374,
+      "sha256": "48c22882d8648424355f63a66507b26ecad93a0b2a129fedbdd0360858d49361",
+      "gitBlob": "1398355b685762540edc24d2e2962737875448ce",
+      "originalCommit": "e989d51b0da0617aa20a1fccbcbcb4ad01571ff4",
+      "retentionReason": "immutable-qualification-material"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "bytes": 1250,
+      "sha256": "7e58c5d3b9acaf37b2bcb7beec5dde0e1e88330fca2ced91f15fa4e203bf0ec4",
+      "gitBlob": "374342f93d516e5776cd03457e6ed7883e3ede22",
+      "gitMode": "100644",
+      "originalCommit": "b22ae8001f54bec6adc56766b69e3431cecd84db",
+      "retentionReason": "inactive-experimental-inference-profile-original-source"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "bytes": 1504,
+      "sha256": "841fad38fb99544f3aad1bdc0f4fc8f2065febfd576b757646c8c7dd799a338d",
+      "gitBlob": "b95ac83459e0399a162598d69a3ee0764f562bf7",
+      "gitMode": "100644",
+      "originalCommit": "c1ea20a31e6c0308d4f8955ebe6340e1c00072c5",
+      "retentionReason": "inactive-experimental-inference-profile-original-source"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+      "bytes": 8432,
+      "sha256": "544a08f587a1f283dfb3d80270437f2a6e455aa9f9d7892e4698ff1ca402ad22",
+      "gitBlob": "1a21d7faa2f07f457297e65b1fa222e794c57411",
+      "gitMode": "100644",
+      "originalCommit": "b22ae8001f54bec6adc56766b69e3431cecd84db",
+      "retentionReason": "inactive-experimental-inference-profile-original-source"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+      "bytes": 8909,
+      "sha256": "c50711674954bca54fb91453b805651f2067723db8a05dcdae1932df477add6c",
+      "gitBlob": "49f887d0176a31a9dda22566dcd84135f2784152",
+      "gitMode": "100644",
+      "originalCommit": "c1ea20a31e6c0308d4f8955ebe6340e1c00072c5",
+      "retentionReason": "inactive-experimental-inference-profile-original-source"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/local_model.rs",
+      "bytes": 63032,
+      "sha256": "57a3e6a64c35c96e35e968251ab5463c245762c3cb43d3cc984c8663f56a5143",
+      "gitBlob": "4b14ce145ccd0ff134fcf66822d11de5e3381f13",
+      "gitMode": "100644",
+      "originalCommit": "eae727e8e57d49074fd3f94b010456eb1115c23f",
+      "retentionReason": "qualified-inactive-experimental-inference-build-repair"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/local_model.rs",
+      "bytes": 62983,
+      "sha256": "29198f7ac42123d28d1893b4c1803bb5ba274fe1808d2d5736059beaaeea136c",
+      "gitBlob": "40080e33246fecb10eb8be511bca9702639ff98c",
+      "gitMode": "100644",
+      "originalCommit": "c1ea20a31e6c0308d4f8955ebe6340e1c00072c5",
+      "retentionReason": "inactive-experimental-inference-profile-original-source"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/local_model_tests.rs",
+      "bytes": 18242,
+      "sha256": "86f96372dbf11e5edf16489b7e366b993ed96b087bf6933d50eda4a47d17ee80",
+      "gitBlob": "4901ae91c1a4cdf9f85614836e4fd8a96e2fa83a",
+      "gitMode": "100644",
+      "originalCommit": "c1ea20a31e6c0308d4f8955ebe6340e1c00072c5",
+      "retentionReason": "inactive-experimental-inference-profile-original-source"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/local_runtime/authority.rs",
+      "bytes": 17466,
+      "sha256": "480eb72ab00698cee96f5e6a4ab41b16a09ac9bcc58548061018af777a88c6f3",
+      "gitBlob": "7a4b0059bcff96f5c6c81eabb8b361abeaa999c8",
+      "gitMode": "100644",
+      "originalCommit": "b22ae8001f54bec6adc56766b69e3431cecd84db",
+      "retentionReason": "inactive-experimental-inference-profile-original-source"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/local_runtime/coordinator.rs",
+      "bytes": 18188,
+      "sha256": "6a974830f6f3ba4dc17ac6ccbb9da2dc8e48e9b12b3138cb2ff2b88148ac2ee4",
+      "gitBlob": "7c509f147a8b28fe0ca23333b594149be4abeaf9",
+      "gitMode": "100644",
+      "originalCommit": "b22ae8001f54bec6adc56766b69e3431cecd84db",
+      "retentionReason": "inactive-experimental-inference-profile-original-source"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/local_runtime/driver.rs",
+      "bytes": 6250,
+      "sha256": "3eb7172efeb83186978cce9037223afa0b46391d450c6226cc79014a85356fb1",
+      "gitBlob": "ac046bd812f3d69af90c66cccd59f209930c5b68",
+      "gitMode": "100644",
+      "originalCommit": "b22ae8001f54bec6adc56766b69e3431cecd84db",
+      "retentionReason": "inactive-experimental-inference-profile-original-source"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/local_runtime/mod.rs",
+      "bytes": 2769,
+      "sha256": "fd29d1c10b2b0cd1e0618c68c4ff57a2611ea242868a039225f1bc35707181b1",
+      "gitBlob": "0f63671ab0dbd77c4fea7b25fcc7e915b1dfff96",
+      "gitMode": "100644",
+      "originalCommit": "b22ae8001f54bec6adc56766b69e3431cecd84db",
+      "retentionReason": "inactive-experimental-inference-profile-original-source"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/local_runtime/resources.rs",
+      "bytes": 17788,
+      "sha256": "87e72f667536fddff744f30140b6585b7c90e90a7a888c1444b58f324e2d111d",
+      "gitBlob": "93028ea1581c6049256fc19322de707e3328626f",
+      "gitMode": "100644",
+      "originalCommit": "b22ae8001f54bec6adc56766b69e3431cecd84db",
+      "retentionReason": "inactive-experimental-inference-profile-original-source"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/local_runtime/tests.rs",
+      "bytes": 15997,
+      "sha256": "b6721281cd251326ab71fc2d55efa78e0e6f7b1f3e24962877628a34844196ac",
+      "gitBlob": "33de53816965b814cee3ac4f31797c6644268757",
+      "gitMode": "100644",
+      "originalCommit": "b22ae8001f54bec6adc56766b69e3431cecd84db",
+      "retentionReason": "inactive-experimental-inference-profile-original-source"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_observability.rs",
+      "bytes": 6154,
+      "sha256": "8e414a9031f31886e71c3734a35c80ad8d6f287aa6171bfa9544bfc8e0f2e5bd",
+      "gitBlob": "49efa47f806828902e51b61512d4897c3cd26987",
+      "gitMode": "100644",
+      "originalCommit": "b22ae8001f54bec6adc56766b69e3431cecd84db",
+      "retentionReason": "inactive-experimental-inference-profile-original-source"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_recovery.rs",
+      "bytes": 18207,
+      "sha256": "29a65fda1fc9dcee6288d31bf8f6838edaf67d94820aa85ed04aab0f536861eb",
+      "gitBlob": "6c0d83254f896fef4ad1b275b7b89f4640f6ee75",
+      "gitMode": "100644",
+      "originalCommit": "b22ae8001f54bec6adc56766b69e3431cecd84db",
+      "retentionReason": "inactive-experimental-inference-profile-original-source"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/profile_status.rs",
+      "bytes": 3082,
+      "sha256": "e5721d8d6bbb2bc4e3a3bd94d9a60da047ca3aeacced3f3ad283160f3483b7e0",
+      "gitBlob": "ab160d531acecad0688e881228460c1367113805",
+      "gitMode": "100644",
+      "originalCommit": "b22ae8001f54bec6adc56766b69e3431cecd84db",
+      "retentionReason": "inactive-experimental-inference-profile-original-source"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/profiles.rs",
+      "bytes": 3243,
+      "sha256": "56ccd93d247471cf8ce81d36f819159ecbb99761069a18898e55a7763adec601",
+      "gitBlob": "dbcaf7bb224bf95ecc70329c3cd2a10915a37d8e",
+      "gitMode": "100644",
+      "originalCommit": "c1ea20a31e6c0308d4f8955ebe6340e1c00072c5",
+      "retentionReason": "inactive-experimental-inference-profile-original-source"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-registry/tests/durable_relations_v4.rs",
+      "bytes": 7408,
+      "sha256": "e0c4b5ff8a31dcac3a6c8f5d90ad9c37582cdc6980f305691af7c5adafd8d1c2",
+      "gitBlob": "2eb76af8de6426e41d4dd6467cff19fa5264ccdb",
+      "gitMode": "100644",
+      "originalCommit": "958aa9a4668bdc118889313aa04f762e3051e6ef",
+      "retentionReason": "historical-prompt-qualification-fixture"
+    },
+    {
       "path": "qualification/hcsn_continuation_20261205/indexed_boundary_run/result.json",
       "bytes": 386679,
       "sha256": "84c40622a0f3bc81c85b0d671b2fdb6b877c91e29455cd9086f131a7ab279511",
@@ -529,6 +776,3376 @@
       "gitBlob": "68df4301e00c35b141b297f31a95d1590144d397",
       "originalCommit": "bca0c74c4e34528321c97540346f7b5cf7bc3c62",
       "retentionReason": "immutable-qualification-material"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/automation_effect_host.rs",
+      "bytes": 46300,
+      "sha256": "7f8fd54fc6f75cf5132d7ec31e6f6945b0713d25259b071719815e2189277d7d",
+      "gitBlob": "0c48107d0cad4544865d0e6fb016994e9b46ea66",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/automation_effect_recovery_tests.rs",
+      "bytes": 10113,
+      "sha256": "52d1d4b5e94bd23802db31802aec5f5d5633866cb23699b5bfae2a22a00f6384",
+      "gitBlob": "0f38e597627a01596b25ba4cd743e5fa9110816d",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/automation_hcsn_host.rs",
+      "bytes": 14345,
+      "sha256": "49d728237dcfa5debb131f2aff6d85235d2742c4b5f4e4406dd249b8c161564b",
+      "gitBlob": "e6f7e8fdfaf8e09524c6c624b1035ffbfdfcc4d8",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/automation_hcsn_host_tests.rs",
+      "bytes": 5627,
+      "sha256": "c5bf1bf4d96a30decf3d7c5f3850d075129d9b3984aa7e2d03174ebed8a08404",
+      "gitBlob": "8ed985e6b81ae369ea6b843c9f98377e032a464b",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/automation_hcsn_pq.rs",
+      "bytes": 7919,
+      "sha256": "a10e908c37b551e506759acfe2b9dd57e3b335c8c75edf8fef0ddfcd7631c392",
+      "gitBlob": "cc76cea7dbd80502db485b7306bba97490f70c10",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/automation_hcsn_pq_fixture.rs",
+      "bytes": 11364,
+      "sha256": "8c13ee4ab4bcde8656c99722975e1008414010905cc790617afc21bdaf8de4d7",
+      "gitBlob": "93b0a110d6a019760393f4283a82f4ec15853471",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/automation_hcsn_pq_real_recovery.rs",
+      "bytes": 11154,
+      "sha256": "c31aec1a5b29958af264e1a42653b3913a15f3dd6d55b65dd46e5d156c745dfc",
+      "gitBlob": "d18c98cc8cff3e2847507e88de5bb083f6e05c96",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/automation_hcsn_pq_real_support.rs",
+      "bytes": 9748,
+      "sha256": "4ed58a5f098af6d7f0b7b2131bb557ac8668194edfd90276d579547cd44b1ae5",
+      "gitBlob": "9e8c8b7a56ede59a737a2726c2954e33a0a986ec",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/automation_hcsn_pq_real_worker.rs",
+      "bytes": 11356,
+      "sha256": "bc3615095d482802c5c4ae71c9b506797ea1a2d99e37e74c5136d533e21a2839",
+      "gitBlob": "adfe08064e3b1e0ca38e62af08650aa8c45a47ef",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/automation_hcsn_pq_test_support.rs",
+      "bytes": 7570,
+      "sha256": "f38979f9a3d716cf8e9289175c611391933a593aba4e432091105e52d8139d27",
+      "gitBlob": "b55f04f6246af3c2545da1b01b4a0f0fabbaf96c",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/automation_hcsn_pq_tests.rs",
+      "bytes": 15454,
+      "sha256": "3467d4d2386b7a73646baeb967f55dc912333e013a7b86af7579b6cf13cd9fe5",
+      "gitBlob": "fa7802c73bbfa72b1eb35e4da3cc299e1ddd7021",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/automation_hcsn_source.rs",
+      "bytes": 9928,
+      "sha256": "a3de028824146432600daa04b58f4fcfd43ada45abae4cc00ab7a0ef524b2274",
+      "gitBlob": "eaf3b1a157694d01f3d309bb354053e2d6b54f49",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/automation_hcsn_source_host_tests.rs",
+      "bytes": 5478,
+      "sha256": "1ba6ebba766dc7e167d308129c54943fc66f3fb8719aa27b5a1a67def236cf4f",
+      "gitBlob": "64051d413c8aaf6db1f9652ebfe6206b53c24cd6",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/automation_hcsn_source_tests.rs",
+      "bytes": 4361,
+      "sha256": "bd0f2e747afa543f64f232b80e97446b06fdf38caf34512c8105f2e5316bad03",
+      "gitBlob": "8d581860c8f864e77882603cd8def3d951ef94e5",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "bytes": 12311,
+      "sha256": "fcfc8df0ac4a69eed36595f242081bd8306a57df19d727811a596c327ace4efe",
+      "gitBlob": "99a512d1d7192803775977138716466204c8ea74",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/pq_final_use.rs",
+      "bytes": 11259,
+      "sha256": "8e3a4411ae86afbf56c51cd7fab679c1810dbd95fa82525845e7732ff5695ae4",
+      "gitBlob": "9fab90ef7eabff119c5bd674b1fb9262190b9b58",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/pq_final_use_tests.rs",
+      "bytes": 10782,
+      "sha256": "6928c8730dcfb880264c0c9b28165c5f84ac9c624023550a352c431a714b4080",
+      "gitBlob": "bec4056e71729b87fd4ae0c22c3dc10919e324a8",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/protected_file.rs",
+      "bytes": 3410,
+      "sha256": "4d5a5373456daab10e4b641481a51b59862de570c13caad3161c4459aad08847",
+      "gitBlob": "830332989d798544babbc03de2018e167a2c5079",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/protected_file_tests.rs",
+      "bytes": 1984,
+      "sha256": "a3bc3e794ee59ba1e7715fcc4ffe04f61bb056699165bfcc0318d9614401ef73",
+      "gitBlob": "e726c09c85b80a1b34a9dff225e90e3746fcdfd9",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/authorized_effect.rs",
+      "bytes": 64365,
+      "sha256": "50b12ef2ff66c49796b1aba1d7121c4c69b3a4b18b329be9f9d4e22e2cbac25f",
+      "gitBlob": "2e6035b268dedd813a90804d86fea6988340dbe2",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/hcsn_supervisor.rs",
+      "bytes": 10875,
+      "sha256": "8389dd158339f56de3db26ea6fad8f3d7a7ba03b65ae6871d6910bb967261c57",
+      "gitBlob": "cd8cfe68b54e8059f4bfe044af59a6ede2893ce5",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/hcsn_supervisor_tests.rs",
+      "bytes": 9716,
+      "sha256": "3d7041905b39600274c1493088ddf5c91a24c305527044e5d575ab7d704420ef",
+      "gitBlob": "0f7f8e2c3b9249cadcb22cfc3c04c0457a0f246b",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/hcsn_signed_worker.rs",
+      "bytes": 9925,
+      "sha256": "931bed62589a7b0607f45fca0813c4634662462069675bf3c75ff5e6d40aa463",
+      "gitBlob": "89468ee096f73ab74247980305688a2c4a1438ca",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/support/hcsn_signed_cancel.rs",
+      "bytes": 10560,
+      "sha256": "bbaebcb66e702c3718a0b6da838ec10fe44e884694770e599bb55cc44d2f62f9",
+      "gitBlob": "23e501448693eff6633d17de486d26ba9d5a8e66",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/support/hcsn_signed_cancel_recovery.rs",
+      "bytes": 11431,
+      "sha256": "fcbb0407c09fbba776399f4499f0f8fd135748a7c15739f06d5e15bd5c69fc70",
+      "gitBlob": "fe13b1ceffac5bcddc997852acd84740580f68d8",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/support/hcsn_signed_worker.rs",
+      "bytes": 9239,
+      "sha256": "787c91577cf386f2d0413bf51673913ba2b4ad39eb827d07094245c01140cda2",
+      "gitBlob": "c9e8ad737757bdb5710c7d451d171b70ee82259d",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/authority_authentication.rs",
+      "bytes": 3828,
+      "sha256": "487fc561a16d61426d7c3011e5c873c551ff3cff58447a5924bd3550af940e44",
+      "gitBlob": "49d6cc84f7b9f4079340927fa1fd4a6b25d5e46b",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/authority_trust_unix.rs",
+      "bytes": 10261,
+      "sha256": "4b3599fba35e90ff72ba189eb5faaee5234bf997a321a5449cc693228132614f",
+      "gitBlob": "06bc6fb2ce68917bddb1d6830d346cd4f428eb8f",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/authority_trust_unix/transport.rs",
+      "bytes": 6357,
+      "sha256": "63da7139a7550c91c22f5f9df7b5a98ac6c6eb534e8aabe3f98c7322c5c7e887",
+      "gitBlob": "187170a72efe7c816f9f514be81d5ba28e441122",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/authority_trust_unix/transport_tests.rs",
+      "bytes": 4169,
+      "sha256": "caff77418d2b50555d9f32a0d36b0670601555b25fff54e77c09cb0d1aa444ee",
+      "gitBlob": "9cb0190150fa807200ccf2fd1823be52f161b3e3",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/authority_trust_unix_tests.rs",
+      "bytes": 10462,
+      "sha256": "f315a49d5d3abccd16063f865cc21cc42e782a7edca1bd3fa883e3b3daa277ee",
+      "gitBlob": "6df0f858815f47247fc3612062a632e638d08ae9",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use.rs",
+      "bytes": 41675,
+      "sha256": "70bc8625b6624bc20fe0a768c281c6f66fb9421e1dec07f43691f958e676e0c0",
+      "gitBlob": "ecde73351a92b38994288846a2ae0f4c307751cf",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use_control.rs",
+      "bytes": 43848,
+      "sha256": "4bc589b9295c128f2eb677b9cba879a75436783a97e1f94ebddaf1d70d9ba3c2",
+      "gitBlob": "ef6e2f7f6d58ce7fe5e558752d92f1bb9e99c915",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use_control_pq.rs",
+      "bytes": 4426,
+      "sha256": "38d782089568165e8c3f6830fea9288fedc234ebdd305b321f68ece11a8e37bc",
+      "gitBlob": "b58c0a9a1d5f6bbd3b2e8a0b8d576aeab170cbb4",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use_live_owner.rs",
+      "bytes": 1604,
+      "sha256": "2aafe9a918c8ecc2d5c99fba3befbcf8b3b78db980f30f37d5a7780a57343b9c",
+      "gitBlob": "3c9e61622a65c50b2ffedb9c03dcdc12b03e86d6",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use_pq.rs",
+      "bytes": 2758,
+      "sha256": "ae4db0e2845a6e14d9f8b9823530a0c0f5d5e810673093353e8e5cb0aec5956b",
+      "gitBlob": "c6694d4c450816cd2e846773f715fe7bf7050e21",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use_pq_capacity_tests.rs",
+      "bytes": 3140,
+      "sha256": "c97a84aee5998dab1943e84b3c826d92212eb112a90a0d4bebd8ae2e582ca084",
+      "gitBlob": "bfea36463ffd53d2080f1ae7ae95eaad6d248cb4",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use_pq_entry_tests.rs",
+      "bytes": 4786,
+      "sha256": "9880dd5b060ea74e326b415fe02bd77de90300b239abf33eca757a4f87a1de2a",
+      "gitBlob": "05a91337a3071dae4bdfa1be5f83adb12d94f35e",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use_pq_frontier_tests.rs",
+      "bytes": 7687,
+      "sha256": "e34b2da9a14601687b5e45f937c2e30c99e84fee4d9a46d1ec66eb69673f986c",
+      "gitBlob": "73360f987ad58c0e16f8749e83bdbce60e34f9ec",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use_pq_recovery_tests.rs",
+      "bytes": 6204,
+      "sha256": "5311addafdf70718608b45ffa4d92f40f40192db8529a2f898daec371b65b22a",
+      "gitBlob": "d06c4f2ef0a8bf6017502ad21a4f4082158d4e31",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use_pq_tests.rs",
+      "bytes": 14316,
+      "sha256": "3f197f33ad2d792399d7d0355f870de7671b9e363e196f2e5a375847fc316553",
+      "gitBlob": "73f1c59545ea1ca4d8deefdec025aee18e53daa4",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use_store.rs",
+      "bytes": 14872,
+      "sha256": "1ce76b4189d1a1fb41998072e4a71d9a6080db5e252d69321ac6447ec43d9ff6",
+      "gitBlob": "cb15bf3f386931a91253618181bda7845b59edec",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use_store_io.rs",
+      "bytes": 4793,
+      "sha256": "c129e85659c2ac68e85ce9259418d1be5e0fb59c10c8f23b384f9ee2b3568082",
+      "gitBlob": "fd8c5ddeaaaaead984a29d637872bd702e00daba",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use_store_tests.rs",
+      "bytes": 7342,
+      "sha256": "2c4d3b4504351e3a2bdbd92b2b4f18c49c66c5b6f91a2559edbad93b3df48136",
+      "gitBlob": "1d9c63c812c6bd17d7329172f4b63659d5330215",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use_tests.rs",
+      "bytes": 30497,
+      "sha256": "7beefbf2cd04a6981d2f6e12e4fb3436e115d6f824438c5931f3cc7c691f82b7",
+      "gitBlob": "76ea4ef5aab6c25c806fcbfe6a0f24329b60dc69",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/lib.rs",
+      "bytes": 13529,
+      "sha256": "e429dd0409f32d2a71b4b84190a053a0496430191d28126d3184203fefab7c80",
+      "gitBlob": "3205744a29c59f8a08e13f2a2f0efcd718076941",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/pq_auth.rs",
+      "bytes": 5694,
+      "sha256": "2f7d9381730cf312ed2798170892c662df044fcac8285b9535129e2b60a0035d",
+      "gitBlob": "c5b7e1397decc0c1353ee85853b470680727491c",
+      "gitMode": "100644",
+      "originalCommit": "1ebe3b19d641f16c6208763a8f0d45763d2a58ef",
+      "retentionReason": "inactive-historical-hcsn-postquantum-composition"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/lib.rs",
+      "bytes": 6971,
+      "sha256": "70503b24ef75690c7bb0020e4029eb6e0044f7377b1c4ce96877091422d61013",
+      "gitBlob": "86de760965d843a0045e6ed45724519fd9001325",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/taskflow.rs",
+      "bytes": 99316,
+      "sha256": "37e9feb8b6d887b217a576a4fb674c2bed5c183189f09149f5d7e6c6167d465e",
+      "gitBlob": "27fea001bfbbd7ef996302c25325968e448d8c22",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/action_proposal.rs",
+      "bytes": 18240,
+      "sha256": "3fe755d0ba44ccecbf9608360d67e79c5eef020f8609e0a460a723e3d3a529b7",
+      "gitBlob": "a81163fbf7aa5a206d131d862775f73d6c887b28",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/circuit_roles.rs",
+      "bytes": 38679,
+      "sha256": "bc140ffbe4a8e901d78519204b4bb72addee5cf38758f42b89e46fc12a463ad5",
+      "gitBlob": "0036546f3b7bb824fa915ffbd865c9c305d6cc36",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/cognitive_closure.rs",
+      "bytes": 11473,
+      "sha256": "057e249bb33c1944e057af1205c5743880d2367672feadff1b2c1e86c273d544",
+      "gitBlob": "85653d1cd658b459425be7f8ca42c116078dbf9e",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/communication.rs",
+      "bytes": 18027,
+      "sha256": "f605faa8559c61edf32707c337cd5dd9ead75673e6ab02959e0f21630f90b963",
+      "gitBlob": "4ccc4a21a9c1933a0162f462710f6665795f07ba",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/control_backend.rs",
+      "bytes": 9985,
+      "sha256": "2151cb277021a7d001d1f15a0dfa6c0e911fa0858e942ceb8b14be2737901ffd",
+      "gitBlob": "b99afbc956e30544fc901e64742cd232ff6ac05b",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/control_backend_tests.rs",
+      "bytes": 7869,
+      "sha256": "2319f3343f3b3d3be00f50da043e193e4374aad08f6ebf32ddd15ba9f9221522",
+      "gitBlob": "aacfed6fa7c0c5c3d819b2cb2f21ee2e4cbd2b99",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/control_owner.rs",
+      "bytes": 47918,
+      "sha256": "2ad9f13648b902fc2625b41b426c3f426feb15653d0d2d9664a231bd334610c9",
+      "gitBlob": "8bd44e9e8c4f95a1f7b2c08f9c9252d30caf0b09",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/decision.rs",
+      "bytes": 28520,
+      "sha256": "2fc0c7a2c272fe876b31953d218f807e26d7fba167e45e3f586e05333aa9d887",
+      "gitBlob": "07914b94d776e3f5566e604f13f1c00d8804e36a",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/decision_owner.rs",
+      "bytes": 23914,
+      "sha256": "91f337a4ad4444f72aefdfa9cc3b6ad616bfe4550644538a988b646aac63d159",
+      "gitBlob": "58cd6bf06158f4710a926b55312456865928da5c",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/learned_runtime.rs",
+      "bytes": 8406,
+      "sha256": "1e8e476adfef26b2cdc8cf1000bc6af1401f3ac40f6308d29cc73aa4178a3d55",
+      "gitBlob": "fdb5566306e295d8de136cf8ec95b367dadc565e",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/learned_runtime_tests.rs",
+      "bytes": 2727,
+      "sha256": "177077f3aba3234ece2c401f9db7a62435589057cd40ad2004f42225aa418c6e",
+      "gitBlob": "b87bd6b5e5fe715fd6a0bd3a469da6fce8ba7add",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/lib.rs",
+      "bytes": 35217,
+      "sha256": "3841594fb701006138b3fbb2441653353229025e54c5d117d9ecd46e5a3c7c51",
+      "gitBlob": "db1350ca516a9446ade051d728cd474e6194c99e",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/metric_policy.rs",
+      "bytes": 18647,
+      "sha256": "b2b5c3845b1133fbbed0edeaca5434d18e5e03617afac92606f3cc3cdbe40c04",
+      "gitBlob": "695568a7c991ac94062d5d03ef6bb2ab7e6e6b6a",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/plasticity.rs",
+      "bytes": 44666,
+      "sha256": "3ff47f5f7ab7d867f7c788ca40a0843100de2feb9e84384e3ea96d98212143ba",
+      "gitBlob": "230d32671a899e5c83cf926ef88d11f33517902f",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/production_owner.rs",
+      "bytes": 41857,
+      "sha256": "645549b5fb279400bae6459fee8bed718897ce96ca7518a43b1b419b9aacaff5",
+      "gitBlob": "aacc187e6ab9ae4e1e4ee4ae0098a4b23bbd3181",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/proposal_planner.rs",
+      "bytes": 11242,
+      "sha256": "a44ab5065d3dd3662a213d4cd2f323ecdebd2584950148dcfab788710943cf83",
+      "gitBlob": "89c0fe64bf632c2fc274c2fcd1b4287beb198133",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/role_gates.rs",
+      "bytes": 36896,
+      "sha256": "d0c5b73a9eba85d9bbfc3f83f8c6a8d7e6485cccf21ea6c12f25f1eca157d0c7",
+      "gitBlob": "6b216add4a5de9864617b40f689d5edc136cf05d",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/role_qualification.rs",
+      "bytes": 37857,
+      "sha256": "51fe26b24a2b5434b7142374dee37334c578ebb21dc73282ca23c80215163425",
+      "gitBlob": "1f9a5a36fa0056c7de363e336b7403653c0a1972",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/role_split_admission.rs",
+      "bytes": 23994,
+      "sha256": "8f499a8aa17d14246cddc1eab6aec883d88cdf1852705b60942bc0d51c0583e4",
+      "gitBlob": "62e3b98a77256b843dc3aa633587caec1bb3bdb6",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/role_split_metrics.rs",
+      "bytes": 12182,
+      "sha256": "2c5ffb907cbcea1c37d12713b0c83681a23c5649a8ab83fc69e4fe107ddb40b0",
+      "gitBlob": "4434339a6ba9a08d24f0d240ca5b186e33312e53",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/cell_split_route.rs",
+      "bytes": 20168,
+      "sha256": "8d3850525eb90964e364e8868287372b027cc63fb15d90315f36fa5e43d58f94",
+      "gitBlob": "e7f5baeb3aa009916cc97d6cd6b6043b816cefe1",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/cell_split_route_digest.rs",
+      "bytes": 7724,
+      "sha256": "acb44235e5ee2f262079c5a76e8fca3097092695cf0dd6b2d74e1aa255df830b",
+      "gitBlob": "e1c8d26caf910c23cc0a7c3928b8c0ce13d7204b",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/cell_split_route_fence.rs",
+      "bytes": 7494,
+      "sha256": "215561d4dee33819d07a93fa990172e6b60847836151a821722b39d14f22cbfb",
+      "gitBlob": "de45ddb1a83cf56a11ee908df5323b81e00a60d7",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/cell_split_route_tests.rs",
+      "bytes": 22646,
+      "sha256": "5f945a19b03c873386c56da0ce41b18116adf69c8decd8967bec1a037f226bf4",
+      "gitBlob": "35870e81300599101f8a9cf12d48290ac9c91772",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/lib.rs",
+      "bytes": 11001,
+      "sha256": "f975bf23fdde436484b137206a9d3710a183a82a89ae205386c01d95e6e166c3",
+      "gitBlob": "8a7803d8ca275e6c44eb9d810f3e70677388ce0f",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/organ_runtime.rs",
+      "bytes": 31377,
+      "sha256": "e26dd3d90355e18bd31d016cee61a18ffa53932bc3715132fb6bcebc5b93d658",
+      "gitBlob": "85284715b9257dc105ebd4ff2a3a40683e1d22cd",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/cell_role_qualification_replay.rs",
+      "bytes": 6905,
+      "sha256": "28aef6737de52b1097f2fc2304d2a1c92072ad8288fbe91ed01020a287ac595b",
+      "gitBlob": "5915eb206a07017b2eb8c950ce7207865a252ce8",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/cell_split_automation.rs",
+      "bytes": 78103,
+      "sha256": "e10ea56d758ea5eb3fdb716eae1d6ab154a30e7cc12dc5d4e38680c4e3f5f8fc",
+      "gitBlob": "3cefd4e381f3a215b932ffb1a39e829cc3e40d74",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/cell_split_evaluation.rs",
+      "bytes": 19981,
+      "sha256": "df969f3567f4cc5ea7ae5581615d5788fe87c86e2a780d2c1044acd790cca40a",
+      "gitBlob": "8c4f5e8ae7d1883df1d84f73a7479d4d6e10c726",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/cell_split_ledger_owner_tests.rs",
+      "bytes": 5618,
+      "sha256": "25874b1f8557efbef59c6285054d7272852443b3072fa963621609527ba512d5",
+      "gitBlob": "c898175aa200583717a2679ab5a0da71f09e5b4d",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/cell_split_lifecycle.rs",
+      "bytes": 15477,
+      "sha256": "f81aa44189ae817cfc8371b90876e97688e7d13ebb77c688183a4ac2a6a79f9f",
+      "gitBlob": "64b8b7d3f674f2379744f77ba8e313cf6725d364",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/cell_split_lifecycle_tests.rs",
+      "bytes": 1206,
+      "sha256": "09bbb9de07e48ba78c98808cfa4e1fc70d61eede233e97fb497bc24317fe7078",
+      "gitBlob": "67198619e690945104490b9013c445d1730e7586",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/cell_split_planner.rs",
+      "bytes": 40606,
+      "sha256": "190796f20150dc6677e22f30bc873924b163242b14277f60c1dc20e160e38530",
+      "gitBlob": "55d0ebe072b9b4bb736f0c4423f633e2edc0b536",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/cell_split_resources.rs",
+      "bytes": 4706,
+      "sha256": "eb8503d2a6c0bdba629b7e092cfa7c78a10daf8b32d43cb01f036fa559c7df82",
+      "gitBlob": "1520687fb3c66a9921419be5c4d729355cc7e81c",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/lib.rs",
+      "bytes": 17105,
+      "sha256": "9f87c3263bcf224063fd21ef598bab653e89da514230a0f5e803da21d93d2ebf",
+      "gitBlob": "078a6eca224303d0cb56dd0cb0bf64a0945284a5",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/product_runner.rs",
+      "bytes": 36248,
+      "sha256": "dcad33993541777ad89c249dc095464d62e9a3fdbb64a91b0c33e3c0eedc0e02",
+      "gitBlob": "d3c7ae6f4fede90d5bb9f8efff06113d2a4236c8",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/cell_split.rs",
+      "bytes": 33311,
+      "sha256": "440efbea521b29029e29cebf5fe335ae662166677240ed210498b24a5a293364",
+      "gitBlob": "7629ba1f3bd665a58e5ea30e8e83989a100efd67",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/cell_split_tests.rs",
+      "bytes": 12503,
+      "sha256": "d769efdd2028daf72246f5cf0a978119b76161cea6b8e54352982e79cdd92c27",
+      "gitBlob": "40705398d669705c9369b2b5eadad14bb82b231a",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/decision_owner.rs",
+      "bytes": 44545,
+      "sha256": "c0a03758fe4435c694c9da9705e4fe65d2dfb0c4520f9d62529b7fe995d68930",
+      "gitBlob": "8518be0fd5f58674eabc7956c5e5e8baa9e6a332",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/durable_definition.rs",
+      "bytes": 24723,
+      "sha256": "ebac8cd4fd0913b6331ca70df1518ebc1d776537ec486300580aaafa09da23ff",
+      "gitBlob": "5f8b9d1b7d3218ede0e815f2962bb0d1546514a9",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/durable_state.rs",
+      "bytes": 22257,
+      "sha256": "9969013a916e967dbd627cd3ba031a4a58ad08a978726a18877c5ba59a1c64b7",
+      "gitBlob": "2407d7cd8597552b90134ff788f9cb6d2b69401a",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/learned_owner.rs",
+      "bytes": 18867,
+      "sha256": "8adb01ed660c3baf1a3f89bbb1201992a675a9d4fe11ebef81507b8fa75bab90",
+      "gitBlob": "36f876ae31281f86cb50f32f886875d52af5afe9",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/lib.rs",
+      "bytes": 11713,
+      "sha256": "355907413f138c4b39dc2e1a35bcdffd0d4c6664f072ac1d7ef118b9c696117e",
+      "gitBlob": "d46d1f7abf0fe98c255475cad1e5bc0b82c70fec",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/memory_read.rs",
+      "bytes": 43831,
+      "sha256": "11817f3821ab1ca500a7c0502460bf52ca30dc8b8a40944230863871e2c5877d",
+      "gitBlob": "0a02ae27c10aebff1d3cf6ce51522468916c7391",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/memory_read_cas.rs",
+      "bytes": 9749,
+      "sha256": "750166c77b7eb0129c7c171cc3a37fcd3941113d9a6b973fe7cbc096190194d1",
+      "gitBlob": "43ba043dccb5bd2f8b10eb6b8eba20d74f1fecee",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/memory_read_cas_tests.rs",
+      "bytes": 7402,
+      "sha256": "77f6d19c5115b6a28140899e3e76425783c80e61563e174ee47951cc716864aa",
+      "gitBlob": "ad39ba580e2e25f793f197c2a54366b235e45f42",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/memory_read_qualification.rs",
+      "bytes": 19639,
+      "sha256": "3997b7fc33eefd10e4821d9546a2c7f3a15706d91aca50057e37483c13ab9fdc",
+      "gitBlob": "3c76c585b950006e0d15acdea129493d28b336a6",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/memory_read_qualification_tests.rs",
+      "bytes": 10728,
+      "sha256": "a431fa6a00a6a59421498b65e39f7022d724f46d072f42b5ec925da2ed9f97c3",
+      "gitBlob": "dd378779f730b8d9507b98ac33d3aed13a5f3f31",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/plasticity_owner.rs",
+      "bytes": 26579,
+      "sha256": "2d07dc0c53a871bda9c09070ac04407cc270abcf60ff7d6ef9a68189ec1b54f9",
+      "gitBlob": "e895f367f469515a2cb70c50209d927c3a2aa331",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/plasticity_owner_tests.rs",
+      "bytes": 7935,
+      "sha256": "14e1568624c6652c21c8b1832a90e21785d5625c97f73e8e1410ed4d65c61aea",
+      "gitBlob": "2a437f2abc70917111327642d7879c9bd7b6efe2",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/production_owner.rs",
+      "bytes": 60634,
+      "sha256": "7f3be73b60f00c23f60e72a256d3efee8eefbae6993bf14116041c5ac3aa8f0d",
+      "gitBlob": "0b4bf091c73642977c37270317ff33d6efd4bdb1",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/qualification_owner.rs",
+      "bytes": 25819,
+      "sha256": "9a722e08c211eba17bd3cf44062acd56c7c968f9c834b99095a2667e17db6e06",
+      "gitBlob": "6bbeadaecfdb9307cc9e27d0a9600fdacd4eafdc",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/qualification_owner_tests.rs",
+      "bytes": 10367,
+      "sha256": "d17f640ed35fdbdb0bd98e54b35f447f370b58e001533fe1314007a2f4f79d87",
+      "gitBlob": "e0622f2733751e54219dbadb3924117ff7acfb03",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/typed_role.rs",
+      "bytes": 42272,
+      "sha256": "a9ea6fd177470ff05ae70a0da7d8dc445212fb9597fd2a20f580a1208b33be3c",
+      "gitBlob": "a742de44871bb8d12dce61b5f838128803640533",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/cell_split.rs",
+      "bytes": 21896,
+      "sha256": "63c418291074b3cab6c528b03eccb37812a71472723577883756045dc390f5e2",
+      "gitBlob": "4e4218467656137cd32072bb48196f373028dc87",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/cell_split_tests.rs",
+      "bytes": 4769,
+      "sha256": "b1c6e2dc70111cb712aa8de6ece6790529489f81b2d16bba267d8db2643c8ce9",
+      "gitBlob": "24f56357adea83a62b280118781319e74aee8c05",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/lib.rs",
+      "bytes": 7315,
+      "sha256": "aee9da01d9ed8fed767020c028ba79f947331f7bf659bfb82e76bd7b44e451e7",
+      "gitBlob": "baf1bb53a00e8ad24721404c8bd82ad4e9c576e5",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_split.rs",
+      "bytes": 14673,
+      "sha256": "eda30b8e6d2f04fbbcc91edb700329650d9bbed78f6232351d50a14dea444fa2",
+      "gitBlob": "34caf6193f62fd255a60328c512811500c10141b",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_split_tests.rs",
+      "bytes": 5597,
+      "sha256": "49a71bfdd0c240b935f3367a089fd7017b02613284460d897065ed0fbf1521fd",
+      "gitBlob": "a76578ab3ecaa21b24547aca6334937e5db67bc8",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_state_migration.rs",
+      "bytes": 22931,
+      "sha256": "a58bf2a1995f04294b8f3c404bd9cfc64dd15ce49094827f7f88d79f3cd3f484",
+      "gitBlob": "9ae7f8370af4cde27ddb727514e271cf9cd57d14",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_state_migration_tests.rs",
+      "bytes": 2301,
+      "sha256": "3651f793944a39d87e9633829cdb0a63e8a05c2ca66ec5a7209261a2a433e6af",
+      "gitBlob": "8c3323046091c63b5dfbfa198a8ab9f8ff0228eb",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "bytes": 10515,
+      "sha256": "828a4d59692da375ce7f2e2aa348b0aef3a194426a2e7a77c278d1bd7584dfdc",
+      "gitBlob": "e4a5a1d9edf5ad8dca5e23008c804cb3144836e5",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/population_v2.rs",
+      "bytes": 23060,
+      "sha256": "4de48f0e64773ec209602eb355a78ab153bc2488beeb75d2818e6d6355e0f774",
+      "gitBlob": "a0566228a2b441ea1e4f708f9ae613e942820987",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/population_v2_tests.rs",
+      "bytes": 5669,
+      "sha256": "b42e300bab7270920c638a20428e9c6e0c77b655c2330ec7c7a6b334576a5234",
+      "gitBlob": "028bccd070ab4c9862cf6b35f83596043098692d",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/sparse.rs",
+      "bytes": 17129,
+      "sha256": "ff78ff9f70663d25b015ceee87cc081b980c5cefc9139857a5f7bf1b707e905a",
+      "gitBlob": "587aeb874a7a0919188a08704560c92e86f909ff",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/sparse_tests.rs",
+      "bytes": 16493,
+      "sha256": "6c3a9ff9b723d4420333423c8ea0b44fb74eff9dda7e77bcd73dd2e74b4b26f7",
+      "gitBlob": "cc40f5e85d75a4a68c72bacc8d35ff401d8c69b9",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_target_host.rs",
+      "bytes": 12059,
+      "sha256": "5990c2144e171adf3a1c08a95e6d4a547b18123c7ab62bf69c11bf71da9c96d6",
+      "gitBlob": "fcfc4af92a4e4c64231e6a30f3d42ef65e740b79",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_target_host_evidence.rs",
+      "bytes": 35271,
+      "sha256": "9e723de63a1e54a662870a455bf238bbfb788d9945eef23de3b19598ee8f7c2d",
+      "gitBlob": "e3ef903bba44e7f85df7bca3e18e380f12b72ced",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_target_host_evidence_tests.rs",
+      "bytes": 12879,
+      "sha256": "622d001fc7c27338c2586df5a6bd8107726ebefa9e1a2b6e729adfec74921f64",
+      "gitBlob": "f58ef76a207f40c1511805ff1b50c582228c1c5c",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_target_host_runtime.rs",
+      "bytes": 34984,
+      "sha256": "31335055c1f3ebf5a92b32c2e6ef754432d27058035c83e33230f9a1a2e7b358",
+      "gitBlob": "f5b0d3e8909d8718a648ca37257d167c42588a16",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_target_host_runtime_tests.rs",
+      "bytes": 23165,
+      "sha256": "339f7bf95e7d658fbccdcebb3ac93a0424987978ff0f0dd69fb7119ab3a4c751",
+      "gitBlob": "7049db30732df014c7eec43f095539411faa9798",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_target_host_tests.rs",
+      "bytes": 3381,
+      "sha256": "0cb3fae13989bc5897ebd71b10df54958d46af4b4e52b0e1d62231d43cdda692",
+      "gitBlob": "da0a55f729c0e605d74a58e561a054ba55fd5911",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/lib.rs",
+      "bytes": 18298,
+      "sha256": "3ecd97532f1d494865fa57ce7715edb386a7fb588385a59b527109826fac8122",
+      "gitBlob": "dbee03f764f69aef30da04933320114b400c8981",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/main.rs",
+      "bytes": 8084,
+      "sha256": "cf949d20daab1ff462053acfacd5918dc3d231fb22250595dfb102e3decc0efc",
+      "gitBlob": "3d4efa814b65769f2559fb87f5c2e0ed2f966ee3",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/cell_split.rs",
+      "bytes": 4377,
+      "sha256": "63d3c4a5215a8fd95ca3e23a6bafa750dfe666f9e47fc14d3b9c8f02f47564ae",
+      "gitBlob": "e4485b9a76dc18b00cf79de3624c062bae9bc33e",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/cell_split_tests.rs",
+      "bytes": 8145,
+      "sha256": "211e09f06d92b23c4343488206a74ffa75b781d8f5638ad9cc65bab81df22e20",
+      "gitBlob": "79ada588b62afbc6169286a0eb8c7ca4205cef8e",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/lib.rs",
+      "bytes": 6449,
+      "sha256": "80545aac75a36079686a8d4d1f3e3a5fc369715e727124718fcaf7dfa0b5afbf",
+      "gitBlob": "50516051ae3e9f929d1b6e83e3b7be6632b353a7",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/cell_role.rs",
+      "bytes": 22066,
+      "sha256": "1cd6012462b3db51e208d62a03dc47b7e9160c4712d9ef1939ace0d01998047f",
+      "gitBlob": "c7b9eda8f4396bd00eae678382db783664116447",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/cell_split.rs",
+      "bytes": 30532,
+      "sha256": "fc86aad037bc4ed2beea848304621ace1269007af8c7078523972d189f0ea908",
+      "gitBlob": "37957f44b39194122c14d5d3f0255bba413f5ecd",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/cell_split_tests.rs",
+      "bytes": 9994,
+      "sha256": "facf53bf409f2c019dc33fa245f84a98b6c11208fa9a017255421dc534abbaba",
+      "gitBlob": "6c3afea0120945ba2c6e495f657140b41636e4d8",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/lib.rs",
+      "bytes": 4303,
+      "sha256": "be1849c5ea22631b0eb7b0a831d52f12b9aff179863d25b2634cc60a6d1f75c8",
+      "gitBlob": "4eccf1bad0b1fb9145336f6cc5f313d223a99af8",
+      "gitMode": "100644",
+      "originalCommit": "587983c495330806401ce740cd6d3619fcef7980",
+      "retentionReason": "inactive-legacy-cell-role-acceptance-and-state-contracts"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "bytes": 12238,
+      "sha256": "321b0389be17f90f2e161c6ba602a783d100dfdb5b539e742d5ecf21f412ce2d",
+      "gitBlob": "84e89423e66af6cef4009817fcf18b5e52f292bb",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/neuron_ndu_read.rs",
+      "bytes": 5413,
+      "sha256": "48e0eb9d2b4944885ba032f97e16c8cb9cdab03092715487a0b3a634b5dfa773",
+      "gitBlob": "0b03f1cc593380d9aa62c6836e3b284dcc8cef45",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/neuron_ndu_read_tests.rs",
+      "bytes": 3752,
+      "sha256": "a3c70e335544807c3f954723cf4121312b26d571e3649c801351f53334d69797",
+      "gitBlob": "7a113cc9fa0ca9ee02d215305a772bc10b97ee2a",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/neuron_runtime.rs",
+      "bytes": 5397,
+      "sha256": "045a10d90909aaf89a39fa17d2027903845506be0d70696bf42df38d4c82ae28",
+      "gitBlob": "2f3921b9baf3e66f3ea5c6dc7581935faf848101",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/neuron_runtime_tests.rs",
+      "bytes": 3538,
+      "sha256": "2a1c1e26b86bc41f5f7b7bb8f503c43221ebbf3fb751acb1f9e6422c4b41dac4",
+      "gitBlob": "9bde82ced029eea0020ff2518328028c25050d6a",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/lib.rs",
+      "bytes": 6971,
+      "sha256": "70503b24ef75690c7bb0020e4029eb6e0044f7377b1c4ce96877091422d61013",
+      "gitBlob": "86de760965d843a0045e6ed45724519fd9001325",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/taskflow.rs",
+      "bytes": 99316,
+      "sha256": "37e9feb8b6d887b217a576a4fb674c2bed5c183189f09149f5d7e6c6167d465e",
+      "gitBlob": "27fea001bfbbd7ef996302c25325968e448d8c22",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/action_proposal.rs",
+      "bytes": 18240,
+      "sha256": "3fe755d0ba44ccecbf9608360d67e79c5eef020f8609e0a460a723e3d3a529b7",
+      "gitBlob": "a81163fbf7aa5a206d131d862775f73d6c887b28",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/circuit_roles.rs",
+      "bytes": 38679,
+      "sha256": "bc140ffbe4a8e901d78519204b4bb72addee5cf38758f42b89e46fc12a463ad5",
+      "gitBlob": "0036546f3b7bb824fa915ffbd865c9c305d6cc36",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/cognitive_closure.rs",
+      "bytes": 11473,
+      "sha256": "057e249bb33c1944e057af1205c5743880d2367672feadff1b2c1e86c273d544",
+      "gitBlob": "85653d1cd658b459425be7f8ca42c116078dbf9e",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/communication.rs",
+      "bytes": 18027,
+      "sha256": "f605faa8559c61edf32707c337cd5dd9ead75673e6ab02959e0f21630f90b963",
+      "gitBlob": "4ccc4a21a9c1933a0162f462710f6665795f07ba",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/control_backend.rs",
+      "bytes": 9985,
+      "sha256": "2151cb277021a7d001d1f15a0dfa6c0e911fa0858e942ceb8b14be2737901ffd",
+      "gitBlob": "b99afbc956e30544fc901e64742cd232ff6ac05b",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/control_backend_tests.rs",
+      "bytes": 7869,
+      "sha256": "2319f3343f3b3d3be00f50da043e193e4374aad08f6ebf32ddd15ba9f9221522",
+      "gitBlob": "aacfed6fa7c0c5c3d819b2cb2f21ee2e4cbd2b99",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/control_owner.rs",
+      "bytes": 53666,
+      "sha256": "b6d30948dcb99f597fe960f0327cfe723b61bd21c690dcd178fcb517805c691d",
+      "gitBlob": "31d09396d5a7b37001935a544401746b827795b9",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/decision.rs",
+      "bytes": 28520,
+      "sha256": "2fc0c7a2c272fe876b31953d218f807e26d7fba167e45e3f586e05333aa9d887",
+      "gitBlob": "07914b94d776e3f5566e604f13f1c00d8804e36a",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/decision_owner.rs",
+      "bytes": 23914,
+      "sha256": "91f337a4ad4444f72aefdfa9cc3b6ad616bfe4550644538a988b646aac63d159",
+      "gitBlob": "58cd6bf06158f4710a926b55312456865928da5c",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/learned_runtime.rs",
+      "bytes": 8406,
+      "sha256": "1e8e476adfef26b2cdc8cf1000bc6af1401f3ac40f6308d29cc73aa4178a3d55",
+      "gitBlob": "fdb5566306e295d8de136cf8ec95b367dadc565e",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/learned_runtime_tests.rs",
+      "bytes": 2727,
+      "sha256": "177077f3aba3234ece2c401f9db7a62435589057cd40ad2004f42225aa418c6e",
+      "gitBlob": "b87bd6b5e5fe715fd6a0bd3a469da6fce8ba7add",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/lib.rs",
+      "bytes": 35217,
+      "sha256": "3841594fb701006138b3fbb2441653353229025e54c5d117d9ecd46e5a3c7c51",
+      "gitBlob": "db1350ca516a9446ade051d728cd474e6194c99e",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/metric_policy.rs",
+      "bytes": 18647,
+      "sha256": "b2b5c3845b1133fbbed0edeaca5434d18e5e03617afac92606f3cc3cdbe40c04",
+      "gitBlob": "695568a7c991ac94062d5d03ef6bb2ab7e6e6b6a",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/plasticity.rs",
+      "bytes": 44666,
+      "sha256": "3ff47f5f7ab7d867f7c788ca40a0843100de2feb9e84384e3ea96d98212143ba",
+      "gitBlob": "230d32671a899e5c83cf926ef88d11f33517902f",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/production_owner.rs",
+      "bytes": 41857,
+      "sha256": "645549b5fb279400bae6459fee8bed718897ce96ca7518a43b1b419b9aacaff5",
+      "gitBlob": "aacc187e6ab9ae4e1e4ee4ae0098a4b23bbd3181",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/proposal_planner.rs",
+      "bytes": 11242,
+      "sha256": "a44ab5065d3dd3662a213d4cd2f323ecdebd2584950148dcfab788710943cf83",
+      "gitBlob": "89c0fe64bf632c2fc274c2fcd1b4287beb198133",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/role_gates.rs",
+      "bytes": 36896,
+      "sha256": "d0c5b73a9eba85d9bbfc3f83f8c6a8d7e6485cccf21ea6c12f25f1eca157d0c7",
+      "gitBlob": "6b216add4a5de9864617b40f689d5edc136cf05d",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/role_qualification.rs",
+      "bytes": 37857,
+      "sha256": "51fe26b24a2b5434b7142374dee37334c578ebb21dc73282ca23c80215163425",
+      "gitBlob": "1f9a5a36fa0056c7de363e336b7403653c0a1972",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/role_split_admission.rs",
+      "bytes": 23994,
+      "sha256": "8f499a8aa17d14246cddc1eab6aec883d88cdf1852705b60942bc0d51c0583e4",
+      "gitBlob": "62e3b98a77256b843dc3aa633587caec1bb3bdb6",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/role_split_metrics.rs",
+      "bytes": 12182,
+      "sha256": "2c5ffb907cbcea1c37d12713b0c83681a23c5649a8ab83fc69e4fe107ddb40b0",
+      "gitBlob": "4434339a6ba9a08d24f0d240ca5b186e33312e53",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use.rs",
+      "bytes": 40504,
+      "sha256": "7df8924fa30daab9f9f5f6f9e6efd0ec672c1d7ed9a6cc133d84eb827c5175a7",
+      "gitBlob": "72705d78aa2a33e9fdb8c8f2ea7006344dd524a9",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use_store.rs",
+      "bytes": 17941,
+      "sha256": "32a69799bfc3f34f22d2205ac82bc8dc16e912fadd1c66096ee5770ea1105d33",
+      "gitBlob": "efe52a20f1fd4f8ffb60889a03127cfef528c238",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use_tests.rs",
+      "bytes": 33510,
+      "sha256": "c666365ff0300df71ffaa116f732bd77533fb7aa16c064570e928a2966b3455a",
+      "gitBlob": "769b3a131ca5bb0c9f2b5183f2b890c394b40a54",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/cell_split_route.rs",
+      "bytes": 22642,
+      "sha256": "2802973fb0d1aada5459fdc767fe0483dc030883084bd070ec0552f7037f55ac",
+      "gitBlob": "d7db7e3f93072a2251b34c5583ec16539598e035",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/cell_split_route_digest.rs",
+      "bytes": 7724,
+      "sha256": "acb44235e5ee2f262079c5a76e8fca3097092695cf0dd6b2d74e1aa255df830b",
+      "gitBlob": "e1c8d26caf910c23cc0a7c3928b8c0ce13d7204b",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/cell_split_route_fence.rs",
+      "bytes": 7494,
+      "sha256": "215561d4dee33819d07a93fa990172e6b60847836151a821722b39d14f22cbfb",
+      "gitBlob": "de45ddb1a83cf56a11ee908df5323b81e00a60d7",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/cell_split_route_tests.rs",
+      "bytes": 23838,
+      "sha256": "149d364fccc66d815002586f9651fd76c940c43c35681bdd90faa5dc4221b8cb",
+      "gitBlob": "b6c46defa234fc6037d5a7c115f7d4f99dfb58d8",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/lib.rs",
+      "bytes": 11001,
+      "sha256": "f975bf23fdde436484b137206a9d3710a183a82a89ae205386c01d95e6e166c3",
+      "gitBlob": "8a7803d8ca275e6c44eb9d810f3e70677388ce0f",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/organ_runtime.rs",
+      "bytes": 31377,
+      "sha256": "e26dd3d90355e18bd31d016cee61a18ffa53932bc3715132fb6bcebc5b93d658",
+      "gitBlob": "85284715b9257dc105ebd4ff2a3a40683e1d22cd",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/src/lib.rs",
+      "bytes": 4990,
+      "sha256": "1821cefbbea15b53a1da0605c6d20707a7b89f9ce09095e4b47a5417d31269e9",
+      "gitBlob": "45af19aafa687a693bc71d287efd564f77de9196",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/src/metrics_group_commit.rs",
+      "bytes": 10880,
+      "sha256": "607caed7467bba847c2d722cf5e19bcc12f3e41ed53e3d8a7cd54061beb8a7bc",
+      "gitBlob": "b2907a15f1ee5aebd3c4b02e47b0acb01fec9d50",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/src/metrics_group_commit_tests.rs",
+      "bytes": 4196,
+      "sha256": "48a64c435b36ef286496300eb7ee1b1204cadf5a0efa5eb5ce46d3e97f5f7c5c",
+      "gitBlob": "ea142a30100979d3eb3edcee73bb370c530c53ce",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/src/metrics_sink.rs",
+      "bytes": 8953,
+      "sha256": "873eadfd352fbd74c6181f76a42e3a247886bee0e584f08f339a8fbb39c473d3",
+      "gitBlob": "d7467007af6b4829ed32d0a493e407a20948a30a",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/src/metrics_sink_tests.rs",
+      "bytes": 4374,
+      "sha256": "e6301b13fa3d352ad7ffdf2847345d6806447e15f6450075368669930937a017",
+      "gitBlob": "11bb387fb9aac58feea4d1d955869434233e75da",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/durable_control.rs",
+      "bytes": 30370,
+      "sha256": "26a6d68cca126608e2638039d1db9ea76df7fe75afb09b1d9cd9526eb980470b",
+      "gitBlob": "74f4f0daddc4c5ac8ed425109c2ef241b5595856",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/durable_scaling_tests.rs",
+      "bytes": 3854,
+      "sha256": "bd760e3d7e3591e57e60fa972da3501c2498b5ff7f96aedcd7a1897e861b136e",
+      "gitBlob": "bb39d65874878014c79b17a4843100ffea6dd021",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/lib.rs",
+      "bytes": 8246,
+      "sha256": "97b437fd5c0cb0b978ed52d615778570ff691cc2916bd7f01d769cdbe9890c54",
+      "gitBlob": "9f40407c9d7cf3817acb33e36987f93a91f4db40",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/microbatch.rs",
+      "bytes": 12660,
+      "sha256": "2b30e42345fbcc4f4f9ff530157f8d19707f7dca738f2ebd032ed8a2451d2a63",
+      "gitBlob": "88f833279b59dba61a4c73a9e5f90463f624d64e",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/microbatch_tests.rs",
+      "bytes": 7372,
+      "sha256": "6a56257422fd2f8f9111e25cda2500a8c1024eada2899f2ee1978c7e03975e2e",
+      "gitBlob": "51fc7cef730a9fb479a4ede9373b44611ad86dcb",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "bytes": 33953,
+      "sha256": "eb129a6e15881bf6b68529a063e52907acbdf6baa991aa5964121a228b589076",
+      "gitBlob": "7a45e03b3853fe7934e39cc62d50662bfba9b596",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/native_control_tests.rs",
+      "bytes": 24777,
+      "sha256": "7fed2731a5cac552fdce5f2120462060c375bbec1ea2c0decaa4902f1faa29de",
+      "gitBlob": "ddd854cf8d2694672b14cf06a639f96e7dba3db7",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/scaling_tests.rs",
+      "bytes": 7645,
+      "sha256": "9782d404d3c588861a9fae5ff89d8201ef9be228ba297055b7db5675c6f5c4d3",
+      "gitBlob": "58ab5e8fe32e7d3bf68f0ac02ea4a17a3b7fa36b",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/scoped_cache.rs",
+      "bytes": 6114,
+      "sha256": "b1171f1852b9c06841564b3b3b2221930ac6947bfaca600ae747d82675c50502",
+      "gitBlob": "0f028428387672791d8c11375f2d45b5c5b3f1d8",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/scoped_cache_tests.rs",
+      "bytes": 2198,
+      "sha256": "ac38331d5b05cdef9725eb5d556a77e917ff4512d0ca9584ee2cbb09c7e0060d",
+      "gitBlob": "828e1696982ff356c9edeeb138327d264e60226b",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/shared_feature.rs",
+      "bytes": 2613,
+      "sha256": "fb43fb0195a098825fe4f0d2dddb670777903e2a8b44a227cece3f481d8b49a8",
+      "gitBlob": "3517a4d45ca799198491292e08ea260f9d0543b8",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/shared_feature_tests.rs",
+      "bytes": 1110,
+      "sha256": "62eca609f82f2526d36fbe03aacacc17937d311581befa7c139f6cdd3dec876d",
+      "gitBlob": "956bdf77c7c596d49aa6a8efbdfd74a717827cc2",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/batched_neuron.rs",
+      "bytes": 21508,
+      "sha256": "707a3bd614a61be719732e4a79ed6d524f806dcff76998234a48492c9078e808",
+      "gitBlob": "78645b5277987ead15f31f198bb6ab7bdfe5ee0e",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/batched_neuron_tests.rs",
+      "bytes": 31058,
+      "sha256": "13a03fa37e5fb16f47821e72d839f3e9eb7119cb950d80f8b85a49746d4d3001",
+      "gitBlob": "64af2c50aed85a1be4b1376ea2581a6445347c3a",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+      "bytes": 8076,
+      "sha256": "0da2c08deb274c98683d36f96ce64aa9503514e87005393aef39e252d0fe3e61",
+      "gitBlob": "954fa6c58d1894451a23ca51524d1dc985ff951b",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "bytes": 33251,
+      "sha256": "b9e3b17ad0b17cf8a25c05005ffbc69af16d160f7e0cb26ad1a8c49d083b6f3b",
+      "gitBlob": "32f466ac1a96c1419d147317b176cb2cce05ee25",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_tests.rs",
+      "bytes": 9891,
+      "sha256": "2824b999208fa1327b3afaccc5f24adb48649f41df4f215262bf7967fa9e68ac",
+      "gitBlob": "0d166c6a4c9e167ee7424a810545d5a73491c08b",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/cell_role_qualification_replay.rs",
+      "bytes": 6905,
+      "sha256": "28aef6737de52b1097f2fc2304d2a1c92072ad8288fbe91ed01020a287ac595b",
+      "gitBlob": "5915eb206a07017b2eb8c950ce7207865a252ce8",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/cell_split_automation.rs",
+      "bytes": 78103,
+      "sha256": "e10ea56d758ea5eb3fdb716eae1d6ab154a30e7cc12dc5d4e38680c4e3f5f8fc",
+      "gitBlob": "3cefd4e381f3a215b932ffb1a39e829cc3e40d74",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/cell_split_evaluation.rs",
+      "bytes": 19981,
+      "sha256": "df969f3567f4cc5ea7ae5581615d5788fe87c86e2a780d2c1044acd790cca40a",
+      "gitBlob": "8c4f5e8ae7d1883df1d84f73a7479d4d6e10c726",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/cell_split_ledger_owner_tests.rs",
+      "bytes": 5618,
+      "sha256": "25874b1f8557efbef59c6285054d7272852443b3072fa963621609527ba512d5",
+      "gitBlob": "c898175aa200583717a2679ab5a0da71f09e5b4d",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/cell_split_lifecycle.rs",
+      "bytes": 15477,
+      "sha256": "f81aa44189ae817cfc8371b90876e97688e7d13ebb77c688183a4ac2a6a79f9f",
+      "gitBlob": "64b8b7d3f674f2379744f77ba8e313cf6725d364",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/cell_split_lifecycle_tests.rs",
+      "bytes": 1206,
+      "sha256": "09bbb9de07e48ba78c98808cfa4e1fc70d61eede233e97fb497bc24317fe7078",
+      "gitBlob": "67198619e690945104490b9013c445d1730e7586",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/cell_split_planner.rs",
+      "bytes": 40606,
+      "sha256": "190796f20150dc6677e22f30bc873924b163242b14277f60c1dc20e160e38530",
+      "gitBlob": "55d0ebe072b9b4bb736f0c4423f633e2edc0b536",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/cell_split_resources.rs",
+      "bytes": 4706,
+      "sha256": "eb8503d2a6c0bdba629b7e092cfa7c78a10daf8b32d43cb01f036fa559c7df82",
+      "gitBlob": "1520687fb3c66a9921419be5c4d729355cc7e81c",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/lib.rs",
+      "bytes": 17105,
+      "sha256": "9f87c3263bcf224063fd21ef598bab653e89da514230a0f5e803da21d93d2ebf",
+      "gitBlob": "078a6eca224303d0cb56dd0cb0bf64a0945284a5",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/product_runner.rs",
+      "bytes": 36248,
+      "sha256": "dcad33993541777ad89c249dc095464d62e9a3fdbb64a91b0c33e3c0eedc0e02",
+      "gitBlob": "d3c7ae6f4fede90d5bb9f8efff06113d2a4236c8",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/neuron_runtime.rs",
+      "bytes": 1080,
+      "sha256": "df6be6187e8e5275f0e424dcca73290b9ba604e29c9536b9aa261c8d6abf28c8",
+      "gitBlob": "8f10e680fb7882ab1e1b45ea621a6a6df7d683ed",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/neuron_runtime_tests.rs",
+      "bytes": 7742,
+      "sha256": "fe001abfefdfd87aff61a9157fb505f59f1148c30e7282ac82a9a785004785d0",
+      "gitBlob": "e34441c5fd79405660deee3d745d9deea30ca3a8",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/cell_split.rs",
+      "bytes": 33311,
+      "sha256": "440efbea521b29029e29cebf5fe335ae662166677240ed210498b24a5a293364",
+      "gitBlob": "7629ba1f3bd665a58e5ea30e8e83989a100efd67",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/cell_split_tests.rs",
+      "bytes": 12503,
+      "sha256": "d769efdd2028daf72246f5cf0a978119b76161cea6b8e54352982e79cdd92c27",
+      "gitBlob": "40705398d669705c9369b2b5eadad14bb82b231a",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/decision_owner.rs",
+      "bytes": 44545,
+      "sha256": "c0a03758fe4435c694c9da9705e4fe65d2dfb0c4520f9d62529b7fe995d68930",
+      "gitBlob": "8518be0fd5f58674eabc7956c5e5e8baa9e6a332",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/durable_definition.rs",
+      "bytes": 24723,
+      "sha256": "ebac8cd4fd0913b6331ca70df1518ebc1d776537ec486300580aaafa09da23ff",
+      "gitBlob": "5f8b9d1b7d3218ede0e815f2962bb0d1546514a9",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/durable_state.rs",
+      "bytes": 22257,
+      "sha256": "9969013a916e967dbd627cd3ba031a4a58ad08a978726a18877c5ba59a1c64b7",
+      "gitBlob": "2407d7cd8597552b90134ff788f9cb6d2b69401a",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/learned_owner.rs",
+      "bytes": 18867,
+      "sha256": "8adb01ed660c3baf1a3f89bbb1201992a675a9d4fe11ebef81507b8fa75bab90",
+      "gitBlob": "36f876ae31281f86cb50f32f886875d52af5afe9",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/lib.rs",
+      "bytes": 11769,
+      "sha256": "0ffd72ab94294e9dcde714aa1631b3f304812554ccf5e57ad2c8dcfd24db300a",
+      "gitBlob": "29e0eb39dbfe570f6c8ea24f41cf593689d30c8f",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/memory_read.rs",
+      "bytes": 43831,
+      "sha256": "11817f3821ab1ca500a7c0502460bf52ca30dc8b8a40944230863871e2c5877d",
+      "gitBlob": "0a02ae27c10aebff1d3cf6ce51522468916c7391",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/memory_read_cas.rs",
+      "bytes": 9749,
+      "sha256": "750166c77b7eb0129c7c171cc3a37fcd3941113d9a6b973fe7cbc096190194d1",
+      "gitBlob": "43ba043dccb5bd2f8b10eb6b8eba20d74f1fecee",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/memory_read_cas_tests.rs",
+      "bytes": 7402,
+      "sha256": "77f6d19c5115b6a28140899e3e76425783c80e61563e174ee47951cc716864aa",
+      "gitBlob": "ad39ba580e2e25f793f197c2a54366b235e45f42",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/memory_read_qualification.rs",
+      "bytes": 19639,
+      "sha256": "3997b7fc33eefd10e4821d9546a2c7f3a15706d91aca50057e37483c13ab9fdc",
+      "gitBlob": "3c76c585b950006e0d15acdea129493d28b336a6",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/memory_read_qualification_tests.rs",
+      "bytes": 10728,
+      "sha256": "a431fa6a00a6a59421498b65e39f7022d724f46d072f42b5ec925da2ed9f97c3",
+      "gitBlob": "dd378779f730b8d9507b98ac33d3aed13a5f3f31",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/plasticity_owner.rs",
+      "bytes": 26579,
+      "sha256": "2d07dc0c53a871bda9c09070ac04407cc270abcf60ff7d6ef9a68189ec1b54f9",
+      "gitBlob": "e895f367f469515a2cb70c50209d927c3a2aa331",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/plasticity_owner_tests.rs",
+      "bytes": 7935,
+      "sha256": "14e1568624c6652c21c8b1832a90e21785d5625c97f73e8e1410ed4d65c61aea",
+      "gitBlob": "2a437f2abc70917111327642d7879c9bd7b6efe2",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/production_owner.rs",
+      "bytes": 66167,
+      "sha256": "635573ef8f308728d1bf5c4e6ee2d8ac6171aa1334fbfd311c2e8a427a3b7678",
+      "gitBlob": "d0a14e56d55cf103fe80ad6b04490174ab35b84b",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/qualification_owner.rs",
+      "bytes": 25819,
+      "sha256": "9a722e08c211eba17bd3cf44062acd56c7c968f9c834b99095a2667e17db6e06",
+      "gitBlob": "6bbeadaecfdb9307cc9e27d0a9600fdacd4eafdc",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/qualification_owner_tests.rs",
+      "bytes": 10367,
+      "sha256": "d17f640ed35fdbdb0bd98e54b35f447f370b58e001533fe1314007a2f4f79d87",
+      "gitBlob": "e0622f2733751e54219dbadb3924117ff7acfb03",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/typed_role.rs",
+      "bytes": 42272,
+      "sha256": "a9ea6fd177470ff05ae70a0da7d8dc445212fb9597fd2a20f580a1208b33be3c",
+      "gitBlob": "a742de44871bb8d12dce61b5f838128803640533",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/cell_split.rs",
+      "bytes": 21896,
+      "sha256": "63c418291074b3cab6c528b03eccb37812a71472723577883756045dc390f5e2",
+      "gitBlob": "4e4218467656137cd32072bb48196f373028dc87",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/cell_split_tests.rs",
+      "bytes": 4769,
+      "sha256": "b1c6e2dc70111cb712aa8de6ece6790529489f81b2d16bba267d8db2643c8ce9",
+      "gitBlob": "24f56357adea83a62b280118781319e74aee8c05",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/lib.rs",
+      "bytes": 7315,
+      "sha256": "aee9da01d9ed8fed767020c028ba79f947331f7bf659bfb82e76bd7b44e451e7",
+      "gitBlob": "baf1bb53a00e8ad24721404c8bd82ad4e9c576e5",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "bytes": 4398,
+      "sha256": "8d491b945cfb404b2ba039b28e1781bca2ae8182ad82c6811533f246f1d0051c",
+      "gitBlob": "3cb568979931a3e697f236adf89b644b02531452",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/snapshot_ref.rs",
+      "bytes": 161,
+      "sha256": "97bef876c54c96a458838cd445fcbaf5e80cb5ff99af54046426ac1d4e9a9865",
+      "gitBlob": "1a6f2242df36980c643dfef3be1d789c0974a1c9",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_split.rs",
+      "bytes": 14673,
+      "sha256": "eda30b8e6d2f04fbbcc91edb700329650d9bbed78f6232351d50a14dea444fa2",
+      "gitBlob": "34caf6193f62fd255a60328c512811500c10141b",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_split_tests.rs",
+      "bytes": 5597,
+      "sha256": "49a71bfdd0c240b935f3367a089fd7017b02613284460d897065ed0fbf1521fd",
+      "gitBlob": "a76578ab3ecaa21b24547aca6334937e5db67bc8",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_state_migration.rs",
+      "bytes": 22931,
+      "sha256": "a58bf2a1995f04294b8f3c404bd9cfc64dd15ce49094827f7f88d79f3cd3f484",
+      "gitBlob": "9ae7f8370af4cde27ddb727514e271cf9cd57d14",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_state_migration_tests.rs",
+      "bytes": 2301,
+      "sha256": "3651f793944a39d87e9633829cdb0a63e8a05c2ca66ec5a7209261a2a433e6af",
+      "gitBlob": "8c3323046091c63b5dfbfa198a8ab9f8ff0228eb",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/inference_control_tests.rs",
+      "bytes": 4829,
+      "sha256": "982afae15e6b479471db5af5784fa12a69982f061ce9dfa210081418d0a28ea5",
+      "gitBlob": "f05e2ad503b003b96892c2e31bbea6071a9be592",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "bytes": 10718,
+      "sha256": "9ec68705c1908819fec2c04c138e718d02272654367e912dd9cbce08f26a0dbb",
+      "gitBlob": "6e82776eba7708206a382236947a2ab3be901f50",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/ndu_stage.rs",
+      "bytes": 2560,
+      "sha256": "b537752ce1e204f4173ef57143cb84e7b46c4efff482e80dd3798ec61f2ca11f",
+      "gitBlob": "f2bac54a61f437ba8625c49db35a65f119147282",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/ndu_stage_tests.rs",
+      "bytes": 2297,
+      "sha256": "2fdf86a662e9e872e54e511765ad898ccc24c847b4a676bf9032a3e6e65db272",
+      "gitBlob": "4293d46b095a35de5b635719bd00c73e3c07b7d7",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/population_v2.rs",
+      "bytes": 23060,
+      "sha256": "4de48f0e64773ec209602eb355a78ab153bc2488beeb75d2818e6d6355e0f774",
+      "gitBlob": "a0566228a2b441ea1e4f708f9ae613e942820987",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/population_v2_tests.rs",
+      "bytes": 5669,
+      "sha256": "b42e300bab7270920c638a20428e9c6e0c77b655c2330ec7c7a6b334576a5234",
+      "gitBlob": "028bccd070ab4c9862cf6b35f83596043098692d",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime.rs",
+      "bytes": 19868,
+      "sha256": "f9231962cc8c1691228922944043cc9db1e7f7ee54c41a733169b363344295b9",
+      "gitBlob": "3106dda4cb3307d03b8675a46783e41be986702b",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/sparse.rs",
+      "bytes": 17129,
+      "sha256": "ff78ff9f70663d25b015ceee87cc081b980c5cefc9139857a5f7bf1b707e905a",
+      "gitBlob": "587aeb874a7a0919188a08704560c92e86f909ff",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/sparse_tests.rs",
+      "bytes": 16493,
+      "sha256": "6c3a9ff9b723d4420333423c8ea0b44fb74eff9dda7e77bcd73dd2e74b4b26f7",
+      "gitBlob": "cc40f5e85d75a4a68c72bacc8d35ff401d8c69b9",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_target_host.rs",
+      "bytes": 12059,
+      "sha256": "5990c2144e171adf3a1c08a95e6d4a547b18123c7ab62bf69c11bf71da9c96d6",
+      "gitBlob": "fcfc4af92a4e4c64231e6a30f3d42ef65e740b79",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_target_host_evidence.rs",
+      "bytes": 35271,
+      "sha256": "9e723de63a1e54a662870a455bf238bbfb788d9945eef23de3b19598ee8f7c2d",
+      "gitBlob": "e3ef903bba44e7f85df7bca3e18e380f12b72ced",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_target_host_evidence_tests.rs",
+      "bytes": 12879,
+      "sha256": "622d001fc7c27338c2586df5a6bd8107726ebefa9e1a2b6e729adfec74921f64",
+      "gitBlob": "f58ef76a207f40c1511805ff1b50c582228c1c5c",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_target_host_runtime.rs",
+      "bytes": 34984,
+      "sha256": "31335055c1f3ebf5a92b32c2e6ef754432d27058035c83e33230f9a1a2e7b358",
+      "gitBlob": "f5b0d3e8909d8718a648ca37257d167c42588a16",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_target_host_runtime_tests.rs",
+      "bytes": 23165,
+      "sha256": "339f7bf95e7d658fbccdcebb3ac93a0424987978ff0f0dd69fb7119ab3a4c751",
+      "gitBlob": "7049db30732df014c7eec43f095539411faa9798",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_target_host_tests.rs",
+      "bytes": 3381,
+      "sha256": "0cb3fae13989bc5897ebd71b10df54958d46af4b4e52b0e1d62231d43cdda692",
+      "gitBlob": "da0a55f729c0e605d74a58e561a054ba55fd5911",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/lib.rs",
+      "bytes": 18298,
+      "sha256": "3ecd97532f1d494865fa57ce7715edb386a7fb588385a59b527109826fac8122",
+      "gitBlob": "dbee03f764f69aef30da04933320114b400c8981",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/main.rs",
+      "bytes": 8084,
+      "sha256": "cf949d20daab1ff462053acfacd5918dc3d231fb22250595dfb102e3decc0efc",
+      "gitBlob": "3d4efa814b65769f2559fb87f5c2e0ed2f966ee3",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/cell_split.rs",
+      "bytes": 4377,
+      "sha256": "63d3c4a5215a8fd95ca3e23a6bafa750dfe666f9e47fc14d3b9c8f02f47564ae",
+      "gitBlob": "e4485b9a76dc18b00cf79de3624c062bae9bc33e",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/cell_split_tests.rs",
+      "bytes": 8145,
+      "sha256": "211e09f06d92b23c4343488206a74ffa75b781d8f5638ad9cc65bab81df22e20",
+      "gitBlob": "79ada588b62afbc6169286a0eb8c7ca4205cef8e",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/lib.rs",
+      "bytes": 6449,
+      "sha256": "80545aac75a36079686a8d4d1f3e3a5fc369715e727124718fcaf7dfa0b5afbf",
+      "gitBlob": "50516051ae3e9f929d1b6e83e3b7be6632b353a7",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/cell_role.rs",
+      "bytes": 22066,
+      "sha256": "1cd6012462b3db51e208d62a03dc47b7e9160c4712d9ef1939ace0d01998047f",
+      "gitBlob": "c7b9eda8f4396bd00eae678382db783664116447",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/cell_split.rs",
+      "bytes": 30532,
+      "sha256": "fc86aad037bc4ed2beea848304621ace1269007af8c7078523972d189f0ea908",
+      "gitBlob": "37957f44b39194122c14d5d3f0255bba413f5ecd",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/cell_split_tests.rs",
+      "bytes": 9994,
+      "sha256": "facf53bf409f2c019dc33fa245f84a98b6c11208fa9a017255421dc534abbaba",
+      "gitBlob": "6c3afea0120945ba2c6e495f657140b41636e4d8",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/latency.rs",
+      "bytes": 3618,
+      "sha256": "37a3698e0cdc220d55b3d22af473684a4a12a6df7a1951c9974c12cdfbc176de",
+      "gitBlob": "a621cdbcd9f9e7acef66cac7b7a80b004d0eac5c",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/latency_tests.rs",
+      "bytes": 1002,
+      "sha256": "48bee388ee7db5139ba5e6d7ad7ee541c6ec7548b4f17017134e4b7bc35c656d",
+      "gitBlob": "63633510bbdf3df265b72545808281a564ba9c2a",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/lib.rs",
+      "bytes": 4697,
+      "sha256": "a82f356b1a1e78968b913bb28f061146f48682823a81872b2b5d28eaf8bacb7b",
+      "gitBlob": "de319bc24808739ffce12a13ef0bb6f4abe0c810",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/metric_sink.rs",
+      "bytes": 1158,
+      "sha256": "d0ce49fbae111b4ca0f34d48bbc7893afce01d3768f67c4b9a0412e4aef77346",
+      "gitBlob": "1d65b49ec93e116a91bc6716ecba502818fb2849",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/ndu_snapshot_ref.rs",
+      "bytes": 2318,
+      "sha256": "46e810eef4486d160336dc5e529c47b344ff122de531b44174c78f51549a6e00",
+      "gitBlob": "00cd1a8a5db0df6dafaf3d13d9427434ae8be8d8",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/ndu_snapshot_ref_tests.rs",
+      "bytes": 1580,
+      "sha256": "5a800d1e67614300750bbbeefffc66f03eeee367c4e686fda55cc54fbfc0aee8",
+      "gitBlob": "be03a21e29d9273edb305cf0b334ee3ded7430e3",
+      "gitMode": "100644",
+      "originalCommit": "1bd36a1fae0a2351de113d63bfcdf433e79590fe",
+      "retentionReason": "inactive-historical-signed-native-inference-batch"
+    },
+    {
+      "originalCommit": "4f341a93bd3c085a4229e1054831c16d0fd206ea",
+      "path": "codex-rs/hepta-cell-roles/src/control_owner.rs",
+      "gitMode": "100644",
+      "gitBlob": "ce68b2ce8dfdffc0ccf4cbcece52c80cd199fdb3",
+      "bytes": 54135,
+      "sha256": "3a5b18fd62350e854581d12b1f1468bf99f8de57914f414f003847f0e2cd8311",
+      "retentionReason": "inactive-historical-cell-retirement-wal-and-lanes"
+    },
+    {
+      "originalCommit": "4f341a93bd3c085a4229e1054831c16d0fd206ea",
+      "path": "codex-rs/hepta-cell-roles/src/control_wal.rs",
+      "gitMode": "100644",
+      "gitBlob": "b604f250d677f7fbc0290471c2f61fd5682588a4",
+      "bytes": 29423,
+      "sha256": "cdf798448923ad660c9d577f123157532de84cc3df03a7431ae73ce52b7ee52e",
+      "retentionReason": "inactive-historical-cell-retirement-wal-and-lanes"
+    },
+    {
+      "originalCommit": "4f341a93bd3c085a4229e1054831c16d0fd206ea",
+      "path": "codex-rs/hepta-contracts/src/final_use.rs",
+      "gitMode": "100644",
+      "gitBlob": "ca7650e5fcacff08b1d19c39430266987f0a92cc",
+      "bytes": 40468,
+      "sha256": "301482eec07c5f7870caad4a69d7b7110cb1551c82f0a6639c04305d226a2e7c",
+      "retentionReason": "inactive-historical-cell-retirement-wal-and-lanes"
+    },
+    {
+      "originalCommit": "4f341a93bd3c085a4229e1054831c16d0fd206ea",
+      "path": "codex-rs/hepta-contracts/src/final_use_tests.rs",
+      "gitMode": "100644",
+      "gitBlob": "ab3e1c35026d3a7ffe90b145ac256ef633916c67",
+      "bytes": 33717,
+      "sha256": "86e7f4bc6b242da77624944b94a45d5f704667fa3626f365df8203e22cf0d853",
+      "retentionReason": "inactive-historical-cell-retirement-wal-and-lanes"
+    },
+    {
+      "originalCommit": "4f341a93bd3c085a4229e1054831c16d0fd206ea",
+      "path": "codex-rs/hepta-infer-core/src/microbatch.rs",
+      "gitMode": "100644",
+      "gitBlob": "a1d1e0748967e81a62961c7ac31262c70129f659",
+      "bytes": 16479,
+      "sha256": "736913a05b076a9570df104d701a1fdf461c78c0d6226e29818bfb543ace128d",
+      "retentionReason": "inactive-historical-cell-retirement-wal-and-lanes"
+    },
+    {
+      "originalCommit": "4f341a93bd3c085a4229e1054831c16d0fd206ea",
+      "path": "codex-rs/hepta-infer-core/src/microbatch_tests.rs",
+      "gitMode": "100644",
+      "gitBlob": "40d5fac75565f8e38d20e54b78f2bf4497dd6c0b",
+      "bytes": 9341,
+      "sha256": "25b3aa08838633be4e6f58e0a7abf78bdd76033206fcb6b3b5e70dc2327a3a18",
+      "retentionReason": "inactive-historical-cell-retirement-wal-and-lanes"
+    },
+    {
+      "originalCommit": "4f341a93bd3c085a4229e1054831c16d0fd206ea",
+      "path": "codex-rs/hepta-infer-worker-host/src/batched_neuron.rs",
+      "gitMode": "100644",
+      "gitBlob": "34f5fb943836207edc7f49bc809a1abed9f2b212",
+      "bytes": 21601,
+      "sha256": "c8ff0a71877b7568cf3b58f157e743c0c89844487de8399b3218a668dad03333",
+      "retentionReason": "inactive-historical-cell-retirement-wal-and-lanes"
+    },
+    {
+      "originalCommit": "4f341a93bd3c085a4229e1054831c16d0fd206ea",
+      "path": "codex-rs/hepta-infer-worker-host/src/batched_neuron_tests.rs",
+      "gitMode": "100644",
+      "gitBlob": "989c798b70d029e86a989ee768849f5288aa8136",
+      "bytes": 31396,
+      "sha256": "4b3166a792444f8191c61fc94f8ad041e0df0887921cf1d17a9f6f30f50aa279",
+      "retentionReason": "inactive-historical-cell-retirement-wal-and-lanes"
+    },
+    {
+      "originalCommit": "4f341a93bd3c085a4229e1054831c16d0fd206ea",
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "gitMode": "100644",
+      "gitBlob": "cf480ccfe89dcd5337eb7de19251f540ce5ba80d",
+      "bytes": 35166,
+      "sha256": "a66ecfb6a6978e4d647b6fb2f410f1048a6d60af65b15a6ce6a7af9c4678087b",
+      "retentionReason": "inactive-historical-cell-retirement-wal-and-lanes"
+    },
+    {
+      "originalCommit": "4f341a93bd3c085a4229e1054831c16d0fd206ea",
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_tests.rs",
+      "gitMode": "100644",
+      "gitBlob": "08cff22772f70ca7b4f047efa95612afc0837011",
+      "bytes": 14243,
+      "sha256": "6cff0c40652894a5a7370325cd95339354414e1b961ab5ebadebd5dd3a798086",
+      "retentionReason": "inactive-historical-cell-retirement-wal-and-lanes"
+    },
+    {
+      "originalCommit": "4f341a93bd3c085a4229e1054831c16d0fd206ea",
+      "path": "codex-rs/hepta-intelligence-eval/src/cell_split_automation.rs",
+      "gitMode": "100644",
+      "gitBlob": "ef4738b59ee3725cf5a9d538ccd509c11bf97721",
+      "bytes": 95865,
+      "sha256": "f54871dd2ada0820f755b8a97abcfc69b72e00538043cc178581a3323e0cdaa9",
+      "retentionReason": "inactive-historical-cell-retirement-wal-and-lanes"
+    },
+    {
+      "originalCommit": "4f341a93bd3c085a4229e1054831c16d0fd206ea",
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_execution_owner.rs",
+      "gitMode": "100644",
+      "gitBlob": "7aefd8e6734b23c8b0cb58b97a446801ed87dfd7",
+      "bytes": 19216,
+      "sha256": "0a9936fbb00f8345b038dff2a983e77d3d03392015ed301c66ad74fef7e17438",
+      "retentionReason": "inactive-historical-cell-retirement-wal-and-lanes"
+    },
+    {
+      "originalCommit": "4f341a93bd3c085a4229e1054831c16d0fd206ea",
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_execution_owner_tests.rs",
+      "gitMode": "100644",
+      "gitBlob": "fb79930fbdee33b459df84dfee14b53c0c3a1d2b",
+      "bytes": 11243,
+      "sha256": "f4c0fe1726ff26f6e706bd850644f24dae2cee56ecc7ac963bd5ce766290b7c6",
+      "retentionReason": "inactive-historical-cell-retirement-wal-and-lanes"
+    },
+    {
+      "originalCommit": "4f341a93bd3c085a4229e1054831c16d0fd206ea",
+      "path": "codex-rs/hepta-operator-acceptance/src/lib.rs",
+      "gitMode": "100644",
+      "gitBlob": "ab15e3dacc7242845e9435c681a79c1b8d699fa8",
+      "bytes": 18907,
+      "sha256": "0deb28fb7d8cdbd1d8e2bee8d8c3a08f9f78c50e8eefb01dd65783c6a2b15d6d",
+      "retentionReason": "inactive-historical-cell-retirement-wal-and-lanes"
+    },
+    {
+      "originalCommit": "81560c47ac501721f233ddd668322d2319e53ccb",
+      "path": "codex-rs/hepta-fleet/src/authority_port.rs",
+      "gitMode": "100644",
+      "gitBlob": "b7bdbc354e8f28ccbaebd37b25deb36897734f11",
+      "bytes": 10248,
+      "sha256": "b7406e88b5e70cdd12ff0c8b33b5a91079f314d5121c08f5cc46c313c52d8a47",
+      "retentionReason": "inactive-historical-cell-retirement-wal-and-lanes"
+    },
+    {
+      "originalCommit": "81560c47ac501721f233ddd668322d2319e53ccb",
+      "path": "codex-rs/hepta-infer-worker-host/src/batched_neuron_tests.rs",
+      "gitMode": "100644",
+      "gitBlob": "c80836ba17e786597ae9576e7f9928a619485fee",
+      "bytes": 11107,
+      "sha256": "c9f11121d7e086ef77506cee62daa3636f5dd9016eb12ab35bc18441103d1501",
+      "retentionReason": "inactive-historical-cell-retirement-wal-and-lanes"
+    },
+    {
+      "originalCommit": "d6c69adc5751568367f11e217f2028faaf76fcdd",
+      "path": "codex-rs/Cargo.lock",
+      "gitMode": "100644",
+      "gitBlob": "8a8e52a9e737e0a78c8acc54e83fd497336b1ca3",
+      "bytes": 418653,
+      "sha256": "44c32f578c1862d338550be8829a22fdf08efe8a11c39f9dd19acc39b3ff68ea",
+      "retentionReason": "inactive-historical-four-owner-cell-finalization-and-projection"
+    },
+    {
+      "originalCommit": "d6c69adc5751568367f11e217f2028faaf76fcdd",
+      "path": "codex-rs/hepta-contracts/src/final_use_store.rs",
+      "gitMode": "100644",
+      "gitBlob": "094f1693bdd162a18a037c0b727e98bb23b18268",
+      "bytes": 17922,
+      "sha256": "db625a337669f84d615905b5723dd526dbb42246f45cc384278b64bbbd3e257f",
+      "retentionReason": "inactive-historical-four-owner-cell-finalization-and-projection"
+    },
+    {
+      "originalCommit": "d6c69adc5751568367f11e217f2028faaf76fcdd",
+      "path": "codex-rs/hepta-contracts/src/final_use_tests.rs",
+      "gitMode": "100644",
+      "gitBlob": "63ff6f5a144bde9027402f69eb41cd27a5f5ada7",
+      "bytes": 33664,
+      "sha256": "c2c712c11337915fc8ee3bbc8038fe1ab5423cb97d7caff5f007cbd22ab9da2c",
+      "retentionReason": "inactive-historical-four-owner-cell-finalization-and-projection"
+    },
+    {
+      "originalCommit": "d6c69adc5751568367f11e217f2028faaf76fcdd",
+      "path": "codex-rs/hepta-neuron/src/cell_state_migration.rs",
+      "gitMode": "100644",
+      "gitBlob": "eb9f6a410659523c4d15800e0b8ca532df2b9da2",
+      "bytes": 23470,
+      "sha256": "d9b2f3e60e9387cf93c1e86d77486a867355118e3cd28f644f1d45c10ced30aa",
+      "retentionReason": "inactive-historical-four-owner-cell-finalization-and-projection"
+    },
+    {
+      "originalCommit": "d6c69adc5751568367f11e217f2028faaf76fcdd",
+      "path": "codex-rs/hepta-operator-acceptance/BUILD.bazel",
+      "gitMode": "100644",
+      "gitBlob": "a9c57cce5324a10875428eab880041f330a22ed6",
+      "bytes": 1715,
+      "sha256": "4ba0dde8b759967958bd261486c5ab75b473874cf8f655a88eb0afdaed297bf5",
+      "retentionReason": "inactive-historical-four-owner-cell-finalization-and-projection"
+    },
+    {
+      "originalCommit": "d6c69adc5751568367f11e217f2028faaf76fcdd",
+      "path": "codex-rs/hepta-operator-acceptance/Cargo.toml",
+      "gitMode": "100644",
+      "gitBlob": "23e870b0e903d97af06f1302c133757e132700db",
+      "bytes": 959,
+      "sha256": "7f268afdbdde795228cd21c69645f7d03f93dcad5d45a557ad978b8468ecd525",
+      "retentionReason": "inactive-historical-four-owner-cell-finalization-and-projection"
+    },
+    {
+      "originalCommit": "d6c69adc5751568367f11e217f2028faaf76fcdd",
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_artifact_cas.rs",
+      "gitMode": "100644",
+      "gitBlob": "4894e19bebbc1b69acfb0dc7d233156969205743",
+      "bytes": 14329,
+      "sha256": "91fa46d13c48f4e9a3f91dd976f3654cdbc3615112712f42b9b093cafefedb8c",
+      "retentionReason": "inactive-historical-four-owner-cell-finalization-and-projection"
+    },
+    {
+      "originalCommit": "d6c69adc5751568367f11e217f2028faaf76fcdd",
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_artifact_cas_tests.rs",
+      "gitMode": "100644",
+      "gitBlob": "6ef3ce8ed8c57b56c204579ca783b9d10240e6b4",
+      "bytes": 14309,
+      "sha256": "7870f61417eb3c42d7b4f09ff2fb105a8abe81e2242ddc8ec79ae1528b739cdf",
+      "retentionReason": "inactive-historical-four-owner-cell-finalization-and-projection"
+    },
+    {
+      "originalCommit": "d6c69adc5751568367f11e217f2028faaf76fcdd",
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_child_state_cas.rs",
+      "gitMode": "100644",
+      "gitBlob": "e0c5c3e193937f2979ca0ba836991faab895ac56",
+      "bytes": 20141,
+      "sha256": "790a79f0a4ee8b79eb9a96ce8563bf2cd57e3a3c5dab81d6678d4fa3e20c995d",
+      "retentionReason": "inactive-historical-four-owner-cell-finalization-and-projection"
+    },
+    {
+      "originalCommit": "d6c69adc5751568367f11e217f2028faaf76fcdd",
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_child_state_cas_tests.rs",
+      "gitMode": "100644",
+      "gitBlob": "ea1b576b48c4b526dace3ddeb5885b8a0b0ec061",
+      "bytes": 28673,
+      "sha256": "b6c5e44848c8f17aa97b210b023f74a6a9996ca48e55480605f2915ef577c587",
+      "retentionReason": "inactive-historical-four-owner-cell-finalization-and-projection"
+    },
+    {
+      "originalCommit": "d6c69adc5751568367f11e217f2028faaf76fcdd",
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_cns_cutover.rs",
+      "gitMode": "100644",
+      "gitBlob": "8b699e339ccf6d6369955902260b1ff25d4c4049",
+      "bytes": 15361,
+      "sha256": "3290d320711e7616855a1a5c3fcd17a4fd86e1285e45290f0531547f6843e8bb",
+      "retentionReason": "inactive-historical-four-owner-cell-finalization-and-projection"
+    },
+    {
+      "originalCommit": "d6c69adc5751568367f11e217f2028faaf76fcdd",
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_cns_cutover_tests.rs",
+      "gitMode": "100644",
+      "gitBlob": "b1120f9d44908b73c8ed9155bf54b7a315e30ff4",
+      "bytes": 17756,
+      "sha256": "2367e732ae0d1b78a0b5448faf582f13b9349588d01ab7651a6487d82f0d1f6f",
+      "retentionReason": "inactive-historical-four-owner-cell-finalization-and-projection"
+    },
+    {
+      "originalCommit": "d6c69adc5751568367f11e217f2028faaf76fcdd",
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_effect_rpc.rs",
+      "gitMode": "100644",
+      "gitBlob": "474bf42f6e4f31da5273194d92c6bf0f9c860de4",
+      "bytes": 18301,
+      "sha256": "21a6c1b9ad2c7bf858cfbcd435d93477a22531dcd38ab8756c32d53b5570816e",
+      "retentionReason": "inactive-historical-four-owner-cell-finalization-and-projection"
+    },
+    {
+      "originalCommit": "d6c69adc5751568367f11e217f2028faaf76fcdd",
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_effect_service.rs",
+      "gitMode": "100644",
+      "gitBlob": "697a20ef475e66ff317af8ee110047c521d72e91",
+      "bytes": 11124,
+      "sha256": "a7e490d9e5032ce9ddabcc8e95409866243a6ca0415a490b26841d3ebc3f4108",
+      "retentionReason": "inactive-historical-four-owner-cell-finalization-and-projection"
+    },
+    {
+      "originalCommit": "d6c69adc5751568367f11e217f2028faaf76fcdd",
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_effect_service_tests.rs",
+      "gitMode": "100644",
+      "gitBlob": "6fbd0e604ddbac6638dff1069cc687b4da588113",
+      "bytes": 12974,
+      "sha256": "641876aebb97c0cb309fe2bc7993e6d9cee94b7c318ca58d9a18bf6f4d4e1071",
+      "retentionReason": "inactive-historical-four-owner-cell-finalization-and-projection"
+    },
+    {
+      "originalCommit": "d6c69adc5751568367f11e217f2028faaf76fcdd",
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_execution_owner.rs",
+      "gitMode": "100644",
+      "gitBlob": "3438ff341f279a51582953e334bac87cd99fe722",
+      "bytes": 23001,
+      "sha256": "03fa9ed583f7cd5685d965c812e75d6d9928fef7df8ff20f6a2d3ddc6de01a82",
+      "retentionReason": "inactive-historical-four-owner-cell-finalization-and-projection"
+    },
+    {
+      "originalCommit": "d6c69adc5751568367f11e217f2028faaf76fcdd",
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_execution_owner_tests.rs",
+      "gitMode": "100644",
+      "gitBlob": "e0bd2c55cdcf9f0b66850ee2d16878e6d75d0cc3",
+      "bytes": 14557,
+      "sha256": "34efcdadc2ae0b8aadfa96e7583956f69102d8e76f82713c69aea4d4829394f1",
+      "retentionReason": "inactive-historical-four-owner-cell-finalization-and-projection"
+    },
+    {
+      "originalCommit": "d6c69adc5751568367f11e217f2028faaf76fcdd",
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_supervisor_fence.rs",
+      "gitMode": "100644",
+      "gitBlob": "3be87ff6e1b04bf4bdb042d829597994a83d482c",
+      "bytes": 14543,
+      "sha256": "3a06a2bec9de9a02497f2935febb60ef09cf02dad3b8f16feaae7e372e588253",
+      "retentionReason": "inactive-historical-four-owner-cell-finalization-and-projection"
+    },
+    {
+      "originalCommit": "d6c69adc5751568367f11e217f2028faaf76fcdd",
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_supervisor_fence_tests.rs",
+      "gitMode": "100644",
+      "gitBlob": "fe411066190c50412cbf34f268e7ca9acb31e560",
+      "bytes": 17206,
+      "sha256": "11ced761203e4792a18a2dbe5641a270dc8d6119c9a68586656b74de143ad6c6",
+      "retentionReason": "inactive-historical-four-owner-cell-finalization-and-projection"
+    },
+    {
+      "originalCommit": "d6c69adc5751568367f11e217f2028faaf76fcdd",
+      "path": "codex-rs/hepta-operator-acceptance/src/lib.rs",
+      "gitMode": "100644",
+      "gitBlob": "dcd666b9fac6cff7ba8eac9703ea1849c64ba830",
+      "bytes": 21619,
+      "sha256": "df411ae64d083ccdf06b4dafdfe979e9a31731fbc6dec00922058ba714e54bf0",
+      "retentionReason": "inactive-historical-four-owner-cell-finalization-and-projection"
+    },
+    {
+      "originalCommit": "d6c69adc5751568367f11e217f2028faaf76fcdd",
+      "path": "codex-rs/hepta-supervisor/src/cell_split_finalization.rs",
+      "gitMode": "100644",
+      "gitBlob": "f33bd1cdc8bd6b7dd6c60d791571d7b363c1d134",
+      "bytes": 9382,
+      "sha256": "3a00d7e71576887c8b09c0426fcfbc75cdecbdc818e7e82c5e85116c9bcf43f0",
+      "retentionReason": "inactive-historical-four-owner-cell-finalization-and-projection"
+    },
+    {
+      "originalCommit": "d6c69adc5751568367f11e217f2028faaf76fcdd",
+      "path": "codex-rs/hepta-supervisor/src/cell_split_finalization_tests.rs",
+      "gitMode": "100644",
+      "gitBlob": "94aacf55ced24e3a3efd9cfc61b01019362374b0",
+      "bytes": 14314,
+      "sha256": "ba4e6a7b32c6e0d9d7bd84e63f7fa65bb15de5bc59636d370ff0685ef7f16c18",
+      "retentionReason": "inactive-historical-four-owner-cell-finalization-and-projection"
+    },
+    {
+      "originalCommit": "d6c69adc5751568367f11e217f2028faaf76fcdd",
+      "path": "codex-rs/hepta-supervisor/src/lib.rs",
+      "gitMode": "100644",
+      "gitBlob": "5707e8241569f727c5a56494cc2223a0c695ca8c",
+      "bytes": 7967,
+      "sha256": "0f1ede769b4a4ca6d17b4199747c6f96e2cdea8615f90d878014d503056ea50c",
+      "retentionReason": "inactive-historical-four-owner-cell-finalization-and-projection"
+    },
+    {
+      "originalCommit": "d6c69adc5751568367f11e217f2028faaf76fcdd",
+      "path": "codex-rs/hepta-supervisor/src/writer_handoff.rs",
+      "gitMode": "100644",
+      "gitBlob": "2e87867027b2a66031002357904674279bd8283c",
+      "bytes": 33754,
+      "sha256": "7abe3f9c8911f166569e24048302d7e053defc7c2b9fa40617347504081ede32",
+      "retentionReason": "inactive-historical-four-owner-cell-finalization-and-projection"
+    }
+  ],
+  "sourceArchives": [
+    {
+      "originalCommit": "6ea407ed0aba18014090871cf0040377356dd1ea",
+      "archive": "ndu-joint-6ea407ed0aba-sources.tar.gz",
+      "sha256": "26fcf1b8bdd3cfef47534c8fc1e091fffd713c0338b9575015df8c11bddde300",
+      "bytes": 35812,
+      "disposition": "historical-research-only-no-production-admission",
+      "reproduction": "After extracting into an empty directory on Linux, run rustc --edition 2024 --test src/bin/hepta-joint-propose.rs -o joint-tests && ./joint-tests with Rust 1.96.0.",
+      "files": [
+        {
+          "originalPath": "codex-rs/hepta-infer-worker-host/src/bin/hepta-joint-propose.rs",
+          "archivePath": "src/bin/hepta-joint-propose.rs",
+          "bytes": 1732,
+          "sha256": "b11f8bb5c97f085ae6fd6a22c66c3ee1139cdf1f36c28a0b591eee02d28ce1bb",
+          "gitBlob": "840bb20ba639be8935cb5c3818e3a86adba0127b",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-infer-worker-host/src/joint_generation/bridge_state.rs",
+          "archivePath": "src/joint_generation/bridge_state.rs",
+          "bytes": 4820,
+          "sha256": "0dfcd14b8318589a4b4877055e032eeea55fc40f050522ddacb29a66ee068e4e",
+          "gitBlob": "f7c9af197e4947d8d089fa3d85cbbee195b91680",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-infer-worker-host/src/joint_generation/codec.rs",
+          "archivePath": "src/joint_generation/codec.rs",
+          "bytes": 7866,
+          "sha256": "dfa3eaece21e22674cebba05d6a611d0e9fd149cef690759343bbe65458b8f11",
+          "gitBlob": "14723e66a7b78e34c5569bfce1a22592743fea35",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-infer-worker-host/src/joint_generation/decoder.rs",
+          "archivePath": "src/joint_generation/decoder.rs",
+          "bytes": 9452,
+          "sha256": "419c866f1231dce01658dcc7d8c0e01ea081f624601c0503357fd3478ddbc152",
+          "gitBlob": "12be3f88cc3a3563de407d49eca8aa9d0c6c0fb9",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-infer-worker-host/src/joint_generation/math.rs",
+          "archivePath": "src/joint_generation/math.rs",
+          "bytes": 4348,
+          "sha256": "8fc24bb6d19aac099389c50ff3ae7ef0f45c8c995c9f87e67f1d2534ef0cc655",
+          "gitBlob": "7e9eca0e4913e5ecd89010a42a6195ba26dffda2",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-infer-worker-host/src/joint_generation/media_codec.rs",
+          "archivePath": "src/joint_generation/media_codec.rs",
+          "bytes": 4282,
+          "sha256": "221e0fcf81fda01c91fde49e78b24957cb88ac96629da333d7d6ebf7cf02d545",
+          "gitBlob": "e600ae189c54a8d69fda8f2fde6defe31bafc12a",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-infer-worker-host/src/joint_generation/media_codec_tests.rs",
+          "archivePath": "src/joint_generation/media_codec_tests.rs",
+          "bytes": 1568,
+          "sha256": "355fcdddc3edcca377637d2380ffa886b3a08489d08638d0bfb7ab1fe8a6def9",
+          "gitBlob": "5565c44f0035e0c41f20fff400d89b867e7ab184",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-infer-worker-host/src/joint_generation/model.rs",
+          "archivePath": "src/joint_generation/model.rs",
+          "bytes": 23283,
+          "sha256": "a485386e6d94770dde3d02092dadc3dae3bf1a999e257f4b3ac4309703962e92",
+          "gitBlob": "aeee3e15150ffcaeca9433db84a29b68fc4302ab",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-infer-worker-host/src/joint_generation/observation.rs",
+          "archivePath": "src/joint_generation/observation.rs",
+          "bytes": 8412,
+          "sha256": "e69d384980418fcd9f00a0ab521f90f37a224ee0d211ec06a151bbd8cff31c9d",
+          "gitBlob": "e633bd145ca8c537fcf21a2c0d586b029e3de4a2",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-infer-worker-host/src/joint_generation/observation_tests.rs",
+          "archivePath": "src/joint_generation/observation_tests.rs",
+          "bytes": 2202,
+          "sha256": "2074133ebd9fb9d0e26ba5c5a63e48e98f958dc669ffb0ede97a89016270ae00",
+          "gitBlob": "30b0abd0f2df1fd53e2532f1bbc7bfabdfef5363",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-infer-worker-host/src/joint_generation/observed_model.rs",
+          "archivePath": "src/joint_generation/observed_model.rs",
+          "bytes": 4162,
+          "sha256": "b37ae30a4556239bdd20970517f5075127ff798b79f7bfbe98d29c33c30222f8",
+          "gitBlob": "d15a424c5f63ad438db4135a428f8cfdcd7b7054",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-infer-worker-host/src/joint_generation/observed_tests.rs",
+          "archivePath": "src/joint_generation/observed_tests.rs",
+          "bytes": 16606,
+          "sha256": "7e7a2d8148c4e08b37395be26380c531b92c582671a8ad59f5c155fb5d5288d4",
+          "gitBlob": "4ae0eb28aade944dce409324a0fdc10ab2dbface",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-infer-worker-host/src/joint_generation/planner.rs",
+          "archivePath": "src/joint_generation/planner.rs",
+          "bytes": 17365,
+          "sha256": "53970f1bec864337e476f1d57deb30510817dec89282674a4305f86b0143c143",
+          "gitBlob": "b5194c81f6abd16cb557d9b07ef2136b02dd38e4",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-infer-worker-host/src/joint_generation/planner_legacy_tests.rs",
+          "archivePath": "src/joint_generation/planner_legacy_tests.rs",
+          "bytes": 3854,
+          "sha256": "aef9aa9d697178a29eb08fc54f7ea273eb00963ad1ef32ef191a889cf3ebd30b",
+          "gitBlob": "d549895359c35d31af5eef792ae0212e894c486a",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-infer-worker-host/src/joint_generation/planner_tests.rs",
+          "archivePath": "src/joint_generation/planner_tests.rs",
+          "bytes": 6851,
+          "sha256": "bb9a43f6d3b54037d51cc8316c3a2c78def4638fe0e93fdb05abb7c936e21383",
+          "gitBlob": "a451265fc8af59359a44d75feff7d344f4899f1e",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-infer-worker-host/src/joint_generation/proposal.rs",
+          "archivePath": "src/joint_generation/proposal.rs",
+          "bytes": 8066,
+          "sha256": "b7f923a50f1c8cc1b18af25f9683121297ec57e92fa3ce06e10739c1adb4983a",
+          "gitBlob": "67bea519217e15943ae38fca57b20313e1b638ff",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-infer-worker-host/src/joint_generation/proposal_test_support.rs",
+          "archivePath": "src/joint_generation/proposal_test_support.rs",
+          "bytes": 9645,
+          "sha256": "62268f95a840babb42d72682ddbc29f0690c14bb30ddc4322c28cce72d26f39c",
+          "gitBlob": "a50e51102468110b63e2f2870c141a550fadc47a",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-infer-worker-host/src/joint_generation/proposal_tests.rs",
+          "archivePath": "src/joint_generation/proposal_tests.rs",
+          "bytes": 9136,
+          "sha256": "8c9491e2596527d9bb9ccd90aefeebb20f35bcbf1a4b18641d423b4af6f87e29",
+          "gitBlob": "1a4f43acd53b34e5dd5d447d4e199f01ac643ed1",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-infer-worker-host/src/joint_generation/protocol.rs",
+          "archivePath": "src/joint_generation/protocol.rs",
+          "bytes": 6904,
+          "sha256": "2893879f67a931a4563c2b98d6045d4cbf820fcb651c38ca635844328aaad646",
+          "gitBlob": "2edcce16a6e2548b21c30ecf873ccd4f59c0a4d5",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-infer-worker-host/src/joint_generation/state.rs",
+          "archivePath": "src/joint_generation/state.rs",
+          "bytes": 5461,
+          "sha256": "edb57151321484f10a5ef6585cadcc1416a9f975ca422fab314450771e1f1881",
+          "gitBlob": "eb0a640ef11dd15151e2214be01ff55b5cad32d2",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-infer-worker-host/src/joint_generation/text_codec.rs",
+          "archivePath": "src/joint_generation/text_codec.rs",
+          "bytes": 3583,
+          "sha256": "0185050b33765ce878626a7fc2046f7eb8dff5dfa6492cfe782ee5067caab079",
+          "gitBlob": "3bdfb28a8820b695a527be5800bce4dd24af60b3",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-infer-worker-host/src/joint_generation/text_codec_tests.rs",
+          "archivePath": "src/joint_generation/text_codec_tests.rs",
+          "bytes": 645,
+          "sha256": "d333cd8ae4f8dacb8d4a02c85079253e377ed8182935926b05030eb0e218de45",
+          "gitBlob": "13d390aa0cfb3bf637eeacd9640479ceb5652783",
+          "gitMode": "100644"
+        }
+      ]
+    },
+    {
+      "originalCommit": "786d1a8e67eb3b568d6e9b34bbd6793d39a5c022",
+      "archive": "learning-scope-786d1a8e67eb-sources.tar.gz",
+      "sha256": "9266b14245028c64865fd80ce92900c2301c2f81a50dc035955b409f3e3d30bb",
+      "bytes": 120141,
+      "disposition": "initial-historical-medium-cadence-scope-contract-no-production-admission",
+      "reproduction": "After extracting into an empty directory, run cargo test --locked --offline -p codex-hepta-learning-artifacts --lib with Rust 1.96.0 and the original registry packages available.",
+      "files": [
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/Cargo.toml",
+          "archivePath": "hepta-learning-artifacts/Cargo.toml",
+          "bytes": 412,
+          "gitBlob": "725a63c9f2475ad632c7c189fd9ca271702a8899",
+          "sha256": "e66cea514a732f5ddab6ec5eb35a435f46f7becb8a49a4b5b736c89fc37a880a",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/admin.rs",
+          "archivePath": "hepta-learning-artifacts/src/admin.rs",
+          "bytes": 5581,
+          "gitBlob": "16aefca608be73ad736a4bcb63c5d20a2359a6a9",
+          "sha256": "ee2159d7e0193c0ee599a16e81127a5fa4caf736781301715de5257dfa80c555",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/admission_v3.rs",
+          "archivePath": "hepta-learning-artifacts/src/admission_v3.rs",
+          "bytes": 10332,
+          "gitBlob": "8e4f8830dbda3f387b54992f297c8d1f8baa329f",
+          "sha256": "3c98a8e22938808bcf272d19789f8ff87a8cc5e19ff3a5d8b98b3daa710d335c",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/cell_bundle.rs",
+          "archivePath": "hepta-learning-artifacts/src/cell_bundle.rs",
+          "bytes": 10758,
+          "gitBlob": "64c7018f44b1365d7e2fb51926209758cef00468",
+          "sha256": "73aa1067d49ed19d58266be4c2ea2052aa760bd6a56a2294be712c7fc0a52769",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/cell_bundle_tests.rs",
+          "archivePath": "hepta-learning-artifacts/src/cell_bundle_tests.rs",
+          "bytes": 8012,
+          "gitBlob": "d677ebc29566d9c9a13b52d81385492936b65c71",
+          "sha256": "605dc6632b4002c8a28e3e2838495f2645b73fb7d01440e0d712888e6c0f5862",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/closure_v2.rs",
+          "archivePath": "hepta-learning-artifacts/src/closure_v2.rs",
+          "bytes": 27363,
+          "gitBlob": "49af2232566bf4c38380d88b7cf63e9b7975537a",
+          "sha256": "68f13a0c3f44dfb774f599f2e36322420621fe21f368fd42e5f8a5483b0f1845",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/closure_v2_tests.rs",
+          "archivePath": "hepta-learning-artifacts/src/closure_v2_tests.rs",
+          "bytes": 6319,
+          "gitBlob": "8f3c902d82daa65e77fff7e86f0a4b0ad54bcee7",
+          "sha256": "9113524de36cc39821dfc8aeffb22484453004b78ba074a1f36b43fbfb63f2b3",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/dataset_revocation.rs",
+          "archivePath": "hepta-learning-artifacts/src/dataset_revocation.rs",
+          "bytes": 7723,
+          "gitBlob": "dddf8c49adcde6b91c3151720a32b6907fba93a3",
+          "sha256": "ac6abbf63b9f32b8819458889cd63e8a7ee38c9e8b2b4206eb978986462db8c3",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/dataset_revocation_tests.rs",
+          "archivePath": "hepta-learning-artifacts/src/dataset_revocation_tests.rs",
+          "bytes": 11759,
+          "gitBlob": "de0a5d66ddf49155e66b5ce21c4f4945ad524f1d",
+          "sha256": "28476f4bcafc06e7a26262ce61e300e63e23c6e6a08adea850d169b5c6a9eab0",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/durable_snapshots.rs",
+          "archivePath": "hepta-learning-artifacts/src/durable_snapshots.rs",
+          "bytes": 23892,
+          "gitBlob": "f1e2bb61b6c5a8cff9b5742e2899f2dbde8b49bf",
+          "sha256": "3472db1eb750164c43f32dbbfa4df5b7b2dbf47259a8cabe9f82f226477823b8",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/error.rs",
+          "archivePath": "hepta-learning-artifacts/src/error.rs",
+          "bytes": 4601,
+          "gitBlob": "de340c630cb3988ad8e4043f21f9623e6008a9d3",
+          "sha256": "9850bd8a67014eec1aa9688dbafc07a025ffba0a970a4fe38228c854e8dad270",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/iteration.rs",
+          "archivePath": "hepta-learning-artifacts/src/iteration.rs",
+          "bytes": 7992,
+          "gitBlob": "70bbc88323e05b29af379003ac052288421c207b",
+          "sha256": "c5272c0f8a1b92ce4fdcc57b90b1a73606b890fda90b876ed95c27b679635a7a",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs",
+          "archivePath": "hepta-learning-artifacts/src/iteration_ledger.rs",
+          "bytes": 15013,
+          "gitBlob": "a0b1fd3db118cba0498209e38ad650850270c807",
+          "sha256": "41644cab78e05daf0afad67968e751a40a67bd958d391bf8d77a539d15eb13e1",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/learning_iteration.rs",
+          "archivePath": "hepta-learning-artifacts/src/learning_iteration.rs",
+          "bytes": 18043,
+          "gitBlob": "8a9a007935e96703f6697574b6bfea455848a843",
+          "sha256": "0e44ed164afe78275473e4a4192131cd5bd6dfdebbc634fedf1a884e6b345286",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/learning_iteration_digest.rs",
+          "archivePath": "hepta-learning-artifacts/src/learning_iteration_digest.rs",
+          "bytes": 7170,
+          "gitBlob": "127936ccad7cfe2bf69d87f82e4a6fc73cbea035",
+          "sha256": "290b41f5ff291dcf0721d12e6656ea6670ae738933a417a6d499dea779f9a087",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/learning_iteration_retained_tests.rs",
+          "archivePath": "hepta-learning-artifacts/src/learning_iteration_retained_tests.rs",
+          "bytes": 7610,
+          "gitBlob": "b9e097d48460c483eec2567f7ad5b5b88cb0fd87",
+          "sha256": "0ab1991c8d5f08a6b550910cfc9978d122267433a9bb06e4a75835a2a0c524fc",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/learning_iteration_scope.rs",
+          "archivePath": "hepta-learning-artifacts/src/learning_iteration_scope.rs",
+          "bytes": 4943,
+          "gitBlob": "77d15d44a21eb06d0d8e2d8e726810d887da6e64",
+          "sha256": "beb29d100c7591c7196a44204de69bba27c1c1e373933c7e4328ad48356c6dd2",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/learning_iteration_scope_tests.rs",
+          "archivePath": "hepta-learning-artifacts/src/learning_iteration_scope_tests.rs",
+          "bytes": 4846,
+          "gitBlob": "f501bb53a93dafba0daa0e92b5b2c91530ff4589",
+          "sha256": "f8859d86892ec97bb5f55121de15f62cc7ce534a8e2d83b33e56cb84de452578",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/learning_iteration_test_support.rs",
+          "archivePath": "hepta-learning-artifacts/src/learning_iteration_test_support.rs",
+          "bytes": 7763,
+          "gitBlob": "95691572e945a68141e32082d70e55408086182c",
+          "sha256": "867da4685c3b45af44ba11d3b4077d0d42e133ca34f791f98bb371f7b6a0ac1c",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/learning_iteration_tests.rs",
+          "archivePath": "hepta-learning-artifacts/src/learning_iteration_tests.rs",
+          "bytes": 11496,
+          "gitBlob": "e1c83fe4fe1fe7d894c1bf89e0bc262bdf0b0bd8",
+          "sha256": "73369974cd5f7f2b6a23add004fc071fc2b472f476ee2836c9d89e322058463c",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/learning_iteration_types.rs",
+          "archivePath": "hepta-learning-artifacts/src/learning_iteration_types.rs",
+          "bytes": 6254,
+          "gitBlob": "92030658c27fc77005737b736383381d96de5ccf",
+          "sha256": "c108df896be4f6292fed1f7be196a224deb1c29cf6bddf6b4fac7836b6aa2f27",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/lib.rs",
+          "archivePath": "hepta-learning-artifacts/src/lib.rs",
+          "bytes": 8238,
+          "gitBlob": "035b1224fe853361671b9343640b671b7f74b60c",
+          "sha256": "bf68d855cb51352d8537a317e4bb340375af99a1dd15751d0771450065705952",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/lifecycle_journal.rs",
+          "archivePath": "hepta-learning-artifacts/src/lifecycle_journal.rs",
+          "bytes": 18929,
+          "gitBlob": "afa6ee9f052def7d17e291bf0fcd4e483bf4e08f",
+          "sha256": "4ba4f89c72979756a8f957b0def0317d3834878406d355157b76923c4c2d59b2",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/limits.rs",
+          "archivePath": "hepta-learning-artifacts/src/limits.rs",
+          "bytes": 456,
+          "gitBlob": "dd29d690593f07fbe7a4596cda209a4e24263ebc",
+          "sha256": "7d97f54624a1f28478cb7b06c42b831935b799b5f9dfb0d4c11dfd5af69e20e4",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/model.rs",
+          "archivePath": "hepta-learning-artifacts/src/model.rs",
+          "bytes": 3213,
+          "gitBlob": "8f536bc75cac1a860e244c2708e59f4e39e916ac",
+          "sha256": "5e914dadd307d0c22f73caa72606018e9885309451270adca073e57f003e35e8",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+          "archivePath": "hepta-learning-artifacts/src/owner_host.rs",
+          "bytes": 88330,
+          "gitBlob": "cdde5193d614f464f4b6b917a2eeffa3e1ee126b",
+          "sha256": "9ac23a42999349a7defd1dd7f268ccb498f007ff1766b51e5cc1fea3d9dbd822",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+          "archivePath": "hepta-learning-artifacts/src/owner_service.rs",
+          "bytes": 24881,
+          "gitBlob": "1427589355efa2ea3ac12cc076d0e9a028b29f0b",
+          "sha256": "f993d1e56f25da24b90400ca590248faa7c165dfcd188717ab4cec4d640de888",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/pinned.rs",
+          "archivePath": "hepta-learning-artifacts/src/pinned.rs",
+          "bytes": 10147,
+          "gitBlob": "3a097702ef7294467e2a16b5ae8624b716372c41",
+          "sha256": "bdca616c77008c7b4fb9cdbdc0dd972f912facd3665279d1ede0df15e6654098",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/pinned_tests.rs",
+          "archivePath": "hepta-learning-artifacts/src/pinned_tests.rs",
+          "bytes": 13328,
+          "gitBlob": "c586c4f2dbde4c350fbc42209752da44952de547",
+          "sha256": "d9215501ad652a07bc1bf1e94c8a21abae8c383d76ccc640bd819865c3239e75",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/publication.rs",
+          "archivePath": "hepta-learning-artifacts/src/publication.rs",
+          "bytes": 31808,
+          "gitBlob": "eef46b0ab4d27214cad511ac2b0152a5b05a24b3",
+          "sha256": "1e2de5b649b2564716aebfcf7739906716af932b88ad5abf096c84a5f9e657ac",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/registry.rs",
+          "archivePath": "hepta-learning-artifacts/src/registry.rs",
+          "bytes": 14433,
+          "gitBlob": "e723e3cf7c8e53ef59405bf71aa8cd4f5dc95f42",
+          "sha256": "1bea1060d9435171d47f6a3536d40feb016b1ab56f3ef2b7509f9a7498bdb5aa",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/registry_tests.rs",
+          "archivePath": "hepta-learning-artifacts/src/registry_tests.rs",
+          "bytes": 6377,
+          "gitBlob": "b6eda8bfc10fe729c181c4e13affae4904e41afc",
+          "sha256": "7e9c591920aa7d8a4cf91c899ab2c3535de11a0fe940948dc887af8647f29bf6",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/selection.rs",
+          "archivePath": "hepta-learning-artifacts/src/selection.rs",
+          "bytes": 29173,
+          "gitBlob": "83bfc190f930409df01d099668370ad2d7578f7f",
+          "sha256": "f7ef6d101e90c347fe7f3b49aec62a8a3c8148540789c10d5e7bb0e6e92f96df",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/sensor_core_registry.rs",
+          "archivePath": "hepta-learning-artifacts/src/sensor_core_registry.rs",
+          "bytes": 6997,
+          "gitBlob": "58d629d83c697c66977f8f26db9e260d99d08c81",
+          "sha256": "99801f239c0031989789515920a9463ebd0d4bf992af8f6dac9ea37c2c4f6700",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/storage.rs",
+          "archivePath": "hepta-learning-artifacts/src/storage.rs",
+          "bytes": 25948,
+          "gitBlob": "d25f9e2a3070b3cf13aebfd5259611c4d66e1956",
+          "sha256": "d7e3db6a2996658322d9a0046c9f4c8d919bb9e694d49d4b3fbd2f1f4da6c48e",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/storage_budget_tests.rs",
+          "archivePath": "hepta-learning-artifacts/src/storage_budget_tests.rs",
+          "bytes": 4643,
+          "gitBlob": "421a235372fe5b5e3f065c1174584268b919b12e",
+          "sha256": "3258375bdbf0e870a7d728d54bba52e6b7cebf6b9c0eb7fd7204bcf68b211e55",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/storage_hygiene.rs",
+          "archivePath": "hepta-learning-artifacts/src/storage_hygiene.rs",
+          "bytes": 5556,
+          "gitBlob": "0dccfc883820c94b9aeba01329fac135087faeb4",
+          "sha256": "7b08e51d8cc1cde49e9350088c0b0237623a568158da683f6e69911b23992eb7",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/storage_lock_tests.rs",
+          "archivePath": "hepta-learning-artifacts/src/storage_lock_tests.rs",
+          "bytes": 6034,
+          "gitBlob": "59d9ac7afa374b3ae31fd808f1e02f0137d422b2",
+          "sha256": "373092274351d4c1d1c59a27fb5dd9e7fb3227a7c2a23bebac840c33a3493ea8",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/storage_tests.rs",
+          "archivePath": "hepta-learning-artifacts/src/storage_tests.rs",
+          "bytes": 18187,
+          "gitBlob": "e201f4ef22644c7e80e32ac7bf0f50bad8cd1ddf",
+          "sha256": "19162ce07047935e64e88503466ac41d4d26bf0cf4ea6705c7bb5c236dacc4a7",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-learning-artifacts/src/test_support.rs",
+          "archivePath": "hepta-learning-artifacts/src/test_support.rs",
+          "bytes": 837,
+          "gitBlob": "143ecfdc5c9175d5f18789cc471e33a93c3bddc1",
+          "sha256": "95f59f80cec0c87611a5eb714d2fc453e11185783f2b292c52dd166c8a198731",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-types/Cargo.toml",
+          "archivePath": "hepta-types/Cargo.toml",
+          "bytes": 268,
+          "gitBlob": "753e54835f933be4bf647417b2fb4c90a5e55181",
+          "sha256": "0df592ec8d8b63b9c8e7f9ca9f74feca802ffbd3b71dd0959c4127b4ad3109b0",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-types/src/bounded.rs",
+          "archivePath": "hepta-types/src/bounded.rs",
+          "bytes": 3413,
+          "gitBlob": "5b8afd7be362d5383283d03b785b57b6128fa28d",
+          "sha256": "5907602ef8128b3237991e737e2fc687eb5ac9c716505cc7d884eed9523ea2a9",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-types/src/bounded_tests.rs",
+          "archivePath": "hepta-types/src/bounded_tests.rs",
+          "bytes": 1642,
+          "gitBlob": "b82714a659ef1bc0505a9aa2fb1ebd2f443a9589",
+          "sha256": "3145c56c2882e91420bc994dd93f3375e1b532b03331826868d0ecfc019077bc",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-types/src/canonical_digest.rs",
+          "archivePath": "hepta-types/src/canonical_digest.rs",
+          "bytes": 15228,
+          "gitBlob": "331d16b144b559d170c5e2919b6c042b45289f61",
+          "sha256": "d7df2b3581046fec4d7350747b1a8053a549c6feb33e462802107a4eb4acd391",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-types/src/canonical_digest_tests.rs",
+          "archivePath": "hepta-types/src/canonical_digest_tests.rs",
+          "bytes": 14679,
+          "gitBlob": "3f85f0d52ad0198b83476d051d36f0992ac6c106",
+          "sha256": "9985f3ac27b0f357653206f4788cb366b623548c53502d277cd81f1a0f3d8fbe",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-types/src/digest.rs",
+          "archivePath": "hepta-types/src/digest.rs",
+          "bytes": 4474,
+          "gitBlob": "4b6fe231f9faa717067818f509ebb4b150dbfbce",
+          "sha256": "8bfa9aa8424a4a60d4f2f7044099a080a07e9bf3cff958690c3a4e9046a4b4e2",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-types/src/digest_stream_tests.rs",
+          "archivePath": "hepta-types/src/digest_stream_tests.rs",
+          "bytes": 1484,
+          "gitBlob": "b38ebda455df98d1380f0bae0a8e094630341217",
+          "sha256": "9ff87ab6ffb17f27c2a23762893f641bb55edaff33f8bfb307729d9be8295a6c",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-types/src/digest_tests.rs",
+          "archivePath": "hepta-types/src/digest_tests.rs",
+          "bytes": 1719,
+          "gitBlob": "9479823a601803f9c43c4e9a465907f4d466fc2b",
+          "sha256": "838dc12e305735321c1028dabb7c5dd4e363f1bced8126d2c50eb7527febe37c",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-types/src/fixed.rs",
+          "archivePath": "hepta-types/src/fixed.rs",
+          "bytes": 3717,
+          "gitBlob": "3c2674dce405fd20f254f5f1816654aae99d7c13",
+          "sha256": "38de891c6a9dd6a2889c0d6a83fd0bcecf6ed17e2b7090739df8d2effe0b2cff",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-types/src/fixed_tests.rs",
+          "archivePath": "hepta-types/src/fixed_tests.rs",
+          "bytes": 2115,
+          "gitBlob": "0b6194dd7ec6f14c966faa951abbbc8289e3ffdb",
+          "sha256": "cfa86da0bc63fa273c3124bbd0988fd6bd22383a0338b15ac2a944c80aa5544b",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-types/src/identity.rs",
+          "archivePath": "hepta-types/src/identity.rs",
+          "bytes": 13344,
+          "gitBlob": "d57e5c9d0ebe8dced59c096a3586830d52e3df4f",
+          "sha256": "5e73c7848a46cd72f22fed856890ff4978204a6a0d2a0088dfe4a974796515f3",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-types/src/identity_tests.rs",
+          "archivePath": "hepta-types/src/identity_tests.rs",
+          "bytes": 5482,
+          "gitBlob": "a51092759c8ac8da9d494f920637a291ef1a38a1",
+          "sha256": "c3bba7041a11ead1ccb655fb6491c5835a3020c3f26d4deb22edc94a4f8e34be",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-types/src/lib.rs",
+          "archivePath": "hepta-types/src/lib.rs",
+          "bytes": 3046,
+          "gitBlob": "80039df26ca8d1a4fc74d715e2b73423c6806365",
+          "sha256": "6793a05230b404884f1e2aed89a4369c52ad9a7f7adbb52a39a3ff1bf0ef5283",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-types/src/numeric_conversion.rs",
+          "archivePath": "hepta-types/src/numeric_conversion.rs",
+          "bytes": 9505,
+          "gitBlob": "03f4df15838b6c71fc0017fdb75cb179fb1b70a7",
+          "sha256": "d183cfb5f6981cb9d767a0d8a90cb895153f932ebc3c635ceb4f0b86e090cbfd",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-types/src/numeric_conversion_tests.rs",
+          "archivePath": "hepta-types/src/numeric_conversion_tests.rs",
+          "bytes": 11101,
+          "gitBlob": "dcaadc76f2563010e955cc5a61e64909bd3b7312",
+          "sha256": "554d51398fdef4cd69ccc43b3f0d4a002a2a8eed20552a8228770bfde364883a",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-types/src/numeric_profile.rs",
+          "archivePath": "hepta-types/src/numeric_profile.rs",
+          "bytes": 9363,
+          "gitBlob": "383ef3eb7a62873b74faa50f097f7aa11130b18a",
+          "sha256": "d656fa38fea5a18105da911107caae4d326a653854df0c5baed10d4ab3c6bbe9",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-types/src/numeric_profile_tests.rs",
+          "archivePath": "hepta-types/src/numeric_profile_tests.rs",
+          "bytes": 1969,
+          "gitBlob": "87f2a3388516610ac96da38fb2e1c36feba41a72",
+          "sha256": "fab0d6bd469412e77191e43cb17dde7f9638b07292ea5e2df5ad242cf616ea1a",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-types/src/prompt_delivery.rs",
+          "archivePath": "hepta-types/src/prompt_delivery.rs",
+          "bytes": 4948,
+          "gitBlob": "11494905ff09b30a51e0131d81364df87cd41475",
+          "sha256": "f01b741add536a597bf9c87664f83909fd77989d19ff4e2fc2c752d98cfbf593",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-types/src/prompt_delivery_tests.rs",
+          "archivePath": "hepta-types/src/prompt_delivery_tests.rs",
+          "bytes": 2578,
+          "gitBlob": "a87cfe27c12292278e4db2a7b3fc13c860255cf9",
+          "sha256": "1ad1075b9433c1a31629ba3df0509ce16ae7c70060797d2ea08f21b5a2c63f1a",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-types/src/registry.rs",
+          "archivePath": "hepta-types/src/registry.rs",
+          "bytes": 9460,
+          "gitBlob": "b9af7af31f2eb6dda29f78701ccc608563920f87",
+          "sha256": "ad15fac503e3988c3fc5d8892136f91c45bb41a12266de5e037a31a6a690b005",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-types/src/registry_tests.rs",
+          "archivePath": "hepta-types/src/registry_tests.rs",
+          "bytes": 5008,
+          "gitBlob": "3f1091284d412fdebd05ccb76c7a803349252c99",
+          "sha256": "d964bd53b636362da367fc9edf053c72272d62416ef231b632ee3dda6a5ec59a",
+          "gitMode": "100644"
+        },
+        {
+          "originalPath": "codex-rs/hepta-types/src/topology.rs",
+          "archivePath": "hepta-types/src/topology.rs",
+          "bytes": 14135,
+          "gitBlob": "0089680a88f93b1b9245a6077cb95eaa14e6affe",
+          "sha256": "e1888c64c8682491837c907a91a960327530251450ecb38e70a60df792adba22",
+          "gitMode": "100644"
+        }
+      ],
+      "reproductionWorkspace": [
+        {
+          "archivePath": "Cargo.lock",
+          "bytes": 9149,
+          "sha256": "abae1e209314dfd799d49e78f5c899844cf6f981200c011621ef15f6c7b0e4fe"
+        },
+        {
+          "archivePath": "Cargo.toml",
+          "bytes": 340,
+          "sha256": "d54fd2c8b877ab47e45519f50f478abfe5d924a233bd2ebecd9d063f99bc266a"
+        }
+      ]
     }
   ]
 }

@@ -263,6 +263,16 @@ impl OwnerFixture {
         Ok(reply.body.head)
     }
 
+    pub(crate) async fn start_incomplete_request(&self) -> anyhow::Result<tokio::net::UnixStream> {
+        let mut stream = tokio::net::UnixStream::connect(&self.config.socket).await?;
+        anyhow::ensure!(
+            stream.peer_cred()?.uid() == self.config.owner_uid,
+            "dev owner server peer UID differs"
+        );
+        stream.write_u32(1).await?;
+        Ok(stream)
+    }
+
     pub(crate) async fn current(&self) -> anyhow::Result<Head> {
         let request = self.request(None, Action::Current)?;
         let raw = serde_json::to_vec(&request)?;

@@ -99,6 +99,35 @@ mod tests {
     }
 
     #[test]
+    fn parallel_first_isolates_keep_array_buffers_independent() {
+        const WORKERS: usize = 16;
+        initialize_v8();
+        let start = std::sync::Barrier::new(WORKERS);
+        let results = std::thread::scope(|scope| {
+            let workers = (0..WORKERS)
+                .map(|index| {
+                    let start = &start;
+                    scope.spawn(move || {
+                        start.wait();
+                        evaluate_expression(&format!(
+                            "const bytes = new Uint8Array(4096); bytes.fill({index}); \
+                             bytes.every(value => value === {index}) ? bytes[0] : -1"
+                        ))
+                    })
+                })
+                .collect::<Vec<_>>();
+            workers
+                .into_iter()
+                .map(|worker| worker.join().expect("parallel isolate should finish"))
+                .collect::<Vec<_>>()
+        });
+        let expected = (0..WORKERS)
+            .map(|index| index.to_string())
+            .collect::<Vec<_>>();
+        assert_eq!(results, expected);
+    }
+
+    #[test]
     fn parses_crdtp_dispatchable_messages() {
         let cbor = v8::crdtp::json_to_cbor(br#"{"id":7,"method":"Runtime.evaluate","params":{}}"#)
             .expect("JSON should convert to CBOR");

@@ -284,3 +284,27 @@ async fn dev_native_memory_wrong_initial_cut_stays_pending_without_write() -> an
     owner.stop()?;
     Ok(())
 }
+
+#[tokio::test]
+#[ignore = "explicit hosted root-owner/ordinary-client fixture; execute once from the frozen test binary"]
+async fn dev_native_memory_shutdown_interrupts_incomplete_request() -> anyhow::Result<()> {
+    let mut fleet = FleetHarness::new()?;
+    let agent = fleet.register("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c25", "shutdown")?;
+    let before = initial_cut(&agent).await?;
+    let mut owner = OwnerFixture::start(&agent.agent_id, &before)?;
+    let _incomplete = owner.start_incomplete_request().await?;
+    // The serialized owner cannot serve the second request while its first
+    // accepted connection is waiting for the body.
+    assert!(
+        tokio::time::timeout(Duration::from_millis(250), owner.current())
+            .await
+            .is_err()
+    );
+    let shutdown = Instant::now();
+    owner.stop()?;
+    assert!(
+        shutdown.elapsed() < Duration::from_secs(2),
+        "owner waited for the incomplete request instead of honoring shutdown"
+    );
+    Ok(())
+}
