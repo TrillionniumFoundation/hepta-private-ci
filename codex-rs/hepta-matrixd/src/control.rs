@@ -891,6 +891,11 @@ mod tests {
             if !socket_tmp.is_dir() {
                 return Err("HEPTA_TEST_SOCKET_TMPDIR must be a directory".into());
             }
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::PermissionsExt;
+                builder.permissions(std::fs::Permissions::from_mode(/*mode*/ 0o700));
+            }
             let candidate = builder.tempdir_in(socket_tmp)?;
             let layout = layout(&candidate, &agent_id()?)?;
             if layout
