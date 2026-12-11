@@ -484,7 +484,7 @@ where
             ControlRuntimePublicationKindV1::SnapshotAdmitted,
             payload,
             now,
-            None,
+            /*attempt*/ None,
         )?;
         Ok(AuthenticatedGlobalStateSnapshotV1 {
             snapshot,

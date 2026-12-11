@@ -138,7 +138,7 @@ struct CellAccumulator {
 pub fn fit_tabular_operator(
     plan: TabularOperatorPlanV1,
 ) -> Result<TabularOperatorArtifactV1, LearnedOperatorError> {
-    fit_tabular_operator_inner(plan, None, MAX_COMPATIBILITY_SAMPLES)
+    fit_tabular_operator_inner(plan, /*control*/ None, MAX_COMPATIBILITY_SAMPLES)
 }
 
 /// Qualification fit for larger datasets. The caller must supply a live work
@@ -156,7 +156,7 @@ fn fit_tabular_operator_inner(
     control: Option<&WorkControlV1>,
     sample_limit: usize,
 ) -> Result<TabularOperatorArtifactV1, LearnedOperatorError> {
-    checkpoint(control, 0)?;
+    checkpoint(control, /*completed_operations*/ 0)?;
     for (label, digest) in [
         ("operator objective", plan.objective_digest),
         ("operator dataset", plan.dataset_digest),

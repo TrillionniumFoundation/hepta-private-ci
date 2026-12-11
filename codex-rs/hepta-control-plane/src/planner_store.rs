@@ -237,7 +237,7 @@ impl PlannerStoreV1 {
                     retired: false,
                 };
                 let signed = anchor
-                    .compare_exchange(None, next)
+                    .compare_exchange(/*expected*/ None, next)
                     .map_err(|_| PlannerStoreError::AnchorUnavailable)?;
                 validate_signed(&signed, &pinned_key, store_id)?;
                 if signed.checkpoint != next {
@@ -413,7 +413,7 @@ impl PlannerStoreV1 {
             self.compact()?;
         }
         self.files
-            .check_capacity(&self.options, frame.len(), false)?;
+            .check_capacity(&self.options, frame.len(), /*new_segment*/ false)?;
         #[cfg(test)]
         if self.fault == Some(TestFault::PartialAppend) {
             self.files.append_and_sync(&frame[..frame.len() / 2])?;
@@ -666,7 +666,7 @@ impl PlannerStoreV1 {
         }
         let bytes = self.flat_bytes(&entries)?;
         self.files
-            .check_capacity(&self.options, bytes.len(), false)?;
+            .check_capacity(&self.options, bytes.len(), /*new_segment*/ false)?;
         if let Err(error) = self.files.replace_active(&bytes) {
             self.poisoned = true;
             return Err(error);
