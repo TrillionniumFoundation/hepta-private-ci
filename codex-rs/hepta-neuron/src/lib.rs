@@ -67,6 +67,8 @@ pub use cell_evidence::bind_cell_evidence_v1;
 pub use cell_evidence::canonical_cell_evidence_digest_v1;
 pub use cell_head::CellHeadError;
 pub use cell_head::CellHeadOutputV1;
+pub use cell_head::CellHeadPartialErrorV1;
+pub use cell_head::CellHeadPartialV1;
 pub use cell_head::CellHeadV1;
 pub use cell_head::MAX_CELL_HEAD_ACTION_WIDTH_V1;
 pub use cell_head::MAX_CELL_HEAD_INPUT_WIDTH_V1;

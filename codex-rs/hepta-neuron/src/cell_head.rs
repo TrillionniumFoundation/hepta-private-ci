@@ -8,6 +8,11 @@ use codex_hepta_types::StableId;
 
 use crate::SharedFeatureBatchV1;
 
+#[path = "cell_head_shards.rs"]
+mod shards;
+pub use shards::CellHeadPartialErrorV1;
+pub use shards::CellHeadPartialV1;
+
 const CELL_HEAD_Q24_SCALE: i128 = 1_i128 << 24;
 
 /// Maximum magnitude accepted for Q24 inputs, parameters, and outputs.
@@ -144,18 +149,7 @@ impl CellHeadV1 {
         &self,
         batch: &SharedFeatureBatchV1,
     ) -> Result<CellHeadOutputV1, CellHeadError> {
-        if batch.encoder_digest() != self.encoder_digest {
-            return Err(CellHeadError::EncoderBindingMismatch);
-        }
-        if batch.generation() != self.generation {
-            return Err(CellHeadError::GenerationMismatch);
-        }
-        let features = batch
-            .features_for_cell(&self.cell_id)
-            .ok_or(CellHeadError::CellNotInBatch)?;
-        if features.len() != self.input_width {
-            return Err(CellHeadError::FeatureWidthMismatch);
-        }
+        let features = self.features_for_batch(batch)?;
 
         let row_count = self.action_width + 2;
         let mut scores = Vec::with_capacity(row_count);
@@ -183,7 +177,34 @@ impl CellHeadV1 {
             }
             scores.push(score);
         }
+        self.finish_output(batch, scores)
+    }
 
+    fn features_for_batch<'a>(
+        &self,
+        batch: &'a SharedFeatureBatchV1,
+    ) -> Result<&'a [i64], CellHeadError> {
+        if batch.encoder_digest() != self.encoder_digest {
+            return Err(CellHeadError::EncoderBindingMismatch);
+        }
+        if batch.generation() != self.generation {
+            return Err(CellHeadError::GenerationMismatch);
+        }
+        let features = batch
+            .features_for_cell(&self.cell_id)
+            .ok_or(CellHeadError::CellNotInBatch)?;
+        if features.len() != self.input_width {
+            return Err(CellHeadError::FeatureWidthMismatch);
+        }
+
+        Ok(features)
+    }
+
+    fn finish_output(
+        &self,
+        batch: &SharedFeatureBatchV1,
+        scores: Vec<i64>,
+    ) -> Result<CellHeadOutputV1, CellHeadError> {
         let value_q24 = scores[self.action_width];
         let uncertainty_q24 = scores[self.action_width + 1];
         if uncertainty_q24 < 0 {
