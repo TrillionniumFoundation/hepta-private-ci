@@ -40,6 +40,10 @@ use crate::plasticity_anchor_journal::AdaptiveAnchorJournalErrorV1;
 use crate::plasticity_anchor_journal::AdaptiveAnchorJournalV1;
 use crate::plasticity_anchor_journal::AdaptiveAnchorV1;
 
+#[path = "plasticity_host_replay.rs"]
+mod replay;
+pub use replay::replay_agentd_plasticity_v1;
+
 const ANCHOR_MAGIC: [u8; 8] = *b"HPTAANC2";
 
 #[derive(Debug)]
@@ -738,6 +742,16 @@ pub fn propose_agentd_plasticity_v1(
     anchor_store: &mut AgentdPlasticityAnchorStoreV1,
     now: u64,
 ) -> Result<ParameterPlasticityProductReceiptV1, AgentdPlasticityHostErrorV1> {
+    request.admission = resolve_current_parameter_admission(&request, owners, now)?;
+    propose_authenticated_parameter_plasticity_v1(request, verifier, writer, anchor_store, now)
+        .map_err(Into::into)
+}
+
+fn resolve_current_parameter_admission(
+    request: &ParameterPlasticityProductRequestV1,
+    owners: AgentdPlasticityOwnersV1<'_>,
+    now: u64,
+) -> Result<PlasticityAdmissionEvidenceV1, AgentdPlasticityHostErrorV1> {
     let AgentdPlasticityOwnersV1 {
         artifacts,
         ledger,
@@ -768,9 +782,7 @@ pub fn propose_agentd_plasticity_v1(
     if resolved != request.admission {
         return Err(AgentdPlasticityHostErrorV1::AdmissionDrift);
     }
-    request.admission = resolved;
-    propose_authenticated_parameter_plasticity_v1(request, verifier, writer, anchor_store, now)
-        .map_err(Into::into)
+    Ok(resolved)
 }
 
 pub fn bootstrap_agentd_plasticity_writer_v1(
