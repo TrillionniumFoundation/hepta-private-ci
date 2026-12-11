@@ -3,7 +3,7 @@
 //! This module is read-only. It never terminalizes a transaction, changes a
 //! Fleet release state, kills a process, or manufactures authority. It turns
 //! durable ambiguity into bounded blocker classes and explicit operator work.
-//! The two records and caller observations are not an atomic snapshot; this
+//! The durable records and caller observations are not an atomic snapshot; this
 //! diagnostic is advisory and is never authority to act.
 
 use std::path::Path;
@@ -14,6 +14,7 @@ use serde::Serialize;
 
 use crate::ReleaseTransactionPhase;
 use crate::SignedIntentStatus;
+use crate::lease::read_lease;
 use crate::read_signed_intent;
 use crate::release_transaction::read_release_transaction;
 
@@ -121,15 +122,41 @@ pub fn diagnose_recovery(
         .is_some_and(|transaction| !transaction.phase.terminal());
     diagnostic.recovery_required |= intent_pending || release_pending;
 
+    // A persisted lease is evidence of unresolved process identity, not proof
+    // of liveness. Preserve the diagnostic's existing terminal/unsigned rules
+    // by observing it only while a signed transition remains unresolved.
+    let process_lease_present = if intent_pending {
+        match read_lease(run_root) {
+            Ok(lease) => lease.is_some(),
+            Err(_) => {
+                push_blocker(
+                    &mut diagnostic,
+                    RecoveryBlockerKind::DurabilityFailure,
+                    "the process lease cannot be read and decoded",
+                    RecoveryOperatorAction::PreserveBytesAndRepairDurableStorage,
+                );
+                diagnostic.recovery_required = true;
+                false
+            }
+        }
+    } else {
+        false
+    };
+
     if let Some(intent) = intent.as_ref() {
         diagnostic.agent_id = Some(intent.agent_id.clone());
         diagnostic.intent_status = Some(intent.status);
         diagnostic.intent_sha256 = Some(intent.intent_sha256.clone());
-        if context.live_process_present && intent_pending {
+        if (context.live_process_present || process_lease_present) && intent_pending {
+            let detail = if context.live_process_present {
+                "a live process still overlaps an unresolved signed transition"
+            } else {
+                "a durable process lease overlaps an unresolved signed transition; exact process liveness is unproven"
+            };
             push_blocker(
                 &mut diagnostic,
                 RecoveryBlockerKind::ProcessAmbiguity,
-                "a live process still overlaps an unresolved signed transition",
+                detail,
                 RecoveryOperatorAction::FenceExactProcessAndObserveExit,
             );
         }
@@ -275,7 +302,7 @@ mod tests {
     use crate::release_transaction::write_release_transaction;
     use crate::signed_intent::write_intent;
 
-    fn unresolved_state(run_root: &Path) -> (SignedSupervisorIntent, DurableReleaseTransaction) {
+    pub(super) fn unresolved_state(run_root: &Path) -> (SignedSupervisorIntent, DurableReleaseTransaction) {
         let agent = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").expect("fixed agent");
         let intent = SignedSupervisorIntent::new(
             Sha256Digest::for_bytes(b"grant"),
@@ -391,3 +418,7 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+#[path = "recovery_diagnostic_lease_tests.rs"]
+mod lease_tests;
