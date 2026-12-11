@@ -3,10 +3,109 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
 import capture_module_lock_evidence as capture
+
+
+class SourceStatTests(unittest.TestCase):
+    def snapshot(self, *, ctime=20, birthtime=10):
+        return SimpleNamespace(
+            st_dev=1,
+            st_ino=2,
+            st_size=3,
+            st_mtime_ns=30,
+            st_ctime_ns=ctime,
+            st_birthtime_ns=birthtime,
+        )
+
+    def windows_observations(self):
+        return [
+            self.snapshot(ctime=10),
+            self.snapshot(ctime=20),
+            self.snapshot(ctime=20),
+            self.snapshot(ctime=10),
+        ]
+
+    def test_windows_stable_path_and_descriptor_ctimes_may_differ(self):
+        self.assertTrue(
+            capture.source_stats_stable(*self.windows_observations(), windows=True)
+        )
+
+    def test_windows_rejects_each_changed_identity_field(self):
+        for position in range(4):
+            for field in (
+                "st_dev",
+                "st_ino",
+                "st_size",
+                "st_mtime_ns",
+                "st_birthtime_ns",
+            ):
+                with self.subTest(position=position, field=field):
+                    values = self.windows_observations()
+                    setattr(
+                        values[position], field, getattr(values[position], field) + 1
+                    )
+                    self.assertFalse(capture.source_stats_stable(*values, windows=True))
+
+    def test_windows_rejects_ctime_changes_within_either_api(self):
+        for position in range(4):
+            with self.subTest(position=position):
+                values = self.windows_observations()
+                values[position].st_ctime_ns += 1
+                self.assertFalse(capture.source_stats_stable(*values, windows=True))
+
+    def test_windows_requires_birthtime_from_every_observation(self):
+        for position in range(4):
+            for missing in (False, True):
+                with self.subTest(position=position, missing=missing):
+                    values = self.windows_observations()
+                    if missing:
+                        del values[position].st_birthtime_ns
+                    else:
+                        values[position].st_birthtime_ns = None
+                    with self.assertRaisesRegex(
+                        capture.CaptureError, "^windows_stat_birthtime_unavailable$"
+                    ):
+                        capture.source_stats_stable(*values, windows=True)
+
+    def test_non_windows_preserves_original_five_field_comparison(self):
+        def observations():
+            values = [self.snapshot() for _ in range(4)]
+            for value in values:
+                del value.st_birthtime_ns
+            return values
+
+        self.assertTrue(capture.source_stats_stable(*observations(), windows=False))
+        for position in range(4):
+            for field in ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns"):
+                with self.subTest(position=position, field=field):
+                    values = observations()
+                    setattr(
+                        values[position], field, getattr(values[position], field) + 1
+                    )
+                    self.assertFalse(
+                        capture.source_stats_stable(*values, windows=False)
+                    )
+
+    def test_source_bytes_preserves_ordinary_file_bytes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            data = b"ordinary fixture\0bytes\r\n"
+            (root / "fixture.txt").write_bytes(data)
+            self.assertEqual(capture.source_bytes(root, "fixture.txt"), data)
+
+    def test_source_bytes_propagates_stat_comparison_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            (root / "fixture.txt").write_bytes(b"ordinary fixture")
+            with patch.object(capture, "source_stats_stable", return_value=False):
+                with self.assertRaisesRegex(
+                    capture.CaptureError, "^source_changed_during_read$"
+                ):
+                    capture.source_bytes(root, "fixture.txt")
 
 
 class CaptureTests(unittest.TestCase):
