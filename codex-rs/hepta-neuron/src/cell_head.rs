@@ -10,6 +10,8 @@ use crate::SharedFeatureBatchV1;
 
 #[path = "cell_head_shards.rs"]
 mod shards;
+pub use shards::CellHeadColumnShardV1;
+pub use shards::CellHeadMergePlanV1;
 pub use shards::CellHeadPartialErrorV1;
 pub use shards::CellHeadPartialV1;
 
@@ -42,6 +44,18 @@ pub struct CellHeadV1 {
     action_width: usize,
     weights_q24: Arc<[i64]>,
     bias_q24: Arc<[i64]>,
+    abstain_threshold_q24: i64,
+}
+
+/// Borrowed metadata shared by monolithic and owned-shard output construction.
+#[derive(Clone, Copy)]
+struct CellHeadHeaderV1<'a> {
+    cell_id: &'a StableId,
+    generation: Generation,
+    encoder_digest: Digest32,
+    head_digest: Digest32,
+    input_width: usize,
+    action_width: usize,
     abstain_threshold_q24: i64,
 }
 
@@ -149,7 +163,8 @@ impl CellHeadV1 {
         &self,
         batch: &SharedFeatureBatchV1,
     ) -> Result<CellHeadOutputV1, CellHeadError> {
-        let features = self.features_for_batch(batch)?;
+        let header = self.header();
+        let features = header.features_for_batch(batch)?;
 
         let row_count = self.action_width + 2;
         let mut scores = Vec::with_capacity(row_count);
@@ -177,9 +192,23 @@ impl CellHeadV1 {
             }
             scores.push(score);
         }
-        self.finish_output(batch, scores)
+        header.finish_output(batch, scores)
     }
 
+    fn header(&self) -> CellHeadHeaderV1<'_> {
+        CellHeadHeaderV1 {
+            cell_id: &self.cell_id,
+            generation: self.generation,
+            encoder_digest: self.encoder_digest,
+            head_digest: self.head_digest,
+            input_width: self.input_width,
+            action_width: self.action_width,
+            abstain_threshold_q24: self.abstain_threshold_q24,
+        }
+    }
+}
+
+impl CellHeadHeaderV1<'_> {
     fn features_for_batch<'a>(
         &self,
         batch: &'a SharedFeatureBatchV1,
@@ -191,7 +220,7 @@ impl CellHeadV1 {
             return Err(CellHeadError::GenerationMismatch);
         }
         let features = batch
-            .features_for_cell(&self.cell_id)
+            .features_for_cell(self.cell_id)
             .ok_or(CellHeadError::CellNotInBatch)?;
         if features.len() != self.input_width {
             return Err(CellHeadError::FeatureWidthMismatch);
@@ -297,7 +326,7 @@ pub fn canonical_cell_head_digest_v1(
 }
 
 fn canonical_cell_head_action_digest_v1(
-    head: &CellHeadV1,
+    head: &CellHeadHeaderV1<'_>,
     batch: &SharedFeatureBatchV1,
     action_logits_q24: &[i64],
     value_q24: i64,
@@ -306,7 +335,7 @@ fn canonical_cell_head_action_digest_v1(
 ) -> Digest32 {
     let mut bytes = Vec::new();
     bytes.extend_from_slice(b"hepta.neuron.cell-head.action.v1");
-    push_id(&mut bytes, &head.cell_id);
+    push_id(&mut bytes, head.cell_id);
     bytes.extend_from_slice(&head.generation.get().to_be_bytes());
     bytes.extend_from_slice(head.encoder_digest.as_array());
     bytes.extend_from_slice(head.head_digest.as_array());

@@ -84,18 +84,26 @@ fn partitions_preserve_the_entire_native_output_and_action_digest() {
         bias[actions + 1] = 1;
         let head = head(width, actions, weights, bias);
         let batch = batch(&head, "request:partition", /*input*/ 1, features);
-        let mut parts = Vec::new();
+        let expected = head.evaluate(&batch).map_err(Into::into);
+        let full_weights = Arc::downgrade(&head.weights_q24);
+        let plan = head.merge_plan();
+        let mut shards = Vec::new();
         let mut start = 0;
         while start < width {
             let end = (start + 1 + (next() % 113) as usize).min(width);
-            parts.push(must(head.evaluate_partial(&batch, start..end)));
+            let shard = must(head.column_shard(start..end));
+            assert_eq!(shard.weights_q24().len(), (end - start) * (actions + 2));
+            shards.push(shard);
             start = end;
         }
+        drop(head);
+        assert!(full_weights.upgrade().is_none());
+        let mut parts: Vec<_> = shards
+            .iter()
+            .map(|shard| must(shard.evaluate_partial(&batch)))
+            .collect();
         parts.reverse();
-        assert_eq!(
-            head.merge_partials(&batch, &parts),
-            head.evaluate(&batch).map_err(Into::into)
-        );
+        assert_eq!(plan.merge_partials(&batch, &parts), expected);
     }
 }
 
@@ -139,15 +147,17 @@ fn full_native_width_keeps_i128_cancellation() {
         /*input*/ 1,
         vec![MAX_CELL_HEAD_Q24_V1; width],
     );
+    let expected = head.evaluate(&batch).map_err(Into::into);
+    let left = must(head.column_shard(0..width / 2));
+    let right = must(head.column_shard(width / 2..width));
+    let plan = head.merge_plan();
+    drop(head);
     let parts = [
-        must(head.evaluate_partial(&batch, 0..width / 2)),
-        must(head.evaluate_partial(&batch, width / 2..width)),
+        must(left.evaluate_partial(&batch)),
+        must(right.evaluate_partial(&batch)),
     ];
     assert!(parts[0].accumulators_q48()[0] > i128::from(i64::MAX));
-    assert_eq!(
-        head.merge_partials(&batch, &parts),
-        head.evaluate(&batch).map_err(Into::into)
-    );
+    assert_eq!(plan.merge_partials(&batch, &parts), expected);
 }
 
 #[test]
@@ -155,13 +165,16 @@ fn request_input_and_feature_identity_cannot_be_rebound() {
     let head = head(/*width*/ 2, /*actions*/ 1, vec![0; 6], vec![0; 3]);
     let original = batch(&head, "request:original", /*input*/ 1, vec![1, 2]);
     let part = must(head.evaluate_partial(&original, 0..2));
-    for other in [
+    let others = [
         batch(&head, "request:other", /*input*/ 1, vec![1, 2]),
         batch(&head, "request:original", /*input*/ 2, vec![1, 2]),
         batch(&head, "request:original", /*input*/ 1, vec![1, 3]),
-    ] {
+    ];
+    let plan = head.merge_plan();
+    drop(head);
+    for other in others {
         assert_eq!(
-            head.merge_partials(&other, std::slice::from_ref(&part)),
+            plan.merge_partials(&other, std::slice::from_ref(&part)),
             Err(CellHeadPartialErrorV1::BindingMismatch)
         );
     }
@@ -172,6 +185,8 @@ fn every_binding_channel_is_checked_at_merge() {
     let head = head(/*width*/ 1, /*actions*/ 1, vec![0; 3], vec![0; 3]);
     let batch = batch(&head, "request:binding", /*input*/ 1, vec![1]);
     let original = must(head.evaluate_partial(&batch, 0..1));
+    let plan = head.merge_plan();
+    drop(head);
     for channel in 0..7 {
         let mut part = original.clone();
         let changed = Digest32::of_bytes(b"changed");
@@ -185,7 +200,7 @@ fn every_binding_channel_is_checked_at_merge() {
             _ => part.binding.feature = changed,
         }
         assert_eq!(
-            head.merge_partials(&batch, &[part]),
+            plan.merge_partials(&batch, &[part]),
             Err(CellHeadPartialErrorV1::BindingMismatch)
         );
     }
@@ -202,22 +217,14 @@ fn missing_retried_and_overlapping_ranges_are_rejected() {
     let batch = batch(&head, "request:coverage", /*input*/ 1, vec![0; 4]);
     let left = must(head.evaluate_partial(&batch, 0..2));
     let right = must(head.evaluate_partial(&batch, 2..4));
-    assert_eq!(
-        head.merge_partials(&batch, &[]),
-        Err(CellHeadPartialErrorV1::MissingCoverage)
-    );
-    assert_eq!(
-        head.merge_partials(&batch, std::slice::from_ref(&left)),
-        Err(CellHeadPartialErrorV1::MissingCoverage)
-    );
-    assert_eq!(
-        head.merge_partials(&batch, &[left.clone(), left.clone(), right]),
-        Err(CellHeadPartialErrorV1::Overlap)
-    );
     let overlap = must(head.evaluate_partial(&batch, 1..4));
     assert_eq!(
-        head.merge_partials(&batch, &[left, overlap]),
-        Err(CellHeadPartialErrorV1::Overlap)
+        head.column_shard(0..5),
+        Err(CellHeadPartialErrorV1::InvalidRange)
+    );
+    assert_eq!(
+        head.column_shard(2..2),
+        Err(CellHeadPartialErrorV1::InvalidRange)
     );
     assert_eq!(
         head.evaluate_partial(&batch, 0..5),
@@ -227,6 +234,24 @@ fn missing_retried_and_overlapping_ranges_are_rejected() {
         head.evaluate_partial(&batch, 2..2),
         Err(CellHeadPartialErrorV1::InvalidRange)
     );
+    let plan = head.merge_plan();
+    drop(head);
+    assert_eq!(
+        plan.merge_partials(&batch, &[]),
+        Err(CellHeadPartialErrorV1::MissingCoverage)
+    );
+    assert_eq!(
+        plan.merge_partials(&batch, std::slice::from_ref(&left)),
+        Err(CellHeadPartialErrorV1::MissingCoverage)
+    );
+    assert_eq!(
+        plan.merge_partials(&batch, &[left.clone(), left.clone(), right]),
+        Err(CellHeadPartialErrorV1::Overlap)
+    );
+    assert_eq!(
+        plan.merge_partials(&batch, &[left, overlap]),
+        Err(CellHeadPartialErrorV1::Overlap)
+    );
 }
 
 #[test]
@@ -234,16 +259,18 @@ fn malformed_local_values_and_native_output_limits_are_rejected() {
     let head = head(/*width*/ 1, /*actions*/ 1, vec![0; 3], vec![0; 3]);
     let batch = batch(&head, "request:range", /*input*/ 1, vec![1]);
     let original = must(head.evaluate_partial(&batch, 0..1));
+    let plan = head.merge_plan();
+    drop(head);
     let mut malformed = original.clone();
     malformed.accumulator_q48.pop();
     assert_eq!(
-        head.merge_partials(&batch, &[malformed]),
+        plan.merge_partials(&batch, &[malformed]),
         Err(CellHeadPartialErrorV1::AccumulatorShape)
     );
     let mut malformed = original.clone();
     malformed.accumulator_q48[0] = i128::from(MAX_CELL_HEAD_Q24_V1).pow(2) + 1;
     assert_eq!(
-        head.merge_partials(&batch, &[malformed]),
+        plan.merge_partials(&batch, &[malformed]),
         Err(CellHeadPartialErrorV1::AccumulatorRange)
     );
     for row in [0, 2] {
@@ -254,10 +281,49 @@ fn malformed_local_values_and_native_output_limits_are_rejected() {
             -CELL_HEAD_Q24_SCALE
         };
         assert_eq!(
-            head.merge_partials(&batch, &[malformed]),
+            plan.merge_partials(&batch, &[malformed]),
             Err(CellHeadPartialErrorV1::Head(
                 CellHeadError::OutputRangeViolation
             ))
         );
     }
+}
+
+#[test]
+fn owned_workers_execute_after_full_head_drop() {
+    let width = 257;
+    let mut weights: Vec<_> = (0..width * 4).map(|i| (i % 997) as i64 - 498).collect();
+    weights[width * 3..].fill(0);
+    let head = head(width, /*actions*/ 2, weights, vec![1, -1, 2, 1]);
+    let batch = batch(
+        &head,
+        "request:threads",
+        /*input*/ 1,
+        (0..width).map(|i| (i as i64 - 128) * 4096).collect(),
+    );
+    let expected = head.evaluate(&batch).map_err(Into::into);
+    let full_weights = Arc::downgrade(&head.weights_q24);
+    let plan = head.merge_plan();
+    let shards = [
+        must(head.column_shard(0..1)),
+        must(head.column_shard(1..129)),
+        must(head.column_shard(129..width)),
+    ];
+    drop(head);
+    assert!(full_weights.upgrade().is_none());
+    let parts = std::thread::scope(|scope| {
+        let handles: Vec<_> = shards
+            .into_iter()
+            .map(|shard| {
+                let batch = &batch;
+                scope.spawn(move || shard.evaluate_partial(batch))
+            })
+            .collect();
+        handles
+            .into_iter()
+            .rev()
+            .map(|handle| must(must(handle.join())))
+            .collect::<Vec<_>>()
+    });
+    assert_eq!(plan.merge_partials(&batch, &parts), expected);
 }
