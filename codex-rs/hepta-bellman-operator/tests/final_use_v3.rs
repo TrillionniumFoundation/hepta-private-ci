@@ -270,7 +270,7 @@ impl Drop for Fixture {
 
 fn decision(prefix: &str) -> ProductionDecisionV2 {
     let selected = id(format!("{prefix}.selected"));
-    let candidates = vec![selected.clone(), id(format!("{prefix}.abstain"))];
+    let candidates = vec![selected.clone(), id("abstain")];
     ProductionDecisionV2 {
         record_id: id(format!("{prefix}.decision-record")),
         episode_id: id(format!("{prefix}.episode")),
