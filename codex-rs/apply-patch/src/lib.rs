@@ -114,6 +114,16 @@ pub enum ApplyPatchError {
     ImplicitInvocation,
 }
 
+impl ApplyPatchError {
+    /// Returns the original filesystem error kind when the patch failed on I/O.
+    pub fn io_error_kind(&self) -> Option<io::ErrorKind> {
+        match self {
+            Self::IoError(error) => Some(error.source.kind()),
+            _ => None,
+        }
+    }
+}
+
 impl From<std::io::Error> for ApplyPatchError {
     fn from(err: std::io::Error) -> Self {
         ApplyPatchError::IoError(IoError {
@@ -442,13 +452,15 @@ async fn apply_hunks_with_options(
             writeln!(stderr, "{msg}").map_err(|error| {
                 ApplyPatchFailure::new(ApplyPatchError::from(error), delta.clone())
             })?;
-            let error = if let Some(io) = error.downcast_ref::<std::io::Error>() {
-                ApplyPatchError::from(io)
-            } else {
-                ApplyPatchError::IoError(IoError {
-                    context: msg,
-                    source: std::io::Error::other(error),
-                })
+            let error = match error.downcast::<ApplyPatchError>() {
+                Ok(error) => error,
+                Err(error) => match error.downcast::<io::Error>() {
+                    Ok(error) => ApplyPatchError::from(error),
+                    Err(error) => ApplyPatchError::IoError(IoError {
+                        context: msg,
+                        source: io::Error::other(error),
+                    }),
+                },
             };
             Err(ApplyPatchFailure::new(error, delta))
         }

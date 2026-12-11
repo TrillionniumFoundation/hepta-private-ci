@@ -14,6 +14,7 @@ use codex_otel::ARTIFACT_OPERATION_STARTED_METRIC;
 use codex_protocol::error::CodexErrorDetails;
 use codex_protocol::error::SandboxErr;
 use codex_protocol::exec_output::ExecToolCallOutput;
+use codex_protocol::exec_output::StreamOutput;
 use codex_protocol::items::CommandExecutionItem;
 use codex_protocol::items::CommandExecutionStatus;
 use codex_protocol::items::FileChangeItem;
@@ -421,6 +422,21 @@ impl ToolEmitter {
                     let result = Err(FunctionCallError::RespondToModel(response));
                     (event, result)
                 }
+                CodexErrorDetails::UnsupportedOperation(_)
+                    if matches!(self, Self::ApplyPatch { .. }) && applied_patch_delta.is_some() =>
+                {
+                    let message = format!("execution error: {err:?}");
+                    // Preserve any committed patch prefix while reporting a failed tool item.
+                    let event = ToolEventStage::Success {
+                        output: ExecToolCallOutput {
+                            exit_code: 1,
+                            stderr: StreamOutput::new(message.clone()),
+                            ..Default::default()
+                        },
+                        applied_patch_delta,
+                    };
+                    (event, Err(FunctionCallError::RespondToModel(message)))
+                }
                 _ => {
                     let message = format!("execution error: {err:?}");
                     let event = ToolEventStage::Failure(ToolEventFailure::Message(message.clone()));
@@ -751,6 +767,17 @@ mod tests {
         assert_failed_apply_patch_tracks_committed_delta(
             Err(ToolError::Rejected("rejected by user".to_string())),
             PatchApplyStatus::Declined,
+        )
+        .await;
+    }
+
+    #[tokio::test]
+    async fn unavailable_apply_patch_preserves_a_committed_prefix() {
+        assert_failed_apply_patch_tracks_committed_delta(
+            Err(ToolError::Codex(CodexErr::UnsupportedOperation(
+                "filesystem execution is unavailable".to_string(),
+            ))),
+            PatchApplyStatus::Failed,
         )
         .await;
     }
