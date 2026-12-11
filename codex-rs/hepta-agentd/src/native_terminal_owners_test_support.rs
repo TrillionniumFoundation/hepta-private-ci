@@ -31,11 +31,6 @@ pub(crate) fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
 }
 
-pub(crate) enum WitnessMode {
-    Writable,
-    ReadOnly,
-}
-
 pub(crate) struct Signing {
     pub now: u64,
     pub verifier: Arc<LearningEvidenceVerifierV1>,
@@ -101,7 +96,7 @@ pub(crate) fn open_directory(path: &Path) -> std::io::Result<File> {
 
 pub(crate) fn learning(
     path: &Path,
-    mode: WitnessMode,
+    configure_witness: impl FnOnce(LedgerWitnessStore, Digest32) -> TestResult<LedgerWitnessStore>,
     now: u64,
 ) -> TestResult<(LedgerWriter, Signing)> {
     std::fs::create_dir(path)?;
@@ -184,13 +179,7 @@ pub(crate) fn learning(
     let binding = digest("native-ledger-binding");
     let ledger = DurableLedger::create(create("ledger")?, binding, 64)?;
     let writable = LedgerWitnessStore::create(create("witness")?, binding)?;
-    let witness = match mode {
-        WitnessMode::Writable => writable,
-        WitnessMode::ReadOnly => {
-            drop(writable);
-            LedgerWitnessStore::recover(File::open(path.join("witness"))?, binding)?
-        }
-    };
+    let witness = configure_witness(writable, binding)?;
     let parent = open_directory(path)?;
     let writer = LedgerWriter::from_durable(ledger, witness, activated, &parent, &parent)?;
     Ok((

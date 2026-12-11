@@ -46,6 +46,11 @@ fn config_binds_exact_registered_agent_roots_and_workspace() {
         workspace.clone(),
     )
     .expect("exact roots must load");
+    let profile = codex_hepta_memory::MemoryFederationHostProfile::default()
+        .with_per_owner_budget(std::time::Duration::from_millis(31))
+        .expect("validated owner budget");
+    config = config.with_memory_federation_host_profile(profile);
+    assert_eq!(config.memory_federation_host_profile(), profile);
     assert_eq!(config.identity().agent_id, agent_id);
     assert_eq!(config.identity().workspace, workspace);
     assert_eq!(config.identity().resources, resources);

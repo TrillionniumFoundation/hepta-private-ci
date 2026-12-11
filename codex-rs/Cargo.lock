@@ -3494,6 +3494,7 @@ dependencies = [
  "core_test_support",
  "ed25519-dalek",
  "http 1.5.0",
+ "pretty_assertions",
  "rustix 1.1.6",
  "serde",
  "serde_json",
@@ -4016,6 +4017,19 @@ name = "codex-hepta-memory-federation"
 version = "0.0.0"
 dependencies = [
  "codex-hepta-types",
+]
+
+[[package]]
+name = "codex-hepta-memory-federation-wire"
+version = "0.0.0"
+dependencies = [
+ "codex-hepta-types",
+ "codex-hepta-wire",
+ "hmac 0.12.1",
+ "pretty_assertions",
+ "rand 0.9.3",
+ "sha2 0.10.9",
+ "zeroize",
 ]
 
 [[package]]

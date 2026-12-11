@@ -10,6 +10,7 @@ use codex_hepta_automation::AutomationError;
 use codex_hepta_automation::AutomationStore;
 use codex_hepta_cognitive_store::DurableCognitiveStore as CognitiveStore;
 use codex_hepta_memory::CognitiveRuntime;
+use codex_hepta_memory::MemoryFederationHostProfile;
 use codex_utils_absolute_path::AbsolutePathBuf;
 use tokio::time::Instant;
 use tokio::time::sleep;
@@ -81,6 +82,7 @@ pub async fn run(
     let intelligence_product = config.intelligence_product_runner();
     let intelligence_invocation = config.intelligence_invocation_provider();
     let objective_input_owner = config.objective_input_owner();
+    let memory_federation_host_profile = config.memory_federation_host_profile();
     let (identity, registry, writer_lock) = config.into_parts();
     let writer_lock = Arc::new(writer_lock);
     let federation_owner_layouts = registry
@@ -227,6 +229,7 @@ pub async fn run(
         &state,
         cognitive_runtime,
         federation_owner_layouts,
+        memory_federation_host_profile,
     )
     .await?;
     let automation_layout = identity.layout.clone();
@@ -397,12 +400,17 @@ async fn attach_federation_after_generation_fence(
     state: &AgentdState,
     runtime: CognitiveRuntime,
     owner_layouts: Vec<codex_hepta_paths::HeptaAgentLayout>,
+    host_profile: MemoryFederationHostProfile,
 ) -> Result<CognitiveRuntime, AgentdError> {
     if runtime.available_store().is_none() || owner_layouts.is_empty() {
         return Ok(runtime);
     }
     state.refresh_generation()?;
-    let runtime = runtime.with_federation_sources(state.identity().agent_id.clone(), owner_layouts);
+    let runtime = runtime.with_federation_sources_profile(
+        state.identity().agent_id.clone(),
+        owner_layouts,
+        host_profile,
+    );
     // Physical federation reads rediscover current grants. Fence the fleet
     // generation on both sides of composition without freezing a reader set.
     state.refresh_generation()?;

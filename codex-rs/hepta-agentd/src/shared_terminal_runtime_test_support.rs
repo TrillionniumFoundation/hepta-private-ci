@@ -1,4 +1,5 @@
 //! Synthetic test credentials, actual durable owners and Fleet/Memory stores.
+use std::fs::File;
 use std::path::Path;
 use std::sync::Arc;
 
@@ -8,6 +9,7 @@ use codex_hepta_fleet::AgentManifest;
 use codex_hepta_fleet::FleetRegistry;
 use codex_hepta_fleet::ResourceBudget;
 use codex_hepta_fleet::WorkspaceBinding;
+use codex_hepta_learning_ledger::LedgerWitnessStore;
 use codex_hepta_memory::CognitiveStore;
 use codex_hepta_memory::FederationConsumerAccess;
 use codex_hepta_paths::HeptaFleetRoot;
@@ -27,8 +29,12 @@ use crate::shared_terminal_runtime::SharedTerminalRuntimeOwnerV1;
 
 #[path = "native_terminal_owners_test_support.rs"]
 mod owners;
-pub(crate) use owners::WitnessMode;
 pub(crate) use owners::digest;
+
+pub(crate) enum WitnessMode {
+    Writable,
+    ReadOnly,
+}
 
 // The unit suite retains its established assertion boundary. Shared setup
 // itself returns errors so the public integration can propagate every failure.
@@ -82,7 +88,21 @@ pub(super) fn learning(
     mode: WitnessMode,
     now: u64,
 ) -> (Arc<IntuitionPolicyLearningSink>, Signing) {
-    let (writer, signing) = owners::learning(path, mode, now).expect("fixture learning owner");
+    let (writer, signing) = owners::learning(
+        path,
+        |writable, binding| {
+            let witness = match mode {
+                WitnessMode::Writable => writable,
+                WitnessMode::ReadOnly => {
+                    drop(writable);
+                    LedgerWitnessStore::recover(File::open(path.join("witness"))?, binding)?
+                }
+            };
+            Ok(witness)
+        },
+        now,
+    )
+    .expect("fixture learning owner");
     (
         Arc::new(IntuitionPolicyLearningSink::new(writer)),
         Signing(signing),
@@ -96,7 +116,7 @@ pub(crate) struct Fixture {
     pub config: AgentdConfig,
     pub state: Arc<AgentdState>,
     pub learning: Arc<IntuitionPolicyLearningSink>,
-    pub signing: Signing,
+    pub(super) signing: Signing,
     pub source: Arc<CognitiveStore>,
     pub handle: SharedTerminalRuntimeHandleV1,
     pub cancellation: CancellationToken,
@@ -137,7 +157,7 @@ impl Fixture {
         )
         .expect("real config");
         let identity = config.identity().clone();
-        let now = crate::authbus_ingress::now_ms().expect("native millisecond clock");
+        let now = owners::now_ms().expect("native millisecond clock");
         let (learning, signing) = learning(&canonical.join("learning"), mode, now);
         let pins = AgentdIntuitionPolicyPinsV2 {
             policy_profile_digest: digest("native-policy-profile"),
