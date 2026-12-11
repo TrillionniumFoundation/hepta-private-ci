@@ -61,15 +61,15 @@ impl AgentdCompactionCheckpointHostV1 {
             now_unix_seconds,
         )
         .await
-        .map_err(compaction_error)?;
+        .map_err(AgentdError::from)?;
         coordinator
             .verify_integrity(now_unix_seconds)
             .await
-            .map_err(compaction_error)?;
+            .map_err(AgentdError::from)?;
         coordinator
             .reconcile_claims(now_unix_seconds)
             .await
-            .map_err(compaction_error)?;
+            .map_err(AgentdError::from)?;
         production_writer
             .writer()
             .verify_current_authority()
@@ -110,7 +110,7 @@ impl AgentdCompactionCheckpointHostV1 {
         coordinator
             .renew_lease(lease_expires_at_unix_seconds, now_unix_seconds)
             .await
-            .map_err(compaction_error)
+            .map_err(AgentdError::from)
     }
 
     pub async fn install_successor_manifest(
@@ -123,7 +123,7 @@ impl AgentdCompactionCheckpointHostV1 {
         let digest = successor
             .install_successor_manifest(manifest_bytes, now_unix_seconds)
             .await
-            .map_err(compaction_error)?;
+            .map_err(AgentdError::from)?;
         *self.coordinator.lock().map_err(compaction_error)? = Arc::new(successor);
         Ok(digest)
     }
@@ -144,7 +144,7 @@ impl AgentdCompactionCheckpointHostV1 {
                 now_unix_seconds,
             )
             .await
-            .map_err(compaction_error)
+            .map_err(AgentdError::from)
     }
 
     pub async fn recover_current_checkpoint(
@@ -157,7 +157,7 @@ impl AgentdCompactionCheckpointHostV1 {
         let selection = coordinator
             .recover_current_checkpoint(scope_id, purpose_id, now_unix_seconds)
             .await
-            .map_err(compaction_error)?;
+            .map_err(AgentdError::from)?;
         // A historical signature does not outlive current writer authority.
         self.production_writer
             .writer()
@@ -176,7 +176,7 @@ impl AgentdCompactionCheckpointHostV1 {
         coordinator
             .revoke_checkpoint(checkpoint_digest, reason_digest, revoked_at_unix_seconds)
             .await
-            .map_err(compaction_error)
+            .map_err(AgentdError::from)
     }
 
     pub async fn release_source_retention(
@@ -188,7 +188,7 @@ impl AgentdCompactionCheckpointHostV1 {
         coordinator
             .release_source_retention(checkpoint_digest, now_unix_seconds)
             .await
-            .map_err(compaction_error)
+            .map_err(AgentdError::from)
     }
 
     pub async fn claim_next_publication_event(
@@ -200,7 +200,7 @@ impl AgentdCompactionCheckpointHostV1 {
         coordinator
             .claim_next_outbox(now_unix_seconds, claim_token)
             .await
-            .map_err(compaction_error)
+            .map_err(AgentdError::from)
     }
 
     pub async fn complete_publication_event(
@@ -212,7 +212,7 @@ impl AgentdCompactionCheckpointHostV1 {
         coordinator
             .complete_outbox(event, delivered_at_unix_seconds)
             .await
-            .map_err(compaction_error)
+            .map_err(AgentdError::from)
     }
 
     pub async fn reconcile_startup(&self, now_unix_seconds: u64) -> Result<u64, AgentdError> {
@@ -220,11 +220,11 @@ impl AgentdCompactionCheckpointHostV1 {
         coordinator
             .verify_integrity(now_unix_seconds)
             .await
-            .map_err(compaction_error)?;
+            .map_err(AgentdError::from)?;
         coordinator
             .reconcile_claims(now_unix_seconds)
             .await
-            .map_err(compaction_error)
+            .map_err(AgentdError::from)
     }
 }
 
