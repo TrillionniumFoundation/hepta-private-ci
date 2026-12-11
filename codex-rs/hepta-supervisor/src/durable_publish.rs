@@ -44,7 +44,11 @@ pub(crate) fn publish_at(staging: &Path, destination: &Path, component: &str) ->
             "durable replacement must remain in the staging directory",
         ));
     }
-    publish_same_directory(staging, destination, component)
+    publish_same_directory(staging, destination, component)?;
+    // This hook represents a lost acknowledgment after the platform operation
+    // succeeded. Unix directory sync and Windows write-through replacement
+    // remain in the platform implementations below.
+    crate::durability::check(component, "publication_ack")
 }
 
 #[cfg(unix)]

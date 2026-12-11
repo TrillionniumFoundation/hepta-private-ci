@@ -47,6 +47,10 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
+#[path = "plasticity_product_replay.rs"]
+mod replay;
+pub use replay::replay_authenticated_parameter_plasticity_v1;
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct PlasticityAdmissionEvidenceV1 {
     pub baseline_id: StableId,

@@ -302,6 +302,15 @@ impl PlannerStoreV1 {
         &self.entries
     }
 
+    /// Validate the pinned checkpoint before returning archival observations.
+    /// These records still do not constitute live execution authority.
+    pub(crate) fn current_records(
+        &mut self,
+    ) -> Result<&[PlannerStoredRecordV1], PlannerStoreError> {
+        self.ensure_current()?;
+        Ok(&self.entries)
+    }
+
     #[must_use]
     pub fn checkpoint(&self) -> &SignedPlannerCheckpointV1 {
         &self.checkpoint
@@ -409,21 +418,14 @@ impl PlannerStoreV1 {
         prospective.push(entry.clone());
         replay(&prospective)?;
         let frame = codec::encode_entry(self.checkpoint.checkpoint.store_id, &entry)?;
-        if self.files.active.metadata()?.len() + frame.len() as u64
-            > self.options.rotate_after_bytes
-        {
+        if self.files.active_len()? + frame.len() as u64 > self.options.rotate_after_bytes {
             self.compact()?;
         }
         self.files
             .check_capacity(&self.options, frame.len(), /*new_segment*/ false)?;
         #[cfg(test)]
         if self.fault == Some(TestFault::PartialAppend) {
-            use std::io::Seek;
-            use std::io::SeekFrom;
-            use std::io::Write;
-            self.files.active.seek(SeekFrom::End(0))?;
-            self.files.active.write_all(&frame[..frame.len() / 2])?;
-            self.files.active.sync_all()?;
+            self.files.append_and_sync(&frame[..frame.len() / 2])?;
             self.poisoned = true;
             return Err(PlannerStoreError::InjectedFailure);
         }
@@ -589,7 +591,7 @@ impl PlannerStoreV1 {
             }
             Ok(true)
         })?;
-        if files.active.metadata()?.len() != codec::HEADER_BYTES as u64 {
+        if files.active_len()? != codec::HEADER_BYTES as u64 {
             return Err(PlannerStoreError::IdentityConflict);
         }
         files.replace_active(&bytes)?;

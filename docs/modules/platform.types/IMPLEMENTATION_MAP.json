@@ -39,7 +39,8 @@
       "publicSymbols": [
         "BoundedText",
         "BoundedBytes"
-      ]
+      ],
+      "sourceBlob": "5b8afd7be362d5383283d03b785b57b6128fa28d"
     },
     {
       "operation": "validate_id",
@@ -59,7 +60,8 @@
         "IdProfileV1",
         "IdNamespaceV1",
         "validate_id"
-      ]
+      ],
+      "sourceBlob": "5dd1c69efc956909c17662932ce08daf973c178c"
     },
     {
       "operation": "raw_authority_ingress",
@@ -78,7 +80,8 @@
         "AuthorityFlagsV1",
         "AuthorityPosture",
         "NonAuthorizingPosture"
-      ]
+      ],
+      "sourceBlob": "5dd1c69efc956909c17662932ce08daf973c178c"
     },
     {
       "operation": "canonical_digest_v1",
@@ -98,7 +101,8 @@
       "publicSymbols": [
         "canonical_encode_v1",
         "canonical_digest_v1"
-      ]
+      ],
+      "sourceBlob": "cbee1b36b6744f4cf91faed5672e8690a1c6824a"
     },
     {
       "operation": "canonical_validate_v1",
@@ -117,7 +121,8 @@
       "delegatedCallees": [],
       "publicSymbols": [
         "canonical_validate_v1"
-      ]
+      ],
+      "sourceBlob": "cbee1b36b6744f4cf91faed5672e8690a1c6824a"
     },
     {
       "operation": "fixed_q32",
@@ -136,7 +141,8 @@
         "FixedQ32",
         "ProbabilityQ32",
         "FIXED_Q32_ARITHMETIC_PROFILE_V1"
-      ]
+      ],
+      "sourceBlob": "3c2674dce405fd20f254f5f1816654aae99d7c13"
     },
     {
       "operation": "contract_registry_v1",
@@ -155,7 +161,8 @@
         "ContractRegistryV1",
         "RegistryDefinitionV1",
         "RegistryKindV1"
-      ]
+      ],
+      "sourceBlob": "54e86afe44e7844bf3e7399a01759c7f494f0774"
     },
     {
       "operation": "numeric_profile_definition_v1",
@@ -173,7 +180,8 @@
       "publicSymbols": [
         "NumericProfileV1",
         "NumericProfileDefinitionV1"
-      ]
+      ],
+      "sourceBlob": "9fed9828bcd2c1534b2971c6bb87770034a0f1ed"
     },
     {
       "operation": "rescale_signal",
@@ -192,7 +200,8 @@
         "NumericSignalV1",
         "NumericConversionReceiptV1",
         "rescale_signal"
-      ]
+      ],
+      "sourceBlob": "b7fb413b4ad7b17ab554802f67a8e3a6a422ace4"
     },
     {
       "operation": "rescale_signal_registered",
@@ -209,7 +218,8 @@
       "delegatedCallees": [],
       "publicSymbols": [
         "rescale_signal_registered"
-      ]
+      ],
+      "sourceBlob": "b7fb413b4ad7b17ab554802f67a8e3a6a422ace4"
     },
     {
       "operation": "generated_bindings_v1",
@@ -229,7 +239,8 @@
         "generated/python/hepta_platform_types_v1.py",
         "generated/javascript/hepta_platform_types_v1.mjs",
         "generated/typescript/hepta_platform_types_v1.d.ts"
-      ]
+      ],
+      "sourceBlob": "f8f2d0ceb0d84d79cbf0121a727259b140f7b2f2"
     }
   ],
   "ownedTargetProtocols": [
@@ -277,12 +288,35 @@
   ],
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "4c2fe474101d4756202edd6d44e24588de144654",
-    "tree": "a8ad7887e95fc6693040ece09f32e7c38c3a4320"
+    "commit": "dbb486fe000916b752a144016c9e951849a8c40e",
+    "tree": "370c7b671c56858ce7904b15507d07baf98825ea"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
     "codex-rs/Cargo.toml",
-    "codex-rs/hepta-types"
-  ]
+    "codex-rs/hepta-types",
+    "codex-rs/hepta-types/bindings/generate_bindings.py",
+    "codex-rs/hepta-types/bindings/verify_generated.mjs",
+    "codex-rs/hepta-types/bindings/verify_generated.py",
+    "codex-rs/hepta-types/conformance/verify_rejections.mjs",
+    "codex-rs/hepta-types/conformance/verify_rejections.py",
+    "codex-rs/hepta-types/conformance/verify_vectors.py",
+    "codex-rs/hepta-types/conformance/verify_vectors.ts",
+    "codex-rs/hepta-types/src/bounded.rs",
+    "codex-rs/hepta-types/src/bounded_tests.rs",
+    "codex-rs/hepta-types/src/canonical_digest.rs",
+    "codex-rs/hepta-types/src/canonical_digest_tests.rs",
+    "codex-rs/hepta-types/src/fixed.rs",
+    "codex-rs/hepta-types/src/fixed_tests.rs",
+    "codex-rs/hepta-types/src/identity.rs",
+    "codex-rs/hepta-types/src/identity_tests.rs",
+    "codex-rs/hepta-types/src/numeric_conversion.rs",
+    "codex-rs/hepta-types/src/numeric_conversion_tests.rs",
+    "codex-rs/hepta-types/src/numeric_profile.rs",
+    "codex-rs/hepta-types/src/numeric_profile_tests.rs",
+    "codex-rs/hepta-types/src/registry.rs",
+    "codex-rs/hepta-types/src/registry_tests.rs",
+    "docs/modules/platform.types/TECHNICAL.md"
+  ],
+  "mappingSourceIdentityMode": "exact_blob"
 }

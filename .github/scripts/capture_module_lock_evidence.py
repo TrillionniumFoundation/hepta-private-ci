@@ -80,8 +80,15 @@ def source_bytes(root, name):
             value.st_ctime_ns,
         )
 
-    if len(data) > MAX_FILE or any(
-        signature(value) != signature(before) for value in (opened, after, plain(path))
+    # CPython 3.12.10 on Windows reports creation time as pathname st_ctime,
+    # but change time as descriptor st_ctime. Compare that field only within
+    # one query family; keep identity, size and mtime equal across both.
+    final = plain(path)
+    if (
+        len(data) > MAX_FILE
+        or signature(before) != signature(final)
+        or signature(opened) != signature(after)
+        or signature(before)[:-1] != signature(opened)[:-1]
     ):
         raise CaptureError("source_changed_during_read")
     return data
@@ -285,7 +292,13 @@ def capture(root, runner_temp, build_outcome, prior_status):
         "manifest.json",
         (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode(),
     )
-    return 0 if manifest["capture_status"] == "COMPLETE" else 1
+    if manifest["capture_status"] != "COMPLETE":
+        print(
+            f"Module lock evidence capture failed: {manifest['error']}.",
+            file=sys.stderr,
+        )
+        return 1
+    return 0
 
 
 def main():

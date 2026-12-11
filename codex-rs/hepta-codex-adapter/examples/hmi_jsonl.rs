@@ -71,7 +71,7 @@ enum OutputLine {
     Control(Value),
     Presentation {
         requests: HmiRequestsV1,
-        event: HmiEventV1,
+        event: Box<HmiEventV1>,
     },
 }
 
@@ -182,7 +182,7 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
             event = connection.events.next(), if !event_stream_ended => match event? {
                 Some(event) => output.send(&connection.requests, OutputLine::Presentation {
                     requests: connection.requests.clone(),
-                    event,
+                    event: Box::new(event),
                 }).await?,
                 None => { event_stream_ended = true; output.emit(&connection.requests,json!({"type":"disconnected","requiresReconciliation":true})).await?; }
             },

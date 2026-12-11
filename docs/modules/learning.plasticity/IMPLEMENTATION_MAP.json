@@ -33,7 +33,8 @@
       "sourcePathExists": true,
       "designOperation": "propose_v2",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "bfbfc27f8f4210ced8eee4210c6120e7cb8a2d00"
     },
     {
       "operation": "verify_parameter_proposal_v2",
@@ -47,7 +48,8 @@
       "sourcePathExists": true,
       "designOperation": "verify_parameter_proposal_v2",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "bfbfc27f8f4210ced8eee4210c6120e7cb8a2d00"
     },
     {
       "operation": "generate_parameter_candidates_v3",
@@ -61,7 +63,8 @@
       "sourcePathExists": true,
       "designOperation": "generate_parameter_candidates_v3",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "8ce94a99a49b4ea0f36e1d4c52ac0e8bb202c3d3"
     },
     {
       "operation": "verify_generated_parameter_candidates_v3",
@@ -75,7 +78,8 @@
       "sourcePathExists": true,
       "designOperation": "verify_generated_parameter_candidates_v3",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "8ce94a99a49b4ea0f36e1d4c52ac0e8bb202c3d3"
     },
     {
       "operation": "propose_topology_v2",
@@ -89,7 +93,8 @@
       "sourcePathExists": true,
       "designOperation": "propose_topology_v2",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "f851a53968d499748404bc2020e553556aef30ab"
     },
     {
       "operation": "verify_topology_proposal_v2",
@@ -103,7 +108,8 @@
       "sourcePathExists": true,
       "designOperation": "verify_topology_proposal_v2",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "f851a53968d499748404bc2020e553556aef30ab"
     },
     {
       "operation": "plan_cell_split_v1",
@@ -121,7 +127,8 @@
       "sourcePathExists": true,
       "designOperation": "plan_cell_split_v1",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "17dc8627ce127fddd6ee56ef948b23b66855c96e"
     },
     {
       "operation": "verify_cell_split_v1",
@@ -135,7 +142,8 @@
       "sourcePathExists": true,
       "designOperation": "verify_cell_split_v1",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "17dc8627ce127fddd6ee56ef948b23b66855c96e"
     },
     {
       "operation": "durableproposalregistry",
@@ -150,7 +158,8 @@
       "sourcePathExists": true,
       "designOperation": "durableproposalregistry",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "867fc7ee755b11819566afc369a03bc88d47023a"
     },
     {
       "operation": "authenticated_product_composition",
@@ -180,7 +189,8 @@
           "module": "learning.ledger",
           "role": "declared_module_dependency_not_callsite_proof"
         }
-      ]
+      ],
+      "sourceBlob": "e277358058959b024c76f462c9e0acd2146841dc"
     },
     {
       "operation": "anchored_product_writer",
@@ -195,7 +205,8 @@
       "sourcePathExists": true,
       "designOperation": "anchored_product_writer",
       "mappingClass": "delegated_composition",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "e277358058959b024c76f462c9e0acd2146841dc"
     },
     {
       "operation": "parameter_mutation_policy",
@@ -210,7 +221,8 @@
       "sourcePathExists": true,
       "designOperation": "parameter_mutation_policy",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "263844f4dc23082ffa2d521ed281402c256db00a"
     },
     {
       "operation": "agentd_process_bootstrap",
@@ -221,7 +233,11 @@
       "tests": [
         "codex-rs/hepta-agentd/tests/plasticity_process_e2e.rs::supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descriptor",
         "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs::tests::descriptor_digest_rejects_byte_substitution",
-        "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs::tests::mutable_owner_hardlink_alias_is_rejected"
+        "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs::tests::mutable_owner_hardlink_alias_is_rejected",
+        "codex-rs/hepta-agentd/src/plasticity_process_files_tests.rs::bounded_bootstrap_read_accepts_exact_limit_and_rejects_larger_input",
+        "codex-rs/hepta-agentd/src/plasticity_process_files_tests.rs::bootstrap_input_requires_an_absolute_nonempty_regular_file",
+        "codex-rs/hepta-agentd/src/plasticity_process_files_tests.rs::existing_bootstrap_writer_preserves_contents_and_updates_the_open_file",
+        "codex-rs/hepta-agentd/src/plasticity_process_files_tests.rs::bootstrap_read_only_handle_reads_the_selected_regular_file"
       ],
       "sourcePathExists": true,
       "designOperation": "agentd_process_bootstrap",
@@ -247,16 +263,17 @@
           "module": "neuron.runtime",
           "role": "declared_module_dependency_not_callsite_proof"
         }
-      ]
+      ],
+      "sourceBlob": "fb9c6fb46c18c84a894feb3c3ab4d83cb3e13dc5"
     },
     {
       "operation": "agentd_plasticity_runtime_owner",
       "nativeSymbol": "PlasticityRuntimeOwnerV1",
-      "sourcePath": "codex-rs/hepta-agentd/src/plasticity_runtime.rs",
+      "sourcePath": "codex-rs/hepta-agentd/src/plasticity_runtime_owner.rs",
       "state": "named_agentd_runtime_bootstrap_creates_long_lived_owner_and_state_held_producer_generation_fenced_bounded_queue_restart_reconcile_tested_not_target_host_qualified",
       "authority": "proposal_registry_only",
       "tests": [
-        "codex-rs/hepta-agentd/src/plasticity_runtime.rs::tests::runtime_queue_capacity_is_bounded",
+        "codex-rs/hepta-agentd/src/plasticity_runtime_budget_tests.rs::runtime_queue_capacity_is_bounded",
         "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs::agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently"
       ],
       "sourcePathExists": true,
@@ -278,13 +295,14 @@
           "module": "learning.eval",
           "role": "declared_module_dependency_not_callsite_proof"
         }
-      ]
+      ],
+      "sourceBlob": "c7b98733dc7e3f2bc84c6d7f6a7f97e2f2eeedbd"
     },
     {
       "operation": "agentd_named_parameter_submission",
       "nativeSymbol": "AgentdLearningPlasticityProducerV1::submit_parameter",
       "sourcePath": "codex-rs/hepta-agentd/src/plasticity_learning_producer.rs",
-      "state": "named_non_test_agentd_learning_producer_source_implemented_calls_state_submission_final_owner_revalidation_not_target_host_executed_or_qualified",
+      "state": "named_non_test_agentd_learning_producer_source_implemented_called_by_state_submission_final_owner_revalidation_not_target_host_executed_or_qualified",
       "authority": "proposal_registry_only",
       "tests": [
         "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs::agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently"
@@ -308,13 +326,14 @@
           "module": "learning.eval",
           "role": "declared_module_dependency_not_callsite_proof"
         }
-      ]
+      ],
+      "sourceBlob": "507dc9a4e89399a3a67dc48c8f8b12f2a1a46a67"
     },
     {
       "operation": "agentd_named_topology_submission",
       "nativeSymbol": "AgentdLearningPlasticityProducerV1::submit_topology",
       "sourcePath": "codex-rs/hepta-agentd/src/plasticity_learning_producer.rs",
-      "state": "named_non_test_agentd_learning_topology_producer_source_implemented_calls_state_submission_final_owner_revalidation_not_target_host_executed_or_qualified",
+      "state": "named_non_test_agentd_learning_topology_producer_source_implemented_called_by_state_submission_final_owner_revalidation_not_target_host_executed_or_qualified",
       "authority": "proposal_registry_only",
       "tests": [
         "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs::agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently"
@@ -338,7 +357,8 @@
           "module": "learning.eval",
           "role": "declared_module_dependency_not_callsite_proof"
         }
-      ]
+      ],
+      "sourceBlob": "507dc9a4e89399a3a67dc48c8f8b12f2a1a46a67"
     },
     {
       "operation": "agentd_parameter_host",
@@ -371,7 +391,8 @@
           "module": "learning.eval",
           "role": "declared_module_dependency_not_callsite_proof"
         }
-      ]
+      ],
+      "sourceBlob": "cc1a2179ae84ed5e82e744567b3680b581af7f0f"
     },
     {
       "operation": "agentd_owner_evidence_resolution",
@@ -405,7 +426,8 @@
           "module": "kernel.evidence",
           "role": "declared_module_dependency_not_callsite_proof"
         }
-      ]
+      ],
+      "sourceBlob": "cc1a2179ae84ed5e82e744567b3680b581af7f0f"
     },
     {
       "operation": "concrete_owner_evidence_adapters",
@@ -434,7 +456,8 @@
           "module": "learning.ledger",
           "role": "declared_module_dependency_not_callsite_proof"
         }
-      ]
+      ],
+      "sourceBlob": "c3db02b42db094556889774b40306198292dc27e"
     },
     {
       "operation": "topology_governed_admission",
@@ -449,7 +472,8 @@
       "sourcePathExists": true,
       "designOperation": "topology_governed_admission",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "760922b6a6f259bc71c454ac42f98d0668efcc76"
     },
     {
       "operation": "durable_topology_registry",
@@ -464,7 +488,8 @@
       "sourcePathExists": true,
       "designOperation": "durable_topology_registry",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "42f04f13ad8fa5bca19e5ad3d025ac1081923719"
     },
     {
       "operation": "authenticated_topology_product_composition",
@@ -485,7 +510,8 @@
           "module": "learning.ledger",
           "role": "declared_module_dependency_not_callsite_proof"
         }
-      ]
+      ],
+      "sourceBlob": "e4d71ed863344823e5dcf4522375ad4cf1f1dd38"
     },
     {
       "operation": "agentd_topology_host",
@@ -512,7 +538,8 @@
           "module": "learning.ledger",
           "role": "declared_module_dependency_not_callsite_proof"
         }
-      ]
+      ],
+      "sourceBlob": "a21aeb28e95cfaf19c1440ee4f32584f07c6ce36"
     },
     {
       "operation": "agentd_anchor_fence_journal",
@@ -528,7 +555,8 @@
       "sourcePathExists": true,
       "designOperation": "agentd_anchor_fence_journal",
       "mappingClass": "delegated_composition",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "6047dadb9bfa88708cc229943b9324b713df7739"
     },
     {
       "operation": "structural_canary_controller",
@@ -547,7 +575,8 @@
       "sourcePathExists": true,
       "designOperation": "structural_canary_controller",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "b7f02f34ff58006ba4e73afcf400c1cb27ed0d4e"
     },
     {
       "operation": "authenticated_structural_canary_observation",
@@ -567,7 +596,8 @@
           "module": "learning.ledger",
           "role": "declared_module_dependency_not_callsite_proof"
         }
-      ]
+      ],
+      "sourceBlob": "52148b2b9968759782e76963eb16acc0b2e7c34d"
     },
     {
       "operation": "runtime_topology_execution",
@@ -594,7 +624,8 @@
           "module": "control.runtime",
           "role": "declared_module_dependency_not_callsite_proof"
         }
-      ]
+      ],
+      "sourceBlob": "96c74d042d205ce8dfac8b495b2ecfa047e8833c"
     },
     {
       "operation": "runtime_topology_recovery",
@@ -619,7 +650,8 @@
           "module": "control.runtime",
           "role": "declared_module_dependency_not_callsite_proof"
         }
-      ]
+      ],
+      "sourceBlob": "96c74d042d205ce8dfac8b495b2ecfa047e8833c"
     },
     {
       "operation": "runtime_structural_canary_fault_rollback",
@@ -649,7 +681,41 @@
           "module": "learning.plasticity",
           "role": "declared_module_dependency_not_callsite_proof"
         }
-      ]
+      ],
+      "sourceBlob": "96c74d042d205ce8dfac8b495b2ecfa047e8833c"
+    },
+    {
+      "operation": "retained_parameter_product_replay",
+      "designOperation": "retained_parameter_product_replay",
+      "nativeSymbol": "replay_authenticated_parameter_plasticity_v1",
+      "sourcePath": "codex-rs/hepta-intelligence/src/plasticity_product_replay.rs",
+      "sourcePathExists": true,
+      "sourceBlob": "5b11aacd3c7e153c02aad717a2256fcc2909455f",
+      "mappingClass": "delegated_composition",
+      "state": "retained_only_current_authorization_rechecked_original_frame_and_current_anchor_kept_distinct_not_product_routed_or_target_host_qualified",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-intelligence/src/plasticity_product_replay_tests.rs::retained_replay_does_not_create_missing_history",
+        "codex-rs/hepta-intelligence/src/plasticity_product_replay_tests.rs::retained_replay_preserves_all_authenticated_dispositions",
+        "codex-rs/hepta-intelligence/src/plasticity_product_replay_tests.rs::retained_replay_after_reopen_keeps_original_frame_and_current_anchor",
+        "codex-rs/hepta-intelligence/src/plasticity_product_replay_tests.rs::retained_replay_requires_current_evidence_and_no_change_evaluator"
+      ],
+      "authority": "retained_proposal_anchor_recommit_only"
+    },
+    {
+      "operation": "agentd_retained_parameter_replay",
+      "designOperation": "agentd_retained_parameter_replay",
+      "nativeSymbol": "replay_agentd_plasticity_v1",
+      "sourcePath": "codex-rs/hepta-agentd/src/plasticity_host_replay.rs",
+      "sourcePathExists": true,
+      "sourceBlob": "6cd531278b77d1d65dd8be37dad0a9c69afc7bfa",
+      "mappingClass": "delegated_composition",
+      "state": "retained_only_current_authorization_rechecked_original_frame_and_current_anchor_kept_distinct_not_product_routed_or_target_host_qualified",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-agentd/src/plasticity_host_replay_tests.rs::retained_replay_rechecks_current_owner_frontier"
+      ],
+      "authority": "retained_proposal_anchor_recommit_only"
     }
   ],
   "repositoryControlledGaps": [
@@ -691,12 +757,36 @@
   ],
   "sourceObjects": [
     {
+      "path": "codex-rs/hepta-agentd/src/control_engineering_terminal_journal.rs",
+      "object": "69dfa8ef546d74910260549eae3ebe0cd488c1eb"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/control_engineering_terminal_journal_tests.rs",
+      "object": "bffa8b56b3feff67dd3a9ad2a9ec61bbba805061"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/control_engineering_terminal_records.rs",
+      "object": "2fe4435b87aea239d7d31dc2d4dece738d1420a3"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "object": "195e82c91834e96414d4961b0b0908b33d73bb39"
+    },
+    {
       "path": "codex-rs/hepta-agentd/src/plasticity_anchor_journal.rs",
       "object": "6047dadb9bfa88708cc229943b9324b713df7739"
     },
     {
       "path": "codex-rs/hepta-agentd/src/plasticity_host.rs",
-      "object": "163677cb0b6320b7d027597d85bb8aa9dfbf232f"
+      "object": "cc1a2179ae84ed5e82e744567b3680b581af7f0f"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_host_replay.rs",
+      "object": "6cd531278b77d1d65dd8be37dad0a9c69afc7bfa"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_host_replay_tests.rs",
+      "object": "759eea2e8aea6f249f4833f2592a1c2eac6d495d"
     },
     {
       "path": "codex-rs/hepta-agentd/src/plasticity_learning_producer.rs",
@@ -708,15 +798,43 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs",
-      "object": "9916ec5ab7751b981738d993bd441480fd672b29"
+      "object": "fb9c6fb46c18c84a894feb3c3ab4d83cb3e13dc5"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_process_files.rs",
+      "object": "0d763c3ff509e182fe3d423448277f4026031fa0"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_process_files_tests.rs",
+      "object": "f9aa538a9627a4d4fcd8592495ec31525aa54697"
     },
     {
       "path": "codex-rs/hepta-agentd/src/plasticity_runtime.rs",
-      "object": "d1c57448d9c344171ae85d0abe888fe990e7a021"
+      "object": "d988c2d74d3c7ca7b7a25db4ddae3198aff81501"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_runtime_budget_tests.rs",
+      "object": "f5b147486cf14fe6caa1adc265af205f78afcd06"
     },
     {
       "path": "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
-      "object": "6f0cf1eb973dbca69ba191aa282f802f0063ef54"
+      "object": "a00d55c65849b1c7dd7c8f38c602c9a03f9b7541"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_runtime_limits.rs",
+      "object": "ab31cd47438b211eeddf7da1fe9235aeaa3d9d4a"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_runtime_owner.rs",
+      "object": "c7b98733dc7e3f2bc84c6d7f6a7f97e2f2eeedbd"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_runtime_scheduler_tests.rs",
+      "object": "1f32a6d4f5e5eeb65ea35860d35c4a3c31b9e88d"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime.rs",
+      "object": "fed881195915e697f48486126630a749e08f7871"
     },
     {
       "path": "codex-rs/hepta-agentd/src/topology_plasticity_host.rs",
@@ -728,11 +846,11 @@
     },
     {
       "path": "codex-rs/hepta-contracts",
-      "object": "90886c74c21e738f6e4173b1507c287922debf48"
+      "object": "9e76a90320cde4180dc3820b785d12f0517cb76f"
     },
     {
       "path": "codex-rs/hepta-control-plane",
-      "object": "ab105b9af6762097833cfaaa9560757e3a5927c8"
+      "object": "25abf03f4f6b3442765b2ebefb905b10cd84b50a"
     },
     {
       "path": "codex-rs/hepta-evidence",
@@ -740,15 +858,23 @@
     },
     {
       "path": "codex-rs/hepta-intelligence-eval",
-      "object": "bb774876e0cb7a3c2acda57eaacca9c042d75787"
+      "object": "2834007e07e2b4faacbff9a3f9cd8818dc75e568"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/plasticity_product.rs",
-      "object": "80a21bf5b5c235eaa3fd9230550b1ec4f36188b9"
+      "object": "e277358058959b024c76f462c9e0acd2146841dc"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/plasticity_product_replay.rs",
+      "object": "5b11aacd3c7e153c02aad717a2256fcc2909455f"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/plasticity_product_replay_tests.rs",
+      "object": "fba7dbc33a5bff8fca4bdffb082396901e570147"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/plasticity_product_tests.rs",
-      "object": "0a6b33e90532f4490fa1249e942e3bd485954a64"
+      "object": "1786ebaa1baf98f6d832e177b4440927e5ca0966"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/topology_canary_product.rs",
@@ -764,7 +890,7 @@
     },
     {
       "path": "codex-rs/hepta-learning-ledger",
-      "object": "2651852344baa58d2457121a4f246d4b5bf66b64"
+      "object": "7724846a00347981bdf3e9554f21252de0975c19"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/signed_evidence_tests.rs",
@@ -776,11 +902,11 @@
     },
     {
       "path": "codex-rs/hepta-neuron",
-      "object": "5a9df7d0307c12a7f615d7bb9ffebc3caec4802e"
+      "object": "7bce46de21a0b40f80cee13e06fe328960381c15"
     },
     {
       "path": "codex-rs/hepta-plasticity",
-      "object": "642fca81aee5b7c6087a32e173bdef19fe14f111"
+      "object": "071abd81e0607d39613882769f9ea6772bb04835"
     },
     {
       "path": "codex-rs/hepta-plasticity/src/cell_split.rs",
@@ -804,7 +930,7 @@
     },
     {
       "path": "codex-rs/hepta-plasticity/src/generator_v3.rs",
-      "object": "afb384276cc0b0deeed6d160e7c1390535d482ad"
+      "object": "8ce94a99a49b4ea0f36e1d4c52ac0e8bb202c3d3"
     },
     {
       "path": "codex-rs/hepta-plasticity/src/lib_tests.rs",
@@ -850,5 +976,69 @@
       "path": "qualification/lane-f-shadow/tests/plasticity_structural_canary.rs",
       "object": "0ba0c909396cfdee1a315e889f7708b785594dc6"
     }
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "dbb486fe000916b752a144016c9e951849a8c40e",
+    "tree": "370c7b671c56858ce7904b15507d07baf98825ea"
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-agentd/src/control_engineering_terminal_journal.rs",
+    "codex-rs/hepta-agentd/src/control_engineering_terminal_journal_tests.rs",
+    "codex-rs/hepta-agentd/src/control_engineering_terminal_records.rs",
+    "codex-rs/hepta-agentd/src/lib.rs",
+    "codex-rs/hepta-agentd/src/plasticity_anchor_journal.rs",
+    "codex-rs/hepta-agentd/src/plasticity_host.rs",
+    "codex-rs/hepta-agentd/src/plasticity_host_replay.rs",
+    "codex-rs/hepta-agentd/src/plasticity_host_replay_tests.rs",
+    "codex-rs/hepta-agentd/src/plasticity_learning_producer.rs",
+    "codex-rs/hepta-agentd/src/plasticity_owner_evidence.rs",
+    "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs",
+    "codex-rs/hepta-agentd/src/plasticity_process_files.rs",
+    "codex-rs/hepta-agentd/src/plasticity_process_files_tests.rs",
+    "codex-rs/hepta-agentd/src/plasticity_runtime.rs",
+    "codex-rs/hepta-agentd/src/plasticity_runtime_budget_tests.rs",
+    "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+    "codex-rs/hepta-agentd/src/plasticity_runtime_limits.rs",
+    "codex-rs/hepta-agentd/src/plasticity_runtime_owner.rs",
+    "codex-rs/hepta-agentd/src/plasticity_runtime_scheduler_tests.rs",
+    "codex-rs/hepta-agentd/src/runtime.rs",
+    "codex-rs/hepta-agentd/src/topology_plasticity_host.rs",
+    "codex-rs/hepta-agentd/tests/plasticity_process_e2e.rs",
+    "codex-rs/hepta-contracts",
+    "codex-rs/hepta-control-plane",
+    "codex-rs/hepta-evidence",
+    "codex-rs/hepta-intelligence-eval",
+    "codex-rs/hepta-intelligence/src/plasticity_product.rs",
+    "codex-rs/hepta-intelligence/src/plasticity_product_replay.rs",
+    "codex-rs/hepta-intelligence/src/plasticity_product_replay_tests.rs",
+    "codex-rs/hepta-intelligence/src/plasticity_product_tests.rs",
+    "codex-rs/hepta-intelligence/src/topology_canary_product.rs",
+    "codex-rs/hepta-intelligence/src/topology_product.rs",
+    "codex-rs/hepta-learning-artifacts",
+    "codex-rs/hepta-learning-ledger",
+    "codex-rs/hepta-learning-ledger/src/signed_evidence_tests.rs",
+    "codex-rs/hepta-ndu",
+    "codex-rs/hepta-neuron",
+    "codex-rs/hepta-plasticity",
+    "codex-rs/hepta-plasticity/src/cell_split.rs",
+    "codex-rs/hepta-plasticity/src/cell_split_tests.rs",
+    "codex-rs/hepta-plasticity/src/durable_registry.rs",
+    "codex-rs/hepta-plasticity/src/durable_registry_tests.rs",
+    "codex-rs/hepta-plasticity/src/generator_v3.rs",
+    "codex-rs/hepta-plasticity/src/lib_tests.rs",
+    "codex-rs/hepta-plasticity/src/parameter_mutation_policy_v1.rs",
+    "codex-rs/hepta-plasticity/src/parameter_v2.rs",
+    "codex-rs/hepta-plasticity/src/topology_canary.rs",
+    "codex-rs/hepta-plasticity/src/topology_governance.rs",
+    "codex-rs/hepta-plasticity/src/topology_registry.rs",
+    "codex-rs/hepta-plasticity/src/topology_v2.rs",
+    "codex-rs/hepta-runtime/src/lib.rs",
+    "codex-rs/hepta-runtime/src/organs_tests.rs",
+    "docs/modules/learning.plasticity/TECHNICAL.md",
+    "qualification/lane-f-shadow/tests/plasticity_structural_canary.rs"
   ]
 }

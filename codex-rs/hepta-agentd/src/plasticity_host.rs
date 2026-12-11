@@ -40,6 +40,10 @@ use crate::plasticity_anchor_journal::AdaptiveAnchorJournalErrorV1;
 use crate::plasticity_anchor_journal::AdaptiveAnchorJournalV1;
 use crate::plasticity_anchor_journal::AdaptiveAnchorV1;
 
+#[path = "plasticity_host_replay.rs"]
+mod replay;
+pub use replay::replay_agentd_plasticity_v1;
+
 const ANCHOR_MAGIC: [u8; 8] = *b"HPTAANC2";
 
 #[derive(Debug)]
@@ -719,20 +723,41 @@ pub fn resolve_agentd_plasticity_admission_v1(
     })
 }
 
+/// Borrowed owners used to resolve the current plasticity admission frontier.
+pub struct AgentdPlasticityOwnersV1<'a> {
+    pub artifacts: &'a ArtifactRegistry,
+    pub ledger: &'a DurableLedger,
+    pub owner_evidence_resolver: &'a dyn PlasticityOwnerEvidenceResolverV1,
+    pub owner_evidence_policy: &'a PlasticityOwnerEvidencePolicyV1,
+}
+
 /// Actual Agentd host callsite. It recomputes owner-store frontiers immediately
 /// before the product adapter runs, so a stale Observer signature cannot be
 /// transplanted across artifact/ledger changes.
 pub fn propose_agentd_plasticity_v1(
     mut request: ParameterPlasticityProductRequestV1,
-    artifacts: &ArtifactRegistry,
-    ledger: &DurableLedger,
-    owner_evidence_resolver: &dyn PlasticityOwnerEvidenceResolverV1,
-    owner_evidence_policy: &PlasticityOwnerEvidencePolicyV1,
+    owners: AgentdPlasticityOwnersV1<'_>,
     verifier: &LearningEvidenceVerifierV1,
     writer: &mut AnchoredPlasticityWriterV1,
     anchor_store: &mut AgentdPlasticityAnchorStoreV1,
     now: u64,
 ) -> Result<ParameterPlasticityProductReceiptV1, AgentdPlasticityHostErrorV1> {
+    request.admission = resolve_current_parameter_admission(&request, owners, now)?;
+    propose_authenticated_parameter_plasticity_v1(request, verifier, writer, anchor_store, now)
+        .map_err(Into::into)
+}
+
+fn resolve_current_parameter_admission(
+    request: &ParameterPlasticityProductRequestV1,
+    owners: AgentdPlasticityOwnersV1<'_>,
+    now: u64,
+) -> Result<PlasticityAdmissionEvidenceV1, AgentdPlasticityHostErrorV1> {
+    let AgentdPlasticityOwnersV1 {
+        artifacts,
+        ledger,
+        owner_evidence_resolver,
+        owner_evidence_policy,
+    } = owners;
     let resolved = resolve_agentd_plasticity_admission_v1(
         &AgentdPlasticityAdmissionInputV1 {
             baseline_id: request.admission.baseline_id.clone(),
@@ -757,9 +782,7 @@ pub fn propose_agentd_plasticity_v1(
     if resolved != request.admission {
         return Err(AgentdPlasticityHostErrorV1::AdmissionDrift);
     }
-    request.admission = resolved;
-    propose_authenticated_parameter_plasticity_v1(request, verifier, writer, anchor_store, now)
-        .map_err(Into::into)
+    Ok(resolved)
 }
 
 pub fn bootstrap_agentd_plasticity_writer_v1(

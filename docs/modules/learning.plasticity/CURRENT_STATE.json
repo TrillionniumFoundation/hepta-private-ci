@@ -139,21 +139,25 @@
       "tests": [
         "codex-rs/hepta-agentd/tests/plasticity_process_e2e.rs::supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descriptor",
         "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs::tests::descriptor_digest_rejects_byte_substitution",
-        "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs::tests::mutable_owner_hardlink_alias_is_rejected"
+        "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs::tests::mutable_owner_hardlink_alias_is_rejected",
+        "codex-rs/hepta-agentd/src/plasticity_process_files_tests.rs::bounded_bootstrap_read_accepts_exact_limit_and_rejects_larger_input",
+        "codex-rs/hepta-agentd/src/plasticity_process_files_tests.rs::bootstrap_input_requires_an_absolute_nonempty_regular_file",
+        "codex-rs/hepta-agentd/src/plasticity_process_files_tests.rs::existing_bootstrap_writer_preserves_contents_and_updates_the_open_file",
+        "codex-rs/hepta-agentd/src/plasticity_process_files_tests.rs::bootstrap_read_only_handle_reads_the_selected_regular_file"
       ]
     },
     {
       "operation": "agentd_plasticity_runtime_owner",
       "state": "named_agentd_runtime_bootstrap_creates_long_lived_owner_and_state_held_producer_generation_fenced_bounded_queue_restart_reconcile_tested_not_target_host_qualified",
-      "sourcePath": "codex-rs/hepta-agentd/src/plasticity_runtime.rs",
+      "sourcePath": "codex-rs/hepta-agentd/src/plasticity_runtime_owner.rs",
       "tests": [
-        "codex-rs/hepta-agentd/src/plasticity_runtime.rs::tests::runtime_queue_capacity_is_bounded",
+        "codex-rs/hepta-agentd/src/plasticity_runtime_budget_tests.rs::runtime_queue_capacity_is_bounded",
         "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs::agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently"
       ]
     },
     {
       "operation": "agentd_named_parameter_submission",
-      "state": "named_non_test_agentd_learning_producer_source_implemented_calls_state_submission_final_owner_revalidation_not_target_host_executed_or_qualified",
+      "state": "named_non_test_agentd_learning_producer_source_implemented_called_by_state_submission_final_owner_revalidation_not_target_host_executed_or_qualified",
       "sourcePath": "codex-rs/hepta-agentd/src/plasticity_learning_producer.rs",
       "tests": [
         "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs::agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently"
@@ -161,7 +165,7 @@
     },
     {
       "operation": "agentd_named_topology_submission",
-      "state": "named_non_test_agentd_learning_topology_producer_source_implemented_calls_state_submission_final_owner_revalidation_not_target_host_executed_or_qualified",
+      "state": "named_non_test_agentd_learning_topology_producer_source_implemented_called_by_state_submission_final_owner_revalidation_not_target_host_executed_or_qualified",
       "sourcePath": "codex-rs/hepta-agentd/src/plasticity_learning_producer.rs",
       "tests": [
         "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs::agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently"
@@ -294,6 +298,25 @@
       "sourcePath": "codex-rs/hepta-runtime/src/lib.rs",
       "tests": [
         "codex-rs/hepta-runtime/src/organs_tests.rs::authenticated_canary_forces_live_fault_then_rolls_forward_to_reconciled_predecessor_semantics"
+      ]
+    },
+    {
+      "operation": "retained_parameter_product_replay",
+      "state": "retained_only_current_authorization_rechecked_original_frame_and_current_anchor_kept_distinct_not_product_routed_or_target_host_qualified",
+      "sourcePath": "codex-rs/hepta-intelligence/src/plasticity_product_replay.rs",
+      "tests": [
+        "codex-rs/hepta-intelligence/src/plasticity_product_replay_tests.rs::retained_replay_does_not_create_missing_history",
+        "codex-rs/hepta-intelligence/src/plasticity_product_replay_tests.rs::retained_replay_preserves_all_authenticated_dispositions",
+        "codex-rs/hepta-intelligence/src/plasticity_product_replay_tests.rs::retained_replay_after_reopen_keeps_original_frame_and_current_anchor",
+        "codex-rs/hepta-intelligence/src/plasticity_product_replay_tests.rs::retained_replay_requires_current_evidence_and_no_change_evaluator"
+      ]
+    },
+    {
+      "operation": "agentd_retained_parameter_replay",
+      "state": "retained_only_current_authorization_rechecked_original_frame_and_current_anchor_kept_distinct_not_product_routed_or_target_host_qualified",
+      "sourcePath": "codex-rs/hepta-agentd/src/plasticity_host_replay.rs",
+      "tests": [
+        "codex-rs/hepta-agentd/src/plasticity_host_replay_tests.rs::retained_replay_rechecks_current_owner_frontier"
       ]
     }
   ],

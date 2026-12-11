@@ -1,0 +1,789 @@
+{
+  "schema": "hepta.context-compiler-contract-map.v1",
+  "schemaVersion": 1,
+  "module": "context.compiler",
+  "productionImplementation": false,
+  "sourceBase": {
+    "commit": "78ad401a54d2da53a27ac9190553244e3d76caf4",
+    "tree": "f900cfeaea3849a80023f1f3bfcf3cb3d6e3fb64"
+  },
+  "nativeOperations": [
+    {
+      "operation": "verify_admission_snapshot_v2",
+      "sourcePath": "codex-rs/hepta-context-compiler/src/v2.rs",
+      "nativeSymbol": "verify_admission_snapshot_v2",
+      "state": "verified snapshot library primitive"
+    },
+    {
+      "operation": "verify_admission_snapshot_successor_v2",
+      "sourcePath": "codex-rs/hepta-context-compiler/src/v2.rs",
+      "nativeSymbol": "verify_admission_snapshot_successor_v2",
+      "state": "verified monotonic successor library primitive"
+    },
+    {
+      "operation": "verify_admission_v2",
+      "sourcePath": "codex-rs/hepta-context-compiler/src/v2.rs",
+      "nativeSymbol": "verify_admission_v2",
+      "state": "verified admission used by explicit qualified compilation"
+    },
+    {
+      "operation": "compile_v2",
+      "sourcePath": "codex-rs/hepta-context-compiler/src/v2.rs",
+      "nativeSymbol": "compile_v2",
+      "state": "product composed through registry and explicit qualified consumers"
+    },
+    {
+      "operation": "record_serialization",
+      "sourcePath": "codex-rs/hepta-context-compiler/src/v2.rs",
+      "nativeSymbol": "record_serialization",
+      "state": "low-level compatibility primitive; strict families add their own codec proofs"
+    },
+    {
+      "operation": "build_attachment",
+      "sourcePath": "codex-rs/hepta-context-compiler/src/v2.rs",
+      "nativeSymbol": "build_attachment",
+      "state": "product composed with compilation and serialization binding"
+    },
+    {
+      "operation": "prepare_delivery_v2",
+      "sourcePath": "codex-rs/hepta-context-compiler/src/v2.rs",
+      "nativeSymbol": "prepare_delivery_v2",
+      "state": "explicit qualified preparation; not the sole physical pre-send path"
+    },
+    {
+      "operation": "observe_delivery",
+      "sourcePath": "codex-rs/hepta-context-compiler/src/v2.rs",
+      "nativeSymbol": "observe_delivery",
+      "state": "validated terminal observation; not yet sole durable product accounting"
+    }
+  ],
+  "proofNamespaces": [
+    {
+      "namespace": "crate root",
+      "sourcePath": "codex-rs/hepta-context-compiler/src/provider_request.rs",
+      "contract": "Existing provider-request encoding, proof domains, limits and public exports remain unchanged."
+    },
+    {
+      "namespace": "provider_bound",
+      "sourcePath": "codex-rs/hepta-context-compiler/src/provider_bound.rs",
+      "contract": "Canonical context and full provider-request coverage have distinct proofs; consumers bind this namespace explicitly."
+    },
+    {
+      "namespace": "qualified_codec",
+      "sourcePath": "codex-rs/hepta-context-compiler/src/qualified_codec.rs",
+      "contract": "Signed-source developer-payload compilation uses its own codec identities; its payload digest does not attest a full provider body."
+    }
+  ],
+  "generated": {
+    "manifest": "docs/modules/context.compiler/MODULE_MANIFEST.json",
+    "manifestSha256": "62e32451fe28f69fd9b214a42fff42d53b19b1d5d13ddfbedee2d543cde4ee0d",
+    "generator": "scripts/generate_context_compiler_module_docs.py",
+    "reviewedBaseSha": "78ad401a54d2da53a27ac9190553244e3d76caf4",
+    "reviewedBaseTree": "f900cfeaea3849a80023f1f3bfcf3cb3d6e3fb64",
+    "branch": "integration/context-compiler-six-heads-20261210"
+  },
+  "status": {
+    "coreImplementation": "complete",
+    "productComposition": "partial",
+    "v2ProviderClosure": "incomplete",
+    "currentHeadQualification": "absent"
+  },
+  "statusRationale": {
+    "coreImplementation": "V2 compilation, verified admission, canonical byte coverage, typed snapshot successor, attachment, delivery preparation and provider evidence observation are implemented.",
+    "productComposition": "The registry/intelligence/Agentd path, durable stage owner, exact encoded-body observer, signed-source compiler and explicitly selected runtime callbacks are connected in source. These separate contracts are not yet one default serving and terminal path.",
+    "v2ProviderClosure": "Core enforces the exact encoded-body callback, while the explicit developer-payload runtime has its own identity and lifecycle. A host-pinned authority, qualified concrete tokenizer and sole-path full-request preparation/terminal composition remain open.",
+    "currentHeadQualification": "No immutable qualification receipt for the exact branch head may be claimed before the qualification workflow completes."
+  },
+  "workPackage": {
+    "id": "CTX-1-CONTEXT-COMPILER",
+    "state": "integration_in_progress"
+  },
+  "sourceAnchor": {
+    "sha256": "0099685c9fee6fe8f8ecc25753dd23669fea4cbb387c65aebdf16d462e52b5cb",
+    "objects": [
+      {
+        "path": "MODULE.bazel.lock",
+        "blob": "f936f3864e540dd8e6b80fe80274bfd77b31a08a"
+      },
+      {
+        "path": "codex-rs/Cargo.lock",
+        "blob": "0723e57423efaea9a2e11e42316e103f54a79d9b"
+      },
+      {
+        "path": "codex-rs/codex-api/src/dispatch_metadata.rs",
+        "blob": "1406e39daa8261141e073402a896cb01747c4211"
+      },
+      {
+        "path": "codex-rs/codex-api/src/endpoint/responses.rs",
+        "blob": "f7cbdafb4b2cc59f8027197cc4813b321624cd2f"
+      },
+      {
+        "path": "codex-rs/core/src/client.rs",
+        "blob": "37bef5689a01d47fe229729fe9afcf5e23eb0450"
+      },
+      {
+        "path": "codex-rs/core/src/context/context_compiler_developer_policy.rs",
+        "blob": "4d7c44d30775d9dad908411ac6cf1a69550a33b6"
+      },
+      {
+        "path": "codex-rs/core/src/context/mod.rs",
+        "blob": "a2c45bff767b26e8b61c40435b27f2d8b13173c4"
+      },
+      {
+        "path": "codex-rs/core/src/model_provider_policy/attempt_owner.rs",
+        "blob": "1d6f3481d395c81ce455e95974430a770474ad24"
+      },
+      {
+        "path": "codex-rs/core/src/model_provider_policy/attempt_owner_tests.rs",
+        "blob": "21ef7ca06b61015f49c94cbab37e10d099c73515"
+      },
+      {
+        "path": "codex-rs/core/src/model_provider_policy/binding.rs",
+        "blob": "11b4045e18090900814070e63fefbd6caeda5be3"
+      },
+      {
+        "path": "codex-rs/core/src/model_provider_policy/binding_tests.rs",
+        "blob": "18015c43f50c17b30e6ccf87b271f3ec9dcbec4e"
+      },
+      {
+        "path": "codex-rs/core/src/model_provider_policy/ephemeral_input.rs",
+        "blob": "86316ef9da5bfe92b761927f63caedab7d244b27"
+      },
+      {
+        "path": "codex-rs/core/src/model_provider_policy/ephemeral_input_resolver_tests.rs",
+        "blob": "eccab787925e9a14ac2574062cb6ef129c9fde18"
+      },
+      {
+        "path": "codex-rs/core/src/model_provider_policy/ephemeral_input_v2_tests.rs",
+        "blob": "2a65d74fdbab16df028e819ab8a3f4d5672660ef"
+      },
+      {
+        "path": "codex-rs/core/src/model_provider_policy/lifecycle.rs",
+        "blob": "5f51397d223b097fb6909988bf02200deebb0c24"
+      },
+      {
+        "path": "codex-rs/core/src/model_provider_policy/lifecycle_tests.rs",
+        "blob": "bd6b0aa5ff16375e49e9d48672650c420667845c"
+      },
+      {
+        "path": "codex-rs/core/src/model_provider_policy/memory.rs",
+        "blob": "79092990f78cc1c33d89f316023f06eddc7e4888"
+      },
+      {
+        "path": "codex-rs/core/src/model_provider_policy/mod.rs",
+        "blob": "74feb9c7fe9d50b493bb350ff472ddc164e7af6b"
+      },
+      {
+        "path": "codex-rs/core/src/model_provider_policy/response_terminal.rs",
+        "blob": "63cfd67252eda8f0ede1ad91ebac53ae0d642983"
+      },
+      {
+        "path": "codex-rs/core/src/model_provider_policy/response_terminal_tests.rs",
+        "blob": "cebcca91cf37b16dd59ca5f86ff554836785ece6"
+      },
+      {
+        "path": "codex-rs/core/src/model_provider_policy/transport.rs",
+        "blob": "e55af9f325548540aa5623a195b3b3a9d85e2dce"
+      },
+      {
+        "path": "codex-rs/core/tests/suite/mod.rs",
+        "blob": "5dc6733b45e65de925e9ae0c2b869e647e8cc70e"
+      },
+      {
+        "path": "codex-rs/core/tests/suite/model_provider_policy_http_developer.rs",
+        "blob": "b7a345d1bbd38d5761acb6334883f9dc2d9f8620"
+      },
+      {
+        "path": "codex-rs/ext/extension-api/src/contributors/model_provider_input.rs",
+        "blob": "7016f560f9a2512fb93eaeee4de09f41dfc6a0c2"
+      },
+      {
+        "path": "codex-rs/ext/extension-api/src/contributors/model_provider_policy.rs",
+        "blob": "a128ffa630682c672a3342ce21bcd3ebebd4d5cc"
+      },
+      {
+        "path": "codex-rs/ext/hepta-prompt/BUILD.bazel",
+        "blob": "c54118da203938658de9cbc5ddd4f2a4dc8559b0"
+      },
+      {
+        "path": "codex-rs/ext/hepta-prompt/Cargo.toml",
+        "blob": "380c40eda9b20e068bba4047b5de1d248cb1f48d"
+      },
+      {
+        "path": "codex-rs/ext/hepta-prompt/src/context_runtime_v2.rs",
+        "blob": "0ca591534bba54d2404dfc3fe09a89e322edcd56"
+      },
+      {
+        "path": "codex-rs/ext/hepta-prompt/src/context_runtime_v2_extension.rs",
+        "blob": "fe56e68f511fb77510684e0f7483e540908d16ca"
+      },
+      {
+        "path": "codex-rs/ext/hepta-prompt/src/context_runtime_v2_extension_tests.rs",
+        "blob": "ac6e17a34aee5c691d0c65b91fcbfc110beb3f15"
+      },
+      {
+        "path": "codex-rs/ext/hepta-prompt/src/context_runtime_v2_tests.rs",
+        "blob": "4abb6a8273a3598fd645dbf758e2cc4118c59ea1"
+      },
+      {
+        "path": "codex-rs/ext/hepta-prompt/src/legacy.rs",
+        "blob": "798fb1c705e20545b35e0276839483da2f857c05"
+      },
+      {
+        "path": "codex-rs/ext/hepta-prompt/src/lib.rs",
+        "blob": "821d953c4cdef579881d687b1e955b780f60514e"
+      },
+      {
+        "path": "codex-rs/ext/hepta-prompt/src/lib_tests.rs",
+        "blob": "eeb16c634624f159521991d485e38122ac11d02f"
+      },
+      {
+        "path": "codex-rs/ext/hepta-prompt/src/root_tests.rs",
+        "blob": "a982f82ba5e6f4dbe07ccc6e6f6408a2e4f0c39f"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/prompt_runtime.rs",
+        "blob": "c94b0503ffe74b12c832d635214bc3cc7cf88bb8"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/provider_bound_prompt_runtime.rs",
+        "blob": "0c1f8c8ad46ef9192ea1b65c45cb8b095a87ad75"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/provider_bound_prompt_runtime_tests.rs",
+        "blob": "d42a5f6fc7e36ee9e1cc7d656358e6bd4bf27220"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/provider_bound_prompt_stage.rs",
+        "blob": "aec2f1fe6f85bed57fa1244e8f5897ddf9f41b4f"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/provider_bound_prompt_store.rs",
+        "blob": "2065fc940b67687a8a096b10cd5b1e15c0b836d3"
+      },
+      {
+        "path": "codex-rs/hepta-codex-adapter/BUILD.bazel",
+        "blob": "26c566078c78f656d95fbfdacb9be7348b7e638b"
+      },
+      {
+        "path": "codex-rs/hepta-codex-adapter/Cargo.toml",
+        "blob": "94cf142d68e68e6535b4605421926ba41e12484b"
+      },
+      {
+        "path": "codex-rs/hepta-codex-adapter/HMI.md",
+        "blob": "d4b1055239f9abd23bee84cc45654b5ac791182d"
+      },
+      {
+        "path": "codex-rs/hepta-codex-adapter/examples/hmi_jsonl.rs",
+        "blob": "920aca0230ac7215610bb4d9cc7fc91d8b9e1cf3"
+      },
+      {
+        "path": "codex-rs/hepta-codex-adapter/src/deadline_digest_tests.rs",
+        "blob": "9ca777c897a002750bc12ba3cb147d20fdea002c"
+      },
+      {
+        "path": "codex-rs/hepta-codex-adapter/src/execution_contract.rs",
+        "blob": "f2598c01771209e8e1d8f8af21353ede6e1b39e6"
+      },
+      {
+        "path": "codex-rs/hepta-codex-adapter/src/execution_contract_tests.rs",
+        "blob": "d460d0df31d83defd96054d76322529557a4865f"
+      },
+      {
+        "path": "codex-rs/hepta-codex-adapter/src/hmi.rs",
+        "blob": "70f89d6d8f86e6c2ac4bd53062417260e2dd96fa"
+      },
+      {
+        "path": "codex-rs/hepta-codex-adapter/src/hmi_events.rs",
+        "blob": "c8e694a63fa76ad82e08e8313bb9b3e3707bbaf4"
+      },
+      {
+        "path": "codex-rs/hepta-codex-adapter/src/hmi_requests.rs",
+        "blob": "321978ec120c2f1fad6a4adbae61b9a6a680ac36"
+      },
+      {
+        "path": "codex-rs/hepta-codex-adapter/src/hmi_tests.rs",
+        "blob": "d899f09c05b2bec1e620e241e8635102ff05da60"
+      },
+      {
+        "path": "codex-rs/hepta-codex-adapter/src/lib.rs",
+        "blob": "8c7c6e0dda7e01897ed42268c9d9e6ef70a40f16"
+      },
+      {
+        "path": "codex-rs/hepta-codex-adapter/src/lib_tests.rs",
+        "blob": "1ef6d51a091906783b103cb972544b465d69b58f"
+      },
+      {
+        "path": "codex-rs/hepta-codex-adapter/src/wire.rs",
+        "blob": "05cb3a796f614f18ea499bd8d324772712e15a49"
+      },
+      {
+        "path": "codex-rs/hepta-codex-adapter/src/wire_tests.rs",
+        "blob": "eb197f712637f86863b93759f72f2f3893f1d4b4"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/BUILD.bazel",
+        "blob": "b013d318fc470889195dbd73d1950efb423bc4e8"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/Cargo.toml",
+        "blob": "cd5d15baf11dc1f6a7e30d7ae236c7492b47f13b"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/MANDATORY_CONTEXT.md",
+        "blob": "b61f6c028b9f12c30a2840db2fb222ed7d5ac0f4"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/candidate_bound.rs",
+        "blob": "52efe73b0da51c5cbb054e8cdcfe3e59e4b08ba6"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/candidate_bound_tests.rs",
+        "blob": "28c5a29b1dd4108c3570c3189a8a414ae5728795"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/developer_serializer.rs",
+        "blob": "09d60fb3cd02f2fffc3d7f34e27e5bd0f1b3bb57"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/developer_serializer_tests.rs",
+        "blob": "ce1f59aea6ff03344082235e3fa7f89eb45290ae"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/error_code.rs",
+        "blob": "f8245efb6c3dc97935c8cc5c30e6b06a4ffef230"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/error_code_tests.rs",
+        "blob": "c92b0d6244b034748e4fc44ecc36163d05cb1d08"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/lib.rs",
+        "blob": "b313988ab1b9298e18b3e562a7a602206159a4a4"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/lib_tests.rs",
+        "blob": "c9350dda2d75a4937fd77b1310cfaa2edafa8c59"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/provider_bound.rs",
+        "blob": "6ca9c8e8b24a471b8b280c051b5dc189c458cd45"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/provider_bound_tests.rs",
+        "blob": "5e1c639bf0bdd889e6a29389c166107240b7d4ea"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/provider_delivery.rs",
+        "blob": "cbd1159d682417f007254e1caf6e04462af8ee34"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/provider_request.rs",
+        "blob": "2acc757fd0525a6f30947badf7fb716a9e7b64e9"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/provider_request_tests.rs",
+        "blob": "97d853a2913404e7782d08c4b6ef85ba3d91bf63"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/qualified_codec.rs",
+        "blob": "06f169ba31ef1efd98bc12c46cc37d0d6cd82d29"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/qualified_codec_tests.rs",
+        "blob": "d481d7223e635729b2be81f1c62984df6c5f2fea"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/redacted.rs",
+        "blob": "381f0fb35494c39a3107ae8cea33b1e044b2cf0c"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/redacted_tests.rs",
+        "blob": "5acc72cc1155f34d9dc463693e4d5732bd932945"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/requirements.rs",
+        "blob": "33f723317f83feec2b6e8be8c45d058f58288a7e"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/requirements_tests.rs",
+        "blob": "c0b88410e0738246004ec7c9aac01da4ffc13fde"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/signed_admission.rs",
+        "blob": "cfe30b0583a25037bc362b2e2589b58785700bc0"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/signed_admission_tests.rs",
+        "blob": "0ffaad3ddc2dbaea03078878e0d77a5567ea11fd"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/snapshot_lineage.rs",
+        "blob": "28e4a3502db6cd36d53569f2afd18a6684c6abde"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/snapshot_lineage_tests.rs",
+        "blob": "473f07feb0bb5ffdf9290cb2456167235dc00523"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/v2.rs",
+        "blob": "e47d9c98df94b05ca1fd179a019cc420774ac961"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/v2/delivery_evidence.rs",
+        "blob": "7cf3082733e0ad363fe9d6469d8372c81268433d"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/v2/preparation_archive.rs",
+        "blob": "1f170462bf065a1f11c73589418ee65e86910388"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/v2_tests.rs",
+        "blob": "d8f7712f641ec944545be5f4061d28173288a8c0"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/wire.rs",
+        "blob": "d31253432fd7f378d8015651d73a2d82c547291e"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/wire_tests.rs",
+        "blob": "9ec529e1a36971630e37ccce7e8ff1be7a48e0ae"
+      },
+      {
+        "path": "codex-rs/hepta-intelligence/Cargo.toml",
+        "blob": "b82b9d780896217a993c6bf7d1f93b0644470d6d"
+      },
+      {
+        "path": "codex-rs/hepta-intelligence/src/prompt_delivery.rs",
+        "blob": "9dbdcf460534b91c8378ec0cd5c42c8289077210"
+      },
+      {
+        "path": "codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+        "blob": "ce49605b80b33d3aaa8e8519f21224c8b8cb1210"
+      },
+      {
+        "path": "codex-rs/hepta-intelligence/src/prompt_product_v3.rs",
+        "blob": "1389eae05db657fcbf737ef0cb42b182efb9f12f"
+      },
+      {
+        "path": "codex-rs/hepta-intelligence/src/prompt_product_v3_tests.rs",
+        "blob": "6e30ae238de59191fbba3dde5eafa63fdf0e3e46"
+      },
+      {
+        "path": "codex-rs/hepta-intelligence/src/prompt_product_v3_validation.rs",
+        "blob": "ab99db8e4af10968d487114a322b702a9cfa9bf0"
+      },
+      {
+        "path": "codex-rs/hepta-intelligence/src/provider_bound_prompt.rs",
+        "blob": "f08857badf5f1a570d6a896ac7027a16efec2212"
+      },
+      {
+        "path": "codex-rs/hepta-intelligence/src/qualified_prompt_context.rs",
+        "blob": "e30db563409577dcaf28e0b676938202dd29539a"
+      },
+      {
+        "path": "codex-rs/hepta-intelligence/src/qualified_prompt_context_tests.rs",
+        "blob": "7913a732d200bf7737a4f40448a4d710b2db6287"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/BUILD.bazel",
+        "blob": "77e067d1efd2019878487f7f7f789bd40a5d68cc"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/Cargo.toml",
+        "blob": "6a22394b289e2af3a7a65d6be3473b6187af77a4"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/admission.rs",
+        "blob": "0db129dc9da34371bd62f16d45b7bf77f56e3b09"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/admission_binding_bounds_tests.rs",
+        "blob": "a50be7ed8365990031c11aa00bcd61d6d8f7a00d"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/context_authority.rs",
+        "blob": "cfaa2fefc9d8f90e95550c1501dd6d65eba5c66b"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/delivery.rs",
+        "blob": "81d584fd042e4a3cd5a2839303ef012c38548133"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/durable.rs",
+        "blob": "a7cae3ecdab8cc78032e20401f57fbf02a02a9f5"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/durable_payloads.rs",
+        "blob": "d42af55409062dc683ee7e9240d2dd52b31954f0"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/durable_payloads_tests.rs",
+        "blob": "dd679245ecb7e7eedb174b9dc3a9fc639d9919f0"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/durable_windows.rs",
+        "blob": "8353dc3edc7145df5a67c095647aa3d6ba7b967a"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/lib.rs",
+        "blob": "e975add5aeaca85f741b8df5563b4f26e81ad1d0"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/lib_tests.rs",
+        "blob": "7dec1d918cdbce1c4bef99f3f4de76e1528ce793"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/protocol.rs",
+        "blob": "fd961aee93f67b4309e1592909c7613f34dfdfb3"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/v2.rs",
+        "blob": "975ecaf4f3c5adbcecb0eba45bc70f7f2d0227f2"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/v2_tests.rs",
+        "blob": "4e78cd11b200971314fcb8634d1540d6ca79f91e"
+      }
+    ]
+  },
+  "sourceRoots": [
+    "codex-rs/hepta-context-compiler",
+    "codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+    "codex-rs/hepta-intelligence/src/prompt_delivery.rs",
+    "codex-rs/hepta-agentd/src/prompt_runtime.rs",
+    "codex-rs/core/src/model_provider_policy",
+    "codex-rs/hepta-context-compiler/src/provider_bound.rs",
+    "codex-rs/hepta-context-compiler/src/provider_delivery.rs",
+    "codex-rs/hepta-intelligence/src/provider_bound_prompt.rs",
+    "codex-rs/hepta-agentd/src/provider_bound_prompt_runtime.rs",
+    "codex-rs/codex-api/src/dispatch_metadata.rs",
+    "codex-rs/codex-api/src/endpoint/responses.rs",
+    "codex-rs/core/src/model_provider_policy/attempt_owner.rs",
+    "codex-rs/ext/extension-api/src/contributors/model_provider_policy.rs",
+    "codex-rs/hepta-prompt-registry",
+    "codex-rs/hepta-agentd/src/provider_bound_prompt_stage.rs",
+    "codex-rs/hepta-agentd/src/provider_bound_prompt_store.rs",
+    "codex-rs/hepta-intelligence/src/prompt_product_v3.rs",
+    "codex-rs/hepta-intelligence/src/prompt_product_v3_validation.rs",
+    "codex-rs/hepta-intelligence/src/prompt_product_v3_tests.rs",
+    "codex-rs/hepta-intelligence/Cargo.toml",
+    "codex-rs/ext/hepta-prompt",
+    "codex-rs/hepta-codex-adapter",
+    "codex-rs/hepta-intelligence/src/qualified_prompt_context.rs",
+    "codex-rs/hepta-intelligence/src/qualified_prompt_context_tests.rs",
+    "codex-rs/hepta-agentd/src/provider_bound_prompt_runtime_tests.rs",
+    "codex-rs/Cargo.lock",
+    "MODULE.bazel.lock",
+    "codex-rs/core/src/context/context_compiler_developer_policy.rs",
+    "codex-rs/core/src/context/mod.rs",
+    "codex-rs/ext/extension-api/src/contributors/model_provider_input.rs",
+    "codex-rs/core/src/client.rs",
+    "codex-rs/core/tests/suite/mod.rs",
+    "codex-rs/core/tests/suite/model_provider_policy_http_developer.rs"
+  ],
+  "publicSurface": [
+    "compile_v2",
+    "record_canonical_serialization_v2",
+    "build_attachment",
+    "verify_typed_admission_snapshot_successor_v2",
+    "prepare_delivery_from_successor_v2",
+    "verify_provider_request_coverage_v2",
+    "tokenize_verified_provider_request_v2",
+    "observe_delivery"
+  ],
+  "proofObjects": [
+    "CanonicalContextCoverageV2",
+    "CanonicalSerializedContextProofV2",
+    "VerifiedAdmissionSnapshotSuccessorV2",
+    "VerifiedProviderRequestV2",
+    "FinalProviderRequestTokenizationV2",
+    "ContextDeliveryPreparationV2",
+    "ContextDeliveryReceiptV2"
+  ],
+  "byteIdentities": [
+    {
+      "name": "canonical context bundle",
+      "owner": "context.compiler",
+      "material": "Selected realized context items plus canonical envelope and item headers.",
+      "digest": "CanonicalContextCoverageV2.payload_digest",
+      "securityMeaning": "Every byte is covered; selected item bytes are exact and framing is compiler-owned."
+    },
+    {
+      "name": "prompt fragments",
+      "owner": "hepta-intelligence / ext.hepta-prompt",
+      "material": "Developer-policy fragments projected from the canonical context for host composition.",
+      "digest": "PromptRuntimeAttachmentV1.source_binding_digest",
+      "securityMeaning": "Binds the product projection, but is not itself the complete provider request."
+    },
+    {
+      "name": "provider final request",
+      "owner": "provider host",
+      "material": "Exact bytes submitted after all provider/model framing and request construction.",
+      "digest": "VerifiedProviderRequestV2.request_digest",
+      "securityMeaning": "Exact-tokenizer input; must contain one canonical context segment and only approved typed framing."
+    },
+    {
+      "name": "provider wire semantic digest",
+      "owner": "core model-provider policy",
+      "material": "Secret-free canonical semantics of the physical provider send, excluding credentials and timing.",
+      "digest": "ModelProviderInvocationInput.wire_semantic_sha256",
+      "securityMeaning": "Binds transport semantics; it is not interchangeable with the final-request byte digest."
+    }
+  ],
+  "targetSequence": [
+    "authoritative registry/admission snapshot",
+    "verify_admission_snapshot_v2 + verify_admission_v2",
+    "compile_v2",
+    "compiler-owned canonical serialization over realized bytes",
+    "exact tokenizer over canonical context",
+    "build_attachment",
+    "typed current snapshot successor",
+    "prepare_delivery_from_successor_v2",
+    "host materializes and byte-covers the provider request",
+    "exact tokenizer over final provider request bytes",
+    "Core observes the exact encoded body",
+    "durable dispatch claim before transport",
+    "physical provider effect",
+    "canonical provider terminal receipt",
+    "independent delivery verifier + observe_provider_bound_delivery_v2",
+    "durable ContextDeliveryReceiptV2"
+  ],
+  "productComposition": {
+    "callers": [
+      {
+        "phase": "registry compile",
+        "sourcePath": "codex-rs/hepta-intelligence/src/prompt_delivery.rs",
+        "nativeSymbol": "compile_prompt_registry_v2",
+        "state": "legacy-compatible source composed"
+      },
+      {
+        "phase": "strict canonical compile",
+        "sourcePath": "codex-rs/hepta-intelligence/src/provider_bound_prompt.rs",
+        "nativeSymbol": "prepare_provider_bound_prompt_v2",
+        "state": "source composed; not yet the default ingress"
+      },
+      {
+        "phase": "named product owner",
+        "sourcePath": "codex-rs/hepta-agentd/src/prompt_runtime.rs",
+        "nativeSymbol": "AgentdPromptPipelineOwner",
+        "state": "legacy compile/stage owner active"
+      },
+      {
+        "phase": "strict durable stage",
+        "sourcePath": "codex-rs/hepta-agentd/src/provider_bound_prompt_runtime.rs",
+        "nativeSymbol": "AgentdProviderBoundPromptRuntimeV2",
+        "state": "durable source composed; not sole serving owner"
+      },
+      {
+        "phase": "exact encoded body",
+        "sourcePath": "codex-rs/core/src/model_provider_policy/attempt_owner.rs",
+        "nativeSymbol": "LeaseFinalRequestObserver",
+        "state": "physical pre-transport gate composed"
+      },
+      {
+        "phase": "provider lease ABI",
+        "sourcePath": "codex-rs/ext/extension-api/src/contributors/model_provider_policy.rs",
+        "nativeSymbol": "observe_final_request",
+        "state": "exact-body callback composed"
+      },
+      {
+        "phase": "V2 terminal observation",
+        "sourcePath": "codex-rs/hepta-context-compiler/src/provider_delivery.rs",
+        "nativeSymbol": "observe_provider_bound_delivery_v2",
+        "state": "source composed; terminal product adapter remains partial"
+      },
+      {
+        "phase": "legacy compile and stage",
+        "sourcePath": "codex-rs/hepta-agentd/src/prompt_runtime.rs",
+        "nativeSymbol": "compile_and_stage",
+        "state": "existing product path retained"
+      },
+      {
+        "phase": "qualified signed-source compile",
+        "sourcePath": "codex-rs/hepta-intelligence/src/qualified_prompt_context.rs",
+        "nativeSymbol": "compile_qualified_v3",
+        "state": "explicit public path; requires host-pinned authority and tokenizer capabilities"
+      },
+      {
+        "phase": "explicit runtime selection",
+        "sourcePath": "codex-rs/ext/hepta-prompt/src/lib.rs",
+        "nativeSymbol": "new_context_compiler_v2",
+        "state": "opt-in per-host mode; legacy constructor retains existing behavior"
+      },
+      {
+        "phase": "qualified runtime lifecycle",
+        "sourcePath": "codex-rs/ext/hepta-prompt/src/context_runtime_v2_extension.rs",
+        "nativeSymbol": "install_context_compiler_runtime_v2",
+        "state": "prepare, final-use, dispatch-claim and terminal callbacks connected"
+      },
+      {
+        "phase": "developer payload final use",
+        "sourcePath": "codex-rs/core/src/model_provider_policy/ephemeral_input.rs",
+        "nativeSymbol": "prepare_ephemeral_model_input",
+        "state": "new developer-policy source requires a final-use guard; existing source limits retained"
+      }
+    ],
+    "adapterTruth": {
+      "admissionVerifier": "SignedAdmissionVerifierV2 verifies record and snapshot signatures with the official Ed25519 verifier. The qualified host must pin the issuer key; the verifier does not create an independent authority owner.",
+      "tokenizer": "Strict APIs tokenize actual canonical/final bytes and bind provider/model/binary/version/vocabulary/normalization identities; a concrete independently qualified production executable is not yet selected.",
+      "serializer": "The existing root provider-request codec, provider_bound canonical full-request family, and qualified_codec developer-payload family retain separate identities and digest domains.",
+      "providerRequest": "Core observes the exact encoded body immediately before transport and fails closed when a required observer is absent.",
+      "deliveryEvidence": "Canonical provider receipt validation exists; Agentd has not yet made the V2 receipt the sole durable terminal record.",
+      "runtimeMode": "PromptRuntimeHost::new preserves the legacy path. new_context_compiler_v2 explicitly selects a developer-payload lifecycle; it does not itself establish full provider-body coverage or default activation.",
+      "durablePayload": "Provider-bound durable schema 2 stores identities, digest and length, claims, and terminal state. Raw provider bytes remain in controlled memory; unclaimed recovery requires exact identity revalidation and claimed attempts require reconciliation."
+    },
+    "roleSupport": [
+      {
+        "role": "DeveloperInstruction",
+        "state": "supported by the current runtime projection"
+      },
+      {
+        "role": "SystemInstruction",
+        "state": "fail closed: no exact typed provider slot"
+      },
+      {
+        "role": "UserTemplate",
+        "state": "fail closed: no exact typed provider slot"
+      },
+      {
+        "role": "ToolSchemaFragment",
+        "state": "fail closed: no exact typed provider slot"
+      }
+    ],
+    "legacyPath": {
+      "state": "compatibility path still compiled and currently active",
+      "cutoverCondition": "Enable the strict path by default only after authoritative admission, exact-body pre-dispatch preparation and V2 terminal persistence are composed and qualified."
+    },
+    "current": "partial",
+    "closureCondition": "Authoritative admission, exact-body preparation, physical dispatch and V2 terminal persistence execute as one qualified sole path."
+  },
+  "qualification": {
+    "workflow": ".github/workflows/context-compiler-qualification.yml",
+    "receiptArtifact": "context-compiler-qualification-receipt",
+    "commands": [
+      "python3 scripts/generate_context_compiler_module_docs.py --check",
+      "python3 scripts/verify-context-compiler-truth.py",
+      "python3 -m unittest discover -s scripts -p context_compiler_qualification_tests.py",
+      "python3 -m unittest discover -s scripts -p test_hepta_implementation_maps.py",
+      "cargo fmt --all -- --check",
+      "just test --locked -p codex-hepta-context-compiler -p codex-hepta-prompt-registry -p codex-hepta-intelligence -p codex-hepta-agentd -p codex-hepta-prompt-extension -p codex-hepta-codex-adapter -p codex-api -p codex-extension-api -p codex-core --lib -E '(package(codex-core) & test(model_provider_policy::)) | !package(codex-core)' --test-threads 2 --retries 0",
+      "cargo clippy --locked -p codex-hepta-context-compiler --all-targets -- -D warnings",
+      "cargo clippy --locked -p codex-hepta-context-compiler -p codex-hepta-prompt-registry -p codex-hepta-intelligence -p codex-hepta-agentd -p codex-hepta-prompt-extension -p codex-hepta-codex-adapter -p codex-api -p codex-extension-api -p codex-core --lib",
+      "cargo deny --locked check bans licenses sources",
+      "cargo deny --locked check advisories",
+      "just bazel-lock-check",
+      "bazel test --jobs=2 //codex-rs/hepta-context-compiler:all //codex-rs/ext/hepta-prompt:all //codex-rs/hepta-codex-adapter:all --test_output=errors",
+      "python3 scripts/hepta-readiness.py verify",
+      "python3 scripts/hepta-docs.py verify"
+    ]
+  },
+  "knownOpenItems": [
+    "Move admission issuance and current revocation snapshots to a construction-closed registry authority owner.",
+    "Select and independently qualify the concrete provider/model tokenizer executable and artifacts.",
+    "Run prepare_delivery_from_successor_v2 from the exact-body pre-transport callback, not only before staging.",
+    "Make ContextDeliveryReceiptV2 the sole durable terminal accounting path and reconcile Indeterminate attempts.",
+    "Feature-gate the V1 runtime path after strict-path product qualification.",
+    "Produce exact-head, synthetic-merge, target-host benchmark and independent security-review evidence."
+  ]
+}
