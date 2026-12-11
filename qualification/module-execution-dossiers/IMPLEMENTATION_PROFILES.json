@@ -200,6 +200,18 @@
           {
             "path": "codex-rs/hepta-contracts/src/final_use_store.rs",
             "symbol": "Store"
+          },
+          {
+            "path": "codex-rs/hepta-contracts/src/final_use.rs",
+            "symbol": "FinalUseAuthority::with_verified_use"
+          },
+          {
+            "path": "codex-rs/hepta-contracts/src/final_use_claim.rs",
+            "symbol": "FinalUseAuthority::claim"
+          },
+          {
+            "path": "codex-rs/hepta-contracts/src/final_use_claim.rs",
+            "symbol": "FinalUseAuthority::claim_controlled"
           }
         ],
         "stateAndRecovery": "open_state_dir owns locked private Unix state; claim verifies Ed25519 and syncs nonce consumption before dispatch, while with_verified_use rechecks live epoch/revocation under the same lock before callback entry. Uncertain persistence fences the handle.",
