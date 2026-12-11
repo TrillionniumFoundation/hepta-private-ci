@@ -1109,3 +1109,6 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
         Some(first.committed_registry_anchor)
     );
 }
+
+#[path = "plasticity_runtime_scheduler_tests.rs"]
+mod scheduler_tests;

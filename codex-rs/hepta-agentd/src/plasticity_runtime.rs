@@ -1,14 +1,18 @@
 //! Long-lived Agentd owner for governed plasticity proposal admission.
 //!
-//! The owner is deliberately internal to Agentd rather than a new public wire API.
-//! Callers receive a bounded typed handle; all mutable proposal writers, current
-//! artifact/learning frontiers, trust verification and external anchor stores stay
-//! inside the daemon task. This is source composition only and grants no selection,
-//! model installation, topology application, promotion or release authority.
+//! Parameter and topology submissions use separate bounded queues, a shared byte
+//! and work-unit budget, fair dequeue, caller cancellation checks and absolute
+//! queue-admission deadlines. Synchronous filesystem and cryptographic work runs
+//! on the blocking pool while the sole mutable owner remains generation fenced.
+//! No handle contains a writer, trust root or authority to select/apply a proposal.
 
 use std::error::Error as StdError;
 use std::fmt;
 use std::sync::Arc;
+use std::sync::Mutex;
+use std::sync::atomic::AtomicU64;
+use std::sync::atomic::Ordering;
+use std::time::Duration;
 
 use codex_hepta_intelligence::AnchoredPlasticityWriterV1;
 use codex_hepta_intelligence::ParameterPlasticityProductReceiptV1;
@@ -18,8 +22,12 @@ use codex_hepta_intelligence::TopologyPlasticityProductRequestV1;
 use codex_hepta_learning_artifacts::ArtifactRegistry;
 use codex_hepta_learning_ledger::DurableLedger;
 use codex_hepta_learning_ledger::LearningEvidenceVerifierV1;
+use tokio::sync::OwnedSemaphorePermit;
+use tokio::sync::Semaphore;
 use tokio::sync::mpsc;
 use tokio::sync::oneshot;
+use tokio::time::Instant;
+use tokio::time::timeout_at;
 use tokio_util::sync::CancellationToken;
 
 use crate::AgentdError;
@@ -36,15 +44,24 @@ use crate::propose_agentd_plasticity_v1;
 use crate::propose_agentd_topology_plasticity_v1;
 
 const MAX_PLASTICITY_RUNTIME_QUEUE: usize = 64;
+const MAX_PLASTICITY_RUNTIME_BYTES: usize = 256 * 1024 * 1024;
+const MAX_PLASTICITY_RUNTIME_WORK_UNITS: usize = 1_048_576;
+const DEFAULT_INFLIGHT_BYTES: usize = 32 * 1024 * 1024;
+const DEFAULT_INFLIGHT_WORK_UNITS: usize = 65_536;
+const DEFAULT_QUEUE_DEADLINE_SECONDS: u64 = 30;
 
 #[derive(Debug)]
 pub enum PlasticityRuntimeCallErrorV1 {
     Unavailable,
     Closed,
+    DeadlineExceeded,
+    RequestTooLarge,
+    WorkBudgetExceeded,
+    OwnerPoisoned,
+    Lifecycle(AgentdError),
     Parameter(AgentdPlasticityHostErrorV1),
     Topology(AgentdTopologyHostErrorV1),
 }
-
 impl fmt::Display for PlasticityRuntimeCallErrorV1 {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(formatter, "{self:?}")
@@ -52,28 +69,62 @@ impl fmt::Display for PlasticityRuntimeCallErrorV1 {
 }
 impl StdError for PlasticityRuntimeCallErrorV1 {}
 
-enum PlasticityRuntimeCommandV1 {
-    Parameter {
-        request: Box<ParameterPlasticityProductRequestV1>,
-        now: u64,
-        response: oneshot::Sender<
-            Result<ParameterPlasticityProductReceiptV1, PlasticityRuntimeCallErrorV1>,
-        >,
-    },
-    Topology {
-        request: Box<TopologyPlasticityProductRequestV1>,
-        now: u64,
-        response: oneshot::Sender<
-            Result<TopologyPlasticityProductReceiptV1, PlasticityRuntimeCallErrorV1>,
-        >,
-    },
+#[path = "plasticity_runtime_limits.rs"]
+mod limits;
+pub use limits::PlasticityRuntimeLimitsV1;
+use limits::PlasticityRuntimeMetricsInnerV1;
+pub use limits::PlasticityRuntimeMetricsV1;
+
+#[path = "plasticity_runtime_owner.rs"]
+mod owner;
+
+struct RuntimeBudgetPermitsV1 {
+    _bytes: OwnedSemaphorePermit,
+    _work: OwnedSemaphorePermit,
 }
 
-/// Bounded in-process product handle. It contains no writer, store or trust-root
-/// material, so dropping/recreating a handle cannot create another owner.
+#[derive(Clone)]
+struct RuntimeExecutionLifetimeV1 {
+    cancellation: CancellationToken,
+    // The production run entry requires this lease. Only isolated internal
+    // fixtures omit it; no public proposal handle can select or replace it.
+    _process_writer_lock: Option<Arc<std::fs::File>>,
+}
+
+struct ParameterCommandV1 {
+    request: Box<ParameterPlasticityProductRequestV1>,
+    now: u64,
+    deadline: Instant,
+    enqueued_at: Instant,
+    _permits: RuntimeBudgetPermitsV1,
+    response:
+        oneshot::Sender<Result<ParameterPlasticityProductReceiptV1, PlasticityRuntimeCallErrorV1>>,
+}
+
+struct TopologyCommandV1 {
+    request: Box<TopologyPlasticityProductRequestV1>,
+    now: u64,
+    deadline: Instant,
+    enqueued_at: Instant,
+    _permits: RuntimeBudgetPermitsV1,
+    response:
+        oneshot::Sender<Result<TopologyPlasticityProductReceiptV1, PlasticityRuntimeCallErrorV1>>,
+}
+
+enum PlasticityRuntimeCommandV1 {
+    Parameter(ParameterCommandV1),
+    Topology(TopologyCommandV1),
+}
+
+/// Bounded product handle. The handle contains no writer, store or trust root.
 #[derive(Clone)]
 pub struct PlasticityRuntimeHandleV1 {
-    sender: mpsc::Sender<PlasticityRuntimeCommandV1>,
+    parameter_sender: mpsc::Sender<ParameterCommandV1>,
+    topology_sender: mpsc::Sender<TopologyCommandV1>,
+    byte_budget: Arc<Semaphore>,
+    work_budget: Arc<Semaphore>,
+    limits: PlasticityRuntimeLimitsV1,
+    metrics: Arc<PlasticityRuntimeMetricsInnerV1>,
 }
 
 impl PlasticityRuntimeHandleV1 {
@@ -82,15 +133,42 @@ impl PlasticityRuntimeHandleV1 {
         request: ParameterPlasticityProductRequestV1,
         now: u64,
     ) -> Result<ParameterPlasticityProductReceiptV1, PlasticityRuntimeCallErrorV1> {
+        let deadline = now
+            .checked_add(self.limits.default_queue_deadline_seconds)
+            .ok_or(PlasticityRuntimeCallErrorV1::DeadlineExceeded)?;
+        self.propose_parameter_until(request, now, deadline).await
+    }
+
+    pub async fn propose_parameter_until(
+        &self,
+        request: ParameterPlasticityProductRequestV1,
+        now: u64,
+        deadline_unix_seconds: u64,
+    ) -> Result<ParameterPlasticityProductReceiptV1, PlasticityRuntimeCallErrorV1> {
+        let deadline = deadline_instant(now, deadline_unix_seconds)?;
+        let (bytes, work) = estimate_parameter_request(&request)?;
+        let permits = self.acquire_budgets(bytes, work, deadline).await?;
         let (response, receive) = oneshot::channel();
-        self.sender
-            .send(PlasticityRuntimeCommandV1::Parameter {
-                request: Box::new(request),
-                now,
-                response,
-            })
+        let command = ParameterCommandV1 {
+            request: Box::new(request),
+            now,
+            deadline,
+            enqueued_at: Instant::now(),
+            _permits: permits,
+            response,
+        };
+        timeout_at(deadline, self.parameter_sender.send(command))
             .await
+            .map_err(|_| {
+                self.metrics
+                    .deadline_rejected
+                    .fetch_add(1, Ordering::Relaxed);
+                PlasticityRuntimeCallErrorV1::DeadlineExceeded
+            })?
             .map_err(|_| PlasticityRuntimeCallErrorV1::Closed)?;
+        self.metrics
+            .parameter_enqueued
+            .fetch_add(1, Ordering::Relaxed);
         receive
             .await
             .map_err(|_| PlasticityRuntimeCallErrorV1::Closed)?
@@ -101,27 +179,111 @@ impl PlasticityRuntimeHandleV1 {
         request: TopologyPlasticityProductRequestV1,
         now: u64,
     ) -> Result<TopologyPlasticityProductReceiptV1, PlasticityRuntimeCallErrorV1> {
+        let deadline = now
+            .checked_add(self.limits.default_queue_deadline_seconds)
+            .ok_or(PlasticityRuntimeCallErrorV1::DeadlineExceeded)?;
+        self.propose_topology_until(request, now, deadline).await
+    }
+
+    pub async fn propose_topology_until(
+        &self,
+        request: TopologyPlasticityProductRequestV1,
+        now: u64,
+        deadline_unix_seconds: u64,
+    ) -> Result<TopologyPlasticityProductReceiptV1, PlasticityRuntimeCallErrorV1> {
+        let deadline = deadline_instant(now, deadline_unix_seconds)?;
+        let (bytes, work) = estimate_topology_request(&request)?;
+        let permits = self.acquire_budgets(bytes, work, deadline).await?;
         let (response, receive) = oneshot::channel();
-        self.sender
-            .send(PlasticityRuntimeCommandV1::Topology {
-                request: Box::new(request),
-                now,
-                response,
-            })
+        let command = TopologyCommandV1 {
+            request: Box::new(request),
+            now,
+            deadline,
+            enqueued_at: Instant::now(),
+            _permits: permits,
+            response,
+        };
+        timeout_at(deadline, self.topology_sender.send(command))
             .await
+            .map_err(|_| {
+                self.metrics
+                    .deadline_rejected
+                    .fetch_add(1, Ordering::Relaxed);
+                PlasticityRuntimeCallErrorV1::DeadlineExceeded
+            })?
             .map_err(|_| PlasticityRuntimeCallErrorV1::Closed)?;
+        self.metrics
+            .topology_enqueued
+            .fetch_add(1, Ordering::Relaxed);
         receive
             .await
             .map_err(|_| PlasticityRuntimeCallErrorV1::Closed)?
     }
+
+    #[must_use]
+    pub fn metrics(&self) -> PlasticityRuntimeMetricsV1 {
+        self.metrics.snapshot()
+    }
+
+    async fn acquire_budgets(
+        &self,
+        bytes: usize,
+        work: usize,
+        deadline: Instant,
+    ) -> Result<RuntimeBudgetPermitsV1, PlasticityRuntimeCallErrorV1> {
+        if bytes > self.limits.maximum_inflight_accounted_bytes {
+            self.metrics
+                .byte_budget_rejected
+                .fetch_add(1, Ordering::Relaxed);
+            return Err(PlasticityRuntimeCallErrorV1::RequestTooLarge);
+        }
+        if work > self.limits.maximum_inflight_work_units {
+            self.metrics
+                .work_budget_rejected
+                .fetch_add(1, Ordering::Relaxed);
+            return Err(PlasticityRuntimeCallErrorV1::WorkBudgetExceeded);
+        }
+        let byte_count = u32::try_from(bytes.max(1))
+            .map_err(|_| PlasticityRuntimeCallErrorV1::RequestTooLarge)?;
+        let work_count = u32::try_from(work.max(1))
+            .map_err(|_| PlasticityRuntimeCallErrorV1::WorkBudgetExceeded)?;
+        let byte_permit = timeout_at(
+            deadline,
+            Arc::clone(&self.byte_budget).acquire_many_owned(byte_count),
+        )
+        .await
+        .map_err(|_| {
+            self.metrics
+                .deadline_rejected
+                .fetch_add(1, Ordering::Relaxed);
+            PlasticityRuntimeCallErrorV1::DeadlineExceeded
+        })?
+        .map_err(|_| PlasticityRuntimeCallErrorV1::Closed)?;
+        let work_permit = match timeout_at(
+            deadline,
+            Arc::clone(&self.work_budget).acquire_many_owned(work_count),
+        )
+        .await
+        {
+            Ok(Ok(permit)) => permit,
+            Ok(Err(_)) => return Err(PlasticityRuntimeCallErrorV1::Closed),
+            Err(_) => {
+                self.metrics
+                    .deadline_rejected
+                    .fetch_add(1, Ordering::Relaxed);
+                return Err(PlasticityRuntimeCallErrorV1::DeadlineExceeded);
+            }
+        };
+        Ok(RuntimeBudgetPermitsV1 {
+            _bytes: byte_permit,
+            _work: work_permit,
+        })
+    }
 }
 
-/// Immutable construction envelope consumed exactly once by Agentd runtime
-/// composition. Creating this value does not start a second owner or grant
-/// proposal authority; the real daemon creates the bounded channel and retains
-/// the resulting owner/handle pair for its generation.
+/// Immutable construction envelope consumed exactly once by Agentd runtime.
 pub struct PlasticityRuntimeBootstrapV1 {
-    capacity: usize,
+    limits: PlasticityRuntimeLimitsV1,
     artifacts: ArtifactRegistry,
     ledger: DurableLedger,
     owner_evidence_resolver: Box<dyn PlasticityOwnerEvidenceResolverV1 + Send>,
@@ -147,9 +309,13 @@ impl PlasticityRuntimeBootstrapV1 {
         topology_writer: AgentdTopologyWriterV1,
         topology_anchor_store: AgentdTopologyAnchorStoreV1,
     ) -> Result<Self, AgentdError> {
-        validate_plasticity_runtime_capacity(capacity)?;
+        let limits = PlasticityRuntimeLimitsV1 {
+            queue_capacity_per_kind: capacity,
+            ..PlasticityRuntimeLimitsV1::default()
+        }
+        .validate()?;
         Ok(Self {
-            capacity,
+            limits,
             artifacts,
             ledger,
             owner_evidence_resolver,
@@ -162,27 +328,35 @@ impl PlasticityRuntimeBootstrapV1 {
         })
     }
 
+    pub fn with_runtime_limits(
+        mut self,
+        limits: PlasticityRuntimeLimitsV1,
+    ) -> Result<Self, AgentdError> {
+        self.limits = limits.validate()?;
+        Ok(self)
+    }
+
     pub(crate) fn into_channel(
         self,
     ) -> Result<(PlasticityRuntimeHandleV1, PlasticityRuntimeOwnerV1), AgentdError> {
-        plasticity_runtime_channel_v1(
-            self.capacity,
-            self.artifacts,
-            self.ledger,
-            self.owner_evidence_resolver,
-            self.owner_evidence_policy,
-            self.verifier,
-            self.parameter_writer,
-            self.parameter_anchor_store,
-            self.topology_writer,
-            self.topology_anchor_store,
+        plasticity_runtime_channel_with_limits_v1(
+            self.limits,
+            PlasticityRuntimeStoresV1 {
+                artifacts: self.artifacts,
+                ledger: self.ledger,
+                owner_evidence_resolver: self.owner_evidence_resolver,
+                owner_evidence_policy: self.owner_evidence_policy,
+                verifier: self.verifier,
+                parameter_writer: self.parameter_writer,
+                parameter_anchor_store: self.parameter_anchor_store,
+                topology_writer: self.topology_writer,
+                topology_anchor_store: self.topology_anchor_store,
+            },
         )
     }
 }
 
-/// Exact mutable owner retained for the lifetime of the Agentd generation.
-pub struct PlasticityRuntimeOwnerV1 {
-    receiver: mpsc::Receiver<PlasticityRuntimeCommandV1>,
+struct PlasticityRuntimeStoresV1 {
     artifacts: ArtifactRegistry,
     ledger: DurableLedger,
     owner_evidence_resolver: Box<dyn PlasticityOwnerEvidenceResolverV1 + Send>,
@@ -192,6 +366,15 @@ pub struct PlasticityRuntimeOwnerV1 {
     parameter_anchor_store: AgentdPlasticityAnchorStoreV1,
     topology_writer: AgentdTopologyWriterV1,
     topology_anchor_store: AgentdTopologyAnchorStoreV1,
+}
+
+/// Exact mutable owner retained for the lifetime of one Agentd generation.
+pub struct PlasticityRuntimeOwnerV1 {
+    parameter_receiver: mpsc::Receiver<ParameterCommandV1>,
+    topology_receiver: mpsc::Receiver<TopologyCommandV1>,
+    stores: Arc<Mutex<PlasticityRuntimeStoresV1>>,
+    metrics: Arc<PlasticityRuntimeMetricsInnerV1>,
+    prefer_parameter: bool,
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -207,12 +390,14 @@ pub fn plasticity_runtime_channel_v1(
     topology_writer: AgentdTopologyWriterV1,
     topology_anchor_store: AgentdTopologyAnchorStoreV1,
 ) -> Result<(PlasticityRuntimeHandleV1, PlasticityRuntimeOwnerV1), AgentdError> {
-    validate_plasticity_runtime_capacity(capacity)?;
-    let (sender, receiver) = mpsc::channel(capacity);
-    Ok((
-        PlasticityRuntimeHandleV1 { sender },
-        PlasticityRuntimeOwnerV1 {
-            receiver,
+    let limits = PlasticityRuntimeLimitsV1 {
+        queue_capacity_per_kind: capacity,
+        ..PlasticityRuntimeLimitsV1::default()
+    }
+    .validate()?;
+    plasticity_runtime_channel_with_limits_v1(
+        limits,
+        PlasticityRuntimeStoresV1 {
             artifacts,
             ledger,
             owner_evidence_resolver,
@@ -223,16 +408,37 @@ pub fn plasticity_runtime_channel_v1(
             topology_writer,
             topology_anchor_store,
         },
-    ))
+    )
 }
 
-fn validate_plasticity_runtime_capacity(capacity: usize) -> Result<(), AgentdError> {
-    if !(1..=MAX_PLASTICITY_RUNTIME_QUEUE).contains(&capacity) {
-        return Err(AgentdError::Invalid(format!(
-            "plasticity runtime queue capacity must be within 1..={MAX_PLASTICITY_RUNTIME_QUEUE}"
-        )));
-    }
-    Ok(())
+fn plasticity_runtime_channel_with_limits_v1(
+    limits: PlasticityRuntimeLimitsV1,
+    stores: PlasticityRuntimeStoresV1,
+) -> Result<(PlasticityRuntimeHandleV1, PlasticityRuntimeOwnerV1), AgentdError> {
+    let limits = limits.validate()?;
+    let (parameter_sender, parameter_receiver) = mpsc::channel(limits.queue_capacity_per_kind);
+    let (topology_sender, topology_receiver) = mpsc::channel(limits.queue_capacity_per_kind);
+    let byte_budget = Arc::new(Semaphore::new(limits.maximum_inflight_accounted_bytes));
+    let work_budget = Arc::new(Semaphore::new(limits.maximum_inflight_work_units));
+    let metrics = Arc::new(PlasticityRuntimeMetricsInnerV1::default());
+    let stores = Arc::new(Mutex::new(stores));
+    Ok((
+        PlasticityRuntimeHandleV1 {
+            parameter_sender,
+            topology_sender,
+            byte_budget,
+            work_budget,
+            limits,
+            metrics: Arc::clone(&metrics),
+        },
+        PlasticityRuntimeOwnerV1 {
+            parameter_receiver,
+            topology_receiver,
+            stores,
+            metrics,
+            prefer_parameter: true,
+        },
+    ))
 }
 
 pub(crate) fn compose_plasticity_runtime_v1(
@@ -257,10 +463,18 @@ pub(crate) fn spawn_plasticity_runtime_v1(
 ) -> tokio::task::JoinHandle<Result<(), AgentdError>> {
     tokio::spawn(async move {
         match owner {
-            Some(owner) => owner.run(state, cancellation).await,
+            Some(mut owner) => {
+                owner
+                    .run_commands(
+                        state,
+                        RuntimeExecutionLifetimeV1 {
+                            cancellation,
+                            _process_writer_lock: None,
+                        },
+                    )
+                    .await
+            }
             None => {
-                // Plasticity is opt-in. The absence of an explicitly composed
-                // owner means this generation has no proposal writer.
                 cancellation.cancelled().await;
                 Ok(())
             }
@@ -268,75 +482,130 @@ pub(crate) fn spawn_plasticity_runtime_v1(
     })
 }
 
-impl PlasticityRuntimeOwnerV1 {
-    pub(crate) async fn run(
-        mut self,
-        state: Arc<AgentdState>,
-        cancellation: CancellationToken,
-    ) -> Result<(), AgentdError> {
-        loop {
-            let command = tokio::select! {
-                _ = cancellation.cancelled() => return Ok(()),
-                command = self.receiver.recv() => command,
-            };
-            let Some(command) = command else {
-                // Losing all producer handles is not a daemon failure. Keep the
-                // exclusive stores/fences alive until the generation shuts down.
-                cancellation.cancelled().await;
-                return Ok(());
-            };
+fn deadline_instant(
+    now: u64,
+    deadline_unix_seconds: u64,
+) -> Result<Instant, PlasticityRuntimeCallErrorV1> {
+    let seconds = deadline_unix_seconds
+        .checked_sub(now)
+        .filter(|seconds| *seconds > 0)
+        .ok_or(PlasticityRuntimeCallErrorV1::DeadlineExceeded)?;
+    Instant::now()
+        .checked_add(Duration::from_secs(seconds))
+        .ok_or(PlasticityRuntimeCallErrorV1::DeadlineExceeded)
+}
 
-            let ready = state.plasticity_admission_ready()?;
-            match command {
-                PlasticityRuntimeCommandV1::Parameter {
-                    request,
-                    now,
-                    response,
-                } => {
-                    if !ready {
-                        let _ = response.send(Err(PlasticityRuntimeCallErrorV1::Unavailable));
-                        continue;
-                    }
-                    let result = propose_agentd_plasticity_v1(
-                        *request,
-                        AgentdPlasticityOwnersV1 {
-                            artifacts: &self.artifacts,
-                            ledger: &self.ledger,
-                            owner_evidence_resolver: self.owner_evidence_resolver.as_ref(),
-                            owner_evidence_policy: &self.owner_evidence_policy,
-                        },
-                        &self.verifier,
-                        &mut self.parameter_writer,
-                        &mut self.parameter_anchor_store,
-                        now,
-                    )
-                    .map_err(PlasticityRuntimeCallErrorV1::Parameter);
-                    let _ = response.send(result);
-                }
-                PlasticityRuntimeCommandV1::Topology {
-                    request,
-                    now,
-                    response,
-                } => {
-                    if !ready {
-                        let _ = response.send(Err(PlasticityRuntimeCallErrorV1::Unavailable));
-                        continue;
-                    }
-                    let result = propose_agentd_topology_plasticity_v1(
-                        *request,
-                        &self.artifacts,
-                        &self.ledger,
-                        &self.verifier,
-                        &mut self.topology_writer,
-                        &mut self.topology_anchor_store,
-                        now,
-                    )
-                    .map_err(PlasticityRuntimeCallErrorV1::Topology);
-                    let _ = response.send(result);
-                }
-            }
+// Charges cover all current variable-length fields without cloning/encoding the
+// request. StableId is bounded at 128 UTF-8 bytes. Fixed envelopes include their
+// bounded IDs, digests and signatures; each collection is charged separately.
+fn add_charge(
+    total: usize,
+    count: usize,
+    bytes_per_item: usize,
+) -> Result<usize, PlasticityRuntimeCallErrorV1> {
+    count
+        .checked_mul(bytes_per_item)
+        .and_then(|value| total.checked_add(value))
+        .ok_or(PlasticityRuntimeCallErrorV1::RequestTooLarge)
+}
+
+fn estimate_parameter_request(
+    request: &ParameterPlasticityProductRequestV1,
+) -> Result<(usize, usize), PlasticityRuntimeCallErrorV1> {
+    let profile = &request.generator_profile;
+    let mut bytes = 8_192;
+    for (count, charge) in [
+        (profile.signals.len(), 512),
+        (profile.norm_layers.len(), 256),
+        (profile.mutation_policy.rules.len(), 512),
+        (profile.update_scales.len(), 16),
+        (request.generated.norm_layers.len(), 256),
+        (request.generated.candidates.len(), 256),
+        (request.coverage.gaps.len(), 256),
+        (request.evaluations.len(), 8_192),
+    ] {
+        bytes = add_charge(bytes, count, charge)?;
+    }
+    let mut deltas = 0_usize;
+    for candidate in &request.generated.candidates {
+        bytes = add_charge(bytes, candidate.parameter_deltas.len(), 512)?;
+        deltas = deltas
+            .checked_add(candidate.parameter_deltas.len())
+            .ok_or(PlasticityRuntimeCallErrorV1::WorkBudgetExceeded)?;
+    }
+    let mut evaluation_items = 0_usize;
+    for evaluation in &request.evaluations {
+        for (count, charge) in [
+            (evaluation.bundle.retention_receipt_digests.len(), 32),
+            (evaluation.bundle.snapshot_ids.len(), 256),
+            (evaluation.bundle.future_window_ids.len(), 256),
+            (evaluation.bundle.metrics.len(), 512),
+            (evaluation.metric_roles.len(), 256),
+        ] {
+            bytes = add_charge(bytes, count, charge)?;
+            evaluation_items = evaluation_items
+                .checked_add(count)
+                .ok_or(PlasticityRuntimeCallErrorV1::WorkBudgetExceeded)?;
         }
     }
+    let work = profile
+        .signals
+        .len()
+        .checked_mul(profile.update_scales.len().max(1))
+        .and_then(|value| value.checked_add(deltas))
+        .and_then(|value| value.checked_add(evaluation_items))
+        .and_then(|value| value.checked_add(profile.mutation_policy.rules.len()))
+        .and_then(|value| value.checked_add(request.coverage.gaps.len()))
+        .and_then(|value| {
+            request
+                .evaluations
+                .len()
+                .checked_mul(32)
+                .and_then(|evaluations| value.checked_add(evaluations))
+        })
+        .and_then(|value| value.checked_add(1))
+        .ok_or(PlasticityRuntimeCallErrorV1::WorkBudgetExceeded)?;
+    Ok((bytes, work))
+}
+
+fn estimate_topology_request(
+    request: &TopologyPlasticityProductRequestV1,
+) -> Result<(usize, usize), PlasticityRuntimeCallErrorV1> {
+    let bytes = add_charge(8_192, request.changes.len(), 1_024)?;
+    let bytes = add_charge(bytes, request.handoffs.len(), 1_024)?;
+    let work = request
+        .changes
+        .len()
+        .checked_mul(32)
+        .and_then(|value| {
+            request
+                .handoffs
+                .len()
+                .checked_mul(16)
+                .and_then(|handoffs| value.checked_add(handoffs))
+        })
+        .and_then(|value| value.checked_add(1))
+        .ok_or(PlasticityRuntimeCallErrorV1::WorkBudgetExceeded)?;
+    Ok((bytes, work))
+}
+
+async fn run_reserved_blocking<R, F>(
+    permits: RuntimeBudgetPermitsV1,
+    lifetime: RuntimeExecutionLifetimeV1,
+    operation: F,
+) -> Result<R, tokio::task::JoinError>
+where
+    R: Send + 'static,
+    F: FnOnce() -> R + Send + 'static,
+{
+    tokio::task::spawn_blocking(move || {
+        // The reservation must survive a dropped async JoinHandle. An explicit
+        // binding keeps both permits in this closure through the operation.
+        let _permits = permits;
+        let _lifetime = lifetime;
+        operation()
+    })
+    .await
 }
 
 #[cfg(test)]
@@ -348,10 +617,43 @@ mod tests {
     use super::*;
 
     #[test]
-    fn runtime_queue_capacity_is_bounded() {
-        assert!(validate_plasticity_runtime_capacity(1).is_ok());
-        assert!(validate_plasticity_runtime_capacity(MAX_PLASTICITY_RUNTIME_QUEUE).is_ok());
-        assert!(validate_plasticity_runtime_capacity(0).is_err());
-        assert!(validate_plasticity_runtime_capacity(MAX_PLASTICITY_RUNTIME_QUEUE + 1).is_err());
+    fn runtime_limits_are_bounded() {
+        assert!(
+            PlasticityRuntimeLimitsV1 {
+                queue_capacity_per_kind: 1,
+                ..PlasticityRuntimeLimitsV1::default()
+            }
+            .validate()
+            .is_ok()
+        );
+        assert!(
+            PlasticityRuntimeLimitsV1 {
+                queue_capacity_per_kind: 0,
+                ..PlasticityRuntimeLimitsV1::default()
+            }
+            .validate()
+            .is_err()
+        );
+        assert!(
+            PlasticityRuntimeLimitsV1 {
+                maximum_inflight_accounted_bytes: MAX_PLASTICITY_RUNTIME_BYTES + 1,
+                ..PlasticityRuntimeLimitsV1::default()
+            }
+            .validate()
+            .is_err()
+        );
+    }
+
+    #[test]
+    fn logical_deadline_must_advance() {
+        assert!(deadline_instant(10, 11).is_ok());
+        assert!(matches!(
+            deadline_instant(10, 10),
+            Err(PlasticityRuntimeCallErrorV1::DeadlineExceeded)
+        ));
     }
 }
+
+#[cfg(test)]
+#[path = "plasticity_runtime_budget_tests.rs"]
+mod budget_tests;
