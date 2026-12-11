@@ -11,7 +11,8 @@ use tokio::io::AsyncBufReadExt;
 use tokio::io::AsyncReadExt;
 use tokio::io::AsyncWriteExt;
 use tokio::io::BufReader;
-use tokio::time::timeout;
+use tokio::time::Instant;
+use tokio::time::timeout_at;
 
 use crate::DurableReleaseTransaction;
 use crate::H7H89ProductionGrant;
@@ -28,6 +29,14 @@ use crate::daemon_protocol::SupervisordMutationAccepted;
 use crate::daemon_protocol::SupervisordPayload;
 use crate::daemon_protocol::SupervisordRequest;
 use crate::daemon_protocol::SupervisordResponse;
+
+#[path = "daemon_client_roster.rs"]
+mod roster;
+
+struct ReceivedPayload {
+    payload: SupervisordPayload,
+    frame_bytes: usize,
+}
 
 pub struct SupervisordClient {
     socket_path: PathBuf,
@@ -57,10 +66,7 @@ impl SupervisordClient {
     }
 
     pub async fn roster(&self, limit: u16) -> Result<Vec<SupervisordAgentStatus>, SupervisorError> {
-        match self.send(SupervisordMethod::Roster { limit }).await? {
-            SupervisordPayload::Roster { agents } => Ok(agents),
-            payload => unexpected(payload),
-        }
+        roster::collect(self, limit).await
     }
 
     pub async fn snapshot(
@@ -222,11 +228,36 @@ impl SupervisordClient {
     }
 
     async fn send(&self, method: SupervisordMethod) -> Result<SupervisordPayload, SupervisorError> {
+        let received = self
+            .send_response(
+                method, /*deadline*/ None, /*response_budget*/ None,
+            )
+            .await?;
+        payload_or_error(received.payload)
+    }
+
+    async fn send_response(
+        &self,
+        method: SupervisordMethod,
+        deadline: Option<Instant>,
+        response_budget: Option<usize>,
+    ) -> Result<ReceivedPayload, SupervisorError> {
+        let read_bound = response_budget
+            .map_or(MAX_SUPERVISORD_CONTROL_FRAME_BYTES + 1, |remaining| {
+                (remaining as u64).min(MAX_SUPERVISORD_CONTROL_FRAME_BYTES + 1)
+            });
+        if read_bound == 0 {
+            return Err(SupervisorError::Invalid(
+                "roster response byte budget exhausted".to_string(),
+            ));
+        }
+        let phase_deadline = || deadline.unwrap_or_else(|| Instant::now() + self.timeout);
         let request_id = self.next_request_id.fetch_add(1, Ordering::Relaxed);
         // Keep timeout diagnostics independent of request fields and signed payloads.
         let method_name = match &method {
             SupervisordMethod::Health => "health",
             SupervisordMethod::Roster { .. } => "roster",
+            SupervisordMethod::RosterPage { .. } => "roster_page",
             SupervisordMethod::Snapshot { .. } => "snapshot",
             SupervisordMethod::ReleaseSelection { .. } => "release_selection",
             SupervisordMethod::ProductionMutationStatus { .. } => "production_mutation_status",
@@ -245,7 +276,7 @@ impl SupervisordClient {
         request
             .validate()
             .map_err(|_| SupervisorError::Invalid("invalid supervisord request".to_string()))?;
-        let stream = timeout(self.timeout, UnixStream::connect(&self.socket_path))
+        let stream = timeout_at(phase_deadline(), UnixStream::connect(&self.socket_path))
             .await
             .map_err(|_| {
                 SupervisorError::Invalid(format!(
@@ -261,7 +292,7 @@ impl SupervisordClient {
                 "supervisord request exceeded frame bound".to_string(),
             ));
         }
-        timeout(self.timeout, writer.write_all(&bytes))
+        timeout_at(phase_deadline(), writer.write_all(&bytes))
             .await
             .map_err(|_| {
                 SupervisorError::Invalid(format!(
@@ -271,9 +302,10 @@ impl SupervisordClient {
         // The newline completes the request. The peer can already have sent its
         // response and closed, so a successful write-half shutdown is not a
         // prerequisite for reading and validating that response.
-        let mut reader = BufReader::new(reader).take(MAX_SUPERVISORD_CONTROL_FRAME_BYTES + 1);
+        // Apply the aggregate byte allowance before buffering socket reads.
+        let mut reader = BufReader::new(reader.take(read_bound));
         let mut response_bytes = Vec::new();
-        let count = timeout(self.timeout, reader.read_until(b'\n', &mut response_bytes))
+        let count = timeout_at(phase_deadline(), reader.read_until(b'\n', &mut response_bytes))
             .await
             .map_err(|_| {
                 let received_bytes = response_bytes.len();
@@ -300,16 +332,23 @@ impl SupervisordClient {
                 "supervisord response identity does not match request".to_string(),
             ));
         }
-        match response.payload {
-            SupervisordPayload::Error {
-                code,
-                message,
-                actual: _,
-            } => Err(SupervisorError::Invalid(format!(
-                "supervisord rejected request ({code}): {message}"
-            ))),
-            payload => Ok(payload),
-        }
+        Ok(ReceivedPayload {
+            payload: response.payload,
+            frame_bytes: count,
+        })
+    }
+}
+
+fn payload_or_error(payload: SupervisordPayload) -> Result<SupervisordPayload, SupervisorError> {
+    match payload {
+        SupervisordPayload::Error {
+            code,
+            message,
+            actual: _,
+        } => Err(SupervisorError::Invalid(format!(
+            "supervisord rejected request ({code}): {message}"
+        ))),
+        payload => Ok(payload),
     }
 }
 

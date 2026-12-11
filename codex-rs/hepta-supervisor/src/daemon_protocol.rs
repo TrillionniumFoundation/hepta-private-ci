@@ -1,6 +1,7 @@
 use std::fmt;
 
 use codex_hepta_contracts::AgentId;
+use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_fleet::AgentLifecycle;
 use codex_hepta_fleet::ReleaseId;
 use codex_hepta_memory::H7SignedArtifactEnvelope;
@@ -19,6 +20,8 @@ use crate::ProductionRecoveryDecision;
 pub const SUPERVISORD_CONTROL_SCHEMA_VERSION: u32 = 2;
 pub const MAX_SUPERVISORD_CONTROL_FRAME_BYTES: u64 = 65_536;
 pub const MAX_SUPERVISORD_ROSTER: u16 = 256;
+pub(crate) const MAX_SUPERVISORD_ROSTER_BYTES: usize = 1_048_576;
+pub(crate) const MAX_SUPERVISORD_ROSTER_PAGE_REQUESTS: usize = 16;
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -56,6 +59,19 @@ impl SupervisordRequest {
                     Err(SupervisordRequestValidationError::InvalidRequest)
                 }
             }
+            SupervisordMethod::RosterPage { limit, cursor } => {
+                if !(1..=MAX_SUPERVISORD_ROSTER).contains(limit)
+                    || cursor.as_ref().is_some_and(|cursor| {
+                        cursor.snapshot.limit != *limit
+                            || cursor.snapshot.total_agents == 0
+                            || cursor.snapshot.total_agents > *limit
+                    })
+                {
+                    Err(SupervisordRequestValidationError::InvalidRequest)
+                } else {
+                    Ok(())
+                }
+            }
             SupervisordMethod::Start { fence, .. }
             | SupervisordMethod::Drain { fence }
             | SupervisordMethod::Stop { fence }
@@ -86,6 +102,11 @@ pub enum SupervisordMethod {
     Health,
     Roster {
         limit: u16,
+    },
+    /// Continuation of one bounded, read-only snapshot. No authority is cached.
+    RosterPage {
+        limit: u16,
+        cursor: Option<SupervisordRosterCursor>,
     },
     Snapshot {
         agent_id: AgentId,
@@ -321,6 +342,22 @@ impl SupervisordControlFence {
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(deny_unknown_fields)]
+pub struct SupervisordRosterSnapshot {
+    pub supervisor_epoch: SupervisorEpoch,
+    pub sha256: Sha256Digest,
+    pub limit: u16,
+    pub total_agents: u16,
+}
+
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct SupervisordRosterCursor {
+    pub snapshot: SupervisordRosterSnapshot,
+    pub after_agent_id: AgentId,
+}
+
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct SupervisordResponse {
     pub schema_version: u32,
     pub request_id: u64,
@@ -333,6 +370,11 @@ pub enum SupervisordPayload {
     Health(SupervisordHealth),
     Roster {
         agents: Vec<SupervisordAgentStatus>,
+    },
+    RosterPage {
+        snapshot: SupervisordRosterSnapshot,
+        agents: Vec<SupervisordAgentStatus>,
+        next_cursor: Option<SupervisordRosterCursor>,
     },
     Agent(SupervisordAgentStatus),
     ReleaseSelection {

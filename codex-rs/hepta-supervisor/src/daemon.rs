@@ -123,6 +123,10 @@ use crate::daemon_protocol::SupervisordResponse;
 use crate::signed_authority::authority_epoch_for_supervisor_epoch;
 
 #[cfg(unix)]
+#[path = "daemon_roster.rs"]
+mod roster;
+
+#[cfg(unix)]
 const CONNECTION_CAPACITY: usize = 64;
 #[cfg(unix)]
 const IO_TIMEOUT: Duration = Duration::from_secs(2);
@@ -459,22 +463,7 @@ async fn write_response(
     writer: &mut tokio::io::WriteHalf<UnixStream>,
     response: SupervisordResponse,
 ) -> Result<(), SupervisorError> {
-    let mut bytes = serde_json::to_vec(&response)
-        .map_err(|error| SupervisorError::Invalid(format!("encode control response: {error}")))?;
-    bytes.push(b'\n');
-    if bytes.len() as u64 > MAX_SUPERVISORD_CONTROL_FRAME_BYTES {
-        #[cfg(feature = "qualification")]
-        eprintln!(
-            "qualification response frame: request_id={}, roster={}, encoded_bytes={}, frame_limit={}",
-            response.request_id,
-            matches!(&response.payload, SupervisordPayload::Roster { .. }),
-            bytes.len(),
-            MAX_SUPERVISORD_CONTROL_FRAME_BYTES,
-        );
-        return Err(SupervisorError::Invalid(
-            "supervisord response exceeded frame bound".to_string(),
-        ));
-    }
+    let bytes = roster::encode_response(&response)?;
     writer.write_all(&bytes).await?;
     writer.shutdown().await?;
     Ok(())
@@ -520,45 +509,9 @@ async fn handle_request<D: ProcessDriver>(
                 observed_faults: state.observed_faults.load(Ordering::Relaxed),
             })
         }
-        SupervisordMethod::Roster { limit } => {
-            if !(1..=MAX_SUPERVISORD_ROSTER).contains(&limit) {
-                return error_payload(
-                    "invalid_frame",
-                    "request is not valid supervisord control JSON",
-                    /*actual*/ None,
-                );
-            }
-            let supervisor = state.supervisor.lock(SupervisorLockClass::Read).await;
-            let records = match state.registry.load() {
-                Ok(snapshot) => snapshot.agents,
-                Err(error) => {
-                    return safe_rejection(
-                        error.into(),
-                        /*actual*/ None,
-                        /*mutation_started*/ false,
-                    );
-                }
-            };
-            let agents = match records
-                .into_iter()
-                .take(usize::from(limit))
-                .map(|(agent_id, record)| {
-                    status_from(
-                        &state.supervisor_epoch,
-                        &record,
-                        supervisor.snapshot(&agent_id),
-                    )
-                })
-                .collect::<Result<Vec<_>, _>>()
-            {
-                Ok(agents) => agents,
-                Err(error) => {
-                    return safe_rejection(
-                        error, /*actual*/ None, /*mutation_started*/ false,
-                    );
-                }
-            };
-            SupervisordPayload::Roster { agents }
+        SupervisordMethod::Roster { limit } => roster::legacy(&state, limit).await,
+        SupervisordMethod::RosterPage { limit, cursor } => {
+            roster::page(&state, limit, cursor).await
         }
         SupervisordMethod::Snapshot { agent_id } => match agent_status(&state, &agent_id).await {
             Ok(status) => SupervisordPayload::Agent(status),
