@@ -1,0 +1,180 @@
+{
+  "actual_cost": {
+    "cleanup_incomplete": false,
+    "combined_cpu_seconds": 2.187857,
+    "complete_aggregate_acceptance_passed": true,
+    "complete_waited_children_cpu_seconds": 0.447179,
+    "cost_partial": false,
+    "hard_aggregate_tree_limit_claimed": false,
+    "main_wall_seconds": 3.950490240007639,
+    "measurement_scope": "Whole owner process CPU including imports plus all waited descendant CPU; wall starts at main entry, excludes process startup before main. Source/input verification, request-control construction, references, logs, cleanup and complete bulk-output manifest hashing/readback included. Only bounded final COST/RESULT/JOURNAL/manifest metadata serialization/output excluded; no bulk artifact is reread after the snapshot.",
+    "registered_native_dispatches": 8,
+    "registered_owner_replays": 14,
+    "schema": "hepta.wsp.composed-actual-complete-cost.v1",
+    "whole_owner_cpu_seconds": 1.740678
+  },
+  "actual_failure": "ValueError('all immutable inputs unchanged')",
+  "actual_overall_pass": false,
+  "actual_overall_status": "FAILED_OR_EXECUTION_UNCONFIRMED",
+  "artifact_policy": "No private checkpoint bytes, graph, features, row-level actions/values, candidate trace or ELF in Git.",
+  "base_commit": "e2fd68d325ceb783010cfc66ba0e7e74c3c185d7",
+  "build_status": "PASS_OFFLINE_BUILD_AND_MANUFACTURED_UNIT_GATES",
+  "complete_local_payload_byte_verification_passed": true,
+  "extracted_owner_test_count": 19,
+  "four_new_full_async_durable_tests_executed_locally": false,
+  "frozen_source_changes": {},
+  "full_runtime_build_claimed": false,
+  "historical_build_failure_retained": "FAILED_PRESERVED_NO_RETRY",
+  "input_additions": {
+    "__pycache__/q147_catalogue_reader.cpython-314.pyc": {
+      "bytes": 45416,
+      "sha256": "27421955c42aca0621a49cc47f7bcaf13686722f009f81ebec469bce83fa6954"
+    }
+  },
+  "native_dispatch_count": 8,
+  "native_manifest_sha256": "9f982bf53888659921042a7e5aad513f9136564829339a7a87f2f44523fca74e",
+  "native_prefight_refusals": 6,
+  "native_test_count": 139,
+  "new_NN_or_DP_to_recover_evidence": 0,
+  "new_gradient_training_steps": 0,
+  "new_worlds": 0,
+  "next_blocker": "Safe-only halfspaces admit zero; a separate native graph-derived strict-improvement goal compiler is being designed. No change to original strict gate or world selection.",
+  "old_readonly_audit_execution_unknown_not_replayed": true,
+  "original_input_count": 28,
+  "original_inputs_unchanged_from_retained_full_byte_hashes": true,
+  "original_science_terminal_observed": "FAILED_EXIT_1_OUTPUT_COMPLETE_DURABLE",
+  "parallel_PR310_not_included": true,
+  "private_archive": {
+    "bytes": 2218036,
+    "sha256": "111d7e43d5f6b23ef97e3ca3dcefd61f577a8030b949b19e6fe4b2f93ade65c4"
+  },
+  "production_eligible": false,
+  "pure_owner_refusals": 12,
+  "pure_owner_replays": 14,
+  "read_only_recovery_evidence": "RECOVERY_COMPLETE_v1.json",
+  "real_accept_branch_qualified": false,
+  "real_reject_and_complete_restore_branches_observed": 2,
+  "schema": "hepta.composed-transaction-safe-publication.v1",
+  "worlds": [
+    {
+      "accepted": false,
+      "action_changes": 0,
+      "candidate_sha256": "13cf8ebade716bd77aa64dd84c1f0e4772d35b7128501946f9a6e58c619c46c7",
+      "candidate_word_reconstruction_checked": true,
+      "equal_states": 803,
+      "exact_budget": {
+        "head_cost": {
+          "coefficient_hex": "0",
+          "exponent": 0
+        },
+        "head_radius_squared": {
+          "coefficient_hex": "189053baa73e6ed91862fce8a6508ba89",
+          "exponent": -130
+        }
+      },
+      "exact_halfspaces": {
+        "minimum_slack": {
+          "coefficient_hex": "1180bc9f3b31b1",
+          "exponent": -64
+        },
+        "negative_rows": [],
+        "rows": 255
+      },
+      "final_sha256": "cce6d9e9a1b9a2f17c2fbe3668fedccdaba6de3499d32bb3bd737c656efd9c1b",
+      "full_final_bytes_restored_if_rejected": true,
+      "full_value_gate_exercised": true,
+      "independent_candidate_JSON_serialization_claimed": false,
+      "independently_recomputed_hidden_or_sigmoid": false,
+      "native_QR_invocations": 1,
+      "native_exact_DP_calls": 2,
+      "native_full_transaction_invocations": 1,
+      "native_head_rows": 1606,
+      "native_hidden_rows": 803,
+      "negative_state_count": 0,
+      "old_candidate_parameters_loaded_for_selection_only": true,
+      "positive_states": 0,
+      "root_gain": {
+        "coefficient_hex": "0",
+        "exponent": 0
+      },
+      "root_gain_f64": 0.0,
+      "shipping_semantic_replay_passed": true,
+      "status": "REJECTED_AND_RESTORED",
+      "work": {
+        "hidden_forward_calls": 0,
+        "independent_exact_affine_products": 37485,
+        "independent_exact_dp_calls": 2,
+        "independent_exact_dp_edge_terms": 1032,
+        "independent_exact_dp_states": 1606,
+        "independent_isa_rne_add": 147,
+        "independent_isa_rne_mul": 147,
+        "independent_q_score_rows": 4818,
+        "independent_readout_rne_add": 236082,
+        "independent_readout_rne_mul": 236082,
+        "new_exp_calls": 0,
+        "new_qr_calls": 0
+      },
+      "world": "IID_000"
+    },
+    {
+      "accepted": false,
+      "action_changes": 0,
+      "candidate_sha256": "13cf8ebade716bd77aa64dd84c1f0e4772d35b7128501946f9a6e58c619c46c7",
+      "candidate_word_reconstruction_checked": true,
+      "equal_states": 510,
+      "exact_budget": {
+        "head_cost": {
+          "coefficient_hex": "0",
+          "exponent": 0
+        },
+        "head_radius_squared": {
+          "coefficient_hex": "189053baa73e6ed91862fce8a6508ba89",
+          "exponent": -130
+        }
+      },
+      "exact_halfspaces": {
+        "minimum_slack": {
+          "coefficient_hex": "110ec8df7d578d",
+          "exponent": -65
+        },
+        "negative_rows": [],
+        "rows": 166
+      },
+      "final_sha256": "cce6d9e9a1b9a2f17c2fbe3668fedccdaba6de3499d32bb3bd737c656efd9c1b",
+      "full_final_bytes_restored_if_rejected": true,
+      "full_value_gate_exercised": true,
+      "independent_candidate_JSON_serialization_claimed": false,
+      "independently_recomputed_hidden_or_sigmoid": false,
+      "native_QR_invocations": 1,
+      "native_exact_DP_calls": 2,
+      "native_full_transaction_invocations": 1,
+      "native_head_rows": 1020,
+      "native_hidden_rows": 510,
+      "negative_state_count": 0,
+      "old_candidate_parameters_loaded_for_selection_only": true,
+      "positive_states": 0,
+      "root_gain": {
+        "coefficient_hex": "0",
+        "exponent": 0
+      },
+      "root_gain_f64": 0.0,
+      "shipping_semantic_replay_passed": true,
+      "status": "REJECTED_AND_RESTORED",
+      "work": {
+        "hidden_forward_calls": 0,
+        "independent_exact_affine_products": 24402,
+        "independent_exact_dp_calls": 2,
+        "independent_exact_dp_edge_terms": 704,
+        "independent_exact_dp_states": 1020,
+        "independent_isa_rne_add": 147,
+        "independent_isa_rne_mul": 147,
+        "independent_q_score_rows": 3060,
+        "independent_readout_rne_add": 149940,
+        "independent_readout_rne_mul": 149940,
+        "new_exp_calls": 0,
+        "new_qr_calls": 0
+      },
+      "world": "IID_001"
+    }
+  ]
+}
