@@ -25,7 +25,7 @@ use super::request_store::MAX_OWNER_RECORD_BYTES;
 use super::tests::configuration;
 use crate::HostDurabilityError;
 use crate::test_support::FixtureValue;
-use crate::test_support::artifact_test_dir;
+use crate::test_support::private_artifact_test_dir;
 
 const PREPARED: &str = "host/requests/request.prepared";
 const AUDIT: &str = "host/audit/request.audit";
@@ -38,7 +38,7 @@ struct Fixture {
 }
 
 fn fixture() -> Fixture {
-    let directory = artifact_test_dir();
+    let directory = private_artifact_test_dir();
     let owner = LearningArtifactOwnerService::open(configuration(&directory)).fixture("owner");
     let store: Arc<dyn OwnerDurableStoreV1> =
         Arc::new(FsOwnerDurableStoreV1::from_owner(&owner).fixture("store"));
@@ -184,13 +184,14 @@ fn journal_reopened_owner_reconciles_the_original_known_rejection() {
     );
 }
 
-/// Real durable writes followed by a lost acknowledgement.
-struct LostAcknowledgementStore {
+/// Interleave real durable writes with one observed read or lost acknowledgement.
+struct InterleavedTerminalStore {
     inner: Arc<dyn OwnerDurableStoreV1>,
     fail_after_write: AtomicBool,
+    complete_after_absent_read: Option<&'static str>,
 }
 
-impl OwnerDurableStoreV1 for LostAcknowledgementStore {
+impl OwnerDurableStoreV1 for InterleavedTerminalStore {
     fn root(&self) -> &Path {
         self.inner.root()
     }
@@ -216,17 +217,69 @@ impl OwnerDurableStoreV1 for LostAcknowledgementStore {
         relative: &Path,
         maximum_bytes: usize,
     ) -> Result<Option<Vec<u8>>, OwnerJournalError> {
-        self.inner.read_optional(relative, maximum_bytes)
+        let observed = self.inner.read_optional(relative, maximum_bytes)?;
+        if observed.is_none() && self.complete_after_absent_read.map(Path::new) == Some(relative) {
+            let writer = OwnerRequestJournalV1::new(Arc::clone(&self.inner));
+            let id = identity();
+            writer.prepare(&id)?;
+            writer.record_audit(
+                &id,
+                OwnerRequestOutcomeV1::Succeeded,
+                /*occurred_at*/ 17,
+                b"response",
+            )?;
+            writer.complete(&id, b"response")?;
+        }
+        Ok(observed)
     }
+}
+
+#[test]
+fn journal_rechecks_prepare_when_another_writer_completed_after_an_absent_read() {
+    let fixture = fixture();
+    let reader = OwnerRequestJournalV1::new(Arc::new(InterleavedTerminalStore {
+        inner: Arc::clone(&fixture.store),
+        fail_after_write: AtomicBool::new(/*v*/ false),
+        complete_after_absent_read: Some(PREPARED),
+    }));
+
+    assert_eq!(
+        reader.prepare(&identity()).fixture("concurrent completion"),
+        OwnerRequestDispositionV1::ReturnStored(b"response".to_vec())
+    );
+}
+
+#[test]
+fn journal_does_not_mistake_a_concurrent_terminal_write_for_an_orphan() {
+    let fixture = fixture();
+    let id = identity();
+    OwnerRequestJournalV1::new(Arc::clone(&fixture.store))
+        .prepare(&id)
+        .fixture("prepared");
+    let reader = OwnerRequestJournalV1::new(Arc::new(InterleavedTerminalStore {
+        inner: Arc::clone(&fixture.store),
+        fail_after_write: AtomicBool::new(/*v*/ false),
+        complete_after_absent_read: Some(AUDIT),
+    }));
+
+    assert_eq!(
+        reader.prepare(&id).fixture("concurrent terminal write"),
+        OwnerRequestDispositionV1::ReconciliationRequired
+    );
+    assert_eq!(
+        reader.prepare(&id).fixture("stored response"),
+        OwnerRequestDispositionV1::ReturnStored(b"response".to_vec())
+    );
 }
 
 #[test]
 fn journal_uncertain_writes_do_not_grant_duplicate_execution() {
     for stage in 0..3 {
         let fixture = fixture();
-        let fault = Arc::new(LostAcknowledgementStore {
+        let fault = Arc::new(InterleavedTerminalStore {
             inner: Arc::clone(&fixture.store),
             fail_after_write: AtomicBool::new(/*v*/ false),
+            complete_after_absent_read: None,
         });
         let retained = Arc::clone(&fault);
         let journal = OwnerRequestJournalV1::new(retained);

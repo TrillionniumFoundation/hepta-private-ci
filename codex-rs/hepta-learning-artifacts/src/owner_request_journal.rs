@@ -120,7 +120,10 @@ impl OwnerRequestJournalV1 {
                 )?
                 .is_some()
         {
-            return Err(OwnerJournalError::Corrupt);
+            // A concurrent writer may have prepared the request after the
+            // first read. A genuinely missing prepare still fails closed.
+            let existing = self.required_prepared(identity)?;
+            return self.existing_disposition(identity, &existing);
         }
         let bytes = expected.encode();
         match self.store.write_new(&path, &bytes) {
@@ -251,13 +254,15 @@ impl OwnerRequestJournalV1 {
         identity: &OwnerRequestIdentityV1,
         prepared: &[u8],
     ) -> Result<Option<Vec<u8>>, OwnerJournalError> {
-        let audit_bytes = self.store.read_optional(
-            &record_path(identity, "audit", "audit"),
-            MAX_REQUEST_RECORD_BYTES,
-        )?;
+        // Observe the later record first: a concurrent writer can publish the
+        // result between reads, but cannot publish it before its durable audit.
         let result_bytes = self.store.read_optional(
             &record_path(identity, "results", "result"),
             MAX_OWNER_RECORD_BYTES,
+        )?;
+        let audit_bytes = self.store.read_optional(
+            &record_path(identity, "audit", "audit"),
+            MAX_REQUEST_RECORD_BYTES,
         )?;
         let Some(audit_bytes) = audit_bytes else {
             return if result_bytes.is_some() {
