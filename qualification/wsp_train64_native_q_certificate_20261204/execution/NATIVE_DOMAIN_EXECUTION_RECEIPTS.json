@@ -1,0 +1,76 @@
+{
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import os,resource,runpy;os.sched_setaffinity(0,{min(os.sched_getaffinity(0))});resource.setrlimit(resource.RLIMIT_CPU,(90,90));runpy.run_path('/home/qian-qi/.local/state/wsp-train64-native-domain-20261204-v1/native_scope.py',run_name='__main__')\"\n    ],\n    \"created_unix_ms\": 1796426551409,\n    \"cwd\": \"/home/qian-qi/.local/state/wsp-train64-native-domain-20261204-v1\",\n    \"env_keys\": [\n      \"MKL_NUM_THREADS\",\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\"\n    ],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2435dd071-e37d-bffe\",\n    \"idempotency_key\": \"wsp-train64-native-domain-20261204-v1-once\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2435dd071-e37d-bffe\",\n    \"request_digest\": \"3c328aa7006ff858cc73bc16a50f30b940b14b07bc45a5af9371b011d207f754\",\n    \"request_fingerprint\": 4337681840982718552,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2435dd071-e37d-bffe\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2435dd071-e37d-bffe\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1796426554782,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2435dd071-e37d-bffe\",\n  \"launch_nonce\": \"750063cb3a9dea4422241db914a03fcb\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 439,\n      \"stored\": 439\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "read": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2435dd071-e37d-bffe\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226572726f72223a206e756c6c2c20226f7074696d697a65725f63616c6c73223a20312c20226f726967696e616c5f6d61705f6e61746976655f696d706f737369626c65223a20747275652c202272656365697074223a207b226279746573223a20353133342c202270617468223a20222f686f6d652f7169616e2d71692f2e6c6f63616c2f73746174652f7773702d747261696e36342d6e61746976652d646f6d61696e2d32303236313230342d76312f6f75747075742f524553554c542e6a736f6e222c2022736861323536223a202265663963393064313761333165376531336164633634313565363835376135656164323565363837616661386237393061336664383933393663356330376566227d2c2022737461747573223a2022434f4d504c45544544222c2022756e697175655f7374726963745f636f6e74726164696374696f6e5f646973706c6179223a20302e31323338303031303432333137313236332c2022756e697175655f7461726765745f6e61746976655f696d706f737369626c65223a20747275652c202277616c6c5f7365636f6e6473223a20322e323830393432343736393934383233377d0a\",\n    \"eof\": true,\n    \"next_offset\": 439,\n    \"offset\": 0,\n    \"size\": 439,\n    \"text\": \"{\\\"error\\\": null, \\\"optimizer_calls\\\": 1, \\\"original_map_native_impossible\\\": true, \\\"receipt\\\": {\\\"bytes\\\": 5134, \\\"path\\\": \\\"/home/qian-qi/.local/state/wsp-train64-native-domain-20261204-v1/output/RESULT.json\\\", \\\"sha256\\\": \\\"ef9c90d17a31e7e13adc6415e6857a5ead25e687afa8b790a3fd89396c5c07ef\\\"}, \\\"status\\\": \\\"COMPLETED\\\", \\\"unique_strict_contradiction_display\\\": 0.12380010423171263, \\\"unique_target_native_impossible\\\": true, \\\"wall_seconds\\\": 2.2809424769948237}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "staging_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import pathlib,base64,hashlib,io,tarfile,json,sys,datetime,os\\nos.umask(0o077)\\nb=base64.b64decode(sys.stdin.read(),validate=True);assert len(b)==7732 and hashlib.sha256(b).hexdigest()=='b9a67af673d631760b6637a4593c6c2dbcaa2ea28df8624f53c4162cc2f4477d'\\nr=pathlib.Path('/home/qian-qi/.local/state/wsp-train64-native-domain-20261204-v1');r.mkdir(mode=0o700,exist_ok=False)\\nwith tarfile.open(fileobj=io.BytesIO(b),mode='r:xz') as t:\\n for m in t.getmembers():\\n  p=pathlib.PurePosixPath(m.name);assert m.isfile() and len(p.parts)==1\\n  with (r/str(p)).open('xb') as f:f.write(t.extractfile(m).read())\\ndef pin(p):\\n b=p.read_bytes();return {'path':str(p),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}\\ns=json.loads((r/'NATIVE_DOMAIN_SOURCE_SEAL.json').read_text());sources=[]\\nfor e in s['files']:\\n q=pin(r/e['path']);assert q['sha256']==e['sha256'] and q['bytes']==e['bytes'];sources.append(q)\\np=pathlib.Path('/home/qian-qi/.local/state/wsp-train64-affine-analysis-20261204-v1');f=pathlib.Path('/home/qian-qi/.local/state/wsp-train64-features-20261204-v3')\\nassert pin(p/'output/RESULT.json')['sha256']==s['original_result_sha256'];assert pin(p/'output/EXACT_WITNESS.json')['sha256']==s['original_witness_sha256']\\nold=json.loads((p/'PLAN.json').read_text());inputs=old['inputs']+old['sources']\\npaths=[p/'PLAN.json']+[p/'output'/n for n in ['RESULT.json','EXACT_WITNESS.json','TARGETS.jsonl.gz','HIDDEN.npy','CONSTRAINT_DESCRIPTIONS.json']]\\ninputs.extend(pin(x) for x in paths)\\nseen=set();inputs=[x for x in inputs if not (x['path'] in seen or seen.add(x['path']))]\\nfor x in inputs:\\n q=pin(pathlib.Path(x['path']));assert q==x\\nplan={'schema':'hepta.train64.native-domain-plan.v1','created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sources':sources,'inputs':inputs,'source_seal':pin(r/'NATIVE_DOMAIN_SOURCE_SEAL.json'),'prior_arithmetic_is_post_result_not_preregistered':True,'limits':{'cpu_seconds':90,'wall_seconds':120,'memory_bytes':1073741824,'threads':1,'new_lp_calls':1},'model_calls':0,'fresh64_accessed':False}\\n(r/'PLAN.json').write_text(json.dumps(plan,sort_keys=True,indent=2)+'\\\\n');print(json.dumps({'status':'FROZEN','plan':pin(r/'PLAN.json'),'inputs':len(inputs)}))\"\n    ],\n    \"created_unix_ms\": 1796426271608,\n    \"cwd\": \"/home/qian-qi\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a243598b78-e37d-bf92\",\n    \"idempotency_key\": \"wsp-train64-native-domain-stage-20261204-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a243598b78-e37d-bf92\",\n    \"request_digest\": \"ece62ac99e3170bbab7f062b3a17f284d1d07a4baade2000bccf000a04452578\",\n    \"request_fingerprint\": 17070378483025277115,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a243598b78-e37d-bf92\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a243598b78-e37d-bf92\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "staging_status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.1 port 22"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  },
+  "staging_read": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a243598b78-e37d-bf92\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22737461747573223a202246524f5a454e222c2022706c616e223a207b2270617468223a20222f686f6d652f7169616e2d71692f2e6c6f63616c2f73746174652f7773702d747261696e36342d6e61746976652d646f6d61696e2d32303236313230342d76312f504c414e2e6a736f6e222c20226279746573223a2033393233312c2022736861323536223a202230363530363862646535373365623066376164396434316664376532383331313033363461326234306538613336396266356639343633663138396336633432227d2c2022696e70757473223a203136307d0a\",\n    \"eof\": true,\n    \"next_offset\": 226,\n    \"offset\": 0,\n    \"size\": 226,\n    \"text\": \"{\\\"status\\\": \\\"FROZEN\\\", \\\"plan\\\": {\\\"path\\\": \\\"/home/qian-qi/.local/state/wsp-train64-native-domain-20261204-v1/PLAN.json\\\", \\\"bytes\\\": 39231, \\\"sha256\\\": \\\"065068bde573eb0f7ad9d41fd7e283110364a2b40e8a369bf5f9463f189c6c42\\\"}, \\\"inputs\\\": 160}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  }
+}

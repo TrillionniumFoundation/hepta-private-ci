@@ -1,0 +1,52 @@
+{
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"import json,pathlib,sys,hashlib,os\\np=json.load(sys.stdin);r=pathlib.Path(p['destination']);r.mkdir(mode=0o700)\\nfor n,s in p['files'].items():\\n with (r/n).open('x') as f:f.write(s);f.flush();os.fsync(f.fileno())\\nassert hashlib.sha256((r/'PLAN.json').read_bytes()).hexdigest()==p['plan_sha256']\\nprint(json.dumps({'stage':'independent_audit_source_sealed','plan_sha256':p['plan_sha256']}),flush=True)\\nos.execv('/usr/bin/python3',['/usr/bin/python3',str(r/'check.py')])\\n\"\n    ],\n    \"created_unix_ms\": 1796427096355,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a243662123-e37d-c0e9\",\n    \"idempotency_key\": \"wsp-train64-independent-exact-audit-18f7e72f-20261204-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a243662123-e37d-c0e9\",\n    \"request_digest\": \"b03d4259265cb1fd1467a669509b5efafb8e04bfbdaa1986184d9a80f1b7f561\",\n    \"request_fingerprint\": 12699379474917798397,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a243662123-e37d-c0e9\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a243662123-e37d-c0e9\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a243662123-e37d-c0e9\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b227374616765223a2022696e646570656e64656e745f61756469745f736f757263655f7365616c6564222c2022706c616e5f736861323536223a202231386637653732666534623036346661396631313966333365363834626262653333313063336664613834633165343863643832636333623666633061323133227d0a7b22737461747573223a20224641494c222c20226279746573223a20333630352c2022736861323536223a202238636161303532656336663064373638363538653362633138666662333631343765663631653130343337646633393434333665653833613962666134363737222c202277616c6c5f7365636f6e6473223a20302e323432303838363030303033363236322c2022636865636b5f636f756e74223a20383039342c20226572726f72223a2022417373657274696f6e4572726f72282762696e6172795f6f7574636f6d655f73636f70652729227d0a\",\n    \"eof\": true,\n    \"next_offset\": 348,\n    \"offset\": 0,\n    \"size\": 348,\n    \"text\": \"{\\\"stage\\\": \\\"independent_audit_source_sealed\\\", \\\"plan_sha256\\\": \\\"18f7e72fe4b064fa9f119f33e684bbbe3310c3fda84c1e48cd82cc3b6fc0a213\\\"}\\n{\\\"status\\\": \\\"FAIL\\\", \\\"bytes\\\": 3605, \\\"sha256\\\": \\\"8caa052ec6f0d768658e3bc18ffb36147ef61e10437df394436ee83a9bfa4677\\\", \\\"wall_seconds\\\": 0.2420886000036262, \\\"check_count\\\": 8094, \\\"error\\\": \\\"AssertionError('binary_outcome_scope')\\\"}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1796427097438,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 1,\n  \"job_id\": \"1a243662123-e37d-c0e9\",\n  \"launch_nonce\": \"d518676a40db73bb7faf2e8786f19653\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 348,\n      \"stored\": 348\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "arity_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"import json,gzip,hashlib,collections,pathlib\\np=pathlib.Path('/home/qian-qi/.local/state/wsp-train64-features-20261204-v3/extraction/00.response.json.gz');b=p.read_bytes();assert hashlib.sha256(b).hexdigest()=='e7e99105795d602b8089aa25333bf35b5d53d270a97958494b3b47609087a1b2'\\nx=json.loads(gzip.decompress(b));counts=collections.Counter();example=None\\nfor w in x['worlds']:\\n for row in w['rows']:\\n  by=collections.Counter(e['action'] for e in row['branches'])\\n  for a,n in by.items():\\n   counts[n]+=1\\n   if n>2 and example is None:example={'world':w['world_id'],'state':row['native_state_index'],'action':a,'branches':n}\\nprint(json.dumps({'branch_arity_counts_first_two_worlds':dict(counts),'example':example,'new_model_calls':0}))\\n\"\n    ],\n    \"created_unix_ms\": 1796427157141,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a243670e95-e37d-c10a\",\n    \"idempotency_key\": \"wsp-train64-independent-arity-read-20261204-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a243670e95-e37d-c10a\",\n    \"request_digest\": \"e434b7e43268017d7b3c229b1d823eee71183c933c5724f1e0e2169b9a73dbe7\",\n    \"request_fingerprint\": 16443970330162626941,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a243670e95-e37d-c10a\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a243670e95-e37d-c10a\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "arity_read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a243670e95-e37d-c10a\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226272616e63685f61726974795f636f756e74735f66697273745f74776f5f776f726c6473223a207b2231223a203534332c202233223a203135367d2c20226578616d706c65223a207b22776f726c64223a2022747261696e5f66697435335f30303030222c20227374617465223a20312c2022616374696f6e223a20322c20226272616e63686573223a20337d2c20226e65775f6d6f64656c5f63616c6c73223a20307d0a\",\n    \"eof\": true,\n    \"next_offset\": 167,\n    \"offset\": 0,\n    \"size\": 167,\n    \"text\": \"{\\\"branch_arity_counts_first_two_worlds\\\": {\\\"1\\\": 543, \\\"3\\\": 156}, \\\"example\\\": {\\\"world\\\": \\\"train_fit53_0000\\\", \\\"state\\\": 1, \\\"action\\\": 2, \\\"branches\\\": 3}, \\\"new_model_calls\\\": 0}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

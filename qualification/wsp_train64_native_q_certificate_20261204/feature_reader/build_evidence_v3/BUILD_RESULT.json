@@ -1,0 +1,161 @@
+{
+  "binary": {
+    "bytes": 934280,
+    "path": "/home/qian-qi/.local/state/wsp-train64-features-20261204-v3/build/target/release/fit53-fixed-reference-native-reader",
+    "sha256": "3f17104e25ecdf9da3b4e1d81eba08fcd3c3a64ea4c28077f44241db3a7f8c34"
+  },
+  "commands": [
+    {
+      "args": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "fmt",
+        "--manifest-path",
+        "/home/qian-qi/.local/state/wsp-train64-features-20261204-v3/reader-stage/qualification/fit53-fixed-reference-20261204/reader/Cargo.toml"
+      ],
+      "exit_code": 0,
+      "name": "fmt",
+      "wall_seconds": 0.07300796196796
+    },
+    {
+      "args": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "nextest",
+        "run",
+        "--manifest-path",
+        "/home/qian-qi/.local/state/wsp-train64-features-20261204-v3/reader-stage/qualification/fit53-fixed-reference-20261204/reader/Cargo.toml",
+        "--locked",
+        "--offline",
+        "--no-fail-fast",
+        "--test-threads",
+        "1"
+      ],
+      "exit_code": 0,
+      "name": "nextest",
+      "wall_seconds": 11.255230984010268
+    },
+    {
+      "args": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "clippy",
+        "--manifest-path",
+        "/home/qian-qi/.local/state/wsp-train64-features-20261204-v3/reader-stage/qualification/fit53-fixed-reference-20261204/reader/Cargo.toml",
+        "--locked",
+        "--offline",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "name": "clippy",
+      "wall_seconds": 4.794361821026541
+    },
+    {
+      "args": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "build",
+        "--manifest-path",
+        "/home/qian-qi/.local/state/wsp-train64-features-20261204-v3/reader-stage/qualification/fit53-fixed-reference-20261204/reader/Cargo.toml",
+        "--locked",
+        "--offline",
+        "--release",
+        "--jobs",
+        "1"
+      ],
+      "exit_code": 0,
+      "name": "release",
+      "wall_seconds": 16.650192627042998
+    }
+  ],
+  "compiler": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "memory_available_before": 7751749632,
+  "model_calls": 0,
+  "result_file": "/home/qian-qi/.local/state/wsp-train64-features-20261204-v3/build/BUILD_RESULT.json",
+  "schema": "hepta.train64.feature-build.v1",
+  "source_archive": {
+    "bytes": 36602,
+    "path": "/home/qian-qi/.local/state/wsp-train64-features-20261204-v3/build/FORMATTED_SOURCE.tar.gz",
+    "sha256": "7319bad8c9cf64f86f20614e5b61a8f3cce8fad282fbf74bbfb54d1dd2cdfba5"
+  },
+  "source_identity": {
+    "files": [
+      {
+        "bytes": 35383,
+        "path": "src/mcp/weight_semantic/lib.rs",
+        "sha256": "eb8c2b9bea955f105fde7b9363dcb34c45c37c3e65ce1d64618f85f7e903a1c2"
+      },
+      {
+        "bytes": 16157,
+        "path": "src/mcp/weight_semantic/b49.rs",
+        "sha256": "44ff621c5685c59f77744b743f76eb18a275490d68987709a12fe09665dca3ab"
+      },
+      {
+        "bytes": 4107,
+        "path": "src/mcp/weight_semantic/confidence_gauge.rs",
+        "sha256": "30a1507ace27d620652836462aa00b7443468cb7e32f4e579ef6112ec0e30cf3"
+      },
+      {
+        "bytes": 33785,
+        "path": "src/mcp/weight_semantic/policy.rs",
+        "sha256": "b3816f01d20ef1e537c9e82aad8cd84f4619474d23fcf3af824ef41eddbeca1b"
+      },
+      {
+        "bytes": 3556,
+        "path": "src/mcp/weight_semantic/policy_interval.rs",
+        "sha256": "e2f44a7ef5d071df509df5b995ff930b36492f8c19ac40526be70e86c7c8b613"
+      },
+      {
+        "bytes": 9682,
+        "path": "src/mcp/weight_semantic/policy_normalized.rs",
+        "sha256": "980b3dc820c961b79a35b8bdd687a03a3123cf45ac09cc3800de7b1b258fadff"
+      },
+      {
+        "bytes": 7140,
+        "path": "src/mcp/weight_semantic/policy_reference.rs",
+        "sha256": "1f995a7c3c875ba37db8c960551b5d9451401a3bc6edd2a301a2efc8797fb142"
+      },
+      {
+        "bytes": 4664,
+        "path": "src/mcp/weight_semantic/policy_reference_replay.rs",
+        "sha256": "23444d3b8354737934b71443c7a696556c315daf6421be3c82e3aca6cae26184"
+      },
+      {
+        "bytes": 9600,
+        "path": "src/mcp/weight_semantic/terminal_permutation.rs",
+        "sha256": "5786d88b0e25a928e90bc8b16790f8fbf5c97f9146433e366fb185eb2c77dc0f"
+      },
+      {
+        "bytes": 5278,
+        "path": "src/mcp/weight_semantic/target_contract.json",
+        "sha256": "89cd37c30efb431a362480e26246877140ebc04263881d8f142cd4e5bb96c965"
+      },
+      {
+        "bytes": 4602,
+        "path": "qualification/fit53-fixed-reference-20261204/reader/src/main.rs",
+        "sha256": "7692573a5b9bcdb91bc3c6a78bc69b7085142af5d8326146a4650a8d9553df68"
+      },
+      {
+        "bytes": 2949,
+        "path": "qualification/fit53-fixed-reference-20261204/reader/src/source_identity.rs",
+        "sha256": "8af1156fc5d2f72593537e412a6fe3fd338c2f2f2cdab12ff11e54ebe2aaa665"
+      },
+      {
+        "bytes": 395,
+        "path": "qualification/fit53-fixed-reference-20261204/reader/Cargo.toml",
+        "sha256": "51fb4d57e2fa439f529baf4bb06b0fd08d1a0e5cb250dc4bcebc725fcaf989d6"
+      },
+      {
+        "bytes": 5092,
+        "path": "qualification/fit53-fixed-reference-20261204/reader/Cargo.lock",
+        "sha256": "7249923c1b81e1620602d7561c525468f6d17f01e80179e9143d7c4f9ea9982b"
+      }
+    ],
+    "implementation_sha256": "052673d78d67935a838974e5716b99763188de4f244746ad9a9d17fa4d2ebeb1"
+  },
+  "status": "PASS",
+  "wall_seconds": 32.79143277800176
+}

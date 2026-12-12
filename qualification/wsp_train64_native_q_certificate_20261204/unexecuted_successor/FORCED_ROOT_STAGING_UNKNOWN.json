@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.forced-root.unexecuted-stage-unknown.v1",
+  "scope": "Only source/plan staging was submitted. Scientific LP never dispatched.",
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import pathlib,hashlib,base64,json,io,tarfile,datetime,os,sys\\nos.umask(0o077)\\nb=base64.b64decode(sys.stdin.read(),validate=True);assert len(b)==5252 and hashlib.sha256(b).hexdigest()=='73235da80c118089ab5b97717413926e4d19609d35c24af14fa344c918312d11'\\nr=pathlib.Path('/home/qian-qi/.local/state/wsp-train64-forced-root-20261204-v1');r.mkdir(mode=0o700,exist_ok=False)\\nwith tarfile.open(fileobj=io.BytesIO(b),mode='r:xz') as t:\\n for m in t.getmembers():\\n  assert m.isfile() and m.name in ['FORCED_ROOT_PLAN.md','forced_root.py']\\n  with (r/m.name).open('xb') as f:f.write(t.extractfile(m).read())\\ndef pin(p):\\n b=p.read_bytes();return {'path':str(p),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}\\nn=pathlib.Path('/home/qian-qi/.local/state/wsp-train64-native-domain-20261204-v1');old=json.loads((n/'PLAN.json').read_text());inputs=old['inputs']+old['sources'];inputs.extend(pin(n/x) for x in ['PLAN.json','output/RESULT.json'])\\nseen=set();inputs=[x for x in inputs if not (x['path'] in seen or seen.add(x['path']))]\\nfor e in inputs:assert pin(pathlib.Path(e['path']))==e\\nplan={'schema':'hepta.train64.forced-root-plan.v1','created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sources':[pin(r/x) for x in ['FORCED_ROOT_PLAN.md','forced_root.py']],'inputs':inputs,'limits':{'cpu_seconds':90,'wall_seconds':120,'memory_bytes':1073741824,'threads':1,'optimizer_calls':1},'model_calls':0,'new_draws':0,'fresh64_accessed':False}\\n(r/'PLAN.json').write_text(json.dumps(plan,sort_keys=True,indent=2)+'\\\\n');print(json.dumps({'status':'FROZEN','plan':pin(r/'PLAN.json'),'input_files':len(inputs)}))\\n\"\n    ],\n    \"created_unix_ms\": 1796427440405,\n    \"cwd\": \"/home/qian-qi\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2436b6115-e37d-c17e\",\n    \"idempotency_key\": \"wsp-train64-forced-root-stage-20261204-v1\",\n    \"launch_error\": \"Remote launch outcome unavailable\",\n    \"launch_state\": \"launch_unknown\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2436b6115-e37d-c17e\",\n    \"request_digest\": \"7c996f6b9eae7889d8e7241b90d49ae72ea2807959bd673fd65cf426dcb23e0e\",\n    \"request_fingerprint\": 8978329840154212489,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2436b6115-e37d-c17e\"\n  },\n  \"launch\": {\n    \"automatic_retry\": false,\n    \"job_id\": \"1a2436b6115-e37d-c17e\",\n    \"outcome\": \"unknown\",\n    \"reconcile_via\": \"process_status\",\n    \"state\": \"launch_unknown\",\n    \"status_authoritative\": false\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "same_key_observation": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import pathlib,hashlib,base64,json,io,tarfile,datetime,os,sys\\nos.umask(0o077)\\nb=base64.b64decode(sys.stdin.read(),validate=True);assert len(b)==5252 and hashlib.sha256(b).hexdigest()=='73235da80c118089ab5b97717413926e4d19609d35c24af14fa344c918312d11'\\nr=pathlib.Path('/home/qian-qi/.local/state/wsp-train64-forced-root-20261204-v1');r.mkdir(mode=0o700,exist_ok=False)\\nwith tarfile.open(fileobj=io.BytesIO(b),mode='r:xz') as t:\\n for m in t.getmembers():\\n  assert m.isfile() and m.name in ['FORCED_ROOT_PLAN.md','forced_root.py']\\n  with (r/m.name).open('xb') as f:f.write(t.extractfile(m).read())\\ndef pin(p):\\n b=p.read_bytes();return {'path':str(p),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}\\nn=pathlib.Path('/home/qian-qi/.local/state/wsp-train64-native-domain-20261204-v1');old=json.loads((n/'PLAN.json').read_text());inputs=old['inputs']+old['sources'];inputs.extend(pin(n/x) for x in ['PLAN.json','output/RESULT.json'])\\nseen=set();inputs=[x for x in inputs if not (x['path'] in seen or seen.add(x['path']))]\\nfor e in inputs:assert pin(pathlib.Path(e['path']))==e\\nplan={'schema':'hepta.train64.forced-root-plan.v1','created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sources':[pin(r/x) for x in ['FORCED_ROOT_PLAN.md','forced_root.py']],'inputs':inputs,'limits':{'cpu_seconds':90,'wall_seconds':120,'memory_bytes':1073741824,'threads':1,'optimizer_calls':1},'model_calls':0,'new_draws':0,'fresh64_accessed':False}\\n(r/'PLAN.json').write_text(json.dumps(plan,sort_keys=True,indent=2)+'\\\\n');print(json.dumps({'status':'FROZEN','plan':pin(r/'PLAN.json'),'input_files':len(inputs)}))\\n\"\n    ],\n    \"created_unix_ms\": 1796427440405,\n    \"cwd\": \"/home/qian-qi\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2436b6115-e37d-c17e\",\n    \"idempotency_key\": \"wsp-train64-forced-root-stage-20261204-v1\",\n    \"launch_error\": \"Remote launch outcome unavailable\",\n    \"launch_state\": \"launch_unknown\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2436b6115-e37d-c17e\",\n    \"request_digest\": \"7c996f6b9eae7889d8e7241b90d49ae72ea2807959bd673fd65cf426dcb23e0e\",\n    \"request_fingerprint\": 8978329840154212489,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2436b6115-e37d-c17e\"\n  },\n  \"launch\": null,\n  \"retried_launch\": false,\n  \"reused\": true,\n  \"status\": {\n    \"automatic_retry\": false,\n    \"job_id\": \"1a2436b6115-e37d-c17e\",\n    \"outcome\": \"unknown\",\n    \"state\": \"status_unavailable\",\n    \"status_authoritative\": false\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on rog-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n    _bound_job = private_job_directory(_original_query[\"job_dir\"])\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a2436b6115-e37d-c17e'"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "artifact_presence": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on rog-ts failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'wsp-train64-forced-root-20261204-v1'"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "unit_read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\n{\"attempts\": [{\"address\": \"10.77.0.1\", \"check_ssh_banner\": true, \"elapsed_ms\": 852.817, \"errno\": null, \"error\": \"timed out\", \"interface\": \"bridge0\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 22, \"source\": \"10.77.0.3\", \"status\": \"failed\", \"timeout\": 0.85, \"transport\": \"usb4\"}, {\"address\": \"192.168.0.10\", \"check_ssh_banner\": true, \"elapsed_ms\": 1300.344, \"errno\": null, \"error\": \"timed out\", \"interface\": \"en0\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 22, \"source\": \"192.168.0.12\", \"status\": \"failed\", \"timeout\": 1.2, \"transport\": \"wifi\"}, {\"address\": \"100.118.166.22\", \"check_ssh_banner\": true, \"elapsed_ms\": 3003.882, \"errno\": null, \"error\": \"timed out\", \"interface\": \"utun4\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 22, \"source\": \"100.77.61.24\", \"status\": \"failed\", \"timeout\": 3.0, \"transport\": \"tailscale\"}], \"elapsed_ms\": 5157.167, \"error\": \"no eligible reachable endpoint\", \"peer\": \"rog\", \"selected\": null}\nmm_receive_fd: recvmsg: expected received 1 got 0\r\nproxy dialer did not pass back a connection"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "original_state_overwritten": false,
+  "new_key_replay": false
+}
