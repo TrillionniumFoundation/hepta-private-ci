@@ -336,11 +336,13 @@ struct AdmissionImage {
     released: Option<i64>,
 }
 
+type OutboxImage = (String, String, String, Vec<u8>, String, i64, Option<String>);
+
 #[derive(Debug, Eq, PartialEq)]
 struct Image {
     admissions: Vec<AdmissionImage>,
     revocations: Vec<(String, String, String, String, i64)>,
-    outbox: Vec<(String, String, String, Vec<u8>, String, i64, Option<String>)>,
+    outbox: Vec<OutboxImage>,
     nonces: Vec<(String, String, i64, String, String, String, i64)>,
     checkpoints: i64,
     candidates: i64,

@@ -58,9 +58,11 @@ impl AuthorityClock for WriteObservedClock {
     }
 }
 
+type AdmissionPhaseImage = (String, String, Option<String>, Option<i64>, i64);
+
 #[derive(Debug, Eq, PartialEq)]
 struct PhaseFacts {
-    admissions: Vec<(String, String, Option<String>, Option<i64>, i64)>,
+    admissions: Vec<AdmissionPhaseImage>,
     checkpoints: Vec<(String, String)>,
     outbox: Vec<(String, String, String, i64)>,
     nonce_count: i64,
