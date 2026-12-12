@@ -537,6 +537,91 @@ class ProductGateTests(unittest.TestCase):
                 expected_pull_request_number=780,
             )
 
+    def test_workflow_identity_matches_the_expected_repository_and_path(self):
+        prefix = product_gate.EXPECTED_REPOSITORY + product_gate.EXPECTED_WORKFLOW_SUFFIX
+        for ref in ("refs/heads/main", "refs/heads/review/ordinary", "refs/pull/780/merge"):
+            with self.subTest(ref=ref):
+                self.assertTrue(product_gate._workflow_identity(
+                    prefix + "@" + ref, product_gate.EXPECTED_REPOSITORY
+                ))
+        with mock.patch.object(product_gate, "_git") as git:
+            identity = self.identity(lane="source-head")
+            identity["workflow_ref"] = (
+                "example/other-repository" + product_gate.EXPECTED_WORKFLOW_SUFFIX
+                + "@refs/heads/main"
+            )
+            with self.assertRaisesRegex(ValueError, "workflow_identity_mismatch"):
+                product_gate.build_product_receipt(
+                    ".", source_sha="a" * 40, base_sha="b" * 40, **identity
+                )
+            git.assert_not_called()
+
+    def test_product_pair_binds_one_workflow_ref_and_its_pull_request(self):
+        for source_ref, merge_ref, accepted in (
+            ("refs/heads/main", "refs/pull/780/merge", False),
+            ("refs/pull/781/merge", "refs/pull/781/merge", False),
+            ("refs/heads/main", "refs/heads/main", True),
+            ("refs/pull/780/merge", "refs/pull/780/merge", True),
+        ):
+            with self.subTest(source_ref=source_ref, merge_ref=merge_ref):
+                source = self.product_receipt("source-head")
+                merge = self.product_receipt("base-merge")
+                for receipt, ref in ((source, source_ref), (merge, merge_ref)):
+                    receipt["ciIdentity"]["workflowRef"] = (
+                        product_gate.EXPECTED_REPOSITORY
+                        + product_gate.EXPECTED_WORKFLOW_SUFFIX + "@" + ref
+                    )
+                    receipt["receiptDigest"] = hashlib.sha256(json.dumps(
+                        {key: value for key, value in receipt.items() if key != "receiptDigest"},
+                        sort_keys=True, separators=(",", ":"),
+                    ).encode("utf-8")).hexdigest()
+                arguments = {
+                    "expected_repository": product_gate.EXPECTED_REPOSITORY,
+                    "expected_repository_id": product_gate.EXPECTED_REPOSITORY_ID,
+                    "expected_run_id": 42, "expected_run_attempt": 3,
+                    "expected_source_sha": "a" * 40, "expected_base_sha": "b" * 40,
+                    "expected_pull_request_number": 780,
+                }
+                if accepted:
+                    pair = product_gate.verify_product_receipt_pair(source, merge, **arguments)
+                    self.assertEqual(pair["runId"], 42)
+                else:
+                    with self.assertRaisesRegex(ValueError, "product_receipt_pair_workflow_identity"):
+                        product_gate.verify_product_receipt_pair(source, merge, **arguments)
+
+    def test_product_pair_requires_positive_integer_ci_identities(self):
+        arguments = {
+            "expected_repository": product_gate.EXPECTED_REPOSITORY,
+            "expected_repository_id": product_gate.EXPECTED_REPOSITORY_ID,
+            "expected_run_id": 42,
+            "expected_run_attempt": 3,
+            "expected_source_sha": "a" * 40,
+            "expected_base_sha": "b" * 40,
+            "expected_pull_request_number": 780,
+        }
+        for field, invalid in (
+            ("expected_run_id", 0),
+            ("expected_run_attempt", True),
+            ("expected_pull_request_number", 780.0),
+        ):
+            with self.subTest(field=field):
+                with self.assertRaisesRegex(ValueError, "product_receipt_pair_ci_identity"):
+                    product_gate.verify_product_receipt_pair(
+                        self.product_receipt("source-head"),
+                        self.product_receipt("base-merge"),
+                        **{**arguments, field: invalid},
+                    )
+        source = self.product_receipt("source-head")
+        source["ciIdentity"]["runId"] = 42.0
+        source["receiptDigest"] = hashlib.sha256(json.dumps(
+            {key: value for key, value in source.items() if key != "receiptDigest"},
+            sort_keys=True, separators=(",", ":"),
+        ).encode("utf-8")).hexdigest()
+        with self.assertRaisesRegex(ValueError, "product_receipt_pair_ci_identity"):
+            product_gate.verify_product_receipt_pair(
+                source, self.product_receipt("base-merge"), **arguments
+            )
+
     def test_ci_identity_mismatch_fails_closed(self):
         identity = self.identity()
         identity["repository_id"] = 0
