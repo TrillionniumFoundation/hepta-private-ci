@@ -1966,13 +1966,11 @@ fn row_from_app_server_thread(thread: Thread) -> Option<Row> {
         created_at: codex_utils_time::Timestamp::from_timestamp(
             thread.created_at,
             /*nanoseconds*/ 0,
-        )
-        .map(|dt| dt),
+        ),
         updated_at: codex_utils_time::Timestamp::from_timestamp(
             thread.updated_at,
             /*nanoseconds*/ 0,
-        )
-        .map(|dt| dt),
+        ),
         cwd: Some(thread.cwd.to_path_buf()),
         git_branch: thread.git_info.and_then(|git_info| git_info.branch),
     })
@@ -2014,9 +2012,7 @@ fn paths_match(a: &Path, b: &Path) -> bool {
 
 #[cfg_attr(not(test), allow(dead_code))]
 fn parse_timestamp_str(ts: &str) -> Option<codex_utils_time::Timestamp> {
-    codex_utils_time::Timestamp::parse_from_rfc3339(ts)
-        .map(|dt| dt)
-        .ok()
+    codex_utils_time::Timestamp::parse_from_rfc3339(ts).ok()
 }
 
 fn draw_picker(tui: &mut Tui, state: &PickerState, screen_size: Size) -> std::io::Result<()> {
