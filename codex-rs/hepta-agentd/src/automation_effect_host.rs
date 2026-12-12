@@ -433,6 +433,11 @@ impl AgentdAutomationEffectHost {
                 "automation effect wire payload digest mismatch".to_string(),
             ));
         }
+        if crate::automation_effect_payload::requires_action_skill_host(wire_payload) {
+            return Err(AgentdError::Invalid(
+                "action skill invocation requires a registered goal-checking host".to_string(),
+            ));
+        }
         Ok(())
     }
 
