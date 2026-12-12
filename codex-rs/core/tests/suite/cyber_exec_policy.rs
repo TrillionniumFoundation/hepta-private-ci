@@ -340,11 +340,12 @@ async fn switching_models_suppresses_and_restores_saved_prefix_approvals() -> Re
         "cyber-command",
         "general-last-command",
     ] {
+        let output = responses.function_call_output_text(call_id);
         assert!(
-            responses
-                .function_call_output_text(call_id)
+            output
+                .as_deref()
                 .is_some_and(|output| output.contains(TEST_COMMAND)),
-            "approved {call_id} should execute",
+            "approved {call_id} should execute; output: {output:?}",
         );
     }
 
