@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "kind": "RECOVERED_ORIGINAL_SEED65029_RESOURCE_INCIDENT_EVIDENCE",
+  "generated_utc": "2026-12-05T04:55:04.350Z",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "task_id": "hcsn-fullphase-recovery-65029-20261204-v1",
+  "provider_request_id": "hc-502440988b605f382c444455d3e469f0b2b6ecd9",
+  "original_source_sha256": "31d254423f84a1e664d1ecf336ebf4521d7e64f12a0719649af7253e7745ac2b",
+  "account": "qiqian",
+  "requested_accelerator": "T4",
+  "requested_timeout_seconds": 600,
+  "collector_execute_calls": 1,
+  "duplicate_execute_or_account_rotation": false,
+  "latest_observation": {
+    "at": "2026-12-05T04:52:41.825433+00:00",
+    "router_state": "RECONCILIATION_REQUIRED",
+    "submission_state": "UNKNOWN",
+    "remote_submission_state": "MAY_HAVE_BEEN_SENT",
+    "remote_effect_unknown": true,
+    "kernel_id": null,
+    "notebook_version": null,
+    "observation_error": "HTTP_ERROR",
+    "scientific_success_confirmed": false
+  },
+  "facts": [
+    "The original provider rejection explicitly reported: Maximum batch GPU session count of 2 reached.",
+    "Quota availability was not a guarantee of session capacity.",
+    "The normal reservation-absence path refused with RETIREMENT_SUBMISSION_NOT_ELIGIBLE; this refusal is not proof of absence.",
+    "The original normal provider GET returned HTTP 403 / PERMISSION_DENIED / kernelSessions.get.",
+    "The fresh normal router inspect retained the same original task/provider identity and still reported UNKNOWN. It added only an observed_original_binding event.",
+    "No account switch, provider switch, new task key, lock deletion, ledger edit, or repeat execute was used.",
+    "The five stdout files retain exact original archived output bytes, including CRLF, with a .json suffix only for repository storage.",
+    "Provider stdout had already been produced with declared token-introspection metadata omission; the unredacted provider account object was not recovered or published.",
+    "DERIVED_PLAN_FAILURE.json is a new serialization of a retained parsed object; its original output bytes are unavailable here and it is explicitly not an original raw receipt."
+  ],
+  "files": [
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/reports/fullphase_runs/seed65029/resource_incident/submit_stdout.json",
+      "blob_sha": "a99f499a9d4fee2d3ab03e758248298106b54f7f",
+      "bytes": 3397,
+      "sha256": "adb4a0b34d9cf143904733c7c3cf63aeddded48903f52c0993780adbcfb44293",
+      "representation": "original_archived_stdout_bytes",
+      "remote_original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/terminals/dpty-df8abe95d1e616719e9fc37a07fc03d12d8660e2e4942ff435200b4508342254/output.log",
+      "original_process_exit_code": 0,
+      "source_session_id": "dpty-df8abe95d1e616719e9fc37a07fc03d12d8660e2e4942ff435200b4508342254"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/reports/fullphase_runs/seed65029/resource_incident/provider_max2_stdout.json",
+      "blob_sha": "6a8aa93c24c39d8c77dbafae78f36427f0b54499",
+      "bytes": 1544,
+      "sha256": "ece11ca3ee9a27a21debcfe55e2210ca1b0c05c9884ae06d205b23e19e5bbd50",
+      "representation": "original_archived_stdout_bytes",
+      "remote_original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/terminals/dpty-a1ae8e894aa5eda6cb9645d962f753ddd7e1059ea09e556eaafa382debd673bb/output.log",
+      "original_process_exit_code": 0,
+      "source_session_id": "dpty-a1ae8e894aa5eda6cb9645d962f753ddd7e1059ea09e556eaafa382debd673bb"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/reports/fullphase_runs/seed65029/resource_incident/reservation_absence_refusal_stdout.json",
+      "blob_sha": "0636f1e5c01072268527fafe5cd4c1c6dba6c9ad",
+      "bytes": 150,
+      "sha256": "515455a1ac3e0b759ed04afcdd9964c5d489b825bbcf5317ac1b7987d229fee0",
+      "representation": "original_archived_stdout_bytes",
+      "remote_original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/terminals/dpty-a45a502e408ce9888e4efa6d878f35369b2d46fa8d9573a4c4ac9cb8df758f57/output.log",
+      "original_process_exit_code": 1,
+      "source_session_id": "dpty-a45a502e408ce9888e4efa6d878f35369b2d46fa8d9573a4c4ac9cb8df758f57"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/reports/fullphase_runs/seed65029/resource_incident/provider_get403_stdout.json",
+      "blob_sha": "338e7eee122f58243d1324d9a7cf2ed1ee408ade",
+      "bytes": 283,
+      "sha256": "a69539ff803fefcf84e1ae544b3074d747be8fcbfc7bbc430a9cbb1a8cde7815",
+      "representation": "original_archived_stdout_bytes",
+      "remote_original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/terminals/dpty-bdf54d6428867156503fda89f407d25f2a557fada1c041f920eb7e74e7f1b2f1/output.log",
+      "original_process_exit_code": 1,
+      "source_session_id": "dpty-bdf54d6428867156503fda89f407d25f2a557fada1c041f920eb7e74e7f1b2f1"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/reports/fullphase_runs/seed65029/resource_incident/inspect_045241_stdout.json",
+      "blob_sha": "6f65db78d5f97d4126725e00738331f6d95ff427",
+      "bytes": 3475,
+      "sha256": "ae00ced3c6e6e20d1f5c16c2a336eab0d59c2f1c92fb06c7f660fce8130d219e",
+      "representation": "original_archived_stdout_bytes",
+      "remote_original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/terminals/dpty-6a0f6cf74e98fda895cb0ac9f8560550131ceda6be8f30438157f81e27d66a39/output.log",
+      "original_process_exit_code": 0,
+      "source_session_id": "dpty-6a0f6cf74e98fda895cb0ac9f8560550131ceda6be8f30438157f81e27d66a39"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/reports/fullphase_runs/seed65029/resource_incident/DERIVED_PLAN_FAILURE.json",
+      "blob_sha": "c914a2976fbed1585c8cc622ac2635c9f6e5f862",
+      "bytes": 1084,
+      "sha256": "9f2328d0fcd1d1e46578e2ffd1bf425460ec635fb40d748c6e33061fa9474900",
+      "representation": "derived",
+      "remote_original_path": null,
+      "original_process_exit_code": null,
+      "source_session_id": null
+    }
+  ],
+  "original_archive_reverification": [
+    {
+      "name": "submit_stdout.json",
+      "remote_version": "66306:55711238:3397:1796443073944741417:1796443073944741417",
+      "sha256": "adb4a0b34d9cf143904733c7c3cf63aeddded48903f52c0993780adbcfb44293",
+      "bytes": 3397,
+      "match": true
+    },
+    {
+      "name": "provider_max2_stdout.json",
+      "remote_version": "66306:55711354:1544:1796443154183171488:1796443154183171488",
+      "sha256": "ece11ca3ee9a27a21debcfe55e2210ca1b0c05c9884ae06d205b23e19e5bbd50",
+      "bytes": 1544,
+      "match": true
+    },
+    {
+      "name": "reservation_absence_refusal_stdout.json",
+      "remote_version": "66306:55711451:150:1796443221480171535:1796443221480171535",
+      "sha256": "515455a1ac3e0b759ed04afcdd9964c5d489b825bbcf5317ac1b7987d229fee0",
+      "bytes": 150,
+      "match": true
+    },
+    {
+      "name": "provider_get403_stdout.json",
+      "remote_version": "66306:55711483:283:1796443297366110615:1796443297366110615",
+      "sha256": "a69539ff803fefcf84e1ae544b3074d747be8fcbfc7bbc430a9cbb1a8cde7815",
+      "bytes": 283,
+      "match": true
+    },
+    {
+      "name": "inspect_045241_stdout.json",
+      "remote_version": "66306:55716297:3475:1796446361830959583:1796446361830959583",
+      "sha256": "ae00ced3c6e6e20d1f5c16c2a336eab0d59c2f1c92fb06c7f660fce8130d219e",
+      "bytes": 3475,
+      "match": true
+    }
+  ],
+  "local_recovery_directory": "/tmp/hcsn_cloud_recovery_20261204/seed65029_evidence",
+  "branch_or_tree_updated": false,
+  "scientific_reexecution": false,
+  "outstanding_blocker": "The original submission side effect remains unresolved. These receipts close an evidence-persistence gap, not the remote-effect or third-seed completion gap."
+}
