@@ -8,6 +8,7 @@ use codex_hepta_paths::HeptaAgentLayout;
 use codex_state::SqliteConfig;
 use codex_utils_absolute_path::AbsolutePathBuf;
 use sqlx::Row;
+use sqlx::SqliteConnection;
 use sqlx::SqlitePool;
 
 use crate::AUTOMATION_SCHEMA_VERSION;
@@ -56,24 +57,11 @@ impl AutomationStore {
             .open_durable_evidence_pool(&path)
             .await
             .map_err(unavailable)?;
-        if let Err(error) = reconcile_legacy_migration_ids(&pool).await {
+        if let Err(error) = migrate_for_owner(&pool, &owner_agent_id).await {
             pool.close().await;
             return Err(error);
         }
-        if MIGRATOR.run(&pool).await.is_err() {
-            pool.close().await;
-            return Err(AutomationError::Unavailable);
-        }
         protect_database_file(&path)?;
-        sqlx::query(
-            "INSERT INTO automation_meta (singleton, schema_version, owner_agent_id)
-             VALUES (1, ?, ?) ON CONFLICT(singleton) DO NOTHING",
-        )
-        .bind(i64::from(AUTOMATION_SCHEMA_VERSION))
-        .bind(owner_agent_id.as_str())
-        .execute(&pool)
-        .await
-        .map_err(unavailable)?;
         verify_store(&pool, &owner_agent_id).await?;
         let timer_epoch: i64 = sqlx::query_scalar(
             "SELECT writer_epoch FROM automation_timer_lifecycle WHERE singleton = 1",
@@ -1364,23 +1352,76 @@ fn protect_database_file(_path: &Path) -> Result<(), AutomationError> {
     Ok(())
 }
 
-/// Preserve the two independently applied v4/v5 histories after their source
-/// imports collided. Only exact original checksums can move to versions 17/18.
-/// This transaction changes migration identities, never their SQL, checksums,
-/// timestamps or product data. Unknown/dirty/duplicate histories fail closed.
+async fn migrate_for_owner(pool: &SqlitePool, owner: &AgentId) -> Result<(), AutomationError> {
+    // Keep owner validation, historical identity remapping and migration on the
+    // same writer transaction so another open cannot interleave these steps.
+    let mut transaction = pool
+        .begin_with("BEGIN IMMEDIATE")
+        .await
+        .map_err(unavailable)?;
+    for (table, has_foreign_owner) in [
+        (
+            "automation_meta",
+            "SELECT EXISTS(SELECT 1 FROM automation_meta WHERE owner_agent_id IS NOT ?)",
+        ),
+        (
+            "automation_tasks",
+            "SELECT EXISTS(SELECT 1 FROM automation_tasks WHERE owner_agent_id IS NOT ?)",
+        ),
+    ] {
+        if table_exists(&mut transaction, table).await?
+            && sqlx::query_scalar::<_, bool>(sqlx::AssertSqlSafe(has_foreign_owner))
+                .bind(owner.as_str())
+                .fetch_one(&mut *transaction)
+                .await
+                .map_err(unavailable)?
+        {
+            return Err(AutomationError::AccessDenied);
+        }
+    }
+    reconcile_legacy_migration_ids_connection(&mut transaction).await?;
+    MIGRATOR.run(&mut *transaction).await.map_err(unavailable)?;
+    sqlx::query(
+        "INSERT INTO automation_meta (singleton, schema_version, owner_agent_id)
+         VALUES (1, ?, ?) ON CONFLICT(singleton) DO NOTHING",
+    )
+    .bind(i64::from(AUTOMATION_SCHEMA_VERSION))
+    .bind(owner.as_str())
+    .execute(&mut *transaction)
+    .await
+    .map_err(unavailable)?;
+    transaction.commit().await.map_err(unavailable)
+}
+
+async fn table_exists(
+    connection: &mut SqliteConnection,
+    name: &str,
+) -> Result<bool, AutomationError> {
+    sqlx::query_scalar(
+        "SELECT EXISTS(SELECT 1 FROM sqlite_schema WHERE type = 'table' AND name = ?)",
+    )
+    .bind(name)
+    .fetch_one(connection)
+    .await
+    .map_err(unavailable)
+}
+
+#[cfg(test)]
 async fn reconcile_legacy_migration_ids(pool: &SqlitePool) -> Result<(), AutomationError> {
     let mut transaction = pool
         .begin_with("BEGIN IMMEDIATE")
         .await
         .map_err(unavailable)?;
-    let exists: i64 = sqlx::query_scalar(
-        "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = '_sqlx_migrations'",
-    )
-    .fetch_one(&mut *transaction)
-    .await
-    .map_err(unavailable)?;
-    if exists == 0 {
-        transaction.commit().await.map_err(unavailable)?;
+    reconcile_legacy_migration_ids_connection(&mut transaction).await?;
+    transaction.commit().await.map_err(unavailable)
+}
+
+/// Preserve the independently applied legacy histories without changing
+/// their SQL, checksums, timestamps or product data. Unknown histories fail closed.
+async fn reconcile_legacy_migration_ids_connection(
+    connection: &mut SqliteConnection,
+) -> Result<(), AutomationError> {
+    if !table_exists(connection, "_sqlx_migrations").await? {
         return Ok(());
     }
     let maximum = MIGRATOR.iter().count() + 2;
@@ -1388,7 +1429,7 @@ async fn reconcile_legacy_migration_ids(pool: &SqlitePool) -> Result<(), Automat
         "SELECT version, checksum, success FROM _sqlx_migrations ORDER BY version LIMIT ?",
     )
     .bind(i64::try_from(maximum + 1).map_err(|_| AutomationError::Corrupt)?)
-    .fetch_all(&mut *transaction)
+    .fetch_all(&mut *connection)
     .await
     .map_err(unavailable)?;
     if rows.len() > maximum {
@@ -1432,14 +1473,14 @@ async fn reconcile_legacy_migration_ids(pool: &SqlitePool) -> Result<(), Automat
         .bind(relocated)
         .bind(version)
         .bind(checksum)
-        .execute(&mut *transaction)
+        .execute(&mut *connection)
         .await
         .map_err(unavailable)?;
         if updated.rows_affected() != 1 {
             return Err(AutomationError::Corrupt);
         }
     }
-    transaction.commit().await.map_err(unavailable)
+    Ok(())
 }
 
 #[cfg(test)]
