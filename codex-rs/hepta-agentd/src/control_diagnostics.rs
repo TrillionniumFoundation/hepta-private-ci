@@ -98,7 +98,7 @@ pub(super) fn handler_error_class(error: &AgentdError) -> &'static str {
         AgentdError::GenerationFenced(_) => "generation_fenced",
         AgentdError::CognitiveWriteRuntimeUnavailable => "cognitive_unavailable",
         AgentdError::Protocol(_) => "protocol",
-        AgentdError::Compaction(_) => "compaction",
+        AgentdError::Compaction(_) | AgentdError::CompactionSourceUse(_) => "compaction",
         AgentdError::IntuitionPolicy(_) => "intuition_policy",
         AgentdError::Overloaded { .. } => "overloaded",
         AgentdError::Fleet(_) => "fleet",
