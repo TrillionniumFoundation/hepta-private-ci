@@ -8,7 +8,9 @@
 
 #[path = "fenced_coordinator.rs"]
 mod original;
+pub use original::CompactionAdmissionReconciliationSummaryV1;
 pub use original::CompactionOperationStatusV1;
+pub use original::CompactionRecoveryStartupSummaryV1;
 
 use crate::durable_v2::source_use::CurrentSourceUsePreparationV1;
 use crate::durable_v2::source_use::CurrentSourceValidatedRecoveryErrorV1;
@@ -205,6 +207,18 @@ impl MemoryCheckpointCoordinatorV2 {
             .await?;
         self.inner
             .query_operation_with_clock(idempotency_key, clock)
+            .await
+    }
+
+    pub(super) async fn reconcile_admissions_bounded_with_clock(
+        &self,
+        limit: u32,
+        clock: &mut ClaimOperationClockV3<'_>,
+    ) -> Result<CompactionAdmissionReconciliationSummaryV1, CompactionCoordinatorErrorV2> {
+        self.verify_expected_active_manifest(self.active_registry_digest())
+            .await?;
+        self.inner
+            .reconcile_admissions_bounded_with_clock(limit, clock)
             .await
     }
 

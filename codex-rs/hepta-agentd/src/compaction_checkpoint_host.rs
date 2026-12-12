@@ -7,10 +7,12 @@
 use std::sync::Arc;
 use std::sync::Mutex;
 
+use codex_hepta_compact_engine::durable_v2::CompactionAdmissionReconciliationSummaryV1;
 use codex_hepta_compact_engine::durable_v2::CompactionClaimReconciliationSummaryV1;
 use codex_hepta_compact_engine::durable_v2::CompactionOperationStatusV1;
 use codex_hepta_compact_engine::durable_v2::CompactionOutboxClaimRequestV3;
 use codex_hepta_compact_engine::durable_v2::CompactionPublicationReceiptV2;
+use codex_hepta_compact_engine::durable_v2::CompactionRecoveryStartupSummaryV1;
 use codex_hepta_compact_engine::durable_v2::CurrentSourceValidatedRecoveryErrorV1;
 use codex_hepta_compact_engine::durable_v2::CurrentSourceValidatedSelectionV1;
 use codex_hepta_compact_engine::durable_v2::DurableCompactionOutboxClaimV2;
@@ -276,6 +278,40 @@ impl AgentdCompactionCheckpointHostV1 {
         let (_operation, coordinator) = self.checked_coordinator().await?;
         coordinator
             .reconcile_claims_bounded(limit, &clock)
+            .await
+            .map_err(AgentdError::from)
+    }
+
+    /// Metadata-only bounded admission recovery under the existing complete
+    /// operation permit and live production-writer check after acquiring it.
+    /// The result does not authorize current source or payload use.
+    pub async fn reconcile_publication_admissions(
+        &self,
+        limit: u32,
+        authority_clock: &dyn AuthorityClock,
+    ) -> Result<CompactionAdmissionReconciliationSummaryV1, AgentdError> {
+        let clock = CompactionOperationClock::new(authority_clock);
+        clock.now_unix_ms().map_err(compaction_error)?;
+        let (_operation, coordinator) = self.checked_coordinator().await?;
+        coordinator
+            .reconcile_admissions_bounded(limit, &clock)
+            .await
+            .map_err(AgentdError::from)
+    }
+
+    /// Explicit clocked recovery of one original 256-row batch per phase.
+    /// The legacy supplied-seconds startup API remains distinct. Runtime
+    /// construction must provide its actual protected clock before adopting
+    /// this path; this method does not manufacture that dependency.
+    pub async fn reconcile_startup_with_clock(
+        &self,
+        authority_clock: &dyn AuthorityClock,
+    ) -> Result<CompactionRecoveryStartupSummaryV1, AgentdError> {
+        let clock = CompactionOperationClock::new(authority_clock);
+        clock.now_unix_ms().map_err(compaction_error)?;
+        let (_operation, coordinator) = self.checked_coordinator().await?;
+        coordinator
+            .reconcile_startup_with_clock(&clock)
             .await
             .map_err(AgentdError::from)
     }

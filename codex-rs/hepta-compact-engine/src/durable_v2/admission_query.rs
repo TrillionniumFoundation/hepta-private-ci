@@ -22,7 +22,7 @@ pub enum CompactionOperationStatusV1 {
     Reserved {
         checkpoint_digest: Digest32,
     },
-    /// Reserved for the separately persisted admission-recovery disposition.
+    /// No artifact in the fresh relation and a persisted recovery observation.
     NoArtifact {
         checkpoint_digest: Digest32,
     },
@@ -40,7 +40,7 @@ pub enum CompactionOperationStatusV1 {
     TerminalFailure {
         checkpoint_digest: Digest32,
     },
-    /// Reserved for a separately persisted admission quarantine.
+    /// A persisted negative observation still holds the original operation.
     Quarantined {
         checkpoint_digest: Digest32,
     },
@@ -66,6 +66,13 @@ pub(super) async fn query_operation(
     )
     .await?;
     let status = observe_operation_tx(owner, &mut transaction, idempotency_key).await?;
+    let status = super::admission_recovery::refine_observed_status(
+        &mut transaction,
+        owner.owner_id(),
+        idempotency_key,
+        status,
+    )
+    .await?;
     // This same snapshot supplies both the historical relation and the lease.
     // Waiting for SQLite or rebuilding the immutable archive never restarts time.
     let expiry = owner.current_lease_expiry_tx(&mut transaction).await?;
@@ -86,7 +93,7 @@ pub(super) async fn query_operation(
     Ok(status)
 }
 
-async fn observe_operation_tx(
+pub(super) async fn observe_operation_tx(
     owner: &MemoryCheckpointCoordinatorV2,
     connection: &mut SqliteConnection,
     idempotency_key: &str,
