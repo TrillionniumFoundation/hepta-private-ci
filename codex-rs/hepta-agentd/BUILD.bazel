@@ -58,6 +58,27 @@ rust_library(
     deps = rust_test_dependencies(_UNIT_TEST_DEPENDENCIES),
 )
 
+# Explicitly compile the retained, opt-in native Memory example. This target
+# does not add a test launcher or execute the example.
+rust_binary(
+    name = "native-memory-daemon-example",
+    testonly = True,
+    srcs = [
+        "examples/native_memory_daemon.rs",
+        "examples/native_memory_support/mod.rs",
+    ],
+    crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
+    crate_name = "native_memory_daemon",
+    crate_root = "examples/native_memory_daemon.rs",
+    edition = "2024",
+    rustc_flags = WINDOWS_RUSTC_LINK_FLAGS + [
+        "--remap-path-prefix=../codex-rs=",
+        "--remap-path-prefix=codex-rs=",
+    ],
+    visibility = ["//visibility:private"],
+    deps = [":hepta-agentd-cognitive-write-qualification-lib"] + all_crate_deps(normal = True),
+)
+
 rust_test(
     name = "hepta-agentd-cognitive-write-qualification-test-bin",
     crate = ":hepta-agentd-cognitive-write-qualification-lib",
