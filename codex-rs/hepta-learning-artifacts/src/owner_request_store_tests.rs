@@ -16,11 +16,11 @@ use super::tests::configuration;
 use crate::ArtifactOwnerHostError;
 use crate::HostDurabilityError;
 use crate::test_support::FixtureValue;
-use crate::test_support::artifact_test_dir;
+use crate::test_support::private_artifact_test_dir;
 
 #[test]
 fn journal_retains_the_actual_owner_fence_until_the_last_holder_drops() {
-    let directory = artifact_test_dir();
+    let directory = private_artifact_test_dir();
     let config = configuration(&directory);
     let owner = LearningArtifactOwnerService::open(config.clone()).fixture("owner");
     let store = Arc::new(FsOwnerDurableStoreV1::from_owner(&owner).fixture("store"));
@@ -49,7 +49,7 @@ fn journal_retains_the_actual_owner_fence_until_the_last_holder_drops() {
 
 #[test]
 fn journal_store_preserves_create_only_bytes_and_bounds_actual_reads() {
-    let directory = artifact_test_dir();
+    let directory = private_artifact_test_dir();
     let owner = LearningArtifactOwnerService::open(configuration(&directory)).fixture("owner");
     let store = FsOwnerDurableStoreV1::from_owner(&owner).fixture("store");
     let path = Path::new("host/requests/request.prepared");
@@ -87,7 +87,7 @@ fn journal_store_preserves_create_only_bytes_and_bounds_actual_reads() {
 
 #[test]
 fn journal_store_rejects_foreign_namespaces_and_nonregular_records() {
-    let directory = artifact_test_dir();
+    let directory = private_artifact_test_dir();
     let owner = LearningArtifactOwnerService::open(configuration(&directory)).fixture("owner");
     let store = FsOwnerDurableStoreV1::from_owner(&owner).fixture("store");
     for path in ["payloads/new", "host/../payloads/new", "/host/requests/new"] {
@@ -119,7 +119,7 @@ fn journal_store_rejects_foreign_namespaces_and_nonregular_records() {
 
 #[test]
 fn journal_store_requires_a_private_root_before_creating_host_directories() {
-    let directory = artifact_test_dir();
+    let directory = private_artifact_test_dir();
     let owner = LearningArtifactOwnerService::open(configuration(&directory)).fixture("owner");
     fs::set_permissions(directory.path(), fs::Permissions::from_mode(/*mode*/ 0o755))
         .fixture("nonprivate root");

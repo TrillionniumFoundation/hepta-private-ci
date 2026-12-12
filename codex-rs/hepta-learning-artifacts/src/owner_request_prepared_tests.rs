@@ -22,7 +22,7 @@ use super::request_journal_codec::PreparedRecordV2;
 use super::tests::configuration;
 use crate::HostDurabilityError;
 use crate::test_support::FixtureValue;
-use crate::test_support::artifact_test_dir;
+use crate::test_support::private_artifact_test_dir;
 
 const PREPARED: &str = "host/requests/request.prepared";
 const AUDIT: &str = "host/audit/request.audit";
@@ -35,7 +35,7 @@ struct Fixture {
 }
 
 fn fixture() -> Fixture {
-    let directory = artifact_test_dir();
+    let directory = private_artifact_test_dir();
     let owner = LearningArtifactOwnerService::open(configuration(&directory)).fixture("owner");
     let store: Arc<dyn OwnerDurableStoreV1> =
         Arc::new(FsOwnerDurableStoreV1::from_owner(&owner).fixture("store"));
