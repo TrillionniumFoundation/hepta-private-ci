@@ -1,0 +1,69 @@
+{
+  "schema": "weightcode-offline-bp-zero-numeric-review-v2",
+  "code_freeze_sha256": "8de8d21d47b1bd82867b7a72e971b976379213e086444653440f6b1d03bbf47e",
+  "previous_v1_code_freeze_sha256": "719853073165e0dd655ef2fbb3c9ebc7beaabcaea4a7dfe59e8208499e5475cd",
+  "previous_snapshot_manifest": {
+    "bytes": 1646,
+    "sha256": "f91d9df4a50c0f70528b2113a23fe32e7097499642ef6dd22e70be0027e5e5f5"
+  },
+  "files": {
+    "run_bp.py": {
+      "bytes": 64385,
+      "sha256": "86724a5b395ce5dd6bcf8b5ea7fbd0f1993aa243e2c3743e552e896d417135cf"
+    },
+    "bp_kernels.py": {
+      "bytes": 11392,
+      "sha256": "815a326500ad65d99a7c9ed54275f6598e0621ecf8378c18d64627e66f643c18"
+    },
+    "PROTOCOL.json": {
+      "bytes": 5098,
+      "sha256": "dd8953dc53522f0ac92f7764b21432b525106094afc5c940e5566ed5da8b41d3"
+    },
+    "meta_resource_precheck.py": {
+      "bytes": 8161,
+      "sha256": "85d7b941d13726a5ccd4812b8b5a675dc85a2fedcc1cac2cec6b6044bba047fd"
+    }
+  },
+  "syntax_parse_passed": true,
+  "zero_numeric_tests_passed": 23,
+  "tests": {
+    "bytes": 20685,
+    "sha256": "69ece89f722ca582b73cbd33d88bd584f0e121d9d1d3612997fd97c3e953c4e9"
+  },
+  "test_log": {
+    "bytes": 3203,
+    "sha256": "3adc1d7ea5f37182477d5f3daba3858a6d230180b32c69311fc73f8690f38f64"
+  },
+  "protocol_document": {
+    "bytes": 14297,
+    "sha256": "fc8998e5cb60fbc6f5f4d4f119913ca032232cf85df6de9e88d49f8bfbd88420"
+  },
+  "implementation_review_document": {
+    "bytes": 10529,
+    "sha256": "bef03d93fa31374603a7a6b4b437b7fe493c131cb2a33466761fcb1f0b0b30a3"
+  },
+  "external_terminal_evidence_format": {
+    "bytes": 4445,
+    "sha256": "21f4790d250b9f2b8e5057ba7b6926144a25529d579ca9e4df167378a4382aaa"
+  },
+  "full_source_protocol_test_document_freeze_diff": {
+    "bytes": 63633,
+    "sha256": "f7bf2584d154b007d0bf7f88c571fbd700d9d6c28bff6239e921a1c0fec1fbe6"
+  },
+  "numerical_kernels_and_meta_probe_byte_unchanged": true,
+  "protocol_changed_keys_only": [
+    "all_method_selections_before_sealed_readout",
+    "all_successful_method_selections_before_sealed_readout",
+    "schema",
+    "terminal_policy"
+  ],
+  "real_torch_imports_in_tests": 0,
+  "real_model_forwards": 0,
+  "real_autograd_calls": 0,
+  "real_optimizer_steps": 0,
+  "exact_fraction_mock_scalar_tests_only": true,
+  "synthetic_stop_receipts_not_actual_scheduler_evidence": true,
+  "new_hepta80_calls": 0,
+  "independent_review_and_exact_physical_commands_still_required": true,
+  "training_authorized": false
+}

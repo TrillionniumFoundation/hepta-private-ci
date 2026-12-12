@@ -1,0 +1,101 @@
+--- frozen-d2cd63-recovery-v1
++++ recovery-v2
+@@ -1,4 +1,4 @@
+-"""Resume the fixed CPU wheel into a new copy; preserve first failure and prefix."""
++"""Finish the fixed CPU wheel in a new copy; preserve both prior failures/prefixes."""
+ if not __debug__:
+     raise RuntimeError("Optimized Python would remove guards; refusing recovery")
+ from pathlib import Path
+@@ -6,26 +6,31 @@
+ import urllib.parse, urllib.request, re, zipfile, email
+ 
+ ENVROOT = Path('/home/qian-qi/HeptaRuntimeTasks/weightcode-bp-environment-0910-v1')
+-ROOT = ENVROOT / 'resume-001'
+-PARTIAL = ENVROOT / 'downloads/torch-2.15.0+cpu-cp312-cp312-manylinux_2_28_x86_64.whl'
+-PARTIAL_BYTES = 148897792
+-PARTIAL_SHA = '8844977be95b683066f2e863d24e1ccb427f873c76fd8deace51a98d79e3a96b'
++ROOT = ENVROOT / 'resume-002'
++PARTIAL = ENVROOT / 'resume-001/downloads/torch-2.15.0+cpu-cp312-cp312-manylinux_2_28_x86_64.whl'
++PARTIAL_BYTES = 197344794
++PARTIAL_SHA = '8c9092d742945f5354b4816f451f3c3cc6925072ddc3597e9df67ec796a40156'
+ TOTAL_BYTES = 209530490
+ WHEEL_SHA = '0955c7e3446326293f48af18fad67872fa31dee5a36a87690eb9e5be8b465be3'
+ ETAG = '"b3a59cd72013c3a1c6fcc112976cf8c4-4"'
+ FIRST_FAILURE_SHA = '7daa1f0fa367c92b25fbcefe1a341cdd24aa7a48ad85b519df08c9fc7f6d4a14'
++PREVIOUS_FAILURE = ENVROOT / 'resume-001/PREPARATION_RESULT.json'
++PREVIOUS_FAILURE_SHA = '29c1de917ab9b5c5e7742818d80b48524acc6f6dc984844f90c2711b0699a551'
++INITIAL_PARTIAL = ENVROOT / 'downloads/torch-2.15.0+cpu-cp312-cp312-manylinux_2_28_x86_64.whl'
++INITIAL_PARTIAL_BYTES = 148897792
++INITIAL_PARTIAL_SHA = '8844977be95b683066f2e863d24e1ccb427f873c76fd8deace51a98d79e3a96b'
+ if len(sys.argv) != 2 or hashlib.sha256(Path(__file__).read_bytes()).hexdigest() != sys.argv[1]:
+     raise RuntimeError('Externally pinned exact recovery source required')
+ ORIGINAL = Path('/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910')
+ INDEX = 'https://download.pytorch.org/whl/cpu/torch/'
+ NUMPY_SHA = '0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28'
+-DEADLINE = time.monotonic() + 1770
++DEADLINE = time.monotonic() + 870
+ started = time.monotonic()
+ ROOT.mkdir(exist_ok=False)
+ for name in ('downloads', 'logs', 'tmp'):
+     (ROOT / name).mkdir()
+ CGROUP = Path('/sys/fs/cgroup') / Path('/proc/self/cgroup').read_text().strip().split(':', 2)[2].lstrip('/')
+-record = {'schema': 'weightcode-isolated-cpu-environment-recovery-v1', 'steps': [], 'complete': False,
++record = {'schema': 'weightcode-isolated-cpu-environment-recovery-v2', 'steps': [], 'complete': False,
+           'model_forward_calls': 0, 'backward_calls': 0, 'optimizer_steps': 0,
+           'torch_requested': '2.15.0+cpu', 'numpy_requested': '2.3.5',
+           'global_environment_modified': False, 'automatic_version_substitution': False}
+@@ -116,7 +121,12 @@
+                     save('DOWNLOAD_PROGRESS.json', {'prefix_bytes': PARTIAL_BYTES, 'received_bytes': received,
+                          'expected_remaining_bytes': TOTAL_BYTES - PARTIAL_BYTES, 'wall_s': time.monotonic() - begin})
+             out.flush(); os.fsync(out.fileno())
+-    assert received == TOTAL_BYTES - PARTIAL_BYTES and path.stat().st_size == TOTAL_BYTES
++    save('RANGE_DOWNLOAD_END.json', {'received_bytes': received, 'expected_remaining_bytes': TOTAL_BYTES - PARTIAL_BYTES,
++         'assembled_bytes': path.stat().st_size, 'expected_total_bytes': TOTAL_BYTES,
++         'wall_s': time.monotonic() - begin})
++    assert received == TOTAL_BYTES - PARTIAL_BYTES and path.stat().st_size == TOTAL_BYTES, (
++        f'Range body incomplete: received {received}/{TOTAL_BYTES - PARTIAL_BYTES}; '
++        f'assembled {path.stat().st_size}/{TOTAL_BYTES}')
+     actual = sha(path)
+     assert actual == WHEEL_SHA, 'Complete assembled official wheel SHA required before any installation'
+     assert PARTIAL.stat().st_size == PARTIAL_BYTES and sha(PARTIAL) == PARTIAL_SHA
+@@ -140,6 +150,11 @@
+     assert platform.python_version() == '3.12.3' and platform.machine() == 'x86_64'
+     assert not (ENVROOT / 'venv').exists(), 'Never overwrite an existing environment'
+     assert sha(ENVROOT / 'PREPARATION_RESULT.json') == FIRST_FAILURE_SHA, 'Original failure identity'
++    assert sha(PREVIOUS_FAILURE) == PREVIOUS_FAILURE_SHA, 'Prior recovery failure identity'
++    assert INITIAL_PARTIAL.stat().st_size == INITIAL_PARTIAL_BYTES and sha(INITIAL_PARTIAL) == INITIAL_PARTIAL_SHA, 'Initial partial identity'
++    record['prior_recovery_failure_sha256'] = PREVIOUS_FAILURE_SHA
++    record['initial_partial_bytes'] = INITIAL_PARTIAL_BYTES
++    record['initial_partial_sha256'] = INITIAL_PARTIAL_SHA
+     assert PARTIAL.stat().st_size == PARTIAL_BYTES and sha(PARTIAL) == PARTIAL_SHA, 'Original partial identity'
+     census_receipt = ORIGINAL / 'census-prep-v1/CENSUS_SUPERVISOR_RECEIPT.json'
+     census = json.loads(census_receipt.read_text())
+@@ -156,11 +171,11 @@
+                    'candidate_finished_receipt_sha256': sha(ORIGINAL / 'candidate-prep-v1/CANDIDATE_OUTER_EXECUTION_RECEIPT.json')})
+     assert before['cpu.max'] == '100000 100000' and before['memory.max'] == '8589934592'
+     payload = json.load(sys.stdin)
+-    for name in ('upstream_cpu_dependency_constraints.txt', 'CONSTRAINTS_SOURCE.json', 'resume_cpu_environment.py'):
++    for name in ('upstream_cpu_dependency_constraints.txt', 'CONSTRAINTS_SOURCE.json', 'resume_cpu_environment_v2.py'):
+         raw = payload[name]['text'].encode()
+         assert hashlib.sha256(raw).hexdigest() == payload[name]['sha256']
+         (ROOT / name).write_bytes(raw)
+-    record['preparation_source_sha256'] = sha(ROOT / 'resume_cpu_environment.py')
++    record['preparation_source_sha256'] = sha(ROOT / 'resume_cpu_environment_v2.py')
+     index_path = ROOT / 'downloads/torch_cpu_index.html'
+     original_index = ENVROOT / 'downloads/torch_cpu_index.html'
+     assert sha(original_index) == '08549058707e669b6128d2efda421c2d6291d914dfb430b3ec6a3c4be247468f'
+@@ -249,9 +264,12 @@
+ finally:
+     record['original_failure_unchanged'] = sha(ENVROOT / 'PREPARATION_RESULT.json') == FIRST_FAILURE_SHA
+     record['original_partial_unchanged'] = PARTIAL.stat().st_size == PARTIAL_BYTES and sha(PARTIAL) == PARTIAL_SHA
+-    if not record['original_failure_unchanged'] or not record['original_partial_unchanged']:
++    record['prior_recovery_failure_unchanged'] = sha(PREVIOUS_FAILURE) == PREVIOUS_FAILURE_SHA
++    record['initial_partial_unchanged'] = INITIAL_PARTIAL.stat().st_size == INITIAL_PARTIAL_BYTES and sha(INITIAL_PARTIAL) == INITIAL_PARTIAL_SHA
++    if not all(record[k] for k in ('original_failure_unchanged', 'original_partial_unchanged',
++                                   'prior_recovery_failure_unchanged', 'initial_partial_unchanged')):
+         record['complete'] = False
+-        record['post_guard_failure'] = 'Original failed attempt or partial changed'
++        record['post_guard_failure'] = 'At least one original failure or preserved partial changed'
+     record['wall_s'] = time.monotonic() - started
+     record['resources_after'] = resources()
+     record['load_after'] = os.getloadavg()

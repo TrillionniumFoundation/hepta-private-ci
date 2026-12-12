@@ -1,0 +1,39 @@
+{
+  "schema": "weightcode-census-child-command-v1",
+  "argv": [
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/venv/bin/python",
+    "-B",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/census-prep-v1/census.py",
+    "--helper",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/candidate-prep-v1/run_candidate.py",
+    "--pins",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/candidate-prep-v1/REPLAY_INPUT_PINS.json",
+    "--source-root",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/source-snapshot",
+    "--hf-root",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/downloads/hf",
+    "--program",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/candidate-prep-v1/centroid_floor_no_diagnostics.py",
+    "--child",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/candidate_v1_once_001/CANDIDATE_CHILD.npz",
+    "--raw-tasks",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/downloads/scan/tasks.txt",
+    "--out",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/census_v1_once_001",
+    "--expected-self-sha256",
+    "69a3101dac49a8f4d519b3b262ef4fe14605f46e4a7471e88e3c190684aa5963",
+    "--execute"
+  ],
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910",
+  "environment": {
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "4",
+    "MKL_NUM_THREADS": "4",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "subprocess_timeout_seconds": 900,
+  "forward_calls": 82,
+  "public_grammar_rows": 20910,
+  "training_calls": 0,
+  "fixed_child_file_sha256": "e6f51e95bc8f9171e4574bd833520f57a86e0d7b764c35088957c98788bf221c"
+}

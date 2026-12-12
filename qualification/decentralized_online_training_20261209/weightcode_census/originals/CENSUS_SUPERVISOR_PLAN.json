@@ -1,0 +1,52 @@
+{
+  "schema": "weightcode-census-supervisor-plan-v1",
+  "argv": [
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/venv/bin/python",
+    "-B",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/census-prep-v1/census.py",
+    "--helper",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/candidate-prep-v1/run_candidate.py",
+    "--pins",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/candidate-prep-v1/REPLAY_INPUT_PINS.json",
+    "--source-root",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/source-snapshot",
+    "--hf-root",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/downloads/hf",
+    "--program",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/candidate-prep-v1/centroid_floor_no_diagnostics.py",
+    "--child",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/candidate_v1_once_001/CANDIDATE_CHILD.npz",
+    "--raw-tasks",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/downloads/scan/tasks.txt",
+    "--out",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/census_v1_once_001",
+    "--expected-self-sha256",
+    "69a3101dac49a8f4d519b3b262ef4fe14605f46e4a7471e88e3c190684aa5963",
+    "--execute"
+  ],
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910",
+  "supervisor_sha256": "4e60f926b2f1f5c757f0e4efc2a9f0543429c29f9a2c965ed62d92a60bce9233",
+  "command_sha256": "fa0ea7081fc67bcad8aef813dea254619f158023dc8b4b33152c7900a28fcc7c",
+  "census_sha256": "69a3101dac49a8f4d519b3b262ef4fe14605f46e4a7471e88e3c190684aa5963",
+  "child_file_sha256": "e6f51e95bc8f9171e4574bd833520f57a86e0d7b764c35088957c98788bf221c",
+  "preceding_series_result_sha256": "500d670c76122de5bb3dd918664c75a3d802dc8fdbdcb8f407556b3c930f6997",
+  "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a25ab83179-e37d-22d4c.service",
+  "resources_before": {
+    "cpu.max": "400000 100000",
+    "cpu.stat": "usage_usec 139104\nuser_usec 112510\nsystem_usec 26593\nnice_usec 110000\ncore_sched.force_idle_usec 0\nnr_periods 1\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "memory.max": "8589934592",
+    "memory.current": "22618112",
+    "memory.peak": "24805376",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+  },
+  "load_before": [
+    12.2080078125,
+    11.96142578125,
+    12.31396484375
+  ],
+  "nice": 10,
+  "subprocess_hard_timeout_seconds": 900,
+  "h_job_timeout_seconds": 1200,
+  "automatic_retry": false,
+  "attempts": 1
+}

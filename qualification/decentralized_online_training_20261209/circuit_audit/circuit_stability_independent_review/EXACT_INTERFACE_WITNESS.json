@@ -1,0 +1,40 @@
+{
+  "schema": "independent-integer-norm-interface-witness-v1",
+  "observations": [
+    {
+      "version": "before",
+      "source": "circuit_stability/reviewed_v1_before_integer_norm_fix/contract.py",
+      "source_sha256": "663ed7116e0605e1ef9fd8c602479005162205d9fe727296fdf81871c8c198db",
+      "input": 9007199254740993,
+      "exact_norm": "9007199254740993",
+      "returned_type": "float",
+      "returned_value": "9007199254740992.0",
+      "returned_leq_2pow53": true,
+      "exact_leq_2pow53": false,
+      "rejects": {
+        "float": false,
+        "nan": false,
+        "infinity": false
+      }
+    },
+    {
+      "version": "after",
+      "source": "circuit_stability/contract.py",
+      "source_sha256": "e3fbddb6f8a03bbd619697b2b459a0301fd3fa2914617bb08b00f4b638989525",
+      "input": 9007199254740993,
+      "exact_norm": "9007199254740993",
+      "returned_type": "Fraction",
+      "returned_value": "9007199254740993",
+      "returned_leq_2pow53": false,
+      "exact_leq_2pow53": false,
+      "rejects": {
+        "float": true,
+        "nan": true,
+        "infinity": true
+      }
+    }
+  ],
+  "zero_native_calls": true,
+  "zero_model_calls": true,
+  "proof_not_refuted_by_old_helper_bug": true
+}

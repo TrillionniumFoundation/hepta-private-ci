@@ -1,0 +1,43 @@
+{
+  "schema": "proposed-census-supervised-command-v1",
+  "host": "desktop",
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/census-prep-v1/run_census_supervisor.py",
+    "--expected-self-sha256",
+    "4e60f926b2f1f5c757f0e4efc2a9f0543429c29f9a2c965ed62d92a60bce9233",
+    "--expected-command-sha256",
+    "fa0ea7081fc67bcad8aef813dea254619f158023dc8b4b33152c7900a28fcc7c"
+  ],
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910",
+  "environment": {
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "4",
+    "MKL_NUM_THREADS": "4",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "cpu_quota_percent": 400,
+  "memory_max_bytes": 8589934592,
+  "nice": 10,
+  "timeout_seconds": 1200,
+  "subprocess_hard_timeout_seconds": 900,
+  "staged_files": {
+    "census.py": {
+      "sha256": "69a3101dac49a8f4d519b3b262ef4fe14605f46e4a7471e88e3c190684aa5963",
+      "bytes": 10572
+    },
+    "run_census_supervisor.py": {
+      "sha256": "4e60f926b2f1f5c757f0e4efc2a9f0543429c29f9a2c965ed62d92a60bce9233",
+      "bytes": 6497
+    },
+    "CENSUS_CHILD_COMMAND.json": {
+      "sha256": "fa0ea7081fc67bcad8aef813dea254619f158023dc8b4b33152c7900a28fcc7c",
+      "bytes": 1781
+    }
+  },
+  "execute_authorized": false,
+  "executed": false,
+  "required_predecessor": "interleaved_v1_once_001/RESULT.json complete with8calls",
+  "no_install_training_or_other_science_overlap": true
+}

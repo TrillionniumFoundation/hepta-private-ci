@@ -1,0 +1,469 @@
+{
+  "scope": "Exact mathematical counterexamples; no real-model performance claim",
+  "duplicate_ridge": [
+    {
+      "copies": 1,
+      "independent_function_rank": 1,
+      "parameter_ridge_prediction_coefficient": {
+        "exact": "1/2",
+        "decimal": 0.5
+      },
+      "parameter_ridge_mse": {
+        "exact": "1/4",
+        "decimal": 0.25
+      },
+      "parameter_ridge_objective": {
+        "exact": "1/2",
+        "decimal": 0.5
+      },
+      "function_ridge_prediction_coefficient": {
+        "exact": "1/2",
+        "decimal": 0.5
+      },
+      "function_ridge_mse": {
+        "exact": "1/4",
+        "decimal": 0.25
+      },
+      "function_ridge_objective": {
+        "exact": "1/2",
+        "decimal": 0.5
+      },
+      "parameter_baseline_equivalent_lambda": {
+        "exact": "1",
+        "decimal": 1.0
+      }
+    },
+    {
+      "copies": 2,
+      "independent_function_rank": 1,
+      "parameter_ridge_prediction_coefficient": {
+        "exact": "2/3",
+        "decimal": 0.6666666666666666
+      },
+      "parameter_ridge_mse": {
+        "exact": "1/9",
+        "decimal": 0.1111111111111111
+      },
+      "parameter_ridge_objective": {
+        "exact": "1/3",
+        "decimal": 0.3333333333333333
+      },
+      "function_ridge_prediction_coefficient": {
+        "exact": "1/2",
+        "decimal": 0.5
+      },
+      "function_ridge_mse": {
+        "exact": "1/4",
+        "decimal": 0.25
+      },
+      "function_ridge_objective": {
+        "exact": "1/2",
+        "decimal": 0.5
+      },
+      "parameter_baseline_equivalent_lambda": {
+        "exact": "1/2",
+        "decimal": 0.5
+      }
+    },
+    {
+      "copies": 10,
+      "independent_function_rank": 1,
+      "parameter_ridge_prediction_coefficient": {
+        "exact": "10/11",
+        "decimal": 0.9090909090909091
+      },
+      "parameter_ridge_mse": {
+        "exact": "1/121",
+        "decimal": 0.008264462809917356
+      },
+      "parameter_ridge_objective": {
+        "exact": "1/11",
+        "decimal": 0.09090909090909091
+      },
+      "function_ridge_prediction_coefficient": {
+        "exact": "1/2",
+        "decimal": 0.5
+      },
+      "function_ridge_mse": {
+        "exact": "1/4",
+        "decimal": 0.25
+      },
+      "function_ridge_objective": {
+        "exact": "1/2",
+        "decimal": 0.5
+      },
+      "parameter_baseline_equivalent_lambda": {
+        "exact": "1/10",
+        "decimal": 0.1
+      }
+    },
+    {
+      "copies": 100,
+      "independent_function_rank": 1,
+      "parameter_ridge_prediction_coefficient": {
+        "exact": "100/101",
+        "decimal": 0.9900990099009901
+      },
+      "parameter_ridge_mse": {
+        "exact": "1/10201",
+        "decimal": 9.802960494069208e-05
+      },
+      "parameter_ridge_objective": {
+        "exact": "1/101",
+        "decimal": 0.009900990099009901
+      },
+      "function_ridge_prediction_coefficient": {
+        "exact": "1/2",
+        "decimal": 0.5
+      },
+      "function_ridge_mse": {
+        "exact": "1/4",
+        "decimal": 0.25
+      },
+      "function_ridge_objective": {
+        "exact": "1/2",
+        "decimal": 0.5
+      },
+      "parameter_baseline_equivalent_lambda": {
+        "exact": "1/100",
+        "decimal": 0.01
+      }
+    }
+  ],
+  "compositional_novelty": {
+    "uniform_states": 8,
+    "rows": [
+      {
+        "candidate": "duplicate_x1",
+        "new_direction_variance": {
+          "exact": "0",
+          "decimal": 0.0
+        },
+        "residual_correlation": {
+          "exact": "0",
+          "decimal": 0.0
+        },
+        "coefficient": {
+          "exact": "0",
+          "decimal": 0.0
+        },
+        "risk_before": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "risk_after": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "exact_gain": {
+          "exact": "0",
+          "decimal": 0.0
+        }
+      },
+      {
+        "candidate": "independent_but_irrelevant_x3",
+        "new_direction_variance": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "residual_correlation": {
+          "exact": "0",
+          "decimal": 0.0
+        },
+        "coefficient": {
+          "exact": "0",
+          "decimal": 0.0
+        },
+        "risk_before": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "risk_after": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "exact_gain": {
+          "exact": "0",
+          "decimal": 0.0
+        }
+      },
+      {
+        "candidate": "composition_x1_times_x2",
+        "new_direction_variance": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "residual_correlation": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "coefficient": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "risk_before": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "risk_after": {
+          "exact": "0",
+          "decimal": 0.0
+        },
+        "exact_gain": {
+          "exact": "1",
+          "decimal": 1.0
+        }
+      },
+      {
+        "candidate": "nearly_duplicate_with_useful_component",
+        "new_direction_variance": {
+          "exact": "1/100",
+          "decimal": 0.01
+        },
+        "residual_correlation": {
+          "exact": "1/10",
+          "decimal": 0.1
+        },
+        "coefficient": {
+          "exact": "10",
+          "decimal": 10.0
+        },
+        "risk_before": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "risk_after": {
+          "exact": "0",
+          "decimal": 0.0
+        },
+        "exact_gain": {
+          "exact": "1",
+          "decimal": 1.0
+        }
+      }
+    ],
+    "synergy_gain": {
+      "empty": {
+        "exact": "0",
+        "decimal": 0.0
+      },
+      "only_x1": {
+        "exact": "0",
+        "decimal": 0.0
+      },
+      "only_x2": {
+        "exact": "0",
+        "decimal": 0.0
+      },
+      "both_with_product": {
+        "exact": "1",
+        "decimal": 1.0
+      }
+    }
+  },
+  "passive_trajectory": {
+    "logged_teacher_action": "a0",
+    "logged_reward_both_worlds": {
+      "exact": "0",
+      "decimal": 0.0
+    },
+    "rows": [
+      {
+        "student_probability_a1": {
+          "exact": "0",
+          "decimal": 0.0
+        },
+        "regret_A": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "regret_B": {
+          "exact": "0",
+          "decimal": 0.0
+        },
+        "worst_world_regret": {
+          "exact": "1",
+          "decimal": 1.0
+        }
+      },
+      {
+        "student_probability_a1": {
+          "exact": "1/4",
+          "decimal": 0.25
+        },
+        "regret_A": {
+          "exact": "3/4",
+          "decimal": 0.75
+        },
+        "regret_B": {
+          "exact": "1/4",
+          "decimal": 0.25
+        },
+        "worst_world_regret": {
+          "exact": "3/4",
+          "decimal": 0.75
+        }
+      },
+      {
+        "student_probability_a1": {
+          "exact": "1/2",
+          "decimal": 0.5
+        },
+        "regret_A": {
+          "exact": "1/2",
+          "decimal": 0.5
+        },
+        "regret_B": {
+          "exact": "1/2",
+          "decimal": 0.5
+        },
+        "worst_world_regret": {
+          "exact": "1/2",
+          "decimal": 0.5
+        }
+      },
+      {
+        "student_probability_a1": {
+          "exact": "3/4",
+          "decimal": 0.75
+        },
+        "regret_A": {
+          "exact": "1/4",
+          "decimal": 0.25
+        },
+        "regret_B": {
+          "exact": "3/4",
+          "decimal": 0.75
+        },
+        "worst_world_regret": {
+          "exact": "3/4",
+          "decimal": 0.75
+        }
+      },
+      {
+        "student_probability_a1": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "regret_A": {
+          "exact": "0",
+          "decimal": 0.0
+        },
+        "regret_B": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "worst_world_regret": {
+          "exact": "1",
+          "decimal": 1.0
+        }
+      }
+    ],
+    "minimax_regret_lower_bound": {
+      "exact": "1/2",
+      "decimal": 0.5
+    }
+  },
+  "sequential_admission": {
+    "alpha": {
+      "exact": "1/20",
+      "decimal": 0.05
+    },
+    "attempts": 10000,
+    "exact_spent": {
+      "exact": "500/10001",
+      "decimal": 0.04999500049995
+    },
+    "exact_remaining": {
+      "exact": "1/200020",
+      "decimal": 4.999500049995e-06
+    },
+    "illustrative_radii": [
+      {
+        "global_attempt": 1,
+        "alpha_k": {
+          "exact": "1/40",
+          "decimal": 0.025
+        },
+        "fresh_iid_pairs": 10000,
+        "hoeffding_radius_difference_in_minus1_plus1": 0.02716203031481239
+      },
+      {
+        "global_attempt": 10,
+        "alpha_k": {
+          "exact": "1/2200",
+          "decimal": 0.00045454545454545455
+        },
+        "fresh_iid_pairs": 10000,
+        "hoeffding_radius_difference_in_minus1_plus1": 0.03923318146504667
+      },
+      {
+        "global_attempt": 100,
+        "alpha_k": {
+          "exact": "1/202000",
+          "decimal": 4.950495049504951e-06
+        },
+        "fresh_iid_pairs": 10000,
+        "hoeffding_radius_difference_in_minus1_plus1": 0.0494287830648972
+      }
+    ],
+    "assumptions": [
+      "candidate committed before fresh challenge",
+      "independent evaluation units, not repeated correlated trace steps",
+      "bounded normalized utility; globally non-resettable attempt counter",
+      "sample count fixed before seeing that challenge"
+    ]
+  },
+  "recurrent_error_bound": {
+    "gain_matrix": [
+      [
+        {
+          "exact": "0",
+          "decimal": 0.0
+        },
+        {
+          "exact": "1/2",
+          "decimal": 0.5
+        }
+      ],
+      [
+        {
+          "exact": "1/4",
+          "decimal": 0.25
+        },
+        {
+          "exact": "1/2",
+          "decimal": 0.5
+        }
+      ]
+    ],
+    "local_error": [
+      {
+        "exact": "1/100",
+        "decimal": 0.01
+      },
+      {
+        "exact": "1/100",
+        "decimal": 0.01
+      }
+    ],
+    "exact_componentwise_bound": [
+      {
+        "exact": "2/75",
+        "decimal": 0.02666666666666667
+      },
+      {
+        "exact": "1/30",
+        "decimal": 0.03333333333333333
+      }
+    ],
+    "max_norm_contraction_q": {
+      "exact": "3/4",
+      "decimal": 0.75
+    },
+    "coarse_max_norm_bound": {
+      "exact": "1/25",
+      "decimal": 0.04
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "independent-protected-edit-geometry-review.v1",
+  "source_sha256": "4a3edcac0b3bd46b41724384d627060d12be96b7a0dd521985bddde7966ad3f3",
+  "report_sha256": "fcbb8187c220a70198c4fcc477f8f31741405a946c0009c9787ff95ff9810767",
+  "verified_minor_certificates": {
+    "all_old_rows_raw": {
+      "shape": [
+        176,
+        144
+      ],
+      "exact_rank": 144,
+      "prime": 1000000007,
+      "prime_verified_by_deterministic_trial_division": true,
+      "determinant_mod_prime_using_unbounded_Python_integer_arithmetic": 832523000,
+      "producer_NumPy_int64_products_and_subtractions_cannot_overflow": true
+    },
+    "protected_raw": {
+      "shape": [
+        112,
+        144
+      ],
+      "exact_rank": 112,
+      "prime": 1000000007,
+      "prime_verified_by_deterministic_trial_division": true,
+      "determinant_mod_prime_using_unbounded_Python_integer_arithmetic": 154410915,
+      "producer_NumPy_int64_products_and_subtractions_cannot_overflow": true
+    }
+  },
+  "real_linear_dictionary_conclusions": {
+    "rank_G": 112,
+    "rank_stacked_G_K": 144,
+    "dimension_null_G_per_output": 32,
+    "rank_K_restricted_to_null_G": 32,
+    "proof": "rank([G;K])-rank(G) = rank(K restricted to ker(G)); invertible column scaling preserves this for an exact real coordinate transformation.",
+    "feasibility": "With orthonormal N spanning ker(G), K dW=R and G dW=0 iff (KN)(KN)^dagger R=R.",
+    "minimum_Frobenius_norm_solution": "dW=N(KN)^dagger R; uniqueness follows from orthogonal projection and isometry of N.",
+    "coefficient_lower_bound": "For feasible R, ||dW||_F >= ||R||_F / sigma_max(KN), using the declared coefficient coordinates."
+  },
+  "boundaries_confirmed": [
+    "Only exact stored IEEE-754 raw-feature rational ranks are certified; the SVD and rounded standardized-matrix nullspace are numerical diagnostics.",
+    "A nonzero minor modulo this verified prime is a deterministic witness, not a probabilistic rank estimate.",
+    "Strict zero shift at all 112 protected rows is stronger than actual guard-tolerance and mean-KL qualification; common-logit shifts further distinguish KL preservation.",
+    "32 directions per output are not 32 learnable examples and not a capacity theorem for changed features, composition, or FP32 native execution.",
+    "The inverse-singular-value norms apply in standardized coefficient coordinates, not directly to raw weight norm or wall-clock cost.",
+    "The real readout feasibility theorem does not eliminate target-information requirements or prove replacement of all representation training by editing."
+  ],
+  "blocking_math_error_found": false,
+  "source_modified": false,
+  "protocol_modified": false,
+  "SVD_repeated_by_this_verifier": false,
+  "model_calls": 0,
+  "native_calls": 0,
+  "new_data": 0,
+  "new_80_outputs_read": false,
+  "elapsed_seconds": 1.9685797100000855
+}

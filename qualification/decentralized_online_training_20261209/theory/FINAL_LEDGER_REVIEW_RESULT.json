@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-09",
+  "decision": "pass for the declared local conditional research component",
+  "production_or_reward_authorization": false,
+  "files_sha256": {
+    "scripts/dev_clustered_usefulness.py": "264d9268b13783e9ee3ad4e3d66ed309f84121b4a954988ed2692e001d4db40c",
+    "scripts/test_dev_clustered_usefulness_v2.py": "6a1ccded380916a7851bd950573d4ef3621a8545ef97ecc6f18a54e569819564",
+    "docs/development/CLUSTERED_NET_USEFULNESS_V2.md": "ee8ff0e2d9b6dc8f5fd87cc574f0a5868ed82100ed5a7925cfe16f4780ea72fc"
+  },
+  "preflight": "PASS",
+  "final_test_command": "python -m unittest discover -s scripts -p 'test_dev_clustered_usefulness*.py' -v",
+  "final_tests": {"run":27,"passed":27,"failed":0,"exit_code":0,"elapsed_seconds_reported":9.290},
+  "fixed_findings": ["same-snapshot observation across trial and mixture rows", "explicit child module path for crash tests"],
+  "independent_fault_tests": ["mid-update os._exit rollback", "reserve-hook exception rollback", "WAL concurrent writer with coherent old read snapshot"],
+  "statistical_review": {
+    "conditional_null_validity":"passed under explicit conditional-mean and valid-interval assumptions",
+    "positive_conservative_iid_mean_consistency":"passed for the untruncated mathematical recurrence",
+    "finite_cap_consistency_claim":false,
+    "component_weights_sum":"1",
+    "capital_selection":"fixed arithmetic mean; no chosen maximum",
+    "global_risk_owner_enforced_by_local_code":false,
+    "power_dp_interpretation":"exact fixed-subcapital first-passage probabilities, lower bounds for the full mixture"
+  }
+}

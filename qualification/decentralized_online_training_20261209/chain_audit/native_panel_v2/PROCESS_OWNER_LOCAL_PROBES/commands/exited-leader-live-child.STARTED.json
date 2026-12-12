@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-c",
+    "import sys,subprocess,time;p=subprocess.Popen([sys.executable,\"-B\",\"-c\",\"import time;time.sleep(30)\"],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);print(p.pid,flush=True);"
+  ],
+  "cwd": "/workspace/scratch/0910c60e5b05/chain_audit/native_panel_v2/PROCESS_OWNER_LOCAL_PROBES",
+  "own_group_signal_before_leader_reap": true,
+  "process_owner_sha256": "d6bface86c51b1942c561b19f530104522b08efd94439356ca1e3c8b291caeb4",
+  "start_new_session": true,
+  "timeout_seconds": 3
+}

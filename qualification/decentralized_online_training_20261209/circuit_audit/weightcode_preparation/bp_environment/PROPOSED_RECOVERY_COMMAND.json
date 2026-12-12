@@ -1,0 +1,42 @@
+{
+  "schema": "proposed-bounded-cpu-environment-recovery-v1",
+  "host": "desktop",
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-bp-environment-0910-v1/recovery-prep-v1/resume_cpu_environment.py",
+    "d2cd63e1bc0ccd6de2d1d2f3d308ae6b29b864c130ed4511b440f607a0584425"
+  ],
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks/weightcode-bp-environment-0910-v1",
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "timeout_seconds": 1800,
+  "internal_deadline_seconds": 1770,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 8589934592,
+  "nice": 10,
+  "original_partial_bytes": 148897792,
+  "remaining_bytes": 60632698,
+  "total_wheel_bytes": 209530490,
+  "original_partial_sha256": "8844977be95b683066f2e863d24e1ccb427f873c76fd8deace51a98d79e3a96b",
+  "required_full_sha256": "0955c7e3446326293f48af18fad67872fa31dee5a36a87690eb9e5be8b465be3",
+  "source_sha256": "d2cd63e1bc0ccd6de2d1d2f3d308ae6b29b864c130ed4511b440f607a0584425",
+  "source_bytes": 17466,
+  "stdin_files": [
+    "upstream_cpu_dependency_constraints.txt",
+    "CONSTRAINTS_SOURCE.json",
+    "resume_cpu_environment.py"
+  ],
+  "required_order": "After ABBAABBA and finite census have terminated; no overlapping installation/import/model work",
+  "new_result": "/home/qian-qi/HeptaRuntimeTasks/weightcode-bp-environment-0910-v1/resume-001/PREPARATION_RESULT.json",
+  "old_failure_and_partial_immutable": true,
+  "model_forward_calls": 0,
+  "backward_calls": 0,
+  "optimizer_steps": 0,
+  "execution_authorized": false,
+  "executed": false
+}

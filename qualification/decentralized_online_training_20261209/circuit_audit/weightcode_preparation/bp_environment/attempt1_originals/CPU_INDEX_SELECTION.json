@@ -1,0 +1,46 @@
+{
+  "schema": "weightcode-isolated-cpu-environment-v1",
+  "steps": [],
+  "complete": false,
+  "model_forward_calls": 0,
+  "backward_calls": 0,
+  "optimizer_steps": 0,
+  "torch_requested": "2.15.0+cpu",
+  "numpy_requested": "2.3.5",
+  "global_environment_modified": false,
+  "automatic_version_substitution": false,
+  "resources_before": {
+    "cpu.max": "100000 100000",
+    "cpu.stat": "usage_usec 150035\nuser_usec 123384\nsystem_usec 26651\nnice_usec 125000\ncore_sched.force_idle_usec 0\nnr_periods 2\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "memory.max": "8589934592",
+    "memory.current": "22597632",
+    "memory.peak": "22597632",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+  },
+  "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a25a8450c6-e37d-22987.service",
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "executable": "/usr/bin/python3",
+  "load_before": [
+    11.53125,
+    9.4267578125,
+    8.57421875
+  ],
+  "disk_free_before": 353960816640,
+  "candidate_finished_receipt_sha256": "a092912fd2688be68a0ed4ba899f2ef7f3ebf36b34f0d773021f43bc722f4896",
+  "preparation_source_sha256": "083298d31c2cc200c1cfb98f44fb20bcb13a56e71aab1aae8e56839396e4165d",
+  "cpu_index": {
+    "url": "https://download.pytorch.org/whl/cpu/torch/",
+    "final_url": "https://download.pytorch.org/whl/cpu/torch/",
+    "path": "/home/qian-qi/HeptaRuntimeTasks/weightcode-bp-environment-0910-v1/downloads/torch_cpu_index.html",
+    "bytes": 431099,
+    "sha256": "08549058707e669b6128d2efda421c2d6291d914dfb430b3ec6a3c4be247468f",
+    "expected_sha256": null,
+    "wall_s": 36.708114268258214
+  },
+  "exact_cpu_wheel_matches": [
+    {
+      "url": "https://download-r2.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=0955c7e3446326293f48af18fad67872fa31dee5a36a87690eb9e5be8b465be3",
+      "filename": "torch-2.15.0+cpu-cp312-cp312-manylinux_2_28_x86_64.whl"
+    }
+  ]
+}

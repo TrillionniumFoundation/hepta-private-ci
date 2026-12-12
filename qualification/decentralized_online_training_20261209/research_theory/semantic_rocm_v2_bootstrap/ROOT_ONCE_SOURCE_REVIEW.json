@@ -1,0 +1,17 @@
+{
+  "schema": "root-independent-frozen80-once-source-review-v1",
+  "wrapper_sha256": "f567ece5f59696836de09d2c2241c71cf4ba7cab2697b1ed1f51bee0bde735f3",
+  "tests": 26,
+  "passed": true,
+  "model_calls": 0,
+  "native_calls": 0,
+  "real_marker_created": false,
+  "final_bundle_contract_review_pending": true,
+  "scope": "Cooperative fixed samehost namespace; not cross-host/global attestation",
+  "checks": [
+    "same fixed original80 data hash across attempts",
+    "O_EXCL O_NOFOLLOW create; file fsync then parent fsync before run_host",
+    "failed write/fsync, concurrent attempts, post-claim crash and UNKNOWN all fail closed without unlink/reset",
+    "marker bytes checked again after science and archive"
+  ]
+}
