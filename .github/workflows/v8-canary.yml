@@ -368,6 +368,15 @@ jobs:
             target: aarch64-pc-windows-msvc
 
     steps:
+      - name: Enable Git long paths before checkout
+        if: runner.os == 'Windows'
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          git config --global core.longpaths true
+          test "$(git config --get --bool core.longpaths)" = true
+
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
         with:
           persist-credentials: false
