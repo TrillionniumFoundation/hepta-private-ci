@@ -32,13 +32,20 @@ impl Fixture {
             trust.root.verifying_key().to_bytes(),
             std::slice::from_ref(&trust.manifest_bytes),
             "lease:old",
-            1,
+            /*lease_epoch*/ 1,
             NOW + 600,
             NOW,
         )
         .await
         .expect("open owner");
-        let publication = sealed_publication(&trust, &["memory:a"], 1, 1, None, "first");
+        let publication = sealed_publication(
+            &trust,
+            &["memory:a"],
+            /*compact_generation*/ 1,
+            /*checkpoint_generation*/ 1,
+            /*predecessor*/ None,
+            "first",
+        );
         let checkpoint = publication.candidate().checkpoint().checkpoint_digest;
         coordinator
             .publish_verified_checkpoint("first", &publication, NOW + 5, NOW)
@@ -164,12 +171,12 @@ async fn fence_race(operation: Operation, replacement: Replacement) {
             claim_token: String::new(),
         }
     };
-    let next_manifest = fixture.successor(false);
+    let next_manifest = fixture.successor(/*different*/ false);
     let next_publication = sealed_publication(
         &fixture.trust,
         &["memory:a", "memory:b"],
-        1,
-        2,
+        /*compact_generation*/ 1,
+        /*checkpoint_generation*/ 2,
         Some(fixture.checkpoint),
         "second",
     );
@@ -189,7 +196,7 @@ async fn fence_race(operation: Operation, replacement: Replacement) {
             assert_eq!(updated.rows_affected(), 1);
         }
         Replacement::Manifest => {
-            let bytes = fixture.successor(true);
+            let bytes = fixture.successor(/*different*/ true);
             let manifest = VerifiedCompactionTrustRegistryV1::verify(
                 fixture.trust.root.verifying_key().to_bytes(),
                 &bytes,
@@ -445,7 +452,7 @@ async fn replaced_manifest_cannot_extend_the_old_owner_lease() {
     let fixture = Fixture::new().await;
     let mut installer = fixture.coordinator.clone();
     installer
-        .install_successor_manifest(&fixture.successor(false), NOW + 1)
+        .install_successor_manifest(&fixture.successor(/*different*/ false), NOW + 1)
         .await
         .expect("install successor");
     let before: (String, i64, i64) = sqlx::query_as(
@@ -468,17 +475,24 @@ async fn committed_manifest_keeps_stale_snapshot_rejected_until_latest_chain_reo
         fixture.trust.root.verifying_key().to_bytes(),
         std::slice::from_ref(&fixture.trust.manifest_bytes),
         "lease:old",
-        1,
+        /*lease_epoch*/ 1,
         NOW + 600,
         NOW,
     )
     .await
     .expect("open the public coordinator");
-    let publication = sealed_publication(&fixture.trust, &["memory:a"], 1, 1, None, "first");
+    let publication = sealed_publication(
+        &fixture.trust,
+        &["memory:a"],
+        /*compact_generation*/ 1,
+        /*checkpoint_generation*/ 1,
+        /*predecessor*/ None,
+        "first",
+    );
     let checkpoint = publication.candidate().checkpoint();
     let scope = checkpoint.source_snapshot.vector.scope_id.as_str();
     let purpose = checkpoint.source_snapshot.vector.purpose_id.as_str();
-    let successor = fixture.successor(false);
+    let successor = fixture.successor(/*different*/ false);
     let mut installer = stale.clone();
     let committed_digest = installer
         .install_successor_manifest(&successor, NOW + 1)
@@ -522,7 +536,7 @@ async fn committed_manifest_keeps_stale_snapshot_rejected_until_latest_chain_reo
         fixture.trust.root.verifying_key().to_bytes(),
         &[fixture.trust.manifest_bytes.clone(), successor],
         "lease:old",
-        1,
+        /*lease_epoch*/ 1,
         NOW + 600,
         NOW + 2,
     )
@@ -544,7 +558,7 @@ async fn rejected_owner_open_cannot_install_a_successor_manifest() {
     let before = snapshot(&mut fixture.observer.acquire().await.expect("observer")).await;
     let chain = vec![
         fixture.trust.manifest_bytes.clone(),
-        fixture.successor(false),
+        fixture.successor(/*different*/ false),
     ];
     let result = MemoryCheckpointCoordinatorV2::open_with_manifest_chain(
         &fixture.url,
@@ -552,7 +566,7 @@ async fn rejected_owner_open_cannot_install_a_successor_manifest() {
         fixture.trust.root.verifying_key().to_bytes(),
         &chain,
         "other-lease",
-        2,
+        /*lease_epoch*/ 2,
         NOW + 1_200,
         NOW + 1,
     )
@@ -570,7 +584,7 @@ async fn rejected_stale_open_cannot_extend_the_owner_lease() {
     let fixture = Fixture::new().await;
     let mut installer = fixture.coordinator.clone();
     installer
-        .install_successor_manifest(&fixture.successor(false), NOW + 1)
+        .install_successor_manifest(&fixture.successor(/*different*/ false), NOW + 1)
         .await
         .expect("install successor");
     let before: i64 = sqlx::query_scalar(
@@ -586,7 +600,7 @@ async fn rejected_stale_open_cannot_extend_the_owner_lease() {
         fixture.trust.root.verifying_key().to_bytes(),
         std::slice::from_ref(&fixture.trust.manifest_bytes),
         "lease:old",
-        1,
+        /*lease_epoch*/ 1,
         NOW + 1_200,
         NOW + 2,
     )
@@ -612,8 +626,8 @@ async fn rejected_publication_does_not_reserve_its_nonces() {
     let publication = sealed_publication(
         &fixture.trust,
         &["memory:a", "memory:b"],
-        1,
-        2,
+        /*compact_generation*/ 1,
+        /*checkpoint_generation*/ 2,
         Some(fixture.checkpoint),
         "invalid-retention",
     );
@@ -639,8 +653,8 @@ async fn rejected_noncanonical_keys_leave_the_same_publication_retriable() {
         let publication = sealed_publication(
             &fixture.trust,
             &["memory:a", "memory:b"],
-            1,
-            2,
+            /*compact_generation*/ 1,
+            /*checkpoint_generation*/ 2,
             Some(fixture.checkpoint),
             "canonical-retry",
         );
@@ -673,7 +687,7 @@ async fn expired_owner_epoch_cannot_be_revived_but_next_epoch_can_take_over() {
         fixture.trust.root.verifying_key().to_bytes(),
         std::slice::from_ref(&fixture.trust.manifest_bytes),
         "lease:old",
-        1,
+        /*lease_epoch*/ 1,
         NOW + 1_200,
         expired_at,
     )
@@ -688,7 +702,7 @@ async fn expired_owner_epoch_cannot_be_revived_but_next_epoch_can_take_over() {
         fixture.trust.root.verifying_key().to_bytes(),
         std::slice::from_ref(&fixture.trust.manifest_bytes),
         "lease:next",
-        2,
+        /*lease_epoch*/ 2,
         NOW + 1_200,
         expired_at,
     )

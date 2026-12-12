@@ -853,7 +853,11 @@ mod tests {
             .await
             .expect("store");
         let lease = match store
-            .acquire_local_lease("lease:memory-saga", 1, "fence:memory-saga")
+            .acquire_local_lease(
+                "lease:memory-saga",
+                /*generation*/ 1,
+                "fence:memory-saga",
+            )
             .await
             .expect("lease")
         {
@@ -875,7 +879,7 @@ mod tests {
 
     #[tokio::test]
     async fn candidate_saga_applies_once_and_replays_without_double_write() {
-        let (_temp, store, lease) = setup(211).await;
+        let (_temp, store, lease) = setup(/*number*/ 211).await;
         let owner = store.owner_agent_id().clone();
         let access = CognitiveAccess::agent_private(owner);
         let first = lease
@@ -906,7 +910,7 @@ mod tests {
 
     #[tokio::test]
     async fn pending_candidate_can_be_revoked_without_target_write() {
-        let (_temp, store, lease) = setup(212).await;
+        let (_temp, store, lease) = setup(/*number*/ 212).await;
         let candidate = draft();
         let identity = candidate_identity(&lease, &candidate).expect("identity");
         lease
@@ -931,7 +935,7 @@ mod tests {
 
     #[tokio::test]
     async fn queued_target_success_recovery_does_not_append_a_second_revision() {
-        let (_temp, store, lease) = setup(214).await;
+        let (_temp, store, lease) = setup(/*number*/ 214).await;
         let candidate = draft();
         let identity = candidate_identity(&lease, &candidate).expect("identity");
         lease
@@ -969,7 +973,7 @@ mod tests {
 
     #[tokio::test]
     async fn stable_key_conflict_with_different_source_is_rejected_not_adopted() {
-        let (_temp, store, lease) = setup(216).await;
+        let (_temp, store, lease) = setup(/*number*/ 216).await;
         let owner = store.owner_agent_id().clone();
         let access = CognitiveAccess::agent_private(owner);
         let first = lease
@@ -1010,7 +1014,7 @@ mod tests {
 
     #[tokio::test]
     async fn tombstone_target_commit_recovery_after_reopen_is_idempotent() {
-        let (temp, store, lease) = setup(215).await;
+        let (temp, store, lease) = setup(/*number*/ 215).await;
         let owner = store.owner_agent_id().clone();
         let access = CognitiveAccess::agent_private(owner.clone());
         let candidate = lease
@@ -1027,11 +1031,11 @@ mod tests {
         let reason = "privacy erasure after reopen".to_string();
         let identity = tombstone_identity(
             &candidate.candidate_id,
-            1,
+            /*expected_revision*/ 1,
             MemoryCandidateOrigin::ModelProposal,
             &source,
             &reason,
-            101,
+            /*valid_from_unix_seconds*/ 101,
         )
         .expect("tombstone identity");
 
@@ -1050,11 +1054,11 @@ mod tests {
             .tombstone_memory_candidate(
                 &access,
                 &candidate.candidate_id,
-                1,
+                /*expected_revision*/ 1,
                 MemoryCandidateOrigin::ModelProposal,
                 &source,
                 reason.clone(),
-                101,
+                /*valid_from_unix_seconds*/ 101,
             )
             .await
             .expect("target tombstone");
@@ -1070,7 +1074,11 @@ mod tests {
             .await
             .expect("reopen store");
         let reopened = match reopened_store
-            .acquire_local_lease("lease:memory-saga", 1, "fence:memory-saga")
+            .acquire_local_lease(
+                "lease:memory-saga",
+                /*generation*/ 1,
+                "fence:memory-saga",
+            )
             .await
             .expect("replay lease")
         {
@@ -1081,11 +1089,11 @@ mod tests {
             .tombstone_memory_candidate_saga(
                 &CognitiveAccess::agent_private(owner.clone()),
                 &candidate.candidate_id,
-                1,
+                /*expected_revision*/ 1,
                 MemoryCandidateOrigin::ModelProposal,
                 &source,
                 reason,
-                101,
+                /*valid_from_unix_seconds*/ 101,
             )
             .await
             .expect("recover tombstone after reopen");
@@ -1121,7 +1129,7 @@ mod tests {
 
     #[tokio::test]
     async fn queued_tombstone_replay_rejects_source_binding_drift() {
-        let (_temp, store, lease) = setup(218).await;
+        let (_temp, store, lease) = setup(/*number*/ 218).await;
         let owner = store.owner_agent_id().clone();
         let access = CognitiveAccess::agent_private(owner);
         let candidate = lease
@@ -1138,11 +1146,11 @@ mod tests {
         };
         let first_identity = tombstone_identity(
             &candidate.candidate_id,
-            1,
+            /*expected_revision*/ 1,
             MemoryCandidateOrigin::ModelProposal,
             &first_source,
             &reason,
-            101,
+            /*valid_from_unix_seconds*/ 101,
         )
         .expect("first identity");
         lease
@@ -1164,11 +1172,11 @@ mod tests {
         };
         let changed_identity = tombstone_identity(
             &candidate.candidate_id,
-            1,
+            /*expected_revision*/ 1,
             MemoryCandidateOrigin::ModelProposal,
             &changed_source,
             &reason,
-            101,
+            /*valid_from_unix_seconds*/ 101,
         )
         .expect("changed identity");
         assert_eq!(
@@ -1181,11 +1189,11 @@ mod tests {
             .tombstone_memory_candidate_saga(
                 &access,
                 &candidate.candidate_id,
-                1,
+                /*expected_revision*/ 1,
                 MemoryCandidateOrigin::ModelProposal,
                 &changed_source,
                 reason,
-                101,
+                /*valid_from_unix_seconds*/ 101,
             )
             .await;
         assert!(matches!(
@@ -1210,7 +1218,7 @@ mod tests {
 
     #[tokio::test]
     async fn tombstone_saga_is_append_only_and_idempotent() {
-        let (_temp, store, lease) = setup(213).await;
+        let (_temp, store, lease) = setup(/*number*/ 213).await;
         let owner = store.owner_agent_id().clone();
         let access = CognitiveAccess::agent_private(owner);
         let candidate = lease
@@ -1228,11 +1236,11 @@ mod tests {
             .tombstone_memory_candidate_saga(
                 &access,
                 &candidate.candidate_id,
-                1,
+                /*expected_revision*/ 1,
                 MemoryCandidateOrigin::ModelProposal,
                 &source,
                 "privacy erasure".to_string(),
-                101,
+                /*valid_from_unix_seconds*/ 101,
             )
             .await
             .expect("tombstone");
@@ -1241,11 +1249,11 @@ mod tests {
             .tombstone_memory_candidate_saga(
                 &access,
                 &candidate.candidate_id,
-                1,
+                /*expected_revision*/ 1,
                 MemoryCandidateOrigin::ModelProposal,
                 &source,
                 "privacy erasure".to_string(),
-                101,
+                /*valid_from_unix_seconds*/ 101,
             )
             .await
             .expect("tombstone replay");
@@ -1260,7 +1268,7 @@ mod tests {
 
     #[tokio::test]
     async fn tombstone_conflict_with_different_source_is_rejected_not_adopted() {
-        let (_temp, store, lease) = setup(217).await;
+        let (_temp, store, lease) = setup(/*number*/ 217).await;
         let owner = store.owner_agent_id().clone();
         let access = CognitiveAccess::agent_private(owner);
         let candidate = lease
@@ -1279,11 +1287,11 @@ mod tests {
             .tombstone_memory_candidate_saga(
                 &access,
                 &candidate.candidate_id,
-                1,
+                /*expected_revision*/ 1,
                 MemoryCandidateOrigin::ModelProposal,
                 &first_source,
                 reason.clone(),
-                101,
+                /*valid_from_unix_seconds*/ 101,
             )
             .await
             .expect("first tombstone");
@@ -1301,11 +1309,11 @@ mod tests {
             .tombstone_memory_candidate_saga(
                 &access,
                 &candidate.candidate_id,
-                1,
+                /*expected_revision*/ 1,
                 MemoryCandidateOrigin::ModelProposal,
                 &second_source,
                 reason,
-                102,
+                /*valid_from_unix_seconds*/ 102,
             )
             .await
             .expect("conflicting tombstone is explicitly rejected");

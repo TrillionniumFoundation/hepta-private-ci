@@ -25,8 +25,8 @@ fn signal(operation: CellSplitOperationV1) -> CellSplitProposalSignalV1 {
         signal_id: id("signal:cell:1"),
         cell_id: id("cell:1"),
         operation,
-        baseline_generation: generation(7),
-        candidate_generation: generation(8),
+        baseline_generation: generation(/*value*/ 7),
+        candidate_generation: generation(/*value*/ 8),
         predecessor_digest,
         candidate_digest,
         evidence_digest: digest(b"evidence"),
@@ -72,7 +72,7 @@ fn request(operation: CellSplitOperationV1) -> CellSplitPlannerRequestV1 {
         id("evaluator:1"),
         id("reviewer:1"),
         id("operator:1"),
-        generation(7),
+        generation(/*value*/ 7),
         Some(signal(operation)),
     )
 }
@@ -164,7 +164,7 @@ fn planner_rejects_missing_signal_evidence_rollback_and_holdout() {
 #[test]
 fn planner_rejects_stale_generation_and_generator_selection() {
     let mut stale = request(CellSplitOperationV1::Merge);
-    stale.current_generation = generation(6);
+    stale.current_generation = generation(/*value*/ 6);
     assert_eq!(
         plan_cell_split_v1(stale),
         Err(CellSplitPlannerErrorV1::StaleGeneration)

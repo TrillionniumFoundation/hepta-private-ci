@@ -146,7 +146,7 @@ async fn unknown_or_dirty_history_is_not_relabelled() {
         "UPDATE _sqlx_migrations SET checksum = x'00' WHERE version=4",
         "UPDATE _sqlx_migrations SET success=0 WHERE version=5",
     ] {
-        let (pool, _history_home) = historical_pool(true).await;
+        let (pool, _history_home) = historical_pool(/*displaced*/ true).await;
         sqlx::query(mutation)
             .execute(&pool)
             .await
@@ -212,22 +212,22 @@ async fn reopen_persisted_history(displaced: bool, after_rebind: bool) {
 // checksum/restart assertions; one case cannot consume another case's budget.
 #[tokio::test]
 async fn canonical_cut_before_rebind_reopens() {
-    reopen_persisted_history(false, false).await;
+    reopen_persisted_history(/*displaced*/ false, /*after_rebind*/ false).await;
 }
 
 #[tokio::test]
 async fn canonical_cut_after_rebind_reopens() {
-    reopen_persisted_history(false, true).await;
+    reopen_persisted_history(/*displaced*/ false, /*after_rebind*/ true).await;
 }
 
 #[tokio::test]
 async fn displaced_cut_before_rebind_reopens() {
-    reopen_persisted_history(true, false).await;
+    reopen_persisted_history(/*displaced*/ true, /*after_rebind*/ false).await;
 }
 
 #[tokio::test]
 async fn displaced_cut_after_rebind_reopens() {
-    reopen_persisted_history(true, true).await;
+    reopen_persisted_history(/*displaced*/ true, /*after_rebind*/ true).await;
 }
 
 #[tokio::test]
@@ -252,7 +252,7 @@ async fn occupied_relocation_rolls_back_all_history_rebinding() {
 
 #[tokio::test]
 async fn circuit_v20_owner_reopens_without_rewriting_either_checksum() {
-    let (pool, _history_home) = historical_pool(false).await;
+    let (pool, _history_home) = historical_pool(/*displaced*/ false).await;
     let mut connection = pool.acquire().await.expect("legacy connection");
     for migration in MIGRATOR
         .iter()

@@ -11,6 +11,7 @@ mod authbus_ingress;
 mod authbus_trust;
 mod automation;
 mod automation_effect_host;
+mod automation_effect_payload;
 mod automation_recovery;
 mod browser_servo;
 pub mod cell_split_owner;
@@ -24,6 +25,13 @@ mod config;
 mod control;
 mod cross_owner_terminal;
 mod cross_owner_terminal_relation;
+#[cfg(unix)]
+mod dev_memory_owner;
+#[cfg(unix)]
+mod dev_native_record;
+mod dev_native_record_diagnostics;
+#[cfg(unix)]
+mod dev_native_record_host;
 mod error;
 mod event_buffer;
 mod evidence_frontier;
@@ -36,6 +44,15 @@ mod intuition_policy;
 mod intuition_policy_service;
 mod intuition_policy_serving;
 mod lane_b_runtime;
+mod native_memory;
+#[cfg(test)]
+#[path = "native_memory_control_tests.rs"]
+mod native_memory_control_tests;
+mod native_memory_model;
+mod native_memory_process;
+#[cfg(test)]
+mod native_memory_test_support;
+mod native_memory_types;
 mod neuron_runtime;
 #[cfg(feature = "frozen-credit-preview")]
 mod objective_frozen_credit;
@@ -52,6 +69,8 @@ mod prompt_runtime;
 mod qualification_writer;
 mod runtime;
 mod runtime_tasks;
+mod shared_dense_cell;
+mod shared_dense_source;
 mod shared_terminal_cell;
 mod shared_terminal_clock;
 mod shared_terminal_publication;
@@ -70,6 +89,24 @@ pub use hcsn_pen_model::HcsnPenModelErrorV1;
 pub use hcsn_pen_model::HcsnPenModelPredictionV1;
 pub use hcsn_pen_model::HcsnPenPhaseProfileV1;
 pub use hcsn_pen_model::PublishedHcsnPenPhaseModelV1;
+pub use shared_dense_cell::AgentdSharedDenseReplayHostV1;
+pub use shared_dense_cell::SharedDenseCandidateV1;
+pub use shared_dense_cell::SharedDenseCellError;
+pub use shared_dense_cell::SharedDenseModelV1;
+pub use shared_dense_cell::SharedDensePredictionV1;
+pub use shared_dense_cell::SharedDenseTrainingSessionV1;
+pub use shared_dense_cell::SharedDenseUpdateAdmissionV1;
+pub use shared_dense_cell::shared_dense_parameter_scope_v1;
+pub use shared_dense_source::FrozenSharedDenseSourceV1;
+pub use shared_dense_source::SHARED_DENSE_PROJECTION_PROFILE_V1;
+pub use shared_dense_source::SHARED_DENSE_SOURCE_PROFILE_V1;
+pub use shared_dense_source::SharedDenseInputOriginV1;
+pub use shared_dense_source::SharedDenseRowRoleV1;
+pub use shared_dense_source::SharedDenseSampleV1;
+pub use shared_dense_source::SharedDenseSourceDocumentV1;
+pub use shared_dense_source::SharedDenseSourceError;
+pub use shared_dense_source::SharedDenseSourceRowV1;
+pub use shared_dense_source::freeze_shared_dense_source_v1;
 pub use shared_terminal_cell::AgentdSharedReplayHostV1;
 pub use shared_terminal_cell::PublishedSharedTerminalCandidateV1;
 pub use shared_terminal_cell::PublishedSharedTerminalModelV1;
@@ -199,6 +236,14 @@ pub use config::HEPTA_AGENT_HOME_ENV;
 pub use config::HEPTA_AGENT_ID_ENV;
 pub use config::HEPTA_AGENT_RUN_ROOT_ENV;
 pub use config::HEPTA_COGNITIVE_RETRIEVAL_MODE_ENV;
+#[cfg(unix)]
+pub use dev_memory_owner::DevMemoryOwnerStartupV1;
+#[cfg(unix)]
+pub use dev_memory_owner::DevMemoryOwnerStatusV1;
+#[cfg(unix)]
+pub use dev_memory_owner::prepare_dev_memory_current_owner_v1;
+#[cfg(unix)]
+pub use dev_memory_owner::serve_dev_memory_current_owner_v1;
 pub use error::AgentdError;
 pub use evidence_frontier::EvidenceRecoveryFrontierV1;
 pub use evidence_frontier::evidence_recovery_frontier_signing_bytes;
@@ -241,6 +286,11 @@ pub use lane_b_runtime::RunReceipt;
 pub use lane_b_runtime::RunRecovery;
 pub use lane_b_runtime::RunSnapshot;
 pub use lane_b_runtime::RuntimeComposition;
+pub use native_memory::AgentdNativeMemoryCell;
+pub use native_memory_types::NativeMemoryError;
+pub use native_memory_types::NativeMemoryExecutionV1;
+pub use native_memory_types::NativeMemoryModelConfigV1;
+pub use native_memory_types::NativeMemoryPinsV1;
 pub use neuron_runtime::AgentdNeuronOwner;
 pub use objective_input_replay::AgentdObjectiveReplayInputV1;
 pub use objective_input_replay::AgentdStoredObjectiveInputV1;

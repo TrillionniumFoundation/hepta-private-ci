@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.official-testspec-generation-protocol.v1",
+  "purpose": "Invoke the unmodified official generator once for each of the eleven frozen representative rows; never execute generated scripts",
+  "prepared_inputs": {
+    "bytes": 73010,
+    "sha256": "6552af5df1a58bebd80578ae52316176c0db8d9dc08de89447e99bc173d1da2d"
+  },
+  "runtime": {
+    "python": "3.12.8",
+    "machine": "x86_64",
+    "pip": "24.3.1",
+    "os": "ubuntu-24.04"
+  },
+  "budget": {
+    "wall_seconds": 900,
+    "workflow_minutes": 20,
+    "wheel_response_bytes": 100000000,
+    "expected_wheels": 53,
+    "expected_wheel_bytes": 87765809,
+    "http_resource_calls_max": 8,
+    "http_resource_calls_expected": 5,
+    "successful_resource_bytes_max": 65536,
+    "resource_read_bytes_max_including_excess_probe": 65537,
+    "official_function_calls": 11,
+    "retries": 0,
+    "task_executions": 0,
+    "model_executions": 0,
+    "docker_executions": 0
+  },
+  "evidence": {
+    "original_zip_bytes": 4409266,
+    "original_zip_sha256": "980e35cee77b0d96641be30931c70e235971affa4d22989aafe30319ee8a2f9e",
+    "retain_original_wheels": true,
+    "retain_original_generated_scripts": true,
+    "executable_and_loaded_module_identity": true
+  },
+  "cost_scope": "Record each command intent/result, whole driver wall/self CPU and waited child CPU; inner import/function observations are nested and must not be added twice. Checkout/action bootstrap and physical container/remote costs remain outside this function-only scope.",
+  "missing_authority": "No actual workspace patch is produced, no immutable OCI execution is verified, and no physical worker meter is bound. No training, task execution, adoption or payment is admitted."
+}

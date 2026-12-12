@@ -267,8 +267,8 @@ fn one_subject_cannot_select_two_artifacts_in_one_generation() {
 
 #[test]
 fn impossible_local_receipt_invariants_are_rejected() {
-    let revision = must(Revision::new(1));
-    let next_revision = must(Revision::new(2));
+    let revision = must(Revision::new(/*value*/ 1));
+    let next_revision = must(Revision::new(/*value*/ 2));
     let invalid = NduSolverIterationReceipt {
         subject_id: id("agent-a"),
         subject_class: SubjectClass::Agent,

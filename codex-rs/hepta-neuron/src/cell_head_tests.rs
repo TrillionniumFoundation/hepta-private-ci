@@ -60,14 +60,14 @@ fn feature_batch() -> SharedFeatureBatchV1 {
     let values = vec![1, 2, 3];
     let request = SharedEncoderRequestV1 {
         request_id: id("execution:cell-head"),
-        generation: generation(7),
+        generation: generation(/*raw*/ 7),
         encoder_digest: encoder_digest(),
         input_digest: canonical_shared_encoder_input_digest_v1(&values),
         input_features_q24: values,
     };
     let mut owner = must(SharedEncoderOwnerV1::new(
         encoder_digest(),
-        generation(7),
+        generation(/*raw*/ 7),
         FakeDriver {
             output_features: vec![11, 12, 13],
         },
@@ -86,24 +86,24 @@ fn head_for(cell_id: StableId) -> CellHeadV1 {
     let bias = vec![0, 0, 0, 0];
     let digest = canonical_cell_head_digest_v1(
         &cell_id,
-        generation(7),
+        generation(/*raw*/ 7),
         encoder_digest(),
-        3,
-        2,
+        /*input_width*/ 3,
+        /*action_width*/ 2,
         &weights,
         &bias,
-        12,
+        /*abstain_threshold_q24*/ 12,
     );
     must(CellHeadV1::new(
         cell_id,
-        generation(7),
+        generation(/*raw*/ 7),
         encoder_digest(),
         digest,
-        3,
-        2,
+        /*input_width*/ 3,
+        /*action_width*/ 2,
         weights,
         bias,
-        12,
+        /*abstain_threshold_q24*/ 12,
     ))
 }
 
@@ -131,54 +131,54 @@ fn head_definition_is_digest_and_shape_bound() {
     let bias = vec![0; 4];
     let digest = canonical_cell_head_digest_v1(
         &cell_id,
-        generation(7),
+        generation(/*raw*/ 7),
         encoder_digest(),
-        3,
-        2,
+        /*input_width*/ 3,
+        /*action_width*/ 2,
         &weights,
         &bias,
-        0,
+        /*abstain_threshold_q24*/ 0,
     );
 
     assert_eq!(
         CellHeadV1::new(
             cell_id.clone(),
-            generation(7),
+            generation(/*raw*/ 7),
             encoder_digest(),
             Digest32::of_bytes(b"wrong-head"),
-            3,
-            2,
+            /*input_width*/ 3,
+            /*action_width*/ 2,
             weights.clone(),
             bias.clone(),
-            0,
+            /*abstain_threshold_q24*/ 0,
         ),
         Err(CellHeadError::ParameterDigestMismatch)
     );
     assert_eq!(
         CellHeadV1::new(
             cell_id.clone(),
-            generation(7),
+            generation(/*raw*/ 7),
             encoder_digest(),
             digest,
-            3,
-            2,
+            /*input_width*/ 3,
+            /*action_width*/ 2,
             vec![scale],
             bias.clone(),
-            0,
+            /*abstain_threshold_q24*/ 0,
         ),
         Err(CellHeadError::ParameterShapeMismatch)
     );
     assert_eq!(
         CellHeadV1::new(
             cell_id,
-            generation(7),
+            generation(/*raw*/ 7),
             encoder_digest(),
             digest,
-            3,
-            2,
+            /*input_width*/ 3,
+            /*action_width*/ 2,
             weights,
             bias,
-            -1,
+            /*abstain_threshold_q24*/ -1,
         ),
         Err(CellHeadError::ThresholdRangeViolation)
     );
@@ -194,24 +194,24 @@ fn binding_generation_cell_and_width_fences_fail_closed() {
     let bias = vec![0; 4];
     let other_encoder_digest = canonical_cell_head_digest_v1(
         &cell_id,
-        generation(7),
+        generation(/*raw*/ 7),
         other_encoder,
-        3,
-        2,
+        /*input_width*/ 3,
+        /*action_width*/ 2,
         &weights,
         &bias,
-        0,
+        /*abstain_threshold_q24*/ 0,
     );
     let other_encoder_head = must(CellHeadV1::new(
         cell_id.clone(),
-        generation(7),
+        generation(/*raw*/ 7),
         other_encoder,
         other_encoder_digest,
-        3,
-        2,
+        /*input_width*/ 3,
+        /*action_width*/ 2,
         weights.clone(),
         bias.clone(),
-        0,
+        /*abstain_threshold_q24*/ 0,
     ));
     assert_eq!(
         other_encoder_head.evaluate(&batch),
@@ -220,24 +220,24 @@ fn binding_generation_cell_and_width_fences_fail_closed() {
 
     let other_generation_digest = canonical_cell_head_digest_v1(
         &cell_id,
-        generation(8),
+        generation(/*raw*/ 8),
         encoder_digest(),
-        3,
-        2,
+        /*input_width*/ 3,
+        /*action_width*/ 2,
         &weights,
         &bias,
-        0,
+        /*abstain_threshold_q24*/ 0,
     );
     let other_generation_head = must(CellHeadV1::new(
         cell_id.clone(),
-        generation(8),
+        generation(/*raw*/ 8),
         encoder_digest(),
         other_generation_digest,
-        3,
-        2,
+        /*input_width*/ 3,
+        /*action_width*/ 2,
         weights,
         bias.clone(),
-        0,
+        /*abstain_threshold_q24*/ 0,
     ));
     assert_eq!(
         other_generation_head.evaluate(&batch),
@@ -253,24 +253,24 @@ fn binding_generation_cell_and_width_fences_fail_closed() {
     let narrow_weights = vec![0; 4 * 2];
     let narrow_digest = canonical_cell_head_digest_v1(
         &cell_id,
-        generation(7),
+        generation(/*raw*/ 7),
         encoder_digest(),
-        2,
-        2,
+        /*input_width*/ 2,
+        /*action_width*/ 2,
         &narrow_weights,
         &bias,
-        0,
+        /*abstain_threshold_q24*/ 0,
     );
     let narrow_head = must(CellHeadV1::new(
         cell_id,
-        generation(7),
+        generation(/*raw*/ 7),
         encoder_digest(),
         narrow_digest,
-        2,
-        2,
+        /*input_width*/ 2,
+        /*action_width*/ 2,
         narrow_weights,
         bias,
-        0,
+        /*abstain_threshold_q24*/ 0,
     ));
     assert_eq!(
         narrow_head.evaluate(&batch),

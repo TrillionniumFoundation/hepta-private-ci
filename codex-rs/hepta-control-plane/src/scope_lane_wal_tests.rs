@@ -41,9 +41,19 @@ fn envelope(scope: &str, owner: &str, generation_value: u64, suffix: &str) -> Sc
 #[test]
 fn scope_lanes_are_independent_and_fenced() {
     let mut wal = ScopeLaneWalV1::new();
-    let first = envelope("scope-a", "owner-a", 1, "first");
-    let second_scope = envelope("scope-b", "owner-b", 1, "second-scope");
-    let next_generation = envelope("scope-a", "owner-a", 2, "next-generation");
+    let first = envelope("scope-a", "owner-a", /*generation_value*/ 1, "first");
+    let second_scope = envelope(
+        "scope-b",
+        "owner-b",
+        /*generation_value*/ 1,
+        "second-scope",
+    );
+    let next_generation = envelope(
+        "scope-a",
+        "owner-a",
+        /*generation_value*/ 2,
+        "next-generation",
+    );
     let first_receipt = must(wal.append(first.clone()));
     let second_receipt = must(wal.append(second_scope));
     let next_receipt = must(wal.append(next_generation));
@@ -56,12 +66,22 @@ fn scope_lanes_are_independent_and_fenced() {
     assert_eq!(first_receipt.authority.flags().wire_mask(), 0);
     assert_eq!(wal.append(first).expect("idempotent append"), first_receipt);
 
-    let owner_conflict = envelope("scope-a", "owner-b", 3, "owner-conflict");
+    let owner_conflict = envelope(
+        "scope-a",
+        "owner-b",
+        /*generation_value*/ 3,
+        "owner-conflict",
+    );
     assert_eq!(
         wal.append(owner_conflict),
         Err(ScopeLaneWalError::OwnerConflict)
     );
-    let generation_regression = envelope("scope-a", "owner-a", 1, "regression");
+    let generation_regression = envelope(
+        "scope-a",
+        "owner-a",
+        /*generation_value*/ 1,
+        "regression",
+    );
     assert_eq!(
         wal.append(generation_regression),
         Err(ScopeLaneWalError::GenerationRegression)
@@ -71,9 +91,15 @@ fn scope_lanes_are_independent_and_fenced() {
 #[test]
 fn export_reopen_roundtrip_and_bad_frame_rejection() {
     let mut wal = ScopeLaneWalV1::new();
-    must(wal.append(envelope("scope-a", "owner-a", 1, "first")));
-    must(wal.append(envelope("scope-a", "owner-a", 1, "second")));
-    must(wal.append(envelope("scope-b", "owner-b", 1, "other")));
+    must(wal.append(envelope(
+        "scope-a", "owner-a", /*generation_value*/ 1, "first",
+    )));
+    must(wal.append(envelope(
+        "scope-a", "owner-a", /*generation_value*/ 1, "second",
+    )));
+    must(wal.append(envelope(
+        "scope-b", "owner-b", /*generation_value*/ 1, "other",
+    )));
     let bytes = wal.export_bytes();
     let reopened = must(ScopeLaneWalV1::reopen(&bytes));
     assert_eq!(reopened, wal);
@@ -106,9 +132,14 @@ fn export_reopen_roundtrip_and_bad_frame_rejection() {
 fn file_wal_syncs_frames_and_repairs_torn_tail() {
     let directory = must(tempdir());
     let path = directory.path().join("scope-lanes.wal");
-    let first = envelope("scope-a", "owner-a", 1, "first");
-    let second = envelope("scope-a", "owner-a", 1, "second");
-    let third = envelope("scope-a", "owner-a", 1, "after-recovery");
+    let first = envelope("scope-a", "owner-a", /*generation_value*/ 1, "first");
+    let second = envelope("scope-a", "owner-a", /*generation_value*/ 1, "second");
+    let third = envelope(
+        "scope-a",
+        "owner-a",
+        /*generation_value*/ 1,
+        "after-recovery",
+    );
     {
         let mut wal = must(ScopeLaneFileWalV1::open(&path));
         assert_eq!(must(wal.append(first.clone())).sequence, 1);
@@ -151,7 +182,12 @@ fn incremental_scope_lanes_replay_many_distinct_committed_frames() {
         for index in 0..64 {
             let scope = if index % 2 == 0 { "scope-a" } else { "scope-b" };
             let owner = if index % 2 == 0 { "owner-a" } else { "owner-b" };
-            let candidate = envelope(scope, owner, 1, &format!("entry-{index}"));
+            let candidate = envelope(
+                scope,
+                owner,
+                /*generation_value*/ 1,
+                &format!("entry-{index}"),
+            );
             let receipt = must(writer.append(candidate.clone()));
             assert_eq!(receipt.sequence, index / 2 + 1);
             assert_eq!(must(writer.append(candidate)), receipt);
@@ -168,7 +204,7 @@ fn incremental_scope_lanes_replay_many_distinct_committed_frames() {
 fn poisoned_scope_writer_cannot_acknowledge_even_an_old_duplicate() {
     let directory = must(tempdir());
     let path = directory.path().join("poisoned-scope-lanes.wal");
-    let first = envelope("scope-a", "owner-a", 1, "first");
+    let first = envelope("scope-a", "owner-a", /*generation_value*/ 1, "first");
     let mut writer = must(ScopeLaneFileWalV1::open(&path));
     must(writer.append(first.clone()));
     let durable_len = must(std::fs::metadata(&path)).len();
@@ -177,7 +213,9 @@ fn poisoned_scope_writer_cannot_acknowledge_even_an_old_duplicate() {
     // fenced until the locked file is reopened and validated.
     writer.poisoned = true;
     assert_eq!(
-        writer.append(envelope("scope-a", "owner-a", 1, "second")),
+        writer.append(envelope(
+            "scope-a", "owner-a", /*generation_value*/ 1, "second"
+        )),
         Err(ScopeLaneWalError::Poisoned)
     );
     assert_eq!(writer.append(first), Err(ScopeLaneWalError::Poisoned));
@@ -186,7 +224,9 @@ fn poisoned_scope_writer_cannot_acknowledge_even_an_old_duplicate() {
 
     let mut recovered = must(ScopeLaneFileWalV1::open(&path));
     assert_eq!(recovered.wal().record_count(), 1);
-    must(recovered.append(envelope("scope-a", "owner-a", 1, "second")));
+    must(recovered.append(envelope(
+        "scope-a", "owner-a", /*generation_value*/ 1, "second",
+    )));
     assert_eq!(recovered.wal().record_count(), 2);
 }
 
@@ -196,7 +236,9 @@ fn file_wal_repairs_incomplete_length_before_new_commits() {
     let path = directory.path().join("partial-length-scope-lanes.wal");
     {
         let mut writer = must(ScopeLaneFileWalV1::open(&path));
-        must(writer.append(envelope("scope-a", "owner-a", 1, "first")));
+        must(writer.append(envelope(
+            "scope-a", "owner-a", /*generation_value*/ 1, "first",
+        )));
     }
     let committed_len = must(std::fs::metadata(&path)).len();
     {
@@ -210,7 +252,9 @@ fn file_wal_repairs_incomplete_length_before_new_commits() {
     let mut recovered = must(ScopeLaneFileWalV1::open(&path));
     assert_eq!(must(std::fs::metadata(&path)).len(), committed_len);
     assert_eq!(recovered.wal().record_count(), 1);
-    must(recovered.append(envelope("scope-a", "owner-a", 1, "second")));
+    must(recovered.append(envelope(
+        "scope-a", "owner-a", /*generation_value*/ 1, "second",
+    )));
     drop(recovered);
     let reopened = must(ScopeLaneFileWalV1::open(&path));
     assert_eq!(reopened.wal().record_count(), 2);
@@ -258,8 +302,13 @@ fn newly_created_scope_wal_is_owner_only_on_unix() {
 fn torn_tail_recovery_can_append_again_without_overwriting_predecessor() {
     let directory = must(tempdir());
     let path = directory.path().join("scope-lanes-reappend.wal");
-    let first = envelope("scope-a", "owner-a", 1, "first");
-    let second = envelope("scope-a", "owner-a", 1, "after-recovery");
+    let first = envelope("scope-a", "owner-a", /*generation_value*/ 1, "first");
+    let second = envelope(
+        "scope-a",
+        "owner-a",
+        /*generation_value*/ 1,
+        "after-recovery",
+    );
     {
         let mut writer = must(ScopeLaneFileWalV1::open(&path));
         assert_eq!(must(writer.append(first.clone())).sequence, 1);

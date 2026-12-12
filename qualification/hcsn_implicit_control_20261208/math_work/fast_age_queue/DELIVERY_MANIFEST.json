@@ -1,0 +1,60 @@
+{
+  "status": "numpy_qualified_torch_cloud_pending",
+  "files": {
+    "neuron_fast.py": {
+      "sha256": "38cc53f80a0ec3b8b8fbc4272aa076c9363351eca2247ead3ea5d367d41113fc",
+      "bytes": 8729
+    },
+    "qualify_cloud.py": {
+      "sha256": "887ea8fb876972149baf28d2faaa66f501d1a9aec900b1aae34e3ffb810e6d38",
+      "bytes": 13341
+    },
+    "profile_gpu.py": {
+      "sha256": "b2a00f13bdb4b589e744c7d45fef9893f3bf02ba2fbbe37bc92539daa96a1cbd",
+      "bytes": 5251
+    },
+    "PROTOCOL.json": {
+      "sha256": "001b76b1f9d20725bc3dfc8a79e25be25969c474fe86bc3b12d1326705779a4b",
+      "bytes": 4238
+    },
+    "UPSTREAM_MANIFEST.json": {
+      "sha256": "43ed92ca218db1aea893661b43876dab62444d240a1e9a43c186c3f61053677a",
+      "bytes": 599
+    },
+    "upstream/neuron.py": {
+      "sha256": "fb9560c4d7d194a40c99e6728cd5a2f4c9161174c3db0b24dc0d76c30d8ac13c",
+      "bytes": 11247
+    },
+    "upstream/numpy_oracle.py": {
+      "sha256": "57dbe6a76220da09e29e55ca53a071c67cd9d25bff9e0ea447449e6475ede199",
+      "bytes": 13825
+    },
+    "queue_numpy.py": {
+      "sha256": "f2f15e82d300bf96e5568bfd782f5aa16b5c147ab0b4c5548db9abd26299bbfe",
+      "bytes": 4222
+    },
+    "qualify_numpy.py": {
+      "sha256": "c836f4dd679f1ab0c9fb8860d03ff4955afa567efed1623b49ebd5944589f4c7",
+      "bytes": 3157
+    },
+    "NUMPY_RESULTS.json": {
+      "sha256": "903d0271fc639afb547be9133f601a87ab292f3bf9e05610a75e7301a603b31b",
+      "bytes": 25951
+    },
+    "README.zh-CN.md": {
+      "sha256": "d005e17abb806f764818a19e02647e10c7d56446b552560af43902a3aa89e937",
+      "bytes": 10181
+    },
+    "UPLOAD_MANIFEST.json": {
+      "sha256": "79918b7662d682f79d0a8bc141586ffe13f17529c3582267f40a7bfad7fd47e4",
+      "bytes": 1453
+    }
+  },
+  "bundle": {
+    "path": "math_work/fast_age_queue/fast_age_queue_bundle.zip",
+    "sha256": "13047b44251ca2c603145669e79e5190021d6e5941738c8ba974aee129f0683a",
+    "bytes": 32880
+  },
+  "numpy_qualified_sources_match": true,
+  "cloud_entrypoint": "python qualify_cloud.py --device cuda --profile"
+}

@@ -141,7 +141,7 @@ fn independent_signed_evidence_can_issue_accepted_deny_all_certificate() {
     let evidence = evidence();
     let (verifier, producer, evaluator) = signed_pair(&evidence);
     let certificate = must(
-        decide_ndu_convergence_v1(evidence, &producer, &evaluator, &verifier, 50),
+        decide_ndu_convergence_v1(evidence, &producer, &evaluator, &verifier, /*now*/ 50),
         "decision",
     );
     assert_eq!(certificate.decision(), NduConvergenceDecisionV1::Accepted);
@@ -158,7 +158,7 @@ fn spectral_or_residual_failure_rejects_but_missing_support_is_unavailable() {
     let (verifier, producer, evaluator) = signed_pair(&spectral);
     assert_eq!(
         must(
-            decide_ndu_convergence_v1(spectral, &producer, &evaluator, &verifier, 50),
+            decide_ndu_convergence_v1(spectral, &producer, &evaluator, &verifier, /*now*/ 50),
             "decision"
         )
         .decision(),
@@ -170,7 +170,7 @@ fn spectral_or_residual_failure_rejects_but_missing_support_is_unavailable() {
     let (verifier, producer, evaluator) = signed_pair(&missing);
     assert_eq!(
         must(
-            decide_ndu_convergence_v1(missing, &producer, &evaluator, &verifier, 50),
+            decide_ndu_convergence_v1(missing, &producer, &evaluator, &verifier, /*now*/ 50),
             "decision"
         )
         .decision(),
@@ -184,7 +184,7 @@ fn tampered_evaluator_payload_cannot_self_certify() {
     let (verifier, producer, mut evaluator) = signed_pair(&evidence);
     evaluator.payload_digest = digest("tampered");
     assert!(matches!(
-        decide_ndu_convergence_v1(evidence, &producer, &evaluator, &verifier, 50),
+        decide_ndu_convergence_v1(evidence, &producer, &evaluator, &verifier, /*now*/ 50),
         Err(NduConvergenceError::SignedEvidence(
             SignedEvidenceError::PayloadMismatch | SignedEvidenceError::InvalidSignature
         ))

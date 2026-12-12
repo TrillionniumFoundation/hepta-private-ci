@@ -74,7 +74,8 @@ fn state_with(record: RunStartRecordV1) -> (TempDir, ObjectiveHostState) {
         .open(path)
         .expect("journal");
     let mut journal =
-        DurableRunStartJournal::create(file, digest("binding"), 16).expect("create journal");
+        DurableRunStartJournal::create(file, digest("binding"), /*max_records*/ 16)
+            .expect("create journal");
     journal
         .append(Digest32::ZERO, record)
         .expect("append record");
@@ -90,18 +91,30 @@ fn state_with(record: RunStartRecordV1) -> (TempDir, ObjectiveHostState) {
 
 #[test]
 fn durable_authentication_frontier_allows_only_exact_replay() {
-    let first = record("run.1", 7, RunStartObjectiveDispositionV1::Compiled);
+    let first = record(
+        "run.1",
+        /*sequence*/ 7,
+        RunStartObjectiveDispositionV1::Compiled,
+    );
     let (_temp, state) = state_with(first.clone());
     assert!(
         require_replay_admission(&state, &first.authentication, &first.snapshot.run_id).is_ok()
     );
 
-    let other = record("run.2", 7, RunStartObjectiveDispositionV1::Compiled);
+    let other = record(
+        "run.2",
+        /*sequence*/ 7,
+        RunStartObjectiveDispositionV1::Compiled,
+    );
     assert!(
         require_replay_admission(&state, &other.authentication, &other.snapshot.run_id).is_err()
     );
 
-    let newer = record("run.2", 8, RunStartObjectiveDispositionV1::Compiled);
+    let newer = record(
+        "run.2",
+        /*sequence*/ 8,
+        RunStartObjectiveDispositionV1::Compiled,
+    );
     assert!(
         require_replay_admission(&state, &newer.authentication, &newer.snapshot.run_id).is_ok()
     );
@@ -119,16 +132,24 @@ fn runtime_consumes_compiled_record_but_not_explicit_abstain() {
     })
     .expect("coordinator");
 
-    let compiled = record("run.1", 1, RunStartObjectiveDispositionV1::Compiled);
+    let compiled = record(
+        "run.1",
+        /*sequence*/ 1,
+        RunStartObjectiveDispositionV1::Compiled,
+    );
     coordinator
-        .start_revalidated_run_start(1, &compiled)
+        .start_revalidated_run_start(/*now_ms*/ 1, &compiled)
         .expect("compiled run");
     assert!(coordinator.run("run.1").is_some());
 
-    let abstain = record("run.2", 2, RunStartObjectiveDispositionV1::ExplicitAbstain);
+    let abstain = record(
+        "run.2",
+        /*sequence*/ 2,
+        RunStartObjectiveDispositionV1::ExplicitAbstain,
+    );
     assert!(
         coordinator
-            .start_revalidated_run_start(1, &abstain)
+            .start_revalidated_run_start(/*now_ms*/ 1, &abstain)
             .is_err()
     );
     assert!(coordinator.run("run.2").is_none());
@@ -145,10 +166,18 @@ fn legacy_record_without_protocol_identity_is_rejected_at_final_use() {
         max_active_runs: 16,
     })
     .expect("coordinator");
-    let mut legacy = record("run.legacy", 12, RunStartObjectiveDispositionV1::Compiled);
+    let mut legacy = record(
+        "run.legacy",
+        /*sequence*/ 12,
+        RunStartObjectiveDispositionV1::Compiled,
+    );
     legacy.objective_function_v1_digest = Digest32::ZERO;
     legacy.objective_function_v1_bytes.clear();
-    assert!(coordinator.start_revalidated_run_start(1, &legacy).is_err());
+    assert!(
+        coordinator
+            .start_revalidated_run_start(/*now_ms*/ 1, &legacy)
+            .is_err()
+    );
 }
 
 #[cfg(unix)]
@@ -223,10 +252,14 @@ fn recovered_authentication_rejects_revoked_and_stale_owner_trust() {
     };
 
     let now_ms = 10_000;
-    let mut durable = record("run.trust", 21, RunStartObjectiveDispositionV1::Compiled);
+    let mut durable = record(
+        "run.trust",
+        /*sequence*/ 21,
+        RunStartObjectiveDispositionV1::Compiled,
+    );
     let claims = SignedMessageClaims {
         issuer_id: id("issuer.objective"),
-        key_epoch: codex_hepta_types::Generation::new(1).expect("epoch"),
+        key_epoch: codex_hepta_types::Generation::new(/*value*/ 1).expect("epoch"),
         message_id: id("message.run.trust"),
         subject_id: StableId::new(identity.agent_id.as_str()).expect("subject"),
         scope_digest: objective_scope(&identity),
@@ -276,7 +309,8 @@ fn frozen_credit_preview_requires_a_final_admitting_disposition() {
         AgentdIntelligenceAdmittedOutcomeV1::Abstained,
         AgentdIntelligenceAdmittedOutcomeV1::SlowPath,
     ] {
-        let admission = finish_canonical_admission(Ok(outcome), None).expect("development outcome");
+        let admission = finish_canonical_admission(Ok(outcome), /*policy_receipt*/ None)
+            .expect("development outcome");
         assert!(!permits_frozen_credit_preview(admission.disposition()));
     }
     for nonadmitted in ["explicit_abstain", "unknown_future_disposition"] {

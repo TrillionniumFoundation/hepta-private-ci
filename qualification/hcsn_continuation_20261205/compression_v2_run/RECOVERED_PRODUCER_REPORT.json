@@ -1,0 +1,85 @@
+{
+  "recovered_at_utc": "2026-12-05T08:38:29.961602+00:00",
+  "source_arrays_sha256": "4c7f085704dcf7739a7fa673298dc907e9ba3e8156398b782662b8f975165d9c",
+  "recovery_script_sha256": "ff3de242113ed3ccef0431fea1f2c54f797580295391701844da73dc701b241c",
+  "producer_status": "exit 1 after saving complete arrays; report construction failed",
+  "failure": "compress.py line 190: abs(null_residuals) received a Python list",
+  "producer_rerun": false,
+  "new_candidates": 0,
+  "source_unchanged": true,
+  "source_commit": "359b2a2a6b4780c0892a60f4ae981833722ba480",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "checks": {
+    "same_original_table": true,
+    "positive_finite_history": true,
+    "initial_all_ones": true,
+    "final_history_matches": true,
+    "expected_history_shapes": true,
+    "exact202_eliminations": true,
+    "at_most54_active_atoms": true,
+    "at_least_one_active_atom": true,
+    "retained_indices_match": true,
+    "finite_compressed_table": true,
+    "refractory_atom_preserved": true,
+    "retained_slopes_preserved": true,
+    "retained_features_preserved": true,
+    "all202_logged_updates_replay_exactly": true,
+    "batch1_original_timing_complete": true,
+    "batch4096_original_timing_complete": true
+  },
+  "all_recovery_checks_pass": true,
+  "metrics": {
+    "total_atoms": 55,
+    "active_atoms": 54,
+    "elimination_steps": 202,
+    "eta_maximum": 11.192184371149478,
+    "maximum_null_direction_residual": 8.563503096740976e-19,
+    "moment_maximum_absolute_residual": 6.661338147750939e-16,
+    "unit_row_normalization_error": 3.3306690738754696e-16,
+    "maximum_removed_roundoff_weight": 4.440892098500626e-16,
+    "sum_removed_roundoff_weights": 1.2378986724570495e-14,
+    "float_node_maximum_value_difference": 7.771561172376096e-16,
+    "float_node_maximum_derivative_difference": 2.0816681711721685e-16
+  },
+  "timing": [
+    {
+      "batch": 1,
+      "original_observations": 20,
+      "median_seconds_original_compressed": [
+        0.0001469344999804889,
+        0.00013104599997859623
+      ],
+      "paired_original_over_compressed_median": 1.0809621235751004,
+      "paired_ratio_range": [
+        0.6880587487418566,
+        1.6587868657677516
+      ],
+      "source": "raw array from the sole original producer; not retimed"
+    },
+    {
+      "batch": 4096,
+      "original_observations": 20,
+      "median_seconds_original_compressed": [
+        0.03308180049998555,
+        0.005254922499943859
+      ],
+      "paired_original_over_compressed_median": 6.503266921498803,
+      "paired_ratio_range": [
+        1.3564505067906811,
+        11.849450597328136
+      ],
+      "source": "raw array from the sole original producer; not retimed"
+    }
+  ],
+  "lost_unsaved_fields": [
+    "reduction_seconds",
+    "producer_main_seconds_before_results_json",
+    "caught_warning_records"
+  ],
+  "available_whole_process_timing": "producer_END.json includes imports, process startup and failed report construction",
+  "interval_acceptance": "pending the unchanged independent verifier; recovery checks do not establish uniform errors"
+}

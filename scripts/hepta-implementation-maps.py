@@ -684,7 +684,9 @@ def migrate_map(row: dict, module: dict, lanes: dict, source_base: dict) -> dict
         op.setdefault("tests", [])
         source = op.get("sourcePath")
         op["sourcePathExists"] = bool(source and (ROOT / source).is_file())
-        if row.get("mappingSourceIdentityMode") == "exact_blob" and source:
+        if source and (
+            row.get("mappingSourceIdentityMode") == "exact_blob" or "sourceBlob" in op
+        ):
             op["sourceBlob"] = git("rev-parse", f"HEAD:{source}")
         operations.append(op)
     if not operations:
@@ -1419,7 +1421,7 @@ def verify(
                     and not checked_source_path(ROOT, source).is_file()
                 ):
                     raise ValueError(f"missing source: {source}")
-                if mapping_mode == "exact_blob":
+                if mapping_mode == "exact_blob" or "sourceBlob" in op:
                     source_blob = op.get("sourceBlob")
                     if (
                         not source
