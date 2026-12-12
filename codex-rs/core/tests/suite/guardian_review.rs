@@ -761,7 +761,7 @@ async fn guardian_session_is_reused_for_consecutive_tool_reviews_without_prewarm
     .await;
     let mut parent_environments = TurnEnvironmentSelections::new(
         test.config.cwd.clone(),
-        test.codex.environment_selections().await,
+        vec![test.executor_environment().selection().clone()],
     );
     let parent_environment_config = EnvironmentConfig {
         allow_login_shell: test.config.permissions.allow_login_shell,
