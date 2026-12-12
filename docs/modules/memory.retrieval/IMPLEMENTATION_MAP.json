@@ -144,6 +144,29 @@
       "designOperation": "canonical_recall_shadow_adapter",
       "mappingClass": "owner_native",
       "delegatedCallees": []
+    },
+    {
+      "operation": "run_memory_cell_tick",
+      "nativeSymbol": "run_memory_cell_tick",
+      "sourcePath": "codex-rs/hepta-memory-retrieval/src/memory_cell_shadow.rs",
+      "state": "source_implemented_shadow_only_not_product_composed",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-memory-retrieval/src/memory_cell_shadow_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "run_memory_cell_tick",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/generator.rs",
+          "symbol": "build_candidate_union_from_generated"
+        },
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/generator.rs",
+          "symbol": "recall_generated_with_engram"
+        }
+      ]
     }
   ],
   "repositoryControlledGaps": [
