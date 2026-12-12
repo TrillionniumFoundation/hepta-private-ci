@@ -37,6 +37,7 @@ use codex_hepta_types::StableId;
 use ed25519_dalek::Signer;
 #[cfg(unix)]
 use ed25519_dalek::SigningKey;
+use pretty_assertions::assert_eq;
 
 use crate::AgentdPayload;
 use crate::LifecycleSnapshot;
@@ -672,4 +673,68 @@ fn private_owner_trust_refuses_unsupported_platform_ownership() {
         message,
         "AuthBus text: private owner configuration currently requires Unix ownership checks"
     );
+}
+
+#[tokio::test]
+async fn async_generation_observation_retains_fresh_lifecycle_and_local_fences()
+-> anyhow::Result<()> {
+    let (_temp, registry, state) = fixture()?;
+    state.refresh_generation_async().await?;
+    registry.compare_and_transition(
+        &state.identity.agent_id,
+        /*expected_generation*/ 2,
+        AgentLifecycle::Draining,
+    )?;
+    state.refresh_generation_async().await?;
+    let observed = {
+        let runtime = state.runtime.lock().map_err(poisoned_state)?;
+        (
+            runtime.current_generation,
+            runtime.lifecycle,
+            runtime.admission_open,
+        )
+    };
+    assert_eq!(observed, (3, AgentLifecycle::Draining, false));
+    fs::remove_file(state.identity.layout.agent_config())?;
+    assert!(matches!(
+        state.refresh_generation_async().await,
+        Err(AgentdError::GenerationFenced(_))
+    ));
+    assert!(state.is_fenced()?);
+    Ok(())
+}
+
+#[tokio::test]
+async fn delayed_generation_observation_cannot_undo_a_newer_drain() -> anyhow::Result<()> {
+    let (_temp, registry, state) = fixture()?;
+    let prior = registry.load_agent(&state.identity.agent_id)?;
+    registry.compare_and_transition(
+        &state.identity.agent_id,
+        /*expected_generation*/ 2,
+        AgentLifecycle::Draining,
+    )?;
+    state.refresh_generation_async().await?;
+    let before = {
+        let runtime = state.runtime.lock().map_err(poisoned_state)?;
+        (
+            runtime.current_generation,
+            runtime.lifecycle,
+            runtime.admission_open,
+        )
+    };
+    assert!(matches!(
+        state.apply_generation_observation(Ok(prior)),
+        Err(AgentdError::GenerationFenced(_))
+    ));
+    let after = {
+        let runtime = state.runtime.lock().map_err(poisoned_state)?;
+        (
+            runtime.current_generation,
+            runtime.lifecycle,
+            runtime.admission_open,
+        )
+    };
+    assert_eq!(after, before);
+    assert_eq!(after, (3, AgentLifecycle::Draining, false));
+    Ok(())
 }

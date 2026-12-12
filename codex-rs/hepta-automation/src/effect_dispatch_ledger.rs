@@ -94,7 +94,11 @@ impl AutomationStore {
         record_command_id: &str,
         fence: &TaskFlowFence,
         started_at_ms: u64,
+        retained_wire_payload: Option<&[u8]>,
     ) -> Result<EffectDispatchStart, TaskFlowError> {
+        if let Some(wire_payload) = retained_wire_payload {
+            crate::effect_dispatch_wire::validate_retained_wire(payload_digest, wire_payload)?;
+        }
         let mut transaction = self.begin_taskflow_write().await?;
         let step = self
             .verify_taskflow_effect_dispatch_tx(
@@ -138,6 +142,17 @@ impl AutomationStore {
 
         match inserted {
             Ok(_) => {
+                if let Some(wire_payload) = retained_wire_payload {
+                    self.retain_effect_wire_payload_tx(
+                        &mut transaction,
+                        run_id,
+                        step_id,
+                        attempt,
+                        payload_digest,
+                        wire_payload,
+                    )
+                    .await?;
+                }
                 transaction
                     .commit()
                     .await
@@ -726,6 +741,7 @@ mod tests {
                     "legacy-record",
                     &fence,
                     21,
+                    /*retained_wire_payload*/ None,
                 )
                 .await
                 .expect("persist legacy dispatch");
@@ -786,6 +802,7 @@ mod tests {
                 "record-effect",
                 &fence,
                 21,
+                /*retained_wire_payload*/ None,
             )
             .await
             .expect("begin attempt");
