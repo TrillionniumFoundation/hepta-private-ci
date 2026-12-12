@@ -157,6 +157,18 @@ impl VerifiedCompactionSelectionV2 {
     }
 }
 
+// Private evidence for one immutable operation. This contains no payload and
+// cannot be used as a current-source admission or a publication capability.
+pub(super) struct HistoricalOperationIdentityV1 {
+    pub checkpoint_digest: Digest32,
+    pub candidate_digest: Digest32,
+    pub publication_digest: Digest32,
+    pub request_digest: Digest32,
+    pub archive_digest: Digest32,
+    pub root_key_digest: Digest32,
+    pub manifest_digest: Digest32,
+}
+
 /// The only public durable owner for compaction checkpoints.
 ///
 /// `manifest_chain` is ordered oldest to newest. Each manifest is verified
@@ -407,6 +419,132 @@ impl MemoryCheckpointCoordinatorV2 {
             .publication()
             .readmit_current_trust(registry, now_unix_seconds)?;
         Ok(())
+    }
+
+    // This path proves only the original commit's immutable identity. It
+    // deliberately does not produce VerifiedCompactionSelectionV2 or bypass
+    // the current-source validator required by the payload-recovery path.
+    pub(super) async fn verify_historical_operation_tx(
+        &self,
+        connection: &mut SqliteConnection,
+        idempotency_key: &str,
+        checkpoint_digest: Digest32,
+        retain_source_until_unix_seconds: u64,
+    ) -> Result<Option<HistoricalOperationIdentityV1>, CompactionCoordinatorErrorV2> {
+        let Some(selection) = self
+            .store
+            .select_operation_artifact_tx(connection, idempotency_key, checkpoint_digest)
+            .await?
+        else {
+            return Ok(None);
+        };
+        let archive = expand_archive(&selection.proof_image, &selection.payload)?;
+        let archive_registry_digest = registry_digest_from_compact_archive(&selection.proof_image)?;
+        let registry = self
+            .registries
+            .get(&archive_registry_digest.to_string())
+            .ok_or(CompactionCoordinatorErrorV2::Corrupt(
+                "historical signed manifest was not supplied for operation query",
+            ))?;
+        let publication =
+            VerifiedCompactionPublicationV1::reopen(&archive, &selection.payload, registry)?;
+        let checkpoint = publication.candidate().checkpoint();
+        if publication.owner_id().as_str() != self.owner_id()
+            || publication.owner_id().as_str() != selection.owner_id
+            || checkpoint.source_snapshot.vector.scope_id.as_str() != selection.scope_id
+            || checkpoint.source_snapshot.vector.purpose_id.as_str() != selection.purpose_id
+            || checkpoint.generation.get() != selection.generation
+            || checkpoint.checkpoint_digest != selection.checkpoint_digest
+            || checkpoint.predecessor_digest != selection.predecessor_checkpoint_digest
+            || checkpoint.source_snapshot.vector_digest != selection.source_snapshot_digest
+            || checkpoint.source_memory_snapshot_digest != selection.source_memory_snapshot_digest
+            || publication.candidate().candidate_digest() != selection.candidate_digest
+            || checkpoint.payload_digest != selection.payload_digest
+            || publication.proof().proof.proof_digest != selection.proof_digest
+            || selection.checkpoint_image.as_slice()
+                != checkpoint.checkpoint_digest.to_string().as_bytes()
+        {
+            return Err(CompactionCoordinatorErrorV2::Corrupt(
+                "historical operation differs from its immutable checkpoint",
+            ));
+        }
+        // Use the same durable publication constructor as the publish path.
+        // Its digest binds the original owner/key, retention, signed principals,
+        // complete archive/images and acceptance time; it is not a cached
+        // admission/publication string treated as proof.
+        let selector = principal_for(
+            registry,
+            publication.nonce_bindings(),
+            CompactionTrustRoleV1::RetentionSelector,
+        )?;
+        let generator = principal_for(
+            registry,
+            publication.nonce_bindings(),
+            CompactionTrustRoleV1::SemanticGenerator,
+        )?;
+        let tokenizer = principal_for(
+            registry,
+            publication.nonce_bindings(),
+            CompactionTrustRoleV1::Tokenizer,
+        )?;
+        let evaluator = principal_for(
+            registry,
+            publication.nonce_bindings(),
+            CompactionTrustRoleV1::Evaluator,
+        )?;
+        let selection_binding = binding_for(
+            publication.nonce_bindings(),
+            CompactionTrustRoleV1::RetentionSelector,
+        )?;
+        let generation_binding = binding_for(
+            publication.nonce_bindings(),
+            CompactionTrustRoleV1::SemanticGenerator,
+        )?;
+        let images = CompactionArtifactImagesV1 {
+            candidate_image: publication
+                .candidate()
+                .candidate_digest()
+                .to_string()
+                .into_bytes(),
+            evaluation_image: publication
+                .proof()
+                .evaluation_receipt_digest
+                .to_string()
+                .into_bytes(),
+            proof_image: selection.proof_image,
+            checkpoint_image: selection.checkpoint_image,
+        };
+        let bundle = DurableCompactionBundleV1::from_verified(
+            self.owner_id(),
+            idempotency_key,
+            publication.candidate(),
+            publication.proof().clone(),
+            selection_binding.receipt_digest,
+            generation_binding.receipt_digest,
+            DurableCompactionTrustSetV1 {
+                selector: selector.enrollment.clone(),
+                generator: generator.enrollment.clone(),
+                tokenizer: tokenizer.enrollment.clone(),
+                evaluator: evaluator.enrollment.clone(),
+                evaluator_subject_id: evaluator.subject_id.clone(),
+            },
+            images,
+            retain_source_until_unix_seconds,
+        )?;
+        if bundle.publication_digest() != selection.publication_digest {
+            return Err(CompactionCoordinatorErrorV2::Corrupt(
+                "historical operation publication digest does not match its artifact",
+            ));
+        }
+        Ok(Some(HistoricalOperationIdentityV1 {
+            checkpoint_digest: checkpoint.checkpoint_digest,
+            candidate_digest: publication.candidate().candidate_digest(),
+            publication_digest: bundle.publication_digest(),
+            request_digest: publication.request_digest(),
+            archive_digest: publication.archive_digest(),
+            root_key_digest: publication.root_key_digest(),
+            manifest_digest: publication.registry_digest(),
+        }))
     }
 
     fn reconstruct_checkpoint(

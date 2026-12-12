@@ -136,6 +136,10 @@ pub struct DurableCompactionBundleV1 {
 }
 
 impl DurableCompactionBundleV1 {
+    pub(super) fn publication_digest(&self) -> Digest32 {
+        self.publication_digest
+    }
+
     #[allow(clippy::too_many_arguments)]
     pub fn from_verified(
         owner_id: impl Into<String>,
@@ -540,6 +544,58 @@ impl DurableCompactionStoreV1 {
             return Ok(None);
         };
         decode_selection(row, &self.owner_id, scope_id, purpose_id, &active_digest)
+    }
+
+    // Historical operation lookup: the exact immutable candidate/checkpoint
+    // relation is selected in the caller's already-fenced transaction. This
+    // does not select the current usable head or return authority to a caller.
+    pub(super) async fn select_operation_artifact_tx(
+        &self,
+        connection: &mut SqliteConnection,
+        idempotency_key: &str,
+        checkpoint_digest: Digest32,
+    ) -> Result<Option<DurableCompactionSelectionV1>, DurableCompactionError> {
+        validate_text_identity("idempotency key", idempotency_key)?;
+        ensure_digest(checkpoint_digest, "checkpoint")?;
+        let checkpoint_text = checkpoint_digest.to_string();
+        let row = sqlx::query(
+            "SELECT c.scope_id, c.purpose_id, c.generation, c.checkpoint_digest,
+                    c.predecessor_checkpoint_digest, c.source_snapshot_digest,
+                    c.source_memory_snapshot_digest, c.candidate_digest,
+                    c.payload_digest, c.proof_digest, c.publication_digest,
+                    c.checkpoint_image, c.checkpoint_image_digest,
+                    p.payload_bytes, p.payload_bytes_digest,
+                    r.proof_image, r.proof_image_digest
+             FROM compaction_candidates AS q
+             JOIN compaction_checkpoints AS c
+               ON c.owner_id = q.owner_id AND c.candidate_digest = q.candidate_digest
+              AND c.scope_id = q.scope_id AND c.purpose_id = q.purpose_id
+              AND c.generation = q.generation
+             JOIN compaction_payloads AS p
+               ON p.owner_id = c.owner_id AND p.payload_digest = c.payload_digest
+             JOIN compaction_proofs AS r
+               ON r.owner_id = c.owner_id AND r.proof_digest = c.proof_digest
+              AND r.candidate_digest = q.candidate_digest
+             WHERE q.owner_id = ? AND q.idempotency_key = ?
+               AND c.checkpoint_digest = ?",
+        )
+        .bind(&self.owner_id)
+        .bind(idempotency_key)
+        .bind(&checkpoint_text)
+        .fetch_optional(&mut *connection)
+        .await?;
+        let Some(row) = row else {
+            return Ok(None);
+        };
+        let scope_id: String = row.try_get("scope_id")?;
+        let purpose_id: String = row.try_get("purpose_id")?;
+        decode_selection(
+            row,
+            &self.owner_id,
+            &scope_id,
+            &purpose_id,
+            &checkpoint_text,
+        )
     }
 
     pub async fn revoke_checkpoint(
