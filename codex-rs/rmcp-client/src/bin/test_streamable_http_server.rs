@@ -146,6 +146,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
     };
     let actual_bind_addr = listener.local_addr()?;
+    let mut transport_config = StreamableHttpServerConfig::default();
+    if !actual_bind_addr.ip().is_unspecified() {
+        transport_config
+            .allowed_hosts
+            .push(actual_bind_addr.to_string());
+    }
 
     let router = Router::new()
         .route(
@@ -202,7 +208,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             StreamableHttpService::new(
                 || Ok(TestToolServer::new()),
                 Arc::new(LocalSessionManager::default()),
-                StreamableHttpServerConfig::default(),
+                transport_config,
             ),
         )
         .layer(middleware::from_fn_with_state(

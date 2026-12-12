@@ -11,6 +11,7 @@ use codex_config::McpServerConfig;
 use codex_config::McpServerOAuthConfig;
 use codex_config::McpServerTransportConfig;
 use codex_exec_server::CreateDirectoryOptions;
+use codex_exec_server::LOCAL_ENVIRONMENT_ID;
 use codex_features::Feature;
 use codex_protocol::mcp_policy::McpServerIdentity;
 use codex_protocol::mcp_policy::McpServerRequirement;
@@ -20,13 +21,15 @@ use codex_protocol::protocol::AskForApproval;
 use codex_protocol::protocol::EnvironmentConfigState;
 use codex_protocol::protocol::EventMsg;
 use codex_protocol::protocol::ThreadSettingsOverrides;
+use codex_protocol::protocol::TurnEnvironmentSelections;
 use codex_protocol::user_input::UserInput;
 use codex_utils_path_uri::PathUri;
+use core_test_support::PathExt;
 use core_test_support::apps_test_server::AppsTestServer;
 use core_test_support::responses;
 use core_test_support::skip_if_no_network;
 use core_test_support::skip_if_target_windows;
-use core_test_support::test_codex::local_selections;
+use core_test_support::test_codex::local;
 use core_test_support::test_codex::test_codex;
 use core_test_support::test_codex::turn_permission_fields;
 use core_test_support::wait_for_mcp_server;
@@ -53,6 +56,19 @@ const SERVER_URL: &str = "http://mcp-proxy.invalid/api/codex/ps/mcp";
 const DENIED_SERVER_NAME: &str = "denied_mcp";
 const DENIED_SERVER_URL: &str = "http://mcp-proxy.invalid/denied-mcp";
 
+// Keep the harness and selected executor direct while the MCP origin still uses the mock proxy.
+fn no_proxy_for_test_executor() -> Result<String> {
+    let mut no_proxy = codex_network_proxy::DEFAULT_NO_PROXY_VALUE.to_string();
+    if let Ok(exec_server_url) = std::env::var("CODEX_TEST_REMOTE_EXEC_SERVER_URL") {
+        let exec_server_url = Url::parse(&exec_server_url)?;
+        if let Some(host) = exec_server_url.host_str() {
+            no_proxy.push(',');
+            no_proxy.push_str(host);
+        }
+    }
+    Ok(no_proxy)
+}
+
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn local_mcp_startup_and_refresh_use_configured_http_client() -> Result<()> {
     skip_if_no_network!(Ok(()));
@@ -65,12 +81,13 @@ async fn local_mcp_startup_and_refresh_use_configured_http_client() -> Result<()
         for &key in codex_network_proxy::PROXY_ENV_KEYS {
             command.env_remove(key);
         }
+        let no_proxy = no_proxy_for_test_executor()?;
         command
             .env(PROXY_TEST_SUBPROCESS_ENV_VAR, "1")
             .env("HTTP_PROXY", proxy.uri())
             .env("http_proxy", proxy.uri())
-            .env("NO_PROXY", codex_network_proxy::DEFAULT_NO_PROXY_VALUE)
-            .env("no_proxy", codex_network_proxy::DEFAULT_NO_PROXY_VALUE);
+            .env("NO_PROXY", &no_proxy)
+            .env("no_proxy", no_proxy);
 
         let output = command.output().await?;
         let requests = proxy
@@ -240,6 +257,7 @@ async fn skill_mcp_dependency_oauth_uses_configured_http_client() -> Result<()> 
         for &key in codex_network_proxy::PROXY_ENV_KEYS {
             command.env_remove(key);
         }
+        let no_proxy = no_proxy_for_test_executor()?;
         command
             .env(PROXY_TEST_SUBPROCESS_ENV_VAR, "1")
             .env(SKILL_CALLBACK_PORT_ENV_VAR, skill_callback_port.to_string())
@@ -249,8 +267,8 @@ async fn skill_mcp_dependency_oauth_uses_configured_http_client() -> Result<()> 
             )
             .env("HTTP_PROXY", proxy.uri())
             .env("http_proxy", proxy.uri())
-            .env("NO_PROXY", codex_network_proxy::DEFAULT_NO_PROXY_VALUE)
-            .env("no_proxy", codex_network_proxy::DEFAULT_NO_PROXY_VALUE);
+            .env("NO_PROXY", &no_proxy)
+            .env("no_proxy", no_proxy);
 
         let output = command.output().await?;
         let requests = proxy
@@ -333,7 +351,9 @@ async fn skill_mcp_dependency_oauth_uses_configured_http_client() -> Result<()> 
             .await?;
             Ok(())
         });
-    let fixture = builder.build_with_auto_env(&responses_server).await?;
+    let fixture = builder
+        .build_with_remote_and_local_env(&responses_server)
+        .await?;
     responses::mount_sse_once(
         &responses_server,
         responses::sse(vec![
@@ -357,8 +377,16 @@ async fn skill_mcp_dependency_oauth_uses_configured_http_client() -> Result<()> 
         });
     let (sandbox_policy, permission_profile) =
         turn_permission_fields(PermissionProfile::Disabled, fixture.config.cwd.as_path());
-    let mut environments = local_selections(fixture.config.cwd.clone());
-    environments.environments[0].config = EnvironmentConfigState::Ready(EnvironmentConfig {
+    let mut selected_environments = fixture.codex.environment_selections().await;
+    if !selected_environments
+        .iter()
+        .any(|environment| environment.environment_id == LOCAL_ENVIRONMENT_ID)
+    {
+        selected_environments.push(local(fixture.cwd.path().abs()));
+    }
+    let mut environments =
+        TurnEnvironmentSelections::new(fixture.config.cwd.clone(), selected_environments);
+    let owner_policy = EnvironmentConfig {
         allow_login_shell: fixture.config.permissions.allow_login_shell,
         permission_profile: PermissionProfileSnapshot::legacy(PermissionProfile::Disabled),
         shell_environment_policy: Default::default(),
@@ -376,7 +404,11 @@ async fn skill_mcp_dependency_oauth_uses_configured_http_client() -> Result<()> 
         }),
         network_policy: None,
         selected_capability_roots: Vec::new(),
-    });
+    };
+    // Skill dependency installation creates controller-local MCP servers.
+    for environment in &mut environments.environments {
+        environment.config = EnvironmentConfigState::Ready(owner_policy.clone());
+    }
     fixture
         .codex
         .start_or_steer_turn(

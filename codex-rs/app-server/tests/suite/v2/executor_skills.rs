@@ -17,6 +17,13 @@ use codex_app_server_protocol::TurnStartParams;
 use codex_app_server_protocol::UserInput;
 use codex_app_server_protocol::WarningNotification;
 use codex_exec_server::CreateDirectoryOptions;
+use codex_exec_server::FileSystemSandboxContext;
+use codex_protocol::models::PermissionProfile;
+use codex_protocol::permissions::FileSystemAccessMode;
+use codex_protocol::permissions::FileSystemPath;
+use codex_protocol::permissions::FileSystemSandboxEntry;
+use codex_protocol::permissions::FileSystemSandboxPolicy;
+use codex_protocol::permissions::NetworkSandboxPolicy;
 use codex_utils_path_uri::PathUri;
 use core_test_support::responses;
 use core_test_support::skip_if_remote;
@@ -61,7 +68,7 @@ async fn explicit_executor_skill_can_read_referenced_file() -> Result<()> {
 }
 
 #[tokio::test]
-async fn restricted_executor_skill_can_read_permitted_reference() -> Result<()> {
+async fn restricted_executor_skill_reference_read_respects_executor_capability() -> Result<()> {
     exercise_executor_skill(ExecutorSkillScenario::RestrictedPermittedReference).await
 }
 
@@ -168,6 +175,15 @@ stream_max_retries = 0
         .build()
         .await?;
     let auto_env = app_server.auto_env()?;
+    // Remote bounded authorized reads require the executor's advertised stable-handle RPC.
+    let remote_authorized_read_unsupported = restricted
+        && auto_env.environment().is_remote()
+        && !auto_env
+            .environment()
+            .info()
+            .await?
+            .capabilities
+            .stable_handle_authorized_read;
     let environment_id = auto_env.selection().environment_id.clone();
     let plugin_dir = auto_env.selection().cwd.join("plugin")?;
     let manifest_dir = plugin_dir.join(".codex-plugin")?;
@@ -231,6 +247,34 @@ stream_max_retries = 0
             Default::default(), /*sandbox*/ None,
         ),
     )?;
+    if remote_authorized_read_unsupported {
+        let sandbox = FileSystemSandboxContext::from_permission_profile_with_cwd(
+            PermissionProfile::from_runtime_permissions(
+                &FileSystemSandboxPolicy::restricted(vec![FileSystemSandboxEntry {
+                    path: FileSystemPath::Path {
+                        path: auto_env.selection().cwd.clone(),
+                    },
+                    access: FileSystemAccessMode::Write,
+                    missing_path_behavior: None,
+                }]),
+                NetworkSandboxPolicy::Restricted,
+            ),
+            auto_env.selection().cwd.clone(),
+        );
+        let error = file_system
+            .read_file_bounded_authorized(
+                &reference_path,
+                &sandbox,
+                reference_size + REFERENCE_MARKER.len() + 1,
+            )
+            .await
+            .expect_err("an executor without stable-handle reads must reject this operation");
+        assert_eq!(error.kind(), std::io::ErrorKind::Unsupported);
+        assert_eq!(
+            error.to_string(),
+            "remote exec-server does not support stable-handle authorized reads"
+        );
+    }
     #[cfg(unix)]
     if scenario == ExecutorSkillScenario::RestrictedDeniedReference {
         let external_reference_dir = codex_home.path().join("external-reference");
@@ -594,6 +638,11 @@ stream_max_retries = 0
             .function_call_output_text("approved-reference")
             .expect("approved skill reference output");
         assert!(approved_reference_output.contains(REFERENCE_MARKER));
+        return Ok(());
+    }
+    if remote_authorized_read_unsupported {
+        assert!(reference_output_text.contains("failed to read skill resource"));
+        assert!(!reference_output_text.contains(REFERENCE_MARKER));
         return Ok(());
     }
     let reference_output = serde_json::from_str::<serde_json::Value>(&reference_output_text)?;
