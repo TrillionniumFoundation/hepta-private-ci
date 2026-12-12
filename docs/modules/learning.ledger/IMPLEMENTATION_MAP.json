@@ -310,10 +310,40 @@
       "authority": "none",
       "sourcePathExists": true,
       "sourceBlob": "f90f44ecc679680e4ae11fa9f17943b50ff24d4f"
+    },
+    {
+      "operation": "historical_decision_receipt",
+      "designOperation": "historical_decision_receipt",
+      "nativeSymbol": "LedgerWriter::historical_decision_receipt",
+      "sourcePath": "codex-rs/hepta-learning-ledger/src/historical_append.rs",
+      "mappingClass": "owner_native",
+      "state": "source_implemented_retained_fact_observation_not_current_admission",
+      "authority": "none",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs",
+        "codex-rs/hepta-agentd/src/intelligence_learning_host_tests.rs"
+      ],
+      "sourceSemantics": "Compares the exact original signed event and predecessor against the existing verified ledger/witness; distinguishes acknowledged from committed-unacknowledged. No append, witness advance, new authority or current eligibility is inferred."
+    },
+    {
+      "operation": "historical_outcome_receipt",
+      "designOperation": "historical_outcome_receipt",
+      "nativeSymbol": "LedgerWriter::historical_outcome_receipt",
+      "sourcePath": "codex-rs/hepta-learning-ledger/src/historical_append.rs",
+      "mappingClass": "owner_native",
+      "state": "source_implemented_retained_fact_observation_not_current_admission",
+      "authority": "none",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs",
+        "codex-rs/hepta-agentd/src/intelligence_learning_host_tests.rs"
+      ],
+      "sourceSemantics": "Compares the exact original signed event and predecessor against the existing verified ledger/witness; distinguishes acknowledged from committed-unacknowledged. No append, witness advance, new authority or current eligibility is inferred."
     }
   ],
   "repositoryControlledGaps": [
-    "Bind the durable run-start owner to the authenticated canonical objective/product producer and current-trust Agentd consumer; raw retained records are not self-authenticating current evidence.",
+    "The configured Agentd path now retains complete original RunStart provenance and uses current-trust admission; raw retained records remain non-authorizing. Default provider provisioning and selected live-host composition are still outside this source mapping.",
     "Keep restart recovery non-redispatchable after possible external dispatch and reconcile terminal observations through the existing execution owner.",
     "Run exact-head and deterministic synthetic-merge tests before changing the claim boundary."
   ],
@@ -390,6 +420,12 @@
       "state": "source_composed_authenticated_terminal_closure_live_daemon_binding_pending",
       "sourcePath": "codex-rs/hepta-intelligence/src/outcome_credit_v2.rs",
       "nativeSymbol": "append_outcome_credit_v2"
+    },
+    {
+      "state": "source_composed_explicit_configured_policy_decision_default_provider_absent",
+      "sourcePath": "codex-rs/hepta-agentd/src/intelligence_policy_recording.rs",
+      "nativeSymbol": "AgentdIntelligenceLearningHostV1::record_policy_decision",
+      "sourceSemantics": "Uses the same writer as the inference sink; rechecks current prepared proof and original RunStart admission after waiting. The durable outbox is recording/recovery state, not a second ledger writer."
     }
   ],
   "crossLaneRepositoryDependencies": [

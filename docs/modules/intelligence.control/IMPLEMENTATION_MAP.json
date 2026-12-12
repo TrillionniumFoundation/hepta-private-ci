@@ -142,7 +142,10 @@
       "tests": [
         "codex-rs/hepta-intelligence/src/canonical_tests.rs",
         "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
-        "codex-rs/hepta-intelligence/src/canonical_continuation_tests.rs"
+        "codex-rs/hepta-intelligence/src/canonical_continuation_tests.rs",
+        "codex-rs/hepta-agentd/src/intelligence_run_start_tests.rs",
+        "codex-rs/hepta-agentd/src/intelligence_product_deadline_tests.rs",
+        "codex-rs/hepta-agentd/src/intuition_policy_recording_tests.rs"
       ],
       "sourcePathExists": true,
       "sourceBlob": "91a5172d41ccb264aaaadb3875d64cc8a82ede9f"
@@ -755,7 +758,8 @@
       "caller": "AgentdState::start_canonical_intelligence",
       "sourcePath": "codex-rs/hepta-agentd/src/state.rs",
       "state": "daemon_objective_ingress_freezes_exact_prepared_run_and_context",
-      "entrypoint": "start_canonical_intelligence"
+      "entrypoint": "start_canonical_intelligence",
+      "sourceSemantics": "Authenticates complete original RunStart provenance and current owner evidence, retains the same absolute and monotonic deadlines through waits, records a configured Decision via the shared writer, then admits the exact original run. Configuration does not install a default provider or grant authority."
     },
     {
       "caller": "AppServerModelDriver::run_intelligence",
@@ -769,12 +773,22 @@
     "controlProtocolSource": "codex-rs/hepta-agent-protocol/src/lib.rs",
     "physicalTurnSource": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
     "currentnessSource": "signed Agentd intelligence authority manifest",
-    "currentnessVerifier": "IntelligenceAuthorityVerifierV1"
+    "currentnessVerifier": "IntelligenceAuthorityVerifierV1",
+    "historicalProductClosureMigration": {
+      "originalTip": "944725dfb656e8240a855f81c63ec56a3f5fa1ea",
+      "guideSection": "Historical product-closure migration",
+      "disposition": "intentional_semantic_replacement_not_concrete_api_compatibility",
+      "invocationRegistry": "Host-owned provider and complete current proof replace the unused volatile consume-before-validation registry; default provider remains absent.",
+      "profile": "Actual configured runner/provider and product-ready Production host replace six-field presence checks; explicit Development/Test behavior remains.",
+      "generationOwner": "Current daemon State/Fleet/AuthBus/trust checks replace the old second mutable generation owner in the generic coordinator.",
+      "outcomeRegistry": "Signed durable native-terminal ownership replaces the unused volatile registry; original register/take/counter APIs are not retained.",
+      "ciPolicy": "Current dependency/reverse-consumer/full-fallback gates are not the old unconditional all-features and deny-all-warnings policy."
+    }
   },
   "repositoryControlledGaps": [
     "Provision a host-owned AgentdIntelligenceInvocationProviderV1 through AgentdConfig::with_intelligence_invocation_provider. config.rs defaults this provider to None and main.rs installs only the optional runner. The existing source route is state_control.rs::ObjectiveStart -> objective_runtime.rs::submit -> state.rs::start_canonical_intelligence -> intelligence_product_runner.rs::prepare_for_run_start; it does not establish default CLI execution or production qualification.",
-    "Complete durable product Decision/Outcome append and process-loss reconciliation, then exercise the daemon-prepared binding through the physical App Server caller; the authenticated ObjectiveStart-to-canonical-run route is now source-wired.",
-    "Make ambiguous Decision/Outcome append recovery survive Agentd process loss; PendingIntelligenceLedgerAppendV1 is currently only an in-memory replay object.",
+    "The configured policy Decision route has a durable exact outbox on the sole writer; qualify the complete selected daemon/App Server composition and independent native-terminal Outcome path without replacing their owners.",
+    "Recovery retains acknowledged, known-committed and physically unknown facts separately; a recovered digest or history receipt cannot recreate missing prepared authority. A complete current context is required before any retry.",
     "Obtain current exact-head and deterministic synthetic-merge green receipts for this candidate; prior candidate receipts are provenance only.",
     "Run the real Agentd/App Server intelligence-bound product E2E, including turn/start lost-ack, dependency outage, restart and revocation races.",
     "Qualify target-host hard resource termination; the pure in-process cognition worker discards late results but spawn_blocking cannot terminate a running blocking stage."

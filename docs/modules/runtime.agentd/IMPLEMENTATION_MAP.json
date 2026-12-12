@@ -88,9 +88,24 @@
           "path": "codex-rs/hepta-agentd/src/lane_b_runtime_tests.rs",
           "kind": "durable_run_start_projection",
           "command": "just test -p codex-hepta-agentd --lib"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/intelligence_run_start_tests.rs",
+          "kind": "complete_original_run_start_binding",
+          "command": "just test -p codex-hepta-agentd --lib"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/intelligence_product_deadline_tests.rs",
+          "kind": "non_resettable_remaining_budget",
+          "command": "just test -p codex-hepta-agentd --lib"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/intuition_policy_recording_tests.rs",
+          "kind": "configured_signed_recording",
+          "command": "just test -p codex-hepta-agentd --lib"
         }
       ],
-      "sourceSemantics": "Projects only a product-revalidated durable RunStartRecordV1 into the sole daemon coordinator. request_digest is admitted_source_digest; body/artifact/authority/generation/fence/deadline are exact durable fields. ExplicitAbstain never enters runtime admission. Authentication/currentness remains a caller precondition.",
+      "sourceSemantics": "Projects only the exact product-revalidated original durable RunStartRecordV1 into the sole daemon coordinator. The shared projection preserves request/body/artifact/authority/generation/fence/deadline fields. The configured State caller authenticates full framed provenance and checks current authority plus the original microsecond deadline and retained non-resettable Instant after waiting; projection alone grants no authority. ExplicitAbstain never enters admission.",
       "operation": "admit_revalidated_run_start",
       "nativeSymbol": "pub(crate) fn start_revalidated_run_start(",
       "sourcePath": "codex-rs/hepta-agentd/src/lane_b_runtime.rs",
@@ -283,11 +298,45 @@
       "buildTarget": "codex-hepta-agentd",
       "sourceSemantics": "Purpose-scoped same-host candidate table consumer; revalidates exact Memory owner/revision, frozen ledger and artifact eligibility before use; no production selection authority.",
       "sourceBlob": "3928e0539087f9e958ffcd1b9bbc51fbeac48d35"
+    },
+    {
+      "operation": "record_configured_policy_decision",
+      "designOperation": "record_configured_policy_decision",
+      "nativeSymbol": "AgentdIntelligenceLearningHostV1::record_policy_decision",
+      "sourcePath": "codex-rs/hepta-agentd/src/intelligence_policy_recording.rs",
+      "mappingClass": "owner_native",
+      "state": "source_implemented_explicit_configuration_default_provider_absent",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+          "symbol": "LedgerWriter"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/intuition_policy_recording_tests.rs",
+        "codex-rs/hepta-agentd/src/intelligence_learning_host_tests.rs"
+      ],
+      "sourceSemantics": "Locks outbox then the sole existing writer; full prepared proof and fresh admission are checked under that writer. Known committed and physically unknown facts remain distinct. Observation-only recovery cannot append without the missing proof."
+    },
+    {
+      "operation": "advertise_configured_canonical_capability",
+      "designOperation": "advertise_configured_canonical_capability",
+      "nativeSymbol": "canonical_intelligence_enabled",
+      "sourcePath": "codex-rs/hepta-agentd/src/state.rs",
+      "mappingClass": "owner_native",
+      "state": "source_implemented_configuration_readiness_only",
+      "authority": "none",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-agentd/src/intuition_policy_capability_tests.rs"
+      ],
+      "sourceSemantics": "The actual response requires the runner/provider pair and the existing serving-profile host predicate. Missing or legacy Production host does not advertise; explicit Development/Test compatibility remains. This is configuration readiness, not current request admission."
     }
   ],
   "repositoryControlledGaps": [
     "Compose the canonical caller through runtime.codex so physical turn start/interrupt and terminal observations are real invocation edges rather than design-only delegated targets.",
-    "Bind current AuthBus/trust revalidation to the durable RunStartRecordV1 before start_revalidated_run_start; raw journal records are not current authentication evidence. Post-dispatch recovery remains Indeterminate and non-redispatchable.",
+    "The configured State path binds full original durable RunStart provenance and current trust before admission; selected-host activation and end-to-end qualification remain separate. Raw journal records are not current authority, and post-dispatch recovery remains non-redispatchable.",
     "Compose AgentdNeuronOwner into the daemon-owned run lifecycle once the canonical runtime.agentd coordinator line converges, with selected-artifact/current inference.control/witness dependencies constructed by the registered owner composition rather than an ambient singleton."
   ],
   "externalEvidenceGates": [
