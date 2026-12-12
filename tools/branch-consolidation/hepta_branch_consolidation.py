@@ -64,7 +64,7 @@ def preservation_reason(root: Path, name: str, sha: str, preserved: set[str]) ->
         return "explicit_preservation"
     if "hia" in name.casefold():
         return "hia_branch_name"
-    entries = git(root, "ls-tree", "--name-only", "-z", sha).stdout.split("\0")
+    entries = git(root, "ls-tree", "-r", "-t", "--name-only", "-z", sha).stdout.split("\0")
     if any("hia" in entry.casefold() or entry.casefold().endswith((".hepta", ".hia"))
            for entry in entries):
         return "hia_source_tree"

@@ -371,6 +371,45 @@ class RetirementTests(unittest.TestCase):
         tool.apply_retirement(self.root, self.out, digest)
         self.assertEqual(tool.remote_heads(self.root)["codex/platform-work"], expected)
 
+    def test_nested_hia_source_is_preserved_with_legacy_plan_rows(self):
+        base = tool.remote_heads(self.root)["main"]
+        expected = {}
+        for index, relative in enumerate((
+            "src/program.hia",
+            "runtime/native/program.HePtA",
+            "src/HIA/program.rs",
+            "native.hepta/program.rs",
+            "runtime/custom.hepta/module.rs",
+        )):
+            name = f"codex/platform-work-{index}"
+            tool.git(self.root, "switch", "-c", name, base)
+            path = self.root / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("native source fixture\n")
+            tool.git(self.root, "add", ".")
+            tool.git(self.root, "commit", "-m", "nested native source")
+            tool.git(self.root, "push", "origin", name)
+            expected[name] = tool.remote_heads(self.root)[name]
+            tool.git(self.root, "switch", "main")
+            tool.git(self.root, "merge", "--no-edit", name)
+        tool.git(self.root, "push", "origin", "main")
+
+        plan, _ = self.prepare()
+        for row in plan["branches"]:
+            if row["branch"] in expected:
+                self.assertEqual(row["disposition"], "keep_preserved")
+                self.assertEqual(row["preservationReason"], "hia_source_tree")
+                self.assertTrue(row["ancestorOfMain"])
+                # Apply must also recheck plans made before recursive detection.
+                row["disposition"] = "eligible_merged"
+                row.pop("preservationReason")
+        plan_path = self.out / "plan.json"
+        plan_path.write_text(json.dumps(plan))
+        receipt = tool.apply_retirement(self.root, self.out, tool.sha256(plan_path))
+        after = tool.remote_heads(self.root)
+        self.assertEqual({name: after.get(name) for name in expected}, expected)
+        self.assertEqual(receipt["branchesDeleted"], ["merged"])
+
     def test_explicit_preservation_is_bound_to_the_plan(self):
         plan = tool.plan_retirement(self.root, self.out, preserve_branches=("merged",))
         self.assertEqual(plan["preserveBranches"], ["merged"])
