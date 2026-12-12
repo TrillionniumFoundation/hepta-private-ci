@@ -341,7 +341,7 @@ impl<C: NativeMemoryContextAuthorityV1 + 'static> AgentdNativeMemoryShadowOwner<
                 let anchor = state.runtime.current_anchor().map_err(reject)?;
                 let features = query_features(&query.key.question()?).map_err(reject)?;
                 let input = NeuronTickInputV1 {
-                    tick_id: query.request_id.clone(),
+                    tick_id: query.request_id,
                     subject_id: current.subject_id.clone(),
                     logical_sequence: anchor.map_or(1, |a| a.sequence.saturating_add(1)),
                     monotonic_time_micros: current.monotonic_time_micros,
