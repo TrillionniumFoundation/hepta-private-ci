@@ -47,18 +47,18 @@ pub(crate) struct NativeMemoryLifecycle {
     receiver: Mutex<Option<mpsc::Receiver<Work>>>,
 }
 
-pub(super) struct WorkPermit {
+pub(crate) struct WorkPermit {
     permit: Option<OwnedSemaphorePermit>,
     state: Arc<LifecycleState>,
     in_flight: bool,
 }
 
 impl WorkPermit {
-    pub(super) fn begin_admission(&mut self) {
+    pub(crate) fn begin_admission(&mut self) {
         self.in_flight = true;
     }
 
-    pub(super) fn completed(&mut self) {
+    pub(crate) fn completed(&mut self) {
         self.in_flight = false;
     }
 }
@@ -77,7 +77,7 @@ impl Drop for WorkPermit {
 }
 
 impl NativeMemoryLifecycle {
-    pub(super) fn new(cancellation: CancellationToken) -> Self {
+    pub(crate) fn new(cancellation: CancellationToken) -> Self {
         let (sender, receiver) = mpsc::channel(/*buffer*/ 1);
         Self {
             state: Arc::new(LifecycleState {
@@ -93,7 +93,7 @@ impl NativeMemoryLifecycle {
         }
     }
 
-    pub(super) fn acquire(&self) -> Result<WorkPermit, NativeMemoryError> {
+    pub(crate) fn acquire(&self) -> Result<WorkPermit, NativeMemoryError> {
         if !self.state.attached.load(Ordering::SeqCst) || self.state.cancellation.is_cancelled() {
             return Err(NativeMemoryError::Rejected(
                 "native owner is not serving".to_string(),
@@ -111,7 +111,7 @@ impl NativeMemoryLifecycle {
         })
     }
 
-    pub(super) fn submit<F>(&self, permit: WorkPermit, future: F) -> Result<(), NativeMemoryError>
+    pub(crate) fn submit<F>(&self, permit: WorkPermit, future: F) -> Result<(), NativeMemoryError>
     where
         F: Future<Output = Result<(), AgentdError>> + Send + 'static,
     {

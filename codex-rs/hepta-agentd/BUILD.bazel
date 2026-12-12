@@ -32,6 +32,10 @@ codex_rust_crate(
     integration_test_timeout = "long",
     # Real Agentd tests bind Unix sockets under the launcher's short macOS temp root.
     integration_test_use_workspace_launcher = True,
+    test_data_extra = [
+        "//scripts/memory_cell_native:native_tick_contract.py",
+        "//scripts/memory_cell_native:native_tick_interop.py",
+    ],
     unit_test_dependency_replacements = _UNIT_TEST_DEPENDENCIES,
     windows_unit_test_namespaces = ["prompt_runtime::tests::"],
 )
@@ -83,6 +87,10 @@ rust_test(
     name = "hepta-agentd-cognitive-write-qualification-test-bin",
     crate = ":hepta-agentd-cognitive-write-qualification-lib",
     crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
+    data = [
+        "//scripts/memory_cell_native:native_tick_contract.py",
+        "//scripts/memory_cell_native:native_tick_interop.py",
+    ],
     rustc_flags = WINDOWS_RUSTC_LINK_FLAGS + [
         "--remap-path-prefix=../codex-rs=",
         "--remap-path-prefix=codex-rs=",
