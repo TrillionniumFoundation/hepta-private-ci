@@ -2371,3 +2371,6 @@ fn finish_release_drain(
     control.set_exit(agent_id);
     assert_eq!(supervisor.tick(now), TickReport::default());
 }
+
+#[path = "signed_upgrade_admission_tests.rs"]
+mod signed_upgrade_admission_tests;
