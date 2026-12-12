@@ -31,7 +31,7 @@ pub(super) fn prepare_output(
         u32::try_from(rounded_up).map_err(|_| NeuronRuntimeError::Arithmetic)?;
     Ok(NeuronShadowOutputV1 {
         tick_id: input.tick_id.clone(),
-        input_digest: receipt.input_digest,
+        input_digest: input.semantic_digest()?,
         checkpoint_before: receipt.checkpoint_before,
         checkpoint_after: receipt.checkpoint_after,
         activation_digest: checkpoint.activation_digest(),
