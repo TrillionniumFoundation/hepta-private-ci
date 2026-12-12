@@ -637,7 +637,9 @@ impl AgentdState {
     }
 
     pub(crate) fn canonical_intelligence_enabled(&self) -> bool {
-        self.intelligence_product.get().is_some() && self.intelligence_invocation.get().is_some()
+        self.intelligence_product.get().is_some()
+            && self.intelligence_invocation.get().is_some()
+            && self.require_intuition_host_configuration().is_ok()
     }
 
     pub(crate) fn require_intuition_host_configuration(&self) -> Result<(), AgentdError> {

@@ -745,3 +745,6 @@ fn generator_signature_for_unbound_snapshot_is_rejected_without_rewriting_it() -
     assert_eq!(rows[0]["state"], serde_json::json!("prepared"));
     Ok(())
 }
+
+#[path = "intuition_policy_capability_tests.rs"]
+mod capability_tests;
