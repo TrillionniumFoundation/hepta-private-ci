@@ -671,6 +671,8 @@ inherits = "test"
 opt-level = 0
 
 [patch.crates-io]
+# Preserve typed Windows OS errors for strict TLS classification.
+native-tls = { path = "third_party/native-tls-0.2.14-source-chain" }
 # Avoid loading bcrypt.dll inside the restricted Windows filesystem helper.
 getrandom = { path = "third_party/getrandom-0.2.17" }
 serde-saphyr = { path = "third_party/serde-saphyr-2.0.0" }
