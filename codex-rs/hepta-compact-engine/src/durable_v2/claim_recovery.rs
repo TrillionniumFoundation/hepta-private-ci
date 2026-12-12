@@ -152,7 +152,152 @@ pub(super) async fn migrate(
     if invalid_protocol {
         return Err(corrupt("unknown durable outbox claim protocol"));
     }
+    migrate_event_scoped_tokens(transaction).await?;
     sqlx::raw_sql(include_str!("claim_recovery_schema.sql"))
+        .execute(&mut *transaction)
+        .await?;
+    Ok(())
+}
+
+/// The public compatibility API has always scoped a claim token to an event.
+/// The historical V3 owner-wide UNIQUE also covered completed leases and
+/// rejected the next independent event when callers reused their token.
+/// Rebuild only that known table shape, without changing any stored claim.
+async fn migrate_event_scoped_tokens(
+    transaction: &mut SqliteConnection,
+) -> Result<(), DurableCompactionError> {
+    let indexes = sqlx::query(
+        "SELECT name, origin, \"unique\" AS is_unique, partial
+         FROM pragma_index_list('compaction_outbox_claim_leases_v3')",
+    )
+    .fetch_all(&mut *transaction)
+    .await?;
+    let mut legacy_token_unique = false;
+    let mut unsupported_index = false;
+    for index in indexes {
+        let name: String = index.try_get("name")?;
+        let origin: String = index.try_get("origin")?;
+        if origin == "pk" {
+            continue;
+        }
+        if origin == "u" && index.try_get::<i64, _>("is_unique")? == 1 {
+            let columns: Vec<String> =
+                sqlx::query_scalar("SELECT name FROM pragma_index_info(?) ORDER BY seqno")
+                    .bind(&name)
+                    .fetch_all(&mut *transaction)
+                    .await?;
+            if columns == ["owner_id", "claim_token_digest"] {
+                legacy_token_unique = true;
+            } else {
+                unsupported_index = true;
+            }
+        } else if name == "compaction_outbox_claim_deadline_v3"
+            && origin == "c"
+            && index.try_get::<i64, _>("is_unique")? == 0
+            && index.try_get::<i64, _>("partial")? == 0
+        {
+            let columns: Vec<(String, i64, String)> = sqlx::query_as(
+                "SELECT name, \"desc\", coll FROM pragma_index_xinfo(?)
+                 WHERE key = 1 ORDER BY seqno",
+            )
+            .bind(&name)
+            .fetch_all(&mut *transaction)
+            .await?;
+            let expected = [
+                "owner_id",
+                "state",
+                "claim_deadline_unix_seconds",
+                "event_id",
+            ];
+            if columns.len() != expected.len()
+                || columns
+                    .iter()
+                    .zip(expected)
+                    .any(|((name, descending, collation), expected)| {
+                        name != expected || *descending != 0 || collation != "BINARY"
+                    })
+            {
+                unsupported_index = true;
+            }
+        } else {
+            unsupported_index = true;
+        }
+    }
+    if !legacy_token_unique {
+        return Ok(());
+    }
+    if unsupported_index {
+        return Err(corrupt("unknown index on legacy outbox claim leases"));
+    }
+    // SQLite removes IF NOT EXISTS and the final statement terminator from
+    // sqlite_schema.sql. Normalize only our immutable expected DDL; compare
+    // the actual SQL byte-for-byte so unknown CHECK/FK/collation rules are
+    // never silently discarded by the table rebuild.
+    let expected_ddl = include_str!("claim_lease_legacy_v3_fixture.sql")
+        .trim()
+        .strip_prefix("CREATE TABLE IF NOT EXISTS ")
+        .and_then(|ddl| ddl.strip_suffix(';'))
+        .ok_or_else(|| corrupt("invalid embedded legacy claim schema"))?;
+    let expected_ddl = format!("CREATE TABLE {expected_ddl}");
+    let actual_ddl: String = sqlx::query_scalar(
+        "SELECT sql FROM sqlite_schema
+         WHERE type = 'table' AND name = 'compaction_outbox_claim_leases_v3'",
+    )
+    .fetch_one(&mut *transaction)
+    .await?;
+    if actual_ddl != expected_ddl {
+        return Err(corrupt("unknown legacy outbox claim table SQL"));
+    }
+    let columns = sqlx::query(
+        "SELECT name, type, \"notnull\" AS required, dflt_value, pk, hidden
+         FROM pragma_table_xinfo('compaction_outbox_claim_leases_v3') ORDER BY cid",
+    )
+    .fetch_all(&mut *transaction)
+    .await?;
+    let expected = [
+        ("owner_id", "TEXT", 1, 1),
+        ("event_id", "TEXT", 1, 2),
+        ("worker_id", "TEXT", 1, 0),
+        ("claim_token_digest", "TEXT", 1, 0),
+        ("lease_epoch", "INTEGER", 1, 0),
+        ("claim_deadline_unix_seconds", "INTEGER", 1, 0),
+        ("claimed_at_unix_seconds", "INTEGER", 1, 0),
+        ("completed_at_unix_seconds", "INTEGER", 0, 0),
+        ("state", "TEXT", 1, 0),
+    ];
+    if columns.len() != expected.len() {
+        return Err(corrupt("unknown legacy outbox claim lease columns"));
+    }
+    for (column, (name, kind, required, primary)) in columns.iter().zip(expected) {
+        if column.try_get::<String, _>("name")? != name
+            || column.try_get::<String, _>("type")? != kind
+            || column.try_get::<i64, _>("required")? != required
+            || column.try_get::<i64, _>("pk")? != primary
+            || column.try_get::<i64, _>("hidden")? != 0
+            || column.try_get::<Option<String>, _>("dflt_value")?.is_some()
+        {
+            return Err(corrupt("unknown legacy outbox claim lease definition"));
+        }
+    }
+    let dependent_schema: bool = sqlx::query_scalar(
+        "SELECT EXISTS(
+            SELECT 1 FROM sqlite_schema
+            WHERE type = 'trigger' AND tbl_name = 'compaction_outbox_claim_leases_v3'
+         ) OR EXISTS(
+            SELECT 1 FROM sqlite_schema AS schema
+            JOIN pragma_foreign_key_list(schema.name) AS dependency
+            WHERE schema.type = 'table'
+              AND dependency.\"table\" = 'compaction_outbox_claim_leases_v3'
+         )",
+    )
+    .fetch_one(&mut *transaction)
+    .await?;
+    if dependent_schema {
+        return Err(corrupt(
+            "unknown dependent schema on legacy outbox claim leases",
+        ));
+    }
+    sqlx::raw_sql(include_str!("claim_token_scope_migration.sql"))
         .execute(&mut *transaction)
         .await?;
     Ok(())

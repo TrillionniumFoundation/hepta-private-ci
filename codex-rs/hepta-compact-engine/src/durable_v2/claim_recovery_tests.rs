@@ -105,7 +105,7 @@ impl Fixture {
             let publication = sealed_publication(
                 &trust,
                 records,
-                /*compact_generation*/ 1,
+                u64::try_from(index.max(1)).expect("bounded source generation"),
                 u64::try_from(index + 1).expect("bounded generation"),
                 predecessor,
                 &format!("claim-publication-{index}"),
@@ -817,4 +817,387 @@ async fn preexisting_v3_schema_never_relabels_a_missing_lease_as_legacy_authorit
             .await
             .is_err()
     );
+}
+
+#[tokio::test]
+async fn compatibility_tokens_are_scoped_to_events_and_completed_history_is_unchanged() {
+    let fixture = Fixture::new(/*count*/ 3).await;
+    let first = fixture
+        .coordinator
+        .claim_next_outbox(NOW, "shared-token")
+        .await
+        .expect("first event")
+        .expect("pending event");
+    let second = fixture
+        .coordinator
+        .claim_next_outbox(NOW, "shared-token")
+        .await
+        .expect("same token on another active event")
+        .expect("second pending event");
+    assert_ne!(first.event_id, second.event_id);
+    let first_active = fixture.snapshot(first.event_id).await;
+    let second_active = fixture.snapshot(second.event_id).await;
+
+    let mut mismatched = first.clone();
+    mismatched.event_id = second.event_id;
+    assert!(
+        fixture
+            .coordinator
+            .complete_outbox(&mismatched, NOW + 1)
+            .await
+            .is_err()
+    );
+    assert_eq!(fixture.snapshot(first.event_id).await, first_active);
+    assert_eq!(fixture.snapshot(second.event_id).await, second_active);
+
+    fixture
+        .coordinator
+        .complete_outbox(&first, NOW + 1)
+        .await
+        .expect("complete first");
+    let first_completed = fixture.snapshot(first.event_id).await;
+    let third = fixture
+        .coordinator
+        .claim_next_outbox(NOW + 2, "shared-token")
+        .await
+        .expect("reuse after completion")
+        .expect("third pending event");
+    assert_ne!(third.event_id, first.event_id);
+    assert_ne!(third.event_id, second.event_id);
+    fixture
+        .coordinator
+        .complete_outbox(&second, NOW + 3)
+        .await
+        .expect("complete second");
+    fixture
+        .coordinator
+        .complete_outbox(&third, NOW + 4)
+        .await
+        .expect("complete third");
+    assert_eq!(fixture.snapshot(first.event_id).await, first_completed);
+    for event_id in [first.event_id, second.event_id, third.event_id] {
+        let image = fixture.snapshot(event_id).await;
+        assert_eq!(image.0.5, "delivered");
+        assert_eq!(image.1.expect("retained lease history").6, "completed");
+    }
+    assert!(
+        fixture
+            .coordinator
+            .complete_outbox(&first, NOW + 5)
+            .await
+            .is_err()
+    );
+    assert_eq!(fixture.snapshot(first.event_id).await, first_completed);
+}
+
+#[tokio::test]
+async fn same_token_reclaim_still_rejects_the_previous_event_attempt() {
+    let fixture = Fixture::new(/*count*/ 1).await;
+    let old = fixture
+        .coordinator
+        .claim_next_outbox(NOW, "reused-token")
+        .await
+        .expect("initial claim")
+        .expect("pending event");
+    assert_eq!(
+        fixture
+            .coordinator
+            .reconcile_claims(NOW + 300)
+            .await
+            .expect("original equality expiry"),
+        1
+    );
+    let current = fixture
+        .coordinator
+        .claim_next_outbox(NOW + 300, "reused-token")
+        .await
+        .expect("new attempt")
+        .expect("requeued event");
+    assert_eq!(current.event_id, old.event_id);
+    assert_eq!(current.claim_token, old.claim_token);
+    assert_eq!(old.attempt_count, 1);
+    assert_eq!(current.attempt_count, 2);
+    let before = fixture.snapshot(current.event_id).await;
+    assert!(
+        fixture
+            .coordinator
+            .complete_outbox(&old, NOW + 301)
+            .await
+            .is_err()
+    );
+    assert_eq!(fixture.snapshot(current.event_id).await, before);
+    fixture
+        .coordinator
+        .complete_outbox(&current, NOW + 301)
+        .await
+        .expect("current full attempt");
+}
+
+type OriginalTokenScopeEvent = (
+    String,
+    String,
+    String,
+    Vec<u8>,
+    String,
+    String,
+    i64,
+    Option<String>,
+    i64,
+    i64,
+    Option<i64>,
+    Option<String>,
+);
+type OriginalTokenScopeLease = (
+    String,
+    String,
+    String,
+    String,
+    i64,
+    i64,
+    i64,
+    Option<i64>,
+    String,
+);
+
+async fn original_token_scope_images(
+    pool: &sqlx::SqlitePool,
+) -> (Vec<OriginalTokenScopeEvent>, Vec<OriginalTokenScopeLease>) {
+    let events = sqlx::query_as(
+        "SELECT event_id, publication_digest, event_kind, payload, payload_digest,
+                state, attempt_count, claim_token, next_attempt_at_unix_seconds,
+                created_at_unix_seconds, delivered_at_unix_seconds, terminal_error_digest
+         FROM compaction_outbox ORDER BY owner_id, event_id",
+    )
+    .fetch_all(pool)
+    .await
+    .expect("all original outbox values");
+    let leases = sqlx::query_as(
+        "SELECT owner_id, event_id, worker_id, claim_token_digest, lease_epoch,
+                claim_deadline_unix_seconds, claimed_at_unix_seconds,
+                completed_at_unix_seconds, state
+         FROM compaction_outbox_claim_leases_v3 ORDER BY owner_id, event_id",
+    )
+    .fetch_all(pool)
+    .await
+    .expect("all original lease values");
+    (events, leases)
+}
+
+#[tokio::test]
+async fn original_v3_token_constraint_migrates_without_rewriting_claim_history() {
+    let directory = TempDir::new().expect("private old-schema database");
+    let url = format!(
+        "sqlite://{}",
+        directory.path().join("old-token-scope.db").display()
+    );
+    let owner = StableId::new("agent:claims:original-token-scope").expect("owner");
+    let trust = ProductTrustFixture::new(&owner);
+    let pool = codex_state::SqliteConfig::open_durable_evidence_url(&url)
+        .await
+        .expect("private original pool");
+    let mut transaction = pool
+        .begin_with("BEGIN IMMEDIATE")
+        .await
+        .expect("original transaction");
+    sqlx::raw_sql(include_str!("compaction_schema.sql"))
+        .execute(&mut *transaction)
+        .await
+        .expect("original outbox schema");
+    sqlx::raw_sql(include_str!("claim_lease_legacy_v3_fixture.sql"))
+        .execute(&mut *transaction)
+        .await
+        .expect("exact original V3 table");
+    sqlx::raw_sql(
+        "CREATE INDEX compaction_outbox_claim_deadline_v3
+           ON compaction_outbox_claim_leases_v3(
+               owner_id, state, claim_deadline_unix_seconds, event_id
+           );
+         CREATE TRIGGER compaction_outbox_active_claim_guard_v3
+         BEFORE UPDATE OF state, claim_token ON compaction_outbox
+         WHEN OLD.state = 'claimed' AND NEW.state = 'pending'
+          AND EXISTS (
+              SELECT 1 FROM compaction_outbox_claim_leases_v3 AS lease
+              WHERE lease.owner_id = OLD.owner_id AND lease.event_id = OLD.event_id
+                AND lease.state = 'claimed'
+          )
+         BEGIN
+             SELECT RAISE(IGNORE);
+         END;",
+    )
+    .execute(&mut *transaction)
+    .await
+    .expect("original index and reset guard");
+    let mut ids = Vec::new();
+    for label in ["completed", "live", "pending"] {
+        let publication = Digest32::of_bytes(label.as_bytes());
+        super::super::insert_outbox_raw(
+            &mut transaction,
+            owner.as_str(),
+            &publication.to_string(),
+            "checkpoint-published",
+            label.as_bytes().to_vec(),
+            NOW - 2,
+        )
+        .await
+        .expect("original durable event");
+        ids.push(super::super::outbox_event_id(
+            publication,
+            "checkpoint-published",
+        ));
+    }
+    for (index, token, state, completed_at) in [
+        (
+            0,
+            "historically-reused",
+            "completed",
+            Some(i64::try_from(NOW - 1).expect("time")),
+        ),
+        (1, "live-token", "claimed", None),
+    ] {
+        sqlx::query(
+            "UPDATE compaction_outbox SET state = ?, attempt_count = 1, claim_token = ?,
+                    delivered_at_unix_seconds = ? WHERE owner_id = ? AND event_id = ?",
+        )
+        .bind(if completed_at.is_some() {
+            "delivered"
+        } else {
+            "claimed"
+        })
+        .bind(if completed_at.is_some() {
+            None
+        } else {
+            Some(token)
+        })
+        .bind(completed_at)
+        .bind(owner.as_str())
+        .bind(ids[index].to_string())
+        .execute(&mut *transaction)
+        .await
+        .expect("original event state");
+        sqlx::query(
+            "INSERT INTO compaction_outbox_claim_leases_v3
+             (owner_id, event_id, worker_id, claim_token_digest, lease_epoch,
+              claim_deadline_unix_seconds, claimed_at_unix_seconds, completed_at_unix_seconds, state)
+             VALUES (?, ?, 'legacy-product-worker', ?, 1, ?, ?, ?, ?)",
+        ).bind(owner.as_str()).bind(ids[index].to_string())
+            .bind(Digest32::of_bytes(token.as_bytes()).to_string())
+            .bind(i64::try_from(NOW + 300).expect("original deadline"))
+            .bind(i64::try_from(NOW - 2).expect("original claim time"))
+            .bind(completed_at).bind(state)
+            .execute(&mut *transaction).await.expect("original lease state");
+    }
+    transaction.commit().await.expect("persist original rows");
+    let before = original_token_scope_images(&pool).await;
+    pool.close().await;
+
+    let coordinator = MemoryCheckpointCoordinatorV2::open(
+        &url,
+        owner.as_str(),
+        trust.root.verifying_key().to_bytes(),
+        &trust.manifest_bytes,
+        "lease:original-token-scope",
+        /*lease_epoch*/ 1,
+        OWNER_EXPIRES,
+        NOW,
+    )
+    .await
+    .expect("transactional token-scope migration");
+    let store = DurableCompactionStoreV1::open(&url, owner.as_str())
+        .await
+        .expect("observe");
+    assert_eq!(original_token_scope_images(&store.pool).await, before);
+    let versioned: Vec<(String, i64)> = sqlx::query_as(
+        "SELECT event_id, claim_protocol_version FROM compaction_outbox WHERE owner_id = ?",
+    )
+    .bind(owner.as_str())
+    .fetch_all(&store.pool)
+    .await
+    .expect("protocol markers");
+    for (index, id) in ids.iter().enumerate() {
+        assert_eq!(
+            versioned
+                .iter()
+                .find(|(event, _)| event == &id.to_string())
+                .expect("original event remains")
+                .1,
+            if index < 2 { 3 } else { 1 }
+        );
+    }
+    let repeated = DurableCompactionStoreV1::open(&url, owner.as_str())
+        .await
+        .expect("idempotent migration");
+    assert_eq!(original_token_scope_images(&repeated.pool).await, before);
+    let claimed = coordinator
+        .claim_next_outbox(NOW, "historically-reused")
+        .await
+        .expect("token belongs to another event")
+        .expect("third pending event");
+    assert_eq!(claimed.event_id, ids[2]);
+    coordinator
+        .complete_outbox(&claimed, NOW + 1)
+        .await
+        .expect("complete new event");
+    let after = original_token_scope_images(&store.pool).await;
+    for old_lease in &before.1 {
+        assert!(
+            after.1.contains(old_lease),
+            "old claim and historical times remain exact"
+        );
+    }
+    for id in &ids[..2] {
+        let before_event = before
+            .0
+            .iter()
+            .find(|event| event.0 == id.to_string())
+            .expect("old event");
+        assert!(
+            after.0.contains(before_event),
+            "other original event values remain exact"
+        );
+    }
+}
+
+#[tokio::test]
+async fn unknown_legacy_claim_schema_is_rejected_without_partial_migration() {
+    let directory = TempDir::new().expect("private unsupported-schema fixture");
+    let url = format!(
+        "sqlite://{}",
+        directory.path().join("unknown-claim-schema.db").display()
+    );
+    let pool = codex_state::SqliteConfig::open_durable_evidence_url(&url)
+        .await
+        .expect("private pool");
+    let mut transaction = pool
+        .begin_with("BEGIN IMMEDIATE")
+        .await
+        .expect("schema transaction");
+    sqlx::raw_sql(include_str!("compaction_schema.sql"))
+        .execute(&mut *transaction)
+        .await
+        .expect("original outbox");
+    sqlx::raw_sql(include_str!("claim_lease_legacy_v3_fixture.sql"))
+        .execute(&mut *transaction)
+        .await
+        .expect("original lease table");
+    sqlx::query("ALTER TABLE compaction_outbox_claim_leases_v3 ADD COLUMN unreviewed TEXT")
+        .execute(&mut *transaction)
+        .await
+        .expect("explicit unsupported schema fixture");
+    transaction.commit().await.expect("persist fixture");
+    let before: Vec<(String, String)> =
+        sqlx::query_as("SELECT name, sql FROM sqlite_schema WHERE sql IS NOT NULL ORDER BY name")
+            .fetch_all(&pool)
+            .await
+            .expect("original schema");
+    assert!(
+        DurableCompactionStoreV1::open(&url, "agent:unknown-schema")
+            .await
+            .is_err()
+    );
+    let after: Vec<(String, String)> =
+        sqlx::query_as("SELECT name, sql FROM sqlite_schema WHERE sql IS NOT NULL ORDER BY name")
+            .fetch_all(&pool)
+            .await
+            .expect("schema after refusal");
+    assert_eq!(after, before);
 }

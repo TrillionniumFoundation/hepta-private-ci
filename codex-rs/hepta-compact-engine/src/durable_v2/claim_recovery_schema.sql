@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS compaction_outbox_claim_leases_v3 (
     completed_at_unix_seconds INTEGER,
     state TEXT NOT NULL CHECK (state IN ('claimed', 'completed', 'abandoned', 'quarantined')),
     PRIMARY KEY (owner_id, event_id),
-    UNIQUE (owner_id, claim_token_digest),
+    -- Tokens are scoped by this event key; full lease identity is checked on completion.
     FOREIGN KEY (owner_id, event_id)
       REFERENCES compaction_outbox(owner_id, event_id) ON DELETE RESTRICT
 ) WITHOUT ROWID;
