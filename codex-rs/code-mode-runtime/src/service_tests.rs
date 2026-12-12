@@ -1,6 +1,6 @@
 use std::sync::Arc;
-use std::sync::atomic::AtomicBool;
-use std::sync::atomic::Ordering;
+use std::sync::Condvar;
+use std::sync::Mutex;
 use std::time::Duration;
 
 use super::CellId;
@@ -74,8 +74,8 @@ async fn execute_waits_for_nested_tool_during_yield_grace() {
     wait_until_tool_started(&delegate).await;
     tokio::time::advance(Duration::from_millis(10_500)).await;
     delegate.release_tool();
-    wait_until_finished(&response).await;
-    let response = response.await.unwrap().unwrap();
+    let response = wait_until_finished(response).await;
+    let response = response.unwrap().unwrap();
 
     assert_eq!(
         response,
@@ -114,9 +114,9 @@ async fn execute_and_wait_clamp_yield_grace_without_stopping_the_cell() {
     tokio::time::advance(Duration::from_millis(9_999)).await;
     assert!(!initial_response.is_finished());
     tokio::time::advance(Duration::from_millis(/*millis*/ 1)).await;
-    wait_until_finished(&initial_response).await;
+    let initial_response = wait_until_finished(initial_response).await;
     assert_eq!(
-        initial_response.await.unwrap().unwrap(),
+        initial_response.unwrap().unwrap(),
         RuntimeResponse::Yielded {
             cell_id: cell_id("1"),
             content_items: Vec::new(),
@@ -132,9 +132,9 @@ async fn execute_and_wait_clamp_yield_grace_without_stopping_the_cell() {
     let wait_response = tokio::spawn(wait_response);
     tokio::task::yield_now().await;
     tokio::time::advance(Duration::from_secs(/*secs*/ 10)).await;
-    wait_until_finished(&wait_response).await;
+    let wait_response = wait_until_finished(wait_response).await;
     assert_eq!(
-        wait_response.await.unwrap().unwrap(),
+        wait_response.unwrap().unwrap(),
         WaitOutcome::LiveCell(RuntimeResponse::Yielded {
             cell_id: cell_id("1"),
             content_items: Vec::new(),
@@ -149,9 +149,9 @@ async fn execute_and_wait_clamp_yield_grace_without_stopping_the_cell() {
         })
         .await;
     let completion = tokio::spawn(completion);
-    wait_until_finished(&completion).await;
+    let completion = wait_until_finished(completion).await;
     assert_eq!(
-        completion.await.unwrap().unwrap(),
+        completion.unwrap().unwrap(),
         WaitOutcome::LiveCell(RuntimeResponse::Result {
             cell_id: cell_id("1"),
             content_items: vec![FunctionCallOutputContentItem::InputText {
@@ -192,8 +192,8 @@ async fn wait_waits_for_nested_tool_during_yield_grace() {
     tokio::task::yield_now().await;
     tokio::time::advance(Duration::from_millis(10_500)).await;
     delegate.release_tool();
-    wait_until_finished(&response).await;
-    let response = response.await.unwrap();
+    let response = wait_until_finished(response).await;
+    let response = response.unwrap();
 
     assert_eq!(
         response.unwrap(),
@@ -237,10 +237,10 @@ async fn zero_yield_limit_is_immediate_and_scoped_to_its_session() {
     let limited_response = tokio::spawn(limited_started.initial_response());
     wait_until_tool_started(&zero_delegate).await;
     wait_until_tool_started(&limited_delegate).await;
-    wait_until_finished(&zero_response).await;
+    let zero_response = wait_until_finished(zero_response).await;
     assert!(!limited_response.is_finished());
     assert_eq!(
-        zero_response.await.unwrap().unwrap(),
+        zero_response.unwrap().unwrap(),
         RuntimeResponse::Yielded {
             cell_id: cell_id("1"),
             content_items: Vec::new(),
@@ -254,9 +254,9 @@ async fn zero_yield_limit_is_immediate_and_scoped_to_its_session() {
         })
         .await;
     let zero_wait = tokio::spawn(zero_wait);
-    wait_until_finished(&zero_wait).await;
+    let zero_wait = wait_until_finished(zero_wait).await;
     assert_eq!(
-        zero_wait.await.unwrap().unwrap(),
+        zero_wait.unwrap().unwrap(),
         WaitOutcome::LiveCell(RuntimeResponse::Yielded {
             cell_id: cell_id("1"),
             content_items: Vec::new(),
@@ -264,9 +264,9 @@ async fn zero_yield_limit_is_immediate_and_scoped_to_its_session() {
     );
 
     tokio::time::advance(Duration::from_millis(/*millis*/ 10)).await;
-    wait_until_finished(&limited_response).await;
+    let limited_response = wait_until_finished(limited_response).await;
     assert_eq!(
-        limited_response.await.unwrap().unwrap(),
+        limited_response.unwrap().unwrap(),
         RuntimeResponse::Yielded {
             cell_id: cell_id("1"),
             content_items: Vec::new(),
@@ -277,30 +277,50 @@ async fn zero_yield_limit_is_immediate_and_scoped_to_its_session() {
     limited_session.shutdown().await.unwrap();
 }
 
-async fn wait_until_finished<T>(task: &tokio::task::JoinHandle<T>) {
-    for _ in 0..10_000 {
-        if task.is_finished() {
-            return;
-        }
-        tokio::task::yield_now().await;
-    }
-    panic!("code-mode response did not finish while virtual time was held in the grace period");
+// Blocking waits inhibit Tokio's paused-clock auto-advance while the async
+// runtime remains free to deliver callbacks from the separate worker thread.
+// The repository test watchdog still bounds a worker that never makes progress.
+async fn wait_until_finished<T: Send + 'static>(
+    task: tokio::task::JoinHandle<T>,
+) -> Result<T, tokio::task::JoinError> {
+    let paused_at = tokio::time::Instant::now();
+    let runtime = tokio::runtime::Handle::current();
+    let outcome = tokio::task::spawn_blocking(move || runtime.block_on(task))
+        .await
+        .expect("join the response waiter");
+    assert_eq!(
+        tokio::time::Instant::now(),
+        paused_at,
+        "worker completion must not advance the virtual grace period"
+    );
+    outcome
 }
 
-async fn wait_until_tool_started(delegate: &ReleasableToolDelegate) {
-    for _ in 0..10_000 {
-        if delegate.tool_started.load(Ordering::Acquire) {
-            return;
-        }
-        tokio::task::yield_now().await;
-    }
-    panic!("nested code-mode tool did not start");
+async fn wait_until_tool_started(delegate: &Arc<ReleasableToolDelegate>) {
+    let paused_at = tokio::time::Instant::now();
+    let delegate = Arc::clone(delegate);
+    tokio::task::spawn_blocking(move || {
+        let (started, ready) = &delegate.tool_started;
+        let started = started.lock().expect("tool-start state");
+        drop(
+            ready
+                .wait_while(started, |started| !*started)
+                .expect("tool-start notification"),
+        );
+    })
+    .await
+    .expect("join the tool-start waiter");
+    assert_eq!(
+        tokio::time::Instant::now(),
+        paused_at,
+        "worker startup must not advance the virtual grace period"
+    );
 }
 
 #[derive(Default)]
 struct ReleasableToolDelegate {
     tool_release: Notify,
-    tool_started: AtomicBool,
+    tool_started: (Mutex<bool>, Condvar),
 }
 
 impl ReleasableToolDelegate {
@@ -315,7 +335,9 @@ impl CodeModeSessionDelegate for ReleasableToolDelegate {
         _invocation: CodeModeNestedToolCall,
         cancellation_token: CancellationToken,
     ) -> ToolInvocationFuture<'a> {
-        self.tool_started.store(true, Ordering::Release);
+        let (started, ready) = &self.tool_started;
+        *started.lock().expect("tool-start state") = true;
+        ready.notify_all();
         Box::pin(async move {
             tokio::select! {
                 _ = self.tool_release.notified() => Ok(JsonValue::Null),
