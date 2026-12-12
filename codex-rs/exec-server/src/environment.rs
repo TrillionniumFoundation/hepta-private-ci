@@ -937,8 +937,7 @@ impl Environment {
         match &self.remote_client {
             Some(client) => {
                 let mut connection_state = client.subscribe_connection_state();
-                let client = client.get().await?;
-                let discover = || async {
+                let discover = async |client: crate::ExecServerClient| {
                     if params.roots.iter().any(|root| {
                         root.sandbox
                             .as_ref()
@@ -956,7 +955,7 @@ impl Environment {
                     }
                     client.discover_capability_roots(params.clone()).await
                 };
-                match discover().await {
+                match discover(client.get().await?).await {
                     Err(error) if crate::client::is_retryable_recovery_error(&error) => {
                         tracing::warn!(%error, "replaying capability discovery after executor recovery");
                         let recovered =
@@ -971,7 +970,8 @@ impl Environment {
                             .await
                             .unwrap_or(false);
                         if recovered {
-                            discover().await
+                            // Readiness can come from a replacement connection.
+                            discover(client.get().await?).await
                         } else {
                             Err(error)
                         }
