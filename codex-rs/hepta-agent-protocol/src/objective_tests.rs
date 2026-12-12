@@ -30,7 +30,11 @@ fn ingress() -> AuthBusObjectiveIngress {
 
 #[test]
 fn signed_objective_control_request_round_trips_inside_frame_bound() {
-    let request = AgentdRequest::objective_start(41, 3, ingress());
+    let request = AgentdRequest::objective_start(
+        /*request_id*/ 41,
+        /*spawn_generation*/ 3,
+        ingress(),
+    );
     let bytes = serde_json::to_vec(&request).expect("serialize");
     assert!(bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
     assert_eq!(

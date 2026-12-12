@@ -23,7 +23,7 @@ fn intent(operation_id: &str) -> OperationIntentV1 {
         expected_predecessor: None,
         destination: id("automation.taskflow"),
         payload_digest: Digest32::of_bytes(operation_id.as_bytes()),
-        owner_generation: generation(1),
+        owner_generation: generation(/*value*/ 1),
     }
 }
 
@@ -45,7 +45,7 @@ async fn exact_claim_never_consumes_an_older_queued_operation() {
             &requested.scope_id,
             &requested.operation_id,
             &id("worker:interactive"),
-            generation(1),
+            generation(/*value*/ 1),
             Duration::from_secs(5),
         )
         .await
@@ -73,7 +73,7 @@ async fn exact_claim_fences_lower_generation_and_allows_current_takeover() {
             &operation.scope_id,
             &operation.operation_id,
             &id("worker:first"),
-            generation(2),
+            generation(/*value*/ 2),
             Duration::from_millis(1),
         )
         .await
@@ -88,7 +88,7 @@ async fn exact_claim_fences_lower_generation_and_allows_current_takeover() {
                 &operation.scope_id,
                 &operation.operation_id,
                 &id("worker:stale"),
-                generation(1),
+                generation(/*value*/ 1),
                 Duration::from_secs(1),
             )
             .await,
@@ -99,12 +99,12 @@ async fn exact_claim_fences_lower_generation_and_allows_current_takeover() {
             &operation.scope_id,
             &operation.operation_id,
             &id("worker:current"),
-            generation(3),
+            generation(/*value*/ 3),
             Duration::from_secs(1),
         )
         .await
         .expect("takeover")
         .expect("row");
     assert!(current.fence > first.fence);
-    assert_eq!(current.owner_generation, generation(3));
+    assert_eq!(current.owner_generation, generation(/*value*/ 3));
 }

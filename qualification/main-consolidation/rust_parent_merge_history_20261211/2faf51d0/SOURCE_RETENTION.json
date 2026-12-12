@@ -1,0 +1,3886 @@
+{
+  "schema": "hepta-parent-merge-history-source-retention/v1",
+  "status": "COMPLETE_SINGLE_NODE_SOURCE_RETENTION_FOR_INDEPENDENT_REVIEW",
+  "base": {
+    "commit": "a7ecb67623e6ac435d24dd065d2c7a7572604530",
+    "tree": "3b473b9110a6af016847fa3e8c63742c79f8078d",
+    "codex_tree": "505c442641a0309372ec7dd131a4b611741cb9d3"
+  },
+  "original_merge": {
+    "sha": "2faf51d0565117589605db7a40c231047b49f255",
+    "tree": "6c1ad878ad2f6f1eb0cd06566b64deb85231fe3e",
+    "parents": [
+      "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+      "f3d8bf5a877d5b573ad952ac9e32abbf940ee523"
+    ],
+    "message": "merge: consolidate security dependency and native fixture foundations"
+  },
+  "complete_novel_history": {
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/compare/a7ecb67623e6ac435d24dd065d2c7a7572604530...2faf51d0565117589605db7a40c231047b49f255?per_page=100",
+    "status": "diverged",
+    "ahead_by": 1,
+    "total_commits": 1,
+    "commits": [
+      {
+        "sha": "2faf51d0565117589605db7a40c231047b49f255",
+        "parents": [
+          "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+          "f3d8bf5a877d5b573ad952ac9e32abbf940ee523"
+        ]
+      }
+    ],
+    "merge_base": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523"
+  },
+  "parents_already_reachable_from_base": [
+    {
+      "parent": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+      "base": "a7ecb67623e6ac435d24dd065d2c7a7572604530",
+      "status": "behind",
+      "ahead_by": 0,
+      "total_commits": 0,
+      "merge_base": "e5e98bda42a3236a93d67cf4804f72c1e461d141"
+    },
+    {
+      "parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+      "base": "a7ecb67623e6ac435d24dd065d2c7a7572604530",
+      "status": "behind",
+      "ahead_by": 0,
+      "total_commits": 0,
+      "merge_base": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523"
+    }
+  ],
+  "protected_union_exclusion": {
+    "bytes": 86389,
+    "sha256": "c94283cf2ba56f3039339c3e9b4cce8f2651b86a5f21dbddd0567244c8055cac",
+    "count": 2009,
+    "unique": 2009,
+    "sorted": true,
+    "overlap": []
+  },
+  "source_retention": {
+    "decision": "Keep current source and dependency graph; preserve the actual original merge as an additional parent after independent review.",
+    "reason": "Original merge introduces no state beyond its two reviewed parents. This candidate retains the current source and dependency policy; the exact first-parent 187-path and second-parent 25-path proofs account for every inherited state. No direct branch retirement is claimed.",
+    "complete_parent_source_proof": {
+      "schema": "hepta-2faf-complete-parent-source-inheritance/v1",
+      "commit": "2faf51d0565117589605db7a40c231047b49f255",
+      "tree": "6c1ad878ad2f6f1eb0cd06566b64deb85231fe3e",
+      "parents": [
+        "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+        "f3d8bf5a877d5b573ad952ac9e32abbf940ee523"
+      ],
+      "complete_first_parent_changed_paths": 187,
+      "every_first_parent_delta_exact_second_parent_state": true,
+      "unique_source_resolutions": 0,
+      "complete_first_parent_rows": [
+        {
+          "path": ".github/workflows/cargo-deny.yml",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "4e592e22b03d15dfdd585073797331c1e9f0cba9"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "4e592e22b03d15dfdd585073797331c1e9f0cba9"
+          }
+        },
+        {
+          "path": ".github/workflows/keyring-sync-lock-proposal.yml",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "5c088a5d0c162f59a34a2d3b495f8b3642edde1a"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "5c088a5d0c162f59a34a2d3b495f8b3642edde1a"
+          }
+        },
+        {
+          "path": ".github/workflows/v8-canary.yml",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "24e28ce64e97d4547ee15bea1c41e80b084e68d5"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "24e28ce64e97d4547ee15bea1c41e80b084e68d5"
+          }
+        },
+        {
+          "path": "MODULE.bazel",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "cd0c632632ea266376af0b0691e1ae48101afa11"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "cd0c632632ea266376af0b0691e1ae48101afa11"
+          }
+        },
+        {
+          "path": "MODULE.bazel.lock",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "b0e1c87577210e6c5f17a1a66898a8b789cd877c"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "b0e1c87577210e6c5f17a1a66898a8b789cd877c"
+          }
+        },
+        {
+          "path": "bazel/toolchains/prost/BUILD.bazel",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "e67d8490e4810fd8db2c17cf9e4447a798d48d59"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "e67d8490e4810fd8db2c17cf9e4447a798d48d59"
+          }
+        },
+        {
+          "path": "codex-rs/Cargo.lock",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d04cb8dfad3298c997ff2172dc1566be22843466"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d04cb8dfad3298c997ff2172dc1566be22843466"
+          }
+        },
+        {
+          "path": "codex-rs/Cargo.toml",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "b9ecae8417df69b27626f0336365b710afa92b2d"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "b9ecae8417df69b27626f0336365b710afa92b2d"
+          }
+        },
+        {
+          "path": "codex-rs/cli/src/hepta.rs",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "0831917cf5a2c3f4a3b587da0f85920bd184f6b3"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "0831917cf5a2c3f4a3b587da0f85920bd184f6b3"
+          }
+        },
+        {
+          "path": "codex-rs/cli/src/lib.rs",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "cfe2d172e7baef7d3b23b7b0638ee71115429a71"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "cfe2d172e7baef7d3b23b7b0638ee71115429a71"
+          }
+        },
+        {
+          "path": "codex-rs/cli/src/main.rs",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "0831917cf5a2c3f4a3b587da0f85920bd184f6b3"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "0831917cf5a2c3f4a3b587da0f85920bd184f6b3"
+          }
+        },
+        {
+          "path": "codex-rs/cli/src/main_impl.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "1bd3eb0bfb183f6a436ba56220906f91b49f0679"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "1bd3eb0bfb183f6a436ba56220906f91b49f0679"
+          }
+        },
+        {
+          "path": "codex-rs/core-plugins/src/command_migration.rs",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "a9190a206428597318deb8da46d07038273f0184"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "a9190a206428597318deb8da46d07038273f0184"
+          }
+        },
+        {
+          "path": "codex-rs/core-plugins/src/startup_sync.rs",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "85880afaf5f11d27dfad36f192da785157619cdb"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "85880afaf5f11d27dfad36f192da785157619cdb"
+          }
+        },
+        {
+          "path": "codex-rs/core-plugins/src/startup_sync_tests.rs",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "738ff56868833487a292ae4d15bc4dad3a44b9f9"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "738ff56868833487a292ae4d15bc4dad3a44b9f9"
+          }
+        },
+        {
+          "path": "codex-rs/core/src/environment_selection.rs",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "27de23c6b8294d676c1056ecffae3db056b0f60f"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "27de23c6b8294d676c1056ecffae3db056b0f60f"
+          }
+        },
+        {
+          "path": "codex-rs/deny.toml",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "26d7e1d80e6bd559728d21c3f47772e1c238a8a6"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "26d7e1d80e6bd559728d21c3f47772e1c238a8a6"
+          }
+        },
+        {
+          "path": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "14d59c4c206d0a57f8616eaf6431bf061ced8517"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "14d59c4c206d0a57f8616eaf6431bf061ced8517"
+          }
+        },
+        {
+          "path": "codex-rs/external-agent-migration/src/subagents.rs",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "34fd59b27f4caf238c9f58ccf73e5675f3be9e48"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "34fd59b27f4caf238c9f58ccf73e5675f3be9e48"
+          }
+        },
+        {
+          "path": "codex-rs/git-utils/src/git_process_tests.rs",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "f52320809b3b55eb38f36444a001f1ced8a1e681"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "f52320809b3b55eb38f36444a001f1ced8a1e681"
+          }
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/automation_effect_host.rs",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "664c0c4babb4ab09f0e496b2c88dca0785859e87"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "664c0c4babb4ab09f0e496b2c88dca0785859e87"
+          }
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/kernel_evidence_product.rs",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "191e0b5564e832231a404ff148be02abbbe72795"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "191e0b5564e832231a404ff148be02abbbe72795"
+          }
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/plasticity_process_e2e.rs",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "ad2c482e6318f31713dd87668b4f09c422d671b9"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "ad2c482e6318f31713dd87668b4f09c422d671b9"
+          }
+        },
+        {
+          "path": "codex-rs/hepta-automation/src/migration_convergence_tests.rs",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "e34969ce67f857313e27849c6724c33fe811d2a7"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "e34969ce67f857313e27849c6724c33fe811d2a7"
+          }
+        },
+        {
+          "path": "codex-rs/hepta-fleet/src/authority_port.rs",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "df19813d35ba74f80583aa550c702e7728579d47"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "df19813d35ba74f80583aa550c702e7728579d47"
+          }
+        },
+        {
+          "path": "codex-rs/hepta-fleet/src/registry_tests.rs",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "245ae8b907f26b604d8ea9ff8c8c62a7671141c0"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "245ae8b907f26b604d8ea9ff8c8c62a7671141c0"
+          }
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/cognitive_schema_tests.rs",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "825a37ef501ad4715fbcdc24cae92763520b2070"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "825a37ef501ad4715fbcdc24cae92763520b2070"
+          }
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "dc6ae36263e1aab8c5c83e13649892ae9d3112c2"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "dc6ae36263e1aab8c5c83e13649892ae9d3112c2"
+          }
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/tick.rs",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "985eaca97e067844c2fa1d060b285dc1a8a68efa"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "985eaca97e067844c2fa1d060b285dc1a8a68efa"
+          }
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/tests/restart_budget.rs",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "c276badcd88359672d2b5ef86fc68ee525b8dd45"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "c276badcd88359672d2b5ef86fc68ee525b8dd45"
+          }
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/tests/restart_budget_recovery.rs",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "1707de670c0baa17ee68138f7fdd5029234e0aa9"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "1707de670c0baa17ee68138f7fdd5029234e0aa9"
+          }
+        },
+        {
+          "path": "codex-rs/keyring-store/Cargo.toml",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "46956bd2079130aacd2720a5c26965767cb396e6"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "46956bd2079130aacd2720a5c26965767cb396e6"
+          }
+        },
+        {
+          "path": "codex-rs/rmcp-client/Cargo.toml",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "551fdcfe17d0f0e93022024ad037eb9ae860cc49"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "551fdcfe17d0f0e93022024ad037eb9ae860cc49"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/anymap2-compat/Cargo.toml",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "b740f56ff6a142577a8d7a438228112c7e4dafba"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "b740f56ff6a142577a8d7a438228112c7e4dafba"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/anymap2-compat/src/lib.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "63540bb1aa5e5ffc949b48def8d7ff39e96641df"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "63540bb1aa5e5ffc949b48def8d7ff39e96641df"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/.cargo-ok",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "5f8b795830acbab5961c1a28c76a7916c9631493"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "5f8b795830acbab5961c1a28c76a7916c9631493"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/.cargo_vcs_info.json",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "03ac87e01d87c266c93026b55c2491695e5bdede"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "03ac87e01d87c266c93026b55c2491695e5bdede"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/CHANGELOG.md",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "78537f9baaad54bfcf6f85795adea047dad91889"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "78537f9baaad54bfcf6f85795adea047dad91889"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/Cargo.lock",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "0ae5fa1d1bd188431f6709c81f513b8bff6f733d"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "0ae5fa1d1bd188431f6709c81f513b8bff6f733d"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/Cargo.toml",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "0f651874f7d5ac004568d6f8b041e2d3b8895885"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "0f651874f7d5ac004568d6f8b041e2d3b8895885"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/Cargo.toml.orig",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "46fb4cfc0c0b2dbefdd61d22c1059ff9303c31d1"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "46fb4cfc0c0b2dbefdd61d22c1059ff9303c31d1"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/README.md",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "8599056cc7be96044b83c4decb11f06fd3d36281"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "8599056cc7be96044b83c4decb11f06fd3d36281"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/changelog.d/.gitkeep",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/backups/keys/backup.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "90831ef465fcd9730189d9e5b8f86cb54ef04b62"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "90831ef465fcd9730189d9e5b8f86cb54ef04b62"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/backups/keys/decryption.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "b9ed5ffe66a7818a3788fabac59797c1bed1b9aa"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "b9ed5ffe66a7818a3788fabac59797c1bed1b9aa"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/backups/keys/mod.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "a197f30f520a38410e348b43ebffe9af38ac11e2"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "a197f30f520a38410e348b43ebffe9af38ac11e2"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/backups/mod.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d7379fb4f5d97d7d6b1433eb88fd071e7dc23fb7"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d7379fb4f5d97d7d6b1433eb88fd071e7dc23fb7"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/ciphers.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "c97aa4322b49c0bd97defbe48294ed14218bfd13"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "c97aa4322b49c0bd97defbe48294ed14218bfd13"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/dehydrated_devices.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "5d1ff0fafab8a1bd0c8b46bb8bfb44f1c6a52d40"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "5d1ff0fafab8a1bd0c8b46bb8bfb44f1c6a52d40"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/error.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "fd986ebb7f9d6dd8cf4d8534e99f033ab7f83992"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "fd986ebb7f9d6dd8cf4d8534e99f033ab7f83992"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/file_encryption/attachments.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "fd7f26ddbeee90d9e6eb05eb782184d27c5dcb38"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "fd7f26ddbeee90d9e6eb05eb782184d27c5dcb38"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/file_encryption/key_export.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7b5d47c291d12287f4ee927d6ee507de9187b0e0"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7b5d47c291d12287f4ee927d6ee507de9187b0e0"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/file_encryption/mod.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "dfdf9206e9b37e1c3b1d28761ea0e8d773df1709"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "dfdf9206e9b37e1c3b1d28761ea0e8d773df1709"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/gossiping/machine.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "2f661a25d530edf608a56a7ffc2ce0d31c1a95ce"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "2f661a25d530edf608a56a7ffc2ce0d31c1a95ce"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/gossiping/mod.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "6daab320412066ae79e13aa7e622b94bb762f286"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "6daab320412066ae79e13aa7e622b94bb762f286"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/identities/device.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "84543b7497bdb76686491a21209769a102eb3d77"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "84543b7497bdb76686491a21209769a102eb3d77"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/identities/manager.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "c93a2f14b1c43cde2cb782569331e40069efec5f"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "c93a2f14b1c43cde2cb782569331e40069efec5f"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/identities/mod.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "abe706cfeefa93a1b6f799fe9661133c4aced9e0"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "abe706cfeefa93a1b6f799fe9661133c4aced9e0"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/identities/room_identity_state.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "3fdcd11f9ea012294bb8d8806e52532512d7d2bb"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "3fdcd11f9ea012294bb8d8806e52532512d7d2bb"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/identities/user.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "591f270c735a9cfafe0a6a5b257fb57a4d6b9ae1"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "591f270c735a9cfafe0a6a5b257fb57a4d6b9ae1"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/lib.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7ef3f730b45f08fb2c41c31a5c6f6d1a2f6176e0"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7ef3f730b45f08fb2c41c31a5c6f6d1a2f6176e0"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/machine/mod.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "9ab71b8e533252bc43f577872e9c663731474dc4"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "9ab71b8e533252bc43f577872e9c663731474dc4"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/machine/test_helpers.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "a70a988fdc84c81e07c2c313f38606e606fbe09d"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "a70a988fdc84c81e07c2c313f38606e606fbe09d"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/machine/tests/decryption_verification_state.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7ae02c4d31a47217c4224ceb72bceac2b771d1c2"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7ae02c4d31a47217c4224ceb72bceac2b771d1c2"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/machine/tests/interactive_verification.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "bd7083d0fa19cbaa7a7b6ee0b1be18b75a2148ca"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "bd7083d0fa19cbaa7a7b6ee0b1be18b75a2148ca"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/machine/tests/megolm_sender_data.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "5930bfe8004fc477a485daba9372e1eee074a93e"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "5930bfe8004fc477a485daba9372e1eee074a93e"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/machine/tests/mod.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "cee03f339737f9b481bbea996a7a7530c2cf782e"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "cee03f339737f9b481bbea996a7a7530c2cf782e"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/machine/tests/olm_encryption.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "a5cb14ae765de49a43a12ee345965752c0126c84"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "a5cb14ae765de49a43a12ee345965752c0126c84"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/machine/tests/room_settings.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "05760bee2701b01a0b90e55e3af27364479c0f56"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "05760bee2701b01a0b90e55e3af27364479c0f56"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/machine/tests/send_encrypted_to_device.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "0866034a64e3eddac5b8947b3be521b3686f7505"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "0866034a64e3eddac5b8947b3be521b3686f7505"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/machine/tests/snapshots/processed_to_device_variants-2.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7ae52e4175f05dbebbc08dcb71bdb8053c542703"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7ae52e4175f05dbebbc08dcb71bdb8053c542703"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/machine/tests/snapshots/processed_to_device_variants-3.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "258800d121ff0308ebe14563e12e4707786d6494"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "258800d121ff0308ebe14563e12e4707786d6494"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/machine/tests/snapshots/processed_to_device_variants-4.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d30232c99d7ef1a37b8fa165b863ec1fa3066a42"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d30232c99d7ef1a37b8fa165b863ec1fa3066a42"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/machine/tests/snapshots/processed_to_device_variants.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "b0078b4a56ca712cc08d9f61633143f138c746dc"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "b0078b4a56ca712cc08d9f61633143f138c746dc"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/olm/account.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "ba7b5fc3b4819778ba061fe3599101817ab0c7bc"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "ba7b5fc3b4819778ba061fe3599101817ab0c7bc"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/olm/group_sessions/forwarder_data.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d66fe609c6bddcd8d920cc0199d597e98da6c2f2"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d66fe609c6bddcd8d920cc0199d597e98da6c2f2"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/olm/group_sessions/inbound.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "a5ee1f5e8aa686560f442779f1c61368645d3a67"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "a5ee1f5e8aa686560f442779f1c61368645d3a67"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/olm/group_sessions/mod.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "e9e01ed8bfb97f9934cc1cbd41b8cabd78964a84"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "e9e01ed8bfb97f9934cc1cbd41b8cabd78964a84"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/olm/group_sessions/outbound.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "badfc10340f11a038ed499ad6f212dfcb4bb7ba4"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "badfc10340f11a038ed499ad6f212dfcb4bb7ba4"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/olm/group_sessions/sender_data.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d34b39209f5c1ecb985f8acbe892414a2f326c40"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d34b39209f5c1ecb985f8acbe892414a2f326c40"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/olm/group_sessions/sender_data_finder.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "c60b766718dab933baa19787b8b17f0160a791b4"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "c60b766718dab933baa19787b8b17f0160a791b4"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/olm/group_sessions/snapshots/InboundGroupSession__test_pickle_snapshot__regression.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "3ca8da7da82ec271c170285980bebeeb6bee3c97"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "3ca8da7da82ec271c170285980bebeeb6bee3c97"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/olm/group_sessions/snapshots/matrix_sdk_crypto__olm__group_sessions__sender_data__tests__snapshot_sender_data-2.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "ffb7eccfa7f86a709d7f0a6c3ee5a69a22af95e6"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "ffb7eccfa7f86a709d7f0a6c3ee5a69a22af95e6"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/olm/group_sessions/snapshots/matrix_sdk_crypto__olm__group_sessions__sender_data__tests__snapshot_sender_data-3.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "e1671d4e2369c2616607a53cce0895bee3ba07f8"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "e1671d4e2369c2616607a53cce0895bee3ba07f8"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/olm/group_sessions/snapshots/matrix_sdk_crypto__olm__group_sessions__sender_data__tests__snapshot_sender_data-4.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d1fb11f19022d1889a88a7bb224534f695d9a378"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d1fb11f19022d1889a88a7bb224534f695d9a378"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/olm/group_sessions/snapshots/matrix_sdk_crypto__olm__group_sessions__sender_data__tests__snapshot_sender_data-5.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "2a737872f75b04e05511c286702a54db4e620877"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "2a737872f75b04e05511c286702a54db4e620877"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/olm/group_sessions/snapshots/matrix_sdk_crypto__olm__group_sessions__sender_data__tests__snapshot_sender_data-6.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "b2d09e4f345b1f484242ff94d2e4496f37cd28a0"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "b2d09e4f345b1f484242ff94d2e4496f37cd28a0"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/olm/group_sessions/snapshots/matrix_sdk_crypto__olm__group_sessions__sender_data__tests__snapshot_sender_data.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "44cf973f6adc51ac523283bc8f4a62f7f122561b"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "44cf973f6adc51ac523283bc8f4a62f7f122561b"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/olm/group_sessions/snapshots/snapshot_forwarder_data-2.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d4b7b8c815b21c3f2d433292ac2853095a6e7673"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d4b7b8c815b21c3f2d433292ac2853095a6e7673"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/olm/group_sessions/snapshots/snapshot_forwarder_data.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "203aa4c539629d5d79a5ca1720722befdf8d3204"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "203aa4c539629d5d79a5ca1720722befdf8d3204"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/olm/mod.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7ee6a2e7539be3d918377383c721cd9a89875703"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7ee6a2e7539be3d918377383c721cd9a89875703"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/olm/session.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "b97e3ed5debd3ccd1de17a0949afa1f301e78275"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "b97e3ed5debd3ccd1de17a0949afa1f301e78275"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/olm/signing/mod.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7a86b518a7f01512438188e9c7c7153a2db148c4"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7a86b518a7f01512438188e9c7c7153a2db148c4"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/olm/signing/pk_signing.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "07d0880c52b550308aacde8fe1dfb19bbf794b56"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "07d0880c52b550308aacde8fe1dfb19bbf794b56"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/olm/utility.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d5eeb3492b097dcce613ac57ed9c64ee4aa20f2a"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d5eeb3492b097dcce613ac57ed9c64ee4aa20f2a"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/secret_storage.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "b091b9896959cea8304b9d734ce99f58a647405d"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "b091b9896959cea8304b9d734ce99f58a647405d"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/session_manager/group_sessions/mod.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "9103821fc9897da0c20161ce6e8154b94fb6ea48"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "9103821fc9897da0c20161ce6e8154b94fb6ea48"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/session_manager/group_sessions/share_strategy.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "bb322f00385b1776c2f8ceaeb0ef9a954228d487"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "bb322f00385b1776c2f8ceaeb0ef9a954228d487"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/session_manager/group_sessions/snapshots/prepare_machine_with_dehydrated_device_of_verification_violation_user.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "5eed92a5f5f96bde3acb9c69c4342f134f0cdf9d"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "5eed92a5f5f96bde3acb9c69c4342f134f0cdf9d"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/session_manager/group_sessions/snapshots/serialize_device_based_strategy.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "add8ae3d08675cd61baf9359cb03f1037d1480ff"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "add8ae3d08675cd61baf9359cb03f1037d1480ff"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/session_manager/group_sessions/snapshots/serialize_strategy_with_encrypted_state.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7426d7dd4e5ac13fb201428c40232d8539114758"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7426d7dd4e5ac13fb201428c40232d8539114758"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/session_manager/group_sessions/snapshots/should_not_share_with_unverified_dehydrated_device.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7fbb6b8061c4f0b287c1ec0605f85597d4dc9056"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7fbb6b8061c4f0b287c1ec0605f85597d4dc9056"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/session_manager/group_sessions/snapshots/should_share_with_verified_dehydrated_device.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "2b54d5200a42f0c4459533ba83257e5f7fdba2be"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "2b54d5200a42f0c4459533ba83257e5f7fdba2be"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/session_manager/group_sessions/snapshots/should_share_with_verified_device_of_pin_violation_user.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "5eed92a5f5f96bde3acb9c69c4342f134f0cdf9d"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "5eed92a5f5f96bde3acb9c69c4342f134f0cdf9d"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/session_manager/mod.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "20067e2614d1cdff97d0cc91ad2334073cc7d011"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "20067e2614d1cdff97d0cc91ad2334073cc7d011"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/session_manager/sessions.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d27b9bc47933fa1c7111555403cd23979134f421"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d27b9bc47933fa1c7111555403cd23979134f421"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/snapshots/matrix_sdk_crypto__test__snapshot_decryption_settings.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "6beabaeac11cd7a682e27e703526ee5fa828729e"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "6beabaeac11cd7a682e27e703526ee5fa828729e"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/snapshots/matrix_sdk_crypto__test__snapshot_trust_requirement-2.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "bf435f10d7d32130cf568d77a70bb5abad9973ad"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "bf435f10d7d32130cf568d77a70bb5abad9973ad"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/snapshots/matrix_sdk_crypto__test__snapshot_trust_requirement-3.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "ed4cf22019c7af148a1509949083993248f95b02"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "ed4cf22019c7af148a1509949083993248f95b02"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/snapshots/matrix_sdk_crypto__test__snapshot_trust_requirement.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "1cf676489d3c7ed49dea4a413f6fa80117fd6402"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "1cf676489d3c7ed49dea4a413f6fa80117fd6402"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/store/caches.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "228821d1b471580acb19cabc3723697ca4fb1b4b"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "228821d1b471580acb19cabc3723697ca4fb1b4b"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/store/crypto_store_wrapper.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "9dac3aea945aa893830b94e77ee12d07d742face"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "9dac3aea945aa893830b94e77ee12d07d742face"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/store/error.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "f663c5cdabd02fb98bd5635f51e66c8de8da02c8"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "f663c5cdabd02fb98bd5635f51e66c8de8da02c8"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/store/integration_tests.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "46d7bb479d3124f8294663928eaa21cc0a48c10c"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "46d7bb479d3124f8294663928eaa21cc0a48c10c"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/store/memorystore.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "35984afad254d30ae9b2a142e5bdb86efb541c83"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "35984afad254d30ae9b2a142e5bdb86efb541c83"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/store/mod.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "9460d27d07ff74454b1fb5afb5cace44f23be68d"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "9460d27d07ff74454b1fb5afb5cace44f23be68d"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/store/snapshots/matrix_sdk_crypto__store__tests__build_room_key_bundle.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "73b724d9efd033b2c7a54811b329d8be1a68e609"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "73b724d9efd033b2c7a54811b329d8be1a68e609"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/store/traits.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7e54a6dbf159de72333c64dd6f94533210c11d11"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7e54a6dbf159de72333c64dd6f94533210c11d11"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/store/types.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "234de3fd247e1e771e96f181f160509b0ec27f94"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "234de3fd247e1e771e96f181f160509b0ec27f94"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/backup.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "82a790f3b3454fcc7b1b45e6a5f25dc11dd45238"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "82a790f3b3454fcc7b1b45e6a5f25dc11dd45238"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/cross_signing/common.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "db66a753f60ba17185398e2e3006751f1fa4c7b3"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "db66a753f60ba17185398e2e3006751f1fa4c7b3"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/cross_signing/master.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "75421cbcc82c1b15f551db33d6a7050e3d2ada8e"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "75421cbcc82c1b15f551db33d6a7050e3d2ada8e"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/cross_signing/mod.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "4556af96cb68cd937dbb148c8aedc06a912ec1c3"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "4556af96cb68cd937dbb148c8aedc06a912ec1c3"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/cross_signing/self_signing.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "784aec3837a753465cdf39d0bc4f446345dcf7ac"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "784aec3837a753465cdf39d0bc4f446345dcf7ac"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/cross_signing/user_signing.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "c5081fa358a23ee3baed1c4e52c1fbbecdc4c6eb"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "c5081fa358a23ee3baed1c4e52c1fbbecdc4c6eb"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/device_keys.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "a475c3a3c810e1b8619399f7e3f8570680dafa55"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "a475c3a3c810e1b8619399f7e3f8570680dafa55"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/events/dummy.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "a298a98f29d91d628a99c8ac60d6abd09c099ebd"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "a298a98f29d91d628a99c8ac60d6abd09c099ebd"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/events/forwarded_room_key.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "1b63d5fb5f154fd5f056ac2e546876742fe703bb"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "1b63d5fb5f154fd5f056ac2e546876742fe703bb"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/events/mod.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "abdae5832c68f788abfd5748d0e3932fb5551e70"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "abdae5832c68f788abfd5748d0e3932fb5551e70"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/events/olm_v1.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "2415c214ab972d76d5e0d41bf112442e725cfb79"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "2415c214ab972d76d5e0d41bf112442e725cfb79"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/events/room/encrypted.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "6a1785344027c530810888515f9816970cbce6b2"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "6a1785344027c530810888515f9816970cbce6b2"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/events/room/mod.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "582bbfe7f9e72f75c7eb2f6e1d13fdcea6035e9a"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "582bbfe7f9e72f75c7eb2f6e1d13fdcea6035e9a"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/events/room_key.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "15968f1428a70427f4c07cf1887c72c6647334c0"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "15968f1428a70427f4c07cf1887c72c6647334c0"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/events/room_key_bundle.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "dc69b6ec86447ea7251c810fd652d966af5ba02b"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "dc69b6ec86447ea7251c810fd652d966af5ba02b"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/events/room_key_request.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "e397862c639e0bd99c0031b8befaad88fdca69ba"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "e397862c639e0bd99c0031b8befaad88fdca69ba"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/events/room_key_withheld.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "fa8016ad8b11fc76d24fe52aa23788a75b8760c5"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "fa8016ad8b11fc76d24fe52aa23788a75b8760c5"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/events/secret_push.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "2e4eea865ed48c714f67d7df21b793477d19223a"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "2e4eea865ed48c714f67d7df21b793477d19223a"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/events/secret_send.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7fc7f0e7420c56a8ad84e5ffa28e7055f89bce53"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7fc7f0e7420c56a8ad84e5ffa28e7055f89bce53"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/events/snapshots/decrypted_to_device_event_snapshot.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "13a660618e74f372f06bb4306c03ff62270ec3b5"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "13a660618e74f372f06bb4306c03ff62270ec3b5"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/events/snapshots/sender_device_keys_are_deserialized.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "5ab44a23c52f7b0322e6ae7d1215df5668488087"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "5ab44a23c52f7b0322e6ae7d1215df5668488087"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/events/to_device.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "860cdc15e0b059e9ca0628f314ad95aef4c1b02d"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "860cdc15e0b059e9ca0628f314ad95aef4c1b02d"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/events/utd_cause.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "889d487d49e80610e4da2c75754496c130be9bad"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "889d487d49e80610e4da2c75754496c130be9bad"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/mod.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "99093ecaf630b431e1a4a2700c5fdde1864392d4"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "99093ecaf630b431e1a4a2700c5fdde1864392d4"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/one_time_keys.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "c0f8c700e87a4e26548aec4d8f5cd9ddcf98ce92"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "c0f8c700e87a4e26548aec4d8f5cd9ddcf98ce92"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/qr_login/mod.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d56941916f2781420cd371987f0c266e39f6f131"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d56941916f2781420cd371987f0c266e39f6f131"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/qr_login/msc_4108.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "03513ab1174017be17fbdbff02e2589bc2060375"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "03513ab1174017be17fbdbff02e2589bc2060375"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/qr_login/msc_4388.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "dd46894d1b168ba17000c9b8583752148540bf46"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "dd46894d1b168ba17000c9b8583752148540bf46"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/requests/enums.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d6b589b1552be39a74ffe339214a084471cfd753"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d6b589b1552be39a74ffe339214a084471cfd753"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/requests/keys_backup.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "ca4678367e7d780ec6f3ececf2dab316dde698a0"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "ca4678367e7d780ec6f3ececf2dab316dde698a0"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/requests/keys_query.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "02ba70598b175272218c01009f93000c3e402f17"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "02ba70598b175272218c01009f93000c3e402f17"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/requests/mod.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "11d48156d9f0e8fc4befb745e5e4363bfbeb0743"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "11d48156d9f0e8fc4befb745e5e4363bfbeb0743"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/requests/room_message.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "fa050ba4c4b933f909e9db31ff0c56cbc9621aef"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "fa050ba4c4b933f909e9db31ff0c56cbc9621aef"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/requests/signing_keys.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "76c461b117f4af543c62e62074c814ca88e0a024"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "76c461b117f4af543c62e62074c814ca88e0a024"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/requests/to_device.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "901190d3789d2ccf8fcd053a7d3e42680299f185"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "901190d3789d2ccf8fcd053a7d3e42680299f185"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/requests/verification.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7c9db88e11468e595e871100999117322b4f0526"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7c9db88e11468e595e871100999117322b4f0526"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/room_history.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7345cc90002b0ee61e7140e7cf78b7b1b1a1eeca"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7345cc90002b0ee61e7140e7cf78b7b1b1a1eeca"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/snapshots/matrix_sdk_crypto__types__backup__tests__snapshot_room_key_backup_info-2.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "e83f1a24e0a092fe9b1df4136bdcc15811a05f8a"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "e83f1a24e0a092fe9b1df4136bdcc15811a05f8a"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/snapshots/matrix_sdk_crypto__types__backup__tests__snapshot_room_key_backup_info.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "f8e7084d0300941abab45b945be4bfec2b6d49f5"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "f8e7084d0300941abab45b945be4bfec2b6d49f5"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/snapshots/matrix_sdk_crypto__types__room_history__tests__historic_room_key_debug.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "f676403cd50ba972214be491342605539c3b1334"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "f676403cd50ba972214be491342605539c3b1334"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/snapshots/matrix_sdk_crypto__types__test__snapshot_backup_decryption_key-2.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "f144f74d23fd53eab435c735cb698b4ad5c563e1"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "f144f74d23fd53eab435c735cb698b4ad5c563e1"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/snapshots/matrix_sdk_crypto__types__test__snapshot_backup_decryption_key.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "3e84e7de8301db5c5da32c8006b1660d7fa918d9"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "3e84e7de8301db5c5da32c8006b1660d7fa918d9"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/snapshots/matrix_sdk_crypto__types__test__snapshot_secret_bundle-2.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "b4d49cdbd52b7f2a04ed32ad0653d7e7b314e1c4"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "b4d49cdbd52b7f2a04ed32ad0653d7e7b314e1c4"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/snapshots/matrix_sdk_crypto__types__test__snapshot_secret_bundle.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "20a6b23772ede076a8c735b6510ddbdafc19fd57"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "20a6b23772ede076a8c735b6510ddbdafc19fd57"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/types/snapshots/matrix_sdk_crypto__types__test__snapshot_signatures.snap",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "c0fc0e651e0fae0739448e664e167bc6fdbd448b"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "c0fc0e651e0fae0739448e664e167bc6fdbd448b"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/utilities.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "beaa2d82fe64e5cfb8eb40837f532b14c6e6bf3c"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "beaa2d82fe64e5cfb8eb40837f532b14c6e6bf3c"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/verification/cache.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "9802b8e4627297ac5927c4a4b7066dc14a7e8103"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "9802b8e4627297ac5927c4a4b7066dc14a7e8103"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/verification/event_enums.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "0d120cb5f9caa5ab48389911b420f6302a6ea397"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "0d120cb5f9caa5ab48389911b420f6302a6ea397"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/verification/machine.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "e2ed238a5817d63ed37e5b0b6d8d34228928d3b9"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "e2ed238a5817d63ed37e5b0b6d8d34228928d3b9"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/verification/mod.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "00ad8dda987c8d0733c293590c8c2b6a3414618d"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "00ad8dda987c8d0733c293590c8c2b6a3414618d"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/verification/qrcode.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "aace1b47142befa27c499f5f3fc38fd3608cb456"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "aace1b47142befa27c499f5f3fc38fd3608cb456"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/verification/requests.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "07b07f157850079b813859c0a9e510f72ad3ab5c"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "07b07f157850079b813859c0a9e510f72ad3ab5c"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/verification/sas/helpers.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "62ecc062c8dd6e9492c52fef5725bce63a639bd2"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "62ecc062c8dd6e9492c52fef5725bce63a639bd2"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/verification/sas/inner_sas.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "364d3c100f0bf4431312c8c30e09e5c56e9fcbf5"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "364d3c100f0bf4431312c8c30e09e5c56e9fcbf5"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/verification/sas/mod.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d2af9c83991ab700d8659b7380502acbdb93e5c0"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d2af9c83991ab700d8659b7380502acbdb93e5c0"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/src/verification/sas/sas_state.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "12ab996acda43e28f038535a4139042c18065fbc"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "12ab996acda43e28f038535a4139042c18065fbc"
+          }
+        },
+        {
+          "path": "codex-rs/third_party/matrix-sdk-crypto-0.18.0/uniffi.toml",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "b4d6f5c0fdbb7712f959caf79659ad681c3dc1db"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "b4d6f5c0fdbb7712f959caf79659ad681c3dc1db"
+          }
+        },
+        {
+          "path": "codex-rs/utils/cargo-bin/Cargo.toml",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "8c88938d071d4533d3f849053fe4f820a399979a"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "8c88938d071d4533d3f849053fe4f820a399979a"
+          }
+        },
+        {
+          "path": "codex-rs/utils/cargo-bin/src/lib.rs",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "c180a3e2c01b555ba96c9a87f8354ef9d0c38d3e"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "c180a3e2c01b555ba96c9a87f8354ef9d0c38d3e"
+          }
+        },
+        {
+          "path": "codex-rs/utils/cargo-bin/tests/cargo_bin.rs",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "492c812b2ba3fe701f28dff760532dd8b42680c0"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "492c812b2ba3fe701f28dff760532dd8b42680c0"
+          }
+        },
+        {
+          "path": "defs.bzl",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "443b19d0688ec916051624626d10a69d4fb92b19"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "443b19d0688ec916051624626d10a69d4fb92b19"
+          }
+        },
+        {
+          "path": "patches/BUILD.bazel",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "ffc4968f9b4263cf35cad95f3832aff623214e12"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "ffc4968f9b4263cf35cad95f3832aff623214e12"
+          }
+        },
+        {
+          "path": "patches/zstd-sys_windows_msvc_include_dirs.patch",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "9655ff3cea74d63e88c874669d421f0d212fa7c0"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "9655ff3cea74d63e88c874669d421f0d212fa7c0"
+          }
+        },
+        {
+          "path": "scripts/check_hepta_rustsec_advisories.py",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "aa06560a2495225d5c017d7e02c6b432c02e9819"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "aa06560a2495225d5c017d7e02c6b432c02e9819"
+          }
+        },
+        {
+          "path": "scripts/hepta_ci_dependencies.py",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d0b8fb886b07c47a8530d58fbe7724e2c4e2dbf5"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d0b8fb886b07c47a8530d58fbe7724e2c4e2dbf5"
+          }
+        },
+        {
+          "path": "scripts/test_hepta_ci_exec.py",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "881799269f6cfbe322b746565e51cd90c5b0db9d"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "881799269f6cfbe322b746565e51cd90c5b0db9d"
+          }
+        },
+        {
+          "path": "scripts/test_hepta_native_feedback.py",
+          "change": "M",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "dae7173fd3b6f37af7b3a2559a4e5f39a3745950"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "dae7173fd3b6f37af7b3a2559a4e5f39a3745950"
+          }
+        },
+        {
+          "path": "scripts/tests/test_hepta_rustsec_guard.py",
+          "change": "A",
+          "postimage": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "09de4c68c6cc90b7ad7e658990084807709897d8"
+          },
+          "exact_inherited_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+          "parent_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "09de4c68c6cc90b7ad7e658990084807709897d8"
+          }
+        }
+      ],
+      "complete_second_parent_changed_paths": 25,
+      "second_parent_delta_path_set_equals_original_e5_changes": true,
+      "complete_second_parent_rows": [
+        {
+          "path": "README.md",
+          "merge": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "1c032f55d0694b7068e07f6eb7bd201478c1a94b"
+          },
+          "exact_e5_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "1c032f55d0694b7068e07f6eb7bd201478c1a94b"
+          }
+        },
+        {
+          "path": "docs/CURRENT.json",
+          "merge": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "e0fd4cc482cb788a682bc28d685e0a210c3917a9"
+          },
+          "exact_e5_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "e0fd4cc482cb788a682bc28d685e0a210c3917a9"
+          }
+        },
+        {
+          "path": "docs/DEVELOPMENT.md",
+          "merge": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "9ff53000ff301289d87c364eb45a938755a0f11e"
+          },
+          "exact_e5_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "9ff53000ff301289d87c364eb45a938755a0f11e"
+          }
+        },
+        {
+          "path": "docs/STATUS.md",
+          "merge": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "ca42db52b53470cf6a585971814a4e210910ec6d"
+          },
+          "exact_e5_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "ca42db52b53470cf6a585971814a4e210910ec6d"
+          }
+        },
+        {
+          "path": "docs/architecture/ARCHITECTURE.json",
+          "merge": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "518aec40cae484e0ebc8fbc195065cdcc7e3e7c2"
+          },
+          "exact_e5_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "518aec40cae484e0ebc8fbc195065cdcc7e3e7c2"
+          }
+        },
+        {
+          "path": "docs/delivery/WORK_PACKAGES.json",
+          "merge": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "77568a3965c4c68357b2e16f6af10309209b35dd"
+          },
+          "exact_e5_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "77568a3965c4c68357b2e16f6af10309209b35dd"
+          }
+        },
+        {
+          "path": "docs/governance/DOCUMENT_SYSTEM.json",
+          "merge": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "fe1658b53558be46833370f6af66be64c5a7eeb6"
+          },
+          "exact_e5_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "fe1658b53558be46833370f6af66be64c5a7eeb6"
+          }
+        },
+        {
+          "path": "docs/governance/MODULE_IMPLEMENTATION_BASELINE.md",
+          "merge": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "53586b90c415a974b9c6ca37f48ce36bf0d1059c"
+          },
+          "exact_e5_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "53586b90c415a974b9c6ca37f48ce36bf0d1059c"
+          }
+        },
+        {
+          "path": "docs/modules/MODULES.json",
+          "merge": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "2571766d45a0a6b0db0ec83e675c70609d3bc39d"
+          },
+          "exact_e5_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "2571766d45a0a6b0db0ec83e675c70609d3bc39d"
+          }
+        },
+        {
+          "path": "docs/modules/MODULE_DOCS.json",
+          "merge": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "19aee046e776b970e5cb128df945dce3fac420f5"
+          },
+          "exact_e5_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "19aee046e776b970e5cb128df945dce3fac420f5"
+          }
+        },
+        {
+          "path": "docs/modules/README.md",
+          "merge": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "a116d95fc240b8eabe9776b892990ce7830e25ad"
+          },
+          "exact_e5_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "a116d95fc240b8eabe9776b892990ce7830e25ad"
+          }
+        },
+        {
+          "path": "docs/modules/SOURCE_BINDINGS.json",
+          "merge": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "4ff28298dc03a75a1b80795fc35604581d3b76c0"
+          },
+          "exact_e5_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "4ff28298dc03a75a1b80795fc35604581d3b76c0"
+          }
+        },
+        {
+          "path": "docs/modules/automation.taskflow/TECHNICAL.md",
+          "merge": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "328fde6d2c4eed73cd6b69a05372d37baf235f66"
+          },
+          "exact_e5_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "328fde6d2c4eed73cd6b69a05372d37baf235f66"
+          }
+        },
+        {
+          "path": "docs/modules/cognitive.store/TECHNICAL.md",
+          "merge": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "979b81669ef53bdccdfaaed8d8a01496de2301f6"
+          },
+          "exact_e5_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "979b81669ef53bdccdfaaed8d8a01496de2301f6"
+          }
+        },
+        {
+          "path": "docs/modules/control.engineering/TECHNICAL.md",
+          "merge": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "005fd9a8e3c1c17c7e6194cc0ec49e89605f9c0b"
+          },
+          "exact_e5_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "005fd9a8e3c1c17c7e6194cc0ec49e89605f9c0b"
+          }
+        },
+        {
+          "path": "docs/modules/inference.worker/TECHNICAL.md",
+          "merge": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d28db9df5c986067e0660a101216ba6e0c7276c2"
+          },
+          "exact_e5_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d28db9df5c986067e0660a101216ba6e0c7276c2"
+          }
+        },
+        {
+          "path": "docs/modules/memory.retrieval/TECHNICAL.md",
+          "merge": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7bd3ebae24cb353fc5da4f5ec625aff319419afa"
+          },
+          "exact_e5_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "7bd3ebae24cb353fc5da4f5ec625aff319419afa"
+          }
+        },
+        {
+          "path": "docs/modules/neuron.runtime/TECHNICAL.md",
+          "merge": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "4c5e51ef245df4bcc5133404c725fb61bc0164a2"
+          },
+          "exact_e5_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "4c5e51ef245df4bcc5133404c725fb61bc0164a2"
+          }
+        },
+        {
+          "path": "docs/modules/runtime.agentd/TECHNICAL.md",
+          "merge": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "ae0d2e7201c392f8a2c75c9dea5d8c215f7295a1"
+          },
+          "exact_e5_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "ae0d2e7201c392f8a2c75c9dea5d8c215f7295a1"
+          }
+        },
+        {
+          "path": "docs/modules/runtime.codex/TECHNICAL.md",
+          "merge": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d3a2616e37034848b02e441fd3785ff045ece294"
+          },
+          "exact_e5_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d3a2616e37034848b02e441fd3785ff045ece294"
+          }
+        },
+        {
+          "path": "docs/modules/ui.control/TECHNICAL.md",
+          "merge": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "93c216ea467a92a3d65f4cb451bc82901f490d18"
+          },
+          "exact_e5_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "93c216ea467a92a3d65f4cb451bc82901f490d18"
+          }
+        },
+        {
+          "path": "docs/modules/ui.native/TECHNICAL.md",
+          "merge": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "38b1d7418e0b4359f4f4147e0e545c4a9b49b45e"
+          },
+          "exact_e5_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "38b1d7418e0b4359f4f4147e0e545c4a9b49b45e"
+          }
+        },
+        {
+          "path": "docs/modules/utility.ndu/TECHNICAL.md",
+          "merge": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d8858bcd37313caf7558a829161446a7b330a7b4"
+          },
+          "exact_e5_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "d8858bcd37313caf7558a829161446a7b330a7b4"
+          }
+        },
+        {
+          "path": "scripts/hepta-module-docs.py",
+          "merge": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "93de4cd9b23917f8241f836f146fe814ca2f8312"
+          },
+          "exact_e5_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "93de4cd9b23917f8241f836f146fe814ca2f8312"
+          }
+        },
+        {
+          "path": "scripts/test_hepta_module_status_facts.py",
+          "merge": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "fd5822198ba18d055c20ecf18607185d1a828d53"
+          },
+          "exact_e5_state": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "fd5822198ba18d055c20ecf18607185d1a828d53"
+          }
+        }
+      ],
+      "e5_approved_current_disposition_reference": "qualification/main-consolidation/rust_status_projection_history_20261211/SOURCE_RETENTION.json",
+      "e5_approved_disposition_blob": "f8239fcb2c00458fd9a3829d6122676d14686724",
+      "no_new_source_effect_beyond_already_reviewed_parent_states": true,
+      "previous_full_parent_state_proof_sha256": "909243be2c4cb5f9ca894b1616641b4a6104853a8ae6f5faa966cb40e9608889",
+      "native_build_required_for_this_history_node": false,
+      "remote_git_ref_mutations": false
+    },
+    "approved_parent_reviews": [
+      {
+        "original_parent": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+        "path": "qualification/main-consolidation/rust_status_projection_history_20261211/SOURCE_RETENTION.json",
+        "git_blob": "f8239fcb2c00458fd9a3829d6122676d14686724",
+        "bytes": 48928,
+        "sha256": "84e6e4dd531d9ce4f5aba04771d767fa2a01a1bdc12a39234afead8b2ca60b58",
+        "disposition": "The exact five implementation/status files are already in the base. Its other twenty historical document changes have the independent root decision to retain current DOC-3E, roadmap, architecture and module guides, without claiming the historical proposals are executed or activated."
+      },
+      {
+        "original_parent": "f3d8bf5a877d5b573ad952ac9e32abbf940ee523",
+        "path": "qualification/main-consolidation/rust-native-owner-successors-20261211/SOURCE_RETENTION.json",
+        "git_blob": "378f52d2bf90c3d044dd8d02ff07134d455e090b",
+        "bytes": 118713,
+        "sha256": "b8fd4606eab525f3eb8a36aa935c121253221b536c1d1e871832aadfa0d06ad1",
+        "disposition": "The already-retained original parent supplies every one of the 187 first-parent changed states without a unique resolution. Its native process fixture adaptation was separately reviewed in the cargo origin cohort; current pinned dependency and platform contracts remain unchanged."
+      }
+    ],
+    "first_parent_path_count": 187,
+    "second_parent_path_count": 25,
+    "unique_source_resolutions": 0,
+    "new_active_source_changes": 0,
+    "new_workflow_activations": 0
+  },
+  "live_refs": {
+    "exact_original_head_refs": [],
+    "query": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/2faf51d0565117589605db7a40c231047b49f255/branches-where-head?per_page=100",
+    "interpretation": "This is an interior original merge node. No current branch points directly at it, so this plan makes no direct branch-retirement claim."
+  },
+  "associated_pull_requests": {
+    "query": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/2faf51d0565117589605db7a40c231047b49f255/pulls?per_page=100",
+    "observed_count": 78,
+    "rows": [
+      {
+        "number": 2937,
+        "state": "open",
+        "head_ref": "integration/v8-main-convergence-20261020",
+        "head_sha": "b58d870a2c38ebee0aa0b974d9f03767c888fa7e",
+        "base_ref": "main",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/2937"
+      },
+      {
+        "number": 2941,
+        "state": "open",
+        "head_ref": "integration/agentd-control-peer-auth-v8-20261020",
+        "head_sha": "f3aadb5401265074428545c5ccf5e6e1b27941d4",
+        "base_ref": "integration/v8-main-convergence-20261020",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/2941"
+      },
+      {
+        "number": 2961,
+        "state": "open",
+        "head_ref": "agents/20261020/ci-runtime-regressions",
+        "head_sha": "c210d26350ac57e527b4ff59663e5c8d518ff95a",
+        "base_ref": "integration/v8-main-convergence-20261020",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/2961"
+      },
+      {
+        "number": 2964,
+        "state": "open",
+        "head_ref": "agents/20261020/ci-bazel-status-stage1",
+        "head_sha": "fad7f6b342e9a087bbc921862ba93f67b1873f51",
+        "base_ref": "integration/v8-main-convergence-20261020",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/2964"
+      },
+      {
+        "number": 2975,
+        "state": "open",
+        "head_ref": "codex/memory-meta-network-shadow-20261021",
+        "head_sha": "24db7269697a54a9d7d97d156700f7de94af3845",
+        "base_ref": "integration/v8-main-convergence-20261020",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/2975"
+      },
+      {
+        "number": 2976,
+        "state": "open",
+        "head_ref": "dot/rustsec-trust-anchors-20261020",
+        "head_sha": "ee446135a171031e0bcfa9516523a18cb05abaa1",
+        "base_ref": "integration/v8-main-convergence-20261020",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/2976"
+      },
+      {
+        "number": 2977,
+        "state": "open",
+        "head_ref": "codex/memory-meta-evidence-coverage-20261021",
+        "head_sha": "f5fc2a6e1461f986871cbdd9ee7a190f884b1bce",
+        "base_ref": "codex/memory-meta-network-shadow-20261021",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/2977"
+      },
+      {
+        "number": 2980,
+        "state": "open",
+        "head_ref": "dot/supervisor-bazel-robrix-fixtures-20261020",
+        "head_sha": "8def8e3c66936cf536c056cae11612c05d04fd5a",
+        "base_ref": "integration/v8-main-convergence-20261020",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/2980"
+      },
+      {
+        "number": 2981,
+        "state": "open",
+        "head_ref": "dot/codex-adapter-windows-recovery-fixture-20261020",
+        "head_sha": "2ab20fe11c0fc221fc33c3c6b9f5e64c1085670b",
+        "base_ref": "integration/v8-main-convergence-20261020",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/2981"
+      },
+      {
+        "number": 2982,
+        "state": "open",
+        "head_ref": "dot/http-client-redirect-macos-blocking-read-20261020",
+        "head_sha": "86df62990c48984566dbb95c4726b10dd618a52e",
+        "base_ref": "integration/v8-main-convergence-20261020",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/2982"
+      },
+      {
+        "number": 2983,
+        "state": "open",
+        "head_ref": "dot/rustsec-lock-reconcile-20261021",
+        "head_sha": "a55eecf07b30a842550502c564d2ba4f7558ba9b",
+        "base_ref": "dot/rustsec-trust-anchors-20261020",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/2983"
+      },
+      {
+        "number": 3058,
+        "state": "open",
+        "head_ref": "agents/20261021/foundation-codeql-review",
+        "head_sha": "1d2e94e675b407531bd0f5c90ba7d2873e23505c",
+        "base_ref": "integration/v8-main-convergence-20261020",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/3058"
+      },
+      {
+        "number": 3060,
+        "state": "open",
+        "head_ref": "agents/20261021/windows-git-native-fixture",
+        "head_sha": "e5feecc4537b4f97eebba0fa733d9f1ebb02a62a",
+        "base_ref": "integration/v8-main-convergence-20261020",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/3060"
+      },
+      {
+        "number": 3063,
+        "state": "open",
+        "head_ref": "agents/20261021/foundation-schema-postimages",
+        "head_sha": "023c220df58c0b815be8143af7c7f6ec8435f64a",
+        "base_ref": "integration/v8-main-convergence-20261020",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/3063"
+      },
+      {
+        "number": 3066,
+        "state": "open",
+        "head_ref": "agents/20261021/keyless-local-ci-policy",
+        "head_sha": "c3d847e3b4a9d83bdbaaa3db71f74babdef965bb",
+        "base_ref": "integration/v8-main-convergence-20261020",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/3066"
+      },
+      {
+        "number": 3067,
+        "state": "open",
+        "head_ref": "agents/20261021/ui-foundation-security-locks",
+        "head_sha": "56630b12b8a4c69fff2c47b95b36d88a7389c39f",
+        "base_ref": "integration/v8-main-convergence-20261020",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/3067"
+      },
+      {
+        "number": 3075,
+        "state": "open",
+        "head_ref": "fix/rustsec-generated-lock-evidence-20261021",
+        "head_sha": "cfddcf2e5852d5213c6513a16e3bd9154c3ef8bb",
+        "base_ref": "dot/rustsec-trust-anchors-20261020",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/3075"
+      },
+      {
+        "number": 3499,
+        "state": "open",
+        "head_ref": "agents/20261023/native-chat-composition",
+        "head_sha": "299ae385c8991f5de50fa6f94d8d406278c50b37",
+        "base_ref": "agents/20261021/ui-foundation-security-locks",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/3499"
+      },
+      {
+        "number": 4686,
+        "state": "open",
+        "head_ref": "fix/3499-native-junit-20261103-product",
+        "head_sha": "8d4d386536b383bb61051888bca0b1aa8ccbf703",
+        "base_ref": "agents/20261023/native-chat-composition",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4686"
+      },
+      {
+        "number": 4692,
+        "state": "open",
+        "head_ref": "integration/p0-ui-main-20261103-product",
+        "head_sha": "f33702d5311674e04cce57f3d5a84de02a480838",
+        "base_ref": "main",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4692"
+      },
+      {
+        "number": 4702,
+        "state": "open",
+        "head_ref": "integration/ui-objective-20261103-product",
+        "head_sha": "63652be658ebed8d3052eb789b951793384fd5e4",
+        "base_ref": "main",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4702"
+      },
+      {
+        "number": 4714,
+        "state": "open",
+        "head_ref": "fix/windows-retained-sqlite-recovery-20261103",
+        "head_sha": "eca650d221b58624d48f199b337cab2e01dac8ac",
+        "base_ref": "integration/ui-objective-20261103-product",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4714"
+      },
+      {
+        "number": 4718,
+        "state": "open",
+        "head_ref": "fix/robrix-runfiles-unified-20261103",
+        "head_sha": "68efa4101917d40ab551610e44bf7f26663bd963",
+        "base_ref": "fix/unified-dependency-closure-20261103",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4718"
+      },
+      {
+        "number": 4719,
+        "state": "open",
+        "head_ref": "fix/native-windows-clippy-targets-20261103",
+        "head_sha": "9b20aa5a6b4f3559411b286b157cec8cf1771c4a",
+        "base_ref": "fix/unified-dependency-closure-20261103",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4719"
+      },
+      {
+        "number": 4722,
+        "state": "open",
+        "head_ref": "fix/agentd-owner-local-common-20261103",
+        "head_sha": "fb0db17119e862e225661b9b9ec6b05bd6bd1504",
+        "base_ref": "integration/ui-objective-20261103-product",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4722"
+      },
+      {
+        "number": 4723,
+        "state": "open",
+        "head_ref": "fix/windows-core-lifecycle-order-20261103",
+        "head_sha": "51fb58859a49500d56220dabd3924c23f1923c79",
+        "base_ref": "integration/ui-objective-20261103-product",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4723"
+      },
+      {
+        "number": 4726,
+        "state": "open",
+        "head_ref": "fix/operator-native-sshsig-20261103",
+        "head_sha": "1e27eb9b1a28bf23063efed9bc373a9aa0707040",
+        "base_ref": "fix/unified-dependency-closure-20261103",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4726"
+      },
+      {
+        "number": 4727,
+        "state": "open",
+        "head_ref": "fix/windows-bazel-process-environment-20261103",
+        "head_sha": "112c05026a36a3555b01886c5bad9bb9f9c1d2e8",
+        "base_ref": "fix/unified-dependency-closure-20261103",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4727"
+      },
+      {
+        "number": 4730,
+        "state": "open",
+        "head_ref": "fix/bedrock-account-routing-20261103",
+        "head_sha": "a86fa4da737fed5db36ede1760c351f1fab891d7",
+        "base_ref": "fix/native-windows-clippy-targets-20261103",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4730"
+      },
+      {
+        "number": 4731,
+        "state": "open",
+        "head_ref": "fix/ui-common-clippy-20261103",
+        "head_sha": "fca22d0d1e19ba64a2502093d20774d41cc6377a",
+        "base_ref": "integration/ui-objective-20261103-product",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4731"
+      },
+      {
+        "number": 4750,
+        "state": "open",
+        "head_ref": "fix/exec-recovery-fixtures-20261104",
+        "head_sha": "7bcfceeaeec9323f26c03e42f023baf886bae134",
+        "base_ref": "fix/unified-dependency-closure-20261103",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4750"
+      },
+      {
+        "number": 4756,
+        "state": "open",
+        "head_ref": "fix/agentd-bazel-production-inputs-20261103",
+        "head_sha": "07d3564cfbdc7edd6a3e9d6b85d666177ab84106",
+        "base_ref": "integration/ui-objective-20261103-product",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4756"
+      },
+      {
+        "number": 4757,
+        "state": "open",
+        "head_ref": "integration/unified-blocker-20261104",
+        "head_sha": "cd4963763c08ec7c941cb0d2a6fa321f348bebb1",
+        "base_ref": "integration/ui-objective-20261103-product",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4757"
+      },
+      {
+        "number": 4758,
+        "state": "open",
+        "head_ref": "fix/exec-native-prerequisites-20261104",
+        "head_sha": "88fa654518df32d1b2398566c2017528abcf59fe",
+        "base_ref": "fix/exec-recovery-fixtures-20261104",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4758"
+      },
+      {
+        "number": 4759,
+        "state": "open",
+        "head_ref": "fix/unified-native-platform-20261104",
+        "head_sha": "b133bba3189cfd22ce35a890230cb410c1c2bbaf",
+        "base_ref": "integration/unified-blocker-20261104",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4759"
+      },
+      {
+        "number": 4760,
+        "state": "open",
+        "head_ref": "fix/windows-ordinary-consumers-20261104",
+        "head_sha": "44dc4a4b9ee3f3c0642a72e0bea47c3109acd914",
+        "base_ref": "fix/unified-native-platform-20261104",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4760"
+      },
+      {
+        "number": 4761,
+        "state": "open",
+        "head_ref": "fix/native-gate-execution-20261104",
+        "head_sha": "ddd71584533d4fb318aea1c2a6fe74038a60eb7c",
+        "base_ref": "fix/windows-ordinary-consumers-20261104",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4761"
+      },
+      {
+        "number": 4762,
+        "state": "open",
+        "head_ref": "fix/windows-core-websocket-fork-20261104",
+        "head_sha": "25f6744fc7b44b98b6d35295d94cb82edf3a2046",
+        "base_ref": "fix/windows-core-lifecycle-order-20261103",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4762"
+      },
+      {
+        "number": 4763,
+        "state": "open",
+        "head_ref": "fix/core-appserver-window-resume-20261104",
+        "head_sha": "abf1e2effaf32a779c714c97f9d8a758b2b5bb3c",
+        "base_ref": "fix/ui-common-clippy-20261103",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4763"
+      },
+      {
+        "number": 4764,
+        "state": "open",
+        "head_ref": "diagnostic/exec-resume-wall-clock-20261104",
+        "head_sha": "361a8c5cec7eae33431b41a2efae48cfc51b7b15",
+        "base_ref": "fix/exec-native-prerequisites-20261104",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4764"
+      },
+      {
+        "number": 4765,
+        "state": "open",
+        "head_ref": "integration/unified-blocker-20261104-r2",
+        "head_sha": "e516fc2e8c9186b1d6a8871d24352b68f2ab1061",
+        "base_ref": "integration/ui-objective-20261103-product",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4765"
+      },
+      {
+        "number": 4766,
+        "state": "open",
+        "head_ref": "fix/executor-mcp-publication-20261104",
+        "head_sha": "2ab0e25ba649664b9fb8e77a09aa6da10c8e5449",
+        "base_ref": "integration/unified-blocker-20261104-r2",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4766"
+      },
+      {
+        "number": 4767,
+        "state": "open",
+        "head_ref": "fix/git-native-process-fixture-e516-20261104",
+        "head_sha": "06078c22fec4721d5120a0fe880d8c68e5cd08f5",
+        "base_ref": "integration/unified-blocker-20261104-r2",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4767"
+      },
+      {
+        "number": 4768,
+        "state": "open",
+        "head_ref": "diagnostic/exec-unified-resume-phases-20261104",
+        "head_sha": "5d9be0de14fc9a96b1df5071f57c156281f36705",
+        "base_ref": "integration/unified-blocker-20261104-r2",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4768"
+      },
+      {
+        "number": 4769,
+        "state": "open",
+        "head_ref": "fix/agentd-private-fixtures-20261104",
+        "head_sha": "0b835841f37156f6b4b51f1d5ef9ae983c017b0d",
+        "base_ref": "integration/unified-blocker-20261104-r2",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4769"
+      },
+      {
+        "number": 4770,
+        "state": "open",
+        "head_ref": "diagnostic/windows-core-fork-startup-20261104",
+        "head_sha": "f7ef4ffc2962a8f842ad905f6e0278c1e87bf2ac",
+        "base_ref": "integration/unified-blocker-20261104-r2",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4770"
+      },
+      {
+        "number": 4771,
+        "state": "open",
+        "head_ref": "fix/agentd-terminal-owner-fixture-20261104",
+        "head_sha": "5c8f2ba19c33e374ce5182969a13b2f59f12985d",
+        "base_ref": "fix/agentd-private-fixtures-20261104",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4771"
+      },
+      {
+        "number": 4772,
+        "state": "open",
+        "head_ref": "fix/objective-owner-uv-e516-20261104",
+        "head_sha": "b4b04c7466e5d0e43a88173294325b1b31751944",
+        "base_ref": "integration/unified-blocker-20261104-r2",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4772"
+      },
+      {
+        "number": 4773,
+        "state": "open",
+        "head_ref": "fix/websocket-client-metadata-fixture-20261104",
+        "head_sha": "a90bd4b9d18a9b28dff44f80753d2c49b14f6ee3",
+        "base_ref": "fix/executor-mcp-publication-20261104",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4773"
+      },
+      {
+        "number": 4774,
+        "state": "open",
+        "head_ref": "fix/ci-scope-exact-checkout-20261104",
+        "head_sha": "3c7f802812379d0308b2ae904ff599f6795cd909",
+        "base_ref": "integration/unified-blocker-20261104-r2",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4774"
+      },
+      {
+        "number": 4775,
+        "state": "open",
+        "head_ref": "fix/cold-resume-windows-path-fixture-20261104",
+        "head_sha": "5ea4ef055707bc4b82e8ea6b0988fc2adf8a5622",
+        "base_ref": "integration/unified-blocker-20261104-r2",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4775"
+      },
+      {
+        "number": 4777,
+        "state": "open",
+        "head_ref": "fix/fleet-private-directory-create-20261104",
+        "head_sha": "7f3bfbb560e94a41983a1a0d8984518c7bd5581f",
+        "base_ref": "integration/unified-blocker-20261104-r2",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4777"
+      },
+      {
+        "number": 4778,
+        "state": "open",
+        "head_ref": "fix/memory-canonical-fixtures-e516-20261104",
+        "head_sha": "875a511b25915b3e4e81c31a98cbbd22c5287150",
+        "base_ref": "integration/unified-blocker-20261104-r2",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4778"
+      },
+      {
+        "number": 4779,
+        "state": "open",
+        "head_ref": "diagnostic/exec-fixture-cleanup-phases-20261104",
+        "head_sha": "cee90ef57a53076e784d9db31811269d13cf5455",
+        "base_ref": "diagnostic/exec-unified-resume-phases-20261104",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4779"
+      },
+      {
+        "number": 4780,
+        "state": "open",
+        "head_ref": "fix/guardian-review-deadline-20261104",
+        "head_sha": "6957d050f3f527eefa6937fb7cc3f0640c194813",
+        "base_ref": "integration/unified-blocker-20261104-r2",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4780"
+      },
+      {
+        "number": 4781,
+        "state": "open",
+        "head_ref": "fix/core-recovery-fixtures-e516-20261104",
+        "head_sha": "792615f1e053b823376c4ac4299fa04dc78c6baf",
+        "base_ref": "integration/unified-blocker-20261104-r2",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4781"
+      },
+      {
+        "number": 4783,
+        "state": "open",
+        "head_ref": "fix/memory-extension-canonical-e516-20261104",
+        "head_sha": "3175caf0006df25ee5a7ab4e88130fdea47c6f5a",
+        "base_ref": "integration/unified-blocker-20261104-r2",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4783"
+      },
+      {
+        "number": 4784,
+        "state": "open",
+        "head_ref": "fix/state-immutable-image-fixtures-e516-20261104",
+        "head_sha": "e72081b5f211ee0ab25290c2261971fbc90de931",
+        "base_ref": "integration/unified-blocker-20261104-r2",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4784"
+      },
+      {
+        "number": 4785,
+        "state": "open",
+        "head_ref": "fix/inferworker-mac-socket-e516-20261104",
+        "head_sha": "54e811430324325cc72ce1efc932c81dc21bb192",
+        "base_ref": "integration/unified-blocker-20261104-r2",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4785"
+      },
+      {
+        "number": 4786,
+        "state": "open",
+        "head_ref": "fix/agentd-mac-fleet-roots-e516-20261104",
+        "head_sha": "bacb932a08774339243114579cd3b61c97365269",
+        "base_ref": "integration/unified-blocker-20261104-r2",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4786"
+      },
+      {
+        "number": 4787,
+        "state": "open",
+        "head_ref": "fix/git-status-runtime-scope-20261104",
+        "head_sha": "27059d0859477867fd7f43b81ad7e74df1710d3c",
+        "base_ref": "integration/unified-blocker-20261104-r2",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4787"
+      },
+      {
+        "number": 4788,
+        "state": "open",
+        "head_ref": "fix/core-fork-observation-20261104",
+        "head_sha": "7ac278880e53b2c59f19068d400cb0ed314a7914",
+        "base_ref": "fix/guardian-review-deadline-20261104",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4788"
+      },
+      {
+        "number": 4789,
+        "state": "open",
+        "head_ref": "fix/supervisor-native-runfiles-20261104",
+        "head_sha": "c896807610b8031f893abd6fec4cfd83bf4f72ea",
+        "base_ref": "integration/unified-blocker-20261104-r2",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4789"
+      },
+      {
+        "number": 4791,
+        "state": "open",
+        "head_ref": "fix/core-local-metadata-evidence-20261104",
+        "head_sha": "5468d183d1d4b8f45463c904214cbf0808c01a2b",
+        "base_ref": "fix/websocket-client-metadata-fixture-20261104",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4791"
+      },
+      {
+        "number": 4792,
+        "state": "open",
+        "head_ref": "integration/unified-blocker-20261104-r3",
+        "head_sha": "907d4f512819a71bece82e7f89944e9406466e36",
+        "base_ref": "integration/ui-objective-20261103-product",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4792"
+      },
+      {
+        "number": 4797,
+        "state": "open",
+        "head_ref": "fix/r3-original-product-contracts-20261104",
+        "head_sha": "67cc5c28c4adf82f6ef97c34a18b8b13f3ac27ed",
+        "base_ref": "integration/ui-objective-20261103-product",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4797"
+      },
+      {
+        "number": 4884,
+        "state": "open",
+        "head_ref": "diag/b11-token-mechanism-observations-20261105",
+        "head_sha": "daa21e7a6a9b19e74b61c6bbdc2c813f9fd35a42",
+        "base_ref": "fix/r3-original-product-contracts-20261104",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4884"
+      },
+      {
+        "number": 4902,
+        "state": "open",
+        "head_ref": "diag/b21-intel-original-pty-20261106",
+        "head_sha": "84cc73453eb926d6f2c5b0372c0287b0ab86ed53",
+        "base_ref": "fix/r3-original-product-contracts-20261104",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4902"
+      },
+      {
+        "number": 4910,
+        "state": "open",
+        "head_ref": "codex/b23-linux-app-server-original-gate-20261106",
+        "head_sha": "2ac89eaf91306d410ef5e9b548ee9fabd12b71b7",
+        "base_ref": "fix/r3-original-product-contracts-20261104",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4910"
+      },
+      {
+        "number": 4913,
+        "state": "open",
+        "head_ref": "fix/windows-setup-error-causes-20261106",
+        "head_sha": "18bbef4f61c6086f145bdb6f7acbf82127741a14",
+        "base_ref": "fix/r3-original-product-contracts-20261104",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4913"
+      },
+      {
+        "number": 4922,
+        "state": "open",
+        "head_ref": "fix/cargo-deny-evidence-retention-20261106",
+        "head_sha": "476653f8fe5874849e864ab3fd49c792913450ab",
+        "base_ref": "fix/r3-original-product-contracts-20261104",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4922"
+      },
+      {
+        "number": 4923,
+        "state": "open",
+        "head_ref": "fix/arg0-preflight-clippy-20261106",
+        "head_sha": "3c9e2bba4e7e84616509d6320a9ae013a274532c",
+        "base_ref": "fix/r3-original-product-contracts-20261104",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4923"
+      },
+      {
+        "number": 4927,
+        "state": "open",
+        "head_ref": "fix/pty-closed-receiver-drain-20261106",
+        "head_sha": "8075eb367b6e97546af206b27bbf4a3a867497c8",
+        "base_ref": "fix/r3-original-product-contracts-20261104",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4927"
+      },
+      {
+        "number": 4931,
+        "state": "open",
+        "head_ref": "diag/pin-utils-fixed-backport-proposal-20261106",
+        "head_sha": "ddacfba30b28e86eae9615d7063fff2c7941b1d4",
+        "base_ref": "fix/r3-original-product-contracts-20261104",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4931"
+      },
+      {
+        "number": 4933,
+        "state": "open",
+        "head_ref": "fix/holdout-file-lock-lifecycle-20261106",
+        "head_sha": "4a1410f332e4a34564feafbc4dcb2e808c7f6c5f",
+        "base_ref": "fix/r3-original-product-contracts-20261104",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4933"
+      },
+      {
+        "number": 4936,
+        "state": "open",
+        "head_ref": "integration/r3-repairs-and-locks-20261106",
+        "head_sha": "17c6b903a5d5d470b72035f95bb6e087291d7e04",
+        "base_ref": "integration/ui-objective-20261103-product",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4936"
+      },
+      {
+        "number": 4952,
+        "state": "open",
+        "head_ref": "work/ui-chat-ime-convergence-20261106",
+        "head_sha": "65f266d07e3606ddeb109ef4683e1aecd201334c",
+        "base_ref": "fix/r3-original-product-contracts-20261104",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4952"
+      },
+      {
+        "number": 4953,
+        "state": "open",
+        "head_ref": "work/ui-chat-terminal-convergence-20261106",
+        "head_sha": "518d0021e29a32e07c14d92b4c4e0cab5c4c4e8e",
+        "base_ref": "work/ui-chat-ime-convergence-20261106",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4953"
+      }
+    ],
+    "interpretation": "Association records original ancestry in those pull requests. This does not approve their remaining source or propose modifying any of their heads."
+  },
+  "qualification": {
+    "scope": "Source and complete-history proof only. No active source is changed by this history integration; final ledger validation is separate.",
+    "native_build_performed_for_this_node": false,
+    "current_policy_not_relaxed": true,
+    "historical_experiments_not_reexecuted": true,
+    "full_remaining_cohort_closed": false
+  },
+  "protected_refs_changed": false,
+  "remote_git_ref_mutations": false
+}

@@ -13,7 +13,7 @@ fn counters_accumulate_saturate_and_keep_maximum_not_sum() {
         claim_to_first_poll_max_ms: 20,
         ..OutboxDispatchStats::default()
     };
-    first.broker_latency.observe_ms(5);
+    first.broker_latency.observe_ms(/*milliseconds*/ 5);
     window.observe(&first, /*error*/ None);
     let mut second = OutboxDispatchStats {
         claimed: 2,
@@ -23,7 +23,7 @@ fn counters_accumulate_saturate_and_keep_maximum_not_sum() {
         claim_to_first_poll_max_ms: 10,
         ..OutboxDispatchStats::default()
     };
-    second.broker_latency.observe_ms(20);
+    second.broker_latency.observe_ms(/*milliseconds*/ 20);
     window.observe(&second, /*error*/ None);
     let mut expected = OutboxDispatchStats {
         claimed: u64::MAX,
@@ -33,8 +33,8 @@ fn counters_accumulate_saturate_and_keep_maximum_not_sum() {
         claim_to_first_poll_max_ms: 20,
         ..OutboxDispatchStats::default()
     };
-    expected.broker_latency.observe_ms(5);
-    expected.broker_latency.observe_ms(20);
+    expected.broker_latency.observe_ms(/*milliseconds*/ 5);
+    expected.broker_latency.observe_ms(/*milliseconds*/ 20);
     assert_eq!(window.stats, expected);
 }
 
@@ -45,7 +45,7 @@ fn structured_failure_event_retains_entered_measurements_without_ids()
     window.stats.entered_attempts = 1;
     window.stats.post_entry_failures = 1;
     window.stats.entered_persistence_faults = 1;
-    window.stats.sqlite_latency.observe_ms(3);
+    window.stats.sqlite_latency.observe_ms(/*milliseconds*/ 3);
     let event = window.event(Some(OutboxDispatchError::Store));
     assert_eq!(event["sender_status"], "store_unavailable");
     assert_eq!(event["counters"]["post_entry_failures"], 1);

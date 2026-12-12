@@ -169,14 +169,21 @@ fn absolute_clip_is_monotone_and_does_not_clip_the_difference() {
     )
     .unwrap();
     assert_eq!(
-        raw.clamp(FixedQ32::from_raw(-1), FixedQ32::from_raw(2))
-            .unwrap(),
-        WeightQ32Interval::new(FixedQ32::from_raw(-1), FixedQ32::from_raw(2)).unwrap()
+        raw.clamp(
+            FixedQ32::from_raw(/*raw*/ -1),
+            FixedQ32::from_raw(/*raw*/ 2)
+        )
+        .unwrap(),
+        WeightQ32Interval::new(
+            FixedQ32::from_raw(/*raw*/ -1),
+            FixedQ32::from_raw(/*raw*/ 2)
+        )
+        .unwrap()
     );
     assert_eq!(
-        raw.clamp(FixedQ32::from_raw(6), FixedQ32::from_raw(7))
+        raw.clamp(FixedQ32::from_raw(/*raw*/ 6), FixedQ32::from_raw(/*raw*/ 7))
             .unwrap(),
-        WeightQ32Interval::point(FixedQ32::from_raw(6))
+        WeightQ32Interval::point(FixedQ32::from_raw(/*raw*/ 6))
     );
     assert!(raw.clamp(FixedQ32::ONE, FixedQ32::ZERO).is_err());
 }

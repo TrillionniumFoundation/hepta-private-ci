@@ -1,0 +1,98 @@
+{
+  "push_result": {
+    "returncode": 128,
+    "wall_ns": 10114508837,
+    "peak_owned_file_bytes": 474571510,
+    "owned_limit_bytes": 629145600,
+    "observed_pack_argv": [],
+    "stop_reason": null,
+    "head": "18b9a0a9d4847df66c5e62e9ab585b487cffe33f",
+    "target": "refs/heads/evidence/official-generation-originals-fadf",
+    "force": false,
+    "attempt": 1
+  },
+  "push_log": "fatal: unable to get password from user\n",
+  "resource_intent": {
+    "distinct_owned_file_bytes": 474571092,
+    "owned_limit_bytes": 629145600,
+    "free_tmpfs_bytes": 3025383424,
+    "push_mode": "git pack-objects --stdout streaming; no on-disk pack requested",
+    "pack_window_memory_bytes": 67108864,
+    "pack_threads": 1,
+    "original_zip_bytes": 214044087,
+    "target_ref": "refs/heads/evidence/official-generation-originals-fadf",
+    "head": "18b9a0a9d4847df66c5e62e9ab585b487cffe33f"
+  },
+  "original_gates": {
+    "parent": "d82cbcd834782f474c29f0ec178dcee552225e92",
+    "head": "18b9a0a9d4847df66c5e62e9ab585b487cffe33f",
+    "commands": [
+      {
+        "name": "diff-check",
+        "argv": [
+          "git",
+          "diff",
+          "--check",
+          "d82cbcd834782f474c29f0ec178dcee552225e92",
+          "18b9a0a9d4847df66c5e62e9ab585b487cffe33f"
+        ],
+        "returncode": 0,
+        "wall_ns": 449693349,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "name": "blob-policy",
+        "argv": [
+          "python3",
+          "scripts/check_blob_size.py",
+          "--base",
+          "d82cbcd834782f474c29f0ec178dcee552225e92",
+          "--head",
+          "18b9a0a9d4847df66c5e62e9ab585b487cffe33f",
+          "--allowlist",
+          ".github/blob-size-allowlist.txt"
+        ],
+        "returncode": 0,
+        "wall_ns": 580063024,
+        "stdout": "Checked 25 changed file(s) against the 512000-byte limit.\n- .github/blob-size-allowlist.txt: 961 bytes (0.9 KiB) [non-binary, ok]\n- qualification/official-testspec-generation-20261201-fadf/generation-readback/evidence/CANONICAL_READER_PROCESS.log.gz: 404 bytes (0.4 KiB) [binary, ok]\n- qualification/official-testspec-generation-20261201-fadf/generation-readback/evidence/DOWNLOAD_PROCESS.log.gz: 575 bytes (0.6 KiB) [binary, ok]\n- qualification/official-testspec-generation-20261201-fadf/generation-readback/evidence/DOWNLOAD_READBACK.json.gz: 743 bytes (0.7 KiB) [binary, ok]\n- qualification/official-testspec-generation-20261201-fadf/generation-readback/evidence/E1_EVIDENCE.zip: 16686041 bytes (16295.0 KiB) [binary, allowlisted]\n- qualification/official-testspec-generation-20261201-fadf/generation-readback/evidence/E1_GHA_FULL_JOB.log.gz: 37427 bytes (36.5 KiB) [binary, ok]\n- qualification/official-testspec-generation-20261201-fadf/generation-readback/evidence/E1_MAC_READBACK.json.gz: 71837 bytes (70.2 KiB) [binary, ok]\n- qualification/official-testspec-generation-20261201-fadf/generation-readback/evidence/E1_MAC_WHEEL_READBACK.json.gz: 12967 bytes (12.7 KiB) [binary, ok]\n- qualification/official-testspec-generation-20261201-fadf/generation-readback/evidence/E1_SOURCE_PINS.json.gz: 1559 bytes (1.5 KiB) [binary, ok]\n- qualification/official-testspec-generation-20261201-fadf/generation-readback/evidence/E1_WHEELS.zip: 86671097 bytes (84639.7 KiB) [binary, allowlisted]\n- qualification/official-testspec-generation-20261201-fadf/generation-readback/evidence/E2_EVIDENCE.zip: 24015852 bytes (23453.0 KiB) [binary, allowlisted]\n- qualification/official-testspec-generation-20261201-fadf/generation-readback/evidence/E2_GHA_FULL_JOB.log.gz: 8268 bytes (8.1 KiB) [binary, ok]\n- qualification/official-testspec-generation-20261201-fadf/generation-readback/evidence/E2_SOURCE_PINS.json.gz: 1641 bytes (1.6 KiB) [binary, ok]\n- qualification/official-testspec-generation-20261201-fadf/generation-readback/evidence/E2_WHEELS.zip: 86671097 bytes (84639.7 KiB) [binary, allowlisted]\n- qualification/official-testspec-generation-20261201-fadf/generation-readback/evidence/FIRST_ATIME_REFUSAL_READER.py.gz: 6950 bytes (6.8 KiB) [binary, ok]\n- qualification/official-testspec-generation-20261201-fadf/generation-readback/evidence/GENERATION_INPUTS.json.gz: 16650 bytes (16.3 KiB) [binary, ok]\n- qualification/official-testspec-generation-20261201-fadf/generation-readback/evidence/IDENTITY.json: 8775 bytes (8.6 KiB) [non-binary, ok]\n- qualification/official-testspec-generation-20261201-fadf/generation-readback/evidence/MAC_TRANSPORT_ATTEMPTS.json.gz: 3208 bytes (3.1 KiB) [binary, ok]\n- qualification/official-testspec-generation-20261201-fadf/generation-readback/evidence/OBSERVATION_HISTORY.json: 3122 bytes (3.0 KiB) [non-binary, ok]\n- qualification/official-testspec-generation-20261201-fadf/generation-readback/evidence/PIP_SOURCE_MATCH.json.gz: 644 bytes (0.6 KiB) [binary, ok]\n- qualification/official-testspec-generation-20261201-fadf/generation-readback/evidence/PRE_CANONICAL_READER.py.gz: 7073 bytes (6.9 KiB) [binary, ok]\n- qualification/official-testspec-generation-20261201-fadf/generation-readback/evidence/READBACK_CANONICAL.json.gz: 23883 bytes (23.3 KiB) [binary, ok]\n- qualification/official-testspec-generation-20261201-fadf/generation-readback/evidence/READBACK_LOCAL_OBSERVATION_2.json.gz: 23883 bytes (23.3 KiB) [binary, ok]\n- qualification/official-testspec-generation-20261201-fadf/generation-readback/evidence/README.md: 7864 bytes (7.7 KiB) [non-binary, ok]\n- qualification/official-testspec-generation-20261201-fadf/generation-readback/evidence/SOURCE_GATES.json.gz: 729 bytes (0.7 KiB) [binary, ok]\n",
+        "stderr": ""
+      },
+      {
+        "name": "prettier",
+        "argv": [
+          "node",
+          "/workspace/scratch/fadf42de35d0/task-tools/prettier-3.5.3/package/bin/prettier.cjs",
+          "--check",
+          "qualification/official-testspec-generation-20261201-fadf/generation-readback/evidence/README.md",
+          "qualification/official-testspec-generation-20261201-fadf/generation-readback/evidence/IDENTITY.json",
+          "qualification/official-testspec-generation-20261201-fadf/generation-readback/evidence/OBSERVATION_HISTORY.json"
+        ],
+        "returncode": 0,
+        "wall_ns": 231083940,
+        "stdout": "Checking formatting...\nAll matched files use Prettier code style!\n",
+        "stderr": ""
+      },
+      {
+        "name": "final-fmt",
+        "argv": [
+          "/workspace/scratch/fadf42de35d0/task-tools/bin/just",
+          "fmt",
+          "--base",
+          "d82cbcd834782f474c29f0ec178dcee552225e92"
+        ],
+        "returncode": 0,
+        "wall_ns": 255312843,
+        "stdout": "No changed files need formatting. Use --all for a full repository check.\n",
+        "stderr": ""
+      }
+    ],
+    "source_status_after": "",
+    "native_or_scientific_runs": 0
+  },
+  "post_push_ref_observation": {
+    "status": 404,
+    "error_code": "NOT_FOUND"
+  },
+  "native_retry_performed": false
+}

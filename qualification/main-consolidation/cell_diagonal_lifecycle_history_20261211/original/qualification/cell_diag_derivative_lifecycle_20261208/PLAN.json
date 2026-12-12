@@ -1,0 +1,162 @@
+{
+  "schema": "hepta.diag-derivative-lifecycle.plan.v1",
+  "status": "frozen before first Model import/construction and before campaign",
+  "operator_source_commit": "60f4d38498221be8083edd5e7ab19b8c7fcc8de8",
+  "prior_study_head": "feccc43536ffe5e78a7faf88cf70d3caa6c9c286",
+  "prior_evidence_manifest_sha256": "93add2450efc1199e128924081c6588ba1829350c492170d6737d4baa40ec489",
+  "cases": [
+    {
+      "id": "diag_ssm_ordinary_17",
+      "seed": 17,
+      "sequence": "diag_ssm_ordinary_17:ordered-stream",
+      "row_ids": [
+        "diag_ssm_ordinary_17:row0",
+        "diag_ssm_ordinary_17:row1"
+      ],
+      "batch": 2,
+      "time": 5,
+      "dimensions": {
+        "kind": "diag_ssm",
+        "input_dim": 2,
+        "action_dim": 2,
+        "output_dim": 4,
+        "hidden_dim": 3,
+        "seed": 17
+      },
+      "identity": {
+        "source_sha256": "cc0ede61a20e7b37cfa45ce375068395670da2166c8a3aec7a3a9a27dbf993aa",
+        "model_digest": "740ecde39803c083d5d57bc6021cacf78fcebf0ab384d84966474bf96ae01d19",
+        "layout_digest": "774f2380a34d744e3d439ddd4fa57c2c2df8e9380d7d2743b75448871993156d"
+      },
+      "objective": {
+        "evidence_id": "prior-8211:diag_ssm_ordinary_17:target",
+        "loss": "hepta_pred1.Model.coarsened_nll@cc0ede61a20e7b37cfa45ce375068395670da2166c8a3aec7a3a9a27dbf993aa",
+        "action_digest": "92f7cc4b9a3e4ac7d8b9cddac4a11186e3df3ba13cee56ca7cda1e8283daebbb",
+        "body_digest": "3cbfc1079f050b09dc5e856a9da3f631b84473198664e8f5576ca4023fa750b0"
+      },
+      "negative_fixtures": true
+    },
+    {
+      "id": "diag_ssm_ordinary_29",
+      "seed": 29,
+      "sequence": "diag_ssm_ordinary_29:ordered-stream",
+      "row_ids": [
+        "diag_ssm_ordinary_29:row0",
+        "diag_ssm_ordinary_29:row1"
+      ],
+      "batch": 2,
+      "time": 5,
+      "dimensions": {
+        "kind": "diag_ssm",
+        "input_dim": 2,
+        "action_dim": 2,
+        "output_dim": 4,
+        "hidden_dim": 3,
+        "seed": 29
+      },
+      "identity": {
+        "source_sha256": "cc0ede61a20e7b37cfa45ce375068395670da2166c8a3aec7a3a9a27dbf993aa",
+        "model_digest": "3cbdad9f8a53d2de4f9f0e4a16746eeb99a1ba39cd44e6b1551d3dd8ba1d9279",
+        "layout_digest": "774f2380a34d744e3d439ddd4fa57c2c2df8e9380d7d2743b75448871993156d"
+      },
+      "objective": {
+        "evidence_id": "prior-8211:diag_ssm_ordinary_29:target",
+        "loss": "hepta_pred1.Model.coarsened_nll@cc0ede61a20e7b37cfa45ce375068395670da2166c8a3aec7a3a9a27dbf993aa",
+        "action_digest": "3908294564600568f99a88ec68b1f2da3f4dc0875b79b123a7a2a191bdc4578b",
+        "body_digest": "3cbfc1079f050b09dc5e856a9da3f631b84473198664e8f5576ca4023fa750b0"
+      },
+      "negative_fixtures": false
+    }
+  ],
+  "batch_semantics": "Two independent recurrent state/eligibility rows share one ordered batch stream; row IDs and order are bound. Shared parameters receive the weighted sum of both row gradients.",
+  "lifecycle": [
+    "Parent advances source steps 0..4, saving a joint h/e checkpoint after each step and a pinned step2 snapshot.",
+    "Parent freezes the precommitted head/model version, action digest, target evidence ID and separate mask/weight body digest; immediate teaching produces one raw gradient proposal.",
+    "A new Python process per case verifies a parent-pinned worker request and restores step2 with its externally supplied digest; advances steps2..4 and must recreate byte-identical terminal pending snapshot.",
+    "Worker advances two additional observations using original inputs0..1; saves pending state at ordinal7; reloads it in the same process and teaches the frozen ordinal5 ticket.",
+    "Worker proposal must equal parent proposal byte for byte; loading a taught checkpoint preserves its taught phase."
+  ],
+  "partial_target_policy": "Absent evidence, absent label body, or any positive-weight all-allowed row leaves the entire ticket pending, with no real head/loss invocation and no zero-loss teaching proposal.",
+  "commitment_boundary": "Expected model identity and objective commitments are pinned before execution. Snapshot SHA is an external fixed byte commitment supplied by the parent or live trace before disk read, not proof of external custody/authenticity/freshness/anti-rollback. Replaying an older pending snapshot is not globally prevented.",
+  "public_api_scope": "Single terminal ticket per two-row stream, fixed complete model version, research raw-gradient proposals only. State arrays are private with copying getters; same-thread no concurrent model mutation assumed.",
+  "refusal_cases": [
+    "duplicate_ordinal",
+    "skipped_ordinal",
+    "wrong_sequence",
+    "reversed_rows",
+    "changed_encoder_on_advance",
+    "changed_encoder_on_restore",
+    "wrong_layout",
+    "snapshot_h_digest",
+    "snapshot_e_digest",
+    "wrong_restore_sequence",
+    "wrong_action_at_freeze",
+    "wrong_head_at_teach",
+    "wrong_target_identity",
+    "wrong_target_mask",
+    "wrong_target_weight",
+    "wrong_ticket",
+    "duplicate_teach_after_taught_restore"
+  ],
+  "refusal_acceptance": "All expected refusals must have the exact registered error and preserve joint snapshot bytes; code-object profiles must show zero additional real source method calls.",
+  "oracle": {
+    "source": "Previously executed original BPTT and every coordinate of all three FD grids in #8211 exact artifacts. No source forward/backward or FD rerun.",
+    "coordinates_per_case": 46,
+    "archived_fd_estimates_per_case": 138,
+    "new_independent_tasks": 0,
+    "byte_equality": "Immediate versus delayed fresh-process proposal; terminal pending snapshot after resumed step2 versus parent terminal snapshot.",
+    "archived_step2_state_and_trace_comparison": "Frozen bptt_atol/bptt_rtol; cross-run floating replay is not required bitwise. New main/worker replay in the same VM is strictly byte-equal."
+  },
+  "tolerances": {
+    "bptt_atol": 5e-12,
+    "bptt_rtol": 5e-11,
+    "fd_atol": 5e-07,
+    "fd_rtol": 2e-05
+  },
+  "budget": {
+    "campaigns": 1,
+    "datasets_reused": 2,
+    "new_model_constructions": 4,
+    "fresh_worker_processes": 2,
+    "same_process_pending_reloads": 2,
+    "same_process_taught_reloads": 2,
+    "expected_source_calls": {
+      "__init__": 4,
+      "initial_state": 8,
+      "_step": 20,
+      "_head": 4,
+      "_coarsened_loss_and_gradient": 4,
+      "forward": 0,
+      "loss_and_grads": 0,
+      "fit_step": 0
+    },
+    "optimizer_steps": 0,
+    "new_finite_difference_calls": 0,
+    "new_independent_tasks": 0,
+    "timeout_s": 180,
+    "worker_timeout_s": 60,
+    "gpu": false,
+    "dependency_downloads": false,
+    "automatic_replay": false
+  },
+  "counter_method": "sys.setprofile observes actual pinned source code-object call and return events without replacing Model methods. __init__ returns None normally; other observed successful methods require non-null returns. Failed guard cases must not increment any source-method counter.",
+  "preservation": "All frozen files, fixture hashes, every successful h/e prefix snapshot, external request/snapshot pins, proposals, error prefixes, worker commands/stdout/stderr, attempted/completed counts and provider release are retained. Cases/thresholds are not reselected after execution.",
+  "nonclaims": [
+    "New independent task performance or RSI",
+    "Whole production owner integration",
+    "External target authenticity or trusted custody",
+    "Global exactly-once or anti-rollback across old snapshots",
+    "New Q32 update or parameter fitting",
+    "General online gradients across changed parameters",
+    "Fresh FD confirmation of a new task"
+  ],
+  "frozen_at_utc": "2026-12-08T20:33:47.669831+00:00",
+  "original_loss_all_allowed_contract": "Original coarsened loss legally accepts all-allowed zero-information rows. Pending is a deliberate narrower policy of this teaching interface; source contract is unchanged.",
+  "identity_and_logging_cost": "Each guard reads source bytes and serializes/hashes all parameters including the head; pending ticket and audit snapshots add storage. No optimal whole-API complexity or speed claim.",
+  "compute_preference": {
+    "provider": "colab",
+    "account": "sunfo",
+    "accelerator": "cpu",
+    "installed_numpy_only": true
+  }
+}

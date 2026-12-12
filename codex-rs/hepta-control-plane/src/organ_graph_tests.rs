@@ -16,7 +16,7 @@ fn generation(value: u64) -> Generation {
 
 fn graph() -> OrganGraphsV1 {
     let evidence = Digest32::of_bytes(b"fixture-only evidence");
-    let generation = generation(1);
+    let generation = generation(/*value*/ 1);
     OrganGraphsV1 {
         generation,
         organs: (0..3)
@@ -121,7 +121,7 @@ fn ports_scope_and_central_dependencies_fail_closed() {
         Err(OrganGraphError::CentralSafetyDependency)
     );
     let mut candidate = graph();
-    candidate.feedback[0].reference_generation = generation(2);
+    candidate.feedback[0].reference_generation = generation(/*value*/ 2);
     assert_eq!(candidate.validate(), Err(OrganGraphError::FeedbackProfile));
 }
 

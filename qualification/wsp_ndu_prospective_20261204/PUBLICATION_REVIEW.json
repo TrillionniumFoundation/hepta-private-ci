@@ -1,0 +1,187 @@
+{
+  "schema": "hepta.prospective-independent-publication-review.v1",
+  "reviewer": "research",
+  "status": "PASS_WITH_EXPLICIT_SCOPE",
+  "scientific_verdict": "FAIL",
+  "manifest_sha256": "81489f3dc781665a976c3beb3cb485fd5e1a5d53c1a23d126d70b7a3517d1a34",
+  "archive_replay": {
+    "archive_consistency": "PASS",
+    "argmax_checks": 3624,
+    "cpu_seconds": 0.7421781649999999,
+    "dp_rerun": false,
+    "entropy_draws": 0,
+    "execution_authentication_claim": false,
+    "manifest_sha256": "81489f3dc781665a976c3beb3cb485fd5e1a5d53c1a23d126d70b7a3517d1a34",
+    "model_or_native_calls": 0,
+    "owner_model_pins_not_publicly_verified": 4,
+    "primary_negative_context_count_with_comparator_multiplicity": 839,
+    "primary_unresolved": 0,
+    "public_files": 105,
+    "public_plan_pins": 19,
+    "scientific_verdict": "FAIL",
+    "solver_calls": 0
+  },
+  "optimized_python_rejections": [
+    {
+      "mode": "-O",
+      "exit": 1,
+      "stdout_bytes": 0,
+      "rejected_before_imports_and_data_reads": true
+    },
+    {
+      "mode": "PYTHONOPTIMIZE=1",
+      "exit": 1,
+      "stdout_bytes": 0,
+      "rejected_before_imports_and_data_reads": true
+    }
+  ],
+  "public_boundary_review": {
+    "schema": "hepta.prospective-independent-publication-scan.v1",
+    "status": "PASS",
+    "manifest_sha256": "81489f3dc781665a976c3beb3cb485fd5e1a5d53c1a23d126d70b7a3517d1a34",
+    "json_documents_scanned": 75,
+    "decoded_json_bytes": 45838210,
+    "recursive_keys_checked": 841654,
+    "forbidden_parameter_fields": [
+      "b1",
+      "b2",
+      "candidate_json",
+      "hidden_f64_le_hex",
+      "hidden_feature_words",
+      "hidden_features",
+      "hidden_values",
+      "network",
+      "original_json",
+      "serialized_head_f64_le_hex",
+      "w1",
+      "w2"
+    ],
+    "forbidden_findings": [],
+    "long_string_fields": [
+      {
+        "path": "native/START_TOOL_RECEIPT.json/content/0/text",
+        "characters": 7554
+      },
+      {
+        "path": "native/READ_TOOL_RECEIPT.json/content/0/text",
+        "characters": 6184
+      }
+    ],
+    "source_long_literals": [
+      {
+        "path": "remote_bootstrap.py",
+        "characters": 6216,
+        "sha256": "4f61323a8d9128fc7d18defdd46a969d5d778d251232bba6df0dab5d7b1da99f"
+      },
+      {
+        "path": "sources/hcsn/task_value_factorial_20261030/task.py",
+        "characters": 530,
+        "sha256": "09c524fff916515fce7fc4bfa03857888d966b7a6ad90408defe35a004c7e93e"
+      }
+    ],
+    "start_bootstrap_exact_frozen_source": true,
+    "embedded_bootstrap_exact_runner": true,
+    "start_private_stdin_absent_from_return": true,
+    "read_hex_matches_public_execution_receipt": true,
+    "four_omitted_owner_model_hashes_match_plan": true,
+    "synthetic_latent_labels_public": true,
+    "scan_scope": "Recursive parameter-field scan and exact decoding of retained bootstrap/output; not a proof of information-theoretic privacy from scores."
+  },
+  "display_precision_review": {
+    "schema": "hepta.prospective-display-precision-review.v1",
+    "source_sha256": "c808cb337ddb23e2f0c0d7677dfe43ce8473cb57c00cc349ec8641534b1613a1",
+    "findings": [
+      {
+        "world": 0,
+        "law": "stored_native",
+        "exact_strict_negative": true,
+        "decimal_display_encloses_exact": false,
+        "decimal_low_inward": true,
+        "decimal_upper_inward": true,
+        "display_lo_minus_exact_lo": "220377163286515014881579394025988907/106338239662793269832304564822427566080000000000000000",
+        "display_hi_minus_exact_hi": "-853082833600627476561076951834645507/132922799578491587290380706028034457600000000000000000"
+      },
+      {
+        "world": 0,
+        "law": "normalized_CTMC_fitted_decoder",
+        "exact_strict_negative": true,
+        "decimal_display_encloses_exact": false,
+        "decimal_low_inward": true,
+        "decimal_upper_inward": true,
+        "display_lo_minus_exact_lo": "845128918208073499620718607704093623/265845599156983174580761412056068915200000000000000000",
+        "display_hi_minus_exact_hi": "-1574955190250132248607852510651970253/265845599156983174580761412056068915200000000000000000"
+      },
+      {
+        "world": 1,
+        "law": "stored_native",
+        "exact_strict_negative": true,
+        "decimal_display_encloses_exact": false,
+        "decimal_low_inward": true,
+        "decimal_upper_inward": false,
+        "display_lo_minus_exact_lo": "150372516637763666981/11805916207174113034240000000000000000",
+        "display_hi_minus_exact_hi": "160446604294783368777/11805916207174113034240000000000000000"
+      },
+      {
+        "world": 1,
+        "law": "normalized_CTMC_fitted_decoder",
+        "exact_strict_negative": true,
+        "decimal_display_encloses_exact": false,
+        "decimal_low_inward": true,
+        "decimal_upper_inward": false,
+        "display_lo_minus_exact_lo": "225851746942806841439/11805916207174113034240000000000000000",
+        "display_hi_minus_exact_hi": "711767320804525000511/59029581035870565171200000000000000000"
+      }
+    ],
+    "scientific_result_changed": false,
+    "required_doc_clarification": "Decimal display endpoints are approximations; exact lo/hi Fractions carry the enclosure and sign proof."
+  },
+  "display_correction": {
+    "changes": [
+      "Add one paragraph applying to all four witnesses: decimal endpoints/display are approximations, exact rational lo/hi define certified bounds.",
+      "Replace one strict-enclosure claim and label the other decimal endpoint displays approximate."
+    ],
+    "dp_rerun": false,
+    "entropy_draws": 0,
+    "native_calls": 0,
+    "new_report_sha256": "0189f4139a403620ace9e32760a322136bb37d3c25cadc958abfb4387f9dad16",
+    "old_manifest_file": "publication_history/MANIFEST.before_decimal_display_clarification.json",
+    "old_public_manifest_sha256": "381ccd37aaaab77b6a9083b1972a968647d526bc2f6f38c23d5760cdea9a401d",
+    "old_report_file": "publication_history/REPORT.before_decimal_display_clarification.zh.md",
+    "old_report_sha256": "c1a9a37bebd72ad592a3d9277e7122311eea366b99d2c3395069e5c046c670b1",
+    "original_result_and_all_frozen_algorithms_unchanged": true,
+    "reason": "Independent publication review found nearest-F64 display endpoints were incorrectly described as strict enclosing decimal bounds. Exact rational lo/hi and scientific signs/counts were correct and remain unchanged.",
+    "schema": "hepta.prospective-post-result-document-correction.v1",
+    "solver_calls": 0
+  },
+  "decimal_display_issue_closed_before_publication": true,
+  "old_report_and_manifest_preserved_exactly": true,
+  "new_python_line_counts": {
+    "common.py": 41,
+    "evaluate.py": 255,
+    "generate.py": 70,
+    "native_run.py": 89,
+    "remote_bootstrap.py": 7,
+    "run_local.py": 48,
+    "verify_archive.py": 149
+  },
+  "new_python_total": 659,
+  "main_doc_lines": {
+    "README.md": 31,
+    "REPORT.zh.md": 82
+  },
+  "review_stages": [
+    "Frozen generator and mathematical-source identities; historical copied sources distinguished from new code.",
+    "Preseed source snapshots, post-review freeze, once-only entropy and generation identity chain.",
+    "Retained actual native responses and exact interval sign/count consistency, using the independent source/execution review; no new DP.",
+    "Public archive verifier, optimization rejection, embedded receipt boundary and decimal display clarification."
+  ],
+  "mechanical_archive_scope": "Historical sources, preseed snapshots, publication_history and machine evidence are retained byte-identically or through manifest-pinned lossless compression. The 659-line current Python plus navigation/report prose is the coherent new research/archive surface.",
+  "source_and_execution_review_pin": "d3a67d3cb69d2ac91b001c302c8d39ec7b3653b591089920c777612ea58902ec",
+  "owner_model_bytes_reaudited_here": false,
+  "dp_rerun_by_publication_reviewer": false,
+  "new_native_calls": 0,
+  "new_model_calls": 0,
+  "new_solver_calls": 0,
+  "new_entropy_draws": 0,
+  "scope": "Public archive consistency and publication boundary review. Retained execution evidence is not hardware authentication. Synthetic cohort packets and realized latent labels are explicitly public; private checkpoint/hidden-feature/constraint bytes and packed stdin remain omitted. The finite-domain positive package remains unchanged; this prospective scientific FAIL remains a separate appendix."
+}
