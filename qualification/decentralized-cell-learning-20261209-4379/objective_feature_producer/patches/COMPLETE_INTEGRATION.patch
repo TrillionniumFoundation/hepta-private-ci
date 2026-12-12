@@ -1,0 +1,1384 @@
+diff --git a/codex-rs/hepta-agentd/src/lib.rs b/codex-rs/hepta-agentd/src/lib.rs
+index 3df69f96efe7bdf1619561074d8efddf334aedc3..860c389d5a5b5fb732b7db84a8ac69c1a8f2c36c 100644
+--- a/codex-rs/hepta-agentd/src/lib.rs
++++ b/codex-rs/hepta-agentd/src/lib.rs
+@@ -241,9 +241,16 @@ pub use lane_b_runtime::RunRecovery;
+ pub use lane_b_runtime::RunSnapshot;
+ pub use lane_b_runtime::RuntimeComposition;
+ pub use neuron_runtime::AgentdNeuronOwner;
++pub use objective_input_replay::AgentdObjectiveEpisodeFeaturesV1;
++pub use objective_input_replay::AgentdObjectiveFeatureWitnessV1;
+ pub use objective_input_replay::AgentdObjectiveReplayInputV1;
+ pub use objective_input_replay::AgentdStoredObjectiveInputV1;
++pub use objective_input_replay::ObjectiveEpisodeFeatureErrorV1;
++pub use objective_input_replay::ObjectiveInputFeatureErrorV1;
+ pub use objective_input_replay::ObjectiveInputReplayErrorV1;
++pub use objective_input_replay::ObjectiveSemanticEncodeRequestV1;
++pub use objective_input_replay::ObjectiveSemanticEncoderProfileV1;
++pub use objective_input_replay::objective_semantic_byte_profile_digest_v1;
+ pub use objective_runtime::AgentdObjectiveInputOwnerV1;
+ pub use objective_runtime::AgentdObservedObjectiveInputV1;
+ pub use objective_runtime::ObjectiveInputCapacityV1;
+diff --git a/codex-rs/hepta-agentd/src/objective_input_episode.rs b/codex-rs/hepta-agentd/src/objective_input_episode.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..0bf03417fc95f13f929190adabbbd4dd5ba44889
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/objective_input_episode.rs
+@@ -0,0 +1,136 @@
++//! Join exact historical objective features to a current sealed Episode.
++//!
++//! The original Generator must already attest Decision -> Replay source using
++//! the existing relation protocol. This does not infer missing state, teacher
++//! propensities, live model utility, or a physical pre-action Encoder call.
++
++use codex_hepta_learning_ledger::LedgerWriter;
++use codex_hepta_learning_ledger::OwnerLearningEpisodeProjectionV1;
++use codex_hepta_learning_ledger::OwnerLearningEpisodeV1;
++use codex_hepta_learning_ledger::ProductionLedgerError;
++use codex_hepta_memory::CognitiveStore;
++use codex_hepta_neuron::SharedFeatureBatchV1;
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++
++use super::AgentdObjectiveFeatureWitnessV1;
++use super::ObjectiveInputFeatureErrorV1;
++use super::ObjectiveSemanticEncoderProfileV1;
++use crate::DecisionReplayBindingErrorV1;
++use crate::SignedDecisionReplayBindingV1;
++use crate::verify_decision_replay_bindings_v1;
++
++#[derive(Debug, thiserror::Error)]
++pub enum ObjectiveEpisodeFeatureErrorV1 {
++    #[error("objective Episode feature source: {0}")]
++    Feature(#[from] ObjectiveInputFeatureErrorV1),
++    #[error("objective Episode ledger: {0}")]
++    Ledger(#[from] ProductionLedgerError),
++    #[error("objective Episode original Generator relation: {0}")]
++    Relation(#[from] DecisionReplayBindingErrorV1),
++    #[error("objective Episode binding: {0}")]
++    Binding(&'static str),
++}
++
++/// Borrowed, currently checked input/target pair. The Episode retains missing,
++/// pending, censored, corrected and revoked-label semantics from its owner.
++/// No public constructor turns a caller-authored row into this view.
++pub struct AgentdObjectiveEpisodeFeaturesV1<'a> {
++    episode: &'a OwnerLearningEpisodeV1,
++    features: &'a SharedFeatureBatchV1,
++    binding_digest: Digest32,
++    source_relation_digest: Digest32,
++}
++
++impl AgentdObjectiveEpisodeFeaturesV1<'_> {
++    pub fn episode(&self) -> &OwnerLearningEpisodeV1 {
++        self.episode
++    }
++
++    pub fn features(&self) -> &SharedFeatureBatchV1 {
++        self.features
++    }
++
++    pub fn binding_digest(&self) -> Digest32 {
++        self.binding_digest
++    }
++
++    pub fn source_relation_digest(&self) -> Digest32 {
++        self.source_relation_digest
++    }
++
++    pub fn authority(&self) -> AuthorityPosture {
++        AuthorityPosture::DENY_ALL
++    }
++}
++
++impl AgentdObjectiveFeatureWitnessV1 {
++    /// Revalidate the real source and exact ledger cut, then verify the complete
++    /// original-Generator relation set, then recheck source permission and the
++    /// ledger cut. The complete dataset must be related to this Replay source;
++    /// arbitrary mixed-source cohorts are not admitted by this interface.
++    /// The caller must still interpret the model's parameter scope. No model
++    /// update, holdout consumption or tool effect occurs. Cross-owner checks
++    /// are not a distributed atomic lease.
++    pub async fn join_learning_episode<'a>(
++        &'a self,
++        store: &CognitiveStore,
++        ledger: &LedgerWriter,
++        projection: &'a OwnerLearningEpisodeProjectionV1,
++        expected_profile: &ObjectiveSemanticEncoderProfileV1,
++        decision_event_digest: Digest32,
++        bindings: &[SignedDecisionReplayBindingV1],
++    ) -> Result<AgentdObjectiveEpisodeFeaturesV1<'a>, ObjectiveEpisodeFeatureErrorV1> {
++        let now = crate::authbus_ingress::now_ms()
++            .map_err(|_| ObjectiveEpisodeFeatureErrorV1::Binding("host clock"))?;
++        projection.revalidate(ledger, now)?;
++        self.read_features(store, expected_profile).await?;
++        let now = crate::authbus_ingress::now_ms()
++            .map_err(|_| ObjectiveEpisodeFeatureErrorV1::Binding("host clock"))?;
++        projection.revalidate(ledger, now)?;
++        let records = ledger.read_dataset_records(projection.dataset(), now)?;
++        let relation = verify_decision_replay_bindings_v1(
++            &self.replay.source,
++            self.replay.source.consumer(),
++            projection.dataset(),
++            &records,
++            ledger.verifier(),
++            bindings,
++            now,
++        )?;
++        let episode = projection
++            .episodes()
++            .iter()
++            .find(|episode| episode.decision_event_digest() == decision_event_digest)
++            .ok_or(ObjectiveEpisodeFeatureErrorV1::Binding(
++                "exact Decision event",
++            ))?;
++        if &episode.teacher_decision().episode_id != self.run_id() {
++            return Err(ObjectiveEpisodeFeatureErrorV1::Binding(
++                "captured run Episode",
++            ));
++        }
++        if episode.input().objective_digest != self.objective_digest() {
++            return Err(ObjectiveEpisodeFeatureErrorV1::Binding(
++                "captured objective",
++            ));
++        }
++        let binding_digest = Digest32::of_parts(&[
++            b"hepta.agentd.objective-episode-feature-input.v1",
++            self.witness_digest.as_array(),
++            projection.dataset().snapshot.dataset_digest.as_array(),
++            episode.decision_event_digest().as_array(),
++            relation.as_array(),
++        ]);
++        let features = self.read_features(store, expected_profile).await?;
++        let now = crate::authbus_ingress::now_ms()
++            .map_err(|_| ObjectiveEpisodeFeatureErrorV1::Binding("host clock"))?;
++        projection.revalidate(ledger, now)?;
++        Ok(AgentdObjectiveEpisodeFeaturesV1 {
++            episode,
++            features,
++            binding_digest,
++            source_relation_digest: relation,
++        })
++    }
++}
+diff --git a/codex-rs/hepta-agentd/src/objective_input_episode_test_support.rs b/codex-rs/hepta-agentd/src/objective_input_episode_test_support.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..c1aa89b13dd8d6694df296498792bb2d97ec2a33
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/objective_input_episode_test_support.rs
+@@ -0,0 +1,243 @@
++//! Synthetic learning principals with the actual witnessed LedgerWriter.
++
++use super::*;
++use codex_hepta_learning_ledger::*;
++use codex_hepta_types::ProbabilityQ32;
++use ed25519_dalek::Signer;
++use ed25519_dalek::SigningKey;
++use std::fs::File;
++use std::fs::OpenOptions;
++
++const NAMES: [&str; 4] = ["generator", "observer", "evaluator", "other-generator"];
++const ROLES: [LearningEvidenceRoleV1; 4] = [
++    LearningEvidenceRoleV1::Generator,
++    LearningEvidenceRoleV1::Observer,
++    LearningEvidenceRoleV1::Evaluator,
++    LearningEvidenceRoleV1::Generator,
++];
++
++pub(super) struct EpisodeFixture {
++    _root: tempfile::TempDir,
++    pub writer: LedgerWriter,
++    keys: [SigningKey; 4],
++    observer: AuthenticatedPrincipalV1,
++}
++
++impl EpisodeFixture {
++    pub fn new(objective: Digest32) -> Self {
++        let root = tempfile::tempdir().unwrap();
++        let now = crate::authbus_ingress::now_ms().unwrap();
++        let keys = [11, 22, 33, 44].map(|seed| SigningKey::from_bytes(&[seed; 32]));
++        let trust = LearningEvidenceTrustV1 {
++            scope_digest: digest("feature-episode-scope"),
++            objective_digest: objective,
++            authority_epoch: 7,
++            signers: keys
++                .iter()
++                .enumerate()
++                .map(|(index, key)| TrustedLearningSignerV1 {
++                    principal: AuthenticatedPrincipalV1 {
++                        principal_id: id(NAMES[index]),
++                        credential_chain_digest: digest(&format!("credential-{index}")),
++                        signing_key_digest: Digest32::of_bytes(&key.verifying_key().to_bytes()),
++                        scope_digest: digest("feature-episode-scope"),
++                        authority_epoch: 7,
++                        authenticated_at: now - 1000,
++                        expires_at: now + 120_000,
++                    },
++                    controller_id: id(&format!("controller-{index}")),
++                    verifying_key: key.verifying_key().to_bytes(),
++                    roles: vec![ROLES[index]],
++                    revoked_at: None,
++                })
++                .collect(),
++        };
++        let observer = trust.signers[1].principal.clone();
++        let root_key = SigningKey::from_bytes(&[99; 32]);
++        let trust_root = LearningTrustRootV1 {
++            root_id: id("feature-episode-root"),
++            scope_digest: trust.scope_digest,
++            verifying_key: root_key.verifying_key().to_bytes(),
++            valid_from: now - 10_000,
++            expires_at: now + 180_000,
++            revoked_at: None,
++        };
++        let mut distribution = SignedLearningTrustDistributionV1 {
++            distribution: LearningTrustDistributionV1 {
++                distribution_id: id("feature-episode-trust"),
++                generation: 1,
++                effective_at: now - 500,
++                trust,
++            },
++            root_id: trust_root.root_id.clone(),
++            issued_at: now - 600,
++            expires_at: now + 120_000,
++            signature: [0; 64],
++        };
++        distribution.signature = root_key
++            .sign(&distribution.signing_bytes().unwrap())
++            .to_bytes();
++        let activated = activate_learning_trust(&trust_root, distribution, None, now).unwrap();
++        let file = |name: &str| {
++            OpenOptions::new()
++                .read(true)
++                .write(true)
++                .create_new(true)
++                .open(root.path().join(name))
++                .unwrap()
++        };
++        let ledger =
++            DurableLedger::create(file("ledger"), digest("feature-episode-ledger"), 64).unwrap();
++        let witness =
++            LedgerWitnessStore::create(file("witness"), digest("feature-episode-ledger")).unwrap();
++        let directory = File::open(root.path()).unwrap();
++        let writer =
++            LedgerWriter::from_durable(ledger, witness, activated, &directory, &directory).unwrap();
++        let mut fixture = Self {
++            _root: root,
++            writer,
++            keys,
++            observer,
++        };
++        // Freeze requires an actual Observer watermark. This independent
++        // auxiliary Episode stays Pending; no selected teacher label is filled.
++        fixture.append(
++            id("fixture-watermark-run"),
++            id("fixture-watermark-decision"),
++        );
++        let outcome = AuthenticatedOutcomeV1 {
++            record_id: id("fixture-watermark-record"),
++            outcome_id: id("fixture-watermark-outcome"),
++            episode_id: id("fixture-watermark-run"),
++            observer: fixture.observer.clone(),
++            observed_at: None,
++            value: None,
++            unit_profile_digest: digest("fixture-units"),
++            support_digest: digest("fixture-pending-support"),
++            watermark: OutcomeWatermarkV1 {
++                latest_observable_at: now,
++                expected_delay_profile_digest: digest("fixture-delay"),
++                terminality: OutcomeTerminalityV1::Pending,
++                censoring_reason: None,
++                correction_predecessor: None,
++                finalized_at: None,
++            },
++        };
++        let evidence = fixture.sign(1, &outcome_signing_payload_v2(&outcome));
++        fixture
++            .writer
++            .append_outcome(
++                fixture.writer.snapshot().unwrap().head_digest,
++                outcome,
++                &evidence,
++                crate::authbus_ingress::now_ms().unwrap(),
++            )
++            .unwrap();
++        fixture
++    }
++
++    pub fn sign(&self, index: usize, payload: &[u8]) -> SignedLearningEvidenceV1 {
++        let now = crate::authbus_ingress::now_ms().unwrap();
++        let mut evidence = SignedLearningEvidenceV1 {
++            evidence_id: id(&format!("feature-episode-evidence-{index}")),
++            principal_id: id(NAMES[index]),
++            role: ROLES[index],
++            trust_digest: self.writer.verifier().trust_digest(),
++            scope_digest: digest("feature-episode-scope"),
++            objective_digest: self.writer.verifier().objective_digest(),
++            authority_epoch: 7,
++            issued_at: now - 50,
++            expires_at: now + 30_000,
++            payload_digest: Digest32::of_bytes(payload),
++            signature: [0; 64],
++        };
++        evidence.signature = self.keys[index].sign(&evidence.signing_bytes()).to_bytes();
++        evidence
++    }
++
++    pub fn append(&mut self, run_id: StableId, record_id: StableId) -> Digest32 {
++        let candidates = vec![id("read"), id("abstain")];
++        let decision = ProductionDecisionV2 {
++            record_id,
++            episode_id: run_id,
++            run_snapshot_digest: digest("separate-fixture-run-snapshot"),
++            objective_digest: self.writer.verifier().objective_digest(),
++            policy_digest: digest("fixture-policy"),
++            candidate_ids: candidates.clone(),
++            selected_candidate_id: id("read"),
++            selected_propensity: ProbabilityQ32::from_raw(17).unwrap(),
++            completeness: CandidateSetCompletenessReceiptV1 {
++                set_id: id("fixture-candidate-set"),
++                state_digest: digest("fixture-state"),
++                generator_id: id("generator"),
++                generator_code_digest: digest("fixture-generator"),
++                grammar_digest: digest("fixture-grammar"),
++                hard_filter_digest: digest("fixture-hard-filter"),
++                truncation_digest: digest("fixture-truncation"),
++                candidates_digest: candidate_ids_digest_v2(&candidates),
++                candidate_count: 2,
++                omitted_count_bound: 0,
++                canonical_order_digest: candidate_order_digest_v2(&candidates),
++                complete_for_generator: true,
++            },
++            support_digest: digest("original-decision-support-preserved"),
++        };
++        let evidence = self.sign(0, &decision_signing_payload_v2(&decision).unwrap());
++        self.writer
++            .append_decision(
++                self.writer.snapshot().unwrap().head_digest,
++                decision,
++                &evidence,
++                crate::authbus_ingress::now_ms().unwrap(),
++            )
++            .unwrap()
++            .event_digest
++    }
++
++    pub fn project(&self) -> OwnerLearningEpisodeProjectionV1 {
++        let now = crate::authbus_ingress::now_ms().unwrap();
++        let plan = DatasetFreezePlanV2 {
++            snapshot_id: id("feature-episode-cut"),
++            objective_digest: self.writer.verifier().objective_digest(),
++            inclusion_policy_digest: digest("fixture-inclusion"),
++        };
++        let evidence = self.sign(
++            2,
++            &dataset_freeze_signing_payload_v2(&self.writer.snapshot().unwrap(), &plan).unwrap(),
++        );
++        let dataset = self.writer.freeze_dataset(plan, &evidence, now).unwrap();
++        self.writer
++            .rebuild_learning_episodes_v1(&dataset, 64, now)
++            .unwrap()
++    }
++
++    pub fn relations(
++        &self,
++        source: &SharedExperienceUseV1,
++        projection: &OwnerLearningEpisodeProjectionV1,
++        generator: usize,
++    ) -> Vec<crate::SignedDecisionReplayBindingV1> {
++        self.writer
++            .read_dataset_records(
++                projection.dataset(),
++                crate::authbus_ingress::now_ms().unwrap(),
++            )
++            .unwrap()
++            .into_iter()
++            .filter(|record| matches!(record.event, LedgerEvent::AuthenticatedDecisionV2(_)))
++            .map(|record| {
++                let binding = crate::DecisionReplayBindingV1::for_decision(
++                    source,
++                    projection.dataset().snapshot.dataset_digest,
++                    record,
++                )
++                .unwrap();
++                let evidence = self.sign(
++                    generator,
++                    &crate::decision_replay_binding_payload_v1(&binding).unwrap(),
++                );
++                crate::SignedDecisionReplayBindingV1 { binding, evidence }
++            })
++            .collect()
++    }
++}
+diff --git a/codex-rs/hepta-agentd/src/objective_input_episode_tests.rs b/codex-rs/hepta-agentd/src/objective_input_episode_tests.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..0e7ebccd5dda407ed6286466a5e03a199cd984a8
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/objective_input_episode_tests.rs
+@@ -0,0 +1,250 @@
++//! The source is a real signed fixture publication; the teacher and Encoder are
++//! explicit fixtures. This qualifies joining semantics, not user-model utility.
++
++use super::*;
++use crate::ObjectiveEpisodeFeatureErrorV1;
++use std::assert_eq;
++
++#[path = "objective_input_episode_test_support.rs"]
++mod support;
++use support::EpisodeFixture;
++
++#[tokio::test]
++async fn objective_semantic_episode_join_preserves_unknown_labels_and_exact_teacher_propensity() {
++    let source = FeatureFixture::new(0).await;
++    let profile = encoder_profile();
++    let mut encoder = fixture_encoder(&profile);
++    let witness = source
++        .replay
++        .encode_semantic_body_for_cells(&source.store, source.request(), &profile, &mut encoder)
++        .await
++        .unwrap();
++    let mut learning = EpisodeFixture::new(witness.objective_digest());
++    let selected = learning.append(witness.run_id().clone(), id("joined-decision"));
++    let projection = learning.project();
++    let bindings = learning.relations(&source.source, &projection, 0);
++    let joined = witness
++        .join_learning_episode(
++            &source.store,
++            &learning.writer,
++            &projection,
++            &profile,
++            selected,
++            &bindings,
++        )
++        .await
++        .unwrap();
++    assert_eq!(joined.episode().decision_event_digest(), selected);
++    assert_eq!(
++        joined
++            .episode()
++            .teacher_decision()
++            .selected_propensity
++            .raw(),
++        17
++    );
++    assert_eq!(joined.episode().current_outcome(), None);
++    assert_eq!(joined.episode().terminal_value(), None);
++    assert_eq!(joined.features().feature_digest(), witness.feature_digest());
++    assert_eq!(joined.authority(), AuthorityPosture::DENY_ALL);
++    assert!(!joined.binding_digest().is_zero());
++    assert!(!joined.source_relation_digest().is_zero());
++    let other_generator = learning.relations(&source.source, &projection, 3);
++    assert!(matches!(
++        witness
++            .join_learning_episode(
++                &source.store,
++                &learning.writer,
++                &projection,
++                &profile,
++                selected,
++                &other_generator
++            )
++            .await,
++        Err(ObjectiveEpisodeFeatureErrorV1::Relation(
++            crate::DecisionReplayBindingErrorV1::Binding("original Generator identity")
++        ))
++    ));
++    assert!(
++        witness
++            .join_learning_episode(
++                &source.store,
++                &learning.writer,
++                &projection,
++                &profile,
++                selected,
++                &[]
++            )
++            .await
++            .is_err()
++    );
++    source.finish().await;
++}
++
++#[tokio::test]
++async fn objective_semantic_episode_join_refuses_attested_wrong_run_or_objective() {
++    let source = FeatureFixture::new(0).await;
++    let profile = encoder_profile();
++    let mut encoder = fixture_encoder(&profile);
++    let witness = source
++        .replay
++        .encode_semantic_body_for_cells(&source.store, source.request(), &profile, &mut encoder)
++        .await
++        .unwrap();
++    for (objective, run, expected) in [
++        (
++            witness.objective_digest(),
++            id("different-run"),
++            "captured run Episode",
++        ),
++        (
++            digest("different-objective"),
++            witness.run_id().clone(),
++            "captured objective",
++        ),
++    ] {
++        let mut learning = EpisodeFixture::new(objective);
++        let selected = learning.append(run, id("joined-decision"));
++        let projection = learning.project();
++        let bindings = learning.relations(&source.source, &projection, 0);
++        let result = witness
++            .join_learning_episode(
++                &source.store,
++                &learning.writer,
++                &projection,
++                &profile,
++                selected,
++                &bindings,
++            )
++            .await;
++        assert!(
++            matches!(result, Err(ObjectiveEpisodeFeatureErrorV1::Binding(message)) if message == expected)
++        );
++    }
++    source.finish().await;
++}
++
++#[tokio::test]
++async fn objective_semantic_episode_join_revalidates_ledger_cut_and_current_replay() {
++    let source = FeatureFixture::new(0).await;
++    let profile = encoder_profile();
++    let mut encoder = fixture_encoder(&profile);
++    let witness = source
++        .replay
++        .encode_semantic_body_for_cells(&source.store, source.request(), &profile, &mut encoder)
++        .await
++        .unwrap();
++    let mut learning = EpisodeFixture::new(witness.objective_digest());
++    let selected = learning.append(witness.run_id().clone(), id("joined-decision"));
++    let old = learning.project();
++    let old_bindings = learning.relations(&source.source, &old, 0);
++    learning.append(id("unrelated-run"), id("later-decision"));
++    assert!(matches!(
++        witness
++            .join_learning_episode(
++                &source.store,
++                &learning.writer,
++                &old,
++                &profile,
++                selected,
++                &old_bindings
++            )
++            .await,
++        Err(ObjectiveEpisodeFeatureErrorV1::Ledger(_))
++    ));
++    let current = learning.project();
++    let bindings = learning.relations(&source.source, &current, 0);
++    assert!(
++        witness
++            .join_learning_episode(
++                &source.store,
++                &learning.writer,
++                &current,
++                &profile,
++                selected,
++                &bindings
++            )
++            .await
++            .is_ok()
++    );
++    source
++        .store
++        .revoke_shared_experience(&source.access, &source.source)
++        .await
++        .unwrap();
++    assert!(matches!(
++        witness
++            .join_learning_episode(
++                &source.store,
++                &learning.writer,
++                &current,
++                &profile,
++                selected,
++                &bindings
++            )
++            .await,
++        Err(ObjectiveEpisodeFeatureErrorV1::Feature(_))
++    ));
++    source.finish().await;
++}
++
++#[tokio::test]
++async fn objective_semantic_episode_join_selects_exact_decision_in_dataset() {
++    let source = FeatureFixture::new(0).await;
++    let profile = encoder_profile();
++    let mut encoder = fixture_encoder(&profile);
++    let witness = source
++        .replay
++        .encode_semantic_body_for_cells(&source.store, source.request(), &profile, &mut encoder)
++        .await
++        .unwrap();
++    let mut learning = EpisodeFixture::new(witness.objective_digest());
++    let other = learning.append(id("different-run"), id("different-run-decision"));
++    let selected = learning.append(witness.run_id().clone(), id("joined-decision"));
++    let projection = learning.project();
++    let bindings = learning.relations(&source.source, &projection, 0);
++    assert_eq!(projection.episodes().len(), 3);
++    let joined = witness
++        .join_learning_episode(
++            &source.store,
++            &learning.writer,
++            &projection,
++            &profile,
++            selected,
++            &bindings,
++        )
++        .await
++        .unwrap();
++    assert_eq!(joined.episode().decision_event_digest(), selected);
++    assert!(matches!(
++        witness
++            .join_learning_episode(
++                &source.store,
++                &learning.writer,
++                &projection,
++                &profile,
++                other,
++                &bindings
++            )
++            .await,
++        Err(ObjectiveEpisodeFeatureErrorV1::Binding(
++            "captured run Episode"
++        ))
++    ));
++    assert!(matches!(
++        witness
++            .join_learning_episode(
++                &source.store,
++                &learning.writer,
++                &projection,
++                &profile,
++                digest("absent-decision"),
++                &bindings
++            )
++            .await,
++        Err(ObjectiveEpisodeFeatureErrorV1::Binding(
++            "exact Decision event"
++        ))
++    ));
++    source.finish().await;
++}
+diff --git a/codex-rs/hepta-agentd/src/objective_input_features.rs b/codex-rs/hepta-agentd/src/objective_input_features.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..b74f119887a80f1479133ff8eed52b8a19ef159a
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/objective_input_features.rs
+@@ -0,0 +1,268 @@
++//! Experimental encoding of an owner-captured historical objective body.
++//!
++//! This explicit byte profile is not a production tokenizer or the historical
++//! 3072D text embedding profile. The body predates the run's dispatch; the
++//! Encoder call happens now. A witness grants no training or effect authority.
++
++use std::collections::BTreeSet;
++
++use codex_hepta_memory::CognitiveStore;
++use codex_hepta_memory::SharedExperiencePurposeV1;
++use codex_hepta_neuron::MAX_SHARED_ENCODER_CELLS_V1;
++use codex_hepta_neuron::MAX_SHARED_ENCODER_FEATURES_V1;
++use codex_hepta_neuron::SharedEncoderDriver;
++use codex_hepta_neuron::SharedEncoderError;
++use codex_hepta_neuron::SharedEncoderOwnerV1;
++use codex_hepta_neuron::SharedEncoderRequestV1;
++use codex_hepta_neuron::SharedFeatureBatchV1;
++use codex_hepta_neuron::canonical_shared_encoder_input_digest_v1;
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
++
++use super::AgentdObjectiveReplayInputV1;
++use super::ObjectiveInputReplayErrorV1;
++
++#[path = "objective_input_episode.rs"]
++mod episode;
++pub use episode::AgentdObjectiveEpisodeFeaturesV1;
++pub use episode::ObjectiveEpisodeFeatureErrorV1;
++
++/// Explicit host configuration for this experimental input profile. A declared
++/// digest is not backend enrollment; the host must supply the matching driver.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct ObjectiveSemanticEncoderProfileV1 {
++    pub encoder_digest: Digest32,
++    pub encoder_generation: Generation,
++    pub output_width: usize,
++    pub parameter_scope: String,
++    pub ordered_cell_ids: Vec<StableId>,
++}
++
++impl ObjectiveSemanticEncoderProfileV1 {
++    pub fn digest(&self) -> Result<Digest32, ObjectiveInputFeatureErrorV1> {
++        if self.encoder_digest.is_zero()
++            || !(1..=MAX_SHARED_ENCODER_FEATURES_V1).contains(&self.output_width)
++            || !(1..=MAX_SHARED_ENCODER_CELLS_V1).contains(&self.ordered_cell_ids.len())
++            || self.ordered_cell_ids.iter().collect::<BTreeSet<_>>().len()
++                != self.ordered_cell_ids.len()
++            || self.parameter_scope.trim().is_empty()
++            || self.parameter_scope.len() > 128
++            || self.parameter_scope.as_bytes().contains(&0)
++        {
++            return Err(ObjectiveInputFeatureErrorV1::Binding("encoder profile"));
++        }
++        let mut bytes = b"hepta.agentd.objective-semantic-encoder-profile.v1\0".to_vec();
++        bytes.extend_from_slice(objective_semantic_byte_profile_digest_v1().as_array());
++        bytes.extend_from_slice(self.encoder_digest.as_array());
++        bytes.extend_from_slice(&self.encoder_generation.get().to_be_bytes());
++        bytes.extend_from_slice(&(self.output_width as u64).to_be_bytes());
++        bytes.extend_from_slice(&(self.parameter_scope.len() as u64).to_be_bytes());
++        bytes.extend_from_slice(self.parameter_scope.as_bytes());
++        bytes.extend_from_slice(&(self.ordered_cell_ids.len() as u64).to_be_bytes());
++        for cell in &self.ordered_cell_ids {
++            bytes.extend_from_slice(&(cell.as_str().len() as u64).to_be_bytes());
++            bytes.extend_from_slice(cell.as_str().as_bytes());
++        }
++        Ok(Digest32::of_bytes(&bytes))
++    }
++}
++
++/// Fences the requested historical body, not a claim about a live run's epoch.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct ObjectiveSemanticEncodeRequestV1 {
++    pub request_id: StableId,
++    pub observation_digest: Digest32,
++    pub source_authority_epoch: u64,
++    pub source_generation: u64,
++}
++
++#[derive(Debug, thiserror::Error)]
++pub enum ObjectiveInputFeatureErrorV1 {
++    #[error("objective feature binding: {0}")]
++    Binding(&'static str),
++    #[error("objective semantic body exceeds the explicit 1..4096 byte profile")]
++    InputBound,
++    #[error("objective feature source before encoding: {0}")]
++    Source(#[from] ObjectiveInputReplayErrorV1),
++    #[error("objective Encoder invocation: {0}")]
++    Encoder(#[from] SharedEncoderError),
++    #[error("objective Encoder completed but output width differs from its profile")]
++    OutputWidth,
++    #[error("objective Encoder completed but current source use was refused: {0}")]
++    SourceAfterEncoding(ObjectiveInputReplayErrorV1),
++}
++
++/// No public constructor or wire decoder exists. Source permission is checked
++/// again by read_features; retained copies cannot be recalled after export.
++#[derive(Clone, Debug)]
++pub struct AgentdObjectiveFeatureWitnessV1 {
++    replay: AgentdObjectiveReplayInputV1,
++    profile: ObjectiveSemanticEncoderProfileV1,
++    batch: SharedFeatureBatchV1,
++    witness_digest: Digest32,
++}
++
++impl AgentdObjectiveFeatureWitnessV1 {
++    pub fn witness_digest(&self) -> Digest32 {
++        self.witness_digest
++    }
++
++    pub fn observation_digest(&self) -> Digest32 {
++        self.replay.observation.observation_digest()
++    }
++
++    pub fn objective_digest(&self) -> Digest32 {
++        self.replay.observation.record().snapshot.objective_digest
++    }
++
++    pub fn run_id(&self) -> &StableId {
++        &self.replay.observation.record().snapshot.run_id
++    }
++
++    pub fn source_authority_epoch(&self) -> u64 {
++        self.replay.observation.record().snapshot.authority_epoch
++    }
++
++    pub fn source_generation(&self) -> u64 {
++        self.replay.observation.record().snapshot.generation
++    }
++
++    pub fn request_id(&self) -> &StableId {
++        self.batch.request_id()
++    }
++
++    pub fn input_digest(&self) -> Digest32 {
++        self.batch.input_digest()
++    }
++
++    pub fn feature_digest(&self) -> Digest32 {
++        self.batch.feature_digest()
++    }
++
++    pub fn authority(&self) -> AuthorityPosture {
++        AuthorityPosture::DENY_ALL
++    }
++
++    /// Validate current owner-backed Replay use immediately before consumption.
++    /// This is not a global lock across Memory and a subsequent learner. A
++    /// caller must still enforce its model scope and original Decision relation.
++    pub async fn read_features(
++        &self,
++        store: &CognitiveStore,
++        expected_profile: &ObjectiveSemanticEncoderProfileV1,
++    ) -> Result<&SharedFeatureBatchV1, ObjectiveInputFeatureErrorV1> {
++        expected_profile.digest()?;
++        if expected_profile != &self.profile {
++            return Err(ObjectiveInputFeatureErrorV1::Binding(
++                "current encoder profile",
++            ));
++        }
++        self.replay.read_observation(store).await?;
++        Ok(&self.batch)
++    }
++}
++
++/// Exact, reversible input representation: one byte becomes byte*2^16 in Q24,
++/// preserving order and length. Empty/overlong bodies fail without truncation.
++pub fn objective_semantic_byte_profile_digest_v1() -> Digest32 {
++    Digest32::of_bytes(b"hepta.objective-semantic-bytes.u8-q16.v1;exact-owner-body;one-byte-per-Q24-scalar;scalar=byte*65536;length=1..4096;no-truncation;no-padding")
++}
++
++impl AgentdObjectiveReplayInputV1 {
++    /// Invoke the supplied actual SharedEncoderOwner once on the exact captured
++    /// semantic body, after current Replay permission and before its recheck.
++    /// It does not append a Decision, supply teacher probabilities or run a tool.
++    pub async fn encode_semantic_body_for_cells<D: SharedEncoderDriver>(
++        &self,
++        store: &CognitiveStore,
++        request: ObjectiveSemanticEncodeRequestV1,
++        profile: &ObjectiveSemanticEncoderProfileV1,
++        encoder: &mut SharedEncoderOwnerV1<D>,
++    ) -> Result<AgentdObjectiveFeatureWitnessV1, ObjectiveInputFeatureErrorV1> {
++        let profile_digest = profile.digest()?;
++        if profile.encoder_digest != encoder.encoder_digest()
++            || profile.encoder_generation != encoder.generation()
++        {
++            return Err(ObjectiveInputFeatureErrorV1::Binding(
++                "actual Encoder owner",
++            ));
++        }
++        let SharedExperiencePurposeV1::Replay {
++            parameter_scope,
++            artifact_consumer,
++        } = self.source.purpose()
++        else {
++            return Err(ObjectiveInputFeatureErrorV1::Binding("Replay purpose"));
++        };
++        if parameter_scope != &profile.parameter_scope
++            || artifact_consumer != self.source.consumer().agent_id()
++        {
++            return Err(ObjectiveInputFeatureErrorV1::Binding("Replay model scope"));
++        }
++        let observation = self.read_observation(store).await?;
++        let record = observation.record();
++        if request.observation_digest != observation.observation_digest()
++            || request.source_authority_epoch == 0
++            || request.source_authority_epoch != record.snapshot.authority_epoch
++            || request.source_generation == 0
++            || request.source_generation != record.snapshot.generation
++        {
++            return Err(ObjectiveInputFeatureErrorV1::Binding(
++                "historical source epoch",
++            ));
++        }
++        let body = &record.objective_semantic_bytes;
++        if !(1..=MAX_SHARED_ENCODER_FEATURES_V1).contains(&body.len()) {
++            return Err(ObjectiveInputFeatureErrorV1::InputBound);
++        }
++        if Digest32::of_bytes(body) != record.snapshot.objective_digest {
++            return Err(ObjectiveInputFeatureErrorV1::Binding(
++                "captured semantic body",
++            ));
++        }
++        let input_features_q24: Vec<i64> = body.iter().map(|byte| i64::from(*byte) << 16).collect();
++        let input_digest = canonical_shared_encoder_input_digest_v1(&input_features_q24);
++        let batch = encoder.encode_for_cells(
++            &SharedEncoderRequestV1 {
++                request_id: request.request_id,
++                generation: profile.encoder_generation,
++                encoder_digest: profile.encoder_digest,
++                input_digest,
++                input_features_q24,
++            },
++            &profile.ordered_cell_ids,
++        )?;
++        if batch.feature_vector_q24().len() != profile.output_width {
++            return Err(ObjectiveInputFeatureErrorV1::OutputWidth);
++        }
++        self.read_observation(store)
++            .await
++            .map_err(ObjectiveInputFeatureErrorV1::SourceAfterEncoding)?;
++        let witness_digest = Digest32::of_parts(&[
++            b"hepta.agentd.objective-semantic-feature-witness.v1",
++            self.binding_digest.as_array(),
++            observation.observation_digest().as_array(),
++            observation.record_digest().as_array(),
++            observation.chain_digest().as_array(),
++            &observation.generation().to_be_bytes(),
++            &(record.snapshot.run_id.as_str().len() as u64).to_be_bytes(),
++            record.snapshot.run_id.as_str().as_bytes(),
++            record.snapshot.objective_digest.as_array(),
++            &record.snapshot.authority_epoch.to_be_bytes(),
++            &record.snapshot.generation.to_be_bytes(),
++            &(batch.request_id().as_str().len() as u64).to_be_bytes(),
++            batch.request_id().as_str().as_bytes(),
++            profile_digest.as_array(),
++            batch.input_digest().as_array(),
++            batch.feature_digest().as_array(),
++        ]);
++        Ok(AgentdObjectiveFeatureWitnessV1 {
++            replay: self.clone(),
++            profile: profile.clone(),
++            batch,
++            witness_digest,
++        })
++    }
++}
+diff --git a/codex-rs/hepta-agentd/src/objective_input_features_tests.rs b/codex-rs/hepta-agentd/src/objective_input_features_tests.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..7d2bd372c7330c82bb6fa70140c24b881eb2e8b1
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/objective_input_features_tests.rs
+@@ -0,0 +1,401 @@
++//! Signed owner/socket/SQLite integration; the Encoder is an explicit fixture.
++//! No learned backend, external model, user cohort or teacher distribution here.
++
++use super::*;
++use crate::AgentdObjectiveReplayInputV1;
++use crate::AgentdObservedObjectiveInputV1;
++use crate::ObjectiveInputFeatureErrorV1;
++use crate::ObjectiveSemanticEncodeRequestV1;
++use crate::ObjectiveSemanticEncoderProfileV1;
++use codex_hepta_neuron::SharedEncoderDriver;
++use codex_hepta_neuron::SharedEncoderDriverError;
++use codex_hepta_neuron::SharedEncoderOutputV1;
++use codex_hepta_neuron::SharedEncoderOwnerV1;
++use codex_hepta_neuron::SharedEncoderRequestV1;
++use codex_hepta_neuron::canonical_shared_encoder_feature_digest_v1;
++use codex_hepta_neuron::canonical_shared_encoder_input_digest_v1;
++use std::assert_eq;
++use std::sync::Mutex;
++
++#[path = "objective_input_episode_tests.rs"]
++mod episode;
++
++struct FeatureFixture {
++    _fixture: Fixture,
++    store: CognitiveStore,
++    access: CognitiveAccess,
++    source: SharedExperienceUseV1,
++    replay: AgentdObjectiveReplayInputV1,
++    observed: AgentdObservedObjectiveInputV1,
++    cancellation: CancellationToken,
++    task: tokio::task::JoinHandle<Result<(), crate::AgentdError>>,
++}
++
++impl FeatureFixture {
++    async fn new(extra_predicates: usize) -> Self {
++        let fixture = Fixture::with_profile(ServingProfile::Development).await;
++        let identity = fixture.state.identity();
++        let capture = Arc::new(
++            AgentdObjectiveInputOwnerV1::new(
++                identity.agent_id.clone(),
++                1,
++                ObjectiveInputCapacityV1 {
++                    maximum_records: 1,
++                    maximum_objective_bytes: 1_048_576,
++                },
++            )
++            .unwrap(),
++        );
++        let mut profile: serde_json::Value = serde_json::from_slice(&profile_json()).unwrap();
++        let mut input = request(&fixture, 1, &["read"]);
++        let mut source: serde_json::Value =
++            serde_json::from_str(&input.body.source_envelope_json).unwrap();
++        for index in 0..extra_predicates {
++            let key = format!("feature.predicate.{index}");
++            profile["predicates"].as_array_mut().unwrap().push(json!({
++                "sourcePredicateId": key, "expectedUnit": "micros",
++                "axis": format!("feature.axis.{}.{index}", "x".repeat(96)),
++            }));
++            source["structuredIntent"]["successPredicates"]
++                .as_array_mut()
++                .unwrap()
++                .push(json!({
++                    "predicateId": key, "unit": "micros", "comparator": "lte", "boundQ32": 5000,
++                    "evidenceSourceId": "observer.clock", "terminal": false,
++                }));
++        }
++        let parsed = decode_source_envelope_json_v1(&serde_json::to_vec(&source).unwrap()).unwrap();
++        source["intentDigest"] = json!(
++            canonical_objective_intent_digest_v1(&parsed)
++                .unwrap()
++                .to_string()
++        );
++        input.body.source_envelope_json = serde_json::to_string(&source).unwrap();
++        sign_request(&fixture, &mut input);
++        let (client, cancellation, task) = attach_with_profile(
++            &fixture,
++            Arc::clone(&capture),
++            serde_json::to_vec(&profile).unwrap(),
++        )
++        .await;
++        client.objective_start(input).await.unwrap();
++        let observed = capture.get(&id("run.capture.1")).unwrap().unwrap();
++        let store = CognitiveStore::open(&identity.layout).await.unwrap();
++        let access = CognitiveAccess::agent_private(identity.agent_id.clone());
++        let saved = observed
++            .save_for_replay(&store, &access, now_seconds())
++            .await
++            .unwrap();
++        let source = grant(&store, &access, saved.memory(), purpose()).await;
++        let replay = saved
++            .admit_replay(&store, &consumer(), source.policy_id(), &purpose())
++            .await
++            .unwrap();
++        Self {
++            _fixture: fixture,
++            store,
++            access,
++            source,
++            replay,
++            observed,
++            cancellation,
++            task,
++        }
++    }
++
++    fn request(&self) -> ObjectiveSemanticEncodeRequestV1 {
++        ObjectiveSemanticEncodeRequestV1 {
++            request_id: id("encode:objective:1"),
++            observation_digest: self.observed.observation_digest(),
++            source_authority_epoch: self.observed.record().snapshot.authority_epoch,
++            source_generation: self.observed.record().snapshot.generation,
++        }
++    }
++
++    async fn finish(self) {
++        self.cancellation.cancel();
++        self.task.await.unwrap().unwrap();
++    }
++}
++
++fn encoder_profile() -> ObjectiveSemanticEncoderProfileV1 {
++    ObjectiveSemanticEncoderProfileV1 {
++        encoder_digest: digest("explicit-fixture-encoder"),
++        encoder_generation: Generation::new(7).unwrap(),
++        output_width: 2,
++        parameter_scope: "objective-input.research".into(),
++        ordered_cell_ids: vec![id("cell:first"), id("cell:second")],
++    }
++}
++
++struct FixtureEncoder {
++    seen: Arc<Mutex<Vec<SharedEncoderRequestV1>>>,
++    output_width: usize,
++    during_forward: Option<Box<dyn FnOnce() + Send>>,
++}
++
++impl SharedEncoderDriver for FixtureEncoder {
++    fn encode(
++        &mut self,
++        request: &SharedEncoderRequestV1,
++    ) -> Result<SharedEncoderOutputV1, SharedEncoderDriverError> {
++        self.seen.lock().unwrap().push(request.clone());
++        if let Some(change_source) = self.during_forward.take() {
++            change_source();
++        }
++        let features = request.input_features_q24[..self.output_width].to_vec();
++        Ok(SharedEncoderOutputV1 {
++            request_id: request.request_id.clone(),
++            generation: request.generation,
++            encoder_digest: request.encoder_digest,
++            input_digest: request.input_digest,
++            feature_digest: canonical_shared_encoder_feature_digest_v1(&features),
++            feature_vector_q24: features,
++        })
++    }
++}
++
++fn fixture_encoder(
++    profile: &ObjectiveSemanticEncoderProfileV1,
++) -> SharedEncoderOwnerV1<FixtureEncoder> {
++    SharedEncoderOwnerV1::new(
++        profile.encoder_digest,
++        profile.encoder_generation,
++        FixtureEncoder {
++            seen: Arc::new(Mutex::new(Vec::new())),
++            output_width: profile.output_width,
++            during_forward: None,
++        },
++    )
++    .unwrap()
++}
++
++#[tokio::test]
++async fn objective_semantic_features_use_exact_captured_body_and_bind_each_invocation() {
++    let fixture = FeatureFixture::new(0).await;
++    let profile = encoder_profile();
++    let seen = Arc::new(Mutex::new(Vec::new()));
++    let mut encoder = SharedEncoderOwnerV1::new(
++        profile.encoder_digest,
++        profile.encoder_generation,
++        FixtureEncoder {
++            seen: Arc::clone(&seen),
++            output_width: 2,
++            during_forward: None,
++        },
++    )
++    .unwrap();
++    let request = fixture.request();
++    let first = fixture
++        .replay
++        .encode_semantic_body_for_cells(&fixture.store, request.clone(), &profile, &mut encoder)
++        .await
++        .unwrap();
++    let expected_input: Vec<i64> = fixture
++        .observed
++        .record()
++        .objective_semantic_bytes
++        .iter()
++        .map(|value| i64::from(*value) << 16)
++        .collect();
++    assert_eq!(
++        seen.lock().unwrap().as_slice(),
++        &[SharedEncoderRequestV1 {
++            request_id: request.request_id.clone(),
++            generation: profile.encoder_generation,
++            encoder_digest: profile.encoder_digest,
++            input_digest: canonical_shared_encoder_input_digest_v1(&expected_input),
++            input_features_q24: expected_input.clone(),
++        }]
++    );
++    let features = first.read_features(&fixture.store, &profile).await.unwrap();
++    assert_eq!(features.feature_vector_q24(), &expected_input[..2]);
++    assert_eq!(features.cell_ids(), profile.ordered_cell_ids.as_slice());
++    assert_eq!(
++        first.objective_digest(),
++        fixture.observed.record().snapshot.objective_digest
++    );
++    assert_eq!(
++        first.source_authority_epoch(),
++        request.source_authority_epoch
++    );
++    assert_eq!(first.source_generation(), request.source_generation);
++    assert_eq!(first.run_id(), &fixture.observed.record().snapshot.run_id);
++    assert_eq!(first.authority(), AuthorityPosture::DENY_ALL);
++    let mut retry_input = request;
++    retry_input.request_id = id("encode:objective:2");
++    let second = fixture
++        .replay
++        .encode_semantic_body_for_cells(&fixture.store, retry_input, &profile, &mut encoder)
++        .await
++        .unwrap();
++    assert_ne!(first.witness_digest(), second.witness_digest());
++    assert_eq!(first.input_digest(), second.input_digest());
++    assert_eq!(first.feature_digest(), second.feature_digest());
++    assert_eq!(seen.lock().unwrap().len(), 2);
++    let mut changed_profile = profile.clone();
++    changed_profile.ordered_cell_ids.reverse();
++    assert!(
++        first
++            .read_features(&fixture.store, &changed_profile)
++            .await
++            .is_err()
++    );
++    fixture
++        .store
++        .revoke_shared_experience(&fixture.access, &fixture.source)
++        .await
++        .unwrap();
++    assert!(first.read_features(&fixture.store, &profile).await.is_err());
++    assert!(
++        fixture
++            .replay
++            .encode_semantic_body_for_cells(
++                &fixture.store,
++                fixture.request(),
++                &profile,
++                &mut encoder
++            )
++            .await
++            .is_err()
++    );
++    assert_eq!(seen.lock().unwrap().len(), 2);
++    fixture.finish().await;
++}
++
++#[tokio::test]
++async fn objective_semantic_features_refuse_wrong_source_epoch_scope_and_owner_before_forward() {
++    let fixture = FeatureFixture::new(0).await;
++    let profile = encoder_profile();
++    let mut encoder = fixture_encoder(&profile);
++    for field in [
++        "epoch",
++        "generation",
++        "observation",
++        "scope",
++        "encoder",
++        "encoder-generation",
++        "duplicate-cell",
++    ] {
++        let mut request = fixture.request();
++        let mut changed = profile.clone();
++        match field {
++            "epoch" => request.source_authority_epoch += 1,
++            "generation" => request.source_generation += 1,
++            "observation" => request.observation_digest = digest("different-observation"),
++            "scope" => changed.parameter_scope = "other-model".into(),
++            "encoder" => changed.encoder_digest = digest("other-encoder"),
++            "encoder-generation" => changed.encoder_generation = Generation::new(8).unwrap(),
++            "duplicate-cell" => changed
++                .ordered_cell_ids
++                .push(changed.ordered_cell_ids[0].clone()),
++            _ => unreachable!(),
++        }
++        assert!(
++            fixture
++                .replay
++                .encode_semantic_body_for_cells(&fixture.store, request, &changed, &mut encoder)
++                .await
++                .is_err(),
++            "{field}"
++        );
++    }
++    assert!(encoder.into_driver().seen.lock().unwrap().is_empty());
++    fixture.finish().await;
++}
++
++#[tokio::test]
++async fn objective_semantic_features_refuse_oversize_owner_body_without_truncating() {
++    let fixture = FeatureFixture::new(24).await;
++    assert!(fixture.observed.record().objective_semantic_bytes.len() > 4096);
++    let profile = encoder_profile();
++    let mut encoder = fixture_encoder(&profile);
++    assert!(matches!(
++        fixture
++            .replay
++            .encode_semantic_body_for_cells(
++                &fixture.store,
++                fixture.request(),
++                &profile,
++                &mut encoder
++            )
++            .await,
++        Err(ObjectiveInputFeatureErrorV1::InputBound)
++    ));
++    assert!(encoder.into_driver().seen.lock().unwrap().is_empty());
++    fixture.finish().await;
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn objective_semantic_features_refuse_revocation_during_completed_forward() {
++    let fixture = FeatureFixture::new(0).await;
++    let profile = encoder_profile();
++    let store = fixture.store.clone();
++    let access = fixture.access.clone();
++    let source = fixture.source.clone();
++    let seen = Arc::new(Mutex::new(Vec::new()));
++    let mut encoder = SharedEncoderOwnerV1::new(
++        profile.encoder_digest,
++        profile.encoder_generation,
++        FixtureEncoder {
++            seen: Arc::clone(&seen),
++            output_width: 2,
++            during_forward: Some(Box::new(move || {
++                tokio::task::block_in_place(|| {
++                    tokio::runtime::Handle::current().block_on(async {
++                        store
++                            .revoke_shared_experience(&access, &source)
++                            .await
++                            .unwrap();
++                    })
++                });
++            })),
++        },
++    )
++    .unwrap();
++    assert!(matches!(
++        fixture
++            .replay
++            .encode_semantic_body_for_cells(
++                &fixture.store,
++                fixture.request(),
++                &profile,
++                &mut encoder
++            )
++            .await,
++        Err(ObjectiveInputFeatureErrorV1::SourceAfterEncoding(_))
++    ));
++    assert_eq!(seen.lock().unwrap().len(), 1);
++    fixture.finish().await;
++}
++
++#[tokio::test]
++async fn objective_semantic_features_refuse_actual_output_shape_drift() {
++    let fixture = FeatureFixture::new(0).await;
++    let profile = encoder_profile();
++    let seen = Arc::new(Mutex::new(Vec::new()));
++    let mut encoder = SharedEncoderOwnerV1::new(
++        profile.encoder_digest,
++        profile.encoder_generation,
++        FixtureEncoder {
++            seen: Arc::clone(&seen),
++            output_width: 3,
++            during_forward: None,
++        },
++    )
++    .unwrap();
++    assert!(matches!(
++        fixture
++            .replay
++            .encode_semantic_body_for_cells(
++                &fixture.store,
++                fixture.request(),
++                &profile,
++                &mut encoder
++            )
++            .await,
++        Err(ObjectiveInputFeatureErrorV1::OutputWidth)
++    ));
++    assert_eq!(seen.lock().unwrap().len(), 1);
++    fixture.finish().await;
++}
+diff --git a/codex-rs/hepta-agentd/src/objective_input_replay.rs b/codex-rs/hepta-agentd/src/objective_input_replay.rs
+index 32dc0fa79b03d891b1a00e8e345f294eef48503b..bca080d719419151cc6724f06aea4a6dc2a45e8e 100644
+--- a/codex-rs/hepta-agentd/src/objective_input_replay.rs
++++ b/codex-rs/hepta-agentd/src/objective_input_replay.rs
+@@ -35,6 +35,16 @@ use crate::AgentdObservedObjectiveInputV1;
+ 
+ const MAX_MEMORY_BYTES: usize = 64 * 1024;
+ 
++#[path = "objective_input_features.rs"]
++mod features;
++pub use features::AgentdObjectiveEpisodeFeaturesV1;
++pub use features::AgentdObjectiveFeatureWitnessV1;
++pub use features::ObjectiveEpisodeFeatureErrorV1;
++pub use features::ObjectiveInputFeatureErrorV1;
++pub use features::ObjectiveSemanticEncodeRequestV1;
++pub use features::ObjectiveSemanticEncoderProfileV1;
++pub use features::objective_semantic_byte_profile_digest_v1;
++
+ #[derive(Debug, thiserror::Error)]
+ pub enum ObjectiveInputReplayErrorV1 {
+     #[error("objective input replay store: {0}")]
+diff --git a/codex-rs/hepta-agentd/src/objective_input_replay_tests.rs b/codex-rs/hepta-agentd/src/objective_input_replay_tests.rs
+index 74cac49b08e229177e19ca1a16588941e72138ed..dc0bfa9d678d911981df116dc9ea3d64badc1e98 100644
+--- a/codex-rs/hepta-agentd/src/objective_input_replay_tests.rs
++++ b/codex-rs/hepta-agentd/src/objective_input_replay_tests.rs
+@@ -11,6 +11,9 @@ use codex_hepta_learning_ledger::RunStartSnapshotV1;
+ use codex_hepta_memory::*;
+ use codex_hepta_paths::HeptaFleetRoot;
+ 
++#[path = "objective_input_features_tests.rs"]
++mod features;
++
+ fn now_seconds() -> i64 {
+     std::time::SystemTime::now()
+         .duration_since(std::time::UNIX_EPOCH)

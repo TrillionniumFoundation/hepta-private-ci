@@ -1,0 +1,7 @@
+{
+  "goal": "Secondary method fixed while new job was running. Test whether cycle disagreement can be reconciled before global naming, without using task outcomes to tune.",
+  "assumption": "Each of 6 synthetic training groups known to contain each of 4 action classes exactly once. Freeze feature order by SHA256 within group. Labels neither consulted nor inspected when scoring relative maps.",
+  "objective": "For each directed edge use the unique optimal assignment induced by source-group ridge scores. Ties provide no message. Maximize unweighted count of agreeing directed edges over all 24^5 relative group assignments, setting group 0 order to identity to quotient the global label symmetry. Reject if maximum has more than one solution. Compare star transport rooted at group 0. No tuning or candidate substitution.",
+  "decision": "For each original labeled group identify proposed global relabeling if its four labels form a permutation, otherwise abstain. Accept a single hypothesis only when at least 4/6 vote for it. Reconstruct all at once. If nonunique or too few votes, reject. Evaluate all 1530 nonidentity one-group and 975375 two-group label replacements in training. Correct labels required for restoration. Report clean and all outcomes even if wrong.",
+  "caveat": "Constructed blocks only. This is an experiment in label correction, not protection against feature drift, malicious participants, or arbitrary real trajectories. No test-label use."
+}

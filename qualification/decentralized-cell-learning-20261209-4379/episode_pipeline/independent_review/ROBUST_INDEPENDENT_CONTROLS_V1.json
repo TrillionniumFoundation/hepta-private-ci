@@ -1,0 +1,587 @@
+{
+  "schema": "hepta.independent-q24-robust-controls.v1",
+  "completed": true,
+  "source_sha256": "1eabeb7e3f8d675089502955128d091fe87dc0a10a5d63ecf1bfee03135c271b",
+  "dependency_sha256": {
+    "q24_policy_lp.py": "a2a186980a27dca23dde2c29f70ecae0e9f626da71898f662a7c29746f81ab5c",
+    "q24_feature_envelopes.py": "955dd7fccf9957003a72ee0b1447ecead34eb92cd9b02430d2cbb2d9ca236e53",
+    "q24_robust_policy_lp.py": "ed209961be6aa0a2544e399b6b0650a78d24fd6cc910c128f320c4187b33b557",
+    "gradient_feedback_baseline.py": "eb8d698e6e66c7980da2ecb81da2508eaa33036029a12d146d707b559de5d3bd",
+    "cell_head_identity.py": "f884d851bb01a467684c9f3661fe15f13fcbf028d29eee9b077a5e5eb564d5d9"
+  },
+  "request_sha256": "dd8bf07ba4bb99589b93f9fcf9ad8b4739e505e207535a5414bab096a74f06e1",
+  "truncation_pair_cases": 529,
+  "enumerated_feature_points": 174,
+  "grids": [
+    {
+      "center": [
+        0,
+        0
+      ],
+      "radius": 0,
+      "actual_minimum_margin": {
+        "parent": 9786709,
+        "candidate": 9786703
+      },
+      "actual_maximum_drift": [
+        2,
+        4
+      ],
+      "certificate": {
+        "request_id": "finite-grid",
+        "role": "guard",
+        "passed": true,
+        "margin_bounds": [
+          {
+            "head": "candidate",
+            "minimum_integer_margin_lower_bound": 9786703,
+            "score_intervals": [
+              [
+                5592403,
+                5592403
+              ],
+              [
+                -4194300,
+                -4194300
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                8388608,
+                8388608
+              ]
+            ]
+          },
+          {
+            "head": "parent",
+            "minimum_integer_margin_lower_bound": 9786709,
+            "score_intervals": [
+              [
+                5592405,
+                5592405
+              ],
+              [
+                -4194304,
+                -4194304
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                8388608,
+                8388608
+              ]
+            ]
+          }
+        ],
+        "guard_logit_change_upper_bounds_q24": [
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "center": [
+        0,
+        0
+      ],
+      "radius": 3,
+      "actual_minimum_margin": {
+        "parent": 9786704,
+        "candidate": 9786698
+      },
+      "actual_maximum_drift": [
+        3,
+        4
+      ],
+      "certificate": {
+        "request_id": "finite-grid",
+        "role": "guard",
+        "passed": true,
+        "margin_bounds": [
+          {
+            "head": "candidate",
+            "minimum_integer_margin_lower_bound": 9786698,
+            "score_intervals": [
+              [
+                5592400,
+                5592405
+              ],
+              [
+                -4194301,
+                -4194298
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                8388608,
+                8388608
+              ]
+            ]
+          },
+          {
+            "head": "parent",
+            "minimum_integer_margin_lower_bound": 9786704,
+            "score_intervals": [
+              [
+                5592402,
+                5592407
+              ],
+              [
+                -4194305,
+                -4194302
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                8388608,
+                8388608
+              ]
+            ]
+          }
+        ],
+        "guard_logit_change_upper_bounds_q24": [
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "center": [
+        -3,
+        4
+      ],
+      "radius": 0,
+      "actual_minimum_margin": {
+        "parent": 9786704,
+        "candidate": 9786698
+      },
+      "actual_maximum_drift": [
+        2,
+        4
+      ],
+      "certificate": {
+        "request_id": "finite-grid",
+        "role": "guard",
+        "passed": true,
+        "margin_bounds": [
+          {
+            "head": "candidate",
+            "minimum_integer_margin_lower_bound": 9786698,
+            "score_intervals": [
+              [
+                5592400,
+                5592400
+              ],
+              [
+                -4194298,
+                -4194298
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                8388608,
+                8388608
+              ]
+            ]
+          },
+          {
+            "head": "parent",
+            "minimum_integer_margin_lower_bound": 9786704,
+            "score_intervals": [
+              [
+                5592402,
+                5592402
+              ],
+              [
+                -4194302,
+                -4194302
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                8388608,
+                8388608
+              ]
+            ]
+          }
+        ],
+        "guard_logit_change_upper_bounds_q24": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "center": [
+        -3,
+        4
+      ],
+      "radius": 3,
+      "actual_minimum_margin": {
+        "parent": 9786700,
+        "candidate": 9786694
+      },
+      "actual_maximum_drift": [
+        2,
+        4
+      ],
+      "certificate": {
+        "request_id": "finite-grid",
+        "role": "guard",
+        "passed": true,
+        "margin_bounds": [
+          {
+            "head": "candidate",
+            "minimum_integer_margin_lower_bound": 9786694,
+            "score_intervals": [
+              [
+                5592397,
+                5592402
+              ],
+              [
+                -4194299,
+                -4194297
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                8388608,
+                8388608
+              ]
+            ]
+          },
+          {
+            "head": "parent",
+            "minimum_integer_margin_lower_bound": 9786700,
+            "score_intervals": [
+              [
+                5592399,
+                5592404
+              ],
+              [
+                -4194303,
+                -4194301
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                8388608,
+                8388608
+              ]
+            ]
+          }
+        ],
+        "guard_logit_change_upper_bounds_q24": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "center": [
+        -134217726,
+        134217726
+      ],
+      "radius": 0,
+      "actual_minimum_margin": {
+        "parent": 148078912,
+        "candidate": 148078902
+      },
+      "actual_maximum_drift": [
+        26,
+        36
+      ],
+      "certificate": {
+        "request_id": "finite-grid",
+        "role": "guard",
+        "passed": true,
+        "margin_bounds": [
+          {
+            "head": "candidate",
+            "minimum_integer_margin_lower_bound": 148078902,
+            "score_intervals": [
+              [
+                -106255731,
+                -106255731
+              ],
+              [
+                41823171,
+                41823171
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                8388608,
+                8388608
+              ]
+            ]
+          },
+          {
+            "head": "parent",
+            "minimum_integer_margin_lower_bound": 148078912,
+            "score_intervals": [
+              [
+                -106255705,
+                -106255705
+              ],
+              [
+                41823207,
+                41823207
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                8388608,
+                8388608
+              ]
+            ]
+          }
+        ],
+        "guard_logit_change_upper_bounds_q24": [
+          27,
+          37
+        ]
+      }
+    },
+    {
+      "center": [
+        -134217726,
+        134217726
+      ],
+      "radius": 3,
+      "actual_minimum_margin": {
+        "parent": 148078908,
+        "candidate": 148078898
+      },
+      "actual_maximum_drift": [
+        26,
+        36
+      ],
+      "certificate": {
+        "request_id": "finite-grid",
+        "role": "guard",
+        "passed": true,
+        "margin_bounds": [
+          {
+            "head": "candidate",
+            "minimum_integer_margin_lower_bound": 148078898,
+            "score_intervals": [
+              [
+                -106255733,
+                -106255728
+              ],
+              [
+                41823170,
+                41823172
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                8388608,
+                8388608
+              ]
+            ]
+          },
+          {
+            "head": "parent",
+            "minimum_integer_margin_lower_bound": 148078908,
+            "score_intervals": [
+              [
+                -106255707,
+                -106255702
+              ],
+              [
+                41823206,
+                41823208
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                8388608,
+                8388608
+              ]
+            ]
+          }
+        ],
+        "guard_logit_change_upper_bounds_q24": [
+          27,
+          37
+        ]
+      }
+    },
+    {
+      "center": [
+        134217726,
+        -134217726
+      ],
+      "radius": 0,
+      "actual_minimum_margin": {
+        "parent": 167652330,
+        "candidate": 167652308
+      },
+      "actual_maximum_drift": [
+        22,
+        44
+      ],
+      "certificate": {
+        "request_id": "finite-grid",
+        "role": "guard",
+        "passed": true,
+        "margin_bounds": [
+          {
+            "head": "candidate",
+            "minimum_integer_margin_lower_bound": 167652308,
+            "score_intervals": [
+              [
+                117440537,
+                117440537
+              ],
+              [
+                -50211771,
+                -50211771
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                8388608,
+                8388608
+              ]
+            ]
+          },
+          {
+            "head": "parent",
+            "minimum_integer_margin_lower_bound": 167652330,
+            "score_intervals": [
+              [
+                117440515,
+                117440515
+              ],
+              [
+                -50211815,
+                -50211815
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                8388608,
+                8388608
+              ]
+            ]
+          }
+        ],
+        "guard_logit_change_upper_bounds_q24": [
+          23,
+          45
+        ]
+      }
+    },
+    {
+      "center": [
+        134217726,
+        -134217726
+      ],
+      "radius": 3,
+      "actual_minimum_margin": {
+        "parent": 167652326,
+        "candidate": 167652304
+      },
+      "actual_maximum_drift": [
+        22,
+        44
+      ],
+      "certificate": {
+        "request_id": "finite-grid",
+        "role": "guard",
+        "passed": true,
+        "margin_bounds": [
+          {
+            "head": "candidate",
+            "minimum_integer_margin_lower_bound": 167652304,
+            "score_intervals": [
+              [
+                117440534,
+                117440539
+              ],
+              [
+                -50211772,
+                -50211770
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                8388608,
+                8388608
+              ]
+            ]
+          },
+          {
+            "head": "parent",
+            "minimum_integer_margin_lower_bound": 167652326,
+            "score_intervals": [
+              [
+                117440512,
+                117440517
+              ],
+              [
+                -50211816,
+                -50211814
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                8388608,
+                8388608
+              ]
+            ]
+          }
+        ],
+        "guard_logit_change_upper_bounds_q24": [
+          23,
+          45
+        ]
+      }
+    }
+  ],
+  "r0_constraints": 268,
+  "r0_variables": 65,
+  "r0_same_objective_bounds_coefficients_multiset": true,
+  "r0_max_rhs_float_roundoff": 0.0,
+  "r0_rhs_float_tolerance": 1e-14,
+  "r0_semantics": "same mathematical constraint set; float subtraction association checked within explicit tolerance",
+  "native_model_forwards": 0,
+  "solver_calls": 0,
+  "new_task_episodes": 0,
+  "claim": "finite arithmetic controls plus independent derivation review, not a proof by enumeration over3072 dimensions"
+}

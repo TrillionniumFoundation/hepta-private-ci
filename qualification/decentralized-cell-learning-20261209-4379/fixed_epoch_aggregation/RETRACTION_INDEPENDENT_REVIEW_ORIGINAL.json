@@ -1,0 +1,79 @@
+{
+  "checks": [
+    {
+      "id": "positive_definiteness",
+      "reason": "For lambda>0 and positive retained total weight, nonzero feature component gives positive penalty; a pure nonzero bias gives positive weighted squared residual. No feature full-rank premise is needed.",
+      "result": "PASS"
+    },
+    {
+      "id": "downdate_sign_orientation",
+      "reason": "A_K=A_S-UU^T, H_K=H_S-UD; residual against old solution is U(U^T Theta_S-D), so the displayed plus sign and prediction-minus-target orientation are correct.",
+      "result": "PASS"
+    },
+    {
+      "id": "schur_condition",
+      "reason": "The block matrix [A_S U;U^T I] is positive definite iff either Schur complement is positive definite, with A_S positive definite and I positive definite. Thus M>0 iff A_K>0.",
+      "result": "PASS"
+    },
+    {
+      "id": "empty_retained_set",
+      "reason": "Bias is not regularized. With zero retained observations the feature optimum is zero but any bias minimizes; no unique inverse/downdate may be claimed.",
+      "result": "PASS"
+    },
+    {
+      "id": "centered_residual_gap",
+      "reason": "Weighted centering factors A_K into blocks C_K and n_K. The numerator residual is R_w-mu_K R_b, and C_K>=lambda I gives the stated Frobenius upper bound for the unscaled SUM objective.",
+      "result": "PASS"
+    },
+    {
+      "id": "stateful_counterexample",
+      "reason": "For retained frozen features (1/2,1/4) and targets (0,1), mu=3/8, centered curvature=33/32 and cross=-1/8, giving w=-4/33,b=6/11. Input removal plus replay yields features (0,0), w=0,b=1/2.",
+      "result": "PASS"
+    },
+    {
+      "id": "owner_boundary",
+      "reason": "Private typed witnesses restrict construction; current grant/ledger checks and per-owner locks do not by themselves create a cross-owner atomic consume/retract/adopt transaction. No production authorization is inferred.",
+      "result": "PASS"
+    },
+    {
+      "id": "hcsn_source_dependency",
+      "reason": "step reads prior density and boundary, remaps/writes/transports state, then stores new density/boundary/time. The actual legacy numerical feature formula does not directly use prior time_micros; the clock is used for validity/capacity and state continuation.",
+      "result": "PASS_WITH_WORDING_NOTE"
+    }
+  ],
+  "control_script_runs": 0,
+  "document": {
+    "bytes": 8175,
+    "path": "/workspace/scratch/4379076ac21a/hepta_action_edit_work/qualification/decentralized-cell-learning-20261209-4379/fixed_epoch_aggregation/RETRACTION_AND_STATE_DEPENDENCE.zh-CN.md",
+    "sha256": "2c5f30141ab8bcd007d3d8cd151aeb9a6b0e5fa70d0cd278f35f12f29969c66e"
+  },
+  "minor_findings": [
+    {
+      "effect_on_theorems": "none; recursive-state deletion counterexample and dependency-closure requirement remain valid",
+      "issue": "Saying feature values come from past density, boundary, and clock overstates the direct numerical dependency on clock in this exact legacy profile.",
+      "section": "4 first paragraph",
+      "severity": "wording",
+      "source_lines": "batched_flow.py 354-357, 359-390",
+      "suggested_text": "feature 数值依赖先前 density、boundary 及本次 input write/transport；完整可恢复 state 还保存并检查 time_micros。"
+    }
+  ],
+  "mode": "read-only mathematical/source review; no control script executed",
+  "new_model_calls": 0,
+  "new_native_calls": 0,
+  "new_solver_calls": 0,
+  "reviewer": "cellhead_materializer",
+  "schema": "hepta.retraction-math-independent-source-review.v1",
+  "sources": [
+    {
+      "path": "/workspace/scratch/4379076ac21a/cellhead_materializer_work/fixed_epoch_replay_v1/payload/source/qualification/hcsn_adaptive/batched_flow.py",
+      "sha256": "6910d146a9138ae5a109285a5c68102c870a248b1f69fe93f0b55c7789348495",
+      "source_identity": "exact original BatchedFlow producer source"
+    },
+    {
+      "path": "/workspace/scratch/4379076ac21a/cellhead_materializer_work/fixed_epoch_replay_v1/payload/source/qualification/hcsn_streaming/backend.py",
+      "sha256": "da220cea8c907d041c86c001e56f4404a74d8121e089685661e7db8167735940",
+      "source_identity": "exact original streaming ridge backend"
+    }
+  ],
+  "verdict": "MATHEMATICS_PASS_MINOR_SOURCE_WORDING_CORRECTION"
+}

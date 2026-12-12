@@ -1,0 +1,21 @@
+{
+  "population": "48 handcrafted English microtasks. No live user, provider output, or hidden grade. Answers are deterministic and distinct over the stated 4 operators.",
+  "unit": "12 complete blocks of 4 tasks. 6 train, 3 familiar-domain held out, 3 shifted with a new discourse cue order. All blocks have new numerals.",
+  "primary": "Qwen3-0.6B, CPU fp32 single-thread, final token normalized Q24 frozen representation, affine centered SUM ridge (lambda=trace(centered train Gram)/24) trained once on all train labels; no tuning. Highest score unique, ties abstain.",
+  "baselines": [
+    "majority-tie all abstain; random theoretical balanced 25%",
+    "action-name match regardless of negation (unique only)",
+    "word counts L2 and 3-5 character grams L2, same ridge regularizer; train-only vocabulary",
+    "Q24 cosine centroid"
+  ],
+  "diagnostics": [
+    "task and complete-block accuracy including abstentions as misses",
+    "12 pairs with identical word histograms including 6 shifted pairs, evaluate double-correct and swapped choices",
+    "turn off two training groups containing negation",
+    "one frozen teacher route per row; grouped prefix order 0..5; each evaluation is predeclared, never picked by performance"
+  ],
+  "cloud": "new private CPU Kaggle job, declared model only. No labels, IDs, tools, prior grant, repository fixture, user data or signatures transported. No network. Exactly 48 independent single-row forwards; one model load, deadline 540s internal / 600 provider.",
+  "raw": "raw final token fp32 little-endian and digest per row, local L2/Q24 recheck, q24 digest stored cloud-side. Strict pins inherited from V5 and V6.",
+  "submit_once": "V6 request excluded. No reuse of its body, id or outcome.",
+  "panel_sha256": "17a9de1d102f945a78227527baeea5549c5ce68cd125841fbb0a22fdf17859d4"
+}

@@ -1,0 +1,149 @@
+{
+  "published": true,
+  "created_ref": true,
+  "branch": "fix/chain-pouw-audit-20261209-4379",
+  "head": "e88f40b549bc7ed5c27157279fb11ee54b516926",
+  "tree": "48166a8ad5eb9c712826829a11cdadc969d7a839",
+  "base": "97fac0fd3fc37bc971be6341bfebd8cd4b070847",
+  "identity": "ProfHepta",
+  "host": "desktop",
+  "channel": "HeptaRuntime desktop /usr/bin/gh Git data API",
+  "exact_original_commit_ids_preserved": true,
+  "no_main_or_hia_change": true,
+  "pr_number": 1090,
+  "pr_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1090",
+  "pr_draft": true,
+  "pr_state": "open",
+  "pr_base_branch": "fix/chain-usefulness-mixture-current-20261209-0910",
+  "pr_base_sha": "97fac0fd3fc37bc971be6341bfebd8cd4b070847",
+  "pr_head_sha": "e88f40b549bc7ed5c27157279fb11ee54b516926",
+  "merge_performed": false,
+  "local_distinct_tests": 94,
+  "consensus_qualification": "HOLD_NO_GO",
+  "open_consensus_obligations": 13,
+  "requests": [
+    {
+      "name": "identity",
+      "argv": [
+        "/usr/bin/gh",
+        "api",
+        "user"
+      ],
+      "returncode": 0,
+      "wall_s": 1.5463872901163995,
+      "stdout_sha256": "bafadefa8994c76a625137bd955166f9e389fd5316a0ce6f41faba24e7d75f85",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "base-before",
+      "argv": [
+        "/usr/bin/gh",
+        "api",
+        "repos/TrillionniumFoundation/Trillionnium-Chain/git/ref/heads/fix/chain-usefulness-mixture-current-20261209-0910"
+      ],
+      "returncode": 0,
+      "wall_s": 2.1756615210324526,
+      "stdout_sha256": "fb9a4d5f5b5fac460555cad4fc15f5e5ead23485e1cb3c606848c6f35fbb924b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "head-commit",
+      "argv": [
+        "/usr/bin/gh",
+        "api",
+        "repos/TrillionniumFoundation/Trillionnium-Chain/git/commits/e88f40b549bc7ed5c27157279fb11ee54b516926"
+      ],
+      "returncode": 0,
+      "wall_s": 1.5379799790680408,
+      "stdout_sha256": "d3adbbd6e87dde3e4a8156a6dd4749287262e72d802f81a5a66c937c28215bf6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "target-before",
+      "argv": [
+        "/usr/bin/gh",
+        "api",
+        "repos/TrillionniumFoundation/Trillionnium-Chain/git/ref/heads/fix/chain-pouw-audit-20261209-4379"
+      ],
+      "returncode": 1,
+      "wall_s": 2.1864789370447397,
+      "stdout_sha256": "e2e3c64edab172132f77ce89a0e8c190db1cd30936a096344f45893bd5b75f8a",
+      "stderr_sha256": "d2c8985c89b29a842ac4946d13bdbc297709f44f20bb968faf9682664b211db6"
+    },
+    {
+      "name": "create-ref",
+      "argv": [
+        "/usr/bin/gh",
+        "api",
+        "repos/TrillionniumFoundation/Trillionnium-Chain/git/refs",
+        "--method",
+        "POST",
+        "--input",
+        "/home/qian-qi/HeptaRuntimeTasks/hepta-chain-pouw-4379076-publish-v2/api-ref-pr-v1/create-ref.request.json"
+      ],
+      "returncode": 0,
+      "wall_s": 2.3687827377580106,
+      "stdout_sha256": "fee359aa519790935e20f9112d69474d9fb0efb70479ac8c694fd893401711a7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "target-after",
+      "argv": [
+        "/usr/bin/gh",
+        "api",
+        "repos/TrillionniumFoundation/Trillionnium-Chain/git/ref/heads/fix/chain-pouw-audit-20261209-4379"
+      ],
+      "returncode": 0,
+      "wall_s": 1.4967508297413588,
+      "stdout_sha256": "fee359aa519790935e20f9112d69474d9fb0efb70479ac8c694fd893401711a7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "pr-before",
+      "argv": [
+        "/usr/bin/gh",
+        "api",
+        "repos/TrillionniumFoundation/Trillionnium-Chain/pulls?head=TrillionniumFoundation%3Afix%2Fchain-pouw-audit-20261209-4379&base=fix%2Fchain-usefulness-mixture-current-20261209-0910&state=open"
+      ],
+      "returncode": 0,
+      "wall_s": 1.8393539828248322,
+      "stdout_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "create-draft-pr",
+      "argv": [
+        "/usr/bin/gh",
+        "pr",
+        "create",
+        "--repo",
+        "TrillionniumFoundation/Trillionnium-Chain",
+        "--base",
+        "fix/chain-usefulness-mixture-current-20261209-0910",
+        "--head",
+        "fix/chain-pouw-audit-20261209-4379",
+        "--title",
+        "fix(chain): validate retained-panel inputs before dispatch",
+        "--body-file",
+        "/home/qian-qi/HeptaRuntimeTasks/hepta-chain-pouw-4379076-publish-v2/api-ref-pr-v1/PR_BODY.md",
+        "--draft"
+      ],
+      "returncode": 0,
+      "wall_s": 4.434140668716282,
+      "stdout_sha256": "7d67824fd82772b68e4e218b267a4a7fd3d3db0b552303e9473632984411f08d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "pr-after",
+      "argv": [
+        "/usr/bin/gh",
+        "api",
+        "repos/TrillionniumFoundation/Trillionnium-Chain/pulls/1090"
+      ],
+      "returncode": 0,
+      "wall_s": 2.9093353180214763,
+      "stdout_sha256": "b02aafc16f1ec908000d03f07094fcf14e246ea752f74a47107465734b8d48bc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

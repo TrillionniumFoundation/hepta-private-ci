@@ -1,0 +1,66 @@
+{
+  "account": "qiqian",
+  "allocation_cost": "UNKNOWN",
+  "allocation_retired": false,
+  "archive": {
+    "archive": "PROVIDER_EVIDENCE_PENDING.tar.xz",
+    "bytes": 64216,
+    "files": 59,
+    "sha256": "8975c46ab4b462b2f64c30ac6e91416856fd3557561a2623ec1ed833a857d105"
+  },
+  "cloud_output_archive_observed": false,
+  "consumer_interchangeability_claimed": false,
+  "current_v3_gate_statistics": null,
+  "current_v3_test_outcome": "NOT_EXECUTED_BY_ROUTER_AT_THIS_CUT",
+  "durable_execute_job": "1a25f05d970-10ced-21a7",
+  "durable_plan_job": "1a25f04960f-10ced-2181",
+  "effects": {
+    "allocate": {
+      "at": "2026-12-10T08:16:04.259712+00:00",
+      "error_code": "BOOTSTRAP_OPERATION_FAILED",
+      "status": "unknown"
+    }
+  },
+  "execute_state": "RECONCILIATION_REQUIRED",
+  "executions_requested": 1,
+  "initial_invalid_argument": "plan_start relative executable before launch; corrected absolute executable for plan_abs",
+  "inspections": [
+    {
+      "at": "2026-12-10T08:17:32.757151+00:00",
+      "observation_error": "PROVISIONING_REQUEST_NOT_FOUND",
+      "state": "RECONCILIATION_REQUIRED"
+    },
+    {
+      "at": "2026-12-10T08:20:23.611521+00:00",
+      "observation_error": "PROVISIONING_REQUEST_NOT_FOUND",
+      "state": "RECONCILIATION_REQUIRED"
+    }
+  ],
+  "last_receipts": {},
+  "model_or_solver_execution_observed": false,
+  "plan_state": "PLANNED",
+  "point_in_time": "2026-12-10T08:20:23.611521+00:00",
+  "previous_plans": [
+    {
+      "account": "sunfo",
+      "effectful_execute_calls": 0,
+      "outcome": "plan NO_READY_ACCOUNT/ACCOUNT_OR_REQUEST_BUSY, inspect REQUEST_NOT_FOUND",
+      "request_id": "hepta-hcsn-epoch-dyadic-4379-v3"
+    },
+    {
+      "account": "tomas",
+      "effectful_execute_calls": 0,
+      "outcome": "plan NO_READY_ACCOUNT/ACCOUNT_OR_REQUEST_BUSY, inspect REQUEST_NOT_FOUND",
+      "request_id": "hepta-hcsn-epoch-dyadic-4379-v3b"
+    }
+  ],
+  "provider": "colab",
+  "request_id": "hepta-hcsn-epoch-dyadic-4379-v3c",
+  "router_run_effects": 0,
+  "router_submit_local_effects": 0,
+  "runtime_released_confirmed": false,
+  "schema": "hepta.hcsn-dyadic.predispatch-reconciliation.v3",
+  "source_bytes": 62108,
+  "source_sha256": "fb17ff2c3eb5fdd74a4a3ac495eab9e2ad06659e96f2e1eb36769bd9b6744838",
+  "v3_pass_claimed": false
+}

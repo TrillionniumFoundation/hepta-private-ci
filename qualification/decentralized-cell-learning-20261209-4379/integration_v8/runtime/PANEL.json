@@ -1,0 +1,834 @@
+[
+  {
+    "group": 4,
+    "split": "train",
+    "pair": 1,
+    "body": {
+      "readings": [
+        12,
+        41,
+        20,
+        45
+      ],
+      "request": "Here are book prices. Return the total price, not the number of books."
+    },
+    "action": "sum",
+    "value": 118,
+    "key": "b40f5eeb4d65619ef8a1c8e55393fbed3db673cbd06878437c91f928694cc87b"
+  },
+  {
+    "group": 1,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        45,
+        33,
+        51,
+        39,
+        55
+      ],
+      "request": "Here are lap times. Give me the combined time across laps."
+    },
+    "action": "sum",
+    "value": 223,
+    "key": "33d771b92c9f9ca04f6846a42411bf927ec2ec0a94c2a9ce22e03c0aca774c10"
+  },
+  {
+    "group": 3,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        23,
+        12,
+        17,
+        33,
+        15,
+        16
+      ],
+      "request": "Here are harvest sizes. Give me the total yield across fields."
+    },
+    "action": "sum",
+    "value": 116,
+    "key": "eadedaa13b032b6d43536830dcee19ba6c5945ffc9f18be7b33da19429a8449d"
+  },
+  {
+    "group": 1,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        45,
+        33,
+        51,
+        39,
+        55
+      ],
+      "request": "Here are lap times. Give me the number of completed laps."
+    },
+    "action": "count",
+    "value": 5,
+    "key": "3f9c7dc7945f829acfac9ed7b82367b0cab78a1a978b4ecddefb0fcc6ae68bb7"
+  },
+  {
+    "group": 11,
+    "split": "shift",
+    "pair": 1,
+    "body": {
+      "readings": [
+        83,
+        60,
+        79
+      ],
+      "request": "Here are reservoir levels. Disregard the number of gauges. What I need is the highest level."
+    },
+    "action": "maximum",
+    "value": 83,
+    "key": "0b612f91efad2b901c7206be3099e4b734a062d0fdec3ce4c58e254865953741"
+  },
+  {
+    "group": 10,
+    "split": "shift",
+    "pair": 3,
+    "body": {
+      "readings": [
+        321,
+        227,
+        117,
+        154
+      ],
+      "request": "Here are turbine outputs. Disregard the smallest output. What I need is the number of turbines."
+    },
+    "action": "count",
+    "value": 4,
+    "key": "154988dd061bfe5de64e1529650b5bdbd02e7c0042df362b2a8639aedb91cb4c"
+  },
+  {
+    "group": 9,
+    "split": "shift",
+    "pair": 1,
+    "body": {
+      "readings": [
+        98,
+        102,
+        94,
+        92,
+        105
+      ],
+      "request": "Here are barometer readings. Disregard the observation count. What I need is the arithmetic sum."
+    },
+    "action": "sum",
+    "value": 491,
+    "key": "999a8071108dafd8478e36921057ab58d701a8606b3aa935b5274b113cc68999"
+  },
+  {
+    "group": 8,
+    "split": "familiar",
+    "pair": 3,
+    "body": {
+      "readings": [
+        20,
+        17,
+        36,
+        51,
+        15,
+        24
+      ],
+      "request": "Here are chapter lengths. Return the sum of lengths, not the minimum length."
+    },
+    "action": "sum",
+    "value": 163,
+    "key": "b624db5fd702ca234077df293c95d59f53b49ef2b77829ac6ac0138fb846eac5"
+  },
+  {
+    "group": 3,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        23,
+        12,
+        17,
+        33,
+        15,
+        16
+      ],
+      "request": "Here are harvest sizes. Give me the number of fields harvested."
+    },
+    "action": "count",
+    "value": 6,
+    "key": "3364773bdd0bb0042ba7de07e9e6b473e7af8745e27b89e1f4ae081fe223d080"
+  },
+  {
+    "group": 6,
+    "split": "familiar",
+    "pair": null,
+    "body": {
+      "readings": [
+        55,
+        82,
+        47,
+        22
+      ],
+      "request": "Here are package weights. Give me the number of packages listed."
+    },
+    "action": "count",
+    "value": 4,
+    "key": "de9dacd5b1e6844410c1412423c742f98d527188cf0d31aebc26b591a1a885e6"
+  },
+  {
+    "group": 0,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        9,
+        17,
+        22,
+        34
+      ],
+      "request": "Here are parcel weights. Give me the sum of the weights."
+    },
+    "action": "sum",
+    "value": 82,
+    "key": "1dd046e51a546228010ce6200549d0bfbf3a7fdf1f60ac9e90145bb326f0e9a5"
+  },
+  {
+    "group": 0,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        9,
+        17,
+        22,
+        34
+      ],
+      "request": "Here are parcel weights. Give me the minimum parcel weight."
+    },
+    "action": "minimum",
+    "value": 9,
+    "key": "366add6937b5565d86534ba6f5c96e9aeb1007cb870bf85f7013d98dbdce4612"
+  },
+  {
+    "group": 4,
+    "split": "train",
+    "pair": 2,
+    "body": {
+      "readings": [
+        12,
+        41,
+        20,
+        45
+      ],
+      "request": "Here are book prices. Return the smallest price, not the largest price."
+    },
+    "action": "minimum",
+    "value": 12,
+    "key": "fee52ca353e00a5b4ccffde47fe388773463f4fa9cfdea046008854f177d43bd"
+  },
+  {
+    "group": 4,
+    "split": "train",
+    "pair": 0,
+    "body": {
+      "readings": [
+        12,
+        41,
+        20,
+        45
+      ],
+      "request": "Here are book prices. Return the number of books, not the total price."
+    },
+    "action": "count",
+    "value": 4,
+    "key": "216687c169f1f080599a903b072c1bcc015a0e2c866bffe262aa2efd0cacab22"
+  },
+  {
+    "group": 9,
+    "split": "shift",
+    "pair": 2,
+    "body": {
+      "readings": [
+        98,
+        102,
+        94,
+        92,
+        105
+      ],
+      "request": "Here are barometer readings. Disregard the maximum reading. What I need is the minimum reading."
+    },
+    "action": "minimum",
+    "value": 92,
+    "key": "351f04ea20bc29781e85dafb10688c0d726219554e604127f52834cffc62c5b8"
+  },
+  {
+    "group": 1,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        45,
+        33,
+        51,
+        39,
+        55
+      ],
+      "request": "Here are lap times. Give me the lowest lap time."
+    },
+    "action": "minimum",
+    "value": 33,
+    "key": "5bae774c117b5a87aac38499f55e1c63093216ec1c54261e4d64c35a1641e44f"
+  },
+  {
+    "group": 0,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        9,
+        17,
+        22,
+        34
+      ],
+      "request": "Here are parcel weights. Give me the maximum parcel weight."
+    },
+    "action": "maximum",
+    "value": 34,
+    "key": "6120ae12614251de4e5a4d09ddf86ef5cbdc25949de08fd8bb2e5efa3a798f58"
+  },
+  {
+    "group": 2,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        81,
+        23,
+        76
+      ],
+      "request": "Here are workshop fees. Give me the total cost of all workshops."
+    },
+    "action": "sum",
+    "value": 180,
+    "key": "97a7598b7c9388e9924c93c0d9fc8ac22fcce752134d263a7af4a46b2f37036d"
+  },
+  {
+    "group": 2,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        81,
+        23,
+        76
+      ],
+      "request": "Here are workshop fees. Give me the largest fee among workshops."
+    },
+    "action": "maximum",
+    "value": 81,
+    "key": "459eba976e495f28e2cfc45eb77a4a8a70bb77d409da82fe79ffb9a7a937b89e"
+  },
+  {
+    "group": 9,
+    "split": "shift",
+    "pair": 3,
+    "body": {
+      "readings": [
+        98,
+        102,
+        94,
+        92,
+        105
+      ],
+      "request": "Here are barometer readings. Disregard the minimum reading. What I need is the maximum reading."
+    },
+    "action": "maximum",
+    "value": 105,
+    "key": "c79044e25d43d0ca82420a2879e153d82ef1b27c106a7e5d49569234de17ae59"
+  },
+  {
+    "group": 7,
+    "split": "familiar",
+    "pair": null,
+    "body": {
+      "readings": [
+        34,
+        42,
+        37
+      ],
+      "request": "Here are rental fees. Give me the count of the rentals."
+    },
+    "action": "count",
+    "value": 3,
+    "key": "4fef8f41fbc3bd8350edcef9b3d36b0f6eda0b411f8aea82f862c604db300576"
+  },
+  {
+    "group": 4,
+    "split": "train",
+    "pair": 3,
+    "body": {
+      "readings": [
+        12,
+        41,
+        20,
+        45
+      ],
+      "request": "Here are book prices. Return the largest price, not the smallest price."
+    },
+    "action": "maximum",
+    "value": 45,
+    "key": "87ebcac12ee896544b49026f1f2a39441de42230f9c30caa0b2868ea6507c0aa"
+  },
+  {
+    "group": 5,
+    "split": "train",
+    "pair": 2,
+    "body": {
+      "readings": [
+        23,
+        75,
+        42,
+        11,
+        81
+      ],
+      "request": "Here are journey distances. Return the sum of distances, not the maximum distance."
+    },
+    "action": "sum",
+    "value": 232,
+    "key": "a6d99a830095a407a8f77842af96d76f45336533e79078b22dc92549aed65bd2"
+  },
+  {
+    "group": 3,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        23,
+        12,
+        17,
+        33,
+        15,
+        16
+      ],
+      "request": "Here are harvest sizes. Give me the least yield per field."
+    },
+    "action": "minimum",
+    "value": 12,
+    "key": "0bee2ba60153f5a8ca1423be68588a41e8387887ee5f1f707fed43bb4d927269"
+  },
+  {
+    "group": 5,
+    "split": "train",
+    "pair": 3,
+    "body": {
+      "readings": [
+        23,
+        75,
+        42,
+        11,
+        81
+      ],
+      "request": "Here are journey distances. Return the number of journeys, not the minimum distance."
+    },
+    "action": "count",
+    "value": 5,
+    "key": "6f073f6c7e1585baaee5eb713157647fafe3990eea3eea262387df03e3fa67eb"
+  },
+  {
+    "group": 7,
+    "split": "familiar",
+    "pair": null,
+    "body": {
+      "readings": [
+        34,
+        42,
+        37
+      ],
+      "request": "Here are rental fees. Give me the highest rental fee."
+    },
+    "action": "maximum",
+    "value": 42,
+    "key": "3e486882351e8950647efb31f4359e9968b7ee02bfaecc65e3c31c4f147882bc"
+  },
+  {
+    "group": 7,
+    "split": "familiar",
+    "pair": null,
+    "body": {
+      "readings": [
+        34,
+        42,
+        37
+      ],
+      "request": "Here are rental fees. Give me the lowest rental fee."
+    },
+    "action": "minimum",
+    "value": 34,
+    "key": "0e7b01b03d82e91c3fb04a5b5b7101d939abe774c827ccf21e4efa1426205f17"
+  },
+  {
+    "group": 10,
+    "split": "shift",
+    "pair": 1,
+    "body": {
+      "readings": [
+        321,
+        227,
+        117,
+        154
+      ],
+      "request": "Here are turbine outputs. Disregard the number of turbines. What I need is the smallest output."
+    },
+    "action": "minimum",
+    "value": 117,
+    "key": "b1bcb523c882c23fdcf44738835d99bf3e4482b77b8c70d052b0227a67280cb3"
+  },
+  {
+    "group": 10,
+    "split": "shift",
+    "pair": 0,
+    "body": {
+      "readings": [
+        321,
+        227,
+        117,
+        154
+      ],
+      "request": "Here are turbine outputs. Disregard the combined output. What I need is the largest output."
+    },
+    "action": "maximum",
+    "value": 321,
+    "key": "4431795742f5bc90e262dabfff5efb15ef671c2cf897889d4a8d298d37ad4fc0"
+  },
+  {
+    "group": 9,
+    "split": "shift",
+    "pair": 0,
+    "body": {
+      "readings": [
+        98,
+        102,
+        94,
+        92,
+        105
+      ],
+      "request": "Here are barometer readings. Disregard the arithmetic sum. What I need is the observation count."
+    },
+    "action": "count",
+    "value": 5,
+    "key": "dccf2fe9de773251b74c2ce7223a1a3e6b5bea0f5069d6fbb4ac6dae2f015597"
+  },
+  {
+    "group": 11,
+    "split": "shift",
+    "pair": 0,
+    "body": {
+      "readings": [
+        83,
+        60,
+        79
+      ],
+      "request": "Here are reservoir levels. Disregard the total across all gauges. What I need is the lowest level."
+    },
+    "action": "minimum",
+    "value": 60,
+    "key": "1a49851647b45aebff2867b86ed1690db9083735cecae01b1914fbc274619ea5"
+  },
+  {
+    "group": 11,
+    "split": "shift",
+    "pair": 3,
+    "body": {
+      "readings": [
+        83,
+        60,
+        79
+      ],
+      "request": "Here are reservoir levels. Disregard the lowest level. What I need is the total across all gauges."
+    },
+    "action": "sum",
+    "value": 222,
+    "key": "c1717888d2c1f1bb87d0d4ecacf211a0700c2b9241e272e927e266166c45640d"
+  },
+  {
+    "group": 2,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        81,
+        23,
+        76
+      ],
+      "request": "Here are workshop fees. Give me the smallest fee among workshops."
+    },
+    "action": "minimum",
+    "value": 23,
+    "key": "f537845242aed792175ade786a0cfc97153de46c179993bec9504b9e3984bc80"
+  },
+  {
+    "group": 10,
+    "split": "shift",
+    "pair": 2,
+    "body": {
+      "readings": [
+        321,
+        227,
+        117,
+        154
+      ],
+      "request": "Here are turbine outputs. Disregard the largest output. What I need is the combined output."
+    },
+    "action": "sum",
+    "value": 819,
+    "key": "a84fdfcfac60ab82ab52cfdf412ef16ed58e2571503f4d7cdabab08d27ff786e"
+  },
+  {
+    "group": 5,
+    "split": "train",
+    "pair": 0,
+    "body": {
+      "readings": [
+        23,
+        75,
+        42,
+        11,
+        81
+      ],
+      "request": "Here are journey distances. Return the maximum distance, not the sum of distances."
+    },
+    "action": "maximum",
+    "value": 81,
+    "key": "dd14a26045228001a84a65505dbe4da0ed28c4a46b80718213bb31965ade4cd4"
+  },
+  {
+    "group": 3,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        23,
+        12,
+        17,
+        33,
+        15,
+        16
+      ],
+      "request": "Here are harvest sizes. Give me the greatest yield per field."
+    },
+    "action": "maximum",
+    "value": 33,
+    "key": "79fc614cc99f0427ba971158804382596a92939f4cc155f97e353f7298ee8dfc"
+  },
+  {
+    "group": 6,
+    "split": "familiar",
+    "pair": null,
+    "body": {
+      "readings": [
+        55,
+        82,
+        47,
+        22
+      ],
+      "request": "Here are package weights. Give me the largest package weight."
+    },
+    "action": "maximum",
+    "value": 82,
+    "key": "9b17b927f516753288d26b3af492de312e64df29e7f8b4c70ccb87c139a56067"
+  },
+  {
+    "group": 8,
+    "split": "familiar",
+    "pair": 2,
+    "body": {
+      "readings": [
+        20,
+        17,
+        36,
+        51,
+        15,
+        24
+      ],
+      "request": "Here are chapter lengths. Return the number of chapters, not the maximum length."
+    },
+    "action": "count",
+    "value": 6,
+    "key": "4583faf5e3d693bf35e277d1b75f36d7064deff799ef0676e3851ad0211c6179"
+  },
+  {
+    "group": 6,
+    "split": "familiar",
+    "pair": null,
+    "body": {
+      "readings": [
+        55,
+        82,
+        47,
+        22
+      ],
+      "request": "Here are package weights. Give me the smallest package weight."
+    },
+    "action": "minimum",
+    "value": 22,
+    "key": "c65ba53e86ff46da9f2709558dd7db1336ae7b4880dbba895c39a866e2c0d3c7"
+  },
+  {
+    "group": 1,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        45,
+        33,
+        51,
+        39,
+        55
+      ],
+      "request": "Here are lap times. Give me the highest lap time."
+    },
+    "action": "maximum",
+    "value": 55,
+    "key": "2dbff844d2c0d29ca264ab5aa0812530e46d2f6dbc69b62e79e9b7e2241d5913"
+  },
+  {
+    "group": 0,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        9,
+        17,
+        22,
+        34
+      ],
+      "request": "Here are parcel weights. Give me the count of the parcels."
+    },
+    "action": "count",
+    "value": 4,
+    "key": "5334ae477c2cb3da8de9b8a748ce814ee6c33b1e57f979cffa1ba4d03ffa6bc5"
+  },
+  {
+    "group": 2,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        81,
+        23,
+        76
+      ],
+      "request": "Here are workshop fees. Give me the number of workshops listed."
+    },
+    "action": "count",
+    "value": 3,
+    "key": "b4e24a2a5394e55b1bb5cf8f73bfe66ff1afabe6ba5b5c6036c8ff5f8ebb6737"
+  },
+  {
+    "group": 11,
+    "split": "shift",
+    "pair": 2,
+    "body": {
+      "readings": [
+        83,
+        60,
+        79
+      ],
+      "request": "Here are reservoir levels. Disregard the highest level. What I need is the number of gauges."
+    },
+    "action": "count",
+    "value": 3,
+    "key": "96fa6886176bd638e45e2c23c95c43b2650400b194ca3dce4bbf8788b3900b92"
+  },
+  {
+    "group": 6,
+    "split": "familiar",
+    "pair": null,
+    "body": {
+      "readings": [
+        55,
+        82,
+        47,
+        22
+      ],
+      "request": "Here are package weights. Give me the total weight across packages."
+    },
+    "action": "sum",
+    "value": 206,
+    "key": "f6ac60d291601ea7ec211780fb6ef8c55251987c8f8b3a1a12cacb46d55b334c"
+  },
+  {
+    "group": 5,
+    "split": "train",
+    "pair": 1,
+    "body": {
+      "readings": [
+        23,
+        75,
+        42,
+        11,
+        81
+      ],
+      "request": "Here are journey distances. Return the minimum distance, not the number of journeys."
+    },
+    "action": "minimum",
+    "value": 11,
+    "key": "4a92b98f0f121e34cce7d7dc2488cb5520feadad6b9b37fe71fc98169088d532"
+  },
+  {
+    "group": 7,
+    "split": "familiar",
+    "pair": null,
+    "body": {
+      "readings": [
+        34,
+        42,
+        37
+      ],
+      "request": "Here are rental fees. Give me the sum of the fees."
+    },
+    "action": "sum",
+    "value": 113,
+    "key": "def8c5f81d72d497299a5c8753a73d5f325771a81b0a43e5396286b426bafd99"
+  },
+  {
+    "group": 8,
+    "split": "familiar",
+    "pair": 1,
+    "body": {
+      "readings": [
+        20,
+        17,
+        36,
+        51,
+        15,
+        24
+      ],
+      "request": "Here are chapter lengths. Return the maximum length, not the number of chapters."
+    },
+    "action": "maximum",
+    "value": 51,
+    "key": "70d0be50aa49c87bc18cc98494c2dd528cd42425b08806fca302bec89a3a79da"
+  },
+  {
+    "group": 8,
+    "split": "familiar",
+    "pair": 0,
+    "body": {
+      "readings": [
+        20,
+        17,
+        36,
+        51,
+        15,
+        24
+      ],
+      "request": "Here are chapter lengths. Return the minimum length, not the sum of lengths."
+    },
+    "action": "minimum",
+    "value": 15,
+    "key": "b4094ec95c88bf19f1ce2ca8606204d19d412df66deead7173660ed7a7105626"
+  }
+]

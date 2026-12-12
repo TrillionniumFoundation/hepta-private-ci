@@ -1,0 +1,147 @@
+{
+  "schema": "hepta.research.hia-normal-dependency-restoration.v1",
+  "request": {
+    "host": "x230",
+    "executable": "/home/qian/hepta-hia-release-321daf28-6d5c/venv/bin/python",
+    "args": [
+      "-B",
+      "-E",
+      "-s",
+      "-c",
+      "#!/usr/bin/env python3\n\"\"\"Restore one missing official Z3 library in the already-pinned HIA venv.\n\nExisting package files and checker/worker sources may not change. No process\nrestart, environment override, package upgrade or admission-rule edit occurs.\n\"\"\"\nfrom hashlib import sha256\nimport json\nimport os\nfrom pathlib import Path\nimport sys\nimport traceback\nimport zipfile\n\nPREFIX = Path('/home/qian/hepta-hia-release-321daf28-6d5c/venv')\nPACKAGE = PREFIX / 'lib/python3.12/site-packages/z3'\nWHEEL = Path('/home/qian/hepta-circuit-stability-4379076-20261210/z3-private/z3_solver.whl')\nWHEEL_PIN = '7e103a6f203f505b8b8b8e5c931cc407c95b61556512d4921c1ddc0b3f41b08e'\nLIBRARY_PIN = '56d9977b9276bcb8cda9973a14058fcaa9f3bfee14ed57408b9faacd76d4d8f3'\nSOURCE = Path('/home/qian/hepta-hia-release-2598f430-6d5c/hepta/hepta')\nSOURCE_PINS = {\n    # Exact file identities; service installation aggregate identities are separate.\n    'hia_agent_worker.py': '0f24552a961dd7a3eb3b27fe0fa76f5f52e16b9420d09ea89b58f6e4d1b3a6da',\n    'hia_agent_service.py': '30c7a8ef473ac2f39e1a5c96f351218b4e45537a6750150d07a9287516297523',\n    'hia_safe_core.py': 'e5b5bc6d495a42b9373270c28b6969e0223c622091220780aa14a2fa5a0e6ba5',\n}\nROOT = Path('/home/qian/hepta-circuit-stability-4379076-20261210/service-dependency-repair-001')\n\n\ndef require(condition, message):\n    if not condition:\n        raise ValueError(message)\n\n\ndef digest(path):\n    result = sha256()\n    with path.open('rb') as stream:\n        for chunk in iter(lambda: stream.read(1 << 20), b''):\n            result.update(chunk)\n    return result.hexdigest()\n\n\ndef save(name, value):\n    with (ROOT / name).open('x') as stream:\n        json.dump(value, stream, indent=2, sort_keys=True)\n        stream.write('\\n')\n\n\ndef inventory():\n    rows = {}\n    paths = sorted(PACKAGE.rglob('*'))\n    require(len(paths) <= 4096, 'package inventory bound')\n    for path in paths:\n        require(not path.is_symlink(), 'unexpected package symlink')\n        if path.is_file():\n            require(path.stat().st_size <= 128 * 1024 * 1024, 'package member size bound')\n            rows[str(path.relative_to(PACKAGE))] = {\n                'bytes': path.stat().st_size, 'sha256': digest(path),\n                'mode': oct(path.stat().st_mode & 0o777),\n            }\n    return rows\n\n\ndef source_identity():\n    return {name: digest(SOURCE / name) for name in SOURCE_PINS}\n\n\ndef main():\n    ROOT.mkdir(mode=0o700, parents=False, exist_ok=False)\n    result = dict(schema='hepta.hia.service-z3-missing-payload-repair.v1',\n                  status='started', target=str(PACKAGE / 'lib/libz3.so'),\n                  modified_existing_files=False, service_restart=False,\n                  environment_override=False, source_sha256=sys.argv[1],\n                  created_native_library=False)\n    try:\n        require(Path(sys.prefix) == PREFIX, 'wrong Python environment')\n        require(sys.flags.ignore_environment and sys.flags.no_user_site and sys.dont_write_bytecode,\n                'retain official -B -E -s isolation')\n        require(PACKAGE.is_dir() and not PACKAGE.is_symlink(), 'package directory')\n        target = PACKAGE / 'lib/libz3.so'\n        require(not target.exists() and not target.is_symlink(), 'target already exists; no replacement allowed')\n        require(digest(WHEEL) == WHEEL_PIN, 'official wheel digest mismatch')\n        before = inventory()\n        sources = source_identity()\n        require(sources == SOURCE_PINS, 'installed checker/worker/backend changed')\n        system_path = Path('/lib/x86_64-linux-gnu/libz3.so')\n        system_before = digest(system_path)\n        save('BEFORE.json', dict(package=before, sources=sources,\n                                 system_library_sha256=system_before, target_absent=True,\n                                 wheel_sha256=WHEEL_PIN))\n        with zipfile.ZipFile(WHEEL) as archive:\n            expected_python = {\n                name[len('z3/'):]: sha256(archive.read(name)).hexdigest()\n                for name in archive.namelist()\n                if name.startswith('z3/') and name.endswith('.py')\n            }\n            actual_python = {name: value['sha256'] for name, value in before.items()\n                             if name.endswith('.py')}\n            require(actual_python == expected_python, 'installed Python package differs from official wheel')\n            info = archive.getinfo('z3/lib/libz3.so')\n            require(info.file_size <= 128 * 1024 * 1024, 'native library size bound')\n            raw = archive.read(info)\n        require(sha256(raw).hexdigest() == LIBRARY_PIN, 'official native library identity mismatch')\n        staged = ROOT / 'libz3.so.staged'\n        with staged.open('xb') as stream:\n            stream.write(raw)\n            stream.flush()\n            os.fsync(stream.fileno())\n        os.chmod(staged, 0o755)\n        if not target.parent.exists():\n            target.parent.mkdir(mode=0o755, parents=False, exist_ok=False)\n        require(target.parent.is_dir() and not target.parent.is_symlink(), 'library directory')\n        # Atomic create-only publication; a racing existing target is never replaced.\n        os.link(staged, target, follow_symlinks=False)\n        result['created_native_library'] = True\n        staged.unlink()\n        descriptor = os.open(target.parent, os.O_RDONLY | os.O_DIRECTORY)\n        try:\n            os.fsync(descriptor)\n        finally:\n            os.close(descriptor)\n        after = inventory()\n        require({name: value for name, value in after.items() if name != 'lib/libz3.so'} == before,\n                'existing package file changed')\n        require(source_identity() == sources and digest(system_path) == system_before,\n                'checker, worker, backend or system library changed')\n        require(after['lib/libz3.so']['sha256'] == LIBRARY_PIN and target.stat().st_nlink == 1,\n                'published library identity/link count')\n        import z3\n        require(z3.get_version_string() == '4.15.4', 'solver version after repair')\n        function = z3.z3core.Z3_get_version.__defaults__[0].f\n        libraries = [item for item in function._objects.values() if hasattr(item, '_name')]\n        require(len(libraries) == 1, 'ambiguous loaded solver')\n        loaded = Path(libraries[0]._name).resolve(strict=True)\n        require(loaded == target.resolve(strict=True), 'normal import did not use restored package library')\n        save('AFTER.json', dict(package=after, sources=source_identity(),\n                                system_library_sha256=digest(system_path),\n                                loaded_library=str(loaded), solver_version=z3.get_version_string()))\n        result.update(status='repaired_missing_official_package_payload',\n                      solver_version=z3.get_version_string(), library_sha256=LIBRARY_PIN,\n                      wheel_sha256=WHEEL_PIN, package_files_preserved=len(before),\n                      bytes_created=len(raw), sources_unchanged=sources,\n                      system_library_unchanged=True)\n        code = 0\n    except Exception as error:\n        result.update(status='failed', error=dict(type=type(error).__name__,\n                      message=str(error), traceback=traceback.format_exc()))\n        code = 2\n    save('RESULT.json', result)\n    print(json.dumps(result, sort_keys=True))\n    return code\n\n\nif __name__ == '__main__':\n    sys.exit(main())\n",
+      "207f671527298e12f129481d58a765aab321caad24fb83d2013ceb23236dc8c6"
+    ],
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "timeout_seconds": 90,
+    "nice": 10,
+    "idempotency_key": "hepta-circuit-service-z3-missing-library-4379076-001"
+  },
+  "initial": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-B",
+        "-E",
+        "-s",
+        "-c",
+        "#!/usr/bin/env python3\n\"\"\"Restore one missing official Z3 library in the already-pinned HIA venv.\n\nExisting package files and checker/worker sources may not change. No process\nrestart, environment override, package upgrade or admission-rule edit occurs.\n\"\"\"\nfrom hashlib import sha256\nimport json\nimport os\nfrom pathlib import Path\nimport sys\nimport traceback\nimport zipfile\n\nPREFIX = Path('/home/qian/hepta-hia-release-321daf28-6d5c/venv')\nPACKAGE = PREFIX / 'lib/python3.12/site-packages/z3'\nWHEEL = Path('/home/qian/hepta-circuit-stability-4379076-20261210/z3-private/z3_solver.whl')\nWHEEL_PIN = '7e103a6f203f505b8b8b8e5c931cc407c95b61556512d4921c1ddc0b3f41b08e'\nLIBRARY_PIN = '56d9977b9276bcb8cda9973a14058fcaa9f3bfee14ed57408b9faacd76d4d8f3'\nSOURCE = Path('/home/qian/hepta-hia-release-2598f430-6d5c/hepta/hepta')\nSOURCE_PINS = {\n    # Exact file identities; service installation aggregate identities are separate.\n    'hia_agent_worker.py': '0f24552a961dd7a3eb3b27fe0fa76f5f52e16b9420d09ea89b58f6e4d1b3a6da',\n    'hia_agent_service.py': '30c7a8ef473ac2f39e1a5c96f351218b4e45537a6750150d07a9287516297523',\n    'hia_safe_core.py': 'e5b5bc6d495a42b9373270c28b6969e0223c622091220780aa14a2fa5a0e6ba5',\n}\nROOT = Path('/home/qian/hepta-circuit-stability-4379076-20261210/service-dependency-repair-001')\n\n\ndef require(condition, message):\n    if not condition:\n        raise ValueError(message)\n\n\ndef digest(path):\n    result = sha256()\n    with path.open('rb') as stream:\n        for chunk in iter(lambda: stream.read(1 << 20), b''):\n            result.update(chunk)\n    return result.hexdigest()\n\n\ndef save(name, value):\n    with (ROOT / name).open('x') as stream:\n        json.dump(value, stream, indent=2, sort_keys=True)\n        stream.write('\\n')\n\n\ndef inventory():\n    rows = {}\n    paths = sorted(PACKAGE.rglob('*'))\n    require(len(paths) <= 4096, 'package inventory bound')\n    for path in paths:\n        require(not path.is_symlink(), 'unexpected package symlink')\n        if path.is_file():\n            require(path.stat().st_size <= 128 * 1024 * 1024, 'package member size bound')\n            rows[str(path.relative_to(PACKAGE))] = {\n                'bytes': path.stat().st_size, 'sha256': digest(path),\n                'mode': oct(path.stat().st_mode & 0o777),\n            }\n    return rows\n\n\ndef source_identity():\n    return {name: digest(SOURCE / name) for name in SOURCE_PINS}\n\n\ndef main():\n    ROOT.mkdir(mode=0o700, parents=False, exist_ok=False)\n    result = dict(schema='hepta.hia.service-z3-missing-payload-repair.v1',\n                  status='started', target=str(PACKAGE / 'lib/libz3.so'),\n                  modified_existing_files=False, service_restart=False,\n                  environment_override=False, source_sha256=sys.argv[1],\n                  created_native_library=False)\n    try:\n        require(Path(sys.prefix) == PREFIX, 'wrong Python environment')\n        require(sys.flags.ignore_environment and sys.flags.no_user_site and sys.dont_write_bytecode,\n                'retain official -B -E -s isolation')\n        require(PACKAGE.is_dir() and not PACKAGE.is_symlink(), 'package directory')\n        target = PACKAGE / 'lib/libz3.so'\n        require(not target.exists() and not target.is_symlink(), 'target already exists; no replacement allowed')\n        require(digest(WHEEL) == WHEEL_PIN, 'official wheel digest mismatch')\n        before = inventory()\n        sources = source_identity()\n        require(sources == SOURCE_PINS, 'installed checker/worker/backend changed')\n        system_path = Path('/lib/x86_64-linux-gnu/libz3.so')\n        system_before = digest(system_path)\n        save('BEFORE.json', dict(package=before, sources=sources,\n                                 system_library_sha256=system_before, target_absent=True,\n                                 wheel_sha256=WHEEL_PIN))\n        with zipfile.ZipFile(WHEEL) as archive:\n            expected_python = {\n                name[len('z3/'):]: sha256(archive.read(name)).hexdigest()\n                for name in archive.namelist()\n                if name.startswith('z3/') and name.endswith('.py')\n            }\n            actual_python = {name: value['sha256'] for name, value in before.items()\n                             if name.endswith('.py')}\n            require(actual_python == expected_python, 'installed Python package differs from official wheel')\n            info = archive.getinfo('z3/lib/libz3.so')\n            require(info.file_size <= 128 * 1024 * 1024, 'native library size bound')\n            raw = archive.read(info)\n        require(sha256(raw).hexdigest() == LIBRARY_PIN, 'official native library identity mismatch')\n        staged = ROOT / 'libz3.so.staged'\n        with staged.open('xb') as stream:\n            stream.write(raw)\n            stream.flush()\n            os.fsync(stream.fileno())\n        os.chmod(staged, 0o755)\n        if not target.parent.exists():\n            target.parent.mkdir(mode=0o755, parents=False, exist_ok=False)\n        require(target.parent.is_dir() and not target.parent.is_symlink(), 'library directory')\n        # Atomic create-only publication; a racing existing target is never replaced.\n        os.link(staged, target, follow_symlinks=False)\n        result['created_native_library'] = True\n        staged.unlink()\n        descriptor = os.open(target.parent, os.O_RDONLY | os.O_DIRECTORY)\n        try:\n            os.fsync(descriptor)\n        finally:\n            os.close(descriptor)\n        after = inventory()\n        require({name: value for name, value in after.items() if name != 'lib/libz3.so'} == before,\n                'existing package file changed')\n        require(source_identity() == sources and digest(system_path) == system_before,\n                'checker, worker, backend or system library changed')\n        require(after['lib/libz3.so']['sha256'] == LIBRARY_PIN and target.stat().st_nlink == 1,\n                'published library identity/link count')\n        import z3\n        require(z3.get_version_string() == '4.15.4', 'solver version after repair')\n        function = z3.z3core.Z3_get_version.__defaults__[0].f\n        libraries = [item for item in function._objects.values() if hasattr(item, '_name')]\n        require(len(libraries) == 1, 'ambiguous loaded solver')\n        loaded = Path(libraries[0]._name).resolve(strict=True)\n        require(loaded == target.resolve(strict=True), 'normal import did not use restored package library')\n        save('AFTER.json', dict(package=after, sources=source_identity(),\n                                system_library_sha256=digest(system_path),\n                                loaded_library=str(loaded), solver_version=z3.get_version_string()))\n        result.update(status='repaired_missing_official_package_payload',\n                      solver_version=z3.get_version_string(), library_sha256=LIBRARY_PIN,\n                      wheel_sha256=WHEEL_PIN, package_files_preserved=len(before),\n                      bytes_created=len(raw), sources_unchanged=sources,\n                      system_library_unchanged=True)\n        code = 0\n    except Exception as error:\n        result.update(status='failed', error=dict(type=type(error).__name__,\n                      message=str(error), traceback=traceback.format_exc()))\n        code = 2\n    save('RESULT.json', result)\n    print(json.dumps(result, sort_keys=True))\n    return code\n\n\nif __name__ == '__main__':\n    sys.exit(main())\n",
+        "207f671527298e12f129481d58a765aab321caad24fb83d2013ceb23236dc8c6"
+      ],
+      "created_unix_ms": 1796870637234,
+      "cwd": null,
+      "env_keys": [],
+      "executable": "/home/qian/hepta-hia-release-321daf28-6d5c/venv/bin/python",
+      "execution_mode": "operator",
+      "host": "x230",
+      "id": "1a25dd606b1-10ced-1ce",
+      "idempotency_key": "hepta-circuit-service-z3-missing-library-4379076-001",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian/.local/state/hepta-runtime-mac-worker/jobs/1a25dd606b1-10ced-1ce",
+      "request_digest": "4a0e56b2f340198d89f228b099156384e0af2473782b6bc78b18903aba4e6ae1",
+      "request_fingerprint": 5336297935065848000,
+      "ssh_target": "x230-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a25dd606b1-10ced-1ce"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a25dd606b1-10ced-1ce"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "status": {
+    "at_unix_ms": 1796870639037,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a25dd606b1-10ced-1ce",
+    "launch_nonce": "6359e317914533bebeececbb5ceffe83",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 1014,
+        "stored": 1014
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "source_sha256": "207f671527298e12f129481d58a765aab321caad24fb83d2013ceb23236dc8c6",
+  "official_worker_invocation": {
+    "atomic_snapshot": false,
+    "encoding": "utf-8",
+    "files": [
+      {
+        "eof": true,
+        "path": "/home/qian/.local/state/hepta-runtime-mac-worker/jobs/1a25dd0a1d2-10ced-179/request.json",
+        "sha256": "c55f63f930ec2fbe19ce8970f23cbb793c6598dfa6806af9eb48266f24d79b1a",
+        "size": 1557,
+        "text": "{\"allow_detached_fallback\": true, \"allow_job_network\": true, \"args\": [\"-B\", \"-E\", \"-s\", \"-m\", \"hepta.hia_agent_worker\", \"--state-root\", \"/home/qian/hepta-hia-faa85-v4-c81-r1/worker-state-mac\", \"--expected-worker-sha256\", \"7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642\", \"--expected-backend-sha256\", \"929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe\", \"--expected-catalog-sha256\", \"61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8\", \"--artifact-root\", \"/home/qian/hepta-hia-faa85-v4-c81-r1/inputs\", \"--request-json-stdin\"], \"cpu_quota_percent\": 100, \"cwd\": \"/home/qian/hepta-hia-release-2598f430-6d5c/hepta\", \"default_cwd\": \"/home/qian\", \"env\": {\"HIA_TRANSPORT_ARGUMENTS_SHA256\": \"79286847e733dcea95ecb14152884fd9f1d04e930bd01cfa8af790b5bd5ba6f8\", \"LC_ALL\": \"C.UTF-8\"}, \"executable\": \"/home/qian/hepta-hia-release-321daf28-6d5c/venv/bin/python\", \"execution_mode\": \"operator\", \"job_dir\": \"/home/qian/.local/state/hepta-runtime-mac-worker/jobs/1a25dd0a1d2-10ced-179\", \"job_id\": \"1a25dd0a1d2-10ced-179\", \"launch_nonce\": \"f570bf325c0978e4d31f17ff7dec31c7\", \"memory_max_bytes\": 1073741824, \"nice\": 0, \"platform\": \"linux\", \"request_digest\": \"48e09011553f0b6070e53ff035b5956923114fdfbb41a7bf655ab234c0378e82\", \"request_fingerprint\": \"48e09011553f0b6070e53ff035b5956923114fdfbb41a7bf655ab234c0378e82\", \"stdin_path\": \"/home/qian/.local/state/hepta-runtime-mac-worker/jobs/1a25dd0a1d2-10ced-179/stdin.bin\", \"terminal_publication_protocol\": 1, \"timeout_seconds\": 120, \"unit\": \"hepta-runtime-job-1a25dd0a1d2-10ced-179\"}",
+        "version": "2053:5112736:1557:1796870284489208510:1796870284489208510"
+      }
+    ],
+    "snapshot_scope": "independent_file",
+    "truncated": false
+  },
+  "before_probe": {
+    "audit_recorded": true,
+    "job_id": "1a25dd28be9-10ced-198",
+    "stderr": {
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "eof": true,
+      "next_offset": 2033,
+      "offset": 0,
+      "size": 2033,
+      "text": "{\"error\": {\"message\": \"/lib/x86_64-linux-gnu/libz3.so: undefined symbol: Z3_solver_register_on_clause\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<string>\\\", line 8, in <module>\\n  File \\\"/home/qian/hepta-hia-release-321daf28-6d5c/venv/lib/python3.12/site-packages/z3/__init__.py\\\", line 1, in <module>\\n    from .z3 import *\\n  File \\\"/home/qian/hepta-hia-release-321daf28-6d5c/venv/lib/python3.12/site-packages/z3/z3.py\\\", line 46, in <module>\\n    from . import z3core\\n  File \\\"/home/qian/hepta-hia-release-321daf28-6d5c/venv/lib/python3.12/site-packages/z3/z3core.py\\\", line 120, in <module>\\n    _lib.Z3_solver_register_on_clause.restype = None\\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/lib/python3.12/ctypes/__init__.py\\\", line 392, in __getattr__\\n    func = self.__getitem__(name)\\n           ^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/lib/python3.12/ctypes/__init__.py\\\", line 397, in __getitem__\\n    func = self._FuncPtr((name_or_ordinal, self))\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAttributeError: /lib/x86_64-linux-gnu/libz3.so: undefined symbol: Z3_solver_register_on_clause\\n\", \"type\": \"AttributeError\"}, \"executable\": \"/home/qian/hepta-hia-release-321daf28-6d5c/venv/bin/python\", \"package_files\": [{\"bytes\": 210, \"exists\": true, \"is_symlink\": false, \"name\": \"__init__.py\", \"sha256\": \"53c4529a01f38e7c0d593b7548c79e0d7398aa09f7d7cbd1773470859ee2febd\"}, {\"bytes\": 348590, \"exists\": true, \"is_symlink\": false, \"name\": \"z3.py\", \"sha256\": \"928428b680721433616cd2ca6662c1ada979f4f322ccdd3825b09b5237dc7f26\"}, {\"bytes\": 202811, \"exists\": true, \"is_symlink\": false, \"name\": \"z3core.py\", \"sha256\": \"801867d32d0eb6525c00a3dfeff2a877590c74fc0cb776d6cde1d4e7b8aa6d7f\"}, {\"bytes\": null, \"exists\": false, \"is_symlink\": false, \"name\": \"lib/libz3.so\", \"sha256\": null}], \"pip_available\": true, \"prefix\": \"/home/qian/hepta-hia-release-321daf28-6d5c/venv\", \"schema\": \"hia-service-z3-install-probe-v1\", \"z3_root\": \"/home/qian/hepta-hia-release-321daf28-6d5c/venv/lib/python3.12/site-packages/z3\"}\n"
+    }
+  },
+  "result": {
+    "audit_recorded": true,
+    "job_id": "1a25dd606b1-10ced-1ce",
+    "stderr": {
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "eof": true,
+      "next_offset": 1014,
+      "offset": 0,
+      "size": 1014,
+      "text": "{\"bytes_created\": 22597712, \"created_native_library\": true, \"environment_override\": false, \"library_sha256\": \"56d9977b9276bcb8cda9973a14058fcaa9f3bfee14ed57408b9faacd76d4d8f3\", \"modified_existing_files\": false, \"package_files_preserved\": 37, \"schema\": \"hepta.hia.service-z3-missing-payload-repair.v1\", \"service_restart\": false, \"solver_version\": \"4.15.4\", \"source_sha256\": \"207f671527298e12f129481d58a765aab321caad24fb83d2013ceb23236dc8c6\", \"sources_unchanged\": {\"hia_agent_service.py\": \"30c7a8ef473ac2f39e1a5c96f351218b4e45537a6750150d07a9287516297523\", \"hia_agent_worker.py\": \"0f24552a961dd7a3eb3b27fe0fa76f5f52e16b9420d09ea89b58f6e4d1b3a6da\", \"hia_safe_core.py\": \"e5b5bc6d495a42b9373270c28b6969e0223c622091220780aa14a2fa5a0e6ba5\"}, \"status\": \"repaired_missing_official_package_payload\", \"system_library_unchanged\": true, \"target\": \"/home/qian/hepta-hia-release-321daf28-6d5c/venv/lib/python3.12/site-packages/z3/lib/libz3.so\", \"wheel_sha256\": \"7e103a6f203f505b8b8b8e5c931cc407c95b61556512d4921c1ddc0b3f41b08e\"}\n"
+    }
+  }
+}

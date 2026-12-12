@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.objective-decision.numeric-review-test-hook.v1",
+  "base": "3ffe1e370c2759322f6598b1221e11e7521f4c8e",
+  "status": "PASS",
+  "scope": "Static Unix test-only transitive module path; no model, solver, test, production permission or release claim.",
+  "previous_review_sha256": "ead5476accf64087582b5d7ca85c0a49d7e4c5b37bd2462b75965b2ca73157fa",
+  "chain": [
+    {
+      "source": "lib.rs",
+      "origin": "integrated prebuild",
+      "sha256": "0ac5b5ab8a3dcf5a19d410b684cec66e3a3d52d09d2d60d460b66ed7d69175e5",
+      "line": 9,
+      "hook": "mod authbus_dispatch;"
+    },
+    {
+      "source": "authbus_dispatch.rs",
+      "origin": "base 3ffe",
+      "sha256": "efb82bb3991197b914c6b4cdbb4ed642df070d8242a22b67e869910a9fe1ad86",
+      "line": 333,
+      "hook": "#[path = \"authbus_dispatch_tests.rs\"]"
+    },
+    {
+      "source": "authbus_dispatch_tests.rs",
+      "origin": "base 3ffe",
+      "sha256": "5ddeb55b0e17bbced6531ba4f46e421e7d2784065a54ed730bee194d59347462",
+      "line": 484,
+      "hook": "#[path = \"objective_input_tests.rs\"]"
+    },
+    {
+      "source": "objective_input_tests.rs",
+      "origin": "base 3ffe",
+      "sha256": "056355a7879832580192f5021618065787fbde3569bb9ae5a6591502a1965112",
+      "line": 425,
+      "hook": "#[path = \"objective_input_replay_tests.rs\"]"
+    },
+    {
+      "source": "objective_input_replay_tests.rs",
+      "origin": "feature witness V3",
+      "sha256": "827837f6777d312d0ea9096a80db7e5fd2f052db3056e320fbd5bf07c13c57a2",
+      "line": 14,
+      "hook": "#[path = \"objective_input_features_tests.rs\"]"
+    },
+    {
+      "source": "objective_input_features_tests.rs",
+      "origin": "integrated prebuild",
+      "sha256": "dad243a2ce91b98e76bac2c6b9451709c20e2f1ffb3a7ecf1ba4ec1355fb84ae",
+      "line": 26,
+      "hook": "#[path = \"objective_input_decision_tests.rs\"]"
+    },
+    {
+      "source": "objective_input_decision_tests.rs",
+      "origin": "integrated prebuild",
+      "sha256": "c9ecbcc00379dbe10141594639d30d09f72a36e8b8c86229afb2d8b388f79d1d",
+      "line": 18,
+      "hook": "#[path = \"objective_input_decision_numeric_tests.rs\"]"
+    },
+    {
+      "source": "objective_input_decision_numeric_tests.rs",
+      "origin": "integrated prebuild",
+      "sha256": "f2c900c391b0386f6087b7d4c41f30f5bef1a041665ef58d748e5860fc87fb30",
+      "line": 17,
+      "hook": "fn propose("
+    }
+  ],
+  "gates": [
+    "cfg(test)",
+    "cfg(unix)"
+  ]
+}

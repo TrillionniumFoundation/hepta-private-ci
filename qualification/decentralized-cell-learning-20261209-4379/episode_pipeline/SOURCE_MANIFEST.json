@@ -1,0 +1,136 @@
+{
+  "schema": "hepta.episode-source-qualification.v1",
+  "base_commit": "3ffe1e370c2759322f6598b1221e11e7521f4c8e",
+  "base_tree": "74d100da675b92997f6fd3fa9871eb2130d586cc",
+  "final_source_tree": "cd52b108abc962205cb9483c513a626b86df313a",
+  "review_stages": [
+    {
+      "name": "01_real_cell_head_codec",
+      "before_tree": "74d100da675b92997f6fd3fa9871eb2130d586cc",
+      "after_tree": "e5575f79e0c3deeea043b87f5f093d498cd80666",
+      "changed_lines": 431,
+      "patch_sha256": "88f7e81abb47f767d51d1e9ea2b4f8926b89b865a3d656085e797a6bda7044c8",
+      "numstat": "87\t0\tcodex-rs/hepta-intelligence/src/cell_head_evaluation_test_support.rs\n252\t0\tcodex-rs/hepta-intelligence/src/cell_head_policy_artifact.rs\n84\t0\tcodex-rs/hepta-intelligence/src/cell_head_policy_artifact_tests.rs\n8\t0\tcodex-rs/hepta-intelligence/src/lib.rs\n"
+    },
+    {
+      "name": "02_actual_holdout_provider",
+      "before_tree": "e5575f79e0c3deeea043b87f5f093d498cd80666",
+      "after_tree": "6ec86b81bdbe3f3943f2cfcb1cdb370f9aab9e87",
+      "changed_lines": 449,
+      "patch_sha256": "984b6b1433a025177ff2623bb257547341f165c5b46850a1abf29b03de2bc6fa",
+      "numstat": "349\t0\tcodex-rs/hepta-intelligence/src/cell_head_holdout.rs\n86\t0\tcodex-rs/hepta-intelligence/src/cell_head_holdout_digest.rs\n11\t3\tcodex-rs/hepta-intelligence/src/lib.rs\n"
+    },
+    {
+      "name": "03_provider_integration_controls",
+      "before_tree": "6ec86b81bdbe3f3943f2cfcb1cdb370f9aab9e87",
+      "after_tree": "1e71ea702f896c5ff3f3b59290add8748161816a",
+      "changed_lines": 388,
+      "patch_sha256": "99fc38e2aaad19262d5410f061c9ff68a5a00e67369cb5447edeeeba0c1be738",
+      "numstat": "3\t0\tcodex-rs/hepta-intelligence/src/cell_head_holdout.rs\n214\t0\tcodex-rs/hepta-intelligence/src/cell_head_holdout_test_support.rs\n171\t0\tcodex-rs/hepta-intelligence/src/cell_head_holdout_tests.rs\n"
+    },
+    {
+      "name": "04_sealed_owner_episode_projection",
+      "before_tree": "1e71ea702f896c5ff3f3b59290add8748161816a",
+      "after_tree": "9116bb5b7ec5047e609f7cb2bdbe4dcf0b12bfee",
+      "changed_lines": 520,
+      "patch_sha256": "01f6ec77a700fde192a16543ed208f3beb9c9388f9ae2cfdcc1b17e8f77e02a9",
+      "numstat": "3\t0\tcodex-rs/hepta-learning-ledger/src/dataset_ledger_binding_tests.rs\n210\t0\tcodex-rs/hepta-learning-ledger/src/episode_projection.rs\n298\t0\tcodex-rs/hepta-learning-ledger/src/episode_projection_tests.rs\n3\t0\tcodex-rs/hepta-learning-ledger/src/lib.rs\n6\t0\tcodex-rs/hepta-learning-ledger/src/production.rs\n"
+    },
+    {
+      "name": "05_actual_artifact_replay_cli",
+      "before_tree": "9116bb5b7ec5047e609f7cb2bdbe4dcf0b12bfee",
+      "after_tree": "cd52b108abc962205cb9483c513a626b86df313a",
+      "changed_lines": 174,
+      "patch_sha256": "e55aa98887b9f921d5b01391d78b0c5b559eccda8b6e80427271b7196be7fae4",
+      "numstat": "174\t0\tcodex-rs/hepta-intelligence/examples/cell_head_policy_replay.rs\n"
+    }
+  ],
+  "staged_and_complete_patches_apply_to_same_tree": true,
+  "cargo_lock_sha256": "fb44c80635050e54d2afa5a6bef3412be804b7f83585c683f3c111cb45e0b1d2",
+  "files": [
+    {
+      "path": "codex-rs/hepta-intelligence/examples/cell_head_policy_replay.rs",
+      "bytes": 6503,
+      "lines": 174,
+      "sha256": "c76dbc7f4045d9c5d81018bbb140b01066327b812abd75d01674b9bd89cda138"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_head_evaluation_test_support.rs",
+      "bytes": 2804,
+      "lines": 87,
+      "sha256": "77d8e4f2a679e82707d972ed3e37b70fa64b5ad175fd8c1e1878c3547ff435a5"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_head_holdout.rs",
+      "bytes": 14584,
+      "lines": 352,
+      "sha256": "560f6d3e830f6b00ba0b4e8184c479ab10bd0dbcf7b7de8987a0c50b6fd1e7d2"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_head_holdout_digest.rs",
+      "bytes": 3194,
+      "lines": 86,
+      "sha256": "1aaf14ea4413e93a81d6e9e9092e3eec7691ccd50e2263f6fe81b8b85e269d8e"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_head_holdout_test_support.rs",
+      "bytes": 7726,
+      "lines": 214,
+      "sha256": "0095dd8a9a6db863a1cc9499b010cc2d3a3a47ce939899b2637e4268e0265386"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_head_holdout_tests.rs",
+      "bytes": 5533,
+      "lines": 171,
+      "sha256": "93777c78304518497d1d1e034156e654a8fc42ad3b8d1ef0aa3933747b7dafce"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_head_policy_artifact.rs",
+      "bytes": 9059,
+      "lines": 252,
+      "sha256": "27ea51843ff38718d44908b2d1cdebbc3681d535b9e51e2bf32dc829f96aa443"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_head_policy_artifact_tests.rs",
+      "bytes": 2642,
+      "lines": 84,
+      "sha256": "751ce16e9e49d012f4bb2e171095220ed64608b561c73ac4e119f9fda6110267"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/lib.rs",
+      "bytes": 14005,
+      "lines": 362,
+      "sha256": "f3f942dd36ae5adae04ec798e8ea76b694f53b34e4df679dc873c36cc094a5df"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/dataset_ledger_binding_tests.rs",
+      "bytes": 11474,
+      "lines": 308,
+      "sha256": "91a9179ec481adbaa733a6e140b3a362b9f28db7d63b798aed5d3871c83327cc"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/episode_projection.rs",
+      "bytes": 8771,
+      "lines": 210,
+      "sha256": "2f0dbe3c6f6351b33ddc7e265d3f4398b1e5c61de9ad3b049db98a9b6c2e667e"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/episode_projection_tests.rs",
+      "bytes": 10093,
+      "lines": 298,
+      "sha256": "9a628d4016dcefbdad15f20284397841204a973218857a239048f2cf77161af7"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/lib.rs",
+      "bytes": 8694,
+      "lines": 210,
+      "sha256": "332323b38ee03486408f482617622f98ff83456b844b015f49b0638b178bee3c"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+      "bytes": 48932,
+      "lines": 1264,
+      "sha256": "a727305a0f411e8d294d76888ec85d5a029c6a1b1aad3720102d594a3a73b30f"
+    }
+  ]
+}

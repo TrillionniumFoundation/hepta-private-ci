@@ -1,0 +1,33 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-c",
+      "from pathlib import Path\nimport base64\nimport hashlib\nimport json\nimport os\nimport subprocess\nimport sys\nimport time\nimport traceback\n\nroot = Path('/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1')\nrepo = root / 'repo'\nout = root / 'objective-feature-v1'\nout.mkdir(exist_ok=False)\npayload = json.load(sys.stdin)\nresult = {'ok': False, 'stages': [], 'scope': 'new objective semantic feature tests only',\n          'learned_encoder_backend': False, 'new_user_episodes': 0}\nenv = os.environ.copy()\nenv['PATH'] = '/home/qian-qi/.cargo/bin:' + env.get('PATH', '')\nenv['CARGO_TARGET_DIR'] = str(root / 'target')\nenv['CARGO_BUILD_JOBS'] = '2'\n\ndef sha(data):\n    return hashlib.sha256(data).hexdigest()\n\ndef command(name, args):\n    started = time.perf_counter()\n    with (out / (name + '.log')).open('wb') as stream:\n        done = subprocess.run(args, cwd=repo / 'codex-rs', env=env, stdout=stream, stderr=subprocess.STDOUT)\n    item = {'name': name, 'args': args, 'returncode': done.returncode,\n            'wall_seconds': time.perf_counter() - started}\n    result['stages'].append(item)\n    print(json.dumps(item), flush=True)\n    if done.returncode:\n        raise RuntimeError(name + ' failed')\n\ntry:\n    assert subprocess.check_output(['/usr/bin/git', 'rev-parse', 'HEAD'], cwd=repo, text=True).strip() == payload['base']\n    rows = []\n    for row in payload['files']:\n        path = repo / row['path']\n        raw = base64.b64decode(row['content_base64'], validate=True)\n        assert sha(raw) == row['sha256']\n        if row['base_sha256'] is None:\n            assert not path.exists()\n        else:\n            assert sha(path.read_bytes()) == row['base_sha256']\n        rows.append((path, raw, row))\n    (out / 'SOURCE_INPUT.json').write_text(json.dumps(payload, separators=(',', ':')) + '\\n')\n    (out / 'SOURCE_INPUT_MANIFEST.json').write_text(json.dumps({\n        'base': payload['base'], 'files': [{key: value for key, value in row.items() if key != 'content_base64'} for _, _, row in rows]\n    }, indent=2) + '\\n')\n    for path, raw, _ in rows:\n        path.write_bytes(raw)\n    command('feature-test', ['/home/qian-qi/.cargo/bin/just', 'test', '-p', 'codex-hepta-agentd', '--lib', '-E', 'test(objective_semantic_features)'])\n    baseline = repo / 'codex-rs/hepta-intelligence/src/intuition_qualification_v3.rs'\n    baseline_before = baseline.read_bytes()\n    command('feature-fix', ['/home/qian-qi/.cargo/bin/just', 'fix', '-p', 'codex-hepta-agentd', '--lib'])\n    command('fmt', ['/home/qian-qi/.cargo/bin/just', 'fmt'])\n    if baseline.read_bytes() != baseline_before:\n        (out / 'EXCLUDED_BASELINE_CLIPPY.diff').write_bytes(subprocess.check_output([\n            '/usr/bin/git', 'diff', '--', 'codex-rs/hepta-intelligence/src/intuition_qualification_v3.rs'], cwd=repo))\n        baseline.write_bytes(baseline_before)\n    final = []\n    for path, _, row in rows:\n        raw = path.read_bytes()\n        final.append({'path': row['path'], 'bytes': len(raw), 'lines': len(raw.splitlines()),\n                      'pretest_sha256': row['sha256'], 'sha256': sha(raw), 'content_base64': base64.b64encode(raw).decode()})\n    (out / 'FORMATTED_SOURCE.json').write_text(json.dumps({'files': final}, separators=(',', ':')) + '\\n')\n    result.update(ok=True, final_files=[{key: value for key, value in row.items() if key != 'content_base64'} for row in final])\nexcept Exception as error:\n    result.update(error=str(error), traceback=traceback.format_exc())\nfinally:\n    result['git_status'] = subprocess.check_output(['/usr/bin/git', 'status', '--short'], cwd=repo, text=True)\n    (out / 'RESULT.json').write_text(json.dumps(result, indent=2) + '\\n')\n    print(json.dumps(result), flush=True)\nsys.exit(0 if result['ok'] else 1)\n"
+    ],
+    "created_unix_ms": 1796880860196,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a25e720424-10ced-12dd",
+    "idempotency_key": "episode-objective-features-build-4379-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25e720424-10ced-12dd",
+    "request_digest": "ea8f7cd415cae3e627ef235e02443ad0cb2fa8b8deb6230092cdafab70739f52",
+    "request_fingerprint": 16901865176885289000,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a25e720424-10ced-12dd"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a25e720424-10ced-12dd"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

@@ -1,0 +1,7 @@
+{
+  "goal": "Post-hoc derivation. Reduce all-to-all permutation transport at fixed features by graph topology, preserving the error-correcting code. No labels or task results used to derive mappings. Verify witnesses and all cuts.",
+  "n": 6,
+  "alphabet": "4! complete assignment permutations, if and only if each training block is known to contain every action exactly once. An edge stores one permutation with inverse by algebraic inversion. Choose orientation by larger exact assignment gap before labels.",
+  "topology": "Enumerate all simple undirected subgraphs on 6 groups. Require edge connectivity 2b+1 for b=0,1,2 corrupt relative messages. Minimize edge count, then maximize minimum exact transport gap then total gap; edge-index order breaks exact ties. Frozen topology. Verify all admitted edges agree with implied reference mappings.",
+  "verification": "Find 2b+1 edge-disjoint paths per destination. Verify all at most b corrupted-edge sets leave >=b+1 intact paths. Include exact cardinality argument and a mixed-world witness when connectivity bound fails. Distinguish message faults, node faults, and label-channel perturbations. Ignore implementation overhead only when counting informational symbols, never claim lower latency or fee."
+}

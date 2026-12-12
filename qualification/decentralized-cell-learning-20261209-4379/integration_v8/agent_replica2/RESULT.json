@@ -1,0 +1,450 @@
+{
+ "authority_storage_reopens": 2,
+ "environments": 3,
+ "logical_tables": [
+  "current",
+  "history",
+  "live"
+ ],
+ "matched_views": 18,
+ "reads": {
+  "behind": 2,
+  "empty": 4,
+  "gap": 3,
+  "in_transition": 1,
+  "offline": 1,
+  "ready": 11,
+  "retired_packet_refused": 1
+ },
+ "receipts": {
+  "after_exit_before_recovery": [
+   {
+    "audit": "complete",
+    "expected_revision": 4,
+    "history_digest": "3c0f91465197628080752897e3b438c8bf093a8d8ef204bb4dbb9cd89d13c873",
+    "history_revisions": 4,
+    "live_rows": 5,
+    "logical_inventory": "fd4a2d11bd82ac6b5a0321408b79db6ba111e53b5a26fe242b110efc9bc73881",
+    "mark": "f7bd5ac56603b95f21e4eae4a35a4b84062714870ab7200f212178e4b4dbc5fd",
+    "missing_groups": 0,
+    "revision": 4,
+    "withdrawn_decisions_present": 0,
+    "withdrawn_ids_in_metadata": 0
+   },
+   {
+    "audit": "old_mark",
+    "expected_revision": 4,
+    "history_digest": "0928c3b2bfd6be70a5837779e944cfec558217ca2df399b86372adf9e8db62e5",
+    "history_revisions": 3,
+    "live_rows": 9,
+    "logical_inventory": "40c1de6a4921e9cd7a4d8a2a2b84571a231efee7daa6d9b809483c7441e1a74d",
+    "mark": "54d8a6afe191d12c61f80ab9661d86d90d1599003c8742e2ae5ce1680502e6dc",
+    "missing_groups": 0,
+    "revision": 3,
+    "withdrawn_decisions_present": 4,
+    "withdrawn_ids_in_metadata": 0
+   },
+   {
+    "audit": "missing_live_group",
+    "expected_revision": 4,
+    "history_digest": "4dcd90fe81881ed70609191f02f1a3e027b0369d3d40ae23f362b59a704f798a",
+    "history_revisions": 2,
+    "live_rows": 3,
+    "logical_inventory": "f36c771ea02309abb5b7850e9d479da1c0789a763d7a63fe9f93017e1ecb9b9c",
+    "mark": "f7bd5ac56603b95f21e4eae4a35a4b84062714870ab7200f212178e4b4dbc5fd",
+    "missing_groups": 1,
+    "revision": 4,
+    "withdrawn_decisions_present": 0,
+    "withdrawn_ids_in_metadata": 0
+   }
+  ],
+  "all_retired": [
+   {
+    "audit": "complete",
+    "expected_revision": 7,
+    "history_digest": "beaf6f6adc0483c54847bd41a2b516f1a3beccca652e75cf2092ec9d4c0148eb",
+    "history_revisions": 7,
+    "live_rows": 0,
+    "logical_inventory": "76382d9d3f5c7b82dc7edda0a6f3d93d26e7a40108d8a9ed3e7d5225d49270fb",
+    "mark": "effc35c61cb008bd54dc2b8f971505e8337f3b723875b00931ab7775d5012200",
+    "missing_groups": 0,
+    "revision": 7,
+    "withdrawn_decisions_present": 0,
+    "withdrawn_ids_in_metadata": 0
+   },
+   {
+    "audit": "complete",
+    "expected_revision": 7,
+    "history_digest": "beaf6f6adc0483c54847bd41a2b516f1a3beccca652e75cf2092ec9d4c0148eb",
+    "history_revisions": 7,
+    "live_rows": 0,
+    "logical_inventory": "76382d9d3f5c7b82dc7edda0a6f3d93d26e7a40108d8a9ed3e7d5225d49270fb",
+    "mark": "effc35c61cb008bd54dc2b8f971505e8337f3b723875b00931ab7775d5012200",
+    "missing_groups": 0,
+    "revision": 7,
+    "withdrawn_decisions_present": 0,
+    "withdrawn_ids_in_metadata": 0
+   },
+   {
+    "audit": "complete",
+    "expected_revision": 7,
+    "history_digest": "6969432eb29fadf9526a082951d7f7b41e46062282cc4373cdfad59f76b5f148",
+    "history_revisions": 5,
+    "live_rows": 0,
+    "logical_inventory": "ba23529c2afb7e22af5b43328759ce85e4e67f14b9b037273d06b6278fa71430",
+    "mark": "effc35c61cb008bd54dc2b8f971505e8337f3b723875b00931ab7775d5012200",
+    "missing_groups": 0,
+    "revision": 7,
+    "withdrawn_decisions_present": 0,
+    "withdrawn_ids_in_metadata": 0
+   }
+  ],
+  "cold_empty": [
+   {
+    "audit": "complete",
+    "expected_revision": 7,
+    "history_digest": "beaf6f6adc0483c54847bd41a2b516f1a3beccca652e75cf2092ec9d4c0148eb",
+    "history_revisions": 7,
+    "live_rows": 0,
+    "logical_inventory": "76382d9d3f5c7b82dc7edda0a6f3d93d26e7a40108d8a9ed3e7d5225d49270fb",
+    "mark": "effc35c61cb008bd54dc2b8f971505e8337f3b723875b00931ab7775d5012200",
+    "missing_groups": 0,
+    "revision": 7,
+    "withdrawn_decisions_present": 0,
+    "withdrawn_ids_in_metadata": 0
+   },
+   {
+    "audit": "complete",
+    "expected_revision": 7,
+    "history_digest": "beaf6f6adc0483c54847bd41a2b516f1a3beccca652e75cf2092ec9d4c0148eb",
+    "history_revisions": 7,
+    "live_rows": 0,
+    "logical_inventory": "76382d9d3f5c7b82dc7edda0a6f3d93d26e7a40108d8a9ed3e7d5225d49270fb",
+    "mark": "effc35c61cb008bd54dc2b8f971505e8337f3b723875b00931ab7775d5012200",
+    "missing_groups": 0,
+    "revision": 7,
+    "withdrawn_decisions_present": 0,
+    "withdrawn_ids_in_metadata": 0
+   },
+   {
+    "audit": "complete",
+    "expected_revision": 7,
+    "history_digest": "6969432eb29fadf9526a082951d7f7b41e46062282cc4373cdfad59f76b5f148",
+    "history_revisions": 5,
+    "live_rows": 0,
+    "logical_inventory": "ba23529c2afb7e22af5b43328759ce85e4e67f14b9b037273d06b6278fa71430",
+    "mark": "effc35c61cb008bd54dc2b8f971505e8337f3b723875b00931ab7775d5012200",
+    "missing_groups": 0,
+    "revision": 7,
+    "withdrawn_decisions_present": 0,
+    "withdrawn_ids_in_metadata": 0
+   }
+  ],
+  "only_new_opt_in": [
+   {
+    "audit": "complete",
+    "expected_revision": 6,
+    "history_digest": "6ca21a587560e2ea0061c3966334f0d34f923a87e637ee0f7ed0c5e1a868837e",
+    "history_revisions": 6,
+    "live_rows": 1,
+    "logical_inventory": "d1c0a1174518b75e3aa2e0198a9789139e8fe301f06429fadbc785f81c4f087d",
+    "mark": "8282cd9e23cbe91ddfe55e216bcd0ed1408abd6764d78f719f93b605ebe2093f",
+    "missing_groups": 0,
+    "revision": 6,
+    "withdrawn_decisions_present": 0,
+    "withdrawn_ids_in_metadata": 0
+   },
+   {
+    "audit": "complete",
+    "expected_revision": 6,
+    "history_digest": "6ca21a587560e2ea0061c3966334f0d34f923a87e637ee0f7ed0c5e1a868837e",
+    "history_revisions": 6,
+    "live_rows": 1,
+    "logical_inventory": "d1c0a1174518b75e3aa2e0198a9789139e8fe301f06429fadbc785f81c4f087d",
+    "mark": "8282cd9e23cbe91ddfe55e216bcd0ed1408abd6764d78f719f93b605ebe2093f",
+    "missing_groups": 0,
+    "revision": 6,
+    "withdrawn_decisions_present": 0,
+    "withdrawn_ids_in_metadata": 0
+   },
+   {
+    "audit": "complete",
+    "expected_revision": 6,
+    "history_digest": "4f0985d80ac261694ebad9967b859128f693e6f2bc37042470372d361d110554",
+    "history_revisions": 4,
+    "live_rows": 1,
+    "logical_inventory": "a8bbe7a4a22e725c8f19340d3182978c97f6d92c4cfcc5c44ffca4ce911b9435",
+    "mark": "8282cd9e23cbe91ddfe55e216bcd0ed1408abd6764d78f719f93b605ebe2093f",
+    "missing_groups": 0,
+    "revision": 6,
+    "withdrawn_decisions_present": 0,
+    "withdrawn_ids_in_metadata": 0
+   }
+  ],
+  "renew": [
+   {
+    "audit": "complete",
+    "expected_revision": 5,
+    "history_digest": "0a25cf7089ca7914b2853edca54abbed7f3967cfea981e6137ac485e736af22d",
+    "history_revisions": 5,
+    "live_rows": 6,
+    "logical_inventory": "1e5d513e9d70d9b2f8cfb8af989ce69bb83b2513150e61837e2603a9512a95c5",
+    "mark": "51efef1fdaa02e4e761ef7d136f58f72c06ccbd3dbff6b38761f97373905ed60",
+    "missing_groups": 0,
+    "revision": 5,
+    "withdrawn_decisions_present": 0,
+    "withdrawn_ids_in_metadata": 0
+   },
+   {
+    "audit": "complete",
+    "expected_revision": 5,
+    "history_digest": "0a25cf7089ca7914b2853edca54abbed7f3967cfea981e6137ac485e736af22d",
+    "history_revisions": 5,
+    "live_rows": 6,
+    "logical_inventory": "1e5d513e9d70d9b2f8cfb8af989ce69bb83b2513150e61837e2603a9512a95c5",
+    "mark": "51efef1fdaa02e4e761ef7d136f58f72c06ccbd3dbff6b38761f97373905ed60",
+    "missing_groups": 0,
+    "revision": 5,
+    "withdrawn_decisions_present": 0,
+    "withdrawn_ids_in_metadata": 0
+   },
+   {
+    "audit": "complete",
+    "expected_revision": 5,
+    "history_digest": "5ea5fab55fd51f2baf7cbe468061b54f9aa4d285d065d9b3167048d85cc3378a",
+    "history_revisions": 3,
+    "live_rows": 6,
+    "logical_inventory": "3a7c739e062027e5c37d8d3707f6f26932ef02df5dbf24e764d709b0670ede03",
+    "mark": "51efef1fdaa02e4e761ef7d136f58f72c06ccbd3dbff6b38761f97373905ed60",
+    "missing_groups": 0,
+    "revision": 5,
+    "withdrawn_decisions_present": 0,
+    "withdrawn_ids_in_metadata": 0
+   }
+  ],
+  "seed": [
+   {
+    "audit": "complete",
+    "expected_revision": 1,
+    "history_digest": "2b4719e7c09523264a139b03d02d55a2f06e0b54c6468da446256f8a38f97424",
+    "history_revisions": 1,
+    "live_rows": 6,
+    "logical_inventory": "78d5da3ca0aa4dee8e67b7efc321c532abaa8abddffd27b93076fac384fe8486",
+    "mark": "5cf2057c70761cc400c07c67dc1d4a7e3b33c1b56b1fd6d210c8b79de16b8871",
+    "missing_groups": 0,
+    "revision": 1,
+    "withdrawn_decisions_present": 0,
+    "withdrawn_ids_in_metadata": 0
+   },
+   {
+    "audit": "complete",
+    "expected_revision": 1,
+    "history_digest": "2b4719e7c09523264a139b03d02d55a2f06e0b54c6468da446256f8a38f97424",
+    "history_revisions": 1,
+    "live_rows": 6,
+    "logical_inventory": "78d5da3ca0aa4dee8e67b7efc321c532abaa8abddffd27b93076fac384fe8486",
+    "mark": "5cf2057c70761cc400c07c67dc1d4a7e3b33c1b56b1fd6d210c8b79de16b8871",
+    "missing_groups": 0,
+    "revision": 1,
+    "withdrawn_decisions_present": 0,
+    "withdrawn_ids_in_metadata": 0
+   },
+   {
+    "audit": "complete",
+    "expected_revision": 1,
+    "history_digest": "2b4719e7c09523264a139b03d02d55a2f06e0b54c6468da446256f8a38f97424",
+    "history_revisions": 1,
+    "live_rows": 6,
+    "logical_inventory": "78d5da3ca0aa4dee8e67b7efc321c532abaa8abddffd27b93076fac384fe8486",
+    "mark": "5cf2057c70761cc400c07c67dc1d4a7e3b33c1b56b1fd6d210c8b79de16b8871",
+    "missing_groups": 0,
+    "revision": 1,
+    "withdrawn_decisions_present": 0,
+    "withdrawn_ids_in_metadata": 0
+   }
+  ],
+  "skip_to_revoke": [
+   {
+    "audit": "complete",
+    "expected_revision": 4,
+    "history_digest": "3c0f91465197628080752897e3b438c8bf093a8d8ef204bb4dbb9cd89d13c873",
+    "history_revisions": 4,
+    "live_rows": 5,
+    "logical_inventory": "fd4a2d11bd82ac6b5a0321408b79db6ba111e53b5a26fe242b110efc9bc73881",
+    "mark": "f7bd5ac56603b95f21e4eae4a35a4b84062714870ab7200f212178e4b4dbc5fd",
+    "missing_groups": 0,
+    "revision": 4,
+    "withdrawn_decisions_present": 0,
+    "withdrawn_ids_in_metadata": 0
+   },
+   {
+    "audit": "complete",
+    "expected_revision": 4,
+    "history_digest": "3c0f91465197628080752897e3b438c8bf093a8d8ef204bb4dbb9cd89d13c873",
+    "history_revisions": 4,
+    "live_rows": 5,
+    "logical_inventory": "fd4a2d11bd82ac6b5a0321408b79db6ba111e53b5a26fe242b110efc9bc73881",
+    "mark": "f7bd5ac56603b95f21e4eae4a35a4b84062714870ab7200f212178e4b4dbc5fd",
+    "missing_groups": 0,
+    "revision": 4,
+    "withdrawn_decisions_present": 0,
+    "withdrawn_ids_in_metadata": 0
+   },
+   {
+    "audit": "complete",
+    "expected_revision": 4,
+    "history_digest": "4dcd90fe81881ed70609191f02f1a3e027b0369d3d40ae23f362b59a704f798a",
+    "history_revisions": 2,
+    "live_rows": 5,
+    "logical_inventory": "80c53a669d3145ecb7e5c00e40cab210f69faa50c29927559c7fe2304155fcd7",
+    "mark": "f7bd5ac56603b95f21e4eae4a35a4b84062714870ab7200f212178e4b4dbc5fd",
+    "missing_groups": 0,
+    "revision": 4,
+    "withdrawn_decisions_present": 0,
+    "withdrawn_ids_in_metadata": 0
+   }
+  ]
+ },
+ "recovery": {
+  "after_process_exit_old_group": [
+   4,
+   0
+  ],
+  "all_active_packets_bytes": 721,
+  "all_live_rows": 5,
+  "before_commit_old_group": [
+   4,
+   3
+  ],
+  "checkpoint_payload_bytes": 450,
+  "live_rows_sent_to_recover": 2,
+  "missed_versions": 2,
+  "post_recovery_old_group": [
+   0,
+   0
+  ],
+  "previously_valid_rows_reused": 3,
+  "retired_rows_requested_by_repair": 0,
+  "targeted_packet_bytes": 320
+ },
+ "rejected": {
+  "bad_group": true,
+  "conflicting_mark": true,
+  "obsolete_group_packet": true,
+  "retired_delivery": true,
+  "retirement_rollback": true,
+  "stale_revision": true,
+  "unexplained_removal": true
+ },
+ "retained_history_fields": [
+  "rev",
+  "digest"
+ ],
+ "sdk": {
+  "agent_end": 10,
+  "agent_start": 20,
+  "approved": 10,
+  "checks_ok": 10,
+  "declined": 1,
+  "llm_end": 20,
+  "llm_start": 20,
+  "physical": 20,
+  "tool_end": 10,
+  "tool_start": 10
+ },
+ "steps": [
+  {
+   "active": 6,
+   "digest": "be0cf95897652bf1a50dde99e270991bbc4f7214d546b2927789ec738a0c1ace",
+   "groups": 2,
+   "history_counts": [
+    1,
+    1,
+    1
+   ],
+   "name": "seed",
+   "retired": 0,
+   "rev": 1,
+   "total_retired_decisions": 0
+  },
+  {
+   "active": 5,
+   "digest": "1118223a26c79f04033ae9353edeaadfd30ccdad7e1b3ebc095d4ba7ce09a8c7",
+   "groups": 2,
+   "history_counts": [
+    4,
+    4,
+    2
+   ],
+   "name": "skip_to_revoke",
+   "retired": 1,
+   "rev": 4,
+   "total_retired_decisions": 4
+  },
+  {
+   "active": 6,
+   "digest": "8ba97053f37966fd68c60cc71dfb7882e7586cf5f4e903efdf16b0931465d089",
+   "groups": 3,
+   "history_counts": [
+    5,
+    5,
+    3
+   ],
+   "name": "renew",
+   "retired": 1,
+   "rev": 5,
+   "total_retired_decisions": 4
+  },
+  {
+   "active": 1,
+   "digest": "1f8051959f0c952b18b4399364c47f944f6dc283fe874eaedf189ef7b1b9635c",
+   "groups": 1,
+   "history_counts": [
+    6,
+    6,
+    4
+   ],
+   "name": "only_new_opt_in",
+   "retired": 3,
+   "rev": 6,
+   "total_retired_decisions": 9
+  },
+  {
+   "active": 0,
+   "digest": null,
+   "groups": 0,
+   "history_counts": [
+    7,
+    7,
+    5
+   ],
+   "name": "all_retired",
+   "retired": 4,
+   "rev": 7,
+   "total_retired_decisions": 10
+  },
+  {
+   "active": 0,
+   "digest": null,
+   "groups": 0,
+   "history_counts": [
+    7,
+    7,
+    5
+   ],
+   "name": "cold_empty",
+   "retired": 4,
+   "rev": 7,
+   "total_retired_decisions": 10
+  }
+ ],
+ "terminal_raw_sample_rows": [
+  0,
+  0,
+  0
+ ],
+ "worker_starts": [
+  3,
+  4
+ ]
+}

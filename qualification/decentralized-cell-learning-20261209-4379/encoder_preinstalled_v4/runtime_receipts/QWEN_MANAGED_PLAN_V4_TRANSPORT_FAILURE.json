@@ -1,0 +1,39 @@
+{
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"plan\",\n      \"--provider\",\n      \"kaggle\",\n      \"--account\",\n      \"tomas\",\n      \"--accelerator\",\n      \"T4\",\n      \"--timeout\",\n      \"600\",\n      \"--request-id\",\n      \"hepta-objective-qwen-preinstalled-4379-v4\",\n      \"--source\",\n      \"/home/qian-qi/HeptaRuntimeTasks/objective-qwen-managed-profile-4379-v4/qwen_profile_restore_v4.py\",\n      \"--artifact\",\n      \"objective_qwen_evidence.tar.xz\",\n      \"--model-source\",\n      \"qwen-lm/qwen-3/transformers/0.6b/1\"\n    ],\n    \"created_unix_ms\": 1796889087017,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/.local/bin/hepta-compute\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a25eef8c29-10ced-1ef2\",\n    \"idempotency_key\": \"episode-qwen-managed-preinstalled-plan-4379-v4\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25eef8c29-10ced-1ef2\",\n    \"request_digest\": \"19a9ab9834562523b3e9a90e8718181cdfcea9e0eec51e11cbcf25e1b9ab0006\",\n    \"request_fingerprint\": 1849197792213738787,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a25eef8c29-10ced-1ef2\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a25eef8c29-10ced-1ef2\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1796889135129,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 2,\n  \"job_id\": \"1a25eef8c29-10ced-1ef2\",\n  \"launch_nonce\": \"a784fa63d2c165acd5ad1016c53ad418\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 515,\n      \"stored\": 515\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "read": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a25eef8c29-10ced-1ef2\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226572726f72223a7b22636f6465223a224e4f5f52454144595f4143434f554e54222c2264657461696c73223a7b226576616c756174696f6e223a7b226175746f6d617469635f6163636f756e745f726f746174696f6e223a66616c73652c2263616e64696461746573223a5b7b226163636f756e74223a22746f6d6173222c2261757468656e74696361746564223a66616c73652c22626c6f636b657273223a5b225452414e53504f52545f4552524f52225d2c22636f6d706c657465645f6174223a22323032362d31322d31305430373a35323a31352e3037353330322b30303a3030222c226f627365727665645f6174223a22323032362d31322d31305430373a35313a32382e3637373932372b30303a3030222c2270726f7669646572223a226b6167676c65222c227265616479223a66616c73652c227265736f75726365223a7b22616363656c657261746f72223a225434227d7d5d2c22656c61707365645f7365636f6e6473223a34362e3339382c226f627365727665645f6174223a22323032362d31322d31305430373a35323a31352e3037353530352b30303a3030222c2271756f74615f69735f616c6c6f636174696f6e5f67756172616e746565223a66616c73652c22736368656d61223a2268657074612d636f6d707574652d6576616c756174696f6e2d7631227d7d7d2c226f6b223a66616c73657d0a\",\n    \"eof\": true,\n    \"next_offset\": 515,\n    \"offset\": 0,\n    \"size\": 515,\n    \"text\": \"{\\\"error\\\":{\\\"code\\\":\\\"NO_READY_ACCOUNT\\\",\\\"details\\\":{\\\"evaluation\\\":{\\\"automatic_account_rotation\\\":false,\\\"candidates\\\":[{\\\"account\\\":\\\"tomas\\\",\\\"authenticated\\\":false,\\\"blockers\\\":[\\\"TRANSPORT_ERROR\\\"],\\\"completed_at\\\":\\\"2026-12-10T07:52:15.075302+00:00\\\",\\\"observed_at\\\":\\\"2026-12-10T07:51:28.677927+00:00\\\",\\\"provider\\\":\\\"kaggle\\\",\\\"ready\\\":false,\\\"resource\\\":{\\\"accelerator\\\":\\\"T4\\\"}}],\\\"elapsed_seconds\\\":46.398,\\\"observed_at\\\":\\\"2026-12-10T07:52:15.075505+00:00\\\",\\\"quota_is_allocation_guarantee\\\":false,\\\"schema\\\":\\\"hepta-compute-evaluation-v1\\\"}}},\\\"ok\\\":false}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  }
+}
+

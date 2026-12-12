@@ -1,0 +1,65 @@
+{
+  "schema": "hepta-sequential-imitation-reset-independent-math-review-v1",
+  "reviewer": "publish_research",
+  "reviewed_at_utc": "2026-12-10T06:53:40.420836+00:00",
+  "source_path": "protocol_math/SEQUENTIAL_IMITATION_AND_RESET.zh-CN.md",
+  "source_bytes": 8907,
+  "source_sha256": "34883a436e4652f637cb9a5381879a2fc66c52af8bdcab322bd492a368c0231f",
+  "result": "PASS_CONDITIONAL_MATHEMATICAL_REVIEW",
+  "new_experiments": 0,
+  "new_model_native_solver_calls": 0,
+  "reviewed_claims": [
+    {
+      "claim": "Teacher-distribution coupling bound",
+      "verdict": "PASS",
+      "reason": "Before first divergence, maximal action coupling and common environment randomness retain correct teacher/student marginals. P(first divergence at s) is at most the teacher-marginal mean TV e_s*, without replacing the survival-conditioned history law by the unconditional law. Bounded per-step cost then gives sum_t min(1,sum_{s<=t}e_s*) and the triangular weighted sum."
+    },
+    {
+      "claim": "Per-time versus mean error constants",
+      "verdict": "PASS",
+      "reason": "Uniform e_t*<=epsilon implies epsilon*T*(T+1)/2 capped by T. Only average error implies T^2*epsilon capped by T; the factor 1/2 does not follow from the mean assumption."
+    },
+    {
+      "claim": "Student-distribution performance difference",
+      "verdict": "PASS",
+      "reason": "For teacher cost-to-go defined on student-reachable histories and the same environment/initial law, finite-horizon telescoping gives the stated identity. A Q range of width u_t bounds expectation difference by u_t*TV. Integrating under d_t^pi and summing gives the absolute performance bound. Online scheduling alone does not supply either coverage or a horizon-independent u."
+    },
+    {
+      "claim": "Joint recovery coupling",
+      "verdict": "PASS_AFTER_CLARIFICATION",
+      "reason": "A legitimate joint coupling with identical future costs/transitions after recovery bounds each action-value difference by expected truncated number of differing cost steps. The revised text explicitly conditions joint recovery hazard on the complete coupled past, counts the current step in tau, and excludes replacing it with separate marginal reset probabilities. Conditional hazard >=p yields P(tau>k)<=(1-p)^k and E tau<=1/p; with student occupancy coverage this gives T*epsilon/p."
+    },
+    {
+      "claim": "Observable teacher action versus full logits",
+      "verdict": "PASS",
+      "reason": "For deterministic student action a, teacher mismatch probability is 1-p_teacher(a)=TV(delta_a,p_teacher). For independently sampled stochastic policies, mismatch=1-sum_a p(a)q(a)>=TV(p,q) because p(a)q(a)<=min(p(a),q(a)). This gives an upper-bound observable loss, not the complete teacher distribution or unbiased evaluation under arbitrary adaptive reuse."
+    },
+    {
+      "claim": "Application scope",
+      "verdict": "PASS",
+      "reason": "The document does not infer sequence-level errors from 16 exposed Q24 states or r32 feature boxes, does not equate internal reset to external world restoration, and does not count new tests or real trajectories. Typed Decision reads are distinguished from reward-dataset and training authority."
+    }
+  ],
+  "clarifications_adopted": [
+    "J(pi) explicitly defined as expected sum of finite-horizon costs",
+    "The recovery probability is for simultaneous entry under the same legal joint coupling conditioned on its full past; tau counting and marginal-probability non-equivalence stated"
+  ],
+  "primary_reference_checked": {
+    "url": "https://proceedings.mlr.press/v15/ross11a.html",
+    "title": "A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning",
+    "authors": [
+      "Stephane Ross",
+      "Geoffrey Gordon",
+      "Drew Bagnell"
+    ],
+    "venue_year": "AISTATS / PMLR 15, 2011",
+    "use": "Verified bibliographic identity and the relation between induced observation distributions and no-regret imitation learning; formulas above were manually derived/reviewed rather than claimed as verbatim quotations."
+  },
+  "not_established": [
+    "Empirical teacher/student occupancy errors",
+    "A recovery probability p for Hepta or external tools",
+    "Cross-agent trajectory rights",
+    "Closed-loop task performance",
+    "A new imitation-learning algorithm"
+  ]
+}
