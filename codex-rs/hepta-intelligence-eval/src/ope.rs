@@ -214,15 +214,24 @@ pub fn estimate_ope(plan: &OpePlan, rows: &[OpeRow]) -> Result<OpeEstimate, OpeE
 }
 
 #[derive(Clone, Copy)]
-struct PropensityRatio {
+pub(super) struct PropensityRatio {
     evaluation: u64,
     behavior: u64,
 }
 
 impl PropensityRatio {
-    fn same_positive_ratio(self, other: Self) -> bool {
+    pub(super) fn new(evaluation: ProbabilityQ32, behavior: ProbabilityQ32) -> Self {
+        Self {
+            evaluation: evaluation.raw(),
+            behavior: behavior.raw(),
+        }
+    }
+
+    pub(super) fn same_positive_ratio(self, other: Self) -> bool {
         self.evaluation != 0
             && other.evaluation != 0
+            && self.behavior != 0
+            && other.behavior != 0
             && u128::from(self.evaluation) * u128::from(other.behavior)
                 == u128::from(other.evaluation) * u128::from(self.behavior)
     }
@@ -320,10 +329,10 @@ fn estimate_row(plan: &OpePlan, row: &OpeRow) -> Result<RowEstimate, OpeError> {
         weighted_outcome,
         doubly_robust: dr,
         digest: Digest32::of_bytes(&bytes),
-        propensity: PropensityRatio {
-            evaluation: chosen.evaluation_probability.raw(),
-            behavior: chosen.behavior_probability.raw(),
-        },
+        propensity: PropensityRatio::new(
+            chosen.evaluation_probability,
+            chosen.behavior_probability,
+        ),
     })
 }
 
