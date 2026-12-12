@@ -1,5 +1,27 @@
 """Lane G engineering-control implementation exports."""
 
+from .audit_checkpoint import (
+    AuditCheckpoint,
+    AuditReadCut,
+    AuditSuffixPage,
+    AuditVerificationBudget,
+    create_audit_checkpoint,
+    verify_audit_suffix,
+    verify_audit_suffix_page,
+)
+from .capacity_policy import StoreCapacityPolicy, evaluate_store_capacity
+from .time_policy import (
+    Clock,
+    ClockSkewPolicy,
+    FixedClock,
+    SystemClock,
+    STRICT_CLOCK_SKEW_POLICY,
+    validate_signed_window,
+)
+from .worker_registration import (
+    WorkerRegistrationRenewalReceipt,
+    renew_worker_registration,
+)
 from .assimilation import (
     AssimilationProposal,
     DebianSandboxAdapter,
@@ -154,7 +176,7 @@ from .seal import (
     verify_sealed_candidate_evidence,
 )
 
-# Historical root sandbox name is preserved as a controlled alias.  The raw
+# Historical root sandbox name is preserved as a controlled alias. The raw
 # candidate executor remains internal to candidate.py so public callers cannot
 # bypass host admission or retry policy.
 sandbox_candidate = execute_candidate_sandbox
@@ -166,6 +188,23 @@ hardened_record_integration_decision = record_integration_decision
 hardened_request_independent_review = request_independent_review
 
 __all__ = [
+    "AuditCheckpoint",
+    "AuditReadCut",
+    "AuditSuffixPage",
+    "AuditVerificationBudget",
+    "Clock",
+    "ClockSkewPolicy",
+    "FixedClock",
+    "SystemClock",
+    "STRICT_CLOCK_SKEW_POLICY",
+    "StoreCapacityPolicy",
+    "WorkerRegistrationRenewalReceipt",
+    "create_audit_checkpoint",
+    "evaluate_store_capacity",
+    "renew_worker_registration",
+    "validate_signed_window",
+    "verify_audit_suffix",
+    "verify_audit_suffix_page",
     "AssimilationProposal",
     "DebianSandboxAdapter",
     "AttestedSandboxParity",
@@ -293,3 +332,99 @@ __all__ = [
     "verify_sealed_candidate_evidence",
     "store_snapshot_digest",
 ]
+
+
+# Additive policy and renewal formats preserve the authenticated public aliases.
+from .capacity_admission import (
+    ControlCapacityDecision,
+    ControlCapacityMeasurement,
+    ControlCapacityPolicy,
+    REFERENCE_CONTROL_CAPACITY_POLICY,
+    evaluate_control_capacity,
+    measure_control_capacity,
+    require_new_work_capacity,
+)
+from .database_capacity import (
+    DatabaseCapacityDecision,
+    DatabaseCapacityPolicy,
+    enforce_database_capacity,
+    evaluate_database_capacity,
+)
+from .clock_policy import ClockSkewPolicy as SignedClockSkewPolicy, STRICT_CLOCK_POLICY
+from .clock_window_policy import (
+    ClockPolicy,
+    ClockWindowDecision,
+    EngineeringClock,
+    FixedEngineeringClock,
+    SystemEngineeringClock,
+    validate_signed_window as validate_clock_window,
+)
+from .worker_registration_binding import (
+    WorkerRegistrationRenewalReceipt as PredecessorBoundWorkerRegistrationRenewalReceipt,
+    renew_worker_registration as renew_predecessor_bound_worker_registration,
+)
+from .worker_identity import (
+    WorkerRegistrationRenewalDecision,
+    WorkerRegistrationRenewalReceipt as WorkerIdentityRenewalReceipt,
+    renew_worker_registration as renew_worker_identity,
+)
+
+__all__.extend(
+    [
+        "ControlCapacityDecision",
+        "ControlCapacityMeasurement",
+        "ControlCapacityPolicy",
+        "REFERENCE_CONTROL_CAPACITY_POLICY",
+        "evaluate_control_capacity",
+        "measure_control_capacity",
+        "require_new_work_capacity",
+        "DatabaseCapacityDecision",
+        "DatabaseCapacityPolicy",
+        "enforce_database_capacity",
+        "evaluate_database_capacity",
+        "SignedClockSkewPolicy",
+        "STRICT_CLOCK_POLICY",
+        "ClockPolicy",
+        "ClockWindowDecision",
+        "EngineeringClock",
+        "FixedEngineeringClock",
+        "SystemEngineeringClock",
+        "validate_clock_window",
+        "PredecessorBoundWorkerRegistrationRenewalReceipt",
+        "renew_predecessor_bound_worker_registration",
+        "WorkerRegistrationRenewalDecision",
+        "WorkerIdentityRenewalReceipt",
+        "renew_worker_identity",
+    ]
+)
+
+# Signed transport and full owner-state checkpoints retain distinct contracts.
+from .signed_audit_checkpoint import (
+    AuditCheckpointReceipt,
+    IncrementalAuditDecision,
+    OwnerStateAnchorReceipt,
+    verify_audit_checkpoint as verify_signed_audit_checkpoint,
+    verify_audit_suffix as verify_signed_audit_suffix,
+    verify_owner_state_anchor,
+)
+from .owner_state_checkpoint import (
+    AuditCheckpoint as OwnerStateCheckpoint,
+    advance_audit_checkpoint as advance_owner_state_checkpoint,
+    create_audit_checkpoint as create_owner_state_checkpoint,
+    verify_audit_checkpoint as verify_owner_state_checkpoint,
+)
+
+__all__.extend(
+    [
+        "AuditCheckpointReceipt",
+        "IncrementalAuditDecision",
+        "OwnerStateAnchorReceipt",
+        "verify_signed_audit_checkpoint",
+        "verify_signed_audit_suffix",
+        "verify_owner_state_anchor",
+        "OwnerStateCheckpoint",
+        "advance_owner_state_checkpoint",
+        "create_owner_state_checkpoint",
+        "verify_owner_state_checkpoint",
+    ]
+)

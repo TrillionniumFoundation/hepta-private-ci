@@ -10,6 +10,7 @@ const STATUSES = new Set([
   "rejected",
 ]);
 const MAX_PENDING = 1024;
+const MAX_COMPLETED = 1024;
 
 function record(value, name) {
   if (value === null || typeof value !== "object" || Array.isArray(value)) {
@@ -57,6 +58,9 @@ export class RuntimeClient {
   #session = null;
   #snapshot = null;
   #pending = new Map();
+  #completed = new Map();
+  #connectionEpoch = 0;
+  #connectingEpoch = null;
 
   constructor({ transport }) {
     record(transport, "transport");
@@ -69,6 +73,9 @@ export class RuntimeClient {
   }
 
   async connect(endpointManifest) {
+    if (this.#session || this.#connectingEpoch !== null) {
+      throw new TypeError("runtime client is already connected or connecting");
+    }
     record(endpointManifest, "endpointManifest");
     const endpointId = stableId(endpointManifest.endpointId, "endpointId");
     const protocolVersion = revision(
@@ -79,32 +86,52 @@ export class RuntimeClient {
       endpointManifest.manifestDigest,
       "manifestDigest",
     );
-    const observed = record(
-      await this.#transport.connect({
+    const epoch = ++this.#connectionEpoch;
+    this.#connectingEpoch = epoch;
+    let observed;
+    try {
+      observed = record(
+        await this.#transport.connect({
+          endpointId,
+          protocolVersion,
+          manifestDigest,
+        }),
+        "connection observation",
+      );
+      if (observed.authenticated !== true) {
+        throw new TypeError("runtime connection is not authenticated");
+      }
+      if (observed.protocolVersion !== protocolVersion) {
+        throw new TypeError("runtime protocol version mismatch");
+      }
+      const session = {
         endpointId,
         protocolVersion,
         manifestDigest,
-      }),
-      "connection observation",
-    );
-    if (observed.authenticated !== true) {
-      throw new TypeError("runtime connection is not authenticated");
+        sessionId: stableId(observed.sessionId, "sessionId"),
+        connectionGeneration: revision(
+          observed.connectionGeneration,
+          "connectionGeneration",
+        ),
+      };
+      if (epoch !== this.#connectionEpoch) {
+        throw new TypeError("runtime connection was closed before adoption");
+      }
+      this.#session = session;
+      this.#snapshot = null;
+      return frozen({ kind: "RuntimeSessionV1", ...session });
+    } catch (error) {
+      if (typeof observed?.sessionId === "string" && STABLE_ID.test(observed.sessionId)) {
+        try {
+          await this.#transport.close({ sessionId: observed.sessionId });
+        } catch {
+          // An unadopted session must not restore local connection state.
+        }
+      }
+      throw error;
+    } finally {
+      if (this.#connectingEpoch === epoch) this.#connectingEpoch = null;
     }
-    if (observed.protocolVersion !== protocolVersion) {
-      throw new TypeError("runtime protocol version mismatch");
-    }
-    this.#session = {
-      endpointId,
-      protocolVersion,
-      manifestDigest,
-      sessionId: stableId(observed.sessionId, "sessionId"),
-      connectionGeneration: revision(
-        observed.connectionGeneration,
-        "connectionGeneration",
-      ),
-    };
-    this.#snapshot = null;
-    return frozen({ kind: "RuntimeSessionV1", ...this.#session });
   }
 
   applySnapshot(snapshot) {
@@ -174,7 +201,7 @@ export class RuntimeClient {
     this.#requireSession();
     record(observation, "observation");
     const operationId = stableId(observation.operationId, "operationId");
-    const pending = this.#pending.get(operationId);
+    const pending = this.#pending.get(operationId) ?? this.#completed.get(operationId);
     if (!pending) {
       throw new TypeError("observation does not match a pending operation");
     }
@@ -201,19 +228,36 @@ export class RuntimeClient {
           ? null
           : digest(observation.outcomeDigest, "outcomeDigest"),
     });
+    if (pending.terminal) {
+      if (
+        !terminal ||
+        result.status !== pending.acknowledgement.status ||
+        result.outcomeDigest !== pending.acknowledgement.outcomeDigest
+      ) {
+        throw new TypeError("terminal operation observation changed");
+      }
+      return pending.acknowledgement;
+    }
+    pending.acknowledgement = result;
     if (terminal) {
+      pending.terminal = true;
       this.#pending.delete(operationId);
+      this.#completed.set(operationId, pending);
+      if (this.#completed.size > MAX_COMPLETED) {
+        this.#completed.delete(this.#completed.keys().next().value);
+      }
     }
     return result;
   }
 
   async close() {
-    if (!this.#session) {
-      return;
-    }
-    await this.#transport.close({ sessionId: this.#session.sessionId });
+    const session = this.#session;
+    ++this.#connectionEpoch;
     this.#session = null;
     this.#snapshot = null;
+    if (session) {
+      await this.#transport.close({ sessionId: session.sessionId });
+    }
   }
 
   async #submit(method, input) {
@@ -233,48 +277,98 @@ export class RuntimeClient {
     if (displayedRevision !== this.#snapshot.revision) {
       throw new TypeError("displayed revision is stale");
     }
-    const prior = this.#pending.get(operationId);
+    const session = this.#session;
+    const snapshot = this.#snapshot;
+    const request = Object.freeze({
+      sessionId: session.sessionId,
+      connectionGeneration: session.connectionGeneration,
+      runtimeGeneration: snapshot.generation,
+      displayedRevision,
+      operationId,
+      semanticDigest,
+    });
+    const prior = this.#pending.get(operationId) ?? this.#completed.get(operationId);
     if (prior) {
-      if (prior.semanticDigest !== semanticDigest) {
+      if (
+        prior.method !== method ||
+        prior.semanticDigest !== semanticDigest ||
+        Object.keys(request).some((key) => prior.request[key] !== request[key])
+      ) {
         throw new TypeError(
           "operation identity was reused with changed semantics",
         );
       }
-      return prior.acknowledgement;
+      return prior.terminal ? prior.acknowledgement : prior.promise;
     }
     if (this.#pending.size >= MAX_PENDING) {
       throw new TypeError("pending operation capacity is exhausted");
     }
-    const response = record(
-      await this.#transport.request(method, {
-        sessionId: this.#session.sessionId,
-        connectionGeneration: this.#session.connectionGeneration,
-        runtimeGeneration: this.#snapshot.generation,
-        displayedRevision,
-        operationId,
-        semanticDigest,
-      }),
-      "request acknowledgement",
-    );
-    if (response.accepted !== true) {
-      throw new TypeError("backend rejected the request");
-    }
-    if (
-      response.operationId !== operationId ||
-      response.semanticDigest !== semanticDigest
-    ) {
-      throw new TypeError("backend acknowledgement identity mismatch");
-    }
-    const acknowledgement = frozen({
-      kind: "OperationAcknowledgementV1",
+    const entry = {
       method,
-      operationId,
       semanticDigest,
-      status: "pending",
-      accepted: true,
+      request,
+      acknowledgement: null,
+      terminal: false,
+      promise: null,
+    };
+    // Reserve before transport dispatch so concurrent callers share one attempt.
+    this.#pending.set(operationId, entry);
+    entry.promise = Promise.resolve().then(async () => {
+      let dispatched = false;
+      try {
+        if (entry.terminal) return entry.acknowledgement;
+        if (this.#session !== session || this.#snapshot !== snapshot) {
+          throw new TypeError("runtime view changed before request dispatch");
+        }
+        dispatched = true;
+        const response = record(
+          await this.#transport.request(method, request),
+          "request acknowledgement",
+        );
+        if (entry.terminal) return entry.acknowledgement;
+        if (this.#session !== session) {
+          throw new TypeError("runtime session changed during request");
+        }
+        if (response.accepted !== true) {
+          throw new TypeError("backend rejected the request");
+        }
+        if (
+          response.operationId !== operationId ||
+          response.semanticDigest !== semanticDigest
+        ) {
+          throw new TypeError("backend acknowledgement identity mismatch");
+        }
+        if (entry.acknowledgement?.status === "indeterminate") {
+          return entry.acknowledgement;
+        }
+        entry.acknowledgement = frozen({
+          kind: "OperationAcknowledgementV1",
+          method,
+          operationId,
+          semanticDigest,
+          status: "pending",
+          accepted: true,
+        });
+        return entry.acknowledgement;
+      } catch (error) {
+        if (entry.terminal) return entry.acknowledgement;
+        if (!dispatched) {
+          this.#pending.delete(operationId);
+          throw error;
+        }
+        // A missing or invalid response does not prove that no effect occurred.
+        entry.acknowledgement = frozen({
+          kind: "OperationAcknowledgementV1",
+          method,
+          operationId,
+          semanticDigest,
+          status: "indeterminate",
+          accepted: null,
+        });
+        throw error;
+      }
     });
-    this.#pending.set(operationId, { semanticDigest, acknowledgement });
-    return acknowledgement;
+    return entry.promise;
   }
 
   #requireSession() {

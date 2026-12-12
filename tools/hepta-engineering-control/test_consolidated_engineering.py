@@ -123,7 +123,10 @@ class OwnerTransactionTests(unittest.TestCase):
 
     def test_current_schema_unexpected_trigger_and_view_are_rejected_at_open(self):
         for object_kind in ("trigger", "view"):
-            with self.subTest(object_kind=object_kind), tempfile.TemporaryDirectory() as temporary:
+            with (
+                self.subTest(object_kind=object_kind),
+                tempfile.TemporaryDirectory() as temporary,
+            ):
                 path = Path(temporary) / "owner.sqlite3"
                 with EngineeringStore(path):
                     pass
@@ -165,6 +168,39 @@ class OwnerTransactionTests(unittest.TestCase):
                 EngineeringError, "store_schema_definition_mismatch"
             ):
                 EngineeringStore(path)
+
+    def test_schema_literal_case_drift_cannot_hide_behind_sql_normalization(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "owner.sqlite3"
+            with EngineeringStore(path):
+                pass
+            with sqlite3.connect(path) as connection:
+                connection.execute("PRAGMA writable_schema=ON")
+                connection.execute(
+                    "UPDATE sqlite_master SET sql=replace(sql,?,?) "
+                    "WHERE type='table' AND name='worker_registrations'",
+                    ("'active'", "'ACTIVE'"),
+                )
+                connection.execute("PRAGMA writable_schema=OFF")
+            with self.assertRaisesRegex(
+                EngineeringError, "store_schema_definition_mismatch"
+            ):
+                EngineeringStore(path)
+
+    def test_schema_normalization_preserves_quoted_semantics(self):
+        from control_engineering_v2.control_plane import _normalize_schema_sql
+
+        canonical = "CREATE TABLE IF NOT EXISTS x(v TEXT DEFAULT 'Keep  Two')"
+        equivalent = "create   table x(v text default 'Keep  Two')"
+        self.assertEqual(
+            _normalize_schema_sql(canonical), _normalize_schema_sql(equivalent)
+        )
+        for changed in ("Keep Two", "keep  two", "IF NOT EXISTS"):
+            with self.subTest(changed=changed):
+                self.assertNotEqual(
+                    _normalize_schema_sql(canonical),
+                    _normalize_schema_sql(canonical.replace("Keep  Two", changed)),
+                )
 
     def test_failed_predecessor_migration_rolls_back_version_publication(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -251,8 +287,7 @@ class OwnerTransactionTests(unittest.TestCase):
                 ):
                     self.assertIsNotNone(
                         store.connection.execute(
-                            "SELECT 1 FROM sqlite_master "
-                            "WHERE type='table' AND name=?",
+                            "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",
                             (table,),
                         ).fetchone()
                     )
@@ -509,7 +544,6 @@ class EngineeringCliTests(unittest.TestCase):
             text=True,
             timeout=30,
         )
-
 
     def readiness_facts(self):
         return ProductionReadinessFacts(
