@@ -170,7 +170,9 @@ impl DriverHost {
         codex_utils_home_dir::set_process_codex_home_override(
             AbsolutePathBuf::from_absolute_path(identity.home_root.clone())?,
         )?;
-        let mut runtime = tokio::spawn(codex_hepta_agentd::run(
+        // Keep the real Agentd future on the fixture LocalSet; do not require
+        // the test harness to move it between executor threads on ARM.
+        let mut runtime = tokio::task::spawn_local(codex_hepta_agentd::run(
             config,
             Arg0DispatchPaths {
                 codex_self_exe: Some(executable),
