@@ -1,13 +1,11 @@
 use std::error::Error as StdError;
 use std::fmt;
-use std::sync::Arc;
 
 use super::CELL_HEAD_Q24_SCALE;
 use super::CellHeadError;
 use super::CellHeadOutputV1;
 use super::CellHeadV1;
 use super::MAX_CELL_HEAD_Q24_V1;
-use super::canonical_cell_head_action_digest_v1;
 use crate::SharedFeatureBatchV1;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -57,18 +55,8 @@ impl CellHeadV1 {
         batch: &SharedFeatureBatchV1,
         partitions: usize,
     ) -> Result<CellHeadOutputV1, CellHeadPartitionErrorV1> {
-        if batch.encoder_digest() != self.encoder_digest {
-            return Err(CellHeadError::EncoderBindingMismatch.into());
-        }
-        if batch.generation() != self.generation {
-            return Err(CellHeadError::GenerationMismatch.into());
-        }
-        let features = batch
-            .features_for_cell(&self.cell_id)
-            .ok_or(CellHeadError::CellNotInBatch)?;
-        if features.len() != self.input_width {
-            return Err(CellHeadError::FeatureWidthMismatch.into());
-        }
+        let header = self.header();
+        let features = header.features_for_batch(batch)?;
         if !matches!(partitions, 1 | 2 | 4) || partitions > self.input_width {
             return Err(CellHeadPartitionErrorV1::InvalidPartitionCount(partitions));
         }
@@ -92,31 +80,9 @@ impl CellHeadV1 {
             scores.push(score);
         }
 
-        let value_q24 = scores[self.action_width];
-        let uncertainty_q24 = scores[self.action_width + 1];
-        if uncertainty_q24 < 0 {
-            return Err(CellHeadError::OutputRangeViolation.into());
-        }
-        let action_logits_q24: Arc<[i64]> =
-            Arc::from(scores[..self.action_width].to_vec().into_boxed_slice());
-        let abstain = uncertainty_q24 > self.abstain_threshold_q24;
-        let action_digest = canonical_cell_head_action_digest_v1(
-            self,
-            batch,
-            action_logits_q24.as_ref(),
-            value_q24,
-            uncertainty_q24,
-            abstain,
-        );
-        Ok(CellHeadOutputV1 {
-            cell_id: self.cell_id.clone(),
-            head_digest: self.head_digest,
-            action_digest,
-            action_logits_q24,
-            value_q24,
-            uncertainty_q24,
-            abstain,
-        })
+        header
+            .finish_output(batch.input_digest(), batch.feature_digest(), scores)
+            .map_err(CellHeadPartitionErrorV1::from)
     }
 }
 

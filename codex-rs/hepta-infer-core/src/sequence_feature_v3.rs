@@ -387,6 +387,11 @@ impl SequenceFeatureCacheV3 {
     }
 
     #[must_use]
+    pub fn is_empty(&self) -> bool {
+        self.snapshots.is_empty()
+    }
+
+    #[must_use]
     pub fn resident_payload_bytes(&self) -> usize {
         self.resident_payload_bytes
     }
@@ -619,9 +624,11 @@ mod tests {
             /*maximum_entries*/ 1, /*maximum_payload_bytes*/ 100,
         )
         .expect("cache");
+        assert!(cache.is_empty());
         let a = identity("a", FeatureModalityV3::Text);
         let b = identity("b", FeatureModalityV3::Text);
         cache.insert(/*now_ms*/ 1, make(a)).expect("a");
+        assert!(!cache.is_empty());
         assert_eq!(
             cache.insert(/*now_ms*/ 1, make(b)),
             Err(SequenceFeatureErrorV3::CapacityExceeded)
@@ -633,6 +640,7 @@ mod tests {
             1
         );
         assert_eq!(cache.len(), 0);
+        assert!(cache.is_empty());
         assert_eq!(cache.resident_payload_bytes(), 0);
     }
 }
