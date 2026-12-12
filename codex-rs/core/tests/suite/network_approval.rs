@@ -2313,6 +2313,8 @@ async fn approved_network_host_for_one_environment_still_prompts_in_another() ->
             .context("expected remote network fixture command")?
             .to_string(),
     ];
+    let remote_command_for_display =
+        codex_shell_command::parse_command::shlex_join(&remote_command);
     let approval =
         approve_fixture_execution_then_expect_network(&test, REMOTE_ENVIRONMENT_ID, remote_command)
             .await
@@ -2333,7 +2335,9 @@ async fn approved_network_host_for_one_environment_still_prompts_in_another() ->
     wait_for_turn_complete(&test).await;
     assert_eq!(
         remote_responses.function_call_output_text("exec-network-remote"),
-        Some(rejection.to_string())
+        Some(format!(
+            "exec_command failed for `{remote_command_for_display}`: ProcessFailed {{ message: {rejection:?} }}"
+        ))
     );
 
     test.fs()
