@@ -2602,12 +2602,16 @@ async fn approve_fixture_execution_then_expect_network(
 ) -> Result<ExecApprovalRequestEvent> {
     // The original network-approval wait allowed 30 seconds; both stages share that budget.
     tokio::time::timeout(Duration::from_secs(30), async {
-        let event = wait_for_event(&test.codex, |event| {
-            matches!(
-                event,
-                EventMsg::ExecApprovalRequest(_) | EventMsg::TurnComplete(_)
-            )
-        })
+        let event = wait_for_event_with_timeout(
+            &test.codex,
+            |event| {
+                matches!(
+                    event,
+                    EventMsg::ExecApprovalRequest(_) | EventMsg::TurnComplete(_)
+                )
+            },
+            Duration::from_secs(30),
+        )
         .await;
         let EventMsg::ExecApprovalRequest(approval) = event else {
             anyhow::bail!("expected fixture execution approval before completion: {event:?}");
