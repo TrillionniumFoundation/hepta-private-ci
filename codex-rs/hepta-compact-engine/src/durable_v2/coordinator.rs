@@ -25,10 +25,14 @@ use crate::durable_v2::archive_codec::Decoder;
 use crate::durable_v2::archive_codec::Encoder;
 use crate::durable_v2::archive_codec::Wire;
 use crate::durable_v2::archive_codec::WireError;
+use crate::durable_v2::durable::ClaimOperationClockV3;
 use crate::durable_v2::durable::CompactionArtifactImagesV1;
+use crate::durable_v2::durable::CompactionClaimReconciliationSummaryV1;
+use crate::durable_v2::durable::CompactionOutboxClaimRequestV3;
 use crate::durable_v2::durable::DurableCompactionBundleV1;
 use crate::durable_v2::durable::DurableCompactionDisposition;
 use crate::durable_v2::durable::DurableCompactionError;
+use crate::durable_v2::durable::DurableCompactionOutboxClaimV2;
 use crate::durable_v2::durable::DurableCompactionOutboxEventV1;
 use crate::durable_v2::durable::DurableCompactionPublicationReceiptV1;
 use crate::durable_v2::durable::DurableCompactionSelectionV1;
@@ -478,6 +482,42 @@ impl MemoryCheckpointCoordinatorV2 {
                 revoked_at_unix_seconds,
                 &fence,
             )
+            .await?)
+    }
+
+    pub(super) async fn claim_next_outbox_for_worker_with_clock(
+        &self,
+        request: CompactionOutboxClaimRequestV3<'_>,
+        fence: PublicationFenceV2,
+        clock: &mut ClaimOperationClockV3<'_>,
+    ) -> Result<Option<DurableCompactionOutboxClaimV2>, CompactionCoordinatorErrorV2> {
+        Ok(self
+            .store
+            .claim_outbox_for_worker(request, fence, clock)
+            .await?)
+    }
+
+    pub(super) async fn complete_outbox_claim_with_clock(
+        &self,
+        claim: &DurableCompactionOutboxClaimV2,
+        fence: PublicationFenceV2,
+        clock: &mut ClaimOperationClockV3<'_>,
+    ) -> Result<(), CompactionCoordinatorErrorV2> {
+        Ok(self
+            .store
+            .complete_worker_claim(claim, fence, clock)
+            .await?)
+    }
+
+    pub(super) async fn reconcile_claims_bounded_with_clock(
+        &self,
+        limit: u32,
+        fence: PublicationFenceV2,
+        clock: &mut ClaimOperationClockV3<'_>,
+    ) -> Result<CompactionClaimReconciliationSummaryV1, CompactionCoordinatorErrorV2> {
+        Ok(self
+            .store
+            .reconcile_worker_claims(limit, fence, clock)
             .await?)
     }
 

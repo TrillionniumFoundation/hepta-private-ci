@@ -65,6 +65,8 @@ impl CompactionErrorSemanticsV1 for DurableCompactionError {
             Self::Conflict(_) => CompactionErrorClassV1::Conflict,
             Self::Corrupt(_) => CompactionErrorClassV1::StorageCorrupt,
             Self::Capacity(_) => CompactionErrorClassV1::CapacityExceeded,
+            Self::ClockUnavailable => CompactionErrorClassV1::RecoveryRequired,
+            Self::ClockRollback => CompactionErrorClassV1::TrustRejected,
             Self::Sql(_) => CompactionErrorClassV1::CommitOutcomeUnknown,
         }
     }

@@ -23,7 +23,11 @@ use crate::durable_v2::VerifiedCompactionPublicationV1;
 use crate::durable_v2::coordinator::CompactionCoordinatorErrorV2;
 use crate::durable_v2::coordinator::CompactionPublicationReceiptV2;
 use crate::durable_v2::coordinator::VerifiedCompactionSelectionV2;
+use crate::durable_v2::durable::ClaimOperationClockV3;
+use crate::durable_v2::durable::CompactionClaimReconciliationSummaryV1;
+use crate::durable_v2::durable::CompactionOutboxClaimRequestV3;
 use crate::durable_v2::durable::DurableCompactionError;
+use crate::durable_v2::durable::DurableCompactionOutboxClaimV2;
 use crate::durable_v2::durable::DurableCompactionOutboxEventV1;
 
 pub const MEMORY_CHECKPOINT_COORDINATOR_CALLER_V2: &str =
@@ -213,6 +217,42 @@ impl MemoryCheckpointCoordinatorV2 {
             .await?;
         self.inner
             .release_source_retention(checkpoint_digest, now_unix_seconds)
+            .await
+    }
+
+    pub(super) async fn claim_next_outbox_for_worker_with_clock(
+        &self,
+        request: CompactionOutboxClaimRequestV3<'_>,
+        clock: &mut ClaimOperationClockV3<'_>,
+    ) -> Result<Option<DurableCompactionOutboxClaimV2>, CompactionCoordinatorErrorV2> {
+        self.verify_expected_active_manifest(self.active_registry_digest())
+            .await?;
+        self.inner
+            .claim_next_outbox_for_worker_with_clock(request, clock)
+            .await
+    }
+
+    pub(super) async fn complete_outbox_claim_with_clock(
+        &self,
+        claim: &DurableCompactionOutboxClaimV2,
+        clock: &mut ClaimOperationClockV3<'_>,
+    ) -> Result<(), CompactionCoordinatorErrorV2> {
+        self.verify_expected_active_manifest(self.active_registry_digest())
+            .await?;
+        self.inner
+            .complete_outbox_claim_with_clock(claim, clock)
+            .await
+    }
+
+    pub(super) async fn reconcile_claims_bounded_with_clock(
+        &self,
+        limit: u32,
+        clock: &mut ClaimOperationClockV3<'_>,
+    ) -> Result<CompactionClaimReconciliationSummaryV1, CompactionCoordinatorErrorV2> {
+        self.verify_expected_active_manifest(self.active_registry_digest())
+            .await?;
+        self.inner
+            .reconcile_claims_bounded_with_clock(limit, clock)
             .await
     }
 

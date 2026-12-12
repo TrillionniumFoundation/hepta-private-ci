@@ -24,7 +24,11 @@ use crate::durable_v2::VerifiedCompactionTrustRegistryV1;
 use crate::durable_v2::coordinator::CompactionCoordinatorErrorV2;
 use crate::durable_v2::coordinator::CompactionPublicationReceiptV2;
 use crate::durable_v2::coordinator::VerifiedCompactionSelectionV2;
+use crate::durable_v2::durable::ClaimOperationClockV3;
+use crate::durable_v2::durable::CompactionClaimReconciliationSummaryV1;
+use crate::durable_v2::durable::CompactionOutboxClaimRequestV3;
 use crate::durable_v2::durable::DurableCompactionError;
+use crate::durable_v2::durable::DurableCompactionOutboxClaimV2;
 use crate::durable_v2::durable::DurableCompactionOutboxEventV1;
 
 pub const MEMORY_CHECKPOINT_COORDINATOR_CALLER_V2: &str =
@@ -217,6 +221,46 @@ impl MemoryCheckpointCoordinatorV2 {
     ) -> Result<(), CompactionCoordinatorErrorV2> {
         self.inner
             .release_source_retention(checkpoint_digest, now_unix_seconds)
+            .await
+    }
+
+    /// Claim with a named worker and the caller's explicit protected clock.
+    /// The absolute deadline is never restarted after an await.
+    pub async fn claim_next_outbox_for_worker(
+        &self,
+        request: CompactionOutboxClaimRequestV3<'_>,
+        authority_clock: &dyn AuthorityClock,
+    ) -> Result<Option<DurableCompactionOutboxClaimV2>, CompactionCoordinatorErrorV2> {
+        let mut clock = ClaimOperationClockV3::authority(authority_clock);
+        clock.sample_seconds()?;
+        self.inner
+            .claim_next_outbox_for_worker_with_clock(request, &mut clock)
+            .await
+    }
+
+    pub async fn complete_outbox_claim(
+        &self,
+        claim: &DurableCompactionOutboxClaimV2,
+        authority_clock: &dyn AuthorityClock,
+    ) -> Result<(), CompactionCoordinatorErrorV2> {
+        let mut clock = ClaimOperationClockV3::authority(authority_clock);
+        clock.sample_seconds()?;
+        self.inner
+            .complete_outbox_claim_with_clock(claim, &mut clock)
+            .await
+    }
+
+    /// Returns actual write counts and retained-quarantine presence. This
+    /// diagnostic result is not permission to resume a quarantined owner.
+    pub async fn reconcile_claims_bounded(
+        &self,
+        limit: u32,
+        authority_clock: &dyn AuthorityClock,
+    ) -> Result<CompactionClaimReconciliationSummaryV1, CompactionCoordinatorErrorV2> {
+        let mut clock = ClaimOperationClockV3::authority(authority_clock);
+        clock.sample_seconds()?;
+        self.inner
+            .reconcile_claims_bounded_with_clock(limit, &mut clock)
             .await
     }
 

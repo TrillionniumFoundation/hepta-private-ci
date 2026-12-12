@@ -31,8 +31,11 @@ pub use coordinator::CompactionReopenMetricsV2;
 pub use coordinator::VerifiedCompactionSelectionV2;
 // Read-only receipts and fenced outbox claims are safe to expose. Raw bundle,
 // trust-set and store construction remain unreachable outside this crate.
+pub use durable::CompactionClaimReconciliationSummaryV1;
+pub use durable::CompactionOutboxClaimRequestV3;
 pub use durable::DurableCompactionDisposition;
 pub use durable::DurableCompactionError;
+pub use durable::DurableCompactionOutboxClaimV2;
 pub use durable::DurableCompactionOutboxEventV1;
 pub use fenced_coordinator::MEMORY_CHECKPOINT_COORDINATOR_CALLER_V2;
 pub use fenced_coordinator::MemoryCheckpointCoordinatorV2;
