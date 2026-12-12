@@ -50,6 +50,51 @@ async fn memory_cell_real_owner_commit_and_persistent_replay() {
 }
 
 #[tokio::test]
+async fn memory_cell_admission_is_bound_to_its_writer_generation() {
+    let f = fixture().await;
+    let admission = f
+        .writer
+        .admit_memory_cell(&f.access, &f.query, &f.claim)
+        .await
+        .unwrap();
+    let store = f.writer.store.clone();
+    let owner = store.owner_agent_id().clone();
+    let lease_id = f.writer.lease_id().to_string();
+    // A normal release can happen only after resolving the occurrence.
+    f.writer
+        .finish_memory_cell(&admission, Digest32::of_bytes(b"original-receipt"))
+        .await
+        .unwrap();
+    f.writer.release().await.unwrap();
+    drop(f.writer);
+
+    let authority = ProductionAuthorityLease::from_verified_parts(
+        owner,
+        Sha256Digest::for_bytes(b"successor-test-grant"),
+        /*authority_epoch*/ 1,
+        /*owner_epoch*/ 2,
+        now_unix_seconds().unwrap() + 3600,
+        ProductionAuthorityToken::from_verified_bytes(b"successor-test-token".to_vec()).unwrap(),
+    )
+    .unwrap();
+    let successor = ProductionDurableWriter::open_with_live_verifier(
+        store, authority, f.verifier, lease_id, /*generation*/ 2,
+    )
+    .await
+    .unwrap();
+    assert!(matches!(
+        successor.revalidate_memory_cell(&admission).await,
+        Err(MemoryCellSourceError::Invalid("admission owner changed"))
+    ));
+    assert!(matches!(
+        successor
+            .finish_memory_cell(&admission, Digest32::of_bytes(b"late-receipt"))
+            .await,
+        Err(MemoryCellSourceError::Invalid("admission owner changed"))
+    ));
+}
+
+#[tokio::test]
 async fn memory_cell_forged_self_consistent_receipt_does_not_authorize() {
     let f = fixture().await;
     let mut forged = f.claim.clone();
