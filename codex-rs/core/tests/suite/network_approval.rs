@@ -2243,7 +2243,16 @@ async fn approved_network_host_for_one_environment_still_prompts_in_another() ->
         AskForApproval::UnlessTrusted,
     )
     .await?;
-    let approval = expect_network_approval(&test, LOCAL_ENVIRONMENT_ID).await?;
+    let local_command = network_fetch_args(LOCAL_ENVIRONMENT_ID)["cmd"]
+        .as_str()
+        .context("expected local network fixture command")?
+        .to_string();
+    let local_command = get_shell(ShellType::Sh)
+        .context("expected local sh")?
+        .derive_exec_args(&local_command, /*use_login_shell*/ false);
+    let approval =
+        approve_fixture_execution_then_expect_network(&test, LOCAL_ENVIRONMENT_ID, local_command)
+            .await?;
     test.codex
         .submit(Op::ExecApproval {
             id: approval.effective_approval_id(),
@@ -2268,7 +2277,24 @@ async fn approved_network_host_for_one_environment_still_prompts_in_another() ->
         AskForApproval::UnlessTrusted,
     )
     .await?;
-    let approval = expect_network_approval(&test, REMOTE_ENVIRONMENT_ID).await?;
+    let remote_shell = test
+        .executor_environment()
+        .environment()
+        .info()
+        .await?
+        .shell;
+    assert_eq!(remote_shell.name, "bash");
+    let remote_command = vec![
+        remote_shell.path,
+        "-c".to_string(),
+        network_fetch_args(REMOTE_ENVIRONMENT_ID)["cmd"]
+            .as_str()
+            .context("expected remote network fixture command")?
+            .to_string(),
+    ];
+    let approval =
+        approve_fixture_execution_then_expect_network(&test, REMOTE_ENVIRONMENT_ID, remote_command)
+            .await?;
     let rejection = "approval request failed because the client disconnected";
     test.codex
         .submit(Op::ExecApproval {
@@ -2566,6 +2592,43 @@ fn guardian_network_actions(responses: &ResponseMock) -> Result<Vec<Value>> {
             .context("parse Guardian network action")
         })
         .collect()
+}
+
+// UnlessTrusted requires a distinct execution approval before the filtered network request.
+async fn approve_fixture_execution_then_expect_network(
+    test: &TestCodex,
+    expected_environment_id: &str,
+    expected_command: Vec<String>,
+) -> Result<ExecApprovalRequestEvent> {
+    // The original network-approval wait allowed 30 seconds; both stages share that budget.
+    tokio::time::timeout(Duration::from_secs(30), async {
+        let event = wait_for_event(&test.codex, |event| {
+            matches!(
+                event,
+                EventMsg::ExecApprovalRequest(_) | EventMsg::TurnComplete(_)
+            )
+        })
+        .await;
+        let EventMsg::ExecApprovalRequest(approval) = event else {
+            anyhow::bail!("expected fixture execution approval before completion: {event:?}");
+        };
+        assert_eq!(approval.command, expected_command);
+        assert_eq!(
+            approval.environment_id.as_deref(),
+            Some(expected_environment_id)
+        );
+        assert_eq!(approval.network_approval_context, None);
+        test.codex
+            .submit(Op::ExecApproval {
+                id: approval.effective_approval_id(),
+                turn_id: Some(approval.turn_id),
+                decision: ReviewDecision::Approved,
+            })
+            .await?;
+        expect_network_approval(test, expected_environment_id).await
+    })
+    .await
+    .context("timed out waiting for execution and network approval")?
 }
 
 async fn expect_network_approval(
