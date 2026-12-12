@@ -1,0 +1,174 @@
+--- original_review/run_interval_once.py
++++ durability_review/run_interval_once.py
+@@ -26,8 +26,12 @@
+ STORAGE_DEVICE = 41
+ MIN_FREE = 2*1024**3
+ RESERVE_BYTES = 1024**2
++RESERVE_DOMAIN = b'ctmc-full12-owner-receipt-reserve-v1'
++RESERVE_SHA256 = 'e094dea66c76aee4c3e8f4539cc3c88f78bfdb50d001447d169f09c41efc0efb'
+ MAX_OUTPUT = 32*1024**2
+ PYTHON = Path('/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python')
++PYTHON_PIN = {'path':str(PYTHON),'bytes':31028464,
++    'sha256':'23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5'}
+ COMPLETE_CPU = 60.
+ COMPLETE_WALL = 90.
+ CHILD_CPU_LIMIT = (55,56)
+@@ -211,14 +215,22 @@
+     archive=out/'COMPLETE_OR_PREFIX_EVIDENCE.zip'
+     paths=[p for p in out.rglob('*') if p.is_file() and p.name!='.emergency_receipt_reserve']
+     need(archive not in paths and not archive.exists(),'new immutable archive')
++    entries=[('execution/'+str(path.relative_to(out)),path) for path in sorted(paths)]
++    entries += [('frozen/run_interval_once.py',Path(__file__)),
++        ('frozen/interval_table_gate.py',science_path),('frozen/PROTOCOL_FROZEN.json',protocol_path)]
++    entries += [('inputs/'+key+'/'+Path(item['path']).name,Path(item['path'])) for key,item in sorted(protocol['inputs'].items())]
++    need(len({name for name,_ in entries})==len(entries),'unique archive member names')
++    expected={name:raw_pin(path.read_bytes()) for name,path in entries}
+     with zipfile.ZipFile(archive,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+-        for path in sorted(paths):z.write(path,'execution/'+str(path.relative_to(out)))
+-        z.write(Path(__file__),'frozen/run_interval_once.py')
+-        z.write(science_path,'frozen/interval_table_gate.py')
+-        z.write(protocol_path,'frozen/PROTOCOL_FROZEN.json')
+-        for key,item in sorted(protocol['inputs'].items()):
+-            z.write(Path(item['path']),'inputs/'+key+'/'+Path(item['path']).name)
+-    return pin(archive)
++        for name,path in entries:z.write(path,name)
++    with archive.open('rb') as f:os.fsync(f.fileno())
++    with zipfile.ZipFile(archive,'r') as z:
++        need(z.namelist()==[name for name,_ in entries],'complete archive member order')
++        for name,_ in entries:
++            # zipfile.read verifies the entire member CRC; SHA independently binds the original bytes.
++            need(raw_pin(z.read(name))==expected[name],'archive member CRC/SHA bytes '+name)
++    return {**pin(archive),'all_member_reads_crc_sha256_verified':True,
++        'verified_member_count':len(entries),'closed_file_fsync_passed':True,'members':expected}
+ 
+ 
+ def main():
+@@ -245,10 +257,14 @@
+         need(protocol['output_path']==str(out),'fixed single output path')
+         need(protocol['resources']=={'storage_root':str(STORAGE),'storage_device':41,'minimum_free_bytes':MIN_FREE,
+             'reserve_bytes':RESERVE_BYTES,'complete_CPU_seconds':60,'complete_wall_seconds':90,
++            'reserve_generator':'SHAKE256','reserve_domain_ascii':RESERVE_DOMAIN.decode(),
++            'reserve_sha256':RESERVE_SHA256,'reserve_minimum_allocated_bytes':RESERVE_BYTES,
+             'direct_child_CPU_rlimit':[55,56],'direct_child_wait_wall_seconds':75,
+             'max_scientific_starts':1,'max_uncompressed_science_bytes':MAX_OUTPUT,
+             'python':str(PYTHON),'python_version':'3.12.16','python_flags':['-I','-B']},'fixed resource envelope')
+         need(tuple(sys.version_info[:3])==(3,12,16) and Path(sys.executable).resolve()==PYTHON.resolve(),'bound Python environment')
++        record['python_executable_before']=pin(PYTHON)
++        need(protocol['python_executable']==record['python_executable_before']==PYTHON_PIN,'complete Python executable prelaunch identity')
+         need(STORAGE.stat().st_dev==STORAGE_DEVICE,'explicit storage device')
+         need(out.parent.resolve()==ROOT.resolve() and out.parent.resolve().is_relative_to(STORAGE.resolve()),'owned source/output root')
+         need(not out.exists(),'existing execution identity must not be reused')
+@@ -262,11 +278,15 @@
+         (out/'logs').mkdir()
+         with (out/'PROTOCOL_FROZEN_COPY.json').open('xb') as f:f.write(protocol_raw)
+         reserve=out/'.emergency_receipt_reserve'
+-        expected_reserve=b'\0'*RESERVE_BYTES
++        expected_reserve=hashlib.shake_256(RESERVE_DOMAIN).digest(RESERVE_BYTES)
++        need(raw_pin(expected_reserve)=={'bytes':RESERVE_BYTES,'sha256':RESERVE_SHA256},'fixed SHAKE reserve content')
+         with reserve.open('xb') as f:
+             f.write(expected_reserve);f.flush();os.fsync(f.fileno())
+         need(reserve.read_bytes()==expected_reserve,'reserved receipt bytes actually retained')
++        allocated=reserve.stat().st_blocks*512
++        need(allocated>=RESERVE_BYTES,'reserve must allocate at least one MiB of blocks')
+         record['reserve']=pin(reserve)
++        record['reserve_allocated_bytes']=allocated
+         env=dict(os.environ)
+         env.update({'PYTHONDONTWRITEBYTECODE':'1','OMP_NUM_THREADS':'1','OPENBLAS_NUM_THREADS':'1','MKL_NUM_THREADS':'1'})
+         command=[str(PYTHON),'-I','-B',str(science_path),'--protocol',str(protocol_path),'--out',str(out/'scientific')]
+@@ -287,6 +307,8 @@
+         record.update(verify_complete(out/'scientific',protocol,protocol_path,science_path))
+         need(protocol_path.read_bytes()==protocol_raw,'frozen protocol unchanged')
+         need(protocol['science_source']==pin(science_path) and protocol['owner_source']==pin(Path(__file__)),'source unchanged')
++        record['python_executable_after']=pin(PYTHON)
++        need(record['python_executable_after']==protocol['python_executable']==PYTHON_PIN,'complete Python executable postchild identity')
+         record['status']='COMPLETE_FIXED_METHOD_QUALIFIED' if record['qualification_pass'] else 'COMPLETE_FIXED_METHOD_GATES_FAILED'
+     except BaseException as exc:
+         record['errors'].append({'phase':'setup_or_child_or_receipt_validation','type':type(exc).__name__,'message':str(exc)})
+@@ -341,16 +363,22 @@
+         record['owner_scientific_start_count']=int(record['child_launched'])
+         record['on_disk_receipt_scope']='Snapshot through complete archive and validation; acceptance additionally requires the emitted stdout tail gate and exit code 0. Do not promote this snapshot alone if final receipt writing or final tail budget fails.'
+         record['receipt_write_success']=False
++        record['output_directory_fsync_after_receipt_required']=True
++        record['output_directory_fsync_after_receipt_passed']=False
+         if out_owned:
+             try:
+                 # The on-disk flag describes this attempted write; success is only printed after it returns.
+                 record['receipt_write_success']=True
+                 write_new(out/'EXTERNAL_COST.json',record)
++                fd=os.open(out,os.O_RDONLY|os.O_DIRECTORY)
++                try:os.fsync(fd)
++                finally:os.close(fd)
++                record['output_directory_fsync_after_receipt_passed']=True
+             except BaseException as exc:
+                 record['receipt_write_success']=False
+                 record['status']='FAILED_OWNER_RECEIPT_WRITE'
+                 record['complete_evidence']=False;record['qualification_pass']=False
+-                record['errors'].append({'phase':'final_owner_receipt','type':type(exc).__name__,'message':str(exc)})
++                record['errors'].append({'phase':'final_owner_receipt_or_directory_fsync','type':type(exc).__name__,'message':str(exc)})
+         final_self=resource.getrusage(resource.RUSAGE_SELF)
+         record['stdout_owner_CPU_including_first_receipt_write']=final_self.ru_utime+final_self.ru_stime
+         record['stdout_wall_including_first_receipt_write']=time.perf_counter()-ENTRY_WALL
+@@ -361,7 +389,7 @@
+             record['status']='FAILED_FINAL_RECEIPT_TAIL_BUDGET'
+             record['complete_evidence']=False;record['qualification_pass']=False
+         print(json.dumps(record,sort_keys=True,allow_nan=False),flush=True)
+-    return 0 if record['complete_evidence'] and record['within_complete_budget'] and record['receipt_write_success'] else 1
++    return 0 if record['complete_evidence'] and record['within_complete_budget'] and record['receipt_write_success'] and record['output_directory_fsync_after_receipt_passed'] else 1
+ 
+ 
+ if __name__=='__main__':
+--- original_review/PROTOCOL.json
++++ durability_review/PROTOCOL.json
+@@ -1,4 +1,24 @@
+ {
++  "durability_patch": {
++    "archive": "fsync closed ZIP then read every member and verify CRC plus original SHA/size",
++    "original_owner": {
++      "bytes": 21725,
++      "path": "/tmp/wsp-20a6-neuron/ctmc_physical_chain_v1/owner_draft_history_before_durability_patch/run_interval_once.py",
++      "sha256": "7a84bb8037370c5927928910dd1dc8c22c25df83d1811ba6f1f35b8641ec7f35"
++    },
++    "original_protocol": {
++      "bytes": 12224,
++      "path": "/tmp/wsp-20a6-neuron/ctmc_physical_chain_v1/owner_draft_history_before_durability_patch/PROTOCOL_FOR_REVIEW.json",
++      "sha256": "e3756ca5dc5f6efcae6af142595c96da98f5e530f5bcfab243da7067b0866f6e"
++    },
++    "precision_thresholds_counts_budgets_changed": false,
++    "python": "31,028,464-byte executable SHA bound before and after child",
++    "reason": "Actual prior ENOSPC/storage exhaustion; root requested reserve allocation, exact runtime executable and durable archive/receipt checks",
++    "receipt": "fsync EXTERNAL_COST file and output directory; acceptance requires final stdout tail and exit0",
++    "reserve": "fixed SHAKE256 1MiB bytes, content SHA and st_blocks*512 >= 1MiB",
++    "science_changed": false,
++    "scientific_executions": 0
++  },
+   "failure_and_retention": {
+     "budget_or_receipt_failure": "no promotion of partial result, no scientific restart",
+     "domain_failure": "stop with complete retained prefix and authoritative external cost; not whole-table qualification",
+@@ -176,9 +196,14 @@
+     "unknown_descendant_runtime_proof": false
+   },
+   "owner_source": {
+-    "bytes": 21725,
++    "bytes": 24072,
+     "path": "/tmp/wsp-20a6-neuron/ctmc_physical_chain_v1/run_interval_once.py",
+-    "sha256": "7a84bb8037370c5927928910dd1dc8c22c25df83d1811ba6f1f35b8641ec7f35"
++    "sha256": "ded8a94b80892ed5192a7033756c61c0ce3936e52b0be1645ec54c575e406bd8"
++  },
++  "python_executable": {
++    "bytes": 31028464,
++    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
++    "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5"
+   },
+   "resource_priority": {
+     "decision": "root full source/protocol review required before unique execution",
+@@ -205,6 +230,10 @@
+     ],
+     "python_version": "3.12.16",
+     "reserve_bytes": 1048576,
++    "reserve_domain_ascii": "ctmc-full12-owner-receipt-reserve-v1",
++    "reserve_generator": "SHAKE256",
++    "reserve_minimum_allocated_bytes": 1048576,
++    "reserve_sha256": "e094dea66c76aee4c3e8f4539cc3c88f78bfdb50d001447d169f09c41efc0efb",
+     "storage_device": 41,
+     "storage_root": "/home/agent/wsp-20a6-storage"
+   },

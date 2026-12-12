@@ -52,6 +52,7 @@ type PendingTaskTerminalizationCompletion = (
     Option<crate::tasks::TaskAbortHandoffSlot>,
     Option<crate::tasks::TaskFinishHandoffSlot>,
     String,
+    Option<u64>,
 );
 
 /// Context for an initialized model agent

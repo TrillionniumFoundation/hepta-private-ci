@@ -1,0 +1,101 @@
+{
+  "created_at_utc": "2026-12-07T00:53:51.601058+00:00",
+  "source_sha256": "f65d32c4a3bf7370fc31e205df6b1b39ca6740ba35ac3a84080df7abe50c9d36",
+  "input_sha256": {
+    "population_860501.npz": "8ede58ec7cb140eb0ea8b0bc068cacab7139ccba14d30d5d4ef03668b7b2b099",
+    "population_860503.npz": "2a85c77279613cea78423362ce99f76e0091a0ed02d06b5d1aae44bdfa66c5be"
+  },
+  "rows": [
+    {
+      "population_seed": 860501,
+      "condition": "id",
+      "episodes": 512,
+      "mse": 0.0,
+      "maximum_absolute_error": 0.0,
+      "zero_predictor_mse": 0.36085485777764115
+    },
+    {
+      "population_seed": 860501,
+      "condition": "amplitude",
+      "episodes": 512,
+      "mse": 0.0,
+      "maximum_absolute_error": 0.0,
+      "zero_predictor_mse": 0.8119234299996927
+    },
+    {
+      "population_seed": 860501,
+      "condition": "timing",
+      "episodes": 512,
+      "mse": 0.0,
+      "maximum_absolute_error": 0.0,
+      "zero_predictor_mse": 0.36085485777764115
+    },
+    {
+      "population_seed": 860501,
+      "condition": "distractor",
+      "episodes": 512,
+      "mse": 0.0002050282706837934,
+      "maximum_absolute_error": 0.037940271658526814,
+      "zero_predictor_mse": 0.36085485777764115
+    },
+    {
+      "population_seed": 860503,
+      "condition": "id",
+      "episodes": 512,
+      "mse": 0.0,
+      "maximum_absolute_error": 0.0,
+      "zero_predictor_mse": 0.34056398482450545
+    },
+    {
+      "population_seed": 860503,
+      "condition": "amplitude",
+      "episodes": 512,
+      "mse": 0.0,
+      "maximum_absolute_error": 0.0,
+      "zero_predictor_mse": 0.7662689658551373
+    },
+    {
+      "population_seed": 860503,
+      "condition": "timing",
+      "episodes": 512,
+      "mse": 0.0,
+      "maximum_absolute_error": 0.0,
+      "zero_predictor_mse": 0.34056398482450545
+    },
+    {
+      "population_seed": 860503,
+      "condition": "distractor",
+      "episodes": 512,
+      "mse": 0.000247803011432553,
+      "maximum_absolute_error": 0.05189357196065386,
+      "zero_predictor_mse": 0.34056398482450545
+    }
+  ],
+  "summary": [
+    {
+      "condition": "id",
+      "mean_mse": 0.0
+    },
+    {
+      "condition": "amplitude",
+      "mean_mse": 0.0
+    },
+    {
+      "condition": "timing",
+      "mean_mse": 0.0
+    },
+    {
+      "condition": "distractor",
+      "mean_mse": 0.00022641564105817317
+    }
+  ],
+  "fitted_parameters": 0,
+  "generated_new_populations": false,
+  "reference_uses_task_structure": true,
+  "generic_architecture_baseline": false,
+  "independent_gaussian_noise_sigma": 0.03,
+  "message_sample_count": 4,
+  "unclipped_sample_mean_theoretical_mse": 0.000225,
+  "theoretical_risk_is_bayes_lower_bound": false,
+  "interpretation": "An observability and estimator reference. A bounded prior, clipping or shrinkage can reduce risk; this is not an information-theoretic lower bound."
+}

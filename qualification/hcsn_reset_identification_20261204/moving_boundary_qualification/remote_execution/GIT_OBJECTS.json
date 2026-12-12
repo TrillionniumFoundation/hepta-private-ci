@@ -1,0 +1,575 @@
+{
+  "kind": "immutable_git_original_artifact_handoff",
+  "created_utc": "2026-12-05T05:25:39.016Z",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "scientific_identity": "moving_boundary_qualification_v1",
+  "source_head": "1875ca6d593323553524e1523b0b76b0277a6c45",
+  "job_id": "1a244a749fe-e37d-db85",
+  "host": "rog",
+  "device": "cpu",
+  "scientific_execution_count": 1,
+  "threads": 1,
+  "cpu_quota_percent": 100,
+  "timeout_seconds": 180,
+  "training_steps": 0,
+  "new_gpu_allocations": 0,
+  "terminal_state": "succeeded",
+  "exit_code": 0,
+  "output_durable": true,
+  "all_primary_gates_pass": true,
+  "primary_gate_count": 9,
+  "science": {
+    "model": "AC boundary controller with implicit positive relative diffusion and delayed reset",
+    "cpu": true,
+    "training_steps": 0,
+    "parameter_blocks": {
+      "input_bias": [
+        0,
+        2
+      ],
+      "input_amplitude": [
+        2,
+        4
+      ],
+      "dimensionless_direct_weights": [
+        4,
+        16
+      ],
+      "dimensionless_boundary_weights": [
+        16,
+        28
+      ],
+      "physical_boundary_level_weights": [
+        28,
+        32
+      ],
+      "dimensionless_boundary_bias": [
+        32,
+        34
+      ],
+      "boundary_decay": [
+        34,
+        36
+      ],
+      "initial_scaled_log_boundary": [
+        36,
+        38
+      ],
+      "initial_forced_input": [
+        38,
+        40
+      ]
+    },
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "source_seal": {
+      "sealed_at_utc": "2026-12-05T05:12:10.935145+00:00",
+      "executed": false,
+      "candidate_observed": false,
+      "cpu_budget_seconds": 180,
+      "threads": 1,
+      "training_steps": 0,
+      "independent_review": "hx_theory read full source, physical units, all reverse chains and initialization before execution; no blocker found. Root added only AC interpolation explanation to protocol.",
+      "sha256": {
+        "PROTOCOL.md": "9b49861ff3cedbe3bece3c2428d4c97a1de4a63fb66f37d730e93c405b486068",
+        "study.py": "4f411537eecd061a6936e163810932aebd9cdf222e23ab27c36c2a88fe5cbd36",
+        "../dynamic_flux_qualification/study.py": "35d722c1729cd5e4e44229004b1e2f023651331dce846684e8ad2d8e72343e3f",
+        "../hx_reset_bridge/study.py": "3e362cceeda9164d729ad2f782f448cc783a1c5e258b0035973ef02b8d1cf7de",
+        "../hx_reset_bridge/native_source/contract-edit/contract_edit.py": "d78b0eb9a20e67d45e4e85728e8e003f3e7bc7b165d0527e68990243101cfc6b",
+        "../hx_reset_bridge/native_source/theory/he_xiong_reference.py": "0a82fa1bd8bd8802a5c351a9b8a2e3223b3a7ca9d50acd8f12cbd1ce9141b78d"
+      }
+    },
+    "beta": 0.003076923076923077,
+    "horizon": 3,
+    "active_nodes": 104,
+    "physical_model": {
+      "direct_J": "-beta * dimensionless_direct_weights",
+      "boundary_K": "beta * dimensionless_boundary_weights",
+      "log_boundary": "beta * scaled_log_boundary",
+      "physical_leak": 1,
+      "physical_rest_anchor": 0,
+      "boundary_reference": 0
+    },
+    "primary_loss": 0.06049867693559777,
+    "gates": {
+      "mass_conservation": true,
+      "state_and_rate_nonnegative": true,
+      "bounded_observations": true,
+      "strictly_positive_finite_boundary": true,
+      "physical_coordinate_identity": true,
+      "nontrivial_boundary_motion": true,
+      "all_forty_gradients": true,
+      "missing_velocity_detected": true,
+      "missing_level_state_credit_detected": true
+    },
+    "all_primary_gates_pass": true,
+    "primary_gradient_max_abs_error": 2.513327948538979e-10,
+    "gradient_max_abs_errors_by_fd_step": [
+      2.513997949399327e-8,
+      2.513327948538979e-10,
+      6.882823466985294e-12
+    ],
+    "negative_control_max_abs_errors": [
+      0.000785357977354767,
+      0.0011759927002441958
+    ],
+    "physical_log_boundary_max_motion": 0.00976920155580389,
+    "physical_log_boundary_max_speed": 0.009624203173555555,
+    "physical_boundary_range": [
+      0.9938650499762345,
+      1.0092735041719818
+    ],
+    "coordinate_identity_max_abs_error": 1.1102230246251565e-16,
+    "mass_error": 7.771561172376096e-15,
+    "minimum_state": 2.6409624497183712e-51,
+    "minimum_rate": 0,
+    "input_range": [
+      -4.819847630860039,
+      12.244943094102156
+    ],
+    "refinement": [
+      {
+        "left_dt": 0.01,
+        "right_dt": 0.005,
+        "count_max_abs": 0.00167473755292602,
+        "loss_abs": 0.00006550207779749267,
+        "output_common_max_abs": 0.0003130000186041815,
+        "scaled_log_boundary_common_max_abs": 0.0030892229048746778
+      },
+      {
+        "left_dt": 0.005,
+        "right_dt": 0.0025,
+        "count_max_abs": 0.0008401247921534516,
+        "loss_abs": 0.000032348388545565265,
+        "output_common_max_abs": 0.00015738161648459759,
+        "scaled_log_boundary_common_max_abs": 0.0015401898411802062
+      },
+      {
+        "left_dt": 0.01,
+        "right_dt": 0.0025,
+        "count_max_abs": 0.0025148623450794716,
+        "loss_abs": 0.00009785046634305794,
+        "output_common_max_abs": 0.0004703782499407283,
+        "scaled_log_boundary_common_max_abs": 0.004629394236697504
+      }
+    ],
+    "refined_losses": [
+      0.06049867693559777,
+      0.060433174857800274,
+      0.06040082646925471
+    ],
+    "minimum_raw_equity": 0.0005926961995863868,
+    "reward_rounding_clip_count": 0,
+    "warnings": [],
+    "arrays_sha256": "d5d89d8bc62c6ea0627f13f474151bbad22b5474cfc70ec7819c21c50dc99a2f",
+    "arrays_bytes": 732616,
+    "main_seconds_excludes_imports_and_final_json": 8.790224721014965,
+    "continuous_physics_or_task_advantage_certified": false
+  },
+  "files": [
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/moving_boundary_qualification/remote_execution/START_RAW.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/control_mcp/START_RAW.json",
+      "version": "66306:47452573:1393:1796448230197879291:1796448230197879291",
+      "bytes": 1393,
+      "sha256": "102c70dff0cac49da6cd2bf1373cb1ba3cde923c9b2ce7bc114b5758e25f6466",
+      "blob_sha": "88e17353fcd7876990ab5e6fd68973ebc41428a3"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/moving_boundary_qualification/remote_execution/STATUS_RAW.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/control_mcp/STATUS_RAW.json",
+      "version": "66306:47452574:729:1796448230198781500:1796448230198781500",
+      "bytes": 729,
+      "sha256": "5424b49f26c823307fcd3e3b9e227db62447f86d88d68e70f05401a6433fae9f",
+      "blob_sha": "6659412667f5d1b811c73387e8a66230fd4a309c"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/moving_boundary_qualification/remote_execution/READ_RAW.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/control_mcp/READ_RAW.json",
+      "version": "66306:47452575:1650:1796448230200167144:1796448230200167144",
+      "bytes": 1650,
+      "sha256": "4efc68742841118d7eaba3e670a23817ea6dc4814c579856eb04d45384ea64f8",
+      "blob_sha": "ee6f2c537ecc619868ac28cb9c9eb6bdb313b5b1"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/moving_boundary_qualification/remote_execution/STAGE_START_RAW.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/control_mcp/STAGE_START_RAW.json",
+      "version": "66306:47452576:419:1796448230201053173:1796448230201053173",
+      "bytes": 419,
+      "sha256": "3e35008dd70562f5978a4f62fcbfc806d607cccaa0f60c21c695f31411ced54f",
+      "blob_sha": "064f4ba85572ad7eb1e6482461574cfd080bc393"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/moving_boundary_qualification/remote_execution/STAGE_READ_RAW.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/control_mcp/STAGE_READ_RAW.json",
+      "version": "66306:47452577:2380:1796448230201996870:1796448230201996870",
+      "bytes": 2380,
+      "sha256": "142e92acd43fab562e5b81ee87af06212cbae9e002c5624a8985463437c73a88",
+      "blob_sha": "8bd89b6dbb4252a476a4ea93ea2b4f92693ae8bd"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/moving_boundary_qualification/remote_execution/BUNDLE_WRITE_RAW.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/control_mcp/BUNDLE_WRITE_RAW.json",
+      "version": "66306:47452578:190:1796448230203063828:1796448230203063828",
+      "bytes": 190,
+      "sha256": "e046c640c4ddf65d4d3742f338677e46bc606bb8a0fff96eeadbf963ad09e118",
+      "blob_sha": "8c18fe86ca266fb97232e1cd42b2f193c58444a1"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/moving_boundary_qualification/remote_execution/REQUEST_WRITE_RAW.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/control_mcp/REQUEST_WRITE_RAW.json",
+      "version": "66306:47452579:184:1796448230204361507:1796448230204361507",
+      "bytes": 184,
+      "sha256": "c65e6e6f87fa4b22356a5ce77108d495e05922353974dc9d2523eeee0fca9314",
+      "blob_sha": "985ac672fa6ab8d9edebc2d597bbe2d4084b1158"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/moving_boundary_qualification/remote_execution/STAGE_INPUT_BINDING.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/STAGE_INPUT_BINDING.json",
+      "version": "66306:46449735:3878:1796448103985560773:1796448103985560773",
+      "bytes": 3878,
+      "sha256": "1e05c4578679bccc08f7f63efea31cb4e8d525e25b7f1782c7001bee26789eda",
+      "blob_sha": "4d93825a9b1f0b58f91f9e11b9af4214872f70e4"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/moving_boundary_qualification/remote_execution/EXECUTION_REQUEST.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/EXECUTION_REQUEST.json",
+      "version": "66306:46449737:688:1796448140009629707:1796448140014905744",
+      "bytes": 688,
+      "sha256": "83327db7baf52396c398db5633f1323d161781abde268737c1d036b078be479c",
+      "blob_sha": "1525b0b8cf02ac831f42760c839f92d9ee822a50"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/moving_boundary_qualification/remote_execution/request.json",
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a244a749fe-e37d-db85/request.json",
+      "version": "66306:55718914:1165:1796448146452739157:1796448146452739157",
+      "bytes": 1165,
+      "sha256": "6f5c66ecf84acf5e2e6faba3a9865df876940148c6603a6d78cad2234eec10d1",
+      "blob_sha": "0bcdd71801fb966e098d0b7333dffa1a018aca0b"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/moving_boundary_qualification/remote_execution/started.json",
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a244a749fe-e37d-db85/started.json",
+      "version": "66306:55718919:331:1796448146503398260:1796448146503398260",
+      "bytes": 331,
+      "sha256": "ea2898f32040bf41d8844fd9d51443a56afaebf56da6d7f86bb27ed2691bce30",
+      "blob_sha": "32859b327ac4b3112f0c98076b9ddacfd66c18ab"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/moving_boundary_qualification/remote_execution/launch.json",
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a244a749fe-e37d-db85/launch.json",
+      "version": "66306:55718916:96:1796448146461924205:1796448146461924205",
+      "bytes": 96,
+      "sha256": "69ba90427744b20391c35c527138baf62e365074cce89d7231c87533ee43c472",
+      "blob_sha": "d594a982decbaafa6614808c2d519675657d9a6a"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/moving_boundary_qualification/remote_execution/exit.json",
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a244a749fe-e37d-db85/exit.json",
+      "version": "66306:55718925:498:1796448155527197872:1796448155527197872",
+      "bytes": 498,
+      "sha256": "06e2a798f7038d636bf5c0580bbdbc8905088d1c0b771b5c7a18c37fefc3df0d",
+      "blob_sha": "809adf632acbb9916cf320c831cc71a81733bdf0"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/moving_boundary_qualification/remote_execution/exit.witness.json",
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a244a749fe-e37d-db85/exit.witness.json",
+      "version": "66306:55718926:207:1796448155528824377:1796448155529854627",
+      "bytes": 207,
+      "sha256": "8fc2246d14ea3a322bbdb0eaec8407ef10ddaa3b6431c3cc95d7bcdca23478f0",
+      "blob_sha": "eb8a717df12e97aecd6ee0d81a7c5b1dc2958ec2"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/moving_boundary_qualification/remote_execution/stdout.log",
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a244a749fe-e37d-db85/stdout.log",
+      "version": "66306:55718920:434:1796448155470195853:1796448155470195853",
+      "bytes": 434,
+      "sha256": "f03b48960f39d08faf348526055ccfaeb0d5020a18e83874d30b59669bd3ad67",
+      "blob_sha": "896448531391819fd5d1c19f9fa4adff5913459d"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/moving_boundary_qualification/remote_execution/stderr.log",
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a244a749fe-e37d-db85/stderr.log",
+      "version": "66306:55718921:0:1796448146503884378:1796448146503884378",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/moving_boundary_qualification/results.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/moving_boundary_qualification/results.json",
+      "version": "66306:46449739:4655:1796448155470195853:1796448155470195853",
+      "bytes": 4655,
+      "sha256": "df3b10af74723f523beeedb65722af7e49c9bb63834dff9a72a7f197b96ee654",
+      "blob_sha": "459e5e61f5d47bfb845d2d97f5b060ca94adc0d0"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/moving_boundary_qualification/arrays.npz.parts/000.part",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/archive_parts/arrays.npz/000.part",
+      "version": "66306:47452582:400000:1796448230208608519:1796448230208608519",
+      "bytes": 400000,
+      "sha256": "278b2e95fb5d32431ef818824659fcc2aecf81f3ec340b68c3ce3a61e116ac56",
+      "blob_sha": "a1dc7e4b7413b315acece89a542a164d216e9123",
+      "offset": 0
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/moving_boundary_qualification/arrays.npz.parts/001.part",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/archive_parts/arrays.npz/001.part",
+      "version": "66306:47452583:332616:1796448230210423317:1796448230210423317",
+      "bytes": 332616,
+      "sha256": "db0ca1dd2a3e256f01a16aab6f9a5508b72fcef82ca66d2775b8408eb1a75522",
+      "blob_sha": "cc4a0bf77a4159639eeaa3c30e62c10d53a22d45",
+      "offset": 400000
+    }
+  ],
+  "frozen_sources": [
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/moving_boundary_qualification/PROTOCOL.md",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/moving_boundary_qualification/PROTOCOL.md",
+      "bytes": 6402,
+      "sha256": "9b49861ff3cedbe3bece3c2428d4c97a1de4a63fb66f37d730e93c405b486068",
+      "blob_sha": "1a3e834e91ae070c2f160d78e34e8f0a21a57775"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/moving_boundary_qualification/study.py",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/moving_boundary_qualification/study.py",
+      "bytes": 15393,
+      "sha256": "4f411537eecd061a6936e163810932aebd9cdf222e23ab27c36c2a88fe5cbd36",
+      "blob_sha": "68a58241b066c277b86a2c26bf92489bdf9b8932"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/moving_boundary_qualification/SOURCE_SEAL.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/moving_boundary_qualification/SOURCE_SEAL.json",
+      "bytes": 1063,
+      "sha256": "a52e10bd04a54764c91a07c8f816f260faf1e6d890f9dc401690cfad4d667c32",
+      "blob_sha": "095ecc99e2d40d25b9b65b3984c9ee1cad763fd7"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/study.py",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/dynamic_flux_qualification/study.py",
+      "bytes": 14547,
+      "sha256": "35d722c1729cd5e4e44229004b1e2f023651331dce846684e8ad2d8e72343e3f",
+      "blob_sha": "24922df4c8e76098b4c5e654af2cef1faf1d7db4"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/hx_reset_bridge/study.py",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/hx_reset_bridge/study.py",
+      "bytes": 18725,
+      "sha256": "3e362cceeda9164d729ad2f782f448cc783a1c5e258b0035973ef02b8d1cf7de",
+      "blob_sha": "5d7ee99c4a58df474c89edb58179e102aa7ed38e"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/hx_reset_bridge/native_source/contract-edit/contract_edit.py",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/hx_reset_bridge/native_source/contract-edit/contract_edit.py",
+      "bytes": 6021,
+      "sha256": "d78b0eb9a20e67d45e4e85728e8e003f3e7bc7b165d0527e68990243101cfc6b",
+      "blob_sha": "10884adb3ecfcc95a10b3e11ff1eebcef0d91a49"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/hx_reset_bridge/native_source/theory/he_xiong_reference.py",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/hx_reset_bridge/native_source/theory/he_xiong_reference.py",
+      "bytes": 8738,
+      "sha256": "0a82fa1bd8bd8802a5c351a9b8a2e3223b3a7ca9d50acd8f12cbd1ce9141b78d",
+      "blob_sha": "b2ed0f358308bcce587968fe40e8ee01e360b7f7"
+    }
+  ],
+  "split_artifacts": [
+    {
+      "original": {
+        "path": "qualification/hcsn_reset_identification_20261204/moving_boundary_qualification/arrays.npz",
+        "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/moving_boundary_qualification/arrays.npz",
+        "version": "66306:46449738:732616:1796448155467854832:1796448155467854832",
+        "bytes": 732616,
+        "sha256": "d5d89d8bc62c6ea0627f13f474151bbad22b5474cfc70ec7819c21c50dc99a2f",
+        "blob_sha": "e335eab05b32968ba889264f03d2fa5492a635c9"
+      },
+      "parts": [
+        {
+          "path": "qualification/hcsn_reset_identification_20261204/moving_boundary_qualification/arrays.npz.parts/000.part",
+          "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/archive_parts/arrays.npz/000.part",
+          "version": "66306:47452582:400000:1796448230208608519:1796448230208608519",
+          "bytes": 400000,
+          "sha256": "278b2e95fb5d32431ef818824659fcc2aecf81f3ec340b68c3ce3a61e116ac56",
+          "blob_sha": "a1dc7e4b7413b315acece89a542a164d216e9123",
+          "offset": 0
+        },
+        {
+          "path": "qualification/hcsn_reset_identification_20261204/moving_boundary_qualification/arrays.npz.parts/001.part",
+          "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/archive_parts/arrays.npz/001.part",
+          "version": "66306:47452583:332616:1796448230210423317:1796448230210423317",
+          "bytes": 332616,
+          "sha256": "db0ca1dd2a3e256f01a16aab6f9a5508b72fcef82ca66d2775b8408eb1a75522",
+          "blob_sha": "cc4a0bf77a4159639eeaa3c30e62c10d53a22d45",
+          "offset": 400000
+        }
+      ],
+      "reconstruction": "concatenate original byte ranges by ascending offset; no NPZ reencoding"
+    }
+  ],
+  "scientific_originals": [
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/moving_boundary_qualification/results.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/moving_boundary_qualification/results.json",
+      "version": "66306:46449739:4655:1796448155470195853:1796448155470195853",
+      "bytes": 4655,
+      "sha256": "df3b10af74723f523beeedb65722af7e49c9bb63834dff9a72a7f197b96ee654",
+      "blob_sha": "459e5e61f5d47bfb845d2d97f5b060ca94adc0d0"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/moving_boundary_qualification/arrays.npz",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/moving_boundary_qualification/arrays.npz",
+      "version": "66306:46449738:732616:1796448155467854832:1796448155467854832",
+      "bytes": 732616,
+      "sha256": "d5d89d8bc62c6ea0627f13f474151bbad22b5474cfc70ec7819c21c50dc99a2f",
+      "blob_sha": "e335eab05b32968ba889264f03d2fa5492a635c9"
+    }
+  ],
+  "transport": {
+    "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/ARTIFACT_TRANSPORT.json",
+    "version": "66306:46449744:41759:1796448230220436786:1796448230220436786",
+    "bytes": 41759,
+    "sha256": "e6dbd4d2987dd44cfd2b3fc8e937fa0d0182f4a47b2eedf6e3dd9385883b8396",
+    "blob_sha": "6c924b7e8d0655fedf5f5b68268b86b2652f3200"
+  },
+  "transfer_chunks": [
+    {
+      "record_index": 17,
+      "chunk_sha256": "b6856c07b74df9d4baedcd022e083798ab37bcb8cde97ebe73c5b76715f65c0c",
+      "eof": false,
+      "next_offset": 60000,
+      "offset": 0,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/archive_parts/arrays.npz/000.part",
+      "size": 400000,
+      "version": "66306:47452582:400000:1796448230208608519:1796448230208608519"
+    },
+    {
+      "record_index": 17,
+      "chunk_sha256": "36db4e9432262e18130181cb9fc1d51e23bcb5e154723d17de7fb6180e7ae7a6",
+      "eof": false,
+      "next_offset": 120000,
+      "offset": 60000,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/archive_parts/arrays.npz/000.part",
+      "size": 400000,
+      "version": "66306:47452582:400000:1796448230208608519:1796448230208608519"
+    },
+    {
+      "record_index": 17,
+      "chunk_sha256": "a964ca629806a24a25b3378dfa8cb6cdea9418fc59706c05606f0e6efbee61cb",
+      "eof": false,
+      "next_offset": 180000,
+      "offset": 120000,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/archive_parts/arrays.npz/000.part",
+      "size": 400000,
+      "version": "66306:47452582:400000:1796448230208608519:1796448230208608519"
+    },
+    {
+      "record_index": 17,
+      "chunk_sha256": "956def82181f5dc5d8e9127c9dc984c594e82d3bd216e5ee53981492af297f20",
+      "eof": false,
+      "next_offset": 240000,
+      "offset": 180000,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/archive_parts/arrays.npz/000.part",
+      "size": 400000,
+      "version": "66306:47452582:400000:1796448230208608519:1796448230208608519"
+    },
+    {
+      "record_index": 17,
+      "chunk_sha256": "1b6967697208e847cac875e06e3db7ebd3340b41788855fc3247883398aaae11",
+      "eof": false,
+      "next_offset": 300000,
+      "offset": 240000,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/archive_parts/arrays.npz/000.part",
+      "size": 400000,
+      "version": "66306:47452582:400000:1796448230208608519:1796448230208608519"
+    },
+    {
+      "record_index": 17,
+      "chunk_sha256": "5cd24a2a64a09d6083ef23a5843724090f7b33bf7a7b73078948b262c36aca14",
+      "eof": false,
+      "next_offset": 360000,
+      "offset": 300000,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/archive_parts/arrays.npz/000.part",
+      "size": 400000,
+      "version": "66306:47452582:400000:1796448230208608519:1796448230208608519"
+    },
+    {
+      "record_index": 17,
+      "chunk_sha256": "a3ef96c5e0b95e095c2b4459e673d2e37fcfb504dd535df85e353e0f0ff6f86d",
+      "eof": true,
+      "next_offset": 400000,
+      "offset": 360000,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/archive_parts/arrays.npz/000.part",
+      "size": 400000,
+      "version": "66306:47452582:400000:1796448230208608519:1796448230208608519"
+    },
+    {
+      "record_index": 18,
+      "chunk_sha256": "d3d78d8633a8453f3e376d5186dc028903b1c00d99ac8904d4b9428890b3c163",
+      "eof": false,
+      "next_offset": 60000,
+      "offset": 0,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/archive_parts/arrays.npz/001.part",
+      "size": 332616,
+      "version": "66306:47452583:332616:1796448230210423317:1796448230210423317"
+    },
+    {
+      "record_index": 18,
+      "chunk_sha256": "ce8855a510f08f106aab7ffe75e157bafe37d51a4b302203faa5eac0d070c775",
+      "eof": false,
+      "next_offset": 120000,
+      "offset": 60000,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/archive_parts/arrays.npz/001.part",
+      "size": 332616,
+      "version": "66306:47452583:332616:1796448230210423317:1796448230210423317"
+    },
+    {
+      "record_index": 18,
+      "chunk_sha256": "29e1b8ce9d13175525311e7007a3a074a36d10f72693aa1083fc418970c20c9a",
+      "eof": false,
+      "next_offset": 180000,
+      "offset": 120000,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/archive_parts/arrays.npz/001.part",
+      "size": 332616,
+      "version": "66306:47452583:332616:1796448230210423317:1796448230210423317"
+    },
+    {
+      "record_index": 18,
+      "chunk_sha256": "f0876708fdeb61e0cfcba1fec7d04f820599782e7d8511c89801e35b2582b253",
+      "eof": false,
+      "next_offset": 240000,
+      "offset": 180000,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/archive_parts/arrays.npz/001.part",
+      "size": 332616,
+      "version": "66306:47452583:332616:1796448230210423317:1796448230210423317"
+    },
+    {
+      "record_index": 18,
+      "chunk_sha256": "3f839dbca0dbdb314eab9c77422d5743db5aa7fa120b4592ccaf9c990b899a14",
+      "eof": false,
+      "next_offset": 300000,
+      "offset": 240000,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/archive_parts/arrays.npz/001.part",
+      "size": 332616,
+      "version": "66306:47452583:332616:1796448230210423317:1796448230210423317"
+    },
+    {
+      "record_index": 18,
+      "chunk_sha256": "28e482b4c222d3eacde584428ca700ccf4530acdec0a4d2935e557093538a891",
+      "eof": true,
+      "next_offset": 332616,
+      "offset": 300000,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-moving-boundary-qualification-20261204-v1/archive_parts/arrays.npz/001.part",
+      "size": 332616,
+      "version": "66306:47452583:332616:1796448230210423317:1796448230210423317"
+    }
+  ],
+  "all_git_object_shas_equal_independent_remote_computation": true,
+  "raw_MCP_json_preserved_before_parse": true,
+  "publication_scope": "Only immutable blobs created. Parent publishes branch/tree and merges split metadata into central SPLIT_ARTIFACTS.",
+  "scope_limits": [
+    "These are discrete moving-boundary finite-law and gradient qualifications with zero training steps.",
+    "The explicit reverse recurrence is backpropagation; this does not establish BP replacement.",
+    "No continuum or task-performance advantage certificate is claimed."
+  ]
+}

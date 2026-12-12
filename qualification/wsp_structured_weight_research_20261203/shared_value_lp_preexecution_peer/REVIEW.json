@@ -1,0 +1,48 @@
+{
+  "LP_calls": 0,
+  "corrections": [
+    {
+      "finding": "COMPLETE_COST is only checked to be a dictionary and presently contains spent fields without source/protocol/work.",
+      "id": "cost_receipt_binding",
+      "suggestion": "Add identity and work metadata only; validate numeric costs finite/nonnegative and identity/work parity. Keep waited resource usage as authoritative cost."
+    },
+    {
+      "finding": "The complete_evidence flag verifies only exact recipe and exact certificate; four numeric array pins and LP proposal/bounds/raw-return array/optional lambda links are not traversed.",
+      "id": "complete_evidence_scope",
+      "suggestion": "Carry already-created proposal/bounds pins into RESULT; verify numeric arrays, proposal raw arrays and optional certificate lambda bytes. No solver or certificate recomputation."
+    },
+    {
+      "finding": "A process can naturally exit between poll and killpg; ProcessLookupError in finally would skip final external cost receipt.",
+      "id": "cleanup_race",
+      "suggestion": "Tolerate ProcessLookupError, still wait/reap and write the failure receipt."
+    }
+  ],
+  "new_NN_or_DP": 0,
+  "passes": [
+    "Whole waited child CPU and full owner RUSAGE_SELF combined gate <=60",
+    "Owner wall <=90 includes prevalidation, imports excluded explicitly",
+    "Child RLIMIT_CPU 59 soft/60 hard and wall timer88; no repeated solver call",
+    "LP reserve35 child CPU/64 phasewall; one fixed linprog invocation and no retry",
+    "Create-only owned output, failed status remains failed, numerical non-success can only yield exact-checked or inconclusive certificate"
+  ],
+  "program_executions": 0,
+  "reviewer": "runtime_wsp",
+  "schema": "hepta.independent-static-owner-review.v1",
+  "scope": "Owner lifecycle, full waited resource accounting, single-LP cap and result/cost/artifact linkage; mathematics reviewed independently by root",
+  "source_edits": 0,
+  "source_pins": {
+    "PROTOCOL_FOR_REVIEW.json": {
+      "bytes": 12413,
+      "sha256": "46ff2c8e0f259935971d3fc7b93d376026c14009c9d40b37faee7c0e72f326fa"
+    },
+    "program.py": {
+      "bytes": 38845,
+      "sha256": "a3c5d10fd7404cd75b5dc3e0ca3e341acb03942701367de6e47d82938bb7a26e"
+    },
+    "run_once.py": {
+      "bytes": 6387,
+      "sha256": "6863452d1d2a65a0e6325d6cb62deb902755f34c0163f6001f4cddff2b4cdaee"
+    }
+  },
+  "status": "CORRECTIONS_REQUESTED_BEFORE_COMPLETE_EXECUTION_GATE"
+}
