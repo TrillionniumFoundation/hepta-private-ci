@@ -30,7 +30,7 @@ use crate::native_memory_types::NativeMemoryError;
 use crate::native_memory_types::NativeMemoryModelConfigV1;
 
 #[path = "native_memory_lifecycle.rs"]
-mod lifecycle;
+pub(crate) mod lifecycle;
 use lifecycle::NativeMemoryLifecycle;
 
 pub struct AgentdNativeMemoryCell {
@@ -40,7 +40,7 @@ pub struct AgentdNativeMemoryCell {
     claim: MemoryCellSourceClaimV1,
     config: NativeMemoryModelConfigV1,
     jobs: Mutex<BTreeMap<String, (MemoryCellQueryV1, MemoryCellReadSnapshot)>>,
-    pub(crate) lifecycle: NativeMemoryLifecycle,
+    pub(crate) lifecycle: Arc<NativeMemoryLifecycle>,
     dispatches: Arc<AtomicU64>,
     pub(crate) cancellation: tokio_util::sync::CancellationToken,
 }
@@ -151,7 +151,7 @@ impl AgentdProductionWriterHost {
             claim,
             config,
             jobs: Mutex::new(BTreeMap::new()),
-            lifecycle: NativeMemoryLifecycle::new(cancellation.clone()),
+            lifecycle: Arc::new(NativeMemoryLifecycle::new(cancellation.clone())),
             dispatches: Arc::new(AtomicU64::new(/*v*/ 0)),
             cancellation,
         }))
@@ -159,6 +159,98 @@ impl AgentdProductionWriterHost {
 }
 
 impl AgentdNativeMemoryCell {
+    pub(crate) async fn from_registered_source(
+        writer: Arc<ProductionDurableWriter>,
+        source: crate::NativeMemorySourceConfigV1,
+        query: &MemoryCellQueryV1,
+        cancellation: tokio_util::sync::CancellationToken,
+    ) -> Result<Arc<Self>, NativeMemoryError> {
+        use std::io::Read;
+        let crate::NativeMemorySourceConfigV1 {
+            access,
+            key,
+            claim,
+            model: config,
+        } = source;
+        if query.key != key || cancellation.is_cancelled() {
+            return Err(NativeMemoryError::Rejected(
+                "closed owner or unknown typed source key".to_string(),
+            ));
+        }
+        config.validate().map_err(NativeMemoryError::Rejected)?;
+        if writer.generation() != config.generation {
+            return Err(NativeMemoryError::Rejected(
+                "native model generation differs from writer".to_string(),
+            ));
+        }
+        let binding = writer.authorize_memory_cell(&access, query, &claim).await?;
+        let path = config.checkpoint.join("lineage.json");
+        let mut bytes = Vec::new();
+        std::fs::File::open(path)
+            .map_err(|e| NativeMemoryError::Rejected(e.to_string()))?
+            .take(/*limit*/ 256 * 1024 + 1)
+            .read_to_end(&mut bytes)
+            .map_err(|e| NativeMemoryError::Rejected(e.to_string()))?;
+        if bytes.len() > 256 * 1024
+            || Digest32::of_bytes(&bytes).to_string() != config.pins.manifest_sha256
+        {
+            return Err(NativeMemoryError::Rejected(
+                "retained manifest changed".to_string(),
+            ));
+        }
+        let manifest: serde_json::Value = serde_json::from_slice(&bytes)
+            .map_err(|e| NativeMemoryError::Rejected(e.to_string()))?;
+        if manifest["roots"] != serde_json::json!([binding.source_content_sha256.as_str()])
+            || manifest["scope"] != config.scope
+            || cancellation.is_cancelled()
+        {
+            return Err(NativeMemoryError::Rejected(
+                "single source ancestry, scope or owner currentness mismatch".to_string(),
+            ));
+        }
+        Ok(Arc::new(Self {
+            writer,
+            access,
+            key,
+            claim,
+            config,
+            jobs: Mutex::new(BTreeMap::new()),
+            lifecycle: Arc::new(NativeMemoryLifecycle::new(cancellation.clone())),
+            dispatches: Arc::new(AtomicU64::new(/*v*/ 0)),
+            cancellation,
+        }))
+    }
+
+    pub(crate) async fn open_shadow<C: crate::NativeMemoryContextAuthorityV1 + 'static>(
+        &self,
+        files: crate::NativeMemoryShadowFilesV1,
+        profile: crate::NativeMemoryShadowProfileV1,
+        context: C,
+        query: &MemoryCellQueryV1,
+    ) -> Result<Arc<crate::AgentdNativeMemoryShadowOwner<C>>, NativeMemoryError> {
+        crate::AgentdNativeMemoryShadowOwner::open_for_query(
+            self.shadow_binding(),
+            files,
+            profile,
+            context,
+            query,
+        )
+        .await
+    }
+
+    fn shadow_binding(&self) -> crate::native_memory_tick_owner::NativeShadowHostBinding {
+        crate::native_memory_tick_owner::NativeShadowHostBinding {
+            writer: Arc::clone(&self.writer),
+            access: self.access.clone(),
+            key: self.key.clone(),
+            claim: self.claim.clone(),
+            model: self.config.clone(),
+            dispatches: Arc::clone(&self.dispatches),
+            lifecycle: Arc::clone(&self.lifecycle),
+            cancellation: self.cancellation.clone(),
+        }
+    }
+
     /// Per-process backend dispatch attempts, including failed invocations.
     /// It is a cost counter, not proof that every attempt completed inference.
     pub fn backend_dispatch_attempts(&self) -> u64 {
