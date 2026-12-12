@@ -74,12 +74,9 @@ pub(crate) struct RateLimitWindowDisplay {
 
 impl RateLimitWindowDisplay {
     fn from_window(window: &RateLimitWindow, captured_at: codex_utils_time::Timestamp) -> Self {
-        let resets_at_utc = window
-            .resets_at
-            .and_then(|seconds| {
-                codex_utils_time::Timestamp::from_timestamp(seconds, /*nanoseconds*/ 0)
-            })
-            .map(|dt| dt);
+        let resets_at_utc = window.resets_at.and_then(|seconds| {
+            codex_utils_time::Timestamp::from_timestamp(seconds, /*nanoseconds*/ 0)
+        });
         let resets_at = resets_at_utc.map(|dt| format_reset_timestamp(dt, captured_at));
 
         Self {
