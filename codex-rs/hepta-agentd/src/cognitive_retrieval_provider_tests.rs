@@ -297,3 +297,62 @@ fn local_revocation_during_authoritative_read_is_rechecked_without_locking_deleg
     assert_eq!(snapshot.revision, 2);
     assert!(snapshot.revoked);
 }
+
+struct ExpiringAuthorityFixture {
+    context: RetrievalExecutionContextV1,
+    expires_at_unix_ms: u64,
+    entered: std::sync::atomic::AtomicBool,
+}
+
+impl CurrentMemoryRetrievalContext for ExpiringAuthorityFixture {
+    fn current(
+        &self,
+        requested_owner: &AgentId,
+        body_generation: u64,
+    ) -> Result<RetrievalExecutionContextV1, String> {
+        if requested_owner != &owner() || body_generation != 7 {
+            return Err("fixture authority identity mismatch".to_string());
+        }
+        self.entered
+            .store(true, std::sync::atomic::Ordering::SeqCst);
+        let started = std::time::Instant::now();
+        while now_unix_ms()? < self.expires_at_unix_ms {
+            if started.elapsed() >= std::time::Duration::from_secs(2) {
+                return Err("fixture clock did not reach original expiry".to_string());
+            }
+            std::thread::sleep(std::time::Duration::from_millis(1));
+        }
+        Ok(self.context.clone())
+    }
+}
+
+#[test]
+fn authoritative_read_crossing_original_lease_expiry_is_rejected() {
+    let now = now_unix_ms().expect("clock");
+    let issued = now.saturating_sub(1_000);
+    let expires = now.checked_add(500).expect("future lease expiry");
+    let current = Arc::new(ExpiringAuthorityFixture {
+        context: context("waited"),
+        expires_at_unix_ms: expires,
+        entered: std::sync::atomic::AtomicBool::new(false),
+    });
+    let provider = ProductMemoryRetrievalContextV1::new(
+        owner(),
+        /*body_generation*/ 7,
+        context("waited"),
+        issued,
+        expires,
+        current.clone(),
+    )
+    .expect("provider");
+    let before = provider.snapshot().expect("before");
+    assert_eq!(
+        provider.current(&owner(), /*body_generation*/ 7),
+        Err("retrieval provider lease is not current".to_string()),
+    );
+    assert!(current.entered.load(std::sync::atomic::Ordering::SeqCst));
+    let after = provider.snapshot().expect("after");
+    assert_eq!(after, before);
+    assert_eq!(after.issued_at_unix_ms, issued);
+    assert_eq!(after.expires_at_unix_ms, expires);
+}

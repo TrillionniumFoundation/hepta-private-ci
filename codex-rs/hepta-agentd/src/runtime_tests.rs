@@ -1072,3 +1072,28 @@ async fn generation_monitor_honors_host_cancellation_during_readiness_probe()
 
 #[path = "runtime_federation_profile_tests.rs"]
 mod federation_profile_tests;
+
+#[test]
+fn retrieval_modes_require_exact_context_composition() {
+    require_cognitive_retrieval_context_for_mode(
+        CognitiveRetrievalMode::Compatibility,
+        /*configured*/ false,
+    )
+    .expect("compatibility mode may run without a context");
+    assert!(
+        require_cognitive_retrieval_context_for_mode(
+            CognitiveRetrievalMode::Compatibility,
+            /*configured*/ true,
+        )
+        .is_err()
+    );
+    for mode in [
+        CognitiveRetrievalMode::Shadow,
+        CognitiveRetrievalMode::Canary,
+        CognitiveRetrievalMode::HnmfRequired,
+    ] {
+        assert!(require_cognitive_retrieval_context_for_mode(mode, /*configured*/ false).is_err());
+        require_cognitive_retrieval_context_for_mode(mode, /*configured*/ true)
+            .expect("non-compatibility modes require and accept a context");
+    }
+}

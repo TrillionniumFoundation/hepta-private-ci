@@ -204,6 +204,7 @@ pub use cognitive_retrieval_provider::MemoryRetrievalContextSnapshotV1;
 pub use cognitive_retrieval_provider::ProductMemoryRetrievalContextV1;
 pub use config::AgentdConfig;
 pub use config::AgentdIdentity;
+pub use config::COGNITIVE_RETRIEVAL_CANARY_DENOMINATOR;
 pub use config::CognitiveRetrievalMode;
 pub use config::HEPTA_AGENT_GENERATION_ENV;
 pub use config::HEPTA_AGENT_HOME_ENV;

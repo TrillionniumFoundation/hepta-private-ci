@@ -97,6 +97,12 @@ pub async fn run(
         registry,
         EVENT_CAPACITY,
     )?);
+    state
+        .cognitive_retrieval_mode
+        .set(retrieval_mode)
+        .map_err(|_| {
+            AgentdError::Invalid("cognitive retrieval mode already attached".to_string())
+        })?;
     let plasticity_runtime =
         crate::plasticity_runtime::compose_plasticity_runtime_v1(&state, plasticity_bootstrap)?;
     if let Some(host) = intuition_policy_host {
@@ -342,10 +348,21 @@ fn require_cognitive_retrieval_context_for_mode(
 ) -> Result<(), AgentdError> {
     match (mode, configured) {
         (CognitiveRetrievalMode::Compatibility, false)
-        | (CognitiveRetrievalMode::HnmfRequired, true) => Ok(()),
+        | (
+            CognitiveRetrievalMode::Shadow
+            | CognitiveRetrievalMode::Canary
+            | CognitiveRetrievalMode::HnmfRequired,
+            true,
+        ) => Ok(()),
         (CognitiveRetrievalMode::Compatibility, true) => Err(AgentdError::Invalid(
             "compatibility retrieval profile forbids an HNMF current context; select HnmfRequired explicitly"
                 .to_string(),
+        )),
+        (CognitiveRetrievalMode::Shadow, false) => Err(AgentdError::Invalid(
+            "shadow retrieval profile requires a current authenticated retrieval context".to_string(),
+        )),
+        (CognitiveRetrievalMode::Canary, false) => Err(AgentdError::Invalid(
+            "canary retrieval profile requires a current authenticated retrieval context".to_string(),
         )),
         (CognitiveRetrievalMode::HnmfRequired, false) => Err(AgentdError::Invalid(
             "HNMF-required retrieval profile requires a current authenticated retrieval context"

@@ -31,6 +31,7 @@ use crate::CognitiveContextSnapshot;
 use crate::CognitiveRetrievalLearningSink;
 use crate::CurrentMemoryRetrievalContext;
 use crate::PinnedCognitiveRanker;
+use crate::config::CognitiveRetrievalApplication;
 
 #[path = "cognitive_context_core.rs"]
 mod core;
@@ -92,6 +93,7 @@ pub(crate) async fn read(
         query,
         limit,
         ranker,
+        CognitiveRetrievalApplication::Compatibility,
         None,
         None,
         None,
@@ -117,6 +119,11 @@ pub(crate) async fn read_with_retrieval_context(
         query,
         limit,
         ranker,
+        if current_retrieval.is_some() {
+            CognitiveRetrievalApplication::Apply
+        } else {
+            CognitiveRetrievalApplication::Compatibility
+        },
         current_retrieval,
         None,
         None,
@@ -133,6 +140,7 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
     query: &str,
     limit: u16,
     ranker: Option<&Arc<PinnedCognitiveRanker>>,
+    retrieval_application: CognitiveRetrievalApplication,
     current_retrieval: Option<&Arc<dyn CurrentMemoryRetrievalContext>>,
     learning_sink: Option<&Arc<CognitiveRetrievalLearningSink>>,
     request_id: Option<u64>,
@@ -145,6 +153,7 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
         limit,
         ranker,
         core::RetrievalContextInputs {
+            retrieval_application,
             current_retrieval,
             learning_sink,
             request_id,

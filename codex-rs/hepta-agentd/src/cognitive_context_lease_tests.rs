@@ -67,6 +67,7 @@ async fn final_use_rechecks_lease_after_awaiting_live_authorities() {
         "lemon",
         /*limit*/ 4,
         /*ranker*/ None,
+        crate::config::CognitiveRetrievalApplication::Apply,
         Some(&stable),
         /*learning_sink*/ None,
         /*request_id*/ None,

@@ -113,4 +113,4 @@ impl CognitiveRetrievalLearningSink {
 
 #[cfg(test)]
 #[path = "cognitive_retrieval_learning_tests.rs"]
-mod tests;
+pub(crate) mod tests;
