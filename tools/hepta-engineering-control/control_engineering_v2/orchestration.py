@@ -234,7 +234,10 @@ def _verify_completion(
     checked_sha256(receipt.result_digest, "result_digest")
     if receipt.generation_digest == "0" * 64 or receipt.result_digest == "0" * 64:
         raise EngineeringError("completion_receipt_digest")
-    if receipt.source_commit != envelope.source_commit or receipt.source_tree != envelope.source_tree:
+    if (
+        receipt.source_commit != envelope.source_commit
+        or receipt.source_tree != envelope.source_tree
+    ):
         raise EngineeringError("completion_source_mismatch")
     # Completion is an independently observed predecessor fact, not a
     # self-attestation by the package being scheduled.  Package-owner intent may
@@ -382,7 +385,9 @@ def plan_engineering_work(
     if any(not isinstance(value, CompletionReceipt) for value in receipt_values):
         raise EngineeringError("invalid_completion_receipt")
 
-    package_ids = [checked_id(value.package_id, "package_id") for value in package_values]
+    package_ids = [
+        checked_id(value.package_id, "package_id") for value in package_values
+    ]
     if len(package_ids) != len(set(package_ids)):
         raise EngineeringError("duplicate_package_identity")
     worker_ids = [checked_id(value.worker_id, "worker_id") for value in worker_values]
@@ -397,10 +402,7 @@ def plan_engineering_work(
             or not 0 <= worker.capacity_units <= MAX_CAPACITY_UNITS
         ):
             raise EngineeringError("invalid_worker_capacity")
-        if (
-            not isinstance(worker.skills, tuple)
-            or len(worker.skills) > MAX_SKILLS
-        ):
+        if not isinstance(worker.skills, tuple) or len(worker.skills) > MAX_SKILLS:
             raise EngineeringError("invalid_worker_skills")
         for skill in worker.skills:
             checked_id(skill, "worker_skill")
@@ -430,7 +432,9 @@ def plan_engineering_work(
     envelope_scope = canonical_paths(envelope.allowed_paths)
     normalized_packages: list[tuple[EngineeringWorkPackage, WorkPackage]] = []
     normalized_package_rows = []
-    input_bytes = len(canonical_json(asdict(envelope))) + len(canonical_json(asdict(capacity)))
+    input_bytes = len(canonical_json(asdict(envelope))) + len(
+        canonical_json(asdict(capacity))
+    )
     if input_bytes > MAX_PLAN_INPUT_BYTES:
         raise EngineeringError("orchestration_input_byte_limit")
     for package in package_values:
@@ -452,10 +456,9 @@ def plan_engineering_work(
             checked_id(skill, "required_skill")
         for role in package.review_roles:
             checked_id(role, "required_review_role")
-        if (
-            len(set(package.required_skills)) != len(package.required_skills)
-            or len(set(package.review_roles)) != len(package.review_roles)
-        ):
+        if len(set(package.required_skills)) != len(package.required_skills) or len(
+            set(package.review_roles)
+        ) != len(package.review_roles):
             raise EngineeringError("invalid_package_capacity")
         _score(package)
         native = _validate_package(
@@ -466,10 +469,7 @@ def plan_engineering_work(
                 package.write_paths,
             )
         )
-        if any(
-            not path_is_within(path, envelope_scope)
-            for path in native.write_paths
-        ):
+        if any(not path_is_within(path, envelope_scope) for path in native.write_paths):
             raise EngineeringError("package_path_outside_envelope")
         normalized_packages.append((package, native))
         row = asdict(package)
@@ -540,8 +540,8 @@ def plan_engineering_work(
         reserved_by_worker: dict[str, int] = {}
         for row in capacity_frontier:
             worker_id = str(row["workerId"])
-            reserved_by_worker[worker_id] = (
-                reserved_by_worker.get(worker_id, 0) + int(row["capacityUnits"])
+            reserved_by_worker[worker_id] = reserved_by_worker.get(worker_id, 0) + int(
+                row["capacityUnits"]
             )
         worker_remaining = {
             row.worker_id: max(
@@ -765,10 +765,9 @@ def plan_engineering_work(
             (generation_id,),
         ).fetchone()
         if existing_plan is not None:
-            if (
-                str(existing_plan["semantic_digest"]) != generation_digest
-                or bytes(existing_plan["plan_json"]) != canonical_json(plan_record)
-            ):
+            if str(existing_plan["semantic_digest"]) != generation_digest or bytes(
+                existing_plan["plan_json"]
+            ) != canonical_json(plan_record):
                 raise EngineeringError("orchestration_generation_conflict")
         else:
             store.connection.execute(

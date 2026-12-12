@@ -19,9 +19,7 @@ from .evidence import SignatureTrustStore
 
 _SHA1 = re.compile(r"[0-9a-f]{40}\Z")
 _SHA256 = re.compile(r"[0-9a-f]{64}\Z")
-_ALLOWED_ALGORITHMS = frozenset(
-    {"ed25519", "ecdsa-p256-sha256", "rsa-pss-sha256"}
-)
+_ALLOWED_ALGORITHMS = frozenset({"ed25519", "ecdsa-p256-sha256", "rsa-pss-sha256"})
 DEFAULT_REQUIRED_ROLES = (
     "source_authority",
     "ci_executor",
@@ -44,7 +42,11 @@ def _identity(value: object, label: str) -> str:
 
 
 def _sha1(value: object, label: str) -> str:
-    if not isinstance(value, str) or value == "0" * 40 or _SHA1.fullmatch(value) is None:
+    if (
+        not isinstance(value, str)
+        or value == "0" * 40
+        or _SHA1.fullmatch(value) is None
+    ):
         raise EngineeringError(label)
     return value
 

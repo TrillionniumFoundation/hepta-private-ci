@@ -27,9 +27,7 @@ class TimePolicyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "signed_observation_from_future"):
             validate_signed_window(106, 200, 100, policy=ClockSkewPolicy(5))
         with self.assertRaisesRegex(ValueError, "signed_observation_outlives_owner"):
-            validate_signed_window(
-                100, 201, 100, owner_expires_unix_ns=200
-            )
+            validate_signed_window(100, 201, 100, owner_expires_unix_ns=200)
         self.assertEqual(FixedClock(11, 7).wall_time_ns(), 11)
 
 
@@ -57,9 +55,7 @@ class RegistrationRenewalTests(unittest.TestCase):
         )
         return replace(
             value,
-            signature=self.trust.sign(
-                value, value.issuer, value.signing_identity
-            ),
+            signature=self.trust.sign(value, value.issuer, value.signing_identity),
         )
 
     def renewal(
@@ -84,9 +80,7 @@ class RegistrationRenewalTests(unittest.TestCase):
         )
         return replace(
             value,
-            signature=self.trust.sign(
-                value, value.issuer, value.signing_identity
-            ),
+            signature=self.trust.sign(value, value.issuer, value.signing_identity),
         )
 
     def test_rotation_is_revision_bound_and_replay_stable(self):
@@ -107,12 +101,9 @@ class RegistrationRenewalTests(unittest.TestCase):
                     result,
                 )
                 row = store.connection.execute(
-                    "SELECT revision,worker_signing_identity "
-                    "FROM worker_registrations"
+                    "SELECT revision,worker_signing_identity FROM worker_registrations"
                 ).fetchone()
-                self.assertEqual(
-                    (int(row[0]), str(row[1])), (2, "worker-key-b")
-                )
+                self.assertEqual((int(row[0]), str(row[1])), (2, "worker-key-b"))
 
     def test_stale_predecessor_and_expiry_regression_reject(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -148,9 +139,7 @@ class CheckpointAndCapacityTests(unittest.TestCase):
                 self.assertIsInstance(checkpoint, AuditCheckpoint)
                 suffix = verify_audit_suffix(store, checkpoint)
                 self.assertEqual(suffix["verifiedSuffixEvents"], 0)
-                capacity = evaluate_store_capacity(
-                    store, StoreCapacityPolicy()
-                )
+                capacity = evaluate_store_capacity(store, StoreCapacityPolicy())
                 self.assertEqual(capacity["hardFailures"], ())
                 self.assertFalse(capacity["productionAccepted"])
 

@@ -43,13 +43,15 @@ class PublicApiCompatibilityTests(unittest.TestCase):
             for required, forbidden, allow_additional, error in cases:
                 with self.subTest(error=error, allow_additional=allow_additional):
                     path.write_text(
-                        json.dumps({
-                            "schema": "hepta.control-engineering-public-api.v1",
-                            "module": "control.engineering",
-                            "requiredExports": required,
-                            "forbiddenExports": forbidden,
-                            "allowAdditionalExports": allow_additional,
-                        }),
+                        json.dumps(
+                            {
+                                "schema": "hepta.control-engineering-public-api.v1",
+                                "module": "control.engineering",
+                                "requiredExports": required,
+                                "forbiddenExports": forbidden,
+                                "allowAdditionalExports": allow_additional,
+                            }
+                        ),
                         encoding="utf-8",
                     )
                     with self.assertRaisesRegex(ValueError, error):

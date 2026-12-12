@@ -117,7 +117,9 @@ def _now(value: int | None) -> int:
     return result
 
 
-def _validate_worker_observation(receipt: WorkerHeartbeatReceipt | WorkerResultReceipt) -> None:
+def _validate_worker_observation(
+    receipt: WorkerHeartbeatReceipt | WorkerResultReceipt,
+) -> None:
     # Python equality aliases bool/float to integer fences. Authenticate the
     # exact bounded wire scalars before comparing or persisting them.
     for value, label in (
@@ -126,11 +128,15 @@ def _validate_worker_observation(receipt: WorkerHeartbeatReceipt | WorkerResultR
         (receipt.claim_id, "claim_id"),
     ):
         checked_id(value, label)
-    if any(type(value) is not int or not 1 <= value <= 2**63 - 1
-           for value in (receipt.claim_fence, receipt.expected_revision)):
+    if any(
+        type(value) is not int or not 1 <= value <= 2**63 - 1
+        for value in (receipt.claim_fence, receipt.expected_revision)
+    ):
         raise EngineeringError("invalid_worker_observation_identity")
-    if any(type(value) is not int or not 0 <= value <= 2**63 - 1
-           for value in (receipt.observed_unix_ns, receipt.expires_unix_ns)):
+    if any(
+        type(value) is not int or not 0 <= value <= 2**63 - 1
+        for value in (receipt.observed_unix_ns, receipt.expires_unix_ns)
+    ):
         raise EngineeringError("invalid_time")
 
 
@@ -372,7 +378,9 @@ def _load_plan(store: EngineeringStore, generation_id: str) -> dict[str, object]
     if row is None:
         raise EngineeringError("orchestration_generation_unknown")
     plan = _decode_json(row["plan_json"], "orchestration_generation_invalid")
-    if not isinstance(plan, dict) or semantic_digest(plan) != str(row["semantic_digest"]):
+    if not isinstance(plan, dict) or semantic_digest(plan) != str(
+        row["semantic_digest"]
+    ):
         raise EngineeringError("orchestration_generation_invalid")
     return plan
 
@@ -401,11 +409,14 @@ def claim_assignment(
         assignments = plan.get("assignments")
         packages = plan.get("packages")
         workers = plan.get("workers")
-        if not all(isinstance(value, list) for value in (assignments, packages, workers)):
+        if not all(
+            isinstance(value, list) for value in (assignments, packages, workers)
+        ):
             raise EngineeringError("orchestration_generation_invalid")
         assignment = next(
             (
-                row for row in assignments
+                row
+                for row in assignments
                 if isinstance(row, dict) and row.get("package_id") == package_id
             ),
             None,
@@ -416,14 +427,16 @@ def claim_assignment(
             raise EngineeringError("assignment_worker_mismatch")
         package = next(
             (
-                row for row in packages
+                row
+                for row in packages
                 if isinstance(row, dict) and row.get("package_id") == package_id
             ),
             None,
         )
         plan_worker = next(
             (
-                row for row in workers
+                row
+                for row in workers
                 if isinstance(row, dict) and row.get("worker_id") == worker_id
             ),
             None,
@@ -470,10 +483,10 @@ def claim_assignment(
                 previous is None
                 or str(previous["worker_id"]) != worker_id
                 or str(previous["lease_id"]) != lease_id
-                or str(previous["state"]) not in {
-                    "claimed", "running", "result_submitted", "completed_observed"
-                }
-                or semantic_digest(replay_profile) != str(registration["profile_digest"])
+                or str(previous["state"])
+                not in {"claimed", "running", "result_submitted", "completed_observed"}
+                or semantic_digest(replay_profile)
+                != str(registration["profile_digest"])
             ):
                 raise EngineeringError("worker_profile_drift")
             worker_capacity_usage(store, worker_id)
@@ -553,8 +566,10 @@ def claim_assignment(
                 raise EngineeringError("orchestration_generation_invalid")
             active_package = next(
                 (
-                    row for row in active_packages
-                    if isinstance(row, dict) and row.get("package_id") == active["package_id"]
+                    row
+                    for row in active_packages
+                    if isinstance(row, dict)
+                    and row.get("package_id") == active["package_id"]
                 ),
                 None,
             )
@@ -709,7 +724,9 @@ def heartbeat_claim(
         raise EngineeringError("invalid_heartbeat_ttl")
     with store._transaction():
         now = _now(now_ns)
-        claim, registration, lease = _active_worker_and_claim(store, receipt.claim_id, now)
+        claim, registration, lease = _active_worker_and_claim(
+            store, receipt.claim_id, now
+        )
         if (
             receipt.worker_id != str(claim["worker_id"])
             or receipt.worker_signing_identity
@@ -822,7 +839,11 @@ def submit_worker_result(
         raise EngineeringError("worker_result_required")
     _validate_worker_observation(receipt)
     checked_sha256(receipt.result_digest, "result_digest")
-    if not isinstance(receipt.outcome, str) or receipt.outcome not in {"success", "infra_failure", "semantic_failure"}:
+    if not isinstance(receipt.outcome, str) or receipt.outcome not in {
+        "success",
+        "infra_failure",
+        "semantic_failure",
+    }:
         raise EngineeringError("invalid_worker_outcome")
     with store._transaction():
         now = _now(now_ns)
@@ -834,16 +855,26 @@ def submit_worker_result(
             raise EngineeringError("unknown_worker_claim")
         persisted_state = str(persisted["state"])
         receipt_digest = semantic_digest(asdict(receipt))
-        if persisted_state in {"result_submitted", "retryable", "failed", "completed_observed"}:
+        if persisted_state in {
+            "result_submitted",
+            "retryable",
+            "failed",
+            "completed_observed",
+        }:
             observed = store.connection.execute(
                 "SELECT receipt_digest FROM worker_result_observations WHERE claim_id=?",
                 (receipt.claim_id,),
             ).fetchone()
-            if observed is not None and str(observed["receipt_digest"]) == receipt_digest:
+            if (
+                observed is not None
+                and str(observed["receipt_digest"]) == receipt_digest
+            ):
                 return _claim(persisted)
             raise EngineeringError("worker_result_replay_conflict")
 
-        claim, registration, _lease = _active_worker_and_claim(store, receipt.claim_id, now)
+        claim, registration, _lease = _active_worker_and_claim(
+            store, receipt.claim_id, now
+        )
         if str(claim["state"]) != "running":
             raise EngineeringError("claim_not_running")
         if (
@@ -873,9 +904,7 @@ def submit_worker_result(
             failure = None
         elif receipt.outcome == "infra_failure":
             state = (
-                "retryable"
-                if int(claim["attempt"]) < MAX_CLAIM_ATTEMPTS
-                else "failed"
+                "retryable" if int(claim["attempt"]) < MAX_CLAIM_ATTEMPTS else "failed"
             )
             failure = "infrastructure"
         else:
@@ -948,9 +977,7 @@ def expire_stale_claims(
         ).fetchall()
         for row in rows:
             state = (
-                "retryable"
-                if int(row["attempt"]) < MAX_CLAIM_ATTEMPTS
-                else "failed"
+                "retryable" if int(row["attempt"]) < MAX_CLAIM_ATTEMPTS else "failed"
             )
             revision = int(row["revision"]) + 1
             store.connection.execute(
@@ -1226,4 +1253,6 @@ def worker_completion_observation_digest(
     ).fetchone()
     if row is None:
         raise EngineeringError("completion_observation_unknown")
-    return checked_sha256(str(row["completion_digest"]), "completion_observation_digest")
+    return checked_sha256(
+        str(row["completion_digest"]), "completion_observation_digest"
+    )

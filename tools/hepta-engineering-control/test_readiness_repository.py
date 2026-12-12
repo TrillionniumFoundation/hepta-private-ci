@@ -38,8 +38,10 @@ class ReadinessRepositoryTests(unittest.TestCase):
 
     def git(self, *args):
         return subprocess.run(
-            ["git", "-C", str(self.root), *args], check=True,
-            capture_output=True, text=True,
+            ["git", "-C", str(self.root), *args],
+            check=True,
+            capture_output=True,
+            text=True,
         ).stdout.strip()
 
     def test_repository_evidence_is_bound_to_committed_objects(self):
@@ -48,13 +50,20 @@ class ReadinessRepositoryTests(unittest.TestCase):
         )
         guide = self.root / "docs/modules/control.engineering/TECHNICAL.md"
         guide.write_text("uncommitted guide", encoding="utf-8")
-        self.assertEqual(before, readiness_manifest.capture_repository_evidence(
-            self.root, source_tree_sha1=self.tree
-        ))
+        self.assertEqual(
+            before,
+            readiness_manifest.capture_repository_evidence(
+                self.root, source_tree_sha1=self.tree
+            ),
+        )
         self.git("add", ".")
         self.git("commit", "-qm", "changed guide")
-        with self.assertRaisesRegex(EngineeringError, "readiness_source_tree_checkout_mismatch"):
-            readiness_manifest.capture_repository_evidence(self.root, source_tree_sha1=self.tree)
+        with self.assertRaisesRegex(
+            EngineeringError, "readiness_source_tree_checkout_mismatch"
+        ):
+            readiness_manifest.capture_repository_evidence(
+                self.root, source_tree_sha1=self.tree
+            )
 
     def test_cli_retains_non_authoritative_manifest_from_real_repository(self):
         fixture = fixture_module.CanonicalReadinessManifestTests()
@@ -64,15 +73,27 @@ class ReadinessRepositoryTests(unittest.TestCase):
         pair["pairDigest"] = fixture_module.digest(pair)
         arguments = []
         for name, value in (
-            ("pair", pair), ("jobs", fixture.jobs()),
-            ("runner-profile", fixture.runner()), ("artifact-hashes", fixture.artifacts()),
+            ("pair", pair),
+            ("jobs", fixture.jobs()),
+            ("runner-profile", fixture.runner()),
+            ("artifact-hashes", fixture.artifacts()),
         ):
             path = self.root / (name + ".json")
             path.write_text(json.dumps(value), encoding="utf-8")
             arguments.extend(("--" + name, str(path)))
         destination = self.root / "manifest.json"
-        arguments.extend(("--repository", str(self.root), "--output", str(destination),
-                          "--workflow-sha", fixture.workflow_sha, "--now-ns", str(fixture.now)))
+        arguments.extend(
+            (
+                "--repository",
+                str(self.root),
+                "--output",
+                str(destination),
+                "--workflow-sha",
+                fixture.workflow_sha,
+                "--now-ns",
+                str(fixture.now),
+            )
+        )
         for name in fixture.required_jobs:
             arguments.extend(("--required-job", name))
         with redirect_stdout(io.StringIO()):
@@ -83,7 +104,9 @@ class ReadinessRepositoryTests(unittest.TestCase):
         self.assertFalse(manifest["productionQualified"])
         self.assertFalse(manifest["runtimeAuthority"])
         readiness_manifest.verify_canonical_readiness_manifest(
-            manifest, now_ns=fixture.now, expected_required_job_names=fixture.required_jobs
+            manifest,
+            now_ns=fixture.now,
+            expected_required_job_names=fixture.required_jobs,
         )
 
     def test_oversized_evidence_file_is_rejected_before_json_decode(self):

@@ -81,8 +81,12 @@ def evaluate_database_capacity(
     database_bytes = page_count * page_size
     path = _database_path(store)
     wal_path = None if path is None else Path(str(path) + "-wal")
-    wal_bytes = wal_path.stat().st_size if wal_path is not None and wal_path.exists() else 0
-    audit_events = int(store.connection.execute("SELECT COUNT(*) FROM audit_events").fetchone()[0])
+    wal_bytes = (
+        wal_path.stat().st_size if wal_path is not None and wal_path.exists() else 0
+    )
+    audit_events = int(
+        store.connection.execute("SELECT COUNT(*) FROM audit_events").fetchone()[0]
+    )
     active_leases = int(
         store.connection.execute(
             "SELECT COUNT(*) FROM path_leases WHERE state='active'"
@@ -114,8 +118,12 @@ def evaluate_database_capacity(
         "active_claims": policy.maximum_active_claims,
         "active_reservations": policy.maximum_active_reservations,
     }
-    ratios = {name: _ratio(measurements[name], maximum) for name, maximum in maxima.items()}
-    exceeded = tuple(sorted(name for name in maxima if measurements[name] > maxima[name]))
+    ratios = {
+        name: _ratio(measurements[name], maximum) for name, maximum in maxima.items()
+    }
+    exceeded = tuple(
+        sorted(name for name in maxima if measurements[name] > maxima[name])
+    )
     maximum_utilization = max(ratios.values(), default=0)
     return DatabaseCapacityDecision(
         database_bytes,

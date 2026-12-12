@@ -48,13 +48,18 @@ class WorkerRegistrationRenewalDecision:
     receipt_digest: str
 
 
-def _profile(receipt: WorkerRegistrationRenewalReceipt) -> tuple[dict[str, object], tuple[str, ...], tuple[str, ...]]:
+def _profile(
+    receipt: WorkerRegistrationRenewalReceipt,
+) -> tuple[dict[str, object], tuple[str, ...], tuple[str, ...]]:
     checked_id(receipt.worker_id, "worker_id")
     checked_id(receipt.previous_signing_identity, "previous_signing_identity")
     if (
         not isinstance(receipt.previous_profile_digest, str)
         or len(receipt.previous_profile_digest) != 64
-        or any(character not in "0123456789abcdef" for character in receipt.previous_profile_digest)
+        or any(
+            character not in "0123456789abcdef"
+            for character in receipt.previous_profile_digest
+        )
     ):
         raise EngineeringError("invalid_previous_profile_digest")
     checked_id(receipt.worker_signing_identity, "worker_signing_identity")
@@ -74,7 +79,9 @@ def _profile(receipt: WorkerRegistrationRenewalReceipt) -> tuple[dict[str, objec
         or not 1 <= len(receipt.signature) <= 16384
     ):
         raise EngineeringError("invalid_worker_renewal")
-    skills = tuple(sorted(checked_id(value, "worker_skill") for value in receipt.skills))
+    skills = tuple(
+        sorted(checked_id(value, "worker_skill") for value in receipt.skills)
+    )
     paths = canonical_paths(receipt.allowed_paths)
     if not paths:
         raise EngineeringError("invalid_worker_renewal")
@@ -94,7 +101,9 @@ def _decode_tuple(value: object, code: str) -> tuple[str, ...]:
         parsed = json.loads(raw)
     except (TypeError, UnicodeDecodeError, json.JSONDecodeError):
         raise EngineeringError(code) from None
-    if not isinstance(parsed, list) or any(not isinstance(item, str) for item in parsed):
+    if not isinstance(parsed, list) or any(
+        not isinstance(item, str) for item in parsed
+    ):
         raise EngineeringError(code)
     return tuple(parsed)
 
@@ -122,9 +131,11 @@ def _renewal_replay_present(
         if (
             isinstance(payload, dict)
             and payload.get("workerId") == worker_id
-            and payload.get("renewalDigest", payload.get("receiptDigest")) == receipt_digest
+            and payload.get("renewalDigest", payload.get("receiptDigest"))
+            == receipt_digest
             and payload.get("profileDigest") == profile_digest
-            and payload.get("revision", payload.get("resultingRevision")) == expected_revision + 1
+            and payload.get("revision", payload.get("resultingRevision"))
+            == expected_revision + 1
         ):
             return True
     return False
@@ -145,8 +156,10 @@ def renew_worker_registration(
     if receipt.issuer != WORKER_IDENTITY_ISSUER:
         raise EngineeringError("worker_renewal_issuer_role")
     profile, skills, paths = _profile(receipt)
-    if any(type(value) is not int or not 0 <= value <= 2**63 - 1
-           for value in (receipt.observed_unix_ns, receipt.expires_unix_ns)):
+    if any(
+        type(value) is not int or not 0 <= value <= 2**63 - 1
+        for value in (receipt.observed_unix_ns, receipt.expires_unix_ns)
+    ):
         raise EngineeringError("invalid_time")
     if receipt.expires_unix_ns <= receipt.observed_unix_ns:
         raise EngineeringError("worker_renewal_validity_window")
@@ -173,23 +186,33 @@ def renew_worker_registration(
         if str(row["state"]) != "active":
             raise EngineeringError("worker_not_active")
         if _renewal_replay_present(
-            store, receipt.worker_id, receipt_digest,
-            receipt.expected_revision, target_profile_digest,
+            store,
+            receipt.worker_id,
+            receipt_digest,
+            receipt.expected_revision,
+            target_profile_digest,
         ):
             return WorkerRegistrationRenewalDecision(
-                receipt.worker_id, target_profile_digest,
+                receipt.worker_id,
+                target_profile_digest,
                 receipt.expected_revision + 1,
                 receipt.worker_signing_identity != receipt.previous_signing_identity,
-                True, receipt_digest,
+                True,
+                receipt_digest,
             )
         validate_signed_window(
-            receipt.observed_unix_ns, receipt.expires_unix_ns,
-            now_ns=now_ns, policy=clock_policy, label="worker_renewal",
+            receipt.observed_unix_ns,
+            receipt.expires_unix_ns,
+            now_ns=now_ns,
+            policy=clock_policy,
+            label="worker_renewal",
         )
         current_revision = int(row["revision"])
         current_profile_digest = str(row["profile_digest"])
         current_identity = str(row["worker_signing_identity"])
-        current_skills = _decode_tuple(row["skills_json"], "worker_registration_invalid")
+        current_skills = _decode_tuple(
+            row["skills_json"], "worker_registration_invalid"
+        )
         current_paths = _decode_tuple(
             row["allowed_paths_json"], "worker_registration_invalid"
         )

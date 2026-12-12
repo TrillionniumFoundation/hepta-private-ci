@@ -4,6 +4,7 @@ A checkpoint supplied by a caller must come from its trusted retention boundary.
 Neither this module nor an unsigned continuation authenticates an external caller.
 Suffix verification proves audit history, not current owner-state equivalence.
 """
+
 from __future__ import annotations
 
 from contextlib import contextmanager
@@ -125,8 +126,10 @@ def create_audit_checkpoint(
         store.verify_audit_chain()
         anchor = store.audit_anchor()
         return AuditCheckpoint(
-            int(anchor["sequence"]), str(anchor["eventDigest"]),
-            store_snapshot_digest(store), now,
+            int(anchor["sequence"]),
+            str(anchor["eventDigest"]),
+            store_snapshot_digest(store),
+            now,
         )
 
 
@@ -138,7 +141,9 @@ def _verify_page(
     *,
     require_complete: bool,
 ) -> AuditSuffixPage:
-    if not isinstance(store, EngineeringStore) or not isinstance(checkpoint, AuditCheckpoint):
+    if not isinstance(store, EngineeringStore) or not isinstance(
+        checkpoint, AuditCheckpoint
+    ):
         raise EngineeringError("audit_checkpoint_required")
     if not isinstance(budget, AuditVerificationBudget):
         raise EngineeringError("invalid_audit_verification_budget")
@@ -162,7 +167,11 @@ def _verify_page(
                 "AND length(CAST(event_digest AS BLOB))=64 THEN event_digest END "
                 "FROM audit_events ORDER BY sequence DESC LIMIT 1"
             ).fetchone()
-            through = AuditReadCut(0, ZERO_DIGEST) if last is None else AuditReadCut(last[0], last[1])
+            through = (
+                AuditReadCut(0, ZERO_DIGEST)
+                if last is None
+                else AuditReadCut(last[0], last[1])
+            )
         _require_anchor(connection, through.sequence, through.event_digest)
         if through.sequence < checkpoint.sequence:
             raise EngineeringError("audit_read_cut_before_checkpoint")
@@ -185,13 +194,18 @@ def _verify_page(
             raise EngineeringError("audit_suffix_event_budget_exceeded")
         admitted: list[int] = []
         payload_bytes = 0
-        for row in metadata[:budget.maximum_events]:
-            sequence, size, type_size, id_size, previous_size, digest_size, shape_ok = row
+        for row in metadata[: budget.maximum_events]:
+            sequence, size, type_size, id_size, previous_size, digest_size, shape_ok = (
+                row
+            )
             if sequence != checkpoint.sequence + len(admitted) + 1:
                 raise EngineeringError("audit_chain_sequence_gap")
             if (
-                shape_ok != 1 or type(size) is not int or size < 0
-                or type(type_size) is not int or not 1 <= type_size <= 128
+                shape_ok != 1
+                or type(size) is not int
+                or size < 0
+                or type(type_size) is not int
+                or not 1 <= type_size <= 128
                 or (id_size, previous_size, digest_size) != (32, 64, 64)
             ):
                 raise EngineeringError("audit_chain_metadata_invalid")
@@ -206,11 +220,15 @@ def _verify_page(
         # Fetch only the admitted interval, after both budgets pass. Stream a
         # single indexed query instead of issuing one query per event. Byte
         # lengths above include embedded NULs; SQLite length(TEXT) would not.
-        events = connection.execute(
-            "SELECT * FROM audit_events WHERE sequence>? AND sequence<=? "
-            "ORDER BY sequence LIMIT ?",
-            (checkpoint.sequence, admitted[-1], len(admitted)),
-        ) if admitted else ()
+        events = (
+            connection.execute(
+                "SELECT * FROM audit_events WHERE sequence>? AND sequence<=? "
+                "ORDER BY sequence LIMIT ?",
+                (checkpoint.sequence, admitted[-1], len(admitted)),
+            )
+            if admitted
+            else ()
+        )
         for event in events:
             previous = _verify_audit_event(event, previous, latest + 1)
             latest = event["sequence"]
@@ -224,10 +242,18 @@ def _verify_page(
         if require_complete and not complete:
             raise EngineeringError("audit_suffix_event_budget_exceeded")
         return AuditSuffixPage(
-            semantic_digest(asdict(checkpoint)), checkpoint.sequence,
-            AuditCheckpoint(latest, previous, checkpoint.owner_snapshot_digest,
-                            checkpoint.created_unix_ns),
-            through, len(admitted), payload_bytes, complete,
+            semantic_digest(asdict(checkpoint)),
+            checkpoint.sequence,
+            AuditCheckpoint(
+                latest,
+                previous,
+                checkpoint.owner_snapshot_digest,
+                checkpoint.created_unix_ns,
+            ),
+            through,
+            len(admitted),
+            payload_bytes,
+            complete,
         )
 
 

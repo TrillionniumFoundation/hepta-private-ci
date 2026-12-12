@@ -100,10 +100,13 @@ class RecoveryPublicationTests(unittest.TestCase):
             Path(target).write_bytes(b"concurrent backup")
             return real_link(source, target)
 
-        with patch(
-            "control_engineering_v2.recovery_rehearsal.os.link",
-            side_effect=publish_other_backup,
-        ), self.assertRaisesRegex(ValueError, "recovery_rehearsal_backup_exists"):
+        with (
+            patch(
+                "control_engineering_v2.recovery_rehearsal.os.link",
+                side_effect=publish_other_backup,
+            ),
+            self.assertRaisesRegex(ValueError, "recovery_rehearsal_backup_exists"),
+        ):
             self.run_rehearsal()
         self.assertEqual(self.backup.read_bytes(), b"concurrent backup")
         self.assertEqual(list(self.root.glob("*.partial")), [])
@@ -120,10 +123,13 @@ class RecoveryPublicationTests(unittest.TestCase):
         self.assertFalse(missing.exists())
 
     def test_mismatched_restored_snapshot_is_not_published(self):
-        with patch(
-            "control_engineering_v2.recovery_rehearsal.store_snapshot_digest",
-            side_effect=["a" * 64, "b" * 64],
-        ), self.assertRaisesRegex(ValueError, "recovery_rehearsal_mismatch"):
+        with (
+            patch(
+                "control_engineering_v2.recovery_rehearsal.store_snapshot_digest",
+                side_effect=["a" * 64, "b" * 64],
+            ),
+            self.assertRaisesRegex(ValueError, "recovery_rehearsal_mismatch"),
+        ):
             self.run_rehearsal()
         self.assertFalse(self.backup.exists())
         self.assertEqual(list(self.root.glob("*.partial")), [])

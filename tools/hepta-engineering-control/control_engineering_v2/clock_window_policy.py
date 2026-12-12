@@ -50,11 +50,9 @@ class ClockWindowDecision:
 
 
 class EngineeringClock(Protocol):
-    def wall_time_ns(self) -> int:
-        ...
+    def wall_time_ns(self) -> int: ...
 
-    def monotonic_ns(self) -> int:
-        ...
+    def monotonic_ns(self) -> int: ...
 
 
 class SystemEngineeringClock:

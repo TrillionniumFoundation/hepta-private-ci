@@ -16,7 +16,9 @@ class CandidateElapsedBudgetTests(unittest.TestCase):
     _git = fixtures.CandidateSandboxFixture._git
 
     def inputs(self):
-        envelope = replace(fixtures.CandidateSandboxFixture.envelope(self), wall_time_seconds=1)
+        envelope = replace(
+            fixtures.CandidateSandboxFixture.envelope(self), wall_time_seconds=1
+        )
         value = candidate.generate_candidates(envelope, ())[0]
         return envelope, value
 
@@ -43,7 +45,9 @@ class CandidateElapsedBudgetTests(unittest.TestCase):
             patch.object(candidate, "_materialize_exact_tree") as materialize,
             patch.object(candidate, "_run_bounded") as run,
         ):
-            with self.assertRaisesRegex(EngineeringError, "sandbox_time_budget_exceeded"):
+            with self.assertRaisesRegex(
+                EngineeringError, "sandbox_time_budget_exceeded"
+            ):
                 self.execute(envelope, value)
         self.assertEqual(timeouts, [1.0, 0.75, 0.5, 0.25])
         materialize.assert_not_called()
@@ -67,7 +71,9 @@ class CandidateElapsedBudgetTests(unittest.TestCase):
             patch.object(candidate.time, "monotonic_ns", side_effect=lambda: now[0]),
             patch.object(candidate, "_git", side_effect=final_source_elapsed),
         ):
-            with self.assertRaisesRegex(EngineeringError, "sandbox_time_budget_exceeded"):
+            with self.assertRaisesRegex(
+                EngineeringError, "sandbox_time_budget_exceeded"
+            ):
                 self.execute(envelope, value)
         self.assertEqual(tree_reads[0], 2)
 
@@ -86,7 +92,9 @@ class CandidateElapsedBudgetTests(unittest.TestCase):
             patch.object(candidate.time, "monotonic_ns", side_effect=lambda: now[0]),
             patch.object(candidate, "semantic_digest", side_effect=receipt_elapsed),
         ):
-            with self.assertRaisesRegex(EngineeringError, "sandbox_time_budget_exceeded"):
+            with self.assertRaisesRegex(
+                EngineeringError, "sandbox_time_budget_exceeded"
+            ):
                 self.execute(envelope, value)
 
     def test_real_temporary_directory_cleanup_is_inside_elapsed_boundary(self):
@@ -105,7 +113,9 @@ class CandidateElapsedBudgetTests(unittest.TestCase):
             patch.object(candidate.time, "monotonic_ns", side_effect=lambda: now[0]),
             patch.object(candidate.tempfile, "TemporaryDirectory", ElapsedCleanup),
         ):
-            with self.assertRaisesRegex(EngineeringError, "sandbox_time_budget_exceeded"):
+            with self.assertRaisesRegex(
+                EngineeringError, "sandbox_time_budget_exceeded"
+            ):
                 self.execute(envelope, value)
         self.assertEqual(len(removed), 1)
         self.assertTrue(all(not candidate.Path(path).exists() for path in removed))

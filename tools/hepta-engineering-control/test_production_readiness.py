@@ -120,9 +120,13 @@ class ProductionReadinessTests(unittest.TestCase):
         self.assertTrue(decision.production_implementation_ready)
         self.assertFalse(decision.deployment_readiness_ready)
         self.assertIn("distributed_fencing_not_verified", decision.deployment_blockers)
-        self.assertIn("external_audit_anchor_not_verified", decision.deployment_blockers)
+        self.assertIn(
+            "external_audit_anchor_not_verified", decision.deployment_blockers
+        )
 
-    def test_orchestration_sandbox_and_mutation_testing_gate_implementation(self) -> None:
+    def test_orchestration_sandbox_and_mutation_testing_gate_implementation(
+        self,
+    ) -> None:
         facts = replace(
             self.facts(),
             source_product_receipt_digest="",
@@ -133,7 +137,9 @@ class ProductionReadinessTests(unittest.TestCase):
         )
         decision = evaluate_production_readiness(facts)
         self.assertFalse(decision.production_implementation_ready)
-        self.assertIn("source_product_receipt_invalid", decision.implementation_blockers)
+        self.assertIn(
+            "source_product_receipt_invalid", decision.implementation_blockers
+        )
         self.assertIn("merge_product_receipt_invalid", decision.implementation_blockers)
         self.assertIn(
             "orchestration_product_receipt_invalid", decision.implementation_blockers
@@ -176,7 +182,9 @@ class ProductionReadinessTests(unittest.TestCase):
         )
         decision = evaluate_production_readiness(facts)
         self.assertFalse(decision.production_implementation_ready)
-        self.assertIn("candidate_evidence_not_verified", decision.implementation_blockers)
+        self.assertIn(
+            "candidate_evidence_not_verified", decision.implementation_blockers
+        )
         self.assertIn("exact_source_ci_not_passed", decision.implementation_blockers)
         self.assertIn("product_tests_not_passed", decision.implementation_blockers)
         self.assertIn("authority_delta", decision.implementation_blockers)
@@ -202,31 +210,55 @@ class ProductionReadinessTests(unittest.TestCase):
         )
         self.assertIn("deployment_target_invalid", decision.deployment_blockers)
 
-    def test_each_implementation_fact_loss_blocks_deployment_without_authority(self) -> None:
+    def test_each_implementation_fact_loss_blocks_deployment_without_authority(
+        self,
+    ) -> None:
         for field, value, blocker in (
             ("repository_full_name", "other/repository", "repository_mismatch"),
             ("expected_repository_full_name", "", "repository_identity_invalid"),
             ("native_symbol_mapping_verified", 1, "native_symbol_mapping_not_verified"),
             ("synthetic_merge_ci_passed", "true", "synthetic_merge_ci_not_passed"),
             ("product_test_receipt_digest", "0" * 64, "product_test_receipt_invalid"),
-            ("source_product_receipt_digest", "0" * 64, "source_product_receipt_invalid"),
-            ("sandbox_controller_receipt_digest", "0" * 64, "sandbox_controller_receipt_invalid"),
-            ("generated_test_mutation_receipt_digest", "0" * 64, "generated_test_mutation_receipt_invalid"),
+            (
+                "source_product_receipt_digest",
+                "0" * 64,
+                "source_product_receipt_invalid",
+            ),
+            (
+                "sandbox_controller_receipt_digest",
+                "0" * 64,
+                "sandbox_controller_receipt_invalid",
+            ),
+            (
+                "generated_test_mutation_receipt_digest",
+                "0" * 64,
+                "generated_test_mutation_receipt_invalid",
+            ),
             ("authority_delta", 0, "authority_delta"),
         ):
             with self.subTest(field=field):
-                decision = evaluate_production_readiness(replace(self.facts(), **{field: value}))
+                decision = evaluate_production_readiness(
+                    replace(self.facts(), **{field: value})
+                )
                 self.assertFalse(decision.production_implementation_ready)
                 self.assertFalse(decision.deployment_readiness_ready)
                 self.assertIn(blocker, decision.implementation_blockers)
                 self.assertIn(blocker, decision.deployment_blockers)
-                self.assertFalse(any((
-                    decision.runtime_authority, decision.merge_authority,
-                    decision.activation_authority, decision.promotion_authority,
-                    decision.release_authority,
-                )))
+                self.assertFalse(
+                    any(
+                        (
+                            decision.runtime_authority,
+                            decision.merge_authority,
+                            decision.activation_authority,
+                            decision.promotion_authority,
+                            decision.release_authority,
+                        )
+                    )
+                )
 
-    def test_invalid_rollout_receipts_only_block_deployment_and_bind_new_decision(self) -> None:
+    def test_invalid_rollout_receipts_only_block_deployment_and_bind_new_decision(
+        self,
+    ) -> None:
         original = evaluate_production_readiness(self.facts())
         for field, value, blocker in (
             ("generator_identity", "", "generator_identity_missing"),
@@ -234,21 +266,37 @@ class ProductionReadinessTests(unittest.TestCase):
             ("review_receipt_digest", "0" * 64, "review_receipt_invalid"),
             ("handoff_receipt_digest", "0" * 64, "handoff_receipt_invalid"),
             ("key_custody_receipt_digest", "0" * 64, "key_custody_receipt_invalid"),
-            ("strong_sandbox_receipt_digest", "0" * 64, "strong_sandbox_receipt_invalid"),
+            (
+                "strong_sandbox_receipt_digest",
+                "0" * 64,
+                "strong_sandbox_receipt_invalid",
+            ),
             ("deployment_receipt_digest", "0" * 64, "deployment_receipt_invalid"),
             ("rollback_receipt_digest", "0" * 64, "rollback_receipt_invalid"),
-            ("distributed_fencing_receipt_digest", "0" * 64, "distributed_fencing_receipt_invalid"),
-            ("external_audit_anchor_receipt_digest", "0" * 64, "external_audit_anchor_receipt_invalid"),
+            (
+                "distributed_fencing_receipt_digest",
+                "0" * 64,
+                "distributed_fencing_receipt_invalid",
+            ),
+            (
+                "external_audit_anchor_receipt_digest",
+                "0" * 64,
+                "external_audit_anchor_receipt_invalid",
+            ),
         ):
             with self.subTest(field=field):
-                decision = evaluate_production_readiness(replace(self.facts(), **{field: value}))
+                decision = evaluate_production_readiness(
+                    replace(self.facts(), **{field: value})
+                )
                 self.assertTrue(decision.production_implementation_ready)
                 self.assertFalse(decision.deployment_readiness_ready)
                 self.assertIn(blocker, decision.deployment_blockers)
                 self.assertNotEqual(decision.evidence_digest, original.evidence_digest)
                 self.assertFalse(decision.release_authority)
 
-    def test_numeric_or_text_rollout_claims_cannot_stand_in_for_verified_true(self) -> None:
+    def test_numeric_or_text_rollout_claims_cannot_stand_in_for_verified_true(
+        self,
+    ) -> None:
         for field, blocker in (
             ("independent_review_accepted", "independent_review_not_accepted"),
             ("authorized_handoff", "authorized_handoff_missing"),
@@ -261,7 +309,9 @@ class ProductionReadinessTests(unittest.TestCase):
         ):
             for value in (1, "true"):
                 with self.subTest(field=field, value=value):
-                    decision = evaluate_production_readiness(replace(self.facts(), **{field: value}))
+                    decision = evaluate_production_readiness(
+                        replace(self.facts(), **{field: value})
+                    )
                     self.assertTrue(decision.production_implementation_ready)
                     self.assertFalse(decision.deployment_readiness_ready)
                     self.assertIn(blocker, decision.deployment_blockers)

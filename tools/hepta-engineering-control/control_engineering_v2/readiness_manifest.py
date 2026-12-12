@@ -67,7 +67,11 @@ def _identity(value: object, label: str) -> str:
 
 
 def _sha1(value: object, label: str) -> str:
-    if not isinstance(value, str) or value == "0" * 40 or _SHA1.fullmatch(value) is None:
+    if (
+        not isinstance(value, str)
+        or value == "0" * 40
+        or _SHA1.fullmatch(value) is None
+    ):
         raise EngineeringError(label)
     return value
 
@@ -230,10 +234,7 @@ def _jobs(
     rows = document.get("jobs")
     if not isinstance(rows, list) or len(rows) > MAX_JOBS:
         raise EngineeringError("readiness_jobs_shape")
-    if (
-        not required_job_names
-        or len(required_job_names) > MAX_REQUIRED_JOBS
-    ):
+    if not required_job_names or len(required_job_names) > MAX_REQUIRED_JOBS:
         raise EngineeringError("readiness_required_jobs")
     for name in required_job_names:
         _identity(name, "readiness_required_job_name")
@@ -310,7 +311,9 @@ def _runner_profile(value: Mapping[str, object]) -> dict[str, object]:
     return result
 
 
-def _repository_evidence(value: Mapping[str, object], pair: Mapping[str, object]) -> dict[str, object]:
+def _repository_evidence(
+    value: Mapping[str, object], pair: Mapping[str, object]
+) -> dict[str, object]:
     result = dict(value)
     schema_version = result.get("schemaVersion")
     if type(schema_version) is not int or schema_version < 1:
@@ -534,7 +537,9 @@ def build_canonical_readiness_manifest(
 
 
 def verify_canonical_readiness_manifest(
-    value: Mapping[str, object], *, now_ns: int | None = None,
+    value: Mapping[str, object],
+    *,
+    now_ns: int | None = None,
     expected_required_job_names: Sequence[str] | None = None,
 ) -> str:
     """Check retained projection consistency and expiry, not external authenticity.
@@ -570,14 +575,21 @@ def verify_canonical_readiness_manifest(
     jobs = value.get("job_ids")
     checks = value.get("required_check_results")
     if (
-        not isinstance(names, list) or not names or len(names) > MAX_REQUIRED_JOBS
+        not isinstance(names, list)
+        or not names
+        or len(names) > MAX_REQUIRED_JOBS
         or any(not isinstance(name, str) for name in names)
         or len(set(names)) != len(names)
-        or not isinstance(jobs, Mapping) or not isinstance(checks, Mapping)
-        or set(checks) != set(names) or not set(jobs).issubset(names)
+        or not isinstance(jobs, Mapping)
+        or not isinstance(checks, Mapping)
+        or set(checks) != set(names)
+        or not set(jobs).issubset(names)
     ):
         raise EngineeringError("readiness_manifest_required_jobs")
-    if expected_required_job_names is not None and list(expected_required_job_names) != names:
+    if (
+        expected_required_job_names is not None
+        and list(expected_required_job_names) != names
+    ):
         raise EngineeringError("readiness_manifest_job_policy_mismatch")
     rows = []
     for name in names:
@@ -589,17 +601,32 @@ def verify_canonical_readiness_manifest(
             continue
         if not isinstance(row, Mapping):
             raise EngineeringError("readiness_manifest_job_projection")
-        rows.append({"name": name, "id": row.get("jobId"),
-                     "status": row.get("status"), "conclusion": row.get("conclusion")})
+        rows.append(
+            {
+                "name": name,
+                "id": row.get("jobId"),
+                "status": row.get("status"),
+                "conclusion": row.get("conclusion"),
+            }
+        )
     _, job_blockers = _jobs(
-        {"runId": value.get("workflow_run_id"), "runAttempt": value.get("attempt_id"),
-         "workflowSha": value.get("workflow_sha"), "jobs": rows},
-        pair={"runId": value.get("workflow_run_id"), "runAttempt": value.get("attempt_id")},
+        {
+            "runId": value.get("workflow_run_id"),
+            "runAttempt": value.get("attempt_id"),
+            "workflowSha": value.get("workflow_sha"),
+            "jobs": rows,
+        },
+        pair={
+            "runId": value.get("workflow_run_id"),
+            "runAttempt": value.get("attempt_id"),
+        },
         workflow_sha=_sha1(value.get("workflow_sha"), "readiness_workflow_sha"),
         required_job_names=names,
     )
     blockers = value.get("blockers")
-    if not isinstance(blockers, list) or any(not isinstance(row, str) for row in blockers):
+    if not isinstance(blockers, list) or any(
+        not isinstance(row, str) for row in blockers
+    ):
         raise EngineeringError("readiness_manifest_blockers")
     for field in ("internalEvidenceReady", "mergeReady", "productionQualified"):
         if type(value.get(field)) is not bool:
@@ -621,15 +648,16 @@ def verify_canonical_readiness_manifest(
     if exceptions:
         expected_job_blockers.add("exception_records_present")
     observed_job_blockers = {
-        row for row in blockers
+        row
+        for row in blockers
         if row.startswith("required_job_") or row == "exception_records_present"
     }
-    if observed_job_blockers != expected_job_blockers or internal_ready != (not expected_job_blockers):
+    if observed_job_blockers != expected_job_blockers or internal_ready != (
+        not expected_job_blockers
+    ):
         raise EngineeringError("readiness_manifest_internal_projection")
     expected_merge = (
-        internal_ready
-        and "independent_review" in external
-        and not exceptions
+        internal_ready and "independent_review" in external and not exceptions
     )
     if merge_ready != expected_merge:
         raise EngineeringError("readiness_manifest_merge_projection")
@@ -659,7 +687,9 @@ def _hash_paths(root: Path, paths: Sequence[str]) -> str:
     return hashlib.sha256(output.encode("utf-8")).hexdigest()
 
 
-def capture_repository_evidence(root: Path, *, source_tree_sha1: str) -> dict[str, object]:
+def capture_repository_evidence(
+    root: Path, *, source_tree_sha1: str
+) -> dict[str, object]:
     root = root.resolve()
     source_tree_sha1 = _sha1(source_tree_sha1, "readiness_source_tree_sha1")
     observed_tree = run_git(root, "rev-parse", "HEAD^{tree}")
@@ -676,7 +706,10 @@ def capture_repository_evidence(root: Path, *, source_tree_sha1: str) -> dict[st
         ),
         "testSetHash": _hash_paths(
             root,
-            ["tools/hepta-engineering-control", ".github/workflows/hepta-consolidated-source.yml"],
+            [
+                "tools/hepta-engineering-control",
+                ".github/workflows/hepta-consolidated-source.yml",
+            ],
         ),
         "implementationMapHash": _hash_paths(
             root,
@@ -688,7 +721,10 @@ def capture_repository_evidence(root: Path, *, source_tree_sha1: str) -> dict[st
         ),
         "documentationHash": _hash_paths(
             root,
-            ["docs/modules/control.engineering", "tools/hepta-engineering-control/INTEGRATION_HANDOFF.md"],
+            [
+                "docs/modules/control.engineering",
+                "tools/hepta-engineering-control/INTEGRATION_HANDOFF.md",
+            ],
         ),
         "qualificationProfileHash": _hash_paths(
             root,

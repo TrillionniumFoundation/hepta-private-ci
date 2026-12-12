@@ -244,6 +244,7 @@ class CandidateSandboxStrongIsolation(unittest.TestCase):
     def setUp(self) -> None:
         CandidateSandboxFixture.setUp(self)
         from control_engineering_v2.candidate import _admit_bubblewrap
+
         workspace = Path(self.temporary.name) / "probe"
         workspace.mkdir()
         try:
@@ -251,13 +252,17 @@ class CandidateSandboxStrongIsolation(unittest.TestCase):
         except EngineeringError:
             if os.environ.get("HEPTA_REQUIRE_STRONG_SANDBOX") == "1":
                 raise
-            self.skipTest("host cannot admit Bubblewrap isolation; strict CI sets HEPTA_REQUIRE_STRONG_SANDBOX=1")
+            self.skipTest(
+                "host cannot admit Bubblewrap isolation; strict CI sets HEPTA_REQUIRE_STRONG_SANDBOX=1"
+            )
 
     @staticmethod
     def success_check(source: str = "print('ok')") -> tuple[str, ...]:
         return ("/usr/bin/python3", "-I", "-c", source)
 
-    def test_strong_boundary_hides_source_git_and_rejects_workspace_writes(self) -> None:
+    def test_strong_boundary_hides_source_git_and_rejects_workspace_writes(
+        self,
+    ) -> None:
         envelope = self.envelope(strong=True)
         candidate = generate_candidates(envelope, ())[0]
         source_root = str(self.root)

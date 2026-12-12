@@ -90,7 +90,9 @@ class ControlCapacityDecision:
     release_authority: bool = False
 
 
-def _count(store: EngineeringStore, query: str, parameters: tuple[object, ...] = ()) -> int:
+def _count(
+    store: EngineeringStore, query: str, parameters: tuple[object, ...] = ()
+) -> int:
     return int(store.connection.execute(query, parameters).fetchone()[0])
 
 
@@ -127,9 +129,9 @@ def measure_control_capacity(
             wal_bytes = 0
     # Logical pages include this transaction's uncommitted growth. File and WAL
     # sizes remain separately sampled physical observations, not an atomic cut.
-    logical_bytes = int(store.connection.execute("PRAGMA page_count").fetchone()[0]) * int(
-        store.connection.execute("PRAGMA page_size").fetchone()[0]
-    )
+    logical_bytes = int(
+        store.connection.execute("PRAGMA page_count").fetchone()[0]
+    ) * int(store.connection.execute("PRAGMA page_size").fetchone()[0])
     database_bytes = max(database_bytes, logical_bytes)
     return ControlCapacityMeasurement(
         observed_unix_ns=now,
@@ -138,8 +140,7 @@ def measure_control_capacity(
         audit_events=_count(store, "SELECT COUNT(*) FROM audit_events"),
         active_claims=_count(
             store,
-            "SELECT COUNT(*) FROM worker_claims "
-            "WHERE state IN ('claimed','running')",
+            "SELECT COUNT(*) FROM worker_claims WHERE state IN ('claimed','running')",
         ),
         awaiting_completion_claims=_count(
             store,
@@ -205,8 +206,12 @@ def evaluate_control_capacity(
             policy.hard_active_leases,
         ),
     )
-    migration = tuple(label for label, value, threshold, _hard in metrics if value >= threshold)
-    hard = tuple(label for label, value, _migration, threshold in metrics if value >= threshold)
+    migration = tuple(
+        label for label, value, threshold, _hard in metrics if value >= threshold
+    )
+    hard = tuple(
+        label for label, value, _migration, threshold in metrics if value >= threshold
+    )
     state = "hard_limit" if hard else ("migration_due" if migration else "healthy")
     digest = semantic_digest(
         {

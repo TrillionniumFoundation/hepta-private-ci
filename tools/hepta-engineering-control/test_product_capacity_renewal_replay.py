@@ -22,18 +22,27 @@ class ProductCapacityRenewalReplayTests(unittest.TestCase):
             "SELECT revision,profile_digest FROM worker_registrations WHERE worker_id='worker'"
         ).fetchone()
         receipt = WorkerRegistrationRenewalReceipt(
-            "worker", int(row["revision"]), str(row["profile_digest"]), "worker-key",
-            fixture.profile.skills if skills is None else skills, capacity,
+            "worker",
+            int(row["revision"]),
+            str(row["profile_digest"]),
+            "worker-key",
+            fixture.profile.skills if skills is None else skills,
+            capacity,
             fixture.profile.allowed_paths if paths is None else paths,
-            "engineering_worker_identity", "identity-key",
+            "engineering_worker_identity",
+            "identity-key",
             fixture.now + 3 if observed is None else observed,
             fixture.envelope.expires_unix_ns if expires is None else expires,
         )
         receipt = replace(
             receipt,
-            signature=fixture.trust.sign(receipt, receipt.issuer, receipt.signing_identity),
+            signature=fixture.trust.sign(
+                receipt, receipt.issuer, receipt.signing_identity
+            ),
         )
-        return fixture.product.renew_worker_registration(receipt, now_ns=receipt.observed_unix_ns)
+        return fixture.product.renew_worker_registration(
+            receipt, now_ns=receipt.observed_unix_ns
+        )
 
     def test_live_claim_ack_survives_capacity_increase_decrease_and_reopen(self):
         fixture = self.fixture
@@ -46,7 +55,10 @@ class ProductCapacityRenewalReplayTests(unittest.TestCase):
             self.assertEqual(fixture.claim(plan, now=observed + 1), claim)
             self.assertEqual(fixture.product.audit_anchor(), anchor)
             usage = fixture.product.worker_capacity("worker")
-            self.assertEqual((usage.capacity_units, usage.reserved_units, usage.active_claims), (capacity, 1, 1))
+            self.assertEqual(
+                (usage.capacity_units, usage.reserved_units, usage.active_claims),
+                (capacity, 1, 1),
+            )
         fixture.product.close()
         fixture.product = fixture.open_product(fixture.now + 7)
         anchor = fixture.product.audit_anchor()
@@ -76,11 +88,15 @@ class ProductCapacityRenewalReplayTests(unittest.TestCase):
         first_claim = fixture.claim(first)
         fixture.claim(second)
         anchor = fixture.product.audit_anchor()
-        with self.assertRaisesRegex(EngineeringError, "worker_registration_capacity_below_reserved"):
+        with self.assertRaisesRegex(
+            EngineeringError, "worker_registration_capacity_below_reserved"
+        ):
             self.renew(1)
         self.assertEqual(fixture.product.audit_anchor(), anchor)
         usage = fixture.product.worker_capacity("worker")
-        self.assertEqual((usage.capacity_units, usage.reserved_units, usage.active_claims), (4, 2, 2))
+        self.assertEqual(
+            (usage.capacity_units, usage.reserved_units, usage.active_claims), (4, 2, 2)
+        )
         self.assertEqual(fixture.claim(first, now=fixture.now + 4), first_claim)
 
     def test_running_and_submitted_claim_ack_retains_current_committed_result(self):
@@ -89,20 +105,38 @@ class ProductCapacityRenewalReplayTests(unittest.TestCase):
         fixture.lease()
         claim = fixture.claim(plan)
         heartbeat = WorkerHeartbeatReceipt(
-            "worker", "worker-key", claim.claim_id, claim.claim_fence, claim.revision,
-            fixture.now + 3, fixture.now + 1000,
+            "worker",
+            "worker-key",
+            claim.claim_id,
+            claim.claim_fence,
+            claim.revision,
+            fixture.now + 3,
+            fixture.now + 1000,
         )
-        heartbeat = replace(heartbeat, signature=fixture.trust.sign(heartbeat, "worker", "worker-key"))
-        running = fixture.product.heartbeat(heartbeat, heartbeat_ttl_ns=100, now_ns=fixture.now + 3)
+        heartbeat = replace(
+            heartbeat, signature=fixture.trust.sign(heartbeat, "worker", "worker-key")
+        )
+        running = fixture.product.heartbeat(
+            heartbeat, heartbeat_ttl_ns=100, now_ns=fixture.now + 3
+        )
         self.renew(5, observed=fixture.now + 4)
         anchor = fixture.product.audit_anchor()
         self.assertEqual(fixture.claim(plan, now=fixture.now + 5), running)
         self.assertEqual(fixture.product.audit_anchor(), anchor)
         result = WorkerResultReceipt(
-            "worker", "worker-key", running.claim_id, running.claim_fence, running.revision,
-            "e" * 64, "success", fixture.now + 6, fixture.now + 1000,
+            "worker",
+            "worker-key",
+            running.claim_id,
+            running.claim_fence,
+            running.revision,
+            "e" * 64,
+            "success",
+            fixture.now + 6,
+            fixture.now + 1000,
         )
-        result = replace(result, signature=fixture.trust.sign(result, "worker", "worker-key"))
+        result = replace(
+            result, signature=fixture.trust.sign(result, "worker", "worker-key")
+        )
         submitted = fixture.product.submit_result(result, now_ns=fixture.now + 6)
         self.assertEqual(submitted.state, "result_submitted")
         anchor = fixture.product.audit_anchor()
@@ -133,7 +167,9 @@ class ProductCapacityRenewalReplayTests(unittest.TestCase):
                         fixture.claim(plan, now=fixture.now + replay_delta)
                     self.assertEqual(fixture.product.audit_anchor(), anchor)
                     self.assertEqual(fixture.product.claim_state(claim.claim_id), claim)
-                    self.assertEqual(fixture.product.worker_capacity("worker").reserved_units, 1)
+                    self.assertEqual(
+                        fixture.product.worker_capacity("worker").reserved_units, 1
+                    )
                 finally:
                     self.fixture = previous_fixture
                     fixture.doCleanups()
@@ -144,16 +180,34 @@ class ProductCapacityRenewalReplayTests(unittest.TestCase):
         fixture.lease()
         claim = fixture.claim(plan)
         heartbeat = WorkerHeartbeatReceipt(
-            "worker", "worker-key", claim.claim_id, claim.claim_fence, claim.revision,
-            fixture.now + 3, fixture.now + 1000,
+            "worker",
+            "worker-key",
+            claim.claim_id,
+            claim.claim_fence,
+            claim.revision,
+            fixture.now + 3,
+            fixture.now + 1000,
         )
-        heartbeat = replace(heartbeat, signature=fixture.trust.sign(heartbeat, "worker", "worker-key"))
-        running = fixture.product.heartbeat(heartbeat, heartbeat_ttl_ns=100, now_ns=fixture.now + 3)
+        heartbeat = replace(
+            heartbeat, signature=fixture.trust.sign(heartbeat, "worker", "worker-key")
+        )
+        running = fixture.product.heartbeat(
+            heartbeat, heartbeat_ttl_ns=100, now_ns=fixture.now + 3
+        )
         result = WorkerResultReceipt(
-            "worker", "worker-key", running.claim_id, running.claim_fence, running.revision,
-            "e" * 64, "infra_failure", fixture.now + 4, fixture.now + 1000,
+            "worker",
+            "worker-key",
+            running.claim_id,
+            running.claim_fence,
+            running.revision,
+            "e" * 64,
+            "infra_failure",
+            fixture.now + 4,
+            fixture.now + 1000,
         )
-        result = replace(result, signature=fixture.trust.sign(result, "worker", "worker-key"))
+        result = replace(
+            result, signature=fixture.trust.sign(result, "worker", "worker-key")
+        )
         retryable = fixture.product.submit_result(result, now_ns=fixture.now + 4)
         self.assertEqual(retryable.state, "retryable")
         self.renew(5, observed=fixture.now + 5)
@@ -177,23 +231,47 @@ class ProductCapacityRenewalReplayTests(unittest.TestCase):
                     fixture.lease()
                     claim = fixture.claim(plan)
                     heartbeat = WorkerHeartbeatReceipt(
-                        "worker", "worker-key", claim.claim_id, claim.claim_fence, claim.revision,
-                        fixture.now + 3, fixture.now + 1000,
+                        "worker",
+                        "worker-key",
+                        claim.claim_id,
+                        claim.claim_fence,
+                        claim.revision,
+                        fixture.now + 3,
+                        fixture.now + 1000,
                     )
-                    heartbeat = replace(heartbeat, signature=fixture.trust.sign(heartbeat, "worker", "worker-key"))
-                    running = fixture.product.heartbeat(heartbeat, heartbeat_ttl_ns=100, now_ns=fixture.now + 3)
+                    heartbeat = replace(
+                        heartbeat,
+                        signature=fixture.trust.sign(heartbeat, "worker", "worker-key"),
+                    )
+                    running = fixture.product.heartbeat(
+                        heartbeat, heartbeat_ttl_ns=100, now_ns=fixture.now + 3
+                    )
                     result = WorkerResultReceipt(
-                        "worker", "worker-key", running.claim_id, running.claim_fence, running.revision,
-                        "e" * 64, "success", fixture.now + 4, fixture.now + 1000,
+                        "worker",
+                        "worker-key",
+                        running.claim_id,
+                        running.claim_fence,
+                        running.revision,
+                        "e" * 64,
+                        "success",
+                        fixture.now + 4,
+                        fixture.now + 1000,
                     )
-                    result = replace(result, signature=fixture.trust.sign(result, "worker", "worker-key"))
+                    result = replace(
+                        result,
+                        signature=fixture.trust.sign(result, "worker", "worker-key"),
+                    )
                     fixture.product.submit_result(result, now_ns=fixture.now + 4)
                     self.renew(5, observed=fixture.now + 5, **changes)
                     anchor = fixture.product.audit_anchor()
-                    with self.assertRaisesRegex(EngineeringError, "worker_profile_drift"):
+                    with self.assertRaisesRegex(
+                        EngineeringError, "worker_profile_drift"
+                    ):
                         fixture.claim(plan, now=fixture.now + 6)
                     self.assertEqual(fixture.product.audit_anchor(), anchor)
-                    self.assertEqual(fixture.product.worker_capacity("worker").reserved_units, 0)
+                    self.assertEqual(
+                        fixture.product.worker_capacity("worker").reserved_units, 0
+                    )
                 finally:
                     self.fixture = previous_fixture
                     fixture.doCleanups()

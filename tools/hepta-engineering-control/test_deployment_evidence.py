@@ -26,9 +26,7 @@ class DeploymentEvidenceTests(unittest.TestCase):
     def signed(self, value):
         return replace(
             value,
-            signature=self.trust.sign(
-                value, value.issuer, value.signing_identity
-            ),
+            signature=self.trust.sign(value, value.issuer, value.signing_identity),
         )
 
     def evidence(self):
@@ -112,9 +110,7 @@ class DeploymentEvidenceTests(unittest.TestCase):
                 ("operator_acceptance_authority", "operator-key"): b"operator",
             }
         )
-        deployment = replace(
-            deployment, signing_identity="shared-key", signature=""
-        )
+        deployment = replace(deployment, signing_identity="shared-key", signature="")
         deployment = replace(
             deployment,
             signature=collision_trust.sign(

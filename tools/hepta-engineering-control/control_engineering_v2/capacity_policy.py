@@ -5,6 +5,7 @@ EngineeringStore remains the sole fact owner. Ordinary writes update the
 projection in the same SQLite transaction; another connection's commit causes
 rebuild. Initial rebuild and calibration explicitly scan history.
 """
+
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
@@ -88,9 +89,12 @@ class StoreCapacityMonitor:
         connection = self._connection
         if connection.in_transaction:
             raise EngineeringError("capacity_monitor_requires_idle_owner")
-        if connection.execute(
-            "SELECT 1 FROM sqlite_temp_master WHERE name='_ce_capacity_counts'"
-        ).fetchone() is not None:
+        if (
+            connection.execute(
+                "SELECT 1 FROM sqlite_temp_master WHERE name='_ce_capacity_counts'"
+            ).fetchone()
+            is not None
+        ):
             raise EngineeringError("capacity_monitor_already_exists")
         before = self._data_version()
         connection.execute("BEGIN")
@@ -106,17 +110,32 @@ class StoreCapacityMonitor:
                 (counts.audit_events, counts.active_claims),
             )
             for name, clause, body in (
-                ("audit_insert", "AFTER INSERT ON main.audit_events",
-                 "audit_events=audit_events+1"),
-                ("audit_delete", "AFTER DELETE ON main.audit_events",
-                 "audit_events=audit_events-1"),
-                ("claim_insert", "AFTER INSERT ON main.worker_claims",
-                 "active_claims=active_claims+(NEW.state IN ('claimed','running'))"),
-                ("claim_delete", "AFTER DELETE ON main.worker_claims",
-                 "active_claims=active_claims-(OLD.state IN ('claimed','running'))"),
-                ("claim_update", "AFTER UPDATE OF state ON main.worker_claims",
-                 "active_claims=active_claims+(NEW.state IN ('claimed','running'))"
-                 "-(OLD.state IN ('claimed','running'))"),
+                (
+                    "audit_insert",
+                    "AFTER INSERT ON main.audit_events",
+                    "audit_events=audit_events+1",
+                ),
+                (
+                    "audit_delete",
+                    "AFTER DELETE ON main.audit_events",
+                    "audit_events=audit_events-1",
+                ),
+                (
+                    "claim_insert",
+                    "AFTER INSERT ON main.worker_claims",
+                    "active_claims=active_claims+(NEW.state IN ('claimed','running'))",
+                ),
+                (
+                    "claim_delete",
+                    "AFTER DELETE ON main.worker_claims",
+                    "active_claims=active_claims-(OLD.state IN ('claimed','running'))",
+                ),
+                (
+                    "claim_update",
+                    "AFTER UPDATE OF state ON main.worker_claims",
+                    "active_claims=active_claims+(NEW.state IN ('claimed','running'))"
+                    "-(OLD.state IN ('claimed','running'))",
+                ),
             ):
                 # Identifiers and SQL fragments are fixed literals, not input.
                 connection.execute(
@@ -165,7 +184,9 @@ class StoreCapacityMonitor:
             now = time.monotonic_ns()
             refreshed = False
             try:
-                connection.execute("SELECT sequence FROM main.audit_events LIMIT 1").fetchone()
+                connection.execute(
+                    "SELECT sequence FROM main.audit_events LIMIT 1"
+                ).fetchone()
                 pinned_version = self._data_version()
                 if before != pinned_version:
                     # A foreign commit may have landed AFTER `before` but
@@ -229,11 +250,17 @@ def evaluate_store_capacity(
     *,
     monitor: StoreCapacityMonitor | None = None,
 ) -> dict[str, object]:
-    if not isinstance(store, EngineeringStore) or not isinstance(policy, StoreCapacityPolicy):
+    if not isinstance(store, EngineeringStore) or not isinstance(
+        policy, StoreCapacityPolicy
+    ):
         raise EngineeringError("store_capacity_input")
     if monitor is not None and not isinstance(monitor, StoreCapacityMonitor):
         raise EngineeringError("store_capacity_monitor_required")
-    counts = _actual_counts(store.connection) if monitor is None else monitor.counts_for(store)
+    counts = (
+        _actual_counts(store.connection)
+        if monitor is None
+        else monitor.counts_for(store)
+    )
     page_count = int(store.connection.execute("PRAGMA page_count").fetchone()[0])
     page_size = int(store.connection.execute("PRAGMA page_size").fetchone()[0])
     database_bytes = page_count * page_size

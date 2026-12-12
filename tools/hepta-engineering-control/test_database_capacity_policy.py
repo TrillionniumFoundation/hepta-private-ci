@@ -35,7 +35,9 @@ class DatabaseCapacityPolicyTests(unittest.TestCase):
                 decision = evaluate_database_capacity(store, tiny)
                 self.assertTrue(decision.hard_limit_exceeded)
                 self.assertTrue(decision.migration_recommended)
-                with self.assertRaisesRegex(EngineeringError, "database_capacity_exceeded"):
+                with self.assertRaisesRegex(
+                    EngineeringError, "database_capacity_exceeded"
+                ):
                     enforce_database_capacity(store, tiny)
 
 

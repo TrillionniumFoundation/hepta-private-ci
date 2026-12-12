@@ -91,16 +91,25 @@ def _git_bytes(root: Path, *args: str) -> bytes:
 
 
 def _sha(value: str, label: str) -> str:
-    if not isinstance(value, str) or _SHA1.fullmatch(value) is None or value == "0" * 40:
+    if (
+        not isinstance(value, str)
+        or _SHA1.fullmatch(value) is None
+        or value == "0" * 40
+    ):
         raise ValueError("invalid_" + label)
     return value
 
 
 def _workflow_identity(value: object, repository: str) -> bool:
-    return isinstance(value, str) and re.fullmatch(
-        re.escape(repository + EXPECTED_WORKFLOW_SUFFIX)
-        + r"@refs/(?:heads/[A-Za-z0-9._/-]+|pull/[1-9][0-9]*/merge)", value
-    ) is not None
+    return (
+        isinstance(value, str)
+        and re.fullmatch(
+            re.escape(repository + EXPECTED_WORKFLOW_SUFFIX)
+            + r"@refs/(?:heads/[A-Za-z0-9._/-]+|pull/[1-9][0-9]*/merge)",
+            value,
+        )
+        is not None
+    )
 
 
 def _canonical_engineering_package(root: Path) -> dict[str, object]:
@@ -143,12 +152,9 @@ def _canonical_engineering_package(root: Path) -> dict[str, object]:
         or package.get("owner") != "developer-productivity"
         or package.get("deputy") != "architecture"
         or package.get("sourceMutationAllowed") is not True
-        or package.get("allowedWritePaths")
-        != ["tools/hepta-engineering-control/**"]
-        or package.get("developmentAfter")
-        != ["DOC-2-DEFAULT-BRANCH-SELECTION"]
-        or package.get("activationAfter")
-        != ["DOC-2-DEFAULT-BRANCH-SELECTION"]
+        or package.get("allowedWritePaths") != ["tools/hepta-engineering-control/**"]
+        or package.get("developmentAfter") != ["DOC-2-DEFAULT-BRANCH-SELECTION"]
+        or package.get("activationAfter") != ["DOC-2-DEFAULT-BRANCH-SELECTION"]
     ):
         raise ValueError("canonical_engineering_package_binding")
     package_bytes = json.dumps(
@@ -201,7 +207,12 @@ def build_product_receipt(
         raise ValueError("workflow_identity_mismatch")
     if job_name != EXPECTED_JOB:
         raise ValueError("job_identity_mismatch")
-    if type(run_id) is not int or run_id <= 0 or type(run_attempt) is not int or run_attempt <= 0:
+    if (
+        type(run_id) is not int
+        or run_id <= 0
+        or type(run_attempt) is not int
+        or run_attempt <= 0
+    ):
         raise ValueError("run_identity_invalid")
     if event_name not in {"pull_request", "push"}:
         raise ValueError("event_identity_invalid")
@@ -264,13 +275,25 @@ def build_product_receipt(
     )
     lifecycle_trust = HmacTrustStore(
         {
-            ("engineering_worker_identity", "product-worker-registry-key"): b"product-worker-registry",
+            (
+                "engineering_worker_identity",
+                "product-worker-registry-key",
+            ): b"product-worker-registry",
             ("github-actions-product-worker", "product-worker-key"): b"product-worker",
             ("ci_executor", "product-ci-completion-key"): b"product-ci-completion",
-            ("engineering_evidence_binder", "product-candidate-observer-key"): b"product-candidate-observer",
-            ("github_review_observer", "product-review-observer-key"): b"product-review-observer",
+            (
+                "engineering_evidence_binder",
+                "product-candidate-observer-key",
+            ): b"product-candidate-observer",
+            (
+                "github_review_observer",
+                "product-review-observer-key",
+            ): b"product-review-observer",
             ("ci_executor", "product-integration-ci-key"): b"product-integration-ci",
-            ("integration_terminal_observer", "product-terminal-observer-key"): b"terminal-observer-fixture",
+            (
+                "integration_terminal_observer",
+                "product-terminal-observer-key",
+            ): b"terminal-observer-fixture",
         }
     )
     worker_id = "github-actions-product-worker"
@@ -439,9 +462,7 @@ def build_product_receipt(
                 queue.queue_generation_id,
                 package.package_id,
                 "candidate",
-                hashlib.sha256(
-                    ("candidate:" + tested_sha).encode("ascii")
-                ).hexdigest(),
+                hashlib.sha256(("candidate:" + tested_sha).encode("ascii")).hexdigest(),
                 True,
                 "engineering_evidence_binder",
                 "product-candidate-observer-key",
@@ -660,7 +681,10 @@ def build_product_receipt(
             reopened_terminal_integration_state = replayed_terminal.state
             final_anchor = final_reopen.audit_anchor()
 
-    if completed_state != "completed_observed" or reopened_claim_state != "completed_observed":
+    if (
+        completed_state != "completed_observed"
+        or reopened_claim_state != "completed_observed"
+    ):
         raise RuntimeError("product_worker_lifecycle_not_recovered")
     if (
         completion_observation_digest != reopened_completion_observation_digest
@@ -826,12 +850,9 @@ def _verify_product_receipt(
         or canonical.get("owner") != "developer-productivity"
         or canonical.get("deputy") != "architecture"
         or canonical.get("sourceMutationAllowed") is not True
-        or canonical.get("allowedWritePaths")
-        != ["tools/hepta-engineering-control/**"]
-        or canonical.get("developmentAfter")
-        != ["DOC-2-DEFAULT-BRANCH-SELECTION"]
-        or canonical.get("activationAfter")
-        != ["DOC-2-DEFAULT-BRANCH-SELECTION"]
+        or canonical.get("allowedWritePaths") != ["tools/hepta-engineering-control/**"]
+        or canonical.get("developmentAfter") != ["DOC-2-DEFAULT-BRANCH-SELECTION"]
+        or canonical.get("activationAfter") != ["DOC-2-DEFAULT-BRANCH-SELECTION"]
     ):
         raise ValueError("product_receipt_canonical_binding")
     blob_oid = canonical.get("blobOid")
@@ -1013,10 +1034,15 @@ def verify_product_receipt_pair(
     """Verify the two independently executed PR product-caller lanes."""
     expected_source_sha = _sha(expected_source_sha, "source_sha")
     expected_base_sha = _sha(expected_base_sha, "base_sha")
-    if any(type(value) is not int or value <= 0 for value in (
-        expected_repository_id, expected_run_id, expected_run_attempt,
-        expected_pull_request_number,
-    )):
+    if any(
+        type(value) is not int or value <= 0
+        for value in (
+            expected_repository_id,
+            expected_run_id,
+            expected_run_attempt,
+            expected_pull_request_number,
+        )
+    ):
         raise ValueError("product_receipt_pair_ci_identity")
     source_digest = _verify_product_receipt(
         source_head,
@@ -1036,9 +1062,15 @@ def verify_product_receipt_pair(
     for identity in (source_identity, merge_identity):
         if (
             identity.get("repository") != expected_repository
-            or any(type(identity.get(field)) is not int for field in (
-                "repositoryId", "runId", "runAttempt", "pullRequestNumber"
-            ))
+            or any(
+                type(identity.get(field)) is not int
+                for field in (
+                    "repositoryId",
+                    "runId",
+                    "runAttempt",
+                    "pullRequestNumber",
+                )
+            )
             or identity.get("repositoryId") != expected_repository_id
             or identity.get("runId") != expected_run_id
             or identity.get("runAttempt") != expected_run_attempt
@@ -1048,14 +1080,11 @@ def verify_product_receipt_pair(
         ):
             raise ValueError("product_receipt_pair_ci_identity")
         workflow_ref = identity.get("workflowRef")
-        if (
-            not _workflow_identity(workflow_ref, expected_repository)
-            or (
-                isinstance(workflow_ref, str)
-                and "@refs/pull/" in workflow_ref
-                and not workflow_ref.endswith(
-                    f"@refs/pull/{expected_pull_request_number}/merge"
-                )
+        if not _workflow_identity(workflow_ref, expected_repository) or (
+            isinstance(workflow_ref, str)
+            and "@refs/pull/" in workflow_ref
+            and not workflow_ref.endswith(
+                f"@refs/pull/{expected_pull_request_number}/merge"
             )
         ):
             raise ValueError("product_receipt_pair_workflow_identity")
@@ -1084,8 +1113,7 @@ def verify_product_receipt_pair(
         or merge_sha in {expected_base_sha, expected_source_sha}
         or not isinstance(merge_tree, str)
         or _SHA1.fullmatch(merge_tree) is None
-        or base_merge.get("orderedParents")
-        != [expected_base_sha, expected_source_sha]
+        or base_merge.get("orderedParents") != [expected_base_sha, expected_source_sha]
     ):
         raise ValueError("product_receipt_pair_merge_identity")
 
@@ -1098,10 +1126,9 @@ def verify_product_receipt_pair(
             or _SHA1.fullmatch(integration["baseTree"]) is None
         ):
             raise ValueError("product_receipt_pair_integration_base")
-    if (
-        source_head["integrationReconciliation"].get("baseTree")
-        != base_merge["integrationReconciliation"].get("baseTree")
-    ):
+    if source_head["integrationReconciliation"].get("baseTree") != base_merge[
+        "integrationReconciliation"
+    ].get("baseTree"):
         raise ValueError("product_receipt_pair_integration_base")
 
     source_canonical = source_head["canonicalWorkPackage"]

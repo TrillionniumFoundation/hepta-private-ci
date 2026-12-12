@@ -8,7 +8,9 @@ import unittest
 from control_engineering_v2 import EngineeringError, EngineeringStore, semantic_digest
 from control_engineering_v2.evidence import verify_integration_evidence
 from control_engineering_v2.git_security import run_git
-from control_engineering_v2.deployment_evidence import verify_production_acceptance_evidence
+from control_engineering_v2.deployment_evidence import (
+    verify_production_acceptance_evidence,
+)
 from control_engineering_v2.external_controls import verify_external_key_custody
 from control_engineering_v2.integration_controller import publish_integration_queue
 from control_engineering_v2.key_custody_continuity import (
@@ -40,14 +42,19 @@ class EvidenceAdversarialTests(unittest.TestCase):
                 values = list(original)
                 receipt = replace(values[index], **{field: value})
                 issuer = receipt.issuer if index != 3 else receipt.evaluator_principal
-                identity = (receipt.signing_identity if index != 3
-                            else receipt.evaluator_signing_identity)
+                identity = (
+                    receipt.signing_identity
+                    if index != 3
+                    else receipt.evaluator_signing_identity
+                )
                 values[index] = replace(
                     receipt, signature=fixture.trust.sign(receipt, issuer, identity)
                 )
                 result = verify_integration_evidence(
-                    fixture.root, "TrillionniumFoundation/hepta-private-ci",
-                    *values, fixture.trust,
+                    fixture.root,
+                    "TrillionniumFoundation/hepta-private-ci",
+                    *values,
+                    fixture.trust,
                     expected_document_set_digest=fixture.document_digest,
                     now_ns=fixture.now,
                 )
@@ -60,9 +67,12 @@ class EvidenceAdversarialTests(unittest.TestCase):
         self.addCleanup(fixture.tearDown)
         run_git(fixture.root, "config", "remote.origin.url", "")
         result = verify_integration_evidence(
-            fixture.root, "TrillionniumFoundation/hepta-private-ci",
-            *fixture.signed_receipts(), fixture.trust,
-            expected_document_set_digest=fixture.document_digest, now_ns=fixture.now,
+            fixture.root,
+            "TrillionniumFoundation/hepta-private-ci",
+            *fixture.signed_receipts(),
+            fixture.trust,
+            expected_document_set_digest=fixture.document_digest,
+            now_ns=fixture.now,
         )
         self.assertFalse(result.eligible_for_independent_review)
         self.assertIn("repository_remote_mismatch", result.reasons)
@@ -86,10 +96,12 @@ class EvidenceAdversarialTests(unittest.TestCase):
         receipt = fixture.sign(replace(genesis, current_keys=tuple(keys)))
         with self.assertRaisesRegex(EngineeringError, "key_custody_role_separation"):
             verify_key_custody_continuity(
-                receipt, fixture.trust,
+                receipt,
+                fixture.trust,
                 expected_repository=fixture.repository,
                 expected_source_sha=fixture.source_sha,
-                expected_merge_sha=fixture.merge_sha, now_ns=fixture.now,
+                expected_merge_sha=fixture.merge_sha,
+                now_ns=fixture.now,
             )
 
     def test_rotation_rejects_reusing_old_public_keys_with_new_aliases(self):
@@ -97,22 +109,33 @@ class EvidenceAdversarialTests(unittest.TestCase):
         fixture.setUp()
         previous = fixture.genesis()
         aliased = tuple(
-            replace(key, key_id="new-" + key.key_id,
-                    subject_signing_identity="new-" + key.subject_signing_identity)
+            replace(
+                key,
+                key_id="new-" + key.key_id,
+                subject_signing_identity="new-" + key.subject_signing_identity,
+            )
             for key in previous.current_keys
         )
-        receipt = fixture.sign(replace(
-            previous, rotation_epoch=2, rotation_state="dual_window",
-            previous_set_digest=semantic_digest(asdict(previous)),
-            current_keys=aliased, retiring_keys=previous.current_keys,
-            dual_window_expires_unix_ns=fixture.now + 500,
-        ))
+        receipt = fixture.sign(
+            replace(
+                previous,
+                rotation_epoch=2,
+                rotation_state="dual_window",
+                previous_set_digest=semantic_digest(asdict(previous)),
+                current_keys=aliased,
+                retiring_keys=previous.current_keys,
+                dual_window_expires_unix_ns=fixture.now + 500,
+            )
+        )
         with self.assertRaisesRegex(EngineeringError, "key_custody_rotation_reuse"):
             verify_key_custody_continuity(
-                receipt, fixture.trust, previous_receipt=previous,
+                receipt,
+                fixture.trust,
+                previous_receipt=previous,
                 expected_repository=fixture.repository,
                 expected_source_sha=fixture.source_sha,
-                expected_merge_sha=fixture.merge_sha, now_ns=fixture.now,
+                expected_merge_sha=fixture.merge_sha,
+                now_ns=fixture.now,
             )
 
     def test_key_digest_stops_consuming_after_the_admission_bound(self):
@@ -139,26 +162,39 @@ class EvidenceAdversarialTests(unittest.TestCase):
                 original = fixture.plan(store)
                 forged = replace(
                     original,
-                    assignments=tuple(replace(row, package_id="forged")
-                                      for row in original.assignments),
+                    assignments=tuple(
+                        replace(row, package_id="forged")
+                        for row in original.assignments
+                    ),
                     integration_order=("forged",),
-                    merge_queue=tuple(replace(row, package_id="forged")
-                                      for row in original.merge_queue),
+                    merge_queue=tuple(
+                        replace(row, package_id="forged")
+                        for row in original.merge_queue
+                    ),
                 )
                 with self.assertRaisesRegex(
                     EngineeringError, "orchestration_generation_mismatch"
                 ):
                     publish_integration_queue(
-                        store, forged, queue_generation_id="forged-queue",
-                        base_commit=fixture.base_commit, base_tree=fixture.base_tree,
+                        store,
+                        forged,
+                        queue_generation_id="forged-queue",
+                        base_commit=fixture.base_commit,
+                        base_tree=fixture.base_tree,
                         now_ns=fixture.now + 1,
                     )
-                self.assertEqual(store.connection.execute(
-                    "SELECT COUNT(*) FROM integration_queue_generations"
-                ).fetchone()[0], 0)
+                self.assertEqual(
+                    store.connection.execute(
+                        "SELECT COUNT(*) FROM integration_queue_generations"
+                    ).fetchone()[0],
+                    0,
+                )
                 accepted = publish_integration_queue(
-                    store, original, queue_generation_id="valid-queue",
-                    base_commit=fixture.base_commit, base_tree=fixture.base_tree,
+                    store,
+                    original,
+                    queue_generation_id="valid-queue",
+                    base_commit=fixture.base_commit,
+                    base_tree=fixture.base_tree,
                     now_ns=fixture.now + 1,
                 )
                 self.assertEqual(accepted.state, "active")
@@ -169,11 +205,14 @@ class EvidenceAdversarialTests(unittest.TestCase):
         values = list(fixture.evidence())
         values[index] = fixture.signed(replace(values[index], **changes))
         if index < 3:
-            field = ("deployment_receipt_digest", "recovery_receipt_digest",
-                     "rollback_receipt_digest")[index]
-            values[3] = fixture.signed(replace(
-                values[3], **{field: semantic_digest(asdict(values[index]))}
-            ))
+            field = (
+                "deployment_receipt_digest",
+                "recovery_receipt_digest",
+                "rollback_receipt_digest",
+            )[index]
+            values[3] = fixture.signed(
+                replace(values[3], **{field: semantic_digest(asdict(values[index]))})
+            )
         return fixture, values
 
     def test_production_receipt_success_requires_exact_boolean_true(self):

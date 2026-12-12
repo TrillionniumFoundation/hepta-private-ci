@@ -143,12 +143,25 @@ class DebianSandboxAdapter:
     _SERVICE = re.compile(r"[A-Za-z0-9_:@.-]{1,200}\.service\Z")
     _MAX_FILE_BYTES = 2 * 1024 * 1024
 
-    def __init__(self, root: str | os.PathLike[str], consent: OwnerConsentReceipt, *, root_label: str, now_ns: int | None = None, clock=None):
+    def __init__(
+        self,
+        root: str | os.PathLike[str],
+        consent: OwnerConsentReceipt,
+        *,
+        root_label: str,
+        now_ns: int | None = None,
+        clock=None,
+    ):
         self._clock = time.time_ns if clock is None else clock
         if not callable(self._clock):
             raise EngineeringError("invalid_sandbox_clock")
-        self._consent = validate_consent(consent, now_ns=now_ns if now_ns is not None else self._clock())
-        if not isinstance(root_label, str) or root_label not in self._consent.allowed_roots:
+        self._consent = validate_consent(
+            consent, now_ns=now_ns if now_ns is not None else self._clock()
+        )
+        if (
+            not isinstance(root_label, str)
+            or root_label not in self._consent.allowed_roots
+        ):
             raise EngineeringError("sandbox_scope_not_enrolled")
         path = Path(root)
         try:
@@ -179,13 +192,18 @@ class DebianSandboxAdapter:
     def _read(self, relative: str, *, limit: int) -> bytes:
         if type(limit) is not int or not 0 < limit <= self._MAX_FILE_BYTES:
             raise EngineeringError("sandbox_byte_limit")
-        if not isinstance(relative, str) or relative.startswith("/") or "\\" in relative:
+        if (
+            not isinstance(relative, str)
+            or relative.startswith("/")
+            or "\\" in relative
+        ):
             raise EngineeringError("sandbox_path_rejected")
         parts = relative.split("/")
         if not parts or any(part in {"", ".", ".."} for part in parts):
             raise EngineeringError("sandbox_path_rejected")
         if relative not in {"etc/os-release", "var/lib/dpkg/status"} and not (
-            relative.startswith("etc/systemd/system/") and self._SERVICE.fullmatch(parts[-1])
+            relative.startswith("etc/systemd/system/")
+            and self._SERVICE.fullmatch(parts[-1])
         ):
             raise EngineeringError("sandbox_path_outside_adapter")
         operation = {
@@ -198,19 +216,28 @@ class DebianSandboxAdapter:
 
         def check_root() -> None:
             current = self._root.stat(follow_symlinks=False)
-            if not stat.S_ISDIR(current.st_mode) or (current.st_dev, current.st_ino) != self._root_identity:
+            if (
+                not stat.S_ISDIR(current.st_mode)
+                or (current.st_dev, current.st_ino) != self._root_identity
+            ):
                 raise EngineeringError("sandbox_root_drift")
 
         def check_links() -> None:
             for parent, name, child in links:
                 entry = os.stat(name, dir_fd=parent, follow_symlinks=False)
                 opened = os.fstat(child)
-                if (entry.st_dev, entry.st_ino, entry.st_mode) != (opened.st_dev, opened.st_ino, opened.st_mode):
+                if (entry.st_dev, entry.st_ino, entry.st_mode) != (
+                    opened.st_dev,
+                    opened.st_ino,
+                    opened.st_mode,
+                ):
                     raise EngineeringError("sandbox_path_drift")
 
         try:
             check_root()
-            directory_flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
+            directory_flags = (
+                os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
+            )
             parent = os.open(self._root, directory_flags)
             descriptors.append(parent)
             opened_root = os.fstat(parent)
@@ -223,11 +250,20 @@ class DebianSandboxAdapter:
                 if os.fstat(child).st_dev != self._root_identity[0]:
                     raise EngineeringError("sandbox_path_rejected")
                 parent = child
-            fd = os.open(parts[-1], os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC | os.O_NONBLOCK, dir_fd=parent)
+            fd = os.open(
+                parts[-1],
+                os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC | os.O_NONBLOCK,
+                dir_fd=parent,
+            )
             descriptors.append(fd)
             links.append((parent, parts[-1], fd))
             before = os.fstat(fd)
-            if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1 or before.st_dev != self._root_identity[0] or before.st_size > limit:
+            if (
+                not stat.S_ISREG(before.st_mode)
+                or before.st_nlink != 1
+                or before.st_dev != self._root_identity[0]
+                or before.st_size > limit
+            ):
                 raise EngineeringError("sandbox_file_rejected")
             check_root()
             check_links()
@@ -240,7 +276,19 @@ class DebianSandboxAdapter:
             if len(value) > limit:
                 raise EngineeringError("sandbox_byte_limit")
             after = os.fstat(fd)
-            if (before.st_ino, before.st_size, before.st_mtime_ns, before.st_ctime_ns, before.st_nlink) != (after.st_ino, after.st_size, after.st_mtime_ns, after.st_ctime_ns, after.st_nlink):
+            if (
+                before.st_ino,
+                before.st_size,
+                before.st_mtime_ns,
+                before.st_ctime_ns,
+                before.st_nlink,
+            ) != (
+                after.st_ino,
+                after.st_size,
+                after.st_mtime_ns,
+                after.st_ctime_ns,
+                after.st_nlink,
+            ):
                 raise EngineeringError("sandbox_file_drift")
             check_root()
             check_links()
@@ -255,9 +303,20 @@ class DebianSandboxAdapter:
                 os.close(descriptor)
 
     def _observation(self, operation: str, payload: object) -> SandboxObservation:
-        encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=True, allow_nan=False).encode()
+        encoded = json.dumps(
+            payload,
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=True,
+            allow_nan=False,
+        ).encode()
         self._check(operation)
-        return SandboxObservation(operation, self.target_identity_digest, encoded, hashlib.sha256(encoded).hexdigest())
+        return SandboxObservation(
+            operation,
+            self.target_identity_digest,
+            encoded,
+            hashlib.sha256(encoded).hexdigest(),
+        )
 
     def query_version(self) -> SandboxObservation:
         self._check("query_version")
@@ -272,19 +331,33 @@ class DebianSandboxAdapter:
                 values[key] = value.strip().strip('"')
         if values.get("ID") != "debian" or not values.get("VERSION_ID"):
             raise EngineeringError("unsupported_initial_target")
-        return self._observation("query_version", {"id": "debian", "version_id": values["VERSION_ID"]})
+        return self._observation(
+            "query_version", {"id": "debian", "version_id": values["VERSION_ID"]}
+        )
 
     def query_health(self, service_name: str) -> SandboxObservation:
         self._check("query_health")
-        if not isinstance(service_name, str) or not self._SERVICE.fullmatch(service_name):
+        if not isinstance(service_name, str) or not self._SERVICE.fullmatch(
+            service_name
+        ):
             raise EngineeringError("invalid_service_name")
         raw = self._read(f"etc/systemd/system/{service_name}", limit=65_536)
-        return self._observation("query_health", {"service": service_name, "unit_present": True, "unit_sha256": hashlib.sha256(raw).hexdigest()})
+        return self._observation(
+            "query_health",
+            {
+                "service": service_name,
+                "unit_present": True,
+                "unit_sha256": hashlib.sha256(raw).hexdigest(),
+            },
+        )
 
     def read_status(self) -> SandboxObservation:
         self._check("read_status")
         raw = self._read("var/lib/dpkg/status", limit=self._MAX_FILE_BYTES)
-        return self._observation("read_status", {"status_sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)})
+        return self._observation(
+            "read_status",
+            {"status_sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)},
+        )
 
 
 def validate_consent(
@@ -351,7 +424,10 @@ def _bounded_ids(
 def _validate_manifest_candidate(manifest: ExternalManifestCandidate) -> None:
     if not isinstance(manifest, ExternalManifestCandidate):
         raise EngineeringError("invalid_manifest_candidate")
-    if manifest.raw_secrets_copied is not False or manifest.authority_granted is not False:
+    if (
+        manifest.raw_secrets_copied is not False
+        or manifest.authority_granted is not False
+    ):
         raise EngineeringError("manifest_boundary_violation")
     checked_sha256(manifest.target_identity_digest, "target_identity")
     for digest in (
@@ -396,9 +472,7 @@ def build_manifest_candidate(
     if observations["os_id"] != "debian" or not observations["os_version"]:
         raise EngineeringError("unsupported_initial_target")
     checked_id(observations["os_version"], "os_version")
-    omission_values = _bounded_ids(
-        omissions, 64, "omission_limit_exceeded", "omission"
-    )
+    omission_values = _bounded_ids(omissions, 64, "omission_limit_exceeded", "omission")
     return ExternalManifestCandidate(
         value.target_identity_digest,
         observations["os_id"],

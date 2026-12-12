@@ -151,8 +151,13 @@ def _measure_lock_handoff(database: Path) -> float:
     return float(result["millis"])
 
 
-def _measure_disk_full_rollback(source: Path, target: Path, envelope: WorkEnvelope) -> dict[str, object]:
-    with sqlite3.connect(source) as source_connection, sqlite3.connect(target) as target_connection:
+def _measure_disk_full_rollback(
+    source: Path, target: Path, envelope: WorkEnvelope
+) -> dict[str, object]:
+    with (
+        sqlite3.connect(source) as source_connection,
+        sqlite3.connect(target) as target_connection,
+    ):
         source_connection.backup(target_connection)
     observed = False
     attempts = 0
@@ -166,7 +171,9 @@ def _measure_disk_full_rollback(source: Path, target: Path, envelope: WorkEnvelo
             candidate = replace(
                 envelope,
                 envelope_id=f"disk-full-{index}",
-                objective_digest=hashlib.sha256(f"disk-full-{index}".encode()).hexdigest(),
+                objective_digest=hashlib.sha256(
+                    f"disk-full-{index}".encode()
+                ).hexdigest(),
             )
             try:
                 store.issue_work_envelope(candidate, now_ns=time.time_ns())
@@ -175,7 +182,10 @@ def _measure_disk_full_rollback(source: Path, target: Path, envelope: WorkEnvelo
                     raise
                 store.connection.rollback()
                 observed = True
-                if store.audit_anchor() != before or store_snapshot_digest(store) != before_snapshot:
+                if (
+                    store.audit_anchor() != before
+                    or store_snapshot_digest(store) != before_snapshot
+                ):
                     raise RuntimeError("disk_full_mutation_not_rolled_back")
                 break
     if not observed:
@@ -183,8 +193,12 @@ def _measure_disk_full_rollback(source: Path, target: Path, envelope: WorkEnvelo
     with EngineeringStore(target) as reopened:
         if store_snapshot_digest(reopened) != before_snapshot:
             raise RuntimeError("disk_full_reopen_snapshot_mismatch")
-    return {"observed": True, "attempts": attempts, "reopenSnapshotMatched": True,
-            "faultModel": "SQLITE_FULL via scratch max_page_count; not physical host disk exhaustion"}
+    return {
+        "observed": True,
+        "attempts": attempts,
+        "reopenSnapshotMatched": True,
+        "faultModel": "SQLITE_FULL via scratch max_page_count; not physical host disk exhaustion",
+    }
 
 
 def build_host_profile(
@@ -236,21 +250,41 @@ def build_host_profile(
         with EngineeringStore(database) as store:
             registration = _signed_registration(trust, now, owner_root)
             register_worker(store, registration, trust, now_ns=now)
-            samples = {name: [] for name in (
-                "plan", "planToClaim", "claimTransaction", "heartbeatTransaction",
-                "heartbeatReceiptLag", "expiryRecovery", "expiryRecoveryLag",
-                "auditVerification",
-            )}
+            samples = {
+                name: []
+                for name in (
+                    "plan",
+                    "planToClaim",
+                    "claimTransaction",
+                    "heartbeatTransaction",
+                    "heartbeatReceiptLag",
+                    "expiryRecovery",
+                    "expiryRecoveryLag",
+                    "auditVerification",
+                )
+            }
             for index in range(iterations):
                 package = EngineeringWorkPackage(
-                    0, f"qualification-package-{index}", (), (probe_path,),
-                    required_skills=("qualification",), capacity_units=1,
+                    0,
+                    f"qualification-package-{index}",
+                    (),
+                    (probe_path,),
+                    required_skills=("qualification",),
+                    capacity_units=1,
                 )
                 plan_started = time.perf_counter_ns()
                 plan = plan_engineering_work(
-                    store, envelope, (package,),
-                    (WorkerProfile("qualification-worker", ("qualification",), 1, (owner_root,)),),
-                    (), trust, EngineeringCapacity(1, ()),
+                    store,
+                    envelope,
+                    (package,),
+                    (
+                        WorkerProfile(
+                            "qualification-worker", ("qualification",), 1, (owner_root,)
+                        ),
+                    ),
+                    (),
+                    trust,
+                    EngineeringCapacity(1, ()),
                     generation_id=f"qualification-generation-{index}",
                     now_ns=time.time_ns(),
                 )
@@ -260,15 +294,23 @@ def build_host_profile(
                 queue_wait_started = time.perf_counter_ns()
                 current = time.time_ns()
                 lease = store.acquire_path_lease(
-                    f"qualification-lease-{index}", envelope.envelope_id,
-                    "qualification-worker", (probe_path,), authority_epoch=1,
-                    expires_unix_ns=current + 60_000_000_000, now_ns=current,
+                    f"qualification-lease-{index}",
+                    envelope.envelope_id,
+                    "qualification-worker",
+                    (probe_path,),
+                    authority_epoch=1,
+                    expires_unix_ns=current + 60_000_000_000,
+                    now_ns=current,
                 )
                 claim_started = time.perf_counter_ns()
                 claim = claim_assignment(
-                    store, plan.generation_id, package.package_id,
-                    "qualification-worker", lease.lease_id,
-                    heartbeat_ttl_ns=2_000_000_000, now_ns=time.time_ns(),
+                    store,
+                    plan.generation_id,
+                    package.package_id,
+                    "qualification-worker",
+                    lease.lease_id,
+                    heartbeat_ttl_ns=2_000_000_000,
+                    now_ns=time.time_ns(),
                 )
                 samples["claimTransaction"].append(_millis(claim_started))
                 samples["planToClaim"].append(_millis(queue_wait_started))
@@ -276,7 +318,10 @@ def build_host_profile(
                 heartbeat_started = time.perf_counter_ns()
                 admitted_at = time.time_ns()
                 running = heartbeat_claim(
-                    store, heartbeat_value, trust, heartbeat_ttl_ns=1_000_000_000,
+                    store,
+                    heartbeat_value,
+                    trust,
+                    heartbeat_ttl_ns=1_000_000_000,
                     now_ns=admitted_at,
                 )
                 samples["heartbeatReceiptLag"].append(
@@ -284,7 +329,14 @@ def build_host_profile(
                 )
                 samples["heartbeatTransaction"].append(_millis(heartbeat_started))
                 # Observe a real elapsed deadline, not a fabricated future clock.
-                time.sleep(max(0, (running.heartbeat_deadline_unix_ns - time.time_ns()) / 1_000_000_000) + 0.01)
+                time.sleep(
+                    max(
+                        0,
+                        (running.heartbeat_deadline_unix_ns - time.time_ns())
+                        / 1_000_000_000,
+                    )
+                    + 0.01
+                )
                 recovery_at = time.time_ns()
                 recovery_started = time.perf_counter_ns()
                 recovery = recover_worker_lifecycle(store, now_ns=recovery_at)
@@ -295,8 +347,11 @@ def build_host_profile(
                 if recovery.heartbeat_expired_claims != (claim.claim_id,):
                     raise RuntimeError("qualification_recovery_not_observed")
                 store.transition_path_lease(
-                    lease.lease_id, disposition="release", expected_revision=lease.revision,
-                    authority_epoch=lease.epoch, now_ns=time.time_ns(),
+                    lease.lease_id,
+                    disposition="release",
+                    expected_revision=lease.revision,
+                    authority_epoch=lease.epoch,
+                    now_ns=time.time_ns(),
                 )
                 audit_started = time.perf_counter_ns()
                 store.verify_audit_chain()
@@ -338,7 +393,9 @@ def build_host_profile(
         for _ in range(min(iterations, 3)):
             sandbox_started = time.perf_counter_ns()
             sandbox = SandboxCoordinator(
-                SandboxExecutionPolicy(maximum_parallel_sandboxes=1, infrastructure_retries=0)
+                SandboxExecutionPolicy(
+                    maximum_parallel_sandboxes=1, infrastructure_retries=0
+                )
             ).execute(
                 str(root),
                 candidate_envelope,
@@ -373,23 +430,37 @@ def build_host_profile(
             },
             "measurements": {
                 "storeOpen": _percentiles(open_samples),
-                "latencyMillis": {name: _percentiles(values) for name, values in samples.items()},
+                "latencyMillis": {
+                    name: _percentiles(values) for name, values in samples.items()
+                },
                 "samplesMillis": samples,
                 "workload": "sequential single-worker; publication-to-claim includes lease acquisition; heartbeat lag excludes external transport",
                 "expiryProbe": "real wall-clock expiry; 10ms deliberate post-deadline polling delay",
                 "sandboxSequential": {
                     "latencyMillis": _percentiles(sandbox_samples),
                     "samplesMillis": sandbox_samples,
-                    "executionsPerSecond": len(sandbox_samples) * 1000 / sum(sandbox_samples),
+                    "executionsPerSecond": len(sandbox_samples)
+                    * 1000
+                    / sum(sandbox_samples),
                 },
                 "planMillis": _percentiles(samples["plan"])["medianMillis"],
-                "planToClaimMillis": _percentiles(samples["planToClaim"])["medianMillis"],
-                "claimTransactionMillis": _percentiles(samples["claimTransaction"])["medianMillis"],
-                "heartbeatTransactionMillis": _percentiles(samples["heartbeatTransaction"])["medianMillis"],
-                "expiryRecoveryMillis": _percentiles(samples["expiryRecovery"])["medianMillis"],
+                "planToClaimMillis": _percentiles(samples["planToClaim"])[
+                    "medianMillis"
+                ],
+                "claimTransactionMillis": _percentiles(samples["claimTransaction"])[
+                    "medianMillis"
+                ],
+                "heartbeatTransactionMillis": _percentiles(
+                    samples["heartbeatTransaction"]
+                )["medianMillis"],
+                "expiryRecoveryMillis": _percentiles(samples["expiryRecovery"])[
+                    "medianMillis"
+                ],
                 "sqliteLockHandoffMillis": round(lock_wait_millis, 3),
                 "walBytes": wal_bytes,
-                "auditVerificationMillis": _percentiles(samples["auditVerification"])["medianMillis"],
+                "auditVerificationMillis": _percentiles(samples["auditVerification"])[
+                    "medianMillis"
+                ],
                 "backupMillis": backup_millis,
                 "restoreOpenAndVerifyMillis": restore_millis,
                 "backupSnapshotMatched": True,
@@ -415,7 +486,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--repository", required=True)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--iterations", type=int, default=5)
-    parser.add_argument("--sandbox-mode", choices=("fixture", "strong"), default="fixture")
+    parser.add_argument(
+        "--sandbox-mode", choices=("fixture", "strong"), default="fixture"
+    )
     args = parser.parse_args(argv)
     try:
         report = build_host_profile(

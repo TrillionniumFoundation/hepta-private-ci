@@ -67,9 +67,7 @@ class WorkerLifecycleTests(unittest.TestCase):
         )
         value = replace(
             value,
-            signature=self.trust.sign(
-                value, value.issuer, value.signing_identity
-            ),
+            signature=self.trust.sign(value, value.issuer, value.signing_identity),
         )
         register_worker(store, value, self.trust, now_ns=self.now)
 
@@ -122,7 +120,9 @@ class WorkerLifecycleTests(unittest.TestCase):
         )
         return replace(
             value,
-            signature=self.trust.sign(value, value.worker_id, value.worker_signing_identity),
+            signature=self.trust.sign(
+                value, value.worker_id, value.worker_signing_identity
+            ),
         )
 
     def result(self, claim, observed, outcome):
@@ -139,7 +139,9 @@ class WorkerLifecycleTests(unittest.TestCase):
         )
         return replace(
             value,
-            signature=self.trust.sign(value, value.worker_id, value.worker_signing_identity),
+            signature=self.trust.sign(
+                value, value.worker_id, value.worker_signing_identity
+            ),
         )
 
     def completion(self, store, claim, observed):
@@ -171,10 +173,16 @@ class WorkerLifecycleTests(unittest.TestCase):
                 self.register(store)
                 before = store.audit_anchor()
                 with self.assertRaises(EngineeringError):
-                    revoke_worker(store, "worker-a", expected_revision=True, now_ns=self.now)
+                    revoke_worker(
+                        store, "worker-a", expected_revision=True, now_ns=self.now
+                    )
                 self.assertEqual(before, store.audit_anchor())
-                self.assertEqual("active", store.connection.execute(
-                    "SELECT state FROM worker_registrations").fetchone()[0])
+                self.assertEqual(
+                    "active",
+                    store.connection.execute(
+                        "SELECT state FROM worker_registrations"
+                    ).fetchone()[0],
+                )
 
     def test_signed_worker_scalars_reject_aliases_and_overflow_atomically(self):
         for kind, field, invalid in (
@@ -184,28 +192,65 @@ class WorkerLifecycleTests(unittest.TestCase):
             ("result", "claim_fence", True),
             ("result", "expires_unix_ns", 2**63),
         ):
-            with self.subTest(kind=kind, field=field), tempfile.TemporaryDirectory() as temporary:
+            with (
+                self.subTest(kind=kind, field=field),
+                tempfile.TemporaryDirectory() as temporary,
+            ):
                 with EngineeringStore(Path(temporary) / "owner.sqlite3") as store:
                     self.register(store)
                     self.plan_and_lease(store)
-                    claim = claim_assignment(store, "generation-a", "package-a", "worker-a",
-                                             "lease-a", heartbeat_ttl_ns=1_000_000_000, now_ns=self.now + 2)
+                    claim = claim_assignment(
+                        store,
+                        "generation-a",
+                        "package-a",
+                        "worker-a",
+                        "lease-a",
+                        heartbeat_ttl_ns=1_000_000_000,
+                        now_ns=self.now + 2,
+                    )
                     if kind == "result":
-                        claim = heartbeat_claim(store, self.heartbeat(claim, self.now + 3),
-                                                self.trust, heartbeat_ttl_ns=1_000_000_000, now_ns=self.now + 3)
-                    receipt = (self.heartbeat(claim, self.now + 4) if kind == "heartbeat"
-                               else self.result(claim, self.now + 4, "success"))
+                        claim = heartbeat_claim(
+                            store,
+                            self.heartbeat(claim, self.now + 3),
+                            self.trust,
+                            heartbeat_ttl_ns=1_000_000_000,
+                            now_ns=self.now + 3,
+                        )
+                    receipt = (
+                        self.heartbeat(claim, self.now + 4)
+                        if kind == "heartbeat"
+                        else self.result(claim, self.now + 4, "success")
+                    )
                     receipt = replace(receipt, **{field: invalid})
-                    receipt = replace(receipt, signature=self.trust.sign(
-                        receipt, receipt.worker_id, receipt.worker_signing_identity))
+                    receipt = replace(
+                        receipt,
+                        signature=self.trust.sign(
+                            receipt, receipt.worker_id, receipt.worker_signing_identity
+                        ),
+                    )
                     before = store.audit_anchor()
-                    operation = heartbeat_claim if kind == "heartbeat" else submit_worker_result
+                    operation = (
+                        heartbeat_claim if kind == "heartbeat" else submit_worker_result
+                    )
                     with self.assertRaises(EngineeringError):
-                        operation(store, receipt, self.trust, now_ns=self.now + 4,
-                                  **({"heartbeat_ttl_ns": 1_000_000_000} if kind == "heartbeat" else {}))
+                        operation(
+                            store,
+                            receipt,
+                            self.trust,
+                            now_ns=self.now + 4,
+                            **(
+                                {"heartbeat_ttl_ns": 1_000_000_000}
+                                if kind == "heartbeat"
+                                else {}
+                            ),
+                        )
                     self.assertEqual(before, store.audit_anchor())
-                    self.assertEqual(claim.revision, store.connection.execute(
-                        "SELECT revision FROM worker_claims").fetchone()[0])
+                    self.assertEqual(
+                        claim.revision,
+                        store.connection.execute(
+                            "SELECT revision FROM worker_claims"
+                        ).fetchone()[0],
+                    )
 
     def test_worker_recovery_rejects_unrepresentable_time(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -418,23 +463,44 @@ class WorkerLifecycleTests(unittest.TestCase):
                 self.register(store)
                 self.plan_and_lease(store)
                 claim = claim_assignment(
-                    store, "generation-a", "package-a", "worker-a", "lease-a",
-                    heartbeat_ttl_ns=10, now_ns=self.now + 2,
+                    store,
+                    "generation-a",
+                    "package-a",
+                    "worker-a",
+                    "lease-a",
+                    heartbeat_ttl_ns=10,
+                    now_ns=self.now + 2,
                 )
                 anchor = store.audit_anchor()
                 with self.assertRaisesRegex(ValueError, "claim_heartbeat_expired"):
                     claim_assignment(
-                        store, "generation-a", "package-a", "worker-a", "lease-a",
-                        heartbeat_ttl_ns=10, now_ns=self.now + 12,
+                        store,
+                        "generation-a",
+                        "package-a",
+                        "worker-a",
+                        "lease-a",
+                        heartbeat_ttl_ns=10,
+                        now_ns=self.now + 12,
                     )
                 self.assertEqual(store.audit_anchor(), anchor)
-                self.assertEqual(worker_capacity_usage(store, "worker-a").reserved_units, 1)
-                self.assertEqual(expire_stale_claims(store, now_ns=self.now + 12), (claim.claim_id,))
-                retry = claim_assignment(
-                    store, "generation-a", "package-a", "worker-a", "lease-a",
-                    heartbeat_ttl_ns=10, now_ns=self.now + 13,
+                self.assertEqual(
+                    worker_capacity_usage(store, "worker-a").reserved_units, 1
                 )
-                self.assertEqual((retry.attempt, retry.claim_fence), (2, claim.claim_fence + 1))
+                self.assertEqual(
+                    expire_stale_claims(store, now_ns=self.now + 12), (claim.claim_id,)
+                )
+                retry = claim_assignment(
+                    store,
+                    "generation-a",
+                    "package-a",
+                    "worker-a",
+                    "lease-a",
+                    heartbeat_ttl_ns=10,
+                    now_ns=self.now + 13,
+                )
+                self.assertEqual(
+                    (retry.attempt, retry.claim_fence), (2, claim.claim_fence + 1)
+                )
 
     def test_completion_cannot_extend_persisted_envelope_window(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -442,39 +508,66 @@ class WorkerLifecycleTests(unittest.TestCase):
                 self.register(store)
                 self.plan_and_lease(store)
                 claim = claim_assignment(
-                    store, "generation-a", "package-a", "worker-a", "lease-a",
-                    heartbeat_ttl_ns=1_000_000_000, now_ns=self.now + 2,
+                    store,
+                    "generation-a",
+                    "package-a",
+                    "worker-a",
+                    "lease-a",
+                    heartbeat_ttl_ns=1_000_000_000,
+                    now_ns=self.now + 2,
                 )
                 running = heartbeat_claim(
-                    store, self.heartbeat(claim, self.now + 3), self.trust,
-                    heartbeat_ttl_ns=1_000_000_000, now_ns=self.now + 3,
+                    store,
+                    self.heartbeat(claim, self.now + 3),
+                    self.trust,
+                    heartbeat_ttl_ns=1_000_000_000,
+                    now_ns=self.now + 3,
                 )
                 submitted = submit_worker_result(
-                    store, self.result(running, self.now + 4, "success"), self.trust,
+                    store,
+                    self.result(running, self.now + 4, "success"),
+                    self.trust,
                     now_ns=self.now + 4,
                 )
-                forged = replace(self.envelope, expires_unix_ns=self.now + 20_000_000_000)
+                forged = replace(
+                    self.envelope, expires_unix_ns=self.now + 20_000_000_000
+                )
                 anchor = store.audit_anchor()
-                with self.assertRaisesRegex(ValueError, "orchestration_envelope_binding_mismatch"):
+                with self.assertRaisesRegex(
+                    ValueError, "orchestration_envelope_binding_mismatch"
+                ):
                     observe_claim_completion(
-                        store, submitted.claim_id, forged,
-                        self.completion(store, submitted, self.now + 5), self.trust,
+                        store,
+                        submitted.claim_id,
+                        forged,
+                        self.completion(store, submitted, self.now + 5),
+                        self.trust,
                         now_ns=self.now + 5,
                     )
                 observed = self.now + 11_000_000_000
                 with self.assertRaisesRegex(ValueError, "expired_envelope"):
                     observe_claim_completion(
-                        store, submitted.claim_id, forged,
-                        self.completion(store, submitted, observed), self.trust,
+                        store,
+                        submitted.claim_id,
+                        forged,
+                        self.completion(store, submitted, observed),
+                        self.trust,
                         now_ns=observed,
                     )
                 self.assertEqual(store.audit_anchor(), anchor)
-                self.assertEqual(store.connection.execute(
-                    "SELECT state,result_digest FROM worker_claims WHERE claim_id=?", (claim.claim_id,),
-                ).fetchone()[:], (submitted.state, submitted.result_digest))
-                self.assertEqual(store.connection.execute(
-                    "SELECT COUNT(*) FROM worker_completion_observations"
-                ).fetchone()[0], 0)
+                self.assertEqual(
+                    store.connection.execute(
+                        "SELECT state,result_digest FROM worker_claims WHERE claim_id=?",
+                        (claim.claim_id,),
+                    ).fetchone()[:],
+                    (submitted.state, submitted.result_digest),
+                )
+                self.assertEqual(
+                    store.connection.execute(
+                        "SELECT COUNT(*) FROM worker_completion_observations"
+                    ).fetchone()[0],
+                    0,
+                )
 
     def test_timeout_requeues_but_semantic_failure_never_retries(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -650,7 +743,9 @@ class WorkerLifecycleTests(unittest.TestCase):
                     now_ns=self.now + 113,
                 )
                 self.assertEqual(retry.state, "claimed")
-                self.assertEqual(worker_capacity_usage(reopened, "worker-a").reserved_units, 1)
+                self.assertEqual(
+                    worker_capacity_usage(reopened, "worker-a").reserved_units, 1
+                )
 
     def test_claim_requires_registered_assigned_worker_and_fenced_lease(self):
         with tempfile.TemporaryDirectory() as temporary:

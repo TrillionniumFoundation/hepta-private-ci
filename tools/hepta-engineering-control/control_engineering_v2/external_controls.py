@@ -227,8 +227,15 @@ def _registered_envelope(
     row = store._get_envelope(value.envelope_id, now)
     _require_persisted_types(
         row,
-        text=("envelope_id", "source_commit", "source_tree", "objective_digest",
-              "contract_digest", "owner", "semantic_digest"),
+        text=(
+            "envelope_id",
+            "source_commit",
+            "source_tree",
+            "objective_digest",
+            "contract_digest",
+            "owner",
+            "semantic_digest",
+        ),
         integers=("maximum_assignments", "expires_unix_ns", "revision"),
         code=code,
     )
@@ -241,7 +248,9 @@ def _registered_envelope(
             decoded = json.loads(encoded)
         except (UnicodeDecodeError, json.JSONDecodeError):
             raise EngineeringError(code) from None
-        if not isinstance(decoded, list) or any(not isinstance(item, str) for item in decoded):
+        if not isinstance(decoded, list) or any(
+            not isinstance(item, str) for item in decoded
+        ):
             raise EngineeringError(code)
         scopes[field] = tuple(decoded)
     record = {
@@ -276,9 +285,13 @@ def verify_distributed_revocation_frontier(
         raise EngineeringError("distributed_revocation_frontier_required")
     checked_id(receipt.cluster_id, "cluster_id")
     checked_id(receipt.leader_id, "leader_id")
-    if not all(_sqlite_counter(value) for value in (
-        receipt.leader_term, receipt.frontier_sequence,
-    )):
+    if not all(
+        _sqlite_counter(value)
+        for value in (
+            receipt.leader_term,
+            receipt.frontier_sequence,
+        )
+    ):
         raise EngineeringError("distributed_revocation_frontier_order")
     checked_sha256(receipt.frontier_digest, "revocation_frontier_digest")
     if receipt.frontier_digest == "0" * 64:
@@ -319,9 +332,15 @@ def verify_distributed_fence(
         raise EngineeringError("distributed_fence_local_lease_invalid")
     if not isinstance(receipt, DistributedFenceReceipt):
         raise EngineeringError("distributed_fence_receipt_required")
-    if any(type(value) is not int or value < 1 for value in (
-        lease.epoch, lease.fencing_token, lease.revision, lease.expires_unix_ns,
-    )):
+    if any(
+        type(value) is not int or value < 1
+        for value in (
+            lease.epoch,
+            lease.fencing_token,
+            lease.revision,
+            lease.expires_unix_ns,
+        )
+    ):
         raise EngineeringError("distributed_fence_local_lease_invalid")
     if lease.state != "active":
         raise EngineeringError("distributed_fence_local_lease_inactive")
@@ -381,21 +400,29 @@ def verify_distributed_fence(
         checked_id(value, label)
     if receipt.issuer != "distributed_lease_authority":
         raise EngineeringError("distributed_fence_issuer_role")
-    if not all(_sqlite_counter(value) for value in (
-        receipt.leader_term, receipt.revocation_frontier_sequence,
-        receipt.authority_epoch, receipt.fencing_token, receipt.lease_revision,
-    )) or any(type(value) is not int or value < 1 for value in (
-        receipt.envelope_revision, receipt.lease_expires_unix_ns,
-    )):
+    if not all(
+        _sqlite_counter(value)
+        for value in (
+            receipt.leader_term,
+            receipt.revocation_frontier_sequence,
+            receipt.authority_epoch,
+            receipt.fencing_token,
+            receipt.lease_revision,
+        )
+    ) or any(
+        type(value) is not int or value < 1
+        for value in (
+            receipt.envelope_revision,
+            receipt.lease_expires_unix_ns,
+        )
+    ):
         raise EngineeringError("distributed_fence_order")
     if (
         receipt.cluster_id != revocation_frontier.cluster_id
         or receipt.leader_id != revocation_frontier.leader_id
         or receipt.leader_term != revocation_frontier.leader_term
-        or receipt.revocation_frontier_sequence
-        != revocation_frontier.frontier_sequence
-        or receipt.revocation_frontier_digest
-        != revocation_frontier.frontier_digest
+        or receipt.revocation_frontier_sequence != revocation_frontier.frontier_sequence
+        or receipt.revocation_frontier_digest != revocation_frontier.frontier_digest
     ):
         raise EngineeringError("distributed_fence_revocation_frontier_mismatch")
     if revocation_frontier.observed_unix_ns < receipt.observed_unix_ns:
@@ -512,8 +539,7 @@ def admit_distributed_fence(
                 raise EngineeringError("distributed_cluster_frontier_conflict")
 
         holder = store.connection.execute(
-            "SELECT * FROM distributed_fence_frontiers "
-            "WHERE cluster_id=? AND holder=?",
+            "SELECT * FROM distributed_fence_frontiers WHERE cluster_id=? AND holder=?",
             (receipt.cluster_id, receipt.holder),
         ).fetchone()
         incoming_holder = (
@@ -525,10 +551,21 @@ def admit_distributed_fence(
         if holder is not None:
             _require_persisted_types(
                 holder,
-                text=("leader_id", "revocation_frontier_digest", "fence_receipt_digest",
-                      "lease_id", "source_commit", "source_tree"),
-                integers=("leader_term", "revocation_frontier_sequence", "authority_epoch",
-                          "fencing_token", "lease_revision"),
+                text=(
+                    "leader_id",
+                    "revocation_frontier_digest",
+                    "fence_receipt_digest",
+                    "lease_id",
+                    "source_commit",
+                    "source_tree",
+                ),
+                integers=(
+                    "leader_term",
+                    "revocation_frontier_sequence",
+                    "authority_epoch",
+                    "fencing_token",
+                    "lease_revision",
+                ),
                 code="distributed_fence_frontier_invalid",
             )
             current_holder = (
@@ -665,8 +702,7 @@ def verify_persisted_distributed_fence(
             (receipt.cluster_id,),
         ).fetchone()
         holder = store.connection.execute(
-            "SELECT * FROM distributed_fence_frontiers "
-            "WHERE cluster_id=? AND holder=?",
+            "SELECT * FROM distributed_fence_frontiers WHERE cluster_id=? AND holder=?",
             (receipt.cluster_id, receipt.holder),
         ).fetchone()
         if cluster is None or holder is None:
@@ -679,10 +715,21 @@ def verify_persisted_distributed_fence(
         )
         _require_persisted_types(
             holder,
-            text=("leader_id", "revocation_frontier_digest", "fence_receipt_digest",
-                  "lease_id", "source_commit", "source_tree"),
-            integers=("leader_term", "revocation_frontier_sequence", "authority_epoch",
-                      "fencing_token", "lease_revision"),
+            text=(
+                "leader_id",
+                "revocation_frontier_digest",
+                "fence_receipt_digest",
+                "lease_id",
+                "source_commit",
+                "source_tree",
+            ),
+            integers=(
+                "leader_term",
+                "revocation_frontier_sequence",
+                "authority_epoch",
+                "fencing_token",
+                "lease_revision",
+            ),
             code="distributed_fence_frontier_invalid",
         )
         if (
@@ -725,8 +772,7 @@ def distributed_fence_frontier(
         (cluster_id,),
     ).fetchone()
     row = store.connection.execute(
-        "SELECT * FROM distributed_fence_frontiers "
-        "WHERE cluster_id=? AND holder=?",
+        "SELECT * FROM distributed_fence_frontiers WHERE cluster_id=? AND holder=?",
         (cluster_id, holder),
     ).fetchone()
     if cluster is None or row is None:
@@ -753,9 +799,7 @@ def distributed_fence_frontier(
         "clusterRevocationFrontierSequence": int(
             cluster["revocation_frontier_sequence"]
         ),
-        "clusterRevocationFrontierDigest": str(
-            cluster["revocation_frontier_digest"]
-        ),
+        "clusterRevocationFrontierDigest": str(cluster["revocation_frontier_digest"]),
     }
 
 
@@ -789,7 +833,9 @@ def verify_external_audit_anchor(
         or anchor["eventDigest"] == "0" * 64
     ):
         raise EngineeringError("audit_anchor_empty")
-    envelope = _registered_envelope(store, envelope, now, "audit_anchor_binding_mismatch")
+    envelope = _registered_envelope(
+        store, envelope, now, "audit_anchor_binding_mismatch"
+    )
     if envelope.expires_unix_ns <= now:
         raise EngineeringError("audit_anchor_envelope_stale")
     if (
@@ -936,6 +982,7 @@ def verify_external_key_custody(
     canonical.sort(key=lambda item: (item.provider, item.key_id, item.roles))
     return semantic_digest([asdict(item) for item in canonical])
 
+
 def verify_production_controls(
     lease: LeaseReceipt,
     envelope: WorkEnvelope,
@@ -956,8 +1003,10 @@ def verify_production_controls(
     """
     if not isinstance(store, EngineeringStore):
         raise EngineeringError("distributed_fence_store_required")
-    custody_values = custody if isinstance(custody, KeyCustodyReceipt) else bounded_tuple(
-        custody, MAX_KEY_CUSTODY_ROLES, "key_custody_receipt_limit"
+    custody_values = (
+        custody
+        if isinstance(custody, KeyCustodyReceipt)
+        else bounded_tuple(custody, MAX_KEY_CUSTODY_ROLES, "key_custody_receipt_limit")
     )
     with store._transaction():
         now = store._now(now_ns)

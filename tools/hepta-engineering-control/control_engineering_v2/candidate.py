@@ -170,7 +170,9 @@ def is_candidate_oracle_path(value: str) -> bool:
         return True
     if name in _ORACLE_EXACT_FILES or name.startswith(_ORACLE_CONFIG_PREFIXES):
         return True
-    return name.startswith(_ORACLE_FILE_PREFIXES) or name.endswith(_ORACLE_FILE_SUFFIXES)
+    return name.startswith(_ORACLE_FILE_PREFIXES) or name.endswith(
+        _ORACLE_FILE_SUFFIXES
+    )
 
 
 @dataclass(frozen=True)
@@ -183,10 +185,17 @@ class Mutation:
 
     def normalized(self) -> "Mutation":
         if self.operation == "no_change":
-            if any((self.path, self.expected_text, self.replacement_text, self.target_path)):
+            if any(
+                (self.path, self.expected_text, self.replacement_text, self.target_path)
+            ):
                 raise EngineeringError("invalid_no_change")
             return self
-        if self.operation not in {"add_file", "replace_text", "delete_file", "rename_file"}:
+        if self.operation not in {
+            "add_file",
+            "replace_text",
+            "delete_file",
+            "rename_file",
+        }:
             raise EngineeringError("unsupported_mutation")
         path = canonical_repo_path(self.path)
         target_path = (
@@ -203,9 +212,13 @@ class Mutation:
                 raise EngineeringError("invalid_mutation_text")
         if self.operation == "add_file" and (self.expected_text or self.target_path):
             raise EngineeringError("invalid_add_precondition")
-        if self.operation == "delete_file" and (self.replacement_text or self.target_path):
+        if self.operation == "delete_file" and (
+            self.replacement_text or self.target_path
+        ):
             raise EngineeringError("invalid_delete_replacement")
-        if self.operation == "replace_text" and (not self.expected_text or self.target_path):
+        if self.operation == "replace_text" and (
+            not self.expected_text or self.target_path
+        ):
             raise EngineeringError("empty_replace_precondition")
         if self.operation == "rename_file":
             if not target_path or target_path == path or self.replacement_text:
@@ -455,12 +468,16 @@ def _git_bytes(
 
 
 def _git(
-    root: Path, *args: str, allow_failure: bool = False,
+    root: Path,
+    *args: str,
+    allow_failure: bool = False,
     deadline_ns: int | None = None,
 ) -> str:
     try:
         return (
-            _git_bytes(root, *args, allow_failure=allow_failure, deadline_ns=deadline_ns)
+            _git_bytes(
+                root, *args, allow_failure=allow_failure, deadline_ns=deadline_ns
+            )
             .decode("utf-8")
             .rstrip("\r\n")
         )
@@ -571,7 +588,9 @@ def _candidate_mutation_paths(mutation: Mutation | MutationSet) -> tuple[str, ..
     return (mutation.path,)
 
 
-def _normalize_candidate_mutation(value: Mutation | MutationSet) -> Mutation | MutationSet:
+def _normalize_candidate_mutation(
+    value: Mutation | MutationSet,
+) -> Mutation | MutationSet:
     if isinstance(value, Mutation):
         return value.normalized()
     if isinstance(value, MutationSet):
@@ -671,7 +690,11 @@ def generate_candidates(
                 None,
             )
         )
-    if not result or not isinstance(result[0].mutation, Mutation) or result[0].mutation.operation != "no_change":
+    if (
+        not result
+        or not isinstance(result[0].mutation, Mutation)
+        or result[0].mutation.operation != "no_change"
+    ):
         raise EngineeringError("no_change_missing")
     return tuple(result)
 
@@ -752,9 +775,7 @@ def _apply_mutation(worktree: Path, mutation: Mutation) -> None:
             raise EngineeringError("mutation_target_invalid") from None
 
 
-def _apply_candidate_mutation(
-    worktree: Path, mutation: Mutation | MutationSet
-) -> None:
+def _apply_candidate_mutation(worktree: Path, mutation: Mutation | MutationSet) -> None:
     if isinstance(mutation, MutationSet):
         for item in mutation.mutations:
             _apply_mutation(worktree, item)
@@ -763,7 +784,10 @@ def _apply_candidate_mutation(
 
 
 def _git_tree_entries(
-    root: Path, base_commit: str, *, deadline_ns: int | None = None,
+    root: Path,
+    base_commit: str,
+    *,
+    deadline_ns: int | None = None,
 ) -> tuple[GitTreeEntry, ...]:
     output = _git_bytes(
         root,
@@ -1042,7 +1066,9 @@ def _tree_manifest(root: Path, *, deadline_ns: int | None = None) -> TreeManifes
 
 
 def _manifest_digest(
-    manifest: Mapping[str, ManifestEntry], *, deadline_ns: int | None = None,
+    manifest: Mapping[str, ManifestEntry],
+    *,
+    deadline_ns: int | None = None,
 ) -> str:
     digest = hashlib.sha256()
     for path in sorted(manifest):
@@ -1142,9 +1168,14 @@ def _source_boundary_digest(root: Path, *, deadline_ns: int | None = None) -> st
     )
     if status:
         raise EngineeringError("source_tree_mutated")
-    identity = _git_bytes(root, "rev-parse", "HEAD", "HEAD^{tree}", deadline_ns=deadline_ns)
+    identity = _git_bytes(
+        root, "rev-parse", "HEAD", "HEAD^{tree}", deadline_ns=deadline_ns
+    )
     refs = _git_bytes(
-        root, "for-each-ref", "--format=%(refname) %(objectname)", deadline_ns=deadline_ns,
+        root,
+        "for-each-ref",
+        "--format=%(refname) %(objectname)",
+        deadline_ns=deadline_ns,
     )
     return hashlib.sha256(identity + b"\x00" + status + b"\x00" + refs).hexdigest()
 
@@ -1244,7 +1275,10 @@ def _bubblewrap_command(
 
 
 def _admit_bubblewrap(
-    workspace: Path, envelope: CandidateEnvelope, *, deadline_ns: int | None = None,
+    workspace: Path,
+    envelope: CandidateEnvelope,
+    *,
+    deadline_ns: int | None = None,
 ) -> str:
     if not sys.platform.startswith("linux") or os.name != "posix":
         raise EngineeringError("network_isolation_unavailable")
@@ -1351,7 +1385,9 @@ def sandbox_candidate(
         raise EngineeringError("git_operation_failed") from None
     if _git(root, "rev-parse", "HEAD", deadline_ns=deadline_ns) != envelope.base_commit:
         raise EngineeringError("source_head_drift")
-    source_tree = _git(root, "rev-parse", f"{envelope.base_commit}^{{tree}}", deadline_ns=deadline_ns)
+    source_tree = _git(
+        root, "rev-parse", f"{envelope.base_commit}^{{tree}}", deadline_ns=deadline_ns
+    )
     if not _valid_sha1(source_tree):
         raise EngineeringError("invalid_git_identity")
     source_boundary_before = _source_boundary_digest(root, deadline_ns=deadline_ns)
@@ -1430,7 +1466,10 @@ def sandbox_candidate(
                 processes=envelope.processes,
             )
             results.append((label, code))
-            if _source_boundary_digest(root, deadline_ns=deadline_ns) != source_boundary_before:
+            if (
+                _source_boundary_digest(root, deadline_ns=deadline_ns)
+                != source_boundary_before
+            ):
                 raise EngineeringError("source_tree_mutated")
             if _tree_manifest(workspace, deadline_ns=deadline_ns) != candidate_manifest:
                 raise EngineeringError("source_tree_mutated")
@@ -1456,16 +1495,19 @@ def sandbox_candidate(
             raise EngineeringError("protected_path")
         if any(is_candidate_oracle_path(path) for path in post_changed):
             raise EngineeringError("candidate_oracle_path")
-        source_after = _git(root, "rev-parse", f"{envelope.base_commit}^{{tree}}", deadline_ns=deadline_ns)
+        source_after = _git(
+            root,
+            "rev-parse",
+            f"{envelope.base_commit}^{{tree}}",
+            deadline_ns=deadline_ns,
+        )
         if source_after != source_tree:
             raise EngineeringError("source_tree_mutated")
         _remaining_seconds(deadline_ns)
     # TemporaryDirectory cleanup is part of the admitted boundary: it must
     # finish before elapsed duration, receipt provenance or success is returned.
     _remaining_seconds(deadline_ns)
-    passed = len(results) == len(check_values) and all(
-        code == 0 for _, code in results
-    )
+    passed = len(results) == len(check_values) and all(code == 0 for _, code in results)
     receipt = SandboxReceipt(
         candidate.candidate_id,
         envelope.base_commit,

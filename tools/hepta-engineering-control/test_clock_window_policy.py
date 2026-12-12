@@ -39,7 +39,10 @@ class ClockPolicyTests(unittest.TestCase):
             ((100, 201, 100), "receipt_validity_window"),
         )
         for (observed, expires, now), code in cases:
-            with self.subTest(code=code), self.assertRaisesRegex(EngineeringError, code):
+            with (
+                self.subTest(code=code),
+                self.assertRaisesRegex(EngineeringError, code),
+            ):
                 validate_signed_window(
                     observed,
                     expires,

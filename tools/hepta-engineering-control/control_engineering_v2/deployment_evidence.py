@@ -4,6 +4,7 @@ These contracts verify observations produced outside control.engineering. They d
 not deploy a target, operate a backup system, approve a release, or change the
 canonical production_implementation fact.
 """
+
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
@@ -196,7 +197,11 @@ def verify_production_acceptance_evidence(
     target = checked_id(deployment.target_id, "target_id")
     checked_id(deployment.environment, "environment")
     checked_id(operator.operator_id, "operator_id")
-    if recovery.target_id != target or rollback.target_id != target or operator.target_id != target:
+    if (
+        recovery.target_id != target
+        or rollback.target_id != target
+        or operator.target_id != target
+    ):
         raise EngineeringError("production_evidence_target_mismatch")
     source_commit = _git_sha(deployment.source_commit, "source_commit")
     source_tree = _git_sha(deployment.source_tree, "source_tree")

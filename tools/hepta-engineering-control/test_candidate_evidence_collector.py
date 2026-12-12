@@ -1,4 +1,5 @@
 """Local collector tests; these are not runtime or production receipts."""
+
 from __future__ import annotations
 
 import hashlib
@@ -12,7 +13,10 @@ import unittest
 from unittest.mock import patch
 
 
-SCRIPT = Path(__file__).resolve().parents[2] / "scripts/control_engineering_candidate_evidence.py"
+SCRIPT = (
+    Path(__file__).resolve().parents[2]
+    / "scripts/control_engineering_candidate_evidence.py"
+)
 SPEC = importlib.util.spec_from_file_location("ce_candidate_collector_test", SCRIPT)
 assert SPEC is not None and SPEC.loader is not None
 collector = importlib.util.module_from_spec(SPEC)
@@ -30,11 +34,17 @@ class CandidateEvidenceCollectorTests(unittest.TestCase):
 
     def command(self, label, code, timeout=5):
         result = collector.run_command(
-            self.root, self.output, label, [sys.executable, "-c", code],
-            dict(os.environ), timeout_seconds=timeout,
+            self.root,
+            self.output,
+            label,
+            [sys.executable, "-c", code],
+            dict(os.environ),
+            timeout_seconds=timeout,
         )
         log = self.output / result["logFile"]
-        self.assertEqual(result["logSha256"], hashlib.sha256(log.read_bytes()).hexdigest())
+        self.assertEqual(
+            result["logSha256"], hashlib.sha256(log.read_bytes()).hexdigest()
+        )
         self.assertEqual(result["logBytes"], log.stat().st_size)
         return result
 
@@ -57,8 +67,12 @@ class CandidateEvidenceCollectorTests(unittest.TestCase):
 
     def test_missing_executable_is_a_failure(self):
         result = collector.run_command(
-            self.root, self.output, "missing", [str(self.root / "does-not-exist")],
-            dict(os.environ), timeout_seconds=1,
+            self.root,
+            self.output,
+            "missing",
+            [str(self.root / "does-not-exist")],
+            dict(os.environ),
+            timeout_seconds=1,
         )
         self.assertEqual(result["exitCode"], 127)
         self.assertEqual(result["status"], "failed")
@@ -73,7 +87,9 @@ class CandidateEvidenceCollectorTests(unittest.TestCase):
     def test_json_update_is_complete_and_has_no_temporary_tail(self):
         path = self.output / "receipt.json"
         collector.write_json(path, {"qualificationPassed": False})
-        collector.write_json(path, {"qualificationPassed": False, "failure": "retained"})
+        collector.write_json(
+            path, {"qualificationPassed": False, "failure": "retained"}
+        )
         self.assertEqual(json.loads(path.read_text())["failure"], "retained")
         self.assertFalse(path.with_suffix(".json.tmp").exists())
 
@@ -82,19 +98,32 @@ class CandidateEvidenceCollectorTests(unittest.TestCase):
         scripts.mkdir()
         (scripts / SCRIPT.name).write_bytes(SCRIPT.read_bytes())
         self.output.mkdir()
-        collector.write_json(self.output / "unittest.json", {
-            "testsRun": 1, "skipped": [],
-        })
+        collector.write_json(
+            self.output / "unittest.json",
+            {
+                "testsRun": 1,
+                "skipped": [],
+            },
+        )
         plan = [
             ("first-failure", [sys.executable, "-c", "raise SystemExit(3)"]),
             ("later-success", [sys.executable, "-c", "print('still executed')"]),
         ]
+
         def fixture_git(_root, *arguments, **_kwargs):
             return "" if arguments[0] == "status" else "a" * 40
-        with patch.object(collector, "git", side_effect=fixture_git), patch.object(
-            collector, "command_plan", return_value=plan,
+
+        with (
+            patch.object(collector, "git", side_effect=fixture_git),
+            patch.object(
+                collector,
+                "command_plan",
+                return_value=plan,
+            ),
         ):
-            receipt = collector.qualify_lane(self.root, self.output, "a" * 40, "b" * 40, "fixture")
+            receipt = collector.qualify_lane(
+                self.root, self.output, "a" * 40, "b" * 40, "fixture"
+            )
         self.assertEqual([row["exitCode"] for row in receipt["commandRecords"]], [3, 0])
         self.assertFalse(receipt["qualificationPassed"])
         self.assertFalse(receipt["independentAcceptance"])

@@ -66,6 +66,7 @@ class EvaluatorIndependenceReceipt:
     help decide whether a candidate is eligible to request that independent
     review; it cannot mint or replace the canonical receipt.
     """
+
     generator_principal: str
     generator_signing_identity: str
     evaluator_principal: str
@@ -90,8 +91,7 @@ class EvidenceDecision:
 class SignatureTrustStore(Protocol):
     """Pluggable signer/verifier port; production may be backed by HSM/KMS."""
 
-    def sign(self, value: object, issuer: str, signing_identity: str) -> str:
-        ...
+    def sign(self, value: object, issuer: str, signing_identity: str) -> str: ...
 
     def verify(
         self,
@@ -99,8 +99,7 @@ class SignatureTrustStore(Protocol):
         issuer: str,
         signing_identity: str,
         signature: str,
-    ) -> bool:
-        ...
+    ) -> bool: ...
 
 
 class HmacTrustStore:

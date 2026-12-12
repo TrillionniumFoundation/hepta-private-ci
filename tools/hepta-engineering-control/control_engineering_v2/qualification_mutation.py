@@ -1,4 +1,5 @@
 """Run a retained strong-sandbox mutation campaign over real package bytes."""
+
 from __future__ import annotations
 
 import argparse
@@ -25,9 +26,12 @@ def _git(root: Path, *args: str) -> str:
     # redirection, hooks, signing helpers and templates must never execute here.
     return run_git(
         root,
-        "-c", "core.hooksPath=" + os.devnull,
-        "-c", "commit.gpgSign=false",
-        "-c", "init.templateDir=",
+        "-c",
+        "core.hooksPath=" + os.devnull,
+        "-c",
+        "commit.gpgSign=false",
+        "-c",
+        "init.templateDir=",
         *args,
     )
 
@@ -146,9 +150,7 @@ def build_mutation_campaign(repository: str | Path) -> dict[str, object]:
                 "schema": _SCHEMA,
                 "mutants": len(mutants),
                 "killed": len(receipt.killed_mutant_ids),
-                "mutationScore": (
-                    len(receipt.killed_mutant_ids) / len(mutants)
-                ),
+                "mutationScore": (len(receipt.killed_mutant_ids) / len(mutants)),
                 "productionAccepted": False,
                 "releaseAuthority": False,
             }

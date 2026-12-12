@@ -123,7 +123,10 @@ class OwnerTransactionTests(unittest.TestCase):
 
     def test_current_schema_unexpected_trigger_and_view_are_rejected_at_open(self):
         for object_kind in ("trigger", "view"):
-            with self.subTest(object_kind=object_kind), tempfile.TemporaryDirectory() as temporary:
+            with (
+                self.subTest(object_kind=object_kind),
+                tempfile.TemporaryDirectory() as temporary,
+            ):
                 path = Path(temporary) / "owner.sqlite3"
                 with EngineeringStore(path):
                     pass
@@ -189,7 +192,9 @@ class OwnerTransactionTests(unittest.TestCase):
 
         canonical = "CREATE TABLE IF NOT EXISTS x(v TEXT DEFAULT 'Keep  Two')"
         equivalent = "create   table x(v text default 'Keep  Two')"
-        self.assertEqual(_normalize_schema_sql(canonical), _normalize_schema_sql(equivalent))
+        self.assertEqual(
+            _normalize_schema_sql(canonical), _normalize_schema_sql(equivalent)
+        )
         for changed in ("Keep Two", "keep  two", "IF NOT EXISTS"):
             with self.subTest(changed=changed):
                 self.assertNotEqual(
@@ -282,8 +287,7 @@ class OwnerTransactionTests(unittest.TestCase):
                 ):
                     self.assertIsNotNone(
                         store.connection.execute(
-                            "SELECT 1 FROM sqlite_master "
-                            "WHERE type='table' AND name=?",
+                            "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",
                             (table,),
                         ).fetchone()
                     )
@@ -540,7 +544,6 @@ class EngineeringCliTests(unittest.TestCase):
             text=True,
             timeout=30,
         )
-
 
     def readiness_facts(self):
         return ProductionReadinessFacts(

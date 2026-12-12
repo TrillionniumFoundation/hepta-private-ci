@@ -49,8 +49,14 @@ def run_git_bytes(
         try:
             process = subprocess.Popen(
                 [
-                    "git", "-c", "core.fsmonitor=false", "-c",
-                    "core.untrackedCache=false", "-C", str(root), *args,
+                    "git",
+                    "-c",
+                    "core.fsmonitor=false",
+                    "-c",
+                    "core.untrackedCache=false",
+                    "-C",
+                    str(root),
+                    *args,
                 ],
                 stdin=subprocess.DEVNULL,
                 stdout=stdout,
@@ -104,12 +110,16 @@ def run_git(
     timeout_seconds: int = 30,
 ) -> str:
     try:
-        return run_git_bytes(
-            root,
-            *args,
-            maximum_output_bytes=maximum_output_bytes,
-            timeout_seconds=timeout_seconds,
-        ).decode("utf-8").strip()
+        return (
+            run_git_bytes(
+                root,
+                *args,
+                maximum_output_bytes=maximum_output_bytes,
+                timeout_seconds=timeout_seconds,
+            )
+            .decode("utf-8")
+            .strip()
+        )
     except UnicodeDecodeError:
         raise EngineeringError("git_read_failed") from None
 

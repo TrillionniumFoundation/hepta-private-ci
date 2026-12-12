@@ -1053,7 +1053,6 @@ const TEXT: &str = r##"} pub fn raw_decoy() {}"##;
                 self.rows["alpha"]["claimBoundary"][claim] = False
                 self.change_maps()
 
-
     def test_selected_verify_isolated_from_unrelated_module_drift(self):
         self.write("src/beta/lib.rs", "pub fn changed_beta() {}\n")
         self.commit("drift only the unrelated module")
@@ -1064,8 +1063,14 @@ const TEXT: &str = r##"} pub fn raw_decoy() {}"##;
             self.verify()
 
     def test_selected_verify_rejects_unknown_or_empty_selection(self):
-        for selection, message in (([], "empty module selection"), (["unknown"], "unknown modules")):
-            with self.subTest(selection=selection), self.assertRaisesRegex(SystemExit, message):
+        for selection, message in (
+            ([], "empty module selection"),
+            (["unknown"], "unknown modules"),
+        ):
+            with (
+                self.subTest(selection=selection),
+                self.assertRaisesRegex(SystemExit, message),
+            ):
                 self.verify(selection)
 
     def test_selected_verify_scopes_hidden_index_rejection(self):
@@ -1074,7 +1079,9 @@ const TEXT: &str = r##"} pub fn raw_decoy() {}"##;
         self.assertEqual(selected["selectedModules"], ["alpha"])
         self.git("update-index", "--no-skip-worktree", "src/beta/lib.rs")
         self.git("update-index", "--skip-worktree", "src/alpha/lib.rs")
-        with self.assertRaisesRegex(SystemExit, "materialize the selected module inputs"):
+        with self.assertRaisesRegex(
+            SystemExit, "materialize the selected module inputs"
+        ):
             self.verify(["alpha"])
 
     def test_exact_blob_retains_squashed_provenance_but_not_unrelated_observation(self):
@@ -1082,14 +1089,20 @@ const TEXT: &str = r##"} pub fn raw_decoy() {}"##;
         row["mappingSourceIdentityMode"] = "exact_blob"
         row["sourceIdentityPolicy"] = "candidate_or_exact_observation_v1"
         unrelated = self.git(
-            "-c", "commit.gpgsign=false", "commit-tree", self.anchor["tree"],
-            "-m", "pre-squash provenance",
+            "-c",
+            "commit.gpgsign=false",
+            "commit-tree",
+            self.anchor["tree"],
+            "-m",
+            "pre-squash provenance",
         )
         provenance = {"commit": unrelated, "tree": self.anchor["tree"]}
         row["sourceBase"] = provenance.copy()
         row["observedAtHead"] = self.anchor.copy()
         row["observedSourcePaths"] = ["src/alpha"]
-        row["operations"][0]["sourceBlob"] = self.git("rev-parse", "HEAD:src/alpha/lib.rs")
+        row["operations"][0]["sourceBlob"] = self.git(
+            "rev-parse", "HEAD:src/alpha/lib.rs"
+        )
         self.change_maps()
         self.assertEqual(self.verify()["provenanceAnchoredExactBlobMaps"], 1)
         row["observedAtHead"] = provenance.copy()
@@ -1222,7 +1235,9 @@ class ExactManifestCompositionTests(unittest.TestCase):
 
     def test_exact_manifest_accepts_current_objects_with_old_observation(self):
         self.prepare_manifest()
-        self.fixture.write("src/alpha/lib.rs", "pub fn calculate() { let value = 2; }\n")
+        self.fixture.write(
+            "src/alpha/lib.rs", "pub fn calculate() { let value = 2; }\n"
+        )
         self.fixture.commit("update current implementation")
         self.refresh_manifest()
         result = self.verify_alpha()
@@ -1239,7 +1254,9 @@ class ExactManifestCompositionTests(unittest.TestCase):
 
     def test_exact_manifest_rejects_stale_current_object(self):
         self.prepare_manifest()
-        self.fixture.write("tests/native.rs", "#[test] fn qualified() { let changed = 1; }\n")
+        self.fixture.write(
+            "tests/native.rs", "#[test] fn qualified() { let changed = 1; }\n"
+        )
         self.fixture.commit("change observed test bytes")
         with self.assertRaisesRegex(SystemExit, "exact source object drift"):
             self.verify_alpha()
@@ -1247,7 +1264,8 @@ class ExactManifestCompositionTests(unittest.TestCase):
     def test_exact_manifest_requires_all_observed_inputs(self):
         self.prepare_manifest()
         self.row["sourceObjects"] = [
-            entry for entry in self.row["sourceObjects"]
+            entry
+            for entry in self.row["sourceObjects"]
             if entry["path"] != "tests/native.rs"
         ]
         self.fixture.change_maps()
@@ -1273,19 +1291,25 @@ class ExactManifestCompositionTests(unittest.TestCase):
 
     def test_manifest_migration_refreshes_evidence_without_execution_claims(self):
         self.prepare_manifest()
-        self.fixture.write("src/alpha/lib.rs", "pub fn calculate() { let value = 3; }\n")
+        self.fixture.write(
+            "src/alpha/lib.rs", "pub fn calculate() { let value = 3; }\n"
+        )
         self.fixture.commit("change mapped implementation")
         with contextlib.redirect_stdout(io.StringIO()):
             maps.migrate(["alpha"])
         migrated = maps.load("docs/modules/alpha/IMPLEMENTATION_MAP.json")
-        self.assertEqual(migrated["sourceIdentityPolicy"], "candidate_or_exact_manifest_v2")
+        self.assertEqual(
+            migrated["sourceIdentityPolicy"], "candidate_or_exact_manifest_v2"
+        )
         self.assertFalse(migrated["claimBoundary"]["productExecutionProved"])
         self.fixture.commit("commit refreshed exact manifest")
         self.verify_alpha()
 
     def test_development_profile_does_not_recertify_historical_evidence(self):
         self.prepare_manifest()
-        self.fixture.write("tests/native.rs", "#[test] fn qualified() { let changed = 4; }\n")
+        self.fixture.write(
+            "tests/native.rs", "#[test] fn qualified() { let changed = 4; }\n"
+        )
         result = self.verify_alpha(profile="development")
         self.assertEqual(result["verificationProfile"], "development")
         self.assertFalse(result["historicalEvidenceRevalidated"])
@@ -1294,17 +1318,22 @@ class ExactManifestCompositionTests(unittest.TestCase):
             self.verify_alpha()
 
     def test_selected_module_requires_visible_imported_verifier_helper(self):
-        self.fixture.write("scripts/hepta_module_source_roots.py", "# local fixture helper\n")
+        self.fixture.write(
+            "scripts/hepta_module_source_roots.py", "# local fixture helper\n"
+        )
         self.fixture.commit("record the imported verifier helper")
-        self.fixture.git("update-index", "--skip-worktree", "scripts/hepta_module_source_roots.py")
-        with self.assertRaisesRegex(SystemExit, "materialize the selected module inputs"):
+        self.fixture.git(
+            "update-index", "--skip-worktree", "scripts/hepta_module_source_roots.py"
+        )
+        with self.assertRaisesRegex(
+            SystemExit, "materialize the selected module inputs"
+        ):
             self.verify_alpha()
 
     def test_selected_module_still_requires_globally_clean_tracked_files(self):
         self.fixture.write("README.md", "uncommitted unrelated tracked file\n")
         with self.assertRaisesRegex(SystemExit, "dirty"):
             self.verify_alpha()
-
 
 
 if __name__ == "__main__":

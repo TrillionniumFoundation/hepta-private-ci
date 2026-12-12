@@ -102,7 +102,9 @@ class KeyCustodyContinuityTests(unittest.TestCase):
             revocation_frontier_digest="c" * 64,
             external_audit_anchor_digest="d" * 64,
             current_keys=self.keys("epoch-two"),
-            retiring_keys=tuple(sorted(previous.current_keys, key=lambda row: row.role)),
+            retiring_keys=tuple(
+                sorted(previous.current_keys, key=lambda row: row.role)
+            ),
             dual_window_expires_unix_ns=self.now + 500,
             issuer="key_custody_authority",
             signing_identity="custody-attestor-v1",
@@ -143,7 +145,9 @@ class KeyCustodyContinuityTests(unittest.TestCase):
             expires_unix_ns=self.now + 1_000,
         )
         receipt = self.sign(value)
-        with self.assertRaisesRegex(EngineeringError, "key_custody_previous_receipt_required"):
+        with self.assertRaisesRegex(
+            EngineeringError, "key_custody_previous_receipt_required"
+        ):
             verify_key_custody_continuity(
                 receipt,
                 self.trust,
@@ -152,7 +156,9 @@ class KeyCustodyContinuityTests(unittest.TestCase):
                 expected_merge_sha=self.merge_sha,
                 now_ns=self.now,
             )
-        with self.assertRaisesRegex(EngineeringError, "key_custody_previous_set_mismatch"):
+        with self.assertRaisesRegex(
+            EngineeringError, "key_custody_previous_set_mismatch"
+        ):
             verify_key_custody_continuity(
                 receipt,
                 self.trust,
@@ -175,7 +181,9 @@ class KeyCustodyContinuityTests(unittest.TestCase):
             revocation_frontier_digest="c" * 64,
             external_audit_anchor_digest="d" * 64,
             current_keys=previous.current_keys,
-            retiring_keys=tuple(sorted(previous.current_keys, key=lambda row: row.role)),
+            retiring_keys=tuple(
+                sorted(previous.current_keys, key=lambda row: row.role)
+            ),
             dual_window_expires_unix_ns=self.now + 500,
             issuer="key_custody_authority",
             signing_identity="custody-attestor-v1",
@@ -206,7 +214,9 @@ class KeyCustodyContinuityTests(unittest.TestCase):
                 now_ns=self.now,
             )
         tampered = replace(receipt, external_audit_anchor_digest="f" * 64)
-        with self.assertRaisesRegex(EngineeringError, "key_custody_continuity_signature"):
+        with self.assertRaisesRegex(
+            EngineeringError, "key_custody_continuity_signature"
+        ):
             verify_key_custody_continuity(
                 tampered,
                 self.trust,

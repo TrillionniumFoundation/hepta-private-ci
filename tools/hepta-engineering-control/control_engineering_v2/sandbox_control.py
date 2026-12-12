@@ -16,7 +16,11 @@ except ImportError:  # Windows portable fixtures cannot be strong sandbox eviden
     _fcntl = None
 
 from .candidate import (
-    Candidate, CandidateEnvelope, SandboxReceipt, _normalize_checks, sandbox_candidate,
+    Candidate,
+    CandidateEnvelope,
+    SandboxReceipt,
+    _normalize_checks,
+    sandbox_candidate,
 )
 from .control_plane import EngineeringError, semantic_digest
 
@@ -72,8 +76,7 @@ class SandboxCoordinator:
             # This path is intentionally not caller-configurable. All cooperating
             # processes for one UID must contend on the same eight host slots.
             directory = (
-                _HOST_ADMISSION_ROOT
-                / f"hepta-engineering-sandbox-slots-{os.getuid()}"
+                _HOST_ADMISSION_ROOT / f"hepta-engineering-sandbox-slots-{os.getuid()}"
             )
             try:
                 directory.mkdir(mode=0o700, parents=True, exist_ok=True)

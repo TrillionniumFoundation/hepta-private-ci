@@ -369,15 +369,31 @@ from .worker_identity import (
     renew_worker_registration as renew_worker_identity,
 )
 
-__all__.extend([
-    "ControlCapacityDecision", "ControlCapacityMeasurement", "ControlCapacityPolicy",
-    "REFERENCE_CONTROL_CAPACITY_POLICY", "evaluate_control_capacity",
-    "measure_control_capacity", "require_new_work_capacity",
-    "DatabaseCapacityDecision", "DatabaseCapacityPolicy", "enforce_database_capacity",
-    "evaluate_database_capacity", "SignedClockSkewPolicy", "STRICT_CLOCK_POLICY",
-    "ClockPolicy", "ClockWindowDecision", "EngineeringClock", "FixedEngineeringClock",
-    "SystemEngineeringClock", "validate_clock_window",
-    "PredecessorBoundWorkerRegistrationRenewalReceipt",
-    "renew_predecessor_bound_worker_registration", "WorkerRegistrationRenewalDecision",
-    "WorkerIdentityRenewalReceipt", "renew_worker_identity",
-])
+__all__.extend(
+    [
+        "ControlCapacityDecision",
+        "ControlCapacityMeasurement",
+        "ControlCapacityPolicy",
+        "REFERENCE_CONTROL_CAPACITY_POLICY",
+        "evaluate_control_capacity",
+        "measure_control_capacity",
+        "require_new_work_capacity",
+        "DatabaseCapacityDecision",
+        "DatabaseCapacityPolicy",
+        "enforce_database_capacity",
+        "evaluate_database_capacity",
+        "SignedClockSkewPolicy",
+        "STRICT_CLOCK_POLICY",
+        "ClockPolicy",
+        "ClockWindowDecision",
+        "EngineeringClock",
+        "FixedEngineeringClock",
+        "SystemEngineeringClock",
+        "validate_clock_window",
+        "PredecessorBoundWorkerRegistrationRenewalReceipt",
+        "renew_predecessor_bound_worker_registration",
+        "WorkerRegistrationRenewalDecision",
+        "WorkerIdentityRenewalReceipt",
+        "renew_worker_identity",
+    ]
+)

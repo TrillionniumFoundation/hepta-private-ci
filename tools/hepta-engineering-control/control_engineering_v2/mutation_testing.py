@@ -85,10 +85,8 @@ def _verify_execution(
     ):
         raise EngineeringError("mutation_strong_sandbox_required")
     if (
-        receipt.candidate_state_digest_before
-        != receipt.candidate_state_digest_after
-        or receipt.source_worktree_digest_before
-        != receipt.source_worktree_digest_after
+        receipt.candidate_state_digest_before != receipt.candidate_state_digest_after
+        or receipt.source_worktree_digest_before != receipt.source_worktree_digest_after
         or receipt.source_tree_before != receipt.source_tree_after
     ):
         raise EngineeringError("mutation_execution_drift")
@@ -101,10 +99,7 @@ def _verify_execution(
         checked_sha256(value, label)
         if value == "0" * 64:
             raise EngineeringError("mutation_execution_digest")
-    if (
-        type(result.attempts) is not int
-        or not 1 <= result.attempts <= 3
-    ):
+    if type(result.attempts) is not int or not 1 <= result.attempts <= 3:
         raise EngineeringError("mutation_execution_attempts")
     receipt_digest = semantic_digest(asdict(receipt))
     if tested.sandbox_receipt_digest != receipt_digest:
@@ -128,7 +123,9 @@ def _verify_execution(
         if (
             tested.state != "sandbox_tested"
             or labels != expected_check_labels
-            or any(type(code) is not int or code != 0 for _, code in receipt.check_results)
+            or any(
+                type(code) is not int or code != 0 for _, code in receipt.check_results
+            )
         ):
             raise EngineeringError("mutation_execution_state")
     else:
@@ -157,8 +154,7 @@ def run_mutation_testing(
     checks_value = _normalize_checks(checks)
     check_set_digest = semantic_digest(checks_value)
     check_labels = tuple(
-        hashlib.sha256(canonical_json(check)).hexdigest()[:16]
-        for check in checks_value
+        hashlib.sha256(canonical_json(check)).hexdigest()[:16] for check in checks_value
     )
 
     if (

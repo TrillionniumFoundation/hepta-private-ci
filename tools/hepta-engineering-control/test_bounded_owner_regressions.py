@@ -3,6 +3,7 @@
 All behavior uses EngineeringStore/EngineeringControlProduct. HMAC identities
 below are isolated test fixtures and confer no production acceptance.
 """
+
 from __future__ import annotations
 
 from dataclasses import replace
@@ -32,7 +33,10 @@ from control_engineering_v2 import (
     claim_assignment,
     heartbeat_claim,
 )
-from control_engineering_v2.capacity_policy import StoreCapacityMonitor, evaluate_store_capacity
+from control_engineering_v2.capacity_policy import (
+    StoreCapacityMonitor,
+    evaluate_store_capacity,
+)
 from control_engineering_v2.control_plane import DENIED_AUTHORITIES
 
 
@@ -40,28 +44,52 @@ NOW = 1_000_000_000
 
 
 def trust():
-    return HmacTrustStore({
-        ("engineering_worker_identity", "identity-key"): b"fixture-identity",
-        ("worker-a", "worker-key"): b"fixture-worker",
-    })
+    return HmacTrustStore(
+        {
+            ("engineering_worker_identity", "identity-key"): b"fixture-identity",
+            ("worker-a", "worker-key"): b"fixture-worker",
+        }
+    )
 
 
 def signed(value):
-    return replace(value, signature=trust().sign(value, value.issuer, value.signing_identity))
+    return replace(
+        value, signature=trust().sign(value, value.issuer, value.signing_identity)
+    )
 
 
-def renewal(predecessor, *, revision=1, key="worker-key-b", observed=NOW + 1,
-            expires=NOW + 10_000_000_000):
-    return signed(WorkerRegistrationRenewalReceipt(
-        "worker-a", revision, predecessor, key, ("python",), 4, ("src",),
-        "engineering_worker_identity", "identity-key", observed, expires,
-    ))
+def renewal(
+    predecessor,
+    *,
+    revision=1,
+    key="worker-key-b",
+    observed=NOW + 1,
+    expires=NOW + 10_000_000_000,
+):
+    return signed(
+        WorkerRegistrationRenewalReceipt(
+            "worker-a",
+            revision,
+            predecessor,
+            key,
+            ("python",),
+            4,
+            ("src",),
+            "engineering_worker_identity",
+            "identity-key",
+            observed,
+            expires,
+        )
+    )
 
 
 def renew_in_process(database, repository, receipt, barrier, output, crash=False):
     try:
         with EngineeringControlProduct(
-            database, repository, expected_repository="fixture/repository", trust_store=trust()
+            database,
+            repository,
+            expected_repository="fixture/repository",
+            trust_store=trust(),
         ) as product:
             if barrier is not None:
                 barrier.wait(timeout=20)
@@ -89,7 +117,10 @@ class BoundedOwnerRegressions(unittest.TestCase):
 
     def open_product(self):
         return EngineeringControlProduct(
-            self.database, self.root, expected_repository="fixture/repository", trust_store=trust()
+            self.database,
+            self.root,
+            expected_repository="fixture/repository",
+            trust_store=trust(),
         )
 
     def reopen(self):
@@ -98,9 +129,16 @@ class BoundedOwnerRegressions(unittest.TestCase):
 
     def envelope(self, identity):
         return WorkEnvelope(
-            identity, "a" * 40, "b" * 40, "c" * 64, "d" * 64,
-            "developer-productivity", ("src",), tuple(sorted(DENIED_AUTHORITIES)),
-            4, NOW + 20_000_000_000,
+            identity,
+            "a" * 40,
+            "b" * 40,
+            "c" * 64,
+            "d" * 64,
+            "developer-productivity",
+            ("src",),
+            tuple(sorted(DENIED_AUTHORITIES)),
+            4,
+            NOW + 20_000_000_000,
         )
 
     def issue(self, identity, store=None):
@@ -108,41 +146,81 @@ class BoundedOwnerRegressions(unittest.TestCase):
         return owner.issue_work_envelope(self.envelope(identity), now_ns=NOW)
 
     def registration(self):
-        return self.product.register_worker(signed(WorkerRegistrationReceipt(
-            "worker-a", "worker-key", ("python",), 4, ("src",),
-            "engineering_worker_identity", "identity-key", NOW - 1,
-            NOW + 9_000_000_000,
-        )), now_ns=NOW)
+        return self.product.register_worker(
+            signed(
+                WorkerRegistrationReceipt(
+                    "worker-a",
+                    "worker-key",
+                    ("python",),
+                    4,
+                    ("src",),
+                    "engineering_worker_identity",
+                    "identity-key",
+                    NOW - 1,
+                    NOW + 9_000_000_000,
+                )
+            ),
+            now_ns=NOW,
+        )
 
     def prepare_claim(self):
         self.registration()
         envelope = self.issue("claim-env")
         self.product.plan_work(
             envelope,
-            (EngineeringWorkPackage(
-                0, "package-a", (), ("src/package-a",), required_skills=("python",),
-                capacity_units=1, ci_units=1, review_roles=("architecture",),
-                expected_value_q32=100,
-            ),),
+            (
+                EngineeringWorkPackage(
+                    0,
+                    "package-a",
+                    (),
+                    ("src/package-a",),
+                    required_skills=("python",),
+                    capacity_units=1,
+                    ci_units=1,
+                    review_roles=("architecture",),
+                    expected_value_q32=100,
+                ),
+            ),
             (WorkerProfile("worker-a", ("python",), 4, ("src",)),),
-            (), EngineeringCapacity(1, (ReviewCapacity("architecture", 1),)),
-            generation_id="generation-a", now_ns=NOW,
+            (),
+            EngineeringCapacity(1, (ReviewCapacity("architecture", 1),)),
+            generation_id="generation-a",
+            now_ns=NOW,
         )
         self.product.acquire_lease(
-            "lease-a", "claim-env", "worker-a", ("src/package-a",),
-            authority_epoch=1, expires_unix_ns=NOW + 8_000_000_000, now_ns=NOW + 1,
+            "lease-a",
+            "claim-env",
+            "worker-a",
+            ("src/package-a",),
+            authority_epoch=1,
+            expires_unix_ns=NOW + 8_000_000_000,
+            now_ns=NOW + 1,
         )
         self.product.startup_reconcile(now_ns=NOW + 1)
 
     def result_receipt(self, claim):
         value = WorkerResultReceipt(
-            "worker-a", "worker-key", claim.claim_id, claim.claim_fence,
-            claim.revision, "e" * 64, "success", NOW + 4, NOW + 1_000_000_004,
+            "worker-a",
+            "worker-key",
+            claim.claim_id,
+            claim.claim_fence,
+            claim.revision,
+            "e" * 64,
+            "success",
+            NOW + 4,
+            NOW + 1_000_000_004,
         )
-        return replace(value, signature=trust().sign(value, value.worker_id, value.worker_signing_identity))
+        return replace(
+            value,
+            signature=trust().sign(
+                value, value.worker_id, value.worker_signing_identity
+            ),
+        )
 
     def audit_count(self):
-        return self.product.store.connection.execute("SELECT COUNT(*) FROM audit_events").fetchone()[0]
+        return self.product.store.connection.execute(
+            "SELECT COUNT(*) FROM audit_events"
+        ).fetchone()[0]
 
     def test_event_budget_rejects_before_payload_fetch(self):
         checkpoint = self.product.create_audit_checkpoint(now_ns=NOW)
@@ -153,7 +231,9 @@ class BoundedOwnerRegressions(unittest.TestCase):
         connection.set_trace_callback(trace.append)
         try:
             with self.assertRaisesRegex(EngineeringError, "event_budget_exceeded"):
-                self.product.verify_audit_suffix(checkpoint, budget=AuditVerificationBudget(2))
+                self.product.verify_audit_suffix(
+                    checkpoint, budget=AuditVerificationBudget(2)
+                )
         finally:
             connection.set_trace_callback(None)
         self.assertFalse(any("SELECT * FROM audit_events" in query for query in trace))
@@ -167,7 +247,9 @@ class BoundedOwnerRegressions(unittest.TestCase):
         connection.set_trace_callback(trace.append)
         try:
             with self.assertRaisesRegex(EngineeringError, "payload_budget_exceeded"):
-                self.product.verify_audit_suffix(checkpoint, budget=AuditVerificationBudget(2, 1))
+                self.product.verify_audit_suffix(
+                    checkpoint, budget=AuditVerificationBudget(2, 1)
+                )
         finally:
             connection.set_trace_callback(None)
         self.assertFalse(any("SELECT * FROM audit_events" in query for query in trace))
@@ -176,14 +258,18 @@ class BoundedOwnerRegressions(unittest.TestCase):
         checkpoint = self.product.create_audit_checkpoint(now_ns=NOW)
         for index in range(5):
             self.issue(f"env-{index}")
-        page = self.product.verify_audit_suffix_page(checkpoint, budget=AuditVerificationBudget(2))
+        page = self.product.verify_audit_suffix_page(
+            checkpoint, budget=AuditVerificationBudget(2)
+        )
         self.assertFalse(page.complete)
         through = page.through
         verified = page.verified_events
         self.issue("later-append")
         while not page.complete:
             page = self.product.verify_audit_suffix_page(
-                page.next_checkpoint, budget=AuditVerificationBudget(2), through=through,
+                page.next_checkpoint,
+                budget=AuditVerificationBudget(2),
+                through=through,
             )
             self.assertGreater(page.verified_events, 0)
             verified += page.verified_events
@@ -201,20 +287,25 @@ class BoundedOwnerRegressions(unittest.TestCase):
             "SELECT length(payload_json) FROM audit_events ORDER BY sequence LIMIT 1"
         ).fetchone()[0]
         page = self.product.verify_audit_suffix_page(
-            checkpoint, budget=AuditVerificationBudget(10, size),
+            checkpoint,
+            budget=AuditVerificationBudget(10, size),
         )
         self.assertEqual(page.verified_events, 1)
         self.assertFalse(page.complete)
         with self.assertRaisesRegex(EngineeringError, "payload_budget_exceeded"):
-            self.product.verify_audit_suffix_page(checkpoint, budget=AuditVerificationBudget(10, 1))
+            self.product.verify_audit_suffix_page(
+                checkpoint, budget=AuditVerificationBudget(10, 1)
+            )
 
     def test_suffix_tampering_is_rejected(self):
         checkpoint = self.product.create_audit_checkpoint(now_ns=NOW)
         self.issue("env")
         connection = self.product.store.connection
         for column, value in (
-            ("payload_json", b'{"changed":true}'), ("event_type", "changed"),
-            ("previous_digest", "e" * 64), ("event_digest", "f" * 64),
+            ("payload_json", b'{"changed":true}'),
+            ("event_type", "changed"),
+            ("previous_digest", "e" * 64),
+            ("event_digest", "f" * 64),
             ("event_id", "f" * 32),
         ):
             with self.subTest(column=column):
@@ -232,7 +323,9 @@ class BoundedOwnerRegressions(unittest.TestCase):
         connection = self.product.store.connection
         connection.execute("BEGIN")
         try:
-            connection.execute("UPDATE audit_events SET payload_json=?", (b'{"x":1,"x":2}',))
+            connection.execute(
+                "UPDATE audit_events SET payload_json=?", (b'{"x":1,"x":2}',)
+            )
             with self.assertRaisesRegex(EngineeringError, "payload_invalid"):
                 self.product.verify_audit_suffix(checkpoint)
         finally:
@@ -248,7 +341,9 @@ class BoundedOwnerRegressions(unittest.TestCase):
             with self.subTest(removed=removed):
                 connection.execute("BEGIN")
                 try:
-                    connection.execute("DELETE FROM audit_events WHERE sequence=?", (removed,))
+                    connection.execute(
+                        "DELETE FROM audit_events WHERE sequence=?", (removed,)
+                    )
                     with self.assertRaises(EngineeringError):
                         self.product.verify_audit_suffix(checkpoint, through=cut)
                 finally:
@@ -268,14 +363,23 @@ class BoundedOwnerRegressions(unittest.TestCase):
         connection.execute("BEGIN")
         try:
             self.issue("rolled-back")
-            self.assertEqual(self.product.verify_audit_suffix(checkpoint)["verifiedSuffixEvents"], 1)
+            self.assertEqual(
+                self.product.verify_audit_suffix(checkpoint)["verifiedSuffixEvents"], 1
+            )
             self.assertTrue(connection.in_transaction)
         finally:
             connection.rollback()
         self.assertEqual(self.audit_count(), 0)
 
     def test_invalid_budgets_and_boolean_schema_reject(self):
-        for events, size in ((0, 1), (True, 1), (65537, 1), (1, 0), (1, True), (1, 2**27)):
+        for events, size in (
+            (0, 1),
+            (True, 1),
+            (65537, 1),
+            (1, 0),
+            (1, True),
+            (1, 2**27),
+        ):
             with self.subTest(events=events, size=size):
                 with self.assertRaises(EngineeringError):
                     AuditVerificationBudget(events, size)
@@ -323,7 +427,9 @@ class BoundedOwnerRegressions(unittest.TestCase):
         connection.commit()
         with self.assertRaisesRegex(EngineeringError, "capacity_projection_drift"):
             self.product.capacity_state(calibrate=True)
-        with self.assertRaisesRegex(EngineeringError, "capacity_projection_quarantined"):
+        with self.assertRaisesRegex(
+            EngineeringError, "capacity_projection_quarantined"
+        ):
             self.product.capacity_state()
         self.assertEqual(self.audit_count(), 0)
 
@@ -339,43 +445,71 @@ class BoundedOwnerRegressions(unittest.TestCase):
         self.reopen()
         self.assertEqual(self.product.audit_anchor(), original_anchor)
         self.assertEqual(self.product.capacity_state(calibrate=True)["auditEvents"], 1)
-        self.assertIsNone(self.product.store.connection.execute(
-            "SELECT name FROM sqlite_master WHERE name='_ce_capacity_counts'"
-        ).fetchone())
+        self.assertIsNone(
+            self.product.store.connection.execute(
+                "SELECT name FROM sqlite_master WHERE name='_ce_capacity_counts'"
+            ).fetchone()
+        )
 
     def test_foreign_claim_can_settle_before_capacity_refresh(self):
         self.prepare_claim()
         self.assertEqual(self.product.capacity_state()["activeClaims"], 0)
         with EngineeringStore(self.database) as external:
             claim = claim_assignment(
-                external, "generation-a", "package-a", "worker-a", "lease-a",
-                heartbeat_ttl_ns=1_000_000_000, now_ns=NOW + 2,
+                external,
+                "generation-a",
+                "package-a",
+                "worker-a",
+                "lease-a",
+                heartbeat_ttl_ns=1_000_000_000,
+                now_ns=NOW + 2,
             )
             heartbeat = WorkerHeartbeatReceipt(
-                "worker-a", "worker-key", claim.claim_id, claim.claim_fence,
-                claim.revision, NOW + 3, NOW + 1_000_000_003,
+                "worker-a",
+                "worker-key",
+                claim.claim_id,
+                claim.claim_fence,
+                claim.revision,
+                NOW + 3,
+                NOW + 1_000_000_003,
             )
-            heartbeat = replace(heartbeat, signature=trust().sign(
-                heartbeat, heartbeat.worker_id, heartbeat.worker_signing_identity,
-            ))
+            heartbeat = replace(
+                heartbeat,
+                signature=trust().sign(
+                    heartbeat,
+                    heartbeat.worker_id,
+                    heartbeat.worker_signing_identity,
+                ),
+            )
             claim = heartbeat_claim(
-                external, heartbeat, trust(), heartbeat_ttl_ns=1_000_000_000,
+                external,
+                heartbeat,
+                trust(),
+                heartbeat_ttl_ns=1_000_000_000,
                 now_ns=NOW + 3,
             )
         # Do not refresh the local projection before settling a foreign claim.
-        submitted = self.product.submit_result(self.result_receipt(claim), now_ns=NOW + 4)
+        submitted = self.product.submit_result(
+            self.result_receipt(claim), now_ns=NOW + 4
+        )
         self.assertEqual(submitted.state, "result_submitted")
         self.assertEqual(self.product.capacity_state(calibrate=True)["activeClaims"], 0)
-        self.assertEqual(self.product.capacity_state()["auditEvents"], self.audit_count())
+        self.assertEqual(
+            self.product.capacity_state()["auditEvents"], self.audit_count()
+        )
 
     def test_renewal_exact_replay_survives_expiry_and_reopen(self):
         receipt = renewal(self.registration())
         result = self.product.renew_worker_registration(receipt, now_ns=NOW + 1)
         anchor = self.product.audit_anchor()
         self.reopen()
-        self.assertEqual(self.product.renew_worker_registration(
-            receipt, now_ns=receipt.expires_unix_ns + 1,
-        ), result)
+        self.assertEqual(
+            self.product.renew_worker_registration(
+                receipt,
+                now_ns=receipt.expires_unix_ns + 1,
+            ),
+            result,
+        )
         self.assertEqual(self.product.audit_anchor(), anchor)
         row = self.product.store.connection.execute(
             "SELECT revision,expires_unix_ns FROM worker_registrations"
@@ -395,7 +529,9 @@ class BoundedOwnerRegressions(unittest.TestCase):
         receipt = renewal(self.registration())
         self.product.renew_worker_registration(receipt, now_ns=NOW + 1)
         with self.assertRaisesRegex(EngineeringError, "signature"):
-            self.product.renew_worker_registration(replace(receipt, signature="invalid"), now_ns=NOW + 2)
+            self.product.renew_worker_registration(
+                replace(receipt, signature="invalid"), now_ns=NOW + 2
+            )
         connection = self.product.store.connection
         connection.execute("BEGIN")
         try:
@@ -408,11 +544,18 @@ class BoundedOwnerRegressions(unittest.TestCase):
     def test_historical_replay_does_not_undo_a_later_renewal(self):
         first = renewal(self.registration())
         original = self.product.renew_worker_registration(first, now_ns=NOW + 1)
-        second = renewal(original, revision=2, key="worker-key-c", observed=NOW + 2,
-                         expires=NOW + 11_000_000_000)
+        second = renewal(
+            original,
+            revision=2,
+            key="worker-key-c",
+            observed=NOW + 2,
+            expires=NOW + 11_000_000_000,
+        )
         self.product.renew_worker_registration(second, now_ns=NOW + 2)
         anchor = self.product.audit_anchor()
-        self.assertEqual(self.product.renew_worker_registration(first, now_ns=NOW + 3), original)
+        self.assertEqual(
+            self.product.renew_worker_registration(first, now_ns=NOW + 3), original
+        )
         self.assertEqual(self.product.audit_anchor(), anchor)
         row = self.product.store.connection.execute(
             "SELECT revision,worker_signing_identity FROM worker_registrations"
@@ -421,8 +564,14 @@ class BoundedOwnerRegressions(unittest.TestCase):
 
     def test_key_rotation_with_reserved_claim_rejects(self):
         self.prepare_claim()
-        self.product.claim("generation-a", "package-a", "worker-a", "lease-a",
-                           heartbeat_ttl_ns=1_000_000_000, now_ns=NOW + 2)
+        self.product.claim(
+            "generation-a",
+            "package-a",
+            "worker-a",
+            "lease-a",
+            heartbeat_ttl_ns=1_000_000_000,
+            now_ns=NOW + 2,
+        )
         predecessor = self.product.store.connection.execute(
             "SELECT profile_digest FROM worker_registrations"
         ).fetchone()[0]
@@ -434,8 +583,14 @@ class BoundedOwnerRegressions(unittest.TestCase):
         receipt = renewal(self.registration())
         connection = self.product.store.connection
         anchor = self.product.audit_anchor()
+
         def deny_audit_insert(action, table, _column, _database, _trigger):
-            return sqlite3.SQLITE_DENY if action == sqlite3.SQLITE_INSERT and table == "audit_events" else sqlite3.SQLITE_OK
+            return (
+                sqlite3.SQLITE_DENY
+                if action == sqlite3.SQLITE_INSERT and table == "audit_events"
+                else sqlite3.SQLITE_OK
+            )
+
         connection.execute("BEGIN")
         connection.set_authorizer(deny_audit_insert)
         try:
@@ -445,7 +600,12 @@ class BoundedOwnerRegressions(unittest.TestCase):
             connection.set_authorizer(None)
         self.assertTrue(connection.in_transaction)
         connection.commit()
-        self.assertEqual(connection.execute("SELECT revision FROM worker_registrations").fetchone()[0], 1)
+        self.assertEqual(
+            connection.execute("SELECT revision FROM worker_registrations").fetchone()[
+                0
+            ],
+            1,
+        )
         self.assertEqual(self.product.audit_anchor(), anchor)
 
     def test_two_process_identical_renewals_commit_once(self):
@@ -453,9 +613,19 @@ class BoundedOwnerRegressions(unittest.TestCase):
         before = self.audit_count()
         context = multiprocessing.get_context("spawn")
         barrier, output = context.Barrier(2), context.Queue()
-        processes = [context.Process(target=renew_in_process, args=(
-            str(self.database), str(self.root), receipt, barrier, output,
-        )) for _ in range(2)]
+        processes = [
+            context.Process(
+                target=renew_in_process,
+                args=(
+                    str(self.database),
+                    str(self.root),
+                    receipt,
+                    barrier,
+                    output,
+                ),
+            )
+            for _ in range(2)
+        ]
         try:
             for process in processes:
                 process.start()
@@ -477,9 +647,17 @@ class BoundedOwnerRegressions(unittest.TestCase):
         receipt = renewal(self.registration())
         before = self.audit_count()
         context = multiprocessing.get_context("spawn")
-        process = context.Process(target=renew_in_process, args=(
-            str(self.database), str(self.root), receipt, None, None, True,
-        ))
+        process = context.Process(
+            target=renew_in_process,
+            args=(
+                str(self.database),
+                str(self.root),
+                receipt,
+                None,
+                None,
+                True,
+            ),
+        )
         try:
             process.start()
             process.join(timeout=30)

@@ -173,7 +173,6 @@ class MigrationIntegrityTests(unittest.TestCase):
             with self.subTest(strict=strict), self.assertRaises(SystemExit):
                 self.subject.verify(require_current_source=strict)
 
-
     def test_repeatable_module_option_scopes_verification(self):
         with patch(
             "sys.argv",

@@ -47,7 +47,9 @@ class WorkerRegistrationRenewalReceipt:
     signature: str = ""
 
 
-def _profile(receipt: WorkerRegistrationRenewalReceipt) -> tuple[dict[str, object], tuple[str, ...]]:
+def _profile(
+    receipt: WorkerRegistrationRenewalReceipt,
+) -> tuple[dict[str, object], tuple[str, ...]]:
     checked_id(receipt.worker_id, "worker_id")
     checked_id(receipt.predecessor_signing_identity, "predecessor_signing_identity")
     checked_id(receipt.worker_signing_identity, "worker_signing_identity")
@@ -95,8 +97,10 @@ def renew_worker_registration(
         raise EngineeringError("worker_registration_renewal_required")
     if receipt.issuer != WORKER_IDENTITY_ISSUER:
         raise EngineeringError("worker_registration_issuer_role")
-    if any(type(value) is not int or not 0 <= value <= 2**63 - 1
-           for value in (receipt.observed_unix_ns, receipt.expires_unix_ns)):
+    if any(
+        type(value) is not int or not 0 <= value <= 2**63 - 1
+        for value in (receipt.observed_unix_ns, receipt.expires_unix_ns)
+    ):
         raise EngineeringError("invalid_time")
     if receipt.expires_unix_ns <= receipt.observed_unix_ns:
         raise EngineeringError("worker_registration_renewal_stale")
@@ -136,14 +140,19 @@ def renew_worker_registration(
         ).fetchone()
         if prior is not None:
             payload = json.loads(bytes(prior[0]).decode("utf-8"))
-            if (payload.get("receiptDigest") != receipt_digest
-                    or payload.get("profileDigest") != digest
-                    or payload.get("resultingRevision") != receipt.expected_revision + 1):
+            if (
+                payload.get("receiptDigest") != receipt_digest
+                or payload.get("profileDigest") != digest
+                or payload.get("resultingRevision") != receipt.expected_revision + 1
+            ):
                 raise EngineeringError("worker_registration_renewal_replay_conflict")
             return digest
         validate_signed_window(
-            receipt.observed_unix_ns, receipt.expires_unix_ns, now,
-            clock_policy, error_code="worker_registration_renewal_stale",
+            receipt.observed_unix_ns,
+            receipt.expires_unix_ns,
+            now,
+            clock_policy,
+            error_code="worker_registration_renewal_stale",
         )
         current_revision = int(current["revision"])
         if current_revision != receipt.expected_revision:
@@ -163,11 +172,9 @@ def renew_worker_registration(
         if receipt.expires_unix_ns < int(current["expires_unix_ns"]):
             raise EngineeringError("worker_registration_expiry_rollback")
 
-        profile_changed = (
-            digest != str(current["profile_digest"])
-            or receipt.worker_signing_identity
-            != str(current["worker_signing_identity"])
-        )
+        profile_changed = digest != str(
+            current["profile_digest"]
+        ) or receipt.worker_signing_identity != str(current["worker_signing_identity"])
         expiry_changed = receipt.expires_unix_ns != int(current["expires_unix_ns"])
         if not profile_changed and not expiry_changed:
             raise EngineeringError("worker_registration_renewal_noop")

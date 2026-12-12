@@ -44,7 +44,12 @@ def result(
         value.base_commit,
         "b" * 40,
         "b" * 40,
-        ((hashlib.sha256(canonical_json(checks[0])).hexdigest()[:16], 0 if passed else 1),),
+        (
+            (
+                hashlib.sha256(canonical_json(checks[0])).hexdigest()[:16],
+                0 if passed else 1,
+            ),
+        ),
         0,
         True,
         1,
@@ -83,7 +88,10 @@ class MutationTestingTests(unittest.TestCase):
         return replace(
             execution,
             receipt=receipt,
-            candidate=replace(execution.candidate, sandbox_receipt_digest=semantic_digest(asdict(receipt))),
+            candidate=replace(
+                execution.candidate,
+                sandbox_receipt_digest=semantic_digest(asdict(receipt)),
+            ),
         )
 
     def test_resource_timeout_and_spawn_failures_do_not_kill_mutants(self):
@@ -92,11 +100,22 @@ class MutationTestingTests(unittest.TestCase):
         for code in (124, 125, 126, 127, -9):
             with self.subTest(code=code):
                 failed = result(mutant, False)
-                failed = self.rebound(failed, check_results=((failed.receipt.check_results[0][0], code),))
+                failed = self.rebound(
+                    failed, check_results=((failed.receipt.check_results[0][0], code),)
+                )
                 coordinator = mock.Mock()
                 coordinator.execute.side_effect = (result(baseline, True), failed)
-                with self.assertRaisesRegex(ValueError, "mutation_execution_infrastructure_failure"):
-                    run_mutation_testing("/repo", CandidateEnvelope("env", "a" * 40, ("src",)), baseline, (mutant,), CHECKS, coordinator)
+                with self.assertRaisesRegex(
+                    ValueError, "mutation_execution_infrastructure_failure"
+                ):
+                    run_mutation_testing(
+                        "/repo",
+                        CandidateEnvelope("env", "a" * 40, ("src",)),
+                        baseline,
+                        (mutant,),
+                        CHECKS,
+                        coordinator,
+                    )
 
     def test_receipt_must_prove_exact_check_prefix_and_no_authority_gain(self):
         baseline = candidate("baseline")
@@ -109,9 +128,18 @@ class MutationTestingTests(unittest.TestCase):
         ):
             with self.subTest(fields=fields):
                 coordinator = mock.Mock()
-                coordinator.execute.return_value = self.rebound(result(baseline, True), **fields)
+                coordinator.execute.return_value = self.rebound(
+                    result(baseline, True), **fields
+                )
                 with self.assertRaisesRegex(ValueError, error):
-                    run_mutation_testing("/repo", CandidateEnvelope("env", "a" * 40, ("src",)), baseline, (mutant,), CHECKS, coordinator)
+                    run_mutation_testing(
+                        "/repo",
+                        CandidateEnvelope("env", "a" * 40, ("src",)),
+                        baseline,
+                        (mutant,),
+                        CHECKS,
+                        coordinator,
+                    )
 
     def test_check_stream_is_bounded_before_baseline_execution(self):
         consumed = []
@@ -123,7 +151,14 @@ class MutationTestingTests(unittest.TestCase):
 
         coordinator = mock.Mock()
         with self.assertRaisesRegex(ValueError, "check_limit_exceeded"):
-            run_mutation_testing("/repo", CandidateEnvelope("env", "a" * 40, ("src",)), candidate("baseline"), (candidate("mutant", "replace_text"),), checks(), coordinator)
+            run_mutation_testing(
+                "/repo",
+                CandidateEnvelope("env", "a" * 40, ("src",)),
+                candidate("baseline"),
+                (candidate("mutant", "replace_text"),),
+                checks(),
+                coordinator,
+            )
         self.assertEqual(len(consumed), 65)
         coordinator.execute.assert_not_called()
 

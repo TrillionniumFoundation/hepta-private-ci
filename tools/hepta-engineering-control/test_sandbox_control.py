@@ -4,9 +4,17 @@ from unittest import mock
 
 from control_engineering_v2 import sandbox_control
 
-from control_engineering_v2.candidate import Candidate, CandidateEnvelope, Mutation, SandboxReceipt
+from control_engineering_v2.candidate import (
+    Candidate,
+    CandidateEnvelope,
+    Mutation,
+    SandboxReceipt,
+)
 from control_engineering_v2.control_plane import EngineeringError
-from control_engineering_v2.sandbox_control import SandboxCoordinator, SandboxExecutionPolicy
+from control_engineering_v2.sandbox_control import (
+    SandboxCoordinator,
+    SandboxExecutionPolicy,
+)
 
 
 class SandboxCoordinatorTests(unittest.TestCase):
@@ -118,8 +126,7 @@ class SandboxCoordinatorTests(unittest.TestCase):
                 new=sandbox_control.Path(temp),
             ):
                 coordinators = [
-                    SandboxCoordinator(SandboxExecutionPolicy(8, 0))
-                    for _ in range(9)
+                    SandboxCoordinator(SandboxExecutionPolicy(8, 0)) for _ in range(9)
                 ]
                 held = []
                 try:
@@ -135,9 +142,13 @@ class SandboxCoordinatorTests(unittest.TestCase):
                         coordinator._exit(token)
 
     def test_policy_cannot_exceed_dossier_ceiling(self):
-        with self.assertRaisesRegex(EngineeringError, "invalid_sandbox_execution_policy"):
+        with self.assertRaisesRegex(
+            EngineeringError, "invalid_sandbox_execution_policy"
+        ):
             SandboxCoordinator(SandboxExecutionPolicy(9, 2))
-        with self.assertRaisesRegex(EngineeringError, "invalid_sandbox_execution_policy"):
+        with self.assertRaisesRegex(
+            EngineeringError, "invalid_sandbox_execution_policy"
+        ):
             SandboxCoordinator(SandboxExecutionPolicy(8, 3))
 
     def test_check_stream_is_bounded_before_execution(self):
@@ -149,9 +160,16 @@ class SandboxCoordinatorTests(unittest.TestCase):
                 consumed.append(index)
                 yield ("true",)
 
-        with mock.patch("control_engineering_v2.sandbox_control.sandbox_candidate") as runner:
+        with mock.patch(
+            "control_engineering_v2.sandbox_control.sandbox_candidate"
+        ) as runner:
             with self.assertRaisesRegex(EngineeringError, "check_limit_exceeded"):
-                coordinator.execute("/repo", CandidateEnvelope("env", "a" * 40, ("src",)), self.candidate(), checks())
+                coordinator.execute(
+                    "/repo",
+                    CandidateEnvelope("env", "a" * 40, ("src",)),
+                    self.candidate(),
+                    checks(),
+                )
         self.assertEqual(len(consumed), 65)
         runner.assert_not_called()
 

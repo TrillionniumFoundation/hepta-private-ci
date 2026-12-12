@@ -247,11 +247,9 @@ def integration_context_binding(
     orchestration_digest = str(orchestration["semantic_digest"])
     if not isinstance(plan, dict) or semantic_digest(plan) != orchestration_digest:
         raise EngineeringError("orchestration_generation_invalid")
-    if (
-        not isinstance(plan.get("integrationOrder"), list)
-        or tuple(str(row["package_id"]) for row in queue_items)
-        != tuple(plan["integrationOrder"])
-    ):
+    if not isinstance(plan.get("integrationOrder"), list) or tuple(
+        str(row["package_id"]) for row in queue_items
+    ) != tuple(plan["integrationOrder"]):
         raise EngineeringError("integration_queue_context_invalid")
 
     assignment = store.connection.execute(
@@ -268,7 +266,9 @@ def integration_context_binding(
     if envelope is None:
         raise EngineeringError("unknown_envelope")
     allowed_paths = tuple(
-        _decode_stored_json(envelope["allowed_paths_json"], "integration_envelope_invalid")
+        _decode_stored_json(
+            envelope["allowed_paths_json"], "integration_envelope_invalid"
+        )
     )
     denied_authorities = tuple(
         _decode_stored_json(
@@ -436,9 +436,8 @@ def publish_integration_queue(
     persisted_plan = _decode_stored_json(
         persisted["plan_json"], "orchestration_generation_invalid"
     )
-    if (
-        not isinstance(persisted_plan, dict)
-        or semantic_digest(persisted_plan) != str(persisted["semantic_digest"])
+    if not isinstance(persisted_plan, dict) or semantic_digest(persisted_plan) != str(
+        persisted["semantic_digest"]
     ):
         raise EngineeringError("orchestration_generation_invalid")
     projections = {
@@ -449,14 +448,14 @@ def publish_integration_queue(
         "mergeQueue": [asdict(row) for row in plan.merge_queue],
         "completionFrontierDigest": plan.completion_frontier_digest,
     }
-    if (
-        semantic_digest(projections)
-        != semantic_digest({name: persisted_plan.get(name) for name in projections})
-        or any(
-            value is not False
-            for value in (
-                plan.runtime_authority, plan.merge_authority, plan.release_authority
-            )
+    if semantic_digest(projections) != semantic_digest(
+        {name: persisted_plan.get(name) for name in projections}
+    ) or any(
+        value is not False
+        for value in (
+            plan.runtime_authority,
+            plan.merge_authority,
+            plan.release_authority,
         )
     ):
         raise EngineeringError("orchestration_generation_mismatch")
@@ -677,9 +676,14 @@ def reconcile_integration_item(
         raise EngineeringError("invalid_integration_terminal_outcome")
     if terminal_outcome is not None and terminal_receipt is None:
         raise EngineeringError("authenticated_terminal_receipt_required")
-    if terminal_receipt is not None and not isinstance(terminal_receipt, IntegrationTerminalReceipt):
+    if terminal_receipt is not None and not isinstance(
+        terminal_receipt, IntegrationTerminalReceipt
+    ):
         raise EngineeringError("integration_terminal_receipt_required")
-    if terminal_receipt is not None and terminal_receipt.outcome not in {"merged_observed", "terminal_failure"}:
+    if terminal_receipt is not None and terminal_receipt.outcome not in {
+        "merged_observed",
+        "terminal_failure",
+    }:
         raise EngineeringError("invalid_integration_terminal_outcome")
     if (
         terminal_outcome is not None
@@ -708,10 +712,18 @@ def reconcile_integration_item(
         if row_state in _TERMINAL_STATES:
             if terminal_receipt is None or trust_store is None:
                 raise EngineeringError("authenticated_terminal_receipt_required")
-            stored_terminal = None if row["terminal_outcome"] is None else str(row["terminal_outcome"])
+            stored_terminal = (
+                None
+                if row["terminal_outcome"] is None
+                else str(row["terminal_outcome"])
+            )
             expected = {
-                "candidate": None if row["candidate_digest"] is None else str(row["candidate_digest"]),
-                "review": None if row["review_digest"] is None else str(row["review_digest"]),
+                "candidate": None
+                if row["candidate_digest"] is None
+                else str(row["candidate_digest"]),
+                "review": None
+                if row["review_digest"] is None
+                else str(row["review_digest"]),
                 "ci": None if row["ci_digest"] is None else str(row["ci_digest"]),
             }
             if (
@@ -756,8 +768,12 @@ def reconcile_integration_item(
             raise EngineeringError("integration_item_terminal")
 
         observed = {
-            "candidate": None if row["candidate_digest"] is None else str(row["candidate_digest"]),
-            "review": None if row["review_digest"] is None else str(row["review_digest"]),
+            "candidate": None
+            if row["candidate_digest"] is None
+            else str(row["candidate_digest"]),
+            "review": None
+            if row["review_digest"] is None
+            else str(row["review_digest"]),
             "ci": None if row["ci_digest"] is None else str(row["ci_digest"]),
         }
         supplied = {
@@ -919,7 +935,9 @@ def reconcile_integration_item(
                 "terminalOutcome": terminal_value,
                 "terminalReceiptDigest": terminal_receipt_digest,
                 "terminalObserver": (
-                    None if terminal_receipt is None else terminal_receipt.signing_identity
+                    None
+                    if terminal_receipt is None
+                    else terminal_receipt.signing_identity
                 ),
             },
             now,

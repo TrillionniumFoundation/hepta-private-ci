@@ -18,10 +18,16 @@ def git(root: Path, *args: str) -> str:
 class QualificationProfileTests(unittest.TestCase):
     def test_tail_percentiles_do_not_underreport_small_samples(self):
         from control_engineering_v2.qualification_profile import _percentiles
-        result = _percentiles([1.0, 2.0, 100.0])
-        self.assertEqual((result["medianMillis"], result["p95Millis"], result["p99Millis"]), (2.0, 100.0, 100.0))
 
-    def test_fixture_profile_measures_owner_recovery_failure_and_sandbox_boundaries(self):
+        result = _percentiles([1.0, 2.0, 100.0])
+        self.assertEqual(
+            (result["medianMillis"], result["p95Millis"], result["p99Millis"]),
+            (2.0, 100.0, 100.0),
+        )
+
+    def test_fixture_profile_measures_owner_recovery_failure_and_sandbox_boundaries(
+        self,
+    ):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary) / "repo"
             root.mkdir()

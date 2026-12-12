@@ -3,6 +3,7 @@
 Local duration measurement should use a monotonic clock. Cross-principal signed
 receipts use this bounded wall-clock policy and never silently widen freshness.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -54,7 +55,10 @@ class ClockSkewPolicy:
             or self.max_observation_age_ns < 0
         ):
             raise EngineeringError("invalid_clock_observation_age")
-        if type(self.min_validity_ns) is not int or not 1 <= self.min_validity_ns <= 2**63 - 1:
+        if (
+            type(self.min_validity_ns) is not int
+            or not 1 <= self.min_validity_ns <= 2**63 - 1
+        ):
             raise EngineeringError("invalid_clock_minimum_validity")
         if self.max_validity_ns is not None and (
             type(self.max_validity_ns) is not int

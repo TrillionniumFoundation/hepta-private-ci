@@ -30,7 +30,9 @@ class StressProfileTests(unittest.TestCase):
         self.assertEqual(profile["capacity"]["activeClaims"], 0)
         self.assertEqual(profile["capacity"]["hardFailures"], ())
         self.assertEqual(profile["walCheckpoint"][0], 0)
-        self.assertGreaterEqual(profile["walCheckpoint"][1], profile["walCheckpoint"][2])
+        self.assertGreaterEqual(
+            profile["walCheckpoint"][1], profile["walCheckpoint"][2]
+        )
         self.assertGreaterEqual(
             profile["write"]["maximumMillis"], profile["write"]["medianMillis"]
         )
@@ -38,7 +40,10 @@ class StressProfileTests(unittest.TestCase):
         self.assertGreaterEqual(profile["reopen"]["maximumMillis"], 0)
         self.assertFalse(profile["capacity"]["productionAccepted"])
         for flag in (
-            "runtimeAuthority", "mergeAuthority", "releaseAuthority", "deploymentAccepted"
+            "runtimeAuthority",
+            "mergeAuthority",
+            "releaseAuthority",
+            "deploymentAccepted",
         ):
             self.assertIs(profile[flag], False)
 
@@ -62,10 +67,18 @@ class StressProfileTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary) / "nested/profile.json"
             self.assertEqual(
-                stress_profile.main([
-                    "--records", "2", "--writers", "1", "--reopen-cycles", "1",
-                    "--output", str(output),
-                ]),
+                stress_profile.main(
+                    [
+                        "--records",
+                        "2",
+                        "--writers",
+                        "1",
+                        "--reopen-cycles",
+                        "1",
+                        "--output",
+                        str(output),
+                    ]
+                ),
                 0,
             )
             retained = json.loads(output.read_text())
@@ -92,7 +105,9 @@ class MutationCampaignTests(unittest.TestCase):
         root.mkdir()
         qualification_mutation._git(root, "init", "-q")
         qualification_mutation._git(root, "config", "user.name", "Fixture")
-        qualification_mutation._git(root, "config", "user.email", "fixture@example.invalid")
+        qualification_mutation._git(
+            root, "config", "user.email", "fixture@example.invalid"
+        )
         (root / "data.txt").write_text("data\n")
         qualification_mutation._git(root, "add", "-A")
         qualification_mutation._git(root, "commit", "-qm", "fixture")
@@ -101,19 +116,24 @@ class MutationCampaignTests(unittest.TestCase):
         other = self.root / "other"
         self.prepare(other)
         subject = self.root / "subject"
-        with patch.dict(os.environ, {
-            "GIT_DIR": str(other / ".git"),
-            "GIT_WORK_TREE": str(other),
-            "GIT_CONFIG_COUNT": "1",
-            "GIT_CONFIG_KEY_0": "user.name",
-            "GIT_CONFIG_VALUE_0": "ambient-attacker",
-        }):
+        with patch.dict(
+            os.environ,
+            {
+                "GIT_DIR": str(other / ".git"),
+                "GIT_WORK_TREE": str(other),
+                "GIT_CONFIG_COUNT": "1",
+                "GIT_CONFIG_KEY_0": "user.name",
+                "GIT_CONFIG_VALUE_0": "ambient-attacker",
+            },
+        ):
             self.prepare(subject)
             self.assertEqual(
                 qualification_mutation._git(subject, "config", "user.name"), "Fixture"
             )
         self.assertTrue((subject / ".git").is_dir())
-        self.assertEqual(qualification_mutation._git(other, "status", "--porcelain"), "")
+        self.assertEqual(
+            qualification_mutation._git(other, "status", "--porcelain"), ""
+        )
 
     @unittest.skipUnless(os.name == "posix", "hook fixture uses a shell")
     def test_pre_sandbox_preparation_cannot_run_ambient_or_local_git_hooks(self):
@@ -139,22 +159,31 @@ class MutationCampaignTests(unittest.TestCase):
         package.mkdir(parents=True)
         for name in ("time_policy.py", "capacity_policy.py", "deployment_evidence.py"):
             (package / name).write_text("# fixture\n")
-        for name in ("test_control_engineering_extensions.py", "test_deployment_evidence.py"):
+        for name in (
+            "test_control_engineering_extensions.py",
+            "test_deployment_evidence.py",
+        ):
             (package.parent / name).write_text("# fixture\n")
         return package
 
-    @unittest.skipUnless(hasattr(os, "symlink"), "source escape fixture requires symlinks")
+    @unittest.skipUnless(
+        hasattr(os, "symlink"), "source escape fixture requires symlinks"
+    )
     def test_source_symlink_is_rejected_before_copy_or_git_preparation(self):
         package = self.source_fixture()
         outside = self.root / "host-file"
         outside.write_text("host-only\n")
         (package / "host-data").symlink_to(outside)
         with patch.object(qualification_mutation, "_git") as git:
-            with self.assertRaisesRegex(ValueError, "mutation_campaign_source_not_regular"):
+            with self.assertRaisesRegex(
+                ValueError, "mutation_campaign_source_not_regular"
+            ):
                 qualification_mutation.build_mutation_campaign(self.root)
             git.assert_not_called()
 
-    def test_campaign_packages_real_source_and_kills_mutants_in_portable_evaluator(self):
+    def test_campaign_packages_real_source_and_kills_mutants_in_portable_evaluator(
+        self,
+    ):
         repository = Path(__file__).resolve().parents[2]
 
         def portable_evaluator(root, envelope, baseline, mutants, checks, coordinator):
@@ -173,20 +202,33 @@ class MutationCampaignTests(unittest.TestCase):
                 )
                 self.assertIs(receipt.network_isolated, False)
                 self.assertEqual(receipt.passed, index == 0)
-                self.assertEqual(candidate.state, "fixture_tested" if index == 0 else "rejected")
+                self.assertEqual(
+                    candidate.state, "fixture_tested" if index == 0 else "rejected"
+                )
                 execution_receipts.append(semantic_digest(asdict(receipt)))
             # Successful portable tests must still fail the retained strong
             # campaign. This test never fabricates a qualifying sandbox result.
             return MutationTestingReceipt(
-                baseline.candidate_id, execution_receipts[0], 1,
+                baseline.candidate_id,
+                execution_receipts[0],
+                1,
                 tuple(mutant.candidate_id for mutant in mutants),
-                tuple((mutant.candidate_id, execution_receipts[index + 1], 1)
-                      for index, mutant in enumerate(mutants)),
-                tuple(mutant.candidate_id for mutant in mutants), (),
-                semantic_digest(checks), "1" * 64, False,
+                tuple(
+                    (mutant.candidate_id, execution_receipts[index + 1], 1)
+                    for index, mutant in enumerate(mutants)
+                ),
+                tuple(mutant.candidate_id for mutant in mutants),
+                (),
+                semantic_digest(checks),
+                "1" * 64,
+                False,
             )
 
-        with patch.object(qualification_mutation, "run_mutation_testing", side_effect=portable_evaluator):
+        with patch.object(
+            qualification_mutation,
+            "run_mutation_testing",
+            side_effect=portable_evaluator,
+        ):
             with self.assertRaisesRegex(RuntimeError, "mutation_campaign_survivors"):
                 qualification_mutation.build_mutation_campaign(repository)
 
@@ -194,9 +236,9 @@ class MutationCampaignTests(unittest.TestCase):
         output = self.root / "campaign.json"
         with patch("sys.stdout", new_callable=io.StringIO) as stdout:
             self.assertEqual(
-                qualification_mutation.main([
-                    "--repository", str(self.root), "--output", str(output)
-                ]),
+                qualification_mutation.main(
+                    ["--repository", str(self.root), "--output", str(output)]
+                ),
                 1,
             )
         self.assertEqual(
@@ -207,7 +249,8 @@ class MutationCampaignTests(unittest.TestCase):
     def test_unavailable_sandbox_cannot_be_converted_to_campaign_success(self):
         self.source_fixture()
         with patch.object(
-            qualification_mutation, "run_mutation_testing",
+            qualification_mutation,
+            "run_mutation_testing",
             side_effect=EngineeringError("strong_sandbox_unavailable"),
         ):
             with self.assertRaisesRegex(EngineeringError, "strong_sandbox_unavailable"):

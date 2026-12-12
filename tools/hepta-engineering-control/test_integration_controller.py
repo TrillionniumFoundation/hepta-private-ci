@@ -111,9 +111,7 @@ class IntegrationControllerTests(unittest.TestCase):
         )
         return replace(
             value,
-            signature=self.trust.sign(
-                value, value.issuer, value.signing_identity
-            ),
+            signature=self.trust.sign(value, value.issuer, value.signing_identity),
         )
 
     def plan(self, store):
@@ -220,7 +218,9 @@ class IntegrationControllerTests(unittest.TestCase):
                     0,
                 )
 
-    def test_signed_stage_receipt_is_bound_to_complete_owner_source_base_and_queue_context(self):
+    def test_signed_stage_receipt_is_bound_to_complete_owner_source_base_and_queue_context(
+        self,
+    ):
         with tempfile.TemporaryDirectory() as temporary:
             original_envelope = self.envelope
             original_base_commit = self.base_commit
@@ -244,7 +244,9 @@ class IntegrationControllerTests(unittest.TestCase):
             variants = (
                 (
                     "source",
-                    replace(original_envelope, source_commit="9" * 40, source_tree="8" * 40),
+                    replace(
+                        original_envelope, source_commit="9" * 40, source_tree="8" * 40
+                    ),
                     original_base_commit,
                     original_base_tree,
                     original_expected_value,
@@ -651,7 +653,9 @@ class IntegrationControllerTests(unittest.TestCase):
                     generation.revision,
                 )
                 self.assertEqual(store.audit_anchor(), anchor)
-                with self.assertRaisesRegex(ValueError, "integration_terminal_receipt_binding"):
+                with self.assertRaisesRegex(
+                    ValueError, "integration_terminal_receipt_binding"
+                ):
                     reconcile_integration_item(
                         store,
                         "queue-a",

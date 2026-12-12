@@ -85,8 +85,13 @@ class AssimilationAuthorityTests(unittest.TestCase):
         proposal = self.propose()
         self.assertEqual(proposal, self.propose())
         self.assertEqual(
-            (proposal.state, proposal.activation, proposal.federation,
-             proposal.propagation, proposal.authority_granted),
+            (
+                proposal.state,
+                proposal.activation,
+                proposal.federation,
+                proposal.propagation,
+                proposal.authority_granted,
+            ),
             ("dormant_candidate", False, False, False, False),
         )
 
@@ -100,23 +105,37 @@ class AssimilationAuthorityTests(unittest.TestCase):
             for flag in (True, None, 0, "", []):
                 manifest = replace(self.manifest, **{field: flag})
                 with self.subTest(field=field, flag=flag):
-                    with self.assertRaisesRegex(EngineeringError, "manifest_boundary_violation"):
+                    with self.assertRaisesRegex(
+                        EngineeringError, "manifest_boundary_violation"
+                    ):
                         synthesize_read_only_contracts(
                             self.consent, manifest, now_ns=self.now
                         )
-                    with self.assertRaisesRegex(EngineeringError, "manifest_boundary_violation"):
+                    with self.assertRaisesRegex(
+                        EngineeringError, "manifest_boundary_violation"
+                    ):
                         self.propose(manifest=manifest)
 
     def test_sandbox_and_operation_falseish_flags_do_not_assert_safety(self):
-        for field in ("network_unrestricted", "production_credentials_exposed", "authority_delta"):
+        for field in (
+            "network_unrestricted",
+            "production_credentials_exposed",
+            "authority_delta",
+        ):
             for flag in (None, 0, "", []):
                 with self.subTest(field=field, flag=flag):
-                    with self.assertRaisesRegex(EngineeringError, "sandbox_boundary_violation"):
+                    with self.assertRaisesRegex(
+                        EngineeringError, "sandbox_boundary_violation"
+                    ):
                         self.propose(sandbox=self.sandbox(**{field: flag}))
         for flag in (None, 0, "", []):
             with self.subTest(external_effect=flag):
-                with self.assertRaisesRegex(EngineeringError, "operation_widens_authority"):
-                    self.propose(operations=(replace(self.operations[0], external_effect=flag),))
+                with self.assertRaisesRegex(
+                    EngineeringError, "operation_widens_authority"
+                ):
+                    self.propose(
+                        operations=(replace(self.operations[0], external_effect=flag),)
+                    )
 
     def test_consent_iterables_stop_at_hard_limits_before_deduplication(self):
         for field, value, maximum_reads, code in (
@@ -126,7 +145,9 @@ class AssimilationAuthorityTests(unittest.TestCase):
             values = BoundedSentinel(value, maximum_reads)
             with self.subTest(field=field):
                 with self.assertRaisesRegex(EngineeringError, code):
-                    validate_consent(replace(self.consent, **{field: values}), now_ns=self.now)
+                    validate_consent(
+                        replace(self.consent, **{field: values}), now_ns=self.now
+                    )
                 self.assertEqual(values.reads, maximum_reads)
 
     def test_consent_time_requires_nonnegative_bounded_integer(self):
@@ -141,19 +162,28 @@ class AssimilationAuthorityTests(unittest.TestCase):
         ):
             with self.subTest(field=field, timestamp=timestamp):
                 with self.assertRaisesRegex(EngineeringError, "consent_expired"):
-                    validate_consent(replace(self.consent, **{field: timestamp}), now_ns=self.now)
+                    validate_consent(
+                        replace(self.consent, **{field: timestamp}), now_ns=self.now
+                    )
 
     def test_operation_shape_and_limits_cannot_be_attested_away(self):
         for field, value in (
-            ("deadline_millis", 0), ("deadline_millis", 5_001),
-            ("deadline_millis", True), ("maximum_output_bytes", -1),
-            ("maximum_output_bytes", 65_537), ("input_schema_digest", ""),
-            ("output_schema_digest", ""), ("operation_id", ""),
-            ("terminal_observer", ""), ("idempotency", "write_once"),
+            ("deadline_millis", 0),
+            ("deadline_millis", 5_001),
+            ("deadline_millis", True),
+            ("maximum_output_bytes", -1),
+            ("maximum_output_bytes", 65_537),
+            ("input_schema_digest", ""),
+            ("output_schema_digest", ""),
+            ("operation_id", ""),
+            ("terminal_observer", ""),
+            ("idempotency", "write_once"),
         ):
             with self.subTest(field=field, value=value):
                 with self.assertRaises(EngineeringError):
-                    self.propose(operations=(replace(self.operations[0], **{field: value}),))
+                    self.propose(
+                        operations=(replace(self.operations[0], **{field: value}),)
+                    )
         with self.assertRaisesRegex(EngineeringError, "duplicate_operation"):
             self.propose(operations=self.operations * 2)
 
@@ -180,7 +210,8 @@ class AssimilationAuthorityTests(unittest.TestCase):
                 return value
 
             with mock.patch(
-                "control_engineering_v2.assimilation.os.read", side_effect=read_past_expiry
+                "control_engineering_v2.assimilation.os.read",
+                side_effect=read_past_expiry,
             ):
                 with self.assertRaisesRegex(EngineeringError, "consent_expired"):
                     adapter.query_version()

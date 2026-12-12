@@ -186,7 +186,9 @@ class ProductGateTests(unittest.TestCase):
         ).hexdigest()
         return receipt
 
-    def test_pull_request_product_caller_executes_full_lifecycle_and_reconciliation(self):
+    def test_pull_request_product_caller_executes_full_lifecycle_and_reconciliation(
+        self,
+    ):
         source = "a" * 40
         base = "b" * 40
         merge = "c" * 40
@@ -200,28 +202,32 @@ class ProductGateTests(unittest.TestCase):
             ("show", "-s", "--format=%P", "HEAD"): f"{base} {source}",
             ("rev-parse", f"HEAD:{CANONICAL_PATH}"): CANONICAL_BLOB,
         }
-        with mock.patch.object(
-            product_gate,
-            "_git",
-            side_effect=lambda _root, *args: calls[args],
-        ), mock.patch.object(
-            product_gate,
-            "_git_bytes",
-            return_value=CANONICAL_REGISTRY.encode("utf-8"),
-        ), mock.patch(
-            "control_engineering_v2.orchestration._git",
-            side_effect=lambda _root, *args: {
-                ("rev-parse", "HEAD"): merge,
-                ("rev-parse", "HEAD^{tree}"): merge_tree,
-                (
-                    "status",
-                    "--porcelain=v2",
-                    "--untracked-files=all",
-                ): "",
-                ("config", "--get", "remote.origin.url"): (
-                    "https://github.com/TrillionniumFoundation/hepta-private-ci.git"
-                ),
-            }[args],
+        with (
+            mock.patch.object(
+                product_gate,
+                "_git",
+                side_effect=lambda _root, *args: calls[args],
+            ),
+            mock.patch.object(
+                product_gate,
+                "_git_bytes",
+                return_value=CANONICAL_REGISTRY.encode("utf-8"),
+            ),
+            mock.patch(
+                "control_engineering_v2.orchestration._git",
+                side_effect=lambda _root, *args: {
+                    ("rev-parse", "HEAD"): merge,
+                    ("rev-parse", "HEAD^{tree}"): merge_tree,
+                    (
+                        "status",
+                        "--porcelain=v2",
+                        "--untracked-files=all",
+                    ): "",
+                    ("config", "--get", "remote.origin.url"): (
+                        "https://github.com/TrillionniumFoundation/hepta-private-ci.git"
+                    ),
+                }[args],
+            ),
         ):
             with tempfile.TemporaryDirectory() as temp:
                 self.write_canonical_registry(Path(temp))
@@ -279,28 +285,32 @@ class ProductGateTests(unittest.TestCase):
             ("show", "-s", "--format=%P", "HEAD"): "f" * 40,
             ("rev-parse", f"HEAD:{CANONICAL_PATH}"): CANONICAL_BLOB,
         }
-        with mock.patch.object(
-            product_gate,
-            "_git",
-            side_effect=lambda _root, *args: calls[args],
-        ), mock.patch.object(
-            product_gate,
-            "_git_bytes",
-            return_value=CANONICAL_REGISTRY.encode("utf-8"),
-        ), mock.patch(
-            "control_engineering_v2.orchestration._git",
-            side_effect=lambda _root, *args: {
-                ("rev-parse", "HEAD"): source,
-                ("rev-parse", "HEAD^{tree}"): source_tree,
-                (
-                    "status",
-                    "--porcelain=v2",
-                    "--untracked-files=all",
-                ): "",
-                ("config", "--get", "remote.origin.url"): (
-                    "https://github.com/TrillionniumFoundation/hepta-private-ci.git"
-                ),
-            }[args],
+        with (
+            mock.patch.object(
+                product_gate,
+                "_git",
+                side_effect=lambda _root, *args: calls[args],
+            ),
+            mock.patch.object(
+                product_gate,
+                "_git_bytes",
+                return_value=CANONICAL_REGISTRY.encode("utf-8"),
+            ),
+            mock.patch(
+                "control_engineering_v2.orchestration._git",
+                side_effect=lambda _root, *args: {
+                    ("rev-parse", "HEAD"): source,
+                    ("rev-parse", "HEAD^{tree}"): source_tree,
+                    (
+                        "status",
+                        "--porcelain=v2",
+                        "--untracked-files=all",
+                    ): "",
+                    ("config", "--get", "remote.origin.url"): (
+                        "https://github.com/TrillionniumFoundation/hepta-private-ci.git"
+                    ),
+                }[args],
+            ),
         ):
             with tempfile.TemporaryDirectory() as temp:
                 self.write_canonical_registry(Path(temp))
@@ -353,7 +363,9 @@ class ProductGateTests(unittest.TestCase):
                 ),
             )
 
-    def test_github_review_observation_binds_real_numeric_identity_without_acceptance(self):
+    def test_github_review_observation_binds_real_numeric_identity_without_acceptance(
+        self,
+    ):
         reviews = [
             {
                 "id": 42,
@@ -382,14 +394,17 @@ class ProductGateTests(unittest.TestCase):
             ("show", "-s", "--format=%P", "HEAD"): "f" * 40,
             ("rev-parse", f"HEAD:{CANONICAL_PATH}"): CANONICAL_BLOB,
         }
-        with mock.patch.object(
-            product_gate,
-            "_git",
-            side_effect=lambda _root, *args: calls[args],
-        ), mock.patch.object(
-            product_gate,
-            "_git_bytes",
-            side_effect=ValueError("git_read_failed"),
+        with (
+            mock.patch.object(
+                product_gate,
+                "_git",
+                side_effect=lambda _root, *args: calls[args],
+            ),
+            mock.patch.object(
+                product_gate,
+                "_git_bytes",
+                side_effect=ValueError("git_read_failed"),
+            ),
         ):
             with tempfile.TemporaryDirectory() as temp:
                 with self.assertRaisesRegex(
@@ -412,16 +427,19 @@ class ProductGateTests(unittest.TestCase):
             ("show", "-s", "--format=%P", "HEAD"): "f" * 40,
             ("rev-parse", f"HEAD:{CANONICAL_PATH}"): CANONICAL_BLOB,
         }
-        with mock.patch.object(
-            product_gate,
-            "_git",
-            side_effect=lambda _root, *args: calls[args],
-        ), mock.patch.object(
-            product_gate,
-            "_git_bytes",
-            return_value=CANONICAL_REGISTRY.replace(
-                '"authorityDelta": "none"', '"authorityDelta": "merge"'
-            ).encode("utf-8"),
+        with (
+            mock.patch.object(
+                product_gate,
+                "_git",
+                side_effect=lambda _root, *args: calls[args],
+            ),
+            mock.patch.object(
+                product_gate,
+                "_git_bytes",
+                return_value=CANONICAL_REGISTRY.replace(
+                    '"authorityDelta": "none"', '"authorityDelta": "merge"'
+                ).encode("utf-8"),
+            ),
         ):
             with tempfile.TemporaryDirectory() as temp:
                 root = Path(temp)
@@ -450,15 +468,9 @@ class ProductGateTests(unittest.TestCase):
             expected_pull_request_number=780,
         )
         self.assertEqual(pair["schema"], product_gate.PRODUCT_RECEIPT_PAIR_SCHEMA)
-        self.assertEqual(
-            pair["sourceProductReceiptDigest"], source["receiptDigest"]
-        )
-        self.assertEqual(
-            pair["mergeProductReceiptDigest"], merge["receiptDigest"]
-        )
-        self.assertEqual(
-            pair["canonicalWorkPackageBlobOid"], CANONICAL_BLOB
-        )
+        self.assertEqual(pair["sourceProductReceiptDigest"], source["receiptDigest"])
+        self.assertEqual(pair["mergeProductReceiptDigest"], merge["receiptDigest"])
+        self.assertEqual(pair["canonicalWorkPackageBlobOid"], CANONICAL_BLOB)
         self.assertFalse(pair["mergeAuthority"])
         self.assertEqual(
             pair["readinessReceiptSetDigest"],
@@ -538,16 +550,25 @@ class ProductGateTests(unittest.TestCase):
             )
 
     def test_workflow_identity_matches_the_expected_repository_and_path(self):
-        prefix = product_gate.EXPECTED_REPOSITORY + product_gate.EXPECTED_WORKFLOW_SUFFIX
-        for ref in ("refs/heads/main", "refs/heads/review/ordinary", "refs/pull/780/merge"):
+        prefix = (
+            product_gate.EXPECTED_REPOSITORY + product_gate.EXPECTED_WORKFLOW_SUFFIX
+        )
+        for ref in (
+            "refs/heads/main",
+            "refs/heads/review/ordinary",
+            "refs/pull/780/merge",
+        ):
             with self.subTest(ref=ref):
-                self.assertTrue(product_gate._workflow_identity(
-                    prefix + "@" + ref, product_gate.EXPECTED_REPOSITORY
-                ))
+                self.assertTrue(
+                    product_gate._workflow_identity(
+                        prefix + "@" + ref, product_gate.EXPECTED_REPOSITORY
+                    )
+                )
         with mock.patch.object(product_gate, "_git") as git:
             identity = self.identity(lane="source-head")
             identity["workflow_ref"] = (
-                "example/other-repository" + product_gate.EXPECTED_WORKFLOW_SUFFIX
+                "example/other-repository"
+                + product_gate.EXPECTED_WORKFLOW_SUFFIX
                 + "@refs/heads/main"
             )
             with self.assertRaisesRegex(ValueError, "workflow_identity_mismatch"):
@@ -569,25 +590,42 @@ class ProductGateTests(unittest.TestCase):
                 for receipt, ref in ((source, source_ref), (merge, merge_ref)):
                     receipt["ciIdentity"]["workflowRef"] = (
                         product_gate.EXPECTED_REPOSITORY
-                        + product_gate.EXPECTED_WORKFLOW_SUFFIX + "@" + ref
+                        + product_gate.EXPECTED_WORKFLOW_SUFFIX
+                        + "@"
+                        + ref
                     )
-                    receipt["receiptDigest"] = hashlib.sha256(json.dumps(
-                        {key: value for key, value in receipt.items() if key != "receiptDigest"},
-                        sort_keys=True, separators=(",", ":"),
-                    ).encode("utf-8")).hexdigest()
+                    receipt["receiptDigest"] = hashlib.sha256(
+                        json.dumps(
+                            {
+                                key: value
+                                for key, value in receipt.items()
+                                if key != "receiptDigest"
+                            },
+                            sort_keys=True,
+                            separators=(",", ":"),
+                        ).encode("utf-8")
+                    ).hexdigest()
                 arguments = {
                     "expected_repository": product_gate.EXPECTED_REPOSITORY,
                     "expected_repository_id": product_gate.EXPECTED_REPOSITORY_ID,
-                    "expected_run_id": 42, "expected_run_attempt": 3,
-                    "expected_source_sha": "a" * 40, "expected_base_sha": "b" * 40,
+                    "expected_run_id": 42,
+                    "expected_run_attempt": 3,
+                    "expected_source_sha": "a" * 40,
+                    "expected_base_sha": "b" * 40,
                     "expected_pull_request_number": 780,
                 }
                 if accepted:
-                    pair = product_gate.verify_product_receipt_pair(source, merge, **arguments)
+                    pair = product_gate.verify_product_receipt_pair(
+                        source, merge, **arguments
+                    )
                     self.assertEqual(pair["runId"], 42)
                 else:
-                    with self.assertRaisesRegex(ValueError, "product_receipt_pair_workflow_identity"):
-                        product_gate.verify_product_receipt_pair(source, merge, **arguments)
+                    with self.assertRaisesRegex(
+                        ValueError, "product_receipt_pair_workflow_identity"
+                    ):
+                        product_gate.verify_product_receipt_pair(
+                            source, merge, **arguments
+                        )
 
     def test_product_pair_requires_positive_integer_ci_identities(self):
         arguments = {
@@ -605,7 +643,9 @@ class ProductGateTests(unittest.TestCase):
             ("expected_pull_request_number", 780.0),
         ):
             with self.subTest(field=field):
-                with self.assertRaisesRegex(ValueError, "product_receipt_pair_ci_identity"):
+                with self.assertRaisesRegex(
+                    ValueError, "product_receipt_pair_ci_identity"
+                ):
                     product_gate.verify_product_receipt_pair(
                         self.product_receipt("source-head"),
                         self.product_receipt("base-merge"),
@@ -613,10 +653,13 @@ class ProductGateTests(unittest.TestCase):
                     )
         source = self.product_receipt("source-head")
         source["ciIdentity"]["runId"] = 42.0
-        source["receiptDigest"] = hashlib.sha256(json.dumps(
-            {key: value for key, value in source.items() if key != "receiptDigest"},
-            sort_keys=True, separators=(",", ":"),
-        ).encode("utf-8")).hexdigest()
+        source["receiptDigest"] = hashlib.sha256(
+            json.dumps(
+                {key: value for key, value in source.items() if key != "receiptDigest"},
+                sort_keys=True,
+                separators=(",", ":"),
+            ).encode("utf-8")
+        ).hexdigest()
         with self.assertRaisesRegex(ValueError, "product_receipt_pair_ci_identity"):
             product_gate.verify_product_receipt_pair(
                 source, self.product_receipt("base-merge"), **arguments

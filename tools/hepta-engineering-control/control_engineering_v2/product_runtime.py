@@ -4,6 +4,7 @@ One durable EngineeringStore owns coordination facts. The TEMP capacity monitor
 is rebuildable connection-local data, never a second authority or result store.
 No merge, release, deployment, or runtime capability authority is granted here.
 """
+
 from __future__ import annotations
 
 from contextlib import contextmanager
@@ -33,12 +34,21 @@ from .capacity_admission import (
     REFERENCE_CONTROL_CAPACITY_POLICY,
     evaluate_control_capacity,
 )
-from .database_capacity import DatabaseCapacityDecision, DatabaseCapacityPolicy, evaluate_database_capacity
+from .database_capacity import (
+    DatabaseCapacityDecision,
+    DatabaseCapacityPolicy,
+    evaluate_database_capacity,
+)
 from .clock_policy import ClockSkewPolicy as SignedClockSkewPolicy
 from .clock_window_policy import ClockPolicy
 from .control_plane import (
-    _AuditAnchor, EngineeringError, EngineeringStore, LeaseReceipt, WorkEnvelope,
-    bounded_tuple, semantic_digest,
+    _AuditAnchor,
+    EngineeringError,
+    EngineeringStore,
+    LeaseReceipt,
+    WorkEnvelope,
+    bounded_tuple,
+    semantic_digest,
 )
 from .evidence import SignatureTrustStore
 from .integration_controller import (
@@ -62,8 +72,15 @@ from .orchestration import (
     issue_repository_work_envelope,
     plan_engineering_work,
 )
-from .time_policy import ClockSkewPolicy, STRICT_CLOCK_SKEW_POLICY, validate_signed_window
-from .worker_registration import WorkerRegistrationRenewalReceipt, renew_worker_registration
+from .time_policy import (
+    ClockSkewPolicy,
+    STRICT_CLOCK_SKEW_POLICY,
+    validate_signed_window,
+)
+from .worker_registration import (
+    WorkerRegistrationRenewalReceipt,
+    renew_worker_registration,
+)
 from .worker_registration_binding import (
     WorkerRegistrationRenewalReceipt as PredecessorBoundWorkerRegistrationRenewalReceipt,
     renew_worker_registration as renew_predecessor_bound_worker_registration,
@@ -101,8 +118,11 @@ class EngineeringControlProduct:
         *,
         expected_repository: str,
         trust_store: SignatureTrustStore,
-        clock_policy: ClockSkewPolicy | SignedClockSkewPolicy | ClockPolicy = STRICT_CLOCK_SKEW_POLICY,
-        capacity_policy: ControlCapacityPolicy | DatabaseCapacityPolicy = REFERENCE_CONTROL_CAPACITY_POLICY,
+        clock_policy: ClockSkewPolicy
+        | SignedClockSkewPolicy
+        | ClockPolicy = STRICT_CLOCK_SKEW_POLICY,
+        capacity_policy: ControlCapacityPolicy
+        | DatabaseCapacityPolicy = REFERENCE_CONTROL_CAPACITY_POLICY,
     ) -> None:
         if isinstance(clock_policy, (SignedClockSkewPolicy, ClockPolicy)):
             clock_policy = ClockSkewPolicy(
@@ -113,7 +133,9 @@ class EngineeringControlProduct:
             )
         if not isinstance(clock_policy, ClockSkewPolicy):
             raise EngineeringError("clock_policy_required")
-        if not isinstance(capacity_policy, (ControlCapacityPolicy, DatabaseCapacityPolicy)):
+        if not isinstance(
+            capacity_policy, (ControlCapacityPolicy, DatabaseCapacityPolicy)
+        ):
             raise EngineeringError("control_capacity_policy_required")
         self.repository = Path(repository).resolve()
         self.expected_repository = expected_repository
@@ -137,8 +159,11 @@ class EngineeringControlProduct:
         *,
         expected_repository: str,
         trust_store: SignatureTrustStore,
-        clock_policy: ClockSkewPolicy | SignedClockSkewPolicy | ClockPolicy = STRICT_CLOCK_SKEW_POLICY,
-        capacity_policy: ControlCapacityPolicy | DatabaseCapacityPolicy = REFERENCE_CONTROL_CAPACITY_POLICY,
+        clock_policy: ClockSkewPolicy
+        | SignedClockSkewPolicy
+        | ClockPolicy = STRICT_CLOCK_SKEW_POLICY,
+        capacity_policy: ControlCapacityPolicy
+        | DatabaseCapacityPolicy = REFERENCE_CONTROL_CAPACITY_POLICY,
         now_ns: int | None = None,
     ) -> "EngineeringControlProduct":
         """Open the durable owner and complete startup recovery atomically.
@@ -197,16 +222,24 @@ class EngineeringControlProduct:
         self.store.close()
 
     def capacity_status(
-        self, *, now_ns: int | None = None,
+        self,
+        *,
+        now_ns: int | None = None,
     ) -> ControlCapacityDecision | DatabaseCapacityDecision:
         """Measure logical counts in one owner snapshot; file sizes are sampled."""
         with self.store._transaction():
             if isinstance(self.capacity_policy, DatabaseCapacityPolicy):
                 return evaluate_database_capacity(self.store, self.capacity_policy)
-            return evaluate_control_capacity(self.store, self.capacity_policy, now_ns=now_ns)
+            return evaluate_control_capacity(
+                self.store, self.capacity_policy, now_ns=now_ns
+            )
 
     def database_capacity(self) -> DatabaseCapacityDecision:
-        policy = self.capacity_policy if isinstance(self.capacity_policy, DatabaseCapacityPolicy) else DatabaseCapacityPolicy()
+        policy = (
+            self.capacity_policy
+            if isinstance(self.capacity_policy, DatabaseCapacityPolicy)
+            else DatabaseCapacityPolicy()
+        )
         with self.store._transaction():
             return evaluate_database_capacity(self.store, policy)
 
@@ -222,9 +255,19 @@ class EngineeringControlProduct:
         with self.store._transaction():
             decision = self.capacity_status(now_ns=now_ns)
             if isinstance(decision, DatabaseCapacityDecision):
-                failure = "database_capacity_exceeded:" + ",".join(decision.exceeded_dimensions) if decision.hard_limit_exceeded else None
+                failure = (
+                    "database_capacity_exceeded:"
+                    + ",".join(decision.exceeded_dimensions)
+                    if decision.hard_limit_exceeded
+                    else None
+                )
             else:
-                failure = "control_capacity_hard_limit:" + ",".join(decision.hard_limit_reasons) if not decision.write_admitted else None
+                failure = (
+                    "control_capacity_hard_limit:"
+                    + ",".join(decision.hard_limit_reasons)
+                    if not decision.write_admitted
+                    else None
+                )
             changes = self.store.connection.total_changes
             yield
             if self.store.connection.total_changes != changes:
@@ -233,18 +276,28 @@ class EngineeringControlProduct:
                 after = self.capacity_status(now_ns=now_ns)
                 if isinstance(after, DatabaseCapacityDecision):
                     if after.hard_limit_exceeded:
-                        raise EngineeringError("database_capacity_exceeded:" + ",".join(after.exceeded_dimensions))
+                        raise EngineeringError(
+                            "database_capacity_exceeded:"
+                            + ",".join(after.exceeded_dimensions)
+                        )
                 else:
                     dimensions = (
-                        "database_bytes", "wal_bytes", "audit_events",
-                        "active_claims", "active_leases",
+                        "database_bytes",
+                        "wal_bytes",
+                        "audit_events",
+                        "active_claims",
+                        "active_leases",
                     )
                     exceeded = tuple(
-                        name for name in dimensions
-                        if getattr(after.measurement, name) > getattr(self.capacity_policy, "hard_" + name)
+                        name
+                        for name in dimensions
+                        if getattr(after.measurement, name)
+                        > getattr(self.capacity_policy, "hard_" + name)
                     )
                     if exceeded:
-                        raise EngineeringError("control_capacity_hard_limit:" + ",".join(exceeded))
+                        raise EngineeringError(
+                            "control_capacity_hard_limit:" + ",".join(exceeded)
+                        )
 
     @contextmanager
     def _receipt_window(self, *receipts: object, now_ns: int | None) -> Iterator[int]:
@@ -264,7 +317,9 @@ class EngineeringControlProduct:
                 except AttributeError:
                     raise EngineeringError("product_receipt_window_required") from None
                 try:
-                    validate_signed_window(observed, expires, now, policy=self.clock_policy)
+                    validate_signed_window(
+                        observed, expires, now, policy=self.clock_policy
+                    )
                 except EngineeringError as error:
                     if error.code == "invalid_time":
                         raise
@@ -284,7 +339,9 @@ class EngineeringControlProduct:
             raise EngineeringError("invalid_capacity_calibration_request")
         if calibrate:
             self._capacity_monitor.reconcile()
-        return evaluate_store_capacity(self.store, policy, monitor=self._capacity_monitor)
+        return evaluate_store_capacity(
+            self.store, policy, monitor=self._capacity_monitor
+        )
 
     def create_audit_checkpoint(self, *, now_ns: int | None = None) -> AuditCheckpoint:
         return create_audit_checkpoint(self.store, now_ns=now_ns)
@@ -296,7 +353,9 @@ class EngineeringControlProduct:
         budget: AuditVerificationBudget = AuditVerificationBudget(),
         through: AuditReadCut | None = None,
     ) -> dict[str, object]:
-        return verify_audit_suffix(self.store, checkpoint, budget=budget, through=through)
+        return verify_audit_suffix(
+            self.store, checkpoint, budget=budget, through=through
+        )
 
     def verify_audit_suffix_page(
         self,
@@ -305,7 +364,9 @@ class EngineeringControlProduct:
         budget: AuditVerificationBudget = AuditVerificationBudget(),
         through: AuditReadCut | None = None,
     ) -> AuditSuffixPage:
-        return verify_audit_suffix_page(self.store, checkpoint, budget=budget, through=through)
+        return verify_audit_suffix_page(
+            self.store, checkpoint, budget=budget, through=through
+        )
 
     def renew_worker_registration(
         self,
@@ -316,13 +377,18 @@ class EngineeringControlProduct:
     ) -> str:
         with self._receipt_window(receipt, now_ns=now_ns) as now_ns:
             return renew_worker_registration(
-                self.store, receipt, self.trust_store, now_ns=now_ns,
+                self.store,
+                receipt,
+                self.trust_store,
+                now_ns=now_ns,
                 clock_policy=clock_policy,
             )
 
     def renew_worker(
         self,
-        receipt: WorkerRegistrationRenewalReceipt | PredecessorBoundWorkerRegistrationRenewalReceipt | WorkerIdentityRenewalReceipt,
+        receipt: WorkerRegistrationRenewalReceipt
+        | PredecessorBoundWorkerRegistrationRenewalReceipt
+        | WorkerIdentityRenewalReceipt,
         *,
         now_ns: int | None = None,
     ) -> str | WorkerRegistrationRenewalDecision:
@@ -330,14 +396,20 @@ class EngineeringControlProduct:
         with self._receipt_window(receipt, now_ns=now_ns) as now_ns:
             if isinstance(receipt, WorkerRegistrationRenewalReceipt):
                 return renew_worker_registration(
-                    self.store, receipt, self.trust_store, now_ns=now_ns,
+                    self.store,
+                    receipt,
+                    self.trust_store,
+                    now_ns=now_ns,
                     clock_policy=self.clock_policy,
                 )
             age = self.clock_policy.max_observation_age_ns
             validity = self.clock_policy.max_validity_ns
             if isinstance(receipt, PredecessorBoundWorkerRegistrationRenewalReceipt):
                 return renew_predecessor_bound_worker_registration(
-                    self.store, receipt, self.trust_store, now_ns=now_ns,
+                    self.store,
+                    receipt,
+                    self.trust_store,
+                    now_ns=now_ns,
                     clock_policy=SignedClockSkewPolicy(
                         self.clock_policy.max_future_skew_ns,
                         2**63 - 1 if age is None else age,
@@ -346,7 +418,10 @@ class EngineeringControlProduct:
                 )
             if isinstance(receipt, WorkerIdentityRenewalReceipt):
                 return renew_worker_identity(
-                    self.store, receipt, self.trust_store, now_ns=now_ns,
+                    self.store,
+                    receipt,
+                    self.trust_store,
+                    now_ns=now_ns,
                     clock_policy=ClockPolicy(
                         maximum_future_skew_ns=self.clock_policy.max_future_skew_ns,
                         maximum_observation_age_ns=2**63 - 1 if age is None else age,
@@ -406,8 +481,13 @@ class EngineeringControlProduct:
         generation_id: str,
         now_ns: int | None = None,
     ) -> EngineeringPlan:
-        completion_values = bounded_tuple(completion_receipts, 4096, "completed_limit_exceeded")
-        with self._new_work(now_ns=now_ns), self._receipt_window(*completion_values, now_ns=now_ns) as now_ns:
+        completion_values = bounded_tuple(
+            completion_receipts, 4096, "completed_limit_exceeded"
+        )
+        with (
+            self._new_work(now_ns=now_ns),
+            self._receipt_window(*completion_values, now_ns=now_ns) as now_ns,
+        ):
             return plan_engineering_work(
                 self.store,
                 envelope,
@@ -440,7 +520,6 @@ class EngineeringControlProduct:
                 semantic_digest(plan),
                 plan["completionFrontierDigest"],
             )
-
 
     def observe_external_completion(
         self,
@@ -485,7 +564,6 @@ class EngineeringControlProduct:
                 now_ns=now_ns,
             )
 
-
     def startup_reconcile(
         self,
         *,
@@ -507,7 +585,10 @@ class EngineeringControlProduct:
         *,
         now_ns: int | None = None,
     ) -> str:
-        with self._new_work(now_ns=now_ns), self._receipt_window(receipt, now_ns=now_ns) as now_ns:
+        with (
+            self._new_work(now_ns=now_ns),
+            self._receipt_window(receipt, now_ns=now_ns) as now_ns,
+        ):
             return register_worker(
                 self.store,
                 receipt,
@@ -625,7 +706,9 @@ class EngineeringControlProduct:
         terminal_receipt: IntegrationTerminalReceipt | None = None,
         now_ns: int | None = None,
     ) -> IntegrationQueueItem:
-        receipts = tuple(value for value in (stage_receipt, terminal_receipt) if value is not None)
+        receipts = tuple(
+            value for value in (stage_receipt, terminal_receipt) if value is not None
+        )
         with self._receipt_window(*receipts, now_ns=now_ns) as now_ns:
             if stage_receipt is not None:
                 if terminal_outcome is not None or terminal_receipt is not None:

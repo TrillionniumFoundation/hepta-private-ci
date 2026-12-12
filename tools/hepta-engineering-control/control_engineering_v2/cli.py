@@ -97,11 +97,7 @@ def _candidate_mutations(value):
     result = []
     for item in value:
         if isinstance(item, dict) and set(item) == {"mutations"}:
-            result.append(
-                MutationSet(
-                    _records(Mutation, item["mutations"], 100)
-                )
-            )
+            result.append(MutationSet(_records(Mutation, item["mutations"], 100)))
         else:
             result.append(_record(Mutation, item))
     return tuple(result)
@@ -117,7 +113,8 @@ def parser():
     root = argparse.ArgumentParser(description=__doc__)
     commands = root.add_subparsers(dest="command", required=True)
     schedule = commands.add_parser(
-        "schedule", help="local compatibility scheduling; not authenticated product orchestration"
+        "schedule",
+        help="local compatibility scheduling; not authenticated product orchestration",
     )
     schedule.add_argument("--database", required=True)
     schedule.add_argument("--envelope", required=True)
@@ -145,11 +142,17 @@ def parser():
         choices=("implementation", "deployment"),
         default="deployment",
     )
-    service = commands.add_parser("serve", help="POSIX trusted control pipe over the durable product owner")
+    service = commands.add_parser(
+        "serve", help="POSIX trusted control pipe over the durable product owner"
+    )
     service.add_argument("--database", required=True)
     service.add_argument("--repository", required=True)
     service.add_argument("--repository-full-name", required=True)
-    service.add_argument("--verifier-factory", required=True, help="trusted host module:factory; no fixture fallback")
+    service.add_argument(
+        "--verifier-factory",
+        required=True,
+        help="trusted host module:factory; no fixture fallback",
+    )
     service.add_argument("--scan-interval-seconds", type=float, default=1.0)
     service.add_argument("--maximum-requests", type=int, default=10000)
     for name, help_text in (
@@ -233,9 +236,18 @@ def main(argv=None):
     try:
         if args.command == "serve":
             from .product_service import serve_product
+
             return serve_product(args)
         result = run(args)
-    except (EngineeringError, OSError, sqlite3.Error, ValueError, TypeError, RecursionError, OverflowError) as exc:
+    except (
+        EngineeringError,
+        OSError,
+        sqlite3.Error,
+        ValueError,
+        TypeError,
+        RecursionError,
+        OverflowError,
+    ) as exc:
         code = exc.code if isinstance(exc, EngineeringError) else "invalid_input"
         print(json.dumps({"error": code, "authorityGranted": False}), file=sys.stderr)
         return 1

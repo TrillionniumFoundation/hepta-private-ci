@@ -1,4 +1,5 @@
 """Bounded contention, growth, WAL and reopen profile for target hosts."""
+
 from __future__ import annotations
 
 import argparse

@@ -100,7 +100,7 @@ def _normalize_schema_sql(value: str | None) -> str | None:
     result: list[str] = []
     index = 0
     while index < len(normalized):
-        if normalized[index:index + 3] == ["if", "not", "exists"]:
+        if normalized[index : index + 3] == ["if", "not", "exists"]:
             index += 3
         else:
             result.append(normalized[index])
@@ -108,7 +108,9 @@ def _normalize_schema_sql(value: str | None) -> str | None:
     return " ".join(result)
 
 
-def _schema_manifest(connection: sqlite3.Connection) -> dict[tuple[str, str], tuple[str, str | None]]:
+def _schema_manifest(
+    connection: sqlite3.Connection,
+) -> dict[tuple[str, str], tuple[str, str | None]]:
     result: dict[tuple[str, str], tuple[str, str | None]] = {}
     for row in connection.execute(
         "SELECT type,name,tbl_name,sql FROM sqlite_master "
@@ -117,7 +119,10 @@ def _schema_manifest(connection: sqlite3.Connection) -> dict[tuple[str, str], tu
         kind, name, table, sql = (str(row[0]), str(row[1]), str(row[2]), row[3])
         if name.startswith("sqlite_"):
             continue
-        result[(kind, name)] = (table, _normalize_schema_sql(None if sql is None else str(sql)))
+        result[(kind, name)] = (
+            table,
+            _normalize_schema_sql(None if sql is None else str(sql)),
+        )
     return result
 
 
@@ -168,11 +173,7 @@ def checked_id(value: str, label: str = "id") -> str:
         encoded = value.encode("utf-8")
     except UnicodeEncodeError:
         _error("invalid_" + label)
-    if (
-        not value
-        or "\x00" in value
-        or len(encoded) > MAX_ID_BYTES
-    ):
+    if not value or "\x00" in value or len(encoded) > MAX_ID_BYTES:
         _error("invalid_" + label)
     return value
 
@@ -237,8 +238,10 @@ def _verify_audit_event(event: sqlite3.Row, previous: str, sequence: int) -> str
     created = event["created_unix_ns"]
     event_type = event["event_type"]
     if (
-        type(created) is not int or created < 0
-        or not isinstance(event_type, str) or "\x00" in event_type
+        type(created) is not int
+        or created < 0
+        or not isinstance(event_type, str)
+        or "\x00" in event_type
         or not 1 <= len(event_type.encode("utf-8")) <= 128
     ):
         _error("audit_chain_metadata_invalid")
@@ -249,12 +252,14 @@ def _verify_audit_event(event: sqlite3.Row, previous: str, sequence: int) -> str
         payload = json.loads(raw.decode("utf-8"))
         if not isinstance(payload, dict) or canonical_json(payload) != raw:
             _error("audit_chain_payload_invalid")
-        digest = semantic_digest({
-            "previousDigest": previous,
-            "eventType": event_type,
-            "payload": payload,
-            "createdUnixNs": created,
-        })
+        digest = semantic_digest(
+            {
+                "previousDigest": previous,
+                "eventType": event_type,
+                "payload": payload,
+                "createdUnixNs": created,
+            }
+        )
     except EngineeringError:
         raise
     except (TypeError, UnicodeError, ValueError, RecursionError):
@@ -362,7 +367,10 @@ def _validate_envelope(value: WorkEnvelope) -> WorkEnvelope:
         or not 1 <= value.expires_unix_ns <= _MAX_SQLITE_INTEGER
     ):
         _error("invalid_envelope_expiry")
-    if type(value.revision) is not int or not 1 <= value.revision <= _MAX_SQLITE_INTEGER:
+    if (
+        type(value.revision) is not int
+        or not 1 <= value.revision <= _MAX_SQLITE_INTEGER
+    ):
         _error("invalid_envelope_revision")
     return WorkEnvelope(
         value.envelope_id,
@@ -430,7 +438,10 @@ class EngineeringStore:
                 # claim/release must not split reservation and claim observations.
                 with self._transaction():
                     locked_version, locked_metadata, _ = self._schema_version_state()
-                    if (locked_version, locked_metadata) != (STORE_SCHEMA_VERSION, STORE_SCHEMA_VERSION):
+                    if (locked_version, locked_metadata) != (
+                        STORE_SCHEMA_VERSION,
+                        STORE_SCHEMA_VERSION,
+                    ):
                         _error("store_schema_version_mismatch")
                     self._validate_schema_objects()
                     self._validate_store_integrity()
@@ -497,7 +508,9 @@ class EngineeringStore:
                 _error("store_schema_definition_mismatch")
 
     def _validate_store_integrity(self) -> None:
-        quick = tuple(str(row[0]) for row in self.connection.execute("PRAGMA quick_check"))
+        quick = tuple(
+            str(row[0]) for row in self.connection.execute("PRAGMA quick_check")
+        )
         if quick != ("ok",):
             _error("store_integrity_check_failed")
         if self.connection.execute("PRAGMA foreign_key_check").fetchone() is not None:
@@ -579,7 +592,9 @@ class EngineeringStore:
                 except sqlite3.DatabaseError as cleanup_error:
                     self._owner_transaction_aborted = True
                     self._owner_transaction_unrecoverable = True
-                    error.add_note(f"owner transaction rollback failed: {cleanup_error}")
+                    error.add_note(
+                        f"owner transaction rollback failed: {cleanup_error}"
+                    )
                     # No subsequent call or close may commit partially rolled
                     # back state. Dispose this connection; a fresh owner must
                     # reopen and validate its durable predecessor.
@@ -590,7 +605,10 @@ class EngineeringStore:
             raise
         finally:
             self._owner_transaction_depth -= 1
-            if not self._owner_transaction_depth and not self._owner_transaction_unrecoverable:
+            if (
+                not self._owner_transaction_depth
+                and not self._owner_transaction_unrecoverable
+            ):
                 self._owner_transaction_aborted = False
 
     def _create_schema(self, source_version: int) -> None:
@@ -627,10 +645,14 @@ class EngineeringStore:
             _error("worker_capacity_plan_missing")
         try:
             raw = plan_row["plan_json"]
-            plan = json.loads(raw if isinstance(raw, str) else bytes(raw).decode("utf-8"))
+            plan = json.loads(
+                raw if isinstance(raw, str) else bytes(raw).decode("utf-8")
+            )
         except (TypeError, UnicodeDecodeError, json.JSONDecodeError):
             _error("worker_capacity_plan_invalid")
-        if not isinstance(plan, dict) or semantic_digest(plan) != str(plan_row["semantic_digest"]):
+        if not isinstance(plan, dict) or semantic_digest(plan) != str(
+            plan_row["semantic_digest"]
+        ):
             _error("worker_capacity_plan_invalid")
         packages = plan.get("packages")
         assignments = plan.get("assignments")
@@ -638,15 +660,19 @@ class EngineeringStore:
             _error("worker_capacity_plan_invalid")
         package = next(
             (
-                row for row in packages
-                if isinstance(row, dict) and row.get("package_id") == claim["package_id"]
+                row
+                for row in packages
+                if isinstance(row, dict)
+                and row.get("package_id") == claim["package_id"]
             ),
             None,
         )
         assignment = next(
             (
-                row for row in assignments
-                if isinstance(row, dict) and row.get("package_id") == claim["package_id"]
+                row
+                for row in assignments
+                if isinstance(row, dict)
+                and row.get("package_id") == claim["package_id"]
             ),
             None,
         )
@@ -921,9 +947,15 @@ class EngineeringStore:
     ) -> LeaseReceipt:
         checked_id(lease_id, "lease_id")
         checked_id(holder, "holder")
-        if type(authority_epoch) is not int or not 1 <= authority_epoch <= _MAX_SQLITE_INTEGER:
+        if (
+            type(authority_epoch) is not int
+            or not 1 <= authority_epoch <= _MAX_SQLITE_INTEGER
+        ):
             _error("invalid_authority_epoch")
-        if type(expires_unix_ns) is not int or not 1 <= expires_unix_ns <= _MAX_SQLITE_INTEGER:
+        if (
+            type(expires_unix_ns) is not int
+            or not 1 <= expires_unix_ns <= _MAX_SQLITE_INTEGER
+        ):
             _error("invalid_lease_expiry")
         normalized = canonical_paths(paths)
         with self._transaction():
@@ -1012,11 +1044,21 @@ class EngineeringStore:
         now_ns: int | None = None,
     ) -> LeaseReceipt:
         checked_id(lease_id, "lease_id")
-        if type(expected_revision) is not int or not 1 <= expected_revision <= _MAX_SQLITE_INTEGER:
+        if (
+            type(expected_revision) is not int
+            or not 1 <= expected_revision <= _MAX_SQLITE_INTEGER
+        ):
             _error("invalid_lease_revision")
-        if type(authority_epoch) is not int or not 1 <= authority_epoch <= _MAX_SQLITE_INTEGER:
+        if (
+            type(authority_epoch) is not int
+            or not 1 <= authority_epoch <= _MAX_SQLITE_INTEGER
+        ):
             _error("invalid_authority_epoch")
-        if not isinstance(disposition, str) or disposition not in {"renew", "release", "revoke"}:
+        if not isinstance(disposition, str) or disposition not in {
+            "renew",
+            "release",
+            "revoke",
+        }:
             _error("invalid_lease_transition")
         with self._transaction():
             now = self._now(now_ns)
@@ -1341,7 +1383,10 @@ class EngineeringStore:
         after_sequence: int = 0,
         limit: int = MAX_AUDIT_ROWS,
     ) -> tuple[dict[str, object], ...]:
-        if type(after_sequence) is not int or not 0 <= after_sequence <= _MAX_SQLITE_INTEGER:
+        if (
+            type(after_sequence) is not int
+            or not 0 <= after_sequence <= _MAX_SQLITE_INTEGER
+        ):
             _error("invalid_audit_query")
         if type(limit) is not int or not 1 <= limit <= MAX_AUDIT_ROWS:
             _error("invalid_audit_query")
@@ -1367,9 +1412,7 @@ class EngineeringStore:
         previous = ZERO_DIGEST
         # A single active cursor pins its SQLite read snapshot. Stream rows so
         # reopening does not retain every historical payload simultaneously.
-        rows = self.connection.execute(
-            "SELECT * FROM audit_events ORDER BY sequence"
-        )
+        rows = self.connection.execute("SELECT * FROM audit_events ORDER BY sequence")
         for sequence, row in enumerate(rows, start=1):
             try:
                 previous = _verify_audit_event(row, previous, sequence)

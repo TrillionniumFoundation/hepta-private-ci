@@ -1,4 +1,5 @@
 """Fail-closed ports for externally governed production dependencies."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -71,9 +72,7 @@ def validate_live_provider_set(providers: ProductionProviderSet) -> tuple[str, .
         if not isinstance(identity, str) or not identity:
             raise EngineeringError("production_provider_identity")
         folded = identity.casefold()
-        if any(
-            token in folded for token in ("fixture", "test", "mock", "local-hmac")
-        ):
+        if any(token in folded for token in ("fixture", "test", "mock", "local-hmac")):
             raise EngineeringError("production_fixture_provider_rejected")
         identities.append(identity)
     if len(set(identities)) != len(identities):

@@ -4,6 +4,7 @@ The audit is the existing durable fact owner, not a second result database.
 A replay authenticates the original signed receipt against the current verifier,
 then returns its retained result without renewing authority or changing state.
 """
+
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
@@ -69,7 +70,10 @@ def renew_worker_registration(
     checked_sha256(receipt.predecessor_profile_digest, "predecessor_profile_digest")
     if receipt.issuer != "engineering_worker_identity":
         raise EngineeringError("worker_registration_renewal_issuer_role")
-    if type(receipt.expected_revision) is not int or not 1 <= receipt.expected_revision < 2**63 - 1:
+    if (
+        type(receipt.expected_revision) is not int
+        or not 1 <= receipt.expected_revision < 2**63 - 1
+    ):
         raise EngineeringError("invalid_worker_registration_revision")
     if (
         type(receipt.capacity_units) is not int
@@ -93,7 +97,9 @@ def renew_worker_registration(
         raise EngineeringError("invalid_clock_skew_policy")
     paths = canonical_paths(receipt.allowed_paths)
     skills = tuple(sorted(receipt.skills))
-    if not trust_store.verify(receipt, receipt.issuer, receipt.signing_identity, receipt.signature):
+    if not trust_store.verify(
+        receipt, receipt.issuer, receipt.signing_identity, receipt.signature
+    ):
         raise EngineeringError("worker_registration_renewal_signature")
     profile = {
         "workerId": receipt.worker_id,
@@ -135,7 +141,9 @@ def renew_worker_registration(
                 raise EngineeringError("worker_renewal_identity_conflict")
             return digest
         validate_signed_window(
-            receipt.observed_unix_ns, receipt.expires_unix_ns, now,
+            receipt.observed_unix_ns,
+            receipt.expires_unix_ns,
+            now,
             policy=clock_policy,
         )
         if int(current["revision"]) != receipt.expected_revision:
@@ -146,10 +154,13 @@ def renew_worker_registration(
             raise EngineeringError("worker_registration_renewal_order")
         if receipt.expires_unix_ns < int(current["expires_unix_ns"]):
             raise EngineeringError("worker_registration_expiry_regression")
-        used = int(store.connection.execute(
-            "SELECT COALESCE(SUM(capacity_units),0) FROM worker_capacity_reservations "
-            "WHERE worker_id=? AND state='active'", (receipt.worker_id,)
-        ).fetchone()[0])
+        used = int(
+            store.connection.execute(
+                "SELECT COALESCE(SUM(capacity_units),0) FROM worker_capacity_reservations "
+                "WHERE worker_id=? AND state='active'",
+                (receipt.worker_id,),
+            ).fetchone()[0]
+        )
         if used > receipt.capacity_units:
             raise EngineeringError("worker_registration_capacity_below_reserved")
         changed_binding = (
@@ -164,20 +175,34 @@ def renew_worker_registration(
             "skills_json=?,allowed_paths_json=?,capacity_units=?,issuer=?,"
             "authority_signing_identity=?,observed_unix_ns=?,expires_unix_ns=?,"
             "revision=revision+1,recorded_unix_ns=? WHERE worker_id=? AND revision=?",
-            (digest, receipt.worker_signing_identity, canonical_json(skills),
-             canonical_json(paths), receipt.capacity_units, receipt.issuer,
-             receipt.signing_identity, receipt.observed_unix_ns,
-             receipt.expires_unix_ns, now, receipt.worker_id, receipt.expected_revision),
+            (
+                digest,
+                receipt.worker_signing_identity,
+                canonical_json(skills),
+                canonical_json(paths),
+                receipt.capacity_units,
+                receipt.issuer,
+                receipt.signing_identity,
+                receipt.observed_unix_ns,
+                receipt.expires_unix_ns,
+                now,
+                receipt.worker_id,
+                receipt.expected_revision,
+            ),
         )
         if updated.rowcount != 1:
             raise EngineeringError("stale_worker_revision")
-        store._append_audit("worker_registration_renewed", {
-            "workerId": receipt.worker_id,
-            "expectedRevision": receipt.expected_revision,
-            "resultingRevision": receipt.expected_revision + 1,
-            "predecessorProfileDigest": receipt.predecessor_profile_digest,
-            "profileDigest": digest,
-            "receiptDigest": receipt_digest,
-            "expiresUnixNs": receipt.expires_unix_ns,
-        }, now)
+        store._append_audit(
+            "worker_registration_renewed",
+            {
+                "workerId": receipt.worker_id,
+                "expectedRevision": receipt.expected_revision,
+                "resultingRevision": receipt.expected_revision + 1,
+                "predecessorProfileDigest": receipt.predecessor_profile_digest,
+                "profileDigest": digest,
+                "receiptDigest": receipt_digest,
+                "expiresUnixNs": receipt.expires_unix_ns,
+            },
+            now,
+        )
     return digest
