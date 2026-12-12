@@ -2102,43 +2102,30 @@ mod tests {
         }
     }
 
-    #[cfg(not(windows))]
     #[tokio::test]
-    async fn connect_stdio_command_initializes_json_rpc_client() {
+    async fn connect_stdio_command_initializes_json_rpc_client() -> anyhow::Result<()> {
         let client = ExecServerClient::connect_stdio_command(StdioExecServerConnectArgs {
-            command: StdioExecServerCommand {
-                program: "sh".to_string(),
-                args: vec![
-                    "-c".to_string(),
-                    "read _line; printf '%s\\n' '{\"id\":1,\"result\":{\"sessionId\":\"stdio-test\"}}'; read _line; sleep 60".to_string(),
-                ],
-                env: HashMap::new(),
-                cwd: None,
-            },
+            command: crate::client_stdio_fixture::command()?,
             client_name: "stdio-test-client".to_string(),
-            initialize_timeout: Duration::from_secs(1),
+            initialize_timeout: if cfg!(windows) {
+                super::INITIALIZE_TIMEOUT
+            } else {
+                Duration::from_secs(1)
+            },
             resume_session_id: None,
         })
         .await
         .expect("stdio client should connect");
 
         assert_eq!(client.session_id().as_deref(), Some("stdio-test"));
+        Ok(())
     }
 
-    #[cfg(not(windows))]
     #[tokio::test]
-    async fn connect_for_transport_initializes_stdio_command() {
+    async fn connect_for_transport_initializes_stdio_command() -> anyhow::Result<()> {
         let client = ExecServerClient::connect_for_transport(
             ExecServerTransportParams::StdioCommand {
-                command: StdioExecServerCommand {
-                    program: "sh".to_string(),
-                    args: vec![
-                        "-c".to_string(),
-                        "read _line; printf '%s\\n' '{\"id\":1,\"result\":{\"sessionId\":\"stdio-test\"}}'; read _line; sleep 60".to_string(),
-                    ],
-                    env: HashMap::new(),
-                    cwd: None,
-                },
+                command: crate::client_stdio_fixture::command()?,
                 initialize_timeout: DEFAULT_REMOTE_EXEC_SERVER_INITIALIZE_TIMEOUT,
             },
             codex_http_client::HttpClientFactory::new(
@@ -2147,45 +2134,6 @@ mod tests {
         )
         .await
         .expect("stdio transport should connect");
-
-        assert_eq!(client.session_id().as_deref(), Some("stdio-test"));
-    }
-
-    #[cfg(windows)]
-    #[tokio::test]
-    async fn connect_stdio_command_initializes_json_rpc_client_on_windows() -> anyhow::Result<()> {
-        let tempdir = tempfile::tempdir()?;
-        // Keep the one-second handshake independent of PowerShell startup. The
-        // final read keeps this real stdio peer alive until the client closes it.
-        std::fs::write(
-            tempdir.path().join("stdio-server.cmd"),
-            concat!(
-                "@echo off\r\n",
-                "set /p _initialize=\r\n",
-                "echo {\"id\":1,\"result\":{\"sessionId\":\"stdio-test\"}}\r\n",
-                "set /p _initialized=\r\n",
-                "set /p _keepalive=\r\n",
-            ),
-        )?;
-        let client = ExecServerClient::connect_stdio_command(StdioExecServerConnectArgs {
-            command: StdioExecServerCommand {
-                program: "cmd.exe".to_string(),
-                args: vec![
-                    "/D".to_string(),
-                    "/Q".to_string(),
-                    "/C".to_string(),
-                    "stdio-server.cmd".to_string(),
-                ],
-                env: HashMap::new(),
-                cwd: Some(tempdir.path().to_path_buf()),
-            },
-            client_name: "stdio-test-client".to_string(),
-            // A cold PowerShell process can take longer than one second to start.
-            initialize_timeout: super::INITIALIZE_TIMEOUT,
-            resume_session_id: None,
-        })
-        .await
-        .expect("stdio client should connect");
 
         assert_eq!(client.session_id().as_deref(), Some("stdio-test"));
         Ok(())
