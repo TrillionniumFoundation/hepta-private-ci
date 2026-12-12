@@ -633,7 +633,7 @@ async fn timed_out_guardian_network_review_uses_timeout_outcome_without_user_fal
         .set_delay(Duration::from_secs(300)),
     )
     .await;
-    mount_sse_once_match(
+    let parent_followup = mount_sse_once_match(
         &server,
         |request: &wiremock::Request| {
             !is_guardian_request(request) && request_body_contains(request, call_id)
@@ -646,7 +646,8 @@ async fn timed_out_guardian_network_review_uses_timeout_outcome_without_user_fal
                 &serde_json::to_string(&json!({
                     "session_id": 1000,
                     "chars": "",
-                    "yield_time_ms": 1_000,
+                    // Keep this poll pending beyond the simulated 91s review expiry.
+                    "yield_time_ms": 120_000,
                 }))?,
             ),
             ev_completed("resp-guardian-timeout-parent-followup"),
@@ -675,6 +676,8 @@ async fn timed_out_guardian_network_review_uses_timeout_outcome_without_user_fal
     )
     .await?;
     wait_for_response_request(&pending_guardian).await;
+    // Let the initial exec call return its live session before advancing the review deadline.
+    wait_for_response_request(&parent_followup).await;
     tokio::time::pause();
     tokio::time::advance(Duration::from_secs(91)).await;
     tokio::time::resume();
@@ -2276,9 +2279,22 @@ async fn approved_network_host_for_one_environment_still_prompts_in_another() ->
         })
         .await?;
     wait_for_turn_complete(&test).await;
+    let remote_args = network_fetch_args(REMOTE_ENVIRONMENT_ID);
+    let command = vec![
+        "/bin/bash".to_string(),
+        "-c".to_string(),
+        remote_args["cmd"]
+            .as_str()
+            .context("expected remote fixture command")?
+            .to_string(),
+    ];
+    let command_for_display = codex_shell_command::parse_command::shlex_join(&command);
+    let expected_output = format!(
+        "exec_command failed for `{command_for_display}`: ProcessFailed {{ message: {rejection:?} }}"
+    );
     assert_eq!(
         remote_responses.function_call_output_text("exec-network-remote"),
-        Some(rejection.to_string())
+        Some(expected_output)
     );
 
     test.fs()
