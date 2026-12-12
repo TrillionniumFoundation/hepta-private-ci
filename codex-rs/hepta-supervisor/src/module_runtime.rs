@@ -778,6 +778,14 @@ impl RuntimeModuleSupervisorV1 {
             return Err(RuntimeModuleRegistryError::InvalidLifecycleTransition.into());
         }
         witness.validate_for(&record.abi)?;
+        // Do not record readiness before the incumbent's obligations are met.
+        if let Some(predecessor) = record.abi.predecessor_generation {
+            let previous = self
+                .registry
+                .record(module_id, predecessor)
+                .ok_or(RuntimeModuleRegistryError::UnknownPredecessor)?;
+            witness.validate_for(&previous.abi)?;
+        }
         let candidate_digest = record.abi.candidate_artifact_digest;
         let pending_topology = self
             .pending_topologies
@@ -1058,3 +1066,7 @@ mod tests {
 #[cfg(test)]
 #[path = "module_runtime_safety_tests.rs"]
 mod safety_tests;
+
+#[cfg(test)]
+#[path = "module_runtime_predecessor_tests.rs"]
+mod predecessor_tests;
