@@ -1,0 +1,233 @@
+{
+  "schema": "hcsn.independent-noisy-compiler-review.v1",
+  "date": "2026-12-08",
+  "reviewer": "repository_audit",
+  "decision": "Accepted as a conditional finite-context mathematical qualification with all recorded behavior failures preserved; no substantive derivation/source mismatch found.",
+  "review_type": "Independent proof/source read and frozen-result arithmetic; no optimizer or forward-experiment rerun.",
+  "delivery_manifest_files": 9,
+  "delivery_hash_mismatches": [],
+  "local_source_hashes_match": true,
+  "upstream_source_hashes_match": true,
+  "source_hashes": {
+    "weight_work/noisy_boundary_compiler/PROTOCOL.json": "aac528370d0e6beb538481890d3a2941c6d961a59ab36ba9fd5e7e0bb1e98b5f",
+    "weight_work/noisy_boundary_compiler/robust_compiler.py": "03959f33b6cf9e6a698277a2d2c91e21f497d8903353292b042844f8f800ca68",
+    "weight_work/noisy_boundary_compiler/run.py": "7623f9513ca69b07413238dab1482fd18151c16b631db618b06581b1e6328c55",
+    "weight_work/noisy_boundary_compiler/CONTEXTS.json": "d2edc27745487fd9d0c04d48ba3af02f4a0eb57b1109b2f8b1cc63bcb0b4a32b",
+    "weight_work/noisy_boundary_compiler/RESULTS.json": "d1996e6a2df5d71eb2826a1b8c98fb9f09285a9f205b865a7342daa3386effe0",
+    "weight_work/noisy_boundary_compiler/FOLLOWUP_ANALYSIS.md": "86b9227dd3b10679f8ab3efdbd1f9694954f015c822e2c9509c21e68be2a7aa9",
+    "weight_work/noisy_boundary_compiler/leverage_bounds.py": "0cb46ba6ae38b5097563019710b7477993c4a00522654a6fd62db2f6f2f50b74",
+    "weight_work/noisy_boundary_compiler/LEVERAGE_RESULTS.json": "0821dbea4e2f0781d198cb09a8599c26d25de057ea0bc26bb74cec150ed61bf4",
+    "weight_work/noisy_boundary_compiler/README.zh-CN.md": "2068a7d59bd30e01f285c318bffc486b74f2e65d2043a12f6aac28133bf553b9"
+  },
+  "report_sha256": "fff63554b5365c8dd28024ba5a427240afd47a738d042cd036bb2f2d615cf276",
+  "recomputed": {
+    "attempts": 160,
+    "accepted": 112,
+    "fidelity_passes": 96,
+    "method_counts": {
+      "exact_projection": {
+        "attempts": 40,
+        "accepted": 8,
+        "fidelity_passes": 8
+      },
+      "retention_ls": {
+        "attempts": 40,
+        "accepted": 24,
+        "fidelity_passes": 24
+      },
+      "retention_ridge": {
+        "attempts": 40,
+        "accepted": 40,
+        "fidelity_passes": 32
+      },
+      "retention_trust": {
+        "attempts": 40,
+        "accepted": 40,
+        "fidelity_passes": 32
+      }
+    },
+    "maximum_weighted_row_bound": 0.7499999999000001,
+    "maximum_retention_boundary_error": 8.171241461241152e-14,
+    "maximum_independent_oracle_error": 1.1235457009206584e-13,
+    "maximum_holdout_boundary_error": 0.0046352042878849975,
+    "accepted_fidelity_failures": [
+      {
+        "case": 17,
+        "contexts": 8,
+        "eta": 0.01,
+        "noise": "uniform",
+        "seed": 202612081411,
+        "method": "retention_ridge",
+        "max_boundary_error": 0.0016158851288219367
+      },
+      {
+        "case": 17,
+        "contexts": 8,
+        "eta": 0.01,
+        "noise": "uniform",
+        "seed": 202612081411,
+        "method": "retention_trust",
+        "max_boundary_error": 0.0027540364799186756
+      },
+      {
+        "case": 18,
+        "contexts": 8,
+        "eta": 0.01,
+        "noise": "uniform",
+        "seed": 202612081412,
+        "method": "retention_ridge",
+        "max_boundary_error": 0.0026648092058978445
+      },
+      {
+        "case": 18,
+        "contexts": 8,
+        "eta": 0.01,
+        "noise": "uniform",
+        "seed": 202612081412,
+        "method": "retention_trust",
+        "max_boundary_error": 0.0037662303507870476
+      },
+      {
+        "case": 19,
+        "contexts": 8,
+        "eta": 0.01,
+        "noise": "uniform",
+        "seed": 202612081413,
+        "method": "retention_ridge",
+        "max_boundary_error": 0.002299903975526818
+      },
+      {
+        "case": 19,
+        "contexts": 8,
+        "eta": 0.01,
+        "noise": "uniform",
+        "seed": 202612081413,
+        "method": "retention_trust",
+        "max_boundary_error": 0.003201691929185957
+      },
+      {
+        "case": 20,
+        "contexts": 8,
+        "eta": 0.01,
+        "noise": "quantization",
+        "seed": null,
+        "method": "retention_ridge",
+        "max_boundary_error": 0.0016564161738270577
+      },
+      {
+        "case": 20,
+        "contexts": 8,
+        "eta": 0.01,
+        "noise": "quantization",
+        "seed": null,
+        "method": "retention_trust",
+        "max_boundary_error": 0.0046352042878849975
+      },
+      {
+        "case": 37,
+        "contexts": 32,
+        "eta": 0.01,
+        "noise": "uniform",
+        "seed": 202612081411,
+        "method": "retention_ridge",
+        "max_boundary_error": 0.0013303426973263477
+      },
+      {
+        "case": 37,
+        "contexts": 32,
+        "eta": 0.01,
+        "noise": "uniform",
+        "seed": 202612081411,
+        "method": "retention_trust",
+        "max_boundary_error": 0.0012184112604629593
+      },
+      {
+        "case": 38,
+        "contexts": 32,
+        "eta": 0.01,
+        "noise": "uniform",
+        "seed": 202612081412,
+        "method": "retention_ridge",
+        "max_boundary_error": 0.0014771940683668827
+      },
+      {
+        "case": 38,
+        "contexts": 32,
+        "eta": 0.01,
+        "noise": "uniform",
+        "seed": 202612081412,
+        "method": "retention_trust",
+        "max_boundary_error": 0.0014968618428410352
+      },
+      {
+        "case": 39,
+        "contexts": 32,
+        "eta": 0.01,
+        "noise": "uniform",
+        "seed": 202612081413,
+        "method": "retention_ridge",
+        "max_boundary_error": 0.0011451585777659812
+      },
+      {
+        "case": 39,
+        "contexts": 32,
+        "eta": 0.01,
+        "noise": "uniform",
+        "seed": 202612081413,
+        "method": "retention_trust",
+        "max_boundary_error": 0.0012431027938919481
+      },
+      {
+        "case": 40,
+        "contexts": 32,
+        "eta": 0.01,
+        "noise": "quantization",
+        "seed": null,
+        "method": "retention_ridge",
+        "max_boundary_error": 0.0022591649544370096
+      },
+      {
+        "case": 40,
+        "contexts": 32,
+        "eta": 0.01,
+        "noise": "quantization",
+        "seed": null,
+        "method": "retention_trust",
+        "max_boundary_error": 0.001900092161874145
+      }
+    ],
+    "no_edit_baseline": {
+      "max_boundary_error": 0.003205842213126031,
+      "rms_boundary_error": 0.0013606210709488412,
+      "max_upper_boundary_error": 0.0022828563673027435
+    },
+    "timing_seconds": {
+      "clean_training_and_retention_target_acquisition_seconds": 0.4795550290000392,
+      "holdout_reference_and_no_edit_baseline_seconds": 0.613396221997391,
+      "shared_noisy_design_40": 1.5060387479825295,
+      "fit_and_certificate_160": 0.14092564501333982,
+      "autonomous_independent_validation": 42.51249059798283,
+      "total_script": 45.45571404800285
+    }
+  },
+  "derivations_checked": [
+    "Noise affects design and RHS; beta bounds EIV residual using legal teacher contraction.",
+    "Observed control cap covers noise interval for inverse tanh derivative.",
+    "Full-rank LS, Weyl sufficient bound and ridge bias/noise decomposition.",
+    "Retention nullspace and row-ball vs global edit-ball distinction.",
+    "Weighted-L1 complete sign-face representation.",
+    "Numerical convex objective gap uses outer feasible set and nonnegative multipliers.",
+    "Weighted contraction maps parameter mismatch to autonomous control/boundary mismatch including root residuals.",
+    "Post-fit LS/ridge/trust transfer formulas and objective-gap term."
+  ],
+  "critical_scope": [
+    "All clean internal targets and current laws come from a known legal teacher.",
+    "Transfer certificates use known-teacher holdout features and floating arithmetic/root corrections; they are conditional posterior checks, not teacher-free OOD guarantees.",
+    "Fixed current-law autonomous solves are not time-evolving law trajectories.",
+    "PASS is qualification integrity; 16 legal high-noise fits fail fidelity.",
+    "Zero-noise repeats are duplicate problems.",
+    "No BP speed comparison or raw-label target-discovery result."
+  ],
+  "leverage_original_hash_matches": true,
+  "upstream_modified": false
+}

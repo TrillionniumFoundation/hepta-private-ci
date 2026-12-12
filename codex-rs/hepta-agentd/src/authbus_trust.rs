@@ -31,7 +31,7 @@ impl TextTrust {
     /// Reload the owner-controlled file for each admission and dispatch stage.
     /// Updating the public key does not synthesize a signature or a grant.
     pub fn load(path: &Path, identity: &AgentdIdentity) -> Result<Self, AgentdError> {
-        let bytes = read_private_owner_file(path, identity, 16_384)?;
+        let bytes = read_private_owner_file(path, identity, /*maximum_bytes*/ 16_384)?;
         let trust: Self = serde_json::from_slice(&bytes)?;
         if trust.schema_version != 1
             || trust.agent_id != identity.agent_id.as_str()

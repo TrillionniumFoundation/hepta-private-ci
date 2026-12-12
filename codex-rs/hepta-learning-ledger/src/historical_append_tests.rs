@@ -21,9 +21,18 @@ fn append_episode(writer: &mut LedgerWriter) -> Episode {
         LearningEvidenceRoleV1::Generator,
         &must(decision_signing_payload_v2(&decision)),
     );
-    let decision_receipt =
-        must(writer.append_decision(Digest32::ZERO, decision.clone(), &decision_evidence, 50));
-    let outcome = outcome("historical-outcome-record", "historical-outcome", None, 100);
+    let decision_receipt = must(writer.append_decision(
+        Digest32::ZERO,
+        decision.clone(),
+        &decision_evidence,
+        /*now*/ 50,
+    ));
+    let outcome = outcome(
+        "historical-outcome-record",
+        "historical-outcome",
+        /*predecessor*/ None,
+        /*value*/ 100,
+    );
     let outcome_evidence = sign(
         writer.verifier(),
         "observer",
@@ -34,7 +43,7 @@ fn append_episode(writer: &mut LedgerWriter) -> Episode {
         decision_receipt.chain_digest,
         outcome.clone(),
         &outcome_evidence,
-        50,
+        /*now*/ 50,
     ));
     Episode {
         decision,
@@ -57,7 +66,7 @@ fn reopen(fixture: &Fixture, readonly_witness: bool) -> LedgerWriter {
     let ledger = must(DurableLedger::recover(
         fixture.file("ledger"),
         binding(),
-        64,
+        /*max_records*/ 64,
         if frontier.anchor.sequence == 0 {
             LedgerRecovery::Unacknowledged
         } else {
@@ -118,7 +127,7 @@ fn expired_lost_ack_reads_exact_history_before_and_after_owner_reopen() {
         Digest32::ZERO,
         episode.decision.clone(),
         &episode.decision_evidence,
-        50,
+        /*now*/ 50,
     ));
     assert_eq!(retry.disposition, AppendDisposition::IdempotentReplay);
     assert_eq!(persistent_state(&mut writer), before);
@@ -129,7 +138,7 @@ fn expired_lost_ack_reads_exact_history_before_and_after_owner_reopen() {
             Digest32::ZERO,
             episode.decision.clone(),
             &episode.decision_evidence,
-            91
+            /*now*/ 91
         ),
         Err(ProductionLedgerError::Evidence(_))
     ));
@@ -138,7 +147,7 @@ fn expired_lost_ack_reads_exact_history_before_and_after_owner_reopen() {
             episode.decision_receipt.chain_digest,
             episode.outcome.clone(),
             &episode.outcome_evidence,
-            91
+            /*now*/ 91
         ),
         Err(ProductionLedgerError::Evidence(_))
     ));
@@ -168,7 +177,7 @@ fn expired_lost_ack_reads_exact_history_before_and_after_owner_reopen() {
     );
     assert_eq!(persistent_state(&mut writer), before);
     drop(writer);
-    let mut writer = reopen(&fixture, false);
+    let mut writer = reopen(&fixture, /*readonly_witness*/ false);
     assert_eq!(persistent_state(&mut writer), before);
     for _ in 0..3 {
         assert_eq!(
@@ -243,8 +252,12 @@ fn absent_conflicting_and_canonical_permutation_requests_follow_existing_identit
             &episode.decision_evidence
         ))
     );
-    let retry =
-        must(writer.append_decision(Digest32::ZERO, reordered, &episode.decision_evidence, 50));
+    let retry = must(writer.append_decision(
+        Digest32::ZERO,
+        reordered,
+        &episode.decision_evidence,
+        /*now*/ 50,
+    ));
     assert_eq!(retry.disposition, AppendDisposition::IdempotentReplay);
     let mut payload = episode.decision.clone();
     payload.support_digest = digest("substituted-support");
@@ -347,7 +360,7 @@ fn all_evidence_dimensions_and_even_valid_resigning_must_match_original_commitme
         LearningEvidenceRoleV1::Generator,
         &resigned,
         &must(decision_signing_payload_v2(&episode.decision)),
-        50,
+        /*now*/ 50,
     ));
     assert!(
         writer
@@ -370,14 +383,14 @@ fn poisoned_witness_is_unreadable_and_reopen_keeps_last_commit_unacknowledged() 
         &must(decision_signing_payload_v2(&decision)),
     );
     let acknowledged =
-        must(writer.append_decision(Digest32::ZERO, decision.clone(), &evidence, 50));
+        must(writer.append_decision(Digest32::ZERO, decision.clone(), &evidence, /*now*/ 50));
     drop(writer);
-    let mut writer = reopen(&fixture, true);
+    let mut writer = reopen(&fixture, /*readonly_witness*/ true);
     let outcome = outcome(
         "unacknowledged-outcome-record",
         "unacknowledged-outcome",
-        None,
-        1,
+        /*predecessor*/ None,
+        /*value*/ 1,
     );
     let outcome_evidence = sign(
         writer.verifier(),
@@ -389,7 +402,7 @@ fn poisoned_witness_is_unreadable_and_reopen_keeps_last_commit_unacknowledged() 
         acknowledged.chain_digest,
         outcome.clone(),
         &outcome_evidence,
-        50,
+        /*now*/ 50,
     ) {
         Err(ProductionLedgerError::IndeterminateAfterLedgerCommit { receipt, .. }) => receipt,
         other => panic!("readonly witness must fail after ledger commit: {other:?}"),
@@ -406,7 +419,7 @@ fn poisoned_witness_is_unreadable_and_reopen_keeps_last_commit_unacknowledged() 
     ));
     assert_eq!(persistent_state(&mut writer), poisoned);
     drop(writer);
-    let mut writer = reopen(&fixture, false);
+    let mut writer = reopen(&fixture, /*readonly_witness*/ false);
     let before = persistent_state(&mut writer);
     assert_eq!(must(writer.witness_frontier()).anchor.sequence, 1);
     assert_eq!(must(writer.snapshot()).records().len(), 2);
@@ -431,7 +444,12 @@ fn poisoned_witness_is_unreadable_and_reopen_keeps_last_commit_unacknowledged() 
         ))
     );
     assert!(matches!(
-        writer.append_outcome(acknowledged.chain_digest, outcome, &outcome_evidence, 91),
+        writer.append_outcome(
+            acknowledged.chain_digest,
+            outcome,
+            &outcome_evidence,
+            /*now*/ 91
+        ),
         Err(ProductionLedgerError::Evidence(_))
     ));
     assert_eq!(persistent_state(&mut writer), before);
@@ -458,7 +476,7 @@ fn source_withdrawal_and_signer_revocation_preserve_only_exact_historical_facts(
             &plan,
         )),
     );
-    let dataset = must(writer.freeze_dataset(plan, &freeze_evidence, 50));
+    let dataset = must(writer.freeze_dataset(plan, &freeze_evidence, /*now*/ 50));
     let withdrawal = UnlearningLineageRequestV1 {
         record_id: id("historical-withdrawal"),
         lineage_id: id("historical-withdrawal-lineage"),
@@ -479,9 +497,9 @@ fn source_withdrawal_and_signer_revocation_preserve_only_exact_historical_facts(
         withdrawal,
         &dataset,
         &evidence,
-        50,
+        /*now*/ 50,
     ));
-    assert!(writer.read_dataset_records(&dataset, 50).is_err());
+    assert!(writer.read_dataset_records(&dataset, /*now*/ 50).is_err());
     let root_key = trust_root_key();
     let root = LearningTrustRootV1 {
         root_id: id("learning-root"),
@@ -513,7 +531,7 @@ fn source_withdrawal_and_signer_revocation_preserve_only_exact_historical_facts(
         signature: [0; 64],
     };
     signed.signature = root_key.sign(&must(signed.signing_bytes())).to_bytes();
-    must(writer.rotate_trust(&root, signed, 75));
+    must(writer.rotate_trust(&root, signed, /*now*/ 75));
     let fresh = sign(
         writer.verifier(),
         "generator",
@@ -521,7 +539,12 @@ fn source_withdrawal_and_signer_revocation_preserve_only_exact_historical_facts(
         &must(decision_signing_payload_v2(&episode.decision)),
     );
     assert!(matches!(
-        writer.append_decision(Digest32::ZERO, episode.decision.clone(), &fresh, 75),
+        writer.append_decision(
+            Digest32::ZERO,
+            episode.decision.clone(),
+            &fresh,
+            /*now*/ 75
+        ),
         Err(ProductionLedgerError::Evidence(
             SignedEvidenceError::Revoked
         ))
@@ -556,6 +579,6 @@ fn source_withdrawal_and_signer_revocation_preserve_only_exact_historical_facts(
             .historical_decision_receipt(Digest32::ZERO, &episode.decision, &fresh)
             .is_err()
     );
-    assert!(writer.read_dataset_records(&dataset, 75).is_err());
+    assert!(writer.read_dataset_records(&dataset, /*now*/ 75).is_err());
     assert_eq!(persistent_state(&mut writer), before);
 }

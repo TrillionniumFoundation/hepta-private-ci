@@ -44,7 +44,7 @@ fn snapshot() -> CanonicalIntelligenceSnapshotV1 {
     CanonicalIntelligenceSnapshotV1::admit(CanonicalSnapshotRequestV1 {
         objective_digest: digest("objective"),
         authority_epoch: 11,
-        body_generation: generation(4),
+        body_generation: generation(/*value*/ 4),
         configuration_digest: digest("configuration"),
         revocation_frontier_digest: digest("revocation"),
         owner_bindings: owners(),

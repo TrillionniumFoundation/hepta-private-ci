@@ -457,9 +457,9 @@ fn summarize(samples: &[Duration]) -> serde_json::Value {
     values.sort_unstable();
     json!({
         "count": values.len(),
-        "p50_ns": percentile(&values, 50),
-        "p95_ns": percentile(&values, 95),
-        "p99_ns": percentile(&values, 99),
+        "p50_ns": percentile(&values, /*percentile*/ 50),
+        "p95_ns": percentile(&values, /*percentile*/ 95),
+        "p99_ns": percentile(&values, /*percentile*/ 99),
         "max_ns": values.last().copied().unwrap_or(0),
     })
 }

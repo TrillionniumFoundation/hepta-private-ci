@@ -816,7 +816,7 @@ mod tests {
         ArtifactManifest {
             artifact_id: id(artifact_id),
             kind: ArtifactKind::Policy,
-            generation: Generation::new(1).expect("generation"),
+            generation: Generation::new(/*value*/ 1).expect("generation"),
             predecessor_id: None,
             content_digest: content,
             objective_digest: objective,
@@ -859,7 +859,7 @@ mod tests {
                 pending_outcomes: 0,
                 censored_outcomes: 0,
             },
-            50,
+            /*now*/ 50,
         )
         .expect("dataset receipt");
         let dataset_digest = dataset.snapshot.dataset_digest;
@@ -898,8 +898,8 @@ mod tests {
         let resolver = ConcretePlasticityOwnerEvidenceResolverV1::new(
             dataset,
             artifacts,
-            40,
-            60,
+            /*artifact_observed_at*/ 40,
+            /*artifact_expires_at*/ 60,
             vec![
                 PlasticityArtifactOwnerBindingV1 {
                     kind: PlasticityOwnerEvidenceKindV1::UpdateRule,
@@ -935,7 +935,7 @@ mod tests {
                 window_digest: digest("window"),
             },
             dataset_digest,
-            baseline_generation: Generation::new(1).expect("generation"),
+            baseline_generation: Generation::new(/*value*/ 1).expect("generation"),
             layer_id: None,
             parameter_id: None,
             signal_eligibility: None,
@@ -993,7 +993,7 @@ mod tests {
         SparseConfig {
             model_digest: digest("model"),
             normalization_digest: digest("normalization"),
-            generation: Generation::new(1).expect("generation"),
+            generation: Generation::new(/*value*/ 1).expect("generation"),
             width: 5,
             top_k: 1,
             temporal_decay_q24: Q24 / 2,
@@ -1079,7 +1079,7 @@ mod tests {
             tempfile().expect("neuron file"),
             sparse_config(),
             sparse_scope(),
-            8,
+            /*max_records*/ 8,
         )
         .expect("open neuron journal");
         let receipt = journal
@@ -1158,8 +1158,8 @@ mod tests {
             artifacts,
             id("policy:broadcast"),
             vec![binding],
-            40,
-            60,
+            /*observed_at*/ 40,
+            /*expires_at*/ 60,
         )
         .expect("dynamic resolver");
 

@@ -53,14 +53,14 @@ async fn real_agentd_manifest_capacity_bounds_its_private_app_server_queue() -> 
     mount_two_delayed_turns(&model).await;
 
     fleet.start(&agent)?;
-    let (control, _) = fleet.wait_ready(&agent, 1).await?;
+    let (control, _) = fleet.wait_ready(&agent, /*generation*/ 1).await?;
     let ingress = control.session_ingress().await?;
     // The queue RPC is still an experimental, agent-local adapter surface.
     // Enabling it here must not be confused with Matrix or Supervisor authority.
     let client = connect_app_server_with_experimental(
         &ingress.socket_path,
         "hepta-agentd-queue-capacity-product",
-        64,
+        /*channel_capacity*/ 64,
         /*experimental_api*/ true,
     )
     .await?;

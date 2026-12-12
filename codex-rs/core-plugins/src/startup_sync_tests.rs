@@ -1346,13 +1346,33 @@ fn read_extracted_backup_archive_git_sha_rejects_path_traversal_ref() {
 
 #[test]
 fn curated_archive_entry_types_must_match_files_and_directories() {
-    assert!(supported_zip_entry_type(None, false));
-    assert!(supported_zip_entry_type(Some(0o755), true));
-    assert!(supported_zip_entry_type(Some(0o100644), false));
-    assert!(supported_zip_entry_type(Some(0o040755), true));
-    assert!(!supported_zip_entry_type(Some(0o040755), false));
-    assert!(!supported_zip_entry_type(Some(0o100644), true));
-    assert!(!supported_zip_entry_type(Some(0o010644), false));
+    assert!(supported_zip_entry_type(
+        /*unix_mode*/ None, /*is_directory*/ false
+    ));
+    assert!(supported_zip_entry_type(
+        Some(0o755),
+        /*is_directory*/ true
+    ));
+    assert!(supported_zip_entry_type(
+        Some(0o100644),
+        /*is_directory*/ false
+    ));
+    assert!(supported_zip_entry_type(
+        Some(0o040755),
+        /*is_directory*/ true
+    ));
+    assert!(!supported_zip_entry_type(
+        Some(0o040755),
+        /*is_directory*/ false
+    ));
+    assert!(!supported_zip_entry_type(
+        Some(0o100644),
+        /*is_directory*/ true
+    ));
+    assert!(!supported_zip_entry_type(
+        Some(0o010644),
+        /*is_directory*/ false
+    ));
 }
 
 #[test]
@@ -1528,7 +1548,7 @@ fn extract_zipball_masks_special_permission_bits() {
     // unix_permissions() masks special bits before the archive is written.
     let options = SimpleFileOptions::default()
         .system(System::Unix)
-        .external_attributes(entry_mode << 16);
+        .external_attributes(/*external_perms*/ entry_mode << 16);
     writer
         .start_file("root/plugin", options)
         .expect("start executable entry");
@@ -1561,4 +1581,30 @@ fn extract_zipball_masks_special_permission_bits() {
         .mode();
     assert_eq!(mode & 0o7000, 0, "SUID/SGID/sticky bits must be masked");
     assert_eq!(mode & 0o777, 0o755);
+}
+
+#[test]
+fn curated_repo_archive_fixtures_cover_stored_and_deflated_entries() {
+    for (bytes, expected_method) in [
+        (
+            curated_repo_zipball_bytes(TEST_CURATED_PLUGIN_SHA),
+            zip::CompressionMethod::Deflated,
+        ),
+        (
+            curated_repo_backup_archive_zip_bytes(TEST_CURATED_PLUGIN_SHA),
+            zip::CompressionMethod::Stored,
+        ),
+    ] {
+        let mut archive =
+            ZipArchive::new(std::io::Cursor::new(bytes)).expect("read archive fixture");
+        assert!(!archive.is_empty(), "archive fixture must contain entries");
+        for index in 0..archive.len() {
+            let entry = archive.by_index(index).expect("read fixture entry");
+            assert_eq!(
+                entry.compression(),
+                expected_method,
+                "fixture entry {index} must use its declared compression method",
+            );
+        }
+    }
 }

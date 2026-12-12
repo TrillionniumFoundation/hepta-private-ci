@@ -127,7 +127,7 @@ pub(super) async fn publish(
                 },
                 expires_at_unix_seconds: seconds + 3_600,
             },
-            0,
+            /*expected_revision*/ 0,
         )
         .await
         .expect("explicit test Replay grant");
@@ -136,7 +136,7 @@ pub(super) async fn publish(
     let mut manifest = artifacts::LearningArtifactManifestV2 {
         artifact_id: id("native-pen-frozen-model"),
         kind: artifacts::ArtifactKind::Model,
-        generation: Generation::new(1).expect("generation"),
+        generation: Generation::new(/*value*/ 1).expect("generation"),
         provenance_mode: artifacts::ProvenanceModeV1::DatasetDerived,
         source_dataset_digests: vec![
             "1e02bea023613c2b11c9492f6f34caf975420455934f3527d270cee9a1f03b64"
@@ -212,7 +212,7 @@ pub(super) async fn publish(
         binding: digest("native-artifact-binding"),
         witness: artifacts::RegistryHeadWitnessV1 {
             registry_id: id("native-artifacts"),
-            generation: Generation::new(1).expect("generation"),
+            generation: Generation::new(/*value*/ 1).expect("generation"),
             head_digest: staged.snapshot().head_digest,
             predecessor_head_digest: predecessor,
             authority_epoch: 1,

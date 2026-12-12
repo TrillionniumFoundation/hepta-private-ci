@@ -13,7 +13,7 @@ use support::*;
 #[test]
 fn controlled_claim_burns_once_and_enters_the_original_owner() {
     let f = Fixture::new();
-    let envelope = f.keys.envelope(1);
+    let envelope = f.keys.envelope(/*nonce*/ 1);
     let binding = &envelope.grant.grant.binding;
     let token = f.authority.claim_controlled(&envelope, binding).unwrap();
     assert_eq!(f.authority.capacity().unwrap().used_nonces, 1);
@@ -44,14 +44,14 @@ fn controlled_claim_burns_once_and_enters_the_original_owner() {
 fn incomplete_forged_and_rebound_controls_never_consume_a_nonce() {
     for case in 0..8 {
         let f = Fixture::new();
-        let mut envelope = f.keys.envelope(2);
+        let mut envelope = f.keys.envelope(/*nonce*/ 2);
         let mut binding = envelope.grant.grant.binding.clone();
         match case {
             0 => envelope.schema_version = 2,
             1 => envelope.grant.signature[0] ^= 1,
             2 => envelope.approval.signature[0] ^= 1,
             3 => envelope.revocation_feed.signature[0] ^= 1,
-            4 => envelope.approval = f.keys.approve(&f.keys.envelope(3).grant),
+            4 => envelope.approval = f.keys.approve(&f.keys.envelope(/*nonce*/ 3).grant),
             5 => binding.scope_sha256 = [91; 32],
             6 => envelope.approval.approval.approver_id = "another-approver".into(),
             7 => envelope.revocation_feed.update.head.authority_epoch += 1,
@@ -64,7 +64,7 @@ fn incomplete_forged_and_rebound_controls_never_consume_a_nonce() {
         f.assert_unclaimed();
     }
     let f = Fixture::new();
-    let mut value = serde_json::to_value(f.keys.envelope(4)).unwrap();
+    let mut value = serde_json::to_value(f.keys.envelope(/*nonce*/ 4)).unwrap();
     value.as_object_mut().unwrap().remove("approval");
     assert!(serde_json::from_value::<FinalUseControlEnvelopeV1>(value).is_err());
     f.assert_unclaimed();
@@ -93,7 +93,7 @@ fn every_role_enforces_its_epoch_key_window() {
         )
         .unwrap();
         let f = Fixture::with_profile(profile);
-        let envelope = f.keys.envelope(5);
+        let envelope = f.keys.envelope(/*nonce*/ 5);
         assert!(
             f.authority
                 .claim_controlled(&envelope, &envelope.grant.grant.binding)
@@ -106,7 +106,7 @@ fn every_role_enforces_its_epoch_key_window() {
 #[test]
 fn controlled_owner_refuses_legacy_claim_and_unsigned_revocation() {
     let f = Fixture::new();
-    let envelope = f.keys.envelope(6);
+    let envelope = f.keys.envelope(/*nonce*/ 6);
     assert_eq!(
         f.authority
             .claim(&envelope.grant, &envelope.grant.grant.binding)
@@ -145,7 +145,7 @@ fn same_head_signed_refresh_does_not_invent_an_owner_transition() {
         original
     );
     f.assert_unclaimed();
-    let mut envelope = f.keys.envelope(7);
+    let mut envelope = f.keys.envelope(/*nonce*/ 7);
     envelope.revocation_feed = fresh;
     let token = f
         .authority
@@ -188,7 +188,7 @@ fn expired_head_publication_is_retained_without_a_freshness_receipt() {
 fn all_four_original_entry_paths_recheck_feed_freshness() {
     for entry in 0..4 {
         let f = Fixture::new();
-        let envelope = f.keys.envelope(8);
+        let envelope = f.keys.envelope(/*nonce*/ 8);
         let binding = &envelope.grant.grant.binding;
         let token = f.authority.claim_controlled(&envelope, binding).unwrap();
         f.clock
@@ -216,7 +216,7 @@ fn all_four_original_entry_paths_recheck_feed_freshness() {
 fn complete_head_change_rejects_old_control_at_every_entry() {
     for entry in 0..4 {
         let f = Fixture::new();
-        let envelope = f.keys.envelope(9);
+        let envelope = f.keys.envelope(/*nonce*/ 9);
         let binding = &envelope.grant.grant.binding;
         let token = f.authority.claim_controlled(&envelope, binding).unwrap();
         let mut next = head();
@@ -243,7 +243,7 @@ fn complete_head_change_rejects_old_control_at_every_entry() {
 fn expiry_during_original_persistence_keeps_the_nonce_burned() {
     for expire_grant in [false, true] {
         let f = Fixture::new();
-        let envelope = f.keys.envelope(10);
+        let envelope = f.keys.envelope(/*nonce*/ 10);
         let expires = if expire_grant {
             envelope.grant.grant.expires_at_unix_ms
         } else {
@@ -291,7 +291,7 @@ fn expiry_during_original_persistence_keeps_the_nonce_burned() {
 #[test]
 fn stale_or_revoked_feed_cannot_restore_an_older_claim_context() {
     let f = Fixture::new();
-    let envelope = f.keys.envelope(11);
+    let envelope = f.keys.envelope(/*nonce*/ 11);
     let mut next = head();
     next.revision += 1;
     next.revoked_grant_ids
@@ -319,7 +319,7 @@ fn stale_or_revoked_feed_cannot_restore_an_older_claim_context() {
 #[test]
 fn a_valid_denying_feed_advances_the_owner_even_when_this_claim_is_refused() {
     let f = Fixture::new();
-    let previous = f.keys.envelope(18);
+    let previous = f.keys.envelope(/*nonce*/ 18);
     let mut denied = previous.clone();
     let mut next = head();
     next.revision += 1;
@@ -362,7 +362,7 @@ fn a_valid_denying_feed_advances_the_owner_even_when_this_claim_is_refused() {
 fn cloned_owner_shares_consumption_but_other_owner_cannot_enter_its_token() {
     let f = Fixture::new();
     let other = Fixture::new();
-    let envelope = f.keys.envelope(12);
+    let envelope = f.keys.envelope(/*nonce*/ 12);
     let binding = &envelope.grant.grant.binding;
     let sibling = f.authority.clone();
     let token = f.authority.claim_controlled(&envelope, binding).unwrap();
@@ -387,7 +387,7 @@ fn cloned_owner_shares_consumption_but_other_owner_cannot_enter_its_token() {
 #[test]
 fn unknown_external_cas_preserves_the_original_fail_closed_recovery() {
     let f = Fixture::new();
-    let envelope = f.keys.envelope(13);
+    let envelope = f.keys.envelope(/*nonce*/ 13);
     f.frontier.fail_after_cas.store(true, Ordering::SeqCst);
     assert_eq!(
         f.authority
@@ -420,7 +420,7 @@ fn unknown_external_cas_preserves_the_original_fail_closed_recovery() {
 #[test]
 fn original_active_effect_fence_still_orders_signed_revocation() {
     let f = Fixture::new();
-    let envelope = f.keys.envelope(14);
+    let envelope = f.keys.envelope(/*nonce*/ 14);
     let binding = &envelope.grant.grant.binding;
     let token = f.authority.claim_controlled(&envelope, binding).unwrap();
     let mut next = head();
@@ -447,7 +447,7 @@ fn original_active_effect_fence_still_orders_signed_revocation() {
 #[test]
 fn future_feed_and_unavailable_owner_clock_refuse_before_claim() {
     let f = Fixture::new();
-    let envelope = f.keys.envelope(15);
+    let envelope = f.keys.envelope(/*nonce*/ 15);
     f.clock.set(NOW - 2_000);
     assert_eq!(
         f.authority
@@ -491,7 +491,7 @@ fn real_file_frontier_cold_reopen_retains_profile_and_nonce_history() {
     )
     .unwrap();
     let original_claims = std::fs::read(local.path().join("authority.claims")).unwrap();
-    let envelope = keys.envelope(16);
+    let envelope = keys.envelope(/*nonce*/ 16);
     let token = authority
         .claim_controlled(&envelope, &envelope.grant.grant.binding)
         .unwrap();
@@ -641,7 +641,7 @@ fn legacy_claim_preserves_frozen_c3_journal_frontier_and_witness_bytes() {
         frontier.clone(),
     )
     .unwrap();
-    let envelope = keys.envelope(17);
+    let envelope = keys.envelope(/*nonce*/ 17);
     // A controlled envelope cannot upgrade a legacy owner implicitly.
     assert_eq!(
         authority

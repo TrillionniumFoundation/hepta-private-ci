@@ -476,7 +476,7 @@ fn duplicate_owner_stale_revision_and_semantic_drift_do_not_mutate_state() {
     );
     assert_eq!(machine, before);
     assert_eq!(
-        machine.abort_before_effect(machine.owner_revision, 0xbad0_d1ce),
+        machine.abort_before_effect(machine.owner_revision, /*digest*/ 0xbad0_d1ce),
         Err(ModelError::DigestMismatch)
     );
     assert_eq!(machine, before);

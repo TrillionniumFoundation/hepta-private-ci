@@ -168,7 +168,7 @@ impl AdaptiveAnchorJournalV1 {
             .checked_add(1)
             .filter(|value| *value != 0)
             .ok_or(AdaptiveAnchorJournalErrorV1::FenceOverflow)?;
-        let frame = encode_frame(TAG_FENCE, next, None);
+        let frame = encode_frame(TAG_FENCE, next, /*anchor*/ None);
         append_frame(&mut self.file.0, &frame)?;
         self.state.previous_anchor = self.state.anchor.or(self.state.previous_anchor);
         self.state.writer_fence = next;
@@ -328,7 +328,9 @@ mod tests {
                 AdaptiveAnchorJournalV1::open(file.try_clone().expect("clone"), scope, magic)
                     .expect("open");
             assert_eq!(journal.issue_new_registry_fence().expect("fence"), 1);
-            journal.persist_anchor(scope, 1, first).expect("anchor");
+            journal
+                .persist_anchor(scope, /*writer_fence*/ 1, first)
+                .expect("anchor");
         }
         {
             let mut journal =
@@ -363,7 +365,9 @@ mod tests {
                 AdaptiveAnchorJournalV1::open(file.try_clone().expect("clone"), scope, magic)
                     .expect("open");
             journal.issue_new_registry_fence().expect("fence");
-            journal.persist_anchor(scope, 1, anchor).expect("anchor");
+            journal
+                .persist_anchor(scope, /*writer_fence*/ 1, anchor)
+                .expect("anchor");
         }
         let valid_len = file.metadata().expect("metadata").len();
         {

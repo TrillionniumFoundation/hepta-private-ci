@@ -1,0 +1,688 @@
+{
+  "schema_version": 1,
+  "review_state": "MINIMUM_TWO_SOURCE_CONTRACT_RESTORED_PENDING_ROOT_COMPOSITION_GUARDS_AND_REAL_CI",
+  "reference_base": "d12c7f456e8ca35fa5b4f658d60c452770b38618",
+  "reference_base_tree": "03111c649522f18164723d4e4f5ac8b4179a84c4",
+  "original_parent_heads": [
+    "6900ccdef5007b8acd7e6ff7bdc2f85d37b58abd",
+    "4ff45f97ecc0ca5991792e75af0a20a71706e646"
+  ],
+  "complete_original_nodes": [
+    {
+      "commit": "4ff45f97ecc0ca5991792e75af0a20a71706e646",
+      "tree": "452e7f198235e91b088f39eeaed10ad46d2b7884",
+      "parents": [
+        "f39bcfd64708068e8a4e728d611d7885e2f16b16"
+      ],
+      "message": "memory native: Include existing migration 15 in the cognitive store assertion",
+      "raw_commit_sha256": "4e5bfe8081d31014729821fa08c9d67f6be8892a5ecfe65499ce1609299bd9ec",
+      "parent_diffs": [
+        {
+          "parent": "f39bcfd64708068e8a4e728d611d7885e2f16b16",
+          "changed_paths": [
+            {
+              "path": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+              "old_mode": "100644",
+              "new_mode": "100644",
+              "old_blob": "b5462745d335c2115144ddc161d242b3205fdc06",
+              "new_blob": "4373abad74b9ee121d01b4cc606c1d390997fcc1",
+              "status": "M",
+              "current_c71": {
+                "mode": "100644",
+                "type": "blob",
+                "blob": "91ef762b83beb03afff2967c64fe367caa9d44b2"
+              }
+            }
+          ],
+          "patch": {
+            "path": "/home/qq/hepta-private-ci-global-coverage-7e588/small-candidate-source-inventory-v3/4ff45f97ecc0--f39bcfd64708.patch",
+            "bytes": 562,
+            "sha256": "c580cdfc1014055bf753f4fdefed026655ab4bdf80a0cf8cfa3ac1a2d7cc3fec"
+          }
+        }
+      ]
+    },
+    {
+      "commit": "6900ccdef5007b8acd7e6ff7bdc2f85d37b58abd",
+      "tree": "b912584b4e1a6cfe585daa6f828a6ad6d7f1d5fb",
+      "parents": [
+        "d5332c44f78f79718f955533a49cf8c176b5b712"
+      ],
+      "message": "fix(ci): require exact one-test PASS marker in source-bound Supervisor witness",
+      "raw_commit_sha256": "19e3e849bba4ec33b7b3f0a682a14a54f61c823e6ea3ff27fbb116bc3968d495",
+      "parent_diffs": [
+        {
+          "parent": "d5332c44f78f79718f955533a49cf8c176b5b712",
+          "changed_paths": [
+            {
+              "path": ".github/workflows/hepta-supervisor-restart-budget-exact-native.yml",
+              "old_mode": "100644",
+              "new_mode": "100644",
+              "old_blob": "744330c0386b7ef92e3122283d417d988e373e53",
+              "new_blob": "44b5df59f91ff8bbe2410c4bdf959594ef116acb",
+              "status": "M",
+              "current_c71": null
+            }
+          ],
+          "patch": {
+            "path": "/home/qq/hepta-private-ci-global-coverage-7e588/small-candidate-source-inventory-v3/6900ccdef500--d5332c44f78f.patch",
+            "bytes": 801,
+            "sha256": "3734eac3dc49a5002da8bdcbaa5d96883b9cd92d62026c4a6bbfebd06cb72927"
+          }
+        }
+      ]
+    },
+    {
+      "commit": "885c4fa7d6abbfaf61c6995ec811767a40263b22",
+      "tree": "bb421f1472e03ba2cbd79931bfe31f5b82204fd2",
+      "parents": [
+        "f9bf0652a65396736122ca62c84aa27eee997063"
+      ],
+      "message": "fix(hepta-supervisor): apply exact signed-intent rustfmt from scoped full-repo gate",
+      "raw_commit_sha256": "070659f02b41b77ce4e35d76153b24529d2c04c9a5c76a2aa39d43ab63118367",
+      "parent_diffs": [
+        {
+          "parent": "f9bf0652a65396736122ca62c84aa27eee997063",
+          "changed_paths": [
+            {
+              "path": "codex-rs/hepta-supervisor/src/supervisor.rs",
+              "old_mode": "100644",
+              "new_mode": "100644",
+              "old_blob": "f663c7c4f10d2d0ea3d3e142d2beaa02bbe93307",
+              "new_blob": "15e5832a642b71c7758bf0916da249b384f06e61",
+              "status": "M",
+              "current_c71": {
+                "mode": "100644",
+                "type": "blob",
+                "blob": "15e5832a642b71c7758bf0916da249b384f06e61"
+              }
+            }
+          ],
+          "patch": {
+            "path": "/home/qq/hepta-private-ci-global-coverage-7e588/small-candidate-source-inventory-v3/885c4fa7d6ab--f9bf0652a653.patch",
+            "bytes": 1345,
+            "sha256": "37106f7b2d40db0d86b3d2da8ea27a9f4f6f7b9996ca8cf552723276a85865bc"
+          }
+        }
+      ]
+    },
+    {
+      "commit": "d5332c44f78f79718f955533a49cf8c176b5b712",
+      "tree": "ae3f3173c21fdd6b51ed62607a58c2d707efec34",
+      "parents": [
+        "885c4fa7d6abbfaf61c6995ec811767a40263b22"
+      ],
+      "message": "test(ci): run exact source-bound Supervisor restart-budget native regression on Linux and Windows",
+      "raw_commit_sha256": "cd91e8bc76198dc7096b757463c6e8bedd2b4d4d05441e896121093debb4a6b7",
+      "parent_diffs": [
+        {
+          "parent": "885c4fa7d6abbfaf61c6995ec811767a40263b22",
+          "changed_paths": [
+            {
+              "path": ".github/workflows/hepta-supervisor-restart-budget-exact-native.yml",
+              "old_mode": "000000",
+              "new_mode": "100644",
+              "old_blob": "0000000000000000000000000000000000000000",
+              "new_blob": "744330c0386b7ef92e3122283d417d988e373e53",
+              "status": "A",
+              "current_c71": null
+            }
+          ],
+          "patch": {
+            "path": "/home/qq/hepta-private-ci-global-coverage-7e588/small-candidate-source-inventory-v3/d5332c44f78f--885c4fa7d6ab.patch",
+            "bytes": 3352,
+            "sha256": "356d883354d042990ca170269f53055a816e9fb7ba817185b5d39f874781a3b1"
+          }
+        }
+      ]
+    },
+    {
+      "commit": "f9bf0652a65396736122ca62c84aa27eee997063",
+      "tree": "64027e762ec9f5e636caa2ce05bf8258f3b2a4fd",
+      "parents": [
+        "00b52ad45387942f04cfe9cac93f006464eed78e"
+      ],
+      "message": "ci(hepta): run exact signed intent abort/replay recovery tests in architecture lifecycle gate",
+      "raw_commit_sha256": "fe36e8c34f86d06c181d8c79f7943eb7b5aea3081e2f52fdcc9468b72ce5a256",
+      "parent_diffs": [
+        {
+          "parent": "00b52ad45387942f04cfe9cac93f006464eed78e",
+          "changed_paths": [
+            {
+              "path": ".github/workflows/hepta-architecture-convergence.yml",
+              "old_mode": "100644",
+              "new_mode": "100644",
+              "old_blob": "df330bc1b23af7fbdd9b92de7e1565f2a260393a",
+              "new_blob": "ad047f7eedb10bbd2745c3790604073ac9269432",
+              "status": "M",
+              "current_c71": {
+                "mode": "100644",
+                "type": "blob",
+                "blob": "73f896d2dc7c3ab5663cdddc7aa8cfd8313b4820"
+              }
+            }
+          ],
+          "patch": {
+            "path": "/home/qq/hepta-private-ci-global-coverage-7e588/small-candidate-source-inventory-v3/f9bf0652a653--00b52ad45387.patch",
+            "bytes": 1726,
+            "sha256": "f85fdec71e9414e7753bd59e8dfd912b65aba023398746503560fc598de2aca9"
+          }
+        }
+      ]
+    }
+  ],
+  "complete_novel_count": 5,
+  "protected_union_count": 2009,
+  "protected_union_sha256": "c94283cf2ba56f3039339c3e9b4cce8f2651b86a5f21dbddd0567244c8055cac",
+  "protected_novel_intersection": [],
+  "observed_refs": [
+    {
+      "name": "audit/4331-signed-intent-rustfmt-exact-20261030",
+      "sha": "885c4fa7d6abbfaf61c6995ec811767a40263b22"
+    },
+    {
+      "name": "audit/4333-supervisor-exact-restart-native-20261030",
+      "sha": "6900ccdef5007b8acd7e6ff7bdc2f85d37b58abd"
+    },
+    {
+      "name": "dot/4329-signed-intent-architecture-regression-20261030",
+      "sha": "f9bf0652a65396736122ca62c84aa27eee997063"
+    },
+    {
+      "name": "codex/memory-native-04-migration-fixture-20261024",
+      "sha": "4ff45f97ecc0ca5991792e75af0a20a71706e646"
+    }
+  ],
+  "observed_ref_timestamp": "2026-12-11T22:28:10.457041Z/2026-12-11T22:28:18.587858Z",
+  "observed_refs_not_live_retirement_evidence": true,
+  "source_dispositions": {
+    "f9bf_original_minimum_two": {
+      "status": "RESTORED_ORIGINAL_MINIMUM_TWO_IN_CURRENT_SCOPE",
+      "original_scope": "Long-term architecture lifecycle gate for pull_request and workflow_dispatch; no fixed branch or path filter.",
+      "execution_conditions": "steps.execution.outputs.run_native == 'true' && steps.scope.outputs.lifecycle == 'true'",
+      "scope_semantics": "Original scope maps hepta-supervisor to lifecycle+effects; shared workflows/build inputs and --full select all architecture groups. Source-head executes; identical prospective tree may reuse source execution only while required aggregator demands source-head success.",
+      "original_command": "python3 scripts/hepta_ci_exec.py --output \"$RUNNER_TEMP/hepta-command-records/signed-intent-recovery.json\" --minimum-tests 2 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-supervisor --test signed_intent_recovery",
+      "minimum_count_semantics": "The exact helper counts terminal passed test summaries, excludes ignored tests, rejects any observed failure and passed<2 even if the command returned zero. Helper blob is unchanged in c71.",
+      "candidate_behavior": "Restore the exact original minimum-two command in the current lifecycle/run_native block. Retain the exact original workflow as inactive text and real original ancestry.",
+      "root_decision": "The long-term minimum-two contract must remain active; existing tests and production code remain unchanged.",
+      "restoration_source_review": {
+        "path": "/home/qq/hepta-private-ci-global-coverage-7e588/small-five-history-candidate-v2/minimum-two-restoration-source-review.json",
+        "bytes": 9595,
+        "sha256": "67c70b1873d7c079a7cab8549a9c2053b391a4a24d11f289c1ed751c1490546a",
+        "git_blob": "921535dce0e96eab1c3d4606989f0f1362afeae9"
+      },
+      "precomposition_current_difference": "The exact command is absent from the current Architecture lifecycle block. Ordinary Bazel inclusion and retained two #[test] functions do not provide an equivalent per-binary minimum-two guard."
+    },
+    "d533_and_6900_witness": {
+      "status": "SOURCE_BOUND_HISTORICAL_WITNESS",
+      "original_scope": "Only pull_request opened/synchronize/reopened touching this workflow, same-repository branch audit/4333-supervisor-exact-restart-native-20261030.",
+      "pinned_source": "885c4fa7d6abbfaf61c6995ec811767a40263b22",
+      "pinned_test_blob": "4698994b45627a2b031aa93ee82f032fe1217acd",
+      "boundary_checks": "Exact candidate; source ancestor; exact original test; same Cargo/workspace/lock/MODULE inputs; only this workflow changed; clean checkout.",
+      "execution_contract": "Pinned Rust1.95.0 on Ubuntu and Windows, exact one restart test, --exact --nocapture --test-threads=1, terminal one-pass marker.",
+      "version_difference": "6900 corrects the grep pattern from a double escaped literal backslash to the intended escaped dot. Both original versions remain exact.",
+      "current_difference": "Workflow is absent; current restart test is stronger and has a different blob, so this fixed-source witness cannot be described as a current run.",
+      "candidate_behavior": "Archive both versions without activating either. No claim of historical or fresh execution."
+    },
+    "885c_supervisor_source": {
+      "status": "EXACT_ACTIVE_AFTER_BLOB",
+      "path": "codex-rs/hepta-supervisor/src/supervisor.rs",
+      "original_and_current_blob": "15e5832a642b71c7758bf0916da249b384f06e61",
+      "mode": "100644",
+      "original_delta": "Rustfmt line wrapping only; complete original after image is the current file."
+    },
+    "4ff_memory_migration_control": {
+      "status": "CURRENT_CONTROL_RETAINS_MIGRATION_15_WITH_LATER_16",
+      "path": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+      "original_after_blob": "4373abad74b9ee121d01b4cc606c1d390997fcc1",
+      "current_blob": "91ef762b83beb03afff2967c64fe367caa9d44b2",
+      "original_delta": "Only extends the expected migration list from 1..14 to 1..15.",
+      "current_control": "The same v2 migration-forward test now deterministically orders the migration query and expects 1..16. All original assertions remain; additional migration15 schema/success/description and valid grant/history constraints are present.",
+      "migration15_blob": "7aba239af63d28dc9c357d1a16e7f34fdb2b5dcc",
+      "migration16_blob": "b1186c6721b1ab1bbe52058c5519e09f169a0f0c",
+      "source_review": "/home/qq/hepta-private-ci-global-coverage-7e588/small-candidate-source-inventory-v3/memory4ff-current-contract-source.json",
+      "complete_function_diff": "/home/qq/hepta-private-ci-global-coverage-7e588/small-candidate-source-inventory-v3/memory4ff-complete-changed-function-diff.patch",
+      "qualification": "Static complete original patch and current changed function review only; no execution."
+    }
+  },
+  "test_source_bindings": [
+    {
+      "path": "codex-rs/hepta-supervisor/tests/signed_intent_recovery.rs",
+      "old_identity": {
+        "bytes": 9087,
+        "sha256": "d53f1367b807ab884ac7d3fa18b088b6931b7403cde782fa05c499da107606f5",
+        "git_blob": "2a186f468fcac46df5f75a5565136982a3ee6de9"
+      },
+      "current_identity": {
+        "bytes": 9229,
+        "sha256": "58f8511c983378f26a60abcf89cdf714fd6def4105bc32bec5ad19bd9e71057b",
+        "git_blob": "ad2074e83cc8761787749684a3e1c3d9fed81ff1"
+      },
+      "original_cases": [
+        {
+          "name": "exact_digest_abort_terminalizes_unresolved_intent",
+          "attributes": [
+            "#[test]"
+          ],
+          "has_cfg_attribute": false,
+          "has_ignore_attribute": false,
+          "context_scopes": [],
+          "signature_token_sha256": "ef4ce920d1cd855092fd6328ec18b403c689877bddb58ab842e78efc2a400d6e",
+          "body_token_sha256": "10b0ad228497bf7dcf21cb442d308cc631c5cc7cb59ced19fd28bc1abd9a2b98",
+          "declaration_raw_sha256": "471dfd5877a59153b7a2ac28fe206b395ca9beb11cf3f4745f1385b29e1008cc"
+        },
+        {
+          "name": "stale_abort_directive_cannot_terminalize_another_intent",
+          "attributes": [
+            "#[test]"
+          ],
+          "has_cfg_attribute": false,
+          "has_ignore_attribute": false,
+          "context_scopes": [],
+          "signature_token_sha256": "8d7e6929e26f510aad5a10b0bb0f51bf9e112572beefb58e47d96adabc499f5a",
+          "body_token_sha256": "3beea2a60c44c10359f3d71521527f8e7e036981765bd2143c32dd045e23b5cb",
+          "declaration_raw_sha256": "e8d65d1b28822aad519781c8491d1b652eb30056b0fa9a5e27b460fc63e44be7"
+        }
+      ],
+      "current_cases": [
+        {
+          "name": "exact_digest_abort_terminalizes_unresolved_intent",
+          "attributes": [
+            "#[test]"
+          ],
+          "has_cfg_attribute": false,
+          "has_ignore_attribute": false,
+          "context_scopes": [],
+          "signature_token_sha256": "ef4ce920d1cd855092fd6328ec18b403c689877bddb58ab842e78efc2a400d6e",
+          "body_token_sha256": "8ea566dbbf853fb1e723910fdc5d59f9099b0dd98c644fd1cf900db67ff7335b",
+          "declaration_raw_sha256": "9b1041b556a1df9647ddef5dd433e789df1f40ee5d2f5cbb2dac3e594d4212ab"
+        },
+        {
+          "name": "stale_abort_directive_cannot_terminalize_another_intent",
+          "attributes": [
+            "#[test]"
+          ],
+          "has_cfg_attribute": false,
+          "has_ignore_attribute": false,
+          "context_scopes": [],
+          "signature_token_sha256": "8d7e6929e26f510aad5a10b0bb0f51bf9e112572beefb58e47d96adabc499f5a",
+          "body_token_sha256": "03350b733cc357e4e3c9469bfc108d1929ed3e26458080dd1343a65476309173",
+          "declaration_raw_sha256": "ca2f0c26dba15200859194f8c32751b1cc19266a85dc700f90a84d8a4c3ee140"
+        }
+      ],
+      "whole_token_identity": false,
+      "complete_diff": {
+        "path": "/home/qq/hepta-private-ci-global-coverage-7e588/small-candidate-source-inventory-v3/contract-inputs-v4/signed_intent_recovery.rs.original-to-current.patch",
+        "bytes": 2030,
+        "sha256": "022393e5937734f0b4a8545709bb3f919ebfbe17440f30c23f11b5d9b6438266",
+        "git_blob": "352e3e569201420292d5704784e4f980dba7f584"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/tests/restart_budget_recovery.rs",
+      "old_identity": {
+        "bytes": 11254,
+        "sha256": "76837478d9844404cc02c7b4162cf6a775212118ffbfec368a5a811793f6dd2a",
+        "git_blob": "4698994b45627a2b031aa93ee82f032fe1217acd"
+      },
+      "current_identity": {
+        "bytes": 12930,
+        "sha256": "1cbd855f690fb985bb17d6f34ea36ab9e42e3ff2a3402b673ab45c1e68e23169",
+        "git_blob": "e8e468b6198fb575abaea1519d0b9c9c38eb058b"
+      },
+      "original_cases": [
+        {
+          "name": "restart_budget_survives_repeated_supervisord_recovery",
+          "attributes": [
+            "#[test]"
+          ],
+          "has_cfg_attribute": false,
+          "has_ignore_attribute": false,
+          "context_scopes": [],
+          "signature_token_sha256": "fdd2072071505a2191a9cb1dc29c511a84b37a02308a1fe6762a068a80c430f7",
+          "body_token_sha256": "2d6dbcb2611b09c35eecca245f1ea62392ab5183ce209fdb3da75f7c917649a3",
+          "declaration_raw_sha256": "2dc5972c7a505cecb2594da6451693f4d3561c4c2bc4c66d48ebc3f2e6d64b94"
+        }
+      ],
+      "current_cases": [
+        {
+          "name": "restart_budget_survives_repeated_supervisord_recovery",
+          "attributes": [
+            "#[test]"
+          ],
+          "has_cfg_attribute": false,
+          "has_ignore_attribute": false,
+          "context_scopes": [],
+          "signature_token_sha256": "fdd2072071505a2191a9cb1dc29c511a84b37a02308a1fe6762a068a80c430f7",
+          "body_token_sha256": "f8e1c759d5101aa0d84556625f788d495883a5c333ff9d51550966e3c99a0b28",
+          "declaration_raw_sha256": "12250340999471cf9a4c616c72b0abfed6d5c6fbbb697b73d34eb64dd7ee8d72"
+        }
+      ],
+      "whole_token_identity": false,
+      "complete_diff": {
+        "path": "/home/qq/hepta-private-ci-global-coverage-7e588/small-candidate-source-inventory-v3/contract-inputs-v4/restart_budget_recovery.rs.original-to-current.patch",
+        "bytes": 5016,
+        "sha256": "018285030965792f77f557ada8f3baf2ae83c4093b3595d0aa51c95c16dc9707",
+        "git_blob": "5f6b9f60e3735192bdddd7965a50afe11e37e9ea"
+      }
+    }
+  ],
+  "original_workflow_archives": [
+    {
+      "path": "qualification/main-consolidation/supervisor-memory-five-history-20261211/original-workflows/f9bf0652a653/hepta-architecture-convergence.yml.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad047f7eedb10bbd2745c3790604073ac9269432",
+      "source_commit": "f9bf0652a65396736122ca62c84aa27eee997063",
+      "source_path": ".github/workflows/hepta-architecture-convergence.yml",
+      "bytes": 19616,
+      "sha256": "5698892ac1cb90f465e7a2646c9fa7b553e6f433a0cd3ecaa4397d92f0be1495",
+      "postimage_path": "/home/qq/hepta-private-ci-global-coverage-7e588/small-five-history-candidate-v2/postimages/qualification/main-consolidation/supervisor-memory-five-history-20261211/original-workflows/f9bf0652a653/hepta-architecture-convergence.yml.txt"
+    },
+    {
+      "path": "qualification/main-consolidation/supervisor-memory-five-history-20261211/original-workflows/d5332c44f78f/hepta-supervisor-restart-budget-exact-native.yml.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "744330c0386b7ef92e3122283d417d988e373e53",
+      "source_commit": "d5332c44f78f79718f955533a49cf8c176b5b712",
+      "source_path": ".github/workflows/hepta-supervisor-restart-budget-exact-native.yml",
+      "bytes": 2977,
+      "sha256": "16f60de00c2f68333a5f1b4cd6ddcb300a602b2cf7b601f8c95c28332a95359d",
+      "postimage_path": "/home/qq/hepta-private-ci-global-coverage-7e588/small-five-history-candidate-v2/postimages/qualification/main-consolidation/supervisor-memory-five-history-20261211/original-workflows/d5332c44f78f/hepta-supervisor-restart-budget-exact-native.yml.txt"
+    },
+    {
+      "path": "qualification/main-consolidation/supervisor-memory-five-history-20261211/original-workflows/6900ccdef500/hepta-supervisor-restart-budget-exact-native.yml.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44b5df59f91ff8bbe2410c4bdf959594ef116acb",
+      "source_commit": "6900ccdef5007b8acd7e6ff7bdc2f85d37b58abd",
+      "source_path": ".github/workflows/hepta-supervisor-restart-budget-exact-native.yml",
+      "bytes": 2976,
+      "sha256": "88eab0008aeacc6db7b038242ca4b510a6c91d4ccc9e19d24bdf1c6ba2932b98",
+      "postimage_path": "/home/qq/hepta-private-ci-global-coverage-7e588/small-five-history-candidate-v2/postimages/qualification/main-consolidation/supervisor-memory-five-history-20261211/original-workflows/6900ccdef500/hepta-supervisor-restart-budget-exact-native.yml.txt"
+    }
+  ],
+  "source_selection_blocks": {
+    "path": "/home/qq/hepta-private-ci-global-coverage-7e588/small-five-history-candidate-v1/complete-relevant-workflow-and-rule-blocks.json",
+    "bytes": 40045,
+    "sha256": "1c2da29970224190c5bf6a68e8080cc5edd86dc65d7fa8d3f9eb9be06261c495",
+    "git_blob": "4231d91f4965b9b99bcbd827d397591f18749431"
+  },
+  "preservation_contract": "The three archival files preserve exact original workflow source bytes. They are inactive outside the root .github/workflows directory. Their original dependencies remain addressable through the real original Git parent histories; the text copies are not represented as self-contained executable workflow bundles.",
+  "active_source_and_ci_change": "Exactly one original command line is restored in the current Architecture workflow; all Rust and every other pre-existing file remain unchanged.",
+  "qualification": "Eight pure counter mock controls passed against the exact original runner. PyYAML parsed the workflow and verified only the original command insertion changed its values. No signed-intent/recovery tests, witness or scientific programs were executed. Final combined source gates and complete CI remain pending.",
+  "complete_original_parent_edges_against_base": [
+    {
+      "commit": "6900ccdef5007b8acd7e6ff7bdc2f85d37b58abd",
+      "parents": [
+        "d5332c44f78f79718f955533a49cf8c176b5b712"
+      ]
+    },
+    {
+      "commit": "d5332c44f78f79718f955533a49cf8c176b5b712",
+      "parents": [
+        "885c4fa7d6abbfaf61c6995ec811767a40263b22"
+      ]
+    },
+    {
+      "commit": "885c4fa7d6abbfaf61c6995ec811767a40263b22",
+      "parents": [
+        "f9bf0652a65396736122ca62c84aa27eee997063"
+      ]
+    },
+    {
+      "commit": "f9bf0652a65396736122ca62c84aa27eee997063",
+      "parents": [
+        "00b52ad45387942f04cfe9cac93f006464eed78e"
+      ]
+    },
+    {
+      "commit": "4ff45f97ecc0ca5991792e75af0a20a71706e646",
+      "parents": [
+        "f39bcfd64708068e8a4e728d611d7885e2f16b16"
+      ]
+    }
+  ],
+  "source_gate_restoration": {
+    "base": "d12c7f456e8ca35fa5b4f658d60c452770b38618",
+    "base_tree": "03111c649522f18164723d4e4f5ac8b4179a84c4",
+    "root_instruction": "Restore the long-term minimum-two contract using the current lifecycle/run_native scope and original guarded runner. Do not archive the contract away.",
+    "original_commit": "f9bf0652a65396736122ca62c84aa27eee997063",
+    "workflow_path": ".github/workflows/hepta-architecture-convergence.yml",
+    "required_preimage": {
+      "path": "/home/qq/hepta-private-ci-global-coverage-7e588/small-five-history-candidate-v2/preimages/.github/workflows/hepta-architecture-convergence.yml",
+      "bytes": 21384,
+      "sha256": "72aef39f0e7b800eb6505410162e36028eea5f059edc8fa2992691a4271e2c92",
+      "git_blob": "73f896d2dc7c3ab5663cdddc7aa8cfd8313b4820"
+    },
+    "postimage": {
+      "path": "/home/qq/hepta-private-ci-global-coverage-7e588/small-five-history-candidate-v2/postimages/.github/workflows/hepta-architecture-convergence.yml",
+      "bytes": 21634,
+      "sha256": "fd50d17adb49101de0ff270b8666ba09a83fc77eea4260bd3faaddd10e50063c",
+      "git_blob": "d26c0a17b79de6fb3cfc1e8647a16bfaec4e94ad"
+    },
+    "complete_patch": {
+      "path": "/home/qq/hepta-private-ci-global-coverage-7e588/small-five-history-candidate-v2/restore-original-minimum-two.patch",
+      "bytes": 1563,
+      "sha256": "2a9883383ec9bc4cb24bc354cdb1193d34e3b031a2283fca14d01247470b1a0f",
+      "git_blob": "c9ffe0802362d9f57b2628262729ae0c13d9a70e"
+    },
+    "inserted_original_line": "          python3 scripts/hepta_ci_exec.py --output \"$RUNNER_TEMP/hepta-command-records/signed-intent-recovery.json\" --minimum-tests 2 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-supervisor --test signed_intent_recovery\n",
+    "delta_bytes": 250,
+    "inserted_lines": 1,
+    "removed_lines": 0,
+    "current_scope_condition_unchanged": true,
+    "before_lifecycle_block": "      - name: Module lifecycle generations and migration rollback\n        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.lifecycle == 'true'\n        run: |\n          set -euo pipefail\n          python3 scripts/hepta_ci_exec.py --output \"$RUNNER_TEMP/hepta-command-records/stateless-lifecycle.json\" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-control-plane repeated_read_only_add_replace_retire_preserves_dispatch_and_generation_fences\n          python3 scripts/hepta_ci_exec.py --output \"$RUNNER_TEMP/hepta-command-records/migration.json\" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-control-plane migration_callback_runs_before_successor_publication\n          python3 scripts/hepta_ci_exec.py --output \"$RUNNER_TEMP/hepta-command-records/migration-rollback.json\" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-control-plane migration_failure_rolls_back_and_preserves_predecessor\n          python3 scripts/hepta_ci_exec.py --output \"$RUNNER_TEMP/hepta-command-records/full-lifecycle.json\" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-control-plane stateful_feature_history_replace_failure_retire_preserves_effect_idempotency\n          python3 scripts/hepta_ci_exec.py --output \"$RUNNER_TEMP/hepta-command-records/runtime-module-catalog.json\" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-fleet module_catalog\n          python3 scripts/hepta_ci_exec.py --output \"$RUNNER_TEMP/hepta-command-records/runtime-module-abi.json\" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-control-plane module_runtime\n          python3 scripts/hepta_ci_exec.py --output \"$RUNNER_TEMP/hepta-command-records/runtime-module-supervisor.json\" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-supervisor module_runtime\n          python3 scripts/hepta_ci_exec.py --output \"$RUNNER_TEMP/hepta-command-records/writer-handoff-generations.json\" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-supervisor writer_handoff\n          python3 scripts/hepta_ci_exec.py --output \"$RUNNER_TEMP/hepta-command-records/topology-contract.json\" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-types topology\n          python3 scripts/hepta_ci_exec.py --output \"$RUNNER_TEMP/hepta-command-records/topology-proposal.json\" --minimum-tests 1 -- just test --locked -p codex-hepta-plasticity --lib",
+    "after_lifecycle_block": "      - name: Module lifecycle generations and migration rollback\n        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.lifecycle == 'true'\n        run: |\n          set -euo pipefail\n          python3 scripts/hepta_ci_exec.py --output \"$RUNNER_TEMP/hepta-command-records/stateless-lifecycle.json\" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-control-plane repeated_read_only_add_replace_retire_preserves_dispatch_and_generation_fences\n          python3 scripts/hepta_ci_exec.py --output \"$RUNNER_TEMP/hepta-command-records/migration.json\" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-control-plane migration_callback_runs_before_successor_publication\n          python3 scripts/hepta_ci_exec.py --output \"$RUNNER_TEMP/hepta-command-records/migration-rollback.json\" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-control-plane migration_failure_rolls_back_and_preserves_predecessor\n          python3 scripts/hepta_ci_exec.py --output \"$RUNNER_TEMP/hepta-command-records/full-lifecycle.json\" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-control-plane stateful_feature_history_replace_failure_retire_preserves_effect_idempotency\n          python3 scripts/hepta_ci_exec.py --output \"$RUNNER_TEMP/hepta-command-records/runtime-module-catalog.json\" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-fleet module_catalog\n          python3 scripts/hepta_ci_exec.py --output \"$RUNNER_TEMP/hepta-command-records/runtime-module-abi.json\" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-control-plane module_runtime\n          python3 scripts/hepta_ci_exec.py --output \"$RUNNER_TEMP/hepta-command-records/runtime-module-supervisor.json\" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-supervisor module_runtime\n          python3 scripts/hepta_ci_exec.py --output \"$RUNNER_TEMP/hepta-command-records/writer-handoff-generations.json\" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-supervisor writer_handoff\n          python3 scripts/hepta_ci_exec.py --output \"$RUNNER_TEMP/hepta-command-records/signed-intent-recovery.json\" --minimum-tests 2 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-supervisor --test signed_intent_recovery\n          python3 scripts/hepta_ci_exec.py --output \"$RUNNER_TEMP/hepta-command-records/topology-contract.json\" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-types topology\n          python3 scripts/hepta_ci_exec.py --output \"$RUNNER_TEMP/hepta-command-records/topology-proposal.json\" --minimum-tests 1 -- just test --locked -p codex-hepta-plasticity --lib",
+    "runner_old_and_current_identical": {
+      "path": "/home/qq/hepta-private-ci-global-coverage-7e588/small-five-history-candidate-v2/input-sources/scripts/hepta_ci_exec.py",
+      "bytes": 12863,
+      "sha256": "9b2bfaa563fff018df4e4f10944f6fbc63d307fa4c4a7e167c392288edb5a5c1",
+      "git_blob": "c9434b3a4afb31f80e323d543936386a2fa738de"
+    },
+    "scope_old": {
+      "bytes": 10734,
+      "sha256": "0624e919517198d5275c33af957ea2e9f141d45bc8b59c9133946cd0aadcc80b",
+      "git_blob": "553bb1f2473f58fce7587c254f817a2c5a45ea09"
+    },
+    "scope_current": {
+      "bytes": 12802,
+      "sha256": "334e36de1c1d32d34d3a1876288a0b745e577bf6da8ab8fa5676f7d60db5a449",
+      "git_blob": "a9d5b56f960b142e31a0a3b7c5eb58721b9f8c9e"
+    },
+    "current_scope_source_unchanged": true,
+    "no_test_filter_or_runtime_retry_added": true,
+    "threshold": "At least two terminal observed passed tests and zero observed failures; nonzero child exit, timeout, output bounds and source-identity checks remain in the unchanged original runner.",
+    "yaml_static_check": {
+      "parser": "PyYAML 6.0.3",
+      "parse": "PASS",
+      "only_semantic_yaml_change": "one original command inserted into existing lifecycle run block",
+      "all_other_yaml_values_equal": true
+    },
+    "fixture_boundary": {
+      "path": "/home/qq/hepta-private-ci-global-coverage-7e588/small-five-history-candidate-v2/signed-intent-fixture-static-boundary.json",
+      "bytes": 1388,
+      "sha256": "51a327d627190744b59f5f75029dfa096f8f12d30adbdba8f4e34cc618379de5",
+      "git_blob": "3c489881ab594e8669f5769283cad6b0b2b694c2"
+    },
+    "counter_controls": {
+      "path": "/home/qq/hepta-private-ci-global-coverage-7e588/small-five-history-candidate-v2/pure-counter-control-receipt.json",
+      "bytes": 5783,
+      "sha256": "6c582ec78c9d2a5c22a3f55f69b670c41fe8f2df8199d134de2677bad0ddd9e0",
+      "git_blob": "2b6d41828ec388f62c3440eca9d89843d1e3e6f1"
+    },
+    "no_test_or_production_source_change": true,
+    "runtime_qualification": "PENDING_REAL_COMPLETE_CI",
+    "old_three_workflow_copies_retained": true
+  },
+  "prior_review_source_and_ci_bindings": {
+    ".github/workflows/hepta-architecture-convergence.yml": {
+      "commit": "c71cddf485054418795f28e5ebccc9f62d0208d2",
+      "source_path": ".github/workflows/hepta-architecture-convergence.yml",
+      "mode": "100644",
+      "bytes": 21384,
+      "sha256": "72aef39f0e7b800eb6505410162e36028eea5f059edc8fa2992691a4271e2c92",
+      "git_blob": "73f896d2dc7c3ab5663cdddc7aa8cfd8313b4820"
+    },
+    ".github/workflows/blocking-ci.yml": {
+      "commit": "c71cddf485054418795f28e5ebccc9f62d0208d2",
+      "source_path": ".github/workflows/blocking-ci.yml",
+      "mode": "100644",
+      "bytes": 10787,
+      "sha256": "8a205468d6c446ec4117551f01946e8eb9679cb399a566d2402c36b740e64625",
+      "git_blob": "b6f6cb2e3e60985fc16c8d1c37f8e590411fddea"
+    },
+    ".github/workflows/bazel.yml": {
+      "commit": "c71cddf485054418795f28e5ebccc9f62d0208d2",
+      "source_path": ".github/workflows/bazel.yml",
+      "mode": "100644",
+      "bytes": 29745,
+      "sha256": "79a5743c380d05f23689b741804187abb924ca38ffad1d117066e8308c9ffe7b",
+      "git_blob": "f7736c812b03c3f08a1ef8100ece37a79fafd9a2"
+    },
+    "defs.bzl": {
+      "commit": "c71cddf485054418795f28e5ebccc9f62d0208d2",
+      "source_path": "defs.bzl",
+      "mode": "100644",
+      "bytes": 36171,
+      "sha256": "ffcfd2e91a04298e14e85aa4b9b684126ed35cc352f591ba80318225b0deb8aa",
+      "git_blob": "16094f6da0f9c62d5b03138037dcddee928fbc07"
+    },
+    ".bazelrc": {
+      "commit": "c71cddf485054418795f28e5ebccc9f62d0208d2",
+      "source_path": ".bazelrc",
+      "mode": "100644",
+      "bytes": 15030,
+      "sha256": "1d1ba351318fc62e531a003c182c8269d178be83dbe0aa451d6ebbf4dbb801bc",
+      "git_blob": "dd96ce120918782f8800d1d2010abdf7f645aa62"
+    },
+    "codex-rs/hepta-supervisor/BUILD.bazel": {
+      "commit": "c71cddf485054418795f28e5ebccc9f62d0208d2",
+      "source_path": "codex-rs/hepta-supervisor/BUILD.bazel",
+      "mode": "100644",
+      "bytes": 854,
+      "sha256": "4e2d56de7527405211ec90ca968325833d129f5ee2c142b7810de9a413440a8f",
+      "git_blob": "b91b470dfccb9a3b608c88b156782bc5b26404a6"
+    },
+    "scripts/hepta_ci_exec.py": {
+      "commit": "c71cddf485054418795f28e5ebccc9f62d0208d2",
+      "source_path": "scripts/hepta_ci_exec.py",
+      "mode": "100644",
+      "bytes": 12863,
+      "sha256": "9b2bfaa563fff018df4e4f10944f6fbc63d307fa4c4a7e167c392288edb5a5c1",
+      "git_blob": "c9434b3a4afb31f80e323d543936386a2fa738de"
+    }
+  },
+  "current_source_and_ci_bindings": {
+    ".github/workflows/hepta-architecture-convergence.yml": {
+      "commit": "d12c7f456e8ca35fa5b4f658d60c452770b38618",
+      "source_path": ".github/workflows/hepta-architecture-convergence.yml",
+      "mode": "100644",
+      "bytes": 21384,
+      "sha256": "72aef39f0e7b800eb6505410162e36028eea5f059edc8fa2992691a4271e2c92",
+      "git_blob": "73f896d2dc7c3ab5663cdddc7aa8cfd8313b4820"
+    },
+    ".github/workflows/blocking-ci.yml": {
+      "commit": "d12c7f456e8ca35fa5b4f658d60c452770b38618",
+      "source_path": ".github/workflows/blocking-ci.yml",
+      "mode": "100644",
+      "bytes": 10924,
+      "sha256": "5cdb9d1a3f9b0707df58f9d0fe80e1df0b7532a841ce849120993230789be1cb",
+      "git_blob": "ef598c3a6c7ca714dbaf7363dd36ad7200cc69d2"
+    },
+    ".github/workflows/bazel.yml": {
+      "commit": "d12c7f456e8ca35fa5b4f658d60c452770b38618",
+      "source_path": ".github/workflows/bazel.yml",
+      "mode": "100644",
+      "bytes": 29745,
+      "sha256": "79a5743c380d05f23689b741804187abb924ca38ffad1d117066e8308c9ffe7b",
+      "git_blob": "f7736c812b03c3f08a1ef8100ece37a79fafd9a2"
+    },
+    "defs.bzl": {
+      "commit": "d12c7f456e8ca35fa5b4f658d60c452770b38618",
+      "source_path": "defs.bzl",
+      "mode": "100644",
+      "bytes": 36171,
+      "sha256": "ffcfd2e91a04298e14e85aa4b9b684126ed35cc352f591ba80318225b0deb8aa",
+      "git_blob": "16094f6da0f9c62d5b03138037dcddee928fbc07"
+    },
+    ".bazelrc": {
+      "commit": "d12c7f456e8ca35fa5b4f658d60c452770b38618",
+      "source_path": ".bazelrc",
+      "mode": "100644",
+      "bytes": 15030,
+      "sha256": "1d1ba351318fc62e531a003c182c8269d178be83dbe0aa451d6ebbf4dbb801bc",
+      "git_blob": "dd96ce120918782f8800d1d2010abdf7f645aa62"
+    },
+    "codex-rs/hepta-supervisor/BUILD.bazel": {
+      "commit": "d12c7f456e8ca35fa5b4f658d60c452770b38618",
+      "source_path": "codex-rs/hepta-supervisor/BUILD.bazel",
+      "mode": "100644",
+      "bytes": 854,
+      "sha256": "4e2d56de7527405211ec90ca968325833d129f5ee2c142b7810de9a413440a8f",
+      "git_blob": "b91b470dfccb9a3b608c88b156782bc5b26404a6"
+    },
+    "scripts/hepta_ci_exec.py": {
+      "commit": "d12c7f456e8ca35fa5b4f658d60c452770b38618",
+      "source_path": "scripts/hepta_ci_exec.py",
+      "mode": "100644",
+      "bytes": 12863,
+      "sha256": "9b2bfaa563fff018df4e4f10944f6fbc63d307fa4c4a7e167c392288edb5a5c1",
+      "git_blob": "c9434b3a4afb31f80e323d543936386a2fa738de"
+    }
+  },
+  "current_rust_bindings": [
+    {
+      "commit": "d12c7f456e8ca35fa5b4f658d60c452770b38618",
+      "source_path": "codex-rs/hepta-supervisor/src/supervisor.rs",
+      "mode": "100644",
+      "bytes": 54940,
+      "sha256": "31a8cd31050e4db2386fc0a12b61ad2b5e009bf52824bacac01cb3af1183ac2d",
+      "git_blob": "15e5832a642b71c7758bf0916da249b384f06e61"
+    },
+    {
+      "commit": "d12c7f456e8ca35fa5b4f658d60c452770b38618",
+      "source_path": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+      "mode": "100644",
+      "bytes": 43883,
+      "sha256": "4e467eec8dbe49e149f8f62981d819639ad12be4a9b5b84a29053a30610a0957",
+      "git_blob": "91ef762b83beb03afff2967c64fe367caa9d44b2"
+    },
+    {
+      "commit": "d12c7f456e8ca35fa5b4f658d60c452770b38618",
+      "source_path": "codex-rs/hepta-supervisor/tests/signed_intent_recovery.rs",
+      "mode": "100644",
+      "bytes": 9229,
+      "sha256": "58f8511c983378f26a60abcf89cdf714fd6def4105bc32bec5ad19bd9e71057b",
+      "git_blob": "ad2074e83cc8761787749684a3e1c3d9fed81ff1"
+    },
+    {
+      "commit": "d12c7f456e8ca35fa5b4f658d60c452770b38618",
+      "source_path": "codex-rs/hepta-supervisor/tests/restart_budget_recovery.rs",
+      "mode": "100644",
+      "bytes": 12930,
+      "sha256": "1cbd855f690fb985bb17d6f34ea36ab9e42e3ff2a3402b673ab45c1e68e23169",
+      "git_blob": "e8e468b6198fb575abaea1519d0b9c9c38eb058b"
+    }
+  ],
+  "prior_review_to_current_ci_diff": {
+    "path": "/home/qq/hepta-private-ci-global-coverage-7e588/small-five-history-candidate-v3/prior-c71-to-current-d12-ci-bindings.patch",
+    "bytes": 847,
+    "sha256": "381b3a2e59180d50de50b957b35feccce080e4bbed00b35d498ed944568ad4db",
+    "git_blob": "679655c63ec9399b4f795a62055028e2d15d6811"
+  },
+  "prior_complete_source_review": {
+    "path": "/home/qq/hepta-private-ci-global-coverage-7e588/small-five-history-candidate-v1/source-contract-review.json",
+    "bytes": 27588,
+    "sha256": "e7a8410270e090aa335b50b4d2d1837539479144da46d78c182e83a1564339cb",
+    "git_blob": "01a30b271e1a97625bca176cf7d39adb92876caa"
+  },
+  "candidate_restored_workflow_binding": {
+    "path": ".github/workflows/hepta-architecture-convergence.yml",
+    "mode": "100644",
+    "sha": "d26c0a17b79de6fb3cfc1e8647a16bfaec4e94ad",
+    "bytes": 21634,
+    "sha256": "fd50d17adb49101de0ff270b8666ba09a83fc77eea4260bd3faaddd10e50063c",
+    "required_old_blob": "73f896d2dc7c3ab5663cdddc7aa8cfd8313b4820"
+  }
+}

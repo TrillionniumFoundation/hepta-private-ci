@@ -137,7 +137,7 @@ async fn root_turn_suspension_preserves_unfinished_turn_history() {
     wait_for_event(&codex, |event| matches!(event, EventMsg::TurnStarted(_))).await;
     timeout(
         Duration::from_secs(5),
-        streaming_server.wait_for_request_count(1),
+        streaming_server.wait_for_request_count(/*count*/ 1),
     )
     .await
     .expect("root turn must reach physical sampling before suspension");

@@ -40,7 +40,7 @@ fn exchange(
         BufReader::new(&mut stream).read_line(&mut request)?;
         stream.write_all(&bytes)
     });
-    let observed = query_agent_drain_once(identity, 17);
+    let observed = query_agent_drain_once(identity, /*request_id*/ 17);
     let completion = server
         .join()
         .map_err(|_| std::io::Error::other("test server panic"))?;
@@ -76,9 +76,9 @@ fn frame(response: &AgentdResponse) -> TestResult<Vec<u8>> {
 fn missing_or_closed_socket_never_becomes_a_drain_acknowledgement() -> TestResult {
     let temp = tempfile::tempdir()?;
     let identity = identity(&temp)?;
-    assert!(!query_agent_drain_once(&identity, 17)?);
+    assert!(!query_agent_drain_once(&identity, /*request_id*/ 17)?);
     assert!(!exchange(&identity, Vec::new())??);
-    assert!(!query_agent_drain_once(&identity, 18)?);
+    assert!(!query_agent_drain_once(&identity, /*request_id*/ 18)?);
     Ok(())
 }
 
@@ -86,14 +86,14 @@ fn missing_or_closed_socket_never_becomes_a_drain_acknowledgement() -> TestResul
 fn malformed_or_wrong_generation_drain_frames_still_reject() -> TestResult {
     let temp = tempfile::tempdir()?;
     let identity = identity(&temp)?;
-    assert!(parse_agent_drain_response(&identity, 17, b"not-json\n").is_err());
-    assert!(parse_agent_drain_response(&identity, 17, b"{}").is_err());
+    assert!(parse_agent_drain_response(&identity, /*request_id*/ 17, b"not-json\n").is_err());
+    assert!(parse_agent_drain_response(&identity, /*request_id*/ 17, b"{}").is_err());
     let mut response = acknowledgement(&identity);
     response.current_generation = 8;
-    assert!(parse_agent_drain_response(&identity, 17, &frame(&response)?).is_err());
+    assert!(parse_agent_drain_response(&identity, /*request_id*/ 17, &frame(&response)?).is_err());
     response.current_generation = 9;
     response.request_id = 16;
-    assert!(parse_agent_drain_response(&identity, 17, &frame(&response)?).is_err());
+    assert!(parse_agent_drain_response(&identity, /*request_id*/ 17, &frame(&response)?).is_err());
     Ok(())
 }
 

@@ -237,7 +237,7 @@ async fn first_message_recovers_thread_after_crash_without_second_thread_start()
 
     let restarted_process =
         MatrixAppServerBridge::new(config(), fake.clone()).expect("restarted bridge process");
-    fake.script_reconcile(queued_reconcile_response(true));
+    fake.script_reconcile(queued_reconcile_response(/*created*/ true));
     let submitted = restarted_process
         .submit_matrix_event(&room_id(), &event_id(), input())
         .await
@@ -269,7 +269,7 @@ async fn durable_thread_identity_survives_unmaterialized_thread_list() {
     // Real App Server intentionally omits a new thread from thread/list until
     // the first queued user message materializes it in state.  Recovery must
     // use the exact durable ID instead of creating a replacement.
-    fake.hide_threads_from_list(true);
+    fake.hide_threads_from_list(/*hide*/ true);
     let restarted =
         MatrixAppServerBridge::new(config(), fake.clone()).expect("restarted bridge process");
     let recovered = restarted
@@ -303,7 +303,7 @@ async fn durable_thread_identity_rejects_a_different_materialized_thread() {
 #[tokio::test]
 async fn submission_uses_one_atomic_reconcile_rpc_and_revalidates_the_response() {
     let fake = FakeTransport::default();
-    fake.script_reconcile(queued_reconcile_response(true));
+    fake.script_reconcile(queued_reconcile_response(/*created*/ true));
     let bridge = MatrixAppServerBridge::new(config(), fake.clone()).expect("bridge");
 
     let submitted = bridge
@@ -332,7 +332,7 @@ async fn submission_uses_one_atomic_reconcile_rpc_and_revalidates_the_response()
 #[tokio::test]
 async fn queued_and_persisted_reconcile_outcomes_map_without_client_side_scans() {
     let fake = FakeTransport::default();
-    fake.script_reconcile(queued_reconcile_response(false));
+    fake.script_reconcile(queued_reconcile_response(/*created*/ false));
     fake.script_reconcile(persisted_reconcile_response("turn-1"));
     let bridge = MatrixAppServerBridge::new(config(), fake.clone()).expect("bridge");
 
@@ -402,7 +402,7 @@ async fn reconcile_only_is_forwarded_and_missing_or_cancelled_never_resurrects()
 async fn reconcile_response_identity_and_payload_drift_fail_closed() {
     let fake = FakeTransport::default();
     let bridge = MatrixAppServerBridge::new(config(), fake.clone()).expect("bridge");
-    let mut wrong_client = queued_reconcile_response(true);
+    let mut wrong_client = queued_reconcile_response(/*created*/ true);
     wrong_client.client_user_message_id = "different-client".to_string();
     fake.script_reconcile(wrong_client);
     let error = bridge
@@ -415,7 +415,7 @@ async fn reconcile_response_identity_and_payload_drift_fail_closed() {
             .contains("mismatched client message identity")
     );
 
-    let mut wrong_digest = queued_reconcile_response(true);
+    let mut wrong_digest = queued_reconcile_response(/*created*/ true);
     wrong_digest.payload_sha256 = Some(input_payload_sha256(&different_input()));
     fake.script_reconcile(wrong_digest);
     let error = bridge
@@ -424,7 +424,7 @@ async fn reconcile_response_identity_and_payload_drift_fail_closed() {
         .expect_err("payload drift");
     assert!(error.to_string().contains("payload digest"));
 
-    let mut missing_digest = queued_reconcile_response(true);
+    let mut missing_digest = queued_reconcile_response(/*created*/ true);
     missing_digest.payload_sha256 = None;
     fake.script_reconcile(missing_digest);
     let error = bridge

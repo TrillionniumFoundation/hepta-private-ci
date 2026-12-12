@@ -76,7 +76,7 @@ fn fence(generation: u64) -> TaskFlowFence {
     TaskFlowFence::new(
         AgentId::parse(AGENT_ID).expect("agent id"),
         "bounded-startup-owner",
-        1,
+        /*owner_epoch*/ 1,
         generation,
         format!("bounded-startup-fence-{generation}"),
     )
@@ -109,7 +109,7 @@ async fn assert_reopen_corrupt(fixture: &Fixture) {
 async fn corruption_after_first_definition_page_fails_reopen() {
     let fixture = Fixture::new();
     let store = open_store(&fixture).await;
-    let owner = fence(1);
+    let owner = fence(/*generation*/ 1);
     for version in 1..=PAGE_SIZE + 1 {
         store
             .register_taskflow_definition(&definition(version), &owner, u64::from(version))
@@ -142,10 +142,10 @@ async fn corruption_after_first_definition_page_fails_reopen() {
 async fn corruption_after_first_run_page_fails_reopen() {
     let fixture = Fixture::new();
     let store = open_store(&fixture).await;
-    let owner = fence(1);
-    let definition = definition(1);
+    let owner = fence(/*generation*/ 1);
+    let definition = definition(/*version*/ 1);
     store
-        .register_taskflow_definition(&definition, &owner, 1)
+        .register_taskflow_definition(&definition, &owner, /*registered_at_ms*/ 1)
         .await
         .expect("register definition");
     for index in 1..=PAGE_SIZE + 1 {
@@ -183,9 +183,13 @@ async fn corruption_after_first_run_page_fails_reopen() {
 async fn corruption_after_first_event_page_fails_reopen() {
     let fixture = Fixture::new();
     let store = open_store(&fixture).await;
-    let definition = definition(1);
+    let definition = definition(/*version*/ 1);
     store
-        .register_taskflow_definition(&definition, &fence(1), 1)
+        .register_taskflow_definition(
+            &definition,
+            &fence(/*generation*/ 1),
+            /*registered_at_ms*/ 1,
+        )
         .await
         .expect("register definition");
     store
@@ -195,14 +199,19 @@ async fn corruption_after_first_event_page_fails_reopen() {
             definition.version,
             definition.definition_digest(),
             "event-page-thread",
-            1,
+            /*created_at_ms*/ 1,
         )
         .await
         .expect("create run");
     for generation in 1..=PAGE_SIZE + 4 {
         let now_ms = u64::from(generation) * 10;
         store
-            .claim_taskflow_run("event-page-run", &fence(u64::from(generation)), now_ms, 1)
+            .claim_taskflow_run(
+                "event-page-run",
+                &fence(u64::from(generation)),
+                now_ms,
+                /*lease_duration_ms*/ 1,
+            )
             .await
             .expect("advance lease generation");
     }
