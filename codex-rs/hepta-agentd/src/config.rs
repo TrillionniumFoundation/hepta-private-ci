@@ -86,6 +86,7 @@ pub struct AgentdConfig {
     authbus_checkpoint_file: Option<PathBuf>,
     cognitive_ranker: Option<std::sync::Arc<crate::PinnedCognitiveRanker>>,
     production_operations: Option<crate::AgentdProductionOperationRuntimeConfig>,
+    compaction_recovery_runtime: Option<crate::AgentdCompactionRecoveryRuntimeConfigV1>,
     production_writer_host: Option<std::sync::Arc<crate::AgentdProductionWriterHost>>,
     cognitive_retrieval_mode: CognitiveRetrievalMode,
     memory_federation_host_profile: MemoryFederationHostProfile,
@@ -212,6 +213,7 @@ impl AgentdConfig {
             authbus_checkpoint_file: None,
             cognitive_ranker: None,
             production_operations: None,
+            compaction_recovery_runtime: None,
             production_writer_host: None,
             cognitive_retrieval_mode: CognitiveRetrievalMode::Compatibility,
             memory_federation_host_profile: MemoryFederationHostProfile::default(),
@@ -347,6 +349,29 @@ impl AgentdConfig {
         &mut self,
     ) -> Option<crate::AgentdProductionOperationRuntimeConfig> {
         self.production_operations.take()
+    }
+
+    /// Schedule bounded metadata recovery for an explicitly opened compaction
+    /// host. The embedding supplies its recovered production writer and clock;
+    /// default process startup does not manufacture either authority.
+    pub fn with_compaction_recovery_runtime(
+        mut self,
+        recovery: crate::AgentdCompactionRecoveryRuntimeConfigV1,
+    ) -> Result<Self, AgentdError> {
+        if self.compaction_recovery_runtime.is_some() {
+            return Err(AgentdError::Invalid(
+                "compaction recovery runtime already configured".to_string(),
+            ));
+        }
+        recovery.require_configuration(&self)?;
+        self.compaction_recovery_runtime = Some(recovery);
+        Ok(self)
+    }
+
+    pub(crate) fn take_compaction_recovery_runtime(
+        &mut self,
+    ) -> Option<crate::AgentdCompactionRecoveryRuntimeConfigV1> {
+        self.compaction_recovery_runtime.take()
     }
 
     /// Attach an externally verified production cognitive writer to normal
@@ -658,3 +683,11 @@ fn require_exact_path(actual: &Path, expected: &Path, label: &str) -> Result<(),
 #[cfg(test)]
 #[path = "config_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "compaction_recovery_runtime_test_support.rs"]
+mod compaction_recovery_test_support;
+
+#[cfg(test)]
+#[path = "compaction_recovery_runtime_tests.rs"]
+mod compaction_recovery_tests;

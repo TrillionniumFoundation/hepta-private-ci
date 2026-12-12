@@ -97,6 +97,38 @@ impl AgentdCompactionCheckpointHostV1 {
         &self.owner_id
     }
 
+    /// Bind runtime recovery to this exact independently recovered writer.
+    /// A clone with added dispatch targets is allowed; a same-identity but
+    /// independently constructed writer or qualification-only host is not.
+    pub(crate) fn require_runtime_writer(
+        &self,
+        identity: &crate::AgentdIdentity,
+        writer: &AgentdProductionWriterHost,
+    ) -> Result<(), AgentdError> {
+        let bound = self.production_writer.writer();
+        let supplied = writer.writer();
+        if self.owner_id != identity.agent_id.as_str()
+            || bound.owner_agent_id() != &identity.agent_id
+            || supplied.owner_agent_id() != &identity.agent_id
+            || bound.generation() != identity.spawn_generation
+            || supplied.generation() != identity.spawn_generation
+            || !Arc::ptr_eq(&bound, &supplied)
+        {
+            return Err(AgentdError::GenerationFenced(
+                "compaction recovery is not bound to the runtime's exact writer owner".to_string(),
+            ));
+        }
+        if self.production_writer.production_mutation().is_none()
+            || writer.production_mutation().is_none()
+        {
+            return Err(AgentdError::Invalid(
+                "compaction recovery requires retained live production-writer authority"
+                    .to_string(),
+            ));
+        }
+        Ok(())
+    }
+
     // Serialize a complete host operation, then validate current authority after
     // the wait. The state mutex only protects the in-memory manifest snapshot.
     async fn checked_coordinator(
