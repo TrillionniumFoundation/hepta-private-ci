@@ -63,7 +63,7 @@ impl StateFixture {
         #[cfg(unix)]
         {
             use std::os::unix::fs::PermissionsExt;
-            fs::set_permissions(&path, fs::Permissions::from_mode(0o700))?;
+            fs::set_permissions(&path, fs::Permissions::from_mode(/*mode*/ 0o700))?;
         }
         let fleet_path = path.join("fleet");
         let fleet_root = HeptaFleetRoot::parse(fleet_path.clone())?;
