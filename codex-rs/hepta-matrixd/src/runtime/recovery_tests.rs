@@ -199,13 +199,13 @@ async fn budget_yields_without_canceling_or_reordering_identity() -> anyhow::Res
         let recover = async |limit, now_ms, prior_admissions| {
             loop {
                 let report = runtime.recover_pending(limit, now_ms).await?;
+                assert_eq!(report.deferred, 0);
+                assert_eq!(report.quarantined, 0);
                 if !report.budget_exhausted || !report.outcomes.is_empty() {
                     return Ok::<_, MatrixRuntimeError>(report);
                 }
                 // Storage or permit waiting may consume the 50 ms pass budget
                 // before admission. Only this no-progress yield is continued.
-                assert_eq!(report.deferred, 0);
-                assert_eq!(report.quarantined, 0);
                 assert_eq!(fake.admissions(), prior_admissions);
                 tokio::task::yield_now().await;
             }
@@ -218,6 +218,7 @@ async fn budget_yields_without_canceling_or_reordering_identity() -> anyhow::Res
         );
         assert_eq!(fake.admissions(), 1);
         let second = recover(/*limit*/ 1, /*now_ms*/ 500, /*prior_admissions*/ 1).await?;
+        assert!(!second.budget_exhausted);
         assert!(
             matches!(second.outcomes.as_slice(), [MatrixDispatchOutcome::Queued { dispatch }] if dispatch.event_id == next)
         );
