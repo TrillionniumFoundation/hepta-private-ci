@@ -56,6 +56,9 @@ use crate::write_registry_snapshot_beneath;
 #[path = "owner_current_reader.rs"]
 mod current_reader;
 
+#[path = "owner_drain_control.rs"]
+mod drain_control;
+
 #[path = "owner_pft_sidecars.rs"]
 mod pft_sidecars;
 pub(crate) use pft_sidecars::PublicationPayloadV1;
