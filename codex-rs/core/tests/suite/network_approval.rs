@@ -2299,7 +2299,13 @@ async fn approved_network_host_for_one_environment_still_prompts_in_another() ->
     ];
     let approval =
         approve_fixture_execution_then_expect_network(&test, REMOTE_ENVIRONMENT_ID, remote_command)
-            .await?;
+            .await
+            .with_context(|| {
+                format!(
+                    "remote network fixture output before approval: {:?}",
+                    remote_responses.function_call_output_text("exec-network-remote")
+                )
+            })?;
     let rejection = "approval request failed because the client disconnected";
     test.codex
         .submit(Op::ExecApproval {
@@ -2748,7 +2754,7 @@ async fn expect_network_approval_target(
             Ok(approval)
         }
         EventMsg::TurnComplete(_) => {
-            panic!(
+            anyhow::bail!(
                 "expected network approval request for {expected_environment_id} before completion"
             );
         }
