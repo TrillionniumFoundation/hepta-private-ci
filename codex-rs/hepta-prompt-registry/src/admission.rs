@@ -22,6 +22,7 @@ use serde::Serialize;
 
 use crate::FactorSource;
 use crate::PromptFactor;
+use crate::PromptFactorRelation;
 use crate::PromptRealizationBindingV2;
 
 const ADMISSION_DOMAIN: &[u8] = b"hepta.prompt-registry.admission.v1\0";
@@ -30,6 +31,9 @@ const FINAL_USE_DESTINATION: &str = "prompt.registry:admission";
 const FINAL_USE_RETIRE_DESTINATION: &str = "prompt.registry:retire";
 const FINAL_USE_REVOKE_DESTINATION: &str = "prompt.registry:revoke";
 const FINAL_USE_REALIZATION_DESTINATION: &str = "prompt.registry:realization";
+const FINAL_USE_REGISTER_RELATION_DESTINATION: &str = "prompt.registry:register-relation";
+const FINAL_USE_REGISTER_RELATION_REQUEST_DOMAIN: &[u8] =
+    b"hepta.prompt-registry.final-use-register-relation.v1\0";
 const FINAL_USE_REALIZATION_REQUEST_DOMAIN: &[u8] =
     b"hepta.prompt-registry.final-use-realization.v1\0";
 const FINAL_USE_RETIRE_REQUEST_DOMAIN: &[u8] = b"hepta.prompt-registry.final-use-retire.v1\0";
@@ -321,6 +325,28 @@ pub fn final_use_admission_binding(
         request_sha256: Digest32::of_bytes(&request).into_array(),
         scope_sha256: reviewed_scope_digest.into_array(),
         payload_sha256: evidence_digest.into_array(),
+    })
+}
+
+pub fn final_use_register_relation_binding(
+    relation: &PromptFactorRelation,
+    actor_id: &StableId,
+    scope_digest: Digest32,
+) -> Result<FinalUseBinding, AdmissionError> {
+    if relation.evidence_digest.is_zero()
+        || relation.left_factor_id >= relation.right_factor_id
+        || scope_digest.is_zero()
+    {
+        return Err(AdmissionError::ScopeMismatch);
+    }
+    let mut request = FINAL_USE_REGISTER_RELATION_REQUEST_DOMAIN.to_vec();
+    crate::push_relation(&mut request, relation);
+    Ok(FinalUseBinding {
+        subject_id: actor_id.to_string(),
+        destination_id: FINAL_USE_REGISTER_RELATION_DESTINATION.to_owned(),
+        request_sha256: Digest32::of_bytes(&request).into_array(),
+        scope_sha256: scope_digest.into_array(),
+        payload_sha256: relation.evidence_digest.into_array(),
     })
 }
 

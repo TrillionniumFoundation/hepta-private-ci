@@ -278,6 +278,108 @@ fn metadata_mutation_rejects_a_missing_committed_extent_file() {
 }
 
 #[test]
+fn legacy_relation_manifests_reopen_the_selected_extent_and_reject_corruption() {
+    for (outer_schema, state_schema, slot) in [
+        (4, 2, None),
+        (4, 4, None),
+        (5, 4, Some("primary")),
+        (5, 4, Some("alternate")),
+    ] {
+        let temp = tempfile::tempdir().must("temp");
+        let path = temp.path().join("owner");
+        let mut owner = DurablePromptRegistry::open_state_dir(&path, 64).must("owner");
+        owner
+            .commit(|core| add_payload(core, 0))
+            .must("left payload");
+        owner
+            .commit(|core| add_payload(core, 1))
+            .must("right payload");
+        let relation = PromptFactorRelation {
+            relation_id: id("relation:legacy"),
+            left_factor_id: id("factor:0"),
+            right_factor_id: id("factor:1"),
+            kind: PromptFactorRelationKind::Conflicts,
+            evidence_digest: digest("old relation evidence"),
+        };
+        owner
+            .commit(|core| core.register_factor_relation(relation.clone()))
+            .must("relation");
+        let previous = owner.registry().must("registry").snapshot_digest();
+        drop(owner);
+
+        let manifest = path.join("registry.json");
+        let primary = path.join(payloads::FILE_NAME);
+        let mut value: serde_json::Value =
+            serde_json::from_slice(&std::fs::read(&manifest).must("manifest")).must("JSON");
+        value["schema"] = outer_schema.into();
+        value["state"]["schema"] = state_schema.into();
+        if let Some(slot) = slot {
+            value["payload_slot"] = slot.into();
+        }
+        let mut selected = primary.clone();
+        if slot == Some("alternate") {
+            selected = path.join("registry.payloads.alternate");
+            std::fs::rename(&primary, &selected).must("select alternate legacy extent");
+        }
+        std::fs::write(&manifest, serde_json::to_vec(&value).must("encode"))
+            .must("legacy manifest");
+        let initial_payload = std::fs::read(&selected).must("selected extent");
+        let mut owner =
+            DurablePromptRegistry::open_state_dir(&path, 64).must("open legacy manifest");
+        assert_eq!(
+            owner.registry().must("registry").snapshot_digest(),
+            previous
+        );
+        assert_eq!(
+            owner
+                .registry()
+                .must("registry")
+                .relations
+                .get(&relation.relation_id),
+            Some(&relation)
+        );
+        owner
+            .register_factor(factor(2))
+            .must("publish metadata after reopening");
+        let after = owner.registry().must("registry").snapshot_digest();
+        drop(owner);
+        let reopened =
+            DurablePromptRegistry::open_state_dir(&path, 64).must("open updated manifest");
+        assert_eq!(
+            reopened.registry().must("registry").snapshot_digest(),
+            after
+        );
+        assert_eq!(
+            std::fs::read(&selected).must("unchanged extent"),
+            initial_payload
+        );
+        if slot == Some("alternate") {
+            assert!(
+                !primary.exists(),
+                "must not initialize an unselected extent"
+            );
+        }
+        drop(reopened);
+
+        let mut value: serde_json::Value =
+            serde_json::from_slice(&std::fs::read(&manifest).must("manifest")).must("JSON");
+        value["state"]["relations"][0]["evidence_digest"] =
+            serde_json::to_value([0_u8; 32]).must("zero evidence");
+        let corrupt = serde_json::to_vec(&value).must("encode corrupt relation");
+        std::fs::write(&manifest, &corrupt).must("corrupt relation");
+        assert!(matches!(
+            DurablePromptRegistry::open_state_dir(&path, 64),
+            Err(DurableRegistryError::Corrupt)
+        ));
+        assert_eq!(std::fs::read(&manifest).must("unchanged manifest"), corrupt);
+        assert_eq!(
+            std::fs::read(&selected).must("unchanged extent"),
+            initial_payload
+        );
+    }
+}
+
+#[test]
 fn malformed_extent_manifests_cannot_reinterpret_or_trim_committed_bytes() {
     for fault in [
         "overlap",
@@ -309,7 +411,7 @@ fn malformed_extent_manifests_cannot_reinterpret_or_trim_committed_bytes() {
                     {"realization_id": "realization:0", "payload": [1]}
                 ])
             }
-            "schema" => value["schema"] = 4.into(),
+            "schema" => value["schema"] = 6.into(),
             _ => unreachable!(),
         }
         std::fs::write(&manifest, serde_json::to_vec(&value).must("encode")).must("mutate");
