@@ -3238,11 +3238,11 @@ mod tests {
     -> color_eyre::Result<()> {
         let temp_dir = TempDir::new()?;
         let mut config = build_config(&temp_dir).await?;
-        let sqlite_home = temp_dir.path().join("sqlite-home");
-        std::fs::create_dir_all(&sqlite_home)?;
-        let sqlite = codex_state::SqliteConfig::new_for_testing(sqlite_home.as_path().abs());
+        let sqlite_home = TempDir::new_in(temp_dir.path())?;
+        let sqlite = codex_state::SqliteConfig::new_for_testing(sqlite_home.path().abs());
         let logs_db_path = sqlite.logs_db_path();
-        std::fs::write(&logs_db_path, "not a sqlite database")?;
+        let corrupt_database = b"not a sqlite database";
+        std::fs::write(&logs_db_path, corrupt_database)?;
         config.sqlite = sqlite;
 
         let err =
@@ -3255,12 +3255,16 @@ mod tests {
             .and_then(|err| err.downcast_ref::<LocalStateDbStartupError>())
             .expect("state db startup failure should retain its typed context");
 
-        assert_eq!(startup_error.database_path(), logs_db_path.as_path());
+        assert_eq!(
+            startup_error.database_path().canonicalize()?,
+            logs_db_path.canonicalize()?
+        );
         assert!(
             codex_state::sqlite_error_detail_is_corruption(startup_error.detail()),
             "startup error should preserve the SQLite corruption cause, got: {}",
             startup_error.detail()
         );
+        assert_eq!(std::fs::read(&logs_db_path)?, corrupt_database);
         Ok(())
     }
 
