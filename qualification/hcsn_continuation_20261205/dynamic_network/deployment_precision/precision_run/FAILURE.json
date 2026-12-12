@@ -1,0 +1,9 @@
+{
+  "phase": "prepare",
+  "stage": "dtype_qualification",
+  "exception": "TypeError: backend.require32() got multiple values for keyword argument input",
+  "cause": "observations labelled input collide with existing input-weight key",
+  "fresh_data_generated": false,
+  "candidate_bundle_completed": false,
+  "repair": "rename only dtype-check argument label to observations; use a new output directory"
+}

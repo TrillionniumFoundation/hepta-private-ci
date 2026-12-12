@@ -1,0 +1,125 @@
+{
+  "schema": "hcsn.feedback-wellposedness-certificate.v1",
+  "scope": "Algebraic sufficient proof windows; not simulations, trained weights, or step-size recommendations",
+  "contract": {
+    "drift": -0.5,
+    "volatility": 0.25,
+    "discount": 0.5,
+    "reward": 1.0,
+    "reset": 0.2,
+    "delay": 0.1,
+    "boundary_low": -0.45,
+    "boundary_high": -0.05,
+    "relaxation": 1.5,
+    "call_reference_length": 2.0
+  },
+  "constants": {
+    "kappa": 0.9442719099991588,
+    "delta": 0.951229424500714,
+    "missing": 0.04877057549928599,
+    "call_scale": 2.2024075180444864,
+    "span": 0.4,
+    "maximum_wall_speed": 0.6000000000000001,
+    "minimum_reset_gap": 0.25,
+    "call_slope": 0.908097154415726,
+    "age_call_maximum": 0.15918080034163026,
+    "age_call_boundary_lipschitz": 0.908097154415726,
+    "age_call_time_lipschitz": 0.10295610577553198,
+    "risk_boundary_lipschitz": 9.68075422867404,
+    "age_risk_maximum": 1.0,
+    "age_risk_time_lipschitz": 0.5,
+    "crossing_A": 44.0,
+    "crossing_B": 8.0,
+    "positive_relative_drift": 0.10000000000000009,
+    "endpoint_contracts": [
+      {
+        "boundary": -0.45,
+        "gap": 0.65,
+        "call_at_reset": 0.32846340847287525,
+        "reset_value": -0.45350260277723,
+        "cost": 0.35058099140074483
+      },
+      {
+        "boundary": -0.05,
+        "gap": 0.25,
+        "call_at_reset": 0.05463461460320822,
+        "reset_value": 0.07266860335310306,
+        "cost": 0.051090524996948036
+      }
+    ]
+  },
+  "finite_grid": [
+    {
+      "spacing": 0.05,
+      "age_cells": 8,
+      "dt": 0.0125,
+      "minimum_centered_rate": 1.4999999999999982,
+      "maximum_spatial_outflow": 48.49999999999999,
+      "finite_markov_exit_rate": 80.0,
+      "spatial_outflow_cfl": 0.60625,
+      "boundary_convex_weight": 0.018750000000000003,
+      "age_courant": 1.0,
+      "semidiscrete_positive": true,
+      "fully_discrete_positive": true
+    },
+    {
+      "spacing": 0.025,
+      "age_cells": 32,
+      "dt": 0.003125,
+      "minimum_centered_rate": 27.999999999999993,
+      "maximum_spatial_outflow": 171.99999999999997,
+      "finite_markov_exit_rate": 320.0,
+      "spatial_outflow_cfl": 0.5375,
+      "boundary_convex_weight": 0.004687500000000001,
+      "age_courant": 1.0,
+      "semidiscrete_positive": true,
+      "fully_discrete_positive": true
+    }
+  ],
+  "illustrative_finite_weight_bounds": [
+    {
+      "gain_call_bound": 0.6931471805599453,
+      "gain_risk_bound": 0.6931471805599453,
+      "maximum_link_absolute_row_sum": 2.0,
+      "contraction_coefficient": 0.37672464647260406,
+      "residual_to_path_error_factor": 1.6044273118462804,
+      "halvings": 3,
+      "duration": 0.00625,
+      "killed_first_moment_factor": 1.0524626504404033,
+      "crossing_integral": 1.539911064067352,
+      "crossing_double_integral": 0.006129837766947299,
+      "call_integrated_lipschitz": 0.26875556611644913,
+      "risk_integrated_lipschitz": 3.2644011888058158
+    },
+    {
+      "gain_call_bound": 2.0,
+      "gain_risk_bound": 2.0,
+      "maximum_link_absolute_row_sum": 4.0,
+      "contraction_coefficient": 0.4743524376891417,
+      "residual_to_path_error_factor": 1.9024153666836914,
+      "halvings": 5,
+      "duration": 0.0015625,
+      "killed_first_moment_factor": 1.0257313252202016,
+      "crossing_integral": 0.7012055320336759,
+      "crossing_double_integral": 0.0007125187833684124,
+      "call_integrated_lipschitz": 0.11740393339119344,
+      "risk_integrated_lipschitz": 1.4481458589059455
+    },
+    {
+      "gain_call_bound": 10.0,
+      "gain_risk_bound": 10.0,
+      "maximum_link_absolute_row_sum": 20.0,
+      "contraction_coefficient": 0.3721931474756216,
+      "residual_to_path_error_factor": 1.59284658327486,
+      "halvings": 10,
+      "duration": 4.8828125e-05,
+      "killed_first_moment_factor": 1.004475935290382,
+      "crossing_integral": 0.11395183637498948,
+      "crossing_double_integral": 3.691885644530908e-06,
+      "call_integrated_lipschitz": 0.01831688580823061,
+      "risk_integrated_lipschitz": 0.22932359792551715
+    }
+  ],
+  "proof_input": "Borovkov-Novikov author PDF Theorem 1 plus derived moment estimates",
+  "source_sha256": "a504a6ab0776fe0da6d5348dbb290afad693d09a72860408d2fd3061404d7d71"
+}

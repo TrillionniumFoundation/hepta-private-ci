@@ -2454,17 +2454,23 @@ async fn approving_execpolicy_amendment_persists_policy_and_skips_future_prompts
     let allow_prefix_path = test.cwd.path().join("allow-prefix.txt");
     let _ = fs::remove_file(&allow_prefix_path);
 
+    // Rule persistence and output checks must not depend on host login profiles.
+    let prepare_command = |call_id: &str| -> Result<(Value, Option<String>)> {
+        let command = "touch allow-prefix.txt";
+        let args = json!({
+            "cmd": command,
+            "login": false,
+            "yield_time_ms": 30_000_u64,
+        });
+        let args_str = serde_json::to_string(&args)?;
+        Ok((
+            ev_function_call(call_id, "exec_command", &args_str),
+            Some(command.to_string()),
+        ))
+    };
+
     let call_id_first = "allow-prefix-first";
-    let (first_event, expected_command) = ActionKind::RunCommand {
-        command: "touch allow-prefix.txt",
-    }
-    .prepare(
-        &test,
-        &server,
-        call_id_first,
-        SandboxPermissions::UseDefault,
-    )
-    .await?;
+    let (first_event, expected_command) = prepare_command(call_id_first)?;
     let expected_command =
         expected_command.expect("execpolicy amendment scenario should produce a shell command");
     let expected_execpolicy_amendment =
@@ -2549,16 +2555,7 @@ async fn approving_execpolicy_amendment_persists_policy_and_skips_future_prompts
     );
 
     let call_id_second = "allow-prefix-second";
-    let (second_event, second_command) = ActionKind::RunCommand {
-        command: "touch allow-prefix.txt",
-    }
-    .prepare(
-        &test,
-        &server,
-        call_id_second,
-        SandboxPermissions::UseDefault,
-    )
-    .await?;
+    let (second_event, second_command) = prepare_command(call_id_second)?;
     assert_eq!(second_command.as_deref(), Some(expected_command.as_str()));
 
     let _ = mount_sse_once(
