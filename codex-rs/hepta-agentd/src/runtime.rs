@@ -70,6 +70,10 @@ pub async fn run(
         .map(std::path::Path::to_path_buf);
     let ranker = config.cognitive_ranker();
     let mut production_writer_host = config.production_writer_host();
+    let native_memory_cell = config.native_memory_cell();
+    let _native_memory_lifetime = native_memory_cell
+        .as_ref()
+        .map(|cell| cell.cancellation.clone().drop_guard());
     if production_operations.is_some() && production_writer_host.is_none() {
         return Err(AgentdError::Invalid(
             "production operations require an independently recovered production writer host"
@@ -113,6 +117,14 @@ pub async fn run(
         registry,
         EVENT_CAPACITY,
     )?);
+    if let Some(cell) = native_memory_cell.as_ref() {
+        state
+            .native_memory_cell
+            .set(Arc::clone(cell))
+            .map_err(|_| {
+                AgentdError::Invalid("native memory owner already attached".to_string())
+            })?;
+    }
     let plasticity_runtime =
         crate::plasticity_runtime::compose_plasticity_runtime_v1(&state, plasticity_bootstrap)?;
     if let Some(host) = intuition_policy_host {
@@ -295,6 +307,12 @@ pub async fn run(
     // All fallible owner opens and control binding above precede task startup.
     let mut tasks = RuntimeTasks::new(cancellation.clone(), TASK_SHUTDOWN_GRACE)?;
     let startup: Result<(), AgentdError> = async {
+        if let Some(cell) = native_memory_cell.as_ref() {
+            tasks.spawn_required(
+                "native-memory-owner",
+                cell.lifecycle.prepare_worker(cancellation.clone())?,
+            )?;
+        }
         if let Some((host, interval)) = production_operations {
             tasks.spawn_required(
                 "production-operation-reconciler",
@@ -356,16 +374,29 @@ pub async fn run(
     }
     .await;
     if let Err(error) = startup {
+        if let Some(cell) = native_memory_cell.as_ref() {
+            cell.lifecycle.begin_shutdown();
+        }
         tasks.shutdown().await;
+        if let Some(cell) = native_memory_cell.as_ref() {
+            // Preserve the startup error while retaining any unresolved jobs.
+            let _ = cell.confirm_shutdown();
+        }
         return Err(error);
     }
-    tasks
+    let outcome = tasks
         .run_until(async move {
             shutdown_signal().await?;
             // Keep control and owner reconciliation alive throughout drain.
             drain_runtime(state).await
         })
-        .await
+        .await;
+    // RuntimeTasks may abort a non-retiring task after its grace period. Such
+    // an abort is not this owner's acknowledgement, even if the host says Ok.
+    let native_shutdown = native_memory_cell
+        .as_ref()
+        .map_or(Ok(()), |cell| cell.confirm_shutdown());
+    outcome.and(native_shutdown)
 }
 
 fn require_cognitive_retrieval_context_for_mode(
@@ -554,10 +585,15 @@ async fn probe_app_server(identity: &AgentdIdentity) -> Result<(), AgentdError> 
 
 async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdError> {
     state.mark_draining()?;
+    let native_memory = state.native_memory_cell.get();
+    if let Some(cell) = native_memory {
+        cell.lifecycle.begin_drain();
+    }
+    let native_drained = || native_memory.is_none_or(|cell| cell.lifecycle.is_drained());
     let drain_deadline = Instant::now() + RUN_DRAIN_GRACE;
     loop {
         state.expire_run_deadlines()?;
-        if state.active_run_count()? == 0 {
+        if state.active_run_count()? == 0 && native_drained() {
             return Ok(());
         }
         if Instant::now() >= drain_deadline {
@@ -566,10 +602,13 @@ async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdError> {
         sleep(RUN_DRAIN_POLL_INTERVAL).await;
     }
 
+    if let Some(cell) = native_memory {
+        cell.lifecycle.begin_shutdown();
+    }
     state.mark_unresolved_runs_indeterminate("shutdown_drain_timeout")?;
     let reconcile_deadline = Instant::now() + RUN_RECONCILE_GRACE;
     loop {
-        if state.unresolved_run_count()? == 0 {
+        if state.unresolved_run_count()? == 0 && native_drained() {
             return Ok(());
         }
         if Instant::now() >= reconcile_deadline {
@@ -580,7 +619,14 @@ async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdError> {
 
     let unresolved = state.unresolved_run_count()?;
     if unresolved == 0 {
-        Ok(())
+        if native_drained() {
+            Ok(())
+        } else {
+            Err(AgentdError::Protocol(
+                "native Memory drain remains unacknowledged; owner reconciliation is required"
+                    .to_string(),
+            ))
+        }
     } else {
         Err(AgentdError::Protocol(format!(
             "agentd shutdown left {unresolved} indeterminate run(s); owner recovery is required"

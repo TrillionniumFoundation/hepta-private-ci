@@ -580,6 +580,12 @@ impl AgentdRequest {
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
 pub enum AgentdMethod {
+    MemoryCellReadStart {
+        request: crate::MemoryCellReadIngress,
+    },
+    MemoryCellReadStatus {
+        invocation_id: String,
+    },
     /// Explicit development owner record path. The bytes are not a live witness.
     DevNativeRecordRemember {
         record_json: String,
@@ -747,6 +753,7 @@ pub struct AgentdResponse {
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
 pub enum AgentdPayload {
+    MemoryCellRead(crate::MemoryCellReadSnapshot),
     /// Plain serialized owner-approved record and receipt; never a mutation cap.
     DevNativeRecordStored {
         record: serde_json::Value,
