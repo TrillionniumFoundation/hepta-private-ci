@@ -307,11 +307,11 @@ impl AppServerTarget {
 }
 
 async fn init_state_db_for_app_server_target(
-    config: &Config,
+    config: &mut Config,
     app_server_target: &AppServerTarget,
 ) -> std::io::Result<Option<StateDbHandle>> {
-    match app_server_target {
-        AppServerTarget::Embedded => state_db::try_init(config).await.map(Some).map_err(|err| {
+    let state_db = match app_server_target {
+        AppServerTarget::Embedded => state_db::try_init(&*config).await.map(Some).map_err(|err| {
             let database_path = codex_state::runtime_db_path_for_corruption_error(&err)
                 .unwrap_or_else(|| config.sqlite_config().state_db_path());
             std::io::Error::other(LocalStateDbStartupError::new(
@@ -320,9 +320,14 @@ async fn init_state_db_for_app_server_target(
             ))
         }),
         AppServerTarget::LocalDaemon { .. } | AppServerTarget::Remote { .. } => {
-            Ok(state_db::get_state_db(config).await)
+            Ok(state_db::get_state_db(&*config).await)
         }
+    }?;
+    if let Some(state_db) = &state_db {
+        // Downstream consumers must use the same resolved database home as the runtime.
+        config.sqlite = state_db.sqlite().clone();
     }
+    Ok(state_db)
 }
 
 // TODO(jif) delete after 22/11/2026.
@@ -528,9 +533,11 @@ pub(crate) async fn start_app_server_for_picker(
 pub(crate) async fn start_embedded_app_server_for_picker(
     config: &Config,
 ) -> color_eyre::Result<AppServerSession> {
-    let state_db = init_state_db_for_app_server_target(config, &AppServerTarget::Embedded).await?;
+    let mut config = config.clone();
+    let state_db =
+        init_state_db_for_app_server_target(&mut config, &AppServerTarget::Embedded).await?;
     start_app_server_for_picker(
-        config,
+        &config,
         &AppServerTarget::Embedded,
         state_db,
         Arc::new(EnvironmentManager::default_for_tests()),
@@ -2112,10 +2119,10 @@ mod tests {
     }
 
     pub(crate) async fn start_test_embedded_app_server(
-        config: Config,
+        mut config: Config,
     ) -> color_eyre::Result<InProcessAppServerClient> {
         let state_db =
-            init_state_db_for_app_server_target(&config, &AppServerTarget::Embedded).await?;
+            init_state_db_for_app_server_target(&mut config, &AppServerTarget::Embedded).await?;
         start_embedded_app_server(
             Arg0DispatchPaths::default(),
             config,
@@ -2155,7 +2162,7 @@ mod tests {
                 format!("[tui]\nresume_cwd = \"{configured_mode}\"\n"),
             )?;
             let cwd_override = has_explicit_cwd.then_some(explicit_cwd.as_path());
-            let config = ConfigBuilder::default()
+            let mut config = ConfigBuilder::default()
                 .codex_home(codex_home.clone())
                 .loader_overrides(LoaderOverrides::without_managed_config_for_tests())
                 .harness_overrides(ConfigOverrides {
@@ -2177,7 +2184,8 @@ mod tests {
                 .join("sessions/2025/01/05")
                 .join(format!("rollout-{filename_timestamp}-{thread_id}.jsonl"));
             let state_db =
-                init_state_db_for_app_server_target(&config, &AppServerTarget::Embedded).await?;
+                init_state_db_for_app_server_target(&mut config, &AppServerTarget::Embedded)
+                    .await?;
             let target_session = resume_picker::SessionTarget {
                 path: Some(rollout_path),
                 thread_id,
@@ -3200,6 +3208,34 @@ mod tests {
         Ok(())
     }
 
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn embedded_state_db_pins_the_resolved_home_for_future_consumers()
+    -> color_eyre::Result<()> {
+        use std::os::unix::fs::symlink;
+
+        let temp_dir = TempDir::new()?;
+        let mut config = build_config(&temp_dir).await?;
+        let original_home = temp_dir.path().join("original-sqlite");
+        let other_home = temp_dir.path().join("other-sqlite");
+        let configured_home = temp_dir.path().join("configured-sqlite");
+        std::fs::create_dir(&original_home)?;
+        std::fs::create_dir(&other_home)?;
+        symlink(&original_home, &configured_home)?;
+        config.sqlite = codex_state::SqliteConfig::new_for_testing(configured_home.as_path().abs());
+        let runtime = init_state_db_for_app_server_target(&mut config, &AppServerTarget::Embedded)
+            .await?
+            .expect("embedded state runtime");
+        std::fs::remove_file(&configured_home)?;
+        symlink(&other_home, &configured_home)?;
+        assert_eq!(config.sqlite_config(), runtime.sqlite());
+        assert_eq!(config.sqlite_config().home(), original_home.canonicalize()?);
+        assert!(config.sqlite_config().state_db_path().is_file());
+        assert_eq!(std::fs::read_dir(other_home)?.count(), 0);
+        runtime.close().await;
+        Ok(())
+    }
+
     #[tokio::test]
     async fn embedded_state_db_failure_is_typed_for_cli_recovery() -> color_eyre::Result<()> {
         let temp_dir = TempDir::new()?;
@@ -3210,11 +3246,12 @@ mod tests {
             codex_state::SqliteConfig::new_for_testing(occupied_sqlite_home.as_path().abs());
         config.sqlite = sqlite.clone();
 
-        let err =
-            match init_state_db_for_app_server_target(&config, &AppServerTarget::Embedded).await {
-                Ok(_) => panic!("embedded startup should surface state db init failures"),
-                Err(err) => err,
-            };
+        let err = match init_state_db_for_app_server_target(&mut config, &AppServerTarget::Embedded)
+            .await
+        {
+            Ok(_) => panic!("embedded startup should surface state db init failures"),
+            Err(err) => err,
+        };
         let startup_error = err
             .get_ref()
             .and_then(|err| err.downcast_ref::<LocalStateDbStartupError>())
@@ -3245,11 +3282,12 @@ mod tests {
         std::fs::write(&logs_db_path, "not a sqlite database")?;
         config.sqlite = sqlite;
 
-        let err =
-            match init_state_db_for_app_server_target(&config, &AppServerTarget::Embedded).await {
-                Ok(_) => panic!("embedded startup should surface state db init failures"),
-                Err(err) => err,
-            };
+        let err = match init_state_db_for_app_server_target(&mut config, &AppServerTarget::Embedded)
+            .await
+        {
+            Ok(_) => panic!("embedded startup should surface state db init failures"),
+            Err(err) => err,
+        };
         let startup_error = err
             .get_ref()
             .and_then(|err| err.downcast_ref::<LocalStateDbStartupError>())
