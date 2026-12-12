@@ -75,10 +75,15 @@ static FLEET_FIXTURE: Semaphore = Semaphore::const_new(1);
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 8)]
 async fn five_real_agentd_processes_roll_one_agent_without_stopping_peers() -> Result<()> {
+    let scenario_started = Instant::now();
     let _fixture = FLEET_FIXTURE
         .acquire()
         .await
         .context("fleet fixture closed")?;
+    eprintln!(
+        "FLEET_TIMING fixture-acquired elapsed={:?}",
+        scenario_started.elapsed()
+    );
     let mut fleet = FleetHarness::new()?;
     let mut agents = Vec::new();
     for (index, agent_id) in AGENT_IDS.iter().enumerate() {
@@ -119,6 +124,10 @@ async fn five_real_agentd_processes_roll_one_agent_without_stopping_peers() -> R
         fleet.start_release(agent, initial)?;
         let (control, health) = fleet.wait_ready(agent, 1).await?;
         eprintln!("FLEET_STAGE ready agent={index}");
+        eprintln!(
+            "FLEET_TIMING ready agent={index} elapsed={:?}",
+            scenario_started.elapsed()
+        );
         ensure!(health.ready, "agent {index} did not become ready");
         ensure!(control.session_ingress().await?.socket_path == agent.layout.app_server_socket());
         ensure!(
@@ -143,13 +152,33 @@ async fn five_real_agentd_processes_roll_one_agent_without_stopping_peers() -> R
         .iter()
         .map(|agent| agent.agent_id.clone())
         .collect();
+    eprintln!(
+        "FLEET_TIMING baseline-start elapsed={:?}",
+        scenario_started.elapsed()
+    );
     let peer_baseline = peer_snapshots(&fleet, &peer_ids)?;
+    eprintln!(
+        "FLEET_TIMING baseline-done elapsed={:?}",
+        scenario_started.elapsed()
+    );
     let a_initial_pid = process_id(&fleet, &agents[0].agent_id)?;
 
+    eprintln!(
+        "FLEET_TIMING before-stop elapsed={:?}",
+        scenario_started.elapsed()
+    );
     signal_process(a_initial_pid, "STOP")?;
     assert_peers_healthy_and_unchanged(&fleet, &agents[1..], &peer_baseline).await?;
 
+    eprintln!(
+        "FLEET_TIMING threads-start elapsed={:?}",
+        scenario_started.elapsed()
+    );
     let thread_ids = create_peer_threads(&fleet, &agents[1..]).await?;
+    eprintln!(
+        "FLEET_TIMING threads-done elapsed={:?}",
+        scenario_started.elapsed()
+    );
     let response_mock = responses::mount_sse_sequence(
         &model,
         (0..4)
@@ -167,6 +196,10 @@ async fn five_real_agentd_processes_roll_one_agent_without_stopping_peers() -> R
             AutomationSchedule::Once,
             now_ms,
             now_ms,
+        );
+        eprintln!(
+            "FLEET_TIMING automation-create agent={index} elapsed={:?}",
+            scenario_started.elapsed()
         );
         let task = if index == 1 {
             let tzdb_digest = Sha256Digest::for_bytes(b"five-agent-calendar-v2-utc-profile");
@@ -203,9 +236,21 @@ async fn five_real_agentd_processes_roll_one_agent_without_stopping_peers() -> R
         } else {
             control.automation_create(draft).await?
         };
+        eprintln!(
+            "FLEET_TIMING automation-created agent={index} elapsed={:?}",
+            scenario_started.elapsed()
+        );
         peer_tasks.push((control, task.task_id));
     }
+    eprintln!(
+        "FLEET_TIMING materialization-start elapsed={:?}",
+        scenario_started.elapsed()
+    );
     wait_peer_automation_materialized(&peer_tasks).await?;
+    eprintln!(
+        "FLEET_TIMING materialization-done elapsed={:?}",
+        scenario_started.elapsed()
+    );
     timeout(Duration::from_secs(20), async {
         while response_mock.requests().len() != 4 {
             tokio::time::sleep(Duration::from_millis(25)).await;
@@ -217,9 +262,17 @@ async fn five_real_agentd_processes_roll_one_agent_without_stopping_peers() -> R
         response_mock.requests().len() == 4,
         "all four peer automation turns must enter their owning App Servers"
     );
+    eprintln!(
+        "FLEET_TIMING responses-done elapsed={:?}",
+        scenario_started.elapsed()
+    );
     signal_process(a_initial_pid, "CONT")?;
     assert_peers_healthy_and_unchanged(&fleet, &agents[1..], &peer_baseline).await?;
 
+    eprintln!(
+        "FLEET_TIMING kill-start elapsed={:?}",
+        scenario_started.elapsed()
+    );
     fleet.supervisor.kill(&agents[0].agent_id)?;
     wait_inactive(&mut fleet, &agents[0].agent_id).await?;
     assert_peers_healthy_and_unchanged(&fleet, &agents[1..], &peer_baseline).await?;
@@ -239,6 +292,10 @@ async fn five_real_agentd_processes_roll_one_agent_without_stopping_peers() -> R
         release(&fleet.registry, &agents[0].agent_id, "agent-a-v2", &v2)?,
         Instant::now(),
     )?;
+    eprintln!(
+        "FLEET_TIMING normal-upgrade-requested elapsed={:?}",
+        scenario_started.elapsed()
+    );
     let (_, v2_health) = wait_release(&mut fleet, &agents[0], "agent-a-v2").await?;
     ensure!(
         v2_health.process_id != restarted_health.process_id,
@@ -674,9 +731,17 @@ async fn assert_peers_healthy_and_unchanged(
             .and_then(|snapshot| snapshot.spawn_generation)
             .context("peer supervisor snapshot has no spawn generation")?;
         let control = fleet.control_client(peer, expected_generation)?;
+        eprintln!(
+            "FLEET_PEER health-request agent={} generation={expected_generation}",
+            peer.agent_id
+        );
         let health = match control.health().await {
             Ok(health) => health,
             Err(error) => {
+                eprintln!(
+                    "FLEET_PRIMARY_HEALTH_ERROR agent={} generation={expected_generation} error={error}; supervisor={supervisor_snapshot:?}; raw-diagnostic-not-yet-awaited",
+                    peer.agent_id
+                );
                 let raw = raw_health_response(peer, expected_generation)
                     .await
                     .unwrap_or_else(|raw_error| format!("<raw health failed: {raw_error}>"));
@@ -686,6 +751,10 @@ async fn assert_peers_healthy_and_unchanged(
                 );
             }
         };
+        eprintln!(
+            "FLEET_PEER health-response agent={} generation={expected_generation}",
+            peer.agent_id
+        );
         ensure!(health.ready, "peer {} is not ready", peer.agent_id);
         let ingress = control.session_ingress().await.with_context(|| {
             format!(
@@ -719,8 +788,11 @@ async fn create_peer_threads(fleet: &FleetHarness, peers: &[AgentFixture]) -> Re
     let mut thread_ids = Vec::new();
     for peer in peers {
         let control = fleet.control_client(peer, 1)?;
+        eprintln!("FLEET_THREAD ingress-request agent={}", peer.agent_id);
         let ingress = control.session_ingress().await?;
+        eprintln!("FLEET_THREAD app-connect agent={}", peer.agent_id);
         let client = connect_app_server(&ingress.socket_path, "hepta-five-agent-e2e", 64).await?;
+        eprintln!("FLEET_THREAD start-request agent={}", peer.agent_id);
         let response: ThreadStartResponse = client
             .request_typed(ClientRequest::ThreadStart {
                 request_id: RequestId::Integer(1),
@@ -731,8 +803,11 @@ async fn create_peer_threads(fleet: &FleetHarness, peers: &[AgentFixture]) -> Re
                 },
             })
             .await?;
+        eprintln!("FLEET_THREAD start-response agent={}", peer.agent_id);
         thread_ids.push(response.thread.id);
+        eprintln!("FLEET_THREAD client-shutdown agent={}", peer.agent_id);
         client.shutdown().await?;
+        eprintln!("FLEET_THREAD client-stopped agent={}", peer.agent_id);
     }
     Ok(thread_ids)
 }
