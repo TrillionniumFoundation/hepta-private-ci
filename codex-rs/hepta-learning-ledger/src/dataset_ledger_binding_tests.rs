@@ -319,3 +319,6 @@ fn ledger_binding_rejects_a_truncated_frontier_and_matching_prefix() -> TestResu
     );
     Ok(())
 }
+
+#[path = "feedback_projection_tests.rs"]
+mod feedback_projection_tests;
