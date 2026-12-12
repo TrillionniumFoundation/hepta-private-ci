@@ -12,8 +12,10 @@ use codex_hepta_types::StableId;
 use super::OwnerDurableStoreV1;
 use super::OwnerJournalBindingV1;
 use super::OwnerJournalError;
+use super::request_journal_codec::AuditRecordV2;
 use super::request_journal_codec::MAX_REQUEST_RECORD_BYTES;
 use super::request_journal_codec::PreparedRecordV2;
+use super::request_journal_codec::ResultRecordV2;
 use super::request_store::MAX_OWNER_RECORD_BYTES;
 use crate::HostDurabilityError;
 
@@ -50,13 +52,22 @@ impl OwnerRequestIdentityV1 {
     }
 }
 
-/// Storage observations only; neither variant authorizes an effect.
+/// Storage observations only. None of these variants authorizes an effect.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum OwnerRequestDispositionV1 {
     /// This call created and synchronized the first prepared record.
     PreparedNew,
     /// Query the original effect owner; do not execute the request again.
     ReconciliationRequired,
+    /// Exact response bound to the original prepared record and durable audit.
+    ReturnStored(Vec<u8>),
+}
+
+/// A known original outcome. Indeterminate execution has no terminal variant.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum OwnerRequestOutcomeV1 {
+    Succeeded,
+    Rejected,
 }
 
 pub struct OwnerRequestJournalV1 {
@@ -82,22 +93,17 @@ impl OwnerRequestJournalV1 {
         Self { store, binding }
     }
 
-    /// Only a confirmed first create returns PreparedNew. Reopening or a
-    /// concurrent create always requires original-effect reconciliation.
-    /// Terminal/audit interpretation is a separate stage; existing evidence
-    /// never authorizes execution or returns an unchecked historical response.
+    /// Only the first confirmed create returns PreparedNew. Reopening, races,
+    /// or an uncertain create never turn existing evidence into a retry grant.
     pub fn prepare(
         &self,
         identity: &OwnerRequestIdentityV1,
     ) -> Result<OwnerRequestDispositionV1, OwnerJournalError> {
-        if self.binding != self.store.binding() {
-            return Err(OwnerJournalError::ReplayConflict);
-        }
-        let expected = PreparedRecordV2::new(self.binding, identity.clone());
+        let expected = self.expected(identity)?;
         let path = record_path(identity, "requests", "prepared");
         if let Some(bytes) = self.store.read_optional(&path, MAX_REQUEST_RECORD_BYTES)? {
-            verify_prepared(&bytes, &expected)?;
-            return Ok(OwnerRequestDispositionV1::ReconciliationRequired);
+            self.verify_prepared(&bytes, &expected)?;
+            return self.existing_disposition(identity, &bytes);
         }
         if self
             .store
@@ -116,26 +122,190 @@ impl OwnerRequestJournalV1 {
         {
             return Err(OwnerJournalError::Corrupt);
         }
-        match self.store.write_new(&path, &expected.encode()) {
+        let bytes = expected.encode();
+        match self.store.write_new(&path, &bytes) {
             Ok(()) => Ok(OwnerRequestDispositionV1::PreparedNew),
             Err(OwnerJournalError::Durability(HostDurabilityError::ExistingTarget)) => {
-                let existing = self
-                    .store
-                    .read_optional(&path, MAX_REQUEST_RECORD_BYTES)?
-                    .ok_or(OwnerJournalError::Corrupt)?;
-                verify_prepared(&existing, &expected)?;
-                Ok(OwnerRequestDispositionV1::ReconciliationRequired)
+                let existing = self.required_prepared(identity)?;
+                self.existing_disposition(identity, &existing)
             }
             Err(error) => Err(error),
         }
     }
-}
 
-fn verify_prepared(bytes: &[u8], expected: &PreparedRecordV2) -> Result<(), OwnerJournalError> {
-    if PreparedRecordV2::decode(bytes)? != *expected {
-        return Err(OwnerJournalError::ReplayConflict);
+    /// Persist a known original outcome before completion. The host supplies it
+    /// only after querying or observing that original effect, never by retrying.
+    pub fn record_audit(
+        &self,
+        identity: &OwnerRequestIdentityV1,
+        outcome: OwnerRequestOutcomeV1,
+        occurred_at: u64,
+        response: &[u8],
+    ) -> Result<(), OwnerJournalError> {
+        ResultRecordV2::check_response_size(response.len())?;
+        let prepared = self.required_prepared(identity)?;
+        let prepared_digest = Digest32::of_bytes(&prepared);
+        let audit = AuditRecordV2 {
+            prepared_digest,
+            outcome,
+            occurred_at,
+            response_digest: Digest32::of_bytes(response),
+        }
+        .encode();
+        if let Some(stored) = self.read_terminal(identity, &prepared)?
+            && stored != response
+        {
+            return Err(OwnerJournalError::ReplayConflict);
+        }
+        self.write_exact(
+            &record_path(identity, "audit", "audit"),
+            &audit,
+            MAX_REQUEST_RECORD_BYTES,
+        )
     }
-    Ok(())
+
+    /// Complete only a fully bound prepared/audit chain. An uncertain write is
+    /// returned as an error; a subsequent exact lookup may reconcile its bytes.
+    pub fn complete(
+        &self,
+        identity: &OwnerRequestIdentityV1,
+        response: &[u8],
+    ) -> Result<Vec<u8>, OwnerJournalError> {
+        ResultRecordV2::check_response_size(response.len())?;
+        let prepared = self.required_prepared(identity)?;
+        let prepared_digest = Digest32::of_bytes(&prepared);
+        let audit_bytes = self
+            .store
+            .read_optional(
+                &record_path(identity, "audit", "audit"),
+                MAX_REQUEST_RECORD_BYTES,
+            )?
+            .ok_or(OwnerJournalError::Corrupt)?;
+        let audit = AuditRecordV2::decode(&audit_bytes)?;
+        if audit.prepared_digest != prepared_digest {
+            return Err(OwnerJournalError::Corrupt);
+        }
+        if audit.response_digest != Digest32::of_bytes(response) {
+            return Err(OwnerJournalError::ReplayConflict);
+        }
+        let result =
+            ResultRecordV2::encode(prepared_digest, Digest32::of_bytes(&audit_bytes), response)?;
+        self.write_exact(
+            &record_path(identity, "results", "result"),
+            &result,
+            MAX_OWNER_RECORD_BYTES,
+        )?;
+        Ok(response.to_vec())
+    }
+
+    fn expected(
+        &self,
+        identity: &OwnerRequestIdentityV1,
+    ) -> Result<PreparedRecordV2, OwnerJournalError> {
+        if self.binding != self.store.binding() {
+            return Err(OwnerJournalError::ReplayConflict);
+        }
+        Ok(PreparedRecordV2::new(self.binding, identity.clone()))
+    }
+
+    fn verify_prepared(
+        &self,
+        bytes: &[u8],
+        expected: &PreparedRecordV2,
+    ) -> Result<(), OwnerJournalError> {
+        if PreparedRecordV2::decode(bytes)? != *expected {
+            return Err(OwnerJournalError::ReplayConflict);
+        }
+        Ok(())
+    }
+
+    fn required_prepared(
+        &self,
+        identity: &OwnerRequestIdentityV1,
+    ) -> Result<Vec<u8>, OwnerJournalError> {
+        let expected = self.expected(identity)?;
+        let bytes = self
+            .store
+            .read_optional(
+                &record_path(identity, "requests", "prepared"),
+                MAX_REQUEST_RECORD_BYTES,
+            )?
+            .ok_or(OwnerJournalError::Corrupt)?;
+        self.verify_prepared(&bytes, &expected)?;
+        Ok(bytes)
+    }
+
+    fn existing_disposition(
+        &self,
+        identity: &OwnerRequestIdentityV1,
+        prepared: &[u8],
+    ) -> Result<OwnerRequestDispositionV1, OwnerJournalError> {
+        Ok(match self.read_terminal(identity, prepared)? {
+            Some(response) => OwnerRequestDispositionV1::ReturnStored(response),
+            None => OwnerRequestDispositionV1::ReconciliationRequired,
+        })
+    }
+
+    fn read_terminal(
+        &self,
+        identity: &OwnerRequestIdentityV1,
+        prepared: &[u8],
+    ) -> Result<Option<Vec<u8>>, OwnerJournalError> {
+        let audit_bytes = self.store.read_optional(
+            &record_path(identity, "audit", "audit"),
+            MAX_REQUEST_RECORD_BYTES,
+        )?;
+        let result_bytes = self.store.read_optional(
+            &record_path(identity, "results", "result"),
+            MAX_OWNER_RECORD_BYTES,
+        )?;
+        let Some(audit_bytes) = audit_bytes else {
+            return if result_bytes.is_some() {
+                Err(OwnerJournalError::Corrupt)
+            } else {
+                Ok(None)
+            };
+        };
+        let audit = AuditRecordV2::decode(&audit_bytes)?;
+        let prepared_digest = Digest32::of_bytes(prepared);
+        if audit.prepared_digest != prepared_digest {
+            return Err(OwnerJournalError::Corrupt);
+        }
+        let Some(result_bytes) = result_bytes else {
+            return Ok(None);
+        };
+        let result = ResultRecordV2::decode(&result_bytes)?;
+        if result.prepared_digest != prepared_digest
+            || result.audit_digest != Digest32::of_bytes(&audit_bytes)
+            || Digest32::of_bytes(&result.response) != audit.response_digest
+        {
+            return Err(OwnerJournalError::Corrupt);
+        }
+        Ok(Some(result.response))
+    }
+
+    fn write_exact(
+        &self,
+        path: &std::path::Path,
+        bytes: &[u8],
+        maximum: usize,
+    ) -> Result<(), OwnerJournalError> {
+        match self.store.write_new(path, bytes) {
+            Ok(()) => Ok(()),
+            Err(OwnerJournalError::Durability(HostDurabilityError::ExistingTarget)) => {
+                let existing = self
+                    .store
+                    .read_optional(path, maximum)?
+                    .ok_or(OwnerJournalError::Corrupt)?;
+                if existing == bytes {
+                    Ok(())
+                } else {
+                    Err(OwnerJournalError::ReplayConflict)
+                }
+            }
+            Err(error) => Err(error),
+        }
+    }
 }
 
 fn record_path(identity: &OwnerRequestIdentityV1, directory: &str, extension: &str) -> PathBuf {

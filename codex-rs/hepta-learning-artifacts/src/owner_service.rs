@@ -42,6 +42,7 @@ mod request_journal_codec;
 pub use request_journal::OwnerRequestDispositionV1;
 pub use request_journal::OwnerRequestIdentityV1;
 pub use request_journal::OwnerRequestJournalV1;
+pub use request_journal::OwnerRequestOutcomeV1;
 
 #[path = "owner_request_store.rs"]
 mod request_store;
@@ -859,3 +860,7 @@ mod request_store_tests;
 #[cfg(all(test, unix))]
 #[path = "owner_request_prepared_tests.rs"]
 mod request_prepared_tests;
+
+#[cfg(all(test, unix))]
+#[path = "owner_request_terminal_tests.rs"]
+mod request_terminal_tests;

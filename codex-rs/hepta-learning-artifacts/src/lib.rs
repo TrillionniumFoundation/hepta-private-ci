@@ -158,6 +158,7 @@ pub use owner_service::OwnerJournalError;
 pub use owner_service::OwnerRequestDispositionV1;
 pub use owner_service::OwnerRequestIdentityV1;
 pub use owner_service::OwnerRequestJournalV1;
+pub use owner_service::OwnerRequestOutcomeV1;
 pub use pft_boundary_candidate::PftBoundaryBindingV1;
 pub use pft_boundary_candidate::PftBoundaryCandidateErrorV1;
 pub use pft_boundary_candidate::PftBoundaryEvidenceV1;
