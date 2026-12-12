@@ -313,7 +313,7 @@ jobs:
     name: Architecture required
     if: ${{ always() }}
     needs: qualification
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Require both exact-candidate lanes
