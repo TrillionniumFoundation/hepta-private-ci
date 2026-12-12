@@ -35,6 +35,9 @@ use crate::intelligence_learning_outbox::IntelligenceLearningOutboxV1 as Outbox;
 #[path = "intelligence_learning_wire.rs"]
 mod wire;
 
+#[path = "intelligence_policy_recording.rs"]
+mod policy_recording;
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct AgentdIntelligenceDecisionAppendV1 {
     pub expected_predecessor: Digest32,
@@ -96,6 +99,11 @@ pub enum AgentdIntelligenceLearningErrorV1 {
     Binding,
     #[error("recorded outbox state and verified ledger history disagree")]
     HistoricalStateMismatch,
+    #[error("policy Decision recovery needs the full current prepared admission")]
+    CurrentPolicyAdmissionRequired {
+        intent_id: StableId,
+        retained_state: State,
+    },
     #[error("intelligence learning encoding failed: {0}")]
     Encoding(#[from] serde_json::Error),
     #[error("intelligence learning outbox failed: {0}")]
@@ -225,12 +233,20 @@ impl AgentdIntelligenceLearningHostV1 {
 enum Command {
     Decision(Box<AgentdIntelligenceDecisionAppendV1>),
     Outcome(Box<AgentdIntelligenceOutcomeAppendV1>),
+    PolicyDecision {
+        request: Box<AgentdIntelligenceDecisionAppendV1>,
+        prepared_digest: Digest32,
+    },
 }
 
 impl Command {
     fn validate(&self) -> Result<(), Error> {
+        if matches!(self, Self::PolicyDecision { prepared_digest, .. } if prepared_digest.is_zero())
+        {
+            return Err(Error::Binding);
+        }
         let (snapshot, decision) = match self {
-            Self::Decision(request) => {
+            Self::Decision(request) | Self::PolicyDecision { request, .. } => {
                 if request.decision.record_id != request.run_id
                     || request.decision.run_snapshot_digest != request.run_snapshot_digest
                     || request.decision.support_digest != request.decision_digest
@@ -267,6 +283,14 @@ impl Command {
         ) = match self {
             Self::Decision(r) => (
                 Kind::Decision,
+                &r.run_id,
+                r.expected_predecessor,
+                r.run_snapshot_digest,
+                r.decision_digest,
+                &r.decision.selected_candidate_id,
+            ),
+            Self::PolicyDecision { request: r, .. } => (
+                Kind::PolicyDecision,
                 &r.run_id,
                 r.expected_predecessor,
                 r.run_snapshot_digest,
@@ -323,7 +347,7 @@ impl Command {
         writer: &LedgerWriter,
     ) -> Result<Option<HistoricalAppendReceiptV1>, ProductionLedgerError> {
         match self {
-            Self::Decision(r) => {
+            Self::Decision(r) | Self::PolicyDecision { request: r, .. } => {
                 writer.historical_decision_receipt(r.expected_predecessor, &r.decision, &r.evidence)
             }
             Self::Outcome(r) => {
@@ -352,6 +376,10 @@ impl Command {
         now: u64,
     ) -> Result<AppendReceipt, ProductionLedgerError> {
         match self {
+            // A policy row is observation-only without its full current callback.
+            Self::PolicyDecision { .. } => {
+                Err(ProductionLedgerError::AuthenticatedDecisionRequired)
+            }
             Self::Decision(r) => {
                 writer.append_decision(r.expected_predecessor, r.decision.clone(), &r.evidence, now)
             }
@@ -427,6 +455,14 @@ fn resolve(
         && h.state == HistoricalAppendStateV1::WitnessAcknowledged
     {
         return Ok(from_history(&record.intent.intent_id, h.clone()));
+    }
+    if matches!(command, Command::PolicyDecision { .. }) {
+        return history
+            .map(|h| from_history(&record.intent.intent_id, h))
+            .ok_or_else(|| Error::CurrentPolicyAdmissionRequired {
+                intent_id: record.intent.intent_id.clone(),
+                retained_state: record.state,
+            });
     }
     let now = match clock() {
         Ok(now) => now,
@@ -588,6 +624,7 @@ fn intent_id(kind: Kind, payload: Digest32) -> Result<StableId, Error> {
     let kind = match kind {
         Kind::Decision => "decision",
         Kind::Outcome => "outcome",
+        Kind::PolicyDecision => "policy-decision",
     };
     StableId::new(format!("intelligence-learning:{kind}:{payload}")).map_err(|_| Error::Binding)
 }

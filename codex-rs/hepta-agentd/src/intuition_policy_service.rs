@@ -155,6 +155,7 @@ impl AgentdState {
         prepared: PreparedAgentdIntuitionDecisionV3,
         expected_ledger_head: Digest32,
         decision_evidence: Option<SignedLearningEvidenceV1>,
+        current_run_start: impl FnOnce() -> Result<u64, AgentdError>,
     ) -> Result<AgentdIntuitionDecisionReceiptV2, AgentdIntuitionServiceErrorV1> {
         if !self.automation_admission_ready()? {
             return Err(AgentdIntuitionServiceErrorV1::NotReady);
@@ -170,7 +171,17 @@ impl AgentdState {
             prepared,
             expected_ledger_head,
             decision_evidence,
-            || crate::authbus_ingress::now_ms().map_err(AgentdIntuitionPolicyError::FinalClock),
+            || {
+                if !self
+                    .automation_admission_ready()
+                    .map_err(AgentdIntuitionPolicyError::RunStartAdmission)?
+                {
+                    return Err(AgentdIntuitionPolicyError::RunStartAdmission(
+                        AgentdError::Invalid("current Agentd admission is not ready".to_string()),
+                    ));
+                }
+                current_run_start().map_err(AgentdIntuitionPolicyError::RunStartAdmission)
+            },
         )?;
         retain_committed_receipt(self.automation_admission_ready(), receipt).map_err(|receipt| {
             AgentdIntuitionServiceErrorV1::GenerationChangedAfterCommit {

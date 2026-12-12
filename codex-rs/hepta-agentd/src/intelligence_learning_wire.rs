@@ -19,6 +19,9 @@ use serde::Deserialize;
 use serde::Serialize;
 use std::str::FromStr;
 
+#[path = "intelligence_policy_wire.rs"]
+mod policy;
+
 fn parse_id(value: &str) -> Result<StableId, AgentdIntelligenceLearningErrorV1> {
     StableId::new(value.to_string()).map_err(|_| AgentdIntelligenceLearningErrorV1::Binding)
 }
@@ -35,6 +38,7 @@ fn parse_digest(value: &str) -> Result<Digest32, AgentdIntelligenceLearningError
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 pub(super) enum LearningCommandWireV1 {
+    PolicyDecision(policy::PolicyDecisionWireV1),
     Decision {
         expected_predecessor: String,
         run_id: String,
@@ -391,6 +395,13 @@ fn parse_role(value: &str) -> Result<LearningEvidenceRoleV1, AgentdIntelligenceL
 impl From<&Command> for LearningCommandWireV1 {
     fn from(command: &Command) -> Self {
         match command {
+            Command::PolicyDecision {
+                request,
+                prepared_digest,
+            } => Self::PolicyDecision(policy::PolicyDecisionWireV1::from((
+                request.as_ref(),
+                *prepared_digest,
+            ))),
             Command::Decision(r) => Self::Decision {
                 expected_predecessor: r.expected_predecessor.to_string(),
                 run_id: r.run_id.to_string(),
@@ -416,6 +427,7 @@ impl TryFrom<LearningCommandWireV1> for Command {
     type Error = AgentdIntelligenceLearningErrorV1;
     fn try_from(value: LearningCommandWireV1) -> Result<Self, Self::Error> {
         match value {
+            LearningCommandWireV1::PolicyDecision(value) => value.into_command(),
             LearningCommandWireV1::Decision {
                 expected_predecessor,
                 run_id,

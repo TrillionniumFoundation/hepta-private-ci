@@ -25,6 +25,8 @@ use serde::Serialize;
 // Read old V1 rows without rewriting them. New rows encode the independently
 // confirmed commit state in V2; V1 Indeterminate never implies a commit.
 const OUTBOX_SCHEMA_VERSION: u32 = 2;
+// V3 marks policy provenance; a retained digest is not the full admission proof.
+const POLICY_OUTBOX_SCHEMA_VERSION: u32 = 3;
 const MAX_OUTBOX_RECORDS: usize = 16_384;
 const MAX_OUTBOX_BYTES: u64 = 64 * 1024 * 1024;
 const MAX_OUTBOX_LINE_BYTES: usize = 8 * 1024 * 1024;
@@ -34,6 +36,7 @@ const MAX_OUTBOX_PAYLOAD_BYTES: usize = 2 * 1024 * 1024;
 pub enum IntelligenceLearningIntentKindV1 {
     Decision,
     Outcome,
+    PolicyDecision,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -132,6 +135,7 @@ pub enum IntelligenceLearningOutboxError {
 enum IntentKindWireV1 {
     Decision,
     Outcome,
+    PolicyDecision,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -417,7 +421,11 @@ fn transition_allowed(
 
 fn row_from_record(record: &IntelligenceLearningOutboxRecordV1) -> JournalRowV1 {
     JournalRowV1 {
-        schema_version: OUTBOX_SCHEMA_VERSION,
+        schema_version: if record.intent.kind == IntelligenceLearningIntentKindV1::PolicyDecision {
+            POLICY_OUTBOX_SCHEMA_VERSION
+        } else {
+            OUTBOX_SCHEMA_VERSION
+        },
         revision: record.revision,
         state: state_to_wire(record.state),
         intent_id: record.intent.intent_id.to_string(),
@@ -425,6 +433,7 @@ fn row_from_record(record: &IntelligenceLearningOutboxRecordV1) -> JournalRowV1 
         kind: match record.intent.kind {
             IntelligenceLearningIntentKindV1::Decision => IntentKindWireV1::Decision,
             IntelligenceLearningIntentKindV1::Outcome => IntentKindWireV1::Outcome,
+            IntelligenceLearningIntentKindV1::PolicyDecision => IntentKindWireV1::PolicyDecision,
         },
         expected_predecessor: record.intent.expected_predecessor.to_string(),
         run_snapshot_digest: record.intent.run_snapshot_digest.to_string(),
@@ -441,7 +450,11 @@ fn row_from_record(record: &IntelligenceLearningOutboxRecordV1) -> JournalRowV1 
 fn record_from_row(
     row: JournalRowV1,
 ) -> Result<IntelligenceLearningOutboxRecordV1, IntelligenceLearningOutboxError> {
-    if !matches!(row.schema_version, 1 | OUTBOX_SCHEMA_VERSION)
+    if !matches!(
+        row.schema_version,
+        1 | OUTBOX_SCHEMA_VERSION | POLICY_OUTBOX_SCHEMA_VERSION
+    ) || (row.kind == IntentKindWireV1::PolicyDecision
+        && row.schema_version != POLICY_OUTBOX_SCHEMA_VERSION)
         || row.revision == 0
         || (row.schema_version == 1 && row.state == StateWireV1::CommittedUnacknowledged)
     {
@@ -462,6 +475,9 @@ fn record_from_row(
             kind: match row.kind {
                 IntentKindWireV1::Decision => IntelligenceLearningIntentKindV1::Decision,
                 IntentKindWireV1::Outcome => IntelligenceLearningIntentKindV1::Outcome,
+                IntentKindWireV1::PolicyDecision => {
+                    IntelligenceLearningIntentKindV1::PolicyDecision
+                }
             },
             expected_predecessor: Digest32::from_str(&row.expected_predecessor)
                 .map_err(|_| IntelligenceLearningOutboxError::Corrupt)?,

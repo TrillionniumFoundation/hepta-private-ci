@@ -244,7 +244,7 @@ fn commit_state_requires_v2_and_unknown_schema_is_preserved() -> TestResult {
     std::fs::write(&path, &bytes)?;
     assert!(open(&path).is_err());
     assert_eq!(std::fs::read(&path)?, bytes);
-    first.schema_version = OUTBOX_SCHEMA_VERSION + 1;
+    first.schema_version = POLICY_OUTBOX_SCHEMA_VERSION + 1;
     let mut bytes = serde_json::to_vec(&first)?;
     bytes.push(b'\n');
     std::fs::write(&path, &bytes)?;
@@ -326,5 +326,51 @@ fn indeterminate_append_reconciles_only_to_an_explicit_terminal_state() -> TestR
     ));
     assert_eq!(std::fs::read(&path)?, before);
     assert_eq!(owner.record(&value.intent_id), Some(acknowledged));
+    Ok(())
+}
+
+#[test]
+fn policy_v3_rows_preserve_original_v2_bytes_and_reopen_with_provenance() -> TestResult {
+    let root = tempfile::tempdir()?;
+    let path = root.path().join("outbox");
+    let mut owner = open(&path)?;
+    owner.prepare(intent()?)?;
+    let original_v2 = std::fs::read(&path)?;
+    let mut policy = intent()?;
+    policy.intent_id = StableId::new("policy-storage-intent")?;
+    policy.kind = IntelligenceLearningIntentKindV1::PolicyDecision;
+    let original_policy = owner.prepare(policy.clone())?;
+    let combined = std::fs::read(&path)?;
+    assert!(combined.starts_with(&original_v2));
+    let rows: Vec<JournalRowV1> = String::from_utf8(combined.clone())?
+        .lines()
+        .map(serde_json::from_str)
+        .collect::<Result<_, _>>()?;
+    assert_eq!(
+        rows.iter()
+            .map(|row| row.schema_version)
+            .collect::<Vec<_>>(),
+        vec![2, 3]
+    );
+    drop(owner);
+    let reopened = open(&path)?;
+    assert_eq!(reopened.record(&policy.intent_id), Some(original_policy));
+    assert_eq!(std::fs::read(&path)?, combined);
+    Ok(())
+}
+
+#[test]
+fn policy_provenance_is_not_interpreted_as_an_old_generic_row() -> TestResult {
+    let mut record = prepared()?;
+    record.intent.kind = IntelligenceLearningIntentKindV1::PolicyDecision;
+    for version in [1, 2, 4] {
+        let mut row = row_from_record(&record);
+        row.schema_version = version;
+        assert!(matches!(
+            record_from_row(row),
+            Err(IntelligenceLearningOutboxError::Corrupt)
+        ));
+    }
+    assert_eq!(record_from_row(row_from_record(&record))?, record);
     Ok(())
 }
