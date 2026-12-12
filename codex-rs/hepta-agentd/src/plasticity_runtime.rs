@@ -528,7 +528,11 @@ fn estimate_parameter_request(
     }
     let mut deltas = 0_usize;
     for candidate in &request.generated.candidates {
-        bytes = add_charge(bytes, candidate.parameter_deltas.len(), 512)?;
+        bytes = add_charge(
+            bytes,
+            candidate.parameter_deltas.len(),
+            /*bytes_per_item*/ 512,
+        )?;
         deltas = deltas
             .checked_add(candidate.parameter_deltas.len())
             .ok_or(PlasticityRuntimeCallErrorV1::WorkBudgetExceeded)?;
@@ -571,8 +575,12 @@ fn estimate_parameter_request(
 fn estimate_topology_request(
     request: &TopologyPlasticityProductRequestV1,
 ) -> Result<(usize, usize), PlasticityRuntimeCallErrorV1> {
-    let bytes = add_charge(8_192, request.changes.len(), 1_024)?;
-    let bytes = add_charge(bytes, request.handoffs.len(), 1_024)?;
+    let bytes = add_charge(
+        /*total*/ 8_192,
+        request.changes.len(),
+        /*bytes_per_item*/ 1_024,
+    )?;
+    let bytes = add_charge(bytes, request.handoffs.len(), /*bytes_per_item*/ 1_024)?;
     let work = request
         .changes
         .len()
@@ -646,9 +654,9 @@ mod tests {
 
     #[test]
     fn logical_deadline_must_advance() {
-        assert!(deadline_instant(10, 11).is_ok());
+        assert!(deadline_instant(/*now*/ 10, /*deadline_unix_seconds*/ 11).is_ok());
         assert!(matches!(
-            deadline_instant(10, 10),
+            deadline_instant(/*now*/ 10, /*deadline_unix_seconds*/ 10),
             Err(PlasticityRuntimeCallErrorV1::DeadlineExceeded)
         ));
     }

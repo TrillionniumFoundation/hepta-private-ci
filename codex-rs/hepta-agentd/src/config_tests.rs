@@ -34,13 +34,17 @@ fn config_binds_exact_registered_agent_roots_and_workspace() {
         AgentManifest::new(agent_id.clone(), binding, resources.clone()).expect("valid manifest");
     let record = registry.register(manifest).expect("register agent");
     registry
-        .compare_and_transition(&agent_id, 0, AgentLifecycle::Starting)
+        .compare_and_transition(
+            &agent_id,
+            /*expected_generation*/ 0,
+            AgentLifecycle::Starting,
+        )
         .expect("start generation");
 
     let mut config = AgentdConfig::load(
         fleet_path.clone(),
         agent_id.clone(),
-        1,
+        /*spawn_generation*/ 1,
         record.layout.home_root().to_path_buf(),
         record.layout.run_root().to_path_buf(),
         record.layout.home_root().to_path_buf(),
@@ -78,7 +82,7 @@ fn config_binds_exact_registered_agent_roots_and_workspace() {
     let duplicate_writer_error = AgentdConfig::load(
         fleet_path.clone(),
         agent_id,
-        1,
+        /*spawn_generation*/ 1,
         record.layout.home_root().to_path_buf(),
         record.layout.run_root().to_path_buf(),
         record.layout.home_root().to_path_buf(),
@@ -96,7 +100,7 @@ fn config_binds_exact_registered_agent_roots_and_workspace() {
         AgentdConfig::load(
             fleet_path.clone(),
             AgentId::parse(AGENT_ID).expect("valid agent id"),
-            1,
+            /*spawn_generation*/ 1,
             root.join("wrong-home"),
             record.layout.run_root().to_path_buf(),
             record.layout.home_root().to_path_buf(),
@@ -109,7 +113,7 @@ fn config_binds_exact_registered_agent_roots_and_workspace() {
         AgentdConfig::load(
             fleet_path,
             AgentId::parse(AGENT_ID).expect("valid agent id"),
-            1,
+            /*spawn_generation*/ 1,
             record.layout.home_root().to_path_buf(),
             record.layout.run_root().to_path_buf(),
             record.layout.home_root().to_path_buf(),
@@ -125,7 +129,7 @@ fn cognitive_retrieval_process_profile_is_explicit_and_fail_closed() {
     use std::ffi::OsString;
 
     assert_eq!(
-        parse_cognitive_retrieval_mode(None).expect("default profile"),
+        parse_cognitive_retrieval_mode(/*value*/ None).expect("default profile"),
         CognitiveRetrievalMode::Compatibility
     );
     assert_eq!(

@@ -88,7 +88,13 @@ impl DurableIterationTerminalJournalV1 {
         writer_fence: u64,
         maximum_records: usize,
     ) -> Result<Self, DurableIterationJournalErrorV1> {
-        Self::open_inner(file, scope, writer_fence, maximum_records, true)
+        Self::open_inner(
+            file,
+            scope,
+            writer_fence,
+            maximum_records,
+            /*bootstrap*/ true,
+        )
     }
 
     pub fn reopen(
@@ -97,7 +103,13 @@ impl DurableIterationTerminalJournalV1 {
         writer_fence: u64,
         maximum_records: usize,
     ) -> Result<Self, DurableIterationJournalErrorV1> {
-        Self::open_inner(file, scope, writer_fence, maximum_records, false)
+        Self::open_inner(
+            file,
+            scope,
+            writer_fence,
+            maximum_records,
+            /*bootstrap*/ false,
+        )
     }
 
     fn open_inner(

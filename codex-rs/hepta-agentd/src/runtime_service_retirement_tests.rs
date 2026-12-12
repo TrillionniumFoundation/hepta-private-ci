@@ -84,7 +84,7 @@ async fn forty_first_running_service_retires_without_stopping_other_services() {
     )
     .expect("public service registration");
     assert_eq!(host.active_count(), 41);
-    assert_eq!(ask(&send, 41).await, 42);
+    assert_eq!(ask(&send, /*input*/ 41).await, 42);
     host.retire_optional("optional.forty-one")
         .await
         .expect("owner acknowledged retirement");
@@ -97,7 +97,7 @@ async fn forty_first_running_service_retires_without_stopping_other_services() {
     assert!(host.failures().is_empty());
     assert!(!cancellation.is_cancelled());
     for client in &clients {
-        assert_eq!(ask(client, 99).await, 100);
+        assert_eq!(ask(client, /*input*/ 99).await, 100);
     }
     assert!(
         host.spawn_required("optional.forty-one", pending())

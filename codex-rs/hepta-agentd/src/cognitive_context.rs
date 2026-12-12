@@ -94,9 +94,9 @@ pub(crate) async fn read(
         limit,
         ranker,
         CognitiveRetrievalApplication::Compatibility,
-        None,
-        None,
-        None,
+        /*current_retrieval*/ None,
+        /*learning_sink*/ None,
+        /*request_id*/ None,
     )
     .await
 }
@@ -125,8 +125,8 @@ pub(crate) async fn read_with_retrieval_context(
             CognitiveRetrievalApplication::Compatibility
         },
         current_retrieval,
-        None,
-        None,
+        /*learning_sink*/ None,
+        /*request_id*/ None,
     )
     .await
 }
@@ -567,7 +567,7 @@ mod integrity_tests {
         register_plan_lease(
             &issuer,
             &owner,
-            1,
+            /*body_generation*/ 1,
             &response,
             ContextPlanLeaseV1 {
                 wire_receipt_digest: original.plan_receipt_digest.clone(),
@@ -583,14 +583,14 @@ mod integrity_tests {
             validate_plan_lease(
                 &issuer,
                 &owner,
-                1,
+                /*body_generation*/ 1,
                 &response.snapshot_digest,
                 &response.read_digest,
-                0,
+                /*omitted_records*/ 0,
                 &[],
                 &original,
-                None,
-                None,
+                /*retrieval_context_digest*/ None,
+                /*ranker_policy_digest*/ None,
             )
             .is_ok()
         );
@@ -598,14 +598,14 @@ mod integrity_tests {
             validate_plan_lease(
                 &ContextPlanningHostV1::default(),
                 &owner,
-                1,
+                /*body_generation*/ 1,
                 &response.snapshot_digest,
                 &response.read_digest,
-                0,
+                /*omitted_records*/ 0,
                 &[],
                 &original,
-                None,
-                None,
+                /*retrieval_context_digest*/ None,
+                /*ranker_policy_digest*/ None,
             )
             .is_err()
         );
@@ -615,14 +615,14 @@ mod integrity_tests {
             validate_plan_lease(
                 &issuer,
                 &owner,
-                1,
+                /*body_generation*/ 1,
                 &response.snapshot_digest,
                 &response.read_digest,
-                0,
+                /*omitted_records*/ 0,
                 &[],
                 &substituted,
-                None,
-                None,
+                /*retrieval_context_digest*/ None,
+                /*ranker_policy_digest*/ None,
             )
             .is_err()
         );

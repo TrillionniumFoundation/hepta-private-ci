@@ -515,7 +515,10 @@ pub(super) async fn revalidate(
     input: RevalidationInput<'_>,
     ranker: Option<&std::sync::Arc<crate::PinnedCognitiveRanker>>,
 ) -> Result<CognitiveContextRevalidation, CognitiveContextError> {
-    revalidate_with_retrieval_context(store, owner, input, ranker, 1, None).await
+    revalidate_with_retrieval_context(
+        store, owner, input, ranker, /*body_generation*/ 1, /*current_retrieval*/ None,
+    )
+    .await
 }
 
 pub(super) async fn revalidate_with_retrieval_context(

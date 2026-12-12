@@ -391,7 +391,7 @@ async fn ready_generation_and_owner_private_trust_are_required_before_admission(
         .authbus
         .take();
     assert!(
-        submit(&unconfigured.state, unconfigured.request(1))
+        submit(&unconfigured.state, unconfigured.request(/*sequence*/ 1))
             .await
             .is_err()
     );

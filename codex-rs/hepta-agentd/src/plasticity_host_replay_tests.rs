@@ -23,7 +23,11 @@ use crate::replay_agentd_plasticity_v1;
 fn retained_replay_rechecks_current_owner_frontier() -> Result<(), Box<dyn Error>> {
     let root = tempfile::tempdir()?;
     let files = runtime_files(root.path());
-    let mut ledger = DurableLedger::create(new_file(&files.ledger), digest("ledger:binding"), 32)?;
+    let mut ledger = DurableLedger::create(
+        new_file(&files.ledger),
+        digest("ledger:binding"),
+        /*max_records*/ 32,
+    )?;
     ledger.append_qualification(
         Digest32::ZERO,
         ledger_decision(digest("plasticity-objective")),
@@ -48,7 +52,7 @@ fn retained_replay_rechecks_current_owner_frontier() -> Result<(), Box<dyn Error
         new_file(&files.parameter_registry),
         new_file(&files.parameter_anchor),
         digest("parameter-registry:scope"),
-        32,
+        /*maximum_records*/ 32,
     )?;
     let original = propose_agentd_plasticity_v1(
         request.clone(),
@@ -56,7 +60,7 @@ fn retained_replay_rechecks_current_owner_frontier() -> Result<(), Box<dyn Error
         &verifier,
         &mut writer,
         &mut anchor,
-        50,
+        /*now*/ 50,
     )?;
     let replayed = replay_agentd_plasticity_v1(
         request.clone(),
@@ -64,7 +68,7 @@ fn retained_replay_rechecks_current_owner_frontier() -> Result<(), Box<dyn Error
         &verifier,
         &mut writer,
         &mut anchor,
-        51,
+        /*now*/ 51,
     )?;
     assert_eq!(replayed.registry.disposition, AppendDisposition::Unchanged);
     assert_eq!(
@@ -75,7 +79,14 @@ fn retained_replay_rechecks_current_owner_frontier() -> Result<(), Box<dyn Error
 
     // The signed roles remain valid until 90, but these owner receipts expire at 60.
     assert!(matches!(
-        replay_agentd_plasticity_v1(request, owners(), &verifier, &mut writer, &mut anchor, 61),
+        replay_agentd_plasticity_v1(
+            request,
+            owners(),
+            &verifier,
+            &mut writer,
+            &mut anchor,
+            /*now*/ 61
+        ),
         Err(AgentdPlasticityHostErrorV1::OwnerEvidence(
             PlasticityOwnerEvidenceErrorV1::Stale
         ))

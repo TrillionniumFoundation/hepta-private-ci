@@ -91,7 +91,7 @@ pub(super) fn authority(path: &Path, now: u64) -> ResearchAuthority {
     let trust = artifacts::ArtifactOwnerTrustV1 {
         registry_id: id("research-native24-registry"),
         withdrawal_scope_digest: scope,
-        minimum_registry_generation: Generation::new(1).expect("generation"),
+        minimum_registry_generation: Generation::new(/*value*/ 1).expect("generation"),
         genesis_predecessor_head_digest: Digest32::ZERO,
         minimum_authority_epoch: 1,
         writer_signers: vec![signer("research-native24-writer-authority", &writer_key)],
@@ -259,7 +259,7 @@ pub(super) async fn prepare() -> (Fixture, Publication) {
     let manifest = artifacts::LearningArtifactManifestV2 {
         artifact_id: id("research-native24-axis-import"),
         kind: artifacts::ArtifactKind::Model,
-        generation: Generation::new(1).expect("generation"),
+        generation: Generation::new(/*value*/ 1).expect("generation"),
         provenance_mode: artifacts::ProvenanceModeV1::DatasetIndependent,
         source_dataset_digests: Vec::new(),
         lineage_digests: vec![
@@ -333,7 +333,7 @@ pub(super) async fn prepare() -> (Fixture, Publication) {
         binding: authority.storage_binding,
         witness: artifacts::RegistryHeadWitnessV1 {
             registry_id: authority.trust.registry_id.clone(),
-            generation: Generation::new(1).expect("generation"),
+            generation: Generation::new(/*value*/ 1).expect("generation"),
             head_digest: staged.snapshot().head_digest,
             predecessor_head_digest: predecessor,
             authority_epoch: 1,
