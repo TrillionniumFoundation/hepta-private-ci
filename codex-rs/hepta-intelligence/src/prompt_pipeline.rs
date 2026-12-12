@@ -158,7 +158,7 @@ pub struct PreparedPromptDeliveryV1 {
     pub serialized_payload: Vec<u8>,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Eq, PartialEq)]
 pub enum PromptPipelineErrorV1 {
     ModelTupleMismatch,
     ExerciseRejected(PromptExerciseActionV1),
@@ -176,9 +176,31 @@ pub enum PromptPipelineErrorV1 {
     Arithmetic,
 }
 
+impl fmt::Debug for PromptPipelineErrorV1 {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        fmt::Display::fmt(self, formatter)
+    }
+}
+
 impl fmt::Display for PromptPipelineErrorV1 {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(formatter, "{self:?}")
+        // Callers can match typed variants; diagnostics never render opaque details.
+        formatter.write_str(match self {
+            Self::ModelTupleMismatch => "ModelTupleMismatch",
+            Self::ExerciseRejected(_) => "ExerciseRejected",
+            Self::Optimizer(_) => "Optimizer",
+            Self::ContextCompiler(_) => "ContextCompiler",
+            Self::DuplicateContextItem(_) => "DuplicateContextItem",
+            Self::PortfolioContextBindingMismatch => "PortfolioContextBindingMismatch",
+            Self::SelectedRealizationMissing(_) => "SelectedRealizationMissing",
+            Self::Registry(_) => "Registry",
+            Self::PayloadMaterializationDrift => "PayloadMaterializationDrift",
+            Self::SerializedPayloadMissing(_) => "SerializedPayloadMissing",
+            Self::SerializationProofDrift => "SerializationProofDrift",
+            Self::ProviderEvidenceRequired => "ProviderEvidenceRequired",
+            Self::TokenCostMismatch(_) => "TokenCostMismatch",
+            Self::Arithmetic => "Arithmetic",
+        })
     }
 }
 

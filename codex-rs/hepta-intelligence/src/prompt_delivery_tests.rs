@@ -520,3 +520,13 @@ pub(crate) fn revoke_registry(
         )
         .expect("final-use revocation");
 }
+
+#[test]
+fn prompt_compilation_diagnostics_use_stable_categories() {
+    let error = PromptRegistryCompilationErrorV2::Pipeline(PromptPipelineErrorV1::Registry(
+        "an opaque nested diagnostic".to_owned(),
+    ));
+    assert_eq!(format!("{error}"), "Pipeline");
+    assert_eq!(format!("{error:?}"), "Pipeline");
+    assert_eq!(format!("{error:#?}"), "Pipeline");
+}
