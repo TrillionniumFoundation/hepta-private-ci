@@ -179,6 +179,14 @@ jobs:
         with:
           target: ${{ inputs.target }}
 
+      - name: Limit macOS archive intermediate debug data
+        if: ${{ runner.os == 'macOS' && inputs.profile == 'ci-test' }}
+        shell: bash
+        run: |
+          # The ci-test profile already strips debug info from the final test binaries.
+          # Avoid accumulating that data in intermediate objects on the archive runner.
+          echo "CARGO_PROFILE_CI_TEST_DEBUG=none" >> "$GITHUB_ENV"
+
       - name: Build nextest archive
         shell: bash
         run: |
@@ -442,7 +450,8 @@ jobs:
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
           name: nextest-junit-rust-ci-${{ inputs.artifact_id }}-shard-${{ matrix.shard }}
-          path: ${{ env.CARGO_TARGET_DIR }}/nextest/default/junit.xml
+          # Archived runs store JUnit under the remapped workspace, not the build cache.
+          path: codex-rs/target/nextest/default/junit.xml
           if-no-files-found: warn
 
       - name: Tear down remote test env
