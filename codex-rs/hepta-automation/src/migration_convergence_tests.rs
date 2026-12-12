@@ -386,3 +386,90 @@ async fn historical_owner_migration_only_persists_on_success() {
         .await
         .expect("current owner store");
 }
+
+#[tokio::test]
+async fn fresh_and_empty_owner_metadata_preflight_initializes_and_reopens() {
+    use pretty_assertions::assert_eq;
+
+    for existing_empty in [false, true] {
+        let directory = tempfile::tempdir().expect("new root");
+        let root = directory
+            .path()
+            .canonicalize()
+            .expect("canonical fixture root");
+        let database = root.join(AUTOMATION_DB_FILENAME);
+        if existing_empty {
+            std::fs::File::create(&database).expect("empty database");
+        }
+        let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").expect("owner");
+        // Keep the database under public open_root untouched by the timing probe.
+        let probe_directory = tempfile::tempdir().expect("new preflight probe root");
+        let probe_root = probe_directory
+            .path()
+            .canonicalize()
+            .expect("canonical preflight probe root");
+        let probe_database = probe_root.join(AUTOMATION_DB_FILENAME);
+        if existing_empty {
+            std::fs::File::create(&probe_database).expect("empty probe database");
+        }
+        let sqlite_home =
+            AbsolutePathBuf::try_from(probe_root).expect("absolute SQLite probe home");
+        let pool = SqliteConfig::from_sqlite_home(sqlite_home)
+            .open_durable_evidence_pool(&probe_database)
+            .await
+            .expect("production evidence pool");
+        let mut transaction = pool
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .expect("owner transaction");
+        let objects: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM main.sqlite_schema")
+            .fetch_one(&mut *transaction)
+            .await
+            .expect("schema before owner migration");
+        assert_eq!(objects, 0);
+        validate_owner_metadata_before_migration(&mut transaction, &owner)
+            .await
+            .expect("fresh owner metadata preflight");
+        transaction
+            .rollback()
+            .await
+            .expect("finish read-only preflight");
+        pool.close().await;
+
+        if existing_empty {
+            assert_eq!(
+                std::fs::metadata(&database)
+                    .expect("untouched empty database")
+                    .len(),
+                0
+            );
+        } else {
+            assert!(!database.exists());
+        }
+
+        // Exercise public first creation and same-owner reopen independently.
+        // Retain the exact current schema, owner, and normal epoch checks.
+        for _ in 0..2 {
+            let store = AutomationStore::open_root(root.clone(), owner.clone())
+                .await
+                .expect("initialize or reopen the same owner");
+            assert_eq!(store.owner_agent_id(), &owner);
+            let metadata: Vec<(i64, i64, String)> = sqlx::query_as(
+                "SELECT singleton, schema_version, owner_agent_id FROM automation_meta",
+            )
+            .fetch_all(&store.pool)
+            .await
+            .expect("current owner metadata");
+            assert_eq!(
+                metadata,
+                vec![(
+                    1,
+                    i64::from(AUTOMATION_SCHEMA_VERSION),
+                    owner.as_str().to_owned()
+                )]
+            );
+            assert!(store.timer_epoch() > 0);
+            store.close().await;
+        }
+    }
+}

@@ -1379,6 +1379,7 @@ async fn migrate_for_owner(pool: &SqlitePool, owner: &AgentId) -> Result<(), Aut
             return Err(AutomationError::AccessDenied);
         }
     }
+    validate_owner_metadata_before_migration(&mut transaction, owner).await?;
     reconcile_legacy_migration_ids_connection(&mut transaction).await?;
     MIGRATOR.run(&mut *transaction).await.map_err(unavailable)?;
     sqlx::query(
@@ -1391,6 +1392,64 @@ async fn migrate_for_owner(pool: &SqlitePool, owner: &AgentId) -> Result<(), Aut
     .await
     .map_err(unavailable)?;
     transaction.commit().await.map_err(unavailable)
+}
+
+async fn validate_owner_metadata_before_migration(
+    connection: &mut SqliteConnection,
+    owner_agent_id: &AgentId,
+) -> Result<(), AutomationError> {
+    if !table_exists(connection, "automation_meta").await? {
+        let has_objects: bool =
+            sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM main.sqlite_schema)")
+                .fetch_one(connection)
+                .await
+                .map_err(unavailable)?;
+        if has_objects {
+            return Err(AutomationError::Corrupt);
+        }
+        return Ok(());
+    }
+
+    let rows = sqlx::query(
+        "SELECT singleton, schema_version, owner_agent_id,
+                (typeof(singleton) = 'integer'
+                 AND typeof(schema_version) = 'integer'
+                 AND typeof(owner_agent_id) = 'text') AS valid_types
+         FROM automation_meta LIMIT 2",
+    )
+    .fetch_all(connection)
+    .await
+    .map_err(unavailable)?;
+    let [row] = rows.as_slice() else {
+        return Err(AutomationError::Corrupt);
+    };
+    if !row
+        .try_get::<bool, _>("valid_types")
+        .map_err(|_| AutomationError::Corrupt)?
+    {
+        return Err(AutomationError::Corrupt);
+    }
+    let singleton: i64 = row
+        .try_get("singleton")
+        .map_err(|_| AutomationError::Corrupt)?;
+    let schema: i64 = row
+        .try_get("schema_version")
+        .map_err(|_| AutomationError::Corrupt)?;
+    let owner: String = row
+        .try_get("owner_agent_id")
+        .map_err(|_| AutomationError::Corrupt)?;
+    // Relocated migrations 17/18 emitted metadata versions 4/5, and the
+    // Circuit V2 migration at 21 retained version 20. The final migration
+    // and fresh owners use AUTOMATION_SCHEMA_VERSION (currently 22).
+    let known_schema =
+        matches!(schema, 1..=16 | 19 | 20) || schema == i64::from(AUTOMATION_SCHEMA_VERSION);
+    if singleton != 1 || !known_schema || AgentId::parse(&owner).is_err() {
+        return Err(AutomationError::Corrupt);
+    }
+    if owner != owner_agent_id.as_str() {
+        return Err(AutomationError::AccessDenied);
+    }
+    Ok(())
 }
 
 async fn table_exists(
