@@ -48,8 +48,9 @@ impl CellReadoutFitProfileV1 {
     }
 }
 
-/// One admitted dataset produces at most one retained decision. Exact in-memory
-/// replay returns it without fitting; other requests require a new admission.
+/// One admitted dataset permits one numerical attempt, including rejected fits.
+/// Exact in-memory replay returns its result without fitting; other requests
+/// require a new admission. Preflight rejection does not consume the attempt.
 /// The host persists bytes/receipts and owns durable replay and authorization.
 /// Replay retains the original fit cost; the host meters replay and outer owner
 /// checks separately. The elapsed cap rejects after computation, without interruption.
@@ -61,7 +62,13 @@ pub struct CellReadoutLearnerV1 {
     bundle: Digest32,
     dataset_bytes: u64,
     dataset_digest: Digest32,
-    decision: Option<(Digest32, CellUpdateOutcomeV1)>,
+    decision: Option<(Digest32, Result<CellUpdateOutcomeV1, CellExecutionError>)>,
+    artifact: Option<CellReadoutArtifactV1>,
+}
+
+struct ReadoutFit {
+    outcome: CellUpdateOutcomeV1,
+    retained_outcome: CellUpdateOutcomeV1,
     artifact: Option<CellReadoutArtifactV1>,
 }
 
@@ -252,23 +259,13 @@ impl CellReadoutLearnerV1 {
         }
         Ok(allowed)
     }
-}
 
-impl CellUpdatePortV1 for CellReadoutLearnerV1 {
-    fn propose(
-        &mut self,
+    fn fit(
+        &self,
         request: &CellUpdateRequestV1,
-    ) -> Result<CellUpdateOutcomeV1, CellExecutionError> {
-        let started = Instant::now();
-        let fingerprint = self.request_fingerprint(request)?;
-        if let Some((original, outcome)) = &self.decision {
-            return if *original == fingerprint {
-                Ok(outcome.clone())
-            } else {
-                Err(CellExecutionError::CommitConflict)
-            };
-        }
-        let allowed = self.check_request(request)?;
+        allowed: &BTreeSet<String>,
+        started: Instant,
+    ) -> Result<ReadoutFit, CellExecutionError> {
         let mut candidate = self.base.clone();
         let mut changed = Vec::new();
         let ridge = i128::from(self.profile.ridge_q24) * i128::from(Q);
@@ -345,20 +342,54 @@ impl CellUpdatePortV1 for CellReadoutLearnerV1 {
                 }))
             }
         };
-        let mut cached_outcome = outcome.clone();
+        // Keep the retained candidate's clone inside the original elapsed cap.
+        let mut retained_outcome = outcome.clone();
         let elapsed_micros = u64::try_from(started.elapsed().as_micros())
             .map_err(|_| CellExecutionError::CapacityExceeded)?;
         if elapsed_micros > request.budget.maximum_elapsed_micros {
             return Err(CellExecutionError::DeadlineExceeded);
         }
-        for result in [&mut outcome, &mut cached_outcome] {
+        for result in [&mut outcome, &mut retained_outcome] {
             if let CellUpdateOutcomeV1::Candidate(candidate) = result {
                 candidate.elapsed_micros = elapsed_micros;
             }
         }
-        self.artifact = artifact;
-        self.decision = Some((fingerprint, cached_outcome));
-        Ok(outcome)
+        Ok(ReadoutFit {
+            outcome,
+            retained_outcome,
+            artifact,
+        })
+    }
+}
+
+impl CellUpdatePortV1 for CellReadoutLearnerV1 {
+    fn propose(
+        &mut self,
+        request: &CellUpdateRequestV1,
+    ) -> Result<CellUpdateOutcomeV1, CellExecutionError> {
+        let started = Instant::now();
+        let fingerprint = self.request_fingerprint(request)?;
+        if let Some((original, outcome)) = &self.decision {
+            return if *original == fingerprint {
+                outcome.clone()
+            } else {
+                Err(CellExecutionError::CommitConflict)
+            };
+        }
+        let allowed = self.check_request(request)?;
+        // Retain computational failures as well as accepted candidates. Otherwise
+        // a caller could refit this admission under a different mask or budget.
+        match self.fit(request, &allowed, started) {
+            Ok(fit) => {
+                self.artifact = fit.artifact;
+                self.decision = Some((fingerprint, Ok(fit.retained_outcome)));
+                Ok(fit.outcome)
+            }
+            Err(error) => {
+                self.decision = Some((fingerprint, Err(error.clone())));
+                Err(error)
+            }
+        }
     }
 }
 
