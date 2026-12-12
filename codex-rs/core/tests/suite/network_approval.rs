@@ -435,11 +435,21 @@ async fn cancelled_guardian_network_review_fails_closed_without_rewriting_turn_s
     test.codex.submit(Op::Interrupt).await?;
     let mut saw_turn_aborted = false;
     let mut saw_guardian_aborted = false;
+    let mut cancellation_events = Vec::new();
     while !saw_turn_aborted || !saw_guardian_aborted {
         let event = tokio::time::timeout(Duration::from_secs(5), test.codex.next_event())
             .await
-            .context("timed out waiting for parent and Guardian cancellation")?
+            .with_context(|| format!("timed out waiting for parent and Guardian cancellation: turn_aborted={saw_turn_aborted}, guardian_aborted={saw_guardian_aborted}, recent_events={cancellation_events:?}"))?
             .context("event stream ended while waiting for cancellation")?;
+        if cancellation_events.len() == 16 {
+            cancellation_events.remove(0);
+        }
+        cancellation_events.push(
+            format!("{:?}", &event.msg)
+                .chars()
+                .take(512)
+                .collect::<String>(),
+        );
         saw_turn_aborted |= matches!(&event.msg, EventMsg::TurnAborted(_));
         saw_guardian_aborted |= matches!(
             &event.msg,
@@ -2233,7 +2243,7 @@ async fn approved_network_host_for_one_environment_still_prompts_in_another() ->
         },
     ];
 
-    mount_exec_network_turn(
+    let local_responses = mount_exec_network_turn(
         &server,
         "resp-network-local",
         "exec-network-local",
@@ -2257,7 +2267,13 @@ async fn approved_network_host_for_one_environment_still_prompts_in_another() ->
         .derive_exec_args(&local_command, /*use_login_shell*/ false);
     let approval =
         approve_fixture_execution_then_expect_network(&test, LOCAL_ENVIRONMENT_ID, local_command)
-            .await?;
+            .await
+            .with_context(|| {
+                format!(
+                    "local network fixture output before approval: {:?}",
+                    local_responses.function_call_output_text("exec-network-local")
+                )
+            })?;
     test.codex
         .submit(Op::ExecApproval {
             id: approval.effective_approval_id(),
