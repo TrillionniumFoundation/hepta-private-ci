@@ -103,7 +103,10 @@ async fn delegated_http_success_logs_do_not_expose_sensitive_request_or_response
         "stop-cookie-secret",
         "stop-location-secret",
     ] {
-        assert!(!logs.contains(secret), "logs exposed {secret}:\n{logs}");
+        assert!(
+            !logs.contains(secret),
+            "captured logs contained sensitive test data"
+        );
     }
 
     Ok(())
@@ -150,7 +153,10 @@ async fn delegated_http_failure_warning_redacts_request_url() -> anyhow::Result<
     assert!(logs.contains("http/request send failed"));
     assert!(logs.contains("error_is_connect=true"));
     for secret in ["private-path-secret", "failure-query-secret"] {
-        assert!(!logs.contains(secret), "logs exposed {secret}:\n{logs}");
+        assert!(
+            !logs.contains(secret),
+            "captured logs contained sensitive test data"
+        );
     }
 
     Ok(())

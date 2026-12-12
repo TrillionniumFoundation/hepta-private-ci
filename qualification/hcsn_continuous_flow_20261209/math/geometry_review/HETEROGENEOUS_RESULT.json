@@ -1,0 +1,420 @@
+{
+  "schema": "hepta.hcsn.order_heterogeneous.v1",
+  "script_sha256": "1ea7d563fc4243eeb6d75600fa6ef1aa132f9f280fd1a36c55c76ddb116a9d19",
+  "base_audit_sha256": "cba09f74e49c899a2491e01cf4759971a5620f586fb6246a05132fdd0fd9f658",
+  "guard": 1e-08,
+  "table_size": 4096,
+  "interpolant_max_E_slope": 1.5516525425896361,
+  "interpolation_budget": 2.143815774581579e-09,
+  "models": {
+    "raw_DIRECT": {
+      "shared_gains": true,
+      "passed": true,
+      "splits": {
+        "training": {
+          "rows": 5995,
+          "comparisons": 53955,
+          "tournament_candidates": 60,
+          "tournament_crossings": 16,
+          "tournament_uncertain": 0,
+          "tournament_mismatch": 0,
+          "saved_mismatch": 0,
+          "all_pairs": 269775,
+          "all_candidates": 615,
+          "all_crossings": 202,
+          "all_uncertain": 0,
+          "pair_mismatch": 0,
+          "rows_without_unique_winner": 0
+        },
+        "validation": {
+          "rows": 1499,
+          "comparisons": 13491,
+          "tournament_candidates": 15,
+          "tournament_crossings": 2,
+          "tournament_uncertain": 0,
+          "tournament_mismatch": 0,
+          "saved_mismatch": 0,
+          "all_pairs": 67455,
+          "all_candidates": 143,
+          "all_crossings": 46,
+          "all_uncertain": 0,
+          "pair_mismatch": 0,
+          "rows_without_unique_winner": 0
+        },
+        "public": {
+          "rows": 3498,
+          "comparisons": 31482,
+          "tournament_candidates": 38,
+          "tournament_crossings": 14,
+          "tournament_uncertain": 0,
+          "tournament_mismatch": 0,
+          "saved_mismatch": 0,
+          "all_pairs": 157410,
+          "all_candidates": 326,
+          "all_crossings": 88,
+          "all_uncertain": 0,
+          "pair_mismatch": 0,
+          "rows_without_unique_winner": 0
+        }
+      }
+    },
+    "raw_DYNAMIC": {
+      "shared_gains": true,
+      "passed": true,
+      "splits": {
+        "training": {
+          "rows": 5995,
+          "comparisons": 53955,
+          "tournament_candidates": 5,
+          "tournament_crossings": 4,
+          "tournament_uncertain": 0,
+          "tournament_mismatch": 0,
+          "saved_mismatch": 0,
+          "all_pairs": 269775,
+          "all_candidates": 51,
+          "all_crossings": 52,
+          "all_uncertain": 0,
+          "pair_mismatch": 0,
+          "rows_without_unique_winner": 0
+        },
+        "validation": {
+          "rows": 1499,
+          "comparisons": 13491,
+          "tournament_candidates": 0,
+          "tournament_crossings": 0,
+          "tournament_uncertain": 0,
+          "tournament_mismatch": 0,
+          "saved_mismatch": 0,
+          "all_pairs": 67455,
+          "all_candidates": 8,
+          "all_crossings": 6,
+          "all_uncertain": 0,
+          "pair_mismatch": 0,
+          "rows_without_unique_winner": 0
+        },
+        "public": {
+          "rows": 3498,
+          "comparisons": 31482,
+          "tournament_candidates": 2,
+          "tournament_crossings": 0,
+          "tournament_uncertain": 0,
+          "tournament_mismatch": 0,
+          "saved_mismatch": 0,
+          "all_pairs": 157410,
+          "all_candidates": 24,
+          "all_crossings": 18,
+          "all_uncertain": 0,
+          "pair_mismatch": 0,
+          "rows_without_unique_winner": 0
+        }
+      }
+    },
+    "rbf_DIRECT": {
+      "shared_gains": false,
+      "passed": true,
+      "splits": {
+        "training": {
+          "rows": 5995,
+          "comparisons": 53955,
+          "tournament_candidates": 610,
+          "tournament_crossings": 1080,
+          "tournament_uncertain": 0,
+          "tournament_mismatch": 0,
+          "saved_mismatch": 0,
+          "all_pairs": 269775,
+          "all_candidates": 7400,
+          "all_crossings": 13042,
+          "all_uncertain": 0,
+          "pair_mismatch": 0,
+          "rows_without_unique_winner": 0
+        },
+        "validation": {
+          "rows": 1499,
+          "comparisons": 13491,
+          "tournament_candidates": 175,
+          "tournament_crossings": 310,
+          "tournament_uncertain": 0,
+          "tournament_mismatch": 0,
+          "saved_mismatch": 0,
+          "all_pairs": 67455,
+          "all_candidates": 1879,
+          "all_crossings": 3328,
+          "all_uncertain": 0,
+          "pair_mismatch": 0,
+          "rows_without_unique_winner": 0
+        },
+        "public": {
+          "rows": 3498,
+          "comparisons": 31482,
+          "tournament_candidates": 375,
+          "tournament_crossings": 688,
+          "tournament_uncertain": 0,
+          "tournament_mismatch": 0,
+          "saved_mismatch": 0,
+          "all_pairs": 157410,
+          "all_candidates": 4177,
+          "all_crossings": 7338,
+          "all_uncertain": 0,
+          "pair_mismatch": 0,
+          "rows_without_unique_winner": 0
+        }
+      }
+    },
+    "rbf_DYNAMIC": {
+      "shared_gains": true,
+      "passed": true,
+      "splits": {
+        "training": {
+          "rows": 5995,
+          "comparisons": 53955,
+          "tournament_candidates": 6,
+          "tournament_crossings": 8,
+          "tournament_uncertain": 0,
+          "tournament_mismatch": 0,
+          "saved_mismatch": 0,
+          "all_pairs": 269775,
+          "all_candidates": 99,
+          "all_crossings": 102,
+          "all_uncertain": 0,
+          "pair_mismatch": 0,
+          "rows_without_unique_winner": 0
+        },
+        "validation": {
+          "rows": 1499,
+          "comparisons": 13491,
+          "tournament_candidates": 4,
+          "tournament_crossings": 2,
+          "tournament_uncertain": 0,
+          "tournament_mismatch": 0,
+          "saved_mismatch": 0,
+          "all_pairs": 67455,
+          "all_candidates": 37,
+          "all_crossings": 34,
+          "all_uncertain": 0,
+          "pair_mismatch": 0,
+          "rows_without_unique_winner": 0
+        },
+        "public": {
+          "rows": 3498,
+          "comparisons": 31482,
+          "tournament_candidates": 2,
+          "tournament_crossings": 4,
+          "tournament_uncertain": 0,
+          "tournament_mismatch": 0,
+          "saved_mismatch": 0,
+          "all_pairs": 157410,
+          "all_candidates": 52,
+          "all_crossings": 52,
+          "all_uncertain": 0,
+          "pair_mismatch": 0,
+          "rows_without_unique_winner": 0
+        }
+      }
+    },
+    "hit_DIRECT": {
+      "shared_gains": false,
+      "passed": true,
+      "splits": {
+        "training": {
+          "rows": 5995,
+          "comparisons": 53955,
+          "tournament_candidates": 480,
+          "tournament_crossings": 828,
+          "tournament_uncertain": 0,
+          "tournament_mismatch": 0,
+          "saved_mismatch": 0,
+          "all_pairs": 269775,
+          "all_candidates": 5212,
+          "all_crossings": 8946,
+          "all_uncertain": 0,
+          "pair_mismatch": 0,
+          "rows_without_unique_winner": 0
+        },
+        "validation": {
+          "rows": 1499,
+          "comparisons": 13491,
+          "tournament_candidates": 125,
+          "tournament_crossings": 224,
+          "tournament_uncertain": 0,
+          "tournament_mismatch": 0,
+          "saved_mismatch": 0,
+          "all_pairs": 67455,
+          "all_candidates": 1308,
+          "all_crossings": 2232,
+          "all_uncertain": 0,
+          "pair_mismatch": 0,
+          "rows_without_unique_winner": 0
+        },
+        "public": {
+          "rows": 3498,
+          "comparisons": 31482,
+          "tournament_candidates": 241,
+          "tournament_crossings": 432,
+          "tournament_uncertain": 0,
+          "tournament_mismatch": 0,
+          "saved_mismatch": 0,
+          "all_pairs": 157410,
+          "all_candidates": 3026,
+          "all_crossings": 5152,
+          "all_uncertain": 0,
+          "pair_mismatch": 0,
+          "rows_without_unique_winner": 0
+        }
+      }
+    },
+    "hit_DYNAMIC": {
+      "shared_gains": true,
+      "passed": true,
+      "splits": {
+        "training": {
+          "rows": 5995,
+          "comparisons": 53955,
+          "tournament_candidates": 8,
+          "tournament_crossings": 8,
+          "tournament_uncertain": 0,
+          "tournament_mismatch": 0,
+          "saved_mismatch": 0,
+          "all_pairs": 269775,
+          "all_candidates": 100,
+          "all_crossings": 86,
+          "all_uncertain": 0,
+          "pair_mismatch": 0,
+          "rows_without_unique_winner": 0
+        },
+        "validation": {
+          "rows": 1499,
+          "comparisons": 13491,
+          "tournament_candidates": 2,
+          "tournament_crossings": 2,
+          "tournament_uncertain": 0,
+          "tournament_mismatch": 0,
+          "saved_mismatch": 0,
+          "all_pairs": 67455,
+          "all_candidates": 22,
+          "all_crossings": 20,
+          "all_uncertain": 0,
+          "pair_mismatch": 0,
+          "rows_without_unique_winner": 0
+        },
+        "public": {
+          "rows": 3498,
+          "comparisons": 31482,
+          "tournament_candidates": 2,
+          "tournament_crossings": 2,
+          "tournament_uncertain": 0,
+          "tournament_mismatch": 0,
+          "saved_mismatch": 0,
+          "all_pairs": 157410,
+          "all_candidates": 37,
+          "all_crossings": 44,
+          "all_uncertain": 0,
+          "pair_mismatch": 0,
+          "rows_without_unique_winner": 0
+        }
+      }
+    },
+    "renewal_DIRECT": {
+      "shared_gains": false,
+      "passed": true,
+      "splits": {
+        "training": {
+          "rows": 5995,
+          "comparisons": 53955,
+          "tournament_candidates": 568,
+          "tournament_crossings": 1022,
+          "tournament_uncertain": 0,
+          "tournament_mismatch": 0,
+          "saved_mismatch": 0,
+          "all_pairs": 269775,
+          "all_candidates": 6654,
+          "all_crossings": 11732,
+          "all_uncertain": 0,
+          "pair_mismatch": 0,
+          "rows_without_unique_winner": 0
+        },
+        "validation": {
+          "rows": 1499,
+          "comparisons": 13491,
+          "tournament_candidates": 143,
+          "tournament_crossings": 254,
+          "tournament_uncertain": 0,
+          "tournament_mismatch": 0,
+          "saved_mismatch": 0,
+          "all_pairs": 67455,
+          "all_candidates": 1631,
+          "all_crossings": 2856,
+          "all_uncertain": 0,
+          "pair_mismatch": 0,
+          "rows_without_unique_winner": 0
+        },
+        "public": {
+          "rows": 3498,
+          "comparisons": 31482,
+          "tournament_candidates": 276,
+          "tournament_crossings": 510,
+          "tournament_uncertain": 0,
+          "tournament_mismatch": 0,
+          "saved_mismatch": 0,
+          "all_pairs": 157410,
+          "all_candidates": 3702,
+          "all_crossings": 6566,
+          "all_uncertain": 0,
+          "pair_mismatch": 0,
+          "rows_without_unique_winner": 0
+        }
+      }
+    },
+    "renewal_DYNAMIC": {
+      "shared_gains": true,
+      "passed": true,
+      "splits": {
+        "training": {
+          "rows": 5995,
+          "comparisons": 53955,
+          "tournament_candidates": 14,
+          "tournament_crossings": 10,
+          "tournament_uncertain": 0,
+          "tournament_mismatch": 0,
+          "saved_mismatch": 0,
+          "all_pairs": 269775,
+          "all_candidates": 110,
+          "all_crossings": 102,
+          "all_uncertain": 0,
+          "pair_mismatch": 0,
+          "rows_without_unique_winner": 0
+        },
+        "validation": {
+          "rows": 1499,
+          "comparisons": 13491,
+          "tournament_candidates": 3,
+          "tournament_crossings": 0,
+          "tournament_uncertain": 0,
+          "tournament_mismatch": 0,
+          "saved_mismatch": 0,
+          "all_pairs": 67455,
+          "all_candidates": 25,
+          "all_crossings": 16,
+          "all_uncertain": 0,
+          "pair_mismatch": 0,
+          "rows_without_unique_winner": 0
+        },
+        "public": {
+          "rows": 3498,
+          "comparisons": 31482,
+          "tournament_candidates": 7,
+          "tournament_crossings": 6,
+          "tournament_uncertain": 0,
+          "tournament_mismatch": 0,
+          "saved_mismatch": 0,
+          "all_pairs": 157410,
+          "all_candidates": 63,
+          "all_crossings": 58,
+          "all_uncertain": 0,
+          "pair_mismatch": 0,
+          "rows_without_unique_winner": 0
+        }
+      }
+    }
+  },
+  "passed": true
+}

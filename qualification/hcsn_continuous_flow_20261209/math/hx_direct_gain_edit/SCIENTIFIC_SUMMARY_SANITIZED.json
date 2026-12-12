@@ -1,0 +1,376 @@
+{
+  "schema": "hepta.hcsn.direct-gain-edit.scientific-summary.v1",
+  "qualification_status": "passed",
+  "source_manifest_sha256": "2ac11115442042969941212357cba069881ee84e843e67900b56cd7db51841c5",
+  "result_sha256": "1765a0756ab56d7f4e2b71db9e384f40e6679180e797f62750be108a070c846b",
+  "result_bytes": 3575971,
+  "run_receipt_sha256": "3f1c417af17e6a2e8f89980ba6c9547a6bfd7a4e15de8c18383557cd7685e690",
+  "protocol_sha256": "2cab000ac365119b79a27828eb586a6724f8a62700a2e1ae7b3f586444a24024",
+  "scope": "Given internal threshold targets and fixed financial/reset/delay shape, solve all linear coefficients including bias and two normalized gains; then evaluate actual stationary feedback fixed points. No external-task-label training.",
+  "case_counts": {
+    "synthetic_qp": 8,
+    "physical_edits": 4,
+    "actual_fixed_points": 24,
+    "independent_fixed_points": 24,
+    "full_kkt_systems_solved": 168,
+    "checks": 1332,
+    "failed_checks": 0
+  },
+  "qp_errors": {
+    "candidate_full_objective": "1.73391011686807796432772108130728064972776781288262349674113037169845497805583889321720639982979120423214308293201122039E-16",
+    "candidate_kkt_stationarity": "5.92024343477747997120827006459113508631024065542910951916631422663638012673390916034301392254301030461904246027548842525E-17",
+    "candidate_kkt_complementarity": "0.0",
+    "reference_precision_parameters": "2.25182964939765890717744847577332196090888005662775838215323116524466004630766771886388766190027460265762770369290631941E-82",
+    "reference_precision_objective": "7.00624450640051888166599237891571722834521614353249601105228287004691344814031702653624268034650519274206345330160790899E-82",
+    "candidate_objective_reporting": "1.73391011686807798990641697232270453015580937464353736281703628053659822802917517880004665301134153538987992269860206031E-16",
+    "raw_gain_softmax_roundtrip": "4.52742586782157030632947402393434188336962125949598966897365198620456614419934956643458119506743923676284611768085742444E-17",
+    "candidate_parameter_max_normalized": "4.6115485895787140569455689751537294957610745463415727745214137092936832661660411632008265801953539920032964722574714854E-14"
+  },
+  "fixed_point_errors": {
+    "actual_cost_target_error": "0.864628461518592315401898719716991083146209736366357134825326896104885114584872549446276422126617659695628795508613028345",
+    "actual_physical_target_error": "0.379015028278892792756276527569403241559489008224028199328400943023661865907305246443606128270279633667596769846163649868",
+    "true_model_cost_target_error": "0.864628461518589642974543148642998511251102086091976386691363874244589859709609550288581928539923013393667990589072491025",
+    "numerical_cost_error_normalized": "0.000000000000000246232054805990479069385891831639864111272278611423141754066400870498126532646564720390794591549820167504130488843082953",
+    "eps_ret_normalized": "0.0000000000000154715420285124670166807688177492383203207439943049091841548664798598216715571156508601767617944284399142381085760912583",
+    "eps_forward_normalized": "0.000000000000000133877488543923131327044104332803168797019634720321825635057885089213948067990740993824874840070793197551344232345917253",
+    "eps_boundary_normalized": "0.000000000000000171169155978994946169272818305086740269435377798759155319390685623567305999885029067511905244313919924589801311801506769",
+    "delta_e_normalized": "0.000000000000302926921823761392627310789109321940245488429119074280844741534612716454129075571185771510662115369765597085947059776734",
+    "actual_cost_bound_excess_normalized": "0.0",
+    "effective_cost_bound_excess_normalized": "0.0",
+    "physical_bound_excess_normalized": "0.0",
+    "true_model_target_bound_excess_normalized": "0.0"
+  },
+  "financial_shape": {
+    "r": 0.08,
+    "delta": 0.02,
+    "sigma": 0.23,
+    "coupon": 6.39,
+    "principal": 61.68,
+    "maturity": 1,
+    "recovery": 0.6,
+    "tax": 0.27,
+    "liquidity": 0.01
+  },
+  "configuration": {
+    "name": "baseline",
+    "maturity": 1,
+    "liquidity": 0.01,
+    "reset_gap": 0.2,
+    "delay": 0.1,
+    "span": 0.02
+  },
+  "returned_domain_bounds": {
+    "q_raw_float": 230.86598559262967,
+    "Q_min": 115.43299279631484,
+    "rho_positive_intermediate": 0.3995323020947753,
+    "N_max": 4.623147422537438,
+    "M_N": 3.0996953811694694,
+    "M_b": 7.254364749585252,
+    "q_bar": 0.703125,
+    "cost_low": 13.475676619691662,
+    "cost_high": 15.296239296845936,
+    "delta_cost": 1.8205626771542747,
+    "L_kappa": 0.45514066928856867,
+    "cost_high_curve_before_binary_subtract_add": 15.296239296845936,
+    "wide_threshold_interval": [
+      -0.018,
+      -0.002
+    ],
+    "narrow_threshold_interval": [
+      -0.016,
+      -0.004
+    ],
+    "active_x_interval": [
+      0.03,
+      0.13
+    ],
+    "minimum_active_gap": 0.03,
+    "bound_safety_factor": 2.0
+  },
+  "edits": [
+    {
+      "name": "ordered_internal_thresholds/lambda=0.01",
+      "lambda": 0.01,
+      "weights_including_bias": [
+        -2.078709438287407,
+        0.006174519905082323,
+        -0.3016587147076618
+      ],
+      "normalized_gains": [
+        0.0625,
+        0.10894381050172623
+      ],
+      "materialized_gains": {
+        "u_E": 0.0625,
+        "u_N": 0.10894381050172623,
+        "g_E": 0.022277061023867898,
+        "g_N": 0.05791608073351049,
+        "q_materialized_float_diagnostic": 0.12858285787629467
+      },
+      "contraction": {
+        "q_materialized_exact_binary": "0.12858285787629467236353801678880059968204646346881272219906624865379463483037713580797315101225124597395293525229189105",
+        "q_bar": 0.703125,
+        "q_safe": 0.7031250000000001
+      },
+      "active_constraints": [
+        0
+      ],
+      "objective": 0.032891945216963356,
+      "maximum_cost_target_error": "0.0421784365527031114286719969284202654740825173711214647239262600976911232560994645923391186520426691277989792312760866418",
+      "maximum_physical_target_error": "0.0186975860005944012552583394900082708626428056313336912264359119953232302770016638246050749176020938834190764155779692419",
+      "maximum_common_cost_bound": "0.166156571093855885981407444564644055985789667359929885484479962934547434921332134757807724857615088548489399185189519927",
+      "maximum_physical_bound": "1.20536037225522448719645374184806868919016268355920875996810516145242090622934037873304687572891300953491369133249706962",
+      "maximum_numerical_root_error_normalized": "1.88152644787059125345041172717835224523706406670344882623925788984120354812773830292595790765761443978480766591928071283E-16",
+      "fixed_point_count": 6,
+      "status": "passed"
+    },
+    {
+      "name": "ordered_internal_thresholds/lambda=0.25",
+      "lambda": 0.25,
+      "weights_including_bias": [
+        -1.9020331655065046,
+        0.03989388440721301,
+        -0.28832113890865924
+      ],
+      "normalized_gains": [
+        0.0625,
+        0.11069897899984596
+      ],
+      "materialized_gains": {
+        "u_E": 0.0625,
+        "u_N": 0.11069897899984596,
+        "g_E": 0.022277061023867898,
+        "g_N": 0.05884915329605324,
+        "q_materialized_float_diagnostic": 0.12989923424988448
+      },
+      "contraction": {
+        "q_materialized_exact_binary": "0.129899234249884478331378897834675702825690317217807634439004429028706630882738441372289587057290765554125628828075139989",
+        "q_bar": 0.703125,
+        "q_safe": 0.7031250000000001
+      },
+      "active_constraints": [
+        0
+      ],
+      "objective": 0.519727315789108,
+      "maximum_cost_target_error": "0.0502893866170870553902190937391633140946646206751484448964669297993707871623445586021710371596811568658959398549389092161",
+      "maximum_physical_target_error": "0.0224241133445843015201992273260977198702404369992158310947329533147031129970777692280723702209859049242616557436739859158",
+      "maximum_common_cost_bound": "0.292155152352231002663137567753873826684072572827924255119850994921477374506213436154386784209180993872271135795299024775",
+      "maximum_physical_bound": "2.11940003863373513840441032382254746995192436352681933191352771262239934708356007994162397260690276496186610345302291751",
+      "maximum_numerical_root_error_normalized": "2.46232054805990479069385891831639864111272278611423141754066400870498126532646564720390794591549820167504130488843082953E-16",
+      "fixed_point_count": 6,
+      "status": "passed"
+    },
+    {
+      "name": "mixed_internal_thresholds/lambda=0.01",
+      "lambda": 0.01,
+      "weights_including_bias": [
+        0.4417774789751642,
+        0.21620550136874392,
+        0.3934277984299489
+      ],
+      "normalized_gains": [
+        0.0625,
+        0.875
+      ],
+      "materialized_gains": {
+        "u_E": 0.0625,
+        "u_N": 0.875,
+        "g_E": 0.022277061023867898,
+        "g_N": 0.46516245767829745,
+        "q_materialized_float_diagnostic": 0.703125
+      },
+      "contraction": {
+        "q_materialized_exact_binary": "0.703125000000000050088888280060093088039485810847212952508847899563517930005539301433075542588289665046482183483679854683",
+        "q_bar": 0.703125,
+        "q_safe": 0.7031250000000001
+      },
+      "active_constraints": [
+        0,
+        2
+      ],
+      "objective": 5.38257353814037,
+      "maximum_cost_target_error": "0.864628461518592315401898719716991083146209736366357134825326896104885114584872549446276422126617659695628795508613028345",
+      "maximum_physical_target_error": "0.379015028278892792756276527569403241559489008224028199328400943023661865907305246443606128270279633667596769846163649868",
+      "maximum_common_cost_bound": "3.36080419007922690786516838352602466596743299152570121468625856417224380978298589863427243209936554419952517293608420515",
+      "maximum_physical_bound": "24.3804994467691653424844993113881078050782941393188470313933513100478135258260042591195496907601759070438867111801455083",
+      "maximum_numerical_root_error_normalized": "1.57710509486050580549720354662055156081341489492693618781499318528416327601445589505243600835629523184381528109804318072E-16",
+      "fixed_point_count": 6,
+      "status": "passed"
+    },
+    {
+      "name": "mixed_internal_thresholds/lambda=0.25",
+      "lambda": 0.25,
+      "weights_including_bias": [
+        0.36678819702060184,
+        0.17463652636014534,
+        0.04372004855280126
+      ],
+      "normalized_gains": [
+        0.0625,
+        0.5219924516478843
+      ],
+      "materialized_gains": {
+        "u_E": 0.0625,
+        "u_N": 0.5219924516478843,
+        "g_E": 0.022277061023867898,
+        "g_N": 0.2774986190834854,
+        "q_materialized_float_diagnostic": 0.43836933873591327
+      },
+      "contraction": {
+        "q_materialized_exact_binary": "0.438369338735913266454302546766778220529079766633831182247071081311707237482647626774222146697771915873631052824546281907",
+        "q_bar": 0.703125,
+        "q_safe": 0.7031250000000001
+      },
+      "active_constraints": [
+        0
+      ],
+      "objective": 5.488473127579665,
+      "maximum_cost_target_error": "0.855342353822149091088855545383120672227020283241357134825326896104885114584872549446276422126617659695628795508613028345",
+      "maximum_physical_target_error": "0.374905411128018691912482815013041089459879633224028199328400943023661865907305246443606128270279633667596769846163649868",
+      "maximum_common_cost_bound": "3.3441615455674700935989955305037729755110158646761961747384641403071503748921777914775628830587468961520811640502888657",
+      "maximum_physical_bound": "24.259767633083196860239929065525374931775408729307253994371730472464669685199558402395440282270055281850302063574018273",
+      "maximum_numerical_root_error_normalized": "2.42619614133487578380932104142248643324332984343917604492919465080891664726429484906348029601124890565559277208693538249E-16",
+      "fixed_point_count": 6,
+      "status": "passed"
+    }
+  ],
+  "costs": {
+    "qualification_wall_seconds": 2.0934490700019524,
+    "qualification_process_cpu_seconds": 2.0871946329999997,
+    "enclosing_wall_seconds": 2.3443625020008767,
+    "child_user_cpu_seconds": 2.161449,
+    "child_system_cpu_seconds": 0.174638,
+    "all_12_qp_candidate": {
+      "wall_seconds": 0.008031478002521908,
+      "process_cpu_seconds": 0.008043233999999844,
+      "large_cholesky_attempts": 12,
+      "large_cholesky_completed": 12,
+      "edge_minimizations": 36,
+      "backward_calls": 0
+    },
+    "actual_four_edit_qp_wall_seconds": 0.0024728810021770187,
+    "all_qp_80_110_oracle_wall_seconds": 0.17389580700182705,
+    "target_construction_wall_seconds": 0.008048834999499377,
+    "actual_24_fixed_points": {
+      "wall_seconds": 0.11523751599816023,
+      "process_cpu_seconds": 0.11538397199999895
+    },
+    "independent_24_fixed_points": {
+      "wall_seconds": 1.208145529999456,
+      "process_cpu_seconds": 1.2053039360000004
+    },
+    "candidate_initialization": {
+      "wall_seconds": 0.010403716998553136,
+      "process_cpu_seconds": 0.010327886000000008
+    },
+    "oracle_initialization": {
+      "wall_seconds": 0.0021118379991094116,
+      "process_cpu_seconds": 0.002112944000000061
+    },
+    "cost_note": "Component durations are nested inside qualification/enclosing totals and must not be added to those totals. No BP comparator or training-time speed claim."
+  },
+  "operation_receipt": {
+    "operations": {
+      "stationary_api_calls": 161,
+      "target_curve_calls": 12,
+      "target_state_calls": 12,
+      "controller_evaluations": 149,
+      "outer_root_solves": 24,
+      "backward_calls": 0
+    },
+    "inverse_cache_start": {
+      "hits": 0,
+      "misses": 0,
+      "maxsize": 256,
+      "currsize": 0
+    },
+    "inverse_cache_end": {
+      "hits": 76,
+      "misses": 85,
+      "maxsize": 256,
+      "currsize": 85
+    },
+    "inverse_cache_misses_delta": 85,
+    "inverse_cache_hits_delta": 76,
+    "scope": "Wrapper/API calls and unchanged inverse cache misses; not a count of every internal price primitive."
+  },
+  "oracle_operations": {
+    "state_evaluations": 4775,
+    "positive_equity_cache_misses": 6,
+    "controller_evaluations": 4775,
+    "fixed_point_bisections": 24,
+    "bisection_function_evaluations": 4727,
+    "backward_calls": 0
+  },
+  "backward_count_basis": "The frozen entrypoints have no backward API or optimizer and no autodiff framework was imported; finite solves/analytic forward sensitivities remain computational work.",
+  "versions": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "mpmath": "1.3.0"
+  },
+  "candidate_runs": 1,
+  "new_remote_jobs": 0,
+  "failure_history": {
+    "first_run_failed_checks": [],
+    "reruns": 0,
+    "gate_or_roster_changes_after_execution": false
+  },
+  "limitations": [
+    "Only the fixed financial shape, 3 linear coefficients including bias and 2 normalized gains per actual edit are exercised.",
+    "Internal thresholds are supplied; no task-label-to-target rule, retention or generalization result is established.",
+    "Positive ridge and constrained low-dimensional features leave substantial target error in mixed cases; passing numerical gates is not target interpolation.",
+    "The physical boundary error bound is conservative and can be much larger than the observed error.",
+    "The exact analytical controller is contractive; the floating composite map is not assumed globally contractive. Inverse, forward, gain/design and boundary discrepancies are accounted separately.",
+    "Raw finite gain logits are exported and checked, but an unfrozen Torch/network adapter is not exercised.",
+    "Zero backward calls are source/import based and do not mean zero forward, derivative, factorization or root-solving work.",
+    "Single small-case timings are not a speed comparison with BP or a large-model scaling claim.",
+    "U is a net regenerative value with external costs and can be negative; no universal nonnegative-call interpretation is established."
+  ],
+  "net_regenerative_value_semantics": {
+    "meaning": "U includes external intervention cost and regeneration; it is not asserted to be the original nonnegative equity call. Negative values are retained.",
+    "actual_returned_states": {
+      "count": 24,
+      "negative_count": 12,
+      "minimum": -4.313763393069078,
+      "maximum": 4.856599081386853
+    },
+    "actual_controller_trace_states": {
+      "count": 149,
+      "negative_count": 77,
+      "minimum": -4.987673566972547,
+      "maximum": 5.130139134427433
+    },
+    "actual_target_states": {
+      "count": 12,
+      "negative_count": 5,
+      "minimum": -4.331851731885591,
+      "maximum": 4.864404380604007
+    },
+    "independent_audit_saved_exact_states_range": [
+      -5.638728982672106,
+      5.664525148723904
+    ]
+  },
+  "independent_saved_data_audit": {
+    "passed": true,
+    "audit_sha256": "e61b9e7c7a28d5d796242948d5dd46b97c44a352bf93310cb917bf654cae684d",
+    "auditor_sha256": "66ff56b8d3814ce809fdcddbd3cc43a0babc70a5ae9d926e766b46472ba1ee88",
+    "review_sha256": "4b240bd7a44dca2c0a9e4006cf8354a9921c5614413ea98d5b3ce0dbbdb9b9a7",
+    "audit_receipt_sha256": "3f2cb55f8e6f796263c4d2f9ea35ffe2202de170da99edff59f400b57c47f577",
+    "source_count": 30,
+    "registered_gates_rebuilt": 1332,
+    "full_kkt_systems_rebuilt": 168,
+    "all_error_budget_fields_rebuilt": 912,
+    "numerical_controller_traces": 149,
+    "independent_bisection_trace_points": 4727,
+    "audit_wall_seconds": 0.1907294480006385,
+    "enclosing_wall_seconds": 0.2562074859997665,
+    "new_candidate_imports": 0,
+    "new_oracle_imports": 0,
+    "new_model_forwards": 0,
+    "new_root_solves": 0,
+    "attempts": 1,
+    "postprocessing_fixes_or_reruns": 0
+  }
+}

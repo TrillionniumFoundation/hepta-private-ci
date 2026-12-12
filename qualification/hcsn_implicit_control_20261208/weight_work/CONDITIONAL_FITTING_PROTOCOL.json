@@ -1,0 +1,34 @@
+{
+  "name": "conditional_hidden_controller_fitting_v1",
+  "seed": 20261208,
+  "training_sequences": 3,
+  "steps_each": 18,
+  "maximum_control_error_gate": 1e-06,
+  "maximum_optimizer_iterations": 200,
+  "requested_contraction_budget": 0.79,
+  "maximum_delta_l2": 10.0,
+  "discount": 0.3,
+  "dt": 0.025,
+  "control_limit": 30.0,
+  "initial_parameters": [
+    -4.0,
+    7.0,
+    -4.0,
+    0.1,
+    0.1
+  ],
+  "teacher_parameters": [
+    -5.0,
+    9.0,
+    -6.0,
+    0.6,
+    -0.8
+  ],
+  "data": "54 full probability laws, two-dimensional inputs and target internal controls, all methods identical",
+  "compiler_objective": "minimum Euclidean parameter change subject to exact target preactivation rows and gain diamond; trust gate",
+  "linear_gradient_objective": "mean square target-preactivation residual, exact design gradient, SVD coordinate preconditioner",
+  "implicit_gradient_objective": "mean square fixed-point control residual, exact implicit derivatives, same SVD coordinate preconditioner",
+  "preconditioner": "SVD of the shared target-control design, included in cost; no target solve used for optimizer initialization",
+  "evaluation": "same separate final root-based check for all methods; report success/failure, no speedup from a failure or timeout",
+  "limits": "conditional internal-target fitting only; original model family and features fixed; no end-to-end BP claim"
+}

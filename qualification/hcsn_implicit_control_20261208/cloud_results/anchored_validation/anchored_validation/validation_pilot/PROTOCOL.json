@@ -1,0 +1,68 @@
+{
+  "declaration": {
+    "schema": "hcsn.anchored-readout-validation-pilot.v1",
+    "purpose": "Test a coordinate-change repair of the reproduced SG optimization failure. This remains full-network BP and does not replace the QVI main research line.",
+    "seed": 85101,
+    "execution_order": [
+      "live_original",
+      "live_anchored",
+      "frozen_original",
+      "frozen_anchored"
+    ],
+    "data": "UCI PenDigits official training rows only; the packaged NPZ must contain exactly the train array. No official test rows or API are packaged.",
+    "split": "Stratified one-fifth validation with RNG seed 20261208851, sorted indices; fit 5999, validation 1495.",
+    "input": "8 spatial points, xy/50-1, first differences and position linspace(-1,1,8), each repeated twice; 16 internal steps at dt=.025, not measured physical time.",
+    "anchor": "xy=dxy=0; the same fixed 8-position linspace repeated twice; independent of samples and labels, no learned anchor.",
+    "initialization": "Original seed 85101 parameters. Per-pricing fit-only initial feature center and std with floor 1e-9 are computed once and shared by the pair. Anchored zeta is the exact coordinate transform of the original offset so the pair initially implements the same function.",
+    "trainable_parameters": {
+      "live": 206,
+      "frozen": 198
+    },
+    "frozen_mask": "Exclude the inactive initial_control group, as in the sealed original protocol.",
+    "optimizer": {
+      "name": "Adam",
+      "learning_rate": 0.01,
+      "beta1": 0.9,
+      "beta2": 0.999,
+      "epsilon": 1e-08,
+      "global_gradient_clip": 5.0
+    },
+    "epochs": 5,
+    "batch_size": 256,
+    "optimizer_steps_per_arm": 120,
+    "batch_order": "Independent RNG initialization to seed+1000000 for every arm, giving identical minibatches.",
+    "selection": "Lowest validation CE at epochs 0,1,2,3,4,5; first tie. Keep every epoch, final weights and selected weights. No hyperparameter selection or extension of this run.",
+    "numerical_gate": "The original FP64 law mass tolerance 1e-9 and minimum-state tolerance -1e-13 remain unchanged; reject nonfinite gradients.",
+    "timing": "Rerun all four candidates under this protocol. Separate shared data/calibration work, anchored offset conversion, paired initial-function validation preflight, fitting+validation and final train evaluation. Existing 40-epoch timings are not a baseline.",
+    "qualification": "Require success from the exact current source-bound synthetic qualification before running any fit step.",
+    "claim_limit": "Validation-only mechanism repair, one seed and five epochs; no held-out score, general superiority, FP32 qualification or no-BP claim."
+  },
+  "data_preparation_seconds": 0.04310194499998943,
+  "source_sha256": {
+    "model.py": "cd222e98830ac21950038b779b354119bf93e62323460ee18f87c26470dc3515",
+    "kernel.py": "f3f7273a5d9917732ed9f4cbb790f0c54d9792cb3270129dce89794feeaa475c",
+    "sealed_classifier.py": "568b7388f4bae3d5141db8d61df0df8cf7a622d5adfd2f25ba83337f2d63be7d",
+    "extended_oracle.py": "01a60d9f2686ea80832eeb8eff8b9e28c5f2b607fb58a1a07037ad858b71afc4",
+    "qualify.py": "6bb4ce27d8528356e1ffec321a3cbea4b1cced89e1814928113c06257512c0d1",
+    "QUALIFICATION_PROTOCOL.json": "a13de3c840334907d6b59619668f7d668b01d776210867becd20beefba966fc5",
+    "train_validation.py": "3eb735980c9b7e8424f43cf6b42bad0ddabc340a9b7b475db875b092decd008a",
+    "TRAINING_PROTOCOL.json": "78d172826a8599ab194b968676aeac4f50576c5df0f5ecae6919d6625923be64",
+    "upstream/varpro_pilot/source/model.py": "b647e64307c545197bc5ce32c0d48fce6e2df900aacb5b7f23e296a1a3b0c353",
+    "upstream/varpro_pilot/source/geometry.npz": "ef269b1af65d381b9471a59d25712c07478d3bc70ab553ef46c34c8fbe0af1a7",
+    "DATA_PROVENANCE.json": "aac62b067fdaeb09b0cdcfd5c7d0c54fa4833f2468ba48061326fa65a2a522e0",
+    "data/pendigits_train_only.npz": "f2fa113df27bcb7b79f8131e0477b7560b5d44c6788aeccd9bbe92bcb9e47160"
+  },
+  "data_sha256": "f2fa113df27bcb7b79f8131e0477b7560b5d44c6788aeccd9bbe92bcb9e47160",
+  "qualification_sha256": "35e4d4e1cc8e8857072eb517459bdd647fc8002a8dd1908a68bb7530f5faaeaf",
+  "runtime": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "threads": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  }
+}

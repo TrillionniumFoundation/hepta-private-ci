@@ -1216,7 +1216,10 @@ impl Session {
             return None;
         }
         let active_turn = self.active_turn.lock().await;
-        if active_turn.is_some() {
+        if active_turn.is_some()
+            || self.shutdown_started()
+            || self.has_pending_task_terminalization()
+        {
             return None;
         }
         let epoch = self.turn_epoch.load(Ordering::Acquire);
@@ -1231,6 +1234,17 @@ impl Session {
                     && candidate.persistence_failure_generation == persistence_failure_generation
             })
             .map(|candidate| candidate.epoch)
+    }
+
+    /// Allow an RPC following the recoverable interruption event to wait for
+    /// that terminalizer's durability fence, without sampling a later epoch.
+    pub(crate) async fn recovery_epoch_after_interruption(&self, turn_id: &str) -> Option<u64> {
+        let epoch = self.turn_epoch.load(Ordering::Acquire);
+        self.wait_for_interrupted_recovery_fence(turn_id, epoch)
+            .await?;
+        self.recovery_epoch_if_idle(turn_id)
+            .await
+            .filter(|current| *current == epoch)
     }
 
     /// Durably consumes recovery authority before a different task, rollback,

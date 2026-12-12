@@ -1,0 +1,160 @@
+--- original/check.py
++++ recovery/check_recovery_v1.py
+@@ -1,4 +1,4 @@
+-"""Independent stored-evidence checker for the frozen 19-head/two-old-graph run.
++"""Checker-only recovery using the same saved 19-head/two-old-graph observations.
+ No neural arithmetic, graph producer, optimizer, policy DP, or random operation.
+ """
+ import sys
+@@ -226,6 +226,57 @@
+     expected |= {f"models/{i:02}/{name}" for i in range(19) for name in ("Q3.f64le","ACTIONS.u8","VALUES.hndyad01")}
+     need(set(result) == expected, "all and only fixed binary artifacts")
+     return result
++
++def prior_reference_actions(stored, binary_raw, expected_q, old_scores, masks, n,
++                            world, model_spec, files, result):
++    """Audit an explicitly pinned historical serialization defect, never infer
++    expected policy from the new native output. All old Q/JSON policies are
++    checked against the original mask and original fixed terminal score words.
++    """
++    actions = stored["actions"]
++    binary = [x[0] for x in struct.iter_unpack("<q", binary_raw)]
++    qrows = words(expected_q, 3)
++    need(type(actions) is list and len(actions) == len(binary) == len(qrows) == len(masks) == len(old_scores) == n,
++         "complete old reference extents")
++    need(all(type(a) is int and 0 <= a < 6 for a in actions), "original JSON actions are exact integer indices")
++    need(stored["Q_words"]["sha256"] == files["Q3_WORDS.f64le"]["sha256"] and
++         stored["Q_words"]["bytes"] == files["Q3_WORDS.f64le"]["bytes"], "original JSON Q-file identity")
++    expected = [first_argmax([s[0], *q, s[4], s[5]], mask)
++                for q, s, mask in zip(qrows, old_scores, masks)]
++    need(actions == expected, "old JSON policy versus original old-Q legal first-index argmax")
++    model_id = model_spec["id"]
++    key = (world, model_id)
++    whitelist = {(v["world"],v["model_id"]):v for v in result["legacy_projection_whitelist"]}
++    mismatches = sum(a != b for a, b in zip(actions, binary))
++    if key in whitelist:
++        spec = whitelist[key]
++        need(spec["model_sha256"] == model_spec["file"]["sha256"] and
++             spec["original_files"] == files, "only exact frozen legacy reference artifacts may use the erratum")
++        variant = model_id.rsplit("___", 1)[1]
++        need(variant in ("COMMON_ONLY", "CONTRAST_ONLY") and stored["id"] == model_id and
++             stored["variant"] == variant, "original projection identity")
++        writer_words = []
++        for action, mask in zip(actions, masks):
++            legal = [a for a in (1, 2, 3) if mask & (1 << a)]
++            writer_words.append(legal[-1] if legal else action)
++        need(binary == writer_words, "retained corrupted binary must exactly match original loop-variable shadow rule")
++        need(mismatches == spec["binary_vs_JSON_different_words"], "complete prediagnosed contamination count")
++        result["legacy_projection_groups_checked"] += 1
++        result["retained_corrupted_binary_action_words"] += mismatches
++    else:
++        need(model_id.endswith("___FULL") and binary == actions, "non-whitelisted references must have ordinary binary/JSON parity")
++        result["ordinary_full_reference_groups_checked"] += 1
++    result["old_Q_only_argmax_rows_checked"] += n
++    result["reference_serialization_diagnostics"].append({
++        "world":world,"model_id":model_id,"states":n,
++        "legacy_defect_explicitly_verified":key in whitelist,
++        "retained_original_binary":files["ACTIONS.i64le"],
++        "original_JSON":files["VALUES_PRIVATE.json.gz"],
++        "binary_vs_JSON_different_words":mismatches,
++        "original_JSON_vs_old_Q_mask_argmax_equal":True,
++        "new_native_output_used_as_reference":False,
++    })
++    return actions
+ 
+ def check_normal(protocol, inputs, input_root, driver_root, world_spec, world_index, codec, keep_record, result):
+     name,n,old_index = WORLDS[world_index]
+@@ -293,11 +344,12 @@
+         else:
+             ref = refs[model_id]; files = ref["files"]
+             expected_q = pinned(input_root,files["Q3_WORDS.f64le"])
+-            expected_actions = [x[0] for x in struct.iter_unpack("<q",pinned(input_root,files["ACTIONS.i64le"]))]
++            original_action_binary = pinned(input_root,files["ACTIONS.i64le"])
+             stored = parse(gzip.decompress(pinned(input_root,files["VALUES_PRIVATE.json.gz"])))
+             previous = parse(pinned(input_root,files["WORLD_RESULT.json"]))
+             need(stored["world"] == name and stored["model"]["sha256"] == model_spec["file"]["sha256"], "prior exact result model/world identity")
+-            need(stored["actions"] == expected_actions, "prior stored full actions identity")
++            expected_actions = prior_reference_actions(stored, original_action_binary, expected_q,
++                                                       old_scores, masks, n, name, model_spec, files, result)
+             values = [frac(x) for x in stored["values"]]
+             gross = frac(stored["gross"][initial]);fees = frac(stored["fees"][initial])
+             need(all(frac(g)-frac(c) == v for g,c,v in zip(stored["gross"],stored["fees"],values)), "prior all-state G-C identity")
+@@ -309,6 +361,7 @@
+         decoded = codec.decode_values(packet,n)
+         need(decoded == values and codec.encode_values(values) == packet, "lossless exact vector parity and canonical byte roundtrip")
+         qrows = words(qraw,3)
++        need(len(qrows) == n, "complete native Q rows")
+         trace_parts = []
+         for q,oldq,score,mask,action in zip(qrows,old_logits,old_scores,masks,acts):
+             scores = [score[0],*q,score[4],score[5]]
+@@ -328,7 +381,7 @@
+         need(native["gross_minus_fees_equals_root_value_exact"] is True and native["terminal_outputs_and_terminal_policy_byte_equal"] is True and native["model_selected_or_replaced_by_reference_gate"] is False, "observation scope")
+         for a,counts in zip(acts,edges):
+             if 1 <= a <= 3:selected_edges += counts[a-1]
+-        verified.append({"id":model_id,"Q_actions_all_exact_values_byte_parity":True,
++        verified.append({"id":model_id,"Q_original_JSON_policy_all_exact_values_parity":True,
+                          "root_G_C_exact_parity":True,"all_state_signs":signs,"action_changes":flips})
+         result["complete_models_checked"] += 1
+         result["exact_values_compared"] += n
+@@ -382,9 +435,16 @@
+     return {"bytes":len(raw),"sha256":sha(raw)}
+ 
+ def main():
+-    need(len(sys.argv) == 7, "check PROTOCOL EXPECTED_PROTOCOL_SHA INPUTS DRIVER_OUT ELF OUTPUT_NEW")
++    need(len(sys.argv) == 9, "check ORIGINAL_PROTOCOL SHA INPUTS SAVED_DRIVER_OUT SAVED_ELF OUTPUT_NEW RECOVERY_PROTOCOL SHA")
++    rp=Path(sys.argv[7]); rr=regular(rp); need(sha(rr) == sys.argv[8], "frozen checker-only recovery protocol")
++    recovery=parse(rr)
++    need(recovery["status"] == "FROZEN_AFTER_PARENT_REVIEW" and recovery["checker_only_execution_authorized"] is True,
++         "explicit checker-only authorization")
++    need(recovery["new_build_NN_Q_DP_optimizer_seed_calls"] == 0, "read-only checker recovery scope")
+     pp=Path(sys.argv[1]); pr=regular(pp);need(sha(pr) == sys.argv[2],"frozen protocol hash")
+     protocol=parse(pr);need(protocol["status"] == "FROZEN_AFTER_PARENT_REVIEW","frozen status")
++    need(recovery["original_protocol"]["bytes"] == len(pr) and recovery["original_protocol"]["sha256"] == sha(pr),
++         "unchanged original driver authority")
+     ip=Path(sys.argv[3]); ir=regular(ip)
+     need(len(ir) == protocol["prepared_inputs_manifest"]["bytes"] and sha(ir) == protocol["prepared_inputs_manifest"]["sha256"],"input manifest binding")
+     inputs=parse(ir);input_root=ip.parent
+@@ -392,11 +452,27 @@
+     result={"schema":1,"status":"FAILED_RETAINED","complete":False,"protocol_sha256":sha(pr),
+             "inputs_sha256":sha(ir),"complete_models_checked":0,"exact_values_compared":0,
+             "q_words_compared":0,"new_neural_arithmetic_DP_optimizer_seed_calls":0,
+-            "CPU_is_checker_only_whole_owner_cost_required":True}
++            "CPU_is_checker_only_whole_owner_cost_required":True,
++            "recovery_protocol_sha256":sha(rr),
++            "original_failed_owner_is_not_reclassified":True,
++            "legacy_projection_whitelist":recovery["projection_action_errata"],
++            "legacy_projection_groups_checked":0,"ordinary_full_reference_groups_checked":0,
++            "retained_corrupted_binary_action_words":0,"old_Q_only_argmax_rows_checked":0,
++            "reference_serialization_diagnostics":[]}
+     failure=None
+     try:
+         self_raw=regular(Path(__file__).resolve())
+-        need(sha(self_raw) == protocol["checker_source_sha256"],"exact checker source pin")
++        need(sha(self_raw) == recovery["checker_source"]["sha256"] and len(self_raw) == recovery["checker_source"]["bytes"],
++             "exact newly authorized checker source")
++        old_checker=pinned(pp.parent,recovery["old_checker_source"])
++        need(sha(old_checker) == protocol["checker_source_sha256"], "original failed checker identity retained")
++        writer=pinned(rp.parent,recovery["original_projection_writer"])
++        writer_protocol=parse(pinned(rp.parent,recovery["original_projection_writer_protocol"]))
++        need(writer_protocol["sources"]["program"]["sha256"] == sha(writer) and
++             writer_protocol["sources"]["program"]["bytes"] == len(writer), "original defective producer provenance")
++        need(len(result["legacy_projection_whitelist"]) == 24 and
++             len({(v["world"],v["model_id"]) for v in result["legacy_projection_whitelist"]}) == 24,
++             "exact twenty-four predeclared legacy artifacts")
+         codec_path=rel(pp.parent,protocol["codec_source"]["path"])
+         codec_raw=regular(codec_path)
+         need(len(codec_raw) == protocol["codec_source"]["bytes"] and sha(codec_raw) == protocol["codec_source"]["sha256"],"original codec source pin")
+@@ -417,8 +493,11 @@
+             result["worlds"].append(check_normal(protocol,inputs,input_root,driver_root,world,index,codec,keep_record,result))
+         result["negative_controls"]=check_negatives(driver_root,protocol["expected_numeric_profile"])
+         need(result["complete_models_checked"] == 38 and result["exact_values_compared"] == 10887 and result["q_words_compared"] == 32661,"complete fixed comparison counts")
+-        need(regular(pp) == pr and regular(ip) == ir,"frozen identities unchanged")
+-        result["status"]="PASS_ALL38_OLD_REFERENCE_PARITIES_AND_FIXED_CONTROLS"
++        need(result["legacy_projection_groups_checked"] == 24 and result["ordinary_full_reference_groups_checked"] == 12 and
++             result["retained_corrupted_binary_action_words"] == 2976 and result["old_Q_only_argmax_rows_checked"] == 10314,
++             "complete old-reference erratum and argmax audit counts")
++        need(regular(pp) == pr and regular(ip) == ir and regular(rp) == rr,"frozen identities unchanged")
++        result["status"]="PASS_ALL38_ORIGINAL_Q_JSON_POLICY_EXACT_VALUES_AND_CONTROLS"
+         result["complete"]=True
+     except BaseException:
+         failure=traceback.format_exc();result["failure"]=failure
