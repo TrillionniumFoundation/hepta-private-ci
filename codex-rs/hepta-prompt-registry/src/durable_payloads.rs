@@ -17,6 +17,8 @@ use serde::Serialize;
 
 use super::Access;
 use super::DurableRegistryError;
+use super::LEGACY_RELATION_STORE_SCHEMA;
+use super::STORE_SCHEMA;
 use super::StoredPayload;
 use super::StoredV2;
 use super::map_precommit_io;
@@ -39,18 +41,42 @@ pub(super) struct PayloadReference {
     digest: [u8; 32],
 }
 
+#[derive(Clone, Copy, Default, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub(super) enum PayloadSlot {
+    #[default]
+    Primary,
+    Alternate,
+}
+
+impl PayloadSlot {
+    fn file_name(self) -> &'static str {
+        match self {
+            Self::Primary => FILE_NAME,
+            Self::Alternate => "registry.payloads.alternate",
+        }
+    }
+}
+
 #[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
-pub(super) struct StoredV3 {
+pub(super) struct StoredManifest {
     pub schema: u32,
-    // Existing V2 semantic image, hydrated before its unchanged restore checks.
-    // Embedded payloads must be empty; there is only one physical payload copy.
+    // Validate the semantic image before trimming any unselected payload tail.
     pub state: StoredV2,
     pub payload_references: Vec<PayloadReference>,
+    #[serde(
+        default,
+        deserialize_with = "super::deserialize_present",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub payload_slot: Option<PayloadSlot>,
 }
 
 #[derive(Clone)]
 pub(super) struct PayloadState {
+    // A selected slot is retained when reopening an older V5 manifest.
+    manifest_slot: Option<PayloadSlot>,
     references: BTreeMap<String, PayloadReference>,
     committed_end: u64,
     initialized: bool,
@@ -59,6 +85,7 @@ pub(super) struct PayloadState {
 impl Default for PayloadState {
     fn default() -> Self {
         Self {
+            manifest_slot: None,
             references: BTreeMap::new(),
             committed_end: MAGIC.len() as u64,
             initialized: false,
@@ -71,26 +98,39 @@ impl PayloadState {
         self.initialized
     }
 
+    pub fn manifest_slot(&self) -> Option<PayloadSlot> {
+        self.manifest_slot
+    }
+
+    fn file_name(&self) -> &'static str {
+        self.manifest_slot.unwrap_or_default().file_name()
+    }
+
     pub fn references(&self) -> Vec<PayloadReference> {
         self.references.values().cloned().collect()
     }
 
     pub fn hydrate(
         directory: &File,
-        mut stored: StoredV3,
+        mut stored: StoredManifest,
         maximum_records: usize,
     ) -> Result<(Self, StoredV2), DurableRegistryError> {
-        if stored.schema != 3 || !stored.state.payloads.is_empty() {
+        match (stored.schema, stored.state.schema, stored.payload_slot) {
+            (3 | 4, STORE_SCHEMA, None) => {}
+            (4, LEGACY_RELATION_STORE_SCHEMA, None)
+            | (5, LEGACY_RELATION_STORE_SCHEMA, Some(_))
+                if stored.state.relations.is_some() =>
+            {
+                stored.state.schema = STORE_SCHEMA;
+            }
+            _ => return Err(DurableRegistryError::Corrupt),
+        }
+        if !stored.state.payloads.is_empty()
+            || stored.payload_references.len() > stored.state.realizations.len()
+        {
             return Err(DurableRegistryError::Corrupt);
         }
-        let (_, configured_maximum) = validate_stored_v2_header(&stored.state, maximum_records)?;
-        let realization_count = stored.state.realizations.len();
-        if stored.state.factors.len().saturating_add(realization_count) > configured_maximum {
-            return Err(DurableRegistryError::CapacityExceeded);
-        }
-        if stored.payload_references.len() > realization_count {
-            return Err(DurableRegistryError::Corrupt);
-        }
+        validate_stored_v2_header(&stored.state, maximum_records)?;
         let mut ordered = stored.payload_references;
         ordered.sort_by_key(|reference| reference.offset);
         let mut committed_end = MAGIC.len() as u64;
@@ -110,7 +150,8 @@ impl PayloadState {
                 .ok_or(DurableRegistryError::Corrupt)?;
             references.insert(reference.realization_id.clone(), reference);
         }
-        let mut file = open_private(directory, FILE_NAME, Access::Read)?;
+        let name = stored.payload_slot.unwrap_or_default().file_name();
+        let mut file = open_private(directory, name, Access::Read)?;
         require_header(&mut file)?;
         if file.metadata().map_err(map_precommit_io)?.len() < committed_end {
             return Err(DurableRegistryError::Corrupt);
@@ -131,6 +172,7 @@ impl PayloadState {
         }
         Ok((
             Self {
+                manifest_slot: stored.payload_slot,
                 references,
                 committed_end,
                 initialized: true,
@@ -143,7 +185,7 @@ impl PayloadState {
     /// The selected manifest already proves the prefix; shortening that prefix
     /// is never recovery. No committed record or revoked payload is collected.
     pub fn discard_unselected_tail(&self, directory: &File) -> Result<(), DurableRegistryError> {
-        let file = open_private(directory, FILE_NAME, Access::Create)?;
+        let file = open_private(directory, self.file_name(), Access::Create)?;
         let length = file.metadata().map_err(map_precommit_io)?.len();
         if length < self.committed_end {
             return Err(DurableRegistryError::Corrupt);
@@ -208,14 +250,14 @@ impl PayloadState {
         directory: &File,
     ) -> Result<(), DurableRegistryError> {
         if self.initialized && successor.committed_end == self.committed_end {
-            let mut file = open_private(directory, FILE_NAME, Access::Read)?;
+            let mut file = open_private(directory, self.file_name(), Access::Read)?;
             require_header(&mut file)?;
             if file.metadata().map_err(map_precommit_io)?.len() < self.committed_end {
                 return Err(DurableRegistryError::Corrupt);
             }
             return Ok(());
         }
-        let mut file = open_private(directory, FILE_NAME, Access::Create)?;
+        let mut file = open_private(directory, self.file_name(), Access::Create)?;
         if self.initialized {
             require_header(&mut file)?;
             if file.metadata().map_err(map_precommit_io)?.len() < self.committed_end {
