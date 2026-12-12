@@ -436,3 +436,13 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 #[cfg(test)]
 #[path = "lib_tests.rs"]
 mod tests;
+
+mod sparse_memory_hold;
+pub use sparse_memory_hold::SPARSE_MEMORY_HOLD_PROFILE_V1;
+pub use sparse_memory_hold::SPARSE_MEMORY_PACKET_BYTES_V1;
+pub use sparse_memory_hold::SparseMemoryErrorV1;
+pub use sparse_memory_hold::SparseMemoryFrameV1;
+pub use sparse_memory_hold::SparseMemoryObservationV1;
+pub use sparse_memory_hold::SparseMemoryPolicyV1;
+pub use sparse_memory_hold::SparseMemoryReceiverV1;
+pub use sparse_memory_hold::SparseMemorySourceV1;
