@@ -288,6 +288,11 @@ impl AgentdState {
                     &query,
                     limit,
                     self.cognitive_ranker.get(),
+                    self.cognitive_retrieval_mode
+                        .get()
+                        .copied()
+                        .unwrap_or(crate::CognitiveRetrievalMode::Compatibility)
+                        .application(request_id),
                     self.cognitive_retrieval_context.get(),
                     self.cognitive_retrieval_learning.get(),
                     Some(request_id),

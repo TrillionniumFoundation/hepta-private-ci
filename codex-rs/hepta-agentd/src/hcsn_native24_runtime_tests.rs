@@ -25,7 +25,7 @@ fn unpublished_proposal(fixture: &Fixture) -> HcsnNative24LoadV1 {
         .path()
         .join("unpublished-native24-negative.bin");
     std::fs::write(&bytes, []).expect("isolated empty files");
-    let generation = Generation::new(1).expect("generation");
+    let generation = Generation::new(/*value*/ 1).expect("generation");
     let manifest = artifacts::LearningArtifactManifestV2 {
         artifact_id: id("native24-unpublished-negative"),
         kind: artifacts::ArtifactKind::Model,

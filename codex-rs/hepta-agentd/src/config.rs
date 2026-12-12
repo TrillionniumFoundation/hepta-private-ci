@@ -37,13 +37,48 @@ pub struct AgentdIdentity {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum CognitiveRetrievalMode {
     Compatibility,
+    Shadow,
+    Canary,
     HnmfRequired,
 }
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(crate) enum CognitiveRetrievalApplication {
+    Compatibility,
+    ObserveOnly,
+    Apply,
+}
+
+/// Deterministic request-ID routing; this is not randomized experiment allocation.
+pub const COGNITIVE_RETRIEVAL_CANARY_DENOMINATOR: u64 = 16;
 
 impl CognitiveRetrievalMode {
     #[must_use]
     pub const fn requires_current_context(self) -> bool {
-        matches!(self, Self::HnmfRequired)
+        !matches!(self, Self::Compatibility)
+    }
+
+    #[must_use]
+    pub(crate) const fn application(self, request_id: u64) -> CognitiveRetrievalApplication {
+        match self {
+            Self::Compatibility => CognitiveRetrievalApplication::Compatibility,
+            Self::Shadow => CognitiveRetrievalApplication::ObserveOnly,
+            Self::Canary => {
+                if request_id.is_multiple_of(COGNITIVE_RETRIEVAL_CANARY_DENOMINATOR) {
+                    CognitiveRetrievalApplication::Apply
+                } else {
+                    CognitiveRetrievalApplication::ObserveOnly
+                }
+            }
+            Self::HnmfRequired => CognitiveRetrievalApplication::Apply,
+        }
+    }
+}
+
+impl CognitiveRetrievalApplication {
+    #[must_use]
+    pub(crate) const fn applies_selection(self) -> bool {
+        matches!(self, Self::Apply)
     }
 }
 
@@ -60,9 +95,11 @@ fn parse_cognitive_retrieval_mode(
     })?;
     match value.as_str() {
         "compatibility" => Ok(CognitiveRetrievalMode::Compatibility),
-        "hnmf-required" => Ok(CognitiveRetrievalMode::HnmfRequired),
+        "shadow" => Ok(CognitiveRetrievalMode::Shadow),
+        "canary" => Ok(CognitiveRetrievalMode::Canary),
+        "required" | "hnmf-required" => Ok(CognitiveRetrievalMode::HnmfRequired),
         _ => Err(AgentdError::Invalid(format!(
-            "{HEPTA_COGNITIVE_RETRIEVAL_MODE_ENV} must be compatibility or hnmf-required"
+            "{HEPTA_COGNITIVE_RETRIEVAL_MODE_ENV} must be compatibility, shadow, canary, required or hnmf-required"
         ))),
     }
 }
@@ -408,9 +445,11 @@ impl AgentdConfig {
         self.production_writer_host.clone()
     }
 
-    /// Select the retrieval product profile explicitly. Compatibility preserves
-    /// the legacy owner-ranked path. HnmfRequired forbids startup without a
-    /// current authenticated retrieval context and never silently falls back.
+    /// Select a startup retrieval profile. Compatibility keeps owner-ranked
+    /// delivery; Shadow evaluates HNMF without applying its selection; Canary
+    /// applies it to request IDs divisible by 16. HnmfRequired always applies it.
+    /// Every non-compatibility mode requires an authenticated current context
+    /// and fails closed instead of silently falling back.
     pub fn with_cognitive_retrieval_mode(mut self, mode: CognitiveRetrievalMode) -> Self {
         self.cognitive_retrieval_mode = mode;
         self
