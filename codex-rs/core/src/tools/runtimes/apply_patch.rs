@@ -31,6 +31,7 @@ use codex_sandboxing::is_likely_executor_managed_sandbox_denied;
 use codex_sandboxing::policy_transforms::effective_permission_profile;
 use codex_sandboxing::record_filesystem_sandbox_violation;
 use codex_utils_path_uri::PathUri;
+use std::io;
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Instant;
@@ -196,13 +197,23 @@ impl ToolRuntime<ApplyPatchRequest, ApplyPatchRuntimeOutput> for ApplyPatchRunti
         .await;
         let stdout = String::from_utf8_lossy(&stdout).into_owned();
         let stderr = String::from_utf8_lossy(&stderr).into_owned();
-        let failed = result.is_err();
-        let exit_code = if failed { 1 } else { 0 };
-        let delta = match result {
-            Ok(delta) => delta,
-            Err(failure) => failure.into_parts().1,
+        let (failure, delta) = match result {
+            Ok(delta) => (None, delta),
+            Err(failure) => {
+                let (error, delta) = failure.into_parts();
+                (Some(error), delta)
+            }
         };
         self.committed_delta.append(delta);
+        if let Some(error) = &failure
+            && error.io_error_kind() == Some(io::ErrorKind::Unsupported)
+        {
+            return Err(ToolError::Codex(CodexErr::UnsupportedOperation(
+                error.to_string(),
+            )));
+        }
+        let failed = failure.is_some();
+        let exit_code = i32::from(failed);
         let output = ExecToolCallOutput {
             exit_code,
             stdout: StreamOutput::new(stdout.clone()),
