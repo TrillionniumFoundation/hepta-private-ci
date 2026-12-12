@@ -77,36 +77,51 @@ impl DestinationDedupeStore {
             .begin_with("BEGIN IMMEDIATE")
             .await
             .map_err(sqlx_error)?;
-        if let Some(row) = sqlx::query(
-            "SELECT destination, scope_id, operation_id, semantic_digest, payload_digest,
+        let admission: Result<Option<DestinationApplyReceipt>, DurableOperationError> = async {
+            if let Some(row) = sqlx::query(
+                "SELECT destination, scope_id, operation_id, semantic_digest, payload_digest,
                     outcome_digest, applied_at_ms
              FROM destination_operation_dedupe
              WHERE destination = ? AND scope_id = ? AND operation_id = ?",
-        )
-        .bind(identity.destination.as_str())
-        .bind(identity.scope_id.as_str())
-        .bind(identity.operation_id.as_str())
-        .fetch_optional(&mut *tx)
-        .await
-        .map_err(sqlx_error)?
-        {
-            let receipt = decode_receipt(&row)?;
-            if receipt.semantic_digest != semantic_digest
-                || receipt.identity.payload_digest != identity.payload_digest
+            )
+            .bind(identity.destination.as_str())
+            .bind(identity.scope_id.as_str())
+            .bind(identity.operation_id.as_str())
+            .fetch_optional(&mut *tx)
+            .await
+            .map_err(sqlx_error)?
             {
-                return Err(DurableOperationError::Conflict(
-                    identity.operation_id.clone(),
-                ));
+                let receipt = decode_receipt(&row)?;
+                if receipt.semantic_digest != semantic_digest
+                    || receipt.identity.payload_digest != identity.payload_digest
+                {
+                    return Err(DurableOperationError::Conflict(
+                        identity.operation_id.clone(),
+                    ));
+                }
+                return Ok(Some(receipt));
             }
+            let count: i64 =
+                sqlx::query_scalar("SELECT COUNT(*) FROM destination_operation_dedupe")
+                    .fetch_one(&mut *tx)
+                    .await
+                    .map_err(sqlx_error)?;
+            if count >= MAX_DURABLE_PENDING_OPERATIONS {
+                return Err(DurableOperationError::Capacity);
+            }
+            Ok(None)
+        }
+        .await;
+        let receipt = match admission {
+            Ok(receipt) => receipt,
+            Err(error) => {
+                tx.rollback().await.map_err(sqlx_error)?;
+                return Err(error);
+            }
+        };
+        if let Some(receipt) = receipt {
             tx.commit().await.map_err(sqlx_error)?;
             return Ok(DestinationApplyStart::AlreadyApplied(receipt));
-        }
-        let count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM destination_operation_dedupe")
-            .fetch_one(&mut *tx)
-            .await
-            .map_err(sqlx_error)?;
-        if count >= MAX_DURABLE_PENDING_OPERATIONS {
-            return Err(DurableOperationError::Capacity);
         }
         Ok(DestinationApplyStart::Apply(DestinationApplyTransaction {
             tx: Some(tx),
