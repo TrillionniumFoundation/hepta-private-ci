@@ -1,0 +1,52 @@
+{
+  "output": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2432fcc30-e37d-bb81\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b227374616765223a2022736f757263655f616e645f706c616e5f706572736973746564222c2022706c616e5f736861323536223a202266366566616662373834336265353866633365396633636233313438363531383965316535343230306237646166336130376539353233623230643337666332222c2022706964223a20333532353833397d0a7b2270726f67726573735f726573706f6e736573223a2036342c2022656c61707365645f7365636f6e6473223a20312e333533323139353036303339373439387d0a7b2270726f67726573735f726573706f6e736573223a203132382c2022656c61707365645f7365636f6e6473223a20332e3239363137393031343032353235367d0a7b2270726f67726573735f726573706f6e736573223a203139322c2022656c61707365645f7365636f6e6473223a20352e3030343438323832343030363131387d0a7b2270726f67726573735f726573706f6e736573223a203235362c2022656c61707365645f7365636f6e6473223a20362e3635363136323730323031323830377d0a7b22636865636b5f636f756e74223a20343632303234352c20226370755f7365636f6e6473223a20352e3832313537363038362c2022706c616e5f736861323536223a202266366566616662373834336265353866633365396633636233313438363531383965316535343230306237646166336130376539353233623230643337666332222c2022726573756c74223a207b226279746573223a20313538383430362c202270617468223a20222f686f6d652f7169616e2d71692f776f726b2f7773702d666978656436342d6f63637570616e63792d646961676e6f737469632d32303236313230342d76312f524553554c542e6a736f6e222c2022736861323536223a202236373835383062353533373037363666333266623838376137326334376164396635346331363731666330336264343363363338333339376130313866366366227d2c2022737461747573223a202250415353222c202273756d6d617279223a207b226279746573223a203131383036302c202270617468223a20222f686f6d652f7169616e2d71692f776f726b2f7773702d666978656436342d6f63637570616e63792d646961676e6f737469632d32303236313230342d76312f53554d4d4152592e6a736f6e222c2022736861323536223a202230303366663062396635663230303566616139643566666562626133663636383366313638313539306538643261363633346539376463366635313636333364227d2c202277616c6c5f7365636f6e6473223a20362e36383837333631313130343230397d0a\",\n    \"eof\": true,\n    \"next_offset\": 981,\n    \"offset\": 0,\n    \"size\": 981,\n    \"text\": \"{\\\"stage\\\": \\\"source_and_plan_persisted\\\", \\\"plan_sha256\\\": \\\"f6efafb7843be58fc3e9f3cb314865189e1e54200b7daf3a07e9523b20d37fc2\\\", \\\"pid\\\": 3525839}\\n{\\\"progress_responses\\\": 64, \\\"elapsed_seconds\\\": 1.3532195060397498}\\n{\\\"progress_responses\\\": 128, \\\"elapsed_seconds\\\": 3.296179014025256}\\n{\\\"progress_responses\\\": 192, \\\"elapsed_seconds\\\": 5.004482824006118}\\n{\\\"progress_responses\\\": 256, \\\"elapsed_seconds\\\": 6.656162702012807}\\n{\\\"check_count\\\": 4620245, \\\"cpu_seconds\\\": 5.821576086, \\\"plan_sha256\\\": \\\"f6efafb7843be58fc3e9f3cb314865189e1e54200b7daf3a07e9523b20d37fc2\\\", \\\"result\\\": {\\\"bytes\\\": 1588406, \\\"path\\\": \\\"/home/qian-qi/work/wsp-fixed64-occupancy-diagnostic-20261204-v1/RESULT.json\\\", \\\"sha256\\\": \\\"678580b55370766f32fb887a72c47ad9f54c1671fc03bd43c6383397a018f6cf\\\"}, \\\"status\\\": \\\"PASS\\\", \\\"summary\\\": {\\\"bytes\\\": 118060, \\\"path\\\": \\\"/home/qian-qi/work/wsp-fixed64-occupancy-diagnostic-20261204-v1/SUMMARY.json\\\", \\\"sha256\\\": \\\"003ff0b9f5f2005faa9d5ffebba3f6683f1681590e8d2a6634e97dc6f516633d\\\"}, \\\"wall_seconds\\\": 6.68873611104209}\\n\"\n  }\n}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": null
+    }
+  },
+  "start": {
+    "content": [
+      {
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"import json,sys,pathlib,hashlib,os\\np=json.load(sys.stdin)\\nr=pathlib.Path(p['destination']);r.mkdir()\\nfor name,content in p['files'].items():\\n with (r/name).open('x') as f:f.write(content)\\nraw=(r/'PLAN.json').read_bytes()\\nassert hashlib.sha256(raw).hexdigest()=='f6efafb7843be58fc3e9f3cb314865189e1e54200b7daf3a07e9523b20d37fc2'\\nprint(json.dumps({'stage':'source_and_plan_persisted','plan_sha256':hashlib.sha256(raw).hexdigest(),'pid':os.getpid()}),flush=True)\\nos.execv('/usr/bin/python3',['/usr/bin/python3',str(r/'diagnose.py')])\\n\"\n    ],\n    \"created_unix_ms\": 1796423535664,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2432fcc30-e37d-bb81\",\n    \"idempotency_key\": \"wsp-fixed64-occupancy-diagnostic-20261204-v1-run\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2432fcc30-e37d-bb81\",\n    \"request_digest\": \"f8e57f8720ac210338e38cf5f40e5a6c51150d5a718a3de7c91a1cc5443658d2\",\n    \"request_fingerprint\": 17934881309418332419,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2432fcc30-e37d-bb81\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2432fcc30-e37d-bb81\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "status": {
+    "content": [
+      {
+        "text": "{\n  \"at_unix_ms\": 1796423543083,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2432fcc30-e37d-bb81\",\n  \"launch_nonce\": \"23c3eeb6ab795c326b8e6d97f55a756e\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 981,\n      \"stored\": 981\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "summary_info": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/work/wsp-fixed64-occupancy-diagnostic-20261204-v1/SUMMARY.json",
+    "sha256": "003ff0b9f5f2005faa9d5ffebba3f6683f1681590e8d2a6634e97dc6f516633d",
+    "size": 118060,
+    "version": "66306:32935474:118060:1796423543049094215:1796423543049094215"
+  }
+}

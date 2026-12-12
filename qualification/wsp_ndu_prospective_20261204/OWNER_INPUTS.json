@@ -1,0 +1,36 @@
+{
+  "exclusions": {
+    "OWNER_NATIVE_PAYLOAD.b64": {
+      "bytes": 917664,
+      "reason": "Private packed native stdin includes four full owner checkpoints.",
+      "sha256": "2e25a16b03ad54e1ca417c06331ecfcf6b981ac35345cfb533a3fab6838c87e3"
+    },
+    "native/TRANSFER.json": {
+      "bytes": 513724,
+      "reason": "Redundant transfer base64 of already included exact public response gzip files; omitted to avoid duplication.",
+      "sha256": "0f3085f22ab71c68c487198c6bad7b61c5189ecde73b487d0a54e0c8083a7f77"
+    },
+    "owner_models/belief_only.json": {
+      "bytes": 641536,
+      "reason": "Owner checkpoint. Required for owner model/source byte readback and rebuilding native requests.",
+      "sha256": "be7bdcc10f14e755ec68b3223bdd78fe5774c375ae2d1cc9f38f96075fc42fae"
+    },
+    "owner_models/joint.json": {
+      "bytes": 641488,
+      "reason": "Owner checkpoint. Required for owner model/source byte readback and rebuilding native requests.",
+      "sha256": "1ef287f2a0bbe286116d85167541371377b3e17a6e18846c4447d5e9d9d109f7"
+    },
+    "owner_models/original.json": {
+      "bytes": 384444,
+      "reason": "Owner checkpoint. Required for owner model/source byte readback and rebuilding native requests.",
+      "sha256": "d64fe724e54a73aed5ae4bb638e8b2f0ffd2168668016b038cfd57d5b72b8f0c"
+    },
+    "owner_models/v2.json": {
+      "bytes": 641476,
+      "reason": "Owner checkpoint. Required for owner model/source byte readback and rebuilding native requests.",
+      "sha256": "ea8b040ff293ed1894f569ceb7f272c3771c2506782d19ece91e35f7027516fd"
+    }
+  },
+  "public_receipt_policy": "Actual START/READ/STATUS tool responses are preserved exactly. START embeds only the frozen native_run.py source in a bootstrap, not private stdin; READ embeds the public EXECUTION receipt. No process_start request or private packed stdin is published.",
+  "schema": "hepta.prospective-owner-inputs.v1"
+}

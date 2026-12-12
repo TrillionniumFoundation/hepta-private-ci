@@ -1,0 +1,40 @@
+{
+  "schema": "hcsn.continuum-first-window-differentiability.v1",
+  "status": "Strict first-window theorem derived and independently reviewed by root; continuous moment oracle passed",
+  "proved_subdomain": {
+    "horizon": "0 < H < tau and Q2(H) < 1",
+    "initial_law": "All active at fixed physical a, no refractory mass",
+    "initial_boundary": "Held fixed, strictly inside admitted interval",
+    "feedback_parameters": 68,
+    "parameter_groups": {
+      "input_weights": 20,
+      "biases": 8,
+      "raw_local_gains": 16,
+      "admitted_boundary_links": 24
+    },
+    "velocity_space": "L2([0,H];R8)",
+    "input_space": "L-infinity([0,H];R5), deterministic paths; piecewise-C1 inputs are included",
+    "parameter_space": "Open neighborhood in R68; physical Brownian/QVI contract fixed"
+  },
+  "proved": [
+    "Frechet C1 velocity-to-moment map including both field and law response",
+    "Frechet C1 parameter/input-to-boundary map via a bounded inverse of I-DvPsi",
+    "Explicit continuum linear response and a Hilbert-space adjoint with 68 feedback-parameter/input gradients"
+  ],
+  "excluded": [
+    "Eight initial-boundary parameter sensitivities",
+    "Any reset release within or after the window",
+    "Differentiation of moving reset injection points and release measures",
+    "All-time hidden sensitivity or uniform all-time gradient stability",
+    "Convergence of FV hidden autograd derivatives"
+  ],
+  "check": {
+    "method": "Continuous killed-Gaussian kernel and typed lower-hit density integrals; constant velocity direction only",
+    "fixtures": 4,
+    "finite_difference_comparisons": 24,
+    "maximum_finest_fd_error": 4.2067599403949885e-12,
+    "maximum_mass_error": 2.220446049250313e-16
+  },
+  "primary_identity": "Deterministic Gaussian likelihood change is derived directly from joint Gaussian moment generating functions; no smooth hitting-path derivative assumed",
+  "unchanged_neuron_source_sha256": "fb9560c4d7d194a40c99e6728cd5a2f4c9161174c3db0b24dc0d76c30d8ac13c"
+}

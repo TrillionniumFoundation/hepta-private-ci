@@ -131,6 +131,16 @@ jobs:
             --test_verbose_timeout_warnings
             --build_metadata=COMMIT_SHA=${GITHUB_SHA}
           )
+          if [[ "${RUNNER_OS}" == "Linux" ]]; then
+            # Bazel can replace /tmp, and runner homes need not have protected
+            # ancestry. Keep the short private fixture below system /var/tmp.
+            linux_socket_tmpdir="$(mktemp -d /var/tmp/cbz.XXXXXX)"
+            trap 'rmdir -- "$linux_socket_tmpdir"' EXIT
+            bazel_test_args+=(
+              "--test_env=CODEX_BAZEL_LINUX_SOCKET_TMPDIR=${linux_socket_tmpdir}"
+              "--sandbox_writable_path=${linux_socket_tmpdir}"
+            )
+          fi
           if [[ "${RUNNER_OS}" == "macOS" ]]; then
             # Darwin has a short Unix socket address limit. Use an owned,
             # canonical temporary directory rather than the long runner alias.

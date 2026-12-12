@@ -1,0 +1,12 @@
+[workspace]
+members = ["driver"]
+resolver = "3"
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[patch.crates-io]
+ed25519-dalek = { path = "/home/qian-qi/work/wsp-ndu-path-qualification-20261204-v2/vendor/ed25519-dalek-2.2.0" }
+rustix = { path = "/home/qian-qi/work/wsp-ndu-path-qualification-20261204-v2/vendor/rustix-1.1.4" }
+zeroize = { path = "/home/qian-qi/work/wsp-ndu-path-qualification-20261204-v2/vendor/zeroize-1.8.2" }

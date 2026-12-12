@@ -1,0 +1,305 @@
+{
+  "ok": true,
+  "result": {
+    "account": "tomas",
+    "account_identity_sha256": "b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0",
+    "adapter_job_id": "910beba4-e275-4ca9-bb47-f8f8bebebdcd",
+    "artifact_manifest": {
+      "HCSN_QVI_GRADIENT_B851.tar.gz": {
+        "sha256": "0b40ec63970f6463b6009a0a3165f3d173e098ca46a414d7be3f7d84274d129b",
+        "size": 26359
+      },
+      "stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "stdout": {
+        "sha256": "8891340d65aa6a3f48f1a294d6b874a1abb5338923087a4a58ef944e28a2ea20",
+        "size": 5976
+      }
+    },
+    "created_at": "2026-12-08T16:27:30.547561+00:00",
+    "digest": "90664d716462b3bd475b849a8be0844d4d3d8443719ec787009338373d86abce",
+    "effects": {
+      "allocate": {
+        "at": "2026-12-08T16:30:24.401363+00:00",
+        "status": "confirmed"
+      },
+      "bind": {
+        "at": "2026-12-08T16:30:41.532417+00:00",
+        "status": "confirmed"
+      },
+      "release": {
+        "at": "2026-12-08T16:38:04.056367+00:00",
+        "status": "confirmed"
+      },
+      "run": {
+        "at": "2026-12-08T16:31:10.722188+00:00",
+        "status": "confirmed"
+      },
+      "submit_local": {
+        "at": "2026-12-08T16:31:09.942858+00:00",
+        "status": "confirmed"
+      }
+    },
+    "evaluation": {
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "account": "tomas",
+          "account_identity_sha256": "b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0",
+          "active_runtime_count": 0,
+          "allocation_blockers": [],
+          "authenticated": true,
+          "blockers": [],
+          "completed_at": "2026-12-08T16:27:30.534023+00:00",
+          "observed_at": "2026-12-08T16:27:14.657603+00:00",
+          "profile_binding_ready": true,
+          "provider": "colab",
+          "ready": true,
+          "resource": {
+            "accelerator": "T4",
+            "eligibility_evidence": "public_runtime_specs_eligible_true",
+            "eligible": true
+          }
+        }
+      ],
+      "elapsed_seconds": 15.877,
+      "observed_at": "2026-12-08T16:27:30.534216+00:00",
+      "quota_is_allocation_guarantee": false,
+      "schema": "hepta-compute-evaluation-v1"
+    },
+    "events": [
+      {
+        "at": "2026-12-08T16:27:30.547570+00:00",
+        "event": "planned"
+      },
+      {
+        "at": "2026-12-08T16:30:14.647095+00:00",
+        "event": "execution_claimed"
+      },
+      {
+        "at": "2026-12-08T16:30:24.401385+00:00",
+        "event": "effect_intent_persisted",
+        "stage": "allocate"
+      },
+      {
+        "at": "2026-12-08T16:30:41.528573+00:00",
+        "event": "effect_response_received",
+        "stage": "allocate"
+      },
+      {
+        "at": "2026-12-08T16:30:41.532424+00:00",
+        "event": "effect_intent_persisted",
+        "stage": "bind"
+      },
+      {
+        "at": "2026-12-08T16:31:09.939003+00:00",
+        "event": "effect_response_received",
+        "stage": "bind"
+      },
+      {
+        "at": "2026-12-08T16:31:09.942870+00:00",
+        "event": "effect_intent_persisted",
+        "stage": "submit_local"
+      },
+      {
+        "at": "2026-12-08T16:31:10.715985+00:00",
+        "event": "effect_response_received",
+        "stage": "submit_local"
+      },
+      {
+        "at": "2026-12-08T16:31:10.719628+00:00",
+        "event": "adapter_job_bound"
+      },
+      {
+        "at": "2026-12-08T16:31:10.722196+00:00",
+        "event": "effect_intent_persisted",
+        "stage": "run"
+      },
+      {
+        "at": "2026-12-08T16:33:05.650169+00:00",
+        "event": "effect_response_received",
+        "stage": "run"
+      },
+      {
+        "at": "2026-12-08T16:33:12.194288+00:00",
+        "event": "observed_original_binding"
+      },
+      {
+        "at": "2026-12-08T16:38:01.771033+00:00",
+        "event": "observed_original_binding"
+      },
+      {
+        "at": "2026-12-08T16:38:04.051355+00:00",
+        "event": "artifacts_verified_and_retained"
+      },
+      {
+        "at": "2026-12-08T16:38:04.056377+00:00",
+        "event": "effect_intent_persisted",
+        "stage": "release"
+      },
+      {
+        "at": "2026-12-08T16:38:30.936426+00:00",
+        "event": "effect_response_received",
+        "stage": "release"
+      },
+      {
+        "at": "2026-12-08T16:38:30.946603+00:00",
+        "event": "complete_and_resources_reconciled"
+      }
+    ],
+    "execution_configuration": {
+      "network": "provider_default",
+      "visibility": "authenticated_account_runtime"
+    },
+    "intent": {
+      "accelerator": "T4",
+      "artifacts": [
+        "HCSN_QVI_GRADIENT_B851.tar.gz"
+      ],
+      "kaggle_internet": false,
+      "kaggle_private": true,
+      "requested_account": "tomas",
+      "requested_provider": "colab",
+      "source_sha256": "e2b7893f8b027218f33b2d51e0e5b0c95969cc350d3ac572758d301f14baee91",
+      "timeout": 600
+    },
+    "lease_until": 0,
+    "outcome": {
+      "accelerator_execution_verification": "requires_task_specific_artifact",
+      "accelerator_requested": "T4",
+      "compute_succeeded": true,
+      "provider_terminal_state": "succeeded"
+    },
+    "outputs": {
+      "directory": "/home/qian-qi/.local/state/hepta-compute/jobs/6648fe2376a4543b92c253c23008755fbcbb4827caee97a349d80a311bab3591/outputs",
+      "files": [
+        {
+          "bytes": 26359,
+          "name": "HCSN_QVI_GRADIENT_B851.tar.gz",
+          "path": "/home/qian-qi/.local/state/hepta-compute/jobs/6648fe2376a4543b92c253c23008755fbcbb4827caee97a349d80a311bab3591/outputs/artifacts/HCSN_QVI_GRADIENT_B851.tar.gz",
+          "sha256": "0b40ec63970f6463b6009a0a3165f3d173e098ca46a414d7be3f7d84274d129b"
+        }
+      ],
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "complete": true,
+          "path": "/home/qian-qi/.local/state/hepta-compute/jobs/6648fe2376a4543b92c253c23008755fbcbb4827caee97a349d80a311bab3591/outputs/logs/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 5976,
+          "complete": true,
+          "path": "/home/qian-qi/.local/state/hepta-compute/jobs/6648fe2376a4543b92c253c23008755fbcbb4827caee97a349d80a311bab3591/outputs/logs/stdout.log",
+          "sha256": "8891340d65aa6a3f48f1a294d6b874a1abb5338923087a4a58ef944e28a2ea20"
+        }
+      },
+      "missing_expected_artifacts": []
+    },
+    "provider": "colab",
+    "provider_request_id": "hc-6648fe2376a4543b92c253c23008755fbcbb4827",
+    "provision_key": "hc-6648fe2376a4543b92c253c23008755fbcbb4827",
+    "receipts": {
+      "allocate": {
+        "actual_spec": {
+          "accelerator": "T4",
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        "endpoint": "gpu-t4-s-ft-euw4c1-1yxy2vgr17aoe",
+        "kernel_submit_attempts": 0,
+        "key": "hc-6648fe2376a4543b92c253c23008755fbcbb4827",
+        "owned_kernel": false,
+        "owned_runtime": true,
+        "phase": "runtime_ready",
+        "runtime_submit_attempts": 1,
+        "updated_at": "2026-12-08T16:30:41.457132+00:00"
+      },
+      "bind": {
+        "actual_spec": {
+          "accelerator": "T4",
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        "endpoint": "gpu-t4-s-ft-euw4c1-1yxy2vgr17aoe",
+        "kernel_id": "14c094c8-7835-4b4b-93fd-75f56b5ce30e",
+        "kernel_submit_attempts": 1,
+        "key": "hc-6648fe2376a4543b92c253c23008755fbcbb4827",
+        "owned_kernel": true,
+        "owned_runtime": true,
+        "phase": "bound",
+        "profile_hash": "626b40e6d2af3560cb0ec7495e410712e013dc84c80566f36a877166148a3206",
+        "runtime_submit_attempts": 1,
+        "updated_at": "2026-12-08T16:31:09.874688+00:00"
+      },
+      "observation": {
+        "cloud_execution_stopped": true,
+        "code_sha256": "e2b7893f8b027218f33b2d51e0e5b0c95969cc350d3ac572758d301f14baee91",
+        "endpoint": "gpu-t4-s-ft-euw4c1-1yxy2vgr17aoe",
+        "error_code": null,
+        "job_id": "910beba4-e275-4ca9-bb47-f8f8bebebdcd",
+        "kernel_id": "14c094c8-7835-4b4b-93fd-75f56b5ce30e",
+        "local_only_cancel": false,
+        "payload_sha256": "9f57e979bdadc1ce3ba42f0e9bbbb4cdcc5dcd9ea70e3fea2c48e808e6e43c5f",
+        "session_id": "730b8681-5059-4127-b826-44d8771a3e25",
+        "state": "succeeded",
+        "submit_attempts": 1,
+        "updated_at": 1796747564.3912284
+      },
+      "release": {
+        "actual_spec": {
+          "accelerator": "T4",
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        "endpoint": "gpu-t4-s-ft-euw4c1-1yxy2vgr17aoe",
+        "kernel_id": "14c094c8-7835-4b4b-93fd-75f56b5ce30e",
+        "kernel_submit_attempts": 1,
+        "key": "hc-6648fe2376a4543b92c253c23008755fbcbb4827",
+        "owned_kernel": true,
+        "owned_runtime": true,
+        "phase": "released",
+        "profile_hash": "626b40e6d2af3560cb0ec7495e410712e013dc84c80566f36a877166148a3206",
+        "release_submit_attempts": 1,
+        "runtime_submit_attempts": 1,
+        "updated_at": "2026-12-08T16:38:30.832328+00:00"
+      },
+      "run": {
+        "cloud_execution_stopped": true,
+        "code_sha256": "e2b7893f8b027218f33b2d51e0e5b0c95969cc350d3ac572758d301f14baee91",
+        "endpoint": "gpu-t4-s-ft-euw4c1-1yxy2vgr17aoe",
+        "error_code": null,
+        "job_id": "910beba4-e275-4ca9-bb47-f8f8bebebdcd",
+        "kernel_id": "14c094c8-7835-4b4b-93fd-75f56b5ce30e",
+        "local_only_cancel": false,
+        "payload_sha256": "9f57e979bdadc1ce3ba42f0e9bbbb4cdcc5dcd9ea70e3fea2c48e808e6e43c5f",
+        "session_id": "730b8681-5059-4127-b826-44d8771a3e25",
+        "state": "succeeded",
+        "submit_attempts": 1,
+        "updated_at": 1796747564.3912284
+      },
+      "submit_local": {
+        "cloud_execution_stopped": false,
+        "code_sha256": "e2b7893f8b027218f33b2d51e0e5b0c95969cc350d3ac572758d301f14baee91",
+        "endpoint": "gpu-t4-s-ft-euw4c1-1yxy2vgr17aoe",
+        "error_code": null,
+        "job_id": "910beba4-e275-4ca9-bb47-f8f8bebebdcd",
+        "kernel_id": "14c094c8-7835-4b4b-93fd-75f56b5ce30e",
+        "local_only_cancel": false,
+        "payload_sha256": "9f57e979bdadc1ce3ba42f0e9bbbb4cdcc5dcd9ea70e3fea2c48e808e6e43c5f",
+        "session_id": "730b8681-5059-4127-b826-44d8771a3e25",
+        "state": "queued",
+        "submit_attempts": 0,
+        "updated_at": 1796747470.6857603
+      }
+    },
+    "request_id": "hcsn-b851-qvi-gradient-colab-20261208-v1",
+    "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+    "schema": "hepta-compute-job-v1",
+    "source": "/home/qian-qi/.local/state/hepta-compute/jobs/6648fe2376a4543b92c253c23008755fbcbb4827caee97a349d80a311bab3591/source.py",
+    "state": "COLLECTED",
+    "updated_at": "2026-12-08T16:38:30.946574+00:00"
+  }
+}

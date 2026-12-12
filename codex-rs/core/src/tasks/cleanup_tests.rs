@@ -32,6 +32,7 @@ async fn cleanup_snapshot_waits_for_captured_owners_without_retiring_their_fence
             None,
             None,
             "completed-turn".to_string(),
+            None,
         ));
     let (generation, mut wait) = session
         .pending_cleanup_snapshot(futures::future::pending::<()>().boxed().shared())
@@ -73,6 +74,7 @@ async fn cleanup_snapshot_rejects_a_changed_generation_and_shutdown() {
                 None,
                 None,
                 "completed-turn".to_string(),
+                None,
             ));
         let (_, wait) = session
             .pending_cleanup_snapshot(futures::future::pending::<()>().boxed().shared())
@@ -105,6 +107,7 @@ async fn session_termination_cancels_only_the_wake_up_not_the_owner_fence() {
             None,
             None,
             "completed-turn".to_string(),
+            None,
         ));
     let (stop, stopped) = tokio::sync::oneshot::channel::<()>();
     let (_, wait) = session
@@ -120,4 +123,43 @@ async fn session_termination_cancels_only_the_wake_up_not_the_owner_fence() {
     assert!(!wait.await);
     assert!(!finish.is_complete());
     assert!(session.has_pending_admission_fence());
+}
+
+#[tokio::test]
+async fn interruption_waits_for_only_its_published_terminalizer_generation() {
+    let (session, _) = make_session_and_context().await;
+    let completion = StartTransitionCompletion::new();
+    session
+        .pending_task_terminalization_completions
+        .lock()
+        .expect("terminalizer registry")
+        .push((
+            Arc::new(()),
+            Arc::clone(&completion),
+            TaskTerminalizationKind::Abort,
+            None,
+            None,
+            None,
+            "interrupted-turn".to_string(),
+            Some(7),
+        ));
+
+    let wait = session.wait_for_interrupted_recovery_fence("interrupted-turn", 7);
+    tokio::pin!(wait);
+    assert_eq!(wait.as_mut().now_or_never(), None);
+    assert_eq!(
+        session
+            .wait_for_interrupted_recovery_fence("interrupted-turn", 8)
+            .now_or_never(),
+        Some(Some(()))
+    );
+    assert_eq!(
+        session
+            .wait_for_interrupted_recovery_fence("another-turn", 7)
+            .now_or_never(),
+        Some(Some(()))
+    );
+    completion.complete();
+    assert_eq!(wait.await, Some(()));
+    assert!(session.has_pending_task_terminalization());
 }

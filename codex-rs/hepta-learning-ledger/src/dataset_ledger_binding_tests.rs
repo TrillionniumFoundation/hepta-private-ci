@@ -6,6 +6,9 @@ use pretty_assertions::assert_eq;
 
 type TestResult = Result<(), Box<dyn std::error::Error>>;
 
+#[path = "feedback_projection_tests.rs"]
+mod feedback_projection_tests;
+
 fn sign_current(
     writer: &LedgerWriter,
     name: &str,

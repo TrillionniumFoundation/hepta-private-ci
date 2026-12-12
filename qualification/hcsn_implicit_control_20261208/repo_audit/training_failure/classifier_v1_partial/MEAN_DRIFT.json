@@ -1,0 +1,107 @@
+{
+  "scope": "Original first training batch only. Oracle subtracts its exact common feature-induced logit shift; no parameter write, fitting, validation selection, or test access.",
+  "cases": [
+    {
+      "pricing": "live",
+      "seed": 85101,
+      "original_ce": 2.28965495302943,
+      "full_step_ce": 39.99133149834428,
+      "oracle_mean_compensated_step_ce": 2.2512139465492504,
+      "scaled_feature_drift_max": 230.79141086633132,
+      "scaled_common_drift_max": 230.63164875394037,
+      "scaled_sample_varying_drift_max": 0.3832731547602748,
+      "common_fraction_of_squared_feature_drift": 0.9999997749022983,
+      "class_logit_common_offset": [
+        56.63183647185274,
+        24.505495103148046,
+        -16.85968473640417,
+        -47.4924954015854,
+        20.32521255696072,
+        9.790616694272433,
+        52.5292111430287,
+        24.611690403265484,
+        -13.102548198647312,
+        22.13573668700222
+      ],
+      "class_logit_common_offset_range": 104.12433187343814
+    },
+    {
+      "pricing": "frozen",
+      "seed": 85101,
+      "original_ce": 2.330090648359124,
+      "full_step_ce": 1837.9667379836687,
+      "oracle_mean_compensated_step_ce": 2.2891482457301597,
+      "scaled_feature_drift_max": 17378.362861002908,
+      "scaled_common_drift_max": 17377.802960734414,
+      "scaled_sample_varying_drift_max": 0.561922544195113,
+      "common_fraction_of_squared_feature_drift": 0.9999999998602652,
+      "class_logit_common_offset": [
+        2583.6752945558883,
+        2499.0215515290165,
+        -391.238124771666,
+        -2130.6524358892534,
+        1496.0523828584005,
+        -1090.3665056259647,
+        1393.5373385354155,
+        1920.5254540403334,
+        -2259.941698219184,
+        2030.704443195244
+      ],
+      "class_logit_common_offset_range": 4843.6169927750725
+    },
+    {
+      "pricing": "live",
+      "seed": 85102,
+      "original_ce": 2.270914335969778,
+      "full_step_ce": 124.34517297114517,
+      "oracle_mean_compensated_step_ce": 2.2305853941675124,
+      "scaled_feature_drift_max": 386.77101976624465,
+      "scaled_common_drift_max": 386.65226215520784,
+      "scaled_sample_varying_drift_max": 0.330182374061053,
+      "common_fraction_of_squared_feature_drift": 0.9999998921110068,
+      "class_logit_common_offset": [
+        -18.744387548554457,
+        -71.64046490126324,
+        -46.207040826062865,
+        -87.86118160197701,
+        -86.73173033310685,
+        96.1590189889773,
+        -44.90967296473582,
+        -6.721528038962036,
+        -60.37483782165003,
+        12.230168238885097
+      ],
+      "class_logit_common_offset_range": 184.0202005909543
+    },
+    {
+      "pricing": "frozen",
+      "seed": 85102,
+      "original_ce": 2.330633537912883,
+      "full_step_ce": 4709.666699097274,
+      "oracle_mean_compensated_step_ce": 2.2837021632082135,
+      "scaled_feature_drift_max": 19608.916310191453,
+      "scaled_common_drift_max": 19608.8028815459,
+      "scaled_sample_varying_drift_max": 0.23883052366909396,
+      "common_fraction_of_squared_feature_drift": 0.9999999999734785,
+      "class_logit_common_offset": [
+        -1241.7189171555972,
+        -4186.548736335697,
+        -1183.4448124651997,
+        -3931.4738825334052,
+        -2964.6722960846964,
+        3308.7418390862335,
+        -1222.2681363891102,
+        415.9422719363498,
+        -3515.563874350308,
+        -555.0807409476403
+      ],
+      "class_logit_common_offset_range": 7495.29057542193
+    }
+  ],
+  "source_sha256": {
+    "mean_drift_diagnostic.py": "273ef3a2e2b2a97833d4466709a908e457c8bebf09ab2393d814add35644e91e",
+    "forensics": "8a0ac4b84ffc94e09eb117b7063e63ec6cdf074632d3582cfd1306be357f38ec",
+    "classifier.py": "568b7388f4bae3d5141db8d61df0df8cf7a622d5adfd2f25ba83337f2d63be7d",
+    "data": "1991bb477163e1a68b3ac97ae905809751f256403e399661de077d186668ce05"
+  }
+}
