@@ -3812,12 +3812,13 @@ async fn start_remote_streamable_http_test_server(
         rmcp_http_server_bin,
         "test_streamable_http_server",
     )?;
+    let container_ip = remote_container_ip(container_name)?;
     let bound_addr_file = format!("{remote_path}.addr");
     let log_file = format!("{remote_path}.log");
     let mut env_assignments = vec![
         format!(
             "MCP_STREAMABLE_HTTP_BIND_ADDR={}",
-            sh_single_quote("0.0.0.0:0")
+            sh_single_quote(&format!("{container_ip}:0"))
         ),
         format!(
             "MCP_STREAMABLE_HTTP_BOUND_ADDR_FILE={}",
@@ -3859,8 +3860,7 @@ async fn start_remote_streamable_http_test_server(
     let remote_bind_addr =
         wait_for_remote_bound_addr(container_name, &bound_addr_file, Duration::from_secs(5))
             .await?;
-    let container_ip = remote_container_ip(container_name)?;
-    let server_url = format!("http://{}:{}/mcp", container_ip, remote_bind_addr.port());
+    let server_url = format!("http://{remote_bind_addr}/mcp");
     // The orchestrator can see the Docker container IP, but the behavior under
     // test is whether the remote-side MCP client can reach it. Probe through
     // remote HTTP before handing the URL to the Codex fixture.

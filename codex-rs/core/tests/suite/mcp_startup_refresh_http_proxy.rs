@@ -11,6 +11,7 @@ use codex_config::McpServerConfig;
 use codex_config::McpServerOAuthConfig;
 use codex_config::McpServerTransportConfig;
 use codex_exec_server::CreateDirectoryOptions;
+use codex_exec_server::LOCAL_ENVIRONMENT_ID;
 use codex_features::Feature;
 use codex_protocol::mcp_policy::McpServerIdentity;
 use codex_protocol::mcp_policy::McpServerRequirement;
@@ -23,10 +24,12 @@ use codex_protocol::protocol::ThreadSettingsOverrides;
 use codex_protocol::protocol::TurnEnvironmentSelections;
 use codex_protocol::user_input::UserInput;
 use codex_utils_path_uri::PathUri;
+use core_test_support::PathExt;
 use core_test_support::apps_test_server::AppsTestServer;
 use core_test_support::responses;
 use core_test_support::skip_if_no_network;
 use core_test_support::skip_if_target_windows;
+use core_test_support::test_codex::local;
 use core_test_support::test_codex::test_codex;
 use core_test_support::test_codex::turn_permission_fields;
 use core_test_support::wait_for_mcp_server;
@@ -348,7 +351,9 @@ async fn skill_mcp_dependency_oauth_uses_configured_http_client() -> Result<()> 
             .await?;
             Ok(())
         });
-    let fixture = builder.build_with_auto_env(&responses_server).await?;
+    let fixture = builder
+        .build_with_remote_and_local_env(&responses_server)
+        .await?;
     responses::mount_sse_once(
         &responses_server,
         responses::sse(vec![
@@ -372,11 +377,16 @@ async fn skill_mcp_dependency_oauth_uses_configured_http_client() -> Result<()> 
         });
     let (sandbox_policy, permission_profile) =
         turn_permission_fields(PermissionProfile::Disabled, fixture.config.cwd.as_path());
-    let mut environments = TurnEnvironmentSelections::new(
-        fixture.config.cwd.clone(),
-        fixture.codex.environment_selections().await,
-    );
-    environments.environments[0].config = EnvironmentConfigState::Ready(EnvironmentConfig {
+    let mut selected_environments = fixture.codex.environment_selections().await;
+    if !selected_environments
+        .iter()
+        .any(|environment| environment.environment_id == LOCAL_ENVIRONMENT_ID)
+    {
+        selected_environments.push(local(fixture.cwd.path().abs()));
+    }
+    let mut environments =
+        TurnEnvironmentSelections::new(fixture.config.cwd.clone(), selected_environments);
+    let owner_policy = EnvironmentConfig {
         allow_login_shell: fixture.config.permissions.allow_login_shell,
         permission_profile: PermissionProfileSnapshot::legacy(PermissionProfile::Disabled),
         shell_environment_policy: Default::default(),
@@ -394,7 +404,11 @@ async fn skill_mcp_dependency_oauth_uses_configured_http_client() -> Result<()> 
         }),
         network_policy: None,
         selected_capability_roots: Vec::new(),
-    });
+    };
+    // Skill dependency installation creates controller-local MCP servers.
+    for environment in &mut environments.environments {
+        environment.config = EnvironmentConfigState::Ready(owner_policy.clone());
+    }
     fixture
         .codex
         .start_or_steer_turn(

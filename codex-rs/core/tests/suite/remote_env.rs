@@ -3117,7 +3117,7 @@ async fn remote_request_permissions_grant_unblocks_later_remote_exec() -> Result
                     "exec-call",
                     "exec_command",
                     &json!({
-                        "shell": "/bin/sh",
+                        "shell": "/bin/bash",
                         "cmd": command,
                         "login": false,
                         "yield_time_ms": 1_000,
@@ -3566,7 +3566,7 @@ async fn apply_patch_intercepted_exec_command_routes_to_selected_remote_environm
                     call_id,
                     "exec_command",
                     &serde_json::to_string(&json!({
-                        "shell": "/bin/sh",
+                        "shell": "/bin/bash",
                         "cmd": command,
                         "login": false,
                         "yield_time_ms": 5_000,

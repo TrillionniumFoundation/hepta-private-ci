@@ -2227,6 +2227,13 @@ async fn approved_network_host_for_one_environment_still_prompts_in_another() ->
         AskForApproval::UnlessTrusted,
     )
     .await?;
+    approve_network_fixture_command(
+        &test,
+        LOCAL_ENVIRONMENT_ID,
+        local_cwd.path(),
+        "exec-network-local",
+    )
+    .await?;
     let approval = expect_network_approval(&test, LOCAL_ENVIRONMENT_ID).await?;
     test.codex
         .submit(Op::ExecApproval {
@@ -2250,6 +2257,13 @@ async fn approved_network_host_for_one_environment_still_prompts_in_another() ->
         environments.clone(),
         ApprovalsReviewer::User,
         AskForApproval::UnlessTrusted,
+    )
+    .await?;
+    approve_network_fixture_command(
+        &test,
+        REMOTE_ENVIRONMENT_ID,
+        remote_cwd.as_path(),
+        "exec-network-remote",
     )
     .await?;
     let approval = expect_network_approval(&test, REMOTE_ENVIRONMENT_ID).await?;
@@ -2282,6 +2296,57 @@ async fn approved_network_host_for_one_environment_still_prompts_in_another() ->
     Ok(())
 }
 
+async fn approve_network_fixture_command(
+    test: &TestCodex,
+    expected_environment_id: &str,
+    expected_cwd: &std::path::Path,
+    expected_call_id: &str,
+) -> Result<()> {
+    let args = network_fetch_args(expected_environment_id);
+    let command = args["cmd"].as_str().context("expected fixture command")?;
+    let expected_command = if expected_environment_id == LOCAL_ENVIRONMENT_ID {
+        get_shell(ShellType::Bash)
+            .context("expected local bash")?
+            .derive_exec_args(command, /*use_login_shell*/ false)
+    } else {
+        vec![
+            "/bin/bash".to_string(),
+            "-c".to_string(),
+            command.to_string(),
+        ]
+    };
+    let event = wait_for_event_with_timeout(
+        &test.codex,
+        |event| {
+            matches!(
+                event,
+                EventMsg::ExecApprovalRequest(_) | EventMsg::TurnComplete(_)
+            )
+        },
+        Duration::from_secs(30),
+    )
+    .await;
+    let EventMsg::ExecApprovalRequest(approval) = event else {
+        anyhow::bail!("expected command approval before network access");
+    };
+    assert_eq!(approval.command, expected_command);
+    assert_eq!(approval.network_approval_context, None);
+    assert_eq!(
+        approval.environment_id.as_deref(),
+        Some(expected_environment_id)
+    );
+    assert_eq!(approval.cwd.as_path(), expected_cwd);
+    assert_eq!(approval.call_id, expected_call_id);
+    test.codex
+        .submit(Op::ExecApproval {
+            id: approval.effective_approval_id(),
+            turn_id: Some(approval.turn_id),
+            decision: ReviewDecision::Approved,
+        })
+        .await?;
+    Ok(())
+}
+
 async fn managed_network_unified_exec_test(server: &wiremock::MockServer) -> Result<TestCodex> {
     managed_network_unified_exec_test_with_features(server, &[]).await
 }
@@ -2291,6 +2356,7 @@ async fn managed_network_unified_exec_test_with_features(
     features: &[Feature],
 ) -> Result<TestCodex> {
     let home = Arc::new(TempDir::new()?);
+    // HTTP domain approvals do not require the TLS MITM unavailable on remote executors.
     fs::write(
         home.path().join("config.toml"),
         r#"default_permissions = "workspace"
@@ -2300,7 +2366,7 @@ async fn managed_network_unified_exec_test_with_features(
 
 [permissions.workspace.network]
 enabled = true
-mode = "limited"
+mode = "full"
 allow_local_binding = true
 "#,
     )?;
