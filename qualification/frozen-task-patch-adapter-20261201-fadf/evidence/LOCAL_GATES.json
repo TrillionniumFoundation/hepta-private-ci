@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.frozen-task-local-preparation.v1",
+  "source_parent": "c5a1f395ace340a11a2769257c696faecedb470f",
+  "source_stages": [
+    {
+      "stage": "A",
+      "parent": "c5a1f395ace340a11a2769257c696faecedb470f",
+      "commit": "832fce9cf78d94fa1772aefbbc77dadbd6b14e55",
+      "tree": "a7d074743a34791e2c2f506b7645fc67431e36d1",
+      "lines": 462
+    },
+    {
+      "stage": "B",
+      "parent": "832fce9cf78d94fa1772aefbbc77dadbd6b14e55",
+      "commit": "08131400f9d37a9788cb040a459c7f1959a2569e",
+      "tree": "19a4976d747b76cc0a776a55087b2b8164a73b2a",
+      "lines": 377
+    },
+    {
+      "stage": "C",
+      "parent": "08131400f9d37a9788cb040a459c7f1959a2569e",
+      "commit": "745c4e3416c5ec657407b7ef1579a9798ecbc1d8",
+      "tree": "5f0b91b10524832fd28496187dd81ca620790f1d",
+      "lines": 405
+    }
+  ],
+  "refs_updated": false,
+  "format": {
+    "command": [
+      "/workspace/scratch/fadf42de35d0/task-tools/bin/just",
+      "fmt",
+      "--base",
+      "c5a1f395ace340a11a2769257c696faecedb470f"
+    ],
+    "exit_code": 0,
+    "stdout": "No changed files need formatting. Use --all for a full repository check.\n",
+    "tests_after_final_format": false
+  },
+  "prettier": {
+    "version": "3.5.3",
+    "source_files_exit_code": 0,
+    "evidence_metadata_exit_code": 0
+  },
+  "whitespace_exit_code": 0,
+  "blob_policy": [
+    {
+      "stage": "A",
+      "tree": "a7d074743a34791e2c2f506b7645fc67431e36d1",
+      "exit_code": 0,
+      "limit_bytes": 512000,
+      "stdout": "Checked 5 changed file(s) against the 512000-byte limit.\n- qualification/frozen-task-patch-adapter-20261201-fadf/README.md: 2626 bytes (2.6 KiB) [non-binary, ok]\n- qualification/frozen-task-patch-adapter-20261201-fadf/READ_PINS.json: 4732 bytes (4.6 KiB) [non-binary, ok]\n- qualification/frozen-task-patch-adapter-20261201-fadf/read_task_schema.mjs: 2282 bytes (2.2 KiB) [non-binary, ok]\n- qualification/frozen-task-patch-adapter-20261201-fadf/schema_controls.mjs: 2341 bytes (2.3 KiB) [non-binary, ok]\n- qualification/frozen-task-patch-adapter-20261201-fadf/task_schema.mjs: 4374 bytes (4.3 KiB) [non-binary, ok]\n"
+    },
+    {
+      "stage": "B",
+      "tree": "19a4976d747b76cc0a776a55087b2b8164a73b2a",
+      "exit_code": 0,
+      "limit_bytes": 512000,
+      "stdout": "Checked 7 changed file(s) against the 512000-byte limit.\n- qualification/frozen-task-patch-adapter-20261201-fadf/BINDING.md: 2648 bytes (2.6 KiB) [non-binary, ok]\n- qualification/frozen-task-patch-adapter-20261201-fadf/README.md: 2626 bytes (2.6 KiB) [non-binary, ok]\n- qualification/frozen-task-patch-adapter-20261201-fadf/READ_PINS.json: 4732 bytes (4.6 KiB) [non-binary, ok]\n- qualification/frozen-task-patch-adapter-20261201-fadf/bind_evaluation.mjs: 11057 bytes (10.8 KiB) [non-binary, ok]\n- qualification/frozen-task-patch-adapter-20261201-fadf/read_task_schema.mjs: 2282 bytes (2.2 KiB) [non-binary, ok]\n- qualification/frozen-task-patch-adapter-20261201-fadf/schema_controls.mjs: 2341 bytes (2.3 KiB) [non-binary, ok]\n- qualification/frozen-task-patch-adapter-20261201-fadf/task_schema.mjs: 4374 bytes (4.3 KiB) [non-binary, ok]\n"
+    },
+    {
+      "stage": "C",
+      "tree": "5f0b91b10524832fd28496187dd81ca620790f1d",
+      "exit_code": 0,
+      "limit_bytes": 512000,
+      "stdout": "Checked 8 changed file(s) against the 512000-byte limit.\n- qualification/frozen-task-patch-adapter-20261201-fadf/BINDING.md: 2648 bytes (2.6 KiB) [non-binary, ok]\n- qualification/frozen-task-patch-adapter-20261201-fadf/README.md: 2626 bytes (2.6 KiB) [non-binary, ok]\n- qualification/frozen-task-patch-adapter-20261201-fadf/READ_PINS.json: 4732 bytes (4.6 KiB) [non-binary, ok]\n- qualification/frozen-task-patch-adapter-20261201-fadf/bind_evaluation.mjs: 11057 bytes (10.8 KiB) [non-binary, ok]\n- qualification/frozen-task-patch-adapter-20261201-fadf/binding_controls.mjs: 10345 bytes (10.1 KiB) [non-binary, ok]\n- qualification/frozen-task-patch-adapter-20261201-fadf/read_task_schema.mjs: 2282 bytes (2.2 KiB) [non-binary, ok]\n- qualification/frozen-task-patch-adapter-20261201-fadf/schema_controls.mjs: 2341 bytes (2.3 KiB) [non-binary, ok]\n- qualification/frozen-task-patch-adapter-20261201-fadf/task_schema.mjs: 4374 bytes (4.3 KiB) [non-binary, ok]\n"
+    }
+  ],
+  "preparation_events": [
+    {
+      "event": "A new --no-checkout worktree initially had an empty index.",
+      "correction": "Initialized the owned worktree index with git read-tree -mu HEAD before publishing any objects.",
+      "content_changes": false
+    },
+    {
+      "event": "git sparse-checkout add --no-cone is unsupported by the installed Git and exited 129.",
+      "correction": "Used the existing non-cone configuration and git sparse-checkout add.",
+      "content_changes": false
+    },
+    {
+      "event": "A source-export read encountered FileNotFoundError after the sparse pattern omitted newly staged qualification files.",
+      "correction": "Added the owned qualification directory pattern and restored the exact indexed bytes; all eight source hashes still matched immutable evidence.",
+      "content_changes": false
+    }
+  ],
+  "new_task_executions": 0,
+  "new_model_executions": 0,
+  "new_native_executions": 0
+}

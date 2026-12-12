@@ -1,0 +1,3 @@
+# Conditional worst-case extension
+
+After seeing the channel study, inspect exact teacher robustness under bounded independently selectable scalar perturbations. The input row is fixed here. This differs from conditioning on an observed code to certify an unknown row. For each class rival evaluate its minimum possible teacher gap by independently choosing the upper or lower received endpoint in every monotonic channel coordinate. Validate explicit perturbation witnesses, including ties in the numerical guard band. Inspect zero and normalized bounds 3.8e-7, 1e-6, .001 and .01 at infinite precision, 8, 16 and 20 bits for original range and scaled boundaries. Retain the prior training and code parameters. This sensitivity analysis gives no bound on unseen data.

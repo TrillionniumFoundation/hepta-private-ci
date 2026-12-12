@@ -1,0 +1,102 @@
+{
+  "automatic_retry": false,
+  "budget": {
+    "CPU_soft_hard": [
+      6,
+      7
+    ],
+    "h_timeout_seconds": 35,
+    "memory_max_bytes": 268435456,
+    "minimum_volume_free_bytes": 2147483648,
+    "physical_receipt_reserve_bytes": 1048576,
+    "success_CPU_seconds": 5,
+    "success_wall_seconds": 20,
+    "wall_watchdog_seconds": 25
+  },
+  "exact_complete_work": {
+    "exact_affine_products": 124656,
+    "existing_parameter_RNE_add": 294,
+    "existing_parameter_RNE_mul": 294,
+    "norm_products": 441,
+    "segment_row_bounds": 424
+  },
+  "fixed_operations": [
+    "Read and full-hash the two existing native reports and both complete P packets, original cce6 model and pinned RNE reader.",
+    "Replay only each existing alpha=1 Q147 addition into 147 scalar words; verify the already recorded original stored norm.",
+    "Evaluate every complete P row at both existing stored deltas; reproduce both original diagonal negative-row/minimum results.",
+    "Use the resulting exact affine slacks to derive the closed real interval for (1-t)*delta000+t*delta001 meeting every row, with complete exact rational bounds."
+  ],
+  "inputs": {
+    "IID_000_P": {
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-actual-two-graphs-v2/actual_v2/IID_000.COMPILED.private.hnplan",
+      "pin": {
+        "bytes": 303120,
+        "sha256": "8ed5a75af55661a5cb6cd97fbb119733822d32e4e3c7e3c075d575db3a09b679"
+      }
+    },
+    "IID_000_report": {
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-actual-two-graphs-v2/actual_v2/IID_000_native.stdout",
+      "pin": {
+        "bytes": 3853760,
+        "sha256": "122b7f553bfd3984c344d7a5cf20988013165b551d4e9451f9b4ccdcb89c8288"
+      }
+    },
+    "IID_001_P": {
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-actual-two-graphs-v2/actual_v2/IID_001.COMPILED.private.hnplan",
+      "pin": {
+        "bytes": 198928,
+        "sha256": "ad7b56f7ae7d3ef8ea631e6a0a87098319841351e9a893532649907b6c5e1aa4"
+      }
+    },
+    "IID_001_report": {
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-actual-two-graphs-v2/actual_v2/IID_001_native.stdout",
+      "pin": {
+        "bytes": 3594492,
+        "sha256": "37af7caf39370ed208edb3c65d989c8844cee3ea0e973b481d5d071a3d4ade95"
+      }
+    },
+    "model": {
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-actual-two-graphs-v2/source/actual/inputs/ORIGINAL.MODEL.json",
+      "pin": {
+        "bytes": 384628,
+        "sha256": "cce6d9e9a1b9a2f17c2fbe3668fedccdaba6de3499d32bb3bd737c656efd9c1b"
+      }
+    },
+    "reader": {
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-actual-two-graphs-v2/source/actual/inputs/q147_catalogue_reader.py",
+      "pin": {
+        "bytes": 29941,
+        "sha256": "96e48772b6d9577f46c7b210891091a66b8556b74e93d27bb372848d34fedfae"
+      }
+    }
+  },
+  "new_QR_NN_DP_worlds": 0,
+  "new_candidate_or_hyperparameter_search": false,
+  "new_checkpoints_written": 0,
+  "no_new_Pplus_results_used": true,
+  "original_bulk_manifest_sha256": "d908a8a8c9fd2057d48afd0a14855aa07df89c57cf17bc36216dacfd000da6c1",
+  "original_report_result_sha256": "15b670c25e5a2e4ade8b1dfab374ecb254d0040497bf033418c53e2786b04242",
+  "output": "/home/qq/.local/state/hepta-compute/wsp-20a6-cross-world-old-proposals-v1/actual_v1",
+  "python": {
+    "path": "/usr/bin/python3.14",
+    "pin": {
+      "bytes": 7477160,
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    }
+  },
+  "row_counts": {
+    "IID_000": 256,
+    "IID_001": 168
+  },
+  "schema": "hepta.cross-world-old-stored-points.protocol.v1",
+  "scope": "Two seen development worlds and their existing rejected numerical proposals. Segment infeasibility is only a statement about this fixed convex segment of the compiled sufficient constraint family. No all-Q147 impossibility, no stored-F64 mixture success, no policy value or generalization claim.",
+  "source": {
+    "bytes": 14393,
+    "sha256": "7ada7aced3444c0a2d7494937df0e25b867d62f4083eeabc439b86d6a5b6946f"
+  },
+  "status": "FROZEN_FIXED_DIAGNOSTIC",
+  "world_order": [
+    "IID_000",
+    "IID_001"
+  ]
+}
