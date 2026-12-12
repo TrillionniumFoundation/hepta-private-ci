@@ -80,7 +80,9 @@ def git(*args: str, input_text: str | None = None) -> str:
     return p.stdout.strip()
 
 
-def checked_identity(value, candidate: dict[str, str]) -> dict[str, str]:
+def checked_identity(
+    value, candidate: dict[str, str], *, require_ancestor: bool = True
+) -> dict[str, str]:
     if not isinstance(value, dict) or any(
         not isinstance(value.get(key), str)
         or not re.fullmatch(r"[0-9a-f]{40}", value[key])
@@ -92,7 +94,27 @@ def checked_identity(value, candidate: dict[str, str]) -> dict[str, str]:
         raise ValueError("source identity does not identify a commit")
     if git("rev-parse", f"{commit}^{{tree}}") != tree:
         raise ValueError("source tree mismatch")
-    git("merge-base", "--is-ancestor", commit, candidate["commit"])
+    if require_ancestor:
+        git("merge-base", "--is-ancestor", commit, candidate["commit"])
+    return {"commit": commit, "tree": tree}
+
+
+def checked_observation_identity(value) -> dict[str, str]:
+    """Validate provenance metadata without requiring its Git ancestry."""
+    if not isinstance(value, dict) or any(
+        not isinstance(value.get(key), str)
+        or re.fullmatch(r"[0-9a-f]{40}", value[key]) is None
+        or value[key] == "0" * 40
+        for key in ("commit", "tree")
+    ):
+        raise ValueError("source observation requires literal commit/tree SHA-1 values")
+    commit, tree = value["commit"], value["tree"]
+    try:
+        kind = git("cat-file", "-t", commit)
+    except subprocess.CalledProcessError:
+        return {"commit": commit, "tree": tree}
+    if kind != "commit" or git("rev-parse", f"{commit}^{{tree}}") != tree:
+        raise ValueError("source observation tree mismatch")
     return {"commit": commit, "tree": tree}
 
 
@@ -218,6 +240,47 @@ def require_tracked_paths(commit: str, paths: list[str], *, historical=False) ->
             raise ValueError(f"invalid source/evidence: {path!r}")
 
 
+def _validate_exact_source_objects(
+    row: dict, paths: list[str], candidate: dict[str, str]
+) -> list[str]:
+    entries = row.get("sourceObjects")
+    if not isinstance(entries, list) or not entries:
+        raise ValueError("exact manifest policy requires sourceObjects")
+    by_path: dict[str, str] = {}
+    own_map = f"docs/modules/{row.get('module')}/IMPLEMENTATION_MAP.json"
+    for entry in entries:
+        if not isinstance(entry, dict):
+            raise ValueError("invalid exact source object")
+        path, object_id = entry.get("path"), entry.get("object")
+        if (
+            not isinstance(path, str)
+            or not path
+            or not isinstance(object_id, str)
+            or re.fullmatch(r"[0-9a-f]{40}", object_id) is None
+        ):
+            raise ValueError("invalid exact source object")
+        if path == own_map:
+            raise ValueError("source object cannot bind its own implementation map")
+        if path in by_path:
+            raise ValueError("duplicate exact source object: " + path)
+        checked_source_path(ROOT, path)
+        by_path[path] = object_id
+    missing = sorted(set(paths) - set(by_path))
+    if missing:
+        raise ValueError("exact source objects omit evidence: " + ", ".join(missing))
+    require_tracked_paths(candidate["commit"], sorted(by_path))
+    for path, object_id in by_path.items():
+        if git("rev-parse", f"{candidate['commit']}:{path}") != object_id:
+            raise SourceDrift("exact source object drift: " + path)
+    for operation in row.get("operations", []):
+        if not isinstance(operation, dict) or not operation.get("sourcePath"):
+            continue
+        path = operation["sourcePath"]
+        if operation.get("sourceBlob") != by_path[path]:
+            raise SourceDrift("mapped operation blob drift: " + path)
+    return sorted(by_path)
+
+
 def verify_source_identity(
     row: dict,
     roots: list[str],
@@ -227,11 +290,17 @@ def verify_source_identity(
     profile: str = "qualification",
 ) -> list[str]:
     policy = row.get("sourceIdentityPolicy", "legacy_shared_batch")
-    if policy not in {"legacy_shared_batch", "candidate_or_exact_observation_v1"}:
+    if policy not in {
+        "legacy_shared_batch",
+        "candidate_or_exact_observation_v1",
+        "candidate_or_exact_manifest_v2",
+    }:
         raise ValueError(f"unknown source identity policy: {policy}")
     mapping_mode = row.get("mappingSourceIdentityMode", "path_only")
     if mapping_mode not in {"path_only", "exact_blob"}:
         raise ValueError(f"unknown mapping source identity mode: {mapping_mode}")
+    if policy == "candidate_or_exact_manifest_v2" and mapping_mode != "exact_blob":
+        raise ValueError("exact manifest policy requires exact_blob mode")
     if profile == "development":
         # Current source navigation is not a renewal of historical execution
         # evidence. Retain working-tree path/type checks without rebinding an old
@@ -259,16 +328,19 @@ def verify_source_identity(
         return paths
     if profile != "qualification":
         raise ValueError("unknown verification profile")
-    source = checked_identity(row.get("sourceBase"), candidate)
+    source = checked_identity(
+        row.get("sourceBase"),
+        candidate,
+        require_ancestor=(mapping_mode != "exact_blob"),
+    )
     paths = evidence_paths(row, roots)
     # In exact-blob mode ``sourceBase`` is immutable integration provenance,
     # not the current-source observation. Currentness is proved independently
     # by every mapped HEAD blob plus ``observedAtHead`` over the complete
     # evidence/root set. Path-only maps retain the historical no-drift anchor.
     observations = [] if mapping_mode == "exact_blob" else [(source, paths)]
+    observed_paths = row.get("observedSourcePaths", roots)
     if "observedAtHead" in row:
-        observed = checked_identity(row["observedAtHead"], candidate)
-        observed_paths = row.get("observedSourcePaths", roots)
         if (
             not isinstance(observed_paths, list)
             or not observed_paths
@@ -277,7 +349,10 @@ def verify_source_identity(
             raise ValueError("invalid observed source paths")
         if not set(roots).issubset(observed_paths):
             raise ValueError("observed source paths omit resolved roots")
-        if policy == "candidate_or_exact_observation_v1" and any(
+        if policy in {
+            "candidate_or_exact_observation_v1",
+            "candidate_or_exact_manifest_v2",
+        } and any(
             source_root == "codex-rs" or source_root.startswith("codex-rs/")
             for source_root in roots
         ):
@@ -290,7 +365,11 @@ def verify_source_identity(
                     "observed source paths omit Rust workspace build inputs "
                     + ", ".join(missing_workspace_inputs)
                 )
-        observations.append((observed, sorted(set(paths + observed_paths))))
+        if policy == "candidate_or_exact_manifest_v2":
+            observed = checked_observation_identity(row["observedAtHead"])
+        else:
+            observed = checked_identity(row["observedAtHead"], candidate)
+            observations.append((observed, sorted(set(paths + observed_paths))))
     else:
         observed = None
         if mapping_mode == "exact_blob":
@@ -303,7 +382,11 @@ def verify_source_identity(
         and source not in (candidate, observed)
     ):
         raise ValueError("source base is neither candidate nor exact observed source")
-    checked_paths = sorted({path for _, items in observations for path in items})
+    checked_paths = (
+        sorted(set(paths + observed_paths))
+        if policy == "candidate_or_exact_manifest_v2"
+        else sorted({path for _, items in observations for path in items})
+    )
     for path in checked_paths:
         if not checked_source_path(ROOT, path).exists():
             raise ValueError(f"missing observed source/evidence: {path}")
@@ -311,6 +394,8 @@ def verify_source_identity(
         require_clean_candidate(candidate, checked_paths)
     # Validate the candidate first: a missing path at both ends is not a rebind.
     require_tracked_paths(candidate["commit"], checked_paths)
+    if policy == "candidate_or_exact_manifest_v2":
+        checked_paths = _validate_exact_source_objects(row, checked_paths, candidate)
     for identity, observed_paths in observations:
         if identity == candidate:
             continue
@@ -349,6 +434,13 @@ def tracked_source_paths(row: dict) -> list[str]:
     if isinstance(roots, str):
         roots = [roots]
     paths = set(evidence_paths(row, roots))
+    if row.get("sourceIdentityPolicy") == "candidate_or_exact_manifest_v2":
+        observed_paths = row.get("observedSourcePaths", roots)
+        if not isinstance(observed_paths, list) or any(
+            not isinstance(path, str) for path in observed_paths
+        ):
+            raise ValueError("invalid observed source paths")
+        paths.update(observed_paths)
     for entry in row.get("sourceObjects", []):
         if not isinstance(entry, dict) or not isinstance(entry.get("path"), str):
             raise ValueError("invalid explicit source object path")
@@ -448,7 +540,10 @@ def _ephemeral_untracked_artifact(path: str) -> bool:
 
 
 def require_clean_candidate(
-    candidate: dict[str, str], paths: list[str] | None = None
+    candidate: dict[str, str],
+    paths: list[str] | None = None,
+    *,
+    hidden_scope: list[str] | None = None,
 ) -> None:
     # This is a quiescent-checkout verifier, not a concurrent build attestor.
     # Untracked CI reports outside mapped roots are not source mutations.
@@ -461,11 +556,22 @@ def require_clean_candidate(
         for record in git("ls-files", "-v", "-z").split("\0")
         if record and (record[0] == "S" or record[0].islower())
     ]
+    if hidden_scope is not None:
+        scopes = tuple(scope.rstrip("/") for scope in hidden_scope if scope)
+        hidden = [
+            path
+            for path in hidden
+            if any(path == scope or path.startswith(scope + "/") for scope in scopes)
+        ]
     if hidden:
         raise ValueError(
             "candidate index hides tracked paths (assume-unchanged/skip-worktree): "
             + ", ".join(repr(path) for path in hidden[:5])
-            + "; verify a full checkout without hidden index entries"
+            + (
+                "; materialize the selected module inputs before verification"
+                if hidden_scope is not None
+                else "; verify a full checkout without hidden index entries"
+            )
         )
     if current_source_base() != candidate or git(
         "status", "--porcelain=v1", "--untracked-files=no"
@@ -769,7 +875,11 @@ def migrate_map(row: dict, module: dict, lanes: dict, source_base: dict) -> dict
     )
     if (
         "observedAtHead" in migrated
-        or migrated.get("sourceIdentityPolicy") == "candidate_or_exact_observation_v1"
+        or migrated.get("sourceIdentityPolicy")
+        in {
+            "candidate_or_exact_observation_v1",
+            "candidate_or_exact_manifest_v2",
+        }
         or migrated.get("mappingSourceIdentityMode") == "exact_blob"
     ):
         # A navigation-only migration must survive committing the map itself.
@@ -783,9 +893,10 @@ def migrate_map(row: dict, module: dict, lanes: dict, source_base: dict) -> dict
         }
         observed_paths = set(migrated.get("observedSourcePaths", []))
         observed_paths.update(migrated["resolvedRoots"])
-        if migrated.get(
-            "sourceIdentityPolicy"
-        ) == "candidate_or_exact_observation_v1" and any(
+        if migrated.get("sourceIdentityPolicy") in {
+            "candidate_or_exact_observation_v1",
+            "candidate_or_exact_manifest_v2",
+        } and any(
             root == "codex-rs" or root.startswith("codex-rs/")
             for root in migrated["resolvedRoots"]
         ):
@@ -834,7 +945,11 @@ def migrate(selected_modules: list[str] | None = None):
         row = load(str(path.relative_to(ROOT)))
         if row.get("module", mid) != mid:
             raise SystemExit(f"{mid}: identity")
-        anchor = checked_identity(row.get("sourceBase"), source_base)
+        anchor = checked_identity(
+            row.get("sourceBase"),
+            source_base,
+            require_ancestor=(row.get("mappingSourceIdentityMode") != "exact_blob"),
+        )
         mapping_mode = row.get("mappingSourceIdentityMode", "path_only")
         migrated = migrate_map(row, by_id[mid], lanes, anchor)
         if "observedAtHead" in row:
@@ -1305,6 +1420,7 @@ def verify(
     expected_sha: str | None = None,
     expected_tree: str | None = None,
     profile: str = "qualification",
+    selected_modules: list[str] | None = None,
 ):
     """Validate current navigation or strictly qualify mapped source identity.
 
@@ -1332,7 +1448,35 @@ def verify(
             raise ValueError(
                 f"expected candidate tree {expected_tree}, observed {candidate['tree']}"
             )
-        if profile == "qualification":
+        requested_modules: tuple[str, ...] | None = None
+        preflight_paths: list[str] = []
+        if selected_modules is not None:
+            requested_modules = tuple(dict.fromkeys(selected_modules))
+            if not requested_modules:
+                raise ValueError("empty module selection")
+            if any(
+                not isinstance(module_id, str)
+                or re.fullmatch(r"[a-z0-9]+(?:[._-][a-z0-9]+)*", module_id) is None
+                for module_id in requested_modules
+            ):
+                raise ValueError("invalid module selection")
+            preflight_paths = [
+                "docs/modules/MODULES.json",
+                "docs/readiness/READINESS.json",
+                "scripts/hepta-implementation-maps.py",
+                "scripts/hepta_module_source_roots.py",
+                *(
+                    f"docs/modules/{module_id}/IMPLEMENTATION_MAP.json"
+                    for module_id in requested_modules
+                ),
+            ]
+            if profile == "qualification":
+                require_clean_candidate(
+                    candidate,
+                    preflight_paths,
+                    hidden_scope=preflight_paths,
+                )
+        elif profile == "qualification":
             require_clean_candidate(candidate)
         modules = load("docs/modules/MODULES.json")["modules"]
         if not isinstance(modules, list) or not modules:
@@ -1340,6 +1484,12 @@ def verify(
         ids = [module["id"] for module in modules]
         if len(set(ids)) != len(ids):
             raise ValueError("duplicate module identity")
+        if requested_modules is not None:
+            unknown = sorted(set(requested_modules).difference(ids))
+            if unknown:
+                raise ValueError("unknown modules: " + ", ".join(unknown))
+            requested = set(requested_modules)
+            modules = [module for module in modules if module["id"] in requested]
         lanes = lane_by_module()
     except (ValueError, OSError, subprocess.CalledProcessError) as exc:
         raise SystemExit(f"FAIL_HEPTA_IMPLEMENTATION_MAPS: {exc}") from exc
@@ -1567,10 +1717,19 @@ def verify(
         ) as exc:
             failures.append(f"{mid}: {exc}")
     try:
-        # Qualification requires a quiescent checkout. Development navigation
-        # also works on edits that have not yet been committed.
+        # Qualification requires a quiescent checkout. Selected-module mode
+        # scopes hidden-index checks to every verifier, registry and evidence
+        # input; tracked worktree dirt still fails globally. Development
+        # navigation does not attest historical evidence or checkout identity.
         if profile == "qualification":
-            require_clean_candidate(candidate, sorted(checked_paths))
+            verification_paths = sorted(set(checked_paths).union(preflight_paths))
+            require_clean_candidate(
+                candidate,
+                verification_paths,
+                hidden_scope=(
+                    verification_paths if requested_modules is not None else None
+                ),
+            )
     except (ValueError, subprocess.CalledProcessError) as exc:
         failures.append(str(exc))
     if failures:
@@ -1581,6 +1740,11 @@ def verify(
                 "status": "PASS_HEPTA_IMPLEMENTATION_MAPS",
                 "modules": len(modules),
                 "maps": len(modules),
+                **(
+                    {"selectedModules": [module["id"] for module in modules]}
+                    if requested_modules is not None
+                    else {}
+                ),
                 "productionImplementationProved": False,
                 "candidateSource": candidate,
                 "verificationProfile": profile,
@@ -1608,7 +1772,7 @@ def main():
         "--module",
         action="append",
         dest="modules",
-        help="rebind only this module (repeatable; migrate only)",
+        help="select only this module (repeatable; migrate or verify)",
     )
     parser.add_argument(
         "--require-current-source",
@@ -1634,8 +1798,8 @@ def main():
         parser.error("--require-current-source requires the qualification profile")
     if args.require_current_source and args.command != "verify":
         parser.error("--require-current-source applies only to verify")
-    if args.modules is not None and args.command != "migrate":
-        parser.error("--module applies only to migrate")
+    if args.modules is not None and args.command not in {"migrate", "verify"}:
+        parser.error("--module applies only to migrate or verify")
     if (
         args.expected_sha is not None or args.expected_tree is not None
     ) and args.command != "verify":
@@ -1649,6 +1813,7 @@ def main():
                 expected_sha=args.expected_sha,
                 expected_tree=args.expected_tree,
                 profile=args.profile,
+                selected_modules=args.modules,
             ),
             "sync-plasticity-status": sync_plasticity_status,
         }[args.command]()
