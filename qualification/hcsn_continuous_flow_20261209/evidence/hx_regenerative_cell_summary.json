@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.hcsn.hx-regenerative-cell-qualification.v1",
+  "passed": true,
+  "started_utc": "2026-12-10T02:34:20.586418+00:00",
+  "finished_utc": "2026-12-10T02:34:29.169374+00:00",
+  "summary": {
+    "input_entries": 7,
+    "scalar_entries": 21,
+    "time_observations": 42,
+    "passed_scalar_entries": 21,
+    "passed_time_observations": 42,
+    "passed_semantic_checks": 7,
+    "max_scalar_normalized_value_error": 2.6098113299534732e-11,
+    "max_scalar_normalized_gradient_or_jvp_error": 7.57648438329679e-12,
+    "max_activity_normalized_value_error": 3.964777175994336e-16,
+    "max_activity_normalized_gradient_or_jvp_error": 9.637963397018604e-15,
+    "declared_drift_signs_retained": true,
+    "scope": "single fixed-half-line full-HX regenerative cell; no task or speed claim"
+  },
+  "source_manifest_sha256": "37af161c7e0389074e30724b0c9e4183a2dc1d584ce28722d6b8fa7b587ddbf7",
+  "source_sha256": {
+    "finite_renewal/renewal.py": "988f5b70e991ff3089d0e05576b2161ad3855519eaa850e07d13665e46380938",
+    "history/semigroup_source_23b960/MODEL.md": "8919ff5f44af1e8929f2a6838d765f8e0333c807190834f6a957db8a142b611b",
+    "history/semigroup_source_23b960/SOURCE_MANIFEST.json": "79f0bd6de4e69a405e5d6cb419ab5bb3687a930548b72d8ff056b8773ad39dac",
+    "history/upstream_951e/qualification/hcsn_reset_identification_20261204/hx_reset_bridge/native_source/theory/he_xiong_reference.py": "0a82fa1bd8bd8802a5c351a9b8a2e3223b3a7ca9d50acd8f12cbd1ce9141b78d",
+    "hx_exact_reference.py": "076a03c558e1667c4ac68c3f2675b4d14bb056ac01610316018195963664ae18",
+    "hx_price_gradient_v3.py": "574c70882f45d8b5adaeb5edc0367754c00e867887b08bebb08512145618bc98",
+    "hx_price_gradient_v4.py": "cca0113e1b31c6842fb0cada2b4e913cb300713021a3051d546495e180b632f6",
+    "hx_regenerative_cell/PROTOCOL.md": "26d1361043a5859f14f985baa04234b7e16e25c503348ca0f72f465696a989e6",
+    "hx_regenerative_cell/README.md": "4c577a8e40b773e11051d06e92dce8472c6fdb395386a45ccec714ac759349fb",
+    "hx_regenerative_cell/cell.py": "9627681193bdef24ce32607bcff06b363928a839e6fcbf40c6751b93d10a38f4",
+    "hx_regenerative_cell/qualify.py": "318f3b5243e9a1ea85fe0871735d6d3bc91c561f4653595686ec5f1b5c0b005e",
+    "hx_same_generator_reset_review_v4.md": "ba1daad8d1ffbbd1f6e9d271bd44be7a159975a7dd8de30553feb8d55eb668f8",
+    "qualify_hx_price_gradient_v3_exact_binary.py": "e76da9694a6ed846f247e824f5b17d918a65581fcd0c3ca2ef4c2315e46961b1",
+    "verify_hx_stabilization.py": "e668a50514b10bee3cb44fc0c2acc7902c24eeaa20b8bb055958284f51398234"
+  },
+  "oracle": "original closed HX resolvent plus independent reflection law, mp.diff, exact binary64 inputs",
+  "oracle_digits": 80,
+  "environment": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "mpmath": "1.3.0"
+  },
+  "compute_scope": "scalar mathematical qualification with oracle cost, not a throughput benchmark",
+  "total_wall_seconds": 8.584704804000467,
+  "total_cpu_seconds": 8.556730182999999,
+  "full_result_sha256": "5381a7fd2f7cd6f60c9ea8d406768b4e40a0bdc4751ce995c7a4956f29061eb3",
+  "full_result_bytes": 1319726
+}

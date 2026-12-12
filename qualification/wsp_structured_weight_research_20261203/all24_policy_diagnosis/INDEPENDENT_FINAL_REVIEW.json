@@ -1,0 +1,35 @@
+{
+  "execution": {
+    "DP": 0,
+    "NN": 0,
+    "QR": 0,
+    "occupancy": 0,
+    "source_functions": 0
+  },
+  "findings": [
+    "Mathematics, 24 input points and fixed acceptance budgets are unchanged.",
+    "Actual device 66306 and minimum initial free space are admitted before output creation.",
+    "One MiB shake reserve is fully written, fsynced, read back and physical allocated blocks checked; release occurs on normal and failure paths before final cost snapshot.",
+    "Completed ZIP and output directory are fsynced before complete member readback and cost snapshot.",
+    "No-bytecode invocation is now required; path metadata wording matches the actual path-based version checks."
+  ],
+  "mechanical_patch": {
+    "bytes": 5793,
+    "sha256": "3b84b7fe3f7804b16090b7b6a76ad0e3a2490bd157d57af0277441828b0c14dd"
+  },
+  "new_review_protocol": {
+    "bytes": 3815,
+    "sha256": "974a25a2656333cb95f025d2b900c81d94c09f9dde6dd8dd3fd49eaa7666c253"
+  },
+  "new_source": {
+    "bytes": 21218,
+    "sha256": "b5e67322db52d1d62290726e754e986e47221d4b5be4244a395f8bcd9fd6bb7f"
+  },
+  "previous_review": {
+    "bytes": 3553,
+    "sha256": "37c94006ec84355d66091e7b820a124117eea2a2d43bed59bbedc3c666c2745d"
+  },
+  "schema": "hepta.independent.static-review.sealing-delta.v1",
+  "scope": "Full original source/method/protocol static review plus this complete mechanical delta; no observed numerical result and no new authorization beyond root existing unique-run plan.",
+  "status": "PASS_STATIC_REVIEW_AFTER_MECHANICAL_SEAL_FIX"
+}

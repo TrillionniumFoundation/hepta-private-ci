@@ -1,0 +1,190 @@
+{
+  "binary": {
+    "bytes": 998240,
+    "sha256": "e007461d989402e2deeb77738616aba21143efc0f19cef23f5a9954890eada82"
+  },
+  "binary_path": "/home/qq/.local/state/hepta-compute/wsp-20a6-act-confidence-cube-native-build-v1/act_confidence_cube_native_v3",
+  "budget": {
+    "actual_child_CPU_seconds": 15,
+    "actual_child_wall_seconds": 30,
+    "aggregate_child_CPU_seconds": 20,
+    "child_address_space_bytes": 805306368,
+    "combined_CPU_seconds": 30,
+    "control_child_CPU_seconds": 2,
+    "control_child_wall_seconds": 5,
+    "file_size_bytes": 16777216,
+    "owner_wall_seconds": 60,
+    "owner_watchdog_seconds": 65
+  },
+  "expected_comparison_counts": {
+    "affine_values": 21504,
+    "global_and_center_and_row_fractions": 3048,
+    "hidden_box_values": 86016,
+    "parameter_words": 256,
+    "preactivation_values": 64512,
+    "saved_first_layer_errors": 21504
+  },
+  "expected_native_work": {
+    "backward_calls": 0,
+    "exact_W1_reconstructions": 10752,
+    "exact_cube_unit_bounds": 21504,
+    "exact_fixed_W1_input_multiplications": 8268288,
+    "exact_hidden_unit_boxes": 43008,
+    "exact_row_family_bounds": 336,
+    "new_GELU_calls": 0,
+    "new_backbone_calls": 0,
+    "new_candidate_parameters": 0,
+    "new_graph_DP": 0,
+    "new_neural_graph_executions": 0,
+    "new_worlds": 0,
+    "optimizer_steps": 0,
+    "reference_parameter_RNE32_additions": 128,
+    "reference_parameter_RNE32_products": 128
+  },
+  "expected_positive_invocations": 1,
+  "expected_temporary_refusal_invocations": 12,
+  "h_outer_timeout_seconds": 90,
+  "input_pins": {
+    "ACTUAL_REQUEST.private.json": {
+      "bytes": 9662071,
+      "sha256": "4a26b0bd8d36c1a63717f8d9a337d64ad6d87a307eb16bfde8fb985f7be70bb4"
+    },
+    "AFFINE.private.json": {
+      "bytes": 1690420,
+      "sha256": "f98b614fd23d4a794f5a1d3159d10f2a2094c5ce83bfd1d7da1c4e065a38c5bf"
+    },
+    "BOX_B1_E0.private.json": {
+      "bytes": 2997075,
+      "sha256": "7479eb245d0c9058f5d8d2dc7818b4da15f0d553d836f6ad15a69821b834d399"
+    },
+    "BOX_B1_E1.private.json": {
+      "bytes": 2997088,
+      "sha256": "37acc11a106564fb95a7feb59ab58cee0643bc2b95cba6e8e0dd75941bd4d717"
+    },
+    "BOX_B2_E0.private.json": {
+      "bytes": 2997347,
+      "sha256": "286dc030ea0ae2ad2371da9910d3cd9fc92aa8727a640301bce421c6a1a2ee64"
+    },
+    "BOX_B2_E1.private.json": {
+      "bytes": 2997368,
+      "sha256": "202ecf8ebd58f8af33833bde93402c2c2b97d2f4ace0d5bdd50b649b5391d20f"
+    },
+    "CONFIDENCE_CUBE_PROOF_ZH.md": {
+      "bytes": 13481,
+      "sha256": "debd9ada54d7bc4a20dacfd75b8bfeb0feff311ede0b163101737aa88386d6b5"
+    },
+    "PARAMETER_ROUNDING.private.json": {
+      "bytes": 8942,
+      "sha256": "2dbd60f4f9e782f6b7377a9c23419b4dd60a1effc53fe3c6184bbcd12de089cb"
+    },
+    "REFERENCE_PROTOCOL_FROZEN.json": {
+      "bytes": 19042,
+      "sha256": "1aade4173cad020714106c2bbe3de86cba87784308902aee58765d3cf60e2f76"
+    },
+    "REFERENCE_RESULT.json": {
+      "bytes": 593614,
+      "sha256": "85b9a5f6efaa8cebfa11aaf558f406138ae9eaa8faaeb561dbbcf22b50969f89"
+    },
+    "REFERENCE_SOURCE.py": {
+      "bytes": 27584,
+      "sha256": "620b73f17eafed1b3b017c7f25c6799ce776c481005fda0830c26d84b26fbca6"
+    },
+    "SOURCE_BINDING.json": {
+      "bytes": 3681,
+      "sha256": "03cb8f884d69812fefa54b9f5af5e8667a47f698e4a3698922bed884273f5c97"
+    }
+  },
+  "math_profile_sha256": "debd9ada54d7bc4a20dacfd75b8bfeb0feff311ede0b163101737aa88386d6b5",
+  "named_source_binding_sha256": "03cb8f884d69812fefa54b9f5af5e8667a47f698e4a3698922bed884273f5c97",
+  "negative_controls": [
+    [
+      "unexpected_teacher",
+      "unknown field"
+    ],
+    [
+      "unreviewed_upstream",
+      "unreviewed confidence feature semantics"
+    ],
+    [
+      "model_request_digest",
+      "complete SHA-256 binding mismatch"
+    ],
+    [
+      "unreviewed_resident",
+      "unreviewed source semantics"
+    ],
+    [
+      "duplicate_feature",
+      "duplicate retained feature file"
+    ],
+    [
+      "wrong_k_word",
+      "fixed F32 k/255 must encode actual k=7"
+    ],
+    [
+      "nonfinite_feature",
+      "nonfinite F32 word"
+    ],
+    [
+      "unsupported_dyadic_precision",
+      "retained dyadics exceed checked-i128 arithmetic profile"
+    ],
+    [
+      "coordinate_cap_excess",
+      "retained coordinate magnitude exceeds arithmetic profile"
+    ],
+    [
+      "nonfinite_factor",
+      "nonfinite F32 word"
+    ],
+    [
+      "wrong_rank",
+      "wrong dtype/shape for model.act_head.2.A"
+    ],
+    [
+      "stored_product_overflow",
+      "nonfinite F32 word"
+    ]
+  ],
+  "original_model_request_sha256": "8a267967ddeaf23e3630c999b113f114b99acf6aa80de44cbf062add85138ce0",
+  "owner_source": {
+    "bytes": 17620,
+    "sha256": "19868d3889eaa2f6cda51ff55f612762c8dd9c5f54a3682cc35dbd4170150752"
+  },
+  "reference_protocol_sha256": "1aade4173cad020714106c2bbe3de86cba87784308902aee58765d3cf60e2f76",
+  "reference_result_sha256": "85b9a5f6efaa8cebfa11aaf558f406138ae9eaa8faaeb561dbbcf22b50969f89",
+  "reference_source_sha256": "620b73f17eafed1b3b017c7f25c6799ce776c481005fda0830c26d84b26fbca6",
+  "required_false_fields": [
+    "named_source_binding_is_complete_execution_closure",
+    "opaque_backend_conformance_proved",
+    "activation_global_error_proved",
+    "deployed_F64_norm_filter_equivalence_proved",
+    "PRICE_quality_improvement_proved",
+    "upstream_execution_authenticated_by_native",
+    "pooled_or_W1_edits_covered",
+    "full_321m_model_inference_or_universal_no_go",
+    "production_eligible",
+    "PR304_claims_expanded"
+  ],
+  "schema": "hepta.act.confidence-cube.native-actual-plan.v1",
+  "scientific_native_actual_executions_before_freeze": 0,
+  "scope": [
+    "One exact native profile validation on all 42 original development rows, both original/current stored centers, B=1/2 and activation error=0/1; all 336 cases retained.",
+    "No repeated Python 8.3M W1 reconstruction. Fraction verifier consumes saved completed independent affine/box/result evidence and derives 21,504 preactivation bounds from those sums plus 768 F16 beta words.",
+    "Native work 8,268,288 fixed products differs explicitly from prior Python 8,300,544 products because 3 observed-confidence products per unit are unnecessary.",
+    "No new NN/GELU/capture/backbone/backward/optimizer/DP/world. Bound arithmetic and comparisons are charged scientific computation.",
+    "All 12 temporary refusal inputs are deterministic from the pinned original request and owner source; complete byte hashes/lengths and stdout/stderr retained. No candidate edit or selection.",
+    "Complete original 42 full-feature ACT bytes reconstructed and SHA compared to prior captured X772; no new producer authentication claim.",
+    "All backend/global-activation/F64-norm-filter/PRICE/full-model/production claims remain false.",
+    "Complete waited native CPU plus whole owner CPU includes all validation/comparison/file hashes; only small final receipts/serialization/exit excluded. Archive/transfer/preparation separately charged.",
+    "Fixed executable and frozen protocol; any failure retained, no automatic retry or profile change.",
+    "Exception cleanup waits at most 5 seconds after killing only the launched process group; unreaped children force failure with cleanup_incomplete/cost_partial, never a complete-cost claim."
+  ],
+  "source_parent_commit": "e2fd68d325ceb783010cfc66ba0e7e74c3c185d7",
+  "status": "FROZEN_AFTER_INDEPENDENT_REVIEW",
+  "upstream_source_sha256": "09367ede4c900fba2116e3dfdfe857dce63aa717e773b63f91051a1bc1191e7f",
+  "verification_source": {
+    "bytes": 15453,
+    "sha256": "bf3d3465ae3e68ea49ed35ca4b430efe9a6b18204760c30effd00bf29228b65c"
+  }
+}

@@ -116,7 +116,7 @@ async fn dispatch_waiter_rejects_a_lease_that_expired_behind_the_writer() {
         .expect("open");
     let operation = intent(b"expired while waiting");
     store.prepare_intent(&operation).await.expect("prepare");
-    let (authority, signed, _authority_dir) = authority_fixture(&operation, 29);
+    let (authority, signed, _authority_dir) = authority_fixture(&operation);
     let claim = store
         .claim_next(
             &operation.destination,

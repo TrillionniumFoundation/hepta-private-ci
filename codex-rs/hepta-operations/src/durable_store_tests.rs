@@ -145,7 +145,6 @@ async fn expired_safe_lease_can_be_taken_over_by_higher_generation() {
 #[cfg(unix)]
 fn authority_fixture(
     operation: &OperationIntentV1,
-    nonce: u8,
 ) -> (
     codex_hepta_contracts::FinalUseAuthority,
     SignedFinalUseGrant,
@@ -158,6 +157,8 @@ fn authority_fixture(
     use std::time::UNIX_EPOCH;
 
     let signing = SigningKey::from_bytes(&[47; 32]);
+    let directory = tempfile::tempdir().expect("authority tempdir");
+    let fixture_nonce = Digest32::of_bytes(directory.path().as_os_str().as_encoded_bytes());
     let now = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .expect("clock")
@@ -166,8 +167,8 @@ fn authority_fixture(
         schema_version: 1,
         signer_id: "security-owner".to_owned(),
         authority_epoch: 9,
-        grant_id: format!("grant-{nonce}"),
-        nonce: [nonce; 32],
+        grant_id: format!("grant-{fixture_nonce}"),
+        nonce: *fixture_nonce.as_array(),
         binding: operation.final_use_binding(),
         not_before_unix_ms: now.saturating_sub(1_000),
         expires_at_unix_ms: now + 30_000,
@@ -176,7 +177,6 @@ fn authority_fixture(
         .sign(&grant.signing_bytes().expect("signing bytes"))
         .to_bytes()
         .to_vec();
-    let directory = tempfile::tempdir().expect("authority tempdir");
     std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(0o700))
         .expect("permissions");
     let authority = codex_hepta_contracts::FinalUseAuthority::open_state_dir(
@@ -215,7 +215,7 @@ async fn crash_after_dispatch_admission_recovers_as_indeterminate_not_retryable(
         .await
         .expect("claim")
         .expect("row");
-    let (authority, signed, _authority_dir) = authority_fixture(&claim.intent, 5);
+    let (authority, signed, _authority_dir) = authority_fixture(&claim.intent);
     let authorized = store
         .authorize_dispatch(&authority, &signed, &claim)
         .await
@@ -265,7 +265,7 @@ async fn acknowledgement_loss_stays_indeterminate_until_terminal_observer() {
     let operation = intent(b"payload");
     let store = DurableOperationStore::open(&path).await.expect("open");
     store.prepare_intent(&operation).await.expect("prepare");
-    let (authority, signed, _authority_dir) = authority_fixture(&operation, 6);
+    let (authority, signed, _authority_dir) = authority_fixture(&operation);
     let claim = store
         .claim_next(
             &operation.destination,
@@ -339,7 +339,7 @@ async fn newer_generation_adopts_unsettled_dispatch_and_fences_predecessor() {
         .await
         .expect("claim")
         .expect("row");
-    let (authority, signed, _authority_dir) = authority_fixture(&stale_claim.intent, 17);
+    let (authority, signed, _authority_dir) = authority_fixture(&stale_claim.intent);
     let authorized = store
         .authorize_dispatch(&authority, &signed, &stale_claim)
         .await
@@ -421,13 +421,125 @@ async fn newer_generation_adopts_unsettled_dispatch_and_fences_predecessor() {
 
 #[cfg(unix)]
 #[tokio::test]
+async fn newer_generation_handoff_before_effect_entry_keeps_old_effect_count_zero() {
+    let directory = tempfile::tempdir().expect("tempdir");
+    let path = directory.path().join("operations.sqlite3");
+    let operation = intent(b"handoff-before-entry");
+    let store = DurableOperationStore::open(&path).await.expect("open");
+    store.prepare_intent(&operation).await.expect("prepare");
+    let stale_claim = store
+        .claim_next(
+            &operation.destination,
+            &stable_id("worker:old-generation"),
+            generation(1),
+            Duration::from_secs(30),
+        )
+        .await
+        .expect("claim")
+        .expect("row");
+    let (authority, signed, _authority_dir) = authority_fixture(&stale_claim.intent);
+    let authorized = store
+        .authorize_dispatch(&authority, &signed, &stale_claim)
+        .await
+        .expect("authorize");
+
+    let adopted = store
+        .adopt_unsettled_generation(&operation.scope_id, &operation.operation_id, generation(2))
+        .await
+        .expect("handoff");
+    assert_eq!(adopted.state, DurableOperationState::Indeterminate);
+
+    let effect_count = std::cell::Cell::new(0_u32);
+    let result = store
+        .execute_authorized(authorized, |_| {
+            effect_count.set(effect_count.get() + 1);
+            DispatchEffect::Dispatched {
+                value: (),
+                dispatch_digest: Digest32::of_bytes(b"must-not-dispatch"),
+                acknowledgement_digest: None,
+            }
+        })
+        .await;
+    assert!(matches!(result, Err(DurableOperationError::StaleLease)));
+    assert_eq!(
+        effect_count.get(),
+        0,
+        "a predecessor generation must not cross the physical effect entry"
+    );
+}
+
+#[cfg(unix)]
+#[tokio::test]
+async fn revocation_before_effect_entry_keeps_effect_count_zero_and_requeues() {
+    let directory = tempfile::tempdir().expect("tempdir");
+    let path = directory.path().join("operations.sqlite3");
+    let operation = intent(b"revoked-before-entry");
+    let store = DurableOperationStore::open(&path).await.expect("open");
+    store.prepare_intent(&operation).await.expect("prepare");
+    let claim = store
+        .claim_next(
+            &operation.destination,
+            &stable_id("worker:revoked"),
+            generation(1),
+            Duration::from_secs(30),
+        )
+        .await
+        .expect("claim")
+        .expect("row");
+    let (authority, signed, _authority_dir) = authority_fixture(&claim.intent);
+    let authorized = store
+        .authorize_dispatch(&authority, &signed, &claim)
+        .await
+        .expect("authorize");
+    authority
+        .update_revocations(FinalUseRevocations {
+            authority_epoch: 9,
+            revision: 2,
+            revoked_grant_ids: BTreeSet::from([signed.grant.grant_id.clone()]),
+        })
+        .expect("revoke before entry");
+
+    let effect_count = std::cell::Cell::new(0_u32);
+    let result = store
+        .execute_authorized(authorized, |_| {
+            effect_count.set(effect_count.get() + 1);
+            DispatchEffect::Dispatched {
+                value: (),
+                dispatch_digest: Digest32::of_bytes(b"must-not-dispatch"),
+                acknowledgement_digest: None,
+            }
+        })
+        .await;
+    assert!(matches!(result, Err(DurableOperationError::Authority(_))));
+    assert_eq!(effect_count.get(), 0);
+    let record = store
+        .operation(&operation.scope_id, &operation.operation_id)
+        .await
+        .expect("lookup")
+        .expect("operation");
+    assert_eq!(record.state, DurableOperationState::Prepared);
+    let outbox = store
+        .outbox_status(
+            &operation.destination,
+            &operation.scope_id,
+            &operation.operation_id,
+        )
+        .await
+        .expect("outbox")
+        .expect("row");
+    assert_eq!(outbox.state, DurableOutboxState::Queued);
+    assert!(outbox.fence > claim.fence);
+}
+
+#[cfg(unix)]
+#[tokio::test]
 async fn proven_not_dispatched_requeues_with_a_new_fence() {
     let directory = tempfile::tempdir().expect("tempdir");
     let path = directory.path().join("operations.sqlite3");
     let operation = intent(b"payload");
     let store = DurableOperationStore::open(&path).await.expect("open");
     store.prepare_intent(&operation).await.expect("prepare");
-    let (authority, signed, _authority_dir) = authority_fixture(&operation, 7);
+    let (authority, signed, _authority_dir) = authority_fixture(&operation);
     let claim = store
         .claim_next(
             &operation.destination,

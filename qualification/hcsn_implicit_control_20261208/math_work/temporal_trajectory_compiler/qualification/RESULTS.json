@@ -1,0 +1,606 @@
+{
+  "success": true,
+  "protocol": {
+    "schema": "hcsn.temporal-all-parameter-conditional-compilation.v1",
+    "purpose": "Construct the current 166-parameter QVI temporal network from supplied realizable boundary trajectories and output logits. No task labels, teacher parameters, or teacher observations are supplied to the compiler.",
+    "seed": 20261208883,
+    "training_context": {
+      "sequences": 24,
+      "steps": 32,
+      "input_features": 5
+    },
+    "holdout_contexts": [
+      {
+        "sequences": 12,
+        "steps": 16
+      },
+      {
+        "sequences": 12,
+        "steps": 64
+      }
+    ],
+    "synthetic_inputs": "Independent Gaussian innovations plus independent per-sequence offsets and ramps, in five generic control features; these are not PenDigits samples or physical timestamps.",
+    "teacher": "One seeded finite parameter set in the current parameter shapes; softplus raw gains are below 20. The teacher is used solely to generate trajectories/logits and for independent qualification comparisons, never as a compiler input or prior.",
+    "target_fields_supplied": [
+      "inputs",
+      "boundaries",
+      "target_logits"
+    ],
+    "reconstruction": "Recompute initial cubic reset deposition and every full active/age/escape law from the boundary kinematics, using the pinned dense NumPy oracle; recompute local Call/Risk fields at each current boundary.",
+    "solver": "Unregularized full-column-rank SVD: four lower 9-column rows, four upper 8-column rows, one 9-column multi-output readout. Strictly positive effective gains and strict finite sigmoid inverses; no clipping or ridge.",
+    "parameter_accounting": {
+      "controllers": 68,
+      "initial_boundaries": 8,
+      "readout_and_offsets": 90,
+      "total": 166
+    },
+    "rank_relative_tolerance": 1e-12,
+    "row_residual_tolerance": "1e-10 + 1e-10 * maximum absolute target drive/logit",
+    "qualification_gates": {
+      "maximum_parameter_recovery_error": 0.0001,
+      "forced_reconstruction_vs_teacher_law": 1e-10,
+      "forced_reconstruction_vs_teacher_observations": 1e-10,
+      "holdout_boundary_error": 1e-08,
+      "holdout_full_law_error": 1e-08,
+      "holdout_logit_error": 1e-07,
+      "mass_error": 1e-10
+    },
+    "negative_controls": [
+      "nonfinite input",
+      "invalid boundary shape",
+      "boundary outside open box",
+      "incompatible initial boundary across samples",
+      "inverse target outside box despite interior boundary states",
+      "rank-deficient lower controller from zero input",
+      "rank-deficient readout from repeated contexts",
+      "inconsistent output logits with large residual",
+      "valid kinematics generated with an inadmissible negative effective Call gain"
+    ],
+    "timing": "Separately report teacher target generation, target-law reconstruction, linear solve/decoding, autonomous validation and holdout generation/replay; report complete elapsed qualification time.",
+    "failure_policy": "Preserve failed qualification and rejection evidence; no adjustment of a gate to conceal failure.",
+    "claim_limit": "Conditional trajectory programming and identification of a known realizable teacher. Hidden paths/logit targets still have to be obtained. This is not raw-label learning, a general BP replacement, a continuum-gradient theorem, a multimodal-scale benchmark, or a training-speed advantage."
+  },
+  "compiler_received": [
+    "inputs",
+    "boundaries",
+    "target_logits"
+  ],
+  "compiler_received_teacher_parameters": false,
+  "compiler_received_teacher_observations": false,
+  "parameter_recovery_error_by_group": {
+    "input": 8.354428260304303e-15,
+    "bias": 5.9526272799814706e-12,
+    "raw_gains": 3.953323779448681e-11,
+    "links": 2.892797112963308e-12,
+    "initial_boundary": 4.0939474033052647e-16,
+    "readout": 2.54601895122164e-13,
+    "offset": 2.4716340085717547e-14
+  },
+  "parameter_coverage": {
+    "input": {
+      "written": 20,
+      "nonzero_vs_zero_reference": 20,
+      "maximum_teacher_error": 8.354428260304303e-15
+    },
+    "bias": {
+      "written": 8,
+      "nonzero_vs_zero_reference": 8,
+      "maximum_teacher_error": 5.9526272799814706e-12
+    },
+    "raw_gains": {
+      "written": 16,
+      "nonzero_vs_zero_reference": 16,
+      "maximum_teacher_error": 3.953323779448681e-11
+    },
+    "links": {
+      "written": 24,
+      "nonzero_vs_zero_reference": 24,
+      "maximum_teacher_error": 2.892797112963308e-12
+    },
+    "initial_boundary": {
+      "written": 8,
+      "nonzero_vs_zero_reference": 8,
+      "maximum_teacher_error": 4.0939474033052647e-16
+    },
+    "readout": {
+      "written": 80,
+      "nonzero_vs_zero_reference": 80,
+      "maximum_teacher_error": 2.54601895122164e-13
+    },
+    "offset": {
+      "written": 10,
+      "nonzero_vs_zero_reference": 10,
+      "maximum_teacher_error": 2.4716340085717547e-14
+    }
+  },
+  "reconstruction_vs_teacher": {
+    "law": 2.7755575615628914e-16,
+    "observations": 2.7755575615628914e-16
+  },
+  "compilation": {
+    "parameter_count": 166,
+    "parameter_counts_by_group": {
+      "input": 20,
+      "bias": 8,
+      "raw_gains": 16,
+      "links": 24,
+      "initial_boundary": 8,
+      "readout": 80,
+      "offset": 10
+    },
+    "controller_coefficients": 68,
+    "initial_boundary_parameters": 8,
+    "head_parameters": 90,
+    "systems": [
+      {
+        "system": "controller_0",
+        "rows": 768,
+        "columns": 9,
+        "rank": 9,
+        "singular_values": [
+          30.99997177717758,
+          27.65787853883395,
+          27.384405542835538,
+          25.424626045799886,
+          25.185708229445112,
+          23.978835547879964,
+          2.4941440505851187,
+          0.31115437536698776,
+          0.018681660134648618
+        ],
+        "rank_relative_tolerance": 1e-12,
+        "condition_number": 1659.3799241472313,
+        "maximum_absolute_residual": 1.3722356584366935e-12,
+        "declared_residual_tolerance": 8.249948527032842e-10,
+        "solution_l2_norm": 2.406417169370479,
+        "effective_gains": [
+          0.6902258084340984,
+          0.39085237764525876
+        ]
+      },
+      {
+        "system": "controller_1",
+        "rows": 768,
+        "columns": 9,
+        "rank": 9,
+        "singular_values": [
+          30.73549849431415,
+          27.653159056759765,
+          27.370188341208475,
+          25.422976799708138,
+          25.183423367916493,
+          23.940530736474464,
+          2.4421426793042347,
+          0.3246517139112654,
+          0.02134858764371024
+        ],
+        "rank_relative_tolerance": 1e-12,
+        "condition_number": 1439.6970425989514,
+        "maximum_absolute_residual": 2.318145675417327e-13,
+        "declared_residual_tolerance": 6.55770221819275e-10,
+        "solution_l2_norm": 1.8726292615716364,
+        "effective_gains": [
+          0.5248920660003498,
+          0.6757263538726043
+        ]
+      },
+      {
+        "system": "controller_2",
+        "rows": 768,
+        "columns": 9,
+        "rank": 9,
+        "singular_values": [
+          30.89038289501966,
+          27.617848141544055,
+          27.400675430949246,
+          25.43227671687571,
+          25.183573474362834,
+          23.98308113549745,
+          2.103490785858618,
+          0.26450494423097026,
+          0.012949741891614247
+        ],
+        "rank_relative_tolerance": 1e-12,
+        "condition_number": 2385.4052963807007,
+        "maximum_absolute_residual": 7.815970093361102e-14,
+        "declared_residual_tolerance": 4.821079763754484e-10,
+        "solution_l2_norm": 1.7546968009530928,
+        "effective_gains": [
+          0.9711107068955093,
+          0.7679253424127437
+        ]
+      },
+      {
+        "system": "controller_3",
+        "rows": 768,
+        "columns": 9,
+        "rank": 9,
+        "singular_values": [
+          30.732197638561114,
+          27.619239269555738,
+          27.37358564087889,
+          25.428792479410067,
+          25.186921464332706,
+          23.929327244767492,
+          2.5756668081561047,
+          0.34528527167034256,
+          0.02352325959200382
+        ],
+        "rank_relative_tolerance": 1e-12,
+        "condition_number": 1306.4599962586735,
+        "maximum_absolute_residual": 3.0091484859440243e-12,
+        "declared_residual_tolerance": 9.021652912314418e-10,
+        "solution_l2_norm": 3.0228022880578616,
+        "effective_gains": [
+          1.0503751033767115,
+          0.6357899179317195
+        ]
+      },
+      {
+        "system": "controller_4",
+        "rows": 768,
+        "columns": 8,
+        "rank": 8,
+        "singular_values": [
+          29.25251812796193,
+          3.666672722883599,
+          2.902610447533448,
+          1.8419741315696956,
+          1.691230843891455,
+          0.2785269673807453,
+          0.07534582565144672,
+          0.0022173073366249627
+        ],
+        "rank_relative_tolerance": 1e-12,
+        "condition_number": 13192.811679633083,
+        "maximum_absolute_residual": 1.63202784619898e-14,
+        "declared_residual_tolerance": 1.6195856186487877e-10,
+        "solution_l2_norm": 1.8518168545540932,
+        "effective_gains": [
+          0.5726915054944756,
+          0.8011795582901771
+        ]
+      },
+      {
+        "system": "controller_5",
+        "rows": 768,
+        "columns": 8,
+        "rank": 8,
+        "singular_values": [
+          29.279471282224637,
+          3.66141797036261,
+          2.9066213579625386,
+          1.8467005671485255,
+          1.5982061392029632,
+          0.20630454084077735,
+          0.08911339159313791,
+          0.0012080496909312153
+        ],
+        "rank_relative_tolerance": 1e-12,
+        "condition_number": 24236.975930729135,
+        "maximum_absolute_residual": 1.865174681370263e-14,
+        "declared_residual_tolerance": 1.4765822495778956e-10,
+        "solution_l2_norm": 1.562666211281755,
+        "effective_gains": [
+          0.8316348457690061,
+          0.7051219624992694
+        ]
+      },
+      {
+        "system": "controller_6",
+        "rows": 768,
+        "columns": 8,
+        "rank": 8,
+        "singular_values": [
+          29.29477007203766,
+          3.6679344377877263,
+          2.8959352200157285,
+          2.0887688983623467,
+          1.6757297226829042,
+          0.4302114566886816,
+          0.03576603675188765,
+          0.004408275746780918
+        ],
+        "rank_relative_tolerance": 1e-12,
+        "condition_number": 6645.403272113765,
+        "maximum_absolute_residual": 1.759703494030873e-14,
+        "declared_residual_tolerance": 1.508228123368975e-10,
+        "solution_l2_norm": 1.452090033571265,
+        "effective_gains": [
+          0.6697990251372133,
+          0.8878538381601802
+        ]
+      },
+      {
+        "system": "controller_7",
+        "rows": 768,
+        "columns": 8,
+        "rank": 8,
+        "singular_values": [
+          29.368253496160634,
+          3.661383622012333,
+          2.8957113937047323,
+          2.3308030269993423,
+          1.7084539913292103,
+          0.48013738901498204,
+          0.046045711749068456,
+          0.0056140452724302995
+        ],
+        "rank_relative_tolerance": 1e-12,
+        "condition_number": 5231.210663794171,
+        "maximum_absolute_residual": 1.865174681370263e-14,
+        "declared_residual_tolerance": 2.25908747165147e-10,
+        "solution_l2_norm": 1.5987917613085905,
+        "effective_gains": [
+          0.5077416469521144,
+          0.8324923047614565
+        ]
+      },
+      {
+        "system": "readout",
+        "rows": 24,
+        "columns": 9,
+        "rank": 9,
+        "singular_values": [
+          4.986637786366636,
+          0.18506450685177236,
+          0.13264548253016373,
+          0.08829216157912993,
+          0.005795129643451756,
+          0.005385324733841171,
+          0.004579519702766103,
+          0.0025937131961743546,
+          0.0001376286344966998
+        ],
+        "rank_relative_tolerance": 1e-12,
+        "condition_number": 36232.56021250585,
+        "maximum_absolute_residual": 3.885780586188048e-16,
+        "declared_residual_tolerance": 1.2468155450667096e-10,
+        "solution_l2_norm": 1.3826644506712729
+      }
+    ],
+    "reconstruction_mass_error": 1.2212453270876722e-15,
+    "autonomous_replay": {
+      "boundaries": 6.38378239159465e-16,
+      "full_law": 1.1657341758564144e-15,
+      "observations": 8.326672684688674e-16,
+      "features": 7.771561172376096e-16,
+      "logits": 4.718447854656915e-16,
+      "mass_error": 1.3322676295501878e-15
+    },
+    "prior_supplied": false,
+    "raw_parameter_edit_l2": null,
+    "timing_seconds": {
+      "law_reconstruction": 0.12462951899942709,
+      "linear_solve_and_decoding": 0.001595154004462529,
+      "autonomous_replay": 0.1292413659975864,
+      "total_compile": 0.2554970380006125
+    },
+    "policy": {
+      "rank_relative_tolerance": 1e-12,
+      "residual_absolute_tolerance": 1e-10,
+      "residual_relative_tolerance": 1e-10,
+      "law_mass_tolerance": 1e-10,
+      "replay_boundary_tolerance": 1e-09,
+      "replay_law_tolerance": 1e-09,
+      "replay_logit_tolerance": 1e-08
+    }
+  },
+  "holdouts": [
+    {
+      "sequences": 12,
+      "steps": 16,
+      "errors": {
+        "boundaries": 2.220446049250313e-16,
+        "full_law": 1.1657341758564144e-15,
+        "observations": 5.551115123125783e-16,
+        "logits": 2.1094237467877974e-15,
+        "mass_error": 8.881784197001252e-16
+      },
+      "teacher_generation_seconds": 0.014908096003637183,
+      "autonomous_replay_seconds": 0.01880068799800938
+    },
+    {
+      "sequences": 12,
+      "steps": 64,
+      "errors": {
+        "boundaries": 2.1094237467877974e-15,
+        "full_law": 2.0261570199409107e-15,
+        "observations": 2.220446049250313e-15,
+        "logits": 4.9682480351975755e-15,
+        "mass_error": 2.3314683517128287e-15
+      },
+      "teacher_generation_seconds": 0.06861504399421392,
+      "autonomous_replay_seconds": 0.0710304200038081
+    }
+  ],
+  "negative_controls": [
+    {
+      "name": "nonfinite_input",
+      "rejected": true,
+      "code": "invalid_inputs",
+      "expected_code": "invalid_inputs",
+      "expected_reason": true,
+      "details": {},
+      "seconds": 4.066999827045947e-05
+    },
+    {
+      "name": "wrong_boundary_shape",
+      "rejected": true,
+      "code": "invalid_boundaries",
+      "expected_code": "invalid_boundaries",
+      "expected_reason": true,
+      "details": {},
+      "seconds": 1.3195996871218085e-05
+    },
+    {
+      "name": "boundary_box",
+      "rejected": true,
+      "code": "boundary_domain",
+      "expected_code": "boundary_domain",
+      "expected_reason": true,
+      "details": {},
+      "seconds": 2.511499769752845e-05
+    },
+    {
+      "name": "sample_specific_initial_boundary",
+      "rejected": true,
+      "code": "incompatible_initial_boundary",
+      "expected_code": "incompatible_initial_boundary",
+      "expected_reason": true,
+      "details": {},
+      "seconds": 4.5829001464881e-05
+    },
+    {
+      "name": "impossible_inverse_target",
+      "rejected": true,
+      "code": "target_speed_domain",
+      "expected_code": "target_speed_domain",
+      "expected_reason": true,
+      "details": {
+        "minimum_target": -0.9644488025987767,
+        "maximum_target": 0.8441578873169643
+      },
+      "seconds": 0.00010214200301561505
+    },
+    {
+      "name": "rank_deficient_controller",
+      "rejected": true,
+      "code": "rank_deficient",
+      "expected_code": "rank_deficient",
+      "expected_reason": true,
+      "details": {
+        "system": "controller_0",
+        "rows": 768,
+        "columns": 9,
+        "rank": 4,
+        "singular_values": [
+          29.110095920984282,
+          0.3691727582325652,
+          0.014940994961705712,
+          0.00019021941416231145,
+          1.7163122378268016e-16,
+          9.787959427672266e-18,
+          2.0415697615475256e-20,
+          7.669101719681864e-22,
+          0.0
+        ],
+        "rank_relative_tolerance": 1e-12,
+        "condition_number": null
+      },
+      "seconds": 0.12958433099993272
+    },
+    {
+      "name": "rank_deficient_head",
+      "rejected": true,
+      "code": "rank_deficient",
+      "expected_code": "rank_deficient",
+      "expected_reason": true,
+      "details": {
+        "system": "readout",
+        "rows": 24,
+        "columns": 9,
+        "rank": 1,
+        "singular_values": [
+          5.01025809840448,
+          7.172788233367275e-17,
+          1.065354477314727e-32,
+          1.5690475399198466e-48,
+          1.6117741425964198e-64,
+          6.450768651401032e-80,
+          3.4378645854169575e-98,
+          4.965900801882347e-115,
+          6.432956754106651e-134
+        ],
+        "rank_relative_tolerance": 1e-12,
+        "condition_number": 7.788421856257696e+133
+      },
+      "seconds": 0.11105641299946001
+    },
+    {
+      "name": "inconsistent_logits",
+      "rejected": true,
+      "code": "excessive_residual",
+      "expected_code": "excessive_residual",
+      "expected_reason": true,
+      "details": {
+        "system": "readout",
+        "rows": 24,
+        "columns": 9,
+        "rank": 9,
+        "singular_values": [
+          4.986637786366636,
+          0.18506450685177236,
+          0.13264548253016373,
+          0.08829216157912993,
+          0.005795129643451756,
+          0.005385324733841171,
+          0.004579519702766103,
+          0.0025937131961743546,
+          0.0001376286344966998
+        ],
+        "rank_relative_tolerance": 1e-12,
+        "condition_number": 36232.56021250585,
+        "maximum_absolute_residual": 0.0038221680487460497,
+        "declared_residual_tolerance": 1.2468155450667096e-10,
+        "solution_l2_norm": 23.27086346669647
+      },
+      "seconds": 0.11347184899932472
+    },
+    {
+      "name": "negative_effective_call_gain",
+      "rejected": true,
+      "code": "nonpositive_gain",
+      "expected_code": "nonpositive_gain",
+      "expected_reason": true,
+      "details": {
+        "system": "controller_0",
+        "rows": 768,
+        "columns": 9,
+        "rank": 9,
+        "singular_values": [
+          31.017550979898214,
+          27.658591490552084,
+          27.386495560606306,
+          25.424876705474095,
+          25.18557029644238,
+          23.982215853948674,
+          2.470034372646507,
+          0.31062744665051434,
+          0.01857916708967206
+        ],
+        "rank_relative_tolerance": 1e-12,
+        "condition_number": 1669.4801672320664,
+        "maximum_absolute_residual": 2.0623502905436908e-12,
+        "declared_residual_tolerance": 8.158876679681731e-10,
+        "solution_l2_norm": 2.406417169371761,
+        "effective_gains": [
+          -0.6902258084375366,
+          0.3908523776472514
+        ]
+      },
+      "seconds": 0.11646180399839068
+    }
+  ],
+  "timing_seconds": {
+    "teacher_target_generation": 0.12082486399594927,
+    "zero_input_negative_target_generation": 0.1308624789962778,
+    "illegal_gain_negative_target_generation": 0.10818493099941406,
+    "total_qualification": 1.3398198260038043
+  },
+  "source_sha256": {
+    "compiler.py": "d53141c6fa6566fe09f614a6e6628a7857bde5899c8bd3e234f96ca6d901bc53",
+    "qualify.py": "69d8b20c5926dd0098d7af8056f70279042929c29e5c6e729853ff5f5717dff3",
+    "PROTOCOL.json": "1996f39f333f69331dca38e0a3db4af43084a0e89ddfb29265af356a42f17756",
+    "upstream/numpy_oracle.py": "57dbe6a76220da09e29e55ca53a071c67cd9d25bff9e0ea447449e6475ede199",
+    "upstream/neuron.py": "fb9560c4d7d194a40c99e6728cd5a2f4c9161174c3db0b24dc0d76c30d8ac13c"
+  },
+  "artifact_sha256": {
+    "COMPILED_PARAMETERS.npz": "317f841183948da4b6365fd506161423e55d174e928261abd8b8620bfeb74160",
+    "HOLDOUT_16.npz": "9136da31567ea7e62936b9f2c3d5cb217441f4eb5e6d786cb2da3b4cb2d76915",
+    "HOLDOUT_64.npz": "c90623efea642815f1b1bc7fd6f9019a5f4b21e850fef7731a84aaa5cd0ad1ee",
+    "RECONSTRUCTED_LAW.npz": "d7019111b522a2021e5f96c622a274d151141de2e58b8ba1f30cde615531af2c",
+    "TARGETS.npz": "393161833167a99401b16438e9f7e24fa3227aefa851ecb19df7c3d33f53b74c",
+    "TEACHER_FOR_VERIFICATION_ONLY.npz": "6a7cd5709133fd9dde1719651c8b853a098efc0afae5a1f4c97058633fcc4621"
+  }
+}
