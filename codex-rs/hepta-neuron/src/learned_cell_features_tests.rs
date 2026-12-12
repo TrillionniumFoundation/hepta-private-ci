@@ -5,7 +5,7 @@ fn fixture(rows: usize) -> (Vec<u8>, LearnedFeaturePins770V1) {
     let mut pins = LearnedFeaturePins770V1 {
         artifact_digest: Digest32::ZERO,
         feature_identity_digest: Digest32::of_bytes(b"synthetic-feature-identity"),
-        generation: Generation::new(1).unwrap_or_else(|e| panic!("{e:?}")),
+        generation: Generation::new(/*value*/ 1).unwrap_or_else(|e| panic!("{e:?}")),
     };
     let mut bytes = LEARNED_FEATURE_MAGIC_770_V1.to_vec();
     bytes.extend_from_slice(pins.feature_identity_digest.as_array());
@@ -31,7 +31,7 @@ fn failure(bytes: &[u8], pins: &LearnedFeaturePins770V1) -> LearnedFeatureError7
 
 #[test]
 fn normalizes_once_and_shares_an_immutable_owned_buffer() {
-    let (mut bytes, mut pins) = fixture(2);
+    let (mut bytes, mut pins) = fixture(/*rows*/ 2);
     let start = HEADER_BYTES + 64;
     bytes[start..start + 8].copy_from_slice(&3_f64.to_le_bytes());
     bytes[start + 8..start + 16].copy_from_slice(&4_f64.to_le_bytes());
@@ -51,7 +51,7 @@ fn normalizes_once_and_shares_an_immutable_owned_buffer() {
 
 #[test]
 fn external_identity_generation_and_complete_source_bytes_are_bound() {
-    let (mut bytes, pins) = fixture(2);
+    let (mut bytes, pins) = fixture(/*rows*/ 2);
     let mut changed = pins;
     changed.feature_identity_digest = Digest32::of_bytes(b"other-space");
     assert_eq!(
@@ -59,7 +59,7 @@ fn external_identity_generation_and_complete_source_bytes_are_bound() {
         LearnedFeatureError770V1::IdentityMismatch
     );
     changed = pins;
-    changed.generation = Generation::new(2).unwrap_or_else(|e| panic!("{e:?}"));
+    changed.generation = Generation::new(/*value*/ 2).unwrap_or_else(|e| panic!("{e:?}"));
     assert_eq!(
         failure(&bytes, &changed),
         LearnedFeatureError770V1::GenerationMismatch
@@ -80,7 +80,7 @@ fn refuses_invalid_rows_trailing_bytes_and_duplicate_or_zero_sources() {
             LearnedFeatureError770V1::InvalidEnvelope
         );
     }
-    let (mut bytes, mut pins) = fixture(1);
+    let (mut bytes, mut pins) = fixture(/*rows*/ 1);
     bytes.push(0);
     pins.artifact_digest = Digest32::of_bytes(&bytes);
     assert_eq!(
@@ -88,7 +88,7 @@ fn refuses_invalid_rows_trailing_bytes_and_duplicate_or_zero_sources() {
         LearnedFeatureError770V1::InvalidEnvelope
     );
     for zero in [false, true] {
-        let (mut bytes, mut pins) = fixture(2);
+        let (mut bytes, mut pins) = fixture(/*rows*/ 2);
         if zero {
             bytes[HEADER_BYTES..HEADER_BYTES + 32].fill(0);
         } else {
@@ -105,7 +105,7 @@ fn refuses_invalid_rows_trailing_bytes_and_duplicate_or_zero_sources() {
 #[test]
 fn refuses_nonfinite_values_and_normalization_overflow() {
     for value in [f64::NAN, f64::INFINITY, f64::MAX] {
-        let (mut bytes, mut pins) = fixture(1);
+        let (mut bytes, mut pins) = fixture(/*rows*/ 1);
         let start = HEADER_BYTES + 32;
         bytes[start..start + 8].copy_from_slice(&value.to_le_bytes());
         pins.artifact_digest = Digest32::of_bytes(&bytes);

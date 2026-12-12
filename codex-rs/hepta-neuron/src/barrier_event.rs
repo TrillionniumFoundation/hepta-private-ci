@@ -115,11 +115,19 @@ pub fn validate_joint_barrier_events_v1(
     let observations = [
         f, up, down, joint[0], joint[1], joint[2], joint[3], ever[0], ever[1], 1.0,
     ];
-    let normalization_error = absolute_difference(units(&rounded_masses, 0.0), units(&[1.0], 0.0));
+    let normalization_error = absolute_difference(
+        units(&rounded_masses, /*extra*/ 0.0),
+        units(&[1.0], /*extra*/ 0.0),
+    );
     let mut projection_residual = 0.0_f64;
     for (terms, observed) in projections.into_iter().zip(observations) {
-        let raw_error = absolute_difference(units(terms, 0.0), units(&[observed], 0.0));
-        if tol > 0.0 && add_units(raw_error, normalization_error) > units(&[tol], 0.0) {
+        let raw_error = absolute_difference(
+            units(terms, /*extra*/ 0.0),
+            units(&[observed], /*extra*/ 0.0),
+        );
+        if tol > 0.0
+            && add_units(raw_error, normalization_error) > units(&[tol], /*extra*/ 0.0)
+        {
             return Err(E::Witness);
         }
         projection_residual = projection_residual.max((terms.iter().sum::<f64>() - observed).abs());
@@ -155,7 +163,7 @@ fn units(values: &[f64], extra: f64) -> [u64; 17] {
 }
 
 fn le(a: &[f64], b: &[f64], tolerance: f64) -> bool {
-    units(a, 0.0) <= units(b, tolerance)
+    units(a, /*extra*/ 0.0) <= units(b, tolerance)
 }
 
 fn close(a: &[f64], b: &[f64], tolerance: f64) -> bool {

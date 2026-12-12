@@ -78,7 +78,7 @@ fn compact_support_distinguishes_exact_dyadic_disk_edges() {
     assert!(!inside_unit_disk(almost_one, two_pow_minus_26));
     assert!(inside_unit_disk(almost_one, just_below));
     assert!(inside_unit_disk(almost_one, f64::from_bits(1)));
-    assert!(inside_unit_disk(0.5, 0.5));
+    assert!(inside_unit_disk(/*u*/ 0.5, /*v*/ 0.5));
     let below_sqrt_half = f64::from_bits(0x3fe6_a09e_667f_3bcc);
     let above_sqrt_half = f64::from_bits(0x3fe6_a09e_667f_3bcd);
     assert!(inside_unit_disk(below_sqrt_half, below_sqrt_half));

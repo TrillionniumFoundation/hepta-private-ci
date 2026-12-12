@@ -39,7 +39,7 @@ fn fixture(mode: u8) -> (Vec<u8>, LearnedHeadPins770V1) {
     let mut pins = LearnedHeadPins770V1 {
         artifact_digest: Digest32::ZERO,
         feature_identity_digest: identity(),
-        generation: generation(1),
+        generation: generation(/*value*/ 1),
         task_digest: Digest32::of_bytes(b"action_usefulness"),
         predictor_digest: digest(expected[usize::from(mode)]),
     };
@@ -111,7 +111,7 @@ fn all_three_modes_match_external_answers_and_borrow_one_shared_buffer() {
             [8.120823689823801, 1.6747660162622953],
         ],
     ];
-    let batch = features(identity(), generation(1));
+    let batch = features(identity(), generation(/*value*/ 1));
     let pointer = batch.normalized.as_ptr();
     for mode in 0..3 {
         let (mut bytes, pins) = fixture(mode);
@@ -135,7 +135,7 @@ fn all_three_modes_match_external_answers_and_borrow_one_shared_buffer() {
 
 #[test]
 fn refuses_stale_external_task_feature_and_generation_bindings() {
-    let (bytes, pins) = fixture(1);
+    let (bytes, pins) = fixture(/*mode*/ 1);
     for field in [0, 1, 2] {
         let mut changed = pins;
         match field {
@@ -149,26 +149,30 @@ fn refuses_stale_external_task_feature_and_generation_bindings() {
         );
     }
     let mut changed = pins;
-    changed.generation = generation(2);
+    changed.generation = generation(/*value*/ 2);
     assert_eq!(
         LearnedCellHead770V1::import(&bytes, &changed).err(),
         Some(LearnedHeadError770V1::GenerationMismatch)
     );
     let head = load(&bytes, &pins);
     assert_eq!(
-        head.evaluate(&features(identity(), generation(2))).err(),
+        head.evaluate(&features(identity(), generation(/*value*/ 2)))
+            .err(),
         Some(LearnedHeadError770V1::GenerationMismatch)
     );
     assert_eq!(
-        head.evaluate(&features(Digest32::of_bytes(b"other"), generation(1)))
-            .err(),
+        head.evaluate(&features(
+            Digest32::of_bytes(b"other"),
+            generation(/*value*/ 1)
+        ))
+        .err(),
         Some(LearnedHeadError770V1::IdentityMismatch)
     );
 }
 
 #[test]
 fn authenticates_all_tensor_bytes_and_rejects_shape_or_mode_changes() {
-    let (mut bytes, mut pins) = fixture(2);
+    let (mut bytes, mut pins) = fixture(/*mode*/ 2);
     bytes[HEADER_BYTES + 17] ^= 1;
     assert_eq!(
         LearnedCellHead770V1::import(&bytes, &pins).err(),
@@ -185,7 +189,7 @@ fn authenticates_all_tensor_bytes_and_rejects_shape_or_mode_changes() {
         LearnedCellHead770V1::import(&bytes, &pins).err(),
         Some(LearnedHeadError770V1::InvalidEnvelope)
     );
-    let (mut bytes, mut pins) = fixture(0);
+    let (mut bytes, mut pins) = fixture(/*mode*/ 0);
     bytes[LEARNED_HEAD_MAGIC_770_V1.len()] = 255;
     pins.artifact_digest = Digest32::of_bytes(&bytes);
     assert_eq!(
@@ -196,7 +200,7 @@ fn authenticates_all_tensor_bytes_and_rejects_shape_or_mode_changes() {
 
 #[test]
 fn rejects_authenticated_nonfinite_parameters_and_arithmetic_overflow() {
-    let (mut bytes, mut pins) = fixture(0);
+    let (mut bytes, mut pins) = fixture(/*mode*/ 0);
     bytes[HEADER_BYTES..HEADER_BYTES + 8]
         .copy_from_slice(&f64::from_bits(0x7ff8_0000_0000_0000).to_le_bytes());
     repin(
@@ -216,7 +220,7 @@ fn rejects_authenticated_nonfinite_parameters_and_arithmetic_overflow() {
     );
     assert_eq!(
         load(&bytes, &pins)
-            .evaluate(&features(identity(), generation(1)))
+            .evaluate(&features(identity(), generation(/*value*/ 1)))
             .err(),
         Some(LearnedHeadError770V1::Nonfinite)
     );
@@ -224,7 +228,7 @@ fn rejects_authenticated_nonfinite_parameters_and_arithmetic_overflow() {
 
 #[test]
 fn applies_the_declared_gate_clipping_before_exponentiation() {
-    let (mut bytes, mut pins) = fixture(1);
+    let (mut bytes, mut pins) = fixture(/*mode*/ 1);
     let start = HEADER_BYTES + (1540 + 770 + 2) * 8;
     bytes[start..start + 8].copy_from_slice(&100_f64.to_le_bytes());
     bytes[start + 8..start + 16].copy_from_slice(&(-100_f64).to_le_bytes());
@@ -234,7 +238,7 @@ fn applies_the_declared_gate_clipping_before_exponentiation() {
         "47be48b76454ca6d0a611395bdaf3e04a88ed39c1f19487956c5473c53ee69c0",
     );
     let result = load(&bytes, &pins)
-        .evaluate(&features(identity(), generation(1)))
+        .evaluate(&features(identity(), generation(/*value*/ 1)))
         .unwrap_or_else(|e| panic!("{e:?}"));
     for (value, expected) in result.raw_logits[0]
         .iter()

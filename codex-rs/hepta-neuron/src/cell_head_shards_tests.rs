@@ -56,7 +56,7 @@ pub(super) fn batch(
 
 pub(super) fn head(width: usize, actions: usize, weights: Vec<i64>, bias: Vec<i64>) -> CellHeadV1 {
     let cell = must(StableId::new("cell:partial"));
-    let generation = must(Generation::new(7));
+    let generation = must(Generation::new(/*value*/ 7));
     let encoder = Digest32::of_bytes(b"partial-encoder");
     let digest = canonical_cell_head_digest_v1(
         &cell, generation, encoder, width, actions, &weights, &bias,
@@ -207,7 +207,7 @@ fn every_binding_channel_is_checked_at_merge() {
             0 => part.binding.cell_id = must(StableId::new("cell:other")),
             1 => part.binding.head = changed,
             2 => part.binding.encoder = changed,
-            3 => part.binding.generation = must(Generation::new(8)),
+            3 => part.binding.generation = must(Generation::new(/*value*/ 8)),
             4 => part.binding.request_id = must(StableId::new("request:other")),
             5 => part.binding.input = changed,
             _ => part.binding.feature = changed,
