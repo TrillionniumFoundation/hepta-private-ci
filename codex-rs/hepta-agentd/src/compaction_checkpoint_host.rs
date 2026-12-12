@@ -7,11 +7,18 @@
 use std::sync::Arc;
 use std::sync::Mutex;
 
+use codex_hepta_compact_engine::durable_v2::CompactionClaimReconciliationSummaryV1;
+use codex_hepta_compact_engine::durable_v2::CompactionOutboxClaimRequestV3;
 use codex_hepta_compact_engine::durable_v2::CompactionPublicationReceiptV2;
+use codex_hepta_compact_engine::durable_v2::CurrentSourceValidatedRecoveryErrorV1;
+use codex_hepta_compact_engine::durable_v2::CurrentSourceValidatedSelectionV1;
+use codex_hepta_compact_engine::durable_v2::DurableCompactionOutboxClaimV2;
 use codex_hepta_compact_engine::durable_v2::DurableCompactionOutboxEventV1;
 use codex_hepta_compact_engine::durable_v2::MemoryCheckpointCoordinatorV2;
 use codex_hepta_compact_engine::durable_v2::VerifiedCompactionPublicationV1;
-use codex_hepta_compact_engine::durable_v2::VerifiedCompactionSelectionV2;
+use codex_hepta_compact_engine::operational_contract::CurrentSourceUseValidatorV1;
+use codex_hepta_contracts::AuthorityClock;
+use codex_hepta_contracts::AuthorityTrustError;
 use codex_hepta_types::Digest32;
 use tokio::sync::Semaphore;
 use tokio::sync::SemaphorePermit;
@@ -147,23 +154,44 @@ impl AgentdCompactionCheckpointHostV1 {
             .map_err(AgentdError::from)
     }
 
+    /// Return a payload only after explicit current-source admission.
+    ///
+    /// The existing complete-operation permit remains held across both
+    /// external waits. The final transaction occurs after the writer-authority
+    /// check, so it samples the same clock again before releasing the payload.
     pub async fn recover_current_checkpoint(
         &self,
         scope_id: &str,
         purpose_id: &str,
-        now_unix_seconds: u64,
-    ) -> Result<Option<VerifiedCompactionSelectionV2>, AgentdError> {
+        authority_clock: &dyn AuthorityClock,
+        validator: &dyn CurrentSourceUseValidatorV1,
+    ) -> Result<Option<CurrentSourceValidatedSelectionV1>, AgentdError> {
         let (_operation, coordinator) = self.checked_coordinator().await?;
-        let selection = coordinator
-            .recover_current_checkpoint(scope_id, purpose_id, now_unix_seconds)
+        let Some(mut prepared) = coordinator
+            .prepare_current_source_use(scope_id, purpose_id, authority_clock)
+            .await?
+        else {
+            self.production_writer
+                .writer()
+                .verify_current_authority()
+                .await?;
+            return Ok(None);
+        };
+        let now = prepared.validation_time_unix_seconds()?;
+        let receipt = validator
+            .validate_current_use(prepared.binding(), now)
             .await
-            .map_err(AgentdError::from)?;
-        // A historical signature does not outlive current writer authority.
+            .map_err(CurrentSourceValidatedRecoveryErrorV1::from)?;
+        prepared.validate_receipt(&receipt)?;
         self.production_writer
             .writer()
             .verify_current_authority()
             .await?;
-        Ok(selection)
+        coordinator
+            .finish_current_source_use(prepared, receipt)
+            .await
+            .map(Some)
+            .map_err(AgentdError::from)
     }
 
     pub async fn revoke_checkpoint(
@@ -187,6 +215,50 @@ impl AgentdCompactionCheckpointHostV1 {
         let (_operation, coordinator) = self.checked_coordinator().await?;
         coordinator
             .release_source_retention(checkpoint_digest, now_unix_seconds)
+            .await
+            .map_err(AgentdError::from)
+    }
+
+    /// Worker claims retain this host's complete-operation serialization and
+    /// writer-authority check. The borrowed clock also covers the permit wait.
+    pub async fn claim_next_publication_event_for_worker(
+        &self,
+        request: CompactionOutboxClaimRequestV3<'_>,
+        authority_clock: &dyn AuthorityClock,
+    ) -> Result<Option<DurableCompactionOutboxClaimV2>, AgentdError> {
+        let clock = CompactionOperationClock::new(authority_clock);
+        clock.now_unix_ms().map_err(compaction_error)?;
+        let (_operation, coordinator) = self.checked_coordinator().await?;
+        coordinator
+            .claim_next_outbox_for_worker(request, &clock)
+            .await
+            .map_err(AgentdError::from)
+    }
+
+    pub async fn complete_publication_claim(
+        &self,
+        claim: &DurableCompactionOutboxClaimV2,
+        authority_clock: &dyn AuthorityClock,
+    ) -> Result<(), AgentdError> {
+        let clock = CompactionOperationClock::new(authority_clock);
+        clock.now_unix_ms().map_err(compaction_error)?;
+        let (_operation, coordinator) = self.checked_coordinator().await?;
+        coordinator
+            .complete_outbox_claim(claim, &clock)
+            .await
+            .map_err(AgentdError::from)
+    }
+
+    pub async fn reconcile_publication_claims(
+        &self,
+        limit: u32,
+        authority_clock: &dyn AuthorityClock,
+    ) -> Result<CompactionClaimReconciliationSummaryV1, AgentdError> {
+        let clock = CompactionOperationClock::new(authority_clock);
+        clock.now_unix_ms().map_err(compaction_error)?;
+        let (_operation, coordinator) = self.checked_coordinator().await?;
+        coordinator
+            .reconcile_claims_bounded(limit, &clock)
             .await
             .map_err(AgentdError::from)
     }
@@ -225,6 +297,38 @@ impl AgentdCompactionCheckpointHostV1 {
             .reconcile_claims(now_unix_seconds)
             .await
             .map_err(AgentdError::from)
+    }
+}
+
+// This adapter adds only rollback detection for this one host operation. It
+// borrows the supplied clock, does not cache successful authority, and never
+// substitutes a System clock or manufactures a trust attestation.
+struct CompactionOperationClock<'a> {
+    source: &'a dyn AuthorityClock,
+    last_milliseconds: Mutex<Option<u64>>,
+}
+
+impl<'a> CompactionOperationClock<'a> {
+    fn new(source: &'a dyn AuthorityClock) -> Self {
+        Self {
+            source,
+            last_milliseconds: Mutex::new(None),
+        }
+    }
+}
+
+impl AuthorityClock for CompactionOperationClock<'_> {
+    fn now_unix_ms(&self) -> Result<u64, AuthorityTrustError> {
+        let mut previous = self
+            .last_milliseconds
+            .lock()
+            .map_err(|_| AuthorityTrustError::Unavailable)?;
+        let now = self.source.now_unix_ms()?;
+        if previous.is_some_and(|previous| now < previous) {
+            return Err(AuthorityTrustError::Conflict);
+        }
+        *previous = Some(now);
+        Ok(now)
     }
 }
 
