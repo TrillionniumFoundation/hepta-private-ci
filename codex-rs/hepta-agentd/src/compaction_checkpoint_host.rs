@@ -8,10 +8,13 @@ use std::sync::Arc;
 use std::sync::Mutex;
 
 use codex_hepta_compact_engine::durable_v2::CompactionPublicationReceiptV2;
+use codex_hepta_compact_engine::durable_v2::CurrentSourceValidatedRecoveryErrorV1;
+use codex_hepta_compact_engine::durable_v2::CurrentSourceValidatedSelectionV1;
 use codex_hepta_compact_engine::durable_v2::DurableCompactionOutboxEventV1;
 use codex_hepta_compact_engine::durable_v2::MemoryCheckpointCoordinatorV2;
 use codex_hepta_compact_engine::durable_v2::VerifiedCompactionPublicationV1;
-use codex_hepta_compact_engine::durable_v2::VerifiedCompactionSelectionV2;
+use codex_hepta_compact_engine::operational_contract::CurrentSourceUseValidatorV1;
+use codex_hepta_contracts::AuthorityClock;
 use codex_hepta_types::Digest32;
 use tokio::sync::Semaphore;
 use tokio::sync::SemaphorePermit;
@@ -147,23 +150,44 @@ impl AgentdCompactionCheckpointHostV1 {
             .map_err(AgentdError::from)
     }
 
+    /// Return a payload only after explicit current-source admission.
+    ///
+    /// The existing complete-operation permit remains held across both
+    /// external waits. The final transaction occurs after the writer-authority
+    /// check, so it samples the same clock again before releasing the payload.
     pub async fn recover_current_checkpoint(
         &self,
         scope_id: &str,
         purpose_id: &str,
-        now_unix_seconds: u64,
-    ) -> Result<Option<VerifiedCompactionSelectionV2>, AgentdError> {
+        authority_clock: &dyn AuthorityClock,
+        validator: &dyn CurrentSourceUseValidatorV1,
+    ) -> Result<Option<CurrentSourceValidatedSelectionV1>, AgentdError> {
         let (_operation, coordinator) = self.checked_coordinator().await?;
-        let selection = coordinator
-            .recover_current_checkpoint(scope_id, purpose_id, now_unix_seconds)
+        let Some(mut prepared) = coordinator
+            .prepare_current_source_use(scope_id, purpose_id, authority_clock)
+            .await?
+        else {
+            self.production_writer
+                .writer()
+                .verify_current_authority()
+                .await?;
+            return Ok(None);
+        };
+        let now = prepared.validation_time_unix_seconds()?;
+        let receipt = validator
+            .validate_current_use(prepared.binding(), now)
             .await
-            .map_err(AgentdError::from)?;
-        // A historical signature does not outlive current writer authority.
+            .map_err(CurrentSourceValidatedRecoveryErrorV1::from)?;
+        prepared.validate_receipt(&receipt)?;
         self.production_writer
             .writer()
             .verify_current_authority()
             .await?;
-        Ok(selection)
+        coordinator
+            .finish_current_source_use(prepared, receipt)
+            .await
+            .map(Some)
+            .map_err(AgentdError::from)
     }
 
     pub async fn revoke_checkpoint(

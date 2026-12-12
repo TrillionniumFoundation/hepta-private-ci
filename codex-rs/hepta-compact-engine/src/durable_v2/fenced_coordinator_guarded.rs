@@ -9,6 +9,12 @@
 #[path = "fenced_coordinator.rs"]
 mod original;
 
+use crate::durable_v2::source_use::CurrentSourceUsePreparationV1;
+use crate::durable_v2::source_use::CurrentSourceValidatedRecoveryErrorV1;
+use crate::durable_v2::source_use::CurrentSourceValidatedSelectionV1;
+use crate::operational_contract::CurrentSourceUseReceiptV1;
+use crate::operational_contract::CurrentSourceUseValidatorV1;
+use codex_hepta_contracts::AuthorityClock;
 use codex_hepta_types::Digest32;
 use sqlx::Row;
 use sqlx::SqlitePool;
@@ -141,6 +147,48 @@ impl MemoryCheckpointCoordinatorV2 {
             .await?;
         self.verify_expected_active_manifest(expected).await?;
         Ok(selection)
+    }
+
+    /// Prepare a current-source read using the caller's explicit clock.
+    pub async fn prepare_current_source_use<'a>(
+        &self,
+        scope_id: &str,
+        purpose_id: &str,
+        authority_clock: &'a dyn AuthorityClock,
+    ) -> Result<Option<CurrentSourceUsePreparationV1<'a>>, CurrentSourceValidatedRecoveryErrorV1>
+    {
+        self.verify_expected_active_manifest(self.active_registry_digest())
+            .await?;
+        self.inner
+            .prepare_current_source_use(scope_id, purpose_id, authority_clock)
+            .await
+    }
+
+    pub async fn finish_current_source_use(
+        &self,
+        prepared: CurrentSourceUsePreparationV1<'_>,
+        receipt: CurrentSourceUseReceiptV1,
+    ) -> Result<CurrentSourceValidatedSelectionV1, CurrentSourceValidatedRecoveryErrorV1> {
+        self.verify_expected_active_manifest(self.active_registry_digest())
+            .await?;
+        self.inner
+            .finish_current_source_use(prepared, receipt)
+            .await
+    }
+
+    pub async fn recover_current_checkpoint_validated(
+        &self,
+        scope_id: &str,
+        purpose_id: &str,
+        authority_clock: &dyn AuthorityClock,
+        validator: &dyn CurrentSourceUseValidatorV1,
+    ) -> Result<Option<CurrentSourceValidatedSelectionV1>, CurrentSourceValidatedRecoveryErrorV1>
+    {
+        self.verify_expected_active_manifest(self.active_registry_digest())
+            .await?;
+        self.inner
+            .recover_current_checkpoint_validated(scope_id, purpose_id, authority_clock, validator)
+            .await
     }
 
     pub async fn revoke_checkpoint(

@@ -9,6 +9,8 @@
 use std::collections::BTreeMap;
 use std::time::Instant;
 
+use sqlx::SqliteConnection;
+
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
@@ -29,9 +31,12 @@ use crate::durable_v2::durable::DurableCompactionDisposition;
 use crate::durable_v2::durable::DurableCompactionError;
 use crate::durable_v2::durable::DurableCompactionOutboxEventV1;
 use crate::durable_v2::durable::DurableCompactionPublicationReceiptV1;
+use crate::durable_v2::durable::DurableCompactionSelectionV1;
 use crate::durable_v2::durable::DurableCompactionStoreV1;
 use crate::durable_v2::durable::DurableCompactionTrustSetV1;
 use crate::durable_v2::durable::PublicationFenceV2;
+use crate::durable_v2::source_use::CurrentSourceValidatedRecoveryErrorV1;
+use crate::durable_v2::source_use::RecoveryClockV1;
 
 pub const MEMORY_CHECKPOINT_COORDINATOR_CALLER_V2: &str = "memory.checkpoint-coordinator.v2";
 
@@ -364,6 +369,47 @@ impl MemoryCheckpointCoordinatorV2 {
         let Some(selection) = self.store.select_current(scope_id, purpose_id).await? else {
             return Ok(None);
         };
+        self.reconstruct_checkpoint(selection, now_unix_seconds)
+            .map(Some)
+    }
+
+    pub(super) async fn select_verified_checkpoint_tx(
+        &self,
+        connection: &mut SqliteConnection,
+        scope_id: &str,
+        purpose_id: &str,
+        clock: &mut RecoveryClockV1<'_>,
+    ) -> Result<Option<VerifiedCompactionSelectionV2>, CurrentSourceValidatedRecoveryErrorV1> {
+        let Some(selection) = self
+            .store
+            .select_current_tx(connection, scope_id, purpose_id)
+            .await
+            .map_err(CompactionCoordinatorErrorV2::from)?
+        else {
+            return Ok(None);
+        };
+        let now = clock.sample_seconds()?;
+        Ok(Some(self.reconstruct_checkpoint(selection, now)?))
+    }
+
+    pub(super) fn validate_recovered_selection_at(
+        &self,
+        selection: &VerifiedCompactionSelectionV2,
+        now_unix_seconds: u64,
+    ) -> Result<(), CompactionCoordinatorErrorV2> {
+        let registry = self.active_registry()?;
+        registry.validate_current_at(now_unix_seconds)?;
+        selection
+            .publication()
+            .readmit_current_trust(registry, now_unix_seconds)?;
+        Ok(())
+    }
+
+    fn reconstruct_checkpoint(
+        &self,
+        selection: DurableCompactionSelectionV1,
+        now_unix_seconds: u64,
+    ) -> Result<VerifiedCompactionSelectionV2, CompactionCoordinatorErrorV2> {
         let started = Instant::now();
         let archive = expand_archive(&selection.proof_image, &selection.payload)?;
         let archive_registry_digest = registry_digest_from_compact_archive(&selection.proof_image)?;
@@ -404,7 +450,7 @@ impl MemoryCheckpointCoordinatorV2 {
             observed_content_hashes: 4,
             reopen_latency_micros: saturating_micros(started.elapsed().as_micros()),
         };
-        Ok(Some(VerifiedCompactionSelectionV2 {
+        Ok(VerifiedCompactionSelectionV2 {
             owner_id: selection.owner_id,
             scope_id: selection.scope_id,
             purpose_id: selection.purpose_id,
@@ -414,7 +460,7 @@ impl MemoryCheckpointCoordinatorV2 {
             fell_back_from_revoked_head: selection.fell_back_from_revoked_head,
             metrics,
             publication,
-        }))
+        })
     }
 
     pub async fn revoke_checkpoint(

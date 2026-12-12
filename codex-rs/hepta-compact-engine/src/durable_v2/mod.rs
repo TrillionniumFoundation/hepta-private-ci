@@ -16,6 +16,7 @@ mod operational_error;
 mod publication;
 #[allow(clippy::too_many_arguments)]
 mod qualified;
+mod source_use;
 mod trust;
 mod trust_registry;
 
@@ -55,6 +56,9 @@ pub use qualified::MAX_QUALIFIED_COMPACTION_TOKENS;
 pub use qualified::QualifiedCompactionCandidateV2;
 pub use qualified::QualifiedCompactionError;
 pub use qualified::TokenizationReceiptV1;
+pub use source_use::CurrentSourceUsePreparationV1;
+pub use source_use::CurrentSourceValidatedRecoveryErrorV1;
+pub use source_use::CurrentSourceValidatedSelectionV1;
 pub use trust::COMPACTION_TRUST_SCHEMA_VERSION;
 pub use trust::CompactionTrustRoleV1;
 pub use trust::QualifiedCandidateBuildRequestV1;

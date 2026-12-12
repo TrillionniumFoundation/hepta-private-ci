@@ -13,6 +13,7 @@ pub enum CompactionErrorClassV1 {
     CapacityExceeded,
     CommitOutcomeUnknown,
     StorageCorrupt,
+    RecoveryRequired,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -23,6 +24,7 @@ pub enum CompactionRecoveryDirectiveV1 {
     QueryOriginalOperation,
     ApplyBackpressureOrGenerationHandoff,
     StopWritesAndQuarantine,
+    RunReconciler,
 }
 
 /// Keep the durable failure and its recovery advice available to product callers.
@@ -43,6 +45,11 @@ pub trait CompactionErrorSemanticsV1 {
             }
             CompactionErrorClassV1::CapacityExceeded => {
                 CompactionRecoveryDirectiveV1::ApplyBackpressureOrGenerationHandoff
+            }
+            CompactionErrorClassV1::RecoveryRequired => {
+                // Advice only: unavailable external trust still has to be
+                // restored; no local retry or authority is manufactured here.
+                CompactionRecoveryDirectiveV1::RunReconciler
             }
             CompactionErrorClassV1::StorageCorrupt => {
                 CompactionRecoveryDirectiveV1::StopWritesAndQuarantine
