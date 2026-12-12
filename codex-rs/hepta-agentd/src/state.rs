@@ -29,8 +29,14 @@ use crate::RuntimeComposition;
 
 #[path = "state_control.rs"]
 mod control;
+#[path = "state_current_objective.rs"]
+mod current_objective;
+pub(crate) use current_objective::CurrentObjectiveReadV1;
 
 pub(crate) struct AgentdState {
+    pub(crate) native_memory_factory: std::sync::OnceLock<
+        Arc<crate::native_memory_factory_lifecycle::NativeMemoryFactoryLifecycle>,
+    >,
     pub(crate) native_memory_cell: std::sync::OnceLock<Arc<crate::AgentdNativeMemoryCell>>,
     #[cfg(unix)]
     pub(crate) dev_native_record_host:
@@ -195,6 +201,7 @@ impl AgentdState {
         })?;
         let prompt_pipeline = Arc::new(prompt_pipeline);
         Ok(Self {
+            native_memory_factory: std::sync::OnceLock::new(),
             native_memory_cell: std::sync::OnceLock::new(),
             #[cfg(unix)]
             dev_native_record_host: std::sync::OnceLock::new(),
@@ -460,6 +467,9 @@ impl AgentdState {
                     generation: record.lifecycle.generation,
                 });
             if runtime.lifecycle == AgentLifecycle::Draining {
+                if let Some(factory) = self.native_memory_factory.get() {
+                    factory.begin_drain();
+                }
                 self.runs
                     .lock()
                     .map_err(poisoned_state)?
@@ -527,6 +537,9 @@ impl AgentdState {
     }
 
     pub(crate) fn mark_draining(&self) -> Result<(), AgentdError> {
+        if let Some(factory) = self.native_memory_factory.get() {
+            factory.begin_drain();
+        }
         let mut runtime = self.runtime.lock().map_err(poisoned_state)?;
         runtime.app_server_ready = false;
         runtime.required_ports_ready = false;
@@ -589,13 +602,20 @@ impl AgentdState {
                 && !runtime.fenced
                 && self.app_server_drain.drained()
                 && running_turns == 0
-                && automation_blockers == 0,
+                && automation_blockers == 0
+                && self
+                    .native_memory_factory
+                    .get()
+                    .is_none_or(|factory| factory.is_drained()),
             lifecycle: runtime.lifecycle,
             fenced: runtime.fenced,
         })
     }
 
     pub(crate) fn mark_fenced(&self) {
+        if let Some(factory) = self.native_memory_factory.get() {
+            factory.begin_shutdown();
+        }
         if let Ok(mut runtime) = self.runtime.lock() {
             runtime.app_server_ready = false;
             runtime.required_ports_ready = false;
@@ -937,3 +957,7 @@ fn poisoned_state<T>(_error: std::sync::PoisonError<T>) -> AgentdError {
 #[cfg(test)]
 #[path = "state_isolation_tests.rs"]
 mod isolation_tests;
+
+#[cfg(all(test, unix))]
+#[path = "objective_runtime_current_tests.rs"]
+pub(crate) mod objective_current_tests;
