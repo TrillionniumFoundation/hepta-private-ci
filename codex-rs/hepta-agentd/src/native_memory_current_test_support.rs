@@ -86,6 +86,7 @@ pub(crate) async fn fixture() -> CurrentMemoryFixture {
     fixture_with_objective(objective)
 }
 
+#[cfg(all(test, unix))]
 pub(crate) fn fixture_with_objective(objective: CurrentFixture) -> CurrentMemoryFixture {
     let store = tempfile::tempdir().unwrap();
     let authority_dir = tempfile::tempdir().unwrap();
