@@ -18,14 +18,14 @@
   ],
   "sourceRootPresent": true,
   "productionImplementation": false,
-  "productCallerState": "composed_candidate_pending_execution",
+  "productCallerState": "in_process_source_composed_final_composition_pending",
   "productionWriterState": "not_applicable_read_only",
   "operations": [
     {
       "operation": "execute_once",
       "nativeSymbol": "execute_once",
       "sourcePath": "codex-rs/hepta-memory-federation/src/v2.rs",
-      "state": "source_hardened_candidate_pending_execution",
+      "state": "source_hardened_scoped_observations_separate",
       "authority": "none",
       "tests": [
         "codex-rs/hepta-memory-federation/src/v2_tests.rs",
@@ -45,7 +45,7 @@
       "operation": "observe_cancellation",
       "nativeSymbol": "observe_cancellation",
       "sourcePath": "codex-rs/hepta-memory-federation/src/v2.rs",
-      "state": "source_hardened_candidate_pending_execution",
+      "state": "source_hardened_scoped_observations_separate",
       "authority": "none",
       "tests": [
         "codex-rs/hepta-memory-federation/src/v2_tests.rs"
@@ -58,7 +58,7 @@
     }
   ],
   "repositoryControlledGaps": [
-    "Run exact-current-head focused/package/product-composition/all-target/strict-lint checks and deterministic merge-candidate checks; fix any defect before changing productExecutionProved.",
+    "Qualify the exact final composed source and merge candidate. The recorded 825 native and 16 wire cases are separate frozen observations, not a final-tree pass.",
     "Product turn cancellation is currently enforced by host future-drop propagation; add explicit product cancellation attribution/receipt wiring if canonical cancellation observability is required."
   ],
   "externalEvidenceGates": [
@@ -81,12 +81,10 @@
     "codex-rs/hepta-memory-federation"
   ],
   "headAttestation": {
-    "candidateBranch": "fix/memory-federation-v2-closure-20260920",
-    "baseCommit": "a74246c4d7657d4c6b09fc50c41f1d715ace5e0e",
-    "candidateHead": "395244ed716934c0e63a4a01dbe708a8c989276e",
-    "candidateTree": "64951a030a3642179408aa1b821fe60a07002ebe",
-    "headMeaning": "current_main_merged canonical_v2 integrity ordered_prefix partial_empty live_authority interruptible_transport concurrent_product_fanout typed_failure_coverage peer_omission_visibility batch_final_use post_batch_expiry_recheck physical_http_final_use_guard current_verifier_and_generated_indexes",
-    "status": "pending_exact_current_head_and_merge_candidate_execution",
+    "candidateHead": "662cf8320c887f5a4a9897d9df2957b8a1f9f699",
+    "candidateTree": "250fb91c7a2b327c250c59eedb4d7c511dff1cfd",
+    "headMeaning": "mapped source navigation at the recorded integration candidate; not a current-main or execution-pass assertion",
+    "status": "scoped_prerequisites_observed_final_composition_open",
     "scope": [
       "remote_response_field_binding",
       "cross_query_response_replay_protection",
@@ -144,16 +142,24 @@
       "qualification/module-execution-dossiers/IMPLEMENTATION_PROFILES.json",
       "codex-rs/core/tests/suite/model_provider_policy_http_ephemeral.rs"
     ],
-    "note": "sourceBase uses candidate_or_exact_observation_v1 and is bound to the frozen current-main merge candidate. The candidate includes current main, exact-scope same-snapshot owner data frontier, ordered prefix-sensitive response integrity, Partial+[] preservation, live pre/post-I/O authority, interruptible single-attempt transport, concurrent bounded product peer fan-out under one global horizon, deterministic aggregation, explicit peer truncation and owner-candidate omission, typed discovery/deadline-authority/integrity/transport failure coverage bound into result/attachment evidence, V2-only product attachment, batch final-use revalidation, a fresh post-batch wall-clock check that rejects capability expiry crossing or clock regression before provider transport entry, and dispatch-contract-aligned revocation semantics. Product cancellation safety currently relies on the host dropping the contributor future through its turn cancellation token; explicit canonical cancellation receipt attribution remains a repository-controlled observability gap. productExecutionProved, independent acceptance, activation and release remain false until executable and external gates pass.",
+    "note": "Frozen execution observations are separate. Product cancellation safety uses host future-drop propagation; explicit receipt attribution remains open. No cross-host transport, productExecutionProved, acceptance, activation or release is claimed.",
     "metadataOnlyPaths": [
       "docs/modules/memory.federation/IMPLEMENTATION_MAP.json",
       "qualification/memory-federation/FINAL_V2_VERIFICATION.md"
-    ]
+    ],
+    "kind": "current_source_navigation",
+    "historicalCandidate": {
+      "candidateBranch": "fix/memory-federation-v2-closure-20260920",
+      "baseCommit": "a74246c4d7657d4c6b09fc50c41f1d715ace5e0e",
+      "candidateHead": "395244ed716934c0e63a4a01dbe708a8c989276e",
+      "candidateTree": "64951a030a3642179408aa1b821fe60a07002ebe",
+      "meaning": "historical unqualified candidate; not current main and not renewed execution evidence"
+    }
   },
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "4a02fab70bb100e393d1f50c3761cc3489052293",
-    "tree": "15052274a08d666e61bfcd84ab22fdab0c310714"
+    "commit": "662cf8320c887f5a4a9897d9df2957b8a1f9f699",
+    "tree": "250fb91c7a2b327c250c59eedb4d7c511dff1cfd"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
@@ -161,6 +167,7 @@
     "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
     "codex-rs/hepta-agentd/src/runtime.rs",
     "codex-rs/hepta-memory-federation",
+    "codex-rs/hepta-memory-federation-wire",
     "codex-rs/hepta-memory-federation/src/v2.rs",
     "codex-rs/hepta-memory-federation/src/v2_tests.rs",
     "codex-rs/hepta-memory/src/cognitive_runtime.rs",
@@ -186,11 +193,15 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/runtime.rs",
-      "object": "fed881195915e697f48486126630a749e08f7871"
+      "object": "6c1ba462796ce449c0294706c96cb513465c85ba"
     },
     {
       "path": "codex-rs/hepta-memory-federation",
       "object": "0dbad90233ad86eb46cca05bcbeb630fe8f78a9f"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire",
+      "object": "ae1d665544f8cb97cd732ae9a8d79cd6e7c31739"
     },
     {
       "path": "codex-rs/hepta-memory-federation/src/v2.rs",
@@ -202,7 +213,7 @@
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_runtime.rs",
-      "object": "ebe564b361c6d7897667e3d8927fa8b415f8a268"
+      "object": "58536180be5b384014877c431abae3eb8267fb15"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_runtime_tests.rs",
@@ -213,5 +224,35 @@
       "object": "cfe666c5e0d3fbc76b86382b6c3c738bd065a335"
     }
   ],
-  "mappingSourceIdentityMode": "exact_blob"
+  "mappingSourceIdentityMode": "exact_blob",
+  "qualificationObservations": [
+    {
+      "kind": "scoped_native_execution",
+      "head": "78c7abc4debf870826a0dd74a92e2c469fe75079",
+      "tree": "bc38eb6fab4e58d6dd99cc1716e8468fbb679c33",
+      "passed": 825,
+      "originalIgnored": 14,
+      "activeSkipped": 0,
+      "retries": 0,
+      "packageCount": 5,
+      "strictPackageCount": 6,
+      "executionReceiptSha256": "bfc22250527542346164829a5a101909089ef5f53da696032ae6facbdf3ebc09",
+      "handoff": "memory-federation-61520-review-v1/adaptation-v1/final-qualified-handoff-v1/HANDOFF.json",
+      "handoffSha256": "eacb514e33d3a2409ba6f5ffa0337ddc3ffdfe040ba16b83376687ed3f4ff5dc",
+      "scope": "Five-package normal cohort and six-package all-targets -D warnings; Agentd/AppServer check is not full AppServer tests; legacy 35 and worker 149 overlap"
+    },
+    {
+      "kind": "scoped_wire_bazel_execution",
+      "head": "526e420820e41746a279c116a443fe9ebc8fd9b3",
+      "tree": "cf0ca15d60787ed05638a6665d78ae22845382d5",
+      "passed": 16,
+      "activeSkipped": 0,
+      "retries": 0,
+      "lintTargets": 3,
+      "receipt": "memory-federation-61520-review-v1/adaptation-v1/wire-bazel-qualified-targets-v1/RESULT.json",
+      "receiptSha256": "6365fe8e1e7f9dc08c933c60b33ab9e8bd7fd9bb033995c096df82b66c575b36",
+      "scope": "In-process protocol fixtures; earlier full 288-target timeout remains failed"
+    }
+  ],
+  "qualificationObservationBoundary": "Each receipt applies only to its recorded frozen source and selected cases. No transfer to current source, final composition, production execution, independent acceptance, activation or release. Receipt paths are relative to the retained ci-22661-20261210 audit directory."
 }

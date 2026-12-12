@@ -136,3 +136,12 @@ The following remain external release gates:
 
 Until those gates pass, product documentation must say **authenticated wire
 candidate**, not **production cross-host memory federation**.
+
+### Recorded scoped execution
+
+The [canonical execution dossier](../../../qualification/module-execution-dossiers/detail/memory.federation.md#9-recorded-scoped-execution)
+records all 16 normal wire Bazel cases passing in one attempt at
+`526e420820e41746a279c116a443fe9ebc8fd9b3`, with zero skips or retries.
+Three wire targets also passed argument-comment lint. The exact tree and receipt
+SHA-256 identify this in-process observation. Cross-host gates and final-composition
+qualification remain open; the earlier full 288-target timeout remains failed.
