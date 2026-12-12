@@ -388,7 +388,11 @@ impl<D: ModelDriver> InferenceWorker<D> {
             self.poisoned = true;
             return Err(Error::TokenLimit);
         }
-        if observed.observed_memory_bytes > self.grant.maximum_memory_bytes {
+        let observed_memory_bytes = loaded
+            .handle
+            .observed_memory_bytes
+            .max(observed.observed_memory_bytes);
+        if observed_memory_bytes > self.grant.maximum_memory_bytes {
             self.poisoned = true;
             return Err(Error::ModelCapacity);
         }
@@ -417,7 +421,7 @@ impl<D: ModelDriver> InferenceWorker<D> {
             status,
             output_digest,
             consumed_tokens: observed.consumed_tokens,
-            observed_memory_bytes: observed.observed_memory_bytes,
+            observed_memory_bytes,
             terminal_observed,
         })
     }
@@ -771,7 +775,7 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
             status,
             drive_q24: observed.drive_q24,
             prediction_q24: observed.prediction_q24,
-            observed_memory_bytes: observed.observed_memory_bytes,
+            observed_memory_bytes: selected_resident_bytes,
             transient_allocation_bytes: observed.transient_allocation_bytes,
             queue_age_micros: observed.queue_age_micros,
             latency_micros: observed.latency_micros,
