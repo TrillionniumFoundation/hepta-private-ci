@@ -81,6 +81,7 @@ impl Fixture {
         })
         .expect("test trust");
         let selection = SelfEvolutionSelectionReceiptV1 {
+            product_qualification_binding: None,
             selection_id: id("s"),
             objective_digest: d("objective"),
             predecessor_id: id("old"),

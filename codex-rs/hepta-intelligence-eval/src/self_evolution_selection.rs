@@ -31,6 +31,7 @@ use crate::IndependentEvaluationBundleV1;
 use crate::IndependentEvaluationDispositionV1;
 use crate::LongitudinalTimeEvidenceV1;
 use crate::MetricRoleContractV2;
+use crate::ProductQualificationReceiptV1;
 use crate::SignedEvaluationError;
 use crate::SignedEvaluationEvidenceV1;
 use crate::decide_with_signed_longitudinal_evidence_v3;
@@ -38,6 +39,19 @@ use crate::future_window_signing_payload_v1;
 use crate::longitudinal_evaluation_signing_payload_v3;
 
 const MAX_DATASET_RECORDS: u32 = 1_000_000;
+
+#[path = "self_evolution_product_selection.rs"]
+mod product_selection;
+pub use product_selection::prepare_self_evolution_product_selection_v1;
+pub use product_selection::product_candidate_binding_payload_v1;
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct ProductSelfEvolutionSelectionBindingV1 {
+    pub qualification_evidence_digest: Digest32,
+    pub qualification_publication_digest: Digest32,
+    pub temporal_execution_digest: Digest32,
+    pub candidate_binding_evidence_digest: Digest32,
+}
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct SelfEvolutionSelectionPolicyV1 {
@@ -60,6 +74,7 @@ pub struct SelfEvolutionSelectionRequestV1 {
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct SelfEvolutionSelectionReceiptV1 {
+    pub product_qualification_binding: Option<ProductSelfEvolutionSelectionBindingV1>,
     pub selection_id: StableId,
     pub objective_digest: Digest32,
     pub predecessor_id: StableId,
@@ -87,6 +102,8 @@ pub struct SelfEvolutionSelectionReceiptV1 {
 /// role-verification state.
 #[derive(Clone, Debug)]
 pub struct PreparedSelfEvolutionSelectionV1 {
+    product_qualification: Option<Box<ProductQualificationReceiptV1>>,
+    candidate_binding: Option<VerifiedLearningEvidenceV1>,
     receipt: SelfEvolutionSelectionReceiptV1,
     generator: VerifiedLearningEvidenceV1,
     evaluator: VerifiedLearningEvidenceV1,
@@ -107,6 +124,8 @@ impl PreparedSelfEvolutionSelectionV1 {
 /// a token from receipt bytes alone.
 #[derive(Clone, Debug)]
 pub struct VerifiedSelfEvolutionSelectionV1 {
+    product_qualification: Option<Box<ProductQualificationReceiptV1>>,
+    candidate_binding: Option<VerifiedLearningEvidenceV1>,
     receipt: SelfEvolutionSelectionReceiptV1,
     selector: VerifiedLearningEvidenceV1,
     selector_evidence_digest: Digest32,
@@ -118,6 +137,26 @@ pub struct VerifiedSelfEvolutionSelectionV1 {
 }
 
 impl VerifiedSelfEvolutionSelectionV1 {
+    /// Recheck the retained admission's role lifetimes and product binding.
+    /// Current trust and source withdrawal still require revalidate_current
+    /// and the existing final-use owner checks.
+    pub fn validate_at(&self, now: u64) -> Result<(), SelfEvolutionSelectionError> {
+        if now < self.admitted_at {
+            return Err(SelfEvolutionSelectionError::BindingMismatch);
+        }
+        validate_retained_product_at(
+            &self.receipt,
+            self.product_qualification.as_deref(),
+            self.candidate_binding.as_ref(),
+            &self.evaluation_actors[0],
+            now,
+        )?;
+        for actor in &self.evaluation_actors {
+            verify_verified_role_separation(&self.selector, actor, now)?;
+        }
+        Ok(())
+    }
+
     pub(crate) fn check_observer(
         &self,
         observer: &VerifiedLearningEvidenceV1,
@@ -140,6 +179,13 @@ impl VerifiedSelfEvolutionSelectionV1 {
         {
             return Err(SelfEvolutionSelectionError::BindingMismatch);
         }
+        validate_retained_product_at(
+            &self.receipt,
+            self.product_qualification.as_deref(),
+            self.candidate_binding.as_ref(),
+            &self.evaluation_actors[0],
+            now,
+        )?;
         for actor in &self.evaluation_actors {
             verify_verified_role_separation(&self.selector, actor, now)?;
         }
@@ -149,6 +195,19 @@ impl VerifiedSelfEvolutionSelectionV1 {
     #[must_use]
     pub fn receipt(&self) -> &SelfEvolutionSelectionReceiptV1 {
         &self.receipt
+    }
+
+    /// Require the original sealed, published product qualification.
+    /// This does not replace current trust, withdrawal or final-use checks.
+    pub fn require_product_qualification(&self) -> Result<(), SelfEvolutionSelectionError> {
+        let qualification = self
+            .product_qualification
+            .as_ref()
+            .ok_or(SelfEvolutionSelectionError::CanonicalQualificationRequired)?;
+        if self.candidate_binding.is_none() {
+            return Err(SelfEvolutionSelectionError::CanonicalQualificationRequired);
+        }
+        product_selection::validate_product_binding(&self.receipt, qualification)
     }
 
     #[must_use]
@@ -180,6 +239,15 @@ pub struct VerifiedSelfEvolutionRollbackV1 {
 }
 
 impl VerifiedSelfEvolutionRollbackV1 {
+    /// Recheck this retained rollback using the original actor exclusions.
+    /// Fresh trust distribution remains the caller's revalidate_current step.
+    pub fn validate_at(&self, now: u64) -> Result<(), SelfEvolutionSelectionError> {
+        if now < self.admitted_at {
+            return Err(SelfEvolutionSelectionError::BindingMismatch);
+        }
+        verify_rollback_evaluator(&self.selection, &self.evaluator, now)
+    }
+
     /// A rollback restores previously admitted bytes, but its new authorization
     /// must remain live. It cannot outlive current selector/evaluator trust.
     pub fn revalidate_current(
@@ -221,6 +289,8 @@ impl VerifiedSelfEvolutionRollbackV1 {
     }
 }
 
+/// Compatibility admission for independently signed caller-supplied bundles.
+/// The canonical product path additionally retains a sealed runner receipt.
 #[allow(clippy::too_many_arguments)]
 pub fn prepare_self_evolution_selection_v1(
     policy: &SelfEvolutionSelectionPolicyV1,
@@ -304,6 +374,7 @@ pub fn prepare_self_evolution_selection_v1(
     verify_verified_role_separation(&evaluator, &observer, now)?;
 
     let receipt = SelfEvolutionSelectionReceiptV1 {
+        product_qualification_binding: None,
         selection_id: request.selection_id,
         objective_digest: evaluation_bundle.objective_digest,
         predecessor_id: request.predecessor_id,
@@ -325,6 +396,8 @@ pub fn prepare_self_evolution_selection_v1(
         authority: AuthorityPosture::DENY_ALL,
     };
     Ok(PreparedSelfEvolutionSelectionV1 {
+        product_qualification: None,
+        candidate_binding: None,
         receipt,
         generator,
         evaluator,
@@ -338,7 +411,11 @@ pub fn selection_signing_payload_v1(
     receipt: &SelfEvolutionSelectionReceiptV1,
 ) -> Result<Vec<u8>, SelfEvolutionSelectionError> {
     validate_receipt(receipt)?;
-    let mut bytes = b"hepta.intelligence-eval.self-evolution-selection.v1\0".to_vec();
+    let mut bytes = if receipt.product_qualification_binding.is_some() {
+        b"hepta.intelligence-eval.self-evolution-selection.v2\0".to_vec()
+    } else {
+        b"hepta.intelligence-eval.self-evolution-selection.v1\0".to_vec()
+    };
     for id in [
         &receipt.selection_id,
         &receipt.predecessor_id,
@@ -366,6 +443,17 @@ pub fn selection_signing_payload_v1(
     }
     bytes.extend_from_slice(&receipt.minimum_dataset_records.to_be_bytes());
     bytes.extend_from_slice(&receipt.minimum_future_window_micros.to_be_bytes());
+    if let Some(binding) = &receipt.product_qualification_binding {
+        for digest in [
+            binding.qualification_evidence_digest,
+            binding.qualification_publication_digest,
+            binding.temporal_execution_digest,
+            binding.candidate_binding_evidence_digest,
+        ] {
+            require_digest(digest)?;
+            bytes.extend_from_slice(digest.as_array());
+        }
+    }
     Ok(bytes)
 }
 
@@ -378,6 +466,13 @@ pub fn admit_self_evolution_selection_v1(
     if verifier.trust_digest() != prepared.receipt.evaluation_trust_digest {
         return Err(SelfEvolutionSelectionError::BindingMismatch);
     }
+    validate_retained_product_at(
+        &prepared.receipt,
+        prepared.product_qualification.as_deref(),
+        prepared.candidate_binding.as_ref(),
+        &prepared.generator,
+        now,
+    )?;
     let payload = selection_signing_payload_v1(&prepared.receipt)?;
     let selector = verifier.verify(
         LearningEvidenceRoleV1::Selector,
@@ -395,6 +490,8 @@ pub fn admit_self_evolution_selection_v1(
     digest_bytes.extend_from_slice(selector_evidence_digest.as_array());
     digest_bytes.extend_from_slice(&selector_evidence.signature);
     Ok(VerifiedSelfEvolutionSelectionV1 {
+        product_qualification: prepared.product_qualification,
+        candidate_binding: prepared.candidate_binding,
         receipt: prepared.receipt,
         selector,
         selector_evidence_digest,
@@ -404,6 +501,31 @@ pub fn admit_self_evolution_selection_v1(
         snapshot_ids: prepared.snapshot_ids,
         timing: prepared.timing,
     })
+}
+
+fn validate_retained_product_at(
+    receipt: &SelfEvolutionSelectionReceiptV1,
+    qualification: Option<&ProductQualificationReceiptV1>,
+    candidate_binding: Option<&VerifiedLearningEvidenceV1>,
+    generator: &VerifiedLearningEvidenceV1,
+    now: u64,
+) -> Result<(), SelfEvolutionSelectionError> {
+    match (
+        qualification,
+        candidate_binding,
+        &receipt.product_qualification_binding,
+    ) {
+        (None, None, None) => Ok(()),
+        (Some(qualification), Some(binding), Some(_)) => {
+            product_selection::validate_product_binding(receipt, qualification)?;
+            if binding.principal() != &qualification.evaluator {
+                return Err(SelfEvolutionSelectionError::BindingMismatch);
+            }
+            verify_verified_role_separation(generator, binding, now)?;
+            Ok(())
+        }
+        _ => Err(SelfEvolutionSelectionError::CanonicalQualificationRequired),
+    }
 }
 
 pub fn rollback_signing_payload_v1(
@@ -559,6 +681,7 @@ fn push_id(bytes: &mut Vec<u8>, id: &StableId) -> Result<(), SelfEvolutionSelect
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum SelfEvolutionSelectionError {
+    CanonicalQualificationRequired,
     Dataset(DatasetReceiptError),
     Evaluation(SignedEvaluationError),
     Evidence(SignedEvidenceError),

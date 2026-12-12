@@ -15,6 +15,7 @@ pub(super) fn generation(value: u64) -> Generation {
 
 pub(super) fn receipt() -> SelfEvolutionSelectionReceiptV1 {
     SelfEvolutionSelectionReceiptV1 {
+        product_qualification_binding: None,
         selection_id: id("selection"),
         objective_digest: digest("objective"),
         predecessor_id: id("baseline"),
@@ -191,6 +192,8 @@ fn selector_and_rollback_are_opaque_independent_admissions() {
     let mut admitted_receipt = receipt();
     admitted_receipt.evaluation_trust_digest = verifier.trust_digest();
     let prepared = PreparedSelfEvolutionSelectionV1 {
+        product_qualification: None,
+        candidate_binding: None,
         receipt: admitted_receipt,
         generator,
         evaluator,
