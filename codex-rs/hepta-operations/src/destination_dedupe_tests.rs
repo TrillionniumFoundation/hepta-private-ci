@@ -306,3 +306,151 @@ async fn destination_invalid_receipt_releases_writer_before_returning()
     store.close().await;
     Ok(())
 }
+
+async fn assert_rejected_commit_releases_and_preserves_replay(
+    store: &DestinationDedupeStore,
+    probe: &mut sqlx::SqliteConnection,
+    operation: &DestinationOperationIdentity,
+    payload: &[u8],
+) -> Result<(), Box<dyn std::error::Error>> {
+    use sqlx::Connection;
+
+    // This independent FULL/WAL probe was acquired before rejection. Its zero
+    // busy timeout makes a still-held owner write lock an immediate error.
+    let mut transaction = probe.begin_with("BEGIN IMMEDIATE").await?;
+    let domain_count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM domain_effects")
+        .fetch_one(&mut *transaction)
+        .await?;
+    let receipt_count: i64 =
+        sqlx::query_scalar("SELECT COUNT(*) FROM destination_operation_dedupe")
+            .fetch_one(&mut *transaction)
+            .await?;
+    assert_eq!((domain_count, receipt_count), (0, 0));
+    transaction.rollback().await?;
+    assert_eq!(store.observe(operation).await?, None);
+
+    let DestinationApplyStart::Apply(mut apply) = store.begin_apply(operation).await? else {
+        return Err("the rejected transaction must not leave a historical receipt".into());
+    };
+    sqlx::query("INSERT INTO domain_effects (operation_id, payload) VALUES (?, ?)")
+        .bind(operation.operation_id.as_str())
+        .bind(payload)
+        .execute(&mut **apply.transaction()?)
+        .await?;
+    let receipt = apply.commit_applied(Digest32::of_bytes(payload)).await?;
+    assert_eq!(&receipt.identity, operation);
+    assert_eq!(store.observe(operation).await?, Some(receipt.clone()));
+    let DestinationApplyStart::AlreadyApplied(replayed) = store.begin_apply(operation).await?
+    else {
+        return Err("the subsequent valid commit must replay its original receipt".into());
+    };
+    assert_eq!(replayed, receipt);
+    let stored_payload: Vec<u8> =
+        sqlx::query_scalar("SELECT payload FROM domain_effects WHERE operation_id = ?")
+            .bind(operation.operation_id.as_str())
+            .fetch_one(&store.pool)
+            .await?;
+    assert_eq!(stored_payload, payload);
+    let domain_count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM domain_effects")
+        .fetch_one(&store.pool)
+        .await?;
+    let receipt_count: i64 =
+        sqlx::query_scalar("SELECT COUNT(*) FROM destination_operation_dedupe")
+            .fetch_one(&store.pool)
+            .await?;
+    assert_eq!((domain_count, receipt_count), (1, 1));
+    Ok(())
+}
+
+#[tokio::test]
+async fn destination_zero_outcome_rolls_back_domain_and_releases_writer_before_returning()
+-> Result<(), Box<dyn std::error::Error>> {
+    let directory = tempfile::tempdir()?;
+    let path = directory.path().join("destination.sqlite3");
+    let store = DestinationDedupeStore::open_standalone(&path).await?;
+    sqlx::query(
+        "CREATE TABLE domain_effects (operation_id TEXT PRIMARY KEY, payload BLOB NOT NULL)",
+    )
+    .execute(&store.pool)
+    .await?;
+    let payload = b"pending domain payload";
+    let operation = identity(payload);
+    let (probe_pool, mut probe) = independent_writer_probe(&path).await?;
+    let DestinationApplyStart::Apply(mut apply) = store.begin_apply(&operation).await? else {
+        return Err("first application must own a new transaction".into());
+    };
+    sqlx::query("INSERT INTO domain_effects (operation_id, payload) VALUES (?, ?)")
+        .bind(operation.operation_id.as_str())
+        .bind(payload.as_slice())
+        .execute(&mut **apply.transaction()?)
+        .await?;
+    let invalid_outcome = Digest32::from_array([0; 32]);
+    assert!(invalid_outcome.is_zero());
+    assert!(matches!(
+        apply.commit_applied(invalid_outcome).await,
+        Err(DurableOperationError::Invalid("destination outcome digest"))
+    ));
+    assert_rejected_commit_releases_and_preserves_replay(&store, &mut probe, &operation, payload)
+        .await?;
+    probe.close().await?;
+    probe_pool.close().await;
+    store.close().await;
+    Ok(())
+}
+
+#[tokio::test]
+async fn destination_receipt_insert_error_rolls_back_domain_and_releases_writer_before_returning()
+-> Result<(), Box<dyn std::error::Error>> {
+    let directory = tempfile::tempdir()?;
+    let payload = b"pending domain payload";
+    let operation = identity(payload);
+    let reference_path = directory.path().join("committed-reference.sqlite3");
+    let reference_store = DestinationDedupeStore::open_standalone(&reference_path).await?;
+    let committed = apply_domain_row(&reference_store, &operation, payload).await?;
+    reference_store.close().await;
+
+    let path = directory.path().join("destination.sqlite3");
+    let store = DestinationDedupeStore::open_standalone(&path).await?;
+    sqlx::query(
+        "CREATE TABLE domain_effects (operation_id TEXT PRIMARY KEY, payload BLOB NOT NULL)",
+    )
+    .execute(&store.pool)
+    .await?;
+    let (probe_pool, mut probe) = independent_writer_probe(&path).await?;
+    let DestinationApplyStart::Apply(mut apply) = store.begin_apply(&operation).await? else {
+        return Err("first application must own a new transaction".into());
+    };
+    sqlx::query("INSERT INTO domain_effects (operation_id, payload) VALUES (?, ?)")
+        .bind(operation.operation_id.as_str())
+        .bind(payload.as_slice())
+        .execute(&mut **apply.transaction()?)
+        .await?;
+    // Seed an exact receipt from a real reference commit in this still-open
+    // owner transaction. The next receipt INSERT hits the existing unique key;
+    // the schema and immutable-row triggers remain unchanged.
+    sqlx::query(
+        "INSERT INTO destination_operation_dedupe
+         (destination, scope_id, operation_id, semantic_digest, payload_digest,
+          outcome_digest, applied_at_ms) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    )
+    .bind(committed.identity.destination.as_str())
+    .bind(committed.identity.scope_id.as_str())
+    .bind(committed.identity.operation_id.as_str())
+    .bind(committed.semantic_digest.as_array().as_slice())
+    .bind(committed.identity.payload_digest.as_array().as_slice())
+    .bind(committed.outcome_digest.as_array().as_slice())
+    .bind(i64::try_from(committed.applied_at_unix_ms)?)
+    .execute(&mut **apply.transaction()?)
+    .await?;
+    assert!(matches!(
+        apply.commit_applied(Digest32::of_bytes(payload)).await,
+        Err(DurableOperationError::Unavailable(message))
+            if message.contains("UNIQUE constraint failed")
+    ));
+    assert_rejected_commit_releases_and_preserves_replay(&store, &mut probe, &operation, payload)
+        .await?;
+    probe.close().await?;
+    probe_pool.close().await;
+    store.close().await;
+    Ok(())
+}

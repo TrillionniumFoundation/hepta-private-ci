@@ -204,16 +204,24 @@ impl DestinationApplyTransaction {
         mut self,
         outcome_digest: Digest32,
     ) -> Result<DestinationApplyReceipt, DurableOperationError> {
-        if outcome_digest.is_zero() {
-            return Err(DurableOperationError::Invalid("destination outcome digest"));
-        }
-        let applied_at = now_millis()?;
+        let preparation = if outcome_digest.is_zero() {
+            Err(DurableOperationError::Invalid("destination outcome digest"))
+        } else {
+            now_millis()
+        };
+        let applied_at = match preparation {
+            Ok(applied_at) => applied_at,
+            Err(error) => {
+                self.rollback().await?;
+                return Err(error);
+            }
+        };
         let mut tx = self.tx.take().ok_or_else(|| {
             DurableOperationError::Unavailable(
                 "destination transaction already completed".to_owned(),
             )
         })?;
-        sqlx::query(
+        let inserted = sqlx::query(
             "INSERT INTO destination_operation_dedupe (
                 destination, scope_id, operation_id, semantic_digest, payload_digest,
                 outcome_digest, applied_at_ms
@@ -227,8 +235,12 @@ impl DestinationApplyTransaction {
         .bind(outcome_digest.as_array().as_slice())
         .bind(applied_at)
         .execute(&mut *tx)
-        .await
-        .map_err(sqlx_error)?;
+        .await;
+        if let Err(error) = inserted {
+            let error = sqlx_error(error);
+            tx.rollback().await.map_err(sqlx_error)?;
+            return Err(error);
+        }
         tx.commit().await.map_err(sqlx_error)?;
         Ok(DestinationApplyReceipt {
             identity: self.identity,
