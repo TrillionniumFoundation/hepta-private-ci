@@ -7,7 +7,11 @@
 /// Reusable state machine; does not install a second runtime owner.
 pub mod cell_batch;
 pub mod cell_worker;
+/// Versioned inference-control evidence and signature verification.
+pub mod control_contract;
 pub mod durable_control;
+/// Checkpoint and archive storage with explicit crash reconciliation.
+pub mod journal_generation;
 mod neuron_feature;
 pub mod sequence_feature_v3;
 mod shared_feature_snapshot;
