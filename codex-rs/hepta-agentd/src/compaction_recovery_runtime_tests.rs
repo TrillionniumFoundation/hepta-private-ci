@@ -10,6 +10,8 @@ use anyhow::Context;
 use anyhow::Result;
 use codex_arg0::Arg0DispatchPaths;
 use codex_hepta_contracts::AuthorityClock;
+#[cfg(unix)]
+use codex_hepta_fleet::AgentLifecycle;
 use codex_hepta_memory::LocalOutcomeState;
 use pretty_assertions::assert_eq;
 use tokio_util::sync::CancellationToken;
@@ -205,6 +207,9 @@ async fn actual_agentd_runtime_advances_durable_pages_and_propagates_required_ow
         .take_config()?
         .with_compaction_recovery_runtime(recovery(&fixture)?)?;
     let identity = config.identity().clone();
+    // This in-process fixture owns the Supervisor-side lifecycle registry.
+    // Agentd observes it but must never promote its own Starting generation.
+    let lifecycle_registry = config.registry.clone();
     let lock_path = identity.layout.writer_lock().to_path_buf();
     let client = crate::AgentdClient::new(
         identity.control_socket.clone(),
@@ -224,12 +229,26 @@ async fn actual_agentd_runtime_advances_durable_pages_and_propagates_required_ow
             // Startup can inspect only the next 256 rows (through sequence512).
             // Sequence513 therefore proves the supervised periodic owner ran.
             if let Some((round, last, high)) = fixture.cursor().await?
-                && round >= 1
-                && last == 513
                 && high == 513
-                && client.health().await.is_ok_and(|health| health.ready)
+                && (round > 1 || (round == 1 && last == 513))
+                && let Ok(health) = client.health().await
             {
-                break;
+                if health.ready {
+                    break;
+                }
+                // Follow the real owner protocol: only a fully initialized
+                // Starting process may be promoted, and the next observation
+                // must still satisfy the original serving-ready predicate.
+                if health.promotion_ready {
+                    assert_eq!(health.lifecycle, AgentLifecycle::Starting);
+                    let promoted = lifecycle_registry.compare_and_transition(
+                        &identity.agent_id,
+                        identity.spawn_generation,
+                        AgentLifecycle::Running,
+                    )?;
+                    assert_eq!(promoted.lifecycle, AgentLifecycle::Running);
+                    assert_eq!(promoted.generation, identity.spawn_generation + 1);
+                }
             }
             sleep(Duration::from_millis(10)).await;
         }
@@ -241,7 +260,7 @@ async fn actual_agentd_runtime_advances_durable_pages_and_propagates_required_ow
             result = &mut running.0 => anyhow::bail!("runtime ended before durable progress/readiness: {result:?}"),
             observed = &mut observe => observed,
         }
-    }).await??;
+    }).await.context("waiting for durable periodic recovery and runtime readiness")??;
     let unchanged: i64 = sqlx::query_scalar(
         "SELECT COUNT(*) FROM compaction_publication_admissions_v2
          WHERE owner_id = ? AND state = 'reserved'
@@ -253,7 +272,9 @@ async fn actual_agentd_runtime_advances_durable_pages_and_propagates_required_ow
     assert_eq!(unchanged, 513);
 
     fixture.live.store(false, Ordering::SeqCst);
-    let result = timeout(Duration::from_secs(20), &mut running.0).await??;
+    let result = timeout(Duration::from_secs(20), &mut running.0)
+        .await
+        .context("waiting for required recovery failure after live writer revocation")??;
     assert!(matches!(
         result,
         Err(AgentdError::ProductionWriter(ProductionWriterError::AuthorityRejected(reason)))

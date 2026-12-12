@@ -138,6 +138,7 @@ fn app_server_runtime_options_with_writer(
         std::io::Error::other("agent manifest contains a zero turn queue capacity")
     })?;
     Ok(AppServerRuntimeOptions {
+        codex_home: Some(AbsolutePathBuf::from_absolute_path(&identity.home_root)?),
         remote_control_startup_mode: RemoteControlStartupMode::DisabledEphemeral,
         install_shutdown_signal_handler: false,
         graceful_drain,
@@ -228,6 +229,13 @@ mod tests {
         assert_eq!(
             Some(37),
             options.turn_queue_capacity.map(std::num::NonZeroUsize::get)
+        );
+        assert_eq!(
+            Some(identity.home_root.as_path()),
+            options
+                .codex_home
+                .as_ref()
+                .map(codex_utils_absolute_path::AbsolutePathBuf::as_path)
         );
         assert_eq!(
             Some(identity.home_root.as_path()),

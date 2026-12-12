@@ -516,6 +516,12 @@ pub enum PluginStartupTasks {
 
 #[derive(Clone)]
 pub struct AppServerRuntimeOptions {
+    /// Optional explicit configuration home owned by the embedding.
+    ///
+    /// Ordinary Codex resolves its existing process configuration. An embedding
+    /// can select its verified private home without mutating process-wide
+    /// environment. This does not override or relax required_sqlite_home.
+    pub codex_home: Option<AbsolutePathBuf>,
     pub code_mode_host_transport: CodeModeHostTransport,
     pub plugin_startup_tasks: PluginStartupTasks,
     pub remote_control_startup_mode: RemoteControlStartupMode,
@@ -586,6 +592,7 @@ impl std::fmt::Debug for AppServerRuntimeOptions {
     fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         formatter
             .debug_struct("AppServerRuntimeOptions")
+            .field("codex_home", &self.codex_home)
             .field("code_mode_host_transport", &self.code_mode_host_transport)
             .field("plugin_startup_tasks", &self.plugin_startup_tasks)
             .field(
@@ -636,7 +643,8 @@ impl std::fmt::Debug for AppServerRuntimeOptions {
 
 impl PartialEq for AppServerRuntimeOptions {
     fn eq(&self, other: &Self) -> bool {
-        self.code_mode_host_transport == other.code_mode_host_transport
+        self.codex_home == other.codex_home
+            && self.code_mode_host_transport == other.code_mode_host_transport
             && self.plugin_startup_tasks == other.plugin_startup_tasks
             && self.remote_control_startup_mode == other.remote_control_startup_mode
             && self.install_shutdown_signal_handler == other.install_shutdown_signal_handler
@@ -676,6 +684,7 @@ impl Eq for AppServerRuntimeOptions {}
 impl Default for AppServerRuntimeOptions {
     fn default() -> Self {
         Self {
+            codex_home: None,
             code_mode_host_transport: CodeModeHostTransport::Local,
             plugin_startup_tasks: PluginStartupTasks::Start,
             remote_control_startup_mode: RemoteControlStartupMode::ResolvePersisted,
@@ -728,7 +737,10 @@ pub async fn run_main_with_transport_options(
             format!("error parsing -c overrides: {e}"),
         )
     })?;
-    let codex_home = find_codex_home()?;
+    let codex_home = match &runtime_options.codex_home {
+        Some(home) => home.clone(),
+        None => find_codex_home()?,
+    };
     let local_runtime_paths = ExecServerRuntimePaths::from_optional_paths(
         arg0_paths.codex_self_exe.clone(),
         arg0_paths.codex_linux_sandbox_exe.clone(),
