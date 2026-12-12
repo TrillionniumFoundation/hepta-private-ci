@@ -1,0 +1,152 @@
+{
+  "schema": "hepta.dev-native-owner-d2-terminal-evidence.v1",
+  "original_run": 46722255971,
+  "attempt": 1,
+  "qualifier": "674d37b241e814ec241f95dc234a355da1db7fe8",
+  "qualifier_tree": "336dcdab2de3afe60c0719dc1f17dd9c637ebaed",
+  "product_source": "66f5a6f035308c2538fd99fe583629ce8c97aaba",
+  "parent_evidence_commit": "88c359131efcedf260b500071e68288bc8fd0052",
+  "original_qualification_status": "FAILURE",
+  "memory_commit_outcome": "UNKNOWN",
+  "platforms": {
+    "ubuntu": {
+      "job": 142910541836,
+      "artifact": 15528143086,
+      "original_zip": {
+        "bytes": 2726309,
+        "git_blob": "60787c839b5865297b368ae91691e09f38cb3fe8",
+        "sha256": "4c9984060df601a78cb9d37682edb24013d288af7a64cc6c54192dedb3e18e9b"
+      },
+      "ordinary": {
+        "failed": 0,
+        "ignored": 18,
+        "inventory": 1245,
+        "passed": 1227,
+        "required_passed": 31,
+        "seconds": " 155.237s",
+        "suite_count": 43
+      },
+      "explicit": [
+        {
+          "case": "dev_owner_rpc_cross_uid_state_and_revocation",
+          "failed": 0,
+          "passed": 1
+        },
+        {
+          "case": "dev_native_memory_real_owner_serializes_writes_and_revokes",
+          "failed": 1,
+          "log": {
+            "bytes": 359,
+            "git_blob": "e7fa00e302963740b8ae9705f420d58147759ca9",
+            "sha256": "0a42d3868fdfb4c7ab596816dd859ab93da3b21a4cf383ee256b82fac80057ad"
+          },
+          "passed": 0
+        }
+      ],
+      "not_reached": [
+        "dev_native_memory_wrong_initial_cut_stays_pending_without_write",
+        "native_worker_live_capture_reaches_separate_dev_owner_and_cold_memory",
+        "just fix",
+        "final just fmt"
+      ],
+      "selected_git_sources": 543,
+      "all_declared_raw_git_sources_equal": true,
+      "issuer": {
+        "bytes": 510480,
+        "git_blob": "220b5c4577139ffd225ea8044284335bcaab5eec",
+        "sha256": "64f858c05dcbd05718e232fb48f87283e74d974b93a73410a97d7fc0746dac40"
+      },
+      "wrapper_wall_seconds": 1055.7591784859999,
+      "readback_git_blob": "8fee74b983dbf1d469afb4692b057240c99a22aa",
+      "reader_git_blob": "c002163cbfeded93a397ed4f5326af7b767d0296",
+      "artifact_only_receiver_job": "1a233186fbd-50d7-79d",
+      "artifact_only_receiver_exit": 0
+    },
+    "intel": {
+      "job": 142910541336,
+      "artifact": 15531669759,
+      "original_zip": {
+        "bytes": 2696989,
+        "git_blob": "3f30930e2cc7c4821209ed050f11e44b1aa2b4e6",
+        "sha256": "c325884326c2f1249c240d57c5ecbb054aea98e2b8ba5f1429f7f7342d75bc35"
+      },
+      "ordinary": {
+        "failed": 0,
+        "ignored": 18,
+        "inventory": 1243,
+        "passed": 1225,
+        "required_passed": 31,
+        "seconds": " 274.027s",
+        "suite_count": 43
+      },
+      "explicit": [
+        {
+          "case": "dev_owner_rpc_cross_uid_state_and_revocation",
+          "failed": 0,
+          "passed": 1
+        },
+        {
+          "case": "dev_native_memory_real_owner_serializes_writes_and_revokes",
+          "failed": 1,
+          "log": {
+            "bytes": 359,
+            "git_blob": "378ccb6f3fef630db41b2b51e9dd76dfc2b2ba72",
+            "sha256": "ed25a6f5956257c491d3d243de68a6b305c475bdf2a2e010c45560e15ac79cb7"
+          },
+          "passed": 0
+        }
+      ],
+      "not_reached": [
+        "dev_native_memory_wrong_initial_cut_stays_pending_without_write",
+        "native_worker_live_capture_reaches_separate_dev_owner_and_cold_memory",
+        "just fix",
+        "final just fmt"
+      ],
+      "selected_git_sources": 543,
+      "all_declared_raw_git_sources_equal": true,
+      "issuer": {
+        "bytes": 426600,
+        "git_blob": "2af400a72f351ebf85952ac9aafcc8353b44ed90",
+        "sha256": "7d561ae6c0423723ec904ad228571663ed2c459d703003257e3b1976e4a01eae"
+      },
+      "wrapper_wall_seconds": 3239.44700403,
+      "readback_git_blob": "f264478041b8f693e0183ff9872c930f99d02d56",
+      "reader_git_blob": "38cfe18bfcd119cca7cafe7e1680574bc59974e2",
+      "artifact_only_receiver_job": "1a233352a9a-50d7-842",
+      "artifact_only_receiver_exit": 0
+    }
+  },
+  "arm": {
+    "job": 142910542022,
+    "status": "cancelled",
+    "runner_id": 0,
+    "steps": 0,
+    "cause": "UNKNOWN",
+    "native_executions_observed": 0
+  },
+  "archived_code_execution": false,
+  "new_native_model_or_owner_executions": 0,
+  "original_artifact_downloads": {
+    "ubuntu": 1,
+    "intel": 1
+  },
+  "readback_schema_corrections_preserved": true,
+  "whole_git_tree_response_preserved": false,
+  "selected_git_metadata_blob": "c1d0593a3e35647282b74900d1a5bdea83e8aa3c",
+  "reproducibility": "Full fixed tree SHA and zero-truncation metadata retained. Original ZIP bytes and exact readers retained. No raw owner/DB state invented.",
+  "formatting_scope": "Evidence-only. Actual formatter executions are separately retained; they are not original native qualification passes.",
+  "large_blob_policy": {
+    "default_limit_bytes": 512000,
+    "checker_changed": false,
+    "exceptions": [
+      {
+        "path": "qualification/dev-native-owner-d2-linux-terminal-20261201-fadf/ORIGINAL.zip",
+        "sha256": "4c9984060df601a78cb9d37682edb24013d288af7a64cc6c54192dedb3e18e9b"
+      },
+      {
+        "path": "qualification/dev-native-owner-d2-intel-terminal-20261201-fadf/ORIGINAL.zip",
+        "sha256": "c325884326c2f1249c240d57c5ecbb054aea98e2b8ba5f1429f7f7342d75bc35"
+      }
+    ]
+  }
+}

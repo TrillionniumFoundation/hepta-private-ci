@@ -32,7 +32,7 @@ fn plan(samples: Vec<TabularOperatorSampleV1>) -> TabularOperatorPlanV1 {
     TabularOperatorPlanV1 {
         artifact_id: id("operator-artifact"),
         producer_id: id("operator-trainer"),
-        generation: generation(2),
+        generation: generation(/*value*/ 2),
         objective_digest: digest("objective"),
         dataset_digest: digest("dataset"),
         sensor_core_digest: digest("sensor-core"),
@@ -47,14 +47,14 @@ fn plan(samples: Vec<TabularOperatorSampleV1>) -> TabularOperatorPlanV1 {
 #[test]
 fn op_05_tabular_operator_fits_complete_grid_deterministically() {
     let samples = vec![
-        sample("s8", "sensor-b", "action-b", 41),
-        sample("s1", "sensor-a", "action-a", 10),
-        sample("s4", "sensor-a", "action-b", 21),
-        sample("s6", "sensor-b", "action-a", 31),
-        sample("s2", "sensor-a", "action-a", 20),
-        sample("s3", "sensor-a", "action-b", 19),
-        sample("s5", "sensor-b", "action-a", 29),
-        sample("s7", "sensor-b", "action-b", 39),
+        sample("s8", "sensor-b", "action-b", /*target*/ 41),
+        sample("s1", "sensor-a", "action-a", /*target*/ 10),
+        sample("s4", "sensor-a", "action-b", /*target*/ 21),
+        sample("s6", "sensor-b", "action-a", /*target*/ 31),
+        sample("s2", "sensor-a", "action-a", /*target*/ 20),
+        sample("s3", "sensor-a", "action-b", /*target*/ 19),
+        sample("s5", "sensor-b", "action-a", /*target*/ 29),
+        sample("s7", "sensor-b", "action-b", /*target*/ 39),
     ];
     let artifact = match fit_tabular_operator(plan(samples.clone())) {
         Ok(artifact) => artifact,
@@ -63,8 +63,14 @@ fn op_05_tabular_operator_fits_complete_grid_deterministically() {
     assert_eq!(artifact.cells.len(), 4);
     assert_eq!(artifact.cells[0].sensor_id, id("sensor-a"));
     assert_eq!(artifact.cells[0].action_id, id("action-a"));
-    assert_eq!(artifact.cells[0].mean_target, FixedQ32::from_raw(15));
-    assert_eq!(artifact.cells[3].mean_target, FixedQ32::from_raw(40));
+    assert_eq!(
+        artifact.cells[0].mean_target,
+        FixedQ32::from_raw(/*raw*/ 15)
+    );
+    assert_eq!(
+        artifact.cells[3].mean_target,
+        FixedQ32::from_raw(/*raw*/ 40)
+    );
     assert!(!artifact.artifact_digest.is_zero());
     assert!(!artifact.authority.grants_any());
 
@@ -80,12 +86,12 @@ fn op_05_tabular_operator_fits_complete_grid_deterministically() {
 #[test]
 fn op_05_tabular_operator_rejects_missing_or_underfilled_cells() {
     let missing = vec![
-        sample("s1", "sensor-a", "action-a", 10),
-        sample("s2", "sensor-a", "action-a", 20),
-        sample("s3", "sensor-a", "action-b", 10),
-        sample("s4", "sensor-a", "action-b", 20),
-        sample("s5", "sensor-b", "action-a", 10),
-        sample("s6", "sensor-b", "action-a", 20),
+        sample("s1", "sensor-a", "action-a", /*target*/ 10),
+        sample("s2", "sensor-a", "action-a", /*target*/ 20),
+        sample("s3", "sensor-a", "action-b", /*target*/ 10),
+        sample("s4", "sensor-a", "action-b", /*target*/ 20),
+        sample("s5", "sensor-b", "action-a", /*target*/ 10),
+        sample("s6", "sensor-b", "action-a", /*target*/ 20),
     ];
     assert_eq!(
         fit_tabular_operator(plan(missing)),
@@ -96,13 +102,13 @@ fn op_05_tabular_operator_rejects_missing_or_underfilled_cells() {
     );
 
     let underfilled = vec![
-        sample("s1", "sensor-a", "action-a", 10),
-        sample("s2", "sensor-a", "action-a", 20),
-        sample("s3", "sensor-a", "action-b", 10),
-        sample("s4", "sensor-a", "action-b", 20),
-        sample("s5", "sensor-b", "action-a", 10),
-        sample("s6", "sensor-b", "action-a", 20),
-        sample("s7", "sensor-b", "action-b", 10),
+        sample("s1", "sensor-a", "action-a", /*target*/ 10),
+        sample("s2", "sensor-a", "action-a", /*target*/ 20),
+        sample("s3", "sensor-a", "action-b", /*target*/ 10),
+        sample("s4", "sensor-a", "action-b", /*target*/ 20),
+        sample("s5", "sensor-b", "action-a", /*target*/ 10),
+        sample("s6", "sensor-b", "action-a", /*target*/ 20),
+        sample("s7", "sensor-b", "action-b", /*target*/ 10),
     ];
     assert_eq!(
         fit_tabular_operator(plan(underfilled)),
@@ -116,14 +122,14 @@ fn op_05_tabular_operator_rejects_missing_or_underfilled_cells() {
 #[test]
 fn op_05_default_fit_rejects_relabelled_duplicate_evidence() {
     let mut samples = vec![
-        sample("s1", "sensor-a", "action-a", 10),
-        sample("s2", "sensor-a", "action-a", 20),
-        sample("s3", "sensor-a", "action-b", 10),
-        sample("s4", "sensor-a", "action-b", 20),
-        sample("s5", "sensor-b", "action-a", 10),
-        sample("s6", "sensor-b", "action-a", 20),
-        sample("s7", "sensor-b", "action-b", 10),
-        sample("s8", "sensor-b", "action-b", 20),
+        sample("s1", "sensor-a", "action-a", /*target*/ 10),
+        sample("s2", "sensor-a", "action-a", /*target*/ 20),
+        sample("s3", "sensor-a", "action-b", /*target*/ 10),
+        sample("s4", "sensor-a", "action-b", /*target*/ 20),
+        sample("s5", "sensor-b", "action-a", /*target*/ 10),
+        sample("s6", "sensor-b", "action-a", /*target*/ 20),
+        sample("s7", "sensor-b", "action-b", /*target*/ 10),
+        sample("s8", "sensor-b", "action-b", /*target*/ 20),
     ];
     samples[1].evidence_digest = samples[0].evidence_digest;
     assert_eq!(
@@ -135,14 +141,14 @@ fn op_05_default_fit_rejects_relabelled_duplicate_evidence() {
 #[test]
 fn op_05_tabular_prediction_is_synthetic_and_domain_bounded() {
     let samples = vec![
-        sample("s1", "sensor-a", "action-a", 10),
-        sample("s2", "sensor-a", "action-a", 20),
-        sample("s3", "sensor-a", "action-b", 10),
-        sample("s4", "sensor-a", "action-b", 20),
-        sample("s5", "sensor-b", "action-a", 10),
-        sample("s6", "sensor-b", "action-a", 20),
-        sample("s7", "sensor-b", "action-b", 10),
-        sample("s8", "sensor-b", "action-b", 20),
+        sample("s1", "sensor-a", "action-a", /*target*/ 10),
+        sample("s2", "sensor-a", "action-a", /*target*/ 20),
+        sample("s3", "sensor-a", "action-b", /*target*/ 10),
+        sample("s4", "sensor-a", "action-b", /*target*/ 20),
+        sample("s5", "sensor-b", "action-a", /*target*/ 10),
+        sample("s6", "sensor-b", "action-a", /*target*/ 20),
+        sample("s7", "sensor-b", "action-b", /*target*/ 10),
+        sample("s8", "sensor-b", "action-b", /*target*/ 20),
     ];
     let artifact = match fit_tabular_operator(plan(samples)) {
         Ok(artifact) => artifact,
@@ -152,7 +158,7 @@ fn op_05_tabular_prediction_is_synthetic_and_domain_bounded() {
         Ok(prediction) => prediction,
         Err(error) => panic!("supported tabular prediction failed: {error}"),
     };
-    assert_eq!(prediction.value, FixedQ32::from_raw(15));
+    assert_eq!(prediction.value, FixedQ32::from_raw(/*raw*/ 15));
     assert!(prediction.learned);
     assert!(prediction.synthetic);
     assert!(!prediction.authority.grants_any());
@@ -165,8 +171,8 @@ fn op_05_tabular_prediction_is_synthetic_and_domain_bounded() {
 #[test]
 fn direct_predictions_reject_malformed_and_impossible_statistics() {
     let mut input = plan(vec![
-        sample("minimum", "sensor-a", "action-a", 0),
-        sample("maximum", "sensor-a", "action-a", 10),
+        sample("minimum", "sensor-a", "action-a", /*target*/ 0),
+        sample("maximum", "sensor-a", "action-a", /*target*/ 10),
     ]);
     input.sensor_ids = vec![id("sensor-a")];
     input.action_ids = vec![id("action-a")];
@@ -241,8 +247,8 @@ fn direct_prediction_preserves_full_range_and_ties_even_fits() {
 #[test]
 fn training_identity_commits_executed_sample_threshold() {
     let mut input = plan(vec![
-        sample("minimum", "sensor-a", "action-a", 0),
-        sample("maximum", "sensor-a", "action-a", 10),
+        sample("minimum", "sensor-a", "action-a", /*target*/ 0),
+        sample("maximum", "sensor-a", "action-a", /*target*/ 10),
     ]);
     input.sensor_ids = vec![id("sensor-a")];
     input.action_ids = vec![id("action-a")];

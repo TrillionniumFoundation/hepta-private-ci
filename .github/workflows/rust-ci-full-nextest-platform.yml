@@ -74,6 +74,12 @@ jobs:
       NEXTEST_ARCHIVE_FILE: nextest-${{ inputs.artifact_id }}.tar.zst
       TEST_HELPERS_ARTIFACT: nextest-test-helpers-${{ inputs.artifact_id }}
     steps:
+      - name: Enable Git long paths before checkout (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: git config --global core.longpaths true
+
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
@@ -172,6 +178,14 @@ jobs:
         uses: ./.github/actions/setup-rusty-v8
         with:
           target: ${{ inputs.target }}
+
+      - name: Limit macOS archive intermediate debug data
+        if: ${{ runner.os == 'macOS' && inputs.profile == 'ci-test' }}
+        shell: bash
+        run: |
+          # The ci-test profile already strips debug info from the final test binaries.
+          # Avoid accumulating that data in intermediate objects on the archive runner.
+          echo "CARGO_PROFILE_CI_TEST_DEBUG=none" >> "$GITHUB_ENV"
 
       - name: Build nextest archive
         shell: bash
@@ -310,6 +324,12 @@ jobs:
       matrix:
         shard: [1, 2, 3, 4]
     steps:
+      - name: Enable Git long paths before checkout (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: git config --global core.longpaths true
+
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
@@ -430,7 +450,8 @@ jobs:
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
           name: nextest-junit-rust-ci-${{ inputs.artifact_id }}-shard-${{ matrix.shard }}
-          path: ${{ env.CARGO_TARGET_DIR }}/nextest/default/junit.xml
+          # Archived runs store JUnit under the remapped workspace, not the build cache.
+          path: codex-rs/target/nextest/default/junit.xml
           if-no-files-found: warn
 
       - name: Tear down remote test env

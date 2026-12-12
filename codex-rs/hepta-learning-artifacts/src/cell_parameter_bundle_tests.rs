@@ -59,14 +59,22 @@ fn manifest(
 
 fn genesis() -> CellParameterBundleV1 {
     let base = artifact("base");
-    let adapter = component("adapter-v1", CellComponentModeV1::Reinitialized, None);
-    let head = component("head-v1", CellComponentModeV1::Reinitialized, None);
+    let adapter = component(
+        "adapter-v1",
+        CellComponentModeV1::Reinitialized,
+        /*source*/ None,
+    );
+    let head = component(
+        "head-v1",
+        CellComponentModeV1::Reinitialized,
+        /*source*/ None,
+    );
     let mut bundle = CellParameterBundleV1 {
         bundle_id: id("bundle:cell:1"),
         identity: CellIdentityV1 {
             cell_id: id("cell:decision"),
             child_id: id("child:decision:1"),
-            generation: generation(1),
+            generation: generation(/*value*/ 1),
             scope_digest: digest("scope:decision"),
             lineage_digest: Digest32::ZERO,
         },
@@ -91,13 +99,17 @@ fn successor(parent: &CellParameterBundleV1) -> CellParameterBundleV1 {
         CellComponentModeV1::Cloned,
         Some(parent.adapter.artifact.content_digest),
     );
-    let head = component("head-v2", CellComponentModeV1::Reinitialized, None);
+    let head = component(
+        "head-v2",
+        CellComponentModeV1::Reinitialized,
+        /*source*/ None,
+    );
     let mut bundle = CellParameterBundleV1 {
         bundle_id: id("bundle:cell:2"),
         identity: CellIdentityV1 {
             cell_id: parent.identity.cell_id.clone(),
             child_id: id("child:decision:2"),
-            generation: generation(2),
+            generation: generation(/*value*/ 2),
             scope_digest: parent.identity.scope_digest,
             lineage_digest: Digest32::ZERO,
         },
@@ -204,7 +216,7 @@ fn digest_mismatch_and_missing_predecessor_fail_closed() {
     ));
 
     let mut missing = genesis();
-    missing.identity.generation = generation(2);
+    missing.identity.generation = generation(/*value*/ 2);
     missing.identity.lineage_digest = Digest32::ZERO;
     assert!(matches!(
         missing.seal(),
@@ -257,7 +269,7 @@ fn owner_cas_append_receipt_replay_and_predecessor_check() {
         parent_predecessor: Some(CellBundlePredecessorV1 {
             bundle_id: id("bundle:missing"),
             bundle_digest: digest("missing-bundle"),
-            generation: generation(1),
+            generation: generation(/*value*/ 1),
             lineage_digest: digest("missing-lineage"),
         }),
         ..child.clone()
@@ -309,7 +321,7 @@ fn rollback_is_a_new_generation_and_conflicts_fail_closed() {
             .expect("rollback current")
             .identity
             .generation,
-        generation(3)
+        generation(/*value*/ 3)
     );
     assert_eq!(
         owner
@@ -392,7 +404,11 @@ fn rollback_cannot_claim_restoration_while_replacing_components_or_state() {
     let restored = reference.current().expect("restored bundle");
     let mutations: [fn(&mut CellParameterBundleV1); 6] = [
         |bundle| {
-            bundle.head = component("unqualified-head", CellComponentModeV1::Reinitialized, None)
+            bundle.head = component(
+                "unqualified-head",
+                CellComponentModeV1::Reinitialized,
+                /*source*/ None,
+            )
         },
         |bundle| bundle.head.artifact.compatibility_digest = digest("different-compatibility"),
         |bundle| bundle.adapter.component_id = id("different-adapter"),

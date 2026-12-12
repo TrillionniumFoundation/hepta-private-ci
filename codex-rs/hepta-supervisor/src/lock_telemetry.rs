@@ -229,7 +229,7 @@ mod tests {
     async fn records_contention_wait_and_hold_without_changing_serialization() {
         let lock = Arc::new(MeasuredMutex::with_thresholds(
             "test",
-            0_u64,
+            /*value*/ 0_u64,
             Duration::from_millis(1),
             Duration::from_millis(1),
         ));

@@ -158,8 +158,8 @@ mod tests {
     #[test]
     fn witness_round_trip_is_evidence_only_and_strict() {
         let witness = VerifiedUseTokenWitnessV1::authority_lease(
-            3,
-            100,
+            /*authority_epoch*/ 3,
+            /*verified_at_unix_ms*/ 100,
             VerifiedUseBoundaryV1::ConsumerEntry,
             AuthorityLeaseWitnessRefV1 {
                 owner_id: "security-authority".into(),
@@ -187,9 +187,9 @@ mod tests {
         let witness = VerifiedUseTokenWitnessV1::final_use(
             "issuer".into(),
             "grant".into(),
-            1,
-            1,
-            100,
+            /*authority_epoch*/ 1,
+            /*revocation_revision*/ 1,
+            /*verified_at_unix_ms*/ 100,
             VerifiedUseBoundaryV1::ConsumerEntry,
             [0; 32],
         );

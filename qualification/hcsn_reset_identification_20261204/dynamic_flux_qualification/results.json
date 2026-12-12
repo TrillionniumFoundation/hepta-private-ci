@@ -1,0 +1,159 @@
+{
+  "device": "cpu",
+  "dtype": "float64",
+  "training_steps": 0,
+  "python": "3.14.4",
+  "numpy": "2.3.5",
+  "scipy": "1.16.3",
+  "source_seal": {
+    "sealed_utc": "2026-12-05 04:43:14 UTC",
+    "scientific_execution_performed": false,
+    "training_steps": 0,
+    "required_device": "cpu",
+    "budget_seconds": 180,
+    "pre_execution_review": "Independent equation/source review by hx_theory; no scientific execution or new outputs read.",
+    "sha256": {
+      "study.py": "35d722c1729cd5e4e44229004b1e2f023651331dce846684e8ad2d8e72343e3f",
+      "PROTOCOL.md": "1cc9e6e6d19f31a902c24565f90763f96b1e0dcc4dbf89f65df50fdb8dc6b5a1",
+      "../hx_reset_bridge/study.py": "3e362cceeda9164d729ad2f782f448cc783a1c5e258b0035973ef02b8d1cf7de",
+      "../hx_reset_bridge/native_source/contract-edit/contract_edit.py": "d78b0eb9a20e67d45e4e85728e8e003f3e7bc7b165d0527e68990243101cfc6b",
+      "../hx_reset_bridge/native_source/theory/he_xiong_reference.py": "0a82fa1bd8bd8802a5c351a9b8a2e3223b3a7ca9d50acd8f12cbd1ce9141b78d"
+    }
+  },
+  "source_seal_sha256": "a4b2b3f61389d34e687a31196f32af9c5ff5ba2a762ecc4cef134018b2e1981c",
+  "theta": [
+    -1.0,
+    1.5,
+    3.0,
+    -2.0,
+    12.0,
+    -6.0,
+    9.0,
+    15.0,
+    3.0,
+    -12.0,
+    -9.0,
+    6.0,
+    12.0,
+    6.0,
+    -3.0,
+    9.0,
+    -2.0,
+    4.0
+  ],
+  "main_loss": 0.01093153841903104,
+  "mass_error": 1.1102230246251565e-15,
+  "minimum_state": 2.847924238609846e-51,
+  "minimum_rate": 0.0,
+  "rate_derivative_max_abs": 1.47202644518174e-09,
+  "stationary_max_abs": 2.0816681711721685e-17,
+  "gradient_full": [
+    0.001606376182294796,
+    -8.30199700848961e-05,
+    0.0001931465201855362,
+    -2.557521642039392e-05,
+    1.9494065440083728e-05,
+    0.00034716092182132533,
+    0.0005698096840005852,
+    2.5785505729880646e-05,
+    0.00031830403150020375,
+    0.000650856849685322,
+    -9.825645437109579e-07,
+    -1.8033807906601226e-05,
+    -2.9230570526106108e-05,
+    -1.3038160909159702e-06,
+    -1.669407248619942e-05,
+    -3.28670672472043e-05,
+    0.0006182196353658157,
+    -9.788411740177083e-05
+  ],
+  "fd_gradient_primary": [
+    0.0016063761822636413,
+    -8.301996995245531e-05,
+    0.00019314652032267898,
+    -2.5575216415149593e-05,
+    1.9494065311639885e-05,
+    0.00034716092204081783,
+    0.0005698096839593797,
+    2.578550575317584e-05,
+    0.0003183040315091895,
+    0.0006508568496481348,
+    -9.825644551458845e-07,
+    -1.8033807849815453e-05,
+    -2.923057041206989e-05,
+    -1.3038161435913187e-06,
+    -1.6694072400499915e-05,
+    -3.286706762653524e-05,
+    0.0006182196351720015,
+    -9.788411763425597e-05
+  ],
+  "primary_gradient_max_abs": 3.793309389472574e-13,
+  "primary_gradient_max_tolerance_fraction": 3.6726017397276155e-06,
+  "fd_max_abs_by_step": [
+    1.7398573901039605e-12,
+    3.793309389472574e-13,
+    4.170181060160553e-12
+  ],
+  "stop_feedback_gradient_max_abs_error": 7.335836111864295e-05,
+  "stop_initial_gradient_max_abs_error": 0.0006182196351720015,
+  "refinement": [
+    {
+      "left_dt": 0.01,
+      "right_dt": 0.005,
+      "common_output_max_abs": 0.0003082506779008565,
+      "count_max_abs": 0.0016591320267322907,
+      "loss_abs": 2.8788429583637837e-05
+    },
+    {
+      "left_dt": 0.005,
+      "right_dt": 0.0025,
+      "common_output_max_abs": 0.00015497984389029051,
+      "count_max_abs": 0.0008322561670186523,
+      "loss_abs": 1.4517299457913677e-05
+    },
+    {
+      "left_dt": 0.01,
+      "right_dt": 0.0025,
+      "common_output_max_abs": 0.0004632277035935273,
+      "count_max_abs": 0.002491388193750943,
+      "loss_abs": 4.330572904155151e-05
+    }
+  ],
+  "grid_diagnostics": [
+    {
+      "loss": 0.01093153841903104,
+      "mass_error": 1.1102230246251565e-15,
+      "minimum_state": 2.847924238609846e-51,
+      "minimum_rate": 0.0
+    },
+    {
+      "loss": 0.010960326848614678,
+      "mass_error": 2.6645352591003757e-15,
+      "minimum_state": 2.811805633108798e-51,
+      "minimum_rate": 0.0
+    },
+    {
+      "loss": 0.010974844148072592,
+      "mass_error": 7.882583474838611e-15,
+      "minimum_state": 2.794140235522847e-51,
+      "minimum_rate": 0.0
+    }
+  ],
+  "raw_equity_minimum": 0.0005926961995863868,
+  "reward_clip_count": 0,
+  "contract_error": 5.551115123125783e-16,
+  "warnings": [],
+  "arrays_bytes": 172135,
+  "arrays_sha256": "083f23ce64a41c715db983ef1a07f0fe2c1fafb1e812eaa487498ca99f50e512",
+  "gates": {
+    "mass": true,
+    "positivity": true,
+    "nonnegative_rates": true,
+    "bounded_finite_outputs": true,
+    "stationary_initialization": true,
+    "rate_derivatives": true,
+    "full_recurrent_gradient": true
+  },
+  "all_primary_gates_pass": true,
+  "main_seconds_before_results_json": 3.7181305889971554
+}

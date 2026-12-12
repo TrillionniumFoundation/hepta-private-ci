@@ -1,0 +1,84 @@
+{
+  "schema": "hepta-fit53-pre-draw-seal-provenance-v1",
+  "recorded_utc": "2026-12-04T22:11:02.184544+00:00",
+  "observed_early_seal_sha256": "f0ab55695e6d1056af675657b1788591d1ed4c7102a5de4f4eb8f6749250f257",
+  "early_created_utc": "2026-12-04T22:04:22.614103+00:00",
+  "early_call_invoker": "NOT_CONFIRMED_FROM_AVAILABLE_RECEIPTS",
+  "root_and_research_agents_reported_not_invoking_preparation": true,
+  "import_write_audit_passed_for_six_design_modules": true,
+  "sole_explicit_prepare_main_guard_observed": true,
+  "early_seal_is_not_used_as_execution_receipt": true,
+  "all_11_early_members_restored_and_sha_verified": true,
+  "preparation_retry_rejected_exclusive_existing_file": true,
+  "known_execution_freezes_before_successor": 0,
+  "known_schedule_draws_before_successor": 0,
+  "known_model_or_DP_calls_before_successor": 0,
+  "scientific_scope_changed": false,
+  "fixed_model_binding_changed": false,
+  "resource_amendments": [
+    "Explicit parent CPU semantics",
+    "Pre-reserve stderr and bounded metadata/final report",
+    "Define evaluation-only byte counter"
+  ],
+  "documentation_amendments": [
+    "Record independent runner review"
+  ],
+  "files": {
+    "INDEPENDENT_REVIEW.md": {
+      "early_sha256": "35ff87d46d3692d6b3d34cb72bc71025c9b29ce255bf91b89a93545bfdff42ef",
+      "reviewed_successor_sha256": "d8922b2d6b486942f123f066338a1e741282595315ba56d4914116bc26d27621",
+      "bytes_equal": false
+    },
+    "INPUT_BINDING.json": {
+      "early_sha256": "3e0733cc394148ca4c66fcf13d79e5003b7f761b8879f1edacf55ea953817242",
+      "reviewed_successor_sha256": "3e0733cc394148ca4c66fcf13d79e5003b7f761b8879f1edacf55ea953817242",
+      "bytes_equal": true
+    },
+    "MATHEMATICAL_CONSTANTS.json": {
+      "early_sha256": "64da97dec7333bdad8374c37ffbfeb8ec6ba68c9482544c8bdc6aadf5bae6bb7",
+      "reviewed_successor_sha256": "64da97dec7333bdad8374c37ffbfeb8ec6ba68c9482544c8bdc6aadf5bae6bb7",
+      "bytes_equal": true
+    },
+    "PLAN.md": {
+      "early_sha256": "0dc0e19b01d9b954787b998976ae380d73471f3f6f67e6ff7562af49f9f03b7e",
+      "reviewed_successor_sha256": "74ab747e10af3d021dfb72c8c42478e6c5bded5661b8b4ed8a69f06bd29b1e3b",
+      "bytes_equal": false
+    },
+    "evaluate_once.py": {
+      "early_sha256": "47059b49fb47d0f74f6ddb6db433445a6dc5af921ed32f9a2b0d0ceadaeac51c",
+      "reviewed_successor_sha256": "4159e8483baaef345a1688cfd04ec35107398d14b9dcad666029d4477e4767bf",
+      "bytes_equal": false
+    },
+    "execution_validation.py": {
+      "early_sha256": "68a42e0716e6f262c836977c4705a639a3876ad6dd95c5f5e573b243a549b106",
+      "reviewed_successor_sha256": "f2422f0bea29e328eb02e3e46efff175536c0ff9dcee8daf18d2435e9d1e7e42",
+      "bytes_equal": false
+    },
+    "fixed_statistics.py": {
+      "early_sha256": "5f91e43346656945b3df92e68ea68754f5c362292efdd16ad2fa629b04d27084",
+      "reviewed_successor_sha256": "5f91e43346656945b3df92e68ea68754f5c362292efdd16ad2fa629b04d27084",
+      "bytes_equal": true
+    },
+    "new_schedule_readback.py": {
+      "early_sha256": "28c7a41834ed8198781bbfc6e474d571b2c0d005995d70402adf42d999f6c165",
+      "reviewed_successor_sha256": "28c7a41834ed8198781bbfc6e474d571b2c0d005995d70402adf42d999f6c165",
+      "bytes_equal": true
+    },
+    "prepare_design.py": {
+      "early_sha256": "955f6fb422ef24e08fde1ff9184e5e070bb41b6e667f14bc4910598293e10c9c",
+      "reviewed_successor_sha256": "955f6fb422ef24e08fde1ff9184e5e070bb41b6e667f14bc4910598293e10c9c",
+      "bytes_equal": true
+    },
+    "prepare_execution.py": {
+      "early_sha256": "acb2a3ad58ec0042c0b13a8cf2deb868146aac4344bca7b0b824489d8353f7a8",
+      "reviewed_successor_sha256": "25fa1eab887386ae7a1906e615a58054536a0cb9ca0d78e14f83872c84297707",
+      "bytes_equal": false
+    },
+    "sample_once.py": {
+      "early_sha256": "a4e1cb596051b653767e4b7936306f4544ddd2b87de542a7d0f96ecaac6a61c7",
+      "reviewed_successor_sha256": "a4e1cb596051b653767e4b7936306f4544ddd2b87de542a7d0f96ecaac6a61c7",
+      "bytes_equal": true
+    }
+  },
+  "conclusion": "Preserve early contents without attributing an unobserved invocation. Use this isolated, explicitly executed successor for the pre-draw freeze. No resampling or candidate selection occurs."
+}

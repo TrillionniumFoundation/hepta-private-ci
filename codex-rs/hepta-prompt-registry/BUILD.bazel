@@ -3,4 +3,5 @@ load("//:defs.bzl", "codex_rust_crate")
 codex_rust_crate(
     name = "hepta-prompt-registry",
     crate_name = "codex_hepta_prompt_registry",
+    windows_unit_test_namespaces = ["durable::windows::tests::"],
 )

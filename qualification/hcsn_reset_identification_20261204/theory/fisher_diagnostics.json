@@ -1,0 +1,472 @@
+{
+  "kind": "independent population Fisher quadrature; no fitting",
+  "assumptions": {
+    "known_toward_drift": true,
+    "known_sigma": 0.6,
+    "weights": [
+      0.25,
+      0.5,
+      0.25
+    ],
+    "latent_reset_label_observed": false,
+    "refractory": 0.05,
+    "censor_note": "censors are active times; wall clocks add the known refractory",
+    "basis": [
+      [
+        0.7071067811865475,
+        0.4082482904638631
+      ],
+      [
+        -0.7071067811865475,
+        0.4082482904638631
+      ],
+      [
+        0.0,
+        -0.8164965809277261
+      ]
+    ]
+  },
+  "base_panels": [
+    {
+      "speed": 0.8,
+      "active_censor": 1.2,
+      "event_probability": 0.7441343330351371,
+      "exact_time_information": [
+        [
+          1.0481792738617672,
+          0.7241546412458444
+        ],
+        [
+          0.7241546412458444,
+          1.3129231895503162
+        ]
+      ],
+      "binary_information": [
+        [
+          0.058853162943078935,
+          0.22145723024368735
+        ],
+        [
+          0.22145723024368735,
+          0.8333163822416617
+        ]
+      ],
+      "time_eigenvalues": [
+        0.4443975251600351,
+        1.9167049382520482
+      ],
+      "binary_eigenvalues": [
+        1.3877787807814457e-17,
+        0.8921695451847407
+      ],
+      "time_minus_binary_eigenvalues": [
+        0.1708547761736829,
+        1.2980781420536598
+      ],
+      "quadrature_error_estimate": 1.8707068053778513e-12,
+      "time_condition_number": 4.313041431906737
+    },
+    {
+      "speed": 1.4,
+      "active_censor": 0.7,
+      "event_probability": 0.7448761583887644,
+      "exact_time_information": [
+        [
+          1.2218270060570997,
+          0.7654032186505064
+        ],
+        [
+          0.7654032186505064,
+          1.6218617367628692
+        ]
+      ],
+      "binary_information": [
+        [
+          0.0522653315411939,
+          0.24661628660163384
+        ],
+        [
+          0.24661628660163384,
+          1.1636698940528696
+        ]
+      ],
+      "time_eigenvalues": [
+        0.6307381626344088,
+        2.21295058018556
+      ],
+      "binary_eigenvalues": [
+        0.0,
+        1.2159352255940634
+      ],
+      "time_minus_binary_eigenvalues": [
+        0.18486830058907813,
+        1.4428852166368271
+      ],
+      "quadrature_error_estimate": 1.252847868968155e-13,
+      "time_condition_number": 3.5085090950303566
+    }
+  ],
+  "half_half_clock_design": {
+    "time_eigenvalues": [
+      0.5381012676655995,
+      2.064294335450427
+    ],
+    "binary_eigenvalues": [
+      0.0006667290699284081,
+      1.0533856563194737
+    ]
+  },
+  "support_collision": [
+    {
+      "spacing": 0.4,
+      "support": [
+        0.25,
+        0.65,
+        1.05
+      ],
+      "speed": 0.8,
+      "active_censor": 1.2,
+      "event_probability": 0.7858866602588463,
+      "exact_time_information": [
+        [
+          1.044657210516907,
+          0.7585279528413773
+        ],
+        [
+          0.7585279528413773,
+          0.9405887209636641
+        ]
+      ],
+      "binary_information": [
+        [
+          0.06659314447716105,
+          0.16479749593352191
+        ],
+        [
+          0.16479749593352191,
+          0.40782298056631666
+        ]
+      ],
+      "time_eigenvalues": [
+        0.23231235955936164,
+        1.7529335719212096
+      ],
+      "binary_eigenvalues": [
+        -6.938893903907228e-18,
+        0.47441612504347774
+      ],
+      "time_minus_binary_eigenvalues": [
+        0.12131041248772739,
+        1.389519393949366
+      ],
+      "quadrature_error_estimate": 1.867178639195331e-12,
+      "time_condition_number": 7.545588944325155,
+      "smallest_eigenvalue_divided_by_spacing_fourth": 9.074701545287562
+    },
+    {
+      "spacing": 0.2,
+      "support": [
+        0.45,
+        0.65,
+        0.8500000000000001
+      ],
+      "speed": 0.8,
+      "active_censor": 1.2,
+      "event_probability": 0.8035535193525696,
+      "exact_time_information": [
+        [
+          0.2534179148273221,
+          0.2614023675419711
+        ],
+        [
+          0.2614023675419711,
+          0.34060792161347797
+        ]
+      ],
+      "binary_information": [
+        [
+          0.02516210205020744,
+          0.051931720680591105
+        ],
+        [
+          0.051931720680591105,
+          0.10718117299841014
+        ]
+      ],
+      "time_eigenvalues": [
+        0.032000235359012766,
+        0.5620256010817872
+      ],
+      "binary_eigenvalues": [
+        0.0,
+        0.1323432750486176
+      ],
+      "time_minus_binary_eigenvalues": [
+        0.021354678401612717,
+        0.4403278829905698
+      ],
+      "quadrature_error_estimate": 4.732325987358378e-14,
+      "time_condition_number": 17.563170857226037,
+      "smallest_eigenvalue_divided_by_spacing_fourth": 20.000147099382975
+    },
+    {
+      "spacing": 0.1,
+      "support": [
+        0.55,
+        0.65,
+        0.75
+      ],
+      "speed": 0.8,
+      "active_censor": 1.2,
+      "event_probability": 0.808330676947072,
+      "exact_time_information": [
+        [
+          0.055833717165907716,
+          0.07238358722532591
+        ],
+        [
+          0.07238358722532591,
+          0.10295682279630883
+        ]
+      ],
+      "binary_information": [
+        [
+          0.0074672017837893265,
+          0.0140996080165641
+        ],
+        [
+          0.0140996080165641,
+          0.02662295086927136
+        ]
+      ],
+      "time_eigenvalues": [
+        0.0032734566115500685,
+        0.15551708335066647
+      ],
+      "binary_eigenvalues": [
+        1.734723475976807e-18,
+        0.03409015265306069
+      ],
+      "time_minus_binary_eigenvalues": [
+        0.00241217992009524,
+        0.12228820738906063
+      ],
+      "quadrature_error_estimate": 7.442041458700422e-15,
+      "time_condition_number": 47.508521359940985,
+      "smallest_eigenvalue_divided_by_spacing_fourth": 32.73456611550068
+    },
+    {
+      "spacing": 0.05,
+      "support": [
+        0.6,
+        0.65,
+        0.7000000000000001
+      ],
+      "speed": 0.8,
+      "active_censor": 1.2,
+      "event_probability": 0.8095487609916299,
+      "exact_time_information": [
+        [
+          0.012229892678142982,
+          0.01829404363233269
+        ],
+        [
+          0.01829404363233269,
+          0.028208348671536133
+        ]
+      ],
+      "binary_information": [
+        [
+          0.0020122391326543214,
+          0.0036375951632470166
+        ],
+        [
+          0.0036375951632470166,
+          0.006575808191456739
+        ]
+      ],
+      "time_eigenvalues": [
+        0.0002566609966112108,
+        0.04018158035306791
+      ],
+      "binary_eigenvalues": [
+        2.168404344971009e-19,
+        0.00858804732411106
+      ],
+      "time_minus_binary_eigenvalues": [
+        0.0001965753829760858,
+        0.031653618642591974
+      ],
+      "quadrature_error_estimate": 1.8937997490866874e-15,
+      "time_condition_number": 156.5550702428497,
+      "smallest_eigenvalue_divided_by_spacing_fourth": 41.06575945779372
+    },
+    {
+      "spacing": 0.025,
+      "support": [
+        0.625,
+        0.65,
+        0.675
+      ],
+      "speed": 0.8,
+      "active_censor": 1.2,
+      "event_probability": 0.80985478980167,
+      "exact_time_information": [
+        [
+          0.002801997296011777,
+          0.0045197593057867
+        ],
+        [
+          0.0045197593057867,
+          0.0073532588161210975
+        ]
+      ],
+      "binary_information": [
+        [
+          0.000520805537460897,
+          0.0009214624310218527
+        ],
+        [
+          0.0009214624310218527,
+          0.0016303455910325337
+        ]
+      ],
+      "time_eigenvalues": [
+        1.7319810677385913e-05,
+        0.01013793630145549
+      ],
+      "binary_eigenvalues": [
+        -5.421010862427522e-20,
+        0.0021511511284934308
+      ],
+      "time_minus_binary_eigenvalues": [
+        1.3430917610275563e-05,
+        0.007990674066029168
+      ],
+      "quadrature_error_estimate": 5.1480363221738517e-14,
+      "time_condition_number": 585.3375934814555,
+      "smallest_eigenvalue_divided_by_spacing_fourth": 44.33871533410793
+    },
+    {
+      "spacing": 0.0125,
+      "support": [
+        0.6375000000000001,
+        0.65,
+        0.6625
+      ],
+      "speed": 0.8,
+      "active_censor": 1.2,
+      "event_probability": 0.8099313915673906,
+      "exact_time_information": [
+        [
+          0.000667831598131031,
+          0.0011173887593234637
+        ],
+        [
+          0.0011173887593234637,
+          0.0018737765470889772
+        ]
+      ],
+      "binary_information": [
+        [
+          0.0001323819392171086,
+          0.00023173854640268292
+        ],
+        [
+          0.00023173854640268292,
+          0.0004056652607328482
+        ]
+      ],
+      "time_eigenvalues": [
+        1.1059020034124428e-06,
+        0.0025405022432165953
+      ],
+      "binary_eigenvalues": [
+        0.0,
+        0.0005380471999499568
+      ],
+      "time_minus_binary_eigenvalues": [
+        8.60532044165657e-07,
+        0.0020027004132258854
+      ],
+      "quadrature_error_estimate": 6.07250777261453e-15,
+      "time_condition_number": 2297.221847304243,
+      "smallest_eigenvalue_divided_by_spacing_fourth": 45.29774605977365
+    },
+    {
+      "spacing": 0.00625,
+      "support": [
+        0.64375,
+        0.65,
+        0.65625
+      ],
+      "speed": 0.8,
+      "active_censor": 1.2,
+      "event_probability": 0.8099505479241248,
+      "exact_time_information": [
+        [
+          0.0001629069181834393,
+          0.0002774108351838363
+        ],
+        [
+          0.0002774108351838363,
+          0.0004726683253553489
+        ]
+      ],
+      "binary_information": [
+        [
+          3.336537550745991e-05,
+          5.809758841448139e-05
+        ],
+        [
+          5.809758841448139e-05,
+          0.00010116264925068256
+        ]
+      ],
+      "time_eigenvalues": [
+        6.950169961594907e-08,
+        0.0006355057418391723
+      ],
+      "binary_eigenvalues": [
+        -3.3881317890172014e-21,
+        0.00013452802475814247
+      ],
+      "time_minus_binary_eigenvalues": [
+        5.4128864271924394e-08,
+        0.0005009930899163738
+      ],
+      "quadrature_error_estimate": 9.666439355029222e-16,
+      "time_condition_number": 9143.743899082117,
+      "smallest_eigenvalue_divided_by_spacing_fourth": 45.54863386030838
+    }
+  ],
+  "collision_asymptotic_coefficient": {
+    "density_score_gram": [
+      [
+        8.136100336552955,
+        -32.48360581876188
+      ],
+      [
+        -32.48360581876188,
+        403.4916426721636
+      ]
+    ],
+    "lambda_max_divided_by_spacing_squared_limit": 16.27220067310591,
+    "lambda_min_divided_by_spacing_fourth_limit": 45.63332453723555,
+    "quadrature_error_estimate": 2.7135965723657776e-11
+  },
+  "smallest_eigenvalue_local_power": [
+    2.8599114897658287,
+    3.289195754271539,
+    3.672878877576678,
+    3.889369008793974,
+    3.9691277043357545,
+    3.992031482021368
+  ],
+  "source_sha256": "bc82d2f61c728a819a5ba3b02b1ff1736e88a19eefcfaf5968ec9cb9d53b3574",
+  "limits": [
+    "SciPy numerical quadrature, not interval bounds.",
+    "No real observations, model changes, or training speed are measured.",
+    "Population identifiability does not imply small finite-sample error."
+  ]
+}

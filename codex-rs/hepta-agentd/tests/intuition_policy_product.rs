@@ -86,7 +86,7 @@ fn agentd_calls_authenticated_current_intuition_policy_with_owner_pins() {
         candidate_id: id("candidate:product"),
         legal: true,
         hard_veto: false,
-        utility: FixedQ32::from_raw(7),
+        utility: FixedQ32::from_raw(/*raw*/ 7),
         calibrated_confidence: ProbabilityQ32::ONE,
         ood_score: ProbabilityQ32::ZERO,
         assignment_probability: ProbabilityQ32::ZERO,
@@ -281,7 +281,7 @@ fn agentd_calls_authenticated_current_intuition_policy_with_owner_pins() {
 
     let host = AgentdIntuitionPolicyHostV1::new(
         agent_id.clone(),
-        7,
+        /*spawn_generation*/ 7,
         verifier,
         AgentdIntuitionPolicyPinsV1 {
             model_artifact_digest: model_digest,
@@ -293,7 +293,7 @@ fn agentd_calls_authenticated_current_intuition_policy_with_owner_pins() {
     let receipt = host
         .decide(
             &agent_id,
-            7,
+            /*spawn_generation*/ 7,
             request.clone(),
             profile.clone(),
             scoring.clone(),
@@ -303,7 +303,7 @@ fn agentd_calls_authenticated_current_intuition_policy_with_owner_pins() {
                 profile_qualification: &profile_evidence,
                 runtime: &runtime,
             },
-            150,
+            /*now*/ 150,
         )
         .expect("authenticated Agentd intuition decision");
     assert_eq!(
@@ -317,7 +317,7 @@ fn agentd_calls_authenticated_current_intuition_policy_with_owner_pins() {
     assert!(matches!(
         host.decide(
             &agent_id,
-            7,
+            /*spawn_generation*/ 7,
             request,
             profile,
             drifted_scoring,
@@ -327,7 +327,7 @@ fn agentd_calls_authenticated_current_intuition_policy_with_owner_pins() {
                 profile_qualification: &profile_evidence,
                 runtime: &runtime,
             },
-            150,
+            /*now*/ 150,
         ),
         Err(AgentdIntuitionPolicyError::ModelPinMismatch)
     ));

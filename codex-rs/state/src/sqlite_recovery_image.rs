@@ -88,12 +88,16 @@ impl SqliteConfig {
                 match object {
                     RetainedOptionalObject::Absent(_) => Ok(None),
                     RetainedOptionalObject::Present(object) => {
-                        retained_bytes(object, MAX_SIDECAR_BYTES, true).map(Some)
+                        retained_bytes(object, MAX_SIDECAR_BYTES, /*allow_empty*/ true).map(Some)
                     }
                 }
             }
 
-            let database = retained_bytes(&guard.inner.database, MAX_DATABASE_BYTES, false)?;
+            let database = retained_bytes(
+                &guard.inner.database,
+                MAX_DATABASE_BYTES,
+                /*allow_empty*/ false,
+            )?;
             let wal = optional_bytes(&guard.inner.sidecars[0])?;
             // sidecars[1] is SHM and is intentionally not copied.
             let journal = optional_bytes(&guard.inner.sidecars[2])?;

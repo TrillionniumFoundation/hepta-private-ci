@@ -234,10 +234,15 @@ pub(super) fn sealed_publication(
     let mut inputs = Vec::with_capacity(record_ids.len());
     let mut heads = BTreeMap::<StableId, MemoryRecord>::new();
     for (index, record_id) in record_ids.iter().enumerate() {
-        let record = record(record_id, 1);
+        let record = record(record_id, /*revision_value*/ 1);
         heads.insert(record.record_id.clone(), record.clone());
         inputs.push(CompactionInputRecordV2 {
-            tokenization_receipt: tokenization_receipt(fixture, record.record_digest(), 64, 8),
+            tokenization_receipt: tokenization_receipt(
+                fixture,
+                record.record_digest(),
+                /*encoded_bytes*/ 64,
+                /*token_count*/ 8,
+            ),
             retention_reason_digest: digest(&format!("reason:{record_id}")),
             record,
             retention_priority: u32::try_from(record_ids.len() - index).expect("priority"),
@@ -471,9 +476,9 @@ async fn full_publication_reopen_profile() {
         let publication = sealed_publication(
             &fixture,
             &["memory:profile:a", "memory:profile:b"],
-            1,
-            1,
-            None,
+            /*compact_generation*/ 1,
+            /*checkpoint_generation*/ 1,
+            /*predecessor*/ None,
             "full-profile",
         );
         let checkpoint = publication.candidate().checkpoint().checkpoint_digest;
@@ -483,7 +488,7 @@ async fn full_publication_reopen_profile() {
             root_key,
             &fixture.manifest_bytes,
             "lease:full-profile",
-            1,
+            /*lease_epoch*/ 1,
             NOW + 600,
             now,
         )
@@ -513,7 +518,7 @@ async fn full_publication_reopen_profile() {
             root_key,
             &fixture.manifest_bytes,
             "lease:full-profile",
-            1,
+            /*lease_epoch*/ 1,
             NOW + 700,
             now + 1,
         )
@@ -568,7 +573,14 @@ async fn public_v2_path_publishes_restarts_reconstructs_and_advances() {
     let temp = TempDir::new().expect("temp dir");
     let url = database_url(&temp);
 
-    let first = sealed_publication(&fixture, &["memory:e2e:a"], 1, 1, None, "first");
+    let first = sealed_publication(
+        &fixture,
+        &["memory:e2e:a"],
+        /*compact_generation*/ 1,
+        /*checkpoint_generation*/ 1,
+        /*predecessor*/ None,
+        "first",
+    );
     let first_checkpoint = first.candidate().checkpoint().checkpoint_digest;
     let coordinator = MemoryCheckpointCoordinatorV2::open(
         &url,
@@ -576,7 +588,7 @@ async fn public_v2_path_publishes_restarts_reconstructs_and_advances() {
         fixture.root.verifying_key().to_bytes(),
         &fixture.manifest_bytes,
         "lease:e2e:one",
-        1,
+        /*lease_epoch*/ 1,
         NOW + 600,
         NOW,
     )
@@ -598,7 +610,7 @@ async fn public_v2_path_publishes_restarts_reconstructs_and_advances() {
         fixture.root.verifying_key().to_bytes(),
         &fixture.manifest_bytes,
         "lease:e2e:one",
-        1,
+        /*lease_epoch*/ 1,
         NOW + 700,
         NOW + 1,
     )
@@ -621,8 +633,8 @@ async fn public_v2_path_publishes_restarts_reconstructs_and_advances() {
     let second = sealed_publication(
         &fixture,
         &["memory:e2e:a", "memory:e2e:b"],
-        1,
-        2,
+        /*compact_generation*/ 1,
+        /*checkpoint_generation*/ 2,
         Some(first_checkpoint),
         "second",
     );

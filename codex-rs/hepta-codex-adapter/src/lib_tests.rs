@@ -35,7 +35,7 @@ pub(super) fn product_intent() -> CodexOperationIntent {
         deadline_ms: 10_000,
         app_server_binding: Some(AppServerRequestBinding {
             source_admission_digest: digest(b"durable-source-admission"),
-            agent_generation: Generation::new(7).expect("generation"),
+            agent_generation: Generation::new(/*value*/ 7).expect("generation"),
             session_id: id("session:test"),
             client_user_message_id: id("request:test"),
             user_input_digest: digest(
@@ -136,7 +136,7 @@ fn reconciliation_response(
         response,
         THREAD_READ_RPC_METHOD.to_string(),
         RequestId::Integer(20),
-        /*new recovery connection*/ 99,
+        /*new recovery connection*/ /*connection_id*/ 99,
         Some(SERVER_VERSION.to_string()),
         Some(CODEX_HOME.to_string()),
     )
@@ -163,7 +163,10 @@ fn terminal_outcomes_remain_distinct_and_authority_free() {
 fn payload_drift_fails_closed() {
     let mut intent = product_intent();
     intent.lease_payload_digest = digest(b"other");
-    assert_eq!(adapt_request(1, intent), Err(Error::PayloadBindingMismatch));
+    assert_eq!(
+        adapt_request(/*now_ms*/ 1, intent),
+        Err(Error::PayloadBindingMismatch)
+    );
 }
 
 #[test]
@@ -228,7 +231,7 @@ fn request_digest_binds_source_generation_and_transport_connection() {
         .app_server_binding
         .as_mut()
         .unwrap()
-        .agent_generation = Generation::new(8).unwrap();
+        .agent_generation = Generation::new(/*value*/ 8).unwrap();
     assert_ne!(baseline, request_digest(&changed));
 
     let mut changed = intent.clone();
@@ -277,8 +280,13 @@ fn prompt_delivery_v1_requires_exact_terminal_provider_request() {
         observed_token_positions: Some(vec![0, 3, 7]),
         truncation_observed: false,
     };
-    let value = observe_prompt_delivery_v1(1_000, &intent, id("compilation:1"), observation)
-        .expect("exact terminal delivery");
+    let value = observe_prompt_delivery_v1(
+        /*now_ms*/ 1_000,
+        &intent,
+        id("compilation:1"),
+        observation,
+    )
+    .expect("exact terminal delivery");
     assert!(value.delivered);
     assert_eq!(value.provider_request_digest, intent.payload_digest);
     assert_eq!(value.observed_token_positions, Some(vec![0, 3, 7]));
@@ -296,7 +304,7 @@ fn prompt_delivery_v1_rejects_digest_drift_and_nonterminal_claims() {
         truncation_observed: false,
     };
     assert_eq!(
-        observe_prompt_delivery_v1(1_000, &intent, id("compilation:2"), drifted),
+        observe_prompt_delivery_v1(/*now_ms*/ 1_000, &intent, id("compilation:2"), drifted),
         Err(Error::PayloadBindingMismatch)
     );
 
@@ -309,7 +317,12 @@ fn prompt_delivery_v1_rejects_digest_drift_and_nonterminal_claims() {
         truncation_observed: false,
     };
     assert_eq!(
-        observe_prompt_delivery_v1(1_000, &intent, id("compilation:3"), nonterminal),
+        observe_prompt_delivery_v1(
+            /*now_ms*/ 1_000,
+            &intent,
+            id("compilation:3"),
+            nonterminal
+        ),
         Err(Error::MissingTerminalResponse)
     );
 }
@@ -494,8 +507,13 @@ fn prompt_delivery_v1_rejection_requires_bounded_reason_and_canonical_positions(
         observed_token_positions: Some(vec![1, 4]),
         truncation_observed: true,
     };
-    let value = observe_prompt_delivery_v1(1_000, &intent, id("compilation:4"), rejected)
-        .expect("terminal rejection");
+    let value = observe_prompt_delivery_v1(
+        /*now_ms*/ 1_000,
+        &intent,
+        id("compilation:4"),
+        rejected,
+    )
+    .expect("terminal rejection");
     assert!(!value.delivered);
     assert!(value.rejected_reason.is_some());
 
@@ -508,7 +526,12 @@ fn prompt_delivery_v1_rejection_requires_bounded_reason_and_canonical_positions(
         truncation_observed: false,
     };
     assert_eq!(
-        observe_prompt_delivery_v1(1_000, &intent, id("compilation:5"), duplicate_positions,),
+        observe_prompt_delivery_v1(
+            /*now_ms*/ 1_000,
+            &intent,
+            id("compilation:5"),
+            duplicate_positions,
+        ),
         Err(Error::InvalidPromptDeliveryObservation)
     );
 }

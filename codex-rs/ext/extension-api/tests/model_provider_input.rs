@@ -49,7 +49,7 @@ fn proposal_preserves_exact_physical_send_binding_until_consumed() {
         digest('b'),
         digest('c'),
         "bounded memory summary",
-        6,
+        /*claimed_token_count*/ 6,
     )
     .expect("proposal");
 

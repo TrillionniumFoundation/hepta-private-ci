@@ -136,7 +136,7 @@ async fn evidence(
     .fetch_all(pool)
     .await?;
     Ok((
-        store.snapshot(/*now_ms*/ 100, /*limit*/ 100).await?,
+        store.snapshot(/*now_ms*/ 100, /*queue_limit*/ 100).await?,
         store
             .sync_checkpoint(/*binding_revision*/ 1, /*generation*/ 1)
             .await?,

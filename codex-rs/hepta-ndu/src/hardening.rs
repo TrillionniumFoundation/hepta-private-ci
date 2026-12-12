@@ -1337,11 +1337,11 @@ mod tests {
             kind,
             digest(name),
             format!("artifact://sha256/{name}"),
-            128,
-            1,
+            /*size_bytes*/ 128,
+            /*schema_revision*/ 1,
             digest("policy"),
             digest("provenance"),
-            1,
+            /*retention_epoch*/ 1,
         )
         .expect("valid artifact")
     }
@@ -1353,7 +1353,7 @@ mod tests {
         let system = NduAuthoritativeUpdateV1::new(
             generation,
             id("system"),
-            None,
+            /*parent_subject_id*/ None,
             SubjectClass::System,
             id("system-artifact"),
             NduHierarchySnapshotProofV1::new(
@@ -1572,11 +1572,11 @@ mod tests {
                     NduProjectionArtifactKindV2::Preference,
                     projection_digest,
                     "artifact://sha256/legacy-preference".to_string(),
-                    256,
-                    1,
+                    /*size_bytes*/ 256,
+                    /*schema_revision*/ 1,
                     digest("policy"),
                     digest("provenance"),
-                    1,
+                    /*retention_epoch*/ 1,
                 )
             },
         )
@@ -1596,17 +1596,20 @@ mod tests {
             "artifact://sha256/dataset".to_string(),
             digest("provenance"),
             digest("authorization"),
-            10_000,
+            /*sample_count*/ 10_000,
         )
         .expect("training data binding");
         let filtration = NduFiltrationContractV1::new(
             digest("trusted-time"),
             digest("information-set"),
             digest("no-future-data"),
-            1_000,
+            /*cutoff_epoch_millis*/ 1_000,
         )
         .expect("filtration");
-        let promotion = NduShadowPromotionPolicyV1::new(10_000, 2).expect("promotion policy");
+        let promotion = NduShadowPromotionPolicyV1::new(
+            /*minimum_shadow_samples*/ 10_000, /*minimum_independent_runs*/ 2,
+        )
+        .expect("promotion policy");
 
         assert!(!data.binding_digest().is_zero());
         assert!(!filtration.contract_digest().is_zero());

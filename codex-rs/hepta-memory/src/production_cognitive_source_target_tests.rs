@@ -75,8 +75,8 @@ fn production_authority(owner: AgentId) -> ProductionAuthorityLease {
     ProductionAuthorityLease::from_verified_parts(
         owner,
         Sha256Digest::for_bytes(b"real-target-production-grant"),
-        90,
-        100,
+        /*authority_epoch*/ 90,
+        /*owner_epoch*/ 100,
         unix_seconds() + 3_600,
         ProductionAuthorityToken::from_verified_bytes(b"real-target-production-token".to_vec())
             .expect("token"),
@@ -127,7 +127,7 @@ fn operation(
         StableId::new(COGNITIVE_SOURCE_DESTINATION_V1).expect("destination"),
         Digest32::of_bytes(payload.as_bytes()),
         scope_digest(draft),
-        Generation::new(1).expect("policy generation"),
+        Generation::new(/*value*/ 1).expect("policy generation"),
         predecessor,
     )
     .expect("operation intent")
@@ -253,6 +253,9 @@ impl crate::FinalUseProductionOutboxTarget for LostAckTarget {
                 CognitiveSourceTerminalObservation::Quarantined { reason } => {
                     ProductionTerminalObservation::Quarantined { reason }
                 }
+                CognitiveSourceTerminalObservation::Indeterminate { reason } => {
+                    ProductionTerminalObservation::Indeterminate { reason }
+                }
                 CognitiveSourceTerminalObservation::Unavailable { reason } => {
                     ProductionTerminalObservation::Unavailable { reason }
                 }
@@ -272,7 +275,13 @@ async fn destination_recomputes_full_semantics_and_deduplicates_exact_replay() {
 
     let operation_id = "operation:cognitive-dedupe";
     let (draft, payload) = source_payload(operation_id, b"stable-source-content");
-    let intent = operation(&owner, operation_id, &payload, &draft, None);
+    let intent = operation(
+        &owner,
+        operation_id,
+        &payload,
+        &draft,
+        /*predecessor*/ None,
+    );
     let request = direct_request(&intent, payload);
 
     let first = target.dispatch(request.clone()).await;
@@ -298,10 +307,10 @@ async fn destination_recomputes_full_semantics_and_deduplicates_exact_replay() {
 #[tokio::test]
 async fn predecessor_mismatch_is_deterministic_not_applied_inside_destination_transaction() {
     let temp = TempDir::new().expect("temp");
-    let store = store(&temp).await;
-    let owner = store.owner_agent_id().clone();
+    let database = store(&temp).await;
+    let owner = database.owner_agent_id().clone();
     let target =
-        CognitiveSourceOutboxTarget::new(store, CognitiveAccess::agent_private(owner.clone()))
+        CognitiveSourceOutboxTarget::new(database, CognitiveAccess::agent_private(owner.clone()))
             .expect("target");
 
     let operation_id = "operation:cognitive-predecessor-mismatch";
@@ -310,14 +319,43 @@ async fn predecessor_mismatch_is_deterministic_not_applied_inside_destination_tr
     let intent = operation(&owner, operation_id, &payload, &draft, Some(predecessor));
     let request = direct_request(&intent, payload);
 
-    assert!(matches!(
-        target.dispatch(request.clone()).await,
-        ProductionTargetOutcome::NotApplied { .. }
-    ));
+    let first = target.dispatch(request.clone()).await;
+    assert!(matches!(first, ProductionTargetOutcome::NotApplied { .. }));
+    drop(target);
+    let reopened =
+        CognitiveSourceOutboxTarget::new(store(&temp).await, CognitiveAccess::agent_private(owner))
+            .expect("reopened target");
     assert_eq!(
-        target.observe_terminal(&request).await,
+        reopened.observe_terminal(&request).await,
         CognitiveSourceTerminalObservation::NotApplied
     );
+    assert_eq!(reopened.dispatch(request).await, first);
+}
+
+#[tokio::test]
+async fn absent_destination_record_does_not_prove_an_operation_was_not_applied() {
+    let temp = TempDir::new().expect("temp");
+    let store = store(&temp).await;
+    let owner = store.owner_agent_id().clone();
+    let target =
+        CognitiveSourceOutboxTarget::new(store, CognitiveAccess::agent_private(owner.clone()))
+            .expect("target");
+
+    let operation_id = "operation:cognitive-not-yet-entered";
+    let (draft, payload) = source_payload(operation_id, b"not-yet-entered");
+    let intent = operation(
+        &owner,
+        operation_id,
+        &payload,
+        &draft,
+        /*predecessor*/ None,
+    );
+    let request = direct_request(&intent, payload);
+
+    assert!(matches!(
+        target.observe_terminal(&request).await,
+        CognitiveSourceTerminalObservation::Indeterminate { .. }
+    ));
 }
 
 #[tokio::test]
@@ -331,7 +369,7 @@ async fn full_durable_final_use_slice_reconciles_lost_ack_without_redispatch()
         production_authority(owner.clone()),
         &AllowVerifier,
         "production:h4:real-cognitive-source",
-        1,
+        /*generation*/ 1,
     )
     .await
     .expect("production writer");
@@ -350,7 +388,13 @@ async fn full_durable_final_use_slice_reconciles_lost_ack_without_redispatch()
     let (draft, payload) = source_payload(operation_id, b"durable-real-effect");
     let queued = writer
         .prepare_operation(
-            operation(&owner, operation_id, &payload, &draft, None),
+            operation(
+                &owner,
+                operation_id,
+                &payload,
+                &draft,
+                /*predecessor*/ None,
+            ),
             COGNITIVE_SOURCE_TOPIC_V1,
             &payload,
         )
@@ -375,7 +419,7 @@ async fn full_durable_final_use_slice_reconciles_lost_ack_without_redispatch()
 
     assert_eq!(
         dispatcher
-            .reconcile(&writer, 8)
+            .reconcile(&writer, /*limit*/ 8)
             .await
             .expect("observer-only reconciliation"),
         1
@@ -390,7 +434,7 @@ async fn full_durable_final_use_slice_reconciles_lost_ack_without_redispatch()
     );
     let retained = terminal_journal_tests::retained_journal(&store, operation_id).await?;
     assert_eq!(retained, expected);
-    assert_eq!(dispatcher.reconcile(&writer, 8).await?, 0);
+    assert_eq!(dispatcher.reconcile(&writer, /*limit*/ 8).await?, 0);
 
     drop(dispatcher);
     drop(real_target);

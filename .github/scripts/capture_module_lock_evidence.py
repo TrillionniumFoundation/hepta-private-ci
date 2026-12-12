@@ -52,6 +52,38 @@ def plain(path, directory=False):
     return info
 
 
+def source_stats_stable(before, opened, after, final, *, windows):
+    def signature(value):
+        return (
+            value.st_dev,
+            value.st_ino,
+            value.st_size,
+            value.st_mtime_ns,
+            value.st_ctime_ns,
+        )
+
+    if not windows:
+        return not any(
+            signature(value) != signature(before) for value in (opened, after, final)
+        )
+
+    # CPython 3.12's Windows path and descriptor APIs assign different meanings
+    # to ctime. Keep its before/after check within each API, and use creation time
+    # alongside the original identity, size and mtime for cross-API comparisons.
+    def windows_identity(value):
+        birthtime_ns = getattr(value, "st_birthtime_ns", None)
+        if birthtime_ns is None:
+            raise CaptureError("windows_stat_birthtime_unavailable")
+        return signature(value)[:4] + (birthtime_ns,)
+
+    identities = [windows_identity(value) for value in (before, opened, after, final)]
+    return (
+        signature(before) == signature(final)
+        and signature(opened) == signature(after)
+        and all(value == identities[0] for value in identities[1:])
+    )
+
+
 def source_bytes(root, name):
     path = root / name
     if not path.resolve().is_relative_to(root):
@@ -71,24 +103,8 @@ def source_bytes(root, name):
         data = source.read(MAX_FILE + 1)
         after = os.fstat(source.fileno())
 
-    def signature(value):
-        return (
-            value.st_dev,
-            value.st_ino,
-            value.st_size,
-            value.st_mtime_ns,
-            value.st_ctime_ns,
-        )
-
-    # CPython 3.12.10 on Windows reports creation time as pathname st_ctime,
-    # but change time as descriptor st_ctime. Compare that field only within
-    # one query family; keep identity, size and mtime equal across both.
-    final = plain(path)
-    if (
-        len(data) > MAX_FILE
-        or signature(before) != signature(final)
-        or signature(opened) != signature(after)
-        or signature(before)[:-1] != signature(opened)[:-1]
+    if len(data) > MAX_FILE or not source_stats_stable(
+        before, opened, after, plain(path), windows=os.name == "nt"
     ):
         raise CaptureError("source_changed_during_read")
     return data

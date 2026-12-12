@@ -1,0 +1,154 @@
+{
+  "schema": "hepta.rust-history-reconciliation.v1",
+  "base": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+  "initial_review_base": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+  "scope": "Content-reviewed historical Rust fixes and restoration of omitted unique QA source",
+  "source_tree_before_this_report": "ae02ee2338562145f74cd68c050f1b0472896796",
+  "restoration_tree_matches_tested_commit": "ae02ee2338562145f74cd68c050f1b0472896796",
+  "runtime_rust_or_workflow_changes": false,
+  "newly_retained_remote_branches": [
+    "automation/2717-rustsec-no-ignore-guard-20261019-1247",
+    "codex/ci-2880-windows-helper-manifest-rustfmt-20261019",
+    "codex/ci-2910-rustsec-toml-test-fixtures-20261019",
+    "codex/ci-bazel-dependency-alias-exact-20261018",
+    "dot/2880-rustfmt-2files-20261018",
+    "fix/bazel2880-exact-rustfmt-20261019-0310",
+    "fix/p0-fleet-fixture-assert-exact-20261018-2230",
+    "fix/rustsec-guard-literal-newlines-exact-525f054-20261019",
+    "fix/rustsec-no-ignore-fixture-newlines-2910-20261019",
+    "fix/security-2717-real-zip-symlink-fixture-20261019",
+    "fix/security-2917-windows-ledger-dir-handle-20261019",
+    "integration/2927-win-fixes",
+    "integration/dot-bazel-alias-history-20261207",
+    "integration/dot-keyring-history-20261207",
+    "integration/dot-rust-zip-history-20261207",
+    "integration/dot-windows-shard-history-20261207",
+    "integration/rust-consolidation-fleet-scifact-history-20261207-5670",
+    "maintenance/2695-win-shard1-fixtures-20261019",
+    "research/dot-scifact-source-family-20261023"
+  ],
+  "hia_excluded_heads_checked": 335,
+  "hia_excluded_head_incorporated": false,
+  "branches": [
+    {
+      "branch": "integration/dot-bazel-alias-history-20261207",
+      "head": "7c29caf85b83239d6c9ba34581c0350eac9435d5",
+      "original_source": "ebab5fd76033924a966ccd582fd9369f469031ca",
+      "unique_source_commits": [
+        "ebab5fd76033924a966ccd582fd9369f469031ca",
+        "673325ce149abfd32d1f28a889f9c894138fcabf",
+        "189dbcb777cad6ca7d1d2cf3fcda64c1b5733c1e",
+        "83824134fc3b4e21ef3bcb5bcfa3bb5dcd0d8b6b"
+      ],
+      "resolution": "Old alias helper supported renamed noyalib-serde-yaml dependency. Current main moved YAML to codex-utils-yaml with serde-saphyr. Parsed all190 current workspace-member Cargo.toml files: only2 explicit package fields remain, both codex-windows-sandbox with the ordinary hyphen-to-underscore crate spelling; no true package rename edges. Old final Cargo.lock edit only normalized noyalib dependency ordering in4 arrays. Preserve current dependency graph; the generic alias prototype and temporary lock producer are historical, not current required functionality.",
+      "evidence_paths": [
+        "defs.bzl",
+        "codex-rs/Cargo.toml",
+        "codex-rs/utils/yaml/Cargo.toml",
+        "codex-rs/utils/yaml/src/lib.rs",
+        "codex-rs/cli/Cargo.toml",
+        "codex-rs/core/Cargo.toml"
+      ]
+    },
+    {
+      "branch": "integration/dot-keyring-history-20261207",
+      "head": "56d779bfdaebe018449dfd380aa25e687a624729",
+      "original_source": "5254edc006da9f4bd42af517a7648ed402925612",
+      "unique_source_commits": [
+        "5254edc006da9f4bd42af517a7648ed402925612",
+        "77f7b4c9548586166888550d3432cd42b600bd16",
+        "80e400572fd1780a76c55634ce29495ddb205419",
+        "08cd2aa52853ed2483fc14249e60b62c8f59ccd5",
+        "180b4d0828891c52e52d78b39b8f5f64f36bcff7",
+        "1e5bf7de37fe11a582e7dcf869608c6d289a22b1",
+        "f7bf5348cf8279b2557309c5355caad4d36d5bb6",
+        "939b45896d65e967f3fe1e3df29586b303d6b4a3",
+        "96a4cdeeab7b3ced7e226fde68a42116557e3791",
+        "fbe9c07f4f015d2a71de27bf635e891c3e9919a5",
+        "ca07c4ab437303472d9ff166af8958ea62e5f4e8",
+        "a199e7192b65924004d2d93c7103b727cf1b0f9f",
+        "69ed36d5f2086498a0520952a1eae410a40a1807",
+        "5deba4ce714a1039357f7fc88e0a62cba2601530",
+        "0e7bee945f56872ea79afeb351995edee46d222e",
+        "525f054f4aed24b4cc92283b1573020ce628b8d0",
+        "91d8dbe57bdbdcfb2a0259996ceb852b53c94585",
+        "de3cc99f49803ff2c0d7b4fcd10ea0fd35e4c2c7",
+        "0674498ad7e59b9636ac2de9cfa38130b7ecabe2",
+        "d7e3c9e5bc4ff02ac3c6db96e66eee37517e9309",
+        "a3dd3ed24e16d7c3bf58070631fb5b9a3c09c1c9",
+        "4d3eae3b5be7326370a785464f7bca54d8dd4a03"
+      ],
+      "resolution": "Independent repo_audit review verified current keyring4.2/keyring-core1.0 architecture and synchronous Entry with local ZBus integration supersede branch keyring3.6 backend feature changes. Current RustSec guard expands tracked advisories13 to19, adds TLS/ctutils pin tests, and CI invokes the guard+unittest. Old temporary keyring lock proposal workflow is no longer needed.",
+      "evidence_paths": [
+        "codex-rs/Cargo.toml",
+        "codex-rs/keyring-store/Cargo.toml",
+        "codex-rs/keyring-store/src/lib.rs",
+        "codex-rs/rmcp-client/src/oauth.rs",
+        "scripts/check_hepta_rustsec_advisories.py",
+        "scripts/tests/test_hepta_rustsec_guard.py",
+        ".github/workflows/cargo-deny.yml"
+      ]
+    },
+    {
+      "branch": "integration/dot-rust-zip-history-20261207",
+      "head": "ac39b84d77d2ced88b559cf7d09f615bc0ee5851",
+      "original_source": "f1a66c1453bfd2f13ab88c8068a728b4d7a1e538",
+      "unique_source_commits": [
+        "f1a66c1453bfd2f13ab88c8068a728b4d7a1e538"
+      ],
+      "resolution": "The only historical commit fixes a malformed ZIP symlink fixture. Current main curated_zip_extraction_rejects_symlink_entries creates an actual entry through ZipWriter.add_symlink, requires the symlink rejection error and verifies no destination link exists. The old add_symlink fix is superseded; reintroducing its old file would revert later test changes.",
+      "evidence_paths": [
+        "codex-rs/core-plugins/src/startup_sync_tests.rs"
+      ]
+    },
+    {
+      "branch": "integration/dot-windows-shard-history-20261207",
+      "head": "e145cb3c13a040f21424bbf198802ac102c17476",
+      "original_source": "6bb14abfd72aad3067ee8be11ebf0891ddf5a40a",
+      "unique_source_commits": [
+        "6bb14abfd72aad3067ee8be11ebf0891ddf5a40a",
+        "03c8b7a35f50cb381b883ef1711235df40c4ccba",
+        "6bc2eb02993e60a66ea40024667aa69133612000",
+        "b973bc58081851a24c3b1e487330e7c3a35d64b6",
+        "0edccf0abb70f09409a4dc2019273dbc221cce89",
+        "ef669e1a04506cb65a52be063e867a5b506e1048"
+      ],
+      "resolution": "All six unique fixes have current equivalents: Supervisor emits typed automatic restart attempt/exhaustion events, records max attempt and operator fault; recovery test now uses exact fault equality and additional repeated-recovery assertions; federation uses canonical fleet root and round-tripped PathUri workspace; Git timeout fixture uses the native test binary instead of PowerShell quoting; blocking snapshot fixture polls on the subscriber-owning task and preserves span checks.",
+      "evidence_paths": [
+        "codex-rs/hepta-supervisor/src/tick.rs",
+        "codex-rs/hepta-supervisor/tests/restart_budget_recovery.rs",
+        "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+        "codex-rs/git-utils/src/git_process_tests.rs",
+        "codex-rs/core/src/environment_selection.rs"
+      ]
+    },
+    {
+      "branch": "integration/rust-consolidation-fleet-scifact-history-20261207-5670",
+      "head": "223297644dc512cbfe89ad1368a294631279b810",
+      "original_source": "c734a2ec24dc08765885f08696d7fe53e6df3fb1",
+      "unique_source_commits": [
+        "c734a2ec24dc08765885f08696d7fe53e6df3fb1",
+        "04c68778a4a9e66425c1e7b94c62d901ba363383",
+        "47a594d6b07fc06dfde0ab81b77dfed5e0ebbd04",
+        "e3c334022efdd4453f1d3cf6f491f115cb822297"
+      ],
+      "resolution": "Restore all 17 unique QA source/evidence files verbatim before retaining this history. SOURCE_RESTORATION.json records the exact source blobs and negative-result limitations. Retain the current main workflow configuration; the historical timeout and temporary shadow workflow are superseded.",
+      "evidence_paths": [
+        "qa/stem-bakeoff/scifact_source_family_dev/README.md",
+        "qa/stem-bakeoff/scifact_source_family_dev/retrieve.py",
+        "qa/stem-bakeoff/scifact_source_family_dev/test_retrieval.py"
+      ]
+    }
+  ],
+  "validation": {
+    "qa_behavioral_tests": {
+      "passed": 4,
+      "scope": "Original retrieval, partition and scoring helper tests; no historical data acquisition or model rerun"
+    },
+    "git_merge": "Normal octopus merge was conflict-free and produced exactly the already-tested restoration tree. No ours strategy or tree reset was used.",
+    "all_original_qa_blob_hashes_match": true,
+    "full_runtime_suite_rerun": false,
+    "ci_qualified": false
+  },
+  "remaining_scope": "This report covers only the listed histories. It does not certify the other repository branches or runtime production readiness."
+}

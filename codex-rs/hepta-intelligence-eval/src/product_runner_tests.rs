@@ -522,7 +522,7 @@ fn product_runner_binds_estimator_receipts_and_persists_signed_decision() {
         &evidence,
         ProductTimingEvidenceV1::Qualification,
         &verifier,
-        50,
+        /*now*/ 50,
         &mut sink,
     ) {
         Ok(value) => value,
@@ -762,3 +762,8 @@ fn product_cohort_respects_the_existing_temporal_row_limit() {
         ))
     ));
 }
+#[path = "artifact_product_runner_tests.rs"]
+mod artifact_tests;
+
+#[path = "risk_budget_tests.rs"]
+mod risk_budget_tests;

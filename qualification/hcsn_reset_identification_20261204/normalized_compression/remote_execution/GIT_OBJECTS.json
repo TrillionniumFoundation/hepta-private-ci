@@ -1,0 +1,512 @@
+{
+  "kind": "immutable_git_artifact_handoff",
+  "scientific_identity": "normalized_compression_v1_single_LP_plus_frozen_independent_checker",
+  "created_utc": "2026-12-05T05:21:06.489Z",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_head": "28ae649e99230be0f32090be034ae3a1ae016c33",
+  "verifier_and_authorized_head": "8ae437abccce30039567353c43103d3fc14d81e0",
+  "destination_prefix": "qualification/hcsn_reset_identification_20261204/normalized_compression/",
+  "execution": {
+    "host": "rog",
+    "device": "cpu",
+    "numerical_threads": 1,
+    "training_steps": 0,
+    "producer": {
+      "job_id": "1a2449b50d6-e37d-da71",
+      "scientific_runs": 1,
+      "timeout_seconds": 180,
+      "terminal_state": "succeeded",
+      "exit_code": 0,
+      "scientific_success": false,
+      "solver_status": 4,
+      "solver_message": "(HiGHS Status 0: Not Set)",
+      "iterations": 0,
+      "objective": null,
+      "candidate_returned": false,
+      "interpretation": "Solver returned no solution; no mathematical infeasibility conclusion."
+    },
+    "independent_verifier": {
+      "job_id": "1a2449ddba6-e37d-daaa",
+      "scientific_runs": 1,
+      "timeout_seconds": 600,
+      "terminal_state": "failed",
+      "exit_code": 1,
+      "complete": false,
+      "certified": false,
+      "nodes_committed": 0,
+      "error_type": "KeyError",
+      "error_message": "'compressed_log_weights is not a file in the archive'",
+      "candidate_is_unchanged_failed_producer_npz": true
+    }
+  },
+  "no_scientific_retry": true,
+  "no_solver_or_anchor_change": true,
+  "no_new_gpu_job": true,
+  "no_interaction_with_unknown_seed65029": true,
+  "evidence": {
+    "all_35_artifacts_original_bytes": true,
+    "all_git_upload_shas_equal_independently_computed_remote_git_object_shas": true,
+    "exact_raw_MCP_response_text_preserved_before_JSON_parse": true,
+    "scientific_NPZ_not_reencoded": true,
+    "all_files_under_512000_byte_gate": true,
+    "missing_outputs": {
+      "progress.json": true,
+      "node_bounds.jsonl.gz": true,
+      "exact_parameters.json": true
+    },
+    "transport_carrier": {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/ARTIFACT_TRANSPORT.json",
+      "bytes": 231304,
+      "sha256": "f0401d4dc7bf71cb3325015c534e3ff9e37e33b030324ec9153b53bb60d1e0a1",
+      "version": "66306:45911670:231304:1796447738411881151:1796447738411881151",
+      "record_count": 35,
+      "frozen_sources": 11,
+      "all_files_under_blob_gate": true,
+      "verifier_absence_checks": {
+        "progress.json": true,
+        "node_bounds.jsonl.gz": true,
+        "exact_parameters.json": true
+      }
+    },
+    "transport_chunk_receipts": [
+      {
+        "chunk_sha256": "9e62feee2abb8553ea58d82d56d61f66a02f6cba0cd9b28ff86506a093c784bf",
+        "eof": false,
+        "next_offset": 60000,
+        "offset": 0,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/ARTIFACT_TRANSPORT.json",
+        "size": 231304,
+        "version": "66306:45911670:231304:1796447738411881151:1796447738411881151"
+      },
+      {
+        "chunk_sha256": "f9e863bcfb8ab3f973253e5df944a44ed2e089a9288814a7d47ff6d11d1116ca",
+        "eof": false,
+        "next_offset": 120000,
+        "offset": 60000,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/ARTIFACT_TRANSPORT.json",
+        "size": 231304,
+        "version": "66306:45911670:231304:1796447738411881151:1796447738411881151"
+      },
+      {
+        "chunk_sha256": "027abbe17c5347c3f7704cd0ba79e29eb09442b017c28c16df545182e41cbce5",
+        "eof": false,
+        "next_offset": 180000,
+        "offset": 120000,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/ARTIFACT_TRANSPORT.json",
+        "size": 231304,
+        "version": "66306:45911670:231304:1796447738411881151:1796447738411881151"
+      },
+      {
+        "chunk_sha256": "fc9afdace8a1dbe5a337adb3b856a8ccfd00d8019c149be30478663b0eae5169",
+        "eof": true,
+        "next_offset": 231304,
+        "offset": 180000,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/ARTIFACT_TRANSPORT.json",
+        "size": 231304,
+        "version": "66306:45911670:231304:1796447738411881151:1796447738411881151"
+      }
+    ]
+  },
+  "frozen_sources": [
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/normalized_compression/compress.py",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/compress.py",
+      "expected_git_blob": "8fc116744f178b76ba3ab06341644cbb68408e11",
+      "expected_sha256": "5d4ddeed7538cd9e74a4f48f4a959117cbb0fb725a28227f990bc7ce6c2c044a",
+      "bytes": 8063,
+      "sha256": "5d4ddeed7538cd9e74a4f48f4a959117cbb0fb725a28227f990bc7ce6c2c044a",
+      "blob_sha": "8fc116744f178b76ba3ab06341644cbb68408e11",
+      "version": "66306:45911179:8063:1796446950688065743:1796446950688065743"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/normalized_compression/PROTOCOL.md",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/PROTOCOL.md",
+      "expected_git_blob": "232582a3071ba4d25b3d9f740a1e3f1f580bca17",
+      "expected_sha256": "ac386aeae47ec51e6e553becbd08512946b1b681b1ba6a39d06ece1a234cb61c",
+      "bytes": 4932,
+      "sha256": "ac386aeae47ec51e6e553becbd08512946b1b681b1ba6a39d06ece1a234cb61c",
+      "blob_sha": "232582a3071ba4d25b3d9f740a1e3f1f580bca17",
+      "version": "66306:45911180:4932:1796446950689394214:1796446950689394214"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/normalized_compression/SOURCE_SEAL.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/SOURCE_SEAL.json",
+      "expected_git_blob": "2f6bf0dae4ef1103010fab9689bbc74052306062",
+      "expected_sha256": null,
+      "bytes": 600,
+      "sha256": "4e488cbd68f8b00f6291ea401c3b954d036ec779ff15ec724ebde3e8f9a7a530",
+      "blob_sha": "2f6bf0dae4ef1103010fab9689bbc74052306062",
+      "version": "66306:45911181:600:1796446950690853319:1796446950690853319"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/normalized_compression/UNIFORM_ERROR_BOUNDS.md",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/UNIFORM_ERROR_BOUNDS.md",
+      "expected_git_blob": "24e906b02dc92bffd5cdadfe2859a0af8b67a5f9",
+      "expected_sha256": null,
+      "bytes": 7933,
+      "sha256": "c942b6d5195037113928f610efffbb56f477393ecdbe7b435d747f3e77d0c88c",
+      "blob_sha": "24e906b02dc92bffd5cdadfe2859a0af8b67a5f9",
+      "version": "66306:45911182:7933:1796446950692411329:1796446950692411329"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/normalized_flux/flux_operator.py",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/flux_operator.py",
+      "expected_git_blob": "9db06faf436f1360df347231ca64d14424a6b614",
+      "expected_sha256": "8997a711c795b32abf8b6a83e36463aea05143425d435bf478ae00ca1237cf19",
+      "bytes": 4222,
+      "sha256": "8997a711c795b32abf8b6a83e36463aea05143425d435bf478ae00ca1237cf19",
+      "blob_sha": "9db06faf436f1360df347231ca64d14424a6b614",
+      "version": "66306:45911184:4222:1796446950693388932:1796446950693388932"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/normalized_flux/arrays.npz",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/arrays.npz",
+      "expected_git_blob": "a9d29b1f7ca8a30165b6d053fb39774de215ca16",
+      "expected_sha256": "36192439c6d11a3162274350f906371d472e80d579c66b59bca46a01422b7fb0",
+      "bytes": 18009,
+      "sha256": "36192439c6d11a3162274350f906371d472e80d579c66b59bca46a01422b7fb0",
+      "blob_sha": "a9d29b1f7ca8a30165b6d053fb39774de215ca16",
+      "version": "66306:45911185:18009:1796446950694984703:1796446950694984703"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/normalized_compression/interval_certificate/SOURCE_SEAL.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/interval_certificate/SOURCE_SEAL.json",
+      "expected_git_blob": "1424e9480b758981e835ec7d933d979a748d7b5d",
+      "expected_sha256": "7f25e13d89274d8600786fdfff0434e348b675079a7d49f85b04373fa96d1e91",
+      "bytes": 1846,
+      "sha256": "7f25e13d89274d8600786fdfff0434e348b675079a7d49f85b04373fa96d1e91",
+      "blob_sha": "1424e9480b758981e835ec7d933d979a748d7b5d",
+      "version": "66306:47198262:1846:1796447337052470881:1796447337052470881"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/normalized_compression/interval_certificate/certify.py",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/interval_certificate/certify.py",
+      "expected_git_blob": "8a00dae640431b5d3e2930c53d81f00da61c0372",
+      "expected_sha256": "63cfd269c7f4d07592ee9d50a784dc8be610f72fdb2b1d8ddc3a5d4c63858ea6",
+      "bytes": 15153,
+      "sha256": "63cfd269c7f4d07592ee9d50a784dc8be610f72fdb2b1d8ddc3a5d4c63858ea6",
+      "blob_sha": "8a00dae640431b5d3e2930c53d81f00da61c0372",
+      "version": "66306:47198263:15153:1796447337053450366:1796447337053450366"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/normalized_compression/interval_certificate/PROTOCOL.md",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/interval_certificate/PROTOCOL.md",
+      "expected_git_blob": "e2bbb69e53ad7af2cfe32b46eb4f67aed325bc3f",
+      "expected_sha256": "511c2878a3951ee5dc8c4240c9084432d6ee6af3df7b9957fa8073bf2cb958aa",
+      "bytes": 6816,
+      "sha256": "511c2878a3951ee5dc8c4240c9084432d6ee6af3df7b9957fa8073bf2cb958aa",
+      "blob_sha": "e2bbb69e53ad7af2cfe32b46eb4f67aed325bc3f",
+      "version": "66306:47198264:6816:1796447337054262207:1796447337054262207"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/normalized_compression/interval_certificate/SOURCES.md",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/interval_certificate/SOURCES.md",
+      "expected_git_blob": "c26ae17236f086522b10d7f59db5618d0eb3dac0",
+      "expected_sha256": "2528265615f8131d351fe0240a85770ca2853380fcd40f09bb382c4428b4d119",
+      "bytes": 1427,
+      "sha256": "2528265615f8131d351fe0240a85770ca2853380fcd40f09bb382c4428b4d119",
+      "blob_sha": "c26ae17236f086522b10d7f59db5618d0eb3dac0",
+      "version": "66306:47198265:1427:1796447337055032049:1796447337055032049"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/normalized_compression/interval_certificate/INPUT_CONTRACT.example.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/interval_certificate/INPUT_CONTRACT.example.json",
+      "expected_git_blob": "3b518d214f5db6e94a4f35bd57ae1d762f1f3d62",
+      "expected_sha256": "57cd97b59d9d12bc9098395d556d2b1875b5d6e6f8e223004e10e5929a3caca2",
+      "bytes": 439,
+      "sha256": "57cd97b59d9d12bc9098395d556d2b1875b5d6e6f8e223004e10e5929a3caca2",
+      "blob_sha": "3b518d214f5db6e94a4f35bd57ae1d762f1f3d62",
+      "version": "66306:47198266:439:1796447337055861222:1796447337055861222"
+    }
+  ],
+  "files": [
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/normalized_compression/results.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/results.json",
+      "bytes": 1483,
+      "sha256": "24d346c1e7dec09e7b76ee6bce1dff0b4f9579ac986d2fd3bb8aefa89ce9ebd8",
+      "blob_sha": "321dbcf03aa019c98cb63bb34ed5072aa97b6430",
+      "version": "66306:45911614:1483:1796447360413914192:1796447360413914192"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/normalized_compression/arrays.npz",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/arrays.npz",
+      "bytes": 118654,
+      "sha256": "d3102527842d0e155a0c94082019e4a8821e02b65154e73d3b7178085b305cc3",
+      "blob_sha": "54adab9de1bca8f59ce7162d52497e2152a1bb93",
+      "version": "66306:45911613:118654:1796447360413221349:1796447360413221349"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/normalized_compression/interval_certificate/results.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/interval_certificate/results.json",
+      "bytes": 3595,
+      "sha256": "ea9b32b7d74135a3e53e845200bf9e3aa3bf810a56224dfbd840c542fe73a9e9",
+      "blob_sha": "70b2fc7aa850ba403121724a4b6b23f4e8955e2a",
+      "version": "66306:47198670:3595:1796447526708232157:1796447526708232157"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/normalized_compression/interval_certificate/INPUT_CONTRACT.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/interval_certificate/INPUT_CONTRACT.json",
+      "bytes": 449,
+      "sha256": "926e201db8b5ed80e397bca49aa0a6e86b4c7dd97802497f8964e9b3b2b772d4",
+      "blob_sha": "de71aa81989fdf0d04e457d92ac89375f8f6cd7c",
+      "version": "66306:47198663:449:1796447508586623117:1796447508586623117"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/STAGE_INPUT_BINDING.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/STAGE_INPUT_BINDING.json",
+      "bytes": 3628,
+      "sha256": "a36ec5bc8cfdf0d133ba73f65367ed31f3f8fe4c5bad4936b1ccd8987933dedb",
+      "blob_sha": "addfabcb27b1396a1ce20d6167817c441542108a",
+      "version": "66306:45911186:3628:1796446950813280286:1796446950813280286"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/VERIFIER_PRE_PRODUCER_BINDING.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/VERIFIER_PRE_PRODUCER_BINDING.json",
+      "bytes": 3831,
+      "sha256": "6a4cfe383db919b8338faf36b168842cb9b34750eb0b2db54eae657fdb162dc1",
+      "blob_sha": "0b9f2bd4f5eb21d37ba1c785b2cb6dcf72dcc3ab",
+      "version": "66306:45911602:3831:1796447337057815593:1796447337057815593"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/CANDIDATE_INPUT_BINDING.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/CANDIDATE_INPUT_BINDING.json",
+      "bytes": 1825,
+      "sha256": "020dbdc1640e67a6eb71a581267c4e355b2afc319f901c7dd359bce92b2fd672",
+      "blob_sha": "7c5c269f5baff4377b26e172cc6b90aa61a377ba",
+      "version": "66306:45911644:1825:1796447508587668054:1796447508587668054"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/PRODUCER_EXECUTION_REQUEST.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/PRODUCER_EXECUTION_REQUEST.json",
+      "bytes": 659,
+      "sha256": "043912d1fb2654ffef5c5ebcba189711141179ac6231adcbd3030b8a9e4628f1",
+      "blob_sha": "81a6277fa640bb62f0e8eaf6d92496c775ad34f6",
+      "version": "66306:45911612:659:1796447357369084005:1796447357372228763"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/VERIFIER_EXECUTION_REQUEST.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/VERIFIER_EXECUTION_REQUEST.json",
+      "bytes": 700,
+      "sha256": "f36483f68e5556ff85ff3a3ff471c0febe1c24a5926fe150e0e9551df3fd91a7",
+      "blob_sha": "f1a7d1a0343f313910ffc15a10f4f1ab9f5192f7",
+      "version": "66306:45911646:700:1796447524641843094:1796447524644794589"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/control_mcp/PRODUCER_START_RAW.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/PRODUCER_START_RAW.json",
+      "bytes": 1364,
+      "sha256": "5c670ee73222dcd2603488775ab983928e2287e20ef1d692ff80b2c01ea7db33",
+      "blob_sha": "ef42a75f308f5b130152e1bdc485e884bbc99ea4",
+      "version": "66306:46449660:1364:1796447738396205435:1796447738396205435"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/control_mcp/PRODUCER_STATUS_RAW.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/PRODUCER_STATUS_RAW.json",
+      "bytes": 729,
+      "sha256": "5013d7ba34dbee22ed64496d5728eb5c59f327187a75a414f60a85361d12aef1",
+      "blob_sha": "25cef5ae0c78c0aa29c37e491ac215f715196fd9",
+      "version": "66306:46449661:729:1796447738397595388:1796447738397595388"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/control_mcp/PRODUCER_READ_RAW.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/PRODUCER_READ_RAW.json",
+      "bytes": 1104,
+      "sha256": "f59bd340fc4b218599aee02d2a0127924f19d602db6ed999956f46e84e3fa430",
+      "blob_sha": "2a1b6c82d890698be8def1307e9e76afbaf3d8b8",
+      "version": "66306:46449662:1104:1796447738399394157:1796447738399394157"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/control_mcp/VERIFIER_START_RAW.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/VERIFIER_START_RAW.json",
+      "bytes": 1405,
+      "sha256": "9d95dae749b782571ba4b19092c7605f1a861be091ba4f237669d5b3e750275f",
+      "blob_sha": "26a14af6c7dbe75648d37531ebfaecce5b55aaa3",
+      "version": "66306:46449663:1405:1796447738400322966:1796447738400322966"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/control_mcp/VERIFIER_STATUS_RAW.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/VERIFIER_STATUS_RAW.json",
+      "bytes": 726,
+      "sha256": "3a2876421d48a9cdc26c06f9f32a453b259ee091b6965f14f4ffd57eeeafcb0d",
+      "blob_sha": "fbf2198a340e2e463bbc5c057f9b4918507831d9",
+      "version": "66306:46449664:726:1796447738401068282:1796447738401068282"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/control_mcp/VERIFIER_READ_RAW.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/VERIFIER_READ_RAW.json",
+      "bytes": 1118,
+      "sha256": "8c7fb1d32384a9af7f5939d10830616aa4ea1aa0ef60f9c4b829ddb60c3365ba",
+      "blob_sha": "4dc6a6476ff4748c916ea2291004370886f8884d",
+      "version": "66306:46449665:1118:1796447738401977565:1796447738401977565"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/control_mcp/SOURCE_STAGE_START_RAW.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/SOURCE_STAGE_START_RAW.json",
+      "bytes": 417,
+      "sha256": "3458e61b781c09fff6c8defdb9e909369dd4357ca30b6f10914a3baaab0fa926",
+      "blob_sha": "a2edcd6be2eeeb7c87bd04c03071e232254d36d5",
+      "version": "66306:46449666:417:1796447738402909740:1796447738402909740"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/control_mcp/SOURCE_STAGE_READ_RAW.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/SOURCE_STAGE_READ_RAW.json",
+      "bytes": 2352,
+      "sha256": "029c30c7309cc50c04bbdf6bc42cb72d1648c4b3f20fd08966ad3672dfdf9e9c",
+      "blob_sha": "d2bd34b4704fac79b83f1d3aba93878f3f7bb9fd",
+      "version": "66306:46449667:2352:1796447738403830605:1796447738403830605"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/control_mcp/VERIFIER_PRESTAGE_START_RAW.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/VERIFIER_PRESTAGE_START_RAW.json",
+      "bytes": 417,
+      "sha256": "ba84648b2baebe28a15518c38ccf9b1b12ca3e0b5c3b7ed38e751454a1b99a96",
+      "blob_sha": "2341f17ad20f9c2563e2b88bce3779bd3eebd9e6",
+      "version": "66306:46449668:417:1796447738404545443:1796447738404545443"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/control_mcp/VERIFIER_PRESTAGE_READ_RAW.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/VERIFIER_PRESTAGE_READ_RAW.json",
+      "bytes": 2277,
+      "sha256": "e8f83b68eb6f90815dabfdc50033379ffff6da4ad1d36e4dcc46370e10a75ae8",
+      "blob_sha": "7d312878a8a7ae419915fc6213dd8f7152f05268",
+      "version": "66306:46449669:2277:1796447738405476226:1796447738405476226"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/control_mcp/CANDIDATE_BINDING_START_RAW.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/CANDIDATE_BINDING_START_RAW.json",
+      "bytes": 417,
+      "sha256": "b6fdb150c465ae41e0d9f3ef9ab8e5d6059cd2af9a6bf8295941f40ffd683603",
+      "blob_sha": "896131328a642af065d8a973d82b1981c2aee610",
+      "version": "66306:46449670:417:1796447738406406268:1796447738406406268"
+    },
+    {
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-positive-compression-20261204-v1/control_mcp/CANDIDATE_BINDING_READ_RAW.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/CANDIDATE_BINDING_READ_RAW.json",
+      "bytes": 3599,
+      "sha256": "5d1c04b6a2b34dce469d02a5eb143bbacb3007b28c178d2774d6154cd0977d5f",
+      "blob_sha": "8c5a898fd13467528fbe905398fa034b8b9a3ac1",
+      "version": "66306:46449671:3599:1796447738407340067:1796447738407340067"
+    },
+    {
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2449b50d6-e37d-da71/request.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/producer_request.json",
+      "bytes": 1136,
+      "sha256": "6538ee717905d6034e0a14b82d1268f4030bd76cee647e68ff761f8b48fd051d",
+      "blob_sha": "de453fe06a4b49d6a43639942ebba70c8cc34bf5",
+      "version": "66306:55717552:1136:1796447360018169401:1796447360018169401"
+    },
+    {
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2449b50d6-e37d-da71/started.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/producer_started.json",
+      "bytes": 330,
+      "sha256": "92593782d20af29ab36f5f46b3bc0d3336945d1278947f4007b31b4df724fc81",
+      "blob_sha": "d47e7347ac2aa25616afe5ceeb1f0daf656d18ad",
+      "version": "66306:55717565:330:1796447360076933590:1796447360076933590"
+    },
+    {
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2449b50d6-e37d-da71/launch.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/producer_launch.json",
+      "bytes": 96,
+      "sha256": "5326a82fa5fb010451de17a11b827d83f1b2fad6ab7b8175a419a077a475e4be",
+      "blob_sha": "2fd37c3a4242a3655dd9e4904625e2e5c46d1707",
+      "version": "66306:55717556:96:1796447360049081396:1796447360049222238"
+    },
+    {
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2449b50d6-e37d-da71/exit.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/producer_exit.json",
+      "bytes": 498,
+      "sha256": "dab2ac0cdabaf38d538926ef62782473b94c111a3a758783f4f18c7b30c99a94",
+      "blob_sha": "d294475c72a3d3dd9ab8d95137e28e49e8b1b632",
+      "version": "66306:55717569:498:1796447360583480478:1796447360583480478"
+    },
+    {
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2449b50d6-e37d-da71/exit.witness.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/producer_exit.witness.json",
+      "bytes": 207,
+      "sha256": "76d343bc2b94a153b776339494bfbbb7cd33d4becb073136abe5ecd1d4c3fbc0",
+      "blob_sha": "3a42c99b540e4e684dc415eeaa77c38fc4d4fab3",
+      "version": "66306:55717570:207:1796447360585268718:1796447360585268718"
+    },
+    {
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2449b50d6-e37d-da71/stdout.log",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/producer_stdout.log",
+      "bytes": 256,
+      "sha256": "a933e26b1fa47711678012f22058fe9114f9cf9ab07594e275b376e4ce28a52c",
+      "blob_sha": "dbe8195dba45878b44102cd50bb8eb523c3dc27e",
+      "version": "66306:55717566:256:1796447360413914192:1796447360413914192"
+    },
+    {
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2449b50d6-e37d-da71/stderr.log",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/producer_stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "version": "66306:55717567:0:1796447360077222169:1796447360077222169"
+    },
+    {
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2449ddba6-e37d-daaa/request.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/verifier_request.json",
+      "bytes": 1177,
+      "sha256": "4933f9447bb6be483a396af12dd2df954113d8e1fe818dcbb83b0625cbf29244",
+      "blob_sha": "464213f1ba4bbb2b73cfcf2b07c7c1823ab1b596",
+      "version": "66306:55717805:1177:1796447526598619380:1796447526598619380"
+    },
+    {
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2449ddba6-e37d-daaa/started.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/verifier_started.json",
+      "bytes": 330,
+      "sha256": "08c7c4795afdcdab4bc87cbe41e3ec2a6e603233515b50ab0cd52c362ced304f",
+      "blob_sha": "b53c52f8953af09ca388035c7b4879c818a31766",
+      "version": "66306:55717810:330:1796447526648656686:1796447526648656686"
+    },
+    {
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2449ddba6-e37d-daaa/launch.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/verifier_launch.json",
+      "bytes": 96,
+      "sha256": "b6fc928f0564278fed593aa4d9207727a4408b1639154223d076b7bd6fbe038b",
+      "blob_sha": "d152cc5afc603b9af9b68c3f8a83c02c6139d5a4",
+      "version": "66306:55717807:96:1796447526606884400:1796447526606884400"
+    },
+    {
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2449ddba6-e37d-daaa/exit.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/verifier_exit.json",
+      "bytes": 498,
+      "sha256": "ccef0ce570b3fcc494774b15773846e4709bc7428bbe42480d1c49d261892ee5",
+      "blob_sha": "6af0c1a786ebd1ffaa7ad96b4de76cc27bebc1ed",
+      "version": "66306:55717814:498:1796447526757728811:1796447526757788797"
+    },
+    {
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2449ddba6-e37d-daaa/exit.witness.json",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/verifier_exit.witness.json",
+      "bytes": 207,
+      "sha256": "6fb7842a64c47cd67053843d610239c13c4e6298b271fed34b8cee8308f39e48",
+      "blob_sha": "d84ef6d26c88ca63aa783d4236e563bc914b619b",
+      "version": "66306:55717815:207:1796447526759621215:1796447526759788791"
+    },
+    {
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2449ddba6-e37d-daaa/stdout.log",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/verifier_stdout.log",
+      "bytes": 258,
+      "sha256": "0ff0f6711e69194210b8549e21a1332b84842a8f14292d72bcdea7199fd4ef6a",
+      "blob_sha": "39ae2312bb3725498427d76164700c0b405181c5",
+      "version": "66306:55717811:258:1796447526708232157:1796447526708232157"
+    },
+    {
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2449ddba6-e37d-daaa/stderr.log",
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_compression/remote_execution/verifier_stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "version": "66306:55717812:0:1796447526649789093:1796447526649789093"
+    }
+  ],
+  "files_count": 35,
+  "distinct_blob_count": 34,
+  "publication_scope": "Only immutable Git blobs created; parent owns branch/tree and central manifests. Source identities refer to already-published blobs.",
+  "limitations": [
+    "Failed producer arrays contain anchors, moment matrix, empty eta and original tables, not compressed candidate tables.",
+    "No compression speed result or interval certificate exists.",
+    "The checker's missing-field refusal is expected evidence of fail-closed validation, not successful certification."
+  ]
+}
