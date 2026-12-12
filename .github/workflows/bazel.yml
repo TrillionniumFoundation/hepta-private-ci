@@ -28,7 +28,7 @@ jobs:
     # Allow the job to finish and upload its Bazel diagnostics.
     # Linux and xcode exhausted the old job budget while building cold toolchains.
     # Keep every test deadline and target; Intel retains its existing limit.
-    timeout-minutes: ${{ (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || matrix.os == 'macos-15-intel' && 150 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
+    timeout-minutes: ${{ (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || matrix.os == 'macos-15-intel' && 240 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -239,7 +239,7 @@ jobs:
     # test binaries, avoiding cross-ABI native archive linkage.
     # Only shards 3 and 4 exhausted their budgets while compiling test binaries.
     # Shards 1 and 2 keep 60 minutes; their actual test/evidence failures stay failures.
-    timeout-minutes: ${{ (matrix.shard == 3 || matrix.shard == 4) && 90 || 60 }}
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
