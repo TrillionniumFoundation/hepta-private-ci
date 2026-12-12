@@ -35,13 +35,18 @@ fn append_episode(
         LearningEvidenceRoleV1::Generator,
         &decision_signing_payload_v2(&request)?,
     );
-    let first = writer.append_decision(writer.snapshot()?.head_digest, request, &evidence, 50)?;
+    let first = writer.append_decision(
+        writer.snapshot()?.head_digest,
+        request,
+        &evidence,
+        /*now*/ 50,
+    )?;
 
     let mut observed = outcome(
         &format!("outcome-record-{name}"),
         &format!("outcome-{name}"),
-        None,
-        120,
+        /*predecessor*/ None,
+        /*value*/ 120,
     );
     observed.episode_id = id(&format!("episode-{name}"));
     let evidence = sign_current(
@@ -50,7 +55,7 @@ fn append_episode(
         LearningEvidenceRoleV1::Observer,
         &outcome_signing_payload_v2(&observed),
     );
-    let second = writer.append_outcome(first.chain_digest, observed, &evidence, 50)?;
+    let second = writer.append_outcome(first.chain_digest, observed, &evidence, /*now*/ 50)?;
     Ok([first.event_digest, second.event_digest])
 }
 
@@ -94,7 +99,7 @@ fn freeze_current(
         LearningEvidenceRoleV1::Evaluator,
         &payload,
     );
-    writer.freeze_dataset(plan, &evidence, 50)
+    writer.freeze_dataset(plan, &evidence, /*now*/ 50)
 }
 
 fn rotate_objective(writer: &mut LedgerWriter, objective_digest: Digest32) -> TestResult {
@@ -125,7 +130,7 @@ fn rotate_objective(writer: &mut LedgerWriter, objective_digest: Digest32) -> Te
         signature: [0; 64],
     };
     signed.signature = root_key.sign(&signed.signing_bytes()?).to_bytes();
-    writer.rotate_trust(&root, signed, 50)?;
+    writer.rotate_trust(&root, signed, /*now*/ 50)?;
     Ok(())
 }
 
@@ -156,7 +161,11 @@ fn product_receipt_rebinds_to_its_causal_ledger() -> TestResult {
     assert_eq!(receipt.snapshot.source_record_digests, expected);
     assert_eq!(receipt.snapshot.eligible_frontier, 2);
     assert_eq!(
-        verify_dataset_snapshot_receipt_against_ledger_v3(&receipt, &writer.snapshot()?, 50),
+        verify_dataset_snapshot_receipt_against_ledger_v3(
+            &receipt,
+            &writer.snapshot()?,
+            /*now*/ 50
+        ),
         Ok(())
     );
     Ok(())
@@ -175,9 +184,9 @@ fn product_receipt_rebinds_with_a_retrieval_assignment_before_freeze() -> TestRe
     assert_eq!(receipt.snapshot.ledger_head_digest, snapshot.head_digest);
     assert_eq!(receipt.snapshot.eligible_frontier, 3);
     assert_eq!(receipt.snapshot.source_record_digests, expected);
-    writer.revalidate_dataset_snapshot(&receipt, 50)?;
+    writer.revalidate_dataset_snapshot(&receipt, /*now*/ 50)?;
     assert_eq!(
-        verify_dataset_snapshot_receipt_against_ledger_v3(&receipt, &snapshot, 50),
+        verify_dataset_snapshot_receipt_against_ledger_v3(&receipt, &snapshot, /*now*/ 50),
         Ok(())
     );
     Ok(())
@@ -197,15 +206,21 @@ fn product_receipts_rebind_each_objective_in_a_shared_ledger() -> TestResult {
     let other = freeze_current(&writer)?;
     assert_eq!(other.snapshot.source_record_digests, other_sources);
     assert_eq!(other.snapshot.eligible_frontier, 4);
-    let other_result =
-        verify_dataset_snapshot_receipt_against_ledger_v3(&other, &writer.snapshot()?, 50);
+    let other_result = verify_dataset_snapshot_receipt_against_ledger_v3(
+        &other,
+        &writer.snapshot()?,
+        /*now*/ 50,
+    );
 
     rotate_objective(&mut writer, original_objective)?;
     let original = freeze_current(&writer)?;
     assert_eq!(original.snapshot.source_record_digests, original_sources);
     assert_eq!(original.snapshot.eligible_frontier, 4);
-    let original_result =
-        verify_dataset_snapshot_receipt_against_ledger_v3(&original, &writer.snapshot()?, 50);
+    let original_result = verify_dataset_snapshot_receipt_against_ledger_v3(
+        &original,
+        &writer.snapshot()?,
+        /*now*/ 50,
+    );
     assert_eq!((other_result, original_result), (Ok(()), Ok(())));
     Ok(())
 }
@@ -224,16 +239,16 @@ fn ledger_binding_requires_exact_owner_sources() -> TestResult {
         request
             .source_record_digests
             .retain(|digest| *digest != source);
-        let changed = freeze_dataset_receipt_v3(request, 50)?;
+        let changed = freeze_dataset_receipt_v3(request, /*now*/ 50)?;
         results.push(verify_dataset_snapshot_receipt_against_ledger_v3(
-            &changed, &snapshot, 50,
+            &changed, &snapshot, /*now*/ 50,
         ));
     }
     let mut request = freeze_request(&receipt);
     request.source_record_digests.push(retrieval);
-    let changed = freeze_dataset_receipt_v3(request, 50)?;
+    let changed = freeze_dataset_receipt_v3(request, /*now*/ 50)?;
     results.push(verify_dataset_snapshot_receipt_against_ledger_v3(
-        &changed, &snapshot, 50,
+        &changed, &snapshot, /*now*/ 50,
     ));
     assert_eq!(
         results,
@@ -269,11 +284,11 @@ fn ledger_binding_recomputes_cuts_watermark_and_outcome_counts() -> TestResult {
     for (name, mutate) in cases {
         let mut request = freeze_request(&receipt);
         mutate(&mut request);
-        let changed = freeze_dataset_receipt_v3(request, 50)?;
-        verify_dataset_snapshot_receipt_v3(&changed, 50)?;
+        let changed = freeze_dataset_receipt_v3(request, /*now*/ 50)?;
+        verify_dataset_snapshot_receipt_v3(&changed, /*now*/ 50)?;
         results.push((
             name,
-            verify_dataset_snapshot_receipt_against_ledger_v3(&changed, &snapshot, 50),
+            verify_dataset_snapshot_receipt_against_ledger_v3(&changed, &snapshot, /*now*/ 50),
         ));
     }
     assert!(
@@ -292,11 +307,15 @@ fn ledger_binding_rejects_a_truncated_frontier_and_matching_prefix() -> TestResu
     let mut request = freeze_request(&receipt);
     request.eligible_frontier = 1;
     request.source_record_digests = vec![decision];
-    let changed = freeze_dataset_receipt_v3(request, 50)?;
-    verify_dataset_snapshot_receipt_v3(&changed, 50)?;
+    let changed = freeze_dataset_receipt_v3(request, /*now*/ 50)?;
+    verify_dataset_snapshot_receipt_v3(&changed, /*now*/ 50)?;
     assert!(
-        verify_dataset_snapshot_receipt_against_ledger_v3(&changed, &writer.snapshot()?, 50)
-            .is_err()
+        verify_dataset_snapshot_receipt_against_ledger_v3(
+            &changed,
+            &writer.snapshot()?,
+            /*now*/ 50
+        )
+        .is_err()
     );
     Ok(())
 }

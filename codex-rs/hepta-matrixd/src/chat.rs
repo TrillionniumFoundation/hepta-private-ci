@@ -78,7 +78,7 @@ impl AgentChatSession {
                         let _ = rejection
                             .reject_server_request(
                                 request.id().clone(),
-                                -32603,
+                                /*code*/ -32603,
                                 "Use an authorized approval surface".into(),
                             )
                             .await;

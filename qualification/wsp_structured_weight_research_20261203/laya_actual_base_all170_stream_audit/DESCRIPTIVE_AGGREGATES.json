@@ -1,0 +1,79 @@
+{
+  "ACT_first_layer": {
+    "all256_group_sums_match_original_tensor_exactly": true,
+    "confidence_norm_fraction": {
+      "denominator_hex": "62dcef4ecc62da",
+      "numerator_hex": "680e956ce467"
+    },
+    "confidence_norm_fraction_descriptive": "0.004111471635938313592524211",
+    "confidence_squared_norm": {
+      "denominator_hex": "1000000000000",
+      "numerator_hex": "680e956ce467"
+    },
+    "confidence_vs_pooled_per_parameter_RMS_ratio": "0.8903154270366374614249384",
+    "pooled_squared_norm": {
+      "denominator_hex": "1000000000000",
+      "numerator_hex": "6274e0b95f7e73"
+    }
+  },
+  "F16_subnormal_nonzero_count": 339106,
+  "all_zero_tensors": [],
+  "category_counts": {
+    "ACT_head": {
+      "parameters": 198402,
+      "tensors": 4
+    },
+    "encoder_blocks_and_norms": {
+      "parameters": 110331648,
+      "tensors": 133
+    },
+    "encoder_token_embeddings": {
+      "parameters": 196608000,
+      "tensors": 1
+    },
+    "other": {
+      "parameters": 2307,
+      "tensors": 2
+    },
+    "pair_head": {
+      "parameters": 14175744,
+      "tensors": 24
+    },
+    "scorer": {
+      "parameters": 592897,
+      "tensors": 6
+    }
+  },
+  "cost": {
+    "main_wall_through_snapshot": 0.019693205002113245,
+    "scope": "Post hoc saved-moment aggregation only. Final result serialization/fsync/stdout tail excluded.",
+    "self_CPU_through_snapshot": 0.044700000000000004
+  },
+  "infinity_count": 0,
+  "inputs": [
+    {
+      "path": "actual_v1/RESULT.json",
+      "sha256": "691d4ef3818aa202918d5e83db43ee624b9d86e7d6336c4bf645930cb466f506"
+    },
+    {
+      "path": "actual_v1/ACT_FIRST_LAYER_GROUPS.json",
+      "sha256": "70b3eda9dddf083f94c3cbe33e9788b7c6067b695d44308e0cf39ef52e9a5cac"
+    }
+  ],
+  "limitations": [
+    "Norms compare parameters, not activation-weighted contributions, calibration, class discrimination or economic utility.",
+    "A nonzero subnormal count is descriptive; no assumption that the deployed backend flushes it.",
+    "Original base identity differs from the current six-tensor adapter, whose complete earlier audit remains separate.",
+    "Observed finite weights and a matching hash do not prove that a trained function has no defect."
+  ],
+  "nan_count": 0,
+  "schema": "hepta.laya.actual-base.posthoc-exact-summary.v1",
+  "signed_zero_count": 161,
+  "source_sha256": "cf16c35115fab854f5d823dc47af9343a757eb1be64b16e9de1a836c930283dc",
+  "status": "DESCRIPTIVE_ONLY_NOT_QUALITY_OR_DEFECT_CERTIFICATE",
+  "temperature_original_words": [
+    "3f800000",
+    "3f800000",
+    "3f800000"
+  ]
+}

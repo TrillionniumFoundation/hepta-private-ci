@@ -72,7 +72,7 @@ id = "memory_production_writer_open"
 symbol = "ProductionDurableWriter::open_with_live_verifier"
 definition_path = "codex-rs/hepta-memory/src/production_writer.rs"
 definition_markers = ["pub struct ProductionDurableWriter", "pub async fn open_with_live_verifier", "ProductionAuthorityVerifier"]
-product_callers = ["codex-rs/hepta-agentd/src/production_writer_host.rs"]
+product_callers = ["codex-rs/hepta-agentd/src/production_writer_host.rs", "codex-rs/hepta-agentd/src/dev_native_record_host.rs"]
 caller_markers = ["ProductionDurableWriter::open_with_live_verifier", "verifier"]
 
 [[boundary]]
@@ -80,7 +80,7 @@ id = "cognitive_store_recovery_open"
 symbol = "CognitiveStore::open_with_recovery"
 definition_path = "codex-rs/hepta-memory/src/cognitive_store_recovery.rs"
 definition_markers = ["pub async fn open_with_recovery", "ProductionAuthorityVerifier", "CognitiveStoreOpenGuard::acquire_exclusive"]
-product_callers = ["codex-rs/hepta-agentd/src/production_writer_host.rs"]
+product_callers = ["codex-rs/hepta-agentd/src/production_writer_host.rs", "codex-rs/hepta-agentd/src/dev_native_record_host.rs"]
 caller_markers = ["CognitiveStore::open_with_recovery", "ProductionAuthorityVerifier"]
 
 [[boundary]]
@@ -89,8 +89,10 @@ symbol = "ProductionDurableWriter::cognitive_mutation_capability"
 call_pattern = '\bcognitive_mutation_capability\s*\('
 definition_path = "codex-rs/hepta-memory/src/production_writer.rs"
 definition_markers = ["pub struct ProductionCognitiveMutationCapability", "pub fn cognitive_mutation_capability", "production_cognitive_mutation_sealed"]
-product_callers = ["codex-rs/hepta-agentd/src/production_writer_host.rs"]
-caller_markers = ["cognitive_mutation_capability", "production_mutation"]
+product_callers = ["codex-rs/hepta-agentd/src/production_writer_host.rs", "codex-rs/hepta-agentd/src/dev_native_record.rs"]
+# The original host-specific production_mutation marker is still required
+# by its unchanged protected_file row. The private record path is checked below.
+caller_markers = ["cognitive_mutation_capability"]
 
 [[boundary]]
 id = "agentd_production_writer_host"
@@ -579,3 +581,134 @@ definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn with_verified_effect", "enter_verified_effect", "active_dispatches"]
 product_callers = ["codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs"]
 caller_markers = ["with_verified_effect"]
+
+# Explicit Unix development-owner composition: these source checks do not grant authority.
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/dev_native_record_host.rs"
+required = [
+  "impl ProductionAuthorityVerifier for ActivePending",
+  "dev operation has no active owner Pending",
+  ".verify(authority, agent)",
+  "DevMemoryOwnerClientV1::load",
+  "client.begin_bootstrap(operation)",
+  "CognitiveRecoveryRequirement::ExactCurrentCut(ticket.cut())",
+  "ProductionDurableWriter::open_with_live_verifier",
+  "Arc<dyn ProductionAuthorityVerifier>",
+  "write_slot: tokio::sync::Semaphore",
+  "self.unresolved.load(Ordering::SeqCst)",
+  "self.unresolved.store(/*val*/ true, Ordering::SeqCst)",
+  "current_ready_running_generation(state)",
+  ".persist(&self.writer, ticket.cut(), &operation)",
+  ".acknowledge(cut, Some(receipt))",
+  "DevNativeRecordStage::AfterMemoryReturnPendingDetach",
+  "self.unresolved.store(/*val*/ false, Ordering::SeqCst)",
+]
+forbidden = [
+  "AllowVerifier",
+  "permit_all",
+  "ProductionAuthorityToken::from_verified_bytes",
+  "SigningKey::from_bytes",
+  ".writer.store()",
+]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/dev_native_record.rs"
+required = [
+  "wire::validate(&record_json, owner, generation)",
+  "pending_operation_digest != &self.operation_digest",
+  "expected_cut.owner_agent_id != self.owner",
+  "verify_current_authority",
+  "cognitive_mutation_capability",
+  "remember_with_kg",
+  "CognitiveAccess::agent_private(self.owner.clone())",
+  "self.require_receipt(writer, &receipt, &expected_input)",
+  "cut.state_digest == expected_cut.state_digest",
+  "receipt.authority_grant_digest == grant.grant_digest",
+  "MemoryVerification::Provisional",
+]
+forbidden = [
+  "CognitiveStore::open",
+  "AllowVerifier",
+  "permit_all",
+  "ProductionAuthorityToken::from_verified_bytes",
+  "SigningKey::from_bytes",
+]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/dev_memory_owner_client.rs"
+required = [
+  "OFlags::NOFOLLOW",
+  "protected_ancestry(parent, pin.owner_uid)",
+  "pin.client_uid != pin.owner_uid",
+  "pin.lease.generation == identity.spawn_generation",
+  "self.check_descriptor()",
+  "current.ino() == held.ino()",
+  "Sha256Digest::for_bytes(&raw) == self.descriptor_sha256",
+  "now()? < self.pin.lease.expires_at_unix_seconds",
+  "stream.peer_cred()?.uid() == client.pin.owner_uid",
+  "verify_strict",
+  "reply.request_digest == request_digest",
+  "binding.lease == self.pin.lease",
+  "binding.token_sha256 == Sha256Digest::for_bytes(grant.token.as_bytes())",
+  "*local = LocalState::Unknown",
+  "Action::Check",
+  "reply.head == self.head",
+  "ack.pending == self.pending",
+  "ack.mutation_receipt_digest == receipt",
+  "ack.request_nonce == reply.request.nonce",
+  "ack.request_digest == reply.request_digest",
+]
+forbidden = [
+  "AllowVerifier",
+  "permit_all",
+  "SigningKey::from_bytes",
+]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/runtime.rs"
+required = [
+  "dev_memory_owner_file.is_some()",
+  "cfg!(feature = \"qualification-cognitive-write\")",
+  "production_writer_host.is_some()",
+  "production_operations.is_some()",
+  "dev Memory owner requires Unix peer credentials",
+  "DevNativeRecordHostV1::open",
+  "conflicting dev Memory mutation owners",
+]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/state_control.rs"
+required = [
+  "self.dev_native_record_host.get().is_some()",
+  "crate::AgentdMethod::MemoryFederationGrant",
+  "crate::AgentdMethod::MemoryFederationRevoke",
+  "federation mutation is unavailable with the dev native Memory owner",
+  "crate::AgentdMethod::DevNativeRecordRemember",
+  "require_cognitive_control_ready",
+  "DevNativeRecordStage::BeforeBeginHostConfigured",
+  ".remember(self, request_id, record_json)",
+]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/config.rs"
+required = [
+  "dev_memory_owner_file: None",
+  "pub fn with_dev_memory_owner_file",
+  "self.dev_memory_owner_file = Some(path)",
+]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/lib.rs"
+required = [
+  "#[cfg(unix)]\nmod dev_memory_owner;",
+  "#[cfg(unix)]\nmod dev_native_record;",
+  "#[cfg(unix)]\nmod dev_native_record_host;",
+]
+forbidden = [
+  "pub mod dev_native_record",
+  "pub mod dev_native_record_host",
+]

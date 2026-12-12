@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.native-owner-residual54.skills-native-qualification.v1",
+  "qualified_source_base_tree": "9ee37aa8f0db9e42e89eba979ff9955203081a93",
+  "qualified_source_tree": "41684193c1d300ac7c75e2a9baadce8f81361edf",
+  "qualified_rust_file": {
+    "path": "codex-rs/ext/skills/src/host_roots_tests.rs",
+    "mode": "100644",
+    "bytes": 25309,
+    "sha256": "7c16bf8227815379711089e6f10207540f491d9b6d9ea80b0590d9931a115d5d",
+    "git_blob": "19ea54cc003af475277835ea78b3ac8f2edc8ac2",
+    "required_old_blob": "1183883677e004dacb01433d9953701c0a086b00"
+  },
+  "actual_completed_qualification": {
+    "status": "passed",
+    "package": "codex-skills-extension",
+    "junit": {
+      "path": "/home/qq/hepta-private-ci-cohort7931-sidecar-7e588/evidence/affected-final-junit.xml",
+      "sha256": "d1cb14c26b2fa8554104a7d28370286af1cb69bb29a23727abc0d11e2a4c1c90",
+      "cases": 176,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "stages": [
+      {
+        "command": [
+          "/home/qq/hepta-private-ci-build-7e588/tools/bin/just",
+          "fix",
+          "--locked",
+          "-p",
+          "codex-skills-extension"
+        ],
+        "exit": 0,
+        "seconds": 111.236,
+        "log": "/home/qq/hepta-private-ci-cohort7931-sidecar-7e588/evidence/just-fix.log",
+        "log_sha256": "87ef8ca5969d67432e0d6aa9277757f86970d31392d6a2e22f78251bcc2bb1a0"
+      },
+      {
+        "command": [
+          "/home/qq/hepta-private-ci-build-7e588/tools/bin/just",
+          "fmt"
+        ],
+        "exit": 0,
+        "seconds": 0.492,
+        "log": "/home/qq/hepta-private-ci-cohort7931-sidecar-7e588/evidence/just-fmt.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "/home/qq/.cargo/bin/cargo",
+          "clippy",
+          "--locked",
+          "--tests",
+          "-p",
+          "codex-skills-extension",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "exit": 0,
+        "seconds": 39.968,
+        "log": "/home/qq/hepta-private-ci-cohort7931-sidecar-7e588/evidence/clippy-enforced.log",
+        "log_sha256": "c6ed838bb46e6a529c557ce820ec0a597e42c1fd46966eee30ca4a04d7109b74"
+      },
+      {
+        "command": [
+          "/home/qq/hepta-private-ci-build-7e588/tools/bin/just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-skills-extension",
+          "--test-threads=4",
+          "--failure-output=immediate-final",
+          "--status-level=fail"
+        ],
+        "exit": 0,
+        "seconds": 114.009,
+        "log": "/home/qq/hepta-private-ci-cohort7931-sidecar-7e588/evidence/just-test.log",
+        "log_sha256": "a777644a571cc8179ccd1cbaf4c4ca96f14b6a6ed93a6c17fac7cfb0b3c9d192"
+      }
+    ],
+    "added_original_control_passed": [
+      "host_roots::tests::repo_ancestry_with_custom_session_marker_tracks_marker_creation"
+    ],
+    "nextest_summary": [
+      "    Starting 176 tests across 3 binaries",
+      "     Summary [   0.468s] 176 tests run: 176 passed, 0 skipped"
+    ],
+    "source_changed_during_tools": []
+  },
+  "retained_junit": {
+    "destination_path": "qualification/main-consolidation/rust_native_owner_residual54_20261211/validation/SKILLS_JUNIT.xml",
+    "mode": "100644",
+    "git_blob": "f793fbc3bf97b4ebd9a7c6c8e69b8768834a9c12",
+    "bytes": 35848,
+    "sha256": "d1cb14c26b2fa8554104a7d28370286af1cb69bb29a23727abc0d11e2a4c1c90",
+    "preview_path": "/home/qq/hepta-private-ci-sidecar54-audit-7e588/preview-v1/qualification/main-consolidation/rust_native_owner_residual54_20261211/validation/SKILLS_JUNIT.xml",
+    "kind": "frozen-native-junit"
+  },
+  "scope": "The 176-case native receipt qualifies the exact frozen added Skills source. It is not a claim that all historical experiments or the final new PR head passed native/hosted gates. No qualified test was rerun for asset retention."
+}

@@ -1,0 +1,25 @@
+{
+  "seed": 65017,
+  "seed_index": 1,
+  "shift": 3,
+  "expected_execution_order": [
+    "price_conjugate_exact",
+    "plain_exact_short",
+    "plain_exact_even",
+    "tanh_tied_bias",
+    "tanh_full_bias",
+    "plain_exact",
+    "plain_RK4",
+    "additive_native_RK4"
+  ],
+  "producer_formula": "shift=(3*op.SEEDS.index(seed))%len(op.ARMS);order=op.ARMS[shift:]+op.ARMS[:shift]",
+  "producer_module_sha256": "ef19004d815599c218a5b999a22a9e9e533fdf2d10e49af20bb7bc1ec1fde77f",
+  "producer_source_sha256": "3e4e42268e3fa778ccadad6cc4f1a230e98dd677720332d03d879b803eded068",
+  "target_seed_results_seen": false,
+  "seed65003_results_seen": true,
+  "scientific_thresholds_changed": false,
+  "common_forward_unchanged": true,
+  "old_source_sha256": "e33457b0a23485d5108cec1d2122c4445ac639e04f97248f5de37b74e3f8f871",
+  "new_source_sha256": "40f03e95b3903bb17c3ea9a2cbd22c659765336c5be6276f5f83bde0732b1ec2",
+  "old_seal_sha256": "48f64464df0a90f583cadd55c2ea0d8e1186edbbcc7f599f7f0074f3c1a15408"
+}

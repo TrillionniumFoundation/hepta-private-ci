@@ -264,7 +264,7 @@ fn capacity_snapshot_tracks_claims_revocations_and_epoch_rollover() {
     assert_eq!(empty.used_nonces, 0);
     assert_eq!(empty.revoked_grants, 0);
     assert_eq!(empty.remaining_claims(), empty.max_claims);
-    assert!(!empty.rollover_required_with_reserve(0));
+    assert!(!empty.rollover_required_with_reserve(/*reserve*/ 0));
 
     let token = authority.claim(&signed, &signed.grant.binding).unwrap();
     drop(token);

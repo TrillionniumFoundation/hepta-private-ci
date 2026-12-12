@@ -2097,7 +2097,11 @@ async fn thread_list_sort_recency_at_uses_state_db_order_with_provider_filter() 
     state_db
         .touch_thread_recency_at(
             ThreadId::from_string(&id_new)?,
-            codex_utils_time::Timestamp::from_timestamp(1_800_000_000, 0).expect("timestamp"),
+            codex_utils_time::Timestamp::from_timestamp(
+                /*seconds*/ 1_800_000_000,
+                /*nanoseconds*/ 0,
+            )
+            .expect("timestamp"),
         )
         .await?;
 

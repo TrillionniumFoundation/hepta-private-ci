@@ -39,7 +39,7 @@ async fn actual_driver_journals_before_observer_and_cold_recovery_never_resubmit
     let first = response::mount_response(&server, "durable-first").await;
     let mut host = host::DriverHost::start(&server.uri()).await?;
     let journal = host.root.path().join("durable-native.journal");
-    let mut control = DurableInferenceControl::open(&journal, 8)?;
+    let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 8)?;
     let observer =
         observer::Observer::new(Arc::clone(&host.signing), observer::ObserverMode::Censored);
     let endpoint = endpoint::Endpoint::start(
@@ -104,7 +104,7 @@ async fn actual_driver_journals_before_observer_and_cold_recovery_never_resubmit
     drop(learning);
     drop(control);
     endpoint.stop().await?;
-    let mut control = DurableInferenceControl::open(&journal, 8)?;
+    let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 8)?;
     assert_eq!(control.native_capture_record(&first_id)?, Some(&saved));
     let recovered = NativeDurableTerminalLearningV1::new(
         host.handle.clone(),
@@ -208,7 +208,7 @@ async fn actual_driver_journals_before_observer_and_cold_recovery_never_resubmit
         client,
         Duration::from_secs(5),
     )?;
-    let mut control = DurableInferenceControl::open(&journal, 8)?;
+    let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 8)?;
     let status = learning
         .reconcile_capture(&mut control, &second_id, &CancellationToken::new())
         .await;

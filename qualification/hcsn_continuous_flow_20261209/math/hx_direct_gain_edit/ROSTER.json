@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.hcsn.direct-gain-edit.roster.v1",
+  "epsilon": 0.0625,
+  "q_max": 0.75,
+  "synthetic_basis": {
+    "h": [-1, -1, 0, 0, 1, 1],
+    "one": [1, 1, 1, 1, 1, 1],
+    "b_E": [1, -1, 0, 0, 1, -1],
+    "b_N": [1, 1, -2, -2, 1, 1]
+  },
+  "geometry_cases": [
+    {"name": "interior", "lambda": 0.25, "w_unconstrained": [0.375, -0.25], "u_unconstrained": [0.25, 0.375], "expected_active": []},
+    {"name": "edge_u_E_min", "lambda": 0.25, "w_unconstrained": [0.375, -0.25], "u_unconstrained": [-0.25, 0.375], "expected_active": [0]},
+    {"name": "edge_u_N_min", "lambda": 0.25, "w_unconstrained": [0.375, -0.25], "u_unconstrained": [0.375, -0.25], "expected_active": [1]},
+    {"name": "edge_sum_cap", "lambda": 0.25, "w_unconstrained": [0.375, -0.25], "u_unconstrained": [0.75, 0.625], "expected_active": [2]},
+    {"name": "vertex_lower_lower", "lambda": 0.25, "w_unconstrained": [0.375, -0.25], "u_unconstrained": [-0.25, -0.375], "expected_active": [0, 1]},
+    {"name": "vertex_E_max", "lambda": 0.25, "w_unconstrained": [0.375, -0.25], "u_unconstrained": [1.5, -0.5], "expected_active": [1, 2]},
+    {"name": "vertex_N_max", "lambda": 0.25, "w_unconstrained": [0.375, -0.25], "u_unconstrained": [-0.5, 1.5], "expected_active": [0, 2]}
+  ],
+  "rank_deficient_case": {
+    "name": "rank_deficient_features",
+    "lambda": 0.01,
+    "H_columns": ["h", "2h", "one"],
+    "z_h_coefficient": 1.25,
+    "z_constant_coefficient": -0.3,
+    "u_unconstrained": [0.25, 0.375],
+    "expected_active": []
+  },
+  "frozen_cost_cell": {
+    "source_cases": "../hx_cost_boundary/cases.json",
+    "configuration_name": "baseline",
+    "cost_threshold_interval": [-0.016, -0.004],
+    "padded_bound_threshold_interval": [-0.018, -0.002],
+    "active_x_interval": [0.03, 0.13],
+    "minimum_active_gap": 0.03,
+    "bound_safety_factor": 2.0
+  },
+  "controller_lambdas": [0.01, 0.25],
+  "controller_data_sets": [
+    {
+      "name": "ordered_internal_thresholds",
+      "target_origin": "six explicitly supplied internal thresholds; no task labels or teacher fit",
+      "features": [[-1, 1], [-0.6, -1], [-0.2, 1], [0.2, -1], [0.6, 1], [1, -1]],
+      "active_states": [0.03, 0.05, 0.07, 0.09, 0.11, 0.13],
+      "target_thresholds": [-0.014, -0.012, -0.01, -0.008, -0.006, -0.005]
+    },
+    {
+      "name": "mixed_internal_thresholds",
+      "target_origin": "six explicitly supplied internal thresholds; no task labels or teacher fit",
+      "features": [[-1, 1], [-0.6, 0.36], [-0.2, 0.04], [0.2, 0.04], [0.6, 0.36], [1, 1]],
+      "active_states": [0.13, 0.11, 0.09, 0.07, 0.05, 0.03],
+      "target_thresholds": [-0.006, -0.014, -0.008, -0.005, -0.012, -0.01]
+    }
+  ]
+}

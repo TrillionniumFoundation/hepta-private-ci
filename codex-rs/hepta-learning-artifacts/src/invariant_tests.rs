@@ -50,7 +50,14 @@ fn revoke(event: &str, artifact: &str) -> ArtifactEvent {
 fn property_exact_duplicate_has_one_successful_mutation() {
     for replay_count in 1..=64 {
         let mut registry = ArtifactRegistry::new();
-        let event = register("register-a", manifest("artifact-a", 1, None));
+        let event = register(
+            "register-a",
+            manifest(
+                "artifact-a",
+                /*generation*/ 1,
+                /*predecessor*/ None,
+            ),
+        );
         let first = registry.append(event.clone()).fixture("initial append");
         assert_eq!(first.disposition, RegistryAppendDisposition::Appended);
         for _ in 0..replay_count {
@@ -75,7 +82,10 @@ fn property_revoked_dependency_never_reactivates() {
     for descendant_count in 1..=16 {
         let mut registry = ArtifactRegistry::new();
         registry
-            .append(register("register-root", manifest("root", 1, None)))
+            .append(register(
+                "register-root",
+                manifest("root", /*generation*/ 1, /*predecessor*/ None),
+            ))
             .fixture("root");
         let mut predecessor = "root".to_owned();
         for index in 0..descendant_count {
@@ -109,7 +119,11 @@ fn property_revoked_dependency_never_reactivates() {
             registry
                 .append(register(
                     "attempt-reactivation",
-                    manifest("root", descendant_count as u64 + 2, None),
+                    manifest(
+                        "root",
+                        descendant_count as u64 + 2,
+                        /*predecessor*/ None
+                    ),
                 ))
                 .is_err()
         );
@@ -124,14 +138,14 @@ fn property_identity_drift_is_never_idempotent() {
         registry
             .append(register(
                 "shared-event",
-                manifest("artifact-a", generation, None),
+                manifest("artifact-a", generation, /*predecessor*/ None),
             ))
             .fixture("initial append");
         assert!(
             registry
                 .append(register(
                     "shared-event",
-                    manifest("artifact-b", generation, None),
+                    manifest("artifact-b", generation, /*predecessor*/ None),
                 ))
                 .is_err()
         );

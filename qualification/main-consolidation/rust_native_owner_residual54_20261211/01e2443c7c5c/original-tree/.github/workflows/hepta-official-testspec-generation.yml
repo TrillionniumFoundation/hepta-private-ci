@@ -1,0 +1,64 @@
+name: Official TestSpec function generation
+
+on:
+  pull_request:
+    paths:
+      - "qualification/official-testspec-generation-20261201-fadf/**"
+      - ".github/workflows/hepta-official-testspec-generation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    if: ${{ github.head_ref == 'qualify/official-testspec-generation-e1-fadf' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONNOUSERSITE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout exact qualifier source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+      - name: Set fixed Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: "3.12.8"
+      - name: Set fixed Node for original formatter
+        uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f
+        with:
+          node-version: "22.16.0"
+      - name: Install existing formatter driver
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.59.0
+      - name: Qualify real official function generation
+        run: |
+          set -euo pipefail
+          python qualification/official-testspec-generation-20261201-fadf/generation/run.py "$RUNNER_TEMP/official-testspec-generation-e1"
+      - name: Retain all source and generation outcomes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: official-testspec-generation-e1-${{ github.run_id }}
+          path: ${{ runner.temp }}/official-testspec-generation-e1/evidence
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
+      - name: Retain all original downloaded wheel bytes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: official-testspec-wheels-e1-${{ github.run_id }}
+          path: ${{ runner.temp }}/official-testspec-generation-e1/wheels
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 90
