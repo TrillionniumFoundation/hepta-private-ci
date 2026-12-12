@@ -428,6 +428,8 @@ impl LearningArtifactOwnerHost {
         required_current_head: Option<SignedCurrentArtifactHeadV1>,
         now: u64,
     ) -> Result<Self, ArtifactOwnerHostError> {
+        let verifier = ArtifactOwnerVerifierV1::new(trust)?;
+        let verified_lease = verifier.verify_writer_lease(&lease, now)?;
         fs::create_dir_all(root.as_ref())?;
         let root = fs::canonicalize(root)?;
         for directory in [
@@ -440,8 +442,6 @@ impl LearningArtifactOwnerHost {
         ] {
             ensure_real_directory(&root, directory)?;
         }
-        let verifier = ArtifactOwnerVerifierV1::new(trust)?;
-        let verified_lease = verifier.verify_writer_lease(&lease, now)?;
         let fence_path = root.join("writer").join("owner.lock");
         let mut options = OpenOptions::new();
         options.read(true).write(true).create(true);
@@ -2261,3 +2261,7 @@ mod tests {
 #[cfg(test)]
 #[path = "owner_current_reader_tests.rs"]
 mod current_reader_tests;
+
+#[cfg(test)]
+#[path = "owner_host_open_tests.rs"]
+mod open_tests;
