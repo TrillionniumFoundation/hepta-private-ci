@@ -397,3 +397,34 @@ __all__.extend(
         "renew_worker_identity",
     ]
 )
+
+# Signed transport and full owner-state checkpoints retain distinct contracts.
+from .signed_audit_checkpoint import (
+    AuditCheckpointReceipt,
+    IncrementalAuditDecision,
+    OwnerStateAnchorReceipt,
+    verify_audit_checkpoint as verify_signed_audit_checkpoint,
+    verify_audit_suffix as verify_signed_audit_suffix,
+    verify_owner_state_anchor,
+)
+from .owner_state_checkpoint import (
+    AuditCheckpoint as OwnerStateCheckpoint,
+    advance_audit_checkpoint as advance_owner_state_checkpoint,
+    create_audit_checkpoint as create_owner_state_checkpoint,
+    verify_audit_checkpoint as verify_owner_state_checkpoint,
+)
+
+__all__.extend(
+    [
+        "AuditCheckpointReceipt",
+        "IncrementalAuditDecision",
+        "OwnerStateAnchorReceipt",
+        "verify_signed_audit_checkpoint",
+        "verify_signed_audit_suffix",
+        "verify_owner_state_anchor",
+        "OwnerStateCheckpoint",
+        "advance_owner_state_checkpoint",
+        "create_owner_state_checkpoint",
+        "verify_owner_state_checkpoint",
+    ]
+)
