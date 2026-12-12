@@ -350,7 +350,8 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   build-windows-source:
-    timeout-minutes: 30
+    # ARM64 cold source compilation exceeded the previous 30-minute job budget.
+    timeout-minutes: ${{ matrix.target == 'aarch64-pc-windows-msvc' && 90 || 30 }}
     name: Build ptrcomp-sandbox ${{ matrix.target }} from source
     needs: metadata
     if: ${{ needs.metadata.outputs.windows_source_required == 'true' }}
