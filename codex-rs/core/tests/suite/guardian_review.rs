@@ -840,7 +840,15 @@ async fn guardian_session_is_reused_for_consecutive_tool_reviews_without_prewarm
                 Default::default(),
                 /*sandbox*/ None,
             )
-            .await?,
+            .await
+            .with_context(|| {
+                format!(
+                    "read first parent marker in {:?} (command path {:?}); approved tool output: {:?}",
+                    test.executor_environment().selection().cwd,
+                    first_output_file,
+                    responses.function_call_output_text("exec-call-first"),
+                )
+            })?,
         "first"
     );
     assert_eq!(
@@ -850,7 +858,15 @@ async fn guardian_session_is_reused_for_consecutive_tool_reviews_without_prewarm
                 Default::default(),
                 /*sandbox*/ None,
             )
-            .await?,
+            .await
+            .with_context(|| {
+                format!(
+                    "read second parent marker in {:?} (command path {:?}); approved tool output: {:?}",
+                    test.executor_environment().selection().cwd,
+                    second_output_file,
+                    responses.function_call_output_text("exec-call-second"),
+                )
+            })?,
         "second"
     );
     assert_eq!(
