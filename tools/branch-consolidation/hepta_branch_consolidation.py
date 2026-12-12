@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import deque
 import hashlib
 import json
 import os
@@ -91,7 +92,7 @@ def preservation_reason(
     if "hia" in name.casefold():
         return "hia_branch_name"
     entries = root_entries if root_entries is not None else (
-        git(root, "ls-tree", "--name-only", "-z", sha).stdout.split("\0")
+        git(root, "ls-tree", "-r", "-t", "--name-only", "-z", sha).stdout.split("\0")
     )
     if any("hia" in entry.casefold() or entry.casefold().endswith((".hepta", ".hia"))
            for entry in entries):
@@ -122,11 +123,15 @@ def frozen_head_trees(root: Path, heads: dict[str, str]) -> dict[str, str]:
 
 
 def root_tree_entries(root: Path, trees: set[str]) -> dict[str, tuple[str, ...]]:
-    """Read root names in bounded native Git batches, preserving arbitrary name bytes."""
+    """Read root names and one recursive HIA witness without flattening every path."""
     result = {}
-    ordered = sorted(trees)
-    for start in range(0, len(ordered), 256):
-        batch = ordered[start:start + 256]
+    pending = deque(sorted(trees))
+    scheduled = set(trees)
+    parents: dict[str, list[tuple[str, str]]] = {}
+    remaining = {}
+    witnesses = {}
+    while pending:
+        batch = [pending.popleft() for _ in range(min(len(pending), 256))]
         process = subprocess.run(
             ["git", "-C", str(root), "cat-file", "--batch"],
             input=("\n".join(batch) + "\n").encode("ascii"),
@@ -147,18 +152,53 @@ def root_tree_entries(root: Path, trees: set[str]) -> dict[str, tuple[str, ...]]
                 raise RefSafetyError("Incomplete root-tree batch response")
             body = data[body_start:body_end]
             entries = []
+            children = []
             position = 0
             while position < len(body):
                 space = body.find(b" ", position)
                 nul = body.find(b"\0", space + 1) if space >= 0 else -1
                 if space <= position or nul <= space + 1 or nul + 21 > len(body):
                     raise RefSafetyError("Invalid root-tree entry")
-                entries.append(body[space + 1:nul].decode("utf-8", "surrogateescape"))
+                name = body[space + 1:nul].decode("utf-8", "surrogateescape")
+                entries.append(name)
+                if body[position:space] in (b"40000", b"040000"):
+                    children.append((name, body[nul + 1:nul + 21].hex()))
                 position = nul + 21  # A SHA-1 tree entry ends with its 20-byte object ID.
-            result[tree] = tuple(entries)
+            if tree in trees:
+                result[tree] = tuple(entries)
+            witness = next(
+                (entry for entry in entries if
+                 "hia" in entry.casefold() or entry.casefold().endswith((".hepta", ".hia"))),
+                None,
+            )
+            if witness is not None:
+                witnesses[tree] = witness
+                children = []  # A matching directory already preserves its whole subtree.
+            remaining[tree] = len(children)
+            for name, child in children:
+                parents.setdefault(child, []).append((tree, name))
+                if child not in scheduled:
+                    scheduled.add(child)
+                    pending.append(child)
             offset = body_end + 1
         if offset != len(data):
             raise RefSafetyError("Unexpected data after root-tree batch")
+
+    # Resolve shared subtrees once, then propagate at most one path to each parent.
+    ready = deque(tree for tree, count in remaining.items() if count == 0)
+    while ready:
+        child = ready.popleft()
+        for parent, name in parents.get(child, ()):
+            if child in witnesses and parent not in witnesses:
+                witnesses[parent] = f"{name}/{witnesses[child]}"
+            remaining[parent] -= 1
+            if remaining[parent] == 0:
+                ready.append(parent)
+    if any(remaining.values()):
+        raise RefSafetyError("Cyclic replacement tree metadata cannot be classified")
+    for tree, witness in witnesses.items():
+        if tree in result and witness not in result[tree]:
+            result[tree] += (witness,)
     return result
 
 

@@ -379,6 +379,111 @@ class RetirementTests(unittest.TestCase):
         tool.apply_retirement(self.root, self.out, digest)
         self.assertEqual(tool.remote_heads(self.root)["codex/platform-work"], expected)
 
+    def test_nested_hia_source_is_preserved_with_legacy_plan_rows(self):
+        base = tool.remote_heads(self.root)["main"]
+        expected = {}
+        for index, relative in enumerate((
+            "src/program.hia",
+            "runtime/native/program.HePtA",
+            "src/HIA/program.rs",
+            "native.hepta/program.rs",
+            "runtime/custom.hepta/module.rs",
+        )):
+            name = f"codex/platform-work-{index}"
+            tool.git(self.root, "switch", "-c", name, base)
+            path = self.root / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("native source fixture\n")
+            tool.git(self.root, "add", ".")
+            tool.git(self.root, "commit", "-m", "nested native source")
+            tool.git(self.root, "push", "origin", name)
+            expected[name] = tool.remote_heads(self.root)[name]
+            tool.git(self.root, "switch", "main")
+            tool.git(self.root, "merge", "--no-edit", name)
+        tool.git(self.root, "push", "origin", "main")
+
+        plan, _ = self.prepare()
+        for row in plan["branches"]:
+            if row["branch"] in expected:
+                self.assertEqual(row["disposition"], "keep_preserved")
+                self.assertEqual(row["preservationReason"], "hia_source_tree")
+                self.assertTrue(row["ancestorOfMain"])
+                # Apply must also recheck plans made before recursive detection.
+                row["disposition"] = "eligible_merged"
+                row.pop("preservationReason")
+        plan_path = self.out / "plan.json"
+        plan_path.write_text(json.dumps(plan))
+        receipt = tool.apply_retirement(self.root, self.out, tool.sha256(plan_path))
+        after = tool.remote_heads(self.root)
+        self.assertEqual({name: after.get(name) for name in expected}, expected)
+        self.assertEqual(receipt["branchesDeleted"], ["merged"])
+
+    def test_recursive_tree_cache_reuses_shared_subtrees_without_reading_blobs(self):
+        blob = tool.git(self.root, "hash-object", "-w", "--stdin", input_text="fixture\n").stdout.strip()
+
+        def make_tree(entries):
+            return subprocess.run(
+                ["git", "-C", str(self.root), "mktree", "-z"],
+                input=b"".join(entries), capture_output=True, check=True,
+            ).stdout.decode().strip()
+
+        leaf = make_tree([f"100644 blob {blob}\tprogram.HePtA\0".encode()])
+        clean = make_tree([f"100644 blob {blob}\tplain.txt\0".encode()])
+        raw_name = b'quote"tab\tline\nraw-\xff'
+        shared = make_tree([
+            f"040000 tree {leaf}\t".encode() + raw_name + b"\0",
+            f"040000 tree {clean}\tordinary\0".encode(),
+            f"160000 commit {tool.remote_heads(self.root)['main']}\tmodule\0".encode(),
+        ])
+        expected = {}
+        witness = "folder/" + raw_name.decode("utf-8", "surrogateescape") + "/program.HePtA"
+        for index in range(257):
+            root = make_tree([
+                f"040000 tree {shared}\tfolder\0".encode(),
+                f"100644 blob {blob}\tplain-{index}.txt\0".encode(),
+            ])
+            expected[root] = ("folder", f"plain-{index}.txt", witness)
+        clean_root = make_tree([f"040000 tree {clean}\tordinary\0".encode()])
+        expected[clean_root] = ("ordinary",)
+        calls = []
+        requested = []
+        original_run = subprocess.run
+
+        def recording_run(command, *args, **kwargs):
+            if command[3:] == ["cat-file", "--batch"]:
+                calls.append(command)
+                requested.extend(kwargs["input"].decode("ascii").splitlines())
+            return original_run(command, *args, **kwargs)
+
+        with patch.object(tool.subprocess, "run", recording_run):
+            actual = tool.root_tree_entries(self.root, set(expected))
+        self.assertEqual(actual, expected)
+        self.assertEqual(set(requested), set(expected) | {shared, leaf, clean})
+        self.assertEqual(len(requested), len(set(requested)))
+        self.assertLessEqual(len(calls), 4)
+        self.assertNotIn(blob, requested)
+        for tree in (clean_root, next(tree for tree in expected if tree != clean_root)):
+            self.assertEqual(
+                tool.preservation_reason(self.root, "ordinary", tree, set(), root_entries=actual[tree]),
+                tool.preservation_reason(self.root, "ordinary", tree, set()),
+            )
+
+    def test_missing_nested_tree_fails_closed(self):
+        blob = tool.git(self.root, "hash-object", "-w", "--stdin", input_text="fixture\n").stdout.strip()
+        child = tool.git(self.root, "mktree", input_text=f"100644 blob {blob}\tplain.txt\n").stdout.strip()
+        root = tool.git(self.root, "mktree", input_text=f"040000 tree {child}\tnested\n").stdout.strip()
+        (self.root / ".git" / "objects" / child[:2] / child[2:]).unlink()
+        with self.assertRaises(tool.RefSafetyError):
+            tool.root_tree_entries(self.root, {root})
+
+    def test_cyclic_replacement_tree_fails_closed(self):
+        blob = tool.git(self.root, "hash-object", "-w", "--stdin", input_text="fixture\n").stdout.strip()
+        leaf = tool.git(self.root, "mktree", input_text=f"100644 blob {blob}\tplain.txt\n").stdout.strip()
+        parent = tool.git(self.root, "mktree", input_text=f"040000 tree {leaf}\tnested\n").stdout.strip()
+        tool.git(self.root, "replace", leaf, parent)
+        with self.assertRaisesRegex(tool.RefSafetyError, "Cyclic"):
+            tool.root_tree_entries(self.root, {leaf})
+
     def test_explicit_preservation_is_bound_to_the_plan(self):
         plan = tool.plan_retirement(self.root, self.out, preserve_branches=("merged",))
         self.assertEqual(plan["preserveBranches"], ["merged"])
