@@ -23,13 +23,19 @@ mod bound;
 mod output;
 #[path = "runtime_prepared.rs"]
 mod prepared;
+#[path = "runtime_shadow.rs"]
+mod shadow;
+#[path = "runtime_transaction.rs"]
+mod transaction;
+
+pub use shadow::NeuronShadowRuntime;
 
 #[derive(Clone)]
-struct PendingWitness {
+struct PendingWitness<O = NeuronRuntimeOutputV1> {
     input_digest: Digest32,
     expected: Option<JournalAnchor>,
     next: JournalAnchor,
-    output: NeuronRuntimeOutputV1,
+    output: O,
 }
 
 pub struct NeuronRuntime<W: AnchorWitnessStore> {
