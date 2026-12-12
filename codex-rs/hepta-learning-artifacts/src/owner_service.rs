@@ -35,6 +35,13 @@ use crate::owner_host::PublicationPayloadV1;
 use crate::validate_registry_head_witness;
 use crate::verify_artifact_admission_v3;
 
+#[path = "owner_request_store.rs"]
+mod request_store;
+pub use request_store::FsOwnerDurableStoreV1;
+pub use request_store::OwnerDurableStoreV1;
+pub use request_store::OwnerJournalBindingV1;
+pub use request_store::OwnerJournalError;
+
 #[path = "owner_service_controls.rs"]
 mod controls;
 #[path = "owner_service_durable_control.rs"]
@@ -836,3 +843,7 @@ mod tests;
 #[cfg(all(test, unix))]
 #[path = "owner_service_withdrawal_tests.rs"]
 mod withdrawal_tests;
+
+#[cfg(all(test, unix))]
+#[path = "owner_request_store_tests.rs"]
+mod request_store_tests;
