@@ -1,13 +1,22 @@
 use super::*;
+use codex_hepta_contracts::FinalUseAuthority;
+use codex_hepta_contracts::FinalUseGrant;
+use codex_hepta_contracts::FinalUseRevocations;
+use codex_hepta_contracts::SignedFinalUseGrant;
 use codex_hepta_kg::build_prompt_factor_projection_v1;
+use codex_hepta_prompt_registry::DurablePromptRegistry;
 use codex_hepta_prompt_registry::FactorSource;
 use codex_hepta_prompt_registry::Lifecycle;
 use codex_hepta_prompt_registry::PromptFactor;
 use codex_hepta_prompt_registry::PromptFactorRelation;
 use codex_hepta_prompt_registry::PromptFactorRelationKind;
-use codex_hepta_prompt_registry::PromptRegistry;
+use codex_hepta_prompt_registry::final_use_admission_binding;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::Generation;
+use ed25519_dalek::Signer;
+use ed25519_dalek::SigningKey;
+use std::time::SystemTime;
+use std::time::UNIX_EPOCH;
 
 use crate::CandidateDisposition;
 use crate::OptimizationRequest;
@@ -21,32 +30,93 @@ fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
 }
 
-fn register_admitted_factor(registry: &mut PromptRegistry, factor_id: &str) {
+fn register_admitted_factor(
+    registry: &mut DurablePromptRegistry,
+    authority: &FinalUseAuthority,
+    signing_key: &SigningKey,
+    factor_id: &str,
+    nonce: [u8; 32],
+) {
     let factor_id = id(factor_id);
+    let factor = PromptFactor {
+        factor_id: factor_id.clone(),
+        proposer_id: id("proposer:graph-tests"),
+        semantic_version: id("semantic:v1"),
+        semantic_purpose: "inspect graph evidence before selection".to_owned(),
+        authority_class: "registered_prompt_factor".to_owned(),
+        eligible_objective_dimensions: vec![id("dimension:truth")],
+        content_digest: digest(&format!("factor-content:{factor_id}")),
+        source: FactorSource::GovernedInternal,
+        lifecycle: Lifecycle::Draft,
+    };
     registry
-        .register_factor(PromptFactor {
-            factor_id: factor_id.clone(),
-            proposer_id: id("proposer:graph-tests"),
-            semantic_version: id("semantic:v1"),
-            content_digest: digest(&format!("factor-content:{factor_id}")),
-            source: FactorSource::GovernedInternal,
-            lifecycle: Lifecycle::Draft,
-        })
+        .register_factor(factor.clone())
         .expect("register factor");
+    let reviewer = id("reviewer:graph-tests");
+    let scope = digest("scope:graph-tests");
+    let evidence = digest(&format!("factor-admission:{factor_id}"));
+    let binding = final_use_admission_binding(&factor, &reviewer, scope, evidence)
+        .expect("factor admission binding");
+    let now = u64::try_from(
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .expect("clock")
+            .as_millis(),
+    )
+    .expect("timestamp fits");
+    let grant = FinalUseGrant {
+        schema_version: 1,
+        signer_id: "review-authority:graph".to_owned(),
+        authority_epoch: 1,
+        grant_id: format!("admission:graph:{factor_id}"),
+        nonce,
+        binding,
+        not_before_unix_ms: now.saturating_sub(/*rhs*/ 1_000),
+        expires_at_unix_ms: now.saturating_add(/*rhs*/ 30_000),
+    };
+    let signed = SignedFinalUseGrant {
+        signature: signing_key
+            .sign(&grant.signing_bytes().expect("signing bytes"))
+            .to_bytes()
+            .to_vec(),
+        grant,
+    };
     registry
-        .admit_factor(
-            &factor_id,
-            &id("reviewer:graph-tests"),
-            digest(&format!("factor-admission:{factor_id}")),
-        )
-        .expect("admit factor");
+        .admit_factor_final_use(authority, &signed, &factor_id, scope, evidence)
+        .expect("admit factor through final-use authority");
 }
 
 fn graph() -> PromptFactorProjectionV1 {
-    let mut registry = PromptRegistry::new(32).expect("registry");
-    for factor_id in ["factor:a", "factor:b", "factor:c"] {
-        register_admitted_factor(&mut registry, factor_id);
+    let root = tempfile::tempdir().expect("fixture root");
+    let mut durable = DurablePromptRegistry::open_state_dir(
+        &root.path().join("registry"),
+        /*maximum_records*/ 32,
+    )
+    .expect("registry");
+    let signing_key = SigningKey::from_bytes(&[23; 32]);
+    let authority = FinalUseAuthority::open_state_dir(
+        &root.path().join("authority"),
+        "review-authority:graph".to_owned(),
+        signing_key.verifying_key().to_bytes(),
+        FinalUseRevocations {
+            authority_epoch: 1,
+            revision: 1,
+            revoked_grant_ids: BTreeSet::new(),
+        },
+    )
+    .expect("final-use authority");
+    for (index, factor_id) in ["factor:a", "factor:b", "factor:c"].into_iter().enumerate() {
+        register_admitted_factor(
+            &mut durable,
+            &authority,
+            &signing_key,
+            factor_id,
+            [u8::try_from(index + 1).expect("small fixture"); 32],
+        );
     }
+    // Derive the graph from factors admitted through the production boundary.
+    // Relations use the public projection API on this owned snapshot.
+    let mut registry = durable.registry().expect("admitted registry").clone();
     registry
         .register_factor_relation(PromptFactorRelation {
             relation_id: id("relation:a-b-conflict"),
@@ -76,7 +146,7 @@ fn graph() -> PromptFactorProjectionV1 {
         .expect("register substitute");
     let source = registry.factor_graph_source_v1();
     build_prompt_factor_projection_v1(
-        Generation::new(1).expect("generation"),
+        Generation::new(/*value*/ 1).expect("generation"),
         digest("prompt-generation-vector"),
         &source,
     )
@@ -108,9 +178,9 @@ fn graph_conflicts_are_hard_constraints_and_receipt_binds_relation_view() {
         budget: 3,
         maximum_selected: 3,
         candidates: vec![
-            candidate("candidate:a", "factor:a", 30, registry_digest),
-            candidate("candidate:b", "factor:b", 20, registry_digest),
-            candidate("candidate:c", "factor:c", 10, registry_digest),
+            candidate("candidate:a", "factor:a", /*gain*/ 30, registry_digest),
+            candidate("candidate:b", "factor:b", /*gain*/ 20, registry_digest),
+            candidate("candidate:c", "factor:c", /*gain*/ 10, registry_digest),
         ],
     };
     let receipt = optimize_with_factor_graph(request, &factor_graph).expect("graph optimize");
@@ -129,7 +199,7 @@ fn graph_conflicts_are_hard_constraints_and_receipt_binds_relation_view() {
     );
     assert_eq!(
         receipt.portfolio.total_expected_gain,
-        FixedQ32::from_raw(40)
+        FixedQ32::from_raw(/*raw*/ 40)
     );
     assert!(receipt.portfolio.decisions.iter().any(|decision| {
         decision.candidate_id == id("candidate:b")
@@ -149,7 +219,12 @@ fn candidate_factor_missing_from_complete_graph_fails_closed() {
         registry_snapshot_digest: registry_digest,
         budget: 1,
         maximum_selected: 1,
-        candidates: vec![candidate("candidate:x", "factor:x", 10, registry_digest)],
+        candidates: vec![candidate(
+            "candidate:x",
+            "factor:x",
+            /*gain*/ 10,
+            registry_digest,
+        )],
     };
     let error = optimize_with_factor_graph(request, &factor_graph).expect_err("missing factor");
     assert!(
@@ -170,7 +245,7 @@ fn registry_snapshot_drift_fails_closed_before_selection() {
         candidates: vec![candidate(
             "candidate:a",
             "factor:a",
-            10,
+            /*gain*/ 10,
             factor_graph.registry_snapshot_digest(),
         )],
     };
@@ -192,8 +267,8 @@ fn graph_substitutes_are_hard_redundancy_constraints() {
         budget: 2,
         maximum_selected: 2,
         candidates: vec![
-            candidate("candidate:b", "factor:b", 20, registry_digest),
-            candidate("candidate:c", "factor:c", 10, registry_digest),
+            candidate("candidate:b", "factor:b", /*gain*/ 20, registry_digest),
+            candidate("candidate:c", "factor:c", /*gain*/ 10, registry_digest),
         ],
     };
     let receipt = optimize_with_factor_graph(request, &factor_graph).expect("graph optimize");
