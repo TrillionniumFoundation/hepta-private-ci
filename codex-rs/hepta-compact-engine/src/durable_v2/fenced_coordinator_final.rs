@@ -8,7 +8,9 @@
 
 #[path = "fenced_coordinator_guarded.rs"]
 mod guarded;
+pub use guarded::CompactionAdmissionReconciliationSummaryV1;
 pub use guarded::CompactionOperationStatusV1;
+pub use guarded::CompactionRecoveryStartupSummaryV1;
 
 use crate::durable_v2::source_use::CurrentSourceUsePreparationV1;
 use crate::durable_v2::source_use::CurrentSourceValidatedRecoveryErrorV1;
@@ -216,6 +218,49 @@ impl MemoryCheckpointCoordinatorV2 {
         self.inner
             .query_operation_with_clock(idempotency_key, &mut clock)
             .await
+    }
+
+    /// Recover one bounded page of original operation metadata.
+    /// A returned quarantine flag is a continuing hold, not permission to use
+    /// any payload or resume a quarantined owner.
+    pub async fn reconcile_admissions_bounded(
+        &self,
+        limit: u32,
+        authority_clock: &dyn AuthorityClock,
+    ) -> Result<CompactionAdmissionReconciliationSummaryV1, CompactionCoordinatorErrorV2> {
+        let mut clock = ClaimOperationClockV3::authority(authority_clock);
+        clock.sample_seconds()?;
+        self.inner
+            .reconcile_admissions_bounded_with_clock(limit, &mut clock)
+            .await
+    }
+
+    /// Explicit startup recovery with the original 256-row limit per phase.
+    /// This is not automatically invoked with a synthetic or system clock.
+    /// Both phases commit their bounded metadata work before any retained
+    /// quarantine makes the overall startup result fail closed.
+    pub async fn reconcile_startup_with_clock(
+        &self,
+        authority_clock: &dyn AuthorityClock,
+    ) -> Result<CompactionRecoveryStartupSummaryV1, CompactionCoordinatorErrorV2> {
+        let mut clock = ClaimOperationClockV3::authority(authority_clock);
+        clock.sample_seconds()?;
+        let claims = self
+            .inner
+            .reconcile_claims_bounded_with_clock(/*limit*/ 256, &mut clock)
+            .await?;
+        let admissions = self
+            .inner
+            .reconcile_admissions_bounded_with_clock(/*limit*/ 256, &mut clock)
+            .await?;
+        if claims.quarantine_present || claims.quarantine_pending || admissions.quarantine_present {
+            return Err(CompactionCoordinatorErrorV2::Durable(
+                DurableCompactionError::Corrupt(
+                    "startup recovery retains a quarantined compaction operation".to_owned(),
+                ),
+            ));
+        }
+        Ok(CompactionRecoveryStartupSummaryV1 { claims, admissions })
     }
 
     pub async fn revoke_checkpoint(

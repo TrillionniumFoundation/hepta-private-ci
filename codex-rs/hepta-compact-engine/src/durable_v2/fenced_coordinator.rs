@@ -4,6 +4,10 @@
 #[path = "admission_query.rs"]
 mod admission_query;
 pub use admission_query::CompactionOperationStatusV1;
+#[path = "admission_recovery.rs"]
+mod admission_recovery;
+pub use admission_recovery::CompactionAdmissionReconciliationSummaryV1;
+pub use admission_recovery::CompactionRecoveryStartupSummaryV1;
 
 use crate::durable_v2::source_use::CurrentCheckpointHeadV1;
 use crate::durable_v2::source_use::CurrentSourceUsePreparationV1;
@@ -190,6 +194,7 @@ impl MemoryCheckpointCoordinatorV2 {
             .execute(&mut *schema)
             .await
             .map_err(sql_error)?;
+        admission_recovery::migrate(&mut schema).await?;
         schema.commit().await.map_err(sql_error)?;
         // Verify the whole signed chain before changing the durable owner or manifest.
         let inner = CoreCoordinator::open_with_manifest_chain(
@@ -615,6 +620,14 @@ impl MemoryCheckpointCoordinatorV2 {
         clock: &mut ClaimOperationClockV3<'_>,
     ) -> Result<CompactionOperationStatusV1, CompactionCoordinatorErrorV2> {
         admission_query::query_operation(self, idempotency_key, clock).await
+    }
+
+    pub(super) async fn reconcile_admissions_bounded_with_clock(
+        &self,
+        limit: u32,
+        clock: &mut ClaimOperationClockV3<'_>,
+    ) -> Result<CompactionAdmissionReconciliationSummaryV1, CompactionCoordinatorErrorV2> {
+        admission_recovery::reconcile_admissions(self, limit, clock).await
     }
 
     pub async fn revoke_checkpoint(
