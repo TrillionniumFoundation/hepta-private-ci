@@ -121,6 +121,25 @@ impl MemoryCheckpointCoordinatorV2 {
         Ok(digest)
     }
 
+    pub(super) async fn publish_verified_checkpoint_with_clock(
+        &self,
+        idempotency_key: &str,
+        publication: &VerifiedCompactionPublicationV1,
+        retain_source_until_unix_seconds: u64,
+        clock: &mut ClaimOperationClockV3<'_>,
+    ) -> Result<CompactionPublicationReceiptV2, CompactionCoordinatorErrorV2> {
+        self.verify_expected_active_manifest(self.active_registry_digest())
+            .await?;
+        self.inner
+            .publish_verified_checkpoint_with_clock(
+                idempotency_key,
+                publication,
+                retain_source_until_unix_seconds,
+                clock,
+            )
+            .await
+    }
+
     pub async fn publish_verified_checkpoint(
         &self,
         idempotency_key: &str,
@@ -222,6 +241,25 @@ impl MemoryCheckpointCoordinatorV2 {
             .await
     }
 
+    pub(super) async fn revoke_checkpoint_with_clock(
+        &self,
+        checkpoint_digest: Digest32,
+        reason_digest: Digest32,
+        revoked_at_unix_seconds: u64,
+        clock: &mut ClaimOperationClockV3<'_>,
+    ) -> Result<Digest32, CompactionCoordinatorErrorV2> {
+        self.verify_expected_active_manifest(self.active_registry_digest())
+            .await?;
+        self.inner
+            .revoke_checkpoint_with_clock(
+                checkpoint_digest,
+                reason_digest,
+                revoked_at_unix_seconds,
+                clock,
+            )
+            .await
+    }
+
     pub async fn revoke_checkpoint(
         &self,
         checkpoint_digest: Digest32,
@@ -232,6 +270,18 @@ impl MemoryCheckpointCoordinatorV2 {
             .await?;
         self.inner
             .revoke_checkpoint(checkpoint_digest, reason_digest, revoked_at_unix_seconds)
+            .await
+    }
+
+    pub(super) async fn release_source_retention_with_clock(
+        &self,
+        checkpoint_digest: Digest32,
+        clock: &mut ClaimOperationClockV3<'_>,
+    ) -> Result<(), CompactionCoordinatorErrorV2> {
+        self.verify_expected_active_manifest(self.active_registry_digest())
+            .await?;
+        self.inner
+            .release_source_retention_with_clock(checkpoint_digest, clock)
             .await
     }
 

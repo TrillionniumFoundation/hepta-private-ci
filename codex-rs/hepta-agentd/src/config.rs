@@ -691,3 +691,7 @@ mod compaction_recovery_test_support;
 #[cfg(test)]
 #[path = "compaction_recovery_runtime_tests.rs"]
 mod compaction_recovery_tests;
+
+#[cfg(test)]
+#[path = "compaction_mutation_clock_tests.rs"]
+mod compaction_mutation_clock_tests;

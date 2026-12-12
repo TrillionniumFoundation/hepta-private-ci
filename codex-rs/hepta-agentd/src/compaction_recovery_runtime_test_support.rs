@@ -187,7 +187,6 @@ pub(super) struct RuntimeFixture {
     pub(super) writer: Arc<AgentdProductionWriterHost>,
     pub(super) compaction: Arc<AgentdCompactionCheckpointHostV1>,
     pub(super) clock: Arc<FixtureClock>,
-    #[cfg(unix)]
     pub(super) live: Arc<AtomicBool>,
     #[cfg(unix)]
     pub(super) pool: SqlitePool,
@@ -256,7 +255,6 @@ impl RuntimeFixture {
             writer,
             compaction,
             clock: Arc::new(FixtureClock(AtomicU64::new(now * 1_000))),
-            #[cfg(unix)]
             live,
             #[cfg(unix)]
             pool,

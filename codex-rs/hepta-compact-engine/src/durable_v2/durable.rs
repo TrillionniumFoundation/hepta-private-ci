@@ -25,6 +25,10 @@ pub use claim_recovery::CompactionClaimReconciliationSummaryV1;
 pub use claim_recovery::CompactionOutboxClaimRequestV3;
 pub use claim_recovery::DurableCompactionOutboxClaimV2;
 
+#[path = "mutation_clock.rs"]
+mod mutation_clock;
+pub(super) use mutation_clock::verify_mutation_fence_with_clock;
+
 pub const DURABLE_COMPACTION_SCHEMA_VERSION: u32 = 1;
 pub const MEMORY_CHECKPOINT_COORDINATOR_CALLER: &str = "memory.checkpoint-coordinator.v1";
 pub const MAX_DURABLE_COMPACTION_ARTIFACT_BYTES: usize = 64 * 1024 * 1024;
@@ -380,6 +384,11 @@ pub(super) async fn verify_publication_fence(
 }
 
 impl DurableCompactionStoreV1 {
+    #[cfg(test)]
+    pub(super) fn replace_mutation_test_pool(&mut self, pool: SqlitePool) {
+        self.pool = pool;
+    }
+
     pub async fn open(
         database_url: &str,
         owner_id: impl Into<String>,
@@ -415,6 +424,43 @@ impl DurableCompactionStoreV1 {
         verify_publication_fence(&mut transaction, &self.owner_id, &fence).await?;
         let receipt = self.publish_tx(&mut transaction, bundle).await?;
         transaction.commit().await?;
+        Ok(receipt)
+    }
+
+    /// Explicit-clock publication preserves the original durable bundle and
+    /// typed upper-layer validation while sampling after the actual write lock.
+    pub(super) async fn publish_with_clock<E, F>(
+        &self,
+        bundle: &DurableCompactionBundleV1,
+        fence: PublicationFenceV2,
+        clock: &mut ClaimOperationClockV3<'_>,
+        mut validate_current: F,
+    ) -> Result<DurableCompactionPublicationReceiptV1, E>
+    where
+        E: From<DurableCompactionError>,
+        F: FnMut(u64) -> Result<(), E>,
+    {
+        if bundle.owner_id != self.owner_id {
+            return Err(invalid("publication owner does not match the opened store").into());
+        }
+        let mut transaction = self
+            .pool
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .map_err(DurableCompactionError::from)?;
+        let temporal =
+            verify_mutation_fence_with_clock(&mut transaction, &self.owner_id, &fence, clock)
+                .await?;
+        validate_current(temporal.sample_seconds(clock)?)?;
+        let receipt = self.publish_tx(&mut transaction, bundle).await?;
+        validate_current(temporal.sample_seconds(clock)?)?;
+        transaction
+            .commit()
+            .await
+            .map_err(DurableCompactionError::from)?;
+        // A failure here can follow a durable commit. The original-key query
+        // resolves the result; this is not permission for blind replay.
+        validate_current(temporal.sample_seconds(clock)?)?;
         Ok(receipt)
     }
 
@@ -618,6 +664,77 @@ impl DurableCompactionStoreV1 {
         );
         let mut connection = self.pool.begin_with("BEGIN IMMEDIATE").await?;
         verify_publication_fence(&mut connection, &self.owner_id, fence).await?;
+        let value = self
+            .revoke_checkpoint_tx(
+                &mut connection,
+                checkpoint_digest,
+                reason_digest,
+                revoked_at_unix_seconds,
+                revocation_digest,
+            )
+            .await?;
+        connection.commit().await?;
+        Ok(value)
+    }
+
+    pub(super) async fn revoke_checkpoint_with_clock<E, F>(
+        &self,
+        checkpoint_digest: Digest32,
+        reason_digest: Digest32,
+        revoked_at_unix_seconds: u64,
+        fence: &PublicationFenceV2,
+        clock: &mut ClaimOperationClockV3<'_>,
+        mut validate_current: F,
+    ) -> Result<Digest32, E>
+    where
+        E: From<DurableCompactionError>,
+        F: FnMut(u64) -> Result<(), E>,
+    {
+        ensure_digest(checkpoint_digest, "checkpoint")?;
+        ensure_digest(reason_digest, "revocation reason")?;
+        let revocation_digest = digest_parts(
+            REVOCATION_DOMAIN,
+            &[
+                self.owner_id.as_bytes(),
+                checkpoint_digest.to_string().as_bytes(),
+                reason_digest.to_string().as_bytes(),
+                &revoked_at_unix_seconds.to_be_bytes(),
+            ],
+        );
+        let mut connection = self
+            .pool
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .map_err(DurableCompactionError::from)?;
+        let temporal =
+            verify_mutation_fence_with_clock(&mut connection, &self.owner_id, fence, clock).await?;
+        validate_current(temporal.sample_seconds(clock)?)?;
+        let value = self
+            .revoke_checkpoint_tx(
+                &mut connection,
+                checkpoint_digest,
+                reason_digest,
+                revoked_at_unix_seconds,
+                revocation_digest,
+            )
+            .await?;
+        validate_current(temporal.sample_seconds(clock)?)?;
+        connection
+            .commit()
+            .await
+            .map_err(DurableCompactionError::from)?;
+        validate_current(temporal.sample_seconds(clock)?)?;
+        Ok(value)
+    }
+
+    async fn revoke_checkpoint_tx(
+        &self,
+        connection: &mut SqliteConnection,
+        checkpoint_digest: Digest32,
+        reason_digest: Digest32,
+        revoked_at_unix_seconds: u64,
+        revocation_digest: Digest32,
+    ) -> Result<Digest32, DurableCompactionError> {
         let result = async {
             let inserted = sqlx::query(
                 "INSERT OR IGNORE INTO compaction_checkpoint_revocations
@@ -655,7 +772,7 @@ impl DurableCompactionStoreV1 {
             let payload = format!("{checkpoint_digest}:{reason_digest}:{revoked_at_unix_seconds}")
                 .into_bytes();
             insert_outbox_raw(
-                &mut connection,
+                connection,
                 &self.owner_id,
                 &publication,
                 "checkpoint-revoked",
@@ -667,7 +784,6 @@ impl DurableCompactionStoreV1 {
         }
         .await;
         let value = result?;
-        connection.commit().await?;
         Ok(value)
     }
 
