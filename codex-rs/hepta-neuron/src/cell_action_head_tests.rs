@@ -278,6 +278,68 @@ fn failed_forward_and_head_attempts_remain_readable_with_actual_costs() {
 }
 
 #[test]
+fn edge_dispatch_preserves_indeterminate_state_for_downstream_fence() {
+    let f = Fixture::new(Q / 2);
+    let edge = crate::CellEdgeEncoderV1::new(
+        f.owner(Mode::IndeterminateOnce),
+        crate::CellEdgeSourceV1::Direct { input_width: 2 },
+    )
+    .unwrap();
+    let owner = edge.into_owner(f.generation).unwrap();
+    let parent = CellHeadArtifactV1::from_bytes(&f.bytes)
+        .unwrap()
+        .into_head();
+    let encoder = owner.encoder_digest();
+    let digest = canonical_cell_head_digest_v1(
+        parent.cell_id(),
+        parent.generation(),
+        encoder,
+        parent.input_width(),
+        parent.action_width(),
+        parent.weights_q24(),
+        parent.bias_q24(),
+        parent.abstain_threshold_q24(),
+    );
+    let head = CellHeadV1::new(
+        parent.cell_id().clone(),
+        parent.generation(),
+        encoder,
+        digest,
+        parent.input_width(),
+        parent.action_width(),
+        parent.weights_q24().to_vec(),
+        parent.bias_q24().to_vec(),
+        parent.abstain_threshold_q24(),
+    )
+    .unwrap();
+    let bytes = CellHeadArtifactV1::from_head(head).to_bytes().unwrap();
+    let mut spec = f.spec.clone();
+    spec.artifact_digest = Digest32::of_bytes(&bytes);
+    let mut port = FrozenCellActionHeadV1::from_bytes(&bytes, spec, owner).unwrap();
+    let request = f.request(port.binding());
+    let original = port.execute(&request);
+    assert_eq!(
+        original.outcome,
+        Err(CellActionHeadErrorV1::Encoder(SharedEncoderError::Driver(
+            SharedEncoderDriverError::Indeterminate
+        )))
+    );
+    assert_eq!(original.cost.encoder_owner_attempts, 1);
+    assert_eq!(original.cost.head_attempts, 0);
+
+    let mut next = request.clone();
+    next.request_id = StableId::new("another-edge-request").unwrap();
+    let refused = port.execute(&next);
+    assert_eq!(refused.outcome, Err(CellActionHeadErrorV1::DispatchFenced));
+    assert_eq!(refused.cost.encoder_owner_attempts, 0);
+    assert_eq!(refused.cost.head_attempts, 0);
+    assert_eq!(refused.features, None);
+    assert_eq!(port.last_attempt(), Some(&original));
+    assert_eq!(port.execute(&request), original);
+    assert_eq!(f.calls.load(Ordering::SeqCst), 1);
+}
+
+#[test]
 fn indeterminate_dispatch_fences_reuse_and_preserves_exact_original_readback() {
     let f = Fixture::new(Q / 2);
     let mut port = FrozenCellActionHeadV1::from_bytes(

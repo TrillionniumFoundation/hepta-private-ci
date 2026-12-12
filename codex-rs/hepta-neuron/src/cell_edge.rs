@@ -204,7 +204,11 @@ impl<D: SharedEncoderDriver> SharedEncoderDriver for CellEdgeEncoderV1<D> {
             let batch = self
                 .base
                 .encode_for_cells(&inner, std::slice::from_ref(&self.base_cell))
-                .map_err(|_| SharedEncoderDriverError::Rejected)?;
+                .map_err(|error| match error {
+                    // Keep an unknown base dispatch visible to the downstream owner's fence.
+                    SharedEncoderError::Driver(error) => error,
+                    _ => SharedEncoderDriverError::Rejected,
+                })?;
             let mut values = batch.feature_vector_q24().to_vec();
             if values.len() != self.binding.input_width {
                 return Err(SharedEncoderDriverError::Rejected);
