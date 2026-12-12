@@ -12,6 +12,8 @@ import tempfile
 import time
 
 from .capacity_policy import StoreCapacityPolicy, evaluate_store_capacity
+from .stress_recovery_profile import EngineeringStressReport, run_engineering_stress
+from .stress_wal_profile import build_stress_profile as build_wal_growth_profile
 from .control_plane import DENIED_AUTHORITIES, EngineeringStore, WorkEnvelope
 
 _SCHEMA = "hepta.control-engineering-stress-profile.v1"
