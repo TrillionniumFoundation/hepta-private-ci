@@ -204,8 +204,11 @@ impl DriverHost {
             },
         ));
         let client = AgentdClient::new(identity.control_socket.clone(), agent.clone(), 1)?;
+        let mut promoted = false;
+        let mut health_probe_count = 0_u64;
+        let mut last_health = None;
+        let mut last_health_error = None;
         tokio::time::timeout(Duration::from_secs(10), async {
-            let mut promoted = false;
             loop {
                 if runtime.is_finished() {
                     return Err(format!(
@@ -214,14 +217,19 @@ impl DriverHost {
                     )
                     .into());
                 }
-                if let Ok(health) = client.health().await {
-                    if health.promotion_ready && !promoted {
-                        registry.compare_and_transition(&agent, 1, AgentLifecycle::Running)?;
-                        promoted = true;
+                health_probe_count += 1;
+                match client.health().await {
+                    Ok(health) => {
+                        if health.promotion_ready && !promoted {
+                            registry.compare_and_transition(&agent, 1, AgentLifecycle::Running)?;
+                            promoted = true;
+                        }
+                        if health.ready {
+                            return Ok::<(), Box<dyn std::error::Error + Send + Sync>>(());
+                        }
+                        last_health = Some(health);
                     }
-                    if health.ready {
-                        return Ok::<(), Box<dyn std::error::Error + Send + Sync>>(());
-                    }
+                    Err(error) => last_health_error = Some(error.to_string()),
                 }
                 tokio::time::sleep(Duration::from_millis(10)).await;
             }
@@ -229,7 +237,7 @@ impl DriverHost {
         .await
         .map_err(|error| {
             format!(
-                "DriverHost::start readiness: {error}; control_socket={} ({} bytes); app_server_socket={} ({} bytes); runtime_finished={}",
+                "DriverHost::start readiness: {error}; control_socket={} ({} bytes); app_server_socket={} ({} bytes); runtime_finished={}; health_probe_count={health_probe_count}; promoted={promoted}; last_health={last_health:?}; last_health_error={last_health_error:?}",
                 identity.control_socket.display(),
                 identity.control_socket.as_os_str().as_encoded_bytes().len(),
                 record.layout.app_server_socket().display(),

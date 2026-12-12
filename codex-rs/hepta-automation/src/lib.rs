@@ -17,6 +17,7 @@ mod automation_taskflow;
 mod circuit_v2;
 mod dispatch_recovery;
 mod effect_dispatch_ledger;
+mod effect_dispatch_wire;
 mod effect_projection;
 mod hcsn_job;
 mod hcsn_taskflow;
@@ -195,4 +196,4 @@ pub use taskflow_step::TaskFlowStepState;
 pub use timer_lifecycle::TimerDrainStatus;
 pub use timer_lifecycle::TimerPhase;
 
-pub const AUTOMATION_SCHEMA_VERSION: u32 = 22;
+pub const AUTOMATION_SCHEMA_VERSION: u32 = 23;

@@ -110,7 +110,14 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
         let before = client.snapshot(agent.agent_id.clone()).await?;
         let accepted = client
             .start(before.control_fence.clone(), release_v1.clone())
-            .await?;
+            .await
+            .inspect_err(|error| {
+                eprintln!(
+                    "supervisord fixture start failed for {}: {error:#}; daemon_log_tail={:?}",
+                    agent.agent_id,
+                    health_diagnostics::log_tail(&log_path),
+                );
+            })?;
         assert_mutation_accepted(SupervisordMutation::Start, &before.control_fence, &accepted)?;
         wait_for_release(&client, agent, &release_v1, None, &mut process_guard).await?;
     }
@@ -156,7 +163,14 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
         let before = client.snapshot(agent.agent_id.clone()).await?;
         let accepted = client
             .start(before.control_fence.clone(), release_v1.clone())
-            .await?;
+            .await
+            .inspect_err(|error| {
+                eprintln!(
+                    "supervisord fixture start failed for {}: {error:#}; daemon_log_tail={:?}",
+                    agent.agent_id,
+                    health_diagnostics::log_tail(&log_path),
+                );
+            })?;
         assert_mutation_accepted(SupervisordMutation::Start, &before.control_fence, &accepted)?;
         wait_for_release(&client, agent, &release_v1, None, &mut process_guard).await?;
     }
