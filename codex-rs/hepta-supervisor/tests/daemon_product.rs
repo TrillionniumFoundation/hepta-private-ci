@@ -131,6 +131,19 @@ fn daemon_product_tempdir() -> Result<(tempfile::TempDir, PathBuf)> {
     let mut builder = tempfile::Builder::new();
     builder.prefix("hsup-product-");
 
+    if let Some(socket_tmp) = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR").map(PathBuf::from) {
+        ensure!(
+            socket_tmp.is_absolute(),
+            "HEPTA_TEST_SOCKET_TMPDIR must be an absolute directory"
+        );
+        let candidate = builder.tempdir_in(socket_tmp.canonicalize()?)?;
+        let root = candidate.path().canonicalize()?;
+        let fleet = HeptaFleetRoot::parse(root.join("fleet"))?;
+        std::os::unix::net::SocketAddr::from_pathname(fleet.layout().supervisor_socket())
+            .context("select a shorter HEPTA_TEST_SOCKET_TMPDIR for the Supervisor socket")?;
+        return Ok((candidate, root));
+    }
+
     // Keep Darwin's short root. Elsewhere prefer caller storage only when the
     // real daemon socket fits after resolving any parent symlinks.
     #[cfg(not(target_os = "macos"))]
