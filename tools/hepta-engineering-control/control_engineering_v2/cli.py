@@ -3,7 +3,10 @@
 import argparse
 from dataclasses import asdict, fields
 import json
+import os
+import stat
 from pathlib import Path
+import sqlite3
 import sys
 
 from .candidate import (
@@ -17,6 +20,7 @@ from .control_plane import EngineeringError, EngineeringStore, WorkEnvelope, Wor
 from .production import ProductionReadinessFacts, evaluate_production_readiness
 
 MAX_INPUT_BYTES = 2 * 1024 * 1024
+MAX_INPUT_DEPTH = 64
 
 
 def _unique_pairs(pairs):
@@ -29,10 +33,42 @@ def _unique_pairs(pairs):
 
 
 def _read(path):
-    with Path(path).open("rb") as source:
-        content = source.read(MAX_INPUT_BYTES + 1)
+    # Reject special files through the descriptor we actually read. A FIFO
+    # without a writer must not block before the byte/depth budgets can apply.
+    flags = os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0)
+    descriptor = os.open(Path(path), flags)
+    try:
+        metadata = os.fstat(descriptor)
+        if not stat.S_ISREG(metadata.st_mode):
+            raise EngineeringError("input_regular_file_required")
+        if metadata.st_size > MAX_INPUT_BYTES:
+            raise EngineeringError("input_byte_limit_exceeded")
+        with os.fdopen(descriptor, "rb", closefd=False) as source:
+            content = source.read(MAX_INPUT_BYTES + 1)
+    finally:
+        os.close(descriptor)
     if len(content) > MAX_INPUT_BYTES:
         raise EngineeringError("input_byte_limit_exceeded")
+    content = content.decode(json.detect_encoding(content))
+    depth = 0
+    in_string = False
+    escaped = False
+    for character in content:
+        if in_string:
+            if escaped:
+                escaped = False
+            elif character == "\\":
+                escaped = True
+            elif character == '"':
+                in_string = False
+        elif character == '"':
+            in_string = True
+        elif character in ("[", "{"):
+            depth += 1
+            if depth > MAX_INPUT_DEPTH:
+                raise EngineeringError("input_depth_limit_exceeded")
+        elif character in ("]", "}"):
+            depth -= 1
     return json.loads(content, object_pairs_hook=_unique_pairs)
 
 
@@ -189,7 +225,7 @@ def main(argv=None):
     args = parser().parse_args(argv)
     try:
         result = run(args)
-    except (EngineeringError, OSError, ValueError, TypeError) as exc:
+    except (EngineeringError, OSError, sqlite3.Error, ValueError, TypeError, RecursionError, OverflowError) as exc:
         code = exc.code if isinstance(exc, EngineeringError) else "invalid_input"
         print(json.dumps({"error": code, "authorityGranted": False}), file=sys.stderr)
         return 1
