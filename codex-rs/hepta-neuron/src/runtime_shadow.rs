@@ -9,8 +9,6 @@ use std::sync::Arc;
 use std::sync::Weak;
 use std::time::Instant;
 
-use codex_hepta_types::Digest32;
-
 use super::NeuronRuntime;
 use super::PendingWitness;
 use super::transaction;
