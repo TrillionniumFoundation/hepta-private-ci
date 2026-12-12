@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.dev-memory-owner-lock-preparation.v2",
+  "commit": "9b4818f8561d48cb6e16ef30d59c4ddad1bcf1ab",
+  "parents": [
+    "5f3fd7707d613352621c26203e2ac40d38b7e6c6"
+  ],
+  "parent": "5f3fd7707d613352621c26203e2ac40d38b7e6c6",
+  "tree": "234f74cc5374598c6531dfecf79cd7188bc822c0",
+  "base_tree": "f5cb0ef3be3e1adc64550d753c92e200bdbf8ff4",
+  "suggested_branch": "qualify/dev-memory-owner-lock-20261201-fadf",
+  "entries": [
+    {
+      "path": "qualification/dev-memory-owner-state-20261201-fadf/generate_lock.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "71766ea47554f90f5037f1ce9a12536cf5ca7a9c"
+    },
+    {
+      "path": "qualification/dev-memory-owner-state-20261201-fadf/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48ad3c6880101d66912d3825d3dea7959561bd6a"
+    }
+  ],
+  "files": [
+    {
+      "path": "qualification/dev-memory-owner-state-20261201-fadf/generate_lock.py",
+      "bytes": 7871,
+      "sha256": "65953c7fcb39a5d95fa83dd4ff7830ee4c7da878aee83d3361346169a0502311",
+      "git_blob": "71766ea47554f90f5037f1ce9a12536cf5ca7a9c"
+    },
+    {
+      "path": ".github/workflows/hepta-dev-memory-owner-lock.yml",
+      "bytes": 1975,
+      "sha256": "ee7097966b6c016dfb699c67ea971696ce4c5495a80f899e07c196a910195886",
+      "git_blob": "fc49f5785521f7a428267a90087dda32b401123c"
+    },
+    {
+      "path": "qualification/dev-memory-owner-state-20261201-fadf/README.md",
+      "bytes": 4632,
+      "sha256": "3c01fb3a132ac59e253b2a2c03d77a5f60e33e5bf47aeab7f90e2d55ecae4990",
+      "git_blob": "48ad3c6880101d66912d3825d3dea7959561bd6a"
+    }
+  ],
+  "source_manifest": "155fe2e536cc255688445c983727ca11f3d75043",
+  "status": {
+    "native_tests_run": false,
+    "model_execution_run": false,
+    "lock_generation_run": false,
+    "local_corrected_formatter": "NOT_RUN; executor unavailable",
+    "original_later_local_formatter_call": "UNKNOWN, not retried",
+    "hosted_preflight": "exact original just fmt --check required before actual lock commands"
+  },
+  "review": {
+    "baseline_script_commit": "2dbe08f7de7ea9e03f64d5b559f5a97475c9455f",
+    "source_scope": "frozen corrected f641 product; no codex-rs/defs/Module/justfile changes in wrapper",
+    "dependency_feature": "existing rustix process added; no hand-written lock",
+    "new_target": "//codex-rs/hepta-agentd:hepta-dev-memory-owner",
+    "permissions": {
+      "contents": "read"
+    },
+    "concurrency_cancel_in_progress": false,
+    "timeout_minutes": 40,
+    "workflow_dispatch": false,
+    "pre_subprocess_intent": true,
+    "hard_termination": "May leave only intent/incomplete artifacts; UNKNOWN retained. No native run added."
+  },
+  "proposed_pr_base": "f641cc8c7e154c2298b2229da0c6a55d79d2e752",
+  "complete_entries_from_proposed_pr_base": [
+    {
+      "path": "qualification/dev-memory-owner-state-20261201-fadf/generate_lock.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "71766ea47554f90f5037f1ce9a12536cf5ca7a9c"
+    },
+    {
+      "path": ".github/workflows/hepta-dev-memory-owner-lock.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc49f5785521f7a428267a90087dda32b401123c"
+    },
+    {
+      "path": "qualification/dev-memory-owner-state-20261201-fadf/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48ad3c6880101d66912d3825d3dea7959561bd6a"
+    }
+  ],
+  "previous_manifest_git_blob": "5930a11486551e520cc5c9139b09476d9a59a854",
+  "api_tree_construction": {
+    "initial_flat_update": "GitHub422 timeout; no ref was mutated",
+    "recovery": "Read original full nonrecursive root/qualification/child trees; verify Git tree SHA-1; build complete two-file child then qualification then root objects",
+    "original_root_entries": 52,
+    "original_qualification_entries": 38,
+    "child_entries": 2,
+    "all_six_tree_hashes_verified": true
+  }
+}

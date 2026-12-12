@@ -31,27 +31,35 @@ fn sample(revision: u64) -> AuthorityLeaseFrontier {
 #[test]
 fn private_frontier_cas_is_exclusive_durable_and_owner_bound() -> TestResult {
     let directory = private_directory()?;
-    let store = FrontierStore::create(File::open(directory.path())?, OWNER.into(), sample(1))?;
-    assert_eq!(store.load(OWNER)?, sample(1));
+    let store = FrontierStore::create(
+        File::open(directory.path())?,
+        OWNER.into(),
+        sample(/*revision*/ 1),
+    )?;
+    assert_eq!(store.load(OWNER)?, sample(/*revision*/ 1));
     assert_eq!(store.load("another-owner"), Err(E::Invalid));
     assert!(matches!(
         FrontierStore::open(File::open(directory.path())?, OWNER.into()),
         Err(E::Conflict)
     ));
     assert!(matches!(
-        FrontierStore::create(File::open(directory.path())?, OWNER.into(), sample(1)),
+        FrontierStore::create(
+            File::open(directory.path())?,
+            OWNER.into(),
+            sample(/*revision*/ 1)
+        ),
         Err(E::Conflict)
     ));
-    store.compare_and_set(OWNER, &sample(1), &sample(2))?;
+    store.compare_and_set(OWNER, &sample(/*revision*/ 1), &sample(/*revision*/ 2))?;
     assert_eq!(
-        store.compare_and_set(OWNER, &sample(1), &sample(3)),
+        store.compare_and_set(OWNER, &sample(/*revision*/ 1), &sample(/*revision*/ 3)),
         Err(E::Conflict)
     );
-    store.compare_and_set(OWNER, &sample(2), &sample(2))?;
+    store.compare_and_set(OWNER, &sample(/*revision*/ 2), &sample(/*revision*/ 2))?;
     drop(store);
     assert!(FrontierStore::open(File::open(directory.path())?, "another-owner".into()).is_err());
     let reopened = FrontierStore::open(File::open(directory.path())?, OWNER.into())?;
-    assert_eq!(reopened.load(OWNER)?, sample(2));
+    assert_eq!(reopened.load(OWNER)?, sample(/*revision*/ 2));
     assert_eq!(
         std::fs::metadata(directory.path().join(NAME))?
             .permissions()
@@ -68,7 +76,7 @@ fn concurrent_cas_has_one_winner_without_lost_updates() -> TestResult {
     let store = Arc::new(FrontierStore::create(
         File::open(directory.path())?,
         OWNER.into(),
-        sample(1),
+        sample(/*revision*/ 1),
     )?);
     let barrier = Arc::new(Barrier::new(3));
     let mut handles = Vec::new();
@@ -77,7 +85,7 @@ fn concurrent_cas_has_one_winner_without_lost_updates() -> TestResult {
         let start = Arc::clone(&barrier);
         handles.push(std::thread::spawn(move || {
             start.wait();
-            owner.compare_and_set(OWNER, &sample(1), &sample(revision))
+            owner.compare_and_set(OWNER, &sample(/*revision*/ 1), &sample(revision))
         }));
     }
     barrier.wait();
@@ -94,7 +102,7 @@ fn concurrent_cas_has_one_winner_without_lost_updates() -> TestResult {
         1
     );
     let value = store.load(OWNER)?;
-    assert!(value == sample(2) || value == sample(3));
+    assert!(value == sample(/*revision*/ 2) || value == sample(/*revision*/ 3));
     Ok(())
 }
 
@@ -102,7 +110,11 @@ fn concurrent_cas_has_one_winner_without_lost_updates() -> TestResult {
 fn damage_poisons_live_owner_and_incomplete_reopen_never_repairs() -> TestResult {
     let directory = private_directory()?;
     let path = directory.path().join(NAME);
-    let store = FrontierStore::create(File::open(directory.path())?, OWNER.into(), sample(1))?;
+    let store = FrontierStore::create(
+        File::open(directory.path())?,
+        OWNER.into(),
+        sample(/*revision*/ 1),
+    )?;
     let original = std::fs::read(&path)?;
     let mut damaged = original.clone();
     damaged[MAGIC.len() + 4 + 10] ^= 1;
@@ -112,7 +124,7 @@ fn damage_poisons_live_owner_and_incomplete_reopen_never_repairs() -> TestResult
     assert_eq!(store.load(OWNER), Err(E::Unavailable));
     drop(store);
     let reopened = FrontierStore::open(File::open(directory.path())?, OWNER.into())?;
-    assert_eq!(reopened.load(OWNER)?, sample(1));
+    assert_eq!(reopened.load(OWNER)?, sample(/*revision*/ 1));
     drop(reopened);
     std::fs::write(&path, &original[..original.len() - 1])?;
     assert!(FrontierStore::open(File::open(directory.path())?, OWNER.into()).is_err());
@@ -130,7 +142,11 @@ fn replaced_linked_or_exposed_storage_cannot_acknowledge_cas() -> TestResult {
     for failure in [Fault::Replace, Fault::Hardlink, Fault::Permissions] {
         let directory = private_directory()?;
         let path = directory.path().join(NAME);
-        let store = FrontierStore::create(File::open(directory.path())?, OWNER.into(), sample(1))?;
+        let store = FrontierStore::create(
+            File::open(directory.path())?,
+            OWNER.into(),
+            sample(/*revision*/ 1),
+        )?;
         match failure {
             Fault::Replace => {
                 std::fs::rename(&path, directory.path().join("original"))?;
@@ -148,7 +164,7 @@ fn replaced_linked_or_exposed_storage_cannot_acknowledge_cas() -> TestResult {
         }
         assert!(
             store
-                .compare_and_set(OWNER, &sample(1), &sample(2))
+                .compare_and_set(OWNER, &sample(/*revision*/ 1), &sample(/*revision*/ 2))
                 .is_err()
         );
         assert_eq!(store.load(OWNER), Err(E::Unavailable));
@@ -184,7 +200,7 @@ impl AuthorityClock for TestClock {
 fn real_lease_owner_rejects_local_snapshot_rollback_against_external_frontier() -> TestResult {
     let local = private_directory()?;
     let custody = private_directory()?;
-    let initial = AuthorityLeaseFrontier::for_empty_epoch(1)?;
+    let initial = AuthorityLeaseFrontier::for_empty_epoch(/*authority_epoch*/ 1)?;
     let external = Arc::new(FrontierStore::create(
         File::open(custody.path())?,
         OWNER.into(),
@@ -236,14 +252,18 @@ fn real_lease_owner_rejects_local_snapshot_rollback_against_external_frontier() 
 fn frontier_custody_is_an_explicit_external_assumption() -> TestResult {
     let directory = private_directory()?;
     let path = directory.path().join(NAME);
-    let store = FrontierStore::create(File::open(directory.path())?, OWNER.into(), sample(1))?;
+    let store = FrontierStore::create(
+        File::open(directory.path())?,
+        OWNER.into(),
+        sample(/*revision*/ 1),
+    )?;
     let old_external = std::fs::read(&path)?;
-    store.compare_and_set(OWNER, &sample(1), &sample(2))?;
+    store.compare_and_set(OWNER, &sample(/*revision*/ 1), &sample(/*revision*/ 2))?;
     drop(store);
     // Deliberately violate external custody. A checksum cannot authenticate
     // freshness if its own complete trusted history is rolled back as well.
     std::fs::write(&path, old_external)?;
     let reopened = FrontierStore::open(File::open(directory.path())?, OWNER.into())?;
-    assert_eq!(reopened.load(OWNER)?, sample(1));
+    assert_eq!(reopened.load(OWNER)?, sample(/*revision*/ 1));
     Ok(())
 }

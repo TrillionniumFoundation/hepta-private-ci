@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.b49-all-cost-independent-replay.v1",
+  "reviewer": "/root/weight_space_literature",
+  "source_expected_sha_prefix": "91b7ce54",
+  "certificate_sha256": "4148a801b5796216ca0d38ab038981e88740426fbe111e97e0bdab91f4f869d1",
+  "command": [
+    "python3",
+    "verify_all_cost.py",
+    "--certificate",
+    "CERTIFICATE.json.gz",
+    "--sha256",
+    "4148a801b5796216ca0d38ab038981e88740426fbe111e97e0bdab91f4f869d1",
+    "--self-test"
+  ],
+  "result": {
+    "chunk_id": "0d182a",
+    "wall_time_seconds": 0.21749573,
+    "exit_code": 0,
+    "original_token_count": 656,
+    "output": "{\"candidates\": 4, \"conditions\": [\"Retained native F64 score witnesses and fixed-law graph provenance are assumed authentic.\", \"State inputs and action maps stay fixed as utility cost varies.\", \"No new forward on changed State.charges, new state, market law, priced compute cost, or population quality is certified.\"], \"corruption_controls\": 4, \"laws\": 2, \"model_forwards\": 0, \"new_worlds\": 0, \"optimizer_calls\": 0, \"proof\": \"At changed terminals delta=(2p-1)*(U(+1,c)-U(-1,c)), with the appropriate sign. Both factors are nonnegative. All other terminals are equal; at every shared continuation, delta is a nonnegative weighted sum at the common increased cost. Strict tick advance closes backward induction.\", \"states_per_candidate\": 792, \"status\": \"PASS\", \"theorem\": \"For every admitted fixed state and every real extra utility cost c >= 0, each candidate weakly improves expected max(-1,reward-cost) and linear reward-minus-cost under each fixed law.\", \"worlds\": [{\"minimum_terminal_direction_margin\": {\"original_direct\": {\"fixed_reference\": \"16618405908329/4503599627370496\", \"stored_normalized\": \"8751420093479/4503599627370496\"}, \"original_gradient\": {\"fixed_reference\": \"16618405908329/4503599627370496\", \"stored_normalized\": \"8751420093479/4503599627370496\"}, \"wire_only_direct\": {\"fixed_reference\": \"16618405908329/4503599627370496\", \"stored_normalized\": \"8751420093479/4503599627370496\"}, \"wire_only_gradient\": {\"fixed_reference\": \"16618405908329/4503599627370496\", \"stored_normalized\": \"8751420093479/4503599627370496\"}}, \"states\": 442, \"terminal_changes\": {\"original_direct\": 2, \"original_gradient\": 2, \"wire_only_direct\": 2, \"wire_only_gradient\": 2}, \"unchanged_actions\": {\"original_direct\": 440, \"original_gradient\": 440, \"wire_only_direct\": 440, \"wire_only_gradient\": 440}}, {\"minimum_terminal_direction_margin\": {\"original_direct\": {\"fixed_reference\": \"91745930691155/2251799813685248\", \"stored_normalized\": \"99014236955667/4503599627370496\"}, \"original_gradient\": {\"fixed_reference\": \"91745930691155/2251799813685248\", \"stored_normalized\": \"99014236955667/4503599627370496\"}, \"wire_only_direct\": {\"fixed_reference\": \"91745930691155/2251799813685248\", \"stored_normalized\": \"99014236955667/4503599627370496\"}, \"wire_only_gradient\": {\"fixed_reference\": \"91745930691155/2251799813685248\", \"stored_normalized\": \"99014236955667/4503599627370496\"}}, \"states\": 350, \"terminal_changes\": {\"original_direct\": 88, \"original_gradient\": 88, \"wire_only_direct\": 88, \"wire_only_gradient\": 88}, \"unchanged_actions\": {\"original_direct\": 262, \"original_gradient\": 262, \"wire_only_direct\": 262, \"wire_only_gradient\": 262}}]}\n"
+  },
+  "native_calls": 0,
+  "optimizer_calls": 0,
+  "new_worlds": 0,
+  "scope": "fixed graph and action maps, utility-only extra cost; authentic native witness provenance remains a premise"
+}

@@ -212,7 +212,7 @@ mod tests {
         let dir = tempfile::tempdir().expect("temp");
         let first = claim_restart(
             dir.path(),
-            3,
+            /*maximum_attempts*/ 3,
             Duration::from_secs(60),
             Duration::from_millis(10),
         )
@@ -220,7 +220,7 @@ mod tests {
         assert_eq!(first.attempt, 1);
         let replay = claim_restart(
             dir.path(),
-            3,
+            /*maximum_attempts*/ 3,
             Duration::from_secs(60),
             Duration::from_millis(10),
         )
@@ -230,7 +230,7 @@ mod tests {
         assert_eq!(
             claim_restart(
                 dir.path(),
-                3,
+                /*maximum_attempts*/ 3,
                 Duration::from_secs(60),
                 Duration::from_millis(10),
             )

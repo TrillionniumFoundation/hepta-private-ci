@@ -437,7 +437,10 @@ mod tests {
     #[cfg(unix)]
     #[test]
     fn revocation_file_rollback_and_stale_head_fail_closed() -> TestResult {
-        let (_directory, broker) = test_broker(head(17, 3, &["revoked-a"]), head(17, 2, &[]))?;
+        let (_directory, broker) = test_broker(
+            head(/*epoch*/ 17, /*revision*/ 3, &["revoked-a"]),
+            head(/*epoch*/ 17, /*revision*/ 2, &[]),
+        )?;
         assert_eq!(
             broker.refresh_revocations(),
             Err(MatrixAuthorityError::Rejected),
@@ -449,8 +452,10 @@ mod tests {
     #[cfg(unix)]
     #[test]
     fn same_revision_content_drift_fails_closed() -> TestResult {
-        let (_directory, broker) =
-            test_broker(head(17, 3, &["revoked-a"]), head(17, 3, &["revoked-b"]))?;
+        let (_directory, broker) = test_broker(
+            head(/*epoch*/ 17, /*revision*/ 3, &["revoked-a"]),
+            head(/*epoch*/ 17, /*revision*/ 3, &["revoked-b"]),
+        )?;
         assert_eq!(
             broker.refresh_revocations(),
             Err(MatrixAuthorityError::Rejected),
@@ -464,7 +469,10 @@ mod tests {
     #[cfg(unix)]
     #[test]
     fn stronger_revocation_file_is_adopted_monotonically() -> TestResult {
-        let (_directory, broker) = test_broker(head(17, 1, &[]), head(17, 2, &["revoked-a"]))?;
+        let (_directory, broker) = test_broker(
+            head(/*epoch*/ 17, /*revision*/ 1, &[]),
+            head(/*epoch*/ 17, /*revision*/ 2, &["revoked-a"]),
+        )?;
         broker.refresh_revocations()?;
         let frontier = broker.authority.revocation_head()?;
         assert_eq!(frontier.authority_epoch, 17);
@@ -475,7 +483,10 @@ mod tests {
     #[cfg(unix)]
     #[tokio::test]
     async fn broker_socket_death_fails_probe_closed() -> TestResult {
-        let (directory, mut broker) = test_broker(head(17, 1, &[]), head(17, 1, &[]))?;
+        let (directory, mut broker) = test_broker(
+            head(/*epoch*/ 17, /*revision*/ 1, &[]),
+            head(/*epoch*/ 17, /*revision*/ 1, &[]),
+        )?;
         let socket = directory.path().canonicalize()?.join("broker.sock");
         let listener = tokio::net::UnixListener::bind(&socket)?;
         std::fs::set_permissions(&socket, std::fs::Permissions::from_mode(0o700))?;

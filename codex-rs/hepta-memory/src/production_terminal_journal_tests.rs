@@ -74,13 +74,19 @@ async fn indeterminate_writer(
         production_authority(owner.clone()),
         &AllowVerifier,
         "production:terminal-observation",
-        1,
+        /*generation*/ 1,
     )
     .await?;
     let (draft, payload) = source_payload(operation_id, b"original immutable request");
     writer
         .prepare_operation(
-            operation(&owner, operation_id, &payload, &draft, None),
+            operation(
+                &owner,
+                operation_id,
+                &payload,
+                &draft,
+                /*predecessor*/ None,
+            ),
             COGNITIVE_SOURCE_TOPIC_V1,
             payload,
         )
@@ -113,7 +119,10 @@ async fn terminal_reconciliation_retains_rejection_reason_and_exact_request_bind
             observation,
             request: Mutex::new(None),
         };
-        assert_eq!(writer.reconcile_target_batch(&target, 1).await?, 1);
+        assert_eq!(
+            writer.reconcile_target_batch(&target, /*limit*/ 1).await?,
+            1
+        );
         let request = target
             .request
             .lock()
@@ -135,7 +144,12 @@ async fn terminal_reconciliation_retains_rejection_reason_and_exact_request_bind
             },
             request: Mutex::new(None),
         };
-        assert_eq!(writer.reconcile_target_batch(&conflicting, 1).await?, 0);
+        assert_eq!(
+            writer
+                .reconcile_target_batch(&conflicting, /*limit*/ 1)
+                .await?,
+            0
+        );
         assert_eq!(retained_journal(&store, operation_id).await?, expected);
     }
     Ok(())
@@ -161,7 +175,12 @@ async fn invalid_terminal_observation_cannot_publish_a_bare_terminal_flag() -> T
             observation: ProductionTerminalObservation::Applied { receipt },
             request: Mutex::new(None),
         };
-        assert!(writer.reconcile_target_batch(&target, 1).await.is_err());
+        assert!(
+            writer
+                .reconcile_target_batch(&target, /*limit*/ 1)
+                .await
+                .is_err()
+        );
         assert_eq!(
             writer.status(operation_id).await?,
             LocalOutcomeState::Indeterminate
@@ -177,7 +196,12 @@ async fn invalid_terminal_observation_cannot_publish_a_bare_terminal_flag() -> T
         },
         request: Mutex::new(None),
     };
-    assert_eq!(writer.reconcile_target_batch(&unavailable, 1).await?, 0);
+    assert_eq!(
+        writer
+            .reconcile_target_batch(&unavailable, /*limit*/ 1)
+            .await?,
+        0
+    );
     assert_eq!(
         writer.status(operation_id).await?,
         LocalOutcomeState::Indeterminate

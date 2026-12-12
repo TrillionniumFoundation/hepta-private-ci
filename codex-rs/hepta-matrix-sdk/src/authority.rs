@@ -56,16 +56,16 @@ impl MatrixFinalUseRequest {
     /// do not prove permission or observations of a remote effect.
     pub fn validate(&self) -> Result<(), MatrixAuthorityError> {
         if self.schema_version != MATRIX_FINAL_USE_REQUEST_SCHEMA_VERSION
-            || !identifier(&self.subject_id, 128)
-            || !identifier(&self.destination_id, 128)
-            || !bounded_text(&self.operation_id, 512)
-            || !bounded_text(&self.stable_txn_id, 512)
+            || !identifier(&self.subject_id, /*maximum*/ 128)
+            || !identifier(&self.destination_id, /*maximum*/ 128)
+            || !bounded_text(&self.operation_id, /*maximum*/ 512)
+            || !bounded_text(&self.stable_txn_id, /*maximum*/ 512)
             || self.operation_id != format!("matrix.send:{}", self.stable_txn_id)
-            || !bounded_text(&self.logical_outbox_id, 512)
-            || !bounded_text(&self.homeserver_id, 2048)
-            || !bounded_text(&self.matrix_user_id, 255)
-            || !bounded_text(&self.device_id, 255)
-            || !bounded_text(&self.room_id, 255)
+            || !bounded_text(&self.logical_outbox_id, /*maximum*/ 512)
+            || !bounded_text(&self.homeserver_id, /*maximum*/ 2048)
+            || !bounded_text(&self.matrix_user_id, /*maximum*/ 255)
+            || !bounded_text(&self.device_id, /*maximum*/ 255)
+            || !bounded_text(&self.room_id, /*maximum*/ 255)
             || self.attempt == 0
             || self.session_generation == 0
             || self.binding_revision == 0

@@ -734,7 +734,7 @@ mod tests {
         ControlRuntimePublicationV1::new(
             id("control.runtime"),
             expected,
-            1,
+            /*policy_epoch*/ 1,
             ControlRuntimePublicationKindV1::DecisionCommitted,
             Digest32::of_bytes(payload),
             payload.to_vec(),
@@ -742,7 +742,7 @@ mod tests {
                 sequence: 1,
                 entry_digest: digest("journal"),
             },
-            10,
+            /*occurred_at_micros*/ 10,
         )
         .expect("record")
     }

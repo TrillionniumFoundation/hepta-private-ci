@@ -10,7 +10,7 @@ fn identity(modality: FeatureModalityV3) -> FeatureSequenceIdentityV3 {
             principal_id: StableId::new("principal:a").expect("principal"),
             purpose_id: StableId::new("reasoning").expect("purpose"),
             scope_id: StableId::new("scope:stem-research".to_owned()).expect("scope"),
-            generation: Generation::new(5).expect("generation"),
+            generation: Generation::new(/*value*/ 5).expect("generation"),
             authority_epoch: 3,
             encoder_digest: Digest32::of_bytes(b"real-frozen-encoder-contract"),
             tokenizer_digest: Digest32::of_bytes(b"tokenizer"),
@@ -36,9 +36,9 @@ fn snapshot(
     Arc::new(
         ImmutableFeatureSequenceV3::build(
             id,
-            1000,
+            /*expires_at_ms*/ 1000,
             rows,
-            2,
+            /*width*/ 2,
             Arc::from(features),
             Arc::from(mask),
             Arc::from(coords),
@@ -378,9 +378,9 @@ fn same_feature_bytes_with_extended_expiry_cannot_reuse_prior_result_receipt() {
     let extended = Arc::new(
         ImmutableFeatureSequenceV3::build(
             id.clone(),
-            2000,
-            2,
-            2,
+            /*expires_at_ms*/ 2000,
+            /*rows*/ 2,
+            /*width*/ 2,
             Arc::from(vec![Q24, 0, 0, Q24]),
             Arc::from(vec![1_u8, 1]),
             Arc::from(vec![FeatureCoordinatesV3::default(); 2]),

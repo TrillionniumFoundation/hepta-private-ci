@@ -48,12 +48,17 @@ fn write_private_json(path: &Path, value: &FinalUseRevocations) -> TestResult {
 }
 
 fn open_feed(path: PathBuf) -> TestResult<(RevocationFeed, FinalUseRevocations)> {
-    Ok(RevocationFeed::open(path, 4096, ISSUED_AT, |snapshot| {
-        Ok((
-            snapshot.update.head.clone(),
-            snapshot.update.expires_at_unix_ms,
-        ))
-    })?)
+    Ok(RevocationFeed::open(
+        path,
+        /*maximum*/ 4096,
+        ISSUED_AT,
+        |snapshot| {
+            Ok((
+                snapshot.update.head.clone(),
+                snapshot.update.expires_at_unix_ms,
+            ))
+        },
+    )?)
 }
 
 fn replace_private_json(path: &Path, value: &FinalUseRevocations) -> TestResult {
@@ -67,7 +72,7 @@ fn replace_private_json(path: &Path, value: &FinalUseRevocations) -> TestResult 
 fn unchanged_feed_skips_semantic_revalidation() -> TestResult {
     let directory = private_directory()?;
     let path = directory.path().canonicalize()?.join("revocations.json");
-    let expected = head(17, 1, &[]);
+    let expected = head(/*epoch*/ 17, /*revision*/ 1, &[]);
     write_private_json(&path, &expected)?;
 
     let (feed, observed) = open_feed(path)?;
@@ -85,8 +90,8 @@ fn unchanged_feed_skips_semantic_revalidation() -> TestResult {
 fn changed_feed_is_applied_once_then_returns_to_fast_path() -> TestResult {
     let directory = private_directory()?;
     let path = directory.path().canonicalize()?.join("revocations.json");
-    let initial = head(17, 1, &[]);
-    let expected = head(17, 2, &["revoked-a"]);
+    let initial = head(/*epoch*/ 17, /*revision*/ 1, &[]);
+    let expected = head(/*epoch*/ 17, /*revision*/ 2, &["revoked-a"]);
     write_private_json(&path, &initial)?;
     let (feed, observed) = open_feed(path.clone())?;
     assert_eq!(observed, initial);
@@ -110,8 +115,12 @@ fn changed_feed_is_applied_once_then_returns_to_fast_path() -> TestResult {
 fn in_place_rewrite_fails_closed() -> TestResult {
     let directory = private_directory()?;
     let path = directory.path().canonicalize()?.join("revocations.json");
-    let initial = head(17, 1, &[]);
-    let rewritten = head(17, 2, &["revoked-with-a-longer-identity"]);
+    let initial = head(/*epoch*/ 17, /*revision*/ 1, &[]);
+    let rewritten = head(
+        /*epoch*/ 17,
+        /*revision*/ 2,
+        &["revoked-with-a-longer-identity"],
+    );
     write_private_json(&path, &initial)?;
     let (feed, observed) = open_feed(path.clone())?;
     assert_eq!(observed, initial);
@@ -133,8 +142,8 @@ fn in_place_rewrite_fails_closed() -> TestResult {
 fn rejected_feed_identity_is_not_cached() -> TestResult {
     let directory = private_directory()?;
     let path = directory.path().canonicalize()?.join("revocations.json");
-    let initial = head(17, 3, &["revoked-a"]);
-    let rejected = head(17, 2, &[]);
+    let initial = head(/*epoch*/ 17, /*revision*/ 3, &["revoked-a"]);
+    let rejected = head(/*epoch*/ 17, /*revision*/ 2, &[]);
     write_private_json(&path, &initial)?;
     let (feed, observed) = open_feed(path.clone())?;
     assert_eq!(observed, initial);
@@ -159,7 +168,7 @@ fn rejected_feed_identity_is_not_cached() -> TestResult {
 fn unchanged_feed_expires_and_clock_rollback_cannot_revive_it() -> TestResult {
     let directory = private_directory()?;
     let path = directory.path().canonicalize()?.join("revocations.json");
-    write_private_json(&path, &head(17, 1, &[]))?;
+    write_private_json(&path, &head(/*epoch*/ 17, /*revision*/ 1, &[]))?;
     let (feed, _) = open_feed(path)?;
     let invoked = Cell::new(false);
     let unexpected_reparse = |_: &SignedFinalUseRevocationUpdate| {

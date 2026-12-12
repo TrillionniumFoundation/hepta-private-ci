@@ -58,6 +58,9 @@ mod current_reader;
 
 #[path = "owner_pft_sidecars.rs"]
 mod pft_sidecars;
+#[path = "owner_withdrawal_floor.rs"]
+mod withdrawal_floor;
+
 pub(crate) use pft_sidecars::PublicationPayloadV1;
 
 pub use current_reader::ArtifactOwnerCurrentReaderV1;
@@ -1535,6 +1538,7 @@ pub enum ArtifactOwnerHostError {
     SignerRevoked,
     WriterLeaseContext,
     WriterFenceBusy,
+    WithdrawalFloorConflict,
     RegistryPredecessorMismatch,
     CurrentHeadContext,
     CurrentHeadConflict,
@@ -1725,7 +1729,7 @@ mod tests {
             directory.path(),
             trust(&key, scope_digest),
             lease(&key, scope_digest),
-            20,
+            /*now*/ 20,
         )
         .fixture("first owner");
         assert!(matches!(
@@ -1733,7 +1737,7 @@ mod tests {
                 directory.path(),
                 trust(&key, scope_digest),
                 lease(&key, scope_digest),
-                20,
+                /*now*/ 20,
             )
             .fixture_error("second owner must be fenced"),
             ArtifactOwnerHostError::WriterFenceBusy
@@ -1743,7 +1747,7 @@ mod tests {
             directory.path(),
             trust(&key, scope_digest),
             lease(&key, scope_digest),
-            20,
+            /*now*/ 20,
         )
         .fixture("fence is released");
     }
@@ -1758,7 +1762,7 @@ mod tests {
             directory.path(),
             trust(&key, scope_digest),
             lease(&key, scope_digest),
-            20,
+            /*now*/ 20,
         )
         .fixture("owner");
         let withdrawals = DatasetWithdrawalRegistry::new_scoped(scope);
@@ -1766,7 +1770,7 @@ mod tests {
             &withdrawals,
             withdrawals.head_digest(),
             manifest(),
-            20,
+            /*now*/ 20,
         )
         .fixture("admission");
         let registry = ArtifactRegistry::new();
@@ -1777,11 +1781,11 @@ mod tests {
                 &withdrawals,
                 &registry,
                 Digest32::ZERO,
-                20,
+                /*now*/ 20,
             )
             .fixture("begin");
         transaction
-            .record_payload_durable(digest("payload"), 7)
+            .record_payload_durable(digest("payload"), /*encoded_bytes*/ 7)
             .fixture("payload durable");
         owner
             .persist_checkpoint(&transaction)
@@ -1793,7 +1797,7 @@ mod tests {
             directory.path(),
             trust(&key, scope_digest),
             lease(&key, scope_digest),
-            21,
+            /*now*/ 21,
         )
         .fixture("reopen");
         let recovery = reopened
@@ -1806,7 +1810,7 @@ mod tests {
         );
         assert!(recovery.requires_exact_snapshot);
         let resumed = reopened
-            .resume_publication(snapshot, 21)
+            .resume_publication(snapshot, /*now*/ 21)
             .fixture("exact snapshot resumes");
         assert_eq!(resumed.phase(), ArtifactPublicationPhaseV1::PayloadDurable);
     }
@@ -1822,7 +1826,7 @@ mod tests {
             current_directory.path(),
             trust(&key, scope_digest),
             lease(&key, scope_digest),
-            20,
+            /*now*/ 20,
         )
         .fixture("current owner");
         let head = signed_head(&key, scope_digest, digest("current-head"));
@@ -1836,7 +1840,7 @@ mod tests {
             trust(&key, scope_digest),
             lease(&key, scope_digest),
             head,
-            21,
+            /*now*/ 21,
         )
         .fixture_error("old backup must not satisfy independent current-head floor");
         assert!(matches!(
@@ -1890,11 +1894,12 @@ mod tests {
             root,
             trust(&key, scope_digest),
             lease(&key, scope_digest),
-            20,
+            /*now*/ 20,
         )
         .fixture("worker owner");
         let withdrawals = DatasetWithdrawalRegistry::new_scoped(scope);
-        let (registry, mut transaction) = deterministic_publication(&owner, &withdrawals, 20);
+        let (registry, mut transaction) =
+            deterministic_publication(&owner, &withdrawals, /*now*/ 20);
         let payload_relative = PathBuf::from("payloads").join(format!(
             "{}-{}.bin",
             id("candidate"),
@@ -1917,7 +1922,12 @@ mod tests {
             "payload-durable" | "registry-effect" | "registry-durable" | "head-effect"
             | "witness-durable" | "acknowledged" => {
                 owner
-                    .ensure_payload_durable(&mut transaction, &registry, b"payload", 20)
+                    .ensure_payload_durable(
+                        &mut transaction,
+                        &registry,
+                        b"payload",
+                        /*now*/ 20,
+                    )
                     .fixture("payload durable");
                 if stage == "payload-durable" {
                     durable_process_marker(root, stage);
@@ -1948,7 +1958,13 @@ mod tests {
                 }
 
                 owner
-                    .ensure_registry_durable(&mut transaction, &registry, &withdrawals, binding, 20)
+                    .ensure_registry_durable(
+                        &mut transaction,
+                        &registry,
+                        &withdrawals,
+                        binding,
+                        /*now*/ 20,
+                    )
                     .fixture("registry durable");
                 if stage == "registry-durable" {
                     durable_process_marker(root, stage);
@@ -1973,7 +1989,11 @@ mod tests {
                             head.witness.generation.get(),
                             owner
                                 .verifier
-                                .verify_signed_head(&head, &requirement, true)
+                                .verify_signed_head(
+                                    &head,
+                                    &requirement,
+                                    /*require_current_signer*/ true
+                                )
                                 .fixture("verify head")
                                 .witness_digest
                         )),
@@ -1992,7 +2012,7 @@ mod tests {
                 }
 
                 owner
-                    .ensure_witness_durable(&mut transaction, &head, &withdrawals, 20)
+                    .ensure_witness_durable(&mut transaction, &head, &withdrawals, /*now*/ 20)
                     .fixture("witness durable");
                 if stage == "witness-durable" {
                     durable_process_marker(root, stage);
@@ -2002,7 +2022,7 @@ mod tests {
                 }
 
                 owner
-                    .acknowledge(&mut transaction, &withdrawals, 20)
+                    .acknowledge(&mut transaction, &withdrawals, /*now*/ 20)
                     .fixture("acknowledge");
             }
             other => panic!("unknown process fault stage: {other}"),
@@ -2090,7 +2110,7 @@ mod tests {
                 directory.path(),
                 trust(&key, scope_digest),
                 lease(&key, scope_digest),
-                21,
+                /*now*/ 21,
             )
             .fixture("reopen owner after process death");
             let recovery = reopened
@@ -2101,7 +2121,7 @@ mod tests {
 
             if stage == "head-effect" {
                 let current = reopened
-                    .discover_current_head(21)
+                    .discover_current_head(/*now*/ 21)
                     .fixture("discover head after owner death")
                     .fixture("signed head survived process death");
                 assert_eq!(
@@ -2142,7 +2162,7 @@ mod tests {
             directory.path(),
             rotated_trust.clone(),
             lease(&old_key, scope_digest),
-            40,
+            /*now*/ 40,
         )
         .fixture("rotated owner");
 
@@ -2173,7 +2193,7 @@ mod tests {
             .fixture("persist rotated head");
 
         let latest = owner
-            .discover_current_head(40)
+            .discover_current_head(/*now*/ 40)
             .fixture("discover rotated chain")
             .fixture("rotated current head");
         assert_eq!(latest.signed, head_two);
@@ -2182,7 +2202,7 @@ mod tests {
             old_only_directory.path(),
             rotated_trust,
             lease(&old_key, scope_digest),
-            40,
+            /*now*/ 40,
         )
         .fixture("old-only owner");
         old_only_owner
@@ -2190,7 +2210,7 @@ mod tests {
             .fixture("persist old-only head");
         assert!(matches!(
             old_only_owner
-                .discover_current_head(40)
+                .discover_current_head(/*now*/ 40)
                 .fixture_error("revoked signer cannot remain current"),
             ArtifactOwnerHostError::SignerRevoked
         ));
@@ -2208,7 +2228,11 @@ mod tests {
         assert!(matches!(
             owner
                 .verifier
-                .verify_signed_head(&stale_epoch, &requirement, true)
+                .verify_signed_head(
+                    &stale_epoch,
+                    &requirement,
+                    /*require_current_signer*/ true
+                )
                 .fixture_error("rotated signer cannot regress authority epoch"),
             ArtifactOwnerHostError::SignerContext
         ));
@@ -2223,7 +2247,7 @@ mod tests {
             directory.path(),
             trust(&key, scope_digest),
             lease(&key, scope_digest),
-            20,
+            /*now*/ 20,
         )
         .fixture("owner");
         let head = signed_head(&key, scope_digest, digest("head"));
@@ -2236,13 +2260,13 @@ mod tests {
         };
         owner
             .verifier
-            .verify_signed_head(&head, &requirement, true)
+            .verify_signed_head(&head, &requirement, /*require_current_signer*/ true)
             .fixture("signed head");
         owner
             .persist_signed_head_record(&head)
             .fixture("persist signed head");
         let discovered = owner
-            .discover_current_head(20)
+            .discover_current_head(/*now*/ 20)
             .fixture("discover")
             .fixture("current head");
         assert_eq!(discovered.signed, head);
@@ -2252,7 +2276,7 @@ mod tests {
         assert!(matches!(
             owner
                 .verifier
-                .verify_signed_head(&drift, &requirement, true)
+                .verify_signed_head(&drift, &requirement, /*require_current_signer*/ true)
                 .fixture_error("signature drift"),
             ArtifactOwnerHostError::InvalidSignature
         ));

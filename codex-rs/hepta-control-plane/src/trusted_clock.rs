@@ -115,9 +115,9 @@ mod tests {
 
     #[test]
     fn manual_clock_rejects_regression() {
-        let mut clock = ManualTrustedClockV1::new(10);
+        let mut clock = ManualTrustedClockV1::new(/*observed*/ 10);
         assert_eq!(clock.now_micros(), Ok(10));
-        clock.set(9);
+        clock.set(/*observed*/ 9);
         assert_eq!(
             clock.now_micros(),
             Err(TrustedClockError::Regressed {
@@ -129,9 +129,9 @@ mod tests {
 
     #[test]
     fn manual_clock_advances_monotonically() {
-        let mut clock = ManualTrustedClockV1::new(10);
+        let mut clock = ManualTrustedClockV1::new(/*observed*/ 10);
         assert_eq!(clock.now_micros(), Ok(10));
-        assert_eq!(clock.advance(5), Ok(()));
+        assert_eq!(clock.advance(/*delta_micros*/ 5), Ok(()));
         assert_eq!(clock.now_micros(), Ok(15));
     }
 }

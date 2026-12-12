@@ -1,0 +1,187 @@
+{
+  "schema": "hepta-4c0-five-line-workflow-history-source-retention/v1",
+  "status": "ROOT_SOURCE_REVIEW_APPROVED_FOR_TRUE_PARENT_COMPOSITION",
+  "base_commit": "185c3a8902f9ccb34623ecd115217a62c4ae744f",
+  "base_tree": "6d50e48e3fc8f920195b55543394c2f18d00f31f",
+  "base_codex_tree": "b6ead491b436d92ba1a714af67b8dc9552cb1917",
+  "original_commit": "4c0dbd60dbfa7ce9cac4cafab89025cb6cf18862",
+  "original_tree": "48eed2439cce635c6dcea8a688968e88089f19e2",
+  "original_parents": [
+    "da3ae0aff7d4e0d1efae3d113e10abf841189ae3",
+    "a8ce72907288d1836612446b87cb1d5c184993ac"
+  ],
+  "complete_novel_closure_against_base": {
+    "ahead_by": 2,
+    "total_commits": 2,
+    "merge_base": "dc28e90b782590d296f862d4e485a53b7c22ee68",
+    "commits": [
+      {
+        "sha": "da3ae0aff7d4e0d1efae3d113e10abf841189ae3",
+        "parents": [
+          "2faf51d0565117589605db7a40c231047b49f255",
+          "dc28e90b782590d296f862d4e485a53b7c22ee68"
+        ]
+      },
+      {
+        "sha": "4c0dbd60dbfa7ce9cac4cafab89025cb6cf18862",
+        "parents": [
+          "da3ae0aff7d4e0d1efae3d113e10abf841189ae3",
+          "a8ce72907288d1836612446b87cb1d5c184993ac"
+        ]
+      }
+    ]
+  },
+  "complete_novel_after_da3": [
+    "4c0dbd60dbfa7ce9cac4cafab89025cb6cf18862"
+  ],
+  "external_parent_reachability": {
+    "a8ce72907288d1836612446b87cb1d5c184993ac": {
+      "ahead_by": 0,
+      "total_commits": 0,
+      "merge_base": "a8ce72907288d1836612446b87cb1d5c184993ac"
+    }
+  },
+  "protected": {
+    "bytes": 86389,
+    "sha256": "c94283cf2ba56f3039339c3e9b4cce8f2651b86a5f21dbddd0567244c8055cac",
+    "count": 2009,
+    "complete_current_closure": [
+      "da3ae0aff7d4e0d1efae3d113e10abf841189ae3",
+      "4c0dbd60dbfa7ce9cac4cafab89025cb6cf18862"
+    ],
+    "intersection": []
+  },
+  "current_direct_branches_at_original_head": [],
+  "direct_branch_retirement_count": 0,
+  "original_complete_first_parent_source_proof": {
+    "schema": "hepta-4c0-complete-parent-state-proof/v1",
+    "commit": "4c0dbd60dbfa7ce9cac4cafab89025cb6cf18862",
+    "tree": "48eed2439cce635c6dcea8a688968e88089f19e2",
+    "parents": [
+      "da3ae0aff7d4e0d1efae3d113e10abf841189ae3",
+      "a8ce72907288d1836612446b87cb1d5c184993ac"
+    ],
+    "rows": [
+      {
+        "path": ".github/workflows/blocking-ci.yml",
+        "merge": {
+          "mode": "100644",
+          "type": "blob",
+          "git_blob": "74d97763d4b2a3c2e21557d2516c20c99ec66955"
+        },
+        "parents": {
+          "da3ae0aff7d4e0d1efae3d113e10abf841189ae3": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "ed2e703bd9be9780a9ed05b3ffa19a8c51702027"
+          },
+          "a8ce72907288d1836612446b87cb1d5c184993ac": {
+            "mode": "100644",
+            "type": "blob",
+            "git_blob": "077414ef50d95c0eed2b63e95901f66d5d0eb1bc"
+          }
+        },
+        "equals_parent": []
+      }
+    ],
+    "unique_paths": [
+      ".github/workflows/blocking-ci.yml"
+    ],
+    "diffs": {
+      "da3ae0aff7d4e0d1efae3d113e10abf841189ae3": {
+        "bytes": 643,
+        "sha256": "44e58a65fa1c85421073c2263bde4682a80515589d2eedf380ae5179ca1f5353",
+        "text": "diff --git a/.github/workflows/blocking-ci.yml b/.github/workflows/blocking-ci.yml\nindex ed2e703bd9..74d97763d4 100644\n--- a/.github/workflows/blocking-ci.yml\n+++ b/.github/workflows/blocking-ci.yml\n@@ -126,6 +126,11 @@ jobs:\n     if: needs.scope.outputs.native == 'true' && needs.scope.outputs.full_repo != 'true'\n     runs-on: ubuntu-24.04\n     timeout-minutes: 40\n+    env:\n+      CARGO_INCREMENTAL: \"0\"\n+      CARGO_BUILD_JOBS: \"2\"\n+      CARGO_PROFILE_TEST_DEBUG: \"0\"\n+      CARGO_PROFILE_DEV_DEBUG: \"0\"\n     steps:\n       - name: Checkout exact candidate\n         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2\n"
+      },
+      "a8ce72907288d1836612446b87cb1d5c184993ac": {
+        "bytes": 5925757,
+        "sha256": "ed4cbbb3afd59cbb1263cdc7290736aefb1aa5d304d5e718377fc1ba9c821c0f",
+        "text": null
+      }
+    },
+    "no_lazy_fetch": true,
+    "remote_git_mutations": false
+  },
+  "original_workflow": {
+    "path": ".github/workflows/blocking-ci.yml",
+    "bytes": 8906,
+    "git_blob": "74d97763d4b2a3c2e21557d2516c20c99ec66955",
+    "sha256": "049500891aa0acf8bf189a7d4e23e63294cc7039642cb7ccb48c2f7ac54230e6"
+  },
+  "current_workflow": {
+    "path": ".github/workflows/blocking-ci.yml",
+    "bytes": 10194,
+    "git_blob": "324664c635e57f6b270fb856c956205d77750ea6",
+    "sha256": "eb5aa9d005db0dbc4ac4a23795085b9a93211cdd6e9c42d3aa89ef636d0c5ca8"
+  },
+  "current_native_job": "hepta-scoped",
+  "current_resource_values": {
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_PROFILE_DEV_DEBUG": "0"
+  },
+  "current_resource_stanza": "        shard: [0, 1, 2, 3]\n    runs-on: ubuntu-24.04\n    timeout-minutes: 40\n    env:\n      CARGO_BUILD_JOBS: \"2\"\n      CARGO_INCREMENTAL: \"0\"\n      CARGO_PROFILE_DEV_DEBUG: \"0\"\n      CARGO_PROFILE_TEST_DEBUG: \"0\"\n    steps:\n      - name: Checkout exact candidate",
+  "disposition": {
+    "decision": "Preserve the complete current workflow and its four identical resource values. Retain the original five-line change through the real original commit parent and this source ledger.",
+    "source_effect": "All four original values remain in the current hepta-scoped native job. Current four-shard selection, dependency scope, exact candidate checks and current workflow commands stay unchanged.",
+    "whole_workflow_equivalence_claimed": false,
+    "historical_workflow_restored_or_activated": false,
+    "rust_changes_required": 0,
+    "workflow_changes_required": 0,
+    "execution_in_this_review": false
+  },
+  "dependency_on_reviewed_da3": {
+    "path": "qualification/main-consolidation/rust_parent_merge_history_20261211/da3ae0af/SOURCE_RETENTION.json",
+    "bytes": 185045,
+    "git_blob": "2bf8ce0770b613b91e813a3483e9e403bcec3b39",
+    "sha256": "818bfc9446ff5c8e5960dad1ce7ee158ff46227d6beb509c157b13bd4b772f58",
+    "complete_current_source_paths": 96,
+    "ordinary_rust_paths": 31,
+    "unique_merge_resolution_paths": 11,
+    "inherited_parent_paths": 85,
+    "current_changed_bindings_from_prior_review": 2,
+    "explicit_non_equivalent_decisions": [
+      "Keep current repository governance; old Hepta document permission text is preserved in original history without activation.",
+      "Keep the current Matrix dependency and fixed-salt test. The original randomized-salt test variant is historical only; no equivalence or execution is claimed."
+    ]
+  },
+  "root_independent_review": {
+    "approved": true,
+    "scope": "Root independently checked the complete two-node comparison, the reachable a8 parent, the complete five-line first-parent workflow patch, the full current workflow and all four current job resource values. Root approved keeping the current workflow and both da3 non-equivalent source dispositions.",
+    "primary_evidence": {
+      "path": "branch-audit/root-da3-4c0-primary-v8.json",
+      "bytes": 21756,
+      "git_blob": "f32ddab933513fbecc582ce0cbb5a00f9afeaa71",
+      "sha256": "06feb6936071607edb288057d729ade10ec711c07a7732ac5b71d5fcf08855da"
+    },
+    "source_review_report": {
+      "path": "branch-audit/cohort2941-4c0-source-retention-review-185.json",
+      "bytes": 4998,
+      "git_blob": "a0426336a172928359a0d36b92dd1f97b1995d0f",
+      "sha256": "aaa7ceb9b7a33d65ee3f657205b74bc19349b33e6208c857ef501ea4ba0bc854"
+    }
+  },
+  "required_composition": {
+    "base": "185c3a8902f9ccb34623ecd115217a62c4ae744f",
+    "true_original_parent": "4c0dbd60dbfa7ce9cac4cafab89025cb6cf18862",
+    "ledger_paths": [
+      "qualification/main-consolidation/rust_parent_merge_history_20261211/da3ae0af/SOURCE_RETENTION.json",
+      "qualification/main-consolidation/rust_parent_merge_history_20261211/4c0dbd60/SOURCE_RETENTION.json"
+    ],
+    "exactly_two_original_nodes": [
+      "da3ae0aff7d4e0d1efae3d113e10abf841189ae3",
+      "4c0dbd60dbfa7ce9cac4cafab89025cb6cf18862"
+    ],
+    "source_tree_must_remain": "b6ead491b436d92ba1a714af67b8dc9552cb1917",
+    "entire_active_github_tree_must_remain_unchanged": true,
+    "additional_unreviewed_descendants_allowed": false
+  },
+  "scope_limits": [
+    "This records source retention and original ancestry. It does not assert that historical workflows or scientific experiments were executed.",
+    "The current required CI and full argument lint retain their own exact source qualification scope.",
+    "No later original descendant, baseline Windows shared endpoint finding or branch retirement is marked complete by this record."
+  ],
+  "negative_path_or_link_tests_executed": false,
+  "remote_git_refs_mutated": false
+}

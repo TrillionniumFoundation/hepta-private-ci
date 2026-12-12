@@ -570,8 +570,8 @@ async fn deferred_tools_are_visible_before_turn_input_and_fail_closed_without_ex
         THREAD_ID.to_string(),
         TURN_ID.to_string(),
         witnesses.clone(),
-        true,
-        None,
+        /*qualification_write_enabled*/ true,
+        /*production_mutation*/ None,
     );
     assert_eq!(tools.len(), 5);
 
@@ -683,8 +683,8 @@ async fn unavailable_deferred_runtime_keeps_only_read_tools_visible_without_a_wi
         THREAD_ID.to_string(),
         TURN_ID.to_string(),
         Arc::new(CognitiveTurnWitnesses::default()),
-        false,
-        None,
+        /*qualification_write_enabled*/ false,
+        /*production_mutation*/ None,
     );
     assert_eq!(tools.len(), 2);
     assert_eq!(
@@ -789,8 +789,8 @@ fn bounded_explain_shape_never_exceeds_the_hard_output_limit() {
 
 #[test]
 fn bounded_utf8_never_splits_a_scalar() {
-    assert_eq!(bounded_text("abc🦀", 5), "abc");
-    assert_eq!(bounded_bytes("🦀abc".as_bytes(), 4), "🦀");
+    assert_eq!(bounded_text("abc🦀", /*max_bytes*/ 5), "abc");
+    assert_eq!(bounded_bytes("🦀abc".as_bytes(), /*max_bytes*/ 4), "🦀");
 }
 
 #[test]

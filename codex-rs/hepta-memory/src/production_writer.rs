@@ -58,6 +58,28 @@ use crate::local_lease_outbox::legacy_dispatch_operation_digest;
 use crate::operation_claims;
 use crate::operation_claims::DurableDispatchClaim;
 
+#[path = "memory_cell_invocation.rs"]
+mod memory_cell_invocation;
+#[path = "memory_cell_source.rs"]
+mod memory_cell_source;
+#[path = "memory_cell_types.rs"]
+mod memory_cell_types;
+pub use memory_cell_invocation::MemoryCellAdmissionV1;
+pub use memory_cell_invocation::MemoryCellUseReceiptV1;
+pub use memory_cell_types::MemoryCellDocumentV1;
+pub use memory_cell_types::MemoryCellKeyV1;
+pub use memory_cell_types::MemoryCellQueryV1;
+pub use memory_cell_types::MemoryCellRoleV1;
+pub use memory_cell_types::MemoryCellSourceBindingV1;
+pub use memory_cell_types::MemoryCellSourceClaimV1;
+pub use memory_cell_types::MemoryCellSourceError;
+#[cfg(test)]
+#[path = "memory_cell_test_support.rs"]
+mod memory_cell_test_support;
+#[cfg(test)]
+#[path = "memory_cell_tests.rs"]
+mod memory_cell_tests;
+
 #[path = "production_cognitive_readback.rs"]
 mod cognitive_readback;
 pub use cognitive_readback::ProductionCognitiveCommitAcknowledgementV1;
@@ -1649,8 +1671,12 @@ impl ProductionCognitiveMutation for ProductionCognitiveMutationCapability {
     ) -> ProductionCognitiveMutationFuture<'a> {
         Box::pin(async move {
             self.writer.verify_current_authority().await?;
-            let prepared =
-                self.prepare_semantic_mutation("remember", source, None, &(draft, facts))?;
+            let prepared = self.prepare_semantic_mutation(
+                "remember",
+                source,
+                /*expected_predecessor_revision*/ None,
+                &(draft, facts),
+            )?;
             let mut transaction = self
                 .writer
                 .store()
@@ -2629,8 +2655,8 @@ mod tests {
         ProductionAuthorityLease::from_verified_parts(
             agent,
             Sha256Digest::for_bytes(b"signed-grant"),
-            9,
-            4,
+            /*authority_epoch*/ 9,
+            /*owner_epoch*/ 4,
             now_unix_seconds().unwrap() + 3_600,
             ProductionAuthorityToken::from_verified_bytes(b"opaque-supervisor-token".to_vec())
                 .unwrap(),
@@ -2738,9 +2764,15 @@ mod tests {
         let lease_id = "production:h4:semantic-capability";
 
         let legacy = Arc::new(
-            ProductionDurableWriter::open(store.clone(), auth.clone(), &AllowVerifier, lease_id, 1)
-                .await
-                .unwrap(),
+            ProductionDurableWriter::open(
+                store.clone(),
+                auth.clone(),
+                &AllowVerifier,
+                lease_id,
+                /*generation*/ 1,
+            )
+            .await
+            .unwrap(),
         );
         assert!(matches!(
             legacy.cognitive_mutation_capability(),
@@ -2755,7 +2787,7 @@ mod tests {
                 auth,
                 live_verifier,
                 lease_id,
-                1,
+                /*generation*/ 1,
             )
             .await
             .unwrap(),
@@ -2782,7 +2814,7 @@ mod tests {
                 auth,
                 verifier,
                 "production:h4:post-open-revoke",
-                1,
+                /*generation*/ 1,
             )
             .await
             .unwrap(),
@@ -2837,7 +2869,7 @@ mod tests {
                 auth.clone(),
                 Arc::clone(&verifier),
                 lease_id,
-                1,
+                /*generation*/ 1,
             )
             .await
             .unwrap(),
@@ -2897,7 +2929,7 @@ mod tests {
                 auth,
                 verifier,
                 lease_id,
-                1,
+                /*generation*/ 1,
             )
             .await
             .unwrap(),
@@ -2936,7 +2968,7 @@ mod tests {
             auth.clone(),
             &DenyVerifier,
             "production:h4:test",
-            1,
+            /*generation*/ 1,
         )
         .await
         .unwrap_err();
@@ -2945,10 +2977,15 @@ mod tests {
             ProductionWriterError::AuthorityRejected(_)
         ));
 
-        let writer =
-            ProductionDurableWriter::open(store, auth, &AllowVerifier, "production:h4:test", 1)
-                .await
-                .unwrap();
+        let writer = ProductionDurableWriter::open(
+            store,
+            auth,
+            &AllowVerifier,
+            "production:h4:test",
+            /*generation*/ 1,
+        )
+        .await
+        .unwrap();
         let queued = writer
             .admit("occurrence:1", "memory.write", "{\"x\":1}")
             .await
@@ -2973,10 +3010,15 @@ mod tests {
         let store = store(&temp).await;
         let owner = store.owner_agent_id().clone();
         let auth = authority(owner);
-        let writer =
-            ProductionDurableWriter::open(store, auth, &AllowVerifier, "production:h4:unknown", 1)
-                .await
-                .unwrap();
+        let writer = ProductionDurableWriter::open(
+            store,
+            auth,
+            &AllowVerifier,
+            "production:h4:unknown",
+            /*generation*/ 1,
+        )
+        .await
+        .unwrap();
         let queued = writer
             .admit("occurrence:unknown", "memory.write", "payload")
             .await
@@ -3014,7 +3056,7 @@ mod tests {
             auth,
             &AllowVerifier,
             "production:h4:recovery-peer",
-            1,
+            /*generation*/ 1,
         )
         .await
         .unwrap();
@@ -3075,7 +3117,7 @@ mod tests {
             auth,
             &AllowVerifier,
             "production:h4:receipt-binding",
-            1,
+            /*generation*/ 1,
         )
         .await
         .unwrap();
@@ -3115,7 +3157,7 @@ mod tests {
             auth,
             &AllowVerifier,
             "production:h4:claim-binding",
-            1,
+            /*generation*/ 1,
         )
         .await
         .unwrap();
@@ -3187,7 +3229,7 @@ mod tests {
             auth.clone(),
             &AllowVerifier,
             "production:h4:restart",
-            1,
+            /*generation*/ 1,
         )
         .await
         .unwrap();
@@ -3196,10 +3238,15 @@ mod tests {
             .await
             .unwrap();
         drop(writer);
-        let reopened =
-            ProductionDurableWriter::open(store, auth, &AllowVerifier, "production:h4:restart", 1)
-                .await
-                .unwrap();
+        let reopened = ProductionDurableWriter::open(
+            store,
+            auth,
+            &AllowVerifier,
+            "production:h4:restart",
+            /*generation*/ 1,
+        )
+        .await
+        .unwrap();
         let replay = reopened
             .admit("occurrence:restart", "memory.write", "payload")
             .await
@@ -3216,10 +3263,15 @@ mod tests {
         let owner = store.owner_agent_id().clone();
         let auth = authority(owner);
         let lease_id = "production:h4:single-writer";
-        let first =
-            ProductionDurableWriter::open(store.clone(), auth.clone(), &AllowVerifier, lease_id, 1)
-                .await
-                .unwrap();
+        let first = ProductionDurableWriter::open(
+            store.clone(),
+            auth.clone(),
+            &AllowVerifier,
+            lease_id,
+            /*generation*/ 1,
+        )
+        .await
+        .unwrap();
         first
             .admit("occurrence:single-writer", "memory.write", "payload")
             .await
@@ -3244,9 +3296,14 @@ mod tests {
         .await
         .unwrap();
         assert!(store.is_same_local_store(&second_store));
-        let second =
-            ProductionDurableWriter::open(second_store, auth.clone(), &AllowVerifier, lease_id, 1)
-                .await;
+        let second = ProductionDurableWriter::open(
+            second_store,
+            auth.clone(),
+            &AllowVerifier,
+            lease_id,
+            /*generation*/ 1,
+        )
+        .await;
         assert!(matches!(second, Err(ProductionWriterError::WriterBusy)));
         let head = store.inspect_local_lease_head(lease_id).await.unwrap();
         assert_eq!(head.disposition, LocalLeaseHeadDisposition::Active);
@@ -3255,9 +3312,15 @@ mod tests {
         // A normal close releases the OS lock, while the append-only lease
         // remains replayable for the next owner handle.
         drop(first);
-        let reopened = ProductionDurableWriter::open(store, auth, &AllowVerifier, lease_id, 1)
-            .await
-            .unwrap();
+        let reopened = ProductionDurableWriter::open(
+            store,
+            auth,
+            &AllowVerifier,
+            lease_id,
+            /*generation*/ 1,
+        )
+        .await
+        .unwrap();
         let replay = reopened
             .admit("occurrence:single-writer", "memory.write", "payload")
             .await
@@ -3276,7 +3339,7 @@ mod tests {
             auth.clone(),
             &AllowVerifier,
             "production:h4:dispatch-crash",
-            1,
+            /*generation*/ 1,
         )
         .await
         .unwrap();
@@ -3305,7 +3368,7 @@ mod tests {
             auth,
             &AllowVerifier,
             "production:h4:dispatch-crash",
-            1,
+            /*generation*/ 1,
         )
         .await
         .unwrap();
@@ -3333,7 +3396,7 @@ mod tests {
             auth,
             &AllowVerifier,
             "production:h4:dispatch-race",
-            1,
+            /*generation*/ 1,
         )
         .await
         .unwrap();
@@ -3382,7 +3445,7 @@ mod tests {
             original.clone(),
             &AllowVerifier,
             "production:h4:grant-binding",
-            1,
+            /*generation*/ 1,
         )
         .await
         .unwrap();
@@ -3409,7 +3472,7 @@ mod tests {
             rebound,
             &AllowVerifier,
             "production:h4:grant-binding",
-            1,
+            /*generation*/ 1,
         )
         .await;
         assert!(matches!(result, Err(ProductionWriterError::StaleReceipt)));
@@ -3432,8 +3495,8 @@ mod tests {
         let expired = ProductionAuthorityLease::from_verified_parts(
             owner.clone(),
             Sha256Digest::for_bytes(b"expired-grant"),
-            9,
-            4,
+            /*authority_epoch*/ 9,
+            /*owner_epoch*/ 4,
             now_unix_seconds().unwrap().saturating_sub(1),
             ProductionAuthorityToken::from_verified_bytes(b"expired-token".to_vec()).unwrap(),
         )
@@ -3443,7 +3506,7 @@ mod tests {
             expired,
             &AllowVerifier,
             "production:h4:expired-open",
-            1,
+            /*generation*/ 1,
         )
         .await;
         assert!(matches!(
@@ -3467,7 +3530,7 @@ mod tests {
             original.clone(),
             &AllowVerifier,
             lease_id,
-            1,
+            /*generation*/ 1,
         )
         .await
         .unwrap();
@@ -3489,9 +3552,14 @@ mod tests {
                 .unwrap(),
         )
         .unwrap();
-        let rebound_result =
-            ProductionDurableWriter::open(store.clone(), rebound, &AllowVerifier, lease_id, 1)
-                .await;
+        let rebound_result = ProductionDurableWriter::open(
+            store.clone(),
+            rebound,
+            &AllowVerifier,
+            lease_id,
+            /*generation*/ 1,
+        )
+        .await;
         assert!(matches!(
             rebound_result,
             Err(ProductionWriterError::StaleReceipt)
@@ -3561,14 +3629,20 @@ mod takeover_regression_tests {
         let store = test_store(&temp).await;
         let owner = store.owner_agent_id().clone();
         let old_expiry = now_unix_seconds().expect("clock") + 2;
-        let old_authority =
-            authority_for(owner.clone(), b"grant-old", 9, 40, old_expiry, b"token-old");
+        let old_authority = authority_for(
+            owner.clone(),
+            b"grant-old",
+            /*authority_epoch*/ 9,
+            /*owner_epoch*/ 40,
+            old_expiry,
+            b"token-old",
+        );
         let old = ProductionDurableWriter::open(
             store.clone(),
             old_authority,
             &TakeoverAllowVerifier,
             "production:h4:takeover",
-            1,
+            /*generation*/ 1,
         )
         .await
         .expect("old writer");
@@ -3585,8 +3659,8 @@ mod takeover_regression_tests {
         let new_authority = authority_for(
             owner,
             b"grant-new",
-            9,
-            41,
+            /*authority_epoch*/ 9,
+            /*owner_epoch*/ 41,
             now_unix_seconds().expect("clock") + 3_600,
             b"token-new",
         );
@@ -3595,7 +3669,7 @@ mod takeover_regression_tests {
             new_authority,
             &TakeoverAllowVerifier,
             "production:h4:takeover",
-            2,
+            /*generation*/ 2,
         )
         .await
         .expect("successor writer");
@@ -3713,8 +3787,8 @@ mod final_use_dispatch_tests {
             StableId::new(destination)?,
             Digest32::of_bytes(payload.as_bytes()),
             Digest32::of_bytes(b"scope:production-test"),
-            codex_hepta_types::Generation::new(1)?,
-            None,
+            codex_hepta_types::Generation::new(/*value*/ 1)?,
+            /*expected_predecessor*/ None,
         )?)
     }
 
@@ -3722,8 +3796,8 @@ mod final_use_dispatch_tests {
         Ok(ProductionAuthorityLease::from_verified_parts(
             owner,
             Sha256Digest::for_bytes(b"production-grant"),
-            31,
-            41,
+            /*authority_epoch*/ 31,
+            /*owner_epoch*/ 41,
             now_unix_seconds()? + 3_600,
             ProductionAuthorityToken::from_verified_bytes(b"production-token".to_vec())?,
         )?)
@@ -3812,7 +3886,7 @@ mod final_use_dispatch_tests {
             production_authority(owner.clone())?,
             &FinalUseVerifier,
             "production:h4:reconcile-fairness",
-            1,
+            /*generation*/ 1,
         )
         .await?;
 
@@ -3852,9 +3926,9 @@ mod final_use_dispatch_tests {
             assert_eq!(outcome.state, LocalOutcomeState::Indeterminate);
         }
 
-        assert_eq!(dispatcher.reconcile(&writer, 1).await?, 0);
-        assert_eq!(dispatcher.clone().reconcile(&writer, 1).await?, 0);
-        assert_eq!(dispatcher.reconcile(&writer, 3).await?, 0);
+        assert_eq!(dispatcher.reconcile(&writer, /*limit*/ 1).await?, 0);
+        assert_eq!(dispatcher.clone().reconcile(&writer, /*limit*/ 1).await?, 0);
+        assert_eq!(dispatcher.reconcile(&writer, /*limit*/ 3).await?, 0);
 
         let observed = target
             .observed
@@ -3888,7 +3962,7 @@ mod final_use_dispatch_tests {
             production_authority(owner.clone())?,
             &FinalUseVerifier,
             "production:h4:final-use",
-            1,
+            /*generation*/ 1,
         )
         .await
         .expect("writer");
@@ -4010,7 +4084,7 @@ mod final_use_dispatch_tests {
             production_authority(owner.clone())?,
             &FinalUseVerifier,
             "production:h4:claim-lease",
-            1,
+            /*generation*/ 1,
         )
         .await
         .expect("writer");
@@ -4030,17 +4104,17 @@ mod final_use_dispatch_tests {
             .expect("queued");
 
         let first = writer
-            .claim_dispatch_lease(&queued, 1_000)
+            .claim_dispatch_lease(&queued, /*lease_duration_ms*/ 1_000)
             .await
             .expect("first claim");
         let replay = writer
-            .claim_dispatch_lease(&queued, 1_000)
+            .claim_dispatch_lease(&queued, /*lease_duration_ms*/ 1_000)
             .await
             .expect("same-owner claim replay");
         assert_eq!(replay, first);
 
         let renewed = writer
-            .renew_dispatch_claim(&first, 2_000)
+            .renew_dispatch_claim(&first, /*lease_duration_ms*/ 2_000)
             .await
             .expect("renewed claim");
         assert_eq!(renewed.attempt, 1);
@@ -4060,7 +4134,7 @@ mod final_use_dispatch_tests {
             production_authority(owner.clone())?,
             &FinalUseVerifier,
             "production:h4:queued-handoff",
-            1,
+            /*generation*/ 1,
         )
         .await
         .expect("old writer");
@@ -4080,7 +4154,7 @@ mod final_use_dispatch_tests {
             .expect("queued");
         assert_eq!(queued.inherited_from_generation, None);
         let old_claim = old
-            .claim_dispatch_lease(&queued, 1)
+            .claim_dispatch_lease(&queued, /*lease_duration_ms*/ 1)
             .await
             .expect("old generation claim");
         assert_eq!(old_claim.attempt, 1);
@@ -4095,8 +4169,8 @@ mod final_use_dispatch_tests {
         let next_authority = ProductionAuthorityLease::from_verified_parts(
             owner.clone(),
             Sha256Digest::for_bytes(b"production-grant-next"),
-            31,
-            42,
+            /*authority_epoch*/ 31,
+            /*owner_epoch*/ 42,
             now_unix_seconds()? + 7_200,
             ProductionAuthorityToken::from_verified_bytes(b"production-token-next".to_vec())
                 .expect("token"),
@@ -4107,7 +4181,7 @@ mod final_use_dispatch_tests {
             next_authority,
             &FinalUseVerifier,
             "production:h4:queued-handoff",
-            2,
+            /*generation*/ 2,
         )
         .await
         .expect("successor writer");

@@ -40,7 +40,7 @@ async fn cold_history_preserves_outcome_ack_without_claiming_relation_admission(
     let physical = response::mount_response(&server, "durable-history-scope").await;
     let host = host::DriverHost::start(&server.uri()).await?;
     let journal = host.root.path().join("history-scope.journal");
-    let mut control = DurableInferenceControl::open(&journal, 8)?;
+    let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 8)?;
     let observer =
         observer::Observer::new(Arc::clone(&host.signing), observer::ObserverMode::Censored);
     let directory = host.root.path().join("history-observer");
@@ -148,7 +148,7 @@ async fn cold_history_preserves_outcome_ack_without_claiming_relation_admission(
         client,
         Duration::from_secs(5),
     )?;
-    let mut control = DurableInferenceControl::open(&journal, 8)?;
+    let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 8)?;
     // The deliberately narrow variant preserves the true historical Outcome
     // receipt. It cannot be mistaken for KnownCommit from capture admission.
     let NativeDurableCaptureV1::HistoricalOutcomeReceipt {

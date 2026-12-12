@@ -156,7 +156,7 @@ mod tests {
             config
                 .retry_delay_after_error(
                     &codex_client::TransportError::Network("offline".to_string()),
-                    0,
+                    /*attempt*/ 0,
                 )
                 .is_some()
         );
@@ -164,7 +164,7 @@ mod tests {
             config
                 .retry_delay_after_error(
                     &codex_client::TransportError::Network("offline".to_string()),
-                    1,
+                    /*attempt*/ 1,
                 )
                 .is_none()
         );
@@ -172,7 +172,7 @@ mod tests {
             config
                 .retry_delay_after_error(
                     &codex_client::TransportError::Build("invalid request".to_string()),
-                    0,
+                    /*attempt*/ 0,
                 )
                 .is_none()
         );
@@ -183,7 +183,7 @@ mod tests {
         };
         assert!(
             no_transport_retry
-                .retry_delay_after_error(&codex_client::TransportError::Timeout, 0)
+                .retry_delay_after_error(&codex_client::TransportError::Timeout, /*attempt*/ 0)
                 .is_none()
         );
     }

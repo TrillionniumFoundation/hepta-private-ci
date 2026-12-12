@@ -1,0 +1,87 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "just",
+        "--version"
+      ],
+      "child_cpu_seconds": 0.0013110000000000344,
+      "exit_code": 0,
+      "name": "just-version",
+      "wall_seconds": 0.00148465500000583
+    },
+    {
+      "argv": [
+        "bazel",
+        "--version"
+      ],
+      "child_cpu_seconds": 0.24755000000000008,
+      "exit_code": 0,
+      "name": "bazel-version",
+      "wall_seconds": 0.5391980559999965
+    },
+    {
+      "argv": [
+        "just",
+        "fmt",
+        "--check",
+        "--base",
+        "a468dec1a7b91e39c82b82f989c292853ce87294"
+      ],
+      "child_cpu_seconds": 1.0894059999999999,
+      "exit_code": 0,
+      "name": "source-fmt",
+      "wall_seconds": 1.5192068059999997
+    },
+    {
+      "argv": [
+        "just",
+        "bazel-lock-update"
+      ],
+      "child_cpu_seconds": 0.621424,
+      "exit_code": 0,
+      "name": "bazel-lock-update",
+      "wall_seconds": 21.898186569000003
+    },
+    {
+      "argv": [
+        "just",
+        "bazel-lock-check"
+      ],
+      "child_cpu_seconds": 0.6891860000000003,
+      "exit_code": 0,
+      "name": "bazel-lock-check",
+      "wall_seconds": 15.279387194000009
+    },
+    {
+      "argv": [
+        "bazel",
+        "query",
+        "//codex-rs/hepta-agentd:hepta-dev-memory-owner",
+        "--output=label"
+      ],
+      "child_cpu_seconds": 0.02296100000000012,
+      "exit_code": 0,
+      "name": "new-binary-query",
+      "wall_seconds": 4.014784461000005
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "child_cpu_seconds": 0.032626000000000266,
+      "exit_code": 0,
+      "name": "diff-check",
+      "wall_seconds": 0.015394591000003288
+    }
+  ],
+  "complete_wall_seconds": 43.795126053,
+  "cost_scope": "Child command CPU and wrapper wall only; checkout and tool setup excluded.",
+  "model_evaluation_run": false,
+  "native_tests_run": false,
+  "original_error": null,
+  "preservation_errors": [],
+  "status": "completed"
+}

@@ -120,7 +120,12 @@ fn config(read_only: bool) -> TestConfig {
         enabled: true,
         read_only,
         write_enabled: false,
-        limits: RecallLimits::new(64, 8, 4, 4, 128, 256, 100_000).expect("valid limits"),
+        limits: RecallLimits::new(
+            /*max_query_bytes*/ 64, /*max_candidates_scanned*/ 8,
+            /*max_items_per_source*/ 4, /*max_items*/ 4, /*max_item_tokens*/ 128,
+            /*max_total_tokens*/ 256, /*max_context_window_ppm*/ 100_000,
+        )
+        .expect("valid limits"),
     }
 }
 
@@ -132,15 +137,16 @@ fn extension(backend: Arc<FakeBackend>) -> TestExtension {
 }
 
 fn timestamp(seconds: i64) -> codex_utils_time::Timestamp {
-    codex_utils_time::Timestamp::from_timestamp(seconds, 0).expect("valid timestamp")
+    codex_utils_time::Timestamp::from_timestamp(seconds, /*nanoseconds*/ 0)
+        .expect("valid timestamp")
 }
 
 fn candidate(thread_id: &str, summary: &str) -> Stage1RecallCandidate {
     Stage1RecallCandidate {
         thread_id: ThreadId::try_from(thread_id).expect("valid thread id"),
-        source_updated_at: timestamp(10),
+        source_updated_at: timestamp(/*seconds*/ 10),
         rollout_summary: summary.to_string(),
-        generated_at: timestamp(20),
+        generated_at: timestamp(/*seconds*/ 20),
     }
 }
 
@@ -206,7 +212,7 @@ async fn observe(
     let fragments = TurnInputContributor::contribute(
         extension,
         input,
-        None,
+        /*extension_metrics*/ None,
         &session_store,
         thread_store,
         turn_store,
@@ -352,7 +358,7 @@ async fn resolved_write_authority_is_frozen_into_thread_state() {
     let backend = Arc::new(FakeBackend::new(FakeBackendResponse::Candidate(None)));
     let extension = extension(backend);
     let thread_store = seeded_thread_store();
-    let mut writable = config(true);
+    let mut writable = config(/*read_only*/ true);
     writable.write_enabled = true;
 
     start_thread(&extension, &writable, &thread_store).await;
@@ -372,7 +378,7 @@ async fn default_shadow_recall_is_same_thread_digest_only_and_never_attaches() {
     ))));
     let extension = extension(backend.clone());
     let thread_store = seeded_thread_store();
-    start_thread(&extension, &config(false), &thread_store).await;
+    start_thread(&extension, &config(/*read_only*/ false), &thread_store).await;
     let turn_store = ExtensionData::new(TURN_ID);
 
     observe(
@@ -415,7 +421,7 @@ async fn read_only_proposal_revalidates_source_and_binds_exact_physical_attempt(
     ))));
     let extension = extension(backend.clone());
     let thread_store = seeded_thread_store();
-    start_thread(&extension, &config(true), &thread_store).await;
+    start_thread(&extension, &config(/*read_only*/ true), &thread_store).await;
     let turn_store = ExtensionData::new(TURN_ID);
     observe(
         &extension,
@@ -495,7 +501,7 @@ async fn scope_drift_source_disable_and_backend_failure_never_attach() {
     ))));
     let extension = extension(backend.clone());
     let thread_store = seeded_thread_store();
-    start_thread(&extension, &config(true), &thread_store).await;
+    start_thread(&extension, &config(/*read_only*/ true), &thread_store).await;
     let turn_store = ExtensionData::new(TURN_ID);
     observe(
         &extension,
@@ -596,22 +602,33 @@ async fn disabled_or_missing_host_identity_never_queries_state() {
     let extension = extension(backend.clone());
 
     let disabled_store = seeded_thread_store();
-    let mut disabled = config(false);
+    let mut disabled = config(/*read_only*/ false);
     disabled.enabled = false;
     start_thread(&extension, &disabled, &disabled_store).await;
     assert!(disabled_store.get::<HeptaMemoryThreadState>().is_none());
 
     let missing_originator = ExtensionData::new(THREAD_ID);
-    start_thread(&extension, &config(false), &missing_originator).await;
+    start_thread(
+        &extension,
+        &config(/*read_only*/ false),
+        &missing_originator,
+    )
+    .await;
     assert!(missing_originator.get::<HeptaMemoryThreadState>().is_none());
 
     let empty_originator = ExtensionData::new(THREAD_ID);
     empty_originator.insert(ThreadOriginator(String::new()));
-    start_thread(&extension, &config(false), &empty_originator).await;
+    start_thread(&extension, &config(/*read_only*/ false), &empty_originator).await;
     assert!(empty_originator.get::<HeptaMemoryThreadState>().is_none());
 
     let empty_installation = seeded_thread_store();
-    start_thread_with_installation(&extension, &config(false), &empty_installation, "").await;
+    start_thread_with_installation(
+        &extension,
+        &config(/*read_only*/ false),
+        &empty_installation,
+        "",
+    )
+    .await;
     assert!(empty_installation.get::<HeptaMemoryThreadState>().is_none());
     assert_eq!(backend.calls.load(Ordering::SeqCst), 0);
 }
@@ -621,7 +638,7 @@ async fn invalid_turn_or_primary_environment_is_zero_query_zero_observation() {
     let backend = Arc::new(FakeBackend::new(FakeBackendResponse::Candidate(None)));
     let extension = extension(backend.clone());
     let thread_store = seeded_thread_store();
-    start_thread(&extension, &config(false), &thread_store).await;
+    start_thread(&extension, &config(/*read_only*/ false), &thread_store).await;
 
     let mut missing_primary = turn_input(TURN_ID, "rust");
     missing_primary.environments.clear();
@@ -651,7 +668,7 @@ async fn secret_query_is_digest_only_observed_without_querying_state() {
     ))));
     let extension = extension(backend.clone());
     let thread_store = seeded_thread_store();
-    start_thread(&extension, &config(false), &thread_store).await;
+    start_thread(&extension, &config(/*read_only*/ false), &thread_store).await;
     let turn_store = ExtensionData::new(TURN_ID);
 
     observe(
@@ -681,7 +698,7 @@ async fn secret_query_is_digest_only_observed_without_querying_state() {
 async fn missing_error_and_timeout_backends_are_typed_and_digest_only() {
     let missing = HeptaMemoryExtension::with_backend(
         resolve_test_config as fn(&TestConfig) -> Option<HeptaMemoryThreadConfig>,
-        None,
+        /*backend*/ None,
     );
     let error_backend = Arc::new(FakeBackend::new(FakeBackendResponse::Error));
     let error = extension(error_backend);
@@ -691,7 +708,7 @@ async fn missing_error_and_timeout_backends_are_typed_and_digest_only() {
         (&error, ShadowRecallTurnReason::BackendUnavailable),
     ] {
         let thread_store = seeded_thread_store();
-        start_thread(extension, &config(false), &thread_store).await;
+        start_thread(extension, &config(/*read_only*/ false), &thread_store).await;
         let turn_store = ExtensionData::new(TURN_ID);
         observe(
             extension,
@@ -711,7 +728,12 @@ async fn missing_error_and_timeout_backends_are_typed_and_digest_only() {
     let pending_backend = Arc::new(FakeBackend::new(FakeBackendResponse::Pending));
     let pending_extension = extension(pending_backend.clone());
     let thread_store = seeded_thread_store();
-    start_thread(&pending_extension, &config(false), &thread_store).await;
+    start_thread(
+        &pending_extension,
+        &config(/*read_only*/ false),
+        &thread_store,
+    )
+    .await;
     let turn_store = ExtensionData::new(TURN_ID);
     observe(
         &pending_extension,
@@ -732,7 +754,7 @@ async fn missing_error_and_timeout_backends_are_typed_and_digest_only() {
 #[tokio::test]
 async fn invalid_source_time_and_empty_candidate_fail_closed_without_attachment() {
     let mut backwards = candidate(THREAD_ID, "rust");
-    backwards.generated_at = timestamp(5);
+    backwards.generated_at = timestamp(/*seconds*/ 5);
     for (response, expected) in [
         (
             FakeBackendResponse::Candidate(Some(backwards)),
@@ -748,7 +770,7 @@ async fn invalid_source_time_and_empty_candidate_fail_closed_without_attachment(
         let backend = Arc::new(FakeBackend::new(response));
         let extension = extension(backend);
         let thread_store = seeded_thread_store();
-        start_thread(&extension, &config(true), &thread_store).await;
+        start_thread(&extension, &config(/*read_only*/ true), &thread_store).await;
         let turn_store = ExtensionData::new(TURN_ID);
         observe(
             &extension,
@@ -778,7 +800,7 @@ async fn cross_thread_candidate_is_rejected_before_any_prepared_attachment() {
     ))));
     let extension = extension(backend);
     let thread_store = seeded_thread_store();
-    start_thread(&extension, &config(true), &thread_store).await;
+    start_thread(&extension, &config(/*read_only*/ true), &thread_store).await;
     let turn_store = ExtensionData::new(TURN_ID);
 
     observe(
@@ -804,9 +826,12 @@ async fn cross_thread_candidate_is_rejected_before_any_prepared_attachment() {
 
 #[test]
 fn query_and_summary_limits_are_utf8_byte_bounds() {
-    assert_eq!(bounded_turn_query(&turn_input(TURN_ID, "ééé"), 5), None);
     assert_eq!(
-        bounded_turn_query(&turn_input(TURN_ID, "éé"), 4),
+        bounded_turn_query(&turn_input(TURN_ID, "ééé"), /*max_query_bytes*/ 5),
+        None
+    );
+    assert_eq!(
+        bounded_turn_query(&turn_input(TURN_ID, "éé"), /*max_query_bytes*/ 4),
         Some("éé".to_string())
     );
     assert_eq!(conservative_token_count("🦀"), 4);
@@ -855,10 +880,10 @@ fn install_registers_only_the_three_owned_contributor_seams() {
     let mut builder = ExtensionRegistryBuilder::<TestConfig>::new();
     let extension = install(
         &mut builder,
-        None,
+        /*state_db*/ None,
         codex_hepta_memory::CognitiveRuntime::Absent,
-        false,
-        None,
+        /*local_turn_lifecycle_enabled*/ false,
+        /*local_development_policy*/ None,
         resolve_test_config as fn(&TestConfig) -> Option<HeptaMemoryThreadConfig>,
     );
     let registry = builder.build();
@@ -881,9 +906,9 @@ fn local_turn_lifecycle_requires_explicit_enable_and_available_store() {
         let mut builder = ExtensionRegistryBuilder::<TestConfig>::new();
         let _extension = install(
             &mut builder,
-            None,
+            /*state_db*/ None,
             runtime,
-            true,
+            /*local_turn_lifecycle_enabled*/ true,
             Some(codex_hepta_memory::LocalDevelopmentLifecyclePolicy::qualification_only()),
             resolve_test_config as fn(&TestConfig) -> Option<HeptaMemoryThreadConfig>,
         );
@@ -907,9 +932,9 @@ async fn policy_gated_runtime_never_registers_legacy_turn_callback() {
     let mut builder = ExtensionRegistryBuilder::<TestConfig>::new();
     let _extension = install(
         &mut builder,
-        None,
+        /*state_db*/ None,
         codex_hepta_memory::CognitiveRuntime::Available(Arc::clone(&store)),
-        true,
+        /*local_turn_lifecycle_enabled*/ true,
         Some(codex_hepta_memory::LocalDevelopmentLifecyclePolicy::qualification_only()),
         resolve_test_config as fn(&TestConfig) -> Option<HeptaMemoryThreadConfig>,
     );
@@ -923,9 +948,9 @@ async fn policy_gated_runtime_never_registers_legacy_turn_callback() {
     let mut inert_builder = ExtensionRegistryBuilder::<TestConfig>::new();
     let _extension = install(
         &mut inert_builder,
-        None,
+        /*state_db*/ None,
         codex_hepta_memory::CognitiveRuntime::Available(store),
-        false,
+        /*local_turn_lifecycle_enabled*/ false,
         Some(codex_hepta_memory::LocalDevelopmentLifecyclePolicy::qualification_only()),
         resolve_test_config as fn(&TestConfig) -> Option<HeptaMemoryThreadConfig>,
     );

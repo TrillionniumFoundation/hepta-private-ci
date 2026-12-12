@@ -33,8 +33,8 @@ use crate::cognitive_test_support::workspace;
 #[tokio::test]
 async fn stores_are_per_agent_append_only_and_scope_fail_closed() {
     let temp = TempDir::new().expect("temp dir");
-    let first_agent = agent_id(1);
-    let second_agent = agent_id(2);
+    let first_agent = agent_id(/*suffix*/ 1);
+    let second_agent = agent_id(/*suffix*/ 2);
     let first = CognitiveStore::open(&layout(&temp, &first_agent))
         .await
         .expect("first store");
@@ -96,7 +96,7 @@ async fn stores_are_per_agent_append_only_and_scope_fail_closed() {
 #[tokio::test]
 async fn concurrent_source_identity_conflict_commits_exactly_one_payload() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(81);
+    let owner = agent_id(/*suffix*/ 81);
     let owner_layout = layout(&temp, &owner);
     let first = CognitiveStore::open(&owner_layout)
         .await
@@ -143,7 +143,7 @@ async fn concurrent_source_identity_conflict_commits_exactly_one_payload() {
 #[tokio::test]
 async fn source_acknowledgement_retry_survives_wal_reader_and_reopen() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(82);
+    let owner = agent_id(/*suffix*/ 82);
     let owner_layout = layout(&temp, &owner);
     let writer = CognitiveStore::open(&owner_layout).await.expect("writer");
     let access = CognitiveAccess::agent_private(owner);
@@ -189,7 +189,7 @@ async fn source_acknowledgement_retry_survives_wal_reader_and_reopen() {
 #[tokio::test]
 async fn competing_memory_corrections_rollback_the_losing_source() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(83);
+    let owner = agent_id(/*suffix*/ 83);
     let first = seeded_projection_store(&temp, &owner).await;
     let second = CognitiveStore::open(&layout(&temp, &owner))
         .await
@@ -226,7 +226,7 @@ async fn competing_memory_corrections_rollback_the_losing_source() {
         first.correct_with_kg(
             &access,
             &memory_id,
-            1,
+            /*expected_revision*/ 1,
             &first_source,
             &first_revision,
             &facts
@@ -234,7 +234,7 @@ async fn competing_memory_corrections_rollback_the_losing_source() {
         second.correct_with_kg(
             &access,
             &memory_id,
-            1,
+            /*expected_revision*/ 1,
             &second_source,
             &second_revision,
             &facts
@@ -266,7 +266,7 @@ async fn competing_memory_corrections_rollback_the_losing_source() {
 #[tokio::test]
 async fn projection_failure_rolls_back_source_memory_and_facts_before_reopen() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(84);
+    let owner = agent_id(/*suffix*/ 84);
     let owner_layout = layout(&temp, &owner);
     let store = seeded_projection_store(&temp, &owner).await;
     let access = CognitiveAccess::agent_private(owner);
@@ -382,7 +382,7 @@ async fn kg_projection_crash_child() {
         .correct_with_kg(
             &access,
             &memory_id,
-            1,
+            /*expected_revision*/ 1,
             &source(
                 CognitiveScope::AgentPrivate,
                 "kg-crash-window-correction",
@@ -482,7 +482,7 @@ async fn qualification_kg_projection_crash_windows_restore_exact_predecessor() {
 #[tokio::test]
 async fn h7_trajectory_schema_is_bound_and_append_only() {
     let temp = TempDir::new().expect("H7 trajectory temp dir");
-    let owner = agent_id(3);
+    let owner = agent_id(/*suffix*/ 3);
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("H7 trajectory store");
@@ -654,8 +654,8 @@ fn expect_corrupt_with(error: CognitiveStoreError, needle: &str) {
 #[tokio::test]
 async fn reopen_rejects_foreign_owned_rows_inside_agent_local_store() {
     let temp = TempDir::new().expect("foreign-owner temp dir");
-    let owner = agent_id(79);
-    let foreign_owner = agent_id(80);
+    let owner = agent_id(/*suffix*/ 79);
+    let foreign_owner = agent_id(/*suffix*/ 80);
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("owner store");
@@ -688,7 +688,7 @@ async fn reopen_rejects_foreign_owned_rows_inside_agent_local_store() {
 #[tokio::test]
 async fn reopen_recomputes_current_projection_digests_and_exact_fts_rows() {
     let input_temp = TempDir::new().expect("input temp dir");
-    let input_owner = agent_id(81);
+    let input_owner = agent_id(/*suffix*/ 81);
     let input_store = seeded_projection_store(&input_temp, &input_owner).await;
     let mut input_connection = input_store
         .pool
@@ -728,7 +728,7 @@ async fn reopen_recomputes_current_projection_digests_and_exact_fts_rows() {
     expect_corrupt_with(input_error, "input-head digest");
 
     let output_temp = TempDir::new().expect("output temp dir");
-    let output_owner = agent_id(82);
+    let output_owner = agent_id(/*suffix*/ 82);
     let output_store = seeded_projection_store(&output_temp, &output_owner).await;
     let mut output_connection = output_store
         .pool
@@ -768,7 +768,7 @@ async fn reopen_recomputes_current_projection_digests_and_exact_fts_rows() {
     expect_corrupt_with(output_error, "output digest");
 
     let fts_temp = TempDir::new().expect("FTS temp dir");
-    let fts_owner = agent_id(83);
+    let fts_owner = agent_id(/*suffix*/ 83);
     let fts_store = seeded_projection_store(&fts_temp, &fts_owner).await;
     sqlx::query("UPDATE kg_revision_entity_fts SET label = label || ' tampered'")
         .execute(&fts_store.pool)
@@ -786,7 +786,7 @@ async fn reopen_recomputes_current_projection_digests_and_exact_fts_rows() {
 #[tokio::test]
 async fn reopen_rejects_canonical_generation_and_publication_digest_tamper() {
     let generation_temp = TempDir::new().expect("generation semantics temp dir");
-    let generation_owner = agent_id(86);
+    let generation_owner = agent_id(/*suffix*/ 86);
     let generation_store = seeded_projection_store(&generation_temp, &generation_owner).await;
     let mut generation_connection = generation_store
         .pool
@@ -828,7 +828,7 @@ async fn reopen_rejects_canonical_generation_and_publication_digest_tamper() {
     expect_corrupt_with(generation_error, "canonical V2 semantics");
 
     let publication_temp = TempDir::new().expect("publication semantics temp dir");
-    let publication_owner = agent_id(87);
+    let publication_owner = agent_id(/*suffix*/ 87);
     let publication_store = seeded_projection_store(&publication_temp, &publication_owner).await;
     let mut publication_connection = publication_store
         .pool
@@ -873,7 +873,7 @@ async fn reopen_rejects_canonical_generation_and_publication_digest_tamper() {
 #[tokio::test]
 async fn reopen_rejects_0008_migration_checksum_drift_without_repair() {
     let temp = TempDir::new().expect("migration checksum temp dir");
-    let owner = agent_id(85);
+    let owner = agent_id(/*suffix*/ 85);
     let agent_layout = layout(&temp, &owner);
     let store = CognitiveStore::open(&agent_layout)
         .await
@@ -917,7 +917,7 @@ async fn reopen_rejects_0008_migration_checksum_drift_without_repair() {
 #[tokio::test]
 async fn v2_fixture_migrates_forward_preserving_memory_and_revoking_legacy_projection() {
     let temp = TempDir::new().expect("migration temp dir");
-    let owner = agent_id(84);
+    let owner = agent_id(/*suffix*/ 84);
     let agent_layout = layout(&temp, &owner);
     let pool = crate::cognitive_store::open_v2_test_pool(&agent_layout)
         .await

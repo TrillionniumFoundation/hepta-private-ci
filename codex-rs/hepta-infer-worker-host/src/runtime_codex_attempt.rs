@@ -278,7 +278,7 @@ mod tests {
             .unwrap()
             .prepare_durable(dispatch)
             .unwrap()
-            .commit_owner(7, dispatch)
+            .commit_owner(/*owner_revision*/ 7, dispatch)
             .unwrap();
         assert!(!attempt.effect_may_have_happened());
         let entered = attempt.enter_effect();
@@ -304,7 +304,7 @@ mod tests {
             .prepare_durable(Digest32::of_bytes(b"dispatch-a"))
             .unwrap();
         assert_eq!(
-            attempt.commit_owner(2, Digest32::of_bytes(b"dispatch-b")),
+            attempt.commit_owner(/*owner_revision*/ 2, Digest32::of_bytes(b"dispatch-b")),
             Err(AttemptError::OwnerDispatchMismatch)
         );
     }
@@ -321,7 +321,7 @@ mod tests {
             .unwrap()
             .prepare_durable(dispatch)
             .unwrap()
-            .commit_owner(2, dispatch)
+            .commit_owner(/*owner_revision*/ 2, dispatch)
             .unwrap()
             .abort_before_effect(Digest32::of_bytes(b"cancelled"))
             .unwrap();
@@ -340,7 +340,7 @@ mod tests {
             .unwrap()
             .prepare_durable(dispatch)
             .unwrap()
-            .commit_owner(2, dispatch)
+            .commit_owner(/*owner_revision*/ 2, dispatch)
             .unwrap()
             .enter_effect()
             .quarantine(Digest32::of_bytes(b"transport-unknown"))

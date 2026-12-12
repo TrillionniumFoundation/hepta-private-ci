@@ -67,7 +67,7 @@ impl PublicationFixture {
         let trust = ArtifactOwnerTrustV1 {
             registry_id: id("learning-artifacts"),
             withdrawal_scope_digest: scope,
-            minimum_registry_generation: Generation::new(1).fixture(),
+            minimum_registry_generation: Generation::new(/*value*/ 1).fixture(),
             genesis_predecessor_head_digest: Digest32::ZERO,
             minimum_authority_epoch: 1,
             writer_signers: vec![signer.clone()],
@@ -140,7 +140,7 @@ impl PublicationFixture {
                 created_at: 50,
                 expires_at: 500,
             },
-            50,
+            /*now*/ 50,
         )
         .fixture();
         let predecessor = owner.registry().snapshot().head_digest;
@@ -151,7 +151,7 @@ impl PublicationFixture {
             owner.withdrawal_registry(),
             owner.registry(),
             predecessor,
-            50,
+            /*now*/ 50,
         )
         .fixture();
         // Independent head authority computes the existing documented registry
@@ -183,7 +183,7 @@ impl PublicationFixture {
             binding: self.config.storage_binding,
             witness: RegistryHeadWitnessV1 {
                 registry_id: self.config.trust.registry_id.clone(),
-                generation: Generation::new(1).fixture(),
+                generation: Generation::new(/*value*/ 1).fixture(),
                 head_digest: staged.snapshot().head_digest,
                 predecessor_head_digest: predecessor,
                 authority_epoch: 1,
@@ -210,7 +210,7 @@ impl PublicationFixture {
         owner: &LearningArtifactOwnerService,
         artifact: &TabularOperatorArtifactV1,
     ) -> (File, File) {
-        let view = owner.current_registry_view(50).fixture();
+        let view = owner.current_registry_view(/*now*/ 50).fixture();
         let receipt = view.receipt();
         let snapshot = self.directory.path().join("registries").join(format!(
             "{}-{}.snapshot",

@@ -63,7 +63,7 @@ impl FleetHarness {
         config.health_timeout = READY_TIMEOUT;
         config.drain_timeout = Duration::from_secs(2);
         config.stop_grace = Duration::from_secs(1);
-        let driver = UnixProcessDriver::new(256)?;
+        let driver = UnixProcessDriver::new(/*log_channel_capacity*/ 256)?;
         let (supervisor, recovery) =
             Supervisor::recover(registry.clone(), driver, config.clone(), Instant::now())?;
         ensure!(
@@ -110,7 +110,7 @@ impl FleetHarness {
         let manifest = AgentManifest::new(agent_id.clone(), binding, resources)?;
         let record = self.registry.register(manifest)?;
         self.agent_ids.push(agent_id.clone());
-        let driver = UnixProcessDriver::new(256)?;
+        let driver = UnixProcessDriver::new(/*log_channel_capacity*/ 256)?;
         let (supervisor, recovery) = Supervisor::recover(
             self.registry.clone(),
             driver,

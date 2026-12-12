@@ -13,7 +13,7 @@ async fn expired_claim_reopens_for_original_readback_without_another_ready_activ
     let input = digest("original-observation");
     let old = fence();
     store
-        .register_circuit_definition_v2(&definition, /*now_ms*/ 100)
+        .register_circuit_definition_v2(&definition, /*registered_at_ms*/ 100)
         .await?;
     store
         .start_circuit_run_v2(
@@ -143,7 +143,7 @@ async fn recovery_refusals_preserve_run_and_activation() -> TestResult {
     let input = digest("original-input");
     let old = fence();
     store
-        .register_circuit_definition_v2(&definition, /*now_ms*/ 100)
+        .register_circuit_definition_v2(&definition, /*registered_at_ms*/ 100)
         .await?;
     store
         .start_circuit_run_v2(

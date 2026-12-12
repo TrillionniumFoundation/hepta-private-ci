@@ -219,7 +219,7 @@ async fn provider_policy_block_prevents_http_send() -> Result<()> {
         sse(vec![ev_response_created("resp-1"), ev_completed("resp-1")]),
     )
     .await;
-    let state = ProviderPolicyState::new(true, TestDecision::Block);
+    let state = ProviderPolicyState::new(/*active*/ true, TestDecision::Block);
     let test = test_codex()
         .with_extensions(extensions_with_policy(Arc::clone(&state)))
         .build(&server)
@@ -246,7 +246,7 @@ async fn provider_policy_completed_terminal_precedes_turn_completion() -> Result
         ]),
     )
     .await;
-    let state = ProviderPolicyState::new(true, TestDecision::Allow);
+    let state = ProviderPolicyState::new(/*active*/ true, TestDecision::Allow);
     let test = test_codex()
         .with_extensions(extensions_with_policy(Arc::clone(&state)))
         .build(&server)
@@ -256,7 +256,7 @@ async fn provider_policy_completed_terminal_precedes_turn_completion() -> Result
     tokio::pin!(submit);
     tokio::select! {
         result = &mut submit => panic!("turn completed before provider terminal entered: {result:?}"),
-        () = state.wait_for_terminal_count(1) => {}
+        () = state.wait_for_terminal_count(/*expected*/ 1) => {}
     }
 
     assert_eq!(state.begin_count.load(Ordering::SeqCst), 1);
@@ -289,7 +289,7 @@ async fn inactive_provider_policy_preserves_http_request_behavior() -> Result<()
         ]),
     )
     .await;
-    let state = ProviderPolicyState::new(false, TestDecision::Block);
+    let state = ProviderPolicyState::new(/*active*/ false, TestDecision::Block);
     let test = test_codex()
         .with_extensions(extensions_with_policy(Arc::clone(&state)))
         .build(&server)
@@ -317,7 +317,7 @@ async fn active_provider_policy_claims_every_http_transport_invocation() -> Resu
         .mount(&server)
         .await;
 
-    let state = ProviderPolicyState::new(true, TestDecision::Allow);
+    let state = ProviderPolicyState::new(/*active*/ true, TestDecision::Allow);
     state.terminal_release.add_permits(16);
     let test = test_codex()
         .with_config(|config| {
@@ -382,7 +382,7 @@ async fn active_provider_policy_governs_websocket_prewarm_and_turn() -> Result<(
         },
     ])
     .await;
-    let state = ProviderPolicyState::new(true, TestDecision::Allow);
+    let state = ProviderPolicyState::new(/*active*/ true, TestDecision::Allow);
     let mut builder = test_codex()
         .with_windows_cmd_shell()
         .with_config(|config| {
@@ -402,7 +402,7 @@ async fn active_provider_policy_governs_websocket_prewarm_and_turn() -> Result<(
     tokio::pin!(submit);
     tokio::select! {
         result = &mut submit => panic!("turn completed before prewarm terminal entered: {result:?}"),
-        () = state.wait_for_terminal_count(1) => {}
+        () = state.wait_for_terminal_count(/*expected*/ 1) => {}
     }
     assert_eq!(state.begin_count.load(Ordering::SeqCst), 1);
     assert_eq!(state.terminal_count.load(Ordering::SeqCst), 1);
@@ -418,7 +418,11 @@ async fn active_provider_policy_governs_websocket_prewarm_and_turn() -> Result<(
     );
 
     state.terminal_release.add_permits(1);
-    timeout(Duration::from_secs(5), state.wait_for_terminal_count(2)).await?;
+    timeout(
+        Duration::from_secs(5),
+        state.wait_for_terminal_count(/*expected*/ 2),
+    )
+    .await?;
     assert!(
         timeout(Duration::from_millis(50), &mut submit)
             .await
