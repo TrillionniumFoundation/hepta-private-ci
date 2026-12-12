@@ -3116,6 +3116,113 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn discovery_replay_uses_the_replacement_connection() {
+        async fn endpoint(
+            session_id: &str,
+        ) -> (
+            ExecServerClient,
+            tokio::io::Lines<BufReader<tokio::io::DuplexStream>>,
+            tokio::io::DuplexStream,
+        ) {
+            let (client_writer, server_reader) = duplex(1 << 16);
+            let (mut server_writer, client_reader) = duplex(1 << 16);
+            let mut lines = BufReader::new(server_reader).lines();
+            let (client, ()) = tokio::join!(
+                ExecServerClient::connect(
+                    JsonRpcConnection::from_stdio(client_reader, client_writer, session_id.into()),
+                    ExecServerClientConnectOptions::default(),
+                ),
+                async {
+                    let JSONRPCMessage::Request(initialize) = read_jsonrpc_line(&mut lines).await
+                    else {
+                        panic!("expected initialize request");
+                    };
+                    assert_eq!(initialize.method, INITIALIZE_METHOD);
+                    write_jsonrpc_line(
+                        &mut server_writer,
+                        JSONRPCMessage::Response(JSONRPCResponse {
+                            id: initialize.id,
+                            result: serde_json::to_value(InitializeResponse {
+                                session_id: session_id.to_owned(),
+                                environment_info: None,
+                            })
+                            .expect("initialize response should serialize"),
+                        }),
+                    )
+                    .await;
+                    let JSONRPCMessage::Notification(initialized) =
+                        read_jsonrpc_line(&mut lines).await
+                    else {
+                        panic!("expected initialized notification");
+                    };
+                    assert_eq!(initialized.method, INITIALIZED_METHOD);
+                },
+            );
+            (
+                client.expect("fixture should connect"),
+                lines,
+                server_writer,
+            )
+        }
+
+        let lazy = LazyRemoteExecServerClient::new(
+            ExecServerTransportParams::websocket_url(
+                "ws://127.0.0.1:0".to_owned(),
+                Duration::from_secs(1),
+            ),
+            HttpClientFactory::new(OutboundProxyPolicy::ReqwestDefault),
+        );
+        let environment =
+            crate::Environment::remote_with_client(lazy.clone(), /*local_runtime_paths*/ None);
+        let (stale, mut stale_reader, stale_writer) = endpoint("stale").await;
+        let (replacement, mut current_reader, mut current_writer) = endpoint("replacement").await;
+        *lazy.current_client.lock().expect("fixture client lock") = Some(stale);
+        let discovery = tokio::spawn(async move {
+            environment
+                .discover_capability_roots(crate::protocol::CapabilityRootsDiscoverParams {
+                    roots: Vec::new(),
+                })
+                .await
+        });
+
+        let JSONRPCMessage::Request(first) = read_jsonrpc_line(&mut stale_reader).await else {
+            panic!("expected first discovery request");
+        };
+        assert_eq!(
+            first.method,
+            crate::protocol::CAPABILITY_ROOTS_DISCOVER_METHOD
+        );
+        *lazy.current_client.lock().expect("fixture client lock") = Some(replacement);
+        drop(stale_writer);
+        drop(stale_reader);
+
+        let current = tokio::spawn(async move {
+            let JSONRPCMessage::Request(replay) = read_jsonrpc_line(&mut current_reader).await
+            else {
+                panic!("expected replay discovery request");
+            };
+            assert_eq!(replay.method, first.method);
+            assert_eq!(replay.params, first.params);
+            write_jsonrpc_line(
+                &mut current_writer,
+                JSONRPCMessage::Response(JSONRPCResponse {
+                    id: replay.id,
+                    result: serde_json::json!({"roots": []}),
+                }),
+            )
+            .await;
+        });
+
+        let result = timeout(Duration::from_secs(3), discovery)
+            .await
+            .expect("discovery should finish")
+            .expect("discovery task should not panic")
+            .expect("discovery should replay on the replacement");
+        assert!(result.roots.is_empty());
+        current.await.expect("replacement fixture should respond");
+    }
+
+    #[tokio::test]
     async fn wake_notifications_do_not_block_other_sessions() {
         let (client_stdin, server_reader) = duplex(1 << 20);
         let (mut server_writer, client_stdout) = duplex(1 << 20);
