@@ -26,9 +26,9 @@ jobs:
     # Hosted macOS runs the full suite with bounded native test parallelism.
     # Intel can exceed 90 minutes while running the unchanged full suite.
     # Allow the job to finish and upload its Bazel diagnostics.
-    # Linux and xcode retain main's cold-toolchain allowance.
-    # Preserve Intel and private cache-fallback budgets for the other hosts.
-    timeout-minutes: ${{ (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || matrix.os == 'macos-15-intel' && 150 || github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
+    # Private macOS cold builds need the full six-hour job window.
+    # Keep the original budgets for Linux and other repositories.
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && (matrix.os == 'xcode-27' || matrix.os == 'macos-15-intel') && 360 || (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || matrix.os == 'macos-15-intel' && 150 || github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -501,8 +501,8 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   clippy:
-    # Retain each platform's reviewed cold-build budget and the complete lint graph.
-    timeout-minutes: ${{ (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || matrix.os == 'windows-latest' && 90 || 60 }}
+    # Allow private macOS cold builds six hours; keep the complete lint graph.
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && matrix.os == 'xcode-27' && 360 || (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || matrix.os == 'windows-latest' && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -612,8 +612,8 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   verify-release-build:
-    # Retain each platform's reviewed cold-build budget and every release target.
-    timeout-minutes: ${{ (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || matrix.os == 'windows-latest' && 90 || 60 }}
+    # Allow private macOS cold builds six hours; keep every release target.
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && matrix.os == 'xcode-27' && 360 || (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || matrix.os == 'windows-latest' && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:
