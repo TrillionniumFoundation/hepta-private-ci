@@ -11,6 +11,7 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::StableId;
 
+use crate::ope::PropensityRatio;
 use crate::ope::scaled_ratio;
 use crate::push_id;
 
@@ -105,7 +106,7 @@ pub fn estimate_sequential(
     let mut decisions = BTreeSet::new();
     let mut clusters = BTreeSet::new();
     let mut estimates = Vec::with_capacity(ordered.len());
-    for trajectory in ordered {
+    for &trajectory in &ordered {
         if !identities.insert(&trajectory.trajectory_id) {
             return Err(SequentialError::DuplicateIdentity);
         }
@@ -134,7 +135,23 @@ pub fn estimate_sequential(
             return insufficient(SequentialEvidenceGap::DepthSupport);
         }
         let ess = scaled_ratio(sum * sum, squares).map_err(|_| SequentialError::Arithmetic)?;
-        if ess.floor < floor {
+        // A maximum floor must hold at every depth. Once all positive
+        // preceding products agree, the next products agree exactly if and
+        // only if the original ratios at this depth agree. No rounded weight
+        // or multi-step product is needed to prove the equality condition.
+        let matches_exact_ceiling = if floor == count * SCALE {
+            let reference = ordered
+                .first()
+                .and_then(|row| chosen_propensity(&row.steps[depth]));
+            ordered.iter().all(|row| {
+                reference
+                    .zip(chosen_propensity(&row.steps[depth]))
+                    .is_some_and(|(first, ratio)| ratio.same_positive_ratio(first))
+            })
+        } else {
+            true
+        };
+        if ess.floor < floor || !matches_exact_ceiling {
             return insufficient(SequentialEvidenceGap::DepthSupport);
         }
         depth_support.push(DepthSupport {
@@ -161,6 +178,15 @@ pub fn estimate_sequential(
         evidence_digest: Digest32::of_bytes(&bytes),
         authority: AuthorityPosture::DENY_ALL,
     })
+}
+
+fn chosen_propensity(step: &TrajectoryStep) -> Option<PropensityRatio> {
+    step.actions
+        .iter()
+        .find(|action| action.action_id == step.chosen_action)
+        .map(|action| {
+            PropensityRatio::new(action.evaluation_probability, action.behavior_probability)
+        })
 }
 
 fn estimate_trajectory<'a>(
