@@ -23,7 +23,7 @@ fn fixture(sequence: u64) -> (SigningKey, IssuerRegistration, SignedMessage) {
     let key = SigningKey::from_bytes(&[77; 32]);
     let issuer = IssuerRegistration {
         issuer_id: StableId::new("issuer:rollback").unwrap(),
-        key_epoch: Generation::new(7).unwrap(),
+        key_epoch: Generation::new(/*value*/ 7).unwrap(),
         verifying_key: key.verifying_key(),
         revoked: false,
     };
@@ -74,9 +74,9 @@ async fn initialize(store: &HeptaEvidenceStore, generation: u64) -> ReplayCheckp
 async fn every_replay_mutation_requires_exact_external_checkpoint_ack() {
     let temp = TempDir::new().unwrap();
     let store = HeptaEvidenceStore::open(&config(&temp)).await.unwrap();
-    let first = initialize(&store, 1).await;
+    let first = initialize(&store, /*generation*/ 1).await;
 
-    let (_, issuer, message) = fixture(1);
+    let (_, issuer, message) = fixture(/*sequence*/ 1);
     admit(&store, &issuer, &message).await.unwrap();
     let pending = store
         .pending_authbus_restore_checkpoint()
@@ -85,7 +85,7 @@ async fn every_replay_mutation_requires_exact_external_checkpoint_ack() {
         .expect("replay mutation must stage a checkpoint");
     assert_eq!(pending.generation, 2);
 
-    let (_, _, next) = fixture(2);
+    let (_, _, next) = fixture(/*sequence*/ 2);
     assert!(matches!(
         admit(&store, &issuer, &next).await,
         Err(AuthBusAdmissionError::Authentication(
@@ -117,7 +117,7 @@ async fn external_checkpoint_detects_real_old_database_restore() {
     let backup = temp.path().join("authbus-old-backup.sqlite");
 
     let store = HeptaEvidenceStore::open(&sqlite).await.unwrap();
-    initialize(&store, 1).await;
+    initialize(&store, /*generation*/ 1).await;
     sqlx::query("PRAGMA wal_checkpoint(TRUNCATE)")
         .execute(&store.pool)
         .await
@@ -126,7 +126,7 @@ async fn external_checkpoint_detects_real_old_database_restore() {
     std::fs::copy(&database, &backup).unwrap();
 
     let current = HeptaEvidenceStore::open(&sqlite).await.unwrap();
-    let (_, issuer, message) = fixture(1);
+    let (_, issuer, message) = fixture(/*sequence*/ 1);
     admit(&current, &issuer, &message).await.unwrap();
     let external = current
         .pending_authbus_restore_checkpoint()
@@ -134,7 +134,7 @@ async fn external_checkpoint_detects_real_old_database_restore() {
         .unwrap()
         .expect("new replay frontier");
     current
-        .advance_authbus_restore_checkpoint(1, external)
+        .advance_authbus_restore_checkpoint(/*expected_generation*/ 1, external)
         .await
         .unwrap();
     sqlx::query("PRAGMA wal_checkpoint(TRUNCATE)")
@@ -160,8 +160,8 @@ async fn external_checkpoint_detects_real_old_database_restore() {
 async fn issuer_retirement_proof_prunes_replay_rows_but_tombstone_prevents_resurrection() {
     let temp = TempDir::new().unwrap();
     let store = HeptaEvidenceStore::open(&config(&temp)).await.unwrap();
-    let mut external = initialize(&store, 1).await;
-    let (key, issuer, message) = fixture(1);
+    let mut external = initialize(&store, /*generation*/ 1).await;
+    let (key, issuer, message) = fixture(/*sequence*/ 1);
     admit(&store, &issuer, &message).await.unwrap();
     let pending = store
         .pending_authbus_restore_checkpoint()
@@ -191,7 +191,7 @@ async fn issuer_retirement_proof_prunes_replay_rows_but_tombstone_prevents_resur
         .await
         .unwrap();
 
-    let (_, stale_registration, replacement) = fixture(2);
+    let (_, stale_registration, replacement) = fixture(/*sequence*/ 2);
     assert!(matches!(
         admit(&store, &stale_registration, &replacement).await,
         Err(AuthBusAdmissionError::Authentication(Error::Revoked))

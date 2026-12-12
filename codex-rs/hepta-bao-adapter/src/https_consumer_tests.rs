@@ -138,7 +138,7 @@ fn grant(
 }
 
 fn body() -> String {
-    body_for(2, SECRET)
+    body_for(/*version*/ 2, SECRET)
 }
 
 fn body_for(version: u64, secret: &str) -> String {
@@ -147,7 +147,7 @@ fn body_for(version: u64, secret: &str) -> String {
 
 #[tokio::test]
 async fn real_tls_read_uses_headers_exact_version_and_secret_only_consumer() {
-    let (endpoint, ca, task) = server(200, body(), || async {}).await.unwrap();
+    let (endpoint, ca, task) = server(/*status*/ 200, body(), || async {}).await.unwrap();
     let client = BaoClient::new(
         &endpoint,
         ca.as_bytes(),
@@ -182,7 +182,9 @@ async fn real_tls_read_uses_headers_exact_version_and_secret_only_consumer() {
 
 #[tokio::test]
 async fn invalid_signature_and_provider_denial_do_not_release_secret() {
-    let (endpoint, ca, task) = server(403, "{}".into(), || async {}).await.unwrap();
+    let (endpoint, ca, task) = server(/*status*/ 403, "{}".into(), || async {})
+        .await
+        .unwrap();
     let client = BaoClient::new(
         &endpoint,
         ca.as_bytes(),
@@ -215,7 +217,7 @@ async fn invalid_signature_and_provider_denial_do_not_release_secret() {
 async fn revocation_during_network_wait_prevents_consumer_delivery() {
     let authority_slot = Arc::new(std::sync::Mutex::new(None::<FinalUseAuthority>));
     let update = Arc::clone(&authority_slot);
-    let (endpoint, ca, task) = server(200, body(), move || async move {
+    let (endpoint, ca, task) = server(/*status*/ 200, body(), move || async move {
         update
             .lock()
             .unwrap()
@@ -253,7 +255,7 @@ async fn revocation_during_network_wait_prevents_consumer_delivery() {
 
 #[tokio::test]
 async fn untrusted_tls_certificate_fails_before_secret_delivery() {
-    let (endpoint, _, task) = server(200, body(), || async {}).await.unwrap();
+    let (endpoint, _, task) = server(/*status*/ 200, body(), || async {}).await.unwrap();
     let wrong_ca = rcgen::generate_simple_self_signed(vec!["localhost".into()])
         .unwrap()
         .cert
@@ -280,9 +282,13 @@ async fn untrusted_tls_certificate_fails_before_secret_delivery() {
 
 #[tokio::test]
 async fn oversized_reply_fails_without_consumer_delivery() {
-    let (endpoint, ca, task) = server(200, "x".repeat(MAX_RESPONSE_BYTES + 1), || async {})
-        .await
-        .unwrap();
+    let (endpoint, ca, task) = server(
+        /*status*/ 200,
+        "x".repeat(MAX_RESPONSE_BYTES + 1),
+        || async {},
+    )
+    .await
+    .unwrap();
     let client = BaoClient::new(
         &endpoint,
         ca.as_bytes(),
@@ -303,7 +309,7 @@ async fn oversized_reply_fails_without_consumer_delivery() {
 
 #[tokio::test]
 async fn timeout_does_not_retry_or_release_a_secret() {
-    let (endpoint, ca, task) = server(200, body(), || async {
+    let (endpoint, ca, task) = server(/*status*/ 200, body(), || async {
         tokio::time::sleep(Duration::from_millis(150)).await;
     })
     .await
@@ -339,7 +345,7 @@ async fn timeout_does_not_retry_or_release_a_secret() {
 
 #[tokio::test]
 async fn consumer_failure_after_delivery_is_indeterminate() {
-    let (endpoint, ca, task) = server(200, body(), || async {}).await.unwrap();
+    let (endpoint, ca, task) = server(/*status*/ 200, body(), || async {}).await.unwrap();
     let client = BaoClient::new(
         &endpoint,
         ca.as_bytes(),
@@ -366,7 +372,13 @@ async fn consumer_failure_after_delivery_is_indeterminate() {
 
 #[tokio::test]
 async fn version_and_digest_mismatches_never_deliver() {
-    let (endpoint, ca, task) = server(200, body_for(1, SECRET), || async {}).await.unwrap();
+    let (endpoint, ca, task) = server(
+        /*status*/ 200,
+        body_for(/*version*/ 1, SECRET),
+        || async {},
+    )
+    .await
+    .unwrap();
     let client = BaoClient::new(
         &endpoint,
         ca.as_bytes(),
@@ -386,9 +398,13 @@ async fn version_and_digest_mismatches_never_deliver() {
     );
     task.await.unwrap().unwrap();
 
-    let (endpoint, ca, task) = server(200, body_for(2, "wrong-secret"), || async {})
-        .await
-        .unwrap();
+    let (endpoint, ca, task) = server(
+        /*status*/ 200,
+        body_for(/*version*/ 2, "wrong-secret"),
+        || async {},
+    )
+    .await
+    .unwrap();
     let client = BaoClient::new(
         &endpoint,
         ca.as_bytes(),
@@ -411,7 +427,9 @@ async fn version_and_digest_mismatches_never_deliver() {
 
 #[tokio::test]
 async fn provider_not_found_and_malformed_success_are_denied() {
-    let (endpoint, ca, task) = server(404, "{}".into(), || async {}).await.unwrap();
+    let (endpoint, ca, task) = server(/*status*/ 404, "{}".into(), || async {})
+        .await
+        .unwrap();
     let client = BaoClient::new(
         &endpoint,
         ca.as_bytes(),
@@ -431,7 +449,7 @@ async fn provider_not_found_and_malformed_success_are_denied() {
     );
     task.await.unwrap().unwrap();
 
-    let (endpoint, ca, task) = server(200, "{\"data\":{}}".into(), || async {})
+    let (endpoint, ca, task) = server(/*status*/ 200, "{\"data\":{}}".into(), || async {})
         .await
         .unwrap();
     let client = BaoClient::new(
@@ -456,7 +474,7 @@ async fn provider_not_found_and_malformed_success_are_denied() {
 
 #[tokio::test]
 async fn root_namespace_omits_namespace_header() {
-    let (endpoint, ca, task) = server(200, body(), || async {}).await.unwrap();
+    let (endpoint, ca, task) = server(/*status*/ 200, body(), || async {}).await.unwrap();
     let client = BaoClient::new(
         &endpoint,
         ca.as_bytes(),
@@ -498,7 +516,7 @@ impl AuthBusEvidence {
     fn time_spec(&self) -> IssuerSpec {
         IssuerSpec {
             issuer_id: StableId::new("issuer:bao-time").unwrap(),
-            key_epoch: Generation::new(1).unwrap(),
+            key_epoch: Generation::new(/*value*/ 1).unwrap(),
             verifying_key: self.time_key.verifying_key(),
         }
     }
@@ -506,7 +524,7 @@ impl AuthBusEvidence {
     fn settlement_spec(&self) -> IssuerSpec {
         IssuerSpec {
             issuer_id: StableId::new("issuer:bao-settlement").unwrap(),
-            key_epoch: Generation::new(1).unwrap(),
+            key_epoch: Generation::new(/*value*/ 1).unwrap(),
             verifying_key: self.settlement_key.verifying_key(),
         }
     }
@@ -519,7 +537,7 @@ impl BaoAuthBusEvidenceProvider for AuthBusEvidence {
         let claims = TrustedTimeAttestationClaims {
             issuer_id: StableId::new("issuer:bao-time")
                 .map_err(|_| BaoAuthBusError::Evidence("time issuer id"))?,
-            key_epoch: Generation::new(1)
+            key_epoch: Generation::new(/*value*/ 1)
                 .map_err(|_| BaoAuthBusError::Evidence("time issuer epoch"))?,
             wall_time_ms: self.wall_time_ms,
             source_revision: self.revision,
@@ -544,7 +562,7 @@ impl BaoAuthBusEvidenceProvider for AuthBusEvidence {
         let claims = SettlementEvidenceClaims {
             issuer_id: StableId::new("issuer:bao-settlement")
                 .map_err(|_| BaoAuthBusError::Evidence("settlement issuer id"))?,
-            key_epoch: Generation::new(1)
+            key_epoch: Generation::new(/*value*/ 1)
                 .map_err(|_| BaoAuthBusError::Evidence("settlement issuer epoch"))?,
             reservation_id: reservation.reservation_id.clone(),
             operation_id: reservation.operation_id.clone(),
@@ -647,7 +665,7 @@ async fn authbus_host(
 
 #[tokio::test]
 async fn authbus_product_path_reserves_fences_final_use_and_settles_observed_cost() {
-    let (endpoint, ca, task) = server(200, body(), || async {}).await.unwrap();
+    let (endpoint, ca, task) = server(/*status*/ 200, body(), || async {}).await.unwrap();
     let client = BaoClient::new(
         &endpoint,
         ca.as_bytes(),
@@ -694,7 +712,7 @@ async fn authbus_product_path_reserves_fences_final_use_and_settles_observed_cos
 
 #[tokio::test]
 async fn authbus_timeout_keeps_quota_held_as_indeterminate() {
-    let (endpoint, ca, task) = server(200, body(), || async {
+    let (endpoint, ca, task) = server(/*status*/ 200, body(), || async {
         tokio::time::sleep(Duration::from_millis(150)).await;
     })
     .await
