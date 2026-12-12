@@ -1268,14 +1268,51 @@ async fn verify_payload_rows(
     pool: &SqlitePool,
     owner_id: &str,
 ) -> Result<(), DurableCompactionError> {
-    let rows = sqlx::query(
-        "SELECT payload_digest, payload_bytes, payload_bytes_digest, encoded_bytes
-         FROM compaction_payloads WHERE owner_id = ?",
+    // Keep one read snapshot while visiting immutable payloads in primary-key order.
+    // Each query returns at most one BLOB, independent of retained history length.
+    let mut transaction = pool.begin().await?;
+    // Existing databases may have lost the declared primary-key constraint.
+    // Reject duplicate keys before a strict cursor could skip an unverified row.
+    if sqlx::query(
+        "SELECT 1 FROM compaction_payloads WHERE owner_id = ?
+         GROUP BY payload_digest HAVING COUNT(*) > 1 LIMIT 1",
     )
     .bind(owner_id)
-    .fetch_all(pool)
-    .await?;
-    for row in rows {
+    .fetch_optional(&mut *transaction)
+    .await?
+    .is_some()
+    {
+        return Err(corrupt("payload rows contain duplicate digests"));
+    }
+    let mut after: Option<String> = None;
+    loop {
+        let row = match after.as_ref() {
+            Some(cursor) => {
+                sqlx::query(
+                    "SELECT payload_digest, payload_bytes, payload_bytes_digest, encoded_bytes
+                     FROM compaction_payloads
+                     WHERE owner_id = ? AND payload_digest > ?
+                     ORDER BY payload_digest LIMIT 1",
+                )
+                .bind(owner_id)
+                .bind(cursor)
+                .fetch_optional(&mut *transaction)
+                .await?
+            }
+            None => {
+                sqlx::query(
+                    "SELECT payload_digest, payload_bytes, payload_bytes_digest, encoded_bytes
+                     FROM compaction_payloads WHERE owner_id = ?
+                     ORDER BY payload_digest LIMIT 1",
+                )
+                .bind(owner_id)
+                .fetch_optional(&mut *transaction)
+                .await?
+            }
+        };
+        let Some(row) = row else {
+            break;
+        };
         let payload: Vec<u8> = row.try_get("payload_bytes")?;
         let semantic_digest: String = row.try_get("payload_digest")?;
         let bytes_digest: String = row.try_get("payload_bytes_digest")?;
@@ -1289,7 +1326,9 @@ async fn verify_payload_rows(
         {
             return Err(corrupt("payload row fails digest/length verification"));
         }
+        after = Some(semantic_digest);
     }
+    transaction.commit().await?;
     Ok(())
 }
 
