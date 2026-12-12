@@ -43,15 +43,24 @@ class FixedClock:
 class ClockSkewPolicy:
     max_future_skew_ns: int = 0
     max_observation_age_ns: int | None = None
+    min_validity_ns: int = 1
+    max_validity_ns: int | None = None
 
     def __post_init__(self) -> None:
         if type(self.max_future_skew_ns) is not int or self.max_future_skew_ns < 0:
             raise EngineeringError("invalid_clock_future_skew")
         if self.max_observation_age_ns is not None and (
             type(self.max_observation_age_ns) is not int
-            or self.max_observation_age_ns < 1
+            or self.max_observation_age_ns < 0
         ):
             raise EngineeringError("invalid_clock_observation_age")
+        if type(self.min_validity_ns) is not int or not 1 <= self.min_validity_ns <= 2**63 - 1:
+            raise EngineeringError("invalid_clock_minimum_validity")
+        if self.max_validity_ns is not None and (
+            type(self.max_validity_ns) is not int
+            or not self.min_validity_ns <= self.max_validity_ns <= 2**63 - 1
+        ):
+            raise EngineeringError("invalid_clock_maximum_validity")
 
 
 STRICT_CLOCK_SKEW_POLICY = ClockSkewPolicy()
@@ -82,6 +91,11 @@ def validate_signed_window(
         raise EngineeringError("signed_observation_from_future")
     if not now_unix_ns < expires_unix_ns or expires_unix_ns <= observed_unix_ns:
         raise EngineeringError("signed_observation_stale")
+    validity = expires_unix_ns - observed_unix_ns
+    if validity < policy.min_validity_ns or (
+        policy.max_validity_ns is not None and validity > policy.max_validity_ns
+    ):
+        raise EngineeringError("signed_observation_validity")
     if policy.max_observation_age_ns is not None and (
         now_unix_ns - observed_unix_ns > policy.max_observation_age_ns
     ):

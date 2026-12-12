@@ -13,6 +13,21 @@ import sqlite3
 import time
 
 from .control_plane import EngineeringError, EngineeringStore, semantic_digest
+from .capacity_admission import (
+    ControlCapacityDecision,
+    ControlCapacityMeasurement,
+    ControlCapacityPolicy,
+    REFERENCE_CONTROL_CAPACITY_POLICY,
+    evaluate_control_capacity,
+    measure_control_capacity,
+    require_new_work_capacity,
+)
+from .database_capacity import (
+    DatabaseCapacityDecision,
+    DatabaseCapacityPolicy,
+    enforce_database_capacity,
+    evaluate_database_capacity,
+)
 
 
 @dataclass(frozen=True)

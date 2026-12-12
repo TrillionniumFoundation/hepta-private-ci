@@ -332,3 +332,52 @@ __all__ = [
     "verify_sealed_candidate_evidence",
     "store_snapshot_digest",
 ]
+
+
+# Additive policy and renewal formats preserve the authenticated public aliases.
+from .capacity_admission import (
+    ControlCapacityDecision,
+    ControlCapacityMeasurement,
+    ControlCapacityPolicy,
+    REFERENCE_CONTROL_CAPACITY_POLICY,
+    evaluate_control_capacity,
+    measure_control_capacity,
+    require_new_work_capacity,
+)
+from .database_capacity import (
+    DatabaseCapacityDecision,
+    DatabaseCapacityPolicy,
+    enforce_database_capacity,
+    evaluate_database_capacity,
+)
+from .clock_policy import ClockSkewPolicy as SignedClockSkewPolicy, STRICT_CLOCK_POLICY
+from .clock_window_policy import (
+    ClockPolicy,
+    ClockWindowDecision,
+    EngineeringClock,
+    FixedEngineeringClock,
+    SystemEngineeringClock,
+    validate_signed_window as validate_clock_window,
+)
+from .worker_registration_binding import (
+    WorkerRegistrationRenewalReceipt as PredecessorBoundWorkerRegistrationRenewalReceipt,
+    renew_worker_registration as renew_predecessor_bound_worker_registration,
+)
+from .worker_identity import (
+    WorkerRegistrationRenewalDecision,
+    WorkerRegistrationRenewalReceipt as WorkerIdentityRenewalReceipt,
+    renew_worker_registration as renew_worker_identity,
+)
+
+__all__.extend([
+    "ControlCapacityDecision", "ControlCapacityMeasurement", "ControlCapacityPolicy",
+    "REFERENCE_CONTROL_CAPACITY_POLICY", "evaluate_control_capacity",
+    "measure_control_capacity", "require_new_work_capacity",
+    "DatabaseCapacityDecision", "DatabaseCapacityPolicy", "enforce_database_capacity",
+    "evaluate_database_capacity", "SignedClockSkewPolicy", "STRICT_CLOCK_POLICY",
+    "ClockPolicy", "ClockWindowDecision", "EngineeringClock", "FixedEngineeringClock",
+    "SystemEngineeringClock", "validate_clock_window",
+    "PredecessorBoundWorkerRegistrationRenewalReceipt",
+    "renew_predecessor_bound_worker_registration", "WorkerRegistrationRenewalDecision",
+    "WorkerIdentityRenewalReceipt", "renew_worker_identity",
+])
