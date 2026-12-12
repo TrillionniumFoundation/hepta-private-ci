@@ -10,6 +10,8 @@ use anyhow::Context;
 use anyhow::Result;
 use codex_arg0::Arg0DispatchPaths;
 use codex_hepta_contracts::AuthorityClock;
+#[cfg(unix)]
+use codex_hepta_fleet::AgentLifecycle;
 use codex_hepta_memory::LocalOutcomeState;
 use pretty_assertions::assert_eq;
 use tokio_util::sync::CancellationToken;
@@ -205,6 +207,9 @@ async fn actual_agentd_runtime_advances_durable_pages_and_propagates_required_ow
         .take_config()?
         .with_compaction_recovery_runtime(recovery(&fixture)?)?;
     let identity = config.identity().clone();
+    // This in-process fixture owns the Supervisor-side lifecycle registry.
+    // Agentd observes it but must never promote its own Starting generation.
+    let lifecycle_registry = config.registry.clone();
     let lock_path = identity.layout.writer_lock().to_path_buf();
     let client = crate::AgentdClient::new(
         identity.control_socket.clone(),
@@ -226,9 +231,24 @@ async fn actual_agentd_runtime_advances_durable_pages_and_propagates_required_ow
             if let Some((round, last, high)) = fixture.cursor().await?
                 && high == 513
                 && (round > 1 || (round == 1 && last == 513))
-                && client.health().await.is_ok_and(|health| health.ready)
+                && let Ok(health) = client.health().await
             {
-                break;
+                if health.ready {
+                    break;
+                }
+                // Follow the real owner protocol: only a fully initialized
+                // Starting process may be promoted, and the next observation
+                // must still satisfy the original serving-ready predicate.
+                if health.promotion_ready {
+                    assert_eq!(health.lifecycle, AgentLifecycle::Starting);
+                    let promoted = lifecycle_registry.compare_and_transition(
+                        &identity.agent_id,
+                        identity.spawn_generation,
+                        AgentLifecycle::Running,
+                    )?;
+                    assert_eq!(promoted.lifecycle, AgentLifecycle::Running);
+                    assert_eq!(promoted.generation, identity.spawn_generation + 1);
+                }
             }
             sleep(Duration::from_millis(10)).await;
         }
