@@ -637,7 +637,9 @@ impl AgentdState {
     }
 
     pub(crate) fn canonical_intelligence_enabled(&self) -> bool {
-        self.intelligence_product.get().is_some() && self.intelligence_invocation.get().is_some()
+        self.intelligence_product.get().is_some()
+            && self.intelligence_invocation.get().is_some()
+            && self.require_intuition_host_configuration().is_ok()
     }
 
     pub(crate) fn require_intuition_host_configuration(&self) -> Result<(), AgentdError> {
@@ -687,7 +689,13 @@ impl AgentdState {
             intuition_product,
         } = invocation;
         let episode_id = request.run_id.clone();
-        let run_snapshot_digest = request.snapshot.digest();
+        let run_snapshot_digest = crate::agentd_intelligence_decision_snapshot_digest_v1(
+            record,
+            request.snapshot.digest(),
+        )
+        .map_err(|error| {
+            AgentdError::Protocol(format!("canonical original RunStart binding: {error}"))
+        })?;
         let intuition_request = inputs.intuition_request.clone();
 
         // Carry the current, authenticated durable generation and fence into both
@@ -701,7 +709,12 @@ impl AgentdState {
                 ))
             })?;
 
-        let policy_now = self.require_current_run_start(record)?;
+        if let crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) = &outcome {
+            prepared.require_run_start(record).map_err(|error| {
+                AgentdError::Protocol(format!("canonical original RunStart provenance: {error}"))
+            })?;
+        }
+
         let authenticated_intuition =
             crate::intuition_policy_serving::authenticate_canonical_intuition(
                 self,
@@ -710,7 +723,15 @@ impl AgentdState {
                 episode_id,
                 run_snapshot_digest,
                 &outcome,
-                policy_now,
+                || {
+                    let now = self.require_current_policy_run_start(record)?;
+                    if let crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) = &outcome {
+                        prepared.require_run_start_budget().map_err(|error| {
+                            AgentdError::Protocol(format!("canonical remaining budget: {error}"))
+                        })?;
+                    }
+                    Ok(now)
+                },
             )?;
 
         // All fallible operations after policy commit stay inside this result.
@@ -718,47 +739,27 @@ impl AgentdState {
         // either freshness check, run-lock acquisition and context attachment.
         let admission = (|| match outcome {
             crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {
-                let first_now = self.require_current_run_start(record)?;
-                let second_now = self.require_current_run_start(record)?;
+                // Authentication may have consumed the narrower canonical budget.
+                prepared.require_run_start_budget().map_err(|error| {
+                    AgentdError::Protocol(format!("canonical remaining budget: {error}"))
+                })?;
+                let first_now = self.require_current_policy_run_start(record)?;
+                let second_now = self.require_current_policy_run_start(record)?;
                 let now_ms = first_now.max(second_now);
-                let snapshot = prepared.run_snapshot();
-                let attachment = prepared.context_attachment();
                 let mut runs = self.runs.lock().map_err(poisoned_state)?;
-                let admitted = runs
-                    .start_run(
-                        now_ms,
-                        crate::RunSnapshot {
-                            run_id: snapshot.run_id,
-                            request_digest: snapshot.request_digest,
-                            objective_digest: snapshot.objective_digest,
-                            body_digest: snapshot.body_digest,
-                            artifact_set_digest: snapshot.artifact_set_digest,
-                            authority_epoch: snapshot.authority_epoch,
-                            generation: snapshot.generation,
-                            fence_digest: snapshot.fence_digest,
-                            deadline_ms: snapshot.deadline_ms,
-                        },
-                    )
-                    .map_err(run_error)?;
-                let run_receipt = runs
-                    .attach_context(
-                        now_ms,
-                        admitted.revision,
-                        crate::ContextAttachment {
-                            run_id: attachment.run_id,
-                            request_digest: attachment.request_digest,
-                            objective_digest: attachment.objective_digest,
-                            body_digest: attachment.body_digest,
-                            artifact_set_digest: attachment.artifact_set_digest,
-                            authority_epoch: attachment.authority_epoch,
-                            generation: attachment.generation,
-                            fence_digest: attachment.fence_digest,
-                            deadline_ms: attachment.deadline_ms,
-                            context_digest: attachment.context_digest,
-                            compilation_receipt_digest: attachment.compilation_receipt_digest,
-                        },
-                    )
-                    .map_err(run_error)?;
+                // Do not acquire State/Fleet/AuthBus locks while holding runs.
+                // Recheck both retained time boundaries after this final lock wait.
+                let run_receipt = prepared
+                    .admit_revalidated_run_start(&mut runs, record, now_ms)
+                    .map_err(|error| match error {
+                        crate::AgentdIntelligenceProductError::TimedOut => {
+                            run_error(AgentRunError::InvalidDeadline)
+                        }
+                        crate::AgentdIntelligenceProductError::Run(source) => run_error(source),
+                        source => {
+                            AgentdError::Protocol(format!("original RunStart admission: {source}"))
+                        }
+                    })?;
                 Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Ready {
                     prepared,
                     run_receipt,
@@ -814,9 +815,30 @@ impl AgentdState {
             .map_err(run_error)
     }
 
+    fn require_current_policy_run_start(
+        &self,
+        record: &RunStartRecordV1,
+    ) -> Result<u64, AgentdError> {
+        let now_ms = self.require_current_run_start(record)?;
+        // The runtime representation still rounds to milliseconds, but current
+        // policy admission must never gain validity from that representation.
+        let now_micros = crate::intelligence_run_start::require_original_run_start_time(record)
+            .map_err(|error| match error {
+                crate::AgentdIntelligenceProductError::TimedOut => {
+                    run_error(AgentRunError::InvalidDeadline)
+                }
+                source => AgentdError::Protocol(format!("original RunStart deadline: {source}")),
+            })?;
+        if now_micros / 1_000 < now_ms {
+            return Err(AgentdError::Protocol(
+                "original RunStart clock moved backwards".to_string(),
+            ));
+        }
+        Ok(now_micros / 1_000)
+    }
+
     fn require_current_run_start(&self, record: &RunStartRecordV1) -> Result<u64, AgentdError> {
         crate::authbus_ingress::require_ready(self)?;
-        let now_ms = crate::authbus_ingress::now_ms()?;
         let current_generation = self
             .runtime
             .lock()
@@ -851,9 +873,11 @@ impl AgentdState {
             },
             signature: authentication.signature,
         };
+        let issuer = trust.issuer()?;
+        let now_ms = crate::authbus_ingress::now_ms()?;
         message
             .authenticate(
-                &trust.issuer()?,
+                &issuer,
                 objective_run_scope(&self.identity),
                 authentication.signed_body_digest,
                 now_ms,

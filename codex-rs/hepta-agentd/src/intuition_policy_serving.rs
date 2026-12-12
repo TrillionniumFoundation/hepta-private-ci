@@ -80,8 +80,9 @@ pub(crate) fn authenticate_canonical_intuition(
     episode_id: StableId,
     run_snapshot_digest: Digest32,
     canonical: &AgentdIntelligenceProductOutcomeV1,
-    now: u64,
+    mut current_run_start: impl FnMut() -> Result<u64, AgentdError>,
 ) -> Result<Option<AgentdIntuitionDecisionReceiptV2>, AgentdError> {
+    let now = current_run_start()?;
     let started = Instant::now();
     let profile = state.intuition_serving_profile;
     record_request(profile.as_str());
@@ -146,7 +147,12 @@ pub(crate) fn authenticate_canonical_intuition(
 
         // The commit samples the owner clock after acquiring the writer.
         let committed = state
-            .commit_intuition_policy_v3(policy_prepared, expected_ledger_head, decision_evidence)
+            .commit_intuition_policy_v3(
+                policy_prepared,
+                expected_ledger_head,
+                decision_evidence,
+                current_run_start,
+            )
             .map_err(AgentdError::from)?;
         let final_check = (|| {
             require_outcome_parity(

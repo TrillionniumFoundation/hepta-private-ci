@@ -67,7 +67,7 @@
           "symbol": "LearningEvidenceVerifierV1"
         }
       ],
-      "sourceBlob": "f90f44ecc679680e4ae11fa9f17943b50ff24d4f"
+      "sourceBlob": "74cdfc38d5cc3c57e0daf6b5f5dcce4026576311"
     },
     {
       "operation": "append_outcome",
@@ -83,7 +83,7 @@
       "designOperation": "append_outcome",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "f90f44ecc679680e4ae11fa9f17943b50ff24d4f"
+      "sourceBlob": "74cdfc38d5cc3c57e0daf6b5f5dcce4026576311"
     },
     {
       "operation": "append_credit_batch",
@@ -100,7 +100,7 @@
       "designOperation": "append_credit_batch",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "f90f44ecc679680e4ae11fa9f17943b50ff24d4f"
+      "sourceBlob": "74cdfc38d5cc3c57e0daf6b5f5dcce4026576311"
     },
     {
       "operation": "append_unlearning",
@@ -116,7 +116,7 @@
       "designOperation": "append_unlearning",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "f90f44ecc679680e4ae11fa9f17943b50ff24d4f"
+      "sourceBlob": "74cdfc38d5cc3c57e0daf6b5f5dcce4026576311"
     },
     {
       "operation": "freeze_dataset",
@@ -131,7 +131,7 @@
       "designOperation": "freeze_dataset",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "f90f44ecc679680e4ae11fa9f17943b50ff24d4f"
+      "sourceBlob": "74cdfc38d5cc3c57e0daf6b5f5dcce4026576311"
     },
     {
       "operation": "revalidate_dataset_snapshot",
@@ -146,7 +146,7 @@
       "designOperation": "revalidate_dataset_snapshot",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "f90f44ecc679680e4ae11fa9f17943b50ff24d4f"
+      "sourceBlob": "74cdfc38d5cc3c57e0daf6b5f5dcce4026576311"
     },
     {
       "operation": "rotate_segment",
@@ -162,7 +162,7 @@
       "designOperation": "rotate_segment",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "f90f44ecc679680e4ae11fa9f17943b50ff24d4f"
+      "sourceBlob": "74cdfc38d5cc3c57e0daf6b5f5dcce4026576311"
     },
     {
       "operation": "ledger_witness_store",
@@ -266,7 +266,7 @@
       "designOperation": "sync_directory_handle",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "f90f44ecc679680e4ae11fa9f17943b50ff24d4f"
+      "sourceBlob": "74cdfc38d5cc3c57e0daf6b5f5dcce4026576311"
     },
     {
       "operation": "LedgerWriter::rotate_trust",
@@ -280,7 +280,7 @@
         "codex-rs/hepta-learning-ledger/src/production_tests.rs"
       ],
       "delegatedCallees": [],
-      "sourceBlob": "f90f44ecc679680e4ae11fa9f17943b50ff24d4f"
+      "sourceBlob": "74cdfc38d5cc3c57e0daf6b5f5dcce4026576311"
     },
     {
       "operation": "measure_ledger_recovery_work",
@@ -309,11 +309,45 @@
       "state": "source_implemented_bounded_candidate_profile_not_deployment_qualified",
       "authority": "none",
       "sourcePathExists": true,
-      "sourceBlob": "f90f44ecc679680e4ae11fa9f17943b50ff24d4f"
+      "sourceBlob": "74cdfc38d5cc3c57e0daf6b5f5dcce4026576311"
+    },
+    {
+      "operation": "historical_decision_receipt",
+      "designOperation": "historical_decision_receipt",
+      "nativeSymbol": "LedgerWriter::historical_decision_receipt",
+      "sourcePath": "codex-rs/hepta-learning-ledger/src/historical_append.rs",
+      "mappingClass": "owner_native",
+      "state": "source_implemented_retained_fact_observation_not_current_admission",
+      "authority": "none",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs",
+        "codex-rs/hepta-agentd/src/intelligence_learning_host_tests.rs"
+      ],
+      "sourceSemantics": "Compares the exact original signed event and predecessor against the existing verified ledger/witness; distinguishes acknowledged from committed-unacknowledged. No append, witness advance, new authority or current eligibility is inferred.",
+      "sourcePathExists": true,
+      "sourceBlob": "727f5a23efb460922b399294bf5972b2603cc94f"
+    },
+    {
+      "operation": "historical_outcome_receipt",
+      "designOperation": "historical_outcome_receipt",
+      "nativeSymbol": "LedgerWriter::historical_outcome_receipt",
+      "sourcePath": "codex-rs/hepta-learning-ledger/src/historical_append.rs",
+      "mappingClass": "owner_native",
+      "state": "source_implemented_retained_fact_observation_not_current_admission",
+      "authority": "none",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs",
+        "codex-rs/hepta-agentd/src/intelligence_learning_host_tests.rs"
+      ],
+      "sourceSemantics": "Compares the exact original signed event and predecessor against the existing verified ledger/witness; distinguishes acknowledged from committed-unacknowledged. No append, witness advance, new authority or current eligibility is inferred.",
+      "sourcePathExists": true,
+      "sourceBlob": "727f5a23efb460922b399294bf5972b2603cc94f"
     }
   ],
   "repositoryControlledGaps": [
-    "Bind the durable run-start owner to the authenticated canonical objective/product producer and current-trust Agentd consumer; raw retained records are not self-authenticating current evidence.",
+    "The configured Agentd path now retains complete original RunStart provenance and uses current-trust admission; raw retained records remain non-authorizing. Default provider provisioning and selected live-host composition are still outside this source mapping.",
     "Keep restart recovery non-redispatchable after possible external dispatch and reconcile terminal observations through the existing execution owner.",
     "Run exact-head and deterministic synthetic-merge tests before changing the claim boundary."
   ],
@@ -390,6 +424,12 @@
       "state": "source_composed_authenticated_terminal_closure_live_daemon_binding_pending",
       "sourcePath": "codex-rs/hepta-intelligence/src/outcome_credit_v2.rs",
       "nativeSymbol": "append_outcome_credit_v2"
+    },
+    {
+      "state": "source_composed_explicit_configured_policy_decision_default_provider_absent",
+      "sourcePath": "codex-rs/hepta-agentd/src/intelligence_policy_recording.rs",
+      "nativeSymbol": "AgentdIntelligenceLearningHostV1::record_policy_decision",
+      "sourceSemantics": "Uses the same writer as the inference sink; rechecks current prepared proof and original RunStart admission after waiting. The durable outbox is recording/recovery state, not a second ledger writer."
     }
   ],
   "crossLaneRepositoryDependencies": [
@@ -399,8 +439,16 @@
   ],
   "sourceObjects": [
     {
+      "path": "codex-rs/hepta-agentd/src/intelligence_learning_host_tests.rs",
+      "object": "ce5aec5f8f3340dcd91e38b4767814e7ee2bc902"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_policy_recording.rs",
+      "object": "ba0d43772b435e01ad9f86e5cbd942c8a9fd3d9b"
+    },
+    {
       "path": "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs",
-      "object": "4fd8855f1b4fec0f9c2343b0cc1872ba01f2ef28"
+      "object": "329cb48722fc9babdb1ecd732dbd23a56f8e545e"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/evaluated_shadow.rs",
@@ -420,7 +468,7 @@
     },
     {
       "path": "codex-rs/hepta-learning-ledger",
-      "object": "7724846a00347981bdf3e9554f21252de0975c19"
+      "object": "748169e49f52953a50044121469cc1efcaf59288"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/causal_v2.rs",
@@ -443,12 +491,20 @@
       "object": "5341095ea62c2738bec3ddacdf7974daa8698a53"
     },
     {
+      "path": "codex-rs/hepta-learning-ledger/src/historical_append.rs",
+      "object": "727f5a23efb460922b399294bf5972b2603cc94f"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs",
+      "object": "3dde4d0a080701baf77c513ffe2651a5844189b0"
+    },
+    {
       "path": "codex-rs/hepta-learning-ledger/src/ledger_tests.rs",
       "object": "b8382d432d2aeec3644498a19c86156f887dfb3b"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/production.rs",
-      "object": "f90f44ecc679680e4ae11fa9f17943b50ff24d4f"
+      "object": "74cdfc38d5cc3c57e0daf6b5f5dcce4026576311"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/production_tests.rs",
@@ -500,14 +556,14 @@
     },
     {
       "path": "docs/modules/learning.ledger/TECHNICAL.md",
-      "object": "9ddcc6bf01d6ce9a61a804f0c38fdbfa3d690d54"
+      "object": "a19fef7f35d50f755bd50a74e658b3727b469cab"
     }
   ],
   "mappingSourceIdentityMode": "exact_blob",
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "dbb486fe000916b752a144016c9e951849a8c40e",
-    "tree": "370c7b671c56858ce7904b15507d07baf98825ea"
+    "commit": "3558ad7a1144844a8b4bfa2b5a5f0c9cf14866a4",
+    "tree": "3ab42a32f3f0ce68ef94fe791c6d94206447bad9"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",

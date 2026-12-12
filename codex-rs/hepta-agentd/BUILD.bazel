@@ -18,7 +18,7 @@ _HCSN_PEN_FIXTURES = [
 
 codex_rust_crate(
     name = "hepta-agentd",
-    compile_data = _HCSN_PEN_FIXTURES,
+    compile_data = _HCSN_PEN_FIXTURES + ["tests/support/intuition_policy_v3_fixture.rs"],
     crate_name = "codex_hepta_agentd",
     extra_binaries_non_windows = ["//codex-rs/cli:codex"],
     integration_compile_data_extra = ["src/native_terminal_owners_test_support.rs"],
@@ -41,7 +41,7 @@ rust_library(
     name = "hepta-agentd-cognitive-write-qualification-lib",
     testonly = True,
     srcs = glob(["src/**/*.rs"]),
-    compile_data = _HCSN_PEN_FIXTURES,
+    compile_data = _HCSN_PEN_FIXTURES + ["tests/support/intuition_policy_v3_fixture.rs"],
     crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
     crate_name = "codex_hepta_agentd",
     crate_root = "src/lib.rs",

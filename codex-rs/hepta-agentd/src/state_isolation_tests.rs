@@ -431,7 +431,7 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
 
 #[cfg(unix)]
 #[tokio::test]
-async fn current_durable_run_start_requires_live_owner_trust() {
+async fn current_durable_run_start_requires_live_owner_trust() -> anyhow::Result<()> {
     let (temp, registry, previous) = fixture().expect("runtime fixture");
     let identity = previous.identity.clone();
     drop(previous);
@@ -602,8 +602,21 @@ async fn current_durable_run_start_requires_live_owner_trust() {
         .expect("current signed durable admission");
     assert_eq!(admitted.phase, RunPhase::Admitted);
     assert_eq!(admitted.generation, 2);
+    let retained = journal
+        .get(&run_id)?
+        .ok_or_else(|| anyhow::anyhow!("original run start"))?;
+    assert!(state.require_current_policy_run_start(retained).is_ok());
+    let mut elapsed = retained.clone();
+    elapsed.admission.deadline_unix_micros = now_ms
+        .checked_mul(1_000)
+        .ok_or_else(|| anyhow::anyhow!("fixture deadline overflow"))?;
+    assert!(matches!(
+        state.require_current_policy_run_start(&elapsed),
+        Err(AgentdError::Protocol(message)) if message.contains("InvalidDeadline")
+    ));
 
     write_trust(true);
+    assert!(state.require_current_policy_run_start(retained).is_err());
     let second_id = StableId::new("run.durable.revoked").expect("run id");
     let mut second = journal
         .get(&run_id)
@@ -637,6 +650,7 @@ async fn current_durable_run_start_requires_live_owner_trust() {
             .run(second_id.as_str())
             .is_none()
     );
+    Ok(())
 }
 
 #[tokio::test]
