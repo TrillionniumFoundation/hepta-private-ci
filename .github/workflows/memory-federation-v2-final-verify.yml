@@ -1,8 +1,8 @@
 name: memory federation v2 final verify
 
 on:
-  # Automatic pull-request and main-branch fan-out is owned by the two
-  # aggregate checks. Deep qualifications remain reusable and manually runnable.
+  # blocking-ci owns automatic pull-request and main-branch qualification.
+  # This workflow also remains reusable and manually runnable.
   workflow_call:
   workflow_dispatch:
 
@@ -29,49 +29,92 @@ jobs:
       - name: Verify exact source identity
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           set -euo pipefail
           test -n "$EXPECTED_SHA"
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          {
+            echo "SOURCE_SHA=$EXPECTED_SHA"
+            echo "TESTED_SHA=$EXPECTED_SHA"
+            echo "BASE_SHA=$BASE_SHA"
+            echo "HEPTA_CI_LANE=source-head"
+          } >> "$GITHUB_ENV"
+
+      - name: Install the repository test tools
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,nextest@0.9.103
 
       - name: Verify implementation maps
-        run: python3 scripts/hepta-implementation-maps.py verify
+        run: >-
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/memory-federation-source/maps.json"
+          -- python3 scripts/hepta-implementation-maps.py verify
 
       - name: Check formatting
         working-directory: codex-rs
-        run: cargo fmt -p codex-hepta-memory-federation -p codex-hepta-memory -p codex-hepta-memory-extension -p codex-hepta-agentd -p codex-app-server -- --check
+        run: >-
+          python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/memory-federation-source/format.json"
+          -- cargo fmt -p codex-hepta-memory-federation -p codex-hepta-memory -p codex-hepta-memory-extension -p codex-hepta-agentd -p codex-app-server -- --check
 
       - name: Test canonical federation contract
         working-directory: codex-rs
-        run: cargo test -p codex-hepta-memory-federation --lib
+        run: >-
+          python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/memory-federation-source/canonical.json" --minimum-tests 1
+          -- just test --locked -p codex-hepta-memory-federation --lib --retries 0
+
+      - name: Test opt-in legacy-v1 compatibility
+        working-directory: codex-rs
+        run: >-
+          python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/memory-federation-source/legacy-v1.json" --minimum-tests 1
+          -- just test --locked -p codex-hepta-memory-federation --lib --features legacy-v1 --retries 0
 
       - name: Test memory product adapter
         working-directory: codex-rs
-        run: cargo test -p codex-hepta-memory --lib cognitive_runtime_tests
+        run: >-
+          python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/memory-federation-source/runtime.json" --minimum-tests 1
+          -- just test --locked -p codex-hepta-memory --lib -E 'test(cognitive_runtime_tests)' --retries 0
 
       - name: Test legacy federation regression suite
         working-directory: codex-rs
-        run: cargo test -p codex-hepta-memory --lib cognitive_federation_tests
+        run: >-
+          python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/memory-federation-source/memory-federation.json" --minimum-tests 1
+          -- just test --locked -p codex-hepta-memory --lib -E 'test(cognitive_federation_tests)' --retries 0
 
       - name: Test model-input federation integration
         working-directory: codex-rs
-        run: cargo test -p codex-hepta-memory-extension --lib cognitive::federation
+        run: >-
+          python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/memory-federation-source/model-input.json" --minimum-tests 1
+          -- just test --locked -p codex-hepta-memory-extension --lib -E 'test(cognitive::federation)' --retries 0
 
       - name: Check Agentd and App Server composition
         working-directory: codex-rs
-        run: cargo check -p codex-hepta-agentd -p codex-app-server
+        run: >-
+          python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/memory-federation-source/composition.json"
+          -- cargo check --locked -p codex-hepta-agentd -p codex-app-server
 
       - name: Strict lint canonical and product crates
         working-directory: codex-rs
         run: |
-          cargo clippy -p codex-hepta-memory-federation -p codex-hepta-memory -p codex-hepta-memory-extension -p codex-app-server --all-targets -- -D clippy::correctness -D clippy::await_holding_lock -D clippy::await_holding_invalid_type
-          cargo clippy -p codex-hepta-agentd --lib -- -D clippy::correctness -D clippy::await_holding_lock -D clippy::await_holding_invalid_type
+          set -euo pipefail
+          python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/memory-federation-source/clippy-default.json" -- cargo clippy --locked -p codex-hepta-memory-federation -p codex-hepta-memory -p codex-hepta-memory-extension -p codex-app-server --all-targets -- -D warnings -D clippy::correctness -D clippy::await_holding_lock -D clippy::await_holding_invalid_type
+          python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/memory-federation-source/clippy-legacy-v1.json" -- cargo clippy --locked -p codex-hepta-memory-federation --all-targets --features legacy-v1 -- -D warnings -D clippy::correctness -D clippy::await_holding_lock -D clippy::await_holding_invalid_type
+          python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/memory-federation-source/clippy-agentd.json" -- cargo clippy --locked -p codex-hepta-agentd --lib -- -D warnings -D clippy::correctness -D clippy::await_holding_lock -D clippy::await_holding_invalid_type
 
       - name: Verify patch hygiene
         run: |
           set -euo pipefail
           git diff --check
           test -z "$(git status --porcelain --untracked-files=no)"
+
+      - name: Retain real command results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: memory-federation-source-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/memory-federation-source/*
+          if-no-files-found: error
+          retention-days: 14
 
   merge-candidate:
     name: deterministic merge contract and product
@@ -113,48 +156,93 @@ jobs:
         env:
           EXPECTED_SHA: ${{ steps.synthetic.outputs.sha }}
           EXPECTED_TREE: ${{ steps.synthetic.outputs.tree }}
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ steps.current-base.outputs.sha }}
         run: |
           set -euo pipefail
           test -n "$EXPECTED_SHA"
           test -n "$EXPECTED_TREE"
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           test "$(git rev-parse HEAD^{tree})" = "$EXPECTED_TREE"
+          test "$(git rev-list --parents -n 1 HEAD)" = "$EXPECTED_SHA $BASE_SHA $SOURCE_SHA"
+          {
+            echo "SOURCE_SHA=$SOURCE_SHA"
+            echo "TESTED_SHA=$EXPECTED_SHA"
+            echo "BASE_SHA=$BASE_SHA"
+            echo "HEPTA_CI_LANE=base-merge"
+          } >> "$GITHUB_ENV"
+
+      - name: Install the repository test tools
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,nextest@0.9.103
 
       - name: Verify implementation maps on merge candidate
-        run: python3 scripts/hepta-implementation-maps.py verify
+        run: >-
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/memory-federation-merge/maps.json"
+          -- python3 scripts/hepta-implementation-maps.py verify
 
       - name: Check formatting on merge candidate
         working-directory: codex-rs
-        run: cargo fmt -p codex-hepta-memory-federation -p codex-hepta-memory -p codex-hepta-memory-extension -p codex-hepta-agentd -p codex-app-server -- --check
+        run: >-
+          python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/memory-federation-merge/format.json"
+          -- cargo fmt -p codex-hepta-memory-federation -p codex-hepta-memory -p codex-hepta-memory-extension -p codex-hepta-agentd -p codex-app-server -- --check
 
       - name: Test canonical federation contract on merge candidate
         working-directory: codex-rs
-        run: cargo test -p codex-hepta-memory-federation --lib
+        run: >-
+          python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/memory-federation-merge/canonical.json" --minimum-tests 1
+          -- just test --locked -p codex-hepta-memory-federation --lib --retries 0
+
+      - name: Test opt-in legacy-v1 compatibility on merge candidate
+        working-directory: codex-rs
+        run: >-
+          python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/memory-federation-merge/legacy-v1.json" --minimum-tests 1
+          -- just test --locked -p codex-hepta-memory-federation --lib --features legacy-v1 --retries 0
 
       - name: Test memory product adapter on merge candidate
         working-directory: codex-rs
-        run: cargo test -p codex-hepta-memory --lib cognitive_runtime_tests
+        run: >-
+          python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/memory-federation-merge/runtime.json" --minimum-tests 1
+          -- just test --locked -p codex-hepta-memory --lib -E 'test(cognitive_runtime_tests)' --retries 0
 
       - name: Test legacy federation regression suite on merge candidate
         working-directory: codex-rs
-        run: cargo test -p codex-hepta-memory --lib cognitive_federation_tests
+        run: >-
+          python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/memory-federation-merge/memory-federation.json" --minimum-tests 1
+          -- just test --locked -p codex-hepta-memory --lib -E 'test(cognitive_federation_tests)' --retries 0
 
       - name: Test model-input federation integration on merge candidate
         working-directory: codex-rs
-        run: cargo test -p codex-hepta-memory-extension --lib cognitive::federation
+        run: >-
+          python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/memory-federation-merge/model-input.json" --minimum-tests 1
+          -- just test --locked -p codex-hepta-memory-extension --lib -E 'test(cognitive::federation)' --retries 0
 
       - name: Check Agentd and App Server composition on merge candidate
         working-directory: codex-rs
-        run: cargo check -p codex-hepta-agentd -p codex-app-server
+        run: >-
+          python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/memory-federation-merge/composition.json"
+          -- cargo check --locked -p codex-hepta-agentd -p codex-app-server
 
       - name: Strict lint canonical and product crates on merge candidate
         working-directory: codex-rs
         run: |
-          cargo clippy -p codex-hepta-memory-federation -p codex-hepta-memory -p codex-hepta-memory-extension -p codex-app-server --all-targets -- -D clippy::correctness -D clippy::await_holding_lock -D clippy::await_holding_invalid_type
-          cargo clippy -p codex-hepta-agentd --lib -- -D clippy::correctness -D clippy::await_holding_lock -D clippy::await_holding_invalid_type
+          set -euo pipefail
+          python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/memory-federation-merge/clippy-default.json" -- cargo clippy --locked -p codex-hepta-memory-federation -p codex-hepta-memory -p codex-hepta-memory-extension -p codex-app-server --all-targets -- -D warnings -D clippy::correctness -D clippy::await_holding_lock -D clippy::await_holding_invalid_type
+          python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/memory-federation-merge/clippy-legacy-v1.json" -- cargo clippy --locked -p codex-hepta-memory-federation --all-targets --features legacy-v1 -- -D warnings -D clippy::correctness -D clippy::await_holding_lock -D clippy::await_holding_invalid_type
+          python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/memory-federation-merge/clippy-agentd.json" -- cargo clippy --locked -p codex-hepta-agentd --lib -- -D warnings -D clippy::correctness -D clippy::await_holding_lock -D clippy::await_holding_invalid_type
 
       - name: Verify merge patch hygiene
         run: |
           set -euo pipefail
           git diff --check
           test -z "$(git status --porcelain --untracked-files=no)"
+
+      - name: Retain real command results on merge candidate
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: memory-federation-merge-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/memory-federation-merge/*
+          if-no-files-found: error
+          retention-days: 14
