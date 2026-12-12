@@ -42,7 +42,9 @@ impl ProductionTargetHostRuntime {
                 input: "target_host_nonce",
             });
         }
-        if c.parent_generation == 0 || c.child_generation != c.parent_generation.saturating_add(1) {
+        if c.parent_generation == 0
+            || c.parent_generation.checked_add(1) != Some(c.child_generation)
+        {
             return Err(CellSplitTargetHostRuntimeErrorV1::InvalidConfiguration(
                 "generation fence",
             ));
