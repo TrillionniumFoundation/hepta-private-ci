@@ -5,12 +5,14 @@ use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
 
 use codex_hepta_memory::MemoryCellAdmissionV1;
+use codex_hepta_memory::MemoryCellQueryV1;
 use codex_hepta_memory::ProductionDurableWriter;
 use codex_hepta_neuron::LocalModelRuntimeReceiptV1;
 use codex_hepta_neuron::NeuronModelError;
 use codex_hepta_neuron::NeuronModelOutputV1;
 use codex_hepta_neuron::NeuronModelPort;
 use codex_hepta_neuron::NeuronModelRequestV1;
+use codex_hepta_neuron::NeuronTickInputV1;
 use codex_hepta_neuron::canonical_model_output_digest_v1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
@@ -19,6 +21,7 @@ use serde::Serialize;
 
 use crate::native_memory_process;
 use crate::native_memory_process::NativeMemoryProcessTerminal;
+use crate::native_memory_tick_binding::NativeTickBindingV1;
 use crate::native_memory_types::*;
 
 pub(crate) struct NativeMemoryModelPort {
@@ -27,6 +30,7 @@ pub(crate) struct NativeMemoryModelPort {
     config: NativeMemoryModelConfigV1,
     handle: tokio::runtime::Handle,
     expected: NeuronModelRequestV1,
+    tick_binding: Option<NativeTickBindingV1>,
     execution: Option<NativeMemoryExecutionV1>,
     attempted: bool,
     failure: Option<String>,
@@ -50,6 +54,8 @@ struct WorkerRequest<'a> {
     query_digest: String,
     source_binding_digest: String,
     neuron_request: NativeNeuronRequestV1<'a>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    tick_binding: Option<&'a NativeTickBindingV1>,
 }
 
 impl NativeMemoryModelPort {
@@ -86,6 +92,7 @@ impl NativeMemoryModelPort {
             config,
             handle,
             expected,
+            tick_binding: None,
             execution: None,
             attempted: false,
             failure: None,
@@ -93,6 +100,32 @@ impl NativeMemoryModelPort {
             dispatches,
             cancellation,
         })
+    }
+
+    /// Preserve the registered model tuple and source admission while binding
+    /// the full live tick. A source hash cannot stand in for objective or NDU.
+    pub(crate) fn bind_tick(
+        &mut self,
+        input: &NeuronTickInputV1,
+        request: &NeuronModelRequestV1,
+    ) -> Result<(), NativeMemoryError> {
+        let mut expected = self.expected.clone();
+        expected.input_digest = input
+            .semantic_digest()
+            .map_err(|e| NativeMemoryError::Rejected(e.to_string()))?;
+        if self.attempted
+            || self.tick_binding.is_some()
+            || request != &expected
+            || request.request_id != input.tick_id
+            || request.feature_vector_q24 != input.feature_vector_q24
+        {
+            return Err(NativeMemoryError::Rejected(
+                "tick differs from admitted native model tuple".to_string(),
+            ));
+        }
+        self.tick_binding = Some(NativeTickBindingV1::new(input, self.admission.binding())?);
+        self.expected = expected;
+        Ok(())
     }
 
     pub(crate) fn request(&self) -> NeuronModelRequestV1 {
@@ -112,9 +145,37 @@ impl NativeMemoryModelPort {
 }
 
 impl NativeMemoryModelPort {
+    fn worker_request<'a>(
+        &'a self,
+        request: &'a NeuronModelRequestV1,
+        question: &'a str,
+    ) -> WorkerRequest<'a> {
+        WorkerRequest {
+            schema: if self.tick_binding.is_some() {
+                "hepta.memory-cell.native-request.v2"
+            } else {
+                "hepta.memory-cell.native-request.v1"
+            },
+            repo: &self.config.repo,
+            model: &self.config.model,
+            checkpoint: &self.config.checkpoint,
+            scope: &self.config.scope,
+            source_root: self.admission.binding().source_content_sha256.as_str(),
+            rank: self.config.rank,
+            seed: self.config.seed,
+            pins: &self.config.pins,
+            question,
+            query_digest: self.admission.binding().query_digest.to_string(),
+            source_binding_digest: self.admission.binding().binding_digest.to_string(),
+            neuron_request: request.into(),
+            tick_binding: self.tick_binding.as_ref(),
+        }
+    }
+
     fn execute_checked(
         &mut self,
         request: &NeuronModelRequestV1,
+        mut current_guard: impl FnMut(&MemoryCellQueryV1) -> Result<(), String>,
     ) -> Result<NeuronModelOutputV1, String> {
         let reject = |message: String| message;
         if request != &self.expected || self.attempted {
@@ -134,23 +195,12 @@ impl NativeMemoryModelPort {
             .key
             .question()
             .map_err(|e| reject(e.to_string()))?;
-        let wire = WorkerRequest {
-            schema: "hepta.memory-cell.native-request.v1",
-            repo: &self.config.repo,
-            model: &self.config.model,
-            checkpoint: &self.config.checkpoint,
-            scope: &self.config.scope,
-            source_root: self.admission.binding().source_content_sha256.as_str(),
-            rank: self.config.rank,
-            seed: self.config.seed,
-            pins: &self.config.pins,
-            question: &question,
-            query_digest: self.admission.binding().query_digest.to_string(),
-            source_binding_digest: self.admission.binding().binding_digest.to_string(),
-            neuron_request: request.into(),
-        };
+        let wire = self.worker_request(request, &question);
         let input = serde_json::to_vec(&wire).map_err(|e| reject(e.to_string()))?;
         let request_digest = Digest32::of_bytes(&input).to_string();
+        // Retain the exact-current owner check immediately before decoder entry.
+        // It neither consumes another grant nor replays the admitted read.
+        current_guard(self.admission.query())?;
         self.attempted = true;
         self.dispatches.fetch_add(/*val*/ 1, Ordering::SeqCst);
         let output = native_memory_process::execute(&self.config, input, &self.cancellation)
@@ -264,18 +314,50 @@ pub(crate) fn verify_execution(
     Ok(())
 }
 
+impl NativeMemoryModelPort {
+    pub(crate) fn execute_with_current_guard(
+        &mut self,
+        request: &NeuronModelRequestV1,
+        current_guard: impl FnMut(&MemoryCellQueryV1) -> Result<(), String>,
+    ) -> Result<NeuronModelOutputV1, NeuronModelError> {
+        self.execute_checked(request, current_guard)
+            .map_err(|error| {
+                self.failure = Some(error);
+                match self.terminal {
+                    NativeMemoryProcessTerminal::Unconfirmed => NeuronModelError::Indeterminate,
+                    NativeMemoryProcessTerminal::NotStarted
+                    | NativeMemoryProcessTerminal::Joined => NeuronModelError::Rejected,
+                }
+            })
+    }
+}
+
 impl NeuronModelPort for NativeMemoryModelPort {
     fn execute(
         &mut self,
         request: &NeuronModelRequestV1,
     ) -> Result<NeuronModelOutputV1, NeuronModelError> {
-        self.execute_checked(request).map_err(|error| {
-            self.failure = Some(error);
-            NeuronModelError::Rejected
-        })
+        // A complete tick cannot use the legacy unbound v1 model entry.
+        if self.tick_binding.is_some() {
+            self.failure = Some("tick-bound model requires current-owner guard".to_string());
+            return Err(NeuronModelError::Rejected);
+        }
+        self.execute_checked(request, |_query| Ok(()))
+            .map_err(|error| {
+                self.failure = Some(error);
+                NeuronModelError::Rejected
+            })
     }
 }
 
 #[cfg(test)]
 #[path = "native_memory_model_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "native_memory_tick_binding_tests.rs"]
+mod tick_binding_tests;
+
+#[cfg(test)]
+#[path = "native_memory_tick_interop_positive_tests.rs"]
+mod tick_interop_positive_tests;

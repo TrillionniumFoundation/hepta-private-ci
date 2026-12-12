@@ -28,6 +28,8 @@ pub(crate) struct Fixture {
     pub verifier: Arc<Verifier>,
     pub admission: Arc<MemoryCellAdmissionV1>,
     pub config: NativeMemoryModelConfigV1,
+    pub access: CognitiveAccess,
+    pub claim: MemoryCellSourceClaimV1,
 }
 
 #[cfg(test)]
@@ -63,18 +65,52 @@ pub(crate) async fn fixture() -> Fixture {
         .await
         .unwrap(),
     );
-    let access = CognitiveAccess::agent_private(owner);
+    fixture_with_writer(temp, writer, verifier).await
+}
+
+#[cfg(test)]
+pub(crate) async fn fixture_with_writer(
+    temp: tempfile::TempDir,
+    writer: Arc<ProductionDurableWriter>,
+    verifier: Arc<Verifier>,
+) -> Fixture {
+    fixture_with_document_bytes(temp, writer, verifier, controlled_document_bytes()).await
+}
+
+#[cfg(test)]
+pub(crate) fn controlled_document_bytes() -> Vec<u8> {
     let key = MemoryCellKeyV1 {
         role: MemoryCellRoleV1::Procedural,
         entity: "case-one".to_string(),
         relation: "repair".to_string(),
     };
-    let content = serde_json::to_string(&MemoryCellDocumentV1 {
+    serde_json::to_string(&MemoryCellDocumentV1 {
         schema_version: 1,
-        key: key.clone(),
+        key,
         value: "order".to_string(),
     })
-    .unwrap();
+    .unwrap()
+    .into_bytes()
+}
+
+#[cfg(test)]
+pub(crate) async fn fixture_with_document_bytes(
+    temp: tempfile::TempDir,
+    writer: Arc<ProductionDurableWriter>,
+    verifier: Arc<Verifier>,
+    document_bytes: Vec<u8>,
+) -> Fixture {
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap()
+        .as_millis() as u64;
+    let access = CognitiveAccess::agent_private(writer.owner_agent_id().clone());
+    // Preserve the original UTF-8 bytes, including whitespace. Parsing selects
+    // the typed key; it never reserializes the source into different ancestry.
+    let content = String::from_utf8(document_bytes).unwrap();
+    let document: MemoryCellDocumentV1 = serde_json::from_str(&content).unwrap();
+    document.validate().unwrap();
+    let key = document.key;
     let source = SourceDraft {
         scope: CognitiveScope::AgentPrivate,
         kind: LedgerSourceKind::ExplicitMemoryDirective,
@@ -126,13 +162,10 @@ pub(crate) async fn fixture() -> Fixture {
         key,
         deadline_unix_ms: now + 300_000,
     };
+    let claim = MemoryCellSourceClaimV1 { event, production };
     let admission = Arc::new(
         writer
-            .admit_memory_cell(
-                &access,
-                &query,
-                &MemoryCellSourceClaimV1 { event, production },
-            )
+            .admit_memory_cell(&access, &query, &claim)
             .await
             .unwrap(),
     );
@@ -143,6 +176,8 @@ pub(crate) async fn fixture() -> Fixture {
         verifier,
         admission,
         config,
+        access,
+        claim,
     }
 }
 
@@ -194,8 +229,8 @@ pub(crate) fn execution(f: &Fixture) -> NativeMemoryExecutionV1 {
         prompt_token_ids: vec![1, 2],
         generated_token_ids: vec![3],
         text: "fixture-only".to_string(),
-        drive_q24: vec![1; 4],
-        prediction_q24: vec![2; 4],
+        drive_q24: vec![1; f.config.output_width],
+        prediction_q24: vec![2; f.config.output_width],
         latency_micros: 100,
         resident_bytes: 1000,
         process_peak_rss_bytes: 2000,

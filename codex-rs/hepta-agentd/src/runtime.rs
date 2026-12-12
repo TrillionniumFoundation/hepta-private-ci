@@ -71,6 +71,14 @@ pub async fn run(
     let ranker = config.cognitive_ranker();
     let mut production_writer_host = config.production_writer_host();
     let native_memory_cell = config.native_memory_cell();
+    let native_memory_registration = config.native_memory_registration();
+    if native_memory_registration.is_some()
+        && (production_writer_host.is_none() || objective_profile_file.is_none())
+    {
+        return Err(AgentdError::Invalid(
+            "native memory registration requires Objective and recovered writer owners".to_string(),
+        ));
+    }
     let _native_memory_lifetime = native_memory_cell
         .as_ref()
         .map(|cell| cell.cancellation.clone().drop_guard());
@@ -297,6 +305,33 @@ pub async fn run(
     }
     state.mark_runtime_prerequisites_ready()?;
     let cancellation = CancellationToken::new();
+    let _native_memory_registration_lifetime = native_memory_registration
+        .as_ref()
+        .map(|registration| {
+            let writer = production_writer_host.as_ref().ok_or_else(|| {
+                AgentdError::Invalid("native memory recovered writer is unavailable".to_string())
+            })?;
+            registration
+                .attach(&state, Arc::clone(writer), &cancellation)
+                .map_err(|error| AgentdError::Protocol(error.to_string()))
+        })
+        .transpose()?;
+    let native_memory_factory = native_memory_registration
+        .as_ref()
+        .map(|registration| {
+            registration
+                .lifecycle()
+                .map_err(|error| AgentdError::Protocol(error.to_string()))
+        })
+        .transpose()?;
+    if let Some(factory) = native_memory_factory.as_ref() {
+        state
+            .native_memory_factory
+            .set(Arc::clone(factory))
+            .map_err(|_| {
+                AgentdError::Protocol("native Memory factory already attached".to_string())
+            })?;
+    }
     let control = AgentdControlServer::bind(
         identity.control_socket.clone(),
         Arc::clone(&state),
@@ -307,6 +342,12 @@ pub async fn run(
     // All fallible owner opens and control binding above precede task startup.
     let mut tasks = RuntimeTasks::new(cancellation.clone(), TASK_SHUTDOWN_GRACE)?;
     let startup: Result<(), AgentdError> = async {
+        if let Some(factory) = native_memory_factory.as_ref() {
+            tasks.spawn_required(
+                "native-memory-factory",
+                factory.prepare_worker(cancellation.clone())?,
+            )?;
+        }
         if let Some(cell) = native_memory_cell.as_ref() {
             tasks.spawn_required(
                 "native-memory-owner",
@@ -374,6 +415,9 @@ pub async fn run(
     }
     .await;
     if let Err(error) = startup {
+        if let Some(factory) = native_memory_factory.as_ref() {
+            factory.begin_shutdown();
+        }
         if let Some(cell) = native_memory_cell.as_ref() {
             cell.lifecycle.begin_shutdown();
         }
@@ -381,6 +425,10 @@ pub async fn run(
         if let Some(cell) = native_memory_cell.as_ref() {
             // Preserve the startup error while retaining any unresolved jobs.
             let _ = cell.confirm_shutdown();
+        }
+        if let Some(factory) = native_memory_factory.as_ref() {
+            // Keep the original startup error, never manufacture an owner ack.
+            let _ = factory.require_shutdown_acknowledged();
         }
         return Err(error);
     }
@@ -396,7 +444,10 @@ pub async fn run(
     let native_shutdown = native_memory_cell
         .as_ref()
         .map_or(Ok(()), |cell| cell.confirm_shutdown());
-    outcome.and(native_shutdown)
+    let factory_shutdown = native_memory_factory
+        .as_ref()
+        .map_or(Ok(()), |factory| factory.require_shutdown_acknowledged());
+    outcome.and(native_shutdown).and(factory_shutdown)
 }
 
 fn require_cognitive_retrieval_context_for_mode(
@@ -586,10 +637,17 @@ async fn probe_app_server(identity: &AgentdIdentity) -> Result<(), AgentdError> 
 async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdError> {
     state.mark_draining()?;
     let native_memory = state.native_memory_cell.get();
+    let native_factory = state.native_memory_factory.get();
+    if let Some(factory) = native_factory {
+        factory.begin_drain();
+    }
     if let Some(cell) = native_memory {
         cell.lifecycle.begin_drain();
     }
-    let native_drained = || native_memory.is_none_or(|cell| cell.lifecycle.is_drained());
+    let native_drained = || {
+        native_memory.is_none_or(|cell| cell.lifecycle.is_drained())
+            && native_factory.is_none_or(|factory| factory.is_drained())
+    };
     let drain_deadline = Instant::now() + RUN_DRAIN_GRACE;
     loop {
         state.expire_run_deadlines()?;
@@ -604,6 +662,9 @@ async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdError> {
 
     if let Some(cell) = native_memory {
         cell.lifecycle.begin_shutdown();
+    }
+    if let Some(factory) = native_factory {
+        factory.begin_shutdown();
     }
     state.mark_unresolved_runs_indeterminate("shutdown_drain_timeout")?;
     let reconcile_deadline = Instant::now() + RUN_RECONCILE_GRACE;
