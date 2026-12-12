@@ -8,6 +8,7 @@ use std::sync::Arc;
 use std::sync::Mutex;
 
 use codex_hepta_compact_engine::durable_v2::CompactionClaimReconciliationSummaryV1;
+use codex_hepta_compact_engine::durable_v2::CompactionOperationStatusV1;
 use codex_hepta_compact_engine::durable_v2::CompactionOutboxClaimRequestV3;
 use codex_hepta_compact_engine::durable_v2::CompactionPublicationReceiptV2;
 use codex_hepta_compact_engine::durable_v2::CurrentSourceValidatedRecoveryErrorV1;
@@ -191,6 +192,22 @@ impl AgentdCompactionCheckpointHostV1 {
             .finish_current_source_use(prepared, receipt)
             .await
             .map(Some)
+            .map_err(AgentdError::from)
+    }
+
+    /// Resolve an uncertain publication result by its original idempotency key.
+    /// The result is a historical operation status, not current-source admission.
+    pub async fn query_publication_operation(
+        &self,
+        idempotency_key: &str,
+        authority_clock: &dyn AuthorityClock,
+    ) -> Result<CompactionOperationStatusV1, AgentdError> {
+        let clock = CompactionOperationClock::new(authority_clock);
+        clock.now_unix_ms().map_err(compaction_error)?;
+        let (_operation, coordinator) = self.checked_coordinator().await?;
+        coordinator
+            .query_operation(idempotency_key, &clock)
+            .await
             .map_err(AgentdError::from)
     }
 

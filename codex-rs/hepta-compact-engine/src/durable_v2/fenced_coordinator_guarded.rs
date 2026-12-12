@@ -8,6 +8,7 @@
 
 #[path = "fenced_coordinator.rs"]
 mod original;
+pub use original::CompactionOperationStatusV1;
 
 use crate::durable_v2::source_use::CurrentSourceUsePreparationV1;
 use crate::durable_v2::source_use::CurrentSourceValidatedRecoveryErrorV1;
@@ -192,6 +193,18 @@ impl MemoryCheckpointCoordinatorV2 {
             .await?;
         self.inner
             .recover_current_checkpoint_validated(scope_id, purpose_id, authority_clock, validator)
+            .await
+    }
+
+    pub(super) async fn query_operation_with_clock(
+        &self,
+        idempotency_key: &str,
+        clock: &mut ClaimOperationClockV3<'_>,
+    ) -> Result<CompactionOperationStatusV1, CompactionCoordinatorErrorV2> {
+        self.verify_expected_active_manifest(self.active_registry_digest())
+            .await?;
+        self.inner
+            .query_operation_with_clock(idempotency_key, clock)
             .await
     }
 

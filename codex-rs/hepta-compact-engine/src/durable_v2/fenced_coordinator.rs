@@ -1,6 +1,10 @@
 //! Durable process fencing, anti-replay admission and source-retention fencing
 //! for the canonical compaction checkpoint coordinator.
 
+#[path = "admission_query.rs"]
+mod admission_query;
+pub use admission_query::CompactionOperationStatusV1;
+
 use crate::durable_v2::source_use::CurrentCheckpointHeadV1;
 use crate::durable_v2::source_use::CurrentSourceUsePreparationV1;
 use crate::durable_v2::source_use::CurrentSourceValidatedRecoveryErrorV1;
@@ -603,6 +607,14 @@ impl MemoryCheckpointCoordinatorV2 {
             return Err(fenced("source-use recovery reached the owner lease expiry"));
         }
         self.inner.validate_recovered_selection_at(selection, now)
+    }
+
+    pub(super) async fn query_operation_with_clock(
+        &self,
+        idempotency_key: &str,
+        clock: &mut ClaimOperationClockV3<'_>,
+    ) -> Result<CompactionOperationStatusV1, CompactionCoordinatorErrorV2> {
+        admission_query::query_operation(self, idempotency_key, clock).await
     }
 
     pub async fn revoke_checkpoint(

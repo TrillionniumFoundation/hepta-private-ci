@@ -46,11 +46,14 @@ use codex_hepta_cognitive_types::hnmf::ProvenanceRefV1;
 use codex_hepta_cognitive_types::hnmf::RetentionPolicyV1;
 use codex_hepta_cognitive_types::hnmf::SpanRangeV1;
 use codex_hepta_compact_engine::durable_v2::COMPACTION_TRUST_SCHEMA_VERSION;
+use codex_hepta_compact_engine::durable_v2::CompactionOperationStatusV1;
 use codex_hepta_compact_engine::durable_v2::CompactionTrustRoleV1;
 use codex_hepta_compact_engine::durable_v2::CompactionTrustedPrincipalV1;
 use codex_hepta_compact_engine::durable_v2::SignedCompactionTrustManifestV1;
 use codex_hepta_compact_engine::durable_v2::TrustEnrollmentV1;
 use codex_hepta_contracts::AgentId;
+use codex_hepta_contracts::AuthorityClock;
+use codex_hepta_contracts::AuthorityTrustError;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_fleet::AgentLifecycle;
 use codex_hepta_fleet::AgentManifest;
@@ -310,6 +313,13 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
     .await?;
     assert_eq!(compaction.owner_agent_id(), owner.as_str());
     assert_eq!(compaction.reconcile_startup(compaction_now).await?, 0);
+    let compaction_clock = FixtureCompactionClock(compaction_now * 1_000);
+    assert_eq!(
+        compaction
+            .query_publication_operation("operation:qualification:absent", &compaction_clock)
+            .await?,
+        CompactionOperationStatusV1::Absent,
+    );
     assert_eq!(host.writer().recovery_anchor().await?, expected);
 
     let now = i64::try_from(now_unix_seconds()?)?;
@@ -515,6 +525,12 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
         compaction.reconcile_startup(compaction_now + 1).await,
         Err(AgentdError::ProductionWriter(_))
     ));
+    assert!(matches!(
+        compaction
+            .query_publication_operation("operation:qualification:absent", &compaction_clock)
+            .await,
+        Err(AgentdError::ProductionWriter(_)),
+    ));
     let revoked_content = "This write must be rejected after live revocation.";
     let revoked_source = SourceDraft {
         scope: scope.clone(),
@@ -559,6 +575,15 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
     let post_recovery_anchor = reopened.recovery_anchor().await?;
     assert_ne!(post_recovery_anchor, expected);
     Ok(())
+}
+
+// This explicit fixture clock is not a production source-owner validator.
+struct FixtureCompactionClock(u64);
+
+impl AuthorityClock for FixtureCompactionClock {
+    fn now_unix_ms(&self) -> Result<u64, AuthorityTrustError> {
+        Ok(self.0)
+    }
 }
 
 fn now_unix_seconds() -> Result<u64, std::time::SystemTimeError> {

@@ -8,6 +8,7 @@
 
 #[path = "fenced_coordinator_guarded.rs"]
 mod guarded;
+pub use guarded::CompactionOperationStatusV1;
 
 use crate::durable_v2::source_use::CurrentSourceUsePreparationV1;
 use crate::durable_v2::source_use::CurrentSourceValidatedRecoveryErrorV1;
@@ -200,6 +201,20 @@ impl MemoryCheckpointCoordinatorV2 {
     {
         self.inner
             .recover_current_checkpoint_validated(scope_id, purpose_id, authority_clock, validator)
+            .await
+    }
+
+    /// Query the exact original operation without granting current payload use.
+    /// This never rewrites an admission or its historical commit timestamp.
+    pub async fn query_operation(
+        &self,
+        idempotency_key: &str,
+        authority_clock: &dyn AuthorityClock,
+    ) -> Result<CompactionOperationStatusV1, CompactionCoordinatorErrorV2> {
+        let mut clock = ClaimOperationClockV3::authority(authority_clock);
+        clock.sample_seconds()?;
+        self.inner
+            .query_operation_with_clock(idempotency_key, &mut clock)
             .await
     }
 
