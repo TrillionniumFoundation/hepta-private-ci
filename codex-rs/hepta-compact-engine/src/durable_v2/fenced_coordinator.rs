@@ -42,6 +42,7 @@ use crate::durable_v2::durable::DurableCompactionOutboxClaimV2;
 use crate::durable_v2::durable::DurableCompactionOutboxEventV1;
 use crate::durable_v2::durable::PublicationFenceV2;
 use crate::durable_v2::durable::validate_text_identity;
+use crate::durable_v2::durable::verify_mutation_fence_with_clock;
 use crate::durable_v2::durable::verify_publication_fence;
 use crate::operational_contract::MutationFenceContextV1;
 
@@ -345,6 +346,64 @@ impl MemoryCheckpointCoordinatorV2 {
         Ok(digest)
     }
 
+    pub(super) async fn publish_verified_checkpoint_with_clock(
+        &self,
+        idempotency_key: &str,
+        publication: &VerifiedCompactionPublicationV1,
+        retain_source_until_unix_seconds: u64,
+        clock: &mut ClaimOperationClockV3<'_>,
+    ) -> Result<CompactionPublicationReceiptV2, CompactionCoordinatorErrorV2> {
+        self.verify_fence(clock.sample_seconds()?).await?;
+        let now = clock.sample_seconds()?;
+        self.inner
+            .validate_publication(publication, retain_source_until_unix_seconds, now)?;
+        let fence = self.publication_fence(now);
+        let context = MutationFenceContextV1::new(
+            self.owner_id(),
+            fence.root_key_digest,
+            fence.manifest_digest,
+            fence.lease_token_digest,
+            fence.lease_epoch,
+            now,
+        )
+        .map_err(|_| CompactionCoordinatorErrorV2::Invalid("invalid publication fence context"))?;
+        reserve_publication_with_clock(
+            &self.metadata,
+            &context,
+            idempotency_key,
+            publication,
+            retain_source_until_unix_seconds,
+            clock,
+            &self.inner,
+        )
+        .await?;
+        let receipt = self
+            .inner
+            .publish_verified_checkpoint_with_clock(
+                idempotency_key,
+                publication,
+                retain_source_until_unix_seconds,
+                fence,
+                clock,
+            )
+            .await?;
+        finalize_publication_with_clock(
+            &self.metadata,
+            self.owner_id(),
+            idempotency_key,
+            receipt.publication_digest,
+            &fence,
+            clock,
+            |now| {
+                self.inner
+                    .validate_publication(publication, retain_source_until_unix_seconds, now)
+                    .map(|_| ())
+            },
+        )
+        .await?;
+        Ok(receipt)
+    }
+
     pub async fn publish_verified_checkpoint(
         &self,
         idempotency_key: &str,
@@ -630,6 +689,27 @@ impl MemoryCheckpointCoordinatorV2 {
         admission_recovery::reconcile_admissions(self, limit, clock).await
     }
 
+    pub(super) async fn revoke_checkpoint_with_clock(
+        &self,
+        checkpoint_digest: Digest32,
+        reason_digest: Digest32,
+        revoked_at_unix_seconds: u64,
+        clock: &mut ClaimOperationClockV3<'_>,
+    ) -> Result<Digest32, CompactionCoordinatorErrorV2> {
+        self.verify_fence(clock.sample_seconds()?).await?;
+        let now = clock.sample_seconds()?;
+        self.inner.validate_mutation_time(now)?;
+        self.inner
+            .revoke_checkpoint_with_clock(
+                checkpoint_digest,
+                reason_digest,
+                revoked_at_unix_seconds,
+                self.publication_fence(now),
+                clock,
+            )
+            .await
+    }
+
     pub async fn revoke_checkpoint(
         &self,
         checkpoint_digest: Digest32,
@@ -650,6 +730,35 @@ impl MemoryCheckpointCoordinatorV2 {
     /// Release the parent-source reservation only after the checkpoint is
     /// revoked, its outbox is settled, its retention deadline has elapsed and
     /// no live child checkpoint still depends on it.
+    pub(super) async fn release_source_retention_with_clock(
+        &self,
+        checkpoint_digest: Digest32,
+        clock: &mut ClaimOperationClockV3<'_>,
+    ) -> Result<(), CompactionCoordinatorErrorV2> {
+        self.verify_fence(clock.sample_seconds()?).await?;
+        let now = clock.sample_seconds()?;
+        self.inner.validate_mutation_time(now)?;
+        let fence = self.publication_fence(now);
+        let mut connection = self
+            .metadata
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .map_err(sql_error)?;
+        let temporal =
+            verify_mutation_fence_with_clock(&mut connection, self.owner_id(), &fence, clock)
+                .await?;
+        let now = temporal.sample_seconds(clock)?;
+        self.inner.validate_mutation_time(now)?;
+        release_source_retention_tx(&mut connection, self.owner_id(), checkpoint_digest, now)
+            .await?;
+        self.inner
+            .validate_mutation_time(temporal.sample_seconds(clock)?)?;
+        connection.commit().await.map_err(sql_error)?;
+        self.inner
+            .validate_mutation_time(temporal.sample_seconds(clock)?)?;
+        Ok(())
+    }
+
     pub async fn release_source_retention(
         &self,
         checkpoint_digest: Digest32,
@@ -1069,17 +1178,90 @@ async fn reserve_publication(
     retain_source_until: u64,
 ) -> Result<(), CompactionCoordinatorErrorV2> {
     validate_text_identity("idempotency key", idempotency_key)?;
-    let owner_id = fence.owner_id();
-    let root = fence.root_key_digest();
-    let manifest = fence.manifest_digest();
-    let now = fence.execution_now_unix_seconds();
     let mut connection = pool
         .begin_with("BEGIN IMMEDIATE")
         .await
         .map_err(sql_error)?;
+    reserve_publication_tx(
+        &mut connection,
+        fence,
+        idempotency_key,
+        publication,
+        retain_source_until,
+        fence.execution_now_unix_seconds(),
+    )
+    .await?;
+    connection.commit().await.map_err(sql_error)?;
+    Ok(())
+}
+
+async fn reserve_publication_with_clock(
+    pool: &SqlitePool,
+    fence: &MutationFenceContextV1,
+    idempotency_key: &str,
+    publication: &VerifiedCompactionPublicationV1,
+    retain_source_until: u64,
+    clock: &mut ClaimOperationClockV3<'_>,
+    coordinator: &CoreCoordinator,
+) -> Result<(), CompactionCoordinatorErrorV2> {
+    validate_text_identity("idempotency key", idempotency_key)?;
+    let mut connection = pool
+        .begin_with("BEGIN IMMEDIATE")
+        .await
+        .map_err(sql_error)?;
+    let transaction_fence = PublicationFenceV2 {
+        root_key_digest: fence.root_key_digest(),
+        manifest_digest: fence.manifest_digest(),
+        lease_token_digest: fence.lease_token_digest(),
+        lease_epoch: fence.lease_epoch(),
+        now_unix_seconds: clock.sample_seconds()?,
+    };
+    let temporal = verify_mutation_fence_with_clock(
+        &mut connection,
+        fence.owner_id(),
+        &transaction_fence,
+        clock,
+    )
+    .await?;
+    let now = temporal.sample_seconds(clock)?;
+    coordinator.validate_publication(publication, retain_source_until, now)?;
+    reserve_publication_tx(
+        &mut connection,
+        fence,
+        idempotency_key,
+        publication,
+        retain_source_until,
+        now,
+    )
+    .await?;
+    coordinator.validate_publication(
+        publication,
+        retain_source_until,
+        temporal.sample_seconds(clock)?,
+    )?;
+    connection.commit().await.map_err(sql_error)?;
+    coordinator.validate_publication(
+        publication,
+        retain_source_until,
+        temporal.sample_seconds(clock)?,
+    )?;
+    Ok(())
+}
+
+async fn reserve_publication_tx(
+    connection: &mut SqliteConnection,
+    fence: &MutationFenceContextV1,
+    idempotency_key: &str,
+    publication: &VerifiedCompactionPublicationV1,
+    retain_source_until: u64,
+    now: u64,
+) -> Result<(), CompactionCoordinatorErrorV2> {
+    let owner_id = fence.owner_id();
+    let root = fence.root_key_digest();
+    let manifest = fence.manifest_digest();
     let result = async {
         verify_publication_fence(
-            &mut connection,
+            connection,
             owner_id,
             &PublicationFenceV2 {
                 root_key_digest: root,
@@ -1193,7 +1375,6 @@ async fn reserve_publication(
     }
     .await;
     result?;
-    connection.commit().await.map_err(sql_error)?;
     Ok(())
 }
 
@@ -1219,6 +1400,40 @@ async fn finalize_publication(
     )
     .await?;
     transaction.commit().await.map_err(sql_error)?;
+    Ok(())
+}
+
+async fn finalize_publication_with_clock<F>(
+    pool: &SqlitePool,
+    owner_id: &str,
+    idempotency_key: &str,
+    publication_digest: Digest32,
+    fence: &PublicationFenceV2,
+    clock: &mut ClaimOperationClockV3<'_>,
+    mut validate_current: F,
+) -> Result<(), CompactionCoordinatorErrorV2>
+where
+    F: FnMut(u64) -> Result<(), CompactionCoordinatorErrorV2>,
+{
+    let mut transaction = pool
+        .begin_with("BEGIN IMMEDIATE")
+        .await
+        .map_err(sql_error)?;
+    let temporal =
+        verify_mutation_fence_with_clock(&mut transaction, owner_id, fence, clock).await?;
+    let now = temporal.sample_seconds(clock)?;
+    validate_current(now)?;
+    finalize_publication_tx(
+        &mut transaction,
+        owner_id,
+        idempotency_key,
+        publication_digest,
+        now,
+    )
+    .await?;
+    validate_current(temporal.sample_seconds(clock)?)?;
+    transaction.commit().await.map_err(sql_error)?;
+    validate_current(temporal.sample_seconds(clock)?)?;
     Ok(())
 }
 
@@ -1545,3 +1760,7 @@ fn corrupt(message: &'static str) -> CompactionCoordinatorErrorV2 {
 #[cfg(test)]
 #[path = "fenced_coordinator_tests.rs"]
 mod concurrency_tests;
+
+#[cfg(test)]
+#[path = "mutation_publication_phase_tests.rs"]
+mod mutation_publication_phase_tests;

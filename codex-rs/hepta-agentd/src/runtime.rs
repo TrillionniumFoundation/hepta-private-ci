@@ -40,6 +40,10 @@ pub async fn run(
     mut config: AgentdConfig,
     arg0_paths: Arg0DispatchPaths,
 ) -> Result<(), AgentdError> {
+    let compaction_recovery = config.take_compaction_recovery_runtime();
+    if let Some(recovery) = &compaction_recovery {
+        recovery.require_configuration(&config)?;
+    }
     let production_operations = config.take_production_operations();
     let plasticity_bootstrap = config.take_plasticity_runtime_bootstrap();
     let shared_terminal_runtime = config.take_shared_terminal_runtime();
@@ -225,6 +229,17 @@ pub async fn run(
         }
         None => None,
     };
+    let compaction_recovery = match compaction_recovery {
+        Some(recovery) => {
+            let writer = production_writer_host.as_ref().ok_or_else(|| {
+                AgentdError::Protocol(
+                    "compaction recovery lost its recovered writer owner".to_string(),
+                )
+            })?;
+            Some(recovery.attach(&identity, Arc::clone(writer))?)
+        }
+        None => None,
+    };
     let cognitive_runtime = attach_federation_after_generation_fence(
         &state,
         cognitive_runtime,
@@ -247,6 +262,9 @@ pub async fn run(
         state.refresh_generation()?;
         state.attach_automation_effect_host(Arc::new(host))?;
     }
+    if let Some(owner) = &compaction_recovery {
+        owner.reconcile_once(state.as_ref()).await?;
+    }
     state.mark_runtime_prerequisites_ready()?;
     let cancellation = CancellationToken::new();
     let control = AgentdControlServer::bind(
@@ -263,6 +281,16 @@ pub async fn run(
             tasks.spawn_required(
                 "production-operation-reconciler",
                 run_production_operation_reconciler(host, interval, cancellation.clone()),
+            )?;
+        }
+        if let Some(owner) = compaction_recovery {
+            tasks.spawn_required(
+                "compaction-metadata-recovery",
+                owner.run(
+                    Arc::clone(&state),
+                    cancellation.clone(),
+                    Arc::clone(&writer_lock),
+                ),
             )?;
         }
         tasks.spawn_required("control-server", control.run())?;

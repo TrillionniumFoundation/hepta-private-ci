@@ -183,6 +183,11 @@ pub struct MemoryCheckpointCoordinatorV2 {
 }
 
 impl MemoryCheckpointCoordinatorV2 {
+    #[cfg(test)]
+    pub(super) fn replace_mutation_test_pool(&mut self, pool: sqlx::SqlitePool) {
+        self.store.replace_mutation_test_pool(pool);
+    }
+
     pub async fn open_with_manifest_chain(
         database_url: &str,
         owner_id: &str,
@@ -289,7 +294,46 @@ impl MemoryCheckpointCoordinatorV2 {
         retain_source_until_unix_seconds: u64,
         fence: PublicationFenceV2,
     ) -> Result<CompactionPublicationReceiptV2, CompactionCoordinatorErrorV2> {
-        let now_unix_seconds = fence.now_unix_seconds;
+        self.publish_verified_checkpoint_with_optional_clock(
+            idempotency_key,
+            publication,
+            retain_source_until_unix_seconds,
+            fence,
+            None,
+        )
+        .await
+    }
+
+    pub(super) async fn publish_verified_checkpoint_with_clock(
+        &self,
+        idempotency_key: &str,
+        publication: &VerifiedCompactionPublicationV1,
+        retain_source_until_unix_seconds: u64,
+        fence: PublicationFenceV2,
+        clock: &mut ClaimOperationClockV3<'_>,
+    ) -> Result<CompactionPublicationReceiptV2, CompactionCoordinatorErrorV2> {
+        self.publish_verified_checkpoint_with_optional_clock(
+            idempotency_key,
+            publication,
+            retain_source_until_unix_seconds,
+            fence,
+            Some(clock),
+        )
+        .await
+    }
+
+    async fn publish_verified_checkpoint_with_optional_clock(
+        &self,
+        idempotency_key: &str,
+        publication: &VerifiedCompactionPublicationV1,
+        retain_source_until_unix_seconds: u64,
+        fence: PublicationFenceV2,
+        mut clock: Option<&mut ClaimOperationClockV3<'_>>,
+    ) -> Result<CompactionPublicationReceiptV2, CompactionCoordinatorErrorV2> {
+        let now_unix_seconds = match clock.as_deref_mut() {
+            Some(clock) => clock.sample_seconds()?,
+            None => fence.now_unix_seconds,
+        };
         let registry = self.validate_publication(
             publication,
             retain_source_until_unix_seconds,
@@ -354,7 +398,21 @@ impl MemoryCheckpointCoordinatorV2 {
         )?;
 
         let started = Instant::now();
-        let receipt = self.store.publish(&bundle, fence).await?;
+        let receipt = match clock {
+            Some(clock) => {
+                self.store
+                    .publish_with_clock(&bundle, fence, clock, |now| {
+                        self.validate_publication(
+                            publication,
+                            retain_source_until_unix_seconds,
+                            now,
+                        )
+                        .map(|_| ())
+                    })
+                    .await?
+            }
+            None => self.store.publish(&bundle, fence).await?,
+        };
         let publish_latency_micros = saturating_micros(started.elapsed().as_micros());
         let payload_bytes = u64::try_from(publication.candidate().semantic_payload().payload.len())
             .unwrap_or(u64::MAX);
@@ -603,6 +661,35 @@ impl MemoryCheckpointCoordinatorV2 {
             metrics,
             publication,
         })
+    }
+
+    pub(super) fn validate_mutation_time(
+        &self,
+        now_unix_seconds: u64,
+    ) -> Result<(), CompactionCoordinatorErrorV2> {
+        self.active_registry()?
+            .validate_current_at(now_unix_seconds)?;
+        Ok(())
+    }
+
+    pub(super) async fn revoke_checkpoint_with_clock(
+        &self,
+        checkpoint_digest: Digest32,
+        reason_digest: Digest32,
+        revoked_at_unix_seconds: u64,
+        fence: PublicationFenceV2,
+        clock: &mut ClaimOperationClockV3<'_>,
+    ) -> Result<Digest32, CompactionCoordinatorErrorV2> {
+        self.store
+            .revoke_checkpoint_with_clock(
+                checkpoint_digest,
+                reason_digest,
+                revoked_at_unix_seconds,
+                &fence,
+                clock,
+                |now| self.validate_mutation_time(now),
+            )
+            .await
     }
 
     pub async fn revoke_checkpoint(
