@@ -10,7 +10,6 @@
 
 use std::error::Error as StdError;
 use std::fmt;
-use std::fs;
 use std::path::Path;
 use std::path::PathBuf;
 
@@ -32,6 +31,7 @@ use persistence::encode_state;
 use persistence::lock_journal;
 use persistence::parse_digest;
 use persistence::phase_name;
+use persistence::read_journal;
 use persistence::sync_journal_directory;
 use persistence::validate_envelope;
 use persistence::write_atomic;
@@ -276,7 +276,7 @@ impl CellSplitMigrationOwnerV1 {
     ) -> Result<Self, CellSplitMigrationError> {
         let path = path.as_ref();
         let _lock = lock_journal(path)?;
-        let bytes = fs::read(path).map_err(|_| CellSplitMigrationError::JournalIo)?;
+        let bytes = read_journal(path).map_err(|_| CellSplitMigrationError::JournalIo)?;
         let envelope: PersistedEnvelope =
             serde_json::from_slice(&bytes).map_err(|_| CellSplitMigrationError::JournalCorrupt)?;
         validate_envelope(&envelope)?;
@@ -401,7 +401,7 @@ impl CellSplitMigrationOwnerV1 {
         envelope.witness = witness.to_string();
         if let Some(path) = &self.journal_path {
             let _lock = lock_journal(path)?;
-            match fs::read(path) {
+            match read_journal(path) {
                 Ok(current) => {
                     let current: PersistedEnvelope = serde_json::from_slice(&current)
                         .map_err(|_| CellSplitMigrationError::JournalCorrupt)?;

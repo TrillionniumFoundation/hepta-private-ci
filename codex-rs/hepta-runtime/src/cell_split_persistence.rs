@@ -1,5 +1,8 @@
 use std::fs;
 use std::fs::File;
+use std::fs::OpenOptions;
+use std::io;
+use std::io::Read;
 use std::io::Write;
 use std::path::Path;
 
@@ -169,21 +172,59 @@ pub(super) fn lock_journal(path: &Path) -> Result<File, CellSplitMigrationError>
     {
         use std::os::unix::fs::OpenOptionsExt;
 
-        options.mode(0o600).custom_flags(libc::O_NOFOLLOW);
+        options.mode(0o600);
     }
-    let lock = options
-        .open(path.with_file_name(name))
+    let lock = open_journal_entry(&mut options, &path.with_file_name(name))
         .map_err(|_| CellSplitMigrationError::JournalIo)?;
-    if !lock
-        .metadata()
-        .map_err(|_| CellSplitMigrationError::JournalIo)?
-        .is_file()
-    {
-        return Err(CellSplitMigrationError::JournalIo);
-    }
     lock.lock()
         .map_err(|_| CellSplitMigrationError::JournalIo)?;
     Ok(lock)
+}
+
+/// Open the final directory entry without redirecting an owner to a different
+/// file. Check the opened handle before any read or advisory lock.
+fn open_journal_entry(options: &mut OpenOptions, path: &Path) -> io::Result<File> {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+
+        options.custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK);
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::OpenOptionsExt;
+
+        const FILE_FLAG_OPEN_REPARSE_POINT: u32 = 0x0020_0000;
+        options.custom_flags(FILE_FLAG_OPEN_REPARSE_POINT);
+    }
+    let file = options.open(path)?;
+    let metadata = file.metadata()?;
+    if !metadata.is_file() {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            "cell split journal entry must be an ordinary file",
+        ));
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::MetadataExt;
+
+        const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x0400;
+        if metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidData,
+                "cell split journal entry must not be a reparse point",
+            ));
+        }
+    }
+    Ok(file)
+}
+
+pub(super) fn read_journal(path: &Path) -> io::Result<Vec<u8>> {
+    let mut file = open_journal_entry(File::options().read(true), path)?;
+    let mut bytes = Vec::new();
+    file.read_to_end(&mut bytes)?;
+    Ok(bytes)
 }
 
 pub(super) fn write_atomic(
