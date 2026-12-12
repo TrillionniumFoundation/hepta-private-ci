@@ -13,7 +13,9 @@ use codex_exec_server::LOCAL_ENVIRONMENT_ID;
 use codex_exec_server::REMOTE_ENVIRONMENT_ID;
 use codex_exec_server::RemoveOptions;
 use codex_features::Feature;
+use codex_network_proxy::NetworkMode;
 use codex_network_proxy::NetworkProxyConfig;
+use codex_network_proxy::RemoteNetworkProxyConfig;
 use codex_protocol::approvals::NetworkApprovalContext;
 use codex_protocol::approvals::NetworkApprovalProtocol;
 use codex_protocol::approvals::NetworkPolicyAmendment;
@@ -925,7 +927,7 @@ async fn user_network_approval_once_session_and_denial_semantics() -> Result<()>
     assert_eq!(approval.approval_id.as_deref(), None);
     let first_approval_call_id = approval.call_id.clone();
     assert!(!approval.turn_id.is_empty());
-    assert_eq!(approval.cwd, test.config.cwd);
+    assert_eq!(approval.cwd, test.cwd.path().abs());
     assert_eq!(
         approval.reason.as_deref(),
         Some("codex-network-test.invalid is not in the allowed_domains")
@@ -2008,7 +2010,10 @@ async fn owner_network_policy_follows_the_selected_remote_command() -> Result<()
     skip_if_no_remote_env!(Ok(()));
 
     let server = start_mock_server().await;
-    let mut scenarios = vec![("ROOTED", managed_network_unified_exec_test(&server).await?)];
+    let mut scenarios = vec![(
+        "ROOTED",
+        managed_network_unified_exec_test_with_remote_proxy(&server).await?,
+    )];
     for (scenario, configured_controller) in [("ROOTLESS", false), ("USER_ROOTED", true)] {
         let mut builder = test_codex().with_config(move |config| {
             for feature in [Feature::UnifiedExec, Feature::ExecPermissionApprovals] {
@@ -2200,7 +2205,7 @@ async fn approved_network_host_for_one_environment_still_prompts_in_another() ->
     skip_if_no_remote_env!(Ok(()));
 
     let server = start_mock_server().await;
-    let test = managed_network_unified_exec_test(&server).await?;
+    let test = managed_network_unified_exec_test_with_remote_proxy(&server).await?;
     let local_cwd = TempDir::new()?;
     let remote_cwd = PathBuf::from(format!(
         "/tmp/codex-network-approval-{}",
@@ -2332,6 +2337,28 @@ async fn managed_network_unified_exec_test_with_features(
     server: &wiremock::MockServer,
     features: &[Feature],
 ) -> Result<TestCodex> {
+    managed_network_unified_exec_test_with_proxy_mode(
+        server, features, /*remote_plain_http_proxy*/ false,
+    )
+    .await
+}
+
+async fn managed_network_unified_exec_test_with_remote_proxy(
+    server: &wiremock::MockServer,
+) -> Result<TestCodex> {
+    managed_network_unified_exec_test_with_proxy_mode(
+        server,
+        &[],
+        /*remote_plain_http_proxy*/ true,
+    )
+    .await
+}
+
+async fn managed_network_unified_exec_test_with_proxy_mode(
+    server: &wiremock::MockServer,
+    features: &[Feature],
+    remote_plain_http_proxy: bool,
+) -> Result<TestCodex> {
     let home = Arc::new(TempDir::new()?);
     fs::write(
         home.path().join("config.toml"),
@@ -2370,6 +2397,38 @@ allow_local_binding = true
                 .permissions
                 .set_permission_profile(permission_profile_for_config)
                 .expect("set permission profile");
+            if remote_plain_http_proxy {
+                // These fixtures exercise plain HTTP policy routing, not TLS interception.
+                // TOML Limited mode enables MITM, which the remote executor cannot carry.
+                let original_policy = config
+                    .permissions
+                    .network
+                    .as_ref()
+                    .expect("managed proxy fixture")
+                    .environment_policy();
+                let requirements = config
+                    .config_layer_stack
+                    .requirements()
+                    .network
+                    .as_ref()
+                    .map(|network| network.value.clone());
+                let proxy_config = NetworkProxyConfig {
+                    enabled: true,
+                    mode: NetworkMode::Limited,
+                    allow_local_binding: true,
+                    ..NetworkProxyConfig::default()
+                };
+                RemoteNetworkProxyConfig::from_effective_config(&proxy_config)
+                    .expect("plain HTTP fixture proxy must support remote execution");
+                let proxy = NetworkProxySpec::from_config_and_constraints(
+                    proxy_config,
+                    requirements,
+                    config.permissions.permission_profile(),
+                )
+                .expect("preserve managed proxy constraints");
+                assert_eq!(proxy.environment_policy(), original_policy);
+                config.permissions.network = Some(proxy);
+            }
         });
     let test = builder.build_with_remote_and_local_env(server).await?;
     assert!(
@@ -2689,7 +2748,9 @@ async fn expect_network_approval_target(
             Ok(approval)
         }
         EventMsg::TurnComplete(_) => {
-            panic!("expected network approval request before completion");
+            panic!(
+                "expected network approval request for {expected_environment_id} before completion"
+            );
         }
         other => panic!("unexpected event: {other:?}"),
     }
