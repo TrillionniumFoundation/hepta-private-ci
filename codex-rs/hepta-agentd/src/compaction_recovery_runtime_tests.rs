@@ -224,9 +224,8 @@ async fn actual_agentd_runtime_advances_durable_pages_and_propagates_required_ow
             // Startup can inspect only the next 256 rows (through sequence512).
             // Sequence513 therefore proves the supervised periodic owner ran.
             if let Some((round, last, high)) = fixture.cursor().await?
-                && round >= 1
-                && last == 513
                 && high == 513
+                && (round > 1 || (round == 1 && last == 513))
                 && client.health().await.is_ok_and(|health| health.ready)
             {
                 break;
@@ -241,7 +240,7 @@ async fn actual_agentd_runtime_advances_durable_pages_and_propagates_required_ow
             result = &mut running.0 => anyhow::bail!("runtime ended before durable progress/readiness: {result:?}"),
             observed = &mut observe => observed,
         }
-    }).await??;
+    }).await.context("waiting for durable periodic recovery and runtime readiness")??;
     let unchanged: i64 = sqlx::query_scalar(
         "SELECT COUNT(*) FROM compaction_publication_admissions_v2
          WHERE owner_id = ? AND state = 'reserved'
@@ -253,7 +252,9 @@ async fn actual_agentd_runtime_advances_durable_pages_and_propagates_required_ow
     assert_eq!(unchanged, 513);
 
     fixture.live.store(false, Ordering::SeqCst);
-    let result = timeout(Duration::from_secs(20), &mut running.0).await??;
+    let result = timeout(Duration::from_secs(20), &mut running.0)
+        .await
+        .context("waiting for required recovery failure after live writer revocation")??;
     assert!(matches!(
         result,
         Err(AgentdError::ProductionWriter(ProductionWriterError::AuthorityRejected(reason)))
