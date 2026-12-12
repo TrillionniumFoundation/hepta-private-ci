@@ -11,7 +11,9 @@ use codex_hepta_automation::AutomationStore;
 use codex_hepta_cognitive_store::DurableCognitiveStore as CognitiveStore;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_fleet::AgentLifecycle;
+use codex_hepta_fleet::AgentRecord;
 use codex_hepta_fleet::FleetRegistry;
+use codex_hepta_fleet::FleetRegistryError;
 use codex_hepta_learning_ledger::DurableRunStartJournal;
 use codex_hepta_learning_ledger::RunStartRecordV1;
 use codex_hepta_types::Digest32;
@@ -29,6 +31,8 @@ use crate::RuntimeComposition;
 
 #[path = "state_control.rs"]
 mod control;
+#[path = "state_generation_read.rs"]
+mod generation_read;
 
 pub(crate) struct AgentdState {
     pub(crate) context_plans: crate::cognitive_context::ContextPlanningHostV1,
@@ -56,6 +60,7 @@ pub(crate) struct AgentdState {
     >,
     identity: AgentdIdentity,
     registry: FleetRegistry,
+    generation_reads: Arc<tokio::sync::Semaphore>,
     runtime: Mutex<RuntimeState>,
     events: Mutex<EventBuffer>,
     automation: Mutex<Option<AutomationStore>>,
@@ -218,6 +223,7 @@ impl AgentdState {
             }),
             identity,
             registry,
+            generation_reads: Arc::new(tokio::sync::Semaphore::new(generation_read::CAPACITY)),
             events: Mutex::new(events),
             automation: Mutex::new(None),
             cognitive: Mutex::new(None),
@@ -380,16 +386,38 @@ impl AgentdState {
     pub(crate) fn refresh_generation(&self) -> Result<(), AgentdError> {
         // Registration/startup retains fleet-wide validation. Serving an
         // already admitted generation must not scan or depend on peer stores.
-        let record = self
-            .registry
-            .load_agent(&self.identity.agent_id)
-            .map_err(|_| {
-                self.mark_fenced();
-                AgentdError::GenerationFenced(format!(
-                    "agent {} control record is unavailable or invalid",
-                    self.identity.agent_id
-                ))
-            })?;
+        self.apply_generation_observation(self.registry.load_agent(&self.identity.agent_id))
+    }
+
+    pub(crate) async fn refresh_generation_async(&self) -> Result<(), AgentdError> {
+        let registry = self.registry.clone();
+        let agent_id = self.identity.agent_id.clone();
+        // The worker owns only a read-only registry observation and its capacity
+        // permit. It cannot mutate State after this awaiting request is dropped.
+        let record = generation_read::observe(Arc::clone(&self.generation_reads), move || {
+            registry.load_agent(&agent_id)
+        })
+        .await
+        .map_err(|_error| {
+            self.mark_fenced();
+            AgentdError::GenerationFenced(
+                "agent control observation worker is unavailable".to_string(),
+            )
+        })?;
+        self.apply_generation_observation(record)
+    }
+
+    fn apply_generation_observation(
+        &self,
+        record: Result<AgentRecord, FleetRegistryError>,
+    ) -> Result<(), AgentdError> {
+        let record = record.map_err(|_| {
+            self.mark_fenced();
+            AgentdError::GenerationFenced(format!(
+                "agent {} control record is unavailable or invalid",
+                self.identity.agent_id
+            ))
+        })?;
         if record.layout.home_root() != self.identity.home_root
             || record.layout.run_root() != self.identity.run_root
             || record.layout.cognitive_root() != self.identity.layout.cognitive_root()
@@ -423,6 +451,13 @@ impl AgentdState {
         }
 
         let mut runtime = self.runtime.lock().map_err(poisoned_state)?;
+        // An observation may complete before a newer concurrent refresh but be
+        // applied later. It must not reopen admission after that newer cut.
+        if record.lifecycle.generation < runtime.current_generation {
+            return Err(AgentdError::GenerationFenced(
+                "agent lifecycle observation predates the applied generation".to_string(),
+            ));
+        }
         if runtime.current_generation != record.lifecycle.generation
             || runtime.lifecycle != record.lifecycle.lifecycle
         {

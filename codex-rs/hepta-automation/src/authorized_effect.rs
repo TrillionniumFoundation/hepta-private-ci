@@ -44,6 +44,7 @@ use crate::TaskFlowTransition;
 use crate::effect_dispatch_ledger::EffectDispatchAttempt;
 use crate::effect_dispatch_ledger::EffectDispatchObservationKind;
 use crate::effect_dispatch_ledger::EffectDispatchStart;
+use crate::effect_dispatch_wire::EffectWireRetention;
 
 const MAX_AUTHORIZED_EFFECT_DEPENDENCIES: usize = 128;
 const MAX_EFFECT_ID_BYTES: usize = 256;
@@ -773,6 +774,28 @@ impl AutomationStore {
         signed_grant: &SignedFinalUseGrant,
         expected_binding: &FinalUseBinding,
     ) -> Result<TaskFlowStepReceipt, AuthorizedEffectError> {
+        self.execute_authorized_taskflow_effect_with_retention(
+            authority,
+            driver,
+            request,
+            signed_grant,
+            expected_binding,
+            EffectWireRetention::DigestOnly,
+        )
+        .await
+    }
+
+    pub(crate) async fn execute_authorized_taskflow_effect_with_retention<
+        D: AuthorizedEffectDriver,
+    >(
+        &self,
+        authority: &FinalUseAuthority,
+        driver: &mut D,
+        request: AuthorizedEffectExecutionRequest<'_>,
+        signed_grant: &SignedFinalUseGrant,
+        expected_binding: &FinalUseBinding,
+        retention: EffectWireRetention,
+    ) -> Result<TaskFlowStepReceipt, AuthorizedEffectError> {
         let AuthorizedEffectExecutionRequest {
             intent,
             wire_payload,
@@ -784,6 +807,16 @@ impl AutomationStore {
         if Sha256Digest::for_bytes(wire_payload) != intent.payload_digest {
             return Err(AuthorizedEffectError::BindingMismatch);
         }
+        let retained_wire_payload = match retention {
+            EffectWireRetention::DigestOnly => None,
+            EffectWireRetention::RetainExact => {
+                crate::effect_dispatch_wire::validate_retained_wire(
+                    &intent.payload_digest,
+                    wire_payload,
+                )?;
+                Some(wire_payload)
+            }
+        };
         let intent_digest = intent.digest()?;
         let payload_digest = &intent.payload_digest;
         let current = self
@@ -870,6 +903,7 @@ impl AutomationStore {
                 command_id,
                 fence,
                 now_ms,
+                retained_wire_payload,
             )
             .await?;
         let durable = match start {
@@ -1105,6 +1139,7 @@ impl AutomationStore {
                 command_id,
                 fence,
                 now_ms,
+                /*retained_wire_payload*/ None,
             )
             .await?;
         let durable = match start {

@@ -69,6 +69,7 @@ async fn cancellation_or_expiry_after_preflight_prevents_the_dispatch_barrier() 
                 "record-effect",
                 &fence,
                 started_at_ms,
+                /*retained_wire_payload*/ None,
             )
             .await;
         assert!(result.is_err());
@@ -99,6 +100,7 @@ async fn admitted_attempt(store: &AutomationStore, fence: &TaskFlowFence) {
             "record-effect",
             fence,
             /*started_at_ms*/ 21,
+            /*retained_wire_payload*/ None,
         )
         .await
         .expect("admit provider attempt");
@@ -223,6 +225,7 @@ async fn only_one_unfinished_effect_crosses_the_run_dispatch_barrier() {
                 "record-effect-2",
                 &fence,
                 /*started_at_ms*/ 22,
+                /*retained_wire_payload*/ None,
             )
             .await,
         Err(TaskFlowError::Conflict(_)),

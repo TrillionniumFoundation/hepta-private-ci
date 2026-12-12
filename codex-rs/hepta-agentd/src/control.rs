@@ -24,6 +24,12 @@ use crate::AgentdState;
 use crate::MAX_CONTROL_FRAME_BYTES;
 use crate::error::io_context;
 
+#[path = "control_diagnostics.rs"]
+mod diagnostics;
+
+pub(crate) use diagnostics::ControlPhase;
+pub(crate) use diagnostics::record_phase;
+
 const CONNECTION_CAPACITY: usize = 32;
 const IO_TIMEOUT: Duration = Duration::from_secs(2);
 const OVERLOAD_WRITE_TIMEOUT: Duration = Duration::from_millis(50);
@@ -82,7 +88,20 @@ impl AgentdControlServer {
             let state = Arc::clone(&self.state);
             tokio::spawn(async move {
                 let _permit = permit;
-                let _ = timeout(IO_TIMEOUT, serve_connection(stream, state)).await;
+                let observation = Arc::new(diagnostics::ConnectionObservation::default());
+                let result = timeout(
+                    IO_TIMEOUT,
+                    diagnostics::observe(Arc::clone(&observation), serve_connection(stream, state)),
+                )
+                .await;
+                match result {
+                    Ok(Ok(())) => {}
+                    Ok(Err(error)) => eprintln!(
+                        "{}",
+                        observation.failure(diagnostics::handler_error_class(&error))
+                    ),
+                    Err(_elapsed) => eprintln!("{}", observation.failure("timeout")),
+                }
             });
         }
     }
@@ -111,6 +130,7 @@ async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result
             "agentd control request must be one bounded newline JSON frame".to_string(),
         ));
     }
+    record_phase(ControlPhase::DecodeFrame);
     let request: AgentdRequest = serde_json::from_slice(&frame)?;
     let response = if request.schema_version != AGENTD_CONTROL_SCHEMA_VERSION {
         error_response(
@@ -135,6 +155,7 @@ async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result
             ),
         }
     };
+    record_phase(ControlPhase::EncodeResponse);
     let mut bytes = serde_json::to_vec(&response)?;
     bytes.push(b'\n');
     if bytes.len() as u64 > MAX_CONTROL_FRAME_BYTES {
@@ -142,7 +163,9 @@ async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result
             "agentd control response exceeded frame bound".to_string(),
         ));
     }
+    record_phase(ControlPhase::WriteResponse);
     writer.write_all(&bytes).await?;
+    record_phase(ControlPhase::Shutdown);
     writer.shutdown().await?;
     Ok(())
 }

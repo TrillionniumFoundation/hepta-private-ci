@@ -489,7 +489,12 @@ async fn monitor_runtime(
                 "agentd runtime was fenced by an owner or generation violation".to_string(),
             ));
         }
-        if let Err(error) = state.refresh_generation() {
+        let observation = tokio::select! {
+            biased;
+            () = cancellation.cancelled() => return Ok(()),
+            observation = state.refresh_generation_async() => observation,
+        };
+        if let Err(error) = observation {
             state.mark_fenced();
             return Err(error);
         }
