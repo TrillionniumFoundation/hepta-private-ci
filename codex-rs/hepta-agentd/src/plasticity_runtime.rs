@@ -84,8 +84,47 @@ struct RuntimeBudgetPermitsV1 {
 }
 
 #[derive(Clone)]
+enum RuntimeServiceClockV1 {
+    Native,
+    #[cfg(test)]
+    Fixture(Arc<dyn Fn() -> Result<u64, AgentdError> + Send + Sync>),
+}
+
+impl RuntimeServiceClockV1 {
+    fn now(&self) -> Result<u64, AgentdError> {
+        match self {
+            Self::Native => crate::authbus_ingress::now_ms().map(|now| now / 1_000),
+            #[cfg(test)]
+            Self::Fixture(clock) => clock(),
+        }
+    }
+
+    fn admission_time(
+        &self,
+        admitted_at: u64,
+        deadline_unix_seconds: u64,
+        deadline: Instant,
+    ) -> Result<u64, PlasticityRuntimeCallErrorV1> {
+        let now = self
+            .now()
+            .map_err(PlasticityRuntimeCallErrorV1::Lifecycle)?;
+        if now < admitted_at {
+            return Err(PlasticityRuntimeCallErrorV1::Lifecycle(
+                AgentdError::Invalid("plasticity service clock precedes request admission".into()),
+            ));
+        }
+        if now >= deadline_unix_seconds || Instant::now() >= deadline {
+            return Err(PlasticityRuntimeCallErrorV1::DeadlineExceeded);
+        }
+        Ok(now)
+    }
+}
+
+#[derive(Clone)]
 struct RuntimeExecutionLifetimeV1 {
     cancellation: CancellationToken,
+    // Chosen by the owner, never supplied through a proposal handle.
+    service_clock: RuntimeServiceClockV1,
     // The production run entry requires this lease. Only isolated internal
     // fixtures omit it; no public proposal handle can select or replace it.
     _process_writer_lock: Option<Arc<std::fs::File>>,
@@ -94,6 +133,7 @@ struct RuntimeExecutionLifetimeV1 {
 struct ParameterCommandV1 {
     request: Box<ParameterPlasticityProductRequestV1>,
     now: u64,
+    deadline_unix_seconds: u64,
     deadline: Instant,
     enqueued_at: Instant,
     _permits: RuntimeBudgetPermitsV1,
@@ -104,6 +144,7 @@ struct ParameterCommandV1 {
 struct TopologyCommandV1 {
     request: Box<TopologyPlasticityProductRequestV1>,
     now: u64,
+    deadline_unix_seconds: u64,
     deadline: Instant,
     enqueued_at: Instant,
     _permits: RuntimeBudgetPermitsV1,
@@ -152,6 +193,7 @@ impl PlasticityRuntimeHandleV1 {
         let command = ParameterCommandV1 {
             request: Box::new(request),
             now,
+            deadline_unix_seconds,
             deadline,
             enqueued_at: Instant::now(),
             _permits: permits,
@@ -198,6 +240,7 @@ impl PlasticityRuntimeHandleV1 {
         let command = TopologyCommandV1 {
             request: Box::new(request),
             now,
+            deadline_unix_seconds,
             deadline,
             enqueued_at: Instant::now(),
             _permits: permits,
@@ -469,6 +512,7 @@ pub(crate) fn spawn_plasticity_runtime_v1(
                         state,
                         RuntimeExecutionLifetimeV1 {
                             cancellation,
+                            service_clock: RuntimeServiceClockV1::Fixture(Arc::new(|| Ok(50))),
                             _process_writer_lock: None,
                         },
                     )

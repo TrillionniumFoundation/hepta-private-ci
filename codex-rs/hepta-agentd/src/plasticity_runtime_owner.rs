@@ -13,6 +13,7 @@ impl PlasticityRuntimeOwnerV1 {
             state,
             RuntimeExecutionLifetimeV1 {
                 cancellation,
+                service_clock: RuntimeServiceClockV1::Native,
                 _process_writer_lock: Some(process_writer_lock),
             },
         )
@@ -165,6 +166,7 @@ impl PlasticityRuntimeOwnerV1 {
         let stores = Arc::clone(&self.stores);
         let metrics = Arc::clone(&self.metrics);
         let cancellation = lifetime.cancellation.clone();
+        let service_clock = lifetime.service_clock.clone();
         let result = run_reserved_blocking(command._permits, lifetime, move || {
             // Work can wait in Tokio's blocking queue after dequeue. Recheck the
             // live generation, response and monotonic deadline at actual start.
@@ -199,6 +201,51 @@ impl PlasticityRuntimeOwnerV1 {
             }
             let product = match stores.lock() {
                 Ok(mut stores) => {
+                    // Lock waits do not retain admission authority. These
+                    // checks return before any owner or registry mutation.
+                    if command.response.is_closed() || cancellation.is_cancelled() {
+                        metrics
+                            .cancelled_before_start
+                            .fetch_add(1, Ordering::Relaxed);
+                        return (command.response, Err(PlasticityRuntimeCallErrorV1::Closed));
+                    }
+                    let ready = match state.plasticity_admission_ready() {
+                        Ok(ready) => ready,
+                        Err(error) => {
+                            return (
+                                command.response,
+                                Err(PlasticityRuntimeCallErrorV1::Lifecycle(error)),
+                            );
+                        }
+                    };
+                    if !ready {
+                        metrics.unavailable.fetch_add(1, Ordering::Relaxed);
+                        return (
+                            command.response,
+                            Err(PlasticityRuntimeCallErrorV1::Unavailable),
+                        );
+                    }
+                    // Generation refresh can itself perform I/O. Sample the
+                    // owner's time afterwards and retain both original deadlines.
+                    let now = match service_clock.admission_time(
+                        command.now,
+                        command.deadline_unix_seconds,
+                        command.deadline,
+                    ) {
+                        Ok(now) => now,
+                        Err(error) => {
+                            if matches!(error, PlasticityRuntimeCallErrorV1::DeadlineExceeded) {
+                                metrics.deadline_rejected.fetch_add(1, Ordering::Relaxed);
+                            }
+                            return (command.response, Err(error));
+                        }
+                    };
+                    if command.response.is_closed() || cancellation.is_cancelled() {
+                        metrics
+                            .cancelled_before_start
+                            .fetch_add(1, Ordering::Relaxed);
+                        return (command.response, Err(PlasticityRuntimeCallErrorV1::Closed));
+                    }
                     let PlasticityRuntimeStoresV1 {
                         artifacts,
                         ledger,
@@ -220,7 +267,7 @@ impl PlasticityRuntimeOwnerV1 {
                         verifier,
                         parameter_writer,
                         parameter_anchor_store,
-                        command.now,
+                        now,
                     )
                     .map_err(PlasticityRuntimeCallErrorV1::Parameter)
                 }
@@ -283,6 +330,7 @@ impl PlasticityRuntimeOwnerV1 {
         let stores = Arc::clone(&self.stores);
         let metrics = Arc::clone(&self.metrics);
         let cancellation = lifetime.cancellation.clone();
+        let service_clock = lifetime.service_clock.clone();
         let result = run_reserved_blocking(command._permits, lifetime, move || {
             // Work can wait in Tokio's blocking queue after dequeue. Recheck the
             // live generation, response and monotonic deadline at actual start.
@@ -317,6 +365,51 @@ impl PlasticityRuntimeOwnerV1 {
             }
             let product = match stores.lock() {
                 Ok(mut stores) => {
+                    // Lock waits do not retain admission authority. These
+                    // checks return before any owner or registry mutation.
+                    if command.response.is_closed() || cancellation.is_cancelled() {
+                        metrics
+                            .cancelled_before_start
+                            .fetch_add(1, Ordering::Relaxed);
+                        return (command.response, Err(PlasticityRuntimeCallErrorV1::Closed));
+                    }
+                    let ready = match state.plasticity_admission_ready() {
+                        Ok(ready) => ready,
+                        Err(error) => {
+                            return (
+                                command.response,
+                                Err(PlasticityRuntimeCallErrorV1::Lifecycle(error)),
+                            );
+                        }
+                    };
+                    if !ready {
+                        metrics.unavailable.fetch_add(1, Ordering::Relaxed);
+                        return (
+                            command.response,
+                            Err(PlasticityRuntimeCallErrorV1::Unavailable),
+                        );
+                    }
+                    // Generation refresh can itself perform I/O. Sample the
+                    // owner's time afterwards and retain both original deadlines.
+                    let now = match service_clock.admission_time(
+                        command.now,
+                        command.deadline_unix_seconds,
+                        command.deadline,
+                    ) {
+                        Ok(now) => now,
+                        Err(error) => {
+                            if matches!(error, PlasticityRuntimeCallErrorV1::DeadlineExceeded) {
+                                metrics.deadline_rejected.fetch_add(1, Ordering::Relaxed);
+                            }
+                            return (command.response, Err(error));
+                        }
+                    };
+                    if command.response.is_closed() || cancellation.is_cancelled() {
+                        metrics
+                            .cancelled_before_start
+                            .fetch_add(1, Ordering::Relaxed);
+                        return (command.response, Err(PlasticityRuntimeCallErrorV1::Closed));
+                    }
                     let PlasticityRuntimeStoresV1 {
                         artifacts,
                         ledger,
@@ -332,7 +425,7 @@ impl PlasticityRuntimeOwnerV1 {
                         verifier,
                         topology_writer,
                         topology_anchor_store,
-                        command.now,
+                        now,
                     )
                     .map_err(PlasticityRuntimeCallErrorV1::Topology)
                 }
