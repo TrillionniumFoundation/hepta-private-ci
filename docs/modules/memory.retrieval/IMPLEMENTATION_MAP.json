@@ -153,6 +153,30 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourceBlob": "adb9724984ed9df6a45109609e4f00d1b83c51eb"
+    },
+    {
+      "operation": "run_memory_cell_tick",
+      "nativeSymbol": "run_memory_cell_tick",
+      "sourcePath": "codex-rs/hepta-memory-retrieval/src/memory_cell_shadow.rs",
+      "state": "source_implemented_shadow_only_not_product_composed",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-memory-retrieval/src/memory_cell_shadow_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "run_memory_cell_tick",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/generator.rs",
+          "symbol": "build_candidate_union_from_generated"
+        },
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/generator.rs",
+          "symbol": "recall_generated_with_engram"
+        }
+      ],
+      "sourceBlob": "6bbd1e298a2a67b89ff9536678230ca2ed700934"
     }
   ],
   "repositoryControlledGaps": [
@@ -200,8 +224,8 @@
   ],
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "655f379822e72bd32935dd9a03eda535b5b9ed61",
-    "tree": "f3c97e2804df4df4954089f0e2eddb37b8d3e6f0"
+    "commit": "6085b9ad77f0307bcead3845ac47bdee7148a37e",
+    "tree": "c677b80125cd6c88307efaad38efc8b5d9008107"
   },
   "observedSourcePaths": [
     ".github/workflows/hepta-memory-retrieval-qualification-host.yml",
@@ -234,6 +258,8 @@
     "codex-rs/hepta-memory-retrieval/src/generation_bound_tests.rs",
     "codex-rs/hepta-memory-retrieval/src/generator.rs",
     "codex-rs/hepta-memory-retrieval/src/generator_tests.rs",
+    "codex-rs/hepta-memory-retrieval/src/memory_cell_shadow.rs",
+    "codex-rs/hepta-memory-retrieval/src/memory_cell_shadow_tests.rs",
     "codex-rs/hepta-memory-retrieval/src/v2.rs",
     "codex-rs/hepta-memory-retrieval/src/v2_tests.rs",
     "codex-rs/hepta-memory/Cargo.toml",
@@ -268,11 +294,11 @@
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
-      "object": "354d12ae300e7b339e70110ba76b219a06862f54"
+      "object": "3fc00b99c1f4a63e35712b4307f782179c815471"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval",
-      "object": "0e958658b6d64f228274a7bba8a0e14e4a46e5b2"
+      "object": "fb7de570e6a96db6baef22544966de15a52b3b00"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/decision.rs",
@@ -280,7 +306,7 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/decision_tests.rs",
-      "object": "6b66cf8aae03bd8ed8e5b96069a736cf6d73e77c"
+      "object": "1903f03c9678138e5f6783f26bec00303211902f"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
@@ -288,7 +314,7 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
-      "object": "4b8fa692ba2605f89e900d670bc18afca67ce561"
+      "object": "96e331deff2ae93c63ed4f1138e63cf33652970f"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
@@ -296,7 +322,7 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_tests.rs",
-      "object": "266211dffb990a6dbb2e74b5f56d0343bd57f386"
+      "object": "fd10f3a051b695d372b76136ab56aaf356797c16"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generator.rs",
@@ -304,7 +330,15 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generator_tests.rs",
-      "object": "dc0e09aa267797c7a5e4780b3afe78eb678a373e"
+      "object": "4a12cb957ed04d9815f00febb653c9921dffa0dc"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/memory_cell_shadow.rs",
+      "object": "6bbd1e298a2a67b89ff9536678230ca2ed700934"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/memory_cell_shadow_tests.rs",
+      "object": "9bb231cee9c02564ebe2b3a1535155ed1e762e8c"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/v2.rs",
@@ -316,7 +350,7 @@
     },
     {
       "path": "docs/modules/memory.retrieval/TECHNICAL.md",
-      "object": "5b04a2e04f9a20d3337cc460b17cc0814a7e9bc4"
+      "object": "252529d11a11c02804e5b4b8d4bbbd415fb1c755"
     }
   ],
   "mappingSourceIdentityMode": "exact_blob"

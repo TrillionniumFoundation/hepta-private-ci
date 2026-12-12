@@ -34,7 +34,7 @@
       "designOperation": "build_snapshot",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "2d8726dea9bcc25e98c03c96fb5d18f2f1cccad2"
+      "sourceBlob": "0b0f7168f84d4a76a5b7401679a6ba19e6c93aed"
     },
     {
       "operation": "cognitivesnapshotkeyv1",
@@ -245,7 +245,67 @@
       "designOperation": "canonical_wire_v1",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "f8b1ebbe72f3cd5238a456dc7dc226a76a4fcc3c"
+      "sourceBlob": "9bd0d4f6b2cd16445e36718edf2014331fc4a946"
+    },
+    {
+      "operation": "memory_cell_manifest_v1",
+      "nativeSymbol": "MemoryCellManifestV1",
+      "sourcePath": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow.rs",
+      "state": "source_implemented_shadow_only_not_product_composed",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-cognitive-types/src/memory_cell_shadow_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "memory_cell_manifest_v1",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourceBlob": "287ff5a36fa5db91da998b63644649dcfd66058f"
+    },
+    {
+      "operation": "memory_cell_tick_input_v1",
+      "nativeSymbol": "MemoryCellTickInputV1",
+      "sourcePath": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow.rs",
+      "state": "source_implemented_shadow_only_not_product_composed",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-cognitive-types/src/memory_cell_shadow_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "memory_cell_tick_input_v1",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourceBlob": "287ff5a36fa5db91da998b63644649dcfd66058f"
+    },
+    {
+      "operation": "memory_cell_tick_receipt_v1",
+      "nativeSymbol": "MemoryCellTickReceiptV1",
+      "sourcePath": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow.rs",
+      "state": "source_implemented_shadow_only_not_product_composed",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-cognitive-types/src/memory_cell_shadow_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "memory_cell_tick_receipt_v1",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourceBlob": "287ff5a36fa5db91da998b63644649dcfd66058f"
+    },
+    {
+      "operation": "memory_cell_split_proposal_v1",
+      "nativeSymbol": "MemoryCellSplitProposalV1",
+      "sourcePath": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow.rs",
+      "state": "source_implemented_shadow_only_not_product_composed",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-cognitive-types/src/memory_cell_shadow_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "memory_cell_split_proposal_v1",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourceBlob": "287ff5a36fa5db91da998b63644649dcfd66058f"
     }
   ],
   "repositoryControlledGaps": [
@@ -334,8 +394,8 @@
   "mappingSourceIdentityMode": "exact_blob",
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "dbb486fe000916b752a144016c9e951849a8c40e",
-    "tree": "370c7b671c56858ce7904b15507d07baf98825ea"
+    "commit": "6085b9ad77f0307bcead3845ac47bdee7148a37e",
+    "tree": "c677b80125cd6c88307efaad38efc8b5d9008107"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
@@ -349,7 +409,63 @@
     "codex-rs/hepta-cognitive-types/src/lane_c_tests.rs",
     "codex-rs/hepta-cognitive-types/src/lib.rs",
     "codex-rs/hepta-cognitive-types/src/lib_tests.rs",
+    "codex-rs/hepta-cognitive-types/src/memory_cell_shadow.rs",
+    "codex-rs/hepta-cognitive-types/src/memory_cell_shadow_tests.rs",
     "codex-rs/hepta-cognitive-types/src/wire.rs",
     "docs/modules/cognitive.types/TECHNICAL.md"
+  ],
+  "sourceObjects": [
+    {
+      "path": "codex-rs/hepta-cognitive-types",
+      "object": "1bbfbe981812f33030a15919009034c3b7bcee16"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/fuzz/fuzz_targets/decode_contracts.rs",
+      "object": "57b77218397a49969375c8b7b43bb5ccfecef151"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+      "object": "74703cfc8a593ce71f3fbc96daa50de990ad23ce"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+      "object": "11ba9e3062dd5e9bb99224c98dab7148421c25a4"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+      "object": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/lane_c.rs",
+      "object": "79018c3229af7e98452154fd50d9aa6c70393b41"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/lane_c_tests.rs",
+      "object": "c871a5b67d0db30bf6e63800469e1731ae06cddb"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/lib.rs",
+      "object": "0b0f7168f84d4a76a5b7401679a6ba19e6c93aed"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/lib_tests.rs",
+      "object": "4eaf9dd6f761035c79b9a0a2b20c7e8dbfd002ec"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow.rs",
+      "object": "287ff5a36fa5db91da998b63644649dcfd66058f"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/memory_cell_shadow_tests.rs",
+      "object": "49fa72cc1e100553d4ec80427ecbd27db808f034"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/wire.rs",
+      "object": "9bd0d4f6b2cd16445e36718edf2014331fc4a946"
+    },
+    {
+      "path": "docs/modules/cognitive.types/TECHNICAL.md",
+      "object": "4b2036f93f14883eb402e983781025500dcb89f2"
+    }
   ]
 }
