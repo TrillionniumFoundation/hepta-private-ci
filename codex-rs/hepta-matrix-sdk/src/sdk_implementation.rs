@@ -514,10 +514,7 @@ fn classify_connect_error(
     }
 }
 
-fn error_chain_contains(
-    error: &(dyn StdError + 'static),
-    needles: &[&str],
-) -> bool {
+fn error_chain_contains(error: &(dyn StdError + 'static), needles: &[&str]) -> bool {
     let mut current = Some(error);
     while let Some(error) = current {
         let message = error.to_string().to_ascii_lowercase();
@@ -672,9 +669,7 @@ fn persist_session(path: &std::path::Path, session: &MatrixSession) -> Result<()
             .sync_all()
             .map_err(|_| MatrixSdkError::Initialization)?;
         drop(output);
-        std::fs::rename(&temporary, path).map_err(|_| MatrixSdkError::Initialization)?;
-        std::fs::File::open(parent)
-            .and_then(|directory| directory.sync_all())
+        codex_utils_path::publish_synced_file(&temporary, path)
             .map_err(|_| MatrixSdkError::Initialization)?;
         Ok(())
     })();
@@ -746,6 +741,10 @@ fn system_time_ms() -> Result<u64, MatrixSdkError> {
 }
 
 #[cfg(test)]
+#[path = "sdk_session_publication_tests.rs"]
+mod session_publication_tests;
+
+#[cfg(test)]
 mod tests {
     use super::*;
 
@@ -767,10 +766,7 @@ mod tests {
         assert_send_sync::<MatrixSdkClient>();
         assert_eq!(classify_http_status(403), MatrixTransportError::Permanent);
         assert_eq!(classify_http_status(404), MatrixTransportError::Permanent);
-        assert_eq!(
-            classify_http_status(408),
-            MatrixTransportError::ReadTimeout
-        );
+        assert_eq!(classify_http_status(408), MatrixTransportError::ReadTimeout);
         assert_eq!(
             classify_http_status(429),
             MatrixTransportError::RateLimited { retry_after_ms: 0 }
