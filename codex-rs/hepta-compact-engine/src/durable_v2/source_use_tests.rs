@@ -630,6 +630,24 @@ async fn lease_expiry_while_final_begin_immediate_waits_is_rejected() {
             .finish_current_source_use(prepared, receipt),
     );
 
+    // The public finish wrapper first checks the active manifest through an
+    // awaited read. Drive that same future until its inner pre-transaction
+    // clock sample is observed; an earlier Pending is not this phase boundary.
+    std::future::poll_fn(|context| {
+        assert!(matches!(
+            std::future::Future::poll(finish.as_mut(), context),
+            std::task::Poll::Pending
+        ));
+        let observed = clock.samples.load(Ordering::SeqCst);
+        if observed == samples_before_finish + 1 {
+            std::task::Poll::Ready(())
+        } else {
+            assert_eq!(observed, samples_before_finish);
+            std::task::Poll::Pending
+        }
+    })
+    .await;
+
     // The first sample precedes BEGIN IMMEDIATE. With the independent writer
     // still holding that lock, polling must suspend at the transaction await.
     std::future::poll_fn(|context| {
