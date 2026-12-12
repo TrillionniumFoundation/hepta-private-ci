@@ -40,6 +40,7 @@ async fn aborted_waiter_keeps_budgets_and_process_lease_until_work_finishes() ->
         .open(&lock_path)?;
     let lifetime = RuntimeExecutionLifetimeV1 {
         cancellation: CancellationToken::new(),
+        service_clock: RuntimeServiceClockV1::Fixture(Arc::new(|| Ok(50))),
         _process_writer_lock: Some(Arc::new(writer_lock)),
     };
     let (started, started_receiver) = oneshot::channel();

@@ -86,6 +86,7 @@ async fn both_pending_kinds_receive_alternating_dequeue_turns() -> TestResult {
             .send(ParameterCommandV1 {
                 request: Box::new(fixture.parameter.clone()),
                 now: 50,
+                deadline_unix_seconds: 80,
                 deadline,
                 enqueued_at: Instant::now(),
                 _permits: fixture.handle.acquire_budgets(1, 1, deadline).await?,
@@ -101,6 +102,7 @@ async fn both_pending_kinds_receive_alternating_dequeue_turns() -> TestResult {
             .send(TopologyCommandV1 {
                 request: Box::new(fixture.topology.clone()),
                 now: 50,
+                deadline_unix_seconds: 80,
                 deadline,
                 enqueued_at: Instant::now(),
                 _permits: fixture.handle.acquire_budgets(1, 1, deadline).await?,
@@ -140,6 +142,7 @@ async fn deadline_and_cancellation_before_execution_do_not_append() -> TestResul
     let command = ParameterCommandV1 {
         request: Box::new(fixture.parameter.clone()),
         now: 50,
+        deadline_unix_seconds: 80,
         deadline: Instant::now() - Duration::from_secs(1),
         enqueued_at: Instant::now(),
         _permits: fixture.handle.acquire_budgets(1, 1, deadline).await?,
@@ -153,6 +156,7 @@ async fn deadline_and_cancellation_before_execution_do_not_append() -> TestResul
             Arc::clone(&fixture.state),
             RuntimeExecutionLifetimeV1 {
                 cancellation: CancellationToken::new(),
+                service_clock: RuntimeServiceClockV1::Fixture(Arc::new(|| Ok(50))),
                 _process_writer_lock: None,
             },
         )
@@ -166,6 +170,7 @@ async fn deadline_and_cancellation_before_execution_do_not_append() -> TestResul
     let command = ParameterCommandV1 {
         request: Box::new(fixture.parameter.clone()),
         now: 50,
+        deadline_unix_seconds: 80,
         deadline,
         enqueued_at: Instant::now(),
         _permits: fixture.handle.acquire_budgets(1, 1, deadline).await?,
@@ -179,6 +184,7 @@ async fn deadline_and_cancellation_before_execution_do_not_append() -> TestResul
             Arc::clone(&fixture.state),
             RuntimeExecutionLifetimeV1 {
                 cancellation: CancellationToken::new(),
+                service_clock: RuntimeServiceClockV1::Fixture(Arc::new(|| Ok(50))),
                 _process_writer_lock: None,
             },
         )
@@ -254,6 +260,7 @@ async fn owner_shutdown_before_execution_does_not_append_either_kind() -> TestRe
     let deadline = Instant::now() + Duration::from_secs(5);
     let lifetime = RuntimeExecutionLifetimeV1 {
         cancellation: CancellationToken::new(),
+        service_clock: RuntimeServiceClockV1::Fixture(Arc::new(|| Ok(50))),
         _process_writer_lock: None,
     };
     lifetime.cancellation.cancel();
@@ -264,6 +271,7 @@ async fn owner_shutdown_before_execution_does_not_append_either_kind() -> TestRe
             ParameterCommandV1 {
                 request: Box::new(fixture.parameter.clone()),
                 now: 50,
+                deadline_unix_seconds: 80,
                 deadline,
                 enqueued_at: Instant::now(),
                 _permits: fixture.handle.acquire_budgets(1, 1, deadline).await?,
@@ -285,6 +293,7 @@ async fn owner_shutdown_before_execution_does_not_append_either_kind() -> TestRe
             TopologyCommandV1 {
                 request: Box::new(fixture.topology.clone()),
                 now: 50,
+                deadline_unix_seconds: 80,
                 deadline,
                 enqueued_at: Instant::now(),
                 _permits: fixture.handle.acquire_budgets(1, 1, deadline).await?,
@@ -341,6 +350,7 @@ async fn last_reserved_sends_drain_both_closed_queues_before_termination() -> Te
     let parameter = ParameterCommandV1 {
         request: Box::new(fixture.parameter.clone()),
         now: 50,
+        deadline_unix_seconds: 80,
         deadline,
         enqueued_at: Instant::now(),
         _permits: fixture
@@ -353,6 +363,7 @@ async fn last_reserved_sends_drain_both_closed_queues_before_termination() -> Te
     let topology = TopologyCommandV1 {
         request: Box::new(fixture.topology.clone()),
         now: 50,
+        deadline_unix_seconds: 80,
         deadline,
         enqueued_at: Instant::now(),
         _permits: fixture
@@ -424,6 +435,7 @@ async fn last_reserved_parameter_send_does_not_wait_for_other_queue_to_close() -
     let parameter = ParameterCommandV1 {
         request: Box::new(fixture.parameter.clone()),
         now: 50,
+        deadline_unix_seconds: 80,
         deadline,
         enqueued_at: Instant::now(),
         _permits: fixture
@@ -456,3 +468,6 @@ async fn last_reserved_parameter_send_does_not_wait_for_other_queue_to_close() -
     );
     Ok(())
 }
+
+#[path = "plasticity_runtime_clock_tests.rs"]
+mod clock_tests;
