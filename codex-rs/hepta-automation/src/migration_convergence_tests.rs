@@ -336,3 +336,53 @@ async fn circuit_v20_owner_reopens_without_rewriting_either_checksum() {
         store.close().await;
     }
 }
+
+#[tokio::test]
+async fn historical_owner_migration_only_persists_on_success() {
+    let (pool, _home) = historical_pool(/*displaced*/ true).await;
+    let read_journal = || {
+        sqlx::query_as::<_, (i64, Vec<u8>)>(
+            "SELECT version, checksum FROM _sqlx_migrations ORDER BY version",
+        )
+        .fetch_all(&pool)
+    };
+    let before = read_journal().await.expect("original migration identities");
+    let other = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13").expect("another layout");
+    assert!(matches!(
+        migrate_for_owner(&pool, &other).await,
+        Err(AutomationError::AccessDenied)
+    ));
+    assert_eq!(
+        read_journal()
+            .await
+            .expect("unchanged migration identities"),
+        before
+    );
+    let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").expect("fixture owner");
+    // Block a later migration after the legacy IDs would have been remapped.
+    sqlx::query("CREATE INDEX circuit_v2_run_state_idx ON automation_tasks(task_id)")
+        .execute(&pool)
+        .await
+        .expect("set up the migration conflict");
+    assert!(matches!(
+        migrate_for_owner(&pool, &owner).await,
+        Err(AutomationError::Unavailable)
+    ));
+    assert_eq!(
+        read_journal()
+            .await
+            .expect("rolled back migration identities"),
+        before
+    );
+    sqlx::query("DROP INDEX circuit_v2_run_state_idx")
+        .execute(&pool)
+        .await
+        .expect("remove the migration conflict");
+
+    migrate_for_owner(&pool, &owner)
+        .await
+        .expect("original owner can still migrate");
+    verify_store(&pool, &owner)
+        .await
+        .expect("current owner store");
+}
