@@ -40,7 +40,8 @@
           "path": "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
           "symbol": "canonical_generation_from_projection"
         }
-      ]
+      ],
+      "sourceBlob": "bf4d5b20681df6c25da83d09a819a9ec1a37f978"
     },
     {
       "operation": "apply_incremental_delta",
@@ -55,7 +56,8 @@
       "sourcePathExists": true,
       "designOperation": "apply_incremental_delta",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "bf4d5b20681df6c25da83d09a819a9ec1a37f978"
     },
     {
       "operation": "publish_generation",
@@ -84,7 +86,8 @@
           "path": "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
           "symbol": "refresh_scope_projection_tx"
         }
-      ]
+      ],
+      "sourceBlob": "bf4d5b20681df6c25da83d09a819a9ec1a37f978"
     },
     {
       "operation": "query_relations",
@@ -115,7 +118,8 @@
           "path": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
           "symbol": "optimize_with_factor_graph"
         }
-      ]
+      ],
+      "sourceBlob": "bf4d5b20681df6c25da83d09a819a9ec1a37f978"
     },
     {
       "operation": "build_prompt_factor_projection_v1",
@@ -143,7 +147,8 @@
           "path": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
           "symbol": "optimize_with_factor_graph"
         }
-      ]
+      ],
+      "sourceBlob": "7b2b4468dc1095a257d2d910569d12c9d282d420"
     }
   ],
   "repositoryControlledGaps": [
@@ -204,8 +209,9 @@
   ],
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
-    "tree": "e047970da52b7482c71818ad726d30b73178b95a"
+    "commit": "581e6341d37a75fe0ac667dc857b01e5dd4576b0",
+    "tree": "8d1a7366f541ea01ef0897760765e835b8a96619",
+    "interpretation": "Exact source identity observation only; historical build, behavior, deployment and acceptance results are not reissued."
   },
   "observedSourcePaths": [
     ".github/workflows/hepta-knowledge-graph-qualification.yml",
@@ -255,8 +261,60 @@
   ],
   "sourceObjects": [
     {
+      "path": ".github/workflows/hepta-knowledge-graph-qualification.yml",
+      "object": "08147efcdd975e662e6268add84af966c5c6ae1d"
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "object": "fadc20e64f9a9fa4c4181b1db2c8d177b563717c"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "object": "53d37876c780e0d6252cd49e42fe1b65464597e1"
+    },
+    {
+      "path": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+      "object": "ebcccf3a6d5d32b451ef42b3ffa9086253c3de80"
+    },
+    {
+      "path": "codex-rs/ext/hepta-memory/src/cognitive/tools.rs",
+      "object": "9114a6184e7793e907cc316fa4327348e107d143"
+    },
+    {
+      "path": "codex-rs/ext/hepta-memory/src/cognitive/tools_tests.rs",
+      "object": "5e38587ea8d0a41e936f6d4e771abc151571981c"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "object": "75b207828f8d29d9eab70aed62ece44ddbf05337"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/app_runtime.rs",
+      "object": "b25375be9219be18baba2ab4d3488658d0040897"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/error.rs",
+      "object": "74d6047cb5b782f300cf0dfc053dbe1c3738011e"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime.rs",
+      "object": "7eeadef3c7f8f13f7f42e4f5fb28ac4a5f4a9730"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime_tests.rs",
+      "object": "e68c4b071f77911fb3225e644763109bad28e178"
+    },
+    {
       "path": "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
       "object": "f8c0ab649059308c6abb72be7a68b4d805075b1f"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/CALLERS.toml",
+      "object": "e09190e6bd64e48ba254c5aa00cacbe8c86fb9c4"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/callers_manifest_tests.rs",
+      "object": "70254349e2cbb25597f4fdbca50e3e7ae001d94d"
     },
     {
       "path": "codex-rs/hepta-kg",
@@ -279,6 +337,14 @@
       "object": "017fe5d9983a0e7a984948d66ac2c91a16b26279"
     },
     {
+      "path": "codex-rs/hepta-memory/Cargo.toml",
+      "object": "6ba04f39f78e7d6295c9922d279e37e0492180f2"
+    },
+    {
+      "path": "codex-rs/hepta-memory/migrations/0013_kg_generation_semantics.sql",
+      "object": "17fb37aafb2d8576a1d298b1ee6b43c29d94ebc1"
+    },
+    {
       "path": "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
       "object": "44ef4b5f7357123fa6a3f4e2c12025508aab01a1"
     },
@@ -291,12 +357,28 @@
       "object": "4504ee3dea914b558a262df110342ac76bd88f53"
     },
     {
+      "path": "codex-rs/hepta-memory/src/cognitive_model.rs",
+      "object": "38f87484a8e07da934ceb429ff73f9104d9241a0"
+    },
+    {
       "path": "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
-      "object": "1daace7420ef08e8b28a44a273df104e6d6a4a00"
+      "object": "506a55aae283f856d7b2af3daae6c9a0592932a4"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_store.rs",
+      "object": "c37247fd02ca80a048bc735d1e92709f26b5c836"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
       "object": "97ee5e63a5e382f515a00515fc1f4fb0380a6384"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/lib.rs",
+      "object": "90196c958df2b4c9480f02bfb7cfa643e4e3956e"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/Cargo.toml",
+      "object": "f463e790c182452434287c7ccba68dd78a7c69ca"
     },
     {
       "path": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
@@ -305,6 +387,14 @@
     {
       "path": "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
       "object": "5092031531b4a035cefed0c55955c57abdb8fc4a"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/lib.rs",
+      "object": "3b97c8d141246be91fbf2c45c8843b4728bd9024"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-registry/Cargo.toml",
+      "object": "6a22394b289e2af3a7a65d6be3473b6187af77a4"
     },
     {
       "path": "codex-rs/hepta-prompt-registry/src/lib.rs",
@@ -317,6 +407,14 @@
     {
       "path": "docs/modules/knowledge.graph/TECHNICAL.md",
       "object": "2e65ace60cd8f19c28b3b77605d7d5cbf7c75fbd"
+    }
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceBaseRole": "integration_baseline",
+  "sourceObservationHistory": [
+    {
+      "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+      "tree": "e047970da52b7482c71818ad726d30b73178b95a"
     }
   ]
 }

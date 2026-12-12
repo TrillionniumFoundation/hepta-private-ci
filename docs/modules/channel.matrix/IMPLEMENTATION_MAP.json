@@ -40,7 +40,8 @@
       "operation": "admit_event",
       "nativeSymbol": "pub async fn process_event(",
       "sourcePath": "codex-rs/hepta-matrixd/src/runtime.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "1c52894e751ce08d12ca6010c95252ee6c3424b9"
     },
     {
       "designOperation": "prepare_send",
@@ -63,7 +64,8 @@
       "operation": "prepare_send",
       "nativeSymbol": "pub async fn dispatch_outbox_once<",
       "sourcePath": "codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "6ec2fff5685d41c853bcf28f5b5ce5cccc773fbc"
     },
     {
       "designOperation": "observe_send",
@@ -86,7 +88,8 @@
       "operation": "observe_send",
       "nativeSymbol": "pub async fn commit_response(",
       "sourcePath": "codex-rs/hepta-matrix-sdk/src/sync.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "a75031edf9ebffd4bf0b805e9846b40632ba06a1"
     }
   ],
   "repositoryControlledGaps": [
@@ -123,5 +126,61 @@
   "sourceRoot": [
     "codex-rs/hepta-matrix-sdk",
     "codex-rs/hepta-matrixd"
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceBaseRole": "integration_baseline",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "581e6341d37a75fe0ac667dc857b01e5dd4576b0",
+    "tree": "8d1a7366f541ea01ef0897760765e835b8a96619",
+    "interpretation": "Exact source identity observation only; historical build, behavior, deployment and acceptance results are not reissued."
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-matrix-sdk",
+    "codex-rs/hepta-matrixd"
+  ],
+  "sourceObjects": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "object": "fadc20e64f9a9fa4c4181b1db2c8d177b563717c"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "object": "53d37876c780e0d6252cd49e42fe1b65464597e1"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-sdk",
+      "object": "19865e19411bde79530c43fb25045c02eb786e25"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs",
+      "object": "6ec2fff5685d41c853bcf28f5b5ce5cccc773fbc"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-sdk/src/sync.rs",
+      "object": "a75031edf9ebffd4bf0b805e9846b40632ba06a1"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-sdk/tests/final_poll_regressions.rs",
+      "object": "d107867b41e0661106e1d3c153064442043afabf"
+    },
+    {
+      "path": "codex-rs/hepta-matrixd",
+      "object": "c8d00627e4e61344e1ef45cd2fd8ebe15afc6341"
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/runtime.rs",
+      "object": "1c52894e751ce08d12ca6010c95252ee6c3424b9"
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/tests.rs",
+      "object": "ca4cc29b6e20808e8820b0fbcadebf4283ac7b8c"
+    },
+    {
+      "path": "docs/modules/channel.matrix/TECHNICAL.md",
+      "object": "e6baef80b1f7439d050dfcf6c0aa96b804d402e8"
+    }
   ]
 }
