@@ -138,7 +138,12 @@ async fn saved_prefix_only_bypasses_guardian_for_general_models(
             }
         })
         .with_config(configure_saved_prefix_and_guardian);
-    let test = builder.build_with_auto_env(&server).await?;
+    let test = match shell_backend {
+        ShellBackend::Standard => builder.build_with_auto_env(&server).await?,
+        // This backend uses the host-pinned patched zsh, execve wrapper, and
+        // inherited escalation socket. Keep the actual two-review fixture local.
+        ShellBackend::ZshFork => builder.build(&server).await?,
+    };
     let expected_guardian_review_count = match (model_specialty, shell_backend) {
         (ModelSpecialty::General, _) => 0,
         (ModelSpecialty::Cyber, ShellBackend::Standard) => 1,
@@ -340,11 +345,12 @@ async fn switching_models_suppresses_and_restores_saved_prefix_approvals() -> Re
         "cyber-command",
         "general-last-command",
     ] {
+        let output = responses.function_call_output_text(call_id);
         assert!(
-            responses
-                .function_call_output_text(call_id)
+            output
+                .as_deref()
                 .is_some_and(|output| output.contains(TEST_COMMAND)),
-            "approved {call_id} should execute",
+            "approved {call_id} should execute; output: {output:?}",
         );
     }
 

@@ -20,49 +20,162 @@
   ],
   "sourceRootPresent": true,
   "productionImplementation": false,
-  "productCallerState": "not_composed",
-  "productionWriterState": "not_established",
+  "productCallerState": "source_composed_bounded_paths_activation_pending",
+  "productionWriterState": "authority_and_evidence_owners_implemented_kernel_operations_open",
   "operations": [
     {
       "operation": "authenticate",
       "nativeSymbol": "authenticate",
       "sourcePath": "codex-rs/hepta-authbus/src/signed.rs",
-      "state": "source_implemented_not_product_composed",
+      "state": "source_implemented_scoped_observations_separate",
       "authority": "none",
       "tests": [],
       "sourcePathExists": true,
       "designOperation": "authenticate",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "662a80803809da386d396a086958b0a88e8db084"
     },
     {
       "operation": "admit_authbus_message",
       "nativeSymbol": "admit_authbus_message",
       "sourcePath": "codex-rs/hepta-evidence/src/authbus_store.rs",
-      "state": "source_implemented_not_product_composed",
+      "state": "source_implemented_scoped_observations_separate",
       "authority": "none",
       "tests": [],
       "sourcePathExists": true,
       "designOperation": "admit_authbus_message",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "d5819315f4f61098f0eeec1985f43c15e179bdc2"
     },
     {
       "operation": "enqueue_authbus_message",
       "nativeSymbol": "enqueue_authbus_message",
       "sourcePath": "codex-rs/hepta-evidence/src/authbus_outbox.rs",
-      "state": "source_implemented_not_product_composed",
+      "state": "source_implemented_scoped_observations_separate",
       "authority": "none",
       "tests": [],
       "sourcePathExists": true,
       "designOperation": "enqueue_authbus_message",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "345cfc1f415ce0c0be04142602115dea0bbf9423"
+    },
+    {
+      "operation": "authorize",
+      "nativeSymbol": "authorize",
+      "sourcePath": "codex-rs/hepta-authbus/src/host.rs",
+      "state": "source_implemented_scoped_observations_separate",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-authbus/src/authority_store_tests.rs",
+        "codex-rs/hepta-authbus/src/owner_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "authorize",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [
+        "codex-rs/hepta-authbus/src/owner.rs"
+      ],
+      "sourceBlob": "6e7fc5f8210fa27b821deec86a3011c1849dcadd"
+    },
+    {
+      "operation": "reserve",
+      "nativeSymbol": "reserve",
+      "sourcePath": "codex-rs/hepta-authbus/src/host.rs",
+      "state": "source_implemented_scoped_observations_separate",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-authbus/src/quota_store_tests.rs",
+        "codex-rs/hepta-authbus/src/owner_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "reserve",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [
+        "codex-rs/hepta-authbus/src/owner.rs"
+      ],
+      "sourceBlob": "6e7fc5f8210fa27b821deec86a3011c1849dcadd"
+    },
+    {
+      "operation": "cancel_reservation",
+      "nativeSymbol": "cancel_reservation",
+      "sourcePath": "codex-rs/hepta-authbus/src/host.rs",
+      "state": "source_implemented_scoped_observations_separate",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-authbus/src/quota_store_tests.rs",
+        "codex-rs/hepta-authbus/src/recovery_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "cancel_reservation",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [
+        "codex-rs/hepta-authbus/src/owner.rs"
+      ],
+      "sourceBlob": "6e7fc5f8210fa27b821deec86a3011c1849dcadd"
+    },
+    {
+      "operation": "mark_dispatch_attempted",
+      "nativeSymbol": "mark_dispatch_attempted",
+      "sourcePath": "codex-rs/hepta-authbus/src/host.rs",
+      "state": "source_implemented_scoped_observations_separate",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-authbus/src/owner_tests.rs",
+        "codex-rs/hepta-authbus/src/recovery_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "mark_dispatch_attempted",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [
+        "codex-rs/hepta-authbus/src/owner.rs"
+      ],
+      "sourceBlob": "6e7fc5f8210fa27b821deec86a3011c1849dcadd"
+    },
+    {
+      "operation": "settle",
+      "nativeSymbol": "settle",
+      "sourcePath": "codex-rs/hepta-authbus/src/host.rs",
+      "state": "source_implemented_scoped_observations_separate",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-authbus/src/settlement_store_tests.rs",
+        "codex-rs/hepta-authbus/src/recovery_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "settle",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [
+        "codex-rs/hepta-authbus/src/owner.rs"
+      ],
+      "sourceBlob": "6e7fc5f8210fa27b821deec86a3011c1849dcadd"
+    },
+    {
+      "operation": "consume_kv_v2_with_authbus",
+      "nativeSymbol": "consume_kv_v2_with_authbus",
+      "sourcePath": "codex-rs/hepta-bao-adapter/src/https_consumer.rs",
+      "state": "source_implemented_scoped_observations_separate",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-bao-adapter/src/https_consumer_tests.rs",
+        "codex-rs/hepta-bao-adapter/tests/final_use_host.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "consume_kv_v2_with_authbus",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [
+        "codex-rs/hepta-authbus/src/owner.rs",
+        "codex-rs/hepta-bao-adapter/src/final_use_host.rs"
+      ],
+      "sourceBlob": "4a1472b43e1086f65de70b838d68156d0189a637"
     }
   ],
   "repositoryControlledGaps": [
-    "Bind every operation to an authenticated consumer callsite and owner store.",
-    "Run exact-head and deterministic synthetic-merge tests before changing the claim boundary."
+    "Qualify the exact final composed source and merge candidate; scoped frozen receipts do not qualify that later tree.",
+    "Compose production-durable kernel.operations without adding an authority or execution spine.",
+    "Retain authenticated caller/owner bindings and qualify target-host crash, capacity and recovery behavior."
   ],
   "externalEvidenceGates": [
     "independent semantic review",
@@ -82,5 +195,147 @@
   "sourceRoot": [
     "codex-rs/hepta-authbus",
     "codex-rs/hepta-authbus-p1-3-qualification"
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "e615d792def6dde9e8ac5f0bab685ef5c108cee0",
+    "tree": "d81f6d3599a61289d8be1b363227eb64cdb6bb24"
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-agentd/src/authbus_ingress.rs",
+    "codex-rs/hepta-authbus",
+    "codex-rs/hepta-authbus-p1-3-qualification",
+    "codex-rs/hepta-authbus/src/authority_store_tests.rs",
+    "codex-rs/hepta-authbus/src/host.rs",
+    "codex-rs/hepta-authbus/src/owner.rs",
+    "codex-rs/hepta-authbus/src/owner_tests.rs",
+    "codex-rs/hepta-authbus/src/quota_store_tests.rs",
+    "codex-rs/hepta-authbus/src/recovery_tests.rs",
+    "codex-rs/hepta-authbus/src/settlement_store_tests.rs",
+    "codex-rs/hepta-authbus/src/signed.rs",
+    "codex-rs/hepta-bao-adapter/src/final_use_host.rs",
+    "codex-rs/hepta-bao-adapter/src/https_consumer.rs",
+    "codex-rs/hepta-bao-adapter/src/https_consumer_tests.rs",
+    "codex-rs/hepta-bao-adapter/tests/final_use_host.rs",
+    "codex-rs/hepta-evidence/src/authbus_outbox.rs",
+    "codex-rs/hepta-evidence/src/authbus_store.rs",
+    "docs/modules/auth.authbus/TECHNICAL.md"
+  ],
+  "qualificationObservations": [
+    {
+      "kind": "scoped_bazel_execution",
+      "head": "46128ca9dab9a4527f1c14f9b721501e1c14b6ae",
+      "tree": "b5e2615dde2a4722471f6d0caa90a11f2aadd681",
+      "passed": 207,
+      "originalIgnored": 1,
+      "activeSkipped": 0,
+      "retries": 0,
+      "targets": 5,
+      "receipt": "authbus-bazel-qualification-v1/final-five-target-gates-v3/RESULT.json",
+      "receiptSha256": "e760400919ab34fd518551d9f5b814af508dd5dc75cc87abd8c943219ca92a62",
+      "scope": "40 AuthBus, 32 Bao, 127 evidence, 5 qualification and 3 Bao integration cases; no cache hit or repeated attempt"
+    },
+    {
+      "kind": "scoped_native_execution",
+      "head": "fc0325aa7ab7a3d9bf6961f4e57d606642cf56b0",
+      "tree": "6780dba96d1017f3b3a2f8199954b52e6ec5b056",
+      "selectedAuthBusCases": 5,
+      "containingCohortPassed": 25,
+      "activeSkipped": 0,
+      "retries": 0,
+      "receipt": "root-core-remote-failure-review-v1/native-scoped-gates-v3/RESULT.json",
+      "receiptSha256": "1476ab9af66e787154c1bd7321aaab87ed06e0f446bddf3d7c6da25178c91188",
+      "scope": "Five qualification cases inside the 25-case Core/AuthBus cohort; counts overlap other runs"
+    }
+  ],
+  "qualificationObservationBoundary": "Each receipt applies only to its recorded frozen source and selected cases. No transfer to current source, final composition, production execution, independent acceptance, activation or release. Receipt paths are relative to the retained ci-22661-20261210 audit directory.",
+  "productCallers": [
+    {
+      "sourcePath": "codex-rs/hepta-agentd/src/authbus_ingress.rs",
+      "nativeSymbol": "submit",
+      "state": "signed_message_source_caller_independent_activation_pending"
+    },
+    {
+      "sourcePath": "codex-rs/hepta-bao-adapter/src/https_consumer.rs",
+      "nativeSymbol": "consume_kv_v2_with_authbus",
+      "state": "bounded_source_composition_through_AuthBusEffectPort_and_kernel_final_use"
+    }
+  ],
+  "sourceObjects": [
+    {
+      "path": "codex-rs/hepta-agentd/src/authbus_ingress.rs",
+      "object": "f2872a21e8eb91207565ab0c19c1dd5425bae58d"
+    },
+    {
+      "path": "codex-rs/hepta-authbus",
+      "object": "24e4a29fc866519aa2438d729dd01f1391ce022e"
+    },
+    {
+      "path": "codex-rs/hepta-authbus-p1-3-qualification",
+      "object": "b44ab449a44d81a6cc11444e213b26cd13c334a9"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/authority_store_tests.rs",
+      "object": "30e5a6bc8d5323f8be23f40695801f936682edb4"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/host.rs",
+      "object": "6e7fc5f8210fa27b821deec86a3011c1849dcadd"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/owner.rs",
+      "object": "ea5f9bc75bdd3b0e22882e9a3a8df09ebe3a1e59"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/owner_tests.rs",
+      "object": "e55c49da483e35029acf0b28617124d6d86c26b3"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/quota_store_tests.rs",
+      "object": "beb423c335a7ab49e7d6360a5e6ceb68390f915a"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/recovery_tests.rs",
+      "object": "107f9f583ce2691a6e9f78e9a5b2abc7abc1022c"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/settlement_store_tests.rs",
+      "object": "781310e9091f84c0561329980f17172221f9b205"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/signed.rs",
+      "object": "662a80803809da386d396a086958b0a88e8db084"
+    },
+    {
+      "path": "codex-rs/hepta-bao-adapter/src/final_use_host.rs",
+      "object": "7840a3aab99080c99849c04553611fd728df1332"
+    },
+    {
+      "path": "codex-rs/hepta-bao-adapter/src/https_consumer.rs",
+      "object": "4a1472b43e1086f65de70b838d68156d0189a637"
+    },
+    {
+      "path": "codex-rs/hepta-bao-adapter/src/https_consumer_tests.rs",
+      "object": "6f14d579dcf177ddd1e4ab50632338982f35d124"
+    },
+    {
+      "path": "codex-rs/hepta-bao-adapter/tests/final_use_host.rs",
+      "object": "00103f53481f49de79898709f1e056aeac273d17"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/src/authbus_outbox.rs",
+      "object": "345cfc1f415ce0c0be04142602115dea0bbf9423"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/src/authbus_store.rs",
+      "object": "d5819315f4f61098f0eeec1985f43c15e179bdc2"
+    },
+    {
+      "path": "docs/modules/auth.authbus/TECHNICAL.md",
+      "object": "3d907a489995e6f78fc76401dc1aef45376e2ab6"
+    }
   ]
 }

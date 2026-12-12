@@ -117,12 +117,20 @@ impl AutomationStore {
                 // A separate read or a nested owner transaction would permit a
                 // handoff race or deadlock. Exact historical receipt replay above
                 // remains read-only, including after permanent retirement.
-                let phase = check_timer_writer(
+                let phase = match check_timer_writer(
                     apply.transaction().map_err(map_operation_error)?,
                     self.timer_epoch(),
                 )
-                .await?;
+                .await
+                {
+                    Ok(phase) => phase,
+                    Err(error) => {
+                        apply.rollback().await.map_err(map_operation_error)?;
+                        return Err(error);
+                    }
+                };
                 if phase != TimerPhase::Active {
+                    apply.rollback().await.map_err(map_operation_error)?;
                     return Err(AutomationError::Conflict);
                 }
                 draft.validate()?;

@@ -176,7 +176,7 @@ async fn budget_yields_without_canceling_or_reordering_identity() -> anyhow::Res
         store,
         FaultBridge {
             inner: fake.clone(),
-            event: slow,
+            event: slow.clone(),
             fault: Fault::Slow(Duration::from_millis(100)),
         },
     )
@@ -184,15 +184,47 @@ async fn budget_yields_without_canceling_or_reordering_identity() -> anyhow::Res
         max_batch: 2,
         pass_budget: Duration::from_millis(50),
     })?;
-    let first = runtime.recover_pending(2, 100).await?;
-    assert!(first.budget_exhausted);
-    assert_eq!(first.outcomes.len(), 1);
-    assert_eq!(fake.admissions(), 1);
-    let second = runtime.recover_pending(1, 500).await?;
-    assert!(
-        matches!(second.outcomes.as_slice(), [MatrixDispatchOutcome::Queued { dispatch }] if dispatch.event_id == next)
-    );
-    assert_eq!(fake.admissions(), 2);
+    tokio::time::timeout(Duration::from_secs(20), async {
+        // A busy operation gate can consume a whole pass without entering an
+        // admission. Such a cooperative yield must retain both event identities.
+        let held = runtime.operation.acquire().await?;
+        let blocked = runtime.recover_pending(/*limit*/ 2, /*now_ms*/ 100).await?;
+        assert!(blocked.budget_exhausted);
+        assert!(blocked.outcomes.is_empty());
+        assert_eq!(blocked.deferred, 0);
+        assert_eq!(blocked.quarantined, 0);
+        assert_eq!(fake.admissions(), 0);
+        drop(held);
+
+        let recover = async |limit, now_ms, prior_admissions| {
+            loop {
+                let report = runtime.recover_pending(limit, now_ms).await?;
+                if !report.budget_exhausted || !report.outcomes.is_empty() {
+                    return Ok::<_, MatrixRuntimeError>(report);
+                }
+                // Storage or permit waiting may consume the 50 ms pass budget
+                // before admission. Only this no-progress yield is continued.
+                assert_eq!(report.deferred, 0);
+                assert_eq!(report.quarantined, 0);
+                assert_eq!(fake.admissions(), prior_admissions);
+                tokio::task::yield_now().await;
+            }
+        };
+        let first = recover(/*limit*/ 2, /*now_ms*/ 100, /*prior_admissions*/ 0).await?;
+        assert!(first.budget_exhausted);
+        assert_eq!(first.outcomes.len(), 1);
+        assert!(
+            matches!(first.outcomes.as_slice(), [MatrixDispatchOutcome::Queued { dispatch }] if dispatch.event_id == slow)
+        );
+        assert_eq!(fake.admissions(), 1);
+        let second = recover(/*limit*/ 1, /*now_ms*/ 500, /*prior_admissions*/ 1).await?;
+        assert!(
+            matches!(second.outcomes.as_slice(), [MatrixDispatchOutcome::Queued { dispatch }] if dispatch.event_id == next)
+        );
+        assert_eq!(fake.admissions(), 2);
+        Ok::<(), anyhow::Error>(())
+    })
+    .await??;
     runtime.store().close().await;
     Ok(())
 }

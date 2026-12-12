@@ -49,7 +49,7 @@ impl ServingProfile {
     pub(crate) fn from_environment() -> Result<Self, AgentdError> {
         let result = match std::env::var("HEPTA_INTUITION_PROFILE") {
             Ok(value) => Self::parse(Some(&value), cfg!(test)),
-            Err(std::env::VarError::NotPresent) => Self::parse(None, cfg!(test)),
+            Err(std::env::VarError::NotPresent) => Self::parse(/*value*/ None, cfg!(test)),
             Err(std::env::VarError::NotUnicode(_)) => Err("agentd.intuition.profile.invalid"),
         };
         result.map_err(|code| AgentdError::Invalid(code.to_string()))
@@ -80,8 +80,9 @@ pub(crate) fn authenticate_canonical_intuition(
     episode_id: StableId,
     run_snapshot_digest: Digest32,
     canonical: &AgentdIntelligenceProductOutcomeV1,
-    now: u64,
+    mut current_run_start: impl FnMut() -> Result<u64, AgentdError>,
 ) -> Result<Option<AgentdIntuitionDecisionReceiptV2>, AgentdError> {
+    let now = current_run_start()?;
     let started = Instant::now();
     let profile = state.intuition_serving_profile;
     record_request(profile.as_str());
@@ -146,7 +147,12 @@ pub(crate) fn authenticate_canonical_intuition(
 
         // The commit samples the owner clock after acquiring the writer.
         let committed = state
-            .commit_intuition_policy_v3(policy_prepared, expected_ledger_head, decision_evidence)
+            .commit_intuition_policy_v3(
+                policy_prepared,
+                expected_ledger_head,
+                decision_evidence,
+                current_run_start,
+            )
             .map_err(AgentdError::from)?;
         let final_check = (|| {
             require_outcome_parity(
@@ -173,7 +179,7 @@ pub(crate) fn authenticate_canonical_intuition(
         if let Err(source) = final_check {
             return Err(
                 crate::AgentdIntuitionServiceErrorV1::AdmissionFailedAfterPolicy {
-                    receipt: committed,
+                    receipt: Box::new(committed),
                     source: Box::new(source),
                 }
                 .into(),
@@ -286,7 +292,7 @@ fn emit_counter(name: &'static str, tags: &[(&str, &str)]) {
     let Some(metrics) = codex_otel::global() else {
         return;
     };
-    if let Err(error) = metrics.counter(name, 1, tags) {
+    if let Err(error) = metrics.counter(name, /*inc*/ 1, tags) {
         tracing::debug!(metric = name, error = %error, "intuition policy counter emission failed");
     }
 }
@@ -313,7 +319,9 @@ const fn agentd_error_class(error: &AgentdError) -> &'static str {
         AgentdError::Invalid(_) => "invalid",
         AgentdError::GenerationFenced(_) => "generation_fenced",
         AgentdError::CognitiveWriteRuntimeUnavailable => "runtime_unavailable",
-        AgentdError::Protocol(_) | AgentdError::Compaction(_) => "protocol",
+        AgentdError::Protocol(_)
+        | AgentdError::Compaction(_)
+        | AgentdError::CompactionSourceUse(_) => "protocol",
         AgentdError::IntuitionPolicy(_) => "intuition_policy",
         AgentdError::Overloaded { .. } => "overloaded",
         AgentdError::Fleet(_) => "fleet",

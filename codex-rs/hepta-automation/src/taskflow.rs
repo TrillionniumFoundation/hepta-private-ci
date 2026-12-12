@@ -593,6 +593,11 @@ pub enum TaskFlowTransition {
     Cancel {
         reason: String,
     },
+    /// Owner-normalized cancellation with an unfinished provider-contact
+    /// barrier. Retains cancellation intent until provider evidence settles.
+    CancelPendingEffect {
+        reason: String,
+    },
     Succeed {
         output_digest: Sha256Digest,
     },
@@ -1035,8 +1040,14 @@ impl AutomationStore {
               AND o.run_id = a.run_id
               AND o.step_id = a.step_id
               AND o.attempt = a.attempt
+             LEFT JOIN taskflow_effect_dispatch_reconciliations r
+               ON r.owner_agent_id = a.owner_agent_id
+              AND r.run_id = a.run_id
+              AND r.step_id = a.step_id
+              AND r.attempt = a.attempt
              WHERE a.owner_agent_id = ? AND a.run_id = ?
-               AND (o.observation IS NULL OR o.observation != 'proven_absent')",
+               AND (COALESCE(r.observation, o.observation) IS NULL
+                    OR COALESCE(r.observation, o.observation) != 'proven_absent')",
         )
         .bind(self.taskflow_owner_agent_id().as_str())
         .bind(run_id)
@@ -1107,13 +1118,17 @@ impl AutomationStore {
             &command.transition,
             TaskFlowTransition::RequeueProvenAbsent { .. }
                 | TaskFlowTransition::CancelProvenAbsent { .. }
+                | TaskFlowTransition::CancelPendingEffect { .. }
         ) {
             return Err(invalid(
-                "provider-absence transitions are restricted to automation recovery",
+                "provider-evidence transitions are restricted to the automation owner",
             ));
         }
-        self.apply_taskflow_command_inner(command, false, false)
-            .await
+        self.apply_taskflow_command_inner(
+            command, /*allow_proven_absence_requeue*/ false,
+            /*allow_effect_observation_quarantine*/ false,
+        )
+        .await
     }
 
     pub(crate) async fn apply_taskflow_requeue_proven_absent(
@@ -1128,8 +1143,11 @@ impl AutomationStore {
                 "internal requeue requires provider-absence transition",
             ));
         }
-        self.apply_taskflow_command_inner(command, true, false)
-            .await
+        self.apply_taskflow_command_inner(
+            command, /*allow_proven_absence_requeue*/ true,
+            /*allow_effect_observation_quarantine*/ false,
+        )
+        .await
     }
 
     pub(crate) async fn apply_taskflow_cancel_proven_absent(
@@ -1144,8 +1162,11 @@ impl AutomationStore {
                 "internal cancellation requires provider-absence transition",
             ));
         }
-        self.apply_taskflow_command_inner(command, true, false)
-            .await
+        self.apply_taskflow_command_inner(
+            command, /*allow_proven_absence_requeue*/ true,
+            /*allow_effect_observation_quarantine*/ false,
+        )
+        .await
     }
 
     pub(crate) async fn apply_taskflow_effect_observation_quarantine(
@@ -1160,8 +1181,11 @@ impl AutomationStore {
                 "effect observation quarantine requires indeterminate transition",
             ));
         }
-        self.apply_taskflow_command_inner(command, false, true)
-            .await
+        self.apply_taskflow_command_inner(
+            command, /*allow_proven_absence_requeue*/ false,
+            /*allow_effect_observation_quarantine*/ true,
+        )
+        .await
     }
 
     async fn apply_taskflow_command_inner(
@@ -1173,7 +1197,8 @@ impl AutomationStore {
         validate_text(&command.run_id, "run_id", MAX_ID_BYTES)?;
         validate_text(&command.command_id, "command_id", MAX_ID_BYTES)?;
         self.validate_taskflow_fence(&command.fence)?;
-        let command_digest = command.digest()?;
+        let mut command = command.clone();
+        let mut command_digest = command.digest()?;
         let mut tx = self.begin_taskflow_write().await?;
         let row =
             sqlx::query("SELECT * FROM taskflow_runs WHERE owner_agent_id = ? AND run_id = ?")
@@ -1204,7 +1229,7 @@ impl AutomationStore {
             ));
         }
         if let Some(previous) = sqlx::query(
-            "SELECT command_digest, revision, event_seq FROM taskflow_events
+            "SELECT command_digest, revision, event_seq, payload_json FROM taskflow_events
              WHERE owner_agent_id = ? AND run_id = ? AND command_id = ?",
         )
         .bind(self.taskflow_owner_agent_id().as_str())
@@ -1214,6 +1239,23 @@ impl AutomationStore {
         .await
         .map_err(|_| TaskFlowError::Unavailable)?
         {
+            // Replay the original normalization even after provider recovery
+            // has completed; the caller's unchanged Cancel stays idempotent.
+            if let TaskFlowTransition::Cancel { reason } = &command.transition {
+                let payload: String = previous
+                    .try_get("payload_json")
+                    .map_err(|_| corrupt("command payload column"))?;
+                if let Ok(TaskFlowTransition::CancelPendingEffect {
+                    reason: stored_reason,
+                }) = serde_json::from_str::<TaskFlowTransition>(&payload)
+                    && *reason == stored_reason
+                {
+                    command.transition = TaskFlowTransition::CancelPendingEffect {
+                        reason: stored_reason,
+                    };
+                    command_digest = command.digest()?;
+                }
+            }
             let digest: String = previous
                 .try_get("command_digest")
                 .map_err(|_| TaskFlowError::Corrupt("command digest column".to_string()))?;
@@ -1240,6 +1282,20 @@ impl AutomationStore {
                 state: run.state,
                 state_digest: run.state_digest,
             });
+        }
+        if let TaskFlowTransition::Cancel { reason } = &command.transition
+            && self
+                .has_pending_effect_projection_tx(
+                    &mut tx,
+                    &command.run_id,
+                    /*except_step_attempt*/ None,
+                )
+                .await?
+        {
+            command.transition = TaskFlowTransition::CancelPendingEffect {
+                reason: reason.clone(),
+            };
+            command_digest = command.digest()?;
         }
         let explicit_reconcile = run.state == TaskFlowRunState::Indeterminate
             && matches!(&command.transition, TaskFlowTransition::Reconcile { .. });
@@ -1527,6 +1583,19 @@ fn apply_transition(
             run.terminal_reason = Some(reason.clone());
             clear_lease(run);
         }
+        TaskFlowTransition::CancelPendingEffect { reason } => {
+            if run.state.terminal() {
+                return Err(invalid_transition(
+                    "terminal run cannot accept pending cancellation",
+                ));
+            }
+            validate_text(reason, "cancel reason", MAX_ID_BYTES)?;
+            run.cancel_requested = true;
+            run.state = TaskFlowRunState::Indeterminate;
+            run.terminal_reason = Some(reason.clone());
+            run.wait_token = None;
+            run.retry_at_ms = None;
+        }
         TaskFlowTransition::Succeed { output_digest } => {
             if !matches!(
                 run.state,
@@ -1610,6 +1679,7 @@ fn transition_name(transition: &TaskFlowTransition) -> &'static str {
         TaskFlowTransition::RequeueProvenAbsent { .. } => "requeued_proven_absent",
         TaskFlowTransition::CancelProvenAbsent { .. } => "cancelled_proven_absent",
         TaskFlowTransition::Cancel { .. } => "cancelled",
+        TaskFlowTransition::CancelPendingEffect { .. } => "cancel_pending_effect",
         TaskFlowTransition::Succeed { .. } => "succeeded",
         TaskFlowTransition::Fail { .. } => "failed",
         TaskFlowTransition::Indeterminate { .. } => "indeterminate",

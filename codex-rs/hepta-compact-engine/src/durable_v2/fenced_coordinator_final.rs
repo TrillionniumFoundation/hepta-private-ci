@@ -8,7 +8,16 @@
 
 #[path = "fenced_coordinator_guarded.rs"]
 mod guarded;
+pub use guarded::CompactionAdmissionReconciliationSummaryV1;
+pub use guarded::CompactionOperationStatusV1;
+pub use guarded::CompactionRecoveryStartupSummaryV1;
 
+use crate::durable_v2::source_use::CurrentSourceUsePreparationV1;
+use crate::durable_v2::source_use::CurrentSourceValidatedRecoveryErrorV1;
+use crate::durable_v2::source_use::CurrentSourceValidatedSelectionV1;
+use crate::operational_contract::CurrentSourceUseReceiptV1;
+use crate::operational_contract::CurrentSourceUseValidatorV1;
+use codex_hepta_contracts::AuthorityClock;
 use codex_hepta_types::Digest32;
 use sqlx::Row;
 use sqlx::SqlitePool;
@@ -18,7 +27,11 @@ use crate::durable_v2::VerifiedCompactionTrustRegistryV1;
 use crate::durable_v2::coordinator::CompactionCoordinatorErrorV2;
 use crate::durable_v2::coordinator::CompactionPublicationReceiptV2;
 use crate::durable_v2::coordinator::VerifiedCompactionSelectionV2;
+use crate::durable_v2::durable::ClaimOperationClockV3;
+use crate::durable_v2::durable::CompactionClaimReconciliationSummaryV1;
+use crate::durable_v2::durable::CompactionOutboxClaimRequestV3;
 use crate::durable_v2::durable::DurableCompactionError;
+use crate::durable_v2::durable::DurableCompactionOutboxClaimV2;
 use crate::durable_v2::durable::DurableCompactionOutboxEventV1;
 
 pub const MEMORY_CHECKPOINT_COORDINATOR_CALLER_V2: &str =
@@ -157,6 +170,99 @@ impl MemoryCheckpointCoordinatorV2 {
             .await
     }
 
+    /// Prepare a current-source read using the caller's explicit clock.
+    pub async fn prepare_current_source_use<'a>(
+        &self,
+        scope_id: &str,
+        purpose_id: &str,
+        authority_clock: &'a dyn AuthorityClock,
+    ) -> Result<Option<CurrentSourceUsePreparationV1<'a>>, CurrentSourceValidatedRecoveryErrorV1>
+    {
+        self.inner
+            .prepare_current_source_use(scope_id, purpose_id, authority_clock)
+            .await
+    }
+
+    pub async fn finish_current_source_use(
+        &self,
+        prepared: CurrentSourceUsePreparationV1<'_>,
+        receipt: CurrentSourceUseReceiptV1,
+    ) -> Result<CurrentSourceValidatedSelectionV1, CurrentSourceValidatedRecoveryErrorV1> {
+        self.inner
+            .finish_current_source_use(prepared, receipt)
+            .await
+    }
+
+    pub async fn recover_current_checkpoint_validated(
+        &self,
+        scope_id: &str,
+        purpose_id: &str,
+        authority_clock: &dyn AuthorityClock,
+        validator: &dyn CurrentSourceUseValidatorV1,
+    ) -> Result<Option<CurrentSourceValidatedSelectionV1>, CurrentSourceValidatedRecoveryErrorV1>
+    {
+        self.inner
+            .recover_current_checkpoint_validated(scope_id, purpose_id, authority_clock, validator)
+            .await
+    }
+
+    /// Query the exact original operation without granting current payload use.
+    /// This never rewrites an admission or its historical commit timestamp.
+    pub async fn query_operation(
+        &self,
+        idempotency_key: &str,
+        authority_clock: &dyn AuthorityClock,
+    ) -> Result<CompactionOperationStatusV1, CompactionCoordinatorErrorV2> {
+        let mut clock = ClaimOperationClockV3::authority(authority_clock);
+        clock.sample_seconds()?;
+        self.inner
+            .query_operation_with_clock(idempotency_key, &mut clock)
+            .await
+    }
+
+    /// Recover one bounded page of original operation metadata.
+    /// A returned quarantine flag is a continuing hold, not permission to use
+    /// any payload or resume a quarantined owner.
+    pub async fn reconcile_admissions_bounded(
+        &self,
+        limit: u32,
+        authority_clock: &dyn AuthorityClock,
+    ) -> Result<CompactionAdmissionReconciliationSummaryV1, CompactionCoordinatorErrorV2> {
+        let mut clock = ClaimOperationClockV3::authority(authority_clock);
+        clock.sample_seconds()?;
+        self.inner
+            .reconcile_admissions_bounded_with_clock(limit, &mut clock)
+            .await
+    }
+
+    /// Explicit startup recovery with the original 256-row limit per phase.
+    /// This is not automatically invoked with a synthetic or system clock.
+    /// Both phases commit their bounded metadata work before any retained
+    /// quarantine makes the overall startup result fail closed.
+    pub async fn reconcile_startup_with_clock(
+        &self,
+        authority_clock: &dyn AuthorityClock,
+    ) -> Result<CompactionRecoveryStartupSummaryV1, CompactionCoordinatorErrorV2> {
+        let mut clock = ClaimOperationClockV3::authority(authority_clock);
+        clock.sample_seconds()?;
+        let claims = self
+            .inner
+            .reconcile_claims_bounded_with_clock(/*limit*/ 256, &mut clock)
+            .await?;
+        let admissions = self
+            .inner
+            .reconcile_admissions_bounded_with_clock(/*limit*/ 256, &mut clock)
+            .await?;
+        if claims.quarantine_present || claims.quarantine_pending || admissions.quarantine_present {
+            return Err(CompactionCoordinatorErrorV2::Durable(
+                DurableCompactionError::Corrupt(
+                    "startup recovery retains a quarantined compaction operation".to_owned(),
+                ),
+            ));
+        }
+        Ok(CompactionRecoveryStartupSummaryV1 { claims, admissions })
+    }
+
     pub async fn revoke_checkpoint(
         &self,
         checkpoint_digest: Digest32,
@@ -175,6 +281,46 @@ impl MemoryCheckpointCoordinatorV2 {
     ) -> Result<(), CompactionCoordinatorErrorV2> {
         self.inner
             .release_source_retention(checkpoint_digest, now_unix_seconds)
+            .await
+    }
+
+    /// Claim with a named worker and the caller's explicit protected clock.
+    /// The absolute deadline is never restarted after an await.
+    pub async fn claim_next_outbox_for_worker(
+        &self,
+        request: CompactionOutboxClaimRequestV3<'_>,
+        authority_clock: &dyn AuthorityClock,
+    ) -> Result<Option<DurableCompactionOutboxClaimV2>, CompactionCoordinatorErrorV2> {
+        let mut clock = ClaimOperationClockV3::authority(authority_clock);
+        clock.sample_seconds()?;
+        self.inner
+            .claim_next_outbox_for_worker_with_clock(request, &mut clock)
+            .await
+    }
+
+    pub async fn complete_outbox_claim(
+        &self,
+        claim: &DurableCompactionOutboxClaimV2,
+        authority_clock: &dyn AuthorityClock,
+    ) -> Result<(), CompactionCoordinatorErrorV2> {
+        let mut clock = ClaimOperationClockV3::authority(authority_clock);
+        clock.sample_seconds()?;
+        self.inner
+            .complete_outbox_claim_with_clock(claim, &mut clock)
+            .await
+    }
+
+    /// Returns actual write counts and retained-quarantine presence. This
+    /// diagnostic result is not permission to resume a quarantined owner.
+    pub async fn reconcile_claims_bounded(
+        &self,
+        limit: u32,
+        authority_clock: &dyn AuthorityClock,
+    ) -> Result<CompactionClaimReconciliationSummaryV1, CompactionCoordinatorErrorV2> {
+        let mut clock = ClaimOperationClockV3::authority(authority_clock);
+        clock.sample_seconds()?;
+        self.inner
+            .reconcile_claims_bounded_with_clock(limit, &mut clock)
             .await
     }
 

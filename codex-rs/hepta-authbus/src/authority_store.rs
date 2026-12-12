@@ -65,6 +65,7 @@ impl AuthBusAuthorityStore {
         tx.commit().await.map_err(storage)
     }
 
+    #[cfg(test)]
     pub async fn last_trusted_time(
         &self,
     ) -> Result<Option<TrustedTimeSample>, AuthBusAuthorityError> {
@@ -115,7 +116,7 @@ impl AuthBusAuthorityStore {
         .bind(spec.action.as_str())
         .bind(spec.scope_digest.as_array().as_slice())
         .bind(effect_text(spec.effect))
-        .bind(u64_bytes(1).as_slice())
+        .bind(u64_bytes(/*value*/ 1).as_slice())
         .bind(u64_bytes(spec.not_before_ms).as_slice())
         .bind(u64_bytes(spec.expires_at_ms).as_slice())
         .execute(&mut *tx)
@@ -340,6 +341,9 @@ pub(crate) async fn advance_time(
         }
         if sample.source_revision == prior.source_revision && sample != &prior {
             return Err(AuthBusAuthorityError::TimeConflict);
+        }
+        if sample == &prior {
+            return Ok(());
         }
     }
     sqlx::query(

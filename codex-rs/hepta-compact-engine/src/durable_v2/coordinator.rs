@@ -9,6 +9,8 @@
 use std::collections::BTreeMap;
 use std::time::Instant;
 
+use sqlx::SqliteConnection;
+
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
@@ -23,15 +25,22 @@ use crate::durable_v2::archive_codec::Decoder;
 use crate::durable_v2::archive_codec::Encoder;
 use crate::durable_v2::archive_codec::Wire;
 use crate::durable_v2::archive_codec::WireError;
+use crate::durable_v2::durable::ClaimOperationClockV3;
 use crate::durable_v2::durable::CompactionArtifactImagesV1;
+use crate::durable_v2::durable::CompactionClaimReconciliationSummaryV1;
+use crate::durable_v2::durable::CompactionOutboxClaimRequestV3;
 use crate::durable_v2::durable::DurableCompactionBundleV1;
 use crate::durable_v2::durable::DurableCompactionDisposition;
 use crate::durable_v2::durable::DurableCompactionError;
+use crate::durable_v2::durable::DurableCompactionOutboxClaimV2;
 use crate::durable_v2::durable::DurableCompactionOutboxEventV1;
 use crate::durable_v2::durable::DurableCompactionPublicationReceiptV1;
+use crate::durable_v2::durable::DurableCompactionSelectionV1;
 use crate::durable_v2::durable::DurableCompactionStoreV1;
 use crate::durable_v2::durable::DurableCompactionTrustSetV1;
 use crate::durable_v2::durable::PublicationFenceV2;
+use crate::durable_v2::source_use::CurrentSourceValidatedRecoveryErrorV1;
+use crate::durable_v2::source_use::RecoveryClockV1;
 
 pub const MEMORY_CHECKPOINT_COORDINATOR_CALLER_V2: &str = "memory.checkpoint-coordinator.v2";
 
@@ -146,6 +155,18 @@ impl VerifiedCompactionSelectionV2 {
     pub fn publication(&self) -> &VerifiedCompactionPublicationV1 {
         &self.publication
     }
+}
+
+// Private evidence for one immutable operation. This contains no payload and
+// cannot be used as a current-source admission or a publication capability.
+pub(super) struct HistoricalOperationIdentityV1 {
+    pub checkpoint_digest: Digest32,
+    pub candidate_digest: Digest32,
+    pub publication_digest: Digest32,
+    pub request_digest: Digest32,
+    pub archive_digest: Digest32,
+    pub root_key_digest: Digest32,
+    pub manifest_digest: Digest32,
 }
 
 /// The only public durable owner for compaction checkpoints.
@@ -364,6 +385,173 @@ impl MemoryCheckpointCoordinatorV2 {
         let Some(selection) = self.store.select_current(scope_id, purpose_id).await? else {
             return Ok(None);
         };
+        self.reconstruct_checkpoint(selection, now_unix_seconds)
+            .map(Some)
+    }
+
+    pub(super) async fn select_verified_checkpoint_tx(
+        &self,
+        connection: &mut SqliteConnection,
+        scope_id: &str,
+        purpose_id: &str,
+        clock: &mut RecoveryClockV1<'_>,
+    ) -> Result<Option<VerifiedCompactionSelectionV2>, CurrentSourceValidatedRecoveryErrorV1> {
+        let Some(selection) = self
+            .store
+            .select_current_tx(connection, scope_id, purpose_id)
+            .await
+            .map_err(CompactionCoordinatorErrorV2::from)?
+        else {
+            return Ok(None);
+        };
+        let now = clock.sample_seconds()?;
+        Ok(Some(self.reconstruct_checkpoint(selection, now)?))
+    }
+
+    pub(super) fn validate_recovered_selection_at(
+        &self,
+        selection: &VerifiedCompactionSelectionV2,
+        now_unix_seconds: u64,
+    ) -> Result<(), CompactionCoordinatorErrorV2> {
+        let registry = self.active_registry()?;
+        registry.validate_current_at(now_unix_seconds)?;
+        selection
+            .publication()
+            .readmit_current_trust(registry, now_unix_seconds)?;
+        Ok(())
+    }
+
+    // This path proves only the original commit's immutable identity. It
+    // deliberately does not produce VerifiedCompactionSelectionV2 or bypass
+    // the current-source validator required by the payload-recovery path.
+    pub(super) async fn verify_historical_operation_tx(
+        &self,
+        connection: &mut SqliteConnection,
+        idempotency_key: &str,
+        checkpoint_digest: Digest32,
+        retain_source_until_unix_seconds: u64,
+    ) -> Result<Option<HistoricalOperationIdentityV1>, CompactionCoordinatorErrorV2> {
+        let Some(selection) = self
+            .store
+            .select_operation_artifact_tx(connection, idempotency_key, checkpoint_digest)
+            .await?
+        else {
+            return Ok(None);
+        };
+        let archive = expand_archive(&selection.proof_image, &selection.payload)?;
+        let archive_registry_digest = registry_digest_from_compact_archive(&selection.proof_image)?;
+        let registry = self
+            .registries
+            .get(&archive_registry_digest.to_string())
+            .ok_or(CompactionCoordinatorErrorV2::Corrupt(
+                "historical signed manifest was not supplied for operation query",
+            ))?;
+        let publication =
+            VerifiedCompactionPublicationV1::reopen(&archive, &selection.payload, registry)?;
+        let checkpoint = publication.candidate().checkpoint();
+        if publication.owner_id().as_str() != self.owner_id()
+            || publication.owner_id().as_str() != selection.owner_id
+            || checkpoint.source_snapshot.vector.scope_id.as_str() != selection.scope_id
+            || checkpoint.source_snapshot.vector.purpose_id.as_str() != selection.purpose_id
+            || checkpoint.generation.get() != selection.generation
+            || checkpoint.checkpoint_digest != selection.checkpoint_digest
+            || checkpoint.predecessor_digest != selection.predecessor_checkpoint_digest
+            || checkpoint.source_snapshot.vector_digest != selection.source_snapshot_digest
+            || checkpoint.source_memory_snapshot_digest != selection.source_memory_snapshot_digest
+            || publication.candidate().candidate_digest() != selection.candidate_digest
+            || checkpoint.payload_digest != selection.payload_digest
+            || publication.proof().proof.proof_digest != selection.proof_digest
+            || selection.checkpoint_image.as_slice()
+                != checkpoint.checkpoint_digest.to_string().as_bytes()
+        {
+            return Err(CompactionCoordinatorErrorV2::Corrupt(
+                "historical operation differs from its immutable checkpoint",
+            ));
+        }
+        // Use the same durable publication constructor as the publish path.
+        // Its digest binds the original owner/key, retention, signed principals,
+        // complete archive/images and acceptance time; it is not a cached
+        // admission/publication string treated as proof.
+        let selector = principal_for(
+            registry,
+            publication.nonce_bindings(),
+            CompactionTrustRoleV1::RetentionSelector,
+        )?;
+        let generator = principal_for(
+            registry,
+            publication.nonce_bindings(),
+            CompactionTrustRoleV1::SemanticGenerator,
+        )?;
+        let tokenizer = principal_for(
+            registry,
+            publication.nonce_bindings(),
+            CompactionTrustRoleV1::Tokenizer,
+        )?;
+        let evaluator = principal_for(
+            registry,
+            publication.nonce_bindings(),
+            CompactionTrustRoleV1::Evaluator,
+        )?;
+        let selection_binding = binding_for(
+            publication.nonce_bindings(),
+            CompactionTrustRoleV1::RetentionSelector,
+        )?;
+        let generation_binding = binding_for(
+            publication.nonce_bindings(),
+            CompactionTrustRoleV1::SemanticGenerator,
+        )?;
+        let images = CompactionArtifactImagesV1 {
+            candidate_image: publication
+                .candidate()
+                .candidate_digest()
+                .to_string()
+                .into_bytes(),
+            evaluation_image: publication
+                .proof()
+                .evaluation_receipt_digest
+                .to_string()
+                .into_bytes(),
+            proof_image: selection.proof_image,
+            checkpoint_image: selection.checkpoint_image,
+        };
+        let bundle = DurableCompactionBundleV1::from_verified(
+            self.owner_id(),
+            idempotency_key,
+            publication.candidate(),
+            publication.proof().clone(),
+            selection_binding.receipt_digest,
+            generation_binding.receipt_digest,
+            DurableCompactionTrustSetV1 {
+                selector: selector.enrollment.clone(),
+                generator: generator.enrollment.clone(),
+                tokenizer: tokenizer.enrollment.clone(),
+                evaluator: evaluator.enrollment.clone(),
+                evaluator_subject_id: evaluator.subject_id.clone(),
+            },
+            images,
+            retain_source_until_unix_seconds,
+        )?;
+        if bundle.publication_digest() != selection.publication_digest {
+            return Err(CompactionCoordinatorErrorV2::Corrupt(
+                "historical operation publication digest does not match its artifact",
+            ));
+        }
+        Ok(Some(HistoricalOperationIdentityV1 {
+            checkpoint_digest: checkpoint.checkpoint_digest,
+            candidate_digest: publication.candidate().candidate_digest(),
+            publication_digest: bundle.publication_digest(),
+            request_digest: publication.request_digest(),
+            archive_digest: publication.archive_digest(),
+            root_key_digest: publication.root_key_digest(),
+            manifest_digest: publication.registry_digest(),
+        }))
+    }
+
+    fn reconstruct_checkpoint(
+        &self,
+        selection: DurableCompactionSelectionV1,
+        now_unix_seconds: u64,
+    ) -> Result<VerifiedCompactionSelectionV2, CompactionCoordinatorErrorV2> {
         let started = Instant::now();
         let archive = expand_archive(&selection.proof_image, &selection.payload)?;
         let archive_registry_digest = registry_digest_from_compact_archive(&selection.proof_image)?;
@@ -404,7 +592,7 @@ impl MemoryCheckpointCoordinatorV2 {
             observed_content_hashes: 4,
             reopen_latency_micros: saturating_micros(started.elapsed().as_micros()),
         };
-        Ok(Some(VerifiedCompactionSelectionV2 {
+        Ok(VerifiedCompactionSelectionV2 {
             owner_id: selection.owner_id,
             scope_id: selection.scope_id,
             purpose_id: selection.purpose_id,
@@ -414,7 +602,7 @@ impl MemoryCheckpointCoordinatorV2 {
             fell_back_from_revoked_head: selection.fell_back_from_revoked_head,
             metrics,
             publication,
-        }))
+        })
     }
 
     pub async fn revoke_checkpoint(
@@ -432,6 +620,42 @@ impl MemoryCheckpointCoordinatorV2 {
                 revoked_at_unix_seconds,
                 &fence,
             )
+            .await?)
+    }
+
+    pub(super) async fn claim_next_outbox_for_worker_with_clock(
+        &self,
+        request: CompactionOutboxClaimRequestV3<'_>,
+        fence: PublicationFenceV2,
+        clock: &mut ClaimOperationClockV3<'_>,
+    ) -> Result<Option<DurableCompactionOutboxClaimV2>, CompactionCoordinatorErrorV2> {
+        Ok(self
+            .store
+            .claim_outbox_for_worker(request, fence, clock)
+            .await?)
+    }
+
+    pub(super) async fn complete_outbox_claim_with_clock(
+        &self,
+        claim: &DurableCompactionOutboxClaimV2,
+        fence: PublicationFenceV2,
+        clock: &mut ClaimOperationClockV3<'_>,
+    ) -> Result<(), CompactionCoordinatorErrorV2> {
+        Ok(self
+            .store
+            .complete_worker_claim(claim, fence, clock)
+            .await?)
+    }
+
+    pub(super) async fn reconcile_claims_bounded_with_clock(
+        &self,
+        limit: u32,
+        fence: PublicationFenceV2,
+        clock: &mut ClaimOperationClockV3<'_>,
+    ) -> Result<CompactionClaimReconciliationSummaryV1, CompactionCoordinatorErrorV2> {
+        Ok(self
+            .store
+            .reconcile_worker_claims(limit, fence, clock)
             .await?)
     }
 

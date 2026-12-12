@@ -43,7 +43,8 @@
       "operation": "start_instance",
       "nativeSymbol": "pub fn start(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "097f1a677f0f96f94dfbaeb548edec15a70b9620"
     },
     {
       "designOperation": "observe_health",
@@ -71,7 +72,8 @@
       "operation": "observe_health",
       "nativeSymbol": "pub fn tick(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "097f1a677f0f96f94dfbaeb548edec15a70b9620"
     },
     {
       "designOperation": "drain",
@@ -99,7 +101,8 @@
       "operation": "drain",
       "nativeSymbol": "pub fn drain(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "097f1a677f0f96f94dfbaeb548edec15a70b9620"
     },
     {
       "designOperation": "stop_instance",
@@ -122,7 +125,8 @@
       "operation": "stop_instance",
       "nativeSymbol": "pub fn stop(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "097f1a677f0f96f94dfbaeb548edec15a70b9620"
     },
     {
       "designOperation": "kill_instance",
@@ -145,7 +149,8 @@
       "operation": "kill_instance",
       "nativeSymbol": "pub fn kill(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "097f1a677f0f96f94dfbaeb548edec15a70b9620"
     },
     {
       "designOperation": "restart_instance",
@@ -168,7 +173,8 @@
       "operation": "restart_instance",
       "nativeSymbol": "pub fn restart(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "097f1a677f0f96f94dfbaeb548edec15a70b9620"
     },
     {
       "designOperation": "load_next",
@@ -201,7 +207,8 @@
       "operation": "load_next",
       "nativeSymbol": "pub fn upgrade(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "097f1a677f0f96f94dfbaeb548edec15a70b9620"
     },
     {
       "designOperation": "rollback_release",
@@ -224,7 +231,8 @@
       "operation": "rollback_release",
       "nativeSymbol": "pub fn rollback(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "097f1a677f0f96f94dfbaeb548edec15a70b9620"
     },
     {
       "designOperation": "signed_upgrade",
@@ -257,7 +265,8 @@
       "operation": "signed_upgrade",
       "nativeSymbol": "pub fn apply_production_grant(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "097f1a677f0f96f94dfbaeb548edec15a70b9620"
     },
     {
       "designOperation": "signed_rollback",
@@ -290,7 +299,8 @@
       "operation": "signed_rollback",
       "nativeSymbol": "pub fn apply_production_grant(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "097f1a677f0f96f94dfbaeb548edec15a70b9620"
     },
     {
       "designOperation": "reconcile_signed_intent",
@@ -323,7 +333,139 @@
       "operation": "reconcile_signed_intent",
       "nativeSymbol": "pub fn resolve_production_recovery(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "097f1a677f0f96f94dfbaeb548edec15a70b9620"
+    },
+    {
+      "operation": "forward_signed_request",
+      "designOperation": "forward_signed_request",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-supervisor/src/production_caller.rs",
+        "symbol": "pub async fn execute_production_caller(",
+        "buildTarget": "codex-hepta-supervisor"
+      },
+      "nativeSymbol": "pub async fn execute_production_caller(",
+      "sourcePath": "codex-rs/hepta-supervisor/src/production_caller.rs",
+      "sourcePathExists": true,
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-supervisor/src/daemon_client.rs",
+          "symbol": "pub async fn signed_upgrade(",
+          "role": "signed_request_transport"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/daemon_client.rs",
+          "symbol": "pub async fn signed_rollback(",
+          "role": "signed_request_transport"
+        }
+      ],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-supervisor/tests/production_caller.rs",
+          "kind": "normal_request_transport_and_outcome",
+          "command": "just test -p codex-hepta-supervisor --features production-authority --test production_caller --retries 0"
+        }
+      ],
+      "sourceSemantics": "Feature-gated typed adapter forwards the supplied fence, independently issued grant and signed H7 envelope through the current client; the daemon retains all authority and lifecycle validation. No grant issuance or release selection is performed.",
+      "authority": "none",
+      "state": "source_adapter_external_execution_unqualified",
+      "sourceBlob": "b6581ae7ef46476352fe1809bb509ee04cd68fef"
+    },
+    {
+      "operation": "observe_daemon_lock_latency",
+      "designOperation": "observe_daemon_lock_latency",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-supervisor/src/daemon.rs",
+        "symbol": "pub async fn run_supervisord_qualification(",
+        "buildTarget": "codex-hepta-supervisor"
+      },
+      "nativeSymbol": "pub async fn run_supervisord_qualification(",
+      "sourcePath": "codex-rs/hepta-supervisor/src/daemon.rs",
+      "sourcePathExists": true,
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-supervisor/src/lock_metrics.rs",
+          "symbol": "pub(crate) async fn lock(",
+          "role": "existing_mutex_observation"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/durable_publish.rs",
+          "symbol": "pub(crate) fn write_atomic(",
+          "role": "durable_snapshot_publication"
+        }
+      ],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-supervisor/tests/qualification_256.rs",
+          "kind": "normal_daemon_control_observation",
+          "command": "just test -p codex-hepta-supervisor --features qualification,production-authority --test qualification_256 --retries 0"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/lock_metrics_tests.rs",
+          "kind": "native_histogram_unit",
+          "command": "just test -p codex-hepta-supervisor --lib lock_metrics --retries 0"
+        }
+      ],
+      "sourceSemantics": "Explicit Unix qualification entry observes the existing daemon mutex by tick/read/mutation class and publishes advisory concurrent snapshots outside that mutex. No new production authority, deployed performance guarantee, or target-host receipt is created.",
+      "authority": "none",
+      "state": "source_adapter_external_execution_unqualified",
+      "sourceBlob": "a8351208cd826e457fd7e4a6fce37ff8187bf6e3"
+    },
+    {
+      "operation": "read_bounded_roster",
+      "designOperation": "read_bounded_roster",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-supervisor/src/daemon_client.rs",
+        "symbol": "pub async fn roster(",
+        "buildTarget": "codex-hepta-supervisor"
+      },
+      "nativeSymbol": "pub async fn roster(",
+      "sourcePath": "codex-rs/hepta-supervisor/src/daemon_client.rs",
+      "sourcePathExists": true,
+      "sourceBlob": "71c0f581aecf0d079a7a82e5d35e2a584f56d399",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-supervisor/src/daemon_client_roster.rs",
+          "symbol": "pub(super) async fn collect(",
+          "role": "bounded_complete_client_assembly"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/daemon_roster.rs",
+          "symbol": "pub(super) async fn page<D: ProcessDriver>(",
+          "role": "fresh_server_snapshot"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/daemon_roster_codec.rs",
+          "symbol": "pub(crate) fn snapshot(",
+          "role": "bounded_snapshot_identity"
+        }
+      ],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-supervisor/src/daemon_client_roster_tests.rs",
+          "kind": "normal_pagination_boundaries",
+          "command": "just test -p codex-hepta-supervisor --lib -E 'test(roster)' --retries 0"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/daemon_roster_tests.rs",
+          "kind": "normal_wire_compatibility",
+          "command": "just test -p codex-hepta-supervisor --lib -E 'test(roster)' --retries 0"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/tests/qualification_256.rs",
+          "kind": "normal_real_daemon_roster",
+          "command": "just test -p codex-hepta-supervisor --features qualification,production-authority --test qualification_256 --retries 0"
+        }
+      ],
+      "sourceSemantics": "Read-only roster preserves the original small wire representation, shares one absolute timeout, validates a fresh complete ordered snapshot on each page, bounds frames/items/requests/received bytes and discards incomplete or changed results.",
+      "authority": "none",
+      "state": "source_adapter_external_execution_unqualified"
     }
   ],
   "repositoryControlledGaps": [],
@@ -369,12 +511,18 @@
     "codex-rs/hepta-agentd",
     "codex-rs/hepta-automation",
     "codex-rs/hepta-fleet",
-    "codex-rs/hepta-supervisor"
+    "codex-rs/hepta-supervisor",
+    "codex-rs/hepta-supervisor/src/release_transaction.rs",
+    "codex-rs/hepta-supervisor/src/signed_authority.rs",
+    "codex-rs/hepta-supervisor/src/supervisor.rs",
+    "codex-rs/hepta-supervisor/src/supervisor_tests.rs",
+    "codex-rs/hepta-supervisor/src/unix_tests.rs",
+    "docs/modules/runtime.supervisor/TECHNICAL.md"
   ],
   "observedAtHead": {
-    "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
-    "tree": "e047970da52b7482c71818ad726d30b73178b95a",
-    "interpretation": "final exact repository-controlled source observation for runtime.supervisor convergence: typed Agentd drain and admitted-handler barrier, durable automation classification, production unsigned-release denial when a verifier is configured, unified release transaction/re-admission, transition-aware signed terminal recovery, durable bounded explicit and automatic restart semantics, expanded readiness gates, and recovery hydration that preserves durable authority state across process faults. Product activation, deployed trust roots, target-host qualification and independent acceptance remain external."
+    "commit": "8d4db11feac6a86d55a5ee40ef65f7896d182002",
+    "tree": "323cb3bfd5c71902f2f3aff1ac54279f74a01579"
   },
-  "sourceIdentityPolicy": "candidate_or_exact_observation_v1"
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "mappingSourceIdentityMode": "exact_blob"
 }

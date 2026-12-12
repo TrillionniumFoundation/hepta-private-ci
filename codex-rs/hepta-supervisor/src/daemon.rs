@@ -26,6 +26,10 @@ use std::time::Duration;
 #[cfg(unix)]
 use std::time::Instant;
 
+#[cfg(unix)]
+use crate::lock_metrics::InstrumentedMutex as Mutex;
+#[cfg(unix)]
+use crate::lock_metrics::SupervisorLockClass;
 #[cfg(any(unix, test))]
 use codex_hepta_contracts::AgentId;
 #[cfg(any(unix, test))]
@@ -58,9 +62,9 @@ use tokio::io::AsyncWriteExt;
 #[cfg(unix)]
 use tokio::io::BufReader;
 #[cfg(unix)]
-use tokio::sync::Mutex;
-#[cfg(unix)]
 use tokio::sync::Semaphore;
+#[cfg(unix)]
+use tokio::task::JoinSet;
 #[cfg(unix)]
 use tokio::time::MissedTickBehavior;
 #[cfg(unix)]
@@ -120,6 +124,18 @@ use crate::daemon_protocol::SupervisordResponse;
 #[cfg(unix)]
 use crate::signed_authority::authority_epoch_for_supervisor_epoch;
 
+#[cfg(all(test, unix))]
+#[path = "daemon_signed_outcome_tests.rs"]
+mod signed_outcome_tests;
+
+#[cfg(all(test, unix, feature = "qualification"))]
+#[path = "daemon_metrics_tests.rs"]
+mod metrics_tests;
+
+#[cfg(unix)]
+#[path = "daemon_roster.rs"]
+mod roster;
+
 #[cfg(unix)]
 const CONNECTION_CAPACITY: usize = 64;
 #[cfg(unix)]
@@ -145,6 +161,8 @@ struct DaemonState<D: ProcessDriver> {
     supervisor_epoch: SupervisorEpoch,
     production_grant_verifier: Option<H7H89ProductionGrantVerifier>,
     observed_faults: AtomicU64,
+    // Every connection and tick retains fleet ownership until that work exits.
+    _instance: SingleInstanceLock,
 }
 
 /// Runs the one lifecycle-only supervisor daemon for a fleet.
@@ -158,7 +176,12 @@ pub async fn run_supervisord(
     fleet_root: HeptaFleetRoot,
     cancellation: CancellationToken,
 ) -> Result<(), SupervisorError> {
-    run_supervisord_inner(fleet_root, cancellation, None).await
+    run_supervisord_inner(
+        fleet_root,
+        cancellation,
+        /*production_grant_verifier*/ None,
+    )
+    .await
 }
 
 /// Production entry point for a daemon whose trust root was pinned by an
@@ -184,6 +207,48 @@ async fn run_supervisord_inner(
     cancellation: CancellationToken,
     production_grant_verifier: Option<H7H89ProductionGrantVerifier>,
 ) -> Result<(), SupervisorError> {
+    run_supervisord_inner_with_metrics(
+        fleet_root,
+        cancellation,
+        production_grant_verifier,
+        /*lock_metrics_output*/ None,
+    )
+    .await
+}
+
+/// Runs the same daemon with advisory, classified lock snapshots.
+/// This explicit qualification entry does not enable signed mutation authority.
+#[cfg(all(feature = "qualification", unix))]
+pub async fn run_supervisord_qualification(
+    fleet_root: HeptaFleetRoot,
+    cancellation: CancellationToken,
+    production_grant_verifier: Option<H7H89ProductionGrantVerifier>,
+    lock_metrics_output: PathBuf,
+) -> Result<(), SupervisorError> {
+    if production_grant_verifier.is_some() && !PRODUCTION_AUTHORITY_FEATURE_ENABLED {
+        return Err(SupervisorError::ProductionAuthorityFeatureDisabled);
+    }
+    if !lock_metrics_output.is_absolute() {
+        return Err(SupervisorError::Invalid(
+            "qualification lock metrics output path must be absolute".to_string(),
+        ));
+    }
+    run_supervisord_inner_with_metrics(
+        fleet_root,
+        cancellation,
+        production_grant_verifier,
+        Some(lock_metrics_output),
+    )
+    .await
+}
+
+#[cfg(unix)]
+async fn run_supervisord_inner_with_metrics(
+    fleet_root: HeptaFleetRoot,
+    cancellation: CancellationToken,
+    production_grant_verifier: Option<H7H89ProductionGrantVerifier>,
+    lock_metrics_output: Option<PathBuf>,
+) -> Result<(), SupervisorError> {
     let registry = FleetRegistry::open_existing(fleet_root)?;
     let snapshot = registry.load()?;
     if snapshot.agents.len() > usize::from(MAX_SUPERVISORD_ROSTER) {
@@ -193,9 +258,9 @@ async fn run_supervisord_inner(
         )));
     }
     let layout = registry.layout().clone();
-    let _instance = SingleInstanceLock::acquire(layout.supervisor_lock())?;
-    let driver =
-        UnixProcessDriver::new(256).map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+    let instance = SingleInstanceLock::acquire(layout.supervisor_lock())?;
+    let driver = UnixProcessDriver::new(/*log_channel_capacity*/ 256)
+        .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
     let (supervisor, recovery) = Supervisor::recover(
         registry.clone(),
         driver,
@@ -208,6 +273,7 @@ async fn run_supervisord_inner(
         supervisor_epoch: SupervisorEpoch::new(),
         production_grant_verifier,
         observed_faults: AtomicU64::new(recovery.faults.len() as u64),
+        _instance: instance,
     });
     let server = SupervisordServer::bind(
         layout.supervisor_socket().to_path_buf(),
@@ -217,23 +283,78 @@ async fn run_supervisord_inner(
     .await?;
     let tick_state = Arc::clone(&state);
     let tick_cancellation = cancellation.clone();
-    let ticker = tokio::spawn(async move {
+    let mut ticker = JoinSet::new();
+    ticker.spawn(async move {
         let mut interval = tokio::time::interval(TICK_INTERVAL);
         interval.set_missed_tick_behavior(MissedTickBehavior::Skip);
         loop {
             tokio::select! {
                 _ = tick_cancellation.cancelled() => return,
                 _ = interval.tick() => {
-                    let faults = tick_state.supervisor.lock().await.tick(Instant::now()).faults;
+                    let faults = tick_state.supervisor.lock(SupervisorLockClass::Tick).await.tick(Instant::now()).faults;
                     tick_state.observed_faults.fetch_add(faults.len() as u64, Ordering::Relaxed);
                 }
             }
         }
     });
+    let mut reporter = JoinSet::new();
+    if let Some(path) = lock_metrics_output.as_ref() {
+        reporter.spawn(report_lock_metrics(
+            Arc::clone(&state),
+            path.clone(),
+            cancellation.clone(),
+        ));
+    }
     let result = server.run().await;
     cancellation.cancel();
-    let _ = ticker.await;
-    result
+    let _ = ticker.join_next().await;
+    let report_result = match reporter.join_next().await {
+        Some(reporter) => reporter
+            .map_err(|error| SupervisorError::Invalid(format!("lock metrics reporter: {error}")))?,
+        None => Ok(()),
+    };
+    result?;
+    report_result?;
+    if let Some(path) = lock_metrics_output {
+        publish_lock_metrics(path, state.supervisor.snapshot()).await?;
+    }
+    Ok(())
+}
+
+#[cfg(unix)]
+async fn report_lock_metrics(
+    state: Arc<DaemonState<UnixProcessDriver>>,
+    path: PathBuf,
+    cancellation: CancellationToken,
+) -> Result<(), SupervisorError> {
+    let mut interval = tokio::time::interval(Duration::from_millis(250));
+    interval.set_missed_tick_behavior(MissedTickBehavior::Skip);
+    loop {
+        tokio::select! {
+            biased;
+            _ = cancellation.cancelled() => return Ok(()),
+            _ = interval.tick() => {
+                let snapshot = state.supervisor.snapshot();
+                if let Err(error) = publish_lock_metrics(path.clone(), snapshot).await {
+                    cancellation.cancel();
+                    return Err(error);
+                }
+            }
+        }
+    }
+}
+
+#[cfg(unix)]
+async fn publish_lock_metrics(
+    path: PathBuf,
+    snapshot: crate::lock_metrics::SupervisorLockMetricsSnapshot,
+) -> Result<(), SupervisorError> {
+    tokio::task::spawn_blocking(move || {
+        crate::lock_metrics::write_lock_metrics_snapshot(&path, &snapshot)
+    })
+    .await
+    .map_err(|error| SupervisorError::Invalid(format!("lock metrics writer: {error}")))??;
+    Ok(())
 }
 
 #[cfg(not(unix))]
@@ -278,21 +399,50 @@ impl SupervisordServer {
     }
 
     async fn run(mut self) -> Result<(), SupervisorError> {
-        loop {
+        let mut connections = JoinSet::new();
+        let mut outcome = loop {
             let stream = tokio::select! {
-                _ = self.cancellation.cancelled() => return Ok(()),
-                accepted = self.listener.accept() => accepted?,
+                biased;
+                _ = self.cancellation.cancelled() => break Ok(()),
+                Some(completed) = connections.join_next(), if !connections.is_empty() => {
+                    if completed.is_err() {
+                        break Err(SupervisorError::Invalid("supervisord connection task failed".to_string()));
+                    }
+                    continue;
+                }
+                accepted = self.listener.accept() => match accepted {
+                    Ok(stream) => stream,
+                    Err(error) => break Err(error.into()),
+                },
             };
             let Ok(permit) = Arc::clone(&self.connections).try_acquire_owned() else {
                 drop(stream);
                 continue;
             };
             let state = Arc::clone(&self.state);
-            tokio::spawn(async move {
+            connections.spawn(async move {
                 let _permit = permit;
                 let _ = timeout(IO_TIMEOUT, serve_connection(stream, state)).await;
             });
+        };
+
+        self.cancellation.cancel();
+        if outcome.is_err() {
+            connections.abort_all();
         }
+        while let Some(completed) = connections.join_next().await {
+            if let Err(error) = completed
+                && error.is_panic()
+            {
+                self.state.observed_faults.fetch_add(1, Ordering::Relaxed);
+                if outcome.is_ok() {
+                    outcome = Err(SupervisorError::Invalid(
+                        "supervisord connection task failed during shutdown".to_string(),
+                    ));
+                }
+            }
+        }
+        outcome
     }
 }
 
@@ -329,10 +479,10 @@ async fn serve_connection(
             write_response(
                 &mut writer,
                 error_response(
-                    0,
+                    /*request_id*/ 0,
                     "invalid_frame",
                     "request is not valid supervisord control JSON",
-                    None,
+                    /*actual*/ None,
                 ),
             )
             .await?;
@@ -344,13 +494,13 @@ async fn serve_connection(
             request.request_id,
             "unsupported_schema",
             "unsupported supervisord control schema",
-            None,
+            /*actual*/ None,
         ),
         Err(SupervisordRequestValidationError::InvalidRequest) => error_response(
             request.request_id,
             "invalid_frame",
             "request is not valid supervisord control JSON",
-            None,
+            /*actual*/ None,
         ),
         Ok(()) => SupervisordResponse {
             schema_version: SUPERVISORD_CONTROL_SCHEMA_VERSION,
@@ -366,14 +516,7 @@ async fn write_response(
     writer: &mut tokio::io::WriteHalf<UnixStream>,
     response: SupervisordResponse,
 ) -> Result<(), SupervisorError> {
-    let mut bytes = serde_json::to_vec(&response)
-        .map_err(|error| SupervisorError::Invalid(format!("encode control response: {error}")))?;
-    bytes.push(b'\n');
-    if bytes.len() as u64 > MAX_SUPERVISORD_CONTROL_FRAME_BYTES {
-        return Err(SupervisorError::Invalid(
-            "supervisord response exceeded frame bound".to_string(),
-        ));
-    }
+    let bytes = roster::encode_response(&response)?;
     writer.write_all(&bytes).await?;
     writer.shutdown().await?;
     Ok(())
@@ -408,7 +551,7 @@ async fn handle_request<D: ProcessDriver>(
             };
             let recovery_required = state
                 .supervisor
-                .lock()
+                .lock(SupervisorLockClass::Read)
                 .await
                 .any_production_recovery_required();
             SupervisordPayload::Health(SupervisordHealth {
@@ -419,45 +562,9 @@ async fn handle_request<D: ProcessDriver>(
                 observed_faults: state.observed_faults.load(Ordering::Relaxed),
             })
         }
-        SupervisordMethod::Roster { limit } => {
-            if !(1..=MAX_SUPERVISORD_ROSTER).contains(&limit) {
-                return error_payload(
-                    "invalid_frame",
-                    "request is not valid supervisord control JSON",
-                    /*actual*/ None,
-                );
-            }
-            let supervisor = state.supervisor.lock().await;
-            let records = match state.registry.load() {
-                Ok(snapshot) => snapshot.agents,
-                Err(error) => {
-                    return safe_rejection(
-                        error.into(),
-                        /*actual*/ None,
-                        /*mutation_started*/ false,
-                    );
-                }
-            };
-            let agents = match records
-                .into_iter()
-                .take(usize::from(limit))
-                .map(|(agent_id, record)| {
-                    status_from(
-                        &state.supervisor_epoch,
-                        &record,
-                        supervisor.snapshot(&agent_id),
-                    )
-                })
-                .collect::<Result<Vec<_>, _>>()
-            {
-                Ok(agents) => agents,
-                Err(error) => {
-                    return safe_rejection(
-                        error, /*actual*/ None, /*mutation_started*/ false,
-                    );
-                }
-            };
-            SupervisordPayload::Roster { agents }
+        SupervisordMethod::Roster { limit } => roster::legacy(&state, limit).await,
+        SupervisordMethod::RosterPage { limit, cursor } => {
+            roster::page(&state, limit, cursor).await
         }
         SupervisordMethod::Snapshot { agent_id } => match agent_status(&state, &agent_id).await {
             Ok(status) => SupervisordPayload::Agent(status),
@@ -466,7 +573,7 @@ async fn handle_request<D: ProcessDriver>(
             }
         },
         SupervisordMethod::ReleaseSelection { agent_id } => {
-            let supervisor = state.supervisor.lock().await;
+            let supervisor = state.supervisor.lock(SupervisorLockClass::Read).await;
             match supervisor.release_selection_snapshot(&agent_id) {
                 Ok(selection) => SupervisordPayload::ReleaseSelection { selection },
                 Err(error) => {
@@ -475,7 +582,7 @@ async fn handle_request<D: ProcessDriver>(
             }
         }
         SupervisordMethod::ProductionMutationStatus { agent_id } => {
-            let supervisor = state.supervisor.lock().await;
+            let supervisor = state.supervisor.lock(SupervisorLockClass::Read).await;
             match supervisor.production_mutation_state(&agent_id) {
                 Ok(state) => SupervisordPayload::ProductionMutationStatus { state },
                 Err(error) => {
@@ -615,7 +722,7 @@ async fn handle_recovery_resolution<D: ProcessDriver>(
         );
     };
     let agent_id = fence.agent_id.clone();
-    let mut supervisor = state.supervisor.lock().await;
+    let mut supervisor = state.supervisor.lock(SupervisorLockClass::Mutation).await;
     let actual = match agent_status_locked(&state, &supervisor, &agent_id) {
         Ok(actual) => actual,
         Err(error) => {
@@ -681,7 +788,7 @@ async fn handle_signed_mutation<D: ProcessDriver>(
     }
     let agent_id = fence.agent_id.clone();
     let accepted_state_digest = fence.state_digest.clone();
-    let mut supervisor = state.supervisor.lock().await;
+    let mut supervisor = state.supervisor.lock(SupervisorLockClass::Mutation).await;
     let actual = match agent_status_locked(&state, &supervisor, &agent_id) {
         Ok(actual) => actual,
         Err(error) => {
@@ -764,9 +871,9 @@ async fn handle_mutation<D: ProcessDriver>(
 ) -> SupervisordPayload {
     let agent_id = fence.agent_id.clone();
     let accepted_state_digest = fence.state_digest.clone();
-    let mut supervisor = state.supervisor.lock().await;
-    let actual = match agent_status_locked(&state, &supervisor, &agent_id) {
-        Ok(actual) => actual,
+    let mut supervisor = state.supervisor.lock(SupervisorLockClass::Mutation).await;
+    let (admitted, actual) = match agent_record_and_status_locked(&state, &supervisor, &agent_id) {
+        Ok(observed) => observed,
         Err(error) => {
             return safe_rejection(error, /*actual*/ None, /*mutation_started*/ false);
         }
@@ -834,6 +941,23 @@ async fn handle_mutation<D: ProcessDriver>(
             );
         }
     };
+
+    if matches!(&prepared, PreparedMutation::Restart)
+        && supervisor.new_owner_restart_has_no_command(&agent_id, &admitted)
+        && let Ok((current, refreshed)) =
+            agent_record_and_status_locked(&state, &supervisor, &agent_id)
+        && current == admitted
+        && control_fence_matches(&fence, &refreshed.control_fence)
+    {
+        // Both complete fleet admissions bracket fresh absence checks. This
+        // path only returns the existing rejection: it cannot write a budget,
+        // advance a revision, adopt a process, or execute a mutation.
+        return safe_rejection(
+            SupervisorError::NoPreviousCommand(agent_id),
+            Some(refreshed),
+            /*mutation_started*/ false,
+        );
+    }
 
     let preflight = match &prepared {
         PreparedMutation::Start(_) => supervisor.preflight_start(&agent_id),
@@ -926,7 +1050,7 @@ async fn agent_status<D: ProcessDriver>(
     state: &DaemonState<D>,
     agent_id: &AgentId,
 ) -> Result<SupervisordAgentStatus, SupervisorError> {
-    let supervisor = state.supervisor.lock().await;
+    let supervisor = state.supervisor.lock(SupervisorLockClass::Read).await;
     agent_status_locked(state, &supervisor, agent_id)
 }
 
@@ -936,17 +1060,27 @@ fn agent_status_locked<D: ProcessDriver>(
     supervisor: &Supervisor<D>,
     agent_id: &AgentId,
 ) -> Result<SupervisordAgentStatus, SupervisorError> {
+    agent_record_and_status_locked(state, supervisor, agent_id).map(|(_, status)| status)
+}
+
+#[cfg(unix)]
+fn agent_record_and_status_locked<D: ProcessDriver>(
+    state: &DaemonState<D>,
+    supervisor: &Supervisor<D>,
+    agent_id: &AgentId,
+) -> Result<(codex_hepta_fleet::AgentRecord, SupervisordAgentStatus), SupervisorError> {
     let record = state
         .registry
         .load()?
         .agent(agent_id)
         .cloned()
         .ok_or_else(|| SupervisorError::UnknownAgent(agent_id.clone()))?;
-    status_from(
+    let status = status_from(
         &state.supervisor_epoch,
         &record,
         supervisor.snapshot(agent_id),
-    )
+    )?;
+    Ok((record, status))
 }
 
 #[cfg(any(unix, test))]
@@ -1329,21 +1463,56 @@ struct SingleInstanceLock {
 #[cfg(unix)]
 impl SingleInstanceLock {
     fn acquire(path: &Path) -> Result<Self, SupervisorError> {
+        use std::os::unix::fs::MetadataExt;
+        use std::os::unix::fs::OpenOptionsExt;
+        use std::os::unix::fs::PermissionsExt;
+
         let mut file = OpenOptions::new()
             .create(true)
             .read(true)
             .write(true)
             .truncate(false)
+            .mode(0o600)
+            .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK | libc::O_CLOEXEC)
             .open(path)?;
-        set_lock_owner_only(path)?;
+        let opened = file.metadata()?;
+        // SAFETY: geteuid takes no pointers and has no memory-safety preconditions.
+        let owner_uid = unsafe { libc::geteuid() };
+        if !opened.is_file() || opened.uid() != owner_uid || opened.nlink() != 1 {
+            return Err(std::io::Error::new(
+                ErrorKind::PermissionDenied,
+                "supervisord lock must be an owner-held regular file with one link",
+            )
+            .into());
+        }
         // SAFETY: flock only operates on this live File descriptor with fixed flags.
         if unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } == -1 {
             let error = std::io::Error::last_os_error();
-            return Err(SupervisorError::Io(std::io::Error::new(
-                ErrorKind::AddrInUse,
-                format!("another supervisord owns {}: {error}", path.display()),
-            )));
+            return Err(if error.kind() == ErrorKind::WouldBlock {
+                std::io::Error::new(
+                    ErrorKind::AddrInUse,
+                    format!("another supervisord owns {}: {error}", path.display()),
+                )
+            } else {
+                error
+            }
+            .into());
         }
+        let current = std::fs::symlink_metadata(path)?;
+        if !current.is_file()
+            || current.dev() != opened.dev()
+            || current.ino() != opened.ino()
+            || current.nlink() != 1
+            || current.uid() != owner_uid
+        {
+            return Err(std::io::Error::new(
+                ErrorKind::PermissionDenied,
+                "supervisord lock identity changed during acquisition",
+            )
+            .into());
+        }
+        // Only the descriptor that acquired fleet ownership may change its file.
+        file.set_permissions(std::fs::Permissions::from_mode(0o600))?;
         file.set_len(0)?;
         file.seek(SeekFrom::Start(0))?;
         writeln!(file, "{}", std::process::id())?;
@@ -1358,13 +1527,6 @@ impl Drop for SingleInstanceLock {
         // SAFETY: unlocks the same live File descriptor acquired above.
         let _ = unsafe { libc::flock(self.file.as_raw_fd(), libc::LOCK_UN) };
     }
-}
-
-#[cfg(unix)]
-fn set_lock_owner_only(path: &Path) -> Result<(), SupervisorError> {
-    use std::os::unix::fs::PermissionsExt;
-    std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o600))?;
-    Ok(())
 }
 
 #[cfg(test)]
@@ -1642,6 +1804,111 @@ mod tests {
     }
 
     #[cfg(unix)]
+    #[test]
+    fn losing_fleet_lock_contender_does_not_change_the_owners_file() {
+        use std::os::unix::fs::MetadataExt;
+        use std::os::unix::fs::PermissionsExt;
+
+        let temp = tempfile::tempdir().expect("temporary fleet state");
+        let lock_path = temp.path().join("supervisor.lock");
+        let owner = SingleInstanceLock::acquire(&lock_path).expect("claim initial fleet lock");
+        owner
+            .file
+            .set_permissions(std::fs::Permissions::from_mode(0o640))
+            .expect("change owner-held fixture metadata");
+        let before = owner.file.metadata().expect("owner lock metadata");
+        let contents = std::fs::read(&lock_path).expect("owner lock content");
+
+        assert!(matches!(
+            SingleInstanceLock::acquire(&lock_path),
+            Err(SupervisorError::Io(ref error)) if error.kind() == ErrorKind::AddrInUse
+        ));
+        let after = owner
+            .file
+            .metadata()
+            .expect("lock metadata after contention");
+        assert_eq!(after.permissions().mode() & 0o777, 0o640);
+        assert_eq!((after.dev(), after.ino()), (before.dev(), before.ino()));
+        assert_eq!(std::fs::read(lock_path).expect("lock contents"), contents);
+    }
+
+    #[cfg(unix)]
+    #[tokio::test(flavor = "current_thread")]
+    async fn graceful_shutdown_completes_an_accepted_health_request() {
+        let temp = tempfile::tempdir().expect("create temporary fleet");
+        let fleet_root = HeptaFleetRoot::parse(temp.path().join("fleet")).expect("fleet root");
+        let registry = FleetRegistry::initialize(fleet_root).expect("initialize registry");
+        let path = registry.layout().supervisor_socket().to_path_buf();
+        let lock_path = registry.layout().supervisor_lock().to_path_buf();
+        let instance = SingleInstanceLock::acquire(&lock_path).expect("claim fleet lock");
+        let driver =
+            UnixProcessDriver::new(/*log_channel_capacity*/ 256).expect("native process driver");
+        let (supervisor, recovery) = Supervisor::recover(
+            registry.clone(),
+            driver,
+            SupervisorConfig::local_default(),
+            Instant::now(),
+        )
+        .expect("recover empty fleet");
+        assert!(recovery.faults.is_empty());
+        let state = Arc::new(DaemonState {
+            registry,
+            supervisor: Mutex::new(supervisor),
+            supervisor_epoch: SupervisorEpoch::new(),
+            production_grant_verifier: None,
+            observed_faults: AtomicU64::new(0),
+            _instance: instance,
+        });
+        let cancellation = CancellationToken::new();
+        let server = SupervisordServer::bind(path.clone(), state, cancellation.clone())
+            .await
+            .expect("bind daemon socket");
+        let capacity = Arc::clone(&server.connections);
+        let daemon = tokio::spawn(server.run());
+        let mut stream = UnixStream::connect(path).await.expect("connect to daemon");
+        let expected_request_id = 17;
+        let request = serde_json::to_vec(&SupervisordRequest {
+            schema_version: SUPERVISORD_CONTROL_SCHEMA_VERSION,
+            request_id: expected_request_id,
+            method: SupervisordMethod::Health,
+        })
+        .expect("encode health request");
+        stream.write_all(&request).await.expect("send request body");
+        timeout(Duration::from_secs(1), async {
+            while capacity.available_permits() == CONNECTION_CAPACITY {
+                tokio::task::yield_now().await;
+            }
+        })
+        .await
+        .expect("daemon accepted the request");
+
+        cancellation.cancel();
+        tokio::task::yield_now().await;
+        assert!(!daemon.is_finished(), "shutdown split an accepted request");
+        stream
+            .write_all(b"\n")
+            .await
+            .expect("finish health request");
+        let mut line = String::new();
+        timeout(
+            Duration::from_secs(1),
+            BufReader::new(stream).read_line(&mut line),
+        )
+        .await
+        .expect("health reply deadline")
+        .expect("read accepted health reply");
+        let response = serde_json::from_str::<SupervisordResponse>(&line).expect("health response");
+        assert_eq!(response.request_id, expected_request_id);
+        assert!(matches!(response.payload, SupervisordPayload::Health(_)));
+        timeout(Duration::from_secs(1), daemon)
+            .await
+            .expect("graceful shutdown deadline")
+            .expect("join daemon")
+            .expect("graceful shutdown");
+        let _next_instance = SingleInstanceLock::acquire(&lock_path).expect("fleet lock released");
+    }
+
+    #[cfg(unix)]
     #[tokio::test(flavor = "current_thread")]
     async fn unresolved_signed_intent_keeps_daemon_reachable_but_not_ready() {
         let temp = tempfile::tempdir().expect("create temporary fleet");
@@ -1683,9 +1950,9 @@ mod tests {
             crate::H7H89ProductionTransition::Upgrade,
             "release-v1",
             "release-v2",
-            0,
+            /*expected_control_revision*/ 0,
             record.lifecycle.generation,
-            1,
+            /*authority_epoch*/ 1,
             crate::signed_intent::SignedIntentStatus::Queued,
         )
         .expect("signed intent");
@@ -1696,7 +1963,7 @@ mod tests {
         let daemon = tokio::spawn(run_supervisord_inner(
             fleet_root.clone(),
             cancellation.clone(),
-            None,
+            /*production_grant_verifier*/ None,
         ));
         let client =
             crate::SupervisordClient::new(registry.layout().supervisor_socket().to_path_buf())

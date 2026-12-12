@@ -14,8 +14,11 @@ pub mod composition;
 pub mod model_worker;
 
 pub mod final_use_authorizer;
+#[cfg(feature = "experimental-local-model")]
+pub mod local_model;
 pub mod native_app_server;
 pub mod neuron_microbatch;
+pub mod profiles;
 pub mod runtime_codex_attempt;
 pub mod runtime_codex_quarantine;
 pub mod runtime_codex_thread_lifecycle;

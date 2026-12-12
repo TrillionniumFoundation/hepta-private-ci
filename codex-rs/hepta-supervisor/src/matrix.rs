@@ -335,6 +335,7 @@ impl<D: ProcessDriver> Supervisor<D> {
                 });
                 slot.matrix.degraded = false;
                 slot.matrix.restart_exhausted = false;
+                slot.matrix.last_error = None;
                 slot.event(
                     record.lifecycle.generation,
                     SupervisorEventKind::MatrixOrphanAdopted,

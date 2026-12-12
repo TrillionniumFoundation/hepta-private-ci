@@ -9,6 +9,8 @@ publish = false
 # Normal workers retain the Agentd product profile. Agentd's own development
 # dependency disables this forwarding to preserve its explicit read-only build.
 default = ["codex-hepta-agentd/default"]
+# This driver boundary is not part of the default product runtime.
+experimental-local-model = []
 
 [lib]
 name = "codex_hepta_infer_worker_host"

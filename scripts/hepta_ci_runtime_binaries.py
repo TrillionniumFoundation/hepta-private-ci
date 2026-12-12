@@ -8,7 +8,7 @@ from pathlib import Path
 
 # These edges are runtime calls, not Cargo dependencies. Keep them explicit:
 # core/tests/{common,suite}, app-server/tests/suite/v2, rmcp-client's remote
-# transport support, tui/tests/suite, and infer-worker-host's native test.
+# transport support, tui/tests/suite, and the native Agentd/infer-worker tests.
 REQUIREMENTS = {
     "codex-core": (
         "codex",
@@ -20,6 +20,7 @@ REQUIREMENTS = {
     "codex-rmcp-client": ("codex",),
     "codex-tui": ("codex",),
     "codex-hepta-infer-worker-host": ("codex",),
+    "codex-hepta-agentd": ("codex",),
 }
 OWNERS = {
     "codex": ("codex-cli", "cli"),
@@ -196,6 +197,9 @@ def test_environment(artifacts, packages, inherited):
         name = artifact["target"]
         for key in {name, name.replace("-", "_")}:
             environment[f"CARGO_BIN_EXE_{key}"] = str(path)
-        if name == "codex" and "codex-hepta-infer-worker-host" in packages:
+        if name == "codex" and any(
+            package in packages
+            for package in ("codex-hepta-infer-worker-host", "codex-hepta-agentd")
+        ):
             environment["HEPTA_COGNITIVE_TEST_CODEX_EXE"] = str(path)
     return environment

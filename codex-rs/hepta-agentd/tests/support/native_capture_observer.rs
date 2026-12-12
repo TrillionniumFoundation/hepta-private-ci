@@ -6,6 +6,7 @@ use std::sync::Mutex;
 use std::sync::atomic::AtomicBool;
 use std::sync::atomic::AtomicUsize;
 use std::sync::atomic::Ordering;
+use std::task::Poll;
 
 use codex_hepta_agentd::*;
 use codex_hepta_infer_worker_host::native_app_server::NativeRunOutput;
@@ -19,14 +20,9 @@ use crate::owners::digest;
 use crate::owners::id;
 use crate::owners::{self};
 
-pub(super) enum ObserverMode {
-    Censored,
-    NeverReturns,
-}
-
 pub(super) struct Observer {
     signing: Arc<Signing>,
-    mode: ObserverMode,
+    readiness: Poll<()>,
     pub entered: Notify,
     pub calls: AtomicUsize,
     pub active: AtomicBool,
@@ -35,10 +31,10 @@ pub(super) struct Observer {
 }
 
 impl Observer {
-    pub fn new(signing: Arc<Signing>, mode: ObserverMode) -> Arc<Self> {
+    pub fn new(signing: Arc<Signing>, readiness: Poll<()>) -> Arc<Self> {
         Arc::new(Self {
             signing,
-            mode,
+            readiness,
             entered: Notify::new(),
             calls: AtomicUsize::new(0),
             active: AtomicBool::new(false),
@@ -79,7 +75,7 @@ impl NativeTerminalObserverV1 for Observer {
                     .as_deref()
                     .ok_or("actual correlation")?
             );
-            if matches!(self.mode, ObserverMode::NeverReturns) {
+            if self.readiness.is_pending() {
                 std::future::pending::<()>().await;
             }
             let now = owners::now_ms().map_err(|error| error.to_string())?;

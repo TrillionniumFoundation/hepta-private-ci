@@ -9,6 +9,42 @@ const MAX_CANCEL_REASON_BYTES: usize = 512;
 const CANCEL_ACK_TIMEOUT_MS: u64 = 3_000;
 const DEADLINE_CANCEL_REASON: &str = "deadline_elapsed";
 
+/// Pure identity projection; callers still authenticate and revalidate the owner.
+pub(crate) fn revalidated_run_start_snapshot(
+    record: &RunStartRecordV1,
+) -> Result<RunSnapshot, AgentRunError> {
+    if record.objective_function_v1_digest.is_zero()
+        || record.objective_function_v1_bytes.is_empty()
+    {
+        return Err(AgentRunError::InvalidRunStart(
+            "canonical ObjectiveFunctionV1 identity",
+        ));
+    }
+    if record.disposition != RunStartObjectiveDispositionV1::Compiled {
+        return Err(AgentRunError::InvalidRunStart("objective disposition"));
+    }
+    if record.admission.authority.grants_any() {
+        return Err(AgentRunError::InvalidRunStart("authority"));
+    }
+    let deadline_ms = record
+        .admission
+        .deadline_unix_micros
+        .checked_add(999)
+        .map(|value| value / 1_000)
+        .ok_or(AgentRunError::ArithmeticOverflow)?;
+    Ok(RunSnapshot {
+        run_id: record.snapshot.run_id.to_string(),
+        request_digest: record.admission.admitted_source_digest.to_string(),
+        objective_digest: record.snapshot.objective_digest.to_string(),
+        body_digest: record.runtime_body_digest.to_string(),
+        artifact_set_digest: record.snapshot.artifact_set_digest.to_string(),
+        authority_epoch: record.snapshot.authority_epoch,
+        generation: record.snapshot.generation,
+        fence_digest: record.snapshot.fence_digest.to_string(),
+        deadline_ms,
+    })
+}
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum RunPhase {
     Admitted,
@@ -228,39 +264,7 @@ impl AgentRunCoordinator {
         now_ms: u64,
         record: &RunStartRecordV1,
     ) -> Result<RunReceipt, AgentRunError> {
-        if record.objective_function_v1_digest.is_zero()
-            || record.objective_function_v1_bytes.is_empty()
-        {
-            return Err(AgentRunError::InvalidRunStart(
-                "canonical ObjectiveFunctionV1 identity",
-            ));
-        }
-        if record.disposition != RunStartObjectiveDispositionV1::Compiled {
-            return Err(AgentRunError::InvalidRunStart("objective disposition"));
-        }
-        if record.admission.authority.grants_any() {
-            return Err(AgentRunError::InvalidRunStart("authority"));
-        }
-        let deadline_ms = record
-            .admission
-            .deadline_unix_micros
-            .checked_add(999)
-            .map(|value| value / 1_000)
-            .ok_or(AgentRunError::ArithmeticOverflow)?;
-        self.start_run(
-            now_ms,
-            RunSnapshot {
-                run_id: record.snapshot.run_id.to_string(),
-                request_digest: record.admission.admitted_source_digest.to_string(),
-                objective_digest: record.snapshot.objective_digest.to_string(),
-                body_digest: record.runtime_body_digest.to_string(),
-                artifact_set_digest: record.snapshot.artifact_set_digest.to_string(),
-                authority_epoch: record.snapshot.authority_epoch,
-                generation: record.snapshot.generation,
-                fence_digest: record.snapshot.fence_digest.to_string(),
-                deadline_ms,
-            },
-        )
+        self.start_run(now_ms, revalidated_run_start_snapshot(record)?)
     }
 
     pub fn attach_context(

@@ -1,6 +1,8 @@
 //! Public AgentdConfig/run composition; no private AgentdState test export.
 use std::fs::Permissions;
+use std::os::unix::ffi::OsStrExt;
 use std::os::unix::fs::PermissionsExt;
+use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -23,27 +25,24 @@ use codex_utils_absolute_path::AbsolutePathBuf;
 
 use crate::TestResult;
 use crate::effect;
-use crate::observer::Observer;
 use crate::owners::Signing;
 use crate::owners::digest;
 use crate::owners::{self};
 
 pub(super) struct DriverHost {
     pub root: tempfile::TempDir,
-    pub identity: AgentdIdentity,
     pub handle: SharedTerminalRuntimeHandleV1,
     pub signing: Arc<Signing>,
     pub policy: Sha256Digest,
     pub original: NativeTerminalDecisionV1,
     pub intelligence: NativeIntelligenceRunBinding,
     pub driver: AppServerModelDriver,
-    registry: FleetRegistry,
     runtime: tokio::task::JoinHandle<Result<(), AgentdError>>,
     issuer: tokio::task::JoinHandle<TestResult<()>>,
 }
 
 impl DriverHost {
-    pub async fn start(base_url: &str) -> TestResult<Self> {
+    pub async fn start(base_url: &str) -> TestResult<(Self, AgentdIdentity, FleetRegistry)> {
         // The Observer requires protected socket ancestry even under a
         // group-writable umask.
         let mut fixture = tempfile::Builder::new();
@@ -51,25 +50,52 @@ impl DriverHost {
             .prefix("ncap")
             .permissions(Permissions::from_mode(0o700));
         let agent = AgentId::parse("00000000-0000-4000-8000-000000000032")?;
-        // On Linux, Bazel may put TMPDIR under writable scratch ancestors
-        // that the production Observer correctly rejects. The root-owned
-        // sticky system directory also keeps the Darwin socket path short.
-        #[cfg(any(target_os = "linux", target_os = "macos"))]
-        let root = fixture.tempdir_in("/tmp")?;
-        #[cfg(not(any(target_os = "linux", target_os = "macos")))]
-        let root = {
-            let root = fixture.tempdir()?;
-            let fleet = HeptaFleetRoot::parse(root.path().canonicalize()?.join("fleet"))?;
-            let layout = fleet.layout().agent(&agent);
-            if std::os::unix::net::SocketAddr::from_pathname(layout.app_server_socket()).is_ok() {
-                root
-            } else {
+        // Keep the protected system root by default. A caller may explicitly
+        // select a short private disk root; production ancestry checks still run.
+        let root = if let Some(socket_tmp) = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR") {
+            let socket_tmp = PathBuf::from(socket_tmp);
+            if !socket_tmp.is_absolute() {
+                return Err(
+                    "HEPTA_TEST_SOCKET_TMPDIR must be an absolute existing directory".into(),
+                );
+            }
+            let socket_tmp = socket_tmp.canonicalize()?;
+            if !socket_tmp.is_dir() {
+                return Err("HEPTA_TEST_SOCKET_TMPDIR must be a directory".into());
+            }
+            fixture.tempdir_in(socket_tmp)?
+        } else {
+            #[cfg(any(target_os = "linux", target_os = "macos"))]
+            {
                 fixture.tempdir_in("/tmp")?
+            }
+            #[cfg(not(any(target_os = "linux", target_os = "macos")))]
+            {
+                let root = fixture.tempdir()?;
+                let fleet = HeptaFleetRoot::parse(root.path().canonicalize()?.join("fleet"))?;
+                let layout = fleet.layout().agent(&agent);
+                if std::os::unix::net::SocketAddr::from_pathname(layout.app_server_socket()).is_ok()
+                {
+                    root
+                } else {
+                    fixture.tempdir_in("/tmp")?
+                }
             }
         };
         let canonical = root.path().canonicalize()?;
         let fleet_path = canonical.join("fleet");
         let fleet = HeptaFleetRoot::parse(fleet_path.clone())?;
+        let layout = fleet.layout().agent(&agent);
+        for socket in [layout.agentd_control_socket(), layout.app_server_socket()] {
+            if socket.as_os_str().as_bytes().len() >= 104 {
+                return Err(format!(
+                    "fixture socket exceeds portable Unix limit: {}",
+                    socket.display()
+                )
+                .into());
+            }
+            std::os::unix::net::SocketAddr::from_pathname(socket)?;
+        }
         let registry = FleetRegistry::initialize(fleet.clone())?;
         let workspace = canonical.join("workspace");
         std::fs::create_dir(&workspace)?;
@@ -92,7 +118,7 @@ impl DriverHost {
         let now = owners::now_ms()?;
         let (writer, signing) = owners::learning(
             &canonical.join("learning"),
-            owners::WitnessMode::Writable,
+            |witness, _binding| Ok(witness),
             now,
         )?;
         let learning = Arc::new(IntuitionPolicyLearningSink::new(writer));
@@ -200,7 +226,17 @@ impl DriverHost {
                 tokio::time::sleep(Duration::from_millis(10)).await;
             }
         })
-        .await??;
+        .await
+        .map_err(|error| {
+            format!(
+                "DriverHost::start readiness: {error}; control_socket={} ({} bytes); app_server_socket={} ({} bytes); runtime_finished={}",
+                identity.control_socket.display(),
+                identity.control_socket.as_os_str().as_encoded_bytes().len(),
+                record.layout.app_server_socket().display(),
+                record.layout.app_server_socket().as_os_str().as_encoded_bytes().len(),
+                runtime.is_finished(),
+            )
+        })??;
         let (authorizer, issuer) =
             effect::start(&canonical.join("effect"), agent.clone().to_string(), 2).await?;
         let driver = AppServerModelDriver::new(NativeWorkerConfig {
@@ -213,33 +249,21 @@ impl DriverHost {
         .with_turn_start_authorizer(Arc::new(authorizer));
         let (original, intelligence) =
             admit(&handle, &signing, &identity, &registry, "capture-first").await?;
-        Ok(Self {
-            root,
+        Ok((
+            Self {
+                root,
+                handle,
+                signing,
+                policy,
+                original,
+                intelligence,
+                driver,
+                runtime,
+                issuer,
+            },
             identity,
-            handle,
-            signing,
-            policy,
-            original,
-            intelligence,
-            driver,
             registry,
-            runtime,
-            issuer,
-        })
-    }
-
-    pub async fn admit_next(&mut self) -> TestResult<()> {
-        let (original, intelligence) = admit(
-            &self.handle,
-            &self.signing,
-            &self.identity,
-            &self.registry,
-            "capture-recovery",
-        )
-        .await?;
-        self.original = original;
-        self.intelligence = intelligence;
-        Ok(())
+        ))
     }
 
     pub fn request(&self) -> NativeIntelligenceLearningRunV1 {
@@ -252,20 +276,6 @@ impl DriverHost {
             context_query: None,
             intelligence: self.intelligence.clone(),
         }
-    }
-
-    pub fn learning(
-        &self,
-        observer: Arc<Observer>,
-        timeout: Duration,
-    ) -> TestResult<NativeTerminalLearningV1> {
-        NativeTerminalLearningV1::new(
-            self.handle.clone(),
-            self.policy.clone(),
-            self.original.clone(),
-            observer,
-            timeout,
-        )
     }
 
     pub async fn records(&self) -> TestResult<Vec<LedgerRecord>> {
@@ -287,7 +297,7 @@ impl DriverHost {
     }
 }
 
-async fn admit(
+pub(super) async fn admit(
     handle: &SharedTerminalRuntimeHandleV1,
     signing: &Signing,
     identity: &AgentdIdentity,

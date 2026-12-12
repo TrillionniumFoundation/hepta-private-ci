@@ -5,6 +5,12 @@
 slow-timeout = { period = "30s", terminate-after = 2 }
 retries = 1
 
+[[profile.default.overrides]]
+# Every delta in this correctness case commits with FULL synchronous durability.
+# Reserve the nextest pool while 10,000 commits use the shared test filesystem.
+filter = 'package(=codex-hepta-matrix-store) & binary(=durable_core) & test(=ten_thousand_deltas_are_bounded_and_final_is_exact)'
+threads-required = "num-test-threads"
+
 [profile.default.junit]
 path = "junit.xml"
 

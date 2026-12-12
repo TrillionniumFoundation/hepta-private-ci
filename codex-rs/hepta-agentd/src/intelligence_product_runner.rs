@@ -83,7 +83,7 @@ impl AgentdIntelligenceProductRunnerV1 {
         fence_bytes.extend_from_slice(&generation.to_be_bytes());
         fence_bytes.extend_from_slice(&generation.to_be_bytes());
         let fence = Digest32::of_bytes(&fence_bytes).to_string();
-        self.prepare_with_run_fence(request, inputs, generation, fence)
+        self.prepare_with_run_fence(request, inputs, generation, fence, None)
             .await
     }
 
@@ -95,11 +95,22 @@ impl AgentdIntelligenceProductRunnerV1 {
         request: CanonicalIntelligenceRunRequestV1,
         inputs: AgentdIntelligenceOwnerInputsV1,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+        let original = crate::intelligence_run_start::RunStartProvenance::from_record(record)?;
+        if request.run_id != record.snapshot.run_id
+            || request.snapshot.objective_digest() != record.snapshot.objective_digest
+            || request.snapshot.authority_epoch() != record.snapshot.authority_epoch
+            || request.snapshot.body_generation().get() != record.snapshot.generation
+        {
+            return Err(AgentdIntelligenceProductError::Run(
+                crate::AgentRunError::MixedSnapshot,
+            ));
+        }
         self.prepare_with_run_fence(
             request,
             inputs,
             record.snapshot.generation,
             record.snapshot.fence_digest.to_string(),
+            Some(original),
         )
         .await
     }
@@ -110,6 +121,7 @@ impl AgentdIntelligenceProductRunnerV1 {
         mut inputs: AgentdIntelligenceOwnerInputsV1,
         generation: u64,
         fence_digest: String,
+        run_start: Option<crate::intelligence_run_start::RunStartProvenance>,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
         let candidate_ids = request
             .legal_candidates
@@ -129,11 +141,28 @@ impl AgentdIntelligenceProductRunnerV1 {
 
         let snapshot = request.snapshot.clone();
         let timeout_micros = request.budget.total_micros;
-        let started_ms = wall_clock_ms()?;
-        let timeout_ms = timeout_micros.saturating_add(999) / 1_000;
-        let deadline_ms = started_ms
-            .checked_add(timeout_ms.max(1))
-            .ok_or(AgentdIntelligenceProductError::Clock)?;
+        let durable_window = match &run_start {
+            Some(original) => {
+                let started = Instant::now();
+                let now = crate::intelligence_run_start::wall_clock_micros()?;
+                let remaining = original.remaining_budget_at(now, timeout_micros)?;
+                let deadline = started
+                    .checked_add(Duration::from_micros(remaining))
+                    .ok_or(AgentdIntelligenceProductError::Clock)?;
+                Some((now, deadline))
+            }
+            None => None,
+        };
+        let deadline_ms = match &run_start {
+            Some(original) => original.runtime_snapshot().deadline_ms,
+            None => {
+                let started_ms = wall_clock_ms()?;
+                let timeout_ms = timeout_micros.saturating_add(999) / 1_000;
+                started_ms
+                    .checked_add(timeout_ms.max(1))
+                    .ok_or(AgentdIntelligenceProductError::Clock)?
+            }
+        };
         let authority_file = self.authority_file.clone();
         let authority_verifier = self.authority_verifier.clone();
         let evaluation_session = match inputs.signed_evaluation.take() {
@@ -160,19 +189,54 @@ impl AgentdIntelligenceProductRunnerV1 {
                 })
             }
         };
+        let worker_original = run_start.clone();
         let mut worker = self.spawn_owner_work(move || {
+            if let (Some(original), Some((entered, deadline))) = (&worker_original, durable_window)
+            {
+                let now = crate::intelligence_run_start::wall_clock_micros()?;
+                if now < entered {
+                    return Err(AgentdIntelligenceProductError::Clock);
+                }
+                original.require_live_at(now)?;
+                if Instant::now() >= deadline {
+                    return Err(AgentdIntelligenceProductError::TimedOut);
+                }
+            }
             let mut ports = AgentdOwnerPortsV1::new(inputs, evaluation_session);
             let mut oracle = FileBackedFreshnessOracleV1::new(authority_file, authority_verifier);
-            prepare_intelligence_run(request, &mut ports, &mut oracle)
+            // Reuse the existing absolute-window continuation without pausing or
+            // rerunning any owner stage. Each stage retains its original budget.
+            match durable_window {
+                Some((_, deadline)) => {
+                    suspend_after_ndu(request, &mut ports, &mut oracle, deadline)
+                        .and_then(codex_hepta_intelligence::CanonicalNduPrefixV1::resume)
+                }
+                None => prepare_intelligence_run(request, &mut ports, &mut oracle),
+            }
+            .map_err(AgentdIntelligenceProductError::Canonical)
         })?;
-        let outcome = timeout(Duration::from_micros(timeout_micros), &mut worker)
-            .await
+        let joined = match durable_window {
+            Some((_, deadline)) => {
+                tokio::time::timeout_at(tokio::time::Instant::from_std(deadline), &mut worker).await
+            }
+            None => timeout(Duration::from_micros(timeout_micros), &mut worker).await,
+        };
+        let outcome = joined
             .map_err(|_| {
                 worker.abort();
                 AgentdIntelligenceProductError::TimedOut
             })?
-            .map_err(|_| AgentdIntelligenceProductError::WorkerCrashed)?
-            .map_err(AgentdIntelligenceProductError::Canonical)?;
+            .map_err(|_| AgentdIntelligenceProductError::WorkerCrashed)??;
+        if let (Some(original), Some((entered, deadline))) = (&run_start, durable_window) {
+            let now = crate::intelligence_run_start::wall_clock_micros()?;
+            if now < entered {
+                return Err(AgentdIntelligenceProductError::Clock);
+            }
+            original.require_live_at(now)?;
+            if Instant::now() >= deadline {
+                return Err(AgentdIntelligenceProductError::TimedOut);
+            }
+        }
 
         match outcome {
             CanonicalRunOutcomeV1::Ready(envelope) => {
@@ -190,7 +254,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                 body.extend_from_slice(snapshot.digest().as_array());
                 body.extend_from_slice(&snapshot.body_generation().get().to_be_bytes());
                 let body_digest = Digest32::of_bytes(&body);
-                let run_snapshot = crate::AgentRunSnapshot {
+                let mut run_snapshot = crate::AgentRunSnapshot {
                     run_id: envelope.run_id.to_string(),
                     request_digest: envelope.trace_digest.to_string(),
                     objective_digest: envelope.objective_digest.to_string(),
@@ -201,6 +265,17 @@ impl AgentdIntelligenceProductRunnerV1 {
                     fence_digest,
                     deadline_ms,
                 };
+                if let (Some(original), Some((entered, deadline))) = (&run_start, durable_window) {
+                    let now = crate::intelligence_run_start::wall_clock_micros()?;
+                    if now < entered {
+                        return Err(AgentdIntelligenceProductError::Clock);
+                    }
+                    original.require_live_at(now)?;
+                    if Instant::now() >= deadline {
+                        return Err(AgentdIntelligenceProductError::TimedOut);
+                    }
+                    run_snapshot = original.runtime_snapshot();
+                }
                 let context_attachment = crate::AgentContextAttachment {
                     run_id: run_snapshot.run_id.clone(),
                     request_digest: run_snapshot.request_digest.clone(),
@@ -214,7 +289,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                     context_digest: envelope.context_receipt_digest.to_string(),
                     compilation_receipt_digest: envelope.envelope_digest.to_string(),
                 };
-                Ok(AgentdIntelligenceProductOutcomeV1::Ready(
+                Ok(AgentdIntelligenceProductOutcomeV1::Ready(Box::new(
                     PreparedAgentdIntelligenceRunV1 {
                         envelope,
                         dispatch_proposal_digest,
@@ -222,8 +297,10 @@ impl AgentdIntelligenceProductRunnerV1 {
                         candidate_ids,
                         run_snapshot,
                         context_attachment,
+                        run_start,
+                        run_start_deadline: durable_window.map(|(_, deadline)| deadline),
                     },
-                ))
+                )))
             }
             CanonicalRunOutcomeV1::Abstained(_) => {
                 Ok(AgentdIntelligenceProductOutcomeV1::Abstained)
@@ -381,13 +458,15 @@ impl AgentdIntelligenceProductRunnerV1 {
             .map_err(AgentdIntelligenceLedgerError::Currentness)?;
         match journal.append_qualification(expected_predecessor, event.clone()) {
             Ok(receipt) => Ok(receipt),
-            Err(DurableLedgerError::Indeterminate | DurableLedgerError::Io(_)) => Err(
-                AgentdIntelligenceLedgerError::Indeterminate(PendingIntelligenceLedgerAppendV1 {
-                    expected_predecessor,
-                    snapshot,
-                    event,
-                }),
-            ),
+            Err(DurableLedgerError::Indeterminate | DurableLedgerError::Io(_)) => {
+                Err(AgentdIntelligenceLedgerError::Indeterminate(Box::new(
+                    PendingIntelligenceLedgerAppendV1 {
+                        expected_predecessor,
+                        snapshot,
+                        event,
+                    },
+                )))
+            }
             Err(error) => Err(AgentdIntelligenceLedgerError::Ledger(error)),
         }
     }
@@ -407,5 +486,49 @@ impl AgentdIntelligenceProductRunnerV1 {
         journal
             .append_qualification(pending.expected_predecessor, pending.event)
             .map_err(AgentdIntelligenceLedgerError::Ledger)
+    }
+}
+
+impl PreparedAgentdIntelligenceRunV1 {
+    /// Consume the exact original projection after the caller has revalidated its
+    /// live authority. This checks time and provenance only; it grants no authority.
+    /// Call with the run-coordinator lock held and no further State/Fleet/AuthBus lock.
+    pub(crate) fn admit_revalidated_run_start(
+        &self,
+        coordinator: &mut crate::AgentRunCoordinator,
+        record: &codex_hepta_learning_ledger::RunStartRecordV1,
+        minimum_now_ms: u64,
+    ) -> Result<crate::RunReceipt, AgentdIntelligenceProductError> {
+        self.require_run_start(record)?;
+        let final_micros = crate::intelligence_run_start::require_original_run_start_time(record)?;
+        if final_micros / 1_000 < minimum_now_ms {
+            return Err(AgentdIntelligenceProductError::Clock);
+        }
+        let now_ms = final_micros / 1_000;
+        let attachment = self.context_attachment();
+        // Neither the lock wait nor any preceding authentication can reset this cutoff.
+        self.require_run_start_budget()?;
+        let admitted = coordinator
+            .start_revalidated_run_start(now_ms, record)
+            .map_err(AgentdIntelligenceProductError::Run)?;
+        coordinator
+            .attach_context(
+                now_ms,
+                admitted.revision,
+                crate::ContextAttachment {
+                    run_id: attachment.run_id,
+                    request_digest: attachment.request_digest,
+                    objective_digest: attachment.objective_digest,
+                    body_digest: attachment.body_digest,
+                    artifact_set_digest: attachment.artifact_set_digest,
+                    authority_epoch: attachment.authority_epoch,
+                    generation: attachment.generation,
+                    fence_digest: attachment.fence_digest,
+                    deadline_ms: attachment.deadline_ms,
+                    context_digest: attachment.context_digest,
+                    compilation_receipt_digest: attachment.compilation_receipt_digest,
+                },
+            )
+            .map_err(AgentdIntelligenceProductError::Run)
     }
 }

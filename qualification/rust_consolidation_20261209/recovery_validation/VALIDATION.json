@@ -1,0 +1,155 @@
+{
+  "schema": "hepta-rust-consolidation-native-validation-v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_revision": "be82c19bf7eee38770e85ba033955bc7914f8a36",
+  "source_base": "95d87814eab0d4c1389a5d7e6cfa081cbeec7183",
+  "matrix_library_validation": {
+    "head": "be82c19bf7eee38770e85ba033955bc7914f8a36",
+    "command": [
+      "just",
+      "test",
+      "--locked",
+      "-p",
+      "codex-hepta-supervisor",
+      "-p",
+      "codex-hepta-control-plane",
+      "--features",
+      "codex-hepta-supervisor/qualification",
+      "--lib"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 51.54,
+    "log": "matrix-final-unit-green.log",
+    "selected_test_evidence": [
+      "        PASS [   0.012s] (219/342) codex-hepta-supervisor durability_qualification_tests::disk_full_and_fsync_fail_before_signed_intent_publication",
+      "        PASS [   0.019s] (220/342) codex-hepta-supervisor durability_qualification_tests::lease_directory_sync_failure_keeps_valid_published_lease",
+      "        PASS [   0.051s] (222/342) codex-hepta-supervisor durability_qualification_tests::lease_write_and_hard_link_faults_are_fail_closed",
+      "        PASS [   0.120s] (223/342) codex-hepta-supervisor durability_qualification_tests::rename_failure_preserves_predecessor_and_lost_ack_keeps_valid_head",
+      "        PASS [   0.178s] (224/342) codex-hepta-supervisor durability_qualification_tests::release_transaction_and_restart_record_never_report_success_without_durability",
+      "        PASS [   0.014s] (225/342) codex-hepta-supervisor durability_qualification_tests::truncated_lease_restart_intent_and_transaction_are_rejected",
+      "        PASS [   0.061s] (226/342) codex-hepta-supervisor durability_qualification_tests::signed_intent_directory_sync_failure_keeps_valid_published_head",
+      "        PASS [   1.356s] (288/342) codex-hepta-supervisor supervisor::tests::matrix_restart_recovery_tests::adopted_matrix_keeps_its_budget_without_reporting_a_stale_exhaustion",
+      "        PASS [   1.476s] (289/342) codex-hepta-supervisor supervisor::tests::matrix_restart_recovery_tests::exhausted_matrix_budget_survives_daemon_recovery_without_replenishing_main",
+      "        PASS [   1.116s] (290/342) codex-hepta-supervisor supervisor::tests::matrix_restart_recovery_tests::missing_matrix_orphan_consumes_the_restored_budget_before_persisting",
+      "        PASS [   0.653s] (291/342) codex-hepta-supervisor supervisor::tests::matrix_restart_recovery_tests::recovered_window_does_not_configure_a_release_without_matrix",
+      "        PASS [   0.804s] (292/342) codex-hepta-supervisor supervisor::tests::process_recovery_fault_does_not_hide_signed_recovery_required",
+      "        PASS [   0.669s] (297/342) codex-hepta-supervisor supervisor::tests::recovery_closes_running_release_state_crash_window",
+      "        PASS [   1.495s] (301/342) codex-hepta-supervisor supervisor::tests::recovery_ignores_revoked_previous_release_and_adopts_current"
+    ],
+    "platform": "native-linux-x86_64",
+    "passed": 342,
+    "failed": 0,
+    "skipped": 0,
+    "durable_job": "1a25aa535cc-e37d-22bc1"
+  },
+  "matrix_original_behavior_red": {
+    "revision": "9523b7f4a5c35f4935b1dcd956227f0b6213bc63",
+    "passed": 0,
+    "failed": 2,
+    "filter": "matrix_restart_recovery_tests",
+    "test_exit_code": 100,
+    "observations": {
+      "exhausted_window": {
+        "actual_attempts": 0,
+        "expected_attempts": 3
+      },
+      "missing_orphan": {
+        "actual_attempts": 1,
+        "expected_attempts": 3
+      }
+    },
+    "note": "The earlier 6ab test-only revision failed to compile due to an ambiguous assertion macro. Only the harness-corrected 9523 behavioral run is counted as reproduction."
+  },
+  "matrix_initial_fix_green": {
+    "revision": "7456595eb6bc4e722a6545991eecd1ae06b329d2",
+    "passed": 2,
+    "failed": 0,
+    "test_exit_code": 0
+  },
+  "matrix_projection_red": {
+    "revision": "2d0cfef557af4ab33a6bd79607b8a93517c99a9c",
+    "passed": 2,
+    "failed": 1,
+    "observation": "A configured exhausted Matrix companion was incorrectly reported as unconfigured."
+  },
+  "earlier_linux_full_validation": {
+    "revision": "95d87814eab0d4c1389a5d7e6cfa081cbeec7183",
+    "command": [
+      "just",
+      "test",
+      "--locked",
+      "-p",
+      "codex-hepta-supervisor",
+      "-p",
+      "codex-hepta-control-plane",
+      "--features",
+      "codex-hepta-supervisor/qualification"
+    ],
+    "passed": 360,
+    "failed": 0,
+    "skipped": 2,
+    "nextest_seconds": 800.194,
+    "hol_qualification_seconds": 597.885,
+    "exit_code": 0,
+    "durable_job": "1a25a88964c-e37d-229c0"
+  },
+  "earlier_macos_scoped_validation": {
+    "platform": "native-macos-arm64",
+    "toolchain": "rustc 1.96.0",
+    "revision": "95d87814eab0d4c1389a5d7e6cfa081cbeec7183",
+    "supervisor_qualification_passed": 7,
+    "planner_disk_tests_passed": 2,
+    "commands": [
+      {
+        "name": "supervisor-qualification",
+        "head": "95d87814eab0d4c1389a5d7e6cfa081cbeec7183",
+        "command": [
+          "just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-supervisor",
+          "--features",
+          "qualification",
+          "--lib",
+          "durability_qualification_tests"
+        ],
+        "exit_code": 0,
+        "started_unix": 1796816127.974299,
+        "elapsed_seconds": 1210.52,
+        "log": "supervisor-qualification-95d87814.log"
+      },
+      {
+        "name": "planner-disk-regression",
+        "head": "95d87814eab0d4c1389a5d7e6cfa081cbeec7183",
+        "command": [
+          "just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-control-plane",
+          "--lib",
+          "planner_store::disk::tests"
+        ],
+        "exit_code": 0,
+        "started_unix": 1796817338.4909282,
+        "elapsed_seconds": 26.66,
+        "log": "planner-disk-regression-95d87814.log"
+      }
+    ],
+    "durable_job": "1a25a963dd8-e37d-22ab0",
+    "exit_code": 0
+  },
+  "archived_local_history": {
+    "path": "matrix-audited-history.pack.b64",
+    "decoded_bytes": 41265,
+    "decoded_sha256": "1fb0ffaeaf2215472f2742e338455f5885aa2be77a16be6d8e5011b39e3b1b66",
+    "local_strict_index_pack_verified": true
+  },
+  "limitations": [
+    "The final Matrix correction has native Linux library validation; the macOS result covers the earlier 95d corrections.",
+    "No native Windows pass is claimed.",
+    "Required GitHub CI checks remain required and have not been bypassed.",
+    "This validation does not establish semantic retention for every remaining ordinary Rust branch."
+  ]
+}

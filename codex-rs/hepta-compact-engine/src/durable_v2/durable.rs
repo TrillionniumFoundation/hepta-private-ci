@@ -18,6 +18,13 @@ use crate::durable_v2::QualifiedCompactionCandidateV2;
 use crate::durable_v2::TrustEnrollmentV1;
 use crate::durable_v2::TrustedCompactionProofV1;
 
+#[path = "claim_recovery.rs"]
+mod claim_recovery;
+pub(in crate::durable_v2) use claim_recovery::ClaimOperationClockV3;
+pub use claim_recovery::CompactionClaimReconciliationSummaryV1;
+pub use claim_recovery::CompactionOutboxClaimRequestV3;
+pub use claim_recovery::DurableCompactionOutboxClaimV2;
+
 pub const DURABLE_COMPACTION_SCHEMA_VERSION: u32 = 1;
 pub const MEMORY_CHECKPOINT_COORDINATOR_CALLER: &str = "memory.checkpoint-coordinator.v1";
 pub const MAX_DURABLE_COMPACTION_ARTIFACT_BYTES: usize = 64 * 1024 * 1024;
@@ -37,6 +44,10 @@ pub enum DurableCompactionError {
     Corrupt(String),
     #[error("durable compaction capacity exceeded: {0}")]
     Capacity(String),
+    #[error("the compaction authority clock is unavailable")]
+    ClockUnavailable,
+    #[error("the compaction authority clock moved backwards")]
+    ClockRollback,
     #[error(transparent)]
     Sql(#[from] sqlx::Error),
 }
@@ -125,6 +136,10 @@ pub struct DurableCompactionBundleV1 {
 }
 
 impl DurableCompactionBundleV1 {
+    pub(super) fn publication_digest(&self) -> Digest32 {
+        self.publication_digest
+    }
+
     #[allow(clippy::too_many_arguments)]
     pub fn from_verified(
         owner_id: impl Into<String>,
@@ -376,6 +391,7 @@ impl DurableCompactionStoreV1 {
         sqlx::raw_sql(include_str!("compaction_schema.sql"))
             .execute(&mut *schema)
             .await?;
+        claim_recovery::migrate(&mut schema).await?;
         schema.commit().await?;
         let store = Self { owner_id, pool };
         store.verify_integrity().await?;
@@ -473,6 +489,17 @@ impl DurableCompactionStoreV1 {
         scope_id: &str,
         purpose_id: &str,
     ) -> Result<Option<DurableCompactionSelectionV1>, DurableCompactionError> {
+        let mut connection = self.pool.acquire().await?;
+        self.select_current_tx(&mut connection, scope_id, purpose_id)
+            .await
+    }
+
+    pub(super) async fn select_current_tx(
+        &self,
+        connection: &mut SqliteConnection,
+        scope_id: &str,
+        purpose_id: &str,
+    ) -> Result<Option<DurableCompactionSelectionV1>, DurableCompactionError> {
         validate_text_identity("scope id", scope_id)?;
         validate_text_identity("purpose id", purpose_id)?;
         let active = sqlx::query(
@@ -482,7 +509,7 @@ impl DurableCompactionStoreV1 {
         .bind(&self.owner_id)
         .bind(scope_id)
         .bind(purpose_id)
-        .fetch_optional(&self.pool)
+        .fetch_optional(&mut *connection)
         .await?;
         let Some(active) = active else {
             return Ok(None);
@@ -511,12 +538,64 @@ impl DurableCompactionStoreV1 {
         .bind(scope_id)
         .bind(purpose_id)
         .bind(active_generation)
-        .fetch_optional(&self.pool)
+        .fetch_optional(&mut *connection)
         .await?;
         let Some(row) = row else {
             return Ok(None);
         };
         decode_selection(row, &self.owner_id, scope_id, purpose_id, &active_digest)
+    }
+
+    // Historical operation lookup: the exact immutable candidate/checkpoint
+    // relation is selected in the caller's already-fenced transaction. This
+    // does not select the current usable head or return authority to a caller.
+    pub(super) async fn select_operation_artifact_tx(
+        &self,
+        connection: &mut SqliteConnection,
+        idempotency_key: &str,
+        checkpoint_digest: Digest32,
+    ) -> Result<Option<DurableCompactionSelectionV1>, DurableCompactionError> {
+        validate_text_identity("idempotency key", idempotency_key)?;
+        ensure_digest(checkpoint_digest, "checkpoint")?;
+        let checkpoint_text = checkpoint_digest.to_string();
+        let row = sqlx::query(
+            "SELECT c.scope_id, c.purpose_id, c.generation, c.checkpoint_digest,
+                    c.predecessor_checkpoint_digest, c.source_snapshot_digest,
+                    c.source_memory_snapshot_digest, c.candidate_digest,
+                    c.payload_digest, c.proof_digest, c.publication_digest,
+                    c.checkpoint_image, c.checkpoint_image_digest,
+                    p.payload_bytes, p.payload_bytes_digest,
+                    r.proof_image, r.proof_image_digest
+             FROM compaction_candidates AS q
+             JOIN compaction_checkpoints AS c
+               ON c.owner_id = q.owner_id AND c.candidate_digest = q.candidate_digest
+              AND c.scope_id = q.scope_id AND c.purpose_id = q.purpose_id
+              AND c.generation = q.generation
+             JOIN compaction_payloads AS p
+               ON p.owner_id = c.owner_id AND p.payload_digest = c.payload_digest
+             JOIN compaction_proofs AS r
+               ON r.owner_id = c.owner_id AND r.proof_digest = c.proof_digest
+              AND r.candidate_digest = q.candidate_digest
+             WHERE q.owner_id = ? AND q.idempotency_key = ?
+               AND c.checkpoint_digest = ?",
+        )
+        .bind(&self.owner_id)
+        .bind(idempotency_key)
+        .bind(&checkpoint_text)
+        .fetch_optional(&mut *connection)
+        .await?;
+        let Some(row) = row else {
+            return Ok(None);
+        };
+        let scope_id: String = row.try_get("scope_id")?;
+        let purpose_id: String = row.try_get("purpose_id")?;
+        decode_selection(
+            row,
+            &self.owner_id,
+            &scope_id,
+            &purpose_id,
+            &checkpoint_text,
+        )
     }
 
     pub async fn revoke_checkpoint(
@@ -592,61 +671,16 @@ impl DurableCompactionStoreV1 {
         Ok(value)
     }
 
+    /// Compatibility claims use the original a6 300-second lease and explicit
+    /// supplied timestamp. Only pre-upgrade, unleased claims retain reset-on-open.
     pub async fn claim_next_outbox(
         &self,
         now_unix_seconds: u64,
         claim_token: &str,
         fence: &PublicationFenceV2,
     ) -> Result<Option<DurableCompactionOutboxEventV1>, DurableCompactionError> {
-        validate_text_identity("outbox claim token", claim_token)?;
-        let mut connection = self.pool.begin_with("BEGIN IMMEDIATE").await?;
-        verify_publication_fence(&mut connection, &self.owner_id, fence).await?;
-        let result = async {
-            let row = sqlx::query(
-                "SELECT event_id, publication_digest, event_kind, payload, attempt_count
-                 FROM compaction_outbox
-                 WHERE owner_id = ? AND state = 'pending' AND next_attempt_at_unix_seconds <= ?
-                 ORDER BY created_at_unix_seconds, event_id LIMIT 1",
-            )
-            .bind(&self.owner_id)
-            .bind(to_i64(now_unix_seconds, "outbox time")?)
-            .fetch_optional(&mut *connection)
-            .await?;
-            let Some(row) = row else {
-                return Ok(None);
-            };
-            let event_id_text: String = row.try_get("event_id")?;
-            let updated = sqlx::query(
-                "UPDATE compaction_outbox SET state = 'claimed', claim_token = ?,
-                        attempt_count = attempt_count + 1
-                 WHERE owner_id = ? AND event_id = ? AND state = 'pending'",
-            )
-            .bind(claim_token)
-            .bind(&self.owner_id)
-            .bind(&event_id_text)
-            .execute(&mut *connection)
-            .await?;
-            if updated.rows_affected() != 1 {
-                return Err(conflict("outbox claim lost its CAS"));
-            }
-            let attempt_count: i64 = row.try_get("attempt_count")?;
-            Ok(Some(DurableCompactionOutboxEventV1 {
-                event_id: parse_digest(&event_id_text, "outbox event")?,
-                publication_digest: parse_digest(
-                    &row.try_get::<String, _>("publication_digest")?,
-                    "outbox publication",
-                )?,
-                event_kind: row.try_get("event_kind")?,
-                payload: row.try_get("payload")?,
-                attempt_count: u32::try_from(attempt_count + 1)
-                    .map_err(|_| corrupt("outbox attempt count overflow"))?,
-                claim_token: claim_token.to_string(),
-            }))
-        }
-        .await;
-        let value = result?;
-        connection.commit().await?;
-        Ok(value)
+        self.claim_compatibility_outbox(now_unix_seconds, claim_token, *fence)
+            .await
     }
 
     pub async fn complete_outbox(
@@ -655,24 +689,8 @@ impl DurableCompactionStoreV1 {
         delivered_at_unix_seconds: u64,
         fence: &PublicationFenceV2,
     ) -> Result<(), DurableCompactionError> {
-        let mut transaction = self.pool.begin_with("BEGIN IMMEDIATE").await?;
-        verify_publication_fence(&mut transaction, &self.owner_id, fence).await?;
-        let updated = sqlx::query(
-            "UPDATE compaction_outbox SET state = 'delivered', delivered_at_unix_seconds = ?,
-                    claim_token = NULL
-             WHERE owner_id = ? AND event_id = ? AND state = 'claimed' AND claim_token = ?",
-        )
-        .bind(to_i64(delivered_at_unix_seconds, "delivery time")?)
-        .bind(&self.owner_id)
-        .bind(event.event_id.to_string())
-        .bind(&event.claim_token)
-        .execute(&mut *transaction)
-        .await?;
-        if updated.rows_affected() != 1 {
-            return Err(conflict("outbox completion lost its claim fence"));
-        }
-        transaction.commit().await?;
-        Ok(())
+        self.complete_compatibility_outbox(event, delivered_at_unix_seconds, *fence)
+            .await
     }
 
     pub async fn reconcile_claims(
@@ -680,19 +698,8 @@ impl DurableCompactionStoreV1 {
         retry_at_unix_seconds: u64,
         fence: &PublicationFenceV2,
     ) -> Result<u64, DurableCompactionError> {
-        let mut transaction = self.pool.begin_with("BEGIN IMMEDIATE").await?;
-        verify_publication_fence(&mut transaction, &self.owner_id, fence).await?;
-        let result = sqlx::query(
-            "UPDATE compaction_outbox SET state = 'pending', claim_token = NULL,
-                    next_attempt_at_unix_seconds = ?
-             WHERE owner_id = ? AND state = 'claimed'",
-        )
-        .bind(to_i64(retry_at_unix_seconds, "retry time")?)
-        .bind(&self.owner_id)
-        .execute(&mut *transaction)
-        .await?;
-        transaction.commit().await?;
-        Ok(result.rows_affected())
+        self.reconcile_compatibility_claims(retry_at_unix_seconds, *fence)
+            .await
     }
 
     #[cfg(test)]

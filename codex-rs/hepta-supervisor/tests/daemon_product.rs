@@ -25,9 +25,20 @@ const AGENT_ID: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn product_binary_is_single_instance_owner_only_and_bad_frames_are_isolated() -> Result<()> {
-    let (_temp, root) = daemon_product_tempdir()?;
+    let (temp, root) = daemon_product_tempdir()?;
+    let _temp = if std::env::var_os("HEPTA_KEEP_SUPERVISOR_FIXTURE_ROOTS").is_some() {
+        eprintln!("SUPERVISOR_DAEMON_FIXTURE_ROOT={}", temp.keep().display());
+        None
+    } else {
+        Some(temp)
+    };
     let fleet_root = HeptaFleetRoot::parse(root.join("fleet"))?;
     let registry = FleetRegistry::initialize(fleet_root.clone())?;
+    ensure!(
+        registry.layout().supervisor_socket().as_os_str().len() < 104,
+        "test socket exceeds portable Unix limit; select a shorter HEPTA_TEST_SOCKET_TMPDIR: {}",
+        registry.layout().supervisor_socket().display()
+    );
     let workspace = root.join("workspace");
     std::fs::create_dir(&workspace)?;
     let workspace = workspace.canonicalize()?;
@@ -68,25 +79,25 @@ async fn product_binary_is_single_instance_owner_only_and_bad_frames_are_isolate
     );
 
     let malformed = send_bounded_frame(registry.layout().supervisor_socket(), b"{bad json}\n")?;
-    assert_wire_error(&malformed, 0, "invalid_frame")?;
+    assert_wire_error(&malformed, /*request_id*/ 0, "invalid_frame")?;
     let old_schema = send_bounded_frame(
         registry.layout().supervisor_socket(),
         br#"{"schema_version":1,"request_id":9,"method":{"type":"health"}}
 "#,
     )?;
-    assert_wire_error(&old_schema, 9, "unsupported_schema")?;
+    assert_wire_error(&old_schema, /*request_id*/ 9, "unsupported_schema")?;
     let zero_request = send_bounded_frame(
         registry.layout().supervisor_socket(),
         br#"{"schema_version":2,"request_id":0,"method":{"type":"health"}}
 "#,
     )?;
-    assert_wire_error(&zero_request, 0, "invalid_frame")?;
+    assert_wire_error(&zero_request, /*request_id*/ 0, "invalid_frame")?;
     let unknown_field = send_bounded_frame(
         registry.layout().supervisor_socket(),
         br#"{"schema_version":2,"request_id":10,"method":{"type":"health"},"program":"/secret/agentd"}
 "#,
     )?;
-    assert_wire_error(&unknown_field, 0, "invalid_frame")?;
+    assert_wire_error(&unknown_field, /*request_id*/ 0, "invalid_frame")?;
     ensure!(
         !unknown_field.to_string().contains("/secret/agentd"),
         "invalid frame reflected private request content"
@@ -121,7 +132,7 @@ async fn product_binary_is_single_instance_owner_only_and_bad_frames_are_isolate
         restarted_health.supervisor_epoch != initial_epoch,
         "supervisord reused its authority epoch after daemon restart"
     );
-    let roster = restarted_client.roster(16).await?;
+    let roster = restarted_client.roster(/*limit*/ 16).await?;
     ensure!(roster.len() == 1 && roster[0].agent_id == agent_id);
     restarted.terminate()?;
     Ok(())
@@ -130,6 +141,17 @@ async fn product_binary_is_single_instance_owner_only_and_bad_frames_are_isolate
 fn daemon_product_tempdir() -> Result<(tempfile::TempDir, PathBuf)> {
     let mut builder = tempfile::Builder::new();
     builder.prefix("hsup-product-");
+
+    if let Some(socket_tmp) = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR") {
+        let socket_tmp = PathBuf::from(socket_tmp);
+        ensure!(
+            socket_tmp.is_absolute(),
+            "HEPTA_TEST_SOCKET_TMPDIR must be an absolute short writable directory"
+        );
+        let candidate = builder.tempdir_in(socket_tmp.canonicalize()?)?;
+        let root = candidate.path().canonicalize()?;
+        return Ok((candidate, root));
+    }
 
     // Keep Darwin's short root. Elsewhere prefer caller storage only when the
     // real daemon socket fits after resolving any parent symlinks.

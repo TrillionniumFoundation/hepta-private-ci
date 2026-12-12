@@ -377,6 +377,11 @@ fn write_record_with_io(
     Ok(())
 }
 
+/// Read and validate the complete current record, including companion-only state.
+pub(crate) fn restart_record_is_present(run_root: &Path) -> Result<bool, SupervisorError> {
+    Ok(read_record(run_root)?.is_some())
+}
+
 pub(crate) fn read_main_restart_budget(
     run_root: &Path,
 ) -> Result<Option<RestartBudgetState>, SupervisorError> {
@@ -526,7 +531,7 @@ mod tests {
                 window_started_unix_millis: Some(2_000),
             },
             now,
-            1_000,
+            /*now_unix_millis*/ 1_000,
         );
         assert_eq!(attempts, RESTART_ATTEMPT_BUDGET);
         assert_eq!(started, Some(now));

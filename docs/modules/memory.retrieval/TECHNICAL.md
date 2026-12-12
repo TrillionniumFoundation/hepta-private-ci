@@ -289,3 +289,23 @@ The source candidate is checked by `.github/workflows/hepta-consolidated-source.
 ### Canonical HNMF recall migration
 
 The current `generation_bound::RecallPacketV1` remains the compatibility receipt during migration; it is **not** silently reinterpreted as `cognitive.types::hnmf_learning::RecallPacketV1`. `adapt_generation_bound_recall_to_canonical_shadow_v1` emits only a shadow canonical packet and requires an explicit bridge that binds the exact legacy cue/candidate-union/generation-vector digests plus every selected legacy record ID/revision/digest to an independently supplied canonical event identity/revision/digest. A legacy binary cue digest is never reused as the canonical JSON cue digest, and a legacy record ID is never inferred to be a canonical event ID. The adapter carries no attachment, model-call, writer, selection, promotion, or release authority. Product replacement remains false until downstream owner callsites have migrated and exact-candidate qualification is current.
+
+### Pure Memory Cell shadow tick
+
+[`run_memory_cell_tick`](../../../codex-rs/hepta-memory-retrieval/src/memory_cell_shadow.rs)
+binds the typed shadow manifest and tick input to immutable generated candidates
+and an engram snapshot, then delegates to the existing bounded candidate union
+and HNMF recall implementation. It preserves the complete candidate receipt,
+selected versus abstained result and deterministic candidate checkpoint digest.
+It does not persist that checkpoint, modify source facts, call a model, train,
+select, promote or activate a topology change. The current readout APIs remain
+separate and unchanged.
+
+The work budget is validated and committed into the digest, but this adapter does
+not debit or enforce it. Returned `resident_bytes` and `transient_bytes` are zero
+as unmeasured placeholders, not physical-memory measurements. No host resource
+admission, target-host performance or product-composition claim follows from
+this adapter. The
+[seven shadow tick fixtures](../../../codex-rs/hepta-memory-retrieval/src/memory_cell_shadow_tests.rs)
+cover the declared pure binding and receipt behavior; source navigation to those
+fixtures does not itself assert that a particular candidate or platform ran them.

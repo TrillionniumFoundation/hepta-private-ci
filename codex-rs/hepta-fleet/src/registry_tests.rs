@@ -70,9 +70,11 @@ fn two_agents_reload_with_isolated_paths_and_generations() -> Result<(), FleetRe
 
     let first_id = AgentId::parse(FIRST_AGENT_ID)
         .map_err(|error| FleetRegistryError::Invalid(error.to_string()))?;
-    fleet
-        .registry
-        .compare_and_transition(&first_id, 0, AgentLifecycle::Starting)?;
+    fleet.registry.compare_and_transition(
+        &first_id,
+        /*expected_generation*/ 0,
+        AgentLifecycle::Starting,
+    )?;
     let expected = fleet.registry.load()?;
     let reopened = FleetRegistry::open_existing(fleet.root)?;
     let actual = reopened.load()?;
@@ -105,13 +107,19 @@ fn stale_generation_is_rejected_without_appending_state() -> Result<(), FleetReg
     let manifest = fleet.manifest(FIRST_AGENT_ID, &fleet.first_workspace)?;
     let agent_id = manifest.agent_id.clone();
     fleet.registry.register(manifest)?;
-    let first = fleet
-        .registry
-        .compare_and_transition(&agent_id, 0, AgentLifecycle::Starting)?;
+    let first = fleet.registry.compare_and_transition(
+        &agent_id,
+        /*expected_generation*/ 0,
+        AgentLifecycle::Starting,
+    )?;
 
     let error = fleet
         .registry
-        .compare_and_transition(&agent_id, 0, AgentLifecycle::Starting)
+        .compare_and_transition(
+            &agent_id,
+            /*expected_generation*/ 0,
+            AgentLifecycle::Starting,
+        )
         .expect_err("stale generation must fail");
     assert!(matches!(
         error,
@@ -135,7 +143,7 @@ fn corrupt_lifecycle_state_fails_closed() -> Result<(), FleetRegistryError> {
     let agent_id = manifest.agent_id.clone();
     let record = fleet.registry.register(manifest)?;
     fs::write(
-        lifecycle_path(record.layout.run_root(), 0),
+        lifecycle_path(record.layout.run_root(), /*generation*/ 0),
         format!(
             "{{\"schema_version\":1,\"agent_id\":\"{agent_id}\",\"generation\":0,\"lifecycle\":\"running\"}}\n"
         ),
@@ -357,5 +365,80 @@ fn registered_cognitive_root_opens_with_the_native_private_owner() -> Result<(),
         .registry
         .register(fleet.manifest(FIRST_AGENT_ID, &fleet.first_workspace)?)?;
     codex_utils_path::open_existing_private_state_directory(record.layout.cognitive_root())?;
+    Ok(())
+}
+
+#[cfg(unix)]
+#[test]
+fn opening_private_matrix_roots_preserves_their_metadata() -> Result<(), FleetRegistryError> {
+    use std::os::unix::fs::MetadataExt;
+    use std::os::unix::fs::PermissionsExt;
+
+    let fleet = TestFleet::new()?;
+    let record = fleet
+        .registry
+        .register(fleet.manifest(FIRST_AGENT_ID, &fleet.first_workspace)?)?;
+    let expected = fleet.registry.load()?;
+    let roots = [
+        record.layout.matrix_root(),
+        record.layout.matrix_secrets_root(),
+    ];
+    let before = roots
+        .iter()
+        .map(fs::symlink_metadata)
+        .collect::<Result<Vec<_>, _>>()?;
+    let reopened = FleetRegistry::open_existing(fleet.root)?;
+    assert_eq!(reopened.load()?, expected);
+    for (path, original) in roots.into_iter().zip(before) {
+        let current = fs::symlink_metadata(path)?;
+        assert!(current.file_type().is_dir() && !current.file_type().is_symlink());
+        assert_eq!(current.permissions().mode() & 0o7777, 0o700);
+        assert_eq!(
+            (
+                current.dev(),
+                current.ino(),
+                current.ctime(),
+                current.ctime_nsec()
+            ),
+            (
+                original.dev(),
+                original.ino(),
+                original.ctime(),
+                original.ctime_nsec()
+            ),
+        );
+    }
+    Ok(())
+}
+
+#[cfg(unix)]
+#[test]
+fn opening_matrix_roots_tightens_modes_and_clears_special_bits() -> Result<(), FleetRegistryError> {
+    use std::os::unix::fs::PermissionsExt;
+
+    let fleet = TestFleet::new()?;
+    let record = fleet
+        .registry
+        .register(fleet.manifest(FIRST_AGENT_ID, &fleet.first_workspace)?)?;
+    let expected = fleet.registry.load()?;
+    for mode in [0o750, 0o1700, 0o2700, 0o4700] {
+        for path in [
+            record.layout.matrix_root(),
+            record.layout.matrix_secrets_root(),
+        ] {
+            fs::set_permissions(path, fs::Permissions::from_mode(mode))?;
+        }
+        let reopened = FleetRegistry::open_existing(fleet.root.clone())?;
+        for path in [
+            record.layout.matrix_root(),
+            record.layout.matrix_secrets_root(),
+        ] {
+            assert_eq!(
+                fs::symlink_metadata(path)?.permissions().mode() & 0o7777,
+                0o700
+            );
+        }
+        assert_eq!(reopened.load()?, expected);
+    }
     Ok(())
 }

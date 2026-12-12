@@ -134,7 +134,7 @@ impl AuthBusAuthorityStore {
                 .map_err(storage)?;
             }
         }
-        set_dirty(&mut tx, false).await?;
+        set_dirty(&mut tx, /*dirty*/ false).await?;
         tx.commit().await.map_err(storage)
     }
 
@@ -176,7 +176,7 @@ impl AuthBusAuthorityStore {
             && external.digest == authority_frontier_digest_tx(&mut tx).await?
         {
             persist_checkpoint(&mut tx, external).await?;
-            set_dirty(&mut tx, false).await?;
+            set_dirty(&mut tx, /*dirty*/ false).await?;
             tx.commit().await.map_err(storage)?;
             return Ok(None);
         }
@@ -203,10 +203,11 @@ impl AuthBusAuthorityStore {
             return Err(AuthBusAuthorityError::RollbackDetected);
         }
         persist_checkpoint(&mut tx, external).await?;
-        set_dirty(&mut tx, false).await?;
+        set_dirty(&mut tx, /*dirty*/ false).await?;
         tx.commit().await.map_err(storage)
     }
 
+    #[cfg(test)]
     pub async fn recovery_required(&self) -> Result<bool, AuthBusAuthorityError> {
         let value: i64 = sqlx::query_scalar(
             "SELECT recovery_required FROM authbus_recovery_state WHERE singleton = 1",

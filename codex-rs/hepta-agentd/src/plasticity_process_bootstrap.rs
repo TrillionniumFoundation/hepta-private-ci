@@ -7,7 +7,6 @@
 
 use std::fs::File;
 use std::fs::OpenOptions;
-use std::io::Read;
 #[cfg(unix)]
 use std::os::unix::fs::MetadataExt;
 #[cfg(unix)]
@@ -60,6 +59,12 @@ use crate::reopen_agentd_plasticity_writer_v1;
 use crate::reopen_agentd_topology_writer_v1;
 use crate::resume_agentd_plasticity_writer_v1;
 use crate::resume_agentd_topology_writer_v1;
+
+#[path = "plasticity_process_files.rs"]
+mod process_files;
+use process_files::open_existing_read;
+use process_files::open_existing_rw;
+use process_files::read_bounded;
 
 #[path = "neuron_chain_recovery.rs"]
 mod neuron_chain_recovery;
@@ -278,7 +283,6 @@ pub fn load_plasticity_process_bootstrap_v1(
     expected_descriptor_digest: Digest32,
     identity: &AgentdIdentity,
 ) -> Result<PlasticityRuntimeBootstrapV1, AgentdError> {
-    require_absolute_regular_file(path, "plasticity bootstrap descriptor")?;
     let bytes = read_bounded(
         path,
         MAX_DESCRIPTOR_BYTES,
@@ -436,7 +440,7 @@ pub fn load_plasticity_process_bootstrap_v1(
 fn load_artifacts(
     descriptor: &ArtifactSnapshotDescriptorV1,
 ) -> Result<ArtifactRegistry, AgentdError> {
-    require_absolute_regular_file(&descriptor.path, "artifact registry snapshot")?;
+    let file = open_existing_read(&descriptor.path, "artifact registry snapshot")?;
     let receipt = RegistrySnapshotReceipt {
         binding: digest(&descriptor.receipt.binding, "artifact snapshot binding")?,
         head_digest: digest(&descriptor.receipt.head_digest, "artifact snapshot head")?,
@@ -447,7 +451,7 @@ fn load_artifacts(
         records: descriptor.receipt.records,
         encoded_bytes: descriptor.receipt.encoded_bytes,
     };
-    read_registry_snapshot(File::open(&descriptor.path)?, receipt).map_err(|error| {
+    read_registry_snapshot(file, receipt).map_err(|error| {
         AgentdError::Invalid(format!("invalid artifact registry snapshot: {error}"))
     })
 }
@@ -823,43 +827,6 @@ fn validate_distinct_registry_paths(descriptor: &RegistryDescriptorV1) -> Result
         return invalid("proposal registry and anchor journal must be distinct files");
     }
     Ok(())
-}
-
-fn read_bounded(path: &Path, maximum: u64, label: &str) -> Result<Vec<u8>, AgentdError> {
-    require_absolute_regular_file(path, label)?;
-    let metadata = std::fs::metadata(path)?;
-    if metadata.len() == 0 || metadata.len() > maximum {
-        return invalid(&format!("{label} size is outside the allowed bound"));
-    }
-    let file = File::open(path)?;
-    let capacity = usize::try_from(metadata.len())
-        .map_err(|_| AgentdError::Invalid(format!("{label} is too large")))?;
-    let mut bytes = Vec::with_capacity(capacity);
-    file.take(maximum + 1).read_to_end(&mut bytes)?;
-    if bytes.len() as u64 != metadata.len() {
-        return invalid(&format!("{label} changed while being read"));
-    }
-    Ok(bytes)
-}
-
-fn require_absolute_regular_file(path: &Path, label: &str) -> Result<(), AgentdError> {
-    if !path.is_absolute() {
-        return invalid(&format!("{label} path must be absolute"));
-    }
-    let metadata = std::fs::symlink_metadata(path)?;
-    if metadata.file_type().is_symlink() || !metadata.is_file() {
-        return invalid(&format!("{label} must be a regular non-symlink file"));
-    }
-    Ok(())
-}
-
-fn open_existing_rw(path: &Path, label: &str) -> Result<File, AgentdError> {
-    require_absolute_regular_file(path, label)?;
-    OpenOptions::new()
-        .read(true)
-        .write(true)
-        .open(path)
-        .map_err(Into::into)
 }
 
 fn create_new_rw(path: &Path, label: &str) -> Result<File, AgentdError> {

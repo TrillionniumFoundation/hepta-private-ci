@@ -18,6 +18,7 @@ use std::time::Duration;
 
 use codex_hepta_automation::AuthorizedEffectDriver;
 use codex_hepta_automation::AuthorizedEffectDriverError;
+use codex_hepta_automation::AuthorizedEffectExecutionRequest;
 use codex_hepta_automation::AuthorizedEffectIntent;
 use codex_hepta_automation::AuthorizedEffectOutcome;
 use codex_hepta_automation::AuthorizedEffectPending;
@@ -265,13 +266,15 @@ impl AgentdAutomationEffectHost {
             .execute_authorized_taskflow_effect(
                 &self.authority,
                 &mut driver,
-                intent,
-                wire_payload,
-                &fence,
+                AuthorizedEffectExecutionRequest {
+                    intent,
+                    wire_payload,
+                    fence: &fence,
+                    command_id,
+                    now_ms,
+                },
                 signed_grant,
                 &binding,
-                command_id,
-                now_ms,
             )
             .await
             .map_err(|error| {
@@ -335,9 +338,7 @@ impl AgentdAutomationEffectHost {
                 AuthorizedEffectRecoveryResult::Observed(receipt)
                     if receipt.observation != Some(TaskFlowStepObservation::Indeterminate) =>
                 {
-                    return Ok(AgentdAutomationEffectReconcileOutcome::Observed(Box::new(
-                        receipt,
-                    )));
+                    return Ok(AgentdAutomationEffectReconcileOutcome::Observed(receipt));
                 }
                 AuthorizedEffectRecoveryResult::ProvenAbsent => {
                     return Ok(AgentdAutomationEffectReconcileOutcome::ProvenAbsent);
@@ -366,9 +367,9 @@ impl AgentdAutomationEffectHost {
                             "reconcile authorized effect terminal observation: {error}"
                         ))
                     })? {
-                    AuthorizedEffectRecoveryResult::Observed(receipt) => Ok(
-                        AgentdAutomationEffectReconcileOutcome::Observed(Box::new(receipt)),
-                    ),
+                    AuthorizedEffectRecoveryResult::Observed(receipt) => {
+                        Ok(AgentdAutomationEffectReconcileOutcome::Observed(receipt))
+                    }
                     AuthorizedEffectRecoveryResult::ProvenAbsent => Err(AgentdError::Protocol(
                         "status lookup cannot manufacture provider absence".to_string(),
                     )),
@@ -1419,13 +1420,15 @@ mod tests {
                 .execute_authorized_taskflow_effect(
                     &host.authority,
                     &mut NoProviderContact,
-                    &absent,
-                    WIRE,
-                    &fence,
+                    AuthorizedEffectExecutionRequest {
+                        intent: &absent,
+                        wire_payload: WIRE,
+                        fence: &fence,
+                        command_id: "settled-absent-dispatch",
+                        now_ms: now_ms + 25,
+                    },
                     &absent_grant,
                     &binding,
-                    "settled-absent-dispatch",
-                    now_ms + 25,
                 )
                 .await,
             Err(AuthorizedEffectError::Driver(

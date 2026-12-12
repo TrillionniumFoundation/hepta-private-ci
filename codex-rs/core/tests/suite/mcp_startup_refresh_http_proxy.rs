@@ -65,12 +65,13 @@ async fn local_mcp_startup_and_refresh_use_configured_http_client() -> Result<()
         for &key in codex_network_proxy::PROXY_ENV_KEYS {
             command.env_remove(key);
         }
+        let no_proxy = super::proxy_fixture::no_proxy_for_executor_control()?;
         command
             .env(PROXY_TEST_SUBPROCESS_ENV_VAR, "1")
             .env("HTTP_PROXY", proxy.uri())
             .env("http_proxy", proxy.uri())
-            .env("NO_PROXY", codex_network_proxy::DEFAULT_NO_PROXY_VALUE)
-            .env("no_proxy", codex_network_proxy::DEFAULT_NO_PROXY_VALUE);
+            .env("NO_PROXY", &no_proxy)
+            .env("no_proxy", no_proxy);
 
         let output = command.output().await?;
         let requests = proxy
@@ -240,6 +241,7 @@ async fn skill_mcp_dependency_oauth_uses_configured_http_client() -> Result<()> 
         for &key in codex_network_proxy::PROXY_ENV_KEYS {
             command.env_remove(key);
         }
+        let no_proxy = super::proxy_fixture::no_proxy_for_executor_control()?;
         command
             .env(PROXY_TEST_SUBPROCESS_ENV_VAR, "1")
             .env(SKILL_CALLBACK_PORT_ENV_VAR, skill_callback_port.to_string())
@@ -249,8 +251,8 @@ async fn skill_mcp_dependency_oauth_uses_configured_http_client() -> Result<()> 
             )
             .env("HTTP_PROXY", proxy.uri())
             .env("http_proxy", proxy.uri())
-            .env("NO_PROXY", codex_network_proxy::DEFAULT_NO_PROXY_VALUE)
-            .env("no_proxy", codex_network_proxy::DEFAULT_NO_PROXY_VALUE);
+            .env("NO_PROXY", &no_proxy)
+            .env("no_proxy", no_proxy);
 
         let output = command.output().await?;
         let requests = proxy

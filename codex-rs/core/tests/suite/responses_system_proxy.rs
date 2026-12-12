@@ -76,14 +76,15 @@ async fn regular_responses_turn_honors_respect_system_proxy() -> Result<()> {
         for &key in codex_network_proxy::PROXY_ENV_KEYS {
             command.env_remove(key);
         }
-        // Keep the test harness's loopback HTTP and WebSocket traffic out of the proxy. The fake
-        // API origin is not covered, so the inference request must still traverse the proxy.
+        let no_proxy = super::proxy_fixture::no_proxy_for_executor_control()?;
+        // Keep loopback fixtures and the selected executor control channel out of the proxy.
+        // The fake API origin is not covered, so inference must still traverse the proxy.
         command
             .env(SYSTEM_PROXY_TEST_SUBPROCESS_ENV_VAR, "1")
             .env("HTTP_PROXY", &proxy_url)
             .env("http_proxy", proxy_url)
-            .env("NO_PROXY", codex_network_proxy::DEFAULT_NO_PROXY_VALUE)
-            .env("no_proxy", codex_network_proxy::DEFAULT_NO_PROXY_VALUE);
+            .env("NO_PROXY", &no_proxy)
+            .env("no_proxy", no_proxy);
 
         let output = command.output().await?;
         if !output.status.success() {

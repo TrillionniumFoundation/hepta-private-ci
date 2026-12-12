@@ -148,6 +148,7 @@ pub use cognitive_runtime::CognitiveUnavailableReason;
 pub use cognitive_runtime::MAX_PRODUCT_FEDERATION_ATTEMPT_CONCURRENCY;
 pub use cognitive_runtime::MAX_PRODUCT_FEDERATION_DISCOVERY_CONCURRENCY;
 pub use cognitive_runtime::MAX_PRODUCT_FEDERATION_OWNER_LAYOUTS;
+pub use cognitive_runtime::MAX_PRODUCT_FEDERATION_PER_OWNER_BUDGET;
 pub use cognitive_runtime::MAX_PRODUCT_FEDERATION_REVALIDATION_CONCURRENCY;
 pub use cognitive_runtime::MAX_PRODUCT_FEDERATION_TOTAL_BUDGET;
 pub use cognitive_runtime::MemoryFederationHostProfile;

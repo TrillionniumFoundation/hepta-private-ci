@@ -1,6 +1,26 @@
 //! Durable process fencing, anti-replay admission and source-retention fencing
 //! for the canonical compaction checkpoint coordinator.
 
+#[path = "admission_query.rs"]
+mod admission_query;
+pub use admission_query::CompactionOperationStatusV1;
+#[path = "admission_recovery.rs"]
+mod admission_recovery;
+pub use admission_recovery::CompactionAdmissionReconciliationSummaryV1;
+pub use admission_recovery::CompactionRecoveryStartupSummaryV1;
+
+use crate::durable_v2::source_use::CurrentCheckpointHeadV1;
+use crate::durable_v2::source_use::CurrentSourceUsePreparationV1;
+use crate::durable_v2::source_use::CurrentSourceValidatedRecoveryErrorV1;
+use crate::durable_v2::source_use::CurrentSourceValidatedSelectionV1;
+use crate::durable_v2::source_use::RecoveryClockV1;
+use crate::durable_v2::source_use::current_source_binding;
+use crate::durable_v2::source_use::same_fence_identity;
+use crate::durable_v2::source_use::same_selection;
+use crate::operational_contract::CurrentSourceUseErrorV1;
+use crate::operational_contract::CurrentSourceUseReceiptV1;
+use crate::operational_contract::CurrentSourceUseValidatorV1;
+use codex_hepta_contracts::AuthorityClock;
 use codex_hepta_types::Digest32;
 use sqlx::Executor;
 use sqlx::Row;
@@ -14,7 +34,11 @@ use crate::durable_v2::coordinator::CompactionCoordinatorErrorV2;
 use crate::durable_v2::coordinator::CompactionPublicationReceiptV2;
 use crate::durable_v2::coordinator::MemoryCheckpointCoordinatorV2 as CoreCoordinator;
 use crate::durable_v2::coordinator::VerifiedCompactionSelectionV2;
+use crate::durable_v2::durable::ClaimOperationClockV3;
+use crate::durable_v2::durable::CompactionClaimReconciliationSummaryV1;
+use crate::durable_v2::durable::CompactionOutboxClaimRequestV3;
 use crate::durable_v2::durable::DurableCompactionError;
+use crate::durable_v2::durable::DurableCompactionOutboxClaimV2;
 use crate::durable_v2::durable::DurableCompactionOutboxEventV1;
 use crate::durable_v2::durable::PublicationFenceV2;
 use crate::durable_v2::durable::validate_text_identity;
@@ -170,6 +194,7 @@ impl MemoryCheckpointCoordinatorV2 {
             .execute(&mut *schema)
             .await
             .map_err(sql_error)?;
+        admission_recovery::migrate(&mut schema).await?;
         schema.commit().await.map_err(sql_error)?;
         // Verify the whole signed chain before changing the durable owner or manifest.
         let inner = CoreCoordinator::open_with_manifest_chain(
@@ -403,6 +428,208 @@ impl MemoryCheckpointCoordinatorV2 {
         Ok(Some(selection))
     }
 
+    /// Start an explicitly clock-bound read without exposing the payload.
+    ///
+    /// Source-owner I/O happens after this transaction is released. Admission
+    /// repair is deferred until the final, validated transaction.
+    pub async fn prepare_current_source_use<'a>(
+        &self,
+        scope_id: &str,
+        purpose_id: &str,
+        authority_clock: &'a dyn AuthorityClock,
+    ) -> Result<Option<CurrentSourceUsePreparationV1<'a>>, CurrentSourceValidatedRecoveryErrorV1>
+    {
+        let mut clock = RecoveryClockV1::new(authority_clock);
+        clock.sample_seconds()?;
+        self.inner.verify_integrity().await?;
+        let mut transaction = self
+            .metadata
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .map_err(sql_error)?;
+        let now = clock.sample_seconds()?;
+        verify_publication_fence(
+            &mut transaction,
+            self.owner_id(),
+            &self.publication_fence(now),
+        )
+        .await
+        .map_err(CompactionCoordinatorErrorV2::from)?;
+        let Some(selection) = self
+            .inner
+            .select_verified_checkpoint_tx(&mut transaction, scope_id, purpose_id, &mut clock)
+            .await?
+        else {
+            // The read is still checked after the SELECT wait. No payload or
+            // source-owner receipt is fabricated for an empty selection.
+            let now = clock.sample_seconds()?;
+            verify_publication_fence(
+                &mut transaction,
+                self.owner_id(),
+                &self.publication_fence(now),
+            )
+            .await
+            .map_err(CompactionCoordinatorErrorV2::from)?;
+            transaction.commit().await.map_err(sql_error)?;
+            clock.sample_seconds()?;
+            return Ok(None);
+        };
+        let head = current_checkpoint_head_tx(&mut transaction, &selection).await?;
+        let lease_expires_at = self.current_lease_expiry_tx(&mut transaction).await?;
+        self.validate_source_selection_at(&selection, lease_expires_at, clock.sample_seconds()?)?;
+        transaction.commit().await.map_err(sql_error)?;
+        let now = clock.sample_seconds()?;
+        self.validate_source_selection_at(&selection, lease_expires_at, now)?;
+        let binding = current_source_binding(&selection, self.lease_epoch);
+        binding.validate()?;
+        Ok(Some(CurrentSourceUsePreparationV1 {
+            selection,
+            binding,
+            active_head: head,
+            fence: self.publication_fence(now),
+            clock,
+        }))
+    }
+
+    /// Complete the same preparation after source-owner and caller-authority
+    /// waits. The exact active head may be newer than a selected fallback, but
+    /// neither may change during this one source-use validation.
+    pub async fn finish_current_source_use(
+        &self,
+        mut prepared: CurrentSourceUsePreparationV1<'_>,
+        receipt: CurrentSourceUseReceiptV1,
+    ) -> Result<CurrentSourceValidatedSelectionV1, CurrentSourceValidatedRecoveryErrorV1> {
+        let now = prepared.clock.sample_seconds()?;
+        if prepared.binding.owner_id != self.owner_id()
+            || !same_fence_identity(&prepared.fence, &self.publication_fence(now))
+        {
+            return Err(CurrentSourceUseErrorV1::Stale.into());
+        }
+        receipt.validate_for(&prepared.binding, now)?;
+        let mut transaction = self
+            .metadata
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .map_err(sql_error)?;
+        let now = prepared.clock.sample_seconds()?;
+        verify_publication_fence(
+            &mut transaction,
+            self.owner_id(),
+            &self.publication_fence(now),
+        )
+        .await
+        .map_err(CompactionCoordinatorErrorV2::from)?;
+        let selection = self
+            .inner
+            .select_verified_checkpoint_tx(
+                &mut transaction,
+                &prepared.binding.scope_id,
+                &prepared.binding.purpose_id,
+                &mut prepared.clock,
+            )
+            .await?
+            .ok_or(CurrentSourceUseErrorV1::Stale)?;
+        let head = current_checkpoint_head_tx(&mut transaction, &selection).await?;
+        let binding = current_source_binding(&selection, self.lease_epoch);
+        if !same_selection(&prepared.selection, &selection)
+            || head != prepared.active_head
+            || binding != prepared.binding
+        {
+            return Err(CurrentSourceUseErrorV1::Stale.into());
+        }
+        let lease_expires_at = self.current_lease_expiry_tx(&mut transaction).await?;
+        let now = prepared.clock.sample_seconds()?;
+        self.validate_source_selection_at(&selection, lease_expires_at, now)?;
+        receipt.validate_for(&binding, now)?;
+        reconcile_admission_tx(&mut transaction, self.owner_id(), &selection, now).await?;
+        // SQL completion and COMMIT can both wait. These are fresh observations
+        // from the original clock, never historical acceptance timestamps.
+        let now = prepared.clock.sample_seconds()?;
+        self.validate_source_selection_at(&selection, lease_expires_at, now)?;
+        receipt.validate_for(&binding, now)?;
+        transaction.commit().await.map_err(sql_error)?;
+        let now = prepared.clock.sample_seconds()?;
+        self.validate_source_selection_at(&selection, lease_expires_at, now)?;
+        receipt.validate_for(&binding, now)?;
+        Ok(CurrentSourceValidatedSelectionV1 {
+            selection,
+            binding,
+            receipt,
+        })
+    }
+
+    pub async fn recover_current_checkpoint_validated(
+        &self,
+        scope_id: &str,
+        purpose_id: &str,
+        authority_clock: &dyn AuthorityClock,
+        validator: &dyn CurrentSourceUseValidatorV1,
+    ) -> Result<Option<CurrentSourceValidatedSelectionV1>, CurrentSourceValidatedRecoveryErrorV1>
+    {
+        let Some(mut prepared) = self
+            .prepare_current_source_use(scope_id, purpose_id, authority_clock)
+            .await?
+        else {
+            return Ok(None);
+        };
+        let now = prepared.validation_time_unix_seconds()?;
+        let receipt = validator
+            .validate_current_use(prepared.binding(), now)
+            .await?;
+        prepared.validate_receipt(&receipt)?;
+        self.finish_current_source_use(prepared, receipt)
+            .await
+            .map(Some)
+    }
+
+    async fn current_lease_expiry_tx(
+        &self,
+        connection: &mut SqliteConnection,
+    ) -> Result<u64, CompactionCoordinatorErrorV2> {
+        let expires: i64 = sqlx::query_scalar(
+            "SELECT lease_expires_at_unix_seconds FROM compaction_owner_fence_v2
+             WHERE owner_id = ? AND root_key_digest = ?
+               AND lease_token_digest = ? AND lease_epoch = ?",
+        )
+        .bind(self.owner_id())
+        .bind(self.root_key_digest.to_string())
+        .bind(self.lease_token_digest.to_string())
+        .bind(to_i64(self.lease_epoch, "lease epoch")?)
+        .fetch_optional(&mut *connection)
+        .await
+        .map_err(sql_error)?
+        .ok_or_else(|| fenced("source-use recovery lost its exact owner lease"))?;
+        u64::try_from(expires).map_err(|_| corrupt("owner lease expiry is negative"))
+    }
+
+    fn validate_source_selection_at(
+        &self,
+        selection: &VerifiedCompactionSelectionV2,
+        lease_expires_at: u64,
+        now: u64,
+    ) -> Result<(), CompactionCoordinatorErrorV2> {
+        if now >= lease_expires_at {
+            return Err(fenced("source-use recovery reached the owner lease expiry"));
+        }
+        self.inner.validate_recovered_selection_at(selection, now)
+    }
+
+    pub(super) async fn query_operation_with_clock(
+        &self,
+        idempotency_key: &str,
+        clock: &mut ClaimOperationClockV3<'_>,
+    ) -> Result<CompactionOperationStatusV1, CompactionCoordinatorErrorV2> {
+        admission_query::query_operation(self, idempotency_key, clock).await
+    }
+
+    pub(super) async fn reconcile_admissions_bounded_with_clock(
+        &self,
+        limit: u32,
+        clock: &mut ClaimOperationClockV3<'_>,
+    ) -> Result<CompactionAdmissionReconciliationSummaryV1, CompactionCoordinatorErrorV2> {
+        admission_recovery::reconcile_admissions(self, limit, clock).await
+    }
+
     pub async fn revoke_checkpoint(
         &self,
         checkpoint_digest: Digest32,
@@ -449,6 +676,42 @@ impl MemoryCheckpointCoordinatorV2 {
         .await?;
         connection.commit().await.map_err(sql_error)?;
         Ok(())
+    }
+
+    pub(super) async fn claim_next_outbox_for_worker_with_clock(
+        &self,
+        request: CompactionOutboxClaimRequestV3<'_>,
+        clock: &mut ClaimOperationClockV3<'_>,
+    ) -> Result<Option<DurableCompactionOutboxClaimV2>, CompactionCoordinatorErrorV2> {
+        let now = clock.sample_seconds()?;
+        self.verify_fence(now).await?;
+        self.inner
+            .claim_next_outbox_for_worker_with_clock(request, self.publication_fence(now), clock)
+            .await
+    }
+
+    pub(super) async fn complete_outbox_claim_with_clock(
+        &self,
+        claim: &DurableCompactionOutboxClaimV2,
+        clock: &mut ClaimOperationClockV3<'_>,
+    ) -> Result<(), CompactionCoordinatorErrorV2> {
+        let now = clock.sample_seconds()?;
+        self.verify_fence(now).await?;
+        self.inner
+            .complete_outbox_claim_with_clock(claim, self.publication_fence(now), clock)
+            .await
+    }
+
+    pub(super) async fn reconcile_claims_bounded_with_clock(
+        &self,
+        limit: u32,
+        clock: &mut ClaimOperationClockV3<'_>,
+    ) -> Result<CompactionClaimReconciliationSummaryV1, CompactionCoordinatorErrorV2> {
+        let now = clock.sample_seconds()?;
+        self.verify_fence(now).await?;
+        self.inner
+            .reconcile_claims_bounded_with_clock(limit, self.publication_fence(now), clock)
+            .await
     }
 
     pub async fn claim_next_outbox(
@@ -1031,6 +1294,115 @@ async fn reconcile_admission(
         return Err(corrupt("unknown publication admission state"));
     }
     transaction.commit().await.map_err(sql_error)?;
+    Ok(())
+}
+
+async fn current_checkpoint_head_tx(
+    connection: &mut SqliteConnection,
+    selection: &VerifiedCompactionSelectionV2,
+) -> Result<CurrentCheckpointHeadV1, CompactionCoordinatorErrorV2> {
+    let row = sqlx::query(
+        "SELECT generation, checkpoint_digest, publication_digest
+         FROM active_compaction_checkpoint
+         WHERE owner_id = ? AND scope_id = ? AND purpose_id = ?",
+    )
+    .bind(selection.owner_id())
+    .bind(selection.scope_id())
+    .bind(selection.purpose_id())
+    .fetch_optional(&mut *connection)
+    .await
+    .map_err(sql_error)?
+    .ok_or_else(|| corrupt("selected checkpoint has no durable active head"))?;
+    let generation: i64 = row.try_get("generation").map_err(sql_error)?;
+    if generation <= 0 {
+        return Err(corrupt("active checkpoint generation is not positive"));
+    }
+    Ok(CurrentCheckpointHeadV1 {
+        generation,
+        checkpoint_digest: row.try_get("checkpoint_digest").map_err(sql_error)?,
+        publication_digest: row.try_get("publication_digest").map_err(sql_error)?,
+    })
+}
+
+async fn reconcile_admission_tx(
+    connection: &mut SqliteConnection,
+    owner_id: &str,
+    selection: &VerifiedCompactionSelectionV2,
+    now: u64,
+) -> Result<(), CompactionCoordinatorErrorV2> {
+    // An admission's cached state does not prove a commit. The same owner and
+    // idempotency key must reach this exact candidate and checkpoint.
+    let row = sqlx::query(
+        "SELECT a.idempotency_key, a.request_digest, a.archive_digest,
+                a.root_key_digest, a.manifest_digest,
+                a.publication_digest, a.state, a.committed_at_unix_seconds,
+                c.candidate_digest,
+                p.publication_digest AS checkpoint_publication_digest
+         FROM compaction_publication_admissions_v2 AS a
+         JOIN compaction_candidates AS c
+           ON c.owner_id = a.owner_id AND c.idempotency_key = a.idempotency_key
+         JOIN compaction_checkpoints AS p
+           ON p.owner_id = c.owner_id AND p.candidate_digest = c.candidate_digest
+          AND p.checkpoint_digest = a.checkpoint_digest
+         WHERE a.owner_id = ? AND a.checkpoint_digest = ?",
+    )
+    .bind(owner_id)
+    .bind(selection.checkpoint_digest().to_string())
+    .fetch_optional(&mut *connection)
+    .await
+    .map_err(sql_error)?
+    .ok_or_else(|| corrupt("checkpoint lacks its exact admission-candidate relation"))?;
+    let publication = selection.publication();
+    let expected = [
+        ("request_digest", publication.request_digest()),
+        ("archive_digest", Digest32::of_bytes(publication.archive())),
+        ("root_key_digest", publication.root_key_digest()),
+        ("manifest_digest", publication.registry_digest()),
+        (
+            "candidate_digest",
+            publication.candidate().candidate_digest(),
+        ),
+        (
+            "checkpoint_publication_digest",
+            selection.publication_digest(),
+        ),
+    ];
+    for (field, expected_digest) in expected {
+        let stored: String = row.try_get(field).map_err(sql_error)?;
+        if stored != expected_digest.to_string() {
+            return Err(corrupt(
+                "admission identity differs from the verified checkpoint",
+            ));
+        }
+    }
+    let key: String = row.try_get("idempotency_key").map_err(sql_error)?;
+    let stored: Option<String> = row.try_get("publication_digest").map_err(sql_error)?;
+    let state: String = row.try_get("state").map_err(sql_error)?;
+    let committed_at: Option<i64> = row
+        .try_get("committed_at_unix_seconds")
+        .map_err(sql_error)?;
+    if stored
+        .as_ref()
+        .is_some_and(|value| value != &selection.publication_digest().to_string())
+    {
+        return Err(corrupt(
+            "publication admission digest differs from checkpoint",
+        ));
+    }
+    match state.as_str() {
+        "reserved" => {
+            finalize_publication_tx(
+                connection,
+                owner_id,
+                &key,
+                selection.publication_digest(),
+                now,
+            )
+            .await?;
+        }
+        "committed" if stored.is_some() && committed_at.is_some() => {}
+        _ => return Err(corrupt("publication admission state is inconsistent")),
+    }
     Ok(())
 }
 

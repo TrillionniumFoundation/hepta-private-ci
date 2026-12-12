@@ -32,6 +32,9 @@ pub struct AgentdIntuitionProductInvocationV1 {
     pub profile_qualification_evidence: SignedLearningEvidenceV1,
     pub runtime_evidence: SignedLearningEvidenceV1,
     pub expected_ledger_head: Digest32,
+    /// The ObjectiveStart Generator signs the original Decision payload using
+    /// agentd_intelligence_decision_snapshot_digest_v1(record, request.snapshot.digest()).
+    /// A canonical-only or different RunStart signature is refused, never rewritten.
     pub decision_evidence: Option<SignedLearningEvidenceV1>,
 }
 

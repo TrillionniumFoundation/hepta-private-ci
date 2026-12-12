@@ -1,0 +1,309 @@
+{
+  "actual_host": "ai395",
+  "actual_local_commit": "5ad1bc690403e306b758a89f25f38972491e954b",
+  "base_revision": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+  "completed_commands": [
+    {
+      "argv": [
+        "just",
+        "fmt",
+        "--base",
+        "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+      ],
+      "exit_code": 0,
+      "stage": "V7 original fmt",
+      "wall_seconds": 0.241746268235147
+    },
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex",
+        "--message-format=json-render-diagnostics"
+      ],
+      "exit_code": 0,
+      "stage": "V7 real CLI prerequisite",
+      "wall_seconds": 330.26057862397283
+    },
+    {
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--locked",
+        "--success-output",
+        "final"
+      ],
+      "exit_code": 0,
+      "stage": "V7 original full crate tests",
+      "wall_seconds": 323.6442294418812
+    },
+    {
+      "argv": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-agentd",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "stage": "V8 original fix",
+      "wall_seconds": 201.42833200236782
+    }
+  ],
+  "failures_retained": [
+    "V2 missing real CLI prerequisite: 316 pass/3 fail/6 skipped; three original failures retried once",
+    "V3 CLI build hit tmpfs user quota; zero new tests and copied old JUnit marked stale",
+    "V4 copy OOM confirmed by original system journal",
+    "V5 copy refused capacity; zero new copy or engineering",
+    "V6 copy refused changed own partial directory; no copy or engineering",
+    "V7 original full tests exited zero but wrapper used wrong JUnit location",
+    "V8 original fix exited zero but changed two unrelated baseline files; full tracked diff gate refused success",
+    "V9 exact restoration refused before writing because Git100644 was incorrectly used as actualPOSIX0644",
+    "V10 frozen auditor failed protected-row shape comparison; original failure kept and V10B provenance fields separately checked"
+  ],
+  "final_full_tracked_diff_sha256": "e5ef184e60785cc19b4b7e99cc515dc0bcf72dc54ba60409613213e682a56caf",
+  "github_actions_pass_claim": false,
+  "independent_saved_evidence_audit": {
+    "internal_wall_seconds": 1.4382941330004542,
+    "original_frozen_audit_failure_retained": {
+      "bytes": 376,
+      "path": "native24_adapter_review/ci/ai395_formal_v10_result/INDEPENDENT_RESTORED_COMPLETION_AUDIT_V10.json",
+      "sha256": "115f2761c6edd76d89b5cfbe3c6814200721602ba6a688ef87feb11bd6c94bbe"
+    },
+    "process_monotonic_wall_seconds": 1.5389813130022958,
+    "result": {
+      "bytes": 7068,
+      "path": "native24_adapter_review/ci/ai395_formal_v10_result/INDEPENDENT_RESTORED_COMPLETION_AUDIT_V10B.json",
+      "sha256": "843b130cb8c950bab3ec26689b03b93928d816b9d5f03a9d0dc1e63e96833774"
+    },
+    "source": {
+      "bytes": 68372,
+      "path": "native24_adapter_review/ci/audit_agentd_ai395_restored_completion_v10b.py",
+      "sha256": "0ec5d22140e205c1a194d91b259d906886aa5ac4da0687eb89abe650a99436e4"
+    },
+    "timing_disclosure": "V10B metadata-only correction reviewed after reading V10 saved output; not represented as a pre-result freeze"
+  },
+  "new_science_training_claim": false,
+  "observed_final_source_modes": [
+    {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qq/pft-native24-agentd-fdb818f4-v1/source/codex-rs/hepta-agentd/src/cell_split_owner_tests.rs",
+      "sha256": "8e6a4ce07ceb2d487b0376d2c6fba91d70dea14a63715d4f6ace4126f3f6cb4c",
+      "size": 27347,
+      "version": "66306:65203772:27347:1796887746941273074:1796887746988696090"
+    },
+    {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qq/pft-native24-agentd-fdb818f4-v1/source/codex-rs/hepta-agentd/src/cognitive_context.rs",
+      "sha256": "b558d5aca7fad33cd1b7adaa97df23fd4df90efcb8a2f0ecb797216a0a3730e3",
+      "size": 19049,
+      "version": "66306:65201458:19049:1796887747002959996:1796887747004695672"
+    }
+  ],
+  "open_boundaries": [
+    "main has no native24 process composition or real typed producer callsite",
+    "production source owner grants/recovered live owner and independent selector inputs not supplied by research fixtures",
+    "two-owner numerical source generation does not by itself grant production training/source use/adoption",
+    "cross-host atomic revocation and Native24 Chain adoption not demonstrated"
+  ],
+  "ordinary_main_startup_connected": false,
+  "original_artifacts": [
+    {
+      "bytes": 15713943,
+      "path": "native24_adapter_review/ci/ai395_formal_v7_result/AI395_EVIDENCE_V7.zip",
+      "sha256": "f8ef8c2dbdac32a58faff31fea6683a598a2b231c0cfe6d2e08dc899e0f30f71"
+    },
+    {
+      "bytes": 264298,
+      "path": "native24_adapter_review/ci/ai395_formal_v8_result/AI395_EVIDENCE_V8.zip",
+      "sha256": "71d130945f6d63fc2b76b98a7ce9f87750dced07dd6acbb9d0406a194ac83417"
+    },
+    {
+      "bytes": 91181,
+      "path": "native24_adapter_review/ci/ai395_formal_v9_result/AI395_EVIDENCE_V9.zip",
+      "sha256": "01a42eb1f90a7374560aaf2d81750234cf491b27481be7783793cc458dc593db"
+    },
+    {
+      "bytes": 197113,
+      "path": "native24_adapter_review/ci/ai395_formal_v10_result/AI395_EVIDENCE_V10.zip",
+      "sha256": "d0c54111d76392b199b239aa4dfcf7241517ec2022c50e0f208e7c1bb2e44d19"
+    }
+  ],
+  "original_published_commit": "b99c3e6ba7eeb40144f1bbf1761e57d417408b8b",
+  "original_published_tree": "baff25678286e2fa3e1ef7c9427fc94ebf24affa",
+  "original_tests": {
+    "command_exit_code": 0,
+    "errors": 0,
+    "failed": 0,
+    "job_id": "1a25e902ec9-10ced-1580",
+    "junit_sha256": "5a7e10106f195f8aae62117636aed83821753505ead5cf4c2a2bb82b67947401",
+    "junit_uuid": "9d6369cd-c727-4fdf-a819-04c93c82336f",
+    "new_native_calls_scope": "only the four added tests; derived five contexts times two native cells for one unretried returned prediction; not a whole-suite hardware counter",
+    "new_native_upper_calls_exact": 10,
+    "original_wrapper_status": "failed at wrong original JUnit path after test command exited zero",
+    "passed": 319,
+    "required_new_tests": [
+      "native24_research_bootstrap_rejects_wrong_scope_and_workspace",
+      "native24_research_cold_load_and_real_memory_revocation_destroy_the_resident",
+      "native24_research_scope_payload_and_signed_selection_fail_closed",
+      "native24_unpublished_input_is_bounded_and_missing_authority_never_returns_a_model"
+    ],
+    "retry_cases": [],
+    "retry_log_lines": [],
+    "skipped_in_nextest_summary": 6,
+    "total_executed": 319,
+    "xml_testcase_skipped": 0
+  },
+  "production_adoption": false,
+  "real_runtime_binary": {
+    "bytes": 563732072,
+    "elf_magic_checked": true,
+    "package": "codex-cli",
+    "package_id": "path+file:///home/qq/pft-native24-agentd-fdb818f4-v1/source/codex-rs/cli#codex-cli@0.0.0",
+    "path": "/home/qq/pft-native24-agentd-fdb818f4-v1/work_v4/target/debug/codex",
+    "sha256": "26fbcfceff56c836b65442c8981b13052c2586d0cf923b37d51ea1a923ba9596",
+    "source_path": "/home/qq/pft-native24-agentd-fdb818f4-v1/source/codex-rs/cli/src/main.rs",
+    "target": "codex",
+    "target_directory": "/home/qq/pft-native24-agentd-fdb818f4-v1/work_v4/target"
+  },
+  "reproduction_helper": {
+    "candidate": {
+      "bytes": 38019,
+      "path": "native24_adapter_review/ci/run_agentd_ci_prerequisite_v6.py",
+      "sha256": "feb18cf51774b1169e380656e94b6759f0efecbf085afe70fada9c7ba95de3d7"
+    },
+    "executed_as_a_single_full_ci_run": false,
+    "rules": "same original test selection/retry/timeout; real CLI source binding; correct Nextest store; only two exact known whole-file lint rewrites may be restored while preserving actual pre-fix POSIX mode; final entire tracked diff must equal post-test diff",
+    "validation_scope": "original recipes actually executed in the retained stages; shared exact-restoration guard independently checked in bounded saved-byte cases; complete new CI helper remains a reviewed reproduction candidate"
+  },
+  "schema": "native24-agentd-actual-ai395-combined-validation-v1",
+  "single_original_run_pass_claim": false,
+  "source_files": [
+    {
+      "bytes": 13549,
+      "path": "codex-rs/hepta-agentd/src/hcsn_native24_model.rs",
+      "sha256": "8b270994208cbb5c7b0b7e2cb9b1e2c38adcaad082def4118551d9f8f6ad7021"
+    },
+    {
+      "bytes": 19386,
+      "path": "codex-rs/hepta-agentd/src/hcsn_native24_research_test_support.rs",
+      "sha256": "916713b1e1da538b985d09746457f4e3491818a0fe32ca9a86fd85030dae2ac7"
+    },
+    {
+      "bytes": 11538,
+      "path": "codex-rs/hepta-agentd/src/hcsn_native24_research_tests.rs",
+      "sha256": "2a4eea364c6dca127c6f4405b2ae2dbdbef7436d85a7116981ce2884e2296556"
+    },
+    {
+      "bytes": 5136,
+      "path": "codex-rs/hepta-agentd/src/hcsn_native24_runtime_tests.rs",
+      "sha256": "3c0e5a55a559f6512a7ea8f29d15a3dfe3141195d981fc438de3c287ea786d34"
+    },
+    {
+      "bytes": 16430,
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "sha256": "97dd0854e343a5f63fe8f7cc101a5c74ca2995eeb87b5148563fabb9a8c5dd74"
+    },
+    {
+      "bytes": 21686,
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+      "sha256": "798e6706c746eefac0c43e2305b9348bbd4af0e1f22f786cdcb73de967c543f8"
+    },
+    {
+      "bytes": 2455,
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_native24_runtime.rs",
+      "sha256": "ce4f5279503e7d406feaa3af5cff5ef519172469f576119fc2fd70f7008a555a"
+    },
+    {
+      "bytes": 21284,
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "sha256": "c1423fd22f9b07226450a8f985aba732df5b807977702c8452ab64708c1792d8"
+    },
+    {
+      "bytes": 10830,
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "sha256": "682a02cc281f5601af6e4a267628933e1cc28699b562e868e3fd32ea57a5af83"
+    },
+    {
+      "bytes": 3152,
+      "path": "codex-rs/hepta-neuron/examples/native24_cyclic_cold.rs",
+      "sha256": "5b9cf882ac2662b9210928a93b3a67e99fe18e2200f5bb5380aeeba750b30e4f"
+    },
+    {
+      "bytes": 8184,
+      "path": "codex-rs/hepta-neuron/src/hcsn_native24_cyclic.rs",
+      "sha256": "a62d20c2e8e08792a40c1f444158f4f0af06361afc5195cd4f0d41f954721012"
+    },
+    {
+      "bytes": 5290,
+      "path": "codex-rs/hepta-neuron/src/hcsn_native24_cyclic_tests.rs",
+      "sha256": "10e90ec985faf55aaa191479d90fb8c3d643d49af53a0b563244a40cc75c3d1f"
+    },
+    {
+      "bytes": 13653,
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "sha256": "63b854bf18d640632e882c622e33c5f4b1a37941a5fb069390467698f981e910"
+    }
+  ],
+  "source_restoration": {
+    "all_12_protected_files_unchanged": true,
+    "all_13_candidate_sources_unchanged": true,
+    "confirmed_exit_code": 0,
+    "job_id": "1a25edafdd5-10ced-1c95",
+    "mutations": [
+      {
+        "bytes": 27347,
+        "from_sha256": "c04ad627bc6b1b6f2673a04ad6723433d4363b55ad1a1abbd8aca252e2e79451",
+        "path": "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs",
+        "to_sha256": "8e6a4ce07ceb2d487b0376d2c6fba91d70dea14a63715d4f6ace4126f3f6cb4c"
+      },
+      {
+        "bytes": 19049,
+        "from_sha256": "a5ef3ac5d831945ac893dd10a40f8b1dfe3b4f1983ae1cd62c24f969fada7172",
+        "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+        "to_sha256": "b558d5aca7fad33cd1b7adaa97df23fd4df90efcb8a2f0ecb797216a0a3730e3"
+      }
+    ],
+    "new_fmt_build_test_fix_native_calls": 0,
+    "original_junit_and_real_elf_unchanged": true,
+    "owner_uid_gid": [
+      1000,
+      1000
+    ],
+    "permissions_preserved_octal": "0600",
+    "wall_seconds": 7.328461606055498
+  },
+  "startup_gap_report": {
+    "bytes": 10170,
+    "path": "native24_adapter_review/NATIVE24_NONTEST_STARTUP_GAP.zh-CN.md",
+    "sha256": "584c888fb99e52f87f45bfac8679b693e866e985068a2119a7d5d37cc02c0401"
+  },
+  "status": "combined engineering evidence verified for exact original tested source",
+  "tested_full_tracked_diff_sha256": "e5ef184e60785cc19b4b7e99cc515dc0bcf72dc54ba60409613213e682a56caf"
+}

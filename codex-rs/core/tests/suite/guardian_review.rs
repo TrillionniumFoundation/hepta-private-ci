@@ -41,6 +41,7 @@ use codex_protocol::protocol::SandboxPolicy;
 use codex_protocol::protocol::ThreadSettingsOverrides;
 use codex_protocol::protocol::ThreadSource;
 use codex_protocol::protocol::TurnAbortReason;
+use codex_protocol::protocol::TurnEnvironmentSelections;
 use codex_protocol::user_input::UserInput;
 use core_test_support::fs_wait;
 use core_test_support::responses::assert_parent_turn;
@@ -667,9 +668,9 @@ async fn guardian_session_is_reused_for_consecutive_tool_reviews_without_prewarm
     let test = builder.build_with_auto_env(&server).await?;
 
     let secret_file = test.config.cwd.join("guardian-secret.txt");
-    let guardian_output_file = test.cwd.path().join("guardian-write.txt");
-    let first_output_file = test.cwd.path().join("guardian-first.txt");
-    let second_output_file = test.cwd.path().join("guardian-second.txt");
+    let guardian_output_file = test.config.cwd.join("guardian-write.txt");
+    let first_output_file = test.config.cwd.join("guardian-first.txt");
+    let second_output_file = test.config.cwd.join("guardian-second.txt");
     let first_command = format!("printf first > {}", first_output_file.display());
     let second_command = format!("printf second > {}", second_output_file.display());
     let first_tool_args = json!({
@@ -758,7 +759,10 @@ async fn guardian_session_is_reused_for_consecutive_tool_reviews_without_prewarm
         ],
     )
     .await;
-    let mut parent_environments = local_selections(test.config.cwd.clone());
+    let mut parent_environments = TurnEnvironmentSelections::new(
+        test.config.cwd.clone(),
+        vec![test.executor_environment().selection().clone()],
+    );
     let parent_environment_config = EnvironmentConfig {
         allow_login_shell: test.config.permissions.allow_login_shell,
         permission_profile: PermissionProfileSnapshot::legacy(
@@ -773,7 +777,7 @@ async fn guardian_session_is_reused_for_consecutive_tool_reviews_without_prewarm
     parent_environments
         .environments
         .first_mut()
-        .expect("local environment selection")
+        .expect("selected executor environment")
         .config = EnvironmentConfigState::Ready(parent_environment_config);
 
     test.codex
@@ -817,12 +821,54 @@ async fn guardian_session_is_reused_for_consecutive_tool_reviews_without_prewarm
         .as_str()
         .expect("second Guardian review should have a thread id");
     assert_eq!(first_guardian_thread_id, second_guardian_thread_id);
-    assert!(
-        !guardian_output_file.exists(),
-        "Guardian wrote a local file"
+    assert_eq!(
+        test.fs()
+            .get_metadata(
+                &test.workspace_path_uri("guardian-write.txt")?,
+                Default::default(),
+                /*sandbox*/ None,
+            )
+            .await
+            .expect_err("Guardian wrote an executor file")
+            .kind(),
+        std::io::ErrorKind::NotFound
     );
-    assert_eq!(fs::read_to_string(first_output_file)?, "first");
-    assert_eq!(fs::read_to_string(second_output_file)?, "second");
+    assert_eq!(
+        test.fs()
+            .read_file_text(
+                &test.workspace_path_uri("guardian-first.txt")?,
+                Default::default(),
+                /*sandbox*/ None,
+            )
+            .await
+            .with_context(|| {
+                format!(
+                    "read first parent marker in {:?} (command path {:?}); approved tool output: {:?}",
+                    test.executor_environment().selection().cwd,
+                    first_output_file,
+                    responses.function_call_output_text("exec-call-first"),
+                )
+            })?,
+        "first"
+    );
+    assert_eq!(
+        test.fs()
+            .read_file_text(
+                &test.workspace_path_uri("guardian-second.txt")?,
+                Default::default(),
+                /*sandbox*/ None,
+            )
+            .await
+            .with_context(|| {
+                format!(
+                    "read second parent marker in {:?} (command path {:?}); approved tool output: {:?}",
+                    test.executor_environment().selection().cwd,
+                    second_output_file,
+                    responses.function_call_output_text("exec-call-second"),
+                )
+            })?,
+        "second"
+    );
     assert_eq!(
         *lifecycle_recorder
             .call_ids

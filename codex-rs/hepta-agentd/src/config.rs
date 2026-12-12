@@ -8,6 +8,7 @@ use codex_hepta_contracts::AgentId;
 use codex_hepta_fleet::AgentLifecycle;
 use codex_hepta_fleet::FleetRegistry;
 use codex_hepta_fleet::ResourceBudget;
+use codex_hepta_memory::MemoryFederationHostProfile;
 use codex_hepta_paths::HeptaAgentLayout;
 use codex_hepta_paths::HeptaFleetRoot;
 
@@ -87,6 +88,7 @@ pub struct AgentdConfig {
     production_operations: Option<crate::AgentdProductionOperationRuntimeConfig>,
     production_writer_host: Option<std::sync::Arc<crate::AgentdProductionWriterHost>>,
     cognitive_retrieval_mode: CognitiveRetrievalMode,
+    memory_federation_host_profile: MemoryFederationHostProfile,
     cognitive_retrieval_context: Option<std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
     cognitive_retrieval_learning: Option<std::sync::Arc<crate::CognitiveRetrievalLearningSink>>,
     plasticity_bootstrap: Option<crate::PlasticityRuntimeBootstrapV1>,
@@ -212,6 +214,7 @@ impl AgentdConfig {
             production_operations: None,
             production_writer_host: None,
             cognitive_retrieval_mode: CognitiveRetrievalMode::Compatibility,
+            memory_federation_host_profile: MemoryFederationHostProfile::default(),
             cognitive_retrieval_context: None,
             cognitive_retrieval_learning: None,
             plasticity_bootstrap: None,
@@ -588,6 +591,20 @@ impl AgentdConfig {
         &self,
     ) -> Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>> {
         self.objective_input_owner.clone()
+    }
+
+    /// Select the validated host limits before the daemon composes federation.
+    /// Request payloads cannot replace this process-owned profile.
+    pub fn with_memory_federation_host_profile(
+        mut self,
+        profile: MemoryFederationHostProfile,
+    ) -> Self {
+        self.memory_federation_host_profile = profile;
+        self
+    }
+
+    pub const fn memory_federation_host_profile(&self) -> MemoryFederationHostProfile {
+        self.memory_federation_host_profile
     }
 
     pub fn identity(&self) -> &AgentdIdentity {

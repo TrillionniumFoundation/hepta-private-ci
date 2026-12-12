@@ -22,9 +22,13 @@ use super::codec;
 use super::codec::HEADER_BYTES;
 use super::codec::Header;
 
+#[cfg(windows)]
+#[path = "planner_store_windows.rs"]
+mod windows;
+
 pub(super) struct StoreFiles {
     pub root: PathBuf,
-    pub active: File,
+    active: Option<File>,
     pub header: Header,
     _lock: File,
 }
@@ -75,7 +79,7 @@ impl StoreFiles {
         }
         Ok(Self {
             root: root.to_path_buf(),
-            active,
+            active: Some(active),
             header,
             _lock: lock,
         })
@@ -144,7 +148,7 @@ impl StoreFiles {
         additional: usize,
         new_segment: bool,
     ) -> Result<(), PlannerStoreError> {
-        let mut total = self.active.metadata()?.len();
+        let mut total = self.active_len()?;
         let mut count = usize::from(new_segment);
         for entry in fs::read_dir(self.root.join("segments"))? {
             let entry = entry?;
@@ -172,10 +176,16 @@ impl StoreFiles {
         Ok(())
     }
 
+    pub fn active_len(&self) -> Result<u64, PlannerStoreError> {
+        let active = self.active.as_ref().ok_or(PlannerStoreError::Poisoned)?;
+        Ok(active.metadata()?.len())
+    }
+
     pub fn append_and_sync(&mut self, frame: &[u8]) -> Result<(), PlannerStoreError> {
-        self.active.seek(SeekFrom::End(0))?;
-        self.active.write_all(frame)?;
-        self.active.sync_all()?;
+        let active = self.active.as_mut().ok_or(PlannerStoreError::Poisoned)?;
+        active.seek(SeekFrom::End(0))?;
+        active.write_all(frame)?;
+        active.sync_all()?;
         Ok(())
     }
 
@@ -196,10 +206,9 @@ impl StoreFiles {
         let path = self.root.join("segments").join(format!("{digest}.orphan"));
         self.check_capacity(options, tail.len(), !path.exists())?;
         atomic_create(&path, tail)?;
-        self.active
-            .set_len(u64::try_from(end).map_err(|_| PlannerStoreError::LimitExceeded)?)?;
-        self.active.sync_all()?;
-        #[cfg(unix)]
+        let active = self.active.as_ref().ok_or(PlannerStoreError::Poisoned)?;
+        active.set_len(u64::try_from(end).map_err(|_| PlannerStoreError::LimitExceeded)?)?;
+        active.sync_all()?;
         sync_directory(&self.root)?;
         Ok(Some(digest))
     }
@@ -230,9 +239,15 @@ impl StoreFiles {
     }
 
     pub fn replace_active(&mut self, bytes: &[u8]) -> Result<(), PlannerStoreError> {
-        atomic_replace(&self.root.join("active.hcp"), bytes)?;
-        self.active = open_options().open(self.root.join("active.hcp"))?;
-        self.header = Header::decode(bytes)?;
+        let header = Header::decode(bytes)?;
+        let path = self.root.join("active.hcp");
+        // Windows cannot replace an open destination with MoveFileExW. Keep
+        // the writer lock while closing the old file and opening the new one.
+        // A publication or reopen failure leaves this store unusable until reopened.
+        drop(self.active.take());
+        atomic_replace(&path, bytes)?;
+        self.active = Some(open_options().open(path)?);
+        self.header = header;
         Ok(())
     }
 }
@@ -252,6 +267,12 @@ pub(super) fn read_bounded(path: &Path, maximum: u64) -> Result<Vec<u8>, Planner
     Ok(bytes)
 }
 
+#[cfg(windows)]
+pub(super) fn private_dir(path: &Path) -> Result<(), PlannerStoreError> {
+    windows::private_dir(path)
+}
+
+#[cfg(not(windows))]
 pub(super) fn private_dir(path: &Path) -> Result<(), PlannerStoreError> {
     if !path.exists() {
         fs::create_dir_all(path)?;
@@ -260,7 +281,6 @@ pub(super) fn private_dir(path: &Path) -> Result<(), PlannerStoreError> {
             use std::os::unix::fs::PermissionsExt;
             fs::set_permissions(path, fs::Permissions::from_mode(0o700))?;
         }
-        #[cfg(unix)]
         if let Some(parent) = path.parent() {
             sync_directory(parent)?;
         }
@@ -321,6 +341,9 @@ fn atomic_replace(path: &Path, bytes: &[u8]) -> Result<(), PlannerStoreError> {
     if temporary.exists() {
         fs::remove_file(&temporary)?;
     }
+    #[cfg(windows)]
+    let mut file = windows::create_staging(&temporary)?;
+    #[cfg(not(windows))]
     let mut file = open_options().create_new(true).open(&temporary)?;
     file.write_all(bytes)?;
     file.sync_all()?;
@@ -337,15 +360,25 @@ fn publish_replacement(temporary: &Path, path: &Path) -> Result<(), PlannerStore
     Ok(())
 }
 
-#[cfg(unix)]
 fn sync_directory(path: &Path) -> Result<(), PlannerStoreError> {
-    File::open(path)?.sync_all()?;
+    #[cfg(windows)]
+    windows::sync_directory(path)?;
+    #[cfg(not(windows))]
+    {
+        let directory = File::open(path)?;
+        if !directory.metadata()?.is_dir() {
+            return Err(PlannerStoreError::Corrupt);
+        }
+        directory.sync_all()?;
+    }
     Ok(())
 }
 
 #[cfg(windows)]
 fn publish_replacement(temporary: &Path, path: &Path) -> Result<(), PlannerStoreError> {
-    codex_utils_path::replace_synced_file(temporary, path)?;
+    let parent = path.parent().ok_or(PlannerStoreError::Corrupt)?;
+    windows::replace(temporary, path)?;
+    sync_directory(parent)?;
     Ok(())
 }
 
@@ -357,3 +390,7 @@ fn publish_replacement(_temporary: &Path, _path: &Path) -> Result<(), PlannerSto
     )
     .into())
 }
+
+#[cfg(test)]
+#[path = "planner_store_fs_tests.rs"]
+mod tests;

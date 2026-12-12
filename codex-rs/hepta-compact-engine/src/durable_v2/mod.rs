@@ -16,6 +16,7 @@ mod operational_error;
 mod publication;
 #[allow(clippy::too_many_arguments)]
 mod qualified;
+mod source_use;
 mod trust;
 mod trust_registry;
 
@@ -30,9 +31,15 @@ pub use coordinator::CompactionReopenMetricsV2;
 pub use coordinator::VerifiedCompactionSelectionV2;
 // Read-only receipts and fenced outbox claims are safe to expose. Raw bundle,
 // trust-set and store construction remain unreachable outside this crate.
+pub use durable::CompactionClaimReconciliationSummaryV1;
+pub use durable::CompactionOutboxClaimRequestV3;
 pub use durable::DurableCompactionDisposition;
 pub use durable::DurableCompactionError;
+pub use durable::DurableCompactionOutboxClaimV2;
 pub use durable::DurableCompactionOutboxEventV1;
+pub use fenced_coordinator::CompactionAdmissionReconciliationSummaryV1;
+pub use fenced_coordinator::CompactionOperationStatusV1;
+pub use fenced_coordinator::CompactionRecoveryStartupSummaryV1;
 pub use fenced_coordinator::MEMORY_CHECKPOINT_COORDINATOR_CALLER_V2;
 pub use fenced_coordinator::MemoryCheckpointCoordinatorV2;
 pub use operational_error::CompactionErrorClassV1;
@@ -55,6 +62,9 @@ pub use qualified::MAX_QUALIFIED_COMPACTION_TOKENS;
 pub use qualified::QualifiedCompactionCandidateV2;
 pub use qualified::QualifiedCompactionError;
 pub use qualified::TokenizationReceiptV1;
+pub use source_use::CurrentSourceUsePreparationV1;
+pub use source_use::CurrentSourceValidatedRecoveryErrorV1;
+pub use source_use::CurrentSourceValidatedSelectionV1;
 pub use trust::COMPACTION_TRUST_SCHEMA_VERSION;
 pub use trust::CompactionTrustRoleV1;
 pub use trust::QualifiedCandidateBuildRequestV1;

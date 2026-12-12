@@ -71,12 +71,19 @@ jobs:
         working-directory: codex-rs
         run: cargo fmt --all -- --check
 
+      - name: Install pinned ordinary Rust test tools
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.43.0,nextest@0.9.111
+
       - name: Verify Rust Lane B owners
         working-directory: codex-rs
         shell: bash
         run: |
           set -euo pipefail
           cargo test -p codex-hepta-supervisor --lib
+          cargo build --locked -p codex-hepta-supervisor --features qualification,production-authority --bin hepta-supervisor-production-caller
+          just test --locked -p codex-hepta-supervisor --features qualification,production-authority --lib --test authority_distribution --test production_caller --test qualification_256 --retries 0
           cargo test -p codex-hepta-agentd --lib
           cargo test -p codex-hepta-fleet --bin hepta-fleet-leased
           cargo test -p codex-hepta-infer-core --bin hepta-infer-control
