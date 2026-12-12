@@ -2580,9 +2580,11 @@ async fn managed_network_proxy_decider_survives_full_access_start() -> anyhow::R
         .expect("HTTP proxy URL")
         .parse::<std::net::SocketAddr>()?;
     let mut stream = tokio::net::TcpStream::connect(proxy_addr).await?;
+    // A public literal exercises the same policy decision without relying on
+    // external DNS. The decider denies the request before any upstream dial.
     stream
         .write_all(
-            b"GET http://example.com/ HTTP/1.1\r\nHost: example.com\r\nConnection: close\r\n\r\n",
+            b"GET http://93.184.216.34/ HTTP/1.1\r\nHost: 93.184.216.34\r\nConnection: close\r\n\r\n",
         )
         .await?;
     let mut buffer = [0_u8; 4096];
@@ -13887,6 +13889,7 @@ async fn normal_completion_observer_excludes_start_abort_and_suspend_owners() {
                 None,
                 None,
                 "observed-normal-turn".to_string(),
+                None,
             ));
     }
     assert!(session.pending_admission_fence_completion().is_some());

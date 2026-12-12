@@ -1,0 +1,99 @@
+--- draft_before_final_receipt_binding/run_once.py
++++ run_once.py
+@@ -54,7 +54,7 @@
+     science = Path(p['output']); output = Path(p['owner_output'])
+     need(not science.exists(), 'one attempt scientific output must not exist')
+     output.mkdir(parents=True, exist_ok=False)
+-    before = resource.getrusage(resource.RUSAGE_CHILDREN); child = None
++    before = resource.getrusage(resource.RUSAGE_CHILDREN); child = None; launch_started = None
+     receipt = {'schema': 'hepta.act.explicit-numeric-single-child-owner.v1',
+         'source': p['source_pins']['diagnose.py'], 'protocol_sha256': args.protocol_sha256,
+         'child_creation_attempts': 0, 'confirmed_child_launches': 0,
+@@ -71,6 +71,7 @@
+         need(90-(time.monotonic()-ENTRY_WALL) > 0, 'owner admission wall budget')
+         with (output/'STDOUT.raw').open('xb') as stdout, (output/'STDERR.raw').open('xb') as stderr:
+             receipt['child_creation_attempts'] = 1
++            launch_started = time.monotonic()
+             child = subprocess.Popen([sys.executable, '-B', str(root/'diagnose.py'),
+                 '--protocol', args.protocol, '--protocol-sha256', args.protocol_sha256],
+                 cwd=root, env=env, stdin=subprocess.DEVNULL, stdout=stdout, stderr=stderr,
+@@ -89,6 +90,8 @@
+                 child.wait(timeout=5)
+             except BaseException as error:
+                 receipt['owned_group_cleanup_error'] = {'type': type(error).__name__, 'message': str(error)}
++    child_launch_to_reap_wall = (time.monotonic()-launch_started
++        if launch_started is not None and child is not None and child.poll() is not None else None)
+     checks = {}
+     try:
+         result = load(science/'RESULT.json'); cost = load(science/'CHILD_COMPLETE_COST.json')
+@@ -121,8 +124,13 @@
+         checks['zero_undeclared_methods'] = all(work.get(k) == 0 for k in ('backbone_rows', 'NN_backward', 'optimizer_steps',
+             'parameter_edits', 'evaluated_scale_grid_points', 'new_ACT_outputs_read_before_program_commit',
+             'new_exact_cube_or_norm_recomputations'))
+-        checks['finite_child_cost'] = all(finite(cost.get(k)) for k in ('whole_child_CPU_seconds_before_final_receipt',
++        checks['finite_child_cost'] = (all(finite(cost.get(k)) for k in ('whole_child_CPU_seconds_before_final_receipt',
+             'wall_seconds_since_module_entry_before_final_receipt'))
++            and all(finite(result.get(k)) for k in ('whole_child_CPU_seconds_before_result',
++                'wall_seconds_since_module_entry_before_result'))
++            and bool(result.get('phase_costs')) and all(isinstance(v,dict)
++                and set(v) == {'CPU_seconds','wall_seconds'} and all(finite(n) for n in v.values())
++                for v in result['phase_costs'].values()))
+         checks['scope'] = (result.get('all_six_parameter_words_unchanged') is True
+             and all(result.get(k) is False for k in ('financial_profit_or_NDU', 'original_Torch_profile_inherited',
+                 'original_unknown_cloud_request_replayed', 'formal_deployment_equivalence', 'production_eligible'))
+@@ -153,7 +161,9 @@
+         program = load(science/'PROGRAM_COMMIT.json')
+         checks['sealed_program_before_outputs'] = (program.get('new_head_outputs_read_before_commit') == 0
+             and program.get('protocol_sha256') == args.protocol_sha256 and program.get('source') == p['source_pins']['diagnose.py']
+-            and list(program.get('variants', {})) == sorted(p['variants']))
++            and list(program.get('variants', {})) == sorted(p['variants'])
++            and program.get('profile_sha256') == p['source_pins']['BACKEND_PROFILE.json']['sha256']
++            and program.get('target_authority') == result.get('target_authority'))
+         # JSON canonicalization sorts object keys; ordered scientific variants are
+         # bound separately in the protocol and row-stream order below.
+         checks['all_committed_input_matrices'] = all(pin(science/(name+'.INPUT772.f32le')) == identity for name, identity in program['variants'].items())
+@@ -185,8 +195,27 @@
+             and gate.get('status') == ('PASS' if passed else 'REJECTED_NO_REMAINING126_ROWS')
+             and set(gate['raw_and_compact']) == {'RAW','COMPACT'}
+             and set(gate['pointwise_activation_condition']) == set(p['variants'][:2]))
+-        checks['matrix_rounding_branch'] = ((result.get('hypothetical_W1_rounding') == pin(science/'HYPOTHETICAL_W1_ROUNDING_PRIVATE.json'))
+-            if passed else result.get('hypothetical_W1_rounding') is None and not (science/'HYPOTHETICAL_W1_ROUNDING_PRIVATE.json').exists())
++        checks['constant_decision_controls_bound'] = (load(science/'CONSTANT_DECISION_CONTROLS.json') == result.get('constant_decision_controls')
++            and set(result['constant_decision_controls']) == {'ALWAYS_ACT','ALWAYS_ESCALATE'})
++        if passed:
++            matrix_path = science/'HYPOTHETICAL_W1_ROUNDING_PRIVATE.json'
++            need(result.get('hypothetical_W1_rounding') == pin(matrix_path), 'whole hypothetical matrix report SHA')
++            matrix = load(matrix_path)
++            need(set(matrix) == {'RAW','COMPACT'}, 'both fixed hypothetical gains')
++            for label,item in matrix.items():
++                gain = program['scale_certificates'][label]['k']
++                need(item.get('gain_k') == gain and item.get('actual_parameter_assignments') == 0
++                    and item.get('possible_effective_coordinates') == 256*768
++                    and item.get('floating_graphwise_equivalence_claimed') is False, 'hypothetical domain and gain')
++                for bits in (16,32):
++                    fmt = item['F%d_hypothetical_W1' % bits]
++                    need(fmt.get('format') == 'F%d' % bits and fmt.get('k') == gain
++                        and fmt.get('coordinates') == 256*768
++                        and fmt.get('independent_host_conversion_checks') == 256*768, 'complete hypothetical format audit')
++            checks['matrix_rounding_branch'] = True
++        else:
++            checks['matrix_rounding_branch'] = (result.get('hypothetical_W1_rounding') is None
++                and not (science/'HYPOTHETICAL_W1_ROUNDING_PRIVATE.json').exists())
+         receipt.update(science_status=status, counts=work, control_gate_passed=passed,
+             result=pin(science/'RESULT.json'), child_complete_cost=pin(science/'CHILD_COMPLETE_COST.json'))
+     except BaseException as error:
+@@ -217,11 +246,13 @@
+     child_cpu = after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime
+     owner_cpu = own.ru_utime+own.ru_stime; wall = time.monotonic()-ENTRY_WALL
+     checks['complete_budget'] = (all(finite(v) for v in (child_cpu,owner_cpu,wall))
+-        and child_cpu <= 30 and child_cpu+owner_cpu <= 40 and wall <= 90)
++        and child_cpu <= 30 and child_cpu+owner_cpu <= 40 and wall <= 90
++        and finite(child_launch_to_reap_wall) and child_launch_to_reap_wall <= 60)
+     receipt.update(status='COMPLETE_WITHIN_BUDGET' if all(checks.values()) else 'FAILED_INCOMPLETE_OR_OVER_BUDGET_RETAINED',
+         checks=checks, complete_waited_child_CPU_seconds=child_cpu, full_owner_CPU_seconds=owner_cpu,
+         combined_CPU_seconds=child_cpu+owner_cpu, wall_seconds_since_module_entry=wall,
+         child_reaped=reaped, child_exit_code=child.returncode if child else None,
++        direct_child_launch_to_reap_wall_seconds=child_launch_to_reap_wall,
+         costs_partial_if_child_not_reaped=not reaped,
+         cost_scope='Whole direct waited child plus all owner CPU and wall through archive/hash validation. Final small receipt serialization/readback/print/exit excluded. No asynchronous postchild watchdog;90wall is an acceptance gate. Only this Popen process group is cleaned, at most5wall; no procfs/subreaper/arbitrary-descendant claim.')
+     final = (json.dumps(receipt,sort_keys=True,indent=2,allow_nan=False)+'\n').encode()

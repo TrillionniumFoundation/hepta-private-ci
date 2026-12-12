@@ -1,0 +1,19 @@
+id,blocker,status,evidence,remaining_acceptance,source_path
+B01,主线内容身份与相关历史线审计,限定范围已闭合,"11,653个文件对象全匹配；任务相关系列深入核对",全历史分支逐行正确性不在已完成声明内,evidence/repository_audit_summary.json
+B02,原HX与再生通道属于同一生成元,保守域的全策略最优性已闭合,固定完整HX现金流；matched K下的QVI、全策略loss恒等式、正性与统一tail界已证明,一般回收域、重新定价金融均衡与任意时变控制仍需各自理论,notes/hx_matched_reset_global_optimality.md
+B03,原价格贴边相消和固定V几何误差,预定数值域已闭合,v4 138 case/1242参数比较通过，保留旧失败与17个真负值,扩展输入域须新的精度与成本验证；当前为标量高精度参考,evidence/hx_price_gradient_v4_summary.json
+B04,HX停止边界全局可行域,充分族数学与有限F64入口已闭合；全可行域开放,v1保留7.91%物化偏差；新v2族4721门、46实际旧内核调用通过，显式保留最大3.60e9边界族位移,旧checkpoint等价迁移、全部金融shape梯度、F32/GPU与更大全可行域,math/hx_admissible_map_v2/README_RESULTS.md
+B05,HX单cell完整参数与活动导数,正margin常系数范围已闭合,21标量模式与42活动点通过；九金融参数及a/tau/input/K语义明确,跨阈值初始原子、非平稳episode内控制和多层任务训练尚未实现,math/hx_regenerative_cell/FINDINGS.zh-CN.md
+B06,仅价值或仅静态b的可辨识性,数学机制、局部接口及有限全局相位资格已闭合,局部2934门；全局60案例/1797数值/955表示/368语义门及384保存FD独立核验；跨相位反馈已证明,全部金融参数链、非平稳控制、全局Torch及任务训练；极小正成本仍有相对逆误差,math/hx_global_cost_phase/FINDINGS.zh-CN.md
+B07,连续不应期的全出生历史导数,固定半线范围已闭合,28输入的五方向与80位oracle吻合；保留漏birth负控,可学习离散FIFO和任意时变域需要相容插值及连续极限,math/finite_renewal/THEORY.md
+B08,移动双壁的六物理参数flux导数,规定边界范围已闭合,Colab19/19；完整再生、独立谱/像核、JVP/adjoint检查,同一闭环模型的读出、控制器与全部物理参数链仍需集成,learnable_dynamics/THEORY.md
+B09,反射模型的六物理参数读出链,解析读出范围已闭合,v2 8991/8991，原27失败保留；age/release/ALE完整,反射population轨迹和age质量本身的全参数切向仍待实现,evidence/reflected_channel_parameter_jvp_v2_summary.json
+B10,任意零延迟正反馈都全局正则,一般命题已有反例,旧分支有集中发放反例；正延迟与有界反馈有相应局部/有限时域结果,选择满足已证条件的模型；不能继续沿用已被反例否定的全称断言,notes/hcsn_model_composition_review.md
+B11,任意初态的有限矩精确闭合,一般命题已有反例,不同分布可共享有限矩却产生不同未来发放流,发展带误差界的谱/相位型/密度压缩，而非声称一般精确低维闭合,notes/hcsn_model_composition_review.md
+B12,公平同目标CE分类头质量,18格及原生回归已完成,18格全收敛；40候选/19校准/22panel独立核验；同lambda全argmax相同,质量来自冻结旧PenPhase特征；不归给尚未用于该任务的新cell,evidence/ce_quality_v3_independent_audit.json
+B13,解析头求解速度是否可复现,固定48次配对范围已闭合,全48收敛且同各自原F64/F32；24对CPU B/A GM1.12004628,共享CPU和小固定头；隐藏参数/总训练时间仍须同质量比较,evidence/PAIRED_SCIENTIFIC_SUMMARY_SANITIZED.json
+B14,全网络与编码器任务收益,开放,已有真实音频、边界网络、原生推理及负/正实验；部分强基线更优,同一完整模型上做机制消融、现代强基线及到达相同质量的时间曲线,notes/HCSN_VARIABLE_PROJECTION_NEXT_STEP.md
+B15,所有可训练参数免BP,给定内部目标的有限联合编辑已执行；一般任务开放,12 QP/24实际固定点/1332门；控制器与两项gains一起求解；最坏目标误差占窗口47.49%保留,有效且可实现的内部目标、设计空间/条件数、在线retention和同质量总训练时间,math/hx_direct_gain_edit/FINDINGS.zh-CN.md
+B16,全模态大模型与规模/能耗优势,开放,有stem/encoder/runtime接口及小型多模态实验资产,预训练、跨模态生成、检索/记忆、规模规律和同设备能耗验证,REPRODUCE.md
+B17,新数学内核的生产集成,原型BP集成已闭合；生产集成开放,真实26参数Torch两层网络：816全Jacobian比较、96独立block比较和9918不变量通过；固定物理参数,全物理参数和时变population集成、矢量化/GPU、Rust物化、任务回归及性能验收,math/hx_boundary_network/FINDINGS.zh-CN.md
+B18,有限阈值是否意味着持续发放,漂移分类与参数条件已证明,nu>0有限次；nu=0无限次但零长期率；nu<0正率，长期率临界导数发散,选定所需漂移与消息；有限时间C1不自动适用于长期率或时变生成元,notes/hcsn_long_run_activity.md

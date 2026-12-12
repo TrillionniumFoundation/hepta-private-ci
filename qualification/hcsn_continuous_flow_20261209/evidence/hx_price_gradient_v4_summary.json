@@ -1,0 +1,187 @@
+{
+  "protocol": "create-only v4; unchanged original84 plus fixed54",
+  "oracle": "80-digit original closed resolvent, exact binary64 input points, mpmath.diff",
+  "summary": {
+    "total_cases": 138,
+    "parameter_comparisons": 1242,
+    "main_cases": 66,
+    "positive_stress_cases": 56,
+    "stopping_cases": 16,
+    "passed_cases": 138,
+    "max_main_normalized_price_error": 9.35156424875774e-12,
+    "max_main_normalized_parameter_error": 1.6982787602715836e-09,
+    "max_positive_stress_price_relative_error": 5.139544451062446e-14,
+    "max_positive_stress_parameter_relative_error": 1.2242531401967608e-12,
+    "max_positive_stress_input_relative_error": 5.1188770446948345e-14,
+    "original_stress_v3_max_price_relative_error": 0.9236317967836958,
+    "original_stress_v4_max_price_relative_error": 3.798636208865451e-15,
+    "original_stress_v3_max_parameter_relative_error": 0.38695053869438223,
+    "original_stress_v4_max_parameter_relative_error": 4.014210951635177e-15,
+    "boundary_and_nine_gradient_max_normalized_error": 4.203990713600059e-80,
+    "negative_continuation_cases": 17,
+    "true_negative_values_preserved": true,
+    "correctness_wall_seconds": 11.14061524600038
+  },
+  "timing": {
+    "v3_warm_full84_seconds": [
+      0.08512219899967022,
+      0.078667864000181,
+      0.07701847699991049
+    ],
+    "v4_warm_full84_seconds": [
+      0.0994073390002086,
+      0.10317283199992744,
+      0.10622929700002715
+    ],
+    "v4_cold_boundary_seconds": [
+      {
+        "maturity": 0.02,
+        "liquidity": 0.01,
+        "repetition": 0,
+        "seconds": 0.005829155999890645
+      },
+      {
+        "maturity": 0.02,
+        "liquidity": 0.01,
+        "repetition": 1,
+        "seconds": 0.006309462999979587
+      },
+      {
+        "maturity": 0.02,
+        "liquidity": 0.01,
+        "repetition": 2,
+        "seconds": 0.006165842999962479
+      },
+      {
+        "maturity": 0.2,
+        "liquidity": 0.01,
+        "repetition": 0,
+        "seconds": 0.005642079000153899
+      },
+      {
+        "maturity": 0.2,
+        "liquidity": 0.01,
+        "repetition": 1,
+        "seconds": 0.006782910000310949
+      },
+      {
+        "maturity": 0.2,
+        "liquidity": 0.01,
+        "repetition": 2,
+        "seconds": 0.0061652680001316185
+      },
+      {
+        "maturity": 1.0,
+        "liquidity": 0.01,
+        "repetition": 0,
+        "seconds": 0.007403338999665721
+      },
+      {
+        "maturity": 1.0,
+        "liquidity": 0.01,
+        "repetition": 1,
+        "seconds": 0.007459666999693582
+      },
+      {
+        "maturity": 1.0,
+        "liquidity": 0.01,
+        "repetition": 2,
+        "seconds": 0.007028343999991193
+      },
+      {
+        "maturity": 2.0,
+        "liquidity": 0.02,
+        "repetition": 0,
+        "seconds": 0.006521392999729869
+      },
+      {
+        "maturity": 2.0,
+        "liquidity": 0.02,
+        "repetition": 1,
+        "seconds": 0.006442149000122299
+      },
+      {
+        "maturity": 2.0,
+        "liquidity": 0.02,
+        "repetition": 2,
+        "seconds": 0.006427498999983072
+      },
+      {
+        "maturity": 10.0,
+        "liquidity": 0.01,
+        "repetition": 0,
+        "seconds": 0.006618127999900025
+      },
+      {
+        "maturity": 10.0,
+        "liquidity": 0.01,
+        "repetition": 1,
+        "seconds": 0.007104986000285862
+      },
+      {
+        "maturity": 10.0,
+        "liquidity": 0.01,
+        "repetition": 2,
+        "seconds": 0.006287170000177866
+      },
+      {
+        "maturity": 0.02,
+        "liquidity": 0.2,
+        "repetition": 0,
+        "seconds": 0.007265590999850247
+      },
+      {
+        "maturity": 0.02,
+        "liquidity": 0.2,
+        "repetition": 1,
+        "seconds": 0.06164414000022589
+      },
+      {
+        "maturity": 0.02,
+        "liquidity": 0.2,
+        "repetition": 2,
+        "seconds": 0.01335003800022605
+      }
+    ],
+    "v3_warm_full84_median_seconds": 0.078667864000181,
+    "v3_warm_full84_min_seconds": 0.07701847699991049,
+    "v4_warm_full84_median_seconds": 0.10317283199992744,
+    "v4_warm_full84_min_seconds": 0.0994073390002086,
+    "v4_cold_boundary_median_seconds": 0.006569760499814947,
+    "v4_cold_boundary_min_seconds": 0.005642079000153899,
+    "cache_after_timing": {
+      "hits": 0,
+      "misses": 1,
+      "maxsize": 128,
+      "currsize": 1
+    }
+  },
+  "source_sha256": {
+    "HX_PRICE_GRADIENT_V4_PROTOCOL.md": "baf3f5d49db80f250a820ed51a1ad88281fc08d2a5f42eb13aa008caa2739bb6",
+    "hx_fixed_v_conditioning_v4.md": "75b7cac3005b8adc7c47d5b2caa99b0082157db5f1f7027781bd36c463a37d55",
+    "hx_price_gradient_v4.py": "cca0113e1b31c6842fb0cada2b4e913cb300713021a3051d546495e180b632f6",
+    "qualify_hx_price_gradient_v4.py": "62e90a9800b5c1966423eed95f82d606e0b04b5cb5599c8910ab276580748625",
+    "qualify_hx_price_gradient_v3_exact_binary.py": "e76da9694a6ed846f247e824f5b17d918a65581fcd0c3ca2ef4c2315e46961b1"
+  },
+  "frozen_v3_source_sha256": {
+    "HX_PRICE_GRADIENT_V3_PROTOCOL.md": "fcf134a0fd5f634c3900cbf02fde6ba2ea746f16effd0e1e246f5643a7a9bdd6",
+    "hx_price_gradient_v3.py": "574c70882f45d8b5adaeb5edc0367754c00e867887b08bebb08512145618bc98",
+    "qualify_hx_price_gradient_v3.py": "2a6473d950663ad66eb5d7847c88f13569100d1b9e8d28772dcccfb09f6fcb93",
+    "hx_exact_reference.py": "076a03c558e1667c4ac68c3f2675b4d14bb056ac01610316018195963664ae18",
+    "verify_hx_stabilization.py": "e668a50514b10bee3cb44fc0c2acc7902c24eeaa20b8bb055958284f51398234"
+  },
+  "frozen_v3_result_sha256": "1546e5a10627384e70e3e4d815185c0e2bb2e16f7d2db2fc989723c820f204d7",
+  "frozen_v3_unchanged": true,
+  "environment": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "mpmath": "1.3.0"
+  },
+  "total_wall_seconds": 11.884913862000303,
+  "passed": true,
+  "full_result_sha256": "301a1c4e28907b3227abb45e7ff836c0997252c9da5c7e5fb3fb6d2256b833e2",
+  "full_result_bytes": 1538122,
+  "full_arrays_in_delivered_evidence": true
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.native-cell-integration.tooling-source-adoption.v1",
+  "original_tested_source": "9fecc1e6185534c283fba5dc2e1bdc097132eb38",
+  "original_run": 46553802027,
+  "original_linux_job": 142323662739,
+  "original_linux_counts": {
+    "passed": 690,
+    "skipped": 6,
+    "correct_skills_extension_package": false
+  },
+  "original_tools_all_exit_zero": true,
+  "posttool_changes_from_original_ci": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs",
+      "sha256": "c04ad627bc6b1b6f2673a04ad6723433d4363b55ad1a1abbd8aca252e2e79451",
+      "scope": "remove two redundant clones after their final use"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+      "sha256": "ce74de0b6c2e875e8ee3b40a707cff645c2cb023d3fc06128eb37e3dd656583a",
+      "scope": "collapse nested capacity and let-if guards; same eviction behavior"
+    }
+  ],
+  "runner_correction_source": "290e36f680bf0d90245f1a8f77af051a8106bd34",
+  "runner_controls": {
+    "job": "1a22f57b1cf-4d5a-358",
+    "passed": 5,
+    "native_package_tests_run": false
+  },
+  "prior_test_results_transferred_to_new_source": false,
+  "qualification": "This distinct combined head must execute the corrected five original packages before it is called qualified. No manual tests ran after fix/fmt in the original epoch."
+}

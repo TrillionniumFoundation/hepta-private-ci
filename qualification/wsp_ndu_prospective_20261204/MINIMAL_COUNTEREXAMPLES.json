@@ -1,0 +1,743 @@
+{
+  "result_sha256": "d5b45df4388a19b663b3848953a258f62718a5d26b7749f52f44843e5acad910",
+  "schema": "hepta.prospective-counterexamples.v1",
+  "selection_rule": "Recorded strictly negative context minimizing upper endpoint for v2-joint in each world/law. Not a globally shortest/minimum-state counterexample proof.",
+  "witnesses": [
+    {
+      "actions": {
+        "belief_only": 5,
+        "joint": 5,
+        "original": 5,
+        "v2": 2
+      },
+      "cost_raw": 1138166333,
+      "delta": {
+        "display": [
+          -0.08797610837208585,
+          -0.08797610836585357
+        ],
+        "hi": "-15327599814259520658017837618513237597145/174224571863520493293247799005065324265472",
+        "lo": "-61310399261381353807880380416382105800171/696898287454081973172991196020261297061888"
+      },
+      "explanatory_trace": {
+        "cost_raw": 1138166333,
+        "new_action": 2,
+        "old_action": 5,
+        "shared_action_trace": [],
+        "state": 23,
+        "state_value": {
+          "broken": false,
+          "budget": 1,
+          "charges": 0.265,
+          "elapsed": 1.0,
+          "history": [
+            {
+              "observation": 1,
+              "observation_tick": 2,
+              "reliability": 0.65,
+              "source_tick": 0
+            },
+            {
+              "observation": 1,
+              "observation_tick": 3,
+              "reliability": 0.85,
+              "source_tick": 2
+            }
+          ],
+          "last_reliability": 0.85,
+          "last_symbol": 1,
+          "pending": null,
+          "submitted": null,
+          "terminal": false,
+          "tick": 3
+        },
+        "status": "ACTION_DIVERGENCE"
+      },
+      "joint_minus_belief": {
+        "display": [
+          0.0,
+          0.0
+        ],
+        "hi": "0",
+        "lo": "0"
+      },
+      "joint_scores": [
+        0.0,
+        -1.0165950443982672,
+        0.42870917281875104,
+        0.15385752902588323,
+        -0.42873642821094293,
+        0.42873642821094293
+      ],
+      "joint_scores_f64_le_hex": "0000000000000000a9754f2af943f0bfa31c3099f86fdb3fc86bb47f9ab1c33f404571ea6a70dbbf404571ea6a70db3f",
+      "law": "stored_native",
+      "legal_prefix": [
+        {
+          "action": 2,
+          "child": 2,
+          "cost_raw": 0,
+          "fee_raw": 542239621,
+          "new_cost_raw": 542239621,
+          "state": 0
+        },
+        {
+          "action": 1,
+          "child": 7,
+          "cost_raw": 542239621,
+          "fee_raw": 53687091,
+          "new_cost_raw": 595926712,
+          "state": 2
+        },
+        {
+          "action": 2,
+          "child": 23,
+          "cost_raw": 595926712,
+          "fee_raw": 542239621,
+          "new_cost_raw": 1138166333,
+          "state": 7
+        }
+      ],
+      "new_action": 2,
+      "old_action": 5,
+      "old_terminal_over_read_margin": 2.725539219189388e-05,
+      "read_score_shift": 0.015392536500377474,
+      "root_context_reachable": {
+        "belief_only": false,
+        "joint": false,
+        "original": false,
+        "v2": false
+      },
+      "root_state_reachable": {
+        "belief_only": false,
+        "joint": false,
+        "original": false,
+        "v2": false
+      },
+      "state": 23,
+      "state_sha256": "7170988e1e9d53bce15718fea5e6473dda96389fd24b9f1e7ce7aa59d98d2baf",
+      "state_value": {
+        "broken": false,
+        "budget": 1,
+        "charges": 0.265,
+        "elapsed": 1.0,
+        "history": [
+          {
+            "observation": 1,
+            "observation_tick": 2,
+            "reliability": 0.65,
+            "source_tick": 0
+          },
+          {
+            "observation": 1,
+            "observation_tick": 3,
+            "reliability": 0.85,
+            "source_tick": 2
+          }
+        ],
+        "last_reliability": 0.85,
+        "last_symbol": 1,
+        "pending": null,
+        "submitted": null,
+        "terminal": false,
+        "tick": 3
+      },
+      "terminal_score_unchanged": true,
+      "v2_scores": [
+        0.0,
+        -0.7962703335055977,
+        0.4441017093191285,
+        0.4605988910819797,
+        -0.42873642821094293,
+        0.42873642821094293
+      ],
+      "v2_scores_f64_le_hex": "00000000000000004dcf25ec0b7be9bf0ee56793296cdc3f8e5771c5737add3f404571ea6a70dbbf404571ea6a70db3f",
+      "values": {
+        "belief_only": {
+          "display": [
+            0.15198904116096523,
+            0.1519890411638122
+          ],
+          "hi": "5879791237164904736845855/38685626227668133590597632",
+          "lo": "5879791237054767601977835/38685626227668133590597632"
+        },
+        "joint": {
+          "display": [
+            0.15198904116096523,
+            0.1519890411638122
+          ],
+          "hi": "5879791237164904736845855/38685626227668133590597632",
+          "lo": "5879791237054767601977835/38685626227668133590597632"
+        },
+        "original": {
+          "display": [
+            0.15198904116096523,
+            0.1519890411638122
+          ],
+          "hi": "5879791237164904736845855/38685626227668133590597632",
+          "lo": "5879791237054767601977835/38685626227668133590597632"
+        },
+        "v2": {
+          "display": [
+            0.06401293279172635,
+            0.06401293279511165
+          ],
+          "hi": "11152625809956638426985067727216687359015/174224571863520493293247799005065324265472",
+          "lo": "44610503237467336770336316703132001776149/696898287454081973172991196020261297061888"
+        }
+      },
+      "world": 0
+    },
+    {
+      "actions": {
+        "belief_only": 5,
+        "joint": 5,
+        "original": 5,
+        "v2": 2
+      },
+      "cost_raw": 1138166333,
+      "delta": {
+        "display": [
+          -0.09241343022503301,
+          -0.09241343022503264
+        ],
+        "hi": "-32201380630791269975352255527127699852183/348449143727040986586495598010130648530944",
+        "lo": "-32201380630791402073588077170632175173707/348449143727040986586495598010130648530944"
+      },
+      "explanatory_trace": {
+        "cost_raw": 1138166333,
+        "new_action": 2,
+        "old_action": 5,
+        "shared_action_trace": [],
+        "state": 23,
+        "state_value": {
+          "broken": false,
+          "budget": 1,
+          "charges": 0.265,
+          "elapsed": 1.0,
+          "history": [
+            {
+              "observation": 1,
+              "observation_tick": 2,
+              "reliability": 0.65,
+              "source_tick": 0
+            },
+            {
+              "observation": 1,
+              "observation_tick": 3,
+              "reliability": 0.85,
+              "source_tick": 2
+            }
+          ],
+          "last_reliability": 0.85,
+          "last_symbol": 1,
+          "pending": null,
+          "submitted": null,
+          "terminal": false,
+          "tick": 3
+        },
+        "status": "ACTION_DIVERGENCE"
+      },
+      "joint_minus_belief": {
+        "display": [
+          0.0,
+          0.0
+        ],
+        "hi": "0",
+        "lo": "0"
+      },
+      "joint_scores": [
+        0.0,
+        -1.0165950443982672,
+        0.42870917281875104,
+        0.15385752902588323,
+        -0.42873642821094293,
+        0.42873642821094293
+      ],
+      "joint_scores_f64_le_hex": "0000000000000000a9754f2af943f0bfa31c3099f86fdb3fc86bb47f9ab1c33f404571ea6a70dbbf404571ea6a70db3f",
+      "law": "normalized_CTMC_fitted_decoder",
+      "legal_prefix": [
+        {
+          "action": 2,
+          "child": 2,
+          "cost_raw": 0,
+          "fee_raw": 542239621,
+          "new_cost_raw": 542239621,
+          "state": 0
+        },
+        {
+          "action": 1,
+          "child": 7,
+          "cost_raw": 542239621,
+          "fee_raw": 53687091,
+          "new_cost_raw": 595926712,
+          "state": 2
+        },
+        {
+          "action": 2,
+          "child": 23,
+          "cost_raw": 595926712,
+          "fee_raw": 542239621,
+          "new_cost_raw": 1138166333,
+          "state": 7
+        }
+      ],
+      "new_action": 2,
+      "old_action": 5,
+      "old_terminal_over_read_margin": 2.725539219189388e-05,
+      "read_score_shift": 0.015392536500377474,
+      "root_context_reachable": {
+        "belief_only": false,
+        "joint": false,
+        "original": false,
+        "v2": false
+      },
+      "root_state_reachable": {
+        "belief_only": false,
+        "joint": false,
+        "original": false,
+        "v2": false
+      },
+      "state": 23,
+      "state_sha256": "7170988e1e9d53bce15718fea5e6473dda96389fd24b9f1e7ce7aa59d98d2baf",
+      "state_value": {
+        "broken": false,
+        "budget": 1,
+        "charges": 0.265,
+        "elapsed": 1.0,
+        "history": [
+          {
+            "observation": 1,
+            "observation_tick": 2,
+            "reliability": 0.65,
+            "source_tick": 0
+          },
+          {
+            "observation": 1,
+            "observation_tick": 3,
+            "reliability": 0.85,
+            "source_tick": 2
+          }
+        ],
+        "last_reliability": 0.85,
+        "last_symbol": 1,
+        "pending": null,
+        "submitted": null,
+        "terminal": false,
+        "tick": 3
+      },
+      "terminal_score_unchanged": true,
+      "v2_scores": [
+        0.0,
+        -0.7962703335055977,
+        0.4441017093191285,
+        0.4605988910819797,
+        -0.42873642821094293,
+        0.42873642821094293
+      ],
+      "v2_scores_f64_le_hex": "00000000000000004dcf25ec0b7be9bf0ee56793296cdc3f8e5771c5737add3f404571ea6a70dbbf404571ea6a70db3f",
+      "values": {
+        "belief_only": {
+          "display": [
+            0.21009284053592525,
+            0.21009284053592545
+          ],
+          "hi": "8127573102081895842748015/38685626227668133590597632",
+          "lo": "2031893275520472097744939/9671406556917033397649408"
+        },
+        "joint": {
+          "display": [
+            0.21009284053592525,
+            0.21009284053592545
+          ],
+          "hi": "8127573102081895842748015/38685626227668133590597632",
+          "lo": "2031893275520472097744939/9671406556917033397649408"
+        },
+        "original": {
+          "display": [
+            0.21009284053592525,
+            0.21009284053592545
+          ],
+          "hi": "8127573102081895842748015/38685626227668133590597632",
+          "lo": "2031893275520472097744939/9671406556917033397649408"
+        },
+        "v2": {
+          "display": [
+            0.11767941031089242,
+            0.11767941031089262
+          ],
+          "hi": "41005289757133647634849725687783195505769/348449143727040986586495598010130648530944",
+          "lo": "41005289757133582656175413011658171957173/348449143727040986586495598010130648530944"
+        }
+      },
+      "world": 0
+    },
+    {
+      "actions": {
+        "belief_only": 4,
+        "joint": 4,
+        "original": 4,
+        "v2": 2
+      },
+      "cost_raw": 944892805,
+      "delta": {
+        "display": [
+          -0.1275973793823156,
+          -0.12759737937803145
+        ],
+        "hi": "-9872369052496990061473929/77371252455336267181195264",
+        "lo": "-9872369052828460046658917/77371252455336267181195264"
+      },
+      "explanatory_trace": {
+        "cost_raw": 944892805,
+        "new_action": 2,
+        "old_action": 4,
+        "shared_action_trace": [],
+        "state": 18,
+        "state_value": {
+          "broken": false,
+          "budget": 1,
+          "charges": 0.22,
+          "elapsed": 0.75,
+          "history": [
+            {
+              "observation": 0,
+              "observation_tick": 2,
+              "reliability": 0.55,
+              "source_tick": 0
+            },
+            {
+              "observation": 0,
+              "observation_tick": 3,
+              "reliability": 0.55,
+              "source_tick": 2
+            }
+          ],
+          "last_reliability": 0.55,
+          "last_symbol": -1,
+          "pending": null,
+          "submitted": null,
+          "terminal": false,
+          "tick": 3
+        },
+        "status": "ACTION_DIVERGENCE"
+      },
+      "joint_minus_belief": {
+        "display": [
+          0.0,
+          0.0
+        ],
+        "hi": "0",
+        "lo": "0"
+      },
+      "joint_scores": [
+        0.0,
+        -0.8110343868121179,
+        0.42401106218357193,
+        -0.5965276719335758,
+        0.4267415943402664,
+        -0.4267415943402664
+      ],
+      "joint_scores_f64_le_hex": "00000000000000004243e962fef3e9bf5b1f4e4bff22db3fa3a34333c116e3bfac32e2f9bb4fdb3fac32e2f9bb4fdbbf",
+      "law": "stored_native",
+      "legal_prefix": [
+        {
+          "action": 2,
+          "child": 2,
+          "cost_raw": 0,
+          "fee_raw": 85899346,
+          "new_cost_raw": 85899346,
+          "state": 0
+        },
+        {
+          "action": 1,
+          "child": 6,
+          "cost_raw": 85899346,
+          "fee_raw": 42949673,
+          "new_cost_raw": 128849019,
+          "state": 2
+        },
+        {
+          "action": 2,
+          "child": 18,
+          "cost_raw": 128849019,
+          "fee_raw": 816043786,
+          "new_cost_raw": 944892805,
+          "state": 6
+        }
+      ],
+      "new_action": 2,
+      "old_action": 4,
+      "old_terminal_over_read_margin": 0.002730532156694443,
+      "read_score_shift": 0.04304526750001636,
+      "root_context_reachable": {
+        "belief_only": false,
+        "joint": false,
+        "original": false,
+        "v2": false
+      },
+      "root_state_reachable": {
+        "belief_only": false,
+        "joint": false,
+        "original": false,
+        "v2": false
+      },
+      "state": 18,
+      "state_sha256": "456b708e6efe855fa203507fdae5b4db6c2d58422c6c3676752e282c487f2c1b",
+      "state_value": {
+        "broken": false,
+        "budget": 1,
+        "charges": 0.22,
+        "elapsed": 0.75,
+        "history": [
+          {
+            "observation": 0,
+            "observation_tick": 2,
+            "reliability": 0.55,
+            "source_tick": 0
+          },
+          {
+            "observation": 0,
+            "observation_tick": 3,
+            "reliability": 0.55,
+            "source_tick": 2
+          }
+        ],
+        "last_reliability": 0.55,
+        "last_symbol": -1,
+        "pending": null,
+        "submitted": null,
+        "terminal": false,
+        "tick": 3
+      },
+      "terminal_score_unchanged": true,
+      "v2_scores": [
+        0.0,
+        -0.5548746782307922,
+        0.4670563296835883,
+        -0.4302726876948345,
+        0.4267415943402664,
+        -0.4267415943402664
+      ],
+      "v2_scores_f64_le_hex": "00000000000000001f278c8a88c1e1bf1f5f583b40e4dd3fbab980749689dbbfac32e2f9bb4fdb3fac32e2f9bb4fdbbf",
+      "values": {
+        "belief_only": {
+          "display": [
+            0.19538597561503343,
+            0.1953859756172963
+          ],
+          "hi": "472414301428687729010369/2417851639229258349412352",
+          "lo": "15117257645542928226367721/77371252455336267181195264"
+        },
+        "joint": {
+          "display": [
+            0.19538597561503343,
+            0.1953859756172963
+          ],
+          "hi": "472414301428687729010369/2417851639229258349412352",
+          "lo": "15117257645542928226367721/77371252455336267181195264"
+        },
+        "original": {
+          "display": [
+            0.19538597561503343,
+            0.1953859756172963
+          ],
+          "hi": "472414301428687729010369/2417851639229258349412352",
+          "lo": "15117257645542928226367721/77371252455336267181195264"
+        },
+        "v2": {
+          "display": [
+            0.06778859623498068,
+            0.06778859623700198
+          ],
+          "hi": "163902768532685567652931/2417851639229258349412352",
+          "lo": "5244888592889547281672891/77371252455336267181195264"
+        }
+      },
+      "world": 1
+    },
+    {
+      "actions": {
+        "belief_only": 4,
+        "joint": 4,
+        "original": 4,
+        "v2": 2
+      },
+      "cost_raw": 944892805,
+      "delta": {
+        "display": [
+          -0.1309746705964389,
+          -0.13097467059643872
+        ],
+        "hi": "-10133674303971569045274163/77371252455336267181195264",
+        "lo": "-10133674303971583519313951/77371252455336267181195264"
+      },
+      "explanatory_trace": {
+        "cost_raw": 944892805,
+        "new_action": 2,
+        "old_action": 4,
+        "shared_action_trace": [],
+        "state": 18,
+        "state_value": {
+          "broken": false,
+          "budget": 1,
+          "charges": 0.22,
+          "elapsed": 0.75,
+          "history": [
+            {
+              "observation": 0,
+              "observation_tick": 2,
+              "reliability": 0.55,
+              "source_tick": 0
+            },
+            {
+              "observation": 0,
+              "observation_tick": 3,
+              "reliability": 0.55,
+              "source_tick": 2
+            }
+          ],
+          "last_reliability": 0.55,
+          "last_symbol": -1,
+          "pending": null,
+          "submitted": null,
+          "terminal": false,
+          "tick": 3
+        },
+        "status": "ACTION_DIVERGENCE"
+      },
+      "joint_minus_belief": {
+        "display": [
+          0.0,
+          0.0
+        ],
+        "hi": "0",
+        "lo": "0"
+      },
+      "joint_scores": [
+        0.0,
+        -0.8110343868121179,
+        0.42401106218357193,
+        -0.5965276719335758,
+        0.4267415943402664,
+        -0.4267415943402664
+      ],
+      "joint_scores_f64_le_hex": "00000000000000004243e962fef3e9bf5b1f4e4bff22db3fa3a34333c116e3bfac32e2f9bb4fdb3fac32e2f9bb4fdbbf",
+      "law": "normalized_CTMC_fitted_decoder",
+      "legal_prefix": [
+        {
+          "action": 2,
+          "child": 2,
+          "cost_raw": 0,
+          "fee_raw": 85899346,
+          "new_cost_raw": 85899346,
+          "state": 0
+        },
+        {
+          "action": 1,
+          "child": 6,
+          "cost_raw": 85899346,
+          "fee_raw": 42949673,
+          "new_cost_raw": 128849019,
+          "state": 2
+        },
+        {
+          "action": 2,
+          "child": 18,
+          "cost_raw": 128849019,
+          "fee_raw": 816043786,
+          "new_cost_raw": 944892805,
+          "state": 6
+        }
+      ],
+      "new_action": 2,
+      "old_action": 4,
+      "old_terminal_over_read_margin": 0.002730532156694443,
+      "read_score_shift": 0.04304526750001636,
+      "root_context_reachable": {
+        "belief_only": false,
+        "joint": false,
+        "original": false,
+        "v2": false
+      },
+      "root_state_reachable": {
+        "belief_only": false,
+        "joint": false,
+        "original": false,
+        "v2": false
+      },
+      "state": 18,
+      "state_sha256": "456b708e6efe855fa203507fdae5b4db6c2d58422c6c3676752e282c487f2c1b",
+      "state_value": {
+        "broken": false,
+        "budget": 1,
+        "charges": 0.22,
+        "elapsed": 0.75,
+        "history": [
+          {
+            "observation": 0,
+            "observation_tick": 2,
+            "reliability": 0.55,
+            "source_tick": 0
+          },
+          {
+            "observation": 0,
+            "observation_tick": 3,
+            "reliability": 0.55,
+            "source_tick": 2
+          }
+        ],
+        "last_reliability": 0.55,
+        "last_symbol": -1,
+        "pending": null,
+        "submitted": null,
+        "terminal": false,
+        "tick": 3
+      },
+      "terminal_score_unchanged": true,
+      "v2_scores": [
+        0.0,
+        -0.5548746782307922,
+        0.4670563296835883,
+        -0.4302726876948345,
+        0.4267415943402664,
+        -0.4267415943402664
+      ],
+      "v2_scores_f64_le_hex": "00000000000000001f278c8a88c1e1bf1f5f583b40e4dd3fbab980749689dbbfac32e2f9bb4fdb3fac32e2f9bb4fdbbf",
+      "values": {
+        "belief_only": {
+          "display": [
+            0.22702586175729422,
+            0.22702586175729433
+          ],
+          "hi": "17565275263913890625582761/77371252455336267181195264",
+          "lo": "8782637631956941490270487/38685626227668133590597632"
+        },
+        "joint": {
+          "display": [
+            0.22702586175729422,
+            0.22702586175729433
+          ],
+          "hi": "17565275263913890625582761/77371252455336267181195264",
+          "lo": "8782637631956941490270487/38685626227668133590597632"
+        },
+        "original": {
+          "display": [
+            0.22702586175729422,
+            0.22702586175729433
+          ],
+          "hi": "17565275263913890625582761/77371252455336267181195264",
+          "lo": "8782637631956941490270487/38685626227668133590597632"
+        },
+        "v2": {
+          "display": [
+            0.0960511911608554,
+            0.09605119116085549
+          ],
+          "hi": "7431600959942313935266811/77371252455336267181195264",
+          "lo": "3715800479971153553134405/38685626227668133590597632"
+        }
+      },
+      "world": 1
+    }
+  ]
+}

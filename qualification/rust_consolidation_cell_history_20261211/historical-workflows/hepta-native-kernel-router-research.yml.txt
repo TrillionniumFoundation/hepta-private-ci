@@ -1,0 +1,59 @@
+name: Hepta native training-only kernel router research
+
+on:
+  pull_request:
+    paths:
+      - 'codex-rs/hepta-neuron/examples/digits_kernel_router.rs'
+      - 'codex-rs/hepta-neuron/examples/digits_kernel_router/**'
+      - 'qualification/dense-kernel-router-20261201/**'
+      - '.github/workflows/hepta-native-kernel-router-research.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hepta-kernel-router-research-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  frozen-native-kernel-router:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      CARGO_BUILD_JOBS: "2"
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 8
+          persist-credentials: false
+      - name: Bind exact source and formatting base
+        env:
+          EXPECTED_SOURCE: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE"
+          git cat-file -e 6c268010bb34198b89723f32738c968ea856de3e^{commit}
+          git diff --exit-code
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          components: rustfmt,clippy
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.59.0,nextest@0.9.152
+      - name: Execute frozen native router fits and all interventions
+        run: >-
+          python3 qualification/dense-kernel-router-20261201/run_ci.py
+          --output "$RUNNER_TEMP/hepta-kernel-router-research"
+      - name: Retain every candidate and all execution failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hepta-kernel-router-research-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hepta-kernel-router-research/
+          if-no-files-found: error
+          retention-days: 30

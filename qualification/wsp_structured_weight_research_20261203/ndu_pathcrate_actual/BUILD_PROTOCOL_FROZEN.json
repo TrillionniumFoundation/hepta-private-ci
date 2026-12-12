@@ -1,0 +1,290 @@
+{
+  "budget": {
+    "automatic_retry": false,
+    "child_AS_bytes": 4294967296,
+    "child_CPU_soft_hard": "ceil(remaining combined allowance), +1 hard; per-process, not aggregate live meter",
+    "child_file_size_bytes": 268435456,
+    "cleanup_per_observed_group_seconds": 5,
+    "command_log_bytes_cap_each": 8388608,
+    "dispatch_cpu_allowance_before_final_retention": 59,
+    "evidence_uncompressed_bytes_cap": 67108864,
+    "last_direct_wait_entry_wall_deadline_seconds": 90,
+    "minimum_free_volume_bytes": 2147483648,
+    "outer_host_timeout_seconds_proposed": 130,
+    "owner_AS_soft_hard_bytes": [
+      2147483648,
+      4294967296
+    ],
+    "owner_CPU_soft_hard_seconds": [
+      65,
+      70
+    ],
+    "per_test_binary_bytes_cap": 33554432,
+    "setup_commands_archive_watchdog_seconds": 105,
+    "successful_combined_CPU_seconds": 60,
+    "successful_entry_wall_seconds": 100,
+    "test_trace_bytes_cap": 4194304
+  },
+  "budget_history": [
+    {
+      "combined_CPU": 30,
+      "entry_wall": 60,
+      "executed": false,
+      "stage": "source review suggestion"
+    },
+    {
+      "combined_CPU": 60,
+      "entry_wall": 100,
+      "reason": "Original complete native dependency build observed38.697CPU; standalone kernel1.245084 is not a fullnative estimate. No trial build/timeout occurred under30/60.",
+      "stage": "root explicit preexecution review revision"
+    }
+  ],
+  "cache_preparation_reused": {
+    "cost_separate_from_this_build": true,
+    "job_id": "1a23b1587c8-e37d-3790",
+    "network_bytes": 2171806,
+    "not_reexecuted_by_NDU": true,
+    "official_GET_count": 21,
+    "registry_source": "/home/qq/.local/state/hepta-compute/wsp-20a6-cargo-lock-recovery-v1/attempt_v1/registry_snapshot",
+    "shared_preparation_CPU_seconds": 0.162874,
+    "shared_preparation_wall_seconds": 26.90651918388903
+  },
+  "cache_revision_scope": "Only verified private registry copy/input evidence. Original scientific Rust interfaces,25call suite,commands,source/tool pins,60CPU100wall,2GiB1MiB reserve unchanged. FOR_REVIEW only; root must approve increment.",
+  "cargo_shim": "/home/qq/.cargo/bin/cargo",
+  "commands": [
+    {
+      "argv": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--offline",
+        "--release",
+        "-p",
+        "hepta-ndu-q32-certificate",
+        "--lib",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "cwd": "crates/weight-program-native",
+      "expected_Rust_tests": 1,
+      "fixed_original_verifier_calls": 25,
+      "retained_binary": "ndu_kernel_test.elf",
+      "test_binary_pattern": "hepta_ndu_q32_certificate-[0-9a-f]+"
+    },
+    {
+      "argv": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--offline",
+        "--release",
+        "-p",
+        "hepta-weight-program-native",
+        "--test",
+        "ndu_q32_api",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "cwd": "crates/weight-program-native",
+      "expected_Rust_tests": 1,
+      "fixed_original_verifier_calls": 0,
+      "retained_binary": "native_ndu_reexport_test.elf",
+      "test_binary_pattern": "ndu_q32_api-[0-9a-f]+"
+    }
+  ],
+  "environment": {
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_NET_OFFLINE": "true",
+    "CUDA_VISIBLE_DEVICES": "",
+    "HIP_VISIBLE_DEVICES": "",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PATH": "/home/qq/.cargo/bin:/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "ROCR_VISIBLE_DEVICES": "",
+    "RUSTFLAGS": "-C target-cpu=x86-64 -C target-feature=-fma",
+    "RUSTUP_AUTO_INSTALL": "0",
+    "RUSTUP_HOME": "/home/qq/.rustup",
+    "RUSTUP_TOOLCHAIN": "1.95.0",
+    "RUST_TEST_THREADS": "1"
+  },
+  "isolated_configuration": {
+    "Cargo_internal_cache_metadata_readonly_attested": false,
+    "new_CARGO_HOME": "/home/qq/.local/state/hepta-compute/wsp-20a6-ndu-pathcrate-build-v1/cargo_home_v1",
+    "new_TMPDIR": "/home/qq/.local/state/hepta-compute/wsp-20a6-ndu-pathcrate-build-v1/tmp_v1",
+    "new_package_download_or_install": false,
+    "new_target": "/home/qq/.local/state/hepta-compute/wsp-20a6-ndu-pathcrate-build-v1/target_v1",
+    "no_script_mutation_of_shared_registry_sources": true,
+    "registry_copy": "All45 qualified archive/index files are copied and fully checked into new private Cargo home. Cargo extraction/metadata never writes shared snapshot.",
+    "reuse_existing_runtime_target": false
+  },
+  "native_manifest": {
+    "bytes": 12994,
+    "sha256": "8517226131c49352591d76481079a96786c16e366cde567801410f0a22a1d2b6"
+  },
+  "original_trace_path": "support/ORIGINAL_QUALIFICATION_TRACE.txt",
+  "output_directory": "actual_v1",
+  "owner": {
+    "bytes": 24345,
+    "sha256": "b30b58b4added6170e0307d52aa63ee1701c0e0f01abc248e1eacc6e25e73181"
+  },
+  "physical_reserve": {
+    "bytes": 1048576,
+    "sha256": "77dfa218ad360eaf9aad91c1114d8d01892e8e7bbbea9ca66c4f8b8bbe4200e4"
+  },
+  "receipt_and_failure_semantics": {
+    "absolute_children_CPU_zero_not_required": true,
+    "cleanup_requires_isolation_and_returned_owned_PID": true,
+    "final_small_terminal_receipt_tail_scope_explicit": true,
+    "full_direct_child_wait4_and_reaped_delta_recorded": true,
+    "initial_child_set_empty_before_subreaper": true,
+    "initial_procfs_interface_required_not_inferred_from_linux_label": true,
+    "new_test_trace_equals_original_complete153948bytes": true,
+    "normal_exit_residual_descendants_always_fail": true,
+    "original_standalone_result_never_relabelled": true,
+    "overall_pass_requires_RESULT_PASS_plus_final_stdout_PASS_plus_outer_exit0": true,
+    "qualifier_c6c1_and_cases_ee30_unchanged": true,
+    "require_exactly_one_test_each_no_ignored_filtered": true,
+    "reserve_retained_through_archive_failures": true,
+    "root_source_before_and_after_all124_files": true,
+    "toolchain_full_bytes_before_and_after": true
+  },
+  "registry_cache": "/home/qq/.local/state/hepta-compute/wsp-20a6-cargo-lock-recovery-v1/attempt_v1/registry_snapshot",
+  "remote_root": "/home/qq/.local/state/hepta-compute/wsp-20a6-ndu-pathcrate-build-v1",
+  "resource_selection": {
+    "earlier_colab_status": "normal account has historical foreign-owner allocation_unknown; not an atomic current capacity claim",
+    "latest_colab_job_id": "1a23aaef92f-e37d-2f85",
+    "latest_colab_readonly_result": "NO_NEW_READINESS_OBSERVATION_LAUNCH_UNKNOWN_RETAINED; same job directory absent does not prove provider unavailable",
+    "new_cache_fact": "Original cache missing21 archives; runtime's unique checksum recovery completed22/22 locked archives without changing versions. Original NDU has never built.",
+    "original_kaggle_status": "original submit remote_effect_unknown plus normal get403; neither resolved nor retried",
+    "priority": "normal HeptaRuntime Colab/Kaggle first",
+    "provider_mutations_or_resubmission": 0,
+    "root_authorized_fallback": "ai395 existing offline cache for this small integration after owner review"
+  },
+  "root_execution_approval": {
+    "execution_extent_unchanged": true,
+    "file": "ROOT_CACHE_INCREMENT_APPROVAL.json",
+    "pin": {
+      "bytes": 1045,
+      "sha256": "c1a16444a226d18ccb66056b5694fe4c80c5482a3135d1b6bfba6827ef0a88d9"
+    },
+    "reviewed_protocol": {
+      "bytes": 11427,
+      "sha256": "1cb6c7b9222e031c97cedf8ccb43c4d2694af7768da44a86ba1db8e31121b4e0"
+    }
+  },
+  "root_review_of_original_owner": "Original3e4fc5ce/96a4ce3d fully statically approved conditional on this cache-only increment review.",
+  "root_source_approval": "Root fully read glue/locks/plan/source manifests and accepted source-only integration. New build owner remains for review; no build or scientific call has started.",
+  "schema": "hepta.ndu-pathcrate.build-protocol.v1",
+  "scope": {
+    "API_signature_compile_test": 1,
+    "API_test_verifier_calls": 0,
+    "Q32_helper_calls": 7,
+    "actual_checkpoints_worlds_NN_valueDP_optimizers": 0,
+    "checked_overflow_helper_calls": 3,
+    "full_runtime_source_or_test_closure_claimed": false,
+    "new_fixed_suite_invocations": 1,
+    "original_synthetic_methods": 8,
+    "production_deployment_or_MCP_CLI_permission_changes": false,
+    "typed_rejections": 14,
+    "verifier_calls": 25,
+    "well_formed_reports_including_failed_certificates": 11
+  },
+  "source_manifest": {
+    "bytes": 21218,
+    "sha256": "c0268ba931d95cc7707cf354e50e373bb4c03228bfcf17eb9dcde254cb5bca71"
+  },
+  "status": "APPROVED_FIXED_METHOD",
+  "support_files": {
+    "support/CACHE_BULK_MANIFEST.json": {
+      "bytes": 7773,
+      "sha256": "da53c2dbc6ec7b29e6736a24a5b4252db50e653010fb1ac37a1781ea271919fd"
+    },
+    "support/CACHE_COMPLETE_COST.json": {
+      "bytes": 428,
+      "sha256": "be2e1b2ac0cb3dca520a0fba24165ca5c82b2f9a601caa4fa974c827b9962638"
+    },
+    "support/CACHE_LOCK_CLOSURE_BINDING.json": {
+      "bytes": 3733,
+      "sha256": "a40abdc79db7047833ac5ca77175e29f408b5a5da9c66a4c3a6a7f12d8e9146b"
+    },
+    "support/CACHE_OUTPUT_MANIFEST.json": {
+      "bytes": 8210,
+      "sha256": "f83ab599c1284dd0916640546cd3193c55af60c522ee8a6a47105a28fe4898ed"
+    },
+    "support/CACHE_RESULT.json": {
+      "bytes": 17976,
+      "sha256": "10bc99977f1bbee3a767f15428df6251f8452131cc0b3e846fdaa41f0ac6d31a"
+    },
+    "support/COLAB_EARLIER_FOREIGN_OWNER_READINESS.json": {
+      "bytes": 3447,
+      "sha256": "c1d98b01dc0358d8660123fb557aaf5550183a5340016b8fc040f19b8c0a238a"
+    },
+    "support/COLAB_LATEST_READONLY_UNKNOWN.json": {
+      "bytes": 1509,
+      "sha256": "39a94d0aedb49e3a454a22a230f80e5196b238b586a778524e640692b42bee7e"
+    },
+    "support/KAGGLE_ORIGINAL_UNKNOWN_AND_403.json": {
+      "bytes": 3183,
+      "sha256": "07cde4cd03f69c803dcd30988474f946b585851c00dd7aa26cd102a1eb432d40"
+    },
+    "support/ORIGINAL_QUALIFICATION_RESULT.json": {
+      "bytes": 500,
+      "sha256": "5f8122b280215571a394837cac19e99e4c77cd69dc6a14eed842bd40513bd8b9"
+    },
+    "support/ORIGINAL_QUALIFICATION_TRACE.txt": {
+      "bytes": 153948,
+      "sha256": "b68c00be107ec15534ef051f99273c4d5eceb56b0caa1dc3ae54a10b5d65e42b"
+    },
+    "support/ORIGINAL_STANDALONE_OWNER_RESULT.json": {
+      "bytes": 6172,
+      "sha256": "960fa3503b03cae3c41d374db7d7851af66fa1b8609518481225ddf7ddc00994"
+    },
+    "support/TOOLCHAIN_FILE_INFO_ORIGINAL.json": {
+      "bytes": 2734,
+      "sha256": "23d6115b1efa8755dadaf020aa22990aaadadc33c3a2881fd3d571073e657f76"
+    }
+  },
+  "toolchain": {
+    "cargo": {
+      "observed_version": "66306:46044167:42185192:1793887682115319523:1793887682224315612",
+      "path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "pin": {
+        "bytes": 42185192,
+        "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+      }
+    },
+    "python": {
+      "observed_version": "66306:82182572:7477160:1787222518000000000:1791031877815904042",
+      "path": "/usr/bin/python3.14",
+      "pin": {
+        "bytes": 7477160,
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      }
+    },
+    "rustc": {
+      "observed_version": "66306:46175843:644784:1793887732625507164:1793887735831713189",
+      "path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "pin": {
+        "bytes": 644784,
+        "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+      }
+    },
+    "rustup": {
+      "observed_version": "66306:46044246:21347088:1793943128045075939:1793943128045075939",
+      "path": "/home/qq/.cargo/bin/rustup",
+      "pin": {
+        "bytes": 21347088,
+        "sha256": "b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55"
+      }
+    }
+  }
+}

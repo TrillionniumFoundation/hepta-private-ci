@@ -1837,6 +1837,13 @@ impl ChatComposer {
         self.draft.paste_burst.is_active()
     }
 
+    #[cfg(test)]
+    pub(super) fn buffer_paste_burst_for_test(&mut self, text: &str) {
+        self.draft
+            .paste_burst
+            .begin_with_retro_grabbed(text.to_string(), Instant::now());
+    }
+
     /// Returns a delay that reliably exceeds the paste-burst timing threshold.
     ///
     /// Use this in tests to avoid boundary flakiness around the `PasteBurst` timeout.

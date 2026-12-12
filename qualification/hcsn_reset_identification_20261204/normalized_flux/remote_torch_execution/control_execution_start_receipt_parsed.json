@@ -1,0 +1,43 @@
+{
+  "representation": "Derived from parsed MCP launch acknowledgement; non-safe-integer request_fingerprint omitted, exact request_digest retained. Not raw original receipt bytes.",
+  "receipt": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-B",
+        "/home/qian-qi/HeptaRuntimeTasks/hcsn-normalized-flux-cpu-20261204-v1/qualify_torch.py"
+      ],
+      "created_unix_ms": 1796444002525,
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/hcsn-normalized-flux-cpu-20261204-v1",
+      "env_keys": [
+        "CUDA_VISIBLE_DEVICES",
+        "HIP_VISIBLE_DEVICES",
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "PYTHONDONTWRITEBYTECODE",
+        "ROCR_VISIBLE_DEVICES"
+      ],
+      "executable": "/home/qian-qi/.venvs/rocm10/bin/python",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2446818dd-e37d-d587",
+      "idempotency_key": "hcsn-normalized-flux-cpu-qualify-20261204-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2446818dd-e37d-d587",
+      "request_digest": "e4cfb0f2aeaf26bcd715fb5160dd89936a9cc022941dcaa60867062e5db0ea90",
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2446818dd-e37d-d587"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2446818dd-e37d-d587"
+    },
+    "local_record_pending": false,
+    "reused": false
+  }
+}

@@ -1,0 +1,287 @@
+--- qualified_strict_reference.py
++++ clearance_reference.py
+@@ -19,10 +19,11 @@
+ sys.dont_write_bytecode = True
+ GOAL_PROFILE = 'original-trunk.fixed-B49.native-safe-bfs-strict-source49.v1'
+ OPERATION = 'plan_strict_transact_neuron_charge244_q147'
+-SCHEMA = 'hepta.weight.native-strict-plan-transaction.v1'
++SCHEMA = 'hepta.weight.native-strict-plan-transaction.v2'
++NUMERICAL_PROFILE = 'original-trunk.fixed-B49.semantic-P.numerical-Pplus.rho-2m30.v1'
+ QPROFILE = 'original-trunk.fixed-B49.q147.v1'
+ OBJECTIVE = 'hepta.renewal.six-tick.stored-f64-dyadic-additive-no-renormalization.v1'
+-NATIVE_SOURCE = 'ed3bd926b79ef3ecc05db0921d14f32c2e613c73e77bd0f40904263658c7789f'
++NATIVE_SOURCE = 'd66f75fc1f7f8e139fd1d21f14d9e84eca425f0186230326a94a40ebc6427e06'
+ GATE_KEYS = ['graph_wire_hex', 'graph_sha256', 'feature_f64_le_hex', 'feature_sha256',
+              'state_ids', 'state_order_sha256', 'feature_binding_sha256',
+              'minimum_gain_word', 'require_all_states_nondecreasing']
+@@ -253,6 +254,147 @@
+     return wire, fields
+ 
+ 
++def derive_clearance(wire, report, h, work):
++    """Independently reconstruct P+ and every certificate field; no QR or model.
++
++    P is already independently reconstructed from the fixed goal/H/original Q.
++    This method uses exact Fractions plus certified neighboring F64 words, not
++    the native/owner integer implementation. It never demands exact P+ success.
++    """
++    h.need(wire[:8] == b'HNPLAN01', 'complete semantic wire magic')
++    dim, count = struct.unpack_from('<II', wire, 8)
++    h.need(dim == 147 and 1 <= count <= 2048 and len(wire) == 16+count*148*8,
++           'complete semantic wire domain')
++    rho, tau = F(1,1<<30), h.exact(0x3ddb7cdfd9d7bdbb)
++    u, eta = F(1,1<<53), F(1,1<<1075)
++    error = (5900+277+392)*u + 296*eta
++    h.need(tau < F(1,1<<33) and error < F(1,1<<40) and
++           rho-tau-error > F(895,1<<40), 'independent exact fixed clearance constants')
++    rows, outside, comparisons = [], [], 0
++    plus = bytearray(wire)
++    for index in range(count):
++        start, end = 16+index*148*8, 16+(index+1)*148*8
++        raw = wire[start:end]
++        words = struct.unpack('<148Q',raw)
++        h.need(abs(h.exact(words[0])) <= 256 and
++               all(abs(h.exact(x)) <= 1 for x in words[1:]) and
++               sum(h.exact(x) != 0 for x in words[1:]) <= 98,
++               'entire proved clearance RHS and two-H49 coefficient domain')
++        exact_sum = h.exact(words[0])+rho
++        next_word = numerical_sha = None
++        if abs(exact_sum) > 256:
++            outside.append(index)
++        else:
++            # Keep the P+ work separate from original semantic-row compilation.
++            separate = {'independent_upward_neighbor_comparisons':0,
++                        'independent_rhs_index_comparisons':0}
++            next_word, steps = upward(exact_sum,h,separate)
++            comparisons += steps
++            work['independent_clearance_neighbor_comparisons'] += separate['independent_upward_neighbor_comparisons']
++            work['independent_clearance_index_comparisons'] += separate['independent_rhs_index_comparisons']
++            plus[start:start+8] = struct.pack('<Q',next_word)
++            numerical_sha = h.sha(plus[start:end])
++        work['independent_clearance_rows'] += 1
++        rows.append({'row':index,'semantic_rhs_word':format(words[0],'016x'),
++                     'exact_semantic_rhs_plus_clearance':h.scalar(exact_sum),
++                     'numerical_rhs_word':None if next_word is None else format(next_word,'016x'),
++                     'semantic_row_sha256':h.sha(raw),'numerical_row_sha256':numerical_sha})
++    available = not outside
++    plus = bytes(plus) if available else None
++    numerical_sha = h.sha(plus) if available else None
++    rows_sha = h.sha(h.canonical(rows))
++    row_binding = report['compiled_halfspaces']['row_binding_sha256']
++    relation = h.framed('hepta.weight.strict-numerical-clearance-binding.v1',[
++        NUMERICAL_PROFILE.encode(),report['session_parent_sha256'].encode(),
++        report['goal_evidence_sha256'].encode(),row_binding.encode(),h.sha(wire).encode(),
++        (numerical_sha or '').encode(),struct.pack('<Q',count),
++        struct.pack('<Q',0x3e10000000000000),struct.pack('<Q',0x3ddb7cdfd9d7bdbb),
++        rows_sha.encode(),b'available=true' if available else b'available=false'])
++    certificate = {
++        'schema':'hepta.weight.strict-numerical-clearance.v1','numerical_profile':NUMERICAL_PROFILE,
++        'available':available,'unavailable_rows':outside,
++        'unavailable_reason':None if available else 'complete P+ RHS exceeds the original +/-256 domain; no clipping or alternative target',
++        'original_anchor_sha256':report['session_parent_sha256'],
++        'goal_evidence_sha256':report['goal_evidence_sha256'],
++        'semantic_row_binding_sha256':row_binding,
++        'semantic_problem_sha256':h.sha(wire),'numerical_problem_sha256':numerical_sha,
++        'semantic_problem_wire_hex':None if available else wire.hex(),
++        'semantic_problem_wire_location':'generated_summary.problem_wire_hex' if available else 'numerical_planning.semantic_problem_wire_hex',
++        'numerical_problem_wire_hex':plus.hex() if available else None,
++        'dimensions':147,'rows':count,'clearance_word':'3e10000000000000',
++        'solver_feasibility_tolerance_word':'3ddb7cdfd9d7bdbb',
++        'rhs_rule':'least finite F64 >= original upward semantic RHS + exact 2^-30',
++        'coefficient_words_and_row_order_preserved':True,'truncated_rows':0,
++        'semantic_variable':'exact actual stored Q147 minus original Q147',
++        'numerical_variable':'finite solver proposal d before the existing RNE64 parameter add',
++        'exact_stored_acceptance_problem':'semantic_P','numerical_solver_problem':'numerical_Pplus',
++        'relation_rows':rows,'relation_rows_sha256':rows_sha,'relation_binding_sha256':relation,
++        'work':{'rhs_binary_search_comparisons':comparisons,'complete_rows':count},
++        'conditional_semantic_slack_lower_bound':{'coefficient_hex':'37f','exponent':-40},
++        'lower_bound_requires_original_stored_radius_and_normal_finite_solver_return':True,
++        'exact_Pplus_feasibility_verified':False,'optimizer_global_optimality_verified':False,
++        'candidate_existence_proved':False,'global_weight_family_infeasibility_claimed':False,
++        'acceptance_gate_relaxed':False,'alternative_target_retry_permitted':False}
++    raw = h.canonical(certificate)
++    digest = h.sha(raw)
++    h.need(report['numerical_profile'] == NUMERICAL_PROFILE and
++           report['numerical_planning'] == certificate and report['numerical_planning_sha256'] == digest,
++           'complete independently reconstructed P/P+ relation and certificate')
++    reference = None if not available else {
++        'schema':'hepta.weight.strict-numerical-clearance-reference.v1','numerical_profile':NUMERICAL_PROFILE,
++        'semantic_problem_sha256':h.sha(wire),'numerical_problem_sha256':numerical_sha,
++        'clearance_certificate_sha256':digest,'clearance_certificate_bytes':len(raw),
++        'relation_binding_sha256':relation,'clearance_word':'3e10000000000000',
++        'exact_stored_acceptance_problem':'semantic_P','numerical_solver_problem':'numerical_Pplus'}
++    return plus, reference, digest
++
++
++def check_stored_semantic_halfspaces(wire, numerical_wire, plan, original, proposed, h, work):
++    """One exact affine scan, original-P acceptance and diagnostic P+ slacks.
++
++    P+ exact signs are reported but never used as a new acceptance requirement.
++    """
++    dim, count = struct.unpack_from('<II',wire,8)
++    h.need(dim == 147 and len(wire) == len(numerical_wire) == 16+count*148*8,
++           'two complete same-shape halfspace packets')
++    delta = [h.exact(b)-h.exact(a) for a,b in zip(original[:147],proposed[:147])]
++    slacks, plus_slacks = [], []
++    for index in range(count):
++        offset = 16+index*148*8
++        words = struct.unpack_from('<148Q',wire,offset)
++        next_words = struct.unpack_from('<148Q',numerical_wire,offset)
++        h.need(words[1:] == next_words[1:], 'fixed all coefficient storage words')
++        slack = -h.exact(words[0])
++        for a,d in zip(words[1:],delta):
++            slack += h.exact(a)*d
++            work['independent_exact_affine_products'] += 1
++        slacks.append(slack)
++        plus_slacks.append(slack+h.exact(words[0])-h.exact(next_words[0]))
++    negative = [i for i,x in enumerate(slacks) if x < 0]
++    witness = min(range(count),key=lambda i:slacks[i])
++    native = plan['stored_candidate_halfspaces']
++    h.need(native['rows_verified'] == count and native['negative_rows'] == negative and
++           native['negative_row_count'] == len(negative) and
++           native['zero_row_count'] == sum(x == 0 for x in slacks) and native['minimum_row'] == witness and
++           h.unscalar(native['minimum_slack']) == slacks[witness] and
++           native['exact_stored_candidate_satisfies_supplied_halfspaces'] == (not negative),
++           'entire actual stored semantic P acceptance')
++    conditional = plan['solver']['numerical_kkt_met'] and plan['candidate_budget']['head_budget_pass']
++    if conditional:
++        point = [h.exact(int(x,16)) for x in plan['solver']['point_words']]
++        h.need(len(point) == 147 and all(abs(a-b) < F(4,1<<53) for a,b in zip(point,delta)),
++               'actual finite inverse-add storage bound')
++        h.need(sum((x*x for x in point),F(0)) < 4, 'actual solver point norm below two')
++        work['independent_clearance_point_norm_products'] += 147
++        h.need(slacks[witness] > F(895,1<<40),
++               'normal finite original-budget proposal must satisfy proved strict semantic clearance')
++    return {'rows':count,'negative_rows':negative,'minimum_slack':h.scalar(slacks[witness]),
++            'numerical_Pplus_negative_rows_diagnostic_only':[i for i,x in enumerate(plus_slacks) if x < 0],
++            'numerical_Pplus_minimum_slack_diagnostic_only':h.scalar(min(plus_slacks)),
++            'Pplus_exact_feasibility_required':False,
++            'conditional_proved_semantic_margin_verified':conditional}
++
++
+ def check_summary(summary, request, report, wire, original, h):
+     gate = request['gate']
+     goal_bytes = h.canonical(report['goal'])
+@@ -262,6 +404,11 @@
+     sources.extend([{'name':'native_hidden_h49','bytes':report['goal']['states']*49*8,
+                      'sha256':report['goal']['native_hidden_f64_le_sha256']},
+                     {'name':'native_strict_goal','bytes':len(goal_bytes),'sha256':h.sha(goal_bytes)}])
++    numerical = report['numerical_planning']
++    plus = bytes.fromhex(numerical['numerical_problem_wire_hex'])
++    certificate = h.canonical(numerical)
++    sources.extend([{'name':'native_strict_numerical_problem','bytes':len(plus),'sha256':h.sha(plus)},
++                    {'name':'native_strict_clearance_certificate','bytes':len(certificate),'sha256':h.sha(certificate)}])
+     h.need(summary['sources'] == sources and bytes.fromhex(summary['problem_wire_hex']) == wire
+            and summary['problem_sha256'] == h.sha(wire), 'complete internally generated summary')
+     h.need(summary['fixed_b_words'] == [format(x,'016x') for x in original[147:]], 'entire fixed B49 words')
+@@ -286,7 +433,7 @@
+     h.need(report['named_source_binding_is_complete_execution_closure'] is False, 'source closure scope')
+     h.need(report['schema'] == SCHEMA and report['operation'] == OPERATION and
+            report['goal_profile'] == GOAL_PROFILE and report['planning_profile'] == QPROFILE and
+-           report['objective_profile'] == OBJECTIVE, 'strict registered profiles')
++           report['objective_profile'] == OBJECTIVE and report['numerical_profile'] == NUMERICAL_PROFILE, 'strict registered profiles')
+     for flag in FALSE_FLAGS:
+         h.need(report[flag] is False, 'unsupported strict claim: '+flag)
+     for flag in ['original_parent_equals_norm_anchor','source49_and_all_state_profile_required',
+@@ -340,7 +487,9 @@
+         'independent_cover_action_rows','independent_cover_edge_terms','independent_bfs_visited_states',
+         'independent_bfs_examined_edge_terms','independent_strict_bound_edge_products',
+         'independent_row_derivation_products','independent_upward_neighbor_comparisons',
+-        'independent_rhs_index_comparisons','hidden_forward_calls','new_exp_calls','new_qr_calls']}
++        'independent_rhs_index_comparisons','independent_clearance_rows',
++        'independent_clearance_neighbor_comparisons','independent_clearance_index_comparisons',
++        'independent_clearance_point_norm_products','hidden_forward_calls','new_exp_calls','new_qr_calls']}
+     policy, terminals, trace = readout(original,hidden,saved_logits,saved_scores,masks(graph),rn,h,work,True)
+     h.need(policy==saved_actions and trace==goal['native_parent_score_trace_sha256'], 'full original source49 action/score trace')
+     h.need(goal['terminal_score_words_order_0_4_5']==[[format(row[a],'016x') for a in (0,4,5)] for row in saved_scores],
+@@ -362,7 +511,8 @@
+                'actual_candidates_accepted':0,'no_fallback_target_or_world':True,
+                'old_candidate_or_external_affine_rows_used':False}
+     wire = None
+-    row_binding = compose_binding = ''
++    row_binding = numerical_certificate_sha = compose_binding = ''
++    numerical_wire = numerical_reference = None
+     if goal['available']:
+         wire, expected_rows = derive_rows(goal,hidden,original,saved_scores,parent_sha,report['goal_evidence_sha256'],h,work)
+         rows = report['compiled_halfspaces']
+@@ -376,20 +526,40 @@
+         with (output/(directory.name+'.COMPILED.private.hnplan')).open('xb') as f:
+             f.write(wire)
+         if rows['available']:
+-            check_summary(report['generated_summary'],request,report,wire,original,h)
++            numerical_wire, numerical_reference, numerical_certificate_sha = derive_clearance(wire,report,h,work)
++            outcome['numerical_clearance_available'] = numerical_wire is not None
++            outcome['semantic_problem_sha256'] = h.sha(wire)
++            outcome['numerical_problem_sha256'] = None if numerical_wire is None else h.sha(numerical_wire)
++            outcome['numerical_clearance_certificate_sha256'] = numerical_certificate_sha
++            if numerical_wire is not None:
++                check_summary(report['generated_summary'],request,report,wire,original,h)
++                with (output/(directory.name+'.NUMERICAL_PPLUS.private.hnplan')).open('xb') as f:
++                    f.write(numerical_wire)
++            else:
++                h.need(report['generated_summary'] is None, 'numerical domain refusal creates no summary')
++        else:
++            h.need(report['numerical_planning'] is None and report['numerical_planning_sha256'] is None,
++                   'overlarge semantic family does not create numerical token')
+     else:
+-        h.need(report['compiled_halfspaces'] is None, 'unavailable goal did not invent rows')
++        h.need(report['compiled_halfspaces'] is None and report['numerical_planning'] is None and
++               report['numerical_planning_sha256'] is None, 'unavailable goal did not invent rows or numerical token')
+     composed = report['composed']
+     after = None
+     if composed is not None:
+-        h.need(goal['available'] and report['compiled_halfspaces']['available'], 'planner only receives full bounded rows')
++        h.need(goal['available'] and report['compiled_halfspaces']['available'] and numerical_wire is not None,
++               'planner only receives complete semantic rows plus admitted numerical token')
+         plan = composed['planning']
++        h.need(plan['numerical_planning'] == numerical_reference and
++               plan['solver']['input_problem_sha256'] == h.sha(numerical_wire) and
++               plan['solver']['input_problem_role'] == 'numerical_Pplus' and
++               plan['solver']['exact_Pplus_feasibility_verified'] is False,
++               'actual numerical solver input is P+; semantic stored acceptance remains P')
+         compose_binding = composed['composition_binding_sha256']
+         outcome['native_QR_invocations'] = composed['optimizer_invocations']
+         outcome['native_full_transaction_invocations'] = composed['full_transaction_invocations']
+         h.need(outcome['native_QR_invocations']==1 and plan['private_parameters_restored'] is True, 'single private bounded planner')
+         h.need(plan['problem_sha256']==h.sha(wire) and plan['summary_binding_sha256']==report['generated_summary']['summary_binding_sha256'],
+-               'planner consumes exactly the generated problem')
++               'planner semantic acceptance binds exactly original P')
+         h.need(composed['strict_stored_halfspaces_required'] is True, 'actual stored delta gate is mandatory')
+         for key in ['accepted','status','final_sha256','final_checkpoint_hex',
+                     'parent_retained_complete_bytes_verified','transaction_rollback_verified']:
+@@ -411,7 +581,7 @@
+             outcome['exact_budget']={'distance':h.scalar(distance),'radius_squared':h.scalar(norm/4),
+                                      'head_budget_pass':distance<=norm/4}
+             if plan['stored_candidate_halfspaces'] is not None:
+-                outcome['exact_halfspaces']=h.check_halfspaces(wire,plan,original,proposed,work)
++                outcome['exact_halfspaces']=check_stored_semantic_halfspaces(wire,numerical_wire,plan,original,proposed,h,work)
+             if plan['proposal_ready']:
+                 h.need(plan['program']==program and h.sha(h.canonical(program))==plan['program_sha256'],
+                        'one exact Q147 program linked to solver stored words')
+@@ -480,8 +650,12 @@
+             outcome.update(planning_abstention=plan['abstention'],strict_planning_refusal=composed['strict_planning_refusal'],
+                            solver_point_all_zero=all(h.exact(int(w,16))==0 for w in plan['solver']['point_words']))
+     else:
+-        h.need(report['status']=='STRICT_GOAL_UNAVAILABLE_PARENT_RETAINED' and report['generated_summary'] is None,
+-               'unavailable sufficient family does not plan')
++        numerical_unavailable = (goal['available'] and report['compiled_halfspaces']['available']
++                                 and report['numerical_planning']['available'] is False)
++        expected_status = ('NUMERICAL_CLEARANCE_UNAVAILABLE_PARENT_RETAINED' if numerical_unavailable
++                           else 'STRICT_GOAL_UNAVAILABLE_PARENT_RETAINED')
++        h.need(report['status'] == expected_status and report['generated_summary'] is None,
++               'complete unavailable sufficient or numerical family does not plan')
+     if not outcome['full_value_gate_exercised']:
+         h.need(report['accepted'] is False and final_raw==parent_raw and
+                report['parent_retained_complete_bytes_verified'] is True and report['transaction_rollback_verified'] is False,
+@@ -495,9 +669,9 @@
+     h.need(native_work['arithmetic_call_counts_complete'] is True and native_work['gradient_steps']==0 and native_work['new_worlds']==0,
+            'no unknown arithmetic is recorded as zero')
+     parts=[GOAL_PROFILE,OBJECTIVE,QPROFILE,parent_sha,report['fixed_noneditable_model_semantics_sha256'],
+-           report['gate_request_binding_sha256'],report['goal_evidence_sha256'],row_binding,compose_binding,
++           report['gate_request_binding_sha256'],report['goal_evidence_sha256'],row_binding,numerical_certificate_sha,compose_binding,
+            report['final_sha256'],report['status'],'accepted=true' if report['accepted'] else 'accepted=false']
+-    h.need(report['strict_composition_binding_sha256']==h.framed('hepta.weight.native-strict-plan-transaction-binding.v1',[x.encode() for x in parts]),
++    h.need(report['strict_composition_binding_sha256']==h.framed('hepta.weight.native-strict-plan-transaction-binding.v2',[x.encode() for x in parts]),
+            'full strict stage and result binding')
+     with (output/(directory.name+'.VALUES.private.json')).open('xb') as f:
+         f.write(h.canonical({'parent':[h.scalar(v) for v in before],

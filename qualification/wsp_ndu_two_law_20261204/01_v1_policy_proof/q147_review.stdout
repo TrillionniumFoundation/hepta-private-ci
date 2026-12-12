@@ -1,0 +1,112 @@
+{
+  "schema": "hepta.q147-independent-frozen-feature-review.v1",
+  "status": "PASS",
+  "plan_sha256": "2fe023e729328052e2106c42e3e66f910cfc476065c747004ea8daaa0a6eba47",
+  "candidate_sha256": "78de5a8e2d3ff38a5e75b53039804c54deeb788c3a095824061dae317d867695",
+  "original_checkpoint_sha256": "d64fe724e54a73aed5ae4bb638e8b2f0ffd2168668016b038cfd57d5b72b8f0c",
+  "changed_parameter_paths": [
+    [
+      "network",
+      "w2",
+      2,
+      2
+    ],
+    [
+      "network",
+      "w2",
+      2,
+      6
+    ],
+    [
+      "network",
+      "w2",
+      2,
+      9
+    ],
+    [
+      "network",
+      "w2",
+      2,
+      19
+    ],
+    [
+      "network",
+      "w2",
+      2,
+      29
+    ],
+    [
+      "network",
+      "w2",
+      2,
+      33
+    ],
+    [
+      "network",
+      "w2",
+      2,
+      34
+    ],
+    [
+      "network",
+      "w2",
+      2,
+      39
+    ],
+    [
+      "network",
+      "w2",
+      2,
+      41
+    ],
+    [
+      "network",
+      "w2",
+      2,
+      43
+    ],
+    [
+      "network",
+      "w2",
+      2,
+      46
+    ]
+  ],
+  "non_head_changes_original_to_joint": [],
+  "joint_to_candidate_only_repair_row_changes": true,
+  "states_checked": 792,
+  "direct_action_gap_checks": 651,
+  "minimum_gap": "158456324901047012297055237673/83076749736557242056487941267521536",
+  "minimum_gap_display": 1.9073486312779952e-06,
+  "required_gap": "1/1048576",
+  "action_changes": [
+    [
+      1,
+      46,
+      4,
+      3
+    ],
+    [
+      1,
+      67,
+      4,
+      3
+    ]
+  ],
+  "maximum_old_dot_vs_native_score_error": "9029036190206488059/5192296858534827628530496329220096",
+  "maximum_old_dot_vs_native_score_error_display": 1.738929116767472e-15,
+  "solver_calls": 0,
+  "native_calls": 0,
+  "full_model_forward_calls": 0,
+  "frozen_hidden_affine_readout_dot_products": 4752,
+  "frozen_feature_feasibility_proved": true,
+  "exact_L1_global_optimality_proved": false,
+  "native_float_action_identity_proved_here": false,
+  "unseen_state_generalization_proved": false,
+  "notes": [
+    "LP success is a floating solver result; exact stored-weight feasibility is independently certified.",
+    "19 tiny internal 2-margin violations do not violate the predeclared final margin.",
+    "A native reader rerun is needed to bind actual floating arithmetic and refreshed hidden states."
+  ],
+  "seconds": 0.9738911670065136
+}

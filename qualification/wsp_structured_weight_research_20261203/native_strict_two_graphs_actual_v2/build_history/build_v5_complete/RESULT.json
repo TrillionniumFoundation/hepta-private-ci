@@ -1,0 +1,282 @@
+{
+  "actual_checkpoint_calls": 0,
+  "actual_graph_qualification_calls": 0,
+  "aggregate_child_cpu_seconds": 38.605612,
+  "aggregate_wall_seconds": 39.60857498412952,
+  "automatic_retry": false,
+  "binaries": [
+    {
+      "bytes": 1916504,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-transaction-build-v5/strict_native_v5",
+      "sha256": "1454294c482100b641956d4ae5b0b276b779829d8df6fd0b96dd56bce32b30ab"
+    },
+    {
+      "bytes": 1842560,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-transaction-build-v5/strict_owner_checker_v5",
+      "sha256": "f4461e2ef56646ffcc9dbf2bca49c8cabb413e8489ff948a5d51c59be492411a"
+    }
+  ],
+  "cleanup_incomplete": false,
+  "combined_cpu_seconds": 38.697297,
+  "commands": [
+    {
+      "adopted_children_reaped": [],
+      "argv": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "child_cpu_seconds": 2.9192869999999997,
+      "child_reaped": true,
+      "cleanup_incomplete": false,
+      "cost_partial": false,
+      "cwd": "qualification/owner_strict",
+      "exit_code": 0,
+      "index": 0,
+      "live_children_after_cleanup": [],
+      "stderr": {
+        "bytes": 1235,
+        "path": "00.stderr",
+        "sha256": "e2d5cd85360f6383f73bb3c9d7385c32697ba65efd028dc6a8da88efaef82642"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "00.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_seconds": 3.6228227890096605
+    },
+    {
+      "adopted_children_reaped": [],
+      "argv": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "build",
+        "--locked",
+        "--offline",
+        "--release"
+      ],
+      "child_cpu_seconds": 19.935195999999998,
+      "child_reaped": true,
+      "cleanup_incomplete": false,
+      "cost_partial": false,
+      "cwd": "crates/weight-program-native",
+      "exit_code": 0,
+      "index": 1,
+      "live_children_after_cleanup": [],
+      "stderr": {
+        "bytes": 2071,
+        "path": "01.stderr",
+        "sha256": "635858b5674552ac96c697746888e0bf34812b38ca912b649be0567d83be0f2b"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "01.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_seconds": 20.14702488714829
+    },
+    {
+      "adopted_children_reaped": [],
+      "argv": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "build",
+        "--locked",
+        "--offline",
+        "--release"
+      ],
+      "child_cpu_seconds": 15.751129000000002,
+      "child_reaped": true,
+      "cleanup_incomplete": false,
+      "cost_partial": false,
+      "cwd": "qualification/owner_strict",
+      "exit_code": 0,
+      "index": 2,
+      "live_children_after_cleanup": [],
+      "stderr": {
+        "bytes": 1226,
+        "path": "02.stderr",
+        "sha256": "b00dbd5a353c05b7aa22ae9100ffc9e7bac931b072d976f16a2d0107ca227f2d"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "02.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_seconds": 15.789326421916485
+    }
+  ],
+  "cost_partial": false,
+  "current_native_deltas_verified_byte_exactly": [
+    {
+      "after_sha256": "ee7baf0224839ac161a851779e5c720ff7901e17fa38232a37d77ab96d109ce8",
+      "before_sha256": "f691ca3a698df9fe9658dfe5b1543ecccea5c0d29e19c791108fe6a600fcc34d",
+      "new_span": "\t\t\tfor (action, advantage) in action_advantages[state].iter().enumerate() {\n\t\t\t\tif let Some(advantage) = advantage {",
+      "old_span": "\t\t\tfor action in 0..6 {\n\t\t\t\tif let Some(advantage) = &action_advantages[state][action] {",
+      "path": "kernels/exact/src/graph_safe_improvement.rs",
+      "previous_source_root": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-transaction-build-v1/source/crates/weight-program-native",
+      "scope": "Fixed [Option<ExactValue>;6] row enumerated in identical order. No numeric/target/QR or predicate change; no lint allowance. Historical155 gate is not relabeled as full final-source rerun."
+    },
+    {
+      "after_sha256": "52ca90682c6648f9b4ed4ff8a32875fb42e4c3ce21d7556838b7bb2686c6547f",
+      "before_sha256": "4bad1c7a3613a8c58ad2700bf9a4d4c122e1a2ab5cd278a596a15563069178ec",
+      "new_span": "\t// Since 50 < 98*99, this stronger comparison also proves 50 < 2^53.\n\tensure!(98u64 * 99 < 1u64 << 53, \"source49 rational denominator bound\");",
+      "old_span": "\tensure!(\n\t\t98u64 * 99 < 1u64 << 53 && 50u64 < 1u64 << 53,\n\t\t\"source49 rational denominator bound\"\n\t);",
+      "path": "src/full_network_strict.rs",
+      "previous_source_root": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-transaction-build-v3/source/crates/weight-program-native",
+      "scope": "50 < 98*99 = 9702 < 2^53. The retained stronger strict comparison proves both original denominator premises."
+    }
+  ],
+  "current_owner_delta_verified_byte_exactly": {
+    "after_sha256": "e4a437b2a7e2720c0c67f02adaf52241d00369b8431e23a37e4927f618f9e2fa",
+    "before_sha256": "661909255aefc2467284595335e665275314035ddb317afa13e40bfb448d8717",
+    "before_source_manifest_sha256": "dc4dcd9cc774c5c95978b219de3ce998053dc8d32a16f8d7acdbbff8a7b9f55b",
+    "new_span": "g[\"required_actions\"][i].is_null() != locked.contains(&i)",
+    "old_span": "g[\"required_actions\"][i].is_null() == !locked.contains(&i)",
+    "path": "src/mcp/weight_program_strict.rs",
+    "previous_source_root": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-transaction-build-v4/source",
+    "proof": "For booleans a,b, a==(!b) iff a!=b. Both operands are pure observations; same evaluation count and order. No changed admission or mathematical predicate."
+  },
+  "explicit_build_budget_revision": {
+    "all_previous_failures_remain_failed": true,
+    "authority": "root collaboration authorization in this active session",
+    "cumulative_failed_cpu_v1_to_v4": 96.362574,
+    "new_cumulative_cpu_limit": 156.362574,
+    "new_round_combined_cpu_limit": 60,
+    "old_cumulative_cpu_limit": 122.630477,
+    "old_remaining_cpu": 26.267903,
+    "original_build_budget_completion_claimed": false,
+    "reason": "One pure owner boolean equivalence lint fix and two mandatory release links. Previously measured remaining gates about34.7 CPU exceed old remaining26.27. No scientific run, target, threshold, candidate or experimental budget changed."
+  },
+  "final_adopted_children": [],
+  "final_aggregate_budget_gate_passed": true,
+  "full_owner_cpu_seconds": 0.09168499999999999,
+  "full_runtime_build_claimed": false,
+  "historical_native_tests_are_not_full_final_source_reexecution": true,
+  "including_prior_failed_build_combined_cpu_seconds": 135.059871,
+  "live_children_after_final_cleanup": [],
+  "measurement_scope": "Full waited children and owner process CPU including imports; wall begins at main entry. Source verification, commands, logs and binary copy included. Final receipt serialization/output excluded. Per-process CPU rlimit is not a process-tree CPU meter; complete aggregate acceptance is separate.",
+  "native_named_manifest_sha256": "ed3bd926b79ef3ecc05db0921d14f32c2e613c73e77bd0f40904263658c7789f",
+  "plan_sha256": "28a28d8cec3e89a3af3b942b87e07f7a504629944ab67a94f9d1f39f38528f1a",
+  "python": {
+    "executable": "/usr/bin/python3",
+    "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "realpath": "/usr/bin/python3.14",
+    "version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+  },
+  "receipt_reserve_allocated_bytes": 1048576,
+  "receipt_reserve_bytes": 1048576,
+  "receipt_reserve_fsync_and_complete_readback_verified": true,
+  "receipt_reserve_released_before_final_cost_snapshot": true,
+  "receipt_reserve_sha256": "8a113378489654e550e9729d05d1b1d49695f2ae60d2755dcfd19d7007a72915",
+  "reused_additional_test_evidence": [
+    {
+      "command_index": 0,
+      "filtered_tests": 0,
+      "native_source_manifest_sha256": "667eee58466e32c2ec6a8f1a7d4c7ad0a844740b537d229a4361f8bf31c6b518",
+      "result_path": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-transaction-build-v2/build_v2/RESULT.json",
+      "result_sha256": "b42784ca0f862428fe710bbfa4b0753b1d3773959c333993978f7ef34c111e24",
+      "scope": "Passed test subgate only; entire historical build remains FAILED and is not a final-source full rerun.",
+      "stdout_path": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-transaction-build-v2/build_v2/00.stdout",
+      "stdout_sha256": "2e3c02799f36fd5c0de3445e3874e6560a3734d4c6664ceeecf1f6a50f107115",
+      "tests_passed": 24
+    },
+    {
+      "command_index": 0,
+      "filtered_tests": 26,
+      "native_source_manifest_sha256": "5926f179051f311f8ac88d30edb12663b2923abe185ceb870c1b87c9ffced16b",
+      "result_path": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-transaction-build-v3/build_v3/RESULT.json",
+      "result_sha256": "07a63708a75b232ec5d48c38d9328004267432b25f1d2035fa8b5ba74ec47612",
+      "scope": "Passed test subgate only; entire historical build remains FAILED and is not a final-source full rerun.",
+      "stdout_path": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-transaction-build-v3/build_v3/00.stdout",
+      "stdout_sha256": "4f838f79486c9ccfa3c40b9eb2db735ae5cdbfef027120cf998ecd456578cca9",
+      "tests_passed": 5
+    },
+    {
+      "command_index": 1,
+      "filtered_tests": 64,
+      "native_source_manifest_sha256": "5926f179051f311f8ac88d30edb12663b2923abe185ceb870c1b87c9ffced16b",
+      "result_path": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-transaction-build-v3/build_v3/RESULT.json",
+      "result_sha256": "07a63708a75b232ec5d48c38d9328004267432b25f1d2035fa8b5ba74ec47612",
+      "scope": "Passed test subgate only; entire historical build remains FAILED and is not a final-source full rerun.",
+      "stdout_path": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-transaction-build-v3/build_v3/01.stdout",
+      "stdout_sha256": "ffc3bed98f793de9f0a21ccfc862c01e6ab8ff2ad4e878b5b7276510810bedac",
+      "tests_passed": 11
+    },
+    {
+      "command_index": 2,
+      "filtered_tests": 19,
+      "native_source_manifest_sha256": "5926f179051f311f8ac88d30edb12663b2923abe185ceb870c1b87c9ffced16b",
+      "result_path": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-transaction-build-v3/build_v3/RESULT.json",
+      "result_sha256": "07a63708a75b232ec5d48c38d9328004267432b25f1d2035fa8b5ba74ec47612",
+      "scope": "Passed test subgate only; entire historical build remains FAILED and is not a final-source full rerun.",
+      "stdout_path": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-transaction-build-v3/build_v3/02.stdout",
+      "stdout_sha256": "819622e7108ea9eed1fc8ae1b4ee4cab78ed7cfb379da73c39ebf36d4c17867a",
+      "tests_passed": 5
+    }
+  ],
+  "reused_exact_native_clippy_evidence": {
+    "argv": [
+      "/home/qq/.cargo/bin/cargo",
+      "+1.95.0",
+      "clippy",
+      "--locked",
+      "--offline",
+      "--workspace",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "native_source_manifest_sha256": "ed3bd926b79ef3ecc05db0921d14f32c2e613c73e77bd0f40904263658c7789f",
+    "result_path": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-transaction-build-v4/build_v4/RESULT.json",
+    "result_sha256": "6348062d18bc23e9cca5df7a01d6ffb5fb5ca4e63aa32ee01a9771ec4834e67a",
+    "scope": "Exact current native source; full native workspace/all-targets Clippy passed in v4, whose overall build remains FAILED. Not reexecuted.",
+    "stderr_path": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-transaction-build-v4/build_v4/00.stderr",
+    "stdout_path": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-transaction-build-v4/build_v4/00.stdout"
+  },
+  "reused_native_test_evidence": {
+    "job_id": "1a23a7b4952-e37d-2b88",
+    "native_source_manifest_sha256": "667eee58466e32c2ec6a8f1a7d4c7ad0a844740b537d229a4361f8bf31c6b518",
+    "result_path": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-transaction-build-v1/build_v1/RESULT.json",
+    "result_sha256": "a2aaba1d83997092faea69636d3c7316b0a57d54ed3276bc996b4217c80f23ac",
+    "scope": "Historical 155 native subgate under exact manifest 667eee; overall v1 remains FAILED. The two later equivalent deltas are checked separately; this is not a final-source full test rerun.",
+    "stdout_path": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-transaction-build-v1/build_v1/02.stdout",
+    "stdout_sha256": "940e43ab12756c1cd3a2c735f128845b5f10ac04ef568096fb214f1449f958f5",
+    "tests_passed": 155
+  },
+  "reused_native_tests_not_reexecuted": 155,
+  "rustc_executable": {
+    "bytes": 644784,
+    "path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+  },
+  "schema": "hepta.wsp.strict-offline-build-result.v5",
+  "source_manifest_sha256": "5a7303cc40ce62d4f24ed34af4aa0288ee48673a75edd946de9b0511e0a86eaf",
+  "status": "PASS_OFFLINE_BUILD_AND_MANUFACTURED_UNIT_GATES",
+  "synthetic_unit_arithmetic_is_nonzero": true,
+  "volumes": [
+    {
+      "device": 66306,
+      "free_bytes": 277782544384,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-transaction-build-v5",
+      "role": "source_and_output"
+    },
+    {
+      "device": 66306,
+      "free_bytes": 277782544384,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-hidden-reuse/target",
+      "role": "cargo_target"
+    }
+  ]
+}

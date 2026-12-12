@@ -1,0 +1,270 @@
+--- before/program.py
++++ after/program.py
+@@ -523,7 +523,7 @@
+     c = np.zeros(n+1, dtype=np.float64)
+     c[-1] = 1
+     bounds = [(outward_float(v['lower'], True), outward_float(v['upper'], False)) for v in system.variables] + [(0.0, None)]
+-    save(out/'NUMERIC_BOUND_PAIRS.f64le', struct.pack('<'+'d'*(2*n), *(x for pair in bounds[:-1] for x in pair)), binary=True)
++    bounds_pin = save(out/'NUMERIC_BOUND_PAIRS.f64le', struct.pack('<'+'d'*(2*n), *(x for pair in bounds[:-1] for x in pair)), binary=True)
+     before = budget.spent()
+     need(before['whole_child_CPU_seconds_so_far'] < 35 and before['phase_wall_seconds'] < 64,
+          'pre-LP reserve exhausted; no call, retry or larger budget')
+@@ -548,16 +548,17 @@
+     proposal = {'status': int(result.status), 'success': bool(result.success), 'message': str(result.message),
+                 'objective': finite_display(result.fun), 'iterations': int(result.nit) if result.nit is not None else None,
+                 'crossover_iterations': int(result.crossover_nit) if getattr(result, 'crossover_nit', None) is not None else None,
+-                'arrays': array_pins, 'warnings': [{'category': type(w.message).__name__, 'message': str(w.message)} for w in captured],
++                'arrays': array_pins, 'numeric_bound_pairs': bounds_pin,
++                'warnings': [{'category': type(w.message).__name__, 'message': str(w.message)} for w in captured],
+                 'before': before, 'after': after, 'numerical_status_is_not_an_exact_certificate': True,
+                 'neural_gradients_or_neural_optimizer_steps': 0, 'mathematical_LP_solver_calls': 1,
+                 'goal_and_sphere_unchanged_after_return': True}
+-    save(out/'LP_PROPOSAL.json', proposal)
++    proposal_pin = save(out/'LP_PROPOSAL.json', proposal)
+     budget.check()
+     marg = result.ineqlin.marginals
+     if marg is None or np.asarray(marg).shape != (m,) or not np.isfinite(marg).all():
+-        return proposal, None
+-    return proposal, [float(x) for x in marg]
++        return proposal, None, proposal_pin
++    return proposal, [float(x) for x in marg], proposal_pin
+ 
+ 
+ def exact_certificate(system, marginals, out, budget, work):
+@@ -648,14 +649,15 @@
+         system.build(prior_rows)
+         system_pin = persist_system(system, out, p, args.protocol_sha256)
+         budget.check()
+-        proposal, marginals = run_lp(system, p, out, budget, work)
++        proposal, marginals, proposal_pin = run_lp(system, p, out, budget, work)
+         cert_pin, certificate = exact_certificate(system, marginals, out, budget, work)
+         budget.check()
+         result = {'status': 'COMPLETE_ONE_LP_EXACT_SUPPORT_ANALYSIS', 'source': p['source'],
+                   'protocol_sha256': args.protocol_sha256, 'anchor': ANCHOR, 'floor_model': CURRENT,
+                   'stage_A_result': p['stage_A_result'], 'exact_rational_U_C_L_not_F64_DP_outputs': True,
+                   'fixed_original_goal': 'L=U on originalM134, original V0cc outside, fixedH49/B49 and original q0/R0',
+-                  'system': system_pin, 'variables_excluding_elastic': len(system.variables),
++                  'system': system_pin, 'proposal': proposal_pin, 'numeric_bound_pairs': proposal['numeric_bound_pairs'],
++                  'variables_excluding_elastic': len(system.variables),
+                   'original_rows': len(system.rows), 'numeric_nnz_including_elastic': len(system.data),
+                   'row_histogram': dict(system.row_histogram), 'solver_status': proposal['status'],
+                   'solver_success': proposal['success'], 'numerical_elastic_objective': proposal['objective'],
+@@ -680,7 +682,8 @@
+         raise
+     finally:
+         signal.setitimer(signal.ITIMER_REAL, 0)
+-        save(out/'COMPLETE_COST.json', budget.spent())
++        save(out/'COMPLETE_COST.json', {**budget.spent(), 'source': p['source'],
++             'protocol_sha256': args.protocol_sha256, 'work': dict(work)})
+ 
+ 
+ if __name__ == '__main__':
+--- before/run_once.py
++++ after/run_once.py
+@@ -2,6 +2,7 @@
+ import argparse
+ import hashlib
+ import json
++import math
+ import os
+ from pathlib import Path
+ import resource
+@@ -12,6 +13,27 @@
+ 
+ started = time.monotonic()
+ phase_start = time.process_time()
++
++
++def finite_nonnegative(value):
++    return type(value) in (int, float) and math.isfinite(value) and value >= 0
++
++
++def pinned_bytes(spec):
++    assert type(spec) is dict and set(spec) == {'path', 'bytes', 'sha256'}
++    data = Path(spec['path']).read_bytes()
++    assert len(data) == spec['bytes'] and hashlib.sha256(data).hexdigest() == spec['sha256']
++    return data
++
++
++def stop_and_reap(process):
++    try:
++        os.killpg(process.pid, signal.SIGKILL)
++    except ProcessLookupError:
++        pass
++    process.wait(timeout=5)
++
++
+ parser = argparse.ArgumentParser()
+ parser.add_argument('--protocol', required=True)
+ parser.add_argument('--protocol-sha256', required=True)
+@@ -48,8 +70,7 @@
+             remaining = 90 - (time.monotonic() - started)
+             if remaining <= 0:
+                 expired = True
+-                os.killpg(process.pid, signal.SIGKILL)
+-                process.wait(timeout=5)
++                stop_and_reap(process)
+                 break
+             try:
+                 process.wait(timeout=min(1.0, remaining))
+@@ -57,8 +78,7 @@
+                 pass
+ finally:
+     if process is not None and process.poll() is None:
+-        os.killpg(process.pid, signal.SIGKILL)
+-        process.wait(timeout=5)
++        stop_and_reap(process)
+     after = resource.getrusage(resource.RUSAGE_CHILDREN)
+     child_cpu = after.ru_utime + after.ru_stime - before.ru_utime - before.ru_stime
+     result = {}
+@@ -70,21 +90,46 @@
+         except Exception as error:
+             parse_error = type(error).__name__ + ': ' + str(error)
+     cost_path = child_out/'COMPLETE_COST.json'
+-    cost_pin, cost_parse_error = None, None
++    cost_pin, cost_parse_error, child_cost = None, None, {}
+     if cost_path.is_file():
+         try:
+             cost_raw = cost_path.read_bytes()
+-            assert isinstance(json.loads(cost_raw), dict)
++            child_cost = json.loads(cost_raw)
++            assert isinstance(child_cost, dict)
+             cost_pin = {'path': str(cost_path), 'bytes': len(cost_raw), 'sha256': hashlib.sha256(cost_raw).hexdigest()}
+         except Exception as error:
+             cost_parse_error = type(error).__name__ + ': ' + str(error)
+     evidence_ok = False
+     evidence_error = None
++    evidence_files_checked = 0
+     try:
+         if result:
+-            for spec in (result['system']['exact_recipe_file'], result['exact_certificate']):
+-                data = Path(spec['path']).read_bytes()
+-                assert len(data) == spec['bytes'] and hashlib.sha256(data).hexdigest() == spec['sha256']
++            pinned_bytes(result['system']['exact_recipe_file'])
++            certificate = json.loads(pinned_bytes(result['exact_certificate']))
++            proposal = json.loads(pinned_bytes(result['proposal']))
++            bounds_raw = pinned_bytes(result['numeric_bound_pairs'])
++            evidence_files_checked += 4
++            assert proposal['numeric_bound_pairs'] == result['numeric_bound_pairs']
++            assert proposal['status'] == result['solver_status'] and proposal['success'] == result['solver_success']
++            assert certificate['strict_original_ball_goal_exclusion'] == result['strict_original_ball_goal_exclusion']
++            n, m, nnz = result['variables_excluding_elastic'], result['original_rows'], result['numeric_nnz_including_elastic']
++            assert len(bounds_raw) == 16*n and result['system']['numeric_shape_including_elastic'] == [m, n+1]
++            expected_bytes = {'CSR_DATA.f64le': 8*nnz, 'CSR_INDICES.i32le': 4*nnz,
++                              'CSR_INDPTR.i32le': 4*(m+1), 'B_UB.f64le': 8*m}
++            assert set(result['system']['numeric_arrays']) == set(expected_bytes)
++            for name, spec in result['system']['numeric_arrays'].items():
++                assert len(pinned_bytes(spec)) == expected_bytes[name]
++                evidence_files_checked += 1
++            expected_shapes = {'primal': [n+1], 'inequality_residual': [m], 'inequality_marginals': [m],
++                               'lower_marginals': [n+1], 'upper_marginals': [n+1]}
++            assert set(proposal['arrays']) <= set(expected_shapes)
++            for name, array in proposal['arrays'].items():
++                assert array['shape'] == expected_shapes[name]
++                assert len(pinned_bytes(array['file'])) == 8*expected_shapes[name][0]
++                evidence_files_checked += 1
++            if 'lambda' in certificate:
++                pinned_bytes(certificate['lambda'])
++                evidence_files_checked += 1
+             evidence_ok = True
+     except Exception as error:
+         evidence_error = type(error).__name__ + ': ' + str(error)
+@@ -94,9 +139,15 @@
+     owner_cpu = usage.ru_utime + usage.ru_stime
+     wall = time.monotonic() - started
+     identities = result.get('protocol_sha256') == args.protocol_sha256 and result.get('source') == p['source']
++    cost_fields = ('whole_child_CPU_seconds_so_far', 'phase_CPU_seconds', 'phase_wall_seconds', 'maxrss_KiB')
++    cost_bindings = (child_cost.get('source') == p['source'] and child_cost.get('protocol_sha256') == args.protocol_sha256
++                     and child_cost.get('work') == result.get('work')
++                     and all(finite_nonnegative(child_cost.get(key)) for key in cost_fields)
++                     and all(finite_nonnegative(result.get('phase_cost_before_final_write', {}).get(key)) for key in cost_fields))
++    external_cost_finite = all(finite_nonnegative(x) for x in (child_cpu, owner_cpu, phase_cpu, wall))
+     complete = (process is not None and process.returncode == 0 and not expired and not failure and
+                 parse_error is None and cost_pin is not None and cost_parse_error is None and identities and
+-                result.get('status') == 'COMPLETE_ONE_LP_EXACT_SUPPORT_ANALYSIS' and evidence_ok and
++                result.get('status') == 'COMPLETE_ONE_LP_EXACT_SUPPORT_ANALYSIS' and evidence_ok and cost_bindings and external_cost_finite and
+                 result.get('work', {}).get('LP_calls') == 1 and child_cpu + owner_cpu <= 60 and wall <= 90)
+     receipt = {'status': 'COMPLETE_WITHIN_BUDGET' if complete else 'FAILED_OR_INCOMPLETE_NO_RETRY',
+                'source': p['source'], 'protocol_sha256': args.protocol_sha256,
+@@ -106,6 +157,8 @@
+                'child_complete_cost': cost_pin, 'complete_cost_parse_error': cost_parse_error,
+                'result_protocol_and_source_match': identities,
+                'complete_evidence_files_present_and_match': evidence_ok, 'evidence_parse_error': evidence_error,
++               'evidence_files_checked': evidence_files_checked, 'child_cost_source_protocol_work_and_finite_fields_match': cost_bindings,
++               'external_cost_fields_finite_nonnegative': external_cost_finite,
+                'waited_child_CPU_seconds': child_cpu, 'owner_CPU_seconds': owner_cpu,
+                'owner_phase_CPU_seconds': phase_cpu, 'owner_pre_phase_CPU_seconds': owner_cpu-phase_cpu,
+                'combined_CPU_seconds': child_cpu+owner_cpu, 'wall_seconds': wall,
+--- before/METHOD_AND_HAND_CHECKS_ZH.md
++++ after/METHOD_AND_HAND_CHECKS_ZH.md
+@@ -78,9 +78,9 @@
+ 
+ 这个例子将随源码审查，不在准备阶段调用 solver 或测试程序。
+ 
+-取一维delta²<=1、w in[0,1]、原行 delta+2w>=4。s=1/2时数值行是 -delta/2-w-epsilon<=-2；其正常 elastic 最优为delta=1,w=1,epsilon=1/2，RHS marginal=-1。映射得原lambda=1/2，beta=2,g=1/2,h=1,S=1,t=1。于是1>1/4，严格排除原无elastic系统。
++取一维delta²<=1、w in[0,1]、原行 delta+2w>=4。按本源码的固定归一化，s=1/4，数值行是 -delta/4-w/2-epsilon<=-1；其正常 elastic 最优为delta=1,w=1,epsilon=1/4，RHS marginal=-1。映射得原lambda=1/4，beta=1,g=1/4,h=1/2,S=1/2,t=1/2。于是1/4>1/16，严格排除原无elastic系统。
+ 
+-负控把原 RHS 改为3，真实点delta=1,w=1可行。相同非负lambda给beta=3/2,S=1,t=1/2，t²=R0²g²=1/4，必须不排除。这同时检验 strict inequality 与 auxiliary support：若漏掉S会错误排除真实可行点。
++负控把原 RHS 改为3，固定归一化仍为s=1/4，真实点delta=1,w=1可行。相同非负lambda给beta=3/4,S=1/2,t=1/4，t²=R0²g²=1/16，必须不排除。这同时检验 strict inequality 与 auxiliary support：若漏掉S会错误排除真实可行点。
+ 
+ 再将输入 marginal 改为+1，固定规则应clip为0，t=0，不能排除。NaN/Inf不能经过clip藏起来；必须拒绝vector。epsilon为无界proposal维，不能以假的有限upper加入support后声称证书完成；原系统本来定义epsilon=0且完全不含该维。
+ 
+--- before/PROTOCOL_FOR_REVIEW.json
++++ after/PROTOCOL_FOR_REVIEW.json
+@@ -4,6 +4,7 @@
+     "cpu_seconds": 60,
+     "wall_seconds": 90
+   },
++  "complete_receipt_bindings": "COMPLETE_COST binds source, protocol, actual work and finite nonnegative costs. RESULT binds saved proposal and numeric bounds. Owner verifies every declared CSR array, proposal array, exact recipes/certificate and optional certificate lambda whole bytes, extents and shared identities. ProcessLookupError during killpg still leads to wait and receipt. Waited full costs remain authoritative.",
+   "cost_estimate": "A fulladmission+upper prior4.321172CPU; old finitecover10.235512CPU. These are references, not B measurements. About8.6k variables/25k rows/1.2M entries justify finite60CPU reserve, not a success guarantee. One LP internal15sec only; all construction/import/exactcheck/storage charged externally.",
+   "cost_scope": "Whole waited child plus total owner RUSAGE_SELF through pre-receipt measurement. Owner wall starts after imports, includes prevalidation. Subsequent receipt assembly/write/exit excluded and disclosed.",
+   "cut_scope": "Consume exact complete A protocol/result/cost and independently verified W5 prerequisite through its original source. WAIT7 and resulting N/Ucut are goal-dependent, never reused for relaxed floor or expanded sphere.",
+@@ -17,21 +18,30 @@
+   "goal": "Every state V>=L, L=exact U on M134 and exact original0cc value outside. All original roots lie in M and must equal U if a true policy is feasible.",
+   "mathematical_optimizer_work": "Exactly1 LP call if prerequisite and budgetreserve pass; no second solver/dual search or adaptation. Final Fraction accumulation is one exact certificate check.",
+   "method": {
+-    "bytes": 9815,
++    "bytes": 9891,
+     "path": "/tmp/wsp-20a6-neuron/shared_value_lp_v1/METHOD_AND_HAND_CHECKS_ZH.md",
+-    "sha256": "87485e44136e73c34b85a07ad98da209badc06c62be68773d06d6295eb42869b"
++    "sha256": "11f955009f30fb233070ea9b291e511cf83013d0995855e4c35e827cc9a42ef3"
+   },
+   "necessary_score": "gdelta>=mu_b-mu_a-Ea-Eb; no INNER margin. Conditional row gdelta-M*z>=b-M with rational upward-root BigM. Every original competitor retained; runtime masks untouched.",
+-  "negative_control_design_not_executed": "METHOD section7: delta^2<=1,w[0,1],delta+2w>=4,s=.5,marginal=-1 gives lambda=.5,t=1,g=.5,strict excluded. RHS3 has exact feasible(1,1),equality gate must not exclude. Positive marginal clips0; NaN/Inf rejected; epsilon absent from original support.",
++  "negative_control_design_not_executed": "METHOD section7 uses actual row normalization: delta^2<=1,w[0,1],delta+2w>=4,s=.25,marginal=-1 gives lambda=.25,beta1,S.5,t.5,g.25,strict .25>.0625. RHS3 same scale has exact feasible(1,1),t.25 and equality .0625 must not exclude. Positive marginal clips0; NaN/Inf rejected; epsilon absent from original support.",
+   "no_unit_extension_implicit_use": "Preserve original finite-cover no_larger_neural_ball_extrapolation and W5 conditional unit-domain theorem; neither changes runtime budget or the domain used here.",
+   "numeric_mapping": "s=2^-e exact row normalization, Aub=-s*[G B], bub=-s*d, elastic column -1 added after normalization. Float bounds outward. Numeric coefficient rounding retained and counted; only a proposal.",
+   "output": "/tmp/wsp-20a6-neuron/shared_value_lp_v1/actual_v1",
+   "owner_output": "/tmp/wsp-20a6-neuron/shared_value_lp_v1/owner_v1",
+   "owner_source": {
+-    "bytes": 6387,
++    "bytes": 9496,
+     "path": "/tmp/wsp-20a6-neuron/shared_value_lp_v1/run_once.py",
+-    "sha256": "6863452d1d2a65a0e6325d6cb62deb902755f34c0163f6001f4cddff2b4cdaee"
+-  },
++    "sha256": "189f22b8b82cce2fe26715224664c22c1ca7fe593113bb70fd30cfe841505480"
++  },
++  "preexecution_revision_history": [
++    {
++      "changes": "complete-cost/artifact pin chain, finite metadata checks, killpg exit race tolerance, hand example normalization consistent with fixed row scaling",
++      "phase": "ROOT_AUTHORIZED_METADATA_AND_HANDCHECK_FIX",
++      "prior_protocol_sha256": "46ff2c8e0f259935971d3fc7b93d376026c14009c9d40b37faee7c0e72f326fa",
++      "scientific_executions_before_change": 0,
++      "unchanged": "all exact math rows, LP selection/options, budgets, source49 domain and target"
++    }
++  ],
+   "preparation_status": {
+     "LP_calls": 0,
+     "hand_controls_executed": false,
+@@ -137,9 +147,9 @@
+   },
+   "solver_result_scope": "Complete finite non-success return can still propose arbitrary lambda; absent/nonfinite marginals => complete inconclusive if rest within budget. Numerical optimal/epsilon near0 never means exact LP feasible, realizable head, quality improvement or model optimality.",
+   "source": {
+-    "bytes": 38845,
++    "bytes": 39167,
+     "path": "/tmp/wsp-20a6-neuron/shared_value_lp_v1/program.py",
+-    "sha256": "a3c5d10fd7404cd75b5dc3e0ca3e341acb03942701367de6e47d82938bb7a26e"
++    "sha256": "c806c79d0298d5fa47413add637f1ee7e60b2a62f3f131d4d82a2d086d647256"
+   },
+   "source49_domain": "Original H finite |H|<=1, original R0<1, unchanged q0/B/trunk;49mul49add/maxdepth11/F=(1+2^-53)^11/49etaF. Existing admitted profile and original inputs only.",
+   "sphere_outer_approximation": "OUTWARD_DYADIC_COORDINATE_CUBE_AND_FINITE_L1_AUXILIARIES_ONLY",

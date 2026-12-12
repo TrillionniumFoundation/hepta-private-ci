@@ -1,0 +1,135 @@
+{
+  "schema": "hepta.reward-materialized-readonly.safe-summary.v1",
+  "observation_status": "COMPLETE_READONLY_OBSERVATION",
+  "actual_job_id": "1a23b41a00e-e37d-3c52",
+  "outer_exit_code": 0,
+  "final_full_combined_CPU_seconds": 0.047989,
+  "final_entry_wall_seconds": 0.042991564027033746,
+  "separate_preparation_CPU_seconds": 0.013651,
+  "read_bytes": 69665,
+  "independent_files": 8,
+  "atomic_cross_file_snapshot": false,
+  "all_independent_versions_stable": true,
+  "all_internal_checks_pass": true,
+  "counts": {
+    "control_and_reward_same_declared_sync_ms": true,
+    "counts_agree_at_same_declared_sync": true,
+    "eligible_array_equals_declared_eligible_execution_set": true,
+    "eligible_ids_are_exact_content_subset": true,
+    "eligible_rewards": 2,
+    "execution_rewards": 5,
+    "historical_count_independently_queried": false
+  },
+  "control_snapshot_at_ms": 1796290455728,
+  "reward_snapshot_at_ms": 1796290450604,
+  "historical_rewards_reported_counter": 460,
+  "historical_rewards_independent_COUNT": false,
+  "complete_episode_instrument_counts": {
+    "BTC.USD": 5,
+    "EUR.USD": 0
+  },
+  "complete_execution_count": 32,
+  "unbound_open_input_episode_count": 3,
+  "declared_bound_eligible_episode_count": 2,
+  "distinct_declared_eligible_behavior_model_count": 1,
+  "eligible_identity_field_names": [
+    "attribution_scope",
+    "binding_basis",
+    "producer_manifest_sha256",
+    "prompt_sha256",
+    "request_id",
+    "source_prefixes"
+  ],
+  "all_stored_execution_field_names": [
+    "command_id",
+    "commission",
+    "commission_currency",
+    "cumulative_quantity",
+    "execution_id",
+    "order_id",
+    "price",
+    "quantity",
+    "side"
+  ],
+  "episode_execution_time_fields_present": false,
+  "snapshot_clock_is_not_episode_duration": true,
+  "EUR_component": {
+    "ledger_complete": false,
+    "reason": "SUBMITTED_COMMAND_WITHOUT_FILL_OR_ZERO_FILL_PROOF"
+  },
+  "financial_value_data_original_profile": {
+    "instrument": "EUR.USD",
+    "quantity": 25000,
+    "currency": "USD",
+    "profile_sha256_source": "a04888a21dfb4340ae3113923eab08a0816d42536b4ac786f8d584ef8f454314"
+  },
+  "current_rows_matching_original_financial_profile_instrument_necessary_condition": 0,
+  "excluded_cost_classes": [
+    "financing",
+    "tax",
+    "unreported_non_execution_charges"
+  ],
+  "upstream_original_request_prefix_or_OMS_or_settlement_reverified": false,
+  "ACT40_join_performed": false,
+  "on_policy_or_counterfactual_credit": false,
+  "native_NDU_certificate_invocations": 0,
+  "model_loads_or_NN_or_training": 0,
+  "original_DB_WAL_guard_writes": 0,
+  "raw_original_file_pins_without_private_names": [
+    {
+      "ordinal": 0,
+      "bytes": 24810,
+      "sha256": "700e093eaa82e0399c5ddcf1e06c104e38309012ccf0a4793797ec2fa45625ba"
+    },
+    {
+      "ordinal": 1,
+      "bytes": 26029,
+      "sha256": "7454dbfaa4f4258772c0702233b8f901c41e4cd021168079ba1dbd1e4ccb588b"
+    },
+    {
+      "ordinal": 2,
+      "bytes": 1493,
+      "sha256": "61995fcedc2993d7ac33d2ed86c9613068c5a3ecd0d1c377e612639cd5a0958f"
+    },
+    {
+      "ordinal": 3,
+      "bytes": 1754,
+      "sha256": "c7d333c1f0be530a13c8a412ba23eb336bec556095b67b2155318153406508d6"
+    },
+    {
+      "ordinal": 4,
+      "bytes": 3308,
+      "sha256": "5b8ada15477b935c1f9dea06bde40471898ee31930095c74f217ca6d1fe992e1"
+    },
+    {
+      "ordinal": 5,
+      "bytes": 4594,
+      "sha256": "f63467d39a18c1c1c3ef0f9153dff5dd47485300b0186157d8a73e49cb8e7ec3"
+    },
+    {
+      "ordinal": 6,
+      "bytes": 3192,
+      "sha256": "22f6b7cd806084d89c42e0de41010e52a5852996d4b8bdc04b5d86b9d72901b0"
+    },
+    {
+      "ordinal": 7,
+      "bytes": 4485,
+      "sha256": "c4a12f9be0e9e05a14ea24370f79a3084c921eec7f1254d5e4694e9b2c8b8b54"
+    }
+  ],
+  "reader_complete_output": {
+    "bytes": 117662,
+    "sha256": "841d8103a4f49d506f26ff410222d4e265f02559fbf7c1ce4618a89bb76c8ee6"
+  },
+  "owner_result": {
+    "bytes": 1958,
+    "sha256": "12af6b65bc50e55a25782e98503f9dba5be8211b5b4090504632dfd9a56d8e8e"
+  },
+  "limitations": [
+    "Evidence internally consistent is not authenticated market/settlement provenance.",
+    "All five current episodes are BTC.USD; the existing independent value-head data profile is EUR.USD/25000.",
+    "No event timestamps in these copied episode/execution records; need original prefix evidence for timing.",
+    "Two claimed behavior bindings and no on-policy/causal authorization.",
+    "Historical 460 is a stored counter, not a fresh complete SQL COUNT or independent-sample guarantee."
+  ]
+}

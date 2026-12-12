@@ -1,0 +1,116 @@
+{
+  "checks": {
+    "deploy_not_already_a_task_key": true,
+    "full_source_diff_is_exact_one_deletion": true,
+    "method_unchanged": true,
+    "owner_unchanged": true,
+    "prior_failed_execution_explicit": true,
+    "remaining_protocol_data_and_science_fields_identical": true,
+    "same_wrapper_preserved_in_task": true
+  },
+  "created_utc": "2026-12-03T02:54:41.778860+00:00",
+  "fix": {
+    "exact_one_replacement_verified": true,
+    "math_inputs_comparisons_budget_unchanged": true,
+    "new": "ctx = SimpleNamespace(**task, deploy=deployment)",
+    "old": "ctx = SimpleNamespace(**task, deploy=deployment, checked_mm=checked_mm)",
+    "owner_and_method_bytes_unchanged": true,
+    "reason": "common contains the counted checked_mm wrapper; dict(common, legacy_public_features=...) is passed to selected and retained in task. Removing the duplicate explicit keyword leaves task[checked_mm] bound to the same wrapper. deploy is not a task key."
+  },
+  "prior_actual_failure": {
+    "child_exit_code": 1,
+    "child_reaped": true,
+    "combined_CPU_seconds": 0.16816899999999999,
+    "confirmed_child_launches": 1,
+    "external_cost": {
+      "bytes": 1593,
+      "path": "/tmp/wsp-20a6-root-recovery/producer_probability_replay_v1/owner_v1/EXTERNAL_COST.json",
+      "sha256": "8f65ff008eef0323e637cab96d50fc585e009d52b2912be04ed4c9df24b98bd2"
+    },
+    "failure": {
+      "bytes": 697,
+      "path": "/tmp/wsp-20a6-root-recovery/producer_probability_replay_v1/actual_v1/FAILURE.json",
+      "sha256": "b466995c5dc0d55fdce7b9b24484fad97af7bd7f47d36193a7674d9e4ed712fb"
+    },
+    "full_owner_CPU_seconds": 0.036578,
+    "new_corrected_attempt_not_counted_in_these_costs": true,
+    "no_original_evidence_overwritten": true,
+    "numeric_work_counters_all_zero": true,
+    "program_executions_zero": false,
+    "waited_child_CPU_seconds": 0.13159099999999999,
+    "wall_seconds": 0.18466668099426897
+  },
+  "prior_peer_erratum": {
+    "missed_defect": "The prior static PASS missed duplicate checked_mm keyword construction. It does not certify successful execution.",
+    "original_peer": {
+      "bytes": 6474,
+      "path": "/tmp/wsp-20a6-literature-recovery/producer_probability_static_peer_v1/RESULT.json",
+      "sha256": "632c8ac362e602fcddf5eaf4c28d3f5ed00a99cea77da460649e9a16bf55c972"
+    },
+    "original_peer_preserved": true,
+    "root_and_peer_missed": true
+  },
+  "reviewed_inputs": {
+    "corrected_v2_replay.py": {
+      "bytes": 22965,
+      "path": "/tmp/wsp-20a6-root-recovery/producer_probability_replay_v2/replay.py",
+      "sha256": "bd76697ea9b0c2b6fa328a8da3beda2e6cd6052e0dfa3810f25c6fb3265e64c1"
+    },
+    "executed_v1_replay.py": {
+      "bytes": 22988,
+      "path": "/tmp/wsp-20a6-root-recovery/producer_probability_replay_v1/replay.py",
+      "sha256": "aab371425f6254dd8c0f2f057688ea9d5f51424cc4e67d60c028cd03c3fedf42"
+    },
+    "old_static_peer_RESULT.json": {
+      "bytes": 6474,
+      "path": "/tmp/wsp-20a6-literature-recovery/producer_probability_static_peer_v1/RESULT.json",
+      "sha256": "632c8ac362e602fcddf5eaf4c28d3f5ed00a99cea77da460649e9a16bf55c972"
+    },
+    "unchanged_METHOD_ZH.md": {
+      "bytes": 4648,
+      "path": "/tmp/wsp-20a6-root-recovery/producer_probability_replay_v2/METHOD_ZH.md",
+      "sha256": "0a9c93f5f352477ada95bcb16e25dcee195407bd80afc672c475f1208edf0fd9"
+    },
+    "unchanged_run_once.py": {
+      "bytes": 9600,
+      "path": "/tmp/wsp-20a6-root-recovery/producer_probability_replay_v2/run_once.py",
+      "sha256": "423f3515337d29fdb7e9b05e8ee938a1cf2bd41b5dbc139249009523d56db892"
+    },
+    "v1_EXTERNAL_COST.json": {
+      "bytes": 1593,
+      "path": "/tmp/wsp-20a6-root-recovery/producer_probability_replay_v1/owner_v1/EXTERNAL_COST.json",
+      "sha256": "8f65ff008eef0323e637cab96d50fc585e009d52b2912be04ed4c9df24b98bd2"
+    },
+    "v1_FAILURE.json": {
+      "bytes": 697,
+      "path": "/tmp/wsp-20a6-root-recovery/producer_probability_replay_v1/actual_v1/FAILURE.json",
+      "sha256": "b466995c5dc0d55fdce7b9b24484fad97af7bd7f47d36193a7674d9e4ed712fb"
+    },
+    "v2_NAMESPACE_FIX.diff": {
+      "bytes": 615,
+      "path": "/tmp/wsp-20a6-root-recovery/producer_probability_replay_v2/NAMESPACE_FIX.diff",
+      "sha256": "914329dfaee027a2908e5d1ed9b1dcd9691504dd172f063055d862e265fb7189"
+    },
+    "v2_PRIOR_FAILURE_SUMMARY.json": {
+      "bytes": 1014,
+      "path": "/tmp/wsp-20a6-root-recovery/producer_probability_replay_v2/PRIOR_FAILURE_SUMMARY.json",
+      "sha256": "1fadaa632296bf4237f7b3fdd4ac11f382f8548f69404d77198c7a7ffd7f80a1"
+    },
+    "v2_PROTOCOL_FOR_REVIEW.json": {
+      "bytes": 5742,
+      "path": "/tmp/wsp-20a6-root-recovery/producer_probability_replay_v2/PROTOCOL_FOR_REVIEW.json",
+      "sha256": "30880651f003e8c3bfbc50896ab23e551a9aa29abaf7e6d773337876e89064d6"
+    }
+  },
+  "reviewer": "/root/wsp_literature",
+  "schema": "hepta.independent-static-peer.producer-probability-namespace-erratum.v2",
+  "scope": {
+    "model_or_original_semantic_functions_executed": 0,
+    "new_fresh_data": 0,
+    "new_matrix_or_probability_calls": 0,
+    "new_program_or_scientific_execution": 0,
+    "not_a_dynamic_correctness_or_success_guarantee": true,
+    "only_static_namespace_fix_and_preservation_review": true
+  },
+  "status": "PASS_ONE_LINE_CORRECTION_STATIC_REVIEW_ONLY"
+}

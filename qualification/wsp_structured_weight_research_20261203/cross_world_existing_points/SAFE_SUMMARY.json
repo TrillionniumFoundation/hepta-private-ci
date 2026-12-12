@@ -1,0 +1,179 @@
+{
+  "cross_slacks": {
+    "IID_000__IID_000": {
+      "all_semantic_rows_satisfied": false,
+      "constraint_world": "IID_000",
+      "minimum_approximate": -3.038352810799882e-17,
+      "minimum_row": 244,
+      "minimum_slack": {
+        "coefficient_hex": "-1183d13cf749fdb3f",
+        "exponent": -119
+      },
+      "negative_count": 1,
+      "negative_rows": [
+        244
+      ],
+      "point_world": "IID_000",
+      "rows": 256
+    },
+    "IID_000__IID_001": {
+      "all_semantic_rows_satisfied": false,
+      "constraint_world": "IID_000",
+      "minimum_approximate": -0.046468455974283736,
+      "minimum_row": 244,
+      "minimum_slack": {
+        "coefficient_hex": "-17cab6a5690b5110afd682309f1e9",
+        "exponent": -117
+      },
+      "negative_count": 13,
+      "negative_rows": [
+        45,
+        80,
+        91,
+        135,
+        140,
+        145,
+        153,
+        172,
+        213,
+        215,
+        225,
+        238,
+        244
+      ],
+      "point_world": "IID_001",
+      "rows": 256
+    },
+    "IID_001__IID_000": {
+      "all_semantic_rows_satisfied": false,
+      "constraint_world": "IID_001",
+      "minimum_approximate": -0.09411868163360965,
+      "minimum_row": 0,
+      "minimum_slack": {
+        "coefficient_hex": "-6060a5ce3c67af455fe9715c93a75",
+        "exponent": -118
+      },
+      "negative_count": 12,
+      "negative_rows": [
+        0,
+        5,
+        54,
+        75,
+        84,
+        89,
+        96,
+        100,
+        109,
+        140,
+        150,
+        156
+      ],
+      "point_world": "IID_000",
+      "rows": 168
+    },
+    "IID_001__IID_001": {
+      "all_semantic_rows_satisfied": false,
+      "constraint_world": "IID_001",
+      "minimum_approximate": -7.158468340565053e-17,
+      "minimum_row": 134,
+      "minimum_slack": {
+        "coefficient_hex": "-294408e076d85623",
+        "exponent": -115
+      },
+      "negative_count": 2,
+      "negative_rows": [
+        24,
+        134
+      ],
+      "point_world": "IID_001",
+      "rows": 168
+    }
+  },
+  "endpoint_norms": {
+    "IID_000": {
+      "original_radius_squared": {
+        "coefficient_hex": "189053baa73e6ed91862fce8a6508ba89",
+        "exponent": -130
+      },
+      "squared_norm": {
+        "coefficient_hex": "4f059770519d66b169e189fe8f3b",
+        "exponent": -121
+      }
+    },
+    "IID_001": {
+      "original_radius_squared": {
+        "coefficient_hex": "189053baa73e6ed91862fce8a6508ba89",
+        "exponent": -130
+      },
+      "squared_norm": {
+        "coefficient_hex": "49b3f6f1ecd172541327294042fea9",
+        "exponent": -126
+      }
+    }
+  },
+  "original_data": {
+    "bytes": 343872,
+    "sha256": "c43a50d3b68d5b112b0a8a0ba838634d0538e0490d0028b8062e2a029b8b34df"
+  },
+  "scope": "Fixed two previously observed points; no new candidate, NN, DP or QR.",
+  "segment": {
+    "all_truly_safe_policies_infeasible_claimed": false,
+    "constant_negative_witnesses": [],
+    "definition": "delta(t)=(1-t)*stored_delta_IID_000+t*stored_delta_IID_001, 0<=t<=1",
+    "endpoint_original_radius_pass": true,
+    "general_Q147_infeasibility_claimed": false,
+    "lower": {
+      "denominator": "125105186553761523106360343819838209",
+      "numerator": "125105186553761518904052670848625108"
+    },
+    "lower_witness": {
+      "boundary": {
+        "denominator": "125105186553761523106360343819838209",
+        "numerator": "125105186553761518904052670848625108"
+      },
+      "kind": "lower",
+      "row": 0,
+      "s0": {
+        "coefficient_hex": "-6060a5ce3c67af455fe9715c93a75",
+        "exponent": -118
+      },
+      "slope": {
+        "coefficient_hex": "181829738f19ec0ba992ecab7de301",
+        "exponent": -120
+      },
+      "world": "IID_001"
+    },
+    "new_F64_point_constructed": false,
+    "new_candidate_verified": false,
+    "real_convex_segment_radius_proof": "Squared norm is convex; both stored endpoint deltas meet same original ball.",
+    "real_segment_intersection_nonempty": false,
+    "upper": {
+      "denominator": "30883586300958365304869465319009381",
+      "numerator": "-20193318085934963519"
+    },
+    "upper_witness": {
+      "boundary": {
+        "denominator": "30883586300958365304869465319009381",
+        "numerator": "-20193318085934963519"
+      },
+      "kind": "upper",
+      "row": 244,
+      "s0": {
+        "coefficient_hex": "-1183d13cf749fdb3f",
+        "exponent": -119
+      },
+      "slope": {
+        "coefficient_hex": "-5f2ada95a42d32beee1d11787ec65",
+        "exponent": -119
+      },
+      "world": "IID_000"
+    }
+  },
+  "work": {
+    "exact_affine_products": 124656,
+    "existing_parameter_RNE_add": 294,
+    "existing_parameter_RNE_mul": 294,
+    "norm_products": 441,
+    "segment_row_bounds": 424
+  }
+}

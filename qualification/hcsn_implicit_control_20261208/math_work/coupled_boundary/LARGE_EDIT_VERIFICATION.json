@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "scope": "Generic projection arithmetic; not a physical target-control experiment",
+  "compiler_sha256": "cab732434a5b7a00cee8fd10d382308d59f716dd319deaab6847b97ef04ca7ef",
+  "accepted": [
+    {
+      "maximum_change": 1e+201,
+      "reported_norm": 2e+200,
+      "expected_norm": 2e+200
+    },
+    {
+      "maximum_change": "infinity",
+      "reported_norm": 2e+200,
+      "expected_norm": 2e+200
+    }
+  ],
+  "refused": [
+    {
+      "case": "too_small_budget",
+      "reason": "Minimum-change equality candidate exceeds the edit budget"
+    },
+    {
+      "case": "unrepresentable_total_norm",
+      "reason": "Equality edit norm is not representable"
+    }
+  ]
+}

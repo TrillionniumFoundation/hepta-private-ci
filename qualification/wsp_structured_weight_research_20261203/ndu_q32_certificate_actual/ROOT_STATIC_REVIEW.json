@@ -1,0 +1,50 @@
+{
+  "blocking_mathematical_issues": [],
+  "cases": {
+    "bytes": 21040,
+    "sha256": "ee30de9b61d9165cab241198e5a3e78ac1aed2eeb96f2733e6f63a6ee71fe811"
+  },
+  "core": {
+    "bytes": 38304,
+    "sha256": "c6c1cc94906ad4d14415883e648e8a10dbe6f6f4deedd7ac78934fabd48f7c31"
+  },
+  "current_primary_source_binding": {
+    "bytes": 974,
+    "sha256": "e1b6cad4f032f5a85bcfd047effc082e1fb3bd936a4a7202461ef309c582e138"
+  },
+  "findings": [
+    "The current hepta-private-ci494689d complete fixed.rs and recursive.rs equal the original full pins. The actual source is a clipped single-successor Q32 finite recursion; do not claim a stochastic or FBSDE implementation from it.",
+    "Q32 multiply uses signed nearest-even checked integer arithmetic and saturating domain clipping. DAG all-edge acyclicity and complete baseline/candidate local equations are checked. Safe residual monotonicity gives sufficient all-state floors, while actual strict root comparisons remain separate to handle round/clip plateaus.",
+    "The exact ratio profile cross-multiplies only strictly positive denominators using checked i128. It does not rank local ratios or handle nonpositive denominators by an invented convention.",
+    "For transient/reset cycles, nonnegative P plus a common positive vector w and Pw<=kappa*w with kappa<1 establishes a positive inverse. Local reward residuals then establish the candidate floor; failure for a supplied w is not global infeasibility.",
+    "For the rate profile, the selected finite stochastic chain has exact row masses, positive holding times and checked strong connectivity. Reward/resource potential residuals imply long-run reward lower and cost upper bounds without requiring aperiodicity. This does not cover nonlinear tail-risk objectives.",
+    "Every multiplication/addition/subtraction is checked; caps and attempted-work counters include failed arithmetic. Identity bytes are owner supplied or explicitly unbound, not fabricated model-origin verification.",
+    "Eight fixed methods contain25 verifier calls,11 well-formed acceptance responses and14 malformed-input rejections; well-formed acceptance is distinct from a positive policy certificate. Seven rounding and three explicit overflow helpers are additional counted work.",
+    "No actual checkpoint, world, neural forward, optimization or policy-DP solve occurs in this qualification. Fixed exact local-equation verification is nonzero arithmetic and is counted.",
+    "The compatibility owner changes no Rust source or fixture, uses one pinned compiler, one version child, one build and one qualification; cleanup is restricted to the fresh own-child subtree and does not attest arbitrary escaped descendants."
+  ],
+  "main": {
+    "bytes": 3590,
+    "sha256": "94e929f420a60ac99f34764d9a44cffcfa9031f2ff42137c8f36a2083535e7bb"
+  },
+  "new_builds": 0,
+  "new_verifier_calls": 0,
+  "owner": {
+    "bytes": 24326,
+    "sha256": "230ee5a71024a2e9a91554a561c101d40734e69476e06154757825164f8fdf65"
+  },
+  "proof": {
+    "bytes": 21138,
+    "sha256": "5511e3823738a15c15de23976b8ab284cc81b4d4c8c78f368bf7aa30dd60cace"
+  },
+  "remaining_before_execution": [
+    "Independent peer static review",
+    "Frozen full-input durable copy",
+    "Create-only staging on declared host",
+    "Original durable outer exit and complete terminal receipt"
+  ],
+  "reviewer": "/root",
+  "schema": "hepta-ndu-q32-complete-root-source-review-v2",
+  "scope": "Complete866-line certificate core,340-line fixed cases,75-line executable, full original owner/proof and v2 ownership compatibility edits. No Rust compilation or verifier invocation.",
+  "status": "PASS_STATIC_SOURCE_AND_MATHEMATICS_ONLY"
+}

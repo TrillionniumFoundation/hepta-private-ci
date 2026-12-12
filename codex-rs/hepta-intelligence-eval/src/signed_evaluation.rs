@@ -82,6 +82,16 @@ pub fn decide_with_signed_evidence_v1(
     })
 }
 
+/// Verify the signed V2 bundle, role separation, bindings and metric gates.
+///
+/// This default public API authenticates submitted evidence; it does not require
+/// sealed estimator execution, authoritative durable holdout consumption or
+/// qualification publication. Nonzero receipt digests do not prove those steps.
+/// Product qualification must use `ProductEvaluationRunnerV1::qualify_and_persist`
+/// and consumers must validate its sealed `ProductQualificationReceiptV1` and
+/// the actual evaluated subject. An action ID alone is not a policy artifact.
+/// A successful decision retains `DENY_ALL` authority and cannot authorize
+/// selection, activation or payment. Longitudinal claims require V3 evidence.
 pub fn decide_with_signed_evidence_v2(
     bundle: IndependentEvaluationBundleV1,
     roles: Vec<MetricRoleContractV2>,

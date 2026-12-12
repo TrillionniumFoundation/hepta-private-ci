@@ -1,0 +1,63 @@
+{
+  "status": "qualified",
+  "scope": "Concave source-designed risk family; no uploaded p2 network change",
+  "files": {
+    "math_work/smooth_risk_family/model.py": {
+      "sha256": "44a6302a866b186551caa561f85c1e67d0f075e9987d1c70855c0e430d29daef",
+      "bytes": 8589
+    },
+    "math_work/smooth_risk_family/integral_oracle.py": {
+      "sha256": "382139995651a6a2131586953a885134aae93218a2e02783a3dd7c170bc8279d",
+      "bytes": 4126
+    },
+    "math_work/smooth_risk_family/qualify.py": {
+      "sha256": "c382b97ee48727922c941ecb0975dcbc3e7ccbcd38d5454504e6f46247319b88",
+      "bytes": 18054
+    },
+    "math_work/smooth_risk_family/PROTOCOL.md": {
+      "sha256": "5bd5e7e6c8d667b8c13852eebd76e8b2cc208d13b7b4048dcf88607dac9dc5a5",
+      "bytes": 2694
+    },
+    "math_work/smooth_risk_family/RESULTS.json": {
+      "sha256": "9174d7b30bf08bc4c4571c65f325be53030bd124b84e9e321bab9a2cfb5c1b14",
+      "bytes": 359658
+    },
+    "math_work/smooth_risk_family/README.zh-CN.md": {
+      "sha256": "b9f70322f28d4d03c3bd1daac16a3f06eec7d0ebebe72bdd8edb58741a6b0c86",
+      "bytes": 17727
+    },
+    "math_work/qvi_temporal_network/NOVELTY_AND_BASELINES.zh-CN.md": {
+      "sha256": "c164fe719482a633af89307d7f827b981632ba76cf5058ad91135be5e7147a59",
+      "bytes": 19387
+    },
+    "math_work/moving_boundary/README.md": {
+      "sha256": "340f3207a167f0ba0eb8092af66a4f6da82aab7443dfed31912a6692105d438b",
+      "bytes": 17049
+    },
+    "math_work/moving_boundary_c1/README.md": {
+      "sha256": "25581adbdd95704a27f5bc916cf6cd026544bd6c80a59a235373568dc54c32e0",
+      "bytes": 10867
+    }
+  },
+  "qualification_inputs_match": true,
+  "qualification_gates": {
+    "risk_integral": true,
+    "objective_integral": true,
+    "pde": true,
+    "matching": true,
+    "qvi": true,
+    "value_gradients": true,
+    "source_gradients": true,
+    "p2_reduction": true,
+    "nonnegative_source": true,
+    "value_derivative_bounds": true,
+    "invalid_contracts": true
+  },
+  "primary_exact_shape_prior_art": {
+    "author": "Shaun Wang",
+    "year": 1996,
+    "title": "Premium Calculation by Transforming the Layer Premium Density",
+    "location": "ASTIN Bulletin 26(1), 71-92; section 5.2, print page 82",
+    "url": "https://www.casact.org/sites/default/files/database/astin_vol26no1_71.pdf"
+  }
+}
