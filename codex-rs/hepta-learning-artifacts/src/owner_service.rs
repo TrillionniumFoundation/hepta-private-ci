@@ -44,6 +44,15 @@ pub use request_journal::OwnerRequestIdentityV1;
 pub use request_journal::OwnerRequestJournalV1;
 pub use request_journal::OwnerRequestOutcomeV1;
 
+#[path = "owner_request_capability.rs"]
+mod request_capability;
+pub use request_capability::ArtifactOwnerActionV1;
+pub use request_capability::ArtifactOwnerCapabilityError;
+pub use request_capability::ArtifactOwnerClientGrantV1;
+pub use request_capability::ArtifactOwnerKeyringV1;
+pub use request_capability::SignedArtifactOwnerRequestV1;
+pub use request_capability::VerifiedArtifactOwnerRequestV1;
+
 #[path = "owner_request_store.rs"]
 mod request_store;
 pub use request_store::FsOwnerDurableStoreV1;
