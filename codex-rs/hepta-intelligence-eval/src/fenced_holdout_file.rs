@@ -164,6 +164,19 @@ impl LockedFileFinalHoldoutCasStoreV1 {
     pub fn anchor(&self) -> Option<FinalHoldoutCasAnchorV1> {
         self.state.as_ref().map(record_anchor)
     }
+
+    #[cfg(test)]
+    pub(crate) fn locked_file_bytes(&mut self) -> io::Result<Vec<u8>> {
+        // Windows byte-range locks reject reads via a separately opened file.
+        // Inspect this fixture through the handle that owns the exclusive lock.
+        let position = self.file.stream_position()?;
+        self.file.rewind()?;
+        let mut bytes = Vec::new();
+        let read = self.file.read_to_end(&mut bytes);
+        self.file.seek(SeekFrom::Start(position))?;
+        read?;
+        Ok(bytes)
+    }
 }
 
 impl FinalHoldoutCasStoreV1 for LockedFileFinalHoldoutCasStoreV1 {

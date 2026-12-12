@@ -1,0 +1,227 @@
+{
+  "kind": "independent synthetic mathematical verification",
+  "script_sha256": "e3f2084228873334b473a6b50db11996ae22b15bac540ca7bc3bbdf5c843c31c",
+  "physical_parameters": {
+    "reset_support": [
+      0.25,
+      0.65,
+      1.3
+    ],
+    "reset_weights": [
+      0.25,
+      0.5,
+      0.25
+    ],
+    "sigma": 0.6,
+    "toward_velocities": [
+      0.8,
+      1.4
+    ],
+    "refractory": 0.05,
+    "active_censor_times": [
+      1.2,
+      0.7
+    ]
+  },
+  "kernel_checks": {
+    "combinations": 24,
+    "max_mass_error": 2.220446049250313e-16,
+    "max_survival_integral_error": 2.220446049250313e-16,
+    "max_survival_derivative_error": 1.0928080662608863e-10
+  },
+  "population_quadrature_mass": 1.0000000000000635,
+  "analytic_derivative_checks": {
+    "max_gradient_error": 4.961902000388818e-10,
+    "max_hessian_error": 6.596847956785723e-09,
+    "euler_identity_error": 0.0,
+    "fw_gap_at_truth": 9.658940314238862e-14
+  },
+  "correct_support_fit": {
+    "success": true,
+    "message": "Optimization terminated successfully",
+    "weights": [
+      0.25000000525884364,
+      0.49999999479637686,
+      0.24999999994477945
+    ],
+    "nll": 0.4565921033928009,
+    "global_gap_nats": 3.659182956639029e-09,
+    "tangent_hessian_eigenvalues": [
+      0.6870778588925317,
+      4.850102615529719
+    ],
+    "em_weights": [
+      0.25000000007858186,
+      0.4999999997684483,
+      0.25000000015296997
+    ],
+    "em_steps": 92,
+    "em_global_gap_nats": 9.216205576478842e-11,
+    "em_slsqp_objective_difference": -5.551115123125783e-17,
+    "em_slsqp_max_weight_difference": 5.1802617750951185e-09,
+    "max_truth_weight_error": 5.258843638333843e-09
+  },
+  "optimization_error_bound": {
+    "global_tangent_curvature_lower_bound": 0.13375691861060293,
+    "l2_distance_to_empirical_minimizer_bound": 0.00023391007728135375,
+    "reset_tv_to_empirical_minimizer_bound": 0.0002025720691268336,
+    "scope": "Numerical optimization only; excludes sampling and support misspecification."
+  },
+  "misspecified_support_fit": {
+    "success": true,
+    "message": "Optimization terminated successfully",
+    "weights": [
+      0.5759612378526804,
+      0.0,
+      0.4240387621473196
+    ],
+    "nll": 0.5722649489474593,
+    "global_gap_nats": 5.451402440570519e-09,
+    "tangent_hessian_eigenvalues": [
+      0.09528586506449943,
+      1.7425282583225743
+    ],
+    "em_weights": [
+      0.5759612313942356,
+      1.1970323648844218e-09,
+      0.4240387674087319
+    ],
+    "em_steps": 376,
+    "em_global_gap_nats": 9.767031627916367e-11,
+    "em_slsqp_objective_difference": 5.942168979089502e-11,
+    "em_slsqp_max_weight_difference": 6.4584447789783894e-09,
+    "support": [
+      0.45,
+      0.75,
+      1.0
+    ],
+    "excess_population_nll_nats": 0.1156728455546584
+  },
+  "fixed_initial_first_only_negative_control": {
+    "objective_difference": 0.0,
+    "max_tangent_hessian_entry": 0.0,
+    "fw_gap_any_weights": 0.0
+  },
+  "one_binary_deadline_negative_control": {
+    "deadline_active_time": 0.7,
+    "toward_velocity": 0.8,
+    "distinct_positive_weights_a": [
+      0.19073125141351635,
+      0.6,
+      0.20926874858648364
+    ],
+    "distinct_positive_weights_b": [
+      0.3092687485864837,
+      0.4,
+      0.29073125141351636
+    ],
+    "probability_a": 0.5354960141499819,
+    "probability_b": 0.5354960141499819,
+    "probability_difference": 3.5762247811360777e-17
+  },
+  "hidden_intermediate_reset_nonconvexity": {
+    "observation": "second event time after a reset at time zero; first event hidden",
+    "support": [
+      ".25",
+      ".8",
+      "2.7"
+    ],
+    "toward_velocity": ".45",
+    "sigma": "2.2",
+    "total_active_time": ".46",
+    "weights": [
+      ".25",
+      ".02",
+      ".73"
+    ],
+    "simplex_direction": [
+      ".5",
+      "-1",
+      ".5"
+    ],
+    "epsilon": ".01",
+    "decimal_precision": 70,
+    "nll_at_center": "1.911272047984068856288955283429860890628683846634189749",
+    "mean_endpoint_nll": "1.911228283480588774849825886462825929951255140366325904",
+    "jensen_violation": "0.00004376450348008143912939696703496067742870626786384407675",
+    "directional_hessian": "-0.8752458050183379648063637016681026081771317716522404916",
+    "interval_hessian_enclosure": "[-0.87524580501833796480636370166810260817713177165224049158923384748, -0.87524580501833796480636370166810260817713177165224049158913560163]",
+    "interval_jensen_enclosure": "[0.000043764503480081439129396967034960677428706267863844076742336945571, 0.00004376450348008143912939696703496067742870626786384407675104916696]"
+  },
+  "two_known_drive_identification": {
+    "reset_mean": 0.7125,
+    "reset_variance": 0.14171875,
+    "recovered_reset_variance": 0.1417187500000006,
+    "recovered_sigma2": 0.3599999999999993,
+    "true_sigma2": 0.36,
+    "per_drive": [
+      {
+        "toward_velocity": 0.8,
+        "integrated_mean": 0.890625,
+        "integrated_variance": 0.7224121093749998,
+        "integrated_third_cumulant": 1.2695388793945312,
+        "mean_formula_error": 0.0,
+        "variance_formula_error": 1.1102230246251565e-16,
+        "third_cumulant_formula_error": 2.220446049250313e-16,
+        "single_drive_deterministic_reset_fitted_sigma2": 0.5191228070175439,
+        "mean_variance_matched_deterministic_third_cumulant": 1.7579090720728823,
+        "third_cumulant_mismatch": 0.488370192678351
+      },
+      {
+        "toward_velocity": 1.4,
+        "integrated_mean": 0.5089285714285714,
+        "integrated_variance": 0.16578216107871735,
+        "integrated_third_cumulant": 0.10076620674235404,
+        "mean_formula_error": 1.1102230246251565e-16,
+        "variance_formula_error": 1.1102230246251565e-16,
+        "third_cumulant_formula_error": 3.608224830031759e-16,
+        "single_drive_deterministic_reset_fitted_sigma2": 0.6384649122807018,
+        "mean_variance_matched_deterministic_third_cumulant": 0.16200932591453326,
+        "third_cumulant_mismatch": 0.06124311917217923
+      }
+    ]
+  },
+  "one_interval_markov_contraction": [
+    {
+      "toward_velocity": 0.8,
+      "reset_tv": 0.15000000000000002,
+      "observed_interval_tv": 0.07957062277794892,
+      "contraction_holds": true
+    },
+    {
+      "toward_velocity": 1.4,
+      "reset_tv": 0.15000000000000002,
+      "observed_interval_tv": 0.08815765826929085,
+      "contraction_holds": true
+    }
+  ],
+  "renewal_reward_bridge": {
+    "reward": "exp(-0.9*x), zero during refractory; illustrative analytic reward",
+    "max_green_integral_error": 3.3306690738754696e-16,
+    "mean_cycle_time": 0.940625,
+    "stationary_rate": 1.0631229235880397,
+    "stationary_mean_reward": 0.5454690928139865,
+    "rate_linear_constraint_residual": 1.1102230246251565e-16,
+    "reward_linear_constraint_residual": 1.734723475976807e-17
+  },
+  "checks": {
+    "kernel_mass": true,
+    "survival": true,
+    "population_mass": true,
+    "correct_global_objective_gap": true,
+    "correct_weights": true,
+    "em_objective": true,
+    "gradient": true,
+    "hessian": true,
+    "wrong_support_global_gap": true,
+    "wrong_support_residual": true,
+    "first_only_no_information": true,
+    "binary_deadline_nonidentification": true,
+    "hidden_reset_nonconvexity": true,
+    "hidden_reset_interval_signs": true,
+    "two_drive_identification": true,
+    "markov_contraction": true,
+    "renewal_reward_bridge": true
+  },
+  "all_checks_pass": true
+}

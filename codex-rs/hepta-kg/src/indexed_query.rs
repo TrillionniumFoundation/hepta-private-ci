@@ -7,10 +7,13 @@ use codex_hepta_types::StableId;
 
 use super::KnowledgeGenerationErrorV2;
 use super::KnowledgeGenerationV2;
+use super::KnowledgeQueryAdmissionErrorV2;
 use super::KnowledgeRelationKindV2;
 use super::KnowledgeRelationQueryV2;
 use super::KnowledgeRelationQueryWorkV2;
 use super::KnowledgeRelationResultV2;
+use super::SupportWorkBudget;
+use super::admit_external_query_shape;
 use super::collect_relation_query_edges;
 use super::relation_query_result;
 use super::select_relation_query;
@@ -65,7 +68,9 @@ impl VerifiedKnowledgeGenerationV2 {
         &self,
         query: KnowledgeRelationQueryV2,
     ) -> Result<KnowledgeRelationResultV2, KnowledgeGenerationErrorV2> {
-        self.query::<false>(query).map(|(result, _work)| result)
+        self.query::<false>(query, SupportWorkBudget::default())
+            .map(|(result, _work)| result)
+            .map_err(KnowledgeQueryAdmissionErrorV2::into_generation_error)
     }
 
     /// Reports per-query work; generation validation happened at construction.
@@ -74,14 +79,44 @@ impl VerifiedKnowledgeGenerationV2 {
         query: KnowledgeRelationQueryV2,
     ) -> Result<(KnowledgeRelationResultV2, KnowledgeRelationQueryWorkV2), KnowledgeGenerationErrorV2>
     {
-        self.query::<true>(query)
+        self.query::<true>(query, SupportWorkBudget::default())
+            .map_err(KnowledgeQueryAdmissionErrorV2::into_generation_error)
+    }
+
+    /// Budgeted indexed query with the existing generation error surface.
+    pub fn query_relations_with_work_budget(
+        &self,
+        query: KnowledgeRelationQueryV2,
+        maximum_support_work: u64,
+    ) -> Result<(KnowledgeRelationResultV2, KnowledgeRelationQueryWorkV2), KnowledgeGenerationErrorV2>
+    {
+        self.query_relations_external(query, Some(maximum_support_work))
+            .map_err(KnowledgeQueryAdmissionErrorV2::into_generation_error)
+    }
+
+    /// Budgeted external query. Exhaustion returns no partial receipt.
+    /// Generation validation and index construction remain separate owner work.
+    pub fn query_relations_external(
+        &self,
+        query: KnowledgeRelationQueryV2,
+        maximum_support_work: Option<u64>,
+    ) -> Result<
+        (KnowledgeRelationResultV2, KnowledgeRelationQueryWorkV2),
+        KnowledgeQueryAdmissionErrorV2,
+    > {
+        let budget = SupportWorkBudget::external(maximum_support_work)?;
+        admit_external_query_shape(&query)?;
+        self.query::<true>(query, budget)
     }
 
     fn query<const MEASURE_WORK: bool>(
         &self,
         query: KnowledgeRelationQueryV2,
-    ) -> Result<(KnowledgeRelationResultV2, KnowledgeRelationQueryWorkV2), KnowledgeGenerationErrorV2>
-    {
+        mut budget: SupportWorkBudget,
+    ) -> Result<
+        (KnowledgeRelationResultV2, KnowledgeRelationQueryWorkV2),
+        KnowledgeQueryAdmissionErrorV2,
+    > {
         let selection = select_relation_query(&self.generation, &query)?;
         // Sorted positions deduplicate edges reached from multiple seeds while
         // keeping the full-scan ordering, including its omission receipts.
@@ -100,40 +135,50 @@ impl VerifiedKnowledgeGenerationV2 {
             query.valid_at_unix_seconds,
             selection.maximum_edges,
             &mut work,
-            |identity, work| {
+            &mut budget,
+            |identity, work, budget| {
                 if !selection.relation_kinds.is_empty()
                     && !selection.relation_kinds.contains(&identity.relation)
                 {
-                    return false;
+                    return Ok(false);
                 }
-                query.valid_at_unix_seconds.is_none_or(|at| {
-                    [&identity.source_node_id, &identity.target_node_id]
-                        .into_iter()
-                        .all(|id| {
-                            *visibility.entry(id).or_insert_with(|| {
-                                if MEASURE_WORK {
-                                    work.visibility_nodes_scanned =
-                                        work.visibility_nodes_scanned.saturating_add(1);
+                let Some(at) = query.valid_at_unix_seconds else {
+                    return Ok(true);
+                };
+                for id in [&identity.source_node_id, &identity.target_node_id] {
+                    let is_visible = match visibility.get(id) {
+                        Some(&cached) => cached,
+                        None => {
+                            if MEASURE_WORK {
+                                work.visibility_nodes_scanned =
+                                    work.visibility_nodes_scanned.saturating_add(1);
+                            }
+                            let nodes = &self.generation.nodes;
+                            let mut visible = false;
+                            if let Ok(index) = nodes.binary_search_by(|node| node.node_id.cmp(id)) {
+                                for support in &nodes[index].supports {
+                                    budget.charge(1)?;
+                                    if MEASURE_WORK {
+                                        work.visibility_supports_inspected =
+                                            work.visibility_supports_inspected.saturating_add(1);
+                                    }
+                                    if support.visible_at(at) {
+                                        visible = true;
+                                        break;
+                                    }
                                 }
-                                let nodes = &self.generation.nodes;
-                                nodes
-                                    .binary_search_by(|node| node.node_id.cmp(id))
-                                    .ok()
-                                    .is_some_and(|index| {
-                                        nodes[index].supports.iter().any(|support| {
-                                            if MEASURE_WORK {
-                                                work.visibility_supports_inspected = work
-                                                    .visibility_supports_inspected
-                                                    .saturating_add(1);
-                                            }
-                                            support.visible_at(at)
-                                        })
-                                    })
-                            })
-                        })
-                })
+                            }
+                            visibility.insert(id, visible);
+                            visible
+                        }
+                    };
+                    if !is_visible {
+                        return Ok(false);
+                    }
+                }
+                Ok(true)
             },
-        );
+        )?;
         let result = relation_query_result(query, selection.request_digest, edges, omitted_count);
         Ok((result, work))
     }

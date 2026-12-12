@@ -1,0 +1,94 @@
+{
+  "schema": "hepta.skills-fixture.qualification.v1",
+  "source_commit": "d95340d481ce0afb8e71301b549912d09b1f63c2",
+  "run_id": 46538001440,
+  "job_id": 142268957012,
+  "readback_job_id": "1a22edfe1b6-4d5a-230",
+  "artifact_bytes": 56734,
+  "artifact_sha256": "6e82821b2f1ff0fc52bc66ef6d6cbf74979e8e5c680c03ff435857c8559de650",
+  "members": 15,
+  "manifest_verified": 14,
+  "execution": {
+    "changed_paths": [
+      "codex-rs/ext/skills/src/host_roots_tests.rs"
+    ],
+    "commands": [
+      {
+        "argv": [
+          "just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-skills-extension",
+          "--retries",
+          "0",
+          "-E",
+          "test(host_roots::tests::repo_ancestry_without_project_marker_does_not_walk_parents)"
+        ],
+        "child_cpu_seconds": 826.753962,
+        "exit_code": 100,
+        "name": "baseline-negative",
+        "wall_seconds": 433.39019163800015
+      },
+      {
+        "argv": [
+          "just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-skills-extension",
+          "--retries",
+          "0"
+        ],
+        "child_cpu_seconds": 15.299184999999994,
+        "exit_code": 0,
+        "name": "fixed-complete-crate",
+        "wall_seconds": 9.694197885999984
+      },
+      {
+        "argv": [
+          "just",
+          "fix",
+          "-p",
+          "codex-skills-extension"
+        ],
+        "child_cpu_seconds": 334.741489,
+        "exit_code": 0,
+        "name": "scoped-fix",
+        "wall_seconds": 178.52680828200005
+      },
+      {
+        "argv": [
+          "just",
+          "fmt",
+          "--base",
+          "HEAD^"
+        ],
+        "child_cpu_seconds": 0.27926999999993996,
+        "exit_code": 0,
+        "name": "final-format",
+        "wall_seconds": 0.3149292410000726
+      }
+    ],
+    "fixed_after_tools_sha256": "86e86de9fec9c7e3982e6086111d4aaca9f4a5d5edb2d02f09c6a7f7e640b46a",
+    "production_code_changed": false,
+    "status": "completed",
+    "tests_after_fix_or_format": false
+  },
+  "manifest_paths": [
+    "EXECUTION.json",
+    "FINAL_DIFF.patch",
+    "SOURCE.json",
+    "SOURCE_AFTER_TOOLS.rs",
+    "SOURCE_BASELINE.rs",
+    "SOURCE_FIXED.rs",
+    "baseline-negative.json",
+    "baseline-negative.log",
+    "final-format.json",
+    "final-format.log",
+    "fixed-complete-crate.json",
+    "fixed-complete-crate.log",
+    "scoped-fix.json",
+    "scoped-fix.log"
+  ]
+}

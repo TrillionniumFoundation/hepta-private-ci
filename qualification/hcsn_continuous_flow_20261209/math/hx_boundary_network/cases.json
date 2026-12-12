@@ -1,0 +1,134 @@
+{
+  "schema": "hepta.hcsn.hx-boundary-network.cases.v1",
+  "base_parameters": {
+    "r": 0.08,
+    "delta": 0.02,
+    "sigma": 0.23,
+    "coupon": 6.39,
+    "principal": 61.68,
+    "recovery": 0.6,
+    "tax": 0.27
+  },
+  "cells": [
+    {
+      "name": "layer1_short",
+      "maturity": 0.2,
+      "liquidity": 0.01,
+      "reset_gap": 0.12,
+      "delay": 0.05,
+      "span": 0.015,
+      "x": 0.08
+    },
+    {
+      "name": "layer1_baseline",
+      "maturity": 1,
+      "liquidity": 0.01,
+      "reset_gap": 0.2,
+      "delay": 0.1,
+      "span": 0.02,
+      "x": 0.1
+    },
+    {
+      "name": "layer2_middle",
+      "maturity": 1,
+      "liquidity": 0.01,
+      "reset_gap": 0.16,
+      "delay": 0.08,
+      "span": 0.015,
+      "x": 0.09
+    },
+    {
+      "name": "layer2_long",
+      "maturity": 10,
+      "liquidity": 0,
+      "reset_gap": 0.35,
+      "delay": 0.2,
+      "span": 0.025,
+      "x": 0.14
+    }
+  ],
+  "window_span_fraction": 0.6,
+  "gain_budget": 0.4,
+  "initial_raw_gains": [
+    0.47000362924573563,
+    1.6863989535702288
+  ],
+  "affine": {
+    "input_weight": [
+      [
+        0.45,
+        -0.3
+      ],
+      [
+        0.2,
+        0.35
+      ]
+    ],
+    "input_bias_offsets": [
+      -0.1,
+      0.12
+    ],
+    "hidden_weight": [
+      [
+        0.4,
+        0.15
+      ],
+      [
+        -0.25,
+        0.5
+      ]
+    ],
+    "hidden_bias_offsets": [
+      0.05,
+      -0.08
+    ],
+    "readout_weight": [
+      [
+        0.6,
+        -0.35
+      ],
+      [
+        0.25,
+        0.55
+      ]
+    ],
+    "readout_bias": [
+      0.03,
+      -0.02
+    ]
+  },
+  "inputs": [
+    [
+      -0.7,
+      0.2
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0.3,
+      -0.5
+    ],
+    [
+      0.8,
+      0.6
+    ]
+  ],
+  "finite_difference_base_steps": [
+    0.0003,
+    0.0001,
+    0.00003
+  ],
+  "oracle_logit_offsets": [
+    -0.5,
+    0,
+    0.5
+  ],
+  "precision_digits": 80,
+  "expected_trainable_parameter_count": 26,
+  "expected_scalar_outputs": 8,
+  "expected_full_jacobian_entries": 272,
+  "expected_network_gradient_checks": 816
+}
+

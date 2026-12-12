@@ -65,12 +65,30 @@ pub async fn run(
     let checkpoint_file = config
         .authbus_checkpoint_file()
         .map(std::path::Path::to_path_buf);
+    let dev_memory_owner_file = config
+        .dev_memory_owner_file()
+        .map(std::path::Path::to_path_buf);
     let ranker = config.cognitive_ranker();
     let mut production_writer_host = config.production_writer_host();
     if production_operations.is_some() && production_writer_host.is_none() {
         return Err(AgentdError::Invalid(
             "production operations require an independently recovered production writer host"
                 .to_string(),
+        ));
+    }
+    if dev_memory_owner_file.is_some()
+        && (cfg!(feature = "qualification-cognitive-write")
+            || production_writer_host.is_some()
+            || production_operations.is_some())
+    {
+        return Err(AgentdError::Invalid(
+            "dev native Memory owner excludes other Memory mutation owners and qualification writes".to_string(),
+        ));
+    }
+    #[cfg(not(unix))]
+    if dev_memory_owner_file.is_some() {
+        return Err(AgentdError::Invalid(
+            "dev Memory owner requires Unix peer credentials".to_string(),
         ));
     }
     let retrieval_mode = config.cognitive_retrieval_mode();
@@ -187,14 +205,35 @@ pub async fn run(
             .map_err(|_| AgentdError::Protocol("objective runtime already attached".to_string()))?;
         state.refresh_generation()?;
     }
-    let cognitive_runtime = match production_writer_host.as_ref() {
-        Some(host) => {
+    #[cfg(unix)]
+    let dev_runtime = if let Some(path) = dev_memory_owner_file {
+        let host = Arc::new(crate::dev_native_record_host::DevNativeRecordHostV1::open(&state, &path)
+            .await.map_err(|_| AgentdError::Protocol(
+                "dev Memory owner bootstrap did not confirm; operator reconciliation is required".to_string()))?);
+        let runtime = host.cognitive_runtime();
+        state.dev_native_record_host.set(host).map_err(|_| {
+            AgentdError::Protocol("dev native record host already attached".to_string())
+        })?;
+        Some(runtime)
+    } else {
+        None
+    };
+    #[cfg(not(unix))]
+    let dev_runtime: Option<CognitiveRuntime> = None;
+    let cognitive_runtime = match (dev_runtime, production_writer_host.as_ref()) {
+        (Some(runtime), None) => runtime,
+        (Some(_), Some(_)) => {
+            return Err(AgentdError::Invalid(
+                "conflicting dev Memory mutation owners".to_string(),
+            ));
+        }
+        (None, Some(host)) => {
             state.refresh_generation()?;
             let runtime = host.cognitive_runtime();
             state.refresh_generation()?;
             runtime
         }
-        None => {
+        (None, None) => {
             let cognitive_layout = identity.layout.clone();
             open_cognitive_runtime_after_generation_fence(&state, || async move {
                 CognitiveStore::open(&cognitive_layout).await

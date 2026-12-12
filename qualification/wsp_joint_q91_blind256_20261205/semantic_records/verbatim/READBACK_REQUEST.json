@@ -1,0 +1,15 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport os,stat,hashlib,json,gzip,resource,signal,time\nroot=Path('/home/qian-qi/.local/state/wsp-joint-q91-blind256-20261205-v1')\nout=root/'evaluation';dest=root/'readback';dest.mkdir(mode=0o700,exist_ok=False)\nresource.setrlimit(resource.RLIMIT_AS,(256*1024**2,)*2);resource.setrlimit(resource.RLIMIT_CPU,(60,65))\nsignal.alarm(180);start=time.perf_counter()\ndef h(p):\n before=p.stat();x=hashlib.sha256()\n with p.open('rb') as f:\n  for b in iter(lambda:f.read(1024*1024),b''):x.update(b)\n after=p.stat();assert (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns,before.st_ctime_ns)==(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns)\n return {'path':str(p.relative_to(root)),'bytes':before.st_size,'sha256':x.hexdigest()}\nfiles=sorted(out.iterdir());assert 0<len(files)<=10000 and all(p.is_file() and not p.is_symlink() for p in files)\nassert sum(p.stat().st_size for p in files)<=2*1024**3\nrows=[h(p) for p in files]\nr=next(x for x in rows if x['path']=='evaluation/RESULT.json')\nassert r['sha256']=='533870bdc0347ed6b04647bd543071a278fc06d447bd37b4f2e8699fc1f07ce8'\nwith (out/'RESULT.json').open('rb') as src,(dest/'RESULT.json.gz').open('xb') as dst:\n with gzip.GzipFile(filename='',mode='wb',fileobj=dst,compresslevel=6,mtime=0) as z:\n  for b in iter(lambda:src.read(1024*1024),b''):z.write(b)\n dst.flush();os.fsync(dst.fileno())\nassert h(out/'RESULT.json')==r\nmanifest={'schema':'hepta.joint-q91.blind256.readback-manifest.v1','result':r,'files':rows,'native_call_repeat':0,'new_entropy':0,'wall_seconds':time.perf_counter()-start}\nwith (dest/'EVIDENCE_MANIFEST.json').open('x') as f:json.dump(manifest,f,sort_keys=True,separators=(',',':'));f.write('\\n');f.flush();os.fsync(f.fileno())\nprint(json.dumps({'manifest':h(dest/'EVIDENCE_MANIFEST.json'),'compressed_result':h(dest/'RESULT.json.gz'),'file_count':len(rows),'total_evaluation_bytes':sum(x['bytes'] for x in rows),'wall_seconds':time.perf_counter()-start}))\n"
+  ],
+  "cwd": "/home/qian-qi/.local/state/wsp-joint-q91-blind256-20261205-v1",
+  "idempotency_key": "wsp-joint-q91-blind256-20261205-v1-readback-once",
+  "cpu_quota_percent": 25,
+  "memory_max_bytes": 268435456,
+  "nice": 19,
+  "timeout_seconds": 210
+}
