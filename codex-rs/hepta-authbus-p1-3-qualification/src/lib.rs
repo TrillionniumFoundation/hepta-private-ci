@@ -78,7 +78,7 @@ pub fn qualify() -> Result<QualificationReceipt, Error> {
     let issuer_id = id("issuer:qualification")?;
     let subject_id = id("subject:qualification")?;
     let message_id = id("message:qualification")?;
-    let key_epoch = Generation::new(7).map_err(|error| {
+    let key_epoch = Generation::new(/*value*/ 7).map_err(|error| {
         Error::PositivePathFailed(format!("invalid qualification generation: {error:?}"))
     })?;
     let scope = Digest32::of_bytes(b"qualification-scope");
@@ -105,7 +105,7 @@ pub fn qualify() -> Result<QualificationReceipt, Error> {
     };
 
     let positive = message
-        .authenticate(&active, scope, payload, 9_000)
+        .authenticate(&active, scope, payload, /*now_ms*/ 9_000)
         .map_err(|error| Error::PositivePathFailed(format!("{error:?}")))?;
     let positive_digest = bind_positive_receipt(positive.receipt())?;
 
@@ -116,7 +116,7 @@ pub fn qualify() -> Result<QualificationReceipt, Error> {
             &active,
             scope,
             payload,
-            10_000,
+            /*now_ms*/ 10_000,
             AuthBusError::Expired,
         )?,
         execute_authenticate_case(
@@ -125,7 +125,7 @@ pub fn qualify() -> Result<QualificationReceipt, Error> {
             &active,
             scope,
             Digest32::of_bytes(b"drifted-payload"),
-            9_000,
+            /*now_ms*/ 9_000,
             AuthBusError::PayloadMismatch,
         )?,
     ];
@@ -142,7 +142,7 @@ pub fn qualify() -> Result<QualificationReceipt, Error> {
         &revoked,
         scope,
         payload,
-        9_000,
+        /*now_ms*/ 9_000,
         AuthBusError::Revoked,
     )?);
     cases.push(execute_replay_case(
@@ -225,7 +225,7 @@ fn execute_replay_case(
         sequence: message.claims.sequence,
         expires_at_ms: message.claims.expires_at_ms,
     };
-    let mut replay = ReplayWindow::new(1);
+    let mut replay = ReplayWindow::new(/*maximum_replay_keys*/ 1);
     replay
         .verify(context.clone(), envelope.clone(), scope, payload)
         .map_err(|error| Error::UnexpectedError {

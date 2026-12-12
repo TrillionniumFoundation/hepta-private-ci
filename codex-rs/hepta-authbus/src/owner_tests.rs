@@ -92,7 +92,7 @@ async fn concurrent_mutations_are_serialized_through_one_checkpoint_publisher() 
                     IssuerSpec {
                         issuer_id: StableId::new(format!("issuer:concurrent:{index}"))
                             .expect("issuer id"),
-                        key_epoch: Generation::new(1).expect("generation"),
+                        key_epoch: Generation::new(/*value*/ 1).expect("generation"),
                         verifying_key: key.verifying_key(),
                     },
                 )
@@ -128,7 +128,7 @@ async fn crash_after_external_publication_is_reconciled_without_replaying_mutati
             IssuerPurpose::Message,
             IssuerSpec {
                 issuer_id: StableId::new("issuer:crash-window").expect("issuer id"),
-                key_epoch: Generation::new(1).expect("generation"),
+                key_epoch: Generation::new(/*value*/ 1).expect("generation"),
                 verifying_key: key.verifying_key(),
             },
         )
@@ -285,7 +285,7 @@ async fn accepted_mutation_retains_both_leases_and_finishes_after_caller_cancell
                         IssuerPurpose::Message,
                         IssuerSpec {
                             issuer_id: StableId::new("issuer:cancelled-caller").expect("issuer id"),
-                            key_epoch: Generation::new(1).expect("generation"),
+                            key_epoch: Generation::new(/*value*/ 1).expect("generation"),
                             verifying_key: key.verifying_key(),
                         },
                     )
@@ -328,7 +328,7 @@ async fn accepted_mutation_retains_both_leases_and_finishes_after_caller_cancell
         .read()
         .message_issuer(
             &StableId::new("issuer:cancelled-caller").expect("issuer id"),
-            Generation::new(1).expect("generation"),
+            Generation::new(/*value*/ 1).expect("generation"),
         )
         .await?;
     assert_ne!(std::fs::read(&checkpoint)?, before);

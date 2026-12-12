@@ -102,7 +102,7 @@ fn decision_for(call_id: &str, phase: PolicyPhase, payload: &[u8]) -> Governance
         action_for(call_id, payload),
         phase,
         GovernanceMode::Shadow,
-        PolicyStamp::new("hepta.test.v1", 1, b"allow"),
+        PolicyStamp::new("hepta.test.v1", /*revision*/ 1, b"allow"),
         GovernanceDecision::Allow,
     )
 }
@@ -119,7 +119,7 @@ async fn append_is_idempotent_and_survives_reopen() {
     let receipt = GovernanceReceipt::new(
         admission.clone(),
         Some(authorization.clone()),
-        true,
+        /*host_accepted*/ true,
         HandlerOutcome::HandlerCompleted {
             reported_success: true,
         },
@@ -188,8 +188,8 @@ async fn receipt_requires_its_exact_decisions() {
         .expect("open evidence");
     let receipt = GovernanceReceipt::new(
         decision(PolicyPhase::Admission, b"input"),
-        None,
-        false,
+        /*authorization*/ None,
+        /*host_accepted*/ false,
         HandlerOutcome::Blocked,
     );
 
@@ -290,7 +290,7 @@ async fn malformed_receipt_binding_is_rejected_before_insert() {
     let malformed = GovernanceReceipt::new(
         admission,
         Some(authorization),
-        true,
+        /*host_accepted*/ true,
         HandlerOutcome::HandlerCompleted {
             reported_success: true,
         },
@@ -315,7 +315,12 @@ async fn swapped_phase_and_invalid_schema_are_rejected() {
         .append_decision(&authorization)
         .await
         .expect("authorization row");
-    let swapped = GovernanceReceipt::new(authorization, None, false, HandlerOutcome::Blocked);
+    let swapped = GovernanceReceipt::new(
+        authorization,
+        /*authorization*/ None,
+        /*host_accepted*/ false,
+        HandlerOutcome::Blocked,
+    );
     assert!(matches!(
         store
             .append_receipt(&swapped)
@@ -347,7 +352,7 @@ async fn corrupted_stored_digest_fails_closed() {
     let receipt = GovernanceReceipt::new(
         admission.clone(),
         Some(authorization.clone()),
-        true,
+        /*host_accepted*/ true,
         HandlerOutcome::HandlerCompleted {
             reported_success: true,
         },
@@ -487,7 +492,7 @@ async fn receipt_read_rejects_decision_material_that_drifted_after_commit() {
     let receipt = GovernanceReceipt::new(
         admission.clone(),
         Some(authorization.clone()),
-        true,
+        /*host_accepted*/ true,
         HandlerOutcome::HandlerCompleted {
             reported_success: true,
         },
@@ -540,7 +545,12 @@ async fn immutable_triggers_reject_updates_and_deletes_for_both_tables() {
         .await
         .expect("open evidence");
     let admission = decision(PolicyPhase::Admission, b"input");
-    let receipt = GovernanceReceipt::new(admission.clone(), None, false, HandlerOutcome::Blocked);
+    let receipt = GovernanceReceipt::new(
+        admission.clone(),
+        /*authorization*/ None,
+        /*host_accepted*/ false,
+        HandlerOutcome::Blocked,
+    );
     store.append_decision(&admission).await.expect("admission");
     store.append_receipt(&receipt).await.expect("receipt");
     let raw = sqlite

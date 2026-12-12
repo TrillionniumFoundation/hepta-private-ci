@@ -225,7 +225,7 @@ fn expiry_is_durable_and_terminal_for_renewal() {
         )
         .unwrap();
 
-    assert_eq!(registry.expire_at(61_000).unwrap(), 1);
+    assert_eq!(registry.expire_at(/*now_unix_ms*/ 61_000).unwrap(), 1);
     assert_eq!(
         registry.prepare_renew("op:renew:late".into(), "lease:db:1".into(), [8; 32]),
         Err(LeaseRegistryErrorV1::InvalidTransition)
