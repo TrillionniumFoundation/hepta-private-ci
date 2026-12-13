@@ -458,12 +458,12 @@ impl<D: ProcessDriver> Supervisor<D> {
                 self.continue_release_change_after_owners_exit(agent_id, slot, now)
             }
             DeferredReleaseContinuation::RecoveredRollback => {
-                let source = slot
-                    .release_change
-                    .as_ref()
-                    .expect("pending release")
-                    .origin
-                    .clone();
+                let Some(change) = slot.release_change.as_ref() else {
+                    return Err(SupervisorError::Invalid(
+                        "missing pending release before recovered rollback".to_string(),
+                    ));
+                };
+                let source = change.origin.clone();
                 let source = self.refresh_release_for_transition(agent_id, &source)?;
                 self.verify_release_binding_against_transaction(
                     agent_id, slot, &source, /*target*/ false,
@@ -471,10 +471,12 @@ impl<D: ProcessDriver> Supervisor<D> {
                 slot.active_release = None;
                 if let Err(error) = self.start_release_slot(agent_id, slot, source, now) {
                     let message = crate::runtime::bounded_message(error.to_string());
-                    slot.release_change
-                        .as_mut()
-                        .expect("pending release")
-                        .deferred_continuation =
+                    let Some(change) = slot.release_change.as_mut() else {
+                        return Err(SupervisorError::Invalid(
+                            "missing pending release after recovered rollback failure".to_string(),
+                        ));
+                    };
+                    change.deferred_continuation =
                         Some(DeferredReleaseContinuation::RecoveredRollbackFailed {
                             message: message.clone(),
                         });
@@ -494,10 +496,12 @@ impl<D: ProcessDriver> Supervisor<D> {
                     }
                     return Err(error);
                 }
-                slot.release_change
-                    .as_mut()
-                    .expect("pending release")
-                    .deferred_continuation = None;
+                let Some(change) = slot.release_change.as_mut() else {
+                    return Err(SupervisorError::Invalid(
+                        "missing pending release after recovered rollback start".to_string(),
+                    ));
+                };
+                change.deferred_continuation = None;
                 Ok(true)
             }
             DeferredReleaseContinuation::RecoveredRollbackFailed { .. } => {
@@ -532,10 +536,11 @@ impl<D: ProcessDriver> Supervisor<D> {
         )?;
         // Retain the failed change after publication: the ordinary restart
         // and upgrade admission guards must remain closed until recovery.
-        let change = slot
-            .release_change
-            .as_ref()
-            .expect("failed recovered rollback");
+        let Some(change) = slot.release_change.as_ref() else {
+            return Err(SupervisorError::Invalid(
+                "missing failed recovered rollback after recovery publication".to_string(),
+            ));
+        };
         let failed = change.target.identity().to_string();
         let rollback = change.origin.identity().to_string();
         slot.event(
@@ -750,25 +755,21 @@ impl<D: ProcessDriver> Supervisor<D> {
                 }
             }
             ReleaseTransactionPhase::AutomaticRollbackStarting => {
+                let resume_rollback = slot.runtime.is_none()
+                    && matches!(
+                        record.lifecycle.lifecycle,
+                        AgentLifecycle::Stopped | AgentLifecycle::Failed
+                    );
                 slot.release_change = Some(ReleaseChange {
                     origin: source,
                     target,
                     prior_previous,
                     phase: ReleaseChangePhase::AutomaticRollbackStarting,
                     explicit_rollback,
-                    deferred_continuation: None,
+                    deferred_continuation: resume_rollback
+                        .then_some(DeferredReleaseContinuation::RecoveredRollback),
                 });
-                if slot.runtime.is_none()
-                    && matches!(
-                        record.lifecycle.lifecycle,
-                        AgentLifecycle::Stopped | AgentLifecycle::Failed
-                    )
-                {
-                    slot.release_change
-                        .as_mut()
-                        .expect("recovered rollback")
-                        .deferred_continuation =
-                        Some(DeferredReleaseContinuation::RecoveredRollback);
+                if resume_rollback {
                     let _ = self.resume_deferred_release(agent_id, slot, now)?;
                 }
             }
