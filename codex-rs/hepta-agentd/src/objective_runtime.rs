@@ -52,6 +52,9 @@ const MAX_RUN_START_RECORDS: usize = 4_096;
 const RUN_START_DIRECTORY: &str = "objective-run-start-v1";
 const RUN_START_FILE: &str = "journal.bin";
 
+#[path = "objective_history.rs"]
+mod history;
+
 #[path = "objective_input.rs"]
 mod input;
 pub use input::AgentdObjectiveInputOwnerV1;
@@ -419,6 +422,36 @@ impl ObjectiveRuntimeHost {
 /// The final canonical decision can abstain or defer an already compiled objective.
 fn permits_frozen_credit_preview(disposition: &str) -> bool {
     matches!(disposition, "compiled" | "canonical_ready")
+}
+
+// Historical matching uses the complete current typed body, including optional
+// fields. It grants no current admission; the submit gate below stays unchanged.
+fn objective_body_payload(body: &AuthBusObjectiveBody) -> Result<Vec<u8>, AgentdError> {
+    if body.spawn_generation == 0
+        || body.objective_revision == 0
+        || body.authority_epoch == 0
+        || body.source_envelope_json.is_empty()
+        || body.source_envelope_json.len() > PRODUCT_SOURCE_JSON_BYTES
+    {
+        return Err(invalid(
+            "objective generation, revision, authority or source bound is invalid",
+        ));
+    }
+    StableId::new(&body.run_id).map_err(|error| invalid(&format!("objective run id: {error}")))?;
+    for (digest, field) in [
+        (&body.runtime_body_digest, "runtime body"),
+        (&body.preference_state_digest, "preference state"),
+        (&body.model_tuple_digest, "model tuple"),
+        (&body.prompt_registry_digest, "prompt registry"),
+        (&body.artifact_set_digest, "artifact set"),
+    ] {
+        parse_digest(digest, field)?;
+    }
+    let bytes = serde_json::to_vec(body)?;
+    if bytes.len() > PRODUCT_BODY_JSON_BYTES {
+        return Err(invalid("encoded objective body exceeds 48 KiB"));
+    }
+    Ok(bytes)
 }
 
 fn objective_payload(
