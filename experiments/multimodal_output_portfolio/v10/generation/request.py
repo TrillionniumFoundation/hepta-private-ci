@@ -12,14 +12,20 @@ from PIL import Image
 ROOT=Path(__file__).resolve().parent
 
 
-def save(path):
-    cfg=fit_both()[0]
-    sites,k,basis,enc,ctl=cfg
-    if NAMES[k]!="trim_linear" or basis is not None:
-        raise ValueError("selected architecture differs")
+def save(path,stratified=False):
+    if stratified:
+        from spelling import fit_text,PICKS
+        sites,variants=fit_text()
+        enc,ctl=variants[1]
+    else:
+        sites,k,basis,enc,ctl=fit_both()[0]
+        if NAMES[k]!="trim_linear" or basis is not None:
+            raise ValueError("selected architecture differs")
     direct,a,b=ctl["ndu"]["ctl"]
     models=enc[0]+enc[1]+[direct,a]+b
     arrays={f"p{i}_{j}":z for i,m in enumerate(models) for j,z in enumerate(m)}
+    if stratified:
+        arrays["text_indices"]=np.array(PICKS)
     with path.open("xb") as f:
         np.savez_compressed(f,sites=sites,**arrays)
 
@@ -27,12 +33,17 @@ def save(path):
 def restore(path):
     with np.load(path,allow_pickle=False) as data:
         sites=data["sites"].tolist()
+        indices=data["text_indices"].tolist() if "text_indices" in data else None
+        if indices is not None:
+            from spelling import PICKS
+            if indices!=PICKS:
+                raise ValueError("unknown codebook indices")
         if len(sites)!=16 or len(set(sites))!=16 or not all(0<=x<576 for x in sites):
             raise ValueError("invalid pixel locations")
         models=[tuple(data[f"p{i}_{j}"] for j in range(4)) for i in range(14)]
     if not all(np.isfinite(t).all() for row in models for t in row):
         raise ValueError("invalid values")
-    return sites,[models[:4],models[4:8]],models[8],models[9],models[10:]
+    return sites,[models[:4],models[4:8]],models[8],models[9],models[10:],indices
 
 
 def read_packet(directory):
@@ -51,9 +62,14 @@ def read_packet(directory):
 
 
 def infer(raw,params,engine=None,commit=False):
-    sites,enc,direct,a,b=params
+    sites,enc,direct,a,b,indices=params
     t0=time.perf_counter_ns()
-    draft=np.stack([read(enc[0][j],cheap(raw,j,3,sites)[None])[0] for j in range(4)])[None]
+    def low(j):
+        if j==0 and indices is not None:
+            from spelling import sketch
+            return sketch(raw[0])
+        return cheap(raw,j,3,sites)
+    draft=np.stack([read(enc[0][j],low(j)[None])[0] for j in range(4)])[None]
     seen=[]
     def fetch(j):
         if j in seen or len(seen)>=2:
@@ -102,6 +118,7 @@ def run():
     cli=argparse.ArgumentParser()
     cli.add_argument("--weights",type=Path,default=ROOT/"controller.npz")
     cli.add_argument("--fit",action="store_true")
+    cli.add_argument("--stratified",action="store_true",help="fit with entropy-ranked text positions")
     cli.add_argument("--input",type=Path)
     cli.add_argument("--case",type=int,choices=range(64),default=47)
     cli.add_argument("--out",type=Path)
@@ -109,8 +126,10 @@ def run():
     cli.add_argument("--commit",action="store_true")
     args=cli.parse_args()
     if args.fit:
-        save(args.weights)
+        save(args.weights,args.stratified)
         return
+    if args.stratified:
+        cli.error("use --weights to select the fitted architecture for inference")
     if args.out is None or (args.commit and args.hia):
         cli.error("use --out for inference and choose only one of --commit and --hia")
     i=args.case if args.input is None else 0
