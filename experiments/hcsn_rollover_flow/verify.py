@@ -57,6 +57,8 @@ def main():
     run(*py, "-m", "native.relay_check")
     run(*py, "-m", "native.implicit_code")
     run(*py, "-m", "graded.scores")
+    run(*py, "-m", "distributed.fit")
+    run(*py, "-m", "distributed.compare")
     run(*py, "-m", "solve.verify")
     run(*py, "-m", "entropy.check")
     for name in ("sequence.check","sequence.transfer","sequence.quote_check","sequence.size_check",
@@ -77,6 +79,9 @@ def main():
                 assert (Path(temp)/f).read_bytes() == (ROOT/"depth"/f).read_bytes(), f
     if opt.proof:
         run(*py,"exit/check.py")
+        run(*py,"-m","distributed.smoke")
+        run(*py,"-m","distributed.slope")
+        run(*py,"-m","distributed.tight",*([str(opt.data.resolve())] if opt.data else []))
         run(*py,"-m","implicit.check")
         run(*py,"-m","implicit.tube")
         run(*py,"-m","implicit.finite")
@@ -130,6 +135,9 @@ def main():
                 run(*py,"-m","solve.reaudit",data,"--out",temp)
                 run(*py,"-m","write.cascade",data)
                 run(*py,"-m","graded.scores",data)
+                run(*py,"-m","distributed.compare",data)
+                run(*py,"-m","distributed.fit",data)
+                run(*py,"-m","distributed.fit",data,"--stable")
                 with (out/"reaudit.csv").open() as f:
                     records=list(csv.DictReader(f))
                 assert len(records)==45
