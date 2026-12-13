@@ -419,3 +419,79 @@ async fn a_partial_journal_schema_is_not_silently_recreated() {
     .expect("still exactly the original rejected image");
     assert_eq!(after, before);
 }
+
+#[tokio::test]
+async fn existing_claim_guards_are_fully_checked_before_reopen_can_repair_them() {
+    for drift in ["missing-one", "missing-all", "different-definition"] {
+        let fixture = Fixture::new().await;
+        match drift {
+            "missing-one" => {
+                sqlx::query("DROP TRIGGER compaction_outbox_new_claim_guard_v3")
+                    .execute(&fixture.pool)
+                    .await
+                    .expect("persist a partial claim group");
+            }
+            "missing-all" => {
+                sqlx::raw_sql(
+                    "DROP TRIGGER compaction_outbox_claim_protocol_guard_v3;
+                     DROP TRIGGER compaction_outbox_active_claim_guard_v3;
+                     DROP TRIGGER compaction_outbox_new_claim_guard_v3;",
+                )
+                .execute(&fixture.pool)
+                .await
+                .expect("an enforced database cannot become a pre-claim legacy image");
+            }
+            "different-definition" => {
+                sqlx::raw_sql(
+                    "DROP TRIGGER compaction_outbox_claim_protocol_guard_v3;
+                     CREATE TRIGGER compaction_outbox_claim_protocol_guard_v3
+                     BEFORE UPDATE OF claim_protocol_version ON compaction_outbox
+                     BEGIN SELECT 1; END;",
+                )
+                .execute(&fixture.pool)
+                .await
+                .expect("the same name with a different complete definition");
+            }
+            _ => unreachable!(),
+        }
+        let before_schema: Vec<(String, String, String)> = sqlx::query_as(
+            "SELECT type, name, sql FROM sqlite_schema WHERE sql IS NOT NULL ORDER BY type, name",
+        )
+        .fetch_all(&fixture.pool)
+        .await
+        .expect("complete rejected schema");
+        let before_owner: Vec<String> = sqlx::query_scalar(
+            "SELECT json_array(owner_id, root_key_digest, lease_token_digest, lease_epoch,
+                    lease_expires_at_unix_seconds, updated_at_unix_seconds)
+             FROM compaction_owner_fence_v2 ORDER BY owner_id",
+        )
+        .fetch_all(&fixture.pool)
+        .await
+        .expect("every original owner column");
+        assert!(
+            matches!(
+                fixture.reopen().await,
+                Err(crate::durable_v2::CompactionCoordinatorErrorV2::Durable(
+                    DurableCompactionError::Corrupt(_)
+                ))
+            ),
+            "{drift}"
+        );
+        let after_schema: Vec<(String, String, String)> = sqlx::query_as(
+            "SELECT type, name, sql FROM sqlite_schema WHERE sql IS NOT NULL ORDER BY type, name",
+        )
+        .fetch_all(&fixture.pool)
+        .await
+        .expect("schema was not silently repaired");
+        let after_owner: Vec<String> = sqlx::query_scalar(
+            "SELECT json_array(owner_id, root_key_digest, lease_token_digest, lease_epoch,
+                    lease_expires_at_unix_seconds, updated_at_unix_seconds)
+             FROM compaction_owner_fence_v2 ORDER BY owner_id",
+        )
+        .fetch_all(&fixture.pool)
+        .await
+        .expect("rejected open did not advance owner authority");
+        assert_eq!(after_schema, before_schema, "{drift}");
+        assert_eq!(after_owner, before_owner, "{drift}");
+    }
+}
