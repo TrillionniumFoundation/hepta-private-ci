@@ -116,7 +116,10 @@ impl SyncAcknowledgementGate {
             if record.state != OutboxState::InFlight || record.attempts != 1 {
                 return Err(invalid_gate());
             }
-            let token = state.next_token.checked_add(/*rhs*/ 1).ok_or_else(invalid_gate)?;
+            let token = state
+                .next_token
+                .checked_add(/*rhs*/ 1)
+                .ok_or_else(invalid_gate)?;
             state.next_token = token;
             state.pending = Some(PendingAcknowledgement {
                 token,

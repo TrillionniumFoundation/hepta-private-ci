@@ -12,9 +12,9 @@ use codex_hepta_matrix_store::OutboxRecord;
 use codex_hepta_matrix_store::OutboxState;
 use codex_hepta_paths::HeptaFleetRoot;
 
-use super::SyncAcknowledgementGate;
 use super::super::arm_post_send_pre_mark_ack_drop_once;
 use super::super::consume_post_send_pre_mark_ack_drop;
+use super::SyncAcknowledgementGate;
 
 type TestResult = Result<(), Box<dyn std::error::Error>>;
 
@@ -107,8 +107,11 @@ async fn unrelated_sends_neither_arm_nor_release_the_exact_gate() -> TestResult 
     let mut unrelated = fixture.record.clone();
     unrelated.stable_txn_id = MatrixTransactionId::parse("hepta-v1-unrelated-txn")?;
     unrelated.payload = b"another reply".to_vec();
-    gate.before_send(&fixture.sdk_root, &unrelated)?
-        .response(&unrelated, &fixture.event_id, /*dropped*/ false)?;
+    gate.before_send(&fixture.sdk_root, &unrelated)?.response(
+        &unrelated,
+        &fixture.event_id,
+        /*dropped*/ false,
+    )?;
     assert_eq!(*gate.held.borrow(), 0);
 
     let first = gate.before_send(&fixture.sdk_root, &fixture.record)?;
@@ -120,8 +123,11 @@ async fn unrelated_sends_neither_arm_nor_release_the_exact_gate() -> TestResult 
     first.response(&fixture.record, &fixture.event_id, /*dropped*/ true)?;
     let token = *gate.held.borrow();
     assert_ne!(token, 0);
-    gate.before_send(&fixture.sdk_root, &unrelated)?
-        .response(&unrelated, &fixture.event_id, /*dropped*/ false)?;
+    gate.before_send(&fixture.sdk_root, &unrelated)?.response(
+        &unrelated,
+        &fixture.event_id,
+        /*dropped*/ false,
+    )?;
     assert_eq!(*gate.held.borrow(), token);
     let other_instance = SyncAcknowledgementGate::default();
     other_instance.wait_for_second_response().await?;
@@ -147,8 +153,11 @@ async fn unrelated_sends_neither_arm_nor_release_the_exact_gate() -> TestResult 
     std::fs::remove_file(marker)?;
     let mut retry = fixture.record.clone();
     retry.attempts = 2;
-    gate.before_send(&fixture.sdk_root, &retry)?
-        .response(&retry, &fixture.event_id, /*dropped*/ false)?;
+    gate.before_send(&fixture.sdk_root, &retry)?.response(
+        &retry,
+        &fixture.event_id,
+        /*dropped*/ false,
+    )?;
     sync.await?;
     Ok(())
 }
@@ -177,8 +186,11 @@ async fn changed_retry_identity_cannot_release_and_owned_event_error_does_releas
         Poll::Pending
     ));
     retry.generation = fixture.record.generation;
-    gate.before_send(&fixture.sdk_root, &retry)?
-        .response(&retry, &fixture.event_id, /*dropped*/ false)?;
+    gate.before_send(&fixture.sdk_root, &retry)?.response(
+        &retry,
+        &fixture.event_id,
+        /*dropped*/ false,
+    )?;
     sync.await?;
 
     let fixture = new_fixture()?;

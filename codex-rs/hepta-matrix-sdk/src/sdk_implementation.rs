@@ -292,9 +292,7 @@ impl MatrixSdkClient {
     }
 
     #[cfg(feature = "qualification-failpoints")]
-    pub(super) fn qualification_sync_gate(
-        &self,
-    ) -> &crate::qualification::SyncAcknowledgementGate {
+    pub(super) fn qualification_sync_gate(&self) -> &crate::qualification::SyncAcknowledgementGate {
         &self.qualification_sync_gate
     }
 
