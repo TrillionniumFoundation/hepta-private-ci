@@ -66,6 +66,7 @@ def main():
         run(*py, "-m", package+".check", *(["--inputs", str(opt.data.resolve())] if opt.data else []))
     assert json.loads(run(*py, "-m", "depth.certificate", capture=True)) == json.loads(
         (ROOT/"depth/certificate.json").read_text())
+    run(*py,"-m","write.cascade")
     if opt.depth:
         with tempfile.TemporaryDirectory() as temp:
             run(*py, "-m", "depth.run", "--output", temp)
@@ -74,6 +75,9 @@ def main():
     if opt.proof:
         run(*py,"exit/check.py")
         run(*py,"-m","implicit.check")
+        run(*py,"-m","implicit.tube")
+        assert json.loads(run(*py,"-m","implicit.link",capture=True))==json.loads(
+            (ROOT/"implicit/link.json").read_text())
         run(*py,"-m","identify.enclosure")
         with tempfile.TemporaryDirectory() as temp:
             for module in ("probe","quadratic","single","calibrate","check"):
@@ -114,6 +118,7 @@ def main():
                     for f in (ROOT/"solve").glob(name):
                         shutil.copy(f,out)
                 run(*py,"-m","solve.reaudit",data,"--out",temp)
+                run(*py,"-m","write.cascade",data)
                 with (out/"reaudit.csv").open() as f:
                     records=list(csv.DictReader(f))
                 assert len(records)==45
