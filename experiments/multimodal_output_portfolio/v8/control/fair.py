@@ -5,7 +5,6 @@ from pathlib import Path
 import hashlib
 import json
 import numpy as np
-from scipy.optimize import linprog
 from recourse import derivative, solve, conditional_choices, bits
 from sweep import screen
 
@@ -50,6 +49,7 @@ def oracle(tab,weight):
 
 
 def column_generation(tab,groups,rounds=80):
+    from scipy.optimize import linprog
     # The group labels and the conditional thresholds are known at the root.
     pre=solve(*tab)
     baseline,desc=fixed(tab,pre)
