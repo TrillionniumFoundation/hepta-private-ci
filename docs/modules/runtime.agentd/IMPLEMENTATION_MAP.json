@@ -195,7 +195,7 @@
       "nativeSymbol": "crate::AgentdMethod::RunStart",
       "sourcePath": "codex-rs/hepta-agentd/src/state_control.rs",
       "sourcePathExists": true,
-      "sourceBlob": "02aaef9e7c6102658a3b685d7b70028dea2b090b"
+      "sourceBlob": "2ff0fed716c6e0843db7135ea4c24c3ab9473c1f"
     },
     {
       "designOperation": "agentd_neuron_owner",
@@ -335,7 +335,7 @@
       ],
       "sourceSemantics": "The actual response requires the runner/provider pair and the existing serving-profile host predicate. Missing or legacy Production host does not advertise; explicit Development/Test compatibility remains. This is configuration readiness, not current request admission.",
       "sourcePathExists": true,
-      "sourceBlob": "afba19c6cb215bade164358cd850c9be7bb21716"
+      "sourceBlob": "2097d6bb943d42634e535acb02e79fb748c26725"
     },
     {
       "operation": "retrieval_context_provider",
@@ -390,7 +390,7 @@
       "sourcePathExists": true,
       "buildTarget": "codex-hepta-agentd",
       "sourceSemantics": "Write-once compatibility, shadow, deterministic canary, and required profiles preserve existing authentication and owner final-use checks. Observation-only delivery keeps compatibility ordering and optional ranker, while the sole LedgerWriter records empty HNMF delivered candidates, false exposure, and no HNMF publication/downstream-policy digest. This source mapping is not a platform-execution, rollout, or efficacy claim.",
-      "sourceBlob": "87e95cdb479d104893aa43a0d0f7d83355f03aac"
+      "sourceBlob": "42d72bc7e307b5d165694a8a5bb5103f2670f6a3"
     }
   ],
   "repositoryControlledGaps": [
@@ -462,7 +462,31 @@
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-agentd",
-      "object": "9a057ea463c298753184b152f37dcc7efba2775a"
+      "object": "215bd6375ab348ad57ec9461a3adca03c21bf577"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+      "object": "8f7f7b49be704930fa07e31fcf151c20e305d4ef"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_modes_tests.rs",
+      "object": "0a0fea43f970d0e09ff789c83f6e3e7238fe717f"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_provider.rs",
+      "object": "667642d6c4936eb61de17878d80e072004d2b854"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_provider_tests.rs",
+      "object": "5a90c8b1e0bd539a000f008874e38f269f41f788"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "object": "42d72bc7e307b5d165694a8a5bb5103f2670f6a3"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/config_tests.rs",
+      "object": "4fcedf6028f885d9aff5954710e7a0d2333f38fb"
     },
     {
       "path": "codex-rs/hepta-agentd/src/intelligence_learning_host_tests.rs",
@@ -494,7 +518,7 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/lane_b_runtime_tests.rs",
-      "object": "aed29fe2689084b405dba3864dfcc3375bbf6708"
+      "object": "ef7acdfd537275cdfabcd808e6898c7b94a9f772"
     },
     {
       "path": "codex-rs/hepta-agentd/src/main.rs",
@@ -510,7 +534,7 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/runtime_tests.rs",
-      "object": "e89dd8757e79a3297dc51dd24336e6b13da847b5"
+      "object": "675de5f49f1593e4b8296dc7a6cf3e216ca5152f"
     },
     {
       "path": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
@@ -518,15 +542,15 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/state.rs",
-      "object": "afba19c6cb215bade164358cd850c9be7bb21716"
+      "object": "2097d6bb943d42634e535acb02e79fb748c26725"
     },
     {
       "path": "codex-rs/hepta-agentd/src/state_control.rs",
-      "object": "02aaef9e7c6102658a3b685d7b70028dea2b090b"
+      "object": "2ff0fed716c6e0843db7135ea4c24c3ab9473c1f"
     },
     {
       "path": "codex-rs/hepta-agentd/src/state_isolation_tests.rs",
-      "object": "2c939adf0e06464ea3da7f543562030ce5389bc5"
+      "object": "2c9ff5f87463b194e385716378eab8dc8d2cc370"
     },
     {
       "path": "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs",
@@ -550,14 +574,14 @@
     },
     {
       "path": "docs/modules/runtime.agentd/TECHNICAL.md",
-      "object": "b160241038ac61b1d1cf15ae462df8e121d74943"
+      "object": "4ff644858c8d144f43403b7e56d5666a1b1581f2"
     }
   ],
   "mappingSourceIdentityMode": "exact_blob",
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "d6f5750a89ba5af2f90a1ddaab1e82ea5620e885",
-    "tree": "a61e7d0271d07048b6a6afc65998200b4b402de9"
+    "commit": "358233b8f14bca4e00b18355354c69d4d7e8cf90",
+    "tree": "e93ed8ec91f1b4e64839d619d0fa9ca2ee3205da"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
