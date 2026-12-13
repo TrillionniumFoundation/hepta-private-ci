@@ -71,7 +71,8 @@ if __name__ == "__main__":
     def blob(b):
         return "zlib.decompress(base64.b64decode(%r))" % base64.b64encode(zlib.compress(b, 9))
     extended = sys.argv[2:3] == ["controls"]
-    transfer = sys.argv[2:3] == ["replicate"]
+    quote = sys.argv[2:3] == ["quote"]
+    transfer = quote or sys.argv[2:3] == ["replicate"]
     tuned = transfer or sys.argv[2:3] == ["tune"]
     deep = extended or tuned or sys.argv[2:3] == ["blocks"]
     code = (here / "gpu.cu").read_text()
@@ -96,7 +97,10 @@ if __name__ == "__main__":
         code = replicate(code)
         assert all(m not in " ".join(names).split() for m in MODULES)
         names = names[:2] + MODULES
-    args = [int(i) for i in sys.argv[3 if deep else 2:]] or ([2400, 6, 7, 15] if transfer else [1600, 5, 7, 13] if tuned else [1600, 5, 7, 15] if extended else [1600, 5, 0, 7])
+    if quote:
+        from sequence.quote import build
+        code, LOOK = build(code)
+    args = [int(i) for i in sys.argv[3 if deep else 2:]] or ([2400, 6, 7, 13] if quote else [2400, 6, 7, 15] if transfer else [1600, 5, 7, 13] if tuned else [1600, 5, 7, 15] if extended else [1600, 5, 0, 7])
     assert len(args) == 4
     Path(sys.argv[1]).write_text(source + "run(%s,%s,%r,%r)\n" % (
         blob(LOOK.astype("<f4").tobytes()), blob(code.encode()), names, args))
