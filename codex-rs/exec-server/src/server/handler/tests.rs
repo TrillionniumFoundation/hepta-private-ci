@@ -18,6 +18,8 @@ use crate::protocol::ReadParams;
 use crate::protocol::ReadResponse;
 use crate::protocol::TerminateParams;
 use crate::protocol::TerminateResponse;
+use crate::protocol::WriteParams;
+use crate::protocol::WriteStatus;
 use crate::rpc::RpcNotificationSender;
 use crate::server::session_registry::SessionRegistry;
 
@@ -166,7 +168,7 @@ async fn terminate_reports_false_after_process_exit() {
     handler.shutdown().await;
 }
 
-#[tokio::test(start_paused = true)]
+#[tokio::test]
 async fn long_poll_read_fails_after_session_resume() {
     let (first_tx, _first_rx) = mpsc::channel(16);
     let registry = SessionRegistry::new(crate::ExecServerTelemetry::default());
@@ -185,16 +187,21 @@ async fn long_poll_read_fails_after_session_resume() {
         .expect("initialize");
     first_handler.initialized().expect("initialized");
 
-    // Wait on the process's input pipe rather than using a host timer or ping.
+    // Keep the child quiet until the resumed session explicitly releases it.
+    // A manually polled read establishes the pending state without sleeping.
+    let process_id = ProcessId::from("proc-long-poll");
     let mut params = exec_params_with_argv(
-        "proc-long-poll",
-        shell_argv("IFS= read -r _wait", "set /p _wait="),
+        process_id.as_str(),
+        shell_argv(
+            "IFS= read -r _wait && printf 'resumed\\n'",
+            r#"set /p "_wait="&& echo resumed"#,
+        ),
     );
     params.pipe_stdin = true;
     first_handler.exec(params).await.expect("start process");
 
     let mut read = Box::pin(first_handler.exec_read(ReadParams {
-        process_id: ProcessId::from("proc-long-poll"),
+        process_id: process_id.clone(),
         after_seq: None,
         max_bytes: None,
         wait_ms: Some(500),
@@ -220,12 +227,29 @@ async fn long_poll_read_fails_after_session_resume() {
         .initialized()
         .expect("initialized second connection");
 
-    let err = read.await.expect_err("evicted long-poll read should fail");
+    let write = second_handler
+        .exec_write(WriteParams {
+            process_id: process_id.clone(),
+            chunk: b"release\r\n".to_vec().into(),
+            write_id: "release-after-resume".to_string(),
+        })
+        .await
+        .expect("the resumed session should release the child");
+    assert_eq!(write.status, WriteStatus::Accepted);
+
+    let err = tokio::time::timeout(Duration::from_secs(5), read)
+        .await
+        .expect("an evicted read must finish")
+        .expect_err("evicted long-poll read should fail");
     assert_eq!(err.code, -32600);
     assert_eq!(
         err.message,
         "session has been resumed by another connection"
     );
+
+    let (output, exit_code) = read_process_until_closed(&second_handler, process_id).await;
+    assert_eq!(output.replace("\r\n", "\n"), "resumed\n");
+    assert_eq!(exit_code, Some(0));
 
     second_handler.shutdown().await;
     registry.shutdown().await;
