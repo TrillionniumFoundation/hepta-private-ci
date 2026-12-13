@@ -61,7 +61,7 @@ def main():
     run(*py, "-m", "distributed.compare")
     for name in ("distributed.mixed", "distributed.entropy", "onset.causal", "onset.margin",
                  "onset.deep", "onset.native", "charge.replay", "charge.pulse", "charge.stream",
-                 "charge.integer"):
+                 "charge.integer", "charge.sparse_edit", "charge.edit_run", "charge.edit_clock"):
         run(*py, "-m", name)
     run(*py, "-m", "charge.stream", "--extended")
     run(*py, "-m", "solve.verify")
@@ -154,7 +154,7 @@ def main():
                 run(*py,"-m","distributed.compare",data)
                 for name in ("onset.causal", "onset.margin", "onset.deep", "distributed.mixed",
                              "charge.replay", "charge.pulse", "charge.stream", "charge.integer",
-                             "charge.prefix"):
+                             "charge.prefix", "charge.sparse_edit", "charge.edit_run"):
                     run(*py,"-m",name,data)
                 run(*py, "-m", "charge.stream", data, "--extended")
                 run(*py,"-m","distributed.fit",data)

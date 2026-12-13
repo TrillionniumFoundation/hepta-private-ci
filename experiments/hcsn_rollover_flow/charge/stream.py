@@ -12,8 +12,8 @@ from implicit.cell import TABLE
 from overwrite.replay import norm
 
 
-def trial(data,exe,name,idle,inspect=None,extended=False):
-    x,w,y,scale,_=design(data,name)
+def trial(data,exe,name,idle,inspect=None,extended=False,model=None):
+    x,w,y,scale,_=design(data,name) if model is None else model
     c,n=w.shape[1],len(x)
     buf=(TABLE.astype("<f8").tobytes()+np.array([n,c,13 if extended else 2,idle],"<i4").tobytes()
          +np.array([scale],"<f8").tobytes()+w.T.astype("<f8").tobytes()+x.astype("<f8").tobytes())
