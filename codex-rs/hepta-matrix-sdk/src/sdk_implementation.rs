@@ -143,22 +143,44 @@ impl MatrixSdkClient {
         device_display_name: Option<&str>,
     ) -> Result<(Self, MatrixSession), MatrixSdkError> {
         let startup_deadline = tokio::time::Instant::now() + MATRIX_STARTUP_TIMEOUT;
+        #[cfg(test)]
+        let diagnostic_started = std::time::Instant::now();
+        #[cfg(test)]
+        startup_diagnostics::event("login_or_restore", diagnostic_started, "start");
         let sidecar =
             Self::build_until(layout, config.clone(), store_passphrase, startup_deadline).await?;
+        #[cfg(test)]
+        startup_diagnostics::event("login_or_restore_build", diagnostic_started, "ready");
 
         if let Some(session) = load_session(sidecar.paths.session())? {
+            #[cfg(test)]
+            startup_diagnostics::event("login_or_restore_session", diagnostic_started, "present");
             verify_session_identity(&sidecar.config, &session)?;
             let restore = Self::authenticate_until(
                 startup_deadline,
                 sidecar.client.restore_session(session.clone()),
             )
             .await;
+            #[cfg(test)]
+            startup_diagnostics::event(
+                "login_or_restore_authenticate",
+                diagnostic_started,
+                if restore.is_ok() { "ready" } else { "rejected" },
+            );
             if restore.is_ok() {
                 sidecar.finish_startup(startup_deadline)?;
+                #[cfg(test)]
+                startup_diagnostics::event("login_or_restore", diagnostic_started, "complete");
                 return Ok((sidecar, session));
             }
         }
 
+        #[cfg(test)]
+        startup_diagnostics::event(
+            "login_or_restore",
+            diagnostic_started,
+            "fresh_client_fallback",
+        );
         drop(sidecar);
         Self::login_password_until(
             layout,
@@ -172,17 +194,41 @@ impl MatrixSdkClient {
     }
 
     fn finish_startup(&self, startup_deadline: tokio::time::Instant) -> Result<(), MatrixSdkError> {
+        #[cfg(test)]
+        let diagnostic_started = std::time::Instant::now();
+        #[cfg(test)]
+        startup_diagnostics::event("finish_startup", diagnostic_started, "start");
         // Local persistence can finish after its deadline. Reject an expired
         // client before event-cache activation, without pretending that an
         // already completed session/store write has been rolled back.
         if tokio::time::Instant::now() >= startup_deadline {
+            #[cfg(test)]
+            startup_diagnostics::event(
+                "finish_startup",
+                diagnostic_started,
+                "expired_before_activation",
+            );
             return Err(MatrixSdkError::Initialization);
         }
         self.verify_authenticated_identity()?;
+        #[cfg(test)]
+        startup_diagnostics::event("finish_startup_identity", diagnostic_started, "ready");
+        #[cfg(test)]
+        startup_diagnostics::event("finish_startup_event_cache", diagnostic_started, "start");
         self.enable_event_cache()?;
+        #[cfg(test)]
+        startup_diagnostics::event("finish_startup_event_cache", diagnostic_started, "ready");
         if tokio::time::Instant::now() >= startup_deadline {
+            #[cfg(test)]
+            startup_diagnostics::event(
+                "finish_startup",
+                diagnostic_started,
+                "expired_after_activation",
+            );
             return Err(MatrixSdkError::Initialization);
         }
+        #[cfg(test)]
+        startup_diagnostics::event("finish_startup", diagnostic_started, "complete");
         Ok(())
     }
 
@@ -192,7 +238,13 @@ impl MatrixSdkClient {
         store_passphrase: Option<&str>,
         startup_deadline: tokio::time::Instant,
     ) -> Result<Self, MatrixSdkError> {
+        #[cfg(test)]
+        let diagnostic_started = std::time::Instant::now();
+        #[cfg(test)]
+        startup_diagnostics::event("build_until", diagnostic_started, "start");
         if tokio::time::Instant::now() >= startup_deadline {
+            #[cfg(test)]
+            startup_diagnostics::event("build_until", diagnostic_started, "expired_before_poll");
             return Err(MatrixSdkError::Initialization);
         }
         let sidecar = tokio::time::timeout_at(
@@ -200,12 +252,22 @@ impl MatrixSdkClient {
             Self::build(layout, config, store_passphrase),
         )
         .await
-        .map_err(|_| MatrixSdkError::Initialization)??;
+        .map_err(|_| {
+            #[cfg(test)]
+            startup_diagnostics::event("build_until", diagnostic_started, "timer_elapsed");
+            MatrixSdkError::Initialization
+        })??;
+        #[cfg(test)]
+        startup_diagnostics::event("build_until", diagnostic_started, "inner_ready");
         // A synchronous KDF can finish a poll after the timer expires. Reject
         // that result before activating a session or starting a fresh request.
         if tokio::time::Instant::now() >= startup_deadline {
+            #[cfg(test)]
+            startup_diagnostics::event("build_until", diagnostic_started, "ready_after_deadline");
             return Err(MatrixSdkError::Initialization);
         }
+        #[cfg(test)]
+        startup_diagnostics::event("build_until", diagnostic_started, "complete");
         Ok(sidecar)
     }
 
@@ -213,18 +275,52 @@ impl MatrixSdkClient {
         startup_deadline: tokio::time::Instant,
         request: impl std::future::Future<Output = Result<T, E>>,
     ) -> Result<T, MatrixSdkError> {
+        #[cfg(test)]
+        let diagnostic_started = std::time::Instant::now();
         let now = tokio::time::Instant::now();
         if now >= startup_deadline {
+            #[cfg(test)]
+            startup_diagnostics::event(
+                "authenticate_until",
+                diagnostic_started,
+                "expired_before_poll",
+            );
             return Err(MatrixSdkError::Authentication);
         }
         let request_deadline = startup_deadline.min(now + MATRIX_STARTUP_REQUEST_TIMEOUT);
+        #[cfg(test)]
+        startup_diagnostics::event("authenticate_until", diagnostic_started, "start");
         let response = tokio::time::timeout_at(request_deadline, request)
             .await
-            .map_err(|_| MatrixSdkError::Authentication)?
-            .map_err(|_| MatrixSdkError::Authentication)?;
+            .map_err(|_| {
+                #[cfg(test)]
+                startup_diagnostics::event(
+                    "authenticate_until",
+                    diagnostic_started,
+                    "timer_elapsed",
+                );
+                MatrixSdkError::Authentication
+            })?
+            .map_err(|_| {
+                #[cfg(test)]
+                startup_diagnostics::event(
+                    "authenticate_until",
+                    diagnostic_started,
+                    "request_error",
+                );
+                MatrixSdkError::Authentication
+            })?;
         if tokio::time::Instant::now() >= request_deadline {
+            #[cfg(test)]
+            startup_diagnostics::event(
+                "authenticate_until",
+                diagnostic_started,
+                "ready_after_deadline",
+            );
             return Err(MatrixSdkError::Authentication);
         }
+        #[cfg(test)]
+        startup_diagnostics::event("authenticate_until", diagnostic_started, "complete");
         Ok(response)
     }
 
@@ -233,14 +329,34 @@ impl MatrixSdkClient {
         config: MatrixSidecarConfig,
         store_passphrase: Option<&str>,
     ) -> Result<Self, MatrixSdkError> {
+        #[cfg(test)]
+        let diagnostic_started = std::time::Instant::now();
+        #[cfg(test)]
+        startup_diagnostics::event("build", diagnostic_started, "start");
         let paths = MatrixSdkPaths::prepare(layout, &config)?;
+        #[cfg(test)]
+        startup_diagnostics::event("build_paths", diagnostic_started, "ready");
+        #[cfg(test)]
+        startup_diagnostics::event("build_client", diagnostic_started, "start");
         let client = Client::builder()
             .homeserver_url(config.binding.homeserver.as_str())
             .sqlite_store_with_cache_path(paths.state(), paths.cache(), store_passphrase)
             .handle_refresh_tokens()
             .build()
             .await
-            .map_err(|_| MatrixSdkError::Initialization)?;
+            .map_err(|error| {
+                #[cfg(test)]
+                startup_diagnostics::event(
+                    "build_client",
+                    diagnostic_started,
+                    startup_diagnostics::client_error_class(&error),
+                );
+                #[cfg(not(test))]
+                let _ = error;
+                MatrixSdkError::Initialization
+            })?;
+        #[cfg(test)]
+        startup_diagnostics::event("build_client", diagnostic_started, "ready");
         // The SDK's own sync token is only an optimization for its normal
         // sync loop.  Hepta persists the authoritative cursor in its durable
         // inbox store and always supplies that cursor explicitly.  Clear a
@@ -251,7 +367,17 @@ impl MatrixSdkClient {
             .state_store()
             .remove_kv_data(StateStoreDataKey::SyncToken)
             .await
-            .map_err(|_| MatrixSdkError::Initialization)?;
+            .map_err(|_| {
+                #[cfg(test)]
+                startup_diagnostics::event(
+                    "build_remove_sync_token",
+                    diagnostic_started,
+                    "store_error",
+                );
+                MatrixSdkError::Initialization
+            })?;
+        #[cfg(test)]
+        startup_diagnostics::event("build_remove_sync_token", diagnostic_started, "ready");
         let save_session_path = paths.session().to_path_buf();
         let reload_session_path = paths.session().to_path_buf();
         client
@@ -277,8 +403,21 @@ impl MatrixSdkClient {
                     })
                 }),
             )
-            .map_err(|_| MatrixSdkError::Initialization)?;
+            .map_err(|_| {
+                #[cfg(test)]
+                startup_diagnostics::event(
+                    "build_session_callbacks",
+                    diagnostic_started,
+                    "registration_error",
+                );
+                MatrixSdkError::Initialization
+            })?;
+        #[cfg(test)]
+        startup_diagnostics::event("build_session_callbacks", diagnostic_started, "ready");
         verify_homeserver(&config, &client)?;
+        #[cfg(test)]
+        startup_diagnostics::event("build", diagnostic_started, "complete");
+
         Ok(Self {
             client,
             config,
@@ -386,10 +525,17 @@ impl MatrixSdkClient {
     }
 
     fn enable_event_cache(&self) -> Result<(), MatrixSdkError> {
-        self.client
-            .event_cache()
-            .subscribe()
-            .map_err(|_| MatrixSdkError::Initialization)
+        #[cfg(test)]
+        let diagnostic_started = std::time::Instant::now();
+        self.client.event_cache().subscribe().map_err(|_| {
+            #[cfg(test)]
+            startup_diagnostics::event(
+                "enable_event_cache",
+                diagnostic_started,
+                "subscription_error",
+            );
+            MatrixSdkError::Initialization
+        })
     }
 
     fn verify_authenticated_identity(&self) -> Result<(), MatrixSdkError> {
@@ -666,10 +812,20 @@ fn verify_homeserver(config: &MatrixSidecarConfig, client: &Client) -> Result<()
 }
 
 fn load_session(path: &std::path::Path) -> Result<Option<MatrixSession>, MatrixSdkError> {
+    #[cfg(test)]
+    let diagnostic_started = std::time::Instant::now();
     let metadata = match std::fs::symlink_metadata(path) {
         Ok(metadata) => metadata,
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(None),
-        Err(_) => return Err(MatrixSdkError::Initialization),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+            #[cfg(test)]
+            startup_diagnostics::event("load_session", diagnostic_started, "absent");
+            return Ok(None);
+        }
+        Err(_) => {
+            #[cfg(test)]
+            startup_diagnostics::event("load_session", diagnostic_started, "metadata_io_error");
+            return Err(MatrixSdkError::Initialization);
+        }
     };
     if !metadata.file_type().is_file()
         || !session_file_is_single_link(&metadata)
@@ -677,11 +833,21 @@ fn load_session(path: &std::path::Path) -> Result<Option<MatrixSession>, MatrixS
         || metadata.len() > MATRIX_SESSION_MAX_BYTES
         || !session_file_mode_is_private(&metadata)
     {
+        #[cfg(test)]
+        startup_diagnostics::event("load_session", diagnostic_started, "metadata_rejected");
         return Err(MatrixSdkError::Initialization);
     }
-    serde_json::from_slice(&std::fs::read(path).map_err(|_| MatrixSdkError::Initialization)?)
-        .map(Some)
-        .map_err(|_| MatrixSdkError::Initialization)
+    serde_json::from_slice(&std::fs::read(path).map_err(|_| {
+        #[cfg(test)]
+        startup_diagnostics::event("load_session", diagnostic_started, "read_io_error");
+        MatrixSdkError::Initialization
+    })?)
+    .map(Some)
+    .map_err(|_| {
+        #[cfg(test)]
+        startup_diagnostics::event("load_session", diagnostic_started, "decode_error");
+        MatrixSdkError::Initialization
+    })
 }
 
 #[derive(Debug)]
@@ -956,3 +1122,38 @@ mod startup_deadline_tests;
 #[cfg(test)]
 #[path = "sdk_store_version_migration_tests.rs"]
 mod store_version_migration_tests;
+
+// Diagnostics are emitted only by the existing unit-test binary. These helpers
+// never format errors, paths, passphrases, sessions, database bytes or identities.
+#[cfg(test)]
+mod startup_diagnostics {
+    pub(super) fn event(stage: &'static str, started: std::time::Instant, class: &'static str) {
+        eprintln!(
+            "matrix_startup stage={stage} class={class} elapsed_us={}",
+            started.elapsed().as_micros(),
+        );
+    }
+
+    pub(super) fn client_error_class(error: &matrix_sdk::ClientBuildError) -> &'static str {
+        match error {
+            matrix_sdk::ClientBuildError::SqliteStore(error) => {
+                use matrix_sdk_sqlite::OpenStoreError;
+
+                match error {
+                    OpenStoreError::CreateDir(_) => "sqlite_create_directory",
+                    OpenStoreError::CreatePool(_) => "sqlite_create_pool",
+                    OpenStoreError::LoadVersion(_) => "sqlite_load_version",
+                    OpenStoreError::MissingVersion => "sqlite_missing_version",
+                    OpenStoreError::InvalidVersion => "sqlite_invalid_version",
+                    OpenStoreError::Migration(_) => "sqlite_migration",
+                    OpenStoreError::Pool(_) => "sqlite_pool",
+                    OpenStoreError::InitCipher(_) => "sqlite_initialize_cipher",
+                    OpenStoreError::LoadCipher(_) => "sqlite_load_cipher",
+                    OpenStoreError::SaveCipher(_) => "sqlite_save_cipher",
+                    _ => "sqlite_other",
+                }
+            }
+            _ => "client_build_other",
+        }
+    }
+}
