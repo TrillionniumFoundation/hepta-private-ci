@@ -798,3 +798,6 @@ fn uncertain_withdrawal_persistence_fences_use_until_exact_reconciliation() {
 
 #[path = "owner_service_clock_positive_tests.rs"]
 mod clock_positive_tests;
+
+#[path = "typed_candidate_owner_positive_tests.rs"]
+mod typed_candidate_owner_positive_tests;
