@@ -32,6 +32,10 @@ mod implementation {
     }
 }
 
+#[cfg(test)]
+#[path = "store_version_migration_tests.rs"]
+mod store_version_migration_tests;
+
 pub use implementation::MatrixSdkError;
 pub use implementation::MatrixSyncExit;
 
