@@ -82,3 +82,9 @@ CPU 与 T4 脚本的 SHA-256 分别为 `43a0383218d9078865c6acb602c411796ca0d931
 - [Cell R10 的逐类保护](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f3c032738df7ddf25504e3d9b21c3dee1db17483/research/cell-r10/retention/README.zh-CN.md)中，未知请求复核改善了总体指标，仍有一个旧类误拒超限。因此编辑保护要同时检查单类、跨源和旧分数。本文固定输入上的分类间隔只能保护既有判决，不能保证新类开放集识别。
 - [WSP R16 实际字节回写](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/48ae491fbd72ae09909427e41e15c8f55b80ebfc/qualification/wsp_gauge_replay_20261212/r16/device/README.md)用冻结基座和因子求出一行参数，按 F32 写入副本并按原顺序重读核对。[有限半径编辑](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/48ae491fbd72ae09909427e41e15c8f55b80ebfc/qualification/wsp_gauge_replay_20261212/r16/physical/README.md)明确分开标签拟合与后续终端评价。本文的[绝对量 FP32 反例](../distributed/MIXED.md)进一步说明要对最终数值表示复测。训练的权重表示、传递的脉冲表示、读出选择不能混为一个舍入问题。
 - [多模态输出组合 v9](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e94129f6bd8ac6e04945d9d0b8c2452b8ac814e1/experiments/multimodal_output_portfolio/v9/README.md)在对应的小型真实前缀任务上观察到普通特征优于固定事件特征，风险控制与中性控制的差异区间跨零。相应的 HCSN 试验要分开报告固定前端、学习对齐和决策效用。这里的字节损失、按人分类和模拟记忆检验不等同于四路生成质量。
+
+## 复核范围补充
+
+美东 12 月 13 日 02:49 再次查询两笔 HeptaRuntime 申请，两者仍显示 `RECONCILIATION_REQUIRED`。Colab 分配未确认，内核提交尝试数为 0，Kaggle 记录提交阶段的 `HTTP_ERROR` 及未知结果。未另行发起相同申请。后续 CPU 复算与已取得的 Linux 显卡训练记录按来源单列。连续研究时间尚未满 20 小时。
+
+第四次树扫描之后，增加[静息恢复和一拍障碍](../charge/PREFIX.md)、[真实串行回放与整数通信](../charge/STREAM.md)、[最短时长](../reset/OPTIMAL.md)、[隐式求导](../reset/SMOOTH_PLAN.md)和[原生规划](../runtime/README.md)。这些结果属于本研究分支的新增内容。问题表共 54 项，其中 26 项在注明条件下通过、17 项只部分解决、5 项沿用既有结果、3 项开放、2 项沿用反例、1 项给出反例及可解条件。没有按“出现一种构造即解决通用模型”计数。

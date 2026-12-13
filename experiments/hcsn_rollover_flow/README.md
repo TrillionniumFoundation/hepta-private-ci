@@ -2,7 +2,7 @@
 
 **[完整研究报告](RESULTS.md) · [54 项问题与证据](audit/issues.csv)**
 
-**新路径**　[67 拍最短复位](reset/OPTIMAL.md) · [一个单元连续累积并保存类别](charge/README.md) · [1,024 站直接设权和误差界](distributed/README.md) · [多类交叉熵](distributed/ENTROPY.md) · [第一拍传分数](onset/README.md) · [Rust 五字节回放](onset/native.json) · [FP32 失效与修复](distributed/MIXED.md)
+**新路径**　[串行复用与按需补位](charge/STREAM.md) · [跨样本误差](charge/RESTART.md) · [67 拍最短复位](reset/OPTIMAL.md) · [可微规划](reset/SMOOTH_PLAN.md) · [一个单元连续累积并保存类别](charge/README.md) · [1,024 站直接设权和误差界](distributed/README.md) · [多类交叉熵](distributed/ENTROPY.md) · [第一拍传分数](onset/README.md) · [Rust 五字节回放](onset/native.json) · [FP32 失效与修复](distributed/MIXED.md)
 
 **新证据**　[隐式反传与逆解](implicit/README.md) · [无限步脉冲](implicit/TUBE.md) · [逐步舍入](implicit/FINITE.md) · [同一槽重复覆写](overwrite/README.md) · [分数到两站转发](write/README.md) · [主动辨识](identify/README.md) · [扩散首退](exit/README.md) · [撤驱干预](sequence/RELEASE.md) · [位置记忆](sequence/MEMORY.md) · [提前识别](early/README.md) · [千层真实梯度](graded/README.md) · [快速覆写](overwrite/OBSERVER.md) · [交叉熵直解](entropy/README.md)
 

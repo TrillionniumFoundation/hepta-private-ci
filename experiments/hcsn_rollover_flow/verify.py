@@ -60,8 +60,10 @@ def main():
     run(*py, "-m", "distributed.fit")
     run(*py, "-m", "distributed.compare")
     for name in ("distributed.mixed", "distributed.entropy", "onset.causal", "onset.margin",
-                 "onset.deep", "onset.native", "charge.replay", "charge.pulse"):
+                 "onset.deep", "onset.native", "charge.replay", "charge.pulse", "charge.stream",
+                 "charge.integer"):
         run(*py, "-m", name)
+    run(*py, "-m", "charge.stream", "--extended")
     run(*py, "-m", "solve.verify")
     run(*py, "-m", "entropy.check")
     for name in ("sequence.check","sequence.transfer","sequence.quote_check","sequence.size_check",
@@ -81,8 +83,9 @@ def main():
             for f in ("summary.csv","quality.csv","tree.csv","gradient.csv","ablation.csv","certificate.json"):
                 assert (Path(temp)/f).read_bytes() == (ROOT/"depth"/f).read_bytes(), f
     if opt.proof:
-        for name in ("charge.bound", "charge.return_bound", "charge.pair", "reset.necessity",
-                     "reset.plan_bound", "reset.plan", "reset.quick"):
+        for name in ("charge.bound", "charge.return_bound", "charge.pair", "charge.restart_bound", "charge.prefix",
+                     "reset.necessity",
+                     "reset.plan_bound", "reset.plan", "reset.quick", "reset.smooth_plan"):
             run(*py, "-m", name)
         run(*py, "-m", "charge.replay", "--probe")
         run(*py,"exit/check.py")
@@ -150,8 +153,10 @@ def main():
                 run(*py,"-m","graded.scores",data)
                 run(*py,"-m","distributed.compare",data)
                 for name in ("onset.causal", "onset.margin", "onset.deep", "distributed.mixed",
-                             "charge.replay", "charge.pulse"):
+                             "charge.replay", "charge.pulse", "charge.stream", "charge.integer",
+                             "charge.prefix"):
                     run(*py,"-m",name,data)
+                run(*py, "-m", "charge.stream", data, "--extended")
                 run(*py,"-m","distributed.fit",data)
                 run(*py,"-m","distributed.fit",data,"--stable")
                 with (out/"reaudit.csv").open() as f:

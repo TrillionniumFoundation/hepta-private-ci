@@ -62,7 +62,7 @@ int main(int argc, char **){
             };
             double a=-.04,b=.50;
             if(!(shoot(a)>0. && shoot(b)<0.))return 4;
-            for(int j=0;j<27;j++){
+            for(int j=0;j<42;j++){
                 double m=.5*(a+b);
                 if(shoot(m)>0)a=m;else b=m;
             }
@@ -170,7 +170,7 @@ if __name__=="__main__":
     assert not (planned and fast)
     with tempfile.TemporaryDirectory() as temp:
         data=exercise(Path(sys.argv[1]),str(Path(sys.argv[2]).resolve()),Path(temp),fast,planned)
-    report=HERE/("planned.json" if planned else "fast.json" if fast else "memory.json")
+    report=HERE/("newton.json" if planned else "fast.json" if fast else "memory.json")
     tol=1e-8 if fast or planned else 2e-11
     if "--write" in sys.argv:
         report.write_text(json.dumps(data,indent=2)+"\n")

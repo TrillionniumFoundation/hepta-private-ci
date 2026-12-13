@@ -112,6 +112,7 @@ Record sequence(const Input& row,double alpha,double bias) {
             project.s,project.h,y,observe(obs.s,y,u)};
 }
 }
+#ifndef CHARGE_LIBRARY
 int main() {
     if(fread(table,8,4096*8,stdin)!=4096*8)return 1;
     rest=charge::field(0.).risk;
@@ -128,3 +129,4 @@ int main() {
     if(fwrite(out.data(),sizeof(out[0]),out.size(),stdout)!=out.size())return 4;
     return 0;
 }
+#endif

@@ -14,9 +14,13 @@ const ENTRY: usize = 10;
 
 impl Calibration {
     fn approach(&self, mut estimate: State, target: f64) -> Result<[f64; ENTRY], Error> {
-        let mut path = [0.0; ENTRY];
+        let mut path = [target; ENTRY];
         for value in &mut path {
             let u = self.prescribe(estimate.s, estimate.h, target)?;
+            // Reachable endpoints stay fixed for all remaining prefix steps.
+            if (-CAP..=CAP).contains(&u) {
+                return Ok(path);
+            }
             estimate = self.step(estimate, u.clamp(-CAP, CAP))?;
             *value = estimate.s;
         }
@@ -43,32 +47,57 @@ impl Calibration {
             |x: f64| -> [f64; ENTRY] { std::array::from_fn(|i| x.clamp(lower[i], upper[i])) };
         let retention = RHO.powi(55);
         let rest = self.channels(0.0)?.risk;
-        let residual = |x: f64| -> Result<f64, Error> {
+        // The derivative is only for proposing a shorter search. At a knot
+        // either one-sided slope is usable. A verified bracket is kept.
+        let residual = |x: f64| -> Result<(f64, f64), Error> {
             let (mut prior, mut h) = (s, slow);
-            for next in prefix(x) {
-                h = RHO * h + NU * self.channels(0.5 * (prior + next))?.risk;
+            let (mut prior_slope, mut dh) = (0.0, 0.0);
+            for (i, next) in prefix(x).into_iter().enumerate() {
+                let slope = if lower[i] < x && x < upper[i] {
+                    1.0
+                } else {
+                    0.0
+                };
+                let c = self.channels(0.5 * (prior + next))?;
+                h = RHO * h + NU * c.risk;
+                dh = RHO * dh + 0.5 * NU * c.risk_slope * (prior_slope + slope);
                 prior = next;
+                prior_slope = slope;
             }
             // Midpoints 11..=65 are x. The final targets are 0.4*x and 0.
-            let h65 = retention * h + (1.0 - retention) * self.channels(x)?.risk;
-            let h66 = RHO * h65 + NU * self.channels(0.7 * x)?.risk;
-            Ok(RHO * h66 + NU * self.channels(0.2 * x)?.risk - rest)
+            for (weight, scale) in [(retention, 1.0), (RHO, 0.7), (RHO, 0.2)] {
+                let c = self.channels(scale * x)?;
+                h = weight * h + (1.0 - weight) * c.risk;
+                dh = weight * dh + (1.0 - weight) * scale * c.risk_slope;
+            }
+            Ok((h - rest, dh))
         };
 
         let (mut lo, mut hi) = (LOW, HIGH);
-        if !(residual(lo)? > 0.0 && residual(hi)? < 0.0) {
+        if !(residual(lo)?.0 > 0.0 && residual(hi)?.0 < 0.0) {
             return Err(Error::State);
         }
-        for _ in 0..27 {
-            let mid = 0.5 * (lo + hi);
-            if residual(mid)? > 0.0 {
-                lo = mid;
-            } else {
-                hi = mid;
+        let mut x = 0.0;
+        let mut solved = false;
+        for i in 0..56 {
+            let (error, slope) = residual(x)?;
+            if error.abs() <= 1e-13 {
+                solved = true;
+                break;
             }
+            if error > 0.0 {
+                lo = x;
+            } else {
+                hi = x;
+            }
+            let proposal = x - error / slope;
+            x = if i < 8 && lo < proposal && proposal < hi {
+                proposal
+            } else {
+                0.5 * (lo + hi)
+            };
         }
-        let x = 0.5 * (lo + hi);
-        if !(-1e-8..=1e-8).contains(&residual(x)?) {
+        if !solved {
             return Err(Error::State);
         }
         let mut targets = [x; 67];
