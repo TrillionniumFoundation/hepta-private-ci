@@ -52,9 +52,11 @@ def bounds(out,truth,w):
         lower,upper=exp_factors(ss,fac)
         lo=lo*lower//M
         hi=(hi*upper+M-1)//M
+    size=len(out[0])
+    assert lo.shape==hi.shape==(size+4,size+4)
     def kernel(a,b,add):
-        cross=b[:NC,NC:].sum(1)
-        return (16*a[:NC,:NC]+a[NC:,NC:].sum()-4*(cross[:,None]+cross[None,:])+add)//16
+        cross=b[:size,size:].sum(1)
+        return (16*a[:size,:size]+a[size:,size:].sum()-4*(cross[:,None]+cross[None,:])+add)//16
     lower=kernel(lo,hi,0)
     upper=kernel(hi,lo,15)
     assert np.all(lower<=upper) and np.max(upper-lower)<=80*M//L
@@ -87,7 +89,7 @@ def floorpoint(p,kind):
     return w
 
 
-def envelope(lo,hi,initial,kind):
+def envelope(lo,hi,initial,kind,project=floorpoint,optimize=oracle):
     # Dot products with integer mass T fit in int64:
     # every entry magnitude <=2M, so the tangent numerator is <=6*M*T*T.
     h=(lo+hi)/(2*M)
@@ -95,10 +97,10 @@ def envelope(lo,hi,initial,kind):
     upper=4*Q
     lower=0
     for i in range(2000 if kind=="free" else 300):
-        u=floorpoint(x,kind)
+        u=project(x,kind)
         upper_here=int((u@hi)@u)
         z=lo@u
-        v=oracle(z,kind)
+        v=optimize(z,kind)
         lower_here=2*int(z@v)-upper_here
         upper=min(upper,upper_here)
         lower=max(lower,lower_here)
