@@ -452,3 +452,7 @@ fn sort_value(value: &mut Value) {
 fn invalid(message: impl Into<String>) -> AcceptanceError {
     AcceptanceError::Invalid(message.into())
 }
+
+#[cfg(test)]
+#[path = "durable_sync_tests.rs"]
+mod tests;

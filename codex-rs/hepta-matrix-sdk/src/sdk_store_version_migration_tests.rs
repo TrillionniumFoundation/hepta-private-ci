@@ -1,3 +1,6 @@
+#[path = "store_version_migration_crypto.rs"]
+mod crypto_migration;
+
 use std::collections::BTreeMap;
 use std::error::Error;
 use std::fs;
@@ -6,6 +9,11 @@ use std::path::Path;
 use std::path::PathBuf;
 use std::time::Duration;
 
+use super::MatrixSdkClient;
+
+use crate::MatrixSdkPaths;
+use crate::MatrixSession;
+use crate::MatrixSidecarConfig;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_matrix_protocol::MATRIX_BINDING_SCHEMA_VERSION;
 use codex_hepta_matrix_protocol::MatrixBindingV1;
@@ -16,10 +24,6 @@ use codex_hepta_matrix_protocol::MatrixRoomId;
 use codex_hepta_matrix_protocol::MatrixUserId;
 use codex_hepta_matrix_protocol::outbox_id;
 use codex_hepta_matrix_protocol::transaction_id;
-use super::MatrixSdkClient;
-use crate::MatrixSdkPaths;
-use crate::MatrixSession;
-use crate::MatrixSidecarConfig;
 use codex_hepta_matrix_store::InboxDraft;
 use codex_hepta_matrix_store::MatrixDurableConfig;
 use codex_hepta_matrix_store::MatrixDurableStore;
@@ -207,16 +211,7 @@ async fn prepare_fixture(root: &Path) -> TestResult {
     // A fresh owner-only authentication file accompanies the real SDK stores.
     // The candidate must reopen it through production login_or_restore;
     // the deliberately invalid password cannot create a replacement login.
-    let mut options = fs::OpenOptions::new();
-    options.write(true).create_new(true);
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::OpenOptionsExt;
-        options.mode(0o600);
-    }
-    let mut session_file = options.open(paths.session())?;
-    session_file.write_all(&serde_json::to_vec(&session)?)?;
-    session_file.sync_all()?;
+    write_fixture_json(paths.session(), &session)?;
     client
         .state_store()
         .set_custom_value(CUSTOM_KEY, CUSTOM_VALUE.to_vec())
@@ -244,13 +239,33 @@ async fn prepare_fixture(root: &Path) -> TestResult {
     assert_eq!((commit.accepted, commit.duplicates), (1, 0));
     store.enqueue_outbox(&outbox_draft()?).await?;
     let expected = stored_values(&client, &store).await?;
-    fs::write(expected_path, serde_json::to_vec_pretty(&expected)?)?;
+    drop(client);
+    drop(store);
+    let ciphertexts = crypto_migration::prepare(paths.state(), PASSPHRASE, ROOM).await?;
+    write_fixture_json(&root.join("old-ciphertexts.json"), &ciphertexts)?;
+    write_fixture_json(&expected_path, &expected)?;
+    Ok(())
+}
+
+fn write_fixture_json(path: &Path, contents: &impl serde::Serialize) -> TestResult {
+    let mut options = fs::OpenOptions::new();
+    options.write(true).create_new(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        options.mode(0o600);
+    }
+    let mut file = options.open(path)?;
+    file.write_all(&serde_json::to_vec_pretty(contents)?)?;
+    file.sync_all()?;
     Ok(())
 }
 
 async fn reopen_fixture(root: &Path) -> TestResult {
     let expected: Value = serde_json::from_slice(&fs::read(root.join("expected.json"))?)?;
     let (layout, config) = fixture_config(root)?;
+    let paths = MatrixSdkPaths::prepare(&layout, &config)?;
+    let reopen_started = std::time::Instant::now();
     let (client, session) = MatrixSdkClient::login_or_restore(
         &layout,
         config,
@@ -258,10 +273,19 @@ async fn reopen_fixture(root: &Path) -> TestResult {
         Some(PASSPHRASE),
         /*device_display_name*/ None,
     )
-    .await?;
+    .await
+    .inspect_err(|error| {
+        eprintln!(
+            "production reopen failed after {:?}: {error}",
+            reopen_started.elapsed()
+        );
+    })?;
     assert_eq!(serde_json::to_value(session)?, expected["session"]);
     let store = MatrixDurableStore::open(&layout, MatrixDurableConfig::default()).await?;
-    assert_eq!(stored_values(client.client(), &store).await?, expected);
+    assert_eq!(
+        stored_values(client.client(), &store).await?,
+        expected
+    );
     assert!(client.client().event_cache().has_subscribed());
     // The SDK may rebuild its event cache. The authoritative Hepta cursor and
     // inbox must still accept a continuation and deduplicate the old event.
@@ -277,6 +301,10 @@ async fn reopen_fixture(root: &Path) -> TestResult {
         .await?;
     assert_eq!((continuation.accepted, continuation.duplicates), (0, 1));
     assert_eq!(continuation.checkpoint.next_batch, "after-sdk-upgrade");
+    drop(client);
+    drop(store);
+    let ciphertexts = serde_json::from_slice(&fs::read(root.join("old-ciphertexts.json"))?)?;
+    crypto_migration::reopen(paths.state(), PASSPHRASE, ROOM, ciphertexts).await?;
     Ok(())
 }
 
@@ -295,9 +323,9 @@ fn external_fixture_directory() -> TestResult<PathBuf> {
     Ok(path)
 }
 
-// The candidate runner must invoke these two phases explicitly in separate
-// processes, binding the first phase to the original 0.18 Cargo.lock and the
-// second phase to the 0.19 candidate. Ordinary tests only prove same-version
+// Invoke these phases in separate processes. The producer retains the 0.18
+// product version graph with a separately audited test-only direct crypto edge;
+// the consumer uses the 0.19 candidate. Ordinary tests only prove same-version
 // restart; they are not evidence that an old store migrated.
 #[tokio::test]
 #[ignore = "requires the source-bound old-version fixture producer"]

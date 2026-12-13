@@ -7,6 +7,7 @@ use std::process::Command;
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
+use pretty_assertions::assert_eq;
 use tempfile::TempDir;
 
 #[cfg(unix)]
@@ -248,4 +249,33 @@ fn set_private_permissions(path: &Path) {
         std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o600))
             .expect("secure test signature permissions");
     }
+}
+
+#[cfg(not(unix))]
+#[test]
+fn unsupported_sshsig_verification_rejects_without_changing_trust_files() {
+    use crate::AcceptanceError;
+    use crate::test_support::capture_tree;
+
+    let fixture = TrustFixture::new();
+    let anchor = fixture.load_anchor();
+    let bytes = b"-----BEGIN SSH SIGNATURE-----\nAAAA\n-----END SSH SIGNATURE-----\n";
+    let signature = fixture.root.join("unsupported.sig");
+    write_private(&signature, bytes);
+    let before = capture_tree(&fixture.root);
+    let error = match anchor.verify(b"statement", &signature) {
+        Ok(_) => panic!("Unix inherited-descriptor verification must not succeed"),
+        Err(error) => error,
+    };
+    assert!(
+        matches!(error, AcceptanceError::Invalid(message) if message == "OpenSSH SSHSIG verification requires Unix inherited descriptors")
+    );
+    let error = match anchor.verify_base64(b"statement", &STANDARD.encode(bytes)) {
+        Ok(_) => panic!("stored signatures require the same supported verifier"),
+        Err(error) => error,
+    };
+    assert!(
+        matches!(error, AcceptanceError::Invalid(message) if message == "OpenSSH SSHSIG verification requires Unix inherited descriptors")
+    );
+    assert_eq!(capture_tree(&fixture.root), before);
 }
