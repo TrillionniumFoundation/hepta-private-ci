@@ -243,7 +243,24 @@ The [module-specific implementation design](../../../qualification/module-execut
 
 ## 11. Observability and operations
 
-codex-hepta-agentd starts from AgentdConfig::from_process_environment; the optional --authbus-trust-file is protected host configuration. `HEPTA_COGNITIVE_RETRIEVAL_MODE` is a strict product-profile selector: absent/`compatibility` selects the compatibility path, `hnmf-required` selects HNMF-required mode, and any other value is rejected. The ordinary binary does not mint a `CurrentMemoryRetrievalContext`, so HNMF-required startup without an externally composed current context fails closed. The supervisor supplies the owner identity/generation and existing memory store. Stop new admissions before owner drain; an App Server interruption acknowledgement alone is not terminal task completion.
+codex-hepta-agentd starts from AgentdConfig::from_process_environment; the optional --authbus-trust-file is protected host configuration. `HEPTA_COGNITIVE_RETRIEVAL_MODE` selects one startup profile, installed once in the process state before the control server is composed:
+
+| Environment value | Per-request retrieval behavior |
+| --- | --- |
+| Absent, empty, or `compatibility` | Preserve the existing owner-ranked delivery and optional pinned ranker without an HNMF context. |
+| `shadow` | Validate the current HNMF context and evaluate its assignment while retaining the compatibility item ordering and optional pinned ranker. |
+| `canary` | Apply HNMF selection when the request ID is divisible by `COGNITIVE_RETRIEVAL_CANARY_DENOMINATOR = 16`; use the same observation-only path for other request IDs. |
+| `required` or the existing `hnmf-required` alias | Apply the validated HNMF selection for every request. |
+
+Every non-compatibility profile requires an externally composed `CurrentMemoryRetrievalContext`. Unknown values, a missing required context, or a context attached to the compatibility profile are rejected. The ordinary binary does not manufacture a current context. Canary routing is deterministic request-ID partitioning; no randomized allocation or measured efficacy is established by that rule.
+
+Given the same admitted owner snapshot and ranker, a successful observation-only read keeps compatibility's returned items and ordering. Its HNMF learning assignment records an empty `delivered_candidates`, `context_exposed = false`, no `published_context_digest`, no HNMF-attributed downstream policy digest, and `ProbabilityQ32::ONE` for that non-delivery observation. The existing sole `LedgerWriter` remains the append boundary. The apply path continues to record the exact selected candidates actually delivered and the actual response digest. Observation receipts still bind the evaluated context, so equal returned items do not imply byte-identical full response receipts.
+
+The exported [`ProductMemoryRetrievalContextV1`](../../../codex-rs/hepta-agentd/src/cognitive_retrieval_provider.rs) requires an explicit authoritative delegate both at construction and when recovering a [`MemoryRetrievalContextSnapshotV1`](../../../codex-rs/hepta-agentd/src/cognitive_retrieval_provider.rs). It exports typed local state for host-managed persistence and writes no file itself. Snapshot digests provide local integrity and revisions provide local compare-and-swap fencing; neither authenticates an imported snapshot or independently prevents rollback. Each read calls the delegate outside the local state lock, then checks the exact context and generation identity, unchanged local revision and digest, and the original `[issued_at_unix_ms, expires_at_unix_ms)` interval again. Recovery preserves the original lease. Delegate errors, expiry during the delegate call, and concurrent local rotation or revocation remain failures.
+
+The existing authenticated wrapper, complete owner cut, final-use revalidation, bounded context, and current ranker checks remain in place for these profiles. The [provider lease fixtures](../../../codex-rs/hepta-agentd/src/cognitive_retrieval_provider_tests.rs) and [real learning-writer fixtures](../../../codex-rs/hepta-agentd/src/cognitive_context_modes_tests.rs) identify normal source checks; their presence does not establish platform execution, activation, or efficacy.
+
+The supervisor supplies the owner identity/generation and existing memory store. Stop new admissions before owner drain; an App Server interruption acknowledgement alone is not terminal task completion.
 The local control capability endpoint advertises the additive run lifecycle surface. SIGINT, SIGTERM, and supervisor Draining close run admission before teardown; terminal observation remains possible during the bounded drain/reconciliation window. An App Server interruption acknowledgement alone is never terminal task completion.
 
 Current operating and state-format references:
