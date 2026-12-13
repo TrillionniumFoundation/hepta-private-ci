@@ -129,6 +129,21 @@ DURABLE_PUBLICATION_REQUIRED_TESTS = frozenset(
     ]
 )
 
+BAO_LEASE_REQUIRED_TESTS = frozenset(
+    [
+        "lease_lifecycle::tests::issue_unknown_reconciles_without_duplicate_issue",
+        "lease_lifecycle::tests::reused_operation_id_with_changed_semantics_conflicts",
+        "lease_lifecycle::tests::issue_rejects_non_active_provider_observations_without_durable_mutation",
+        "lease_lifecycle::tests::renew_unknown_blocks_fabricated_success_until_reconciled",
+        "lease_lifecycle::tests::revoke_unknown_stays_nonterminal_until_provider_observation",
+        "lease_lifecycle::tests::provider_not_applied_restores_active_lease_after_unknown",
+        "lease_lifecycle::tests::expiry_is_durable_and_terminal_for_renewal",
+        "lease_lifecycle::indeterminate_tests::post_rename_failure_cannot_reactivate_a_revoked_lease_or_serve_stale_fast_paths",
+        "lease_lifecycle::indeterminate_tests::pre_rename_failure_keeps_current_state_available_and_can_retry",
+    ]
+)
+
+
 WAL_IDENTITY_REQUIRED_TESTS = frozenset(
     [
         "control_owner::control_wal::windows_identity_tests::same_size_replacement_is_rejected_before_any_append",
@@ -302,6 +317,7 @@ def main() -> None:
             "utils/windows-private-state",
             "utils/path-utils",
             "hepta-cell-roles",
+            "hepta-bao-adapter",
             TLS_SOURCE_PATH,
         ):
             report["source_trees"][source] = subprocess.check_output(
@@ -342,6 +358,13 @@ def main() -> None:
                 {"codex-utils-path": len(DURABLE_PUBLICATION_REQUIRED_TESTS)},
                 "durable_publish::tests::",
                 DURABLE_PUBLICATION_REQUIRED_TESTS,
+            ),
+            (
+                "bao-lease-lifecycle",
+                ["--lib", "-p", "codex-hepta-bao-adapter", "lease_lifecycle::"],
+                {"codex-hepta-bao-adapter": len(BAO_LEASE_REQUIRED_TESTS)},
+                ("lease_lifecycle::tests::", "lease_lifecycle::indeterminate_tests::"),
+                BAO_LEASE_REQUIRED_TESTS,
             ),
             (
                 "wal-identity",

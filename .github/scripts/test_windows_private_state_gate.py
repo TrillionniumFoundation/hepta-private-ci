@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 import xml.etree.ElementTree as ET
 
+from run_windows_private_state import BAO_LEASE_REQUIRED_TESTS
 from run_windows_private_state import DURABLE_PUBLICATION_REQUIRED_TESTS
 from run_windows_private_state import MINIMUM_SUITE_TESTS
 from run_windows_private_state import TLS_REQUIRED_TESTS
@@ -192,6 +193,51 @@ class NativeQualificationEvidenceTests(unittest.TestCase):
                         expected,
                         prefix="durable_publish::tests::",
                         required_cases=DURABLE_PUBLICATION_REQUIRED_TESTS,
+                    )
+
+    def test_bao_lease_gate_requires_all_executed_named_cases(self):
+        expected = {"codex-hepta-bao-adapter": len(BAO_LEASE_REQUIRED_TESTS)}
+        report = ET.Element("testsuites", tests=str(sum(expected.values())))
+        suite = ET.SubElement(
+            report,
+            "testsuite",
+            name="codex-hepta-bao-adapter",
+            tests=report.get("tests"),
+        )
+        for name in sorted(BAO_LEASE_REQUIRED_TESTS):
+            ET.SubElement(suite, "testcase", name=name)
+        self.assertEqual(
+            validate_junit(
+                report,
+                expected,
+                prefix=(
+                    "lease_lifecycle::tests::",
+                    "lease_lifecycle::indeterminate_tests::",
+                ),
+                required_cases=BAO_LEASE_REQUIRED_TESTS,
+            ),
+            expected,
+        )
+        for mutation in ("omitted", "substituted", "skipped", "rerunFailure"):
+            changed = ET.fromstring(ET.tostring(report))
+            if mutation == "omitted":
+                changed[0].remove(changed[0][0])
+                changed[0].set("tests", str(len(changed[0])))
+                changed.set("tests", str(len(changed[0])))
+            elif mutation == "substituted":
+                changed[0][0].set("name", "lease_lifecycle::tests::different_case")
+            else:
+                ET.SubElement(changed[0][0], mutation)
+            with self.subTest(mutation=mutation):
+                with self.assertRaises(ValueError):
+                    validate_junit(
+                        changed,
+                        expected,
+                        prefix=(
+                            "lease_lifecycle::tests::",
+                            "lease_lifecycle::indeterminate_tests::",
+                        ),
+                        required_cases=BAO_LEASE_REQUIRED_TESTS,
                     )
 
     def test_target_must_match_native_os_and_fixed_compiler(self):
