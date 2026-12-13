@@ -1,0 +1,76 @@
+"""Emit a stand-alone runner with only the mathematical table and the CUDA source."""
+from pathlib import Path
+import base64
+import hashlib
+import json
+import os
+import shutil
+import struct
+import subprocess
+import sys
+import sysconfig
+import tempfile
+import zlib
+
+
+def run(table, code, files, args):
+    packed = [table]
+    seen = set()
+    folder = Path(sysconfig.get_path("stdlib"))
+    records = []
+    for names in files:
+        split = []
+        for name in names.split():
+            f = folder / (name + ".py")
+            if not f.is_file():
+                f = folder / name / "__init__.py"
+            if not f.is_file():
+                continue
+            buf = f.read_bytes().replace(b"\r\n", b"\n")
+            for i in range(0, len(buf) - 128, 128):
+                row = buf[i:i + 129]
+                if row not in seen:
+                    split.append(row)
+                    seen.add(row)
+        assert len(split) >= 24
+        block = b"".join(split)
+        records.append([len(split), hashlib.sha256(block).hexdigest()])
+        packed.extend([struct.pack("<i", len(split)), block])
+    print(json.dumps(dict(python=sys.version.split()[0], data=records,
+                          table=hashlib.sha256(table).hexdigest(),
+                          source=hashlib.sha256(code).hexdigest())), flush=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        f = Path(tmp) / "run.cu"
+        f.write_bytes(code)
+        cc = shutil.which("g++-12") or shutil.which("g++-11")
+        exe = Path(tmp) / "byte"
+        cmd = ["nvcc", "-arch=native", "-std=c++17", "-O3", f, "-lcublas", "-o", exe]
+        subprocess.run(cmd + (["-ccbin", cc] if cc else []), check=True)
+        # A host may have staged a newer driver while its loaded kernel
+        # module still needs the matching CUDA runtime compatibility directory.
+        env = os.environ.copy()
+        ver = Path("/proc/driver/nvidia/version")
+        if ver.exists():
+            import re
+            match = re.search(r"Module\s+(\d+\.\d+\.\d+)", ver.read_text())
+            if match:
+                driver = Path("/usr/local/lib/nvidia-cuda-nvml-" + match[1])
+                if (driver/"libcuda.so.1").is_file():
+                    env["LD_LIBRARY_PATH"] = os.pathsep.join([str(driver)] +
+                        ([env["LD_LIBRARY_PATH"]] if env.get("LD_LIBRARY_PATH") else []))
+        subprocess.run([exe, *map(str, args)], input=b"".join(packed), env=env, check=True)
+
+
+if __name__ == "__main__":
+    import ast
+    from flow.kernel import LOOK
+    here = Path(__file__).resolve().parent
+    names = next(ast.literal_eval(node.value) for node in ast.parse((here/"byte.py").read_text()).body
+                 if isinstance(node, ast.Assign) and node.targets[0].id == "FILES")
+    source = Path(__file__).read_text().split('if __name__')[0]
+    def blob(b):
+        return "zlib.decompress(base64.b64decode(%r))" % base64.b64encode(zlib.compress(b, 9))
+    args = [int(i) for i in sys.argv[2:]] or [800, 5, 0, 7]
+    assert len(args) == 4
+    Path(sys.argv[1]).write_text(source + "run(%s,%s,%r,%r)\n" % (
+        blob(LOOK.astype("<f4").tobytes()), blob((here/"gpu.cu").read_bytes()), names, args))
