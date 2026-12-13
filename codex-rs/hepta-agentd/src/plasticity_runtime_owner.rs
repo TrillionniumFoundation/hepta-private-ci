@@ -45,6 +45,14 @@ impl PlasticityRuntimeOwnerV1 {
                     self.execute_topology(command, ready, Arc::clone(&state), lifetime.clone())
                         .await;
                 }
+                PlasticityRuntimeCommandV1::SelfIterationParameter(command) => {
+                    self.execute_parameter(command, ready, Arc::clone(&state), lifetime.clone())
+                        .await;
+                }
+                PlasticityRuntimeCommandV1::SelfIterationTopology(command) => {
+                    self.execute_topology(command, ready, Arc::clone(&state), lifetime.clone())
+                        .await;
+                }
             }
         }
     }
@@ -60,7 +68,7 @@ impl PlasticityRuntimeOwnerV1 {
                 parameter_open = match self.parameter_receiver.try_recv() {
                     Ok(command) => {
                         self.prefer_parameter = false;
-                        return Some(PlasticityRuntimeCommandV1::Parameter(command));
+                        return Some(command.into_runtime_command());
                     }
                     Err(mpsc::error::TryRecvError::Empty) => true,
                     Err(mpsc::error::TryRecvError::Disconnected) => false,
@@ -68,7 +76,7 @@ impl PlasticityRuntimeOwnerV1 {
                 topology_open = match self.topology_receiver.try_recv() {
                     Ok(command) => {
                         self.prefer_parameter = true;
-                        return Some(PlasticityRuntimeCommandV1::Topology(command));
+                        return Some(command.into_runtime_command());
                     }
                     Err(mpsc::error::TryRecvError::Empty) => true,
                     Err(mpsc::error::TryRecvError::Disconnected) => false,
@@ -77,7 +85,7 @@ impl PlasticityRuntimeOwnerV1 {
                 topology_open = match self.topology_receiver.try_recv() {
                     Ok(command) => {
                         self.prefer_parameter = true;
-                        return Some(PlasticityRuntimeCommandV1::Topology(command));
+                        return Some(command.into_runtime_command());
                     }
                     Err(mpsc::error::TryRecvError::Empty) => true,
                     Err(mpsc::error::TryRecvError::Disconnected) => false,
@@ -85,7 +93,7 @@ impl PlasticityRuntimeOwnerV1 {
                 parameter_open = match self.parameter_receiver.try_recv() {
                     Ok(command) => {
                         self.prefer_parameter = false;
-                        return Some(PlasticityRuntimeCommandV1::Parameter(command));
+                        return Some(command.into_runtime_command());
                     }
                     Err(mpsc::error::TryRecvError::Empty) => true,
                     Err(mpsc::error::TryRecvError::Disconnected) => false,
@@ -99,13 +107,13 @@ impl PlasticityRuntimeOwnerV1 {
                     command = self.parameter_receiver.recv(), if parameter_open => {
                         if let Some(command) = command {
                             self.prefer_parameter = false;
-                            return Some(PlasticityRuntimeCommandV1::Parameter(command));
+                            return Some(command.into_runtime_command());
                         }
                     }
                     command = self.topology_receiver.recv(), if topology_open => {
                         if let Some(command) = command {
                             self.prefer_parameter = true;
-                            return Some(PlasticityRuntimeCommandV1::Topology(command));
+                            return Some(command.into_runtime_command());
                         }
                     }
                 }
@@ -114,13 +122,13 @@ impl PlasticityRuntimeOwnerV1 {
                     command = self.topology_receiver.recv(), if topology_open => {
                         if let Some(command) = command {
                             self.prefer_parameter = true;
-                            return Some(PlasticityRuntimeCommandV1::Topology(command));
+                            return Some(command.into_runtime_command());
                         }
                     }
                     command = self.parameter_receiver.recv(), if parameter_open => {
                         if let Some(command) = command {
                             self.prefer_parameter = false;
-                            return Some(PlasticityRuntimeCommandV1::Parameter(command));
+                            return Some(command.into_runtime_command());
                         }
                     }
                 }
@@ -128,9 +136,9 @@ impl PlasticityRuntimeOwnerV1 {
         }
     }
 
-    pub(super) async fn execute_parameter(
+    pub(super) async fn execute_parameter<R: RuntimeOperationV1>(
         &self,
-        command: ParameterCommandV1,
+        command: ParameterCommandV1<R>,
         ready: bool,
         state: Arc<AgentdState>,
         lifetime: RuntimeExecutionLifetimeV1,
@@ -246,30 +254,20 @@ impl PlasticityRuntimeOwnerV1 {
                             .fetch_add(1, Ordering::Relaxed);
                         return (command.response, Err(PlasticityRuntimeCallErrorV1::Closed));
                     }
-                    let PlasticityRuntimeStoresV1 {
-                        artifacts,
-                        ledger,
-                        owner_evidence_resolver,
-                        owner_evidence_policy,
-                        verifier,
-                        parameter_writer,
-                        parameter_anchor_store,
-                        ..
-                    } = &mut *stores;
-                    propose_agentd_plasticity_v1(
-                        *command.request,
-                        AgentdPlasticityOwnersV1 {
-                            artifacts,
-                            ledger,
-                            owner_evidence_resolver: owner_evidence_resolver.as_ref(),
-                            owner_evidence_policy,
-                        },
-                        verifier,
-                        parameter_writer,
-                        parameter_anchor_store,
+                    (*command.request).execute(
+                        &mut stores,
                         now,
+                        RuntimeRecheckV1 {
+                            state: &state,
+                            cancellation: &cancellation,
+                            clock: &service_clock,
+                            admitted_at: command.now,
+                            deadline_unix_seconds: command.deadline_unix_seconds,
+                            deadline: command.deadline,
+                            response_is_closed: &|| command.response.is_closed(),
+                            metrics: &metrics,
+                        },
                     )
-                    .map_err(PlasticityRuntimeCallErrorV1::Parameter)
                 }
                 Err(_) => Err(PlasticityRuntimeCallErrorV1::OwnerPoisoned),
             };
@@ -292,9 +290,9 @@ impl PlasticityRuntimeOwnerV1 {
         }
     }
 
-    pub(super) async fn execute_topology(
+    pub(super) async fn execute_topology<R: RuntimeOperationV1>(
         &self,
-        command: TopologyCommandV1,
+        command: TopologyCommandV1<R>,
         ready: bool,
         state: Arc<AgentdState>,
         lifetime: RuntimeExecutionLifetimeV1,
@@ -410,24 +408,20 @@ impl PlasticityRuntimeOwnerV1 {
                             .fetch_add(1, Ordering::Relaxed);
                         return (command.response, Err(PlasticityRuntimeCallErrorV1::Closed));
                     }
-                    let PlasticityRuntimeStoresV1 {
-                        artifacts,
-                        ledger,
-                        verifier,
-                        topology_writer,
-                        topology_anchor_store,
-                        ..
-                    } = &mut *stores;
-                    propose_agentd_topology_plasticity_v1(
-                        *command.request,
-                        artifacts,
-                        ledger,
-                        verifier,
-                        topology_writer,
-                        topology_anchor_store,
+                    (*command.request).execute(
+                        &mut stores,
                         now,
+                        RuntimeRecheckV1 {
+                            state: &state,
+                            cancellation: &cancellation,
+                            clock: &service_clock,
+                            admitted_at: command.now,
+                            deadline_unix_seconds: command.deadline_unix_seconds,
+                            deadline: command.deadline,
+                            response_is_closed: &|| command.response.is_closed(),
+                            metrics: &metrics,
+                        },
                     )
-                    .map_err(PlasticityRuntimeCallErrorV1::Topology)
                 }
                 Err(_) => Err(PlasticityRuntimeCallErrorV1::OwnerPoisoned),
             };
