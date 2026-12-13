@@ -15,13 +15,16 @@ def build(code):
     # The actual signal is (Q - Q_rest)/(Q_rest-B) = exp(s)-1; no subtraction
     # of two close absolute quotations is needed in the implementation.
     n = ('"tune_hx","tune_small","tune_leak","tune_nocall","tune_norisk","tune_tanh"')
-    code = code.replace(n, ",".join('"'+m+'"' for m in NAMES))
-    code = code.replace("mode!=9&&mode!=12&&mode<=12","mode!=9&&mode<=12")
-    code = code.replace("if(mode==8)for(int i=P-D;i<P;i++)params[i]=-logf(7.f);","")
-    code = code.replace("seed=101+","seed=211+")
-    code = code.replace("(s+.1f+8.f)", "(s+.05f+8.f)")
-    code = code.replace("residual<<<H/TILE,TILE>>>(r,x);","if(m==5||m==12)residual<<<H/TILE,TILE>>>(r,x);")
-    code = code.replace("residual<<<H/TILE,TILE>>>(dx,tmp);","if(m==5||m==12)residual<<<H/TILE,TILE>>>(dx,tmp);else return tmp;")
+    def once(source, old, new):
+        assert source.count(old) == 1, old
+        return source.replace(old, new)
+    code = once(code, n, ",".join('"'+m+'"' for m in NAMES))
+    code = once(code, "mode!=9&&mode!=12&&mode<=12","mode!=9&&mode<=12")
+    code = once(code, "if(mode==8)for(int i=P-D;i<P;i++)params[i]=-logf(7.f);","")
+    code = once(code, "seed=101+","seed=211+")
+    code = once(code, "(s+.1f+8.f)", "(s+.05f+8.f)")
+    code = once(code, "residual<<<H/TILE,TILE>>>(r,x);","if(m==5||m==12)residual<<<H/TILE,TILE>>>(r,x);")
+    code = once(code, "residual<<<H/TILE,TILE>>>(dx,tmp);","if(m==5||m==12)residual<<<H/TILE,TILE>>>(dx,tmp);else return tmp;")
     i=code.index("template<bool REV> __global__ void recurrent")
     j=code.index("template<bool REV> __global__ void spike")
     body=code[i:j]

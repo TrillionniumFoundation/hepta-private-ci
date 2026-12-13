@@ -52,7 +52,7 @@ def verify():
     from fractions import Fraction as F
     # Distinct index codes differ by >= 8; even after read perturbation use 4.
     assert (2*F(985,1000)-1)**2<F(16,17)
-    assert F(56,1000)*F(985,1000)**9+F(2,1000)>F(50,1000)
+    assert F(56,1000)*F(985,1000)**9+F(4,1000)*F(499,1000)>F(5087,100000)
     assert F(56,1000)*F(15,1000)+F(4,1000)<F(18,1000)
     rng=np.random.default_rng(1024)
     maximum=0.

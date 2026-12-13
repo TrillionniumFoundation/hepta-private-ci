@@ -26,6 +26,8 @@ def load():
     assert job["parameters"] == 327936
     fd = [r for r in rows if "checks" in r]
     assert sorted(r["mode"] for r in fd) == sorted(MODES[:-1])
+    assert next(r for r in fd if r["mode"]=="attention")["checks"][-1]==[0,0]
+    assert sum(n//24*24 for n,_ in meta["data"][2:])==5832
     for row in fd:
         assert len(row["checks"])==11
         for a,b in row["checks"]:
@@ -76,4 +78,4 @@ if __name__=="__main__":
         print(out, end="")
     else:
         assert out==(D/"transfer.csv").read_text()
-        print("Verified 48 runs with 17 module means each, 77 directional checks, 7 paired comparisons.")
+        print("Verified 48 runs with 17 module means each, 76 active directions plus one inactive control, 7 paired comparisons.")

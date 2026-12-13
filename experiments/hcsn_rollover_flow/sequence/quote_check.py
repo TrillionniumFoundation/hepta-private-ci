@@ -35,7 +35,10 @@ def report():
     assert meta["data"] == json.loads((D/"transfer.jsonl").read_text().splitlines()[0])["data"]
     with tempfile.TemporaryDirectory() as tmp:
         assert meta["source"] == control(Path(tmp)/"candidate.py", ["quote"])
-    assert job["steps"] == 2400 and job["parameters"] == 327936
+    assert job["steps"] == 2400 and job["parameters"] == 327936 and job["width"]==128
+    assert job["train_rows"]==12852 and job["dev_rows"]==1200
+    assert job["first_test_file_rows"]==meta["data"][2][0]//24*24
+    assert sum(n//24*24 for n,_ in meta["data"][2:])==5832
     grad = [r for r in rows if "checks" in r]
     assert sorted(e["mode"] for e in grad) == sorted(NAMES)
     for g in grad:
@@ -47,6 +50,8 @@ def report():
     arrays = [[runs[m,j] for j in range(211,282,14)] for m in NAMES]
     for r in runs.values():
         assert len(r["files"])==17 and abs(np.mean(r["files"])-r["test_bpb"])<1.1e-7
+        assert len(r["dev_bpb"])==8 and 0<r["ms"]<1.e6
+        assert (0 < r["first_ms"] <= r["ms"]) if min(r["dev_bpb"])<=2.12 else r["first_ms"]==-1
         assert r["at"] in range(300,2401,300)
         assert min(r["dev_bpb"]) == r["dev_bpb"][r["at"]//300-1]
     scores = np.asarray([[r["files"] for r in a] for a in arrays])
