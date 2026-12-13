@@ -2,7 +2,7 @@
 
 **[完整研究报告](RESULTS.md) · [54 项问题与证据](audit/issues.csv)**
 
-**新证据**　[隐式反传与逆解](implicit/README.md) · [无限步脉冲](implicit/TUBE.md) · [分数到两站转发](write/README.md) · [主动辨识](identify/README.md) · [扩散首退](exit/README.md) · [撤驱干预](sequence/RELEASE.md) · [位置记忆](sequence/MEMORY.md) · [提前识别](early/README.md)
+**新证据**　[隐式反传与逆解](implicit/README.md) · [无限步脉冲](implicit/TUBE.md) · [逐步舍入](implicit/FINITE.md) · [同一槽重复覆写](overwrite/README.md) · [分数到两站转发](write/README.md) · [主动辨识](identify/README.md) · [扩散首退](exit/README.md) · [撤驱干预](sequence/RELEASE.md) · [位置记忆](sequence/MEMORY.md) · [提前识别](early/README.md)
 
 新增的[内生边界传输](moving/TRANSPORT.md)和[监督写入](write/README.md)给出何时可从分类分数进入持续发放。工程结果包括 [GPU 比较](sequence/README.md)、[更换训练人群的音视频对照](panel/README.md)、[旧知识保持](preserve/README.md)和 [Rust 运行时回放](runtime/README.md)。下面保留最初的构造与早期对照。
 

@@ -191,3 +191,33 @@ fn indexed_quote_symmetry_and_derivatives() -> Result<()> {
     }
     Ok(())
 }
+#[test]
+fn implicit_receiver_pullback_and_table_binding() -> Result<()> {
+    use codex_hepta_neuron::hcsn_rollover::memory::Calibration;
+    use codex_hepta_neuron::hcsn_rollover::memory::receive;
+    assert!(matches!(Calibration::load(&[]), Err(ModelError::Size)));
+    let stale = vec![0_u8; 4096 * 64];
+    assert!(matches!(Calibration::load(&stale), Err(ModelError::Digest)));
+    for x in [f64::NAN, f64::INFINITY, -1.01, 1.01] {
+        assert_eq!(receive([x, 0.0]), Err(ModelError::Input));
+    }
+    for pair in [
+        [0.0, 0.0],
+        [0.0145, -0.0145],
+        [-0.015, 0.013],
+        [0.016, -0.015],
+        [-0.7, 0.1],
+    ] {
+        let pulse = receive(pair)?;
+        assert!((-0.5..=0.0).contains(&pulse.drive));
+        for i in 0..2 {
+            let mut a = pair;
+            let mut b = pair;
+            a[i] += 1e-8;
+            b[i] -= 1e-8;
+            let numeric = (receive(a)?.drive - receive(b)?.drive) / 2e-8;
+            assert!((pulse.gradient[i] - numeric).abs() < 1e-7);
+        }
+    }
+    Ok(())
+}

@@ -78,6 +78,8 @@ def main():
         run(*py,"-m","implicit.tube")
         run(*py,"-m","implicit.finite")
         run(*py,"-m","implicit.cpu_root")
+        run(*py,"-m","overwrite.certify")
+        run(*py,"-m","overwrite.replay")
         assert json.loads(run(*py,"-m","implicit.link",capture=True))==json.loads(
             (ROOT/"implicit/link.json").read_text())
         run(*py,"-m","identify.enclosure")
@@ -128,6 +130,7 @@ def main():
                 assert all(not int(r["passed"]) or r["first_hit"]==r["solves"] for r in records)
             assert run(*py,"-m","write.lift",data,capture=True)==(ROOT/"write/results.csv").read_bytes()
         if opt.runtime:
+            run(*py,"-m","runtime.memory",data,str(opt.runtime.resolve()))
             relay=json.loads(run(*py, "-m", "runtime.relay", str(opt.runtime.resolve()), capture=True))
             assert relay["pairs"]==28679 and relay["oscillator_pairs"]==24582
 

@@ -40,6 +40,11 @@ fn identity(
 
 fn main() -> Result<(), Box<dyn Error>> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if let [mode, table] = args.as_slice()
+        && mode == "--memory"
+    {
+        return memory(table);
+    }
     if args == ["--relay"] {
         return relay();
     }
@@ -156,5 +161,34 @@ fn relay() -> Result<(), Box<dyn Error>> {
         }
     }
     std::io::stdout().lock().write_all(&out)?;
+    Ok(())
+}
+fn memory(table: &str) -> Result<(), Box<dyn Error>> {
+    use codex_hepta_neuron::hcsn_rollover::memory::Calibration;
+    use codex_hepta_neuron::hcsn_rollover::memory::receive;
+    let model = Calibration::load(&std::fs::read(table)?)?;
+    let mut slot = model.quiet()?;
+    const LIMIT: u64 = 9 * 65_536;
+    let mut buf = Vec::new();
+    std::io::stdin().take(LIMIT + 1).read_to_end(&mut buf)?;
+    if buf.is_empty() || buf.len() as u64 > LIMIT || !buf.len().is_multiple_of(9) {
+        return Err("expected a sequence of (f64 write, u8 read lag)".into());
+    }
+    let mut output = Vec::new();
+    for row in buf.chunks_exact(9) {
+        slot.replace(f64::from_le_bytes(row[..8].try_into()?))?;
+        let pair = slot.read(usize::from(row[8]))?;
+        let pulse = receive(pair)?;
+        for x in [
+            pair[0],
+            pair[1],
+            pulse.drive,
+            pulse.gradient[0],
+            pulse.gradient[1],
+        ] {
+            output.extend_from_slice(&x.to_le_bytes());
+        }
+    }
+    std::io::stdout().lock().write_all(&output)?;
     Ok(())
 }
