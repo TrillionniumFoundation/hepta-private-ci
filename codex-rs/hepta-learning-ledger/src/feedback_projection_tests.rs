@@ -119,8 +119,8 @@ fn cold_replay_preserves_order_and_duplicate_or_conflicting_feedback() -> TestRe
     assert_eq!(
         projected.state,
         vec![
-            (id("episode-z"), FixedQ32::from_raw(120)),
-            (id("episode-a"), FixedQ32::from_raw(120))
+            (id("episode-z"), FixedQ32::from_raw(/*raw*/ 120)),
+            (id("episode-a"), FixedQ32::from_raw(/*raw*/ 120))
         ]
     );
     drop(writer);
@@ -156,8 +156,8 @@ fn correction_rejects_old_cut_then_rebuilds_from_seed() -> TestResult {
     assert_eq!(
         fresh.state,
         vec![
-            (id("episode-b"), FixedQ32::from_raw(120)),
-            (id("episode-a"), FixedQ32::from_raw(77))
+            (id("episode-b"), FixedQ32::from_raw(/*raw*/ 120)),
+            (id("episode-a"), FixedQ32::from_raw(/*raw*/ 77))
         ]
     );
     Ok(())
@@ -206,7 +206,7 @@ fn unlearning_rejects_old_cut_and_removes_label_from_fresh_projection() -> TestR
     let fresh = rebuild(&writer, &freeze_current(&writer)?);
     assert_eq!(
         (fresh.state, fresh.pending_outcomes),
-        (vec![(id("episode-b"), FixedQ32::from_raw(120))], 1)
+        (vec![(id("episode-b"), FixedQ32::from_raw(/*raw*/ 120))], 1)
     );
     Ok(())
 }
@@ -243,7 +243,7 @@ fn missing_pending_and_censored_outcomes_never_become_zero_labels() -> TestResul
             result.censored_outcomes
         ),
         (
-            vec![(id("episode-terminal"), FixedQ32::from_raw(120))],
+            vec![(id("episode-terminal"), FixedQ32::from_raw(/*raw*/ 120))],
             1,
             2,
             1
@@ -442,8 +442,8 @@ fn crash_controls(stages: &[(&str, i32)]) -> TestResult {
         assert_eq!(
             projected.state,
             vec![
-                (id("episode-base"), FixedQ32::from_raw(120)),
-                (id("episode-late"), FixedQ32::from_raw(9))
+                (id("episode-base"), FixedQ32::from_raw(/*raw*/ 120)),
+                (id("episode-late"), FixedQ32::from_raw(/*raw*/ 9))
             ]
         );
         drop(recovered);
