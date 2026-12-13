@@ -332,7 +332,8 @@ impl MatrixdControlState {
 
 pub(crate) struct MatrixdControlServer {
     listener: UnixListener,
-    socket_path: PathBuf,
+    // Closing a listener does not establish ownership of its current pathname.
+    // The next startup checks liveness before reclaiming an abandoned socket.
     state: Arc<MatrixdControlState>,
     cancellation: CancellationToken,
     connections: Arc<Semaphore>,
@@ -349,7 +350,6 @@ impl MatrixdControlServer {
         set_owner_only(&socket_path).await?;
         Ok(Self {
             listener,
-            socket_path,
             state,
             cancellation,
             connections: Arc::new(Semaphore::new(CONNECTION_CAPACITY)),
@@ -371,19 +371,6 @@ impl MatrixdControlServer {
                 let _permit = permit;
                 let _ = timeout(IO_TIMEOUT, serve_connection(stream, state)).await;
             });
-        }
-    }
-}
-
-impl Drop for MatrixdControlServer {
-    fn drop(&mut self) {
-        if let Err(error) = std::fs::remove_file(&self.socket_path)
-            && error.kind() != ErrorKind::NotFound
-        {
-            eprintln!(
-                "failed to remove matrixd control socket {}: {error}",
-                self.socket_path.display()
-            );
         }
     }
 }
@@ -448,16 +435,25 @@ async fn prepare_socket(socket_path: &Path) -> Result<(), MatrixdControlError> {
         Err(error) => return Err(error.into()),
     }
     if codex_uds::is_stale_socket_path(socket_path).await? {
-        tokio::fs::remove_file(socket_path).await?;
-        Ok(())
+        match tokio::fs::remove_file(socket_path).await {
+            Ok(()) => Ok(()),
+            Err(error) if error.kind() == ErrorKind::NotFound => Ok(()),
+            Err(error) => Err(error.into()),
+        }
     } else {
-        Err(MatrixdControlError::Io(std::io::Error::new(
-            ErrorKind::AlreadyExists,
-            format!(
-                "matrixd control socket path is not stale: {}",
-                socket_path.display()
-            ),
-        )))
+        // A vanished entry leaves the subsequent bind to decide ownership.
+        // Inspect the entry itself so a dangling link is not treated as absent.
+        match tokio::fs::symlink_metadata(socket_path).await {
+            Err(error) if error.kind() == ErrorKind::NotFound => Ok(()),
+            Err(error) => Err(error.into()),
+            Ok(_) => Err(MatrixdControlError::Io(std::io::Error::new(
+                ErrorKind::AlreadyExists,
+                format!(
+                    "matrixd control socket path is not stale: {}",
+                    socket_path.display()
+                ),
+            ))),
+        }
     }
 }
 
