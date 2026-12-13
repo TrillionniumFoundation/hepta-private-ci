@@ -14,13 +14,13 @@ use ed25519_dalek::Signer;
 use tempfile::TempDir;
 
 use super::super::reserve_publication;
-use crate::durable_v2::mutation_journal::MutationAttemptV4;
 use super::CompactionOperationStatusV1;
 use crate::durable_v2::CompactionCoordinatorErrorV2;
 use crate::durable_v2::CompactionPublicationReceiptV2;
 use crate::durable_v2::DurableCompactionError;
 use crate::durable_v2::MemoryCheckpointCoordinatorV2;
 use crate::durable_v2::VerifiedCompactionPublicationV1;
+use crate::durable_v2::mutation_journal::MutationAttemptV4;
 use crate::durable_v2::product_e2e_tests::ProductTrustFixture;
 use crate::durable_v2::product_e2e_tests::sealed_publication;
 use crate::operational_contract::MutationFenceContextV1;
@@ -104,9 +104,16 @@ impl QueryFixture {
             fence.now_unix_seconds,
         )
         .expect("real mutation fence");
-        reserve_publication(&raw.metadata, &context, KEY, &self.publication, NOW + 500, &raw.inner)
-            .await
-            .expect("real reserved admission")
+        reserve_publication(
+            &raw.metadata,
+            &context,
+            KEY,
+            &self.publication,
+            NOW + 500,
+            &raw.inner,
+        )
+        .await
+        .expect("real reserved admission")
     }
 
     async fn admission_commit_time(&self) -> Option<i64> {

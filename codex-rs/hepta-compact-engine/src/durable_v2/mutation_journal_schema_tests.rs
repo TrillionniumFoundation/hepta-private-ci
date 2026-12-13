@@ -23,38 +23,80 @@ impl Fixture {
     async fn new() -> Self {
         let directory = TempDir::new().expect("private schema fixture");
         let url = format!("sqlite://{}", directory.path().join("schema.db").display());
-        let owner_id = codex_hepta_types::StableId::new("agent:journal-schema:owner").expect("owner id");
+        let owner_id =
+            codex_hepta_types::StableId::new("agent:journal-schema:owner").expect("owner id");
         let trust = ProductTrustFixture::new(&owner_id);
         let owner = MemoryCheckpointCoordinatorV2::open(
-            &url, owner_id.as_str(), trust.root.verifying_key().to_bytes(),
-            &trust.manifest_bytes, "lease:journal-schema", /*lease_epoch*/ 1, NOW + 60, NOW,
-        ).await.expect("actual root-authenticated owner");
+            &url,
+            owner_id.as_str(),
+            trust.root.verifying_key().to_bytes(),
+            &trust.manifest_bytes,
+            "lease:journal-schema",
+            /*lease_epoch*/ 1,
+            NOW + 60,
+            NOW,
+        )
+        .await
+        .expect("actual root-authenticated owner");
         let publication = sealed_publication(
-            &trust, &["memory:journal-schema:first"], /*compact_generation*/ 1,
-            /*checkpoint_generation*/ 1, /*predecessor*/ None, "journal-schema",
+            &trust,
+            &["memory:journal-schema:first"],
+            /*compact_generation*/ 1,
+            /*checkpoint_generation*/ 1,
+            /*predecessor*/ None,
+            "journal-schema",
         );
-        let pool = codex_state::SqliteConfig::open_durable_evidence_url(&url).await.expect("independent FULL connection");
-        Self { _directory: directory, url, owner, trust, publication, pool }
+        let pool = codex_state::SqliteConfig::open_durable_evidence_url(&url)
+            .await
+            .expect("independent FULL connection");
+        Self {
+            _directory: directory,
+            url,
+            owner,
+            trust,
+            publication,
+            pool,
+        }
     }
 
     fn fence(&self) -> PublicationFenceV2 {
         PublicationFenceV2 {
-            root_key_digest: self.publication.root_key_digest(), manifest_digest: self.publication.registry_digest(),
-            lease_token_digest: Digest32::of_bytes(b"lease:journal-schema"), lease_epoch: 1, now_unix_seconds: NOW,
+            root_key_digest: self.publication.root_key_digest(),
+            manifest_digest: self.publication.registry_digest(),
+            lease_token_digest: Digest32::of_bytes(b"lease:journal-schema"),
+            lease_epoch: 1,
+            now_unix_seconds: NOW,
         }
     }
 
-    async fn insert_case(&self, connection: &mut SqliteConnection, key: &str,
-        state: &str, committed_at: Option<i64>) -> Result<(), sqlx::Error> {
-        let target = self.publication.candidate().checkpoint().checkpoint_digest.to_string();
+    async fn insert_case(
+        &self,
+        connection: &mut SqliteConnection,
+        key: &str,
+        state: &str,
+        committed_at: Option<i64>,
+    ) -> Result<(), sqlx::Error> {
+        let target = self
+            .publication
+            .candidate()
+            .checkpoint()
+            .checkpoint_digest
+            .to_string();
         let request = self.publication.request_digest().to_string();
         sqlx::query(
             "INSERT INTO compaction_mutation_keys_v4
              (owner_id, operation_id, operation_kind, target_digest, auxiliary_digest,
               origin_version, management, journal_owner_id, journal_operation_id)
              VALUES (?, ?, 'publish-checkpoint', ?, ?, 4, 'managed', ?, ?)",
-        ).bind(self.owner.owner_id()).bind(key).bind(&target).bind(&request)
-            .bind(self.owner.owner_id()).bind(key).execute(&mut *connection).await?;
+        )
+        .bind(self.owner.owner_id())
+        .bind(key)
+        .bind(&target)
+        .bind(&request)
+        .bind(self.owner.owner_id())
+        .bind(key)
+        .execute(&mut *connection)
+        .await?;
         let fence = self.fence();
         sqlx::query(
             "INSERT INTO compaction_mutation_fences_v4
@@ -62,18 +104,37 @@ impl Fixture {
               root_key_digest, manifest_digest, lease_token_digest, lease_epoch,
               execution_now_unix_seconds, guard_revision, state, committed_at_unix_seconds)
              VALUES (?, ?, 'publish-checkpoint', ?, ?, ?, ?, ?, 1, ?, 1, ?, ?)",
-        ).bind(self.owner.owner_id()).bind(key).bind(target).bind(request)
-            .bind(fence.root_key_digest.to_string()).bind(fence.manifest_digest.to_string())
-            .bind(fence.lease_token_digest.to_string()).bind(NOW as i64).bind(state).bind(committed_at)
-            .execute(&mut *connection).await?;
+        )
+        .bind(self.owner.owner_id())
+        .bind(key)
+        .bind(target)
+        .bind(request)
+        .bind(fence.root_key_digest.to_string())
+        .bind(fence.manifest_digest.to_string())
+        .bind(fence.lease_token_digest.to_string())
+        .bind(NOW as i64)
+        .bind(state)
+        .bind(committed_at)
+        .execute(&mut *connection)
+        .await?;
         Ok(())
     }
 
-    async fn reopen(&self) -> Result<MemoryCheckpointCoordinatorV2, crate::durable_v2::CompactionCoordinatorErrorV2> {
+    async fn reopen(
+        &self,
+    ) -> Result<MemoryCheckpointCoordinatorV2, crate::durable_v2::CompactionCoordinatorErrorV2>
+    {
         MemoryCheckpointCoordinatorV2::open(
-            &self.url, self.owner.owner_id(), self.trust.root.verifying_key().to_bytes(),
-            &self.trust.manifest_bytes, "lease:journal-schema", /*lease_epoch*/ 1, NOW + 60, NOW + 1,
-        ).await
+            &self.url,
+            self.owner.owner_id(),
+            self.trust.root.verifying_key().to_bytes(),
+            &self.trust.manifest_bytes,
+            "lease:journal-schema",
+            /*lease_epoch*/ 1,
+            NOW + 60,
+            NOW + 1,
+        )
+        .await
     }
 }
 
@@ -83,26 +144,48 @@ async fn journal_rows(connection: &mut SqliteConnection) -> Vec<String> {
                 root_key_digest, manifest_digest, lease_token_digest, lease_epoch,
                 execution_now_unix_seconds, guard_revision, state, committed_at_unix_seconds)
          FROM compaction_mutation_fences_v4 ORDER BY owner_id, operation_id",
-    ).fetch_all(connection).await.expect("all thirteen fields")
+    )
+    .fetch_all(connection)
+    .await
+    .expect("all thirteen fields")
 }
 
 #[tokio::test]
 async fn first_insert_checks_state_and_success_time_together() {
     let fixture = Fixture::new().await;
     for (state, committed_at, valid) in [
-        ("prepared", None, true), ("quarantined", None, true), ("committed", Some(NOW as i64), true),
-        ("prepared", Some(NOW as i64), false), ("quarantined", Some(NOW as i64), false),
-        ("committed", None, false), ("committed", Some(-1), false),
+        ("prepared", None, true),
+        ("quarantined", None, true),
+        ("committed", Some(NOW as i64), true),
+        ("prepared", Some(NOW as i64), false),
+        ("quarantined", Some(NOW as i64), false),
+        ("committed", None, false),
+        ("committed", Some(-1), false),
     ] {
-        let mut transaction = fixture.pool.begin_with("BEGIN IMMEDIATE").await.expect("independent insert transaction");
-        let result = fixture.insert_case(&mut transaction, "operation:initial", state, committed_at).await;
+        let mut transaction = fixture
+            .pool
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .expect("independent insert transaction");
+        let result = fixture
+            .insert_case(&mut transaction, "operation:initial", state, committed_at)
+            .await;
         assert_eq!(result.is_ok(), valid, "{state}/{committed_at:?}");
-        assert_eq!(State::from_columns(state, committed_at).is_ok(), valid, "typed reader must reject the same malformed pair");
+        assert_eq!(
+            State::from_columns(state, committed_at).is_ok(),
+            valid,
+            "typed reader must reject the same malformed pair"
+        );
         if !valid {
-            let sqlx::Error::Database(error) = result.expect_err("invalid initial pair") else { panic!("expected a SQLite CHECK failure"); };
+            let sqlx::Error::Database(error) = result.expect_err("invalid initial pair") else {
+                panic!("expected a SQLite CHECK failure");
+            };
             assert_eq!(error.code().as_deref(), Some("275"));
         }
-        transaction.rollback().await.expect("no metadata fixture leaks");
+        transaction
+            .rollback()
+            .await
+            .expect("no metadata fixture leaks");
     }
 }
 
@@ -110,19 +193,36 @@ async fn first_insert_checks_state_and_success_time_together() {
 async fn prepared_transitions_share_the_check_and_terminal_rows_are_wholly_immutable() {
     let fixture = Fixture::new().await;
     for (state, committed_at, valid) in [
-        ("committed", Some(NOW as i64), true), ("quarantined", None, true),
-        ("prepared", Some(NOW as i64), false), ("committed", None, false),
+        ("committed", Some(NOW as i64), true),
+        ("quarantined", None, true),
+        ("prepared", Some(NOW as i64), false),
+        ("committed", None, false),
         ("quarantined", Some(NOW as i64), false),
     ] {
-        let mut transaction = fixture.pool.begin_with("BEGIN IMMEDIATE").await.expect("transition transaction");
-        fixture.insert_case(&mut transaction, "operation:transition", "prepared", /*committed_at*/ None)
-            .await.expect("valid original prepared row");
+        let mut transaction = fixture
+            .pool
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .expect("transition transaction");
+        fixture
+            .insert_case(
+                &mut transaction,
+                "operation:transition",
+                "prepared",
+                /*committed_at*/ None,
+            )
+            .await
+            .expect("valid original prepared row");
         let before = journal_rows(&mut transaction).await;
         let changed = sqlx::query(
             "UPDATE compaction_mutation_fences_v4 SET state = ?, committed_at_unix_seconds = ?, guard_revision = 2
              WHERE owner_id = ? AND operation_id = 'operation:transition' AND state = 'prepared' AND guard_revision = 1",
         ).bind(state).bind(committed_at).bind(fixture.owner.owner_id()).execute(&mut *transaction).await;
-        assert_eq!(changed.is_ok(), valid, "transition {state}/{committed_at:?}");
+        assert_eq!(
+            changed.is_ok(),
+            valid,
+            "transition {state}/{committed_at:?}"
+        );
         if valid {
             assert_eq!(changed.expect("valid transition").rows_affected(), 1);
             let terminal = journal_rows(&mut transaction).await;
@@ -131,27 +231,57 @@ async fn prepared_transitions_share_the_check_and_terminal_rows_are_wholly_immut
                 "UPDATE compaction_mutation_fences_v4 SET execution_now_unix_seconds = execution_now_unix_seconds + 1,
                         guard_revision = guard_revision + 1 WHERE owner_id = ?",
             ).bind(fixture.owner.owner_id()).execute(&mut *transaction).await.is_err());
-            assert!(sqlx::query("DELETE FROM compaction_mutation_fences_v4 WHERE owner_id = ?")
-                .bind(fixture.owner.owner_id()).execute(&mut *transaction).await.is_err());
+            assert!(
+                sqlx::query("DELETE FROM compaction_mutation_fences_v4 WHERE owner_id = ?")
+                    .bind(fixture.owner.owner_id())
+                    .execute(&mut *transaction)
+                    .await
+                    .is_err()
+            );
             assert_eq!(journal_rows(&mut transaction).await, terminal);
         } else {
             assert_eq!(journal_rows(&mut transaction).await, before);
         }
-        transaction.rollback().await.expect("rollback metadata-only transition fixture");
+        transaction
+            .rollback()
+            .await
+            .expect("rollback metadata-only transition fixture");
     }
 }
 
 #[tokio::test]
 async fn prepared_attempt_rejects_drift_in_every_typed_identity_and_revision_field() {
     let fixture = Fixture::new().await;
-    let identity = PublicationIdentityV4::from_verified("operation:full-cas", &fixture.publication, NOW + 5)
-        .expect("sealed identity");
-    let mut transaction = fixture.pool.begin_with("BEGIN IMMEDIATE").await.expect("actual writer");
-    let original = identity.prepare(&mut transaction, &fixture.fence(), EffectStateV4::Absent)
-        .await.expect("real private preparation");
+    let identity =
+        PublicationIdentityV4::from_verified("operation:full-cas", &fixture.publication, NOW + 5)
+            .expect("sealed identity");
+    let mut transaction = fixture
+        .pool
+        .begin_with("BEGIN IMMEDIATE")
+        .await
+        .expect("actual writer");
+    let original = identity
+        .prepare(&mut transaction, &fixture.fence(), EffectStateV4::Absent)
+        .await
+        .expect("real private preparation");
     let before = journal_rows(&mut transaction).await;
-    verify(&mut transaction, &original, &fixture.fence()).await.expect("exact positive attempt");
-    for field in ["owner", "operation", "kind", "target", "auxiliary", "root", "manifest", "token", "epoch", "time", "revision", "state-and-time"] {
+    verify(&mut transaction, &original, &fixture.fence())
+        .await
+        .expect("exact positive attempt");
+    for field in [
+        "owner",
+        "operation",
+        "kind",
+        "target",
+        "auxiliary",
+        "root",
+        "manifest",
+        "token",
+        "epoch",
+        "time",
+        "revision",
+        "state-and-time",
+    ] {
         let mut changed = original.clone();
         let row = changed.attempt.as_mut().expect("prepared journal");
         match field {
@@ -169,30 +299,66 @@ async fn prepared_attempt_rejects_drift_in_every_typed_identity_and_revision_fie
             "state-and-time" => row.state = State::Committed(NOW),
             _ => unreachable!(),
         }
-        assert!(matches!(verify(&mut transaction, &changed, &fixture.fence()).await,
-            Err(DurableCompactionError::Conflict(_))), "{field}");
-        assert_eq!(journal_rows(&mut transaction).await, before, "rejected {field} is read-only");
+        assert!(
+            matches!(
+                verify(&mut transaction, &changed, &fixture.fence()).await,
+                Err(DurableCompactionError::Conflict(_))
+            ),
+            "{field}"
+        );
+        assert_eq!(
+            journal_rows(&mut transaction).await,
+            before,
+            "rejected {field} is read-only"
+        );
     }
-    transaction.rollback().await.expect("private attempt metadata rollback");
+    transaction
+        .rollback()
+        .await
+        .expect("private attempt metadata rollback");
 }
 
 #[tokio::test]
 async fn managed_key_without_publication_metadata_is_never_reclassified_as_legacy() {
     let fixture = Fixture::new().await;
-    let identity = PublicationIdentityV4::from_verified("operation:missing-metadata", &fixture.publication, NOW + 5)
-        .expect("actual sealed identity");
-    let mut transaction = fixture.pool.begin_with("BEGIN IMMEDIATE").await.expect("partial restore fixture");
+    let identity = PublicationIdentityV4::from_verified(
+        "operation:missing-metadata",
+        &fixture.publication,
+        NOW + 5,
+    )
+    .expect("actual sealed identity");
+    let mut transaction = fixture
+        .pool
+        .begin_with("BEGIN IMMEDIATE")
+        .await
+        .expect("partial restore fixture");
     // This deliberately incomplete metadata image has the persistent managed
     // key and journal but no publication row. It is not an authorized effect.
-    prepare(&mut transaction, &identity.operation().expect("operation"), &fixture.fence(),
-        fixture.publication.registry_digest(), EffectStateV4::Absent).await.expect("managed metadata columns");
+    prepare(
+        &mut transaction,
+        &identity.operation().expect("operation"),
+        &fixture.fence(),
+        fixture.publication.registry_digest(),
+        EffectStateV4::Absent,
+    )
+    .await
+    .expect("managed metadata columns");
     let before = journal_rows(&mut transaction).await;
-    assert!(matches!(identity.verify_observed(&mut transaction).await,
-        Err(DurableCompactionError::Corrupt(_))));
-    assert_eq!(read_registry(&mut transaction, &identity.operation().expect("operation")).await.expect("still managed"),
-        Some(Management::Managed));
+    assert!(matches!(
+        identity.verify_observed(&mut transaction).await,
+        Err(DurableCompactionError::Corrupt(_))
+    ));
+    assert_eq!(
+        read_registry(&mut transaction, &identity.operation().expect("operation"))
+            .await
+            .expect("still managed"),
+        Some(Management::Managed)
+    );
     assert_eq!(journal_rows(&mut transaction).await, before);
-    transaction.rollback().await.expect("bad partial image never commits an effect");
+    transaction
+        .rollback()
+        .await
+        .expect("bad partial image never commits an effect");
 }
 
 #[tokio::test]
@@ -201,15 +367,28 @@ async fn an_unrelatedly_named_trigger_on_the_journal_is_unknown_schema() {
     sqlx::raw_sql(
         "CREATE TRIGGER unrelated_journal_observer AFTER INSERT ON compaction_mutation_fences_v4
          BEGIN SELECT 1; END;",
-    ).execute(&fixture.pool).await.expect("unknown extension in the private schema");
+    )
+    .execute(&fixture.pool)
+    .await
+    .expect("unknown extension in the private schema");
     let before: Vec<(String, String)> = sqlx::query_as(
         "SELECT name, sql FROM sqlite_schema WHERE sql IS NOT NULL ORDER BY type, name",
-    ).fetch_all(&fixture.pool).await.expect("complete installed schema");
-    assert!(matches!(fixture.reopen().await,
-        Err(crate::durable_v2::CompactionCoordinatorErrorV2::Durable(DurableCompactionError::Corrupt(_)))));
+    )
+    .fetch_all(&fixture.pool)
+    .await
+    .expect("complete installed schema");
+    assert!(matches!(
+        fixture.reopen().await,
+        Err(crate::durable_v2::CompactionCoordinatorErrorV2::Durable(
+            DurableCompactionError::Corrupt(_)
+        ))
+    ));
     let after: Vec<(String, String)> = sqlx::query_as(
         "SELECT name, sql FROM sqlite_schema WHERE sql IS NOT NULL ORDER BY type, name",
-    ).fetch_all(&fixture.pool).await.expect("unchanged rejected schema");
+    )
+    .fetch_all(&fixture.pool)
+    .await
+    .expect("unchanged rejected schema");
     assert_eq!(after, before);
 }
 
@@ -217,14 +396,26 @@ async fn an_unrelatedly_named_trigger_on_the_journal_is_unknown_schema() {
 async fn a_partial_journal_schema_is_not_silently_recreated() {
     let fixture = Fixture::new().await;
     sqlx::query("DROP TRIGGER compaction_mutation_fence_no_delete_v4")
-        .execute(&fixture.pool).await.expect("simulate partial persisted schema");
+        .execute(&fixture.pool)
+        .await
+        .expect("simulate partial persisted schema");
     let before: Vec<(String, String)> = sqlx::query_as(
         "SELECT name, sql FROM sqlite_schema WHERE sql IS NOT NULL ORDER BY type, name",
-    ).fetch_all(&fixture.pool).await.expect("partial image");
-    assert!(matches!(fixture.reopen().await,
-        Err(crate::durable_v2::CompactionCoordinatorErrorV2::Durable(DurableCompactionError::Corrupt(_)))));
+    )
+    .fetch_all(&fixture.pool)
+    .await
+    .expect("partial image");
+    assert!(matches!(
+        fixture.reopen().await,
+        Err(crate::durable_v2::CompactionCoordinatorErrorV2::Durable(
+            DurableCompactionError::Corrupt(_)
+        ))
+    ));
     let after: Vec<(String, String)> = sqlx::query_as(
         "SELECT name, sql FROM sqlite_schema WHERE sql IS NOT NULL ORDER BY type, name",
-    ).fetch_all(&fixture.pool).await.expect("still exactly the original rejected image");
+    )
+    .fetch_all(&fixture.pool)
+    .await
+    .expect("still exactly the original rejected image");
     assert_eq!(after, before);
 }

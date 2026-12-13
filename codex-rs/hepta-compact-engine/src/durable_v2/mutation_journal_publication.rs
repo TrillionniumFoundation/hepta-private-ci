@@ -33,7 +33,10 @@ pub(in crate::durable_v2) struct PublicationIdentityV4 {
 }
 
 impl PublicationIdentityV4 {
-    pub(in crate::durable_v2) async fn verify_observed(&self, connection: &mut SqliteConnection) -> Result<(), DurableCompactionError> {
+    pub(in crate::durable_v2) async fn verify_observed(
+        &self,
+        connection: &mut SqliteConnection,
+    ) -> Result<(), DurableCompactionError> {
         let identity = self.operation()?;
         require_publication_record(connection, &identity, self.root, self.manifest).await?;
         if read_registry(connection, &identity).await? == Some(Management::Managed) {
@@ -41,8 +44,11 @@ impl PublicationIdentityV4 {
         }
         Ok(())
     }
-    pub(in crate::durable_v2) fn from_verified(key: &str, publication: &VerifiedCompactionPublicationV1, retention: u64)
-        -> Result<Self, DurableCompactionError> {
+    pub(in crate::durable_v2) fn from_verified(
+        key: &str,
+        publication: &VerifiedCompactionPublicationV1,
+        retention: u64,
+    ) -> Result<Self, DurableCompactionError> {
         validate_text_identity("publication idempotency key", key)?;
         let checkpoint = publication.candidate().checkpoint();
         let selector = binding(publication, CompactionTrustRoleV1::RetentionSelector)?;
@@ -54,8 +60,18 @@ impl PublicationIdentityV4 {
             idempotency_key: key.to_owned(),
             request_digest: publication.request_digest().to_string(),
             archive_digest: publication.archive_digest().to_string(),
-            scope_id: checkpoint.source_snapshot.vector.scope_id.as_str().to_owned(),
-            purpose_id: checkpoint.source_snapshot.vector.purpose_id.as_str().to_owned(),
+            scope_id: checkpoint
+                .source_snapshot
+                .vector
+                .scope_id
+                .as_str()
+                .to_owned(),
+            purpose_id: checkpoint
+                .source_snapshot
+                .vector
+                .purpose_id
+                .as_str()
+                .to_owned(),
             generation: checkpoint.generation.get(),
             payload_digest: checkpoint.payload_digest.to_string(),
             candidate_digest: publication.candidate().candidate_digest().to_string(),
@@ -76,38 +92,67 @@ impl PublicationIdentityV4 {
         })
     }
 
-    pub(in crate::durable_v2) fn operation(&self) -> Result<OperationIdentityV4, DurableCompactionError> {
+    pub(in crate::durable_v2) fn operation(
+        &self,
+    ) -> Result<OperationIdentityV4, DurableCompactionError> {
         Ok(OperationIdentityV4 {
-            owner: self.owner_id.clone(), operation: self.idempotency_key.clone(),
-            kind: Kind::Publish, target: digest(&self.checkpoint_digest)?, auxiliary: digest(&self.request_digest)?,
+            owner: self.owner_id.clone(),
+            operation: self.idempotency_key.clone(),
+            kind: Kind::Publish,
+            target: digest(&self.checkpoint_digest)?,
+            auxiliary: digest(&self.request_digest)?,
         })
     }
 
-    pub(in crate::durable_v2) async fn prepare(&self, connection: &mut SqliteConnection,
-        fence: &PublicationFenceV2, effect: EffectStateV4) -> Result<MutationAttemptV4, DurableCompactionError> {
-        if self.root != fence.root_key_digest { return Err(conflict("publication journal root differs")); }
+    pub(in crate::durable_v2) async fn prepare(
+        &self,
+        connection: &mut SqliteConnection,
+        fence: &PublicationFenceV2,
+        effect: EffectStateV4,
+    ) -> Result<MutationAttemptV4, DurableCompactionError> {
+        if self.root != fence.root_key_digest {
+            return Err(conflict("publication journal root differs"));
+        }
         let identity = self.operation()?;
         let previous = read_registry(connection, &identity).await?;
         let attempt = super::prepare(connection, &identity, fence, self.manifest, effect).await?;
         if attempt.management == Management::Managed {
-            if matches!(previous, None | Some(Management::Legacy(None))) { self.insert(connection).await?; }
+            if matches!(previous, None | Some(Management::Legacy(None))) {
+                self.insert(connection).await?;
+            }
             self.verify_columns(connection).await?;
         }
         Ok(attempt)
     }
 
-    pub(in crate::durable_v2) async fn verify(&self, connection: &mut SqliteConnection,
-        attempt: &MutationAttemptV4, fence: &PublicationFenceV2) -> Result<(), DurableCompactionError> {
-        if attempt.identity != self.operation()? || self.root != fence.root_key_digest
-            || attempt.attempt.as_ref().is_some_and(|row| row.root != self.root || row.manifest != self.manifest) {
-            return Err(conflict("publication differs from the complete mutation identity"));
+    pub(in crate::durable_v2) async fn verify(
+        &self,
+        connection: &mut SqliteConnection,
+        attempt: &MutationAttemptV4,
+        fence: &PublicationFenceV2,
+    ) -> Result<(), DurableCompactionError> {
+        if attempt.identity != self.operation()?
+            || self.root != fence.root_key_digest
+            || attempt
+                .attempt
+                .as_ref()
+                .is_some_and(|row| row.root != self.root || row.manifest != self.manifest)
+        {
+            return Err(conflict(
+                "publication differs from the complete mutation identity",
+            ));
         }
         super::verify(connection, attempt, fence).await?;
-        if attempt.management == Management::Managed { self.verify_columns(connection).await?; }
+        if attempt.management == Management::Managed {
+            self.verify_columns(connection).await?;
+        }
         Ok(())
     }
 
-    async fn insert(&self, connection: &mut SqliteConnection) -> Result<(), DurableCompactionError> {
+    async fn insert(
+        &self,
+        connection: &mut SqliteConnection,
+    ) -> Result<(), DurableCompactionError> {
         sqlx::query(
             "INSERT INTO compaction_publication_mutations_v4
              (owner_id, idempotency_key, request_digest, archive_digest, scope_id, purpose_id, generation, payload_digest, candidate_digest, evaluation_digest, proof_digest, checkpoint_digest, selector_key_id, selector_trust_epoch, generator_key_id, generator_trust_epoch, tokenizer_key_id, tokenizer_trust_epoch, evaluator_key_id, evaluator_trust_epoch, retain_source_until_unix_seconds)
@@ -138,7 +183,10 @@ impl PublicationIdentityV4 {
         Ok(())
     }
 
-    async fn verify_columns(&self, connection: &mut SqliteConnection) -> Result<(), DurableCompactionError> {
+    async fn verify_columns(
+        &self,
+        connection: &mut SqliteConnection,
+    ) -> Result<(), DurableCompactionError> {
         let exact: bool = sqlx::query_scalar(
             "SELECT EXISTS(SELECT 1 FROM compaction_publication_mutations_v4
              WHERE owner_id = ?
@@ -184,14 +232,24 @@ impl PublicationIdentityV4 {
         .bind(&self.evaluator_key_id)
         .bind(integer(self.evaluator_trust_epoch)?)
         .bind(integer(self.retain_source_until_unix_seconds)?)
-        .fetch_one(&mut *connection).await?;
-        if !exact { return Err(corrupt("managed publication lost or changed its full signed identity")); }
+        .fetch_one(&mut *connection)
+        .await?;
+        if !exact {
+            return Err(corrupt(
+                "managed publication lost or changed its full signed identity",
+            ));
+        }
         Ok(())
     }
 }
 
-fn binding(publication: &VerifiedCompactionPublicationV1, role: CompactionTrustRoleV1)
-    -> Result<&CompactionNonceBindingV1, DurableCompactionError> {
-    publication.nonce_bindings().iter().find(|binding| binding.role == role)
+fn binding(
+    publication: &VerifiedCompactionPublicationV1,
+    role: CompactionTrustRoleV1,
+) -> Result<&CompactionNonceBindingV1, DurableCompactionError> {
+    publication
+        .nonce_bindings()
+        .iter()
+        .find(|binding| binding.role == role)
         .ok_or_else(|| corrupt("verified publication lacks a required role binding"))
 }

@@ -18,10 +18,10 @@ use crate::durable_v2::QualifiedCompactionCandidateV2;
 use crate::durable_v2::TrustEnrollmentV1;
 use crate::durable_v2::TrustedCompactionProofV1;
 use crate::durable_v2::mutation_journal;
-use crate::durable_v2::mutation_journal::MutationAttemptV4;
-use crate::durable_v2::mutation_journal::PublicationIdentityV4;
 use crate::durable_v2::mutation_journal::EffectStateV4;
+use crate::durable_v2::mutation_journal::MutationAttemptV4;
 use crate::durable_v2::mutation_journal::OperationIdentityV4;
+use crate::durable_v2::mutation_journal::PublicationIdentityV4;
 
 #[path = "claim_recovery.rs"]
 mod claim_recovery;
@@ -429,7 +429,9 @@ impl DurableCompactionStoreV1 {
         }
         let mut transaction = self.pool.begin_with("BEGIN IMMEDIATE").await?;
         verify_publication_fence(&mut transaction, &self.owner_id, &fence).await?;
-        let receipt = self.publish_tx(&mut transaction, bundle, identity, mutation, &fence).await?;
+        let receipt = self
+            .publish_tx(&mut transaction, bundle, identity, mutation, &fence)
+            .await?;
         transaction.commit().await?;
         Ok(receipt)
     }
@@ -462,8 +464,13 @@ impl DurableCompactionStoreV1 {
                 .await?;
         let now = temporal.sample_seconds(clock)?;
         validate_current(now)?;
-        let fence = PublicationFenceV2 { now_unix_seconds: now, ..fence };
-        let receipt = self.publish_tx(&mut transaction, bundle, identity, mutation, &fence).await?;
+        let fence = PublicationFenceV2 {
+            now_unix_seconds: now,
+            ..fence
+        };
+        let receipt = self
+            .publish_tx(&mut transaction, bundle, identity, mutation, &fence)
+            .await?;
         validate_current(temporal.sample_seconds(clock)?)?;
         transaction
             .commit()
@@ -729,7 +736,10 @@ impl DurableCompactionStoreV1 {
             verify_mutation_fence_with_clock(&mut connection, &self.owner_id, fence, clock).await?;
         let now = temporal.sample_seconds(clock)?;
         validate_current(now)?;
-        let current_fence = PublicationFenceV2 { now_unix_seconds: now, ..*fence };
+        let current_fence = PublicationFenceV2 {
+            now_unix_seconds: now,
+            ..*fence
+        };
         let fence = &current_fence;
         let value = self
             .revoke_checkpoint_tx(

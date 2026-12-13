@@ -14,13 +14,13 @@ use sqlx::SqlitePool;
 use tempfile::TempDir;
 
 use super::super::reserve_publication;
-use crate::durable_v2::mutation_journal::MutationAttemptV4;
 use crate::durable_v2::CompactionCoordinatorErrorV2;
 use crate::durable_v2::CompactionOperationStatusV1;
 use crate::durable_v2::CompactionPublicationReceiptV2;
 use crate::durable_v2::DurableCompactionError;
 use crate::durable_v2::MemoryCheckpointCoordinatorV2;
 use crate::durable_v2::VerifiedCompactionPublicationV1;
+use crate::durable_v2::mutation_journal::MutationAttemptV4;
 use crate::durable_v2::product_e2e_tests::ProductTrustFixture;
 use crate::durable_v2::product_e2e_tests::sealed_publication;
 use crate::operational_contract::MutationFenceContextV1;
@@ -91,7 +91,11 @@ impl Fixture {
             tag,
         )
     }
-    async fn reserve(&self, key: &str, publication: &VerifiedCompactionPublicationV1) -> MutationAttemptV4 {
+    async fn reserve(
+        &self,
+        key: &str,
+        publication: &VerifiedCompactionPublicationV1,
+    ) -> MutationAttemptV4 {
         let raw = &self.coordinator.inner.inner;
         raw.inner
             .validate_publication(publication, NOW + 500, NOW)
@@ -106,9 +110,16 @@ impl Fixture {
             fence.now_unix_seconds,
         )
         .expect("original fence");
-        reserve_publication(&raw.metadata, &context, key, publication, NOW + 500, &raw.inner)
-            .await
-            .expect("actual original reservation")
+        reserve_publication(
+            &raw.metadata,
+            &context,
+            key,
+            publication,
+            NOW + 500,
+            &raw.inner,
+        )
+        .await
+        .expect("actual original reservation")
     }
     async fn artifact(
         &self,
@@ -118,7 +129,13 @@ impl Fixture {
         let mutation = self.reserve(key, publication).await;
         let raw = &self.coordinator.inner.inner;
         raw.inner
-            .publish_verified_checkpoint(key, publication, NOW + 500, raw.publication_fence(NOW), &mutation)
+            .publish_verified_checkpoint(
+                key,
+                publication,
+                NOW + 500,
+                raw.publication_fence(NOW),
+                &mutation,
+            )
             .await
             .expect("actual artifact before admission finalization")
     }

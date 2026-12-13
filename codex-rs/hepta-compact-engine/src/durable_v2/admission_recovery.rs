@@ -21,9 +21,9 @@ use crate::durable_v2::durable::ClaimOperationClockV3;
 use crate::durable_v2::durable::CompactionClaimReconciliationSummaryV1;
 use crate::durable_v2::durable::validate_text_identity;
 use crate::durable_v2::durable::verify_publication_fence;
-use codex_hepta_types::Digest32;
 use crate::durable_v2::mutation_journal;
 use crate::durable_v2::mutation_journal::EffectStateV4;
+use codex_hepta_types::Digest32;
 
 const MAX_RECOVERY_BATCH: u32 = 1_000;
 
@@ -464,16 +464,29 @@ async fn finalize_original_admission(
     now: u64,
 ) -> Result<(), CompactionCoordinatorErrorV2> {
     let owner_id = owner.owner_id();
-    let retention = u64::try_from(admission.retention).map_err(|_| corrupt("negative original retention"))?;
-    let signed = owner.inner.verify_historical_operation_tx(connection, &admission.key, admission.checkpoint, retention)
-        .await?.ok_or_else(|| corrupt("admission repair lost its actual signed artifact"))?;
-    if signed.publication_digest != publication || signed.checkpoint_digest != admission.checkpoint
-        || signed.request_digest.to_string() != admission.request || signed.archive_digest.to_string() != admission.archive
-        || signed.root_key_digest.to_string() != admission.root || signed.manifest_digest.to_string() != admission.manifest {
-        return Err(corrupt("admission repair differs from the actual original signed operation"));
+    let retention =
+        u64::try_from(admission.retention).map_err(|_| corrupt("negative original retention"))?;
+    let signed = owner
+        .inner
+        .verify_historical_operation_tx(connection, &admission.key, admission.checkpoint, retention)
+        .await?
+        .ok_or_else(|| corrupt("admission repair lost its actual signed artifact"))?;
+    if signed.publication_digest != publication
+        || signed.checkpoint_digest != admission.checkpoint
+        || signed.request_digest.to_string() != admission.request
+        || signed.archive_digest.to_string() != admission.archive
+        || signed.root_key_digest.to_string() != admission.root
+        || signed.manifest_digest.to_string() != admission.manifest
+    {
+        return Err(corrupt(
+            "admission repair differs from the actual original signed operation",
+        ));
     }
     let fence = owner.publication_fence(now);
-    let mutation = signed.mutation_identity.prepare(connection, &fence, EffectStateV4::Pending).await?;
+    let mutation = signed
+        .mutation_identity
+        .prepare(connection, &fence, EffectStateV4::Pending)
+        .await?;
     let publication = publication.to_string();
     let finalized_at = to_i64(now, "admission recovery finalization time")?;
     // This timestamp records recovery finalization, not the earlier artifact's

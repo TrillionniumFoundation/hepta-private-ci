@@ -406,23 +406,36 @@ impl MemoryCheckpointCoordinatorV2 {
         )?;
 
         let mutation_identity = PublicationIdentityV4::from_verified(
-            idempotency_key, publication, retain_source_until_unix_seconds,
+            idempotency_key,
+            publication,
+            retain_source_until_unix_seconds,
         )?;
         let started = Instant::now();
         let receipt = match clock {
             Some(clock) => {
                 self.store
-                    .publish_with_clock(&bundle, fence, &mutation_identity, mutation, clock, |now| {
-                        self.validate_publication(
-                            publication,
-                            retain_source_until_unix_seconds,
-                            now,
-                        )
-                        .map(|_| ())
-                    })
+                    .publish_with_clock(
+                        &bundle,
+                        fence,
+                        &mutation_identity,
+                        mutation,
+                        clock,
+                        |now| {
+                            self.validate_publication(
+                                publication,
+                                retain_source_until_unix_seconds,
+                                now,
+                            )
+                            .map(|_| ())
+                        },
+                    )
                     .await?
             }
-            None => self.store.publish(&bundle, fence, &mutation_identity, mutation).await?,
+            None => {
+                self.store
+                    .publish(&bundle, fence, &mutation_identity, mutation)
+                    .await?
+            }
         };
         let publish_latency_micros = saturating_micros(started.elapsed().as_micros());
         let payload_bytes = u64::try_from(publication.candidate().semantic_payload().payload.len())
@@ -606,7 +619,9 @@ impl MemoryCheckpointCoordinatorV2 {
             ));
         }
         let mutation_identity = PublicationIdentityV4::from_verified(
-            idempotency_key, &publication, retain_source_until_unix_seconds,
+            idempotency_key,
+            &publication,
+            retain_source_until_unix_seconds,
         )?;
         mutation_identity.verify_observed(connection).await?;
         Ok(Some(HistoricalOperationIdentityV1 {
