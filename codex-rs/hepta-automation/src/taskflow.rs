@@ -33,6 +33,13 @@ use sqlx::Transaction;
 
 use crate::AutomationStore;
 
+#[path = "taskflow_history.rs"]
+mod history;
+pub use history::TaskFlowEvent;
+pub use history::TaskFlowEventCursor;
+pub use history::TaskFlowEventPage;
+pub use history::TaskFlowEventRun;
+
 pub const TASKFLOW_SCHEMA_VERSION: u32 = 1;
 // Retained for on-disk compatibility with the original ledger namespace. The
 // namespace string is not an authority or activation claim.
@@ -1909,7 +1916,7 @@ fn taskflow_run_from_row(
 const TASKFLOW_VERIFY_PAGE_ROWS: usize = 256;
 
 const TASKFLOW_EVENT_CHAIN_QUERY: &str =
-    "SELECT event_seq, command_id, command_digest, transition, payload_json,
+    "SELECT owner_agent_id, run_id, event_seq, command_id, command_digest, transition, payload_json,
             revision, state_digest, previous_event_digest, event_digest,
             owner_id, owner_epoch, generation, fencing_token
      FROM taskflow_events
