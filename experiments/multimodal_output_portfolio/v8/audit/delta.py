@@ -1,4 +1,4 @@
-"""Compare the 14 newly observed non-delivery references to the original main snapshot."""
+"""Compare two successive sets of newly observed references to the original main snapshot."""
 import hashlib
 import json
 from pathlib import Path
@@ -13,7 +13,8 @@ from snapshot import BASE,tree
 def generate():
     base=tree(BASE)
     results=[]
-    for line in (HERE/'recent.tsv').read_text().splitlines():
+    batch='later.tsv' if '--later' in sys.argv else 'recent.tsv'
+    for line in (HERE/batch).read_text().splitlines():
         sha,ref=line.split()
         new=tree(sha)
         changed=sorted(k for k in (base.keys()|new.keys()) if new.get(k)!=base.get(k))

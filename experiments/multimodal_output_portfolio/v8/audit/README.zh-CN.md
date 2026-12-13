@@ -12,3 +12,9 @@
 - [ea398a60 的组合泛化实验](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/ea398a60dad15c9cefac59d9d0e40d2b72d2f38b/qualification/decentralized-cell-learning-r13-20261212/compose/README.zh-CN.md)显示，记住相邻操作可使未见程序的成绩显得较高。相应地，多模态评价需要按人、影片或语义切开，并比较同一人内的错配和错位。这里只借用了验证思路，未把模拟工具轨迹混入生成数据。
 
 `python -B delta.py` 只读取 `recent.tsv` 中提交的本地对象和固定主干，在标准输出重建表格。路径变化的聚合摘要按路径有序，纳入完整两侧文件模式和 blob 身份。没有变更这些远端分支。
+
+## 第二次增量复核
+
+本轮后续枚举为 7,198 个远端分支引用。相对原始 7,234 对，除上一次已查的 14 对和本研究分支外，又有[四对](later.tsv)，见[逐树结果](later.json)，用 `python -B delta.py --later` 复算。[新主干 98a3f57d](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/98a3f57d140d50f3c5d6f75b666c196f5c54443a) 和 03d4c780 的根树都为 `dfe7380266d0f13952089dae1e4d29013a06a095`，故原逐文件核验也覆盖这次合并后的主干。
+
+与首次查到的 3dd674a5 比较，2bd8b11a 在两个核心 crate 内增加了[离线评分命令](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2bd8b11a1525e3cbcb97aef1cae7988204835a95/codex-rs/hepta-ndu/src/bin/ndu-generation-rollout.rs)、清单项和命令测试。其结果明确区分策略评分和观测核实。9b20d18a 的神经元实现与主干仍有较大差异，NDU 源目录无改动。33e89be1 的[续值对照](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/33e89be1a921a350d336634c3ab38904355d2500/qualification/wsp_gauge_replay_20261212/policy_compare/README.zh-CN.md)用相同读出比较解析解和梯度训练。其决策一致而留出效用都下降。这提醒我们分别验证数值优化和下游表现。该交易研究不计入四路生成成绩。
