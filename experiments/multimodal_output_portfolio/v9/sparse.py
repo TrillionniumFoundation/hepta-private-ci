@@ -23,7 +23,7 @@ def predict(model,x):
     return (x-center)/scale @ weights + bias
 
 
-def fit(train,dev,event):
+def fit(train,dev,event,*,full_bank=False):
     # Only fitting and selection actors enter the saved readout and value models.
     actors,x,p,y,w = m.banks([train,dev],event)
     values,_,_ = m.costs(p,y,w)
@@ -37,7 +37,7 @@ def fit(train,dev,event):
     for t,obs in enumerate(x):
         frame = obs[ids,4:104]
         for j, target in enumerate(y):
-            if t==1 and j!=first-1:
+            if t==1 and j!=first-1 and not full_bank:
                 continue
             offset = (0,0,frame,np.tile(frame,(1,6)))[j]
             weights[t,j] = train_model(obs[ids],target[ids]-offset,.65)
@@ -87,7 +87,9 @@ def decode(model,obs,j):
     return np.rint(np.clip(val,0.,1.)*255)/255
 
 
-def infer(model, event, words, audio, video, native, reader=visible, engine=None):
+def infer(model, event, words, audio, video, native, reader=visible, engine=None, *, readout="selected"):
+    if readout not in ("selected","all"):
+        raise ValueError("unknown readout")
     first,critic,weights = model
     assert audio.shape[1:]==(20,40) and video.shape[1:]==(5,10,10)
     calls = np.zeros((3,4),int)
@@ -112,6 +114,10 @@ def infer(model, event, words, audio, video, native, reader=visible, engine=None
             def head(t,j):
                 calls[t,j] += 1
                 return decode(weights[t,j],z[t],j)
+            def refresh(t,j):
+                if readout=="all":
+                    return [head(t,lane) for lane in range(4)][j]
+                return head(t,j)
             def latents():
                 return [digest(np.asarray(v,dtype="<f8").tobytes()) for v in curr]
             z = [read(0)]
@@ -121,7 +127,7 @@ def infer(model, event, words, audio, video, native, reader=visible, engine=None
             a = choose(wire,[float(j==first) for j in range(5)])
             assert a==first
             z.append(read(1))
-            curr[a-1] = head(1,a-1)
+            curr[a-1] = refresh(1,a-1)
             wire.refined(latents())
             z.append(read(2))
             inp = timing.design(z,[init,curr],2,first)
@@ -129,7 +135,7 @@ def infer(model, event, words, audio, video, native, reader=visible, engine=None
             scores.append(diff)
             b = choose(wire,[-1.-max(diff), *(-diff)])
             assert b
-            curr[b-1] = head(2,b-1)
+            curr[b-1] = refresh(2,b-1)
             wire.refined(latents())
             assert choose(wire,[0.]*5)==0
             outputs = [encoded(j,r[0]) for j,r in enumerate(curr)]

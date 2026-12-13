@@ -69,7 +69,7 @@ python3 -B -m unittest test_mp1 test_hia_choice
 python3 -B check_hia_choice.py "$HEPTA_SOURCE" --rust "$MP1_BINARY"
 ```
 
-HIA 适合承担整数决策、预算和可跨后端对照的算术。动态规划遍历、训练、条件概率估计、媒体解码与回执持久化仍交由宿主。现有测试没有比较 HIA 与 Rust 的端到端速度。
+HIA 适合承担整数决策、预算和可跨后端对照的算术。动态规划遍历、训练、条件概率估计、媒体解码与回执持久化仍交由宿主。[配对计时](media.md)在固定交付件下比较了 HIA 加 MP1 与直接 MP1 两条集成路径。后者在四轮中均更快。
 
 ## 主干 Hepta Neuron 对真实 CREMA-D 前缀的投影
 
