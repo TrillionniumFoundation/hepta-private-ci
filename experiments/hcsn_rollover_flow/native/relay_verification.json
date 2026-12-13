@@ -1,0 +1,108 @@
+{
+  "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+  "profiles": {
+    "artifact": {
+      "id": "hia-artifact-v1",
+      "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+    },
+    "backend": {
+      "id": "hia-backend-v1",
+      "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+    },
+    "compiler": {
+      "id": "hia-compiler-v1",
+      "sha256": "94bfd4ff8f4710cbbcebcdbec9fc4bc509ddae5e1bf29c22f401dca129bdcc06"
+    },
+    "lowering": {
+      "id": "hia-lowering-v1",
+      "sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29"
+    },
+    "plan": {
+      "id": "hia-plan-v1",
+      "sha256": "b96e69280dcb5e9105e406efa7b16f5595fa9d90e1c5d24020c25f7ac42f0162"
+    },
+    "target": {
+      "id": "hia-target-v1",
+      "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+    },
+    "validation": {
+      "id": "hia-validation-v1",
+      "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+    }
+  },
+  "source": "4e0b1081aef118e3e3adb79bc3bc0249189400d763fda08c8690eadf1bb25048",
+  "workload": "5c94ec9cdbf26d8c5b44874553ea6de106fbc11f9d8f9d4b9d7249998419e141",
+  "cost_policy": "8432bf9f24bc4ff5281ae068a76234ddd6a41425c013a3d4151471398275d4ca",
+  "objective": "bf4e59230745c4c10b094bc341dc2c169bd7189d55e1dfb515d3ff6c84f81d03",
+  "case_count": 256,
+  "candidate": "22984f7c218ea5885c27c766e4e43fe3894147ccecde1fcfeb5a757440935fd4",
+  "backend": "hia-direct",
+  "native": "fe6907743f11db90bf83d892842fb3988d99064e756134166855221b8acdc9fd",
+  "build": "e300cf14ec6f82b6bf0d7d06f94127c6db81f238e13922d515f75f00b361db4f",
+  "native_execution": false,
+  "adopted": false,
+  "verification": "cf51981f0cf0380c9ee9ceb24a6359e36a3309b255b54f203aaf93af9e1922bd",
+  "checks": [
+    {
+      "claim": "core_admission",
+      "status": "proved",
+      "evidence_sha256": "7ca8027bf9bf41d8192536347e6f16d19d42db2c54b59dfdc0a90994da3c27ee",
+      "assumption_ids": [
+        "identified_checker_execution"
+      ],
+      "unproved": [
+        "checker_soundness",
+        "whole_language_soundness",
+        "core_to_machine_refinement",
+        "abi_ffi_loading",
+        "native_resources",
+        "termination_outside_profile",
+        "concurrency_and_side_channels"
+      ]
+    },
+    {
+      "claim": "encoding_check",
+      "status": "proved",
+      "evidence_sha256": "45d2916ff3d6ab7463e2ac2310a12813648785706bded4fa8a530c056a2ca3fe",
+      "assumption_ids": [
+        "identified_checker_execution",
+        "same_implementation_rederivation"
+      ],
+      "unproved": [
+        "checker_soundness",
+        "whole_language_soundness",
+        "core_to_machine_refinement",
+        "abi_ffi_loading",
+        "native_resources",
+        "termination_outside_profile",
+        "concurrency_and_side_channels",
+        "independent_encoding_semantics"
+      ]
+    },
+    {
+      "claim": "lowering_refinement",
+      "status": "proved",
+      "evidence_sha256": "d3996587420bc5604ece9461a5a4283e3360eea914436bcd8f5a25a179574e3f",
+      "assumption_ids": [
+        "identified_checker_execution",
+        "safe_core_assumption_0",
+        "safe_core_assumption_1",
+        "safe_core_assumption_2",
+        "safe_core_assumption_3",
+        "safe_core_assumption_4",
+        "safe_core_assumption_5",
+        "agent_scalar_projection"
+      ],
+      "unproved": [
+        "checker_soundness",
+        "whole_language_soundness",
+        "termination_outside_profile",
+        "concurrency_and_side_channels",
+        "complete_hardware_isa_refinement",
+        "caller_ffi_loader_validity",
+        "resources_outside_machine_model",
+        "distinct_native_trap_codes"
+      ]
+    }
+  ]
+}
