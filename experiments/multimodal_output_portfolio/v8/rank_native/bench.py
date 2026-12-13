@@ -110,6 +110,52 @@ def cases(rng):
         yield f'capacity{cap}',tab,(0.,.001),min(n,4+i%3),cap
 
 
+    # A strictly smaller half-sum rounds back to the same full sum. The
+    # global lexicographic optimum must keep action zero on either side.
+    for name,i in (('round_right',2),('round_left',0)):
+        l=np.ones((4,2,2,8))
+        l[i+1]=0.
+        l[i,:,:,1]=np.nextafter(1.,0.)
+        tab=np.ones(4),np.ones((4,2)),l,np.full(4,.5),np.full((4,2),.5)
+        yield name,tab,(0.,),4,1220
+
+
+def rounding(native):
+    # Exercise every distinct compressed capacity. Score competitors are often
+    # one ulp apart within each half, including signed and subnormal values.
+    rng=np.random.default_rng(32117)
+    histories=changes=0
+    codes=[]
+    u=bits(4)
+    for d in range(77):
+        cap=4+16*d
+        base=rng.choice([-1.,1.],size=(4,2,2,1))
+        scales=np.array([1.,.125,2.,.5]) if d%2 else np.array([2.,.5,.125,1.])
+        base*=scales[:,None,None,None]
+        if d%11==0:
+            base[2:]=0.0
+        move=rng.choice([-1.,0.,1.],size=(4,2,2,8))
+        l=np.where(move==0,base,np.nextafter(base,np.where(move<0,-np.inf,np.inf)))
+        tab=np.ones(4),np.ones((4,2)),l,np.full(4,.5),np.full((4,2),.5)
+        request=header(tab,(0.,),4,cap)
+        policy=native.call('SOLVE '+request)[0]
+        assert policy['finished']
+        a=np.array(policy['actions']).reshape(16,16,1)//[512,64,8,1]%8
+        v=l[np.arange(4),u[:,None,:],u[None,:,:]]
+        expected=late_actions(v,cap)
+        assert np.array_equal(expected,a)
+        # Check exact terminal occupancy at dyadic probabilities. This also
+        # verifies that reverse accumulation reads the same canonical actions.
+        grad=native.call('GRAD '+request)[0]
+        dl=np.zeros_like(l)
+        np.add.at(dl,(np.arange(4),u[:,None,:],u[None,:,:],expected),1/256)
+        assert np.array_equal(grad['gradient'][2],dl)
+        codes.append(np.asarray(policy['actions'],dtype='<u2').tobytes())
+        histories+=256
+        changes+=int(np.sum((a!=0).any(2)))
+    return dict(capacities=77,terminal=histories,nonzero_codes=changes,digest=digest(b''.join(codes)))
+
+
 def trace(tab,h,cap,ref,plan):
     # Recover all middle and final decisions directly from Python. Check realized
     # branch probabilities and recompute the value without using the sweep formula.
@@ -182,6 +228,8 @@ def compare(native,name,tab,prices,h,cap,prior):
     assert limited['lower']-1e-10<=ref['value']<=limited['value']+1e-10
     if name=='stress':
         assert not limited['finished'] and limited['best_gap']>1.
+    if name.startswith('round_'):
+        assert fast['value']==3. and set(fast['actions'])=={0}
     policy=trace(tab,h,cap,ref,fast)
     row={k:fast[k] for k in ('S','value','first_bound','considered','T_count')}
     row.update(candidates=full['considered'],n=len(tab[0]),h=h,cap=cap,
@@ -209,7 +257,7 @@ def run(native,quick=False):
         prior=old[int(name[-1])] if name.startswith('sweep') else None
         runs[name]=compare(native,name,tab,prices,h,cap,prior)
     scores=[v['ms'] for name,v in runs.items() if name.startswith('sweep')]
-    result=dict(sweeps=test,rejected=len(malformed),cases=runs,source_frozen=digest(FROZEN.read_bytes()))
+    result=dict(sweeps=test,rounding=rounding(native),rejected=len(malformed),cases=runs,source_frozen=digest(FROZEN.read_bytes()))
     if scores:
         result['bench']=dict(median_ms={k:round(statistics.median(v[k] for v in scores),6)
                                         for k in scores[0]},
@@ -232,6 +280,7 @@ if __name__=='__main__':
         print(json.dumps(result,indent=1,allow_nan=False))
     else:
         ref=json.loads((HERE/'result.json').read_text())
+        assert ref['rounding']==result['rounding']
         for name,row in result['cases'].items():
             for k in ('S','T_count','considered','candidates'):
                 assert row[k]==ref['cases'][name][k]

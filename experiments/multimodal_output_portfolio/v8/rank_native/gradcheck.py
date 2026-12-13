@@ -98,7 +98,7 @@ if __name__=='__main__':
             rng=np.random.default_rng(51279)
             sweeps(rng,engine)
             results={name:assess(engine,name,*params) for name,*params in cases(rng)
-                     if name in ('frozen','stress','ties','sweep6','capacity4','capacity1220')}
+                     if name in ('frozen','stress','ties','sweep6','capacity4','capacity1220','round_left','round_right')}
         finally:
             engine.close()
     if '--emit' in sys.argv:

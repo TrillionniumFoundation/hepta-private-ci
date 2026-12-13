@@ -135,54 +135,54 @@ pub fn bounds(t: &Table, prices: &[f64]) -> Bounds {
 }
 
 // Every tile cost is 1+16*d. A pair of late actions uses 2+16*x, 0<=x<=38.
-// Profiles cache the cheapest lexicographically first action at every pair capacity.
+// Pair profiles cache minimal half sums. The raw inputs are retained because
+// different half sums can become equal after the last binary64 addition.
 const MAX_PAIR: usize = 38;
-#[derive(Clone)]
-struct Pair {
+struct Pair<'a> {
     value: [f64; MAX_PAIR + 1],
-    code: [u8; MAX_PAIR + 1],
+    left: &'a [f64; 8],
+    right: &'a [f64; 8],
 }
 
-impl Pair {
-    fn make(a: &[f64; 8], b: &[f64; 8]) -> Self {
+fn cost(code: usize) -> usize {
+    (TILES[code >> 3] + TILES[code & 7] - 2) / 16
+}
+
+impl<'a> Pair<'a> {
+    fn sum(&self, code: usize) -> f64 {
+        self.left[code >> 3] + self.right[code & 7]
+    }
+
+    fn make(left: &'a [f64; 8], right: &'a [f64; 8]) -> Self {
         let mut u = Self {
             value: [f64::INFINITY; MAX_PAIR + 1],
-            code: [255; MAX_PAIR + 1],
+            left,
+            right,
         };
-        for i in 0..8 {
-            for j in 0..8 {
-                let slot = (TILES[i] + TILES[j] - 2) / 16;
-                let v = a[i] + b[j];
-                if v < u.value[slot] {
-                    u.value[slot] = v;
-                    u.code[slot] = (8 * i + j) as u8;
-                }
-            }
+        for k in 0..64 {
+            let slot = cost(k);
+            u.value[slot] = u.value[slot].min(u.sum(k));
         }
         for slot in 1..=MAX_PAIR {
-            if (u.value[slot - 1], u.code[slot - 1]) < (u.value[slot], u.code[slot]) {
-                u.value[slot] = u.value[slot - 1];
-                u.code[slot] = u.code[slot - 1];
-            }
+            u.value[slot] = u.value[slot].min(u.value[slot - 1]);
         }
         u
     }
 }
 
-struct Pairs {
+struct Pairs<'a> {
     map: Vec<usize>,
-    cache: Vec<Pair>,
+    cache: Vec<Pair<'a>>,
     slots: Vec<(usize, usize)>,
+    limit: usize,
 }
 
-impl Pairs {
-    fn new(t: &Table) -> Self {
+impl<'a> Pairs<'a> {
+    fn new(t: &'a Table) -> Self {
         let limit = (t.cap - 4) / 16;
         let mut eligible = [false; MAX_PAIR + 1];
-        for x in TILES {
-            for y in TILES {
-                eligible[(x + y - 2) / 16] = true
-            }
+        for i in 0..64 {
+            eligible[cost(i)] = true;
         }
         // Only thresholds where the left cost can change are relevant.
         let slots = (0..=limit.min(MAX_PAIR))
@@ -202,23 +202,48 @@ impl Pairs {
                 }
             }
         }
-        Self { map, cache, slots }
+        Self {
+            map,
+            cache,
+            slots,
+            limit,
+        }
     }
 
-    fn solve(&self, ab: usize, cd: usize, b: usize, c: usize) -> (f64, u16) {
-        let a = &self.cache[ab + (b & 3) + ((c & 3) << 2)];
-        let d = &self.cache[cd + (b >> 2) + (c & 12)];
-        let mut best = (f64::INFINITY, u16::MAX);
-        for &(x, y) in &self.slots {
-            let v = a.value[x] + d.value[y];
-            if v <= best.0 {
-                let code = ((a.code[x] as u16) << 6) | d.code[y] as u16;
-                if (v, code) < best {
-                    best = (v, code);
-                }
-            }
-        }
-        best
+    fn profiles(&self, ab: usize, cd: usize, b: usize, c: usize) -> (&Pair<'a>, &Pair<'a>) {
+        (
+            &self.cache[ab + (b & 3) + ((c & 3) << 2)],
+            &self.cache[cd + (b >> 2) + (c & 12)],
+        )
+    }
+
+    fn solve(&self, ab: usize, cd: usize, b: usize, c: usize) -> f64 {
+        let (a, d) = self.profiles(ab, cd, b, c);
+        self.slots
+            .iter()
+            .map(|&(x, y)| a.value[x] + d.value[y])
+            .fold(f64::INFINITY, f64::min)
+    }
+
+    fn action(&self, ab: usize, cd: usize, b: usize, c: usize) -> u16 {
+        // Match argmin on the final rounded (A+B)+(C+D), not on each half
+        // separately. Addition is monotone. The first left pair which can tie
+        // using its best affordable partner must start the first optimum.
+        let best = self.solve(ab, cd, b, c);
+        let (a, d) = self.profiles(ab, cd, b, c);
+        let i = (0..64)
+            .find(|&i| {
+                let x = cost(i);
+                x <= self.limit && a.sum(i) + d.value[(self.limit - x).min(MAX_PAIR)] == best
+            })
+            .expect("at least one feasible left pair");
+        // A second independent pass suffices, never a Cartesian product.
+        let available = self.limit - cost(i);
+        let left = a.sum(i);
+        let j = (0..64)
+            .find(|&j| cost(j) <= available && left + d.sum(j) == best)
+            .expect("at least one feasible partner");
+        ((i << 6) | j) as u16
     }
     fn pair_ids(&self, t: usize) -> (usize, usize) {
         let rows4: Vec<usize> = rows(t).collect();
@@ -263,7 +288,7 @@ impl Restriction {
 
 struct Cache<'a> {
     t: &'a Table,
-    pairs: Pairs,
+    pairs: Pairs<'a>,
     local: Vec<Restriction>,
     keys: Vec<usize>,
     tables: Vec<[f64; 16]>,
@@ -302,7 +327,7 @@ impl<'a> Cache<'a> {
             let cost: f64 = mass
                 .into_iter()
                 .enumerate()
-                .map(|(c, w)| w * self.pairs.solve(ab, cd, b, c).0)
+                .map(|(c, w)| w * self.pairs.solve(ab, cd, b, c))
                 .sum();
             old - cost
         })
@@ -349,7 +374,7 @@ impl<'a> Cache<'a> {
             subsets.push(winner);
             let (ab, cd) = self.pairs.pair_ids(winner);
             for c in 0..16 {
-                actions.push(self.pairs.solve(ab, cd, reduced, c).1);
+                actions.push(self.pairs.action(ab, cd, reduced, c));
             }
         }
         (subsets, actions)
