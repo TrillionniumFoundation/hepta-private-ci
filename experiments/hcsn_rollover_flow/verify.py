@@ -60,7 +60,7 @@ def main():
     run(*py, "-m", "distributed.fit")
     run(*py, "-m", "distributed.compare")
     for name in ("distributed.mixed", "distributed.entropy", "onset.causal", "onset.margin",
-                 "onset.deep", "onset.native"):
+                 "onset.deep", "onset.native", "charge.replay", "charge.pulse"):
         run(*py, "-m", name)
     run(*py, "-m", "solve.verify")
     run(*py, "-m", "entropy.check")
@@ -81,6 +81,10 @@ def main():
             for f in ("summary.csv","quality.csv","tree.csv","gradient.csv","ablation.csv","certificate.json"):
                 assert (Path(temp)/f).read_bytes() == (ROOT/"depth"/f).read_bytes(), f
     if opt.proof:
+        for name in ("charge.bound", "charge.return_bound", "charge.pair", "reset.necessity",
+                     "reset.plan_bound", "reset.plan", "reset.quick"):
+            run(*py, "-m", name)
+        run(*py, "-m", "charge.replay", "--probe")
         run(*py,"exit/check.py")
         run(*py,"-m","distributed.smoke")
         run(*py,"-m","distributed.entropy","--certificate")
@@ -145,7 +149,8 @@ def main():
                 run(*py,"-m","write.cascade",data)
                 run(*py,"-m","graded.scores",data)
                 run(*py,"-m","distributed.compare",data)
-                for name in ("onset.causal", "onset.margin", "onset.deep", "distributed.mixed"):
+                for name in ("onset.causal", "onset.margin", "onset.deep", "distributed.mixed",
+                             "charge.replay", "charge.pulse"):
                     run(*py,"-m",name,data)
                 run(*py,"-m","distributed.fit",data)
                 run(*py,"-m","distributed.fit",data,"--stable")
@@ -159,6 +164,7 @@ def main():
             run(*py,"-m","onset.native",data,str(opt.runtime.resolve()))
             run(*py,"-m","runtime.memory",data,str(opt.runtime.resolve()))
             run(*py,"-m","runtime.memory",data,str(opt.runtime.resolve()),"--fast")
+            run(*py,"-m","runtime.memory",data,str(opt.runtime.resolve()),"--planned")
             relay=json.loads(run(*py, "-m", "runtime.relay", str(opt.runtime.resolve()), capture=True))
             assert relay["pairs"]==28679 and relay["oscillator_pairs"]==24582
 

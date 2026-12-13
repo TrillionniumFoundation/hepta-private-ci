@@ -74,3 +74,11 @@ CPU 与 T4 脚本的 SHA-256 分别为 `43a0383218d9078865c6acb602c411796ca0d931
 - [动作可达上界](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e94644f7143e8dd17c0a8607d366b69fc2a5ae70/qualification/wsp_gauge_replay_20261212/r16/reach/README.md)先界定给定输出和选择器的可达范围。这一做法可移植到神经元训练。在[隐式反演](../implicit/README.md)中先检验每一步驱动上限，再检查全部反解的预激活是否落在共享输入矩阵的列空间。仅有逐点反演公式仍不能保证共享矩阵可实现整条轨迹。
 
 到最后一次查询时，Colab 仍未观察到分配，内核提交为 0，Kaggle 仍为提交状态未知。没有以成功、已停止或零费用记账。
+## 第四次快照及新并行进展
+
+2026 年 12 月 13 日 07:35:55 UTC 的[第四次分支统计](fourth_scan.json)含 6,903 个头，按既有约定排除 302 个名称含 hia 的头。其余 6,601 个头对应 6,426 个提交、6,389 个根树、78,708 个不同目录树、231,732 个不同文件对象，分支文件出现 92,037,273 次。主线提交与第三次相同，12,531 行清单比较一致。对比第三次，未排除的头有 6 个新增、45 个消失、7 个移动。新增 542 个不同文件对象，选取其中 533 个源码和文本对象重算 Git ID 和 SHA-256，计 5,095,357 字节。余下 6 个二进制、2 个数值归档、1 个压缩包只核树中标识。这是远端时点比较，包含本研究分支当时已发布的结果。统计未包含此后本报告本身的更新。
+
+- [Cell R10 的 HIA 实验](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f3c032738df7ddf25504e3d9b21c3dee1db17483/research/cell-r10/hia/README.zh-CN.md)记录了七个小型整数函数的原生执行，每个函数另有 4,096 个测试输入。状态和回退由宿主管理。它支持把接收比较、候选选择、逐条校验做成整数函数。本文的具体接收器只完成独立翻译验证与源码解释，不能把另一组整数函数的运行当作本接收器已部署。
+- [Cell R10 的逐类保护](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f3c032738df7ddf25504e3d9b21c3dee1db17483/research/cell-r10/retention/README.zh-CN.md)中，未知请求复核改善了总体指标，仍有一个旧类误拒超限。因此编辑保护要同时检查单类、跨源和旧分数。本文固定输入上的分类间隔只能保护既有判决，不能保证新类开放集识别。
+- [WSP R16 实际字节回写](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/48ae491fbd72ae09909427e41e15c8f55b80ebfc/qualification/wsp_gauge_replay_20261212/r16/device/README.md)用冻结基座和因子求出一行参数，按 F32 写入副本并按原顺序重读核对。[有限半径编辑](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/48ae491fbd72ae09909427e41e15c8f55b80ebfc/qualification/wsp_gauge_replay_20261212/r16/physical/README.md)明确分开标签拟合与后续终端评价。本文的[绝对量 FP32 反例](../distributed/MIXED.md)进一步说明要对最终数值表示复测。训练的权重表示、传递的脉冲表示、读出选择不能混为一个舍入问题。
+- [多模态输出组合 v9](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e94129f6bd8ac6e04945d9d0b8c2452b8ac814e1/experiments/multimodal_output_portfolio/v9/README.md)在对应的小型真实前缀任务上观察到普通特征优于固定事件特征，风险控制与中性控制的差异区间跨零。相应的 HCSN 试验要分开报告固定前端、学习对齐和决策效用。这里的字节损失、按人分类和模拟记忆检验不等同于四路生成质量。

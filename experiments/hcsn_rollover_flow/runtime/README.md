@@ -60,3 +60,15 @@ python -B -m runtime.timing ../../codex-rs/target/release/examples/hcsn_rollover
 ```bash
 python -B -m onset.native "$R10" ../../codex-rs/target/release/examples/hcsn_rollover
 ```
+## 67 拍规划式复位
+
+[原生规划器](../../../codex-rs/hepta-neuron/src/hcsn_rollover/memory/planned.rs)提供 `Reset::Planned` 和示例 `--planned-memory`。默认路径不变。先预读一拍，用相邻快读数及上次命令恢复当前慢状态，然后执行[已证明时长最短的反馈](../reset/OPTIMAL.md)。两条十拍的极端轨道只用于本地规划，真实槽连续演化。读数间隔最短时从调用到第二次报价合计 $1+67+103+34=205$ 拍。独立的 C++ 对照读取慢态并完整模拟每次候选轨道。
+
+[两级逐槽回放](planned.json)在每一级分别写入 23,442 次，复用了[两层前馈任务](../solve/CONTROL.md)的输入，类别与各自来源一致。音视频、活动、数字分别正确 352、2,779、347 条。与[单槽累加的固定特征分类器](../charge/README.md)输入不同。九组无效输入被拒收。
+
+最初的 27 轮二分版与 C++ 直接求解同样的括区，最大报价差低于 $1.47\times10^{-14}$。[十轮交替计时](planned_timing.csv)用与上文相同的 4,096 条合成记录，原 120 拍和 67 拍方案耗时中位数分别为 121.29、114.97 毫秒。逐轮比值中位数 1.052，三轮变慢。短时钟方案的额外计算显著影响整体耗时。
+
+```bash
+python -B -m runtime.memory "$R10" ../../codex-rs/target/release/examples/hcsn_rollover --planned
+python -B -m runtime.timing ../../codex-rs/target/release/examples/hcsn_rollover --planned
+```

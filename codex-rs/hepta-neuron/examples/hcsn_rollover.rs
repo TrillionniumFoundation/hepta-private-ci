@@ -52,6 +52,11 @@ fn main() -> Result<(), Box<dyn Error>> {
         return memory(table, Reset::Observer);
     }
     if let [mode, table] = args.as_slice()
+        && mode == "--planned-memory"
+    {
+        return memory(table, Reset::Planned);
+    }
+    if let [mode, table] = args.as_slice()
         && mode == "--onset"
     {
         return onset(table);

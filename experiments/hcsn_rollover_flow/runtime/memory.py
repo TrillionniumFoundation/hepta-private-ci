@@ -19,7 +19,7 @@ HERE=Path(__file__).resolve().parent
 ROW=np.dtype([("u","<f8"), ("lag","u1")])
 
 
-def reference(folder,fast):
+def reference(folder,fast,planned=False):
     # Same evaluation helpers as the training source, compiled separately from Rust.
     src=SOURCE.read_text()
     body=src[:src.index("template<bool REV>")]
@@ -45,6 +45,28 @@ int main(int argc, char **){
         if(fread(&lag,1,1,stdin)!=1)return 2;
         if(argc==1){
             for(int i=0;i<700;i++)step(-.94*s);
+        }else if(argc==3){
+            // Oracle for the 67-step mode: direct sensing, full implicit shots.
+            // No endpoint interpolation, tail shortcut, or observer.
+            step(0.);
+            const double prior_s=s,prior_h=h;
+            auto shoot=[&](double x){
+                s=prior_s; h=prior_h;
+                for(int j=0;j<67;j++){
+                    double target=j<65?x:(j==65?.4*s:0.);
+                    auto f=model((s+target)/2,tab);
+                    double v=(target-s)/.45+f.c+(f.r-h)/(1+.00675);
+                    step(j<65?std::clamp(v,-.528,.528):v);
+                }
+                return h-model(0,tab).r;
+            };
+            double a=-.04,b=.50;
+            if(!(shoot(a)>0. && shoot(b)<0.))return 4;
+            for(int j=0;j<27;j++){
+                double m=.5*(a+b);
+                if(shoot(m)>0)a=m;else b=m;
+            }
+            if(!(std::abs(shoot(.5*(a+b)))<1.e-8 && std::abs(s)<1.e-11))return 5;
         }else{
             const double h0=model(0,tab).r;
             auto cap=[](double x,double bound,double shoulder){
@@ -73,7 +95,7 @@ int main(int argc, char **){
     exe=folder/"check"
     subprocess.run(["g++","-x","c++","-std=c++17","-O3","-ffp-contract=off",
                     "-fno-fast-math","-o",str(exe),"-"],input=code.encode(),check=True)
-    return [str(exe)]+(["fast"] if fast else [])
+    return [str(exe)]+(["full","shot"] if planned else ["fast"] if fast else [])
 
 
 def result(args,data,n):
@@ -83,11 +105,11 @@ def result(args,data,n):
     return a
 
 
-def exercise(root,exe,work,fast):
+def exercise(root,exe,work,fast,planned=False):
     buf=TABLE.astype("<f8").tobytes()
     path=work/"table"
-    args=[exe,"--fast-memory" if fast else "--memory",str(path)]
-    ref=reference(work,fast)
+    args=[exe,"--planned-memory" if planned else "--fast-memory" if fast else "--memory",str(path)]
+    ref=reference(work,fast,planned)
     # Invalid calibration, malformed rows, bad writes and unsupported timing.
     valid=np.array([(0.,34)],dtype=ROW).tobytes()
     def reject(data):
@@ -121,7 +143,7 @@ def exercise(root,exe,work,fast):
         cpp=result(ref,buf+stream,2)
         assert out.shape==(len(u),5) and cpp.shape==(len(u),2)
         err=float(abs(cpp-out[:,:2]).max())
-        assert err<(1e-8 if fast else 2e-11)
+        assert err<(1e-8 if fast or planned else 2e-11)
         p,(dy,dz)=transfer(*out[:,:2].T,1.)
         np.testing.assert_allclose(out[:,2:],np.column_stack((p,dy,dz)),rtol=2e-12,atol=1e-25)
         old=u<-.48
@@ -129,7 +151,7 @@ def exercise(root,exe,work,fast):
         assert (abs(u[~old])<5e-7).all() and (abs(u[old]+.5)<.02).all()
         changes=np.bincount(2*old[:-1].astype(int)+old[1:],minlength=4)
         report={"transitions_00_01_10_11":changes.tolist(),"max_quote_difference":err,
-                "steps":int(len(u)*(224 if fast else 803)+rows["lag"].sum()),"tasks":{}}
+                "steps":int(len(u)*(171 if planned else 224 if fast else 803)+rows["lag"].sum()),"tasks":{}}
         offset=0
         for name,target,label,(n,d) in tasks:
             seen=u[offset:offset+n*d].reshape(n,d).argmin(1)
@@ -144,10 +166,12 @@ def exercise(root,exe,work,fast):
 
 if __name__=="__main__":
     fast="--fast" in sys.argv
+    planned="--planned" in sys.argv
+    assert not (planned and fast)
     with tempfile.TemporaryDirectory() as temp:
-        data=exercise(Path(sys.argv[1]),str(Path(sys.argv[2]).resolve()),Path(temp),fast)
-    report=HERE/("fast.json" if fast else "memory.json")
-    tol=1e-8 if fast else 2e-11
+        data=exercise(Path(sys.argv[1]),str(Path(sys.argv[2]).resolve()),Path(temp),fast,planned)
+    report=HERE/("planned.json" if planned else "fast.json" if fast else "memory.json")
+    tol=1e-8 if fast or planned else 2e-11
     if "--write" in sys.argv:
         report.write_text(json.dumps(data,indent=2)+"\n")
     expected=json.loads(report.read_text())
