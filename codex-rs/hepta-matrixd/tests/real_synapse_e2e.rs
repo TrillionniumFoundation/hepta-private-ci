@@ -1,5 +1,9 @@
 #![cfg(all(unix, feature = "real-synapse-e2e"))]
 
+#[cfg(target_os = "linux")]
+#[path = "fixtures/linux_qualification/mod.rs"]
+mod linux_qualification;
+
 use std::collections::BTreeMap;
 use std::collections::BTreeSet;
 use std::fs::OpenOptions;
@@ -419,9 +423,10 @@ impl Deref for QualificationMockServer {
     type Target = MockServer;
 
     fn deref(&self) -> &Self::Target {
-        self.server
-            .as_ref()
-            .expect("qualification mock server remained present")
+        match self.server.as_ref() {
+            Some(server) => server,
+            None => panic!("qualification mock server remained present"),
+        }
     }
 }
 
@@ -442,6 +447,9 @@ impl Drop for QualificationMockServer {
 /// in-process App Server is substituted.
 #[test]
 fn real_synapse_dual_agentd_dual_matrixd_restart_and_isolation() -> Result<()> {
+    #[cfg(target_os = "linux")]
+    let environment = linux_qualification::required()?;
+    #[cfg(not(target_os = "linux"))]
     let environment = E2eEnvironment::required()?;
     environment.scrub_qualification_environment_before_spawning_product_processes();
     let fleet = FleetHarness::new(
@@ -675,27 +683,76 @@ async fn run_real_synapse_qualification_inner(
     let agent_b_generation = fleet.start(&agent_b)?;
     eprintln!("R4_STAGE agent_pair_start:done");
     eprintln!("R4_STAGE agent_pair_ready:start");
-    let mut pair_a = fleet.wait_ready(&agent_a, agent_a_generation).await?;
+    let pair_a = fleet.wait_ready(&agent_a, agent_a_generation).await?;
     let peer_b = fleet.wait_ready(&agent_b, agent_b_generation).await?;
     eprintln!("R4_STAGE agent_pair_ready:done");
+    let post_ready_started = Instant::now();
+    eprintln!(
+        "R4_STAGE post_ready_record_a:start elapsed_ms={}",
+        post_ready_started.elapsed().as_millis()
+    );
     fleet.record_release_copy_identity(&agent_a, "initial_pair_ready", Some(&pair_a))?;
+    eprintln!(
+        "R4_STAGE post_ready_record_a:done elapsed_ms={}",
+        post_ready_started.elapsed().as_millis()
+    );
+    eprintln!(
+        "R4_STAGE post_ready_record_b:start elapsed_ms={}",
+        post_ready_started.elapsed().as_millis()
+    );
     fleet.record_release_copy_identity(&agent_b, "initial_pair_ready", Some(&peer_b))?;
+    eprintln!(
+        "R4_STAGE post_ready_record_b:done elapsed_ms={}",
+        post_ready_started.elapsed().as_millis()
+    );
     // Refresh both human crypto clients only after the two distinct product
     // devices are online, so each outbound Megolm session targets the exact
     // product device rather than relying on encrypted-history replay.
+    eprintln!(
+        "R4_STAGE post_ready_sync_a:start elapsed_ms={}",
+        post_ready_started.elapsed().as_millis()
+    );
     encrypted_matrix_a.sync_once(0).await?;
+    eprintln!(
+        "R4_STAGE post_ready_sync_a:done elapsed_ms={}",
+        post_ready_started.elapsed().as_millis()
+    );
+    eprintln!(
+        "R4_STAGE post_ready_sync_b:start elapsed_ms={}",
+        post_ready_started.elapsed().as_millis()
+    );
     encrypted_matrix_b.sync_once(0).await?;
+    eprintln!(
+        "R4_STAGE post_ready_sync_b:done elapsed_ms={}",
+        post_ready_started.elapsed().as_millis()
+    );
     // Synapse may return an empty long-poll without advancing `next_batch`.
     // Surviving multiple idle sync windows proves same-token commits do not
     // fence the product process.
     tokio::time::sleep(Duration::from_millis(2_500)).await;
+    eprintln!(
+        "R4_STAGE idle_ready_a:start elapsed_ms={}",
+        post_ready_started.elapsed().as_millis()
+    );
     ensure!(
         fleet.wait_ready(&agent_a, agent_a_generation).await? == pair_a,
         "Agent A pair changed during idle sync"
     );
+    eprintln!(
+        "R4_STAGE idle_ready_a:done elapsed_ms={}",
+        post_ready_started.elapsed().as_millis()
+    );
+    eprintln!(
+        "R4_STAGE idle_ready_b:start elapsed_ms={}",
+        post_ready_started.elapsed().as_millis()
+    );
     ensure!(
         fleet.wait_ready(&agent_b, agent_b_generation).await? == peer_b,
         "Agent B pair changed during idle sync"
+    );
+    eprintln!(
+        "R4_STAGE idle_ready_b:done elapsed_ms={}",
+        post_ready_started.elapsed().as_millis()
     );
 
     let inbound_a_txn = format!("r4-{run_id}-inbound-a-1");
@@ -940,7 +997,6 @@ async fn run_real_synapse_qualification_inner(
         &peer_b,
         &fleet.wait_ready(&agent_b, agent_b_generation).await?,
     )?;
-    pair_a = network_after_a;
     encrypted_matrix_a
         .wait_for_body(AGENT_A_MXID, "agent-a-network-recovered")
         .await?;
@@ -955,7 +1011,7 @@ async fn run_real_synapse_qualification_inner(
     // restart from the same per-Agent SDK/SQLite roots.  The durable SDK sync
     // token and stable event identity must prevent duplicate Core admission.
     eprintln!("R4_STAGE sidecar_recovery:start");
-    // `pair_a` is intentionally refreshed immediately before SIGKILL.  The
+    // The pair observation is refreshed immediately before SIGKILL.  The
     // authority probe above can take several minutes, and a Matrix sidecar
     // may have recovered from a transient transport fault in that interval.
     // Never signal a cached PID: a stale PID can be reused by the peer and
@@ -1005,7 +1061,6 @@ async fn run_real_synapse_qualification_inner(
         &peer_b,
         &fleet.wait_ready(&agent_b, agent_b_generation).await?,
     )?;
-    pair_a = sidecar_after_a;
     eprintln!("R4_STAGE sidecar_recovery:restarted");
     encrypted_matrix_a
         .wait_for_body(AGENT_A_MXID, "agent-a-sidecar-recovered")
@@ -1448,11 +1503,11 @@ async fn wait_for_inbox_dispatch_completed(
     let store = MatrixDurableStore::open(layout, MatrixDurableConfig::default()).await?;
     let deadline = Instant::now() + MATRIX_REPLY_TIMEOUT;
     loop {
-        if let Some(record) = store.inbox_dispatch_for_turn(thread_id, turn_id).await? {
-            if record.state == InboxDispatchState::Completed {
-                store.close().await;
-                return Ok(());
-            }
+        if let Some(record) = store.inbox_dispatch_for_turn(thread_id, turn_id).await?
+            && record.state == InboxDispatchState::Completed
+        {
+            store.close().await;
+            return Ok(());
         }
         if Instant::now() >= deadline {
             let snapshot = store.snapshot(now_ms()?, 64).await?;
@@ -1767,10 +1822,7 @@ async fn wait_matrix_store_drained(layout: &HeptaAgentLayout) -> Result<()> {
         }
         if Instant::now() >= deadline {
             store.close().await;
-            bail!(
-                "Matrix durable queues did not drain before the fault step: {:?}",
-                snapshot
-            );
+            bail!("Matrix durable queues did not drain before the fault step: {snapshot:?}");
         }
         tokio::time::sleep(Duration::from_millis(25)).await;
     }
@@ -1900,6 +1952,8 @@ struct E2eEnvironment {
     candidate_sha: String,
     candidate_tree_sha: String,
     source_clean: bool,
+    #[cfg(not(target_os = "linux"))]
+    cargo_configs: CandidateCargoConfigs,
     homeserver: String,
     agentd_binary: PathBuf,
     matrixd_binary: PathBuf,
@@ -2050,6 +2104,8 @@ struct ReleaseCopyObservation {
 enum QualificationMode {
     Exact,
     Diagnostic,
+    #[cfg(target_os = "linux")]
+    LinuxExact,
 }
 
 impl QualificationMode {
@@ -2057,10 +2113,161 @@ impl QualificationMode {
         match self {
             Self::Exact => "exact",
             Self::Diagnostic => "diagnostic",
+            #[cfg(target_os = "linux")]
+            Self::LinuxExact => "linux_exact",
         }
     }
 }
 
+#[cfg(any(not(target_os = "linux"), test))]
+struct CandidateCargoConfigs {
+    source_root: PathBuf,
+    workspace_sha256: String,
+    root_sha256: String,
+}
+
+#[cfg(any(not(target_os = "linux"), test))]
+impl CandidateCargoConfigs {
+    fn verify(&self) -> Result<()> {
+        let workspace = self.source_root.join("codex-rs/.cargo/config.toml");
+        let root = self.source_root.join(".cargo/config.toml");
+        for (path, expected, label) in [
+            (
+                &workspace,
+                self.workspace_sha256.as_str(),
+                "workspace Cargo config",
+            ),
+            (&root, self.root_sha256.as_str(), "root Cargo config"),
+        ] {
+            let metadata = std::fs::symlink_metadata(path)?;
+            ensure!(
+                metadata.file_type().is_file() && path.canonicalize()? == *path,
+                "bound Cargo config must be a physical candidate file"
+            );
+            validate_file_sha256(path, expected, label)?;
+        }
+        let mut directory = self.source_root.join("codex-rs");
+        loop {
+            for name in ["config", "config.toml"] {
+                let path = directory.join(".cargo").join(name);
+                match std::fs::symlink_metadata(&path) {
+                    Ok(_) => ensure!(
+                        path == workspace || path == root,
+                        "qualification forbids an unbound Cargo config"
+                    ),
+                    Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+                    Err(error) => return Err(error.into()),
+                }
+            }
+            if !directory.pop() {
+                break;
+            }
+        }
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod cargo_config_binding_tests {
+    use super::CandidateCargoConfigs;
+    use anyhow::Context;
+    use anyhow::Result;
+    use codex_hepta_contracts::Sha256Digest;
+
+    struct Fixture {
+        directory: tempfile::TempDir,
+        bindings: CandidateCargoConfigs,
+    }
+
+    impl Fixture {
+        fn new() -> Result<Self> {
+            let directory = tempfile::tempdir()?;
+            let source_root = directory.path().join("candidate");
+            std::fs::create_dir_all(source_root.join("codex-rs/.cargo"))?;
+            std::fs::create_dir_all(source_root.join(".cargo"))?;
+            let root_bytes = b"[env]\nBOUND_ROOT = \"one\"\n";
+            let workspace_bytes = b"[build]\njobs = 1\n";
+            std::fs::write(source_root.join(".cargo/config.toml"), root_bytes)?;
+            std::fs::write(
+                source_root.join("codex-rs/.cargo/config.toml"),
+                workspace_bytes,
+            )?;
+            let bindings = CandidateCargoConfigs {
+                source_root: source_root.canonicalize()?,
+                workspace_sha256: Sha256Digest::for_bytes(workspace_bytes).as_str().to_owned(),
+                root_sha256: Sha256Digest::for_bytes(root_bytes).as_str().to_owned(),
+            };
+            bindings.verify()?;
+            Ok(Self {
+                directory,
+                bindings,
+            })
+        }
+    }
+
+    #[test]
+    fn both_candidate_cargo_configs_are_required_and_revalidated() -> Result<()> {
+        let fixture = Fixture::new()?;
+        for relative in [".cargo/config.toml", "codex-rs/.cargo/config.toml"] {
+            let path = fixture.bindings.source_root.join(relative);
+            let original = std::fs::read(&path)?;
+            std::fs::write(&path, b"[env]\nCHANGED = \"yes\"\n")?;
+            assert!(fixture.bindings.verify().is_err());
+            std::fs::write(&path, &original)?;
+            fixture.bindings.verify()?;
+            std::fs::remove_file(&path)?;
+            assert!(fixture.bindings.verify().is_err());
+            std::fs::write(&path, original)?;
+        }
+        fixture.bindings.verify()
+    }
+
+    #[test]
+    fn additional_candidate_and_ancestor_cargo_configs_are_rejected() -> Result<()> {
+        let fixture = Fixture::new()?;
+        for path in [
+            fixture.bindings.source_root.join(".cargo/config"),
+            fixture.bindings.source_root.join("codex-rs/.cargo/config"),
+            fixture.directory.path().join(".cargo/config.toml"),
+        ] {
+            std::fs::create_dir_all(path.parent().context("config has no parent")?)?;
+            std::fs::write(&path, b"[env]\nUNBOUND = \"yes\"\n")?;
+            assert!(fixture.bindings.verify().is_err());
+            std::fs::remove_file(path)?;
+            fixture.bindings.verify()?;
+        }
+        Ok(())
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn cargo_config_file_and_parent_links_are_rejected() -> Result<()> {
+        use std::os::unix::fs::symlink;
+
+        let fixture = Fixture::new()?;
+        let root_config = fixture.bindings.source_root.join(".cargo/config.toml");
+        let original = std::fs::read(&root_config)?;
+        let other = fixture.bindings.source_root.join("other-config.toml");
+        std::fs::write(&other, &original)?;
+        std::fs::remove_file(&root_config)?;
+        symlink(&other, &root_config)?;
+        assert!(fixture.bindings.verify().is_err());
+        std::fs::remove_file(&root_config)?;
+        std::fs::write(&root_config, original)?;
+        fixture.bindings.verify()?;
+
+        let cargo_directory = fixture.bindings.source_root.join(".cargo");
+        let moved = fixture.directory.path().join("outside-cargo");
+        std::fs::rename(&cargo_directory, &moved)?;
+        symlink(&moved, &cargo_directory)?;
+        assert!(fixture.bindings.verify().is_err());
+        std::fs::remove_file(&cargo_directory)?;
+        std::fs::rename(&moved, cargo_directory)?;
+        fixture.bindings.verify()
+    }
+}
+
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct E2eFixtureManifest {
@@ -2074,6 +2281,7 @@ struct E2eFixtureManifest {
     cargo_lock_sha256: String,
     workspace_manifest_sha256: String,
     cargo_config_sha256: String,
+    root_cargo_config_sha256: String,
     agentd_manifest_sha256: String,
     matrixd_manifest_sha256: String,
     matrix_sdk_manifest_sha256: String,
@@ -2206,6 +2414,7 @@ struct E2eFixtureManifest {
     homeserver_config_sha256: String,
 }
 
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct CargoDependencySeedLedger {
@@ -2214,6 +2423,7 @@ struct CargoDependencySeedLedger {
     files: Vec<CargoDependencySeedFile>,
 }
 
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct CargoDependencySeedFile {
@@ -2222,6 +2432,7 @@ struct CargoDependencySeedFile {
     size_bytes: u64,
 }
 
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct HostToolLedger {
@@ -2229,6 +2440,7 @@ struct HostToolLedger {
     tools: Vec<HostToolLedgerEntry>,
 }
 
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct HostToolLedgerEntry {
@@ -2238,6 +2450,7 @@ struct HostToolLedgerEntry {
     size_bytes: u64,
 }
 
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RunnerControlStaticScan {
@@ -2249,6 +2462,7 @@ struct RunnerControlStaticScan {
     runner_control_tools_absolute: bool,
 }
 
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct SynapseLoopbackProxyReady {
@@ -2261,6 +2475,7 @@ struct SynapseLoopbackProxyReady {
     target: String,
 }
 
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct AppleBuildInputLedger {
@@ -2270,6 +2485,7 @@ struct AppleBuildInputLedger {
     entries: Vec<AppleBuildInputEntry>,
 }
 
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct AppleBuildInputRoot {
@@ -2277,6 +2493,7 @@ struct AppleBuildInputRoot {
     path: PathBuf,
 }
 
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 enum AppleBuildInputEntry {
@@ -2293,6 +2510,7 @@ enum AppleBuildInputEntry {
 }
 
 impl E2eEnvironment {
+    #[cfg(not(target_os = "linux"))]
     fn required() -> Result<Self> {
         let completion = QualificationCompletionAuthority::required()?;
         let manifest_path = std::env::var_os(FIXTURE_MANIFEST_ENV).with_context(|| {
@@ -2319,7 +2537,7 @@ impl E2eEnvironment {
         }
         let manifest: E2eFixtureManifest = serde_json::from_slice(&std::fs::read(&manifest_path)?)?;
         ensure!(
-            manifest.schema_version == 8,
+            manifest.schema_version == 9,
             "unsupported R4 fixture manifest"
         );
         let source_root = manifest.source_root.canonicalize()?;
@@ -2377,6 +2595,13 @@ impl E2eEnvironment {
             );
         }
 
+        let cargo_configs = CandidateCargoConfigs {
+            source_root: source_root.clone(),
+            workspace_sha256: manifest.cargo_config_sha256.clone(),
+            root_sha256: manifest.root_cargo_config_sha256.clone(),
+        };
+        cargo_configs.verify()?;
+
         for (relative, expected, label) in [
             (
                 "codex-rs/Cargo.lock",
@@ -2387,11 +2612,6 @@ impl E2eEnvironment {
                 "codex-rs/Cargo.toml",
                 manifest.workspace_manifest_sha256.as_str(),
                 "workspace Cargo.toml",
-            ),
-            (
-                "codex-rs/.cargo/config.toml",
-                manifest.cargo_config_sha256.as_str(),
-                "workspace Cargo config",
             ),
             (
                 "codex-rs/hepta-agentd/Cargo.toml",
@@ -3144,6 +3364,7 @@ impl E2eEnvironment {
             candidate_sha: manifest.candidate_sha,
             candidate_tree_sha: manifest.candidate_tree_sha,
             source_clean: actual_source_clean,
+            cargo_configs,
             homeserver: manifest.homeserver,
             agentd_binary,
             matrixd_binary,
@@ -3183,6 +3404,8 @@ impl E2eEnvironment {
         &self,
         evidence: &QualificationCompletionEvidence<'_>,
     ) -> Result<()> {
+        #[cfg(not(target_os = "linux"))]
+        self.cargo_configs.verify()?;
         self.completion.write(self, evidence)
     }
 }
@@ -3339,6 +3562,7 @@ fn validate_mode_0600_regular_file(path: &Path, label: &str) -> Result<()> {
     Ok(())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn validate_cargo_dependency_seed_ledger(
     cargo_home: &Path,
     ledger: &CargoDependencySeedLedger,
@@ -3408,6 +3632,7 @@ fn validate_cargo_dependency_seed_ledger(
     Ok(())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn collect_physical_seed_files(
     cargo_home: &Path,
     directory: &Path,
@@ -3450,6 +3675,7 @@ fn collect_physical_seed_files(
     Ok(())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn validate_cargo_git_databases(cargo_home: &Path, expected_count: usize) -> Result<()> {
     ensure!(
         expected_count > 0,
@@ -3485,6 +3711,7 @@ fn validate_cargo_git_databases(cargo_home: &Path, expected_count: usize) -> Res
     Ok(())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn validate_cargo_git_database_authority(database: &Path) -> Result<()> {
     let metadata = std::fs::symlink_metadata(database)?;
     ensure!(
@@ -3494,6 +3721,7 @@ fn validate_cargo_git_database_authority(database: &Path) -> Result<()> {
     validate_cargo_git_database_tree(database, database)
 }
 
+#[cfg(not(target_os = "linux"))]
 fn validate_cargo_git_database_tree(database: &Path, directory: &Path) -> Result<()> {
     for entry in std::fs::read_dir(directory)? {
         let entry = entry?;
@@ -3524,6 +3752,7 @@ fn validate_cargo_git_database_tree(database: &Path, directory: &Path) -> Result
     Ok(())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn validate_host_tool_ledger(host_tool_bin: &Path, ledger: &HostToolLedger) -> Result<()> {
     const TOOL_NAMES: [&str; 47] = [
         "ar",
@@ -3613,6 +3842,7 @@ fn validate_host_tool_ledger(host_tool_bin: &Path, ledger: &HostToolLedger) -> R
     Ok(())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn validate_runner_control_tool_ledger(ledger: &HostToolLedger) -> Result<()> {
     const TOOL_NAMES: [&str; 30] = [
         "awk", "basename", "bash", "cargo", "chmod", "cmp", "cp", "curl", "dirname", "docker",
@@ -3662,6 +3892,7 @@ fn validate_runner_control_tool_ledger(ledger: &HostToolLedger) -> Result<()> {
     Ok(())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn validate_rust_tool_ledger(
     rust_tool_bin: &Path,
     ledger: &HostToolLedger,
@@ -3712,6 +3943,7 @@ fn validate_rust_tool_ledger(
     Ok(())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn validate_runner_control_static_scan(
     scan: &RunnerControlStaticScan,
     expected_runner_sha256: &str,
@@ -3735,6 +3967,7 @@ fn validate_runner_control_static_scan(
     Ok(())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn validate_apple_build_input_ledger(
     developer_dir: &Path,
     macos_sdk_path: &Path,
@@ -3892,7 +4125,26 @@ fn validate_bytes_sha256(bytes: &[u8], expected: &str, label: &str) -> Result<()
 }
 
 fn validate_file_sha256(path: &Path, expected: &str, label: &str) -> Result<()> {
-    validate_bytes_sha256(&std::fs::read(path)?, expected, label)
+    let diagnostic_started = matches!(
+        label,
+        "installed agentd release copy"
+            | "installed matrixd release copy"
+            | "release executable identity"
+            | "executed agentd release copy"
+            | "executed matrixd release copy"
+    )
+    .then(Instant::now);
+    if diagnostic_started.is_some() {
+        eprintln!("R4_HASH_START label={label:?}");
+    }
+    let bytes = std::fs::read(path)?;
+    let result = validate_bytes_sha256(&bytes, expected, label);
+    if let Some(started) = diagnostic_started {
+        let elapsed_ms = started.elapsed().as_millis();
+        let byte_count = bytes.len();
+        eprintln!("R4_HASH_DONE label={label:?} elapsed_ms={elapsed_ms} bytes={byte_count}");
+    }
+    result
 }
 
 fn capture_executable_file_identity(
@@ -3915,6 +4167,7 @@ fn capture_executable_file_identity(
     })
 }
 
+#[cfg(not(target_os = "linux"))]
 fn command_stdout(program: &str, args: &[&str], cwd: &Path) -> Result<Vec<u8>> {
     let output = Command::new(program)
         .args(args)
@@ -3944,6 +4197,7 @@ fn command_stdout_path(program: &Path, args: &[&str], cwd: &Path) -> Result<Vec<
     Ok(output.stdout)
 }
 
+#[cfg(not(target_os = "linux"))]
 fn command_text(program: &str, args: &[&str], cwd: &Path) -> Result<String> {
     let stdout = command_stdout(program, args, cwd)?;
     let text = std::str::from_utf8(&stdout)
@@ -3978,6 +4232,7 @@ fn command_text_path(program: &Path, args: &[&str], cwd: &Path) -> Result<String
     Ok(text.to_owned())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn toolchain_field(output: &[u8], field: &str) -> Result<String> {
     let output = std::str::from_utf8(output).context("rustc -Vv emitted non-UTF-8 output")?;
     let prefix = format!("{field}: ");
@@ -6194,8 +6449,7 @@ impl EncryptedMatrixClient {
             .collect();
         if !fragments.is_empty() {
             eprintln!(
-                "R4_TOKEN_FRAGMENT sender={} final={:?} matches={:?}",
-                sender, final_body, fragments
+                "R4_TOKEN_FRAGMENT sender={sender} final={final_body:?} matches={fragments:?}"
             );
         }
         ensure!(

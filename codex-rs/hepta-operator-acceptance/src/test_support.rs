@@ -80,3 +80,27 @@ pub(crate) fn test_ssh_identity(_root: &std::path::Path) -> TestSshIdentity {
 #[cfg(not(unix))]
 pub(crate) const UNSUPPORTED_SSHSIG_TEST_ENVELOPE: &[u8] =
     b"-----BEGIN SSH SIGNATURE-----\nbackend-unavailable-test\n-----END SSH SIGNATURE-----\n";
+
+#[cfg(not(unix))]
+pub(crate) fn capture_tree(
+    root: &std::path::Path,
+) -> std::collections::BTreeMap<std::path::PathBuf, Option<Vec<u8>>> {
+    let mut result = std::collections::BTreeMap::new();
+    let mut pending = vec![root.to_path_buf()];
+    while let Some(directory) = pending.pop() {
+        for entry in std::fs::read_dir(directory).expect("read fixture tree") {
+            let path = entry.expect("fixture entry").path();
+            let relative = path
+                .strip_prefix(root)
+                .expect("fixture child")
+                .to_path_buf();
+            if path.is_dir() {
+                result.insert(relative, None);
+                pending.push(path);
+            } else {
+                result.insert(relative, Some(std::fs::read(path).expect("fixture bytes")));
+            }
+        }
+    }
+    result
+}

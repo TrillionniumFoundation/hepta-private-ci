@@ -574,6 +574,7 @@ fi
 cargo_lock="$source_root/codex-rs/Cargo.lock"
 workspace_manifest="$source_root/codex-rs/Cargo.toml"
 cargo_config="$source_root/codex-rs/.cargo/config.toml"
+root_cargo_config="$source_root/.cargo/config.toml"
 agentd_manifest="$source_root/codex-rs/hepta-agentd/Cargo.toml"
 matrixd_manifest="$source_root/codex-rs/hepta-matrixd/Cargo.toml"
 matrix_sdk_manifest="$source_root/codex-rs/hepta-matrix-sdk/Cargo.toml"
@@ -582,6 +583,7 @@ for source_manifest in \
   "$cargo_lock" \
   "$workspace_manifest" \
   "$cargo_config" \
+  "$root_cargo_config" \
   "$agentd_manifest" \
   "$matrixd_manifest" \
   "$matrix_sdk_manifest" \
@@ -594,6 +596,7 @@ done
 cargo_lock_sha256=$(sha256_file "$cargo_lock")
 workspace_manifest_sha256=$(sha256_file "$workspace_manifest")
 cargo_config_sha256=$(sha256_file "$cargo_config")
+root_cargo_config_sha256=$(sha256_file "$root_cargo_config")
 agentd_manifest_sha256=$(sha256_file "$agentd_manifest")
 matrixd_manifest_sha256=$(sha256_file "$matrixd_manifest")
 matrix_sdk_manifest_sha256=$(sha256_file "$matrix_sdk_manifest")
@@ -1245,29 +1248,49 @@ cargo_seed_file_count=$("$jq_bin" -er '.files | length' "$cargo_seed_ledger") ||
   exit 65
 }
 
-# Cargo also discovers configuration by walking cwd ancestors. The candidate-owned config above
-# is the sole allowed file; an untracked host/worktree-parent config would change the build.
+# Cargo discovers configuration by walking cwd ancestors. Only the two tracked
+# candidate configurations are bound; every additional or outside file is rejected.
 verify_bound_cargo_configs() {
   local cargo_config_scan_directory="$source_root/codex-rs"
   local discovered_cargo_config
+  local bound_cargo_config
+  for bound_cargo_config in "$cargo_config" "$root_cargo_config"; do
+    [[ -f "$bound_cargo_config" && ! -L "$bound_cargo_config" ]] || {
+      echo "bound Cargo config must be a physical regular file: $bound_cargo_config" >&2
+      return 65
+    }
+    "${runner_git[@]}" -C "$source_root" ls-files --error-unmatch -- \
+      "${bound_cargo_config#"$source_root"/}" >/dev/null || {
+      echo "bound Cargo config is not tracked by the candidate: $bound_cargo_config" >&2
+      return 65
+    }
+  done
   while :; do
     for discovered_cargo_config in \
       "$cargo_config_scan_directory/.cargo/config" \
       "$cargo_config_scan_directory/.cargo/config.toml"; do
       if [[ -e "$discovered_cargo_config" || -L "$discovered_cargo_config" ]]; then
         discovered_cargo_config=$(
-          cd "$("$dirname_bin" "$discovered_cargo_config")"
+          cd -P "$("$dirname_bin" "$discovered_cargo_config")" || exit 65
           printf '%s/%s\n' "$PWD" "$("$basename_bin" "$discovered_cargo_config")"
-        )
-        [[ "$discovered_cargo_config" == "$cargo_config" ]] || {
-          echo "qualification forbids Cargo config outside the bound candidate path: $discovered_cargo_config" >&2
-          return 65
-        }
+        ) || return 65
+        case "$discovered_cargo_config" in
+          "$cargo_config"|"$root_cargo_config") ;;
+          *)
+            echo "qualification forbids unbound Cargo config: $discovered_cargo_config" >&2
+            return 65
+            ;;
+        esac
       fi
     done
     [[ "$cargo_config_scan_directory" == / ]] && break
     cargo_config_scan_directory=$("$dirname_bin" "$cargo_config_scan_directory")
   done
+  [[ "$(sha256_file "$cargo_config")" == "$cargo_config_sha256" \
+    && "$(sha256_file "$root_cargo_config")" == "$root_cargo_config_sha256" ]] || {
+    echo 'bound candidate Cargo config changed during qualification' >&2
+    return 65
+  }
 }
 verify_bound_cargo_configs
 build_environment=(
@@ -1383,7 +1406,8 @@ run_cargo_json "$matrixd_build_json" "$product_build_target" \
 resolve_single_cargo_artifact "$agentd_build_json" codex-hepta-agentd bin false agentd_bin
 resolve_single_cargo_artifact "$matrixd_build_json" codex-hepta-matrixd bin false matrixd_bin
 resolve_single_cargo_artifact "$test_build_json" real_synapse_e2e test true test_bin
-assert_cargo_artifact_features "$agentd_build_json" codex-hepta-agentd bin '[]'
+# Cargo reports default and its declared product feature; the command requests no extras.
+assert_cargo_artifact_features "$agentd_build_json" codex-hepta-agentd bin '["default", "production-cognitive-write"]'
 assert_cargo_artifact_features \
   "$matrixd_build_json" codex-hepta-matrixd bin '["default", "real-synapse-e2e"]'
 assert_cargo_artifact_features \
@@ -2496,6 +2520,7 @@ generated_manifest="$fixture_root/fixture-manifest.generated.json"
   --arg cargo_lock_sha256 "$cargo_lock_sha256" \
   --arg workspace_manifest_sha256 "$workspace_manifest_sha256" \
   --arg cargo_config_sha256 "$cargo_config_sha256" \
+  --arg root_cargo_config_sha256 "$root_cargo_config_sha256" \
   --arg agentd_manifest_sha256 "$agentd_manifest_sha256" \
   --arg matrixd_manifest_sha256 "$matrixd_manifest_sha256" \
   --arg matrix_sdk_manifest_sha256 "$matrix_sdk_manifest_sha256" \
@@ -2597,7 +2622,7 @@ generated_manifest="$fixture_root/fixture-manifest.generated.json"
   --arg homeserver_config_sha256 "$config_sha256" \
   --argjson source_clean "$source_clean" \
   '{
-    schema_version: 8,
+    schema_version: 9,
     qualification_mode: $qualification_mode,
     source_root: $source_root,
     candidate_sha: $candidate_sha,
@@ -2607,6 +2632,7 @@ generated_manifest="$fixture_root/fixture-manifest.generated.json"
     cargo_lock_sha256: $cargo_lock_sha256,
     workspace_manifest_sha256: $workspace_manifest_sha256,
     cargo_config_sha256: $cargo_config_sha256,
+    root_cargo_config_sha256: $root_cargo_config_sha256,
     agentd_manifest_sha256: $agentd_manifest_sha256,
     matrixd_manifest_sha256: $matrixd_manifest_sha256,
     matrix_sdk_manifest_sha256: $matrix_sdk_manifest_sha256,
@@ -2780,6 +2806,7 @@ verify_provenance_snapshot() {
   [[ "$(sha256_file "$cargo_lock")" == "$cargo_lock_sha256" \
     && "$(sha256_file "$workspace_manifest")" == "$workspace_manifest_sha256" \
     && "$(sha256_file "$cargo_config")" == "$cargo_config_sha256" \
+    && "$(sha256_file "$root_cargo_config")" == "$root_cargo_config_sha256" \
     && "$(sha256_file "$agentd_manifest")" == "$agentd_manifest_sha256" \
     && "$(sha256_file "$matrixd_manifest")" == "$matrixd_manifest_sha256" \
     && "$(sha256_file "$matrix_sdk_manifest")" == "$matrix_sdk_manifest_sha256" \

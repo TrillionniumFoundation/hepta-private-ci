@@ -398,3 +398,51 @@ fn set_private_permissions(path: &Path) {
             .expect("private signature permissions");
     }
 }
+
+#[cfg(not(unix))]
+#[test]
+fn unsupported_g5_signature_never_verifies_or_mutates_the_challenge_tree() {
+    use crate::AcceptanceError;
+    use crate::test_support::capture_tree;
+    use crate::trust::SSHSIG_NAMESPACE;
+
+    let fixture = TrustFixture::new(false);
+    let challenge_path = fixture.root.join("g5-challenge.json");
+    prepare_g5_challenge(G5PrepareRequest {
+        challenge_path: &challenge_path,
+        candidate: candidate(),
+        evidence: evidence(),
+        lifetime_seconds: 120,
+        now_unix_seconds: 1_000,
+        trust: fixture.inputs(),
+    })
+    .expect("prepare unsigned challenge without authority");
+    let signature_path = fixture.root.join("unsupported.sig");
+    let signature = b"-----BEGIN SSH SIGNATURE-----\nAAAA\n-----END SSH SIGNATURE-----\n";
+    write_private_new(&signature_path, signature).expect("signature fixture");
+    let before = capture_tree(&fixture.root);
+    let error = super::verify_sshsig_bytes(
+        b"statement",
+        signature,
+        &std::fs::read(&fixture.allowed_signers).unwrap(),
+        "operator@example",
+        SSHSIG_NAMESPACE,
+    )
+    .expect_err("G5 verifier is explicitly Unix-only");
+    assert!(
+        matches!(error, AcceptanceError::Invalid(message) if message == "G5 SSHSIG verification requires Unix")
+    );
+    let assessed = assess_g5_challenge(G5AssessRequest {
+        assessment_path: None,
+        challenge_path: &challenge_path,
+        expected_candidate: candidate(),
+        expected_evidence: evidence(),
+        now_unix_seconds: 1_001,
+        signature: G5SignatureInput::Detached(&signature_path),
+        trust: fixture.inputs(),
+    })
+    .expect("unsupported verification must produce no verified signature");
+    assert_eq!(assessed.status, "SIGNATURE_INVALID");
+    assert!(!assessed.signature_verified);
+    assert_eq!(capture_tree(&fixture.root), before);
+}

@@ -1,5 +1,6 @@
 use std::future::Future;
 use std::io::ErrorKind;
+#[cfg(unix)]
 use std::path::Path;
 use std::path::PathBuf;
 use std::pin::Pin;
@@ -43,6 +44,7 @@ use tokio_util::sync::CancellationToken;
 use crate::MatrixBridgeError;
 use crate::RemoteMatrixAppServerTransport;
 
+#[cfg(unix)]
 const CONNECTION_CAPACITY: usize = 32;
 const IO_TIMEOUT: Duration = Duration::from_secs(2);
 const MAX_ERROR_MESSAGE_CHARS: usize = 512;
@@ -339,6 +341,7 @@ pub(crate) struct MatrixdControlServer {
 }
 
 impl MatrixdControlServer {
+    #[cfg(unix)]
     pub(crate) async fn bind(
         socket_path: PathBuf,
         state: Arc<MatrixdControlState>,
@@ -354,6 +357,21 @@ impl MatrixdControlServer {
             cancellation,
             connections: Arc::new(Semaphore::new(CONNECTION_CAPACITY)),
         })
+    }
+
+    #[cfg(not(unix))]
+    pub(crate) async fn bind(
+        _socket_path: PathBuf,
+        _state: Arc<MatrixdControlState>,
+        _cancellation: CancellationToken,
+    ) -> Result<Self, MatrixdControlError> {
+        // codex_uds cannot authenticate the accepted peer on this platform.
+        // Refuse before creating directories or touching a rendezvous path.
+        Err(std::io::Error::new(
+            ErrorKind::Unsupported,
+            "matrixd owner control requires kernel peer user identity",
+        )
+        .into())
     }
 
     pub(crate) async fn run(mut self) -> Result<(), MatrixdControlError> {
@@ -416,6 +434,7 @@ async fn serve_connection(
     Ok(())
 }
 
+#[cfg(unix)]
 async fn prepare_socket(socket_path: &Path) -> Result<(), MatrixdControlError> {
     let parent = socket_path.parent().ok_or_else(|| {
         MatrixdControlError::Invalid("matrixd control socket has no parent directory".to_string())
@@ -466,11 +485,6 @@ async fn set_owner_only(path: &Path) -> Result<(), MatrixdControlError> {
     use std::os::unix::fs::PermissionsExt;
 
     tokio::fs::set_permissions(path, std::fs::Permissions::from_mode(0o600)).await?;
-    Ok(())
-}
-
-#[cfg(not(unix))]
-async fn set_owner_only(_path: &Path) -> Result<(), MatrixdControlError> {
     Ok(())
 }
 
@@ -553,7 +567,9 @@ mod tests {
     use codex_hepta_paths::HeptaFleetRoot;
     use pretty_assertions::assert_eq;
     use tempfile::TempDir;
+    #[cfg(unix)]
     use tokio::io::AsyncBufReadExt;
+    #[cfg(unix)]
     use tokio::io::AsyncWriteExt;
 
     use super::*;
@@ -563,7 +579,7 @@ mod tests {
     const AGENT_ID: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
 
     #[derive(Default)]
-    struct FakeTransport {
+    pub(super) struct FakeTransport {
         cancellations: Mutex<Vec<(String, String)>>,
         resolutions: Mutex<Vec<(RequestId, PendingApprovalKind, LocalApprovalDecision)>>,
     }
@@ -625,7 +641,7 @@ mod tests {
         }
     }
 
-    fn agent_id() -> TestResult<AgentId> {
+    pub(super) fn agent_id() -> TestResult<AgentId> {
         Ok(AgentId::parse(AGENT_ID)?)
     }
 
@@ -669,7 +685,7 @@ mod tests {
         })
     }
 
-    async fn state(
+    pub(super) async fn state(
         temp: &TempDir,
         fake: Arc<FakeTransport>,
     ) -> TestResult<(Arc<MatrixdControlState>, Arc<MatrixdConnectionState>)> {
@@ -863,6 +879,7 @@ mod tests {
         Ok(())
     }
 
+    #[cfg(unix)]
     #[tokio::test]
     async fn missing_control_socket_path_is_preparable_without_a_listener() -> TestResult {
         let temp = TempDir::new()?;
@@ -874,6 +891,7 @@ mod tests {
         Ok(())
     }
 
+    #[cfg(unix)]
     #[tokio::test]
     async fn health_tracks_real_task_state_and_owner_uds_serves_exact_identity() -> TestResult {
         let mut builder = tempfile::Builder::new();
@@ -960,35 +978,18 @@ mod tests {
                 .await
         }
         .await;
-        if cfg!(windows) {
-            // AF_UNIX cannot prove the peer's user identity on Windows. The
-            // production guard must close the connection before serving it.
-            assert!(
-                matches!(received, Ok(0))
-                    || matches!(received, Err(ref error) if matches!(
-                        error.kind(),
-                        ErrorKind::ConnectionReset | ErrorKind::BrokenPipe
-                    )),
-                "an unverified peer must be disconnected: {received:?}"
-            );
-            assert!(
-                response.is_empty(),
-                "no authority-bearing reply may be sent"
-            );
-        } else {
-            received?;
-            let response: MatrixdResponse = serde_json::from_slice(&response)?;
-            assert_eq!(response.release_id, "release-1");
-            assert!(matches!(
-                response.payload,
-                MatrixdPayload::Health(MatrixdHealth {
-                    lifecycle: MatrixdLifecycle::Degraded,
-                    agentd_connected: false,
-                    matrix_sync_connected: false,
-                    ..
-                })
-            ));
-        }
+        received?;
+        let response: MatrixdResponse = serde_json::from_slice(&response)?;
+        assert_eq!(response.release_id, "release-1");
+        assert!(matches!(
+            response.payload,
+            MatrixdPayload::Health(MatrixdHealth {
+                lifecycle: MatrixdLifecycle::Degraded,
+                agentd_connected: false,
+                matrix_sync_connected: false,
+                ..
+            })
+        ));
 
         connections.set_agentd_connected(true);
         connections.set_matrix_sync_connected(true);
@@ -1000,3 +1001,7 @@ mod tests {
         Ok(())
     }
 }
+
+#[cfg(test)]
+#[path = "control_platform_tests.rs"]
+mod platform_tests;
