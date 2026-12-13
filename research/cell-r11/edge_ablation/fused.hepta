@@ -1,0 +1,49 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_cell_fused
+exports(fused)
+fn fused(fast:i64,slow:i64,n:i64,available:i64) -> (i64) effects() entry(entry)
+block entry(fast:i64,slow:i64,n:i64,available:i64)
+  u0:i64 = const() {"value":0}
+  u1:bool = compare.ge(fast,u0)
+  u2:i64 = const() {"value":8589934592}
+  u3:bool = compare.le(fast,u2)
+  u4:bool = bool.and(u1,u3)
+  u5:i64 = const() {"value":0}
+  u6:bool = compare.ge(slow,u5)
+  u7:i64 = const() {"value":8589934592}
+  u8:bool = compare.le(slow,u7)
+  u9:bool = bool.and(u6,u8)
+  u10:i64 = const() {"value":0}
+  u11:bool = compare.ge(n,u10)
+  u12:i64 = const() {"value":4096}
+  u13:bool = compare.le(n,u12)
+  u14:bool = bool.and(u11,u13)
+  u15:i64 = const() {"value":0}
+  u16:bool = compare.ge(available,u15)
+  u17:i64 = const() {"value":1}
+  u18:bool = compare.le(available,u17)
+  u19:bool = bool.and(u16,u18)
+  u20:bool = bool.and(u4,u9)
+  u21:bool = bool.and(u20,u14)
+  u22:bool = bool.and(u21,u19)
+  u23:i64 = const() {"value":0}
+  u24:i64 = select(u22,fast,u23)
+  u25:i64 = const() {"value":0}
+  u26:i64 = select(u22,slow,u25)
+  u27:i64 = const() {"value":0}
+  u28:i64 = select(u22,n,u27)
+  u29:i64 = const() {"value":0}
+  u30:i64 = select(u22,available,u29)
+  u31:i64 = const() {"value":1}
+  u32:bool = compare.eq(u30,u31)
+  u33:i64 = int.sub.wrap(u26,u24)
+  u34:i64 = int.mul.wrap(u33,u28)
+  u35:i64 = const() {"value":8589934592}
+  u36:bool = compare.gt(u34,u35)
+  u37:bool = bool.and(u32,u36)
+  u38:i64 = const() {"value":1}
+  u39:i64 = const() {"value":0}
+  u40:i64 = select(u37,u38,u39)
+  u41:i64 = const() {"value":-1}
+  u42:i64 = select(u22,u40,u41)
+  ret(u42)
+end
