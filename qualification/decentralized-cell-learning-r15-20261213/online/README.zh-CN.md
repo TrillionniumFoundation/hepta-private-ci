@@ -41,3 +41,5 @@
 python3 -B replay.py /path/to/tau2-bench | diff -u results.json -
 python3 -B ceiling.py /path/to/tau2-bench | diff -u ceiling.json -
 ~~~
+
+配套的 [V2 分组诊断](use.zh-CN.md) 把接口消费结果送入原始资本函数，并穷举顺序上界。

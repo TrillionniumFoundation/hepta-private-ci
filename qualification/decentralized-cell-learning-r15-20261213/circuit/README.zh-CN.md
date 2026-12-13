@@ -60,3 +60,14 @@ python3 -B run.py --full --verify
 ~~~
 
 第一条重训主比较和对照，第二条另重做全部开发臂。results.json 中 totals 和 groups 分别为全体与各教师，数组依次是总命中、非空命中、多调用命中、空块误发、调用数、使用头次数、净计数。digest 为摘要，edges 为未发问与三个按字典序排列的来源槽的次数，paired 给出 gap8 减每个参照的命中率差与每百块净差，各含点估计及两端分位数。
+
+**按折限制内存。** 本次单进程全量重训曾被系统终止。将每个外层账户折交给独立的 Python 进程，从头重训全部 20 组后，所有候选的预测数组均与先前分折记录逐项相同，摘要和总表也一致。[bounded.py](bounded.py) 实现这个路径。默认在独立临时目录按折顺序运行。若需手动逐折验算，使用新的工作目录，在同一目录内依次运行下面五折和一次汇总。不能并发写同一目录。
+
+~~~bash
+d=$(mktemp -d)
+for f in 0 1 2 3 4
+do
+  python3 -B bounded.py --fold "$f" --work "$d"
+done
+python3 -B bounded.py --work "$d"
+~~~

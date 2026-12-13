@@ -41,7 +41,7 @@ def predict(stats,x):
     action=[LABELS[i] for i in np.argmax(probe@w.T,axis=1)]
     return action,digest(w)
 
-def summarize(db,tasks,Tool,samples,hosts,events):
+def summarize(db,tasks,Tool,samples,hosts,events,group_order,output):
     outcome={}
     seen=defaultdict(dict)
     for i,t in enumerate(tasks):
@@ -66,11 +66,15 @@ def summarize(db,tasks,Tool,samples,hosts,events):
             correct=seen[i][tuple(calls)]
             assert correct==(dict(calls)==dict(gold))
             outcome.setdefault(name,[]).append(score(gold,calls,correct))
+    if output is not None:
+        # One group per account with pending orders, in actual prequential order.
+        output.append([dict(n=len(ids),**{k:[sum(outcome[k][i][j] for i in ids) for j in (0,2)]
+                     for k in ('host','keep','reason','keyword_reason')}) for ids in group_order])
     return dict(n=events,model=hosts,totals={k:np.sum(v,axis=0).tolist() for k,v in outcome.items()},
                 paired={k:[sum(int(a[0]-b[0]==x) for a,b in zip(outcome['host'],v,strict=True))
                            for x in (1,0,-1)] for k,v in outcome.items()})
 
-def study(base):
+def study(base,output=None):
     db,tasks,Tool=toolkit(base)
     traces,_=logs(base,tasks)
     by_user=defaultdict(list)
@@ -158,11 +162,15 @@ def study(base):
                         result=host.submit(0,order[-1],'predict',reader=slot,request=100+int(omit is not None),flags=probes)
                         assert result['count']==len(remain) and result['model']==h and result['actions']==y
                     history[label]=[len(remain),h,sum(a[0] for a in result['terminals'])]
-        results.append(summarize(db,tasks,Tool,answers,history,n))
+        results.append(summarize(db,tasks,Tool,answers,history,n,[valid[u] for u in order],output))
         print(seed,results[-1]['totals']['host'],file=sys.stderr,flush=True)
     assert len({a['model']['all'][1] for a in results})==1
     return dict(columns=COLS,active_accounts=len(valid),orders=153,source_episodes=95*16,
                 runs=results,mean={k:np.mean([a['totals'][k] for a in results],axis=0).tolist() for k in results[0]['totals']})
 if __name__=='__main__':
     if not __debug__:raise RuntimeError('enable assertions')
-    print(json.dumps(study(sys.argv[1]),indent=2,sort_keys=True))
+    groups=[] if len(sys.argv)>2 else None
+    result=study(sys.argv[1],groups)
+    if groups is not None:
+        Path(sys.argv[2]).write_text(json.dumps(groups,separators=(',',':'))+'\n')
+    print(json.dumps(result,indent=2,sort_keys=True))
