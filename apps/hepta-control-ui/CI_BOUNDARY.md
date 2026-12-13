@@ -1,0 +1,35 @@
+# UI test and CI boundaries
+
+This integration keeps the current control UI and adds the separate Robrix implementation. Historical test source does not constitute a current qualification result.
+
+## Current entrypoints
+
+The package test selects `test/*.test.js`, the selector already used by `.github/workflows/hepta-lane-b-truth.yml`. At reviewed commit `09f85d7aac4b38b8a14044e988545fde672b201e`, it selects all three existing files: `agentd_bridge.test.js`, `control.test.js`, and `runtime-client.test.js`. Their source and assertions remain unchanged. The selector makes the scope explicit when historical `.test.mjs` diagnostics are added. There is no test-name filtering, added skip, or synthetic passing result.
+
+Lane B is reusable/manual. This integration does not replace or expand that workflow. The consolidated source workflow's JavaScript step selects `apps/hepta-browser/test/*.js` and `apps/hepta-native/test/*.js`, not the Robrix diagnostics. Development-documents selects `scripts/test_hepta_*.py`; repository-integrity names its own `test_hepta_*` suites. Neither selects `scripts/test_ui_product_foundation_ci.py`. The root pnpm workspace lists `codex-cli`, `codex-rs/responses-api-proxy/npm`, and `sdk/typescript`, excluding this independent UI package.
+
+Existing source-registry and gap-closure checks still inspect the current UI owner paths. Formatting and source validation can inspect added files. These routes do not start a UI service or provide renderer acceptance.
+
+## Historical recipe assertions
+
+The original workflow remains in native history at `85c03628f108290a02ae1ee48a6b5711352cbc38:.github/workflows/ui-product-foundation.yml`. An exact copy is retained at `test/fixtures/ui-product-foundation.85c03628.yml.txt`, outside `.github/workflows`, with SHA256 `1593ea0c27030672472b0554d3dc5d426e984ee8cf6bc3190fb71d02492d8f94`. The retired automatic workflow is not reactivated.
+
+The font-delivery test reads and hashes this fixture. Every original assertion about ordering, time limits, evidence retention and verifier behavior remains. Its other assertions are unchanged. This checks a historical recipe, not today's CI scheduler or browser.
+
+The Python recipe tests retain all original methods, assertions and local Git fixture logic. Their workflow, synthetic-merge action, dependency tree and authored transport source explicitly bind the original commit. Missing historical Git objects fail visibly: the reader does not fetch them or substitute HEAD. The current read-only graph reader receives that exact historical revision. Action and transport inputs also check their original Git blob identities. The action is identical at the reviewed current commit, but this does not make the old workflow current.
+
+No historical Python or JavaScript test was executed for this review. Keeping original negative cases does not reactivate a workflow, assert their current applicability, or replace a current source/build gate.
+
+## Manual Robrix entrypoints and retained diagnostics
+
+The package retains original named build, lint, browser, desktop, font and product commands as explicit manual entrypoints. The original Rust test command has the separate name `test:robrix:rust`; `check` includes both that command and the compatibility tests. Declaring commands does not run or qualify them. No installation or test lifecycle hook is added.
+
+Historical `.test.mjs` sources and assertions remain present but are not included in the compatibility selector. Five original SDK artifact probes describe the old `rust/target/robrix-build/workspace` layout: `makepad-cjk-font`, `makepad-ime-router`, `makepad-instance-layout`, `makepad-network-memory`, and `makepad-widget-borrow`. They are not qualification of the adapted staging layout. Their old success/failure records and exact original source remain retained. This integration does not run, repair or improve their failure/reproduction payloads.
+
+## Locks and qualification
+
+Normal Cargo updates now supply both Rust locks. The independent UI workspace retains exact serde `1.0.230`, serde_json `1.0.157` and Makepad revision `337566c8b25d47f7e4fff6a202157b65bf183330`. Its lock contains 164 package records after adding the Robrix member.
+
+The backend update starts from the current complete 1530-package lock. It adds only the gateway's edges to existing `rustix 1.1.6`, `serde 1.0.229` and `sha2 0.10.9`; all package identities and external checksums are preserved. Both complete `cargo metadata --locked` commands returned 0. The original UI formatter and check also passed on the resolved UI source. These are dependency and formatting results, not compilation or runtime acceptance.
+
+Compilation, browser/native acceptance and physical IME/accessibility behavior remain pending their own source-bound qualification. Source retention, recipe hashes and historical tests do not provide those results.
