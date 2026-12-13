@@ -87,16 +87,14 @@ async fn exact_compatibility_publication_replay_performs_no_nonce_or_admission_w
     deny_publication_replay_writes(&fixture).await;
     let repeated = fixture
         .coordinator
-        .publish_verified_checkpoint(
-            OPERATION_KEY,
-            &fixture.publication,
-            NOW + 5,
-            NOW + 1,
-        )
+        .publish_verified_checkpoint(OPERATION_KEY, &fixture.publication, NOW + 5, NOW + 1)
         .await
         .expect("compatibility path must also verify without repeated writes");
     assert_eq!(repeated.checkpoint_digest, fixture.checkpoint());
-    assert_eq!(repeated.publication_digest.to_string(), original_publication);
+    assert_eq!(
+        repeated.publication_digest.to_string(),
+        original_publication
+    );
     assert_eq!(fixture.image().await, before);
     assert_eq!(remaining_outbox_image(&fixture).await, outbox_before);
 }

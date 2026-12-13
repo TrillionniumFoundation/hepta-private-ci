@@ -1310,15 +1310,14 @@ async fn reserve_publication_tx(
             let state: String = row.try_get("state").map_err(sql_error)?;
             let stored_publication: Option<String> =
                 row.try_get("publication_digest").map_err(sql_error)?;
-            let committed_at: Option<i64> =
-                row.try_get("committed_at_unix_seconds").map_err(sql_error)?;
+            let committed_at: Option<i64> = row
+                .try_get("committed_at_unix_seconds")
+                .map_err(sql_error)?;
             let released_at: Option<i64> =
                 row.try_get("released_at_unix_seconds").map_err(sql_error)?;
             let valid_state = match state.as_str() {
                 "reserved" => {
-                    stored_publication.is_none()
-                        && committed_at.is_none()
-                        && released_at.is_none()
+                    stored_publication.is_none() && committed_at.is_none() && released_at.is_none()
                 }
                 "committed" => {
                     stored_publication.is_some()
@@ -1328,7 +1327,9 @@ async fn reserve_publication_tx(
                 _ => false,
             };
             if !valid_state {
-                return Err(corrupt("original publication admission has inconsistent state"));
+                return Err(corrupt(
+                    "original publication admission has inconsistent state",
+                ));
             }
         } else {
             sqlx::query(
@@ -1487,10 +1488,10 @@ async fn finalize_publication_tx(
     let state: String = row.try_get("state").map_err(sql_error)?;
     let stored_publication: Option<String> =
         row.try_get("publication_digest").map_err(sql_error)?;
-    let committed_at: Option<i64> =
-        row.try_get("committed_at_unix_seconds").map_err(sql_error)?;
-    let released_at: Option<i64> =
-        row.try_get("released_at_unix_seconds").map_err(sql_error)?;
+    let committed_at: Option<i64> = row
+        .try_get("committed_at_unix_seconds")
+        .map_err(sql_error)?;
+    let released_at: Option<i64> = row.try_get("released_at_unix_seconds").map_err(sql_error)?;
     if state == "committed" {
         if stored_publication.as_deref() == Some(publication.as_str())
             && committed_at.is_some_and(|value| value >= 0)
@@ -1500,14 +1501,18 @@ async fn finalize_publication_tx(
             // A historical commit is evidence only, never another write grant.
             return Ok(());
         }
-        return Err(corrupt("committed publication differs from its original outcome"));
+        return Err(corrupt(
+            "committed publication differs from its original outcome",
+        ));
     }
     if state != "reserved"
         || stored_publication.is_some()
         || committed_at.is_some()
         || released_at.is_some()
     {
-        return Err(corrupt("reserved publication admission has inconsistent state"));
+        return Err(corrupt(
+            "reserved publication admission has inconsistent state",
+        ));
     }
     let changed = sqlx::query(
         "UPDATE compaction_publication_admissions_v2
