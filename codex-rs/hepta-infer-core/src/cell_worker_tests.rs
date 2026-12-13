@@ -559,3 +559,70 @@ fn shared_worker_prioritizes_deferred_generation_after_a_full_batch() {
     assert_eq!(pool.metrics().activations_committed, 7);
     assert_eq!(pool.metrics().dropped_requests, 0);
 }
+
+#[test]
+fn retired_model_and_cell_eviction_are_idempotent() {
+    let old_model = digest("old-model");
+    let new_model = digest("new-model");
+    let old_key = CompatibleModelKeyV1 {
+        model_digest: old_model,
+        encoder_digest: digest("encoder"),
+        output_width: 8,
+    };
+    let other_shape = CompatibleModelKeyV1 {
+        model_digest: old_model,
+        encoder_digest: digest("encoder"),
+        output_width: 16,
+    };
+    let new_key = CompatibleModelKeyV1 {
+        model_digest: new_model,
+        encoder_digest: digest("encoder"),
+        output_width: 8,
+    };
+    let mut index = CompatibleModelIndexV1::default();
+    index
+        .register(old_key.clone(), id("cell:a"))
+        .expect("old cell");
+    index
+        .register(old_key.clone(), id("cell:b"))
+        .expect("other cell");
+    index
+        .register(other_shape.clone(), id("cell:c"))
+        .expect("other shape");
+    index
+        .register(new_key.clone(), id("cell:d"))
+        .expect("new model");
+    assert_eq!(index.entry_count, 4);
+
+    assert!(index.unregister(&old_key, &id("cell:a")));
+    assert!(!index.unregister(&old_key, &id("cell:a")));
+    assert_eq!(index.lookup(&old_key), vec![id("cell:b")]);
+    assert_eq!(index.entry_count, 3);
+
+    assert_eq!(index.invalidate_model(old_model), 2);
+    assert_eq!(index.invalidate_model(old_model), 0);
+    assert!(index.lookup(&old_key).is_empty());
+    assert!(index.lookup(&other_shape).is_empty());
+    assert_eq!(index.lookup(&new_key), vec![id("cell:d")]);
+    assert_eq!(index.entry_count, 1);
+    assert_eq!(index.entries.len(), 1);
+
+    for row in 1..MAX_INDEX_ENTRIES {
+        index
+            .register(new_key.clone(), id(&format!("capacity:{row}")))
+            .expect("fill the model index");
+    }
+    index
+        .register(new_key.clone(), id("cell:d"))
+        .expect("a duplicate never consumes another slot");
+    assert_eq!(
+        index.register(old_key.clone(), id("new:cell")),
+        Err(CellWorkerError::IndexCapacity),
+    );
+    assert!(index.unregister(&new_key, &id("cell:d")));
+    index
+        .register(old_key, id("new:cell"))
+        .expect("reuse freed slot");
+    assert_eq!(index.invalidate_model(new_model), MAX_INDEX_ENTRIES - 1);
+    assert_eq!(index.entry_count, 1);
+}
