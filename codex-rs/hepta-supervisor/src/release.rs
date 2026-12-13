@@ -251,6 +251,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         explicit_rollback: bool,
         authority: Option<(codex_hepta_contracts::Sha256Digest, u64)>,
     ) -> Result<(), SupervisorError> {
+        crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
         if slot.release_change.is_some()
             || slot.restart_pending
             || slot
