@@ -39,6 +39,8 @@ use codex_state::SqliteConfig;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
 #[cfg(unix)]
+use sqlx::Connection;
+#[cfg(unix)]
 use sqlx::SqlitePool;
 
 use super::AgentdConfig;
@@ -264,10 +266,53 @@ impl RuntimeFixture {
     }
 
     #[cfg(unix)]
-    pub(super) async fn seed_reserved_metadata(&self, count: u32) -> Result<()> {
-        // Model ordinary admission-before-artifact crash images in an isolated
-        // real schema. No publication or signed candidate is invented here.
-        let mut transaction = self.pool.begin().await?;
+    pub(super) async fn seed_legacy_reserved_metadata(&mut self, count: u32) -> Result<()> {
+        // Build a separate pre-journal database, then run the real product
+        // opener's one-time classification. An admission inserted after the
+        // journal is installed would be missing its required registration.
+        // These twelve objects are the unchanged original owner/admission
+        // schema, including its immutable-history triggers. No new journal or
+        // transaction authorization trigger is copied or disabled.
+        let definitions: Vec<String> = sqlx::query_scalar(
+            "SELECT sql FROM sqlite_schema WHERE name IN (
+               'compaction_owner_fence_v2', 'compaction_manifest_log_v2',
+               'active_compaction_manifest_v2', 'compaction_nonce_reservations_v2',
+               'compaction_publication_admissions_v2', 'compaction_admission_checkpoint_v2',
+               'compaction_manifest_log_v2_no_update', 'compaction_manifest_log_v2_no_delete',
+               'compaction_nonce_reservations_v2_no_update', 'compaction_nonce_reservations_v2_no_delete',
+               'compaction_admission_identity_v2', 'compaction_admission_v2_no_delete')
+             ORDER BY CASE type WHEN 'table' THEN 0 WHEN 'index' THEN 1 ELSE 2 END, name",
+        )
+        .fetch_all(&self.pool)
+        .await?;
+        ensure!(definitions.len() == 12);
+        let database = self.fleet.directory.path().join("legacy_compaction.db");
+        ensure!(!database.try_exists()?);
+        let url = format!("sqlite://{}", database.display());
+        let pool = SqliteConfig::open_durable_evidence_url(&url).await?;
+        let mut connection = pool.acquire().await?;
+        sqlx::query("ATTACH DATABASE ? AS original_owner")
+            .bind(format!(
+                "file:{}?mode=ro",
+                self.fleet.directory.path().join("compaction.db").display()
+            ))
+            .execute(&mut *connection)
+            .await?;
+        let mut transaction = connection.begin_with("BEGIN IMMEDIATE").await?;
+        for definition in definitions {
+            sqlx::raw_sql(&definition).execute(&mut *transaction).await?;
+        }
+        // Preserve every original owner and signed-manifest column. The source
+        // was created by the actual root-authenticated product opener above.
+        sqlx::raw_sql(
+            "INSERT INTO compaction_owner_fence_v2 SELECT * FROM original_owner.compaction_owner_fence_v2;
+             INSERT INTO compaction_manifest_log_v2 SELECT * FROM original_owner.compaction_manifest_log_v2;
+             INSERT INTO active_compaction_manifest_v2 SELECT * FROM original_owner.active_compaction_manifest_v2;",
+        )
+        .execute(&mut *transaction)
+        .await?;
+        // Ordinary admission-before-artifact crash images: no publication or
+        // signed candidate is invented, and the original row shape is retained.
         for index in 0..count {
             let key = format!("runtime:reserved:{index}");
             let digest = Digest32::of_bytes(key.as_bytes()).to_string();
@@ -295,6 +340,44 @@ impl RuntimeFixture {
             ensure!(inserted.rows_affected() == 1);
         }
         transaction.commit().await?;
+        sqlx::query("DETACH DATABASE original_owner")
+            .execute(&mut *connection)
+            .await?;
+        drop(connection);
+        let journal_objects: i64 = sqlx::query_scalar(
+            "SELECT COUNT(*) FROM sqlite_schema WHERE name GLOB 'compaction_mutation_*'
+             OR name GLOB 'compaction_publication_mutation*'",
+        )
+        .fetch_one(&pool)
+        .await?;
+        ensure!(journal_objects == 0);
+        let (root_key, manifest) = fixture_manifest(self.now)?;
+        let compaction = Arc::new(
+            AgentdCompactionCheckpointHostV1::open(
+                Arc::clone(&self.writer),
+                &url,
+                root_key,
+                &[manifest],
+                "a6-runtime-recovery-owner",
+                /*lease_epoch*/ 1,
+                self.now + 120,
+                self.now,
+            )
+            .await?,
+        );
+        let classified: i64 = sqlx::query_scalar(
+            "SELECT COUNT(*) FROM compaction_mutation_keys_v4 WHERE owner_id = ?
+             AND origin_version = 2 AND management = 'legacy'
+             AND legacy_terminal_at_unix_seconds IS NULL
+             AND journal_owner_id IS NULL AND journal_operation_id IS NULL",
+        )
+        .bind(OWNER)
+        .fetch_one(&pool)
+        .await?;
+        ensure!(classified == i64::from(count));
+        self.compaction = compaction;
+        let previous_pool = std::mem::replace(&mut self.pool, pool);
+        previous_pool.close().await;
         Ok(())
     }
 
