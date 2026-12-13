@@ -17,6 +17,11 @@ use crate::durable_v2::CompactionTrustRoleV1;
 use crate::durable_v2::QualifiedCompactionCandidateV2;
 use crate::durable_v2::TrustEnrollmentV1;
 use crate::durable_v2::TrustedCompactionProofV1;
+use crate::durable_v2::mutation_journal;
+use crate::durable_v2::mutation_journal::MutationAttemptV4;
+use crate::durable_v2::mutation_journal::PublicationIdentityV4;
+use crate::durable_v2::mutation_journal::EffectStateV4;
+use crate::durable_v2::mutation_journal::OperationIdentityV4;
 
 #[path = "claim_recovery.rs"]
 mod claim_recovery;
@@ -416,13 +421,15 @@ impl DurableCompactionStoreV1 {
         &self,
         bundle: &DurableCompactionBundleV1,
         fence: PublicationFenceV2,
+        identity: &PublicationIdentityV4,
+        mutation: &MutationAttemptV4,
     ) -> Result<DurableCompactionPublicationReceiptV1, DurableCompactionError> {
         if bundle.owner_id != self.owner_id {
             return Err(invalid("publication owner does not match the opened store"));
         }
         let mut transaction = self.pool.begin_with("BEGIN IMMEDIATE").await?;
         verify_publication_fence(&mut transaction, &self.owner_id, &fence).await?;
-        let receipt = self.publish_tx(&mut transaction, bundle).await?;
+        let receipt = self.publish_tx(&mut transaction, bundle, identity, mutation, &fence).await?;
         transaction.commit().await?;
         Ok(receipt)
     }
@@ -433,6 +440,8 @@ impl DurableCompactionStoreV1 {
         &self,
         bundle: &DurableCompactionBundleV1,
         fence: PublicationFenceV2,
+        identity: &PublicationIdentityV4,
+        mutation: &MutationAttemptV4,
         clock: &mut ClaimOperationClockV3<'_>,
         mut validate_current: F,
     ) -> Result<DurableCompactionPublicationReceiptV1, E>
@@ -451,8 +460,10 @@ impl DurableCompactionStoreV1 {
         let temporal =
             verify_mutation_fence_with_clock(&mut transaction, &self.owner_id, &fence, clock)
                 .await?;
-        validate_current(temporal.sample_seconds(clock)?)?;
-        let receipt = self.publish_tx(&mut transaction, bundle).await?;
+        let now = temporal.sample_seconds(clock)?;
+        validate_current(now)?;
+        let fence = PublicationFenceV2 { now_unix_seconds: now, ..fence };
+        let receipt = self.publish_tx(&mut transaction, bundle, identity, mutation, &fence).await?;
         validate_current(temporal.sample_seconds(clock)?)?;
         transaction
             .commit()
@@ -468,7 +479,11 @@ impl DurableCompactionStoreV1 {
         &self,
         connection: &mut SqliteConnection,
         bundle: &DurableCompactionBundleV1,
+        identity: &PublicationIdentityV4,
+        mutation: &MutationAttemptV4,
+        fence: &PublicationFenceV2,
     ) -> Result<DurableCompactionPublicationReceiptV1, DurableCompactionError> {
+        identity.verify(connection, mutation, fence).await?;
         if let Some(row) = sqlx::query(
             "SELECT candidate_digest FROM compaction_candidates
              WHERE owner_id = ? AND idempotency_key = ?",
@@ -499,6 +514,9 @@ impl DurableCompactionStoreV1 {
             return Ok(bundle.receipt(DurableCompactionDisposition::Unchanged));
         }
 
+        if !mutation.permits_effect_write() {
+            return Err(corrupt("terminal mutation has no existing exact artifact"));
+        }
         for enrollment in [
             &bundle.trust.selector,
             &bundle.trust.generator,
@@ -671,6 +689,7 @@ impl DurableCompactionStoreV1 {
                 reason_digest,
                 revoked_at_unix_seconds,
                 revocation_digest,
+                fence,
             )
             .await?;
         connection.commit().await?;
@@ -708,7 +727,10 @@ impl DurableCompactionStoreV1 {
             .map_err(DurableCompactionError::from)?;
         let temporal =
             verify_mutation_fence_with_clock(&mut connection, &self.owner_id, fence, clock).await?;
-        validate_current(temporal.sample_seconds(clock)?)?;
+        let now = temporal.sample_seconds(clock)?;
+        validate_current(now)?;
+        let current_fence = PublicationFenceV2 { now_unix_seconds: now, ..*fence };
+        let fence = &current_fence;
         let value = self
             .revoke_checkpoint_tx(
                 &mut connection,
@@ -716,6 +738,7 @@ impl DurableCompactionStoreV1 {
                 reason_digest,
                 revoked_at_unix_seconds,
                 revocation_digest,
+                fence,
             )
             .await?;
         validate_current(temporal.sample_seconds(clock)?)?;
@@ -734,6 +757,7 @@ impl DurableCompactionStoreV1 {
         reason_digest: Digest32,
         revoked_at_unix_seconds: u64,
         revocation_digest: Digest32,
+        fence: &PublicationFenceV2,
     ) -> Result<Digest32, DurableCompactionError> {
         let result = async {
             let existing = sqlx::query(
@@ -766,7 +790,11 @@ impl DurableCompactionStoreV1 {
             .await?;
             let payload = format!("{checkpoint_digest}:{reason_digest}:{revoked_at_unix_seconds}")
                 .into_bytes();
+            let operation = OperationIdentityV4::revocation(&self.owner_id, checkpoint_digest, reason_digest, revoked_at_unix_seconds);
+            let effect = if existing.is_some() { EffectStateV4::Committed(revoked_at_unix_seconds) } else { EffectStateV4::Absent };
+            let mutation = mutation_journal::prepare(connection, &operation, fence, fence.manifest_digest, effect).await?;
             if existing.is_some() {
+                if mutation.permits_effect_write() { return Err(corrupt("existing revocation has a nonterminal mutation")); }
                 verify_outbox_identity(
                     connection,
                     &self.owner_id,
@@ -799,6 +827,7 @@ impl DurableCompactionStoreV1 {
                 revoked_at_unix_seconds,
             )
             .await?;
+            mutation_journal::complete(connection, &mutation, fence, fence.now_unix_seconds).await?;
             Ok::<_, DurableCompactionError>(revocation_digest)
         }
         .await;

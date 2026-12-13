@@ -45,6 +45,11 @@ use crate::durable_v2::durable::validate_text_identity;
 use crate::durable_v2::durable::verify_mutation_fence_with_clock;
 use crate::durable_v2::durable::verify_publication_fence;
 use crate::operational_contract::MutationFenceContextV1;
+use crate::durable_v2::mutation_journal;
+use crate::durable_v2::mutation_journal::EffectStateV4;
+use crate::durable_v2::mutation_journal::MutationAttemptV4;
+use crate::durable_v2::mutation_journal::OperationIdentityV4;
+use crate::durable_v2::mutation_journal::PublicationIdentityV4;
 
 pub const MEMORY_CHECKPOINT_COORDINATOR_CALLER_V2: &str = "memory.checkpoint-coordinator.v2";
 
@@ -191,6 +196,7 @@ impl MemoryCheckpointCoordinatorV2 {
             .begin_with("BEGIN IMMEDIATE")
             .await
             .map_err(sql_error)?;
+        mutation_journal::preflight(&mut schema).await?;
         sqlx::raw_sql(FENCE_SCHEMA)
             .execute(&mut *schema)
             .await
@@ -210,6 +216,8 @@ impl MemoryCheckpointCoordinatorV2 {
             .begin_with("BEGIN IMMEDIATE")
             .await
             .map_err(sql_error)?;
+        mutation_journal::migrate(&mut transaction).await?;
+        let owner_enrollment = mutation_journal::observe_owner(&mut transaction, owner_id).await?;
         acquire_fence_tx(
             &mut transaction,
             owner_id,
@@ -220,6 +228,7 @@ impl MemoryCheckpointCoordinatorV2 {
             now_unix_seconds,
         )
         .await?;
+        mutation_journal::enroll_new_owner(&mut transaction, owner_enrollment).await?;
         persist_manifest_chain_tx(
             &mut transaction,
             owner_id,
@@ -367,7 +376,7 @@ impl MemoryCheckpointCoordinatorV2 {
             now,
         )
         .map_err(|_| CompactionCoordinatorErrorV2::Invalid("invalid publication fence context"))?;
-        reserve_publication_with_clock(
+        let mutation = reserve_publication_with_clock(
             &self.metadata,
             &context,
             idempotency_key,
@@ -384,15 +393,16 @@ impl MemoryCheckpointCoordinatorV2 {
                 publication,
                 retain_source_until_unix_seconds,
                 fence,
+                &mutation,
                 clock,
             )
             .await?;
         finalize_publication_with_clock(
             &self.metadata,
-            self.owner_id(),
-            idempotency_key,
+            &mutation,
             receipt.publication_digest,
             &fence,
+            &self.inner,
             clock,
             |now| {
                 self.inner
@@ -427,12 +437,13 @@ impl MemoryCheckpointCoordinatorV2 {
             fence.now_unix_seconds,
         )
         .map_err(|_| CompactionCoordinatorErrorV2::Invalid("invalid publication fence context"))?;
-        reserve_publication(
+        let mutation = reserve_publication(
             &self.metadata,
             &context,
             idempotency_key,
             publication,
             retain_source_until_unix_seconds,
+            &self.inner,
         )
         .await?;
         let receipt = self
@@ -442,15 +453,16 @@ impl MemoryCheckpointCoordinatorV2 {
                 publication,
                 retain_source_until_unix_seconds,
                 fence,
+                &mutation,
             )
             .await?;
         finalize_publication(
             &self.metadata,
-            self.owner_id(),
-            idempotency_key,
+            &mutation,
             receipt.publication_digest,
             now_unix_seconds,
             &fence,
+            &self.inner,
         )
         .await?;
         Ok(receipt)
@@ -478,10 +490,10 @@ impl MemoryCheckpointCoordinatorV2 {
         reconcile_admission(
             &self.metadata,
             self.owner_id(),
-            selection.checkpoint_digest(),
-            selection.publication_digest(),
+            &selection,
             now_unix_seconds,
             &self.publication_fence(now_unix_seconds),
+            &self.inner,
         )
         .await?;
         Ok(Some(selection))
@@ -600,7 +612,8 @@ impl MemoryCheckpointCoordinatorV2 {
         let now = prepared.clock.sample_seconds()?;
         self.validate_source_selection_at(&selection, lease_expires_at, now)?;
         receipt.validate_for(&binding, now)?;
-        reconcile_admission_tx(&mut transaction, self.owner_id(), &selection, now).await?;
+        reconcile_admission_tx(&mut transaction, self.owner_id(), &selection, now,
+            &self.publication_fence(now), &self.inner).await?;
         // SQL completion and COMMIT can both wait. These are fresh observations
         // from the original clock, never historical acceptance timestamps.
         let now = prepared.clock.sample_seconds()?;
@@ -749,7 +762,8 @@ impl MemoryCheckpointCoordinatorV2 {
                 .await?;
         let now = temporal.sample_seconds(clock)?;
         self.inner.validate_mutation_time(now)?;
-        release_source_retention_tx(&mut connection, self.owner_id(), checkpoint_digest, now)
+        let current_fence = PublicationFenceV2 { now_unix_seconds: now, ..fence };
+        release_source_retention_tx(&mut connection, self.owner_id(), checkpoint_digest, now, &current_fence)
             .await?;
         self.inner
             .validate_mutation_time(temporal.sample_seconds(clock)?)?;
@@ -781,6 +795,7 @@ impl MemoryCheckpointCoordinatorV2 {
             self.owner_id(),
             checkpoint_digest,
             now_unix_seconds,
+            &self.publication_fence(now_unix_seconds),
         )
         .await?;
         connection.commit().await.map_err(sql_error)?;
@@ -1176,23 +1191,25 @@ async fn reserve_publication(
     idempotency_key: &str,
     publication: &VerifiedCompactionPublicationV1,
     retain_source_until: u64,
-) -> Result<(), CompactionCoordinatorErrorV2> {
+    coordinator: &CoreCoordinator,
+) -> Result<MutationAttemptV4, CompactionCoordinatorErrorV2> {
     validate_text_identity("idempotency key", idempotency_key)?;
     let mut connection = pool
         .begin_with("BEGIN IMMEDIATE")
         .await
         .map_err(sql_error)?;
-    reserve_publication_tx(
+    let mutation = reserve_publication_tx(
         &mut connection,
         fence,
         idempotency_key,
         publication,
         retain_source_until,
         fence.execution_now_unix_seconds(),
+        coordinator,
     )
     .await?;
     connection.commit().await.map_err(sql_error)?;
-    Ok(())
+    Ok(mutation)
 }
 
 async fn reserve_publication_with_clock(
@@ -1203,7 +1220,7 @@ async fn reserve_publication_with_clock(
     retain_source_until: u64,
     clock: &mut ClaimOperationClockV3<'_>,
     coordinator: &CoreCoordinator,
-) -> Result<(), CompactionCoordinatorErrorV2> {
+) -> Result<MutationAttemptV4, CompactionCoordinatorErrorV2> {
     validate_text_identity("idempotency key", idempotency_key)?;
     let mut connection = pool
         .begin_with("BEGIN IMMEDIATE")
@@ -1225,13 +1242,14 @@ async fn reserve_publication_with_clock(
     .await?;
     let now = temporal.sample_seconds(clock)?;
     coordinator.validate_publication(publication, retain_source_until, now)?;
-    reserve_publication_tx(
+    let mutation = reserve_publication_tx(
         &mut connection,
         fence,
         idempotency_key,
         publication,
         retain_source_until,
         now,
+        coordinator,
     )
     .await?;
     coordinator.validate_publication(
@@ -1245,7 +1263,7 @@ async fn reserve_publication_with_clock(
         retain_source_until,
         temporal.sample_seconds(clock)?,
     )?;
-    Ok(())
+    Ok(mutation)
 }
 
 async fn reserve_publication_tx(
@@ -1255,7 +1273,8 @@ async fn reserve_publication_tx(
     publication: &VerifiedCompactionPublicationV1,
     retain_source_until: u64,
     now: u64,
-) -> Result<(), CompactionCoordinatorErrorV2> {
+    coordinator: &CoreCoordinator,
+) -> Result<MutationAttemptV4, CompactionCoordinatorErrorV2> {
     let owner_id = fence.owner_id();
     let root = fence.root_key_digest();
     let manifest = fence.manifest_digest();
@@ -1287,6 +1306,8 @@ async fn reserve_publication_tx(
         .await
         .map_err(sql_error)?;
         let is_new_admission = existing.is_none();
+        let mut effect = EffectStateV4::Absent;
+        let mut committed_publication = None;
         if let Some(row) = existing {
             let request: String = row.try_get("request_digest").map_err(sql_error)?;
             let archive: String = row.try_get("archive_digest").map_err(sql_error)?;
@@ -1331,6 +1352,11 @@ async fn reserve_publication_tx(
                     "original publication admission has inconsistent state",
                 ));
             }
+            effect = if state == "committed" {
+                committed_publication = stored_publication;
+                EffectStateV4::Committed(u64::try_from(committed_at.ok_or_else(|| corrupt("missing commit time"))?)
+                    .map_err(|_| corrupt("negative commit time"))?)
+            } else { EffectStateV4::Pending };
         } else {
             sqlx::query(
                 "INSERT INTO compaction_publication_admissions_v2
@@ -1400,21 +1426,35 @@ async fn reserve_publication_tx(
                 return Err(fenced("signed compaction nonce replay detected"));
             }
         }
-        Ok(())
+        let identity = PublicationIdentityV4::from_verified(idempotency_key, publication, retain_source_until)?;
+        if matches!(effect, EffectStateV4::Committed(_)) {
+            let signed = coordinator.verify_historical_operation_tx(
+                connection, idempotency_key, checkpoint_digest, retain_source_until,
+            ).await?.ok_or_else(|| corrupt("terminal admission has no actual signed artifact"))?;
+            if signed.mutation_identity != identity
+                || committed_publication != Some(signed.publication_digest.to_string()) {
+                return Err(corrupt("terminal admission differs from its verified original publication"));
+            }
+        }
+        identity.prepare(connection, &PublicationFenceV2 {
+            root_key_digest: root, manifest_digest: manifest,
+            lease_token_digest: fence.lease_token_digest(), lease_epoch: fence.lease_epoch(),
+            now_unix_seconds: now,
+        }, effect).await.map_err(CompactionCoordinatorErrorV2::from)
     }
     .await;
-    result?;
-    Ok(())
+    result
 }
 
 async fn finalize_publication(
     pool: &SqlitePool,
-    owner_id: &str,
-    idempotency_key: &str,
+    mutation: &MutationAttemptV4,
     publication_digest: Digest32,
     now: u64,
     fence: &PublicationFenceV2,
+    coordinator: &CoreCoordinator,
 ) -> Result<(), CompactionCoordinatorErrorV2> {
+    let owner_id = mutation.owner_id();
     let mut transaction = pool
         .begin_with("BEGIN IMMEDIATE")
         .await
@@ -1422,10 +1462,11 @@ async fn finalize_publication(
     verify_publication_fence(&mut transaction, owner_id, fence).await?;
     finalize_publication_tx(
         &mut transaction,
-        owner_id,
-        idempotency_key,
+        mutation,
         publication_digest,
         now,
+        fence,
+        coordinator,
     )
     .await?;
     transaction.commit().await.map_err(sql_error)?;
@@ -1434,16 +1475,17 @@ async fn finalize_publication(
 
 async fn finalize_publication_with_clock<F>(
     pool: &SqlitePool,
-    owner_id: &str,
-    idempotency_key: &str,
+    mutation: &MutationAttemptV4,
     publication_digest: Digest32,
     fence: &PublicationFenceV2,
+    coordinator: &CoreCoordinator,
     clock: &mut ClaimOperationClockV3<'_>,
     mut validate_current: F,
 ) -> Result<(), CompactionCoordinatorErrorV2>
 where
     F: FnMut(u64) -> Result<(), CompactionCoordinatorErrorV2>,
 {
+    let owner_id = mutation.owner_id();
     let mut transaction = pool
         .begin_with("BEGIN IMMEDIATE")
         .await
@@ -1452,12 +1494,15 @@ where
         verify_mutation_fence_with_clock(&mut transaction, owner_id, fence, clock).await?;
     let now = temporal.sample_seconds(clock)?;
     validate_current(now)?;
+    let current_fence = PublicationFenceV2 { now_unix_seconds: now, ..*fence };
+    let fence = &current_fence;
     finalize_publication_tx(
         &mut transaction,
-        owner_id,
-        idempotency_key,
+        mutation,
         publication_digest,
         now,
+        fence,
+        coordinator,
     )
     .await?;
     validate_current(temporal.sample_seconds(clock)?)?;
@@ -1468,14 +1513,19 @@ where
 
 async fn finalize_publication_tx(
     connection: &mut SqliteConnection,
-    owner_id: &str,
-    idempotency_key: &str,
+    mutation: &MutationAttemptV4,
     publication_digest: Digest32,
     now: u64,
+    fence: &PublicationFenceV2,
+    coordinator: &CoreCoordinator,
 ) -> Result<(), CompactionCoordinatorErrorV2> {
+    let owner_id = mutation.owner_id();
+    let idempotency_key = mutation.operation_id();
     let publication = publication_digest.to_string();
     let row = sqlx::query(
-        "SELECT state, publication_digest, committed_at_unix_seconds, released_at_unix_seconds
+        "SELECT state, publication_digest, committed_at_unix_seconds, released_at_unix_seconds,
+                checkpoint_digest, request_digest, archive_digest, root_key_digest, manifest_digest,
+                retain_source_until_unix_seconds
          FROM compaction_publication_admissions_v2
          WHERE owner_id = ? AND idempotency_key = ?",
     )
@@ -1485,6 +1535,23 @@ async fn finalize_publication_tx(
     .await
     .map_err(sql_error)?
     .ok_or_else(|| corrupt("durable publication has no original admission"))?;
+    let checkpoint: Digest32 = row.try_get::<&str, _>("checkpoint_digest").map_err(sql_error)?
+        .parse().map_err(|_| corrupt("invalid original checkpoint identity"))?;
+    let retention: i64 = row.try_get("retain_source_until_unix_seconds").map_err(sql_error)?;
+    let retention = u64::try_from(retention).map_err(|_| corrupt("negative original retention"))?;
+    let signed = coordinator.verify_historical_operation_tx(connection, idempotency_key, checkpoint, retention)
+        .await?.ok_or_else(|| corrupt("mutation finalization has no actual signed artifact"))?;
+    if signed.publication_digest != publication_digest {
+        return Err(corrupt("mutation finalization differs from the actual publication"));
+    }
+    for (field, expected) in [
+        ("request_digest", signed.request_digest), ("archive_digest", signed.archive_digest),
+        ("root_key_digest", signed.root_key_digest), ("manifest_digest", signed.manifest_digest),
+    ] {
+        let stored: String = row.try_get(field).map_err(sql_error)?;
+        if stored != expected.to_string() { return Err(corrupt("finalization original admission identity drift")); }
+    }
+    signed.mutation_identity.verify(connection, mutation, fence).await?;
     let state: String = row.try_get("state").map_err(sql_error)?;
     let stored_publication: Option<String> =
         row.try_get("publication_digest").map_err(sql_error)?;
@@ -1499,6 +1566,10 @@ async fn finalize_publication_tx(
         {
             // Current authority is still checked by the surrounding transaction.
             // A historical commit is evidence only, never another write grant.
+            mutation_journal::complete(connection, mutation, fence,
+                u64::try_from(committed_at.ok_or_else(|| corrupt("terminal commit time absent"))?)
+                    .map_err(|_| corrupt("negative terminal commit time"))?,
+            ).await?;
             return Ok(());
         }
         return Err(corrupt(
@@ -1535,46 +1606,21 @@ async fn finalize_publication_tx(
             "durable publication admission did not finalize exactly once",
         ));
     }
+    mutation_journal::complete(connection, mutation, fence, now).await?;
     Ok(())
 }
 
 async fn reconcile_admission(
     pool: &SqlitePool,
     owner_id: &str,
-    checkpoint_digest: Digest32,
-    publication_digest: Digest32,
+    selection: &VerifiedCompactionSelectionV2,
     now: u64,
     fence: &PublicationFenceV2,
+    coordinator: &CoreCoordinator,
 ) -> Result<(), CompactionCoordinatorErrorV2> {
-    let mut transaction = pool
-        .begin_with("BEGIN IMMEDIATE")
-        .await
-        .map_err(sql_error)?;
+    let mut transaction = pool.begin_with("BEGIN IMMEDIATE").await.map_err(sql_error)?;
     verify_publication_fence(&mut transaction, owner_id, fence).await?;
-    let row = sqlx::query(
-        "SELECT idempotency_key, publication_digest, state
-         FROM compaction_publication_admissions_v2
-         WHERE owner_id = ? AND checkpoint_digest = ?",
-    )
-    .bind(owner_id)
-    .bind(checkpoint_digest.to_string())
-    .fetch_optional(&mut *transaction)
-    .await
-    .map_err(sql_error)?
-    .ok_or_else(|| corrupt("checkpoint has no root-bound publication admission"))?;
-    let key: String = row.try_get("idempotency_key").map_err(sql_error)?;
-    let stored: Option<String> = row.try_get("publication_digest").map_err(sql_error)?;
-    if stored
-        .as_ref()
-        .is_some_and(|value| value != &publication_digest.to_string())
-    {
-        return Err(corrupt(
-            "publication admission digest differs from checkpoint",
-        ));
-    }
-    // Both states use the same exact terminal check. A committed admission
-    // returns without UPDATE, including during ordinary reopen/recovery.
-    finalize_publication_tx(&mut transaction, owner_id, &key, publication_digest, now).await?;
+    reconcile_admission_tx(&mut transaction, owner_id, selection, now, fence, coordinator).await?;
     transaction.commit().await.map_err(sql_error)?;
     Ok(())
 }
@@ -1611,6 +1657,8 @@ async fn reconcile_admission_tx(
     owner_id: &str,
     selection: &VerifiedCompactionSelectionV2,
     now: u64,
+    fence: &PublicationFenceV2,
+    coordinator: &CoreCoordinator,
 ) -> Result<(), CompactionCoordinatorErrorV2> {
     // An admission's cached state does not prove a commit. The same owner and
     // idempotency key must reach this exact candidate and checkpoint.
@@ -1618,6 +1666,7 @@ async fn reconcile_admission_tx(
         "SELECT a.idempotency_key, a.request_digest, a.archive_digest,
                 a.root_key_digest, a.manifest_digest,
                 a.publication_digest, a.state, a.committed_at_unix_seconds,
+                a.retain_source_until_unix_seconds,
                 c.candidate_digest,
                 p.publication_digest AS checkpoint_publication_digest
          FROM compaction_publication_admissions_v2 AS a
@@ -1667,12 +1716,24 @@ async fn reconcile_admission_tx(
             "publication admission digest differs from checkpoint",
         ));
     }
+    let retention: i64 = row.try_get("retain_source_until_unix_seconds").map_err(sql_error)?;
+    let retention = u64::try_from(retention).map_err(|_| corrupt("negative original retention"))?;
+    let state: &str = row.try_get("state").map_err(sql_error)?;
+    let committed_at: Option<i64> = row.try_get("committed_at_unix_seconds").map_err(sql_error)?;
+    let effect = match (state, committed_at) {
+        ("reserved", None) if stored.is_none() => EffectStateV4::Pending,
+        ("committed", Some(time)) if time >= 0 && stored.is_some() => EffectStateV4::Committed(time as u64),
+        _ => return Err(corrupt("recovery admission state and timestamp disagree")),
+    };
+    let identity = PublicationIdentityV4::from_verified(&key, publication, retention)?;
+    let mutation = identity.prepare(connection, fence, effect).await?;
     finalize_publication_tx(
         connection,
-        owner_id,
-        &key,
+        &mutation,
         selection.publication_digest(),
         now,
+        fence,
+        coordinator,
     )
     .await?;
     Ok(())
@@ -1683,10 +1744,11 @@ async fn release_source_retention_tx(
     owner_id: &str,
     checkpoint_digest: Digest32,
     now: u64,
+    fence: &PublicationFenceV2,
 ) -> Result<(), CompactionCoordinatorErrorV2> {
     let admission = sqlx::query(
         "SELECT publication_digest, retain_source_until_unix_seconds,
-                released_at_unix_seconds, state
+                released_at_unix_seconds, state, committed_at_unix_seconds
          FROM compaction_publication_admissions_v2
          WHERE owner_id = ? AND checkpoint_digest = ?",
     )
@@ -1704,7 +1766,17 @@ async fn release_source_retention_tx(
         .try_get("released_at_unix_seconds")
         .map_err(sql_error)?;
     let state: String = admission.try_get("state").map_err(sql_error)?;
-    if released.is_some() {
+    let operation = OperationIdentityV4::release(owner_id, checkpoint_digest);
+    if let Some(time) = released {
+        let committed: Option<i64> = admission.try_get("committed_at_unix_seconds").map_err(sql_error)?;
+        let known_publication = publication.as_deref().and_then(|value| value.parse::<Digest32>().ok());
+        if state != "committed" || committed.is_none_or(|value| value < 0 || value > time)
+            || deadline < 0 || time < deadline || known_publication.is_none_or(|value| value.is_zero()) {
+            return Err(corrupt("known release lacks its original committed publication"));
+        }
+        let time = u64::try_from(time).map_err(|_| corrupt("negative original release time"))?;
+        let mutation = mutation_journal::prepare(connection, &operation, fence, fence.manifest_digest, EffectStateV4::Committed(time)).await?;
+        if mutation.permits_effect_write() { return Err(corrupt("known release has a nonterminal mutation")); }
         return Ok(());
     }
     if state != "committed" || u64::try_from(deadline).ok().is_none_or(|value| value > now) {
@@ -1756,6 +1828,7 @@ async fn release_source_retention_tx(
             "an unrevoked child still depends on the source checkpoint",
         ));
     }
+    let mutation = mutation_journal::prepare(connection, &operation, fence, fence.manifest_digest, EffectStateV4::Absent).await?;
     let changed = sqlx::query(
         "UPDATE compaction_publication_admissions_v2
          SET released_at_unix_seconds = ?
@@ -1772,6 +1845,7 @@ async fn release_source_retention_tx(
     if changed != 1 {
         return Err(fenced("source retention release CAS lost"));
     }
+    mutation_journal::complete(connection, &mutation, fence, now).await?;
     Ok(())
 }
 
@@ -1821,3 +1895,8 @@ mod concurrency_tests;
 #[cfg(test)]
 #[path = "mutation_publication_phase_tests.rs"]
 mod mutation_publication_phase_tests;
+
+
+#[cfg(test)]
+#[path = "mutation_journal_product_tests.rs"]
+mod mutation_journal_product_tests;
