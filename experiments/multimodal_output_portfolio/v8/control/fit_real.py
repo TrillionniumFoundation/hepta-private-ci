@@ -32,7 +32,7 @@ def mixing(fit,ids):
     return w,d,g,w@b,d@c
 
 
-def objective(mix,raw,mode,h=H):
+def objective(mix,raw,mode,h=H,temp=None):
     w,d,g,p,q=mix
     a,m,l=[t[...,0] for t in raw]
     e=torch.from_numpy(w)@a
@@ -45,6 +45,16 @@ def objective(mix,raw,mode,h=H):
         de,du,dv,_,_=derivative(*table,sol)
         total=e@torch.from_numpy(de)+(u*torch.from_numpy(du)).sum()+(v*torch.from_numpy(dv)).sum()
         assert abs(float(total.detach())-sign*sol['value'])<1e-9
+    elif mode=='anneal':
+        from soft import soft_policy
+        table=tuple(x.detach().numpy() for x in (e,u,v))+(p,q)
+        obj,adj,actual,kl=soft_policy(table,temp,h=h,grad=True)
+        # The envelope differentiates the active stochastic policy's occupancy.
+        # Conditional branch laws are independent of the trained parameters.
+        total=sum((x*torch.from_numpy(z)).sum() for x,z in zip((e,u,v),adj[:3],strict=True))
+        assert abs(float(total.detach())-actual)<1.e-8
+        total=total+temp*kl
+        assert abs(float(total.detach())-obj)<1.e-8
     elif mode=='uniform':
         # Uniform S, T and joint legal late action vectors. By symmetry every row
         # has the same marginal. The fixed law factors through the same mix.
@@ -72,7 +82,7 @@ def train(root,folder,out,seed,x,pm,z,y,fit,mode,n=8,h=H):
         mix=mixing(fit,rng.choice(len(pm),size=n,replace=False))
         opt.zero_grad(set_to_none=True)
         scores=nt.score_matrices(pair,x,pm,z,y)
-        risk=objective(mix,scores,mode,h)
+        risk=objective(mix,scores,mode,h,.4*20**(-j/(STEPS-1)))
         risk.backward()
         norm=torch.nn.utils.clip_grad_norm_(params,1.,error_if_nonfinite=True)
         if j in (0,15,31,47):
@@ -128,7 +138,7 @@ def evaluate(root,folder,key,models,laws,raw_u):
     return data
 
 
-def main(root,folder,out,seeds=nt.SEEDS,matched=False):
+def main(root,folder,out,seeds=nt.SEEDS,matched=False,anneal=False):
     nt.configure()
     out.mkdir(exist_ok=True,parents=True)
     x=nt.first(root,folder,'fit')
@@ -142,7 +152,8 @@ def main(root,folder,out,seeds=nt.SEEDS,matched=False):
         report['training_constraints']=[n,h,4,772]
     for seed in seeds:
         models={'old':nt.read_pair(root,folder,seed)}
-        for mode in (('uniform','optimal','adverse') if matched else ('uniform','optimal')):
+        modes=('uniform','optimal','adverse') if matched else ('uniform','optimal')
+        for mode in (('anneal',) if anneal else modes):
             models[mode],report['train'][str(seed)+'-'+mode]=train(root,folder,out,seed,x,pm,z,y,fit,mode,n,h)
         with torch.no_grad():
             laws={k:nt.Law(fit,nt.score_matrices(p,x,pm,z,y)) for k,p in models.items()}
@@ -157,5 +168,5 @@ def main(root,folder,out,seeds=nt.SEEDS,matched=False):
 if __name__=='__main__':
     args=sys.argv[4:]
     matched='--matched' in args
-    seeds=[int(a) for a in args if a!='--matched']
-    main(*map(Path,sys.argv[1:4]),seeds or nt.SEEDS,matched=matched)
+    seeds=[int(a) for a in args if a not in ('--matched','--anneal')]
+    main(*map(Path,sys.argv[1:4]),seeds or nt.SEEDS,matched=matched,anneal='--anneal' in args)
