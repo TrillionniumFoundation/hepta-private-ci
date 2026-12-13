@@ -259,8 +259,9 @@ impl CellStateSplitPlanV1 {
     }
 }
 
+/// Project one child after the caller has validated the complete partition.
 #[allow(clippy::too_many_arguments)]
-pub(crate) fn build_child_state_v1(
+pub(crate) fn build_validated_child_state_v1(
     plan: &CellStateSplitPlanV1,
     child_index: usize,
     parent_checkpoint_digest: Digest32,
@@ -287,7 +288,6 @@ pub(crate) fn build_child_state_v1(
             return Err(CellStateSplitError::InvalidParentContext(name));
         }
     }
-    plan.validate_dimensions(temporal.len(), activation.len())?;
     if child_index >= plan.child_count() {
         return Err(CellStateSplitError::InvalidPlan("child index"));
     }

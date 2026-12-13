@@ -1,7 +1,7 @@
 //! Versioned semantic contracts for typed cell roles.
 //!
-//! CellSplitV1 remains the DecisionCell split contract. This module adds a
-//! role description layer without changing the old split wire format or digest.
+//! This role description layer does not change existing topology records or
+//! their canonical digests.
 //! Records here are authority-free descriptions, not runtime commands.
 
 use std::error::Error;
@@ -552,8 +552,12 @@ mod tests {
             capability_digest
         );
         assert_eq!(
-            definition.content_digest().expect("definition"),
-            definition.content_digest().expect("repeat")
+            capability_digest.to_string(),
+            "83d1f394b0996fdf07de9d7a1e141f8f1f489b8a0bb58a73ebaa9396c581e5ab"
+        );
+        assert_eq!(
+            definition.content_digest().expect("definition").to_string(),
+            "0d16969ec7f6d655496f68bedfdd2bd9c6f71b8dee66001407dff261ac0a829d"
         );
     }
 

@@ -318,6 +318,6 @@ fn cell_split_supports_distinct_temporal_and_activation_partitions() {
     assert!(
         children
             .iter()
-            .all(super::super::cell_split::CellStateSplitChildV1::verify_digest)
+            .all(crate::CellStateSplitChildV1::verify_digest)
     );
 }

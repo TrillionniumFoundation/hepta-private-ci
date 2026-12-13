@@ -12,7 +12,7 @@ use codex_hepta_types::Generation;
 use crate::CellStateSplitChildV1;
 use crate::CellStateSplitError;
 use crate::CellStateSplitPlanV1;
-use crate::cell_split::build_child_state_v1;
+use crate::cell_split::build_validated_child_state_v1;
 
 const Q: i64 = 1 << 24;
 const H: i64 = 8 * Q;
@@ -230,7 +230,7 @@ impl SparseCheckpoint {
         plan.validate_dimensions(self.temporal.len(), self.activation.len())?;
         (0..plan.child_count())
             .map(|child_index| {
-                build_child_state_v1(
+                build_validated_child_state_v1(
                     plan,
                     child_index,
                     self.digest,
