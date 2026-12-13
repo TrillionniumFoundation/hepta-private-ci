@@ -1,0 +1,27 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_cell_buy
+exports(buy)
+fn buy(gap:i64,end:i64) -> (i64) effects() entry(entry)
+block entry(gap:i64,end:i64)
+  u0:i64 = const() {"value":0}
+  u1:bool = compare.ge(gap,u0)
+  u2:i64 = const() {"value":1000001}
+  u3:bool = compare.le(gap,u2)
+  u4:bool = bool.and(u1,u3)
+  u5:i64 = const() {"value":0}
+  u6:bool = compare.ge(end,u5)
+  u7:i64 = const() {"value":1000002}
+  u8:bool = compare.le(end,u7)
+  u9:bool = bool.and(u6,u8)
+  u10:bool = bool.and(u4,u9)
+  u11:i64 = const() {"value":0}
+  u12:i64 = select(u10,gap,u11)
+  u13:i64 = const() {"value":0}
+  u14:i64 = select(u10,end,u13)
+  u15:bool = compare.lt(u12,u14)
+  u16:i64 = const() {"value":1}
+  u17:i64 = const() {"value":0}
+  u18:i64 = select(u15,u16,u17)
+  u19:i64 = const() {"value":-1}
+  u20:i64 = select(u10,u18,u19)
+  ret(u20)
+end

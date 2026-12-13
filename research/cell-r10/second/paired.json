@@ -1,0 +1,97 @@
+{
+  "agreement": {
+    "known": {
+      "both_admit": 105,
+      "both_deny": 8,
+      "different_reasons": 1,
+      "first_only_admit": 3,
+      "second_only_admit": 0
+    },
+    "unknown": {
+      "both_admit": 4,
+      "both_deny": 420,
+      "different_reasons": 0,
+      "first_only_admit": 1,
+      "second_only_admit": 8
+    }
+  },
+  "automatic_unknown": 334,
+  "first": {
+    "accept": 113,
+    "empirical_pass": false,
+    "exact": 107,
+    "missed": 238,
+    "old_false": 68,
+    "paid_old_denied": {
+      "how_busy": 1,
+      "order": 1,
+      "restaurant_reviews": 3,
+      "timer": 1,
+      "where_are_you_from": 1,
+      "who_do_you_work_for": 1
+    },
+    "paid_unknown_admitted": 5,
+    "queries": 549,
+    "violations": {
+      "restaurant_reviews": 4
+    },
+    "w_lost": 25,
+    "worst": 0.13333333333333333,
+    "z_lost": 29
+  },
+  "fixed_prefixes": {
+    "first": {
+      "feasible_fixed_trace": false,
+      "first_violation": 466,
+      "min_queries_unknown_only": 529,
+      "violator": [
+        "restaurant_reviews"
+      ]
+    },
+    "oracle": {
+      "feasible_fixed_trace": true,
+      "first_violation": null,
+      "min_queries_unknown_only": 522,
+      "violator": []
+    },
+    "second": {
+      "feasible_fixed_trace": false,
+      "first_violation": 466,
+      "min_queries_unknown_only": 545,
+      "violator": [
+        "restaurant_reviews"
+      ]
+    }
+  },
+  "max_unknown_admitted": 15,
+  "minimum_paid_recall": 0.9653579676674365,
+  "minimum_purity": 0.761384335154827,
+  "second": {
+    "accept": 117,
+    "empirical_pass": false,
+    "exact": 104,
+    "missed": 245,
+    "old_false": 71,
+    "paid_old_denied": {
+      "bill_balance": 1,
+      "how_busy": 1,
+      "order": 2,
+      "restaurant_reviews": 3,
+      "restaurant_suggestion": 1,
+      "timer": 1,
+      "where_are_you_from": 1,
+      "who_do_you_work_for": 1
+    },
+    "paid_unknown_admitted": 12,
+    "queries": 549,
+    "violations": {
+      "restaurant_reviews": 4
+    },
+    "w_lost": 26,
+    "worst": 0.13333333333333333,
+    "z_lost": 31
+  },
+  "two_trace_queries": 1098,
+  "unknown_needed": 418,
+  "unknown_queue": 433
+}

@@ -1,0 +1,27 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_cell_compareedge
+exports(compareedge)
+fn compareedge(value:i64,cut:i64) -> (i64) effects() entry(entry)
+block entry(value:i64,cut:i64)
+  u0:i64 = const() {"value":-9223372036854775807}
+  u1:bool = compare.ge(value,u0)
+  u2:i64 = const() {"value":9223372036854775807}
+  u3:bool = compare.le(value,u2)
+  u4:bool = bool.and(u1,u3)
+  u5:i64 = const() {"value":-9223372036854775807}
+  u6:bool = compare.ge(cut,u5)
+  u7:i64 = const() {"value":9223372036854775807}
+  u8:bool = compare.le(cut,u7)
+  u9:bool = bool.and(u6,u8)
+  u10:bool = bool.and(u4,u9)
+  u11:i64 = const() {"value":0}
+  u12:i64 = select(u10,value,u11)
+  u13:i64 = const() {"value":0}
+  u14:i64 = select(u10,cut,u13)
+  u15:bool = compare.le(u12,u14)
+  u16:i64 = const() {"value":1}
+  u17:i64 = const() {"value":0}
+  u18:i64 = select(u15,u16,u17)
+  u19:i64 = const() {"value":-1}
+  u20:i64 = select(u10,u18,u19)
+  ret(u20)
+end
