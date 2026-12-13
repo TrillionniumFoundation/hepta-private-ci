@@ -1096,7 +1096,10 @@ mod tests {
         );
         assert_eq!(payload["f"]["c"], serde_json::json!(1));
         assert_eq!(payload["f"]["f"], serde_json::json!(1));
-        assert_eq!(payload["f"]["p"], serde_json::json!(0));
+        assert!(
+            payload["f"].get("p").is_none(),
+            "legacy V2 coverage must preserve an unreported partial-peer count",
+        );
         assert_eq!(
             payload["f"]["x"]["t"],
             serde_json::json!(1),
