@@ -223,25 +223,33 @@ impl From<std::io::Error> for WriterHandoffErrorV1 {
 /// retains the same open file description. Unlock before closing our owner,
 /// including on create/recovery errors, without touching another owner's lock.
 #[derive(Debug)]
-struct LockedHandoffFile(File);
+struct LockedHandoffFile {
+    file: File,
+    // This guards only fork-copy destruction, not durable writer identity.
+    acquiring_pid: u32,
+}
 
 impl std::ops::Deref for LockedHandoffFile {
     type Target = File;
 
     fn deref(&self) -> &Self::Target {
-        &self.0
+        &self.file
     }
 }
 
 impl std::ops::DerefMut for LockedHandoffFile {
     fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.0
+        &mut self.file
     }
 }
 
 impl Drop for LockedHandoffFile {
     fn drop(&mut self) {
-        let _ = self.0.unlock();
+        // A fork child shares the open file description. It must only close
+        // its copied descriptor; unlocking would release the parent's lock.
+        if std::process::id() == self.acquiring_pid {
+            let _ = self.file.unlock();
+        }
     }
 }
 
@@ -421,7 +429,10 @@ fn acquire_handoff_lock(file: File) -> Result<LockedHandoffFile, WriterHandoffEr
         return Err(WriterHandoffErrorV1::NotRegular);
     }
     match file.try_lock() {
-        Ok(()) => Ok(LockedHandoffFile(file)),
+        Ok(()) => Ok(LockedHandoffFile {
+            file,
+            acquiring_pid: std::process::id(),
+        }),
         Err(TryLockError::WouldBlock) => Err(WriterHandoffErrorV1::Busy),
         Err(TryLockError::Error(error)) => Err(error.into()),
     }
@@ -907,6 +918,9 @@ mod tests {
     }
 }
 
+#[cfg(all(test, unix))]
+#[path = "writer_handoff_fork_tests.rs"]
+mod fork_tests;
 #[cfg(test)]
 #[path = "writer_handoff_recovery_tests.rs"]
 mod recovery_tests;
