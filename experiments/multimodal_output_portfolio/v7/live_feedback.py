@@ -8,10 +8,12 @@ if 'kernel' not in globals():
     from prefix import SETS_V7
     from deliver import pack,unpack,assess
     from joint import hashlib,F
+    from hybrid import continue_sparse, train_tiles
 
 
 @torch.inference_mode()
-def run_live(root,folder,name):
+def run_live(root,folder,name,policy="locked"):
+    assert policy in ("locked","pre","post")
     root,folder=root.resolve(),folder.resolve()
     os.chdir(root)
     torch.set_num_threads(1)
@@ -22,7 +24,10 @@ def run_live(root,folder,name):
     torch.set_default_dtype(torch.float64)
     out=folder/name
     out.mkdir(exist_ok=False)
-    model=read_pair(root,folder,SEEDS[0])[0]
+    pair=read_pair(root,folder,SEEDS[0])
+    model=pair[0]
+    if policy!="locked":
+        params,_=train_tiles(root,folder,pair)
     report={}
     for key in ('evaluation','external','replica'):
         sub,_,_,n=SETS_V7[key]
@@ -65,10 +70,11 @@ def run_live(root,folder,name):
         e=recognize(range(n),1.)
         buy=rank(1-e[o].max(1).values,torch.ones(n,dtype=torch.bool),8)
         idx=o[buy]
+        fixed=rank(entropy(e[o]),buy,4)
         m=recognize(idx,1.25)
         signal=torch.zeros(n)
         signal[buy]=entropy(m)
-        cont=rank(signal,buy,4)
+        cont=fixed if policy=="pre" else rank(signal,buy,4)
         jdx=o[cont]
         l=recognize(jdx,1.5)
         assert len(idx)==2*len(jdx)==n//2
@@ -76,9 +82,13 @@ def run_live(root,folder,name):
         latest[idx]=m
         latest[jdx]=l
         im=f[:,1028:1796].reshape(-1,3,16,16)
-        state,_=model.init(f,e)
-        t,a,i,v=model.emit(state,im,e,0)
-        t[idx]=model.emit(tuple(q[idx] for q in state),im[idx],latest[idx],1)[0]
+        account={}
+        if policy=="locked":
+            state,_=model.init(f,e)
+            t,a,i,v=model.emit(state,im,e,0)
+            t[idx]=model.emit(tuple(q[idx] for q in state),im[idx],latest[idx],1)[0]
+        else:
+            (t,a,i,v),account=continue_sparse(pair,params,root,sub,rows,(f,im,e),idx,jdx,m,l)
         gen=torch.Generator().manual_seed(723617+n)
         draw=torch.multinomial(t,1,generator=gen)[:,0].tolist()
         audio=(a*32768).round().clamp(-32768,32767).numpy().astype('<i2')
@@ -99,9 +109,9 @@ def run_live(root,folder,name):
         cached=rank(1-ref[o].max(1).values,torch.ones(n,dtype=torch.bool),8)
         refsig=torch.zeros(n)
         refsig[cached]=entropy(mid(root,key,o[cached].tolist()))
-        reference=rank(refsig,cached,4)
+        reference=rank(entropy(ref[o]) if policy=="pre" else refsig,cached,4)
         lossvec=loss((t,a,i,v),targets(root,key))
-        report[key]=dict(stages=timing,files=len(observed)*4,sha256=digest_all.hexdigest(),
+        report[key]=dict(**account,stages=timing,files=len(observed)*4,sha256=digest_all.hexdigest(),
           max_abs=[float((x-y).abs().max()) for x,y in ((e,ref),(m,refm),(l,refl))],
           choice_changes=[int((a!=b).sum()) for a,b in ((buy,cached),(cont,reference))],
           expected=summarize(lossvec),
@@ -113,4 +123,4 @@ def run_live(root,folder,name):
 if __name__=='__main__':
     if not __debug__:
         raise SystemExit('assertions required')
-    run_live(Path(sys.argv[1]),Path(sys.argv[2]),sys.argv[3])
+    run_live(Path(sys.argv[1]),Path(sys.argv[2]),*sys.argv[3:])
