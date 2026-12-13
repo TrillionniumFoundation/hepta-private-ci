@@ -1,0 +1,55 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_cell_verify
+exports(verify)
+fn verify(ask:i64,margin:i64,n:i64,available:i64) -> (i64) effects() entry(entry)
+block entry(ask:i64,margin:i64,n:i64,available:i64)
+  u0:i64 = const() {"value":0}
+  u1:bool = compare.ge(ask,u0)
+  u2:i64 = const() {"value":1}
+  u3:bool = compare.le(ask,u2)
+  u4:bool = bool.and(u1,u3)
+  u5:i64 = const() {"value":0}
+  u6:bool = compare.ge(margin,u5)
+  u7:i64 = const() {"value":17179869184}
+  u8:bool = compare.le(margin,u7)
+  u9:bool = bool.and(u6,u8)
+  u10:i64 = const() {"value":0}
+  u11:bool = compare.ge(n,u10)
+  u12:i64 = const() {"value":4096}
+  u13:bool = compare.le(n,u12)
+  u14:bool = bool.and(u11,u13)
+  u15:i64 = const() {"value":0}
+  u16:bool = compare.ge(available,u15)
+  u17:i64 = const() {"value":1}
+  u18:bool = compare.le(available,u17)
+  u19:bool = bool.and(u16,u18)
+  u20:bool = bool.and(u4,u9)
+  u21:bool = bool.and(u20,u14)
+  u22:bool = bool.and(u21,u19)
+  u23:i64 = const() {"value":0}
+  u24:i64 = select(u22,ask,u23)
+  u25:i64 = const() {"value":0}
+  u26:i64 = select(u22,margin,u25)
+  u27:i64 = const() {"value":0}
+  u28:i64 = select(u22,n,u27)
+  u29:i64 = const() {"value":0}
+  u30:i64 = select(u22,available,u29)
+  u31:i64 = const() {"value":1}
+  u32:bool = compare.eq(u24,u31)
+  u33:i64 = const() {"value":1}
+  u34:bool = compare.eq(u30,u33)
+  u35:bool = bool.and(u32,u34)
+  u36:i64 = int.mul.wrap(u26,u28)
+  u37:i64 = const() {"value":1}
+  u38:i64 = int.add.wrap(u28,u37)
+  u39:i64 = const() {"value":8589934592}
+  u40:i64 = int.mul.wrap(u39,u38)
+  u41:bool = compare.gt(u36,u40)
+  u42:i64 = const() {"value":1}
+  u43:i64 = const() {"value":0}
+  u44:i64 = select(u41,u42,u43)
+  u45:i64 = const() {"value":0}
+  u46:i64 = select(u35,u44,u45)
+  u47:i64 = const() {"value":-1}
+  u48:i64 = select(u22,u46,u47)
+  ret(u48)
+end

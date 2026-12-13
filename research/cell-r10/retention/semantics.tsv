@@ -1,0 +1,150 @@
+freeze_account	freeze|block my account|hold on my account
+routing	routing
+pin_change	pin
+bill_due	bills?|due date
+pay_bill	pay (my |the )?(rent|debt|loan|bills?)|pay.*bill
+account_blocked	account.*(locked|frozen|blocked)|locked out
+interest_rate	interest|apr
+min_payment	minimum.*pay|pay.*minimum
+bill_balance	bills?
+transfer	transfer.*(account|checking|saving|funds|money|dollars|\d)|transfer.*\$
+order_checks	checkbooks?|checks
+balance	balance|in my (savings|checking|account)|my .*account cover
+spending_history	spent|spend(ing)?|how much.*(used?|dropped|paid).*?(recent|lately|last|ago)|more than usual
+transactions	transactions?
+report_fraud	fraud(ulent)?|unauthorized|used my .*card
+replacement_card_duration	(new|replacement).*(card|visa)|card.*arriv.*
+expiration_date	(card|visa).*expir\w*|expir\w*.*(card|visa)
+damaged_card	(broke\w*|damag\w*|bent|destroyed|torn|ruined|replace).*card
+improve_credit_score	credit (score|rating)
+report_lost_card	(lost|stolen|stole|missing).*(card|visa|mastercard)|(card|visa|mastercard).*(lost|stolen|missing)
+card_declined	declined|card.*(rejected|denied)
+credit_limit_change	credit (line|limit|spending)
+apr	apr|annual percentage rate
+redeem_rewards	redeem|use.*(points|rewards)
+credit_limit	(credit|spending).*limit|credit line
+rewards_balance	rewards?|points.*(have|available|left)
+application_status	application.*(card|bank|status)|(card|bank).*application
+credit_score	credit (score|rating)|fico
+new_card	(credit|debit|new) card|mastercard
+international_fees	(card|visa|international|foreign).*(fee\w*|surcharge|abroad)|(fees?|surcharge).*(card|visa)
+food_last	(fridge|refrigerator|freezer)|how long.*(last|expire|go bad|fresh)|safe to eat
+confirm_reservation	reservations?
+how_busy	busy|wait(ing)? (time|at|for|to|is|will)|long.*(wait|line)|crowd(ed|s)?|packed
+ingredients_list	ingredients?|made (of|from)|what.*need to make
+calories	calories?|caloric
+nutrition_info	nutriti\w+|carbs?|protein.*in|fat.*in
+recipe	recipes?|how.*(bake|cook)
+restaurant_reviews	reviews?|ratings?|how (good|are the|is the).*(food|burger\w*|pizza|steak|restaurant|service)|people (say|saying|think) about
+restaurant_reservation	reservations?|table for
+meal_suggestion	(meal|dinner|lunch|breakfast|dish)(es|s)?|should i (eat|cook)
+restaurant_suggestion	restaurants?|place to eat|where.*(eat|dine)
+cancel_reservation	reservations?
+ingredient_substitution	substitut\w+|instead of|replacement for|use.*in place of
+cook_time	(cook(ing)?|bak\w+).*(time|long|minute\w*)|how long.*(cook|bak\w*|grill|boil|roast|fry)
+accept_reservations	reservations?
+what_song	song|who (sings|sang)|playing (now|right now)
+play_music	play (some|me|a|the)|music|song
+todo_list_update	to ?do (list|tasks)|task list
+reminder	reminders?
+reminder_update	remind\w*
+calendar_update	calendar|agenda|my schedule|schedule.*appointment
+order_status	(order|package).*(status|arrive|coming|deliver\w*)|track.*(order|package|shipment)|status.*order
+update_playlist	play ?lists?
+shopping_list	(shopping|grocery) list
+calendar	calendar|agenda|my schedule
+next_song	(next|skip|another).*(song|track)|skip this
+order	order|buy me|purchase.*(amazon|for me)|on amazon|buy (everything|more|some)
+todo_list	to ?do (list|tasks)|task list|tasks.*(complete|left)
+shopping_list_update	(shopping|grocery) list
+smart_home	thermostat|lights|set.*(temperature|oven|ac)|turn (on|off).*(light|fan|ac|heater)
+current_location	where (am i|i am|are we)|my (location|coordinates)|i'm lost
+oil_change_when	oil change|oil.*chang\w*
+oil_change_how	chang\w*.*oil|oil change
+uber	uber|lyft
+traffic	traffic
+tire_pressure	(tire|air).*pressure|pressure.*tire
+schedule_maintenance	car.*(service|appointment|maintenance|repair)|engine light|mechanic|service my car|oil change
+gas	gas.*(tank|left|have|car)|gasoline|low on (gas|fuel)|car.*gas
+mpg	mpg|gas mileage|miles per gallon|fuel economy
+distance	how far|distance|miles|how (much time|long).*(drive|ride|bus|to |trip|walk|travel)|time.*(arriv\w*|reach|get to|drive|bus)|when.*(arrive|get there)|eta
+directions	directions|how.*get to|nearest|closest|by bus|take me to|direct me to
+last_maintenance	last.*(oil change|service|maintenance)|car.*(serviced|shop)
+gas_type	(gas|fuel).*(type|kind|need|take)|(kind|type).*?(fuel|gas)|octane
+tire_change	(chang\w*|replace|new).*tires?|tires?.*(change|replaced)
+jump_start	jump ?start|dead.*battery|car battery
+plug_type	plug\w*|electrical outlet|power adapter|converter.*(travel|power)
+travel_notification	(bank|card).*(travel\w*|trip|going to|vacation)|(travel\w*|trip|vacation).*bank
+translate	translat\w+|how.*say.*in|say.*in (spanish|french|german|chinese|english|italian)
+flight_status	flight.*(late|status|delay\w*|arriv\w*|landing|leave\w*|on time)|status.*flight
+international_visa	visa
+timezone	time ?zone
+exchange_rate	exchange rate|currency|dollars.*(pesos|euros|pounds|yen)|(?:pesos|euros|pounds|yen).*dollars
+travel_suggestion	things.*do in|fun.*(in|do|places)|tourist\w*|attractions?|activities in|(what|something|there).*do in|visit in|where.*(vacation|travel)|entertainment in
+travel_alert	travel (alert\w*|warning\w*|advisor\w*)|safe.*(travel|visit)|travel.*safe
+vaccines	vaccin\w+|immuniz\w+|shots.*(need|before|travel|going)|need.*shots
+lost_luggage	luggage|baggage|lost.*bags?
+book_flight	flight\w*|fly me|airfare|round ?trip|plane tickets?
+book_hotel	hotels?|book.*room|room.*book\w*|room in
+carry_on	carry[ -]?ons?|bags?.*(plane|flight)
+car_rental	rent\w*.*car|car rental
+weather	weather|forecast|rain\w*|snow\w*|temperature.*(outside|today|tomorrow|in)
+alarm	alarms?|wake me
+date	what.*date.*(it|today|tomorrow|from)|today.s date|what (day|month|year) is it|what.s the date
+find_phone	(find|locate|where|lost).*my (cell ?phone|phone|iphone)
+share_location	(give|share|send).*(location|coordinates)|location with
+timer	timer|countdown
+make_call	^(call|dial|phone) |(can you |please |to )call |make a (phone )?call
+calculator	\d+ *[+\-*/x÷×^] *\d+|plus|minus|times \d+|multipl\w+|divid\w+|percent (of|tip)|\d+%|square (root|feet)|squared|calculate|sum of
+definition	defin\w*|meaning of|what .* means?
+measurement_conversion	convert\w*|how many (feet|ounces|liters|cups|grams|inches|pounds|centimeters|meters|gallons|quarts|teaspoons|tablespoons).*in
+flip_coin	coin.*(flip|toss)|(flip|toss).*coin|heads or tails
+spelling	spell\w*
+time	what time (is it|it is)|current time|what.s the time|tell me the time
+roll_dice	dice|roll.*die
+text	(send|write).*text|text (mom|dad|my|message)|^text \w+
+pto_request_status	pto|vacation request|time off
+next_holiday	(next|upcoming).*(holiday|day off)|paid holiday
+insurance_change	insurance
+insurance	insurance|my benefits|benefits.*(package|have|plan)
+meeting_schedule	meetings?
+payday	pay ?day|pay period|when.*(paid|paycheck)
+taxes	tax(es)?|withholding
+income	my (pay|salary|income|wages?)|salary|how much.*(earn\w*|mak\w*|paid)|what.*(earn\w*|make yearly)|income|annual pay
+rollover_401k	401
+pto_balance	pto|time off|vacation (time|days)
+pto_request	pto|time off|vacation request|schedule.*vacation
+w2	w[ -]?2
+schedule_meeting	meetings?
+direct_deposit	direct deposit
+pto_used	pto|days off|vacation (time|days)
+who_made_you	who.*(made|creat\w*|build\w*|built|program\w*|designed|developed|invent\w*|compiled).*you|your (creator|maker|inventor)
+meaning_of_life	meaning of life|purpose of life
+who_do_you_work_for	who.*(you work|employ\w*|your boss)|you.*(working for|employed by)
+do_you_have_pets	you.*(pets?|cats?|dogs?)
+what_are_your_hobbies	hobb\w*|you.*(free time|do for fun)
+fun_fact	fun fact\w*|trivia|something interesting
+what_is_your_name	your name|what.*call you|who are you
+where_are_you_from	where.*you.*(from|born)|where.*you live
+goodbye	bye\w*|goodbye|see (you|ya)|nice (talking|to speak|to talk)|talk to you later|have a (good|nice) (day|night)
+thank_you	thank\w*|appreciate|grateful
+greeting	^(hi|hey|hello|howdy|good morning|good afternoon|good evening|what.s up|how are you)
+tell_joke	jokes?|funny|make me laugh
+are_you_a_bot	are you.*(real|robot|bot|human|machine|automated|ai)|what are you$
+how_old_are_you	how old.*you|your age|when were you born
+what_can_i_ask_you	what.*(you do|you help|can i ask|you able|you capable)|your capabilities
+change_speed	(speak|talk|say).*(faster|slower|quick\w*|slow\w*)|slow down|speed up
+user_name	my name|who am i
+whisper_mode	whisper\w*
+yes	yes|affirmative|yep|yeah|correct|right$|that.s (true|accurate|valid)|agreed|sounds good|^true$|^sure$|^ok(ay)?$|definitely|absolutely
+change_volume	volume|louder|quieter|sound.*(high|low)
+no	^no|^nope|negative|incorrect|false|wrong|not right|that.s not
+change_language	language|speak (to me )?in|switch (over )?to (english|french|italian|spanish|german)
+repeat	repeat|say (it|that) again|didn.t hear
+change_accent	accent|your voice|male voice|female voice
+cancel	^stop$|^cancel$|never ?mind|forget (it|that)|stop that|cancel (that|last|my last)
+sync_device	(connect|disconnect|sync|pair).*(phone|device|bluetooth)
+change_user_name	call me|address me as|change my name
+change_ai_name	call you|change your name|your new name
+reset_settings	factory settings|reset.*settings|default settings
+maybe	maybe|perhaps|possibly|it depends|not sure|might be|i don.t know|either|can.t decide|uncertain|unsure

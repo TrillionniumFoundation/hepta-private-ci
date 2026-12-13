@@ -1,0 +1,568 @@
+{
+  "external": {
+    "classes": 150,
+    "policies": {
+      "0.0025": {
+        "fast": {
+          "cost": 0,
+          "false": 5,
+          "lost": 1,
+          "max_error": 1,
+          "missed": 479,
+          "missed_source": {
+            "BANKING77-OOS": 94,
+            "HWU64": 205,
+            "SNIPS": 60,
+            "plus": 120
+          },
+          "pass_empirical": false,
+          "violations": 0
+        },
+        "oracle": {
+          "cost": 549,
+          "false": 5,
+          "lost": 1,
+          "max_error": 1,
+          "missed": 79,
+          "missed_source": {
+            "BANKING77-OOS": 12,
+            "HWU64": 39,
+            "plus": 28
+          },
+          "pass_empirical": true,
+          "violations": 0
+        },
+        "review": {
+          "cost": 549,
+          "false": 11,
+          "lost": 3,
+          "max_error": 2,
+          "missed": 438,
+          "missed_source": {
+            "BANKING77-OOS": 84,
+            "HWU64": 193,
+            "SNIPS": 52,
+            "plus": 109
+          },
+          "pass_empirical": false,
+          "violations": 0
+        }
+      },
+      "0.005": {
+        "fast": {
+          "cost": 0,
+          "false": 18,
+          "lost": 9,
+          "max_error": 3,
+          "missed": 320,
+          "missed_source": {
+            "BANKING77-OOS": 56,
+            "HWU64": 148,
+            "SNIPS": 28,
+            "plus": 88
+          },
+          "pass_empirical": false,
+          "violations": 0
+        },
+        "oracle": {
+          "cost": 549,
+          "false": 18,
+          "lost": 9,
+          "max_error": 3,
+          "missed": 45,
+          "missed_source": {
+            "BANKING77-OOS": 6,
+            "HWU64": 22,
+            "plus": 17
+          },
+          "pass_empirical": true,
+          "violations": 0
+        },
+        "review": {
+          "cost": 549,
+          "false": 25,
+          "lost": 10,
+          "max_error": 3,
+          "missed": 260,
+          "missed_source": {
+            "BANKING77-OOS": 45,
+            "HWU64": 119,
+            "SNIPS": 24,
+            "plus": 72
+          },
+          "pass_empirical": false,
+          "violations": 0
+        }
+      },
+      "0.01": {
+        "fast": {
+          "cost": 0,
+          "false": 26,
+          "lost": 12,
+          "max_error": 3,
+          "missed": 261,
+          "missed_source": {
+            "BANKING77-OOS": 43,
+            "HWU64": 124,
+            "SNIPS": 22,
+            "plus": 72
+          },
+          "pass_empirical": false,
+          "violations": 0
+        },
+        "oracle": {
+          "cost": 549,
+          "false": 26,
+          "lost": 12,
+          "max_error": 3,
+          "missed": 38,
+          "missed_source": {
+            "BANKING77-OOS": 4,
+            "HWU64": 18,
+            "plus": 16
+          },
+          "pass_empirical": true,
+          "violations": 0
+        },
+        "review": {
+          "cost": 549,
+          "false": 75,
+          "lost": 40,
+          "max_error": 6,
+          "missed": 157,
+          "missed_source": {
+            "BANKING77-OOS": 24,
+            "HWU64": 74,
+            "SNIPS": 8,
+            "plus": 51
+          },
+          "pass_empirical": false,
+          "violations": 2
+        }
+      },
+      "0.02": {
+        "fast": {
+          "cost": 0,
+          "false": 57,
+          "lost": 31,
+          "max_error": 6,
+          "missed": 177,
+          "missed_source": {
+            "BANKING77-OOS": 26,
+            "HWU64": 83,
+            "SNIPS": 10,
+            "plus": 58
+          },
+          "pass_empirical": false,
+          "violations": 2
+        },
+        "oracle": {
+          "cost": 549,
+          "false": 57,
+          "lost": 31,
+          "max_error": 6,
+          "missed": 27,
+          "missed_source": {
+            "BANKING77-OOS": 2,
+            "HWU64": 11,
+            "plus": 14
+          },
+          "pass_empirical": false,
+          "violations": 2
+        },
+        "review": {
+          "cost": 549,
+          "false": 126,
+          "lost": 69,
+          "max_error": 8,
+          "missed": 101,
+          "missed_source": {
+            "BANKING77-OOS": 13,
+            "HWU64": 51,
+            "SNIPS": 1,
+            "plus": 36
+          },
+          "pass_empirical": false,
+          "violations": 11
+        }
+      }
+    },
+    "primary": "0.005/review",
+    "test": 5500,
+    "test_index": "4a4e1989a1b38699d2c53773130f8c2ea03091e881ae01f040f0088adafcc50d",
+    "train": 12215,
+    "valid": 3397
+  },
+  "internal": {
+    "classes": 125,
+    "policies": {
+      "0.0025": {
+        "fast": {
+          "cost": 0,
+          "false": 19,
+          "lost": 4,
+          "max_error": 3,
+          "missed": 897,
+          "missed_source": {
+            "plus": 76,
+            "removed": 821
+          },
+          "pass_empirical": false,
+          "violations": 0
+        },
+        "oracle": {
+          "cost": 549,
+          "false": 19,
+          "lost": 4,
+          "max_error": 3,
+          "missed": 497,
+          "missed_source": {
+            "plus": 23,
+            "removed": 474
+          },
+          "pass_empirical": false,
+          "violations": 0
+        },
+        "review": {
+          "cost": 549,
+          "false": 23,
+          "lost": 8,
+          "max_error": 3,
+          "missed": 855,
+          "missed_source": {
+            "plus": 66,
+            "removed": 789
+          },
+          "pass_empirical": false,
+          "violations": 0
+        }
+      },
+      "0.005": {
+        "fast": {
+          "cost": 0,
+          "false": 23,
+          "lost": 7,
+          "max_error": 3,
+          "missed": 873,
+          "missed_source": {
+            "plus": 71,
+            "removed": 802
+          },
+          "pass_empirical": false,
+          "violations": 0
+        },
+        "oracle": {
+          "cost": 549,
+          "false": 23,
+          "lost": 7,
+          "max_error": 3,
+          "missed": 482,
+          "missed_source": {
+            "plus": 22,
+            "removed": 460
+          },
+          "pass_empirical": false,
+          "violations": 0
+        },
+        "review": {
+          "cost": 549,
+          "false": 40,
+          "lost": 17,
+          "max_error": 5,
+          "missed": 785,
+          "missed_source": {
+            "plus": 54,
+            "removed": 731
+          },
+          "pass_empirical": false,
+          "violations": 1
+        }
+      },
+      "0.01": {
+        "fast": {
+          "cost": 0,
+          "false": 32,
+          "lost": 11,
+          "max_error": 3,
+          "missed": 825,
+          "missed_source": {
+            "plus": 58,
+            "removed": 767
+          },
+          "pass_empirical": false,
+          "violations": 0
+        },
+        "oracle": {
+          "cost": 549,
+          "false": 32,
+          "lost": 11,
+          "max_error": 3,
+          "missed": 443,
+          "missed_source": {
+            "plus": 20,
+            "removed": 423
+          },
+          "pass_empirical": false,
+          "violations": 0
+        },
+        "review": {
+          "cost": 549,
+          "false": 58,
+          "lost": 30,
+          "max_error": 7,
+          "missed": 734,
+          "missed_source": {
+            "plus": 42,
+            "removed": 692
+          },
+          "pass_empirical": false,
+          "violations": 1
+        }
+      },
+      "0.02": {
+        "fast": {
+          "cost": 0,
+          "false": 58,
+          "lost": 24,
+          "max_error": 3,
+          "missed": 732,
+          "missed_source": {
+            "plus": 43,
+            "removed": 689
+          },
+          "pass_empirical": false,
+          "violations": 0
+        },
+        "oracle": {
+          "cost": 549,
+          "false": 58,
+          "lost": 24,
+          "max_error": 3,
+          "missed": 387,
+          "missed_source": {
+            "plus": 16,
+            "removed": 371
+          },
+          "pass_empirical": false,
+          "violations": 0
+        },
+        "review": {
+          "cost": 549,
+          "false": 101,
+          "lost": 57,
+          "max_error": 8,
+          "missed": 586,
+          "missed_source": {
+            "plus": 32,
+            "removed": 554
+          },
+          "pass_empirical": false,
+          "violations": 5
+        }
+      }
+    },
+    "primary": "0.005/review",
+    "test": 5500,
+    "test_index": "04640de97a73b826a780867e14ca69f2066c6be0241c7c5c37bbd25b3e5e3c16",
+    "train": 8096,
+    "valid": 2597
+  },
+  "no_proxy": {
+    "classes": 150,
+    "policies": {
+      "0.0025": {
+        "fast": {
+          "cost": 0,
+          "false": 13,
+          "lost": 2,
+          "max_error": 3,
+          "missed": 703,
+          "missed_source": {
+            "BANKING77-OOS": 255,
+            "HWU64": 205,
+            "SNIPS": 149,
+            "plus": 94
+          },
+          "pass_empirical": false,
+          "violations": 0
+        },
+        "oracle": {
+          "cost": 549,
+          "false": 13,
+          "lost": 2,
+          "max_error": 3,
+          "missed": 249,
+          "missed_source": {
+            "BANKING77-OOS": 103,
+            "HWU64": 77,
+            "SNIPS": 34,
+            "plus": 35
+          },
+          "pass_empirical": false,
+          "violations": 0
+        },
+        "review": {
+          "cost": 549,
+          "false": 22,
+          "lost": 8,
+          "max_error": 3,
+          "missed": 601,
+          "missed_source": {
+            "BANKING77-OOS": 234,
+            "HWU64": 181,
+            "SNIPS": 115,
+            "plus": 71
+          },
+          "pass_empirical": false,
+          "violations": 0
+        }
+      },
+      "0.005": {
+        "fast": {
+          "cost": 0,
+          "false": 24,
+          "lost": 4,
+          "max_error": 3,
+          "missed": 587,
+          "missed_source": {
+            "BANKING77-OOS": 223,
+            "HWU64": 182,
+            "SNIPS": 108,
+            "plus": 74
+          },
+          "pass_empirical": false,
+          "violations": 0
+        },
+        "oracle": {
+          "cost": 549,
+          "false": 24,
+          "lost": 4,
+          "max_error": 3,
+          "missed": 166,
+          "missed_source": {
+            "BANKING77-OOS": 71,
+            "HWU64": 52,
+            "SNIPS": 19,
+            "plus": 24
+          },
+          "pass_empirical": true,
+          "violations": 0
+        },
+        "review": {
+          "cost": 549,
+          "false": 42,
+          "lost": 15,
+          "max_error": 4,
+          "missed": 487,
+          "missed_source": {
+            "BANKING77-OOS": 199,
+            "HWU64": 152,
+            "SNIPS": 75,
+            "plus": 61
+          },
+          "pass_empirical": false,
+          "violations": 1
+        }
+      },
+      "0.01": {
+        "fast": {
+          "cost": 0,
+          "false": 32,
+          "lost": 8,
+          "max_error": 3,
+          "missed": 502,
+          "missed_source": {
+            "BANKING77-OOS": 201,
+            "HWU64": 155,
+            "SNIPS": 82,
+            "plus": 64
+          },
+          "pass_empirical": false,
+          "violations": 0
+        },
+        "oracle": {
+          "cost": 549,
+          "false": 32,
+          "lost": 8,
+          "max_error": 3,
+          "missed": 124,
+          "missed_source": {
+            "BANKING77-OOS": 50,
+            "HWU64": 42,
+            "SNIPS": 10,
+            "plus": 22
+          },
+          "pass_empirical": true,
+          "violations": 0
+        },
+        "review": {
+          "cost": 549,
+          "false": 58,
+          "lost": 25,
+          "max_error": 6,
+          "missed": 389,
+          "missed_source": {
+            "BANKING77-OOS": 166,
+            "HWU64": 120,
+            "SNIPS": 55,
+            "plus": 48
+          },
+          "pass_empirical": false,
+          "violations": 2
+        }
+      },
+      "0.02": {
+        "fast": {
+          "cost": 0,
+          "false": 63,
+          "lost": 29,
+          "max_error": 4,
+          "missed": 345,
+          "missed_source": {
+            "BANKING77-OOS": 146,
+            "HWU64": 108,
+            "SNIPS": 48,
+            "plus": 43
+          },
+          "pass_empirical": false,
+          "violations": 1
+        },
+        "oracle": {
+          "cost": 549,
+          "false": 63,
+          "lost": 29,
+          "max_error": 4,
+          "missed": 75,
+          "missed_source": {
+            "BANKING77-OOS": 29,
+            "HWU64": 26,
+            "SNIPS": 5,
+            "plus": 15
+          },
+          "pass_empirical": false,
+          "violations": 1
+        },
+        "review": {
+          "cost": 549,
+          "false": 112,
+          "lost": 58,
+          "max_error": 10,
+          "missed": 229,
+          "missed_source": {
+            "BANKING77-OOS": 96,
+            "HWU64": 77,
+            "SNIPS": 29,
+            "plus": 27
+          },
+          "pass_empirical": false,
+          "violations": 3
+        }
+      }
+    },
+    "primary": "0.005/review",
+    "test": 5500,
+    "test_index": "4a4e1989a1b38699d2c53773130f8c2ea03091e881ae01f040f0088adafcc50d",
+    "train": 10595,
+    "valid": 3097
+  }
+}

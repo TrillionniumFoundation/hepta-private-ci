@@ -1,0 +1,148 @@
+{
+  "diagnostics": {
+    "exact_explanations": 107,
+    "explanations": 113,
+    "extra_unknown": 151,
+    "extra_unknown_match": 18,
+    "paid_known": 116,
+    "paid_unknown": 433,
+    "valid_known": 2997,
+    "valid_match_any": 2196,
+    "valid_match_correct": 2021,
+    "valid_oos": 100,
+    "valid_oos_match": 7
+  },
+  "policies": [
+    {
+      "goal": false,
+      "known_false": 60,
+      "missed": 666,
+      "policy": "auto",
+      "queries": 0,
+      "unknown_blocked": 334,
+      "violating_counts": {},
+      "violations": 0,
+      "w_loss": 25,
+      "worst": 0.1,
+      "z_loss": 28
+    },
+    {
+      "goal": false,
+      "known_false": 153,
+      "missed": 258,
+      "policy": "r9_z",
+      "queries": 549,
+      "unknown_blocked": 742,
+      "violating_counts": {
+        "calculator": 4,
+        "distance": 6,
+        "how_busy": 6,
+        "income": 4,
+        "order": 4,
+        "restaurant_reviews": 10,
+        "spending_history": 5,
+        "travel_suggestion": 4,
+        "yes": 4
+      },
+      "violations": 9,
+      "w_loss": 60,
+      "worst": 0.3333333333333333,
+      "z_loss": 73
+    },
+    {
+      "goal": false,
+      "known_false": 153,
+      "missed": 259,
+      "policy": "r9_both",
+      "queries": 549,
+      "unknown_blocked": 741,
+      "violating_counts": {
+        "calculator": 4,
+        "distance": 6,
+        "how_busy": 6,
+        "income": 4,
+        "order": 4,
+        "restaurant_reviews": 10,
+        "spending_history": 5,
+        "travel_suggestion": 4,
+        "yes": 4
+      },
+      "violations": 9,
+      "w_loss": 60,
+      "worst": 0.3333333333333333,
+      "z_loss": 73
+    },
+    {
+      "goal": false,
+      "known_false": 144,
+      "missed": 272,
+      "policy": "all150",
+      "queries": 549,
+      "unknown_blocked": 728,
+      "violating_counts": {
+        "distance": 5,
+        "how_busy": 6,
+        "income": 4,
+        "restaurant_reviews": 10,
+        "spending_history": 5,
+        "travel_suggestion": 4,
+        "yes": 4
+      },
+      "violations": 7,
+      "w_loss": 59,
+      "worst": 0.3333333333333333,
+      "z_loss": 71
+    },
+    {
+      "goal": false,
+      "known_false": 68,
+      "missed": 238,
+      "policy": "llm",
+      "queries": 549,
+      "unknown_blocked": 762,
+      "violating_counts": {
+        "restaurant_reviews": 4
+      },
+      "violations": 1,
+      "w_loss": 25,
+      "worst": 0.13333333333333333,
+      "z_loss": 29
+    },
+    {
+      "goal": false,
+      "known_false": 176,
+      "missed": 233,
+      "policy": "reject_all_paid",
+      "queries": 0,
+      "unknown_blocked": 767,
+      "violating_counts": {
+        "calculator": 9,
+        "distance": 8,
+        "how_busy": 6,
+        "income": 4,
+        "order": 6,
+        "restaurant_reviews": 12,
+        "spending_history": 6,
+        "travel_suggestion": 5,
+        "yes": 5
+      },
+      "violations": 9,
+      "w_loss": 75,
+      "worst": 0.4,
+      "z_loss": 91
+    },
+    {
+      "goal": true,
+      "known_false": 60,
+      "missed": 233,
+      "policy": "oracle",
+      "queries": 549,
+      "unknown_blocked": 767,
+      "violating_counts": {},
+      "violations": 0,
+      "w_loss": 25,
+      "worst": 0.1,
+      "z_loss": 28
+    }
+  ]
+}
