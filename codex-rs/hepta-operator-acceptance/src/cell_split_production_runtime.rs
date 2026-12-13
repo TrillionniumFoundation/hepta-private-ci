@@ -88,7 +88,7 @@ impl ProductionTargetHostRuntime {
             ("parent-generation", config.parent_generation != 0),
             (
                 "child-generation-fence",
-                config.child_generation == config.parent_generation.saturating_add(1),
+                config.parent_generation.checked_add(1) == Some(config.child_generation),
             ),
             (
                 "parent-artifact-digest",
