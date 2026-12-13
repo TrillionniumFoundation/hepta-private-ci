@@ -129,6 +129,10 @@ async fn paged_history_keeps_one_verified_snapshot() {
         .await
         .expect("first verified page");
     assert_eq!(first.run, TaskFlowEventRun::from(&projection));
+    assert!(first.run.matches_verified_snapshot(&projection));
+    let mut different_lease = projection.clone();
+    different_lease.lease_expires_at_ms = Some(1);
+    assert!(!first.run.matches_verified_snapshot(&different_lease));
     assert_eq!(first.events.len(), 256);
     assert!(first.next_cursor.is_some());
     let second = store

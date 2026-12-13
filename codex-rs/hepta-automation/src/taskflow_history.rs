@@ -73,14 +73,20 @@ pub struct TaskFlowEventRun {
     pub current_node: String,
     pub state_digest: Sha256Digest,
     #[serde(skip_serializing)]
-    wait_token: Option<String>,
+    verified_run: TaskFlowRun,
 }
 
 impl TaskFlowEventRun {
     /// Compare the wait identity replayed by an owner without giving the
     /// observer a token it can pass back to an effect or writer API.
     pub fn matches_wait_token(&self, replayed: Option<&str>) -> bool {
-        self.wait_token.as_deref() == replayed
+        self.verified_run.wait_token.as_deref() == replayed
+    }
+
+    /// Match the exact run originally returned by an owner operation, without
+    /// exposing its lease fields through this read-only view.
+    pub fn matches_verified_snapshot(&self, expected: &TaskFlowRun) -> bool {
+        &self.verified_run == expected
     }
 }
 
@@ -108,7 +114,7 @@ impl From<&TaskFlowRun> for TaskFlowEventRun {
             revision: run.revision,
             current_node: run.current_node.clone(),
             state_digest: run.state_digest.clone(),
-            wait_token: run.wait_token.clone(),
+            verified_run: run.clone(),
         }
     }
 }
