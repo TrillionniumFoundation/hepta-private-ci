@@ -788,7 +788,17 @@ impl CodexThread {
         request: TurnInputRequest,
         mode: TurnInputMode,
     ) -> CodexResult<TurnInputSubmission> {
-        if !matches!(mode, TurnInputMode::Steer { .. }) {
+        if matches!(&mode, TurnInputMode::StartIfIdle) {
+            if let Some(reason) = self
+                .session
+                .services
+                .agent_control
+                .check_execution_capacity_for_turn_start(self)
+                .await?
+            {
+                return Ok(TurnInputSubmission::NotSubmitted { reason });
+            }
+        } else if !matches!(mode, TurnInputMode::Steer { .. }) {
             self.session
                 .services
                 .agent_control
