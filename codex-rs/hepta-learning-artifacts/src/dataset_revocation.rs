@@ -20,8 +20,9 @@ use crate::limits::MAX_DURABLE_ARTIFACT_RECORDS;
 const MAX_DIRECT_TARGETS: usize = 256;
 
 /// A host-authenticated notice delivered to the artifact owner. The host must
-/// establish that dataset_digest is the EXACT manifest support_digest, not an
-/// inferred relationship, and verify source notice, scope and evaluator identity.
+/// verify the source notice, scope, evaluator identity and the dataset relationship
+/// required by the preparation API. The legacy helper requires an exact support
+/// digest; the publisher's owner API reads the persisted V2 commitment preimage.
 /// Operation identity is scoped by dataset; these fields are not credentials.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct DatasetRevocationRequest {
@@ -98,14 +99,7 @@ pub fn prepare_dataset_revocation(
     if registry.records().len() > MAX_DURABLE_ARTIFACT_RECORDS {
         return Err(DatasetRevocationError::Capacity);
     }
-    let before_head = registry
-        .records()
-        .last()
-        .map_or(Digest32::ZERO, |r| r.chain_digest);
-    if before_head != expected_head {
-        return Err(DatasetRevocationError::StaleSnapshot);
-    }
-    let mut targets: Vec<StableId> = registry
+    let targets = registry
         .records()
         .iter()
         .filter_map(|record| match &record.event {
@@ -115,6 +109,30 @@ pub fn prepare_dataset_revocation(
             ArtifactEvent::Quarantine(_) | ArtifactEvent::Revoke(_) => None,
         })
         .collect();
+    prepare_dataset_revocation_for_targets(registry, expected_head, request, targets)
+}
+
+/// Targets are supplied only by the exact-support helper or the owner's verified
+/// V2 provenance reader. This is not an externally supplied target-list API.
+pub(crate) fn prepare_dataset_revocation_for_targets(
+    registry: &ArtifactRegistry,
+    expected_head: Digest32,
+    request: &DatasetRevocationRequest,
+    mut targets: Vec<StableId>,
+) -> Result<PreparedDatasetRevocation, DatasetRevocationError> {
+    if request.dataset_digest.is_zero() || request.source_revocation_digest.is_zero() {
+        return Err(DatasetRevocationError::EmptyDigest);
+    }
+    if registry.records().len() > MAX_DURABLE_ARTIFACT_RECORDS {
+        return Err(DatasetRevocationError::Capacity);
+    }
+    let before_head = registry
+        .records()
+        .last()
+        .map_or(Digest32::ZERO, |r| r.chain_digest);
+    if before_head != expected_head {
+        return Err(DatasetRevocationError::StaleSnapshot);
+    }
     targets.sort();
     if targets.is_empty() {
         return Err(DatasetRevocationError::NoMatchingArtifacts);

@@ -19,9 +19,9 @@ use crate::ArtifactKind;
 use crate::limits::MAX_DURABLE_ARTIFACT_RECORDS;
 
 const MAX_ARTIFACT_BYTES: u64 = 64 * 1024 * 1024;
-const MAX_DATASET_INPUTS: usize = 64;
-const MAX_LINEAGE_DIGESTS: usize = 1_024;
-const MAX_PREDECESSORS: usize = 64;
+pub(crate) const MAX_DATASET_INPUTS: usize = 64;
+pub(crate) const MAX_LINEAGE_DIGESTS: usize = 1_024;
+pub(crate) const MAX_PREDECESSORS: usize = 64;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum ProvenanceModeV1 {
@@ -645,6 +645,12 @@ impl StdError for ArtifactClosureError {}
 fn digest_manifest(
     manifest: &LearningArtifactManifestV2,
 ) -> Result<Digest32, ArtifactClosureError> {
+    Ok(Digest32::of_bytes(&canonical_manifest_bytes(manifest)?))
+}
+
+pub(crate) fn canonical_manifest_bytes(
+    manifest: &LearningArtifactManifestV2,
+) -> Result<Vec<u8>, ArtifactClosureError> {
     let mut bytes = b"hepta.learning-artifacts.manifest.v2".to_vec();
     push_id(&mut bytes, &manifest.artifact_id);
     bytes.push(manifest.kind.tag());
@@ -670,7 +676,7 @@ fn digest_manifest(
     push_id(&mut bytes, &manifest.producer_id);
     bytes.extend_from_slice(&manifest.created_at.to_be_bytes());
     bytes.extend_from_slice(&manifest.expires_at.to_be_bytes());
-    Ok(Digest32::of_bytes(&bytes))
+    Ok(bytes)
 }
 
 fn validate_withdrawal_notice(

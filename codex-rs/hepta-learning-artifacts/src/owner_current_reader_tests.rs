@@ -18,7 +18,7 @@ use crate::test_support::FixtureError;
 use crate::test_support::FixtureValue;
 use crate::test_support::artifact_test_dir;
 
-fn publish_next(
+pub(super) fn publish_next(
     owner: &LearningArtifactOwnerHost,
     withdrawals: &DatasetWithdrawalRegistry,
     registry: &mut ArtifactRegistry,
