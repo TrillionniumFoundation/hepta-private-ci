@@ -63,6 +63,7 @@ mod native_memory_tick_binding;
 mod native_memory_tick_owner;
 mod native_memory_types;
 mod neuron_runtime;
+mod neuron_selected_artifact;
 #[cfg(feature = "frozen-credit-preview")]
 mod objective_frozen_credit;
 mod objective_input_replay;
@@ -324,6 +325,10 @@ pub use native_memory_types::NativeMemoryExecutionV1;
 pub use native_memory_types::NativeMemoryModelConfigV1;
 pub use native_memory_types::NativeMemoryPinsV1;
 pub use neuron_runtime::AgentdNeuronOwner;
+pub use neuron_selected_artifact::NeuronCandidateModelArtifactErrorV1;
+pub use neuron_selected_artifact::NeuronCandidateModelArtifactV1;
+pub use neuron_selected_artifact::NeuronModelArtifactOwnerContextV1;
+pub use neuron_selected_artifact::NeuronSelectedModelDescriptorV1;
 pub use objective_input_replay::AgentdObjectiveReplayInputV1;
 pub use objective_input_replay::AgentdStoredObjectiveInputV1;
 pub use objective_input_replay::ObjectiveInputReplayErrorV1;
