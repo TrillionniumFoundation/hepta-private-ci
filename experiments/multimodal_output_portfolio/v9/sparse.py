@@ -87,17 +87,28 @@ def decode(model,obs,j):
     return np.rint(np.clip(val,0.,1.)*255)/255
 
 
-def infer(model, event, words, audio, video, native):
+def infer(model, event, words, audio, video, native, reader=visible, engine=None):
     first,critic,weights = model
     assert audio.shape[1:]==(20,40) and video.shape[1:]==(5,10,10)
     calls = np.zeros((3,4),int)
     scores, paths, replies, final, digests = [], [], 0, [], []
+    fallbacks = 0
+    def choose(wire, values):
+        nonlocal fallbacks
+        if engine is None:
+            return wire.choose(values)
+        from hia_choice import select
+        enabled = sum(wire.counts)<2
+        pairs = [(x,0.) if enabled else None for x in values[1:]]
+        winner,fallback = select(engine,wire,values[0],pairs)
+        fallbacks += int(fallback)
+        return winner
     start = time.perf_counter()
     with subprocess.Popen([native],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as proc:
         for i,word in enumerate(words):
             def read(t):
                 k = (1,3,5)[t]
-                return visible([word],audio[i:i+1,:4*k],video[i:i+1,:k],event,t)
+                return reader([word],audio[i:i+1,:4*k],video[i:i+1,:k],event,t)
             def head(t,j):
                 calls[t,j] += 1
                 return decode(weights[t,j],z[t],j)
@@ -107,7 +118,7 @@ def infer(model, event, words, audio, video, native):
             curr = [head(0,j) for j in range(4)]
             init = curr.copy()
             wire = Live(proc,i+1,latents())
-            a = wire.choose([float(j==first) for j in range(5)])
+            a = choose(wire,[float(j==first) for j in range(5)])
             assert a==first
             z.append(read(1))
             curr[a-1] = head(1,a-1)
@@ -116,11 +127,11 @@ def infer(model, event, words, audio, video, native):
             inp = timing.design(z,[init,curr],2,first)
             diff = predict(critic,inp)[0]
             scores.append(diff)
-            b = wire.choose([-1.-max(diff), *(-diff)])
+            b = choose(wire,[-1.-max(diff), *(-diff)])
             assert b
             curr[b-1] = head(2,b-1)
             wire.refined(latents())
-            assert wire.choose([0.]*5)==0
+            assert choose(wire,[0.]*5)==0
             outputs = [encoded(j,r[0]) for j,r in enumerate(curr)]
             wire.emitted([digest(row) for row in outputs])
             assert wire.remaining==0
@@ -134,7 +145,7 @@ def infer(model, event, words, audio, video, native):
     used = sum(int(calls[t,j])*weights[t,j][2].size for t,j in weights)
     dense = len(words)*sum(len(weights[t,first-1][0])*(4+960+100+600)
                            for t in range(3))
-    return paths,np.asarray(scores),final,dict(calls=calls.tolist(),commands=replies,
+    return paths,np.asarray(scores),final,dict(hia_fallbacks=fallbacks,calls=calls.tolist(),commands=replies,
            linear_decoder_macs=used,all_heads_each_clock_macs=dense,
            elapsed_s=time.perf_counter()-start,transcript=digest("".join(digests).encode()))
 
