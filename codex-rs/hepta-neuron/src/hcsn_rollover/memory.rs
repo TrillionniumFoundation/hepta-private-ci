@@ -2,6 +2,10 @@
 //! normalized quotes in experiments/hcsn_rollover_flow/implicit, separate
 //! from the continuous-time absolute quotes in relay. Each sample advances
 //! the local clock. There is no shared global clock or persistent model.
+mod onset;
+
+pub use onset::Onset;
+
 use super::Error;
 use super::TABLE;
 use super::decode;

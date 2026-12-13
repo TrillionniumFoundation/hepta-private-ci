@@ -51,6 +51,11 @@ fn main() -> Result<(), Box<dyn Error>> {
     {
         return memory(table, Reset::Observer);
     }
+    if let [mode, table] = args.as_slice()
+        && mode == "--onset"
+    {
+        return onset(table);
+    }
     if args == ["--relay"] {
         return relay();
     }
@@ -194,6 +199,35 @@ fn memory(table: &str, policy: Reset) -> Result<(), Box<dyn Error>> {
         ] {
             output.extend_from_slice(&x.to_le_bytes());
         }
+    }
+    std::io::stdout().lock().write_all(&output)?;
+    Ok(())
+}
+fn onset(table: &str) -> Result<(), Box<dyn Error>> {
+    use codex_hepta_neuron::hcsn_rollover::memory::Calibration;
+    use codex_hepta_neuron::hcsn_rollover::memory::Onset;
+
+    let cells = Calibration::load(&std::fs::read(table)?)?;
+    let mut buf = Vec::new();
+    const LIMIT: u64 = 8 + 8192 * 4096;
+    std::io::stdin().take(LIMIT + 1).read_to_end(&mut buf)?;
+    if buf.len() < 8200 || buf.len() as u64 > LIMIT || !(buf.len() - 8).is_multiple_of(8192) {
+        return Err("expected one scale and up to 4096 chains of 1024 contributions".into());
+    }
+    let scale = f64::from_le_bytes(buf[..8].try_into()?);
+    let sender = Onset::new(&cells, scale)?;
+    let receiver = Onset::new(&cells, scale)?;
+    let mut output = Vec::new();
+    for row in buf[8..].chunks_exact(8192) {
+        let mut score = 0.0;
+        let mut peak = 0.0_f64;
+        for data in row.chunks_exact(8) {
+            let input = score + f64::from_le_bytes(data.try_into()?);
+            score = receiver.decode(sender.encode(input)?)?;
+            peak = peak.max((score - input).abs() * scale);
+        }
+        output.extend_from_slice(&score.to_le_bytes());
+        output.extend_from_slice(&peak.to_le_bytes());
     }
     std::io::stdout().lock().write_all(&output)?;
     Ok(())

@@ -59,6 +59,9 @@ def main():
     run(*py, "-m", "graded.scores")
     run(*py, "-m", "distributed.fit")
     run(*py, "-m", "distributed.compare")
+    for name in ("distributed.mixed", "distributed.entropy", "onset.causal", "onset.margin",
+                 "onset.deep", "onset.native"):
+        run(*py, "-m", name)
     run(*py, "-m", "solve.verify")
     run(*py, "-m", "entropy.check")
     for name in ("sequence.check","sequence.transfer","sequence.quote_check","sequence.size_check",
@@ -80,6 +83,12 @@ def main():
     if opt.proof:
         run(*py,"exit/check.py")
         run(*py,"-m","distributed.smoke")
+        run(*py,"-m","distributed.entropy","--certificate")
+        run(*py,"-m","distributed.mixed","--smoke")
+        run(*py,"-m","distributed.convex",*([str(opt.data.resolve())] if opt.data else []))
+        run(*py,"-m","onset.protocol")
+        run(*py,"-m","onset.single",*([str(opt.data.resolve())] if opt.data else []))
+        run(*py,"-m","onset.deep","--probe")
         run(*py,"-m","distributed.slope")
         run(*py,"-m","distributed.tight",*([str(opt.data.resolve())] if opt.data else []))
         run(*py,"-m","implicit.check")
@@ -136,6 +145,8 @@ def main():
                 run(*py,"-m","write.cascade",data)
                 run(*py,"-m","graded.scores",data)
                 run(*py,"-m","distributed.compare",data)
+                for name in ("onset.causal", "onset.margin", "onset.deep", "distributed.mixed"):
+                    run(*py,"-m",name,data)
                 run(*py,"-m","distributed.fit",data)
                 run(*py,"-m","distributed.fit",data,"--stable")
                 with (out/"reaudit.csv").open() as f:
@@ -145,6 +156,7 @@ def main():
                 assert all(not int(r["passed"]) or r["first_hit"]==r["solves"] for r in records)
             assert run(*py,"-m","write.lift",data,capture=True)==(ROOT/"write/results.csv").read_bytes()
         if opt.runtime:
+            run(*py,"-m","onset.native",data,str(opt.runtime.resolve()))
             run(*py,"-m","runtime.memory",data,str(opt.runtime.resolve()))
             run(*py,"-m","runtime.memory",data,str(opt.runtime.resolve()),"--fast")
             relay=json.loads(run(*py, "-m", "runtime.relay", str(opt.runtime.resolve()), capture=True))

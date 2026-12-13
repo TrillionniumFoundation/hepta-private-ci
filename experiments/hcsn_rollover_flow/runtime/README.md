@@ -37,6 +37,7 @@ OPENBLAS_NUM_THREADS=1 python -B -m runtime.memory "$R10" ../../codex-rs/target/
 示例 `--memory TABLE` 从标准输入顺序读最多 65,536 条记录，每条为小端 f64 写入命令与一字节无符号读数间隔，返回五个小端 f64，依次为二次观测、接收驱动及两个偏导。整个输入流共用一个槽。九类异常输入均拒绝且不输出部分结果。
 
 [重放](memory.py)采用 $L=65,536$ 档，无外加噪声。依次把每个样本的每个类别强度写入同一个槽。再把第一站全部连续驱动按同样次序送到另一个槽。每站的 23,442 次写入包含 3,763 次低转高、3,764 次高转低，未直接清零状态。两站合计更新 39,335,674 步，逐次对比训练源码的标量 C++ 求值，最大报价差为零。Python 独立复核接收驱动和偏导。[3,847 个判决](memory.json)在两站均未改变。C++ 与 Rust 一致仅是本机抽查，使用者仍需满足误差与时序假设。每次写读占 837 至 841 次更新，不适合把这里的结果解释为已经优于数字存储。
+
 ## 使用相邻快读数加速同一槽的覆写
 
 上面的默认接口不变。可显式调用 `Slot::replace_with(drive, Reset::Observer)` 或示例的 `--fast-memory`。一个保持步后，每次由相邻快状态与上一条命令估计慢状态，按[快速控制器](../reset/README.md)选目标与实际驱动。共 120 个清除步，写一次，再保持 102 步。外部仍按 34 至 38 步的间隔读两次，合计每次写读 258 至 262 步。前向模拟自然持有两个状态，控制器没有直接取慢状态作为输入。
@@ -48,4 +49,14 @@ OPENBLAS_NUM_THREADS=1 python -B -m runtime.memory "$R10" ../../codex-rs/target/
 ```bash
 OPENBLAS_NUM_THREADS=1 python -B -m runtime.memory "$R10" ../../codex-rs/target/release/examples/hcsn_rollover --fast
 python -B -m runtime.timing ../../codex-rs/target/release/examples/hcsn_rollover
+```
+
+## 五字节传分数
+
+[Onset 接口](../../../codex-rs/hepta-neuron/src/hcsn_rollover/memory/onset.rs)在同一份标定上创建独立的发送与接收端。`encode` 产生 5 字节，首字节高四位表示正路、低四位表示负路，码为对第一拍归一化报价乘 $-60$ 后取最近整数。余下四个字节为小端无符号整数，均匀覆盖纠错单元报价 $[-.04,.04]$。接收方 `decode` 只读这个包，另需共同配置同一标定和正尺度。调用方负责代际、顺序和包完整性。这个协议每站使用精确静息启动，不复用已经激活的槽。
+
+示例 `--onset TABLE` 的标准输入先写入一个小端 f64 尺度，再以 1024 个小端 f64 为一组传入各站增量，最多 4096 组。示例内部逐站收发包。每组返回末端分数和单站最大驱动偏差两个小端 f64。[复核](../onset/native.py)覆盖表摘要错误、错误长度、非有限值、非法尺度和越域驱动共 12 组拒收，错误批次无输出。另有 23,442 条千站链，见[步骤和边界](../onset/README.md)。本次 `just test -p codex-hepta-neuron` 共 304 项通过。
+
+```bash
+python -B -m onset.native "$R10" ../../codex-rs/target/release/examples/hcsn_rollover
 ```
