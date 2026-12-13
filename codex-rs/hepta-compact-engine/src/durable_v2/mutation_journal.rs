@@ -390,5 +390,18 @@ fn conflict(message: &str) -> DurableCompactionError {
 }
 
 #[cfg(test)]
+pub(super) async fn schema_state_for_test(
+    connection: &mut SqliteConnection,
+) -> Result<&'static str, DurableCompactionError> {
+    Ok(match schema_objects::inspect(connection).await?.state {
+        schema_objects::SchemaState::Empty => "Empty",
+        schema_objects::SchemaState::JournalOnly => "JournalOnly",
+        schema_objects::SchemaState::OriginalActive => "OriginalActive",
+        schema_objects::SchemaState::Enforced => "Enforced",
+        schema_objects::SchemaState::EnforcedWithArchive => "EnforcedWithArchive",
+    })
+}
+
+#[cfg(test)]
 #[path = "mutation_journal_schema_tests.rs"]
 mod tests;

@@ -28,6 +28,8 @@ use codex_hepta_types::Digest32;
 
 const MAX_RECOVERY_BATCH: u32 = 1_000;
 
+type SchemaObject = (String, String, String);
+
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
 pub struct CompactionAdmissionReconciliationSummaryV1 {
     pub inspected: u64,
@@ -124,7 +126,13 @@ pub(super) async fn migrate(
     let expected_objects = schema_objects(&mut expected).await?;
     expected.close().await.map_err(sql_error)?;
     expected_pool.close().await;
-    if schema_objects(transaction).await? != expected_objects {
+    // Only these three complete producer representations are supported: all
+    // embedded LF, all embedded CRLF, or the original Rust-literal LF recovery
+    // objects followed by CRLF embedded scan objects. Canonicalize the immutable
+    // reference only; actual database SQL remains an exact, unmodified vector.
+    let known = known_schema_representations(expected_objects);
+    let actual = schema_objects(transaction).await?;
+    if !known.iter().any(|expected| actual == *expected) {
         return Err(corrupt("unknown admission recovery or scan schema"));
     }
 
@@ -163,6 +171,37 @@ pub(super) async fn migrate(
         ));
     }
     Ok(())
+}
+
+fn known_schema_representations(
+    embedded: Vec<SchemaObject>,
+) -> [Vec<SchemaObject>; 3] {
+    let lf: Vec<_> = embedded
+        .into_iter()
+        .map(|(kind, name, sql)| (kind, name, sql.replace("\r\n", "\n")))
+        .collect();
+    let crlf = lf
+        .iter()
+        .map(|(kind, name, sql)| (kind.clone(), name.clone(), sql.replace('\n', "\r\n")))
+        .collect();
+    let legacy_lf_scan_crlf = lf
+        .iter()
+        .map(|(kind, name, sql)| {
+            let sql = if matches!(
+                name.as_str(),
+                "compaction_admission_recovery_v3"
+                    | "compaction_admission_recovery_state_v3"
+                    | "compaction_admission_recovery_identity_v3"
+                    | "compaction_admission_recovery_no_delete_v3"
+            ) {
+                sql.clone()
+            } else {
+                sql.replace('\n', "\r\n")
+            };
+            (kind.clone(), name.clone(), sql)
+        })
+        .collect();
+    [lf, crlf, legacy_lf_scan_crlf]
 }
 
 #[derive(Clone, Copy)]

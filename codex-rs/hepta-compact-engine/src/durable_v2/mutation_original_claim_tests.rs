@@ -2,7 +2,7 @@
 //! database. No current guard is removed to manufacture the accepted input.
 
 use super::*;
-use crate::durable_v2::mutation_schema_objects;
+use crate::durable_v2::mutation_journal::schema_state_for_test;
 
 // Verbatim original RecoveryStore literal, including the four admission-recovery
 // objects that the real original opener creates before/after its claim group.
@@ -236,11 +236,10 @@ async fn original_single_claim_guard_migrates_through_public_open_without_rewrit
     assert_eq!(current_claim_guards(&original.pool).await.len(), 1);
     let mut connection = original.pool.acquire().await.expect("inspect original input");
     assert_eq!(
-        mutation_schema_objects::inspect(&mut connection)
+        schema_state_for_test(&mut connection)
             .await
-            .expect("complete original mutation and claim definitions")
-            .state,
-        mutation_schema_objects::SchemaState::OriginalActive,
+            .expect("complete original mutation and claim definitions"),
+        "OriginalActive",
     );
     drop(connection);
 
@@ -269,11 +268,10 @@ async fn original_single_claim_guard_migrates_through_public_open_without_rewrit
     assert_eq!(protocol, 3);
     let mut connection = original.pool.acquire().await.expect("inspect migrated state");
     assert_eq!(
-        mutation_schema_objects::inspect(&mut connection)
+        schema_state_for_test(&mut connection)
             .await
-            .expect("complete current guards and original immutable archive")
-            .state,
-        mutation_schema_objects::SchemaState::EnforcedWithArchive,
+            .expect("complete current guards and original immutable archive"),
+        "EnforcedWithArchive",
     );
     drop(connection);
     reopened
