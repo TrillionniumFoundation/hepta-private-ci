@@ -43,7 +43,7 @@ rustc --edition=2024 -Dwarnings --test "$src/output_bellman.rs" -o "$work/tests"
 "$work/tests"
 rustc --edition=2024 -Dwarnings -O "$exp/output_bellman_cli.rs" -o "$work/solver"
 python3 "$exp/verify_output_precision.py" "$work/solver"
-just test --locked -p codex-hepta-ndu
+(cd codex-rs && just test --locked -p codex-hepta-ndu)
 ```
 
 以 Rust 1.96.0 在 `03d4c78009b7bf05cb228671362ca09264eb29a2` 加本次原生改动验证。10 个独立求解器测试通过，整个 NDU 包 162 项通过，0 项跳过。高精度 Decimal 对照覆盖 576 个二点条件分布，最大绝对误差除以该例最大绝对结果为 \(2.22\times10^{-16}\)。这些数值衡量求解器在指定模型上的行为，生成质量需要独立评估。
