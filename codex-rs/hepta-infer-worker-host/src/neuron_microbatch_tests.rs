@@ -273,17 +273,20 @@ fn native_batch_authority_claims_exact_ndu_and_prevents_unauthorized_backend_use
     let root = tempfile::tempdir().expect("authority directory");
     let fixture = Fixture::new();
     let signing = SigningKey::from_bytes(&[12_u8; 32]);
-    let authority = FinalUseAuthority::open_state_dir(
-        &root.path().join("authority"),
-        "neuron.batch.issuer".to_owned(),
-        signing.verifying_key().to_bytes(),
-        FinalUseRevocations {
-            authority_epoch: 1,
-            revision: 1,
-            revoked_grant_ids: BTreeSet::new(),
-        },
-    )
-    .expect("trusted verifier");
+    let open_authority = || {
+        FinalUseAuthority::open_state_dir(
+            &root.path().join("authority"),
+            "neuron.batch.issuer".to_owned(),
+            signing.verifying_key().to_bytes(),
+            FinalUseRevocations {
+                authority_epoch: 1,
+                revision: 1,
+                revoked_grant_ids: BTreeSet::new(),
+            },
+        )
+        .expect("trusted verifier")
+    };
+    let authority = open_authority();
     let now = u64::try_from(
         SystemTime::now()
             .duration_since(UNIX_EPOCH)
@@ -375,6 +378,32 @@ fn native_batch_authority_claims_exact_ndu_and_prevents_unauthorized_backend_use
             .is_err()
     );
     assert_eq!(backend.batch_invocations, 1);
+
+    // Reopen both durable owners after the successful physical dispatch. The
+    // authority must retain the consumed claim independently of the Worker WAL.
+    drop(owner);
+    drop(authority);
+    let authority = open_authority();
+    assert_eq!(
+        authority
+            .claim(&signed, &plan.final_use_binding())
+            .unwrap_err(),
+        codex_hepta_contracts::FinalUseError::AlreadyClaimed
+    );
+    let mut reopened = make_authorized_worker(&fixture, &authority);
+    let mut after_restart_backend = ReferenceNeuronBatchBackendV1::default();
+    assert!(matches!(
+        reopened.run_authorized(
+            now,
+            &plan,
+            &signed,
+            &mut after_restart_backend,
+            NeuronHostResourceSampleV1::default(),
+        ),
+        Err(NeuronMicrobatchErrorV1::PlanReplayed)
+    ));
+    assert_eq!(after_restart_backend.batch_invocations, 0);
+    assert_eq!(reopened.metrics.recorded_sequence(), 2);
 }
 
 #[test]
