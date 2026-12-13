@@ -8,6 +8,7 @@
 
 mod bounded;
 mod canonical_digest;
+mod cell_role;
 mod digest;
 mod execution_contract;
 mod fixed;
@@ -31,6 +32,14 @@ pub use canonical_digest::MAX_CANONICAL_DEPTH_V1;
 pub use canonical_digest::canonical_digest_v1;
 pub use canonical_digest::canonical_encode_v1;
 pub use canonical_digest::canonical_validate_v1;
+pub use cell_role::CellCapabilityProfileV1;
+pub use cell_role::CellDefinitionV2;
+pub use cell_role::CellPersistenceClassV1;
+pub use cell_role::CellRoleContractErrorV1;
+pub use cell_role::CellRoleV1;
+pub use cell_role::CellStepReceiptV1;
+pub use cell_role::CellStepStatusV1;
+pub use cell_role::CellUpdateModeV1;
 pub use digest::Digest32;
 pub use digest::Digest32Builder;
 pub use digest::DigestParseError;
