@@ -194,6 +194,7 @@ def codex_rust_crate(
         lib_data_extra = [],
         rustc_flags_extra = [],
         binary_rustc_flags_extra = {},
+        opt_in_binary_features = {},
         rustc_env = {},
         rustc_env_files = [],
         deps_extra = [],
@@ -249,6 +250,9 @@ def codex_rust_crate(
         lib_data_extra: Extra runtime data for the library target.
         binary_rustc_flags_extra: Mapping from binary names to extra rustc
             flags for those binary targets.
+        opt_in_binary_features: Maps a Cargo feature to binaries that require it.
+            Each group uses a private feature-enabled library and is excluded
+            from the default Bazel build and integration-test runfiles.
         rustc_env: Extra rustc_env entries to merge with defaults.
         rustc_env_files: Generated compiler environment files for the library target.
         deps_extra: Extra normal deps beyond @crates resolution.
@@ -345,6 +349,7 @@ def codex_rust_crate(
 
         maybe_deps += [name + "-build-script"]
 
+    build_deps = list(maybe_deps)
     if lib_srcs:
         lib_rule = rust_proc_macro if proc_macro else rust_library
         lib_rule(
@@ -438,20 +443,50 @@ def codex_rust_crate(
 
         maybe_deps += [name]
 
+    opt_in_binaries = {}
+    for feature, members in opt_in_binary_features.items():
+        if not lib_srcs or proc_macro:
+            fail("opt_in_binary_features requires an ordinary Rust library")
+        features = crate_features + [feature]
+        library = name + "-" + feature + "-lib"
+        for binary in members:
+            if binary not in binaries or binary in opt_in_binaries:
+                fail("unknown or duplicate opt-in binary: " + binary)
+            opt_in_binaries[binary] = (features, build_deps + [library])
+        rust_library(
+            name = library,
+            crate_name = crate_name,
+            crate_features = features,
+            aliases = crate_aliases(crate_data, RESOLVED_PLATFORMS),
+            deps = all_crate_deps() + build_deps + deps_extra,
+            compile_data = compile_data,
+            data = lib_data_extra,
+            srcs = lib_srcs,
+            edition = crate_edition,
+            rustc_flags = rustc_flags_extra,
+            rustc_env = rustc_env,
+            rustc_env_files = rustc_env_files,
+            tags = ["manual"],
+            visibility = ["//visibility:private"],
+        )
+
     sanitized_binaries = []
     cargo_env = {}
     cargo_env_runfiles = {}
     for binary, main in binaries.items():
-        #binary = binary.replace("-", "_")
-        sanitized_binaries.append(binary)
-        cargo_env_runfiles[":" + binary] = "CARGO_BIN_EXE_" + binary
-        cargo_env["CARGO_BIN_EXE_" + binary] = "$(rlocationpath :%s)" % binary
+        features, binary_deps = opt_in_binaries.get(binary, ([], maybe_deps))
+        opt_in_tags = ["manual"] if binary in opt_in_binaries else []
+        if not opt_in_tags:
+            sanitized_binaries.append(binary)
+            cargo_env_runfiles[":" + binary] = "CARGO_BIN_EXE_" + binary
+            cargo_env["CARGO_BIN_EXE_" + binary] = "$(rlocationpath :%s)" % binary
         rust_binary(
             name = binary,
             crate_name = binary.replace("-", "_"),
             crate_root = main,
+            crate_features = features,
             aliases = crate_aliases(crate_data, RESOLVED_PLATFORMS),
-            deps = all_crate_deps() + maybe_deps + deps_extra,
+            deps = all_crate_deps() + binary_deps + deps_extra,
             edition = crate_edition,
             # Keep per-binary Cargo link behavior scoped to the matching
             # generated rust_binary instead of leaking it to sibling binaries.
@@ -465,6 +500,7 @@ def codex_rust_crate(
             },
             srcs = native.glob(["src/**/*.rs"]),
             stamp = 1,
+            tags = opt_in_tags,
             visibility = ["//visibility:public"],
         )
 
@@ -477,7 +513,7 @@ def codex_rust_crate(
         rust_test(
             name = binary_unit_test_binary,
             crate = ":" + binary,
-            crate_features = crate_features,
+            crate_features = features if opt_in_tags else crate_features,
             aliases = crate_aliases(crate_data, RESOLVED_PLATFORMS, normal_dev = True),
             deps = all_crate_deps(normal_dev = True),
             rustc_flags = rustc_flags_extra + WINDOWS_RUSTC_LINK_FLAGS + [
@@ -504,7 +540,7 @@ def codex_rust_crate(
             test_bin = ":" + binary_unit_test_binary,
             workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
             target_compatible_with = binary_test_target_compatible_with,
-            tags = test_tags,
+            tags = test_tags + opt_in_tags,
             **binary_unit_test_kwargs
         )
 
