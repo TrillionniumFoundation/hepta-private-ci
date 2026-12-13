@@ -60,6 +60,11 @@ def alternate(u,pen,iters=48,tol=TOL,accel=False):
                 trial=(1-u.m*floor)*clipped/clipped.sum()+floor
         w,h,next_f,next_gap=write(u,trial,pen)
         calls+=1
+        # Like the SLSQP comparator, stop at the first feasible candidate
+        # with a valid gap bound. Only nonterminal proposals need the safeguard.
+        if next_gap<=tol:
+            yield calls,trial,w,next_f,next_gap
+            return
         next_smooth=next_f+mu*eps**2*np.sum(1/trial)
         if trial is not raw and next_smooth>current-.5*drop:
             trial=raw

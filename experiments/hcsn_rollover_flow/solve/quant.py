@@ -7,15 +7,26 @@ MAX=8*Q
 
 
 def check(x):
-    if np.max(np.abs(x))>MAX:
+    a=np.asarray(x)
+    if a.dtype.kind not in 'iu':
+        raise TypeError("Q24 code must be integral")
+    if np.any(a>MAX) or (a.dtype.kind=='i' and np.any(a < -MAX)):
         raise OverflowError("Q24 range")
-    return x
+    # Widen before arithmetic. Narrow integer arrays would otherwise
+    # overflow before the output range test sees the product.
+    return a.astype(np.int64,copy=False)
 
 
 def encode(x):
     x=np.asarray(x)
-    if not np.all(np.isfinite(x)) or np.max(abs(x))>8:
+    if x.dtype.kind not in 'iuf':
+        raise TypeError("Q24 input must be real")
+    if (not np.all(np.isfinite(x)) or np.any(x>8) or
+            (x.dtype.kind!='u' and np.any(x < -8))):
         raise OverflowError("Q24 range")
+    # Exactly represent all accepted integral and low-precision inputs
+    # before scaling by the power of two.
+    x=x.astype(np.result_type(x.dtype,np.float64),copy=False)
     return check(np.rint(x*Q).astype(np.int64))
 
 
