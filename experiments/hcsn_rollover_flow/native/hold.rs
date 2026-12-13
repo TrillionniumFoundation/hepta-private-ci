@@ -1,7 +1,8 @@
 //! Reference for autonomous double-contact memory in normalized log boundary units.
 //! Stdin is a cubic table followed by initial displacements. No production IO.
 #![forbid(unsafe_code)]
-use std::io::{self, Read};
+use std::io::Read;
+use std::io::{self};
 const GAIN: f64 = 1.62;
 const EPS: f64 = 0.03;
 const GRID: usize = 2048;

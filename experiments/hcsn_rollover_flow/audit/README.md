@@ -1,0 +1,48 @@
+# 仓库审计与实现边界
+
+## 覆盖
+
+锁定于美东 2026 年 12 月 12 日 22:06:31 的远端分支头清单，对应 [main 的 03d4c780](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/03d4c78009b7bf05cb228671362ca09264eb29a2)。上轮基准为 `f4ef9f57`。清单摘要与后缀集合见 [snapshot.json](snapshot.json)，主线按前两级目录统计见 [components.csv](components.csv)。[逐项问题表](issues.csv)延续上轮 B、H、N、R 编号。表中“沿用”只说明本轮未复算该旧命题。
+
+| 层面 | 本轮处理 | 范围限制 |
+|---|---|---|
+| 分支 | 7,237 个名称，按已有工作约定跳过 301 个名称含 hia 的分支，余 6,936 个，含 758 个 HCSN 名称 | 不改动、检出或审查排除分支的独有内容。分支名筛选会漏掉别名 |
+| 目录树 | 6,730 个不同头提交、6,681 个根树、81,033 个不同树，212,262 条不同路径、95,270,107 次分支文件出现 | 审计当前各头快照，不逐历史提交重放。路径重复按对象和树去重 |
+| 主线 | 12,531 条文件路径，含 6,817 条 Rust 源路径。12,311 个不同文件对象逐一重算 Git 对象 ID 和 SHA-256 | 内容完整性、主题扫描和下面各模块的人工查验分开统计 |
+| 支线增量 | 相对旧对象集新增 381 个文件对象，全部复算，另有 85,170 个已有源码与文档候选对象重新读取并核对大小与摘要 | 后缀清单见 JSON。所选主题路径与源后缀集的 12,040 个额外候选全含在这批内 |
+| 合计 | 233,491 个不同文件对象中，97,862 个重新验算，共 1,629,198,294 字节 | 其余 135,629 个与上轮对象 ID 匹配，复用旧清单的大小及 SHA-256，没有重读其 17,833,721,841 字节 |
+
+自动审批拒绝整批下载剩余二进制与归档。这批历史内容可能含浏览记录及设备原始资料。本轮没有继续批量获取它们。未逐行审查所有程序，未构建所有分支。对主线与新增对象做关键词检索，HX、反传、多模态和直接写入各命中 262、149、61、19 个候选。支线重读部分中，HX 类检索命中 5,878 个对象。关键词可重叠，命中只用于定位。主线相对上轮按路径比对仅 `codex-rs/hepta-matrixd/src/runtime/recovery_tests.rs` 不同。
+
+**方法。** 对各分支头读提交中的根树，复算原始 Git 对象头与内容的 SHA-1。以目录前缀、树 ID 为键，把引用同一树的分支位图合并，按层遍历并在子路径传播。叶子按路径与文件对象 ID 合并位图，置位数给出重复出现次数。跳过 gitlink，不跟随符号链接。主线再按原始路径字节排序，以 `Git ID、SHA-256、字节数、路径` 的制表分隔清单核验。[verify.py](verify.py) 可在含基准提交与完整主线对象的克隆中离线重放主线核验。支线为当时的快照统计，未把私有分支清单、二进制或用户输入复制进研究目录。后续引用变化不会自动反映在此处。
+
+## 已有成果与空白
+
+| 位置 | 核对发现 | 对本研究的影响 |
+|---|---|---|
+| [QVI](../../../codex-rs/hepta-neuron/src/hcsn_qvi.rs) | 固定 166 参数、8 个单元、40 个活动格和 8 个年龄格的 CPU 研究推理 | 两个训练检查点在 1,495 条开发输入分别复现，分类差异为零。新双贴合层另有参数格式 |
+| [笔迹相位](../../../codex-rs/hepta-neuron/src/hcsn_pen_phase.rs)和[只读读出](../../../codex-rs/hepta-neuron/src/hcsn_shadow_readout.rs) | HCSNPD01 轨迹输入与七特征影子岭回归是两个接口 | 不可把本次任意宽度读出写入旧格式 |
+| [连续时间计划](../../../codex-rs/hepta-neuron/src/continuous_time.rs) | 左端更新输入并在区间上保持，右端读出。时钟、预测窗口、合约剩余期分别处理 | 接入时应持有快慢状态和前一投影，声明神经时间映射 |
+| [多模态入口](../../../codex-rs/hepta-neuron/src/multimodal_stem.rs) | 最多 32 个 Q24 仿射投影槽，缺模态补零并附掩码 | 本次数据为预提取摘要，仍需训练和校准原始模态前端与跨模态映射 |
+| [权重编辑](../../../codex-rs/hepta-neuron/src/weight_edit.rs)与[信用分配](../../../codex-rs/hepta-neuron/src/plasticity/real_time_credit.rs) | 冻结仿射层的行空间求解和局部时间信用是不同路径 | 固定表征可累加正规方程。改动底层后必须更新上层统计并重测旧任务 |
+| [R22 原生通道](../../../tools/hcsn/native_value_channels_r22_20261102) | 原始正侧定价核和导数在限定区间内可复核 | 支持的回收率与输入范围不含新振荡器。双贴合需要独立表和负侧分支 |
+| [候选](../../../codex-rs/hepta-learning-artifacts/src/hcsn_candidate.rs)、[监督器](../../../codex-rs/hepta-automation/src/hcsn_job.rs)、[读取方](../../../codex-rs/hepta-agentd/src/hcsn_pen_model.rs) | 训练、提交候选、加载与激活有独立责任边界 | 本研究只新增隔离的实验。未接管签名、持久模型或在线推理 |
+| [未知生成器](../../hcsn_unknown_generator_r19_20261101/REPORT_ZH.md)与[独立实现](../../../research/rrsnn_v4/hepta/README.md) | 已有项目覆盖首达、重置、比较和反例，未见稳定跨新规律通过的证据 | 下游分类和局部门的胜负不能推出任意任务迁移 |
+
+**支线对照。** [早期研究状态](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4191cc51137c8ae096bfa5d940199f96b2c7645f/HEPTA_RESEARCH_STATUS.md) 的 24 项预设改进门槛均未通过。[四层研究](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4191cc51137c8ae096bfa5d940199f96b2c7645f/experiments/continuous_spiking_network/REPORT.md) 已有 229 次计划试验、58 次推理测量，报告双通道独有收益未分离，最高 1,601,540 参数的真实长历史任务仍近随机。[连续边界维护](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/59a94df2cc773047d9a0f641347eb200b2567a39/experiments/continuous_boundary_flow/MATH.md) 检验的是已知模型下的有限期任务。以上是对历史研究记录的审阅。
+
+[PR 8336](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8336) 核对时尚未合入，头提交 `c405650b` 有 969 个变更文件。[原支线直接增益写入](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c405650b4e45fee90ad2198a35421283e91b792a/qualification/hcsn_continuous_flow_20261209/math/hx_direct_gain_edit/FINDINGS.zh-CN.md) 已对给定内部目标求控制器与反馈增益，本次补充从训练数据选择目标、反演受迫轨迹及评估下层重写。[该支线参数映射复核](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c405650b4e45fee90ad2198a35421283e91b792a/qualification/hcsn_continuous_flow_20261209/math/hx_admissible_map/POST_EXECUTION_REVIEW.md) 记录过特定参数实体化后边界重构偏差最高 7.910553%。本次固定双贴合工作点及 R22 核验未覆盖该支线所有极端参数。
+
+## 云端资源核对
+
+经 HeptaRuntime 发现 Colab CPU 和 T4 在授权检查报告 `AUTH_KEYRING_LOCKED`。Kaggle CPU 和 T4 就绪检查通过，分别发送离线数字训练复验与 GPU 合成梯度／计时任务。两次均在提交阶段返回 `HTTP_ERROR`，原请求后续检查仍为 `RECONCILIATION_REQUIRED`，提交效果未知，无完成结果或释放回执。未重复提交。不能判断提供方是否接受或计费。本目录本轮训练、时间和误差数据均来自 Linux CPU，未将以前的 GPU 结果混入。
+
+离线重建两份任务源的方式如下，路径从研究目录算起。这里的命令仅写出自包含脚本，不会提交任务。
+
+```bash
+python flow/bundle.py cloud_digits /tmp/hcsn_cpu.py
+python flow/bundle.py gpu_sequence /tmp/hcsn_t4.py
+sha256sum /tmp/hcsn_cpu.py /tmp/hcsn_t4.py
+```
+
+CPU 与 T4 脚本的 SHA-256 分别为 `43a0383218d9078865c6acb602c411796ca0d931d611efc94aa0c8b9d086a6da` 和 `484e33dc5f06ca8ca5856d608998479a825b5d5250b30cd504e8c7511f1d433e`。GPU 脚本需要 PyTorch 和 CUDA，本轮未能在 GPU 上核验。

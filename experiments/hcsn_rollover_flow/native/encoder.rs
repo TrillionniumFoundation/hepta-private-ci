@@ -1,7 +1,9 @@
 //! F64 streaming implementation of the two driven layers in flow/kernel.py.
 //! Input is a versioned research fixture from replay.py. No global model state.
 #![forbid(unsafe_code)]
-use std::io::{self, Read, Write};
+use std::io::Read;
+use std::io::Write;
+use std::io::{self};
 const WIDTH: usize = 24;
 type Frame = [f64; WIDTH];
 struct Layer<'a> {
