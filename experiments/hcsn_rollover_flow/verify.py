@@ -54,19 +54,20 @@ def main():
     run(*py, "-m", "robust.circuits")
     run(*py, "-m", "native.check")
     run(*py, "-m", "solve.verify")
-    run(*py, "-m", "sequence.check")
+    for name in ("sequence.check","sequence.transfer","sequence.quote_check","directgate.check","write.lift"):
+        run(*py, "-m", name)
     assert json.loads(run(*py, "-m", "hx_noise.receiver", capture=True)) == json.loads(
         (ROOT/"hx_noise/receiver.json").read_text())
     for package in ("joint", "sender", "sparse", "softgate"):
         run(*py, "-m", package+".check", *(["--inputs", str(opt.data.resolve())] if opt.data else []))
     if opt.proof:
-        for module in ("validate", "edit", "response", "sensitivity"):
+        for module in ("validate", "edit", "response", "sensitivity", "relay"):
             payload = json.loads(run(*py, "-m", "moving."+module, capture=True))
             assert payload
 
         with tempfile.TemporaryDirectory() as build:
             for folder,stem in (("theory","proof"), ("theory","fast"), ("hx_noise","noise"),
-                                ("hx_noise","separation"), ("moving","domain")):
+                                ("hx_noise","separation"), ("moving","domain"), ("moving","transport")):
                 exe = str(Path(build)/stem)
                 run("g++", "-O3", "-std=c++17", folder+"/"+stem+".cpp", "-lgmpxx", "-lgmp", "-o", exe)
                 assert run(exe, capture=True) == (ROOT/folder/(stem+".jsonl")).read_bytes()
@@ -92,7 +93,11 @@ def main():
                 assert len(records)==45
                 assert sum(int(r["passed"]) for r in records)==40
                 assert all(not int(r["passed"]) or r["first_hit"]==r["solves"] for r in records)
+            assert run(*py,"-m","write.lift",data,capture=True)==(ROOT/"write/results.csv").read_bytes()
         if opt.runtime:
+            relay=json.loads(run(*py, "-m", "runtime.relay", str(opt.runtime.resolve()), capture=True))
+            assert relay["pairs"]==28679 and relay["oscillator_pairs"]==24582
+
             actual=json.loads(run(*py, "-m", "runtime.replay", data, str(opt.runtime.resolve()), capture=True))
             expected=json.loads((ROOT/"runtime/replay.json").read_text())
             assert actual.keys()==expected.keys()
