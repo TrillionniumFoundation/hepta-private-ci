@@ -336,6 +336,61 @@
       "sourceSemantics": "The actual response requires the runner/provider pair and the existing serving-profile host predicate. Missing or legacy Production host does not advertise; explicit Development/Test compatibility remains. This is configuration readiness, not current request admission.",
       "sourcePathExists": true,
       "sourceBlob": "afba19c6cb215bade164358cd850c9be7bb21716"
+    },
+    {
+      "operation": "retrieval_context_provider",
+      "designOperation": "retrieval_context_provider",
+      "nativeSymbol": "pub struct ProductMemoryRetrievalContextV1",
+      "sourcePath": "codex-rs/hepta-agentd/src/cognitive_retrieval_provider.rs",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_provider_tests.rs",
+          "kind": "normal_native_source_fixture",
+          "command": "just test --locked -p codex-hepta-agentd --lib"
+        }
+      ],
+      "state": "source_implemented_explicit_host_adapter_not_ambiently_activated",
+      "authority": "none",
+      "sourcePathExists": true,
+      "buildTarget": "codex-hepta-agentd",
+      "sourceSemantics": "Host-managed typed snapshot and local revision CAS around an explicitly supplied authoritative current-context delegate. The delegate runs outside the local lock; use then rechecks exact context/generation, revision/digest, and the original lease interval. Snapshot export writes no file and does not authenticate recovery or establish independent rollback protection.",
+      "sourceBlob": "667642d6c4936eb61de17878d80e072004d2b854"
+    },
+    {
+      "operation": "cognitive_retrieval_profile_selection",
+      "designOperation": "cognitive_retrieval_profile_selection",
+      "nativeSymbol": "pub enum CognitiveRetrievalMode",
+      "sourcePath": "codex-rs/hepta-agentd/src/config.rs",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [
+        {
+          "role": "delegated_callee",
+          "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+          "symbol": "read_with_retrieval_context_and_learning",
+          "buildTarget": "codex-hepta-agentd",
+          "ownerModule": "runtime.agentd"
+        }
+      ],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-agentd/src/config_tests.rs",
+          "kind": "normal_native_source_fixture",
+          "command": "just test --locked -p codex-hepta-agentd --lib"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_context_modes_tests.rs",
+          "kind": "real_learning_writer_fixture",
+          "command": "just test --locked -p codex-hepta-agentd --lib"
+        }
+      ],
+      "state": "source_implemented_startup_profile_with_explicit_context_dependency",
+      "authority": "none",
+      "sourcePathExists": true,
+      "buildTarget": "codex-hepta-agentd",
+      "sourceSemantics": "Write-once compatibility, shadow, deterministic canary, and required profiles preserve existing authentication and owner final-use checks. Observation-only delivery keeps compatibility ordering and optional ranker, while the sole LedgerWriter records empty HNMF delivered candidates, false exposure, and no HNMF publication/downstream-policy digest. This source mapping is not a platform-execution, rollout, or efficacy claim.",
+      "sourceBlob": "87e95cdb479d104893aa43a0d0f7d83355f03aac"
     }
   ],
   "repositoryControlledGaps": [
