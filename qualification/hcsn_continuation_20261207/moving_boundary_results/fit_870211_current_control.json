@@ -1,0 +1,238 @@
+{
+  "status": "complete",
+  "arm": "current_control",
+  "seed": 870211,
+  "trained_steps": 80,
+  "joint_trainable_scalars": 161,
+  "frozen_updated_scalars": 13,
+  "base_stored_state_scalars": 116,
+  "base_state_degrees_of_freedom": 112,
+  "selected_epoch": 80,
+  "selected_validation_mse": 0.15796072703118363,
+  "frozen_ridge_index": 0,
+  "frozen_ridge": 0.0,
+  "frozen_grid_validation_mse": [
+    0.0028510713497840925,
+    0.0028514852386342738,
+    0.002892602009510247,
+    0.005738234037593677,
+    0.032382945427317296,
+    0.14355699281142512,
+    0.1599133029814623,
+    0.2458284735104363
+  ],
+  "frozen_grid_normal_residual": [
+    3.5698331294600934e-13,
+    2.739641062886278e-13,
+    2.284863142231936e-13,
+    2.138282030128227e-13,
+    1.0531128107147542e-13,
+    4.641957391388063e-15,
+    2.8666305440516737e-16,
+    8.890457814381136e-17
+  ],
+  "initial_head_normal_residual": 5.641646004528322e-16,
+  "parameter_delta_l2": {
+    "selected": {
+      "input": 0.6310576049759565,
+      "bias": 0.01162768815042577,
+      "direct": 0.04779665071589929,
+      "boundary": 0.028487673616900987,
+      "level": 0.02004056324819959,
+      "boundary_bias": 0.006913011076696124,
+      "decay_raw": 0.007239194780550574,
+      "initial_boundary": 0.006893653087980472,
+      "readout": 0.021665304148298797,
+      "offset": 0.0009833827650718371
+    },
+    "final": {
+      "input": 0.6310576049759565,
+      "bias": 0.01162768815042577,
+      "direct": 0.04779665071589929,
+      "boundary": 0.028487673616900987,
+      "level": 0.02004056324819959,
+      "boundary_bias": 0.006913011076696124,
+      "decay_raw": 0.007239194780550574,
+      "initial_boundary": 0.006893653087980472,
+      "readout": 0.021665304148298797,
+      "offset": 0.0009833827650718371
+    }
+  },
+  "gradient_norm_max_by_block": {
+    "input": 0.01154923309538153,
+    "bias": 0.027685759861823662,
+    "direct": 0.01107738873527487,
+    "boundary": 0.0037595098956840845,
+    "level": 0.006461138407653734,
+    "boundary_bias": 0.009116285402435115,
+    "decay_raw": 0.0015538657979009747,
+    "initial_boundary": 0.01581210669113305,
+    "readout": 0.08402166204568406,
+    "offset": 0.019400722566911187
+  },
+  "selected_hidden_training_used": true,
+  "mass_error": 1.5543122344752192e-15,
+  "minimum_state": 0.0,
+  "trace": [
+    {
+      "epoch": 0,
+      "train_mse": 0.15340044537774467,
+      "validation_mse": 0.1584974939773412,
+      "head_norm": 1.418244925514551,
+      "hidden_delta_l2": 0.0,
+      "mass_error": 1.1102230246251565e-15,
+      "minimum_state": 0.0,
+      "max_log_boundary_motion": 0.0020167197563184833,
+      "boundary_range": [
+        0.9995978991220212,
+        1.001666857032044
+      ],
+      "max_intercell_level_signal": 0.00021909536567133234,
+      "coordinate_error": 0.0,
+      "events_per_cell": 0.186572498628663
+    },
+    {
+      "epoch": 10,
+      "train_mse": 0.15348577602775393,
+      "validation_mse": 0.15804832780467967,
+      "head_norm": 1.4178765403132798,
+      "hidden_delta_l2": 0.08597329691375531,
+      "mass_error": 1.3322676295501878e-15,
+      "minimum_state": 0.0,
+      "max_log_boundary_motion": 0.002015860644038609,
+      "boundary_range": [
+        0.9995857949502669,
+        1.0016608344721252
+      ],
+      "max_intercell_level_signal": 0.0002276647188245356,
+      "coordinate_error": 0.0,
+      "events_per_cell": 0.18656272947708383
+    },
+    {
+      "epoch": 20,
+      "train_mse": 0.15331449471611502,
+      "validation_mse": 0.15814582362623752,
+      "head_norm": 1.4169570251553267,
+      "hidden_delta_l2": 0.15746373349745907,
+      "mass_error": 9.992007221626409e-16,
+      "minimum_state": 0.0,
+      "max_log_boundary_motion": 0.00201598204298652,
+      "boundary_range": [
+        0.9995879532766349,
+        1.0016586819926487
+      ],
+      "max_intercell_level_signal": 0.00022628188431065327,
+      "coordinate_error": 0.0,
+      "events_per_cell": 0.1865624433692043
+    },
+    {
+      "epoch": 30,
+      "train_mse": 0.15320589310858487,
+      "validation_mse": 0.15821045926312743,
+      "head_norm": 1.4158249206269602,
+      "hidden_delta_l2": 0.23238241160892573,
+      "mass_error": 1.1102230246251565e-15,
+      "minimum_state": 0.0,
+      "max_log_boundary_motion": 0.0020159392307365007,
+      "boundary_range": [
+        0.999586966359971,
+        1.001659088620621
+      ],
+      "max_intercell_level_signal": 0.00022674781105346564,
+      "coordinate_error": 0.0,
+      "events_per_cell": 0.18656264474965725
+    },
+    {
+      "epoch": 40,
+      "train_mse": 0.1531211971553691,
+      "validation_mse": 0.15830540456830955,
+      "head_norm": 1.414693907587077,
+      "hidden_delta_l2": 0.3100853797169277,
+      "mass_error": 1.3322676295501878e-15,
+      "minimum_state": 0.0,
+      "max_log_boundary_motion": 0.002015856296947799,
+      "boundary_range": [
+        0.9995849284290925,
+        1.0016602242201689
+      ],
+      "max_intercell_level_signal": 0.00022787267817459805,
+      "coordinate_error": 0.0,
+      "events_per_cell": 0.18656314888147407
+    },
+    {
+      "epoch": 50,
+      "train_mse": 0.15304745105352222,
+      "validation_mse": 0.15830876463443277,
+      "head_norm": 1.41357482521392,
+      "hidden_delta_l2": 0.3895221507064971,
+      "mass_error": 1.1102230246251565e-15,
+      "minimum_state": 0.0,
+      "max_log_boundary_motion": 0.0020158912806758746,
+      "boundary_range": [
+        0.999584325982889,
+        1.0016598404699333
+      ],
+      "max_intercell_level_signal": 0.00022823897016843278,
+      "coordinate_error": 0.0,
+      "events_per_cell": 0.18656362756543163
+    },
+    {
+      "epoch": 60,
+      "train_mse": 0.15297019925601163,
+      "validation_mse": 0.15819249390470086,
+      "head_norm": 1.4124269258856859,
+      "hidden_delta_l2": 0.4700029552928056,
+      "mass_error": 1.1102230246251565e-15,
+      "minimum_state": 0.0,
+      "max_log_boundary_motion": 0.0020159100889025586,
+      "boundary_range": [
+        0.999583402168877,
+        1.001659693875519
+      ],
+      "max_intercell_level_signal": 0.00022882070630570687,
+      "coordinate_error": 0.0,
+      "events_per_cell": 0.18656425329595241
+    },
+    {
+      "epoch": 70,
+      "train_mse": 0.15289130654046668,
+      "validation_mse": 0.15803501298612416,
+      "head_norm": 1.4112989609032434,
+      "hidden_delta_l2": 0.5515100702809935,
+      "mass_error": 1.1102230246251565e-15,
+      "minimum_state": 0.0,
+      "max_log_boundary_motion": 0.002015899632895918,
+      "boundary_range": [
+        0.9995819651316548,
+        1.0016599558148365
+      ],
+      "max_intercell_level_signal": 0.0002297176217419272,
+      "coordinate_error": 0.0,
+      "events_per_cell": 0.18656501917144638
+    },
+    {
+      "epoch": 80,
+      "train_mse": 0.15281100859886576,
+      "validation_mse": 0.15796072703118363,
+      "head_norm": 1.4102330192211534,
+      "hidden_delta_l2": 0.6340459869669506,
+      "mass_error": 1.1102230246251565e-15,
+      "minimum_state": 0.0,
+      "max_log_boundary_motion": 0.0020159156277367732,
+      "boundary_range": [
+        0.9995807698753157,
+        1.0016598545458257
+      ],
+      "max_intercell_level_signal": 0.00023049661572230613,
+      "coordinate_error": 0.0,
+      "events_per_cell": 0.18656576079828077
+    }
+  ],
+  "feature_seconds": 0.06304907000048843,
+  "ridge_seconds": 0.0008851439997670241,
+  "training_seconds": 6.89314656998431,
+  "validation_seconds": 0.7391845640031534,
+  "whole_candidate_seconds": 7.711544830999628,
+  "artifact": "candidate_870211_current_control.npz",
+  "artifact_sha256": "bfdd9eabad90fd07b7af9443c9f40f64378203ccf7b9a2df3e56bb4633b49aac"
+}

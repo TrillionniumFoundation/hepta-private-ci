@@ -1,0 +1,42 @@
+{
+  "schema": "hcsn.qvi-adjoint-refinement.v1",
+  "seed": 96317,
+  "grids": [
+    {
+      "spacing": 0.05,
+      "ages": 8,
+      "input_repeat": 1
+    },
+    {
+      "spacing": 0.025,
+      "ages": 32,
+      "input_repeat": 4
+    },
+    {
+      "spacing": 0.0125,
+      "ages": 128,
+      "input_repeat": 16
+    },
+    {
+      "spacing": 0.00625,
+      "ages": 512,
+      "input_repeat": 64
+    }
+  ],
+  "physical_horizon": 1.0,
+  "input_blocks": 8,
+  "base_ticks_per_block": 10,
+  "batch": 2,
+  "synthetic_only": true,
+  "task_training": false,
+  "convergence_claim": "Observed finite-grid derivative differences only; no asserted theorem or order gate",
+  "gpu_gates": {
+    "logit_absolute": 2e-06,
+    "parameter_scaled": 2e-05,
+    "input_scaled": 2e-06,
+    "mass": 0.0001,
+    "minimum": -1e-07
+  },
+  "neuron_sha256": "fb9560c4d7d194a40c99e6728cd5a2f4c9161174c3db0b24dc0d76c30d8ac13c",
+  "qualifier_sha256": "7794e9a65e7ff8d62f3b7f6daca856e8fcc664929e86d65c1fe45c881be47103"
+}

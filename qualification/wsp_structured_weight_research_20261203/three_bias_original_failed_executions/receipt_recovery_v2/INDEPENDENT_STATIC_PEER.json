@@ -1,0 +1,76 @@
+{
+  "schema": "hepta.three-bias.exact-restricted-family.static-peer.v1",
+  "reviewer": "/root/wsp_literature",
+  "status": "PASS_STATIC_SOURCE_AND_MATHEMATICS_NO_EXECUTION",
+  "source": {
+    "path": "/tmp/wsp-20a6-root-recovery/three_bias_exact_v1/analyze_once.py",
+    "bytes": 13663,
+    "sha256": "22e50edfc07f98dde21627dcbeedbde7cfb9f4679af3ed7676aab00aa52ed913"
+  },
+  "method": {
+    "path": "/tmp/wsp-20a6-root-recovery/three_bias_exact_v1/METHOD_FOR_REVIEW_ZH.md",
+    "bytes": 3438,
+    "sha256": "61ddcffec65da673ebd51d91813c01fc1c5bec23a856fdffc8f35ed7d2329251"
+  },
+  "scope": {
+    "full_scientific_source_read": true,
+    "all_inlined_execution_scope_read": true,
+    "protocol_file_final_identity_reviewed": false,
+    "reason": "Parent requested source/method static review before its final protocol freeze; source binds the protocol at execution. No input wire parsed or function called in this review.",
+    "algorithm_calls": 0,
+    "model_forward": 0,
+    "DP": 0,
+    "QR": 0,
+    "optimizer_execution": 0,
+    "checkpoint_mutation": 0,
+    "entropy_draws": 0
+  },
+  "findings": [
+    {
+      "id": "COORDINATE_REDUCTION",
+      "status": "PASS",
+      "reason": "Q row49 coordinates48/97/146 are the three stored constant-one biases. All other delta components equal zero, so retaining exactly these incidence coefficients is the exact restricted-family projection, not an approximate removal of constraints. Accepted row must have at most one +1 and one -1, nonzero and distinct; unsupported zero rows fail admission."
+    },
+    {
+      "id": "LOSSLESS_COLLAPSE",
+      "status": "PASS",
+      "reason": "For each ordered pair, replacing every parallel inequality by the greatest exact RHS is equivalent. Every tie source is retained; feasible point is subsequently rechecked against every original projected row including clearance."
+    },
+    {
+      "id": "FARKAS_CYCLES",
+      "status": "PASS",
+      "reason": "delta_a-delta_b>=b is edge b→a. Each simple directed cycle sums coefficient vectors to zero; a positive RHS sum gives a nonnegative-multiplier exact contradiction. Rotational canonicalization enumerates 6 cycles of length2,8 of length3,6 of length4. Absence of positive cycles ensures a potential solution; the common shift sets dummy potential0 without changing differences."
+    },
+    {
+      "id": "MINIMUM_NORM",
+      "status": "PASS",
+      "reason": "Projection onto a nonempty closed polyhedron obeys delta in the cone of active normals. Conic Caratheodory and a minimal positive representation yield at most3 independent active normals. The exact Gram solve reconstructs lambda and delta=A^Tlambda. Nonnegative lambda, complete feasibility, active complementarity and equality ||delta||²=2lambda^Tb-||delta||² certify the squared-norm primal optimum and exact dual bound. Singular or negative-multiplier subsets are skipped, not called infeasible. Failure to find certificate after no positive cycle is implementation failure."
+    },
+    {
+      "id": "WORK_AND_FIXED_DESIGN",
+      "status": "PASS",
+      "reason": "At most12 incidence edges and sum_{k=0}^3 choose(12,k)=299 active subsets per case; all6 fixed cases <=1794. Both original graphs and joint intersection each use clearance0 and exact2^-30. No adaptive graph/target/clearance expansion or quality selection."
+    },
+    {
+      "id": "RADIUS_AND_SCOPE",
+      "status": "PASS",
+      "reason": "The 3-dimensional mathematical delta embeds into original147 coordinates with equal squared norm. Original radius² is exact originalQ147norm²/4. Minimum norm exceeding radius excludes only this three-bias restricted system; feasibility does not certify stored rounding, actual source49 action/value acceptance, generalQ147 feasibility or real deployment."
+    },
+    {
+      "id": "SOURCE_PROTOCOL_INPUT_BINDING",
+      "status": "PASS_AFTER_SMALL_FIX",
+      "reason": "Initial protocol bytes are parsed once and retained as protocol_identity; unchanged full protocol/source/input hashes are checked before snapshot. Final RESULT uses the initial protocol identity. Exact mechanical reversal of these3 sites recovers previously read13434B sourceSHA703fb1ee2abe426407d20d89c482547013e7b771e57c012af17c71fb6d57c20a; no scientific rule changed."
+    },
+    {
+      "id": "EXECUTION_COST_SCOPE",
+      "status": "PASS_WITH_STATED_BOUNDARY",
+      "reason": "Source is a stdlib single process with no process creation/network/code-evaluation. It admits2GiB free capacity and a physically allocated,fsynced/read-back1MiB reserve; RLIMITCPU10/alarm20/AS1GiB are outer mechanisms. Successful acceptance is CPUthrough_snapshot<=5 and main-entrywall<=10, with childrusage0. CPU includes imports; wall excludes interpreter startup. Final RESULT serialization/readback/fsync/stdout and exit lie after snapshot and are explicitly excluded, so this is not a claimed complete-owner5CPU/10wall cap. RUSAGE_CHILDREN alone is not proof of no escaped children; the no-spawn statement is source scope."
+    },
+    {
+      "id": "FAILURE_HANDLING",
+      "status": "BOUNDARY_RECORDED",
+      "reason": "Exceptions do not produce an in-script full failure receipt; external process receipt is required and must preserve partial files, exit status, timing and unknown CPU if not observed. No result may be promoted to infeasibility, zero cost or successful complete execution. Review does not claim runtime/proc capability was tested."
+    }
+  ],
+  "final_recommendation": "No mathematical/source blocker found for one frozen bounded execution under the declared snapshot-cost and external failure-receipt scope. Parent retains responsibility for final protocol, actual argv and persistence."
+}

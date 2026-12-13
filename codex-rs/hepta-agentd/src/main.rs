@@ -17,6 +17,7 @@ fn main() -> anyhow::Result<()> {
         // Helper re-execs must reach arg0 dispatch before daemon-only flags.
         let mut args = std::env::args_os().skip(1);
         let mut authbus_trust = None;
+        let mut dev_memory_owner_file = None;
         let mut intelligence_authority_file = None;
         let mut intelligence_authority_signer = None;
         let mut intelligence_authority_verifying_key = None;
@@ -35,6 +36,12 @@ fn main() -> anyhow::Result<()> {
             if flag == "--authbus-trust-file" {
                 anyhow::ensure!(authbus_trust.is_none(), "duplicate --authbus-trust-file");
                 authbus_trust = Some(path);
+            } else if flag == "--dev-memory-owner-file" {
+                anyhow::ensure!(
+                    dev_memory_owner_file.is_none(),
+                    "duplicate --dev-memory-owner-file"
+                );
+                dev_memory_owner_file = Some(path);
             } else if flag == "--plasticity-bootstrap-descriptor" {
                 anyhow::ensure!(
                     plasticity_bootstrap_descriptor.is_none(),
@@ -141,6 +148,9 @@ fn main() -> anyhow::Result<()> {
             config = config
                 .with_authbus_trust_file(trust.into())
                 .with_authbus_checkpoint_file(checkpoint.into());
+        }
+        if let Some(path) = dev_memory_owner_file {
+            config = config.with_dev_memory_owner_file(path.into());
         }
         if let Some(path) = automation_effect_host {
             config = config.with_automation_effect_host_file(path.into());

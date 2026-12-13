@@ -57,14 +57,12 @@ use serde_json::Value;
 use serde_json::json;
 use std::fs;
 use std::path::Path;
-use std::sync::Mutex;
 use std::time::Duration;
 use test_case::test_case;
 use tokio::time::Instant;
 use tokio::time::sleep;
 use tokio::time::timeout;
-use tracing::Level;
-use tracing_test::internal::MockWriter;
+use tracing_test::traced_test;
 use wiremock::MockServer;
 
 const SPAWN_CALL_ID: &str = "spawn-call-1";
@@ -1782,6 +1780,7 @@ async fn spawned_multi_agent_v2_child_inherits_parent_developer_context() -> Res
     Ok(())
 }
 
+#[traced_test]
 #[test_case(None, false; "encrypted")]
 #[test_case(None, true; "plaintext")]
 #[test_case(Some("gpt-5.6-luna"), false; "luna encrypted leaf")]
@@ -1791,14 +1790,6 @@ async fn multi_agent_v2_spawn_sends_agent_message_to_child(
     model: Option<&str>,
     plaintext: bool,
 ) -> Result<()> {
-    let output: &'static Mutex<Vec<u8>> = Box::leak(Box::new(Mutex::new(Vec::new())));
-    let subscriber = tracing_subscriber::fmt()
-        .with_ansi(false)
-        .with_max_level(Level::INFO)
-        .with_writer(MockWriter::new(output))
-        .finish();
-    let _guard = tracing::subscriber::set_default(subscriber);
-
     let server = start_mock_server().await;
     let message = if plaintext {
         "plaintext delegated task"
@@ -1952,34 +1943,40 @@ async fn multi_agent_v2_spawn_sends_agent_message_to_child(
         .into_iter()
         .find(|thread_id| *thread_id != root_thread_id)
         .expect("child thread ID");
-    let logs = tokio::time::timeout(Duration::from_secs(5), async {
-        loop {
-            let logs = String::from_utf8(output.lock().expect("buffer lock").clone())
-                .expect("logs should be UTF-8");
-            if logs.contains("kind=\"spawn\"") && logs.contains("state=\"receive\"") {
-                break logs;
-            }
-            tokio::time::sleep(Duration::from_millis(10)).await;
+    let receiver_field = format!("receiver_thread_id={child_thread_id}");
+    timeout(Duration::from_secs(5), async {
+        while !logs_contain(&receiver_field) {
+            sleep(Duration::from_millis(10)).await;
         }
     })
     .await
-    .expect("spawn communication logs should be emitted");
-    let send = logs
-        .lines()
-        .find(|line| line.contains("kind=\"spawn\"") && line.contains("state=\"send\""))
-        .expect("spawn send event");
-    assert!(send.contains(&format!("sender_thread_id={root_thread_id}")));
-    assert!(send.contains(&format!("receiver_thread_id={child_thread_id}")));
-    let logged_message = if plaintext { "[plaintext]" } else { message };
-    assert!(send.contains(&format!("content=\"{logged_message}\"")));
+    .expect("spawn send event should be emitted");
 
-    let communication_id = log_field(send, "communication_id").expect("communication ID");
-    logs.lines()
-        .find(|line| {
+    let sender_field = format!("sender_thread_id={root_thread_id}");
+    let logged_message = if plaintext { "[plaintext]" } else { message };
+    let message_field = format!("content=\"{logged_message}\"");
+    logs_assert(|lines| {
+        let send = lines
+            .iter()
+            .find(|line| {
+                line.contains("kind=\"spawn\"")
+                    && line.contains("state=\"send\"")
+                    && line.contains(&sender_field)
+                    && line.contains(&receiver_field)
+                    && line.contains(&message_field)
+            })
+            .ok_or_else(|| "missing bound spawn send event".to_string())?;
+        let communication_id = log_field(send, "communication_id")
+            .ok_or_else(|| "spawn send is missing its communication ID".to_string())?;
+        if lines.iter().any(|line| {
             line.contains("state=\"receive\"")
                 && log_field(line, "communication_id") == Some(communication_id)
-        })
-        .expect("correlated receive event");
+        }) {
+            Ok(())
+        } else {
+            Err("missing correlated spawn receive event".to_string())
+        }
+    });
 
     Ok(())
 }

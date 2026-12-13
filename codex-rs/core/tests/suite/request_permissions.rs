@@ -121,9 +121,10 @@ fn request_permissions_tool_event(
     Ok(ev_function_call(call_id, "request_permissions", &args_str))
 }
 
-fn exec_command_event(call_id: &str, command: &str) -> Result<Value> {
+fn exec_command_event(call_id: &str, command: &str, login: bool) -> Result<Value> {
     let args = json!({
         "cmd": command,
+        "login": login,
         "yield_time_ms": 10_000_u64,
     });
     let args_str = serde_json::to_string(&args)?;
@@ -134,9 +135,11 @@ fn exec_command_event_with_request_permissions<S: serde::Serialize>(
     call_id: &str,
     command: &str,
     additional_permissions: &S,
+    login: bool,
 ) -> Result<Value> {
     let args = json!({
         "cmd": command,
+        "login": login,
         "yield_time_ms": 10_000_u64,
         "sandbox_permissions": SandboxPermissions::WithAdditionalPermissions,
         "additional_permissions": additional_permissions,
@@ -338,8 +341,12 @@ async fn with_additional_permissions_requires_approval_under_on_request() -> Res
         )),
         ..Default::default()
     };
-    let event =
-        exec_command_event_with_request_permissions(call_id, command, &requested_permissions)?;
+    let event = exec_command_event_with_request_permissions(
+        call_id,
+        command,
+        &requested_permissions,
+        /*login*/ true,
+    )?;
 
     let _ = mount_sse_once(
         &server,
@@ -888,8 +895,12 @@ async fn read_only_with_additional_permissions_does_not_widen_to_unrequested_cwd
         )),
         ..Default::default()
     };
-    let event =
-        exec_command_event_with_request_permissions(call_id, &command, &requested_permissions)?;
+    let event = exec_command_event_with_request_permissions(
+        call_id,
+        &command,
+        &requested_permissions,
+        /*login*/ true,
+    )?;
 
     let _ = mount_sse_once(
         &server,
@@ -993,8 +1004,12 @@ async fn read_only_with_additional_permissions_does_not_widen_to_unrequested_tmp
         )),
         ..Default::default()
     };
-    let event =
-        exec_command_event_with_request_permissions(call_id, &command, &requested_permissions)?;
+    let event = exec_command_event_with_request_permissions(
+        call_id,
+        &command,
+        &requested_permissions,
+        /*login*/ true,
+    )?;
 
     let _ = mount_sse_once(
         &server,
@@ -1105,8 +1120,12 @@ async fn workspace_write_with_additional_permissions_can_write_outside_cwd() -> 
         )),
         ..RequestPermissionProfile::default()
     };
-    let event =
-        exec_command_event_with_request_permissions(call_id, &command, &requested_permissions)?;
+    let event = exec_command_event_with_request_permissions(
+        call_id,
+        &command,
+        &requested_permissions,
+        /*login*/ true,
+    )?;
 
     let _ = mount_sse_once(
         &server,
@@ -1211,8 +1230,12 @@ async fn with_additional_permissions_denied_approval_blocks_execution() -> Resul
         )),
         ..Default::default()
     };
-    let event =
-        exec_command_event_with_request_permissions(call_id, &command, &requested_permissions)?;
+    let event = exec_command_event_with_request_permissions(
+        call_id,
+        &command,
+        &requested_permissions,
+        /*login*/ true,
+    )?;
 
     let _ = mount_sse_once(
         &server,
@@ -1331,7 +1354,7 @@ async fn request_permissions_grants_apply_to_later_exec_command_calls() -> Resul
             ]),
             sse(vec![
                 ev_response_created("resp-sticky-2"),
-                exec_command_event("exec-call", &command)?,
+                exec_command_event("exec-call", &command, /*login*/ false)?,
                 ev_completed("resp-sticky-2"),
             ]),
             sse(vec![
@@ -1449,6 +1472,7 @@ async fn request_permissions_preapprove_explicit_exec_permissions_outside_on_req
                     "exec-call",
                     &command,
                     &requested_permissions,
+                    /*login*/ false,
                 )?,
                 ev_completed("resp-sticky-explicit-2"),
             ]),
@@ -1565,7 +1589,7 @@ async fn request_permissions_grants_apply_to_later_exec_command_calls_without_in
             ]),
             sse(vec![
                 ev_response_created("resp-sticky-shell-independent-2"),
-                exec_command_event("shell-call", &command)?,
+                exec_command_event("shell-call", &command, /*login*/ false)?,
                 ev_completed("resp-sticky-shell-independent-2"),
             ]),
             sse(vec![
@@ -1718,6 +1742,7 @@ async fn partial_request_permissions_grants_do_not_preapprove_new_permissions() 
                     "exec-call",
                     &command,
                     &second_dir_permissions,
+                    /*login*/ false,
                 )?,
                 ev_completed("resp-partial-2"),
             ]),
@@ -2009,7 +2034,7 @@ async fn request_permissions_session_grants_carry_across_turns() -> Result<()> {
         vec![
             sse(vec![
                 ev_response_created("resp-session-turn-3"),
-                exec_command_event("exec-call", &command)?,
+                exec_command_event("exec-call", &command, /*login*/ true)?,
                 ev_completed("resp-session-turn-3"),
             ]),
             sse(vec![
@@ -2150,6 +2175,7 @@ async fn denied_child_permissions_require_fresh_approval(
             WRITE_CALL_ID,
             &command,
             &fresh_permissions,
+            /*login*/ true,
         )?,
         WriteTool::ApplyPatch => ev_apply_patch_custom_tool_call(
             WRITE_CALL_ID,

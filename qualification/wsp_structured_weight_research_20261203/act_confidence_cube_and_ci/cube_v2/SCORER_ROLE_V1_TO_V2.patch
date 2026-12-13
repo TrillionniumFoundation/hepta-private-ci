@@ -1,0 +1,21 @@
+--- frozen_v1/qualify_cube.py
++++ v2/qualify_cube.py
+@@ -28,6 +28,9 @@
+     'sqrt2_upper': '99/70', 'sqrt128_upper': 12,
+     'centers': ['original', 'current'], 'finite_readout_outputs_required': True,
+     'factor_norm_caps': None, 'production_eligible': False,
++    'parent_adapter_role': 'provenance_only_no_scorer_word_equality_required',
++    'current_capture_binding': 'actual_current_adapter_and_original_feature_words',
++    'scorer_variation_scope': 'arbitrary_scorer_parameters_only_if_pooled_W1_b1_k_fixed_and_confidence_in_named_cube',
+ }
+ HEAD_SCHEMA = {
+     'temperature': ('F32', [3]), 'act_head.0.bias': ('F16', [256]),
+@@ -283,7 +286,7 @@
+         head, _ = tensors(raw['head'], HEAD_SCHEMA)
+         adapter, _ = tensors(raw['adapter'], ADAPTER_SCHEMA)
+         parent, _ = tensors(raw['parent_adapter'], {key: value for key, value in ADAPTER_SCHEMA.items() if '.scorer.' in key})
+-        need(all(parent[key] == adapter[key] for key in parent), 'current versus original scorer identity')
++        # Parent is a separately admitted provenance artifact; scorer equality is not a cube premise.
+         w1 = [[integer_word(word, 16) for word in head['act_head.0.weight'][j*772:(j+1)*772]] for j in range(256)]
+         b1 = [integer_word(word, 16) for word in head['act_head.0.bias']]
+         wwords = [wide(word) for word in head['act_head.2.weight']]

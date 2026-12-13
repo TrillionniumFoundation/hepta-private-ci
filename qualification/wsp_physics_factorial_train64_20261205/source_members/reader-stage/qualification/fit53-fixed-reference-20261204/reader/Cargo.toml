@@ -1,0 +1,16 @@
+[package]
+name = "fit53-fixed-reference-native-reader"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+anyhow = "=1.0.104"
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = { version = "=1.0.151", features = ["float_roundtrip", "raw_value"] }
+sha2 = "=0.11.0"
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+opt-level = 3
+overflow-checks = false

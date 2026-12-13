@@ -1,0 +1,105 @@
+{
+  "budgets": {
+    "RLIMIT_CPU_hard": 15,
+    "RLIMIT_CPU_soft": 13,
+    "address_space_bytes": 536870912,
+    "external_timeout_seconds": 35,
+    "per_file_bytes": 33554432,
+    "whole_process_CPU_acceptance": 12,
+    "whole_wall_acceptance": 25,
+    "whole_watchdog_wall": 30
+  },
+  "original_inputs_root": "/home/qq/.local/state/hepta-compute/wsp-20a6-clearance-actual-two-graphs-v1/source/actual/inputs",
+  "original_quality_archive": {
+    "bytes": 19877051,
+    "members": 211,
+    "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-matched-Pplus-native-quality-v1/actual_v1/COMPLETE_OR_FAILED_PRIVATE.zip",
+    "sha256": "35075c153cac28f4e6fd7195b34bf53d7ba9fcee1346a8e0480d5435b2c2e217"
+  },
+  "peer_review": "PENDING",
+  "python": {
+    "bytes": 7477160,
+    "path": "/usr/bin/python3.14",
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "quality_owner": {
+    "bytes": 12809,
+    "sha256": "ae4b20a256e8086199e2b0396889a2bf02539fe17bdf42c4a0018241e821b752"
+  },
+  "quality_result": {
+    "bytes": 41026,
+    "sha256": "821d686106528d40887cb024616bdfa3ece02906ebad27a65ab19c0d3cc199f3"
+  },
+  "quality_root": "/home/qq/.local/state/hepta-compute/wsp-20a6-matched-Pplus-native-quality-v1/actual_v1",
+  "remote_root": "/home/qq/.local/state/hepta-compute/wsp-20a6-all24-policy-diagnosis-v1",
+  "required_invocation_flags": [
+    "-I",
+    "-B"
+  ],
+  "schema": "hepta.all24.exact-policy-diagnosis.protocol.v1",
+  "scientific_execution_authorized": false,
+  "scope": {
+    "all24_old_policies": true,
+    "existing_full_input_archive_remains_dependency": true,
+    "fixed_new_occupancy_propagations": 24,
+    "fresh_model_selection_changed": false,
+    "full_total_research_cost_known": false,
+    "method_is_posthoc": true,
+    "model_candidates_changed": 0,
+    "new_NN_QR_or_gradient": 0,
+    "new_policy_value_solves": 0,
+    "old_outcomes_already_observed": true,
+    "real_financial_gain_claim": false
+  },
+  "sources": {
+    "diagnose_once.py": {
+      "bytes": 21218,
+      "sha256": "b5e67322db52d1d62290726e754e986e47221d4b5be4244a395f8bcd9fd6bb7f"
+    },
+    "legacy_helpers_v1.py": {
+      "bytes": 18690,
+      "sha256": "2a0914cfd714ce175e4de93834ac36015d3830d05aed4d4bbc09fc98ae91e6f3"
+    }
+  },
+  "static_correction": "Only persistence/cost scope: physical volume/free-space/reserve, ZIP and directory fsync before final snapshot, explicit no-bytecode flag, path-metadata wording. Mathematics, inputs, all24 schedule and budgets unchanged.",
+  "status": "REVIEW_ONLY_NO_EXECUTION",
+  "storage": {
+    "archive_fsync_and_directory_fsync_before_final_cost": true,
+    "expected_device": 66306,
+    "minimum_initial_free_bytes": 67108864,
+    "physical_receipt_reserve_bytes": 1048576,
+    "reserve_release_before_final_cost": true
+  },
+  "worlds": {
+    "IID_000": {
+      "GRAPH.json": {
+        "bytes": 742270,
+        "sha256": "326606cc470eb15553ee45790575ea939798be72097f257bfb5f10df620fe3cc"
+      },
+      "ORIGINAL_KEEP_actions.i64le": {
+        "bytes": 6424,
+        "sha256": "b807cae061a4c953e0bfc1fb620b213cc455da053f6385068466dbd4b436f07a"
+      },
+      "ORIGINAL_KEEP_scores.f64le": {
+        "bytes": 38544,
+        "sha256": "91d715aa0b07df8e277b89d60b34a544689505a878b9473c52de6bb5196bb6da"
+      },
+      "states": 803
+    },
+    "IID_001": {
+      "GRAPH.json": {
+        "bytes": 459029,
+        "sha256": "a1aa1b5fac2cc90ecf3bb20dea4bb8fa3920ed1c4fa021353f94116e9ea250d5"
+      },
+      "ORIGINAL_KEEP_actions.i64le": {
+        "bytes": 4080,
+        "sha256": "f4622516cba3cd0473edcceb0b88cf8c3ea4b47dcdcd2ed44b8302274b891561"
+      },
+      "ORIGINAL_KEEP_scores.f64le": {
+        "bytes": 24480,
+        "sha256": "dad8cae3a80b70ffb692091fff4c0d19ddb4ea1e1f515b625eceed531a7b566a"
+      },
+      "states": 510
+    }
+  }
+}
