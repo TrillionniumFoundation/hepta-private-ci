@@ -76,6 +76,8 @@ def main():
         run(*py,"exit/check.py")
         run(*py,"-m","implicit.check")
         run(*py,"-m","implicit.tube")
+        run(*py,"-m","implicit.finite")
+        run(*py,"-m","implicit.cpu_root")
         assert json.loads(run(*py,"-m","implicit.link",capture=True))==json.loads(
             (ROOT/"implicit/link.json").read_text())
         run(*py,"-m","identify.enclosure")
