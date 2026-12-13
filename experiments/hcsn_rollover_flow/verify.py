@@ -66,7 +66,7 @@ def main():
     run(*py, "-m", "charge.stream", "--extended")
     run(*py, "-m", "solve.verify")
     run(*py, "-m", "entropy.check")
-    for name in ("sequence.check","sequence.transfer","sequence.quote_check","sequence.size_check",
+    for name in ("sequence.check","sequence.transfer","sequence.mixture","sequence.quote_check","sequence.size_check",
                  "sequence.release","sequence.adjoint","sequence.memory","sequence.root_check","early.check",
                  "smoothing.check","directgate.check","write.lift"):
         run(*py, "-m", name)
