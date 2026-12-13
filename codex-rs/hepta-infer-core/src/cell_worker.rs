@@ -207,6 +207,7 @@ pub struct CompatibleModelKeyV1 {
 #[derive(Clone, Debug, Default, Eq, PartialEq)]
 pub struct CompatibleModelIndexV1 {
     entries: BTreeMap<CompatibleModelKeyV1, BTreeSet<StableId>>,
+    entry_count: usize,
 }
 
 impl CompatibleModelIndexV1 {
@@ -222,12 +223,14 @@ impl CompatibleModelIndexV1 {
             .entries
             .get(&key)
             .is_some_and(|cells| cells.contains(&cell_id));
-        if !already_registered
-            && self.entries.values().map(BTreeSet::len).sum::<usize>() >= MAX_INDEX_ENTRIES
-        {
+        if !already_registered && self.entry_count >= MAX_INDEX_ENTRIES {
             return Err(CellWorkerError::IndexCapacity);
         }
-        self.entries.entry(key).or_default().insert(cell_id);
+        if self.entries.entry(key).or_default().insert(cell_id) {
+            // Keep registration O(log N): scanning all sets on every insert
+            // made the model's "second index" O(N^2) for large cell fleets.
+            self.entry_count += 1;
+        }
         Ok(())
     }
 
@@ -237,6 +240,40 @@ impl CompatibleModelIndexV1 {
             .get(key)
             .map(|cells| cells.iter().cloned().collect())
             .unwrap_or_default()
+    }
+
+    /// Explicitly retire one cell from this compatible-model index. A retired
+    /// cell must not remain discoverable after a generation-fenced cutover.
+    /// Idempotent retries cannot decrement the capacity accounting twice.
+    pub fn unregister(&mut self, key: &CompatibleModelKeyV1, cell_id: &StableId) -> bool {
+        let Some(cells) = self.entries.get_mut(key) else {
+            return false;
+        };
+        if !cells.remove(cell_id) {
+            return false;
+        }
+        let empty = cells.is_empty();
+        self.entry_count -= 1;
+        if empty {
+            self.entries.remove(key);
+        }
+        true
+    }
+
+    /// Evict every indexed cell for a retired model digest. Actual writer
+    /// fencing and CNS route retirement remain the Control plane's job.
+    pub fn invalidate_model(&mut self, model_digest: Digest32) -> usize {
+        let mut removed = 0;
+        self.entries.retain(|key, cells| {
+            if key.model_digest == model_digest {
+                removed += cells.len();
+                false
+            } else {
+                true
+            }
+        });
+        self.entry_count -= removed;
+        removed
     }
 }
 
