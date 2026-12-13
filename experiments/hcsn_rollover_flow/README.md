@@ -2,6 +2,10 @@
 
 **[完整研究报告](RESULTS.md) · [54 项问题与证据](audit/issues.csv)**
 
+**连续锁相**　[千层波形和误差证明](moving/LOCK.md) · [启动时直接求出增益及慢初值](moving/LAUNCH.md) · [周期信号反解时延](orbit_fit/LAG.md) · [事件时刻反传](events/README.md) · [零时滞多解与子步修复](events/FEEDBACK.md) · [五参数周期反解与设计](orbit_fit/README.md)
+
+**群体模型**　[移动吸收壁和反射](walls/README.md) · [连续不应期与出生历史](refractory/README.md) · [有限矩反例与近似](refractory/MOMENTS.md)
+
 **新数据**　[同权重 34 模块](sequence/PANELS.md) · [固定归约和权重复跑](sequence/REPEAT.md) · [17 个独立文件](sequence/FRESH.md) · [两次发放寻址](charge/ADDRESS.md) · [16 组字典迁移和补查](charge/GEOMETRY.md) · [384 次连续改权](charge/TIED.md) · [双胜回放](charge/SALVAGE.md) · [按需补位的上界](charge/ADAPTIVE.md) · [实际字节数](charge/WIRE.md)
 
 **新路径**　[稀疏编辑的最小支撑](charge/SPARSE_EDIT.md) · [改权计时和回放](charge/EDIT_RUN.md) · [串行复用与按需补位](charge/STREAM.md) · [跨样本误差](charge/RESTART.md) · [67 拍最短复位](reset/OPTIMAL.md) · [可微规划](reset/SMOOTH_PLAN.md) · [一个单元连续累积并保存类别](charge/README.md) · [1,024 站直接设权和误差界](distributed/README.md) · [多类交叉熵](distributed/ENTROPY.md) · [第一拍传分数](onset/README.md) · [Rust 五字节回放](onset/native.json) · [FP32 失效与修复](distributed/MIXED.md)

@@ -150,7 +150,7 @@ bool enclose(Ray ray,I s,I dt,I r,int sign,Edge& out){
     return false;
 }
 
-struct Step{I time,x;};
+struct Step{I time,x,dx;int sector;};
 struct Turn{
     I lower,upper,time,lx,hx,radius;
     long steps;
@@ -219,7 +219,7 @@ Turn circuit(I lo,I hi,bool low=false,bool save=false,bool broad=false){
                 }
                 v.time=v.time+time;
                 if(save){
-                    v.windows.push_back({time,x});
+                    v.windows.push_back({time,x,val(b+x).f+scale*ray.yy(t)*span+sym(disturbance),j});
                     if((b+x).l<=0&&(b+x).u>=0){
                         I f=val(0).f+scale*ray.yy(t)*span+sym(disturbance);
                         check(j<5?f.u<0:f.l>0,"threshold crossing");

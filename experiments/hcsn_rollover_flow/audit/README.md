@@ -87,7 +87,7 @@ CPU 与 T4 脚本的 SHA-256 分别为 `43a0383218d9078865c6acb602c411796ca0d931
 
 美东 12 月 13 日 02:49 再次查询两笔 HeptaRuntime 申请，两者仍显示 `RECONCILIATION_REQUIRED`。Colab 分配未确认，内核提交尝试数为 0，Kaggle 记录提交阶段的 `HTTP_ERROR` 及未知结果。未另行发起相同申请。后续 CPU 复算与已取得的 Linux 显卡训练记录按来源单列。连续研究时间尚未满 20 小时。
 
-第四次树扫描之后，增加[静息恢复和一拍障碍](../charge/PREFIX.md)、[真实串行回放与整数通信](../charge/STREAM.md)、[最短时长](../reset/OPTIMAL.md)、[隐式求导](../reset/SMOOTH_PLAN.md)和[原生规划](../runtime/README.md)。这些结果属于本研究分支的新增内容。问题表共 54 项，其中 26 项在注明条件下通过、17 项只部分解决、5 项沿用既有结果、3 项开放、2 项沿用反例、1 项给出反例及可解条件。没有按“出现一种构造即解决通用模型”计数。
+第四次树扫描之后，增加[静息恢复和一拍障碍](../charge/PREFIX.md)、[真实串行回放与整数通信](../charge/STREAM.md)、[最短时长](../reset/OPTIMAL.md)、[隐式求导](../reset/SMOOTH_PLAN.md)和[原生规划](../runtime/README.md)。这些结果属于本研究分支的新增内容。当时问题表共 54 项，其中 26 项在注明条件下通过、17 项只部分解决、5 项沿用既有结果、3 项开放、2 项沿用反例、1 项给出反例及可解条件。没有按“出现一种构造即解决通用模型”计数。
 
 ## 第五次快照及同仓结果
 
@@ -99,3 +99,11 @@ CPU 与 T4 脚本的 SHA-256 分别为 `43a0383218d9078865c6acb602c411796ca0d931
 - [全模态 v9 的新记录](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d2be31584ee5c93a9c8050b92e443e7570d48520/experiments/multimodal_output_portfolio/v9/README.md)将一次到齐与逐步到达的输入分开。在后者可以等待新输入时，事件版本受益。训练事件驱动和阈值仍未超过同宽线性模型。低分辨率四头实验没有覆盖自由语言、可听语音或长视频的生成质量。
 
 美东 03:38 第十次通过 HeptaRuntime 查询这两笔申请。Colab 仍未观察到分配且内核提交次数为 0，Kaggle 仍为提交结果未知。未重复发起，不把未知结果记为已回收或零成本。新增复验由 Linux CPU 与 RTX 4060 进行。此次研究仍未满连续 20 小时。
+
+## 独立复核以前沿用的命题
+
+本轮新增[不应期](../refractory/README.md)、[移动边界与反射](../walls/README.md)、[事件梯度](../events/README.md)、[五参数周期辨识](../orbit_fit/README.md)。上述五项对当前版本和指定构造有直接证据，旧版具体试验和参数表仍应按其自身记录理解。另对[同拍末端反馈](../events/FEEDBACK.md)和[有限矩历史](../refractory/MOMENTS.md)重新证明反例，给出增益范围或有限时段近似。
+
+N10 新增[连续锁相与逐边扰动](../moving/LOCK.md)、[启动标定](../moving/LAUNCH.md)、[定时设计](../orbit_fit/LAG.md)。区分初态充分激励和已锁相两种情形，区分可观测全链与只看终端。给出同构单链定理和补充源连接后的统一误差界。网络未知、端点不全、失谐、变时延或共用观测噪声需要按条件另行分析。
+
+[更新问题表](issues.csv)共 54 项。32 项限定通过，16 项部分解决，3 项有反例及可解条件，3 项开放。每一行都指向本分支可查的证据。开放的 B16 是全模态规模与能耗，N05 是云端执行完整性，N06 是持续研究时长。已给出反例的 B06、B10、B11 均不按原来的无条件命题通过。美东 04:05 第 11 次经 HeptaRuntime 查询仍为 `RECONCILIATION_REQUIRED`，Colab 对应分配未知，Kaggle 对应提交未知且保留 HTTP_ERROR。尚未获得这些请求的计算产物。

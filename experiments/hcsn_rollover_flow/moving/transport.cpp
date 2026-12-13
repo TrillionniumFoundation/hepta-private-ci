@@ -96,6 +96,7 @@ void transfer(int power,I quote_error,I low_amp,I high_amp,I max_relative){
         <<",\"quiet_write_upper\":"<<show(low_write)
         <<",\"firing_write_lower\":"<<show(high_write)<<"}"<<endl;
 }
+#ifndef HX_REPRICE_LIB
 int main(){
     initialize();
     disturbance=rational(10,1000000);
@@ -134,3 +135,4 @@ int main(){
     transfer(8,rational(5,10000),low_amp,high_amp,exp_small(upper));
     transfer(12,rational(6,10000),low_amp,high_amp,exp_small(upper));
 }
+#endif

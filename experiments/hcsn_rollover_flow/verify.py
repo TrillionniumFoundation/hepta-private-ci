@@ -44,13 +44,17 @@ def main():
         issues = list(csv.reader(f))[1:]
         assert len(issues) == 54 == len(set(r[0] for r in issues))
         for row in issues:
-            assert row[4] == '上轮' or (ROOT/row[4]).exists()
+            assert len(row) == 6 and row[4] != '上轮' and (ROOT/row[4]).is_file()
         print("Issue register", collections.Counter(r[3] for r in issues))
     run(*py, "audit/verify.py")
     run(*py, "bench/verify.py")
     run(*py, "bench/av.py", "--check")
     run(*py, "-m", "unittest", "-v", "test_local.py", cwd=ROOT/"editing")
     run(*py, "-m", "flow.check")
+    for extra in ("refractory.check", "refractory.moment_check", "walls.check", "events.feedback", "moving.wave"):
+        run(*py, "-m", extra)
+    for extra in ("events.crossing", "orbit_fit.fit", "moving.launch"):
+        run(*py, "-m", extra, "--summary")
     run(*py, "rewrite/verify.py")
     run(*py, "-m", "robust.circuits")
     run(*py, "-m", "native.check")
@@ -92,6 +96,10 @@ def main():
                      "reset.plan_bound", "reset.plan", "reset.quick", "reset.smooth_plan"):
             run(*py, "-m", name)
         run(*py, "-m", "charge.adaptive", "--full")
+        for extra in ("walls.check", "moving.wave"):
+            run(*py, "-m", extra, "--full")
+        for extra in ("orbit_fit.fit", "orbit_fit.design", "events.crossing", "moving.launch", "orbit_fit.lag"):
+            run(*py, "-m", extra)
         run(*py, "-m", "charge.replay", "--probe")
         run(*py,"exit/check.py")
         run(*py,"-m","distributed.smoke")
@@ -128,7 +136,8 @@ def main():
 
         with tempfile.TemporaryDirectory() as build:
             for folder,stem in (("theory","proof"), ("theory","fast"), ("hx_noise","noise"),
-                                ("hx_noise","separation"), ("moving","domain"), ("moving","transport")):
+                                ("hx_noise","separation"), ("moving","domain"), ("moving","transport"),
+                                ("moving","lock")):
                 exe = str(Path(build)/stem)
                 run("g++", "-O3", "-std=c++17", folder+"/"+stem+".cpp", "-lgmpxx", "-lgmp", "-o", exe)
                 assert run(exe, capture=True) == (ROOT/folder/(stem+".jsonl")).read_bytes()
