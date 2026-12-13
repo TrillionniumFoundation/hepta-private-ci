@@ -68,7 +68,24 @@ mod tests {
 
     #[test]
     fn sandbox_feature_matches_linked_v8() {
-        assert_eq!(super::linked_v8_has_sandbox(), cfg!(feature = "sandbox"));
+        let linked_has_sandbox = super::linked_v8_has_sandbox();
+        // Other workspace members can enable the shared dependency feature
+        // without enabling this crate's forwarding feature.
+        if cfg!(feature = "sandbox") {
+            assert!(
+                linked_has_sandbox,
+                "the sandbox feature requires sandbox-enabled V8"
+            );
+        }
+        // Artifact canaries provide an explicit expectation for both variants.
+        if let Some(expected) = std::env::var_os("SANDBOX") {
+            let expected = expected
+                .into_string()
+                .expect("SANDBOX must be valid Unicode")
+                .parse::<bool>()
+                .expect("SANDBOX must be exactly true or false");
+            assert_eq!(linked_has_sandbox, expected);
+        }
     }
 
     #[test]
