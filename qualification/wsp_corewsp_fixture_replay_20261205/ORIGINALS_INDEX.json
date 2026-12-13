@@ -1,0 +1,1208 @@
+{
+  "excluded_external_originals": {
+    "expanded_Arrow_binaries_not_copied_manifest": {
+      "bytes": 153106,
+      "sha256": "a18cf7bef35e6a2df3f8a715daea11dd42d4701465207d8f2fedd5186ac29263"
+    },
+    "external_public_assets_not_copied": {
+      "acquisition/test-fixtures-v1.tar.gz": {
+        "bytes": 102006,
+        "sha256": "2517f7035e06ee6b42f914e48fb37c38ccfe469e51699c1bd7f47e5ead531e2a"
+      },
+      "dependency_range/pyarrow-26.0.1-cp314-cp314-manylinux_2_28_x86_64.whl": {
+        "bytes": 55063542,
+        "sha256": "7ae48ab53610b85e004b03bccff593fbdf22186d0ab48ed42c90797915dac814"
+      }
+    },
+    "original_fixture_rows_not_copied": {
+      "tests/fixtures/churn_split4/X.parquet": {
+        "bytes": 110473,
+        "sha256": "db71d2b7b00db89c8d8fa8f0d529e816a2705721289d0e84a052ef27e0891416"
+      },
+      "tests/fixtures/churn_split4/folds.npy": {
+        "bytes": 3461,
+        "sha256": "66533908896f909aa3a4acf894d5e7b8164367a48a54e4ed8a01d6e3d5825e77"
+      },
+      "tests/fixtures/churn_split4/meta.json": {
+        "bytes": 955,
+        "sha256": "1f7700660b8b1bb353bcb6792a52334126c3f2a3b7c2730e672da5eef9d384f5"
+      },
+      "tests/fixtures/churn_split4/y.npy": {
+        "bytes": 3461,
+        "sha256": "b1229972fc3bddde411b77a625b2c2a0f85fc73c2faf28eb5bdbb6a4549eb7df"
+      },
+      "tests/fixtures/paper_programs/blood-transfusion-service-center_split4/X.parquet": {
+        "bytes": 5446,
+        "sha256": "7fbef093f46694e954a9841ec47f80bf6f99e283692cc946ae841c7cfcd7380b"
+      },
+      "tests/fixtures/paper_programs/blood-transfusion-service-center_split4/folds.npy": {
+        "bytes": 627,
+        "sha256": "b6ea4340471a8e79234e8dcb1a676eff6084909ec6e797674625873df769a4d9"
+      },
+      "tests/fixtures/paper_programs/blood-transfusion-service-center_split4/meta.json": {
+        "bytes": 515,
+        "sha256": "1333cdd4807b45fcb8eef903a57436aa1255ac7e50f009db1d3be4f628ff1c4b"
+      },
+      "tests/fixtures/paper_programs/blood-transfusion-service-center_split4/y.npy": {
+        "bytes": 627,
+        "sha256": "ede85c1dc311b513d5dd9bb89c1f6a3ef95ffc06056e362c7b1796a1ef6fe43c"
+      },
+      "tests/fixtures/paper_programs/credit-g_split4/X.parquet": {
+        "bytes": 21669,
+        "sha256": "90e044b113dfc644da8f9a410c45110285ad0a823cfb5a557c864492b4db600f"
+      },
+      "tests/fixtures/paper_programs/credit-g_split4/folds.npy": {
+        "bytes": 795,
+        "sha256": "35289905abe2520e9ade3353ccc830e4d7b43a03278d28088967c46d1f505d64"
+      },
+      "tests/fixtures/paper_programs/credit-g_split4/meta.json": {
+        "bytes": 988,
+        "sha256": "32e104ffcd03cf0ec02233bf1d3362892fa51f9d380981e0ac5cf9ef8bd92281"
+      },
+      "tests/fixtures/paper_programs/credit-g_split4/y.npy": {
+        "bytes": 795,
+        "sha256": "db0eec88b5ab632fb28b56595a102f7edc764fc47d0d9c8bf638f2bbd6d18820"
+      }
+    },
+    "retained_failed_prefix_not_copied": {
+      "bytes": 16384000,
+      "path": "dependency/pyarrow-26.0.1-cp314-cp314-manylinux_2_28_x86_64.whl",
+      "sha256": "e55201f14c59181b9581449e01f3e30b80ca9bdba4961db6518be1b2901cac38"
+    }
+  },
+  "files": [
+    {
+      "bytes": 1040,
+      "path": "ACQUISITION_PLAN.json",
+      "role": "remote_frozen_original",
+      "sha256": "8f4c1e82d3fefe161c94470c8a016c4fbc19c43367784609eb6dbeebcbcbf5a2",
+      "storage": "retained/ACQUISITION_PLAN.json.gz",
+      "stored_bytes": 618,
+      "stored_sha256": "fc3e0768a141b1ddd266c591d5b7b632667b6e9caae82bd2a6f5f701d6ef8971"
+    },
+    {
+      "bytes": 1322,
+      "path": "ADDITIONAL_SOURCE_PINS.json",
+      "role": "remote_frozen_original",
+      "sha256": "b316208107dd8bce5cf5bb996dd8d868d62436a8984eed6e7d85b633ef884427",
+      "storage": "retained/ADDITIONAL_SOURCE_PINS.json.gz",
+      "stored_bytes": 609,
+      "stored_sha256": "3e73f267ec713f56332146ee322b8d51c72875ced6524df7a17d23a8e73bff13"
+    },
+    {
+      "bytes": 1090,
+      "path": "DEPENDENCY_PLAN.json",
+      "role": "remote_frozen_original",
+      "sha256": "6b105c5678252eb695822b8a003bd9d09528820bd87b5a47d7cbf7aa30619e48",
+      "storage": "retained/DEPENDENCY_PLAN.json.gz",
+      "stored_bytes": 610,
+      "stored_sha256": "7c6d4f2c1a0446f4818f77433a20b42d9ce7be407dd895378681e252ba84be44"
+    },
+    {
+      "bytes": 8656,
+      "path": "DEPENDENCY_RANGE_DERIVATION.patch",
+      "role": "remote_frozen_original",
+      "sha256": "482a4e7e046eed4490f2cbef7c84ea7c73fac300d7c12236512329834eec6ba1",
+      "storage": "retained/DEPENDENCY_RANGE_DERIVATION.patch.gz",
+      "stored_bytes": 2611,
+      "stored_sha256": "12bd760468b6fa0aed35d19607ce1b74e6bf46a35a294cd3fc29b83789dbda58"
+    },
+    {
+      "bytes": 1621,
+      "path": "DEPENDENCY_RANGE_PLAN.json",
+      "role": "remote_frozen_original",
+      "sha256": "218273b44724be6f358f917ac79cb136a6ffa27c3d97db1cbae8fe1c22aa1481",
+      "storage": "retained/DEPENDENCY_RANGE_PLAN.json.gz",
+      "stored_bytes": 877,
+      "stored_sha256": "e6202e9c0f0adac0d9794576ff8174e23e9ff4c887f32704d790f33cb01bb8ad"
+    },
+    {
+      "bytes": 22315,
+      "path": "ORIGINALS.json",
+      "role": "remote_frozen_original",
+      "sha256": "c1dcaa8bc91ceeda8bc177cc48f4a00c0ee3334d4b26c2c81eb7b0066305164d",
+      "storage": "retained/ORIGINALS.json.gz",
+      "stored_bytes": 6661,
+      "stored_sha256": "b5289b911c47546e70d017d935fb4246980912fbb4965b48ac3ecabc8f7c85a0"
+    },
+    {
+      "bytes": 3340,
+      "path": "PRESEAL_STRICT_SUCCESSOR.patch",
+      "role": "remote_frozen_original",
+      "sha256": "b101552843523400af812e4b7c3a414e3b6244a1d3b674cf7989683bc8d4bb0e",
+      "storage": "retained/PRESEAL_STRICT_SUCCESSOR.patch.gz",
+      "stored_bytes": 1065,
+      "stored_sha256": "e702c206145f8f1e6677a18ae5e382155a4de63b2ff04c0b0d34fe7b684c8cdc"
+    },
+    {
+      "bytes": 15846,
+      "path": "REPLAY_PLAN.json",
+      "role": "remote_frozen_original",
+      "sha256": "cafb9f2bcaa11d5278929247f28457051704c68e279b51a4040dde1c193b607b",
+      "storage": "retained/REPLAY_PLAN.json.gz",
+      "stored_bytes": 5098,
+      "stored_sha256": "a482c097f28fd178bed48ebf45c7dd4b0c29b8ae312e55a68a69e57b1ca63072"
+    },
+    {
+      "bytes": 6803,
+      "path": "REPLAY_PROTOCOL.md",
+      "role": "remote_frozen_original",
+      "sha256": "2dfc858422be44d95a6525c1b28e7575cd5f93e5e16f2d2e214a985dffa2d280",
+      "storage": "retained/REPLAY_PROTOCOL.md.gz",
+      "stored_bytes": 3395,
+      "stored_sha256": "75f6f8964b48986294c49c753bd538011f635ea3d532157ee6ae504f9da8b5e7"
+    },
+    {
+      "bytes": 583,
+      "path": "REPLAY_SEAL.json",
+      "role": "remote_frozen_original",
+      "sha256": "a7fe1755a8a47b52b4316598b84612d99ea4ed27a0ab8ea35bacefbf0613f376",
+      "storage": "retained/REPLAY_SEAL.json.gz",
+      "stored_bytes": 350,
+      "stored_sha256": "8ba68933a2e3a0379c2ad302865407fe263f4cbd4ce8844fe13ecbf1422ebeb3"
+    },
+    {
+      "bytes": 8204,
+      "path": "REPLAY_STAGE_RECEIPT.json",
+      "role": "remote_frozen_original",
+      "sha256": "dd55597ea6f196cfea2e7bfc8be97bdabfa44f0b47c8068375717c1aade6c490",
+      "storage": "retained/REPLAY_STAGE_RECEIPT.json.gz",
+      "stored_bytes": 2595,
+      "stored_sha256": "9dc27d43a5f6c325118aeef55611eaa81570ea1bf39580b0d5e1252b31ebaff1"
+    },
+    {
+      "bytes": 4812,
+      "path": "SOURCE_AUDIT_FOLLOWUP.md",
+      "role": "remote_frozen_original",
+      "sha256": "dfd23af87e0d071b5aee6b9127415d1249b87e9bd9d8a522b228077355363324",
+      "storage": "retained/SOURCE_AUDIT_FOLLOWUP.md.gz",
+      "stored_bytes": 2529,
+      "stored_sha256": "7c3f3b0de45669751e5775ea641b63f0f29fad0f308814a229a397f6150c34e0"
+    },
+    {
+      "bytes": 5963,
+      "path": "SOURCE_PINS.json",
+      "role": "remote_frozen_original",
+      "sha256": "98d338dd4dc762115da60abed7f00a597413ec9092ffd6e8ba2432ee715c221c",
+      "storage": "retained/SOURCE_PINS.json.gz",
+      "stored_bytes": 2360,
+      "stored_sha256": "0e0e6d52c011915375e84e68807fe8cfe3625367efa3847180f1dac5d04fe15c"
+    },
+    {
+      "bytes": 6734,
+      "path": "acquire.py",
+      "role": "remote_frozen_original",
+      "sha256": "545fe4979bfbafd0f5e440d5e1d393d06411aacee8e677234217eff197f8676b",
+      "storage": "retained/acquire.py.gz",
+      "stored_bytes": 2893,
+      "stored_sha256": "c667cc1fcec56dd4f0fc658765c780caf7d16f548705899fa58c9fc5872e3484"
+    },
+    {
+      "bytes": 12938,
+      "path": "acquisition/RESULT.json",
+      "role": "remote_frozen_original",
+      "sha256": "ad429c34c0da35ac37b02bf9f00e2bdd951f1625d257adc8cde37d0682dd6aa3",
+      "storage": "retained/acquisition/RESULT.json.gz",
+      "stored_bytes": 2874,
+      "stored_sha256": "a340fd64dba9d788dc5cb2475517f05be7859847931ff768e3abd2283b48c86e"
+    },
+    {
+      "bytes": 730,
+      "path": "acquisition/STARTED.json",
+      "role": "remote_frozen_original",
+      "sha256": "e2e278192daabd25455da6c4a4d60f945060a6b866b0e502f9efb60b56b18d0e",
+      "storage": "retained/acquisition/STARTED.json.gz",
+      "stored_bytes": 316,
+      "stored_sha256": "b86df562535b25f347ed28a0ce7de63b48f8e1f40ac9f12c89a66794485f148e"
+    },
+    {
+      "bytes": 4106,
+      "path": "author/.agents/skills/corewsp/SKILL.md",
+      "role": "remote_frozen_original",
+      "sha256": "ff87dcdfa25198bc9cc918872efe70ba0070c2e011d09ed39880d4def24b8daa",
+      "storage": "retained/author/.agents/skills/corewsp/SKILL.md.gz",
+      "stored_bytes": 2046,
+      "stored_sha256": "75714f7fb9cf4a2673ec0aed04ff97d5ad89e5aae5bd5940e0fe9eec43bfec99"
+    },
+    {
+      "bytes": 6319,
+      "path": "author/AGENTS.md",
+      "role": "remote_frozen_original",
+      "sha256": "3d12901ef664364a1c39f0884fb235fb6c133b4d524b90d8946540644d19b692",
+      "storage": "retained/author/AGENTS.md.gz",
+      "stored_bytes": 3039,
+      "stored_sha256": "813473a1d8ac716a1a4427f7fe3f14f4f403c32680085655c1f7274e44a71774"
+    },
+    {
+      "bytes": 1118,
+      "path": "author/LICENSE",
+      "role": "remote_frozen_original",
+      "sha256": "78c5e86835fb87e5e6c2c38e7e81171ce51b87b871bfe11efe74b9d6a8b58daa",
+      "storage": "retained/author/LICENSE.gz",
+      "stored_bytes": 682,
+      "stored_sha256": "7ba5b7ce5655f9bb32e2116f53b54fff927a9ca6e10c21a6a101a184f2369799"
+    },
+    {
+      "bytes": 12215,
+      "path": "author/README.md",
+      "role": "remote_frozen_original",
+      "sha256": "73b57e1c35dc6c7800ad9751291d626d917cd3f063a3789f3834a4bedd2595f7",
+      "storage": "retained/author/README.md.gz",
+      "stored_bytes": 5405,
+      "stored_sha256": "3f10f1d87c88b877c81348ca3a23b44f723ea3d52b4e9a31e12030b262bdc974"
+    },
+    {
+      "bytes": 3862,
+      "path": "author/docs/release-notes.md",
+      "role": "remote_frozen_original",
+      "sha256": "eef74c39509151068ed65a3e5dbb6dee2d227b10fd07933d257dc436f16784a8",
+      "storage": "retained/author/docs/release-notes.md.gz",
+      "stored_bytes": 1935,
+      "stored_sha256": "959debc998aec14ac0db632db93421f42940498983a7a3949c13b68eb2caf0d5"
+    },
+    {
+      "bytes": 12186,
+      "path": "author/docs/reproducibility.md",
+      "role": "remote_frozen_original",
+      "sha256": "4957dd7034a90d80eeb2781072148d757ddeb3d9da8de4d007cf1ea3dc04a51b",
+      "storage": "retained/author/docs/reproducibility.md.gz",
+      "stored_bytes": 5471,
+      "stored_sha256": "2af68371bf8372aac6f1541d80267cd46b7b0c854fd9e7633a256593379b03c0"
+    },
+    {
+      "bytes": 4933,
+      "path": "author/examples/churn_rounds/round_02.py",
+      "role": "remote_frozen_original",
+      "sha256": "11d49bf0cc01a89698ab106535f13552cd4ee9aafc7074b6950be6abdc3b8bdf",
+      "storage": "retained/author/examples/churn_rounds/round_02.py.gz",
+      "stored_bytes": 1930,
+      "stored_sha256": "32effc6654560052ecb04c4bebad34bef9b47bde71163050059a8b04ac063727"
+    },
+    {
+      "bytes": 1043,
+      "path": "author/pyproject.toml",
+      "role": "remote_frozen_original",
+      "sha256": "2308e96a206b20eceba37196432d40dedafb3455ec0ca9c3ed803e298acb5736",
+      "storage": "retained/author/pyproject.toml.gz",
+      "stored_bytes": 603,
+      "stored_sha256": "8b417387076a1260e46761491104f9dde61078cc641ef854d4753b2aecf30bb1"
+    },
+    {
+      "bytes": 165,
+      "path": "author/requirements-lock.txt",
+      "role": "remote_frozen_original",
+      "sha256": "4766c6cea16e354081397d8885ea43ec7f012295da85128e88c7ffd11ddab5cb",
+      "storage": "retained/author/requirements-lock.txt.gz",
+      "stored_bytes": 154,
+      "stored_sha256": "12287b861ed332763f03c3abdcca135d11a83d2fac14c8385f416afc9f640109"
+    },
+    {
+      "bytes": 94,
+      "path": "author/src/corewsp/__init__.py",
+      "role": "remote_frozen_original",
+      "sha256": "3ecd1cf920d8c10c0a90d597ed5caf56912dc6d050f235864915000936361e76",
+      "storage": "retained/author/src/corewsp/__init__.py.gz",
+      "stored_bytes": 111,
+      "stored_sha256": "7057b3e97f6fe7b559f1215018ab97aca5a9969fb568cbcefe638a37f7e7eec7"
+    },
+    {
+      "bytes": 3902,
+      "path": "author/src/corewsp/contract.py",
+      "role": "remote_frozen_original",
+      "sha256": "b2cf56d6e62656a5d1331f20f4e9df591b9c35a44ff0f80fb228208a8065a5e5",
+      "storage": "retained/author/src/corewsp/contract.py.gz",
+      "stored_bytes": 1624,
+      "stored_sha256": "db58309dfe043f565adab85080803bc1ca43a5f16a7d2d752520ddc3b5832ab3"
+    },
+    {
+      "bytes": 6547,
+      "path": "author/src/corewsp/data.py",
+      "role": "remote_frozen_original",
+      "sha256": "04dbc021f342e75a32ad42137f67a5426379180d257b8ea3095f13838d43b132",
+      "storage": "retained/author/src/corewsp/data.py.gz",
+      "stored_bytes": 2702,
+      "stored_sha256": "d35bfac7d20410b0313bdf686ccde0fed8dfd249464cfecd651826a811f2563d"
+    },
+    {
+      "bytes": 8243,
+      "path": "author/src/corewsp/network.py",
+      "role": "remote_frozen_original",
+      "sha256": "e8c97a7edf0902332affc050aec3c1390fc915bb227ac554fa3d621eee25c941",
+      "storage": "retained/author/src/corewsp/network.py.gz",
+      "stored_bytes": 3082,
+      "stored_sha256": "c96f06c992f8330282d7af5ac2bfbf20b25c75b52ed85b49bb757801d5ab67fb"
+    },
+    {
+      "bytes": 3394,
+      "path": "author/src/corewsp/predict.py",
+      "role": "remote_frozen_original",
+      "sha256": "e608f8feb71030d1a69d3ad51b44283961fd5868cd1e5b7846ccface87b716f3",
+      "storage": "retained/author/src/corewsp/predict.py.gz",
+      "stored_bytes": 1484,
+      "stored_sha256": "484ea14812708d3d44dae39cd4234a59b224f8a57f13a59752d58558dcc8aa89"
+    },
+    {
+      "bytes": 3644,
+      "path": "author/src/corewsp/rounds.py",
+      "role": "remote_frozen_original",
+      "sha256": "172163600e0594817c31636163249c2fa689070906c68bcd5e2268a10a2ed0f3",
+      "storage": "retained/author/src/corewsp/rounds.py.gz",
+      "stored_bytes": 1671,
+      "stored_sha256": "249c590fbc29a5079e9189b782b7e8b27b452cde82ff0d3df146b20082391012"
+    },
+    {
+      "bytes": 5000,
+      "path": "author/src/corewsp/tabarena.py",
+      "role": "remote_frozen_original",
+      "sha256": "c217329a2bbe222c42d0388558de4a381cb4f5296c5abbc60346630c5caa159b",
+      "storage": "retained/author/src/corewsp/tabarena.py.gz",
+      "stored_bytes": 2335,
+      "stored_sha256": "d258e1680ab08efcae4b452794ea74397d45b8e61b1bda3ae00e28753e1ca3fa"
+    },
+    {
+      "bytes": 1387,
+      "path": "author/tests/fixtures/churn_split4/network.npz",
+      "role": "remote_frozen_original",
+      "sha256": "f56969e5a3b047d3844311d9cddcb1c506f1c58833385213be2deb069b76eca1",
+      "storage": "retained/author/tests/fixtures/churn_split4/network.npz.gz",
+      "stored_bytes": 905,
+      "stored_sha256": "70d53a537daeda6b3c8af6bd3a58f86fe35cf755fb3f04df9549f3dee490e9ef"
+    },
+    {
+      "bytes": 4933,
+      "path": "author/tests/fixtures/churn_split4/program.py",
+      "role": "remote_frozen_original",
+      "sha256": "11d49bf0cc01a89698ab106535f13552cd4ee9aafc7074b6950be6abdc3b8bdf",
+      "storage": "retained/author/tests/fixtures/churn_split4/program.py.gz",
+      "stored_bytes": 1930,
+      "stored_sha256": "32effc6654560052ecb04c4bebad34bef9b47bde71163050059a8b04ac063727"
+    },
+    {
+      "bytes": 898,
+      "path": "author/tests/fixtures/churn_split4/summary.json",
+      "role": "remote_frozen_original",
+      "sha256": "0c31279234a5e25fa5a1a2ea52618527e9e772a88f3666701f90f024654912aa",
+      "storage": "retained/author/tests/fixtures/churn_split4/summary.json.gz",
+      "stored_bytes": 562,
+      "stored_sha256": "d0ff6d33bcfa0997820ee2588798b21f1761a75a07e204899261780b7f170a9a"
+    },
+    {
+      "bytes": 2093,
+      "path": "author/tests/fixtures/paper_programs/blood-transfusion-service-center_split4/network.npz",
+      "role": "remote_frozen_original",
+      "sha256": "3f01d73c1152e31a51657e424ad2b2aa67e29531f1b3d4e64908e07dde833569",
+      "storage": "retained/author/tests/fixtures/paper_programs/blood-transfusion-service-center_split4/network.npz.gz",
+      "stored_bytes": 1648,
+      "stored_sha256": "835c3287312939593e7087cdb2c3e3dbc48426616b82fa038776c851af0ce4d1"
+    },
+    {
+      "bytes": 4687,
+      "path": "author/tests/fixtures/paper_programs/blood-transfusion-service-center_split4/program.py",
+      "role": "remote_frozen_original",
+      "sha256": "a089963936daabe20e58a626adf1ca225007e62fa11ff919f4efd5f03b636073",
+      "storage": "retained/author/tests/fixtures/paper_programs/blood-transfusion-service-center_split4/program.py.gz",
+      "stored_bytes": 1948,
+      "stored_sha256": "58631fba4b4d451dbf21518606f57aa09029b933a5f00b7a57702ec550baca64"
+    },
+    {
+      "bytes": 854,
+      "path": "author/tests/fixtures/paper_programs/blood-transfusion-service-center_split4/summary.json",
+      "role": "remote_frozen_original",
+      "sha256": "fd32236a61dd67238b2fb916146e690dedc742894e75bb6a77d99b01ae1fd780",
+      "storage": "retained/author/tests/fixtures/paper_programs/blood-transfusion-service-center_split4/summary.json.gz",
+      "stored_bytes": 540,
+      "stored_sha256": "8b2decff19b7885ad8987f2c81638f1eaeb02432a8ff1318568fc2be338f1c2d"
+    },
+    {
+      "bytes": 3379,
+      "path": "author/tests/fixtures/paper_programs/credit-g_split4/network.npz",
+      "role": "remote_frozen_original",
+      "sha256": "dd44cb07ef82178d7b1a5d3c9f925119e48f1b0515fe22f63f264306ef73c54c",
+      "storage": "retained/author/tests/fixtures/paper_programs/credit-g_split4/network.npz.gz",
+      "stored_bytes": 2926,
+      "stored_sha256": "594bdd1f20a6b52d14330a67d93e5300604be48a658a7fb3eb590f4b73d8daff"
+    },
+    {
+      "bytes": 2426,
+      "path": "author/tests/fixtures/paper_programs/credit-g_split4/program.py",
+      "role": "remote_frozen_original",
+      "sha256": "b8a85f122ea58fb85f2b0a1f87b8de2276bed434c78a502f3a62e8f31fd96635",
+      "storage": "retained/author/tests/fixtures/paper_programs/credit-g_split4/program.py.gz",
+      "stored_bytes": 1157,
+      "stored_sha256": "e82dcaea7c5db180b0bdd96464b37f0c3662cb09517acf67043bc6351a520863"
+    },
+    {
+      "bytes": 826,
+      "path": "author/tests/fixtures/paper_programs/credit-g_split4/summary.json",
+      "role": "remote_frozen_original",
+      "sha256": "e72571ac2e56f63575070b81c9deaa772870f0533559afacc4339c80eabfdffb",
+      "storage": "retained/author/tests/fixtures/paper_programs/credit-g_split4/summary.json.gz",
+      "stored_bytes": 512,
+      "stored_sha256": "2631b5cae4d2a9248c6d006564f65a1250ceb5b1ecd6052ecb5ee0d4e4fa5b43"
+    },
+    {
+      "bytes": 3521,
+      "path": "author/tests/test_rounds.py",
+      "role": "remote_frozen_original",
+      "sha256": "1b021bdc9c6e92deed4c0827af41f95c7ae99078d61ded01b51bb5b94567aa3d",
+      "storage": "retained/author/tests/test_rounds.py.gz",
+      "stored_bytes": 1470,
+      "stored_sha256": "bff2782e3ecab301029d11f35e005039d94bee24e41660931946871dc5c9a89c"
+    },
+    {
+      "bytes": 1055,
+      "path": "author/tools/make_fixtures.py",
+      "role": "remote_frozen_original",
+      "sha256": "07b57b832d83512c2e4be9277b41cd1abec7d9be4827a7fd62390514f1292d29",
+      "storage": "retained/author/tools/make_fixtures.py.gz",
+      "stored_bytes": 590,
+      "stored_sha256": "27ff681e0d1a9e26a6cbfb97bb3f537d4cba49a8a877667a70628933fedc0752"
+    },
+    {
+      "bytes": 4060,
+      "path": "collect_archive.py",
+      "role": "remote_frozen_original",
+      "sha256": "40595975af38f64268e4cf236845ee0e5bd8e3f148dcec556fd21cdada7a6cca",
+      "storage": "retained/collect_archive.py.gz",
+      "stored_bytes": 1871,
+      "stored_sha256": "4f4bd4026261e25a4c54f7e935020f94dbb213531407f0b6a60c878aed24f918"
+    },
+    {
+      "bytes": 46586,
+      "path": "dependency/PYPI_METADATA.json",
+      "role": "remote_frozen_original",
+      "sha256": "6cefea3e02108e597780dbc43d84b3cb9147476b1394a57f0941fe551d1351c4",
+      "storage": "retained/dependency/PYPI_METADATA.json.gz",
+      "stored_bytes": 9569,
+      "stored_sha256": "74a817ea98369ed2d92de86499b9b7c5083431a6b4643c5ae972f43b1c630bbe"
+    },
+    {
+      "bytes": 3327,
+      "path": "dependency/RESULT.json",
+      "role": "remote_frozen_original",
+      "sha256": "a26778f4f3a00055ea550194cf2b210f7fb9d1bb663988ade669a36446d7a163",
+      "storage": "retained/dependency/RESULT.json.gz",
+      "stored_bytes": 1493,
+      "stored_sha256": "74dc31268682b707de0a9bd92019e62b6ea629160bb87c791e375c71173c8ce8"
+    },
+    {
+      "bytes": 955,
+      "path": "dependency/SELECTED_WHEEL.json",
+      "role": "remote_frozen_original",
+      "sha256": "0b6fe95fe3ccf6255814997d2cf5bda317a1819a612f57eb1f117d9956dc0a5b",
+      "storage": "retained/dependency/SELECTED_WHEEL.json.gz",
+      "stored_bytes": 507,
+      "stored_sha256": "0f5f405795b540dc03dcc291d2fc2d10d4b8af6e426ecb511cb472b733b56d77"
+    },
+    {
+      "bytes": 643,
+      "path": "dependency/STARTED.json",
+      "role": "remote_frozen_original",
+      "sha256": "92e89097efde41e752a9699d6993b3d6197f7b88e410b2d1b078cedd2f162dbf",
+      "storage": "retained/dependency/STARTED.json.gz",
+      "stored_bytes": 428,
+      "stored_sha256": "4710d346b96f6a5db978e553069e078620b781b50d26afea449ad2b4aab9a82d"
+    },
+    {
+      "bytes": 153106,
+      "path": "dependency_range/MEMBER_MANIFEST.json",
+      "role": "remote_frozen_original",
+      "sha256": "a18cf7bef35e6a2df3f8a715daea11dd42d4701465207d8f2fedd5186ac29263",
+      "storage": "retained/dependency_range/MEMBER_MANIFEST.json.gz",
+      "stored_bytes": 44482,
+      "stored_sha256": "070099743e7bbd273e6cf0d661f57a306aa26cdbf52e57079c0d9cd50cc4d84d"
+    },
+    {
+      "bytes": 2822,
+      "path": "dependency_range/RESULT.json",
+      "role": "remote_frozen_original",
+      "sha256": "b9274dce6139e10d142cb6336d9ff46095c724b7a65e0cd0938e90244312d638",
+      "storage": "retained/dependency_range/RESULT.json.gz",
+      "stored_bytes": 1390,
+      "stored_sha256": "0b3e1000b8e219be0c3de08450ffdd6d3a7ab381aac70483c680549a7fae2d96"
+    },
+    {
+      "bytes": 955,
+      "path": "dependency_range/SELECTED_WHEEL.json",
+      "role": "remote_frozen_original",
+      "sha256": "0b6fe95fe3ccf6255814997d2cf5bda317a1819a612f57eb1f117d9956dc0a5b",
+      "storage": "retained/dependency_range/SELECTED_WHEEL.json.gz",
+      "stored_bytes": 507,
+      "stored_sha256": "0f5f405795b540dc03dcc291d2fc2d10d4b8af6e426ecb511cb472b733b56d77"
+    },
+    {
+      "bytes": 648,
+      "path": "dependency_range/STARTED.json",
+      "role": "remote_frozen_original",
+      "sha256": "ac00427a36792d907b5dd09458f6b6182e940108db4dc0654d51793eca4f7e30",
+      "storage": "retained/dependency_range/STARTED.json.gz",
+      "stored_bytes": 431,
+      "stored_sha256": "c48f0751d58990d267e262fd2fac563f984130ef0596b70183342c563c9c8af5"
+    },
+    {
+      "bytes": 5906,
+      "path": "metric_audit/RESULT.json",
+      "role": "remote_frozen_original",
+      "sha256": "a229c8baa028fb4d6f839568914715297c51940f447dc3eacf31819485c5a11e",
+      "storage": "retained/metric_audit/RESULT.json.gz",
+      "stored_bytes": 1296,
+      "stored_sha256": "cf6baa431fd1c3f7c73193e549e9df2baf72e0fe8b48f67d95bd0fcf658252e4"
+    },
+    {
+      "bytes": 9230,
+      "path": "prepare_dependency.py",
+      "role": "remote_frozen_original",
+      "sha256": "578c0b61e7b937e45dff4f93cafca653335f131ded3483c042fe16dfb06d3af9",
+      "storage": "retained/prepare_dependency.py.gz",
+      "stored_bytes": 3323,
+      "stored_sha256": "7692bc70c36789bdcaf684cde11d55aa41d40fb4977cfcfe933793e9d14963a3"
+    },
+    {
+      "bytes": 10227,
+      "path": "prepare_dependency_range.py",
+      "role": "remote_frozen_original",
+      "sha256": "65269af178ebdf72b556efc519c49929d4426671d1aa700d717e46af828fce51",
+      "storage": "retained/prepare_dependency_range.py.gz",
+      "stored_bytes": 3506,
+      "stored_sha256": "efbe4fb8885425693ae3a37d8ef377bc4efe6d4e805c61f032527ac63feebb63"
+    },
+    {
+      "bytes": 20806,
+      "path": "replay/CALLS.jsonl",
+      "role": "remote_frozen_original",
+      "sha256": "ac90f311c4db2f82fe4ab6f928b4dd117c58471fd6b9511dc4079ac559656e81",
+      "storage": "retained/replay/CALLS.jsonl.gz",
+      "stored_bytes": 3850,
+      "stored_sha256": "a992edc5c193290d60cff458f70d60ba261e2f3607111d8eea5578587b4efda1"
+    },
+    {
+      "bytes": 327338,
+      "path": "replay/OBSERVED_DEPENDENCY_FILES.json",
+      "role": "remote_frozen_original",
+      "sha256": "0b52f740f9df97d5a0a83704e00e2ef18782db133e53c5f51b483605bf1c9f82",
+      "storage": "retained/replay/OBSERVED_DEPENDENCY_FILES.json.gz",
+      "stored_bytes": 89345,
+      "stored_sha256": "86036575e473f87faa2c7ab31561e964ad718e33eaef4817886e245870fefa1d"
+    },
+    {
+      "bytes": 63230,
+      "path": "replay/RESULT.json",
+      "role": "remote_frozen_original",
+      "sha256": "0291b072ac1fd134a72308df92b4a331b60abcb8597451562847527049d7d276",
+      "storage": "retained/replay/RESULT.json.gz",
+      "stored_bytes": 9560,
+      "stored_sha256": "fcd5203ac411bd260a9da6cc59850cbc8a3a928edfdb77638f3b88235bf96b27"
+    },
+    {
+      "bytes": 343,
+      "path": "replay/STARTED.json",
+      "role": "remote_frozen_original",
+      "sha256": "522e2a21802647bb02103c0b7447628542ff90346d99818dda65a9d619de57b1",
+      "storage": "retained/replay/STARTED.json.gz",
+      "stored_bytes": 239,
+      "stored_sha256": "cda098a6100a8305f9ad0b1af25c33fe88b593d58e6f7213c2854d70c34250e7"
+    },
+    {
+      "bytes": 17784,
+      "path": "replay/blood-transfusion-service-center_split4/RESULT.json",
+      "role": "remote_frozen_original",
+      "sha256": "b62740261370a40ccf02f948e6f32feba6a26ace22c941e7579a53afabc18d68",
+      "storage": "retained/replay/blood-transfusion-service-center_split4/RESULT.json.gz",
+      "stored_bytes": 3406,
+      "stored_sha256": "12203c75d508470d789e6d93c6997a2b7b1d64194c703530322250b27ffcf436"
+    },
+    {
+      "bytes": 2094,
+      "path": "replay/blood-transfusion-service-center_split4/build_00.npz",
+      "role": "remote_frozen_original",
+      "sha256": "63bd5453da4006e4fc44f84486490c5b27cd0d7893ba75ed7103ddf78a1e0d75",
+      "storage": "retained/replay/blood-transfusion-service-center_split4/build_00.npz.gz",
+      "stored_bytes": 1647,
+      "stored_sha256": "3ee8cc7f88557fd2fc16b657c8714baa18df95c5aa44860212ca6d01d8d9b5ce"
+    },
+    {
+      "bytes": 2095,
+      "path": "replay/blood-transfusion-service-center_split4/build_01.npz",
+      "role": "remote_frozen_original",
+      "sha256": "8ce9f357db73e0d13925cbcacba94e554699ef2e538ead8b1313ff5bde27c22b",
+      "storage": "retained/replay/blood-transfusion-service-center_split4/build_01.npz.gz",
+      "stored_bytes": 1653,
+      "stored_sha256": "700f3db844a4063b4069d41d69dd1aed9c6aec295a8cb86664a7a8686ec2d79b"
+    },
+    {
+      "bytes": 2095,
+      "path": "replay/blood-transfusion-service-center_split4/build_02.npz",
+      "role": "remote_frozen_original",
+      "sha256": "17062ce42ad181ccf739947d2c04563458d7ac8d6afd852c3a27a53d108b45c7",
+      "storage": "retained/replay/blood-transfusion-service-center_split4/build_02.npz.gz",
+      "stored_bytes": 1652,
+      "stored_sha256": "fe0755748ec85f711984f9636905682ff3f45e2b4ed38abf578ed2eff0ffa561"
+    },
+    {
+      "bytes": 2094,
+      "path": "replay/blood-transfusion-service-center_split4/build_03.npz",
+      "role": "remote_frozen_original",
+      "sha256": "887c9cdac791561e96efeeab504db585689a352c25832732bdf5f577fb1b41b1",
+      "storage": "retained/replay/blood-transfusion-service-center_split4/build_03.npz.gz",
+      "stored_bytes": 1651,
+      "stored_sha256": "4fd4163a6575966eed6ec14f6c38dad0e57170bd65a97cc8f978d67f53b70322"
+    },
+    {
+      "bytes": 2093,
+      "path": "replay/blood-transfusion-service-center_split4/build_04.npz",
+      "role": "remote_frozen_original",
+      "sha256": "ebd41e16ef8a71258cef586be102814db130e9749c73f3ade90edb971a16ea9f",
+      "storage": "retained/replay/blood-transfusion-service-center_split4/build_04.npz.gz",
+      "stored_bytes": 1653,
+      "stored_sha256": "e72154e1d7c79dbba74ff791bd2e9bc70eda7332e85edeaa58d73aea170acb80"
+    },
+    {
+      "bytes": 2093,
+      "path": "replay/blood-transfusion-service-center_split4/build_05.npz",
+      "role": "remote_frozen_original",
+      "sha256": "3f01d73c1152e31a51657e424ad2b2aa67e29531f1b3d4e64908e07dde833569",
+      "storage": "retained/replay/blood-transfusion-service-center_split4/build_05.npz.gz",
+      "stored_bytes": 1648,
+      "stored_sha256": "835c3287312939593e7087cdb2c3e3dbc48426616b82fa038776c851af0ce4d1"
+    },
+    {
+      "bytes": 800,
+      "path": "replay/blood-transfusion-service-center_split4/forward_00.f64le",
+      "role": "remote_frozen_original",
+      "sha256": "2769c572ba8dd6abfc624ebc9307c28901f37a4c5e1092095fcf7585aab02a48",
+      "storage": "retained/replay/blood-transfusion-service-center_split4/forward_00.f64le.gz",
+      "stored_bytes": 600,
+      "stored_sha256": "6483c0d3b0d377cec27acf08c6e834d4d3995e0f525fb25f7883fb2677e873b6"
+    },
+    {
+      "bytes": 800,
+      "path": "replay/blood-transfusion-service-center_split4/forward_01.f64le",
+      "role": "remote_frozen_original",
+      "sha256": "f7b0d6658c8c97b8aabf1d4b576c01b2cb481d3e55fa62fecb8b238f94e512ca",
+      "storage": "retained/replay/blood-transfusion-service-center_split4/forward_01.f64le.gz",
+      "stored_bytes": 636,
+      "stored_sha256": "64e7c4303417b31336d235081bca95ca371c77c4f3f0d8b023e69bedb7679a07"
+    },
+    {
+      "bytes": 800,
+      "path": "replay/blood-transfusion-service-center_split4/forward_02.f64le",
+      "role": "remote_frozen_original",
+      "sha256": "18df434d674b54befd8745b642be9a7363a5bff9b3fc2c088a48706ff442a29a",
+      "storage": "retained/replay/blood-transfusion-service-center_split4/forward_02.f64le.gz",
+      "stored_bytes": 540,
+      "stored_sha256": "d55e3a73706fbe4a662549c1da95cbccb090276249bead7eed127d0f152fcefe"
+    },
+    {
+      "bytes": 800,
+      "path": "replay/blood-transfusion-service-center_split4/forward_03.f64le",
+      "role": "remote_frozen_original",
+      "sha256": "fa89b37becab44837f13abebd3c196dce5cf354df8320f1fe41a1720c7dc4dfe",
+      "storage": "retained/replay/blood-transfusion-service-center_split4/forward_03.f64le.gz",
+      "stored_bytes": 622,
+      "stored_sha256": "12a3b4741d1b6c7c42859f288fec2908abe0f120f05fef1047bfeb1afb51867d"
+    },
+    {
+      "bytes": 792,
+      "path": "replay/blood-transfusion-service-center_split4/forward_04.f64le",
+      "role": "remote_frozen_original",
+      "sha256": "007f1d22db3a93efa0c21617ed656fbc0ef74a72a08bab8cfbbb372c7c4da3e2",
+      "storage": "retained/replay/blood-transfusion-service-center_split4/forward_04.f64le.gz",
+      "stored_bytes": 556,
+      "stored_sha256": "523e88d924b0836ceb9d027965d89d61074e3da2542860c2dac46e5014805ccc"
+    },
+    {
+      "bytes": 3992,
+      "path": "replay/blood-transfusion-service-center_split4/forward_05.f64le",
+      "role": "remote_frozen_original",
+      "sha256": "e755062693ce41b6bf4543f1a2c7df406f8300ffda11b005dc7f151e44b31b71",
+      "storage": "retained/replay/blood-transfusion-service-center_split4/forward_05.f64le.gz",
+      "stored_bytes": 2282,
+      "stored_sha256": "0dbd525de2921e7c2b9f236649ebeb19b57d5336bca8080088efcd38d8039133"
+    },
+    {
+      "bytes": 3992,
+      "path": "replay/blood-transfusion-service-center_split4/forward_06.f64le",
+      "role": "remote_frozen_original",
+      "sha256": "e755062693ce41b6bf4543f1a2c7df406f8300ffda11b005dc7f151e44b31b71",
+      "storage": "retained/replay/blood-transfusion-service-center_split4/forward_06.f64le.gz",
+      "stored_bytes": 2282,
+      "stored_sha256": "0dbd525de2921e7c2b9f236649ebeb19b57d5336bca8080088efcd38d8039133"
+    },
+    {
+      "bytes": 3992,
+      "path": "replay/blood-transfusion-service-center_split4/oof.f64le",
+      "role": "remote_frozen_original",
+      "sha256": "3aab5f51aa40411dff6d45f50a4a391bee7128f18368c098f5e02dbb3f471fa2",
+      "storage": "retained/replay/blood-transfusion-service-center_split4/oof.f64le.gz",
+      "stored_bytes": 2749,
+      "stored_sha256": "a8063bac314ac37e8f6028a4f2346475ab03622e7d214c871a683a8f0e319d96"
+    },
+    {
+      "bytes": 1681,
+      "path": "replay/blood-transfusion-service-center_split4/preprocessing.json",
+      "role": "remote_frozen_original",
+      "sha256": "61a0883007c673d54cd8ad6c18a32be46c2d4597f2150d74e5b9b6fb0eac0f9d",
+      "storage": "retained/replay/blood-transfusion-service-center_split4/preprocessing.json.gz",
+      "stored_bytes": 639,
+      "stored_sha256": "bee1c76832b7426d171d30f8a086c9acd08ae21fc21ab15e6f551a541cb4c204"
+    },
+    {
+      "bytes": 2093,
+      "path": "replay/blood-transfusion-service-center_split4/rebuilt_full.npz",
+      "role": "remote_frozen_original",
+      "sha256": "3f01d73c1152e31a51657e424ad2b2aa67e29531f1b3d4e64908e07dde833569",
+      "storage": "retained/replay/blood-transfusion-service-center_split4/rebuilt_full.npz.gz",
+      "stored_bytes": 1648,
+      "stored_sha256": "835c3287312939593e7087cdb2c3e3dbc48426616b82fa038776c851af0ce4d1"
+    },
+    {
+      "bytes": 17724,
+      "path": "replay/churn_split4/RESULT.json",
+      "role": "remote_frozen_original",
+      "sha256": "25c1b344934be3c8cb65299f8a7089ec9e52aea5a72a659ee4f7201aa4760a13",
+      "storage": "retained/replay/churn_split4/RESULT.json.gz",
+      "stored_bytes": 3735,
+      "stored_sha256": "373f1ddab9bbb81c6d43a26a868fcb0208485a79ab5a88bb05b580c9cd79e425"
+    },
+    {
+      "bytes": 1387,
+      "path": "replay/churn_split4/build_00.npz",
+      "role": "remote_frozen_original",
+      "sha256": "34ae88156ce27bfba0bac23ec72e07fb0f5948c9843ada43aaa0b6e4db7ba5ac",
+      "storage": "retained/replay/churn_split4/build_00.npz.gz",
+      "stored_bytes": 904,
+      "stored_sha256": "380391a1cf916edb39a0d77327eec1e6ba0ee5a305ec88f513a1ba9dab2e7403"
+    },
+    {
+      "bytes": 1386,
+      "path": "replay/churn_split4/build_01.npz",
+      "role": "remote_frozen_original",
+      "sha256": "f037a2699ec6ce883e986c5d4805657fca4c07d66bf72c884bb1086cdc54b029",
+      "storage": "retained/replay/churn_split4/build_01.npz.gz",
+      "stored_bytes": 900,
+      "stored_sha256": "a68622b9b8c5c93a844379ae40030f564ad47214ab0e5d0a847e077e5da02f7d"
+    },
+    {
+      "bytes": 1390,
+      "path": "replay/churn_split4/build_02.npz",
+      "role": "remote_frozen_original",
+      "sha256": "8ef079df1b12749be5f81f4273feb040d0948afddd12f969d95f069e2200b90a",
+      "storage": "retained/replay/churn_split4/build_02.npz.gz",
+      "stored_bytes": 905,
+      "stored_sha256": "936593b4fd17bb203304a9d7868a1cac932435ca4f76c764a6470e758a410934"
+    },
+    {
+      "bytes": 1381,
+      "path": "replay/churn_split4/build_03.npz",
+      "role": "remote_frozen_original",
+      "sha256": "55d604528d91f7c64c8af6504858ee48332ea39fa7add7c7870fd1c8ff1a3195",
+      "storage": "retained/replay/churn_split4/build_03.npz.gz",
+      "stored_bytes": 898,
+      "stored_sha256": "58a57aab7f01e8f29de60dddec74b66fc2f3ff5da5573b6c0decfb57dcd2a6b0"
+    },
+    {
+      "bytes": 1387,
+      "path": "replay/churn_split4/build_04.npz",
+      "role": "remote_frozen_original",
+      "sha256": "801dd19b412b9e9bc3c51e819bf7183279f513d90f36c3e39c0b99580f755cc1",
+      "storage": "retained/replay/churn_split4/build_04.npz.gz",
+      "stored_bytes": 903,
+      "stored_sha256": "967fde59556c99fbed1b1bfb5b153711828f0c55e3438c6a57acb24bf5c8e57a"
+    },
+    {
+      "bytes": 1387,
+      "path": "replay/churn_split4/build_05.npz",
+      "role": "remote_frozen_original",
+      "sha256": "f56969e5a3b047d3844311d9cddcb1c506f1c58833385213be2deb069b76eca1",
+      "storage": "retained/replay/churn_split4/build_05.npz.gz",
+      "stored_bytes": 905,
+      "stored_sha256": "70d53a537daeda6b3c8af6bd3a58f86fe35cf755fb3f04df9549f3dee490e9ef"
+    },
+    {
+      "bytes": 5344,
+      "path": "replay/churn_split4/forward_00.f64le",
+      "role": "remote_frozen_original",
+      "sha256": "c7fe075ff3c60be550052161b7504f705429dda815511cc261550f39d8b8bf7f",
+      "storage": "retained/replay/churn_split4/forward_00.f64le.gz",
+      "stored_bytes": 701,
+      "stored_sha256": "bb7f3a6995f4a020ddfbf8990973a1a26f3dc763a34b536fa2c8212cd77873fa"
+    },
+    {
+      "bytes": 5336,
+      "path": "replay/churn_split4/forward_01.f64le",
+      "role": "remote_frozen_original",
+      "sha256": "e9ec62f0691e3455218b61490d0072205d17c8cf61971250f31b301a40d4bf94",
+      "storage": "retained/replay/churn_split4/forward_01.f64le.gz",
+      "stored_bytes": 759,
+      "stored_sha256": "048a9eaec063ef53fa277416acd936099cf2535f056c34f530aefbd3af766518"
+    },
+    {
+      "bytes": 5328,
+      "path": "replay/churn_split4/forward_02.f64le",
+      "role": "remote_frozen_original",
+      "sha256": "666cbe0abfa0e98da12abc199f445efe8491230c53bd6376b614d9298d18fdf3",
+      "storage": "retained/replay/churn_split4/forward_02.f64le.gz",
+      "stored_bytes": 594,
+      "stored_sha256": "7eed3755cd89d9be5cf091ce0b6ebdf0624fc76ceba73e5aae4bb184404eb022"
+    },
+    {
+      "bytes": 5328,
+      "path": "replay/churn_split4/forward_03.f64le",
+      "role": "remote_frozen_original",
+      "sha256": "d5057a9e4d023ecf1918ddee66bed2ca7b8689661059e57040ebca872bf7d773",
+      "storage": "retained/replay/churn_split4/forward_03.f64le.gz",
+      "stored_bytes": 735,
+      "stored_sha256": "382dbfeaedff0c90e112d33e3bebefe42b50121d70e8ca78a0fdd5941f8e0e66"
+    },
+    {
+      "bytes": 5328,
+      "path": "replay/churn_split4/forward_04.f64le",
+      "role": "remote_frozen_original",
+      "sha256": "ad0f45e27e635ec5ded9a55c0384e727be935ccdfdf132e572055eb9845dc9c8",
+      "storage": "retained/replay/churn_split4/forward_04.f64le.gz",
+      "stored_bytes": 692,
+      "stored_sha256": "bfe2d87a9c3b07dabf41c5e1640b71b43191501d51505eb4ece3cd579da1dd49"
+    },
+    {
+      "bytes": 26664,
+      "path": "replay/churn_split4/forward_05.f64le",
+      "role": "remote_frozen_original",
+      "sha256": "ee9f700fe8261f618e7778d837978969a35110fcef59e311b7ad691d19b88494",
+      "storage": "retained/replay/churn_split4/forward_05.f64le.gz",
+      "stored_bytes": 3104,
+      "stored_sha256": "289f1a6c876ad42417d5114584b47dce92e7695503d85b926955543b83e16912"
+    },
+    {
+      "bytes": 26664,
+      "path": "replay/churn_split4/forward_06.f64le",
+      "role": "remote_frozen_original",
+      "sha256": "ee9f700fe8261f618e7778d837978969a35110fcef59e311b7ad691d19b88494",
+      "storage": "retained/replay/churn_split4/forward_06.f64le.gz",
+      "stored_bytes": 3104,
+      "stored_sha256": "289f1a6c876ad42417d5114584b47dce92e7695503d85b926955543b83e16912"
+    },
+    {
+      "bytes": 26664,
+      "path": "replay/churn_split4/oof.f64le",
+      "role": "remote_frozen_original",
+      "sha256": "536f574a36ae664a7b33c220eaf1e201d1e7f3870da77f1c439a7e53c2baab26",
+      "storage": "retained/replay/churn_split4/oof.f64le.gz",
+      "stored_bytes": 4923,
+      "stored_sha256": "813c6546e926fa7aeee8399492e91af5c271cfcbed644ed3f7ffc8a52c914e93"
+    },
+    {
+      "bytes": 1349,
+      "path": "replay/churn_split4/preprocessing.json",
+      "role": "remote_frozen_original",
+      "sha256": "f51bf001dd905dcd8dd841f11f10f029b60e7ba71801f89c42e751f5bfd3e183",
+      "storage": "retained/replay/churn_split4/preprocessing.json.gz",
+      "stored_bytes": 312,
+      "stored_sha256": "53b240153658e4e58616ec6da9394a5874c91e56de6c2ee8e008b9db9fcbcadf"
+    },
+    {
+      "bytes": 1387,
+      "path": "replay/churn_split4/rebuilt_full.npz",
+      "role": "remote_frozen_original",
+      "sha256": "f56969e5a3b047d3844311d9cddcb1c506f1c58833385213be2deb069b76eca1",
+      "storage": "retained/replay/churn_split4/rebuilt_full.npz.gz",
+      "stored_bytes": 905,
+      "stored_sha256": "70d53a537daeda6b3c8af6bd3a58f86fe35cf755fb3f04df9549f3dee490e9ef"
+    },
+    {
+      "bytes": 17654,
+      "path": "replay/credit-g_split4/RESULT.json",
+      "role": "remote_frozen_original",
+      "sha256": "1ffa03d9c3615ca7db2c572da6a65e2cb895230e7081b1e61bf1a2ae20e95c4f",
+      "storage": "retained/replay/credit-g_split4/RESULT.json.gz",
+      "stored_bytes": 3374,
+      "stored_sha256": "f0a11f52a833ea524694e776812303be592030eb5f2b1f3388a9c79e3efc412f"
+    },
+    {
+      "bytes": 3392,
+      "path": "replay/credit-g_split4/build_00.npz",
+      "role": "remote_frozen_original",
+      "sha256": "91077478da08ecb5403828cbbf082fba0422ac6d404065de21b54f09c133f0e8",
+      "storage": "retained/replay/credit-g_split4/build_00.npz.gz",
+      "stored_bytes": 2935,
+      "stored_sha256": "b8ff78a03e0dd4a756574d6d5aa1995f5263f5add3193347536bae45ba4f0aef"
+    },
+    {
+      "bytes": 3414,
+      "path": "replay/credit-g_split4/build_01.npz",
+      "role": "remote_frozen_original",
+      "sha256": "a4a973fdb64d9235a41ab339fed5ca7be85a199b23cac631b8e3d4d400d0b9a0",
+      "storage": "retained/replay/credit-g_split4/build_01.npz.gz",
+      "stored_bytes": 2954,
+      "stored_sha256": "8e52b824a885fcf94736a846f698a22260dc862f2af884d02725ba2a4566a59b"
+    },
+    {
+      "bytes": 3383,
+      "path": "replay/credit-g_split4/build_02.npz",
+      "role": "remote_frozen_original",
+      "sha256": "c5d4e92db12c1c673568101ff7d42f05d2aa4b73aa1dd44626e103eee20947ed",
+      "storage": "retained/replay/credit-g_split4/build_02.npz.gz",
+      "stored_bytes": 2924,
+      "stored_sha256": "255d5ffe95c8eb28822649409f2cbb676181219225fae0495d46c31b709a2697"
+    },
+    {
+      "bytes": 3399,
+      "path": "replay/credit-g_split4/build_03.npz",
+      "role": "remote_frozen_original",
+      "sha256": "e222a80c8351831ced4e63eabfb6440696efb92014268d5fc0ff6f76ab1e583a",
+      "storage": "retained/replay/credit-g_split4/build_03.npz.gz",
+      "stored_bytes": 2948,
+      "stored_sha256": "6b26b3476235c2507419f3f6383eeecfb4a37fb1aa47e4f07096f26e07be4c00"
+    },
+    {
+      "bytes": 3412,
+      "path": "replay/credit-g_split4/build_04.npz",
+      "role": "remote_frozen_original",
+      "sha256": "2d235139746b65e3174f0347ca3e8126f04b5f16710aba68cb813e4b5e139335",
+      "storage": "retained/replay/credit-g_split4/build_04.npz.gz",
+      "stored_bytes": 2954,
+      "stored_sha256": "a756f4c070c6afc0512666aa680e3d7f0ad820a0fb1b67a48a6d1fd41e881480"
+    },
+    {
+      "bytes": 3379,
+      "path": "replay/credit-g_split4/build_05.npz",
+      "role": "remote_frozen_original",
+      "sha256": "dd44cb07ef82178d7b1a5d3c9f925119e48f1b0515fe22f63f264306ef73c54c",
+      "storage": "retained/replay/credit-g_split4/build_05.npz.gz",
+      "stored_bytes": 2926,
+      "stored_sha256": "594bdd1f20a6b52d14330a67d93e5300604be48a658a7fb3eb590f4b73d8daff"
+    },
+    {
+      "bytes": 1072,
+      "path": "replay/credit-g_split4/forward_00.f64le",
+      "role": "remote_frozen_original",
+      "sha256": "21e399f28b496a812079a703a9fa6387918d654c5d9219a2826bf3c93f997a98",
+      "storage": "retained/replay/credit-g_split4/forward_00.f64le.gz",
+      "stored_bytes": 1089,
+      "stored_sha256": "0c55dfdc9109bad0c4c55a63b1faa3a19a22cbfa3b616c2a4214aa26192c5153"
+    },
+    {
+      "bytes": 1072,
+      "path": "replay/credit-g_split4/forward_01.f64le",
+      "role": "remote_frozen_original",
+      "sha256": "1de30d17bbd67acfddf2b84a65533502a5e567a68763ba181b314c009785d1dd",
+      "storage": "retained/replay/credit-g_split4/forward_01.f64le.gz",
+      "stored_bytes": 1093,
+      "stored_sha256": "76e882ccef04e6f07db37bea2542ed78d2eb8c224d07550f92f1d683548ba96a"
+    },
+    {
+      "bytes": 1064,
+      "path": "replay/credit-g_split4/forward_02.f64le",
+      "role": "remote_frozen_original",
+      "sha256": "6feda854ed9afb5808b11166950c74bd45873f3e73ea4f40c25acf3cfdd85dae",
+      "storage": "retained/replay/credit-g_split4/forward_02.f64le.gz",
+      "stored_bytes": 1081,
+      "stored_sha256": "2b142b708727c75173eb473e848cdc393fd1ad0f75a62c2338fedc8ba9929aa7"
+    },
+    {
+      "bytes": 1064,
+      "path": "replay/credit-g_split4/forward_03.f64le",
+      "role": "remote_frozen_original",
+      "sha256": "b4a9000ecc9263be0b7e3396e6f0b35e3d00d94fd6ff3fbb20ed5e7f220d67b1",
+      "storage": "retained/replay/credit-g_split4/forward_03.f64le.gz",
+      "stored_bytes": 1079,
+      "stored_sha256": "f2d81be3f65433aa837b53dc0245ab7213127e51353df590195bbf21010c03bf"
+    },
+    {
+      "bytes": 1064,
+      "path": "replay/credit-g_split4/forward_04.f64le",
+      "role": "remote_frozen_original",
+      "sha256": "ea718d179c9802e5b69ffc9f3b3fea72781cd7f40fc954dc125708f196abbacb",
+      "storage": "retained/replay/credit-g_split4/forward_04.f64le.gz",
+      "stored_bytes": 1075,
+      "stored_sha256": "630ef7994b74d1cc7205666b02f245568d7add5fdbe846dc1177e1f6a16f6a7f"
+    },
+    {
+      "bytes": 5336,
+      "path": "replay/credit-g_split4/forward_05.f64le",
+      "role": "remote_frozen_original",
+      "sha256": "d76e543a9b84c78f13a97b30f34bbfc11f659f6f7a902e905a8da79a5321428a",
+      "storage": "retained/replay/credit-g_split4/forward_05.f64le.gz",
+      "stored_bytes": 5085,
+      "stored_sha256": "1845ffe9cd68b788017344ebd36776c6b275b00c05274cc75a00331d5e861f0c"
+    },
+    {
+      "bytes": 5336,
+      "path": "replay/credit-g_split4/forward_06.f64le",
+      "role": "remote_frozen_original",
+      "sha256": "d76e543a9b84c78f13a97b30f34bbfc11f659f6f7a902e905a8da79a5321428a",
+      "storage": "retained/replay/credit-g_split4/forward_06.f64le.gz",
+      "stored_bytes": 5085,
+      "stored_sha256": "1845ffe9cd68b788017344ebd36776c6b275b00c05274cc75a00331d5e861f0c"
+    },
+    {
+      "bytes": 5336,
+      "path": "replay/credit-g_split4/oof.f64le",
+      "role": "remote_frozen_original",
+      "sha256": "9a70ef9e2049dd50d743ab67d881a599b9663a3a65d111dc77b452db861e0adc",
+      "storage": "retained/replay/credit-g_split4/oof.f64le.gz",
+      "stored_bytes": 5065,
+      "stored_sha256": "211e6321556136347fb8ce5be9a699f350ae4237e66a93d55a9382b64ccfa9bd"
+    },
+    {
+      "bytes": 5830,
+      "path": "replay/credit-g_split4/preprocessing.json",
+      "role": "remote_frozen_original",
+      "sha256": "25e0c58088e9e96a4d7181bf6279950d10b977a8b9e6cd78d9fc85f62c241c84",
+      "storage": "retained/replay/credit-g_split4/preprocessing.json.gz",
+      "stored_bytes": 1618,
+      "stored_sha256": "aca751293d81e1be2e5ff5c98392f5ecf49490240fe686fac2ad8c87d1413d33"
+    },
+    {
+      "bytes": 3379,
+      "path": "replay/credit-g_split4/rebuilt_full.npz",
+      "role": "remote_frozen_original",
+      "sha256": "dd44cb07ef82178d7b1a5d3c9f925119e48f1b0515fe22f63f264306ef73c54c",
+      "storage": "retained/replay/credit-g_split4/rebuilt_full.npz.gz",
+      "stored_bytes": 2926,
+      "stored_sha256": "594bdd1f20a6b52d14330a67d93e5300604be48a658a7fb3eb590f4b73d8daff"
+    },
+    {
+      "bytes": 23683,
+      "path": "replay.py",
+      "role": "remote_frozen_original",
+      "sha256": "c36c3c3aabb20ff90b49062f1f287b151ca594805a1e65662b116188cea3a53c",
+      "storage": "retained/replay.py.gz",
+      "stored_bytes": 6906,
+      "stored_sha256": "8677302f9a2be7864b87b242c153807616cbaaeb94f8059a7e02c70e5421b8ad"
+    },
+    {
+      "bytes": 16880,
+      "path": "verify_replay.py",
+      "role": "remote_frozen_original",
+      "sha256": "0a5b9dcd2b45f61f1caeafd85b388923448db8b946f7a5b91d6a6fac5b6bd256",
+      "storage": "retained/verify_replay.py.gz",
+      "stored_bytes": 5669,
+      "stored_sha256": "5587745398a2eaba765f05dcf1d30e026a11a4aabbe6adc319dfceef94c55158"
+    },
+    {
+      "bytes": 5363,
+      "path": "publication_history/PLAN_DRAFT.md",
+      "role": "local_immutable_history",
+      "sha256": "a1e1f6d913e652d508dcd27c3d14f72d07d19b05b3ec307dd94d889a6116029f",
+      "storage": "retained/publication_history/PLAN_DRAFT.md.gz",
+      "stored_bytes": 2692,
+      "stored_sha256": "25d6cc5c3d2e30a3b6b6c67849cf4dc0c70f5daaddb78b31dccedd1a0320f70d"
+    },
+    {
+      "bytes": 96625,
+      "path": "publication_history/SOURCE_CAPTURE.json",
+      "role": "local_immutable_history",
+      "sha256": "a9363cb9103c28668e44ba55c21da34aa05bbf15674fe3c6ab2f3cc45eb257aa",
+      "storage": "retained/publication_history/SOURCE_CAPTURE.json.gz",
+      "stored_bytes": 34759,
+      "stored_sha256": "c88c1a00aee3471559e6f9c3fa65848008799a4ebdab61bff022809f55fc28d3"
+    },
+    {
+      "bytes": 16799,
+      "path": "publication_history/ADDITIONAL_SOURCE_CAPTURE.json",
+      "role": "local_immutable_history",
+      "sha256": "f891f22e8e0fa528438ad0fec67250484a03fdc0cd4461246a1e340609911247",
+      "storage": "retained/publication_history/ADDITIONAL_SOURCE_CAPTURE.json.gz",
+      "stored_bytes": 9126,
+      "stored_sha256": "747f0145a764d0a8786081fe13477590d2b08c98500fa233db6f76254e279bc2"
+    },
+    {
+      "bytes": 1378,
+      "path": "publication_history/LICENSE_CAPTURE.json",
+      "role": "local_immutable_history",
+      "sha256": "b179b395868c28130f02a8134a8301598eff76b093c352c835cf8bd7d24f93ae",
+      "storage": "retained/publication_history/LICENSE_CAPTURE.json.gz",
+      "stored_bytes": 874,
+      "stored_sha256": "573734c1a5e97f80a05273001703dbf52e3fdd74128439873ae7d1ab29ac61cc"
+    },
+    {
+      "bytes": 17143,
+      "path": "publication_history/ACQUISITION_EXECUTION_RECEIPTS.json",
+      "role": "local_immutable_history",
+      "sha256": "56f24a7b49d42c0e21e79c2f1ccdd421777db1003e6c5707194684aecbc265cb",
+      "storage": "retained/publication_history/ACQUISITION_EXECUTION_RECEIPTS.json.gz",
+      "stored_bytes": 7805,
+      "stored_sha256": "d0f45ee17b632c091b4dd37ca474c9b3a1cf24645ddbcf2ac59959e9cd2706e6"
+    },
+    {
+      "bytes": 11723,
+      "path": "publication_history/DEPENDENCY_EXECUTION_RECEIPTS.json",
+      "role": "local_immutable_history",
+      "sha256": "c7bba796d762ac896dbf5438057f794dbba9e2ad5310e08f171887a5770cdaf2",
+      "storage": "retained/publication_history/DEPENDENCY_EXECUTION_RECEIPTS.json.gz",
+      "stored_bytes": 4434,
+      "stored_sha256": "055519804e20aee4eaee58b7708e7630402cbffdf7de905a44ce64745c13db30"
+    },
+    {
+      "bytes": 9465,
+      "path": "publication_history/DEPENDENCY_RANGE_EXECUTION_RECEIPTS.json",
+      "role": "local_immutable_history",
+      "sha256": "609ec825f8f7434a5dccc74c2ac40cac1707136eae3c43a516269c6bfcb0cab5",
+      "storage": "retained/publication_history/DEPENDENCY_RANGE_EXECUTION_RECEIPTS.json.gz",
+      "stored_bytes": 4135,
+      "stored_sha256": "979ae00c4f2e0e7a79aa2bda9d7880b3d6a3d986d448ae719be1feeb53fd6635"
+    },
+    {
+      "bytes": 93674,
+      "path": "publication_history/REPLAY_EXECUTION_CAPTURE.json",
+      "role": "local_immutable_history",
+      "sha256": "69d07c70d20150de24dc9b278a307024784398d6ce8e517516a638b620b88efe",
+      "storage": "retained/publication_history/REPLAY_EXECUTION_CAPTURE.json.gz",
+      "stored_bytes": 19339,
+      "stored_sha256": "a3b1b2e1b04cc8ced6b078ba52a7f4ed05ee0ea41d5d3bf1d917b3fc4de16e18"
+    },
+    {
+      "bytes": 8342,
+      "path": "publication_history/INDEPENDENT_RESULT_TRANSPORT.json",
+      "role": "local_immutable_history",
+      "sha256": "1127d3e0c4fcdc03a76dc3c98437123ee3685c69bf410c950528648461d6b3a4",
+      "storage": "retained/publication_history/INDEPENDENT_RESULT_TRANSPORT.json.gz",
+      "stored_bytes": 2524,
+      "stored_sha256": "e11341eb32cd3d05d9d3172b46edcb91d95b56e9f0829bd8db2e6a23903697ae"
+    },
+    {
+      "bytes": 6888,
+      "path": "publication_history/PUBLICATION_COLLECTION_RECEIPTS.json",
+      "role": "local_immutable_history",
+      "sha256": "66b505dfcf4ad8e8e9598abb7612e6c8a4054c4b6b5dbd55bc198e55755afa9f",
+      "storage": "retained/publication_history/PUBLICATION_COLLECTION_RECEIPTS.json.gz",
+      "stored_bytes": 1872,
+      "stored_sha256": "1e9d0662def484fe5df01c5cd40e6eccbaf29ef3d1259664136c33e04530145e"
+    },
+    {
+      "bytes": 2522,
+      "path": "publication_history/ARCHIVE_TRANSPORT.json",
+      "role": "local_immutable_history",
+      "sha256": "94a38654f409f063b86dca6c4a578ea3040c9e88c14090c5971d8f0eb497ebc6",
+      "storage": "retained/publication_history/ARCHIVE_TRANSPORT.json.gz",
+      "stored_bytes": 643,
+      "stored_sha256": "97124bde684d1ae97d3202b9deb9e19422885f1f66cc36d6220d2d82bc859cc7"
+    },
+    {
+      "bytes": 23428,
+      "path": "publication_history/replay_preseal_v1.py",
+      "role": "local_immutable_history",
+      "sha256": "4653aeb5517d93d5594b6989ce3a971221f3cfa66680a6990fc517bf76fbfc34",
+      "storage": "retained/publication_history/replay_preseal_v1.py.gz",
+      "stored_bytes": 6874,
+      "stored_sha256": "4d65d6b3d4bfea261bfe21932368af7c874e35bb47b058be3d71b18ba7f85149"
+    },
+    {
+      "bytes": 15907,
+      "path": "publication_history/verify_replay_preseal_v1.py",
+      "role": "local_immutable_history",
+      "sha256": "661b80dbd578f9f7172bff9561a28ef41933797d01e8db7b9e5ad5fc1d1f009d",
+      "storage": "retained/publication_history/verify_replay_preseal_v1.py.gz",
+      "stored_bytes": 5457,
+      "stored_sha256": "a8be94e26280846eec736cf7eab8f42b85e255f13e3b21cb36425bb4235c7297"
+    }
+  ],
+  "new_author_builds": 0,
+  "new_model_forwards": 0,
+  "new_optimizer_calls": 0,
+  "original_bytes": 1458939,
+  "original_count": 125,
+  "remote_collection_zip_sha256": "d8bec93223a3cc1874c1ec07ec2bc0a91e3d7583d82756cc64f58d237e41fe41",
+  "remote_originals_manifest_sha256": "c1dcaa8bc91ceeda8bc177cc48f4a00c0ee3334d4b26c2c81eb7b0066305164d",
+  "schema": "corewsp.publication.exact-originals.v1"
+}

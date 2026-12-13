@@ -1,0 +1,55 @@
+{
+  "algorithm": "one min-L1 Q147 HiGHS solve; fixed internal2delta/finaldelta; if infeasible one original-margin Farkas witness with exact box residual penalty",
+  "candidate_solves_max": 1,
+  "delta": "1/1048576",
+  "independent_holdout": false,
+  "inputs": {
+    "audit_0000": {
+      "bytes": 1405599,
+      "path": "/workspace/scratch/119312d02645/runtime_wsp/native08-source-recovery/actual-run-20261204-v1/output/01-audit-0000.json",
+      "sha256": "01220459c4159809f8d6928e6ec44bd410462ad1a45582877f9ca10d670b99d9"
+    },
+    "audit_0032": {
+      "bytes": 1109705,
+      "path": "/workspace/scratch/119312d02645/runtime_wsp/native08-source-recovery/actual-run-20261204-v1/output/02-audit-0032.json",
+      "sha256": "91d09152b17daa81e366a7eefdf9203328ecdd5ed47777d06571d48fc8ff0948"
+    },
+    "belief_candidate": {
+      "bytes": 641536,
+      "path": "/workspace/scratch/119312d02645/neuron_audit/fit53_b49_safety_20261204/CANDIDATE_MODEL.json",
+      "sha256": "be7bdcc10f14e755ec68b3223bdd78fe5774c375ae2d1cc9f38f96075fc42fae"
+    },
+    "native_reader": {
+      "bytes": 1279461,
+      "path": "/workspace/scratch/119312d02645/neuron_audit/fit53_b49_safety_20261204/native_evidence/reader-candidate.response.json",
+      "sha256": "80732f1420a7dea2865688b5655388a3999cc162ecc610784646d9dcade9b145"
+    },
+    "original_model": {
+      "bytes": 384444,
+      "path": "/workspace/scratch/119312d02645/runtime_wsp/native08-source-recovery/actual-run-20261204-v1/inputs/BASELINE_MODEL.json",
+      "sha256": "d64fe724e54a73aed5ae4bb638e8b2f0ffd2168668016b038cfd57d5b72b8f0c"
+    }
+  },
+  "inputs_previously_disclosed": true,
+  "l1": 128,
+  "linf": 16,
+  "no_native_quality_before_affine_acceptance": true,
+  "numerical_scope": "same disclosed normalized 792 complete States; fixed accepted B49 and encoder",
+  "primary_failure_policy": "preserve exact failure; no alternate candidate solve",
+  "resource": {
+    "affinity_cores": 1,
+    "blas_threads": 1,
+    "host": "current cloud executor CPU"
+  },
+  "schema": "hepta.fit53-q147-plan.v1",
+  "sealed_at_ns": 1796382522978975261,
+  "selection": "no post-result targets or hyperparameter choices",
+  "solver_time_seconds_each": 60,
+  "source_review": "independent agent reviewed effective-action/interval/Farkas theorem and requested explicit shape checks before seal",
+  "sources": {
+    "THEOREM.md": "78b65c24c12614b5a700913722ba75ea3fc56284a438912bc149c0e97206f67e",
+    "compile.py": "912ae7e14171114b5c0093ce40e1b6f68595debc223c891442a2aab6be69eec1",
+    "exact.py": "549abfae8ae1474a5e91f10add739995a8ed3e76f9a5482afe847fa99a5dd1b4"
+  },
+  "witness_solves_max": 1
+}
