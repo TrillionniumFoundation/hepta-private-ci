@@ -310,6 +310,21 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
     .await?;
     assert_eq!(compaction.owner_agent_id(), owner.as_str());
     assert_eq!(compaction.reconcile_startup(compaction_now).await?, 0);
+    assert_eq!(compaction.metrics_snapshot().await.sample_count, 0);
+    assert!(
+        compaction
+            .recover_current_checkpoint(
+                "scope:product-recovery",
+                "purpose:product-recovery",
+                compaction_now
+            )
+            .await?
+            .is_none()
+    );
+    let timing = compaction.metrics_snapshot().await;
+    assert_eq!(timing.sample_count, 1);
+    assert_eq!(timing.successful_operations, 1);
+    assert_eq!(timing.failed_operations, 0);
     assert_eq!(host.writer().recovery_anchor().await?, expected);
 
     let now = i64::try_from(now_unix_seconds()?)?;
