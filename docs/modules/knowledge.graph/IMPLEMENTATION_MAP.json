@@ -76,6 +76,10 @@
         {
           "path": "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
           "symbol": "qualification_knowledge_graph_capacity_receipt"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/cognitive_kg_history_tests.rs",
+          "symbol": "qualification_kg_history_reopen_no_resurrection"
         }
       ],
       "sourcePathExists": true,
@@ -104,7 +108,19 @@
           "symbol": "qualification_knowledge_graph_capacity_receipt"
         },
         "codex-rs/hepta-kg/src/prompt_factor_tests.rs",
-        "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs"
+        "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
+        {
+          "path": "codex-rs/hepta-kg/src/generation_tests.rs",
+          "symbol": "generation_validation_rejects_conflicting_support_identity_with_valid_digest"
+        },
+        {
+          "path": "codex-rs/hepta-kg/src/generation_tests.rs",
+          "symbol": "indexed_relation_queries_preserve_full_scan_receipts_and_request_errors"
+        },
+        {
+          "path": "codex-rs/hepta-kg/src/generation_tests.rs",
+          "symbol": "sparse_indexed_queries_only_inspect_incident_edges_and_their_endpoints"
+        }
       ],
       "sourcePathExists": true,
       "designOperation": "query_relations",
@@ -205,7 +221,10 @@
     "codex-rs/hepta-prompt-optimizer/Cargo.toml",
     "codex-rs/hepta-prompt-optimizer/src/lib.rs",
     "codex-rs/hepta-prompt-optimizer/src/graph.rs",
-    "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs"
+    "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
+    "codex-rs/hepta-kg/src/indexed_query.rs",
+    "codex-rs/hepta-memory/src/cognitive_retrieval_observation.rs",
+    "codex-rs/hepta-memory/src/cognitive_kg_history_tests.rs"
   ],
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
