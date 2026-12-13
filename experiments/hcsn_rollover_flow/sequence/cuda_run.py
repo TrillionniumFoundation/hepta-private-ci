@@ -73,7 +73,10 @@ if __name__ == "__main__":
     extended = sys.argv[2:3] == ["controls"]
     from sequence.scale import size, SHAPES
     scaling = len(sys.argv)>2 and sys.argv[2] in SHAPES
-    quote = sys.argv[2:3] == ["quote"]
+    midpoint = sys.argv[2:3] == ["midpoint"]
+    bank = midpoint or sys.argv[2:3] == ["bank"]
+    intervene = bank or sys.argv[2:3] == ["intervene"]
+    quote = intervene or sys.argv[2:3] == ["quote"]
     transfer = quote or sys.argv[2:3] == ["replicate"]
     tuned = transfer or sys.argv[2:3] == ["tune"]
     deep = scaling or extended or tuned or sys.argv[2:3] == ["blocks"]
@@ -102,9 +105,18 @@ if __name__ == "__main__":
     if quote:
         from sequence.quote import build
         code, LOOK = build(code)
+    if midpoint:
+        from sequence.midpoint import build as prepare
+        code = prepare(code)
+    elif bank:
+        from sequence.bank import build as prepare
+        code = prepare(code)
+    elif intervene:
+        from sequence.intervene import build as switch
+        code = switch(code)
     if scaling:
         source, code = size(sys.argv[2], source, code)
-    args = [int(i) for i in sys.argv[3 if deep else 2:]] or ([800, 3, 0, 6] if scaling else [2400, 6, 7, 13] if quote else [2400, 6, 7, 15] if transfer else [1600, 5, 7, 13] if tuned else [1600, 5, 7, 15] if extended else [1600, 5, 0, 7])
+    args = [int(i) for i in sys.argv[3 if deep else 2:]] or ([2400, 6, 7, 11] if bank else [2400, 6, 7, 9] if intervene else [800, 3, 0, 6] if scaling else [2400, 6, 7, 13] if quote else [2400, 6, 7, 15] if transfer else [1600, 5, 7, 13] if tuned else [1600, 5, 7, 15] if extended else [1600, 5, 0, 7])
     assert len(args) == 4
     Path(sys.argv[1]).write_text(source + "run(%s,%s,%r,%r)\n" % (
         blob(LOOK.astype("<f4").tobytes()), blob(code.encode()), names, args))

@@ -56,6 +56,7 @@ def main():
     run(*py, "-m", "native.check")
     run(*py, "-m", "solve.verify")
     for name in ("sequence.check","sequence.transfer","sequence.quote_check","sequence.size_check",
+                 "sequence.release","sequence.adjoint","early.check",
                  "smoothing.check","directgate.check","write.lift"):
         run(*py, "-m", name)
     assert json.loads(run(*py, "-m", "hx_noise.receiver", capture=True)) == json.loads(
@@ -70,6 +71,7 @@ def main():
             for f in ("summary.csv","quality.csv","tree.csv","gradient.csv","ablation.csv","certificate.json"):
                 assert (Path(temp)/f).read_bytes() == (ROOT/"depth"/f).read_bytes(), f
     if opt.proof:
+        run(*py,"exit/check.py")
         for module in ("validate", "edit", "response", "sensitivity", "relay"):
             payload = json.loads(run(*py, "-m", "moving."+module, capture=True))
             assert payload
