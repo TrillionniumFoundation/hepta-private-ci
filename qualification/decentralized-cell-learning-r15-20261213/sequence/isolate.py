@@ -22,6 +22,7 @@ def evaluate4(te,first,models,critic,arm):
 def trial4():
     out=defaultdict(lambda:np.zeros((N,len(KEYS)),int))
     first_all={}
+    choices={}
     for f,groups,te in w.splits(True):
         tr=np.sort(np.concatenate(groups))
         seen={seq[z] for z in tr}
@@ -31,6 +32,9 @@ def trial4():
         for arm in ['always','never','tool','margin','state','small','small_fee','fee','high','low']:
             for j,calls in evaluate4(te,first,models,critic,arm):
                 assert first_all.setdefault(j,calls[:1])==calls[:1]
+                if arm=='always':choices[j]=[calls]
+                elif arm=='never':choices[j].append(calls)
+                else:assert calls in choices[j]
                 out[arm][j]=score(j,calls,seen)
         print(f,file=sys.stderr,flush=True)
     assert len(first_all)==N

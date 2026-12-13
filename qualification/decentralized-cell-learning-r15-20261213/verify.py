@@ -49,6 +49,8 @@ def main():
         subprocess.run(['git','-C',a.planning,'diff','--exit-code',PIN,'--','classical'],check=True,stdout=subprocess.DEVNULL)
     check('audit/progress.py',match='obligations.csv')
     check('audit/reconcile.py')
+    if a.cache and a.hepta and a.chain_git:
+        check('audit/coexist.py',a.hepta,a.chain_git,match='coexist.json')
     check('design/verify.py',match='checks.txt')
     check('design/plan.py',match='results.json')
     check('retrieve/check.py','--neighbors' if a.execute else '--verify')
@@ -91,6 +93,7 @@ def main():
             check('sequence/'+name+'.py',match=('results' if name=='run' else name)+'.json')
         check('federated/run.py',match='results.json')
     if a.tau:
+        check('sequence/catalog.py',a.tau)
         check('online/ceiling.py',a.tau,match='ceiling.json')
         with tempfile.TemporaryDirectory() as td:
             out=Path(td)/'groups.json'

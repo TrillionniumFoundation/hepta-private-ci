@@ -8,7 +8,35 @@ sys.path[:0]=[str(ROOT/'wsp'),str(ROOT/'organic')]
 import dynamic as w
 import data as r
 from data import np,N,obs,ep,gold,ordered
-TOOLS=['']+sorted(set(a for y in gold for a,_ in y))
+TOOLS=[
+    '',
+    'book_reservation',
+    'calculate',
+    'cancel_pending_order',
+    'cancel_reservation',
+    'exchange_delivered_order_items',
+    'find_user_id_by_email',
+    'find_user_id_by_name_zip',
+    'get_flight_status',
+    'get_order_details',
+    'get_product_details',
+    'get_reservation_details',
+    'get_user_details',
+    'list_all_airports',
+    'list_all_product_types',
+    'modify_pending_order_address',
+    'modify_pending_order_items',
+    'modify_pending_order_payment',
+    'modify_user_address',
+    'return_delivered_order_items',
+    'search_direct_flight',
+    'search_onestop_flight',
+    'send_certificate',
+    'transfer_to_human_agents',
+    'update_reservation_baggages',
+    'update_reservation_flights',
+    'update_reservation_passengers',
+]
 CODE=[r.inverse.get(a,'?') for a in TOOLS]
 seq=[tuple(TOOLS.index(a) for a,_ in y) for y in gold]
 assert len(TOOLS)==27 and np.array_equal(w.X,r.binary)

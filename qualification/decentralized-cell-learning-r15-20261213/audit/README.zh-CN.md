@@ -50,3 +50,23 @@ python3 -B reconcile.py --digests "$work" | diff -u union.json -
 ## 复验
 
 在父目录含名为 hepta、chain 的 Git 副本时，用 Python 运行本目录 refresh.py 或 latest.py，分别传 hepta 或 chain。脚本会按冻结清单重新计算同名报告，应在副本中执行。须已持有清单全部提交树对象，缺失的选中 blob 会尝试经 origin 取回。已消失的旧分支若被上游回收，可能无法从新克隆取得。Git 原始对象、第三方完整仓库与外部训练环境没有打包发布。
+
+## 哪些功能确实位于同一个分支头
+
+[实现](coexist.py)直接遍历后一次快照中的 Git 目录对象，核验对象头并按完整路径查询。[两两计数](coexist.json)仅指同一版本拥有两个位置的文件。它不证明有调用，也不排除同一职能已迁移到另一位置。
+
+|Hepta 路径，以 codex-rs 为起点|含该路径的分支头|不同内容|和路由同头|主线|
+|---|---:|---:|---:|---|
+|hepta-neuron/src/cell.rs|2,573|7|161|有|
+|hepta-neuron/src/cell_roles.rs|30|1|2|无|
+|hepta-intelligence/src/cell_circuit_route.rs|173|1|173|有|
+|hepta-memory-retrieval/src/memory_cell.rs|630|6|164|有|
+|hepta-agentd/src/cell_split_owner.rs|995|3|173|有|
+
+[七角色源文件](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9e4a593c4b13b1c6a2b5e4f39d310e6a688129ca/codex-rs/hepta-neuron/src/cell_roles.rs)和 Cell R10 打包的 HIA 编译器输入没有在同一头出现。另有 984 个头带旧位置 scripts/hepta_cells/population.py，与上述 Rust 路由的重叠为零。不能把不同版本的文件拼成一个已编译的产品。
+
+Chain 的 192 个头均有 trillionnium/crates/trnm-pon-node/src/consensus.rs，且对象相同。191 个头有联合尾部检查器。19 个头有 scripts/dev_clustered_usefulness.py，共两个内容版本，5 个头包含该路径对应的 V2 测试文件。主线没有这两处 Python 文件。仅一个头有 worker_ingress_flush_update/qualify.py，与上述开发账本无交集。当前证据只允许将已固定的开发候选当作评估对象。
+
+~~~bash
+python3 -B coexist.py /path/to/hepta-private-ci /path/to/Trillionnium-Chain | diff -u coexist.json -
+~~~
