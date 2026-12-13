@@ -47,6 +47,20 @@ class Generation(unittest.TestCase):
             self.assertEqual(out["inferred"],r["inferred"])
             self.assertEqual(r["requested"],list(y))
 
+    def test_stratified(self):
+        from stratified import data,items as last
+        model=restore(ROOT/"stratified.npz")
+        control=load("stratified_native")
+        for split in ("test","shift"):
+            self.assertEqual(load("spelling_results")[split]["stratified"]["sha"],control[split])
+        for i,entry in enumerate(data()):
+            pred=infer(observation(TE[i],40000000+i),model)
+            self.assertEqual(pred["inferred"],entry["inferred"])
+            self.assertEqual(pred["reads"],entry["reads"])
+        result=score(data(),last(),load("stratified_checked"),load("stratified_asr"))
+        self.assertEqual(result,load("stratified_scores"))
+        self.assertEqual(result["totals"],[64,63,59,58])
+
     def test_charge(self):
         from request import encode,extract
         for k in (0,3,6,23,47):
