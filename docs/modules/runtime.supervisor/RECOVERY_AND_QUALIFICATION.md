@@ -4,33 +4,34 @@ Status: source recovery protocol and qualification plan. This document does not 
 
 ## 1. Automatic restart policy
 
-The native supervisor applies one bounded automatic restart policy to the main agent process and the optional Matrix companion:
+The main process and the optional Matrix companion have separate restart-budget owners. The local default main configuration and the Matrix policy both allow three restart attempts in a 300-second window, with initial delays of 250 ms, 500 ms and 1 s. These matching defaults do not make their persistence or recovery protocols interchangeable.
 
-- recovery window: 300 seconds;
-- automatic restart attempt budget: 3;
-- exponential delay: 250 ms, 500 ms, 1 s for attempts 1-3;
-- the delay function is capped at 30 seconds if the fixed budget is changed in a future reviewed revision;
-- a fourth restart request inside the active window is not executed. The main agent records `AutomaticRestartBudgetExhausted`; Matrix records `MatrixRestartBudgetExhausted` and remains degraded;
-- explicit operator restart/new release start resets the recovery budget for that release;
-- explicit stop/kill never schedules an automatic restart;
-- an unexpected main-process exit while Starting/AwaitingHealth or Running schedules restart; a health-deadline failure schedules restart after the failed child exits;
-- a missing/rejected live child discovered during supervisor recovery enters the same bounded restart path;
-- Matrix readiness recovery does not immediately zero the flap counter, preventing short healthy intervals from bypassing the fixed budget.
+### Main-process claims
 
-### Durable restart counter
+The main owner uses the validated `SupervisorConfig` budget, window and base delay. Its checked exponential delay is distinct from the Matrix helper's 30-second cap.
 
-The restart counter is persisted in the agent run root as `supervisor-restart-budget.json`. The journal:
+- An explicit main-process restart consumes the same durable budget as an automatic restart. Starting a process or changing releases does not erase the persisted main attempt count.
+- An unfinished claim is reused before considering window expiry. Only a completed window can be replenished by a later claim; repeated recovery must not create a new attempt for an existing pending operation.
+- A new automatic claim is eligible after an unexpected exit from an unfenced `Running` runtime with no release transition or restart already pending. Startup and health-deadline failures do not independently create a new claim through this Running-exit path.
+- A successful automatic claim records both `RestartQueued` and `AutomaticRestartQueued`. Budget exhaustion records `AutomaticRestartBudgetExhausted` and returns the typed `RestartBudgetExhausted` fault; these automatic-event variants are active current behavior.
+- Explicit stop/kill does not schedule an automatic restart. Main-process recovery preserves consumed attempts and resumes an already durable pending claim. Merely finding a missing or rejected child does not authorize a fresh claim.
 
-- is bound to the exact `agent_id` and active `release_id`;
-- stores independent main-agent and Matrix restart windows;
-- is bounded in size and digest-protected;
-- is written to a same-directory staging file, file-synchronized, and atomically published with a durable same-directory replacement;
-- is restored before daemon recovery decides whether a missing/rejected live child may consume another automatic attempt;
-- is reset when an explicit start/restart begins a new operator-directed recovery sequence or when the active release identity changes;
-- treats wall-clock rollback conservatively: rollback cannot buy additional attempts and restores the affected window as exhausted;
-- fails safe on journal persistence failure: the automatic retry is disabled/exhausted rather than proceeding without a durable counter witness.
+### Matrix companion
 
-The restart-attempt count therefore survives supervisord process restart. The exact pending retry timer is intentionally not a durable command queue: a supervisord crash may lose a future retry deadline and therefore perform **fewer** automatic restarts, but it must not gain an additional attempt. Target-host SIGKILL/fault-injection evidence is still required before claiming this behavior is deployment-qualified.
+Matrix uses the fixed policy in `restart_policy.rs`, including its 30-second backoff cap. Readiness recovery does not clear the consumed attempt count. Exhaustion records `MatrixRestartBudgetExhausted` and leaves the companion degraded. Its release-bound companion projection may be reset independently; that reset must not overwrite the durable main budget.
+
+### Durable restart record
+
+The agent run root stores `supervisor-restart-budget.json` through the canonical schema-2 owner codec. Its `main` and `companion` fields are separate domains:
+
+- The main record stores `window_started_unix_ms`, `attempts`, `pending` and `next_eligible_unix_ms`. Healthy completion clears pending state without resetting the consumed attempt count.
+- The companion projection is bound to the exact agent and active release. Updates to either domain preserve the other domain; a companion release change is not a main-budget reset.
+- The bounded record is digest-checked and published through the existing durable file/parent synchronization path. An unchanged-byte retry still performs the required synchronization.
+- Recovery validates the main record and reconstructs the remaining delay from its persisted wall-clock deadline. A pending claim without a live runtime is queued using that same attempt. An adopted replacement is reconciled against the existing pending claim rather than authorizing another spawn.
+- A main claim or recovery rejects a clock earlier than its recorded window origin. Companion window restoration conservatively treats rollback as exhaustion. Neither outcome supplies a new budget.
+- Persistence errors are returned or disable the affected retry path. An error is not a successful durable receipt, and no claim here implies atomicity between journal publication and process effects.
+
+The main pending deadline is durable data, but recovery derives a new monotonic deadline from wall time. It does not promise identical elapsed delay across clock changes. Controlled process-driver tests and source review do not prove target-host behavior under daemon SIGKILL, filesystem faults or OS process adoption; those execution claims still require their own receipts.
 
 ## 2. Signed production mutation effect boundary
 
@@ -121,7 +122,7 @@ The following are required target-host tests. Source/unit tests are not substitu
 | atomic rename/replace failure | prior valid journal remains authoritative or startup/retry fails closed |
 | supervisord SIGKILL | process/lease/release/intent/restart-budget reconciliation satisfies the same invariants after daemon restart |
 | repeated child flapping | no more than three automatic restarts per recovery window, including across supervisord SIGKILL/restart |
-| wall-clock rollback | rollback never yields a fresh restart budget; the window is conservatively exhausted |
+| wall-clock rollback | rollback never yields a fresh restart budget; main claim/recovery rejects a clock before its window origin, while companion restoration conservatively exhausts its window |
 
 Each receipt must include commit SHA, binary digest, target host identity, OS/kernel/runtime versions, exact fault injection point, before/after durable files, lifecycle/release generations, process identity, restart-journal contents, elapsed timings and final operator-visible outcome.
 
@@ -156,7 +157,8 @@ Repository-controlled verification for this change includes at least:
 
 - `restart_policy` unit tests for exponential delay, fixed budget and window reset;
 - `restart_journal` unit tests for durable round-trip and conservative clock rollback handling;
-- `tests/restart_budget.rs` for real supervisor crash/restart scheduling behavior inside one daemon lifetime;
+- `tests/restart_budget.rs` for scheduling, automatic events, backoff and exhaustion with a controlled process driver inside one daemon lifetime;
+- `tests/restart_budget_recovery.rs` for adopted controlled children, consumed attempts across recovery, and the current durable exhausted-state assertions;
 - `tests/signed_intent_recovery.rs` for fail-closed unresolved intent and exact-digest abort terminalization;
 - the existing release-transition, Matrix companion, lease/adoption, daemon protocol and production-authority tests.
 
