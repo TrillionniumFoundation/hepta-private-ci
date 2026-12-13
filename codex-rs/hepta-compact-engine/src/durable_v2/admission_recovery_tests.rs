@@ -92,7 +92,10 @@ impl Fixture {
         let store = DurableCompactionStoreV1::open(&url, self.coordinator.owner_id())
             .await
             .expect("real lower FULL store without mutation journal");
-        let mut connection = store.pool.acquire().await.expect("one legacy connection");
+        let fixture_pool = SqliteConfig::open_durable_evidence_url(&url)
+            .await
+            .expect("separate FULL fixture pool on the lower owner database");
+        let mut connection = fixture_pool.acquire().await.expect("one legacy connection");
         let mut transaction = connection
             .begin_with("BEGIN IMMEDIATE")
             .await
@@ -157,7 +160,7 @@ impl Fixture {
             .await
             .expect("detach genuine source");
         drop(connection);
-        let before = full_admission_image(&store.pool).await;
+        let before = full_admission_image(&fixture_pool).await;
         let coordinator = MemoryCheckpointCoordinatorV2::open(
             &url,
             self.coordinator.owner_id(),
@@ -180,14 +183,15 @@ impl Fixture {
              WHERE owner_id = ? AND operation_id = 'damaged:commit'",
         )
         .bind(coordinator.owner_id())
-        .fetch_one(&store.pool)
+        .fetch_one(&fixture_pool)
         .await
         .expect("explicit legacy classification is not artifact authority");
         assert_eq!(
             classification,
             (2, "legacy".to_owned(), i64::try_from(NOW).expect("time"))
         );
-        store.pool.close().await;
+        fixture_pool.close().await;
+        drop(store);
         (
             std::mem::replace(&mut self.directory, directory),
             std::mem::replace(&mut self.coordinator, coordinator),
