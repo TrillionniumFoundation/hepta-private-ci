@@ -18,6 +18,7 @@ use crate::SupervisorError;
 use crate::SupervisorEvent;
 use crate::SupervisorEventKind;
 use crate::control::pending::PendingControl;
+use crate::lease::MatrixProcessLeaseRemoval;
 use crate::lease::ProcessLeaseRemoval;
 use crate::release_transaction::DurableReleaseTransaction;
 use crate::signed_intent::SignedSupervisorIntent;
@@ -63,6 +64,7 @@ pub(crate) struct MatrixRuntime<P> {
     pub process_incarnation: String,
     pub plane_epoch: u64,
     pub phase: MatrixRuntimePhase,
+    pub pending_stop_deadline: Option<Instant>,
     pub healthy: bool,
     pub fenced: bool,
 }
@@ -81,6 +83,10 @@ pub(crate) struct DeferredAgentAction {
 
 pub(crate) struct MatrixCompanionSlot<P> {
     pub runtime: Option<MatrixRuntime<P>>,
+    /// Exact terminal result retained while bounded logs are still draining.
+    pub exit_pending_logs: Option<ProcessExit>,
+    pub observed_exit: Option<ProcessExit>,
+    pub exit_lease_removal: Option<MatrixProcessLeaseRemoval>,
     pub configured: bool,
     pub degraded: bool,
     pub restart_attempt: u32,
@@ -96,6 +102,9 @@ impl<P> MatrixCompanionSlot<P> {
     fn new() -> Self {
         Self {
             runtime: None,
+            exit_pending_logs: None,
+            observed_exit: None,
+            exit_lease_removal: None,
             configured: false,
             degraded: false,
             restart_attempt: 0,

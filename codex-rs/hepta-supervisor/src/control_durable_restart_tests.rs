@@ -474,6 +474,7 @@ fn failed_companion_kill_cannot_suppress_the_owned_main_kill() -> Result<()> {
         process_incarnation: "owned-companion-test".to_string(),
         plane_epoch: 1,
         phase: crate::runtime::MatrixRuntimePhase::Running,
+        pending_stop_deadline: None,
         healthy: true,
         fenced: false,
     });

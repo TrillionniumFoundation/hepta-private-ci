@@ -35,6 +35,35 @@ impl<D: ProcessDriver> Supervisor<D> {
         slot: &mut AgentSlot<D::Process>,
         now: Instant,
     ) -> Result<(), SupervisorError> {
+        let main = self.tick_main_slot(agent_id, slot, now);
+        let companion = self.tick_matrix_companion(agent_id, slot, now);
+        if main.is_err()
+            && let Err(error) = &companion
+        {
+            let generation = slot.matrix.runtime.as_ref().map_or_else(
+                || {
+                    slot.runtime
+                        .as_ref()
+                        .map_or(0, |runtime| runtime.generation)
+                },
+                |runtime| runtime.attached_agent_generation,
+            );
+            slot.event(
+                generation,
+                SupervisorEventKind::DriverFault(crate::runtime::bounded_message(
+                    error.to_string(),
+                )),
+            );
+        }
+        main.and(companion)
+    }
+
+    fn tick_main_slot(
+        &mut self,
+        agent_id: &AgentId,
+        slot: &mut AgentSlot<D::Process>,
+        now: Instant,
+    ) -> Result<(), SupervisorError> {
         let mut post_exit_fault = None;
         if let Some(mut runtime) = slot.runtime.take() {
             let outcome = match self.tick_runtime(agent_id, slot, &mut runtime, now) {
@@ -76,7 +105,6 @@ impl<D: ProcessDriver> Supervisor<D> {
             }
             slot.restart_pending = false;
         }
-        self.tick_matrix_companion(agent_id, slot, now)?;
         if let Some(error) = post_exit_fault {
             return Err(error);
         }

@@ -20,6 +20,10 @@ use crate::SupervisorError;
 mod removal;
 pub(crate) use removal::ProcessLeaseRemoval;
 
+#[path = "matrix_lease_removal.rs"]
+mod matrix_removal;
+pub(crate) use matrix_removal::MatrixProcessLeaseRemoval;
+
 pub(crate) const PROCESS_LEASE_SCHEMA_VERSION: u32 = 2;
 pub(crate) const MATRIX_PROCESS_LEASE_SCHEMA_VERSION: u32 = 2;
 const PROCESS_LEASE_FILE: &str = "supervisor-process.json";
