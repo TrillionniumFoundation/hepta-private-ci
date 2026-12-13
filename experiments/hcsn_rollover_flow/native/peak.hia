@@ -1,0 +1,9 @@
+hia-asm.v1 hepta.hia.program.v6 hcsn_activation_peak
+exports(above)
+fn above(first:u32,second:u32,threshold:u32) -> (bool) effects() entry(entry)
+block entry(first:u32,second:u32,threshold:u32)
+  a:bool = compare.gt(first,threshold)
+  b:bool = compare.gt(second,threshold)
+  active:bool = bool.or(a,b)
+  ret(active)
+end

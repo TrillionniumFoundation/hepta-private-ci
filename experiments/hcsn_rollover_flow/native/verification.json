@@ -1,0 +1,180 @@
+{
+  "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+  "profiles": {
+    "artifact": {
+      "id": "hia-artifact-v1",
+      "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+    },
+    "backend": {
+      "id": "hia-backend-v1",
+      "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+    },
+    "compiler": {
+      "id": "hia-compiler-v1",
+      "sha256": "94bfd4ff8f4710cbbcebcdbec9fc4bc509ddae5e1bf29c22f401dca129bdcc06"
+    },
+    "lowering": {
+      "id": "hia-lowering-v1",
+      "sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29"
+    },
+    "plan": {
+      "id": "hia-plan-v1",
+      "sha256": "b96e69280dcb5e9105e406efa7b16f5595fa9d90e1c5d24020c25f7ac42f0162"
+    },
+    "target": {
+      "id": "hia-target-v1",
+      "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+    },
+    "validation": {
+      "id": "hia-validation-v1",
+      "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+    }
+  },
+  "energy": {
+    "source": "bef1df8b7f8da82bdd0a87fe7a74e7cbe12823007869a9d70e8389e31e3185e4",
+    "workload": "591695f977529f5964bb4b1c0c125d3c9f0af2e28791765ebcbf289f5ae03305",
+    "case_count": 112,
+    "candidate": "dad16c3b893e64dfabba5e14ce8300c348b41753b83534b655329ec6974d2140",
+    "native": "15b0a4b2bbf4299141484fb2eab97e00777fec2190e524eaac124edd1475a319",
+    "build": "e268ff578baa0e676759009477692d4bbdece9df8b39ca887c7dc69f866baf08",
+    "native_execution": false,
+    "adopted": false,
+    "checks": [
+      {
+        "claim": "core_admission",
+        "status": "proved",
+        "evidence_sha256": "05b89b0937e75d14eab4f0a4f8ccfa5edf3870aca0f7fdf3305cde807f6524e4",
+        "assumption_ids": [
+          "identified_checker_execution"
+        ],
+        "open": [
+          "checker_soundness",
+          "whole_language_soundness",
+          "core_to_machine_refinement",
+          "abi_ffi_loading",
+          "native_resources",
+          "termination_outside_profile",
+          "concurrency_and_side_channels"
+        ]
+      },
+      {
+        "claim": "encoding_check",
+        "status": "proved",
+        "evidence_sha256": "480f3dbb91fcac9d88bb49e63d6c208d979eb346123dfd18a5ffe20c4a44561c",
+        "assumption_ids": [
+          "identified_checker_execution",
+          "same_implementation_rederivation"
+        ],
+        "open": [
+          "checker_soundness",
+          "whole_language_soundness",
+          "core_to_machine_refinement",
+          "abi_ffi_loading",
+          "native_resources",
+          "termination_outside_profile",
+          "concurrency_and_side_channels",
+          "independent_encoding_semantics"
+        ]
+      },
+      {
+        "claim": "lowering_refinement",
+        "status": "unsupported",
+        "evidence_sha256": "b9840b7e209338d0c9e7a2b68cc1d051678e72a90369f3ce912e753f9f5ee68e",
+        "assumption_ids": [
+          "identified_checker_execution",
+          "safe_core_assumption_0",
+          "safe_core_assumption_1",
+          "safe_core_assumption_2",
+          "safe_core_assumption_3",
+          "safe_core_assumption_4",
+          "safe_core_assumption_5",
+          "agent_scalar_projection"
+        ],
+        "open": [
+          "checker_soundness",
+          "whole_language_soundness",
+          "termination_outside_profile",
+          "concurrency_and_side_channels",
+          "complete_hardware_isa_refinement",
+          "caller_ffi_loader_validity",
+          "resources_outside_machine_model",
+          "distinct_native_trap_codes",
+          "requested_property"
+        ]
+      }
+    ]
+  },
+  "peak": {
+    "source": "9b25aac316a80ff0a5f33e2eb51455cabc1f4078d61008d72d2a08ddaca81e0d",
+    "workload": "61f7a50eff2da6df7dd318652738c576392cea1ada419313ceafba40c57160b9",
+    "case_count": 162,
+    "candidate": "bd72ce9774853883409d8407f98921a1f235b856cf8626f101a17b614fc08b1a",
+    "native": "1a9f57841b51d5272a019856b89dab2dfff9a8ecbe0010ece8829fe63fa5c647",
+    "build": "83a5080a4882b52d6c17639d62b776c85439ff6543f10d8f3a9e8f198eaac064",
+    "native_execution": false,
+    "adopted": false,
+    "checks": [
+      {
+        "claim": "core_admission",
+        "status": "proved",
+        "evidence_sha256": "dc46d4da239e93f38876cee8ab256b9baaf0d7922520d63a82fe46f0949daf45",
+        "assumption_ids": [
+          "identified_checker_execution"
+        ],
+        "open": [
+          "checker_soundness",
+          "whole_language_soundness",
+          "core_to_machine_refinement",
+          "abi_ffi_loading",
+          "native_resources",
+          "termination_outside_profile",
+          "concurrency_and_side_channels"
+        ]
+      },
+      {
+        "claim": "encoding_check",
+        "status": "proved",
+        "evidence_sha256": "2cca6494d550be55361a008a4af3840532c48de262a110e27b6708e6d683ff08",
+        "assumption_ids": [
+          "identified_checker_execution",
+          "same_implementation_rederivation"
+        ],
+        "open": [
+          "checker_soundness",
+          "whole_language_soundness",
+          "core_to_machine_refinement",
+          "abi_ffi_loading",
+          "native_resources",
+          "termination_outside_profile",
+          "concurrency_and_side_channels",
+          "independent_encoding_semantics"
+        ]
+      },
+      {
+        "claim": "lowering_refinement",
+        "status": "proved",
+        "evidence_sha256": "d3ae377faf61afa15be664f0338b6c844318a806589713469fdde93d0c9fa8b2",
+        "assumption_ids": [
+          "identified_checker_execution",
+          "safe_core_assumption_0",
+          "safe_core_assumption_1",
+          "safe_core_assumption_2",
+          "safe_core_assumption_3",
+          "safe_core_assumption_4",
+          "safe_core_assumption_5",
+          "agent_scalar_projection"
+        ],
+        "open": [
+          "checker_soundness",
+          "whole_language_soundness",
+          "termination_outside_profile",
+          "concurrency_and_side_channels",
+          "complete_hardware_isa_refinement",
+          "caller_ffi_loader_validity",
+          "resources_outside_machine_model",
+          "distinct_native_trap_codes"
+        ]
+      }
+    ]
+  }
+}
