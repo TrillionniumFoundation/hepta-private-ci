@@ -360,6 +360,20 @@ async fn native_v4_signed_objective_start_reaches_seven_owners_and_same_queue() 
     let owner = config.take_shared_terminal_runtime().unwrap();
     assert!(config.take_shared_terminal_runtime().is_none());
     let queue = tokio::spawn(owner.run(Arc::clone(&fixture.state), cancellation.clone()));
+    // Each tick is valid in isolation. Swapping only the tick must fail before
+    // consuming the sole staging slot, even with the original signed Decision.
+    let mut crossed = invocation.clone();
+    crossed.inputs.neural_tick = alternate_invocation.inputs.neural_tick.clone();
+    assert!(matches!(
+        host.stage(&objective, crossed.clone()),
+        Err(crate::AgentdError::Invalid(reason)) if reason == "terminal policy checkpoint"
+    ));
+    let mut malformed = invocation.clone();
+    malformed.inputs.neural_tick.drive_q24.clear();
+    assert!(matches!(
+        host.stage(&objective, malformed),
+        Err(crate::AgentdError::Invalid(reason)) if reason == "terminal neural tick"
+    ));
     let mut invalid = invocation.clone();
     invalid
         .intuition_product
@@ -443,6 +457,10 @@ async fn native_v4_signed_objective_start_reaches_seven_owners_and_same_queue() 
     let (access, grant) = observation::grant(identity, &source).await;
     let predecessor =
         observation::observe(identity, &client, host.queue(), &grant, &signing, &intent).await;
+    assert!(matches!(
+        host.stage(&objective, crossed),
+        Err(crate::AgentdError::Invalid(reason)) if reason == "terminal policy checkpoint"
+    ));
     let Stage::Historical(history) = host.stage(&objective, invocation.clone()).unwrap() else {
         panic!("closed run must resolve to historical Decision");
     };

@@ -200,6 +200,7 @@ impl AgentdTerminalHostV4 {
             || identity.spawn_generation.checked_add(1) != Some(generation)
             || inputs.objective_envelope != source
             || inputs.objective_context.revision.get() != body.objective_revision
+            || inputs.neural_tick.objective_digest != request.snapshot.objective_digest()
             || inputs.neural_tick.body_digest
                 != super::parse_digest(&body.runtime_body_digest, "body")?
             || inputs.prompt_request.registry_snapshot_digest
@@ -224,6 +225,18 @@ impl AgentdTerminalHostV4 {
             .intuition_product
             .as_ref()
             .ok_or_else(|| AgentdError::Invalid("terminal product evidence required".into()))?;
+        // Only this host uses the exact sparse successor as the policy state.
+        // Check it before preparing a Decision or returning a historical receipt.
+        // The canonical runner still validates the live NDU predecessor at execution.
+        let (_, signal) = codex_hepta_neuron::sparse_tick(
+            &inputs.neural_config,
+            &inputs.neural_tick,
+            inputs.neural_previous.as_ref(),
+        )
+        .map_err(|_| AgentdError::Invalid("terminal neural tick".into()))?;
+        if inputs.intuition_request.state_digest != signal.checkpoint_after {
+            return Err(AgentdError::Invalid("terminal policy checkpoint".into()));
+        }
         let prepared = self
             .policy
             .prepare_v3(
@@ -236,7 +249,7 @@ impl AgentdTerminalHostV4 {
                 product.qualification(),
                 request.run_id.clone(),
                 request.snapshot.digest(),
-                now,
+                now_ms()?,
             )
             .map_err(|error| AgentdError::Invalid(error.to_string()))?;
         let payload = prepared
