@@ -736,28 +736,23 @@ impl DurableCompactionStoreV1 {
         revocation_digest: Digest32,
     ) -> Result<Digest32, DurableCompactionError> {
         let result = async {
-            let inserted = sqlx::query(
-                "INSERT OR IGNORE INTO compaction_checkpoint_revocations
-                 (owner_id, checkpoint_digest, revocation_digest, reason_digest, revoked_at_unix_seconds)
-                 VALUES (?, ?, ?, ?, ?)",
+            let existing = sqlx::query(
+                "SELECT revocation_digest, reason_digest, revoked_at_unix_seconds
+                 FROM compaction_checkpoint_revocations
+                 WHERE owner_id = ? AND checkpoint_digest = ?",
             )
             .bind(&self.owner_id)
             .bind(checkpoint_digest.to_string())
-            .bind(revocation_digest.to_string())
-            .bind(reason_digest.to_string())
-            .bind(to_i64(revoked_at_unix_seconds, "revocation time")?)
-            .execute(&mut *connection)
+            .fetch_optional(&mut *connection)
             .await?;
-            if inserted.rows_affected() == 0 {
-                let existing: String = sqlx::query_scalar(
-                    "SELECT revocation_digest FROM compaction_checkpoint_revocations
-                     WHERE owner_id = ? AND checkpoint_digest = ?",
-                )
-                .bind(&self.owner_id)
-                .bind(checkpoint_digest.to_string())
-                .fetch_one(&mut *connection)
-                .await?;
-                if existing != revocation_digest.to_string() {
+            if let Some(row) = &existing {
+                let stored_digest: String = row.try_get("revocation_digest")?;
+                let stored_reason: String = row.try_get("reason_digest")?;
+                let stored_at: i64 = row.try_get("revoked_at_unix_seconds")?;
+                if stored_digest != revocation_digest.to_string()
+                    || stored_reason != reason_digest.to_string()
+                    || u64::try_from(stored_at).ok() != Some(revoked_at_unix_seconds)
+                {
                     return Err(conflict("checkpoint was revoked with different semantics"));
                 }
             }
@@ -771,6 +766,30 @@ impl DurableCompactionStoreV1 {
             .await?;
             let payload = format!("{checkpoint_digest}:{reason_digest}:{revoked_at_unix_seconds}")
                 .into_bytes();
+            if existing.is_some() {
+                verify_outbox_identity(
+                    connection,
+                    &self.owner_id,
+                    &publication,
+                    "checkpoint-revoked",
+                    &payload,
+                    revoked_at_unix_seconds,
+                )
+                .await?;
+                return Ok(revocation_digest);
+            }
+            sqlx::query(
+                "INSERT INTO compaction_checkpoint_revocations
+                 (owner_id, checkpoint_digest, revocation_digest, reason_digest, revoked_at_unix_seconds)
+                 VALUES (?, ?, ?, ?, ?)",
+            )
+            .bind(&self.owner_id)
+            .bind(checkpoint_digest.to_string())
+            .bind(revocation_digest.to_string())
+            .bind(reason_digest.to_string())
+            .bind(to_i64(revoked_at_unix_seconds, "revocation time")?)
+            .execute(&mut *connection)
+            .await?;
             insert_outbox_raw(
                 connection,
                 &self.owner_id,
@@ -1315,12 +1334,59 @@ async fn insert_outbox_raw(
     .bind(event_id.to_string())
     .bind(publication_digest)
     .bind(event_kind)
-    .bind(payload)
+    .bind(&payload)
     .bind(payload_digest.to_string())
     .bind(to_i64(created_at, "outbox next attempt")?)
     .bind(to_i64(created_at, "outbox created at")?)
     .execute(&mut *connection)
     .await?;
+    verify_outbox_identity(
+        connection,
+        owner_id,
+        publication_digest,
+        event_kind,
+        &payload,
+        created_at,
+    )
+    .await
+}
+
+async fn verify_outbox_identity(
+    connection: &mut SqliteConnection,
+    owner_id: &str,
+    publication_digest: &str,
+    event_kind: &str,
+    payload: &[u8],
+    created_at: u64,
+) -> Result<(), DurableCompactionError> {
+    if payload.is_empty() || payload.len() > MAX_DURABLE_COMPACTION_OUTBOX_PAYLOAD_BYTES {
+        return Err(invalid("outbox payload is outside the durable bound"));
+    }
+    let publication = parse_digest(publication_digest, "outbox publication")?;
+    let event_id = outbox_event_id(publication, event_kind);
+    let row = sqlx::query(
+        "SELECT publication_digest, event_kind, payload, payload_digest, created_at_unix_seconds
+         FROM compaction_outbox WHERE owner_id = ? AND event_id = ?",
+    )
+    .bind(owner_id)
+    .bind(event_id.to_string())
+    .fetch_optional(&mut *connection)
+    .await?
+    .ok_or_else(|| corrupt("original mutation lacks its exact outbox event"))?;
+    let stored_publication: String = row.try_get("publication_digest")?;
+    let stored_kind: String = row.try_get("event_kind")?;
+    let stored_payload: Vec<u8> = row.try_get("payload")?;
+    let stored_digest: String = row.try_get("payload_digest")?;
+    let stored_created_at: i64 = row.try_get("created_at_unix_seconds")?;
+    if stored_publication != publication_digest
+        || stored_kind != event_kind
+        || stored_payload.as_slice() != payload
+        || stored_digest != Digest32::of_bytes(payload).to_string()
+        || u64::try_from(stored_created_at).ok() != Some(created_at)
+    {
+        return Err(corrupt("original mutation outbox identity differs"));
+    }
+    // Claimed, delivered and terminal delivery state is deliberately untouched.
     Ok(())
 }
 

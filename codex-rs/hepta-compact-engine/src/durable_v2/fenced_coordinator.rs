@@ -1276,7 +1276,8 @@ async fn reserve_publication_tx(
         let existing = sqlx::query(
             "SELECT request_digest, archive_digest, checkpoint_digest,
                     root_key_digest, manifest_digest,
-                    retain_source_until_unix_seconds
+                    retain_source_until_unix_seconds, state, publication_digest,
+                    committed_at_unix_seconds, released_at_unix_seconds
              FROM compaction_publication_admissions_v2
              WHERE owner_id = ? AND idempotency_key = ?",
         )
@@ -1285,6 +1286,7 @@ async fn reserve_publication_tx(
         .fetch_optional(&mut *connection)
         .await
         .map_err(sql_error)?;
+        let is_new_admission = existing.is_none();
         if let Some(row) = existing {
             let request: String = row.try_get("request_digest").map_err(sql_error)?;
             let archive: String = row.try_get("archive_digest").map_err(sql_error)?;
@@ -1303,6 +1305,30 @@ async fn reserve_publication_tx(
             {
                 return Err(fenced(
                     "idempotency key was reserved with different semantics",
+                ));
+            }
+            let state: String = row.try_get("state").map_err(sql_error)?;
+            let stored_publication: Option<String> =
+                row.try_get("publication_digest").map_err(sql_error)?;
+            let committed_at: Option<i64> = row
+                .try_get("committed_at_unix_seconds")
+                .map_err(sql_error)?;
+            let released_at: Option<i64> =
+                row.try_get("released_at_unix_seconds").map_err(sql_error)?;
+            let valid_state = match state.as_str() {
+                "reserved" => {
+                    stored_publication.is_none() && committed_at.is_none() && released_at.is_none()
+                }
+                "committed" => {
+                    stored_publication.is_some()
+                        && committed_at.is_some_and(|value| value >= 0)
+                        && released_at.is_none_or(|value| value >= 0)
+                }
+                _ => false,
+            };
+            if !valid_state {
+                return Err(corrupt(
+                    "original publication admission has inconsistent state",
                 ));
             }
         } else {
@@ -1331,44 +1357,47 @@ async fn reserve_publication_tx(
 
         for binding in publication.nonce_bindings() {
             let role = role_label(binding.role);
-            let changed = sqlx::query(
-                "INSERT OR IGNORE INTO compaction_nonce_reservations_v2
-                 (owner_id, role, key_id, trust_epoch, nonce_digest,
-                  request_digest, idempotency_key, reserved_at_unix_seconds)
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-            )
-            .bind(owner_id)
-            .bind(role)
-            .bind(binding.key_id.as_str())
-            .bind(to_i64(binding.trust_epoch, "trust epoch")?)
-            .bind(binding.nonce.to_string())
-            .bind(publication.request_digest().to_string())
-            .bind(idempotency_key)
-            .bind(to_i64(now, "nonce reservation time")?)
-            .execute(&mut *connection)
-            .await
-            .map_err(sql_error)?
-            .rows_affected();
-            if changed == 0 {
-                let row = sqlx::query(
-                    "SELECT request_digest, idempotency_key
-                     FROM compaction_nonce_reservations_v2
-                     WHERE owner_id = ? AND role = ? AND key_id = ?
-                       AND trust_epoch = ? AND nonce_digest = ?",
+            // The original reservation and all nonce rows commit together.
+            // Reentry verifies that original fact; it cannot repair a missing
+            // nonce or use a terminal admission to issue another INSERT.
+            if is_new_admission {
+                sqlx::query(
+                    "INSERT OR IGNORE INTO compaction_nonce_reservations_v2
+                     (owner_id, role, key_id, trust_epoch, nonce_digest,
+                      request_digest, idempotency_key, reserved_at_unix_seconds)
+                     VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                 )
                 .bind(owner_id)
                 .bind(role)
                 .bind(binding.key_id.as_str())
                 .bind(to_i64(binding.trust_epoch, "trust epoch")?)
                 .bind(binding.nonce.to_string())
-                .fetch_one(&mut *connection)
+                .bind(publication.request_digest().to_string())
+                .bind(idempotency_key)
+                .bind(to_i64(now, "nonce reservation time")?)
+                .execute(&mut *connection)
                 .await
                 .map_err(sql_error)?;
-                let request: String = row.try_get("request_digest").map_err(sql_error)?;
-                let key: String = row.try_get("idempotency_key").map_err(sql_error)?;
-                if request != publication.request_digest().to_string() || key != idempotency_key {
-                    return Err(fenced("signed compaction nonce replay detected"));
-                }
+            }
+            let row = sqlx::query(
+                "SELECT request_digest, idempotency_key
+                 FROM compaction_nonce_reservations_v2
+                 WHERE owner_id = ? AND role = ? AND key_id = ?
+                   AND trust_epoch = ? AND nonce_digest = ?",
+            )
+            .bind(owner_id)
+            .bind(role)
+            .bind(binding.key_id.as_str())
+            .bind(to_i64(binding.trust_epoch, "trust epoch")?)
+            .bind(binding.nonce.to_string())
+            .fetch_optional(&mut *connection)
+            .await
+            .map_err(sql_error)?
+            .ok_or_else(|| corrupt("original publication admission lost a signed nonce"))?;
+            let request: String = row.try_get("request_digest").map_err(sql_error)?;
+            let key: String = row.try_get("idempotency_key").map_err(sql_error)?;
+            if request != publication.request_digest().to_string() || key != idempotency_key {
+                return Err(fenced("signed compaction nonce replay detected"));
             }
         }
         Ok(())
@@ -1444,18 +1473,59 @@ async fn finalize_publication_tx(
     publication_digest: Digest32,
     now: u64,
 ) -> Result<(), CompactionCoordinatorErrorV2> {
+    let publication = publication_digest.to_string();
+    let row = sqlx::query(
+        "SELECT state, publication_digest, committed_at_unix_seconds, released_at_unix_seconds
+         FROM compaction_publication_admissions_v2
+         WHERE owner_id = ? AND idempotency_key = ?",
+    )
+    .bind(owner_id)
+    .bind(idempotency_key)
+    .fetch_optional(&mut *connection)
+    .await
+    .map_err(sql_error)?
+    .ok_or_else(|| corrupt("durable publication has no original admission"))?;
+    let state: String = row.try_get("state").map_err(sql_error)?;
+    let stored_publication: Option<String> =
+        row.try_get("publication_digest").map_err(sql_error)?;
+    let committed_at: Option<i64> = row
+        .try_get("committed_at_unix_seconds")
+        .map_err(sql_error)?;
+    let released_at: Option<i64> = row.try_get("released_at_unix_seconds").map_err(sql_error)?;
+    if state == "committed" {
+        if stored_publication.as_deref() == Some(publication.as_str())
+            && committed_at.is_some_and(|value| value >= 0)
+            && released_at.is_none_or(|value| value >= 0)
+        {
+            // Current authority is still checked by the surrounding transaction.
+            // A historical commit is evidence only, never another write grant.
+            return Ok(());
+        }
+        return Err(corrupt(
+            "committed publication differs from its original outcome",
+        ));
+    }
+    if state != "reserved"
+        || stored_publication.is_some()
+        || committed_at.is_some()
+        || released_at.is_some()
+    {
+        return Err(corrupt(
+            "reserved publication admission has inconsistent state",
+        ));
+    }
     let changed = sqlx::query(
         "UPDATE compaction_publication_admissions_v2
          SET publication_digest = ?, state = 'committed',
-             committed_at_unix_seconds = COALESCE(committed_at_unix_seconds, ?)
+             committed_at_unix_seconds = ?
          WHERE owner_id = ? AND idempotency_key = ?
-           AND (publication_digest IS NULL OR publication_digest = ?)",
+           AND state = 'reserved' AND publication_digest IS NULL
+           AND committed_at_unix_seconds IS NULL AND released_at_unix_seconds IS NULL",
     )
-    .bind(publication_digest.to_string())
+    .bind(publication)
     .bind(to_i64(now, "publication commit time")?)
     .bind(owner_id)
     .bind(idempotency_key)
-    .bind(publication_digest.to_string())
     .execute(&mut *connection)
     .await
     .map_err(sql_error)?
@@ -1494,7 +1564,6 @@ async fn reconcile_admission(
     .ok_or_else(|| corrupt("checkpoint has no root-bound publication admission"))?;
     let key: String = row.try_get("idempotency_key").map_err(sql_error)?;
     let stored: Option<String> = row.try_get("publication_digest").map_err(sql_error)?;
-    let state: String = row.try_get("state").map_err(sql_error)?;
     if stored
         .as_ref()
         .is_some_and(|value| value != &publication_digest.to_string())
@@ -1503,11 +1572,9 @@ async fn reconcile_admission(
             "publication admission digest differs from checkpoint",
         ));
     }
-    if state == "reserved" {
-        finalize_publication_tx(&mut transaction, owner_id, &key, publication_digest, now).await?;
-    } else if state != "committed" {
-        return Err(corrupt("unknown publication admission state"));
-    }
+    // Both states use the same exact terminal check. A committed admission
+    // returns without UPDATE, including during ordinary reopen/recovery.
+    finalize_publication_tx(&mut transaction, owner_id, &key, publication_digest, now).await?;
     transaction.commit().await.map_err(sql_error)?;
     Ok(())
 }
@@ -1592,10 +1659,6 @@ async fn reconcile_admission_tx(
     }
     let key: String = row.try_get("idempotency_key").map_err(sql_error)?;
     let stored: Option<String> = row.try_get("publication_digest").map_err(sql_error)?;
-    let state: String = row.try_get("state").map_err(sql_error)?;
-    let committed_at: Option<i64> = row
-        .try_get("committed_at_unix_seconds")
-        .map_err(sql_error)?;
     if stored
         .as_ref()
         .is_some_and(|value| value != &selection.publication_digest().to_string())
@@ -1604,20 +1667,14 @@ async fn reconcile_admission_tx(
             "publication admission digest differs from checkpoint",
         ));
     }
-    match state.as_str() {
-        "reserved" => {
-            finalize_publication_tx(
-                connection,
-                owner_id,
-                &key,
-                selection.publication_digest(),
-                now,
-            )
-            .await?;
-        }
-        "committed" if stored.is_some() && committed_at.is_some() => {}
-        _ => return Err(corrupt("publication admission state is inconsistent")),
-    }
+    finalize_publication_tx(
+        connection,
+        owner_id,
+        &key,
+        selection.publication_digest(),
+        now,
+    )
+    .await?;
     Ok(())
 }
 
