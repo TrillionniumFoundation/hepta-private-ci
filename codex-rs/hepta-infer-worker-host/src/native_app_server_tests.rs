@@ -503,6 +503,12 @@ fn cognitive_final_use_revalidation_follows_durable_dispatch_and_precedes_turn_s
     let physical_request = ".request_typed_observed(ClientRequest::TurnStart";
     assert!(!run.contains(physical_request));
     assert!(authorized_sender.contains(physical_request));
+    let helper = authorized_sender
+        .split_once("\n}")
+        .expect("bounded authorized helper body")
+        .0;
+    assert!(helper.contains("_entered: EnteredUseToken"));
+    assert!(helper.contains(physical_request));
     assert!(durable_dispatch < revalidation);
     assert!(revalidation < durable_stop);
     assert!(durable_stop < final_use_entry);
