@@ -112,6 +112,7 @@ pub use model::RetrievalAssignmentFact;
 pub use model::Revocation;
 pub use model::UnlearningLineageEventV1;
 pub use production::DatasetFreezePlanV2;
+pub use production::DatasetHistoryReplayBoundsV1;
 pub use production::FeedbackProjectionError;
 pub use production::FeedbackReplayProfileV1;
 pub use production::HistoricalAppendReceiptV1;
