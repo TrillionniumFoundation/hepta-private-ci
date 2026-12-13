@@ -10,6 +10,7 @@ mod canonical;
 mod governance_store;
 mod governance_validation;
 mod historical;
+mod identity_assignment;
 mod provider_claim;
 mod provider_effect_store;
 mod provider_insert;
