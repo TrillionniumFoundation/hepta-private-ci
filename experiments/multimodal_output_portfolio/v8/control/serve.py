@@ -69,7 +69,21 @@ def late_inputs(root,rows,f,t,e,asr):
     return torch.from_numpy(np.stack(features)),torch.from_numpy(np.stack(images)),e[t],asr
 
 
-def panel(root,rows,f,net,pair,law,values,path,seed):
+def pruned(table):
+    from sweep import screen
+    from recourse import combos, second_table
+    result=screen(table,(0.,.0001,.0003))
+    assert result['finished']
+    s=np.array(result['S'])
+    # The continuation lookup addresses only quartets wholly inside s.
+    ids=combos(len(table[0]),4)
+    chosen=np.isin(ids,s).all(1)
+    buf=np.full((len(ids),16),np.nan)
+    buf[chosen]=second_table(table[1][s],table[2][s],table[4][s],772)
+    return dict(S=s,T_table=buf)
+
+
+def panel(root,rows,f,net,pair,law,values,path,seed,fast):
     counts=[]
     tic=time.perf_counter()
     def read(ids,when):
@@ -92,7 +106,7 @@ def panel(root,rows,f,net,pair,law,values,path,seed):
     legal=MASK[None,:]&REQUIRED[:,None]==REQUIRED[:,None]
     start=time.perf_counter()
     table,policy=compress(forecast(law,h,values),legal)
-    sol=solve(*table)
+    sol=pruned(table) if fast else solve(*table)
     planning=time.perf_counter()-start
     s=sol['S']
     mid=read(s,1.25)
@@ -135,7 +149,7 @@ def decide_replay(law,h,values,u,v,decide):
 
 
 @torch.inference_mode()
-def main(root,folder,out):
+def main(root,folder,out,fast=False):
     root,folder,out=root.resolve(),folder.resolve(),out.resolve()
     os.chdir(root)
     torch.set_num_threads(1)
@@ -169,7 +183,7 @@ def main(root,folder,out):
             ids=ids[nt.public_order(f[ids],True).numpy()]
             for ix in ids.reshape(-1,16):
                 o,d,y,r,logs=panel(root/sub,[records[i] for i in ix],f[ix],net,pair,law,values,
-                              out/str(len(plans)),9442+len(plans))
+                              out/str(len(plans)),9442+len(plans),fast)
                 plans.append((key,ix,o,d,y,logs,dict(cohort=key,speaker=sp,**r)))
     # Score the integrated pre-serialization predictions only after all files have been read back.
     targets={k:nt.targets(root,k) for k in ('evaluation','external','replica')}
@@ -212,10 +226,10 @@ def main(root,folder,out):
         r['mean']=e[np.arange(16),d].mean()
         r['correct']=int((np.array(draw)==y[0].numpy()).sum())
         results.append(r)
-    report=dict(seed=seed,rows=results,pooled=float(np.log(np.mean([r['mean'] for r in results]))/nt.GAMMA))
+    report=dict(seed=seed,fast=fast,rows=results,pooled=float(np.log(np.mean([r['mean'] for r in results]))/nt.GAMMA))
     (out/'run.json').write_text(json.dumps(report))
     print(json.dumps(report,separators=(',',':'),allow_nan=False))
 
 
 if __name__=='__main__':
-    main(*map(Path,sys.argv[1:]))
+    main(*map(Path,sys.argv[1:4]),fast='--fast' in sys.argv[4:])

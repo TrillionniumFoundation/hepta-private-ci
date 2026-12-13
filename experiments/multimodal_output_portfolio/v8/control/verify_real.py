@@ -48,7 +48,7 @@ def full():
     assert len(gradient['items'])==21
     assert max(abs(a['gradient']-a['difference']) for a in gradient['items'])==gradient['worst']<1.e-7
     summary={}
-    for family in ['finetune','match']:
+    for family in ['finetune','match','anneal']:
         study=[get(family+str(i)) for i in (1,2,3)]
         for s in study:
             assert s['steps']==48
@@ -100,15 +100,26 @@ def full():
         strict_parity=max(residual)<1.e-9)
     if (base/'serve.json').is_file():
         replay=get('serve')
+        assert abs(replay['pooled']-risk([r['mean'] for r in replay['rows']]))<1.e-13
         diff=[]
         for live,prior,b in zip(replay['rows'],s,delivery[0]['rows'],strict=True):
             assert live['cohort']==prior['cohort'] and live['speaker']==prior['speaker']
+            assert all(live[k]==prior[k] for k in ('macs','files','asr','delivered'))
+            assert live['macs']==512*(4+b['results']['joint']['tiles'])<=397312
+            assert all(x>=0 for x in live['asr_error'])
             assert abs(live['dense_cached']-b['results']['joint']['mean'])<1.e-9
             assert abs(live['mean']-live['dense_live'])<1.e-9
             diff.append(live['sha']!=prior['sha'])
         summary['audit']=dict(file_group_changes=sum(diff),
             decisions=[sum(v['changes'][i] for v in replay['rows']) for i in range(4)],
             recognition=[max(v['asr_error'][i] for v in replay['rows']) for i in range(3)])
+    if (base/'serve_fast.json').is_file():
+        fast=get('serve_fast')
+        assert fast['fast'] and abs(fast['pooled']-risk([r['mean'] for r in fast['rows']]))<1.e-13
+        for full,quick in zip(replay['rows'],fast['rows'],strict=True):
+            assert all(full[k]==quick[k] for k in ('speaker','cohort','macs','files','delivered',
+                       'sha','correct','asr','changes','dense_cached','dense_live','mean'))
+        summary['fast']={k:sum(v[k] for v in fast['rows']) for k in ['files','correct','macs','seconds','planning']}
     if '--strict' in sys.argv:
         assert summary['cache_comparison']['strict_parity'], 'live and stored posterior paths differ'
     summary['serve']={k:sum(v[k] for v in s) for k in ['files','correct','macs','seconds','planning']}
