@@ -49,7 +49,7 @@ impl ServingProfile {
     pub(crate) fn from_environment() -> Result<Self, AgentdError> {
         let result = match std::env::var("HEPTA_INTUITION_PROFILE") {
             Ok(value) => Self::parse(Some(&value), cfg!(test)),
-            Err(std::env::VarError::NotPresent) => Self::parse(None, cfg!(test)),
+            Err(std::env::VarError::NotPresent) => Self::parse(/*value*/ None, cfg!(test)),
             Err(std::env::VarError::NotUnicode(_)) => Err("agentd.intuition.profile.invalid"),
         };
         result.map_err(|code| AgentdError::Invalid(code.to_string()))
@@ -286,7 +286,7 @@ fn emit_counter(name: &'static str, tags: &[(&str, &str)]) {
     let Some(metrics) = codex_otel::global() else {
         return;
     };
-    if let Err(error) = metrics.counter(name, 1, tags) {
+    if let Err(error) = metrics.counter(name, /*inc*/ 1, tags) {
         tracing::debug!(metric = name, error = %error, "intuition policy counter emission failed");
     }
 }
