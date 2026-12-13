@@ -11,7 +11,10 @@ fn paired_and_cross_fold_share_budget_after_file_recovery() -> TestResult {
     owner.consume_paired(&first)?;
     let first_anchor = owner.anchor();
     let first_bytes = fs::read(&path.0)?;
-    assert_eq!(owner.consume_paired(&first), Err(FencedHoldoutError::Rejected));
+    assert_eq!(
+        owner.consume_paired(&first),
+        Err(FencedHoldoutError::Rejected)
+    );
     assert_eq!(
         (owner.anchor(), fs::read(&path.0)?),
         (first_anchor, first_bytes)
@@ -37,7 +40,10 @@ fn paired_and_cross_fold_share_budget_after_file_recovery() -> TestResult {
         policy.binding(),
         fence(/*generation*/ 2),
     )?;
-    assert_eq!(owner.consume_paired(&first), Err(FencedHoldoutError::Rejected));
+    assert_eq!(
+        owner.consume_paired(&first),
+        Err(FencedHoldoutError::Rejected)
+    );
     owner.consume(&named_plan("cross-fold-second", /*alpha_ppm*/ 50_000)?)?;
     let full_anchor = owner.anchor();
     let full_bytes = fs::read(&path.0)?;

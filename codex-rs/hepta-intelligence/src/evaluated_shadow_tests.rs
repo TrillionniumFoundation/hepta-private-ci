@@ -206,10 +206,8 @@ fn recover_ledger_with_reader(
         .open(witness_path(path))
         .unwrap();
     let witness = LedgerWitnessStore::recover(witness, digest("host-authorized-ledger")).unwrap();
-    let ledger_directory =
-        open_ledger_directory(path.parent().unwrap());
-    let witness_directory =
-        open_ledger_directory(path.parent().unwrap());
+    let ledger_directory = open_ledger_directory(path.parent().unwrap());
+    let witness_directory = open_ledger_directory(path.parent().unwrap());
     let writer = LedgerWriter::from_durable(
         ledger,
         witness,
@@ -492,7 +490,6 @@ fn ledger_conflict_and_capacity_cannot_report_learning_recorded() {
     drop(reader);
     drop(ledger);
     assert_eq!(closed_ledger_bytes(&path), before_closed);
-
 }
 
 #[test]

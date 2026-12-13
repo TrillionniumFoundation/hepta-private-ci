@@ -27,9 +27,9 @@ use crate::closure::decode_holdout_plan;
 use crate::closure::encode_holdout_plan;
 use crate::holdout_envelope::HoldoutJournalV2;
 use crate::holdout_envelope::HoldoutPlanEnvelopeV2;
+use crate::holdout_file_lock::HoldoutFileLock;
 use crate::paired_plan::decode_paired_plan;
 use crate::paired_plan::encode_paired_plan;
-use crate::holdout_file_lock::HoldoutFileLock;
 
 const MAGIC: &[u8; 8] = b"HEPTFC01";
 const HEADER: usize = 72;
