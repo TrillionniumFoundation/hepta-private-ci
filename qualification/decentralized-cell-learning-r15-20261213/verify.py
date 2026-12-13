@@ -119,6 +119,7 @@ def main():
         check('local/check.py',a.planning)
         if a.hepta:
             check('joint/check.py',a.planning,a.hepta)
+            check('probe/run.py',a.planning,a.hepta,match='results.json')
             check('binding/check.py',a.planning,a.hepta)
             check('focus/exhaust.py',a.planning,a.hepta,match='exhaust.json')
             if a.walks:

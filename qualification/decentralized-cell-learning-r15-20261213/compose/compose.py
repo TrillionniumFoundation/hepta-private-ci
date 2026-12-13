@@ -120,9 +120,12 @@ def chain_plan(model,task,fast=True):
     assert goal<=state
     return calls,rounds
 
-def hia(rule):
+def hia(rule,layout=None):
     # Bit positions are local to each operator. Outside the layout fail with 65535.
-    atoms=sorted(rule.pre|rule.add|rule.delete)
+    required=rule.pre|rule.add|rule.delete
+    atoms=sorted(required) if layout is None else list(layout)
+    if len(set(atoms))!=len(atoms) or not required.issubset(atoms):
+        raise ValueError("layout omits a tested or updated fact")
     assert len(atoms)<=15 and not rule.forbid
     full=(1<<len(atoms))-1
     key=lambda group:sum(1<<i for i,x in enumerate(atoms) if x in group)
