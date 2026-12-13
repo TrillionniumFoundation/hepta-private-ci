@@ -3,6 +3,8 @@
 //! artifact trust remain with the caller. No state is shared between requests.
 #![forbid(unsafe_code)]
 
+pub mod relay;
+
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 

@@ -148,3 +148,46 @@ fn head_binding_and_shared_fanout() -> Result<()> {
     assert_eq!(head.predict(&stale).err(), Some(ModelError::Binding));
     Ok(())
 }
+#[test]
+fn indexed_quote_symmetry_and_derivatives() -> Result<()> {
+    use codex_hepta_neuron::hcsn_rollover::relay::Receiver;
+    use codex_hepta_neuron::hcsn_rollover::relay::Write;
+    use codex_hepta_neuron::hcsn_rollover::relay::quote;
+    let rest = quote(0.05)?;
+    let q = [quote(0.062)?, quote(0.030)?];
+    for r in [Receiver::Eighth, Receiver::Twelfth] {
+        assert_eq!(
+            r.write([rest, rest])?,
+            Write {
+                amplitude: 0.0,
+                gradient: [0.0; 2]
+            }
+        );
+        let y = r.write(q)?;
+        assert_eq!(
+            r.write([q[1], q[0]])?,
+            Write {
+                amplitude: y.amplitude,
+                gradient: [y.gradient[1], y.gradient[0]]
+            }
+        );
+        for i in 0..2 {
+            let mut plus = q;
+            let mut minus = q;
+            plus[i] += 1e-6;
+            minus[i] -= 1e-6;
+            let slope = (r.write(plus)?.amplitude - r.write(minus)?.amplitude) / 2e-6;
+            assert!((slope - y.gradient[i]).abs() < 2e-8);
+        }
+        for x in [0.0, -1.0, f64::NAN, f64::INFINITY, f64::MAX] {
+            assert_eq!(r.write([x, rest]), Err(ModelError::Input));
+        }
+        for x in [-8.0, 8.0] {
+            let peak = r.write([quote(x)?, rest])?;
+            assert!((0.05..=0.06).contains(&peak.amplitude));
+            assert!(peak.gradient.iter().all(|v| v.is_finite()));
+        }
+        assert_eq!(quote(f64::NAN), Err(ModelError::Input));
+    }
+    Ok(())
+}

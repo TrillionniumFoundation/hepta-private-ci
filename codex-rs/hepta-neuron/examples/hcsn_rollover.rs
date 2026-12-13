@@ -40,6 +40,9 @@ fn identity(
 
 fn main() -> Result<(), Box<dyn Error>> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if args == ["--relay"] {
+        return relay();
+    }
     let [model, pin, head, head_pin] = args.as_slice() else {
         return Err("expected model, digest, head and digest".into());
     };
@@ -122,5 +125,36 @@ fn main() -> Result<(), Box<dyn Error>> {
         }
     }
     std::io::stdout().lock().write_all(&output)?;
+    Ok(())
+}
+fn relay() -> Result<(), Box<dyn Error>> {
+    use codex_hepta_neuron::hcsn_rollover::relay::Receiver;
+    use codex_hepta_neuron::hcsn_rollover::relay::quote;
+    // Four floats per row: two sender margins, two relative read errors.
+    const LIMIT: u64 = 8_000_000;
+    let mut buf = Vec::new();
+    std::io::stdin().take(LIMIT + 1).read_to_end(&mut buf)?;
+    if buf.is_empty() || buf.len() as u64 > LIMIT || !buf.len().is_multiple_of(32) {
+        return Err("bad relay record size".into());
+    }
+    let mut out = Vec::new();
+    for row in buf.chunks_exact(32) {
+        let mut values = [0.0; 4];
+        for (v, data) in values.iter_mut().zip(row.chunks_exact(8)) {
+            *v = f64::from_le_bytes(data.try_into()?);
+        }
+        let [a, b, u, v] = values;
+        let q = [quote(a)? * (1.0 + u), quote(b)? * (1.0 + v)];
+        for x in q {
+            out.extend_from_slice(&x.to_le_bytes())
+        }
+        for receiver in [Receiver::Eighth, Receiver::Twelfth] {
+            let y = receiver.write(q)?;
+            for x in [y.amplitude, y.gradient[0], y.gradient[1]] {
+                out.extend_from_slice(&x.to_le_bytes());
+            }
+        }
+    }
+    std::io::stdout().lock().write_all(&out)?;
     Ok(())
 }
