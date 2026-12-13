@@ -22,3 +22,7 @@ individually reviewed technical tokens are added to the existing spelling
 dictionary, as documented in RESEARCH_SOURCE_RETENTION.json. The complete
 spelling command still checks all original paths. HIA branches are preserved.
 Normal repository checks and protected main integration apply.
+
+## Additional fixed research histories
+
+ADDITIONAL_SOURCE_RETENTION.json records the complete original Weights2Fix replay and finite Bellman-envelope histories. Their 405 terminal paths are retained byte-for-byte under the original namespaces, with 407 historical path/blob versions and all three actual original commit nodes. External data and runtime omissions, adverse outcomes and the finite scientific scope remain explicit in the retained reports. These files are inactive historical material and provide no new research execution or current product qualification.
