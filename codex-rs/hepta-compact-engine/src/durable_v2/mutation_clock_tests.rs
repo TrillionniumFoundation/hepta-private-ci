@@ -770,3 +770,6 @@ async fn revocation_rechecks_exact_manifest_after_real_writer_wait() {
 async fn retention_release_rechecks_exact_manifest_after_real_writer_wait() {
     manifest_wait_boundary(Operation::Release).await;
 }
+
+#[path = "terminal_replay_tests.rs"]
+mod terminal_replay;
