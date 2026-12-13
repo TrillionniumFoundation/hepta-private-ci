@@ -171,6 +171,9 @@ impl FinalHoldoutCasStoreV1 for LockedFileFinalHoldoutCasStoreV1 {
         &mut self,
         binding: Digest32,
     ) -> Result<Option<FinalHoldoutCasRecordV1>, FinalHoldoutCasStoreError> {
+        self.file
+            .check_process()
+            .map_err(|_| FinalHoldoutCasStoreError::Rejected)?;
         if self.poisoned {
             return Err(FinalHoldoutCasStoreError::Indeterminate);
         }
@@ -196,6 +199,9 @@ impl FinalHoldoutCasStoreV1 for LockedFileFinalHoldoutCasStoreV1 {
         expected: Option<Digest32>,
         next: &FinalHoldoutCasRecordV1,
     ) -> Result<(), FinalHoldoutCasStoreError> {
+        self.file
+            .check_process()
+            .map_err(|_| FinalHoldoutCasStoreError::Rejected)?;
         if self.poisoned {
             return Err(FinalHoldoutCasStoreError::Indeterminate);
         }
