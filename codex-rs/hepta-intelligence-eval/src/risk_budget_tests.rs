@@ -240,13 +240,16 @@ fn competing_fence_and_nonappend_transitions_cannot_reset_budget_history() -> Te
     let empty = FinalHoldoutCasRecordV1::new(
         policy.binding(),
         fence(/*generation*/ 3),
-        FinalHoldoutJournalV1::new().snapshot(),
+        FinalHoldoutJournalV1::new().snapshot().try_into()?,
     )?;
     assert_eq!(
         store.compare_and_swap(policy.binding(), Some(current.state_digest), &empty),
         Err(FinalHoldoutCasStoreError::Rejected)
     );
-    let mut journal = FinalHoldoutJournalV1::from_snapshot(current.journal.clone())?;
+    let mut journal = crate::holdout_envelope::HoldoutJournalV2::from_snapshot_with_record_limit(
+        current.journal.clone(),
+        1_000_000,
+    )?;
     journal.consume(
         journal.head_digest(),
         &named_plan("batch-a", /*alpha_ppm*/ 10_000)?,
@@ -330,3 +333,6 @@ fn uncertain_committed_write_remains_spent_and_poisoned_until_reconciled() -> Te
     );
     Ok(())
 }
+
+#[path = "paired_risk_budget_tests.rs"]
+mod paired_risk;
