@@ -51,7 +51,9 @@ The signed path runs inside `with_slot()`, which temporarily removes the agent s
 
 The supervisor deliberately does not infer success from `Running + target release`. An unresolved signed intent remains fail-closed because those observations do not independently prove that the exact grant caused the current state.
 
-The repository-controlled recovery ceremony currently supports one conservative terminal action: **abort the ambiguous grant after fencing its effects**. It does not support an operator command that simply marks the target successful.
+The current source has two distinct explicit recovery mechanisms: a local, exact-digest directive can conservatively abort an ambiguous grant; the daemon can also accept an independently signed `ProductionRecoveryDecision` through `ResolveProductionRecovery`. The latter requires an externally pinned verifier and the observed release and transaction bindings described in section 3.4. Neither mechanism permits an operator to mark a target successful merely because it is running.
+
+Startup recovery also reconciles an already terminal durable release transaction before considering a local abort directive. When its grant, transition and source/target bindings and the required current/previous release state match the intent, it writes the corresponding terminal intent. This closes the existing transaction-to-intent crash cut; it does not create a new signed decision or infer an outcome from a healthy process.
 
 ### 3.1 Inspect
 
@@ -74,7 +76,7 @@ Record at minimum:
 
 Do not proceed if the run root or agent binding is uncertain.
 
-### 3.2 Authorize abort
+### 3.2 Request conservative abort
 
 Use the exact `intent_sha256` returned by the immediately preceding inspection:
 
@@ -88,15 +90,34 @@ The tool publishes `supervisor-signed-intent-recovery.json`. The directive is di
 
 On recovery, supervisord:
 
-- refuses to infer target success;
-- fences/kills an adopted main child and Matrix companion if either is still present;
-- remains fail-closed while an ambiguous adopted process is still present;
-- only when no ambiguous process remains, persists the intent as terminal `Aborted` and clears pending automatic main restart state;
-- then permits normal supervisor recovery to continue.
+- refuses to infer target success and keeps an unresolved signed intent quarantined;
+- requires both the main and Matrix lease files to have been absent before process adoption or lease removal, and requires process recovery to have completed without an error, before considering the local abort directive;
+- also requires no main or Matrix runtime, no release change in progress, and either no release transaction or a transaction matching the intent's agent, grant, source, target and transition in `RecoveryRequired` or `Aborted`;
+- durably clears the pending main restart claim, marks a matching recovery-required transaction `Aborted` if present, and then publishes the intent as terminal `Aborted` before clearing the in-memory pending restart state.
+
+Fencing or requesting termination is not proof of process exit. The clean startup cut is stricter than observing no process later in the same recovery pass. These durable writes are separate operations; a write failure requires fresh intent, transaction and restart-journal readback rather than an assumption that none of them changed.
 
 If startup still reports `signed_intent_recovery_required`, verify that the fenced child actually exited and start supervisord again. Do not delete the intent or lease by hand merely to make startup pass.
 
 `Aborted` means “this grant is terminal and must not be resumed or inferred successful.” It does **not** assert that the source release remained active. A subsequent desired release state must go through a fresh independently authorized transition.
+
+### 3.4 Independently signed terminal recovery
+
+The Unix daemon method `ResolveProductionRecovery { fence, decision }` is a separate path from the local abort tool. It is available only when production authority is enabled in the build and the daemon has an externally pinned `H7H89ProductionGrantVerifier`. The daemon checks the current control fence under the supervisor lock before calling `Supervisor::resolve_production_recovery`.
+
+This path requires a `RecoveryRequired` signed intent and a `RecoveryRequired` release transaction bound to the same grant. The ambiguous main runtime must be fenced or absent. The durable current release must already be the release permitted by the requested outcome:
+
+| Admitted transition | Signed recovery outcome | Required durable current release |
+| --- | --- | --- |
+| Upgrade | `Committed` | Intent target |
+| Upgrade | `RolledBack` | Intent source |
+| Rollback | `RolledBack` | Intent target |
+
+A rollback cannot be resolved as a committed upgrade. Recovery does not select or install a release. The registered release binding must still match the transaction's recorded release, manifest, Agentd executable, optional Matrix executable and admission-frontier digests.
+
+`H7H89ProductionGrantVerifier::verify_recovery` validates the decision shape and exact agent, grant, intent, transaction, observed release, manifest and executable bindings, the current lifecycle generation and daemon authority epoch, the pinned signer identity and epoch, and the validity window. It then verifies the canonical 64-byte Ed25519 signature against the decision's signing bytes. A matching digest or an unsigned local directive cannot replace that verification.
+
+After verification, the supervisor records the decision digest in the terminal release transaction, publishes the terminal signed intent, and advances the control revision. Read the current production mutation and release-selection status after a response or transport failure; these writes and the response are not one atomic operation. Their stored outcome does not itself establish signer custody, target-host crash durability, independent operational acceptance or the qualification receipts required below.
 
 ## 4. Crash-consistency qualification matrix
 
