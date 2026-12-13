@@ -152,7 +152,8 @@ test('historical optional bounded diagnostics follow primary evidence and retain
  const workflow=await readFile(new URL('./fixtures/ui-product-foundation.85c03628.yml.txt',import.meta.url),'utf8');
  assert.equal(createHash('sha256').update(workflow).digest('hex'),'1593ea0c27030672472b0554d3dc5d426e984ee8cf6bc3190fb71d02492d8f94');
  assert.ok(workflow.indexOf('- id: font_diagnostic_browser')>workflow.indexOf('path: apps/hepta-control-ui/test-results/evidence-groups/summary/'));
- const diagnostic=workflow.slice(workflow.indexOf('- id: font_diagnostic_browser'));
+ // Later jobs own separate time budgets; only this job contains the diagnostic arms.
+ const diagnostic=workflow.slice(workflow.indexOf('- id: font_diagnostic_browser')).split(/\n  [A-Za-z_][A-Za-z0-9_-]*:\s*\n/)[0];
  assert.equal((diagnostic.match(/timeout-minutes:/g)??[]).length,5);
  assert.match(workflow,/timeout-minutes: 60/);
  assert.ok(diagnostic.indexOf('verify-font-diagnostic-evidence.mjs')<diagnostic.indexOf('Preserve failed and successful font diagnostic arms'));

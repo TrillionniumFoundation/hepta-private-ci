@@ -1096,7 +1096,8 @@ mod tests {
         );
         assert_eq!(payload["f"]["c"], serde_json::json!(1));
         assert_eq!(payload["f"]["f"], serde_json::json!(1));
-        assert_eq!(payload["f"]["p"], serde_json::json!(0));
+        // The legacy fixture has no partial-peer measurement.
+        assert!(payload["f"].get("p").is_none());
         assert_eq!(
             payload["f"]["x"]["t"],
             serde_json::json!(1),
