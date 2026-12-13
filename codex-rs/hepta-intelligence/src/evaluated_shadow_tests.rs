@@ -336,7 +336,7 @@ fn invalid_authentication_artifact_or_dataset_never_calls_any_port() {
         mutate(&mut fixture);
         let temp = tempfile::tempdir().unwrap();
         let path = temp.path().join("ledger");
-        let (mut ledger, mut reader) = ledger_at(&path, &fixture);
+        let (ledger, mut reader) = ledger_at(&path, &fixture);
         let before = locked_bytes(&mut reader);
         let snapshot = ledger.snapshot().unwrap();
         drop(reader);
@@ -369,7 +369,7 @@ fn old_signed_evidence_cannot_enter_a_recomputed_new_authority_epoch() {
     let mut ports = Ports::new(&fixture);
     let temp = tempfile::tempdir().unwrap();
     let path = temp.path().join("ledger");
-    let (mut ledger, mut reader) = ledger_at(&path, &fixture);
+    let (ledger, mut reader) = ledger_at(&path, &fixture);
     let before = locked_bytes(&mut reader);
     let snapshot = ledger.snapshot().unwrap();
     drop(reader);

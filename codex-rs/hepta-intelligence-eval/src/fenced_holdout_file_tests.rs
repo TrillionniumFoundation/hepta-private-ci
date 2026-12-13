@@ -375,6 +375,9 @@ fn original_locked_file_recovers_and_appends_without_rewriting_prefix()
         .ok_or("expected historical plan")?
         .plan
         .clone();
+    let crate::HoldoutPlanEnvelopeV2::CrossFold(old_plan) = old_plan else {
+        return Err("historical plan must retain its cross-fold profile".into());
+    };
     let fence = existing.fence;
     let mut owner = FencedFinalHoldoutOwnerV1::recover(store, digest("binding"), fence.clone())?;
     assert_eq!(owner.head_digest(), OLD_HEAD);

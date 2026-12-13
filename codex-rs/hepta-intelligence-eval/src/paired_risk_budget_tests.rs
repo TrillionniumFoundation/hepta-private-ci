@@ -1,6 +1,7 @@
 //! Paired and cross-fold plans spend the same durable campaign budget.
 use super::*;
 use crate::paired_owner_tests::paired;
+use pretty_assertions::assert_eq;
 
 #[test]
 fn paired_and_cross_fold_share_budget_after_file_recovery() -> TestResult {
