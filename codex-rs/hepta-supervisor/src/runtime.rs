@@ -125,12 +125,24 @@ pub(crate) enum ReleaseChangePhase {
     AutomaticRollbackStarting,
 }
 
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub(crate) enum DeferredReleaseContinuation {
+    AfterExit,
+    RecoveredRollback,
+    /// An attempted start failed; only its RecoveryRequired write may retry.
+    RecoveredRollbackFailed {
+        message: String,
+    },
+}
+
 pub(crate) struct ReleaseChange {
     pub origin: AgentRelease,
     pub target: AgentRelease,
     pub prior_previous: Option<AgentRelease>,
     pub phase: ReleaseChangePhase,
     pub explicit_rollback: bool,
+    /// Armed by an exact exit or a durable recovery decision for this change.
+    pub deferred_continuation: Option<DeferredReleaseContinuation>,
 }
 
 pub(crate) struct BoundedQueue<T> {

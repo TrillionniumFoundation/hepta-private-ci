@@ -7,7 +7,6 @@ use std::time::UNIX_EPOCH;
 
 use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::Sha256Digest;
-use codex_hepta_fleet::AgentLifecycle;
 use codex_hepta_fleet::AgentRecord;
 use codex_hepta_matrix_protocol::MatrixBindingV1;
 use codex_hepta_matrix_protocol::matrix_binding_digest;
@@ -40,6 +39,8 @@ use crate::runtime::driver_error;
 
 #[path = "matrix_control.rs"]
 mod control;
+#[path = "matrix_recovery_admission.rs"]
+mod recovery_admission;
 #[path = "matrix_tick.rs"]
 mod tick;
 
@@ -269,6 +270,14 @@ impl<D: ProcessDriver> Supervisor<D> {
         record: &AgentRecord,
         now: Instant,
     ) -> Result<(), SupervisorError> {
+        if slot.matrix.runtime.is_some()
+            || slot.matrix.observed_exit.is_some()
+            || slot.matrix.exit_pending_logs.is_some()
+        {
+            return Err(SupervisorError::Invalid(
+                "Matrix recovery cannot replace a retained process owner".to_string(),
+            ));
+        }
         let Some(lease) = read_matrix_lease(record.layout.matrixd_process_lease())? else {
             return Ok(());
         };
@@ -277,38 +286,6 @@ impl<D: ProcessDriver> Supervisor<D> {
                 "Matrix lease identity differs from agent {agent_id}"
             )));
         }
-        let binding = load_binding(record, agent_id)?.ok_or_else(|| {
-            SupervisorError::CorruptLease(
-                "Matrix lease exists without a public binding".to_string(),
-            )
-        })?;
-        if binding.revision != lease.binding_revision {
-            return Err(SupervisorError::CorruptLease(
-                "Matrix lease binding revision is stale".to_string(),
-            ));
-        }
-        let binding_digest = matrix_binding_digest(&binding)
-            .map_err(|error| SupervisorError::CorruptLease(error.to_string()))?;
-        if binding_digest != lease.binding_digest {
-            return Err(SupervisorError::CorruptLease(
-                "Matrix lease binding digest is stale".to_string(),
-            ));
-        }
-        let Some(release) = slot.active_release.as_ref() else {
-            return Err(SupervisorError::CorruptLease(
-                "Matrix lease exists without an active release".to_string(),
-            ));
-        };
-        if release.release_id() != &lease.release_id || release.matrixd_command().is_none() {
-            return Err(SupervisorError::CorruptLease(
-                "Matrix lease release is not the active companion bundle".to_string(),
-            ));
-        }
-        let agent_is_exact = slot.runtime.as_ref().is_some_and(|runtime| {
-            runtime.spawn_generation == lease.attached_agent_generation
-                && runtime.generation == record.lifecycle.generation
-                && record.lifecycle.lifecycle == AgentLifecycle::Running
-        });
         let spec = MatrixAdoptSpec {
             agent_id: agent_id.clone(),
             agent_generation: lease.attached_agent_generation,
@@ -325,46 +302,60 @@ impl<D: ProcessDriver> Supervisor<D> {
             .adopt_matrixd(&spec)
             .map_err(|error| driver_error(agent_id, error))?
         {
-            Adoption::Adopted(process) if agent_is_exact => {
+            Adoption::Adopted(process) => {
                 slot.matrix.configured = true;
                 slot.matrix.runtime = Some(MatrixRuntime {
                     process,
-                    identity: lease.identity,
+                    identity: lease.identity.clone(),
                     attached_agent_generation: lease.attached_agent_generation,
-                    release_id: lease.release_id,
+                    release_id: lease.release_id.clone(),
                     binding_revision: lease.binding_revision,
-                    binding_digest: lease.binding_digest,
-                    process_incarnation: lease.process_incarnation,
+                    binding_digest: lease.binding_digest.clone(),
+                    process_incarnation: lease.process_incarnation.clone(),
                     plane_epoch: lease.plane_epoch,
-                    phase: MatrixRuntimePhase::AwaitingHealth {
-                        deadline: deadline(now, self.config.health_timeout)?,
-                    },
+                    phase: MatrixRuntimePhase::AwaitingHealth { deadline: now },
                     pending_stop_deadline: None,
                     healthy: false,
-                    fenced: false,
+                    fenced: true,
                 });
+                let health_deadline = match recovery_admission::assess(
+                    agent_id,
+                    slot,
+                    record,
+                    &lease,
+                    &self.config,
+                    now,
+                ) {
+                    Ok(deadline) => deadline,
+                    Err(error) => {
+                        slot.matrix.degraded = true;
+                        slot.matrix.last_error = Some(bounded_message(error.to_string()));
+                        if let Err(signal) = self.kill_matrix_now(agent_id, slot) {
+                            slot.event(
+                                record.lifecycle.generation,
+                                SupervisorEventKind::DriverFault(bounded_message(
+                                    signal.to_string(),
+                                )),
+                            );
+                        }
+                        slot.event(
+                            record.lifecycle.generation,
+                            SupervisorEventKind::MatrixOrphanRejected,
+                        );
+                        return Err(error);
+                    }
+                };
+                if let Some(runtime) = slot.matrix.runtime.as_mut() {
+                    runtime.phase = MatrixRuntimePhase::AwaitingHealth {
+                        deadline: health_deadline,
+                    };
+                    runtime.fenced = false;
+                }
                 slot.matrix.degraded = false;
                 slot.matrix.restart_exhausted = false;
                 slot.event(
                     record.lifecycle.generation,
                     SupervisorEventKind::MatrixOrphanAdopted,
-                );
-            }
-            Adoption::Adopted(mut process) => {
-                process
-                    .kill()
-                    .map_err(|error| driver_error(agent_id, error))?;
-                remove_matrix_lease(record.layout.matrixd_process_lease(), &lease)?;
-                self.degrade_matrix(
-                    agent_id,
-                    slot,
-                    record.lifecycle.generation,
-                    "Matrix orphan was attached to a non-running agent generation".to_string(),
-                    now,
-                );
-                slot.event(
-                    record.lifecycle.generation,
-                    SupervisorEventKind::MatrixOrphanRejected,
                 );
             }
             Adoption::Missing => {
@@ -382,14 +373,11 @@ impl<D: ProcessDriver> Supervisor<D> {
                 );
             }
             Adoption::Rejected => {
-                remove_matrix_lease(record.layout.matrixd_process_lease(), &lease)?;
-                self.degrade_matrix(
-                    agent_id,
-                    slot,
-                    record.lifecycle.generation,
-                    "Matrix companion orphan failed exact adoption".to_string(),
-                    now,
-                );
+                // An unsuccessful identity proof is not proof of absence.
+                // Preserve the unresolved lease and never signal this result.
+                slot.matrix.degraded = true;
+                slot.matrix.last_error =
+                    Some("Matrix companion orphan failed exact adoption".to_string());
                 slot.event(
                     record.lifecycle.generation,
                     SupervisorEventKind::MatrixOrphanRejected,
