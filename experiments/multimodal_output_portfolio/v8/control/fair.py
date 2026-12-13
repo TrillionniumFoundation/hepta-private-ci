@@ -82,9 +82,10 @@ def column_generation(tab,groups,rounds=80):
         assert low<=high+1.e-8
         trajectory.append([low,high])
         if high-low<1.e-8:
-            active=np.flatnonzero(result.x>1.e-10)
+            active=np.flatnonzero(result.x>0.)
             assert len(active)<=len(b)+1
-            y=matrix@result.x
+            assert abs(result.x[active].sum()-1.)<1.e-9
+            y=matrix@np.where(result.x>0.,result.x,0.)
             assert (y<=b+1.e-8).all() and abs(y.sum()-high)<1.e-8
             return dict(fixed=b.tolist(),unconstrained=first.tolist(),protected=y.tolist(),
                         prices=lam.tolist(),bounds=trajectory,
