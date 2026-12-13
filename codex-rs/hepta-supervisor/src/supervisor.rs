@@ -276,6 +276,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             .slots
             .get(agent_id)
             .ok_or_else(|| SupervisorError::UnknownAgent(agent_id.clone()))?;
+        crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
         let runtime = slot
             .runtime
             .as_ref()
@@ -331,6 +332,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             .slots
             .get(agent_id)
             .ok_or_else(|| SupervisorError::UnknownAgent(agent_id.clone()))?;
+        crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
         let runtime = slot
             .runtime
             .as_ref()
@@ -361,6 +363,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             .slots
             .get(agent_id)
             .ok_or_else(|| SupervisorError::UnknownAgent(agent_id.clone()))?;
+        crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
         if slot.release_change.is_some() || slot.restart_pending {
             return Err(SupervisorError::ReleaseChangePending(agent_id.clone()));
         }
@@ -416,6 +419,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         target: &AgentRelease,
         record: &AgentRecord,
     ) -> Result<(), SupervisorError> {
+        crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
         if slot.release_change.is_some()
             || slot.restart_pending
             || slot
@@ -563,6 +567,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         now: Instant,
     ) -> Result<ProductionMutationReceipt, SupervisorError> {
         self.with_slot(agent_id, |supervisor, slot| {
+            crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
             let record = supervisor.record(agent_id)?;
             let current = slot.active_release.as_ref().ok_or_else(|| {
                 SupervisorError::Invalid(format!(
@@ -1224,6 +1229,18 @@ impl<D: ProcessDriver> Supervisor<D> {
                 supervisor.tick_slot(&agent_id, slot, now)
             });
             if let Err(error) = result {
+                self.record_fault(&agent_id, &error, &mut report);
+            }
+            // Main cleanup may finish before a later operation returns an error.
+            // Report both faults without consuming the main fault during cleanup.
+            let post_exit_fault = self.slots.get_mut(&agent_id).and_then(|slot| {
+                if slot.observed_exit.is_none() {
+                    slot.observed_exit_restart_fault.take()
+                } else {
+                    None
+                }
+            });
+            if let Some(error) = post_exit_fault {
                 self.record_fault(&agent_id, &error, &mut report);
             }
         }

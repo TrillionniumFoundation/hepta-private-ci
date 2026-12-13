@@ -1,8 +1,4 @@
-use std::io::BufRead;
-use std::io::BufReader;
 use std::io::Read;
-use std::io::Write;
-use std::net::Shutdown;
 use std::path::PathBuf;
 use std::process::Child;
 use std::process::Command;
@@ -45,6 +41,9 @@ use crate::driver::SpawnedProcess;
 
 #[path = "unix_process.rs"]
 mod process;
+
+#[path = "unix_control_io.rs"]
+mod control_io;
 
 #[path = "unix_peer_identity.rs"]
 mod peer_identity;
@@ -505,16 +504,15 @@ fn query_agent_health_once(
         });
     }
 
-    let mut stream = std::os::unix::net::UnixStream::connect(&identity.control_socket)?;
-    peer_identity::ensure_process_peer(&stream, identity.process_id)?;
-    stream.set_read_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
-    stream.set_write_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
-    stream.write_all(&bytes)?;
-    finish_control_request(stream.shutdown(Shutdown::Write))?;
-
-    let mut reader = BufReader::new(stream).take(MAX_CONTROL_FRAME_BYTES + 1);
-    let mut response_bytes = Vec::new();
-    let count = reader.read_until(b'\n', &mut response_bytes)?;
+    let response_bytes = control_io::exchange_frame(
+        &identity.control_socket,
+        identity.process_id,
+        /*reference*/ None,
+        &bytes,
+        MAX_CONTROL_FRAME_BYTES,
+        HEALTH_PROBE_IO_TIMEOUT,
+    )?;
+    let count = response_bytes.len();
     if count == 0 || count as u64 > MAX_CONTROL_FRAME_BYTES || !response_bytes.ends_with(b"\n") {
         return Ok(HealthProbeObservation {
             exact_identity: false,
@@ -567,23 +565,14 @@ fn read_agent_drain_frame(
     reference: Option<&ProcessRef>,
     request: &[u8],
 ) -> std::io::Result<Vec<u8>> {
-    let mut stream = std::os::unix::net::UnixStream::connect(&identity.control_socket)?;
-    peer_identity::ensure_process_peer(&stream, identity.process_id)?;
-    stream.set_read_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
-    stream.set_write_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
-    // The peer PID is checked on the connected socket before the retained
-    // lifetime. If that lifetime has ended, never write a control request.
-    if let Some(reference) = reference
-        && reference.exited()?
-    {
-        return Err(std::io::Error::from(std::io::ErrorKind::NotFound));
-    }
-    stream.write_all(request)?;
-    finish_control_request(stream.shutdown(Shutdown::Write))?;
-    let mut reader = BufReader::new(stream).take(MAX_CONTROL_FRAME_BYTES + 1);
-    let mut response = Vec::new();
-    reader.read_until(b'\n', &mut response)?;
-    Ok(response)
+    control_io::exchange_frame(
+        &identity.control_socket,
+        identity.process_id,
+        reference,
+        request,
+        MAX_CONTROL_FRAME_BYTES,
+        HEALTH_PROBE_IO_TIMEOUT,
+    )
 }
 
 fn query_agent_drain_once(
@@ -685,16 +674,15 @@ fn query_matrix_health_once(
         });
     }
 
-    let mut stream = std::os::unix::net::UnixStream::connect(&identity.control_socket)?;
-    peer_identity::ensure_process_peer(&stream, identity.process_id)?;
-    stream.set_read_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
-    stream.set_write_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
-    stream.write_all(&bytes)?;
-    finish_control_request(stream.shutdown(Shutdown::Write))?;
-
-    let mut reader = BufReader::new(stream).take(MAX_MATRIXD_CONTROL_FRAME_BYTES + 1);
-    let mut response_bytes = Vec::new();
-    let count = reader.read_until(b'\n', &mut response_bytes)?;
+    let response_bytes = control_io::exchange_frame(
+        &identity.control_socket,
+        identity.process_id,
+        /*reference*/ None,
+        &bytes,
+        MAX_MATRIXD_CONTROL_FRAME_BYTES,
+        HEALTH_PROBE_IO_TIMEOUT,
+    )?;
+    let count = response_bytes.len();
     if count == 0
         || count as u64 > MAX_MATRIXD_CONTROL_FRAME_BYTES
         || !response_bytes.ends_with(b"\n")
@@ -807,3 +795,7 @@ mod exit_log_tests;
 #[cfg(test)]
 #[path = "unix_peer_identity_tests.rs"]
 mod peer_identity_tests;
+
+#[cfg(test)]
+#[path = "unix_socket_fixture_io.rs"]
+mod socket_fixture_io;
