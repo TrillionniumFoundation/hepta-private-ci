@@ -1,0 +1,641 @@
+{
+  "index_convention": "zero-based",
+  "entries": [
+    {
+      "index_zero_based": 0,
+      "block": "public",
+      "name": "tick",
+      "formula": "state.tick / 6"
+    },
+    {
+      "index_zero_based": 1,
+      "block": "public",
+      "name": "budget",
+      "formula": "state.budget / 3"
+    },
+    {
+      "index_zero_based": 2,
+      "block": "public",
+      "name": "elapsed",
+      "formula": "state.elapsed / 9"
+    },
+    {
+      "index_zero_based": 3,
+      "block": "public",
+      "name": "charges",
+      "formula": "state.charges"
+    },
+    {
+      "index_zero_based": 4,
+      "block": "public",
+      "name": "broken",
+      "formula": "0 or 1"
+    },
+    {
+      "index_zero_based": 5,
+      "block": "public",
+      "name": "pending",
+      "formula": "0 or 1"
+    },
+    {
+      "index_zero_based": 6,
+      "block": "public",
+      "name": "pending_remaining",
+      "formula": "(pending.due_tick-state.tick)/2 if pending else 0"
+    },
+    {
+      "index_zero_based": 7,
+      "block": "public",
+      "name": "last_symbol",
+      "formula": "-1 or +1 after last success; 0 initially"
+    },
+    {
+      "index_zero_based": 8,
+      "block": "public",
+      "name": "last_reliability",
+      "formula": "last successful due reliability; 0.5 initially"
+    },
+    {
+      "index_zero_based": 9,
+      "block": "public",
+      "name": "latency_price",
+      "formula": "public.latency_price"
+    },
+    {
+      "index_zero_based": 10,
+      "block": "public",
+      "name": "repair_price",
+      "formula": "public.repair_price"
+    },
+    {
+      "index_zero_based": 11,
+      "block": "public",
+      "name": "failure_probability",
+      "formula": "public.failure_probability"
+    },
+    {
+      "index_zero_based": 12,
+      "block": "public",
+      "name": "duration[0]",
+      "formula": "public.duration[0] /2"
+    },
+    {
+      "index_zero_based": 13,
+      "block": "public",
+      "name": "reliability[0]",
+      "formula": "public.reliability[0]"
+    },
+    {
+      "index_zero_based": 14,
+      "block": "public",
+      "name": "read_price[0]",
+      "formula": "public.read_price[0]"
+    },
+    {
+      "index_zero_based": 15,
+      "block": "public",
+      "name": "read_delay[0]",
+      "formula": "public.read_delay[0] /2"
+    },
+    {
+      "index_zero_based": 16,
+      "block": "public",
+      "name": "duration[1]",
+      "formula": "public.duration[1] /2"
+    },
+    {
+      "index_zero_based": 17,
+      "block": "public",
+      "name": "reliability[1]",
+      "formula": "public.reliability[1]"
+    },
+    {
+      "index_zero_based": 18,
+      "block": "public",
+      "name": "read_price[1]",
+      "formula": "public.read_price[1]"
+    },
+    {
+      "index_zero_based": 19,
+      "block": "public",
+      "name": "read_delay[1]",
+      "formula": "public.read_delay[1] /2"
+    },
+    {
+      "index_zero_based": 20,
+      "block": "public",
+      "name": "duration[2]",
+      "formula": "public.duration[2] /2"
+    },
+    {
+      "index_zero_based": 21,
+      "block": "public",
+      "name": "reliability[2]",
+      "formula": "public.reliability[2]"
+    },
+    {
+      "index_zero_based": 22,
+      "block": "public",
+      "name": "read_price[2]",
+      "formula": "public.read_price[2]"
+    },
+    {
+      "index_zero_based": 23,
+      "block": "public",
+      "name": "read_delay[2]",
+      "formula": "public.read_delay[2] /2"
+    },
+    {
+      "index_zero_based": 24,
+      "block": "public",
+      "name": "duration[3]",
+      "formula": "public.duration[3] /2"
+    },
+    {
+      "index_zero_based": 25,
+      "block": "public",
+      "name": "reliability[3]",
+      "formula": "public.reliability[3]"
+    },
+    {
+      "index_zero_based": 26,
+      "block": "public",
+      "name": "read_price[3]",
+      "formula": "public.read_price[3]"
+    },
+    {
+      "index_zero_based": 27,
+      "block": "public",
+      "name": "read_delay[3]",
+      "formula": "public.read_delay[3] /2"
+    },
+    {
+      "index_zero_based": 28,
+      "block": "public",
+      "name": "duration[4]",
+      "formula": "public.duration[4] /2"
+    },
+    {
+      "index_zero_based": 29,
+      "block": "public",
+      "name": "reliability[4]",
+      "formula": "public.reliability[4]"
+    },
+    {
+      "index_zero_based": 30,
+      "block": "public",
+      "name": "read_price[4]",
+      "formula": "public.read_price[4]"
+    },
+    {
+      "index_zero_based": 31,
+      "block": "public",
+      "name": "read_delay[4]",
+      "formula": "public.read_delay[4] /2"
+    },
+    {
+      "index_zero_based": 32,
+      "block": "public",
+      "name": "duration[5]",
+      "formula": "public.duration[5] /2"
+    },
+    {
+      "index_zero_based": 33,
+      "block": "public",
+      "name": "reliability[5]",
+      "formula": "public.reliability[5]"
+    },
+    {
+      "index_zero_based": 34,
+      "block": "public",
+      "name": "read_price[5]",
+      "formula": "public.read_price[5]"
+    },
+    {
+      "index_zero_based": 35,
+      "block": "public",
+      "name": "read_delay[5]",
+      "formula": "public.read_delay[5] /2"
+    },
+    {
+      "index_zero_based": 36,
+      "block": "public",
+      "name": "drive[0]",
+      "formula": "public.drive[0]"
+    },
+    {
+      "index_zero_based": 37,
+      "block": "public",
+      "name": "drive[1]",
+      "formula": "public.drive[1]"
+    },
+    {
+      "index_zero_based": 38,
+      "block": "public",
+      "name": "drive[2]",
+      "formula": "public.drive[2]"
+    },
+    {
+      "index_zero_based": 39,
+      "block": "public",
+      "name": "drive[3]",
+      "formula": "public.drive[3]"
+    },
+    {
+      "index_zero_based": 40,
+      "block": "public",
+      "name": "drive[4]",
+      "formula": "public.drive[4]"
+    },
+    {
+      "index_zero_based": 41,
+      "block": "public",
+      "name": "drive[5]",
+      "formula": "public.drive[5]"
+    },
+    {
+      "index_zero_based": 42,
+      "block": "public",
+      "name": "prior_distance",
+      "formula": "public.prior_distance"
+    },
+    {
+      "index_zero_based": 43,
+      "block": "mass",
+      "name": "mass[0]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": -0.9375,
+      "latent_role": "active",
+      "positive_label": false
+    },
+    {
+      "index_zero_based": 44,
+      "block": "mass",
+      "name": "mass[1]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": -0.875,
+      "latent_role": "active",
+      "positive_label": false
+    },
+    {
+      "index_zero_based": 45,
+      "block": "mass",
+      "name": "mass[2]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": -0.8125,
+      "latent_role": "active",
+      "positive_label": false
+    },
+    {
+      "index_zero_based": 46,
+      "block": "mass",
+      "name": "mass[3]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": -0.75,
+      "latent_role": "active",
+      "positive_label": false
+    },
+    {
+      "index_zero_based": 47,
+      "block": "mass",
+      "name": "mass[4]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": -0.6875,
+      "latent_role": "active",
+      "positive_label": false
+    },
+    {
+      "index_zero_based": 48,
+      "block": "mass",
+      "name": "mass[5]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": -0.625,
+      "latent_role": "active",
+      "positive_label": false
+    },
+    {
+      "index_zero_based": 49,
+      "block": "mass",
+      "name": "mass[6]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": -0.5625,
+      "latent_role": "active",
+      "positive_label": false
+    },
+    {
+      "index_zero_based": 50,
+      "block": "mass",
+      "name": "mass[7]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": -0.5,
+      "latent_role": "active",
+      "positive_label": false
+    },
+    {
+      "index_zero_based": 51,
+      "block": "mass",
+      "name": "mass[8]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": -0.4375,
+      "latent_role": "active",
+      "positive_label": false
+    },
+    {
+      "index_zero_based": 52,
+      "block": "mass",
+      "name": "mass[9]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": -0.375,
+      "latent_role": "active",
+      "positive_label": false
+    },
+    {
+      "index_zero_based": 53,
+      "block": "mass",
+      "name": "mass[10]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": -0.3125,
+      "latent_role": "active",
+      "positive_label": false
+    },
+    {
+      "index_zero_based": 54,
+      "block": "mass",
+      "name": "mass[11]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": -0.25,
+      "latent_role": "active",
+      "positive_label": false
+    },
+    {
+      "index_zero_based": 55,
+      "block": "mass",
+      "name": "mass[12]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": -0.1875,
+      "latent_role": "active",
+      "positive_label": false
+    },
+    {
+      "index_zero_based": 56,
+      "block": "mass",
+      "name": "mass[13]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": -0.125,
+      "latent_role": "active",
+      "positive_label": false
+    },
+    {
+      "index_zero_based": 57,
+      "block": "mass",
+      "name": "mass[14]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": -0.0625,
+      "latent_role": "active",
+      "positive_label": false
+    },
+    {
+      "index_zero_based": 58,
+      "block": "mass",
+      "name": "mass[15]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": 0.0,
+      "latent_role": "active",
+      "positive_label": false
+    },
+    {
+      "index_zero_based": 59,
+      "block": "mass",
+      "name": "mass[16]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": 0.0625,
+      "latent_role": "active",
+      "positive_label": true
+    },
+    {
+      "index_zero_based": 60,
+      "block": "mass",
+      "name": "mass[17]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": 0.125,
+      "latent_role": "active",
+      "positive_label": true
+    },
+    {
+      "index_zero_based": 61,
+      "block": "mass",
+      "name": "mass[18]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": 0.1875,
+      "latent_role": "active",
+      "positive_label": true
+    },
+    {
+      "index_zero_based": 62,
+      "block": "mass",
+      "name": "mass[19]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": 0.25,
+      "latent_role": "active",
+      "positive_label": true
+    },
+    {
+      "index_zero_based": 63,
+      "block": "mass",
+      "name": "mass[20]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": 0.3125,
+      "latent_role": "active",
+      "positive_label": true
+    },
+    {
+      "index_zero_based": 64,
+      "block": "mass",
+      "name": "mass[21]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": 0.375,
+      "latent_role": "active",
+      "positive_label": true
+    },
+    {
+      "index_zero_based": 65,
+      "block": "mass",
+      "name": "mass[22]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": 0.4375,
+      "latent_role": "active",
+      "positive_label": true
+    },
+    {
+      "index_zero_based": 66,
+      "block": "mass",
+      "name": "mass[23]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": 0.5,
+      "latent_role": "active",
+      "positive_label": true
+    },
+    {
+      "index_zero_based": 67,
+      "block": "mass",
+      "name": "mass[24]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": 0.5625,
+      "latent_role": "active",
+      "positive_label": true
+    },
+    {
+      "index_zero_based": 68,
+      "block": "mass",
+      "name": "mass[25]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": 0.625,
+      "latent_role": "active",
+      "positive_label": true
+    },
+    {
+      "index_zero_based": 69,
+      "block": "mass",
+      "name": "mass[26]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": 0.6875,
+      "latent_role": "active",
+      "positive_label": true
+    },
+    {
+      "index_zero_based": 70,
+      "block": "mass",
+      "name": "mass[27]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": 0.75,
+      "latent_role": "active",
+      "positive_label": true
+    },
+    {
+      "index_zero_based": 71,
+      "block": "mass",
+      "name": "mass[28]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": 0.8125,
+      "latent_role": "active",
+      "positive_label": true
+    },
+    {
+      "index_zero_based": 72,
+      "block": "mass",
+      "name": "mass[29]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": 0.875,
+      "latent_role": "active",
+      "positive_label": true
+    },
+    {
+      "index_zero_based": 73,
+      "block": "mass",
+      "name": "mass[30]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": 0.9375,
+      "latent_role": "active",
+      "positive_label": true
+    },
+    {
+      "index_zero_based": 74,
+      "block": "mass",
+      "name": "mass[31]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": -1.0,
+      "latent_role": "lower_ref",
+      "positive_label": false
+    },
+    {
+      "index_zero_based": 75,
+      "block": "mass",
+      "name": "mass[32]",
+      "formula": "complete internally filtered raw-checkpoint mass coordinate",
+      "coordinate": 1.0,
+      "latent_role": "upper_ref",
+      "positive_label": true
+    },
+    {
+      "index_zero_based": 76,
+      "block": "bank",
+      "name": "bank[0]",
+      "formula": "sum of predicted mass over coordinate strictly greater than threshold",
+      "horizon_tick": "min(state.tick+1,6)",
+      "threshold_strict_greater": -0.5,
+      "condition": "no new observation; actual scheduled drives and durations; own checkpoint tables"
+    },
+    {
+      "index_zero_based": 77,
+      "block": "bank",
+      "name": "bank[1]",
+      "formula": "sum of predicted mass over coordinate strictly greater than threshold",
+      "horizon_tick": "min(state.tick+1,6)",
+      "threshold_strict_greater": 0.0,
+      "condition": "no new observation; actual scheduled drives and durations; own checkpoint tables"
+    },
+    {
+      "index_zero_based": 78,
+      "block": "bank",
+      "name": "bank[2]",
+      "formula": "sum of predicted mass over coordinate strictly greater than threshold",
+      "horizon_tick": "min(state.tick+1,6)",
+      "threshold_strict_greater": 0.5,
+      "condition": "no new observation; actual scheduled drives and durations; own checkpoint tables"
+    },
+    {
+      "index_zero_based": 79,
+      "block": "bank",
+      "name": "bank[3]",
+      "formula": "sum of predicted mass over coordinate strictly greater than threshold",
+      "horizon_tick": "min(state.tick+2,6)",
+      "threshold_strict_greater": -0.5,
+      "condition": "no new observation; actual scheduled drives and durations; own checkpoint tables"
+    },
+    {
+      "index_zero_based": 80,
+      "block": "bank",
+      "name": "bank[4]",
+      "formula": "sum of predicted mass over coordinate strictly greater than threshold",
+      "horizon_tick": "min(state.tick+2,6)",
+      "threshold_strict_greater": 0.0,
+      "condition": "no new observation; actual scheduled drives and durations; own checkpoint tables"
+    },
+    {
+      "index_zero_based": 81,
+      "block": "bank",
+      "name": "bank[5]",
+      "formula": "sum of predicted mass over coordinate strictly greater than threshold",
+      "horizon_tick": "min(state.tick+2,6)",
+      "threshold_strict_greater": 0.5,
+      "condition": "no new observation; actual scheduled drives and durations; own checkpoint tables"
+    },
+    {
+      "index_zero_based": 82,
+      "block": "bank",
+      "name": "bank[6]",
+      "formula": "sum of predicted mass over coordinate strictly greater than threshold",
+      "horizon_tick": "6",
+      "threshold_strict_greater": -0.5,
+      "condition": "no new observation; actual scheduled drives and durations; own checkpoint tables"
+    },
+    {
+      "index_zero_based": 83,
+      "block": "bank",
+      "name": "bank[7]",
+      "formula": "sum of predicted mass over coordinate strictly greater than threshold",
+      "horizon_tick": "6",
+      "threshold_strict_greater": 0.0,
+      "condition": "no new observation; actual scheduled drives and durations; own checkpoint tables"
+    },
+    {
+      "index_zero_based": 84,
+      "block": "bank",
+      "name": "bank[8]",
+      "formula": "sum of predicted mass over coordinate strictly greater than threshold",
+      "horizon_tick": "6",
+      "threshold_strict_greater": 0.5,
+      "condition": "no new observation; actual scheduled drives and durations; own checkpoint tables"
+    }
+  ]
+}

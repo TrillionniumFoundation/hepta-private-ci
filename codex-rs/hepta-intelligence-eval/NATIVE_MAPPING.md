@@ -35,8 +35,8 @@ The normative API classification is in
 | multi-writer fenced holdout owner | `FencedFinalHoldoutOwnerV1` / `FinalHoldoutCasStoreV1` | `src/fenced_holdout.rs` | implemented canonical owner |
 | concrete locked-file CAS + anti-rollback recovery | `LockedFileFinalHoldoutCasStoreV1` / `FinalHoldoutCasAnchorV1` / `HoldoutFenceIssuerV1` | `src/fenced_holdout_file.rs`, `src/fenced_holdout.rs` | implemented cross-process backend |
 | product preregistration/evaluation/qualification | `freeze_product_evaluation_plan_v1` / `ProductEvaluationRunnerV1` | `src/product_runner.rs` | implemented source product composition |
-| signed independent verification primitive | `decide_with_signed_evidence_v2` | `src/signed_evaluation.rs` | crate-internal; invoked by product runner |
-| signed observed-time longitudinal verification primitive | crate-internal `decide_with_signed_longitudinal_evidence_v3` | `src/longitudinal_time.rs` | crate-internal V3; invoked by product runner for `SystemLongitudinal` |
+| signed independent verification primitive | `decide_with_signed_evidence_v2` | `src/signed_evaluation.rs` | public signed verifier; product runner and attested-decision consumers use it with different provenance guarantees |
+| signed observed-time longitudinal verification primitive | crate-internal `decide_with_signed_longitudinal_evidence_v3` | `src/longitudinal_time.rs` | crate-internal V3; used by product runner and self-evolution selection preparation |
 | trusted direct compatibility | `trusted_inprocess::decide_independently{,_v2}` | `src/lib.rs` | feature-gated; not production ingress |
 | legacy threshold comparator | `trusted_inprocess::evaluate_legacy_inprocess_v1` | `src/lib.rs` | deprecated trusted-only compatibility |
 
@@ -61,7 +61,8 @@ journal history; a stale owner then conflicts on its next write. An
 accepted-or-unknown store commit returns `Indeterminate`, poisons the handle
 and requires reload/reconciliation.
 
-`ProductEvaluationRunnerV1::qualify_and_persist` invokes crate-internal `decide_with_signed_evidence_v2`, which authenticates the generator's frozen-plan
+`ProductEvaluationRunnerV1::qualify_and_persist` invokes the public signed V2
+verifier, which authenticates the generator's frozen-plan
 attestation and the evaluator's exact V2 request bytes against host-owned trust,
 then verifies principal/key/credential/controller separation before invoking the
 bound V2 statistical decision. `decide_with_signed_longitudinal_evidence_v3`
@@ -76,7 +77,16 @@ Ineligible
 InsufficientEvidence
 ```
 
-Even the first state has `DENY_ALL` authority. A separate selector must consume it together with all other gates. The repository's current consumer `codex-rs/hepta-intelligence/src/evaluated_shadow.rs::run_evaluated_shadow_v1` consumes the sealed `ProductQualificationReceiptV1` and does not re-run the low-level evaluator; that composition is still not activation, promotion or release.
+Even the first state has `DENY_ALL` authority. A separate selector must consume
+it with all other gates. `hepta-intelligence/src/evaluated_shadow.rs` consumes a
+sealed `ProductQualificationReceiptV1` and authenticates actual candidate bytes
+and generation. Agentd's cross-owner-terminal consumer additionally binds the
+current selection, source/publication owners and actual terminal artifact.
+Ordinary Agentd action evaluation and plasticity instead use signed V2 bundles
+without that product receipt. Their signatures and current-use checks do not
+establish sealed estimator/holdout/publication provenance. An action/proposal ID
+must not be treated as a qualified policy artifact. None of these evaluation
+compositions alone authorizes activation, promotion or release.
 
 ## Identity, causal and statistical obligations
 

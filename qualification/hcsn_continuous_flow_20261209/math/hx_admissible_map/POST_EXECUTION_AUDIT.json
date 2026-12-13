@@ -1,0 +1,1099 @@
+{
+  "schema": "hepta.hcsn.independent-admissible-map-evidence-audit.v1",
+  "result_sha256": "46bf811495e0b2cc0a5f3581f7d855492159752b104a044fe382787396a26502",
+  "manifest_sha256": "7d43acf3a161e3b12c0f24c8a1cf316054c196c57516faadec3788e93226dc51",
+  "all_9_source_pins_verified": true,
+  "all_3735_saved_checks_recomputed_and_verified": true,
+  "main_rows": 45,
+  "main_passed": 45,
+  "pressure_rows": 4,
+  "pressure_expected_refusals": 4,
+  "pressure_points_added_to_qualified_domain": 0,
+  "maxima_recomputed": {
+    "oracle_64_96_scaled": {
+      "case": "high_diffusion/small_coupon",
+      "name": "oracle_64_96_scaled",
+      "derivative": "zeta",
+      "output": "alpha",
+      "recomputed": "1.59308630796986790007749454175083613204823429736707808730870929719339949065935370460581413678353496272903315454639762220E-58",
+      "stored": 1.593086307969868e-58,
+      "serialization_envelope": "5.99999967533831866147518245850088728377712649718054055350588485226135646874201038561707794091242114400363255398298340247E-78"
+    },
+    "oracle_imaginary_scaled": {
+      "case": "low_diffusion/cancellation_scale",
+      "name": "oracle_imaginary_scaled",
+      "derivative": "C",
+      "output": "b",
+      "recomputed": "2.24944142430120547057224212750461462038963452125624114965265527674769849936857254267217922591233609884488398916805929324E-70",
+      "stored": 2.2494414243012053e-70,
+      "serialization_envelope": "5.99893742128805022082101262203318919596442069211455578275184149748498253532437663003530567596982718308704492300861519360E-78"
+    },
+    "value_relative": {
+      "case": "base/cancellation_scale",
+      "name": "value_relative",
+      "output": "alpha",
+      "recomputed": "1.17686653343031686492308429897273092823900390418656761470628819960075576834261206625256597171860377601473723306522894781E-11",
+      "stored": 1.1768665334303169e-11,
+      "serialization_envelope": "3E-78"
+    },
+    "jacobian_scaled": {
+      "case": "base/cancellation_scale",
+      "name": "jacobian_scaled",
+      "input": "C",
+      "output": "b",
+      "recomputed": "5.88475492385821593015117092211210789031961656896213869803009974789350198823724542663961961085489170218636393676851561405E-12",
+      "stored": 5.884754923858216e-12,
+      "serialization_envelope": "2.99999999999968009281711927872285794507210254296938197927554921894544043958756508406521570443962651247554228248051908315E-78"
+    },
+    "jacobian_relative_meaningful": {
+      "case": "high_diffusion/large_flow",
+      "name": "jacobian_relative_meaningful",
+      "input": "zeta",
+      "output": "R",
+      "recomputed": "1.84466299498569801945626332644617874935403016819645050283954282466175693545666290261528303235643768246786764192137282573E-9",
+      "stored": 1.844662994985698e-09,
+      "serialization_envelope": "3E-78"
+    },
+    "homogeneity_scaled": {
+      "case": "short_high_tax/sharp_smoothing",
+      "name": "homogeneity_scaled",
+      "output": "b",
+      "recomputed": "3.46535742028802080724027912030090961247507119276653351333342756366087174380116567716343337585933522209291287434856856733E-16",
+      "stored": 3.4653574202880207e-16,
+      "serialization_envelope": "0"
+    },
+    "jvp_scaled": {
+      "case": "base/cancellation_scale",
+      "name": "jvp_scaled",
+      "direction": 0,
+      "output": "b",
+      "recomputed": "1.96158406481516308833106826682806937472881922830247596284042814107689163634626299128422964089488616126030428154263390515E-12",
+      "stored": 1.961584064815163e-12,
+      "serialization_envelope": "9.99999999999810122950845199667478108802928664462427009507452718921399484498840360967356804261395031136484199613696550506E-79"
+    }
+  },
+  "materialization_diagnostics": [
+    {
+      "case": "base/central",
+      "domain": true,
+      "relative_differences": {
+        "N": 6.415974311964404e-15,
+        "b": 4.098880421522924e-15,
+        "R": 1.6229406454421823e-14
+      }
+    },
+    {
+      "case": "base/small_coupon",
+      "domain": true,
+      "relative_differences": {
+        "N": 6.342729333933864e-16,
+        "b": 6.342729333955863e-16,
+        "R": 4.155593645757099e-16
+      }
+    },
+    {
+      "case": "base/large_coupon",
+      "domain": true,
+      "relative_differences": {
+        "N": 8.890506899102362e-13,
+        "b": 3.0875774987327284e-13,
+        "R": 2.632588120918643e-12
+      }
+    },
+    {
+      "case": "base/small_flow",
+      "domain": true,
+      "relative_differences": {
+        "N": 8.889252262055047e-13,
+        "b": 8.886657857984687e-13,
+        "R": 3.2126176533367633e-12
+      }
+    },
+    {
+      "case": "base/large_flow",
+      "domain": true,
+      "relative_differences": {
+        "N": 6.442178296940777e-16,
+        "b": 6.442178359182799e-16,
+        "R": 5.750251835605476e-16
+      }
+    },
+    {
+      "case": "base/small_both_low_logit",
+      "domain": true,
+      "relative_differences": {
+        "N": 1.3637057729046408e-16,
+        "b": 1.363705765917559e-16,
+        "R": 1.0600602914024719e-15
+      }
+    },
+    {
+      "case": "base/large_both_high_logit",
+      "domain": true,
+      "relative_differences": {
+        "N": 9.845409318657213e-17,
+        "b": 1.2111806380760554e-16,
+        "R": 6.967525978289701e-16
+      }
+    },
+    {
+      "case": "base/sharp_smoothing",
+      "domain": true,
+      "relative_differences": {
+        "N": 3.9722894835274453e-16,
+        "b": 2.786648481838818e-15,
+        "R": 9.721386669188032e-15
+      }
+    },
+    {
+      "case": "base/cancellation_scale",
+      "domain": true,
+      "relative_differences": {
+        "N": 2.1328474087804754e-17,
+        "b": 9.383044632442194e-18,
+        "R": 1.1768655951258536e-11
+      }
+    },
+    {
+      "case": "short_high_tax/central",
+      "domain": true,
+      "relative_differences": {
+        "N": 3.2598529907701873e-13,
+        "b": 3.101485220727022e-13,
+        "R": 3.318346204000376e-13
+      }
+    },
+    {
+      "case": "short_high_tax/small_coupon",
+      "domain": true,
+      "relative_differences": {
+        "N": 4.0265541698382795e-15,
+        "b": 4.026554169838211e-15,
+        "R": 4.028418056915932e-15
+      }
+    },
+    {
+      "case": "short_high_tax/large_coupon",
+      "domain": true,
+      "relative_differences": {
+        "N": 7.803443268390912e-08,
+        "b": 7.803443278056275e-08,
+        "R": 7.803443267895631e-08
+      }
+    },
+    {
+      "case": "short_high_tax/small_flow",
+      "domain": true,
+      "relative_differences": {
+        "N": 7.899663311725372e-08,
+        "b": 7.899663311834255e-08,
+        "R": 7.89966329509302e-08
+      }
+    },
+    {
+      "case": "short_high_tax/large_flow",
+      "domain": true,
+      "relative_differences": {
+        "N": 4.1600236091756114e-15,
+        "b": 4.160023675029805e-15,
+        "R": 3.9596128466533735e-15
+      }
+    },
+    {
+      "case": "short_high_tax/small_both_low_logit",
+      "domain": true,
+      "relative_differences": {
+        "N": 2.3477772592193478e-14,
+        "b": 2.347777256935853e-14,
+        "R": 3.340413560544915e-14
+      }
+    },
+    {
+      "case": "short_high_tax/large_both_high_logit",
+      "domain": true,
+      "relative_differences": {
+        "N": 2.3339865221845433e-14,
+        "b": 1.8070505643315323e-14,
+        "R": 2.8061129729455534e-14
+      }
+    },
+    {
+      "case": "short_high_tax/sharp_smoothing",
+      "domain": true,
+      "relative_differences": {
+        "N": 3.2674328481212906e-13,
+        "b": 3.107848129678828e-13,
+        "R": 3.3263753804648343e-13
+      }
+    },
+    {
+      "case": "short_high_tax/cancellation_scale",
+      "domain": true,
+      "relative_differences": {
+        "N": 0.07910552990136639,
+        "b": 0.07910552990136638,
+        "R": 0.07910552990136639
+      }
+    },
+    {
+      "case": "long_zero_tax_liquidity/central",
+      "domain": true,
+      "relative_differences": {
+        "N": 7.901693838815741e-18,
+        "b": 8.745114818324542e-18,
+        "R": 1.4531474259695152e-17
+      }
+    },
+    {
+      "case": "long_zero_tax_liquidity/small_coupon",
+      "domain": true,
+      "relative_differences": {
+        "N": 7.710706726333826e-17,
+        "b": 7.710706726057423e-17,
+        "R": 5.613413886174638e-16
+      }
+    },
+    {
+      "case": "long_zero_tax_liquidity/large_coupon",
+      "domain": true,
+      "relative_differences": {
+        "N": 1.5168395907074809e-22,
+        "b": 2.2553368135525447e-22,
+        "R": 1.0880113395858508e-16
+      }
+    },
+    {
+      "case": "long_zero_tax_liquidity/small_flow",
+      "domain": true,
+      "relative_differences": {
+        "N": 8.220315258365557e-23,
+        "b": 8.212583242190294e-23,
+        "R": 3.4194214081522646e-16
+      }
+    },
+    {
+      "case": "long_zero_tax_liquidity/large_flow",
+      "domain": true,
+      "relative_differences": {
+        "N": 1.1953458661717423e-16,
+        "b": 1.1953457888498616e-16,
+        "R": 2.7100856336351476e-16
+      }
+    },
+    {
+      "case": "long_zero_tax_liquidity/small_both_low_logit",
+      "domain": true,
+      "relative_differences": {
+        "N": 1.4304419240837898e-17,
+        "b": 1.430441925701797e-17,
+        "R": 3.7348820225708515e-17
+      }
+    },
+    {
+      "case": "long_zero_tax_liquidity/large_both_high_logit",
+      "domain": true,
+      "relative_differences": {
+        "N": 2.653492479608181e-17,
+        "b": 3.048315153628133e-17,
+        "R": 5.554967533246764e-19
+      }
+    },
+    {
+      "case": "long_zero_tax_liquidity/sharp_smoothing",
+      "domain": true,
+      "relative_differences": {
+        "N": 9.01380221334327e-18,
+        "b": 4.5482404662310075e-18,
+        "R": 1.2778848489765331e-16
+      }
+    },
+    {
+      "case": "long_zero_tax_liquidity/cancellation_scale",
+      "domain": true,
+      "relative_differences": {
+        "N": 3.1152600024491756e-28,
+        "b": 3.525544271570489e-28,
+        "R": 9.881053693548406e-16
+      }
+    },
+    {
+      "case": "low_diffusion/central",
+      "domain": true,
+      "relative_differences": {
+        "N": 2.341939306438271e-14,
+        "b": 2.318417343198052e-14,
+        "R": 2.3992300048205762e-14
+      }
+    },
+    {
+      "case": "low_diffusion/small_coupon",
+      "domain": true,
+      "relative_differences": {
+        "N": 4.2688310242586683e-16,
+        "b": 4.2688310242511356e-16,
+        "R": 5.351424780632129e-16
+      }
+    },
+    {
+      "case": "low_diffusion/large_coupon",
+      "domain": true,
+      "relative_differences": {
+        "N": 3.3052676132134676e-09,
+        "b": 3.305267682490007e-09,
+        "R": 3.3052675550197118e-09
+      }
+    },
+    {
+      "case": "low_diffusion/small_flow",
+      "domain": true,
+      "relative_differences": {
+        "N": 3.323131743992182e-09,
+        "b": 3.3231317440476757e-09,
+        "R": 3.3231316050322595e-09
+      }
+    },
+    {
+      "case": "low_diffusion/large_flow",
+      "domain": true,
+      "relative_differences": {
+        "N": 4.856939472325934e-16,
+        "b": 4.85693957670173e-16,
+        "R": 3.179521896686196e-16
+      }
+    },
+    {
+      "case": "low_diffusion/small_both_low_logit",
+      "domain": true,
+      "relative_differences": {
+        "N": 2.2431984534016674e-15,
+        "b": 2.2431984529649003e-15,
+        "R": 2.9015043047257217e-15
+      }
+    },
+    {
+      "case": "low_diffusion/large_both_high_logit",
+      "domain": true,
+      "relative_differences": {
+        "N": 2.2092169827620854e-15,
+        "b": 2.065827997961409e-15,
+        "R": 2.6546720998355945e-15
+      }
+    },
+    {
+      "case": "low_diffusion/sharp_smoothing",
+      "domain": true,
+      "relative_differences": {
+        "N": 2.2446373892213174e-14,
+        "b": 2.2212458955319474e-14,
+        "R": 2.3016102077297878e-14
+      }
+    },
+    {
+      "case": "low_diffusion/cancellation_scale",
+      "domain": true,
+      "relative_differences": {
+        "N": 0.0032955027023507805,
+        "b": 0.003295502702350746,
+        "R": 0.0032955027023508095
+      }
+    },
+    {
+      "case": "high_diffusion/central",
+      "domain": true,
+      "relative_differences": {
+        "N": 3.579713101454716e-16,
+        "b": 4.179181314743209e-16,
+        "R": 3.450224106422713e-16
+      }
+    },
+    {
+      "case": "high_diffusion/small_coupon",
+      "domain": true,
+      "relative_differences": {
+        "N": 4.115959613395913e-16,
+        "b": 4.115959613398593e-16,
+        "R": 3.400751141278399e-16
+      }
+    },
+    {
+      "case": "high_diffusion/large_coupon",
+      "domain": true,
+      "relative_differences": {
+        "N": 3.483516511598984e-19,
+        "b": 2.607286226530771e-19,
+        "R": 1.0523930736303027e-14
+      }
+    },
+    {
+      "case": "high_diffusion/small_flow",
+      "domain": true,
+      "relative_differences": {
+        "N": 3.556232198909341e-19,
+        "b": 3.55415282711611e-19,
+        "R": 1.0718537888556718e-14
+      }
+    },
+    {
+      "case": "high_diffusion/large_flow",
+      "domain": true,
+      "relative_differences": {
+        "N": 4.962368834125037e-16,
+        "b": 4.962368929974993e-16,
+        "R": 2.1021361661379561e-16
+      }
+    },
+    {
+      "case": "high_diffusion/small_both_low_logit",
+      "domain": true,
+      "relative_differences": {
+        "N": 4.688708186846094e-16,
+        "b": 4.688708186807181e-16,
+        "R": 4.815289138900675e-16
+      }
+    },
+    {
+      "case": "high_diffusion/large_both_high_logit",
+      "domain": true,
+      "relative_differences": {
+        "N": 4.3516976891661454e-16,
+        "b": 4.342319414407139e-16,
+        "R": 4.414578541747826e-16
+      }
+    },
+    {
+      "case": "high_diffusion/sharp_smoothing",
+      "domain": true,
+      "relative_differences": {
+        "N": 3.03249572541655e-16,
+        "b": 3.6574252668631797e-16,
+        "R": 4.296070909910314e-16
+      }
+    },
+    {
+      "case": "high_diffusion/cancellation_scale",
+      "domain": true,
+      "relative_differences": {
+        "N": 3.4078931909232926e-25,
+        "b": 2.6403921390212498e-25,
+        "R": 1.0455124815341138e-14
+      }
+    }
+  ],
+  "materialization_error_decomposition": [
+    {
+      "case": "base/central",
+      "P_candidate": 3.444804891806956,
+      "P_reference_nearest_float64": 3.444804891806978,
+      "P_total_error_relative": -6.436100987565898e-15,
+      "N_relative_contribution_from_total_P_error": -6.415974311964404e-15,
+      "N_relative_contribution_from_nearest_reference_P_rounding": 9.650485900260563e-18,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -6.425624797864665e-15,
+      "N_relative_materialized_error": -6.415974311964404e-15,
+      "contribution_identity_residual": "0E-198",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -50.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "base/small_coupon",
+      "P_candidate": 3.4289367218838303,
+      "P_reference_nearest_float64": 3.428936721883828,
+      "P_total_error_relative": 6.342729333967178e-16,
+      "N_relative_contribution_from_total_P_error": 6.342729333933864e-16,
+      "N_relative_contribution_from_nearest_reference_P_rounding": -1.3288170626858286e-17,
+      "N_relative_contribution_from_excess_candidate_P_approximation": 6.475611040202446e-16,
+      "N_relative_materialized_error": 6.342729333933864e-16,
+      "contribution_identity_residual": "0E-199",
+      "candidate_P_difference_from_nearest_reference_in_ulps": 5.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "base/large_coupon",
+      "P_candidate": 264472.92809627426,
+      "P_reference_nearest_float64": 264472.9280966695,
+      "P_total_error_relative": -1.4944865056322884e-12,
+      "N_relative_contribution_from_total_P_error": -8.890506899102362e-13,
+      "N_relative_contribution_from_nearest_reference_P_rounding": -4.769602876554681e-17,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -8.890029938814706e-13,
+      "N_relative_materialized_error": -8.890506899102362e-13,
+      "contribution_identity_residual": "0E-199",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -6790.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "base/small_flow",
+      "P_candidate": 0.015868238528307585,
+      "P_reference_nearest_float64": 0.015868238528331295,
+      "P_total_error_relative": -1.4942808345911407e-12,
+      "N_relative_contribution_from_total_P_error": -8.889252262055047e-13,
+      "N_relative_contribution_from_nearest_reference_P_rounding": -5.2643678605560746e-17,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -8.888725825268991e-13,
+      "N_relative_materialized_error": -8.889252262055047e-13,
+      "contribution_identity_residual": "0E-199",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -6834.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "base/large_flow",
+      "P_candidate": 685787344.3873448,
+      "P_reference_nearest_float64": 685787344.3873444,
+      "P_total_error_relative": 6.442178297042289e-16,
+      "N_relative_contribution_from_total_P_error": 6.442178296940777e-16,
+      "N_relative_contribution_from_nearest_reference_P_rounding": -5.109561127004357e-17,
+      "N_relative_contribution_from_excess_candidate_P_approximation": 6.953134409641213e-16,
+      "N_relative_materialized_error": 6.442178296940777e-16,
+      "contribution_identity_residual": "0E-199",
+      "candidate_P_difference_from_nearest_reference_in_ulps": 4.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "base/small_both_low_logit",
+      "P_candidate": 6.860518138706361e-08,
+      "P_reference_nearest_float64": 6.860518138706362e-08,
+      "P_total_error_relative": -1.3640637758265038e-16,
+      "N_relative_contribution_from_total_P_error": -1.3637057729046408e-16,
+      "N_relative_contribution_from_nearest_reference_P_rounding": 5.649264373703987e-17,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -1.9286322102750393e-16,
+      "N_relative_materialized_error": -1.3637057729046408e-16,
+      "contribution_identity_residual": "0E-198",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -1.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "base/large_both_high_logit",
+      "P_candidate": 686051813.8706361,
+      "P_reference_nearest_float64": 686051813.8706362,
+      "P_total_error_relative": -9.847993956321033e-17,
+      "N_relative_contribution_from_total_P_error": -9.845409318657213e-17,
+      "N_relative_contribution_from_nearest_reference_P_rounding": 7.526165288401594e-17,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -1.7371574607058807e-16,
+      "N_relative_materialized_error": -9.845409318657213e-17,
+      "contribution_identity_residual": "0E-199",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -1.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "base/sharp_smoothing",
+      "P_candidate": 3.4289367610266823,
+      "P_reference_nearest_float64": 3.428936761026681,
+      "P_total_error_relative": 3.984808075211848e-16,
+      "N_relative_contribution_from_total_P_error": 3.9722894835274453e-16,
+      "N_relative_contribution_from_nearest_reference_P_rounding": 9.912909205162368e-18,
+      "N_relative_contribution_from_excess_candidate_P_approximation": 3.8731603914758217e-16,
+      "N_relative_materialized_error": 3.9722894835274453e-16,
+      "contribution_identity_residual": "0E-199",
+      "candidate_P_difference_from_nearest_reference_in_ulps": 3.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "base/cancellation_scale",
+      "P_candidate": 0.6528217323944192,
+      "P_reference_nearest_float64": 0.6528217323982606,
+      "P_total_error_relative": -5.8842289896708165e-12,
+      "N_relative_contribution_from_total_P_error": -2.1328474087804754e-17,
+      "N_relative_contribution_from_nearest_reference_P_rounding": 1.0606256935066414e-22,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -2.1328580150374104e-17,
+      "N_relative_materialized_error": -2.1328474087804754e-17,
+      "contribution_identity_residual": "0E-205",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -34600.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "short_high_tax/central",
+      "P_candidate": 3.087551915756398,
+      "P_reference_nearest_float64": 3.0875519157565026,
+      "P_total_error_relative": -3.386010515180443e-14,
+      "N_relative_contribution_from_total_P_error": -3.2598529907701873e-13,
+      "N_relative_contribution_from_nearest_reference_P_rounding": -5.733266141783512e-16,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -3.2541197246284037e-13,
+      "N_relative_materialized_error": -3.2598529907701873e-13,
+      "contribution_identity_residual": "0E-198",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -235.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "short_high_tax/small_coupon",
+      "P_candidate": 0.3207027988483148,
+      "P_reference_nearest_float64": 0.32070279884831354,
+      "P_total_error_relative": 4.026554111940113e-15,
+      "N_relative_contribution_from_total_P_error": 4.0265541698382795e-15,
+      "N_relative_contribution_from_nearest_reference_P_rounding": 4.5433639357960756e-17,
+      "N_relative_contribution_from_excess_candidate_P_approximation": 3.981120530480319e-15,
+      "N_relative_materialized_error": 4.0265541698382795e-15,
+      "contribution_identity_residual": "0E-198",
+      "candidate_P_difference_from_nearest_reference_in_ulps": 23.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "short_high_tax/large_coupon",
+      "P_candidate": 46114152.34602777,
+      "P_reference_nearest_float64": 46114152.346029535,
+      "P_total_error_relative": -3.8284554482851324e-14,
+      "N_relative_contribution_from_total_P_error": -7.803443268390912e-08,
+      "N_relative_contribution_from_nearest_reference_P_rounding": 1.4490007065960955e-11,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -7.804892269097508e-08,
+      "N_relative_materialized_error": -7.803443268390912e-08,
+      "contribution_identity_residual": "0E-193",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -237.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "short_high_tax/small_flow",
+      "P_candidate": 2.766849127933554,
+      "P_reference_nearest_float64": 2.7668491279336602,
+      "P_total_error_relative": -3.839036390186929e-14,
+      "N_relative_contribution_from_total_P_error": -7.899663311725372e-08,
+      "N_relative_contribution_from_nearest_reference_P_rounding": -6.17451868521621e-11,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -7.893488793040156e-08,
+      "N_relative_materialized_error": -7.899663311725372e-08,
+      "contribution_identity_residual": "0E-193",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -239.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "short_high_tax/large_flow",
+      "P_candidate": 64140561.61422905,
+      "P_reference_nearest_float64": 64140561.614228785,
+      "P_total_error_relative": 4.16002342972361e-15,
+      "N_relative_contribution_from_total_P_error": 4.1600236091756114e-15,
+      "N_relative_contribution_from_nearest_reference_P_rounding": -2.1743845134772502e-17,
+      "N_relative_contribution_from_excess_candidate_P_approximation": 4.181767454310384e-15,
+      "N_relative_materialized_error": 4.1600236091756114e-15,
+      "contribution_identity_residual": "0E-199",
+      "candidate_P_difference_from_nearest_reference_in_ulps": 36.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "short_high_tax/small_both_low_logit",
+      "P_candidate": 1.102547108727049e-08,
+      "P_reference_nearest_float64": 1.102547108727064e-08,
+      "P_total_error_relative": -1.3658173571630518e-14,
+      "N_relative_contribution_from_total_P_error": -2.3477772592193478e-14,
+      "N_relative_contribution_from_nearest_reference_P_rounding": -6.380723958363566e-18,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -2.3471391868235116e-14,
+      "N_relative_materialized_error": -2.3477772592193478e-14,
+      "contribution_identity_residual": "0E-198",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -91.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "short_high_tax/large_both_high_logit",
+      "P_candidate": 110254710.87270491,
+      "P_reference_nearest_float64": 110254710.8727064,
+      "P_total_error_relative": -1.3577946080133006e-14,
+      "N_relative_contribution_from_total_P_error": -2.3339865221845433e-14,
+      "N_relative_contribution_from_nearest_reference_P_rounding": -1.0783188741674082e-16,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -2.3232033334428694e-14,
+      "N_relative_materialized_error": -2.3339865221845433e-14,
+      "contribution_identity_residual": "0E-198",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -100.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "short_high_tax/sharp_smoothing",
+      "P_candidate": 3.0875505775531584,
+      "P_reference_nearest_float64": 3.0875505775532632,
+      "P_total_error_relative": -3.393871025130504e-14,
+      "N_relative_contribution_from_total_P_error": -3.2674328481212906e-13,
+      "N_relative_contribution_from_nearest_reference_P_rounding": 5.4783079850524275e-17,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -3.2679806789197957e-13,
+      "N_relative_materialized_error": -3.2674328481212906e-13,
+      "contribution_identity_residual": "0E-198",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -236.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "short_high_tax/cancellation_scale",
+      "P_candidate": 46114129.72193766,
+      "P_reference_nearest_float64": 46114129.72193942,
+      "P_total_error_relative": -3.827094403741649e-14,
+      "N_relative_contribution_from_total_P_error": -0.07910552990136639,
+      "N_relative_contribution_from_nearest_reference_P_rounding": 4.286556001290506e-05,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -0.07914839546137929,
+      "N_relative_materialized_error": -0.07910552990136639,
+      "contribution_identity_residual": "0E-187",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -237.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "long_zero_tax_liquidity/central",
+      "P_candidate": 14.505891405801565,
+      "P_reference_nearest_float64": 14.505891405801565,
+      "P_total_error_relative": 5.767905782827779e-17,
+      "N_relative_contribution_from_total_P_error": 7.901693838815741e-18,
+      "N_relative_contribution_from_nearest_reference_P_rounding": 7.901693838815741e-18,
+      "N_relative_contribution_from_excess_candidate_P_approximation": 0.0,
+      "N_relative_materialized_error": 7.901693838815741e-18,
+      "contribution_identity_residual": "0E-200",
+      "candidate_P_difference_from_nearest_reference_in_ulps": 0.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "long_zero_tax_liquidity/small_coupon",
+      "P_candidate": 14.505808510509059,
+      "P_reference_nearest_float64": 14.505808510509057,
+      "P_total_error_relative": 7.71070680729133e-17,
+      "N_relative_contribution_from_total_P_error": 7.710706726333826e-17,
+      "N_relative_contribution_from_nearest_reference_P_rounding": -4.535124448555288e-17,
+      "N_relative_contribution_from_excess_candidate_P_approximation": 1.2245831174889115e-16,
+      "N_relative_materialized_error": 7.710706726333826e-17,
+      "contribution_identity_residual": "0E-199",
+      "candidate_P_difference_from_nearest_reference_in_ulps": 1.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "long_zero_tax_liquidity/large_coupon",
+      "P_candidate": 1396.0940192482628,
+      "P_reference_nearest_float64": 1396.094019248263,
+      "P_total_error_relative": -1.6547418645864475e-16,
+      "N_relative_contribution_from_total_P_error": -1.5168395907074809e-22,
+      "N_relative_contribution_from_nearest_reference_P_rounding": -2.3925158376985068e-24,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -1.4929144323304958e-22,
+      "N_relative_materialized_error": -1.5168395907074809e-22,
+      "contribution_identity_residual": "0E-205",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -1.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "long_zero_tax_liquidity/small_flow",
+      "P_candidate": 8.318540881447542e-05,
+      "P_reference_nearest_float64": 8.318540881447543e-05,
+      "P_total_error_relative": -9.03020961416347e-17,
+      "N_relative_contribution_from_total_P_error": -8.220315258365557e-23,
+      "N_relative_contribution_from_nearest_reference_P_rounding": 6.610457238989234e-23,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -1.4830772497354793e-22,
+      "N_relative_materialized_error": -8.220315258365557e-23,
+      "contribution_identity_residual": "0E-205",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -1.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "long_zero_tax_liquidity/large_flow",
+      "P_candidate": 2901161702.101867,
+      "P_reference_nearest_float64": 2901161702.1018667,
+      "P_total_error_relative": 1.1953459038228506e-16,
+      "N_relative_contribution_from_total_P_error": 1.1953458661717423e-16,
+      "N_relative_contribution_from_nearest_reference_P_rounding": -4.482617370797505e-17,
+      "N_relative_contribution_from_excess_candidate_P_approximation": 1.6436076032514927e-16,
+      "N_relative_materialized_error": 1.1953458661717423e-16,
+      "contribution_identity_residual": "0E-199",
+      "candidate_P_difference_from_nearest_reference_in_ulps": 1.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "long_zero_tax_liquidity/small_both_low_logit",
+      "P_candidate": 2.901163083689995e-07,
+      "P_reference_nearest_float64": 2.901163083689995e-07,
+      "P_total_error_relative": 2.1813779761811117e-17,
+      "N_relative_contribution_from_total_P_error": 1.4304419240837898e-17,
+      "N_relative_contribution_from_nearest_reference_P_rounding": 1.4304419240837898e-17,
+      "N_relative_contribution_from_excess_candidate_P_approximation": 0.0,
+      "N_relative_materialized_error": 1.4304419240837898e-17,
+      "contribution_identity_residual": "0E-199",
+      "candidate_P_difference_from_nearest_reference_in_ulps": 0.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "long_zero_tax_liquidity/large_both_high_logit",
+      "P_candidate": 2901163083.689995,
+      "P_reference_nearest_float64": 2901163083.689995,
+      "P_total_error_relative": 4.046490778496254e-17,
+      "N_relative_contribution_from_total_P_error": 2.653492479608181e-17,
+      "N_relative_contribution_from_nearest_reference_P_rounding": 2.653492479608181e-17,
+      "N_relative_contribution_from_excess_candidate_P_approximation": 0.0,
+      "N_relative_materialized_error": 2.653492479608181e-17,
+      "contribution_identity_residual": "0E-199",
+      "candidate_P_difference_from_nearest_reference_in_ulps": 0.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "long_zero_tax_liquidity/sharp_smoothing",
+      "P_candidate": 14.505808510591814,
+      "P_reference_nearest_float64": 14.505808510591816,
+      "P_total_error_relative": -6.579730799206186e-17,
+      "N_relative_contribution_from_total_P_error": -9.01380221334327e-18,
+      "N_relative_contribution_from_nearest_reference_P_rounding": 7.762188275517786e-18,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -1.6775990488861056e-17,
+      "N_relative_materialized_error": -9.01380221334327e-18,
+      "contribution_identity_residual": "0E-200",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -1.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "long_zero_tax_liquidity/cancellation_scale",
+      "P_candidate": 0.0013818795801990057,
+      "P_reference_nearest_float64": 0.0013818795801990062,
+      "P_total_error_relative": -3.4334360854879764e-16,
+      "N_relative_contribution_from_total_P_error": -3.1152600024491756e-28,
+      "N_relative_contribution_from_nearest_reference_P_rounding": -2.6774909083405257e-29,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -2.8475109116151234e-28,
+      "N_relative_materialized_error": -3.1152600024491756e-28,
+      "contribution_identity_residual": "0E-211",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -2.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "low_diffusion/central",
+      "P_candidate": 17.98574140787818,
+      "P_reference_nearest_float64": 17.985741407878248,
+      "P_total_error_relative": -3.709239788778095e-15,
+      "N_relative_contribution_from_total_P_error": -2.341939306438271e-14,
+      "N_relative_contribution_from_nearest_reference_P_rounding": 2.7666961927974513e-16,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -2.369606268366246e-14,
+      "N_relative_materialized_error": -2.341939306438271e-14,
+      "contribution_identity_residual": "0E-198",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -19.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "low_diffusion/small_coupon",
+      "P_candidate": 2.8486210596411774,
+      "P_reference_nearest_float64": 2.8486210596411787,
+      "P_total_error_relative": -4.268830986452232e-16,
+      "N_relative_contribution_from_total_P_error": -4.2688310242586683e-16,
+      "N_relative_contribution_from_nearest_reference_P_rounding": 4.080551373464406e-17,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -4.676886161605109e-16,
+      "N_relative_materialized_error": -4.2688310242586683e-16,
+      "contribution_identity_residual": "0E-199",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -3.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "low_diffusion/large_coupon",
+      "P_candidate": 252285342.40638,
+      "P_reference_nearest_float64": 252285342.40638107,
+      "P_total_error_relative": -4.251295597862672e-15,
+      "N_relative_contribution_from_total_P_error": -3.3052676132134676e-09,
+      "N_relative_contribution_from_nearest_reference_P_rounding": 1.0602364337095493e-12,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -3.3063278496471775e-09,
+      "N_relative_materialized_error": -3.3052676132134676e-09,
+      "contribution_identity_residual": "0E-193",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -36.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "low_diffusion/small_flow",
+      "P_candidate": 15.137120430437959,
+      "P_reference_nearest_float64": 15.137120430438022,
+      "P_total_error_relative": -4.249257890518596e-15,
+      "N_relative_contribution_from_total_P_error": -3.323131743992182e-09,
+      "N_relative_contribution_from_nearest_reference_P_rounding": -1.9254394507120447e-11,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -3.3038773494850614e-09,
+      "N_relative_materialized_error": -3.323131743992182e-09,
+      "contribution_identity_residual": "0E-193",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -36.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "low_diffusion/large_flow",
+      "P_candidate": 569724222.019649,
+      "P_reference_nearest_float64": 569724222.0196493,
+      "P_total_error_relative": -4.856939343281072e-16,
+      "N_relative_contribution_from_total_P_error": -4.856939472325934e-16,
+      "N_relative_contribution_from_nearest_reference_P_rounding": -6.721325741575055e-17,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -4.184806898168429e-16,
+      "N_relative_materialized_error": -4.856939472325934e-16,
+      "contribution_identity_residual": "0E-199",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -2.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "low_diffusion/small_both_low_logit",
+      "P_candidate": 8.220095464402877e-08,
+      "P_reference_nearest_float64": 8.22009546440289e-08,
+      "P_total_error_relative": -1.5547327726219666e-15,
+      "N_relative_contribution_from_total_P_error": -2.2431984534016674e-15,
+      "N_relative_contribution_from_nearest_reference_P_rounding": 7.983472107744998e-17,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -2.3230331744791175e-15,
+      "N_relative_materialized_error": -2.2431984534016674e-15,
+      "contribution_identity_residual": "0E-199",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -10.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "low_diffusion/large_both_high_logit",
+      "P_candidate": 822009546.4402877,
+      "P_reference_nearest_float64": 822009546.440289,
+      "P_total_error_relative": -1.5311806406270766e-15,
+      "N_relative_contribution_from_total_P_error": -2.2092169827620854e-15,
+      "N_relative_contribution_from_nearest_reference_P_rounding": 9.242551180767438e-17,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -2.30164249456976e-15,
+      "N_relative_materialized_error": -2.2092169827620854e-15,
+      "contribution_identity_residual": "0E-199",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -11.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "low_diffusion/sharp_smoothing",
+      "P_candidate": 17.985722109173715,
+      "P_reference_nearest_float64": 17.98572210917378,
+      "P_total_error_relative": -3.555109571245331e-15,
+      "N_relative_contribution_from_total_P_error": -2.2446373892213174e-14,
+      "N_relative_contribution_from_nearest_reference_P_rounding": 2.679683339514659e-18,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -2.2449053575552688e-14,
+      "N_relative_materialized_error": -2.2446373892213174e-14,
+      "contribution_identity_residual": "0E-197",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -18.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "low_diffusion/cancellation_scale",
+      "P_candidate": 252285017.91268456,
+      "P_reference_nearest_float64": 252285017.91268563,
+      "P_total_error_relative": -4.202280361502135e-15,
+      "N_relative_contribution_from_total_P_error": -0.0032955027023507805,
+      "N_relative_contribution_from_nearest_reference_P_rounding": 3.9512340353752455e-05,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -0.003335015042704533,
+      "N_relative_materialized_error": -0.0032955027023507805,
+      "contribution_identity_residual": "0E-187",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -36.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "high_diffusion/central",
+      "P_candidate": 3.4885236845512053,
+      "P_reference_nearest_float64": 3.4885236845512075,
+      "P_total_error_relative": -6.134521055552232e-16,
+      "N_relative_contribution_from_total_P_error": -3.579713101454716e-16,
+      "N_relative_contribution_from_nearest_reference_P_rounding": 1.3449394323917138e-17,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -3.7142070446938874e-16,
+      "N_relative_materialized_error": -3.579713101454716e-16,
+      "contribution_identity_residual": "0E-199",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -5.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "high_diffusion/small_coupon",
+      "P_candidate": 3.488347746554773,
+      "P_reference_nearest_float64": 3.4883477465547745,
+      "P_total_error_relative": -4.1159596182920304e-16,
+      "N_relative_contribution_from_total_P_error": -4.115959613395913e-16,
+      "N_relative_contribution_from_nearest_reference_P_rounding": -2.967657578486999e-17,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -3.8191938555472133e-16,
+      "N_relative_materialized_error": -4.115959613395913e-16,
+      "contribution_identity_residual": "0E-199",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -3.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "high_diffusion/large_coupon",
+      "P_candidate": 2935.7882931807794,
+      "P_reference_nearest_float64": 2935.788293180765,
+      "P_total_error_relative": 4.924071245533604e-15,
+      "N_relative_contribution_from_total_P_error": 3.483516511598984e-19,
+      "N_relative_contribution_from_nearest_reference_P_rounding": -2.3105600949497183e-21,
+      "N_relative_contribution_from_excess_candidate_P_approximation": 3.5066221125484813e-19,
+      "N_relative_materialized_error": 3.483516511598984e-19,
+      "contribution_identity_residual": "0E-203",
+      "candidate_P_difference_from_nearest_reference_in_ulps": 32.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "high_diffusion/small_flow",
+      "P_candidate": 0.0001760077636809846,
+      "P_reference_nearest_float64": 0.0001760077636809837,
+      "P_total_error_relative": 5.030842254671503e-15,
+      "N_relative_contribution_from_total_P_error": 3.556232198909341e-19,
+      "N_relative_contribution_from_nearest_reference_P_rounding": -3.614396987548931e-21,
+      "N_relative_contribution_from_excess_candidate_P_approximation": 3.5923761687848305e-19,
+      "N_relative_materialized_error": 3.556232198909341e-19,
+      "contribution_identity_residual": "0E-203",
+      "candidate_P_difference_from_nearest_reference_in_ulps": 33.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "high_diffusion/large_flow",
+      "P_candidate": 697669549.3110719,
+      "P_reference_nearest_float64": 697669549.3110722,
+      "P_total_error_relative": -4.962368851833913e-16,
+      "N_relative_contribution_from_total_P_error": -4.962368834125037e-16,
+      "N_relative_contribution_from_nearest_reference_P_rounding": 1.6366637450987822e-17,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -5.126035208634915e-16,
+      "N_relative_materialized_error": -4.962368834125037e-16,
+      "contribution_identity_residual": "0E-199",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -3.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "high_diffusion/small_both_low_logit",
+      "P_candidate": 6.976724816108414e-08,
+      "P_reference_nearest_float64": 6.976724816108418e-08,
+      "P_total_error_relative": -4.967578365379055e-16,
+      "N_relative_contribution_from_total_P_error": -4.688708186846094e-16,
+      "N_relative_contribution_from_nearest_reference_P_rounding": 6.828275333177018e-17,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -5.371535720163795e-16,
+      "N_relative_materialized_error": -4.688708186846094e-16,
+      "contribution_identity_residual": "0E-199",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -3.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "high_diffusion/large_both_high_logit",
+      "P_candidate": 697672481.6108414,
+      "P_reference_nearest_float64": 697672481.6108418,
+      "P_total_error_relative": -4.61052350283137e-16,
+      "N_relative_contribution_from_total_P_error": -4.3516976891661454e-16,
+      "N_relative_contribution_from_nearest_reference_P_rounding": 4.8655156438125005e-17,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -4.838249253547395e-16,
+      "N_relative_materialized_error": -4.3516976891661454e-16,
+      "contribution_identity_residual": "0E-198",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -3.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "high_diffusion/sharp_smoothing",
+      "P_candidate": 3.48834774673043,
+      "P_reference_nearest_float64": 3.488347746730432,
+      "P_total_error_relative": -5.196868883122475e-16,
+      "N_relative_contribution_from_total_P_error": -3.03249572541655e-16,
+      "N_relative_contribution_from_nearest_reference_P_rounding": -6.104264083815713e-18,
+      "N_relative_contribution_from_excess_candidate_P_approximation": -2.971453084578393e-16,
+      "N_relative_materialized_error": -3.03249572541655e-16,
+      "contribution_identity_residual": "0E-199",
+      "candidate_P_difference_from_nearest_reference_in_ulps": -4.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    },
+    {
+      "case": "high_diffusion/cancellation_scale",
+      "P_candidate": 0.0029325769248585536,
+      "P_reference_nearest_float64": 0.0029325769248585393,
+      "P_total_error_relative": 4.822109029894896e-15,
+      "N_relative_contribution_from_total_P_error": 3.4078931909232926e-25,
+      "N_relative_contribution_from_nearest_reference_P_rounding": -4.103173055713621e-27,
+      "N_relative_contribution_from_excess_candidate_P_approximation": 3.448924921480429e-25,
+      "N_relative_materialized_error": 3.4078931909232926e-25,
+      "contribution_identity_residual": "0E-209",
+      "candidate_P_difference_from_nearest_reference_in_ulps": 33.0,
+      "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+    }
+  ],
+  "largest_materialization_error": {
+    "case": "short_high_tax/cancellation_scale",
+    "domain": true,
+    "relative_differences": {
+      "N": 0.07910552990136639,
+      "b": 0.07910552990136638,
+      "R": 0.07910552990136639
+    }
+  },
+  "largest_materialization_error_decomposition": {
+    "case": "short_high_tax/cancellation_scale",
+    "P_candidate": 46114129.72193766,
+    "P_reference_nearest_float64": 46114129.72193942,
+    "P_total_error_relative": -3.827094403741649e-14,
+    "N_relative_contribution_from_total_P_error": -0.07910552990136639,
+    "N_relative_contribution_from_nearest_reference_P_rounding": 4.286556001290506e-05,
+    "N_relative_contribution_from_excess_candidate_P_approximation": -0.07914839546137929,
+    "N_relative_materialized_error": -0.07910552990136639,
+    "contribution_identity_residual": "0E-187",
+    "candidate_P_difference_from_nearest_reference_in_ulps": -237.0,
+    "scope": "Saved-value decomposition; excess includes all candidate moment/evaluation approximation and is not attributed to one source"
+  },
+  "original_wall_seconds": 5.6765911410002445,
+  "original_process_cpu_seconds": 5.652949449,
+  "audit_wall_seconds": 0.09654861799936043,
+  "candidate_imports": 0,
+  "oracle_imports": 0,
+  "new_fits": 0,
+  "new_model_forwards": 0,
+  "scope": "Saved-evidence and source audit; finite three-coordinate latent map; separately materialized parameters retain measured discrepancy"
+}

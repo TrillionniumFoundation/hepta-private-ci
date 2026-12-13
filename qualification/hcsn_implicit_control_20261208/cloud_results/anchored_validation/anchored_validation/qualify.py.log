@@ -1,0 +1,46 @@
+{
+  "success": true,
+  "cases": [
+    {
+      "pricing": "live",
+      "trainable_parameters": 206,
+      "errors": {
+        "initial_logits": 2.220446049250313e-16,
+        "initial_features": 0.0,
+        "inverse_mapping": 0.0,
+        "input_vjp": 1.0408340855860843e-17,
+        "coordinate_chain_rule": 3.2751579226442118e-15,
+        "extended_oracle_logit_difference": 5.49547984294305e-11
+      },
+      "gates": {
+        "exact_source_equivalence": true,
+        "coordinate_chain_rule": true,
+        "finite_differences": true,
+        "cut_topology": true,
+        "simplex_targets": true,
+        "frozen_initial_control_inactive": true
+      }
+    },
+    {
+      "pricing": "frozen",
+      "trainable_parameters": 198,
+      "errors": {
+        "initial_logits": 1.1102230246251565e-16,
+        "initial_features": 0.0,
+        "inverse_mapping": 0.0,
+        "input_vjp": 1.1449174941446927e-16,
+        "coordinate_chain_rule": 4.558229480912005e-15,
+        "extended_oracle_logit_difference": 2.2113590776671327e-08
+      },
+      "gates": {
+        "exact_source_equivalence": true,
+        "coordinate_chain_rule": true,
+        "finite_differences": true,
+        "cut_topology": true,
+        "simplex_targets": true,
+        "frozen_initial_control_inactive": true
+      }
+    }
+  ],
+  "elapsed_seconds": 5.451930000000004
+}

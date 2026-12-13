@@ -201,9 +201,22 @@ const REQUIRED_SCHEMA_OBJECTS: &[(&str, &str)] = &[
     ("cognitive_operation_dispatch_claims_no_delete", "trigger"),
     ("cognitive_operation_dispatch_claims_active_lookup", "index"),
     ("cognitive_operation_dispatch_claims_expiry_lookup", "index"),
+    ("cognitive_operation_destination_terminal", "table"),
+    (
+        "cognitive_operation_destination_terminal_no_update",
+        "trigger",
+    ),
+    (
+        "cognitive_operation_destination_terminal_no_delete",
+        "trigger",
+    ),
+    (
+        "cognitive_operation_destination_terminal_disposition_lookup",
+        "index",
+    ),
 ];
 const REQUIRED_SCHEMA_ORACLE_SHA256: &str =
-    "8dd19df2a61d0598fc052edb5b80f2726f31b334ec869a05a82f7234de2f36e8";
+    "52b2a019104711e17dc1604f72289565f04b1545c8dbea27c1b2a3c73befe320";
 
 #[derive(Debug, thiserror::Error)]
 pub enum CognitiveStoreError {

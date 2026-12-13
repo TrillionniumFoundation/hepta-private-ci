@@ -1,0 +1,72 @@
+{
+  "native_start": {
+    "content": [
+      {
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"/home/qian-qi/work/wsp-ndu-cost-only-20261204-v1/run_native.py\",\n      \"/home/qian-qi/work/wsp-ndu-cost-only-20261204-v1\",\n      \"758cfef05c914fa15738989d61cd78ef77c4fbba6b3a96f4c37ef8e008326136\",\n      \"0891252e8498561d98f281295192dc29d7060f3e4cbbf3ae41a64f370c0b64ec\"\n    ],\n    \"created_unix_ms\": 1796385068944,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a240e4d790-e37d-95d7\",\n    \"idempotency_key\": \"wsp-ndu-cost-only-20261204-v1-native\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a240e4d790-e37d-95d7\",\n    \"request_digest\": \"1aeca8af256e77013a3e8ec3f3456b99862a3a2b4333e1286a6b0dbfa51f6dd6\",\n    \"request_fingerprint\": 1940111009690580737,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a240e4d790-e37d-95d7\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a240e4d790-e37d-95d7\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "readiness_read": {
+    "content": [
+      {
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a240e2ada0-e37d-95b2\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226d656d5f617661696c61626c655f6279746573223a2031313335323233363033322c2022776f726b5f667265655f6279746573223a203330333837333132323330347d0a\",\n    \"eof\": true,\n    \"next_offset\": 70,\n    \"offset\": 0,\n    \"size\": 70,\n    \"text\": \"{\\\"mem_available_bytes\\\": 11352236032, \\\"work_free_bytes\\\": 303873122304}\\n\"\n  }\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "readiness_start": {
+    "content": [
+      {
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"import json,pathlib,shutil; p=pathlib.Path('/proc/meminfo').read_text(); a=int(next(x.split()[1] for x in p.splitlines() if x.startswith('MemAvailable:')))*1024; print(json.dumps({'mem_available_bytes':a,'work_free_bytes':shutil.disk_usage('/home/qian-qi/work').free}))\"\n    ],\n    \"created_unix_ms\": 1796384927136,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a240e2ada0-e37d-95b2\",\n    \"idempotency_key\": \"wsp-ndu-cost-only-20261204-v1-readiness\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a240e2ada0-e37d-95b2\",\n    \"request_digest\": \"d15bebf9cc6105bd1f1c39b196fc4c5495eb6e8be9ddcbea4df60033d55ff7f8\",\n    \"request_fingerprint\": 15085910834915902909,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a240e2ada0-e37d-95b2\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a240e2ada0-e37d-95b2\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "readiness_status": {
+    "content": [
+      {
+        "text": "{\n  \"at_unix_ms\": 1796384927990,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a240e2ada0-e37d-95b2\",\n  \"launch_nonce\": \"1d83db2a0a28902ed7bae332476a0075\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 70,\n      \"stored\": 70\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "stage_read": {
+    "content": [
+      {
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a240e44e06-e37d-95c5\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22617263686976655f736861323536223a202236303833303631313639353532313535313137653238336461633937356332633866633666356564626137636635313538386238323133623465636131613335222c202266696c655f636f756e74223a2033302c2022616c6c5f62797465735f7665726966696564223a20747275657d0a\",\n    \"eof\": true,\n    \"next_offset\": 133,\n    \"offset\": 0,\n    \"size\": 133,\n    \"text\": \"{\\\"archive_sha256\\\": \\\"6083061169552155117e283dac975c2c8fc6f5edba7cf51588b8213b4eca1a35\\\", \\\"file_count\\\": 30, \\\"all_bytes_verified\\\": true}\\n\"\n  }\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "stage_start": {
+    "content": [
+      {
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"import base64,hashlib,io,json,os,pathlib,sys,zipfile\\nx=json.load(sys.stdin); raw=base64.b64decode(x['archive_b64']); assert hashlib.sha256(raw).hexdigest()==x['archive_sha256']; root=pathlib.Path(x['root']); os.umask(0o077); root.mkdir(mode=0o700,exist_ok=False)\\nwith zipfile.ZipFile(io.BytesIO(raw)) as z:\\n assert len(z.namelist())==len(set(z.namelist())) and set(z.namelist())==set(x['files'])\\n for name,pin in x['files'].items():\\n  rel=pathlib.PurePosixPath(name); assert not rel.is_absolute() and '..' not in rel.parts; b=z.read(name); assert len(b)==pin['bytes'] and hashlib.sha256(b).hexdigest()==pin['sha256']; p=root/name; p.parent.mkdir(parents=True,exist_ok=True,mode=0o700)\\n  with p.open('xb') as f:f.write(b)\\nr={'archive_sha256':x['archive_sha256'],'file_count':len(x['files']),'all_bytes_verified':True}; (root/'STAGE_RECEIPT.json').write_text(json.dumps(r,sort_keys=True)+'\\\\n'); print(json.dumps(r))\"\n    ],\n    \"created_unix_ms\": 1796385033734,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a240e44e06-e37d-95c5\",\n    \"idempotency_key\": \"wsp-ndu-cost-only-20261204-v1-stage\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a240e44e06-e37d-95c5\",\n    \"request_digest\": \"2dc2a689cf16fa13ac8230fbb2ad7b767a8524ed06453fd8c273f133c31ebc5f\",\n    \"request_fingerprint\": 3297380988003744275,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a240e44e06-e37d-95c5\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a240e44e06-e37d-95c5\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "stage_status": {
+    "content": [
+      {
+        "text": "{\n  \"at_unix_ms\": 1796385034489,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a240e44e06-e37d-95c5\",\n  \"launch_nonce\": \"f153aa3e086276d5022f3f444752f9da\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 133,\n      \"stored\": 133\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  }
+}

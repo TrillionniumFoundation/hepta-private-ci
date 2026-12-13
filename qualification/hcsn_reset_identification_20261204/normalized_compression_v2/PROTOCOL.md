@@ -1,0 +1,31 @@
+# Positive nullspace compression v2: separate constructive study
+
+The preceding normalized_compression v1 fixed LP execution returned HiGHS status 4, success=false, message Not Set, zero iterations, and no candidate weights. Its original failure remains published. That is an algorithmic failure to produce a candidate, not a mathematical infeasibility certificate. This v2 is a newly declared algorithm, with a new source seal and execution identity, after learning that failure. It is not a repeated v1 run or a changed acceptance threshold.
+
+## Fixed inputs and scientific goal
+
+Use the same original 257-atom binary64 table with SHA256 36192439c6d11a3162274350f906371d472e80d579c66b59bca46a01422b7fb0. Preserve the original refractory atom bit for bit. Preserve every retained active slope and feature exactly. Reduce the 256 positive active weights to no more than 54, without adding nodes, negative weights, domain clipping or a fitted output correction.
+
+The domain remains the complete real interval [-40,27]. The value and first-input-derivative certificate gates remain 2e-5 per channel. The six rows at each of nine anchors [-40,-31,-22,-13,-4,0,9,18,27] are unchanged from v1: positive normalized active moments for f=(1,f_A,f_B), each multiplied by q^k for k=0,1. This gives A of shape 54 by 256 with approximate binary64 row sums one. The preservation target for this stored A is A*ones, not an assertion that the stored row sums equal exactly one. Initial eta=ones is a feasible full-support representation for that target. The implementation stores the rounded matrix-vector baseline and separately reports its distance from one; this residual is a numerical diagnostic, not an interval proof about the real sum.
+
+## Single predeclared elimination algorithm
+
+While more than 54 positive active weights remain, select the 55 smallest original live indices. Compute the complete right orthogonal factor of this 54 by 55 block with scipy.linalg.svd(full_matrices=True, lapack_driver="gesvd"). Take its last row as the numerical null vector. Orient it so the first maximum-magnitude entry is positive. Do not select singular vectors based on output error, truncate the row rank, vary the subset rule, or change the SVD driver after results.
+
+Require at least one strictly positive and one strictly negative direction entry. For every positive entry, divide the exact binary64 current weight by the exact binary64 direction in Decimal precision 80 with ROUND_FLOOR. The least resulting lower bound determines a step; convert it to binary64, and if that rounded upward past the Decimal bound, move one float toward zero. The result must be finite, strictly positive, and no larger than the Decimal lower bound. This ensures the exact real step cannot make any weight negative. Ordinary correctly rounded multiplication/subtraction preserve this nonnegativity in binary64. Any observed negative or nonfinite value is a failure, not something to clip.
+
+The chosen pivot can retain a tiny positive roundoff remainder. Set that pivot alone to zero to remove one atom, and record its full pre-removal remainder. This is a declared floating-point approximation, not exact preservation of the 54 real moments. Retain every weight vector, chosen subset, singular-value vector, numerical null direction, pivot, step, pivot remainder, A*v residual and A*eta-baseline residual. The current attempt's subset and stage are recorded before SVD, and its spectrum/direction/residual are recorded before the positivity step, so a failed attempt is preserved too. There are at most 202 elimination steps. If a direction, support or positivity requirement fails, preserve the partial history and failure without choosing another direction or algorithm.
+
+For retained weights use the original log_weight + log(eta) binary64 result as the new actual table. The mathematical deployed function is defined by those stored binary64 parameters and real exp. Its moment agreement is diagnostic only. Final construction requires finite nonnegative eta, at least one active atom, no more than 54 active atoms, and all finite table parameters. The refractory atom remains unchanged.
+
+## Independent certificate and descriptive costs
+
+Reuse the original independent interval_certificate source, protocol and source seal byte for byte, committed before any v1 candidate existed. Stage these unchanged in a fresh v2-specific verifier directory. Bind the unique new candidate arrays.npz SHA256 in a new INPUT_CONTRACT.json before the verifier is executed; do not alter its code, precision, nodes or gates. It independently uses Decimal precision 50 with outward bounds on all sums/products/ratios and correctly rounded exponentials, on the exact decimal grid -40+k/100 for k=0..6700. Its nodal bounds plus 6.25e-6 for values and 1.09375e-5 for derivatives certify all real inputs in [-40,27] via the existing higher-derivative theorem, if each final bound is <=2e-5. Preserve all node intervals and exact parameters.
+
+The certificate compares two finite positive kernels. It does not certify their error against the continuous diffusion, a transient law, an unbounded input domain or the floating implementation of exp on every input. It does not reduce the active/age state dimension of the separate dynamic model.
+
+Use the same floating diagnostic grid and the same descriptive CPU evaluation timing as v1: batches 1 and 4096, three warmups per kernel, twenty paired observations with alternating order, retaining every timing and checksum. No speed acceptance gate and no claiming that one primitive benchmark is full-network training acceleration. Report reduction cost separately, and distinguish main-entry timing from imports, final JSON and remote lifecycle.
+
+## Execution
+
+Exactly one CPU producer run, one thread, 180 seconds maximum, after root and independent mathematical/code review and source/protocol sealing. Exactly one unchanged independent certificate run for this candidate, up to 600 seconds. No new dependencies or GPU allocation. All original results, arrays, receipts and standard outputs are preserved; files larger than 512000 bytes are split into original byte ranges of at most 400000 bytes, with whole and part hashes. Failure remains failure under the predeclared gates.

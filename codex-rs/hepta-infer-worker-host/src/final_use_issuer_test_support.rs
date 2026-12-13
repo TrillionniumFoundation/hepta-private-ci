@@ -8,6 +8,7 @@ use codex_hepta_contracts::FinalUseBinding;
 use codex_hepta_contracts::FinalUseGrant;
 use codex_hepta_contracts::FinalUseRevocations;
 use codex_hepta_contracts::SignedFinalUseGrant;
+use codex_hepta_types::Digest32;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
 use serde::Deserialize;
@@ -43,7 +44,7 @@ pub(crate) async fn serve_connection<R: AsyncRead + Unpin, W: AsyncWrite + Unpin
     mut writer: W,
     signer: Option<&SigningKey>,
     head: FinalUseRevocations,
-    nonce: u8,
+    grant_sequence: u8,
     denial_reason: Option<&str>,
 ) -> Result<W> {
     let mut length = [0_u8; 4];
@@ -64,12 +65,15 @@ pub(crate) async fn serve_connection<R: AsyncRead + Unpin, W: AsyncWrite + Unpin
     let grant = match signer {
         Some(signer) => {
             let now = u64::try_from(SystemTime::now().duration_since(UNIX_EPOCH)?.as_millis())?;
+            // Derive the synthetic nonce from this connection's private fixture identity.
+            let fixture = tempfile::tempdir()?;
+            let fixture_nonce = Digest32::of_bytes(fixture.path().as_os_str().as_encoded_bytes());
             let grant = FinalUseGrant {
                 schema_version: 1,
                 signer_id: "authority-owner".to_string(),
                 authority_epoch: head.authority_epoch,
-                grant_id: format!("grant-{nonce}"),
-                nonce: [nonce; 32],
+                grant_id: format!("grant-{grant_sequence}"),
+                nonce: *fixture_nonce.as_array(),
                 binding: request.binding,
                 not_before_unix_ms: now.saturating_sub(1_000),
                 expires_at_unix_ms: now

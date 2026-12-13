@@ -1,0 +1,145 @@
+{
+  "anchor_sha256": "cce6d9e9a1b9a2f17c2fbe3668fedccdaba6de3499d32bb3bd737c656efd9c1b",
+  "archive_order": [
+    "09_IID_000.zip",
+    "10_IID_001.zip",
+    "11_IID_002.zip",
+    "12_IID_003.zip",
+    "13_IID_004.zip",
+    "14_IID_005.zip",
+    "15_IID_006.zip",
+    "16_IID_007.zip",
+    "17_OOD_000.zip",
+    "18_OOD_001.zip",
+    "19_OOD_002.zip",
+    "20_OOD_003.zip",
+    "21_OOD_004.zip",
+    "22_OOD_005.zip",
+    "23_OOD_006.zip",
+    "24_OOD_007.zip"
+  ],
+  "automatic_retries": 0,
+  "budget": {
+    "combined_CPU_seconds": 20,
+    "wall_seconds": 30
+  },
+  "execution_chain": [
+    {
+      "bytes": 5825,
+      "path": "/tmp/wsp-20a6-runtime/qualification/producer_semantics_20261202/original_v6_recovered/source/compact_projection.py",
+      "sha256": "7806cff80fb70e70f9b5ad8c960cd97dc44219ba0adfd75a3f71d3ff1b1afec3"
+    },
+    {
+      "bytes": 12868,
+      "path": "/tmp/wsp-20a6-runtime/qualification/producer_semantics_20261202/original_v6_recovered/source/joint_worker.py",
+      "sha256": "980b766b29f2d78da10721729f9d48817ed6b2578708cf86425ab2956dbf1c02"
+    },
+    {
+      "bytes": 12707,
+      "path": "/tmp/wsp-20a6-runtime/qualification/producer_semantics_20261202/original_v6_recovered/source/joint_job.py",
+      "sha256": "0e9675ddff28b40c9e38c1208390a08a13ef7d753e2de044bfa146cacd852c38"
+    }
+  ],
+  "expected_public43_word_comparisons": 373584,
+  "expected_states": 8688,
+  "expected_worlds": 16,
+  "feature_order": [
+    "public43",
+    "mass33",
+    "bank9"
+  ],
+  "jobs": {
+    "IID": {
+      "bytes": 5734,
+      "path": "/tmp/wsp-20a6-runtime/qualification/producer_semantics_20261202/original_v6_recovered/jobs/fit_11_IID/input/JOB.json",
+      "sha256": "607ad00fd663685be73da916b8c8f207c451f0b3368da3ef076a27504a9c404a"
+    },
+    "OOD": {
+      "bytes": 5738,
+      "path": "/tmp/wsp-20a6-runtime/qualification/producer_semantics_20261202/original_v6_recovered/jobs/fit_11_OOD/input/JOB.json",
+      "sha256": "372a12537d8d3119c7da757d8a40cc2961d3c9aaa15de1ca26b1808c49e3c85d"
+    }
+  },
+  "method": {
+    "bytes": 4521,
+    "path": "/tmp/wsp-20a6-root-recovery/producer_discrete_scalar_replay_v2/METHOD_ZH.md",
+    "sha256": "b18b22ab4a13a43ce1711bfa0e0ea5ecad963a8b0ca734d0860bdef92bfa8439"
+  },
+  "new_DP_calls": 0,
+  "new_Oracle_calls": 0,
+  "new_mass_bank_calculations": 0,
+  "new_model_forwards": 0,
+  "new_worlds": 0,
+  "original_input_protocol": {
+    "bytes": 11305,
+    "path": "/tmp/wsp-20a6-neuron/necessary_floor_outer_v1/PROTOCOL_APPROVED.json",
+    "sha256": "5aa27b9087598f18e29a4cf2aca51b63cb86429dc9f08a544660078350911919"
+  },
+  "original_sources": {
+    "bytes": 4380,
+    "path": "/tmp/wsp-20a6-runtime/qualification/producer_semantics_20261202/original_v6_recovered/common/bundles/ORIGINAL/SOURCES.json",
+    "sha256": "3e6b151f79d9517566a9ac6b6095804c8cabbf4ff8e08cc1d7840937bb8d29f6"
+  },
+  "output": "/tmp/wsp-20a6-root-recovery/producer_discrete_scalar_replay_v2/actual_v1",
+  "owner_contract": "PINNED_SOURCE_AUDITED_SINGLE_WAITED_CHILD_NOT_ARBITRARY_DESCENDANT_CONTAINMENT",
+  "owner_output": "/tmp/wsp-20a6-root-recovery/producer_discrete_scalar_replay_v2/owner_v1",
+  "owner_source": {
+    "bytes": 7790,
+    "path": "/tmp/wsp-20a6-root-recovery/producer_discrete_scalar_replay_v2/run_once.py",
+    "sha256": "a3ac67719409eef73be3b3cb32444ad36fd00668c7af0e6946c9a0f00d7d8d8a"
+  },
+  "parameter_edits": 0,
+  "preexecution_history": [
+    {
+      "change": "Static peer corrected original schedule digest field projection and added X dtype/shape binding before any semantic execution. Scope now explicitly excludes recomputed observation branch probabilities.",
+      "scientific_runs_so_far": 0
+    },
+    {
+      "change": "Peer identified generic failure cleanup hazard before initial owner isolation. Cleanup now requires isolation_established=True; otherwise no existing child is signalled and the attempt fails.",
+      "scientific_runs_so_far": 0
+    },
+    {
+      "change": "v1 owner procfs precondition failed before scientific Popen and final receipt failed; v2 uses explicit fixed source-audited single child scope. Same scientific source/input/budget; no general descendant-family claim.",
+      "prior_failed_owner_cost": "UNKNOWN_NOT_ZERO",
+      "scientific_runs_so_far": 0
+    }
+  ],
+  "prior_frozen_full_input_archive": {
+    "bytes": 9540641,
+    "path": "/tmp/wsp-20a6-root-recovery/producer_discrete_scalar_replay_v1/PRODUCER_DISCRETE_SCALAR_FULL_FROZEN_20261203_v1.private.zip",
+    "sha256": "9403631145ec43968996360d7049907e4f9b4eee8d1b892cc815cbc2c6108b84"
+  },
+  "prior_frozen_library_id": "libfile_fde3_f-49faa995a4d48191860993971fbd5e7d_2a707b49f4e88191b36ca8a6f555e3a2",
+  "prior_owner_attempt": {
+    "bytes": 1392,
+    "path": "/tmp/wsp-20a6-root-recovery/producer_discrete_scalar_replay_v1/FAILED_OWNER_PRECONDITION_REPORT.json",
+    "sha256": "4f8c1bdbac453d84a5d540d3df9fa7c70539e6547e5777ee67d2e3991652a003"
+  },
+  "scalar_f64_profile": "NumPy2.3.5; little endian; binary64 mantissa53; FE_TONEAREST; compare exact actual stored bytes, no general backend equivalence claim",
+  "schedule_digest_projection_excludes": [
+    "id",
+    "packets",
+    "packet_sha256"
+  ],
+  "schema": "hepta.producer.discrete-scalar-replay-protocol.v1",
+  "source": {
+    "bytes": 16730,
+    "path": "/tmp/wsp-20a6-root-recovery/producer_discrete_scalar_replay_v2/verify.py",
+    "sha256": "c84aa85249f7957e79325e013d5821135597171623ffcc1cb8131e807ed046f2"
+  },
+  "source_producer_python": "3.14.4",
+  "status": "FOR_STATIC_PEER_REVIEW_SCIENTIFIC_EXECUTION_ZERO",
+  "two_observation_probabilities_recomputed": false,
+  "world_tables": {
+    "IID": {
+      "bytes": 675505,
+      "path": "/tmp/wsp-20a6-runtime/qualification/producer_semantics_20261202/original_v6_recovered/sampling/WORLD_TABLE_fit_11_IID.json",
+      "sha256": "3ce586d9e95aa0a6ca4d994d982ce499f5208f5586dbcc2ed775273f96cce6a2"
+    },
+    "OOD": {
+      "bytes": 675624,
+      "path": "/tmp/wsp-20a6-runtime/qualification/producer_semantics_20261202/original_v6_recovered/sampling/WORLD_TABLE_fit_11_OOD.json",
+      "sha256": "1909dd6d1db1b06831af768c79e50c13fab08f9cbdec65550a32684fe405a781"
+    }
+  }
+}

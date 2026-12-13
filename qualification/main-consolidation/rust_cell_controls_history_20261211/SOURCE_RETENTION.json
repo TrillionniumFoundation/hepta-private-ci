@@ -1,0 +1,1159 @@
+{
+  "schema_version": 1,
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "purpose": "Retain original Cell flat-control tests and adjacent history after #8381, preserving current Rust contracts and exact archival assets.",
+  "review_status": "Independent source peer review passed. Exact proposed-head native and repository checks remain required.",
+  "generated_at_utc": "2026-12-11T05:55:00.735325+00:00",
+  "proposed_manifest_path": "qualification/rust_consolidation_cell_controls_history_20261211/SOURCE_RETENTION.json",
+  "base_identity": {
+    "commit": {
+      "sha": "39d8553ec6c6a6e4a88a09b4dd80d2b654274e49",
+      "tree": "10683949bee03d2e0beb40a980e8faf7251802d5",
+      "parents": [
+        "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+        "3c75761010907cf9121e4e43bf93febed83882fc"
+      ]
+    },
+    "codex_rs": {
+      "truncated": false,
+      "entry": {
+        "path": "codex-rs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "045839d70825d8690edddb3c288741f9f6174e9d",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/045839d70825d8690edddb3c288741f9f6174e9d"
+      }
+    },
+    "pull_request": {
+      "number": 8381,
+      "state": "open",
+      "draft": false,
+      "head": "39d8553ec6c6a6e4a88a09b4dd80d2b654274e49",
+      "head_ref": "integration/rust-cell-history-20261211-7e588",
+      "merged": false,
+      "updated_at": "2026-12-11T05:48:15Z"
+    }
+  },
+  "history": {
+    "observed_at_utc": "2026-12-11T05:48:01.638648+00:00",
+    "reviewed_main": "e99d881493d1e9a36cf9b62742800b95f4ce618a",
+    "remote_main_now": "e99d881493d1e9a36cf9b62742800b95f4ce618a",
+    "conditional_history_dependency": "3c75761010907cf9121e4e43bf93febed83882fc",
+    "heads": [
+      "b836a94c455296ce56f88bb289479613de96e15b",
+      "1adab2733ed718d2c5d048ba4e9a3195e9ea7684",
+      "712180190b75880467732fa00e19f219edfbbdf1",
+      "2fa9c868f7c769de8b407d03d9eb44aacc47e09c",
+      "25243712e3c04a811eb1b3b0002a7bf1c8b5214b"
+    ],
+    "full_original_head_union_vs_main": [
+      "2fa9c868f7c769de8b407d03d9eb44aacc47e09c",
+      "a548886d6f5adf3fc2e1d1b9bdb001dfd6227813",
+      "25243712e3c04a811eb1b3b0002a7bf1c8b5214b",
+      "9313a6013093576c5b639777ccfe78a0f61cd1e9",
+      "dbf79fa50e2f21f753a9b5b008b7f39a93abde07",
+      "d8126625c53f801b5673d991701f3278f7ce0f5c",
+      "712180190b75880467732fa00e19f219edfbbdf1",
+      "c1881346317d95864bde4869376b528f5546a77a",
+      "1adab2733ed718d2c5d048ba4e9a3195e9ea7684",
+      "e6325ee1040e3ada1a5424e502e4b840edb8b941",
+      "d7891fdb5bb6c0884f2d395433b335394d25d3da",
+      "f36f7ba6959d63482c7d9532a6c448ba0927c7bc",
+      "5f649aeadd5985feb288a340eb8bdce96f35ae61",
+      "b40cd7a556f1dbd71c8e459195ba1b9f477193a6",
+      "b836a94c455296ce56f88bb289479613de96e15b",
+      "38fdaae86f96694426e83d61187a93a6c4c5de21",
+      "4fbd0c7df98d5ad355d89fd9907a705db296947f",
+      "32b0695a0b5b41562eac4a2c3033d7758104d896",
+      "30d4f13e517ffad9e72efd46b8f63c6517e74250",
+      "511f0aecda214f6b5cd24060c869e52db4f5606a",
+      "af4784cdbdc057e9664c48dc3033f961f758d154",
+      "b7f21b4183434807a9fb1315e8b9e85f3d2e86e1",
+      "4e022705bb6e1870305b8384311ed0330f943eba",
+      "8d689d861e0c3ffda7193276d23931c9858fa23b",
+      "589d39e6e39a7017beb5e14091cdd7cb4752ea04",
+      "46311378ca1001e2e37085c66b56c6458999c975",
+      "97b111fb99570a0beacf8af9677d5db491fb956c",
+      "1f53dbb7b34b622ea68947f21635201d868cb665",
+      "aedf1534746862aa995b00f30dafd36a71a23d13",
+      "8a044805a18153baa739cd669d4ad964d24f3025",
+      "21df11d336afc1ca441b0b84357bb96d08884639",
+      "6be73ea2ea440de16bab758b4f9a8bcb8880b2ed",
+      "6c268010bb34198b89723f32738c968ea856de3e",
+      "3690b694da78f1512f64b0730aa15d147d622986",
+      "b45fc28bf5e6c50aeed01f4c3b23578495ee9957",
+      "c000e97dfd2a96623072749e6d1114f58047fd63",
+      "3d33174a7d2d50c80b666f86000c10c3aec736f3",
+      "3c0569bd8c6886a98c542acb7af2a330db1217d3",
+      "4f353d9d302b610d67b583f51f14a0971937a899",
+      "04811258b703cc6a865d82ca9b9dfcac4ece7e2c",
+      "34b51ed2ffc3bed04dc03c52c9259c1f27640ab9",
+      "82aa397c77bd1f26aefec0303d66e5ae4c6f29da",
+      "efb8a3a80181220351141cae2caec328cbb78b3c",
+      "3c5f3cccf670c3e34ccd343ea5405313c936b0dc"
+    ],
+    "full_original_head_union_vs_main_count": 44,
+    "new_commits_beyond7924": [
+      "2fa9c868f7c769de8b407d03d9eb44aacc47e09c",
+      "25243712e3c04a811eb1b3b0002a7bf1c8b5214b",
+      "9313a6013093576c5b639777ccfe78a0f61cd1e9",
+      "dbf79fa50e2f21f753a9b5b008b7f39a93abde07",
+      "d8126625c53f801b5673d991701f3278f7ce0f5c",
+      "712180190b75880467732fa00e19f219edfbbdf1",
+      "1adab2733ed718d2c5d048ba4e9a3195e9ea7684",
+      "b836a94c455296ce56f88bb289479613de96e15b"
+    ],
+    "new_commit_count": 8,
+    "live_refs": [
+      {
+        "sha": "b836a94c455296ce56f88bb289479613de96e15b",
+        "name": "evidence/cell-edge-native-controls-20261201-fadf",
+        "live_sha": "b836a94c455296ce56f88bb289479613de96e15b"
+      },
+      {
+        "sha": "1adab2733ed718d2c5d048ba4e9a3195e9ea7684",
+        "name": "evidence/cell-edge-selection-controls-20261201-fadf",
+        "live_sha": "1adab2733ed718d2c5d048ba4e9a3195e9ea7684"
+      },
+      {
+        "sha": "25243712e3c04a811eb1b3b0002a7bf1c8b5214b",
+        "name": "evidence/cell-flat-controls-20261201-fadf",
+        "live_sha": "25243712e3c04a811eb1b3b0002a7bf1c8b5214b"
+      },
+      {
+        "sha": "712180190b75880467732fa00e19f219edfbbdf1",
+        "name": "prepare/cell-flat-format-20261201-fadf",
+        "live_sha": "712180190b75880467732fa00e19f219edfbbdf1"
+      },
+      {
+        "sha": "d8126625c53f801b5673d991701f3278f7ce0f5c",
+        "name": "research/cell-edge-flat-controls-20261201-fadf",
+        "live_sha": "d8126625c53f801b5673d991701f3278f7ce0f5c"
+      },
+      {
+        "sha": "dbf79fa50e2f21f753a9b5b008b7f39a93abde07",
+        "name": "research/cell-edge-flat-native-20261201-fadf",
+        "live_sha": "dbf79fa50e2f21f753a9b5b008b7f39a93abde07"
+      },
+      {
+        "sha": "2fa9c868f7c769de8b407d03d9eb44aacc47e09c",
+        "name": "research/cell-edge-science-proposal-20261201-fadf",
+        "live_sha": "2fa9c868f7c769de8b407d03d9eb44aacc47e09c"
+      }
+    ],
+    "live_ref_count": 7,
+    "ref_mismatches": [],
+    "external_parent_boundary": [
+      {
+        "sha": "38fdaae86f96694426e83d61187a93a6c4c5de21",
+        "ancestor_of_original7924": true
+      },
+      {
+        "sha": "a548886d6f5adf3fc2e1d1b9bdb001dfd6227813",
+        "ancestor_of_original7924": true
+      },
+      {
+        "sha": "e6325ee1040e3ada1a5424e502e4b840edb8b941",
+        "ancestor_of_original7924": true
+      }
+    ],
+    "protected_union_count": 2009,
+    "protected_full_original_union_overlap": [],
+    "protected_incremental_overlap": [],
+    "related_open_pr_snapshot": [
+      {
+        "number": 7918,
+        "head": "research/cell-edge-science-proposal-20261201-fadf",
+        "head_sha": "2fa9c868f7c769de8b407d03d9eb44aacc47e09c",
+        "base": "research/cell-edge-science-preflight-20261201-fadf",
+        "title": "docs: make fresh Cell protocol decisions reviewable without granting execution",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7918"
+      },
+      {
+        "number": 7830,
+        "head": "evidence/cell-flat-controls-20261201-fadf",
+        "head_sha": "25243712e3c04a811eb1b3b0002a7bf1c8b5214b",
+        "base": "research/cell-edge-flat-native-20261201-fadf",
+        "title": "Preserve complete 259-case Cell flat evidence and byte readback",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7830"
+      },
+      {
+        "number": 7826,
+        "head": "research/cell-edge-flat-native-20261201-fadf",
+        "head_sha": "dbf79fa50e2f21f753a9b5b008b7f39a93abde07",
+        "base": "research/cell-edge-flat-controls-20261201-fadf",
+        "title": "Qualify complete 259-case suite with independent Cell flat controls",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7826"
+      },
+      {
+        "number": 7825,
+        "head": "research/cell-edge-flat-controls-20261201-fadf",
+        "head_sha": "d8126625c53f801b5673d991701f3278f7ce0f5c",
+        "base": "research/cell-edge-selection-runner-20261201-fadf",
+        "title": "Add independently fitted feature-matched flat Cell controls",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7825"
+      },
+      {
+        "number": 7824,
+        "head": "prepare/cell-flat-format-20261201-fadf",
+        "head_sha": "712180190b75880467732fa00e19f219edfbbdf1",
+        "base": "research/cell-edge-selection-runner-20261201-fadf",
+        "title": "Prepare original rustfmt output for feature-matched Cell flat controls",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7824"
+      },
+      {
+        "number": 7820,
+        "head": "evidence/cell-edge-selection-controls-20261201-fadf",
+        "head_sha": "1adab2733ed718d2c5d048ba4e9a3195e9ea7684",
+        "base": "research/cell-edge-selection-runner-20261201-fadf",
+        "title": "evidence(neuron): retain original fixed structure selection qualification",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7820"
+      },
+      {
+        "number": 7812,
+        "head": "evidence/cell-edge-native-controls-20261201-fadf",
+        "head_sha": "b836a94c455296ce56f88bb289479613de96e15b",
+        "base": "research/cell-edge-native-runner-20261201-fadf",
+        "title": "evidence(neuron): preserve numerical Cell edge native qualification",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7812"
+      }
+    ],
+    "actual_base_commit": "39d8553ec6c6a6e4a88a09b4dd80d2b654274e49",
+    "actual_base_tree": "10683949bee03d2e0beb40a980e8faf7251802d5",
+    "actual_base_parents": [
+      "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "3c75761010907cf9121e4e43bf93febed83882fc"
+    ],
+    "novel_against_actual_base": [
+      "2fa9c868f7c769de8b407d03d9eb44aacc47e09c",
+      "25243712e3c04a811eb1b3b0002a7bf1c8b5214b",
+      "9313a6013093576c5b639777ccfe78a0f61cd1e9",
+      "dbf79fa50e2f21f753a9b5b008b7f39a93abde07",
+      "d8126625c53f801b5673d991701f3278f7ce0f5c",
+      "712180190b75880467732fa00e19f219edfbbdf1",
+      "1adab2733ed718d2c5d048ba4e9a3195e9ea7684",
+      "b836a94c455296ce56f88bb289479613de96e15b"
+    ],
+    "exact_base_novel_matches_expected": true,
+    "exact_base_proof_method": "Complete non-shallow rev-list excludes both exact parents of the fresh API-verified base merge; the base commit itself is absent from the complete original-head union.",
+    "live_ref_readback_at_utc": "2026-12-11T05:55:00.735284+00:00"
+  },
+  "original_donor_parents": [
+    "b836a94c455296ce56f88bb289479613de96e15b",
+    "1adab2733ed718d2c5d048ba4e9a3195e9ea7684",
+    "712180190b75880467732fa00e19f219edfbbdf1",
+    "2fa9c868f7c769de8b407d03d9eb44aacc47e09c",
+    "25243712e3c04a811eb1b3b0002a7bf1c8b5214b"
+  ],
+  "fresh_original_pull_requests": [
+    {
+      "number": 7812,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "b836a94c455296ce56f88bb289479613de96e15b",
+      "head_ref": "evidence/cell-edge-native-controls-20261201-fadf",
+      "base": "research/cell-edge-native-runner-20261201-fadf",
+      "base_sha": "38fdaae86f96694426e83d61187a93a6c4c5de21",
+      "updated_at": "2026-12-01T07:31:14Z",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7812"
+    },
+    {
+      "number": 7820,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "1adab2733ed718d2c5d048ba4e9a3195e9ea7684",
+      "head_ref": "evidence/cell-edge-selection-controls-20261201-fadf",
+      "base": "research/cell-edge-selection-runner-20261201-fadf",
+      "base_sha": "e6325ee1040e3ada1a5424e502e4b840edb8b941",
+      "updated_at": "2026-12-01T08:21:13Z",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7820"
+    },
+    {
+      "number": 7824,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "712180190b75880467732fa00e19f219edfbbdf1",
+      "head_ref": "prepare/cell-flat-format-20261201-fadf",
+      "base": "research/cell-edge-selection-runner-20261201-fadf",
+      "base_sha": "e6325ee1040e3ada1a5424e502e4b840edb8b941",
+      "updated_at": "2026-12-01T09:42:24Z",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7824"
+    },
+    {
+      "number": 7825,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "d8126625c53f801b5673d991701f3278f7ce0f5c",
+      "head_ref": "research/cell-edge-flat-controls-20261201-fadf",
+      "base": "research/cell-edge-selection-runner-20261201-fadf",
+      "base_sha": "e6325ee1040e3ada1a5424e502e4b840edb8b941",
+      "updated_at": "2026-12-01T09:42:25Z",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7825"
+    },
+    {
+      "number": 7826,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "dbf79fa50e2f21f753a9b5b008b7f39a93abde07",
+      "head_ref": "research/cell-edge-flat-native-20261201-fadf",
+      "base": "research/cell-edge-flat-controls-20261201-fadf",
+      "base_sha": "d8126625c53f801b5673d991701f3278f7ce0f5c",
+      "updated_at": "2026-12-01T09:42:26Z",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7826"
+    },
+    {
+      "number": 7830,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "25243712e3c04a811eb1b3b0002a7bf1c8b5214b",
+      "head_ref": "evidence/cell-flat-controls-20261201-fadf",
+      "base": "research/cell-edge-flat-native-20261201-fadf",
+      "base_sha": "dbf79fa50e2f21f753a9b5b008b7f39a93abde07",
+      "updated_at": "2026-12-01T09:49:10Z",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7830"
+    },
+    {
+      "number": 7918,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "2fa9c868f7c769de8b407d03d9eb44aacc47e09c",
+      "head_ref": "research/cell-edge-science-proposal-20261201-fadf",
+      "base": "research/cell-edge-science-preflight-20261201-fadf",
+      "base_sha": "a548886d6f5adf3fc2e1d1b9bdb001dfd6227813",
+      "updated_at": "2026-12-01T22:09:40Z",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7918"
+    }
+  ],
+  "source_inventory": {
+    "complete_incremental_commits": 8,
+    "original_head_union_vs_main_commits": 44,
+    "changed_path_count": 43,
+    "file_event_count": 51,
+    "file_event_statuses": {
+      "modified": 9,
+      "added": 40,
+      "removed": 2
+    },
+    "all_commit_file_listings_complete": true,
+    "all_commit_file_change_sums_match_stats": true,
+    "novel_rust_paths": 2,
+    "restored_original_tests": 2
+  },
+  "source_changes": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_edge_flat_tests.rs",
+      "mode": "100644",
+      "base_blob": null,
+      "proposed_blob": "651c2c00cdd483503aeea3833911003d02f6a54b",
+      "size_bytes": 11627,
+      "sha256": "b38bdee918f75c30260e45654bf74718a452cad833e5b29e3b6c86a68c75fb19",
+      "original_commits": [
+        "712180190b75880467732fa00e19f219edfbbdf1",
+        "d8126625c53f801b5673d991701f3278f7ce0f5c"
+      ],
+      "original_blobs": [
+        "3f47fbb56601c35b4347559a3a2a5ea852ff3d1b",
+        "651c2c00cdd483503aeea3833911003d02f6a54b"
+      ],
+      "disposition": "Restore the formatted original blob exactly; both historical variants canonicalize identically. Unformatted source remains in original ancestry.",
+      "original_controls": [
+        "feature_matched_flat_fits_and_cold_outputs_match_original_structures_and_priors",
+        "flat_controls_keep_refused_fits_and_unused_upstream_value_refusal"
+      ],
+      "scope": "Authored numerical mechanism parity: independently fit the declared features/prior, compare artifacts/objectives/cold outputs, and retain refused-fit and unused-upstream-value refusal. No task-quality or performance claim."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_edge_selection_tests.rs",
+      "mode": "100644",
+      "base_blob": "3fe6e29664b9ab32505429f2d774b104aec6c8bb",
+      "proposed_blob": "674aac16362ac1da373a9f118c5a220af074dccb",
+      "size_bytes": 11396,
+      "sha256": "2121bd4f671dfb793a22ff57461bcf6d67a8abcf2c6ac50f7077df8012e271bb",
+      "original_registration_blob": "3735443554a3072841261ee17d08e64f48c81cde",
+      "disposition": "Keep all 313 current lines unchanged, including modern preflight controls; append exactly the original blank line, path attribute, and mod flat declaration. No current assertions, budgets, request bindings, or production code are removed."
+    }
+  ],
+  "independent_source_peer_review": {
+    "schema_version": 1,
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "reviewed_at_utc": "2026-12-11T05:52:38.324603+00:00",
+    "base": {
+      "base_head": "39d8553ec6c6a6e4a88a09b4dd80d2b654274e49",
+      "root_tree_reported_by_root": "10683949bee03d2e0beb40a980e8faf7251802d5",
+      "codex_rs": {
+        "path": "codex-rs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "045839d70825d8690edddb3c288741f9f6174e9d",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/045839d70825d8690edddb3c288741f9f6174e9d"
+      },
+      "same_as_reviewed_01dc_codex_rs": true
+    },
+    "decision": "Independent peer source review passed: retain the exact original flat-control test blob and add its three-line registration to the reviewed current test module.",
+    "review_scope": "Two proposed Rust paths only; cohort/root owns complete ref/mode/asset/history verification and eventual CI execution.",
+    "source_paths": [
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_edge_flat_tests.rs",
+        "blob": "651c2c00cdd483503aeea3833911003d02f6a54b",
+        "bytes": 11627,
+        "sha256": "b38bdee918f75c30260e45654bf74718a452cad833e5b29e3b6c86a68c75fb19",
+        "lines": 327,
+        "source_commit": "d8126625c53f801b5673d991701f3278f7ce0f5c",
+        "exact_donor_bytes": true
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_edge_selection_tests.rs",
+        "base_blob": "3fe6e29664b9ab32505429f2d774b104aec6c8bb",
+        "proposed_blob": "674aac16362ac1da373a9f118c5a220af074dccb",
+        "bytes": 11396,
+        "sha256": "2121bd4f671dfb793a22ff57461bcf6d67a8abcf2c6ac50f7077df8012e271bb",
+        "all_existing_bytes_preserved": true,
+        "added_lines": 3,
+        "removed_lines": 0
+      }
+    ],
+    "earlier_source_variant": {
+      "commit": "712180190b75880467732fa00e19f219edfbbdf1",
+      "blob": "3f47fbb56601c35b4347559a3a2a5ea852ff3d1b",
+      "disposition": "Pinned Rustfmt parses both historical versions and produces identical output. The retained d812 donor blob is already exactly that output; no test behavior is dropped.",
+      "format_evidence": "cohort7924-sidecar-format-proof.json"
+    },
+    "source_findings": [
+      "The registration is nested under the existing cfg(test) selection module; no production code, public runtime API, dependency, authority gate or existing test body changes.",
+      "The first test independently orchestrates direct original ridge calls for Direct and Relu feature-matched priors, then compares canonical artifacts, objective scores, real encoder/fit call counts and cold outputs on fresh synthetic inputs. It does not use selected artifact or selector attempt as fitter input.",
+      "Legacy ActionAndValue remains explicit through fit_cell_head_ridge; the fixture fits action and value together while carrying the frozen uncertainty row and abstain threshold. Current helper signatures and private child-module visibility match all called APIs.",
+      "Each evaluated batch is produced by a real current SharedEncoder owner at its own generation; no stored batch is relabeled. The parent Identity adapter already echoes request_id/generation as required by the reviewed output-binding checks.",
+      "The second test retains both refused ridge attempts when the solver budget is zero and verifies that an invalid unused upstream value still causes the Relu producer to refuse before its fit. Direct fit is allowed independently, but the original selector remains unselected if an arm is unresolved. Fixed call counts are consistent with the current complete-input preflight.",
+      "All vectors, loops and matrices use small fixed synthetic fixtures. Header and assertions correctly limit conclusions to authored parity controls; neither task quality nor performance nor production authorization is claimed.",
+      "Both original controls and all original assertions are preserved byte-for-byte; the prior 313-line selection test module is unchanged before the appended registration."
+    ],
+    "inventory_nodes_checked": [
+      "1adab2733ed718d2c5d048ba4e9a3195e9ea7684",
+      "25243712e3c04a811eb1b3b0002a7bf1c8b5214b",
+      "2fa9c868f7c769de8b407d03d9eb44aacc47e09c",
+      "712180190b75880467732fa00e19f219edfbbdf1",
+      "9313a6013093576c5b639777ccfe78a0f61cd1e9",
+      "b836a94c455296ce56f88bb289479613de96e15b",
+      "d8126625c53f801b5673d991701f3278f7ce0f5c",
+      "dbf79fa50e2f21f753a9b5b008b7f39a93abde07"
+    ],
+    "protected_union_count": 2009,
+    "protected_overlap": [],
+    "validation": {
+      "read_all_327_flat_test_lines": true,
+      "independent_Git_blob_SHA256_size_checks": true,
+      "exact_additive_registration_diff": true,
+      "pinned_Rustfmt_parse_and_canonical_variant_comparison": true,
+      "native_tests_or_builds_run": false,
+      "remote_mutations": false
+    },
+    "requirements_for_integration": [
+      "Use the exact two recorded proposed Rust blobs on the reviewed #8381 source base.",
+      "Retain the complete approved donor ancestry and separately verified asset dispositions.",
+      "Run the repository's required native/CI qualification after the prepared branch is published; this static review is not an execution receipt."
+    ]
+  },
+  "rust_format_evidence": {
+    "variant_equivalence": {
+      "method": "rustfmt 1.96 edition 2024 --emit stdout via stdin, read-only source copies; excludes filename banners",
+      "canonical_rustfmt_equal": true,
+      "canonical_sha256": [
+        "b38bdee918f75c30260e45654bf74718a452cad833e5b29e3b6c86a68c75fb19",
+        "b38bdee918f75c30260e45654bf74718a452cad833e5b29e3b6c86a68c75fb19"
+      ]
+    },
+    "proposed_source": [
+      {
+        "path": "cell_edge_selection_tests.rs",
+        "formatter_exit": 0,
+        "already_canonical": true,
+        "formatter_stderr": ""
+      },
+      {
+        "path": "cell_edge_flat_tests.rs",
+        "formatter_exit": 0,
+        "already_canonical": true,
+        "formatter_stderr": ""
+      }
+    ]
+  },
+  "asset_policy": {
+    "current_blob_limit_bytes": 512000,
+    "asset_entry_count": 41,
+    "exact_restores": 35,
+    "exact_restored_bytes": 815659,
+    "workflow_archives": 2,
+    "historical_policy_archives": 3,
+    "historical_harness_variants": 1,
+    "oversized_ancestry_indices": 6,
+    "oversized_bytes": 20359806,
+    "oversized_archive_downloads": 0,
+    "active_workflow_changes": [],
+    "active_blob_allowlist_changes": [],
+    "existing_base_asset_overwrites": []
+  },
+  "asset_destination_readback": {
+    "base_commit": "39d8553ec6c6a6e4a88a09b4dd80d2b654274e49",
+    "base_tree": "10683949bee03d2e0beb40a980e8faf7251802d5",
+    "qualification_tree": "0c6c5f6f9626d4efe512d156221f2d33b262060a",
+    "truncated": false,
+    "directories": [
+      {
+        "path": "cell-edge-native-evidence-20261201-fadf",
+        "existing": null
+      },
+      {
+        "path": "cell-edge-selection-evidence-20261201-fadf",
+        "existing": null
+      },
+      {
+        "path": "cell-flat-format-20261201-fadf",
+        "existing": null
+      },
+      {
+        "path": "cell-edge-science-proposal-20261201-fadf",
+        "existing": null
+      },
+      {
+        "path": "cell-edge-flat-evidence-20261201-fadf",
+        "existing": null
+      },
+      {
+        "path": "cell-edge-flat-20261201-fadf",
+        "existing": null
+      },
+      {
+        "path": "rust_consolidation_cell_controls_history_20261211",
+        "existing": null
+      }
+    ]
+  },
+  "assets": [
+    {
+      "source_path": ".github/blob-size-allowlist.txt",
+      "original_commit": "b836a94c455296ce56f88bb289479613de96e15b",
+      "mode": "100644",
+      "git_blob": "b79a939b6f4729df14346aad182592260ccda638",
+      "size_bytes": 618,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/rust_consolidation_cell_controls_history_20261211/historical-policy/b836a94c4552-blob-size-allowlist.txt",
+      "preservation": "inert_original_policy_text",
+      "sha256": "d9e2ec3002eaa93d046bacab3d8e027a647ebfce6dd2d4fab6ad6baad4b3e7ac",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 618
+    },
+    {
+      "source_path": "qualification/cell-edge-native-evidence-20261201-fadf/FIRST_ORIGINAL.zip",
+      "original_commit": "b836a94c455296ce56f88bb289479613de96e15b",
+      "mode": "100644",
+      "git_blob": "f648518c3d8aae2252d84ad7d7e8997a466d641c",
+      "size_bytes": 3356219,
+      "git_tree_identity_verified": true,
+      "destination_path": null,
+      "preservation": "immutable_original_history_index",
+      "sha256": "998c7aa4d84fc77722c8327a9649a8f680d407be7e7794acdc75e6aa9a8850f9",
+      "sha256_independently_recomputed": false,
+      "sha256_source": {
+        "method": "recorded in independently byte-verified original provenance; oversized archive not downloaded",
+        "original_commit": "b836a94c455296ce56f88bb289479613de96e15b",
+        "path": "qualification/cell-edge-native-evidence-20261201-fadf/PROVENANCE.json",
+        "git_blob": "ff3126b64468d6278500920aab45bfd576c4df8b",
+        "json_pointer": "/runs/0/files/FIRST_ORIGINAL.zip/sha256"
+      },
+      "requires_original_commit_ancestry": true
+    },
+    {
+      "source_path": "qualification/cell-edge-native-evidence-20261201-fadf/FIRST_ORIGINAL_JOB.log",
+      "original_commit": "b836a94c455296ce56f88bb289479613de96e15b",
+      "mode": "100644",
+      "git_blob": "c6bc0067a18b9476981d3d5691b3ca36b315befa",
+      "size_bytes": 46999,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-edge-native-evidence-20261201-fadf/FIRST_ORIGINAL_JOB.log",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "1f03ebde6a55569e5a272ce5dc8d32ee8a21fec0d56149510bed5579a2e7c915",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 46999
+    },
+    {
+      "source_path": "qualification/cell-edge-native-evidence-20261201-fadf/FIRST_SOURCE_RECOVERY_JUST_SHELL.py",
+      "original_commit": "b836a94c455296ce56f88bb289479613de96e15b",
+      "mode": "100644",
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+      "size_bytes": 2030,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-edge-native-evidence-20261201-fadf/FIRST_SOURCE_RECOVERY_JUST_SHELL.py",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 2030
+    },
+    {
+      "source_path": "qualification/cell-edge-native-evidence-20261201-fadf/PASSED_ORIGINAL.zip",
+      "original_commit": "b836a94c455296ce56f88bb289479613de96e15b",
+      "mode": "100644",
+      "git_blob": "09df9ff9d8c6d0fe388d4672cd6a3deee1f33f4c",
+      "size_bytes": 3866203,
+      "git_tree_identity_verified": true,
+      "destination_path": null,
+      "preservation": "immutable_original_history_index",
+      "sha256": "2ee2d12effcc12652fe59df33ab0f44b1f95ad5adcaf0ac61c3b9e232e25170c",
+      "sha256_independently_recomputed": false,
+      "sha256_source": {
+        "method": "recorded in independently byte-verified original provenance; oversized archive not downloaded",
+        "original_commit": "b836a94c455296ce56f88bb289479613de96e15b",
+        "path": "qualification/cell-edge-native-evidence-20261201-fadf/PROVENANCE.json",
+        "git_blob": "ff3126b64468d6278500920aab45bfd576c4df8b",
+        "json_pointer": "/runs/1/files/PASSED_ORIGINAL.zip/sha256"
+      },
+      "requires_original_commit_ancestry": true
+    },
+    {
+      "source_path": "qualification/cell-edge-native-evidence-20261201-fadf/PASSED_ORIGINAL_JOB.log",
+      "original_commit": "b836a94c455296ce56f88bb289479613de96e15b",
+      "mode": "100644",
+      "git_blob": "70aa6bc20f4dcba1dae0186acbfbc104cf70ac94",
+      "size_bytes": 46938,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-edge-native-evidence-20261201-fadf/PASSED_ORIGINAL_JOB.log",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "8d7b1a73a0d06b412ab2f4e7821f4a29059c2882dedd8f1f6c80093b4f1f3d09",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 46938
+    },
+    {
+      "source_path": "qualification/cell-edge-native-evidence-20261201-fadf/PROVENANCE.json",
+      "original_commit": "b836a94c455296ce56f88bb289479613de96e15b",
+      "mode": "100644",
+      "git_blob": "ff3126b64468d6278500920aab45bfd576c4df8b",
+      "size_bytes": 2057,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-edge-native-evidence-20261201-fadf/PROVENANCE.json",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "0e1e79368651a91e49ff54d276bc89136f8d4245eb9d82387a17c7b1c9847308",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 2057
+    },
+    {
+      "source_path": "qualification/cell-edge-native-evidence-20261201-fadf/READBACK.json",
+      "original_commit": "b836a94c455296ce56f88bb289479613de96e15b",
+      "mode": "100644",
+      "git_blob": "f2950b936266ff70cb7232cbda63b1b40146d1ac",
+      "size_bytes": 3128,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-edge-native-evidence-20261201-fadf/READBACK.json",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "54946b1a960a1a39b685da4e43bdbe55ab628e4a59627b0eabffe6b56a430ec2",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 3128
+    },
+    {
+      "source_path": "qualification/cell-edge-native-evidence-20261201-fadf/README.md",
+      "original_commit": "b836a94c455296ce56f88bb289479613de96e15b",
+      "mode": "100644",
+      "git_blob": "cc40a16acdd56d8dcea33b47a52b4b330cffc2a6",
+      "size_bytes": 3509,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-edge-native-evidence-20261201-fadf/README.md",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "55ea371f9315b9c7be86feba1704fe7255332e5404d4c80d31d3d27294800ea1",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 3509
+    },
+    {
+      "source_path": "qualification/cell-edge-native-evidence-20261201-fadf/verify.py",
+      "original_commit": "b836a94c455296ce56f88bb289479613de96e15b",
+      "mode": "100644",
+      "git_blob": "d43733dd340261167f0499dcf287a9644a753eda",
+      "size_bytes": 6184,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-edge-native-evidence-20261201-fadf/verify.py",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "391f9c11e9925f0dbe53f9a0727a1df46a2aae82f9e8c5e7ce61608d0776be55",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 6184
+    },
+    {
+      "source_path": ".github/blob-size-allowlist.txt",
+      "original_commit": "1adab2733ed718d2c5d048ba4e9a3195e9ea7684",
+      "mode": "100644",
+      "git_blob": "ac760f2d7eeb4c958c774c3afdf6f8372087c89c",
+      "size_bytes": 624,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/rust_consolidation_cell_controls_history_20261211/historical-policy/1adab2733ed7-blob-size-allowlist.txt",
+      "preservation": "inert_original_policy_text",
+      "sha256": "d8c7de302aff65d4e9ce788ffca0f8ce6a8b7223c53068bd72242a62ae7c43f3",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 624
+    },
+    {
+      "source_path": "qualification/cell-edge-selection-evidence-20261201-fadf/FIRST_ORIGINAL.zip",
+      "original_commit": "1adab2733ed718d2c5d048ba4e9a3195e9ea7684",
+      "mode": "100644",
+      "git_blob": "9a802ea3d58f25254e5eba90dd617b446080232d",
+      "size_bytes": 2055686,
+      "git_tree_identity_verified": true,
+      "destination_path": null,
+      "preservation": "immutable_original_history_index",
+      "sha256": "ac914d76a948857fa0485935ed256ce0180d4fcae4c501bdc1ef68c997267c67",
+      "sha256_independently_recomputed": false,
+      "sha256_source": {
+        "method": "recorded in independently byte-verified original provenance; oversized archive not downloaded",
+        "original_commit": "1adab2733ed718d2c5d048ba4e9a3195e9ea7684",
+        "path": "qualification/cell-edge-selection-evidence-20261201-fadf/PROVENANCE.json",
+        "git_blob": "62617af7f27e83cbe9818806fdcb3cc5bac81267",
+        "json_pointer": "/attempts/0/archive/sha256"
+      },
+      "requires_original_commit_ancestry": true
+    },
+    {
+      "source_path": "qualification/cell-edge-selection-evidence-20261201-fadf/FIRST_ORIGINAL_JOB.log",
+      "original_commit": "1adab2733ed718d2c5d048ba4e9a3195e9ea7684",
+      "mode": "100644",
+      "git_blob": "d54078fc9fde0ea8b67c3f8bf20cfc4a9418c79b",
+      "size_bytes": 47010,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-edge-selection-evidence-20261201-fadf/FIRST_ORIGINAL_JOB.log",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "f4b5a7a003237bf1f7dff3e874398399ba1c72b0f2a9ca325ca86a86d5b1ad3d",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 47010
+    },
+    {
+      "source_path": "qualification/cell-edge-selection-evidence-20261201-fadf/FIRST_READBACK.txt",
+      "original_commit": "1adab2733ed718d2c5d048ba4e9a3195e9ea7684",
+      "mode": "100644",
+      "git_blob": "ee0d513124ea87021a6232174cda1c9cb17f09f5",
+      "size_bytes": 13940,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-edge-selection-evidence-20261201-fadf/FIRST_READBACK.txt",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "4c5da52899ffbf82811508df27f9b799086aeb6e9b58df11b951078f3836fa0f",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 13940
+    },
+    {
+      "source_path": "qualification/cell-edge-selection-evidence-20261201-fadf/PASSED_ORIGINAL.zip",
+      "original_commit": "1adab2733ed718d2c5d048ba4e9a3195e9ea7684",
+      "mode": "100644",
+      "git_blob": "03b5077c2346fed700c248df4e397dd13f124608",
+      "size_bytes": 4980870,
+      "git_tree_identity_verified": true,
+      "destination_path": null,
+      "preservation": "immutable_original_history_index",
+      "sha256": "dc75d9e972f097782ae72223571f6eb8e4cde3aaea048060e59600f25f62e599",
+      "sha256_independently_recomputed": false,
+      "sha256_source": {
+        "method": "recorded in independently byte-verified original provenance; oversized archive not downloaded",
+        "original_commit": "1adab2733ed718d2c5d048ba4e9a3195e9ea7684",
+        "path": "qualification/cell-edge-selection-evidence-20261201-fadf/PROVENANCE.json",
+        "git_blob": "62617af7f27e83cbe9818806fdcb3cc5bac81267",
+        "json_pointer": "/attempts/1/archive/sha256"
+      },
+      "requires_original_commit_ancestry": true
+    },
+    {
+      "source_path": "qualification/cell-edge-selection-evidence-20261201-fadf/PASSED_ORIGINAL_JOB.log",
+      "original_commit": "1adab2733ed718d2c5d048ba4e9a3195e9ea7684",
+      "mode": "100644",
+      "git_blob": "24432d07ffd1851a6b7284023bb219702b5b2950",
+      "size_bytes": 46944,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-edge-selection-evidence-20261201-fadf/PASSED_ORIGINAL_JOB.log",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "af493af5b0dbda792d95fb0a152dd516df7c3e8fc58908b6e4bca0763881b8f7",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 46944
+    },
+    {
+      "source_path": "qualification/cell-edge-selection-evidence-20261201-fadf/PASSED_READBACK.json",
+      "original_commit": "1adab2733ed718d2c5d048ba4e9a3195e9ea7684",
+      "mode": "100644",
+      "git_blob": "2312f472ea5db0ad31d56fa0280a26b05dc21b35",
+      "size_bytes": 2414,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-edge-selection-evidence-20261201-fadf/PASSED_READBACK.json",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "357037cb8b0b887745f8a90ea28771c6afc17182fc351a7f2704921b339d7aaa",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 2414
+    },
+    {
+      "source_path": "qualification/cell-edge-selection-evidence-20261201-fadf/PROVENANCE.json",
+      "original_commit": "1adab2733ed718d2c5d048ba4e9a3195e9ea7684",
+      "mode": "100644",
+      "git_blob": "62617af7f27e83cbe9818806fdcb3cc5bac81267",
+      "size_bytes": 6644,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-edge-selection-evidence-20261201-fadf/PROVENANCE.json",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "3867903b5311fe94d2c295632f410b4d9f65fe44b26dd8d1e2b18bd882e62e19",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 6644
+    },
+    {
+      "source_path": "qualification/cell-edge-selection-evidence-20261201-fadf/README.md",
+      "original_commit": "1adab2733ed718d2c5d048ba4e9a3195e9ea7684",
+      "mode": "100644",
+      "git_blob": "a982787614429b3d8562b30ef932ee4625ea3590",
+      "size_bytes": 6798,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-edge-selection-evidence-20261201-fadf/README.md",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "d5aa02a4b82dc52794b072469957d78391620f4c64df2ab1a81ac2fb1c0e27e4",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 6798
+    },
+    {
+      "source_path": ".github/workflows/hepta-cell-flat-format.yml",
+      "original_commit": "712180190b75880467732fa00e19f219edfbbdf1",
+      "mode": "100644",
+      "git_blob": "2e67d39193605ea57c855fc1d11c62870f9bb154",
+      "size_bytes": 2020,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/rust_consolidation_cell_controls_history_20261211/historical-workflows/712180190b75-hepta-cell-flat-format.yml.txt",
+      "preservation": "inert_original_workflow_text",
+      "sha256": "09180add2746149859afe20c551c80056a84657d0b2cb640259e099154e09e8c",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 2020
+    },
+    {
+      "source_path": "qualification/cell-flat-format-20261201-fadf/prepare.py",
+      "original_commit": "712180190b75880467732fa00e19f219edfbbdf1",
+      "mode": "100644",
+      "git_blob": "5cad39450043dc8fe55c465e265d42d897411bef",
+      "size_bytes": 5545,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-flat-format-20261201-fadf/prepare.py",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "d2b211618edb84715f6f35cd91b50408768cf265f255283284a1b03b04a11f0a",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 5545
+    },
+    {
+      "source_path": "qualification/cell-edge-science-proposal-20261201-fadf/DEVELOPMENT_EXPOSURE.json",
+      "original_commit": "2fa9c868f7c769de8b407d03d9eb44aacc47e09c",
+      "mode": "100644",
+      "git_blob": "fe211c62cbdc4f8213ba71005f2e11c55f102023",
+      "size_bytes": 5518,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-edge-science-proposal-20261201-fadf/DEVELOPMENT_EXPOSURE.json",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "6544777e5b24d9f21016a7c273ba7b2dbac9384d85291fb1aafa4d956bd64393",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 5518
+    },
+    {
+      "source_path": "qualification/cell-edge-science-proposal-20261201-fadf/FIELD_CLASSIFICATION.json",
+      "original_commit": "2fa9c868f7c769de8b407d03d9eb44aacc47e09c",
+      "mode": "100644",
+      "git_blob": "dfe400b7f6e016225c85ac0bc47d0b6c260dc376",
+      "size_bytes": 12618,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-edge-science-proposal-20261201-fadf/FIELD_CLASSIFICATION.json",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "7957369177c5938686f01ac53d87f7257a70d32dd7e5a018df244d2f43f19017",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 12618
+    },
+    {
+      "source_path": "qualification/cell-edge-science-proposal-20261201-fadf/FRESH_PROTOCOL_PROPOSAL_PREPARATION.zip",
+      "original_commit": "2fa9c868f7c769de8b407d03d9eb44aacc47e09c",
+      "mode": "100644",
+      "git_blob": "73ca6251bf74d34558185bea547e9dd79edc1dda",
+      "size_bytes": 207660,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-edge-science-proposal-20261201-fadf/FRESH_PROTOCOL_PROPOSAL_PREPARATION.zip",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "da22f0d3804b96865abb2da7ba9a8f19254f34f5af41da9279b8f2f452b246dc",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 207660
+    },
+    {
+      "source_path": "qualification/cell-edge-science-proposal-20261201-fadf/PROPOSAL.zh-CN.md",
+      "original_commit": "2fa9c868f7c769de8b407d03d9eb44aacc47e09c",
+      "mode": "100644",
+      "git_blob": "ed49408bb27bea2ec602a5f9b6daadaf46e24f8f",
+      "size_bytes": 34646,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-edge-science-proposal-20261201-fadf/PROPOSAL.zh-CN.md",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "fe58ebe367393aed80376742e802f3491fa5d8d42d6ecc803947af673f9c9841",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 34646
+    },
+    {
+      "source_path": "qualification/cell-edge-science-proposal-20261201-fadf/README.md",
+      "original_commit": "2fa9c868f7c769de8b407d03d9eb44aacc47e09c",
+      "mode": "100644",
+      "git_blob": "66d557ce55f3cab041c2bac2d8ff75a6f3d71574",
+      "size_bytes": 2190,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-edge-science-proposal-20261201-fadf/README.md",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "e81aff0c07788bc5c085dbddcae8dc8b2a3d24d92256cb1c4e157c43a0af02e6",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 2190
+    },
+    {
+      "source_path": "qualification/cell-edge-flat-evidence-20261201-fadf/FORMATTER_ORIGINAL_JOB.log.gz",
+      "original_commit": "25243712e3c04a811eb1b3b0002a7bf1c8b5214b",
+      "mode": "100644",
+      "git_blob": "dcfef1444a553bceb054112632b2ac6e85577d55",
+      "size_bytes": 20459,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-edge-flat-evidence-20261201-fadf/FORMATTER_ORIGINAL_JOB.log.gz",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "36bcb1f4523083f7801a65104b69ea51ea24a1e2f02d4aa06882f441f59ebe4a",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 20459
+    },
+    {
+      "source_path": "qualification/cell-edge-flat-evidence-20261201-fadf/NATIVE_ORIGINAL_JOB.log.gz",
+      "original_commit": "25243712e3c04a811eb1b3b0002a7bf1c8b5214b",
+      "mode": "100644",
+      "git_blob": "00a8f3f735b7ca13d7e1b558087008a91b4498d6",
+      "size_bytes": 30981,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-edge-flat-evidence-20261201-fadf/NATIVE_ORIGINAL_JOB.log.gz",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "67360a1ccbaa86dc9339b4538714da9c34c17127eb4c4a499c7e1b6947e531a9",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 30981
+    },
+    {
+      "source_path": "qualification/cell-edge-flat-evidence-20261201-fadf/PROVENANCE.json",
+      "original_commit": "25243712e3c04a811eb1b3b0002a7bf1c8b5214b",
+      "mode": "100644",
+      "git_blob": "52a92398129b86f57135bb7206d3cce785c32de9",
+      "size_bytes": 6760,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-edge-flat-evidence-20261201-fadf/PROVENANCE.json",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "43ebc5650c7822bb3eb2f753755e65e256cdebe6f85ab48e6bce906c46c3070b",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 6760
+    },
+    {
+      "source_path": "qualification/cell-edge-flat-evidence-20261201-fadf/README.md",
+      "original_commit": "25243712e3c04a811eb1b3b0002a7bf1c8b5214b",
+      "mode": "100644",
+      "git_blob": "958577504eb36d1932f90e54ad7e9e153a03f937",
+      "size_bytes": 4857,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-edge-flat-evidence-20261201-fadf/README.md",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "17e197d085055dbb2a979f5264c56f2d85202052c8a97d60e59ee31faa2c1e7b",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 4857
+    },
+    {
+      "source_path": "qualification/cell-edge-flat-evidence-20261201-fadf/FIRST_LOCAL_READBACK.zip",
+      "original_commit": "25243712e3c04a811eb1b3b0002a7bf1c8b5214b",
+      "mode": "100644",
+      "git_blob": "da4b6b972b47de4588a9d50e1d1d7aceb247280a",
+      "size_bytes": 62099,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-edge-flat-evidence-20261201-fadf/FIRST_LOCAL_READBACK.zip",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "59ab43ef48984700687cac766733449962545a0ce2f3be2187e62673b1fdea6b",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 62099
+    },
+    {
+      "source_path": "qualification/cell-edge-flat-evidence-20261201-fadf/FORMATTER_ORIGINAL.zip",
+      "original_commit": "25243712e3c04a811eb1b3b0002a7bf1c8b5214b",
+      "mode": "100644",
+      "git_blob": "468b10ef57658490e42ddce996aec2ff7201b538",
+      "size_bytes": 87427,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-edge-flat-evidence-20261201-fadf/FORMATTER_ORIGINAL.zip",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "8569090fdc85c1edf7c7211bd3ef39da63907657dc3998efe0dcbdbd93d61df6",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 87427
+    },
+    {
+      "source_path": "qualification/cell-edge-flat-evidence-20261201-fadf/GIT_API_READS.json.gz",
+      "original_commit": "25243712e3c04a811eb1b3b0002a7bf1c8b5214b",
+      "mode": "100644",
+      "git_blob": "c51b27bcc3725bd2157a45f44761899a153ea77d",
+      "size_bytes": 1076650,
+      "git_tree_identity_verified": true,
+      "destination_path": null,
+      "preservation": "immutable_original_history_index",
+      "sha256": "e202801a57a4339407c50a9433eb632c3c70728c63e02ffd2628914e7f2e7da8",
+      "sha256_independently_recomputed": false,
+      "sha256_source": {
+        "method": "recorded in independently byte-verified original provenance; oversized archive not downloaded",
+        "original_commit": "25243712e3c04a811eb1b3b0002a7bf1c8b5214b",
+        "path": "qualification/cell-edge-flat-evidence-20261201-fadf/PROVENANCE.json",
+        "git_blob": "52a92398129b86f57135bb7206d3cce785c32de9",
+        "json_pointer": "/payloads/GIT_API_READS.json.gz/sha256"
+      },
+      "requires_original_commit_ancestry": true
+    },
+    {
+      "source_path": "qualification/cell-edge-flat-evidence-20261201-fadf/LOCAL_READBACK.zip",
+      "original_commit": "25243712e3c04a811eb1b3b0002a7bf1c8b5214b",
+      "mode": "100644",
+      "git_blob": "96842e64b691b183f06bdcec3d80446c630f5ddf",
+      "size_bytes": 62973,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-edge-flat-evidence-20261201-fadf/LOCAL_READBACK.zip",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "430cd9169e39563f77f3f925196bd1a59146ef6a108213d00b6ff10eb916e8cb",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 62973
+    },
+    {
+      "source_path": "qualification/cell-edge-flat-evidence-20261201-fadf/NATIVE_ORIGINAL.zip",
+      "original_commit": "25243712e3c04a811eb1b3b0002a7bf1c8b5214b",
+      "mode": "100644",
+      "git_blob": "977860820c9ec01e0450694603a008b9c4f1d415",
+      "size_bytes": 5024178,
+      "git_tree_identity_verified": true,
+      "destination_path": null,
+      "preservation": "immutable_original_history_index",
+      "sha256": "d68df6a5f762fba1dfb53322539c8e74e8e1d9bf4e2e359e7bf74f1a007fe8f0",
+      "sha256_independently_recomputed": false,
+      "sha256_source": {
+        "method": "recorded in independently byte-verified original provenance; oversized archive not downloaded",
+        "original_commit": "25243712e3c04a811eb1b3b0002a7bf1c8b5214b",
+        "path": "qualification/cell-edge-flat-evidence-20261201-fadf/PROVENANCE.json",
+        "git_blob": "52a92398129b86f57135bb7206d3cce785c32de9",
+        "json_pointer": "/payloads/NATIVE_ORIGINAL.zip/sha256"
+      },
+      "requires_original_commit_ancestry": true
+    },
+    {
+      "source_path": "qualification/cell-edge-flat-evidence-20261201-fadf/observe_local.py",
+      "original_commit": "25243712e3c04a811eb1b3b0002a7bf1c8b5214b",
+      "mode": "100644",
+      "git_blob": "726d955781b19c7882440d4c8705bbfbda37fc06",
+      "size_bytes": 3357,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-edge-flat-evidence-20261201-fadf/observe_local.py",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "02abac4a08e764b44c6c1ed52b35e99a871e43e0cd639044c9c830bd6ec3062e",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 3357
+    },
+    {
+      "source_path": "qualification/cell-edge-flat-evidence-20261201-fadf/read_artifact.py",
+      "original_commit": "25243712e3c04a811eb1b3b0002a7bf1c8b5214b",
+      "mode": "100644",
+      "git_blob": "1bc85f4579d50b49d35cd846f71b22098f664d77",
+      "size_bytes": 15209,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-edge-flat-evidence-20261201-fadf/read_artifact.py",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "cdc2a7a7ddb74c40e0ae3239002ef70988addea99f16eb45800d43da6e8c5a69",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 15209
+    },
+    {
+      "source_path": ".github/blob-size-allowlist.txt",
+      "original_commit": "25243712e3c04a811eb1b3b0002a7bf1c8b5214b",
+      "mode": "100644",
+      "git_blob": "0ba00eaf82fd261fa65c9b609a18f4f9fdc7e078",
+      "size_bytes": 698,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/rust_consolidation_cell_controls_history_20261211/historical-policy/25243712e3c0-blob-size-allowlist.txt",
+      "preservation": "inert_original_policy_text",
+      "sha256": "7051830555f201ff4712b61766e86b9a493fbbfebcc6760f868f81bdc9821211",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 698
+    },
+    {
+      "source_path": ".github/workflows/hepta-cell-edge-native.yml",
+      "original_commit": "25243712e3c04a811eb1b3b0002a7bf1c8b5214b",
+      "mode": "100644",
+      "git_blob": "59a258bdd7da5f7fa48e5060e46c321e5945fe3a",
+      "size_bytes": 2252,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/rust_consolidation_cell_controls_history_20261211/historical-workflows/25243712e3c0-hepta-cell-edge-native.yml.txt",
+      "preservation": "inert_original_workflow_text",
+      "sha256": "71d80c2a6b3b47122968acadcc15ec5dfc74eb599b9e9f35332ce91d3bd2c564",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 2252
+    },
+    {
+      "source_path": "qualification/cell-edge-flat-20261201-fadf/README.md",
+      "original_commit": "25243712e3c04a811eb1b3b0002a7bf1c8b5214b",
+      "mode": "100644",
+      "git_blob": "a52b59de08d3c098459ea62f55b82d2919d7e675",
+      "size_bytes": 2926,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/cell-edge-flat-20261201-fadf/README.md",
+      "preservation": "restore_exact_original_blob",
+      "sha256": "39802d784f36dd365c0f4ecb62c8ac75ce26fb3fd77da91b633e10c8419d3b26",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 2926
+    },
+    {
+      "source_path": "qualification/cell-edge-native-20261201-fadf/qualify.py",
+      "original_commit": "25243712e3c04a811eb1b3b0002a7bf1c8b5214b",
+      "mode": "100644",
+      "git_blob": "1fab4be804091ca701492d1fcf44f89e3e6f76fc",
+      "size_bytes": 9627,
+      "git_tree_identity_verified": true,
+      "destination_path": "qualification/rust_consolidation_cell_controls_history_20261211/historical-variants/25243712e3c0/qualification/cell-edge-native-20261201-fadf/qualify.py",
+      "preservation": "inert_original_harness_variant",
+      "sha256": "2edb57fd4ff39e1cf91034a420debd84100b7f515ad038f04e653b819cd08a1a",
+      "sha256_independently_recomputed": true,
+      "verified_size_bytes": 9627
+    }
+  ],
+  "intentional_log_replacement": {
+    "commit": "25243712e3c04a811eb1b3b0002a7bf1c8b5214b",
+    "reason": "Original final history replaces two plaintext logs with lossless gzip. Recovered plaintext independently matches the original Git blobs and SHA256 values; original plaintext blobs remain in ancestry.",
+    "roundtrip_proof": [
+      {
+        "compressed_git_blob": "dcfef1444a553bceb054112632b2ac6e85577d55",
+        "original_plaintext_commit": "9313a6013093576c5b639777ccfe78a0f61cd1e9",
+        "original_plaintext_size": 79627,
+        "original_plaintext_git_blob": "3b2a8cfab27284960efb20148138bf060858dabe",
+        "original_plaintext_sha256": "58568b90cc89b6d47871968920ae9d8e8f799b1f3ca6362b10423c9bb7bff13d",
+        "exact_roundtrip_verified": true
+      },
+      {
+        "compressed_git_blob": "00a8f3f735b7ca13d7e1b558087008a91b4498d6",
+        "original_plaintext_commit": "9313a6013093576c5b639777ccfe78a0f61cd1e9",
+        "original_plaintext_size": 150797,
+        "original_plaintext_git_blob": "92158273d0ea8362da7480536a2b96525c169fb8",
+        "original_plaintext_sha256": "c1590f4037303c44ab4ee6fb3d2259b6992d5da2819bec0e4e137bf14e42117f",
+        "exact_roundtrip_verified": true
+      }
+    ]
+  },
+  "publication_conditions": [
+    "Use exact base39d8553e or independently revalidate source and asset identity.",
+    "Attach all five original donor heads as true ancestry; the newly introduced closure is exactly the eight listed nodes.",
+    "Retain both specified source blobs and run required checks on the exact proposed head.",
+    "Restore all 35 small assets at declared destinations; retain six oversized archives through original ancestry and this identity index.",
+    "Keep old workflows and allowlists inert under qualification; retain the current 512000-byte rule.",
+    "Preserve the flat historical qualify.py variant under its archive path without overwriting the #8381 harness."
+  ],
+  "validation_limits": [
+    "No native build/test was run for this review; runtime compatibility requires exact proposed-head CI.",
+    "All 35 restored asset byte strings independently match Git blob, length, and SHA256.",
+    "Six oversized archives were not downloaded. Their Git blob/mode/path/length were read from original Git trees; their SHA256 values are explicitly attributed to exact byte-verified original provenance.",
+    "No archive contents, historical research harnesses, or old workflows were executed. Historical reports do not establish new current research results.",
+    "No remote refs were modified or deleted."
+  ]
+}

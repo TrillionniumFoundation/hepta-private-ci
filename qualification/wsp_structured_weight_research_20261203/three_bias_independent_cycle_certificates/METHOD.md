@@ -1,0 +1,7 @@
+# Independent retained three-bias cycle verification
+
+All six previously generated certificates are fixed. Read the two complete original native wires and bind the cce6 model, original producer source/protocol/result and native wire format source. Independently decode binary64 as integer dyadics, project only the three affine bias coordinates, reconstruct every maximal RHS and tie, add the fixed clearance, and verify the saved nonnegative multiplier sum is coefficient-zero and strictly RHS-positive. No search, optimization, model forward, parameter write, RN replay or value DP.
+
+A successful independent mathematical check never changes the original executor status RESOURCE_GATE_FAILED. Its complete six saved mathematical outputs are useful evidence; the first attempt's lost output and unknown full cost remain separate. This certificate excludes only these compiled sufficient INNER systems inside a three-bias restricted family. It does not exclude all genuinely safe bias edits or a general Q147 policy repair.
+
+One small fixed-child check is authorized by root. Five combined CPU seconds and ten entry-wall seconds are acceptance gates; the wait alarm is twelve seconds. wait4 records the actual direct child's full cost. The owner records its own full RUSAGE_SELF through the final snapshot and explicitly excludes only final small receipt output. It does not infer descendant isolation from an absolute RUSAGE_CHILDREN value.

@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.actual-base.prior-ACT-slice-identity-bridge.v1",
+  "status": "ALL_FIVE_ORIGINAL_TENSOR_PAYLOADS_BYTE_IDENTICAL",
+  "prior_ACT_slice": {
+    "bytes": 397208,
+    "sha256": "e8ccde9e74a53e82d4200d6baee49944e25581ce22185f69c9f7e946dc1f4617"
+  },
+  "new_full_base_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+  "new_full_scan_result_sha256": "691d4ef3818aa202918d5e83db43ee624b9d86e7d6336c4bf645930cb466f506",
+  "tensors": [
+    {
+      "tensor": "temperature",
+      "shape": [
+        3
+      ],
+      "dtype": "F32",
+      "payload_bytes": 12,
+      "payload_sha256": "8a31a40ecac0ceb4d87b30bd156ca7a547e8e33dc071454b765fbc777d1c34a1",
+      "same_original_base_payload": true
+    },
+    {
+      "tensor": "act_head.0.bias",
+      "shape": [
+        256
+      ],
+      "dtype": "F16",
+      "payload_bytes": 512,
+      "payload_sha256": "ec3e4da700f47022fa03293fc1a99df899abaad1cf15f7831bd823ead536541a",
+      "same_original_base_payload": true
+    },
+    {
+      "tensor": "act_head.0.weight",
+      "shape": [
+        256,
+        772
+      ],
+      "dtype": "F16",
+      "payload_bytes": 395264,
+      "payload_sha256": "1bba98a32e6d1293d702f6379722345516f219de5bc683e91d81962197c9a8aa",
+      "same_original_base_payload": true
+    },
+    {
+      "tensor": "act_head.2.bias",
+      "shape": [
+        2
+      ],
+      "dtype": "F16",
+      "payload_bytes": 4,
+      "payload_sha256": "131154880f01f03755fd53095f2796dbfb701106a2ae68b5ef32c17498195e55",
+      "same_original_base_payload": true
+    },
+    {
+      "tensor": "act_head.2.weight",
+      "shape": [
+        2,
+        256
+      ],
+      "dtype": "F16",
+      "payload_bytes": 1024,
+      "payload_sha256": "7cd93c8deb4e7344abb1f881433e97542468c1eda56ed373174470f0f49dc3ac",
+      "same_original_base_payload": true
+    }
+  ],
+  "scope": "Read-only SHA comparisons of an already saved actual head slice against the complete current base scan. Different safetensors header is allowed; every contained tensor payload is identical. No neural execution, new raw checkpoint read or inference about current adapter/quality.",
+  "self_CPU_through_snapshot": 0.043978,
+  "main_wall_through_snapshot": 0.008932836004532874
+}

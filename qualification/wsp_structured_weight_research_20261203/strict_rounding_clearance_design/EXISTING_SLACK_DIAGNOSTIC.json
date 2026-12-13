@@ -1,0 +1,278 @@
+{
+  "input_pins": {
+    "IID_000": [
+      "IID_000.COMPILED.private.hnplan",
+      "8ed5a75af55661a5cb6cd97fbb119733822d32e4e3c7e3c075d575db3a09b679"
+    ],
+    "IID_001": [
+      "IID_001.COMPILED.private.hnplan",
+      "ad7b56f7ae7d3ef8ea631e6a0a87098319841351e9a893532649907b6c5e1aa4"
+    ],
+    "model": [
+      "ORIGINAL.MODEL.json",
+      "cce6d9e9a1b9a2f17c2fbe3668fedccdaba6de3499d32bb3bd737c656efd9c1b"
+    ],
+    "reader": [
+      "q147_catalogue_reader.py",
+      "96e48772b6d9577f46c7b210891091a66b8556b74e93d27bb372848d34fedfae"
+    ],
+    "snapshot": [
+      "SOLVER_SNAPSHOT.private.json",
+      "cb1fdc08a663243ece8494ba9cd90a91aeace78e70d95a7abb3d4a39353d51ce"
+    ]
+  },
+  "main_wall_seconds": 0.021459322997543495,
+  "schema": "hepta.strict.existing-negative-slack-decomposition.v1",
+  "scope": "Exact decomposition of three stored old negative rows only. Existing parameter add and three scan dots are replayed and counted; no new candidate, QR, NN, DP, graph evaluation or full scan. Original abstentions unchanged. Final small result serialization is outside timing.",
+  "source_sha256": "67ca7abf04b19020b867a7da12d128743630f1bf4f12a6675d6cd78600cc7e44",
+  "status": "COMPLETE_EXISTING_PROPOSAL_DIAGNOSTIC",
+  "whole_process_CPU_seconds": 0.047007,
+  "work": {
+    "candidate_checkpoint_files_written": 0,
+    "exact_row_dot_products": 1323,
+    "existing_proposal_parameter_RNE_add": 294,
+    "existing_proposal_parameter_RNE_mul": 294,
+    "new_QR_or_NN_or_DP": 0,
+    "new_proposals": 0,
+    "three_scan_rows_RNE_add": 441,
+    "three_scan_rows_RNE_mul": 441,
+    "three_scan_rows_RNE_sub": 3
+  },
+  "worlds": {
+    "IID_000": {
+      "global_scan_not_rerun_here": true,
+      "old_actual_delta_squared_norm": {
+        "coefficient_hex": "4f059770519d66b169e189fe8f3b",
+        "exponent": -121
+      },
+      "old_stored_q147_words_sha256": "64e78c73c7903f148203164f152f28349cb74c1163e5385f2030b041ee4717f6",
+      "original_reported_global_scan_max_word": "3c8a000000000000",
+      "rows": [
+        {
+          "active": true,
+          "exact_solver_slack_against_raw_formula": {
+            "approximate": -4.350829710882817e-17,
+            "exact": {
+              "coefficient_hex": "-c8a587ef8248aa1c1",
+              "exponent": -122
+            }
+          },
+          "exact_solver_slack_against_upward_P": {
+            "approximate": -4.4425116064724054e-17,
+            "exact": {
+              "coefficient_hex": "-ccdfeb7666c0d35e9",
+              "exponent": -122
+            }
+          },
+          "exact_stored_slack_against_raw_formula": {
+            "approximate": -2.9466709152102934e-17,
+            "exact": {
+              "coefficient_hex": "-87e42660d5d7c45d",
+              "exponent": -118
+            }
+          },
+          "exact_stored_slack_against_upward_P": {
+            "approximate": -3.038352810799882e-17,
+            "exact": {
+              "coefficient_hex": "-1183d13cf749fdb3f",
+              "exponent": -119
+            }
+          },
+          "final_scan_rounding_error": {
+            "approximate": 6.776943106729282e-19,
+            "exact": {
+              "coefficient_hex": "3201489993f2ca17",
+              "exponent": -122
+            }
+          },
+          "memberships": [
+            {
+              "branch": "path_or_target",
+              "competitor": 2,
+              "row": 244,
+              "state": 773,
+              "witness": 1
+            }
+          ],
+          "old_complete_row_sha256": "d42a19593ed02a55e56b880e5dcea367af1baa1014f76e6fef10da55aec38004",
+          "parameter_write_change": {
+            "approximate": 1.4041587956725236e-17,
+            "exact": {
+              "coefficient_hex": "40c1618eac70e5bf1",
+              "exponent": -122
+            }
+          },
+          "replayed_final_scan_residual": {
+            "approximate": 4.5102810375396984e-17,
+            "exact": {
+              "coefficient_hex": "d",
+              "exponent": -58
+            }
+          },
+          "replayed_final_scan_residual_word": "3c8a000000000000",
+          "row": 244,
+          "upward_RHS_increment_over_raw_formula": {
+            "approximate": 9.168189558958874e-19,
+            "exact": {
+              "coefficient_hex": "874c70dc8f05285",
+              "exponent": -119
+            }
+          }
+        }
+      ]
+    },
+    "IID_001": {
+      "global_scan_not_rerun_here": true,
+      "old_actual_delta_squared_norm": {
+        "coefficient_hex": "49b3f6f1ecd172541327294042fea9",
+        "exponent": -126
+      },
+      "old_stored_q147_words_sha256": "3a1716fe3657c7dcb449df6735114ae0949f19a5beae37fc6b42c9726825e6b1",
+      "original_reported_global_scan_max_word": "3c8ca00000000000",
+      "rows": [
+        {
+          "active": true,
+          "exact_solver_slack_against_raw_formula": {
+            "approximate": -1.4881822470117862e-17,
+            "exact": {
+              "coefficient_hex": "-2250ad6daa5db805237",
+              "exponent": -129
+            }
+          },
+          "exact_solver_slack_against_upward_P": {
+            "approximate": -1.5094094848751102e-17,
+            "exact": {
+              "coefficient_hex": "-22cdfb1f90525240a37",
+              "exponent": -129
+            }
+          },
+          "exact_stored_slack_against_raw_formula": {
+            "approximate": -4.727549078183072e-17,
+            "exact": {
+              "coefficient_hex": "-6d02862e1d8fabff",
+              "exponent": -117
+            }
+          },
+          "exact_stored_slack_against_upward_P": {
+            "approximate": -4.748776316046396e-17,
+            "exact": {
+              "coefficient_hex": "-daffa7c007088c75",
+              "exponent": -118
+            }
+          },
+          "final_scan_rounding_error": {
+            "approximate": -2.951030516913453e-18,
+            "exact": {
+              "coefficient_hex": "-6cdfb1f90525240a37",
+              "exponent": -129
+            }
+          },
+          "memberships": [
+            {
+              "branch": "ordinary_safe_witness",
+              "competitor": 3,
+              "row": 24,
+              "state": 81,
+              "witness": 1
+            }
+          ],
+          "old_complete_row_sha256": "1c06c677304fa556622466e92c86f666ff535806e2323f3e68aa23def46982f2",
+          "parameter_write_change": {
+            "approximate": -3.2393668311712856e-17,
+            "exact": {
+              "coefficient_hex": "-4ab1d8c07331f3f9dc9",
+              "exponent": -129
+            }
+          },
+          "replayed_final_scan_residual": {
+            "approximate": 1.214306433183765e-17,
+            "exact": {
+              "coefficient_hex": "7",
+              "exponent": -59
+            }
+          },
+          "replayed_final_scan_residual_word": "3c6c000000000000",
+          "row": 24,
+          "upward_RHS_increment_over_raw_formula": {
+            "approximate": 2.1227237863324045e-19,
+            "exact": {
+              "coefficient_hex": "fa9b63cbe93477",
+              "exponent": -118
+            }
+          }
+        },
+        {
+          "active": true,
+          "exact_solver_slack_against_raw_formula": {
+            "approximate": -5.1615341642620025e-17,
+            "exact": {
+              "coefficient_hex": "-3b8228f3332c6677",
+              "exponent": -116
+            }
+          },
+          "exact_solver_slack_against_upward_P": {
+            "approximate": -5.1797709758091974e-17,
+            "exact": {
+              "coefficient_hex": "-3bb7fc4b934ce79d",
+              "exponent": -116
+            }
+          },
+          "exact_stored_slack_against_raw_formula": {
+            "approximate": -7.140231529017859e-17,
+            "exact": {
+              "coefficient_hex": "-29291f3446c8159",
+              "exponent": -111
+            }
+          },
+          "exact_stored_slack_against_upward_P": {
+            "approximate": -7.158468340565053e-17,
+            "exact": {
+              "coefficient_hex": "-294408e076d85623",
+              "exponent": -115
+            }
+          },
+          "final_scan_rounding_error": {
+            "approximate": -2.14125025825587e-18,
+            "exact": {
+              "coefficient_hex": "-277fc4b934ce79d",
+              "exponent": -116
+            }
+          },
+          "memberships": [
+            {
+              "branch": "ordinary_safe_witness",
+              "competitor": 2,
+              "row": 134,
+              "state": 400,
+              "witness": 1
+            }
+          ],
+          "old_complete_row_sha256": "42b2ebdb477fe6312de6578fede54234663a42ae090bd34451c81fccb9e0f45b",
+          "parameter_write_change": {
+            "approximate": -1.9786973647558563e-17,
+            "exact": {
+              "coefficient_hex": "-16d015755a63c4a9",
+              "exponent": -116
+            }
+          },
+          "replayed_final_scan_residual": {
+            "approximate": 4.96564594998361e-17,
+            "exact": {
+              "coefficient_hex": "e5",
+              "exponent": -62
+            }
+          },
+          "replayed_final_scan_residual_word": "3c8ca00000000000",
+          "row": 134,
+          "upward_RHS_increment_over_raw_formula": {
+            "approximate": 1.8236811547194686e-19,
+            "exact": {
+              "coefficient_hex": "1ae9ac30104093",
+              "exponent": -115
+            }
+          }
+        }
+      ]
+    }
+  }
+}

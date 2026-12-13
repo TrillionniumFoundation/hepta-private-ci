@@ -1,0 +1,22 @@
+--- seed65017/validate_fullphase.py (frozen v1)
++++ seed65017/v2/validate_fullphase.py
+@@ -298,7 +298,9 @@
+                 output["scope"] = "valid registered budget refusal; no accuracy or speed claim"
+             else:
+                 audit.check("training.allowed_by_original_budget", budget_pass)
+-                audit.check("training.original_arm_order", result["arm_order"] == list(ARMS))
++                shift = (3*(65003, 65017, 65029).index(SEED)) % len(ARMS)
++                expected_order = list(ARMS[shift:]+ARMS[:shift])
++                audit.check("training.original_arm_order", result["arm_order"] == expected_order)
+                 rows = result["rows"]
+                 row_arms = [r["arm"] for r in rows]
+                 failed_arms = [f["arm"] for f in result["failures"] if "arm" in f]
+@@ -311,7 +313,7 @@
+                 initial_parameters = {}
+                 for row in rows:
+                     arm = row["arm"]
+-                    audit.check(arm + ".registered_identity", arm in ARMS and row["seed"] == SEED and row["status"] == "complete" and row["order_index"] == list(ARMS).index(arm))
++                    audit.check(arm + ".registered_identity", arm in ARMS and row["seed"] == SEED and row["status"] == "complete" and row["order_index"] == expected_order.index(arm))
+                     audit.check(arm + ".parameter_count", row["parameter_count"] == (2230 if arm == "tanh_full_bias" else 2194))
+                     audit.check(arm + ".same_original_batch_draws", row["batch_indices_sha256"] == batch_sha)
+                     verify_step_timing(audit, row)

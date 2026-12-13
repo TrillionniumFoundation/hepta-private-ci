@@ -1,0 +1,99 @@
+{
+  "schema": "hepta.fit53-reference-core-build.v1",
+  "status": "PASS",
+  "commands": [
+    {
+      "label": "fmt",
+      "command": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "fmt",
+        "--all"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.26431664201663807,
+      "children_cpu_seconds": 0.070157,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "nextest",
+      "command": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "nextest",
+        "run",
+        "--locked",
+        "--offline",
+        "--all-targets",
+        "--test-threads",
+        "1",
+        "--retries",
+        "0",
+        "--no-fail-fast",
+        "--success-output",
+        "immediate"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 12.934030312986579,
+      "children_cpu_seconds": 10.228017,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "07597142ea9eccbeddd12d74dd94647e4005e77cd41e26b1d6eadd2ff9eb95b2"
+    },
+    {
+      "label": "clippy",
+      "command": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 4.621510821976699,
+      "children_cpu_seconds": 4.378752,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "52f467e5d545188099ce86563418a447bc73ae2d569073d2c02b82764f41de6a"
+    },
+    {
+      "label": "release",
+      "command": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "build",
+        "--locked",
+        "--offline",
+        "--release"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 16.59147684503114,
+      "children_cpu_seconds": 15.922932,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "546e71455834e09538d68c3dbc093bdd0104d9f11be97efdab1f2efe58934a15"
+    }
+  ],
+  "new_scientific_candidates": 0,
+  "gpu_used": false,
+  "compiled_full_runtime": false,
+  "mem_available_before": 9144049664,
+  "hostname": "qian-qi-ROG-Flow-Z13-GZ302EA-GZ302EA",
+  "archive_sha256": "302934b3ab5a0561f8ded81d0a561a84c7badc5b4b431d6588bab59f99051fc7",
+  "compiled_source_manifest_sha256": "a293d5aca43aaeebfff5991d7986743d8b967d3bf062219042d6ea71dacb8f58",
+  "binary": {
+    "path": "/home/qian-qi/work/wsp-fit53-fixed-reference-20261204-v1/target/release/fit53-fixed-reference-native-reader",
+    "bytes": 911320,
+    "sha256": "136cff88894084be49d93dbe04dfc296f7c86a5f8ad5fdd5a67f862793b44adf"
+  },
+  "source_unchanged_during_build": true,
+  "wall_seconds": 34.4527015669737,
+  "self_cpu_seconds": 0.084890888,
+  "children_rusage": {
+    "user": 27.618712,
+    "system": 2.981146,
+    "maxrss_kib": 316852
+  }
+}

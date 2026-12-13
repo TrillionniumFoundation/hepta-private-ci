@@ -1,0 +1,338 @@
+{
+  "schema": "hepta.hcsn.hx-margin-map.scientific-summary.v2",
+  "status": "first_qualification_passed_and_independently_audited",
+  "scope": {
+    "input_coordinates": [
+      "C",
+      "zeta",
+      "z_alpha"
+    ],
+    "output_coordinates": [
+      "P",
+      "alpha",
+      "b",
+      "R"
+    ],
+    "fixed": [
+      "r",
+      "delta",
+      "sigma",
+      "maturity",
+      "tax",
+      "liquidity",
+      "epsilon"
+    ],
+    "full_physical_parameter_jacobian": false,
+    "candidate_autodiff": false,
+    "candidate_finite_differences": false,
+    "training_or_remote_compute": false,
+    "historical_seven_case_labels_changed": false,
+    "different_family_from_v1": true,
+    "chi": "sqrt(1+n_C^2)/1024",
+    "alpha_multiplier": "1023/1024",
+    "actual_existing_float64_reference_entry_checked": true,
+    "native_gpu_float32_or_network_integration_checked": false
+  },
+  "main_and_pressure_results": {
+    "main_cases": 45,
+    "main_passed": 45,
+    "main_admitted": 45,
+    "pressure_cases": 4,
+    "pressure_diagnostics_passed": 4,
+    "supplemental_admitted_pressure_points_fully_checked": 1,
+    "expected_pressure_rejections": 3,
+    "scalar_checks": 4721,
+    "scalar_checks_passed": 4721,
+    "maxima": {
+      "materialization_relative": {
+        "case": "alpha_rounds_to_one",
+        "name": "materialization_relative",
+        "output": "R",
+        "value": 2.3025008659931918e-11,
+        "threshold": "1e-8"
+      },
+      "materialization_error_bound_excess": {
+        "case": "base/central",
+        "name": "materialization_error_bound_excess",
+        "output": "N",
+        "value": 0.0,
+        "threshold": "1e-60"
+      },
+      "existing_float64_entry_relative": {
+        "case": "base/cancellation_scale",
+        "name": "existing_float64_entry_relative",
+        "output": "b",
+        "value": 1.4456706985091277e-12,
+        "threshold": "1e-8"
+      },
+      "oracle_64_96_scaled": {
+        "case": "high_diffusion/small_coupon",
+        "name": "oracle_64_96_scaled",
+        "derivative": "zeta",
+        "output": "alpha",
+        "value": 1.593086305943821e-58,
+        "threshold": "1e-35"
+      },
+      "oracle_imaginary_scaled": {
+        "case": "short_high_tax/large_coupon",
+        "name": "oracle_imaginary_scaled",
+        "derivative": "C",
+        "output": "b",
+        "value": 3.0986025891440556e-79,
+        "threshold": "1e-35"
+      },
+      "value_relative": {
+        "case": "base/cancellation_scale",
+        "name": "value_relative",
+        "output": "b",
+        "value": 1.510205273707175e-12,
+        "threshold": "5e-10"
+      },
+      "jacobian_scaled": {
+        "case": "base/cancellation_scale",
+        "name": "jacobian_scaled",
+        "output": "b",
+        "input": "C",
+        "value": 1.5102499926488636e-12,
+        "threshold": "2e-9"
+      },
+      "jacobian_relative_meaningful": {
+        "case": "short_high_tax/small_coupon",
+        "name": "jacobian_relative_meaningful",
+        "output": "R",
+        "input": "zeta",
+        "reference_scaled_signal": 1.3037543297345686e-07,
+        "value": 4.032686746917198e-09,
+        "threshold": "2e-7"
+      },
+      "homogeneity_scaled": {
+        "case": "short_high_tax/central",
+        "name": "homogeneity_scaled",
+        "output": "R",
+        "value": 3.9520241992640613e-16,
+        "threshold": "5e-12"
+      },
+      "jvp_scaled": {
+        "case": "base/cancellation_scale",
+        "name": "jvp_scaled",
+        "direction": 0,
+        "output": "b",
+        "value": 5.034280427514101e-13,
+        "threshold": "2e-9"
+      }
+    },
+    "main_failures": [],
+    "pressure_failures": [],
+    "finite_envelope": {
+      "scope": "45 main points plus the declared admitted supplemental pressure point; no whole-domain conditioning proof.",
+      "n_C_range": [
+        -0.7189542865013415,
+        0.5249681214344228
+      ],
+      "n_C_signs": [
+        "negative",
+        "positive"
+      ],
+      "safety_ratio_ranges": {
+        "R_over_M_h": [
+          9.801318313109108e-10,
+          0.9986883005772865
+        ],
+        "M_h_over_min_limit": [
+          0.5343853239781787,
+          0.9999999863491114
+        ],
+        "R_over_min_limit": [
+          5.827615706206681e-10,
+          0.9986882228715851
+        ],
+        "alpha_over_beta": [
+          1.8822103506756948e-12,
+          0.9934309628491385
+        ],
+        "R_over_beta_M_h": [
+          9.810899269426909e-10,
+          0.9996645354752115
+        ],
+        "N_over_C_chi": [
+          1.0,
+          51199998236.00566
+        ]
+      },
+      "scaled_jacobian_row_sum_ranges": {
+        "P": [
+          1.0,
+          1.0
+        ],
+        "alpha": [
+          6.600595549719665e-27,
+          2.9996645416098415
+        ],
+        "b": [
+          1.0,
+          2.279824665750554
+        ],
+        "R": [
+          1.0,
+          1.9999999976318157
+        ]
+      },
+      "float64_intermediate_equalities_or_reversals": [
+        {
+          "case": "alpha_rounds_to_one",
+          "strict_comparisons": [
+            true,
+            false,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "separately_materialized_financial_parameters": {
+        "observed_cases": 46,
+        "mandatory_materialization_gate": true,
+        "nonpositive_numerators": [],
+        "final_domain_failures": [],
+        "max_relative_difference_from_latent": {
+          "N": {
+            "case": "alpha_rounds_to_one",
+            "value": 2.302496801326071e-11
+          },
+          "b": {
+            "case": "alpha_rounds_to_one",
+            "value": 2.302420681046009e-11
+          },
+          "R": {
+            "case": "alpha_rounds_to_one",
+            "value": 2.3025008659931918e-11
+          }
+        },
+        "minimum_proof_condition_slacks": {
+          "numerator_positive": {
+            "case": "base/small_flow",
+            "value": "0.99999999956672124145284202201921781729123314491432942564394748397775397373263288"
+          },
+          "alpha_positive": {
+            "case": "base/cancellation_scale",
+            "value": "0.99999999999909597042710098027058771032332644822178362058807963791016186531501622"
+          },
+          "alpha_below_one": {
+            "case": "base/cancellation_scale",
+            "value": "0.00097656249909685326848076446954221451246382473719203502109909138876522286841952255"
+          },
+          "harmonic_recovery_domain": {
+            "case": "base/small_flow",
+            "value": "0.0009765620659964043501570829488272176942169712404925120379732392204919475307670401"
+          }
+        },
+        "max_parameter_relative_errors_and_amplification": {
+          "e_P": {
+            "case": "base/small_flow",
+            "value": "0.00000000000042271098394844680778612895874026034642504446278639269855828880611450450790544563"
+          },
+          "e_alpha": {
+            "case": "base/cancellation_scale",
+            "value": "0.00000000000090402957289901972941228967667355177821637941192036208983813468498378182991331894"
+          },
+          "kappa_N": {
+            "case": "alpha_rounds_to_one",
+            "value": "598.75530074607642544464726253051386393945492704425238207613670937331189333985794"
+          }
+        }
+      },
+      "existing_float64_entry": {
+        "actual_invocations": 46,
+        "completed_invocations": 46,
+        "exceptions": [],
+        "strict_domain_failures": [],
+        "maximum_relative_errors": {
+          "b": {
+            "case": "base/cancellation_scale",
+            "value": 1.4456706985091277e-12
+          },
+          "R": {
+            "case": "alpha_rounds_to_one",
+            "value": 8.673489604841012e-13
+          }
+        }
+      }
+    }
+  },
+  "family_displacement_from_v1": {
+    "P": {
+      "min_ratio": {
+        "case": "base/small_coupon",
+        "value": "1.0000000000195312506733945211132857188092644938071150605412179716987915474115090"
+      },
+      "max_ratio": {
+        "case": "long_zero_tax_liquidity/cancellation_scale",
+        "value": "2315568287.3278902535978392687064145584184060082601811285425331789789216154159364"
+      },
+      "max_absolute_relative_displacement": {
+        "case": "long_zero_tax_liquidity/cancellation_scale",
+        "value": "2315568286.3278902535978392687064145584184060082601811285425331789789216154159365"
+      }
+    },
+    "alpha": {
+      "min_ratio": {
+        "case": "short_high_tax/cancellation_scale",
+        "value": "0.95930818092989082932706929359342511366815701874143903432638233714752160501408774"
+      },
+      "max_ratio": {
+        "case": "long_zero_tax_liquidity/cancellation_scale",
+        "value": "2296518207.3223112378167469615116356565511259179675627108396314467664815345491810"
+      },
+      "max_absolute_relative_displacement": {
+        "case": "long_zero_tax_liquidity/cancellation_scale",
+        "value": "2296518206.3223112378167469615116356565511259179675627108396314467664815345491810"
+      }
+    },
+    "b": {
+      "min_ratio": {
+        "case": "base/small_coupon",
+        "value": "1.0000000000195410737321452646511787379193914249940381708622528486930299264183441"
+      },
+      "max_ratio": {
+        "case": "short_high_tax/cancellation_scale",
+        "value": "3597156508.2796976847332736487319430586152944691520232309240234459948692406606974"
+      },
+      "max_absolute_relative_displacement": {
+        "case": "short_high_tax/cancellation_scale",
+        "value": "3597156507.2796976847332736487319430586152944691520232309240234459948692406606974"
+      }
+    },
+    "R": {
+      "min_ratio": {
+        "case": "high_diffusion/small_coupon",
+        "value": "0.99902343750000365689158474903305759303511441462733236742660791939095543342598230"
+      },
+      "max_ratio": {
+        "case": "short_high_tax/cancellation_scale",
+        "value": "3450781666.4779145655951634114410364583345518954763609303232206447197095890992011"
+      },
+      "max_absolute_relative_displacement": {
+        "case": "short_high_tax/cancellation_scale",
+        "value": "3450781665.4779145655951634114410364583345518954763609303232206447197095890992011"
+      }
+    }
+  },
+  "prior_v1_materialization_relative_error": 0.07910552990136639,
+  "qualifier_wall_seconds": 5.613770511999974,
+  "whole_process_wall_seconds": 6.436207192000438,
+  "source_manifest_sha256": "c198361bbb306057cbf88fc46344cc7dbe341cbca9d23f4b7a7413d697949437",
+  "result_sha256": "c291577f3351a1fb347ae79058287fa98979daed1e726af0344a74c1cff7cf21",
+  "post_execution_audit_sha256": "1afa03de61a8c49e969f4e88229c7c0f2b1bcca88f5b121f3228135e98f372a8",
+  "family_comparison_sha256": "bbce18394aac98f8bc60e1455ed6e6b68cf5005f14990625306d2dcfa44f8623",
+  "v1_frozen_sources_and_result_preserved_before_and_after": true,
+  "material_limits": [
+    "The outputs belong to a different sufficient family from v1; same-coordinate shifts can be billions-fold in old cancellation cases.",
+    "The differentiated coordinates are C, zeta and z_alpha only; financial shape and epsilon are fixed.",
+    "Numerical results cover 45 main points plus one predeclared admitted pressure point; three pressure points are explicitly rejected.",
+    "The actual existing entry checked here is the pinned scalar float64 reference, not a separate native, GPU, float32 or network implementation.",
+    "No trained-model quality, full-network BP replacement, inverse-conditioning guarantee or training/inference speed advantage is established."
+  ],
+  "remote_compute_used": false,
+  "model_fitting_used": false,
+  "local_qualification_terminal_exit_code": 0
+}

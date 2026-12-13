@@ -1,0 +1,76 @@
+{
+  "schema": "hepta.frozen-price-class-reachability.independent-static-peer.v1",
+  "status": "PASS_STATIC_MATHEMATICS_SOURCE_AND_PREEXECUTION_OWNER_V2",
+  "reviewer": "wsp_literature",
+  "scientific_function_calls": 0,
+  "model_forward_calls": 0,
+  "new_parameter_fits": 0,
+  "reachable_classes_numerically_computed_by_peer": false,
+  "reviewed": {
+    "method_original": {
+      "bytes": 5219,
+      "sha256": "9708cfb68485d2039058c4b60e10201458928f986dd1b34b3ed41ff9d2f9c088"
+    },
+    "science_original": {
+      "bytes": 16632,
+      "sha256": "9fa5389f221caa0aff7a88e742ef2661686e82b244453fea35ce5f615338037f"
+    },
+    "protocol_original": {
+      "bytes": 3416,
+      "sha256": "3e11bbc1fd86ab298efe768699640cd8efce51a19373f13a1a02390c1d96cbf1"
+    },
+    "storage_fix": {
+      "bytes": 6450,
+      "sha256": "43d1e5fd5f279d2b90974f586f18704e6e809ca63eb62c190e15e9cdeb863fa9"
+    },
+    "science_final": {
+      "bytes": 17969,
+      "sha256": "d0f03d2da4c1f6864e649102d8c9855e3af8cdf5875ae68f86ddd48c8cb64af8"
+    },
+    "protocol_final": {
+      "bytes": 3853,
+      "sha256": "21a47e727f7be1487e108a6fd966c1ce71d538582aeb3ef3e61c75cb3e9b1953"
+    },
+    "actual_v3_source": {
+      "bytes": 10137,
+      "sha256": "623e2e871644d6f68efaba91e331150da0a453b557155aec4665b21b28dd0a96"
+    },
+    "actual_dispatch_source": {
+      "bytes": 16582,
+      "sha256": "e4a83db996d36c5079691c6dc273de8097f58264f8b1b6c7f1361f49fa421bf1"
+    }
+  },
+  "confirmed": [
+    "For alpha>=0, every score difference z_j-z_k is maximized simultaneously by input vertex e_j. Hence c_j+alpha>=max_{k!=j}c_k is necessary and sufficient for possible maximizer including ties; it is not a unique-first-index criterion.",
+    "With actual positive denominators 1-mu_j+mu_k verified in producer, alpha_min=max(0,max_k(pi_k-pi_j)/(1-mu_j+mu_k)) correctly characterizes the fixed-mean/fixed-prior ideal affine family. It does not certify a newly refitted model/profile.",
+    "Actual v3 apply uses prior-weight*mean+weight*value in that operation order; v3 admission normalizes raw inputs without clipping and later normalizes nonnegative outputs. The general dispatcher selects v3.",
+    "Passing abs(RN(T-1))<=1e-5 entails T in (1/2,3/2), independent of the finite summation implementation. Each normalized raw coordinate is in [0,2]. The same argument applies to the admitted final denominator S.",
+    "Positive alpha and monotone correctly rounded basic operations justify exact RN64 endpoint envelopes L_j=f_j(0),U_j=f_j(2). Checked finite endpoint bounds 0<=L<=U<=1 justify quotient bound [0,2].",
+    "If d=L_k-U_j>0, exact normalized gap exceeds d/2. Each final division has absolute error at most 2^-52 on [0,2]; the combined 2^-50 allowance is conservative. A strictly positive d/2-2^-50 proves actual-source RN64 exclusion conditional on both source admission gates.",
+    "Every scalar mul/sub/add/div proposal is checked against exact Fraction adjacent-float midpoints with ties-to-even. The actual bounded domain avoids infinities in midpoint neighbor conversion.",
+    "Candidate/profile canonical identities, frozen adapter, prior/cap/minimizer record, ordered raw-receipt digest, unique32 row digest and target histogram are bound. The numerical replay does not reconstruct original neural probabilities.",
+    "All7 classes,42 threshold pairs,42 floating exclusion pairs,7 vertices and32 old training records are fixed; no adaptive alpha search, new NN, new fit or fresh rows.",
+    "Storage fix captures output creation/capacity/reserve allocation failure; owned flags prevent modifying pre-existing output artifacts. Allocation failure gives zero science, retained failure where possible and stdout complete-cost fallback.",
+    "The emergency18wall timer is now based on remaining ENTRY_WALL time. CPU/wall acceptance remains5/15 and occurs after all output hashes, ZIP and reserve release. A final cost-file write failure forces failure status and exit1.",
+    "The program creates no subprocess; its bounded single-process scope is explicit. It does not claim arbitrary descendant containment or a runtime deployment."
+  ],
+  "limits": [
+    "This is a complete static review of the original scientific code and the storage-only v2 diff. No function from certify.py or original model source was imported or executed by this peer.",
+    "Possible ideal affine winners and conservative non-excluded source classes are different sets and must remain separately reported.",
+    "Local scalar replay is a named CPython result and not bitwise remote-pocket execution; source-wide exclusion is conditional on the stated RN64 arithmetic/admission domain.",
+    "32 old training labels only yield a classification-count bound on those records, not a future accuracy or economic/NDU guarantee.",
+    "Failure receipts cannot guarantee survival of arbitrary power loss, hard CPU termination or complete filesystem exhaustion; no partial/failure artifact is promoted to successful certificate."
+  ],
+  "finding_history": [
+    {
+      "severity": "blocking_before_v2",
+      "issue": "Capacity checks and posix_fallocate were outside try, allowing another zero-science failure with no full cost receipt.",
+      "resolved_by": "43d1e5fd5f279d2b90974f586f18704e6e809ca63eb62c190e15e9cdeb863fa9"
+    },
+    {
+      "severity": "scope",
+      "issue": "Initial emergency timer began after setup; whole15wall acceptance was still correct.",
+      "resolved_by": "Absolute remaining18wall timer from ENTRY_WALL in v2."
+    }
+  ]
+}

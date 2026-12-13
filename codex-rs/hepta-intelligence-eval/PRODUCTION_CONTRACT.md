@@ -10,11 +10,12 @@ An evaluation can establish eligibility for a later independent selector. It
 never selects, activates, promotes or releases a candidate. Every evaluation
 decision remains `AuthorityPosture::DENY_ALL`.
 
-`ProductEvaluationRunnerV1` is the composition that derives intervals from actual
-estimator receipts and invokes signature-verified V2/V3 admission. The current
-Agentd consumer also calls the public signed V2 function directly with a supplied
-bundle; it does not require a sealed product qualification receipt. These are
-different evidence paths, as detailed below. Asserted
+Product qualification enters through `ProductEvaluationRunnerV1`, which derives
+intervals from actual estimator receipts, invokes signature-verified V2/V3
+admission and emits a sealed qualification receipt only after durable evidence
+publication. The current Agentd consumer separately calls the public signed V2
+verifier on a supplied bundle; that attested decision does not establish
+ProductRunner provenance. Asserted
 `AuthenticatedPrincipalV1` values alone are not external authentication.
 
 ## API status
@@ -22,11 +23,12 @@ different evidence paths, as detailed below. Asserted
 | Surface | Status | Permitted use |
 |---|---|---|
 | `ProductEvaluationRunnerV1::qualify_and_persist` | **Production ingress** | Builds the exact bound bundle internally, runs signed V2/V3 verification and requires durable evidence publication |
-| `evaluation_signing_payload_v2` / `longitudinal_evaluation_signing_payload_v3` | **Public signer contracts** | External signers attest exactly the runner-derived bundle/timing bytes |
-| `decide_with_signed_evidence_v2` | **Public signed-admission primitive** | Used by ProductRunner and current Agentd; verifies the supplied bundle and signatures but does not recompute its estimator inputs |
-| `decide_with_signed_longitudinal_evidence_v3` | **Crate-internal verification primitive** | Used by the product runner for signed observer/time admission |
+| `evaluation_signing_payload_v2` / `longitudinal_evaluation_signing_payload_v3` | **Public signer contracts** | External signers attest the exact runner-derived bundle/timing bytes |
+| `decide_with_signed_evidence_v2` | **Public signed-admission primitive** | Used by ProductRunner and current Agentd; verifies the submitted bundle and metric gates but neither recomputes estimator inputs nor produces a sealed qualification receipt |
+| `decide_with_signed_longitudinal_evidence_v3` | **Crate-internal verification primitive** | Used by ProductRunner and self-evolution selection preparation for signed observer/time admission; only ProductRunner emits product qualification |
 | `freeze_product_evaluation_plan_v1` | **Production plan freeze** | Freezes V2 metric roles, metric-to-estimator mapping and candidate/baseline temporal plan identities before holdout release |
 | `FencedFinalHoldoutOwnerV1` + `FinalHoldoutCasStoreV1` | **Production-required when multiple writers/hosts can contend** | Linearizable CAS, monotonic writer fencing and accepted-or-unknown reconciliation |
+| `BudgetedFinalHoldoutCasStoreV1` + `FinalHoldoutRiskPolicyV1` | **Optional cumulative family-risk profile** | Enforces one immutable campaign budget through the existing CAS journal; all protected consumers must use this wrapper |
 | `DurableFinalHoldoutJournalV1` | Single-host/cooperative-owner only | Local file durability when the host can guarantee exclusive namespace ownership |
 | `trusted_inprocess::decide_independently{,_v2}` | **Trusted-only** | Explicit compatibility/test feature; never external qualification ingress |
 | `trusted_inprocess::evaluate_legacy_inprocess_v1` | **Deprecated / trusted-only** | Legacy deterministic comparator; cannot be used as production qualification |
@@ -92,6 +94,38 @@ the minimum anchor independently of the journal backup, containing-directory
 durability, retention and physical storage policy. A backup must not be able to
 manufacture a newer fence or current authoritative state.
 
+## Cumulative family-risk profile
+
+`BudgetedFinalHoldoutCasStoreV1` wraps the existing authoritative CAS backend.
+`FinalHoldoutRiskPolicyV1` binds a campaign identity, a cumulative limit in
+integer parts per million, and an evaluation-protocol digest. Construct the
+underlying store and fenced owner with `policy.binding()`; changing the policy
+creates a different binding and cannot reopen the old history under new terms.
+
+The wrapper validates the original journal and sums each committed plan's
+`family_alpha_ppm` once. This is the already family-adjusted allocation, so it is
+not divided by `simultaneous_comparisons` again. Consumption must append exactly
+one plan at the current fence. Takeover may advance the fence with identical
+history. Reset, batch append, excess allocation, and same-fence no-op CAS are
+rejected before delegation to the original linearizable store.
+
+Consequently an exact-plan retry through this profile cannot call the product
+runner's `release_after_consumption` again. The earlier `manifest_digest` call
+remains subject to the provider's nonrevealing contract. A provider failure after
+committed consumption does not refund the allocation. An uncertain commit stays
+`Indeterminate`; the original owner is poisoned until authoritative recovery.
+`risk_anchor()` reports current accounting with `AuthorityPosture::DENY_ALL`.
+
+A cumulative error guarantee additionally requires each allocation to be fixed
+before its reveal and its error bound to hold conditional on all previous
+information, including partial information from failed providers. The wrapper
+accounts allocations; it cannot establish those statistical premises, prevent
+separate campaign issuance or store forks, or constrain direct access to an
+unwrapped store/provider. Deployments need one authoritative campaign binding
+and must route every protected comparison through this profile. Integer-ppm
+accounting is finite risk spending, not an implemented unbounded e-process.
+Validation replays the original history; no high-throughput bound is claimed.
+
 ## Canonical product evaluation chain
 
 `ProductEvaluationRunnerV1` is the canonical evaluation composition. It freezes
@@ -116,10 +150,33 @@ cluster independence and family error across repeated or cross-generation
 evaluations remain separate evidence obligations. This check protects the
 ProductRunner path only.
 
-## Canonical product consumer
+## Existing consumer guarantees
 
-The repository's current signed consumer is
-`codex-rs/hepta-intelligence/src/evaluated_shadow.rs::run_evaluated_shadow_v1`. It now accepts only a sealed `ProductQualificationReceiptV1`, checks its trust digest against the current host verifier, binds its dataset/objective/snapshot set and requires the same evaluator to sign the candidate bytes against that terminal receipt. It no longer re-runs low-level V2 admission. This closes the repository-controlled product qualification spine without claiming runtime activation, target-host qualification or production longitudinal efficacy.
+`codex-rs/hepta-intelligence/src/evaluated_shadow.rs::run_evaluated_shadow_v1`
+accepts a sealed `ProductQualificationReceiptV1`, checks current host trust and
+the dataset/objective/snapshot set, and requires the same evaluator to bind
+actual candidate bytes and generation to that terminal receipt. It does not
+re-run low-level V2 admission. Agentd's `cross_owner_terminal_validation.rs`
+also requires sealed qualification, current independent selection and the
+actual terminal artifact's identity, generation and digest, together with the
+existing source and publication owners.
+
+Ordinary Agentd `intelligence_evaluation.rs` instead verifies the public signed
+V2 bundle and a current-owner attestation for the actual run, context and
+selected action. `hepta-intelligence/src/plasticity_product.rs` also consumes
+signed V2 evidence. These paths authenticate their evidence but do not require
+a `ProductQualificationReceiptV1`; a nonzero receipt digest is not proof of
+sealed estimator execution, authoritative durable holdout consumption or
+qualification publication. The public self-evolution preparation wrapper
+similarly accepts a signed longitudinal bundle; a stronger consumer must bind
+its selection evidence to the sealed qualification and actual artifact.
+
+An action/proposal ID does not itself identify a qualified policy artifact.
+Migrating ordinary consumers requires an explicit evaluated subject and actual
+owner-provided artifact/execution bindings. These distinct guarantees must not
+be collapsed into one repository-wide qualification claim. None of these
+evaluation paths alone grants activation, promotion or release, or establishes
+future-calendar efficacy.
 
 ### Current Agentd consumer boundary
 

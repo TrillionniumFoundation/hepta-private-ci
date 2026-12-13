@@ -1,0 +1,6690 @@
+{
+  "passed": true,
+  "created_at_utc": "2026-12-07T00:45:19.260144+00:00",
+  "verifier_sha256": "b74264cb5caf572e8bb89debce5e641a78a863b8629e2be501befedec4478be3",
+  "candidate_seal_sha256": "55b0ae0bae26f242a84c8759f8e7e92151e3ca221189bba827e3b6db83736ac3",
+  "evaluation_sha256": "e75270e36bac828ba316861f24070f923e01d7c210f627c4a9e26538a6099152",
+  "candidate_count": 54,
+  "inference_rows": 648,
+  "raw_predictions_and_all_grid_heads_verified": true,
+  "hidden_encoder_replayed": false,
+  "max_ID_head_error": 0.0,
+  "summary": [
+    {
+      "condition": "id",
+      "arm": "hcsn",
+      "mean_mse": 2.134350180699387e-05,
+      "min_seed_mean": 3.375976121529442e-06,
+      "max_seed_mean": 5.7366382938942254e-05
+    },
+    {
+      "condition": "id",
+      "arm": "financial_polynomial",
+      "mean_mse": 9.552819639763188e-05,
+      "min_seed_mean": 2.0523851648737318e-05,
+      "max_seed_mean": 0.00015895198627893832
+    },
+    {
+      "condition": "id",
+      "arm": "generic_financial",
+      "mean_mse": 0.00042912161696708465,
+      "min_seed_mean": 0.0003159111832776336,
+      "max_seed_mean": 0.0007184521094415687
+    },
+    {
+      "condition": "id",
+      "arm": "generic_polynomial",
+      "mean_mse": 0.000715257631677413,
+      "min_seed_mean": 0.00036363286853004727,
+      "max_seed_mean": 0.0016238334380038809
+    },
+    {
+      "condition": "id",
+      "arm": "affine_financial",
+      "mean_mse": 0.00023097108490640911,
+      "min_seed_mean": 4.7170516087186086e-05,
+      "max_seed_mean": 0.00036967657688404074
+    },
+    {
+      "condition": "id",
+      "arm": "affine_polynomial",
+      "mean_mse": 0.00036612419263368315,
+      "min_seed_mean": 9.412180385651735e-05,
+      "max_seed_mean": 0.0005462443263932453
+    },
+    {
+      "condition": "id",
+      "arm": "quadratic_financial",
+      "mean_mse": 3.749056792183724e-05,
+      "min_seed_mean": 5.180290547819784e-06,
+      "max_seed_mean": 0.00014067899026256266
+    },
+    {
+      "condition": "id",
+      "arm": "quadratic_polynomial",
+      "mean_mse": 7.28130905585457e-05,
+      "min_seed_mean": 7.079885023843216e-06,
+      "max_seed_mean": 0.00026110485240677707
+    },
+    {
+      "condition": "id",
+      "arm": "tanh",
+      "mean_mse": 0.0011649654377254603,
+      "min_seed_mean": 0.0002936291287972876,
+      "max_seed_mean": 0.00169310029965594
+    },
+    {
+      "condition": "amplitude",
+      "arm": "hcsn",
+      "mean_mse": 0.00022973398391813076,
+      "min_seed_mean": 3.960629292483293e-05,
+      "max_seed_mean": 0.0007872014342495085
+    },
+    {
+      "condition": "amplitude",
+      "arm": "financial_polynomial",
+      "mean_mse": 0.0006256192936299636,
+      "min_seed_mean": 0.0001289077983508656,
+      "max_seed_mean": 0.0013472682128086394
+    },
+    {
+      "condition": "amplitude",
+      "arm": "generic_financial",
+      "mean_mse": 0.0016145266831271371,
+      "min_seed_mean": 0.0008473817103479941,
+      "max_seed_mean": 0.003454515115391184
+    },
+    {
+      "condition": "amplitude",
+      "arm": "generic_polynomial",
+      "mean_mse": 0.00208691602940048,
+      "min_seed_mean": 0.0008999381412609043,
+      "max_seed_mean": 0.004590367123605261
+    },
+    {
+      "condition": "amplitude",
+      "arm": "affine_financial",
+      "mean_mse": 0.0008183482308257426,
+      "min_seed_mean": 0.00012129707781980244,
+      "max_seed_mean": 0.0015029456057797982
+    },
+    {
+      "condition": "amplitude",
+      "arm": "affine_polynomial",
+      "mean_mse": 0.0012446294836186609,
+      "min_seed_mean": 0.000385368156604759,
+      "max_seed_mean": 0.001888756707422101
+    },
+    {
+      "condition": "amplitude",
+      "arm": "quadratic_financial",
+      "mean_mse": 0.0005645992858490411,
+      "min_seed_mean": 7.82801828886737e-05,
+      "max_seed_mean": 0.0026020273796061
+    },
+    {
+      "condition": "amplitude",
+      "arm": "quadratic_polynomial",
+      "mean_mse": 0.0005958182691384306,
+      "min_seed_mean": 9.308213582919922e-05,
+      "max_seed_mean": 0.0020729383141865993
+    },
+    {
+      "condition": "amplitude",
+      "arm": "tanh",
+      "mean_mse": 0.08143841615844556,
+      "min_seed_mean": 0.015026109125355937,
+      "max_seed_mean": 0.2005820155204341
+    },
+    {
+      "condition": "timing",
+      "arm": "hcsn",
+      "mean_mse": 1352.583429861583,
+      "min_seed_mean": 0.879792365288429,
+      "max_seed_mean": 4421.05407420228
+    },
+    {
+      "condition": "timing",
+      "arm": "financial_polynomial",
+      "mean_mse": 994.9545749780604,
+      "min_seed_mean": 32.36806122015682,
+      "max_seed_mean": 2578.9197286351873
+    },
+    {
+      "condition": "timing",
+      "arm": "generic_financial",
+      "mean_mse": 4.625259906942435,
+      "min_seed_mean": 0.9675557080231411,
+      "max_seed_mean": 16.95404477790823
+    },
+    {
+      "condition": "timing",
+      "arm": "generic_polynomial",
+      "mean_mse": 7.410422122030787,
+      "min_seed_mean": 0.5239171812012292,
+      "max_seed_mean": 33.74875501697137
+    },
+    {
+      "condition": "timing",
+      "arm": "affine_financial",
+      "mean_mse": 129.8590924136955,
+      "min_seed_mean": 32.97065746359933,
+      "max_seed_mean": 348.2534975786777
+    },
+    {
+      "condition": "timing",
+      "arm": "affine_polynomial",
+      "mean_mse": 251.3044613650657,
+      "min_seed_mean": 64.31963027713458,
+      "max_seed_mean": 666.9693433790505
+    },
+    {
+      "condition": "timing",
+      "arm": "quadratic_financial",
+      "mean_mse": 46.14061961706185,
+      "min_seed_mean": 4.1289520995630085,
+      "max_seed_mean": 135.74433067383518
+    },
+    {
+      "condition": "timing",
+      "arm": "quadratic_polynomial",
+      "mean_mse": 22.876658585237465,
+      "min_seed_mean": 6.402261727791496,
+      "max_seed_mean": 47.00119786171777
+    },
+    {
+      "condition": "timing",
+      "arm": "tanh",
+      "mean_mse": 431.0084408917805,
+      "min_seed_mean": 76.41490348908533,
+      "max_seed_mean": 999.4775092794806
+    },
+    {
+      "condition": "distractor",
+      "arm": "hcsn",
+      "mean_mse": 1.8549880563604717,
+      "min_seed_mean": 0.47357887956302724,
+      "max_seed_mean": 4.250193602731256
+    },
+    {
+      "condition": "distractor",
+      "arm": "financial_polynomial",
+      "mean_mse": 13.767433718996921,
+      "min_seed_mean": 3.7491056718141498,
+      "max_seed_mean": 24.996463478505632
+    },
+    {
+      "condition": "distractor",
+      "arm": "generic_financial",
+      "mean_mse": 0.09917042837377697,
+      "min_seed_mean": 0.004151988306224045,
+      "max_seed_mean": 0.4720023579426861
+    },
+    {
+      "condition": "distractor",
+      "arm": "generic_polynomial",
+      "mean_mse": 0.030618332489365314,
+      "min_seed_mean": 0.0032757132815434287,
+      "max_seed_mean": 0.086659240049513
+    },
+    {
+      "condition": "distractor",
+      "arm": "affine_financial",
+      "mean_mse": 4.5708794725073,
+      "min_seed_mean": 0.05094247860893425,
+      "max_seed_mean": 19.685665010052762
+    },
+    {
+      "condition": "distractor",
+      "arm": "affine_polynomial",
+      "mean_mse": 3.233977451124133,
+      "min_seed_mean": 0.045274888752865824,
+      "max_seed_mean": 16.024040285559476
+    },
+    {
+      "condition": "distractor",
+      "arm": "quadratic_financial",
+      "mean_mse": 0.4576382475014314,
+      "min_seed_mean": 0.046098090919657705,
+      "max_seed_mean": 1.865600126544308
+    },
+    {
+      "condition": "distractor",
+      "arm": "quadratic_polynomial",
+      "mean_mse": 0.28453464773753484,
+      "min_seed_mean": 0.050206695844289495,
+      "max_seed_mean": 0.9498334846778126
+    },
+    {
+      "condition": "distractor",
+      "arm": "tanh",
+      "mean_mse": 70.83948835335397,
+      "min_seed_mean": 0.46126698939891997,
+      "max_seed_mean": 401.8328021221888
+    },
+    {
+      "condition": "half_step",
+      "arm": "hcsn",
+      "mean_mse": 279.8075056453741,
+      "min_seed_mean": 6.669848320770924,
+      "max_seed_mean": 702.8040476727264
+    },
+    {
+      "condition": "half_step",
+      "arm": "financial_polynomial",
+      "mean_mse": 760.1552130683407,
+      "min_seed_mean": 44.67178119605195,
+      "max_seed_mean": 2023.6972023862268
+    },
+    {
+      "condition": "half_step",
+      "arm": "generic_financial",
+      "mean_mse": 10526.796000415372,
+      "min_seed_mean": 86.81952102398893,
+      "max_seed_mean": 49920.966872071454
+    },
+    {
+      "condition": "half_step",
+      "arm": "generic_polynomial",
+      "mean_mse": 954.0286717082286,
+      "min_seed_mean": 9.31617499429986,
+      "max_seed_mean": 3720.4693811899706
+    },
+    {
+      "condition": "half_step",
+      "arm": "affine_financial",
+      "mean_mse": 7881.159167813258,
+      "min_seed_mean": 120.4068804067551,
+      "max_seed_mean": 29687.910355808686
+    },
+    {
+      "condition": "half_step",
+      "arm": "affine_polynomial",
+      "mean_mse": 5187.424177750295,
+      "min_seed_mean": 241.18673277454963,
+      "max_seed_mean": 16563.99449850276
+    },
+    {
+      "condition": "half_step",
+      "arm": "quadratic_financial",
+      "mean_mse": 18485.793955966525,
+      "min_seed_mean": 15.200136881731321,
+      "max_seed_mean": 85652.53799191603
+    },
+    {
+      "condition": "half_step",
+      "arm": "quadratic_polynomial",
+      "mean_mse": 13624.563708462118,
+      "min_seed_mean": 14.140468716997482,
+      "max_seed_mean": 77488.06650180106
+    },
+    {
+      "condition": "half_step",
+      "arm": "tanh",
+      "mean_mse": 29.034199230532874,
+      "min_seed_mean": 0.6227598542450419,
+      "max_seed_mean": 156.31282914017874
+    },
+    {
+      "condition": "quarter_step",
+      "arm": "hcsn",
+      "mean_mse": 641.0064402485301,
+      "min_seed_mean": 19.114706815022842,
+      "max_seed_mean": 1659.27242104322
+    },
+    {
+      "condition": "quarter_step",
+      "arm": "financial_polynomial",
+      "mean_mse": 1762.4882714948433,
+      "min_seed_mean": 108.52314014621575,
+      "max_seed_mean": 4576.157773782465
+    },
+    {
+      "condition": "quarter_step",
+      "arm": "generic_financial",
+      "mean_mse": 23975.117606051546,
+      "min_seed_mean": 197.72948577348154,
+      "max_seed_mean": 113724.49381733968
+    },
+    {
+      "condition": "quarter_step",
+      "arm": "generic_polynomial",
+      "mean_mse": 2160.164824030126,
+      "min_seed_mean": 21.365699709488005,
+      "max_seed_mean": 8428.032640002764
+    },
+    {
+      "condition": "quarter_step",
+      "arm": "affine_financial",
+      "mean_mse": 17824.03208939149,
+      "min_seed_mean": 279.5687397795439,
+      "max_seed_mean": 66786.49442069017
+    },
+    {
+      "condition": "quarter_step",
+      "arm": "affine_polynomial",
+      "mean_mse": 11696.059728903501,
+      "min_seed_mean": 546.7743925639884,
+      "max_seed_mean": 37304.8356022956
+    },
+    {
+      "condition": "quarter_step",
+      "arm": "quadratic_financial",
+      "mean_mse": 42409.20308916631,
+      "min_seed_mean": 36.277612804286434,
+      "max_seed_mean": 196299.3841003396
+    },
+    {
+      "condition": "quarter_step",
+      "arm": "quadratic_polynomial",
+      "mean_mse": 31295.009683935063,
+      "min_seed_mean": 25.299961933822907,
+      "max_seed_mean": 178207.1514553665
+    },
+    {
+      "condition": "quarter_step",
+      "arm": "tanh",
+      "mean_mse": 65.08694911203543,
+      "min_seed_mean": 1.363591618786282,
+      "max_seed_mean": 351.323450616897
+    }
+  ],
+  "paired_summary": [
+    {
+      "condition": "id",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -7.418469459063801e-05,
+      "hcsn_winning_initializations_out_of_6": 6,
+      "min_seed_mean_gap": -0.0001352399571666625,
+      "max_seed_mean_gap": -1.7147875527207872e-05
+    },
+    {
+      "condition": "id",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -0.0004077781151600908,
+      "hcsn_winning_initializations_out_of_6": 6,
+      "min_seed_mean_gap": -0.0006610857265026263,
+      "max_seed_mean_gap": -0.00027826942120105335
+    },
+    {
+      "condition": "id",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -0.0006939141298704191,
+      "hcsn_winning_initializations_out_of_6": 6,
+      "min_seed_mean_gap": -0.00160581307472753,
+      "max_seed_mean_gap": -0.000325991106453467
+    },
+    {
+      "condition": "id",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -0.0002096275830994153,
+      "hcsn_winning_initializations_out_of_6": 6,
+      "min_seed_mean_gap": -0.0003516562136076897,
+      "max_seed_mean_gap": -4.379453996565664e-05
+    },
+    {
+      "condition": "id",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -0.00034478069082668935,
+      "hcsn_winning_initializations_out_of_6": 6,
+      "min_seed_mean_gap": -0.0005282239631168944,
+      "max_seed_mean_gap": -9.07458277349879e-05
+    },
+    {
+      "condition": "id",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -1.614706611484337e-05,
+      "hcsn_winning_initializations_out_of_6": 5,
+      "min_seed_mean_gap": -8.331260732362041e-05,
+      "max_seed_mean_gap": 1.6022271271583623e-05
+    },
+    {
+      "condition": "id",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -5.146958875155183e-05,
+      "hcsn_winning_initializations_out_of_6": 5,
+      "min_seed_mean_gap": -0.0002037384694678348,
+      "max_seed_mean_gap": 1.2146557824903165e-05
+    },
+    {
+      "condition": "id",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -0.0011436219359184663,
+      "hcsn_winning_initializations_out_of_6": 6,
+      "min_seed_mean_gap": -0.0016357339167169978,
+      "max_seed_mean_gap": -0.00025598736672070735
+    },
+    {
+      "condition": "amplitude",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -0.0003958853097118327,
+      "hcsn_winning_initializations_out_of_6": 6,
+      "min_seed_mean_gap": -0.0011676968727164921,
+      "max_seed_mean_gap": -8.930150542603268e-05
+    },
+    {
+      "condition": "amplitude",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -0.0013847926992090062,
+      "hcsn_winning_initializations_out_of_6": 6,
+      "min_seed_mean_gap": -0.0026673136811416758,
+      "max_seed_mean_gap": -0.0007804169120946601
+    },
+    {
+      "condition": "amplitude",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -0.00185718204548235,
+      "hcsn_winning_initializations_out_of_6": 6,
+      "min_seed_mean_gap": -0.004410795783513114,
+      "max_seed_mean_gap": -0.0007863656878777885
+    },
+    {
+      "condition": "amplitude",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -0.000588614246907612,
+      "hcsn_winning_initializations_out_of_6": 6,
+      "min_seed_mean_gap": -0.0014359808075264642,
+      "max_seed_mean_gap": -8.16907848949695e-05
+    },
+    {
+      "condition": "amplitude",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -0.0010148954997005301,
+      "hcsn_winning_initializations_out_of_6": 6,
+      "min_seed_mean_gap": -0.0017091853673299536,
+      "max_seed_mean_gap": -0.000345761863679926
+    },
+    {
+      "condition": "amplitude",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -0.0003348653019309104,
+      "hcsn_winning_initializations_out_of_6": 5,
+      "min_seed_mean_gap": -0.0018148259453565916,
+      "max_seed_mean_gap": 9.890310740063512e-05
+    },
+    {
+      "condition": "amplitude",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -0.0003660842852202998,
+      "hcsn_winning_initializations_out_of_6": 6,
+      "min_seed_mean_gap": -0.0012857368799370906,
+      "max_seed_mean_gap": -1.2301180760796755e-05
+    },
+    {
+      "condition": "amplitude",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -0.08120868217452742,
+      "hcsn_winning_initializations_out_of_6": 6,
+      "min_seed_mean_gap": -0.20051505072218073,
+      "max_seed_mean_gap": -0.014980699817961424
+    },
+    {
+      "condition": "timing",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": 357.62885488352276,
+      "hcsn_winning_initializations_out_of_6": 2,
+      "min_seed_mean_gap": -1624.914302702006,
+      "max_seed_mean_gap": 3154.9774918031017
+    },
+    {
+      "condition": "timing",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": 1347.9581699546409,
+      "hcsn_winning_initializations_out_of_6": 1,
+      "min_seed_mean_gap": -0.08776334273471209,
+      "max_seed_mean_gap": 4404.100029424372
+    },
+    {
+      "condition": "timing",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 1345.1730077395523,
+      "hcsn_winning_initializations_out_of_6": 1,
+      "min_seed_mean_gap": -0.3482001183553942,
+      "max_seed_mean_gap": 4415.157435498701
+    },
+    {
+      "condition": "timing",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": 1222.7243374478878,
+      "hcsn_winning_initializations_out_of_6": 1,
+      "min_seed_mean_gap": -46.5791048235977,
+      "max_seed_mean_gap": 4154.961493488792
+    },
+    {
+      "condition": "timing",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": 1101.2789684965173,
+      "hcsn_winning_initializations_out_of_6": 2,
+      "min_seed_mean_gap": -282.12670610797426,
+      "max_seed_mean_gap": 3754.0847308232296
+    },
+    {
+      "condition": "timing",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": 1306.4428102445215,
+      "hcsn_winning_initializations_out_of_6": 1,
+      "min_seed_mean_gap": -18.32357516074407,
+      "max_seed_mean_gap": 4349.623148616243
+    },
+    {
+      "condition": "timing",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": 1329.7067712763455,
+      "hcsn_winning_initializations_out_of_6": 1,
+      "min_seed_mean_gap": -22.32643401635699,
+      "max_seed_mean_gap": 4411.259069258845
+    },
+    {
+      "condition": "timing",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 921.5749889698027,
+      "hcsn_winning_initializations_out_of_6": 1,
+      "min_seed_mean_gap": -549.957722980195,
+      "max_seed_mean_gap": 3421.5765649227997
+    },
+    {
+      "condition": "distractor",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -11.912445662636449,
+      "hcsn_winning_initializations_out_of_6": 6,
+      "min_seed_mean_gap": -24.28574455366327,
+      "max_seed_mean_gap": -0.1636834056564207
+    },
+    {
+      "condition": "distractor",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": 1.7558176279866944,
+      "hcsn_winning_initializations_out_of_6": 0,
+      "min_seed_mean_gap": 0.45525007766548686,
+      "max_seed_mean_gap": 4.224633870674599
+    },
+    {
+      "condition": "distractor",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 1.824369723871106,
+      "hcsn_winning_initializations_out_of_6": 0,
+      "min_seed_mean_gap": 0.46069491127727424,
+      "max_seed_mean_gap": 4.163534362681744
+    },
+    {
+      "condition": "distractor",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -2.715891416146828,
+      "hcsn_winning_initializations_out_of_6": 3,
+      "min_seed_mean_gap": -18.974946085210405,
+      "max_seed_mean_gap": 2.849892860899391
+    },
+    {
+      "condition": "distractor",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -1.3789893947636618,
+      "hcsn_winning_initializations_out_of_6": 1,
+      "min_seed_mean_gap": -15.313321360717119,
+      "max_seed_mean_gap": 2.894064129618653
+    },
+    {
+      "condition": "distractor",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": 1.3973498088590397,
+      "hcsn_winning_initializations_out_of_6": 1,
+      "min_seed_mean_gap": -1.1548812017019499,
+      "max_seed_mean_gap": 4.148999349505462
+    },
+    {
+      "condition": "distractor",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": 1.5704534086229363,
+      "hcsn_winning_initializations_out_of_6": 1,
+      "min_seed_mean_gap": -0.23911455983545432,
+      "max_seed_mean_gap": 3.9423742253051453
+    },
+    {
+      "condition": "distractor",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -68.9845002969935,
+      "hcsn_winning_initializations_out_of_6": 5,
+      "min_seed_mean_gap": -397.58260851945755,
+      "max_seed_mean_gap": 0.012311890164107248
+    },
+    {
+      "condition": "half_step",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -480.3477074229666,
+      "hcsn_winning_initializations_out_of_6": 3,
+      "min_seed_mean_gap": -1910.2144917059231,
+      "max_seed_mean_gap": 335.48330096769024
+    },
+    {
+      "condition": "half_step",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -10246.988494769997,
+      "hcsn_winning_initializations_out_of_6": 6,
+      "min_seed_mean_gap": -49218.16282439873,
+      "max_seed_mean_gap": -41.22976956436078
+    },
+    {
+      "condition": "half_step",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -674.2211660628544,
+      "hcsn_winning_initializations_out_of_6": 4,
+      "min_seed_mean_gap": -3017.665333517244,
+      "max_seed_mean_gap": 534.9509118782566
+    },
+    {
+      "condition": "half_step",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -7601.3516621678855,
+      "hcsn_winning_initializations_out_of_6": 5,
+      "min_seed_mean_gap": -29647.167939635372,
+      "max_seed_mean_gap": 533.8878705902666
+    },
+    {
+      "condition": "half_step",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -4907.616672104922,
+      "hcsn_winning_initializations_out_of_6": 6,
+      "min_seed_mean_gap": -16523.252082329447,
+      "max_seed_mean_gap": -93.73513968773051
+    },
+    {
+      "condition": "half_step",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -18205.986450321154,
+      "hcsn_winning_initializations_out_of_6": 6,
+      "min_seed_mean_gap": -85611.79557574273,
+      "max_seed_mean_gap": -8.530288560960397
+    },
+    {
+      "condition": "half_step",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -13344.756202816743,
+      "hcsn_winning_initializations_out_of_6": 5,
+      "min_seed_mean_gap": -76785.26245412833,
+      "max_seed_mean_gap": 473.22824820941935
+    },
+    {
+      "condition": "half_step",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 250.77330641484116,
+      "hcsn_winning_initializations_out_of_6": 2,
+      "min_seed_mean_gap": -115.5704129668639,
+      "max_seed_mean_gap": 699.2688499167245
+    },
+    {
+      "condition": "quarter_step",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -1121.481831246313,
+      "hcsn_winning_initializations_out_of_6": 3,
+      "min_seed_mean_gap": -4493.039940042081,
+      "max_seed_mean_gap": 658.7521277834055
+    },
+    {
+      "condition": "quarter_step",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -23334.111165803024,
+      "hcsn_winning_initializations_out_of_6": 6,
+      "min_seed_mean_gap": -112065.22139629646,
+      "max_seed_mean_gap": -86.64183100044556
+    },
+    {
+      "condition": "quarter_step",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -1519.1583837815967,
+      "hcsn_winning_initializations_out_of_6": 4,
+      "min_seed_mean_gap": -6768.7602189595445,
+      "max_seed_mean_gap": 1164.5057411420262
+    },
+    {
+      "condition": "quarter_step",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -17183.02564914296,
+      "hcsn_winning_initializations_out_of_6": 5,
+      "min_seed_mean_gap": -66705.08250985046,
+      "max_seed_mean_gap": 1155.5231834112506
+    },
+    {
+      "condition": "quarter_step",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -11055.053288654972,
+      "hcsn_winning_initializations_out_of_6": 6,
+      "min_seed_mean_gap": -37223.423691455886,
+      "max_seed_mean_gap": -252.83189732086907
+    },
+    {
+      "condition": "quarter_step",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -41768.19664891778,
+      "hcsn_winning_initializations_out_of_6": 6,
+      "min_seed_mean_gap": -196217.9721894999,
+      "max_seed_mean_gap": -17.162905989263592
+    },
+    {
+      "condition": "quarter_step",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -30654.00324368653,
+      "hcsn_winning_initializations_out_of_6": 5,
+      "min_seed_mean_gap": -176547.87903432327,
+      "max_seed_mean_gap": 1049.8328501005712
+    },
+    {
+      "condition": "quarter_step",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 575.9194911364947,
+      "hcsn_winning_initializations_out_of_6": 1,
+      "min_seed_mean_gap": -269.91153977717613,
+      "max_seed_mean_gap": 1651.7313583125547
+    }
+  ],
+  "paired_rows": [
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "id",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -1.7761904199583088e-05,
+      "episode_win_fraction": 0.7578125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "id",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -0.00041131236773673196,
+      "episode_win_fraction": 0.927734375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "id",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -0.00039785122162106043,
+      "episode_win_fraction": 0.939453125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "id",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -5.202576385783654e-05,
+      "episode_win_fraction": 0.83203125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "id",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -8.628973142965718e-05,
+      "episode_win_fraction": 0.876953125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "id",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -1.2346009512037976e-06,
+      "episode_win_fraction": 0.560546875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "id",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -3.09583913456581e-06,
+      "episode_win_fraction": 0.599609375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "id",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -0.001370105029491408,
+      "episode_win_fraction": 0.95703125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "amplitude",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -0.00010372763300835265,
+      "episode_win_fraction": 0.73828125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "amplitude",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -0.0009505349555731005,
+      "episode_win_fraction": 0.88671875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "amplitude",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -0.00130846394024442,
+      "episode_win_fraction": 0.916015625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "amplitude",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -9.419731338912661e-05,
+      "episode_win_fraction": 0.7265625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "amplitude",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -0.0003273035565453177,
+      "episode_win_fraction": 0.79296875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "amplitude",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -6.335485078438485e-05,
+      "episode_win_fraction": 0.55078125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "amplitude",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -5.465677885998139e-05,
+      "episode_win_fraction": 0.66015625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "amplitude",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -0.016992172911265115,
+      "episode_win_fraction": 0.970703125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "timing",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -32.23354488502079,
+      "episode_win_fraction": 0.880859375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "timing",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -0.07854628201426517,
+      "episode_win_fraction": 0.55859375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "timing",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -0.34737753084080747,
+      "episode_win_fraction": 0.6640625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "timing",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -47.12821987105278,
+      "episode_win_fraction": 0.93359375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "timing",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -286.23115707860507,
+      "episode_win_fraction": 0.939453125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "timing",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -18.333220815071684,
+      "episode_win_fraction": 0.923828125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "timing",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -22.238653358883973,
+      "episode_win_fraction": 0.94921875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "timing",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -560.9351502884331,
+      "episode_win_fraction": 0.94921875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "distractor",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -5.517993360438323,
+      "episode_win_fraction": 0.91015625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "distractor",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": 2.4558690937619687,
+      "episode_win_fraction": 0.03125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "distractor",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 2.458601173069513,
+      "episode_win_fraction": 0.03515625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "distractor",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": 2.3833390633510847,
+      "episode_win_fraction": 0.107421875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "distractor",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": 2.423143337051326,
+      "episode_win_fraction": 0.03125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "distractor",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": 2.158511441003588,
+      "episode_win_fraction": 0.22265625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "distractor",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": 2.2680437181611026,
+      "episode_win_fraction": 0.18359375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "distractor",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -0.8642104972464474,
+      "episode_win_fraction": 0.58203125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "half_step",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": 0.9572773692390235,
+      "episode_win_fraction": 0.478515625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "half_step",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -41.2745693038531,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "half_step",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 36.20999580678476,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "half_step",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -707.1631956008304,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "half_step",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -670.4613409377969,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "half_step",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -201.7362922725315,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "half_step",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -774.3975195204883,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "half_step",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 40.570294701670974,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "quarter_step",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": 2.658277240996646,
+      "episode_win_fraction": 0.478515625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "quarter_step",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -86.76668962863697,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "quarter_step",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 89.55301008345793,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "quarter_step",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -1582.5284871175177,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "quarter_step",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -1503.8869999125482,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "quarter_step",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -450.0301509881193,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "quarter_step",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -1779.9554709424176,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "condition": "quarter_step",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 100.37937987057327,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "id",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -0.00014345860434249576,
+      "episode_win_fraction": 0.828125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "id",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -0.0004578318001018726,
+      "episode_win_fraction": 0.8671875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "id",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -0.0016487306132282515,
+      "episode_win_fraction": 0.939453125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "id",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -0.0003890121389416861,
+      "episode_win_fraction": 0.8828125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "id",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -0.0006263059090547052,
+      "episode_win_fraction": 0.876953125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "id",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -8.066774270198822e-06,
+      "episode_win_fraction": 0.60546875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "id",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -5.775268308774801e-05,
+      "episode_win_fraction": 0.71484375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "id",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -0.0014693082062379524,
+      "episode_win_fraction": 0.912109375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "amplitude",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -0.001335286036099574,
+      "episode_win_fraction": 0.865234375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "amplitude",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -0.0018707010032817557,
+      "episode_win_fraction": 0.83984375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "amplitude",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -0.004530993206845314,
+      "episode_win_fraction": 0.923828125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "amplitude",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -0.0013581124993675923,
+      "episode_win_fraction": 0.84375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "amplitude",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -0.002074962346668094,
+      "episode_win_fraction": 0.802734375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "amplitude",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -0.00010114185570158342,
+      "episode_win_fraction": 0.603515625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "amplitude",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -0.000590497051818132,
+      "episode_win_fraction": 0.771484375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "amplitude",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -0.19555280357281407,
+      "episode_win_fraction": 0.958984375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "timing",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": 178.46359750403678,
+      "episode_win_fraction": 0.056640625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "timing",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": 1677.6733632208482,
+      "episode_win_fraction": 0.05078125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "timing",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 1644.9540694541975,
+      "episode_win_fraction": 0.103515625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "timing",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": 1636.9816140940843,
+      "episode_win_fraction": 0.044921875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "timing",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": 1479.2163747867426,
+      "episode_win_fraction": 0.0625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "timing",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": 1538.8792653839703,
+      "episode_win_fraction": 0.0703125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "timing",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": 1630.0363663270732,
+      "episode_win_fraction": 0.1015625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "timing",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 1214.0929062363912,
+      "episode_win_fraction": 0.07421875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "distractor",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": 0.023426780717683747,
+      "episode_win_fraction": 0.515625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "distractor",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": 4.48493698512282,
+      "episode_win_fraction": 0.029296875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "distractor",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 4.4223339741067385,
+      "episode_win_fraction": 0.0546875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "distractor",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": 3.0751980728276496,
+      "episode_win_fraction": 0.228515625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "distractor",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": 3.16766228908424,
+      "episode_win_fraction": 0.291015625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "distractor",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": 4.41064028885046,
+      "episode_win_fraction": 0.08203125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "distractor",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": 4.185939202089944,
+      "episode_win_fraction": 0.10546875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "distractor",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -408.2136670844732,
+      "episode_win_fraction": 0.95703125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "half_step",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -1320.0962557618814,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "half_step",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -49218.05875595866,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "half_step",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -3017.6612261084733,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "half_step",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -362.94877034076467,
+      "episode_win_fraction": 0.96484375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "half_step",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -11589.277428183006,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "half_step",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -22662.853440699288,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "half_step",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -76779.95400326766,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "half_step",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 699.1369129982429,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "quarter_step",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -2915.011974595337,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "quarter_step",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -112065.20284107322,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "quarter_step",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -6768.646334901967,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "quarter_step",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -773.2341006635698,
+      "episode_win_fraction": 0.798828125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "quarter_step",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -26094.278672871347,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "quarter_step",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -52227.288208943406,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "quarter_step",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -176535.00515072205,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "condition": "quarter_step",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 1651.3904000762386,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "id",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -7.09071771325099e-05,
+      "episode_win_fraction": 0.6796875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "id",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -0.0003014804951465319,
+      "episode_win_fraction": 0.78125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "id",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -0.00034821503911148486,
+      "episode_win_fraction": 0.83203125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "id",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -0.00010189839425469961,
+      "episode_win_fraction": 0.71875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "id",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -0.0003155141662759941,
+      "episode_win_fraction": 0.783203125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "id",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": 1.4923757874631712e-05,
+      "episode_win_fraction": 0.384765625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "id",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": 8.820825806059735e-06,
+      "episode_win_fraction": 0.421875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "id",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -0.000267087012384036,
+      "episode_win_fraction": 0.751953125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "amplitude",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -0.0003939303588518362,
+      "episode_win_fraction": 0.728515625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "amplitude",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -0.0009663910165803101,
+      "episode_win_fraction": 0.79296875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "amplitude",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -0.0007655490105462553,
+      "episode_win_fraction": 0.798828125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "amplitude",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -0.00021924648412726088,
+      "episode_win_fraction": 0.66015625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "amplitude",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -0.0007134357951759809,
+      "episode_win_fraction": 0.767578125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "amplitude",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": 9.616990577920341e-05,
+      "episode_win_fraction": 0.396484375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "amplitude",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -2.120389030375467e-05,
+      "episode_win_fraction": 0.484375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "amplitude",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -0.01850944269965252,
+      "episode_win_fraction": 0.84765625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "timing",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -1659.8628014747096,
+      "episode_win_fraction": 0.921875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "timing",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": 968.3561750026946,
+      "episode_win_fraction": 0.103515625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "timing",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 973.9232431763844,
+      "episode_win_fraction": 0.021484375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "timing",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": 618.649763608706,
+      "episode_win_fraction": 0.037109375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "timing",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": 799.151360108819,
+      "episode_win_fraction": 0.025390625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "timing",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": 948.0767202007755,
+      "episode_win_fraction": 0.0625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "timing",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": 935.2248100988655,
+      "episode_win_fraction": 0.009765625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "timing",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 762.5133330866681,
+      "episode_win_fraction": 0.025390625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "distractor",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -20.95419807880539,
+      "episode_win_fraction": 0.88671875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "distractor",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": 1.7118654731374625,
+      "episode_win_fraction": 0.2890625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "distractor",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 2.1964315255417084,
+      "episode_win_fraction": 0.05859375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "distractor",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -3.229673385292829,
+      "episode_win_fraction": 0.8359375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "distractor",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": 1.0008260366439719,
+      "episode_win_fraction": 0.34765625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "distractor",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": 2.140859050929036,
+      "episode_win_fraction": 0.125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "distractor",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": 2.152523744666509,
+      "episode_win_fraction": 0.1171875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "distractor",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -7.657744829144985,
+      "episode_win_fraction": 0.796875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "half_step",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": 334.22585793231895,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "half_step",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -59.6170536023341,
+      "episode_win_fraction": 0.521484375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "half_step",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 534.8825974007125,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "half_step",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": 533.8943254511455,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "half_step",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -94.12813171159485,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "half_step",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -309.36609001689453,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "half_step",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": 472.915035935938,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "half_step",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 653.4479599542892,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "quarter_step",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": 655.7273119786463,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "quarter_step",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -182.40850659396023,
+      "episode_win_fraction": 0.76953125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "quarter_step",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 1164.3571572767141,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "quarter_step",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": 1155.5289471907456,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "quarter_step",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -253.69077128251877,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "quarter_step",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -732.8185984833681,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "quarter_step",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": 1049.1291326320857,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "condition": "quarter_step",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 1433.2121173287783,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "id",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -6.743214425975974e-05,
+      "episode_win_fraction": 0.837890625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "id",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -0.00035217168602655173,
+      "episode_win_fraction": 0.921875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "id",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -0.0004182054849554056,
+      "episode_win_fraction": 0.912109375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "id",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -0.0004001459268722292,
+      "episode_win_fraction": 0.89453125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "id",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -0.000521912163130629,
+      "episode_win_fraction": 0.9140625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "id",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -1.2963879809798377e-05,
+      "episode_win_fraction": 0.658203125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "id",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -4.311900157323891e-05,
+      "episode_win_fraction": 0.787109375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "id",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -0.001596849696440356,
+      "episode_win_fraction": 0.951171875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "amplitude",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -0.0001784277573297344,
+      "episode_win_fraction": 0.76953125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "amplitude",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -0.0007450861440573162,
+      "episode_win_fraction": 0.818359375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "amplitude",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -0.0008387224298619063,
+      "episode_win_fraction": 0.845703125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "amplitude",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -0.0015563719289789799,
+      "episode_win_fraction": 0.888671875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "amplitude",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -0.001621940185238956,
+      "episode_win_fraction": 0.873046875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "amplitude",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -5.507000125587214e-05,
+      "episode_win_fraction": 0.60546875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "amplitude",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -0.00019067663244782613,
+      "episode_win_fraction": 0.732421875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "amplitude",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -0.17583969553109652,
+      "episode_win_fraction": 0.955078125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "timing",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": 423.8470534668294,
+      "episode_win_fraction": 0.021484375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "timing",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": 988.6403788609578,
+      "episode_win_fraction": 0.052734375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "timing",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 988.2522888373292,
+      "episode_win_fraction": 0.08984375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "timing",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": 946.4956027456277,
+      "episode_win_fraction": 0.0390625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "timing",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": 924.0063233825703,
+      "episode_win_fraction": 0.13671875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "timing",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": 969.44849601948,
+      "episode_win_fraction": 0.0546875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "timing",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": 977.6679788430913,
+      "episode_win_fraction": 0.1171875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "timing",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 684.2005553113981,
+      "episode_win_fraction": 0.171875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "distractor",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -2.776450291286931,
+      "episode_win_fraction": 0.7890625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "distractor",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": 0.9361372721453649,
+      "episode_win_fraction": 0.044921875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "distractor",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 0.936953946464889,
+      "episode_win_fraction": 0.0390625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "distractor",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": 0.8874147090664,
+      "episode_win_fraction": 0.123046875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "distractor",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": 0.4296832534472429,
+      "episode_win_fraction": 0.29296875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "distractor",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": 0.8959840125874627,
+      "episode_win_fraction": 0.119140625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "distractor",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": 0.8884865220371962,
+      "episode_win_fraction": 0.130859375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "distractor",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -4.473572525161963,
+      "episode_win_fraction": 0.7109375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "half_step",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -47.731861666258865,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "half_step",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -359.88100659725967,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "half_step",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -122.62300539122145,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "half_step",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -12064.774419015774,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "half_step",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -234.57329457958943,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "half_step",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -8.575498715269973,
+      "episode_win_fraction": 0.478515625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "half_step",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -7.4419995069779805,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "half_step",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -1.3429123729083376,
+      "episode_win_fraction": 0.697265625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "quarter_step",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -100.85558812683203,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "quarter_step",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -816.1203054360794,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "quarter_step",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -273.61935191319634,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "quarter_step",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -27556.218742593483,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "quarter_step",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -527.8458481612556,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "quarter_step",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -17.281480457432522,
+      "episode_win_fraction": 0.478515625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "quarter_step",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -6.137579547817617,
+      "episode_win_fraction": 0.974609375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "condition": "quarter_step",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 1.057338066110867,
+      "episode_win_fraction": 0.478515625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "id",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -5.9397401783285055e-05,
+      "episode_win_fraction": 0.81640625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "id",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -0.00039172243073342403,
+      "episode_win_fraction": 0.919921875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "id",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -0.0006097805242859781,
+      "episode_win_fraction": 0.9296875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "id",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -0.00014843347474183472,
+      "episode_win_fraction": 0.85546875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "id",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -0.00019113035573826086,
+      "episode_win_fraction": 0.923828125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "id",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -4.2413809962483355e-06,
+      "episode_win_fraction": 0.61328125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "id",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -1.4788239554423364e-05,
+      "episode_win_fraction": 0.720703125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "id",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -0.0006634852018055403,
+      "episode_win_fraction": 0.923828125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "amplitude",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -0.00026003327854544843,
+      "episode_win_fraction": 0.791015625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "amplitude",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -0.001251903768800379,
+      "episode_win_fraction": 0.9140625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "amplitude",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -0.001484857798008697,
+      "episode_win_fraction": 0.92578125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "amplitude",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -0.0004369754472929155,
+      "episode_win_fraction": 0.8203125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "amplitude",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -0.000807817642918085,
+      "episode_win_fraction": 0.857421875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "amplitude",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -2.8200237007566887e-05,
+      "episode_win_fraction": 0.587890625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "amplitude",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -8.42026013415238e-05,
+      "episode_win_fraction": 0.73828125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "amplitude",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -0.014835305620060192,
+      "episode_win_fraction": 0.9375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "timing",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": 59.50221102089021,
+      "episode_win_fraction": 0.091796875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "timing",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": 125.91935801436667,
+      "episode_win_fraction": 0.03515625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "timing",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 126.02868655668951,
+      "episode_win_fraction": 0.037109375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "timing",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": 92.70093333229663,
+      "episode_win_fraction": 0.05078125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "timing",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -4.244414781436541,
+      "episode_win_fraction": 0.484375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "timing",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": 122.8435740358056,
+      "episode_win_fraction": 0.068359375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "timing",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": 120.52370173381507,
+      "episode_win_fraction": 0.03515625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "timing",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 49.37650648463868,
+      "episode_win_fraction": 0.21484375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "distractor",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -17.13861360746416,
+      "episode_win_fraction": 0.9375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "distractor",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": 0.4474642069973328,
+      "episode_win_fraction": 0.140625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "distractor",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 0.45348911998562225,
+      "episode_win_fraction": 0.109375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "distractor",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -0.04088561257580393,
+      "episode_win_fraction": 0.517578125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "distractor",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": 0.23988474726950126,
+      "episode_win_fraction": 0.3984375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "distractor",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": 0.07158953205364417,
+      "episode_win_fraction": 0.48046875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "distractor",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": 0.30400342331733404,
+      "episode_win_fraction": 0.34375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "distractor",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 0.005621460416937908,
+      "episode_win_fraction": 0.5
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "half_step",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": 59.617022589094475,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "half_step",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -1312.175948014931,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "half_step",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -1426.9028367826634,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "half_step",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -3362.261098832805,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "half_step",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -333.5871920478885,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "half_step",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -443.35397303111256,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "half_step",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -2319.3198113832914,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "half_step",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 228.15222224562027,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "quarter_step",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": 118.77412984709153,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "quarter_step",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -2970.2991953990468,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "quarter_step",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -3204.154492059869,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "quarter_step",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -7642.218577546431,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "quarter_step",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -726.4700957964274,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "quarter_step",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -968.0781985676251,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "quarter_step",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -5220.319727764833,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "condition": "quarter_step",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 538.7621517278276,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "id",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -0.00013146561298622953,
+      "episode_win_fraction": 0.6875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "id",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -0.0007571641841892124,
+      "episode_win_fraction": 0.802734375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "id",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -0.0009743917056021384,
+      "episode_win_fraction": 0.83984375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "id",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -0.0002992562733170295,
+      "episode_win_fraction": 0.75390625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "id",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -0.0005498267400461217,
+      "episode_win_fraction": 0.783203125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "id",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -9.703012421894935e-05,
+      "episode_win_fraction": 0.677734375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "id",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -0.00023091748491630521,
+      "episode_win_fraction": 0.775390625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "id",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -0.0017488398018724446,
+      "episode_win_fraction": 0.873046875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "amplitude",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -0.0003901237280001285,
+      "episode_win_fraction": 0.58984375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "amplitude",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -0.0032585004248665557,
+      "episode_win_fraction": 0.73828125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "amplitude",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -0.0026684171980275815,
+      "episode_win_fraction": 0.791015625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "amplitude",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -0.0002490063956920414,
+      "episode_win_fraction": 0.6015625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "amplitude",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -0.0011776117761964034,
+      "episode_win_fraction": 0.662109375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "amplitude",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -0.002051062206672881,
+      "episode_win_fraction": 0.6640625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "amplitude",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -0.001392976112198741,
+      "episode_win_fraction": 0.751953125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "amplitude",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -0.055141790381249084,
+      "episode_win_fraction": 0.916015625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "timing",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": 3216.0965607528897,
+      "episode_win_fraction": 0.03515625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "timing",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": 4489.459806710271,
+      "episode_win_fraction": 0.130859375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "timing",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 4500.554900582198,
+      "episode_win_fraction": 0.1328125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "timing",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": 4235.305918103777,
+      "episode_win_fraction": 0.125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "timing",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": 3826.097147136855,
+      "episode_win_fraction": 0.130859375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "timing",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": 4433.406700011801,
+      "episode_win_fraction": 0.111328125
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "timing",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": 4496.429747435088,
+      "episode_win_fraction": 0.12890625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "timing",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 3469.1957042176377,
+      "episode_win_fraction": 0.130859375
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "distractor",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -23.82449340704502,
+      "episode_win_fraction": 0.9296875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "distractor",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": 0.6376055560509649,
+      "episode_win_fraction": 0.181640625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "distractor",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 0.6539813162004329,
+      "episode_win_fraction": 0.154296875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "distractor",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -18.29397506767603,
+      "episode_win_fraction": 0.916015625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "distractor",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -14.983526756446548,
+      "episode_win_fraction": 0.91796875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "distractor",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -1.3157470383719012,
+      "episode_win_fraction": 0.669921875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "distractor",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -0.33745016004090334,
+      "episode_win_fraction": 0.56640625
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "distractor",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -4.401791863038962,
+      "episode_win_fraction": 0.794921875
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "half_step",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -1908.652474141239,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "half_step",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -10491.166934197321,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "half_step",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -49.053895473559656,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "half_step",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -29644.901743656785,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "half_step",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -16519.92032016915,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "half_step",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -85621.5295868745,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "half_step",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -655.7704908952749,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "half_step",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -115.16060744364634,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "quarter_step",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -4489.388820934697,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "quarter_step",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -23884.675300449424,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "quarter_step",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -122.10707668443393,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "quarter_step",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -66699.08110711013,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "quarter_step",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -37215.978569974475,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "quarter_step",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -196241.22773911757,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "quarter_step",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -1420.6553170612328,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "condition": "quarter_step",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -269.04160690011776,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "id",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -1.6533846854832657e-05,
+      "episode_win_fraction": 0.755859375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "id",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -0.000320179813234237,
+      "episode_win_fraction": 0.935546875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "id",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -0.00033633022940004944,
+      "episode_win_fraction": 0.943359375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "id",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -3.556331607347674e-05,
+      "episode_win_fraction": 0.787109375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "id",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -9.520192404031864e-05,
+      "episode_win_fraction": 0.880859375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "id",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -2.3740279013768864e-06,
+      "episode_win_fraction": 0.634765625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "id",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -4.31197867006174e-06,
+      "episode_win_fraction": 0.677734375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "id",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -0.0011580494531237228,
+      "episode_win_fraction": 0.974609375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "amplitude",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -7.487537784371273e-05,
+      "episode_win_fraction": 0.70703125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "amplitude",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -0.0008217740711684025,
+      "episode_win_fraction": 0.876953125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "amplitude",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -0.0009978752415063666,
+      "episode_win_fraction": 0.90625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "amplitude",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -6.918425640081239e-05,
+      "episode_win_fraction": 0.72265625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "amplitude",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -0.00036422017081453434,
+      "episode_win_fraction": 0.8125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "amplitude",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -7.46197252131808e-05,
+      "episode_win_fraction": 0.6015625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "amplitude",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -5.229490694875119e-05,
+      "episode_win_fraction": 0.623046875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "amplitude",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -0.016586160133412235,
+      "episode_win_fraction": 0.96484375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "timing",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -30.74299282471598,
+      "episode_win_fraction": 0.8984375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "timing",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -0.09698040345515879,
+      "episode_win_fraction": 0.541015625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "timing",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -0.349022705869981,
+      "episode_win_fraction": 0.625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "timing",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -46.02998977614264,
+      "episode_win_fraction": 0.93359375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "timing",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -278.02225513734345,
+      "episode_win_fraction": 0.94921875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "timing",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -18.313929506416454,
+      "episode_win_fraction": 0.939453125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "timing",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -22.41421467383001,
+      "episode_win_fraction": 0.96875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "timing",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -538.9802956719569,
+      "episode_win_fraction": 0.94921875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "distractor",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -5.720460210422447,
+      "episode_win_fraction": 0.892578125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "distractor",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": 2.527217665273894,
+      "episode_win_fraction": 0.04296875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "distractor",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 2.529628191877311,
+      "episode_win_fraction": 0.029296875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "distractor",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": 2.448168435037506,
+      "episode_win_fraction": 0.103515625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "distractor",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": 2.492569323522402,
+      "episode_win_fraction": 0.03515625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "distractor",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": 2.271473916784496,
+      "episode_win_fraction": 0.1953125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "distractor",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": 2.3688545350439902,
+      "episode_win_fraction": 0.158203125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "distractor",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -0.6049772277928966,
+      "episode_win_fraction": 0.51953125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "half_step",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": 0.878663157913347,
+      "episode_win_fraction": 0.4765625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "half_step",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -41.18496982486847,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "half_step",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 36.33715712387179,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "half_step",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -706.1970980321169,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "half_step",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -669.8433131586343,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "half_step",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -201.2102125482261,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "half_step",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -773.5112116112109,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "half_step",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 40.73084484360251,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "quarter_step",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": 2.4707520126438562,
+      "episode_win_fraction": 0.4765625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "quarter_step",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -86.51697237225417,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "quarter_step",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 89.89090004363806,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "quarter_step",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -1580.2887288148722,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "quarter_step",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -1502.6286775234655,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "quarter_step",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -448.7968203075238,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "quarter_step",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -1777.8573681340279,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "condition": "quarter_step",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 100.75667425526157,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "id",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -0.0001270213099908293,
+      "episode_win_fraction": 0.841796875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "id",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -0.00040234942619256033,
+      "episode_win_fraction": 0.8984375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "id",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -0.0015628955362268079,
+      "episode_win_fraction": 0.95703125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "id",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -0.0003143002882736932,
+      "episode_win_fraction": 0.841796875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "id",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -0.00043014201717908346,
+      "episode_win_fraction": 0.86328125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "id",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -1.0932626275318866e-05,
+      "episode_win_fraction": 0.57421875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "id",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -4.693640006189286e-05,
+      "episode_win_fraction": 0.68359375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "id",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -0.0015136848284587159,
+      "episode_win_fraction": 0.9296875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "amplitude",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -0.0010001077093334102,
+      "episode_win_fraction": 0.8359375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "amplitude",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -0.0016290116253847291,
+      "episode_win_fraction": 0.8125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "amplitude",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -0.004290598360180914,
+      "episode_win_fraction": 0.916015625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "amplitude",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -0.0009443682964370779,
+      "episode_win_fraction": 0.81640625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "amplitude",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -0.001343408387991813,
+      "episode_win_fraction": 0.83203125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "amplitude",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -0.00016574969587055711,
+      "episode_win_fraction": 0.587890625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "amplitude",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -0.0005541606851094947,
+      "episode_win_fraction": 0.783203125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "amplitude",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -0.17862324986216616,
+      "episode_win_fraction": 0.962890625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "timing",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": 167.6302086540544,
+      "episode_win_fraction": 0.048828125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "timing",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": 1602.6436529487978,
+      "episode_win_fraction": 0.04296875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "timing",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 1570.0948063481333,
+      "episode_win_fraction": 0.099609375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "timing",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": 1562.673878500068,
+      "episode_win_fraction": 0.04296875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "timing",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": 1414.8957802774366,
+      "episode_win_fraction": 0.05859375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "timing",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": 1472.178459104633,
+      "episode_win_fraction": 0.076171875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "timing",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": 1558.5076237857647,
+      "episode_win_fraction": 0.0859375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "timing",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 1165.281607194454,
+      "episode_win_fraction": 0.056640625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "distractor",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -0.35079359203052646,
+      "episode_win_fraction": 0.556640625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "distractor",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": 3.964330756226378,
+      "episode_win_fraction": 0.0390625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "distractor",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 3.9047347512567496,
+      "episode_win_fraction": 0.068359375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "distractor",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": 2.624587648971132,
+      "episode_win_fraction": 0.291015625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "distractor",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": 2.620465970153065,
+      "episode_win_fraction": 0.33984375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "distractor",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": 3.8873584101604646,
+      "episode_win_fraction": 0.111328125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "distractor",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": 3.6988092485203454,
+      "episode_win_fraction": 0.138671875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "distractor",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -386.951549954442,
+      "episode_win_fraction": 0.96484375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "half_step",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -1321.6900536651192,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "half_step",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -49218.26689283879,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "half_step",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -3017.6694409260153,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "half_step",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -363.1030731143471,
+      "episode_win_fraction": 0.9609375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "half_step",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -11591.226406049322,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "half_step",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -22660.85557860067,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "half_step",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -76790.57090498903,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "half_step",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 699.4007868352061,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "quarter_step",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -2918.7587308831517,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "quarter_step",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -112065.2399515197,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "quarter_step",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -6768.874103017123,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "quarter_step",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -773.490417078408,
+      "episode_win_fraction": 0.794921875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "quarter_step",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -26098.187691156723,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "quarter_step",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -52222.2835330427,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "quarter_step",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -176560.75291792443,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "condition": "quarter_step",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 1652.072316548871,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "id",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -6.999089143269713e-05,
+      "episode_win_fraction": 0.6953125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "id",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -0.0002550583472555748,
+      "episode_win_fraction": 0.80078125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "id",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -0.0003037671737954492,
+      "episode_win_fraction": 0.826171875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "id",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -9.45612295257288e-05,
+      "episode_win_fraction": 0.7109375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "id",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -0.00029089038161331693,
+      "episode_win_fraction": 0.791015625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "id",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": 1.7120784668535543e-05,
+      "episode_win_fraction": 0.408203125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "id",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": 1.5472289843746592e-05,
+      "episode_win_fraction": 0.44140625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "id",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -0.0002448877210573787,
+      "episode_win_fraction": 0.73828125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "amplitude",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -0.0004333164852244794,
+      "episode_win_fraction": 0.703125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "amplitude",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -0.0010951090198738243,
+      "episode_win_fraction": 0.77734375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "amplitude",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -0.0008071823652093217,
+      "episode_win_fraction": 0.83203125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "amplitude",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -0.00015532837344726965,
+      "episode_win_fraction": 0.623046875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "amplitude",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -0.0007464957306898108,
+      "episode_win_fraction": 0.75390625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "amplitude",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": 0.0001016363090220668,
+      "episode_win_fraction": 0.38671875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "amplitude",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -3.398471217838907e-06,
+      "episode_win_fraction": 0.50390625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "amplitude",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -0.012925522748699219,
+      "episode_win_fraction": 0.84765625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "timing",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -1589.9658039293022,
+      "episode_win_fraction": 0.916015625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "timing",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": 927.7916829345254,
+      "episode_win_fraction": 0.10546875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "timing",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 933.0397743275761,
+      "episode_win_fraction": 0.01953125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "timing",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": 592.8540931003015,
+      "episode_win_fraction": 0.02734375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "timing",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": 764.9501204028029,
+      "episode_win_fraction": 0.017578125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "timing",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": 908.0683886527058,
+      "episode_win_fraction": 0.064453125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "timing",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": 895.7426510668213,
+      "episode_win_fraction": 0.01171875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "timing",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 723.8485416289734,
+      "episode_win_fraction": 0.01953125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "distractor",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -21.436601689619813,
+      "episode_win_fraction": 0.8671875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "distractor",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": 1.8569788107781755,
+      "episode_win_fraction": 0.216796875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "distractor",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 2.27024120582635,
+      "episode_win_fraction": 0.04296875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "distractor",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -3.6048888231708576,
+      "episode_win_fraction": 0.8515625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "distractor",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": 1.0425212517761717,
+      "episode_win_fraction": 0.337890625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "distractor",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": 2.2220513513393634,
+      "episode_win_fraction": 0.09375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "distractor",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": 2.231752498473119,
+      "episode_win_fraction": 0.08203125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "distractor",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -6.822422299276438,
+      "episode_win_fraction": 0.72265625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "half_step",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": 336.7407440030614,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "half_step",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -59.146533095502036,
+      "episode_win_fraction": 0.5234375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "half_step",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 535.0192263558006,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "half_step",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": 533.8814157293876,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "half_step",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -93.34214766386626,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "half_step",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -308.01252350063,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "half_step",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": 473.54146048290056,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "half_step",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 653.561423411407,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "quarter_step",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": 661.7769435881646,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "quarter_step",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -181.2749375908918,
+      "episode_win_fraction": 0.716796875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "quarter_step",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 1164.6543250073382,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "quarter_step",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": 1155.5174196317557,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "quarter_step",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -251.97302335921938,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "quarter_step",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -729.6914795971704,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "quarter_step",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": 1050.5365675690568,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "condition": "quarter_step",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 1433.492293286017,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "id",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -6.705440836549589e-05,
+      "episode_win_fraction": 0.826171875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "id",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -0.00035748985316352226,
+      "episode_win_fraction": 0.91796875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "id",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -0.000353846594477285,
+      "episode_win_fraction": 0.9375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "id",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -0.00027469188499629584,
+      "episode_win_fraction": 0.8828125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "id",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -0.00041303829123986156,
+      "episode_win_fraction": 0.89453125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "id",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -1.5209372190509906e-05,
+      "episode_win_fraction": 0.701171875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "id",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -4.852350885921676e-05,
+      "episode_win_fraction": 0.82421875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "id",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -0.001587810132645057,
+      "episode_win_fraction": 0.958984375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "amplitude",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -0.00017038027309936472,
+      "episode_win_fraction": 0.77734375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "amplitude",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -0.000815747680132004,
+      "episode_win_fraction": 0.859375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "amplitude",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -0.0008272242561532344,
+      "episode_win_fraction": 0.837890625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "amplitude",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -0.0013155896860739486,
+      "episode_win_fraction": 0.900390625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "amplitude",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -0.0013017603821080057,
+      "episode_win_fraction": 0.87109375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "amplitude",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -6.086006744510691e-05,
+      "episode_win_fraction": 0.60546875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "amplitude",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -0.00017863555063455768,
+      "episode_win_fraction": 0.76171875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "amplitude",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -0.22519040591326506,
+      "episode_win_fraction": 0.966796875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "timing",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": 407.8296069923582,
+      "episode_win_fraction": 0.0234375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "timing",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": 954.7377809670586,
+      "episode_win_fraction": 0.046875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "timing",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 954.351575296515,
+      "episode_win_fraction": 0.07421875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "timing",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": 914.5821770660808,
+      "episode_win_fraction": 0.041015625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "timing",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": 894.29914570779,
+      "episode_win_fraction": 0.13671875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "timing",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": 936.689693004224,
+      "episode_win_fraction": 0.056640625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "timing",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": 944.6096203085451,
+      "episode_win_fraction": 0.11328125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "timing",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 668.9235894161144,
+      "episode_win_fraction": 0.154296875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "distractor",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -2.849998628169464,
+      "episode_win_fraction": 0.771484375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "distractor",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": 0.9273211754140909,
+      "episode_win_fraction": 0.029296875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "distractor",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 0.9282570511439279,
+      "episode_win_fraction": 0.02734375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "distractor",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": 0.8824627578876353,
+      "episode_win_fraction": 0.12890625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "distractor",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": 0.4083303196623879,
+      "episode_win_fraction": 0.3125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "distractor",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": 0.8835822297451257,
+      "episode_win_fraction": 0.126953125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "distractor",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": 0.8828625104461286,
+      "episode_win_fraction": 0.16015625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "distractor",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -3.2695540240882703,
+      "episode_win_fraction": 0.7109375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "half_step",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -47.36024440692046,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "half_step",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -359.66097797827024,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "half_step",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -122.51545762836784,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "half_step",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -12062.708345436886,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "half_step",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -234.46047432796797,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "half_step",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -8.485078406650823,
+      "episode_win_fraction": 0.4765625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "half_step",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -7.499241285475135,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "half_step",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -1.327726248763014,
+      "episode_win_fraction": 0.65234375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "quarter_step",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -99.95824124873926,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "quarter_step",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -815.5574016338479,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "quarter_step",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -273.38472606864104,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "quarter_step",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -27551.25561774663,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "quarter_step",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -527.4735233366755,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "quarter_step",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -17.044331521094655,
+      "episode_win_fraction": 0.4765625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "quarter_step",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -6.232930689782508,
+      "episode_win_fraction": 0.986328125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "condition": "quarter_step",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 1.10358733923743,
+      "episode_win_fraction": 0.4765625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "id",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -4.748744004617562e-05,
+      "episode_win_fraction": 0.833984375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "id",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -0.00032156970932483006,
+      "episode_win_fraction": 0.943359375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "id",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -0.0004990401738863765,
+      "episode_win_fraction": 0.9375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "id",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -0.00014474889223757217,
+      "episode_win_fraction": 0.892578125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "id",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -0.0001933838984299315,
+      "episode_win_fraction": 0.923828125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "id",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -4.161458879391885e-06,
+      "episode_win_fraction": 0.5390625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "id",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -1.592359079161124e-05,
+      "episode_win_fraction": 0.763671875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "id",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -0.0005807281159434321,
+      "episode_win_fraction": 0.931640625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "amplitude",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -0.0002467916090831805,
+      "episode_win_fraction": 0.794921875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "amplitude",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -0.0011366257433729034,
+      "episode_win_fraction": 0.921875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "amplitude",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -0.0013222979392674473,
+      "episode_win_fraction": 0.904296875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "amplitude",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -0.0004588937566583312,
+      "episode_win_fraction": 0.841796875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "amplitude",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -0.0007743481490517217,
+      "episode_win_fraction": 0.876953125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "amplitude",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -3.7541513980759556e-05,
+      "episode_win_fraction": 0.61328125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "amplitude",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -9.181109408755623e-05,
+      "episode_win_fraction": 0.763671875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "amplitude",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -0.01512609401586266,
+      "episode_win_fraction": 0.943359375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "timing",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": 57.1237404716493,
+      "episode_win_fraction": 0.099609375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "timing",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": 121.71111534316458,
+      "episode_win_fraction": 0.033203125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "timing",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 121.8131781171123,
+      "episode_win_fraction": 0.029296875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "timing",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": 90.98920959709892,
+      "episode_win_fraction": 0.056640625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "timing",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -0.8431173570263647,
+      "episode_win_fraction": 0.486328125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "timing",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": 118.5299796216626,
+      "episode_win_fraction": 0.068359375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "timing",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": 116.30323266719614,
+      "episode_win_fraction": 0.0390625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "timing",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 47.42514439378486,
+      "episode_win_fraction": 0.21484375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "distractor",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -17.656176166791493,
+      "episode_win_fraction": 0.94140625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "distractor",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": 0.46303594833364087,
+      "episode_win_fraction": 0.087890625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "distractor",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 0.4679007025689262,
+      "episode_win_fraction": 0.0703125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "distractor",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -0.06652768944304598,
+      "episode_win_fraction": 0.54296875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "distractor",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": 0.2536834556599842,
+      "episode_win_fraction": 0.37109375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "distractor",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": 0.1359098762587404,
+      "episode_win_fraction": 0.421875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "distractor",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": 0.34239462039047885,
+      "episode_win_fraction": 0.2890625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "distractor",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 0.01900231991127657,
+      "episode_win_fraction": 0.453125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "half_step",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": 60.71534478480004,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "half_step",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -1312.4461370953136,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "half_step",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -1427.1250753629326,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "half_step",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -3360.5038075508883,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "half_step",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -333.9961719404931,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "half_step",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -443.7975645771062,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "half_step",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -2319.667633197613,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "half_step",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 228.09069654345416,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "quarter_step",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": 121.47502531492304,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "quarter_step",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -2970.8376535857783,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "quarter_step",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -3204.410495226497,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "quarter_step",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -7637.954465276238,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "quarter_step",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -727.3567775477419,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "quarter_step",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -969.1026061051216,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "quarter_step",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -5221.061881095522,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "condition": "quarter_step",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 538.6307146933722,
+      "episode_win_fraction": 0.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "id",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -7.170559369376261e-05,
+      "episode_win_fraction": 0.6640625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "id",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -0.0005650072688160404,
+      "episode_win_fraction": 0.814453125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "id",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -0.0008739152618547432,
+      "episode_win_fraction": 0.83203125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "id",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -0.0002608934141009006,
+      "episode_win_fraction": 0.755859375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "id",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -0.00042373271174239187,
+      "episode_win_fraction": 0.783203125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "id",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -6.959509042829148e-05,
+      "episode_win_fraction": 0.650390625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "id",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -0.00017655945401936433,
+      "episode_win_fraction": 0.765625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "id",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -0.001522628031561551,
+      "episode_win_fraction": 0.876953125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "amplitude",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -0.0001636234701227706,
+      "episode_win_fraction": 0.544921875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "amplitude",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -0.002076126937416796,
+      "episode_win_fraction": 0.7109375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "amplitude",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -0.002444002799936741,
+      "episode_win_fraction": 0.75390625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "amplitude",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -0.000206096525025987,
+      "episode_win_fraction": 0.578125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "amplitude",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -0.0009254418730076379,
+      "episode_win_fraction": 0.66796875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "amplitude",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -0.0015785896840403023,
+      "episode_win_fraction": 0.642578125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "amplitude",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -0.0011784976476754403,
+      "episode_win_fraction": 0.701171875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "amplitude",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -0.04918154270478642,
+      "episode_win_fraction": 0.890625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "timing",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": 3093.8584228533123,
+      "episode_win_fraction": 0.037109375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "timing",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": 4318.740252138474,
+      "episode_win_fraction": 0.134765625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "timing",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 4329.7599704152035,
+      "episode_win_fraction": 0.134765625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "timing",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": 4074.6170688738057,
+      "episode_win_fraction": 0.134765625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "timing",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": 3682.0723145096035,
+      "episode_win_fraction": 0.13671875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "timing",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": 4265.839597220685,
+      "episode_win_fraction": 0.125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "timing",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": 4326.0883910826005,
+      "episode_win_fraction": 0.130859375
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "timing",
+      "control": "tanh",
+      "hcsn_minus_control_mse": 3373.957425627961,
+      "episode_win_fraction": 0.123046875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "distractor",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -24.746995700281524,
+      "episode_win_fraction": 0.94921875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "distractor",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": 0.657048592598241,
+      "episode_win_fraction": 0.173828125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "distractor",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": 0.6698837284111054,
+      "episode_win_fraction": 0.181640625
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "distractor",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -19.655917102744773,
+      "episode_win_fraction": 0.935546875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "distractor",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -15.643115964987688,
+      "episode_win_fraction": 0.921875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "distractor",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -0.9940153650319983,
+      "episode_win_fraction": 0.66796875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "distractor",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -0.1407789596300051,
+      "episode_win_fraction": 0.57421875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "distractor",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -4.579137039585279,
+      "episode_win_fraction": 0.78125
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "half_step",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -1911.7765092706072,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "half_step",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -10490.982158732873,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "half_step",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -49.552031768189856,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "half_step",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -29649.434135613963,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "half_step",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -16526.58384448975,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "half_step",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -85602.06156461094,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "half_step",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -655.3981145627343,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "half_step",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -115.98021849008144,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "quarter_step",
+      "control": "financial_polynomial",
+      "hcsn_minus_control_mse": -4496.691059149465,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "quarter_step",
+      "control": "generic_financial",
+      "hcsn_minus_control_mse": -23884.434234353408,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "quarter_step",
+      "control": "generic_polynomial",
+      "hcsn_minus_control_mse": -123.15941791857851,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "quarter_step",
+      "control": "affine_financial",
+      "hcsn_minus_control_mse": -66711.08391259078,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "quarter_step",
+      "control": "affine_polynomial",
+      "hcsn_minus_control_mse": -37230.8688129373,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "quarter_step",
+      "control": "quadratic_financial",
+      "hcsn_minus_control_mse": -196194.71663988222,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "quarter_step",
+      "control": "quadratic_polynomial",
+      "hcsn_minus_control_mse": -1419.7262805573432,
+      "episode_win_fraction": 1.0
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "condition": "quarter_step",
+      "control": "tanh",
+      "hcsn_minus_control_mse": -270.7814726542346,
+      "episode_win_fraction": 1.0
+    }
+  ],
+  "clock": [
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "arm": "hcsn",
+      "coarse_half_rms": 6.746224176265197,
+      "half_quarter_rms": 3.7847613500970145,
+      "ratio": 0.5610192088505886
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "arm": "financial_polynomial",
+      "coarse_half_rms": 6.674357906117995,
+      "half_quarter_rms": 3.729147158884565,
+      "ratio": 0.558727477809704
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "arm": "generic_financial",
+      "coarse_half_rms": 9.318340257208694,
+      "half_quarter_rms": 4.743566294171445,
+      "ratio": 0.5090569954774734
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "arm": "generic_polynomial",
+      "coarse_half_rms": 3.0530270526018284,
+      "half_quarter_rms": 1.570704962949249,
+      "ratio": 0.5144746298958192
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "arm": "affine_financial",
+      "coarse_half_rms": 27.434497533469408,
+      "half_quarter_rms": 13.716407116613683,
+      "ratio": 0.4999693214676159
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "arm": "affine_polynomial",
+      "coarse_half_rms": 26.758997172544206,
+      "half_quarter_rms": 13.426775825916074,
+      "ratio": 0.5017667792009963
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "arm": "quadratic_financial",
+      "coarse_half_rms": 15.724557605171258,
+      "half_quarter_rms": 7.959893951699436,
+      "ratio": 0.5062078152889786
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "arm": "quadratic_polynomial",
+      "coarse_half_rms": 28.63445113327872,
+      "half_quarter_rms": 14.849950069100592,
+      "ratio": 0.5186043203685543
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860201,
+      "arm": "tanh",
+      "coarse_half_rms": 2.2170976294370544,
+      "half_quarter_rms": 1.0214066912905688,
+      "ratio": 0.46069540543864784
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "arm": "hcsn",
+      "coarse_half_rms": 26.50760567507677,
+      "half_quarter_rms": 14.221973043795316,
+      "ratio": 0.536524242065636
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "arm": "financial_polynomial",
+      "coarse_half_rms": 44.97475116870234,
+      "half_quarter_rms": 22.655731359755535,
+      "ratio": 0.5037433397857579
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "arm": "generic_financial",
+      "coarse_half_rms": 223.42997563460816,
+      "half_quarter_rms": 113.80060891815914,
+      "ratio": 0.509334562629438
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "arm": "generic_polynomial",
+      "coarse_half_rms": 60.986466259595396,
+      "half_quarter_rms": 30.807320761221604,
+      "ratio": 0.5051501201936666
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "arm": "affine_financial",
+      "coarse_half_rms": 32.642737329430254,
+      "half_quarter_rms": 16.67310519417391,
+      "ratio": 0.5107753380456137
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "arm": "affine_polynomial",
+      "coarse_half_rms": 110.87269827777934,
+      "half_quarter_rms": 55.723875360108416,
+      "ratio": 0.5025933004759962
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "arm": "quadratic_financial",
+      "coarse_half_rms": 152.85754291585903,
+      "half_quarter_rms": 79.27619962012575,
+      "ratio": 0.5186279859526698
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "arm": "quadratic_polynomial",
+      "coarse_half_rms": 278.35592855204914,
+      "half_quarter_rms": 143.7732252196579,
+      "ratio": 0.5165085793844483
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860203,
+      "arm": "tanh",
+      "coarse_half_rms": 1.8773862302204538,
+      "half_quarter_rms": 0.8659912403558581,
+      "ratio": 0.4612749504688592
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "arm": "hcsn",
+      "coarse_half_rms": 25.579536537853517,
+      "half_quarter_rms": 12.302824831607019,
+      "ratio": 0.4809635551215268
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "arm": "financial_polynomial",
+      "coarse_half_rms": 17.890652347972143,
+      "half_quarter_rms": 10.025768519475184,
+      "ratio": 0.5603914448995247
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "arm": "generic_financial",
+      "coarse_half_rms": 26.718819827964925,
+      "half_quarter_rms": 13.498367457769694,
+      "ratio": 0.5052007365849966
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "arm": "generic_polynomial",
+      "coarse_half_rms": 10.927114147234217,
+      "half_quarter_rms": 5.524827826232747,
+      "ratio": 0.5056072217961727
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "arm": "affine_financial",
+      "coarse_half_rms": 10.970913909149852,
+      "half_quarter_rms": 5.745909054457577,
+      "ratio": 0.5237402373256645
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "arm": "affine_polynomial",
+      "coarse_half_rms": 27.35596032506987,
+      "half_quarter_rms": 13.73683391106693,
+      "ratio": 0.5021514049528014
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "arm": "quadratic_financial",
+      "coarse_half_rms": 31.043109552145744,
+      "half_quarter_rms": 15.517358744232386,
+      "ratio": 0.4998648321028073
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "arm": "quadratic_polynomial",
+      "coarse_half_rms": 13.466707203949607,
+      "half_quarter_rms": 6.178382668243605,
+      "ratio": 0.4587894111510472
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860209,
+      "arm": "tanh",
+      "coarse_half_rms": 0.8932643948939373,
+      "half_quarter_rms": 0.43046988566609923,
+      "ratio": 0.481906463670492
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "arm": "hcsn",
+      "coarse_half_rms": 2.583147246444666,
+      "half_quarter_rms": 1.8104984833584397,
+      "ratio": 0.7008886101442079
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "arm": "financial_polynomial",
+      "coarse_half_rms": 7.375241767584879,
+      "half_quarter_rms": 3.5771640145595898,
+      "ratio": 0.485023288359397
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "arm": "generic_financial",
+      "coarse_half_rms": 19.145306751772207,
+      "half_quarter_rms": 9.75474517797624,
+      "ratio": 0.5095110412411272
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "arm": "generic_polynomial",
+      "coarse_half_rms": 11.37052970322952,
+      "half_quarter_rms": 5.73851303027701,
+      "ratio": 0.5046829989500952
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "arm": "affine_financial",
+      "coarse_half_rms": 109.87383319361547,
+      "half_quarter_rms": 56.18807214207807,
+      "ratio": 0.5113872021108574
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "arm": "affine_polynomial",
+      "coarse_half_rms": 15.53518289388701,
+      "half_quarter_rms": 7.854995499156046,
+      "ratio": 0.5056262004000567
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "arm": "quadratic_financial",
+      "coarse_half_rms": 3.904897932845356,
+      "half_quarter_rms": 2.1288414576500467,
+      "ratio": 0.5451721131412103
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "arm": "quadratic_polynomial",
+      "coarse_half_rms": 3.757211200475411,
+      "half_quarter_rms": 1.3012499482881805,
+      "ratio": 0.34633399052029057
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860213,
+      "arm": "tanh",
+      "coarse_half_rms": 2.8355980809123027,
+      "half_quarter_rms": 1.4176712073209112,
+      "ratio": 0.4999549184575555
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "arm": "hcsn",
+      "coarse_half_rms": 15.124835870647441,
+      "half_quarter_rms": 8.115302487015827,
+      "ratio": 0.5365547471999402
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "arm": "financial_polynomial",
+      "coarse_half_rms": 13.005328804235287,
+      "half_quarter_rms": 7.520859119281022,
+      "ratio": 0.5782905786151132
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "arm": "generic_financial",
+      "coarse_half_rms": 39.257713628468004,
+      "half_quarter_rms": 19.99389728961489,
+      "ratio": 0.5092985668711021
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "arm": "generic_polynomial",
+      "coarse_half_rms": 40.69227004803318,
+      "half_quarter_rms": 20.50051724495745,
+      "ratio": 0.5037938955177145
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "arm": "affine_financial",
+      "coarse_half_rms": 59.92392889309681,
+      "half_quarter_rms": 30.531068796672336,
+      "ratio": 0.5094971134342544
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "arm": "affine_polynomial",
+      "coarse_half_rms": 23.71546196520222,
+      "half_quarter_rms": 11.875106365730216,
+      "ratio": 0.5007326605382851
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "arm": "quadratic_financial",
+      "coarse_half_rms": 25.924766999859266,
+      "half_quarter_rms": 12.910161545956694,
+      "ratio": 0.4979856345874498
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "arm": "quadratic_polynomial",
+      "coarse_half_rms": 50.47868587059302,
+      "half_quarter_rms": 25.418946721455253,
+      "ratio": 0.5035580123186878
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860221,
+      "arm": "tanh",
+      "coarse_half_rms": 0.7901286398292167,
+      "half_quarter_rms": 0.37931429022032126,
+      "ratio": 0.4800664994276231
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "arm": "hcsn",
+      "coarse_half_rms": 6.405942134496116,
+      "half_quarter_rms": 2.6592016089874186,
+      "ratio": 0.4151148345014809
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "arm": "financial_polynomial",
+      "coarse_half_rms": 44.153771661662596,
+      "half_quarter_rms": 23.457118315530074,
+      "ratio": 0.5312596734719537
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "arm": "generic_financial",
+      "coarse_half_rms": 102.62636822483299,
+      "half_quarter_rms": 52.18537586644595,
+      "ratio": 0.5084987101182288
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "arm": "generic_polynomial",
+      "coarse_half_rms": 9.488620106516532,
+      "half_quarter_rms": 4.796832010649936,
+      "ratio": 0.5055352576878486
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "arm": "affine_financial",
+      "coarse_half_rms": 172.29500168050365,
+      "half_quarter_rms": 86.12437488914827,
+      "ratio": 0.4998657770052643
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "arm": "affine_polynomial",
+      "coarse_half_rms": 128.6909644639958,
+      "half_quarter_rms": 64.43758992914492,
+      "ratio": 0.5007157277710261
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "arm": "quadratic_financial",
+      "coarse_half_rms": 292.6813792133782,
+      "half_quarter_rms": 150.4021559157366,
+      "ratio": 0.5138767499318312
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "arm": "quadratic_polynomial",
+      "coarse_half_rms": 26.395060946317276,
+      "half_quarter_rms": 12.367633141652345,
+      "ratio": 0.4685586127952441
+    },
+    {
+      "population_seed": 860501,
+      "seed": 860239,
+      "arm": "tanh",
+      "coarse_half_rms": 12.496016017117256,
+      "half_quarter_rms": 6.239868650234729,
+      "ratio": 0.49934864373471116
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "arm": "hcsn",
+      "coarse_half_rms": 6.757325184017023,
+      "half_quarter_rms": 3.790850124897278,
+      "ratio": 0.5609986232220563
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "arm": "financial_polynomial",
+      "coarse_half_rms": 6.69153317625276,
+      "half_quarter_rms": 3.7384465489148004,
+      "ratio": 0.5586831075099474
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "arm": "generic_financial",
+      "coarse_half_rms": 9.31972555976865,
+      "half_quarter_rms": 4.744329856380499,
+      "ratio": 0.5090632579204695
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "arm": "generic_polynomial",
+      "coarse_half_rms": 3.0544643938329954,
+      "half_quarter_rms": 1.5696056049997469,
+      "ratio": 0.5138726148416729
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "arm": "affine_financial",
+      "coarse_half_rms": 27.42052286358436,
+      "half_quarter_rms": 13.708467443375927,
+      "ratio": 0.4999345749741835
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "arm": "affine_polynomial",
+      "coarse_half_rms": 26.750519617244574,
+      "half_quarter_rms": 13.424373759051177,
+      "ratio": 0.5018359998658579
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "arm": "quadratic_financial",
+      "coarse_half_rms": 15.71257355635703,
+      "half_quarter_rms": 7.953464317076829,
+      "ratio": 0.5061846990596265
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "arm": "quadratic_polynomial",
+      "coarse_half_rms": 28.621647081195697,
+      "half_quarter_rms": 14.842848743970261,
+      "ratio": 0.5185882105898074
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860201,
+      "arm": "tanh",
+      "coarse_half_rms": 2.217562204103633,
+      "half_quarter_rms": 1.0215099358699724,
+      "ratio": 0.46064544840259836
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "arm": "hcsn",
+      "coarse_half_rms": 26.51250673032145,
+      "half_quarter_rms": 14.225478575092128,
+      "ratio": 0.5365572829378269
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "arm": "financial_polynomial",
+      "coarse_half_rms": 44.99634082169289,
+      "half_quarter_rms": 22.667886435050832,
+      "ratio": 0.5037717739066143
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "arm": "generic_financial",
+      "coarse_half_rms": 223.43016793930977,
+      "half_quarter_rms": 113.80063253909543,
+      "ratio": 0.5093342299684752
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "arm": "generic_polynomial",
+      "coarse_half_rms": 60.99351257545349,
+      "half_quarter_rms": 30.810095447788854,
+      "ratio": 0.5051372538952317
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "arm": "affine_financial",
+      "coarse_half_rms": 32.64959660582096,
+      "half_quarter_rms": 16.676303906948633,
+      "ratio": 0.5107660014389116
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "arm": "affine_polynomial",
+      "coarse_half_rms": 110.88016782962613,
+      "half_quarter_rms": 55.727701285663436,
+      "ratio": 0.5025939478310703
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "arm": "quadratic_financial",
+      "coarse_half_rms": 152.85186918406473,
+      "half_quarter_rms": 79.27257972838898,
+      "ratio": 0.5186235546320253
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "arm": "quadratic_polynomial",
+      "coarse_half_rms": 278.3759887856434,
+      "half_quarter_rms": 143.78499640622508,
+      "ratio": 0.5165136441309354
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860203,
+      "arm": "tanh",
+      "coarse_half_rms": 1.878783770905996,
+      "half_quarter_rms": 0.8676370505497017,
+      "ratio": 0.4618078269492959
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "arm": "hcsn",
+      "coarse_half_rms": 25.58154192798759,
+      "half_quarter_rms": 12.30429014020577,
+      "ratio": 0.4809831313078205
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "arm": "financial_polynomial",
+      "coarse_half_rms": 17.823083115085122,
+      "half_quarter_rms": 9.989450766543268,
+      "ratio": 0.5604782686609583
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "arm": "generic_financial",
+      "coarse_half_rms": 26.709984713575754,
+      "half_quarter_rms": 13.494420525896317,
+      "ratio": 0.5052200767092755
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "arm": "generic_polynomial",
+      "coarse_half_rms": 10.924574805569936,
+      "half_quarter_rms": 5.525333104742689,
+      "ratio": 0.5057709982383549
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "arm": "affine_financial",
+      "coarse_half_rms": 10.97678526089867,
+      "half_quarter_rms": 5.748826287780492,
+      "ratio": 0.5237258588139526
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "arm": "affine_polynomial",
+      "coarse_half_rms": 27.345574115181186,
+      "half_quarter_rms": 13.731614468999691,
+      "ratio": 0.502151258962833
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "arm": "quadratic_financial",
+      "coarse_half_rms": 31.022554145921674,
+      "half_quarter_rms": 15.506740632297772,
+      "ratio": 0.49985376959480105
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "arm": "quadratic_polynomial",
+      "coarse_half_rms": 13.447309899712502,
+      "half_quarter_rms": 6.1686951143363755,
+      "ratio": 0.45873079153684554
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860209,
+      "arm": "tanh",
+      "coarse_half_rms": 0.8922917209319228,
+      "half_quarter_rms": 0.42992598410421023,
+      "ratio": 0.48182222699005783
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "arm": "hcsn",
+      "coarse_half_rms": 2.5817866792888187,
+      "half_quarter_rms": 1.812565207532591,
+      "ratio": 0.7020584706215472
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "arm": "financial_polynomial",
+      "coarse_half_rms": 7.349502597339436,
+      "half_quarter_rms": 3.5622772065071775,
+      "ratio": 0.4846963667713708
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "arm": "generic_financial",
+      "coarse_half_rms": 19.140470861917905,
+      "half_quarter_rms": 9.751110671970572,
+      "ratio": 0.5094498846092387
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "arm": "generic_polynomial",
+      "coarse_half_rms": 11.366718297080746,
+      "half_quarter_rms": 5.73698955261721,
+      "ratio": 0.5047181959361666
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "arm": "affine_financial",
+      "coarse_half_rms": 109.86384213141297,
+      "half_quarter_rms": 56.18259250609702,
+      "ratio": 0.5113838312599204
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "arm": "affine_polynomial",
+      "coarse_half_rms": 15.529715584407962,
+      "half_quarter_rms": 7.8511102026839374,
+      "ratio": 0.5055540238332861
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "arm": "quadratic_financial",
+      "coarse_half_rms": 3.8923613996044977,
+      "half_quarter_rms": 2.1224926758483678,
+      "ratio": 0.5452969182317022
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "arm": "quadratic_polynomial",
+      "coarse_half_rms": 3.7643936610334126,
+      "half_quarter_rms": 1.305349872243711,
+      "ratio": 0.3467623181273136
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860213,
+      "arm": "tanh",
+      "coarse_half_rms": 2.8355420711927604,
+      "half_quarter_rms": 1.4173159112763147,
+      "ratio": 0.4998394930109875
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "arm": "hcsn",
+      "coarse_half_rms": 15.122948953779805,
+      "half_quarter_rms": 8.114497608282974,
+      "ratio": 0.5365684717367806
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "arm": "financial_polynomial",
+      "coarse_half_rms": 12.960971273708036,
+      "half_quarter_rms": 7.496401804167788,
+      "ratio": 0.5783827188456628
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "arm": "generic_financial",
+      "coarse_half_rms": 39.25892561885323,
+      "half_quarter_rms": 19.99466863367515,
+      "ratio": 0.5093024915606237
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "arm": "generic_polynomial",
+      "coarse_half_rms": 40.691936750785906,
+      "half_quarter_rms": 20.49955406259649,
+      "ratio": 0.5037743518610126
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "arm": "affine_financial",
+      "coarse_half_rms": 59.908857996286265,
+      "half_quarter_rms": 30.52194219935974,
+      "ratio": 0.5094729430704853
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "arm": "affine_polynomial",
+      "coarse_half_rms": 23.723434049241085,
+      "half_quarter_rms": 11.878379325633478,
+      "ratio": 0.5007023562009763
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "arm": "quadratic_financial",
+      "coarse_half_rms": 25.932373655880536,
+      "half_quarter_rms": 12.914278623043709,
+      "ratio": 0.4979983241956415
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "arm": "quadratic_polynomial",
+      "coarse_half_rms": 50.4815756184323,
+      "half_quarter_rms": 25.42012913759727,
+      "ratio": 0.5035526095646594
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860221,
+      "arm": "tanh",
+      "coarse_half_rms": 0.7887345929374235,
+      "half_quarter_rms": 0.3788634593175844,
+      "ratio": 0.4803434041185038
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "arm": "hcsn",
+      "coarse_half_rms": 6.36178866604619,
+      "half_quarter_rms": 2.6347554222662217,
+      "ratio": 0.41415324534879666
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "arm": "financial_polynomial",
+      "coarse_half_rms": 44.18477982611906,
+      "half_quarter_rms": 23.47299875427675,
+      "ratio": 0.5312462537247068
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "arm": "generic_financial",
+      "coarse_half_rms": 102.62217654931412,
+      "half_quarter_rms": 52.18425874885354,
+      "ratio": 0.5085085943755723
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "arm": "generic_polynomial",
+      "coarse_half_rms": 9.48822419139456,
+      "half_quarter_rms": 4.793954340754165,
+      "ratio": 0.505253063592457
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "arm": "affine_financial",
+      "coarse_half_rms": 172.3062408618439,
+      "half_quarter_rms": 86.13369436595696,
+      "ratio": 0.4998872584947137
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "arm": "affine_polynomial",
+      "coarse_half_rms": 128.714779145673,
+      "half_quarter_rms": 64.44924555663067,
+      "ratio": 0.5007136397576398
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "arm": "quadratic_financial",
+      "coarse_half_rms": 292.6484591733269,
+      "half_quarter_rms": 150.38249620452407,
+      "ratio": 0.5138673773623289
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "arm": "quadratic_polynomial",
+      "coarse_half_rms": 26.378351439038088,
+      "half_quarter_rms": 12.357462680211778,
+      "ratio": 0.4684698628256052
+    },
+    {
+      "population_seed": 860503,
+      "seed": 860239,
+      "arm": "tanh",
+      "coarse_half_rms": 12.501687413692922,
+      "half_quarter_rms": 6.243127237816346,
+      "ratio": 0.49938276579994606
+    }
+  ],
+  "head_checks": [
+    {
+      "seed": 860201,
+      "arm": "hcsn",
+      "lambda": 0.0,
+      "min_scale": 0.0007869579712860286,
+      "max_abs_weight": 148.38340759277344,
+      "normal_residual_inf": 3.6840093760423694e-14
+    },
+    {
+      "seed": 860201,
+      "arm": "financial_polynomial",
+      "lambda": 1e-10,
+      "min_scale": 0.0006453795940615237,
+      "max_abs_weight": 169.36801147460938,
+      "normal_residual_inf": 1.4034825571976461e-14
+    },
+    {
+      "seed": 860201,
+      "arm": "generic_financial",
+      "lambda": 1e-10,
+      "min_scale": 3.194598363620571e-08,
+      "max_abs_weight": 225.5859832763672,
+      "normal_residual_inf": 1.836077005817561e-14
+    },
+    {
+      "seed": 860201,
+      "arm": "generic_polynomial",
+      "lambda": 1e-10,
+      "min_scale": 2.977661850422919e-08,
+      "max_abs_weight": 376.35504150390625,
+      "normal_residual_inf": 1.5717548778350259e-13
+    },
+    {
+      "seed": 860201,
+      "arm": "affine_financial",
+      "lambda": 0.0,
+      "min_scale": 0.00016880562179721892,
+      "max_abs_weight": 1875.47509765625,
+      "normal_residual_inf": 2.834575090382603e-13
+    },
+    {
+      "seed": 860201,
+      "arm": "affine_polynomial",
+      "lambda": 1e-12,
+      "min_scale": 0.00019858784798998386,
+      "max_abs_weight": 345.5079345703125,
+      "normal_residual_inf": 1.1543113337382327e-13
+    },
+    {
+      "seed": 860201,
+      "arm": "quadratic_financial",
+      "lambda": 0.0,
+      "min_scale": 0.0008479857351630926,
+      "max_abs_weight": 183.17025756835938,
+      "normal_residual_inf": 1.4515906007859115e-14
+    },
+    {
+      "seed": 860201,
+      "arm": "quadratic_polynomial",
+      "lambda": 0.0,
+      "min_scale": 0.0006195587920956314,
+      "max_abs_weight": 141.80075073242188,
+      "normal_residual_inf": 5.080306089547994e-14
+    },
+    {
+      "seed": 860201,
+      "arm": "tanh",
+      "lambda": 1e-12,
+      "min_scale": 0.00058323162375018,
+      "max_abs_weight": 241.563232421875,
+      "normal_residual_inf": 5.201636707402034e-14
+    },
+    {
+      "seed": 860203,
+      "arm": "financial_polynomial",
+      "lambda": 1e-10,
+      "min_scale": 0.00021480437135323882,
+      "max_abs_weight": 309.37237548828125,
+      "normal_residual_inf": 6.987236851667563e-14
+    },
+    {
+      "seed": 860203,
+      "arm": "generic_financial",
+      "lambda": 1e-10,
+      "min_scale": 3.0607932188786435e-08,
+      "max_abs_weight": 179.647705078125,
+      "normal_residual_inf": 2.9158341597408164e-14
+    },
+    {
+      "seed": 860203,
+      "arm": "generic_polynomial",
+      "lambda": 0.0,
+      "min_scale": 2.7595097762400655e-08,
+      "max_abs_weight": 477.7227783203125,
+      "normal_residual_inf": 6.23084700154819e-13
+    },
+    {
+      "seed": 860203,
+      "arm": "affine_financial",
+      "lambda": 1e-12,
+      "min_scale": 6.475277768913656e-05,
+      "max_abs_weight": 811.1717529296875,
+      "normal_residual_inf": 1.344729759765239e-13
+    },
+    {
+      "seed": 860203,
+      "arm": "affine_polynomial",
+      "lambda": 0.0,
+      "min_scale": 7.158686639741063e-05,
+      "max_abs_weight": 292.7825012207031,
+      "normal_residual_inf": 8.697485413084946e-14
+    },
+    {
+      "seed": 860203,
+      "arm": "quadratic_financial",
+      "lambda": 1e-12,
+      "min_scale": 0.0004982839454896748,
+      "max_abs_weight": 404.634521484375,
+      "normal_residual_inf": 1.1735978361737101e-13
+    },
+    {
+      "seed": 860203,
+      "arm": "quadratic_polynomial",
+      "lambda": 1e-10,
+      "min_scale": 0.00021527227363549173,
+      "max_abs_weight": 142.3204345703125,
+      "normal_residual_inf": 5.3644638528295374e-14
+    },
+    {
+      "seed": 860203,
+      "arm": "tanh",
+      "lambda": 0.0,
+      "min_scale": 0.00023556457017548382,
+      "max_abs_weight": 137.9656982421875,
+      "normal_residual_inf": 1.0031640232041616e-13
+    },
+    {
+      "seed": 860203,
+      "arm": "hcsn",
+      "lambda": 0.0,
+      "min_scale": 0.0002040937979472801,
+      "max_abs_weight": 414.4151306152344,
+      "normal_residual_inf": 2.1048511241253398e-14
+    },
+    {
+      "seed": 860209,
+      "arm": "generic_financial",
+      "lambda": 1e-10,
+      "min_scale": 2.9478373519964407e-08,
+      "max_abs_weight": 120.8763656616211,
+      "normal_residual_inf": 3.924896679153323e-14
+    },
+    {
+      "seed": 860209,
+      "arm": "generic_polynomial",
+      "lambda": 1e-12,
+      "min_scale": 2.769975360195076e-08,
+      "max_abs_weight": 289.0643005371094,
+      "normal_residual_inf": 1.1420246082977135e-13
+    },
+    {
+      "seed": 860209,
+      "arm": "affine_financial",
+      "lambda": 0.0,
+      "min_scale": 6.50337096885778e-05,
+      "max_abs_weight": 1851.8255615234375,
+      "normal_residual_inf": 8.741441815188211e-13
+    },
+    {
+      "seed": 860209,
+      "arm": "affine_polynomial",
+      "lambda": 1e-08,
+      "min_scale": 6.343304994516075e-05,
+      "max_abs_weight": 31.423694610595703,
+      "normal_residual_inf": 3.196855306500092e-14
+    },
+    {
+      "seed": 860209,
+      "arm": "quadratic_financial",
+      "lambda": 0.0,
+      "min_scale": 0.0004477095790207386,
+      "max_abs_weight": 131.8982391357422,
+      "normal_residual_inf": 5.4910510003964436e-14
+    },
+    {
+      "seed": 860209,
+      "arm": "quadratic_polynomial",
+      "lambda": 1e-10,
+      "min_scale": 0.0004158900410402566,
+      "max_abs_weight": 69.35356903076172,
+      "normal_residual_inf": 1.8130059452272097e-14
+    },
+    {
+      "seed": 860209,
+      "arm": "tanh",
+      "lambda": 1e-10,
+      "min_scale": 0.000648318964522332,
+      "max_abs_weight": 81.49859619140625,
+      "normal_residual_inf": 2.440005190550324e-14
+    },
+    {
+      "seed": 860209,
+      "arm": "hcsn",
+      "lambda": 0.0,
+      "min_scale": 0.0007529148133471608,
+      "max_abs_weight": 248.58828735351562,
+      "normal_residual_inf": 2.7325940175990798e-14
+    },
+    {
+      "seed": 860209,
+      "arm": "financial_polynomial",
+      "lambda": 1e-10,
+      "min_scale": 0.000365679879905656,
+      "max_abs_weight": 306.84710693359375,
+      "normal_residual_inf": 3.936479138545907e-14
+    },
+    {
+      "seed": 860213,
+      "arm": "generic_polynomial",
+      "lambda": 0.0,
+      "min_scale": 3.1445068771063234e-08,
+      "max_abs_weight": 440.35614013671875,
+      "normal_residual_inf": 1.337397532129303e-13
+    },
+    {
+      "seed": 860213,
+      "arm": "affine_financial",
+      "lambda": 0.0,
+      "min_scale": 0.00010186967847403139,
+      "max_abs_weight": 904.3045654296875,
+      "normal_residual_inf": 2.775136891119967e-13
+    },
+    {
+      "seed": 860213,
+      "arm": "affine_polynomial",
+      "lambda": 1e-12,
+      "min_scale": 0.00010052001744043082,
+      "max_abs_weight": 137.13165283203125,
+      "normal_residual_inf": 3.534625603673998e-14
+    },
+    {
+      "seed": 860213,
+      "arm": "quadratic_financial",
+      "lambda": 1e-12,
+      "min_scale": 0.0007583946571685374,
+      "max_abs_weight": 113.02295684814453,
+      "normal_residual_inf": 3.4738482210412876e-14
+    },
+    {
+      "seed": 860213,
+      "arm": "quadratic_polynomial",
+      "lambda": 1e-10,
+      "min_scale": 0.00038631909410469234,
+      "max_abs_weight": 131.2495574951172,
+      "normal_residual_inf": 1.3019756613847125e-14
+    },
+    {
+      "seed": 860213,
+      "arm": "tanh",
+      "lambda": 1e-12,
+      "min_scale": 0.0005241342005319893,
+      "max_abs_weight": 295.9512634277344,
+      "normal_residual_inf": 3.830544798099658e-14
+    },
+    {
+      "seed": 860213,
+      "arm": "hcsn",
+      "lambda": 0.0,
+      "min_scale": 0.00011476339568616822,
+      "max_abs_weight": 157.07167053222656,
+      "normal_residual_inf": 3.840498882454191e-14
+    },
+    {
+      "seed": 860213,
+      "arm": "financial_polynomial",
+      "lambda": 0.0,
+      "min_scale": 0.00011132391227874905,
+      "max_abs_weight": 110.72872161865234,
+      "normal_residual_inf": 8.858590402026356e-14
+    },
+    {
+      "seed": 860213,
+      "arm": "generic_financial",
+      "lambda": 1e-10,
+      "min_scale": 3.0181666943462915e-08,
+      "max_abs_weight": 152.26287841796875,
+      "normal_residual_inf": 7.484536456905455e-14
+    },
+    {
+      "seed": 860221,
+      "arm": "affine_financial",
+      "lambda": 1e-12,
+      "min_scale": 0.0003201055806130171,
+      "max_abs_weight": 599.099365234375,
+      "normal_residual_inf": 1.9280671374400288e-13
+    },
+    {
+      "seed": 860221,
+      "arm": "affine_polynomial",
+      "lambda": 0.0,
+      "min_scale": 0.00031603852403350174,
+      "max_abs_weight": 141.6234588623047,
+      "normal_residual_inf": 2.0777748689334088e-13
+    },
+    {
+      "seed": 860221,
+      "arm": "quadratic_financial",
+      "lambda": 0.0,
+      "min_scale": 0.0010614721104502678,
+      "max_abs_weight": 79.37276458740234,
+      "normal_residual_inf": 1.5263652294135108e-14
+    },
+    {
+      "seed": 860221,
+      "arm": "quadratic_polynomial",
+      "lambda": 1e-10,
+      "min_scale": 0.000655581068713218,
+      "max_abs_weight": 70.17353057861328,
+      "normal_residual_inf": 9.470876429291418e-15
+    },
+    {
+      "seed": 860221,
+      "arm": "tanh",
+      "lambda": 1e-08,
+      "min_scale": 0.0017859051004052162,
+      "max_abs_weight": 46.922325134277344,
+      "normal_residual_inf": 2.2478910929921835e-14
+    },
+    {
+      "seed": 860221,
+      "arm": "hcsn",
+      "lambda": 1e-10,
+      "min_scale": 0.0014198438730090857,
+      "max_abs_weight": 72.74403381347656,
+      "normal_residual_inf": 2.107030971252635e-14
+    },
+    {
+      "seed": 860221,
+      "arm": "financial_polynomial",
+      "lambda": 1e-10,
+      "min_scale": 0.0005387304117903113,
+      "max_abs_weight": 90.22346496582031,
+      "normal_residual_inf": 5.19794800064998e-14
+    },
+    {
+      "seed": 860221,
+      "arm": "generic_financial",
+      "lambda": 1e-10,
+      "min_scale": 3.145110127888984e-08,
+      "max_abs_weight": 84.09991455078125,
+      "normal_residual_inf": 2.977594507042909e-14
+    },
+    {
+      "seed": 860221,
+      "arm": "generic_polynomial",
+      "lambda": 0.0,
+      "min_scale": 2.9486876940154616e-08,
+      "max_abs_weight": 376.063232421875,
+      "normal_residual_inf": 4.957820720803696e-14
+    },
+    {
+      "seed": 860239,
+      "arm": "affine_polynomial",
+      "lambda": 1e-12,
+      "min_scale": 0.0001398456224706024,
+      "max_abs_weight": 214.00062561035156,
+      "normal_residual_inf": 3.141667243598242e-14
+    },
+    {
+      "seed": 860239,
+      "arm": "quadratic_financial",
+      "lambda": 1e-10,
+      "min_scale": 0.00047953540342859924,
+      "max_abs_weight": 179.95724487304688,
+      "normal_residual_inf": 1.0504763047618777e-13
+    },
+    {
+      "seed": 860239,
+      "arm": "quadratic_polynomial",
+      "lambda": 1e-08,
+      "min_scale": 0.0004742951423395425,
+      "max_abs_weight": 61.98329544067383,
+      "normal_residual_inf": 2.0553040456957518e-14
+    },
+    {
+      "seed": 860239,
+      "arm": "tanh",
+      "lambda": 0.0,
+      "min_scale": 0.0005289842374622822,
+      "max_abs_weight": 412.7862243652344,
+      "normal_residual_inf": 1.5275758089017266e-14
+    },
+    {
+      "seed": 860239,
+      "arm": "hcsn",
+      "lambda": 0.0,
+      "min_scale": 0.0008680907194502652,
+      "max_abs_weight": 140.71133422851562,
+      "normal_residual_inf": 3.738446320089919e-14
+    },
+    {
+      "seed": 860239,
+      "arm": "financial_polynomial",
+      "lambda": 1e-10,
+      "min_scale": 0.00045803244574926794,
+      "max_abs_weight": 91.24129486083984,
+      "normal_residual_inf": 3.5480404621092147e-14
+    },
+    {
+      "seed": 860239,
+      "arm": "generic_financial",
+      "lambda": 1e-10,
+      "min_scale": 3.0705411546705363e-08,
+      "max_abs_weight": 257.47003173828125,
+      "normal_residual_inf": 1.080314173549806e-13
+    },
+    {
+      "seed": 860239,
+      "arm": "generic_polynomial",
+      "lambda": 1e-10,
+      "min_scale": 2.880685379125225e-08,
+      "max_abs_weight": 598.6783447265625,
+      "normal_residual_inf": 1.4497778190713985e-13
+    },
+    {
+      "seed": 860239,
+      "arm": "affine_financial",
+      "lambda": 0.0,
+      "min_scale": 0.0001459024497307837,
+      "max_abs_weight": 431.179931640625,
+      "normal_residual_inf": 2.576578747993767e-13
+    }
+  ],
+  "audit_seconds_after_imports": 0.3436497669972596,
+  "scope": "Six initializations share two populations; 648 rows are not independent replicates."
+}

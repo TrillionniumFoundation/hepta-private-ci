@@ -31,6 +31,9 @@ use crate::RuntimeComposition;
 mod control;
 
 pub(crate) struct AgentdState {
+    #[cfg(unix)]
+    pub(crate) dev_native_record_host:
+        std::sync::OnceLock<Arc<crate::dev_native_record_host::DevNativeRecordHostV1>>,
     pub(crate) context_plans: crate::cognitive_context::ContextPlanningHostV1,
     pub(crate) intelligence_product:
         std::sync::OnceLock<Arc<crate::AgentdIntelligenceProductRunnerV1>>,
@@ -191,6 +194,8 @@ impl AgentdState {
         })?;
         let prompt_pipeline = Arc::new(prompt_pipeline);
         Ok(Self {
+            #[cfg(unix)]
+            dev_native_record_host: std::sync::OnceLock::new(),
             context_plans: crate::cognitive_context::ContextPlanningHostV1::default(),
             authbus: std::sync::OnceLock::new(),
             intelligence_product: std::sync::OnceLock::new(),

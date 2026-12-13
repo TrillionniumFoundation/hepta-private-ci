@@ -1,0 +1,268 @@
+{
+  "schema": "pft.direct-string-synthesis.v1",
+  "fixture_passed": true,
+  "controls": [
+    "same hidden, incompatible endpoints",
+    "all zero, nonzero edit",
+    "tampered rational coefficient",
+    "left alone insufficient",
+    "right alone insufficient"
+  ],
+  "joint_rank": 2,
+  "agents": 5,
+  "legal_subsets": 16,
+  "modes": [
+    {
+      "kind": "whole",
+      "counts": {
+        "subset_prefix_checks": 784,
+        "protected_coordinate_checks": 8064,
+        "complete_panel_paths": 9,
+        "heldout_exact": 0,
+        "heldout_unterminated": 6,
+        "heldout_subset_disagreements": 73
+      },
+      "diagnostics": [
+        {
+          "rank": 49,
+          "elimination_cells": 54488,
+          "verified_terms": 33614,
+          "den_bits": 405,
+          "max_num_bits": 400
+        },
+        {
+          "rank": 49,
+          "elimination_cells": 54488,
+          "verified_terms": 33614,
+          "den_bits": 408,
+          "max_num_bits": 402
+        },
+        {
+          "rank": 49,
+          "elimination_cells": 54488,
+          "verified_terms": 33614,
+          "den_bits": 410,
+          "max_num_bits": 404
+        },
+        {
+          "rank": 49,
+          "elimination_cells": 54488,
+          "verified_terms": 33614,
+          "den_bits": 401,
+          "max_num_bits": 397
+        },
+        {
+          "rank": 49,
+          "elimination_cells": 54488,
+          "verified_terms": 33614,
+          "den_bits": 406,
+          "max_num_bits": 402
+        }
+      ],
+      "heldOutputs": [
+        {
+          "x": "LJIF",
+          "expected": "MKJG",
+          "prefix": "MHGKGM",
+          "stopped": true
+        },
+        {
+          "x": "LKJ",
+          "expected": "MLK",
+          "prefix": "HHGCM",
+          "stopped": true
+        },
+        {
+          "x": "AEI",
+          "expected": "BFJ",
+          "prefix": "GHGGMM",
+          "stopped": false
+        },
+        {
+          "x": "ILG",
+          "expected": "JMH",
+          "prefix": "GGMF",
+          "stopped": true
+        },
+        {
+          "x": "ABCABC",
+          "expected": "BCDBCD",
+          "prefix": "MGKAKG",
+          "stopped": true
+        },
+        {
+          "x": "KEJA",
+          "expected": "LFKB",
+          "prefix": "DGHHLCH",
+          "stopped": false
+        },
+        {
+          "x": "FCBG",
+          "expected": "GDCH",
+          "prefix": "FCJHGKH",
+          "stopped": false
+        },
+        {
+          "x": "CCAF",
+          "expected": "DDBG",
+          "prefix": "LCHGCCC",
+          "stopped": false
+        },
+        {
+          "x": "EEJI",
+          "expected": "FFKJ",
+          "prefix": "HHGGLGB",
+          "stopped": false
+        },
+        {
+          "x": "GIII",
+          "expected": "HJJJ",
+          "prefix": "BGHHGLM",
+          "stopped": false
+        },
+        {
+          "x": "ABK",
+          "expected": "BCL",
+          "prefix": "GGCG",
+          "stopped": true
+        },
+        {
+          "x": "FJAK",
+          "expected": "GKBL",
+          "prefix": "GGHL",
+          "stopped": true
+        }
+      ]
+    },
+    {
+      "kind": "factor",
+      "counts": {
+        "subset_prefix_checks": 784,
+        "protected_coordinate_checks": 8064,
+        "complete_panel_paths": 9,
+        "heldout_exact": 12,
+        "heldout_unterminated": 0,
+        "heldout_subset_disagreements": 0
+      },
+      "diagnostics": [
+        {
+          "rank": 24,
+          "elimination_cells": 8188,
+          "verified_terms": 16464,
+          "den_bits": 187,
+          "max_num_bits": 183
+        },
+        {
+          "rank": 24,
+          "elimination_cells": 8188,
+          "verified_terms": 16464,
+          "den_bits": 186,
+          "max_num_bits": 181
+        },
+        {
+          "rank": 24,
+          "elimination_cells": 8188,
+          "verified_terms": 16464,
+          "den_bits": 182,
+          "max_num_bits": 178
+        },
+        {
+          "rank": 24,
+          "elimination_cells": 8188,
+          "verified_terms": 16464,
+          "den_bits": 185,
+          "max_num_bits": 181
+        },
+        {
+          "rank": 24,
+          "elimination_cells": 8188,
+          "verified_terms": 16464,
+          "den_bits": 188,
+          "max_num_bits": 182
+        }
+      ],
+      "heldOutputs": [
+        {
+          "x": "LJIF",
+          "expected": "MKJG",
+          "prefix": "MKJG",
+          "stopped": true
+        },
+        {
+          "x": "LKJ",
+          "expected": "MLK",
+          "prefix": "MLK",
+          "stopped": true
+        },
+        {
+          "x": "AEI",
+          "expected": "BFJ",
+          "prefix": "BFJ",
+          "stopped": true
+        },
+        {
+          "x": "ILG",
+          "expected": "JMH",
+          "prefix": "JMH",
+          "stopped": true
+        },
+        {
+          "x": "ABCABC",
+          "expected": "BCDBCD",
+          "prefix": "BCDBCD",
+          "stopped": true
+        },
+        {
+          "x": "KEJA",
+          "expected": "LFKB",
+          "prefix": "LFKB",
+          "stopped": true
+        },
+        {
+          "x": "FCBG",
+          "expected": "GDCH",
+          "prefix": "GDCH",
+          "stopped": true
+        },
+        {
+          "x": "CCAF",
+          "expected": "DDBG",
+          "prefix": "DDBG",
+          "stopped": true
+        },
+        {
+          "x": "EEJI",
+          "expected": "FFKJ",
+          "prefix": "FFKJ",
+          "stopped": true
+        },
+        {
+          "x": "GIII",
+          "expected": "HJJJ",
+          "prefix": "HJJJ",
+          "stopped": true
+        },
+        {
+          "x": "ABK",
+          "expected": "BCL",
+          "prefix": "BCL",
+          "stopped": true
+        },
+        {
+          "x": "FJAK",
+          "expected": "GKBL",
+          "prefix": "GKBL",
+          "stopped": true
+        }
+      ]
+    }
+  ],
+  "edit_strings": 3,
+  "protected_strings": 6,
+  "held_out_strings": 12,
+  "teacher_internal_reads": 0,
+  "backward_steps": 0,
+  "physical_messages": 0,
+  "pretrained_models": 0,
+  "scope": "Single-process symbolic students. Exact arithmetic on integers. Held-out quality reported without a pass threshold."
+}

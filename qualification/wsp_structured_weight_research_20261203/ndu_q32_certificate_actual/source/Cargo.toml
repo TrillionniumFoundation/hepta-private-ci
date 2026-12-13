@@ -1,0 +1,20 @@
+[package]
+name = "hepta-ndu-q32-certificate-qualification"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "hepta_ndu_q32_certificate"
+path = "lib.rs"
+
+[[bin]]
+name = "ndu-q32-certificate-qualification"
+path = "main.rs"
+
+[dependencies]
+
+[profile.release]
+overflow-checks = true
+codegen-units = 1
+panic = "abort"

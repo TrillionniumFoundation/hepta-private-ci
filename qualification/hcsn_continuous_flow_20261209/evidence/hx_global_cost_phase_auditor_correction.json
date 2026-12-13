@@ -1,0 +1,27 @@
+{
+  "schema": "hepta.hcsn.global-phase.auditor-correction.v1",
+  "scope": "saved-data auditor only; frozen model, oracle, protocol, result and manifest unchanged",
+  "before_source": "audit_hx_global_cost_phase_evidence_attempt001.py",
+  "before_sha256": "d53769b48b00fe2ed1bd97ced4c0f9de2d2987241280720e069c6517ebb6ed9d",
+  "after_source": "audit_hx_global_cost_phase_evidence.py",
+  "after_sha256": "d85224992ef23bd70bb5fff8ac5d974f32f7b075892bddecb9273551dd6e7cf1",
+  "unified_diff": "--- audit_hx_global_cost_phase_evidence_attempt001.py\n+++ audit_hx_global_cost_phase_evidence.py\n@@ -192,7 +192,7 @@\n                     for n, term in zip(expected_n, item[\"terms\"]):\n                         assert term[\"generation\"] == n\n                         assert term[\"elapsed\"] == times[j]-n*spec[\"delay\"]\n-                        assert term[\"gap\"] == x+n*spec[\"reset_gap\"]-(n+1)*sol[\"threshold\"]\n+                        assert term[\"gap\"] == math.fsum((x, n*spec[\"reset_gap\"], -(n+1)*sol[\"threshold\"]))\n                         assert term[\"elapsed\"] > 0 and term[\"gap\"] > 0\n                         term_count += 1\n                 else:\n",
+  "first_observation": {
+    "configuration": "gamma_half",
+    "case_id": "small_0",
+    "ell": -36.0,
+    "time": 0.1,
+    "generation": 1,
+    "saved_compensated_gap": 0.1598305905758556,
+    "auditor_naive_gap": 0.15983059057585558,
+    "cause": "Auditor initially assumed left associative floating-point addition; frozen model uses math.fsum of the same three rounded terms."
+  },
+  "run_receipts": [
+    "hx_global_cost_phase_audit_run_001.json",
+    "hx_global_cost_phase_audit_run_002.json"
+  ],
+  "candidate_runs_added": 0,
+  "oracle_runs_added": 0,
+  "initial_source_preserved_exactly": true,
+  "storage_note": "Initial attempt to write this descriptive JSON returned ENOSPC and left a zero-byte file. This retry replaces only that empty file; no audit or model computation was repeated."
+}

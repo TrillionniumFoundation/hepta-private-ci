@@ -1,0 +1,25 @@
+{
+  "fresh_location": "/tmp/hcsn_transient_replay_qyf9p6tb",
+  "outputs_separate_from_frozen_inputs": true,
+  "both_array_archives_identical": true,
+  "initial_gate_failure_preserved": true,
+  "refined_gates_pass": true,
+  "independent_checks_pass": true,
+  "logs": [
+    {
+      "script": "study.py",
+      "stdout": "{\"all_numerical_checks_pass\": false, \"scientific_endpoints\": {\"learned_65161\": {\"joint_tv_improves_at_3_6_12\": true, \"instantaneous_price_improves_at_3_6_12\": true}, \"learned_65167\": {\"joint_tv_improves_at_3_6_12\": true, \"instantaneous_price_improves_at_3_6_12\": true}, \"learned_65171\": {\"joint_tv_improves_at_3_6_12\": true, \"instantaneous_price_improves_at_3_6_12\": true}}, \"elapsed_seconds\": 6.933502668005531}",
+      "stderr": ""
+    },
+    {
+      "script": "refinement.py",
+      "stdout": "{\"all_numerical_checks_pass\": true, \"checks\": {\"compact_builder_exact_match\": true, \"mass\": true, \"positivity\": true, \"projected_mass\": true, \"time_tv\": true, \"time_count\": true, \"space_tv\": true, \"space_count\": true, \"upper_tv\": true}, \"scientific_endpoints\": {\"learned_65161\": {\"joint_tv_improves_at_3_6_12\": true, \"instantaneous_price_improves_at_3_6_12\": true}, \"learned_65167\": {\"joint_tv_improves_at_3_6_12\": true, \"instantaneous_price_improves_at_3_6_12\": true}, \"learned_65171\": {\"joint_tv_improves_at_3_6_12\": true, \"instantaneous_price_improves_at_3_6_12\": true}}, \"elapsed_seconds\": 14.311160989003838}",
+      "stderr": ""
+    },
+    {
+      "script": "verify.py",
+      "stdout": "{\"all_checks_pass\": true, \"maximum_errors\": {\"event_sequence_max_error\": 4.7704895589362195e-18, \"joint_category_max_error\": 1.1657341758564144e-14, \"price_max_error\": 1.3822276656583199e-14, \"count_mean_max_error\": 1.2212453270876722e-13, \"reconstructed_mass_error\": 3.5482727867020003e-13}, \"fano_scientific_endpoints\": {\"learned_65161\": true, \"learned_65167\": true, \"learned_65171\": true}, \"elapsed_seconds\": 3.558502216001216}",
+      "stderr": ""
+    }
+  ]
+}

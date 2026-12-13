@@ -1,0 +1,693 @@
+{
+  "scope": "Independent fixed-policy pricing, local policy maximization, QVI, slope and boundary derivative review",
+  "contract_count": 8,
+  "rows": [
+    {
+      "contract": {
+        "drift": -0.15,
+        "volatility": 0.6,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.2,
+        "reset_level": 0.5,
+        "delay": 0.05
+      },
+      "regime": "positive_reset_gap",
+      "boundary": 0.08692790630570207,
+      "fixed_policy_value_error": 0.0,
+      "optimized_competing_policy_gain": 1.7763568394002505e-15,
+      "optimized_policy_boundary_error": 4.993973706790555e-10,
+      "qvi_max_continuation_residual": 2.7755575615628914e-17,
+      "value_left_slope": 0.0,
+      "value_right_slope": 1.5663026431411708e-06,
+      "event_left_slope": 0.0,
+      "event_right_slope": -2.832281417397553,
+      "event_right_derivative_limit": -2.832282748649727,
+      "inverse_cost_error": 1.3877787807814457e-16,
+      "derivatives": {
+        "reset_cost": {
+          "analytic": -0.9040145472891854,
+          "steps": [
+            {
+              "step": 1e-06,
+              "finite_difference": -0.9040145472760663,
+              "scaled_error": 1.3119061392785625e-11
+            },
+            {
+              "step": 1e-07,
+              "finite_difference": -0.9040145471095329,
+              "scaled_error": 1.796525150865591e-10
+            },
+            {
+              "step": 1e-08,
+              "finite_difference": -0.9040145465544214,
+              "scaled_error": 7.347640273991374e-10
+            }
+          ]
+        },
+        "reset_level": {
+          "analytic": 0.9551365894008288,
+          "steps": [
+            {
+              "step": 1e-06,
+              "finite_difference": 0.9551365894033825,
+              "scaled_error": 2.553735001242785e-12
+            },
+            {
+              "step": 1e-07,
+              "finite_difference": 0.9551365892646047,
+              "scaled_error": 1.3622414307690178e-10
+            },
+            {
+              "step": 1e-08,
+              "finite_difference": 0.9551365920401622,
+              "scaled_error": 2.6393334184859896e-09
+            }
+          ]
+        },
+        "reward_slope": {
+          "analytic": 0.18080290945783709,
+          "steps": [
+            {
+              "step": 1e-06,
+              "finite_difference": 0.18080290947741773,
+              "scaled_error": 1.9580642662830883e-11
+            },
+            {
+              "step": 1e-07,
+              "finite_difference": 0.18080290931088427,
+              "scaled_error": 1.469528110309426e-10
+            },
+            {
+              "step": 1e-08,
+              "finite_difference": 0.1808029059802152,
+              "scaled_error": 3.4776218849064122e-09
+            }
+          ]
+        }
+      }
+    },
+    {
+      "contract": {
+        "drift": 0.8,
+        "volatility": 0.6,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.2,
+        "reset_level": 0.5,
+        "delay": 0.05
+      },
+      "regime": "positive_reset_gap",
+      "boundary": 0.2446475760597815,
+      "fixed_policy_value_error": 3.552713678800501e-15,
+      "optimized_competing_policy_gain": 3.552713678800501e-15,
+      "optimized_policy_boundary_error": 1.4676826234905072e-07,
+      "qvi_max_continuation_residual": 2.220446049250313e-16,
+      "value_left_slope": 0.0,
+      "value_right_slope": 7.986500349943526e-06,
+      "event_left_slope": 0.0,
+      "event_right_slope": -6.747308042287514,
+      "event_right_derivative_limit": -6.747324209509283,
+      "inverse_cost_error": 2.7755575615628914e-17,
+      "derivatives": {
+        "reset_cost": {
+          "analytic": -0.42239153860855805,
+          "steps": [
+            {
+              "step": 1e-06,
+              "finite_difference": -0.42239153863476986,
+              "scaled_error": 2.6211810499887633e-11
+            },
+            {
+              "step": 1e-07,
+              "finite_difference": -0.422391538690281,
+              "scaled_error": 8.172296173114546e-11
+            },
+            {
+              "step": 1e-08,
+              "finite_difference": -0.42239153841272525,
+              "scaled_error": 1.9583279442514367e-10
+            }
+          ]
+        },
+        "reset_level": {
+          "analytic": 0.9790380308734683,
+          "steps": [
+            {
+              "step": 1e-06,
+              "finite_difference": 0.9790380308960511,
+              "scaled_error": 2.2582824499295384e-11
+            },
+            {
+              "step": 1e-07,
+              "finite_difference": 0.979038030646251,
+              "scaled_error": 2.2721735604136484e-10
+            },
+            {
+              "step": 1e-08,
+              "finite_difference": 0.97903803397692,
+              "scaled_error": 3.1034517178341048e-09
+            }
+          ]
+        },
+        "reward_slope": {
+          "analytic": 0.08447830772171161,
+          "steps": [
+            {
+              "step": 1e-06,
+              "finite_difference": 0.0844783077380562,
+              "scaled_error": 1.6344592346229092e-11
+            },
+            {
+              "step": 1e-07,
+              "finite_difference": 0.08447830768254505,
+              "scaled_error": 3.9166558885028735e-11
+            },
+            {
+              "step": 1e-08,
+              "finite_difference": 0.08447830768254505,
+              "scaled_error": 3.9166558885028735e-11
+            }
+          ]
+        }
+      }
+    },
+    {
+      "contract": {
+        "drift": -2.0,
+        "volatility": 0.6,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.2,
+        "reset_level": 0.5,
+        "delay": 0.05
+      },
+      "regime": "positive_reset_gap",
+      "boundary": -0.391590315279277,
+      "fixed_policy_value_error": 6.8833827526759706e-15,
+      "optimized_competing_policy_gain": 8.770761894538737e-15,
+      "optimized_policy_boundary_error": 3.4994230291296446e-09,
+      "qvi_max_continuation_residual": 0.0,
+      "value_left_slope": 0.0,
+      "value_right_slope": 2.466915560717098e-07,
+      "event_left_slope": 0.0,
+      "event_right_slope": -1.0829541947643406,
+      "event_right_derivative_limit": -1.082954274629153,
+      "inverse_cost_error": 1.3877787807814457e-16,
+      "derivatives": {
+        "reset_cost": {
+          "analytic": -2.1947638890992667,
+          "steps": [
+            {
+              "step": 1e-06,
+              "finite_difference": -2.1947638891295362,
+              "scaled_error": 1.3791717998883597e-11
+            },
+            {
+              "step": 1e-07,
+              "finite_difference": -2.1947638895181143,
+              "scaled_error": 1.908394909045503e-10
+            },
+            {
+              "step": 1e-08,
+              "finite_difference": -2.1947638872976682,
+              "scaled_error": 8.208620685564022e-10
+            }
+          ]
+        },
+        "reset_level": {
+          "analytic": 0.89108074220691,
+          "steps": [
+            {
+              "step": 1e-06,
+              "finite_difference": 0.8910807422213285,
+              "scaled_error": 1.4418466420806908e-11
+            },
+            {
+              "step": 1e-07,
+              "finite_difference": 0.8910807416939726,
+              "scaled_error": 5.129374702761424e-10
+            },
+            {
+              "step": 1e-08,
+              "finite_difference": 0.8910807453021974,
+              "scaled_error": 3.0952873597556163e-09
+            }
+          ]
+        },
+        "reward_slope": {
+          "analytic": 0.43895277781985337,
+          "steps": [
+            {
+              "step": 1e-06,
+              "finite_difference": 0.43895277779260056,
+              "scaled_error": 2.725281111892741e-11
+            },
+            {
+              "step": 1e-07,
+              "finite_difference": 0.43895277745953365,
+              "scaled_error": 3.6031971850647437e-10
+            },
+            {
+              "step": 1e-08,
+              "finite_difference": 0.4389527741288646,
+              "scaled_error": 3.690988792381944e-09
+            }
+          ]
+        }
+      }
+    },
+    {
+      "contract": {
+        "drift": -0.15,
+        "volatility": 0.6,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.2,
+        "reset_level": 0.5,
+        "delay": 0.0
+      },
+      "regime": "positive_reset_gap",
+      "boundary": 0.12151597740935272,
+      "fixed_policy_value_error": 0.0,
+      "optimized_competing_policy_gain": 0.0,
+      "optimized_policy_boundary_error": 6.798654167416984e-09,
+      "qvi_max_continuation_residual": 0.0,
+      "value_left_slope": 0.0,
+      "value_right_slope": 1.5663026431411708e-06,
+      "event_left_slope": 0.0,
+      "event_right_slope": -3.139873460344944,
+      "event_right_derivative_limit": -3.139874935846676,
+      "inverse_cost_error": 2.7755575615628914e-17,
+      "derivatives": {
+        "reset_cost": {
+          "analytic": -1.0021925318110725,
+          "steps": [
+            {
+              "step": 1e-06,
+              "finite_difference": -1.002192531796009,
+              "scaled_error": 1.503055103682793e-11
+            },
+            {
+              "step": 1e-07,
+              "finite_difference": -1.0021925320180536,
+              "scaled_error": 2.065282791050932e-10
+            },
+            {
+              "step": 1e-08,
+              "finite_difference": -1.0021925317404978,
+              "scaled_error": 7.042025857230822e-11
+            }
+          ]
+        },
+        "reset_level": {
+          "analytic": 1.0,
+          "steps": [
+            {
+              "step": 1e-06,
+              "finite_difference": 1.000000000001,
+              "scaled_error": 1.000088900582341e-12
+            },
+            {
+              "step": 1e-07,
+              "finite_difference": 0.9999999997511999,
+              "scaled_error": 2.488000916400779e-10
+            },
+            {
+              "step": 1e-08,
+              "finite_difference": 1.0000000022492017,
+              "scaled_error": 2.2492017137665243e-09
+            }
+          ]
+        },
+        "reward_slope": {
+          "analytic": 0.2004385063622145,
+          "steps": [
+            {
+              "step": 1e-06,
+              "finite_difference": 0.20043850637585514,
+              "scaled_error": 1.3640644169754523e-11
+            },
+            {
+              "step": 1e-07,
+              "finite_difference": 0.2004385060705438,
+              "scaled_error": 2.916706876021635e-10
+            },
+            {
+              "step": 1e-08,
+              "finite_difference": 0.20043850468276503,
+              "scaled_error": 1.6794494683836092e-09
+            }
+          ]
+        }
+      }
+    },
+    {
+      "contract": {
+        "drift": -0.15,
+        "volatility": 0.6,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 1e-08,
+        "reset_level": 0.5,
+        "delay": 0.0
+      },
+      "regime": "positive_reset_gap",
+      "boundary": 0.49992010127674813,
+      "fixed_policy_value_error": 3.019806626980426e-14,
+      "optimized_competing_policy_gain": -6.927791673660977e-14,
+      "optimized_policy_boundary_error": 6.795942697479518e-10,
+      "qvi_max_continuation_residual": 2.220446049250313e-16,
+      "value_left_slope": 0.0,
+      "value_right_slope": 1.5663026431411708e-06,
+      "event_left_slope": 0.0,
+      "event_right_slope": -12516.30862498132,
+      "event_right_derivative_limit": -12516.314507194707,
+      "inverse_cost_error": 3.8728596279732756e-21,
+      "derivatives": {
+        "reset_cost": {
+          "analytic": -3994.9861638443444,
+          "steps": [
+            {
+              "step": 1.0000000000000001e-11,
+              "finite_difference": -3994.986663702349,
+              "scaled_error": 1.2512133555202227e-07
+            },
+            {
+              "step": 1.0000000000000002e-12,
+              "finite_difference": -3994.986147448642,
+              "scaled_error": 4.104069898436504e-09
+            },
+            {
+              "step": 1.0000000000000002e-13,
+              "finite_difference": -3994.98628622652,
+              "scaled_error": 3.0633942268021874e-08
+            }
+          ]
+        },
+        "reset_level": {
+          "analytic": 1.0,
+          "steps": [
+            {
+              "step": 1e-06,
+              "finite_difference": 1.000000000001,
+              "scaled_error": 1.000088900582341e-12
+            },
+            {
+              "step": 1e-07,
+              "finite_difference": 0.9999999997511999,
+              "scaled_error": 2.488000916400779e-10
+            },
+            {
+              "step": 1e-08,
+              "finite_difference": 1.0000000022492017,
+              "scaled_error": 2.2492017137665243e-09
+            }
+          ]
+        },
+        "reward_slope": {
+          "analytic": 3.994986163844344e-05,
+          "steps": [
+            {
+              "step": 1e-06,
+              "finite_difference": 3.99498489844774e-05,
+              "scaled_error": 1.2653966043670462e-11
+            },
+            {
+              "step": 1e-07,
+              "finite_difference": 3.994998776235548e-05,
+              "scaled_error": 1.261239120344741e-10
+            },
+            {
+              "step": 1e-08,
+              "finite_difference": 3.9948599983574695e-05,
+              "scaled_error": 1.2616548687469716e-09
+            }
+          ]
+        }
+      }
+    },
+    {
+      "contract": {
+        "drift": -0.15,
+        "volatility": 0.6,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.2,
+        "reset_level": -10.0,
+        "delay": 0.05
+      },
+      "regime": "release_into_stopping_region",
+      "boundary": -4.594016029523736,
+      "fixed_policy_value_error": 1.7763568394002505e-15,
+      "optimized_competing_policy_gain": 1.7763568394002505e-15,
+      "optimized_policy_boundary_error": 1.174013775084859e-09,
+      "qvi_max_continuation_residual": 0.0,
+      "value_left_slope": 0.0,
+      "value_right_slope": 1.566746732351021e-06,
+      "event_left_slope": 0.0,
+      "event_right_slope": -63.13121049572601,
+      "event_right_derivative_limit": -63.131240153686626,
+      "inverse_cost_error": 2.7755575615628914e-17,
+      "derivatives": {
+        "reset_cost": {
+          "analytic": -20.150374998593758,
+          "steps": [
+            {
+              "step": 1e-06,
+              "finite_difference": -20.150374998362253,
+              "scaled_error": 1.1488891966915414e-11
+            },
+            {
+              "step": 1e-07,
+              "finite_difference": -20.15037499969452,
+              "scaled_error": 5.46273778118437e-11
+            },
+            {
+              "step": 1e-08,
+              "finite_difference": -20.150374968608276,
+              "scaled_error": 1.4880855836925358e-09
+            }
+          ]
+        },
+        "reset_level": {
+          "analytic": 0.0,
+          "steps": [
+            {
+              "step": 9.999999999999999e-06,
+              "finite_difference": 0.0,
+              "scaled_error": 0.0
+            },
+            {
+              "step": 1e-06,
+              "finite_difference": 0.0,
+              "scaled_error": 0.0
+            },
+            {
+              "step": 1e-07,
+              "finite_difference": 0.0,
+              "scaled_error": 0.0
+            }
+          ]
+        },
+        "reward_slope": {
+          "analytic": 4.030074999718752,
+          "steps": [
+            {
+              "step": 1e-06,
+              "finite_difference": 4.030074999494815,
+              "scaled_error": 5.5566537385294376e-11
+            },
+            {
+              "step": 1e-07,
+              "finite_difference": 4.030074998162547,
+              "scaled_error": 3.8614788627908995e-10
+            },
+            {
+              "step": 1e-08,
+              "finite_difference": 4.030074984839871,
+              "scaled_error": 3.6919613752170453e-09
+            }
+          ]
+        }
+      }
+    },
+    {
+      "contract": {
+        "drift": -0.15,
+        "volatility": 0.6,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.2,
+        "reset_level": -4.594016029523736,
+        "delay": 0.05
+      },
+      "regime": "release_into_stopping_region",
+      "boundary": -4.594016029523736,
+      "fixed_policy_value_error": 1.7763568394002505e-15,
+      "optimized_competing_policy_gain": 1.7763568394002505e-15,
+      "optimized_policy_boundary_error": 3.4884076960395305e-08,
+      "qvi_max_continuation_residual": 0.0,
+      "value_left_slope": 0.0,
+      "value_right_slope": 1.566746732351021e-06,
+      "event_left_slope": 0.0,
+      "event_right_slope": -63.13121049572601,
+      "event_right_derivative_limit": -63.131240153686626,
+      "inverse_cost_error": 2.7755575615628914e-17,
+      "derivatives": {
+        "reset_cost": {
+          "analytic": -20.150374998593758,
+          "steps": [
+            {
+              "step": 1e-06,
+              "finite_difference": -20.144069931227193,
+              "scaled_error": 0.00031290074586726114
+            },
+            {
+              "step": 1e-07,
+              "finite_difference": -20.14974377573253,
+              "scaled_error": 3.132561360623233e-05
+            },
+            {
+              "step": 1e-08,
+              "finite_difference": -20.150311863531556,
+              "scaled_error": 3.1331953974375828e-06
+            }
+          ]
+        },
+        "reset_level": {
+          "analytic": 0.0,
+          "steps": [
+            {
+              "step": 4.594016029523736e-06,
+              "finite_difference": 7.140647310743313e-05,
+              "scaled_error": 7.140647310743313e-05
+            },
+            {
+              "step": 4.594016029523736e-07,
+              "finite_difference": 7.1427159820386924e-06,
+              "scaled_error": 7.1427159820386924e-06
+            },
+            {
+              "step": 4.5940160295237355e-08,
+              "finite_difference": 7.153349339164479e-07,
+              "scaled_error": 7.153349339164479e-07
+            }
+          ]
+        },
+        "reward_slope": {
+          "analytic": 4.030074999718752,
+          "steps": [
+            {
+              "step": 1e-06,
+              "finite_difference": 4.029822542772621,
+              "scaled_error": 6.264323769381829e-05
+            },
+            {
+              "step": 1e-07,
+              "finite_difference": 4.030049742809183,
+              "scaled_error": 6.267106585082997e-06
+            },
+            {
+              "step": 1e-08,
+              "finite_difference": 4.030072453531375,
+              "scaled_error": 6.317965242734286e-07
+            }
+          ]
+        }
+      }
+    },
+    {
+      "contract": {
+        "drift": -0.15,
+        "volatility": 0.6,
+        "discount": 0.3,
+        "reward_slope": 2.0,
+        "reset_cost": 0.2,
+        "reset_level": -5.0,
+        "delay": 0.4
+      },
+      "regime": "release_into_stopping_region",
+      "boundary": -0.8292409578296621,
+      "fixed_policy_value_error": 0.0,
+      "optimized_competing_policy_gain": 1.7763568394002505e-15,
+      "optimized_policy_boundary_error": 1.9296520714640053e-08,
+      "qvi_max_continuation_residual": 0.0,
+      "value_left_slope": 0.0,
+      "value_right_slope": 3.1330493754921918e-06,
+      "event_left_slope": 0.0,
+      "event_right_slope": -8.311858016085694,
+      "event_right_derivative_limit": -8.311861923190264,
+      "inverse_cost_error": 0.0,
+      "derivatives": {
+        "reset_cost": {
+          "analytic": -1.3264996401233842,
+          "steps": [
+            {
+              "step": 1e-06,
+              "finite_difference": -1.3264996400752516,
+              "scaled_error": 3.628542937646179e-11
+            },
+            {
+              "step": 1e-07,
+              "finite_difference": -1.3264996401307627,
+              "scaled_error": 5.562415547261269e-12
+            },
+            {
+              "step": 1e-08,
+              "finite_difference": -1.3264996323592015,
+              "scaled_error": 5.853135873773967e-09
+            }
+          ]
+        },
+        "reset_level": {
+          "analytic": 0.0,
+          "steps": [
+            {
+              "step": 4.9999999999999996e-06,
+              "finite_difference": 0.0,
+              "scaled_error": 0.0
+            },
+            {
+              "step": 5e-07,
+              "finite_difference": 0.0,
+              "scaled_error": 0.0
+            },
+            {
+              "step": 5e-08,
+              "finite_difference": 0.0,
+              "scaled_error": 0.0
+            }
+          ]
+        },
+        "reward_slope": {
+          "analytic": 0.13264996401233842,
+          "steps": [
+            {
+              "step": 2e-06,
+              "finite_difference": 0.1326499639853207,
+              "scaled_error": 2.7017721393463034e-11
+            },
+            {
+              "step": 2e-07,
+              "finite_difference": 0.13264996379103167,
+              "scaled_error": 2.2130675070286543e-10
+            },
+            {
+              "step": 2e-08,
+              "finite_difference": 0.13264996323592015,
+              "scaled_error": 7.764182630154437e-10
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "max_fixed_policy_value_error": 3.019806626980426e-14,
+  "max_competing_policy_gain": 8.770761894538737e-15,
+  "event_channel_not_smooth_at_boundary": true,
+  "source_sha256": {
+    "/workspace/scratch/b8510cbbf9fb/math_work/new_free_boundary/model.py": "fe73b82eb2c1d7bce5e033f4ae3937d1fe156322082bac536eb5d8691ef6a2e1",
+    "/workspace/scratch/b8510cbbf9fb/repo_audit/review_free_boundary.py": "ee12a808d2ada08a7dda72d71ee256dce4c749557c53f0878008f5857a03a973"
+  }
+}

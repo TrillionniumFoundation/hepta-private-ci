@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/tmp/hcsn_20261204/fullphase_artifact_revalidation/seed65003/validate_fullphase.py", line 476, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/tmp/hcsn_20261204/fullphase_artifact_revalidation/seed65003/validate_fullphase.py", line 467, in main
+    result = self_test(args.source) if args.self_test else validate(args.source, args.result, args.predictions)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/hcsn_20261204/fullphase_artifact_revalidation/seed65003/validate_fullphase.py", line 248, in validate
+    "plan_sha256": digest(Path(__file__).with_name("VALIDATION_PLAN.md").read_bytes()),
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/hcsn_20261204/fullphase_artifact_revalidation/seed65003/VALIDATION_PLAN.md'

@@ -1,0 +1,187 @@
+{
+  "sets": [
+    {
+      "name": "ordered_internal_thresholds",
+      "rank": [
+        3,
+        5,
+        6
+      ],
+      "sse": {
+        "H": 0.020985534268385557,
+        "free": 0.020335722338458446,
+        "triangle": 0.021308376459845686
+      },
+      "ridge": [
+        {
+          "lambda": 0.01,
+          "parts": {
+            "free_column_floor": 0.020335722338458446,
+            "triangle_increment": 0.0009726541213872386,
+            "positive_ridge_increment": 0.00019707359881180667,
+            "saved_solver_difference": 7.561732239340756e-18
+          },
+          "actual_error": 0.04217843655270311,
+          "actual_ratio": 0.02316780250523004
+        },
+        {
+          "lambda": 0.25,
+          "parts": {
+            "free_column_floor": 0.020335722338458446,
+            "triangle_increment": 0.0009726541213872386,
+            "positive_ridge_increment": 0.08849343567012379,
+            "saved_solver_difference": 1.647933253596912e-16
+          },
+          "actual_error": 0.050289386617087053,
+          "actual_ratio": 0.02762299109399216
+        }
+      ],
+      "bounds": {
+        "unit": "absolute stationary cost K",
+        "lower": 0.023515416049363608,
+        "upper": 0.02352062472096344,
+        "lower_ratio": 0.01291656494140625,
+        "upper_ratio": 0.012919425964355469,
+        "ratio_width": 2.86102294921875e-06
+      },
+      "min_dual_vertex_gap": 7.729490317442677e-06,
+      "min_primal_signed_slack": 1.001456608175571e-05,
+      "actual": {
+        "ls": {
+          "theta": [
+            -2.163135303577515,
+            0.005040150364238106,
+            0.4952284361807255,
+            0.0625,
+            0.875
+          ],
+          "gains": {
+            "u_E": 0.0625,
+            "u_N": 0.875,
+            "g_E": 0.022277061023867898,
+            "g_N": 0.46516245767829745,
+            "q_materialized_float_diagnostic": 0.703125
+          },
+          "max_abs_computed_cost_error": 0.04286139191428614,
+          "max_computed_error_ratio": 0.023542936726179003,
+          "computed_vs_exact_binary_max_bound": 2.1391589728026682e-11
+        },
+        "minimax": {
+          "theta": [
+            -2.322936583861917,
+            -0.012561159403996318,
+            -0.33346857470942565,
+            0.26189039541462605,
+            0.06251001459944727
+          ],
+          "gains": {
+            "u_E": 0.26189039541462605,
+            "u_N": 0.06251001459944727,
+            "g_E": 0.09334637312346428,
+            "g_N": 0.03323121373781159,
+            "q_materialized_float_diagnostic": 0.243300307510555
+          },
+          "max_abs_computed_cost_error": 0.0235190941175474,
+          "max_computed_error_ratio": 0.012918585233390671,
+          "computed_vs_exact_binary_max_bound": 2.0107224008733802e-11
+        }
+      }
+    },
+    {
+      "name": "mixed_internal_thresholds",
+      "rank": [
+        3,
+        5,
+        6
+      ],
+      "sse": {
+        "H": 10.702728138770482,
+        "free": 1.225187147961537e-05,
+        "triangle": 10.753475126599685
+      },
+      "ridge": [
+        {
+          "lambda": 0.01,
+          "parts": {
+            "free_column_floor": 1.225187147961537e-05,
+            "triangle_increment": 10.753462874728207,
+            "positive_ridge_increment": 9.661257762152422e-06,
+            "saved_solver_difference": 1.111750089964402e-18
+          },
+          "actual_error": 0.8646284615185923,
+          "actual_ratio": 0.47492375427035277
+        },
+        {
+          "lambda": 0.25,
+          "parts": {
+            "free_column_floor": 1.225187147961537e-05,
+            "triangle_increment": 10.753462874728207,
+            "positive_ridge_increment": 0.11263980105074638,
+            "saved_solver_difference": -1.0267272415973353e-16
+          },
+          "actual_error": 0.8553423538221491,
+          "actual_ratio": 0.46982307423721137
+        }
+      ],
+      "bounds": {
+        "unit": "absolute stationary cost K",
+        "lower": 0.6031225018874582,
+        "upper": 0.603127710559058,
+        "lower_ratio": 0.3312835693359375,
+        "upper_ratio": 0.3312864303588867,
+        "ratio_width": 2.86102294921875e-06
+      },
+      "min_dual_vertex_gap": 5.815154203831817e-06,
+      "min_primal_signed_slack": 9.015398826690458e-06,
+      "actual": {
+        "ls": {
+          "theta": [
+            0.4433552556857898,
+            0.2165466620352619,
+            0.3939243031162906,
+            0.0625,
+            0.875
+          ],
+          "gains": {
+            "u_E": 0.0625,
+            "u_N": 0.875,
+            "g_E": 0.022277061023867898,
+            "g_N": 0.46516245767829745,
+            "q_materialized_float_diagnostic": 0.703125
+          },
+          "max_abs_computed_cost_error": 0.8647647886936788,
+          "max_computed_error_ratio": 0.4749986361608788,
+          "computed_vs_exact_binary_max_bound": 2.1686446517046653e-11
+        },
+        "minimax": {
+          "theta": [
+            0.2971832279645996,
+            -0.6970016594713349,
+            -0.07267683522561957,
+            0.8749819689936753,
+            0.06250901550316237
+          ],
+          "gains": {
+            "u_E": 0.8749819689936753,
+            "u_N": 0.06250901550316237,
+            "g_E": 0.3118724274888991,
+            "g_N": 0.03323068260400206,
+            "q_materialized_float_diagnostic": 0.7031182383726283
+          },
+          "max_abs_computed_cost_error": 0.6031248340112355,
+          "max_computed_error_ratio": 0.3312848503265931,
+          "computed_vs_exact_binary_max_bound": 1.68465729710349e-10
+        }
+      }
+    }
+  ],
+  "width": 1.8205626771542747,
+  "operations": {
+    "stationary_api_calls": 162,
+    "target_curve_calls": 0,
+    "target_state_calls": 0,
+    "controller_evaluations": 162,
+    "outer_root_solves": 24,
+    "backward_calls": 0
+  }
+}

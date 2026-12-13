@@ -681,6 +681,14 @@ impl CodexThread {
         self.session.recovery_epoch_if_idle(turn_id).await
     }
 
+    /// Waits only for the current interrupted turn's durability fence before
+    /// capturing a recovery epoch. A different turn invalidates the result.
+    pub async fn recovery_epoch_after_interruption(&self, turn_id: &str) -> Option<u64> {
+        self.session
+            .recovery_epoch_after_interruption(turn_id)
+            .await
+    }
+
     /// Resumes an interrupted regular turn only when the thread is idle.
     ///
     /// Recovery starts no new user input and preserves the turn ID that was

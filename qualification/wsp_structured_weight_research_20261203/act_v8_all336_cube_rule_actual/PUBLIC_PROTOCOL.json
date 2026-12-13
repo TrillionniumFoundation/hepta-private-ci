@@ -1,0 +1,254 @@
+{
+  "action_profile_id": "dde97cdc565f3e5b976fb4c2768a7dd15ea678dd0faa8dbba1520160912f82ed",
+  "adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "budget": {
+    "CPU_hard_limit": 5,
+    "CPU_soft_limit": 4,
+    "emergency_wall_seconds": 20,
+    "whole_CPU_seconds": 3,
+    "whole_wall_seconds": 15
+  },
+  "candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+  "centers": [
+    "original",
+    "current"
+  ],
+  "created_UTC": "2026-12-03T04:57:14.559937+00:00",
+  "expected_work": {
+    "absolute_base_products": 86016,
+    "bound_parameter_rounding_trace_words": 256,
+    "complete_row_center_cases": 336,
+    "exact_reference_C_products": 128,
+    "fixed_ideal_rule_predicates": 1008,
+    "fresh_rows": 0,
+    "hidden_endpoint_words_lifted_without_rounding": 86016,
+    "hidden_norm_square_products": 10752,
+    "linear_box_endpoint_products": 172032,
+    "matrix_loss_equalities": 336,
+    "new_GELU_calls": 0,
+    "new_NN_calls": 0,
+    "new_W1_products": 0,
+    "new_cube_constructions": 0,
+    "new_gradient_calls": 0,
+    "new_graph_DP": 0,
+    "new_parameter_RNE32_calls": 0,
+    "new_parameter_edits": 0,
+    "new_softmax_or_exp_calls": 0,
+    "old_lower_and_remaining_equalities": 672,
+    "readout_error_equalities": 672,
+    "reference_C_square_products": 128,
+    "unique_adapter_factor_words": 66,
+    "unique_head_readout_words": 514
+  },
+  "fixed_temperature_exact": {
+    "denominator_hex": "400",
+    "numerator_hex": "2a03a9"
+  },
+  "frozen_protocol_original": {
+    "bytes": 10212,
+    "sha256": "8411489370ff57e6dfb3c83bb27e500b097185f3951cf7ada4f4c81d946dd9c5"
+  },
+  "input_pins_without_local_paths": {
+    "ADAPTER": {
+      "bytes": 9988,
+      "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0"
+    },
+    "CANDIDATE": {
+      "bytes": 219353,
+      "sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9"
+    },
+    "CUBE_PROOF": {
+      "bytes": 13481,
+      "sha256": "debd9ada54d7bc4a20dacfd75b8bfeb0feff311ede0b163101737aa88386d6b5"
+    },
+    "HEAD": {
+      "bytes": 397208,
+      "sha256": "e8ccde9e74a53e82d4200d6baee49944e25581ce22185f69c9f7e946dc1f4617"
+    },
+    "INPUT772": {
+      "bytes": 129696,
+      "sha256": "ca4691a57c7a6493abe2f44816aac4ba45abac27e447e4d338394b1fe2cbd4ed"
+    },
+    "NATIVE_PROTOCOL": {
+      "bytes": 7640,
+      "sha256": "623946061ae66032cc251a3b182cfccf5369d45cd2ca172b6153c06d0c7bb8f5"
+    },
+    "NATIVE_QUALIFICATION": {
+      "bytes": 20901,
+      "sha256": "245169cc173d292c29a73b667480aa2f140e84de21af9095ea24933b46ccb0f1"
+    },
+    "NATIVE_SOURCE_BINDING": {
+      "bytes": 3681,
+      "sha256": "03cb8f884d69812fefa54b9f5af5e8667a47f698e4a3698922bed884273f5c97"
+    },
+    "NATIVE_STDOUT": {
+      "bytes": 6977432,
+      "sha256": "f5f04742d1f55eeb90aa18dbd55d8be06123f104d185211a1d1c1fa371d8b27a"
+    },
+    "NATIVE_VERIFIER": {
+      "bytes": 15453,
+      "sha256": "bf3d3465ae3e68ea49ed35ca4b430efe9a6b18204760c30effd00bf29228b65c"
+    },
+    "PARAMETER_TRACE": {
+      "bytes": 8942,
+      "sha256": "2dbd60f4f9e782f6b7377a9c23419b4dd60a1effc53fe3c6184bbcd12de089cb"
+    },
+    "REFERENCE_PROTOCOL": {
+      "bytes": 19042,
+      "sha256": "1aade4173cad020714106c2bbe3de86cba87784308902aee58765d3cf60e2f76"
+    },
+    "REFERENCE_RESULT": {
+      "bytes": 593614,
+      "sha256": "85b9a5f6efaa8cebfa11aaf558f406138ae9eaa8faaeb561dbbcf22b50969f89"
+    },
+    "REFERENCE_SOURCE": {
+      "bytes": 27584,
+      "sha256": "620b73f17eafed1b3b017c7f25c6799ce776c481005fda0830c26d84b26fbca6"
+    },
+    "SOURCE_RULE_REVIEW": {
+      "bytes": 3109,
+      "sha256": "adfb3150447fdddc6580795a030c50e734e6f018a14a99dd5965f8b2b6d9f096"
+    },
+    "V2_RESEARCH_RULE_SOURCE": {
+      "bytes": 14484,
+      "sha256": "57107c7d5ba3eb72dd20ca7985a454f7c70b9c57dcfe417454fa49396edd5674"
+    },
+    "V2_TRAINING_SOURCE": {
+      "bytes": 13739,
+      "sha256": "4fe1f0131d75fea5b566e5a38971d785d0e3dd1dd05d99ae594e83fe86b06085"
+    },
+    "V8_PREDICT_SOURCE": {
+      "bytes": 22255,
+      "sha256": "5aeaf0649edc3e9064b94e250c52962a6b19cc36518365230ac58135e5bf88c7"
+    },
+    "V8_TRAINING_SOURCE": {
+      "bytes": 8456,
+      "sha256": "ea634519076d8293cf51faac6fbaf3346bbae477d60be042229c533d29c8b21d"
+    }
+  },
+  "method": {
+    "conditional_head_domain": "Exactly original336 retained rank1P64 stored-matrix-ball RNE32/epsilon/finite-output families.",
+    "integer_grids": {
+      "hidden_DH": "(2^24-1546)*2^173",
+      "hidden_lift_power2": 47,
+      "native_hidden_D": "(2^24-1546)*2^126",
+      "parameter_DV_power2": 298
+    },
+    "new_upper": "Exact other endpoint of each complete retained hidden box; never use old minimum as a point center.",
+    "old_lower": "Independently reconstruct and match every old lower and complete remaining lower.",
+    "rule": "Only frozen T and ideal source sigmoid/OOD semantics. Actual opaque F64 softmax/exp/div/sub conformance not proved."
+  },
+  "negative_result_policy": "Complete INCONCLUSIVE and DOMAIN_NOT_CERTIFIED cases remain results; incomplete/budget failure never becomes success.",
+  "owner_scope": "Single stdlib process, no subprocess. Full setup/input/source/output/hash/ZIP/reserve cost through final snapshot; only small final receipt and exit excluded.",
+  "preparation_not_execution": false,
+  "profiles": [
+    {
+      "activation_error_condition": 0,
+      "cube_upper": 1
+    },
+    {
+      "activation_error_condition": 1,
+      "cube_upper": 1
+    },
+    {
+      "activation_error_condition": 0,
+      "cube_upper": 2
+    },
+    {
+      "activation_error_condition": 1,
+      "cube_upper": 2
+    }
+  ],
+  "publication_projection_not_executed_protocol": true,
+  "reused_prior_science": {
+    "complete_prior_cost_not_included_in_new_incremental_audit": true,
+    "native_complete_qualification_sha256": "245169cc173d292c29a73b667480aa2f140e84de21af9095ea24933b46ccb0f1",
+    "native_full_stdout_sha256": "f5f04742d1f55eeb90aa18dbd55d8be06123f104d185211a1d1c1fa371d8b27a",
+    "native_positive_invocations_reexecuted": 0,
+    "new_W1_reconstructions": 0,
+    "prior_fraction_result_sha256": "85b9a5f6efaa8cebfa11aaf558f406138ae9eaa8faaeb561dbbcf22b50969f89"
+  },
+  "rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41
+  ],
+  "schema": "hepta.act.v8-retained-cube-ideal-rule-bridge.protocol.v1",
+  "scientific_executions_started": 0,
+  "scope_flags": {
+    "activation_global_error_proved": false,
+    "deployed_F64_norm_filter_equivalence_proved": false,
+    "new_NN": false,
+    "new_fresh_rows": false,
+    "new_parameters": false,
+    "new_softmax": false,
+    "opaque_backend_conformance_proved": false,
+    "production_eligible": false
+  },
+  "selection": "All336 cases and8 families. No dropping failure, shrinking ball/cube/epsilon, changing T, new NN or fit.",
+  "sources": {
+    "INPUT_PROVENANCE.json": {
+      "bytes": 8329,
+      "sha256": "950d0efec6e9c8bdb9f2e22c918fed3cd0d073ef6b54cbaff854bf8721ac4081"
+    },
+    "METHOD_ZH.md": {
+      "bytes": 8693,
+      "sha256": "af0a72f92b1e5c668b62a1beaa67c9e8a5b78515dcd538496bedb1fd8e8421ba"
+    },
+    "bridge.py": {
+      "bytes": 30464,
+      "sha256": "848d334ac11de9ed51273b888acdd2dce6ffa63f537e48d9dc295e55fee4552a"
+    },
+    "prepare_review.py": {
+      "bytes": 9332,
+      "sha256": "bee33646b437dc52b49f284ed5f40813d1ed696754dbc515897eaad1fe7e7b40"
+    }
+  },
+  "status": "FROZEN_AFTER_PARENT_REVIEW",
+  "storage": {
+    "minimum_available_bytes": 2147483648,
+    "observed_st_dev": 41,
+    "original_tmp_and_workspace_ENOSPC_not_reclassified": true,
+    "reference_root": "/home/agent/wsp-20a6-storage",
+    "reserve_bytes": 1048576
+  }
+}

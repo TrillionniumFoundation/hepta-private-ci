@@ -1,0 +1,327 @@
+{
+  "schema": "hepta.dev-native-owner-worker-qualification.v2",
+  "frozen": true,
+  "product_source": "d124eb77381dca419a0ceba49167fe251171da82",
+  "format_base": "674d37b241e814ec241f95dc234a355da1db7fe8",
+  "packages": {
+    "codex-hepta-neuron": "codex-rs/hepta-neuron",
+    "codex-hepta-agentd": "codex-rs/hepta-agentd",
+    "codex-skills-extension": "codex-rs/ext/skills",
+    "codex-utils-pty": "codex-rs/utils/pty",
+    "codex-http-client": "codex-rs/http-client",
+    "codex-hepta-infer-worker-host": "codex-rs/hepta-infer-worker-host",
+    "codex-hepta-memory": "codex-rs/hepta-memory"
+  },
+  "required": [
+    [
+      "codex-hepta-infer-worker-host",
+      "native_app_server::tests::capture_tests::capture_rejects_changed_payload_identity_transport_and_terminal"
+    ],
+    [
+      "codex-hepta-infer-worker-host",
+      "native_app_server::tests::capture_tests::unsuccessful_settlement_and_capacity_never_publish_a_success_sample"
+    ],
+    [
+      "codex-hepta-infer-worker-host",
+      "native_app_server::tests::replay_tests::native_turn_replay_rejects_context_external_inputs_and_expanded_memory"
+    ],
+    [
+      "codex-hepta-infer-worker-host",
+      "native_app_server::tests::replay_tests::native_turn_replay_revalidates_exact_memory_cell_workspace_and_withdrawals"
+    ],
+    [
+      "codex-hepta-infer-worker-host",
+      "native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone"
+    ],
+    [
+      "codex-hepta-infer-worker-host",
+      "native_app_server::tests::record_tests::native_record_concurrent_publish_is_private_and_create_only"
+    ],
+    [
+      "codex-hepta-infer-worker-host",
+      "native_app_server::tests::record_tests::native_record_rejects_context_and_full_serialized_bounds_without_publication"
+    ],
+    [
+      "codex-hepta-infer-worker-host",
+      "native_app_server::tests::record_tests::native_record_refuses_symlinks_public_parents_and_replaced_parent"
+    ],
+    [
+      "codex-hepta-infer-worker-host",
+      "native_app_server::tests::remote_memory_tests::native_dev_owner_accepts_actual_sealed_receipt_without_replay_authority"
+    ],
+    [
+      "codex-hepta-infer-worker-host",
+      "native_app_server::tests::remote_memory_tests::native_dev_owner_rejects_changed_full_receipts_and_lost_replies_without_retry"
+    ],
+    [
+      "codex-hepta-infer-worker-host",
+      "native_app_server::tests::remote_memory_tests::native_dev_owner_export_and_encoded_frame_refusals_make_no_rpc"
+    ],
+    [
+      "codex-hepta-infer-worker-host::native_capture_cli",
+      "native_cli_capture_requires_opt_in_and_a_fresh_settled_success"
+    ],
+    [
+      "codex-hepta-infer-worker-host::native_capture_cli",
+      "native_cli_capture_preflight_refuses_context_and_existing_destination"
+    ],
+    [
+      "codex-hepta-agentd::dev_memory_current_owner",
+      "dev_owner_cli_private_state_is_create_only_locked_and_secret_free"
+    ],
+    [
+      "codex-hepta-agentd::dev_memory_current_owner",
+      "dev_owner_cli_refuses_authority_drift_and_unresolved_publication"
+    ],
+    [
+      "codex-hepta-agentd::dev_memory_current_owner",
+      "dev_owner_cli_refuses_same_uid_public_key_file_and_linked_root"
+    ],
+    [
+      "codex-hepta-agentd",
+      "dev_memory_owner::transition_tests::dev_owner_ack_reply_loss_retains_exact_signed_ack_across_restart"
+    ],
+    [
+      "codex-hepta-agentd",
+      "dev_memory_owner::transition_tests::dev_owner_interrupted_pending_and_revoke_never_reopen_a_write"
+    ],
+    [
+      "codex-hepta-agentd",
+      "dev_memory_owner::transition_tests::dev_owner_rejects_wrong_nonce_lease_cut_role_and_operation_without_publication"
+    ],
+    [
+      "codex-hepta-agentd",
+      "dev_memory_owner::transition_tests::dev_owner_reopens_original_state_schema_without_rewriting_its_signature"
+    ],
+    [
+      "codex-hepta-agentd::dev_memory_owner_rpc",
+      "dev_owner_rpc_operator_has_no_client_grant_and_cleans_endpoint"
+    ],
+    [
+      "codex-hepta-agentd::kernel_evidence_product",
+      "signed_recovery_frontier_rejects_valid_older_database_image"
+    ],
+    [
+      "codex-hepta-agentd",
+      "dev_native_record::tests::native_record_preparation_rejects_corrupt_or_ambiguous_inputs"
+    ],
+    [
+      "codex-hepta-agentd",
+      "dev_native_record::tests::native_record_actual_store_keeps_provisional_status_after_reopen"
+    ],
+    [
+      "codex-hepta-agentd",
+      "dev_native_record::tests::native_record_wrong_pending_and_cut_do_not_change_store"
+    ],
+    [
+      "codex-hepta-agentd",
+      "dev_native_record::tests::native_record_revocation_after_prepare_prevents_mutation"
+    ],
+    [
+      "codex-hepta-agentd",
+      "client::dev_memory::tests::dev_record_client_requires_current_generation_and_exact_payload"
+    ],
+    [
+      "codex-hepta-agentd",
+      "client::dev_memory::tests::dev_record_client_lost_reply_never_reconnects"
+    ],
+    [
+      "codex-hepta-agentd",
+      "client::dev_memory::tests::dev_record_client_encoded_bound_precedes_connection"
+    ],
+    [
+      "codex-hepta-agentd",
+      "client::dev_memory::tests::dev_record_client_rejects_oversized_response_without_retry"
+    ],
+    [
+      "codex-hepta-agentd::dev_native_memory_owner",
+      "dev_native_memory_default_off_keeps_original_store"
+    ]
+  ],
+  "original_ignored": [
+    [
+      "codex-hepta-agentd::cognitive_product_e2e",
+      "real_agentd_external_gpt53_spark_read_only_smoke"
+    ],
+    [
+      "codex-hepta-agentd::cognitive_product_e2e",
+      "real_agentd_loopback_provider_read_only_smoke"
+    ],
+    [
+      "codex-hepta-agentd::cognitive_product_e2e",
+      "real_agentd_remember_recall_correct_and_forget_revalidate_physical_sends"
+    ],
+    [
+      "codex-hepta-agentd::cognitive_product_e2e",
+      "two_real_agentd_app_servers_never_cross_recall"
+    ],
+    [
+      "codex-hepta-agentd::optional_module_restart",
+      "optional_module_process_entrypoint"
+    ],
+    [
+      "codex-hepta-agentd::terminal_cell_owner",
+      "durable_owner_history_and_concurrent_training_profile"
+    ],
+    [
+      "codex-hepta-memory",
+      "cognitive_kg_benchmark_tests::qualification_knowledge_graph_capacity_receipt"
+    ],
+    [
+      "codex-hepta-memory",
+      "cognitive_retrieval::observation::tests::target_host_owner_retrieval_reports_latency_percentiles"
+    ],
+    ["codex-hepta-memory", "cognitive_store_tests::kg_projection_crash_child"],
+    [
+      "codex-hepta-memory",
+      "cognitive_store_tests::qualification_kg_projection_crash_windows_restore_exact_predecessor"
+    ],
+    [
+      "codex-hepta-memory",
+      "local_compact_executor_tests::host_restart_reopen_replay_process_soak"
+    ],
+    [
+      "codex-hepta-memory",
+      "local_compact_executor_tests::sqlite_1000_operation_seeded_reopen_replay_stress"
+    ],
+    [
+      "codex-hepta-memory",
+      "local_lease_outbox_tests::qualification_durable_writer_crash_reopen_probe"
+    ]
+  ],
+  "explicit_ignored": [
+    [
+      "codex-hepta-agentd::dev_memory_owner_rpc",
+      "dev_owner_rpc_cross_uid_state_and_revocation"
+    ],
+    [
+      "codex-hepta-agentd::dev_memory_owner_rpc",
+      "dev_owner_rpc_client_fixture"
+    ],
+    [
+      "codex-hepta-agentd::dev_native_memory_owner",
+      "dev_native_memory_real_owner_serializes_writes_and_revokes"
+    ],
+    [
+      "codex-hepta-agentd::dev_native_memory_owner",
+      "dev_native_memory_wrong_initial_cut_stays_pending_without_write"
+    ],
+    [
+      "codex-hepta-agentd::native_worker_dev_owner",
+      "native_worker_live_capture_reaches_separate_dev_owner_and_cold_memory"
+    ]
+  ],
+  "explicit_parents": [
+    {
+      "binary_id": "codex-hepta-agentd::dev_memory_owner_rpc",
+      "binary_name": "dev_memory_owner_rpc",
+      "package": "codex-hepta-agentd",
+      "case": "dev_owner_rpc_cross_uid_state_and_revocation",
+      "all_cases": [
+        "dev_owner_rpc_cross_uid_state_and_revocation",
+        "dev_owner_rpc_client_fixture",
+        "dev_owner_rpc_operator_has_no_client_grant_and_cleans_endpoint"
+      ],
+      "scope": "Original separate owner cross-UID protocol parent, four checked child invocations; no Memory mutation or user training consent."
+    },
+    {
+      "binary_id": "codex-hepta-agentd::dev_native_memory_owner",
+      "binary_name": "dev_native_memory_owner",
+      "package": "codex-hepta-agentd",
+      "case": "dev_native_memory_real_owner_serializes_writes_and_revokes",
+      "all_cases": [
+        "dev_native_memory_default_off_keeps_original_store",
+        "dev_native_memory_real_owner_serializes_writes_and_revokes",
+        "dev_native_memory_wrong_initial_cut_stays_pending_without_write"
+      ],
+      "scope": "Real separate UID-0 owner and ordinary Agentd client, two synthetic concurrent records, Provisional Memory, exact Ack, revocation, and cold reopen. No live Worker or training."
+    },
+    {
+      "binary_id": "codex-hepta-agentd::dev_native_memory_owner",
+      "binary_name": "dev_native_memory_owner",
+      "package": "codex-hepta-agentd",
+      "case": "dev_native_memory_wrong_initial_cut_stays_pending_without_write",
+      "all_cases": [
+        "dev_native_memory_default_off_keeps_original_store",
+        "dev_native_memory_real_owner_serializes_writes_and_revokes",
+        "dev_native_memory_wrong_initial_cut_stays_pending_without_write"
+      ],
+      "scope": "Wrong initial Memory cut rejects startup, retains Pending bootstrap and original database cut. No live Worker or training."
+    },
+    {
+      "binary_id": "codex-hepta-agentd::native_worker_dev_owner",
+      "binary_name": "native_worker_dev_owner",
+      "package": "codex-hepta-agentd",
+      "case": "native_worker_live_capture_reaches_separate_dev_owner_and_cold_memory",
+      "all_cases": [
+        "native_worker_live_capture_reaches_separate_dev_owner_and_cold_memory"
+      ],
+      "scope": "Actual controlled-provider Worker CLI -> ordinary Agentd -> separate UID-0 owner -> exact private Provisional Memory record and cold reopen. One fresh provider request, successful write, then one explicitly confirmed-success replay refusal. No external user trajectory, VerifiedReplay, training, reward, or physical cost meter."
+    }
+  ],
+  "ignored_identity_provenance": {
+    "status": "SOURCE_DERIVED_DEFAULT_UNIX",
+    "source": "2a27cc6eb7a8b42d4553437f54fe6f455398893a",
+    "source_files_read": {
+      "rust": 443,
+      "toml": 7
+    },
+    "original_run": 46636965034,
+    "original_job": 142605915095,
+    "original_passed": 1207,
+    "original_skipped": 13,
+    "original_runtime_case_identity_inventory": false,
+    "original_junit_skipped_cases": 0,
+    "original_archive_sha256": "24dbe67c4c62a24236579e01bde94000c322f9638158be72a1285b35e972fd52",
+    "source_files": {
+      "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs": "b60d963da01ec6aa5391c23bccc964ef053a3995",
+      "codex-rs/hepta-agentd/tests/optional_module_restart.rs": "3daf4a52df206121125d8218a72582cc6ee3e352",
+      "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs": "dc06eca8abfc6c85e1f32ea0846c75dd9883d80e",
+      "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs": "b0a873f2479f62d9a8e2027dbd0e78963a1fc8db",
+      "codex-rs/hepta-memory/src/cognitive_retrieval_observation_tests.rs": "d3d93e441bb05b97def0b84964e28361db1b0e06",
+      "codex-rs/hepta-memory/src/cognitive_store_tests.rs": "229b96646f6f0ba2deea0eeeb0acb8f559451d42",
+      "codex-rs/hepta-memory/src/local_compact_executor_tests.rs": "ea45275a1032ab046bd1298c864008c00ede04a0",
+      "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs": "73b61de67a6d8b62c6ab961196c42a2b131ca076"
+    },
+    "scope": "Default-feature Unix source expectation only; new actual full case inventory must prove the complete identities. An ignored child entrypoint may be invoked by a parent."
+  },
+  "previous_attempt": {
+    "source": "674d37b241e814ec241f95dc234a355da1db7fe8",
+    "run": 46722255971,
+    "linux_job": 142910541836,
+    "intel_job": 142910541336,
+    "arm_job": 142910542022,
+    "linux": {
+      "ordinary_passed": 1227,
+      "ordinary_ignored": 18,
+      "explicit_parent0": "PASSED",
+      "explicit_parent1": "FAILED: dev native record response did not confirm the write"
+    },
+    "intel": {
+      "ordinary_passed": 1225,
+      "ordinary_ignored": 18,
+      "explicit_parent0": "PASSED",
+      "explicit_parent1": "FAILED: dev native record response did not confirm the write"
+    },
+    "not_reached": [
+      "explicit-parent-2",
+      "explicit-parent-3",
+      "just fix",
+      "final just fmt"
+    ],
+    "memory_commit_outcome": "UNKNOWN",
+    "arm": "CANCELLED: zero runner/steps; cause UNKNOWN",
+    "original_failures_preserved": true,
+    "new_scope": "One new Linux diagnostic source epoch; not a retry of the old native run or an old uncertain write."
+  },
+  "diagnostic_scope": {
+    "platform": "ubuntu-24.04 only",
+    "source_stage": "56d7842ccacc2bd5a65ff26d33565f804acc051e",
+    "fixture_stage": "d124eb77381dca419a0ceba49167fe251171da82",
+    "same_four_parents": true,
+    "write_retry_count": 0,
+    "stdout_only": true,
+    "raw_database_archive": false,
+    "raw_signed_owner_reply_retained": false
+  }
+}

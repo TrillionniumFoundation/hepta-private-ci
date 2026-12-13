@@ -1,0 +1,173 @@
+{
+  "created_at_utc": "2026-12-07T10:33:08.320607+00:00",
+  "source_sha256": "d8e70535443154f208e7d2eb3908ff278cdaf0bdd20584a88d5f6304981557a6",
+  "evaluation_sha256": "597ac9429121798f1252d52df6a2926bd15057853fa823257aac7e362b7455c8",
+  "all_756_rows_recomputed": true,
+  "maximum_mse_error": 0.0,
+  "population_semantics": [
+    {
+      "population": 860701,
+      "rows": 512,
+      "labels_exact": true,
+      "message_masks_contiguous": true,
+      "noise_sd": 0.030075786847091994
+    },
+    {
+      "population": 860703,
+      "rows": 512,
+      "labels_exact": true,
+      "message_masks_contiguous": true,
+      "noise_sd": 0.029923124799707542
+    }
+  ],
+  "independent_dense_replays": [
+    {
+      "arm": "hcsn",
+      "condition": "id",
+      "population": 860701,
+      "seed": 860201,
+      "episode_indices": [
+        0,
+        17,
+        511
+      ],
+      "maximum_abs_prediction_difference": 0.00070953369140625,
+      "maximum_abs_ID_feature_difference": 1.1920928955078125e-07,
+      "maximum_mass_error": 2.384185791015625e-07,
+      "minimum_final_state": 0.0,
+      "state_dtype": "float32"
+    },
+    {
+      "arm": "hcsn",
+      "condition": "timing",
+      "population": 860701,
+      "seed": 860201,
+      "episode_indices": [
+        0,
+        17,
+        511
+      ],
+      "maximum_abs_prediction_difference": 0.00185394287109375,
+      "maximum_abs_ID_feature_difference": null,
+      "maximum_mass_error": 3.5762786865234375e-07,
+      "minimum_final_state": 0.0,
+      "state_dtype": "float32"
+    },
+    {
+      "arm": "hcsn",
+      "condition": "eighth_step",
+      "population": 860701,
+      "seed": 860201,
+      "episode_indices": [
+        0,
+        17,
+        511
+      ],
+      "maximum_abs_prediction_difference": 0.0128173828125,
+      "maximum_abs_ID_feature_difference": null,
+      "maximum_mass_error": 1.6689300537109375e-06,
+      "minimum_final_state": 0.0,
+      "state_dtype": "float32"
+    },
+    {
+      "arm": "quadratic_financial",
+      "condition": "id",
+      "population": 860701,
+      "seed": 860201,
+      "episode_indices": [
+        0,
+        17,
+        511
+      ],
+      "maximum_abs_prediction_difference": 0.000476837158203125,
+      "maximum_abs_ID_feature_difference": 1.6391277313232422e-07,
+      "maximum_mass_error": 3.5762786865234375e-07,
+      "minimum_final_state": 0.0,
+      "state_dtype": "float32"
+    },
+    {
+      "arm": "quadratic_financial",
+      "condition": "timing",
+      "population": 860701,
+      "seed": 860201,
+      "episode_indices": [
+        0,
+        17,
+        511
+      ],
+      "maximum_abs_prediction_difference": 0.000492095947265625,
+      "maximum_abs_ID_feature_difference": null,
+      "maximum_mass_error": 2.384185791015625e-07,
+      "minimum_final_state": 0.0,
+      "state_dtype": "float32"
+    },
+    {
+      "arm": "quadratic_financial",
+      "condition": "eighth_step",
+      "population": 860701,
+      "seed": 860201,
+      "episode_indices": [
+        0,
+        17,
+        511
+      ],
+      "maximum_abs_prediction_difference": 0.0064907073974609375,
+      "maximum_abs_ID_feature_difference": null,
+      "maximum_mass_error": 1.3113021850585938e-06,
+      "minimum_final_state": 0.0,
+      "state_dtype": "float32"
+    },
+    {
+      "arm": "generic_polynomial",
+      "condition": "id",
+      "population": 860701,
+      "seed": 860201,
+      "episode_indices": [
+        0,
+        17,
+        511
+      ],
+      "maximum_abs_prediction_difference": 0.010498046875,
+      "maximum_abs_ID_feature_difference": 1.7881393432617188e-07,
+      "maximum_mass_error": 2.980232238769531e-07,
+      "minimum_final_state": 1.7075158099429334e-39,
+      "state_dtype": "float32"
+    },
+    {
+      "arm": "generic_polynomial",
+      "condition": "timing",
+      "population": 860701,
+      "seed": 860201,
+      "episode_indices": [
+        0,
+        17,
+        511
+      ],
+      "maximum_abs_prediction_difference": 0.0092620849609375,
+      "maximum_abs_ID_feature_difference": null,
+      "maximum_mass_error": 4.76837158203125e-07,
+      "minimum_final_state": 1.7052415025353342e-39,
+      "state_dtype": "float32"
+    },
+    {
+      "arm": "generic_polynomial",
+      "condition": "eighth_step",
+      "population": 860701,
+      "seed": 860201,
+      "episode_indices": [
+        0,
+        17,
+        511
+      ],
+      "maximum_abs_prediction_difference": 0.14892578125,
+      "maximum_abs_ID_feature_difference": null,
+      "maximum_mass_error": 1.430511474609375e-06,
+      "minimum_final_state": 1.7507654857458546e-39,
+      "state_dtype": "float32"
+    }
+  ],
+  "training_steps": 0,
+  "new_population_generation": false,
+  "scope": "Shares frozen geometry; separate rate arithmetic, dense solve, reset queue and complete feedback evolution. Does not prove the generating continuous PDE or all trajectories.",
+  "seconds_after_imports": 0.7317761270005576
+}
