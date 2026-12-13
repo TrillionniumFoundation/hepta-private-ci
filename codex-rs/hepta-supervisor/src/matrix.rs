@@ -393,6 +393,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         slot: &mut AgentSlot<D::Process>,
         action: DeferredAgentActionKind,
         now: Instant,
+        action_deadline: Instant,
     ) -> Result<bool, SupervisorError> {
         let spawn_generation = slot
             .runtime
@@ -402,21 +403,39 @@ impl<D: ProcessDriver> Supervisor<D> {
         let Some(runtime) = slot.matrix.runtime.as_mut() else {
             return Ok(false);
         };
-        let kind = match (slot.deferred_agent_action, action) {
+        let (kind, action_deadline) = match (slot.deferred_agent_action, action) {
             (Some(existing), next) if existing.spawn_generation == spawn_generation => {
                 match (existing.kind, next) {
-                    (DeferredAgentActionKind::Stop, _) | (_, DeferredAgentActionKind::Stop) => {
-                        DeferredAgentActionKind::Stop
-                    }
-                    _ => DeferredAgentActionKind::Drain,
+                    (DeferredAgentActionKind::Stop, DeferredAgentActionKind::Stop) => (
+                        DeferredAgentActionKind::Stop,
+                        existing.deadline.min(action_deadline),
+                    ),
+                    (DeferredAgentActionKind::Drain, DeferredAgentActionKind::Drain) => (
+                        DeferredAgentActionKind::Drain,
+                        existing.deadline.min(action_deadline),
+                    ),
+                    (DeferredAgentActionKind::Drain, DeferredAgentActionKind::Stop) => (
+                        DeferredAgentActionKind::Stop,
+                        action_deadline.min(deadline(existing.deadline, self.config.stop_grace)?),
+                    ),
+                    (DeferredAgentActionKind::Stop, DeferredAgentActionKind::Drain) => (
+                        DeferredAgentActionKind::Stop,
+                        existing
+                            .deadline
+                            .min(deadline(action_deadline, self.config.stop_grace)?),
+                    ),
                 }
             }
-            (_, next) => next,
+            (_, next) => (next, action_deadline),
         };
         slot.deferred_agent_action = Some(DeferredAgentAction {
             kind,
             spawn_generation,
+            deadline: action_deadline,
         });
+        if let Some(main) = slot.runtime.as_mut() {
+            main.healthy = false;
+        }
         if slot.matrix.observed_exit.is_some() || slot.matrix.exit_pending_logs.is_some() {
             return Ok(true);
         }

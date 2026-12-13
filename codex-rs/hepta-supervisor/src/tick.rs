@@ -187,16 +187,84 @@ impl<D: ProcessDriver> Supervisor<D> {
                 restart_fault: slot.observed_exit_restart_fault.take(),
             });
         }
+        let deferred = slot.deferred_agent_action.filter(|action| {
+            !runtime.fenced
+                && !matches!(runtime.phase, RuntimePhase::Killing)
+                && slot.exit_pending_logs.is_none()
+                && action.spawn_generation == runtime.spawn_generation
+        });
+        let deferred_expired = match deferred {
+            Some(action) => {
+                let limit = match action.kind {
+                    crate::runtime::DeferredAgentActionKind::Drain => {
+                        deadline(action.deadline, self.config.stop_grace)?
+                    }
+                    crate::runtime::DeferredAgentActionKind::Stop => action.deadline,
+                };
+                now >= limit
+            }
+            None => false,
+        };
+        // Companion cleanup cannot renew this already admitted main budget.
+        // Attempt companion containment first, then the exact owned main even
+        // if the companion driver or a subsequent registry read fails.
+        let deferred_control = if deferred_expired {
+            slot.pending_control = Some(pending::PendingControl::Kill {
+                spawn_generation: runtime.spawn_generation,
+            });
+            if let Err(error) = self.kill_matrix_now(agent_id, slot) {
+                slot.event(
+                    runtime.generation,
+                    SupervisorEventKind::DriverFault(crate::runtime::bounded_message(
+                        error.to_string(),
+                    )),
+                );
+            }
+            let result = pending::apply(
+                agent_id,
+                runtime,
+                &mut slot.pending_control,
+                now,
+                self.config.stop_grace,
+            );
+            Some(match result {
+                Ok(event) => {
+                    if let Some(event) = event {
+                        slot.events.push(event);
+                    }
+                    slot.deferred_agent_action = None;
+                    Ok(None)
+                }
+                Err(error) => Err(error),
+            })
+        } else {
+            None
+        };
         // A retained fenced owner can still terminate and poll even while
         // registry/storage admission is unavailable.
         if !runtime.fenced {
-            let registry_generation = self.record(agent_id)?.lifecycle.generation;
+            let registry_generation = match self.record(agent_id) {
+                Ok(record) => record.lifecycle.generation,
+                Err(error) => {
+                    if let Some(Err(control)) = &deferred_control {
+                        slot.event(
+                            runtime.generation,
+                            SupervisorEventKind::DriverFault(crate::runtime::bounded_message(
+                                control.to_string(),
+                            )),
+                        );
+                    }
+                    return Err(error);
+                }
+            };
             if registry_generation != runtime.generation && slot.exit_pending_logs.is_none() {
                 self.kill_matrix_now(agent_id, slot)?;
-                runtime
-                    .process
-                    .kill()
-                    .map_err(|error| driver_error(agent_id, error))?;
+                if !matches!(runtime.phase, RuntimePhase::Killing) {
+                    runtime
+                        .process
+                        .kill()
+                        .map_err(|error| driver_error(agent_id, error))?;
+                }
                 runtime.fenced = true;
                 runtime.phase = RuntimePhase::Killing;
                 slot.event(
@@ -213,7 +281,9 @@ impl<D: ProcessDriver> Supervisor<D> {
             .is_some_and(|pending| pending.applies_to(runtime));
         // Attempt an admitted signal even if polling will fail. Conversely,
         // a failed signal cannot block polling and exact exit cleanup.
-        let control_result = if slot.exit_pending_logs.is_some() {
+        let control_result = if let Some(result) = deferred_control {
+            result
+        } else if slot.exit_pending_logs.is_some() {
             Ok(None)
         } else if runtime.fenced {
             crate::control::kill_fenced_runtime(agent_id, runtime)
@@ -271,6 +341,9 @@ impl<D: ProcessDriver> Supervisor<D> {
             let restart_fault = if !runtime.fenced
                 && matches!(runtime.phase, RuntimePhase::Running)
                 && slot.release_change.is_none()
+                && slot
+                    .deferred_agent_action
+                    .is_none_or(|action| action.spawn_generation != runtime.spawn_generation)
                 && !slot.restart_pending
                 && !retrying
             {
@@ -286,7 +359,12 @@ impl<D: ProcessDriver> Supervisor<D> {
             });
         }
         control_result?;
-        if runtime.fenced || retrying {
+        if runtime.fenced
+            || retrying
+            || slot
+                .deferred_agent_action
+                .is_some_and(|action| action.spawn_generation == runtime.spawn_generation)
+        {
             return Ok(RuntimeTickOutcome::Keep);
         }
         let ProcessState::Running { healthy, drained } = observation.state else {

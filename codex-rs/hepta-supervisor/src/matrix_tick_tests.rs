@@ -53,6 +53,7 @@ struct State {
     kill_order: Arc<Mutex<Vec<&'static str>>>,
     failure: Failure,
     observation: ProcessState,
+    drains: usize,
     stops: usize,
     polls: usize,
     kills: usize,
@@ -78,9 +79,14 @@ impl ManagedProcess for Process {
     }
 
     fn request_drain(&mut self) -> Result<(), ProcessDriverError> {
-        Err(ProcessDriverError::new(
-            "unexpected drain in companion test",
-        ))
+        let mut state = self.0.lock().expect("test process state");
+        if state.name != "main" {
+            return Err(ProcessDriverError::new(
+                "unexpected drain in companion test",
+            ));
+        }
+        state.drains += 1;
+        Ok(())
     }
 
     fn request_stop(&mut self) -> Result<(), ProcessDriverError> {
@@ -178,6 +184,7 @@ impl Fixture {
                 healthy: true,
                 drained: false,
             },
+            drains: 0,
             stops: 0,
             polls: 0,
             kills: 0,
@@ -191,6 +198,7 @@ impl Fixture {
                 healthy: false,
                 drained: false,
             },
+            drains: 0,
             stops: 0,
             polls: 0,
             kills: 0,
@@ -400,6 +408,7 @@ fn deferred_stop_survives_driver_failure_until_retry_succeeds() -> Result<()> {
     fixture.slot.matrix.runtime = None;
     let action = DeferredAgentAction {
         kind: DeferredAgentActionKind::Stop,
+        deadline: Instant::now() + fixture.supervisor.config.stop_grace,
         spawn_generation: fixture
             .slot
             .runtime
@@ -431,6 +440,7 @@ fn deferred_companion_stop_retries_the_unacknowledged_signal() -> Result<()> {
                 &mut fixture.slot,
                 DeferredAgentActionKind::Stop,
                 now,
+                now + fixture.supervisor.config.stop_grace,
             )
             .is_err()
     );
@@ -450,6 +460,7 @@ fn deferred_companion_stop_retries_the_unacknowledged_signal() -> Result<()> {
         &mut fixture.slot,
         DeferredAgentActionKind::Stop,
         now,
+        now + fixture.supervisor.config.stop_grace,
     )?);
     assert_eq!(fixture.companion.lock().expect("state").stops, 2);
     Ok(())
@@ -501,6 +512,7 @@ fn terminal_matrix_log_tail_suppresses_control_and_generation_fence_signals() ->
         &mut f.slot,
         DeferredAgentActionKind::Stop,
         now,
+        now + f.supervisor.config.stop_grace,
     )?);
     f.supervisor.kill_matrix_now(&f.agent, &mut f.slot)?;
     f.slot.runtime.as_mut().expect("main").spawn_generation += 1;
@@ -692,6 +704,7 @@ fn failed_fenced_matrix_kill_cannot_be_downgraded_by_deferred_stop() -> Result<(
                 &mut f.slot,
                 DeferredAgentActionKind::Stop,
                 now,
+                now + f.supervisor.config.stop_grace,
             )
             .is_err()
     );
@@ -726,6 +739,7 @@ fn late_deferred_matrix_stop_cannot_replenish_an_expired_health_budget() -> Resu
             &mut f.slot,
             DeferredAgentActionKind::Stop,
             now + f.supervisor.config.stop_grace,
+            now + f.supervisor.config.stop_grace * 2,
         )?);
         let state = f.companion.lock().expect("state");
         assert_eq!((state.stops, state.kills, state.drops), (0, 1, 0));
@@ -736,3 +750,6 @@ fn late_deferred_matrix_stop_cannot_replenish_an_expired_health_budget() -> Resu
     }
     Ok(())
 }
+
+#[path = "matrix_deferred_deadline_tests.rs"]
+mod deferred_deadline;

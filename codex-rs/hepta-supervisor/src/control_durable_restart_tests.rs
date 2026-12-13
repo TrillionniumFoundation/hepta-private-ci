@@ -377,6 +377,7 @@ fn deferred_companion_stop_continuation_does_not_cancel_the_restart_claim() -> R
     f.queue_restart()?;
     f.slot.deferred_agent_action = Some(DeferredAgentAction {
         kind: DeferredAgentActionKind::Stop,
+        deadline: f.now + f.supervisor.config.stop_grace,
         spawn_generation: f.slot.runtime.as_ref().expect("runtime").spawn_generation,
     });
     f.supervisor

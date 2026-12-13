@@ -12,6 +12,7 @@ use crate::SupervisorEvent;
 use crate::SupervisorEventKind;
 use crate::runtime::AgentRuntime;
 use crate::runtime::AgentSlot;
+use crate::runtime::DeferredAgentActionKind;
 use crate::runtime::RuntimePhase;
 use crate::runtime::deadline;
 use crate::runtime::driver_error;
@@ -164,6 +165,24 @@ pub(crate) fn stage<P>(
     let merged = match slot.pending_control {
         Some(pending) => pending.merge(merged, stop_grace)?,
         None => merged,
+    };
+    let merged = match slot.deferred_agent_action {
+        Some(action) if action.spawn_generation == spawn_generation => {
+            // A companion may already have exited when main preparation fails.
+            // Retain the original deferred budget through a later direct call.
+            let deferred = match action.kind {
+                DeferredAgentActionKind::Drain => PendingControl::Drain {
+                    spawn_generation,
+                    deadline: action.deadline,
+                },
+                DeferredAgentActionKind::Stop => PendingControl::Stop {
+                    spawn_generation,
+                    deadline: action.deadline,
+                },
+            };
+            deferred.merge(merged, stop_grace)?
+        }
+        _ => merged,
     };
     slot.pending_control = Some(merged);
     Ok(())

@@ -79,6 +79,8 @@ pub(crate) enum DeferredAgentActionKind {
 pub(crate) struct DeferredAgentAction {
     pub kind: DeferredAgentActionKind,
     pub spawn_generation: u64,
+    /// Main control budget captured before waiting for companion cleanup.
+    pub deadline: Instant,
 }
 
 pub(crate) struct MatrixCompanionSlot<P> {

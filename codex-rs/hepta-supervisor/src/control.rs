@@ -38,14 +38,26 @@ impl<D: ProcessDriver> Supervisor<D> {
         now: Instant,
     ) -> Result<(), SupervisorError> {
         crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
-        // Validate both phases before changing lifecycle or signaling.
         let drain_deadline = deadline(now, self.config.drain_timeout)?;
+        self.drain_slot_until(agent_id, slot, now, drain_deadline)
+    }
+
+    pub(crate) fn drain_slot_until(
+        &mut self,
+        agent_id: &AgentId,
+        slot: &mut AgentSlot<D::Process>,
+        now: Instant,
+        drain_deadline: Instant,
+    ) -> Result<(), SupervisorError> {
+        crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
+        // Validate both phases before changing lifecycle or signaling.
         let _ = deadline(drain_deadline, self.config.stop_grace)?;
         if self.defer_agent_action_for_matrix(
             agent_id,
             slot,
             DeferredAgentActionKind::Drain,
             now,
+            drain_deadline,
         )? {
             return Ok(());
         }
@@ -78,6 +90,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             },
             self.config.stop_grace,
         )?;
+        slot.deferred_agent_action = None;
         pending::apply_to_slot(agent_id, slot, now, self.config.stop_grace)
     }
 
@@ -102,10 +115,26 @@ impl<D: ProcessDriver> Supervisor<D> {
     ) -> Result<(), SupervisorError> {
         crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
         let stop_deadline = deadline(now, self.config.stop_grace)?;
-        if self.defer_agent_action_for_matrix(agent_id, slot, DeferredAgentActionKind::Stop, now)? {
+        self.stop_runtime_slot_until(agent_id, slot, now, stop_deadline)
+    }
+
+    pub(crate) fn stop_runtime_slot_until(
+        &mut self,
+        agent_id: &AgentId,
+        slot: &mut AgentSlot<D::Process>,
+        now: Instant,
+        stop_deadline: Instant,
+    ) -> Result<(), SupervisorError> {
+        crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
+        if self.defer_agent_action_for_matrix(
+            agent_id,
+            slot,
+            DeferredAgentActionKind::Stop,
+            now,
+            stop_deadline,
+        )? {
             return Ok(());
         }
-        slot.deferred_agent_action = None;
         self.prepare_termination(agent_id, slot)?;
         let spawn_generation = active_runtime(agent_id, slot)?.spawn_generation;
         pending::stage(
@@ -117,6 +146,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             },
             self.config.stop_grace,
         )?;
+        slot.deferred_agent_action = None;
         pending::apply_to_slot(agent_id, slot, now, self.config.stop_grace)
     }
 
@@ -282,6 +312,10 @@ impl<D: ProcessDriver> Supervisor<D> {
             && slot.runtime.as_ref().is_some_and(|runtime| {
                 slot.pending_control
                     .is_some_and(|pending| pending.applies_to(runtime))
+                    || (!runtime.fenced
+                        && slot.deferred_agent_action.is_some_and(|action| {
+                            action.spawn_generation == runtime.spawn_generation
+                        }))
             });
         if result.is_ok() || retryable_driver_failure {
             slot.restart_pending = true;

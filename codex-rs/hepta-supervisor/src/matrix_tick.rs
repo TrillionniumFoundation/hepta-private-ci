@@ -40,10 +40,18 @@ impl<D: ProcessDriver> Supervisor<D> {
         if let Some(runtime) = slot.matrix.runtime.as_mut() {
             runtime.healthy = false;
             let generation = runtime.attached_agent_generation;
+            // Accepted main termination revokes serving readiness, but its exact
+            // companion still retains the original Stop grace. This exception
+            // cannot schedule a replacement while the deferred action remains.
+            let awaiting_main_control = slot
+                .deferred_agent_action
+                .is_some_and(|action| action.spawn_generation == generation);
             let exact_agent = slot.runtime.as_ref().is_some_and(|agent| {
-                agent.healthy
-                    && matches!(agent.phase, crate::runtime::RuntimePhase::Running)
+                !agent.fenced
                     && agent.spawn_generation == generation
+                    && ((agent.healthy
+                        && matches!(agent.phase, crate::runtime::RuntimePhase::Running))
+                        || awaiting_main_control)
             });
             let terminal = slot.matrix.observed_exit;
             let log_tail = slot.matrix.exit_pending_logs;
@@ -270,9 +278,11 @@ impl<D: ProcessDriver> Supervisor<D> {
                 };
                 if applies_to_runtime && lifecycle_allows_action {
                     let result = match action.kind {
-                        DeferredAgentActionKind::Drain => self.drain_slot(agent_id, slot, now),
+                        DeferredAgentActionKind::Drain => {
+                            self.drain_slot_until(agent_id, slot, now, action.deadline)
+                        }
                         DeferredAgentActionKind::Stop => {
-                            self.stop_runtime_slot(agent_id, slot, now)
+                            self.stop_runtime_slot_until(agent_id, slot, now, action.deadline)
                         }
                     };
                     if let Err(error) = result {
