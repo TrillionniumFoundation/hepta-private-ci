@@ -282,10 +282,7 @@ async fn reopen_fixture(root: &Path) -> TestResult {
     })?;
     assert_eq!(serde_json::to_value(session)?, expected["session"]);
     let store = MatrixDurableStore::open(&layout, MatrixDurableConfig::default()).await?;
-    assert_eq!(
-        stored_values(client.client(), &store).await?,
-        expected
-    );
+    assert_eq!(stored_values(client.client(), &store).await?, expected);
     assert!(client.client().event_cache().has_subscribed());
     // The SDK may rebuild its event cache. The authoritative Hepta cursor and
     // inbox must still accept a continuation and deduplicate the old event.

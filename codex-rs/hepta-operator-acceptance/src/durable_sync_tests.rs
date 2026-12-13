@@ -1,9 +1,9 @@
-use pretty_assertions::assert_eq;
 use super::secure_read;
 use super::write_private_atomic_replace;
 use super::write_private_new;
 use crate::AcceptanceError;
 use crate::test_support::private_tempdir;
+use pretty_assertions::assert_eq;
 
 #[test]
 fn new_and_replaced_artifacts_are_readable_after_directory_sync() -> Result<(), AcceptanceError> {
@@ -38,7 +38,8 @@ fn missing_parent_rejects_publication_without_creating_paths() -> Result<(), Acc
 
 #[cfg(windows)]
 #[test]
-fn directory_sharing_failure_prevents_publication_without_side_effects() -> Result<(), AcceptanceError> {
+fn directory_sharing_failure_prevents_publication_without_side_effects()
+-> Result<(), AcceptanceError> {
     use std::os::windows::fs::OpenOptionsExt;
     let temporary = private_tempdir("exclusive directory handle");
     let path = temporary.path().join("artifact.json");
@@ -55,7 +56,10 @@ fn directory_sharing_failure_prevents_publication_without_side_effects() -> Resu
     ));
     drop(blocker);
     assert!(!path.exists());
-    assert_eq!(secure_read(&sentinel, /*max_bytes*/ 64)?, b"existing owner data");
+    assert_eq!(
+        secure_read(&sentinel, /*max_bytes*/ 64)?,
+        b"existing owner data"
+    );
     assert_eq!(std::fs::read_dir(temporary.path())?.count(), 1);
     write_private_new(&path, b"new artifact")?;
     assert_eq!(secure_read(&path, /*max_bytes*/ 64)?, b"new artifact");

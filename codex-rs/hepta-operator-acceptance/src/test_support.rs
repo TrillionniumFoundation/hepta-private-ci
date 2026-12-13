@@ -82,7 +82,9 @@ pub(crate) const UNSUPPORTED_SSHSIG_TEST_ENVELOPE: &[u8] =
     b"-----BEGIN SSH SIGNATURE-----\nbackend-unavailable-test\n-----END SSH SIGNATURE-----\n";
 
 #[cfg(not(unix))]
-pub(crate) fn capture_tree(root: &std::path::Path) -> std::collections::BTreeMap<std::path::PathBuf, Option<Vec<u8>>> {
+pub(crate) fn capture_tree(
+    root: &std::path::Path,
+) -> std::collections::BTreeMap<std::path::PathBuf, Option<Vec<u8>>> {
     let mut result = std::collections::BTreeMap::new();
     let mut pending = vec![root.to_path_buf()];
     while let Some(directory) = pending.pop() {

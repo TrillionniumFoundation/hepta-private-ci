@@ -403,8 +403,8 @@ fn set_private_permissions(path: &Path) {
 #[test]
 fn unsupported_g5_signature_never_verifies_or_mutates_the_challenge_tree() {
     use crate::AcceptanceError;
-    use crate::trust::SSHSIG_NAMESPACE;
     use crate::test_support::capture_tree;
+    use crate::trust::SSHSIG_NAMESPACE;
 
     let fixture = TrustFixture::new(false);
     let challenge_path = fixture.root.join("g5-challenge.json");
