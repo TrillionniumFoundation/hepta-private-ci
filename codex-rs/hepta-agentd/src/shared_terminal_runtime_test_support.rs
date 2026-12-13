@@ -129,6 +129,17 @@ impl Fixture {
         let canonical = root.path().canonicalize().expect("canonical root");
         let fleet_path = canonical.join("fleet");
         let fleet = HeptaFleetRoot::parse(fleet_path.clone()).expect("fleet root");
+        #[cfg(windows)]
+        {
+            // The unregistered source owner starts below this host-owned parent.
+            // Create the fixture parents privately before Fleet initializes them;
+            // existing ownership or ACLs are never repaired.
+            let _fleet = codex_utils_path::create_private_state_directory(&fleet_path)
+                .expect("private fixture fleet");
+            let _agents =
+                codex_utils_path::create_private_state_directory(fleet.layout().agents_root())
+                    .expect("private fixture agent parent");
+        }
         let registry = FleetRegistry::initialize(fleet.clone()).expect("fleet");
         let workspace = canonical.join("workspace");
         std::fs::create_dir(&workspace).expect("workspace");
