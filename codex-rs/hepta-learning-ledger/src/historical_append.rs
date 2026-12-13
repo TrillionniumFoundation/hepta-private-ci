@@ -10,6 +10,7 @@ use codex_hepta_types::StableId;
 use crate::AppendDisposition;
 use crate::AppendReceipt;
 use crate::AuthenticatedDecisionRecordV2;
+use crate::AuthenticatedInputReservationRecordV1;
 use crate::AuthenticatedOutcomeRecordV2;
 use crate::AuthenticatedOutcomeTerminality;
 use crate::AuthenticatedOutcomeV1;
@@ -22,12 +23,19 @@ use crate::SignedLearningEvidenceV1;
 
 use super::LedgerWriter;
 use super::ProductionDecisionV2;
+use super::ProductionInputReservationV1;
 use super::ProductionLedgerError;
 use super::decision_signing_payload_v2;
+use super::input_reservation_signing_payload_v1;
 use super::outcome_signing_payload_v2;
 use super::signed_evidence_digest;
 use super::validate_production_completeness;
 use super::validate_witness_state;
+
+#[path = "reserved_decision_writer.rs"]
+mod reserved_decision_writer;
+pub use reserved_decision_writer::ProductionReservedDecisionV3;
+pub use reserved_decision_writer::reserved_decision_signing_payload_v3;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum HistoricalAppendStateV1 {
@@ -45,6 +53,55 @@ pub struct HistoricalAppendReceiptV1 {
 }
 
 impl LedgerWriter {
+    /// Inspect the exact original reservation even after signer expiry, trust
+    /// rotation or record withdrawal. This never advances the witness, retries
+    /// execution or constructs FreshAcknowledgedInputReservationV1.
+    pub fn historical_input_reservation_receipt_v1(
+        &self,
+        request: &ProductionInputReservationV1,
+        evidence: &SignedLearningEvidenceV1,
+    ) -> Result<Option<HistoricalAppendReceiptV1>, ProductionLedgerError> {
+        let Some((record, witness)) = self.historical_record(&request.record_id)? else {
+            return Ok(None);
+        };
+        let LedgerEvent::AuthenticatedInputReservationV1(original) = &record.event else {
+            return Err(ProductionLedgerError::Binding(
+                "historical input reservation type",
+            ));
+        };
+        let payload = input_reservation_signing_payload_v1(request)?;
+        if request.context.ledger_binding != self.backend.binding()
+            || record.predecessor_chain_digest != request.context.predecessor_chain_digest
+            || evidence.role != LearningEvidenceRoleV1::Generator
+            || evidence.principal_id != original.generator_id
+            || evidence.payload_digest != Digest32::of_bytes(&payload)
+        {
+            return Err(ProductionLedgerError::Binding(
+                "historical input reservation request",
+            ));
+        }
+        let expected = AuthenticatedInputReservationRecordV1 {
+            record_id: request.record_id.clone(),
+            episode_id: request.episode_id.clone(),
+            context: request.context.clone(),
+            generator_id: original.generator_id.clone(),
+            generator_controller_id: original.generator_controller_id.clone(),
+            generator_credential_chain_digest: original.generator_credential_chain_digest,
+            generator_signing_key_digest: original.generator_signing_key_digest,
+            generator_scope_digest: original.generator_scope_digest,
+            generator_authority_epoch: original.generator_authority_epoch,
+            trust_distribution_digest: request.expected_trust_distribution_digest,
+            trust_generation: request.expected_trust_generation,
+            authentication_digest: signed_evidence_digest(evidence),
+        };
+        self.historical_receipt(
+            record,
+            witness,
+            LedgerEvent::AuthenticatedInputReservationV1(expected),
+        )
+        .map(Some)
+    }
+
     /// Inspect the exact original Decision and evidence without admitting it.
     ///
     /// Current evidence expiry/revocation is deliberately irrelevant. The
