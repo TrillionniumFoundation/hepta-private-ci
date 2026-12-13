@@ -87,8 +87,10 @@ mod tests {
             ProfileMaturity::ExperimentalNonProduction
         );
         assert_eq!(LOCAL_MODEL_WORKER.feature, Some("experimental-local-model"));
-        assert!(!LOCAL_MODEL_WORKER.exported_by_default);
-        assert!(!LOCAL_MODEL_WORKER.may_supply_product_execution_evidence);
+        const {
+            assert!(!LOCAL_MODEL_WORKER.exported_by_default);
+            assert!(!LOCAL_MODEL_WORKER.may_supply_product_execution_evidence);
+        }
     }
 
     #[test]
@@ -97,6 +99,8 @@ mod tests {
             LEGACY_RECEIPT_BOUNDARY.maturity,
             ProfileMaturity::ValidationOnly
         );
-        assert!(!LEGACY_RECEIPT_BOUNDARY.may_supply_product_execution_evidence);
+        const {
+            assert!(!LEGACY_RECEIPT_BOUNDARY.may_supply_product_execution_evidence);
+        }
     }
 }
