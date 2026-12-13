@@ -51,7 +51,7 @@ pub(in crate::sqlite_recovery) fn materialize(
         );
     }
     guard.revalidate_for(config)?;
-    let database = retained_bytes(&guard.inner.database, false)?;
+    let database = retained_bytes(&guard.inner.database, /*allow_empty*/ false)?;
     let wal = optional_bytes(&guard.inner.sidecars[0])?;
     let journal = optional_bytes(&guard.inner.sidecars[2])?;
     // SHM stays in the guard's fingerprint budget, but is never copied.
@@ -130,7 +130,7 @@ fn retained_bytes(
     }
     let length = usize::try_from(length).map_err(|_| SqliteRecoveryError::Unavailable)?;
     let mut bytes = vec![0; length];
-    object.read_exact_at(&mut bytes, 0)?;
+    object.read_exact_at(&mut bytes, /*offset*/ 0)?;
     object.verify_copied_bytes(&bytes)?;
     Ok(bytes)
 }
@@ -138,7 +138,9 @@ fn retained_bytes(
 fn optional_bytes(object: &RetainedOptionalObject) -> Result<Option<Vec<u8>>, SqliteRecoveryError> {
     match object {
         RetainedOptionalObject::Absent(_) => Ok(None),
-        RetainedOptionalObject::Present(object) => retained_bytes(object, true).map(Some),
+        RetainedOptionalObject::Present(object) => {
+            retained_bytes(object, /*allow_empty*/ true).map(Some)
+        }
     }
 }
 

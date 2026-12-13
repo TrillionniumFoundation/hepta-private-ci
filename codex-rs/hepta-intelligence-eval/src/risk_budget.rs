@@ -117,9 +117,11 @@ impl<S: FinalHoldoutCasStoreV1> BudgetedFinalHoldoutCasStoreV1<S> {
         record
             .validate(self.policy.binding)
             .map_err(|_| FinalHoldoutCasStoreError::Rejected)?;
-        let journal =
-            HoldoutJournalV2::from_snapshot_with_record_limit(record.journal.clone(), 1_000_000)
-                .map_err(|_| FinalHoldoutCasStoreError::Rejected)?;
+        let journal = HoldoutJournalV2::from_snapshot_with_record_limit(
+            record.journal.clone(),
+            /*limit*/ 1_000_000,
+        )
+        .map_err(|_| FinalHoldoutCasStoreError::Rejected)?;
         let mut spent = 0_u32;
         for entry in journal.records() {
             let family_alpha_ppm = match &entry.plan {

@@ -77,7 +77,10 @@ impl TryFrom<FinalHoldoutJournalSnapshotV1> for HoldoutJournalSnapshotV2 {
             records,
             head_digest: legacy.head_digest(),
         };
-        Ok(HoldoutJournalV2::from_snapshot_with_record_limit(upgraded, 1_000_000)?.snapshot())
+        Ok(
+            HoldoutJournalV2::from_snapshot_with_record_limit(upgraded, /*limit*/ 1_000_000)?
+                .snapshot(),
+        )
     }
 }
 

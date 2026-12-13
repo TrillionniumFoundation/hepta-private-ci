@@ -192,7 +192,7 @@ pub(crate) fn decode_paired_plan(
     }
     fn id(b: &mut &[u8]) -> Result<StableId, PairedProfileError> {
         let n = u16::from_be_bytes(
-            take(b, 2)?
+            take(b, /*n*/ 2)?
                 .try_into()
                 .map_err(|_| PairedProfileError("id"))?,
         ) as usize;
@@ -202,7 +202,10 @@ pub(crate) fn decode_paired_plan(
         StableId::new(std::str::from_utf8(take(b, n)?).map_err(|_| PairedProfileError("id utf8"))?)
             .map_err(|_| PairedProfileError("id"))
     }
-    if bytes.len() > MAX_BYTES || take(&mut bytes, 8)? != MAGIC || take(&mut bytes, 1)? != [0] {
+    if bytes.len() > MAX_BYTES
+        || take(&mut bytes, /*n*/ 8)? != MAGIC
+        || take(&mut bytes, /*n*/ 1)? != [0]
+    {
         return Err(PairedProfileError("plan version or evidence-use mode"));
     }
     let ids = [
@@ -214,7 +217,7 @@ pub(crate) fn decode_paired_plan(
     let mut ds = [Digest32::ZERO; 13];
     for d in &mut ds[..11] {
         *d = Digest32::from_array(
-            take(&mut bytes, 32)?
+            take(&mut bytes, /*n*/ 32)?
                 .try_into()
                 .map_err(|_| PairedProfileError("digest"))?,
         );
@@ -222,25 +225,25 @@ pub(crate) fn decode_paired_plan(
     let mut ns = [0; 4];
     for n in &mut ns {
         *n = u32::from_be_bytes(
-            take(&mut bytes, 4)?
+            take(&mut bytes, /*n*/ 4)?
                 .try_into()
                 .map_err(|_| PairedProfileError("count"))?,
         );
     }
-    let required = take(&mut bytes, 1)?[0];
+    let required = take(&mut bytes, /*n*/ 1)?[0];
     let loss = i64::from_be_bytes(
-        take(&mut bytes, 8)?
+        take(&mut bytes, /*n*/ 8)?
             .try_into()
             .map_err(|_| PairedProfileError("margin"))?,
     );
     let fact = i64::from_be_bytes(
-        take(&mut bytes, 8)?
+        take(&mut bytes, /*n*/ 8)?
             .try_into()
             .map_err(|_| PairedProfileError("margin"))?,
     );
     for d in &mut ds[11..] {
         *d = Digest32::from_array(
-            take(&mut bytes, 32)?
+            take(&mut bytes, /*n*/ 32)?
                 .try_into()
                 .map_err(|_| PairedProfileError("seal"))?,
         );

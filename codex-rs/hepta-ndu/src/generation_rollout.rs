@@ -213,7 +213,7 @@ pub fn evaluate_generation_rollout_v1(
                 axis(modeled_axis.clone(), (modeled as i64) * Q32),
                 axis(measured_axis.clone(), seconds_q32(measured_ns)?),
             ],
-            uncertainty: vec![axis(utility_axis.clone(), 0)],
+            uncertainty: vec![axis(utility_axis.clone(), /*raw*/ 0)],
             support_digest,
         });
     }
@@ -252,7 +252,7 @@ pub fn evaluate_generation_rollout_v1(
         risk_rules: vec![rule(risk_axis)],
         resource_rules: vec![rule(modeled_axis), rule(measured_axis)],
         uncertainty_rules: vec![rule(utility_axis.clone())],
-        pareto_absolute_tolerances: vec![axis(utility_axis, 0)],
+        pareto_absolute_tolerances: vec![axis(utility_axis, /*raw*/ 0)],
     };
     let evaluation = evaluate_candidates_with_policy(
         ContributionSet {
