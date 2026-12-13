@@ -1952,6 +1952,8 @@ struct E2eEnvironment {
     candidate_sha: String,
     candidate_tree_sha: String,
     source_clean: bool,
+    #[cfg(not(target_os = "linux"))]
+    cargo_configs: CandidateCargoConfigs,
     homeserver: String,
     agentd_binary: PathBuf,
     matrixd_binary: PathBuf,
@@ -2117,6 +2119,154 @@ impl QualificationMode {
     }
 }
 
+#[cfg(any(not(target_os = "linux"), test))]
+struct CandidateCargoConfigs {
+    source_root: PathBuf,
+    workspace_sha256: String,
+    root_sha256: String,
+}
+
+#[cfg(any(not(target_os = "linux"), test))]
+impl CandidateCargoConfigs {
+    fn verify(&self) -> Result<()> {
+        let workspace = self.source_root.join("codex-rs/.cargo/config.toml");
+        let root = self.source_root.join(".cargo/config.toml");
+        for (path, expected, label) in [
+            (
+                &workspace,
+                self.workspace_sha256.as_str(),
+                "workspace Cargo config",
+            ),
+            (&root, self.root_sha256.as_str(), "root Cargo config"),
+        ] {
+            let metadata = std::fs::symlink_metadata(path)?;
+            ensure!(
+                metadata.file_type().is_file() && path.canonicalize()? == *path,
+                "bound Cargo config must be a physical candidate file"
+            );
+            validate_file_sha256(path, expected, label)?;
+        }
+        let mut directory = self.source_root.join("codex-rs");
+        loop {
+            for name in ["config", "config.toml"] {
+                let path = directory.join(".cargo").join(name);
+                match std::fs::symlink_metadata(&path) {
+                    Ok(_) => ensure!(
+                        path == workspace || path == root,
+                        "qualification forbids an unbound Cargo config"
+                    ),
+                    Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+                    Err(error) => return Err(error.into()),
+                }
+            }
+            if !directory.pop() {
+                break;
+            }
+        }
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod cargo_config_binding_tests {
+    use super::CandidateCargoConfigs;
+    use anyhow::Context;
+    use anyhow::Result;
+    use codex_hepta_contracts::Sha256Digest;
+
+    struct Fixture {
+        directory: tempfile::TempDir,
+        bindings: CandidateCargoConfigs,
+    }
+
+    impl Fixture {
+        fn new() -> Result<Self> {
+            let directory = tempfile::tempdir()?;
+            let source_root = directory.path().join("candidate");
+            std::fs::create_dir_all(source_root.join("codex-rs/.cargo"))?;
+            std::fs::create_dir_all(source_root.join(".cargo"))?;
+            let root_bytes = b"[env]\nBOUND_ROOT = \"one\"\n";
+            let workspace_bytes = b"[build]\njobs = 1\n";
+            std::fs::write(source_root.join(".cargo/config.toml"), root_bytes)?;
+            std::fs::write(
+                source_root.join("codex-rs/.cargo/config.toml"),
+                workspace_bytes,
+            )?;
+            let bindings = CandidateCargoConfigs {
+                source_root: source_root.canonicalize()?,
+                workspace_sha256: Sha256Digest::for_bytes(workspace_bytes).as_str().to_owned(),
+                root_sha256: Sha256Digest::for_bytes(root_bytes).as_str().to_owned(),
+            };
+            bindings.verify()?;
+            Ok(Self {
+                directory,
+                bindings,
+            })
+        }
+    }
+
+    #[test]
+    fn both_candidate_cargo_configs_are_required_and_revalidated() -> Result<()> {
+        let fixture = Fixture::new()?;
+        for relative in [".cargo/config.toml", "codex-rs/.cargo/config.toml"] {
+            let path = fixture.bindings.source_root.join(relative);
+            let original = std::fs::read(&path)?;
+            std::fs::write(&path, b"[env]\nCHANGED = \"yes\"\n")?;
+            assert!(fixture.bindings.verify().is_err());
+            std::fs::write(&path, &original)?;
+            fixture.bindings.verify()?;
+            std::fs::remove_file(&path)?;
+            assert!(fixture.bindings.verify().is_err());
+            std::fs::write(&path, original)?;
+        }
+        fixture.bindings.verify()
+    }
+
+    #[test]
+    fn additional_candidate_and_ancestor_cargo_configs_are_rejected() -> Result<()> {
+        let fixture = Fixture::new()?;
+        for path in [
+            fixture.bindings.source_root.join(".cargo/config"),
+            fixture.bindings.source_root.join("codex-rs/.cargo/config"),
+            fixture.directory.path().join(".cargo/config.toml"),
+        ] {
+            std::fs::create_dir_all(path.parent().context("config has no parent")?)?;
+            std::fs::write(&path, b"[env]\nUNBOUND = \"yes\"\n")?;
+            assert!(fixture.bindings.verify().is_err());
+            std::fs::remove_file(path)?;
+            fixture.bindings.verify()?;
+        }
+        Ok(())
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn cargo_config_file_and_parent_links_are_rejected() -> Result<()> {
+        use std::os::unix::fs::symlink;
+
+        let fixture = Fixture::new()?;
+        let root_config = fixture.bindings.source_root.join(".cargo/config.toml");
+        let original = std::fs::read(&root_config)?;
+        let other = fixture.bindings.source_root.join("other-config.toml");
+        std::fs::write(&other, &original)?;
+        std::fs::remove_file(&root_config)?;
+        symlink(&other, &root_config)?;
+        assert!(fixture.bindings.verify().is_err());
+        std::fs::remove_file(&root_config)?;
+        std::fs::write(&root_config, original)?;
+        fixture.bindings.verify()?;
+
+        let cargo_directory = fixture.bindings.source_root.join(".cargo");
+        let moved = fixture.directory.path().join("outside-cargo");
+        std::fs::rename(&cargo_directory, &moved)?;
+        symlink(&moved, &cargo_directory)?;
+        assert!(fixture.bindings.verify().is_err());
+        std::fs::remove_file(&cargo_directory)?;
+        std::fs::rename(&moved, cargo_directory)?;
+        fixture.bindings.verify()
+    }
+}
+
 #[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -2131,6 +2281,7 @@ struct E2eFixtureManifest {
     cargo_lock_sha256: String,
     workspace_manifest_sha256: String,
     cargo_config_sha256: String,
+    root_cargo_config_sha256: String,
     agentd_manifest_sha256: String,
     matrixd_manifest_sha256: String,
     matrix_sdk_manifest_sha256: String,
@@ -2386,7 +2537,7 @@ impl E2eEnvironment {
         }
         let manifest: E2eFixtureManifest = serde_json::from_slice(&std::fs::read(&manifest_path)?)?;
         ensure!(
-            manifest.schema_version == 8,
+            manifest.schema_version == 9,
             "unsupported R4 fixture manifest"
         );
         let source_root = manifest.source_root.canonicalize()?;
@@ -2444,6 +2595,13 @@ impl E2eEnvironment {
             );
         }
 
+        let cargo_configs = CandidateCargoConfigs {
+            source_root: source_root.clone(),
+            workspace_sha256: manifest.cargo_config_sha256.clone(),
+            root_sha256: manifest.root_cargo_config_sha256.clone(),
+        };
+        cargo_configs.verify()?;
+
         for (relative, expected, label) in [
             (
                 "codex-rs/Cargo.lock",
@@ -2454,11 +2612,6 @@ impl E2eEnvironment {
                 "codex-rs/Cargo.toml",
                 manifest.workspace_manifest_sha256.as_str(),
                 "workspace Cargo.toml",
-            ),
-            (
-                "codex-rs/.cargo/config.toml",
-                manifest.cargo_config_sha256.as_str(),
-                "workspace Cargo config",
             ),
             (
                 "codex-rs/hepta-agentd/Cargo.toml",
@@ -3211,6 +3364,7 @@ impl E2eEnvironment {
             candidate_sha: manifest.candidate_sha,
             candidate_tree_sha: manifest.candidate_tree_sha,
             source_clean: actual_source_clean,
+            cargo_configs,
             homeserver: manifest.homeserver,
             agentd_binary,
             matrixd_binary,
@@ -3250,6 +3404,8 @@ impl E2eEnvironment {
         &self,
         evidence: &QualificationCompletionEvidence<'_>,
     ) -> Result<()> {
+        #[cfg(not(target_os = "linux"))]
+        self.cargo_configs.verify()?;
         self.completion.write(self, evidence)
     }
 }
