@@ -192,9 +192,9 @@ impl Fixture {
     }
 
     fn learning_bytes(&self) -> Result<(Vec<u8>, Vec<u8>)> {
-        Ok(self
-            .learning
-            .with_writer(|writer| writer.durable_file_bytes_for_qualification())??)
+        Ok(self.learning.with_writer(
+            codex_hepta_learning_ledger::LedgerWriter::durable_file_bytes_for_qualification,
+        )??)
     }
 
     fn rows(&self) -> Result<Vec<serde_json::Value>> {
@@ -532,14 +532,8 @@ fn real_committed_unwitnessed_policy_stays_known_after_admission_expiry() -> Res
             .ok_or_else(|| anyhow::anyhow!("known state"))?["state"],
         serde_json::json!("committed_unacknowledged")
     );
-    assert_eq!(
-        fixture.learning_bytes()?.0,
-        ledger_bytes
-    );
-    assert_eq!(
-        fixture.learning_bytes()?.1,
-        witness_bytes
-    );
+    assert_eq!(fixture.learning_bytes()?.0, ledger_bytes);
+    assert_eq!(fixture.learning_bytes()?.1, witness_bytes);
 
     // Reopen the actual owned files without claiming the failed witness append
     // was acknowledged. The normal writer verifies the one-record witness lag.
@@ -569,14 +563,8 @@ fn real_committed_unwitnessed_policy_stays_known_after_admission_expiry() -> Res
     assert_eq!(history.append.sequence, committed.sequence);
     assert_eq!(history.witness.anchor.sequence, 0);
     assert_eq!(fixture.journal_bytes()?, bytes);
-    assert_eq!(
-        fixture.learning_bytes()?.0,
-        ledger_bytes
-    );
-    assert_eq!(
-        fixture.learning_bytes()?.1,
-        witness_bytes
-    );
+    assert_eq!(fixture.learning_bytes()?.0, ledger_bytes);
+    assert_eq!(fixture.learning_bytes()?.1, witness_bytes);
     let observed = fixture.host()?.observe_learning_recording()?;
     assert_eq!(observed.indeterminate, 1);
     assert_eq!(observed.acknowledged, 0);
@@ -737,14 +725,8 @@ fn generator_signature_for_unbound_snapshot_is_rejected_without_rewriting_it() -
         ))
     ));
     assert_eq!(fixture.evidence.signature, original_signature);
-    assert_eq!(
-        fixture.learning_bytes()?.0,
-        ledger_before
-    );
-    assert_eq!(
-        fixture.learning_bytes()?.1,
-        witness_before
-    );
+    assert_eq!(fixture.learning_bytes()?.0, ledger_before);
+    assert_eq!(fixture.learning_bytes()?.1, witness_before);
     assert_eq!(
         fixture
             .learning
