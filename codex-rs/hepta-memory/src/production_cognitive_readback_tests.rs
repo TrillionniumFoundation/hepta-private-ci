@@ -51,7 +51,10 @@ async fn open(
     generation: u64,
 ) -> Arc<ProductionDurableWriter> {
     let fleet_path = temp.path().join("fleet");
+    #[cfg(not(windows))]
     std::fs::create_dir_all(&fleet_path).unwrap();
+    #[cfg(windows)]
+    crate::cognitive_test_support::prepare_private_fleet_root(&fleet_path).unwrap();
     let fleet = HeptaFleetRoot::parse(fleet_path.canonicalize().unwrap()).unwrap();
     let store = CognitiveStore::open(&fleet.layout().agent(&owner()))
         .await
