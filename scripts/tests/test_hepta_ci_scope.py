@@ -27,6 +27,10 @@ class ScopeTests(unittest.TestCase):
         for path in (
             "codex-rs/Cargo.lock",
             ".github/workflows/hepta-windows-scope-lane-wal.yml",
+            "codex-rs/utils/windows-private-state/src/lib.rs",
+            "codex-rs/utils/windows-private-state/tests/native_volume.rs",
+            ".github/scripts/run_windows_private_state.py",
+            ".github/scripts/test_windows_private_state_gate.py",
             "codex-rs/Cargo.toml",
         ):
             with self.subTest(path=path):
