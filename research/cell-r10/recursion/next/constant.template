@@ -1,0 +1,61 @@
+"""Independent, exact arithmetic check for a finite family of action rules."""
+import base64
+import hashlib
+import json
+import math
+from pathlib import Path
+import zlib
+from collections import Counter
+
+DATA = "__BLOB__"
+
+
+def score(rows):
+    counts = Counter(v[0] for v in rows)
+    den = [len(counts)*counts[r[0]]*r[1] for r in rows]
+    lcm = math.lcm(*den)
+    weights = [lcm//n for n in den]
+    assert all(0<=a<=r[1] for r in rows for a in r[2:8])
+    return lcm,[[w*a for a in r[2:8]]for w,r in zip(weights,rows)]
+
+
+def run():
+    payload = zlib.decompress(base64.b64decode(DATA))
+    codes, old, panels = json.loads(payload)
+    assert len(old)==364*4 and len(codes)==6
+    d,z = score(old)
+    hist = [sum(x)for x in zip(*z)]
+    best = max(range(6),key=hist.__getitem__)
+    assert codes[best]==53
+    summary = {}
+    for key,(rows, successive) in panels.items():
+        m = len(rows)
+        assert m in (164,384)
+        den,weighted = score(rows)
+        fixed = sum(y[best] for y in weighted)
+        shrink = sum(y[r[8]]for r,y in zip(rows,weighted))
+        for g, actions in enumerate(successive,8):
+            assert len(actions)==256 and all(len(seq)==m for seq in actions)
+            assert all(0<=j<6 for seq in actions for j in seq)
+            errors = [sum(j!=best for j in seq) for seq in actions]
+            unrepresented = sum(best not in obs for obs in zip(*actions))
+            payouts = [sum(y[j]for y,j in zip(weighted,seq)) for seq in actions]
+            opt = max(payouts)
+            assert min(errors)>=unrepresented>0
+            if g == 10:
+                assert opt< (fixed if key=="time" else shrink)
+            summary[key+"_"+str(g)] = {
+                "max":round(opt/den,12), "winner":payouts.index(opt),
+                "fixed":round(fixed/den,12), "shrink":round(shrink/den,12),
+                "distinct":len(set(map(tuple,actions))),
+                "min_mismatch":min(errors), "all_miss":unrepresented,
+                "fixed_better":fixed>opt, "shrink_better":shrink>opt}
+    assert len(summary)==6
+    return {"payload_sha256":hashlib.sha256(payload).hexdigest(),"fixed_code":codes[best],
+            "fixed_history":round(hist[best]/d,12),"decisions":3*256*(164+384),"panels":summary}
+
+
+if __name__=="__main__":
+    output = json.dumps(run(),sort_keys=True,separators=(",",":"))
+    Path("result.json").write_text(output+"\n",encoding="ascii")
+    print(output)

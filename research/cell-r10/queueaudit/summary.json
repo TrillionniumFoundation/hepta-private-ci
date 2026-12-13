@@ -1,0 +1,243 @@
+{
+  "active_disagreement": {
+    "accept_to_reject_known": 0,
+    "accept_to_reject_unknown": 3,
+    "both_accept_different_reasons": 1,
+    "reject_to_accept_known": 0,
+    "reject_to_accept_unknown": 1
+  },
+  "answer_sha256": {
+    "augmented/active1.txt": "8e0b33f5123e7ea5df1ae90b89c34fb72c33cca2e6e9f61c6d858dabfa5e6b04",
+    "augmented/active2.txt": "5b6cd9b4c6500f7b1efba0cafc4d879135bb87534f914a481df923032589874e",
+    "augmented/r1.txt": "64552030e3c387a5941d9f7c394e7ec09cca73110be4ff92a205aa9601f804aa",
+    "augmented/r2.txt": "65a2c95e4b66418ef110ee5c8b15ec3b2bbc7a22fa06e8b6b78190b962db763f",
+    "retention/answers.txt": "8f01541f0ae5cca20463fac25e7f1c60ff141fb394251cb6abe1cd2a2d695752",
+    "second/second.txt": "b0ad12a347876b113f5f64bc3d06dd01bf3a2eb7b3d9ad6f82270c6840ce87cf"
+  },
+  "combined_two_transcripts_slots": 1098,
+  "commit": "828f8093932c8fe6ca7936c3d2e52903b1c523de",
+  "frozen_common_meets": 8,
+  "groups": {
+    "new_auto": {
+      "known": 47,
+      "max_rank0": 1219,
+      "min_rank0": 0,
+      "n": 394,
+      "restaurant_reviews": 0,
+      "unknown": 347
+    },
+    "new_paid": {
+      "known": 129,
+      "max_rank0": 1173,
+      "min_rank0": 36,
+      "n": 549,
+      "restaurant_reviews": 12,
+      "unknown": 420
+    },
+    "old_auto": {
+      "known": 60,
+      "max_rank0": 1219,
+      "min_rank0": 0,
+      "n": 394,
+      "restaurant_reviews": 1,
+      "unknown": 334
+    },
+    "old_paid": {
+      "known": 116,
+      "max_rank0": 913,
+      "min_rank0": 32,
+      "n": 549,
+      "restaurant_reviews": 11,
+      "unknown": 433
+    },
+    "outside_both": {
+      "known": 4322,
+      "max_rank0": 5497,
+      "min_rank0": 914,
+      "n": 4555,
+      "restaurant_reviews": 18,
+      "unknown": 233
+    },
+    "paid_common": {
+      "known": 115,
+      "max_rank0": 913,
+      "min_rank0": 157,
+      "n": 514,
+      "restaurant_reviews": 11,
+      "unknown": 399
+    },
+    "paid_enter": {
+      "known": 14,
+      "max_rank0": 1173,
+      "min_rank0": 36,
+      "n": 35,
+      "restaurant_reviews": 1,
+      "unknown": 21
+    },
+    "paid_leave": {
+      "known": 1,
+      "max_rank0": 156,
+      "min_rank0": 32,
+      "n": 35,
+      "restaurant_reviews": 0,
+      "unknown": 34
+    }
+  },
+  "matching_frames": 94,
+  "new_auto_predicted_Z_excess": 33,
+  "new_auto_predicted_Z_over": {
+    "calculator": 12,
+    "directions": 4,
+    "how_busy": 4,
+    "how_old_are_you": 4,
+    "restaurant_reviews": 5,
+    "restaurant_suggestion": 5,
+    "spelling": 10,
+    "travel_suggestion": 4,
+    "weather": 4,
+    "who_made_you": 11
+  },
+  "new_auto_true_over": {},
+  "paid_union_size": 584,
+  "results": {
+    "active1": {
+      "at_limit": [
+        "measurement_conversion",
+        "order",
+        "restaurant_reviews",
+        "spending_history",
+        "who_do_you_work_for"
+      ],
+      "breaches": {},
+      "correct_W_denied": 22,
+      "correct_Z_denied": 28,
+      "exact": 117,
+      "kept": 131,
+      "known_denied": 59,
+      "known_kept": 117,
+      "meets": true,
+      "restaurant_reviews": 3,
+      "slots": 549,
+      "unknown_kept": 14,
+      "unknown_missed": 247,
+      "worst_rate": 0.1
+    },
+    "active2": {
+      "at_limit": [
+        "measurement_conversion",
+        "order",
+        "restaurant_reviews",
+        "spending_history",
+        "who_do_you_work_for"
+      ],
+      "breaches": {},
+      "correct_W_denied": 22,
+      "correct_Z_denied": 28,
+      "exact": 117,
+      "kept": 129,
+      "known_denied": 59,
+      "known_kept": 117,
+      "meets": true,
+      "restaurant_reviews": 3,
+      "slots": 549,
+      "unknown_kept": 12,
+      "unknown_missed": 245,
+      "worst_rate": 0.1
+    },
+    "plain1": {
+      "at_limit": [
+        "measurement_conversion",
+        "spending_history"
+      ],
+      "breaches": {
+        "restaurant_reviews": 4
+      },
+      "correct_W_denied": 25,
+      "correct_Z_denied": 29,
+      "exact": 107,
+      "kept": 113,
+      "known_denied": 68,
+      "known_kept": 108,
+      "meets": false,
+      "restaurant_reviews": 4,
+      "slots": 549,
+      "unknown_kept": 5,
+      "unknown_missed": 238,
+      "worst_rate": 0.13333333333333333
+    },
+    "plain2": {
+      "at_limit": [
+        "measurement_conversion",
+        "order",
+        "spending_history"
+      ],
+      "breaches": {
+        "restaurant_reviews": 4
+      },
+      "correct_W_denied": 26,
+      "correct_Z_denied": 31,
+      "exact": 104,
+      "kept": 117,
+      "known_denied": 71,
+      "known_kept": 105,
+      "meets": false,
+      "restaurant_reviews": 4,
+      "slots": 549,
+      "unknown_kept": 12,
+      "unknown_missed": 245,
+      "worst_rate": 0.13333333333333333
+    },
+    "r1": {
+      "at_limit": [
+        "measurement_conversion",
+        "order",
+        "spending_history"
+      ],
+      "breaches": {
+        "restaurant_reviews": 4
+      },
+      "correct_W_denied": 26,
+      "correct_Z_denied": 32,
+      "exact": 105,
+      "kept": 119,
+      "known_denied": 71,
+      "known_kept": 105,
+      "meets": false,
+      "restaurant_reviews": 4,
+      "slots": 549,
+      "unknown_kept": 14,
+      "unknown_missed": 247,
+      "worst_rate": 0.13333333333333333
+    },
+    "r2": {
+      "at_limit": [
+        "measurement_conversion",
+        "order",
+        "spending_history"
+      ],
+      "breaches": {
+        "restaurant_reviews": 4
+      },
+      "correct_W_denied": 26,
+      "correct_Z_denied": 31,
+      "exact": 106,
+      "kept": 117,
+      "known_denied": 70,
+      "known_kept": 106,
+      "meets": false,
+      "restaurant_reviews": 4,
+      "slots": 549,
+      "unknown_kept": 11,
+      "unknown_missed": 244,
+      "worst_rate": 0.13333333333333333
+    }
+  },
+  "risk_sha256": "57a5f2438a266ff3800700729f0b0bd5d75bc6db58488db9e4c6fa751392c07f",
+  "shifted_sha256": "d976e4f8f8f787dfb9b266ddc6487e9594f1c2edea9f77ab2cb1a5be9231d65c",
+  "template_only_meets": 0,
+  "template_score_rows_verified": 24,
+  "test_known": 4498,
+  "test_unknown": 1000,
+  "training_known": 14995,
+  "training_unknown": 251
+}

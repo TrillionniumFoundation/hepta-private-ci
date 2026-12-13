@@ -1,0 +1,69 @@
+"""Offline numerical certificate. No network, repository names, or third party packages."""
+import base64
+import hashlib
+import itertools
+import json
+from pathlib import Path
+import zlib
+
+DATA = "__BLOB__"
+
+
+def run():
+    raw = zlib.decompress(base64.b64decode(DATA))
+    denominator, packets = json.loads(raw)
+    rows = {}
+    calls = 0
+    groups = 0
+    for gen, branch, (x, y), scores, paths, expected in packets:
+        mode = "single" if branch == "all" else "split"
+        k = (gen, mode)
+        totals = rows.setdefault(k, [0]*5)
+        for case, certificate in zip(paths, expected, strict=True):
+            parent, intent, kids = case
+            wins = [max([parent]+t, key=x.__getitem__) for t in intent]
+            best = wins[0]
+            for chosen, known in kids:
+                assert len(set(chosen)) == 4 and chosen[0] == 0
+                elected = max([wins[j] for j in chosen], key=y.__getitem__)
+                assert known == (elected if y[elected] > y[parent] else parent)
+            # Brute force over every ordered nomination, without using the closed form.
+            outcomes = set()
+            for a, b, c in itertools.permutations(wins[1:], 3):
+                winner = best
+                if y[a] > y[winner]:
+                    winner = a
+                if y[b] > y[winner]:
+                    winner = b
+                if y[c] > y[winner]:
+                    winner = c
+                outcomes.add(winner if y[winner] > y[parent] else parent)
+                calls += 1
+            assert sorted(outcomes) == certificate
+            groups += 1
+            totals[0] += max(scores[j] for j in outcomes)
+            totals[1] += min(scores[j] for j in outcomes)
+            for rank, (_, kid) in enumerate(kids):
+                totals[2+rank] += scores[kid]
+    metrics = {}
+    divisor = denominator*len(paths)
+    for (gen, mode), (hi, lo, s, f, e) in sorted(rows.items()):
+        key = f"{mode}_{gen}"
+        metrics[key] = {
+            "self": round(s/divisor, 12),
+            "gain_frozen": round((s-f)/divisor, 12),
+            "gain_external": round((s-e)/divisor, 12),
+            "oracle_gain_frozen": round((hi-f)/divisor, 12),
+            "oracle_gain_external": round((hi-e)/divisor, 12),
+            "width": round((hi-lo)/divisor, 12),
+            "oracle_above_margin_frozen": (hi-f)*1000 > divisor,
+        }
+    assert groups == 576 and calls == 17141760
+    return {"payload_sha256": hashlib.sha256(raw).hexdigest(), "enumerated": calls,
+            "paths": groups, "metrics": metrics}
+
+
+if __name__ == "__main__":
+    doc = json.dumps(run(), sort_keys=True, separators=(",", ":"))
+    Path("result.json").write_text(doc+"\n", encoding="ascii")
+    print(doc)
