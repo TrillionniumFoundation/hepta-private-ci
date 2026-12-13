@@ -321,7 +321,7 @@ fn signed_production_evidence_store_reopens_only_after_verified_atomic_write() {
         .sign(
             "host-signer",
             &host,
-            [("observer-signer".to_string(), observer.clone())],
+            [("observer-signer".to_string(), observer)],
         )
         .expect("sign");
     let directory_guard = tempfile::tempdir().expect("tempdir");

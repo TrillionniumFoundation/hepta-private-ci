@@ -165,7 +165,7 @@ fn local_runtime_performs_real_file_lifecycle_and_requires_external_power_witnes
         route,
         tombstone,
         power_loss,
-        resource.clone(),
+        resource,
         /* parent_generation */ 7,
     )
     .expect("local runtime");
