@@ -1,0 +1,392 @@
+{
+ "base": "03d4c78009b7bf05cb228671362ca09264eb29a2",
+ "bytes": 175504699,
+ "content_manifest_sha256": "5b723b5a541bbe2f71df30507e4885b6abed1e7de0428e6d78afd7b7992f1a03",
+ "direct_hepta_dependencies": {
+  "hepta-agent-protocol": [
+   "codex-hepta-automation",
+   "codex-hepta-contracts",
+   "codex-hepta-fleet"
+  ],
+  "hepta-agentd": [
+   "codex-hepta-agent-protocol",
+   "codex-hepta-authbus",
+   "codex-hepta-automation",
+   "codex-hepta-bellman-operator",
+   "codex-hepta-codex-adapter",
+   "codex-hepta-cognitive-read",
+   "codex-hepta-cognitive-store",
+   "codex-hepta-compact-engine",
+   "codex-hepta-context-compiler",
+   "codex-hepta-contracts",
+   "codex-hepta-control-plane",
+   "codex-hepta-evidence",
+   "codex-hepta-fleet",
+   "codex-hepta-intelligence",
+   "codex-hepta-intelligence-eval",
+   "codex-hepta-intuition",
+   "codex-hepta-learning-artifacts",
+   "codex-hepta-learning-ledger",
+   "codex-hepta-memory",
+   "codex-hepta-memory-extension",
+   "codex-hepta-memory-retrieval",
+   "codex-hepta-ndu",
+   "codex-hepta-neuron",
+   "codex-hepta-objective",
+   "codex-hepta-paths",
+   "codex-hepta-plasticity",
+   "codex-hepta-prompt-optimizer",
+   "codex-hepta-prompt-registry",
+   "codex-hepta-types"
+  ],
+  "hepta-authbus": [
+   "codex-hepta-types"
+  ],
+  "hepta-authbus-p1-3-qualification": [
+   "codex-hepta-authbus",
+   "codex-hepta-types"
+  ],
+  "hepta-automation": [
+   "codex-hepta-contracts",
+   "codex-hepta-operations",
+   "codex-hepta-paths",
+   "codex-hepta-types"
+  ],
+  "hepta-bao-adapter": [
+   "codex-hepta-authbus",
+   "codex-hepta-contracts",
+   "codex-hepta-types"
+  ],
+  "hepta-bellman-operator": [
+   "codex-hepta-learning-ledger",
+   "codex-hepta-types"
+  ],
+  "hepta-codex-adapter": [
+   "codex-hepta-prompt-extension",
+   "codex-hepta-types",
+   "codex-hepta-wire"
+  ],
+  "hepta-cognitive-read": [
+   "codex-hepta-cognitive-types",
+   "codex-hepta-types"
+  ],
+  "hepta-cognitive-store": [
+   "codex-hepta-cognitive-types",
+   "codex-hepta-memory",
+   "codex-hepta-types"
+  ],
+  "hepta-cognitive-types": [
+   "codex-hepta-types"
+  ],
+  "hepta-compact-engine": [
+   "codex-hepta-cognitive-types",
+   "codex-hepta-types"
+  ],
+  "hepta-compiled-use": [
+   "codex-hepta-types"
+  ],
+  "hepta-context-compiler": [
+   "codex-hepta-contracts",
+   "codex-hepta-types",
+   "codex-hepta-wire"
+  ],
+  "hepta-contracts": [],
+  "hepta-control-plane": [
+   "codex-hepta-ndu",
+   "codex-hepta-types"
+  ],
+  "hepta-evidence": [
+   "codex-hepta-authbus",
+   "codex-hepta-contracts",
+   "codex-hepta-types"
+  ],
+  "hepta-fleet": [
+   "codex-hepta-contracts",
+   "codex-hepta-paths"
+  ],
+  "hepta-infer-core": [
+   "codex-hepta-types"
+  ],
+  "hepta-infer-worker-host": [
+   "codex-hepta-agentd",
+   "codex-hepta-codex-adapter",
+   "codex-hepta-contracts",
+   "codex-hepta-infer-core",
+   "codex-hepta-neuron",
+   "codex-hepta-types"
+  ],
+  "hepta-inferd": [
+   "codex-hepta-types"
+  ],
+  "hepta-intelligence": [
+   "codex-hepta-cognitive-read",
+   "codex-hepta-cognitive-types",
+   "codex-hepta-context-compiler",
+   "codex-hepta-intelligence-eval",
+   "codex-hepta-intuition",
+   "codex-hepta-learning-artifacts",
+   "codex-hepta-learning-ledger",
+   "codex-hepta-ndu",
+   "codex-hepta-neuron",
+   "codex-hepta-objective",
+   "codex-hepta-plasticity",
+   "codex-hepta-prompt-optimizer",
+   "codex-hepta-prompt-registry",
+   "codex-hepta-types"
+  ],
+  "hepta-intelligence-eval": [
+   "codex-hepta-learning-ledger",
+   "codex-hepta-types"
+  ],
+  "hepta-intuition": [
+   "codex-hepta-types"
+  ],
+  "hepta-kg": [
+   "codex-hepta-prompt-registry",
+   "codex-hepta-types"
+  ],
+  "hepta-learning-artifacts": [
+   "codex-hepta-types"
+  ],
+  "hepta-learning-ledger": [
+   "codex-hepta-intuition",
+   "codex-hepta-memory-retrieval",
+   "codex-hepta-types"
+  ],
+  "hepta-matrix-protocol": [
+   "codex-hepta-contracts"
+  ],
+  "hepta-matrix-sdk": [
+   "codex-hepta-contracts",
+   "codex-hepta-matrix-protocol",
+   "codex-hepta-matrix-store",
+   "codex-hepta-paths"
+  ],
+  "hepta-matrix-store": [
+   "codex-hepta-contracts",
+   "codex-hepta-matrix-protocol",
+   "codex-hepta-paths"
+  ],
+  "hepta-matrixd": [
+   "codex-hepta-agentd",
+   "codex-hepta-contracts",
+   "codex-hepta-fleet",
+   "codex-hepta-matrix-protocol",
+   "codex-hepta-matrix-sdk",
+   "codex-hepta-matrix-store",
+   "codex-hepta-paths"
+  ],
+  "hepta-memory": [
+   "codex-hepta-cognitive-read",
+   "codex-hepta-cognitive-types",
+   "codex-hepta-contracts",
+   "codex-hepta-kg",
+   "codex-hepta-memory-federation",
+   "codex-hepta-memory-retrieval",
+   "codex-hepta-operations",
+   "codex-hepta-paths",
+   "codex-hepta-types"
+  ],
+  "hepta-memory-federation": [
+   "codex-hepta-types"
+  ],
+  "hepta-memory-retrieval": [
+   "codex-hepta-cognitive-types",
+   "codex-hepta-types"
+  ],
+  "hepta-native-gateway": [
+   "codex-hepta-paths",
+   "codex-hepta-runtime"
+  ],
+  "hepta-ndu": [
+   "codex-hepta-contracts",
+   "codex-hepta-types"
+  ],
+  "hepta-neuron": [
+   "codex-hepta-infer-core",
+   "codex-hepta-types"
+  ],
+  "hepta-objective": [
+   "codex-hepta-types"
+  ],
+  "hepta-operations": [
+   "codex-hepta-contracts",
+   "codex-hepta-types"
+  ],
+  "hepta-operator-acceptance": [],
+  "hepta-paths": [
+   "codex-hepta-contracts"
+  ],
+  "hepta-plasticity": [
+   "codex-hepta-types"
+  ],
+  "hepta-prompt-optimizer": [
+   "codex-hepta-kg",
+   "codex-hepta-learning-ledger",
+   "codex-hepta-prompt-registry",
+   "codex-hepta-types"
+  ],
+  "hepta-prompt-registry": [
+   "codex-hepta-contracts",
+   "codex-hepta-types"
+  ],
+  "hepta-runtime": [
+   "codex-hepta-contracts",
+   "codex-hepta-control-plane",
+   "codex-hepta-paths",
+   "codex-hepta-plasticity",
+   "codex-hepta-types",
+   "codex-hepta-wire"
+  ],
+  "hepta-shadow-qualification": [],
+  "hepta-supervisor": [
+   "codex-hepta-agent-protocol",
+   "codex-hepta-contracts",
+   "codex-hepta-control-plane",
+   "codex-hepta-fleet",
+   "codex-hepta-intelligence-eval",
+   "codex-hepta-matrix-protocol",
+   "codex-hepta-memory",
+   "codex-hepta-paths",
+   "codex-hepta-types"
+  ],
+  "hepta-types": [],
+  "hepta-wire": [
+   "codex-hepta-types"
+  ]
+ },
+ "distinct_blobs": 12311,
+ "groups": {
+  "(root)": {
+   "bytes": 2110476,
+   "files": 33,
+   "rs": 0
+  },
+  ".cargo": {
+   "bytes": 347,
+   "files": 1,
+   "rs": 0
+  },
+  ".codex": {
+   "bytes": 78970,
+   "files": 18,
+   "rs": 0
+  },
+  ".devcontainer": {
+   "bytes": 22798,
+   "files": 11,
+   "rs": 0
+  },
+  ".g1": {
+   "bytes": 43618,
+   "files": 6,
+   "rs": 0
+  },
+  ".github": {
+   "bytes": 1876651,
+   "files": 159,
+   "rs": 1
+  },
+  ".vscode": {
+   "bytes": 1900,
+   "files": 3,
+   "rs": 0
+  },
+  "apps": {
+   "bytes": 903451,
+   "files": 93,
+   "rs": 41
+  },
+  "bazel": {
+   "bytes": 60344,
+   "files": 18,
+   "rs": 3
+  },
+  "codex-cli": {
+   "bytes": 32070,
+   "files": 7,
+   "rs": 0
+  },
+  "codex-rs": {
+   "bytes": 108791502,
+   "files": 10312,
+   "rs": 6525
+  },
+  "docs": {
+   "bytes": 4144948,
+   "files": 244,
+   "rs": 0
+  },
+  "evidence": {
+   "bytes": 165630,
+   "files": 18,
+   "rs": 0
+  },
+  "experiments": {
+   "bytes": 1530401,
+   "files": 37,
+   "rs": 3
+  },
+  "external": {
+   "bytes": 3376,
+   "files": 2,
+   "rs": 0
+  },
+  "patches": {
+   "bytes": 96346,
+   "files": 28,
+   "rs": 0
+  },
+  "qa": {
+   "bytes": 308889,
+   "files": 31,
+   "rs": 0
+  },
+  "qualification": {
+   "bytes": 40685101,
+   "files": 689,
+   "rs": 102
+  },
+  "research": {
+   "bytes": 67560,
+   "files": 8,
+   "rs": 5
+  },
+  "scratch": {
+   "bytes": 7620,
+   "files": 1,
+   "rs": 0
+  },
+  "scripts": {
+   "bytes": 2956855,
+   "files": 190,
+   "rs": 0
+  },
+  "sdk": {
+   "bytes": 1062782,
+   "files": 118,
+   "rs": 0
+  },
+  "third_party": {
+   "bytes": 34524,
+   "files": 15,
+   "rs": 0
+  },
+  "tools": {
+   "bytes": 10518540,
+   "files": 489,
+   "rs": 137
+  }
+ },
+ "matches": {
+  "choice": 10,
+  "hepta": 189,
+  "hia": 8,
+  "media": 735,
+  "recursion": 55,
+  "stem": 9
+ },
+ "paths": 12531,
+ "rust": 6817,
+ "tree": "dfe7380266d0f13952089dae1e4d29013a06a095"
+}
