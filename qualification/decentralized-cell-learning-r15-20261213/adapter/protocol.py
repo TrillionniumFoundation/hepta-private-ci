@@ -6,6 +6,7 @@ from hashlib import sha256
 from pathlib import Path
 import socket
 import select
+import sqlite3
 import uuid
 import struct
 import sys
@@ -291,7 +292,7 @@ def daemon(root, name, new, config):
                     reader = incoming.index(conn)-1
                     check(args[0].startswith(f'{reader}/'), 'wrong reader channel')
             reply = [token, True, obj.handle(op,args)]
-        except (ValueError,PermissionError,Blocked,OSError) as err:
+        except (ValueError,PermissionError,Blocked,OSError,sqlite3.IntegrityError) as err:
             reply = [token, False, str(err)]
         send(conn, reply)
     obj.store.close()
