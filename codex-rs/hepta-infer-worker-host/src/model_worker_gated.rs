@@ -350,6 +350,9 @@ impl NeuronSharedFeatureBatchDriverV2 for GatedHeadCpuDriverV2 {
         if requests.is_empty() || requests.len() > 32 {
             return Err(Error::RequestCapacity);
         }
+        // Match the worker's conservative privacy partition even for a direct
+        // crate-private backend invocation; neither layer issues authority.
+        super::shared_v2::validate_batch_partition_v2(requests)?;
         let next_batch_calls = self
             .batch_calls
             .checked_add(1)
