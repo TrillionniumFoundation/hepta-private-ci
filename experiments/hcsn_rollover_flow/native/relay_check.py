@@ -93,6 +93,7 @@ def check_source():
             y=not (lo<=c<=hi and lo<=d<=hi)
             assert interpret((a,b,c,d,lo,hi))==(x!=y)
     print("Matched 256 retained cases and 162 comparison-region representatives.")
+    return interpret
 
 
 if __name__=="__main__":

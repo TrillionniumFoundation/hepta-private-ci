@@ -55,6 +55,8 @@ def main():
     run(*py, "-m", "robust.circuits")
     run(*py, "-m", "native.check")
     run(*py, "-m", "native.relay_check")
+    run(*py, "-m", "native.implicit_code")
+    run(*py, "-m", "graded.scores")
     run(*py, "-m", "solve.verify")
     run(*py, "-m", "entropy.check")
     for name in ("sequence.check","sequence.transfer","sequence.quote_check","sequence.size_check",
@@ -82,7 +84,7 @@ def main():
         run(*py,"-m","overwrite.certify")
         run(*py,"-m","overwrite.replay")
         for task in ("reset.certify", "reset.replay", "overwrite.observer", "overwrite.fast",
-                     "graded.bound", "graded.refine", "graded.check"):
+                     "graded.bound", "graded.refine", "graded.check", "graded.timing", "graded.rails"):
             run(*py, "-m", task)
         assert json.loads(run(*py,"-m","implicit.link",capture=True))==json.loads(
             (ROOT/"implicit/link.json").read_text())
@@ -127,6 +129,7 @@ def main():
                         shutil.copy(f,out)
                 run(*py,"-m","solve.reaudit",data,"--out",temp)
                 run(*py,"-m","write.cascade",data)
+                run(*py,"-m","graded.scores",data)
                 with (out/"reaudit.csv").open() as f:
                     records=list(csv.DictReader(f))
                 assert len(records)==45

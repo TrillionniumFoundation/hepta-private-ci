@@ -106,4 +106,5 @@ int main(){
             fprintf(stderr,"%d,%.0Le,%d,%.9Le\n",n,e,r.failed,r.largest_dist);
         }
     }
+    return 0;
 }
