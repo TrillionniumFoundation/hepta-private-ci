@@ -525,7 +525,7 @@ pub(crate) async fn open_v2_test_pool(
     create_private_directory(root)?;
     let path = root.join(COGNITIVE_DB_FILENAME);
     #[cfg(windows)]
-    windows::prepare_private_bootstrap_database(&root, &path)?;
+    windows::prepare_private_bootstrap_database(root, &path)?;
     let sqlite_home = AbsolutePathBuf::try_from(root.to_path_buf())
         .map_err(|error| CognitiveStoreError::Invalid(error.to_string()))?;
     let pool = SqliteConfig::from_sqlite_home(sqlite_home)
