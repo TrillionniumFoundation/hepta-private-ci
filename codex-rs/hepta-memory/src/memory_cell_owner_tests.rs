@@ -18,6 +18,7 @@ use crate::CognitiveScope;
 use crate::CognitiveStore;
 use crate::CognitiveStoreError;
 use crate::MemoryCellOwnerSnapshotV1;
+use crate::MemoryCellReadoutRevalidationV1;
 use crate::MemoryCellRecordV1;
 use crate::MemoryCellWriteModeV1;
 use crate::cognitive_test_support::agent_id;
@@ -193,16 +194,16 @@ async fn admit(
     now: i64,
 ) -> Result<(), CognitiveStoreError> {
     store
-        .revalidate_memory_cell_readout(
+        .revalidate_memory_cell_readout(MemoryCellReadoutRevalidationV1 {
             access,
             scope,
-            snapshot,
+            acquired: snapshot,
             request,
             readout,
-            ContractGenerationV1::new(/*value*/ 1).expect("generation"),
-            digest(b"bundle"),
-            now,
-        )
+            generation: ContractGenerationV1::new(/*value*/ 1).expect("generation"),
+            bundle_digest: digest(b"bundle"),
+            now_unix_seconds: now,
+        })
         .await
 }
 

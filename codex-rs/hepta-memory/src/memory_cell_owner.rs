@@ -210,6 +210,19 @@ impl MemoryCellOwnerSnapshotV1 {
     }
 }
 
+/// Borrowed inputs for final-use revalidation against the current cognitive owner.
+/// Access, freshness, source dependencies, and prediction labels are checked by the store.
+pub struct MemoryCellReadoutRevalidationV1<'a> {
+    pub access: &'a CognitiveAccess,
+    pub scope: &'a CognitiveScope,
+    pub acquired: &'a MemoryCellOwnerSnapshotV1,
+    pub request: &'a MemoryRequestV1,
+    pub readout: &'a MemoryReadoutV1,
+    pub generation: ContractGenerationV1,
+    pub bundle_digest: ContractDigestV1,
+    pub now_unix_seconds: i64,
+}
+
 impl CognitiveStore {
     /// Read current typed heads under the existing owner and exact scope. The
     /// complete Lane C cut is checked again after payload/citation acquisition.
@@ -345,15 +358,18 @@ impl CognitiveStore {
     /// validates its complete training lineage; no model fact authority is added.
     pub async fn revalidate_memory_cell_readout(
         &self,
-        access: &CognitiveAccess,
-        scope: &CognitiveScope,
-        acquired: &MemoryCellOwnerSnapshotV1,
-        request: &MemoryRequestV1,
-        readout: &MemoryReadoutV1,
-        generation: ContractGenerationV1,
-        bundle_digest: ContractDigestV1,
-        now_unix_seconds: i64,
+        input: MemoryCellReadoutRevalidationV1<'_>,
     ) -> Result<(), CognitiveStoreError> {
+        let MemoryCellReadoutRevalidationV1 {
+            access,
+            scope,
+            acquired,
+            request,
+            readout,
+            generation,
+            bundle_digest,
+            now_unix_seconds,
+        } = input;
         request.validate().map_err(invalid)?;
         readout.validate().map_err(invalid)?;
         let current = self
