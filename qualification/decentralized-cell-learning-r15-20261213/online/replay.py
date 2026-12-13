@@ -102,7 +102,11 @@ def study(base):
                             host.submit(s,u,'grant',role=actor)
                     ids=valid[u]
                     probes=[v for i in ids for v in flags[i]]
-                    got=host.submit(0,u,'predict',reader=j%2,request=j,flags=probes)
+                    got=host.submit(0,u,'predict',ok=bool(j),reader=j%2,request=j,flags=probes)
+                    if not j:
+                        # The bridge rejects an empty head. Keep all orders unchanged.
+                        assert got is None
+                        got=dict(count=0,model=None,actions=[None]*len(probes))
                     assert got['count']==stats['host'][61,61]
                     for label,total in stats.items():
                         y,h=predict(total,probes)
