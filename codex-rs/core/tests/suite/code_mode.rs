@@ -856,6 +856,8 @@ async fn code_mode_excludes_mcp_servers_using_their_configured_identity() -> Res
         "requires a Windows test_stdio_server in the Wine-exec environment"
     );
     skip_if_no_network!(Ok(()));
+    let diagnostic_started = std::time::Instant::now();
+    let mut diagnostic_iteration = 0usize;
 
     for omit_tools_from in [
         &["code_mode"][..],
@@ -877,6 +879,12 @@ async fn code_mode_excludes_mcp_servers_using_their_configured_identity() -> Res
             (true, true, false),
             (true, true, true),
         ] {
+            diagnostic_iteration += 1;
+            trace_mcp_exclusion_phase(
+                diagnostic_started,
+                diagnostic_iteration,
+                /*phase*/ "iteration.begin",
+            );
             let server = responses::start_mock_server().await;
             let response = responses::mount_sse_once(
                 &server,
@@ -924,7 +932,17 @@ async fn code_mode_excludes_mcp_servers_using_their_configured_identity() -> Res
                         .set(servers)
                         .expect("test config should allow MCP servers");
                 });
+            trace_mcp_exclusion_phase(
+                diagnostic_started,
+                diagnostic_iteration,
+                /*phase*/ "build.begin",
+            );
             let base_test = builder.build_with_auto_env(&server).await?;
+            trace_mcp_exclusion_phase(
+                diagnostic_started,
+                diagnostic_iteration,
+                /*phase*/ "build.ready",
+            );
             let namespace = if non_prefixed_mcp_tool_names {
                 "rmcp"
             } else {
@@ -954,12 +972,37 @@ async fn code_mode_excludes_mcp_servers_using_their_configured_identity() -> Res
                     ..StartThreadOptions::new(base_test.config.clone())
                 })
                 .await?;
+            trace_mcp_exclusion_phase(
+                diagnostic_started,
+                diagnostic_iteration,
+                /*phase*/ "thread.ready",
+            );
             let mut test = base_test;
             test.codex = new_thread.thread;
             test.session_configured = new_thread.session_configured;
+            trace_mcp_exclusion_phase(
+                diagnostic_started,
+                diagnostic_iteration,
+                /*phase*/ "mcp.wait",
+            );
             wait_for_mcp_server(&test.codex, "rmcp").await?;
+            trace_mcp_exclusion_phase(
+                diagnostic_started,
+                diagnostic_iteration,
+                /*phase*/ "mcp.ready",
+            );
+            trace_mcp_exclusion_phase(
+                diagnostic_started,
+                diagnostic_iteration,
+                /*phase*/ "turn.begin",
+            );
             test.submit_turn("inspect the directly callable MCP tool")
                 .await?;
+            trace_mcp_exclusion_phase(
+                diagnostic_started,
+                diagnostic_iteration,
+                /*phase*/ "turn.ready",
+            );
 
             let body = response.single_request().body_json();
             let omit_code_mode = omit_tools_from.contains(&"code_mode");
@@ -1043,6 +1086,11 @@ async fn code_mode_excludes_mcp_servers_using_their_configured_identity() -> Res
                  nested_tool_name={unrelated_nested_tool_name}"
                 );
             }
+            trace_mcp_exclusion_phase(
+                diagnostic_started,
+                diagnostic_iteration,
+                /*phase*/ "iteration.verified",
+            );
         }
     }
 
@@ -1056,6 +1104,8 @@ async fn mcp_code_mode_exclusion_does_not_change_direct_mode_tool_exposure() -> 
         "requires a Windows test_stdio_server in the Wine-exec environment"
     );
     skip_if_no_network!(Ok(()));
+    let diagnostic_started = std::time::Instant::now();
+    let mut diagnostic_iteration = 0usize;
 
     for omit_tools_from in [
         &["code_mode"][..],
@@ -1086,6 +1136,12 @@ async fn mcp_code_mode_exclusion_does_not_change_direct_mode_tool_exposure() -> 
                 && (!supports_search_tool
                     || omit_tools_from.contains(&"deferred")
                     || direct_only_namespace);
+            diagnostic_iteration += 1;
+            trace_mcp_exclusion_phase(
+                diagnostic_started,
+                diagnostic_iteration,
+                /*phase*/ "iteration.begin",
+            );
             let server = responses::start_mock_server().await;
             let response = responses::mount_sse_once(
                 &server,
@@ -1158,10 +1214,40 @@ async fn mcp_code_mode_exclusion_does_not_change_direct_mode_tool_exposure() -> 
                         .set(servers)
                         .expect("test config should allow MCP servers");
                 });
+            trace_mcp_exclusion_phase(
+                diagnostic_started,
+                diagnostic_iteration,
+                /*phase*/ "build.begin",
+            );
             let test = builder.build_with_auto_env(&server).await?;
+            trace_mcp_exclusion_phase(
+                diagnostic_started,
+                diagnostic_iteration,
+                /*phase*/ "build.ready",
+            );
+            trace_mcp_exclusion_phase(
+                diagnostic_started,
+                diagnostic_iteration,
+                /*phase*/ "mcp.wait",
+            );
             wait_for_mcp_server(&test.codex, "rmcp").await?;
+            trace_mcp_exclusion_phase(
+                diagnostic_started,
+                diagnostic_iteration,
+                /*phase*/ "mcp.ready",
+            );
+            trace_mcp_exclusion_phase(
+                diagnostic_started,
+                diagnostic_iteration,
+                /*phase*/ "turn.begin",
+            );
             test.submit_turn("inspect ordinary direct-mode MCP tool exposure")
                 .await?;
+            trace_mcp_exclusion_phase(
+                diagnostic_started,
+                diagnostic_iteration,
+                /*phase*/ "turn.ready",
+            );
 
             let body = response.single_request().body_json();
             assert_eq!(
@@ -1197,6 +1283,11 @@ async fn mcp_code_mode_exclusion_does_not_change_direct_mode_tool_exposure() -> 
                      namespace={namespace}, output={output:?}"
                 );
             }
+            trace_mcp_exclusion_phase(
+                diagnostic_started,
+                diagnostic_iteration,
+                /*phase*/ "iteration.verified",
+            );
         }
     }
 
@@ -6156,4 +6247,15 @@ text(JSON.stringify({
     assert_eq!(compared.get("waited_long_enough"), Some(&Value::Bool(true)));
 
     Ok(())
+}
+
+#[expect(
+    clippy::print_stderr,
+    reason = "retain bounded phase diagnostics when the original fixture deadline expires"
+)]
+fn trace_mcp_exclusion_phase(started: std::time::Instant, iteration: usize, phase: &str) {
+    eprintln!(
+        "mcp-exclusion iteration={iteration} phase={phase} elapsed_ms={}",
+        started.elapsed().as_millis()
+    );
 }

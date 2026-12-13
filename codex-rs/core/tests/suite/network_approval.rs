@@ -504,10 +504,13 @@ async fn disconnected_network_request_explains_failure_to_model(
     skip_if_host_windows!(Ok(()));
     skip_if_no_network!(Ok(()));
     skip_if_sandbox!(Ok(()));
+    let diagnostic_started = std::time::Instant::now();
+    trace_disconnect_fixture_phase(diagnostic_started, /*phase*/ "fixture.begin");
 
     let server = start_mock_server().await;
     // This tests the controller-local proxy; remote disconnect forwarding is not supported yet.
     let test = managed_network_unified_exec_test(&server).await?;
+    trace_disconnect_fixture_phase(diagnostic_started, /*phase*/ "fixture.ready");
     let call_id = "network-disconnect";
     let poll_call_id = "network-disconnect-poll";
     let command = format!(
@@ -580,10 +583,24 @@ PY"#
         AskForApproval::OnRequest,
     )
     .await?;
+    trace_disconnect_fixture_phase(diagnostic_started, /*phase*/ "turn.submitted");
     wait_for_response_request(&pending_guardian).await;
+    trace_disconnect_fixture_phase(
+        diagnostic_started,
+        /*phase*/ "guardian.request.received",
+    );
     wait_for_response_request(&parent_poll).await;
+    trace_disconnect_fixture_phase(
+        diagnostic_started,
+        /*phase*/ "parent.poll.request.received",
+    );
     fs::write(test.cwd.path().join("disconnect-now"), "close")?;
+    trace_disconnect_fixture_phase(
+        diagnostic_started,
+        /*phase*/ "disconnect.marker.written",
+    );
     wait_for_completion_without_network_prompt(&test).await;
+    trace_disconnect_fixture_phase(diagnostic_started, /*phase*/ "turn.completed");
 
     let output = parent_final
         .single_request()
@@ -2935,4 +2952,15 @@ fn network_exec_args_for_environment(command: &str, environment_id: &str) -> Val
         args["shell"] = json!("bash");
     }
     args
+}
+
+#[expect(
+    clippy::print_stderr,
+    reason = "retain disconnect fixture ordering at the original event deadline"
+)]
+fn trace_disconnect_fixture_phase(started: std::time::Instant, phase: &str) {
+    eprintln!(
+        "network-disconnect phase={phase} elapsed_ms={}",
+        started.elapsed().as_millis()
+    );
 }
