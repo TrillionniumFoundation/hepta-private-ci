@@ -70,7 +70,19 @@ if __name__ == "__main__":
     source = Path(__file__).read_text().split('if __name__')[0]
     def blob(b):
         return "zlib.decompress(base64.b64decode(%r))" % base64.b64encode(zlib.compress(b, 9))
-    args = [int(i) for i in sys.argv[2:]] or [800, 5, 0, 7]
+    deep = sys.argv[2:3] == ["blocks"]
+    code = (here / "gpu.cu").read_text()
+    if deep:
+        # Reuse the same corpus, loss, controls, optimizer and measurement harness.
+        code = (code[:code.index("struct Model{")] + (here / "blocks.cuh").read_text() +
+                code[code.index("    void init(vector"):])
+        for old, new in [
+                ("P=4*K", "P=10*K"), ("int j=0;j<4;j++", "int j=0;j<P/K;j++"),
+                (".006f", ".00015f"), ("float lr=.012f", "float lr=.002f"),
+                ("1.e-6+fabs(dp)*.01", "3.e-6+fabs(dp)*.015")]:
+            assert old in code
+            code = code.replace(old, new)
+    args = [int(i) for i in sys.argv[3 if deep else 2:]] or [1600, 5, 0, 7]
     assert len(args) == 4
     Path(sys.argv[1]).write_text(source + "run(%s,%s,%r,%r)\n" % (
-        blob(LOOK.astype("<f4").tobytes()), blob((here/"gpu.cu").read_bytes()), names, args))
+        blob(LOOK.astype("<f4").tobytes()), blob(code.encode()), names, args))
