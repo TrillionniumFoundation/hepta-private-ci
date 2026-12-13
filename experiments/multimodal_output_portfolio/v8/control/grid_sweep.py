@@ -38,7 +38,7 @@ def check(tab,ix):
     gap=abs(ans['value']-ref['value'])
     assert ans['finished'] and gap<1.e-9
     assert np.array_equal(ans['S'],ref['S']) and np.array_equal(t,a)
-    return dict(seconds=times,error=float(gap),roots=ans['considered'],four=ans['T_count'],
+    return dict(seconds=times,error=float(gap),roots=ans['considered'],four=ans['T_count'],tables_including_replay=ans['T_count']+70,
                 initial_gap=ans['value']-ans['first_bound'])
 
 
@@ -55,6 +55,7 @@ def main(root,folder):
     rows=[]
     legal=MASK[None,:]&REQUIRED[:,None]==REQUIRED[:,None]
     for key in ('evaluation','external','replica'):
+        assert all(r['sha256']==c['packet'] for r,c in nt.select_rows(root,key))
         x=nt.first(root,folder,key)
         for sp,ix in nt.group(root,key,x):
             h=nt.visible(x[0][ix],x[2][ix]).numpy()

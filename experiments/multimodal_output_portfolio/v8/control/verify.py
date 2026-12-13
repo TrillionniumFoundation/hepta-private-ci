@@ -34,11 +34,20 @@ def cloud(k,part):
     assert rec[-3]['state']=='COLLECTED' and rec[-2]==dict(compute_succeeded=True,release='confirmed')
     data=(ROOT/(k+'_cloud.json')).read_bytes()
     assert hashlib.sha256(data).hexdigest()==rec[-1]['result_sha256'] and len(data)==rec[-1]['result_bytes']
-    compare(json.loads(data),load(k+'_local'))
+    remote,local=json.loads(data),load(k+'_local')
+    if k=='sweep':
+        for trial in (remote,local):
+            for row in trial['rows']:
+                for name in ('fast','full'):
+                    assert row.pop(name)>0.
+    compare(remote,local)
     return json.loads(data)
 
 
 def run():
+    sweep=cloud('sweep','sweep')
+    assert sweep['check']<1.e-12 and len(sweep['rows'])==8
+    assert all(x['finished'] and abs(x['lower']-x['value'])<1.e-10 for x in sweep['rows'])
     d=cloud('analytic','train_exact')
     assert d['check']['brute_max']<1.e-11 and d['check']['max_error']<1.e-7
     ts=[r for s in d['train'] for r in s['tests']]
