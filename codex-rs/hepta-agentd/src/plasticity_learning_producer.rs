@@ -1,9 +1,9 @@
 //! Internal lifetime holder for Agentd's governed plasticity runtime.
 //!
-//! Production keeps the bounded runtime handle alive with AgentdState. The
-//! submission interface is currently exercised only by qualification tests;
-//! an upstream production learning coordinator is still required. This holder
-//! owns no mutable writer, trust root, owner-evidence store or authority. The
+//! Production keeps the bounded runtime handle alive with AgentdState. Explicit
+//! self-iteration submissions use this same holder; ordinary parameter/topology
+//! submission helpers remain qualification-only. No automatic learning scheduler
+//! is installed here. This holder owns no writer, trust root or authority. The
 //! long-lived runtime owner still revalidates current frontiers and independent
 //! evidence before acknowledging the rollback-domain anchor commit.
 #[cfg(test)]
@@ -15,7 +15,6 @@ use codex_hepta_intelligence::TopologyPlasticityProductReceiptV1;
 #[cfg(test)]
 use codex_hepta_intelligence::TopologyPlasticityProductRequestV1;
 
-#[cfg(test)]
 use crate::PlasticityRuntimeCallErrorV1;
 use crate::PlasticityRuntimeHandleV1;
 
@@ -25,20 +24,34 @@ use crate::PlasticityRuntimeHandleV1;
 /// writers, anchor stores, trust roots or authoritative owner stores.
 #[derive(Clone)]
 pub(crate) struct AgentdLearningPlasticityProducerV1 {
-    #[cfg(test)]
     handle: PlasticityRuntimeHandleV1,
-    #[cfg(not(test))]
-    _keepalive: PlasticityRuntimeHandleV1,
 }
 
 impl AgentdLearningPlasticityProducerV1 {
     pub(crate) fn new(handle: PlasticityRuntimeHandleV1) -> Self {
-        Self {
-            #[cfg(test)]
-            handle,
-            #[cfg(not(test))]
-            _keepalive: handle,
-        }
+        Self { handle }
+    }
+
+    pub(crate) async fn submit_self_iteration_parameter(
+        &self,
+        submission: crate::SelfIterationParameterSubmissionV1,
+        now: u64,
+        cancellation: tokio_util::sync::CancellationToken,
+    ) -> Result<crate::SelfIterationParameterReceiptV1, PlasticityRuntimeCallErrorV1> {
+        self.handle
+            .propose_self_iteration_parameter(submission, now, cancellation)
+            .await
+    }
+
+    pub(crate) async fn submit_self_iteration_topology(
+        &self,
+        submission: crate::SelfIterationTopologySubmissionV1,
+        now: u64,
+        cancellation: tokio_util::sync::CancellationToken,
+    ) -> Result<crate::SelfIterationTopologyReceiptV1, PlasticityRuntimeCallErrorV1> {
+        self.handle
+            .propose_self_iteration_topology(submission, now, cancellation)
+            .await
     }
 
     #[cfg(test)]

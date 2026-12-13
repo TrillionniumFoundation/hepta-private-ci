@@ -15,6 +15,15 @@ struct SchedulerFixture {
 
 impl SchedulerFixture {
     fn new() -> TestResult<Self> {
+        Self::with_bootstrap(|bootstrap, _| Ok(bootstrap))
+    }
+
+    fn with_bootstrap(
+        configure: impl FnOnce(
+            PlasticityRuntimeBootstrapV1,
+            &Path,
+        ) -> TestResult<PlasticityRuntimeBootstrapV1>,
+    ) -> TestResult<Self> {
         let daemon = AgentdFixture::new();
         let root = tempfile::tempdir()?;
         let files = runtime_files(root.path());
@@ -61,6 +70,7 @@ impl SchedulerFixture {
             topology_writer,
             topology_anchor_store,
         )?;
+        let bootstrap = configure(bootstrap, root.path())?;
         let (handle, owner) = bootstrap.into_channel()?;
         let state = daemon.state();
         Ok(Self {
@@ -86,18 +96,21 @@ async fn both_pending_kinds_receive_alternating_dequeue_turns() -> TestResult {
         fixture
             .handle
             .parameter_sender
-            .send(ParameterCommandV1 {
-                request: Box::new(fixture.parameter.clone()),
-                now: 50,
-                deadline_unix_seconds: 80,
-                deadline,
-                enqueued_at: Instant::now(),
-                _permits: fixture
-                    .handle
-                    .acquire_budgets(/*bytes*/ 1, /*work*/ 1, deadline)
-                    .await?,
-                response,
-            })
+            .send(
+                ParameterCommandV1 {
+                    request: Box::new(fixture.parameter.clone()),
+                    now: 50,
+                    deadline_unix_seconds: 80,
+                    deadline,
+                    enqueued_at: Instant::now(),
+                    _permits: fixture
+                        .handle
+                        .acquire_budgets(/*bytes*/ 1, /*work*/ 1, deadline)
+                        .await?,
+                    response,
+                }
+                .into(),
+            )
             .await
             .map_err(|_| std::io::Error::other("parameter queue closed"))?;
         let (response, receive) = oneshot::channel();
@@ -105,18 +118,21 @@ async fn both_pending_kinds_receive_alternating_dequeue_turns() -> TestResult {
         fixture
             .handle
             .topology_sender
-            .send(TopologyCommandV1 {
-                request: Box::new(fixture.topology.clone()),
-                now: 50,
-                deadline_unix_seconds: 80,
-                deadline,
-                enqueued_at: Instant::now(),
-                _permits: fixture
-                    .handle
-                    .acquire_budgets(/*bytes*/ 1, /*work*/ 1, deadline)
-                    .await?,
-                response,
-            })
+            .send(
+                TopologyCommandV1 {
+                    request: Box::new(fixture.topology.clone()),
+                    now: 50,
+                    deadline_unix_seconds: 80,
+                    deadline,
+                    enqueued_at: Instant::now(),
+                    _permits: fixture
+                        .handle
+                        .acquire_budgets(/*bytes*/ 1, /*work*/ 1, deadline)
+                        .await?,
+                    response,
+                }
+                .into(),
+            )
             .await
             .map_err(|_| std::io::Error::other("topology queue closed"))?;
     }
@@ -408,8 +424,8 @@ async fn last_reserved_sends_drain_both_closed_queues_before_termination() -> Te
         ))
         .await
     );
-    drop(parameter_permit.send(parameter));
-    drop(topology_permit.send(topology));
+    drop(parameter_permit.send(parameter.into()));
+    drop(topology_permit.send(topology.into()));
     let first = tokio::time::timeout(Duration::from_secs(5), next)
         .await?
         .ok_or_else(|| std::io::Error::other("first final command was lost"))?;
@@ -426,6 +442,10 @@ async fn last_reserved_sends_drain_both_closed_queues_before_termination() -> Te
             PlasticityRuntimeCommandV1::Topology(command) => {
                 assert_eq!(command.request.proposal_id, fixture.topology.proposal_id);
                 kinds.push("topology");
+            }
+            PlasticityRuntimeCommandV1::SelfIterationParameter(_)
+            | PlasticityRuntimeCommandV1::SelfIterationTopology(_) => {
+                return Err(std::io::Error::other("unexpected self-iteration command").into());
             }
         }
     }
@@ -474,7 +494,7 @@ async fn last_reserved_parameter_send_does_not_wait_for_other_queue_to_close() -
         ))
         .await
     );
-    drop(parameter_permit.send(parameter));
+    drop(parameter_permit.send(parameter.into()));
     let command = tokio::time::timeout(Duration::from_secs(5), next).await?;
     let Some(PlasticityRuntimeCommandV1::Parameter(command)) = command else {
         return Err(std::io::Error::other("last parameter command was not drained").into());
@@ -492,3 +512,6 @@ async fn last_reserved_parameter_send_does_not_wait_for_other_queue_to_close() -
 
 #[path = "plasticity_runtime_clock_tests.rs"]
 mod clock_tests;
+
+#[path = "plasticity_runtime_iteration_tests.rs"]
+mod iteration_tests;

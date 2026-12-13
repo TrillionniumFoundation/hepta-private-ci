@@ -322,6 +322,7 @@ pub use plasticity_runtime::PlasticityRuntimeHandleV1;
 pub use plasticity_runtime::PlasticityRuntimeLimitsV1;
 pub use plasticity_runtime::PlasticityRuntimeMetricsV1;
 pub use plasticity_runtime::PlasticityRuntimeOwnerV1;
+pub use plasticity_runtime::SelfIterationRuntimeErrorV1;
 pub use plasticity_runtime::plasticity_runtime_channel_v1;
 pub use production_writer_host::AgentdFinalUseGrantProvider;
 pub use production_writer_host::AgentdProductionOperationRuntimeConfig;

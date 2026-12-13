@@ -25,6 +25,11 @@ use crate::control_engineering_terminal_records::IterationPlasticityKindV1;
 use crate::control_engineering_terminal_records::IterationPlasticityTerminalDispositionV1;
 use crate::control_engineering_terminal_records::IterationPlasticityTerminalReceiptV1;
 
+#[path = "control_engineering_terminal_preflight.rs"]
+mod preflight;
+pub(crate) use preflight::IterationTerminalAdmissionV1;
+use preflight::terminal_identity_fields;
+
 const JOURNAL_MAGIC: &[u8; 8] = b"HPTITE02";
 const FRAME_MAGIC: &[u8; 8] = b"HPTIFR02";
 const FOOTER_MAGIC: &[u8; 8] = b"HPTIFT02";
@@ -641,12 +646,12 @@ fn validate_terminal_payload(
 fn terminal_identity_digest(
     receipt: &IterationPlasticityTerminalReceiptV1,
 ) -> Result<Digest32, DurableIterationJournalErrorV1> {
-    let mut bytes = b"hepta.control-engineering.iteration-terminal-identity.v1\0".to_vec();
-    bytes.extend_from_slice(receipt.envelope_digest.as_array());
-    push_id(&mut bytes, &receipt.proposal_id)?;
-    bytes.extend_from_slice(&receipt.candidate_generation.to_be_bytes());
-    bytes.push(kind_tag(receipt.kind));
-    Ok(Digest32::of_bytes(&bytes))
+    terminal_identity_fields(
+        receipt.envelope_digest,
+        &receipt.proposal_id,
+        receipt.candidate_generation,
+        receipt.kind,
+    )
 }
 
 const fn kind_tag(kind: IterationPlasticityKindV1) -> u8 {
