@@ -53,6 +53,9 @@ pub struct Supervisor<D: ProcessDriver> {
     slots: BTreeMap<AgentId, AgentSlot<D::Process>>,
 }
 
+#[path = "constructor_recovery.rs"]
+mod constructor_recovery;
+
 #[cfg(test)]
 #[path = "supervisor_tests.rs"]
 mod tests;
@@ -81,36 +84,15 @@ impl<D: ProcessDriver> Supervisor<D> {
         let mut report = TickReport::default();
         for (agent_id, record) in snapshot.agents {
             let result = supervisor.with_slot(&agent_id, |supervisor, slot| {
-                // Durable control state is safety-critical and must always be
-                // hydrated even when exact process adoption/revalidation
-                // reports a per-Agent fault. Otherwise an adoption error could
-                // hide a recovery-required signed intent or restart/release
-                // fence and incorrectly make the daemon appear ready.
-                supervisor.restore_release_state(&agent_id, slot, &record)?;
-                // Never infer a clean abort from a lease removed during recovery:
-                // an attempted kill alone does not prove the child has exited.
-                let clean_lease_cut = crate::lease::read_lease(record.layout.run_root())
-                    .is_ok_and(|lease| lease.is_none())
-                    && crate::lease::read_matrix_lease(record.layout.matrixd_process_lease())
-                        .is_ok_and(|lease| lease.is_none());
-                let process_fault = supervisor.recover_slot(&agent_id, slot, &record, now).err();
-                supervisor.recover_restart_budget(&agent_id, slot, now)?;
-                supervisor.recover_release_transaction(&agent_id, slot, now)?;
-                supervisor.recover_signed_intent(
-                    &agent_id,
-                    slot,
-                    &record,
-                    clean_lease_cut && process_fault.is_none(),
-                )?;
-                Ok(process_fault)
+                Ok(supervisor.recover_constructor_slot(&agent_id, slot, &record, now))
             });
             match result {
-                Ok(Some(error)) => supervisor.record_fault(&agent_id, &error, &mut report),
-                Ok(None) => {}
-                // Corrupt/unreadable durable restart, release or signed-intent
-                // state is not an ordinary process fault. Starting without
-                // those fences could widen mutation authority, so fail closed.
-                Err(error) => return Err(error),
+                Ok(faults) => {
+                    for error in faults {
+                        supervisor.record_fault(&agent_id, &error, &mut report);
+                    }
+                }
+                Err(error) => supervisor.record_fault(&agent_id, &error, &mut report),
             }
         }
         Ok((supervisor, report))
@@ -222,6 +204,7 @@ impl<D: ProcessDriver> Supervisor<D> {
     }
 
     pub(crate) fn next_control_revision(&self, agent_id: &AgentId) -> Result<u64, SupervisorError> {
+        self.ensure_constructor_recovery_unblocked(agent_id)?;
         self.slots
             .get(agent_id)
             .ok_or_else(|| SupervisorError::UnknownAgent(agent_id.clone()))?
@@ -235,6 +218,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         agent_id: &AgentId,
         revision: u64,
     ) -> Result<(), SupervisorError> {
+        self.ensure_constructor_recovery_unblocked(agent_id)?;
         let slot = self
             .slots
             .get_mut(agent_id)
@@ -271,6 +255,7 @@ impl<D: ProcessDriver> Supervisor<D> {
 
     #[cfg(unix)]
     pub(crate) fn preflight_drain(&self, agent_id: &AgentId) -> Result<(), SupervisorError> {
+        self.ensure_constructor_recovery_unblocked(agent_id)?;
         let record = self.record(agent_id)?;
         let slot = self
             .slots
@@ -301,6 +286,7 @@ impl<D: ProcessDriver> Supervisor<D> {
 
     #[cfg(unix)]
     pub(crate) fn preflight_start(&self, agent_id: &AgentId) -> Result<(), SupervisorError> {
+        self.ensure_constructor_recovery_unblocked(agent_id)?;
         let record = self.record(agent_id)?;
         let slot = self
             .slots
@@ -326,6 +312,7 @@ impl<D: ProcessDriver> Supervisor<D> {
 
     #[cfg(unix)]
     pub(crate) fn preflight_stop_or_kill(&self, agent_id: &AgentId) -> Result<(), SupervisorError> {
+        self.ensure_constructor_recovery_unblocked(agent_id)?;
         let record = self.record(agent_id)?;
         let slot = self
             .slots
@@ -347,6 +334,7 @@ impl<D: ProcessDriver> Supervisor<D> {
 
     #[cfg(unix)]
     pub(crate) fn preflight_restart(&self, agent_id: &AgentId) -> Result<(), SupervisorError> {
+        self.ensure_constructor_recovery_unblocked(agent_id)?;
         let record = self.record(agent_id)?;
         let available = crate::restart_budget::restart_available(
             record.layout.run_root(),
@@ -399,6 +387,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         agent_id: &AgentId,
         target: &AgentRelease,
     ) -> Result<(), SupervisorError> {
+        self.ensure_constructor_recovery_unblocked(agent_id)?;
         // Resolve again before consuming the caller's control revision so a
         // revoked/withdrawn predecessor remains a clean pre-dispatch rejection.
         let target = self.refresh_release_for_transition(agent_id, target)?;
@@ -455,6 +444,7 @@ impl<D: ProcessDriver> Supervisor<D> {
 
     #[cfg(unix)]
     pub(crate) fn preflight_rollback(&self, agent_id: &AgentId) -> Result<(), SupervisorError> {
+        self.ensure_constructor_recovery_unblocked(agent_id)?;
         let slot = self
             .slots
             .get(agent_id)
@@ -476,6 +466,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         command: AgentCommand,
         now: Instant,
     ) -> Result<(), SupervisorError> {
+        self.ensure_constructor_recovery_unblocked(agent_id)?;
         self.with_slot(agent_id, |supervisor, slot| {
             supervisor.start_slot(agent_id, slot, command, now)
         })
@@ -487,30 +478,35 @@ impl<D: ProcessDriver> Supervisor<D> {
         release: AgentRelease,
         now: Instant,
     ) -> Result<(), SupervisorError> {
+        self.ensure_constructor_recovery_unblocked(agent_id)?;
         self.with_slot(agent_id, |supervisor, slot| {
             supervisor.start_release_slot(agent_id, slot, release, now)
         })
     }
 
     pub fn drain(&mut self, agent_id: &AgentId, now: Instant) -> Result<(), SupervisorError> {
+        self.ensure_constructor_recovery_unblocked(agent_id)?;
         self.with_slot(agent_id, |supervisor, slot| {
             supervisor.drain_slot(agent_id, slot, now)
         })
     }
 
     pub fn stop(&mut self, agent_id: &AgentId, now: Instant) -> Result<(), SupervisorError> {
+        self.ensure_constructor_recovery_unblocked(agent_id)?;
         self.with_slot(agent_id, |supervisor, slot| {
             supervisor.stop_slot(agent_id, slot, now)
         })
     }
 
     pub fn kill(&mut self, agent_id: &AgentId) -> Result<(), SupervisorError> {
+        self.ensure_constructor_recovery_unblocked(agent_id)?;
         self.with_slot(agent_id, |supervisor, slot| {
             supervisor.kill_slot(agent_id, slot)
         })
     }
 
     pub fn restart(&mut self, agent_id: &AgentId, now: Instant) -> Result<(), SupervisorError> {
+        self.ensure_constructor_recovery_unblocked(agent_id)?;
         self.with_slot(agent_id, |supervisor, slot| {
             supervisor.restart_slot(agent_id, slot, now)
         })
@@ -522,6 +518,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         target: AgentRelease,
         now: Instant,
     ) -> Result<(), SupervisorError> {
+        self.ensure_constructor_recovery_unblocked(agent_id)?;
         self.with_slot(agent_id, |supervisor, slot| {
             supervisor.upgrade_slot(
                 agent_id, slot, target, now, /*explicit_rollback*/ false,
@@ -531,6 +528,7 @@ impl<D: ProcessDriver> Supervisor<D> {
     }
 
     pub fn rollback(&mut self, agent_id: &AgentId, now: Instant) -> Result<(), SupervisorError> {
+        self.ensure_constructor_recovery_unblocked(agent_id)?;
         self.with_slot(agent_id, |supervisor, slot| {
             let target = slot
                 .previous_release
@@ -562,6 +560,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         now_unix_seconds: u64,
         now: Instant,
     ) -> Result<ProductionMutationReceipt, SupervisorError> {
+        self.ensure_constructor_recovery_unblocked(agent_id)?;
         self.with_slot(agent_id, |supervisor, slot| {
             crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
             let record = supervisor.record(agent_id)?;
@@ -927,17 +926,20 @@ impl<D: ProcessDriver> Supervisor<D> {
             .slots
             .get(agent_id)
             .ok_or_else(|| SupervisorError::UnknownAgent(agent_id.clone()))?;
-        Ok(slot
-            .signed_intent
-            .as_ref()
-            .is_some_and(|intent| intent.status == SignedIntentStatus::RecoveryRequired))
+        Ok(slot.recovery_blocker.is_some()
+            || slot
+                .signed_intent
+                .as_ref()
+                .is_some_and(|intent| intent.status == SignedIntentStatus::RecoveryRequired))
     }
 
     pub fn any_production_recovery_required(&self) -> bool {
         self.slots.values().any(|slot| {
-            slot.signed_intent
-                .as_ref()
-                .is_some_and(|intent| intent.status == SignedIntentStatus::RecoveryRequired)
+            slot.recovery_blocker.is_some()
+                || slot
+                    .signed_intent
+                    .as_ref()
+                    .is_some_and(|intent| intent.status == SignedIntentStatus::RecoveryRequired)
         })
     }
 
@@ -1006,6 +1008,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         expected_authority_epoch: u64,
         now_unix_seconds: u64,
     ) -> Result<ProductionMutationReceipt, SupervisorError> {
+        self.ensure_constructor_recovery_unblocked(agent_id)?;
         self.with_slot(agent_id, |supervisor, slot| {
             let record = supervisor.record(agent_id)?;
             let intent = read_intent(record.layout.run_root())

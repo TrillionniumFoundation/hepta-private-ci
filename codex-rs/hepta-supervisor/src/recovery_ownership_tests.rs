@@ -680,3 +680,6 @@ fn recovery_attempts_companion_containment_before_the_main_terminal_control() ->
     }
     Ok(())
 }
+
+#[path = "constructor_recovery_tests.rs"]
+mod constructor_recovery_tests;

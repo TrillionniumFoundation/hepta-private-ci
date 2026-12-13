@@ -1842,12 +1842,19 @@ fn stale_deferred_drain_is_generation_fenced_from_replacement_starting()
 -> Result<(), SupervisorError> {
     let (fleet, control, mut supervisor, now) =
         ready_paired_supervisor("paired-stale-drain-fence")?;
+    let peer_before = supervisor.snapshot(&fleet.second).expect("peer snapshot");
     let original = supervisor
         .snapshot(&fleet.first)
         .expect("original snapshot");
     let original_spawn_generation = original.spawn_generation.expect("spawn generation");
 
     supervisor.restart(&fleet.first, now)?;
+    let stale_action = supervisor
+        .slots
+        .get(&fleet.first)
+        .expect("agent slot")
+        .deferred_agent_action
+        .expect("original generation drain");
     control.set_exit(&fleet.first);
     assert_eq!(supervisor.tick(now), TickReport::default());
     assert_eq!(control.spawn_count(&fleet.first), 1);
@@ -1859,6 +1866,21 @@ fn stale_deferred_drain_is_generation_fenced_from_replacement_starting()
     );
     let now = now + config().restart_backoff_base;
     assert_eq!(supervisor.tick(now), TickReport::default());
+    let retained = supervisor.snapshot(&fleet.first).expect("retained Matrix");
+    assert!(!retained.active);
+    assert!(retained.matrix.active);
+    assert!(retained.restart_pending);
+    assert_eq!(control.spawn_count(&fleet.first), 1);
+
+    // A replacement cannot overlap the old companion's owned lifetime. Main
+    // polling precedes Matrix cleanup, so admission waits for the next tick.
+    control.set_matrix_exit(&fleet.first);
+    assert_eq!(supervisor.tick(now), TickReport::default());
+    let cleaned = supervisor.snapshot(&fleet.first).expect("cleaned pair");
+    assert!(!cleaned.active);
+    assert!(!cleaned.matrix.active);
+    assert_eq!(control.spawn_count(&fleet.first), 1);
+    assert_eq!(supervisor.tick(now), TickReport::default());
     let replacement = supervisor
         .snapshot(&fleet.first)
         .expect("replacement snapshot");
@@ -1868,15 +1890,40 @@ fn stale_deferred_drain_is_generation_fenced_from_replacement_starting()
     assert!(!replacement.restart_pending);
     assert_eq!(control.spawn_count(&fleet.first), 2);
 
-    control.set_matrix_exit(&fleet.first);
-    assert_eq!(supervisor.tick(now), TickReport::default());
-    let still_starting = supervisor
-        .snapshot(&fleet.first)
-        .expect("starting replacement snapshot");
-    assert!(still_starting.active);
-    assert!(!still_starting.healthy);
-    assert!(!still_starting.matrix.active);
-    assert_eq!(control.counts(&fleet.first), (0, 0, 0));
+    // Model a late delivery of the captured old-generation request after exact
+    // owner cleanup. Check both Starting and Running; the latter permits an
+    // ordinary drain. Neither case recreates an overlapping process lifetime.
+    for healthy in [false, true] {
+        if healthy {
+            control.set_healthy(&fleet.first);
+        }
+        supervisor
+            .slots
+            .get_mut(&fleet.first)
+            .expect("replacement slot")
+            .deferred_agent_action = Some(stale_action);
+        assert_eq!(supervisor.tick(now), TickReport::default());
+        let current = supervisor.snapshot(&fleet.first).expect("replacement");
+        assert!(current.active);
+        assert_eq!(current.healthy, healthy);
+        assert_eq!(current.process_system_id, replacement.process_system_id);
+        assert_eq!(current.spawn_generation, replacement.spawn_generation);
+        assert_eq!(control.counts(&fleet.first), (0, 0, 0));
+        assert_eq!(control.spawn_count(&fleet.first), 2);
+    }
+    let peer_after = supervisor.snapshot(&fleet.second).expect("peer snapshot");
+    assert_eq!(peer_after.process_system_id, peer_before.process_system_id);
+    assert_eq!(peer_after.spawn_generation, peer_before.spawn_generation);
+    assert_eq!(
+        peer_after.matrix.process_system_id,
+        peer_before.matrix.process_system_id
+    );
+    assert_eq!(
+        peer_after.matrix.attached_agent_generation,
+        peer_before.matrix.attached_agent_generation
+    );
+    assert_eq!(control.counts(&fleet.second), (0, 0, 0));
+    assert_eq!(control.matrix_counts(&fleet.second), (0, 0, 0));
     Ok(())
 }
 

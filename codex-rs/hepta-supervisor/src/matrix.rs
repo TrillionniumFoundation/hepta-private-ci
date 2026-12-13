@@ -58,6 +58,9 @@ impl<D: ProcessDriver> Supervisor<D> {
         slot: &mut AgentSlot<D::Process>,
         now: Instant,
     ) {
+        if slot.recovery_blocker.is_some() {
+            return;
+        }
         let Some(release) = slot.active_release.clone() else {
             slot.matrix.configured = false;
             reset_matrix_restart_budget(slot);
@@ -318,6 +321,9 @@ impl<D: ProcessDriver> Supervisor<D> {
                     healthy: false,
                     fenced: true,
                 });
+                if slot.recovery_blocker.is_some() {
+                    return self.kill_matrix_now(agent_id, slot);
+                }
                 let health_deadline = match recovery_admission::assess(
                     agent_id,
                     slot,
@@ -359,6 +365,9 @@ impl<D: ProcessDriver> Supervisor<D> {
                 );
             }
             Adoption::Missing => {
+                if slot.recovery_blocker.is_some() {
+                    return Ok(());
+                }
                 remove_matrix_lease(record.layout.matrixd_process_lease(), &lease)?;
                 self.degrade_matrix(
                     agent_id,

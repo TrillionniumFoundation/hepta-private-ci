@@ -76,10 +76,15 @@ impl<D: ProcessDriver> Supervisor<D> {
             match outcome {
                 RuntimeTickOutcome::Keep => slot.runtime = Some(runtime),
                 RuntimeTickOutcome::Exited { restart_fault } => {
-                    let _ = self.continue_release_change_after_exit(agent_id, slot, now)?;
+                    if slot.recovery_blocker.is_none() {
+                        let _ = self.continue_release_change_after_exit(agent_id, slot, now)?;
+                    }
                     post_exit_fault = restart_fault;
                 }
             }
+        }
+        if slot.recovery_blocker.is_some() {
+            return Ok(());
         }
         if slot.runtime.is_none() {
             let _ = self.resume_deferred_release(agent_id, slot, now)?;

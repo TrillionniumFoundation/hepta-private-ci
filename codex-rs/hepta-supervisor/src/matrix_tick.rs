@@ -251,6 +251,9 @@ impl<D: ProcessDriver> Supervisor<D> {
             }
         }
 
+        if slot.recovery_blocker.is_some() {
+            return Ok(());
+        }
         if slot.observed_exit.is_some() || slot.exit_pending_logs.is_some() {
             // Companion containment still ran above. Main terminal ownership
             // prevents an old deferred action from becoming a new signal.

@@ -144,6 +144,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         {
             return Err(SupervisorError::ReleaseChangePending(agent_id.clone()));
         }
+        crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
         let health_deadline = deadline(now, self.config.health_timeout)?;
         if slot.runtime.is_some() || slot.matrix.runtime.is_some() {
             return Err(SupervisorError::AlreadyActive(agent_id.clone()));
@@ -293,7 +294,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             ));
         }
         let Some(lease) = read_lease(record.layout.run_root())? else {
-            if is_live_lifecycle(record.lifecycle.lifecycle) {
+            if slot.recovery_blocker.is_none() && is_live_lifecycle(record.lifecycle.lifecycle) {
                 let generation = self.transition_without_runtime(
                     agent_id,
                     slot,
@@ -340,6 +341,9 @@ impl<D: ProcessDriver> Supervisor<D> {
                     healthy: false,
                     fenced: true,
                 });
+                if slot.recovery_blocker.is_some() {
+                    return Ok(());
+                }
                 let admitted = match admitted {
                     Ok(admitted) => admitted,
                     Err(error) => {
@@ -417,6 +421,9 @@ impl<D: ProcessDriver> Supervisor<D> {
                 }
             }
             Adoption::Missing => {
+                if slot.recovery_blocker.is_some() {
+                    return Ok(());
+                }
                 admitted?;
                 remove_lease(record.layout.run_root(), &lease)?;
                 let generation = if is_live_lifecycle(record.lifecycle.lifecycle) {
@@ -432,6 +439,9 @@ impl<D: ProcessDriver> Supervisor<D> {
                 slot.event(generation, SupervisorEventKind::OrphanMissing);
             }
             Adoption::Rejected => {
+                if slot.recovery_blocker.is_some() {
+                    return Ok(());
+                }
                 admitted?;
                 // Rejection proves neither ownership nor absence. Keep the
                 // unresolved exact lease and do not issue a process signal.

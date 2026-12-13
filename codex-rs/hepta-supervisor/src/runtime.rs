@@ -169,6 +169,8 @@ impl<T> BoundedQueue<T> {
 }
 
 pub(crate) struct AgentSlot<P> {
+    /// Durable recovery denied this instance; exact owners remain until cleanup.
+    pub recovery_blocker: Option<String>,
     pub runtime: Option<AgentRuntime<P>>,
     pub pending_control: Option<PendingControl>,
     /// Terminal identity is known, but bounded log draining still owns the handle.
@@ -208,6 +210,7 @@ pub(crate) struct AgentSlot<P> {
 impl<P> AgentSlot<P> {
     pub fn new(config: &SupervisorConfig) -> Self {
         Self {
+            recovery_blocker: None,
             runtime: None,
             pending_control: None,
             exit_pending_logs: None,
