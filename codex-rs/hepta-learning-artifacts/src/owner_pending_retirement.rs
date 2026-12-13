@@ -136,13 +136,13 @@ impl LearningArtifactOwnerHost {
     /// Service startup. Reading a visible file alone is not a durability ACK.
     pub(crate) fn reconcile_retired_operations(
         &mut self,
+        pending: Vec<ArtifactOwnerPublicationCheckpointV1>,
         withdrawals: &DatasetWithdrawalRegistry,
         storage_binding: Digest32,
         now: u64,
     ) -> Result<Vec<ArtifactOwnerPublicationCheckpointV1>, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
         self.validate_terminal_inventory()?;
-        let pending = self.recovery_required_operations()?;
         let mut retired = std::collections::BTreeSet::new();
         for entry in fs::read_dir(self.root.join("transactions"))? {
             let entry = entry?;

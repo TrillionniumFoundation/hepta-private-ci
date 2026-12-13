@@ -137,7 +137,9 @@ impl LearningArtifactOwnerService {
         };
         let draining = host.has_durable_drain(config.storage_binding)?;
         let registry = host.recover_current_registry(config.now)?;
+        let recovery = host.recovery_required_operations()?;
         let recovery = host.reconcile_retired_operations(
+            recovery,
             &config.withdrawal_registry,
             config.storage_binding,
             config.now,
