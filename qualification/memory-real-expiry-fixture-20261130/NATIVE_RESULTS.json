@@ -1,0 +1,326 @@
+{
+  "fix": {
+    "argv": [
+      "/usr/bin/systemd-run",
+      "--user",
+      "--scope",
+      "--quiet",
+      "--property=MemoryMax=16G",
+      "--property=CPUQuota=200%",
+      "/usr/bin/nice",
+      "-n",
+      "10",
+      "/home/qian-qi/.cargo/bin/just",
+      "fix",
+      "-p",
+      "codex-hepta-memory-extension",
+      "--lib",
+      "--locked",
+      "--offline"
+    ],
+    "collateral_restored": 0,
+    "cwd": "/home/qian-qi/work/memory-lease-fixture-3346/repo",
+    "elapsed_seconds": 120.94185900688171,
+    "exit_code": 0,
+    "outputs": {
+      "stderr": {
+        "git_blob_sha": "a5023effd250858b74375b41d0e711ca3ae94bec",
+        "path": "/home/qian-qi/work/memory-lease-fixture-3346/fix-memory-v1.stderr",
+        "sha256": "32336f2b103a105f8a260794a87227cec4b7258f8d1d1f0c760e3b21e26ebcc0",
+        "size": 57054
+      },
+      "stdout": {
+        "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "/home/qian-qi/work/memory-lease-fixture-3346/fix-memory-v1.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      }
+    },
+    "source_after": [
+      {
+        "git_blob_sha": "af51db853da820665e601aad92fa3d6cc7fe0f91",
+        "path": "codex-rs/ext/hepta-memory/src/local_development_owner_tests.rs",
+        "sha256": "fb6e77bb4b8feef357d5f96177f5ae1383d4a33acf4ac7d66e48ff12e7d4bc21",
+        "size": 12893
+      }
+    ],
+    "source_before": [
+      {
+        "git_blob_sha": "af51db853da820665e601aad92fa3d6cc7fe0f91",
+        "path": "codex-rs/ext/hepta-memory/src/local_development_owner_tests.rs",
+        "sha256": "fb6e77bb4b8feef357d5f96177f5ae1383d4a33acf4ac7d66e48ff12e7d4bc21",
+        "size": 12893
+      }
+    ],
+    "source_unchanged": true,
+    "tests_run": false
+  },
+  "fmt": {
+    "argv": [
+      "/home/qian-qi/.cargo/bin/just",
+      "fmt",
+      "--base",
+      "7e1bba017888db783166a525d664d9de10936e88"
+    ],
+    "collateral_restored": 0,
+    "cwd": "/home/qian-qi/work/memory-lease-fixture-3346/repo",
+    "elapsed_seconds": 0.6388885974884033,
+    "exit_code": 0,
+    "outputs": {
+      "stderr": {
+        "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "/home/qian-qi/work/memory-lease-fixture-3346/fmt-memory-v1.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "stdout": {
+        "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "/home/qian-qi/work/memory-lease-fixture-3346/fmt-memory-v1.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      }
+    },
+    "source_after": [
+      {
+        "git_blob_sha": "98e4f4245ab7b5b9a967185ca9b2e689cbe91e37",
+        "path": "codex-rs/ext/hepta-memory/src/local_development_owner_tests.rs",
+        "sha256": "7424c4a23220b565401765cf9c112660b5199be1cd8b989c081d2c7e80b4404e",
+        "size": 12875
+      }
+    ],
+    "source_before": [
+      {
+        "git_blob_sha": "af51db853da820665e601aad92fa3d6cc7fe0f91",
+        "path": "codex-rs/ext/hepta-memory/src/local_development_owner_tests.rs",
+        "sha256": "fb6e77bb4b8feef357d5f96177f5ae1383d4a33acf4ac7d66e48ff12e7d4bc21",
+        "size": 12893
+      }
+    ],
+    "source_unchanged": false,
+    "tests_run": false
+  },
+  "full_platform_ci_for_final_commit": "pending",
+  "original_ci": {
+    "encoding": "UTF-8 text decoded by GitHub workflow-log tool",
+    "git_blob_sha": "27baea0970b75488cbb4ee4375fca641edb9d56a",
+    "head": "2893d8ddb6c34a3a279df7338b0181173ddc970a",
+    "job_id": 141641664450,
+    "parts": [
+      {
+        "index": 0,
+        "offset": 0,
+        "path": "/home/qian-qi/work/memory-lease-fixture-3346/original-ci-141641664450.part0",
+        "sha256": "6e7319825b019d58624781a84dd230fdf4419d66af707f1cf195461ca42cd90c",
+        "size": 524288
+      },
+      {
+        "index": 1,
+        "offset": 524288,
+        "path": "/home/qian-qi/work/memory-lease-fixture-3346/original-ci-141641664450.part1",
+        "sha256": "54e738f8ebdcda2c0a94a21fd2f8cf19657da4433d5762241a59cc9c2bcfcdc5",
+        "size": 524288
+      },
+      {
+        "index": 2,
+        "offset": 1048576,
+        "path": "/home/qian-qi/work/memory-lease-fixture-3346/original-ci-141641664450.part2",
+        "sha256": "885fe526e50a0afd5ddb9922ed5d78312ef4ca51e915a8a89d0692f082fee44c",
+        "size": 56121
+      }
+    ],
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "sha256": "62ba78d9bb9944cca39cc1e1a8e0a2105228c75bbdc96e0a837a65a61b435785",
+    "size": 1104697,
+    "workflow_run_id": 46356157903
+  },
+  "test": {
+    "after": [
+      {
+        "git_blob": "7b8167f1b18dab1ef6284a3fb2836ee3fa988a0f",
+        "path": "codex-rs/hepta-supervisor/src/lib.rs",
+        "sha256": "81c77243cdb1a68335dd4d835696988996a386d4cb5e996896808517f899627a",
+        "size": 7700
+      },
+      {
+        "git_blob": "84a2d3bfe81e76e66b721ab950dcdc8da2a126ad",
+        "path": "codex-rs/hepta-supervisor/src/unix.rs",
+        "sha256": "3c9fde9b20d7515c1813084b4a3e4dd8979795278d749c83e6c58fb06dbd6fc1",
+        "size": 29072
+      },
+      {
+        "git_blob": "daf39631dceebd0aa68a8e2e14448dc69ffe5f04",
+        "path": "codex-rs/hepta-supervisor/src/daemon_client.rs",
+        "sha256": "0d46a885c32a577c3d8f3c792d69dd293c31e5f12c5fed9b1b855e972829e422",
+        "size": 9990
+      },
+      {
+        "git_blob": "ea256945e7c9c551b3f3942ba41774f059c2bcfc",
+        "path": "codex-rs/hepta-supervisor/src/control_io.rs",
+        "sha256": "5daaa1fc376ce5da77a0515b201c4786e5bbe84e78ab96171606d44226ec2adb",
+        "size": 526
+      },
+      {
+        "git_blob": "9fd7aec9e10f39f887ae5d9550224c42dd419ec6",
+        "path": "codex-rs/hepta-supervisor/src/control_io_tests.rs",
+        "sha256": "936245abb4bb042978f37def59a4d1e07347247bebe2268821a7a00894665736",
+        "size": 2799
+      },
+      {
+        "git_blob": "0c92541b79e8c2371005f35fc77770803719dde2",
+        "path": "codex-rs/exec-server/tests/process.rs",
+        "sha256": "3dfe9ad85a5a0ca16277ad2233e1eab205a77429709b542d424c54cca2e0f4df",
+        "size": 26532
+      },
+      {
+        "git_blob": "6ab5b7e48b4aa88ee3bcdb032ae3fd7abf1b1d4c",
+        "path": "codex-rs/exec-server/tests/common/exec_server.rs",
+        "sha256": "34c4faaee161ab8599033ea530ede6fd86f624ee614a40640dcbacb06cd6fc9b",
+        "size": 13815
+      },
+      {
+        "git_blob": "a4ce89c9668c89b524d95fee20c18a6a61b3119d",
+        "path": "codex-rs/exec-server/tests/support/session_resume.rs",
+        "sha256": "56f316c76fcc98fd6219df733564be3e7d1cc6592eb99f356783b971d832d03c",
+        "size": 2232
+      },
+      {
+        "git_blob": "af51db853da820665e601aad92fa3d6cc7fe0f91",
+        "path": "codex-rs/ext/hepta-memory/src/local_development_owner_tests.rs",
+        "sha256": "fb6e77bb4b8feef357d5f96177f5ae1383d4a33acf4ac7d66e48ff12e7d4bc21",
+        "size": 12893
+      },
+      {
+        "git_blob": "0d4079af10673b7d96905d9e3389758a54d061c9",
+        "path": "codex-rs/Cargo.lock",
+        "sha256": "ee145e508a3f27d8cb39ef903365c751a5ffbf95e971aac0e37210dfbe371219",
+        "size": 422926
+      },
+      {
+        "git_blob": "4f61b0ebe21415643bb21cc6638f98f7257ea61b",
+        "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+        "sha256": "d6dad68811111ef42ac26b087804a9a3023179d23311d54bac180dd4dbe35fe8",
+        "size": 207089
+      },
+      {
+        "git_blob": "6979f629cda48c56a849699a05495b513e2e4b28",
+        "path": "codex-rs/ext/hepta-memory/src/local_development_owner.rs",
+        "sha256": "0ff370a07d9bea936d9d66c35c5aba0fc159cadba7d59cb934a3b59560dd2a5e",
+        "size": 5741
+      }
+    ],
+    "argv": [
+      "/usr/bin/systemd-run",
+      "--user",
+      "--scope",
+      "--quiet",
+      "--unit=hepta-memory-fixture-3346-v1",
+      "--property=MemoryMax=16G",
+      "--property=CPUQuota=200%",
+      "/usr/bin/nice",
+      "-n",
+      "10",
+      "/home/qian-qi/.cargo/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-memory-extension",
+      "--lib",
+      "--success-output=immediate",
+      "--locked",
+      "--offline"
+    ],
+    "before": [
+      {
+        "git_blob": "7b8167f1b18dab1ef6284a3fb2836ee3fa988a0f",
+        "path": "codex-rs/hepta-supervisor/src/lib.rs",
+        "sha256": "81c77243cdb1a68335dd4d835696988996a386d4cb5e996896808517f899627a",
+        "size": 7700
+      },
+      {
+        "git_blob": "84a2d3bfe81e76e66b721ab950dcdc8da2a126ad",
+        "path": "codex-rs/hepta-supervisor/src/unix.rs",
+        "sha256": "3c9fde9b20d7515c1813084b4a3e4dd8979795278d749c83e6c58fb06dbd6fc1",
+        "size": 29072
+      },
+      {
+        "git_blob": "daf39631dceebd0aa68a8e2e14448dc69ffe5f04",
+        "path": "codex-rs/hepta-supervisor/src/daemon_client.rs",
+        "sha256": "0d46a885c32a577c3d8f3c792d69dd293c31e5f12c5fed9b1b855e972829e422",
+        "size": 9990
+      },
+      {
+        "git_blob": "ea256945e7c9c551b3f3942ba41774f059c2bcfc",
+        "path": "codex-rs/hepta-supervisor/src/control_io.rs",
+        "sha256": "5daaa1fc376ce5da77a0515b201c4786e5bbe84e78ab96171606d44226ec2adb",
+        "size": 526
+      },
+      {
+        "git_blob": "9fd7aec9e10f39f887ae5d9550224c42dd419ec6",
+        "path": "codex-rs/hepta-supervisor/src/control_io_tests.rs",
+        "sha256": "936245abb4bb042978f37def59a4d1e07347247bebe2268821a7a00894665736",
+        "size": 2799
+      },
+      {
+        "git_blob": "0c92541b79e8c2371005f35fc77770803719dde2",
+        "path": "codex-rs/exec-server/tests/process.rs",
+        "sha256": "3dfe9ad85a5a0ca16277ad2233e1eab205a77429709b542d424c54cca2e0f4df",
+        "size": 26532
+      },
+      {
+        "git_blob": "6ab5b7e48b4aa88ee3bcdb032ae3fd7abf1b1d4c",
+        "path": "codex-rs/exec-server/tests/common/exec_server.rs",
+        "sha256": "34c4faaee161ab8599033ea530ede6fd86f624ee614a40640dcbacb06cd6fc9b",
+        "size": 13815
+      },
+      {
+        "git_blob": "a4ce89c9668c89b524d95fee20c18a6a61b3119d",
+        "path": "codex-rs/exec-server/tests/support/session_resume.rs",
+        "sha256": "56f316c76fcc98fd6219df733564be3e7d1cc6592eb99f356783b971d832d03c",
+        "size": 2232
+      },
+      {
+        "git_blob": "af51db853da820665e601aad92fa3d6cc7fe0f91",
+        "path": "codex-rs/ext/hepta-memory/src/local_development_owner_tests.rs",
+        "sha256": "fb6e77bb4b8feef357d5f96177f5ae1383d4a33acf4ac7d66e48ff12e7d4bc21",
+        "size": 12893
+      },
+      {
+        "git_blob": "0d4079af10673b7d96905d9e3389758a54d061c9",
+        "path": "codex-rs/Cargo.lock",
+        "sha256": "ee145e508a3f27d8cb39ef903365c751a5ffbf95e971aac0e37210dfbe371219",
+        "size": 422926
+      },
+      {
+        "git_blob": "4f61b0ebe21415643bb21cc6638f98f7257ea61b",
+        "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+        "sha256": "d6dad68811111ef42ac26b087804a9a3023179d23311d54bac180dd4dbe35fe8",
+        "size": 207089
+      },
+      {
+        "git_blob": "6979f629cda48c56a849699a05495b513e2e4b28",
+        "path": "codex-rs/ext/hepta-memory/src/local_development_owner.rs",
+        "sha256": "0ff370a07d9bea936d9d66c35c5aba0fc159cadba7d59cb934a3b59560dd2a5e",
+        "size": 5741
+      }
+    ],
+    "elapsed_seconds": 188.75446200370789,
+    "exit_code": 0,
+    "outputs": {
+      "stderr": {
+        "git_blob": "452499a01fa375c79979636a03594bf2410b7174",
+        "path": "/home/qian-qi/work/memory-lease-fixture-3346/test-v1.stderr",
+        "sha256": "2c7f72763a5aedbeb47924a26d21b67579fdc30aa40b22d3c42604f53f7a5868",
+        "size": 109563
+      },
+      "stdout": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "/home/qian-qi/work/memory-lease-fixture-3346/test-v1.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      }
+    },
+    "source_unchanged": true,
+    "tests_after_fix_fmt_in_this_epoch": false,
+    "timed_out": false
+  },
+  "tests_after_final_fix_fmt": false
+}
