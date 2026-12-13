@@ -347,6 +347,11 @@ impl<S: FinalHoldoutCasStoreV1> FencedFinalHoldoutOwnerV1<S> {
         self.poisoned
     }
 
+    #[cfg(test)]
+    pub(crate) fn store_for_test(&self) -> &S {
+        &self.store
+    }
+
     #[must_use]
     pub fn into_store(self) -> S {
         self.store

@@ -164,6 +164,26 @@ impl LockedFileFinalHoldoutCasStoreV1 {
         })
     }
 
+    #[cfg(test)]
+    pub(crate) fn snapshot_bytes_for_test(&self) -> io::Result<Vec<u8>> {
+        let mut file = &*self.file;
+        let position = file.stream_position()?;
+        let result = (|| {
+            file.seek(SeekFrom::Start(0))?;
+            let mut bytes = Vec::new();
+            (&mut file).take(MAX_BYTES + 1).read_to_end(&mut bytes)?;
+            if bytes.len() as u64 > MAX_BYTES {
+                return Err(io::Error::new(
+                    io::ErrorKind::InvalidData,
+                    "holdout test snapshot exceeds store limit",
+                ));
+            }
+            Ok(bytes)
+        })();
+        file.seek(SeekFrom::Start(position))?;
+        result
+    }
+
     #[must_use]
     pub fn anchor(&self) -> Option<FinalHoldoutCasAnchorV1> {
         self.state.as_ref().map(record_anchor)

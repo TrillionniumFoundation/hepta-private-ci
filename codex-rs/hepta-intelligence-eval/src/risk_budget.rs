@@ -105,6 +105,11 @@ impl<S: FinalHoldoutCasStoreV1> BudgetedFinalHoldoutCasStoreV1<S> {
         }))
     }
 
+    #[cfg(test)]
+    pub(crate) fn inner_for_test(&self) -> &S {
+        &self.inner
+    }
+
     fn validate_record(
         &self,
         record: &FinalHoldoutCasRecordV1,

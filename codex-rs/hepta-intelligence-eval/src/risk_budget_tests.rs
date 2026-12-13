@@ -84,10 +84,19 @@ fn risk_budget_survives_file_recovery_and_rejects_replay_excess_and_policy_rebin
     let first = named_plan("first", /*alpha_ppm*/ 50_000)?;
     owner.consume(&first)?;
     let first_anchor = owner.anchor();
-    let first_bytes = fs::read(&path.0)?;
+    let first_bytes = owner
+        .store_for_test()
+        .inner_for_test()
+        .snapshot_bytes_for_test()?;
     assert_eq!(owner.consume(&first), Err(FencedHoldoutError::Rejected));
     assert_eq!(
-        (owner.anchor(), fs::read(&path.0)?),
+        (
+            owner.anchor(),
+            owner
+                .store_for_test()
+                .inner_for_test()
+                .snapshot_bytes_for_test()?
+        ),
         (first_anchor, first_bytes)
     );
     let mut store = owner.into_store();
@@ -124,13 +133,22 @@ fn risk_budget_survives_file_recovery_and_rejects_replay_excess_and_policy_rebin
     assert_eq!(owner.consume(&first), Err(FencedHoldoutError::Rejected));
     owner.consume(&named_plan("second", /*alpha_ppm*/ 50_000)?)?;
     let full_anchor = owner.anchor();
-    let full_bytes = fs::read(&path.0)?;
+    let full_bytes = owner
+        .store_for_test()
+        .inner_for_test()
+        .snapshot_bytes_for_test()?;
     assert_eq!(
         owner.consume(&named_plan("third", /*alpha_ppm*/ 50_000)?),
         Err(FencedHoldoutError::Rejected)
     );
     assert_eq!(
-        (owner.anchor(), fs::read(&path.0)?),
+        (
+            owner.anchor(),
+            owner
+                .store_for_test()
+                .inner_for_test()
+                .snapshot_bytes_for_test()?
+        ),
         (full_anchor, full_bytes)
     );
     assert_eq!(
