@@ -22,23 +22,22 @@ use codex_hepta_intelligence::ParameterPlasticityProductRequestV1;
 use codex_hepta_intelligence::TopologyPlasticityProductReceiptV1;
 use codex_hepta_intelligence::TopologyPlasticityProductRequestV1;
 use codex_hepta_intelligence::plasticity_admission_signing_payload_v1;
-use codex_hepta_intelligence::topology_generation_signing_payload_v1;
 use codex_hepta_intelligence::topology_admission_signing_payload_v1;
+use codex_hepta_intelligence::topology_generation_signing_payload_v1;
+use codex_hepta_intelligence::validate_authenticated_parameter_plasticity_v1;
 use codex_hepta_learning_artifacts::IterationEnvelopeV1;
 use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
 use codex_hepta_learning_ledger::LearningEvidenceVerifierV1;
 use codex_hepta_learning_ledger::SignedEvidenceError;
 use codex_hepta_learning_ledger::SignedLearningEvidenceV1;
+use codex_hepta_plasticity::GeneratorCoverageReceiptV1;
 use codex_hepta_plasticity::GeneratorCoverageTerminalV1;
+use codex_hepta_plasticity::ParameterCandidateKindV2;
 use codex_hepta_plasticity::ParameterGeneratorErrorV3;
-use codex_hepta_plasticity::ParameterProposalRequestV2;
 use codex_hepta_plasticity::TopologyProposalRequestV2;
 use codex_hepta_plasticity::admit_governed_topology_v1;
-use codex_hepta_plasticity::propose_topology_v2;
-use codex_hepta_plasticity::propose_v2;
-use codex_hepta_plasticity::GeneratorCoverageReceiptV1;
-use codex_hepta_plasticity::ParameterCandidateKindV2;
 use codex_hepta_plasticity::generator_coverage_signing_payload_v1;
+use codex_hepta_plasticity::propose_topology_v2;
 use codex_hepta_plasticity::verify_generator_coverage_receipt_v1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
@@ -196,22 +195,15 @@ pub fn topology_iteration_proposal_id_v1(
         Digest32::of_bytes(&topology_admission_signing_payload_v1(&request.admission)).as_array(),
     );
     bytes.extend_from_slice(Digest32::of_bytes(&generation).as_array());
-    StableId::new(format!(
-        "topology:iteration:{}",
-        Digest32::of_bytes(&bytes)
-    ))
-    .map_err(|_| SelfIterationPlasticityErrorV1::ProposalIdentity)
+    StableId::new(format!("topology:iteration:{}", Digest32::of_bytes(&bytes)))
+        .map_err(|_| SelfIterationPlasticityErrorV1::ProposalIdentity)
 }
 
 pub fn validate_self_iteration_parameter_bindings_v1(
     submission: &SelfIterationParameterSubmissionV1,
     now: u64,
 ) -> Result<Digest32, SelfIterationPlasticityErrorV1> {
-    validate_deadline(
-        &submission.envelope,
-        submission.deadline_unix_seconds,
-        now,
-    )?;
+    validate_deadline(&submission.envelope, submission.deadline_unix_seconds, now)?;
     validate_parameter_source_bindings(submission)
 }
 
@@ -304,8 +296,7 @@ pub fn authenticate_self_iteration_parameter_v1(
         )
         .map_err(SelfIterationPlasticityErrorV1::AdmissionEvidence)?;
     if coverage_observer.principal() != admission_observer.principal()
-        || submission.coverage_attestation.objective_digest
-            != submission.envelope.objective_digest
+        || submission.coverage_attestation.objective_digest != submission.envelope.objective_digest
         || submission.request.admission_attestation.objective_digest
             != submission.envelope.objective_digest
     {
@@ -320,11 +311,7 @@ pub fn validate_self_iteration_topology_bindings_v1(
     submission: &SelfIterationTopologySubmissionV1,
     now: u64,
 ) -> Result<Digest32, SelfIterationPlasticityErrorV1> {
-    validate_deadline(
-        &submission.envelope,
-        submission.deadline_unix_seconds,
-        now,
-    )?;
+    validate_deadline(&submission.envelope, submission.deadline_unix_seconds, now)?;
     validate_topology_source_bindings(submission)
 }
 
@@ -334,9 +321,12 @@ fn validate_topology_source_bindings(
     let envelope_digest = iteration_envelope_digest_v1(&submission.envelope)?;
     let request = &submission.request;
     // Topology V2 emits one no-change candidate and one candidate per change.
-    if request.changes.len().checked_add(1).is_none_or(|count| {
-        count > usize::from(submission.envelope.maximum_candidates)
-    }) {
+    if request
+        .changes
+        .len()
+        .checked_add(1)
+        .is_none_or(|count| count > usize::from(submission.envelope.maximum_candidates))
+    {
         return Err(SelfIterationPlasticityErrorV1::CandidateBudgetExceeded);
     }
     let generation = topology_generation_signing_payload_v1(request)
@@ -354,20 +344,23 @@ fn validate_topology_source_bindings(
             "frozen topology iteration",
         ));
     }
-    if request.proposal_id
-        != topology_iteration_proposal_id_v1(&submission.envelope, request)?
-    {
+    if request.proposal_id != topology_iteration_proposal_id_v1(&submission.envelope, request)? {
         return Err(SelfIterationPlasticityErrorV1::ProposalIdentity);
     }
     Ok(envelope_digest)
 }
 
+/// Check an exact product against the verifier snapshot and original admission
+/// time used to create it. This performs no I/O and does not establish that its
+/// public receipt is authentic, durably acknowledged, or currently authorized.
 pub fn finalize_self_iteration_parameter_receipt_v1(
     submission: &SelfIterationParameterSubmissionV1,
     product: &ParameterPlasticityProductReceiptV1,
+    verifier: &LearningEvidenceVerifierV1,
+    admitted_at: u64,
 ) -> Result<SelfIterationParameterReceiptV1, SelfIterationPlasticityErrorV1> {
-    let envelope_digest = validate_parameter_source_bindings(submission)?;
-    validate_parameter_product_binding(submission, product)?;
+    let envelope_digest = validate_self_iteration_parameter_bindings_v1(submission, admitted_at)?;
+    validate_parameter_product_binding(submission, product, verifier, admitted_at)?;
     let terminal = match (submission.coverage.terminal, product.disposition) {
         (
             GeneratorCoverageTerminalV1::UpdateCandidates,
@@ -433,45 +426,20 @@ fn signed_evidence_digest(evidence: &SignedLearningEvidenceV1) -> Digest32 {
 fn validate_parameter_product_binding(
     submission: &SelfIterationParameterSubmissionV1,
     product: &ParameterPlasticityProductReceiptV1,
+    verifier: &LearningEvidenceVerifierV1,
+    admitted_at: u64,
 ) -> Result<(), SelfIterationPlasticityErrorV1> {
     let request = &submission.request;
-    let expected = propose_v2(ParameterProposalRequestV2 {
-        proposal_id: request.proposal_id.clone(),
-        proposer_id: request.generator_attestation.principal_id.clone(),
-        evaluator_id: product.proposal.evaluator_id.clone(),
-        selected_artifact_digest: request.generated.selected_artifact_digest,
-        window: request.generated.window.clone(),
-        baseline_generation: request.admission.baseline_generation,
-        candidate_generation: request.admission.candidate_generation,
-        dataset_digest: request.admission.dataset_digest,
-        update_rule_digest: request.admission.update_rule_digest,
-        modulator_digest: request.admission.modulator_digest,
-        modulator_broadcast_digest: request.admission.modulator_broadcast_digest,
-        eligibility_digest: request.admission.eligibility_digest,
-        evaluation_digest: product.evaluation_digest,
-        rollback_predecessor_digest: request.admission.selected_artifact_digest,
-        norm_layers: request.generated.norm_layers.clone(),
-        candidates: request.generated.candidates.clone(),
-    })
-    .map_err(|_| SelfIterationPlasticityErrorV1::Binding("parameter proposal"))?;
+    let validated =
+        validate_authenticated_parameter_plasticity_v1(request.clone(), verifier, admitted_at)
+            .map_err(|_| {
+                SelfIterationPlasticityErrorV1::Binding("authenticated parameter product")
+            })?;
+    let expected = validated.proposal();
     let generator_digest = signed_evidence_digest(&request.generator_attestation);
     let admission_digest = signed_evidence_digest(&request.admission_attestation);
     let coverage_digest = signed_evidence_digest(&request.coverage_attestation);
-    let evaluator_matches = match product.disposition {
-        ParameterPlasticityDispositionV1::UpdateCandidates => {
-            !request.evaluations.is_empty()
-                && request.evaluations.iter().all(|evaluation| {
-                    evaluation.bundle.evaluator.principal_id == expected.evaluator_id
-                        && evaluation.evidence.evaluator_bundle.principal_id
-                            == expected.evaluator_id
-                })
-        }
-        _ => request.no_change_attestation.as_ref().is_some_and(|evidence| {
-            evidence.principal_id == expected.evaluator_id
-        }),
-    };
-    if product.proposal != expected
-        || !evaluator_matches
+    if !validated.matches_product(product)
         || product.generator_authentication_digest != generator_digest
         || product.admission_authentication_digest != admission_digest
         || product.coverage_authentication_digest != coverage_digest
@@ -489,7 +457,9 @@ fn validate_parameter_product_binding(
         || product.committed_registry_anchor.sequence != product.registry.sequence
         || product.committed_registry_anchor.frame_digest != product.registry.frame_digest
     {
-        return Err(SelfIterationPlasticityErrorV1::Binding("parameter product receipt"));
+        return Err(SelfIterationPlasticityErrorV1::Binding(
+            "parameter product receipt",
+        ));
     }
     let mut composition = b"hepta.intelligence.plasticity-composition.v1\0".to_vec();
     composition.push(match product.disposition {
@@ -512,7 +482,9 @@ fn validate_parameter_product_binding(
         composition.extend_from_slice(digest.as_array());
     }
     if Digest32::of_bytes(&composition) != product.composition_digest {
-        return Err(SelfIterationPlasticityErrorV1::Binding("parameter composition"));
+        return Err(SelfIterationPlasticityErrorV1::Binding(
+            "parameter composition",
+        ));
     }
     Ok(())
 }
@@ -562,7 +534,9 @@ fn validate_topology_product_binding(
         || product.next_registry_anchor.sequence != product.durable.sequence
         || product.next_registry_anchor.frame_digest != product.durable.frame_digest
     {
-        return Err(SelfIterationPlasticityErrorV1::Binding("topology product receipt"));
+        return Err(SelfIterationPlasticityErrorV1::Binding(
+            "topology product receipt",
+        ));
     }
     let mut composition = b"hepta.intelligence.topology-composition.v1\0".to_vec();
     for digest in [
@@ -576,11 +550,12 @@ fn validate_topology_product_binding(
         composition.extend_from_slice(digest.as_array());
     }
     if Digest32::of_bytes(&composition) != product.composition_digest {
-        return Err(SelfIterationPlasticityErrorV1::Binding("topology composition"));
+        return Err(SelfIterationPlasticityErrorV1::Binding(
+            "topology composition",
+        ));
     }
     Ok(())
 }
-
 
 fn validate_deadline(
     envelope: &IterationEnvelopeV1,
@@ -634,10 +609,7 @@ fn digest_topology_receipt(receipt: &SelfIterationTopologyReceiptV1) -> Digest32
     Digest32::of_bytes(&bytes)
 }
 
-fn push_id(
-    bytes: &mut Vec<u8>,
-    value: &StableId,
-) -> Result<(), SelfIterationPlasticityErrorV1> {
+fn push_id(bytes: &mut Vec<u8>, value: &StableId) -> Result<(), SelfIterationPlasticityErrorV1> {
     let raw = value.as_str().as_bytes();
     let length =
         u32::try_from(raw.len()).map_err(|_| SelfIterationPlasticityErrorV1::Arithmetic)?;
@@ -707,4 +679,3 @@ mod tests {
 #[cfg(test)]
 #[path = "self_iteration_bindings_tests.rs"]
 mod binding_tests;
-

@@ -64,8 +64,10 @@ impl Trust {
             SigningKey::from_bytes(&[42; 32]),
             SigningKey::from_bytes(&[43; 32]),
         ];
-        let principals = keys.iter().enumerate().map(|(index, key)| {
-            AuthenticatedPrincipalV1 {
+        let principals = keys
+            .iter()
+            .enumerate()
+            .map(|(index, key)| AuthenticatedPrincipalV1 {
                 principal_id: id(&format!("iteration-principal:{index}")),
                 credential_chain_digest: digest(format!("credential:{index}").as_bytes()),
                 signing_key_digest: Digest32::of_bytes(&key.verifying_key().to_bytes()),
@@ -73,14 +75,17 @@ impl Trust {
                 authority_epoch: 3,
                 authenticated_at: 10,
                 expires_at: 100,
-            }
-        }).collect::<Vec<_>>();
+            })
+            .collect::<Vec<_>>();
         let verifier = LearningEvidenceVerifierV1::new(LearningEvidenceTrustV1 {
             scope_digest: digest(b"iteration-scope"),
             objective_digest: digest(b"iteration-objective"),
             authority_epoch: 3,
-            signers: principals.iter().zip(&keys).enumerate().map(|(index, (principal, key))| {
-                TrustedLearningSignerV1 {
+            signers: principals
+                .iter()
+                .zip(&keys)
+                .enumerate()
+                .map(|(index, (principal, key))| TrustedLearningSignerV1 {
                     principal: principal.clone(),
                     controller_id: id(&format!("iteration-controller:{index}")),
                     verifying_key: key.verifying_key().to_bytes(),
@@ -90,13 +95,23 @@ impl Trust {
                         _ => LearningEvidenceRoleV1::Evaluator,
                     }],
                     revoked_at: None,
-                }
-            }).collect(),
-        }).expect("fixture trust");
-        Self { keys, principals, verifier }
+                })
+                .collect(),
+        })
+        .expect("fixture trust");
+        Self {
+            keys,
+            principals,
+            verifier,
+        }
     }
 
-    fn sign(&self, index: usize, role: LearningEvidenceRoleV1, payload: &[u8]) -> SignedLearningEvidenceV1 {
+    fn sign(
+        &self,
+        index: usize,
+        role: LearningEvidenceRoleV1,
+        payload: &[u8],
+    ) -> SignedLearningEvidenceV1 {
         let principal = &self.principals[index];
         let mut evidence = SignedLearningEvidenceV1 {
             evidence_id: id(&format!("iteration-evidence:{index}")),
@@ -159,7 +174,8 @@ fn parameter_submission(
                 minimum_delta: FixedQ32::from_raw(-(1_i64 << 24)),
                 maximum_delta: FixedQ32::from_raw(1_i64 << 24),
             }],
-        ).expect("mutation policy"),
+        )
+        .expect("mutation policy"),
         update_scales: vec![FixedQ32::ONE, FixedQ32::from_raw(1_i64 << 31)],
         signals: vec![ParameterPlasticitySignalV3 {
             layer_id: id("layer:1"),
@@ -193,8 +209,13 @@ fn parameter_submission(
     };
     let generated = generate_parameter_candidates_v3(profile.clone()).expect("generated");
     let coverage = build_generator_coverage_receipt_v1(
-        &profile, &generated, vec![id("parameter:1")], gaps, digest(b"owner-frontier"),
-    ).expect("coverage");
+        &profile,
+        &generated,
+        vec![id("parameter:1")],
+        gaps,
+        digest(b"owner-frontier"),
+    )
+    .expect("coverage");
     assert_eq!(coverage.terminal, terminal);
     let admission = PlasticityAdmissionEvidenceV1 {
         baseline_id: id("artifact:baseline"),
@@ -219,22 +240,42 @@ fn parameter_submission(
         GeneratorCoverageTerminalV1::UpdateCandidates => None,
         _ => {
             let disposition = match terminal {
-                GeneratorCoverageTerminalV1::ZeroEligibleSignals => ParameterPlasticityDispositionV1::ZeroEligibleSignals,
-                GeneratorCoverageTerminalV1::PolicyDisabledUpdates => ParameterPlasticityDispositionV1::PolicyDisabledUpdates,
+                GeneratorCoverageTerminalV1::ZeroEligibleSignals => {
+                    ParameterPlasticityDispositionV1::ZeroEligibleSignals
+                }
+                GeneratorCoverageTerminalV1::PolicyDisabledUpdates => {
+                    ParameterPlasticityDispositionV1::PolicyDisabledUpdates
+                }
                 _ => ParameterPlasticityDispositionV1::NoAdmissibleUpdate,
             };
-            Some(trust.sign(
-                2, LearningEvidenceRoleV1::Evaluator,
-                &no_change_disposition_signing_payload_v1(&generated, &admission, disposition).expect("terminal payload"),
-            ))
+            Some(
+                trust.sign(
+                    2,
+                    LearningEvidenceRoleV1::Evaluator,
+                    &no_change_disposition_signing_payload_v1(&generated, &admission, disposition)
+                        .expect("terminal payload"),
+                ),
+            )
         }
     };
     let mut request = ParameterPlasticityProductRequestV1 {
         proposal_id: id("proposal:pending-binding"),
         generator_profile: profile,
-        generator_attestation: trust.sign(0, LearningEvidenceRoleV1::Generator, &parameter_generator_signing_payload_v3(&generated)),
-        admission_attestation: trust.sign(1, LearningEvidenceRoleV1::Observer, &plasticity_admission_signing_payload_v1(&admission)),
-        coverage_attestation: trust.sign(1, LearningEvidenceRoleV1::Observer, &generator_coverage_signing_payload_v1(&coverage)),
+        generator_attestation: trust.sign(
+            0,
+            LearningEvidenceRoleV1::Generator,
+            &parameter_generator_signing_payload_v3(&generated),
+        ),
+        admission_attestation: trust.sign(
+            1,
+            LearningEvidenceRoleV1::Observer,
+            &plasticity_admission_signing_payload_v1(&admission),
+        ),
+        coverage_attestation: trust.sign(
+            1,
+            LearningEvidenceRoleV1::Observer,
+            &generator_coverage_signing_payload_v1(&coverage),
+        ),
         generated,
         coverage: coverage.clone(),
         admission,
@@ -243,24 +284,34 @@ fn parameter_submission(
         expected_registry_predecessor: Digest32::ZERO,
     };
     let envelope = envelope();
-    request.proposal_id = parameter_iteration_proposal_id_v1(&envelope, &coverage, &request).expect("bound identity");
-    (SelfIterationParameterSubmissionV1 {
-        envelope,
-        coverage,
-        coverage_attestation: request.coverage_attestation.clone(),
-        request,
-        deadline_unix_seconds: 95,
-    }, trust)
+    request.proposal_id =
+        parameter_iteration_proposal_id_v1(&envelope, &coverage, &request).expect("bound identity");
+    (
+        SelfIterationParameterSubmissionV1 {
+            envelope,
+            coverage,
+            coverage_attestation: request.coverage_attestation.clone(),
+            request,
+            deadline_unix_seconds: 95,
+        },
+        trust,
+    )
 }
 
 struct FileAnchor(File);
 impl PlasticityAnchorCommitterV1 for FileAnchor {
-    fn persist_anchor(&mut self, scope: Digest32, fence: u64, anchor: DurableRegistryAnchorV1) -> bool {
+    fn persist_anchor(
+        &mut self,
+        scope: Digest32,
+        fence: u64,
+        anchor: DurableRegistryAnchorV1,
+    ) -> bool {
         let mut bytes = scope.as_array().to_vec();
         bytes.extend_from_slice(&fence.to_be_bytes());
         bytes.extend_from_slice(&anchor.sequence.to_be_bytes());
         bytes.extend_from_slice(anchor.frame_digest.as_array());
-        self.0.seek(SeekFrom::Start(0))
+        self.0
+            .seek(SeekFrom::Start(0))
             .and_then(|_| self.0.write_all(&bytes))
             .and_then(|_| self.0.sync_all())
             .is_ok()
@@ -272,12 +323,21 @@ fn parameter_product(
     trust: &Trust,
 ) -> ParameterPlasticityProductReceiptV1 {
     let mut writer = AnchoredPlasticityWriterV1::bootstrap_new(
-        tempfile().expect("proposal registry"), digest(b"proposal-scope"), 9, 8,
-    ).expect("writer");
+        tempfile().expect("proposal registry"),
+        digest(b"proposal-scope"),
+        9,
+        8,
+    )
+    .expect("writer");
     let mut anchor = FileAnchor(tempfile().expect("independent anchor"));
     propose_authenticated_parameter_plasticity_v1(
-        submission.request.clone(), &trust.verifier, &mut writer, &mut anchor, 50,
-    ).expect("authenticated product")
+        submission.request.clone(),
+        &trust.verifier,
+        &mut writer,
+        &mut anchor,
+        50,
+    )
+    .expect("authenticated product")
 }
 
 fn topology_submission() -> (SelfIterationTopologySubmissionV1, Trust) {
@@ -288,9 +348,17 @@ fn topology_submission() -> (SelfIterationTopologySubmissionV1, Trust) {
         window_digest: digest(b"topology-window"),
     };
     let handoff = build_writer_handoff_plan_v1(
-        id("module:adapter"), id("owner:old"), id("owner:new"), 3, 4,
-        digest(b"source-store"), digest(b"migration"), digest(b"rollback"), digest(b"ack"),
-    ).expect("handoff");
+        id("module:adapter"),
+        id("owner:old"),
+        id("owner:new"),
+        3,
+        4,
+        digest(b"source-store"),
+        digest(b"migration"),
+        digest(b"rollback"),
+        digest(b"ack"),
+    )
+    .expect("handoff");
     let change = TopologyChangeV2 {
         module_id: id("module:adapter"),
         operation: TopologyOperationV2::Replace,
@@ -336,11 +404,27 @@ fn topology_submission() -> (SelfIterationTopologySubmissionV1, Trust) {
     let payload = topology_generation_signing_payload_v1(&request).expect("generation payload");
     request.admission.generation_digest = digest(&payload);
     request.generator_attestation = trust.sign(0, LearningEvidenceRoleV1::Generator, &payload);
-    request.observer_attestation = trust.sign(1, LearningEvidenceRoleV1::Observer, &topology_admission_signing_payload_v1(&request.admission));
-    request.evaluator_attestation = trust.sign(2, LearningEvidenceRoleV1::Evaluator, &topology_evaluation_signing_payload_v1(&request.admission));
+    request.observer_attestation = trust.sign(
+        1,
+        LearningEvidenceRoleV1::Observer,
+        &topology_admission_signing_payload_v1(&request.admission),
+    );
+    request.evaluator_attestation = trust.sign(
+        2,
+        LearningEvidenceRoleV1::Evaluator,
+        &topology_evaluation_signing_payload_v1(&request.admission),
+    );
     let envelope = envelope();
-    request.proposal_id = topology_iteration_proposal_id_v1(&envelope, &request).expect("bound topology identity");
-    (SelfIterationTopologySubmissionV1 { envelope, request, deadline_unix_seconds: 95 }, trust)
+    request.proposal_id =
+        topology_iteration_proposal_id_v1(&envelope, &request).expect("bound topology identity");
+    (
+        SelfIterationTopologySubmissionV1 {
+            envelope,
+            request,
+            deadline_unix_seconds: 95,
+        },
+        trust,
+    )
 }
 
 #[test]
@@ -349,25 +433,41 @@ fn current_product_coverage_and_attestation_must_match_submission() {
     validate_self_iteration_parameter_bindings_v1(&valid, 50).expect("valid current binding");
     let mut changed = valid.clone();
     changed.coverage.owner_frontier_digest = digest(b"other-frontier");
-    assert!(matches!(validate_self_iteration_parameter_bindings_v1(&changed, 50), Err(SelfIterationPlasticityErrorV1::Binding("product coverage"))));
+    assert!(matches!(
+        validate_self_iteration_parameter_bindings_v1(&changed, 50),
+        Err(SelfIterationPlasticityErrorV1::Binding("product coverage"))
+    ));
     let mut changed = valid;
     changed.coverage_attestation.evidence_id = id("evidence:other");
-    assert!(matches!(validate_self_iteration_parameter_bindings_v1(&changed, 50), Err(SelfIterationPlasticityErrorV1::Binding("product coverage"))));
+    assert!(matches!(
+        validate_self_iteration_parameter_bindings_v1(&changed, 50),
+        Err(SelfIterationPlasticityErrorV1::Binding("product coverage"))
+    ));
 }
 
 #[test]
 fn candidate_budgets_and_exclusive_deadlines_apply_before_product_work() {
     let (mut parameter, _) = parameter_submission(GeneratorCoverageTerminalV1::UpdateCandidates);
     assert_eq!(parameter.request.generated.candidates.len(), 3);
-    validate_self_iteration_parameter_bindings_v1(&parameter, 50).expect("budget permits complete set");
+    validate_self_iteration_parameter_bindings_v1(&parameter, 50)
+        .expect("budget permits complete set");
     parameter.envelope.maximum_candidates = 2;
-    assert!(matches!(validate_self_iteration_parameter_bindings_v1(&parameter, 50), Err(SelfIterationPlasticityErrorV1::CandidateBudgetExceeded)));
+    assert!(matches!(
+        validate_self_iteration_parameter_bindings_v1(&parameter, 50),
+        Err(SelfIterationPlasticityErrorV1::CandidateBudgetExceeded)
+    ));
     let (mut topology, _) = topology_submission();
     validate_self_iteration_topology_bindings_v1(&topology, 50).expect("topology binding");
     topology.envelope.maximum_candidates = 1;
-    assert!(matches!(validate_self_iteration_topology_bindings_v1(&topology, 50), Err(SelfIterationPlasticityErrorV1::CandidateBudgetExceeded)));
+    assert!(matches!(
+        validate_self_iteration_topology_bindings_v1(&topology, 50),
+        Err(SelfIterationPlasticityErrorV1::CandidateBudgetExceeded)
+    ));
     let (parameter, _) = parameter_submission(GeneratorCoverageTerminalV1::ZeroEligibleSignals);
-    assert!(matches!(validate_self_iteration_parameter_bindings_v1(&parameter, 95), Err(SelfIterationPlasticityErrorV1::Expired)));
+    assert!(matches!(
+        validate_self_iteration_parameter_bindings_v1(&parameter, 95),
+        Err(SelfIterationPlasticityErrorV1::Expired)
+    ));
 }
 
 #[test]
@@ -375,45 +475,84 @@ fn identities_bind_signed_admission_frontiers() {
     let (parameter, _) = parameter_submission(GeneratorCoverageTerminalV1::ZeroEligibleSignals);
     let mut changed = parameter.request.clone();
     changed.admission.artifact_registry_head_digest = digest(b"other-artifact-head");
-    assert_ne!(parameter.request.proposal_id, parameter_iteration_proposal_id_v1(&parameter.envelope, &parameter.coverage, &changed).expect("changed identity"));
+    assert_ne!(
+        parameter.request.proposal_id,
+        parameter_iteration_proposal_id_v1(&parameter.envelope, &parameter.coverage, &changed)
+            .expect("changed identity")
+    );
     let (topology, _) = topology_submission();
     let mut changed = topology.request.clone();
     changed.admission.qualification_evidence_head_digest = digest(b"other-evidence-head");
-    assert_ne!(topology.request.proposal_id, topology_iteration_proposal_id_v1(&topology.envelope, &changed).expect("changed identity"));
+    assert_ne!(
+        topology.request.proposal_id,
+        topology_iteration_proposal_id_v1(&topology.envelope, &changed).expect("changed identity")
+    );
 }
 
 #[test]
 fn all_no_update_terminals_finalize_actual_authenticated_products() {
     for (coverage_terminal, expected) in [
-        (GeneratorCoverageTerminalV1::NoAdmissibleUpdate, SelfIterationPlasticityTerminalV1::NoAdmissibleParameterUpdate),
-        (GeneratorCoverageTerminalV1::ZeroEligibleSignals, SelfIterationPlasticityTerminalV1::ZeroEligibleSignals),
-        (GeneratorCoverageTerminalV1::PolicyDisabledUpdates, SelfIterationPlasticityTerminalV1::PolicyDisabledUpdates),
+        (
+            GeneratorCoverageTerminalV1::NoAdmissibleUpdate,
+            SelfIterationPlasticityTerminalV1::NoAdmissibleParameterUpdate,
+        ),
+        (
+            GeneratorCoverageTerminalV1::ZeroEligibleSignals,
+            SelfIterationPlasticityTerminalV1::ZeroEligibleSignals,
+        ),
+        (
+            GeneratorCoverageTerminalV1::PolicyDisabledUpdates,
+            SelfIterationPlasticityTerminalV1::PolicyDisabledUpdates,
+        ),
     ] {
         let (submission, trust) = parameter_submission(coverage_terminal);
-        authenticate_self_iteration_parameter_v1(&submission, &trust.verifier, 50).expect("current independent observer");
+        authenticate_self_iteration_parameter_v1(&submission, &trust.verifier, 50)
+            .expect("current independent observer");
         let product = parameter_product(&submission, &trust);
-        let receipt = finalize_self_iteration_parameter_receipt_v1(&submission, &product).expect("matching product receipt");
+        let receipt = finalize_self_iteration_parameter_receipt_v1(
+            &submission,
+            &product,
+            &trust.verifier,
+            /*admitted_at*/ 50,
+        )
+        .expect("matching product receipt");
         assert_eq!(receipt.terminal, expected);
         assert_eq!(receipt.registry_sequence, 1);
-        assert_eq!(receipt.registry_frame_digest, product.committed_registry_anchor.frame_digest);
+        assert_eq!(
+            receipt.registry_frame_digest,
+            product.committed_registry_anchor.frame_digest
+        );
         assert!(!receipt.receipt_digest.is_zero());
     }
 }
 
 #[test]
 fn parameter_finalizer_rejects_same_identity_with_changed_product_binding() {
-    let (submission, trust) = parameter_submission(GeneratorCoverageTerminalV1::ZeroEligibleSignals);
+    let (submission, trust) =
+        parameter_submission(GeneratorCoverageTerminalV1::ZeroEligibleSignals);
     let product = parameter_product(&submission, &trust);
     for case in 0..5 {
         let mut changed = product.clone();
         match case {
             0 => changed.committed_registry_anchor.sequence += 1,
-            1 => changed.coverage_authentication_digest = digest(b"unrelated-coverage-authentication"),
+            1 => {
+                changed.coverage_authentication_digest =
+                    digest(b"unrelated-coverage-authentication")
+            }
             2 => changed.coverage_digest = digest(b"unrelated-coverage"),
             3 => changed.composition_digest = digest(b"unrelated-composition"),
             _ => changed.disposition = ParameterPlasticityDispositionV1::NoAdmissibleUpdate,
         }
-        assert!(finalize_self_iteration_parameter_receipt_v1(&submission, &changed).is_err(), "binding case {case}");
+        assert!(
+            finalize_self_iteration_parameter_receipt_v1(
+                &submission,
+                &changed,
+                &trust.verifier,
+                /*admitted_at*/ 50
+            )
+            .is_err(),
+            "binding case {case}"
+        );
     }
 }
 
@@ -421,13 +560,25 @@ fn parameter_finalizer_rejects_same_identity_with_changed_product_binding() {
 fn topology_finalizer_checks_governed_product_and_committed_anchor() {
     let (submission, trust) = topology_submission();
     let mut registry = DurableTopologyProposalRegistryV1::bootstrap_empty(
-        tempfile().expect("topology registry"), digest(b"topology-scope"), 9, 8,
-    ).expect("topology registry");
+        tempfile().expect("topology registry"),
+        digest(b"topology-scope"),
+        9,
+        8,
+    )
+    .expect("topology registry");
     let product = propose_authenticated_topology_plasticity_v1(
-        submission.request.clone(), &trust.verifier, &mut registry, 50,
-    ).expect("authenticated topology product");
-    let receipt = finalize_self_iteration_topology_receipt_v1(&submission, &product).expect("matching topology receipt");
-    assert_eq!(receipt.terminal, SelfIterationPlasticityTerminalV1::TopologyCandidatesAppended);
+        submission.request.clone(),
+        &trust.verifier,
+        &mut registry,
+        50,
+    )
+    .expect("authenticated topology product");
+    let receipt = finalize_self_iteration_topology_receipt_v1(&submission, &product)
+        .expect("matching topology receipt");
+    assert_eq!(
+        receipt.terminal,
+        SelfIterationPlasticityTerminalV1::TopologyCandidatesAppended
+    );
     assert_eq!(registry.record_count(), Ok(1));
     let mut changed = product.clone();
     changed.next_registry_anchor.frame_digest = digest(b"other-anchor");
@@ -439,13 +590,89 @@ fn topology_finalizer_checks_governed_product_and_committed_anchor() {
 
 #[test]
 fn coverage_authentication_and_required_no_change_witness_are_preserved() {
-    let (submission, trust) = parameter_submission(GeneratorCoverageTerminalV1::ZeroEligibleSignals);
+    let (submission, trust) =
+        parameter_submission(GeneratorCoverageTerminalV1::ZeroEligibleSignals);
     let mut changed = submission.clone();
     changed.request.no_change_attestation = None;
-    assert!(matches!(validate_self_iteration_parameter_bindings_v1(&changed, 50), Err(SelfIterationPlasticityErrorV1::Binding("dedicated no-update terminal"))));
+    assert!(matches!(
+        validate_self_iteration_parameter_bindings_v1(&changed, 50),
+        Err(SelfIterationPlasticityErrorV1::Binding(
+            "dedicated no-update terminal"
+        ))
+    ));
     let mut changed = submission;
     changed.coverage_attestation.signature[0] ^= 1;
     changed.request.coverage_attestation = changed.coverage_attestation.clone();
-    assert!(matches!(authenticate_self_iteration_parameter_v1(&changed, &trust.verifier, 50), Err(SelfIterationPlasticityErrorV1::CoverageEvidence(_))));
+    assert!(matches!(
+        authenticate_self_iteration_parameter_v1(&changed, &trust.verifier, 50),
+        Err(SelfIterationPlasticityErrorV1::CoverageEvidence(_))
+    ));
 }
 
+#[test]
+fn parameter_finalizer_binds_the_complete_same_evaluator_attestation() {
+    let (submission, trust) =
+        parameter_submission(GeneratorCoverageTerminalV1::ZeroEligibleSignals);
+    let product = parameter_product(&submission, &trust);
+    let mut second_submission = submission.clone();
+    let second_attestation = second_submission
+        .request
+        .no_change_attestation
+        .as_mut()
+        .expect("original no-change attestation");
+    second_attestation.evidence_id = id("iteration-evidence:second-valid-evaluator");
+    second_attestation.signature = trust.keys[2]
+        .sign(&second_attestation.signing_bytes())
+        .to_bytes();
+    let second_product = parameter_product(&second_submission, &trust);
+
+    assert_eq!(
+        submission.request.proposal_id,
+        second_submission.request.proposal_id
+    );
+    assert_eq!(
+        product.proposal.evaluator_id,
+        second_product.proposal.evaluator_id
+    );
+    assert_ne!(product.evaluation_digest, second_product.evaluation_digest);
+    assert_ne!(
+        product.composition_digest,
+        second_product.composition_digest
+    );
+    finalize_self_iteration_parameter_receipt_v1(
+        &submission,
+        &product,
+        &trust.verifier,
+        /*admitted_at*/ 50,
+    )
+    .expect("original product matches its full evaluator input");
+    finalize_self_iteration_parameter_receipt_v1(
+        &second_submission,
+        &second_product,
+        &trust.verifier,
+        /*admitted_at*/ 50,
+    )
+    .expect("second independently valid product matches its full evaluator input");
+    assert!(matches!(
+        finalize_self_iteration_parameter_receipt_v1(
+            &second_submission,
+            &product,
+            &trust.verifier,
+            /*admitted_at*/ 50,
+        ),
+        Err(SelfIterationPlasticityErrorV1::Binding(
+            "parameter product receipt"
+        )),
+    ));
+    assert!(matches!(
+        finalize_self_iteration_parameter_receipt_v1(
+            &submission,
+            &second_product,
+            &trust.verifier,
+            /*admitted_at*/ 50,
+        ),
+        Err(SelfIterationPlasticityErrorV1::Binding(
+            "parameter product receipt"
+        )),
+    ));
+}
