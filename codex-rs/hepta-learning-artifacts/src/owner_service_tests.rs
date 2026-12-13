@@ -17,6 +17,14 @@ use crate::admit_manifest_at_withdrawal_head_v3;
 use crate::test_support::FixtureValue;
 use crate::test_support::artifact_test_dir;
 
+#[cfg(unix)]
+#[path = "owner_pending_retirement_tests.rs"]
+mod retirement_tests;
+
+#[cfg(unix)]
+#[path = "owner_current_closure_tests.rs"]
+mod current_closure_tests;
+
 fn id(value: &str) -> StableId {
     StableId::new(value.to_owned()).fixture("stable id")
 }

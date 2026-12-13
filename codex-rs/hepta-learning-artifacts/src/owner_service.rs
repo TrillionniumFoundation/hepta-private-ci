@@ -39,6 +39,13 @@ use crate::verify_artifact_admission_v3;
 mod clock;
 use clock::PublicationClock;
 
+#[path = "owner_service_current_closure.rs"]
+mod current_closure;
+#[path = "owner_service_retirement.rs"]
+mod retirement;
+#[path = "owner_service_withdrawn_current_closure.rs"]
+mod withdrawn_current_closure;
+
 #[derive(Clone, Debug)]
 pub struct LearningArtifactOwnerServiceConfigV1 {
     pub root: PathBuf,
@@ -113,7 +120,7 @@ impl LearningArtifactOwnerService {
         }
         let trust = config.trust.clone();
         let lease = config.writer_lease.clone();
-        let host = match config.required_current_head {
+        let mut host = match config.required_current_head {
             Some(current) => LearningArtifactOwnerHost::open_with_required_current_head(
                 &config.root,
                 config.trust,
@@ -130,7 +137,23 @@ impl LearningArtifactOwnerService {
         };
         let draining = host.has_durable_drain(config.storage_binding)?;
         let registry = host.recover_current_registry(config.now)?;
-        let recovery = host.recovery_required_operations()?;
+        let recovery = host.reconcile_retired_operations(
+            &config.withdrawal_registry,
+            config.storage_binding,
+            config.now,
+        )?;
+        let recovery = host.reconcile_current_closures(
+            recovery,
+            &config.withdrawal_registry,
+            config.storage_binding,
+            config.now,
+        )?;
+        let recovery = host.reconcile_withdrawn_current_closures(
+            recovery,
+            &config.withdrawal_registry,
+            config.storage_binding,
+            config.now,
+        )?;
         if recovery.len() > 1 {
             return Err(LearningArtifactOwnerServiceError::RecoveryConflict);
         }
@@ -386,6 +409,19 @@ impl LearningArtifactOwnerService {
             ));
         }
         let operation_id = request.operation_id.clone();
+        if let Err(error) = self.host.require_unretired_operation(&operation_id) {
+            self.rejected_requests = self.rejected_requests.saturating_add(1);
+            // A known terminal disposition must not recreate the recovery fence from its
+            // deliberately preserved non-ACK checkpoint. Uncertain reads do.
+            if !matches!(
+                &error,
+                ArtifactOwnerHostError::PublicationRetired
+                    | ArtifactOwnerHostError::PublicationClosedWithoutAcknowledgement
+            ) {
+                self.recovery_required = Some(operation_id);
+            }
+            return Err(error.into());
+        }
         let mut clock = PublicationClock::new(request.now, source);
         match self.publish_inner(&mut request, &payload, &mut clock) {
             Ok(receipt) => {
