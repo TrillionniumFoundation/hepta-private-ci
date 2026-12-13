@@ -11,6 +11,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import generated as g
 import information as h
+import clock_scope as c
+import settlement as st
 
 
 class Timing(unittest.TestCase):
@@ -70,6 +72,19 @@ class Timing(unittest.TestCase):
         np.testing.assert_allclose(np.asarray(rows)[:, 1], rows[0][1], rtol=0., atol=1.e-13)
         self.assertGreater(rows[0][0], rows[2][0])
         self.assertGreater(rows[1][0], rows[2][0])
+
+    def test_information_set(self):
+        x, y = (z[:, :1] for z in self.raw)
+        n = len(x)
+        boot = np.ones((5, n)) / n
+        result = c.fixed_scope(st.reserve(x, "replacement"), st.reserve(y, "replacement"), boot)
+        for k, v in result["pairs"].items():
+            if k.startswith("separate"):
+                self.assertLess(np.abs(v).max(), 1.e-12)
+        permutations = np.tile(np.arange(n), (7, 1))
+        check = c.slot_scope(x[:, 0], y[:, 0], permutations)
+        for param in check["results"].values():
+            self.assertAlmostEqual(param["observed"], param["permutation_mean"])
 
     def test_archive(self):
         z = json.loads((HERE / "information_results.json").read_text())
