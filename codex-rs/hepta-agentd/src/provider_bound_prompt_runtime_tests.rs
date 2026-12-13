@@ -616,3 +616,45 @@ fn request_bearing_debug_values_expose_identity_and_lengths_only() {
     assert!(!rendered.contains("ordinary-request-debug-marker"));
     assert!(rendered.contains("exact_request_bytes_len"));
 }
+
+#[test]
+fn corrupted_legacy_request_digest_is_rejected_without_migration()
+-> Result<(), Box<dyn std::error::Error>> {
+    let temporary = tempfile::tempdir()?;
+    let dispatch_id = id("dispatch:provider-bound:legacy-corrupt");
+    let request = b"legacy-fixture-request";
+    let changed_request = b"legacy-fixture-requesx";
+    assert_eq!(request.len(), changed_request.len());
+    assert_ne!(
+        Digest32::of_bytes(request),
+        Digest32::of_bytes(changed_request)
+    );
+    {
+        let runtime = AgentdProviderBoundPromptRuntimeV2::open_state_dir(temporary.path())?;
+        assert_eq!(
+            runtime.stage(stage(dispatch_id.as_str(), /*generation*/ 4, request))?,
+            ProviderBoundStageDispositionV2::Inserted
+        );
+    }
+    let path = temporary.path().join(STATE_FILE);
+    let mut value: serde_json::Value = serde_json::from_slice(&std::fs::read(&path)?)?;
+    assert_eq!(value["schema"], serde_json::Value::from(RUNTIME_SCHEMA));
+    value["schema"] = serde_json::Value::from(1);
+    let stored = value["entries"][0]["stage"]
+        .as_object_mut()
+        .ok_or("missing staged legacy fixture")?;
+    stored.remove("exact_request_bytes_len");
+    stored.insert(
+        "exact_request_base64".to_owned(),
+        serde_json::Value::String(STANDARD_NO_PAD.encode(changed_request)),
+    );
+    let corrupted = serde_json::to_vec(&value)?;
+    std::fs::write(&path, &corrupted)?;
+
+    assert!(matches!(
+        AgentdProviderBoundPromptRuntimeV2::open_state_dir(temporary.path()),
+        Err(AgentdProviderBoundPromptRuntimeErrorV2::RequestDigestMismatch)
+    ));
+    assert_eq!(std::fs::read(&path)?, corrupted);
+    Ok(())
+}
