@@ -56,6 +56,7 @@ def main():
     run(*py, "-m", "native.check")
     run(*py, "-m", "native.relay_check")
     run(*py, "-m", "solve.verify")
+    run(*py, "-m", "entropy.check")
     for name in ("sequence.check","sequence.transfer","sequence.quote_check","sequence.size_check",
                  "sequence.release","sequence.adjoint","sequence.memory","sequence.root_check","early.check",
                  "smoothing.check","directgate.check","write.lift"):
@@ -80,6 +81,9 @@ def main():
         run(*py,"-m","implicit.cpu_root")
         run(*py,"-m","overwrite.certify")
         run(*py,"-m","overwrite.replay")
+        for task in ("reset.certify", "reset.replay", "overwrite.observer", "overwrite.fast",
+                     "graded.bound", "graded.refine", "graded.check"):
+            run(*py, "-m", task)
         assert json.loads(run(*py,"-m","implicit.link",capture=True))==json.loads(
             (ROOT/"implicit/link.json").read_text())
         run(*py,"-m","identify.enclosure")
@@ -131,6 +135,7 @@ def main():
             assert run(*py,"-m","write.lift",data,capture=True)==(ROOT/"write/results.csv").read_bytes()
         if opt.runtime:
             run(*py,"-m","runtime.memory",data,str(opt.runtime.resolve()))
+            run(*py,"-m","runtime.memory",data,str(opt.runtime.resolve()),"--fast")
             relay=json.loads(run(*py, "-m", "runtime.relay", str(opt.runtime.resolve()), capture=True))
             assert relay["pairs"]==28679 and relay["oscillator_pairs"]==24582
 
