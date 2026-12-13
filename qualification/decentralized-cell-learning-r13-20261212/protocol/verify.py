@@ -90,7 +90,10 @@ def main():
     opts = p.parse_args()
     pins = json.loads((HERE/DIGESTS).read_bytes())
     if opts.blockers:
-        assert digest(opts.blockers)==pins["r12_sha256"]
+        # Git normalizes the archived CSV to LF. Reconstruct the exact upstream CRLF bytes.
+        data = opts.blockers.read_bytes()
+        assert sha256(data).hexdigest()==pins["r12_sha256"] or (
+            b"\r" not in data and sha256(data.replace(b"\n",b"\r\n")).hexdigest()==pins["r12_sha256"])
         with opts.blockers.open(encoding="utf-8-sig") as stream:
             rows = [r for r in csv.DictReader(stream) if 12<=int(r["编号"])<=24]
         assert [r["议题"] for r in rows]==pins["obligations"]

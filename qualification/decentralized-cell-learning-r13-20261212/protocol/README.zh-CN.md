@@ -8,7 +8,7 @@
 
 ```sh
 python -B verify.py
-python -B verify.py --source ../../work/candidate --blockers ../../out/Hepta_Decentralized_R12_Blockers.csv
+python -B verify.py --source /path/to/chain-candidate --blockers ../audit/prior.csv
 ```
 
 - `sources.json` 含 37 份文件的 SHA-256。候选合并树为 `e1f30115b4ad49926fec0ab01cdca390b705b41b`。原合同记录的受审提交为 `2d9baf313e54e49a4507c5057578e89ddbe7a1b6`。复验检查文件内容，无需仓库元数据。只导入候选中固定摘要的两个算术模块，不写入候选目录。
