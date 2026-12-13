@@ -361,17 +361,11 @@ impl<D: ProcessDriver> Supervisor<D> {
         if registry == runtime_generation {
             return Ok(());
         }
-        self.kill_matrix_now(agent_id, slot)?;
-        let runtime = slot
-            .runtime
-            .as_mut()
-            .ok_or_else(|| SupervisorError::Invalid(format!("agent {agent_id} is not active")))?;
-        runtime
-            .process
-            .kill()
-            .map_err(|error| driver_error(agent_id, error))?;
-        runtime.fenced = true;
-        runtime.phase = RuntimePhase::Killing;
+        {
+            let runtime = active_runtime(agent_id, slot)?;
+            runtime.fenced = true;
+            runtime.healthy = false;
+        }
         slot.event(
             runtime_generation,
             SupervisorEventKind::GenerationFenced {
@@ -379,11 +373,29 @@ impl<D: ProcessDriver> Supervisor<D> {
                 registry,
             },
         );
-        Err(SupervisorError::GenerationFence {
-            agent_id: agent_id.clone(),
-            runtime: runtime_generation,
-            registry,
-        })
+        // Evaluate both owned attempts before choosing the returned fault.
+        let companion = self.kill_matrix_now(agent_id, slot);
+        let main = active_runtime(agent_id, slot)
+            .and_then(|runtime| kill_fenced_runtime(agent_id, runtime));
+        if let Ok(Some(event)) = &main {
+            slot.events.push(event.clone());
+        }
+        for fault in [companion.as_ref().err(), main.as_ref().err()]
+            .into_iter()
+            .flatten()
+        {
+            slot.event(
+                runtime_generation,
+                SupervisorEventKind::DriverFault(bounded_message(fault.to_string())),
+            );
+        }
+        companion
+            .and(main.map(|_| ()))
+            .and(Err(SupervisorError::GenerationFence {
+                agent_id: agent_id.clone(),
+                runtime: runtime_generation,
+                registry,
+            }))
     }
 }
 

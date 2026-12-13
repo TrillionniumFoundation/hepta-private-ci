@@ -258,15 +258,10 @@ impl<D: ProcessDriver> Supervisor<D> {
                 }
             };
             if registry_generation != runtime.generation && slot.exit_pending_logs.is_none() {
-                self.kill_matrix_now(agent_id, slot)?;
-                if !matches!(runtime.phase, RuntimePhase::Killing) {
-                    runtime
-                        .process
-                        .kill()
-                        .map_err(|error| driver_error(agent_id, error))?;
-                }
+                // Losing the generation revokes authority before fallible
+                // control. The exact owner remains available for signal retry
+                // and exit polling even if either driver rejects containment.
                 runtime.fenced = true;
-                runtime.phase = RuntimePhase::Killing;
                 slot.event(
                     runtime.generation,
                     SupervisorEventKind::GenerationFenced {
@@ -274,6 +269,14 @@ impl<D: ProcessDriver> Supervisor<D> {
                         registry: registry_generation,
                     },
                 );
+                if let Err(error) = self.kill_matrix_now(agent_id, slot) {
+                    slot.event(
+                        runtime.generation,
+                        SupervisorEventKind::DriverFault(crate::runtime::bounded_message(
+                            error.to_string(),
+                        )),
+                    );
+                }
             }
         }
         let retrying = slot
@@ -328,6 +331,18 @@ impl<D: ProcessDriver> Supervisor<D> {
                     ));
                 }
             }
+        }
+        if matches!(
+            observation.state,
+            ProcessState::ExitedPendingLogs(_) | ProcessState::Exited(_)
+        ) && let Err(control) = &control_result
+        {
+            slot.event(
+                runtime.generation,
+                SupervisorEventKind::DriverFault(crate::runtime::bounded_message(
+                    control.to_string(),
+                )),
+            );
         }
         if let ProcessState::ExitedPendingLogs(exit) = observation.state {
             slot.exit_pending_logs = Some(exit);

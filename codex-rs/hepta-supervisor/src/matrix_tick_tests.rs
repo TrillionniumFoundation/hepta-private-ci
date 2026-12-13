@@ -753,3 +753,6 @@ fn late_deferred_matrix_stop_cannot_replenish_an_expired_health_budget() -> Resu
 
 #[path = "matrix_deferred_deadline_tests.rs"]
 mod deferred_deadline;
+
+#[path = "matrix_generation_fence_tests.rs"]
+mod generation_fence;
