@@ -48,6 +48,14 @@ def main():
         assert subprocess.check_output(['git','-C',a.planning,'rev-parse','HEAD']).decode().strip()==PIN
         subprocess.run(['git','-C',a.planning,'diff','--exit-code',PIN,'--','classical'],check=True,stdout=subprocess.DEVNULL)
     check('audit/progress.py',match='obligations.csv')
+    check('audit/reconcile.py')
+    check('design/verify.py',match='checks.txt')
+    check('design/plan.py',match='results.json')
+    check('retrieve/check.py','--neighbors' if a.execute else '--verify')
+    if a.execute:
+        check('design/simulate.py',match='simulation.json')
+        for name in ('run','reserve','abstain','paired'):
+            check('organize/'+name+'.py',match=('results' if name=='run' else name)+'.json')
     with tempfile.TemporaryDirectory() as td:
         td=Path(td)
         (td/'schema.json').write_bytes((D/'bridge/schema.json').read_bytes())
@@ -98,6 +106,8 @@ def main():
         for name,output in [('chain/roster','prior'),('chain/equivalence','equivalence'),('review/audit','audit'),('edges/index','results')]:
             check(name+'.py',a.planning,match=output+'.json')
         check('review/proof.py',a.planning)
+        check('parallel/check.py',a.planning)
+        if a.execute:check('induce/run.py',a.planning,match='results.json')
         check('active/check.py',a.planning)
         check('local/check.py',a.planning)
         if a.hepta:
@@ -105,6 +115,7 @@ def main():
             check('binding/check.py',a.planning,a.hepta)
             check('focus/exhaust.py',a.planning,a.hepta,match='exhaust.json')
             if a.walks:
+                check('parallel/run.py',a.planning,a.hepta,'--verify')
                 check('relay/study.py',a.planning,a.hepta,'--verify')
                 check('menu/choose.py',a.planning,a.hepta,match='results.json')
                 check('focus/proof.py',a.planning,a.hepta,match='results.json')
