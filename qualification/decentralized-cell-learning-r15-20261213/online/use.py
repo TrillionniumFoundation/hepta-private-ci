@@ -59,8 +59,8 @@ def main(base):
                     for k in ('host','reason','keyword_reason') for fee in (F(0),F(1,32))]:
             assert all(-F(5,4)<=a<=b for a,b in zip(v,oracle))
             wealth,ceiling=capital(chain,v)
-            bound=prod(1+2*max(g,0)/5 for g in v)
-            assert wealth<=ceiling==bound
+            bound=prod(1+2*max(g,F(0))/5 for g in v)
+            assert isinstance(bound,F) and wealth<=ceiling==bound
             record[name]=dict(gain=str(sum(v)/len(v)),capital=float(wealth),upper=float(bound))
         records.append(record)
     assert len(records)==8

@@ -21,8 +21,8 @@ def capital(chain, gains, charge=Q(0)):
     for j, gain in enumerate(gains):
         score = (gain-charge)/(B+charge)
         accounts, total, wealth = advance_mixture_capital(accounts,j,total,score)
-        upper *= 1 + max(score, 0)/2
-    require(wealth <= upper, 'pathwise capital inequality')
+        upper *= 1 + max(score, Q(0))/2
+    require(isinstance(upper, Q) and wealth <= upper, 'pathwise capital inequality')
     return wealth, upper
 
 
