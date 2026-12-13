@@ -239,6 +239,18 @@ impl<D: ProcessDriver> Supervisor<D> {
         now: Instant,
     ) -> Result<(), SupervisorError> {
         let main = self.recover_main_slot(agent_id, slot, record, now);
+        // The main lease resolves the active release before the companion
+        // spends any restored attempts. A failed durability acknowledgement
+        // denies replay while both exact process owners remain recoverable.
+        let matrix_budget = if slot.recovery_blocker.is_none() {
+            self.restore_matrix_restart_budget(agent_id, slot, record, now)
+        } else {
+            Ok(())
+        };
+        if let Err(error) = &matrix_budget {
+            slot.recovery_blocker
+                .get_or_insert_with(|| crate::runtime::bounded_message(error.to_string()));
+        }
         let companion = self.recover_matrix_companion(agent_id, slot, record, now);
         // Acquire both independently. Contain the companion before the main
         // terminal control, but attempt both even if either side faults.
@@ -256,6 +268,16 @@ impl<D: ProcessDriver> Supervisor<D> {
             None => Ok(()),
         };
         if main.is_err()
+            && let Err(error) = &matrix_budget
+        {
+            slot.event(
+                record.lifecycle.generation,
+                SupervisorEventKind::DriverFault(crate::runtime::bounded_message(
+                    error.to_string(),
+                )),
+            );
+        }
+        if (main.is_err() || matrix_budget.is_err())
             && let Err(error) = &companion
         {
             slot.event(
@@ -265,7 +287,7 @@ impl<D: ProcessDriver> Supervisor<D> {
                 )),
             );
         }
-        if (main.is_err() || companion.is_err())
+        if (main.is_err() || matrix_budget.is_err() || companion.is_err())
             && let Err(error) = &control
         {
             slot.event(
@@ -275,7 +297,7 @@ impl<D: ProcessDriver> Supervisor<D> {
                 )),
             );
         }
-        main.and(companion).and(control)
+        main.and(matrix_budget).and(companion).and(control)
     }
 
     fn recover_main_slot(

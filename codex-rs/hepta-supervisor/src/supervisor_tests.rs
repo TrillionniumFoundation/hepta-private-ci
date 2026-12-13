@@ -2426,3 +2426,6 @@ fn finish_release_drain(
 
 #[path = "signed_upgrade_admission_tests.rs"]
 mod signed_upgrade_admission_tests;
+
+#[path = "matrix_restart_recovery_tests.rs"]
+mod matrix_restart_recovery_tests;

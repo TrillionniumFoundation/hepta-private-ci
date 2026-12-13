@@ -55,6 +55,17 @@ impl<D: ProcessDriver> Supervisor<D> {
             crate::restart_budget::recover_restart_budget(root, self.config.restart_max_attempts)
                 .map(|_| ())
                 .map_err(|error| SupervisorError::Invalid(error.to_string())),
+            crate::restart_journal::read_restart_journal(root).and_then(|journal| {
+                if let Some(journal) = journal
+                    && journal.agent_id != *agent_id
+                {
+                    return Err(SupervisorError::CorruptLease(format!(
+                        "restart budget journal belongs to {} instead of {agent_id}",
+                        journal.agent_id
+                    )));
+                }
+                Ok(())
+            }),
             crate::release_transaction::read_release_transaction(root)
                 .map_err(|error| SupervisorError::Invalid(error.to_string()))
                 .and_then(|transaction| {
