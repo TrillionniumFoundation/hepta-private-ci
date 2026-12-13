@@ -1,0 +1,42 @@
+e4a5965a06b0af917130bd929158e714684a91bc
+cargo-nextest 0.9.137 (75ddba7e9 2026-05-26)
+release: 0.9.137
+just 1.51.0
+ Nextest run ID 2e8dca48-ca8a-4fe0-a9fb-7b178bf3e24d with nextest profile: local
+    Starting 1 test across 1 binary (272 tests skipped)
+        PASS [   7.389s] (1/1) codex-hepta-agentd authbus_dispatch::tests::objective_input_tests::terminal_host_tests::native_v4_signed_objective_start_reaches_seven_owners_and_same_queue
+────────────
+     Summary [   7.397s] 1 test run: 1 passed, 272 skipped
+        PASS [  21.034s] (269/270) codex-hepta-agentd shared_terminal_runtime::pen_tests::rejection::pen_rejects_signed_wrong_family_source_normalization_and_nonfinite_payload
+        SLOW [> 30.000s] (───────) codex-hepta-agentd runtime_tasks::service_generations::writer_tests::sqlite_writer_rotates_256_times_without_consuming_new_service_identities
+        PASS [  43.327s] (270/270) codex-hepta-agentd runtime_tasks::service_generations::writer_tests::sqlite_writer_rotates_256_times_without_consuming_new_service_identities
+────────────
+     Summary [  53.151s] 270 tests run: 270 passed (1 slow), 3 skipped
+M  hepta-agentd/src/terminal_host.rs
+M  hepta-agentd/src/terminal_host_tests.rs
+dccf0f85b604ad996f05e4b709747c648c7e8995
+6539f4bea887ee2f4054ea40539dea216aafbd80
+cf1185049feb8798562132979dd708eb8dfb1e2e
+
+   TRY 1 TMT [  60.010s] (───) codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::training::native_v4_hia_192_signed_agentd_events_round_trip
+   TRY 2 TMT [  60.008s] (1/1) codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::training::native_v4_hia_192_signed_agentd_events_round_trip
+     Summary [ 120.025s] 1 test run: 0 passed, 1 timed out, 272 skipped
+   TRY 2 TMT [  60.008s] (1/1) codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::training::native_v4_hia_192_signed_agentd_events_round_trip
+
+    Starting 1 test across 1 binary (272 tests skipped)
+        PASS [   9.339s] (1/1) codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::training::native_hia_bound_replay_round_trip
+────────────
+     Summary [   9.345s] 1 test run: 1 passed, 272 skipped
+    Starting 1 test across 1 binary (272 tests skipped)
+        PASS [  10.787s] (1/1) codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::training::native_v4_hia_agentd_selected_to_bound_replay_round_trip
+────────────
+     Summary [  10.794s] 1 test run: 1 passed, 272 skipped
+        SLOW [>150.000s] (───) codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::training::native_v4_hia_192_signed_agentd_events_round_trip
+        PASS [ 179.628s] (1/1) codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::training::native_v4_hia_192_signed_agentd_events_round_trip
+────────────
+     Summary [ 179.632s] 1 test run: 1 passed (1 slow), 272 skipped
+651857769c13781404236073db27c2ae334a2f8567260e6642167dfda267f5a6  events.tsv
+d9dac7689900c92ccb7a826180d5f69510ac0f41773e223f30d2ef06b2482be2  queue.tsv
+d9dac7689900c92ccb7a826180d5f69510ac0f41773e223f30d2ef06b2482be2  v4e.tsv
+d9dac7689900c92ccb7a826180d5f69510ac0f41773e223f30d2ef06b2482be2  v4.tsv
+192 event rows and 384 distinct identifiers OK
