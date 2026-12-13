@@ -150,7 +150,11 @@ fn observation() -> Value {
 }
 
 fn parse(value: &Value) -> Option<crate::AutomationEffectChainObservation> {
-    parse_pon_chain_observation(value, 1, &format!("{}01", "00".repeat(63)))
+    parse_pon_chain_observation(
+        value,
+        /*min_confirmation_depth*/ 1,
+        &format!("{}01", "00".repeat(63)),
+    )
 }
 
 #[test]

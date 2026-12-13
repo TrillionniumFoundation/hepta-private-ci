@@ -35,8 +35,12 @@ fn pon_chain_observation_keeps_reorg_state_separate_from_terminal_effect() {
             "production_activation": false
         }
     });
-    let observation = parse_pon_chain_observation(&value, 3, &format!("{}03", "00".repeat(63)))
-        .expect("valid reorg observation");
+    let observation = parse_pon_chain_observation(
+        &value,
+        /*min_confirmation_depth*/ 3,
+        &format!("{}03", "00".repeat(63)),
+    )
+    .expect("valid reorg observation");
     assert!(observation.stored_exact);
     assert!(!observation.active_chain_member);
     assert_eq!(observation.active_depth, None);
@@ -52,8 +56,12 @@ fn pon_chain_observation_keeps_reorg_state_separate_from_terminal_effect() {
     active["result"]["active_chain_member"] = Value::Bool(true);
     active["result"]["active_depth"] = Value::from(4_u64);
     active["result"]["active_work_depth_hex"] = Value::String(expected_work_depth.clone());
-    let observed = parse_pon_chain_observation(&active, 3, &format!("{}03", "00".repeat(63)))
-        .expect("valid work depth");
+    let observed = parse_pon_chain_observation(
+        &active,
+        /*min_confirmation_depth*/ 3,
+        &format!("{}03", "00".repeat(63)),
+    )
+    .expect("valid work depth");
     assert_eq!(observed.schema_version, 3);
     assert_eq!(observed.provider_effect_key, None);
     assert_eq!(observed.payload_sha256, None);
@@ -64,54 +72,97 @@ fn pon_chain_observation_keeps_reorg_state_separate_from_terminal_effect() {
     assert_eq!(observed.confirmation_policy_min_depth, 3);
     assert!(observed.confirmation_policy_satisfied);
 
-    let under_depth = parse_pon_chain_observation(&active, 5, &format!("{}03", "00".repeat(63)))
-        .expect("valid observation below configured depth");
+    let under_depth = parse_pon_chain_observation(
+        &active,
+        /*min_confirmation_depth*/ 5,
+        &format!("{}03", "00".repeat(63)),
+    )
+    .expect("valid observation below configured depth");
     assert!(!under_depth.confirmation_policy_satisfied);
-    let under_work = parse_pon_chain_observation(&active, 3, &format!("{}05", "00".repeat(63)))
-        .expect("valid observation below configured work");
+    let under_work = parse_pon_chain_observation(
+        &active,
+        /*min_confirmation_depth*/ 3,
+        &format!("{}05", "00".repeat(63)),
+    )
+    .expect("valid observation below configured work");
     assert!(!under_work.confirmation_policy_satisfied);
 
     let mut forged_work = active;
     forged_work["result"]["active_work_depth_hex"] =
         Value::String(format!("{}03", "00".repeat(63)));
     assert!(
-        parse_pon_chain_observation(&forged_work, 3, &format!("{}03", "00".repeat(63))).is_none()
+        parse_pon_chain_observation(
+            &forged_work,
+            /*min_confirmation_depth*/ 3,
+            &format!("{}03", "00".repeat(63))
+        )
+        .is_none()
     );
 
     let mut invalid_lookup = value.clone();
     invalid_lookup["result"]["active_membership_sql_lookups"] = Value::from(1025_u64);
     assert!(
-        parse_pon_chain_observation(&invalid_lookup, 3, &format!("{}03", "00".repeat(63)))
-            .is_none()
+        parse_pon_chain_observation(
+            &invalid_lookup,
+            /*min_confirmation_depth*/ 3,
+            &format!("{}03", "00".repeat(63))
+        )
+        .is_none()
     );
 
     let mut invalid_budget = value.clone();
     invalid_budget["result"]["active_membership_sql_budget"] = Value::from(2048_u64);
     assert!(
-        parse_pon_chain_observation(&invalid_budget, 3, &format!("{}03", "00".repeat(63)))
-            .is_none()
+        parse_pon_chain_observation(
+            &invalid_budget,
+            /*min_confirmation_depth*/ 3,
+            &format!("{}03", "00".repeat(63))
+        )
+        .is_none()
     );
 
     let mut invalid_work = value.clone();
     invalid_work["result"]["block_chainwork_hex"] = Value::String("00".into());
     assert!(
-        parse_pon_chain_observation(&invalid_work, 3, &format!("{}03", "00".repeat(63))).is_none()
+        parse_pon_chain_observation(
+            &invalid_work,
+            /*min_confirmation_depth*/ 3,
+            &format!("{}03", "00".repeat(63))
+        )
+        .is_none()
     );
 
     let mut invalid_depth = value.clone();
     invalid_depth["result"]["active_work_depth_hex"] = Value::String("gg".repeat(64));
     assert!(
-        parse_pon_chain_observation(&invalid_depth, 3, &format!("{}03", "00".repeat(63))).is_none()
+        parse_pon_chain_observation(
+            &invalid_depth,
+            /*min_confirmation_depth*/ 3,
+            &format!("{}03", "00".repeat(63))
+        )
+        .is_none()
     );
 
     let mut invalid = value.clone();
     invalid["result"]["confirmation_authority"] = Value::Bool(true);
-    assert!(parse_pon_chain_observation(&invalid, 3, &format!("{}03", "00".repeat(63))).is_none());
+    assert!(
+        parse_pon_chain_observation(
+            &invalid,
+            /*min_confirmation_depth*/ 3,
+            &format!("{}03", "00".repeat(63))
+        )
+        .is_none()
+    );
 
     let mut inconsistent = value;
     inconsistent["result"]["active_chain_member"] = Value::Bool(true);
     assert!(
-        parse_pon_chain_observation(&inconsistent, 3, &format!("{}03", "00".repeat(63))).is_none()
+        parse_pon_chain_observation(
+            &inconsistent,
+            /*min_confirmation_depth*/ 3,
+            &format!("{}03", "00".repeat(63))
+        )
+        .is_none()
     );
 }
 
@@ -141,8 +192,12 @@ fn pon_chain_observation_binding_requires_exact_durable_effect_and_payload() {
             "production_activation": false
         }
     });
-    let mut observation = parse_pon_chain_observation(&value, 3, &format!("{}03", "00".repeat(63)))
-        .expect("valid observation");
+    let mut observation = parse_pon_chain_observation(
+        &value,
+        /*min_confirmation_depth*/ 3,
+        &format!("{}03", "00".repeat(63)),
+    )
+    .expect("valid observation");
     let key = ProviderEffectKey::for_operation("provider/fixture-v1", "run-1", "step-1")
         .expect("provider key");
     let intent = ProviderEffectIntent::new(key, Sha256Digest::for_bytes(b"exact-durable-wire"));

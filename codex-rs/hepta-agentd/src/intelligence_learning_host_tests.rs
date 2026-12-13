@@ -163,7 +163,7 @@ fn learning(path: &Path, mode: WitnessMode, now: u64) -> TestResult<(LedgerWrite
         signature: [0; 64],
     };
     distribution.signature = root_key.sign(&distribution.signing_bytes()?).to_bytes();
-    let activated = activate_learning_trust(&root, distribution, None, now)?;
+    let activated = activate_learning_trust(&root, distribution, /*previous*/ None, now)?;
     let verifier = Arc::new(activated.verifier().clone());
     let create = |name: &str| {
         OpenOptions::new()
@@ -173,7 +173,7 @@ fn learning(path: &Path, mode: WitnessMode, now: u64) -> TestResult<(LedgerWrite
             .open(path.join(name))
     };
     let binding = digest("native-ledger-binding");
-    let ledger = DurableLedger::create(create("ledger")?, binding, 64)?;
+    let ledger = DurableLedger::create(create("ledger")?, binding, /*max_records*/ 64)?;
     let writable = LedgerWitnessStore::create(create("witness")?, binding)?;
     let witness = match mode {
         WitnessMode::Writable => writable,
@@ -420,7 +420,7 @@ fn unknown_physical_commit_is_not_classified_as_a_terminal_refusal() -> TestResu
     let intent = id("unknown-physical-append")?;
     let resolved = classify_append(
         &intent,
-        None,
+        /*historical*/ None,
         Err(ProductionLedgerError::Durable(
             DurableLedgerError::Indeterminate,
         )),
@@ -707,7 +707,11 @@ fn operational_ledger_failures_preserve_the_prepared_outbox() -> TestResult<()> 
             ProductionLedgerError::Ledger(error.clone()),
             ProductionLedgerError::Durable(DurableLedgerError::Semantic(error.clone())),
         ] {
-            let result = classify_append(&prepared.intent.intent_id, None, Err(failure));
+            let result = classify_append(
+                &prepared.intent.intent_id,
+                /*historical*/ None,
+                Err(failure),
+            );
             let Err(Error::Ledger(actual)) = result else {
                 return Err("operational failure became a terminal outbox result".into());
             };

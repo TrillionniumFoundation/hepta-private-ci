@@ -272,7 +272,7 @@ async fn real_chain_sealed_submit_reconcile_confirm_reorg() -> TestResult {
                 .is_none()
         );
         assert!(
-            host.current_chain_observation(&intent, None)
+            host.current_chain_observation(&intent, /*wire_payload*/ None)
                 .await
                 .is_none()
         );
