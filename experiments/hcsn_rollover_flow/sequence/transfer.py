@@ -19,6 +19,11 @@ def load():
         assert meta["source"] == control(Path(tmp)/"rep.py", ["replicate"])
     base = json.loads((D/"main.jsonl").read_text().splitlines()[0])
     assert meta["table"] == base["table"] and meta["data"][:2] == base["data"][:2]
+    audit = json.loads((D/"corpus.json").read_text())
+    assert list(audit["modules"]) == MODULES and audit["128"] == base["data"]
+    assert [r["digest"] for r in audit["modules"].values()] == meta["data"][2:]
+    assert all(not r["old_test_repeated"] and r["scored"] == r["digest"][0]//24*24
+               for r in audit["modules"].values())
     assert len(meta["data"][2:]) == len(MODULES) == 17
     assert all(n >= 24 for n,_ in meta["data"])
     assert not {a[1] for a in base["data"]}.intersection(a[1] for a in meta["data"][2:])

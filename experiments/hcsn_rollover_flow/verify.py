@@ -24,6 +24,7 @@ def run(*args, cwd=ROOT, capture=False):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--proof", action="store_true", help="recompute integer enclosures")
+    parser.add_argument("--depth", action="store_true", help="recompute the 1024-step experiment")
     parser.add_argument("--data", type=Path, help="R10 extracted input root")
     parser.add_argument("--runtime", type=Path, help="compiled hcsn_rollover example with --data")
     opt = parser.parse_args()
@@ -54,12 +55,20 @@ def main():
     run(*py, "-m", "robust.circuits")
     run(*py, "-m", "native.check")
     run(*py, "-m", "solve.verify")
-    for name in ("sequence.check","sequence.transfer","sequence.quote_check","directgate.check","write.lift"):
+    for name in ("sequence.check","sequence.transfer","sequence.quote_check","sequence.size_check",
+                 "smoothing.check","directgate.check","write.lift"):
         run(*py, "-m", name)
     assert json.loads(run(*py, "-m", "hx_noise.receiver", capture=True)) == json.loads(
         (ROOT/"hx_noise/receiver.json").read_text())
-    for package in ("joint", "sender", "sparse", "softgate"):
+    for package in ("joint", "sender", "sparse", "softgate", "panel"):
         run(*py, "-m", package+".check", *(["--inputs", str(opt.data.resolve())] if opt.data else []))
+    assert json.loads(run(*py, "-m", "depth.certificate", capture=True)) == json.loads(
+        (ROOT/"depth/certificate.json").read_text())
+    if opt.depth:
+        with tempfile.TemporaryDirectory() as temp:
+            run(*py, "-m", "depth.run", "--output", temp)
+            for f in ("summary.csv","quality.csv","tree.csv","gradient.csv","ablation.csv","certificate.json"):
+                assert (Path(temp)/f).read_bytes() == (ROOT/"depth"/f).read_bytes(), f
     if opt.proof:
         for module in ("validate", "edit", "response", "sensitivity", "relay"):
             payload = json.loads(run(*py, "-m", "moving."+module, capture=True))
@@ -83,6 +92,11 @@ def main():
             for f in (ROOT/"update").glob("*.csv"):
                 shutil.copy(f,out)
             run(*py,"-m","update.check",data,"--out",temp)
+            protect=out/"protect"
+            for module in ("study","refine"):
+                run(*py,"-m","preserve."+module,data,"--out",str(protect))
+            for f in ("actors.csv","paired.csv","refined.csv"):
+                assert (protect/f).read_bytes()==(ROOT/"preserve"/f).read_bytes(), f
             if opt.proof:
                 for name in ("*_lock.csv","alternate*.csv"):
                     for f in (ROOT/"solve").glob(name):

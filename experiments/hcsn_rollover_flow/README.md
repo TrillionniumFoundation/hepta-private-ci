@@ -1,8 +1,12 @@
 # Hepta Continuous Spiking Network
 
+**[完整研究报告](RESULTS.md) · [54 项问题与证据](audit/issues.csv)**
+
+新增的[内生边界传输](moving/TRANSPORT.md)和[监督写入](write/README.md)给出何时可从分类分数进入持续发放。工程结果包括 [GPU 比较](sequence/README.md)、[更换训练人群的音视频对照](panel/README.md)、[旧知识保持](preserve/README.md)和 [Rust 运行时回放](runtime/README.md)。下面保留最初的构造与早期对照。
+
 **研究结论。** 可以把 He–Xiong 的有限期限续债模型转成可微的神经元通道，构造静息和重复发放共存的二维系统，并且只用两次连续边界读数把状态传给下一层。对指定的受迫网络，全部仿射矩阵可以由目标轨迹直接求出。现有数据最支持把它作为流式编码器和可写入的短期状态模块，同时保留梯度微调与内容检索。通用多模态预训练、比 Transformer 更高的总体质量或能效、任意任务免 BP 均未得到验证。
 
-本目录从 [主线 03d4c780](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/03d4c78009b7bf05cb228671362ca09264eb29a2) 独立添加实验。沿用 R10 选定的双贴合合同，在独立解析实现上验证返回映射、可读时刻和局部反解，补充真实任务与反例。既有分支上已有 HCSN、双通道和直接写入工作，尚未建立整体构思的学术优先权。当前分支未改主程序、在线模型或 HIA 分支。
+本目录从 [主线 03d4c780](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/03d4c78009b7bf05cb228671362ca09264eb29a2) 独立添加实验。沿用 R10 选定的双贴合合同，在独立解析实现上验证返回映射、可读时刻和局部反解，补充真实任务与反例。既有分支上已有 HCSN、双通道和直接写入工作，尚未建立整体构思的学术优先权。当前分支增加了可选的 Rust 共享编码器和报价接收器。未修改默认路径、在线模型或 HIA 分支。
 
 ## 1　从论文到神经元
 
@@ -20,7 +24,7 @@ $$
 
 危险上升使 $R$ 增加，快变量进一步下行，慢变量 $h$ 随后抵消这股驱动。$K$ 控制回归静息的速度。撤掉输入后仅靠单个光滑自治标量无法往复振荡，增加慢状态使相平面产生周期轨道。股权和总债给出非线性系数，反馈、恢复时间与编码协议由神经模型指定。
 
-**层间传什么。** 若合同固定，只传常数边界没有信息。可直接传安全余量，或利用 $B(\lambda C,\lambda P)=\lambda B(C,P)$ 发送动态边界。受迫编码器固定参考资产值，传 $s=\log(B_0/B_t)=x-b$。独立记忆单元也可把 $x-b$ 编进另一个报价的对数倍率。两者在各自约定下可逆。除[共同负荷可约化特例](theory/DERIVATION.md)外，当前报价按当步输入重估，未来反馈的停止问题需要另行求解。
+**层间传什么。** 若合同固定，只传常数边界没有信息。可直接传安全余量，或利用 $B(\lambda C,\lambda P)=\lambda B(C,P)$ 发送动态边界。受迫编码器固定参考资产值，传 $s=\log(B_0/B_t)=x-b$。独立记忆单元也可把 $x-b$ 编进另一个报价的对数倍率。两者在各自约定下可逆。早期构造按当步输入重估。[共同负荷可约化特例](theory/DERIVATION.md)和[后续内生反馈](moving/README.md)则把特定未来负荷过程纳入求解。
 
 ## 2　发放、传播与反传
 
@@ -40,7 +44,7 @@ $$
 
 该连续函数使两档各自重新进入已证明的写入区间。单次采样会在外环通过静息余量时失去区分能力。间隔也重要，数值上间隔 30 的最坏相位 RMS 约 .00032，无法套用间隔 18 的界。训练宜在早期连续轨迹上读出，推理才选择状态保持或整数压缩。传统 SNN 同样可用代理梯度，特定事件模型还可对横穿时刻求导，参见 [EventProp](https://doi.org/10.1038/s41598-021-91786-z)。
 
-## 3　实验支持哪种架构
+## 3　早期实验与对照
 
 下表为相近参数和相同交叉熵训练预算的首达风险变换版 `hx_safe`，同一组五个种子。它与上文自治双贴合层共用定价思想，参数、风险通道和任务均有区别。
 
@@ -91,4 +95,14 @@ python -B verify.py --proof --data "$data"
 python -B -m flow.paired "$data" av "$out"
 python -B -m flow.paired "$data" har "$out"
 python -B -m robust.circuits "$data" "$out"
+```
+
+下列命令从本目录进入 Rust 工作区。回到本目录后，使用上面得到的绝对数据路径重算接收器、写入、千层干预和区间证明。千层对照按同平台逐字节复核，跨平台浮点差异见[说明](depth/README.md)。
+
+```bash
+cd ../../codex-rs
+just test -p codex-hepta-neuron
+cargo build --release --locked -p codex-hepta-neuron --example hcsn_rollover
+cd ../experiments/hcsn_rollover_flow
+python -B verify.py --proof --depth --data "$data" --runtime ../../codex-rs/target/release/examples/hcsn_rollover
 ```

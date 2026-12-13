@@ -33,9 +33,9 @@
 
 [PR 8336](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8336) 核对时尚未合入，头提交 `c405650b` 有 969 个变更文件。[原支线直接增益写入](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c405650b4e45fee90ad2198a35421283e91b792a/qualification/hcsn_continuous_flow_20261209/math/hx_direct_gain_edit/FINDINGS.zh-CN.md) 已对给定内部目标求控制器与反馈增益，本次补充从训练数据选择目标、反演受迫轨迹及评估下层重写。[该支线参数映射复核](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c405650b4e45fee90ad2198a35421283e91b792a/qualification/hcsn_continuous_flow_20261209/math/hx_admissible_map/POST_EXECUTION_REVIEW.md) 记录过特定参数实体化后边界重构偏差最高 7.910553%。本次固定双贴合工作点及 R22 核验未覆盖该支线所有极端参数。
 
-## 云端资源核对
+## 首轮云端资源核对
 
-经 HeptaRuntime 发现 Colab CPU 和 T4 在授权检查报告 `AUTH_KEYRING_LOCKED`。Kaggle CPU 和 T4 就绪检查通过，分别发送离线数字训练复验与 GPU 合成梯度／计时任务。两次均在提交阶段返回 `HTTP_ERROR`，原请求后续检查仍为 `RECONCILIATION_REQUIRED`，提交效果未知，无完成结果或释放回执。未重复提交。不能判断提供方是否接受或计费。本目录本轮训练、时间和误差数据均来自 Linux CPU，未将以前的 GPU 结果混入。
+经 HeptaRuntime 发现 Colab CPU 和 T4 在授权检查报告 `AUTH_KEYRING_LOCKED`。Kaggle CPU 和 T4 就绪检查通过，分别发送离线数字训练复验与 GPU 合成梯度／计时任务。两次均在提交阶段返回 `HTTP_ERROR`，原请求后续检查仍为 `RECONCILIATION_REQUIRED`，提交效果未知，无完成结果或释放回执。未重复提交。不能判断提供方是否接受或计费。上述首轮训练、时间和误差数据均来自 Linux CPU，未将以前的 GPU 结果混入。
 
 离线重建两份任务源的方式如下，路径从研究目录算起。这里的命令仅写出自包含脚本，不会提交任务。
 
@@ -55,3 +55,10 @@ CPU 与 T4 脚本的 SHA-256 分别为 `43a0383218d9078865c6acb602c411796ca0d931
 - [Cell 日志读回](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/534f50eaa43f7f1e07fc82e1e950e9d9b1e92a65/codex-rs/hepta-neuron/src/cell_journal_readback.rs)针对完成确认的日志。[Cell 拆分](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a843d9aeaee7b6d68fed1de3a5712939722ad317/codex-rs/hepta-neuron/src/cell_split.rs)只投影已提交检查点。两者都不能把离线编辑自动提升为运行中的新模型。新驱动采用冻结窗口和独立读出摘要，线上发布、路由与并发交接仍须另验。
 - [多模态输出分配](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/54d88766abcdf72399b77e1e2dcf93a24a2adacf/experiments/multimodal_output_portfolio/v8/runtime/README.md)用分时回执、声学观测和选择预算。它解决多路输出的资源选择，与此处的编码端事件预算可组合。目前实测为两个独立系统。
 - [WSP 离线研究](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/33e89be1a921a350d336634c3ab38904355d2500/qualification/wsp_gauge_replay_20261212/README.md)加入了检查点复验与时序迁移。这里把旧域变化、编辑次序及重放成本列为独立指标，避免从局部拟合推断线上收益。
+
+
+## 后续资源与计时口径
+
+第二轮从美东 12 月 13 日 00:00 左右开始。先通过 HeptaRuntime 评估 Colab 与 Kaggle，分别检查原申请。Colab 这次进入分配阶段，未观察到实际分配，内核提交计数为零。Kaggle 的 HTTP 错误仍要求对账。多次查询都没有获得可核验的完成或释放回执，未重复提交。资源状态及费用仍不能确认。[字节网络](../sequence/README.md)使用独立的 Linux RTX 4060 执行 CUDA 训练。其余表按目录注明 CPU 或数值证明环境。
+
+实际主动推导、编写实现、审查与试验的持续时间独立于 CPU/GPU 累计时间。没有按小时拆任务，没有挂一个定长计算充作持续研究。连续 20 小时这一要求仍未完成。已知未决条件和证据范围见[逐项记录](issues.csv)。
