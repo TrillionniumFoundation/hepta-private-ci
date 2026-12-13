@@ -383,3 +383,6 @@ async fn cursor_high_water_must_belong_to_the_same_original_owner() {
     .expect("original cursor retained");
     assert_eq!(retained, (1, 1, 2));
 }
+
+#[path = "admission_recovery_eol_tests.rs"]
+mod eol;

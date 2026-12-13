@@ -11,6 +11,8 @@ use crate::durable_v2::coordinator::CompactionCoordinatorErrorV2;
 use crate::durable_v2::durable::ClaimOperationClockV3;
 use crate::durable_v2::durable::validate_text_identity;
 use crate::durable_v2::durable::verify_publication_fence;
+use crate::durable_v2::mutation_journal;
+use crate::durable_v2::mutation_journal::OperationIdentityV4;
 use codex_hepta_types::Digest32;
 use sqlx::Row;
 use sqlx::SqliteConnection;
@@ -156,6 +158,33 @@ pub(super) async fn observe_operation_tx(
     if committed_at.is_some_and(|value| value < 0) {
         return Err(corrupt("operation commit timestamp is negative"));
     }
+    let request: Digest32 = row
+        .try_get::<&str, _>("request_digest")
+        .map_err(sql_error)?
+        .parse()
+        .map_err(|_| corrupt("invalid original request digest"))?;
+    let root: Digest32 = row
+        .try_get::<&str, _>("root_key_digest")
+        .map_err(sql_error)?
+        .parse()
+        .map_err(|_| corrupt("invalid original root digest"))?;
+    let manifest: Digest32 = row
+        .try_get::<&str, _>("manifest_digest")
+        .map_err(sql_error)?
+        .parse()
+        .map_err(|_| corrupt("invalid original manifest digest"))?;
+    mutation_journal::require_publication_record(
+        connection,
+        &OperationIdentityV4::publication(
+            owner.owner_id(),
+            idempotency_key,
+            checkpoint_digest,
+            request,
+        ),
+        root,
+        manifest,
+    )
+    .await?;
     if candidate.is_none() && checkpoint_candidate.is_none() {
         return Ok(
             if state == "reserved" && publication.is_none() && committed_at.is_none() {

@@ -12,6 +12,7 @@ mod durable;
 #[allow(unused_imports)]
 #[path = "fenced_coordinator_final.rs"]
 mod fenced_coordinator;
+mod mutation_journal;
 mod operational_error;
 mod publication;
 #[allow(clippy::too_many_arguments)]

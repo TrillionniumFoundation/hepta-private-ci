@@ -39,6 +39,8 @@ use crate::durable_v2::durable::DurableCompactionSelectionV1;
 use crate::durable_v2::durable::DurableCompactionStoreV1;
 use crate::durable_v2::durable::DurableCompactionTrustSetV1;
 use crate::durable_v2::durable::PublicationFenceV2;
+use crate::durable_v2::mutation_journal::MutationAttemptV4;
+use crate::durable_v2::mutation_journal::PublicationIdentityV4;
 use crate::durable_v2::source_use::CurrentSourceValidatedRecoveryErrorV1;
 use crate::durable_v2::source_use::RecoveryClockV1;
 
@@ -160,6 +162,7 @@ impl VerifiedCompactionSelectionV2 {
 // Private evidence for one immutable operation. This contains no payload and
 // cannot be used as a current-source admission or a publication capability.
 pub(super) struct HistoricalOperationIdentityV1 {
+    pub mutation_identity: PublicationIdentityV4,
     pub checkpoint_digest: Digest32,
     pub candidate_digest: Digest32,
     pub publication_digest: Digest32,
@@ -293,12 +296,14 @@ impl MemoryCheckpointCoordinatorV2 {
         publication: &VerifiedCompactionPublicationV1,
         retain_source_until_unix_seconds: u64,
         fence: PublicationFenceV2,
+        mutation: &MutationAttemptV4,
     ) -> Result<CompactionPublicationReceiptV2, CompactionCoordinatorErrorV2> {
         self.publish_verified_checkpoint_with_optional_clock(
             idempotency_key,
             publication,
             retain_source_until_unix_seconds,
             fence,
+            mutation,
             /*clock*/ None,
         )
         .await
@@ -310,6 +315,7 @@ impl MemoryCheckpointCoordinatorV2 {
         publication: &VerifiedCompactionPublicationV1,
         retain_source_until_unix_seconds: u64,
         fence: PublicationFenceV2,
+        mutation: &MutationAttemptV4,
         clock: &mut ClaimOperationClockV3<'_>,
     ) -> Result<CompactionPublicationReceiptV2, CompactionCoordinatorErrorV2> {
         self.publish_verified_checkpoint_with_optional_clock(
@@ -317,6 +323,7 @@ impl MemoryCheckpointCoordinatorV2 {
             publication,
             retain_source_until_unix_seconds,
             fence,
+            mutation,
             Some(clock),
         )
         .await
@@ -328,6 +335,7 @@ impl MemoryCheckpointCoordinatorV2 {
         publication: &VerifiedCompactionPublicationV1,
         retain_source_until_unix_seconds: u64,
         fence: PublicationFenceV2,
+        mutation: &MutationAttemptV4,
         mut clock: Option<&mut ClaimOperationClockV3<'_>>,
     ) -> Result<CompactionPublicationReceiptV2, CompactionCoordinatorErrorV2> {
         let now_unix_seconds = match clock.as_deref_mut() {
@@ -397,21 +405,37 @@ impl MemoryCheckpointCoordinatorV2 {
             retain_source_until_unix_seconds,
         )?;
 
+        let mutation_identity = PublicationIdentityV4::from_verified(
+            idempotency_key,
+            publication,
+            retain_source_until_unix_seconds,
+        )?;
         let started = Instant::now();
         let receipt = match clock {
             Some(clock) => {
                 self.store
-                    .publish_with_clock(&bundle, fence, clock, |now| {
-                        self.validate_publication(
-                            publication,
-                            retain_source_until_unix_seconds,
-                            now,
-                        )
-                        .map(|_| ())
-                    })
+                    .publish_with_clock(
+                        &bundle,
+                        fence,
+                        &mutation_identity,
+                        mutation,
+                        clock,
+                        |now| {
+                            self.validate_publication(
+                                publication,
+                                retain_source_until_unix_seconds,
+                                now,
+                            )
+                            .map(|_| ())
+                        },
+                    )
                     .await?
             }
-            None => self.store.publish(&bundle, fence).await?,
+            None => {
+                self.store
+                    .publish(&bundle, fence, &mutation_identity, mutation)
+                    .await?
+            }
         };
         let publish_latency_micros = saturating_micros(started.elapsed().as_micros());
         let payload_bytes = u64::try_from(publication.candidate().semantic_payload().payload.len())
@@ -594,7 +618,14 @@ impl MemoryCheckpointCoordinatorV2 {
                 "historical operation publication digest does not match its artifact",
             ));
         }
+        let mutation_identity = PublicationIdentityV4::from_verified(
+            idempotency_key,
+            &publication,
+            retain_source_until_unix_seconds,
+        )?;
+        mutation_identity.verify_observed(connection).await?;
         Ok(Some(HistoricalOperationIdentityV1 {
+            mutation_identity,
             checkpoint_digest: checkpoint.checkpoint_digest,
             candidate_digest: publication.candidate().candidate_digest(),
             publication_digest: bundle.publication_digest(),

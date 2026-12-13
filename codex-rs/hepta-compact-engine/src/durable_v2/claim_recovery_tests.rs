@@ -1090,6 +1090,14 @@ async fn original_v3_token_constraint_migrates_without_rewriting_claim_history()
     let before = original_token_scope_images(&pool).await;
     pool.close().await;
 
+    // This fixture is the lower durable store's original claim-table shape,
+    // not the full original mutation/recovery owner schema. Exercise that
+    // actual public migration before opening the upper mutation coordinator.
+    let store = DurableCompactionStoreV1::open(&url, owner.as_str())
+        .await
+        .expect("transactional original claim-table migration");
+    assert_eq!(original_token_scope_images(&store.pool).await, before);
+
     let coordinator = MemoryCheckpointCoordinatorV2::open(
         &url,
         owner.as_str(),
@@ -1102,9 +1110,6 @@ async fn original_v3_token_constraint_migrates_without_rewriting_claim_history()
     )
     .await
     .expect("transactional token-scope migration");
-    let store = DurableCompactionStoreV1::open(&url, owner.as_str())
-        .await
-        .expect("observe");
     assert_eq!(original_token_scope_images(&store.pool).await, before);
     let versioned: Vec<(String, i64)> = sqlx::query_as(
         "SELECT event_id, claim_protocol_version FROM compaction_outbox WHERE owner_id = ?",
