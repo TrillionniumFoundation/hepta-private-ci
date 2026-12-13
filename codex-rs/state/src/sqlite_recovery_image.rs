@@ -80,7 +80,7 @@ impl SqliteConfig {
                 if !bytes.is_empty() {
                     object
                         .descriptor
-                        .read_exact_at(&mut bytes, 0)
+                        .read_exact_at(&mut bytes, /*offset*/ 0)
                         .map_err(super::indeterminate)?;
                 }
                 object.verify_copied_bytes(&bytes)?;
@@ -93,12 +93,16 @@ impl SqliteConfig {
                 match object {
                     RetainedOptionalObject::Absent(_) => Ok(None),
                     RetainedOptionalObject::Present(object) => {
-                        retained_bytes(object, MAX_SIDECAR_BYTES, true).map(Some)
+                        retained_bytes(object, MAX_SIDECAR_BYTES, /*allow_empty*/ true).map(Some)
                     }
                 }
             }
 
-            let database = retained_bytes(&guard.inner.database, MAX_DATABASE_BYTES, false)?;
+            let database = retained_bytes(
+                &guard.inner.database,
+                MAX_DATABASE_BYTES,
+                /*allow_empty*/ false,
+            )?;
             let wal = optional_bytes(&guard.inner.sidecars[0])?;
             // sidecars[1] is SHM and is intentionally not copied.
             let journal = optional_bytes(&guard.inner.sidecars[2])?;
@@ -220,10 +224,13 @@ impl SqliteConfig {
                 .inner
                 .database
                 .descriptor
-                .read_exact_at(&mut bytes, 0)
+                .read_exact_at(&mut bytes, /*offset*/ 0)
                 .map_err(super::indeterminate)?;
             #[cfg(windows)]
-            guard.inner.database.read_exact_at(&mut bytes, 0)?;
+            guard
+                .inner
+                .database
+                .read_exact_at(&mut bytes, /*offset*/ 0)?;
             guard.inner.database.verify_copied_bytes(&bytes)?;
             guard.revalidate_for(self)?;
             if &bytes[..16] != b"SQLite format 3\0"
