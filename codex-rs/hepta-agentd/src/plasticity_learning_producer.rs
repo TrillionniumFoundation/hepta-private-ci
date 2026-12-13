@@ -1,9 +1,10 @@
 //! Internal lifetime holder for Agentd's governed plasticity runtime.
 //!
-//! Production keeps the bounded runtime handle alive with AgentdState. The
-//! submission interface is currently exercised only by qualification tests;
-//! an upstream production learning coordinator is still required. This holder
-//! owns no mutable writer, trust root, owner-evidence store or authority. The
+//! Production keeps the bounded runtime handle alive with AgentdState. Explicit
+//! self-iteration and ordinary parameter/topology qualification submissions use
+//! this same holder. The public runtime handle remains the production submission
+//! API; no current production caller submits through AgentdState. No automatic learning scheduler
+//! is installed here. This holder owns no writer, trust root or authority. The
 //! long-lived runtime owner still revalidates current frontiers and independent
 //! evidence before acknowledging the rollback-domain anchor commit.
 #[cfg(test)]
@@ -39,6 +40,30 @@ impl AgentdLearningPlasticityProducerV1 {
             #[cfg(not(test))]
             _keepalive: handle,
         }
+    }
+
+    #[cfg(test)]
+    pub(crate) async fn submit_self_iteration_parameter(
+        &self,
+        submission: crate::SelfIterationParameterSubmissionV1,
+        now: u64,
+        cancellation: tokio_util::sync::CancellationToken,
+    ) -> Result<crate::SelfIterationParameterReceiptV1, PlasticityRuntimeCallErrorV1> {
+        self.handle
+            .propose_self_iteration_parameter(submission, now, cancellation)
+            .await
+    }
+
+    #[cfg(test)]
+    pub(crate) async fn submit_self_iteration_topology(
+        &self,
+        submission: crate::SelfIterationTopologySubmissionV1,
+        now: u64,
+        cancellation: tokio_util::sync::CancellationToken,
+    ) -> Result<crate::SelfIterationTopologyReceiptV1, PlasticityRuntimeCallErrorV1> {
+        self.handle
+            .propose_self_iteration_topology(submission, now, cancellation)
+            .await
     }
 
     #[cfg(test)]

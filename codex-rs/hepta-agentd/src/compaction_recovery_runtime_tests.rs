@@ -177,7 +177,7 @@ async fn actual_agentd_runtime_advances_durable_pages_and_propagates_required_ow
     use super::compaction_recovery_test_support::REVOKED;
 
     let mut fixture = RuntimeFixture::new().await?;
-    fixture.seed_reserved_metadata(/*count*/ 513).await?;
+    fixture.seed_legacy_reserved_metadata(/*count*/ 513).await?;
     fixture
         .compaction
         .reconcile_startup_with_clock(fixture.clock.as_ref())

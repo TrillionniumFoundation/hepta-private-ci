@@ -16,6 +16,8 @@ workspace = true
 [features]
 default = []
 qualification-legacy-write = []
+# Read-only physical-byte observations for tests holding the original owners.
+qualification-state-observation = []
 qualification-ack-only-recovery = ["dep:codex-utils-path", "dep:rustix", "dep:same-file"]
 
 [dependencies]

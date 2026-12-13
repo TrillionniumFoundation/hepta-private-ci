@@ -20,6 +20,7 @@ use crate::durable_v2::CompactionPublicationReceiptV2;
 use crate::durable_v2::DurableCompactionError;
 use crate::durable_v2::MemoryCheckpointCoordinatorV2;
 use crate::durable_v2::VerifiedCompactionPublicationV1;
+use crate::durable_v2::mutation_journal::MutationAttemptV4;
 use crate::durable_v2::product_e2e_tests::ProductTrustFixture;
 use crate::durable_v2::product_e2e_tests::sealed_publication;
 use crate::operational_contract::MutationFenceContextV1;
@@ -86,7 +87,7 @@ impl QueryFixture {
             .expect("real verified publication")
     }
 
-    async fn reserve_without_artifact(&self) {
+    async fn reserve_without_artifact(&self) -> MutationAttemptV4 {
         // Stop at the real publish path's durable reservation boundary.
         // No table, trigger, state or signature is edited to make this fixture.
         let raw = &self.coordinator.inner.inner;
@@ -103,9 +104,16 @@ impl QueryFixture {
             fence.now_unix_seconds,
         )
         .expect("real mutation fence");
-        reserve_publication(&raw.metadata, &context, KEY, &self.publication, NOW + 500)
-            .await
-            .expect("real reserved admission");
+        reserve_publication(
+            &raw.metadata,
+            &context,
+            KEY,
+            &self.publication,
+            NOW + 500,
+            &raw.inner,
+        )
+        .await
+        .expect("real reserved admission")
     }
 
     async fn admission_commit_time(&self) -> Option<i64> {
@@ -207,7 +215,7 @@ async fn reserved_admission_is_not_a_committed_artifact() {
 #[tokio::test]
 async fn real_artifact_before_finalize_is_verified_without_rewriting_admission() {
     let fixture = QueryFixture::new().await;
-    fixture.reserve_without_artifact().await;
+    let mutation = fixture.reserve_without_artifact().await;
     let raw = &fixture.coordinator.inner.inner;
     // Execute the genuine artifact transaction, stopping before the next
     // admission-finalization transaction just as a response-loss boundary can.
@@ -218,6 +226,7 @@ async fn real_artifact_before_finalize_is_verified_without_rewriting_admission()
             &fixture.publication,
             NOW + 500,
             raw.publication_fence(NOW),
+            &mutation,
         )
         .await
         .expect("real atomic artifact publication");

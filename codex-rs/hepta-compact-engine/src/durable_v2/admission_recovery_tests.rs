@@ -10,9 +10,11 @@ use codex_hepta_contracts::AuthorityTrustError;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 use codex_state::SqliteConfig;
+use sqlx::Connection;
 use sqlx::SqlitePool;
 use tempfile::TempDir;
 
+use super::super::FENCE_SCHEMA;
 use super::super::reserve_publication;
 use crate::durable_v2::CompactionCoordinatorErrorV2;
 use crate::durable_v2::CompactionOperationStatusV1;
@@ -20,6 +22,8 @@ use crate::durable_v2::CompactionPublicationReceiptV2;
 use crate::durable_v2::DurableCompactionError;
 use crate::durable_v2::MemoryCheckpointCoordinatorV2;
 use crate::durable_v2::VerifiedCompactionPublicationV1;
+use crate::durable_v2::durable::DurableCompactionStoreV1;
+use crate::durable_v2::mutation_journal::MutationAttemptV4;
 use crate::durable_v2::product_e2e_tests::ProductTrustFixture;
 use crate::durable_v2::product_e2e_tests::sealed_publication;
 use crate::operational_contract::MutationFenceContextV1;
@@ -76,6 +80,124 @@ impl Fixture {
             clock: FixtureClock(AtomicU64::new(NOW * 1_000 + 500)),
         }
     }
+
+    async fn use_original_structural_negative(
+        &mut self,
+    ) -> (TempDir, MemoryCheckpointCoordinatorV2) {
+        let directory = TempDir::new().expect("separate original metadata fixture");
+        let url = format!(
+            "sqlite://{}",
+            directory.path().join("recovery.db").display()
+        );
+        let store = DurableCompactionStoreV1::open(&url, self.coordinator.owner_id())
+            .await
+            .expect("real lower FULL store without mutation journal");
+        let fixture_pool = SqliteConfig::open_durable_evidence_url(&url)
+            .await
+            .expect("separate FULL fixture pool on the lower owner database");
+        let mut connection = fixture_pool.acquire().await.expect("one legacy connection");
+        let mut transaction = connection
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .expect("atomic original metadata image");
+        sqlx::raw_sql(FENCE_SCHEMA)
+            .execute(&mut *transaction)
+            .await
+            .expect("unchanged original owner metadata schema");
+        sqlx::query("ATTACH DATABASE ? AS signed_source")
+            .bind(format!(
+                "file:{}?mode=ro",
+                self.directory.path().join("recovery.db").display()
+            ))
+            .execute(&mut *transaction)
+            .await
+            .expect("read-only actual signed owner and reservation");
+        sqlx::raw_sql(
+            "INSERT INTO compaction_owner_fence_v2 SELECT * FROM signed_source.compaction_owner_fence_v2;
+             INSERT INTO compaction_manifest_log_v2 SELECT * FROM signed_source.compaction_manifest_log_v2;
+             INSERT INTO active_compaction_manifest_v2 SELECT * FROM signed_source.active_compaction_manifest_v2;
+             INSERT INTO compaction_nonce_reservations_v2 SELECT * FROM signed_source.compaction_nonce_reservations_v2;
+             INSERT INTO compaction_publication_admissions_v2 SELECT * FROM signed_source.compaction_publication_admissions_v2;",
+        )
+        .execute(&mut *transaction)
+        .await
+        .expect("all original signed authority and reservation columns");
+        let copied: Vec<String> = sqlx::query_scalar(
+            "SELECT json_array(owner_id, idempotency_key, request_digest, archive_digest,
+                    checkpoint_digest, root_key_digest, manifest_digest, publication_digest,
+                    state, retain_source_until_unix_seconds, reserved_at_unix_seconds,
+                    committed_at_unix_seconds, released_at_unix_seconds)
+             FROM compaction_publication_admissions_v2 ORDER BY owner_id, idempotency_key",
+        )
+        .fetch_all(&mut *transaction)
+        .await
+        .expect("all thirteen copied admission columns");
+        assert_eq!(copied, full_admission_image(self.pool()).await);
+        // Only the original database receives this deliberately incomplete
+        // metadata image. No live mutation guard is dropped or bypassed.
+        sqlx::query(
+            "UPDATE compaction_publication_admissions_v2
+             SET state = 'committed', publication_digest = ?, committed_at_unix_seconds = ?
+             WHERE owner_id = ? AND idempotency_key = 'damaged:commit'",
+        )
+        .bind(Digest32::of_bytes(b"missing persisted publication").to_string())
+        .bind(i64::try_from(NOW).expect("time"))
+        .bind(self.coordinator.owner_id())
+        .execute(&mut *transaction)
+        .await
+        .expect("ordinary damaged original metadata image");
+        let journals: i64 = sqlx::query_scalar(
+            "SELECT COUNT(*) FROM sqlite_schema WHERE name GLOB 'compaction_mutation_*'
+             OR name GLOB 'compaction_publication_mutation*'",
+        )
+        .fetch_one(&mut *transaction)
+        .await
+        .expect("pre-journal original schema");
+        assert_eq!(journals, 0);
+        transaction.commit().await.expect("persist original image");
+        sqlx::query("DETACH DATABASE signed_source")
+            .execute(&mut *connection)
+            .await
+            .expect("detach genuine source");
+        drop(connection);
+        let before = full_admission_image(&fixture_pool).await;
+        let coordinator = MemoryCheckpointCoordinatorV2::open(
+            &url,
+            self.coordinator.owner_id(),
+            self.trust.root.verifying_key().to_bytes(),
+            &self.trust.manifest_bytes,
+            "lease:admission-recovery",
+            /*lease_epoch*/ 1,
+            LEASE_EXPIRES,
+            NOW,
+        )
+        .await
+        .expect("actual product opener classifies legacy metadata");
+        assert_eq!(
+            full_admission_image(&coordinator.inner.inner.metadata).await,
+            before
+        );
+        let classification: (i64, String, i64) = sqlx::query_as(
+            "SELECT origin_version, management, legacy_terminal_at_unix_seconds
+             FROM compaction_mutation_keys_v4
+             WHERE owner_id = ? AND operation_id = 'damaged:commit'",
+        )
+        .bind(coordinator.owner_id())
+        .fetch_one(&fixture_pool)
+        .await
+        .expect("explicit legacy classification is not artifact authority");
+        assert_eq!(
+            classification,
+            (2, "legacy".to_owned(), i64::try_from(NOW).expect("time"))
+        );
+        fixture_pool.close().await;
+        drop(store);
+        (
+            std::mem::replace(&mut self.directory, directory),
+            std::mem::replace(&mut self.coordinator, coordinator),
+        )
+    }
+
     fn pool(&self) -> &SqlitePool {
         &self.coordinator.inner.inner.metadata
     }
@@ -90,7 +212,11 @@ impl Fixture {
             tag,
         )
     }
-    async fn reserve(&self, key: &str, publication: &VerifiedCompactionPublicationV1) {
+    async fn reserve(
+        &self,
+        key: &str,
+        publication: &VerifiedCompactionPublicationV1,
+    ) -> MutationAttemptV4 {
         let raw = &self.coordinator.inner.inner;
         raw.inner
             .validate_publication(publication, NOW + 500, NOW)
@@ -105,19 +231,32 @@ impl Fixture {
             fence.now_unix_seconds,
         )
         .expect("original fence");
-        reserve_publication(&raw.metadata, &context, key, publication, NOW + 500)
-            .await
-            .expect("actual original reservation");
+        reserve_publication(
+            &raw.metadata,
+            &context,
+            key,
+            publication,
+            NOW + 500,
+            &raw.inner,
+        )
+        .await
+        .expect("actual original reservation")
     }
     async fn artifact(
         &self,
         key: &str,
         publication: &VerifiedCompactionPublicationV1,
     ) -> CompactionPublicationReceiptV2 {
-        self.reserve(key, publication).await;
+        let mutation = self.reserve(key, publication).await;
         let raw = &self.coordinator.inner.inner;
         raw.inner
-            .publish_verified_checkpoint(key, publication, NOW + 500, raw.publication_fence(NOW))
+            .publish_verified_checkpoint(
+                key,
+                publication,
+                NOW + 500,
+                raw.publication_fence(NOW),
+                &mutation,
+            )
             .await
             .expect("actual artifact before admission finalization")
     }
@@ -190,6 +329,19 @@ impl Fixture {
         .await
         .expect("reopen durable owner")
     }
+}
+
+async fn full_admission_image(pool: &SqlitePool) -> Vec<String> {
+    sqlx::query_scalar(
+        "SELECT json_array(owner_id, idempotency_key, request_digest, archive_digest,
+                checkpoint_digest, root_key_digest, manifest_digest, publication_digest,
+                state, retain_source_until_unix_seconds, reserved_at_unix_seconds,
+                committed_at_unix_seconds, released_at_unix_seconds)
+         FROM compaction_publication_admissions_v2 ORDER BY owner_id, idempotency_key",
+    )
+    .fetch_all(pool)
+    .await
+    .expect("all thirteen original admission columns")
 }
 
 #[tokio::test]
@@ -374,22 +526,12 @@ async fn reopen_continues_cursor_and_preserves_known_historical_commit_time() {
 
 #[tokio::test]
 async fn fresh_structural_negative_is_durably_quarantined_once() {
-    let fixture = Fixture::new().await;
+    let mut fixture = Fixture::new().await;
     let publication = fixture.publication("damaged:commit");
     fixture.reserve("damaged:commit", &publication).await;
-    // An incomplete persisted metadata image is not a valid artifact. Recovery
-    // must record a durable hold rather than manufacture publication authority.
-    sqlx::query(
-        "UPDATE compaction_publication_admissions_v2
-         SET state = 'committed', publication_digest = ?, committed_at_unix_seconds = ?
-         WHERE owner_id = ? AND idempotency_key = 'damaged:commit'",
-    )
-    .bind(Digest32::of_bytes(b"missing persisted publication").to_string())
-    .bind(i64::try_from(NOW).expect("time"))
-    .bind(fixture.coordinator.owner_id())
-    .execute(fixture.pool())
-    .await
-    .expect("ordinary damaged metadata image");
+    // Retain the genuine signed source owner and its directory for the full
+    // test while the separate old database goes through the real migration.
+    let _source_owner = fixture.use_original_structural_negative().await;
     let first = fixture
         .coordinator
         .reconcile_admissions_bounded(/*limit*/ 1, &fixture.clock)

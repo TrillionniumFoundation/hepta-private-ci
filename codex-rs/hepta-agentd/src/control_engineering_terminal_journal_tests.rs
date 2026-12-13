@@ -330,7 +330,7 @@ fn append_file_capacity_rejects_without_writing_or_advancing_then_reopens() -> T
         /*writer_fence*/ 29,
         /*maximum_records*/ 4,
     )?;
-    let initial_bytes = std::fs::read(fixture.path())?;
+    let initial_bytes = journal.test_bytes_preserving_cursor()?;
     let first_input = terminal("proposal:file-capacity:first", b"first")?;
     let mut encoded = first_input.clone();
     encoded.sequence = 1;
@@ -341,7 +341,7 @@ fn append_file_capacity_rejects_without_writing_or_advancing_then_reopens() -> T
         journal.append_with_file_capacity(first_input.clone(), exact_capacity - 1),
         Err(DurableIterationJournalErrorV1::Capacity)
     );
-    assert_eq!(std::fs::read(fixture.path())?, initial_bytes);
+    assert_eq!(journal.test_bytes_preserving_cursor()?, initial_bytes);
     assert_eq!(journal.record_count(), 0);
     assert!(journal.frame_digests.is_empty());
     assert!(!journal.poisoned);
@@ -349,12 +349,12 @@ fn append_file_capacity_rejects_without_writing_or_advancing_then_reopens() -> T
 
     let first = journal.append_with_file_capacity(first_input.clone(), exact_capacity)?;
     assert_eq!(first.sequence, 1);
-    assert_eq!(std::fs::metadata(fixture.path())?.len(), exact_capacity);
+    assert_eq!(journal.file.metadata()?.len(), exact_capacity);
     assert_eq!(
         journal.append_with_file_capacity(first_input.clone(), exact_capacity)?,
         first
     );
-    let durable_bytes = std::fs::read(fixture.path())?;
+    let durable_bytes = journal.test_bytes_preserving_cursor()?;
     let identities = journal.by_identity.clone();
     let frames = journal.frame_digests.clone();
     let second_input = terminal("proposal:file-capacity:second", b"second")?;
@@ -362,7 +362,7 @@ fn append_file_capacity_rejects_without_writing_or_advancing_then_reopens() -> T
         journal.append_with_file_capacity(second_input.clone(), exact_capacity),
         Err(DurableIterationJournalErrorV1::Capacity)
     );
-    assert_eq!(std::fs::read(fixture.path())?, durable_bytes);
+    assert_eq!(journal.test_bytes_preserving_cursor()?, durable_bytes);
     assert_eq!(journal.by_identity, identities);
     assert_eq!(journal.frame_digests, frames);
     assert!(!journal.poisoned);
@@ -394,7 +394,7 @@ fn append_file_capacity_rejection_keeps_later_write_failure_indeterminate() -> T
     )?;
     let first_input = terminal("proposal:capacity-io:first", b"first")?;
     let first = journal.append(first_input.clone())?;
-    let bytes = std::fs::read(fixture.path())?;
+    let bytes = journal.test_bytes_preserving_cursor()?;
     let next = terminal("proposal:capacity-io:next", b"next")?;
     assert_eq!(
         journal.append_with_file_capacity(next.clone(), u64::try_from(bytes.len())?),
@@ -416,6 +416,6 @@ fn append_file_capacity_rejection_keeps_later_write_failure_indeterminate() -> T
         journal.lookup(&first_input),
         Err(DurableIterationJournalErrorV1::Poisoned)
     ));
-    assert_eq!(std::fs::read(fixture.path())?, bytes);
+    assert_eq!(journal.test_bytes_preserving_cursor()?, bytes);
     Ok(())
 }

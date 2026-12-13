@@ -61,6 +61,7 @@ pub enum PlasticityRuntimeCallErrorV1 {
     Lifecycle(AgentdError),
     Parameter(AgentdPlasticityHostErrorV1),
     Topology(AgentdTopologyHostErrorV1),
+    SelfIteration(SelfIterationRuntimeErrorV1),
 }
 impl fmt::Display for PlasticityRuntimeCallErrorV1 {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -77,6 +78,12 @@ pub use limits::PlasticityRuntimeMetricsV1;
 
 #[path = "plasticity_runtime_owner.rs"]
 mod owner;
+
+#[path = "plasticity_runtime_iteration.rs"]
+mod iteration;
+use iteration::RuntimeOperationV1;
+use iteration::RuntimeRecheckV1;
+pub use iteration::SelfIterationRuntimeErrorV1;
 
 struct RuntimeBudgetPermitsV1 {
     _bytes: OwnedSemaphorePermit,
@@ -130,38 +137,82 @@ struct RuntimeExecutionLifetimeV1 {
     _process_writer_lock: Option<Arc<std::fs::File>>,
 }
 
-struct ParameterCommandV1 {
-    request: Box<ParameterPlasticityProductRequestV1>,
+struct ParameterCommandV1<R: RuntimeOperationV1 = ParameterPlasticityProductRequestV1> {
+    request: Box<R>,
     now: u64,
     deadline_unix_seconds: u64,
     deadline: Instant,
     enqueued_at: Instant,
     _permits: RuntimeBudgetPermitsV1,
-    response:
-        oneshot::Sender<Result<ParameterPlasticityProductReceiptV1, PlasticityRuntimeCallErrorV1>>,
+    response: oneshot::Sender<Result<R::Receipt, PlasticityRuntimeCallErrorV1>>,
 }
 
-struct TopologyCommandV1 {
-    request: Box<TopologyPlasticityProductRequestV1>,
+struct TopologyCommandV1<R: RuntimeOperationV1 = TopologyPlasticityProductRequestV1> {
+    request: Box<R>,
     now: u64,
     deadline_unix_seconds: u64,
     deadline: Instant,
     enqueued_at: Instant,
     _permits: RuntimeBudgetPermitsV1,
-    response:
-        oneshot::Sender<Result<TopologyPlasticityProductReceiptV1, PlasticityRuntimeCallErrorV1>>,
+    response: oneshot::Sender<Result<R::Receipt, PlasticityRuntimeCallErrorV1>>,
 }
 
 enum PlasticityRuntimeCommandV1 {
     Parameter(ParameterCommandV1),
     Topology(TopologyCommandV1),
+    SelfIterationParameter(ParameterCommandV1<crate::SelfIterationParameterSubmissionV1>),
+    SelfIterationTopology(TopologyCommandV1<crate::SelfIterationTopologySubmissionV1>),
+}
+
+enum ParameterQueueCommandV1 {
+    Product(ParameterCommandV1),
+    SelfIteration(ParameterCommandV1<crate::SelfIterationParameterSubmissionV1>),
+}
+
+impl From<ParameterCommandV1> for ParameterQueueCommandV1 {
+    fn from(command: ParameterCommandV1) -> Self {
+        Self::Product(command)
+    }
+}
+
+impl ParameterQueueCommandV1 {
+    fn into_runtime_command(self) -> PlasticityRuntimeCommandV1 {
+        match self {
+            Self::Product(command) => PlasticityRuntimeCommandV1::Parameter(command),
+            Self::SelfIteration(command) => {
+                PlasticityRuntimeCommandV1::SelfIterationParameter(command)
+            }
+        }
+    }
+}
+
+enum TopologyQueueCommandV1 {
+    Product(TopologyCommandV1),
+    SelfIteration(TopologyCommandV1<crate::SelfIterationTopologySubmissionV1>),
+}
+
+impl From<TopologyCommandV1> for TopologyQueueCommandV1 {
+    fn from(command: TopologyCommandV1) -> Self {
+        Self::Product(command)
+    }
+}
+
+impl TopologyQueueCommandV1 {
+    fn into_runtime_command(self) -> PlasticityRuntimeCommandV1 {
+        match self {
+            Self::Product(command) => PlasticityRuntimeCommandV1::Topology(command),
+            Self::SelfIteration(command) => {
+                PlasticityRuntimeCommandV1::SelfIterationTopology(command)
+            }
+        }
+    }
 }
 
 /// Bounded product handle. The handle contains no writer, store or trust root.
 #[derive(Clone)]
 pub struct PlasticityRuntimeHandleV1 {
-    parameter_sender: mpsc::Sender<ParameterCommandV1>,
-    topology_sender: mpsc::Sender<TopologyCommandV1>,
+    parameter_sender: mpsc::Sender<ParameterQueueCommandV1>,
+    topology_sender: mpsc::Sender<TopologyQueueCommandV1>,
     byte_budget: Arc<Semaphore>,
     work_budget: Arc<Semaphore>,
     limits: PlasticityRuntimeLimitsV1,
@@ -199,7 +250,7 @@ impl PlasticityRuntimeHandleV1 {
             _permits: permits,
             response,
         };
-        timeout_at(deadline, self.parameter_sender.send(command))
+        timeout_at(deadline, self.parameter_sender.send(command.into()))
             .await
             .map_err(|_| {
                 self.metrics
@@ -246,7 +297,7 @@ impl PlasticityRuntimeHandleV1 {
             _permits: permits,
             response,
         };
-        timeout_at(deadline, self.topology_sender.send(command))
+        timeout_at(deadline, self.topology_sender.send(command.into()))
             .await
             .map_err(|_| {
                 self.metrics
@@ -336,6 +387,7 @@ pub struct PlasticityRuntimeBootstrapV1 {
     parameter_anchor_store: AgentdPlasticityAnchorStoreV1,
     topology_writer: AgentdTopologyWriterV1,
     topology_anchor_store: AgentdTopologyAnchorStoreV1,
+    iteration_journal: Option<crate::DurableIterationTerminalJournalV1>,
 }
 
 impl PlasticityRuntimeBootstrapV1 {
@@ -368,7 +420,28 @@ impl PlasticityRuntimeBootstrapV1 {
             parameter_anchor_store,
             topology_writer,
             topology_anchor_store,
+            iteration_journal: None,
         })
+    }
+
+    /// Opt in with an already opened and locked terminal journal. The embedding
+    /// supplies the exact persisted context; this does not create a file, infer a
+    /// fence from a spawn generation, migrate a format, or recover an ACK.
+    pub fn with_iteration_journal(
+        mut self,
+        journal: crate::DurableIterationTerminalJournalV1,
+        expected_scope: codex_hepta_types::Digest32,
+        expected_writer_fence: u64,
+    ) -> Result<Self, AgentdError> {
+        if journal.scope_digest() != expected_scope
+            || journal.writer_fence() != expected_writer_fence
+        {
+            return Err(AgentdError::Invalid(
+                "plasticity terminal journal context mismatch".into(),
+            ));
+        }
+        self.iteration_journal = Some(journal);
+        Ok(self)
     }
 
     pub fn with_runtime_limits(
@@ -394,6 +467,7 @@ impl PlasticityRuntimeBootstrapV1 {
                 parameter_anchor_store: self.parameter_anchor_store,
                 topology_writer: self.topology_writer,
                 topology_anchor_store: self.topology_anchor_store,
+                iteration_journal: self.iteration_journal,
             },
         )
     }
@@ -409,12 +483,13 @@ struct PlasticityRuntimeStoresV1 {
     parameter_anchor_store: AgentdPlasticityAnchorStoreV1,
     topology_writer: AgentdTopologyWriterV1,
     topology_anchor_store: AgentdTopologyAnchorStoreV1,
+    iteration_journal: Option<crate::DurableIterationTerminalJournalV1>,
 }
 
 /// Exact mutable owner retained for the lifetime of one Agentd generation.
 pub struct PlasticityRuntimeOwnerV1 {
-    parameter_receiver: mpsc::Receiver<ParameterCommandV1>,
-    topology_receiver: mpsc::Receiver<TopologyCommandV1>,
+    parameter_receiver: mpsc::Receiver<ParameterQueueCommandV1>,
+    topology_receiver: mpsc::Receiver<TopologyQueueCommandV1>,
     stores: Arc<Mutex<PlasticityRuntimeStoresV1>>,
     metrics: Arc<PlasticityRuntimeMetricsInnerV1>,
     prefer_parameter: bool,
@@ -450,6 +525,7 @@ pub fn plasticity_runtime_channel_v1(
             parameter_anchor_store,
             topology_writer,
             topology_anchor_store,
+            iteration_journal: None,
         },
     )
 }

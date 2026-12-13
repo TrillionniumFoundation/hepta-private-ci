@@ -182,7 +182,19 @@ impl Fixture {
     }
 
     fn journal_bytes(&self) -> Result<Vec<u8>> {
-        Ok(std::fs::read(self.root.path().join("outbox"))?)
+        let recording = self
+            .host()?
+            .product
+            .as_ref()
+            .and_then(|product| product.recording.as_ref())
+            .ok_or_else(|| anyhow::anyhow!("policy recording must be present"))?;
+        Ok(recording.outbox_bytes_for_test()?)
+    }
+
+    fn learning_bytes(&self) -> Result<(Vec<u8>, Vec<u8>)> {
+        Ok(self.learning.with_writer(
+            codex_hepta_learning_ledger::LedgerWriter::durable_file_bytes_for_qualification,
+        )??)
     }
 
     fn rows(&self) -> Result<Vec<serde_json::Value>> {
@@ -342,7 +354,7 @@ fn configured_policy_records_original_payload_and_replays_one_durable_decision()
 fn policy_qualification_expiry_is_checked_after_waiting_for_the_same_writer() -> Result<()> {
     let fixture = Fixture::new(WitnessMode::Writable)?;
     let clock = AtomicU64::new(NOW);
-    let before = std::fs::read(fixture.root.path().join("ledger"))?;
+    let before = fixture.learning_bytes()?.0;
     let result = std::thread::scope(|scope| -> Result<_> {
         let guard = fixture
             .learning
@@ -383,7 +395,7 @@ fn policy_qualification_expiry_is_checked_after_waiting_for_the_same_writer() ->
             .ok_or_else(|| anyhow::anyhow!("prepared row"))?["state"],
         serde_json::json!("prepared")
     );
-    assert_eq!(std::fs::read(fixture.root.path().join("ledger"))?, before);
+    assert_eq!(fixture.learning_bytes()?.0, before);
     Ok(())
 }
 
@@ -499,8 +511,8 @@ fn real_committed_unwitnessed_policy_stays_known_after_admission_expiry() -> Res
         anyhow::bail!("actual ledger receipt is required without a witness acknowledgement");
     };
     let bytes = fixture.journal_bytes()?;
-    let ledger_bytes = std::fs::read(fixture.root.path().join("ledger"))?;
-    let witness_bytes = std::fs::read(fixture.root.path().join("witness"))?;
+    let ledger_bytes = fixture.learning_bytes()?.0;
+    let witness_bytes = fixture.learning_bytes()?.1;
     let poisoned = fixture
         .commit(/*now*/ 200)
         .err()
@@ -520,14 +532,8 @@ fn real_committed_unwitnessed_policy_stays_known_after_admission_expiry() -> Res
             .ok_or_else(|| anyhow::anyhow!("known state"))?["state"],
         serde_json::json!("committed_unacknowledged")
     );
-    assert_eq!(
-        std::fs::read(fixture.root.path().join("ledger"))?,
-        ledger_bytes
-    );
-    assert_eq!(
-        std::fs::read(fixture.root.path().join("witness"))?,
-        witness_bytes
-    );
+    assert_eq!(fixture.learning_bytes()?.0, ledger_bytes);
+    assert_eq!(fixture.learning_bytes()?.1, witness_bytes);
 
     // Reopen the actual owned files without claiming the failed witness append
     // was acknowledged. The normal writer verifies the one-record witness lag.
@@ -557,14 +563,8 @@ fn real_committed_unwitnessed_policy_stays_known_after_admission_expiry() -> Res
     assert_eq!(history.append.sequence, committed.sequence);
     assert_eq!(history.witness.anchor.sequence, 0);
     assert_eq!(fixture.journal_bytes()?, bytes);
-    assert_eq!(
-        std::fs::read(fixture.root.path().join("ledger"))?,
-        ledger_bytes
-    );
-    assert_eq!(
-        std::fs::read(fixture.root.path().join("witness"))?,
-        witness_bytes
-    );
+    assert_eq!(fixture.learning_bytes()?.0, ledger_bytes);
+    assert_eq!(fixture.learning_bytes()?.1, witness_bytes);
     let observed = fixture.host()?.observe_learning_recording()?;
     assert_eq!(observed.indeterminate, 1);
     assert_eq!(observed.acknowledged, 0);
@@ -716,8 +716,8 @@ fn generator_signature_for_unbound_snapshot_is_rejected_without_rewriting_it() -
     let mut fixture = Fixture::new_for_snapshot(WitnessMode::Writable, bound)?;
     fixture.evidence = old.evidence;
     let original_signature = fixture.evidence.signature;
-    let ledger_before = std::fs::read(fixture.root.path().join("ledger"))?;
-    let witness_before = std::fs::read(fixture.root.path().join("witness"))?;
+    let ledger_before = fixture.learning_bytes()?.0;
+    let witness_before = fixture.learning_bytes()?.1;
     assert!(matches!(
         fixture.commit(NOW),
         Err(AgentdIntuitionPolicyError::Learning(
@@ -725,14 +725,8 @@ fn generator_signature_for_unbound_snapshot_is_rejected_without_rewriting_it() -
         ))
     ));
     assert_eq!(fixture.evidence.signature, original_signature);
-    assert_eq!(
-        std::fs::read(fixture.root.path().join("ledger"))?,
-        ledger_before
-    );
-    assert_eq!(
-        std::fs::read(fixture.root.path().join("witness"))?,
-        witness_before
-    );
+    assert_eq!(fixture.learning_bytes()?.0, ledger_before);
+    assert_eq!(fixture.learning_bytes()?.1, witness_before);
     assert_eq!(
         fixture
             .learning

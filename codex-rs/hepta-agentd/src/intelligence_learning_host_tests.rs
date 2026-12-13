@@ -455,7 +455,7 @@ fn committed_unacknowledged_fact_survives_a_poisoned_witness_and_expiry() -> Tes
     );
     assert_eq!(fixture.record_count()?, 1);
     assert_eq!(fixture.host.backlog()?, 1);
-    let bytes = std::fs::read(fixture.root.path().join("outbox"))?;
+    let bytes = fixture.host.outbox_bytes_for_test()?;
     let future = fixture.signing.now + 90_000;
     assert!(matches!(
         fixture.host.reconcile_with_clock(|| Ok(future)),
@@ -463,7 +463,7 @@ fn committed_unacknowledged_fact_survives_a_poisoned_witness_and_expiry() -> Tes
             DurableLedgerError::Poisoned
         )))
     ));
-    assert_eq!(std::fs::read(fixture.root.path().join("outbox"))?, bytes);
+    assert_eq!(fixture.host.outbox_bytes_for_test()?, bytes);
     assert_eq!(
         fixture
             .host
@@ -526,7 +526,7 @@ fn known_commit_without_matching_recovered_history_is_not_rejected_or_reappended
             .record(&intent_id),
         Some(original)
     );
-    assert_eq!(std::fs::read(path)?, before);
+    assert_eq!(host.outbox_bytes_for_test()?, before);
     assert_eq!(recovered_without_original_history.record_count()?, 0);
     Ok(())
 }
@@ -543,10 +543,12 @@ fn post_commit_outbox_io_failure_retains_the_actual_ack_and_fences_retry() -> Te
         .map_err(|_| "outbox mutex poisoned")?
         .prepare(intent)?;
     // A controlled backing-file lifecycle fault after Prepared, before ledger commit.
-    OpenOptions::new()
-        .write(true)
-        .open(fixture.root.path().join("outbox"))?
-        .set_len(/*size*/ 0)?;
+    fixture
+        .host
+        .outbox
+        .lock()
+        .map_err(|_| "outbox mutex poisoned")?
+        .truncate_for_test()?;
     let error = fixture.host.append_decision(request);
     let Err(Error::RecoveryRequired {
         receipt,
@@ -563,7 +565,7 @@ fn post_commit_outbox_io_failure_retains_the_actual_ack_and_fences_retry() -> Te
         Err(Error::Outbox(OutboxError::WriterFenced))
     ));
     assert_eq!(fixture.record_count()?, 1);
-    assert!(std::fs::read(fixture.root.path().join("outbox"))?.is_empty());
+    assert!(fixture.host.outbox_bytes_for_test()?.is_empty());
     Ok(())
 }
 
@@ -662,7 +664,7 @@ fn unknown_physical_commit_is_preserved_after_expired_admission() -> TestResult<
             digest("original-unknown-append-result"),
         )?
     };
-    let before = std::fs::read(fixture.root.path().join("outbox"))?;
+    let before = fixture.host.outbox_bytes_for_test()?;
     let future = fixture.signing.now + 90_000;
     let summary = fixture.host.reconcile_with_clock(|| Ok(future))?;
     assert_eq!(summary.indeterminate, 1);
@@ -678,7 +680,7 @@ fn unknown_physical_commit_is_preserved_after_expired_admission() -> TestResult<
             .record(&stored.intent.intent_id),
         Some(stored),
     );
-    assert_eq!(std::fs::read(fixture.root.path().join("outbox"))?, before);
+    assert_eq!(fixture.host.outbox_bytes_for_test()?, before);
     assert_eq!(fixture.record_count()?, 0);
     Ok(())
 }
@@ -694,7 +696,7 @@ fn operational_ledger_failures_preserve_the_prepared_outbox() -> TestResult<()> 
         .lock()
         .map_err(|_| "outbox mutex poisoned")?
         .prepare(intent)?;
-    let before = std::fs::read(fixture.root.path().join("outbox"))?;
+    let before = fixture.host.outbox_bytes_for_test()?;
     for error in [
         LedgerError::InternalInvariant,
         LedgerError::RecordLimitExceeded,
@@ -732,7 +734,7 @@ fn operational_ledger_failures_preserve_the_prepared_outbox() -> TestResult<()> 
             .record(&prepared.intent.intent_id),
         Some(prepared),
     );
-    assert_eq!(std::fs::read(fixture.root.path().join("outbox"))?, before);
+    assert_eq!(fixture.host.outbox_bytes_for_test()?, before);
     assert_eq!(fixture.record_count()?, 0);
     assert_eq!(fixture.host.backlog()?, 1);
     Ok(())

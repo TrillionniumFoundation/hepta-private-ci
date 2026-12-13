@@ -248,6 +248,44 @@ impl AgentdState {
             .map_err(|_| AgentdError::Protocol("plasticity runtime already attached".to_string()))
     }
 
+    /// Qualification-only Agentd-owned self-iteration entry. The owner revalidates
+    /// current authority and withholds success until the terminal journal sync.
+    /// A missing journal rejects before product invocation; this does not enable
+    /// an automatic learning scheduler or supply a journal through a descriptor.
+    #[cfg(test)]
+    pub(crate) async fn submit_self_iteration_parameter_v1(
+        &self,
+        submission: crate::SelfIterationParameterSubmissionV1,
+        now: u64,
+        cancellation: tokio_util::sync::CancellationToken,
+    ) -> Result<crate::SelfIterationParameterReceiptV1, crate::PlasticityRuntimeCallErrorV1> {
+        let producer = self
+            .plasticity_runtime
+            .get()
+            .ok_or(crate::PlasticityRuntimeCallErrorV1::Closed)?;
+        producer
+            .submit_self_iteration_parameter(submission, now, cancellation)
+            .await
+    }
+
+    /// Qualification-only topology entry on the same bounded runtime owner.
+    /// Product-attempt and response-loss errors retain their uncertain outcome.
+    #[cfg(test)]
+    pub(crate) async fn submit_self_iteration_topology_v1(
+        &self,
+        submission: crate::SelfIterationTopologySubmissionV1,
+        now: u64,
+        cancellation: tokio_util::sync::CancellationToken,
+    ) -> Result<crate::SelfIterationTopologyReceiptV1, crate::PlasticityRuntimeCallErrorV1> {
+        let producer = self
+            .plasticity_runtime
+            .get()
+            .ok_or(crate::PlasticityRuntimeCallErrorV1::Closed)?;
+        producer
+            .submit_self_iteration_topology(submission, now, cancellation)
+            .await
+    }
+
     /// Qualification-only Agentd-owned producer boundary for parameter plasticity.
     /// Callers never receive the mutable writer or a second owner handle.
     #[cfg(test)]
