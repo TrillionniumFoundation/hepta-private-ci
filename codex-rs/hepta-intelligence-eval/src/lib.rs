@@ -407,3 +407,15 @@ pub use memory_citation_gate::MemorySnapshotCensusV1;
 pub use memory_citation_gate::VerifiedMemoryCitationGateV1;
 pub use memory_citation_gate::memory_citation_census_payload_v1;
 pub use memory_citation_gate::verify_memory_citation_census_v1;
+
+mod structural_comparison;
+pub use structural_comparison::FrozenStructuralComparisonV1;
+pub use structural_comparison::SignedStructuralComparisonDecisionV1;
+pub use structural_comparison::SignedStructuralComparisonV1;
+pub use structural_comparison::StructuralComparisonDispositionV1;
+pub use structural_comparison::StructuralComparisonErrorV1;
+pub use structural_comparison::StructuralComparisonObservationV1;
+pub use structural_comparison::StructuralMutationKindV1;
+pub use structural_comparison::assess_signed_structural_comparison_v1;
+pub use structural_comparison::structural_comparison_plan_signing_payload_v1;
+pub use structural_comparison::structural_comparison_signing_payload_v1;
