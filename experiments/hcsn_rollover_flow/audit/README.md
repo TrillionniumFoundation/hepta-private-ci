@@ -46,3 +46,12 @@ sha256sum /tmp/hcsn_cpu.py /tmp/hcsn_t4.py
 ```
 
 CPU 与 T4 脚本的 SHA-256 分别为 `43a0383218d9078865c6acb602c411796ca0d931d611efc94aa0c8b9d086a6da` 和 `484e33dc5f06ca8ca5856d608998479a825b5d5250b30cd504e8c7511f1d433e`。GPU 脚本需要 PyTorch 和 CUDA，本轮未能在 GPU 上核验。
+## 12 月 13 日跨分支增量
+
+[凌晨 00:29:44 纽约时间的第二次扫描](refresh.json)覆盖当时的 6,952 个分支名称。排除相同的 301 个 HIA 分支后，6,651 个头对应 6,476 个不同提交、6,439 个根树，遍历 79,231 个不同目录树，共 92,503,697 次普通文件出现，归并为 232,721 个不同文件对象。相对首次快照，纳入范围新增 10 个名称，10 个名称指向不同头，295 个名称已不在远端清单。本研究只推进自己的研究分支。新增对象数包含这个研究分支自身截至扫描时的输出。
+
+[最新扫描的主线](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/98a3f57d140d50f3c5d6f75b666c196f5c54443a)与冻结基准的 Git 根树均为 `dfe7380266d0f13952089dae1e4d29013a06a095`。12,531 条文件清单逐字节一致，原主线内容核验继续适用。两轮扫描间增加的 1,171 个文件对象中，对 1,068 个源文件、文档与文本数据重新从内容计算 Git 对象 ID 和 SHA-256，共 13,214,929 字节。余下 103 个只定位到树与文件对象 ID，包括压缩包、数组、编码载荷与 HIA 工件。文件夹统计各列依次为新增对象、重算对象、重算字节。文本摘要按对象 ID 排序，每项为十六进制 ID、一个空格、内容 SHA-256 和换行。远端头清单取 `git ls-remote --heads origin` 同时刻的输出。目录树覆盖与对象核验均不能替代逐行语义审阅。
+
+- [Cell 日志读回](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/534f50eaa43f7f1e07fc82e1e950e9d9b1e92a65/codex-rs/hepta-neuron/src/cell_journal_readback.rs)针对完成确认的日志。[Cell 拆分](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a843d9aeaee7b6d68fed1de3a5712939722ad317/codex-rs/hepta-neuron/src/cell_split.rs)只投影已提交检查点。两者都不能把离线编辑自动提升为运行中的新模型。新驱动采用冻结窗口和独立读出摘要，线上发布、路由与并发交接仍须另验。
+- [多模态输出分配](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/54d88766abcdf72399b77e1e2dcf93a24a2adacf/experiments/multimodal_output_portfolio/v8/runtime/README.md)用分时回执、声学观测和选择预算。它解决多路输出的资源选择，与此处的编码端事件预算可组合。目前实测为两个独立系统。
+- [WSP 离线研究](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/33e89be1a921a350d336634c3ab38904355d2500/qualification/wsp_gauge_replay_20261212/README.md)加入了检查点复验与时序迁移。这里把旧域变化、编辑次序及重放成本列为独立指标，避免从局部拟合推断线上收益。
