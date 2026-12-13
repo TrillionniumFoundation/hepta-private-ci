@@ -25,9 +25,11 @@ use crate::governance_store::verify_decision;
 use crate::governance_store::verify_receipt;
 use crate::governance_validation::validate_decision;
 use crate::governance_validation::validate_receipt_binding;
+use crate::migration_ledger;
+use crate::migration_ledger::verify_current_migration_ledger;
+use crate::operational_schema::verify_operational_schema;
 use crate::provider_effect_store::verify_provider_effect_rows;
 use crate::qualification::verify_qualification_evidence_rows;
-use crate::schema_validation::classify_migrate_error;
 use crate::schema_validation::classify_sqlx_error;
 use crate::schema_validation::verify_foreign_keys;
 use crate::schema_validation::verify_provider_effect_ack_source_schema;
@@ -40,7 +42,6 @@ use crate::schema_validation::verify_schema_manifest;
 // a different meaning for migration 0004, so this migration set must never
 // open or extend that database.
 use crate::recovery_frontier::EVIDENCE_DATABASE_LINEAGE;
-static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("./migrations");
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum AppendDisposition {
@@ -68,6 +69,8 @@ pub struct HeptaEvidenceStore {
     /// Serializes adapter-boundary operations for clones of one opened store.
     /// Separate opens/processes still require provider-owned idempotency.
     pub(crate) provider_effect_boundary_lock: Arc<tokio::sync::Mutex<()>>,
+    #[cfg(test)]
+    pub(crate) publication_test_time_ms: Option<Arc<std::sync::atomic::AtomicU64>>,
 }
 
 impl HeptaEvidenceStore {
@@ -81,9 +84,9 @@ impl HeptaEvidenceStore {
             pool.close().await;
             return Err(error);
         }
-        if let Err(error) = MIGRATOR.run(&pool).await {
+        if let Err(error) = migration_ledger::migrate(&pool).await {
             pool.close().await;
-            return Err(classify_migrate_error(error));
+            return Err(error);
         }
         if let Err(error) = verify_existing_store(&pool).await {
             pool.close().await;
@@ -93,6 +96,8 @@ impl HeptaEvidenceStore {
             pool,
             path,
             provider_effect_boundary_lock: Arc::new(tokio::sync::Mutex::new(())),
+            #[cfg(test)]
+            publication_test_time_ms: None,
         })
     }
 
@@ -119,6 +124,8 @@ impl HeptaEvidenceStore {
             pool,
             path,
             provider_effect_boundary_lock: Arc::new(tokio::sync::Mutex::new(())),
+            #[cfg(test)]
+            publication_test_time_ms: None,
         })
     }
 
@@ -344,57 +351,13 @@ impl HeptaEvidenceStore {
 async fn verify_existing_store(pool: &SqlitePool) -> Result<(), EvidenceError> {
     verify_current_migration_ledger(pool).await?;
     verify_schema_manifest(pool).await?;
+    verify_operational_schema(pool).await?;
     verify_provider_effect_ack_source_schema(pool).await?;
     verify_provider_host_bindings(pool).await?;
     verify_provider_ephemeral_input_projection(pool).await?;
     verify_provider_effect_rows(pool).await?;
     verify_qualification_evidence_rows(pool).await?;
     verify_foreign_keys(pool).await
-}
-
-async fn verify_current_migration_ledger(pool: &SqlitePool) -> Result<(), EvidenceError> {
-    let ledger_count: i64 = sqlx::query_scalar(
-        "SELECT COUNT(*) FROM sqlite_schema
-         WHERE type = 'table' AND name = '_sqlx_migrations'",
-    )
-    .fetch_one(pool)
-    .await
-    .map_err(classify_sqlx_error)?;
-    if ledger_count != 1 {
-        return Err(EvidenceError::Corrupt(
-            "evidence migration ledger is missing".to_string(),
-        ));
-    }
-
-    let rows = sqlx::query(
-        "SELECT version, description, success, checksum
-         FROM _sqlx_migrations ORDER BY version",
-    )
-    .fetch_all(pool)
-    .await
-    .map_err(classify_sqlx_error)?;
-    if rows.len() != MIGRATOR.migrations.len() {
-        return Err(EvidenceError::Corrupt(
-            "evidence migration ledger is incomplete or has unknown entries".to_string(),
-        ));
-    }
-
-    for (row, migration) in rows.iter().zip(MIGRATOR.migrations.iter()) {
-        let version: i64 = row.try_get("version").map_err(classify_sqlx_error)?;
-        let description: String = row.try_get("description").map_err(classify_sqlx_error)?;
-        let success: bool = row.try_get("success").map_err(classify_sqlx_error)?;
-        let checksum: Vec<u8> = row.try_get("checksum").map_err(classify_sqlx_error)?;
-        if version != migration.version
-            || description != migration.description.as_ref()
-            || !success
-            || checksum.as_slice() != migration.checksum.as_ref()
-        {
-            return Err(EvidenceError::Corrupt(format!(
-                "evidence migration ledger entry {version} does not match the current lineage"
-            )));
-        }
-    }
-    Ok(())
 }
 
 pub(crate) async fn load_action_evidence_in_transaction(

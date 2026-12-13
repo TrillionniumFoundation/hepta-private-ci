@@ -35,7 +35,13 @@ mod dev_native_record_host;
 mod error;
 mod event_buffer;
 mod evidence_frontier;
+mod evidence_frontier_signers;
 mod evidence_host;
+#[cfg(unix)]
+mod evidence_production;
+#[cfg(not(unix))]
+#[path = "evidence_production_unsupported.rs"]
+mod evidence_production;
 mod evidence_trust;
 mod hcsn_pen_model;
 mod intelligence_ingress;

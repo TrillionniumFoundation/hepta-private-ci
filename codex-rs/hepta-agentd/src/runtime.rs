@@ -25,6 +25,8 @@ use crate::CognitiveRetrievalMode;
 use crate::RuntimeTasks;
 use crate::app_runtime::run_app_server;
 use crate::automation::spawn_automation_service;
+use crate::config::EvidenceRuntimeMode;
+use crate::evidence_host::EvidenceRuntimeProfile;
 
 const EVENT_CAPACITY: usize = 128;
 const GENERATION_POLL_INTERVAL: Duration = Duration::from_millis(50);
@@ -48,9 +50,27 @@ pub async fn run(
     let evidence_trust_file = config
         .evidence_trust_file()
         .map(std::path::Path::to_path_buf);
+    let evidence_runtime_mode = config.evidence_runtime_mode();
     let evidence_recovery_frontier = config
         .evidence_recovery_frontier_files()
         .map(|(frontier, trust)| (frontier.to_path_buf(), trust.to_path_buf()));
+    let evidence_runtime_profile = match (evidence_runtime_mode, evidence_recovery_frontier) {
+        (EvidenceRuntimeMode::Development, recovery_frontier) => {
+            EvidenceRuntimeProfile::Development { recovery_frontier }
+        }
+        (EvidenceRuntimeMode::Production, Some((descriptor, signer_trust_file))) => {
+            EvidenceRuntimeProfile::Production {
+                descriptor,
+                signer_trust_file,
+            }
+        }
+        (EvidenceRuntimeMode::Production, None) => {
+            return Err(AgentdError::Invalid(
+                "production kernel evidence mode requires descriptor and signer trust files"
+                    .to_string(),
+            ));
+        }
+    };
     let automation_effect_host_file = config
         .automation_effect_host_file()
         .map(std::path::Path::to_path_buf);
@@ -197,15 +217,22 @@ pub async fn run(
     if let Some(path) = evidence_trust_file {
         state.refresh_generation()?;
         let host =
-            crate::evidence_host::EvidenceHost::open(&identity, path, evidence_recovery_frontier)
+            crate::evidence_host::EvidenceHost::open(&identity, path, evidence_runtime_profile)
                 .await?;
         state.refresh_generation()?;
         state.evidence.set(Arc::new(host)).map_err(|_| {
             AgentdError::Protocol("kernel evidence host already attached".to_string())
         })?;
-    } else if evidence_recovery_frontier.is_some() {
+    } else if evidence_runtime_mode == EvidenceRuntimeMode::Production
+        || !matches!(
+            evidence_runtime_profile,
+            EvidenceRuntimeProfile::Development {
+                recovery_frontier: None
+            }
+        )
+    {
         return Err(AgentdError::Invalid(
-            "kernel evidence recovery frontier requires --evidence-trust-file".to_string(),
+            "kernel evidence runtime profile requires --evidence-trust-file".to_string(),
         ));
     }
     if let Some(path) = objective_profile_file {

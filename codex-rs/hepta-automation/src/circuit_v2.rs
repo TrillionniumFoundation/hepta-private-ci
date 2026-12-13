@@ -1803,27 +1803,27 @@ mod tests {
     }
 
     fn v1() -> NeuralCircuitCandidateV1 {
-        NeuralCircuitCandidateV1::new(
-            "compat",
-            /*version*/ 1,
-            /*predecessor_digest*/ None,
-            "observe",
-            vec![
+        NeuralCircuitCandidateV1::new(crate::NeuralCircuitCandidateInputV1 {
+            circuit_id: "compat".to_string(),
+            version: 1,
+            predecessor_digest: None,
+            entry_node: "observe".to_string(),
+            nodes: vec![
                 CircuitNodeV1::new("observe", CircuitNodeRoleV1::Observe),
                 CircuitNodeV1::new("decide", CircuitNodeRoleV1::Decide),
                 CircuitNodeV1::new("success", CircuitNodeRoleV1::ExitSuccess),
                 CircuitNodeV1::new("failure", CircuitNodeRoleV1::ExitFailure),
             ],
-            vec![
+            edges: vec![
                 CircuitEdgeV1::new("observe", "decide"),
                 CircuitEdgeV1::new("decide", "success"),
                 CircuitEdgeV1::new("decide", "failure"),
             ],
-            vec![],
-            digest("route"),
-            digest("parameters"),
-            digest("resources"),
-        )
+            capability_set: vec![],
+            route_policy_digest: digest("route"),
+            parameter_bundle_digest: digest("parameters"),
+            resource_profile_digest: digest("resources"),
+        })
         .expect("V1")
     }
 

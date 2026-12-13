@@ -25,6 +25,7 @@ use codex_hepta_automation::AuthorizedEffectProviderReceipt;
 use codex_hepta_automation::AuthorizedEffectRecovery;
 use codex_hepta_automation::AuthorizedEffectRecoveryResult;
 use codex_hepta_automation::AuthorizedEffectRequest;
+use codex_hepta_automation::AuthorizedTaskFlowEffectInput;
 use codex_hepta_automation::AutomationStore;
 use codex_hepta_automation::TaskFlowFence;
 use codex_hepta_automation::TaskFlowStepObservation;
@@ -265,13 +266,15 @@ impl AgentdAutomationEffectHost {
             .execute_authorized_taskflow_effect(
                 &self.authority,
                 &mut driver,
-                intent,
-                wire_payload,
-                &fence,
-                signed_grant,
-                &binding,
-                command_id,
-                now_ms,
+                AuthorizedTaskFlowEffectInput {
+                    intent,
+                    wire_payload,
+                    fence: &fence,
+                    signed_grant,
+                    expected_binding: &binding,
+                    command_id,
+                    now_ms,
+                },
             )
             .await
             .map_err(|error| {
@@ -1430,13 +1433,15 @@ mod tests {
                 .execute_authorized_taskflow_effect(
                     &host.authority,
                     &mut NoProviderContact,
-                    &absent,
-                    WIRE,
-                    &fence,
-                    &absent_grant,
-                    &binding,
-                    "settled-absent-dispatch",
-                    now_ms + 25,
+                    AuthorizedTaskFlowEffectInput {
+                        intent: &absent,
+                        wire_payload: WIRE,
+                        fence: &fence,
+                        signed_grant: &absent_grant,
+                        expected_binding: &binding,
+                        command_id: "settled-absent-dispatch",
+                        now_ms: now_ms + 25,
+                    },
                 )
                 .await,
             Err(AuthorizedEffectError::Driver(
