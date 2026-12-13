@@ -82,6 +82,38 @@ class NetworkTests(unittest.TestCase):
         self.assertAlmostEqual(gen,0.)
         self.assertAlmostEqual(ctl,-.2)
 
+    def test_repair(self):
+        from repair import edit
+        for feature in (0,1,2):
+            ds=example()
+            a,obs,y=packet(ds)
+            prep=prepare(obs,y,feature)
+            x=inputs(prep,obs)
+            p=start(123,7,[t.shape[1] for t in x[:3]])
+            for mode in MODES:
+                val,g=train_step(p,prep,mode,x,y,balanced(a),1.5)
+                for j in range(3):
+                    np.testing.assert_array_equal(g["w"+str(j)][3],np.zeros(7))
+                for rule in ("average","zero"):
+                    q=edit(p,prep,rule)
+                    before=deploy(p,prep,mode,x)
+                    after=deploy(q,prep,mode,x)
+                    np.testing.assert_array_equal(before[1],after[1])
+                    for r,s in zip(before[0],after[0],strict=True):
+                        np.testing.assert_array_equal(r,s)
+                q=edit(p,prep,"average")
+                words=["OOV"]*len(a)
+                u=visible(words,ds[3][:,:20],ds[4][:,:5])
+                full=inputs(prep,u)
+                prior=[t.copy() for t in full]
+                for j in range(3):
+                    prior[j][:,:4]=0
+                for a1,a2 in zip(roll(q,mode,full),roll(p,mode,prior),strict=True):
+                    np.testing.assert_allclose(a1[0],a2[0],atol=1.e-13)
+            prep["mu0"][3]=.1
+            with self.assertRaises(ValueError):
+                edit(p,prep,"zero")
+
     def test_recurrence(self):
         a,raw_x,y=packet(example())
         prep=prepare(raw_x,y)
