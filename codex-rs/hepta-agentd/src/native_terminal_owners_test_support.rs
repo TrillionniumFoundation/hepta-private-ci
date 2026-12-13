@@ -41,6 +41,7 @@ pub(crate) struct Signing {
     pub verifier: Arc<LearningEvidenceVerifierV1>,
     pub principals: Vec<AuthenticatedPrincipalV1>,
     keys: [SigningKey; 3],
+    evidence_window_ms: u64,
 }
 
 impl Signing {
@@ -49,7 +50,7 @@ impl Signing {
         role: LearningEvidenceRoleV1,
         payload: &[u8],
     ) -> TestResult<SignedLearningEvidenceV1> {
-        self.sign_until(role, payload, self.now + 30_000)
+        self.sign_until(role, payload, self.now + self.evidence_window_ms)
     }
 
     pub fn sign_until(
@@ -65,15 +66,26 @@ impl Signing {
             _ => return Err("unsupported test role".into()),
         };
         let principal = &self.principals[index];
+        let (evidence_id, issued_at) = if self.evidence_window_ms == 30_000 {
+            (id(&format!("native-evidence-{role:?}"))?, self.now - 50)
+        } else {
+            (
+                id(&format!(
+                    "native-evidence-{role:?}-{}",
+                    Digest32::of_bytes(payload)
+                ))?,
+                now_ms()?,
+            )
+        };
         let mut evidence = SignedLearningEvidenceV1 {
-            evidence_id: id(&format!("native-evidence-{role:?}"))?,
+            evidence_id,
             principal_id: principal.principal_id.clone(),
             role,
             trust_digest: self.verifier.trust_digest(),
             scope_digest: principal.scope_digest,
             objective_digest: self.verifier.objective_digest(),
             authority_epoch: principal.authority_epoch,
-            issued_at: self.now - 50,
+            issued_at,
             expires_at,
             payload_digest: Digest32::of_bytes(payload),
             signature: [0; 64],
@@ -104,6 +116,16 @@ pub(crate) fn learning(
     mode: WitnessMode,
     now: u64,
 ) -> TestResult<(LedgerWriter, Signing)> {
+    learning_with_limits(path, mode, now, 64, 30_000)
+}
+
+pub(crate) fn learning_with_limits(
+    path: &Path,
+    mode: WitnessMode,
+    now: u64,
+    max_records: usize,
+    evidence_window_ms: u64,
+) -> TestResult<(LedgerWriter, Signing)> {
     std::fs::create_dir(path)?;
     let keys = [
         SigningKey::from_bytes(&[11; 32]),
@@ -127,7 +149,7 @@ pub(crate) fn learning(
                 scope_digest: digest("native-scope"),
                 authority_epoch: 7,
                 authenticated_at: now - 1_000,
-                expires_at: now + 60_000,
+                expires_at: now + 2 * evidence_window_ms,
             })
         })
         .collect::<TestResult<Vec<_>>>()?;
@@ -156,7 +178,7 @@ pub(crate) fn learning(
         scope_digest: digest("native-scope"),
         verifying_key: root_key.verifying_key().to_bytes(),
         valid_from: now - 10_000,
-        expires_at: now + 120_000,
+        expires_at: now + 4 * evidence_window_ms,
         revoked_at: None,
     };
     let mut distribution = SignedLearningTrustDistributionV1 {
@@ -168,7 +190,7 @@ pub(crate) fn learning(
         },
         root_id: root.root_id.clone(),
         issued_at: now - 600,
-        expires_at: now + 60_000,
+        expires_at: now + 2 * evidence_window_ms,
         signature: [0; 64],
     };
     distribution.signature = root_key.sign(&distribution.signing_bytes()?).to_bytes();
@@ -182,7 +204,7 @@ pub(crate) fn learning(
             .open(path.join(name))
     };
     let binding = digest("native-ledger-binding");
-    let ledger = DurableLedger::create(create("ledger")?, binding, 64)?;
+    let ledger = DurableLedger::create(create("ledger")?, binding, max_records)?;
     let writable = LedgerWitnessStore::create(create("witness")?, binding)?;
     let witness = match mode {
         WitnessMode::Writable => writable,
@@ -200,11 +222,20 @@ pub(crate) fn learning(
             verifier,
             principals,
             keys,
+            evidence_window_ms,
         },
     ))
 }
 
 pub(crate) fn artifact_owner(path: &Path, now: u64) -> TestResult<LearningArtifactOwnerService> {
+    artifact_owner_with_window(path, now, 30_000)
+}
+
+pub(crate) fn artifact_owner_with_window(
+    path: &Path,
+    now: u64,
+    evidence_window_ms: u64,
+) -> TestResult<LearningArtifactOwnerService> {
     std::fs::create_dir(path)?;
     let key = SigningKey::from_bytes(&[9; 32]);
     let withdrawals = DatasetWithdrawalRegistry::new_scoped(DatasetWithdrawalScopeV1 {
@@ -219,7 +250,7 @@ pub(crate) fn artifact_owner(path: &Path, now: u64) -> TestResult<LearningArtifa
         minimum_authority_epoch: 1,
         maximum_authority_epoch: 1,
         valid_from: now - 1_000,
-        expires_at: now + 120_000,
+        expires_at: now + 4 * evidence_window_ms,
         revoked_at: None,
     };
     let trust = ArtifactOwnerTrustV1 {
@@ -241,7 +272,7 @@ pub(crate) fn artifact_owner(path: &Path, now: u64) -> TestResult<LearningArtifa
         authority_epoch: 1,
         lease_generation: 1,
         issued_at: now - 100,
-        expires_at: now + 60_000,
+        expires_at: now + 2 * evidence_window_ms,
         signature: [0; 64],
     };
     writer_lease.signature = key.sign(&writer_lease.signing_bytes()).to_bytes();

@@ -165,7 +165,8 @@ impl SharedTerminalRuntimeOwnerV1 {
             self.prune_models();
             let result = match state.automation_admission_ready() {
                 Ok(true) if !cancellation.is_cancelled() => {
-                    self.execute(command.request, &state, &cancellation).await
+                    self.execute(command.request, command.layout, &state, &cancellation)
+                        .await
                 }
                 Ok(_) => {
                     self.models.clear();
@@ -239,6 +240,7 @@ impl SharedTerminalRuntimeOwnerV1 {
     async fn execute(
         &mut self,
         request: SharedTerminalRuntimeRequestV1,
+        layout: crate::shared_terminal_cell::ReplayLayout,
         state: &AgentdState,
         cancellation: &CancellationToken,
     ) -> Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1> {
@@ -399,6 +401,7 @@ impl SharedTerminalRuntimeOwnerV1 {
                         &dataset,
                         profile,
                         source_bindings,
+                        layout,
                         clock.now()?,
                     )
                 })??;

@@ -6,6 +6,7 @@
 //! This adapter owns no database, authority issuer, effect executor or live model
 //! selection. Laya and multi-source causal training are separate profiles.
 
+use codex_hepta_bellman_operator::FrozenTerminalCellV1;
 use codex_hepta_bellman_operator::LoadedTabularOperatorV1;
 use codex_hepta_bellman_operator::TabularOperatorArtifactV1;
 use codex_hepta_bellman_operator::TabularOperatorPredictionV1;
@@ -14,6 +15,7 @@ use codex_hepta_bellman_operator::TerminalCellError;
 use codex_hepta_bellman_operator::TerminalCellProfileV1;
 use codex_hepta_bellman_operator::encode_tabular_payload_v1;
 use codex_hepta_bellman_operator::fit_terminal_cell_from_owner_v1;
+use codex_hepta_bellman_operator::freeze_partitioned_terminal_cell_from_owner_v2;
 use codex_hepta_bellman_operator::freeze_terminal_cell_from_owner_v1;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::Sha256Digest;
@@ -22,6 +24,7 @@ use codex_hepta_learning_artifacts::ArtifactPublicationReceiptV1;
 use codex_hepta_learning_artifacts::ArtifactRegistry;
 use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
 use codex_hepta_learning_artifacts::LearningArtifactPublishRequestV1;
+use codex_hepta_learning_ledger::CandidateSetCompletenessReceiptV1;
 use codex_hepta_learning_ledger::DatasetSnapshotReceiptV3;
 use codex_hepta_learning_ledger::LedgerEvent;
 use codex_hepta_learning_ledger::LedgerWriter;
@@ -160,6 +163,15 @@ pub struct AgentdSharedReplayHostV1 {
     purpose: SharedExperiencePurposeV1,
 }
 
+pub(crate) enum ReplayLayout {
+    Pooled,
+    Partitioned(Vec<CandidateSetCompletenessReceiptV1>),
+    Executable(
+        Vec<CandidateSetCompletenessReceiptV1>,
+        Box<codex_hepta_learning_ledger::SignedLearningEvidenceV1>,
+    ),
+}
+
 impl AgentdSharedReplayHostV1 {
     pub(crate) fn require_native_consumer(
         &self,
@@ -214,6 +226,25 @@ impl AgentdSharedReplayHostV1 {
         Ok(candidate)
     }
 
+    /// Fit separate rows for an explicitly closed set of state receipts.
+    /// Replay use remains tied to one live grant and one decision support digest.
+    pub async fn train_partitioned_v2(
+        &self,
+        policy_id: &Sha256Digest,
+        ledger: &LedgerWriter,
+        dataset: &DatasetSnapshotReceiptV3,
+        profile: TerminalCellProfileV1,
+        states: &[CandidateSetCompletenessReceiptV1],
+        now: u64,
+    ) -> Result<SharedTerminalCandidateV1, SharedTerminalCellError> {
+        let source = self.read_source(policy_id).await?;
+        let frozen =
+            freeze_partitioned_terminal_cell_from_owner_v2(ledger, dataset, profile, states, now)?;
+        let candidate = Self::fit_frozen_replay(source, ledger, dataset, frozen, now)?;
+        self.revalidate(&candidate, ledger, now).await?;
+        Ok(candidate)
+    }
+
     pub(crate) async fn read_source(
         &self,
         policy_id: &Sha256Digest,
@@ -231,13 +262,23 @@ impl AgentdSharedReplayHostV1 {
         profile: TerminalCellProfileV1,
         now: u64,
     ) -> Result<SharedTerminalCandidateV1, SharedTerminalCellError> {
+        // Check the terminal profile's bounded dataset before materializing records.
+        let frozen = freeze_terminal_cell_from_owner_v1(ledger, dataset, profile, now)?;
+        Self::fit_frozen_replay(source, ledger, dataset, frozen, now)
+    }
+
+    fn fit_frozen_replay(
+        source: SharedExperienceUseV1,
+        ledger: &LedgerWriter,
+        dataset: &DatasetSnapshotReceiptV3,
+        frozen: FrozenTerminalCellV1,
+        now: u64,
+    ) -> Result<SharedTerminalCandidateV1, SharedTerminalCellError> {
         let support: Digest32 = source
             .source_support_digest()
             .as_str()
             .parse()
             .map_err(|_| SharedTerminalCellError::Binding("source digest"))?;
-        // Check the terminal profile's bounded dataset before materializing records.
-        let frozen = freeze_terminal_cell_from_owner_v1(ledger, dataset, profile, now)?;
         let records = ledger.read_dataset_records(dataset, now)?;
         // This baseline admits one complete support root, not arbitrary mixed data
         // whose training permissions are hidden behind an aggregate digest.

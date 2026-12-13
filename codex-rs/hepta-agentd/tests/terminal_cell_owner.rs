@@ -17,6 +17,12 @@ use std::fs::File;
 mod publication_support;
 #[path = "support/terminal_cell_owner.rs"]
 mod support;
+#[path = "support/terminal_partition.rs"]
+mod terminal_partition;
+#[path = "support/terminal_replay_v2.rs"]
+mod terminal_replay_v2;
+#[path = "support/terminal_witness_v4.rs"]
+mod terminal_witness_v4;
 use support::Fixture;
 use support::decision;
 use support::digest;

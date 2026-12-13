@@ -290,6 +290,86 @@ impl LedgerWriter {
         self.witness.frontier().map_err(Into::into)
     }
 
+    /// Verify a nonempty historical prefix against this writer's canonical
+    /// chain and its independent durable witness. Recovery may admit a single
+    /// trailing record for exact retry. It must not be used as acknowledged
+    /// learning data. Newer unrelated, acknowledged records are allowed.
+    pub fn verify_witnessed_prefix_v4(
+        &self,
+        expected: LedgerAnchor,
+    ) -> Result<(), ProductionLedgerError> {
+        let witnessed = self.witness.frontier()?.anchor;
+        if expected.sequence > witnessed.sequence {
+            return Err(ProductionLedgerError::WitnessLag);
+        }
+        let index = usize::try_from(expected.sequence)
+            .ok()
+            .and_then(|sequence| sequence.checked_sub(1))
+            .ok_or(ProductionLedgerError::Binding("invalid source prefix"))?;
+        let records = self.backend.core()?.records();
+        if records.get(index).is_none_or(|record| {
+            record.sequence.get() != expected.sequence
+                || record.chain_digest != expected.chain_digest
+        }) {
+            return Err(ProductionLedgerError::Binding("source prefix changed"));
+        }
+        Ok(())
+    }
+
+    /// Cold admission of an exact, Evaluator-signed projection at its original
+    /// witnessed cut. The active source set alone cannot prove completeness.
+    /// The immutable prefix can predate the current head. Future use must also
+    /// check live source membership, the prefix and the trust window again.
+    pub fn verify_witnessed_projection_v4(
+        &self,
+        receipt: &DatasetSnapshotReceiptV3,
+        evidence: &SignedLearningEvidenceV1,
+        now: u64,
+    ) -> Result<VerifiedLearningEvidenceV1, ProductionLedgerError> {
+        let snapshot = &receipt.snapshot;
+        if snapshot.objective_digest != self.verifier().objective_digest()
+            || snapshot.source_record_digests.len() > 4096
+        {
+            return Err(ProductionLedgerError::Binding("terminal projection bounds"));
+        }
+        self.verify_witnessed_prefix_v4(LedgerAnchor {
+            sequence: snapshot.eligible_frontier,
+            chain_digest: snapshot.ledger_head_digest,
+        })?;
+        let end = usize::try_from(snapshot.eligible_frontier)
+            .map_err(|_| ProductionLedgerError::Binding("terminal projection frontier"))?;
+        let prefix = LedgerSnapshot {
+            records: self
+                .backend
+                .core()?
+                .records()
+                .get(..end)
+                .ok_or(ProductionLedgerError::Binding(
+                    "terminal projection frontier",
+                ))?
+                .to_vec(),
+            head_digest: snapshot.ledger_head_digest,
+        };
+        crate::verify_dataset_snapshot_receipt_against_ledger_v3(receipt, &prefix, now)?;
+        let payload = dataset_freeze_signing_payload_v2(
+            &prefix,
+            &DatasetFreezePlanV2 {
+                snapshot_id: snapshot.snapshot_id.clone(),
+                objective_digest: snapshot.objective_digest,
+                inclusion_policy_digest: receipt.inclusion_policy_digest,
+            },
+        )?;
+        let verified =
+            self.verifier()
+                .verify(LearningEvidenceRoleV1::Evaluator, evidence, &payload, now)?;
+        if verified.principal() != &receipt.producer {
+            return Err(ProductionLedgerError::Binding(
+                "terminal projection producer",
+            ));
+        }
+        Ok(verified)
+    }
+
     pub fn segmented_checkpoint(
         &self,
     ) -> Result<Option<LedgerSegmentCheckpoint>, ProductionLedgerError> {

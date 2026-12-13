@@ -11,10 +11,17 @@ use std::error::Error;
 use std::fmt;
 
 use codex_hepta_learning_ledger::AuthenticatedOutcomeTerminality;
+use codex_hepta_learning_ledger::CandidateSetCompletenessReceiptV1;
 use codex_hepta_learning_ledger::DatasetSnapshotReceiptV3;
+use codex_hepta_learning_ledger::LedgerAnchor;
 use codex_hepta_learning_ledger::LedgerEvent;
+use codex_hepta_learning_ledger::LedgerRecord;
 use codex_hepta_learning_ledger::LedgerWriter;
 use codex_hepta_learning_ledger::ProductionLedgerError;
+use codex_hepta_learning_ledger::SignedLearningEvidenceV1;
+use codex_hepta_learning_ledger::VerifiedLearningEvidenceV1;
+use codex_hepta_learning_ledger::candidate_order_digest_v2;
+use codex_hepta_learning_ledger::validate_candidate_set_completeness;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
@@ -45,11 +52,53 @@ pub struct FrozenTerminalCellV1 {
     plan: TabularOperatorPlanV1,
     dataset: DatasetSnapshotReceiptV3,
     frozen_at: u64,
+    witnessed_prefix: Option<Box<TerminalSourcePrefixV4>>,
+}
+
+/// The exact chain through the dataset cut, including any non-training rows.
+/// Later appends can advance the witness without invalidating this prefix.
+/// Only an actual LedgerWriter can supply the records and witness.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct TerminalSourcePrefixV4 {
+    anchor: LedgerAnchor,
+    dataset_digest: Digest32,
+    evaluator: VerifiedLearningEvidenceV1,
+    evidence_digest: Digest32,
+}
+
+impl TerminalSourcePrefixV4 {
+    pub fn anchor(&self) -> LedgerAnchor {
+        self.anchor
+    }
+
+    pub fn evaluator_evidence_digest(&self) -> Digest32 {
+        self.evidence_digest
+    }
+
+    /// Recheck live trust, active membership and acknowledgement before use.
+    pub fn read_records<'a>(
+        &self,
+        owner: &'a LedgerWriter,
+        dataset: &DatasetSnapshotReceiptV3,
+        now: u64,
+    ) -> Result<Vec<&'a LedgerRecord>, TerminalCellError> {
+        if self.dataset_digest != dataset.snapshot.dataset_digest {
+            return Err(TerminalCellError::Unsupported("source dataset changed"));
+        }
+        self.evaluator
+            .revalidate_current(owner.verifier(), now)
+            .map_err(ProductionLedgerError::from)?;
+        owner.verify_witnessed_prefix_v4(self.anchor)?;
+        Ok(owner.read_dataset_records(dataset, now)?)
+    }
 }
 
 impl FrozenTerminalCellV1 {
     pub fn dataset(&self) -> &DatasetSnapshotReceiptV3 {
         &self.dataset
+    }
+    pub fn witnessed_prefix_v4(&self) -> Option<&TerminalSourcePrefixV4> {
+        self.witnessed_prefix.as_deref()
     }
     pub fn sample_count(&self) -> usize {
         self.plan.samples.len()
@@ -77,7 +126,171 @@ impl From<ProductionLedgerError> for TerminalCellError {
 pub fn freeze_terminal_cell_from_owner_v1(
     owner: &LedgerWriter,
     dataset: &DatasetSnapshotReceiptV3,
+    profile: TerminalCellProfileV1,
+    now: u64,
+) -> Result<FrozenTerminalCellV1, TerminalCellError> {
+    freeze_terminal_inner(owner, dataset, profile, TerminalSensors::Constant, now)
+}
+
+enum TerminalSensors {
+    Constant,
+    ByReceipt(BTreeMap<Digest32, StableId>),
+    ByOccurrence(BTreeMap<Digest32, StableId>),
+    Executable(BTreeMap<Digest32, StableId>),
+}
+
+/// A predeclared, finite state partition for logged, complete-action experiments.
+/// One generator/schema and exactly one canonical completeness receipt per state.
+/// The source state is recovered by matching the owner's authenticated digest.
+/// A missing state or action is not imputed. Caller-side labels cannot relabel rows.
+/// This estimates conditional means, not off-policy or causal effects.
+pub fn freeze_partitioned_terminal_cell_from_owner_v2(
+    owner: &LedgerWriter,
+    dataset: &DatasetSnapshotReceiptV3,
+    profile: TerminalCellProfileV1,
+    states: &[CandidateSetCompletenessReceiptV1],
+    now: u64,
+) -> Result<FrozenTerminalCellV1, TerminalCellError> {
+    if !(2..=128).contains(&states.len()) {
+        return Err(TerminalCellError::Unsupported("state count"));
+    }
+    let mut grid = BTreeMap::new();
+    for state in states {
+        let mut canonical = states[0].clone();
+        canonical.state_digest = state.state_digest;
+        if state != &canonical || state.omitted_count_bound != 0 {
+            return Err(TerminalCellError::Unsupported("mixed state schemas"));
+        }
+        let key = validate_candidate_set_completeness(state)
+            .map_err(|_| TerminalCellError::Unsupported("invalid completeness receipt"))?;
+        let sensor = StableId::new(state.state_digest.to_string())
+            .map_err(|_| TerminalCellError::Unsupported("invalid state identity"))?;
+        if grid.insert(key, sensor).is_some() {
+            return Err(TerminalCellError::Unsupported("duplicate state"));
+        }
+    }
+    freeze_terminal_inner(
+        owner,
+        dataset,
+        profile,
+        TerminalSensors::ByReceipt(grid),
+        now,
+    )
+}
+
+/// The native owner may sign a unique set_id for every decision. Verify
+/// that exact digest first. Only occurrence identity and state can vary.
+/// Enumerate precisely the distinct receipts used by the frozen dataset.
+pub fn freeze_occurrence_terminal_cell_from_owner_v3(
+    owner: &LedgerWriter,
+    dataset: &DatasetSnapshotReceiptV3,
+    profile: TerminalCellProfileV1,
+    receipts: &[CandidateSetCompletenessReceiptV1],
+    now: u64,
+) -> Result<FrozenTerminalCellV1, TerminalCellError> {
+    let grid = occurrence_grid(receipts)?;
+    freeze_terminal_inner(
+        owner,
+        dataset,
+        profile,
+        TerminalSensors::ByOccurrence(grid),
+        now,
+    )
+}
+
+/// Train on the exact executable axis of intuition Selected events. The signed
+/// candidate list must be the executable actions followed by the reserved
+/// abstention disposition. No abstention row is discarded, fabricated, or scored.
+/// V4 additionally requires one distinct set_id per occurrence and a single
+/// policy digest. These checks constrain the signed data shape, not its origin.
+/// Caller-supplied receipts must match the immutable ledger in full.
+pub fn freeze_executable_terminal_cell_from_owner_v4(
+    owner: &LedgerWriter,
+    dataset: &DatasetSnapshotReceiptV3,
+    profile: TerminalCellProfileV1,
+    receipts: &[CandidateSetCompletenessReceiptV1],
+    freeze_evidence: &SignedLearningEvidenceV1,
+    now: u64,
+) -> Result<FrozenTerminalCellV1, TerminalCellError> {
+    if !(2..=MAX_SOURCE_RECORDS / 2).contains(&receipts.len())
+        || !(1..128).contains(&profile.action_ids.len())
+        || profile.action_ids.iter().any(|id| id.as_str() == "abstain")
+    {
+        return Err(TerminalCellError::Unsupported("executable profile bounds"));
+    }
+    let grid = occurrence_grid(receipts)?;
+    // The ledger normalizes stored candidate IDs. Recover the original order
+    // from the authenticated receipt, not the order of the projected vector.
+    let mut canonical = profile.action_ids.clone();
+    canonical.sort();
+    canonical.push(
+        StableId::new("abstain")
+            .map_err(|_| TerminalCellError::Unsupported("reserved disposition id"))?,
+    );
+    if receipts[0].canonical_order_digest != candidate_order_digest_v2(&canonical) {
+        return Err(TerminalCellError::Unsupported("executable order"));
+    }
+    let mut ids = BTreeSet::new();
+    if receipts.iter().any(|receipt| !ids.insert(&receipt.set_id)) {
+        return Err(TerminalCellError::Unsupported("duplicate decision set"));
+    }
+    let mut frozen = freeze_terminal_inner(
+        owner,
+        dataset,
+        profile,
+        TerminalSensors::Executable(grid),
+        now,
+    )?;
+    let evaluator = owner.verify_witnessed_projection_v4(dataset, freeze_evidence, now)?;
+    let mut signed = freeze_evidence.signing_bytes();
+    signed.extend_from_slice(&freeze_evidence.signature);
+    frozen.witnessed_prefix = Some(Box::new(TerminalSourcePrefixV4 {
+        anchor: LedgerAnchor {
+            sequence: dataset.snapshot.eligible_frontier,
+            chain_digest: dataset.snapshot.ledger_head_digest,
+        },
+        dataset_digest: dataset.snapshot.dataset_digest,
+        evaluator,
+        evidence_digest: Digest32::of_bytes(&signed),
+    }));
+    Ok(frozen)
+}
+
+fn occurrence_grid(
+    receipts: &[CandidateSetCompletenessReceiptV1],
+) -> Result<BTreeMap<Digest32, StableId>, TerminalCellError> {
+    if !(2..=MAX_SOURCE_RECORDS).contains(&receipts.len()) {
+        return Err(TerminalCellError::Unsupported("receipt count"));
+    }
+    let mut grid = BTreeMap::new();
+    let mut states = BTreeSet::new();
+    for receipt in receipts {
+        let mut canonical = receipts[0].clone();
+        canonical.state_digest = receipt.state_digest;
+        canonical.set_id = receipt.set_id.clone();
+        if receipt != &canonical || receipt.omitted_count_bound != 0 {
+            return Err(TerminalCellError::Unsupported("mixed occurrence schemas"));
+        }
+        let key = validate_candidate_set_completeness(receipt)
+            .map_err(|_| TerminalCellError::Unsupported("invalid occurrence"))?;
+        let sensor = StableId::new(receipt.state_digest.to_string())
+            .map_err(|_| TerminalCellError::Unsupported("invalid occurrence state"))?;
+        states.insert(sensor.clone());
+        if grid.insert(key, sensor).is_some() {
+            return Err(TerminalCellError::Unsupported("duplicate occurrence"));
+        }
+    }
+    if !(2..=128).contains(&states.len()) {
+        return Err(TerminalCellError::Unsupported("state count"));
+    }
+    Ok(grid)
+}
+
+fn freeze_terminal_inner(
+    owner: &LedgerWriter,
+    dataset: &DatasetSnapshotReceiptV3,
     mut profile: TerminalCellProfileV1,
+    sensors: TerminalSensors,
     now: u64,
 ) -> Result<FrozenTerminalCellV1, TerminalCellError> {
     if dataset.snapshot.objective_digest != profile.objective_digest
@@ -105,6 +318,8 @@ pub fn freeze_terminal_cell_from_owner_v1(
     let mut found = BTreeSet::new();
     let mut decisions = BTreeMap::new();
     let mut outcomes = BTreeMap::new();
+    let executable = matches!(&sensors, TerminalSensors::Executable(_));
+    let mut policy = None;
     for record in owner.read_dataset_records(dataset, now)? {
         if !frozen.contains(&record.event_digest) {
             continue;
@@ -113,6 +328,19 @@ pub fn freeze_terminal_cell_from_owner_v1(
         match &record.event {
             LedgerEvent::AuthenticatedDecisionV2(value) => {
                 let mut actions = value.candidate_ids.clone();
+                if executable {
+                    let signed_count = actions.len();
+                    actions.retain(|id| id.as_str() != "abstain");
+                    if signed_count != actions.len() + 1
+                        || value.selected_candidate_id.as_str() == "abstain"
+                        || value.selected_propensity.raw() == 0
+                    {
+                        return Err(TerminalCellError::Unsupported("reserved disposition"));
+                    }
+                    if *policy.get_or_insert(value.policy_digest) != value.policy_digest {
+                        return Err(TerminalCellError::Unsupported("mixed policy"));
+                    }
+                }
                 actions.sort();
                 if value.objective_digest != profile.objective_digest
                     || value.run_snapshot_digest != profile.run_snapshot_digest
@@ -161,6 +389,15 @@ pub fn freeze_terminal_cell_from_owner_v1(
     if found != frozen || decisions.is_empty() || decisions.len() != outcomes.len() {
         return Err(TerminalCellError::Unsupported("incomplete owner evidence"));
     }
+    if let TerminalSensors::ByOccurrence(grid) | TerminalSensors::Executable(grid) = &sensors {
+        let actual = decisions
+            .values()
+            .map(|d| d.candidate_completeness_digest)
+            .collect::<BTreeSet<_>>();
+        if (executable && actual.len() != decisions.len()) || !actual.iter().eq(grid.keys()) {
+            return Err(TerminalCellError::Unsupported("occurrence coverage"));
+        }
+    }
     let mut samples = Vec::with_capacity(outcomes.len());
     for (episode, (outcome, evidence_digest)) in outcomes {
         let decision = decisions
@@ -168,7 +405,15 @@ pub fn freeze_terminal_cell_from_owner_v1(
             .ok_or(TerminalCellError::Unsupported("orphan outcome"))?;
         samples.push(TabularOperatorSampleV1 {
             sample_id: outcome.record_id,
-            sensor_id: profile.sensor_id.clone(),
+            sensor_id: match &sensors {
+                TerminalSensors::Constant => profile.sensor_id.clone(),
+                TerminalSensors::ByReceipt(grid)
+                | TerminalSensors::ByOccurrence(grid)
+                | TerminalSensors::Executable(grid) => grid
+                    .get(&decision.candidate_completeness_digest)
+                    .ok_or(TerminalCellError::Unsupported("undeclared terminal state"))?
+                    .clone(),
+            },
             action_id: decision.selected_candidate_id.clone(),
             target: outcome
                 .value
@@ -184,6 +429,37 @@ pub fn freeze_terminal_cell_from_owner_v1(
         bytes.extend_from_slice(&(id.as_str().len() as u64).to_be_bytes());
         bytes.extend_from_slice(id.as_str().as_bytes());
     }
+    let by_occurrence = matches!(&sensors, TerminalSensors::ByOccurrence(_));
+    let sensor_ids = match sensors {
+        TerminalSensors::Constant => vec![profile.sensor_id],
+        TerminalSensors::ByReceipt(grid)
+        | TerminalSensors::ByOccurrence(grid)
+        | TerminalSensors::Executable(grid) => {
+            let mut bound = if executable {
+                b"hepta.terminal-cell.profile.v4.executable-abstain-reserved".to_vec()
+            } else if by_occurrence {
+                b"hepta.terminal-cell.profile.v3.occurrences".to_vec()
+            } else {
+                b"hepta.terminal-cell.profile.v2.partition".to_vec()
+            };
+            bound.extend_from_slice(Digest32::of_bytes(&bytes).as_array());
+            bound.extend_from_slice(&(grid.len() as u64).to_be_bytes());
+            for (key, sensor) in &grid {
+                bound.extend_from_slice(key.as_array());
+                bound.extend_from_slice(&(sensor.as_str().len() as u64).to_be_bytes());
+                bound.extend_from_slice(sensor.as_str().as_bytes());
+            }
+            bytes = bound;
+            if by_occurrence || executable {
+                grid.into_values()
+                    .collect::<BTreeSet<_>>()
+                    .into_iter()
+                    .collect()
+            } else {
+                grid.into_values().collect()
+            }
+        }
+    };
     let profile_digest = Digest32::of_bytes(&bytes);
     let plan = TabularOperatorPlanV1 {
         artifact_id: profile.artifact_id,
@@ -194,7 +470,7 @@ pub fn freeze_terminal_cell_from_owner_v1(
         sensor_core_digest: profile.run_snapshot_digest,
         training_profile_digest: profile_digest,
         minimum_samples_per_cell: profile.minimum_samples_per_action,
-        sensor_ids: vec![profile.sensor_id],
+        sensor_ids,
         action_ids: profile.action_ids,
         samples,
     };
@@ -202,6 +478,7 @@ pub fn freeze_terminal_cell_from_owner_v1(
         plan,
         dataset: dataset.clone(),
         frozen_at: now,
+        witnessed_prefix: None,
     })
 }
 
@@ -217,6 +494,10 @@ pub fn fit_terminal_cell_from_owner_v1(
     }
     // Correction or withdrawal between freeze and fitting
     // rejects the candidate rather than quietly training on a stale dataset.
-    owner.revalidate_dataset_snapshot(&frozen.dataset, now)?;
+    if let Some(prefix) = frozen.witnessed_prefix_v4() {
+        prefix.read_records(owner, &frozen.dataset, now)?;
+    } else {
+        owner.revalidate_dataset_snapshot(&frozen.dataset, now)?;
+    }
     fit_tabular_operator_strict_v2(frozen.plan).map_err(TerminalCellError::Fit)
 }

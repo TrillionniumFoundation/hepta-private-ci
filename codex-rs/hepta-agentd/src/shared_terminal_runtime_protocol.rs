@@ -31,6 +31,8 @@ use crate::PublishedSharedTerminalCandidateV1;
 use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
 use crate::SignedDecisionReplayBindingV1;
+use crate::shared_terminal_cell::ReplayLayout;
+use codex_hepta_learning_ledger::CandidateSetCompletenessReceiptV1;
 
 /// Native typed values, not a public wire protocol. Signatures and open files
 /// must be supplied by the already authorized owner composition.
@@ -200,6 +202,7 @@ pub struct SharedTerminalRuntimeModelV1 {
 }
 
 pub(super) struct Command {
+    pub(super) layout: ReplayLayout,
     pub(super) request: SharedTerminalRuntimeRequestV1,
     pub(super) response:
         oneshot::Sender<Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1>>,
@@ -215,6 +218,73 @@ impl SharedTerminalRuntimeHandleV1 {
     pub async fn call(
         &self,
         request: SharedTerminalRuntimeRequestV1,
+    ) -> Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1> {
+        self.enqueue(request, ReplayLayout::Pooled).await
+    }
+
+    /// Keep the public V1 enum exhaustive. The partition is attached only to
+    /// the generator-attested training request and is checked before enqueue.
+    pub async fn train_partitioned_bound_v3(
+        &self,
+        policy_id: Sha256Digest,
+        dataset: Box<DatasetSnapshotReceiptV3>,
+        profile: TerminalCellProfileV1,
+        source_bindings: Vec<SignedDecisionReplayBindingV1>,
+        receipts: Vec<CandidateSetCompletenessReceiptV1>,
+    ) -> Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1> {
+        if !(2..=4096).contains(&receipts.len()) {
+            return Err(SharedTerminalRuntimeErrorV1::Binding("partition count"));
+        }
+        self.enqueue(
+            SharedTerminalRuntimeRequestV1::TrainBound {
+                policy_id,
+                dataset,
+                profile,
+                source_bindings,
+            },
+            ReplayLayout::Partitioned(receipts),
+        )
+        .await
+    }
+
+    /// Generator-attested Selected events only. Keep the signed abstain
+    /// disposition in the ledger while estimating every executable action.
+    /// Each occurrence needs a Decision and Outcome in the 4096-record cut.
+    /// Retain and supply the Evaluator evidence used by the Freeze command.
+    pub async fn train_executable_bound_v4(
+        &self,
+        policy_id: Sha256Digest,
+        dataset: Box<DatasetSnapshotReceiptV3>,
+        profile: TerminalCellProfileV1,
+        source_bindings: Vec<SignedDecisionReplayBindingV1>,
+        receipts: Vec<CandidateSetCompletenessReceiptV1>,
+        freeze_evidence: SignedLearningEvidenceV1,
+    ) -> Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1> {
+        if !(2..=2048).contains(&receipts.len())
+            || source_bindings.len() != receipts.len()
+            || !(1..128).contains(&profile.action_ids.len())
+            || !(2 * receipts.len()..=4096).contains(&dataset.snapshot.source_record_digests.len())
+        {
+            return Err(SharedTerminalRuntimeErrorV1::Binding(
+                "executable cohort bounds",
+            ));
+        }
+        self.enqueue(
+            SharedTerminalRuntimeRequestV1::TrainBound {
+                policy_id,
+                dataset,
+                profile,
+                source_bindings,
+            },
+            ReplayLayout::Executable(receipts, Box::new(freeze_evidence)),
+        )
+        .await
+    }
+
+    async fn enqueue(
+        &self,
+        request: SharedTerminalRuntimeRequestV1,
+        layout: ReplayLayout,
     ) -> Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1> {
         if let SharedTerminalRuntimeRequestV1::PrepareNativeTerminal {
             observation,
@@ -250,7 +320,11 @@ impl SharedTerminalRuntimeHandleV1 {
         }
         let (response, receive) = oneshot::channel();
         self.sender
-            .try_send(Command { request, response })
+            .try_send(Command {
+                request,
+                response,
+                layout,
+            })
             .map_err(|error| match error {
                 mpsc::error::TrySendError::Full(_) => SharedTerminalRuntimeErrorV1::Busy,
                 mpsc::error::TrySendError::Closed(_) => SharedTerminalRuntimeErrorV1::Closed,

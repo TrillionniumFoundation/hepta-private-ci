@@ -89,6 +89,11 @@ pub(super) fn learning(
     )
 }
 
+enum Scale {
+    Standard,
+    PairedReplay,
+}
+
 pub(crate) struct Fixture {
     pub root: tempfile::TempDir,
     pub registry: FleetRegistry,
@@ -105,6 +110,31 @@ pub(crate) struct Fixture {
 
 impl Fixture {
     pub async fn new(mode: WitnessMode) -> Self {
+        let pins = AgentdIntuitionPolicyPinsV2 {
+            policy_profile_digest: digest("native-policy-profile"),
+            policy_digest: digest("native-policy"),
+            policy_generation: codex_hepta_intuition::PolicyGeneration::new(1)
+                .expect("policy generation"),
+            objective_class_digest: digest("native-objective-class"),
+            model_artifact_digest: digest("native-model"),
+            scorer_contract_digest: digest("native-scorer"),
+            calibration_artifact_digest: digest("native-calibration"),
+            ood_artifact_digest: digest("native-ood"),
+            risk_rule_digest: digest("native-risk-rule"),
+            rng_owner_digest: None,
+        };
+        Self::with_pins(mode, pins).await
+    }
+
+    pub async fn with_pins(mode: WitnessMode, pins: AgentdIntuitionPolicyPinsV2) -> Self {
+        Self::create(mode, pins, Scale::Standard).await
+    }
+
+    pub async fn for_paired_replay(pins: AgentdIntuitionPolicyPinsV2) -> Self {
+        Self::create(WitnessMode::Writable, pins, Scale::PairedReplay).await
+    }
+
+    async fn create(mode: WitnessMode, pins: AgentdIntuitionPolicyPinsV2, scale: Scale) -> Self {
         let root = tempfile::tempdir().expect("temporary root");
         let canonical = root.path().canonicalize().expect("canonical root");
         let fleet_path = canonical.join("fleet");
@@ -138,19 +168,38 @@ impl Fixture {
         .expect("real config");
         let identity = config.identity().clone();
         let now = crate::authbus_ingress::now_ms().expect("native millisecond clock");
-        let (learning, signing) = learning(&canonical.join("learning"), mode, now);
-        let pins = AgentdIntuitionPolicyPinsV2 {
-            policy_profile_digest: digest("native-policy-profile"),
-            policy_digest: digest("native-policy"),
-            policy_generation: codex_hepta_intuition::PolicyGeneration::new(1)
-                .expect("policy generation"),
-            objective_class_digest: digest("native-objective-class"),
-            model_artifact_digest: digest("native-model"),
-            scorer_contract_digest: digest("native-scorer"),
-            calibration_artifact_digest: digest("native-calibration"),
-            ood_artifact_digest: digest("native-ood"),
-            risk_rule_digest: digest("native-risk-rule"),
-            rng_owner_digest: None,
+        let (learning, signing, artifacts) = match scale {
+            Scale::Standard => {
+                let (sink, signing) = learning(&canonical.join("learning"), mode, now);
+                (
+                    sink,
+                    signing,
+                    artifact_owner(&canonical.join("artifacts"), now),
+                )
+            }
+            Scale::PairedReplay => {
+                // Only this test extends the synthetic clocks and record cap.
+                let window_ms = 600_000;
+                let (writer, signing) = owners::learning_with_limits(
+                    &canonical.join("learning"),
+                    mode,
+                    now,
+                    512,
+                    window_ms,
+                )
+                .expect("paired ledger");
+                let artifacts = owners::artifact_owner_with_window(
+                    &canonical.join("artifacts"),
+                    now,
+                    window_ms,
+                )
+                .expect("paired registry");
+                (
+                    Arc::new(IntuitionPolicyLearningSink::new(writer)),
+                    Signing(signing),
+                    artifacts,
+                )
+            }
         };
         let host = Arc::new(
             AgentdIntuitionPolicyHostV1::new_product(
@@ -189,7 +238,7 @@ impl Fixture {
             1,
             replay,
             Arc::clone(&learning),
-            artifact_owner(&canonical.join("artifacts"), now),
+            artifacts,
             1,
         )
         .expect("native bootstrap");

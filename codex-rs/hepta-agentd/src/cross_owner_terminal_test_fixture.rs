@@ -307,6 +307,7 @@ impl Fixture {
                     &dataset_a,
                     profile,
                     bindings.clone(),
+                    crate::shared_terminal_cell::ReplayLayout::Pooled,
                     now_ms(),
                 )
             })
