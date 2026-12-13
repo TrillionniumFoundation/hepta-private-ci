@@ -110,6 +110,74 @@ class DriftTests(unittest.TestCase):
         self.assertGreater(solutions["plans"]["protect_ce_1.645"]["lower"],float(LEVEL))
 
 
+class ExecutionTests(unittest.TestCase):
+    def test_linear_oracle(self):
+        from capped import vertices,A,B,C,D,NC
+        rng=np.random.default_rng(75284)
+        for _ in range(20):
+            t=rng.normal(size=NC)
+            w=vertices(t)
+            ref=c.linprog(t,A_eq=A,b_eq=B,A_ub=C,b_ub=D,bounds=(0,None))
+            self.assertTrue(ref.success)
+            self.assertAlmostEqual(w@t,ref.fun,places=9)
+            np.testing.assert_array_equal(A@w,B)
+            self.assertLessEqual(float(np.max(C@w-D)),0.)
+
+    def test_exact_row_intervals(self):
+        from capped import build
+        from tail import bounds,envelope,T
+        from single import fit,inference,NC,active,counts
+        train=fake(20)
+        bag=fake(1,776)
+        model=fit(train)
+        actions=[inference(model,bag[1][0],i) for i in range(NC)]
+        array=[np.asarray(v) for v in zip(*actions)]
+        lo,hi=bounds(array,[v[0] for v in bag[2]],scales(train[2]))
+        from tail import M
+        gram=build(train,bag,active()["spec"])[1][0]
+        self.assertTrue(np.all((lo/M<=gram)&(gram<=hi/M)))
+        p=np.array(counts(16,active()))
+        value=float(p@gram@p)/(T*T)
+        for kind in ("capped","uniform","free"):
+            lb,ub=envelope(lo,hi,p,kind)
+            self.assertLessEqual(float(lb),value+1.e-12)
+            self.assertLessEqual(lb,ub)
+        for atom in (-1,NC,0.5):
+            with self.assertRaises(ValueError):
+                inference(model,bag[1][0],atom)
+
+    def test_generated_draws(self):
+        from capped import A,B,C,D
+        from draw import counts,source,active,decode
+        receipt=json.loads((HERE/'draw_results.json').read_text())
+        for bits in (8,16):
+            n=1<<bits
+            p=np.asarray(counts(bits,active()))
+            self.assertEqual(m.sha(source(bits)),receipt[str(bits)]['source_sha256'])
+            self.assertEqual(source(bits),(HERE/f'drift_draw{bits}.hia').read_bytes())
+            np.testing.assert_array_equal(A@p,n*B)
+            self.assertLessEqual((C@p-n*D).max(),0.)
+            self.assertEqual(receipt[str(bits)]['machine'],n+4)
+            for t in (-1,n):
+                with self.assertRaises(ValueError):decode(bits,active(),t)
+
+    def test_saved_single(self):
+        single=json.loads((HERE/'single_results.json').read_text())
+        tails=json.loads((HERE/'tail_results.json').read_text())
+        self.assertEqual(single["realizations"],(31+54+133)*196)
+        for group in ('reference','two_phrases'):
+            low,high=tails[group]["deployed"]["interval"]
+            self.assertLess(high,float(LEVEL))
+            self.assertTrue(low<=single[group]["16"]["mean"][0]<=high)
+            self.assertEqual(single[group]["different"],[0,0,0])
+            self.assertEqual(single[group]["16"]["above"],tails[group]["deployed"]["requests"]["impossible"])
+            counts=[]
+            for method in ("deployed","capped","uniform","free"):
+                row=tails[group][method]["requests"]
+                self.assertEqual(row["undecided"],0)
+                counts.append(row["impossible"])
+            self.assertEqual(counts,sorted(counts,reverse=True))
+
+
 if __name__=="__main__":
     unittest.main()
-
