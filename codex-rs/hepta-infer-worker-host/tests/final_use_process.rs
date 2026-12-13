@@ -3,6 +3,7 @@
 use std::collections::BTreeSet;
 use std::error::Error as StdError;
 use std::os::unix::fs::PermissionsExt;
+use std::path::Path;
 use std::path::PathBuf;
 use std::process::Stdio;
 use std::time::Duration;
@@ -28,8 +29,14 @@ type Result<T> = std::result::Result<T, Box<dyn StdError + Send + Sync>>;
 #[tokio::test]
 async fn linux_connected_peer_is_bound_before_and_after_grant_exchange() -> Result<()> {
     // Bazel's scratch ancestors are not necessarily trusted by the issuer.
-    // Use the system sticky directory and retain the test's private child.
-    let directory = tempfile::tempdir_in("/tmp")?;
+    // Use the system sticky directory by default, or the same explicit private
+    // test location as the native capture fixtures. Both use the real checks.
+    let fixture_root = std::env::var_os("HEPTA_NATIVE_CAPTURE_TEST_TMPDIR");
+    let directory = tempfile::tempdir_in(
+        fixture_root
+            .as_deref()
+            .map_or_else(|| Path::new("/tmp"), Path::new),
+    )?;
     std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(0o700))?;
     let socket = directory.path().join("process-bound.sock");
     let signer = SigningKey::from_bytes(&[45; 32]);
