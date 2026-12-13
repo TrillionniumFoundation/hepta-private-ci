@@ -50,6 +50,112 @@ use crate::compaction_checkpoint_host::AgentdCompactionCheckpointHostV1;
 pub(super) const OWNER: &str = "00000000-0000-4000-8000-00000000c069";
 pub(super) const REVOKED: &str = "metadata recovery fixture authority revoked";
 
+// Exact original FENCE_SCHEMA objects. Keep the runtime schema equality check
+// below so this fixture cannot silently diverge from the real owner schema.
+#[cfg(unix)]
+const LEGACY_RECOVERY_FENCE_SCHEMA: &str = r#"
+CREATE TABLE IF NOT EXISTS compaction_owner_fence_v2 (
+    owner_id TEXT PRIMARY KEY NOT NULL,
+    root_key_digest TEXT NOT NULL CHECK (length(root_key_digest) = 64),
+    lease_token_digest TEXT NOT NULL CHECK (length(lease_token_digest) = 64),
+    lease_epoch INTEGER NOT NULL CHECK (lease_epoch > 0),
+    lease_expires_at_unix_seconds INTEGER NOT NULL CHECK (lease_expires_at_unix_seconds > 0),
+    updated_at_unix_seconds INTEGER NOT NULL CHECK (updated_at_unix_seconds >= 0)
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS compaction_manifest_log_v2 (
+    owner_id TEXT NOT NULL,
+    manifest_digest TEXT NOT NULL CHECK (length(manifest_digest) = 64),
+    sequence INTEGER NOT NULL CHECK (sequence > 0),
+    predecessor_manifest_digest TEXT CHECK (
+        predecessor_manifest_digest IS NULL OR length(predecessor_manifest_digest) = 64
+    ),
+    root_key_digest TEXT NOT NULL CHECK (length(root_key_digest) = 64),
+    manifest_bytes BLOB NOT NULL CHECK (length(manifest_bytes) BETWEEN 1 AND 1048576),
+    activated_at_unix_seconds INTEGER NOT NULL CHECK (activated_at_unix_seconds >= 0),
+    PRIMARY KEY (owner_id, manifest_digest),
+    UNIQUE (owner_id, sequence)
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS active_compaction_manifest_v2 (
+    owner_id TEXT PRIMARY KEY NOT NULL,
+    manifest_digest TEXT NOT NULL CHECK (length(manifest_digest) = 64),
+    sequence INTEGER NOT NULL CHECK (sequence > 0),
+    updated_at_unix_seconds INTEGER NOT NULL CHECK (updated_at_unix_seconds >= 0),
+    FOREIGN KEY (owner_id, manifest_digest)
+      REFERENCES compaction_manifest_log_v2(owner_id, manifest_digest) ON DELETE RESTRICT
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS compaction_nonce_reservations_v2 (
+    owner_id TEXT NOT NULL,
+    role TEXT NOT NULL CHECK (
+        role IN ('retention-selector', 'semantic-generator', 'tokenizer', 'evaluator')
+    ),
+    key_id TEXT NOT NULL,
+    trust_epoch INTEGER NOT NULL CHECK (trust_epoch > 0),
+    nonce_digest TEXT NOT NULL CHECK (length(nonce_digest) = 64),
+    request_digest TEXT NOT NULL CHECK (length(request_digest) = 64),
+    idempotency_key TEXT NOT NULL,
+    reserved_at_unix_seconds INTEGER NOT NULL CHECK (reserved_at_unix_seconds >= 0),
+    PRIMARY KEY (owner_id, role, key_id, trust_epoch, nonce_digest)
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS compaction_publication_admissions_v2 (
+    owner_id TEXT NOT NULL,
+    idempotency_key TEXT NOT NULL,
+    request_digest TEXT NOT NULL CHECK (length(request_digest) = 64),
+    archive_digest TEXT NOT NULL CHECK (length(archive_digest) = 64),
+    checkpoint_digest TEXT NOT NULL CHECK (length(checkpoint_digest) = 64),
+    root_key_digest TEXT NOT NULL CHECK (length(root_key_digest) = 64),
+    manifest_digest TEXT NOT NULL CHECK (length(manifest_digest) = 64),
+    publication_digest TEXT CHECK (
+        publication_digest IS NULL OR length(publication_digest) = 64
+    ),
+    state TEXT NOT NULL CHECK (state IN ('reserved', 'committed')),
+    retain_source_until_unix_seconds INTEGER NOT NULL CHECK (
+        retain_source_until_unix_seconds >= 0
+    ),
+    reserved_at_unix_seconds INTEGER NOT NULL CHECK (reserved_at_unix_seconds >= 0),
+    committed_at_unix_seconds INTEGER,
+    released_at_unix_seconds INTEGER,
+    PRIMARY KEY (owner_id, idempotency_key),
+    UNIQUE (owner_id, checkpoint_digest)
+) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS compaction_admission_checkpoint_v2
+  ON compaction_publication_admissions_v2(owner_id, checkpoint_digest, state);
+CREATE TRIGGER IF NOT EXISTS compaction_manifest_log_v2_no_update
+BEFORE UPDATE ON compaction_manifest_log_v2 BEGIN
+  SELECT RAISE(ABORT, 'signed compaction manifests are immutable');
+END;
+CREATE TRIGGER IF NOT EXISTS compaction_manifest_log_v2_no_delete
+BEFORE DELETE ON compaction_manifest_log_v2 BEGIN
+  SELECT RAISE(ABORT, 'signed compaction manifests are append-only');
+END;
+CREATE TRIGGER IF NOT EXISTS compaction_nonce_reservations_v2_no_update
+BEFORE UPDATE ON compaction_nonce_reservations_v2 BEGIN
+  SELECT RAISE(ABORT, 'compaction nonce reservations are immutable');
+END;
+CREATE TRIGGER IF NOT EXISTS compaction_nonce_reservations_v2_no_delete
+BEFORE DELETE ON compaction_nonce_reservations_v2 BEGIN
+  SELECT RAISE(ABORT, 'compaction nonce reservations are append-only');
+END;
+CREATE TRIGGER IF NOT EXISTS compaction_admission_identity_v2
+BEFORE UPDATE ON compaction_publication_admissions_v2
+WHEN NEW.owner_id != OLD.owner_id
+ OR NEW.idempotency_key != OLD.idempotency_key
+ OR NEW.request_digest != OLD.request_digest
+ OR NEW.archive_digest != OLD.archive_digest
+ OR NEW.checkpoint_digest != OLD.checkpoint_digest
+ OR NEW.root_key_digest != OLD.root_key_digest
+ OR NEW.manifest_digest != OLD.manifest_digest
+ OR NEW.retain_source_until_unix_seconds != OLD.retain_source_until_unix_seconds
+ OR NEW.reserved_at_unix_seconds != OLD.reserved_at_unix_seconds
+ OR (OLD.state = 'committed' AND NEW.state != 'committed')
+BEGIN
+  SELECT RAISE(ABORT, 'compaction admission identity is immutable');
+END;
+CREATE TRIGGER IF NOT EXISTS compaction_admission_v2_no_delete
+BEFORE DELETE ON compaction_publication_admissions_v2 BEGIN
+  SELECT RAISE(ABORT, 'compaction admissions are append-only');
+END;
+"#;
+
 pub(super) struct FixtureClock(pub(super) AtomicU64);
 impl AuthorityClock for FixtureClock {
     fn now_unix_ms(&self) -> Result<u64, AuthorityTrustError> {
@@ -299,9 +405,22 @@ impl RuntimeFixture {
             .execute(&mut *connection)
             .await?;
         let mut transaction = connection.begin_with("BEGIN IMMEDIATE").await?;
-        for definition in definitions {
-            sqlx::raw_sql(&definition).execute(&mut *transaction).await?;
-        }
+        sqlx::raw_sql(LEGACY_RECOVERY_FENCE_SCHEMA)
+            .execute(&mut *transaction)
+            .await?;
+        let recreated: Vec<String> = sqlx::query_scalar(
+            "SELECT sql FROM sqlite_schema WHERE name IN (
+               'compaction_owner_fence_v2', 'compaction_manifest_log_v2',
+               'active_compaction_manifest_v2', 'compaction_nonce_reservations_v2',
+               'compaction_publication_admissions_v2', 'compaction_admission_checkpoint_v2',
+               'compaction_manifest_log_v2_no_update', 'compaction_manifest_log_v2_no_delete',
+               'compaction_nonce_reservations_v2_no_update', 'compaction_nonce_reservations_v2_no_delete',
+               'compaction_admission_identity_v2', 'compaction_admission_v2_no_delete')
+             ORDER BY CASE type WHEN 'table' THEN 0 WHEN 'index' THEN 1 ELSE 2 END, name",
+        )
+        .fetch_all(&mut *transaction)
+        .await?;
+        ensure!(recreated == definitions);
         // Preserve every original owner and signed-manifest column. The source
         // was created by the actual root-authenticated product opener above.
         sqlx::raw_sql(
