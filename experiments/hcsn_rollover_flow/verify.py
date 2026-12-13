@@ -1,5 +1,6 @@
 """Offline checks for the rollover-flow research package. Run from this folder."""
 import argparse
+import shutil
 import collections
 import csv
 import json
@@ -24,7 +25,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--proof", action="store_true", help="recompute integer enclosures")
     parser.add_argument("--data", type=Path, help="R10 extracted input root")
+    parser.add_argument("--runtime", type=Path, help="compiled hcsn_rollover example with --data")
     opt = parser.parse_args()
+    if opt.runtime and not opt.data:
+        parser.error("--runtime requires --data")
     assert __debug__, "run with Python assertions enabled"
     for key in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS", "BLIS_NUM_THREADS"):
         os.environ[key] = "1"
@@ -49,12 +53,23 @@ def main():
     run(*py, "rewrite/verify.py")
     run(*py, "-m", "robust.circuits")
     run(*py, "-m", "native.check")
+    run(*py, "-m", "solve.verify")
+    run(*py, "-m", "sequence.check")
+    assert json.loads(run(*py, "-m", "hx_noise.receiver", capture=True)) == json.loads(
+        (ROOT/"hx_noise/receiver.json").read_text())
+    for package in ("joint", "sender", "sparse", "softgate"):
+        run(*py, "-m", package+".check", *(["--inputs", str(opt.data.resolve())] if opt.data else []))
     if opt.proof:
+        for module in ("validate", "edit", "response", "sensitivity"):
+            payload = json.loads(run(*py, "-m", "moving."+module, capture=True))
+            assert payload
+
         with tempfile.TemporaryDirectory() as build:
-            for stem in ("proof", "fast"):
+            for folder,stem in (("theory","proof"), ("theory","fast"), ("hx_noise","noise"),
+                                ("hx_noise","separation"), ("moving","domain")):
                 exe = str(Path(build)/stem)
-                run("g++", "-O3", "-std=c++17", "theory/"+stem+".cpp", "-lgmpxx", "-lgmp", "-o", exe)
-                assert run(exe, capture=True) == (ROOT/"theory"/(stem+".jsonl")).read_bytes()
+                run("g++", "-O3", "-std=c++17", folder+"/"+stem+".cpp", "-lgmpxx", "-lgmp", "-o", exe)
+                assert run(exe, capture=True) == (ROOT/folder/(stem+".jsonl")).read_bytes()
     if opt.data:
         data = str(opt.data.resolve())
         run(*py, "-m", "adaptive.check", data)
@@ -62,6 +77,29 @@ def main():
         for key, record in json.loads((ROOT/"native/replay.json").read_text()).items():
             assert all(results[key][k] == v for k, v in record.items() if k != 'max_abs')
             assert results[key]['max_abs'] < 2e-12
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp)
+            for f in (ROOT/"update").glob("*.csv"):
+                shutil.copy(f,out)
+            run(*py,"-m","update.check",data,"--out",temp)
+            if opt.proof:
+                for name in ("*_lock.csv","alternate*.csv"):
+                    for f in (ROOT/"solve").glob(name):
+                        shutil.copy(f,out)
+                run(*py,"-m","solve.reaudit",data,"--out",temp)
+                with (out/"reaudit.csv").open() as f:
+                    records=list(csv.DictReader(f))
+                assert len(records)==45
+                assert sum(int(r["passed"]) for r in records)==40
+                assert all(not int(r["passed"]) or r["first_hit"]==r["solves"] for r in records)
+        if opt.runtime:
+            actual=json.loads(run(*py, "-m", "runtime.replay", data, str(opt.runtime.resolve()), capture=True))
+            expected=json.loads((ROOT/"runtime/replay.json").read_text())
+            assert actual.keys()==expected.keys()
+            for key,r in actual.items():
+                assert r.pop("max_score_error") < 5e-7
+                expected[key].pop("max_score_error")
+                assert expected[key] == r
     print("Passed selected checks. Timed training, remote execution and HIA services are separate.")
 
 
