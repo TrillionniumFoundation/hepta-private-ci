@@ -44,6 +44,12 @@ impl Fixture {
     }
 
     async fn with_profile(profile: crate::intuition_policy_serving::ServingProfile) -> Self {
+        Self::with_config(profile).await.0
+    }
+
+    async fn with_config(
+        profile: crate::intuition_policy_serving::ServingProfile,
+    ) -> (Self, crate::AgentdConfig) {
         let temp = tempfile::tempdir().unwrap();
         let root = temp.path().canonicalize().unwrap();
         std::fs::set_permissions(&root, std::fs::Permissions::from_mode(0o700)).unwrap();
@@ -66,6 +72,16 @@ impl Fixture {
                 AgentLifecycle::Starting,
             )
             .unwrap();
+        let config = crate::AgentdConfig::load(
+            fleet.as_path().to_path_buf(),
+            agent.clone(),
+            1,
+            record.layout.home_root().to_path_buf(),
+            record.layout.run_root().to_path_buf(),
+            record.layout.home_root().to_path_buf(),
+            workspace.clone(),
+        )
+        .expect("real Starting configuration");
         registry
             .compare_and_transition(
                 &agent,
@@ -146,7 +162,7 @@ impl Fixture {
         .await
         .unwrap();
         assert!(fixture.state.authbus.set(Arc::new(host)).is_ok());
-        fixture
+        (fixture, config)
     }
 
     fn trust(&self, revoked: bool) {

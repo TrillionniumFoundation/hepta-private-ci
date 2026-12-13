@@ -58,6 +58,12 @@ pub use input::AgentdObjectiveInputOwnerV1;
 pub use input::AgentdObservedObjectiveInputV1;
 pub use input::ObjectiveInputCapacityV1;
 
+#[path = "terminal_host.rs"]
+mod terminal_host;
+pub use terminal_host::AgentdTerminalHostV4;
+pub use terminal_host::AgentdTerminalOwnersV4;
+pub use terminal_host::AgentdTerminalStageV4;
+
 pub(crate) enum ObjectiveStartResult {
     Admitted(ObjectiveRunAdmission),
     Conflict {

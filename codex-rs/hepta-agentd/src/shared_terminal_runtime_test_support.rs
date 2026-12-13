@@ -27,8 +27,12 @@ use crate::shared_terminal_runtime::SharedTerminalRuntimeOwnerV1;
 
 #[path = "native_terminal_owners_test_support.rs"]
 mod owners;
+#[cfg(unix)]
+pub(crate) use owners::Signing as TerminalSigning;
 pub(crate) use owners::WitnessMode;
 pub(crate) use owners::digest;
+#[cfg(unix)]
+pub(crate) use owners::learning_for_objective;
 
 // The unit suite retains its established assertion boundary. Shared setup
 // itself returns errors so the public integration can propagate every failure.
@@ -70,7 +74,7 @@ pub(super) fn decision(name: &str) -> codex_hepta_learning_ledger::ProductionDec
     owners::decision(name).expect("fixture Decision")
 }
 
-pub(super) fn artifact_owner(
+pub(crate) fn artifact_owner(
     path: &Path,
     now: u64,
 ) -> codex_hepta_learning_artifacts::LearningArtifactOwnerService {

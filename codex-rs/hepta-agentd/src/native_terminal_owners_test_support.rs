@@ -40,7 +40,7 @@ pub(crate) struct Signing {
     pub now: u64,
     pub verifier: Arc<LearningEvidenceVerifierV1>,
     pub principals: Vec<AuthenticatedPrincipalV1>,
-    keys: [SigningKey; 3],
+    keys: [SigningKey; 4],
     evidence_window_ms: u64,
 }
 
@@ -63,6 +63,7 @@ impl Signing {
             LearningEvidenceRoleV1::Generator => 0,
             LearningEvidenceRoleV1::Observer => 1,
             LearningEvidenceRoleV1::Evaluator => 2,
+            LearningEvidenceRoleV1::CreditAllocator if self.principals.len() == 4 => 3,
             _ => return Err("unsupported test role".into()),
         };
         let principal = &self.principals[index];
@@ -126,19 +127,37 @@ pub(crate) fn learning_with_limits(
     max_records: usize,
     evidence_window_ms: u64,
 ) -> TestResult<(LedgerWriter, Signing)> {
+    learning_for_objective(path, mode, now, max_records, evidence_window_ms, None)
+}
+
+pub(crate) fn learning_for_objective(
+    path: &Path,
+    mode: WitnessMode,
+    now: u64,
+    max_records: usize,
+    evidence_window_ms: u64,
+    terminal_scope: Option<(Digest32, u64)>,
+) -> TestResult<(LedgerWriter, Signing)> {
     std::fs::create_dir(path)?;
+    // Preserve the original three-key trust digest in every existing fixture.
+    let (objective_digest, authority_epoch, signer_count) = match terminal_scope {
+        Some((objective, epoch)) => (objective, epoch, 4),
+        None => (digest("native-objective"), 7, 3),
+    };
     let keys = [
         SigningKey::from_bytes(&[11; 32]),
         SigningKey::from_bytes(&[22; 32]),
         SigningKey::from_bytes(&[33; 32]),
+        SigningKey::from_bytes(&[44; 32]),
     ];
-    let names = ["generator", "observer", "evaluator"];
+    let names = ["generator", "observer", "evaluator", "allocator"];
     let roles = [
         LearningEvidenceRoleV1::Generator,
         LearningEvidenceRoleV1::Observer,
         LearningEvidenceRoleV1::Evaluator,
+        LearningEvidenceRoleV1::CreditAllocator,
     ];
-    let principals: Vec<_> = names
+    let principals: Vec<_> = names[..signer_count]
         .iter()
         .zip(&keys)
         .map(|(name, key)| {
@@ -147,7 +166,7 @@ pub(crate) fn learning_with_limits(
                 credential_chain_digest: digest(&format!("{name}-credential")),
                 signing_key_digest: Digest32::of_bytes(&key.verifying_key().to_bytes()),
                 scope_digest: digest("native-scope"),
-                authority_epoch: 7,
+                authority_epoch,
                 authenticated_at: now - 1_000,
                 expires_at: now + 2 * evidence_window_ms,
             })
@@ -155,8 +174,8 @@ pub(crate) fn learning_with_limits(
         .collect::<TestResult<Vec<_>>>()?;
     let trust = LearningEvidenceTrustV1 {
         scope_digest: digest("native-scope"),
-        objective_digest: digest("native-objective"),
-        authority_epoch: 7,
+        objective_digest,
+        authority_epoch,
         signers: principals
             .iter()
             .zip(&keys)

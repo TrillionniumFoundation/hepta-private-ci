@@ -383,6 +383,15 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
     let profile = objective_profile();
     let envelope = objective_envelope();
     let objective_context = objective_context(&profile, &envelope);
+    fixture_for_objective(owners, profile, envelope, objective_context)
+}
+
+fn fixture_for_objective(
+    owners: Vec<OwnerBindingV1>,
+    profile: ObjectiveAdmissionProfileV1,
+    envelope: ObjectiveSourceEnvelopeV1,
+    objective_context: ObjectiveAdmissionContextV1,
+) -> Fixture {
     let objective = admit_and_compile_objective_v1(&envelope, &profile, &objective_context)
         .expect("objective admission")
         .compile_result
@@ -1001,6 +1010,69 @@ async fn aborted_owner_work_retains_its_budget_until_computation_finishes() {
 
 #[path = "intelligence_product_signed_tests.rs"]
 mod signed;
+
+#[cfg(unix)]
+pub(crate) fn terminal_fixture(
+    profile: ObjectiveAdmissionProfileV1,
+    envelope: ObjectiveSourceEnvelopeV1,
+    context: ObjectiveAdmissionContextV1,
+    run_id: StableId,
+    running: Generation,
+    authority: PathBuf,
+) -> (
+    AgentdIntelligenceProductRunnerV1,
+    codex_hepta_learning_ledger::ActivatedLearningTrustV1,
+    CanonicalIntelligenceRunRequestV1,
+    AgentdIntelligenceOwnerInputsV1,
+) {
+    let mut owners = owner_bindings();
+    let evaluator = owners
+        .iter_mut()
+        .find(|owner| owner.owner_id.as_str() == "learning.eval")
+        .expect("evaluator");
+    evaluator.key_digest = super::evaluation_tests::fixture_evaluator_key_digest();
+    evaluator.key_epoch = 1;
+    let issued_at_ms = context.now_unix_micros / 1_000;
+    let mut fixture = fixture_for_objective(owners, profile, envelope, context);
+    let snapshot = &fixture.request.snapshot;
+    fixture.request.snapshot = CanonicalIntelligenceSnapshotV1::admit(CanonicalSnapshotRequestV1 {
+        objective_digest: snapshot.objective_digest(),
+        authority_epoch: snapshot.authority_epoch(),
+        body_generation: running,
+        configuration_digest: snapshot.configuration_digest(),
+        revocation_frontier_digest: snapshot.revocation_frontier_digest(),
+        owner_bindings: fixture.owners.clone(),
+    })
+    .expect("Running snapshot");
+    fixture.request.run_id = run_id.clone();
+    fixture.inputs.intuition_request.decision_id = run_id.clone();
+    let snapshot = &fixture.request.snapshot;
+    fixture.inputs.context_request.run_snapshot_digest = snapshot.digest();
+    let binding = AgentdEvaluationBindingV1 {
+        run_id,
+        objective_digest: snapshot.objective_digest(),
+        snapshot_digest: snapshot.digest(),
+        context_receipt_digest: compile(fixture.inputs.context_request.clone())
+            .expect("compile context")
+            .context_digest,
+        candidate_set_digest: codex_hepta_intelligence::build_legal_candidates(
+            fixture.request.legal_candidates.clone(),
+        )
+        .expect("legal candidates")
+        .candidate_set_digest,
+        selected_candidate_id: fixture.inputs.evaluation_request.candidate_id.clone(),
+    };
+    let (trust, signed) = super::evaluation_tests::evidence_fixture(&binding, issued_at_ms);
+    fixture.inputs.signed_evaluation = Some(signed);
+    write_authority_file(
+        &authority,
+        &fixture.owners,
+        snapshot.revocation_frontier_digest(),
+    );
+    let runner = AgentdIntelligenceProductRunnerV1::new(authority, authority_verifier())
+        .expect("canonical runner");
+    (runner, trust, fixture.request, fixture.inputs)
+}
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn canonical_runner_uses_the_durable_running_generation_and_fence() {

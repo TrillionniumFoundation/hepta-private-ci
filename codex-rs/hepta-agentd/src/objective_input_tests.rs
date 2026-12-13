@@ -22,6 +22,9 @@ use serde_json::json;
 use std::os::unix::fs::PermissionsExt;
 use std::sync::Arc;
 use tokio_util::sync::CancellationToken;
+
+#[path = "terminal_host_tests.rs"]
+mod terminal_host_tests;
 fn id(value: &str) -> StableId {
     StableId::new(value).unwrap()
 }

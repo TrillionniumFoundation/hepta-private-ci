@@ -11,6 +11,7 @@ use codex_hepta_learning_artifacts::LearningArtifactManifestV2;
 use codex_hepta_learning_artifacts::LearningArtifactPublishRequestV1;
 use codex_hepta_learning_ledger::AppendReceipt;
 use codex_hepta_learning_ledger::AuthenticatedOutcomeV1;
+use codex_hepta_learning_ledger::CreditAllocationBatchV1;
 use codex_hepta_learning_ledger::DatasetFreezePlanV2;
 use codex_hepta_learning_ledger::DatasetSnapshotReceiptV3;
 use codex_hepta_learning_ledger::HistoricalAppendReceiptV1;
@@ -201,11 +202,24 @@ pub struct SharedTerminalRuntimeModelV1 {
     pub(super) slot: Arc<()>,
 }
 
-pub(super) struct Command {
-    pub(super) layout: ReplayLayout,
-    pub(super) request: SharedTerminalRuntimeRequestV1,
+pub(super) enum Command {
+    Runtime(Box<RuntimeCommand>),
+    PrepareReplay(Box<super::replay::PrepareReplay>),
+}
+
+pub(super) struct RuntimeCommand {
+    pub(super) operation: Operation,
     pub(super) response:
         oneshot::Sender<Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1>>,
+}
+
+pub(super) enum Operation {
+    Request(SharedTerminalRuntimeRequestV1, ReplayLayout),
+    Credit {
+        predecessor: Digest32,
+        batch: CreditAllocationBatchV1,
+        evidence: SignedLearningEvidenceV1,
+    },
 }
 
 /// Cloneable producer endpoint containing no writer, signer or authority issuer.
@@ -215,11 +229,37 @@ pub struct SharedTerminalRuntimeHandleV1 {
 }
 
 impl SharedTerminalRuntimeHandleV1 {
+    pub(crate) fn is_closed(&self) -> bool {
+        self.sender.is_closed()
+    }
+
     pub async fn call(
         &self,
         request: SharedTerminalRuntimeRequestV1,
     ) -> Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1> {
         self.enqueue(request, ReplayLayout::Pooled).await
+    }
+
+    /// Append one independently allocated, conserved batch to the same writer
+    /// as Decision and Outcome. This does not create a second reward sample.
+    /// Retain the exact signed batch and original predecessor for retries.
+    pub async fn append_terminal_credit_v4(
+        &self,
+        predecessor: Digest32,
+        batch: CreditAllocationBatchV1,
+        evidence: SignedLearningEvidenceV1,
+    ) -> Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1> {
+        if !(1..=256).contains(&batch.allocations.len()) {
+            return Err(SharedTerminalRuntimeErrorV1::Binding(
+                "terminal credit allocation count",
+            ));
+        }
+        self.submit(Operation::Credit {
+            predecessor,
+            batch,
+            evidence,
+        })
+        .await
     }
 
     /// Keep the public V1 enum exhaustive. The partition is attached only to
@@ -318,19 +358,27 @@ impl SharedTerminalRuntimeHandleV1 {
                 "source relation count",
             ));
         }
+        self.submit(Operation::Request(request, layout)).await
+    }
+
+    async fn submit(
+        &self,
+        operation: Operation,
+    ) -> Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1> {
         let (response, receive) = oneshot::channel();
-        self.sender
-            .try_send(Command {
-                request,
-                response,
-                layout,
-            })
-            .map_err(|error| match error {
-                mpsc::error::TrySendError::Full(_) => SharedTerminalRuntimeErrorV1::Busy,
-                mpsc::error::TrySendError::Closed(_) => SharedTerminalRuntimeErrorV1::Closed,
-            })?;
+        self.send(Command::Runtime(Box::new(RuntimeCommand {
+            operation,
+            response,
+        })))?;
         receive
             .await
             .map_err(|_| SharedTerminalRuntimeErrorV1::Closed)?
+    }
+
+    pub(super) fn send(&self, command: Command) -> Result<(), SharedTerminalRuntimeErrorV1> {
+        self.sender.try_send(command).map_err(|error| match error {
+            mpsc::error::TrySendError::Full(_) => SharedTerminalRuntimeErrorV1::Busy,
+            mpsc::error::TrySendError::Closed(_) => SharedTerminalRuntimeErrorV1::Closed,
+        })
     }
 }

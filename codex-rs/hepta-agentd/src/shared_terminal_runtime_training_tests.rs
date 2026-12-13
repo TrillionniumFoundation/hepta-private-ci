@@ -134,6 +134,66 @@ async fn qualify_layout(layout: Layout) {
     } else {
         "qualification observations for fixed terminal actions".to_string()
     };
+    let cheap_action = if executable { "fast" } else { "abstain" };
+    let mut rows = vec![
+        ("native-read", "read", FixedQ32::ONE),
+        (
+            if executable {
+                "native-fast"
+            } else {
+                "native-abstain"
+            },
+            cheap_action,
+            FixedQ32::ZERO,
+        ),
+    ];
+    if partitioned {
+        rows.push(("easy-read", "read", FixedQ32::ZERO));
+        if !matches!(layout, Layout::Sparse) {
+            rows.push((
+                if executable {
+                    "easy-fast"
+                } else {
+                    "easy-abstain"
+                },
+                cheap_action,
+                FixedQ32::ONE,
+            ));
+        }
+    }
+    // Aggregate HIA starts a compiler subprocess. Complete its offline inputs
+    // before issuing time-limited test evidence. Per-event HIA stays online.
+    if let Some(w) = kernel.as_mut().filter(|_| !per_event) {
+        // The older HIA paths exercise four aggregate outcomes.
+        let mut sums = [[0_i64; 2]; 2];
+        let mut n = [0_i64; 2];
+        for entry in cases.lines().filter(|s| s.starts_with("fit ")) {
+            let r = entry.split_ascii_whitespace().collect::<Vec<_>>();
+            let label = r[3].parse::<i64>().expect("target");
+            let mut xs = vec![r[4].parse().expect("gap"), label];
+            xs.extend(r[5..].iter().map(|s| s.parse::<i64>().expect("facts")));
+            let [k, other, cheap, slow] = w.call("train", &xs);
+            assert_eq!(k, i64::from(r[2] == "hard"));
+            assert_eq!(
+                slow,
+                (i64::from(other == label) * 50 - 1) * (FixedQ32::ONE.raw() / 50)
+            );
+            let a = usize::try_from(k).expect("state");
+            n[a] += 1;
+            sums[a][0] += cheap;
+            sums[a][1] += slow;
+        }
+        assert_eq!(n, [48, 48]);
+        for (name, action, value) in &mut rows {
+            let state = usize::from(!name.starts_with("easy"));
+            let arm = usize::from(*action == "read");
+            // Match the production estimator's nearest-even rule including negative credits.
+            let units = sums[state][arm].div_euclid(48);
+            let rem = sums[state][arm].rem_euclid(48);
+            let carry = rem > 24 || (rem == 24 && units.rem_euclid(2) != 0);
+            *value = FixedQ32::from_raw(units + i64::from(carry));
+        }
+    }
     let mut fixture = if per_event {
         Fixture::for_paired_replay(product::pins()).await
     } else if executable {
@@ -201,68 +261,11 @@ async fn qualify_layout(layout: Layout) {
     let mut states = Vec::new();
     let mut event_means = None;
     let mut predecessor = Digest32::ZERO;
-    let cheap_action = if executable { "fast" } else { "abstain" };
-    let mut rows = vec![
-        ("native-read", "read", FixedQ32::ONE),
-        (
-            if executable {
-                "native-fast"
-            } else {
-                "native-abstain"
-            },
-            cheap_action,
-            FixedQ32::ZERO,
-        ),
-    ];
-    if partitioned {
-        rows.push(("easy-read", "read", FixedQ32::ZERO));
-        if !matches!(layout, Layout::Sparse) {
-            rows.push((
-                if executable {
-                    "easy-fast"
-                } else {
-                    "easy-abstain"
-                },
-                cheap_action,
-                FixedQ32::ONE,
-            ));
-        }
-    }
     if per_event {
         let events = events::collect(&fixture, kernel.as_mut().expect("worker"), cases).await;
         states = events.receipts;
         event_means = Some(events.means);
         rows.clear();
-    } else if let Some(w) = kernel.as_mut() {
-        // The older HIA paths exercise four aggregate outcomes.
-        let mut sums = [[0_i64; 2]; 2];
-        let mut n = [0_i64; 2];
-        for entry in cases.lines().filter(|s| s.starts_with("fit ")) {
-            let r = entry.split_ascii_whitespace().collect::<Vec<_>>();
-            let label = r[3].parse::<i64>().expect("target");
-            let mut xs = vec![r[4].parse().expect("gap"), label];
-            xs.extend(r[5..].iter().map(|s| s.parse::<i64>().expect("facts")));
-            let [k, other, cheap, slow] = w.call("train", &xs);
-            assert_eq!(k, i64::from(r[2] == "hard"));
-            assert_eq!(
-                slow,
-                (i64::from(other == label) * 50 - 1) * (FixedQ32::ONE.raw() / 50)
-            );
-            let a = usize::try_from(k).expect("state");
-            n[a] += 1;
-            sums[a][0] += cheap;
-            sums[a][1] += slow;
-        }
-        assert_eq!(n, [48, 48]);
-        for (name, action, value) in &mut rows {
-            let state = usize::from(!name.starts_with("easy"));
-            let arm = usize::from(*action == "read");
-            // Match the production estimator's nearest-even rule including negative credits.
-            let units = sums[state][arm].div_euclid(48);
-            let rem = sums[state][arm].rem_euclid(48);
-            let carry = rem > 24 || (rem == 24 && units.rem_euclid(2) != 0);
-            *value = FixedQ32::from_raw(units + i64::from(carry));
-        }
     }
     let (expected_hard, expected_easy) = if let Some(means) = event_means {
         (means[1][1], Some(means[0][1]))
@@ -365,7 +368,7 @@ async fn qualify_layout(layout: Layout) {
     let Reply::Dataset(dataset) = fixture
         .handle
         .call(Request::Freeze {
-            plan,
+            plan: plan.clone(),
             evidence: Box::new(evidence),
         })
         .await
@@ -401,6 +404,40 @@ async fn qualify_layout(layout: Layout) {
                 .collect::<Vec<_>>()
         })
         .expect("one shared owner");
+    let prepared = if executable {
+        let mut changed = freeze_evidence.clone();
+        changed.signature[0] ^= 1;
+        assert!(matches!(
+            fixture
+                .handle
+                .prepare_executable_replay_v4(source.policy_id().clone(), plan.clone(), changed,)
+                .await,
+            Err(Error::Ledger(
+                codex_hepta_learning_ledger::ProductionLedgerError::Evidence(_)
+            ))
+        ));
+        let prepared = fixture
+            .handle
+            .prepare_executable_replay_v4(
+                source.policy_id().clone(),
+                plan.clone(),
+                freeze_evidence.clone(),
+            )
+            .await
+            .expect("owner-derived Replay relations");
+        // The independent writer projection above is only a test oracle.
+        assert_eq!(prepared.dataset(), dataset.as_ref());
+        assert_eq!(
+            prepared.bindings(),
+            bindings
+                .iter()
+                .map(|item| item.binding.clone())
+                .collect::<Vec<_>>()
+        );
+        Some(prepared)
+    } else {
+        None
+    };
     let profile = TerminalCellProfileV1 {
         artifact_id: id("native-trained-terminal"),
         producer_id: id("native-cell-producer"),
@@ -586,17 +623,32 @@ async fn qualify_layout(layout: Layout) {
             Err(Error::Binding("executable cohort bounds"))
         ));
         states.reverse();
-        fixture
-            .handle
-            .train_executable_bound_v4(
-                source.policy_id().clone(),
-                dataset,
-                profile,
-                bindings,
-                states,
-                freeze_evidence.clone(),
-            )
-            .await
+        let prepared = prepared.as_ref().expect("executable projection");
+        let signatures = prepared
+            .bindings()
+            .iter()
+            .map(|binding| {
+                fixture.signing.sign(
+                    LearningEvidenceRoleV1::Generator,
+                    &decision_replay_binding_payload_v1(binding).expect("owner relation"),
+                )
+            })
+            .collect::<Vec<_>>();
+        assert!(matches!(
+            prepared
+                .train(profile.clone(), states.clone(), Vec::new())
+                .await,
+            Err(Error::Binding("Replay signature or receipt count"))
+        ));
+        let mut reordered = signatures.clone();
+        reordered.swap(0, 1);
+        assert!(matches!(
+            prepared
+                .train(profile.clone(), states.clone(), reordered)
+                .await,
+            Err(Error::Cell(SharedTerminalCellError::SourceRelation(_)))
+        ));
+        prepared.train(profile, states, signatures).await
     } else if partitioned {
         let mut executable_only = profile.clone();
         executable_only.action_ids = vec![id("read")];
@@ -917,6 +969,15 @@ async fn qualify_layout(layout: Layout) {
         .revoke_shared_experience(&access, &source)
         .await
         .expect("source owner revocation");
+    if prepared.is_some() {
+        assert!(matches!(
+            fixture
+                .handle
+                .prepare_executable_replay_v4(source.policy_id().clone(), plan, freeze_evidence)
+                .await,
+            Err(Error::Cell(SharedTerminalCellError::Source(_)))
+        ));
+    }
     assert!(
         fixture
             .handle

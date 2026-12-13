@@ -24,6 +24,7 @@ use crate::AgentdIntelligenceOwnerInputsV1;
 /// This value is built by the same trusted invocation provider that supplies the
 /// seven canonical owner inputs. Request/wire callers cannot choose a policy
 /// profile, signer evidence, assignment draw, or learning-ledger predecessor.
+#[derive(Clone)]
 pub struct AgentdIntuitionProductInvocationV1 {
     pub profile: CanonicalPolicyProfileV1,
     pub scoring: ScoringCommitmentV2,
@@ -46,6 +47,7 @@ impl AgentdIntuitionProductInvocationV1 {
     }
 }
 
+#[derive(Clone)]
 pub struct AgentdIntelligenceInvocationV1 {
     pub request: CanonicalIntelligenceRunRequestV1,
     pub inputs: AgentdIntelligenceOwnerInputsV1,

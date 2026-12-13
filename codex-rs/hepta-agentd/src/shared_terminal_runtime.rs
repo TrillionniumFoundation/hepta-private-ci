@@ -29,12 +29,17 @@ mod pen;
 #[path = "shared_terminal_runtime_protocol.rs"]
 mod protocol;
 use protocol::Command;
+use protocol::Operation;
 pub use protocol::SharedTerminalRuntimeErrorV1;
 pub use protocol::SharedTerminalRuntimeHandleV1;
 pub use protocol::SharedTerminalRuntimeModelV1;
 pub use protocol::SharedTerminalRuntimeRecoveryV1;
 pub use protocol::SharedTerminalRuntimeReplyV1;
 pub use protocol::SharedTerminalRuntimeRequestV1;
+
+#[path = "shared_terminal_replay.rs"]
+mod replay;
+pub use replay::PreparedTerminalReplayV4;
 
 #[path = "native_terminal_capture.rs"]
 mod native_capture;
@@ -163,10 +168,24 @@ impl SharedTerminalRuntimeOwnerV1 {
                 return Ok(());
             };
             self.prune_models();
+            let command = match command {
+                Command::Runtime(command) => *command,
+                Command::PrepareReplay(request) => {
+                    let result = self.prepare_replay(&request, &state, &cancellation).await;
+                    if Self::require_admission(&state, &cancellation).is_err() {
+                        self.models.clear();
+                        let _ = request
+                            .response
+                            .send(Err(SharedTerminalRuntimeErrorV1::NotReady));
+                    } else {
+                        let _ = request.response.send(result);
+                    }
+                    continue;
+                }
+            };
             let result = match state.automation_admission_ready() {
                 Ok(true) if !cancellation.is_cancelled() => {
-                    self.execute(command.request, command.layout, &state, &cancellation)
-                        .await
+                    self.execute(command.operation, &state, &cancellation).await
                 }
                 Ok(_) => {
                     self.models.clear();
@@ -239,8 +258,7 @@ impl SharedTerminalRuntimeOwnerV1 {
 
     async fn execute(
         &mut self,
-        request: SharedTerminalRuntimeRequestV1,
-        layout: crate::shared_terminal_cell::ReplayLayout,
+        operation: Operation,
         state: &AgentdState,
         cancellation: &CancellationToken,
     ) -> Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1> {
@@ -248,6 +266,27 @@ impl SharedTerminalRuntimeOwnerV1 {
         use SharedTerminalRuntimeRequestV1 as Request;
         let clock = SharedTerminalClockV1::NativeMilliseconds;
         let learning = Arc::clone(&self.learning);
+        let (request, layout) = match operation {
+            Operation::Request(request, layout) => (request, layout),
+            Operation::Credit {
+                predecessor,
+                batch,
+                evidence,
+            } => {
+                let receipt = learning.with_writer(
+                    |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
+                        Self::require_admission(state, cancellation)?;
+                        Ok(writer.append_credit_batch(
+                            predecessor,
+                            batch,
+                            &evidence,
+                            clock.now()?,
+                        )?)
+                    },
+                )??;
+                return Ok(Reply::Append(Box::new(receipt)));
+            }
+        };
         let mut check_ledger = |candidate: &SharedTerminalCandidateV1, _| {
             learning
                 .with_writer(|writer| {
