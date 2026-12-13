@@ -324,6 +324,16 @@ pub use weight_edit::WeightTargetV1;
 pub use weight_edit::compile_affine_weight_edit_v1;
 pub use witness::FileAnchorWitnessStore;
 
+// Pure state split planning is independent of worker and journal ownership.
+mod cell_split;
+pub use cell_split::CellStateSplitChildV1;
+pub use cell_split::CellStateSplitChildV1 as NeuronCellStateSplitChildV1;
+pub use cell_split::CellStateSplitError;
+pub use cell_split::CellStateSplitPlanV1;
+pub use cell_split::CellStateSplitPlanV1 as NeuronCellStateSplitPlanV1;
+pub use cell_split::MAX_CELL_SPLIT_CHILDREN_V1;
+pub use cell_split::canonical_partition_digest_v1;
+
 const MAX_FEATURES: usize = 4_096;
 
 #[derive(Clone, Debug, Eq, PartialEq)]

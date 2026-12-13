@@ -172,7 +172,35 @@ impl FleetFixture {
         // Unix Agentd embeds real sockets. Use the repository's short private
         // socket-root convention rather than the potentially long source tree.
         #[cfg(unix)]
-        let directory = tempfile::Builder::new().prefix("a6r").tempdir_in("/tmp")?;
+        let directory = {
+            use std::os::unix::fs::PermissionsExt;
+
+            let mut fixture = tempfile::Builder::new();
+            fixture
+                .prefix("a6r")
+                .permissions(fs::Permissions::from_mode(/*mode*/ 0o700));
+            let directory = if let Some(socket_tmp) = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR") {
+                let socket_tmp = std::path::PathBuf::from(socket_tmp);
+                ensure!(
+                    socket_tmp.is_absolute(),
+                    "HEPTA_TEST_SOCKET_TMPDIR must be an absolute existing directory"
+                );
+                let socket_tmp = socket_tmp.canonicalize()?;
+                ensure!(
+                    socket_tmp.is_dir(),
+                    "HEPTA_TEST_SOCKET_TMPDIR must be a directory"
+                );
+                fixture.tempdir_in(socket_tmp)?
+            } else {
+                fixture.tempdir_in("/tmp")?
+            };
+            let metadata = fs::symlink_metadata(directory.path())?;
+            ensure!(
+                metadata.file_type().is_dir() && metadata.permissions().mode() & 0o777 == 0o700,
+                "runtime fixture root must be a real private directory"
+            );
+            directory
+        };
         #[cfg(not(unix))]
         let directory = tempfile::Builder::new().prefix("a6r").tempdir()?;
         let root = directory.path().canonicalize()?;
@@ -182,6 +210,20 @@ impl FleetFixture {
         let workspace = root.join("workspace");
         fs::create_dir(&workspace)?;
         let owner = AgentId::parse(OWNER)?;
+        #[cfg(unix)]
+        {
+            use std::os::unix::ffi::OsStrExt;
+
+            let layout = fleet_root.layout().agent(&owner);
+            for socket in [layout.agentd_control_socket(), layout.app_server_socket()] {
+                ensure!(
+                    socket.as_os_str().as_bytes().len() < 104,
+                    "fixture socket exceeds portable Unix limit: {}",
+                    socket.display()
+                );
+                std::os::unix::net::SocketAddr::from_pathname(socket)?;
+            }
+        }
         let binding = WorkspaceBinding::new(&workspace, &fleet_root)?;
         let record = registry.register(AgentManifest::new(
             owner.clone(),
