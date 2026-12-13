@@ -54,9 +54,10 @@ def main():
     run(*py, "rewrite/verify.py")
     run(*py, "-m", "robust.circuits")
     run(*py, "-m", "native.check")
+    run(*py, "-m", "native.relay_check")
     run(*py, "-m", "solve.verify")
     for name in ("sequence.check","sequence.transfer","sequence.quote_check","sequence.size_check",
-                 "sequence.release","sequence.adjoint","early.check",
+                 "sequence.release","sequence.adjoint","sequence.memory","sequence.root_check","early.check",
                  "smoothing.check","directgate.check","write.lift"):
         run(*py, "-m", name)
     assert json.loads(run(*py, "-m", "hx_noise.receiver", capture=True)) == json.loads(
@@ -72,6 +73,15 @@ def main():
                 assert (Path(temp)/f).read_bytes() == (ROOT/"depth"/f).read_bytes(), f
     if opt.proof:
         run(*py,"exit/check.py")
+        run(*py,"-m","implicit.check")
+        run(*py,"-m","identify.enclosure")
+        with tempfile.TemporaryDirectory() as temp:
+            for module in ("probe","quadratic","single","calibrate","check"):
+                run(*py,"-m","identify."+module,"--out",temp)
+            tables=list((ROOT/"identify").glob("*.csv"))
+            assert len(tables)==8
+            for table in tables:
+                assert (Path(temp)/table.name).read_bytes()==table.read_bytes(),table.name
         for module in ("validate", "edit", "response", "sensitivity", "relay"):
             payload = json.loads(run(*py, "-m", "moving."+module, capture=True))
             assert payload

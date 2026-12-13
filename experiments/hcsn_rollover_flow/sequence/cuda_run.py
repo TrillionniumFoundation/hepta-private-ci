@@ -73,7 +73,11 @@ if __name__ == "__main__":
     extended = sys.argv[2:3] == ["controls"]
     from sequence.scale import size, SHAPES
     scaling = len(sys.argv)>2 and sys.argv[2] in SHAPES
-    midpoint = sys.argv[2:3] == ["midpoint"]
+    slots = sys.argv[2:3] == ["slots"]
+    resample = slots or sys.argv[2:3] == ["resample"]
+    retain = resample or sys.argv[2:3] == ["retain"]
+    root = sys.argv[2:3] == ["root"]
+    midpoint = root or retain or sys.argv[2:3] == ["midpoint"]
     bank = midpoint or sys.argv[2:3] == ["bank"]
     intervene = bank or sys.argv[2:3] == ["intervene"]
     quote = intervene or sys.argv[2:3] == ["quote"]
@@ -116,7 +120,31 @@ if __name__ == "__main__":
         code = switch(code)
     if scaling:
         source, code = size(sys.argv[2], source, code)
-    args = [int(i) for i in sys.argv[3 if deep else 2:]] or ([2400, 6, 7, 11] if bank else [2400, 6, 7, 9] if intervene else [800, 3, 0, 6] if scaling else [2400, 6, 7, 13] if quote else [2400, 6, 7, 15] if transfer else [1600, 5, 7, 13] if tuned else [1600, 5, 7, 15] if extended else [1600, 5, 0, 7])
+    if retain:
+        from sequence.retain import attach
+        code = attach(code)
+    if resample:
+        from sequence.resample import prepare as reset
+        code = reset(code)
+    if slots:
+        from sequence.slots import prepare as snapshots
+        code = snapshots(code)
+    precision="<f4"
+    if root:
+        from sequence.root_run import prepare as install_root
+        from implicit.cell import TABLE
+        code = install_root(code)
+        LOOK = TABLE
+        precision = "<f8"
+    settings = [
+        (root, [1200, 4, 7, 9]),
+        (retain, [2400, 6, 7, 8]), (bank, [2400, 6, 7, 11]),
+        (intervene, [2400, 6, 7, 9]), (scaling, [800, 3, 0, 6]),
+        (quote, [2400, 6, 7, 13]), (transfer, [2400, 6, 7, 15]),
+        (tuned, [1600, 5, 7, 13]), (extended, [1600, 5, 7, 15]),
+        (True, [1600, 5, 0, 7])]
+    args = [int(i) for i in sys.argv[3 if deep else 2:]] or next(
+        value for enabled,value in settings if enabled)
     assert len(args) == 4
     Path(sys.argv[1]).write_text(source + "run(%s,%s,%r,%r)\n" % (
-        blob(LOOK.astype("<f4").tobytes()), blob(code.encode()), names, args))
+        blob(LOOK.astype(precision).tobytes()), blob(code.encode()), names, args))
