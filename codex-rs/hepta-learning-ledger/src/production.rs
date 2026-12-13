@@ -265,6 +265,26 @@ impl LedgerWriter {
         Ok(self.backend.core()?.records().to_vec())
     }
 
+    /// Observe the two retained files for qualification without reopening paths,
+    /// releasing locks, repairing history, or changing either cursor.
+    /// Each file is bounded to 8 MiB; segmented backends are explicitly unsupported.
+    #[cfg(feature = "qualification-state-observation")]
+    pub fn durable_file_bytes_for_qualification(
+        &mut self,
+    ) -> Result<(Vec<u8>, Vec<u8>), ProductionLedgerError> {
+        let ledger_bytes = match &mut self.backend {
+            LedgerBackend::Durable(ledger) => ledger
+                .bytes_for_qualification()
+                .map_err(DurableLedgerError::from)?,
+            LedgerBackend::Segmented(_) => return Err(ProductionLedgerError::UnsupportedBackend),
+        };
+        let witness_bytes = self
+            .witness
+            .bytes_for_qualification()
+            .map_err(DurableLedgerError::from)?;
+        Ok((ledger_bytes, witness_bytes))
+    }
+
     /// Verify that a currently active authenticated Decision binds this exact
     /// product run identity to the supplied learning episode. Product callers
     /// use this before recording externally observed outcomes so a terminal fact

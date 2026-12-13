@@ -15,13 +15,16 @@ codex_rust_crate(
     unit_test_features = ["qualification-ack-only-recovery"],
 )
 
-# Cargo enables this only through the shadow harness's dev-dependency.
-# Keep legacy fixture writes out of every product dependency in Bazel too.
+# Cargo enables these capabilities only through dev-dependencies.
+# Keep legacy fixture writes and physical observations out of product dependencies.
 rust_library(
     name = "hepta-learning-ledger-qualification-lib",
     testonly = True,
     srcs = glob(["src/**/*.rs"]),
-    crate_features = ["qualification-legacy-write"],
+    crate_features = [
+        "qualification-legacy-write",
+        "qualification-state-observation",
+    ],
     crate_name = "codex_hepta_learning_ledger",
     crate_root = "src/lib.rs",
     edition = "2024",
