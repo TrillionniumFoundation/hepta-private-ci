@@ -155,32 +155,37 @@ impl<D: ProcessDriver> Supervisor<D> {
                 restart_fault: slot.observed_exit_restart_fault.take(),
             });
         }
-        let registry_generation = self.record(agent_id)?.lifecycle.generation;
-        if registry_generation != runtime.generation
-            && !runtime.fenced
-            && slot.exit_pending_logs.is_none()
-        {
-            self.kill_matrix_now(agent_id, slot)?;
-            runtime
-                .process
-                .kill()
-                .map_err(|error| driver_error(agent_id, error))?;
-            runtime.fenced = true;
-            runtime.phase = RuntimePhase::Killing;
-            slot.event(
-                runtime.generation,
-                SupervisorEventKind::GenerationFenced {
-                    runtime: runtime.generation,
-                    registry: registry_generation,
-                },
-            );
+        // A retained fenced owner can still terminate and poll even while
+        // registry/storage admission is unavailable.
+        if !runtime.fenced {
+            let registry_generation = self.record(agent_id)?.lifecycle.generation;
+            if registry_generation != runtime.generation && slot.exit_pending_logs.is_none() {
+                self.kill_matrix_now(agent_id, slot)?;
+                runtime
+                    .process
+                    .kill()
+                    .map_err(|error| driver_error(agent_id, error))?;
+                runtime.fenced = true;
+                runtime.phase = RuntimePhase::Killing;
+                slot.event(
+                    runtime.generation,
+                    SupervisorEventKind::GenerationFenced {
+                        runtime: runtime.generation,
+                        registry: registry_generation,
+                    },
+                );
+            }
         }
         let retrying = slot
             .pending_control
             .is_some_and(|pending| pending.applies_to(runtime));
         // Attempt an admitted signal even if polling will fail. Conversely,
         // a failed signal cannot block polling and exact exit cleanup.
-        let control_result = if slot.exit_pending_logs.is_none() {
+        let control_result = if slot.exit_pending_logs.is_some() {
+            Ok(None)
+        } else if runtime.fenced {
+            crate::control::kill_fenced_runtime(agent_id, runtime)
+        } else {
             pending::apply(
                 agent_id,
                 runtime,
@@ -188,8 +193,6 @@ impl<D: ProcessDriver> Supervisor<D> {
                 now,
                 self.config.stop_grace,
             )
-        } else {
-            Ok(None)
         };
         if let Ok(Some(event)) = &control_result {
             slot.events.push(event.clone());

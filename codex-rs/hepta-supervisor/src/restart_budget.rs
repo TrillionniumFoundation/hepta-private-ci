@@ -98,6 +98,9 @@ fn claim_restart_at(
     // A time window expiring is not an observation that its pending operation
     // completed. Reuse the original claim before considering replenishment.
     if state.pending {
+        // A previous rename may be visible after its directory sync failed.
+        // Reconfirm the canonical file and parent before acknowledging replay.
+        write_restart_budget(run_root, &state)?;
         return Ok(RestartClaim {
             attempt: state.attempts,
             backoff: Duration::from_millis(state.next_eligible_unix_ms.saturating_sub(now_ms)),
@@ -129,6 +132,18 @@ fn claim_restart_at(
         backoff,
         window_started_unix_ms: state.window_started_unix_ms,
     })
+}
+
+/// Cancel the main operation without erasing attempts, original eligibility,
+/// or the independent companion domain. The caller retains the existing
+/// serialized lifecycle ownership; cancellation is not an exit receipt.
+pub(crate) fn cancel_restart(run_root: &Path) -> Result<(), RestartBudgetError> {
+    let Some(mut state) = read_restart_budget(run_root)? else {
+        return Ok(());
+    };
+    state.pending = false;
+    // Even an unchanged cancellation must receive a fresh durability receipt.
+    write_restart_budget(run_root, &state)
 }
 
 pub fn complete_restart(run_root: &Path) -> Result<(), RestartBudgetError> {

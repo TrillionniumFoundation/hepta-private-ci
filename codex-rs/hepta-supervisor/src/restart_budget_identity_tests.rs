@@ -81,3 +81,95 @@ fn invalid_policy_does_not_publish_a_restart_claim() {
     }
     assert!(!dir.path().join(RESTART_JOURNAL_FILE).exists());
 }
+
+#[cfg(unix)]
+#[test]
+fn retained_restart_claim_reconfirms_unacknowledged_directory_sync() {
+    let dir = tempfile::tempdir().expect("temporary budget");
+    let claim = || {
+        claim_restart(
+            dir.path(),
+            /*maximum_attempts*/ 3,
+            Duration::from_secs(60),
+            Duration::from_millis(10),
+        )
+    };
+    let first = crate::durability::with_qualification_fault(
+        "restart_journal.directory_sync",
+        std::io::ErrorKind::Other,
+        claim,
+    );
+    assert!(
+        first.is_err(),
+        "an unsynchronized rename is not a durable claim"
+    );
+    let visible = crate::restart_journal::read_main_restart_budget(dir.path())
+        .expect("visible canonical budget")
+        .expect("pending budget");
+    assert!(visible.pending);
+    for operation in ["file_sync", "directory_sync"] {
+        let fault = format!("restart_journal.{operation}");
+        let replay =
+            crate::durability::with_qualification_fault(&fault, std::io::ErrorKind::Other, claim);
+        assert!(replay.is_err(), "pending replay must reconfirm {operation}");
+        assert_eq!(
+            crate::restart_journal::read_main_restart_budget(dir.path())
+                .expect("unchanged canonical budget"),
+            Some(visible.clone()),
+        );
+    }
+    let replay = claim().expect("durably reconfirm the same claim");
+    assert_eq!(replay.attempt, visible.attempts);
+    assert_eq!(
+        replay.window_started_unix_ms,
+        visible.window_started_unix_ms
+    );
+    assert_eq!(
+        crate::restart_journal::read_main_restart_budget(dir.path())
+            .expect("same budget after reconfirmation"),
+        Some(visible),
+    );
+}
+
+#[cfg(unix)]
+#[test]
+fn cancellation_replay_reconfirms_sync_without_erasing_attempt_history() {
+    let dir = tempfile::tempdir().expect("temporary budget");
+    claim_restart(
+        dir.path(),
+        /*maximum_attempts*/ 3,
+        Duration::from_secs(60),
+        Duration::from_millis(10),
+    )
+    .expect("pending claim");
+    let mut expected = crate::restart_journal::read_main_restart_budget(dir.path())
+        .expect("canonical budget")
+        .expect("pending budget");
+    expected.pending = false;
+    let cancel = || cancel_restart(dir.path());
+    assert!(
+        crate::durability::with_qualification_fault(
+            "restart_journal.directory_sync",
+            std::io::ErrorKind::Other,
+            cancel,
+        )
+        .is_err()
+    );
+    assert_eq!(
+        crate::restart_journal::read_main_restart_budget(dir.path()).expect("visible cancellation"),
+        Some(expected.clone()),
+    );
+    for operation in ["file_sync", "directory_sync"] {
+        let fault = format!("restart_journal.{operation}");
+        assert!(
+            crate::durability::with_qualification_fault(&fault, std::io::ErrorKind::Other, cancel,)
+                .is_err(),
+            "visible cancellation must reconfirm {operation}"
+        );
+    }
+    cancel().expect("durable cancellation receipt");
+    assert_eq!(
+        crate::restart_journal::read_main_restart_budget(dir.path()).expect("retained history"),
+        Some(expected),
+    );
+}
