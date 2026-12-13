@@ -30,3 +30,7 @@ ADDITIONAL_SOURCE_RETENTION.json records the complete original Weights2Fix repla
 ## Decentralized learning audit history
 
 DECENTRALIZED_AUDIT_RETENTION.json records two original commits and all 68 reviewed path/blob versions of the decentralized learning audit. Its complete original directory retains 65 exact terminal files at HEAD. All prior report revisions, native CI failures, incomplete external dependencies, and limits of the archived demonstrations remain available. The archived programs were reviewed statically; no historical test or scientific program was executed for this integration.
+
+## Decentralized training history
+
+DECENTRALIZED_TRAINING_RETENTION.json records one original commit, all 89 original path/blob versions and 46 archived source mappings. The complete original directory remains in native parent history because four original blobs exceed the unchanged file-size gate. The HEAD index binds the static source review and 282 receipt comparisons; it preserves the original failures, source-copy differences and missing external dependencies. Historical results do not qualify the current runtime. No archived test, scientific program or model was executed for this integration.
