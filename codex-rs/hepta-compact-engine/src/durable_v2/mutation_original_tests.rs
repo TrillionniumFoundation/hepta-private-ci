@@ -427,3 +427,6 @@ async fn journal_only_upgrade_preserves_all_metadata_before_installing_the_write
     assert_eq!(journal_image(&original.pool).await, before);
     assert_eq!(admission_image(&original.pool).await, admission);
 }
+
+#[path = "mutation_original_claim_tests.rs"]
+mod original_claims;
