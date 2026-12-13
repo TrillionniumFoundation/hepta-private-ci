@@ -260,14 +260,13 @@ impl CellSplitAutomationJournalOwnerV1 for CellSplitInMemoryJournalOwnerV1 {
                 "journal replay does not match commit".to_string(),
             ));
         }
-        if let Some(previous) = self.journals.get(&journal.split_id) {
-            if previous.events.len() > journal.events.len()
-                || previous.events != journal.events[..previous.events.len()]
-            {
-                return Err(CellSplitAutomationErrorV1::Store(
-                    "journal append regressed or rewrote history".to_string(),
-                ));
-            }
+        if let Some(previous) = self.journals.get(&journal.split_id)
+            && (previous.events.len() > journal.events.len()
+                || previous.events != journal.events[..previous.events.len()])
+        {
+            return Err(CellSplitAutomationErrorV1::Store(
+                "journal append regressed or rewrote history".to_string(),
+            ));
         }
         self.journals
             .insert(journal.split_id.clone(), journal.clone());
@@ -2029,7 +2028,7 @@ fn hex_encode(bytes: &[u8]) -> String {
 }
 
 fn hex_decode(value: &str) -> Result<Vec<u8>, CellSplitAutomationErrorV1> {
-    if value.len() > CELL_SPLIT_TASKFLOW_TOKEN_BYTES || value.len() % 2 != 0 {
+    if value.len() > CELL_SPLIT_TASKFLOW_TOKEN_BYTES || !value.len().is_multiple_of(2) {
         return Err(CellSplitAutomationErrorV1::TaskFlow(
             "role qualification payload is not even-length hex".to_string(),
         ));
@@ -2521,16 +2520,16 @@ where
             "coordinator lifecycle state",
         ));
     }
-    if observed_canary.is_none() {
-        if let Err((request, state)) = recover_canary(
+    if observed_canary.is_none()
+        && let Err((request, state)) = recover_canary(
             &observation_owner_id,
             &evaluated_split,
             proposal,
             &journal,
             executor,
-        )? {
-            return Ok(awaiting_outcome(&journal, proposal, request, state));
-        }
+        )?
+    {
+        return Ok(awaiting_outcome(&journal, proposal, request, state));
     }
     if evaluated_split.retirement.disposition != codex_hepta_types::CellParentDispositionV1::Retire
     {
@@ -3601,11 +3600,12 @@ mod tests {
                     resume_node: Some(lifecycle_node(event.to).to_string()),
                 },
                 /* now_ms */ 10,
+                /* role_ledger */ None,
             )
             .await
             .expect("ordinary wait");
         let resumed = owner
-            .ensure_run_ready(waiting, /* now_ms */ 10)
+            .ensure_run_ready(waiting, /* now_ms */ 10, /* role_ledger */ None)
             .await
             .expect("ordinary resume");
         assert_eq!(resumed.run.state, TaskFlowRunState::Running);
