@@ -1,0 +1,19 @@
+hia-asm.v1 hepta.hia.program.v8 continuation_dot6_v1
+exports(dot6)
+fn dot6(x0:i64,x1:i64,x2:i64,x3:i64,x4:i64,x5:i64,w0:i64,w1:i64,w2:i64,w3:i64,w4:i64,w5:i64) -> (i64) effects(trap) entry(entry)
+block entry(x0:i64,x1:i64,x2:i64,x3:i64,x4:i64,x5:i64,w0:i64,w1:i64,w2:i64,w3:i64,w4:i64,w5:i64)
+  s0:i64 = const() {"value":0}
+  m0:i64 = int.mul.checked(x0,w0)
+  s1:i64 = int.add.checked(s0,m0)
+  m1:i64 = int.mul.checked(x1,w1)
+  s2:i64 = int.add.checked(s1,m1)
+  m2:i64 = int.mul.checked(x2,w2)
+  s3:i64 = int.add.checked(s2,m2)
+  m3:i64 = int.mul.checked(x3,w3)
+  s4:i64 = int.add.checked(s3,m3)
+  m4:i64 = int.mul.checked(x4,w4)
+  s5:i64 = int.add.checked(s4,m4)
+  m5:i64 = int.mul.checked(x5,w5)
+  s6:i64 = int.add.checked(s5,m5)
+  ret(s6)
+end
