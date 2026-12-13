@@ -14,6 +14,7 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
 mod candidate_bound;
+mod memory_cell;
 mod provider_request;
 mod requirements;
 mod v2;
@@ -22,6 +23,9 @@ mod wire;
 pub use candidate_bound::CandidateBoundContextCompilationReceipt;
 pub use candidate_bound::compile_candidate_bound;
 pub use candidate_bound::compile_candidate_bound_with_requirements;
+pub use memory_cell::MAX_MEMORY_CELL_EVIDENCE_BYTES_V1;
+pub use memory_cell::MemoryCellEvidenceV1;
+pub use memory_cell::realize_memory_cell_evidence_v1;
 pub use provider_request::CanonicalContextSegmentKindV2;
 pub use provider_request::CanonicalContextSegmentV2;
 pub use provider_request::CanonicalSerializedContextV2;
