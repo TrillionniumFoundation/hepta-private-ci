@@ -51,4 +51,8 @@ cmp edge_ablation/result.json "$stage/edge.json"
 (cd async_guard && python3 run.py)
 (cd nomination && python3 run.py)
 (cd forecast && python3 verify.py)
+(cd scope/second && python3 compare.py)
+(cd schedule && python3 verify.py)
+(cd feedback && python3 verify.py)
+(cd scale11 && python3 report.py && python3 factor.py --read)
 echo 'Replay OK'
