@@ -56,6 +56,8 @@ def main():
     check('retrieve/check.py','--neighbors' if a.execute else '--verify')
     if a.execute:
         check('design/simulate.py',match='simulation.json')
+        for entry,target in [('tree','results'),('short','short'),('live','live')]:
+            check('request/'+entry+'.py',match=target+'.json')
         for name in ('run','reserve','abstain','paired'):
             check('organize/'+name+'.py',match=('results' if name=='run' else name)+'.json')
     with tempfile.TemporaryDirectory() as td:
@@ -80,6 +82,8 @@ def main():
     check('uniform/uniform.py',match='results.json')
     check('utility/check.py','--verify')
     check('recursive/replay.py','--verify')
+    check('protected/fit.py',match='results.json')
+    check('protected/integer.py',match='integer.json')
     check('graph/learn.py',match='results.json')
     check('graph/confidence.py',match='confidence.json')
     check('scale/scale.py','--verify')
