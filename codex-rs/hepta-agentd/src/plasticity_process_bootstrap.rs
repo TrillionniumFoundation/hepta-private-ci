@@ -66,6 +66,9 @@ use process_files::open_existing_read;
 use process_files::open_existing_rw;
 use process_files::read_bounded;
 
+#[path = "plasticity_process_iteration.rs"]
+mod process_iteration;
+
 #[path = "neuron_chain_recovery.rs"]
 mod neuron_chain_recovery;
 use neuron_chain_recovery::NeuronSegmentDescriptorV1;
@@ -96,6 +99,8 @@ struct ProcessBootstrapDescriptorV1 {
     owner_policy: OwnerPolicyDescriptorV1,
     parameter_registry: RegistryDescriptorV1,
     topology_registry: RegistryDescriptorV1,
+    #[serde(default)]
+    iteration_journal: Option<process_iteration::IterationJournalDescriptorV1>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -306,6 +311,8 @@ pub fn load_plasticity_process_bootstrap_v1(
         descriptor.neuron.segment_chain.as_deref(),
     )?;
     validate_process_path_separation(&descriptor, &neuron_segments)?;
+    let iteration_journal =
+        process_iteration::open_for_descriptor(&descriptor, path, &neuron_segments)?;
 
     let objective_digest = digest(&descriptor.objective_digest, "objective digest")?;
     let artifacts = load_artifacts(&descriptor.artifacts)?;
@@ -423,7 +430,7 @@ pub fn load_plasticity_process_bootstrap_v1(
     let (topology_writer, topology_anchor_store) =
         open_topology_writer(&descriptor.topology_registry)?;
 
-    PlasticityRuntimeBootstrapV1::new(
+    let bootstrap = PlasticityRuntimeBootstrapV1::new(
         descriptor.queue_capacity,
         artifacts,
         ledger,
@@ -434,7 +441,13 @@ pub fn load_plasticity_process_bootstrap_v1(
         parameter_anchor_store,
         topology_writer,
         topology_anchor_store,
-    )
+    )?;
+    match iteration_journal {
+        Some(opened) => {
+            bootstrap.with_iteration_journal(opened.journal, opened.scope, opened.fence)
+        }
+        None => Ok(bootstrap),
+    }
 }
 
 fn load_artifacts(

@@ -248,11 +248,12 @@ impl AgentdState {
             .map_err(|_| AgentdError::Protocol("plasticity runtime already attached".to_string()))
     }
 
-    /// Explicit self-iteration entry. The generation-bound owner revalidates
+    /// Qualification-only Agentd-owned self-iteration entry. The owner revalidates
     /// current authority and withholds success until the terminal journal sync.
     /// A missing journal rejects before product invocation; this does not enable
     /// an automatic learning scheduler or supply a journal through a descriptor.
-    pub async fn submit_self_iteration_parameter_v1(
+    #[cfg(test)]
+    pub(crate) async fn submit_self_iteration_parameter_v1(
         &self,
         submission: crate::SelfIterationParameterSubmissionV1,
         now: u64,
@@ -267,9 +268,10 @@ impl AgentdState {
             .await
     }
 
-    /// Explicit topology self-iteration on the same bounded runtime owner.
+    /// Qualification-only topology entry on the same bounded runtime owner.
     /// Product-attempt and response-loss errors retain their uncertain outcome.
-    pub async fn submit_self_iteration_topology_v1(
+    #[cfg(test)]
+    pub(crate) async fn submit_self_iteration_topology_v1(
         &self,
         submission: crate::SelfIterationTopologySubmissionV1,
         now: u64,

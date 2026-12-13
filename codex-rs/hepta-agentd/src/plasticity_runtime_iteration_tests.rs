@@ -711,7 +711,8 @@ async fn independent_outer_coverage_is_charged_before_enqueue() -> TestResult {
     let before = fixture.initial_product_image();
     let journal_before = fixture.journal_image()?;
     let mut handle = fixture.handle.clone();
-    handle.limits.maximum_request_bytes = handle.limits.maximum_request_bytes.min(65_536);
+    handle.limits.maximum_inflight_accounted_bytes =
+        handle.limits.maximum_inflight_accounted_bytes.min(65_536);
     let mut submission = fixture.parameter_submission()?;
     submission.coverage.gaps = vec![
         codex_hepta_plasticity::GeneratorCoverageGapV1 {
