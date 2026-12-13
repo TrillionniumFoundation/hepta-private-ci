@@ -267,6 +267,16 @@ impl<D: ModelDriver> InferenceWorker<D> {
             }
             return Err(error);
         }
+        // A duplicate live opaque handle has an unknown ownership outcome.
+        // Do not unload it: that could invalidate the original loaded model.
+        if self
+            .models
+            .values()
+            .any(|loaded| loaded.handle.opaque_id == handle.opaque_id)
+        {
+            self.poisoned = true;
+            return Err(Error::IndeterminateLifecycle);
+        }
         // Do not rely on the driver to honor the budget it was given.
         if handle.observed_memory_bytes > remaining_memory_bytes {
             if self.driver.unload(handle).is_err() {
@@ -330,6 +340,16 @@ impl<D: ModelDriver> InferenceWorker<D> {
         if self.active_requests.len() >= request_limit {
             return Err(Error::RequestCapacity);
         }
+        // The grant covers every resident model, not just the selected one.
+        let other_model_resident_bytes = self
+            .models
+            .iter()
+            .filter(|(id, _)| id.as_str() != model_id)
+            .try_fold(0_u64, |total, (_, model)| {
+                total
+                    .checked_add(model.handle.observed_memory_bytes)
+                    .ok_or(Error::ArithmeticOverflow)
+            })?;
         let loaded = self.models.get_mut(model_id).ok_or(Error::ModelNotLoaded)?;
         if request.model_digest != loaded.manifest.model_digest
             || request.reservation_model_digest != loaded.manifest.model_digest
@@ -388,7 +408,11 @@ impl<D: ModelDriver> InferenceWorker<D> {
             self.poisoned = true;
             return Err(Error::TokenLimit);
         }
-        if observed.observed_memory_bytes > self.grant.maximum_memory_bytes {
+        let selected_resident_bytes = observed
+            .observed_memory_bytes
+            .max(loaded.handle.observed_memory_bytes);
+        let claimed_peak = selected_resident_bytes.checked_add(other_model_resident_bytes);
+        if claimed_peak.is_none_or(|bytes| bytes > self.grant.maximum_memory_bytes) {
             self.poisoned = true;
             return Err(Error::ModelCapacity);
         }
@@ -971,6 +995,15 @@ mod batch;
 pub(crate) use batch::NeuronFeatureBatchDriver;
 #[cfg(test)]
 pub(crate) use batch::NeuronFeatureBatchItemObservationV2;
+
+// Private research-only adapter; cannot bypass the canonical production owner.
+#[path = "model_worker_stem_shadow.rs"]
+mod stem_shadow;
+
+#[path = "model_worker_dynamic_gate.rs"]
+mod dynamic_gate;
+pub use dynamic_gate::DynamicGateArtifactV3;
+pub use dynamic_gate::DynamicGateCandidateV3;
 
 #[cfg(test)]
 #[path = "model_worker_gated.rs"]

@@ -12,6 +12,7 @@ struct Driver {
     reported_run_memory_bytes: Option<u64>,
     reported_feature_memory_bytes: Option<u64>,
     invalid_handle: bool,
+    reuse_loaded_handle: bool,
     fail_unload: bool,
     loaded: usize,
     run_error: Option<Error>,
@@ -41,6 +42,8 @@ impl ModelDriver for Driver {
         Ok(DriverModelHandle {
             opaque_id: if self.invalid_handle {
                 "invalid handle".to_string()
+            } else if self.reuse_loaded_handle {
+                "handle.shared-alias".to_string()
             } else {
                 format!("handle.{}", manifest.model_id)
             },
@@ -954,4 +957,84 @@ fn lower_driver_memory_claim_cannot_reduce_single_request_resident_receipts() {
     assert_eq!(worker.driver.run_calls, 1);
     assert_eq!(worker.driver.neuron_calls, 1);
     assert!(!worker.poisoned);
+}
+
+#[test]
+fn duplicate_physical_handle_quarantines_generation_without_unloading_original() {
+    let mut worker = InferenceWorker::new(
+        /*now_ms*/ 100,
+        "worker.alias-handle".into(),
+        /*generation*/ 3,
+        grant(),
+        Driver {
+            reuse_loaded_handle: true,
+            ..Driver::default()
+        },
+    )
+    .expect("worker");
+    worker
+        .load_model(/*now_ms*/ 100, manifest())
+        .expect("first load");
+    let mut second = manifest();
+    second.model_id = "model.2".to_string();
+    second.model_digest = "a".repeat(/*n*/ 64);
+    assert_eq!(
+        worker.load_model(/*now_ms*/ 100, second),
+        Err(Error::IndeterminateLifecycle)
+    );
+    assert!(worker.poisoned);
+    assert_eq!(worker.models.len(), 1);
+    assert!(worker.models.contains_key("model.1"));
+    // The driver might own two allocations, or one aliased allocation.
+    // Unloading either opaque ID could silently invalidate the original.
+    assert_eq!(worker.driver.loaded, 2);
+    assert_eq!(
+        worker.unload_model(/*now_ms*/ 100, "model.1"),
+        Err(Error::IndeterminateLifecycle)
+    );
+    assert_eq!(worker.driver.loaded, 2);
+    assert_eq!(
+        worker.run(/*now_ms*/ 100, "model.1", request()),
+        Err(Error::IndeterminateLifecycle)
+    );
+}
+
+#[test]
+fn generic_run_enforces_generation_wide_resident_peak_after_driver_dispatch() {
+    let mut bounded = grant();
+    bounded.maximum_memory_bytes = 2_500;
+    let mut worker = InferenceWorker::new(
+        /*now_ms*/ 100,
+        "worker.generic-total-peak".to_string(),
+        /*generation*/ 3,
+        bounded,
+        Driver {
+            reported_run_memory_bytes: Some(1_800),
+            ..Driver::default()
+        },
+    )
+    .expect("worker");
+    worker
+        .load_model(/*now_ms*/ 100, manifest())
+        .expect("first model");
+    let mut other = manifest();
+    other.model_id = "model.2".to_string();
+    other.model_digest = "a".repeat(/*n*/ 64);
+    worker
+        .load_model(/*now_ms*/ 100, other)
+        .expect("second model");
+
+    // 1,800 selected-model bytes + 1,024 other resident > 2,500.
+    assert_eq!(
+        worker.run(/*now_ms*/ 100, "model.1", request()),
+        Err(Error::ModelCapacity)
+    );
+    assert!(worker.poisoned);
+    assert!(worker.active_requests.is_empty());
+    assert_eq!(worker.driver.run_calls, 1);
+    assert_eq!(
+        worker.run(/*now_ms*/ 100, "model.1", request()),
+        Err(Error::IndeterminateLifecycle)
+    );
+    assert_eq!(worker.driver.run_calls, 1);
 }
