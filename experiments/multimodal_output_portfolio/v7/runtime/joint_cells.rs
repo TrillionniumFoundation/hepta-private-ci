@@ -1,4 +1,4 @@
-//! Numerical replay for synthetic joint.py Process tensors. No media or checkpoint loading.
+//! Numerical replay for joint.py Process tensors. No media or checkpoint loading.
 #![forbid(unsafe_code)]
 use codex_hepta_neuron::{
     CellHeadV1, ModalityInputV1, ModalityProjectorV1, MultimodalStemProjectionV1,
@@ -144,6 +144,15 @@ fn decode(raw: &[f64], p: &[f64], im: &[f64], temp: f64) -> Vec<f64> {
 }
 
 fn main() -> ResultOf<()> {
+    // Recover the unscaled affine output before applying the original LayerNorm
+    // epsilon. Restore head logits before activation as well. Both affine maps use
+    // quarter-scale weights and biases in the trained checkpoint profile.
+    let args: Vec<_> = std::env::args().skip(1).collect();
+    let affine_scale = match args.as_slice() {
+        [] => 1.0,
+        [option] if option == "--quarter-affine" => 4.0,
+        _ => return Err("unknown replay profile".into()),
+    };
     let expected = 8 * (PARAMS + BATCH * (IN + 32));
     let mut bytes = Vec::new();
     io::stdin()
@@ -162,7 +171,11 @@ fn main() -> ResultOf<()> {
     }
     let mut src = words.as_slice();
     let g = Generation::new(1)?;
-    let enc = Digest32::of_parts(&[b"joint.cells.synthetic.v1\0", &bytes[..8 * PARAMS]]);
+    let enc = Digest32::of_parts(&[
+        b"joint.cells.replay.v2\0",
+        &f64::to_le_bytes(affine_scale),
+        &bytes[..8 * PARAMS],
+    ]);
     let proj = stem(g, take(&mut src, IN * WIDTH), take(&mut src, WIDTH))?;
     let scale = take(&mut src, WIDTH);
     let shift = take(&mut src, WIDTH);
@@ -207,7 +220,7 @@ fn main() -> ResultOf<()> {
         }
         let stem = artifact.feature_vector_q24();
         let mut z: Vec<f64> = (0..WIDTH)
-            .map(|i| (0..4).map(|m| stem[m * WIDTH + i]).sum::<i64>() as f64 / Q)
+            .map(|i| (0..4).map(|m| stem[m * WIDTH + i]).sum::<i64>() as f64 * affine_scale / Q)
             .collect();
         output.extend(&z);
         let mean = z.iter().sum::<f64>() / 32.;
@@ -253,7 +266,11 @@ fn main() -> ResultOf<()> {
                 if r.abstain {
                     return Err("unexpected abstention".into());
                 }
-                raw.extend(r.action_logits_q24.iter().map(|x| *x as f64 / Q));
+                raw.extend(
+                    r.action_logits_q24
+                        .iter()
+                        .map(|x| *x as f64 * affine_scale / Q),
+                );
             }
             output.extend(batch.feature_vector_q24().iter().map(|x| *x as f64 / Q));
             output.extend(&raw);
