@@ -18,11 +18,11 @@ use crate::durable_v2::QualifiedCompactionCandidateV2;
 use crate::durable_v2::TrustEnrollmentV1;
 use crate::durable_v2::TrustedCompactionProofV1;
 use crate::durable_v2::mutation_journal;
-use crate::durable_v2::mutation_journal::transaction as mutation_transaction;
 use crate::durable_v2::mutation_journal::EffectStateV4;
 use crate::durable_v2::mutation_journal::MutationAttemptV4;
 use crate::durable_v2::mutation_journal::OperationIdentityV4;
 use crate::durable_v2::mutation_journal::PublicationIdentityV4;
+use crate::durable_v2::mutation_journal::transaction as mutation_transaction;
 
 #[path = "claim_recovery.rs"]
 mod claim_recovery;
@@ -526,14 +526,26 @@ impl DurableCompactionStoreV1 {
             return Err(corrupt("terminal mutation has no existing exact artifact"));
         }
         let payload = outbox_payload(bundle);
-        let authorization = mutation_transaction::issue(connection, mutation, fence,
-            mutation_transaction::Phase::Artifact).await?;
-        authorization.expect_outbox(connection, mutation_transaction::OutboxExpectation {
-            event_id: outbox_event_id(bundle.publication_digest, "checkpoint-published"),
-            event_kind: "checkpoint-published", publication_digest: bundle.publication_digest,
-            effect_digest: bundle.publication_digest, payload: &payload,
-            created_at: bundle.accepted_at_unix_seconds,
-        }).await?;
+        let authorization = mutation_transaction::issue(
+            connection,
+            mutation,
+            fence,
+            mutation_transaction::Phase::Artifact,
+        )
+        .await?;
+        authorization
+            .expect_outbox(
+                connection,
+                mutation_transaction::OutboxExpectation {
+                    event_id: outbox_event_id(bundle.publication_digest, "checkpoint-published"),
+                    event_kind: "checkpoint-published",
+                    publication_digest: bundle.publication_digest,
+                    effect_digest: bundle.publication_digest,
+                    payload: &payload,
+                    created_at: bundle.accepted_at_unix_seconds,
+                },
+            )
+            .await?;
         for enrollment in [
             &bundle.trust.selector,
             &bundle.trust.generator,
@@ -555,13 +567,7 @@ impl DurableCompactionStoreV1 {
         insert_proof(connection, bundle).await?;
         insert_checkpoint(connection, bundle).await?;
         advance_active_checkpoint(connection, bundle).await?;
-        insert_outbox(
-            connection,
-            bundle,
-            "checkpoint-published",
-            payload,
-        )
-        .await?;
+        insert_outbox(connection, bundle, "checkpoint-published", payload).await?;
         authorization.finish(connection, fence).await?;
         Ok(bundle.receipt(DurableCompactionDisposition::Inserted))
     }

@@ -45,11 +45,11 @@ use crate::durable_v2::durable::validate_text_identity;
 use crate::durable_v2::durable::verify_mutation_fence_with_clock;
 use crate::durable_v2::durable::verify_publication_fence;
 use crate::durable_v2::mutation_journal;
-use crate::durable_v2::mutation_journal::transaction as mutation_transaction;
 use crate::durable_v2::mutation_journal::EffectStateV4;
 use crate::durable_v2::mutation_journal::MutationAttemptV4;
 use crate::durable_v2::mutation_journal::OperationIdentityV4;
 use crate::durable_v2::mutation_journal::PublicationIdentityV4;
+use crate::durable_v2::mutation_journal::transaction as mutation_transaction;
 use crate::operational_contract::MutationFenceContextV1;
 
 pub const MEMORY_CHECKPOINT_COORDINATOR_CALLER_V2: &str = "memory.checkpoint-coordinator.v2";
@@ -1328,8 +1328,10 @@ async fn reserve_publication_tx(
         let mut committed_publication = None;
         let mut prepared_new = None;
         let transaction_fence = PublicationFenceV2 {
-            root_key_digest: root, manifest_digest: manifest,
-            lease_token_digest: fence.lease_token_digest(), lease_epoch: fence.lease_epoch(),
+            root_key_digest: root,
+            manifest_digest: manifest,
+            lease_token_digest: fence.lease_token_digest(),
+            lease_epoch: fence.lease_epoch(),
             now_unix_seconds: now,
         };
         if let Some(row) = existing {
@@ -1386,14 +1388,31 @@ async fn reserve_publication_tx(
                 EffectStateV4::Pending
             };
         } else {
-            let identity = PublicationIdentityV4::from_verified(idempotency_key, publication, retain_source_until)?;
-            let mutation = identity.prepare(connection, &transaction_fence, EffectStateV4::Absent).await?;
+            let identity = PublicationIdentityV4::from_verified(
+                idempotency_key,
+                publication,
+                retain_source_until,
+            )?;
+            let mutation = identity
+                .prepare(connection, &transaction_fence, EffectStateV4::Absent)
+                .await?;
             let authorization = mutation_transaction::issue(
-                connection, &mutation, &transaction_fence, mutation_transaction::Phase::Reserve,
-            ).await?;
+                connection,
+                &mutation,
+                &transaction_fence,
+                mutation_transaction::Phase::Reserve,
+            )
+            .await?;
             for binding in publication.nonce_bindings() {
-                authorization.expect_nonce(connection, role_label(binding.role), binding.key_id.as_str(),
-                    binding.trust_epoch, binding.nonce).await?;
+                authorization
+                    .expect_nonce(
+                        connection,
+                        role_label(binding.role),
+                        binding.key_id.as_str(),
+                        binding.trust_epoch,
+                        binding.nonce,
+                    )
+                    .await?;
             }
             prepared_new = Some((mutation, authorization));
             sqlx::query(
@@ -1671,8 +1690,13 @@ async fn finalize_publication_tx(
             "reserved publication admission has inconsistent state",
         ));
     }
-    let authorization = mutation_transaction::issue(connection, mutation, fence,
-        mutation_transaction::finalization_phase(mutation, fence)?).await?;
+    let authorization = mutation_transaction::issue(
+        connection,
+        mutation,
+        fence,
+        mutation_transaction::finalization_phase(mutation, fence)?,
+    )
+    .await?;
     let changed = sqlx::query(
         "UPDATE compaction_publication_admissions_v2
          SET publication_digest = ?, state = 'committed',
@@ -1962,8 +1986,13 @@ async fn release_source_retention_tx(
         EffectStateV4::Absent,
     )
     .await?;
-    let authorization = mutation_transaction::issue(connection, &mutation, fence,
-        mutation_transaction::Phase::Release).await?;
+    let authorization = mutation_transaction::issue(
+        connection,
+        &mutation,
+        fence,
+        mutation_transaction::Phase::Release,
+    )
+    .await?;
     let changed = sqlx::query(
         "UPDATE compaction_publication_admissions_v2
          SET released_at_unix_seconds = ?

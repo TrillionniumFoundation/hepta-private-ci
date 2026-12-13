@@ -116,8 +116,10 @@ pub(in crate::durable_v2) async fn prepare(
                     let EffectStateV4::Committed(effect_time) = effect else {
                         return Err(corrupt("terminal mutation lacks its actual effect"));
                     };
-                    if identity.kind != Kind::Revoke && committed_at != effect_time
-                        && !original::original_terminal_is_unchanged(connection, &old).await? {
+                    if identity.kind != Kind::Revoke
+                        && committed_at != effect_time
+                        && !original::original_terminal_is_unchanged(connection, &old).await?
+                    {
                         return Err(corrupt(
                             "terminal mutation differs from its original effect time",
                         ));
@@ -288,8 +290,12 @@ pub(in crate::durable_v2) async fn complete(
         State::Prepared => {}
         _ => return Err(conflict("terminal mutation cannot be rewritten")),
     }
-    if expected.historical_completion.is_some_and(|time| time != committed_at)
-        || (committed_at < old.execution_now && expected.historical_completion != Some(committed_at)) {
+    if expected
+        .historical_completion
+        .is_some_and(|time| time != committed_at)
+        || (committed_at < old.execution_now
+            && expected.historical_completion != Some(committed_at))
+    {
         return Err(conflict(
             "mutation commit precedes its prepared observation",
         ));
@@ -344,7 +350,11 @@ pub(in crate::durable_v2) async fn complete_observed(
         Some(State::Committed(original)) => original,
         Some(State::Prepared) if expected.historical_completion == Some(effect_time) => effect_time,
         None if expected.management == Management::Legacy(Some(effect_time)) => effect_time,
-        _ => return Err(corrupt("observed terminal fact has no verified completion provenance")),
+        _ => {
+            return Err(corrupt(
+                "observed terminal fact has no verified completion provenance",
+            ));
+        }
     };
     complete(connection, expected, fence, completion).await
 }

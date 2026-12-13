@@ -31,7 +31,9 @@ impl Phase {
     }
     fn kind(self) -> Kind {
         match self {
-            Self::Reserve | Self::Artifact | Self::Finalize | Self::FinalizeHistorical => Kind::Publish,
+            Self::Reserve | Self::Artifact | Self::Finalize | Self::FinalizeHistorical => {
+                Kind::Publish
+            }
             Self::Revoke => Kind::Revoke,
             Self::Release => Kind::Release,
         }
@@ -42,8 +44,15 @@ pub(in crate::durable_v2) fn finalization_phase(
     mutation: &MutationAttemptV4,
     fence: &PublicationFenceV2,
 ) -> Result<Phase, DurableCompactionError> {
-    let row = mutation.attempt.as_ref().ok_or_else(|| corrupt("legacy terminal fact cannot authorize finalization"))?;
-    Ok(if row.manifest == fence.manifest_digest { Phase::Finalize } else { Phase::FinalizeHistorical })
+    let row = mutation
+        .attempt
+        .as_ref()
+        .ok_or_else(|| corrupt("legacy terminal fact cannot authorize finalization"))?;
+    Ok(if row.manifest == fence.manifest_digest {
+        Phase::Finalize
+    } else {
+        Phase::FinalizeHistorical
+    })
 }
 
 // No Clone and no public constructor. Holding this value does not authorize
@@ -58,16 +67,27 @@ pub(in crate::durable_v2) struct TransactionAuthorizationV4 {
 pub(in crate::durable_v2) async fn check_connection(
     connection: &mut SqliteConnection,
 ) -> Result<(), DurableCompactionError> {
-    let foreign: i64 = sqlx::query_scalar("PRAGMA foreign_keys").fetch_one(&mut *connection).await?;
-    let recursive: i64 = sqlx::query_scalar("PRAGMA recursive_triggers").fetch_one(&mut *connection).await?;
-    let synchronous: i64 = sqlx::query_scalar("PRAGMA synchronous").fetch_one(&mut *connection).await?;
+    let foreign: i64 = sqlx::query_scalar("PRAGMA foreign_keys")
+        .fetch_one(&mut *connection)
+        .await?;
+    let recursive: i64 = sqlx::query_scalar("PRAGMA recursive_triggers")
+        .fetch_one(&mut *connection)
+        .await?;
+    let synchronous: i64 = sqlx::query_scalar("PRAGMA synchronous")
+        .fetch_one(&mut *connection)
+        .await?;
     if foreign != 1 || recursive != 1 || synchronous != 2 {
-        return Err(corrupt("mutation write requires FK, recursive triggers and FULL synchronization"));
+        return Err(corrupt(
+            "mutation write requires FK, recursive triggers and FULL synchronization",
+        ));
     }
-    let version: Vec<(i64, i64)> = sqlx::query_as(
-        "SELECT singleton, schema_version FROM compaction_mutation_write_schema_v4",
-    ).fetch_all(&mut *connection).await?;
-    if version != vec![(1, 1)] { return Err(corrupt("mutation write protocol is absent or unknown")); }
+    let version: Vec<(i64, i64)> =
+        sqlx::query_as("SELECT singleton, schema_version FROM compaction_mutation_write_schema_v4")
+            .fetch_all(&mut *connection)
+            .await?;
+    if version != vec![(1, 1)] {
+        return Err(corrupt("mutation write protocol is absent or unknown"));
+    }
     Ok(())
 }
 
@@ -80,8 +100,14 @@ pub(in crate::durable_v2) async fn ensure_empty(
           OR EXISTS(SELECT 1 FROM compaction_mutation_transaction_v4)
           OR EXISTS(SELECT 1 FROM compaction_mutation_transaction_nonces_v4)
           OR EXISTS(SELECT 1 FROM compaction_mutation_transaction_outbox_v4)",
-    ).fetch_one(&mut *connection).await?;
-    if occupied { return Err(corrupt("mutation transaction authorization escaped its phase")); }
+    )
+    .fetch_one(&mut *connection)
+    .await?;
+    if occupied {
+        return Err(corrupt(
+            "mutation transaction authorization escaped its phase",
+        ));
+    }
     Ok(())
 }
 
@@ -93,10 +119,17 @@ pub(in crate::durable_v2) async fn issue(
 ) -> Result<TransactionAuthorizationV4, DurableCompactionError> {
     ensure_empty(connection).await?;
     attempt::verify(connection, mutation, fence).await?;
-    let row = mutation.attempt.as_ref().ok_or_else(|| conflict("legacy history cannot authorize writes"))?;
-    if !mutation.permits_effect_write() || row.identity.kind != phase.kind()
-        || (phase != Phase::FinalizeHistorical && row.manifest != fence.manifest_digest) {
-        return Err(conflict("operation state, kind or original manifest cannot authorize this phase"));
+    let row = mutation
+        .attempt
+        .as_ref()
+        .ok_or_else(|| conflict("legacy history cannot authorize writes"))?;
+    if !mutation.permits_effect_write()
+        || row.identity.kind != phase.kind()
+        || (phase != Phase::FinalizeHistorical && row.manifest != fence.manifest_digest)
+    {
+        return Err(conflict(
+            "operation state, kind or original manifest cannot authorize this phase",
+        ));
     }
     sqlx::query(
         "INSERT INTO compaction_mutation_transaction_v4
@@ -105,14 +138,28 @@ pub(in crate::durable_v2) async fn issue(
           lease_token_digest, lease_epoch, guard_revision, phase,
           sampled_at_unix_seconds, commit_barrier)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)",
-    ).bind(&row.identity.owner).bind(&row.identity.operation).bind(row.identity.kind.label())
-        .bind(row.identity.target.to_string()).bind(row.identity.auxiliary.to_string())
-        .bind(row.root.to_string()).bind(row.manifest.to_string()).bind(fence.manifest_digest.to_string())
-        .bind(row.token.to_string()).bind(integer(row.epoch)?).bind(integer(row.revision)?)
-        .bind(phase.label()).bind(integer(fence.now_unix_seconds)?)
-        .execute(&mut *connection).await?;
-    Ok(TransactionAuthorizationV4 { attempt: row.clone(), authority_manifest: fence.manifest_digest,
-        phase, sampled_at: fence.now_unix_seconds })
+    )
+    .bind(&row.identity.owner)
+    .bind(&row.identity.operation)
+    .bind(row.identity.kind.label())
+    .bind(row.identity.target.to_string())
+    .bind(row.identity.auxiliary.to_string())
+    .bind(row.root.to_string())
+    .bind(row.manifest.to_string())
+    .bind(fence.manifest_digest.to_string())
+    .bind(row.token.to_string())
+    .bind(integer(row.epoch)?)
+    .bind(integer(row.revision)?)
+    .bind(phase.label())
+    .bind(integer(fence.now_unix_seconds)?)
+    .execute(&mut *connection)
+    .await?;
+    Ok(TransactionAuthorizationV4 {
+        attempt: row.clone(),
+        authority_manifest: fence.manifest_digest,
+        phase,
+        sampled_at: fence.now_unix_seconds,
+    })
 }
 
 pub(in crate::durable_v2) struct OutboxExpectation<'a> {
@@ -126,32 +173,54 @@ pub(in crate::durable_v2) struct OutboxExpectation<'a> {
 
 impl TransactionAuthorizationV4 {
     pub(in crate::durable_v2) async fn expect_nonce(
-        &self, connection: &mut SqliteConnection, role: &str, key_id: &str,
-        trust_epoch: u64, nonce: Digest32,
+        &self,
+        connection: &mut SqliteConnection,
+        role: &str,
+        key_id: &str,
+        trust_epoch: u64,
+        nonce: Digest32,
     ) -> Result<(), DurableCompactionError> {
         if self.phase != Phase::Reserve || trust_epoch == 0 || nonce.is_zero() {
-            return Err(conflict("signed nonce expectation belongs only to its reserve transaction"));
+            return Err(conflict(
+                "signed nonce expectation belongs only to its reserve transaction",
+            ));
         }
         validate_text_identity("nonce key", key_id)?;
         sqlx::query(
             "INSERT INTO compaction_mutation_transaction_nonces_v4
              (owner_id, role, key_id, trust_epoch, nonce_digest) VALUES (?, ?, ?, ?, ?)",
-        ).bind(&self.attempt.identity.owner).bind(role).bind(key_id).bind(integer(trust_epoch)?)
-            .bind(nonce.to_string()).execute(&mut *connection).await?;
+        )
+        .bind(&self.attempt.identity.owner)
+        .bind(role)
+        .bind(key_id)
+        .bind(integer(trust_epoch)?)
+        .bind(nonce.to_string())
+        .execute(&mut *connection)
+        .await?;
         Ok(())
     }
 
     pub(in crate::durable_v2) async fn expect_outbox(
-        &self, connection: &mut SqliteConnection, expected: OutboxExpectation<'_>,
+        &self,
+        connection: &mut SqliteConnection,
+        expected: OutboxExpectation<'_>,
     ) -> Result<(), DurableCompactionError> {
         let kind = match self.phase {
             Phase::Artifact => "checkpoint-published",
             Phase::Revoke => "checkpoint-revoked",
-            _ => return Err(conflict("this mutation phase cannot create an outbox event")),
+            _ => {
+                return Err(conflict(
+                    "this mutation phase cannot create an outbox event",
+                ));
+            }
         };
-        if kind != expected.event_kind || expected.event_id.is_zero()
-            || expected.publication_digest.is_zero() || expected.effect_digest.is_zero()
-            || expected.payload.len() > super::super::durable::MAX_DURABLE_COMPACTION_OUTBOX_PAYLOAD_BYTES {
+        if kind != expected.event_kind
+            || expected.event_id.is_zero()
+            || expected.publication_digest.is_zero()
+            || expected.effect_digest.is_zero()
+            || expected.payload.len()
+                > super::super::durable::MAX_DURABLE_COMPACTION_OUTBOX_PAYLOAD_BYTES
+        {
             return Err(conflict("invalid exact outbox expectation"));
         }
         sqlx::query(
@@ -166,39 +235,61 @@ impl TransactionAuthorizationV4 {
     }
 
     pub(in crate::durable_v2) async fn finish(
-        self, connection: &mut SqliteConnection, fence: &PublicationFenceV2,
+        self,
+        connection: &mut SqliteConnection,
+        fence: &PublicationFenceV2,
     ) -> Result<(), DurableCompactionError> {
         check_connection(connection).await?;
         let row = &self.attempt;
-        if row.root != fence.root_key_digest || row.token != fence.lease_token_digest
-            || row.epoch != fence.lease_epoch || self.authority_manifest != fence.manifest_digest
-            || fence.now_unix_seconds < self.sampled_at {
-            return Err(conflict("transaction authorization lost its original live authority"));
+        if row.root != fence.root_key_digest
+            || row.token != fence.lease_token_digest
+            || row.epoch != fence.lease_epoch
+            || self.authority_manifest != fence.manifest_digest
+            || fence.now_unix_seconds < self.sampled_at
+        {
+            return Err(conflict(
+                "transaction authorization lost its original live authority",
+            ));
         }
         verify_publication_fence(connection, &row.identity.owner, fence).await?;
         let nonces: i64 = sqlx::query_scalar(
             "SELECT COUNT(*) FROM compaction_mutation_transaction_nonces_v4 WHERE owner_id = ?",
-        ).bind(&row.identity.owner).fetch_one(&mut *connection).await?;
+        )
+        .bind(&row.identity.owner)
+        .fetch_one(&mut *connection)
+        .await?;
         let outbox: i64 = sqlx::query_scalar(
             "SELECT COUNT(*) FROM compaction_mutation_transaction_outbox_v4 WHERE owner_id = ?",
-        ).bind(&row.identity.owner).fetch_one(&mut *connection).await?;
+        )
+        .bind(&row.identity.owner)
+        .fetch_one(&mut *connection)
+        .await?;
         let expected = match self.phase {
             Phase::Reserve => (4, 0),
             Phase::Artifact | Phase::Revoke => (0, 1),
             Phase::Finalize | Phase::FinalizeHistorical | Phase::Release => (0, 0),
         };
         if (nonces, outbox) != expected {
-            return Err(corrupt("transaction authorization lost an exact phase expectation"));
+            return Err(corrupt(
+                "transaction authorization lost an exact phase expectation",
+            ));
         }
         let current = read_attempt(connection, &row.identity).await?;
         let mut expected_journal = row.clone();
-        if matches!(self.phase, Phase::Finalize | Phase::FinalizeHistorical | Phase::Revoke | Phase::Release) {
+        if matches!(
+            self.phase,
+            Phase::Finalize | Phase::FinalizeHistorical | Phase::Revoke | Phase::Release
+        ) {
             expected_journal.state = State::Committed(fence.now_unix_seconds);
-            expected_journal.revision = expected_journal.revision.checked_add(1)
+            expected_journal.revision = expected_journal
+                .revision
+                .checked_add(1)
                 .ok_or_else(|| conflict("transaction completion revision exhausted"))?;
         }
         if current != expected_journal {
-            return Err(conflict("transaction completion lacks its exact journal transition"));
+            return Err(conflict(
+                "transaction completion lacks its exact journal transition",
+            ));
         }
         let missing_nonce: bool = sqlx::query_scalar(
             "SELECT EXISTS(
@@ -222,7 +313,10 @@ impl TransactionAuthorizationV4 {
                    AND actual.publication_digest = expected.publication_digest
                    AND actual.payload = expected.payload
                    AND actual.created_at_unix_seconds = expected.created_at_unix_seconds))",
-        ).bind(&row.identity.owner).fetch_one(&mut *connection).await?;
+        )
+        .bind(&row.identity.owner)
+        .fetch_one(&mut *connection)
+        .await?;
         let phase_complete: bool = sqlx::query_scalar(
             "SELECT CASE context.phase
                WHEN 'reserve' THEN EXISTS(
@@ -276,7 +370,9 @@ impl TransactionAuthorizationV4 {
         ).bind(integer(fence.now_unix_seconds)?).bind(integer(fence.now_unix_seconds)?)
             .bind(&row.identity.owner).fetch_one(&mut *connection).await?;
         if missing_nonce || missing_outbox || !phase_complete {
-            return Err(corrupt("transaction authorization cannot finish before its exact business effects"));
+            return Err(corrupt(
+                "transaction authorization cannot finish before its exact business effects",
+            ));
         }
         let removed = sqlx::query(
             "DELETE FROM compaction_mutation_transaction_v4
@@ -285,13 +381,28 @@ impl TransactionAuthorizationV4 {
                AND operation_manifest_digest = ? AND authority_manifest_digest = ?
                AND lease_token_digest = ? AND lease_epoch = ? AND guard_revision = ?
                AND phase = ? AND sampled_at_unix_seconds = ? AND commit_barrier = 0",
-        ).bind(&row.identity.owner).bind(&row.identity.operation).bind(row.identity.kind.label())
-            .bind(row.identity.target.to_string()).bind(row.identity.auxiliary.to_string())
-            .bind(row.root.to_string()).bind(row.manifest.to_string()).bind(self.authority_manifest.to_string())
-            .bind(row.token.to_string()).bind(integer(row.epoch)?).bind(integer(row.revision)?)
-            .bind(self.phase.label()).bind(integer(self.sampled_at)?)
-            .execute(&mut *connection).await?.rows_affected();
-        if removed != 1 { return Err(conflict("transaction context completion lost its complete identity")); }
+        )
+        .bind(&row.identity.owner)
+        .bind(&row.identity.operation)
+        .bind(row.identity.kind.label())
+        .bind(row.identity.target.to_string())
+        .bind(row.identity.auxiliary.to_string())
+        .bind(row.root.to_string())
+        .bind(row.manifest.to_string())
+        .bind(self.authority_manifest.to_string())
+        .bind(row.token.to_string())
+        .bind(integer(row.epoch)?)
+        .bind(integer(row.revision)?)
+        .bind(self.phase.label())
+        .bind(integer(self.sampled_at)?)
+        .execute(&mut *connection)
+        .await?
+        .rows_affected();
+        if removed != 1 {
+            return Err(conflict(
+                "transaction context completion lost its complete identity",
+            ));
+        }
         ensure_empty(connection).await
     }
 }

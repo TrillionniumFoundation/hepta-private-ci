@@ -575,7 +575,9 @@ async fn complete_original_terminal_journal(
         || signed.root_key_digest.to_string() != admission.root
         || signed.manifest_digest.to_string() != admission.manifest
     {
-        return Err(corrupt("terminal journal recovery differs from the signed original operation"));
+        return Err(corrupt(
+            "terminal journal recovery differs from the signed original operation",
+        ));
     }
     let committed: i64 = sqlx::query_scalar(
         "SELECT committed_at_unix_seconds FROM compaction_publication_admissions_v2
@@ -591,8 +593,8 @@ async fn complete_original_terminal_journal(
     .await
     .map_err(sql_error)?
     .ok_or_else(|| corrupt("terminal journal recovery lost the original commit relation"))?;
-    let committed = u64::try_from(committed)
-        .map_err(|_| corrupt("negative original admission commit time"))?;
+    let committed =
+        u64::try_from(committed).map_err(|_| corrupt("negative original admission commit time"))?;
     let fence = owner.publication_fence(now);
     let mutation = signed
         .mutation_identity

@@ -5,14 +5,22 @@ use codex_state::SqliteConfig;
 pub(super) type SchemaObject = (String, String, String);
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub(super) enum SchemaState { Empty, JournalOnly, OriginalActive, Enforced, EnforcedWithArchive }
+pub(super) enum SchemaState {
+    Empty,
+    JournalOnly,
+    OriginalActive,
+    Enforced,
+    EnforcedWithArchive,
+}
 
 pub(super) struct Inspection {
     pub(super) state: SchemaState,
     pub(super) expected: Vec<SchemaObject>,
 }
 
-pub(super) async fn objects(connection: &mut SqliteConnection) -> Result<Vec<SchemaObject>, DurableCompactionError> {
+pub(super) async fn objects(
+    connection: &mut SqliteConnection,
+) -> Result<Vec<SchemaObject>, DurableCompactionError> {
     Ok(sqlx::query_as(
         "SELECT type, name, sql FROM sqlite_schema WHERE sql IS NOT NULL AND (
           name GLOB 'compaction_mutation_*' OR name GLOB 'compaction_publication_mutation*'
@@ -28,58 +36,114 @@ pub(super) async fn objects(connection: &mut SqliteConnection) -> Result<Vec<Sch
     ).fetch_all(&mut *connection).await?)
 }
 
-pub(super) async fn check_pragmas(connection: &mut SqliteConnection) -> Result<(), DurableCompactionError> {
-    let fk: i64 = sqlx::query_scalar("PRAGMA foreign_keys").fetch_one(&mut *connection).await?;
-    let recursive: i64 = sqlx::query_scalar("PRAGMA recursive_triggers").fetch_one(&mut *connection).await?;
-    let synchronous: i64 = sqlx::query_scalar("PRAGMA synchronous").fetch_one(&mut *connection).await?;
+pub(super) async fn check_pragmas(
+    connection: &mut SqliteConnection,
+) -> Result<(), DurableCompactionError> {
+    let fk: i64 = sqlx::query_scalar("PRAGMA foreign_keys")
+        .fetch_one(&mut *connection)
+        .await?;
+    let recursive: i64 = sqlx::query_scalar("PRAGMA recursive_triggers")
+        .fetch_one(&mut *connection)
+        .await?;
+    let synchronous: i64 = sqlx::query_scalar("PRAGMA synchronous")
+        .fetch_one(&mut *connection)
+        .await?;
     if fk != 1 || recursive != 1 || synchronous != 2 {
-        return Err(corrupt("mutation schema requires FK, recursive triggers and FULL synchronization"));
+        return Err(corrupt(
+            "mutation schema requires FK, recursive triggers and FULL synchronization",
+        ));
     }
     Ok(())
 }
 
 async fn reference_base(connection: &mut SqliteConnection) -> Result<(), DurableCompactionError> {
-    sqlx::raw_sql(include_str!("compaction_schema.sql")).execute(&mut *connection).await?;
+    sqlx::raw_sql(include_str!("compaction_schema.sql"))
+        .execute(&mut *connection)
+        .await?;
     // Only table names are required to compile the reference trigger DDL. This
     // independent in-memory connection never executes a business-table write.
     sqlx::query("CREATE TABLE compaction_owner_fence_v2(owner_id TEXT PRIMARY KEY NOT NULL)")
-        .execute(&mut *connection).await?;
-    sqlx::query("CREATE TABLE compaction_publication_admissions_v2(owner_id TEXT, idempotency_key TEXT)")
-        .execute(&mut *connection).await?;
+        .execute(&mut *connection)
+        .await?;
+    sqlx::query(
+        "CREATE TABLE compaction_publication_admissions_v2(owner_id TEXT, idempotency_key TEXT)",
+    )
+    .execute(&mut *connection)
+    .await?;
     sqlx::query("CREATE TABLE compaction_nonce_reservations_v2(owner_id TEXT)")
-        .execute(&mut *connection).await?;
+        .execute(&mut *connection)
+        .await?;
     Ok(())
 }
 
-pub(super) async fn inspect(connection: &mut SqliteConnection) -> Result<Inspection, DurableCompactionError> {
+pub(super) async fn inspect(
+    connection: &mut SqliteConnection,
+) -> Result<Inspection, DurableCompactionError> {
     check_pragmas(connection).await?;
     let actual = objects(connection).await?;
     let pool = SqliteConfig::open_durable_evidence_url("sqlite::memory:").await?;
     let mut reference = pool.acquire().await?;
     reference_base(&mut reference).await?;
-    sqlx::raw_sql(include_str!("mutation_journal_schema.sql")).execute(&mut *reference).await?;
+    sqlx::raw_sql(include_str!("mutation_journal_schema.sql"))
+        .execute(&mut *reference)
+        .await?;
     let journal = objects(&mut reference).await?;
-    sqlx::raw_sql(include_str!("mutation_transaction_schema.sql")).execute(&mut *reference).await?;
-    sqlx::raw_sql(include_str!("mutation_business_guards.sql")).execute(&mut *reference).await?;
+    sqlx::raw_sql(include_str!("mutation_transaction_schema.sql"))
+        .execute(&mut *reference)
+        .await?;
+    sqlx::raw_sql(include_str!("mutation_business_guards.sql"))
+        .execute(&mut *reference)
+        .await?;
     let enforced = objects(&mut reference).await?;
     // The archived original tables retain all columns and constraints verbatim;
     // only the old authorization view/triggers are atomically retired.
-    sqlx::raw_sql(include_str!("mutation_original_v3.sql")).execute(&mut *reference).await?;
-    sqlx::raw_sql(include_str!("mutation_original_retire.sql")).execute(&mut *reference).await?;
+    sqlx::raw_sql(include_str!("mutation_original_v3.sql"))
+        .execute(&mut *reference)
+        .await?;
+    sqlx::raw_sql(include_str!("mutation_original_retire.sql"))
+        .execute(&mut *reference)
+        .await?;
     let archived = objects(&mut reference).await?;
     reference.close().await?;
     pool.close().await;
-    if actual.is_empty() { return Ok(Inspection { state: SchemaState::Empty, expected: enforced }); }
-    if actual == journal { return Ok(Inspection { state: SchemaState::JournalOnly, expected: enforced }); }
-    if actual == enforced { return Ok(Inspection { state: SchemaState::Enforced, expected: enforced }); }
-    if actual == archived { return Ok(Inspection { state: SchemaState::EnforcedWithArchive, expected: archived }); }
+    if actual.is_empty() {
+        return Ok(Inspection {
+            state: SchemaState::Empty,
+            expected: enforced,
+        });
+    }
+    if actual == journal {
+        return Ok(Inspection {
+            state: SchemaState::JournalOnly,
+            expected: enforced,
+        });
+    }
+    if actual == enforced {
+        return Ok(Inspection {
+            state: SchemaState::Enforced,
+            expected: enforced,
+        });
+    }
+    if actual == archived {
+        return Ok(Inspection {
+            state: SchemaState::EnforcedWithArchive,
+            expected: archived,
+        });
+    }
     let pool = SqliteConfig::open_durable_evidence_url("sqlite::memory:").await?;
     let mut reference = pool.acquire().await?;
     reference_base(&mut reference).await?;
-    sqlx::raw_sql(include_str!("mutation_original_v3.sql")).execute(&mut *reference).await?;
+    sqlx::raw_sql(include_str!("mutation_original_v3.sql"))
+        .execute(&mut *reference)
+        .await?;
     let original = objects(&mut reference).await?;
     reference.close().await?;
     pool.close().await;
-    if actual == original { return Ok(Inspection { state: SchemaState::OriginalActive, expected: archived }); }
+    if actual == original {
+        return Ok(Inspection {
+            state: SchemaState::OriginalActive,
+            expected: archived,
+        });
+    }
     Err(corrupt("partial, mixed or unknown mutation schema"))
 }
