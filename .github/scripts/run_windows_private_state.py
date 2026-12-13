@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Require native Windows private-state, file-identity and TLS test evidence."""
+"""Require native Windows private-state, identity, publication and TLS evidence."""
 
 from collections import Counter
 import hashlib
@@ -117,6 +117,15 @@ FILE_IDENTITY_REQUIRED_TESTS = frozenset(
         "file_identity_windows::tests::equal_contents_and_lengths_do_not_make_different_files_match",
         "file_identity_windows::tests::independently_opened_handles_to_one_file_match",
         "file_identity_windows::tests::retained_handle_distinguishes_a_same_size_path_replacement",
+    ]
+)
+
+DURABLE_PUBLICATION_REQUIRED_TESTS = frozenset(
+    [
+        "durable_publish::tests::cross_directory_publish_rejects_without_changing_either_file",
+        "durable_publish::tests::synchronized_file_is_created_then_replaced",
+        "durable_publish::tests::windows_locked_destination_rejects_then_write_through_replacement_succeeds",
+        "durable_publish::tests::windows_rejects_interior_nul_before_calling_the_os",
     ]
 )
 
@@ -326,6 +335,13 @@ def main() -> None:
                 {"codex-utils-path": 5},
                 "file_identity_windows::tests::",
                 FILE_IDENTITY_REQUIRED_TESTS,
+            ),
+            (
+                "durable-publication",
+                ["--lib", "-p", "codex-utils-path", "durable_publish::tests::"],
+                {"codex-utils-path": len(DURABLE_PUBLICATION_REQUIRED_TESTS)},
+                "durable_publish::tests::",
+                DURABLE_PUBLICATION_REQUIRED_TESTS,
             ),
             (
                 "wal-identity",
