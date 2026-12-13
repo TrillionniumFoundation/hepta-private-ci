@@ -257,7 +257,8 @@ fn writable(path: &Path) -> Result<std::fs::File> {
 #[ignore = "requires the preserved completed full-002 calibration and registered CPU Python fixture"]
 fn actual_generation_feature_owner_preserves_calibration_rejection() -> Result<()> {
     let fixture_path = PathBuf::from(
-        std::env::var_os("HEPTA_NEURON_CALIBRATION_FIXTURE").context("prepared native-fixture.json")?,
+        std::env::var_os("HEPTA_NEURON_CALIBRATION_FIXTURE")
+            .context("prepared native-fixture.json")?,
     );
     let fixture_bytes = std::fs::read(&fixture_path).context("fixture")?;
     let expected_fixture = std::env::var("HEPTA_NEURON_CALIBRATION_FIXTURE_SHA256")
@@ -354,8 +355,8 @@ fn actual_generation_feature_owner_preserves_calibration_rejection() -> Result<(
         .context("evidence directory")?
         .keep();
     let raw_digest = generation_json_digest(&fixture.request).context("generation request")?;
-    let previous =
-        project_generation_state(&fixture.previous_state).context("complete predecessor projection")?;
+    let previous = project_generation_state(&fixture.previous_state)
+        .context("complete predecessor projection")?;
     assert_eq!(previous, fixture.expected_prediction_q24);
     let tick = NeuronTickInputV1 {
         tick_id: id(&format!("ndu-neuron:{raw_digest}"))?,

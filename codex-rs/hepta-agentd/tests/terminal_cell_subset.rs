@@ -14,7 +14,9 @@ use support::id;
 use support::outcome;
 use support::sign;
 
-fn observed(selected: &[&str]) -> anyhow::Result<(Fixture, LedgerWriter, DatasetSnapshotReceiptV3)> {
+fn observed(
+    selected: &[&str],
+) -> anyhow::Result<(Fixture, LedgerWriter, DatasetSnapshotReceiptV3)> {
     let fixture = Fixture::new();
     let mut owner = fixture.writer();
     let now = 50;
@@ -46,8 +48,7 @@ fn observed(selected: &[&str]) -> anyhow::Result<(Fixture, LedgerWriter, Dataset
             LearningEvidenceRoleV1::Observer,
             &outcome_signing_payload_v2(&terminal),
         );
-        owner
-            .append_outcome(receipt.chain_digest, terminal, &signed, now)?;
+        owner.append_outcome(receipt.chain_digest, terminal, &signed, now)?;
     }
     let plan = DatasetFreezePlanV2 {
         snapshot_id: id("supported-owner-dataset"),
@@ -118,9 +119,7 @@ fn observed_subset_keeps_complete_grammar_without_inventing_abstain_target() -> 
     };
     let loaded = LoadedTabularOperatorV1::from_pinned_payload(&bytes, &pin)?;
     assert_eq!(
-        loaded
-            .predict(&profile.cells.sensor_id, &id("read"))?
-            .value,
+        loaded.predict(&profile.cells.sensor_id, &id("read"))?.value,
         FixedQ32::from_raw(FixedQ32::ONE.raw() / 2)
     );
     assert!(
