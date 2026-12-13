@@ -94,8 +94,12 @@ impl ProductClient {
             ingress.socket_path == agent.layout.app_server_socket(),
             "control plane returned the wrong App Server socket"
         );
-        let inner =
-            connect_app_server(&ingress.socket_path, "hepta-cognitive-product-e2e", 256).await?;
+        let inner = connect_app_server(
+            &ingress.socket_path,
+            "hepta-cognitive-product-e2e",
+            /*channel_capacity*/ 256,
+        )
+        .await?;
         let codex_home = inner
             .codex_home()
             .context("App Server initialize response omitted product home")?;
@@ -117,7 +121,8 @@ impl ProductClient {
     }
 
     async fn start_thread(&mut self, workspace: &Path) -> Result<String> {
-        self.start_thread_with_ephemeral(workspace, true).await
+        self.start_thread_with_ephemeral(workspace, /*ephemeral*/ true)
+            .await
     }
 
     async fn start_thread_with_ephemeral(
@@ -298,7 +303,7 @@ async fn real_agentd_remember_recall_correct_and_forget_revalidate_physical_send
     let model = responses::start_mock_server().await;
     MockResponsesConfig::new(&model.uri()).write(agent.layout.home_root())?;
     fleet.start(&agent)?;
-    let (control, initial_health) = fleet.wait_ready(&agent, 1).await?;
+    let (control, initial_health) = fleet.wait_ready(&agent, /*generation*/ 1).await?;
     let mut product = ProductClient::connect(&agent, &control).await?;
 
     let thread_a = product.start_thread(&agent.workspace).await?;
@@ -321,7 +326,7 @@ async fn real_agentd_remember_recall_correct_and_forget_revalidate_physical_send
     )
     .await;
     let remember_turn_id = product.run_turn(&thread_a, ORIGINAL).await?;
-    assert_physical_request_count_stable(&remember, 2, "remember").await?;
+    assert_physical_request_count_stable(&remember, /*expected*/ 2, "remember").await?;
     let remember_requests = remember.requests();
     let remember_tool = remember_requests[0]
         .tool_by_name(COGNITIVE_NAMESPACE, "remember")
@@ -350,7 +355,15 @@ async fn real_agentd_remember_recall_correct_and_forget_revalidate_physical_send
         .context("remember output omitted source_id")?
         .to_string();
     ensure!(remembered["source"]["revision"] == 1);
-    let remember_projection = assert_projection_receipt(&remembered, 1, 3, 2, 1, 2, 1)?;
+    let remember_projection = assert_projection_receipt(
+        &remembered,
+        /*generation*/ 1,
+        /*fact_count*/ 3,
+        /*entity_count*/ 2,
+        /*relation_count*/ 1,
+        /*node_count*/ 2,
+        /*edge_count*/ 1,
+    )?;
 
     product.shutdown().await?;
     fleet.supervisor.kill(&agent.agent_id)?;
@@ -379,8 +392,13 @@ async fn real_agentd_remember_recall_correct_and_forget_revalidate_physical_send
                     && !event.production_caller),
         "qualification H7 trajectory violated its local observation-only boundary"
     );
-    let before_restart =
-        read_kg_sqlite_evidence(&agent, &memory_id, 1, &remember_source_id).await?;
+    let before_restart = read_kg_sqlite_evidence(
+        &agent,
+        &memory_id,
+        /*memory_revision*/ 1,
+        &remember_source_id,
+    )
+    .await?;
     ensure!(before_restart.generation == 1);
     ensure!(before_restart.fact_count == 3);
     ensure!(before_restart.entity_count == 2);
@@ -404,7 +422,13 @@ async fn real_agentd_remember_recall_correct_and_forget_revalidate_physical_send
         restarted_health.process_id != initial_health.process_id,
         "Agentd restart reused the original process"
     );
-    let after_restart = read_kg_sqlite_evidence(&agent, &memory_id, 1, &remember_source_id).await?;
+    let after_restart = read_kg_sqlite_evidence(
+        &agent,
+        &memory_id,
+        /*memory_revision*/ 1,
+        &remember_source_id,
+    )
+    .await?;
     ensure!(
         after_restart == before_restart,
         "immutable facts or the current KG receipt drifted across Agentd restart"
@@ -419,13 +443,17 @@ async fn real_agentd_remember_recall_correct_and_forget_revalidate_physical_send
     let after_restart_recall =
         responses::mount_sse_sequence(&model, vec![final_sse("after-restart-recall-final")]).await;
     product.run_turn(&thread_b, ORIGINAL_ALIAS).await?;
-    assert_physical_request_count_stable(&after_restart_recall, 1, "post-restart KG recall")
-        .await?;
+    assert_physical_request_count_stable(
+        &after_restart_recall,
+        /*expected*/ 1,
+        "post-restart KG recall",
+    )
+    .await?;
     let after_restart_request = after_restart_recall.single_request();
     assert_single_memory_reference_with_channels(
         &after_restart_request,
         &memory_id,
-        1,
+        /*revision*/ 1,
         ORIGINAL,
         &["entity_fts", "graph_one_hop", "recency"],
     )?;
@@ -450,9 +478,14 @@ async fn real_agentd_remember_recall_correct_and_forget_revalidate_physical_send
     )
     .await;
     product.run_turn(&thread_b, CORRECTED).await?;
-    assert_physical_request_count_stable(&correct, 2, "correct").await?;
+    assert_physical_request_count_stable(&correct, /*expected*/ 2, "correct").await?;
     let correct_requests = correct.requests();
-    assert_single_memory_reference(&correct_requests[0], &memory_id, 1, ORIGINAL)?;
+    assert_single_memory_reference(
+        &correct_requests[0],
+        &memory_id,
+        /*revision*/ 1,
+        ORIGINAL,
+    )?;
     assert_no_cognitive_reference(&correct_requests[1])?;
     let corrected = tool_output(&correct, CORRECT_CALL)?;
     ensure!(corrected["operation"] == "corrected");
@@ -462,21 +495,35 @@ async fn real_agentd_remember_recall_correct_and_forget_revalidate_physical_send
         .context("correct output omitted source_id")?
         .to_string();
     ensure!(corrected["source"]["revision"] == 1);
-    let corrected_projection = assert_projection_receipt(&corrected, 2, 3, 2, 1, 2, 1)?;
+    let corrected_projection = assert_projection_receipt(
+        &corrected, /*generation*/ 2, /*fact_count*/ 3, /*entity_count*/ 2,
+        /*relation_count*/ 1, /*node_count*/ 2, /*edge_count*/ 1,
+    )?;
     ensure!(
-        read_kg_sqlite_evidence(&agent, &memory_id, 2, &corrected_source_id).await?
+        read_kg_sqlite_evidence(
+            &agent,
+            &memory_id,
+            /*memory_revision*/ 2,
+            &corrected_source_id
+        )
+        .await?
             == corrected_projection,
         "correction tool output did not match the current persisted KG receipt"
     );
 
     let old_alias = responses::mount_sse_sequence(&model, vec![final_sse("old-alias-final")]).await;
     product.run_turn(&thread_b, SUPERSEDED_ALIAS_QUERY).await?;
-    assert_physical_request_count_stable(&old_alias, 1, "superseded alias lookup").await?;
+    assert_physical_request_count_stable(
+        &old_alias,
+        /*expected*/ 1,
+        "superseded alias lookup",
+    )
+    .await?;
     let old_alias_request = old_alias.single_request();
     assert_single_memory_reference_with_channels(
         &old_alias_request,
         &memory_id,
-        2,
+        /*revision*/ 2,
         CORRECTED,
         &["recency"],
     )?;
@@ -491,12 +538,13 @@ async fn real_agentd_remember_recall_correct_and_forget_revalidate_physical_send
     );
     let new_alias = responses::mount_sse_sequence(&model, vec![final_sse("new-alias-final")]).await;
     product.run_turn(&thread_b, CORRECTED_ALIAS).await?;
-    assert_physical_request_count_stable(&new_alias, 1, "corrected alias lookup").await?;
+    assert_physical_request_count_stable(&new_alias, /*expected*/ 1, "corrected alias lookup")
+        .await?;
     let new_alias_request = new_alias.single_request();
     assert_single_memory_reference_with_channels(
         &new_alias_request,
         &memory_id,
-        2,
+        /*revision*/ 2,
         CORRECTED,
         &["entity_fts", "graph_one_hop", "recency"],
     )?;
@@ -520,9 +568,14 @@ async fn real_agentd_remember_recall_correct_and_forget_revalidate_physical_send
     )
     .await;
     product.run_turn(&thread_b, FORGET_REASON).await?;
-    assert_physical_request_count_stable(&forget, 2, "forget").await?;
+    assert_physical_request_count_stable(&forget, /*expected*/ 2, "forget").await?;
     let forget_requests = forget.requests();
-    assert_single_memory_reference(&forget_requests[0], &memory_id, 2, CORRECTED)?;
+    assert_single_memory_reference(
+        &forget_requests[0],
+        &memory_id,
+        /*revision*/ 2,
+        CORRECTED,
+    )?;
     assert_no_cognitive_reference(&forget_requests[1])?;
     let forgotten = tool_output(&forget, FORGET_CALL)?;
     ensure!(forgotten["operation"] == "forgotten");
@@ -532,9 +585,18 @@ async fn real_agentd_remember_recall_correct_and_forget_revalidate_physical_send
         .as_str()
         .context("forget output omitted source_id")?;
     ensure!(forgotten["source"]["revision"] == 1);
-    let forgotten_projection = assert_projection_receipt(&forgotten, 3, 0, 0, 0, 0, 0)?;
+    let forgotten_projection = assert_projection_receipt(
+        &forgotten, /*generation*/ 3, /*fact_count*/ 0, /*entity_count*/ 0,
+        /*relation_count*/ 0, /*node_count*/ 0, /*edge_count*/ 0,
+    )?;
     ensure!(
-        read_kg_sqlite_evidence(&agent, &memory_id, 3, forgotten_source_id).await?
+        read_kg_sqlite_evidence(
+            &agent,
+            &memory_id,
+            /*memory_revision*/ 3,
+            forgotten_source_id
+        )
+        .await?
             == forgotten_projection,
         "forget tool output did not match the current persisted empty KG projection"
     );
@@ -542,7 +604,8 @@ async fn real_agentd_remember_recall_correct_and_forget_revalidate_physical_send
     let after_forget =
         responses::mount_sse_sequence(&model, vec![final_sse("after-forget-final")]).await;
     product.run_turn(&thread_b, CORRECTED_ALIAS).await?;
-    assert_physical_request_count_stable(&after_forget, 1, "post-forget lookup").await?;
+    assert_physical_request_count_stable(&after_forget, /*expected*/ 1, "post-forget lookup")
+        .await?;
     assert_no_cognitive_reference(&after_forget.single_request())?;
 
     product.shutdown().await?;
@@ -570,10 +633,10 @@ async fn real_agentd_local_memory_review_is_read_only_and_replayable() -> Result
         seed_verified_agent_memory_with_receipt(&agent, "local-memory-review", MEMORY).await?;
 
     fleet.start(&agent)?;
-    let (control, initial_health) = fleet.wait_ready(&agent, 1).await?;
+    let (control, initial_health) = fleet.wait_ready(&agent, /*generation*/ 1).await?;
     let mut product = ProductClient::connect(&agent, &control).await?;
     let thread = product
-        .start_thread_with_ephemeral(&agent.workspace, false)
+        .start_thread_with_ephemeral(&agent.workspace, /*ephemeral*/ false)
         .await?;
 
     let first = responses::mount_sse_once(
@@ -585,7 +648,7 @@ async fn real_agentd_local_memory_review_is_read_only_and_replayable() -> Result
     )
     .await;
     product.run_turn(&thread, QUERY).await?;
-    assert_physical_request_count_stable(&first, 1, "local memory-review").await?;
+    assert_physical_request_count_stable(&first, /*expected*/ 1, "local memory-review").await?;
     assert_thread_read_contains_cited_answer(
         &product.read_thread(&thread).await?,
         &format!("hepta-memory/{source_id}"),
@@ -610,7 +673,7 @@ async fn real_agentd_local_memory_review_is_read_only_and_replayable() -> Result
     assert_single_memory_reference_with_channels(
         &first_request,
         &memory_id,
-        1,
+        /*revision*/ 1,
         MEMORY,
         &["memory_fts", "recency"],
     )?;
@@ -629,7 +692,7 @@ async fn real_agentd_local_memory_review_is_read_only_and_replayable() -> Result
     );
     let mut restarted_product = ProductClient::connect(&agent, &restarted_control).await?;
     let restarted_thread = restarted_product
-        .start_thread_with_ephemeral(&agent.workspace, false)
+        .start_thread_with_ephemeral(&agent.workspace, /*ephemeral*/ false)
         .await?;
     let second = responses::mount_sse_once(
         &model,
@@ -640,7 +703,12 @@ async fn real_agentd_local_memory_review_is_read_only_and_replayable() -> Result
     )
     .await;
     restarted_product.run_turn(&restarted_thread, QUERY).await?;
-    assert_physical_request_count_stable(&second, 1, "local memory-review replay").await?;
+    assert_physical_request_count_stable(
+        &second,
+        /*expected*/ 1,
+        "local memory-review replay",
+    )
+    .await?;
     assert_thread_read_contains_cited_answer(
         &restarted_product.read_thread(&restarted_thread).await?,
         &format!("hepta-memory/{source_id}"),
@@ -649,7 +717,7 @@ async fn real_agentd_local_memory_review_is_read_only_and_replayable() -> Result
     assert_single_memory_reference_with_channels(
         &second_request,
         &memory_id,
-        1,
+        /*revision*/ 1,
         MEMORY,
         &["memory_fts", "recency"],
     )?;
@@ -675,9 +743,9 @@ async fn real_agentd_final_use_revalidation_rejects_concurrent_tombstone() -> Re
         seed_verified_agent_memory_with_receipt(&agent, "final-use-tombstone", MEMORY).await?;
 
     fleet.start(&agent)?;
-    let (control, _) = fleet.wait_ready(&agent, 1).await?;
+    let (control, _) = fleet.wait_ready(&agent, /*generation*/ 1).await?;
     let stale = control
-        .cognitive_context(QUERY.to_string(), 4)
+        .cognitive_context(QUERY.to_string(), /*limit*/ 4)
         .await
         .context("read the owner cut before the tombstone")?;
     ensure!(
@@ -700,7 +768,7 @@ async fn real_agentd_final_use_revalidation_rejects_concurrent_tombstone() -> Re
         .forget_memory(
             &CognitiveAccess::agent_private(agent.agent_id.clone()),
             &codex_hepta_memory::StableMemoryId::parse(memory_id).map_err(anyhow::Error::msg)?,
-            1,
+            /*expected_revision*/ 1,
             &ForgetMemoryDraft {
                 scope: CognitiveScope::AgentPrivate,
                 reason: FORGET_REASON.to_string(),
@@ -724,7 +792,7 @@ async fn real_agentd_final_use_revalidation_rejects_concurrent_tombstone() -> Re
         "expected Agentd to reject the stale owner cut, got {refusal}"
     );
     let fresh = control
-        .cognitive_context(QUERY.to_string(), 4)
+        .cognitive_context(QUERY.to_string(), /*limit*/ 4)
         .await
         .context("read the owner cut after the tombstone")?;
     ensure!(
@@ -757,10 +825,10 @@ async fn real_agentd_local_memory_review_hides_host_tombstone_after_reopen() -> 
         seed_verified_agent_memory_with_receipt(&agent, "local-memory-tombstone", MEMORY).await?;
 
     fleet.start(&agent)?;
-    let (control, _) = fleet.wait_ready(&agent, 1).await?;
+    let (control, _) = fleet.wait_ready(&agent, /*generation*/ 1).await?;
     let mut product = ProductClient::connect(&agent, &control).await?;
     let thread = product
-        .start_thread_with_ephemeral(&agent.workspace, false)
+        .start_thread_with_ephemeral(&agent.workspace, /*ephemeral*/ false)
         .await?;
 
     let before = responses::mount_sse_once(
@@ -772,7 +840,12 @@ async fn real_agentd_local_memory_review_hides_host_tombstone_after_reopen() -> 
     )
     .await;
     product.run_turn(&thread, QUERY).await?;
-    assert_physical_request_count_stable(&before, 1, "pre-tombstone memory-review").await?;
+    assert_physical_request_count_stable(
+        &before,
+        /*expected*/ 1,
+        "pre-tombstone memory-review",
+    )
+    .await?;
     assert_thread_read_contains_cited_answer(
         &product.read_thread(&thread).await?,
         &format!("hepta-memory/{source_id}"),
@@ -781,7 +854,7 @@ async fn real_agentd_local_memory_review_hides_host_tombstone_after_reopen() -> 
     assert_single_memory_reference_with_channels(
         &before_request,
         &memory_id,
-        1,
+        /*revision*/ 1,
         MEMORY,
         &["memory_fts", "recency"],
     )?;
@@ -804,7 +877,7 @@ async fn real_agentd_local_memory_review_hides_host_tombstone_after_reopen() -> 
             &CognitiveAccess::agent_private(agent.agent_id.clone()),
             &codex_hepta_memory::StableMemoryId::parse(memory_id.clone())
                 .map_err(anyhow::Error::msg)?,
-            1,
+            /*expected_revision*/ 1,
             &ForgetMemoryDraft {
                 scope: CognitiveScope::AgentPrivate,
                 reason: FORGET_REASON.to_string(),
@@ -826,7 +899,12 @@ async fn real_agentd_local_memory_review_hides_host_tombstone_after_reopen() -> 
 
     let after = responses::mount_sse_once(&model, final_sse("local-memory-tombstone-after")).await;
     product.run_turn(&thread, QUERY).await?;
-    assert_physical_request_count_stable(&after, 1, "post-tombstone memory-review").await?;
+    assert_physical_request_count_stable(
+        &after,
+        /*expected*/ 1,
+        "post-tombstone memory-review",
+    )
+    .await?;
     assert_no_cognitive_reference(&after.single_request())?;
     product.shutdown().await?;
 
@@ -837,13 +915,17 @@ async fn real_agentd_local_memory_review_hides_host_tombstone_after_reopen() -> 
     let (restarted_control, _) = fleet.wait_new_spawn(&agent, previous_generation).await?;
     let mut restarted_product = ProductClient::connect(&agent, &restarted_control).await?;
     let restarted_thread = restarted_product
-        .start_thread_with_ephemeral(&agent.workspace, false)
+        .start_thread_with_ephemeral(&agent.workspace, /*ephemeral*/ false)
         .await?;
     let after_reopen =
         responses::mount_sse_once(&model, final_sse("local-memory-tombstone-after-reopen")).await;
     restarted_product.run_turn(&restarted_thread, QUERY).await?;
-    assert_physical_request_count_stable(&after_reopen, 1, "post-reopen tombstone memory-review")
-        .await?;
+    assert_physical_request_count_stable(
+        &after_reopen,
+        /*expected*/ 1,
+        "post-reopen tombstone memory-review",
+    )
+    .await?;
     assert_no_cognitive_reference(&after_reopen.single_request())?;
     restarted_product.shutdown().await?;
     Ok(())
@@ -882,7 +964,7 @@ async fn real_agentd_loopback_provider_read_only_smoke() -> Result<()> {
         .write(agent.layout.home_root())?;
 
     fleet.start(&agent)?;
-    let (control, _health) = fleet.wait_ready(&agent, 1).await?;
+    let (control, _health) = fleet.wait_ready(&agent, /*generation*/ 1).await?;
     let mut product = ProductClient::connect(&agent, &control).await?;
     let thread = product.start_thread(&agent.workspace).await?;
     product
@@ -946,7 +1028,7 @@ async fn real_agentd_external_gpt53_spark_read_only_smoke() -> Result<()> {
         .write(agent.layout.home_root())?;
 
     fleet.start(&agent)?;
-    let (control, _health) = fleet.wait_ready(&agent, 1).await?;
+    let (control, _health) = fleet.wait_ready(&agent, /*generation*/ 1).await?;
     let mut product = ProductClient::connect(&agent, &control).await?;
     let thread = product
         .start_thread_with_expected_provider(&agent.workspace, MODEL_ID, "openai_external")
@@ -989,8 +1071,8 @@ async fn two_real_agentd_app_servers_never_cross_recall() -> Result<()> {
 
     fleet.start(&agent_a)?;
     fleet.start(&agent_b)?;
-    let (control_a, _) = fleet.wait_ready(&agent_a, 1).await?;
-    let (control_b, _) = fleet.wait_ready(&agent_b, 1).await?;
+    let (control_a, _) = fleet.wait_ready(&agent_a, /*generation*/ 1).await?;
+    let (control_b, _) = fleet.wait_ready(&agent_b, /*generation*/ 1).await?;
     let mut product_a = ProductClient::connect(&agent_a, &control_a).await?;
     let mut product_b = ProductClient::connect(&agent_b, &control_b).await?;
     let thread_a = product_a.start_thread(&agent_a.workspace).await?;
@@ -1015,13 +1097,21 @@ async fn two_real_agentd_app_servers_never_cross_recall() -> Result<()> {
     )
     .await;
     product_a.run_turn(&thread_a, MEMORY_A).await?;
-    assert_physical_request_count_stable(&remember_a, 2, "Agent A remember").await?;
+    assert_physical_request_count_stable(&remember_a, /*expected*/ 2, "Agent A remember").await?;
     let remembered_a = tool_output(&remember_a, REMEMBER_A_CALL)?;
     let memory_id_a = remembered_a["memory"]["memory_id"]
         .as_str()
         .context("Agent A remember output omitted memory_id")?
         .to_string();
-    assert_projection_receipt(&remembered_a, 1, 3, 2, 1, 2, 1)?;
+    assert_projection_receipt(
+        &remembered_a,
+        /*generation*/ 1,
+        /*fact_count*/ 3,
+        /*entity_count*/ 2,
+        /*relation_count*/ 1,
+        /*node_count*/ 2,
+        /*edge_count*/ 1,
+    )?;
 
     let remember_b = responses::mount_sse_sequence(
         &model_b,
@@ -1042,22 +1132,31 @@ async fn two_real_agentd_app_servers_never_cross_recall() -> Result<()> {
     )
     .await;
     product_b.run_turn(&thread_b, MEMORY_B).await?;
-    assert_physical_request_count_stable(&remember_b, 2, "Agent B remember").await?;
+    assert_physical_request_count_stable(&remember_b, /*expected*/ 2, "Agent B remember").await?;
     let remembered_b = tool_output(&remember_b, REMEMBER_B_CALL)?;
     let memory_id_b = remembered_b["memory"]["memory_id"]
         .as_str()
         .context("Agent B remember output omitted memory_id")?
         .to_string();
-    assert_projection_receipt(&remembered_b, 1, 3, 2, 1, 2, 1)?;
+    assert_projection_receipt(
+        &remembered_b,
+        /*generation*/ 1,
+        /*fact_count*/ 3,
+        /*entity_count*/ 2,
+        /*relation_count*/ 1,
+        /*node_count*/ 2,
+        /*edge_count*/ 1,
+    )?;
 
     let recall_a = responses::mount_sse_sequence(&model_a, vec![final_sse("agent-a-final")]).await;
     product_a.run_turn(&thread_a, ALIAS_A).await?;
-    assert_physical_request_count_stable(&recall_a, 1, "Agent A own KG recall").await?;
+    assert_physical_request_count_stable(&recall_a, /*expected*/ 1, "Agent A own KG recall")
+        .await?;
     let request_a = recall_a.single_request();
     assert_single_memory_reference_with_channels(
         &request_a,
         &memory_id_a,
-        1,
+        /*revision*/ 1,
         MEMORY_A,
         &["entity_fts", "graph_one_hop", "recency"],
     )?;
@@ -1065,12 +1164,13 @@ async fn two_real_agentd_app_servers_never_cross_recall() -> Result<()> {
 
     let recall_b = responses::mount_sse_sequence(&model_b, vec![final_sse("agent-b-final")]).await;
     product_b.run_turn(&thread_b, ALIAS_B).await?;
-    assert_physical_request_count_stable(&recall_b, 1, "Agent B own KG recall").await?;
+    assert_physical_request_count_stable(&recall_b, /*expected*/ 1, "Agent B own KG recall")
+        .await?;
     let request_b = recall_b.single_request();
     assert_single_memory_reference_with_channels(
         &request_b,
         &memory_id_b,
-        1,
+        /*revision*/ 1,
         MEMORY_B,
         &["entity_fts", "graph_one_hop", "recency"],
     )?;
@@ -1080,12 +1180,17 @@ async fn two_real_agentd_app_servers_never_cross_recall() -> Result<()> {
     let cross_alias_a =
         responses::mount_sse_sequence(&model_a, vec![final_sse("agent-a-cross-alias-final")]).await;
     product_a.run_turn(&thread_a, CROSS_ALIAS_B_QUERY).await?;
-    assert_physical_request_count_stable(&cross_alias_a, 1, "Agent A cross-Agent KG probe").await?;
+    assert_physical_request_count_stable(
+        &cross_alias_a,
+        /*expected*/ 1,
+        "Agent A cross-Agent KG probe",
+    )
+    .await?;
     let cross_alias_a_request = cross_alias_a.single_request();
     assert_single_memory_reference_with_channels(
         &cross_alias_a_request,
         &memory_id_a,
-        1,
+        /*revision*/ 1,
         MEMORY_A,
         &["recency"],
     )?;
@@ -1101,12 +1206,17 @@ async fn two_real_agentd_app_servers_never_cross_recall() -> Result<()> {
     let cross_alias_b =
         responses::mount_sse_sequence(&model_b, vec![final_sse("agent-b-cross-alias-final")]).await;
     product_b.run_turn(&thread_b, CROSS_ALIAS_A_QUERY).await?;
-    assert_physical_request_count_stable(&cross_alias_b, 1, "Agent B cross-Agent KG probe").await?;
+    assert_physical_request_count_stable(
+        &cross_alias_b,
+        /*expected*/ 1,
+        "Agent B cross-Agent KG probe",
+    )
+    .await?;
     let cross_alias_b_request = cross_alias_b.single_request();
     assert_single_memory_reference_with_channels(
         &cross_alias_b_request,
         &memory_id_b,
-        1,
+        /*revision*/ 1,
         MEMORY_B,
         &["recency"],
     )?;
@@ -1139,9 +1249,9 @@ async fn running_consumer_observes_owner_control_grant_and_revoke_without_restar
     seed_verified_agent_memory(&consumer, "local-observatory-marker", LOCAL).await?;
 
     fleet.start(&owner)?;
-    let (owner_control, _) = fleet.wait_ready(&owner, 1).await?;
+    let (owner_control, _) = fleet.wait_ready(&owner, /*generation*/ 1).await?;
     fleet.start(&consumer)?;
-    let (consumer_control, _) = fleet.wait_ready(&consumer, 1).await?;
+    let (consumer_control, _) = fleet.wait_ready(&consumer, /*generation*/ 1).await?;
     let mut product = ProductClient::connect(&consumer, &consumer_control).await?;
     let thread = product.start_thread(&consumer.workspace).await?;
 
@@ -1163,13 +1273,13 @@ async fn running_consumer_observes_owner_control_grant_and_revoke_without_restar
         .memory_federation_grant(
             consumer.agent_id.clone(),
             MemoryFederationScopeKind::AgentPrivate,
-            3_600,
+            /*lifetime_seconds*/ 3_600,
         )
         .await?;
     ensure!(capability.state == MemoryFederationCapabilityState::Granted);
     ensure!(capability.owner_agent_id == owner.agent_id);
     ensure!(capability.consumer_agent_id == consumer.agent_id);
-    let listed = owner_control.memory_federation_list(16).await?;
+    let listed = owner_control.memory_federation_list(/*limit*/ 16).await?;
     ensure!(listed.as_slice() == std::slice::from_ref(&capability));
     ensure!(
         owner_control
@@ -1214,7 +1324,7 @@ async fn running_consumer_observes_owner_control_grant_and_revoke_without_restar
         .memory_federation_grant(
             owner.agent_id.clone(),
             MemoryFederationScopeKind::AgentPrivate,
-            3_600,
+            /*lifetime_seconds*/ 3_600,
         )
         .await
         .expect_err("owner cannot grant to itself")
@@ -1338,13 +1448,13 @@ async fn five_running_agents_share_only_with_the_explicit_consumer() -> Result<(
     let mut controls = Vec::new();
     for fixture in fixtures {
         fleet.start(fixture)?;
-        controls.push(fleet.wait_ready(fixture, 1).await?.0);
+        controls.push(fleet.wait_ready(fixture, /*generation*/ 1).await?.0);
     }
     controls[0]
         .memory_federation_grant(
             consumer.agent_id.clone(),
             MemoryFederationScopeKind::AgentPrivate,
-            3_600,
+            /*lifetime_seconds*/ 3_600,
         )
         .await?;
 
@@ -1454,10 +1564,10 @@ async fn unavailable_automation_store_keeps_real_agentd_and_app_server_ready() -
     std::fs::create_dir(&blocking_path)?;
 
     fleet.start(&agent)?;
-    let (control, _) = fleet.wait_ready(&agent, 1).await?;
+    let (control, _) = fleet.wait_ready(&agent, /*generation*/ 1).await?;
     ensure!(control.health().await?.ready, "agentd did not stay ready");
     let error = control
-        .automation_list(1)
+        .automation_list(/*limit*/ 1)
         .await
         .expect_err("unavailable automation must return a typed error")
         .to_string();
@@ -1497,7 +1607,7 @@ async fn runtime_automation_store_failure_does_not_end_real_agentd_or_normal_tur
     MockResponsesConfig::new(&model.uri()).write(agent.layout.home_root())?;
 
     fleet.start(&agent)?;
-    let (control, _) = fleet.wait_ready(&agent, 1).await?;
+    let (control, _) = fleet.wait_ready(&agent, /*generation*/ 1).await?;
     let mut product = ProductClient::connect(&agent, &control).await?;
     let thread = product.start_thread(&agent.workspace).await?;
     let created_at_ms = u64::try_from(SystemTime::now().duration_since(UNIX_EPOCH)?.as_millis())?;
@@ -1511,7 +1621,7 @@ async fn runtime_automation_store_failure_does_not_end_real_agentd_or_normal_tur
         ))
         .await?;
     ensure!(
-        control.automation_list(1).await? == [task],
+        control.automation_list(/*limit*/ 1).await? == [task],
         "automation was not available before runtime sabotage"
     );
 
@@ -1536,7 +1646,7 @@ async fn runtime_automation_store_failure_does_not_end_real_agentd_or_normal_tur
 
     let error = timeout(Duration::from_secs(5), async {
         loop {
-            match control.automation_list(1).await {
+            match control.automation_list(/*limit*/ 1).await {
                 Ok(_) => tokio::time::sleep(Duration::from_millis(25)).await,
                 Err(error) => {
                     let rendered = error.to_string();
@@ -1603,7 +1713,7 @@ async fn five_real_agents_survive_one_automation_store_failure_without_peer_stal
     let mut before = Vec::new();
     for fixture in fixtures {
         fleet.start(fixture)?;
-        let (control, health) = fleet.wait_ready(fixture, 1).await?;
+        let (control, health) = fleet.wait_ready(fixture, /*generation*/ 1).await?;
         controls.push(control);
         before.push(health);
     }
@@ -1647,7 +1757,7 @@ async fn five_real_agents_survive_one_automation_store_failure_without_peer_stal
 
     let unavailable = timeout(Duration::from_secs(5), async {
         loop {
-            match controls[0].automation_list(1).await {
+            match controls[0].automation_list(/*limit*/ 1).await {
                 Ok(_) => tokio::time::sleep(Duration::from_millis(25)).await,
                 Err(error) => {
                     let rendered = error.to_string();
@@ -1699,7 +1809,7 @@ async fn five_real_agents_survive_one_automation_store_failure_without_peer_stal
                 created_at_ms,
             ))
             .await?;
-        let listed = controls[index].automation_list(8).await?;
+        let listed = controls[index].automation_list(/*limit*/ 8).await?;
         ensure!(
             listed.iter().any(|task| task.task_id == peer_task.task_id),
             "peer {index} automation store became unavailable"

@@ -32,7 +32,7 @@ fn bootstrap_input_requires_an_absolute_nonempty_regular_file() -> Result<(), Bo
     let empty = directory.path().join("empty");
     std::fs::write(&empty, [])?;
 
-    assert!(read_bounded(&empty, 16, "descriptor").is_err());
+    assert!(read_bounded(&empty, /*maximum*/ 16, "descriptor").is_err());
     assert!(open_existing_read(directory.path(), "descriptor").is_err());
     assert!(open_existing_rw(directory.path(), "registry").is_err());
     assert!(open_existing_read(Path::new("relative"), "descriptor").is_err());

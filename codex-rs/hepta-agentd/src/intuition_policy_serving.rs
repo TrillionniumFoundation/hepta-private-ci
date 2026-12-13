@@ -409,34 +409,50 @@ mod tests {
     #[test]
     fn missing_profile_defaults_to_production_in_all_builds() {
         assert_eq!(
-            ServingProfile::parse(None, false),
+            ServingProfile::parse(/*value*/ None, /*test_build*/ false),
             Ok(ServingProfile::Production)
         );
         assert_eq!(
-            ServingProfile::parse(None, true),
+            ServingProfile::parse(/*value*/ None, /*test_build*/ true),
             Ok(ServingProfile::Production)
         );
     }
 
     #[test]
     fn production_profile_rejects_missing_or_legacy_only_host() {
-        assert!(ServingProfile::Production.require_host(false).is_err());
-        assert!(ServingProfile::Production.require_host(true).is_ok());
+        assert!(
+            ServingProfile::Production
+                .require_host(/*product_ready*/ false)
+                .is_err()
+        );
+        assert!(
+            ServingProfile::Production
+                .require_host(/*product_ready*/ true)
+                .is_ok()
+        );
     }
 
     #[test]
     fn compatibility_profile_must_be_explicit() {
         assert_eq!(
-            ServingProfile::parse(Some("development"), false),
+            ServingProfile::parse(Some("development"), /*test_build*/ false),
             Ok(ServingProfile::Development)
         );
-        assert!(ServingProfile::Development.require_host(false).is_ok());
+        assert!(
+            ServingProfile::Development
+                .require_host(/*product_ready*/ false)
+                .is_ok()
+        );
         assert_eq!(
-            ServingProfile::parse(Some("test"), true),
+            ServingProfile::parse(Some("test"), /*test_build*/ true),
             Ok(ServingProfile::Test)
         );
-        assert!(ServingProfile::Test.require_host(false).is_ok());
-        assert!(ServingProfile::parse(Some("test"), false).is_err());
+        assert!(
+            ServingProfile::Test
+                .require_host(/*product_ready*/ false)
+                .is_ok()
+        );
+        assert!(ServingProfile::parse(Some("test"), /*test_build*/ false).is_err());
     }
 
     #[test]
@@ -450,7 +466,7 @@ mod tests {
             "prod",
             "unknown",
         ] {
-            assert!(ServingProfile::parse(Some(value), true).is_err());
+            assert!(ServingProfile::parse(Some(value), /*test_build*/ true).is_err());
         }
     }
 

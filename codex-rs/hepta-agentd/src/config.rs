@@ -37,13 +37,48 @@ pub struct AgentdIdentity {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum CognitiveRetrievalMode {
     Compatibility,
+    Shadow,
+    Canary,
     HnmfRequired,
 }
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(crate) enum CognitiveRetrievalApplication {
+    Compatibility,
+    ObserveOnly,
+    Apply,
+}
+
+/// Deterministic request-ID routing; this is not randomized experiment allocation.
+pub const COGNITIVE_RETRIEVAL_CANARY_DENOMINATOR: u64 = 16;
 
 impl CognitiveRetrievalMode {
     #[must_use]
     pub const fn requires_current_context(self) -> bool {
-        matches!(self, Self::HnmfRequired)
+        !matches!(self, Self::Compatibility)
+    }
+
+    #[must_use]
+    pub(crate) const fn application(self, request_id: u64) -> CognitiveRetrievalApplication {
+        match self {
+            Self::Compatibility => CognitiveRetrievalApplication::Compatibility,
+            Self::Shadow => CognitiveRetrievalApplication::ObserveOnly,
+            Self::Canary => {
+                if request_id.is_multiple_of(COGNITIVE_RETRIEVAL_CANARY_DENOMINATOR) {
+                    CognitiveRetrievalApplication::Apply
+                } else {
+                    CognitiveRetrievalApplication::ObserveOnly
+                }
+            }
+            Self::HnmfRequired => CognitiveRetrievalApplication::Apply,
+        }
+    }
+}
+
+impl CognitiveRetrievalApplication {
+    #[must_use]
+    pub(crate) const fn applies_selection(self) -> bool {
+        matches!(self, Self::Apply)
     }
 }
 
@@ -60,9 +95,11 @@ fn parse_cognitive_retrieval_mode(
     })?;
     match value.as_str() {
         "compatibility" => Ok(CognitiveRetrievalMode::Compatibility),
-        "hnmf-required" => Ok(CognitiveRetrievalMode::HnmfRequired),
+        "shadow" => Ok(CognitiveRetrievalMode::Shadow),
+        "canary" => Ok(CognitiveRetrievalMode::Canary),
+        "required" | "hnmf-required" => Ok(CognitiveRetrievalMode::HnmfRequired),
         _ => Err(AgentdError::Invalid(format!(
-            "{HEPTA_COGNITIVE_RETRIEVAL_MODE_ENV} must be compatibility or hnmf-required"
+            "{HEPTA_COGNITIVE_RETRIEVAL_MODE_ENV} must be compatibility, shadow, canary, required or hnmf-required"
         ))),
     }
 }
@@ -86,6 +123,7 @@ pub struct AgentdConfig {
     authbus_checkpoint_file: Option<PathBuf>,
     cognitive_ranker: Option<std::sync::Arc<crate::PinnedCognitiveRanker>>,
     production_operations: Option<crate::AgentdProductionOperationRuntimeConfig>,
+    compaction_recovery_runtime: Option<crate::AgentdCompactionRecoveryRuntimeConfigV1>,
     production_writer_host: Option<std::sync::Arc<crate::AgentdProductionWriterHost>>,
     cognitive_retrieval_mode: CognitiveRetrievalMode,
     memory_federation_host_profile: MemoryFederationHostProfile,
@@ -212,6 +250,7 @@ impl AgentdConfig {
             authbus_checkpoint_file: None,
             cognitive_ranker: None,
             production_operations: None,
+            compaction_recovery_runtime: None,
             production_writer_host: None,
             cognitive_retrieval_mode: CognitiveRetrievalMode::Compatibility,
             memory_federation_host_profile: MemoryFederationHostProfile::default(),
@@ -349,6 +388,29 @@ impl AgentdConfig {
         self.production_operations.take()
     }
 
+    /// Schedule bounded metadata recovery for an explicitly opened compaction
+    /// host. The embedding supplies its recovered production writer and clock;
+    /// default process startup does not manufacture either authority.
+    pub fn with_compaction_recovery_runtime(
+        mut self,
+        recovery: crate::AgentdCompactionRecoveryRuntimeConfigV1,
+    ) -> Result<Self, AgentdError> {
+        if self.compaction_recovery_runtime.is_some() {
+            return Err(AgentdError::Invalid(
+                "compaction recovery runtime already configured".to_string(),
+            ));
+        }
+        recovery.require_configuration(&self)?;
+        self.compaction_recovery_runtime = Some(recovery);
+        Ok(self)
+    }
+
+    pub(crate) fn take_compaction_recovery_runtime(
+        &mut self,
+    ) -> Option<crate::AgentdCompactionRecoveryRuntimeConfigV1> {
+        self.compaction_recovery_runtime.take()
+    }
+
     /// Attach an externally verified production cognitive writer to normal
     /// Agentd composition. Agentd never manufactures this authority.
     pub fn with_production_writer_host(
@@ -383,9 +445,11 @@ impl AgentdConfig {
         self.production_writer_host.clone()
     }
 
-    /// Select the retrieval product profile explicitly. Compatibility preserves
-    /// the legacy owner-ranked path. HnmfRequired forbids startup without a
-    /// current authenticated retrieval context and never silently falls back.
+    /// Select a startup retrieval profile. Compatibility keeps owner-ranked
+    /// delivery; Shadow evaluates HNMF without applying its selection; Canary
+    /// applies it to request IDs divisible by 16. HnmfRequired always applies it.
+    /// Every non-compatibility mode requires an authenticated current context
+    /// and fails closed instead of silently falling back.
     pub fn with_cognitive_retrieval_mode(mut self, mode: CognitiveRetrievalMode) -> Self {
         self.cognitive_retrieval_mode = mode;
         self
@@ -658,3 +722,15 @@ fn require_exact_path(actual: &Path, expected: &Path, label: &str) -> Result<(),
 #[cfg(test)]
 #[path = "config_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "compaction_recovery_runtime_test_support.rs"]
+mod compaction_recovery_test_support;
+
+#[cfg(test)]
+#[path = "compaction_recovery_runtime_tests.rs"]
+mod compaction_recovery_tests;
+
+#[cfg(test)]
+#[path = "compaction_mutation_clock_tests.rs"]
+mod compaction_mutation_clock_tests;

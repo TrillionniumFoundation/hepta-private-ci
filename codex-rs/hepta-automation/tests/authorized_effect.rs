@@ -1360,3 +1360,6 @@ async fn compensation_crash_preserves_intent_identity_and_requires_reconciliatio
 
 #[path = "authorized_effect/live_admission.rs"]
 mod live_admission;
+
+#[path = "authorized_effect/retained_wire.rs"]
+mod retained_wire;

@@ -41,7 +41,7 @@ fn durable_claim_reopens_with_identity_and_no_request_material() {
     let dispatch_id = id("dispatch:provider-bound:reopen");
     let attempt_id = id("attempt:provider-bound:one");
     let exact_request = b"provider-final-request\0with-framing\ncontext";
-    let prepared_stage = stage(dispatch_id.as_str(), 1, exact_request);
+    let prepared_stage = stage(dispatch_id.as_str(), /*generation*/ 1, exact_request);
     let original_stage_digest = prepared_stage.stage_digest();
     let original_request_digest = prepared_stage.provider_request_digest();
     let original_claim_digest;
@@ -54,7 +54,12 @@ fn durable_claim_reopens_with_identity_and_no_request_material() {
         );
         assert_metadata_only_state(temporary.path(), exact_request);
         let lease = runtime
-            .claim_dispatch(&dispatch_id, 1, attempt_id.clone(), 100)
+            .claim_dispatch(
+                &dispatch_id,
+                /*expected_generation*/ 1,
+                attempt_id.clone(),
+                /*claimed_at_unix_ms*/ 100,
+            )
             .expect("claim dispatch");
         assert_eq!(
             lease.disposition(),
@@ -65,7 +70,12 @@ fn durable_claim_reopens_with_identity_and_no_request_material() {
         original_claim_digest = lease.claim_digest();
         assert_metadata_only_state(temporary.path(), exact_request);
         assert_eq!(
-            runtime.claim_dispatch(&dispatch_id, 1, attempt_id.clone(), 101),
+            runtime.claim_dispatch(
+                &dispatch_id,
+                /*expected_generation*/ 1,
+                attempt_id.clone(),
+                /*claimed_at_unix_ms*/ 101
+            ),
             Err(AgentdProviderBoundPromptRuntimeErrorV2::IndeterminatePending)
         );
         assert_eq!(
@@ -84,17 +94,22 @@ fn durable_claim_reopens_with_identity_and_no_request_material() {
     assert_eq!(snapshot.dispatch_attempt_id, Some(attempt_id.clone()));
     assert_eq!(snapshot.dispatch_claim_digest, Some(original_claim_digest));
     assert_eq!(
-        reopened.claim_dispatch(&dispatch_id, 1, attempt_id.clone(), 999),
+        reopened.claim_dispatch(
+            &dispatch_id,
+            /*expected_generation*/ 1,
+            attempt_id.clone(),
+            /*claimed_at_unix_ms*/ 999
+        ),
         Err(AgentdProviderBoundPromptRuntimeErrorV2::IndeterminatePending)
     );
     assert_eq!(
         reopened
             .record_terminal_for_test(
                 &dispatch_id,
-                1,
+                /*expected_generation*/ 1,
                 &attempt_id,
                 ContextDeliveryDispositionV2::Delivered,
-                1000,
+                /*observed_unix_ms*/ 1000,
                 digest("receipt:reopened:completed"),
             )
             .expect("settle recovered claim"),
@@ -115,7 +130,11 @@ fn durable_claim_reopens_with_identity_and_no_request_material() {
     );
     assert_eq!(
         settled
-            .stage(stage(dispatch_id.as_str(), 2, b"next-request"))
+            .stage(stage(
+                dispatch_id.as_str(),
+                /*generation*/ 2,
+                b"next-request"
+            ))
             .expect("new generation"),
         ProviderBoundStageDispositionV2::ReplacedGeneration
     );
@@ -130,10 +149,19 @@ fn a_different_attempt_is_blocked_after_a_durable_claim() {
         let runtime = AgentdProviderBoundPromptRuntimeV2::open_state_dir(temporary.path())
             .expect("open runtime");
         runtime
-            .stage(stage(dispatch_id.as_str(), 7, b"request-seven"))
+            .stage(stage(
+                dispatch_id.as_str(),
+                /*generation*/ 7,
+                b"request-seven",
+            ))
             .expect("stage");
         runtime
-            .claim_dispatch(&dispatch_id, 7, first_attempt, 700)
+            .claim_dispatch(
+                &dispatch_id,
+                /*expected_generation*/ 7,
+                first_attempt,
+                /*claimed_at_unix_ms*/ 700,
+            )
             .expect("first claim");
     }
 
@@ -142,9 +170,9 @@ fn a_different_attempt_is_blocked_after_a_durable_claim() {
     assert_eq!(
         reopened.claim_dispatch(
             &dispatch_id,
-            7,
+            /*expected_generation*/ 7,
             id("attempt:provider-bound:blind-retry"),
-            701,
+            /*claimed_at_unix_ms*/ 701,
         ),
         Err(AgentdProviderBoundPromptRuntimeErrorV2::IndeterminatePending)
     );
@@ -154,7 +182,7 @@ fn a_different_attempt_is_blocked_after_a_durable_claim() {
 fn stage_is_idempotent_but_same_generation_mutation_is_rejected() {
     let runtime = AgentdProviderBoundPromptRuntimeV2::new();
     let dispatch_id = id("dispatch:provider-bound:idempotent");
-    let first = stage(dispatch_id.as_str(), 2, b"request-two");
+    let first = stage(dispatch_id.as_str(), /*generation*/ 2, b"request-two");
     assert_eq!(
         runtime.stage(first.clone()).expect("insert"),
         ProviderBoundStageDispositionV2::Inserted
@@ -164,11 +192,19 @@ fn stage_is_idempotent_but_same_generation_mutation_is_rejected() {
         ProviderBoundStageDispositionV2::Unchanged
     );
     assert_eq!(
-        runtime.stage(stage(dispatch_id.as_str(), 2, b"mutated-request")),
+        runtime.stage(stage(
+            dispatch_id.as_str(),
+            /*generation*/ 2,
+            b"mutated-request"
+        )),
         Err(AgentdProviderBoundPromptRuntimeErrorV2::StageConflict)
     );
     assert_eq!(
-        runtime.stage(stage(dispatch_id.as_str(), 1, b"older-request")),
+        runtime.stage(stage(
+            dispatch_id.as_str(),
+            /*generation*/ 1,
+            b"older-request"
+        )),
         Err(AgentdProviderBoundPromptRuntimeErrorV2::StaleGeneration)
     );
 }
@@ -179,36 +215,49 @@ fn indeterminate_terminal_blocks_generation_reuse_until_reconciled() {
     let dispatch_id = id("dispatch:provider-bound:reconcile");
     let attempt_id = id("attempt:provider-bound:reconcile");
     runtime
-        .stage(stage(dispatch_id.as_str(), 3, b"request-three"))
+        .stage(stage(
+            dispatch_id.as_str(),
+            /*generation*/ 3,
+            b"request-three",
+        ))
         .expect("stage");
     runtime
-        .claim_dispatch(&dispatch_id, 3, attempt_id.clone(), 300)
+        .claim_dispatch(
+            &dispatch_id,
+            /*expected_generation*/ 3,
+            attempt_id.clone(),
+            /*claimed_at_unix_ms*/ 300,
+        )
         .expect("claim");
     assert_eq!(
         runtime
             .record_terminal_for_test(
                 &dispatch_id,
-                3,
+                /*expected_generation*/ 3,
                 &attempt_id,
                 ContextDeliveryDispositionV2::Indeterminate,
-                301,
+                /*observed_unix_ms*/ 301,
                 digest("receipt:indeterminate"),
             )
             .expect("record indeterminate"),
         ProviderBoundTerminalDispositionV2::Recorded
     );
     assert_eq!(
-        runtime.stage(stage(dispatch_id.as_str(), 4, b"request-four")),
+        runtime.stage(stage(
+            dispatch_id.as_str(),
+            /*generation*/ 4,
+            b"request-four"
+        )),
         Err(AgentdProviderBoundPromptRuntimeErrorV2::IndeterminatePending)
     );
     assert_eq!(
         runtime
             .record_terminal_for_test(
                 &dispatch_id,
-                3,
+                /*expected_generation*/ 3,
                 &attempt_id,
                 ContextDeliveryDispositionV2::Delivered,
-                302,
+                /*observed_unix_ms*/ 302,
                 digest("receipt:completed"),
             )
             .expect("reconcile terminal"),
@@ -216,7 +265,11 @@ fn indeterminate_terminal_blocks_generation_reuse_until_reconciled() {
     );
     assert_eq!(
         runtime
-            .stage(stage(dispatch_id.as_str(), 4, b"request-four"))
+            .stage(stage(
+                dispatch_id.as_str(),
+                /*generation*/ 4,
+                b"request-four"
+            ))
             .expect("advance generation"),
         ProviderBoundStageDispositionV2::ReplacedGeneration
     );
@@ -235,20 +288,29 @@ fn terminal_write_is_idempotent_and_conflicting_terminal_is_rejected() {
     let dispatch_id = id("dispatch:provider-bound:terminal-idempotent");
     let attempt_id = id("attempt:provider-bound:terminal-idempotent");
     runtime
-        .stage(stage(dispatch_id.as_str(), 1, b"terminal-request"))
+        .stage(stage(
+            dispatch_id.as_str(),
+            /*generation*/ 1,
+            b"terminal-request",
+        ))
         .expect("stage");
     runtime
-        .claim_dispatch(&dispatch_id, 1, attempt_id.clone(), 10)
+        .claim_dispatch(
+            &dispatch_id,
+            /*expected_generation*/ 1,
+            attempt_id.clone(),
+            /*claimed_at_unix_ms*/ 10,
+        )
         .expect("claim");
     let receipt_digest = digest("terminal-receipt");
     assert_eq!(
         runtime
             .record_terminal_for_test(
                 &dispatch_id,
-                1,
+                /*expected_generation*/ 1,
                 &attempt_id,
                 ContextDeliveryDispositionV2::NotDispatched,
-                11,
+                /*observed_unix_ms*/ 11,
                 receipt_digest,
             )
             .expect("terminal"),
@@ -258,10 +320,10 @@ fn terminal_write_is_idempotent_and_conflicting_terminal_is_rejected() {
         runtime
             .record_terminal_for_test(
                 &dispatch_id,
-                1,
+                /*expected_generation*/ 1,
                 &attempt_id,
                 ContextDeliveryDispositionV2::NotDispatched,
-                11,
+                /*observed_unix_ms*/ 11,
                 receipt_digest,
             )
             .expect("repeat terminal"),
@@ -270,10 +332,10 @@ fn terminal_write_is_idempotent_and_conflicting_terminal_is_rejected() {
     assert_eq!(
         runtime.record_terminal_for_test(
             &dispatch_id,
-            1,
+            /*expected_generation*/ 1,
             &attempt_id,
             ContextDeliveryDispositionV2::Rejected,
-            12,
+            /*observed_unix_ms*/ 12,
             digest("conflicting-terminal"),
         ),
         Err(AgentdProviderBoundPromptRuntimeErrorV2::TerminalConflict)
@@ -286,22 +348,36 @@ fn stale_generation_cannot_claim_or_settle() {
     let dispatch_id = id("dispatch:provider-bound:stale");
     let attempt_id = id("attempt:provider-bound:stale");
     runtime
-        .stage(stage(dispatch_id.as_str(), 9, b"generation-nine"))
+        .stage(stage(
+            dispatch_id.as_str(),
+            /*generation*/ 9,
+            b"generation-nine",
+        ))
         .expect("stage");
     assert_eq!(
-        runtime.claim_dispatch(&dispatch_id, 8, attempt_id.clone(), 90),
+        runtime.claim_dispatch(
+            &dispatch_id,
+            /*expected_generation*/ 8,
+            attempt_id.clone(),
+            /*claimed_at_unix_ms*/ 90
+        ),
         Err(AgentdProviderBoundPromptRuntimeErrorV2::StaleGeneration)
     );
     runtime
-        .claim_dispatch(&dispatch_id, 9, attempt_id.clone(), 90)
+        .claim_dispatch(
+            &dispatch_id,
+            /*expected_generation*/ 9,
+            attempt_id.clone(),
+            /*claimed_at_unix_ms*/ 90,
+        )
         .expect("current generation claim");
     assert_eq!(
         runtime.record_terminal_for_test(
             &dispatch_id,
-            8,
+            /*expected_generation*/ 8,
             &attempt_id,
             ContextDeliveryDispositionV2::Delivered,
-            91,
+            /*observed_unix_ms*/ 91,
             digest("stale-terminal"),
         ),
         Err(AgentdProviderBoundPromptRuntimeErrorV2::StaleGeneration)
@@ -316,7 +392,11 @@ fn corrupt_request_bytes_are_rejected_on_reopen() {
         let runtime = AgentdProviderBoundPromptRuntimeV2::open_state_dir(temporary.path())
             .expect("open runtime");
         runtime
-            .stage(stage(dispatch_id.as_str(), 1, b"original-request"))
+            .stage(stage(
+                dispatch_id.as_str(),
+                /*generation*/ 1,
+                b"original-request",
+            ))
             .expect("stage");
     }
 
@@ -361,7 +441,11 @@ fn synced_next_file_is_recovered_when_canonical_state_is_missing() {
         let runtime = AgentdProviderBoundPromptRuntimeV2::open_state_dir(temporary.path())
             .expect("open runtime");
         runtime
-            .stage(stage(dispatch_id.as_str(), 1, b"recover-next"))
+            .stage(stage(
+                dispatch_id.as_str(),
+                /*generation*/ 1,
+                b"recover-next",
+            ))
             .expect("stage");
     }
     let state_path = temporary.path().join(STATE_FILE);
@@ -407,7 +491,7 @@ fn unclaimed_recovery_requires_the_same_prepared_identity() {
     let temporary = tempfile::tempdir().expect("tempdir");
     let dispatch_id = id("dispatch:provider-bound:restage");
     let exact_request = b"ordinary-request-to-rehydrate";
-    let prepared_stage = stage(dispatch_id.as_str(), 11, exact_request);
+    let prepared_stage = stage(dispatch_id.as_str(), /*generation*/ 11, exact_request);
     {
         let runtime = AgentdProviderBoundPromptRuntimeV2::open_state_dir(temporary.path())
             .expect("open runtime");
@@ -417,7 +501,12 @@ fn unclaimed_recovery_requires_the_same_prepared_identity() {
     let reopened = AgentdProviderBoundPromptRuntimeV2::open_state_dir(temporary.path())
         .expect("reopen runtime");
     assert_eq!(
-        reopened.claim_dispatch(&dispatch_id, 11, id("attempt:restage"), 110),
+        reopened.claim_dispatch(
+            &dispatch_id,
+            /*expected_generation*/ 11,
+            id("attempt:restage"),
+            /*claimed_at_unix_ms*/ 110
+        ),
         Err(AgentdProviderBoundPromptRuntimeErrorV2::RecompileRequired)
     );
     assert!(
@@ -437,7 +526,12 @@ fn unclaimed_recovery_requires_the_same_prepared_identity() {
         ProviderBoundStageDispositionV2::Unchanged
     );
     let lease = reopened
-        .claim_dispatch(&dispatch_id, 11, id("attempt:restage"), 111)
+        .claim_dispatch(
+            &dispatch_id,
+            /*expected_generation*/ 11,
+            id("attempt:restage"),
+            /*claimed_at_unix_ms*/ 111,
+        )
         .expect("claim rehydrated request");
     assert_eq!(lease.exact_request_bytes(), exact_request);
     assert_metadata_only_state(temporary.path(), exact_request);
@@ -448,7 +542,7 @@ fn valid_legacy_state_migrates_to_metadata_and_retains_request_identity() {
     let temporary = tempfile::tempdir().expect("tempdir");
     let dispatch_id = id("dispatch:provider-bound:migration");
     let request = b"legacy-fixture-request";
-    let prepared = stage(dispatch_id.as_str(), 4, request);
+    let prepared = stage(dispatch_id.as_str(), /*generation*/ 4, request);
     {
         let runtime = AgentdProviderBoundPromptRuntimeV2::open_state_dir(temporary.path())
             .expect("open runtime");
@@ -485,7 +579,12 @@ fn valid_legacy_state_migrates_to_metadata_and_retains_request_identity() {
         ProviderBoundStageDispositionV2::Rehydrated
     );
     let lease = runtime
-        .claim_dispatch(&dispatch_id, 4, id("attempt:migrated"), 400)
+        .claim_dispatch(
+            &dispatch_id,
+            /*expected_generation*/ 4,
+            id("attempt:migrated"),
+            /*claimed_at_unix_ms*/ 400,
+        )
         .expect("dispatch migrated stage");
     assert_eq!(lease.exact_request_bytes(), request);
 }
@@ -493,7 +592,11 @@ fn valid_legacy_state_migrates_to_metadata_and_retains_request_identity() {
 #[test]
 fn request_bearing_debug_values_expose_identity_and_lengths_only() {
     let request = b"ordinary-request-debug-marker";
-    let prepared = stage("dispatch:provider-bound:debug", 1, request);
+    let prepared = stage(
+        "dispatch:provider-bound:debug",
+        /*generation*/ 1,
+        request,
+    );
     let rendered = format!("{prepared:?}");
     assert!(!rendered.contains(&format!("{request:?}")));
     assert!(!rendered.contains("ordinary-request-debug-marker"));
@@ -503,9 +606,9 @@ fn request_bearing_debug_values_expose_identity_and_lengths_only() {
     let lease = runtime
         .claim_dispatch(
             &id("dispatch:provider-bound:debug"),
-            1,
+            /*expected_generation*/ 1,
             id("attempt:debug"),
-            1,
+            /*claimed_at_unix_ms*/ 1,
         )
         .expect("claim");
     let rendered = format!("{lease:?}");

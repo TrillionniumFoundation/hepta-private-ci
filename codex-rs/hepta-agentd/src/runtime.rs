@@ -40,6 +40,10 @@ pub async fn run(
     mut config: AgentdConfig,
     arg0_paths: Arg0DispatchPaths,
 ) -> Result<(), AgentdError> {
+    let compaction_recovery = config.take_compaction_recovery_runtime();
+    if let Some(recovery) = &compaction_recovery {
+        recovery.require_configuration(&config)?;
+    }
     let production_operations = config.take_production_operations();
     let plasticity_bootstrap = config.take_plasticity_runtime_bootstrap();
     let shared_terminal_runtime = config.take_shared_terminal_runtime();
@@ -97,6 +101,12 @@ pub async fn run(
         registry,
         EVENT_CAPACITY,
     )?);
+    state
+        .cognitive_retrieval_mode
+        .set(retrieval_mode)
+        .map_err(|_| {
+            AgentdError::Invalid("cognitive retrieval mode already attached".to_string())
+        })?;
     let plasticity_runtime =
         crate::plasticity_runtime::compose_plasticity_runtime_v1(&state, plasticity_bootstrap)?;
     if let Some(host) = intuition_policy_host {
@@ -225,6 +235,17 @@ pub async fn run(
         }
         None => None,
     };
+    let compaction_recovery = match compaction_recovery {
+        Some(recovery) => {
+            let writer = production_writer_host.as_ref().ok_or_else(|| {
+                AgentdError::Protocol(
+                    "compaction recovery lost its recovered writer owner".to_string(),
+                )
+            })?;
+            Some(recovery.attach(&identity, Arc::clone(writer))?)
+        }
+        None => None,
+    };
     let cognitive_runtime = attach_federation_after_generation_fence(
         &state,
         cognitive_runtime,
@@ -247,6 +268,9 @@ pub async fn run(
         state.refresh_generation()?;
         state.attach_automation_effect_host(Arc::new(host))?;
     }
+    if let Some(owner) = &compaction_recovery {
+        owner.reconcile_once(state.as_ref()).await?;
+    }
     state.mark_runtime_prerequisites_ready()?;
     let cancellation = CancellationToken::new();
     let control = AgentdControlServer::bind(
@@ -263,6 +287,16 @@ pub async fn run(
             tasks.spawn_required(
                 "production-operation-reconciler",
                 run_production_operation_reconciler(host, interval, cancellation.clone()),
+            )?;
+        }
+        if let Some(owner) = compaction_recovery {
+            tasks.spawn_required(
+                "compaction-metadata-recovery",
+                owner.run(
+                    Arc::clone(&state),
+                    cancellation.clone(),
+                    Arc::clone(&writer_lock),
+                ),
             )?;
         }
         tasks.spawn_required("control-server", control.run())?;
@@ -342,10 +376,21 @@ fn require_cognitive_retrieval_context_for_mode(
 ) -> Result<(), AgentdError> {
     match (mode, configured) {
         (CognitiveRetrievalMode::Compatibility, false)
-        | (CognitiveRetrievalMode::HnmfRequired, true) => Ok(()),
+        | (
+            CognitiveRetrievalMode::Shadow
+            | CognitiveRetrievalMode::Canary
+            | CognitiveRetrievalMode::HnmfRequired,
+            true,
+        ) => Ok(()),
         (CognitiveRetrievalMode::Compatibility, true) => Err(AgentdError::Invalid(
             "compatibility retrieval profile forbids an HNMF current context; select HnmfRequired explicitly"
                 .to_string(),
+        )),
+        (CognitiveRetrievalMode::Shadow, false) => Err(AgentdError::Invalid(
+            "shadow retrieval profile requires a current authenticated retrieval context".to_string(),
+        )),
+        (CognitiveRetrievalMode::Canary, false) => Err(AgentdError::Invalid(
+            "canary retrieval profile requires a current authenticated retrieval context".to_string(),
         )),
         (CognitiveRetrievalMode::HnmfRequired, false) => Err(AgentdError::Invalid(
             "HNMF-required retrieval profile requires a current authenticated retrieval context"
@@ -461,7 +506,12 @@ async fn monitor_runtime(
                 "agentd runtime was fenced by an owner or generation violation".to_string(),
             ));
         }
-        if let Err(error) = state.refresh_generation() {
+        let observation = tokio::select! {
+            biased;
+            () = cancellation.cancelled() => return Ok(()),
+            observation = state.refresh_generation_async() => observation,
+        };
+        if let Err(error) = observation {
             state.mark_fenced();
             return Err(error);
         }

@@ -24,7 +24,11 @@ fn isolated_handle() -> PlasticityRuntimeHandleV1 {
 async fn aborted_waiter_keeps_budgets_and_process_lease_until_work_finishes() -> TestResult {
     let handle = isolated_handle();
     let permits = handle
-        .acquire_budgets(16, 4, Instant::now() + Duration::from_secs(5))
+        .acquire_budgets(
+            /*bytes*/ 16,
+            /*work*/ 4,
+            Instant::now() + Duration::from_secs(5),
+        )
         .await?;
     let root = tempfile::tempdir()?;
     let lock_path = root.path().join("writer.lock");
@@ -81,7 +85,11 @@ async fn closed_second_budget_returns_the_first_reservation() -> TestResult {
     let handle = isolated_handle();
     handle.work_budget.close();
     let result = handle
-        .acquire_budgets(16, 4, Instant::now() + Duration::from_secs(5))
+        .acquire_budgets(
+            /*bytes*/ 16,
+            /*work*/ 4,
+            Instant::now() + Duration::from_secs(5),
+        )
         .await;
     assert!(matches!(result, Err(PlasticityRuntimeCallErrorV1::Closed)));
     assert_eq!(handle.byte_budget.available_permits(), 16);
@@ -93,11 +101,15 @@ async fn budget_rejections_do_not_reserve_resources_or_enqueue() -> TestResult {
     let handle = isolated_handle();
     let deadline = Instant::now() + Duration::from_secs(5);
     assert!(matches!(
-        handle.acquire_budgets(17, 1, deadline).await,
+        handle
+            .acquire_budgets(/*bytes*/ 17, /*work*/ 1, deadline)
+            .await,
         Err(PlasticityRuntimeCallErrorV1::RequestTooLarge)
     ));
     assert!(matches!(
-        handle.acquire_budgets(1, 5, deadline).await,
+        handle
+            .acquire_budgets(/*bytes*/ 1, /*work*/ 5, deadline)
+            .await,
         Err(PlasticityRuntimeCallErrorV1::WorkBudgetExceeded)
     ));
     assert_eq!(handle.byte_budget.available_permits(), 16);

@@ -35,8 +35,12 @@ fn protected_journal_reopens_replays_and_preserves_chain() -> TestResult {
     let fixture = tempfile::NamedTempFile::new()?;
     let scope = digest(b"scope");
     let (first, second) = {
-        let mut journal =
-            DurableIterationTerminalJournalV1::bootstrap_new(open(fixture.path())?, scope, 7, 8)?;
+        let mut journal = DurableIterationTerminalJournalV1::bootstrap_new(
+            open(fixture.path())?,
+            scope,
+            /*writer_fence*/ 7,
+            /*maximum_records*/ 8,
+        )?;
         let first = journal.append(terminal("proposal:one", b"request:one")?)?;
         let second = journal.append(terminal("proposal:two", b"request:two")?)?;
         assert_eq!(second.predecessor_frame_digest, first.frame_digest);
@@ -46,7 +50,12 @@ fn protected_journal_reopens_replays_and_preserves_chain() -> TestResult {
         );
         (first, second)
     };
-    let journal = DurableIterationTerminalJournalV1::reopen(open(fixture.path())?, scope, 7, 8)?;
+    let journal = DurableIterationTerminalJournalV1::reopen(
+        open(fixture.path())?,
+        scope,
+        /*writer_fence*/ 7,
+        /*maximum_records*/ 8,
+    )?;
     assert_eq!(journal.record_count(), 2);
     assert_eq!(
         journal.lookup(&terminal("proposal:one", b"request:one")?)?,
@@ -64,8 +73,12 @@ fn complete_frame_with_corrupt_prefix_length_is_not_truncated() -> TestResult {
     let fixture = tempfile::NamedTempFile::new()?;
     let scope = digest(b"scope");
     {
-        let mut journal =
-            DurableIterationTerminalJournalV1::bootstrap_new(open(fixture.path())?, scope, 9, 8)?;
+        let mut journal = DurableIterationTerminalJournalV1::bootstrap_new(
+            open(fixture.path())?,
+            scope,
+            /*writer_fence*/ 9,
+            /*maximum_records*/ 8,
+        )?;
         journal.append(terminal("proposal:length", b"request")?)?;
     }
     let mut bytes = std::fs::read(fixture.path())?;
@@ -76,7 +89,12 @@ fn complete_frame_with_corrupt_prefix_length_is_not_truncated() -> TestResult {
     bytes[length_offset + 4..length_offset + 8].copy_from_slice(&(!changed).to_be_bytes());
     std::fs::write(fixture.path(), &bytes)?;
     assert!(matches!(
-        DurableIterationTerminalJournalV1::reopen(open(fixture.path())?, scope, 9, 8),
+        DurableIterationTerminalJournalV1::reopen(
+            open(fixture.path())?,
+            scope,
+            /*writer_fence*/ 9,
+            /*maximum_records*/ 8
+        ),
         Err(DurableIterationJournalErrorV1::Corrupt)
     ));
     assert_eq!(std::fs::read(fixture.path())?, bytes);
@@ -88,8 +106,12 @@ fn partial_final_frame_is_the_only_repairable_tail() -> TestResult {
     let fixture = tempfile::NamedTempFile::new()?;
     let scope = digest(b"scope");
     {
-        let mut journal =
-            DurableIterationTerminalJournalV1::bootstrap_new(open(fixture.path())?, scope, 11, 8)?;
+        let mut journal = DurableIterationTerminalJournalV1::bootstrap_new(
+            open(fixture.path())?,
+            scope,
+            /*writer_fence*/ 11,
+            /*maximum_records*/ 8,
+        )?;
         journal.append(terminal("proposal:tail", b"request")?)?;
     }
     let valid_length = std::fs::metadata(fixture.path())?.len();
@@ -101,7 +123,12 @@ fn partial_final_frame_is_the_only_repairable_tail() -> TestResult {
         file.write_all(b"partial")?;
         file.sync_all()?;
     }
-    let journal = DurableIterationTerminalJournalV1::reopen(open(fixture.path())?, scope, 11, 8)?;
+    let journal = DurableIterationTerminalJournalV1::reopen(
+        open(fixture.path())?,
+        scope,
+        /*writer_fence*/ 11,
+        /*maximum_records*/ 8,
+    )?;
     assert_eq!(journal.record_count(), 1);
     assert_eq!(std::fs::metadata(fixture.path())?.len(), valid_length);
     Ok(())
@@ -112,8 +139,12 @@ fn complete_frame_mutation_corpus_fails_closed() -> TestResult {
     let source = tempfile::NamedTempFile::new()?;
     let scope = digest(b"scope");
     {
-        let mut journal =
-            DurableIterationTerminalJournalV1::bootstrap_new(open(source.path())?, scope, 13, 8)?;
+        let mut journal = DurableIterationTerminalJournalV1::bootstrap_new(
+            open(source.path())?,
+            scope,
+            /*writer_fence*/ 13,
+            /*maximum_records*/ 8,
+        )?;
         journal.append(terminal("proposal:mutation", b"request")?)?;
     }
     let bytes = std::fs::read(source.path())?;
@@ -123,7 +154,13 @@ fn complete_frame_mutation_corpus_fails_closed() -> TestResult {
         changed[index] ^= 0x01;
         std::fs::write(fixture.path(), &changed)?;
         assert!(
-            DurableIterationTerminalJournalV1::reopen(open(fixture.path())?, scope, 13, 8).is_err(),
+            DurableIterationTerminalJournalV1::reopen(
+                open(fixture.path())?,
+                scope,
+                /*writer_fence*/ 13,
+                /*maximum_records*/ 8
+            )
+            .is_err(),
             "mutation at byte {index} was accepted"
         );
         assert_eq!(
@@ -139,10 +176,19 @@ fn complete_frame_mutation_corpus_fails_closed() -> TestResult {
 fn capacity_and_second_writer_fail_closed() -> TestResult {
     let fixture = tempfile::NamedTempFile::new()?;
     let scope = digest(b"scope");
-    let mut journal =
-        DurableIterationTerminalJournalV1::bootstrap_new(open(fixture.path())?, scope, 15, 2)?;
+    let mut journal = DurableIterationTerminalJournalV1::bootstrap_new(
+        open(fixture.path())?,
+        scope,
+        /*writer_fence*/ 15,
+        /*maximum_records*/ 2,
+    )?;
     assert!(matches!(
-        DurableIterationTerminalJournalV1::reopen(open(fixture.path())?, scope, 15, 2),
+        DurableIterationTerminalJournalV1::reopen(
+            open(fixture.path())?,
+            scope,
+            /*writer_fence*/ 15,
+            /*maximum_records*/ 2
+        ),
         Err(DurableIterationJournalErrorV1::Busy)
     ));
     journal.append(terminal("proposal:one", b"one")?)?;
@@ -159,8 +205,12 @@ fn every_valid_partial_prefix_recovers_without_losing_prior_receipts() -> TestRe
     let source = tempfile::NamedTempFile::new()?;
     let scope = digest(b"short-tail");
     let first = {
-        let mut journal =
-            DurableIterationTerminalJournalV1::bootstrap_new(open(source.path())?, scope, 17, 8)?;
+        let mut journal = DurableIterationTerminalJournalV1::bootstrap_new(
+            open(source.path())?,
+            scope,
+            /*writer_fence*/ 17,
+            /*maximum_records*/ 8,
+        )?;
         journal.append(terminal("proposal:first", b"first")?)?
     };
     let original = std::fs::read(source.path())?;
@@ -173,8 +223,12 @@ fn every_valid_partial_prefix_recovers_without_losing_prior_receipts() -> TestRe
         let mut interrupted = original.clone();
         interrupted.extend_from_slice(&frame[..retained]);
         std::fs::write(fixture.path(), interrupted)?;
-        let journal =
-            DurableIterationTerminalJournalV1::reopen(open(fixture.path())?, scope, 17, 8)?;
+        let journal = DurableIterationTerminalJournalV1::reopen(
+            open(fixture.path())?,
+            scope,
+            /*writer_fence*/ 17,
+            /*maximum_records*/ 8,
+        )?;
         assert_eq!(
             journal.lookup(&terminal("proposal:first", b"first")?)?,
             Some(&first)
@@ -190,8 +244,12 @@ fn invalid_partial_prefix_is_preserved_for_recovery() -> TestResult {
     let source = tempfile::NamedTempFile::new()?;
     let scope = digest(b"short-invalid");
     {
-        let mut journal =
-            DurableIterationTerminalJournalV1::bootstrap_new(open(source.path())?, scope, 19, 8)?;
+        let mut journal = DurableIterationTerminalJournalV1::bootstrap_new(
+            open(source.path())?,
+            scope,
+            /*writer_fence*/ 19,
+            /*maximum_records*/ 8,
+        )?;
         journal.append(terminal("proposal:first", b"first")?)?;
     }
     let original = std::fs::read(source.path())?;
@@ -206,7 +264,12 @@ fn invalid_partial_prefix_is_preserved_for_recovery() -> TestResult {
         bytes.extend_from_slice(&tail);
         std::fs::write(fixture.path(), &bytes)?;
         assert!(matches!(
-            DurableIterationTerminalJournalV1::reopen(open(fixture.path())?, scope, 19, 8),
+            DurableIterationTerminalJournalV1::reopen(
+                open(fixture.path())?,
+                scope,
+                /*writer_fence*/ 19,
+                /*maximum_records*/ 8
+            ),
             Err(DurableIterationJournalErrorV1::Corrupt)
         ));
         assert_eq!(std::fs::read(fixture.path())?, bytes);
@@ -218,8 +281,12 @@ fn invalid_partial_prefix_is_preserved_for_recovery() -> TestResult {
 fn indeterminate_append_prevents_reads_from_stale_in_memory_history() -> TestResult {
     let fixture = tempfile::NamedTempFile::new()?;
     let scope = digest(b"indeterminate");
-    let mut journal =
-        DurableIterationTerminalJournalV1::bootstrap_new(open(fixture.path())?, scope, 23, 8)?;
+    let mut journal = DurableIterationTerminalJournalV1::bootstrap_new(
+        open(fixture.path())?,
+        scope,
+        /*writer_fence*/ 23,
+        /*maximum_records*/ 8,
+    )?;
     let first = journal.append(terminal("proposal:first", b"first")?)?;
     // A read-only descriptor is a controlled local write-error fixture. The
     // original lock remains held until the replacement descriptor is open.
@@ -240,7 +307,12 @@ fn indeterminate_append_prevents_reads_from_stale_in_memory_history() -> TestRes
         Err(DurableIterationJournalErrorV1::Poisoned)
     ));
     drop(journal);
-    let reopened = DurableIterationTerminalJournalV1::reopen(open(fixture.path())?, scope, 23, 8)?;
+    let reopened = DurableIterationTerminalJournalV1::reopen(
+        open(fixture.path())?,
+        scope,
+        /*writer_fence*/ 23,
+        /*maximum_records*/ 8,
+    )?;
     assert_eq!(
         reopened.lookup(&terminal("proposal:first", b"first")?)?,
         Some(&first)

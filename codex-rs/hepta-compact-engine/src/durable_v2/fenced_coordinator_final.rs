@@ -142,6 +142,30 @@ impl MemoryCheckpointCoordinatorV2 {
             .await
     }
 
+    /// Explicit live-clock publication. The same borrowed clock covers every
+    /// reservation, artifact and finalization transaction. Postcommit failure
+    /// can mean durable progress; resolve with the original operation key.
+    pub async fn publish_verified_checkpoint_with_clock(
+        &self,
+        idempotency_key: &str,
+        publication: &VerifiedCompactionPublicationV1,
+        retain_source_until_unix_seconds: u64,
+        authority_clock: &dyn AuthorityClock,
+    ) -> Result<CompactionPublicationReceiptV2, CompactionCoordinatorErrorV2> {
+        let mut clock = ClaimOperationClockV3::authority(authority_clock);
+        clock.sample_seconds()?;
+        self.inner
+            .publish_verified_checkpoint_with_clock(
+                idempotency_key,
+                publication,
+                retain_source_until_unix_seconds,
+                &mut clock,
+            )
+            .await
+    }
+
+    /// Compatibility entry: one caller-supplied whole-second timestamp.
+    /// Use the explicit-clock variant for live resampling after waits.
     pub async fn publish_verified_checkpoint(
         &self,
         idempotency_key: &str,
@@ -263,6 +287,29 @@ impl MemoryCheckpointCoordinatorV2 {
         Ok(CompactionRecoveryStartupSummaryV1 { claims, admissions })
     }
 
+    /// Explicit live-clock revocation. The original event time remains part
+    /// of the immutable digest; the supplied clock is the execution clock.
+    pub async fn revoke_checkpoint_with_clock(
+        &self,
+        checkpoint_digest: Digest32,
+        reason_digest: Digest32,
+        revoked_at_unix_seconds: u64,
+        authority_clock: &dyn AuthorityClock,
+    ) -> Result<Digest32, CompactionCoordinatorErrorV2> {
+        let mut clock = ClaimOperationClockV3::authority(authority_clock);
+        clock.sample_seconds()?;
+        self.inner
+            .revoke_checkpoint_with_clock(
+                checkpoint_digest,
+                reason_digest,
+                revoked_at_unix_seconds,
+                &mut clock,
+            )
+            .await
+    }
+
+    /// Compatibility entry: one caller-supplied whole-second timestamp.
+    /// Use the explicit-clock variant for live resampling after waits.
     pub async fn revoke_checkpoint(
         &self,
         checkpoint_digest: Digest32,
@@ -274,6 +321,22 @@ impl MemoryCheckpointCoordinatorV2 {
             .await
     }
 
+    /// Explicit live-clock release with the existing settlement, child and
+    /// retention prerequisites and immutable known release timestamp.
+    pub async fn release_source_retention_with_clock(
+        &self,
+        checkpoint_digest: Digest32,
+        authority_clock: &dyn AuthorityClock,
+    ) -> Result<(), CompactionCoordinatorErrorV2> {
+        let mut clock = ClaimOperationClockV3::authority(authority_clock);
+        clock.sample_seconds()?;
+        self.inner
+            .release_source_retention_with_clock(checkpoint_digest, &mut clock)
+            .await
+    }
+
+    /// Compatibility entry: one caller-supplied whole-second timestamp.
+    /// Use the explicit-clock variant for live resampling after waits.
     pub async fn release_source_retention(
         &self,
         checkpoint_digest: Digest32,

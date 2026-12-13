@@ -18,8 +18,11 @@ impl SchedulerFixture {
         let daemon = AgentdFixture::new();
         let root = tempfile::tempdir()?;
         let files = runtime_files(root.path());
-        let mut ledger =
-            DurableLedger::create(new_file(&files.ledger), digest("ledger:binding"), 32)?;
+        let mut ledger = DurableLedger::create(
+            new_file(&files.ledger),
+            digest("ledger:binding"),
+            /*max_records*/ 32,
+        )?;
         ledger.append_qualification(
             Digest32::ZERO,
             ledger_decision(digest("plasticity-objective")),
@@ -38,16 +41,16 @@ impl SchedulerFixture {
             new_file(&files.parameter_registry),
             new_file(&files.parameter_anchor),
             digest("parameter-registry:scope"),
-            32,
+            /*maximum_records*/ 32,
         )?;
         let (topology_writer, topology_anchor_store) = bootstrap_agentd_topology_writer_v1(
             new_file(&files.topology_registry),
             new_file(&files.topology_anchor),
             digest("topology-registry:scope"),
-            32,
+            /*maximum_records*/ 32,
         )?;
         let bootstrap = PlasticityRuntimeBootstrapV1::new(
-            2,
+            /*capacity*/ 2,
             sources.artifacts.clone(),
             ledger,
             Box::new(resolver(&sources)),
@@ -89,7 +92,10 @@ async fn both_pending_kinds_receive_alternating_dequeue_turns() -> TestResult {
                 deadline_unix_seconds: 80,
                 deadline,
                 enqueued_at: Instant::now(),
-                _permits: fixture.handle.acquire_budgets(1, 1, deadline).await?,
+                _permits: fixture
+                    .handle
+                    .acquire_budgets(/*bytes*/ 1, /*work*/ 1, deadline)
+                    .await?,
                 response,
             })
             .await
@@ -105,7 +111,10 @@ async fn both_pending_kinds_receive_alternating_dequeue_turns() -> TestResult {
                 deadline_unix_seconds: 80,
                 deadline,
                 enqueued_at: Instant::now(),
-                _permits: fixture.handle.acquire_budgets(1, 1, deadline).await?,
+                _permits: fixture
+                    .handle
+                    .acquire_budgets(/*bytes*/ 1, /*work*/ 1, deadline)
+                    .await?,
                 response,
             })
             .await
@@ -145,14 +154,17 @@ async fn deadline_and_cancellation_before_execution_do_not_append() -> TestResul
         deadline_unix_seconds: 80,
         deadline: Instant::now() - Duration::from_secs(1),
         enqueued_at: Instant::now(),
-        _permits: fixture.handle.acquire_budgets(1, 1, deadline).await?,
+        _permits: fixture
+            .handle
+            .acquire_budgets(/*bytes*/ 1, /*work*/ 1, deadline)
+            .await?,
         response,
     };
     fixture
         .owner
         .execute_parameter(
             command,
-            true,
+            /*ready*/ true,
             Arc::clone(&fixture.state),
             RuntimeExecutionLifetimeV1 {
                 cancellation: CancellationToken::new(),
@@ -173,14 +185,17 @@ async fn deadline_and_cancellation_before_execution_do_not_append() -> TestResul
         deadline_unix_seconds: 80,
         deadline,
         enqueued_at: Instant::now(),
-        _permits: fixture.handle.acquire_budgets(1, 1, deadline).await?,
+        _permits: fixture
+            .handle
+            .acquire_budgets(/*bytes*/ 1, /*work*/ 1, deadline)
+            .await?,
         response,
     };
     fixture
         .owner
         .execute_parameter(
             command,
-            true,
+            /*ready*/ true,
             Arc::clone(&fixture.state),
             RuntimeExecutionLifetimeV1 {
                 cancellation: CancellationToken::new(),
@@ -274,10 +289,13 @@ async fn owner_shutdown_before_execution_does_not_append_either_kind() -> TestRe
                 deadline_unix_seconds: 80,
                 deadline,
                 enqueued_at: Instant::now(),
-                _permits: fixture.handle.acquire_budgets(1, 1, deadline).await?,
+                _permits: fixture
+                    .handle
+                    .acquire_budgets(/*bytes*/ 1, /*work*/ 1, deadline)
+                    .await?,
                 response,
             },
-            true,
+            /*ready*/ true,
             Arc::clone(&fixture.state),
             lifetime.clone(),
         )
@@ -296,10 +314,13 @@ async fn owner_shutdown_before_execution_does_not_append_either_kind() -> TestRe
                 deadline_unix_seconds: 80,
                 deadline,
                 enqueued_at: Instant::now(),
-                _permits: fixture.handle.acquire_budgets(1, 1, deadline).await?,
+                _permits: fixture
+                    .handle
+                    .acquire_budgets(/*bytes*/ 1, /*work*/ 1, deadline)
+                    .await?,
                 response,
             },
-            true,
+            /*ready*/ true,
             Arc::clone(&fixture.state),
             lifetime,
         )
