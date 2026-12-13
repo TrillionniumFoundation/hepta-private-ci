@@ -12,7 +12,7 @@ $\dot u=v,\ \dot v=-\epsilon K(x)u-\mathcal D(x)v$。
 
 从 $d_0=.0044$ 开始。`fast.cpp` 的 `one` 以与原证明相同的整数区间算术验证从精确起点 $d_i$ 到单次返回的全轨迹包围。取 $P(d_i)$ 的包围区间的上端作下一精确起点 $d_{i+1}$。这是二进有理数，在计算中无需十进制舍入。对任意实际偏移 $0<d\le d_i$，由 $P'(d)>0$ 得 $P(d)\le d_{i+1}$。每条闭域内的 $x$ 值介于其构造曲线的最小和最大 $x$ 之间。检验给出所有闭域都在 $[.032,.070]$ 内。第 29 次迭代后，$d_{29}\le .000081141447$。
 
-**每周时间的统一上界。** 用 256 个区间覆盖 $[.032,.070]$，直接包围 $F''$，核实 $|\mathcal D'|\le 8.5$。若某个闭域满足 $|u|\le U$，在该域内可取
+**每圈时间的统一上界。** 用 256 个区间覆盖 $[.032,.070]$，直接包围 $F''$，核实 $|\mathcal D'|\le 8.5$。若某个闭域满足 $|u|\le U$，在该域内可取
 
 $$
  D_-=\max(0,-\mathcal D(b)+8.5U),\qquad
@@ -70,4 +70,3 @@ g++ -std=c++17 -O3 theory/fast.cpp -lgmpxx -lgmp -o "$build/fast"
 "$build/fast" > "$build/fast.jsonl"
 diff -u theory/fast.jsonl "$build/fast.jsonl"
 ```
-

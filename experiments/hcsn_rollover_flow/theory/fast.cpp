@@ -125,4 +125,3 @@ int main(){
     std::cout<<"{\"horizontal_descent\":"<<show(hd)<<",\"vertical_descent\":"<<show(vd)
              <<",\"low_upper\":"<<show(t)<<",\"high_upper\":"<<show(high)<<"}"<<std::endl;
 }
-
