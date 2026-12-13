@@ -96,7 +96,7 @@ fn manifest() -> LearningArtifactManifestV2 {
         expires_at: 1_000,
     }
 }
-fn configuration(directory: &TempDir) -> LearningArtifactOwnerServiceConfigV1 {
+pub(super) fn configuration(directory: &TempDir) -> LearningArtifactOwnerServiceConfigV1 {
     let withdrawals = DatasetWithdrawalRegistry::new_scoped(scope());
     let scope_digest = withdrawals.scope_digest().fixture("scope digest");
     LearningArtifactOwnerServiceConfigV1 {
