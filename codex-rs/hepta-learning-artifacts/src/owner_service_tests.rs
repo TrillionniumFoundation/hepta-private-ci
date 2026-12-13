@@ -795,3 +795,6 @@ fn uncertain_withdrawal_persistence_fences_use_until_exact_reconciliation() {
         .revalidate_current_registry_view(&view, /*now*/ 20)
         .fixture("revalidate after the durable retry");
 }
+
+#[path = "owner_service_clock_positive_tests.rs"]
+mod clock_positive_tests;

@@ -129,12 +129,13 @@ impl PreparedTerminalPublicationV1 {
         mut self,
         owner: &mut LearningArtifactOwnerService,
         now: u64,
+        clock: &mut dyn FnMut() -> Result<u64, LearningArtifactOwnerServiceError>,
     ) -> Result<PublishedTerminalArtifactV1, SharedTerminalPublicationErrorV1> {
         self.request.now = now;
         let manifest = self.request.admission.validated_manifest.clone();
         let storage_binding = self.request.signed_current_head.binding;
         let trust_digest = owner.trust_digest();
-        let receipt = owner.publish(self.request)?;
+        let receipt = owner.publish_with_clock(self.request, clock)?;
         Ok(PublishedTerminalArtifactV1 {
             artifact: self.artifact,
             manifest,

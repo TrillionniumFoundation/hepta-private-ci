@@ -304,7 +304,11 @@ impl AgentdSharedReplayHostV1 {
                 None => Err(source),
             };
         }
-        let published = prepared.publish(owner, clock.now()?)?;
+        let published = prepared.publish(owner, clock.now()?, &mut || {
+            clock.now().map_err(|_| {
+                codex_hepta_learning_artifacts::LearningArtifactOwnerServiceError::ClockUnavailable
+            })
+        })?;
         // If source permission changes during publication, keep the durable
         // owner's truthful result but do not return a usable consumer handle.
         self.revalidate_with_ledger_check(&candidate, clock, &mut check_ledger)
