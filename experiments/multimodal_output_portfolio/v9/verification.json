@@ -2,12 +2,17 @@
   "branch_base": "54d88766abcdf72399b77e1e2dcf93a24a2adacf",
   "audit_base": "98a3f57d140d50f3c5d6f75b666c196f5c54443a",
   "python_unit_tests": {
-    "passed": 26,
+    "passed": 41,
     "skipped": 0,
     "tests": [
       "test_finite_tickets (test_box_sampler.SamplerTest.test_finite_tickets)",
       "test_invalid (test_box_sampler.SamplerTest.test_invalid)",
       "test_cloud_results (test_cloud_receipts.CloudReceipts.test_cloud_results)",
+      "test_discrete_coupling (test_coupling.CouplingTest.test_discrete_coupling)",
+      "test_finite_law (test_coupling.CouplingTest.test_finite_law)",
+      "test_observation_and_risk (test_coupling.CouplingTest.test_observation_and_risk)",
+      "test_rounding (test_coupling.CouplingTest.test_rounding)",
+      "test_sampler_programs (test_coupling.CouplingTest.test_sampler_programs)",
       "test_duplicate_experts (test_direct.DirectTests.test_duplicate_experts)",
       "test_tangent (test_direct.DirectTests.test_tangent)",
       "test_assembly (test_hia_choice.ChoiceTests.test_assembly)",
@@ -28,6 +33,16 @@
       "test_rust_vectors (test_mp1.MP1Tests.test_rust_vectors)",
       "test_tie_and_reserve (test_mp1.MP1Tests.test_tie_and_reserve)",
       "test_bounds (test_mp1_draft.DraftTests.test_bounds)",
+      "test_draft_actions_and_independent_draw (test_offline.DraftTest.test_draft_actions_and_independent_draw)",
+      "test_sampling_folds_and_hidden_targets (test_offline.DraftTest.test_sampling_folds_and_hidden_targets)",
+      "test_development_and_retrospective_bound (test_offline.LiveTest.test_development_and_retrospective_bound)",
+      "test_incremental_paths_costs_and_stop (test_offline.LiveTest.test_incremental_paths_costs_and_stop)",
+      "test_lp_vs_independent_solver (test_offline.LiveTest.test_lp_vs_independent_solver)",
+      "test_full_factor_reconstruction (test_offline.RankTest.test_full_factor_reconstruction)",
+      "test_menu_and_rank_increments (test_offline.RankTest.test_menu_and_rank_increments)",
+      "test_schedule_respects_visible_information (test_offline.RankTest.test_schedule_respects_visible_information)",
+      "test_cross_report_caps_losses_and_mixture_budgets (test_offline.RetainedTest.test_cross_report_caps_losses_and_mixture_budgets)",
+      "test_offline_counts_and_costs (test_offline.RetainedTest.test_offline_counts_and_costs)",
       "test_primal_dual (test_robust_box.RobustBoxTest.test_primal_dual)",
       "test_grid_and_updates (test_train_law.TrainingTest.test_grid_and_updates)",
       "test_rerun_and_derivative (test_train_law.TrainingTest.test_rerun_and_derivative)"
@@ -58,5 +73,18 @@
       "sources.json 32176 ee94bd078adc7ee0af6c4460c9cbaa8410f82d96cea40b6884dec8ce62db48fe",
       "errors 0"
     ]
+  },
+  "comparisons": {
+    "paired_latency": "latency_results.json",
+    "risk_objectives": "risk_results.json",
+    "draft": "offline_results.json",
+    "rank_offline": "rank_results.json",
+    "rank_online": "rank_live_results.json",
+    "trainable_events": "causal_event_results.json",
+    "recursive_timing": "nested_results.json",
+    "conditional_laws": "coupling_results.json",
+    "coupling_rounding": "tickets_results.json",
+    "coupling_repair": "swap_results.json",
+    "sampler_native": "hia_sampler_results.json"
   }
 }
