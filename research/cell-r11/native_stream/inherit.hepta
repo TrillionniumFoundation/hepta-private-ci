@@ -1,0 +1,42 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_cell_inherit
+exports(inherit)
+fn inherit(past:i64,hits:i64,length_minus_one:i64) -> (i64) effects(trap) entry(entry)
+block entry(past:i64,hits:i64,length_minus_one:i64)
+  u0:i64 = const() {"value":0}
+  u1:bool = compare.ge(past,u0)
+  u2:i64 = const() {"value":5000000}
+  u3:bool = compare.le(past,u2)
+  u4:bool = bool.and(u1,u3)
+  u5:i64 = const() {"value":0}
+  u6:bool = compare.ge(hits,u5)
+  u7:i64 = const() {"value":480}
+  u8:bool = compare.le(hits,u7)
+  u9:bool = bool.and(u6,u8)
+  u10:i64 = const() {"value":0}
+  u11:bool = compare.ge(length_minus_one,u10)
+  u12:i64 = const() {"value":479}
+  u13:bool = compare.le(length_minus_one,u12)
+  u14:bool = bool.and(u11,u13)
+  u15:bool = bool.and(u4,u9)
+  u16:bool = bool.and(u15,u14)
+  u17:i64 = const() {"value":0}
+  u18:i64 = select(u16,past,u17)
+  u19:i64 = const() {"value":0}
+  u20:i64 = select(u16,hits,u19)
+  u21:i64 = const() {"value":0}
+  u22:i64 = select(u16,length_minus_one,u21)
+  u23:i64 = const() {"value":1}
+  u24:i64 = int.add.wrap(u22,u23)
+  u25:bool = compare.le(u20,u24)
+  u26:i64 = const() {"value":1000000}
+  u27:i64 = int.mul.wrap(u20,u26)
+  u28:i64 = const() {"value":1}
+  u29:i64 = int.add.wrap(u22,u28)
+  u30:i64 = int.div.checked(u27,u29)
+  u31:i64 = int.add.wrap(u18,u30)
+  u32:i64 = const() {"value":-1}
+  u33:i64 = select(u25,u31,u32)
+  u34:i64 = const() {"value":-1}
+  u35:i64 = select(u16,u33,u34)
+  ret(u35)
+end

@@ -1,0 +1,56 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_cell_propose
+exports(propose)
+fn propose(idx:i64,x0:i64,x1:i64,x2:i64,x3:i64) -> (i64) effects() entry(entry)
+block entry(idx:i64,x0:i64,x1:i64,x2:i64,x3:i64)
+  u0:i64 = const() {"value":0}
+  u1:bool = compare.ge(idx,u0)
+  u2:i64 = const() {"value":3}
+  u3:bool = compare.le(idx,u2)
+  u4:bool = bool.and(u1,u3)
+  u5:i64 = const() {"value":0}
+  u6:bool = compare.ge(x0,u5)
+  u7:i64 = const() {"value":1}
+  u8:bool = compare.le(x0,u7)
+  u9:bool = bool.and(u6,u8)
+  u10:i64 = const() {"value":0}
+  u11:bool = compare.ge(x1,u10)
+  u12:i64 = const() {"value":1}
+  u13:bool = compare.le(x1,u12)
+  u14:bool = bool.and(u11,u13)
+  u15:i64 = const() {"value":0}
+  u16:bool = compare.ge(x2,u15)
+  u17:i64 = const() {"value":1}
+  u18:bool = compare.le(x2,u17)
+  u19:bool = bool.and(u16,u18)
+  u20:i64 = const() {"value":0}
+  u21:bool = compare.ge(x3,u20)
+  u22:i64 = const() {"value":1}
+  u23:bool = compare.le(x3,u22)
+  u24:bool = bool.and(u21,u23)
+  u25:bool = bool.and(u4,u9)
+  u26:bool = bool.and(u25,u14)
+  u27:bool = bool.and(u26,u19)
+  u28:bool = bool.and(u27,u24)
+  u29:i64 = const() {"value":0}
+  u30:i64 = select(u28,idx,u29)
+  u31:i64 = const() {"value":0}
+  u32:i64 = select(u28,x0,u31)
+  u33:i64 = const() {"value":0}
+  u34:i64 = select(u28,x1,u33)
+  u35:i64 = const() {"value":0}
+  u36:i64 = select(u28,x2,u35)
+  u37:i64 = const() {"value":0}
+  u38:i64 = select(u28,x3,u37)
+  u39:i64 = const() {"value":1}
+  u40:bool = compare.eq(u30,u39)
+  u41:i64 = select(u40,u34,u32)
+  u42:i64 = const() {"value":2}
+  u43:bool = compare.eq(u30,u42)
+  u44:i64 = select(u43,u36,u41)
+  u45:i64 = const() {"value":3}
+  u46:bool = compare.eq(u30,u45)
+  u47:i64 = select(u46,u38,u44)
+  u48:i64 = const() {"value":-1}
+  u49:i64 = select(u28,u47,u48)
+  ret(u49)
+end

@@ -1,0 +1,31 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_cell_predict
+exports(predict)
+fn predict(encoded:i64,majority:i64) -> (i64) effects() entry(entry)
+block entry(encoded:i64,majority:i64)
+  u0:i64 = const() {"value":0}
+  u1:bool = compare.ge(encoded,u0)
+  u2:i64 = const() {"value":2048}
+  u3:bool = compare.le(encoded,u2)
+  u4:bool = bool.and(u1,u3)
+  u5:i64 = const() {"value":0}
+  u6:bool = compare.ge(majority,u5)
+  u7:i64 = const() {"value":1}
+  u8:bool = compare.le(majority,u7)
+  u9:bool = bool.and(u6,u8)
+  u10:bool = bool.and(u4,u9)
+  u11:i64 = const() {"value":0}
+  u12:i64 = select(u10,encoded,u11)
+  u13:i64 = const() {"value":0}
+  u14:i64 = select(u10,majority,u13)
+  u15:i64 = const() {"value":1024}
+  u16:bool = compare.gt(u12,u15)
+  u17:i64 = const() {"value":1024}
+  u18:bool = compare.eq(u12,u17)
+  u19:i64 = const() {"value":0}
+  u20:i64 = select(u18,u14,u19)
+  u21:i64 = const() {"value":1}
+  u22:i64 = select(u16,u21,u20)
+  u23:i64 = const() {"value":-1}
+  u24:i64 = select(u10,u22,u23)
+  ret(u24)
+end

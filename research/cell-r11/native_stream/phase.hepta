@@ -1,0 +1,29 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_cell_phase
+exports(phase)
+fn phase(encoded:i64,label:i64) -> (i64) effects() entry(entry)
+block entry(encoded:i64,label:i64)
+  u0:i64 = const() {"value":1}
+  u1:bool = compare.ge(encoded,u0)
+  u2:i64 = const() {"value":2047}
+  u3:bool = compare.le(encoded,u2)
+  u4:bool = bool.and(u1,u3)
+  u5:i64 = const() {"value":0}
+  u6:bool = compare.ge(label,u5)
+  u7:i64 = const() {"value":1}
+  u8:bool = compare.le(label,u7)
+  u9:bool = bool.and(u6,u8)
+  u10:bool = bool.and(u4,u9)
+  u11:i64 = const() {"value":0}
+  u12:i64 = select(u10,encoded,u11)
+  u13:i64 = const() {"value":0}
+  u14:i64 = select(u10,label,u13)
+  u15:i64 = const() {"value":1}
+  u16:bool = compare.eq(u14,u15)
+  u17:i64 = const() {"value":1}
+  u18:i64 = const() {"value":-1}
+  u19:i64 = select(u16,u17,u18)
+  u20:i64 = int.add.wrap(u12,u19)
+  u21:i64 = const() {"value":-1}
+  u22:i64 = select(u10,u20,u21)
+  ret(u22)
+end

@@ -1,0 +1,26 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_cell_contextual
+exports(contextual)
+fn contextual(total:i64,local:i64) -> (i64) effects() entry(entry)
+block entry(total:i64,local:i64)
+  u0:i64 = const() {"value":0}
+  u1:bool = compare.ge(total,u0)
+  u2:i64 = const() {"value":480}
+  u3:bool = compare.le(total,u2)
+  u4:bool = bool.and(u1,u3)
+  u5:i64 = const() {"value":0}
+  u6:bool = compare.ge(local,u5)
+  u7:i64 = const() {"value":480}
+  u8:bool = compare.le(local,u7)
+  u9:bool = bool.and(u6,u8)
+  u10:bool = bool.and(u4,u9)
+  u11:i64 = const() {"value":0}
+  u12:i64 = select(u10,total,u11)
+  u13:i64 = const() {"value":0}
+  u14:i64 = select(u10,local,u13)
+  u15:i64 = const() {"value":2}
+  u16:i64 = int.mul.wrap(u15,u14)
+  u17:i64 = int.add.wrap(u12,u16)
+  u18:i64 = const() {"value":-1}
+  u19:i64 = select(u10,u17,u18)
+  ret(u19)
+end
