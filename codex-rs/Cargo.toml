@@ -675,6 +675,8 @@ inherits = "test"
 opt-level = 0
 
 [patch.crates-io]
+# Preserve typed Windows OS errors for strict TLS classification.
+native-tls = { path = "third_party/native-tls-0.2.14-source-chain" }
 # Preserve legacy token IDs and dump formats with maintained implementations.
 bm25 = { path = "third_party/bm25-2.3.2-stable-hash" }
 paste = { path = "third_party/paste-compat" }
