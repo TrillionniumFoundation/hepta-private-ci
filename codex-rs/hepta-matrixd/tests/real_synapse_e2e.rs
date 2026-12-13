@@ -423,9 +423,10 @@ impl Deref for QualificationMockServer {
     type Target = MockServer;
 
     fn deref(&self) -> &Self::Target {
-        self.server
-            .as_ref()
-            .expect("qualification mock server remained present")
+        match self.server.as_ref() {
+            Some(server) => server,
+            None => panic!("qualification mock server remained present"),
+        }
     }
 }
 
@@ -682,7 +683,7 @@ async fn run_real_synapse_qualification_inner(
     let agent_b_generation = fleet.start(&agent_b)?;
     eprintln!("R4_STAGE agent_pair_start:done");
     eprintln!("R4_STAGE agent_pair_ready:start");
-    let mut pair_a = fleet.wait_ready(&agent_a, agent_a_generation).await?;
+    let pair_a = fleet.wait_ready(&agent_a, agent_a_generation).await?;
     let peer_b = fleet.wait_ready(&agent_b, agent_b_generation).await?;
     eprintln!("R4_STAGE agent_pair_ready:done");
     let post_ready_started = Instant::now();
@@ -996,7 +997,6 @@ async fn run_real_synapse_qualification_inner(
         &peer_b,
         &fleet.wait_ready(&agent_b, agent_b_generation).await?,
     )?;
-    pair_a = network_after_a;
     encrypted_matrix_a
         .wait_for_body(AGENT_A_MXID, "agent-a-network-recovered")
         .await?;
@@ -1011,7 +1011,7 @@ async fn run_real_synapse_qualification_inner(
     // restart from the same per-Agent SDK/SQLite roots.  The durable SDK sync
     // token and stable event identity must prevent duplicate Core admission.
     eprintln!("R4_STAGE sidecar_recovery:start");
-    // `pair_a` is intentionally refreshed immediately before SIGKILL.  The
+    // The pair observation is refreshed immediately before SIGKILL.  The
     // authority probe above can take several minutes, and a Matrix sidecar
     // may have recovered from a transient transport fault in that interval.
     // Never signal a cached PID: a stale PID can be reused by the peer and
@@ -1061,7 +1061,6 @@ async fn run_real_synapse_qualification_inner(
         &peer_b,
         &fleet.wait_ready(&agent_b, agent_b_generation).await?,
     )?;
-    pair_a = sidecar_after_a;
     eprintln!("R4_STAGE sidecar_recovery:restarted");
     encrypted_matrix_a
         .wait_for_body(AGENT_A_MXID, "agent-a-sidecar-recovered")
@@ -2118,6 +2117,7 @@ impl QualificationMode {
     }
 }
 
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct E2eFixtureManifest {
@@ -2263,6 +2263,7 @@ struct E2eFixtureManifest {
     homeserver_config_sha256: String,
 }
 
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct CargoDependencySeedLedger {
@@ -2271,6 +2272,7 @@ struct CargoDependencySeedLedger {
     files: Vec<CargoDependencySeedFile>,
 }
 
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct CargoDependencySeedFile {
@@ -2279,6 +2281,7 @@ struct CargoDependencySeedFile {
     size_bytes: u64,
 }
 
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct HostToolLedger {
@@ -2286,6 +2289,7 @@ struct HostToolLedger {
     tools: Vec<HostToolLedgerEntry>,
 }
 
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct HostToolLedgerEntry {
@@ -2295,6 +2299,7 @@ struct HostToolLedgerEntry {
     size_bytes: u64,
 }
 
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RunnerControlStaticScan {
@@ -2306,6 +2311,7 @@ struct RunnerControlStaticScan {
     runner_control_tools_absolute: bool,
 }
 
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct SynapseLoopbackProxyReady {
@@ -2318,6 +2324,7 @@ struct SynapseLoopbackProxyReady {
     target: String,
 }
 
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct AppleBuildInputLedger {
@@ -2327,6 +2334,7 @@ struct AppleBuildInputLedger {
     entries: Vec<AppleBuildInputEntry>,
 }
 
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct AppleBuildInputRoot {
@@ -2334,6 +2342,7 @@ struct AppleBuildInputRoot {
     path: PathBuf,
 }
 
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 enum AppleBuildInputEntry {
@@ -2350,6 +2359,7 @@ enum AppleBuildInputEntry {
 }
 
 impl E2eEnvironment {
+    #[cfg(not(target_os = "linux"))]
     fn required() -> Result<Self> {
         let completion = QualificationCompletionAuthority::required()?;
         let manifest_path = std::env::var_os(FIXTURE_MANIFEST_ENV).with_context(|| {
@@ -3396,6 +3406,7 @@ fn validate_mode_0600_regular_file(path: &Path, label: &str) -> Result<()> {
     Ok(())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn validate_cargo_dependency_seed_ledger(
     cargo_home: &Path,
     ledger: &CargoDependencySeedLedger,
@@ -3465,6 +3476,7 @@ fn validate_cargo_dependency_seed_ledger(
     Ok(())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn collect_physical_seed_files(
     cargo_home: &Path,
     directory: &Path,
@@ -3507,6 +3519,7 @@ fn collect_physical_seed_files(
     Ok(())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn validate_cargo_git_databases(cargo_home: &Path, expected_count: usize) -> Result<()> {
     ensure!(
         expected_count > 0,
@@ -3542,6 +3555,7 @@ fn validate_cargo_git_databases(cargo_home: &Path, expected_count: usize) -> Res
     Ok(())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn validate_cargo_git_database_authority(database: &Path) -> Result<()> {
     let metadata = std::fs::symlink_metadata(database)?;
     ensure!(
@@ -3551,6 +3565,7 @@ fn validate_cargo_git_database_authority(database: &Path) -> Result<()> {
     validate_cargo_git_database_tree(database, database)
 }
 
+#[cfg(not(target_os = "linux"))]
 fn validate_cargo_git_database_tree(database: &Path, directory: &Path) -> Result<()> {
     for entry in std::fs::read_dir(directory)? {
         let entry = entry?;
@@ -3581,6 +3596,7 @@ fn validate_cargo_git_database_tree(database: &Path, directory: &Path) -> Result
     Ok(())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn validate_host_tool_ledger(host_tool_bin: &Path, ledger: &HostToolLedger) -> Result<()> {
     const TOOL_NAMES: [&str; 47] = [
         "ar",
@@ -3670,6 +3686,7 @@ fn validate_host_tool_ledger(host_tool_bin: &Path, ledger: &HostToolLedger) -> R
     Ok(())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn validate_runner_control_tool_ledger(ledger: &HostToolLedger) -> Result<()> {
     const TOOL_NAMES: [&str; 30] = [
         "awk", "basename", "bash", "cargo", "chmod", "cmp", "cp", "curl", "dirname", "docker",
@@ -3719,6 +3736,7 @@ fn validate_runner_control_tool_ledger(ledger: &HostToolLedger) -> Result<()> {
     Ok(())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn validate_rust_tool_ledger(
     rust_tool_bin: &Path,
     ledger: &HostToolLedger,
@@ -3769,6 +3787,7 @@ fn validate_rust_tool_ledger(
     Ok(())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn validate_runner_control_static_scan(
     scan: &RunnerControlStaticScan,
     expected_runner_sha256: &str,
@@ -3792,6 +3811,7 @@ fn validate_runner_control_static_scan(
     Ok(())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn validate_apple_build_input_ledger(
     developer_dir: &Path,
     macos_sdk_path: &Path,
@@ -3991,6 +4011,7 @@ fn capture_executable_file_identity(
     })
 }
 
+#[cfg(not(target_os = "linux"))]
 fn command_stdout(program: &str, args: &[&str], cwd: &Path) -> Result<Vec<u8>> {
     let output = Command::new(program)
         .args(args)
@@ -4020,6 +4041,7 @@ fn command_stdout_path(program: &Path, args: &[&str], cwd: &Path) -> Result<Vec<
     Ok(output.stdout)
 }
 
+#[cfg(not(target_os = "linux"))]
 fn command_text(program: &str, args: &[&str], cwd: &Path) -> Result<String> {
     let stdout = command_stdout(program, args, cwd)?;
     let text = std::str::from_utf8(&stdout)
@@ -4054,6 +4076,7 @@ fn command_text_path(program: &Path, args: &[&str], cwd: &Path) -> Result<String
     Ok(text.to_owned())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn toolchain_field(output: &[u8], field: &str) -> Result<String> {
     let output = std::str::from_utf8(output).context("rustc -Vv emitted non-UTF-8 output")?;
     let prefix = format!("{field}: ");
