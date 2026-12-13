@@ -373,6 +373,53 @@ fn exact_depth_ess_floor_cannot_be_weakened_by_q32_rounding()
 }
 
 #[test]
+fn maximum_depth_ess_requires_equal_original_ratios_at_every_depth() {
+    let mut plan = plan();
+    plan.minimum_depth_ess = q(2, 1);
+    let mut trajectories = [trajectory("first"), trajectory("second")];
+    let unit = ProbabilityQ32::ONE.raw();
+    for row in &mut trajectories {
+        let step = &mut row.steps[1];
+        step.actions[0].behavior_probability =
+            must(ProbabilityQ32::from_raw(unit - 1), "chosen behavior");
+        step.actions[0].evaluation_probability =
+            must(ProbabilityQ32::from_raw(unit - 2), "chosen evaluation");
+        step.actions[1].behavior_probability = must(ProbabilityQ32::from_raw(1), "other behavior");
+        step.actions[1].evaluation_probability =
+            must(ProbabilityQ32::from_raw(2), "other evaluation");
+    }
+    let supported = must(estimate_sequential(&plan, &trajectories), "uniform ratios");
+    assert!(
+        supported
+            .depth_support
+            .iter()
+            .all(|depth| depth.effective_sample_size == plan.minimum_depth_ess)
+    );
+
+    // The second depth's original ratios differ even though the rounded
+    // per-step and cumulative weights are identical across trajectories.
+    let step = &mut trajectories[0].steps[1];
+    step.actions[0].behavior_probability = must(
+        ProbabilityQ32::from_raw(unit - 2),
+        "changed chosen behavior",
+    );
+    step.actions[0].evaluation_probability = must(
+        ProbabilityQ32::from_raw(unit - 3),
+        "changed chosen evaluation",
+    );
+    step.actions[1].behavior_probability =
+        must(ProbabilityQ32::from_raw(2), "changed other behavior");
+    step.actions[1].evaluation_probability =
+        must(ProbabilityQ32::from_raw(3), "changed other evaluation");
+    assert_eq!(
+        estimate_sequential(&plan, &trajectories),
+        Err(SequentialError::InsufficientEvidence(
+            SequentialEvidenceGap::DepthSupport
+        ))
+    );
+}
+
+#[test]
 fn tiny_cumulative_weights_keep_q64_ess_and_underflow_is_explicit() {
     let mut p = plan();
     p.estimand.horizon = 1;
