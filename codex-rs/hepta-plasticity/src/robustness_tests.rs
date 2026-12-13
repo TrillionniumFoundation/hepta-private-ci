@@ -55,7 +55,8 @@ impl TempFile {
             .expect("create robustness file");
         file.write_all(bytes).expect("write robustness bytes");
         file.sync_all().expect("sync robustness bytes");
-        file.seek(SeekFrom::Start(0)).expect("rewind robustness file");
+        file.seek(SeekFrom::Start(0))
+            .expect("rewind robustness file");
         file
     }
 }
@@ -186,12 +187,8 @@ fn generator_and_coverage_digests_bind_semantic_mutations() {
         digest(b"other-owner-frontier"),
     )
     .expect("owner coverage");
-    verify_generator_coverage_receipt_v1(
-        &baseline_profile,
-        &baseline_generated,
-        &owner_coverage,
-    )
-    .expect("complete current owner coverage");
+    verify_generator_coverage_receipt_v1(&baseline_profile, &baseline_generated, &owner_coverage)
+        .expect("complete current owner coverage");
     assert_ne!(
         baseline_coverage.coverage_digest,
         owner_coverage.coverage_digest
@@ -248,7 +245,10 @@ fn corrupt_parameter_registry_bytes_fail_closed_without_panicking() {
             /*writer_fence*/ 7,
             /*maximum_records*/ 8,
         );
-        assert!(result.is_err(), "corrupt length {length} unexpectedly opened");
+        assert!(
+            result.is_err(),
+            "corrupt length {length} unexpectedly opened"
+        );
     }
 }
 
@@ -266,6 +266,9 @@ fn corrupt_topology_registry_bytes_fail_closed_without_panicking() {
             /*writer_fence*/ 9,
             /*maximum_records*/ 8,
         );
-        assert!(result.is_err(), "corrupt length {length} unexpectedly opened");
+        assert!(
+            result.is_err(),
+            "corrupt length {length} unexpectedly opened"
+        );
     }
 }
