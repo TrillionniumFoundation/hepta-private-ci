@@ -1671,6 +1671,11 @@ fn paired_companions_stop_before_agent_restart_and_fail_independently()
     assert_eq!(control.counts(&fleet.first), (1, 1, 0));
     control.set_exit(&fleet.first);
     assert_eq!(supervisor.tick(now), TickReport::default());
+    // A healthy predecessor cannot clear the pending replacement's backoff.
+    assert_eq!(control.spawn_count(&fleet.first), 1);
+    assert_eq!(control.matrix_spawn_count(&fleet.first), 1);
+    let now = now + config().restart_backoff_base;
+    assert_eq!(supervisor.tick(now), TickReport::default());
     control.set_healthy(&fleet.first);
     assert_eq!(supervisor.tick(now), TickReport::default());
     assert_eq!(control.matrix_spawn_count(&fleet.first), 2);

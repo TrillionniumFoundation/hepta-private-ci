@@ -17,6 +17,7 @@ use crate::SupervisorConfig;
 use crate::SupervisorError;
 use crate::SupervisorEvent;
 use crate::SupervisorEventKind;
+use crate::control::pending::PendingControl;
 use crate::lease::ProcessLeaseRemoval;
 use crate::release_transaction::DurableReleaseTransaction;
 use crate::signed_intent::SignedSupervisorIntent;
@@ -146,6 +147,9 @@ impl<T> BoundedQueue<T> {
 
 pub(crate) struct AgentSlot<P> {
     pub runtime: Option<AgentRuntime<P>>,
+    pub pending_control: Option<PendingControl>,
+    /// Terminal identity is known, but bounded log draining still owns the handle.
+    pub exit_pending_logs: Option<ProcessExit>,
     /// Exact terminal observation retained until lease and lifecycle cleanup finish.
     pub observed_exit: Option<ProcessExit>,
     pub exit_lease_removal: Option<ProcessLeaseRemoval>,
@@ -182,6 +186,8 @@ impl<P> AgentSlot<P> {
     pub fn new(config: &SupervisorConfig) -> Self {
         Self {
             runtime: None,
+            pending_control: None,
+            exit_pending_logs: None,
             observed_exit: None,
             exit_lease_removal: None,
             observed_exit_restart_fault: None,

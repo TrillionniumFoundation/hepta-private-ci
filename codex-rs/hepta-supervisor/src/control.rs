@@ -17,6 +17,13 @@ use crate::runtime::RuntimePhase;
 use crate::runtime::deadline;
 use crate::runtime::driver_error;
 
+#[path = "control_pending.rs"]
+pub(crate) mod pending;
+
+#[cfg(test)]
+#[path = "control_retry_tests.rs"]
+mod tests;
+
 impl<D: ProcessDriver> Supervisor<D> {
     pub(crate) fn drain_slot(
         &mut self,
@@ -25,6 +32,9 @@ impl<D: ProcessDriver> Supervisor<D> {
         now: Instant,
     ) -> Result<(), SupervisorError> {
         crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
+        // Validate both phases before changing lifecycle or signaling.
+        let drain_deadline = deadline(now, self.config.drain_timeout)?;
+        let _ = deadline(drain_deadline, self.config.stop_grace)?;
         if self.defer_agent_action_for_matrix(
             agent_id,
             slot,
@@ -52,19 +62,17 @@ impl<D: ProcessDriver> Supervisor<D> {
                 lifecycle.lifecycle
             )));
         }
-        let generation = {
-            let runtime = active_runtime(agent_id, slot)?;
-            runtime.phase = RuntimePhase::Draining {
-                deadline: deadline(now, self.config.drain_timeout)?,
-            };
-            runtime
-                .process
-                .request_drain()
-                .map_err(|error| driver_error(agent_id, error))?;
-            runtime.generation
-        };
-        slot.event(generation, SupervisorEventKind::DrainRequested);
-        Ok(())
+        let spawn_generation = active_runtime(agent_id, slot)?.spawn_generation;
+        pending::stage(
+            agent_id,
+            slot,
+            pending::PendingControl::Drain {
+                spawn_generation,
+                deadline: drain_deadline,
+            },
+            self.config.stop_grace,
+        )?;
+        pending::apply_to_slot(agent_id, slot, now, self.config.stop_grace)
     }
 
     pub(crate) fn stop_slot(
@@ -75,24 +83,34 @@ impl<D: ProcessDriver> Supervisor<D> {
     ) -> Result<(), SupervisorError> {
         crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
         slot.restart_pending = false;
+        self.stop_runtime_slot(agent_id, slot, now)
+    }
+
+    /// Shared process control does not cancel restart's already admitted claim.
+    pub(crate) fn stop_runtime_slot(
+        &mut self,
+        agent_id: &AgentId,
+        slot: &mut AgentSlot<D::Process>,
+        now: Instant,
+    ) -> Result<(), SupervisorError> {
+        crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
+        let stop_deadline = deadline(now, self.config.stop_grace)?;
         if self.defer_agent_action_for_matrix(agent_id, slot, DeferredAgentActionKind::Stop, now)? {
             return Ok(());
         }
         slot.deferred_agent_action = None;
         self.prepare_termination(agent_id, slot)?;
-        let generation = {
-            let runtime = active_runtime(agent_id, slot)?;
-            runtime.phase = RuntimePhase::Stopping {
-                deadline: deadline(now, self.config.stop_grace)?,
-            };
-            runtime
-                .process
-                .request_stop()
-                .map_err(|error| driver_error(agent_id, error))?;
-            runtime.generation
-        };
-        slot.event(generation, SupervisorEventKind::StopRequested);
-        Ok(())
+        let spawn_generation = active_runtime(agent_id, slot)?.spawn_generation;
+        pending::stage(
+            agent_id,
+            slot,
+            pending::PendingControl::Stop {
+                spawn_generation,
+                deadline: stop_deadline,
+            },
+            self.config.stop_grace,
+        )?;
+        pending::apply_to_slot(agent_id, slot, now, self.config.stop_grace)
     }
 
     pub(crate) fn kill_slot(
@@ -105,17 +123,14 @@ impl<D: ProcessDriver> Supervisor<D> {
         self.kill_matrix_now(agent_id, slot)?;
         crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
         self.prepare_termination(agent_id, slot)?;
-        let generation = {
-            let runtime = active_runtime(agent_id, slot)?;
-            runtime.phase = RuntimePhase::Killing;
-            runtime
-                .process
-                .kill()
-                .map_err(|error| driver_error(agent_id, error))?;
-            runtime.generation
-        };
-        slot.event(generation, SupervisorEventKind::KillRequested);
-        Ok(())
+        let spawn_generation = active_runtime(agent_id, slot)?.spawn_generation;
+        pending::stage(
+            agent_id,
+            slot,
+            pending::PendingControl::Kill { spawn_generation },
+            self.config.stop_grace,
+        )?;
+        pending::apply_to_slot(agent_id, slot, Instant::now(), self.config.stop_grace)
     }
 
     pub(crate) fn restart_slot(
@@ -159,13 +174,21 @@ impl<D: ProcessDriver> Supervisor<D> {
         ) {
             self.drain_slot(agent_id, slot, now)
         } else {
-            self.stop_slot(agent_id, slot, now)
+            self.stop_runtime_slot(agent_id, slot, now)
         };
-        result?;
-        slot.restart_pending = true;
-        let generation = active_runtime(agent_id, slot)?.generation;
-        slot.event(generation, SupervisorEventKind::RestartQueued);
-        Ok(())
+        // A failed delivery retains the exact staged control and durable claim.
+        // Earlier preflight failures do not invent an in-memory continuation.
+        let retryable_driver_failure = matches!(&result, Err(SupervisorError::Driver { .. }))
+            && slot.runtime.as_ref().is_some_and(|runtime| {
+                slot.pending_control
+                    .is_some_and(|pending| pending.applies_to(runtime))
+            });
+        if result.is_ok() || retryable_driver_failure {
+            slot.restart_pending = true;
+            let generation = active_runtime(agent_id, slot)?.generation;
+            slot.event(generation, SupervisorEventKind::RestartQueued);
+        }
+        result
     }
 
     fn prepare_termination(
