@@ -104,14 +104,6 @@ async fn copy_original_claim_facts(fixture: &Fixture) -> OriginalDatabase {
         .await
         .expect("private FULL original connection");
     let mut connection = pool.acquire().await.expect("one original connection");
-    sqlx::query("ATTACH DATABASE ? AS signed_source")
-        .bind(format!(
-            "file:{}?mode=ro",
-            fixture.directory.path().join("journal.db").display()
-        ))
-        .execute(&mut *connection)
-        .await
-        .expect("read-only genuine signed source");
     let mut transaction = connection
         .begin_with("BEGIN IMMEDIATE")
         .await
@@ -128,6 +120,14 @@ async fn copy_original_claim_facts(fixture: &Fixture) -> OriginalDatabase {
         .execute(&mut *transaction)
         .await
         .expect("all seven exact original recovery objects");
+    sqlx::query("ATTACH DATABASE ? AS signed_source")
+        .bind(format!(
+            "file:{}?mode=ro",
+            fixture.directory.path().join("journal.db").display()
+        ))
+        .execute(&mut *transaction)
+        .await
+        .expect("read-only genuine signed source");
     sqlx::raw_sql(
         "INSERT INTO compaction_trust_registry SELECT * FROM signed_source.compaction_trust_registry;
          INSERT INTO compaction_payloads SELECT * FROM signed_source.compaction_payloads;

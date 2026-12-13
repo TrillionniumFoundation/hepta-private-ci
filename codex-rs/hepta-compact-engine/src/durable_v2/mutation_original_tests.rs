@@ -274,10 +274,11 @@ async fn original_revocation_and_release_reopen_preserve_every_terminal_column()
     assert_eq!(migrated.publications, archived.publications);
     fixture.clock.0.store((NOW + 11) * 1_000, Ordering::SeqCst);
     reopened
-        .revoke_checkpoint(
+        .revoke_checkpoint_with_clock(
             fixture.checkpoint(),
             Digest32::of_bytes(b"original journal reason"),
-            NOW + 11,
+            NOW + 1,
+            &fixture.clock,
         )
         .await
         .expect("actual original revoke is a terminal no-op");
