@@ -1195,9 +1195,8 @@ async fn run_real_synapse_qualification_inner(
     // cursor, inbox, and stable outbox authority belong to the Matrix plane,
     // not to the replaceable execution lease.
     eprintln!("R4_STAGE generation_rollover:start");
-    let upgraded_generation = fleet.restart(&agent_a)?;
+    let (upgraded_generation, generation_after_a) = fleet.restart(&agent_a).await?;
     ensure!(upgraded_generation > agent_a_generation);
-    let generation_after_a = fleet.wait_ready(&agent_a, upgraded_generation).await?;
     ensure!(generation_after_a.agent_pid != generation_before_a.agent_pid);
     ensure!(generation_after_a.matrix_pid != generation_before_a.matrix_pid);
     ensure!(generation_after_a.spawn_generation == upgraded_generation);
@@ -5383,6 +5382,11 @@ struct PairedReleaseDigests {
     matrixd_sha256: String,
 }
 
+enum PairReadyDeadline {
+    Fresh,
+    Fixed(Instant),
+}
+
 impl FleetHarness {
     fn new(
         agentd_binary: PathBuf,
@@ -6077,25 +6081,79 @@ impl FleetHarness {
         Ok(spawn_generation)
     }
 
-    fn restart(&mut self, agent: &AgentFixture) -> Result<u64> {
+    async fn restart(&mut self, agent: &AgentFixture) -> Result<(u64, PairObservation)> {
         self.record_release_copy_identity(agent, "supervisor_restart_before", None)?;
-        let spawn_generation = self
+        let generation_before_restart = self
             .registry
             .load()?
             .agent(&agent.agent_id)
             .context("agent disappeared before restart")?
             .lifecycle
-            .generation
-            .checked_add(1)
-            .context("agent restart generation overflow")?;
+            .generation;
         self.supervisor.restart(&agent.agent_id, Instant::now())?;
-        Ok(spawn_generation)
+        let deadline = Instant::now() + READY_TIMEOUT;
+        let requested = self
+            .supervisor
+            .snapshot(&agent.agent_id)
+            .context("agent disappeared after restart was queued")?;
+        ensure!(
+            requested.restart_pending(),
+            "explicit restart was not queued"
+        );
+        let restart_attempt = requested.restart_attempt();
+        // A fault may already have queued and spawned an automatic restart.
+        // Bind this explicit request's attempt and its first later real spawn,
+        // rather than predicting the number of remaining stop transitions.
+        let mut last_detail = String::from("no replacement process observed");
+        let spawn_generation = loop {
+            ensure!(
+                Instant::now() < deadline,
+                "timed out waiting for restart spawn {} after generation {generation_before_restart}: {last_detail}",
+                agent.agent_id,
+            );
+            let report = self.supervisor.tick(Instant::now());
+            ensure!(
+                report.faults.is_empty(),
+                "supervisor fault while waiting for restart {}: {:?}",
+                agent.agent_id,
+                report.faults,
+            );
+            if let Some(snapshot) = self.supervisor.snapshot(&agent.agent_id) {
+                last_detail = format!("supervisor={snapshot:?}");
+                ensure!(
+                    snapshot.restart_attempt() == restart_attempt,
+                    "restart attempt changed before the requested replacement spawned: {last_detail}",
+                );
+                if let Some(generation) = snapshot.spawn_generation
+                    && generation > generation_before_restart
+                {
+                    break generation;
+                }
+            }
+            tokio::time::sleep(Duration::from_millis(25)).await;
+        };
+        // Preserve every exact-pair check under the same deadline. Readiness
+        // cannot renew the budget or retarget a later process incarnation.
+        let observation = self
+            .wait_ready_with_deadline(agent, spawn_generation, PairReadyDeadline::Fixed(deadline))
+            .await?;
+        Ok((spawn_generation, observation))
     }
 
     async fn wait_ready(
         &mut self,
         agent: &AgentFixture,
         generation: u64,
+    ) -> Result<PairObservation> {
+        self.wait_ready_with_deadline(agent, generation, PairReadyDeadline::Fresh)
+            .await
+    }
+
+    async fn wait_ready_with_deadline(
+        &mut self,
+        agent: &AgentFixture,
+        generation: u64,
+        ready_deadline: PairReadyDeadline,
     ) -> Result<PairObservation> {
         let control = AgentdClient::new(
             agent.layout.agentd_control_socket().to_path_buf(),
@@ -6108,7 +6166,10 @@ impl FleetHarness {
         let binding: MatrixBindingV1 =
             serde_json::from_slice(&std::fs::read(agent.layout.matrix_public_binding())?)?;
         let expected_binding_digest = matrix_binding_digest(&binding)?;
-        let deadline = Instant::now() + READY_TIMEOUT;
+        let deadline = match ready_deadline {
+            PairReadyDeadline::Fresh => Instant::now() + READY_TIMEOUT,
+            PairReadyDeadline::Fixed(deadline) => deadline,
+        };
         let mut last_detail = String::from("no pair observation yet");
         loop {
             let report = self.supervisor.tick(Instant::now());
