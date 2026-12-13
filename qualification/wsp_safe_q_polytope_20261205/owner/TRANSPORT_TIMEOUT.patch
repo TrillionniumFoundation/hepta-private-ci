@@ -1,0 +1,32 @@
+--- mcp_transport_prior.py
++++ mcp_transport.py
+@@ -19,7 +19,9 @@
+     return json.dumps(value, separators=(',', ':'), sort_keys=True, allow_nan=False).encode()
+ 
+ class Client:
+-    def __init__(self, binary, policy, fixtures, output, number, transcript):
++    def __init__(self, binary, policy, fixtures, output, number, transcript, tool_timeout_seconds=45):
++        assert 45 <= tool_timeout_seconds <= 420
++        self.tool_timeout_seconds = tool_timeout_seconds
+         self.transcript = transcript
+         self.number = number
+         self.serial = 0
+@@ -69,7 +71,7 @@
+             self.buffer.extend(chunk)
+             if len(self.buffer) > 4 * 1024 * 1024:
+                 raise RuntimeError('stdio response exceeds the qualification byte ceiling')
+-        raise TimeoutError('owned stdio MCP response exceeded 45 seconds')
++        raise TimeoutError('owned stdio MCP response exceeded its declared RPC deadline')
+ 
+     def rpc(self, method, params):
+         self.serial += 1
+@@ -78,7 +80,8 @@
+         started = time.monotonic()
+         self.process.stdin.write(raw + b'\n')
+         self.process.stdin.flush()
+-        response = self.receive(self.serial, started + 45)
++        timeout_seconds = self.tool_timeout_seconds if method == 'tools/call' else 45
++        response = self.receive(self.serial, started + timeout_seconds)
+         retained = response
+         if method == 'tools/list' and 'result' in response:
+             retained = {'tool_names': sorted(t['name'] for t in response['result']['tools']),
