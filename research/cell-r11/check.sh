@@ -49,4 +49,6 @@ cmp edge_ablation/result.json "$stage/edge.json"
 (cd credit_ceiling && python3 verify.py --full)
 (cd role_ablation && python3 run.py --jobs 3 && python3 controls.py && python3 fuse.py && python3 equal.py)
 (cd async_guard && python3 run.py)
+(cd nomination && python3 run.py)
+(cd forecast && python3 verify.py)
 echo 'Replay OK'
