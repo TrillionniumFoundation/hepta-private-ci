@@ -12,6 +12,7 @@ mod ack_only_nonce;
 #[cfg(feature = "qualification-ack-only-recovery")]
 mod ack_only_recovery;
 mod causal_v2;
+mod cell_split;
 mod checkpoint;
 mod dataset_receipt_v3;
 mod durable;
@@ -68,6 +69,9 @@ pub use causal_v2::freeze_dataset;
 pub use causal_v2::validate_authenticated_outcome;
 pub use causal_v2::validate_candidate_set_completeness;
 pub use causal_v2::verify_independent_roles;
+pub use cell_split::CellSplitLearningLedgerV1;
+pub use cell_split::CellSplitLifecycleAppendReceiptV1;
+pub use cell_split::CellSplitLifecycleRecordV1;
 pub use checkpoint::LedgerCheckpointError;
 pub use checkpoint::LedgerIndexCheckpointV1;
 pub use checkpoint::LedgerIndexEntryV1;
@@ -197,6 +201,10 @@ pub use trust_distribution::SignedLearningTrustDistributionV1;
 pub use trust_distribution::activate_learning_trust;
 pub use witness::LedgerWitnessFrontier;
 pub use witness::LedgerWitnessStore;
+
+#[cfg(test)]
+#[path = "cell_split_tests.rs"]
+mod cell_split_tests;
 
 #[cfg(test)]
 #[path = "shadow_tests.rs"]

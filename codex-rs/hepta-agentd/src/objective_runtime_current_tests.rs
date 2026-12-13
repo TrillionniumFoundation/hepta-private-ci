@@ -107,7 +107,7 @@ pub(crate) async fn unadmitted_fixture_with_state(
     record.admission.deadline_unix_micros = deadline * 1_000;
     let claims = SignedMessageClaims {
         issuer_id: record.authentication.issuer_id.clone(),
-        key_epoch: Generation::new(1).unwrap(),
+        key_epoch: Generation::new(/*value*/ 1).unwrap(),
         message_id: record.authentication.message_id.clone(),
         subject_id: StableId::new(state.identity.agent_id.as_str()).unwrap(),
         scope_digest: objective_run_scope(state.identity()),

@@ -347,18 +347,22 @@ fn validate(
     budget: &MemoryStructureBudgetV1,
     items: &[MemoryStructureMeasurementV1],
 ) -> Result<(), MemoryStructureBudgetErrorV1> {
+    if items.is_empty()
+        || items.len() > 32
+        || budget.required_fixed_shards.is_empty()
+        || budget.required_fixed_shards.len() > 8
+    {
+        return Err(MemoryStructureBudgetErrorV1::InvalidInventory);
+    }
     let fixed: BTreeSet<_> = items
         .iter()
         .filter(|item| item.role == MemoryStructureRoleV1::Fixed)
         .map(|item| item.shards)
         .collect();
-    if items.is_empty()
-        || items.len() > 32
-        || budget.required_fixed_shards.is_empty()
-        || budget
-            .required_fixed_shards
-            .iter()
-            .any(|count| !(1..=8).contains(count))
+    if budget
+        .required_fixed_shards
+        .iter()
+        .any(|count| !(1..=8).contains(count))
         || budget.required_fixed_shards != fixed.into_iter().collect::<Vec<_>>()
         || items
             .iter()

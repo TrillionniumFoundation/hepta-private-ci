@@ -41,6 +41,8 @@ mod cell_owner;
 mod cell_readout;
 mod cell_readout_learner;
 mod cell_readout_model;
+mod cell_split;
+mod cell_state_migration;
 #[cfg(test)]
 mod cell_test_support;
 mod cell_types;
@@ -226,6 +228,22 @@ pub use cell_readout_model::CellReadoutHostObservationV1;
 pub use cell_readout_model::CellReadoutHostObserverV1;
 pub use cell_readout_model::CellReadoutModelPortV1;
 pub use cell_readout_model::cell_readout_reconstruction_manifest_v1;
+pub use cell_split::CellStateSplitChildV1;
+/// Explicit alias distinguishing the q24 vector payload from the semantic
+/// policy contract with the same name in `codex_hepta_types`.
+pub use cell_split::CellStateSplitChildV1 as NeuronCellStateSplitChildV1;
+pub use cell_split::CellStateSplitError;
+pub use cell_split::CellStateSplitPlanV1;
+pub use cell_split::CellStateSplitPlanV1 as NeuronCellStateSplitPlanV1;
+pub use cell_split::MAX_CELL_SPLIT_CHILDREN_V1;
+pub use cell_split::canonical_partition_digest_v1;
+pub use cell_state_migration::CellStateBatchReceiptV1;
+pub use cell_state_migration::CellStateCasReceiptV1;
+pub use cell_state_migration::CellStateMigrationErrorV1;
+pub use cell_state_migration::CellStateMigrationPhaseV1;
+pub use cell_state_migration::CellStateMigrationReceiptV1;
+pub use cell_state_migration::CellStateMigrationV1;
+pub use cell_state_migration::encode_cell_state_v1;
 pub use cell_types::CellCandidateKindV1;
 pub use cell_types::CellCandidateMaskV1;
 pub use cell_types::CellCandidateV1;
@@ -606,3 +624,11 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 #[cfg(test)]
 #[path = "lib_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "cell_state_migration_tests.rs"]
+mod cell_state_migration_tests;
+
+#[cfg(all(test, unix))]
+#[path = "cell_state_migration_positive_tests.rs"]
+mod cell_state_migration_positive_tests;

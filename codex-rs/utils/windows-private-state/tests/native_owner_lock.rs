@@ -65,6 +65,108 @@ impl Drop for Fixture {
         let _ = fs::remove_dir(self.parent.join(&self.leaf));
     }
 }
+/// Owns only the child and reader created by this test.
+struct ChildCleanup {
+    process: Child,
+    reader: Option<thread::JoinHandle<io::Result<()>>>,
+    cleanup_deadline: Option<Instant>,
+    kill_requested: bool,
+    closed: bool,
+}
+
+impl ChildCleanup {
+    fn new(process: Child) -> Self {
+        Self {
+            process,
+            reader: None,
+            cleanup_deadline: None,
+            kill_requested: false,
+            closed: false,
+        }
+    }
+
+    fn finish(&mut self) -> io::Result<()> {
+        if self.closed {
+            return Ok(());
+        }
+        // This cleanup allowance never replaces the original observation deadline.
+        // Re-entry from Drop uses the same deadline, without another allowance.
+        let deadline = *self
+            .cleanup_deadline
+            .get_or_insert_with(|| Instant::now() + Duration::from_secs(2));
+        drop(self.process.stdin.take());
+        drop(self.process.stdout.take());
+        let mut first_error = None;
+        let mut reaped = match self.process.try_wait() {
+            Ok(status) => status.is_some(),
+            Err(error) => {
+                first_error = Some(error);
+                false
+            }
+        };
+        if !reaped && !self.kill_requested {
+            self.kill_requested = true;
+            if let Err(error) = self.process.kill() {
+                first_error.get_or_insert(error);
+            }
+        }
+        while !reaped && Instant::now() < deadline {
+            match self.process.try_wait() {
+                Ok(Some(_)) => reaped = true,
+                Ok(None) => thread::sleep(Duration::from_millis(10)),
+                Err(error) => {
+                    first_error.get_or_insert(error);
+                    break;
+                }
+            }
+        }
+        if !reaped {
+            first_error.get_or_insert_with(|| {
+                io::Error::new(io::ErrorKind::TimedOut, "native child cleanup unconfirmed")
+            });
+        }
+        if let Some(reader) = &self.reader {
+            while !reader.is_finished() && Instant::now() < deadline {
+                thread::sleep(Duration::from_millis(10));
+            }
+        }
+        if self
+            .reader
+            .as_ref()
+            .is_some_and(thread::JoinHandle::is_finished)
+        {
+            let reader = self.reader.take().expect("finished reader is retained");
+            let result = reader
+                .join()
+                .map_err(|_| io::Error::other("readiness reader panicked"))
+                .and_then(|result| result);
+            if let Err(error) = result {
+                first_error.get_or_insert(error);
+            }
+        } else if self.reader.is_some() {
+            first_error.get_or_insert_with(|| {
+                io::Error::new(io::ErrorKind::TimedOut, "native reader cleanup unconfirmed")
+            });
+        }
+        self.closed = reaped && self.reader.is_none();
+        match first_error {
+            Some(error) => Err(error),
+            None => Ok(()),
+        }
+    }
+}
+
+impl Drop for ChildCleanup {
+    fn drop(&mut self) {
+        if let Err(error) = self.finish() {
+            let _ = writeln!(
+                io::stderr().lock(),
+                "native owner-lock cleanup was not clean: {error}"
+            );
+        }
+    }
+}
+
 fn wait(child: &mut Child, deadline: Instant) -> Result {
     loop {
         if let Some(status) = child.try_wait()? {
@@ -121,10 +223,11 @@ fn actual_second_process_reports_state_locked_then_owner_drop_releases() -> Resu
     let (fixture, mut directory) = Fixture::new()?;
     let owner = directory.lock_owner("authority.lock")?;
     assert_eq!(owner.origin(), &OwnerLockOrigin::Created);
-    let mut child = fixture.child("contended")?;
-    wait(&mut child, deadline)?;
+    let mut child = ChildCleanup::new(fixture.child("contended")?);
+    wait(&mut child.process, deadline)?;
     let mut output = Vec::new();
     child
+        .process
         .stdout
         .take()
         .ok_or_else(|| io::Error::other("missing child stdout"))?
@@ -134,6 +237,7 @@ fn actual_second_process_reports_state_locked_then_owner_drop_releases() -> Resu
     let output = String::from_utf8(output)?;
     assert!(output.contains("STATE_LOCKED_OBSERVED"));
     assert!(output.contains("1 passed; 0 failed"));
+    child.finish()?;
     drop(owner);
     let mut candidate =
         ParentAnchor::for_create_only(&fixture.parent)?.open_existing_candidate(&fixture.leaf)?;
@@ -152,13 +256,14 @@ fn actual_natural_process_exit_releases_original_os_lock_without_destructor() ->
     let deadline = Instant::now() + Duration::from_secs(8);
     let (fixture, mut directory) = Fixture::new()?;
     drop(directory.lock_owner("authority.lock")?);
-    let mut child = fixture.child("exit-held")?;
+    let mut child = ChildCleanup::new(fixture.child("exit-held")?);
     let mut stdout = child
+        .process
         .stdout
         .take()
         .ok_or_else(|| io::Error::other("missing child stdout"))?;
     let (tx, rx) = mpsc::sync_channel(1);
-    let reader = thread::spawn(move || -> io::Result<()> {
+    child.reader = Some(thread::spawn(move || -> io::Result<()> {
         let mut bytes = Vec::new();
         for _ in 0..65_536 {
             let mut byte = [0];
@@ -171,7 +276,7 @@ fn actual_natural_process_exit_releases_original_os_lock_without_destructor() ->
             }
         }
         Err(io::Error::other("bounded readiness output exhausted"))
-    });
+    }));
     rx.recv_timeout(deadline.saturating_duration_since(Instant::now()))?;
     let mut blocked =
         ParentAnchor::for_create_only(&fixture.parent)?.open_existing_candidate(&fixture.leaf)?;
@@ -180,14 +285,13 @@ fn actual_natural_process_exit_releases_original_os_lock_without_destructor() ->
         Err(OwnerLockError::StateLocked)
     ));
     child
+        .process
         .stdin
         .take()
         .ok_or_else(|| io::Error::other("missing child stdin"))?
         .write_all(b"X")?;
-    wait(&mut child, deadline)?;
-    reader
-        .join()
-        .map_err(|_| io::Error::other("readiness reader panicked"))??;
+    wait(&mut child.process, deadline)?;
+    child.finish()?;
     let mut candidate =
         ParentAnchor::for_create_only(&fixture.parent)?.open_existing_candidate(&fixture.leaf)?;
     candidate

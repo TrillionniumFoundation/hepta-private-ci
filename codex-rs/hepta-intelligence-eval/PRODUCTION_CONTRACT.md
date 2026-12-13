@@ -219,3 +219,67 @@ promotion or release evidence.
 head and ordered-parent synthetic merge pass the Lane E workflow including the
 mandatory learning-eval qualification artifact. External evidence gates remain
 open independently and must not be collapsed into source qualification.
+
+## DecisionCell split evaluation
+
+`CellSplitEvaluationRequestV1` is the adapter for the typed
+`hepta-types::CellSplitV1` contract. It requires the existing product runner's
+sealed candidate/baseline temporal receipts, a `SystemLongitudinal` bundle,
+V3 observed-time windows, pairwise independent Generator/Evaluator/Observer
+verification, a timing Observer distinct from a resource Observer, and a
+host-observer-signed joint V2 observation over the exact resource receipt,
+sealed temporal execution, full evaluation metrics, role separation and timing.
+`CellSplitResourceReceiptV1` retains its own data contract; a standalone legacy
+resource signature does not satisfy the joint V2 domain. Existing OPE support
+digests and sealed product-runner provenance are preserved. The adapter binds utility, old-task retention, task coverage, negative transfer,
+latency, memory, communication, training cost, failure rate and rollback rate.
+It returns evidence only; it cannot select, activate, route or retire a child.
+
+`CellSplitLifecycleJournalV1` is a replayable state boundary for
+`proposal -> evaluation pending/accepted -> canary -> retained/quarantined ->
+retired/rolled back`. Retired and rolled-back states are terminal, so replay
+rejects stale append attempts to that lifecycle history. This data-level
+terminal state is not proof that an external process, route or writer has
+stopped. The journal is not itself a durable writer; the owning learning
+ledger must persist its events and head digest. `canonical_bytes()` is the
+replay payload for that owner; it does not claim fsync, CAS commit or witness
+publication.
+
+`CellSplitProposalSourceV1` and `run_cell_split_automation_v1` provide the
+machine-driven source boundary: an observed parent trigger deterministically
+emits a proposal receipt. The coordinator binds the split and workflow,
+validates the complete bounded journal before continuing, and consumes typed
+phase observations. It does not dispatch external effects or infer completion
+from a digest. Missing, pending or indeterminate observations remain
+unconfirmed; recovery reads the already recorded phase evidence.
+`CellSplitAutomationJournalOwnerV1` is an explicit adapter seam. The in-memory
+implementation is source qualification only. The durable TaskFlow/ledger
+adapter retains bounded references to complete witnessed payloads; its two
+stores do not constitute an atomic cross-owner commit.
+
+`CellSplitLearningLedgerJournalOwnerV1` is the durable learning-ledger side of
+that seam. It wraps `CellSplitLearningLedgerV1`, which fsyncs each lifecycle
+frame, advances an independently retained witness frontier, and replays the
+exact `proposal -> evaluate -> canary -> retain/quarantine -> retire/rollback`
+prefix after restart. It rejects a foreign split, sequence rewrite, state-tag
+rewrite, support-digest rewrite, stale predecessor, or unwitnessed tail. This
+adapter deliberately does not claim that a learning-ledger event is a
+TaskFlow event: its owner-event digest is a deterministic binding for the
+ledger frame. A production host must bind this ledger chain to the fenced
+TaskFlow run (and retain both commit witnesses) before claiming the combined
+TaskFlow/learning-ledger gate. The adapter therefore supplies durable
+replayability, not the missing host-level atomicity by itself.
+
+The cell-split adapter uses `CellSplitV1::evaluation_subject_digest()` before
+evaluation. The subject digest excludes final evaluation, retention,
+negative-transfer and cost receipts so the frozen plan can be bound before
+holdout collection. `CellSplitLongHorizonEvaluationReceiptV1::bind_contract`
+is the subsequent step that validates a cloned candidate before installing
+those receipts into the fully validated split record. A failed bind leaves the
+original contract unchanged. A passing canary additionally requires at least
+one observed request, a valid receipt shape and the exact split candidate
+generation; zero observations do not establish a passing canary.
+
+These source contracts do not confer signed authority, independent host
+acceptance or proof of completed external effects. Qualification results must
+identify the exact tested source and selected controls.

@@ -15,6 +15,11 @@ class ScopeTests(unittest.TestCase):
             "codex-rs/hepta-control-plane/src/scope_lane_wal_tests.rs",
             "codex-rs/hepta-control-plane/src/lib.rs",
             "codex-rs/hepta-control-plane/Cargo.toml",
+            "codex-rs/hepta-cell-roles/src/control_wal.rs",
+            "codex-rs/hepta-cell-roles/src/control_wal_windows_identity_tests.rs",
+            "codex-rs/hepta-cell-roles/src/control_owner.rs",
+            "codex-rs/hepta-cell-roles/src/lib.rs",
+            "codex-rs/hepta-cell-roles/Cargo.toml",
         ):
             with self.subTest(path=path):
                 scope = select([path])

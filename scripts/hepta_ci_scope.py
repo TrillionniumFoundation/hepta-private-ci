@@ -120,7 +120,8 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
         ):
             raise ValueError(f"invalid repository path: {path!r}")
 
-        if path in WINDOWS_WAL_INPUTS:
+        # The Role control WAL and its owner dependencies require native Windows.
+        if path in WINDOWS_WAL_INPUTS or path.startswith("codex-rs/hepta-cell-roles/"):
             windows_wal = True
 
         if path in DERIVED_ONLY_DOCS:

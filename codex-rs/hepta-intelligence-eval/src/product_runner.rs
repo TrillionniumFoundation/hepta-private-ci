@@ -285,7 +285,7 @@ pub struct ProductTemporalEvaluationReceiptV1 {
 }
 
 impl ProductTemporalEvaluationReceiptV1 {
-    fn validate_integrity(&self) -> Result<(), ProductEvaluationError> {
+    pub(crate) fn validate_integrity(&self) -> Result<(), ProductEvaluationError> {
         self.product_plan.validate_integrity()?;
         self.candidate.validate_integrity()?;
         self.baseline.validate_integrity()?;
