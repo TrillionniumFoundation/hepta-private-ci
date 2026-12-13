@@ -40,7 +40,7 @@ fn record(kind: MemoryCellKindV1, effective_at: u64, value: Value) -> MemoryCell
 
 async fn fixture() -> (TempDir, CognitiveStore, CognitiveAccess, CognitiveScope) {
     let temp = TempDir::new().expect("temp");
-    let owner = agent_id(77);
+    let owner = agent_id(/*suffix*/ 77);
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("store");
@@ -50,21 +50,21 @@ async fn fixture() -> (TempDir, CognitiveStore, CognitiveAccess, CognitiveScope)
         workspace_sha256: workspace,
     };
     let records = [
-        record(MemoryCellKindV1::Event, 10, json!(4)),
-        record(MemoryCellKindV1::Event, 20, json!(9)),
+        record(MemoryCellKindV1::Event, /*effective_at*/ 10, json!(4)),
+        record(MemoryCellKindV1::Event, /*effective_at*/ 20, json!(9)),
         record(
             MemoryCellKindV1::Semantic,
-            10,
+            /*effective_at*/ 10,
             json!({"factor": 2, "label": "earlier"}),
         ),
         record(
             MemoryCellKindV1::Semantic,
-            20,
+            /*effective_at*/ 20,
             json!({"factor": 3, "label": "current"}),
         ),
         record(
             MemoryCellKindV1::Procedure,
-            20,
+            /*effective_at*/ 20,
             json!({"opcode": "affine", "bias": 2, "limit": 1000}),
         ),
     ];
@@ -173,7 +173,7 @@ fn claim(
         status: MemoryReadStatusV1::Ok,
         value,
         source_ids: sources,
-        generation: ContractGenerationV1::new(1).expect("generation"),
+        generation: ContractGenerationV1::new(/*value*/ 1).expect("generation"),
         snapshot_digest: digest(b"bundle"),
         prediction_kind: kind,
         cell_digests: models,
@@ -199,7 +199,7 @@ async fn admit(
             snapshot,
             request,
             readout,
-            ContractGenerationV1::new(1).expect("generation"),
+            ContractGenerationV1::new(/*value*/ 1).expect("generation"),
             digest(b"bundle"),
             now,
         )
@@ -210,7 +210,7 @@ async fn admit(
 async fn typed_sources_use_real_owner_and_survive_reopen() {
     let (temp, store, access, scope) = fixture().await;
     let snapshot = store
-        .memory_cell_snapshot(&access, &scope, 100)
+        .memory_cell_snapshot(&access, &scope, /*now_unix_seconds*/ 100)
         .await
         .expect("snapshot");
     assert_eq!(snapshot.records().len(), 5);
@@ -221,7 +221,7 @@ async fn typed_sources_use_real_owner_and_survive_reopen() {
     );
     assert_eq!(
         snapshot
-            .at(&entity(), MemoryCellKindV1::Event, 15)
+            .at(&entity(), MemoryCellKindV1::Event, /*at*/ 15)
             .expect("old")
             .record
             .value,
@@ -253,7 +253,7 @@ async fn typed_sources_use_real_owner_and_survive_reopen() {
             &snapshot,
             &request,
             &claim(&snapshot, &request, operation),
-            100,
+            /*now*/ 100,
         )
         .await
         .expect("actual owner admission");
@@ -263,7 +263,7 @@ async fn typed_sources_use_real_owner_and_survive_reopen() {
         .await
         .expect("reopen");
     let current = reopened
-        .memory_cell_snapshot(&access, &scope, 101)
+        .memory_cell_snapshot(&access, &scope, /*now_unix_seconds*/ 101)
         .await
         .expect("new snapshot");
     assert_eq!(current.owner_cut_digest(), snapshot.owner_cut_digest());
@@ -275,7 +275,7 @@ async fn typed_sources_use_real_owner_and_survive_reopen() {
         &snapshot,
         &request,
         &claim(&snapshot, &request, MemoryOperationV1::Apply),
-        101,
+        /*now*/ 101,
     )
     .await
     .expect("reopened final use");
@@ -285,14 +285,14 @@ async fn typed_sources_use_real_owner_and_survive_reopen() {
 async fn correction_and_tombstone_invalidate_old_training_cut_without_fallback() {
     let (_temp, store, access, scope) = fixture().await;
     let before = store
-        .memory_cell_snapshot(&access, &scope, 100)
+        .memory_cell_snapshot(&access, &scope, /*now_unix_seconds*/ 100)
         .await
         .expect("before");
     let request = request(&before);
     let old = claim(&before, &request, MemoryOperationV1::Apply);
     let corrected = record(
         MemoryCellKindV1::Semantic,
-        20,
+        /*effective_at*/ 20,
         json!({"factor": 4, "label": "corrected"}),
     );
     store
@@ -307,11 +307,14 @@ async fn correction_and_tombstone_invalidate_old_training_cut_without_fallback()
         .await
         .expect("correction");
     assert!(matches!(
-        admit(&store, &access, &scope, &before, &request, &old, 101).await,
+        admit(
+            &store, &access, &scope, &before, &request, &old, /*now*/ 101
+        )
+        .await,
         Err(CognitiveStoreError::Conflict(_))
     ));
     let after = store
-        .memory_cell_snapshot(&access, &scope, 101)
+        .memory_cell_snapshot(&access, &scope, /*now_unix_seconds*/ 101)
         .await
         .expect("after");
     assert_ne!(before.owner_cut_digest(), after.owner_cut_digest());
@@ -338,18 +341,25 @@ async fn correction_and_tombstone_invalidate_old_training_cut_without_fallback()
     assert!(matches!(stale, Err(CognitiveStoreError::Conflict(_))));
     assert_eq!(
         store
-            .memory_cell_snapshot(&access, &scope, 101)
+            .memory_cell_snapshot(&access, &scope, /*now_unix_seconds*/ 101)
             .await
             .expect("after rejected CAS")
             .owner_cut_digest(),
         after.owner_cut_digest()
     );
     store
-        .forget_memory_cell(&access, &scope, &corrected.address(), 2, "withdrawn", 102)
+        .forget_memory_cell(
+            &access,
+            &scope,
+            &corrected.address(),
+            /*expected_revision*/ 2,
+            "withdrawn",
+            /*now_unix_seconds*/ 102,
+        )
         .await
         .expect("withdraw");
     let withdrawn = store
-        .memory_cell_snapshot(&access, &scope, 102)
+        .memory_cell_snapshot(&access, &scope, /*now_unix_seconds*/ 102)
         .await
         .expect("withdrawn snapshot");
     assert!(
@@ -364,7 +374,7 @@ async fn correction_and_tombstone_invalidate_old_training_cut_without_fallback()
     );
     assert!(
         withdrawn
-            .at(&entity(), MemoryCellKindV1::Semantic, 15)
+            .at(&entity(), MemoryCellKindV1::Semantic, /*at*/ 15)
             .is_some()
     );
     let same_address = store
@@ -381,7 +391,11 @@ async fn correction_and_tombstone_invalidate_old_training_cut_without_fallback()
         same_address,
         Err(CognitiveStoreError::Conflict(_))
     ));
-    let bad_address = record(MemoryCellKindV1::Semantic, 21, corrected.value);
+    let bad_address = record(
+        MemoryCellKindV1::Semantic,
+        /*effective_at*/ 21,
+        corrected.value,
+    );
     assert!(
         store
             .write_memory_cell(
@@ -397,7 +411,7 @@ async fn correction_and_tombstone_invalidate_old_training_cut_without_fallback()
     );
     assert_eq!(
         store
-            .memory_cell_snapshot(&access, &scope, 102)
+            .memory_cell_snapshot(&access, &scope, /*now_unix_seconds*/ 102)
             .await
             .expect("unchanged failed mutations")
             .owner_cut_digest(),
@@ -409,22 +423,29 @@ async fn correction_and_tombstone_invalidate_old_training_cut_without_fallback()
 async fn owner_principal_scope_entity_and_support_are_rechecked() {
     let (_temp, store, access, scope) = fixture().await;
     let snapshot = store
-        .memory_cell_snapshot(&access, &scope, 100)
+        .memory_cell_snapshot(&access, &scope, /*now_unix_seconds*/ 100)
         .await
         .expect("snapshot");
     let request = request(&snapshot);
     let readout = claim(&snapshot, &request, MemoryOperationV1::Current);
-    let other_agent =
-        CognitiveAccess::workspace_private(agent_id(78), workspace("cell-owner-workspace"));
+    let other_agent = CognitiveAccess::workspace_private(
+        agent_id(/*suffix*/ 78),
+        workspace("cell-owner-workspace"),
+    );
     let other_workspace =
         CognitiveAccess::workspace_private(access.agent_id().clone(), workspace("different"));
     for denied in [&other_agent, &other_workspace] {
         assert!(matches!(
-            store.memory_cell_snapshot(denied, &scope, 100).await,
+            store
+                .memory_cell_snapshot(denied, &scope, /*now_unix_seconds*/ 100)
+                .await,
             Err(CognitiveStoreError::AccessDenied(_))
         ));
         assert!(matches!(
-            admit(&store, denied, &scope, &snapshot, &request, &readout, 100).await,
+            admit(
+                &store, denied, &scope, &snapshot, &request, &readout, /*now*/ 100
+            )
+            .await,
             Err(CognitiveStoreError::AccessDenied(_))
         ));
         assert!(matches!(
@@ -432,7 +453,7 @@ async fn owner_principal_scope_entity_and_support_are_rechecked() {
                 .write_memory_cell(
                     denied,
                     &scope,
-                    &record(MemoryCellKindV1::Event, 30, json!(6)),
+                    &record(MemoryCellKindV1::Event, /*effective_at*/ 30, json!(6)),
                     MemoryCellWriteModeV1::Create
                 )
                 .await,
@@ -449,7 +470,7 @@ async fn owner_principal_scope_entity_and_support_are_rechecked() {
             &snapshot,
             &wrong_scope,
             &readout,
-            100
+            /*now*/ 100
         )
         .await
         .is_err()
@@ -464,7 +485,7 @@ async fn owner_principal_scope_entity_and_support_are_rechecked() {
             &snapshot,
             &wrong_entity,
             &readout,
-            100
+            /*now*/ 100
         )
         .await
         .is_err()
@@ -472,7 +493,7 @@ async fn owner_principal_scope_entity_and_support_are_rechecked() {
     let mut old_source = readout.clone();
     old_source.source_ids = vec![
         snapshot
-            .at(&entity(), MemoryCellKindV1::Event, 15)
+            .at(&entity(), MemoryCellKindV1::Event, /*at*/ 15)
             .expect("history")
             .source_id,
     ];
@@ -484,7 +505,7 @@ async fn owner_principal_scope_entity_and_support_are_rechecked() {
             &snapshot,
             &request,
             &old_source,
-            100
+            /*now*/ 100
         )
         .await
         .is_err()
@@ -499,7 +520,7 @@ async fn owner_principal_scope_entity_and_support_are_rechecked() {
             &snapshot,
             &request,
             &wrong_value,
-            100
+            /*now*/ 100
         )
         .await
         .is_err()
@@ -510,42 +531,52 @@ async fn owner_principal_scope_entity_and_support_are_rechecked() {
 async fn prediction_labels_clock_and_composition_budget_fail_closed() {
     let (_temp, store, access, scope) = fixture().await;
     let snapshot = store
-        .memory_cell_snapshot(&access, &scope, 100)
+        .memory_cell_snapshot(&access, &scope, /*now_unix_seconds*/ 100)
         .await
         .expect("snapshot");
     let mut request = request(&snapshot);
     let apply = claim(&snapshot, &request, MemoryOperationV1::Apply);
     assert!(
-        admit(&store, &access, &scope, &snapshot, &request, &apply, 99)
-            .await
-            .is_err()
+        admit(
+            &store, &access, &scope, &snapshot, &request, &apply, /*now*/ 99
+        )
+        .await
+        .is_err()
     );
     request.max_cells = 2;
     assert!(
-        admit(&store, &access, &scope, &snapshot, &request, &apply, 100)
-            .await
-            .is_err()
+        admit(
+            &store, &access, &scope, &snapshot, &request, &apply, /*now*/ 100
+        )
+        .await
+        .is_err()
     );
     request.max_cells = 3;
     let mut semantic = claim(&snapshot, &request, MemoryOperationV1::Semantic);
     semantic.prediction_kind = MemoryPredictionKindV1::SourceEvidence;
     semantic.cell_digests.clear();
     assert!(
-        admit(&store, &access, &scope, &snapshot, &request, &semantic, 100)
-            .await
-            .is_err()
+        admit(
+            &store, &access, &scope, &snapshot, &request, &semantic, /*now*/ 100
+        )
+        .await
+        .is_err()
     );
     store
         .write_memory_cell(
             &access,
             &scope,
-            &record(MemoryCellKindV1::Event, 200, json!(30)),
+            &record(
+                MemoryCellKindV1::Event,
+                /*effective_at*/ 200,
+                json!(30),
+            ),
             MemoryCellWriteModeV1::Create,
         )
         .await
         .expect("future event");
     let before_effective = store
-        .memory_cell_snapshot(&access, &scope, 100)
+        .memory_cell_snapshot(&access, &scope, /*now_unix_seconds*/ 100)
         .await
         .expect("future not active");
     assert_eq!(
@@ -565,7 +596,7 @@ async fn prediction_labels_clock_and_composition_budget_fail_closed() {
             &before_effective,
             &request,
             &current_readout,
-            201
+            /*now*/ 201
         )
         .await
         .is_err()
