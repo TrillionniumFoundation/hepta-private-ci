@@ -156,6 +156,7 @@ const FINAL_USE_HOST_CONFIG_SCHEMA_VERSION: u32 = 2;
 const FINAL_USE_REVOCATION_DISTRIBUTOR_ID: &str = "matrix-qualification-feed";
 const FINAL_USE_BROKER_WIRE_SCHEMA_VERSION: u32 = MATRIX_FINAL_USE_REQUEST_SCHEMA_VERSION;
 const FINAL_USE_BROKER_MAX_FRAME_BYTES: usize = 128 * 1024;
+const FINAL_USE_REVOCATION_REFRESH_INTERVAL: Duration = Duration::from_secs(60);
 
 #[derive(Clone, Debug)]
 struct QualificationGrantIssue {
@@ -179,10 +180,69 @@ struct QualificationGrantBrokerResponse {
     grant: SignedFinalUseGrant,
 }
 
+struct QualificationRevocationFeed {
+    path: PathBuf,
+    head: FinalUseRevocations,
+}
+
+impl QualificationRevocationFeed {
+    fn signed_update(&self, now: u64) -> Result<SignedFinalUseRevocationUpdate> {
+        let distributor = SigningKey::from_bytes(&[84; 32]);
+        let expires_at = now
+            .checked_add(MAX_REVOCATION_FEED_LIFETIME_MS)
+            .context("qualification revocation feed expiry overflow")?;
+        let update = FinalUseRevocationUpdate::new(
+            FINAL_USE_REVOCATION_DISTRIBUTOR_ID.to_string(),
+            self.head.clone(),
+            now,
+            expires_at,
+        );
+        let signature = distributor
+            .sign(&update.signing_bytes()?)
+            .to_bytes()
+            .to_vec();
+        Ok(SignedFinalUseRevocationUpdate { update, signature })
+    }
+
+    fn refresh(&self, now: u64) -> Result<()> {
+        let signed = self.signed_update(now)?;
+        let bytes = serde_json::to_vec(&signed)?;
+        let parent = self
+            .path
+            .parent()
+            .context("qualification revocation feed has no parent")?;
+        let mut replacement = tempfile::NamedTempFile::new_in(parent)?;
+        replacement
+            .as_file()
+            .set_permissions(std::fs::Permissions::from_mode(0o600))?;
+        replacement.write_all(&bytes)?;
+        replacement.as_file().sync_all()?;
+        // The product reader rejects an in-place mutation of an accepted inode.
+        replacement
+            .persist(&self.path)
+            .map_err(|error| error.error)?;
+        std::fs::File::open(parent)?.sync_all()?;
+        Ok(())
+    }
+}
+
+fn refresh_qualification_revocation_feeds(
+    feeds: &Mutex<Vec<QualificationRevocationFeed>>,
+) -> Result<()> {
+    let feeds = feeds
+        .lock()
+        .map_err(|_| anyhow::anyhow!("qualification revocation feed lock poisoned"))?;
+    for feed in feeds.iter() {
+        feed.refresh(now_ms()?)?;
+    }
+    Ok(())
+}
+
 struct QualificationFinalUseBroker {
     socket: PathBuf,
     verifying_key: [u8; 32],
     issued: Arc<Mutex<Vec<QualificationGrantIssue>>>,
+    revocation_feeds: Arc<Mutex<Vec<QualificationRevocationFeed>>>,
     shutdown: Option<oneshot::Sender<()>>,
     task: JoinHandle<Result<()>>,
 }
@@ -206,13 +266,20 @@ impl QualificationFinalUseBroker {
         let verifying_key = signer.verifying_key().to_bytes();
         let issued = Arc::new(Mutex::new(Vec::new()));
         let issued_task = Arc::clone(&issued);
+        let revocation_feeds = Arc::new(Mutex::new(Vec::new()));
+        let revocation_feeds_task = Arc::clone(&revocation_feeds);
         let sequence = Arc::new(AtomicU64::new(0));
         let sequence_task = Arc::clone(&sequence);
         let (shutdown_tx, mut shutdown_rx) = oneshot::channel();
         let task = tokio::spawn(async move {
+            let mut refresh = tokio::time::interval(FINAL_USE_REVOCATION_REFRESH_INTERVAL);
+            refresh.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
             loop {
                 tokio::select! {
                     _ = &mut shutdown_rx => return Ok(()),
+                    _ = refresh.tick() => {
+                        refresh_qualification_revocation_feeds(&revocation_feeds_task)?;
+                    }
                     accepted = listener.accept() => {
                         let (stream, _) = accepted?;
                         handle_final_use_broker_connection(
@@ -230,6 +297,7 @@ impl QualificationFinalUseBroker {
             socket,
             verifying_key,
             issued,
+            revocation_feeds,
             shutdown: Some(shutdown_tx),
             task,
         })
@@ -255,28 +323,26 @@ impl QualificationFinalUseBroker {
                 "request_timeout_ms": 5_000_u64,
             }),
         )?;
-        let now = now_ms()?;
-        let update = FinalUseRevocationUpdate::new(
-            FINAL_USE_REVOCATION_DISTRIBUTOR_ID.to_string(),
-            FinalUseRevocations {
+        let feed = QualificationRevocationFeed {
+            path: layout
+                .matrix_secrets_root()
+                .join("final-use-revocations.json"),
+            head: FinalUseRevocations {
                 authority_epoch: FINAL_USE_AUTHORITY_EPOCH,
                 revision: FINAL_USE_REVOCATION_REVISION,
                 revoked_grant_ids: BTreeSet::new(),
             },
-            now,
-            now + MAX_REVOCATION_FEED_LIFETIME_MS,
-        );
-        let signature = distributor
-            .sign(&update.signing_bytes()?)
-            .to_bytes()
-            .to_vec();
-        write_private_json(
-            &layout
-                .matrix_secrets_root()
-                .join("final-use-revocations.json"),
-            &SignedFinalUseRevocationUpdate { update, signature },
-        )?;
+        };
+        write_private_json(&feed.path, &feed.signed_update(now_ms()?)?)?;
+        self.revocation_feeds
+            .lock()
+            .map_err(|_| anyhow::anyhow!("qualification revocation feed lock poisoned"))?
+            .push(feed);
         Ok(())
+    }
+
+    fn refresh_revocations(&self) -> Result<()> {
+        refresh_qualification_revocation_feeds(&self.revocation_feeds)
     }
 
     fn issues_for(&self, stable_txn_id: &str) -> Result<Vec<QualificationGrantIssue>> {
@@ -678,6 +744,7 @@ async fn run_real_synapse_qualification_inner(
         &environment.matrixd_sha256,
     )?;
     eprintln!("R4_STAGE paired_release_install:done");
+    final_use_broker.refresh_revocations()?;
     eprintln!("R4_STAGE agent_pair_start:start");
     let agent_a_generation = fleet.start(&agent_a)?;
     let agent_b_generation = fleet.start(&agent_b)?;
@@ -4959,6 +5026,88 @@ fn percent_encode_path_segment(value: &str) -> String {
         }
     }
     encoded
+}
+
+#[test]
+fn qualification_revocation_refresh_rotates_inode_and_preserves_authenticated_head() -> Result<()> {
+    use codex_hepta_contracts::FinalUseControlError;
+    use codex_hepta_contracts::FinalUseRevocationFeedVerifier;
+
+    let root = tempfile::tempdir()?;
+    let root_path = root.path().canonicalize()?;
+    let feed = QualificationRevocationFeed {
+        path: root_path.join("final-use-revocations.json"),
+        head: FinalUseRevocations {
+            authority_epoch: FINAL_USE_AUTHORITY_EPOCH,
+            revision: FINAL_USE_REVOCATION_REVISION,
+            revoked_grant_ids: BTreeSet::from(["previously-revoked-grant".to_string()]),
+        },
+    };
+    let issued_at = 1_000_u64;
+    let original = feed.signed_update(issued_at)?;
+    write_private_json(&feed.path, &original)?;
+    let mut original_file = std::fs::File::open(&feed.path)?;
+    let original_metadata = original_file.metadata()?;
+    let original_bytes = std::fs::read(&feed.path)?;
+    let distributor = SigningKey::from_bytes(&[84; 32]);
+    let verifier = FinalUseRevocationFeedVerifier::new(
+        FINAL_USE_REVOCATION_DISTRIBUTOR_ID.to_string(),
+        distributor.verifying_key().to_bytes(),
+    )?;
+    let signer = SigningKey::from_bytes(&[83; 32]);
+    let (authority, _) = verifier.open_authority_from_feed(
+        &root_path.join("authority"),
+        FINAL_USE_SIGNER_ID.to_string(),
+        signer.verifying_key().to_bytes(),
+        &original,
+        issued_at,
+    )?;
+    let refresh_at = original.update.expires_at_unix_ms;
+    assert!(matches!(
+        verifier.refresh_authority_from_feed(&authority, &original, refresh_at),
+        Err(FinalUseControlError::RevocationFeedStale)
+    ));
+
+    feed.refresh(refresh_at)?;
+    let renewed_metadata = std::fs::symlink_metadata(&feed.path)?;
+    assert_ne!(original_metadata.ino(), renewed_metadata.ino());
+    assert_eq!(original_metadata.dev(), renewed_metadata.dev());
+    assert_eq!(renewed_metadata.mode() & 0o777, 0o600);
+    assert_eq!(renewed_metadata.nlink(), 1);
+    assert_eq!(renewed_metadata.uid(), original_metadata.uid());
+    let mut retained_original_bytes = Vec::new();
+    original_file.read_to_end(&mut retained_original_bytes)?;
+    assert_eq!(retained_original_bytes, original_bytes);
+    let renewed_bytes = std::fs::read(&feed.path)?;
+    let renewed: SignedFinalUseRevocationUpdate = serde_json::from_slice(&renewed_bytes)?;
+    assert_eq!(renewed.update.head, original.update.head);
+    assert_eq!(
+        renewed.update.distributor_id,
+        original.update.distributor_id
+    );
+    assert_eq!(renewed.update.issued_at_unix_ms, refresh_at);
+    assert_eq!(
+        renewed.update.expires_at_unix_ms - renewed.update.issued_at_unix_ms,
+        MAX_REVOCATION_FEED_LIFETIME_MS,
+    );
+    let receipt = verifier.refresh_authority_from_feed(&authority, &renewed, refresh_at)?;
+    assert_eq!(receipt.authority_epoch(), FINAL_USE_AUTHORITY_EPOCH);
+    assert_eq!(receipt.revision(), FINAL_USE_REVOCATION_REVISION);
+    assert_eq!(authority.revocation_head()?, original.update.head);
+    let mut invalid_signature = renewed;
+    invalid_signature.signature[0] ^= 1;
+    assert!(matches!(
+        verifier.refresh_authority_from_feed(&authority, &invalid_signature, refresh_at),
+        Err(FinalUseControlError::InvalidSignature)
+    ));
+    assert_eq!(authority.revocation_head()?, original.update.head);
+    assert!(feed.refresh(u64::MAX).is_err());
+    assert_eq!(std::fs::read(&feed.path)?, renewed_bytes);
+    assert_eq!(
+        std::fs::symlink_metadata(&feed.path)?.ino(),
+        renewed_metadata.ino()
+    );
+    Ok(())
 }
 
 #[test]
