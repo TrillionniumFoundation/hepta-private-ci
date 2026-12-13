@@ -1,16 +1,24 @@
 # Reviewed ordinary Rust history
 
-This directory records preservation of four ordinary research branches over main.
-The merge keeps nine original commits with their real parent edges, all 262
-reviewed path/blob versions in Git history, and 257 exact terminal files in the
-five original qualification directories.
+These two indexes record ten ordinary research histories: 25 original commits
+with their actual parent edges and all 639 reviewed path/blob versions.
+SOURCE_RETENTION.json covers the first four histories. RESEARCH_SOURCE_RETENTION.json
+covers the next six histories and records their distinct storage decisions.
 
-SOURCE_RETENTION.json identifies every source object and the review boundaries.
-The original research programs were reviewed as historical material. They were
-not executed by this integration, and their old results are not current Rust
-runtime qualification. Missing external inputs, original failures and the
-Q147 publication metadata mismatch remain documented in the index.
+Nine original qualification directories retain 559 exact terminal files at HEAD.
+The complete TRAIN64 charge-ablation and CE dual-certificate directories remain
+in their pinned original commits, with every path, mode, blob and digest indexed.
+Those two directories are not restored to the HEAD filesystem. Their original
+large evidence files remain intact in Git history; the file-size policy and
+allowlist are unchanged.
 
-The composition leaves existing main source, workflows and dependency locks
-unchanged. It does not modify any HIA branch. Normal repository checks and
-protected main integration still apply.
+These programs were reviewed as historical material and were not executed by
+this integration. Recorded scientific outcomes, negative results, old failures,
+external dependency gaps, and manifest discrepancies remain documented. None of
+this archive preservation grants product eligibility or current runtime success.
+
+Active Rust source, workflows and dependency locks remain unchanged. Seven
+individually reviewed technical tokens are added to the existing spelling
+dictionary, as documented in RESEARCH_SOURCE_RETENTION.json. The complete
+spelling command still checks all original paths. HIA branches are preserved.
+Normal repository checks and protected main integration apply.

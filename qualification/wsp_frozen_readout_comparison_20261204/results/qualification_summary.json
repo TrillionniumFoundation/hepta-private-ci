@@ -1,0 +1,73 @@
+{
+  "encoder_calls": 0,
+  "finite_precision_scope": "cached float64 affine readouts; no new encoder, F32/GPU forward or native admission qualification",
+  "formal_global_optimum_gap_claimed": false,
+  "fresh_blind_claimed": false,
+  "schema": "frozen_readout_evidence_summary_v1",
+  "source_data_scope": "existing frozen public MHEALTH features only; no private trading data",
+  "v1_counts": {
+    "ce_candidates": 207,
+    "eigh": 69,
+    "encoder_backward": 0,
+    "encoder_calls": 0,
+    "lda_candidates": 207,
+    "optimizer_function_gradient_evaluations": 32608,
+    "optimizer_iterations": 30854,
+    "original_validation_affine_applications": 69,
+    "raw_coordinate_equivalence_pairs": 414,
+    "ridge_candidates": 207,
+    "svd": 69,
+    "train_metric_affine_applications": 621,
+    "validation_affine_applications": 621
+  },
+  "v1_fit_wall_seconds": 11.968188010971062,
+  "v1_maximum_original_ridge_errors": {
+    "bias": 3.083349736319707e-15,
+    "validation_score": 4.960812801028403e-15,
+    "weight": 2.173261570703744e-14
+  },
+  "v1_method_seconds": {
+    "ce": 10.464517321030144,
+    "lda": 0.052426168869715184,
+    "metrics": 0.23405332659604028,
+    "mse_objective_audits": 0.09719739516731352,
+    "ridge": 0.23371471551945433,
+    "selection": 0.0006578928441740572,
+    "serialization": 0.33984248829074204,
+    "verification_io": 0.2877666929271072
+  },
+  "v1_runtime": {
+    "blas_threads_requested": 1,
+    "numpy": "2.3.5",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "scipy": "1.16.3"
+  },
+  "v1_test_wall_seconds": 0.31212743202922866,
+  "v2_counts": {
+    "additional_optimizer_iterations": 40719,
+    "additional_optimizer_reported_function_evaluations": 43466,
+    "callback_extra_evaluations": 0,
+    "candidates_attempted": 207,
+    "encoder_backward": 0,
+    "encoder_calls": 0,
+    "fallback_to_v1": 0,
+    "objective_closure_calls": 43466,
+    "recorded_accepted_iterations": 40719,
+    "train_affine_applications": 207,
+    "validation_affine_applications": 207
+  },
+  "v2_fit_wall_seconds": 16.136722982046194,
+  "v2_method_seconds": {
+    "ce_continuation_and_checks": 15.201499684655573,
+    "input_verification_io": 0.2327449264121242,
+    "metric_and_selection": 0.09148572041885927,
+    "serialization": 0.2500605231616646
+  },
+  "v2_runtime": {
+    "numpy": "2.3.5",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "scipy": "1.16.3"
+  },
+  "v2_test_wall_seconds": 0.3760262089781463
+}

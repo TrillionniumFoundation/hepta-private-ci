@@ -1,0 +1,185 @@
+{
+  "arms": [
+    "price_fixed_resting",
+    "price_fixed_legacy",
+    "price_adaptive_resting",
+    "price_adaptive_legacy",
+    "phase_fixed_resting",
+    "phase_fixed_legacy",
+    "phase_adaptive_resting",
+    "phase_adaptive_legacy",
+    "gru",
+    "transformer",
+    "cfc_t01",
+    "cfc_t1"
+  ],
+  "ce_optimizer_options": {
+    "ftol": 1e-12,
+    "gtol": 1e-06,
+    "maxcor": 10,
+    "maxfun": 500,
+    "maxiter": 200,
+    "maxls": 20
+  },
+  "class_count": 12,
+  "distinct_representations": 69,
+  "encoder_backward_authorized": 0,
+  "encoder_calls_authorized": 0,
+  "executed_sources": {
+    "evaluate_readouts.py": "de0e3e4cd2d75e98f5a78440ce37dae4ee472ea61bb489c5f8843b18d185d7b1",
+    "fit_readouts.py": "c7c545d0e1aca6532a48fb2220fa8798cd088cda8f80afa1d1e4d45460a1e97c",
+    "prepare_inputs.py": "5cb0d91a6930e049bb9f575f5dbb63bbaba1501ce1c0196ae79e0533a2bc5518",
+    "readout_common.py": "5b49c0520cc19c4a7f8879680308024eca2b842b2e6714dc9e4ed6bb5fa64741"
+  },
+  "fit_rows": 1845,
+  "fit_supervisor_seconds": 660,
+  "fit_wall_cap_seconds": 600,
+  "fresh_blind_claimed": false,
+  "historical_identity_digests": {
+    "final_source_manifest": "7aa34b3c9df993e1101fe4f7557f461fce431de7f97b0b4812720fbe6b2684f1",
+    "fixed_input_bank": "c90c2b2e82d4092e24ba726b0bdf10ad0aa5fbfa6248fadefd9e789616862747",
+    "original_source_manifest": "134f357964de6ba007727106e26d04f8b70c749fa79f1d24fdacc1901192ff77"
+  },
+  "identity": "wsp-frozen-readout-three-method-20261204-v1",
+  "independent_prior_audit": {
+    "class_mismatches": 0,
+    "job_id": "1a2401544ba-e37d-86db",
+    "logical_endpoints": 144,
+    "maximum_metric_error": 0,
+    "maximum_primary_cold_score_difference": 1.975197783110616e-12,
+    "physical_arrays_verified": 1108,
+    "result_sha256": "5f66e39e8aa7f3faf6e38b3dbce193f7eeeee49e04e35f1b5a5a2d21da070eef",
+    "source_sha256": "c8a943427341af2459f9970472268587ebda1af00ac5b1c09ee894346d30531c"
+  },
+  "inputs": {
+    "collection": {
+      "bytes": 44191,
+      "path": "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-complete-results-20261204-v1/COLLECTION.json",
+      "sha256": "bfbf4e99545a65346fccc4fa406b35cc87abeea442b1a969a5fbbbc0c0c93872"
+    },
+    "primary_result": {
+      "bytes": 2786739,
+      "path": "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/result.json",
+      "sha256": "21fa0a6b7aafc4e742a2e8b7cacdf622ec4aac883d4cd3ba705da540265c4929"
+    },
+    "training_65003_metadata": {
+      "bytes": 520047,
+      "path": "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65003_v1/worker/metadata.json",
+      "sha256": "90e549b0026c328f5b3cedc0a4ed4c4b582dc04bc86faab363e879b9a5c56ad7"
+    },
+    "training_65003_result": {
+      "bytes": 1966902,
+      "path": "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65003_v1/worker/result.json",
+      "sha256": "499448b1d0135762eb42cacade3bbd96e60e4c56fd3e069e15dcb6c6d1600ff4"
+    },
+    "training_65017_metadata": {
+      "bytes": 520047,
+      "path": "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65017_v1/worker/metadata.json",
+      "sha256": "996e6dd3806772a1771e5ab5c540822df1a7b9770e42a68ba397a8c960fac253"
+    },
+    "training_65017_result": {
+      "bytes": 1966891,
+      "path": "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65017_v1/worker/result.json",
+      "sha256": "a13fb8a6721f41946635be69615daeff6e8567908851254dd77d511ac8791aa7"
+    },
+    "training_65029_metadata": {
+      "bytes": 520047,
+      "path": "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65029_v1/worker/metadata.json",
+      "sha256": "2a80fc726468aef6ac61d16a3d312984e52265019510ff9ea9a471da0f9751cb"
+    },
+    "training_65029_result": {
+      "bytes": 1966895,
+      "path": "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65029_v1/worker/result.json",
+      "sha256": "319fb077adf1758c66e98702bb5e13521e5c8543d81a8cf0f3c3bc15fd581350"
+    }
+  },
+  "lambda_base": "0.001 * dimension / 108",
+  "lambda_multipliers": [
+    0.1,
+    1.0,
+    10.0
+  ],
+  "lda_alphas": [
+    0.01,
+    0.1,
+    1.0
+  ],
+  "logical_representations": 72,
+  "modes": [
+    "native",
+    "projected32"
+  ],
+  "narrative_sha256": "7793db6d1e91f2060f233d0f9452844cd7ecca4c38dbedc94ba10895478ae1e1",
+  "original_source_contracts": [
+    {
+      "path": "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/candidate_v1/comparison_readout_v1.py",
+      "sha256": "942855c1009df3d5c0fbd4c11e9ca1d25db6b9b360f6d142722bf9931a42c6a5"
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/candidate_v1/comparison_contract_v1.py",
+      "sha256": "939d0934bf7528dd343aefee6e1e91c5f7f840e17973881126dc2e5b48a3b0f0"
+    }
+  ],
+  "remote_root": "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1",
+  "resource": {
+    "cloud_allocations": 0,
+    "cpu_quota_percent": 100,
+    "cpu_threads": 1,
+    "executable": "/usr/bin/python3",
+    "host": "rog",
+    "memory_max_bytes": 2147483648,
+    "nice": 19,
+    "rationale": "existing small frozen-feature CPU fit is cheaper than moving caches or allocating GPU",
+    "synthetic_timing": {
+      "ce": [
+        {
+          "lambda": 0.0001,
+          "nfev": 29,
+          "nit": 27,
+          "seconds": 0.019759539980441332,
+          "status": 0
+        },
+        {
+          "lambda": 0.001,
+          "nfev": 31,
+          "nit": 29,
+          "seconds": 0.012969994975719601,
+          "status": 0
+        },
+        {
+          "lambda": 0.01,
+          "nfev": 31,
+          "nit": 28,
+          "seconds": 0.012800186988897622,
+          "status": 0
+        }
+      ],
+      "estimated_69_distinct_seconds": 3.9530360075295903,
+      "no_research_data_read": true,
+      "numpy": "2.3.5",
+      "schema": "synthetic_timing_only_v1",
+      "scipy": "1.16.3",
+      "times": {
+        "svd": 0.008982880972325802,
+        "three_lda": 0.0027777740033343434
+      }
+    },
+    "synthetic_timing_job": "1a2401c430f-e37d-874b"
+  },
+  "schema": "frozen_readout_same_information_ablation_prereg_v1",
+  "seeds": [
+    65003,
+    65017,
+    65029
+  ],
+  "selection": [
+    "higher_validation_correct_count",
+    "higher_macro_f1",
+    "smaller_raw_weight_frobenius_norm",
+    "earlier_menu_index"
+  ],
+  "test_rows": 550,
+  "test_supervisor_seconds": 150,
+  "test_wall_cap_seconds": 120,
+  "validation_rows": 275
+}
