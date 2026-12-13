@@ -8,7 +8,7 @@ MODES=('hx','leak','poly','hx_delta','leak_delta','dpcm')
 
 
 def settings(x,mode,bits,k):
-    kind=mode.split('_')[0]
+    kind=mode.removesuffix('_delta')
     diff=k*np.diff(x,axis=1)
     z=diff*DT if kind=='dpcm' else flow(diff,kind,GAIN)[0]
     signal=z-np.pad(z[:,:-1],((0,0),(1,0),(0,0))) if mode.endswith('_delta') else z
@@ -23,7 +23,7 @@ def settings(x,mode,bits,k):
 
 
 def init(x,mode):
-    kind=mode.split('_')[0]
+    kind=mode.removesuffix('_delta')
     state=np.zeros_like(x)
     h=terms(state,kind,GAIN)[1] if kind!='dpcm' else 0.
     return state,h
@@ -32,7 +32,7 @@ def init(x,mode):
 def predict(s,h,mode):
     if mode=='dpcm':
         return 0.,0.
-    K,r,*_=terms(s,mode.split('_')[0],GAIN)
+    K,r,*_=terms(s,mode.removesuffix('_delta'),GAIN)
     return s+DT*(-K*s-r+h),h+DT*EPS*(r-h)
 
 
