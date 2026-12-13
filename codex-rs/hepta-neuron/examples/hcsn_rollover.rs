@@ -17,6 +17,7 @@ use codex_hepta_neuron::canonical_shared_encoder_input_digest_v1;
 use codex_hepta_neuron::hcsn_rollover::RolloverEncoder;
 use codex_hepta_neuron::hcsn_rollover::RolloverHead;
 use codex_hepta_neuron::hcsn_rollover::Window;
+use codex_hepta_neuron::hcsn_rollover::memory::Reset;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
@@ -43,7 +44,12 @@ fn main() -> Result<(), Box<dyn Error>> {
     if let [mode, table] = args.as_slice()
         && mode == "--memory"
     {
-        return memory(table);
+        return memory(table, Reset::Proportional);
+    }
+    if let [mode, table] = args.as_slice()
+        && mode == "--fast-memory"
+    {
+        return memory(table, Reset::Observer);
     }
     if args == ["--relay"] {
         return relay();
@@ -163,7 +169,7 @@ fn relay() -> Result<(), Box<dyn Error>> {
     std::io::stdout().lock().write_all(&out)?;
     Ok(())
 }
-fn memory(table: &str) -> Result<(), Box<dyn Error>> {
+fn memory(table: &str, policy: Reset) -> Result<(), Box<dyn Error>> {
     use codex_hepta_neuron::hcsn_rollover::memory::Calibration;
     use codex_hepta_neuron::hcsn_rollover::memory::receive;
     let model = Calibration::load(&std::fs::read(table)?)?;
@@ -176,7 +182,7 @@ fn memory(table: &str) -> Result<(), Box<dyn Error>> {
     }
     let mut output = Vec::new();
     for row in buf.chunks_exact(9) {
-        slot.replace(f64::from_le_bytes(row[..8].try_into()?))?;
+        slot.replace_with(f64::from_le_bytes(row[..8].try_into()?), policy)?;
         let pair = slot.read(usize::from(row[8]))?;
         let pulse = receive(pair)?;
         for x in [

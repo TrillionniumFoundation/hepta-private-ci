@@ -137,18 +137,69 @@ impl Calibration {
     }
 }
 
+/// The two reset laws use identical slot dynamics and table. Observer uses
+/// a one-tick pre-read, followed by 120 controls from successive fast states.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Reset {
+    Proportional,
+    Observer,
+}
+
+fn cap(x: f64, level: f64, shoulder: f64) -> f64 {
+    if x.abs() <= level - shoulder {
+        return x;
+    }
+    let gap = (level + shoulder - x.abs()).max(0.0);
+    (level - gap * gap / (4.0 * shoulder)).copysign(x)
+}
+
 impl Slot<'_> {
+    fn erase(&self, policy: Reset) -> Result<State, Error> {
+        let mut z = self.state;
+        if policy == Reset::Proportional {
+            for _ in 0..CLEAR_STEPS {
+                z = self.table.step(z, -0.94 * z.s)?;
+            }
+            return Ok(z);
+        }
+        let rest = self.table.channels(0.0)?.risk;
+        let mut last = z.s;
+        let mut cmd = 0.0;
+        z = self.table.step(z, cmd)?;
+        for i in 0..120 {
+            let prev = self.table.channels((last + z.s) * 0.5)?;
+            // No feedback from z.h. Estimate h from the last transition.
+            let slow = prev.risk + (1.0 - B) * ((z.s - last) / 0.45 + prev.cost - cmd);
+            let target = match i {
+                0..6 => (1.0 - 1.0 / f64::from(6 - i)) * z.s,
+                119 => 0.0,
+                _ => cap(20.0 * (slow - rest - 0.01 * z.s), 0.2, 0.02),
+            };
+            let next = self.table.channels((z.s + target) * 0.5)?;
+            cmd = cap(
+                (target - z.s) / 0.45 + next.cost + (next.risk - slow) / (1.0 + B),
+                0.528,
+                0.008,
+            );
+            last = z.s;
+            z = self.table.step(z, cmd)?;
+        }
+        Ok(z)
+    }
+
     /// Drive for 700 physical updates, apply one new drive and allow another
     /// 102 updates before returning. Reject undecided writes before advancing.
     /// On failure the previous state is retained.
     pub fn replace(&mut self, drive: f64) -> Result<(), Error> {
+        self.replace_with(drive, Reset::Proportional)
+    }
+
+    /// Apply the selected reset law to the current physical state.
+    pub fn replace_with(&mut self, drive: f64, policy: Reset) -> Result<(), Error> {
         if !(-0.52..=-0.48).contains(&drive) && !(-5e-7..=5e-7).contains(&drive) {
             return Err(Error::Input);
         }
-        let mut z = self.state;
-        for _ in 0..CLEAR_STEPS {
-            z = self.table.step(z, -0.94 * z.s)?;
-        }
+        let mut z = self.erase(policy)?;
         z = self.table.step(z, drive)?;
         for _ in 1..103 {
             z = self.table.step(z, 0.0)?;

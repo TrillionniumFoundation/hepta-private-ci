@@ -19,7 +19,7 @@ HERE=Path(__file__).resolve().parent
 ROW=np.dtype([("u","<f8"), ("lag","u1")])
 
 
-def reference(folder):
+def reference(folder,fast):
     # Same evaluation helpers as the training source, compiled separately from Rust.
     src=SOURCE.read_text()
     body=src[:src.index("template<bool REV>")]
@@ -31,7 +31,7 @@ def reference(folder):
 using std::min;
 using std::fabs;
 """ + body + r"""
-int main(){
+int main(int argc, char **){
     double tab[4096*8],drive;
     unsigned char lag;
     if(fread(tab,8,4096*8,stdin)!=4096*8)return 1;
@@ -43,7 +43,24 @@ int main(){
     };
     while(fread(&drive,8,1,stdin)==1){
         if(fread(&lag,1,1,stdin)!=1)return 2;
-        for(int i=0;i<700;i++)step(-.94*s);
+        if(argc==1){
+            for(int i=0;i<700;i++)step(-.94*s);
+        }else{
+            const double h0=model(0,tab).r;
+            auto cap=[](double x,double bound,double shoulder){
+                if(std::abs(x)<=bound-shoulder)return x;
+                const double over=std::max(0.,bound+shoulder-std::abs(x));
+                return std::copysign(bound-over*over/(4*shoulder),x);
+            };
+            // Independent control using direct slow sensing instead of reconstruction.
+            step(0.);
+            for(int i=0;i<120;i++){
+                double target=i<6?(1-1./(6-i))*s:
+                              i==119?0.:cap(20*(h-h0-.01*s),.2,.02);
+                auto z=model((s+target)/2,tab);
+                step(cap((target-s)/.45+z.c+(z.r-h)/(1+.0135/2),.528,.008));
+            }
+        }
         step(drive);
         for(int i=1;i<103;i++)step(0.);
         double first=std::expm1(s);
@@ -56,7 +73,7 @@ int main(){
     exe=folder/"check"
     subprocess.run(["g++","-x","c++","-std=c++17","-O3","-ffp-contract=off",
                     "-fno-fast-math","-o",str(exe),"-"],input=code.encode(),check=True)
-    return [str(exe)]
+    return [str(exe)]+(["fast"] if fast else [])
 
 
 def result(args,data,n):
@@ -66,11 +83,11 @@ def result(args,data,n):
     return a
 
 
-def exercise(root,exe,work):
+def exercise(root,exe,work,fast):
     buf=TABLE.astype("<f8").tobytes()
     path=work/"table"
-    args=[exe,"--memory",str(path)]
-    ref=reference(work)
+    args=[exe,"--fast-memory" if fast else "--memory",str(path)]
+    ref=reference(work,fast)
     # Invalid calibration, malformed rows, bad writes and unsupported timing.
     valid=np.array([(0.,34)],dtype=ROW).tobytes()
     def reject(data):
@@ -104,7 +121,7 @@ def exercise(root,exe,work):
         cpp=result(ref,buf+stream,2)
         assert out.shape==(len(u),5) and cpp.shape==(len(u),2)
         err=float(abs(cpp-out[:,:2]).max())
-        assert err<2e-11
+        assert err<(1e-8 if fast else 2e-11)
         p,(dy,dz)=transfer(*out[:,:2].T,1.)
         np.testing.assert_allclose(out[:,2:],np.column_stack((p,dy,dz)),rtol=2e-12,atol=1e-25)
         old=u<-.48
@@ -112,7 +129,7 @@ def exercise(root,exe,work):
         assert (abs(u[~old])<5e-7).all() and (abs(u[old]+.5)<.02).all()
         changes=np.bincount(2*old[:-1].astype(int)+old[1:],minlength=4)
         report={"transitions_00_01_10_11":changes.tolist(),"max_quote_difference":err,
-                "steps":int(len(u)*803+rows["lag"].sum()),"tasks":{}}
+                "steps":int(len(u)*(224 if fast else 803)+rows["lag"].sum()),"tasks":{}}
         offset=0
         for name,target,label,(n,d) in tasks:
             seen=u[offset:offset+n*d].reshape(n,d).argmin(1)
@@ -126,14 +143,16 @@ def exercise(root,exe,work):
 
 
 if __name__=="__main__":
+    fast="--fast" in sys.argv
     with tempfile.TemporaryDirectory() as temp:
-        data=exercise(Path(sys.argv[1]),str(Path(sys.argv[2]).resolve()),Path(temp))
-    report=Path(__file__).with_suffix(".json")
+        data=exercise(Path(sys.argv[1]),str(Path(sys.argv[2]).resolve()),Path(temp),fast)
+    report=HERE/("fast.json" if fast else "memory.json")
+    tol=1e-8 if fast else 2e-11
     if "--write" in sys.argv:
         report.write_text(json.dumps(data,indent=2)+"\n")
     expected=json.loads(report.read_text())
     for item,record in zip(data["stages"],expected["stages"],strict=True):
-        assert item.pop("max_quote_difference")<2e-11
-        assert record.pop("max_quote_difference")<2e-11
+        assert item.pop("max_quote_difference")<tol
+        assert record.pop("max_quote_difference")<tol
     assert data==expected
     print("Verified two reusable native slots.",data)
