@@ -153,6 +153,15 @@ impl AgentdIntelligenceLearningHostV1 {
         Ok(self.outbox.lock().map_err(|_| Error::Poisoned)?.backlog())
     }
 
+    #[cfg(test)]
+    pub(crate) fn outbox_bytes_for_test(&self) -> Result<Vec<u8>, Error> {
+        Ok(self
+            .outbox
+            .lock()
+            .map_err(|_| Error::Poisoned)?
+            .bytes_for_test()?)
+    }
+
     pub fn append_decision(
         &self,
         request: AgentdIntelligenceDecisionAppendV1,

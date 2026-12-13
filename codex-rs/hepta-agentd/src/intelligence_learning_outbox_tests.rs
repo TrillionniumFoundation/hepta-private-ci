@@ -69,9 +69,9 @@ fn prepared_intent_survives_reopen_and_exact_retry_is_idempotent() -> TestResult
     assert_eq!(prepared.revision, 1);
     assert_eq!(prepared.state, IntelligenceLearningOutboxStateV1::Prepared);
     assert_eq!(owner.backlog(), 1);
-    let prepared_bytes = std::fs::read(&path)?;
+    let prepared_bytes = owner.bytes_for_test()?;
     assert_eq!(owner.prepare(request.clone())?, prepared);
-    assert_eq!(std::fs::read(&path)?, prepared_bytes);
+    assert_eq!(owner.bytes_for_test()?, prepared_bytes);
     drop(owner);
     let mut reopened = open(&path)?;
     assert_eq!(reopened.backlog(), 1);
@@ -117,14 +117,14 @@ fn old_v1_indeterminate_is_read_without_inventing_commit_or_rewriting_bytes() ->
         Some(unknown.clone())
     );
     assert_eq!(owner.backlog(), 1);
-    assert_eq!(std::fs::read(&path)?, bytes);
+    assert_eq!(owner.bytes_for_test()?, bytes);
     let ack = owner.transition(
         &prepared.intent.intent_id,
         unknown.revision,
         IntelligenceLearningOutboxStateV1::Acknowledged,
         Digest32::of_bytes(b"verified-chain"),
     )?;
-    let updated = std::fs::read(&path)?;
+    let updated = owner.bytes_for_test()?;
     assert_eq!(&updated[..bytes.len()], bytes);
     let row: JournalRowV1 = serde_json::from_slice(&updated[bytes.len()..updated.len() - 1])?;
     assert_eq!(row.schema_version, OUTBOX_SCHEMA_VERSION);
@@ -146,7 +146,7 @@ fn known_commit_storage_state_is_monotonic_and_digest_pinned() -> TestResult {
         IntelligenceLearningOutboxStateV1::CommittedUnacknowledged,
         chain,
     )?;
-    let before = std::fs::read(&path)?;
+    let before = owner.bytes_for_test()?;
     for state in [
         IntelligenceLearningOutboxStateV1::Indeterminate,
         IntelligenceLearningOutboxStateV1::Rejected,
@@ -166,7 +166,7 @@ fn known_commit_storage_state_is_monotonic_and_digest_pinned() -> TestResult {
         ),
         Err(IntelligenceLearningOutboxError::InvalidTransition)
     ));
-    assert_eq!(std::fs::read(&path)?, before);
+    assert_eq!(owner.bytes_for_test()?, before);
     assert_eq!(owner.record(&known.intent.intent_id), Some(known.clone()));
     drop(owner);
     let mut reopened = open(&path)?;
@@ -277,7 +277,7 @@ fn semantic_drift_for_same_intent_is_rejected() -> TestResult {
     let mut owner = open(&path)?;
     let original = intent()?;
     let prepared = owner.prepare(original.clone())?;
-    let before = std::fs::read(&path)?;
+    let before = owner.bytes_for_test()?;
     let mut drifted = original;
     drifted.payload = b"different ordinary payload".to_vec();
     drifted.payload_digest = Digest32::of_bytes(&drifted.payload);
@@ -285,7 +285,7 @@ fn semantic_drift_for_same_intent_is_rejected() -> TestResult {
         owner.prepare(drifted),
         Err(IntelligenceLearningOutboxError::Conflict)
     ));
-    assert_eq!(std::fs::read(&path)?, before);
+    assert_eq!(owner.bytes_for_test()?, before);
     assert_eq!(owner.record(&prepared.intent.intent_id), Some(prepared));
     Ok(())
 }
@@ -314,7 +314,7 @@ fn indeterminate_append_reconciles_only_to_an_explicit_terminal_state() -> TestR
         acknowledged.state,
         IntelligenceLearningOutboxStateV1::Acknowledged
     );
-    let before = std::fs::read(&path)?;
+    let before = owner.bytes_for_test()?;
     assert!(matches!(
         owner.transition(
             &value.intent_id,
@@ -324,7 +324,7 @@ fn indeterminate_append_reconciles_only_to_an_explicit_terminal_state() -> TestR
         ),
         Err(IntelligenceLearningOutboxError::InvalidTransition),
     ));
-    assert_eq!(std::fs::read(&path)?, before);
+    assert_eq!(owner.bytes_for_test()?, before);
     assert_eq!(owner.record(&value.intent_id), Some(acknowledged));
     Ok(())
 }
@@ -335,12 +335,12 @@ fn policy_v3_rows_preserve_original_v2_bytes_and_reopen_with_provenance() -> Tes
     let path = root.path().join("outbox");
     let mut owner = open(&path)?;
     owner.prepare(intent()?)?;
-    let original_v2 = std::fs::read(&path)?;
+    let original_v2 = owner.bytes_for_test()?;
     let mut policy = intent()?;
     policy.intent_id = StableId::new("policy-storage-intent")?;
     policy.kind = IntelligenceLearningIntentKindV1::PolicyDecision;
     let original_policy = owner.prepare(policy.clone())?;
-    let combined = std::fs::read(&path)?;
+    let combined = owner.bytes_for_test()?;
     assert!(combined.starts_with(&original_v2));
     let rows: Vec<JournalRowV1> = String::from_utf8(combined.clone())?
         .lines()
@@ -353,9 +353,9 @@ fn policy_v3_rows_preserve_original_v2_bytes_and_reopen_with_provenance() -> Tes
         vec![2, 3]
     );
     drop(owner);
-    let reopened = open(&path)?;
+    let mut reopened = open(&path)?;
     assert_eq!(reopened.record(&policy.intent_id), Some(original_policy));
-    assert_eq!(std::fs::read(&path)?, combined);
+    assert_eq!(reopened.bytes_for_test()?, combined);
     Ok(())
 }
 

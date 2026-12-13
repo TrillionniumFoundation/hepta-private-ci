@@ -175,6 +175,32 @@ pub struct IntelligenceLearningOutboxV1 {
 }
 
 impl IntelligenceLearningOutboxV1 {
+    #[cfg(test)]
+    pub(crate) fn bytes_for_test(&mut self) -> Result<Vec<u8>, IntelligenceLearningOutboxError> {
+        let offset = self.writer.0.stream_position()?;
+        let result = (|| {
+            self.writer.0.seek(SeekFrom::Start(0))?;
+            let mut bytes = Vec::new();
+            (&mut self.writer.0)
+                .take(MAX_OUTBOX_BYTES + 1)
+                .read_to_end(&mut bytes)?;
+            if bytes.len() as u64 > MAX_OUTBOX_BYTES {
+                return Err(IntelligenceLearningOutboxError::Capacity);
+            }
+            Ok(bytes)
+        })();
+        self.writer.0.seek(SeekFrom::Start(offset))?;
+        result
+    }
+
+    #[cfg(test)]
+    pub(crate) fn truncate_for_test(&mut self) -> Result<(), IntelligenceLearningOutboxError> {
+        // Inject the original backing-file fault while retaining the same lock.
+        // In-memory length, records, and fencing state deliberately stay intact.
+        self.writer.0.set_len(/*size*/ 0)?;
+        Ok(())
+    }
+
     /// Consume one authorized, independently opened read/write file.
     ///
     /// The caller owns private path resolution and supplies the actual containing
