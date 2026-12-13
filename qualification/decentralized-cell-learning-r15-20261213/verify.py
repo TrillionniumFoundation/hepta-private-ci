@@ -72,6 +72,16 @@ def main():
     check('recursive/replay.py','--verify')
     check('graph/learn.py',match='results.json')
     check('graph/confidence.py',match='confidence.json')
+    check('scale/scale.py','--verify')
+    check('referee/verify.py',match='checks.txt')
+    for name in ('transfer','gray'):
+        check('transfer/'+name+'.py','--replay' if a.execute else '--verify')
+    if a.hepta:
+        check('kernel/run.py',a.hepta,'--verify')
+    if a.execute:
+        for name in ('run','guard','credit','isolate'):
+            check('sequence/'+name+'.py',match=('results' if name=='run' else name)+'.json')
+        check('federated/run.py',match='results.json')
     if a.tau:
         check('online/ceiling.py',a.tau,match='ceiling.json')
         with tempfile.TemporaryDirectory() as td:

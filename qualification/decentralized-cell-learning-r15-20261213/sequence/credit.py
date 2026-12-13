@@ -22,7 +22,7 @@ def extend(calls,j,m,t,models):
         t=choose(m,step,True)
     assert all(v is not None for _,v in calls)
 
-def calibrate(tr):
+def calibrate(tr,isolated=False):
     examples=[]
     for k in sorted(set(w.fold[tr])):
         te=tr[w.fold[tr]==k]
@@ -40,12 +40,18 @@ def calibrate(tr):
             if choice is None:continue
             x,t,nxt,_=choice
             stop=calls==gold[j]
+            parent=m.st.copy() if isolated else None
             extend(calls,j,m,nxt,models)
+            if isolated:m.st=parent
             gain=int(calls==gold[j])-int(stop)
             examples.append((x,t,gain,len(calls)-1))
     X,tool,y,c=map(np.asarray,zip(*examples))
     h=np.column_stack([y,c])
     beta=np.linalg.solve(X.T@X+16*np.eye(X.shape[1]),X.T@h)
+    if isolated:
+        u=X[:,:6*28]
+        small=np.linalg.solve(u.T@u+16*np.eye(u.shape[1]),u.T@h)
+        beta=(beta,small)
     avg=E[tool].T@y
     return beta,avg,dict(examples=len(y),wins=int(sum(y>0)),losses=int(sum(y<0)))
 
