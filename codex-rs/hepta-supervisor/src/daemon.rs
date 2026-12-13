@@ -643,11 +643,9 @@ async fn handle_recovery_resolution<D: ProcessDriver>(
         unix_seconds_now(),
     ) {
         let post = agent_status_locked(&state, &supervisor, &agent_id).ok();
-        return safe_rejection(
-            error,
-            post.or(Some(actual)),
-            /*mutation_started*/ false,
-        );
+        // Recovery can fail after publishing the terminal transaction or intent.
+        // An error does not prove that no durable write occurred.
+        return safe_rejection(error, post.or(Some(actual)), /*mutation_started*/ true);
     }
     match supervisor.production_mutation_state(&agent_id) {
         Ok(state) => SupervisordPayload::ProductionMutationStatus { state },
