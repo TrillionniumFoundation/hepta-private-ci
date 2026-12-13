@@ -849,7 +849,9 @@ async fn run_real_synapse_qualification_inner(
     // event ID, but that acknowledgement is deliberately hidden before the
     // durable outbox can mark the row sent. The retry must reuse the stable
     // transaction ID, obtain the same event ID, and create no second timeline
-    // event.
+    // event. The same non-default hook also holds the complete Agent A /sync
+    // response until the second real PUT returns that same event ID: otherwise
+    // the independent self-echo can legitimately settle attempt 1 first.
     eprintln!("R4_STAGE outbound_post_send_pre_mark:start");
     let ack_loss_receipt_path =
         arm_post_send_pre_mark_ack_drop_once(&agent_a.layout, OUTBOUND_ACK_LOSS_BODY.as_bytes())?;
