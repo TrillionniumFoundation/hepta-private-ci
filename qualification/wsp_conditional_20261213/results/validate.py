@@ -72,3 +72,15 @@ for k in ['v8','sym10','sym25','raw']:assert n['trades'][k+'_F'][1][6]==0
 assert sum(c['F']['tested']for c in n['sweep'].values())==3164
 assert all(not c['F']['passing']for c in n['sweep'].values())
 print('Verified native choice, separate forward and settlement controls.')
+q=get('matched_native.json');a=q['methods']['accelerated'];b=q['methods']['dual']
+assert q['rounds']==15 and len(q['order'])==15
+assert a['selected']==b['selected']==n['selected'] and a['effective_l2_vs_dual']==0
+for k,v in q['methods'].items():
+ assert len(v['ns'])==q['rounds'] and np.median(v['ns'])==v['median_ns'] and v['restored']
+assert a['f']==b['f'] and a['reject_source']==b['reject_source']==9 and a['reject_hist']==b['reject_hist']==63
+assert np.all(np.array(a['ns'])>np.array(b['ns']))
+assert abs(np.median(np.array(a['ns'])/np.array(b['ns']))-1.45484677346)<1.e-9
+v=get('paired.json')['F'];assert len(v)==12
+assert v['native_2.0 minus constant']['loss'][1]>0
+assert v['native_2.0 minus pgd_ce_2.0']['loss'][1]<0<v['native_2.0 minus pgd_ce_2.0']['loss'][2]
+print('Verified 75 timed runs, matched adapter identity and paired score contrasts.')
