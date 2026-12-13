@@ -61,12 +61,15 @@ def main():
     run(*py, "-m", "distributed.compare")
     for name in ("distributed.mixed", "distributed.entropy", "onset.causal", "onset.margin",
                  "onset.deep", "onset.native", "charge.replay", "charge.pulse", "charge.stream",
-                 "charge.integer", "charge.sparse_edit", "charge.edit_run", "charge.edit_clock"):
+                 "charge.integer", "charge.sparse_edit", "charge.edit_run", "charge.edit_clock",
+                 "charge.address", "charge.geometry", "charge.omit", "charge.tied", "charge.salvage", "charge.adaptive",
+                 "charge.wire"):
         run(*py, "-m", name)
     run(*py, "-m", "charge.stream", "--extended")
     run(*py, "-m", "solve.verify")
     run(*py, "-m", "entropy.check")
-    for name in ("sequence.check","sequence.transfer","sequence.mixture","sequence.quote_check","sequence.size_check",
+    for name in ("sequence.check","sequence.transfer","sequence.mixture","sequence.fresh_check","sequence.drift",
+                 "sequence.quote_check","sequence.size_check",
                  "sequence.release","sequence.adjoint","sequence.memory","sequence.root_check","early.check",
                  "smoothing.check","directgate.check","write.lift"):
         run(*py, "-m", name)
@@ -87,6 +90,7 @@ def main():
                      "reset.necessity",
                      "reset.plan_bound", "reset.plan", "reset.quick", "reset.smooth_plan"):
             run(*py, "-m", name)
+        run(*py, "-m", "charge.adaptive", "--full")
         run(*py, "-m", "charge.replay", "--probe")
         run(*py,"exit/check.py")
         run(*py,"-m","distributed.smoke")
@@ -154,7 +158,9 @@ def main():
                 run(*py,"-m","distributed.compare",data)
                 for name in ("onset.causal", "onset.margin", "onset.deep", "distributed.mixed",
                              "charge.replay", "charge.pulse", "charge.stream", "charge.integer",
-                             "charge.prefix", "charge.sparse_edit", "charge.edit_run"):
+                             "charge.prefix", "charge.sparse_edit", "charge.edit_run", "charge.address", "charge.geometry",
+                             "charge.omit", "charge.tied", "charge.salvage", "charge.adaptive",
+                             "charge.wire"):
                     run(*py,"-m",name,data)
                 run(*py, "-m", "charge.stream", data, "--extended")
                 run(*py,"-m","distributed.fit",data)
