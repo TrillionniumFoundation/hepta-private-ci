@@ -70,7 +70,10 @@ if __name__ == "__main__":
     source = Path(__file__).read_text().split('if __name__')[0]
     def blob(b):
         return "zlib.decompress(base64.b64decode(%r))" % base64.b64encode(zlib.compress(b, 9))
-    deep = sys.argv[2:3] == ["blocks"]
+    extended = sys.argv[2:3] == ["controls"]
+    transfer = sys.argv[2:3] == ["replicate"]
+    tuned = transfer or sys.argv[2:3] == ["tune"]
+    deep = extended or tuned or sys.argv[2:3] == ["blocks"]
     code = (here / "gpu.cu").read_text()
     if deep:
         # Reuse the same corpus, loss, controls, optimizer and measurement harness.
@@ -82,7 +85,18 @@ if __name__ == "__main__":
                 ("1.e-6+fabs(dp)*.01", "3.e-6+fabs(dp)*.015")]:
             assert old in code
             code = code.replace(old, new)
-    args = [int(i) for i in sys.argv[3 if deep else 2:]] or [1600, 5, 0, 7]
+    if extended:
+        from sequence.controls import controls
+        code = controls(code)
+    if tuned:
+        from sequence.controls import tune
+        code = tune(code, (here / "tune.cuh").read_text())
+    if transfer:
+        from sequence.replicate import replicate, MODULES
+        code = replicate(code)
+        assert all(m not in " ".join(names).split() for m in MODULES)
+        names = names[:2] + MODULES
+    args = [int(i) for i in sys.argv[3 if deep else 2:]] or ([2400, 6, 7, 15] if transfer else [1600, 5, 7, 13] if tuned else [1600, 5, 7, 15] if extended else [1600, 5, 0, 7])
     assert len(args) == 4
     Path(sys.argv[1]).write_text(source + "run(%s,%s,%r,%r)\n" % (
         blob(LOOK.astype("<f4").tobytes()), blob(code.encode()), names, args))
