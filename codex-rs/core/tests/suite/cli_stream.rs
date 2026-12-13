@@ -87,19 +87,22 @@ fn personal_access_token_exec_command(server: &MockServer, home: &TempDir) -> Co
     cmd
 }
 
-struct ChildProcessCleanupGuard(u32);
+struct ChildProcessCleanupGuard(Option<u32>);
 
-impl Drop for ChildProcessCleanupGuard {
-    fn drop(&mut self) {
+impl ChildProcessCleanupGuard {
+    fn terminate(&mut self) {
+        let Some(process_id) = self.0.take() else {
+            return;
+        };
         #[cfg(unix)]
         {
-            let _ = codex_utils_pty::process_group::kill_process_group(self.0);
+            let _ = codex_utils_pty::process_group::kill_process_group(process_id);
         }
 
         #[cfg(windows)]
         {
             let _ = Command::new("taskkill")
-                .args(["/PID", &self.0.to_string(), "/T", "/F"])
+                .args(["/PID", &process_id.to_string(), "/T", "/F"])
                 .stdin(Stdio::null())
                 .stdout(Stdio::null())
                 .stderr(Stdio::null())
@@ -108,9 +111,20 @@ impl Drop for ChildProcessCleanupGuard {
 
         #[cfg(not(any(unix, windows)))]
         {
-            let _ = self.0;
+            let _ = process_id;
         }
     }
+}
+
+impl Drop for ChildProcessCleanupGuard {
+    fn drop(&mut self) {
+        self.terminate();
+    }
+}
+
+fn cli_diagnostic_tail(bytes: &[u8]) -> String {
+    let start = bytes.len().saturating_sub(/*rhs*/ 4096);
+    String::from_utf8_lossy(&bytes[start..]).into_owned()
 }
 
 // Use this for new `codex exec` subprocess tests in this file. These commands
@@ -130,7 +144,7 @@ fn run_cli_command_with_timeout(command: &mut Command, timeout: Duration) -> io:
         .stderr(Stdio::piped());
 
     let child = command.spawn()?;
-    let _cleanup = ChildProcessCleanupGuard(child.id());
+    let mut cleanup = ChildProcessCleanupGuard(Some(child.id()));
     let (sender, receiver) = mpsc::sync_channel(1);
     let _waiter = thread::spawn(move || {
         let _ = sender.send(child.wait_with_output());
@@ -139,7 +153,23 @@ fn run_cli_command_with_timeout(command: &mut Command, timeout: Duration) -> io:
     match receiver.recv_timeout(timeout) {
         Ok(output) => output,
         Err(mpsc::RecvTimeoutError::Timeout) => {
-            Err(io::Error::new(io::ErrorKind::TimedOut, "process timed out"))
+            // Execution has exhausted its unchanged deadline. Attempt termination once,
+            // then allow only a bounded drain of the already captured output.
+            cleanup.terminate();
+            let detail = match receiver.recv_timeout(Duration::from_secs(/*secs*/ 2)) {
+                Ok(Ok(output)) => format!(
+                    "status={}; stdout_tail={:?}; stderr_tail={:?}",
+                    output.status,
+                    cli_diagnostic_tail(&output.stdout),
+                    cli_diagnostic_tail(&output.stderr),
+                ),
+                Ok(Err(error)) => format!("output collection failed: {error}"),
+                Err(error) => format!("terminated output unavailable: {error}"),
+            };
+            Err(io::Error::new(
+                io::ErrorKind::TimedOut,
+                format!("process timed out; {detail}"),
+            ))
         }
         Err(mpsc::RecvTimeoutError::Disconnected) => {
             Err(io::Error::other("process output reader thread exited"))

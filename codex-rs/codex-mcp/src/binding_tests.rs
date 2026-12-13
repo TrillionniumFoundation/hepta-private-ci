@@ -373,3 +373,6 @@ async fn preparation_holds_catalog_authority_until_it_finishes() {
         .expect_err("the test preparation should stop the call");
     assert!(step.tool_catalog_revision.try_write().is_ok());
 }
+
+#[path = "binding_local_notes_tests.rs"]
+mod local_notes;

@@ -2658,3 +2658,6 @@ async fn stream_until_complete_with_metadata(
         }
     }
 }
+
+#[path = "client_websocket_lineage_tests.rs"]
+mod lineage;
