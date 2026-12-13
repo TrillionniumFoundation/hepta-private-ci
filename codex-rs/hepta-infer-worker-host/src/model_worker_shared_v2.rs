@@ -495,7 +495,7 @@ impl<D: ModelDriver> InferenceWorker<D> {
                 self.poisoned = true;
                 return Err(Error::PayloadMismatch);
             }
-            let features = batch_result.feature;
+            let mut features = batch_result.feature;
             if features.encoder_digest != request.snapshot.identity.encoder_digest.to_string()
                 || features.head_digest != request.head_digest
             {
@@ -535,6 +535,10 @@ impl<D: ModelDriver> InferenceWorker<D> {
                 .identity
                 .digest()
                 .map_err(|_| Error::FeatureContract)?;
+            // Hash the accounted floor that consumers receive, not a smaller
+            // raw driver claim. Preserve the current V3 identity bindings.
+            features.observed_memory_bytes =
+                features.observed_memory_bytes.max(loaded_selected_bytes);
             let observation_digest =
                 observation_digest_v3(request, &features, status, self.generation, identity_digest);
             outputs.push(SharedNeuronFeatureResultV3 {
@@ -1085,6 +1089,7 @@ mod tests {
     #[derive(Debug)]
     struct OverreportedSharedTransient {
         transient: u64,
+        reported_memory_bytes: Option<u64>,
         calls: usize,
     }
 
@@ -1128,7 +1133,7 @@ mod tests {
                         head_digest: request.head_digest.clone(),
                         drive_q24: vec![0; request.expected_output_width],
                         prediction_q24: vec![0; request.expected_output_width],
-                        observed_memory_bytes: 1024,
+                        observed_memory_bytes: self.reported_memory_bytes.unwrap_or(1024),
                         transient_allocation_bytes: self.transient,
                         queue_age_micros: 0,
                         latency_micros: 0,
@@ -1136,6 +1141,104 @@ mod tests {
                 })
                 .collect())
         }
+    }
+
+    #[test]
+    fn shared_batch_receipts_preserve_loaded_residency_without_authority() {
+        let snapshot = frame(/*epoch*/ 2);
+        let grant = super::super::ResourceGrant {
+            grant_id: "grant.floor-v2".into(),
+            authority_epoch: 2,
+            generation: 3,
+            expires_at_ms: 10_000,
+            revoked: false,
+            maximum_models: 1,
+            maximum_active_requests: 4,
+            maximum_memory_bytes: 4096,
+            semantic_digest: "1".repeat(64),
+        };
+        let driver = OverreportedSharedTransient {
+            transient: 128,
+            reported_memory_bytes: Some(0),
+            calls: 0,
+        };
+        let mut worker = InferenceWorker::new(
+            /*now_ms*/ 100,
+            "worker.floor-v2".into(),
+            /*generation*/ 3,
+            grant,
+            driver,
+        )
+        .expect("worker");
+        let manifest = super::super::ModelManifest {
+            model_id: "model.shared-v2".into(),
+            model_digest: "b".repeat(64),
+            weights_digest: "e".repeat(64),
+            tokenizer_digest: snapshot.identity.tokenizer_digest.to_string(),
+            preprocessor_digest: snapshot.identity.preprocessor_digest.to_string(),
+            quantization_digest: snapshot.identity.quantization_digest.to_string(),
+            runtime_digest: "1".repeat(64),
+            device_digest: "2".repeat(64),
+            maximum_tokens: 64,
+        };
+        worker
+            .load_model_for_batch(
+                /*now_ms*/ 100,
+                manifest,
+                snapshot.identity.normalizer_digest,
+            )
+            .expect("loaded");
+        let requests = vec![
+            req("cell.a", "request.a", Arc::clone(&snapshot)),
+            req("cell.b", "request.b", Arc::clone(&snapshot)),
+        ];
+        let digest_request = requests[0].clone();
+        let results = worker
+            .run_shared_neuron_features_batch_v2(/*now_ms*/ 100, "model.shared-v2", requests)
+            .expect("physical rows");
+        assert_eq!(results.len(), 2);
+        assert!(results.iter().all(|row| row.observed_memory_bytes == 1024));
+        assert!(
+            results
+                .iter()
+                .all(|row| row.authority == NonAuthorizingPosture::DENY_ALL)
+        );
+
+        let first = &results[0];
+        let accounted = DriverNeuronFeatureObservation {
+            terminal_observed: true,
+            succeeded: true,
+            encoder_digest: digest_request.snapshot.identity.encoder_digest.to_string(),
+            head_digest: first.head_digest.clone(),
+            drive_q24: first.drive_q24.clone(),
+            prediction_q24: first.prediction_q24.clone(),
+            observed_memory_bytes: first.observed_memory_bytes,
+            transient_allocation_bytes: first.transient_allocation_bytes,
+            queue_age_micros: first.queue_age_micros,
+            latency_micros: first.latency_micros,
+        };
+        let expected_digest = observation_digest_v3(
+            &digest_request,
+            &accounted,
+            ExecutionStatus::Succeeded,
+            first.worker_generation,
+            first.feature_identity_digest,
+        );
+        assert_eq!(first.observation_digest, expected_digest);
+        let mut raw_driver_claim = accounted;
+        raw_driver_claim.observed_memory_bytes = 0;
+        assert_ne!(
+            first.observation_digest,
+            observation_digest_v3(
+                &digest_request,
+                &raw_driver_claim,
+                ExecutionStatus::Succeeded,
+                first.worker_generation,
+                first.feature_identity_digest,
+            ),
+        );
+        assert_eq!(worker.driver.calls, 1);
+        assert!(!worker.poisoned);
     }
 
     #[test]
@@ -1183,6 +1286,7 @@ mod tests {
                 grant,
                 OverreportedSharedTransient {
                     transient,
+                    reported_memory_bytes: None,
                     calls: 0,
                 },
             )
@@ -1256,6 +1360,7 @@ mod tests {
                 grant,
                 OverreportedSharedTransient {
                     transient,
+                    reported_memory_bytes: None,
                     calls: 0,
                 },
             )

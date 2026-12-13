@@ -9,6 +9,8 @@ struct Driver {
     feature_transient_bytes: Option<u64>,
     load_error: Option<Error>,
     run_observation: Option<DriverRunObservation>,
+    reported_run_memory_bytes: Option<u64>,
+    reported_feature_memory_bytes: Option<u64>,
     invalid_handle: bool,
     fail_unload: bool,
     loaded: usize,
@@ -64,7 +66,7 @@ impl ModelDriver for Driver {
                 succeeded: false,
                 output_digest: None,
                 consumed_tokens: 4,
-                observed_memory_bytes: 1_024,
+                observed_memory_bytes: self.reported_run_memory_bytes.unwrap_or(1_024),
             });
         }
         Ok(DriverRunObservation {
@@ -72,7 +74,7 @@ impl ModelDriver for Driver {
             succeeded: !self.fail_terminal,
             output_digest: Some("9".repeat(64)),
             consumed_tokens: 16,
-            observed_memory_bytes: 1_024,
+            observed_memory_bytes: self.reported_run_memory_bytes.unwrap_or(1_024),
         })
     }
 
@@ -104,7 +106,7 @@ impl NeuronFeatureDriver for Driver {
                 head_digest: request.head_digest.clone(),
                 drive_q24: Vec::new(),
                 prediction_q24: Vec::new(),
-                observed_memory_bytes: 1_024,
+                observed_memory_bytes: self.reported_feature_memory_bytes.unwrap_or(1_024),
                 transient_allocation_bytes: 2_048,
                 queue_age_micros: 11,
                 latency_micros: 17,
@@ -129,7 +131,7 @@ impl NeuronFeatureDriver for Driver {
             } else {
                 vec![0; request.expected_output_width]
             },
-            observed_memory_bytes: 1_024,
+            observed_memory_bytes: self.reported_feature_memory_bytes.unwrap_or(1_024),
             transient_allocation_bytes: self.feature_transient_bytes.unwrap_or(2_048),
             queue_age_micros: 11,
             latency_micros: 17,
@@ -920,4 +922,36 @@ fn invalid_provider_observations_fence_without_reusing_the_backend() {
         assert_eq!(worker.driver.run_calls, 1);
         assert_eq!(worker.driver.unload_calls, 0);
     }
+}
+
+#[test]
+fn lower_driver_memory_claim_cannot_reduce_single_request_resident_receipts() {
+    let driver = Driver {
+        reported_run_memory_bytes: Some(0),
+        reported_feature_memory_bytes: Some(0),
+        ..Driver::default()
+    };
+    let mut worker = InferenceWorker::new(
+        /*now_ms*/ 100,
+        "worker.resident-floor".into(),
+        /*generation*/ 3,
+        grant(),
+        driver,
+    )
+    .expect("worker");
+    let load = worker.load_model(/*now_ms*/ 100, manifest()).expect("load");
+    assert_eq!(load.observed_memory_bytes, 1_024);
+
+    let generic = worker
+        .run(/*now_ms*/ 100, "model.1", request())
+        .expect("generic run");
+    assert_eq!(generic.observed_memory_bytes, 1_024);
+
+    let feature = worker
+        .run_neuron_features(/*now_ms*/ 100, "model.1", neuron_feature_request())
+        .expect("feature run");
+    assert_eq!(feature.observed_memory_bytes, 1_024);
+    assert_eq!(worker.driver.run_calls, 1);
+    assert_eq!(worker.driver.neuron_calls, 1);
+    assert!(!worker.poisoned);
 }
