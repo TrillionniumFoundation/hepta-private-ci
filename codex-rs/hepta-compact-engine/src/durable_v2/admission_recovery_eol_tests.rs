@@ -223,13 +223,20 @@ async fn historical_image(pool: &SqlitePool) -> (Vec<RecoveryImage>, Vec<String>
                 state, retain_source_until_unix_seconds, reserved_at_unix_seconds,
                 committed_at_unix_seconds, released_at_unix_seconds)
          FROM compaction_publication_admissions_v2 ORDER BY owner_id, idempotency_key",
-    ).fetch_all(pool).await.expect("all thirteen original admission columns");
+    )
+    .fetch_all(pool)
+    .await
+    .expect("all thirteen original admission columns");
     (recovery, admissions)
 }
 
 async fn seed_negative_history(fixture: &SchemaFixture) {
-    fixture.seed_original("owner:eol", "key:later", /*reserved_at*/ 20).await;
-    fixture.seed_original("owner:eol", "key:earlier", /*reserved_at*/ 10).await;
+    fixture
+        .seed_original("owner:eol", "key:later", /*reserved_at*/ 20)
+        .await;
+    fixture
+        .seed_original("owner:eol", "key:earlier", /*reserved_at*/ 10)
+        .await;
     sqlx::query(
         "INSERT INTO compaction_admission_recovery_v3
          (owner_id, idempotency_key, checkpoint_digest, recovery_state,
@@ -244,20 +251,31 @@ async fn seed_negative_history(fixture: &SchemaFixture) {
 async fn schema_image(pool: &SqlitePool) -> Vec<(String, String, String)> {
     sqlx::query_as(
         "SELECT type, name, sql FROM sqlite_schema WHERE sql IS NOT NULL ORDER BY type, name",
-    ).fetch_all(pool).await.expect("complete schema before and after")
+    )
+    .fetch_all(pool)
+    .await
+    .expect("complete schema before and after")
 }
 
 #[tokio::test]
 async fn full_crlf_producer_schema_reopens_without_rewriting_rows_or_sql() {
     let fixture = SchemaFixture::new().await;
-    sqlx::raw_sql(CURRENT_CRLF_SCHEMA).execute(&fixture.pool).await
+    sqlx::raw_sql(CURRENT_CRLF_SCHEMA)
+        .execute(&fixture.pool)
+        .await
         .expect("known full embedded CRLF producer");
     seed_negative_history(&fixture).await;
     let rows = historical_image(&fixture.pool).await;
     let schema = schema_image(&fixture.pool).await;
     assert!(schema.iter().any(|(_, _, sql)| sql.contains("\r\n")));
-    fixture.migrate_once().await.expect("exact full CRLF representation");
-    fixture.migrate_once().await.expect("idempotent full CRLF reopen");
+    fixture
+        .migrate_once()
+        .await
+        .expect("exact full CRLF representation");
+    fixture
+        .migrate_once()
+        .await
+        .expect("idempotent full CRLF reopen");
     assert_eq!(historical_image(&fixture.pool).await, rows);
     assert_eq!(schema_image(&fixture.pool).await, schema);
 }
@@ -271,52 +289,90 @@ async fn legacy_lf_then_crlf_scan_producer_reopens_without_rewriting_history() {
     // Model the actual historical transition: four original Rust-literal LF
     // objects already exist; IF NOT EXISTS adds only the eight CRLF scan objects.
     // The original migration's metadata-only key backfill completes that image.
-    let mut transaction = fixture.pool.begin_with("BEGIN IMMEDIATE").await
+    let mut transaction = fixture
+        .pool
+        .begin_with("BEGIN IMMEDIATE")
+        .await
         .expect("historical migration transaction");
-    sqlx::raw_sql(CURRENT_CRLF_SCHEMA).execute(&mut *transaction).await
+    sqlx::raw_sql(CURRENT_CRLF_SCHEMA)
+        .execute(&mut *transaction)
+        .await
         .expect("exact original LF plus newly embedded CRLF producer");
     sqlx::query(
         "INSERT INTO compaction_admission_sequence_v4(owner_id, idempotency_key)
          SELECT owner_id, idempotency_key FROM compaction_publication_admissions_v2
          ORDER BY reserved_at_unix_seconds, owner_id, idempotency_key",
-    ).execute(&mut *transaction).await.expect("original ordered key-only backfill");
-    transaction.commit().await.expect("persist historical mixed representation");
+    )
+    .execute(&mut *transaction)
+    .await
+    .expect("original ordered key-only backfill");
+    transaction
+        .commit()
+        .await
+        .expect("persist historical mixed representation");
     let schema = schema_image(&fixture.pool).await;
-    let old_table = schema.iter().find(|(_, name, _)| name == "compaction_admission_recovery_v3")
+    let old_table = schema
+        .iter()
+        .find(|(_, name, _)| name == "compaction_admission_recovery_v3")
         .expect("legacy table");
-    let new_table = schema.iter().find(|(_, name, _)| name == "compaction_admission_sequence_v4")
+    let new_table = schema
+        .iter()
+        .find(|(_, name, _)| name == "compaction_admission_sequence_v4")
         .expect("new sequence table");
     assert!(!old_table.2.contains('\r'));
     assert!(new_table.2.contains("\r\n"));
-    fixture.migrate_once().await.expect("known whole mixed vector");
-    fixture.migrate_once().await.expect("idempotent mixed reopen");
+    fixture
+        .migrate_once()
+        .await
+        .expect("known whole mixed vector");
+    fixture
+        .migrate_once()
+        .await
+        .expect("idempotent mixed reopen");
     assert_eq!(historical_image(&fixture.pool).await, rows);
     assert_eq!(schema_image(&fixture.pool).await, schema);
     let order: Vec<String> = sqlx::query_scalar(
         "SELECT idempotency_key FROM compaction_admission_sequence_v4 ORDER BY sequence",
-    ).fetch_all(&fixture.pool).await.expect("original stable key order");
-    assert_eq!(order, vec!["key:earlier".to_string(), "key:later".to_string()]);
+    )
+    .fetch_all(&fixture.pool)
+    .await
+    .expect("original stable key order");
+    assert_eq!(
+        order,
+        vec!["key:earlier".to_string(), "key:later".to_string()]
+    );
 }
 
 #[tokio::test]
 async fn unsupported_per_object_eol_mixtures_are_rejected_without_normalization() {
     for all_crlf in [false, true] {
         let fixture = SchemaFixture::new().await;
-        let known = if all_crlf { CURRENT_CRLF_SCHEMA } else { CURRENT_LF_SCHEMA };
-        sqlx::raw_sql(known).execute(&fixture.pool).await.expect("known starting vector");
+        let known = if all_crlf {
+            CURRENT_CRLF_SCHEMA
+        } else {
+            CURRENT_LF_SCHEMA
+        };
+        sqlx::raw_sql(known)
+            .execute(&fixture.pool)
+            .await
+            .expect("known starting vector");
         seed_negative_history(&fixture).await;
         let one_object = if all_crlf {
             REPLACE_ONE_SCAN_INDEX_WITH_LF
         } else {
             REPLACE_ONE_LEGACY_INDEX_WITH_CRLF
         };
-        sqlx::raw_sql(one_object).execute(&fixture.pool).await
+        sqlx::raw_sql(one_object)
+            .execute(&fixture.pool)
+            .await
             .expect("same semantics with an unsupported whole representation");
         let rows = historical_image(&fixture.pool).await;
         let schema = schema_image(&fixture.pool).await;
         assert!(matches!(
             fixture.migrate_once().await,
-            Err(CompactionCoordinatorErrorV2::Durable(DurableCompactionError::Corrupt(_))),
+            Err(CompactionCoordinatorErrorV2::Durable(
+                DurableCompactionError::Corrupt(_)
+            )),
         ));
         assert_eq!(historical_image(&fixture.pool).await, rows);
         assert_eq!(schema_image(&fixture.pool).await, schema);

@@ -100,7 +100,9 @@ async fn copy_original_claim_facts(fixture: &Fixture) -> OriginalDatabase {
     let directory = TempDir::new().expect("independent original V3 claim database");
     let path = directory.path().join("original-claims.db");
     let url = format!("sqlite://{}", path.display());
-    let pool = open_pool(&url).await.expect("private FULL original connection");
+    let pool = open_pool(&url)
+        .await
+        .expect("private FULL original connection");
     let mut connection = pool.acquire().await.expect("one original connection");
     sqlx::query("ATTACH DATABASE ? AS signed_source")
         .bind(format!(
@@ -172,10 +174,20 @@ async fn copy_original_claim_facts(fixture: &Fixture) -> OriginalDatabase {
     .await
     .expect("original schema has no protocol marker");
     assert_eq!(columns, 0);
-    assert_eq!(admission_image(&pool).await, admission_image(fixture.pool()).await);
+    assert_eq!(
+        admission_image(&pool).await,
+        admission_image(fixture.pool()).await
+    );
     assert_eq!(claim_image(&pool).await, claim_image(fixture.pool()).await);
-    assert_eq!(original_outbox_image(&pool).await, original_outbox_image(fixture.pool()).await);
-    OriginalDatabase { _directory: directory, url, pool }
+    assert_eq!(
+        original_outbox_image(&pool).await,
+        original_outbox_image(fixture.pool()).await
+    );
+    OriginalDatabase {
+        _directory: directory,
+        url,
+        pool,
+    }
 }
 
 async fn claim_image(pool: &SqlitePool) -> Vec<String> {
@@ -234,7 +246,11 @@ async fn original_single_claim_guard_migrates_through_public_open_without_rewrit
     let outbox = original_outbox_image(&original.pool).await;
     assert_eq!(claims.len(), 1);
     assert_eq!(current_claim_guards(&original.pool).await.len(), 1);
-    let mut connection = original.pool.acquire().await.expect("inspect original input");
+    let mut connection = original
+        .pool
+        .acquire()
+        .await
+        .expect("inspect original input");
     assert_eq!(
         schema_state_for_test(&mut connection)
             .await
@@ -266,7 +282,11 @@ async fn original_single_claim_guard_migrates_through_public_open_without_rewrit
     .await
     .expect("existing original lease is explicitly managed");
     assert_eq!(protocol, 3);
-    let mut connection = original.pool.acquire().await.expect("inspect migrated state");
+    let mut connection = original
+        .pool
+        .acquire()
+        .await
+        .expect("inspect migrated state");
     assert_eq!(
         schema_state_for_test(&mut connection)
             .await
@@ -287,20 +307,29 @@ async fn original_single_claim_guard_rejects_unknown_body_or_missing_lease_index
     for missing_index in [false, true] {
         let fixture = Fixture::new().await;
         fixture.publish(KEY).await;
-        fixture.owner.claim_next_outbox(NOW + 1, "original-claim-token")
-            .await.expect("actual claim").expect("one event");
+        fixture
+            .owner
+            .claim_next_outbox(NOW + 1, "original-claim-token")
+            .await
+            .expect("actual claim")
+            .expect("one event");
         let original = copy_original_claim_facts(&fixture).await;
         install_original_metadata(&original, &fixture, /*prepared*/ false).await;
         if missing_index {
             sqlx::query("DROP INDEX compaction_outbox_claim_deadline_v3")
-                .execute(&original.pool).await.expect("missing original index input");
+                .execute(&original.pool)
+                .await
+                .expect("missing original index input");
         } else {
             sqlx::raw_sql(
                 "DROP TRIGGER compaction_outbox_active_claim_guard_v3;
                  CREATE TRIGGER compaction_outbox_active_claim_guard_v3
                  BEFORE UPDATE OF state, claim_token ON compaction_outbox
                  BEGIN SELECT RAISE(IGNORE); END;",
-            ).execute(&original.pool).await.expect("same name with an unknown full definition");
+            )
+            .execute(&original.pool)
+            .await
+            .expect("same name with an unknown full definition");
         }
         let schema = original_schema_image(&original.pool).await;
         let archived = original_journal_image(&original.pool).await;
@@ -309,7 +338,9 @@ async fn original_single_claim_guard_rejects_unknown_body_or_missing_lease_index
         let outbox = original_outbox_image(&original.pool).await;
         assert!(matches!(
             open_result(&original, &fixture).await,
-            Err(CompactionCoordinatorErrorV2::Durable(DurableCompactionError::Corrupt(_)))
+            Err(CompactionCoordinatorErrorV2::Durable(
+                DurableCompactionError::Corrupt(_)
+            ))
         ));
         assert_eq!(original_schema_image(&original.pool).await, schema);
         assert_eq!(original_journal_image(&original.pool).await, archived);
@@ -325,14 +356,18 @@ async fn original_single_claim_guard_is_not_an_alternate_journal_only_protocol()
     fixture.publish(KEY).await;
     let original = copy_original_claim_facts(&fixture).await;
     sqlx::raw_sql(include_str!("mutation_journal_schema.sql"))
-        .execute(&original.pool).await.expect("unsupported mixed journal-only input");
+        .execute(&original.pool)
+        .await
+        .expect("unsupported mixed journal-only input");
     let schema = original_schema_image(&original.pool).await;
     let admission = admission_image(&original.pool).await;
     let claims = claim_image(&original.pool).await;
     let outbox = original_outbox_image(&original.pool).await;
     assert!(matches!(
         open_result(&original, &fixture).await,
-        Err(CompactionCoordinatorErrorV2::Durable(DurableCompactionError::Corrupt(_)))
+        Err(CompactionCoordinatorErrorV2::Durable(
+            DurableCompactionError::Corrupt(_)
+        ))
     ));
     assert_eq!(original_schema_image(&original.pool).await, schema);
     assert_eq!(admission_image(&original.pool).await, admission);

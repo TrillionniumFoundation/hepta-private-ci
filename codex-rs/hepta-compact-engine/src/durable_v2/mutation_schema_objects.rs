@@ -132,7 +132,6 @@ async fn reference_base(
     Ok(())
 }
 
-
 async fn original_claim_objects(
     connection: &mut SqliteConnection,
 ) -> Result<Vec<SchemaObject>, DurableCompactionError> {
@@ -216,17 +215,23 @@ pub(super) async fn inspect(
     // Only the complete OriginalActive shape can use the historical single
     // guard. Empty, JournalOnly and enforced databases still compare against
     // the unchanged current full-group references above.
-    let original_claim_guard_only = actual.iter().any(|(_, name, _)| {
-        name == "compaction_outbox_active_claim_guard_v3"
-    }) && !actual.iter().any(|(_, name, _)| {
-        matches!(
-            name.as_str(),
-            "compaction_outbox_claim_protocol_guard_v3" | "compaction_outbox_new_claim_guard_v3"
-        )
-    });
+    let original_claim_guard_only = actual
+        .iter()
+        .any(|(_, name, _)| name == "compaction_outbox_active_claim_guard_v3")
+        && !actual.iter().any(|(_, name, _)| {
+            matches!(
+                name.as_str(),
+                "compaction_outbox_claim_protocol_guard_v3"
+                    | "compaction_outbox_new_claim_guard_v3"
+            )
+        });
     let pool = SqliteConfig::open_durable_evidence_url("sqlite::memory:").await?;
     let mut reference = pool.acquire().await?;
-    reference_base(&mut reference, has_claim_guards && !original_claim_guard_only).await?;
+    reference_base(
+        &mut reference,
+        has_claim_guards && !original_claim_guard_only,
+    )
+    .await?;
     let original_claim_reference = if original_claim_guard_only {
         sqlx::raw_sql(ORIGINAL_CLAIM_SCHEMA_V3)
             .execute(&mut *reference)

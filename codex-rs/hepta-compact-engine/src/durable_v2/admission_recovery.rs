@@ -132,7 +132,7 @@ pub(super) async fn migrate(
     // reference only; actual database SQL remains an exact, unmodified vector.
     let known = known_schema_representations(expected_objects);
     let actual = schema_objects(transaction).await?;
-    if !known.iter().any(|expected| actual == *expected) {
+    if !known.contains(&actual) {
         return Err(corrupt("unknown admission recovery or scan schema"));
     }
 
@@ -173,9 +173,7 @@ pub(super) async fn migrate(
     Ok(())
 }
 
-fn known_schema_representations(
-    embedded: Vec<SchemaObject>,
-) -> [Vec<SchemaObject>; 3] {
+fn known_schema_representations(embedded: Vec<SchemaObject>) -> [Vec<SchemaObject>; 3] {
     let lf: Vec<_> = embedded
         .into_iter()
         .map(|(kind, name, sql)| (kind, name, sql.replace("\r\n", "\n")))
