@@ -2,7 +2,7 @@
 
 **最稳定的结果是把有限更新机会分给合适的请求。** 在 216 条换句记录上，把首动作和末步各头的调用次数全部固定后，联合训练的事件模型相对均匀重排末动作降低 CE .008622。若改问等算力下迟些决定是否必然优于提前锁定，答案取决于如何限定可选路径。配额来源能使两套独立重训模型的优劣翻转。冻结同一个生成器和首分配后，末时点的点估计有利，但主样本仍有不确定性。
 
-本节与[固定首动作实验](../README.md)使用独立的计价规则。[推导](proof.md) 说明两层 softmax 的准确反传、动作可得信息、实际线性乘加表、同频重排、配额对偶界及条件指数矩回归。[额外的共享总预算方案](BUDGET.md) 单独处理不规定各头次数的情形。
+本节与[固定首动作实验](../README.md)使用独立的计价规则。[推导](proof.md) 说明两层 softmax 的准确反传、动作可得信息、实际线性乘加表、同频重排、配额对偶界及条件指数矩回归。[共享预算实测](budget_results.md) 单独处理不规定各头次数的情形。[双请求 Bellman 实测](bellman_results.md) 进一步在首步估计新信息到达后的重分配价值。
 
 ## 联合训练与自然选择
 
@@ -70,18 +70,27 @@
 
 独立训练时，两句反向配额差的区间为 [+.007105, +.019550]，对称配额为 [−.001394, +.009179]。锁定频率和对称频率在该批上甚至有相同的每条 76,080 次线性乘加，控制结构仍有差异。**不能把最初的 −.019476 全归因于得到更晚的观察。** 在相同生成器与首动作的对称配额比较中，末时点 CE 为 .471389，中间时点为 .472884。重新拟合的条件矩目标来自训练内的生成器，结论仍受表征、函数类、批次和样本量限制。
 
+## 从配额到共享预算和双请求 Bellman
+
+1. [总预算方案](BUDGET.md) 冻结同一生成器和首动作，用[多选背包](knapsack.py)代替人工给定的各头配额。主两句总投入完全相同时，两时点差为 +.000481，区间跨零，六句为 −.001751，区间 [−.002727, −.000872]。[实测与计算成本](budget_results.md) · [条件误差界](budget_theory.md) · [归档](budget.json)。
+2. [情景方案](BELLMAN.md) 允许首动作也改变。两请求一组，64 个情景分别计算最优续接。主两句等额模式的 CE 差为 −.000082，区间跨零，只有 51/6,480 次首行动改变。六句自由花费下的风险反而升高。[推导与实测](bellman_results.md) · [求解](bellman.py) · [两句归档](bellman_additional.json) · [六句归档](bellman_reference.json)。
+3. 共享预算的归档中，CE 的六列为末时点、中间时点、同首动作事后下界、暂定开环计划、不计价格的末时点与中间时点。双请求的四列为 Bellman、基准、不计价格的 Bellman 与基准。用时均按实际执行计量，两轮的批次和程序不同。
+
 ## 复现与归档
 
 在本目录执行。只运行测试不需要真实媒体。完整重放沿用父目录的 CACHE 和 EXTRA，WORK 指向新的研究工作目录。使用 Python 3.10+ 和 NumPy。训练命令拒绝覆盖已有模型目录，两个时点可分进程并行。后续依次运行。
 
 ```sh
-python3 -B -m unittest -v test_dynamic test_assignment test_results
+python3 -B -m unittest -v test_dynamic test_assignment test_results test_budget test_bellman
 umask 077
 python3 -B run.py train "$CACHE" "$EXTRA" "$WORK" feedback
 python3 -B run.py train "$CACHE" "$EXTRA" "$WORK" committed
 python3 -B run.py score "$CACHE" "$EXTRA" "$WORK"
 python3 -B batch_eval.py "$CACHE" "$EXTRA" "$WORK"
 python3 -B symmetry.py "$CACHE" "$EXTRA" "$WORK"
+python3 -B budget.py "$CACHE" "$EXTRA" "$WORK"
+python3 -B recourse.py "$CACHE" "$EXTRA" "$WORK" additional
+python3 -B recourse.py "$CACHE" "$EXTRA" "$WORK" reference
 ```
 
 `reference.json` 与 `additional.json` 中的 CE 顺序为硬动作、同首重排、整路径重排、固定路径、去除价格、混合策略、立即结束。乘加列为模型实际与常量方案。配额文件中的 CE 顺序为硬动作、同首重排、整路径重排、去除价格。所有路径表按 (0,0)、(1,0)、(1,1)、(1,2)、(1,3)、(1,4)、(2,0)、(2,1)、(2,3)、(3,0)、(3,1)、(3,2)、(3,3)、(3,4)、(4,0)、(4,1)、(4,3) 排列。[汇总测试](test_results.py) 核验各层的乘加、摘要、动作数、聚合风险和配额。
