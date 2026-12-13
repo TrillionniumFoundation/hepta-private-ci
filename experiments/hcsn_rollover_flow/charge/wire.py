@@ -41,10 +41,10 @@ BUS=r'''
                 else if(v>runner)runner=v;
             }
             const unsigned char request=best-runner<=cuts[b-19];
-            if(request){ check(b<25);continue; }
+            if(request && b<25)continue;
             for(int j=0;j<c;j++){
                 record[j][8]=prefix[j];
-                record[j][19]=b;
+                record[j][19]=request?0:b;
                 score[j]=std::ldexp(double(prefix[j])+.5-(1<<(b-1)),-b)/20./(.45*alpha);
             }
             break;
@@ -76,6 +76,7 @@ def build(tmp):
         }
 '''+BUS+source[hi:]
     once("/1.e-5,","/1.e-6,")
+    once("double pulse=-.5;", "double pulse=m[19]==0?0.:-.5;")
     cpp=Path(tmp)/"wire.cpp"
     cpp.write_text(source)
     exe=cpp.with_suffix("")
@@ -105,10 +106,10 @@ def protocol(words,alpha,above):
             assert bool(ack[0])!=accept
         if accept:
             return prefix,b,total
-    raise ArithmeticError("insufficient separation")
+    return prefix,0,total
 
 
-def trial(exe,rows,reported,above):
+def trial(exe,rows,reported,above,abstain=()):
     n=len(rows)
     c=len(rows[0][3])
     shared=all(row[1] is rows[0][1] for row in rows)
@@ -124,8 +125,15 @@ def trial(exe,rows,reported,above):
     out=subprocess.run([exe],input=b"".join(buf),check=True,stdout=subprocess.PIPE)
     z=np.frombuffer(out.stdout,"<f8").reshape(n,c,21)
     assert np.isfinite(z).all() and (z[:,:,20]==2).all()
+    peak=lambda k:float(abs(z[:,:,k]).max())
+    assert peak(1)<2.e-12 and peak(2)<float(B.LOCAL) and peak(3)<3.e-12+1024*float(B.LOCAL)
+    expected=np.stack([float(B.scale(row[2]))*row[3] for row in rows])
+    end_error=float(abs(z[:,:,7]/.45-expected).max())
+    assert end_error<float(B.BASE-B.B.DECODE)
     target=np.array([row[3].argmax() for row in rows])
     mask=np.eye(c,dtype=bool)[target]
+    for i in abstain:
+        mask[i]=False
     np.testing.assert_array_equal(z[:,:,9],-.5*mask)
     q=np.max(abs(z[:,:,13:15]),axis=2)
     assert q[mask].min()-.007>.0145>q[~mask].max()+.007
@@ -139,7 +147,10 @@ def trial(exe,rows,reported,above):
         prefix,b,cost=protocol(codes,a,above)
         np.testing.assert_array_equal(z[i,:,8],prefix)
         assert (z[i,:,19]==b).all()
-        assert int(np.argmax(prefix))==target[i]
+        if i in abstain:
+            assert b==0 and i not in reported
+            continue
+        assert 19<=b<=25 and int(np.argmax(prefix))==target[i]
         if b>19:
             assert sorted(codes)[-1]-sorted(codes)[-2]>B.cutoff(25,a)
         if i in reported:
@@ -149,6 +160,7 @@ def trial(exe,rows,reported,above):
             always+=(25*c+7)//8
     assert int(hist.sum())==len(reported)
     return dict(rows=n,reported=len(reported),histogram=hist.tolist(),changed=0,
+                offset=peak(1),step=peak(2),prefix=peak(3),terminal=end_error,
                 serial_bytes=int(serial),jump_bytes=int(two),fixed_bytes=int(always))
 
 
@@ -157,6 +169,15 @@ def run(data):
     result={}
     with tempfile.TemporaryDirectory() as tmp:
         exe=build(tmp)
+        # A completely ambiguous read must inhibit both lanes, then allow
+        # a later valid write without reinitializing the dynamic state.
+        x=np.zeros(1024)
+        x[0]=1.
+        w=np.zeros((1024,2))
+        w[0,0]=.1
+        valid=(x,w,.004,x@w)
+        tied=(x,np.zeros_like(w),.004,np.zeros(2))
+        trial(exe,[valid,tied,valid],(0,2),above,(1,))
         for (task,seed),rows in S.samples(data).items():
             name=f"{task}.{seed}"
             result[name]=trial(exe,rows,range(1,len(rows),2),above)
@@ -178,8 +199,19 @@ def report(rows):
         group=[r for key,r in rows.items() if ("." in key)==special]
         assert len(group)==(5 if special else 3)
         assert sum(z["reported"] for z in group)==count
+        assert all(z["offset"]<2e-12 and z["step"]<float(B.LOCAL)
+                   and z["prefix"]<3e-12+1024*float(B.LOCAL)
+                   and z["terminal"]<float(B.BASE-B.B.DECODE) for z in group)
         assert all(z["reported"]==sum(z["histogram"]) and z["changed"]==0 for z in group)
         assert sum(z["rows"] for z in group)==count*(1+int(special))
+        for tag,r in rows.items():
+            c={"av":4,"har":6,"digits":10}[tag.split(".")[0]]
+            def sum_sizes(f):
+                return sum(n*f(j) for j,n in enumerate(r["histogram"]))
+            start=(19*c+7)//8
+            assert r["serial_bytes"]==sum_sizes(lambda j:start+j*((c+7)//8)+min(6,j+1))
+            assert r["jump_bytes"]==sum_sizes(lambda j:start+1+(j>0)*((6*c+7)//8))
+            assert r["fixed_bytes"]==sum_sizes(lambda j:(25*c+7)//8)
         print(count,np.sum([z["histogram"] for z in group],axis=0),
               [sum(z[k+"_bytes"] for z in group) for k in ("serial","jump","fixed")])
 
