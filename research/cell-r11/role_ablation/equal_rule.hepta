@@ -1,0 +1,56 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_cell_equal_rule
+exports(equal_rule)
+fn equal_rule(tie:i64,a:i64,b:i64,c:i64,d:i64) -> (i64) effects() entry(entry)
+block entry(tie:i64,a:i64,b:i64,c:i64,d:i64)
+  u0:i64 = const() {"value":0}
+  u1:bool = compare.ge(tie,u0)
+  u2:i64 = const() {"value":1}
+  u3:bool = compare.le(tie,u2)
+  u4:bool = bool.and(u1,u3)
+  u5:i64 = const() {"value":0}
+  u6:bool = compare.ge(a,u5)
+  u7:i64 = const() {"value":1}
+  u8:bool = compare.le(a,u7)
+  u9:bool = bool.and(u6,u8)
+  u10:i64 = const() {"value":0}
+  u11:bool = compare.ge(b,u10)
+  u12:i64 = const() {"value":1}
+  u13:bool = compare.le(b,u12)
+  u14:bool = bool.and(u11,u13)
+  u15:i64 = const() {"value":0}
+  u16:bool = compare.ge(c,u15)
+  u17:i64 = const() {"value":1}
+  u18:bool = compare.le(c,u17)
+  u19:bool = bool.and(u16,u18)
+  u20:i64 = const() {"value":0}
+  u21:bool = compare.ge(d,u20)
+  u22:i64 = const() {"value":1}
+  u23:bool = compare.le(d,u22)
+  u24:bool = bool.and(u21,u23)
+  u25:bool = bool.and(u4,u9)
+  u26:bool = bool.and(u25,u14)
+  u27:bool = bool.and(u26,u19)
+  u28:bool = bool.and(u27,u24)
+  u29:i64 = const() {"value":0}
+  u30:i64 = select(u28,tie,u29)
+  u31:i64 = const() {"value":0}
+  u32:i64 = select(u28,a,u31)
+  u33:i64 = const() {"value":0}
+  u34:i64 = select(u28,b,u33)
+  u35:i64 = const() {"value":0}
+  u36:i64 = select(u28,c,u35)
+  u37:i64 = const() {"value":0}
+  u38:i64 = select(u28,d,u37)
+  u39:i64 = int.add.wrap(u30,u32)
+  u40:i64 = int.add.wrap(u39,u34)
+  u41:i64 = int.add.wrap(u40,u36)
+  u42:i64 = int.add.wrap(u41,u38)
+  u43:i64 = const() {"value":3}
+  u44:bool = compare.ge(u42,u43)
+  u45:i64 = const() {"value":1}
+  u46:i64 = const() {"value":0}
+  u47:i64 = select(u44,u45,u46)
+  u48:i64 = const() {"value":-1}
+  u49:i64 = select(u28,u47,u48)
+  ret(u49)
+end
