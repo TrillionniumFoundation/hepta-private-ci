@@ -1,5 +1,5 @@
 """Fetch a pinned public CPU reference ASR and build it in a new study directory."""
-import hashlib,shutil,subprocess,tarfile
+import os,hashlib,shutil,subprocess,tarfile
 from urllib.request import urlopen
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
@@ -31,6 +31,9 @@ def build():
     cmd=[["cmake","-S",folder,"-B","build","-DCMAKE_BUILD_TYPE=Release","-DGGML_NATIVE=OFF",
           "-DWHISPER_BUILD_TESTS=OFF","-DWHISPER_BUILD_SERVER=OFF","-DWHISPER_CURL=OFF"],
          ["cmake","--build","build","--target","whisper-cli","-j","3"]]
+    scratch=Path('compiler_tmp').resolve()
+    scratch.mkdir(exist_ok=True)
+    os.environ['TMPDIR']=str(scratch)
     with open("build.txt","wb") as f:
         for z in cmd:
             subprocess.run(z,check=True,stdout=f,stderr=subprocess.STDOUT)
