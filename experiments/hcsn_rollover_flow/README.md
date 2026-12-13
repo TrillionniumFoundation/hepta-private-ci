@@ -2,7 +2,7 @@
 
 **[完整研究报告](RESULTS.md) · [54 项问题与证据](audit/issues.csv)**
 
-**新数据**　[17 个独立文件](sequence/FRESH.md) · [两次发放寻址](charge/ADDRESS.md) · [16 组字典迁移和补查](charge/GEOMETRY.md) · [384 次连续改权](charge/TIED.md) · [双胜回放](charge/SALVAGE.md) · [按需补位的上界](charge/ADAPTIVE.md) · [实际字节数](charge/WIRE.md)
+**新数据**　[同权重 34 模块](sequence/PANELS.md) · [固定归约和权重复跑](sequence/REPEAT.md) · [17 个独立文件](sequence/FRESH.md) · [两次发放寻址](charge/ADDRESS.md) · [16 组字典迁移和补查](charge/GEOMETRY.md) · [384 次连续改权](charge/TIED.md) · [双胜回放](charge/SALVAGE.md) · [按需补位的上界](charge/ADAPTIVE.md) · [实际字节数](charge/WIRE.md)
 
 **新路径**　[稀疏编辑的最小支撑](charge/SPARSE_EDIT.md) · [改权计时和回放](charge/EDIT_RUN.md) · [串行复用与按需补位](charge/STREAM.md) · [跨样本误差](charge/RESTART.md) · [67 拍最短复位](reset/OPTIMAL.md) · [可微规划](reset/SMOOTH_PLAN.md) · [一个单元连续累积并保存类别](charge/README.md) · [1,024 站直接设权和误差界](distributed/README.md) · [多类交叉熵](distributed/ENTROPY.md) · [第一拍传分数](onset/README.md) · [Rust 五字节回放](onset/native.json) · [FP32 失效与修复](distributed/MIXED.md)
 

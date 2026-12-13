@@ -69,6 +69,7 @@ def main():
     run(*py, "-m", "solve.verify")
     run(*py, "-m", "entropy.check")
     for name in ("sequence.check","sequence.transfer","sequence.mixture","sequence.fresh_check","sequence.drift",
+                 "sequence.panel_check","sequence.strata","sequence.repeat_check",
                  "sequence.quote_check","sequence.size_check",
                  "sequence.release","sequence.adjoint","sequence.memory","sequence.root_check","early.check",
                  "smoothing.check","directgate.check","write.lift"):

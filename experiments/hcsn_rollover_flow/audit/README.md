@@ -88,3 +88,14 @@ CPU 与 T4 脚本的 SHA-256 分别为 `43a0383218d9078865c6acb602c411796ca0d931
 美东 12 月 13 日 02:49 再次查询两笔 HeptaRuntime 申请，两者仍显示 `RECONCILIATION_REQUIRED`。Colab 分配未确认，内核提交尝试数为 0，Kaggle 记录提交阶段的 `HTTP_ERROR` 及未知结果。未另行发起相同申请。后续 CPU 复算与已取得的 Linux 显卡训练记录按来源单列。连续研究时间尚未满 20 小时。
 
 第四次树扫描之后，增加[静息恢复和一拍障碍](../charge/PREFIX.md)、[真实串行回放与整数通信](../charge/STREAM.md)、[最短时长](../reset/OPTIMAL.md)、[隐式求导](../reset/SMOOTH_PLAN.md)和[原生规划](../runtime/README.md)。这些结果属于本研究分支的新增内容。问题表共 54 项，其中 26 项在注明条件下通过、17 项只部分解决、5 项沿用既有结果、3 项开放、2 项沿用反例、1 项给出反例及可解条件。没有按“出现一种构造即解决通用模型”计数。
+
+## 第五次快照及同仓结果
+
+[远端快照](fifth_scan.json)取于 2026 年 12 月 13 日 08:38:43 UTC。分支头 6,824 个，仍按既有约定排除名称含 hia 的 302 个头。其余 6,522 个头对应 6,349 个提交、6,312 棵根树、78,397 个不同目录树、232,428 个不同文件对象，共 91,292,308 次文件出现。主线仍为 98a3f57d，12,531 个路径的对象清单同第四次逐字节一致。排除上述头后，本次新增 7 个头，移除 86 个，另有 6 个移动。树中新增 859 个文件对象，重算 833 个文本与源码对象的 Git ID 及 SHA-256，共 16,050,574 字节。21 个压缩文件、2 个外部编码文件、2 个数值归档及 1 幅图片仅核树中标识。本分支的远端增量也包含在内，同仓并行工作有后续变化时需按此时点理解。
+
+- [Cell R11](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f3e4280509d512ddc080fd9f9641e51b932ad216/research/cell-r11/native_stream/README.zh-CN.md)记录 14 份 HIA 程序和七类角色，执行 23,257,021 次原生函数调用。覆盖整数路由。带指数运算的后续轮次另有浮点实现。这支持将候选比较和拒答放到 HIA，动力学积分和浮点评分继续单独验证。本研究接收端在宿主上复核同源 HIA 代码，不能借用该分支的原生运行次数。
+- [逐类保持](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f3e4280509d512ddc080fd9f9641e51b932ad216/research/cell-r11/retention11/README.zh-CN.md)沿用 549 条复核队列，改变一个决定后在既有面板上使 150 个旧类都达到误拒目标。已看过的面板依然需要新输入复测。[内容寻址](../charge/GEOMETRY.md)在原组没有误收陌生查询，换成另外 16 个字典则出现 38 次，反映了同一风险。
+- [分散训练 R15](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/af5d7fdf4b0869291fabb545ba2b83ba6fdf9235/qualification/decentralized-cell-learning-r15-20261213/edit/README.zh-CN.md)对直接编辑做增量发布，保留首选，传输量从 27.015 MB 降为 6.990 MB，本机时间从 1.899 秒升到 2.575 秒。相同压缩用于 BP 仅需 2.375 MB。与[实际补位核算](../charge/WIRE.md)一样，比较方法必须计入返回指令、编码和等待。
+- [全模态 v9 的新记录](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d2be31584ee5c93a9c8050b92e443e7570d48520/experiments/multimodal_output_portfolio/v9/README.md)将一次到齐与逐步到达的输入分开。在后者可以等待新输入时，事件版本受益。训练事件驱动和阈值仍未超过同宽线性模型。低分辨率四头实验没有覆盖自由语言、可听语音或长视频的生成质量。
+
+美东 03:38 第十次通过 HeptaRuntime 查询这两笔申请。Colab 仍未观察到分配且内核提交次数为 0，Kaggle 仍为提交结果未知。未重复发起，不把未知结果记为已回收或零成本。新增复验由 Linux CPU 与 RTX 4060 进行。此次研究仍未满连续 20 小时。
