@@ -2,7 +2,7 @@
 
 **最多生成三件候选并交付其中一图一视频时，一次先导反馈的测试风险为 .488345，序贯阈值为 .489056，直接交付为 .503284。** 但原训练组内的五折验证在这一价格下会选择直接交付。因此，已经看见的收益还不足以支持默认开启查询。此处额外生成一件与查询一次均收费 .005，属研究设定。
 
-[事先记录的后续方案](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/21141b6/experiments/multimodal_output_portfolio/v10/human/BUDGET.md) · [原始生成物评价实验](generated.md) · [控制器](budget.py) · [48 个预算、价格组合的结果](budget_results.json) · [枚举和路径单测](test_budget.py)
+[事先记录的后续方案](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/21141b63bf6c7bac6ad00224c6cd4c8afd425a93/experiments/multimodal_output_portfolio/v10/human/BUDGET.md) · [原始生成物评价实验](generated.md) · [控制器](budget.py) · [48 个预算、价格组合的结果](budget_results.json) · [枚举和路径单测](test_budget.py)
 
 原始实验的外部系统每种候选都已被人单独评分。本节用这些记录回放一个按需生成的决策过程。样本仍是 457 个训练提示与 284 个测试提示。每个提示上，每件候选至多生成一次。保留先导件可避免重复生成。没有测量图像与视频的实际时间或能耗，等件计数只刻画一种资源约束。它还假设被选择的候选与预先已生成的候选相同，不会因先看到其他反馈而改变生成内容。
 

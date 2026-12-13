@@ -2,7 +2,7 @@
 
 **在全部测试提示上固定同一张图和同一段视频，只改变何时读到先导分数，调和递归效用从 1.057544 上升到 1.060493。** 由于每个提示的最终评分分布逐一相同，这部分增益无法解释为内容质量变化。如果产品目标只是提高最终交付质量，训练和验收应另外报告只由最终分布决定的指标。
 
-[时钟检验方案](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/af63264/experiments/multimodal_output_portfolio/v10/human/CLOCK.md) · [计算程序](information.py) · [主结果与树](information_results.json) · [信息集敏感性](clock_scope.py) · [补充结果](clock_scope_results.json)
+[时钟检验方案](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/af63264ed35072ba3d252c6af66a881e242b2a44/experiments/multimodal_output_portfolio/v10/human/CLOCK.md) · [计算程序](information.py) · [主结果与树](information_results.json) · [信息集敏感性](clock_scope.py) · [补充结果](clock_scope_results.json)
 
 在已经做过[指数目标与硬预算实验](generation_budget.md)的同一批 GenAI-Bench 数据上，沿用 [V9 递归约定](../../v9/nested.md) 检验一般调和 NDU。这是探索性比较。终端损失 $L$ 仍为图和视频的文本匹配分数构成的联合损失，$C$ 为两路的额外生成和先导查询价格。终值和递推为
 

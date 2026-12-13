@@ -2,7 +2,7 @@
 
 **预先为每个候选保留结算记录，可以精确复原原实验。** 将先导与最终评价改为所有候选共用的不同列时，一次反馈依然降低风险。允许放回或直接重复计分则明显夸大收益。和只做一次视频替换的朴素规则相比，完整控制器没有显示可靠优势。价格高低同样会影响判断。
 
-[检查方案](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/af63264/experiments/multimodal_output_portfolio/v10/human/SETTLEMENT.md) · [程序](settlement.py) · [汇总结果和六次分列结果](settlement_results.json) · [测试](test_settlement.py)
+[检查方案](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/af63264ed35072ba3d252c6af66a881e242b2a44/experiments/multimodal_output_portfolio/v10/human/SETTLEMENT.md) · [程序](settlement.py) · [汇总结果和六次分列结果](settlement_results.json) · [测试](test_settlement.py)
 
 沿用 [GenAI-Bench 实验](generated.md) 的 284 条测试提示、全部真人匹配度评分与系数 1.5。检查发生在看过主结果之后，冻结已评估的树，不按新指标回选。每次先导和每件额外生成各 .005。固定方案始终交付 DALL·E 3 的图和 Gen2 的视频。新增的朴素规则保留这张图。查看视频的一次先导评分，低于 3 分就换成 Pika v1。这条对照是在看过策略后设计的简化规则。树中还有[三件约束实验](generation_budget.md)的一次反馈、序贯阈值和完整自适应，以及四件免费训练下的双阈值，后者需要第四件生成额度。
 

@@ -2,7 +2,7 @@
 
 **在 284 条未参与训练的提示上，简单双阈值规则把风险损失从 .503284 降到 .475610。** 两次自由查询、自由选配的树在训练组最优，在测试组得到 .485147。风险中性树得到 .477748。这批数据支持先利用外部人类反馈筛选候选。没有证据显示更灵活的树或更高风险敏感度会进一步降低样本外损失。
 
-[冻结的主分析方案](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1ec46fb/experiments/multimodal_output_portfolio/v10/human/GENERATED_PROTOCOL.md) · [计算程序](generated.py) · [主结果及每次分支](generated_results.json) · [对联合评分假设的复核](coupling.py) · [复核结果](coupling_results.json)
+[冻结的主分析方案](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1ec46fb38b968011da82a8dac06ca042fecc0eb5/experiments/multimodal_output_portfolio/v10/human/GENERATED_PROTOCOL.md) · [计算程序](generated.py) · [主结果及每次分支](generated_results.json) · [对联合评分假设的复核](coupling.py) · [复核结果](coupling_results.json)
 
 ## 数据和能回答的问题
 
