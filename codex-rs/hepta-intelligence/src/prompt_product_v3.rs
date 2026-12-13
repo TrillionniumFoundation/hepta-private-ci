@@ -293,7 +293,7 @@ impl PromptRegistryCompiledContextV3 {
             || self.authority_snapshot.generation_vector_digest() != self.generation_vector_digest
             || self.authority_snapshot.model_tuple() != &self.model_tuple
             || self.verified_snapshot.snapshot_digest()
-                != context_snapshot(&self.authority_snapshot, None)?.snapshot_digest
+                != context_snapshot(&self.authority_snapshot, /*predecessor*/ None)?.snapshot_digest
             || self.attachment.admission_snapshot_digest()
                 != self.verified_snapshot.snapshot_digest()
         {
@@ -633,7 +633,7 @@ pub fn compile_prompt_registry_v3<T: PromptExactTokenizerV3>(
         authority: &authority_snapshot,
         expected_predecessor: None,
     };
-    let raw_snapshot = context_snapshot(&authority_snapshot, None)?;
+    let raw_snapshot = context_snapshot(&authority_snapshot, /*predecessor*/ None)?;
     let verified_snapshot = verify_admission_snapshot_v2(raw_snapshot, &verifier)
         .map_err(PromptProductV3Error::Context)?;
 
@@ -883,7 +883,7 @@ fn context_snapshot(
         authority.observed_unix_ms(),
         authority.revocation_frontier(),
         Vec::new(),
-        true,
+        /*revocation_set_complete*/ true,
         predecessor,
     )
     .map_err(PromptProductV3Error::Context)

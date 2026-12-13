@@ -83,7 +83,7 @@ impl AgentdIntelligenceProductRunnerV1 {
         fence_bytes.extend_from_slice(&generation.to_be_bytes());
         fence_bytes.extend_from_slice(&generation.to_be_bytes());
         let fence = Digest32::of_bytes(&fence_bytes).to_string();
-        self.prepare_with_run_fence(request, inputs, generation, fence, None)
+        self.prepare_with_run_fence(request, inputs, generation, fence, /*run_start*/ None)
             .await
     }
 

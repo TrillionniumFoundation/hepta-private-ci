@@ -893,10 +893,10 @@ fn encode_canonical_context(
     let envelope_end = payload.len();
     let mut segments = vec![canonical_segment(
         CanonicalContextSegmentKindV2::Envelope,
-        None,
-        None,
-        None,
-        0,
+        /*item_id*/ None,
+        /*role*/ None,
+        /*content_digest*/ None,
+        /*start*/ 0,
         envelope_end,
         &payload,
     )?];

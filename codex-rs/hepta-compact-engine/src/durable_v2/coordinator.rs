@@ -299,7 +299,7 @@ impl MemoryCheckpointCoordinatorV2 {
             publication,
             retain_source_until_unix_seconds,
             fence,
-            None,
+            /*clock*/ None,
         )
         .await
     }

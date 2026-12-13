@@ -265,8 +265,8 @@ impl CanonicalContextSerializerV2 {
         let header_end = bytes.len();
         let mut segments = vec![segment(
             CanonicalContextSegmentKindV2::Header,
-            None,
-            0,
+            /*item_id*/ None,
+            /*start*/ 0,
             header_end,
             &bytes,
         )?];

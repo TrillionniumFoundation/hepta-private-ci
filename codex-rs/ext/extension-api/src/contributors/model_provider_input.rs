@@ -128,7 +128,7 @@ impl EphemeralModelInputProposal {
             content_sha256,
             content,
             claimed_token_count,
-            false,
+            /*developer_policy*/ false,
             EPHEMERAL_MODEL_INPUT_MAX_CONTENT_BYTES,
             EPHEMERAL_MODEL_INPUT_MAX_CONTENT_TOKENS,
         )
@@ -163,7 +163,7 @@ impl EphemeralModelInputProposal {
             content_sha256,
             content,
             claimed_token_count,
-            true,
+            /*developer_policy*/ true,
             EPHEMERAL_MODEL_INPUT_MAX_CONTENT_BYTES,
             EPHEMERAL_MODEL_INPUT_MAX_CONTENT_TOKENS,
         )

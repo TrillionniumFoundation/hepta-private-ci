@@ -690,7 +690,7 @@ impl DurableCompactionStoreV1 {
         fence: PublicationFenceV2,
     ) -> Result<(), DurableCompactionError> {
         let mut clock = ClaimOperationClockV3::supplied_seconds(now);
-        self.complete_checked_event(event, None, fence, &mut clock)
+        self.complete_checked_event(event, /*claim*/ None, fence, &mut clock)
             .await
     }
 

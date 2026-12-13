@@ -35,7 +35,7 @@ fn take_request_bytes<'a>(
 }
 
 fn decode_request_u64(bytes: &mut &[u8]) -> Result<u64, PlannerExecutionError> {
-    let value = take_request_bytes(bytes, 8)?
+    let value = take_request_bytes(bytes, /*len*/ 8)?
         .try_into()
         .map_err(|_| PlannerExecutionError::ReconciliationBindingMismatch)?;
     Ok(u64::from_be_bytes(value))
@@ -56,7 +56,7 @@ fn decode_request_id(
 }
 
 fn decode_request_digest(bytes: &mut &[u8]) -> Result<Digest32, PlannerExecutionError> {
-    let value: [u8; 32] = take_request_bytes(bytes, 32)?
+    let value: [u8; 32] = take_request_bytes(bytes, /*len*/ 32)?
         .try_into()
         .map_err(|_| PlannerExecutionError::ReconciliationBindingMismatch)?;
     let digest = Digest32::from_array(value);

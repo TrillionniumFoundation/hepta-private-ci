@@ -110,8 +110,8 @@ impl CanonicalDeveloperPolicySerializerV2 {
         bytes.extend_from_slice(FRAME_OPEN);
         let mut segments = vec![segment(
             DeveloperPolicySegmentKindV2::Header,
-            None,
-            0,
+            /*item_id*/ None,
+            /*start*/ 0,
             bytes.len(),
             &bytes,
         )?];
@@ -162,7 +162,7 @@ impl CanonicalDeveloperPolicySerializerV2 {
         bytes.extend_from_slice(FRAME_CLOSE);
         segments.push(segment(
             DeveloperPolicySegmentKindV2::Footer,
-            None,
+            /*item_id*/ None,
             footer_start,
             bytes.len(),
             &bytes,

@@ -507,7 +507,7 @@ impl DurableOperationStore {
         }
         let result = match entered {
             Err(error) => {
-                release_not_dispatched_tx(&mut tx, &claim, 0, settled_at).await?;
+                release_not_dispatched_tx(&mut tx, &claim, /*retry_ms*/ 0, settled_at).await?;
                 Err(error)
             }
             Ok(DispatchEffect::Dispatched {
