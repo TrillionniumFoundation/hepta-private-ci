@@ -15,7 +15,6 @@ use matrix_sdk::SessionMeta;
 use matrix_sdk::SessionTokens;
 use pretty_assertions::assert_eq;
 
-use super::MATRIX_STARTUP_TIMEOUT;
 use super::MatrixSdkClient;
 use super::MatrixSdkError;
 use super::MatrixSession;
@@ -98,11 +97,14 @@ async fn authentication_returning_late_ready_cannot_activate_a_session() {
 async fn expired_finalization_rejects_success_without_erasing_a_written_session()
 -> Result<(), Box<dyn Error>> {
     let (_root, layout, config) = fixture()?;
+    // Build the real encrypted fixture before exercising finalization. Its
+    // preparation budget is separate from the expired deadline asserted below.
+    let fixture_deadline = tokio::time::Instant::now() + Duration::from_secs(120);
     let sidecar = MatrixSdkClient::build_until(
         &layout,
         config,
         Some("full-strength human passphrase"),
-        tokio::time::Instant::now() + MATRIX_STARTUP_TIMEOUT,
+        fixture_deadline,
     )
     .await
     .map_err(|error| format!("build finalization fixture: {error}"))?;

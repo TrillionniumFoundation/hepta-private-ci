@@ -1406,7 +1406,8 @@ run_cargo_json "$matrixd_build_json" "$product_build_target" \
 resolve_single_cargo_artifact "$agentd_build_json" codex-hepta-agentd bin false agentd_bin
 resolve_single_cargo_artifact "$matrixd_build_json" codex-hepta-matrixd bin false matrixd_bin
 resolve_single_cargo_artifact "$test_build_json" real_synapse_e2e test true test_bin
-assert_cargo_artifact_features "$agentd_build_json" codex-hepta-agentd bin '[]'
+# Cargo reports default and its declared product feature; the command requests no extras.
+assert_cargo_artifact_features "$agentd_build_json" codex-hepta-agentd bin '["default", "production-cognitive-write"]'
 assert_cargo_artifact_features \
   "$matrixd_build_json" codex-hepta-matrixd bin '["default", "real-synapse-e2e"]'
 assert_cargo_artifact_features \
