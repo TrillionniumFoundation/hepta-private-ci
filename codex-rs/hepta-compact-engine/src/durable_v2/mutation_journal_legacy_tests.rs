@@ -245,3 +245,6 @@ async fn invalid_original_terminal_columns_roll_back_the_entire_journal_migratio
         "no partial marker, key, journal or trigger may survive"
     );
 }
+
+#[path = "mutation_original_tests.rs"]
+mod original;

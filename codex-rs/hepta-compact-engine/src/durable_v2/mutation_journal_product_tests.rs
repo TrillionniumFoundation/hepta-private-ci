@@ -461,3 +461,6 @@ async fn owner_operation_namespace_rejects_cross_kind_reuse_without_effect_write
 
 #[path = "mutation_journal_legacy_tests.rs"]
 mod legacy;
+
+#[path = "mutation_transaction_tests.rs"]
+mod transaction_tests;

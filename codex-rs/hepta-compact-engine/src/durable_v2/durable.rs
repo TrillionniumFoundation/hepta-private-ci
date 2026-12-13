@@ -18,6 +18,7 @@ use crate::durable_v2::QualifiedCompactionCandidateV2;
 use crate::durable_v2::TrustEnrollmentV1;
 use crate::durable_v2::TrustedCompactionProofV1;
 use crate::durable_v2::mutation_journal;
+use crate::durable_v2::mutation_journal::transaction as mutation_transaction;
 use crate::durable_v2::mutation_journal::EffectStateV4;
 use crate::durable_v2::mutation_journal::MutationAttemptV4;
 use crate::durable_v2::mutation_journal::OperationIdentityV4;
@@ -524,6 +525,15 @@ impl DurableCompactionStoreV1 {
         if !mutation.permits_effect_write() {
             return Err(corrupt("terminal mutation has no existing exact artifact"));
         }
+        let payload = outbox_payload(bundle);
+        let authorization = mutation_transaction::issue(connection, mutation, fence,
+            mutation_transaction::Phase::Artifact).await?;
+        authorization.expect_outbox(connection, mutation_transaction::OutboxExpectation {
+            event_id: outbox_event_id(bundle.publication_digest, "checkpoint-published"),
+            event_kind: "checkpoint-published", publication_digest: bundle.publication_digest,
+            effect_digest: bundle.publication_digest, payload: &payload,
+            created_at: bundle.accepted_at_unix_seconds,
+        }).await?;
         for enrollment in [
             &bundle.trust.selector,
             &bundle.trust.generator,
@@ -549,9 +559,10 @@ impl DurableCompactionStoreV1 {
             connection,
             bundle,
             "checkpoint-published",
-            outbox_payload(bundle),
+            payload,
         )
         .await?;
+        authorization.finish(connection, fence).await?;
         Ok(bundle.receipt(DurableCompactionDisposition::Inserted))
     }
 
@@ -814,8 +825,17 @@ impl DurableCompactionStoreV1 {
                     revoked_at_unix_seconds,
                 )
                 .await?;
+                mutation_journal::complete_observed(connection, &mutation, fence, revoked_at_unix_seconds).await?;
                 return Ok(revocation_digest);
             }
+            let publication_digest = parse_digest(&publication, "revoked publication")?;
+            let authorization = mutation_transaction::issue(connection, &mutation, fence,
+                mutation_transaction::Phase::Revoke).await?;
+            authorization.expect_outbox(connection, mutation_transaction::OutboxExpectation {
+                event_id: outbox_event_id(publication_digest, "checkpoint-revoked"),
+                event_kind: "checkpoint-revoked", publication_digest, effect_digest: revocation_digest,
+                payload: &payload, created_at: revoked_at_unix_seconds,
+            }).await?;
             sqlx::query(
                 "INSERT INTO compaction_checkpoint_revocations
                  (owner_id, checkpoint_digest, revocation_digest, reason_digest, revoked_at_unix_seconds)
@@ -838,6 +858,7 @@ impl DurableCompactionStoreV1 {
             )
             .await?;
             mutation_journal::complete(connection, &mutation, fence, fence.now_unix_seconds).await?;
+            authorization.finish(connection, fence).await?;
             Ok::<_, DurableCompactionError>(revocation_digest)
         }
         .await;

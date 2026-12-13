@@ -45,6 +45,7 @@ use crate::durable_v2::durable::validate_text_identity;
 use crate::durable_v2::durable::verify_mutation_fence_with_clock;
 use crate::durable_v2::durable::verify_publication_fence;
 use crate::durable_v2::mutation_journal;
+use crate::durable_v2::mutation_journal::transaction as mutation_transaction;
 use crate::durable_v2::mutation_journal::EffectStateV4;
 use crate::durable_v2::mutation_journal::MutationAttemptV4;
 use crate::durable_v2::mutation_journal::OperationIdentityV4;
@@ -1325,6 +1326,12 @@ async fn reserve_publication_tx(
         let is_new_admission = existing.is_none();
         let mut effect = EffectStateV4::Absent;
         let mut committed_publication = None;
+        let mut prepared_new = None;
+        let transaction_fence = PublicationFenceV2 {
+            root_key_digest: root, manifest_digest: manifest,
+            lease_token_digest: fence.lease_token_digest(), lease_epoch: fence.lease_epoch(),
+            now_unix_seconds: now,
+        };
         if let Some(row) = existing {
             let request: String = row.try_get("request_digest").map_err(sql_error)?;
             let archive: String = row.try_get("archive_digest").map_err(sql_error)?;
@@ -1379,6 +1386,16 @@ async fn reserve_publication_tx(
                 EffectStateV4::Pending
             };
         } else {
+            let identity = PublicationIdentityV4::from_verified(idempotency_key, publication, retain_source_until)?;
+            let mutation = identity.prepare(connection, &transaction_fence, EffectStateV4::Absent).await?;
+            let authorization = mutation_transaction::issue(
+                connection, &mutation, &transaction_fence, mutation_transaction::Phase::Reserve,
+            ).await?;
+            for binding in publication.nonce_bindings() {
+                authorization.expect_nonce(connection, role_label(binding.role), binding.key_id.as_str(),
+                    binding.trust_epoch, binding.nonce).await?;
+            }
+            prepared_new = Some((mutation, authorization));
             sqlx::query(
                 "INSERT INTO compaction_publication_admissions_v2
                  (owner_id, idempotency_key, request_digest, archive_digest,
@@ -1469,6 +1486,10 @@ async fn reserve_publication_tx(
                     "terminal admission differs from its verified original publication",
                 ));
             }
+        }
+        if let Some((mutation, authorization)) = prepared_new {
+            authorization.finish(connection, &transaction_fence).await?;
+            return Ok(mutation);
         }
         identity
             .prepare(
@@ -1627,7 +1648,7 @@ async fn finalize_publication_tx(
         {
             // Current authority is still checked by the surrounding transaction.
             // A historical commit is evidence only, never another write grant.
-            mutation_journal::complete(
+            mutation_journal::complete_observed(
                 connection,
                 mutation,
                 fence,
@@ -1650,6 +1671,8 @@ async fn finalize_publication_tx(
             "reserved publication admission has inconsistent state",
         ));
     }
+    let authorization = mutation_transaction::issue(connection, mutation, fence,
+        mutation_transaction::finalization_phase(mutation, fence)?).await?;
     let changed = sqlx::query(
         "UPDATE compaction_publication_admissions_v2
          SET publication_digest = ?, state = 'committed',
@@ -1672,6 +1695,7 @@ async fn finalize_publication_tx(
         ));
     }
     mutation_journal::complete(connection, mutation, fence, now).await?;
+    authorization.finish(connection, fence).await?;
     Ok(())
 }
 
@@ -1878,6 +1902,7 @@ async fn release_source_retention_tx(
         if mutation.permits_effect_write() {
             return Err(corrupt("known release has a nonterminal mutation"));
         }
+        mutation_journal::complete_observed(connection, &mutation, fence, time).await?;
         return Ok(());
     }
     if state != "committed" || u64::try_from(deadline).ok().is_none_or(|value| value > now) {
@@ -1937,6 +1962,8 @@ async fn release_source_retention_tx(
         EffectStateV4::Absent,
     )
     .await?;
+    let authorization = mutation_transaction::issue(connection, &mutation, fence,
+        mutation_transaction::Phase::Release).await?;
     let changed = sqlx::query(
         "UPDATE compaction_publication_admissions_v2
          SET released_at_unix_seconds = ?
@@ -1954,6 +1981,7 @@ async fn release_source_retention_tx(
         return Err(fenced("source retention release CAS lost"));
     }
     mutation_journal::complete(connection, &mutation, fence, now).await?;
+    authorization.finish(connection, fence).await?;
     Ok(())
 }
 

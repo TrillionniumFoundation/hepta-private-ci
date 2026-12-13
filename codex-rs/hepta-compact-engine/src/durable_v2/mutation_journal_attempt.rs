@@ -23,6 +23,7 @@ pub(in crate::durable_v2) async fn prepare(
         return Err(conflict("mutation original manifest lost its owner root"));
     }
     let management = read_registry(connection, identity).await?;
+    let mut historical_completion = None;
     match management {
         None => {
             if !matches!(effect, EffectStateV4::Absent) {
@@ -56,6 +57,7 @@ pub(in crate::durable_v2) async fn prepare(
                 identity: identity.clone(),
                 management: Management::Legacy(Some(original_time)),
                 attempt: None,
+                historical_completion: None,
             });
         }
         Some(Management::Legacy(None)) => {
@@ -114,7 +116,8 @@ pub(in crate::durable_v2) async fn prepare(
                     let EffectStateV4::Committed(effect_time) = effect else {
                         return Err(corrupt("terminal mutation lacks its actual effect"));
                     };
-                    if identity.kind != Kind::Revoke && committed_at != effect_time {
+                    if identity.kind != Kind::Revoke && committed_at != effect_time
+                        && !original::original_terminal_is_unchanged(connection, &old).await? {
                         return Err(corrupt(
                             "terminal mutation differs from its original effect time",
                         ));
@@ -123,10 +126,23 @@ pub(in crate::durable_v2) async fn prepare(
                         identity: identity.clone(),
                         management: Management::Managed,
                         attempt: Some(old),
+                        historical_completion: None,
                     });
                 }
                 State::Prepared => {
-                    if !matches!(effect, EffectStateV4::Pending)
+                    let imported = original::is_imported(connection, identity).await?;
+                    historical_completion = match effect {
+                        EffectStateV4::Committed(time) if imported => Some(time),
+                        _ => None,
+                    };
+                    // The original V3 API committed preparation separately from
+                    // business writes and completion. Only exact imported rows
+                    // retain these two legitimate crash windows. No new managed
+                    // row can use this rule to repair missing business evidence.
+                    let effect_matches = matches!(effect, EffectStateV4::Pending)
+                        || (imported && matches!(effect, EffectStateV4::Absent))
+                        || historical_completion.is_some();
+                    if !effect_matches
                         || old.epoch > fence.lease_epoch
                         || (old.epoch == fence.lease_epoch && old.token != fence.lease_token_digest)
                         || old.execution_now > fence.now_unix_seconds
@@ -142,6 +158,7 @@ pub(in crate::durable_v2) async fn prepare(
         identity: identity.clone(),
         management: Management::Managed,
         attempt: Some(read_attempt(connection, identity).await?),
+        historical_completion,
     })
 }
 
@@ -271,7 +288,8 @@ pub(in crate::durable_v2) async fn complete(
         State::Prepared => {}
         _ => return Err(conflict("terminal mutation cannot be rewritten")),
     }
-    if committed_at < old.execution_now {
+    if expected.historical_completion.is_some_and(|time| time != committed_at)
+        || (committed_at < old.execution_now && expected.historical_completion != Some(committed_at)) {
         return Err(conflict(
             "mutation commit precedes its prepared observation",
         ));
@@ -311,4 +329,22 @@ pub(in crate::durable_v2) async fn complete(
         ));
     }
     Ok(())
+}
+
+pub(in crate::durable_v2) async fn complete_observed(
+    connection: &mut SqliteConnection,
+    expected: &MutationAttemptV4,
+    fence: &PublicationFenceV2,
+    effect_time: u64,
+) -> Result<(), DurableCompactionError> {
+    // Preparation already checked the actual effect in the same transaction.
+    // An original V3 completion timestamp is retained even when its historical
+    // replay changed it; it is not rewritten to the business commit timestamp.
+    let completion = match expected.attempt.as_ref().map(|row| row.state) {
+        Some(State::Committed(original)) => original,
+        Some(State::Prepared) if expected.historical_completion == Some(effect_time) => effect_time,
+        None if expected.management == Management::Legacy(Some(effect_time)) => effect_time,
+        _ => return Err(corrupt("observed terminal fact has no verified completion provenance")),
+    };
+    complete(connection, expected, fence, completion).await
 }

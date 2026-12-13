@@ -18,8 +18,15 @@ mod attempt;
 mod publication;
 #[path = "mutation_journal_schema.rs"]
 mod schema;
+#[path = "mutation_schema_objects.rs"]
+mod schema_objects;
+#[path = "mutation_original.rs"]
+mod original;
+#[path = "mutation_transaction.rs"]
+pub(super) mod transaction;
 
 pub(super) use attempt::complete;
+pub(super) use attempt::complete_observed;
 pub(super) use attempt::prepare;
 pub(super) use attempt::verify;
 pub(super) use publication::PublicationIdentityV4;
@@ -211,6 +218,7 @@ pub(super) struct MutationAttemptV4 {
     identity: OperationIdentityV4,
     management: Management,
     attempt: Option<Attempt>,
+    historical_completion: Option<u64>,
 }
 
 impl MutationAttemptV4 {
@@ -221,7 +229,7 @@ impl MutationAttemptV4 {
         &self.identity.operation
     }
     pub(super) fn permits_effect_write(&self) -> bool {
-        self.attempt
+        self.historical_completion.is_none() && self.attempt
             .as_ref()
             .is_some_and(|row| row.state == State::Prepared)
     }
@@ -289,6 +297,7 @@ async fn read_registry(
                 && journal_owner.as_deref() == Some(identity.owner.as_str())
                 && journal_operation.as_deref() == Some(identity.operation.as_str()) =>
         {
+            if origin == 3 { original::is_imported(connection, identity).await?; }
             Ok(Some(Management::Managed))
         }
         _ => Err(corrupt("invalid mutation key management relation")),

@@ -1,151 +1,70 @@
-//! Versioned, fail-closed enrollment of the private operation journal.
-
+//! Atomic enrollment and exact legacy V3 migration of private mutation protocols.
 use super::*;
-use codex_state::SqliteConfig;
+use super::schema_objects::SchemaState;
 
-type SchemaObject = (String, String, String);
-
-struct SchemaInspection {
-    installed: bool,
-    expected: Vec<SchemaObject>,
-}
-
-async fn objects(
-    connection: &mut SqliteConnection,
-) -> Result<Vec<SchemaObject>, DurableCompactionError> {
-    Ok(sqlx::query_as(
-        "SELECT type, name, sql FROM sqlite_schema WHERE sql IS NOT NULL
-         AND (name GLOB 'compaction_mutation_*' OR name GLOB 'compaction_publication_mutation*'
-              OR name = 'current_compaction_mutation_fences_v3'
-              OR tbl_name IN ('compaction_mutation_schema_v4', 'compaction_mutation_owners_v4',
-                             'compaction_mutation_keys_v4', 'compaction_mutation_fences_v4',
-                             'compaction_publication_mutations_v4')) ORDER BY type, name",
-    )
-    .fetch_all(&mut *connection)
-    .await?)
-}
-
-pub(in crate::durable_v2) async fn reject_original_v3(
-    connection: &mut SqliteConnection,
-) -> Result<(), DurableCompactionError> {
-    let original: bool = sqlx::query_scalar(
-        "SELECT EXISTS(SELECT 1 FROM sqlite_schema WHERE name IN (
-          'compaction_mutation_fences_v3', 'compaction_publication_mutations_v3',
-          'current_compaction_mutation_fences_v3', 'compaction_mutation_fence_identity_v3',
-          'compaction_mutation_fence_no_delete_v3', 'compaction_publication_mutation_no_update_v3',
-          'compaction_publication_mutation_no_delete_v3', 'compaction_admission_insert_guard_v3',
-          'compaction_admission_commit_guard_v3', 'compaction_admission_release_guard_v3',
-          'compaction_trust_insert_guard_v3', 'compaction_payload_insert_guard_v3',
-          'compaction_candidate_insert_guard_v3', 'compaction_evaluation_insert_guard_v3',
-          'compaction_proof_insert_guard_v3', 'compaction_checkpoint_insert_guard_v3',
-          'active_compaction_checkpoint_insert_guard_v3', 'active_compaction_checkpoint_update_guard_v3',
-          'compaction_published_outbox_insert_guard_v3', 'compaction_revocation_insert_guard_v3',
-          'compaction_revocation_outbox_insert_guard_v3'))",
-    ).fetch_one(&mut *connection).await?;
-    if original {
-        // The eventual V3 importer must replace its write guards atomically
-        // with complete transaction-local authorization. Never drop them here.
-        return Err(corrupt(
-            "original mutation V3 requires the coupled transaction-guard migration",
-        ));
+async fn checked_data(connection: &mut SqliteConnection, state: SchemaState) -> Result<(), DurableCompactionError> {
+    if state == SchemaState::OriginalActive { return original::validate_before_import(connection).await; }
+    if state == SchemaState::Empty { return Ok(()); }
+    let versions: Vec<(i64, i64)> = sqlx::query_as(
+        "SELECT singleton, schema_version FROM compaction_mutation_schema_v4",
+    ).fetch_all(&mut *connection).await?;
+    if versions != vec![(1, 4)] { return Err(corrupt("mutation journal version row is absent or invalid")); }
+    let foreign = sqlx::query("PRAGMA foreign_key_check").fetch_all(&mut *connection).await?;
+    if !foreign.is_empty() { return Err(corrupt("mutation schema has a broken foreign key")); }
+    if state == SchemaState::EnforcedWithArchive {
+        original::verify_archive(connection).await?;
+    } else {
+        let imported: bool = sqlx::query_scalar(
+            "SELECT EXISTS(SELECT 1 FROM compaction_mutation_keys_v4 WHERE origin_version = 3)",
+        ).fetch_one(&mut *connection).await?;
+        if imported { return Err(corrupt("managed V3 provenance is absent")); }
+    }
+    if matches!(state, SchemaState::Enforced | SchemaState::EnforcedWithArchive) {
+        transaction::ensure_empty(connection).await?;
     }
     Ok(())
 }
 
-async fn checked_schema(
-    connection: &mut SqliteConnection,
-) -> Result<SchemaInspection, DurableCompactionError> {
-    reject_original_v3(connection).await?;
-    let foreign_keys: i64 = sqlx::query_scalar("PRAGMA foreign_keys")
-        .fetch_one(&mut *connection)
-        .await?;
-    let recursive: i64 = sqlx::query_scalar("PRAGMA recursive_triggers")
-        .fetch_one(&mut *connection)
-        .await?;
-    if foreign_keys != 1 || recursive != 1 {
-        return Err(corrupt(
-            "mutation journal requires FK and recursive trigger enforcement",
-        ));
-    }
-    let before = objects(connection).await?;
-    let expected_pool = SqliteConfig::open_durable_evidence_url("sqlite::memory:").await?;
-    let mut expected = expected_pool.acquire().await?;
-    sqlx::query("CREATE TABLE compaction_owner_fence_v2(owner_id TEXT PRIMARY KEY NOT NULL)")
-        .execute(&mut *expected)
-        .await?;
-    sqlx::raw_sql(include_str!("mutation_journal_schema.sql"))
-        .execute(&mut *expected)
-        .await?;
-    let expected_objects = objects(&mut expected).await?;
-    expected.close().await?;
-    expected_pool.close().await;
-    if !before.is_empty() && before != expected_objects {
-        return Err(corrupt("partial or unknown mutation journal schema"));
-    }
-    if !before.is_empty() {
-        check_version_and_relations(connection).await?;
-    }
-    Ok(SchemaInspection {
-        installed: !before.is_empty(),
-        expected: expected_objects,
-    })
+pub(in crate::durable_v2) async fn preflight(connection: &mut SqliteConnection) -> Result<(), DurableCompactionError> {
+    let inspection = schema_objects::inspect(connection).await?;
+    checked_data(connection, inspection.state).await
 }
 
-pub(in crate::durable_v2) async fn preflight(
-    connection: &mut SqliteConnection,
-) -> Result<(), DurableCompactionError> {
-    // Reject an unknown or damaged installed journal before the first schema
-    // transaction writes any related owner or recovery metadata.
-    checked_schema(connection).await?;
-    Ok(())
-}
-
-pub(in crate::durable_v2) async fn migrate(
-    connection: &mut SqliteConnection,
-) -> Result<(), DurableCompactionError> {
-    let inspection = checked_schema(connection).await?;
-    if !inspection.installed {
-        sqlx::raw_sql(include_str!("mutation_journal_schema.sql"))
-            .execute(&mut *connection)
-            .await?;
-        sqlx::query(
-            "INSERT INTO compaction_mutation_schema_v4(singleton, schema_version) VALUES (1, 4)",
-        )
-        .execute(&mut *connection)
-        .await?;
+pub(in crate::durable_v2) async fn migrate(connection: &mut SqliteConnection) -> Result<(), DurableCompactionError> {
+    let inspection = schema_objects::inspect(connection).await?;
+    checked_data(connection, inspection.state).await?;
+    if matches!(inspection.state, SchemaState::Empty | SchemaState::OriginalActive) {
+        sqlx::raw_sql(include_str!("mutation_journal_schema.sql")).execute(&mut *connection).await?;
+        sqlx::query("INSERT INTO compaction_mutation_schema_v4(singleton, schema_version) VALUES (1, 4)")
+            .execute(&mut *connection).await?;
         sqlx::query(
             "INSERT INTO compaction_mutation_owners_v4(owner_id, protocol_version)
              SELECT owner_id, 4 FROM compaction_owner_fence_v2 ORDER BY owner_id",
-        )
-        .execute(&mut *connection)
-        .await?;
+        ).execute(&mut *connection).await?;
+        if inspection.state == SchemaState::OriginalActive {
+            sqlx::raw_sql(include_str!("mutation_original_import.sql")).execute(&mut *connection).await?;
+        }
         classify_original_keys(connection).await?;
     }
-    if objects(connection).await? != inspection.expected {
-        return Err(corrupt(
-            "mutation journal schema differs from its complete version",
-        ));
+    if inspection.state == SchemaState::OriginalActive {
+        // No original authority guard is dropped unless its complete exact
+        // schema and all copied data passed. The replacement is in this same
+        // BEGIN IMMEDIATE; any error rolls back DDL, data and old guards.
+        sqlx::raw_sql(include_str!("mutation_original_retire.sql")).execute(&mut *connection).await?;
     }
-    check_version_and_relations(connection).await
-}
-
-async fn check_version_and_relations(
-    connection: &mut SqliteConnection,
-) -> Result<(), DurableCompactionError> {
-    let versions: Vec<(i64, i64)> =
-        sqlx::query_as("SELECT singleton, schema_version FROM compaction_mutation_schema_v4")
-            .fetch_all(&mut *connection)
-            .await?;
-    if versions != vec![(1, 4)] {
-        return Err(corrupt("mutation journal version row is absent or invalid"));
+    if !matches!(inspection.state, SchemaState::Enforced | SchemaState::EnforcedWithArchive) {
+        sqlx::raw_sql(include_str!("mutation_transaction_schema.sql")).execute(&mut *connection).await?;
+        sqlx::raw_sql(include_str!("mutation_business_guards.sql")).execute(&mut *connection).await?;
+        sqlx::query("INSERT INTO compaction_mutation_write_schema_v4(singleton, schema_version) VALUES (1, 1)")
+            .execute(&mut *connection).await?;
     }
-    let foreign = sqlx::query("PRAGMA foreign_key_check")
-        .fetch_all(&mut *connection)
-        .await?;
-    if !foreign.is_empty() {
-        return Err(corrupt("mutation migration found a broken foreign key"));
+    if schema_objects::objects(connection).await? != inspection.expected {
+        return Err(corrupt("mutation protocol differs from its complete canonical schema"));
     }
-    Ok(())
+    let final_state = if matches!(inspection.state, SchemaState::OriginalActive | SchemaState::EnforcedWithArchive) {
+        SchemaState::EnforcedWithArchive
+    } else { SchemaState::Enforced };
+    checked_data(connection, final_state).await
 }
 
 pub(in crate::durable_v2) struct OwnerEnrollmentV4 {
@@ -193,6 +112,12 @@ async fn insert_legacy(
     terminal: Option<u64>,
 ) -> Result<(), DurableCompactionError> {
     identity.validate()?;
+    if read_registry(connection, identity).await?.is_some() {
+        if !original::is_imported(connection, identity).await? {
+            return Err(corrupt("pre-upgrade fact collides with an unrelated mutation key"));
+        }
+        return Ok(());
+    }
     sqlx::query(
         "INSERT INTO compaction_mutation_keys_v4
          (owner_id, operation_id, operation_kind, target_digest, auxiliary_digest,
