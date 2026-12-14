@@ -47,6 +47,9 @@ class ConfinedFlow:
     Theta is (coupling gain, adaptation rate, liquidity amplitude). A graph row
     has absolute sum <=1; the gain has absolute value <=.5. Exogenous input has
     absolute value <=.05. All integration occurs in margin, never absolute V.
+    State ends in 3*cells; theta is shared (3,) or has the identical batch shape.
+    Drive is scalar, cell-wise (cells,), or has the state batch shape plus cells.
+    The mathematical domain is x in [-1,.3], h in [0,1.62], z in [-2,.6].
     """
 
     def __init__(self, graph=None, strength=4.0):
@@ -69,8 +72,14 @@ class ConfinedFlow:
             if (value.dtype not in (np.dtype("float64"), np.dtype("complex128"))
                     or not np.all(np.isfinite(value))):
                 raise ValueError(name + " requires finite binary64 or complex probes")
-        if state.shape[-1] != 3 * self.cells or theta.shape[-1] != 3:
+        if (state.ndim < 1 or theta.ndim < 1
+                or state.shape[-1] != 3 * self.cells or theta.shape[-1] != 3):
             raise ValueError("state or parameter shape")
+        if theta.ndim != 1 and theta.shape[:-1] != state.shape[:-1]:
+            raise ValueError("theta must be shared or match the state batch shape")
+        low, high = np.tile([LOW, 0.0, -2.0], self.cells), np.tile([HIGH, 1.62, .6], self.cells)
+        if np.any(state.real < low) or np.any(state.real > high):
+            raise ValueError("state outside declared invariant rectangle")
         w, eta, amplitude = np.moveaxis(theta.real, -1, 0)
         if (np.any(abs(w) > .5) or np.any(eta < .3) or np.any(eta > 1.2)
                 or np.any(abs(amplitude) > .00049)):
@@ -94,6 +103,8 @@ class ConfinedFlow:
         external = np.asarray(drive)
         if not np.all(np.isfinite(external)) or np.any(abs(external.real) > .05):
             raise ValueError("external drive guard")
+        if external.ndim and external.shape not in ((self.cells,), x.shape):
+            raise ValueError("drive must be scalar, cell-wise, or match the state batch")
         incoming = external + theta[..., 0, None] * (b @ self.graph.T) / .001
         fa = -(1 + .25 * call / (1 + call)) * (x - .05) - 1.62 * risk + h + incoming
         dh = .03 * (1.62 * risk - h)
@@ -109,6 +120,9 @@ class ConfinedFlow:
 
     def local_derivatives(self, state, theta, drive=0.0):
         """Derivative of the selected C1 branch, without finite differencing."""
+        state, theta = self.validate(state, theta)
+        if state.ndim != 1 or theta.ndim != 1:
+            raise ValueError("local Jacobian requires one state and one parameter vector")
         n = state.size
         sy = np.broadcast_to(state, (n + 3, n)).astype(np.complex128).copy()
         st = np.broadcast_to(theta, (n + 3, 3)).astype(np.complex128).copy()
@@ -121,6 +135,7 @@ class ConfinedFlow:
 
     def step(self, state, theta, dt=MAX_STEP, derivatives=False, drive=0.0):
         """Autonomous or held-input SSPRK3; return the actual discrete Jacobian."""
+        state, theta = self.validate(state, theta)
         if not np.isfinite(dt) or not 0 < dt <= MAX_STEP:
             raise ValueError("SSPRK3 step outside the declared bound")
         if not derivatives:
@@ -151,6 +166,9 @@ class ConfinedFlow:
         return .5 * np.sum(weights * (absolute - target) ** 2, axis=-1)
 
     def terminal_derivatives(self, state, theta):
+        state, theta = self.validate(state, theta)
+        if state.ndim != 1 or theta.ndim != 1:
+            raise ValueError("terminal derivative requires one state and one parameter vector")
         n, epsilon = state.size, 1e-28
         sy = np.broadcast_to(state, (n + 3, n)).astype(np.complex128).copy()
         st = np.broadcast_to(theta, (n + 3, 3)).astype(np.complex128).copy()
