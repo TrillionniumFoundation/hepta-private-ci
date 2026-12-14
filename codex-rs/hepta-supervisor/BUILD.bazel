@@ -31,7 +31,11 @@ codex_rust_crate(
     build_script_enabled = False,
     crate_name = "codex_hepta_supervisor",
     # The product test and its small binary share the exact child handlers.
-    integration_compile_data_extra = ["src/bin/paired_fixture_support/mod.rs"],
+    integration_compile_data_extra = [
+        "src/bin/paired_fixture_support/agent_fixture.rs",
+        "src/bin/paired_fixture_support/agent_fixture_tests.rs",
+        "src/bin/paired_fixture_support/mod.rs",
+    ],
     # This target serially exercises two- and five-pair process fleets.
     # The five-minute default has cut off real adoption on macOS ARM.
     integration_test_timeout_overrides = {
