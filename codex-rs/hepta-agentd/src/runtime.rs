@@ -620,6 +620,7 @@ async fn monitor_runtime(
 
 async fn probe_app_server(identity: &AgentdIdentity) -> Result<(), AgentdError> {
     let socket_path = AbsolutePathBuf::from_absolute_path(&identity.app_server_socket)?;
+    let expected_home = AbsolutePathBuf::from_absolute_path_checked(&identity.home_root)?;
     let client = timeout(
         APP_SERVER_PROBE_TIMEOUT,
         RemoteAppServerClient::connect(RemoteAppServerConnectArgs {
@@ -634,7 +635,7 @@ async fn probe_app_server(identity: &AgentdIdentity) -> Result<(), AgentdError> 
     )
     .await
     .map_err(|_| AgentdError::Protocol("App Server readiness probe timed out".to_string()))??;
-    let expected_home = identity.home_root.to_string_lossy();
+    let expected_home = expected_home.to_string_lossy();
     if client.codex_home() != Some(expected_home.as_ref()) {
         let actual = client.codex_home().unwrap_or("<missing>").to_string();
         let _ = client.shutdown().await;
