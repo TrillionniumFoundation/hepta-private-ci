@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.cell.q24-rounded-source-pins.v1",
+  "compiler_sha256": "b1c851a0896fa6071f800e1146c3c27d0c6cf85059e9a6281b46d42908a3f59f",
+  "compiler_authoring_sha256": "27ca2a8a6da366214cd4d611f0c1aeffff993f325db87b158ca67f2916f96cfa",
+  "compiler_source_sha256": "f76f619d5011f06d2503fff6c6f5433cd60f29931ba3541cc41d8f2a22832e73",
+  "stack_profile_sha256": "c09ea156d0c5f52c4e71ed2dd8d5457acb34339575b174fcb8ca993d633bbcd3",
+  "original_rust_sha256": "2675fd4f54a24996e68635f305cfc3ba18bcdca2aab3d183c6b21ec97bbfdb4e",
+  "original_hia_manifest_sha256": "3d0215fc7b6fd055fd3b9be2c8c27ad5a1f67237a7519c1ea7e03cc597dea270",
+  "prior_performance_manifest_sha256": "652d59eb1dbb000d61456dd77948b3f8f279318915cc712b9d5eeba02f356f0d",
+  "prior_performance_protocol_sha256": "02197281242860a9a961fd51b9950f2e462f4de98a6bf8b0f68dee5429858e42",
+  "prior_performance_driver_sha256": "555eb4e164b683ed15c4447f3af3701379484a3b405c727356582b0c5ed3501e",
+  "baseline_sha256": "22d9961785d2065f71bf177cca455c5e94c180e68ecdfa92922a414178c3fd98",
+  "candidate_sha256": "abd9df8f10d3275a89fa25721cedddc40f1779901bd7398a73bd1129e85cbab1",
+  "clock_loop_sha256": "bbc82df478a38183aa4d3fb9308e0b443cd478f976098bf0b7e42d4f2e123077",
+  "frozen_protocol_sha256": "6f220bb1dbb36d0b5ccb7a442b14545c1039f935476316861a762d901f068a98",
+  "corpus_jsonl_sha256": "98dbbd659f9316b0fc5f6e0dcf29d53fb87cccb4b945a3130b9029f3a43d3464",
+  "changed_functions": [
+    "rounded"
+  ],
+  "unchanged_functions": [
+    "word",
+    "put",
+    "abs64",
+    "clip",
+    "raw_delta",
+    "count_change",
+    "plasticity_step"
+  ],
+  "functions": {
+    "word": {
+      "baseline_sha256": "13897b86d51ee3822983736217d4888bc5ae52b0175e6e4d70dc9d6431b0244a",
+      "candidate_sha256": "13897b86d51ee3822983736217d4888bc5ae52b0175e6e4d70dc9d6431b0244a",
+      "identical": true
+    },
+    "put": {
+      "baseline_sha256": "560d40596ea6e5a4a62b5f65321d64a5aa3383a259cbd4075e031adcdf0aab58",
+      "candidate_sha256": "560d40596ea6e5a4a62b5f65321d64a5aa3383a259cbd4075e031adcdf0aab58",
+      "identical": true
+    },
+    "abs64": {
+      "baseline_sha256": "068eccd8bcd57bb5c9a412b3b3d9f853bf9b1c4a5402671a65b3400d4fa41ac8",
+      "candidate_sha256": "068eccd8bcd57bb5c9a412b3b3d9f853bf9b1c4a5402671a65b3400d4fa41ac8",
+      "identical": true
+    },
+    "rounded": {
+      "baseline_sha256": "3aec262d00941b87e62dbe66a3b51514003d84bd676ca3f67b436094301b432f",
+      "candidate_sha256": "b62c0dc263c5dacfe3fcab5b491abed0edd75fb2c674d0dfe2623b760681c58a",
+      "identical": false
+    },
+    "clip": {
+      "baseline_sha256": "21ba75d7189c432645a50b0955393f3358d2ee8526eea6f2963a87afa0391726",
+      "candidate_sha256": "21ba75d7189c432645a50b0955393f3358d2ee8526eea6f2963a87afa0391726",
+      "identical": true
+    },
+    "raw_delta": {
+      "baseline_sha256": "9cd9e18ca7ed7a5402de71fcf5f0f943f4cd0aa478b6d5187b5c159f6263844a",
+      "candidate_sha256": "9cd9e18ca7ed7a5402de71fcf5f0f943f4cd0aa478b6d5187b5c159f6263844a",
+      "identical": true
+    },
+    "count_change": {
+      "baseline_sha256": "dc544bdf73d06423dde9e6bedf515e1ef54322182f8a8953d265a7a2f1e5c07c",
+      "candidate_sha256": "dc544bdf73d06423dde9e6bedf515e1ef54322182f8a8953d265a7a2f1e5c07c",
+      "identical": true
+    },
+    "plasticity_step": {
+      "baseline_sha256": "6675d3150270b0b1890492ca028b88e4d377c3e1c0520c0cecaebff5ff228b84",
+      "candidate_sha256": "6675d3150270b0b1890492ca028b88e4d377c3e1c0520c0cecaebff5ff228b84",
+      "identical": true
+    }
+  },
+  "no_compiler_change": true,
+  "no_memory_primitive_change": true,
+  "no_domain_change": true,
+  "two_ties_even_rounds_retained": true,
+  "general_projection_division_retained": true,
+  "expected_rustc_version": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "path_scope": "Runtime CLI supplies restored host inputs. Prior host paths are not asserted to exist."
+}
