@@ -14,6 +14,7 @@ from torch.nn import functional as F
 
 PRICE_SOURCE = '222a6f3734964458d9421add6b5778502a804acca8504474dd10e55a3217bba0'
 NEW = 'f586be7740388b7a4f793a7d2ec030ec9afbadc7bbee3c996961fa7704651cd7'
+NEW_RESULT_RAW = 'c29975a8ccf1e6f5ec0611f5e872d2a167d7a31c34fb390f7c7cfcf3e6a84ff8'
 STRENGTHS = (.1, .3, 1., 3., 10.)
 METHODS = ('zero_guard', 'old_fixed_B', 'old_free_rank', 'old_naive_svd')
 KEYS = {'A1': 'model.scorer.1.A', 'B1': 'model.scorer.1.B',
@@ -163,7 +164,7 @@ def main():
     zo=np.full((935, 7), np.nan, dtype='float32'); zn=zo.copy()
     zo[bc]=predict(old, ids); zn[bc]=predict(new, ids)
     parity=float(np.abs(zo[bc].astype(float)-cached[bc]).max()); assert parity<5.e-5
-    previous=json.loads(R.pinned(cfg['new_result'], '65101da16548a8d6fccbf42a0cc81c9c9650e615f582b99c957a9f360ff4b8c7'))
+    previous=json.loads(R.pinned(cfg['new_result'], NEW_RESULT_RAW))
     selected=next(q for q in previous['candidates'] if q['id']==previous['C_selected'])
     assert selected['candidate_sha256']==NEW
     for mask, name in [(B, 'B'), (C, 'C')]:
@@ -179,6 +180,7 @@ def main():
     newprod={j:new['B'+str(j)].numpy().astype(float)@new['A'+str(j)].numpy().astype(float) for j in (1,3)}
     out=dict(schema='hepta.wsp.alter-checkpoint.v1', complete=False,
              source_sha256=R.ADAPTER, new_sha256=NEW, base_sha256=R.BASE,
+             new_result_raw_sha256=NEW_RESULT_RAW,
              settlement_sha256=R.SETTLED, block_sha256=blocks,
              source_parity_max_abs=parity, new_BC_parity=True, effective_lora_scale=1,
              guard_rows=int(guard.sum()), new_rows=int(fit.sum()), options=7,
