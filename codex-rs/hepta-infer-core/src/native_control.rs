@@ -280,6 +280,7 @@ impl DurableInferenceControl {
             .maximum_in_flight
             .is_some_and(|limit| limit != maximum_in_flight)
             || self.records.contains_key(&request.request_id)
+            || self.neuron.records.contains_key(&request.request_id)
         {
             return Err(Error::Conflict);
         }
@@ -290,7 +291,9 @@ impl DurableInferenceControl {
                 Err(Error::Conflict)
             };
         }
-        if self.records.len() + self.native.records.len() >= self.capacity {
+        if self.records.len() + self.native.records.len() + self.neuron.records.len()
+            >= self.capacity
+        {
             return Err(Error::CapacityExceeded);
         }
         self.ensure_native_dispatch_space()?;
@@ -479,6 +482,7 @@ impl DurableInferenceControl {
             .journal_bytes
             .checked_add(self.capture.pending_response_bytes())
             .and_then(|bytes| bytes.checked_add(self.material.pending_completion_bytes()))
+            .and_then(|bytes| bytes.checked_add(self.neuron.pending_completion_bytes()))
             .ok_or(Error::ArithmeticOverflow)?;
         if committed_and_reserved
             > super::MAX_JOURNAL_BYTES - 2 * super::MAX_JOURNAL_LINE_BYTES as u64

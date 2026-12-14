@@ -407,6 +407,37 @@ fn missing_child_is_rejected_before_any_snapshot() {
 }
 
 #[test]
+fn stale_snapshot_is_rejected_without_mutating_the_parent() {
+    let parent = parent();
+    let original = parent.clone();
+    let mut owner = CellSplitMigrationOwnerV1::new_in_memory(
+        plan(&parent),
+        digest("handoff"),
+        parent,
+        children(),
+    )
+    .expect("owner");
+    let snapshot = owner.snapshot(generation(/* value */ 7)).expect("snapshot");
+    let mut stale = snapshot.clone();
+    stale.push(/* value */ b' ');
+    assert!(
+        owner
+            .migrate(&stale, generation(/* value */ 7), generation(/* value */ 8))
+            .is_err()
+    );
+    assert_eq!(owner.state().parent, original);
+    assert!(
+        owner
+            .rollback(
+                &snapshot,
+                generation(/* value */ 7),
+                generation(/* value */ 8)
+            )
+            .is_ok()
+    );
+}
+
+#[test]
 fn retained_journal_rejects_changed_plan_or_handoff_before_and_after_commit() {
     type PlanMutation = fn(&mut CellSplitPlanV1);
     let changes: [(&str, PlanMutation); 5] = [
@@ -543,10 +574,13 @@ fn legacy_journal_without_plan_identity_is_preserved_and_refused() {
     let path = directory.path().join("legacy.journal");
     let initial = parent();
     let original_plan = plan(&initial);
-    let persisted = encode_state(&CellSplitCommittedStateV1 {
-        parent: initial,
-        children: Vec::new(),
-    })
+    let persisted = encode_state(
+        &CellSplitCommittedStateV1 {
+            parent: initial,
+            children: Vec::new(),
+        },
+        /* parameter_bundle_owner */ None,
+    )
     .expect("legacy state");
     let record = serde_json::to_vec(&(1_u64, "empty", &persisted)).expect("legacy record");
     let mut legacy = LegacyEnvelopeV1 {
@@ -789,7 +823,7 @@ fn audit_directory_sync_error_quarantines_commit() {
         Ok(CellSplitPhaseV1::Committed)
     );
     assert_eq!(
-        decode_state(&envelope.state).expect("state"),
+        decode_state(&envelope.state).expect("state").0,
         *owner.state()
     );
     assert!(

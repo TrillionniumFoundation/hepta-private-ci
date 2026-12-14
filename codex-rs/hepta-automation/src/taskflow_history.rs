@@ -4,6 +4,8 @@
 //! Continuations pin the original projection and tail, and grant no mutation,
 //! scheduler, provider, or effect authority.
 
+use std::fmt;
+
 use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::Sha256Digest;
 use serde::Serialize;
@@ -16,6 +18,7 @@ use super::TASKFLOW_EVENT_CHAIN_QUERY;
 use super::TASKFLOW_VERIFY_PAGE_ROWS;
 use super::TaskFlowError;
 use super::TaskFlowRun;
+use super::TaskFlowRunState;
 use super::ZERO_DIGEST;
 use super::corrupt;
 use super::load_taskflow_run_tx;
@@ -26,7 +29,7 @@ use super::validate_text;
 
 /// One immutable event projected only after the complete run history verifies.
 /// Payloads are evidence for the caller; they are never executable instructions.
-#[derive(Clone, Debug, Eq, PartialEq, Serialize)]
+#[derive(Clone, Eq, PartialEq, Serialize)]
 pub struct TaskFlowEvent {
     pub owner_agent_id: AgentId,
     pub run_id: String,
@@ -34,6 +37,7 @@ pub struct TaskFlowEvent {
     pub command_id: String,
     pub command_digest: Sha256Digest,
     pub transition: String,
+    #[serde(skip_serializing)]
     pub payload_json: String,
     pub revision: u64,
     pub state_digest: Sha256Digest,
@@ -42,12 +46,82 @@ pub struct TaskFlowEvent {
     pub owner_id: Option<String>,
     pub owner_epoch: Option<u64>,
     pub generation: Option<u64>,
-    pub fencing_token: Option<String>,
+}
+
+impl fmt::Debug for TaskFlowEvent {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter
+            .debug_struct("TaskFlowEvent")
+            .field("run_id", &self.run_id)
+            .field("event_seq", &self.event_seq)
+            .field("transition", &self.transition)
+            .finish_non_exhaustive()
+    }
+}
+
+/// Read-only run identity and lifecycle metadata, not a lease or writer fence.
+#[derive(Clone, Eq, PartialEq, Serialize)]
+pub struct TaskFlowEventRun {
+    pub owner_agent_id: AgentId,
+    pub run_id: String,
+    pub workflow_id: String,
+    pub workflow_version: u32,
+    pub definition_digest: Sha256Digest,
+    pub thread_id: String,
+    pub state: TaskFlowRunState,
+    pub revision: u64,
+    pub current_node: String,
+    pub state_digest: Sha256Digest,
+    #[serde(skip_serializing)]
+    verified_run: TaskFlowRun,
+}
+
+impl TaskFlowEventRun {
+    /// Compare the wait identity replayed by an owner without giving the
+    /// observer a token it can pass back to an effect or writer API.
+    pub fn matches_wait_token(&self, replayed: Option<&str>) -> bool {
+        self.verified_run.wait_token.as_deref() == replayed
+    }
+
+    /// Match the exact run originally returned by an owner operation, without
+    /// exposing its lease fields through this read-only view.
+    pub fn matches_verified_snapshot(&self, expected: &TaskFlowRun) -> bool {
+        &self.verified_run == expected
+    }
+}
+
+impl fmt::Debug for TaskFlowEventRun {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter
+            .debug_struct("TaskFlowEventRun")
+            .field("run_id", &self.run_id)
+            .field("state", &self.state)
+            .field("revision", &self.revision)
+            .finish_non_exhaustive()
+    }
+}
+
+impl From<&TaskFlowRun> for TaskFlowEventRun {
+    fn from(run: &TaskFlowRun) -> Self {
+        Self {
+            owner_agent_id: run.owner_agent_id.clone(),
+            run_id: run.run_id.clone(),
+            workflow_id: run.workflow_id.clone(),
+            workflow_version: run.workflow_version,
+            definition_digest: run.definition_digest.clone(),
+            thread_id: run.thread_id.clone(),
+            state: run.state,
+            revision: run.revision,
+            current_node: run.current_node.clone(),
+            state_digest: run.state_digest.clone(),
+            verified_run: run.clone(),
+        }
+    }
 }
 
 /// An opaque continuation tied to the exact previously verified history.
 /// Restart from the first page if the run or its history changes.
-#[derive(Clone, Debug, Eq, PartialEq, Serialize)]
+#[derive(Clone, Eq, PartialEq)]
 pub struct TaskFlowEventCursor {
     run: TaskFlowRun,
     tail_sequence: u64,
@@ -56,11 +130,22 @@ pub struct TaskFlowEventCursor {
     previous_event_digest: Sha256Digest,
 }
 
-/// At most one verifier-sized page of events and its original run projection.
+impl fmt::Debug for TaskFlowEventCursor {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter
+            .debug_struct("TaskFlowEventCursor")
+            .field("next_sequence", &self.next_sequence)
+            .finish_non_exhaustive()
+    }
+}
+
+/// At most one verifier-sized page of events and its stable run view.
+/// Raw historical payload is only for an explicit, authorized owner read.
 #[derive(Clone, Debug, Eq, PartialEq, Serialize)]
 pub struct TaskFlowEventPage {
-    pub run: TaskFlowRun,
+    pub run: TaskFlowEventRun,
     pub events: Vec<TaskFlowEvent>,
+    #[serde(skip_serializing)]
     pub next_cursor: Option<TaskFlowEventCursor>,
 }
 
@@ -169,7 +254,7 @@ impl AutomationStore {
             .await
             .map_err(|_| TaskFlowError::Unavailable)?;
         Ok(TaskFlowEventPage {
-            run,
+            run: TaskFlowEventRun::from(&run),
             events,
             next_cursor,
         })
@@ -239,9 +324,6 @@ fn taskflow_event_from_row(
             .map_err(|_| corrupt("TaskFlow event generation column"))?
             .map(to_u64)
             .transpose()?,
-        fencing_token: row
-            .try_get("fencing_token")
-            .map_err(|_| corrupt("TaskFlow event fencing token column"))?,
     })
 }
 

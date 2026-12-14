@@ -279,7 +279,7 @@ fn validate_request_view(
     Ok(())
 }
 
-fn validate_runtime_tuple(
+pub(crate) fn validate_runtime_tuple(
     request: &NeuronFeatureRequestViewV1<'_>,
     runtime: &NeuronModelRuntimeTupleV1,
 ) -> Result<(), NeuronFeatureContractError> {

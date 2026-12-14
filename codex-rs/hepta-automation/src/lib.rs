@@ -178,6 +178,7 @@ pub use taskflow::TaskFlowError;
 pub use taskflow::TaskFlowEvent;
 pub use taskflow::TaskFlowEventCursor;
 pub use taskflow::TaskFlowEventPage;
+pub use taskflow::TaskFlowEventRun;
 pub use taskflow::TaskFlowFence;
 pub use taskflow::TaskFlowNodeKind;
 pub use taskflow::TaskFlowNodeSpec;

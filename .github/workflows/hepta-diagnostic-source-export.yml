@@ -4,7 +4,17 @@ on:
   # Automatic pull-request and main-branch fan-out is owned by the two
   # aggregate checks. Deep qualifications remain reusable and manually runnable.
   workflow_call:
+    inputs:
+      update_cargo_workspace_lock:
+        description: Produce and retain a Cargo workspace lock candidate before Bazel diagnostics.
+        type: boolean
+        default: false
   workflow_dispatch:
+    inputs:
+      update_cargo_workspace_lock:
+        description: Produce and retain a Cargo workspace lock candidate before Bazel diagnostics.
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -115,6 +125,126 @@ jobs:
         with:
           target: x86_64-unknown-linux-gnu
           cache-scope: diagnostic-lock
+
+      - name: Install Rust for optional Cargo lock generation
+        if: ${{ inputs.update_cargo_workspace_lock }}
+        uses: dtolnay/rust-toolchain@e081816240890017053eacbb1bdf337761dc5582
+        with:
+          toolchain: 1.96.0
+
+      - name: Produce optional Cargo workspace lock candidate
+        if: ${{ inputs.update_cargo_workspace_lock }}
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          RUSTUP_TOOLCHAIN: 1.96.0
+          CARGO_TERM_COLOR: never
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          git diff --exit-code
+          git diff --cached --exit-code
+          output=.hepta-diagnostics/cargo-workspace-lock
+          mkdir -p "$output"
+          printf '%s\n' "$EXPECTED_SHA" > "$output/source-sha.txt"
+          git rev-parse 'HEAD^{tree}' > "$output/source-tree.txt"
+          cp codex-rs/Cargo.lock "$output/Cargo.lock.before"
+          set +e
+          (cd codex-rs && cargo update --workspace) > "$output/cargo-update.log" 2>&1
+          update_status=$?
+          printf '%s\n' "$update_status" > "$output/cargo-update.exit"
+          cp codex-rs/Cargo.lock "$output/Cargo.lock"
+          git diff --no-ext-diff --binary -- codex-rs/Cargo.lock > "$output/Cargo.lock.patch"
+          sha256sum "$output/Cargo.lock.before" "$output/Cargo.lock" "$output/Cargo.lock.patch" > "$output/SHA256SUMS"
+          python3 - <<'PY' > "$output/lock-validation.json" 2> "$output/lock-validation.stderr"
+          import collections
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          import tomllib
+
+          output = Path(".hepta-diagnostics/cargo-workspace-lock")
+          before_bytes = (output / "Cargo.lock.before").read_bytes()
+          after_bytes = (output / "Cargo.lock").read_bytes()
+          before = tomllib.loads(before_bytes.decode("utf-8"))
+          after = tomllib.loads(after_bytes.decode("utf-8"))
+
+          def git(*args):
+              return subprocess.check_output(["git", *args])
+
+          def external_records(lock):
+              return collections.Counter(
+                  json.dumps(package, sort_keys=True, separators=(",", ":"))
+                  for package in lock.get("package", [])
+                  if package.get("source") is not None
+              )
+
+          def local_records(lock):
+              return [package for package in lock.get("package", [])
+                      if package.get("source") is None]
+
+          old_external = external_records(before)
+          new_external = external_records(after)
+          changed = git("diff", "--name-only", "--no-renames", "-z", "HEAD", "--").split(b"\0")
+          changed = [path.decode("utf-8") for path in changed if path]
+          staged = git("diff", "--cached", "--name-only", "-z").split(b"\0")
+          staged = [path.decode("utf-8") for path in staged if path]
+          untracked = git("ls-files", "--others", "--exclude-standard", "-z").split(b"\0")
+          untracked = [path.decode("utf-8") for path in untracked
+                       if path and not path.startswith(b".hepta-diagnostics/")]
+          head = git("rev-parse", "HEAD").decode().strip()
+          report = {
+              "expected_source_sha": os.environ["EXPECTED_SHA"],
+              "observed_source_sha": head,
+              "source_tree": git("rev-parse", "HEAD^{tree}").decode().strip(),
+              "cargo_update_exit": int((output / "cargo-update.exit").read_text()),
+              "before_sha256": hashlib.sha256(before_bytes).hexdigest(),
+              "after_sha256": hashlib.sha256(after_bytes).hexdigest(),
+              "before_package_count": len(before.get("package", [])),
+              "after_package_count": len(after.get("package", [])),
+              "external_records_unchanged": old_external == new_external,
+              "external_records_removed": list((old_external - new_external).elements()),
+              "external_records_added": list((new_external - old_external).elements()),
+              "local_records_before": local_records(before),
+              "local_records_after": local_records(after),
+              "changed_tracked_paths": changed,
+              "changed_index_paths": staged,
+              "unexpected_untracked_paths": untracked,
+              "lock_version_unchanged": before.get("version") == after.get("version"),
+              "scope": "Generated candidate only; no product build or test requested.",
+          }
+          report["accepted_for_bazel_diagnostic"] = (
+              head == os.environ["EXPECTED_SHA"]
+              and report["cargo_update_exit"] == 0
+              and report["external_records_unchanged"]
+              and report["lock_version_unchanged"]
+              and set(changed) <= {"codex-rs/Cargo.lock"}
+              and not staged
+              and not untracked
+          )
+          print(json.dumps(report, indent=2, sort_keys=True))
+          sys.exit(0 if report["accepted_for_bazel_diagnostic"] else 1)
+          PY
+          verification_status=$?
+          printf '%s\n' "$verification_status" > "$output/lock-validation.exit"
+          set -e
+          if [ "$update_status" -ne 0 ]; then
+            exit "$update_status"
+          fi
+          exit "$verification_status"
+
+      - name: Retain optional Cargo workspace lock candidate
+        if: ${{ always() && inputs.update_cargo_workspace_lock }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hepta-cargo-workspace-lock-${{ github.event.pull_request.head.sha || github.sha }}
+          path: .hepta-diagnostics/cargo-workspace-lock
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
 
       - name: Generate exact Bazel lock candidate
         shell: bash

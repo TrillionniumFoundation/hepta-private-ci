@@ -56,7 +56,8 @@ required_boundary_ids = [
   "authority_lease_dispatch_witness",
   "final_use_async_dispatch_fence",
   "automation_taskflow_provider_effect_bridge",
-  "final_use_guarded_effect"
+  "final_use_guarded_effect",
+  "final_use_effect_witness"
 ]
 
 [[boundary]]
@@ -242,8 +243,8 @@ id = "final_use_dispatch_witness"
 symbol = "dispatch_final_use_with_witness"
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn dispatch_final_use_with_witness", "VerifiedUseTokenWitnessV1", "DispatchEntry"]
-product_callers = []
-caller_markers = []
+product_callers = ["codex-rs/hepta-infer-worker-host/src/neuron_feature_intent.rs"]
+caller_markers = ["dispatch_final_use_with_witness", "plan.require_current(owner)?", "record_neuron_feature_dispatch"]
 
 [[boundary]]
 id = "final_use_dispatch_raw"
@@ -711,4 +712,43 @@ required = [
 forbidden = [
   "pub mod dev_native_record",
   "pub mod dev_native_record_host",
+]
+
+# Dedicated single-feature intent: this exact caller persists local intent only.
+[[protected_file]]
+path = "codex-rs/hepta-infer-worker-host/src/neuron_feature_intent.rs"
+required = ["pub fn prepare_neuron_feature_intent(", "token: VerifiedUseToken", "plan.require_current(owner)?", "neuron.feature.worker.v1", "dispatch_final_use_with_witness", "reference.binding_sha256 != self.expected_binding_sha256", "witness.authority_epoch != context.authority_epoch", "record_neuron_feature_dispatch"]
+forbidden = ["FinalUseAuthority::open", "SigningKey", ".claim(", ".claim_controlled(", ".run_neuron", ".execute("]
+
+
+# Same original active-effect fence; the witness does not authorize another call.
+[[boundary]]
+id = "final_use_effect_witness"
+symbol = "effect_final_use_with_witness"
+definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
+definition_markers = ["pub fn effect_final_use_with_witness", "enter_verified_effect_witness", "validate_grant_live", "active_dispatches.fetch_add", "ActiveDispatchGuard"]
+product_callers = ["codex-rs/hepta-infer-worker-host/src/neuron_feature_dispatch.rs"]
+caller_markers = ["token: VerifiedUseToken", "intent\n        .require_current(owner)", "assignment.require_ndu", "record_neuron_feature_dispatch_with_abort", "run_bound_neuron_feature_metered"]
+
+[[protected_file]]
+path = "codex-rs/hepta-infer-worker-host/src/neuron_feature_dispatch.rs"
+required = [
+  "effect_final_use_with_witness",
+  "owner.revalidate_current_projection(projection)?",
+  "context.ndu_snapshot_digest != projection.digest().to_string()",
+  "worker\n        .check_neuron_feature_assignment",
+  "record_neuron_feature_dispatch_with_abort",
+  "driver_entered = true",
+  "drop(abort.take())",
+  "worker.fence_neuron_feature_worker()",
+  "mark_neuron_feature_indeterminate",
+  "observed_usage_units: None",
+]
+forbidden = [
+  "FinalUseAuthority::open",
+  "SigningKey",
+  ".claim(",
+  ".claim_controlled(",
+  ".settle(",
+  "unwrap_or(0)",
 ]

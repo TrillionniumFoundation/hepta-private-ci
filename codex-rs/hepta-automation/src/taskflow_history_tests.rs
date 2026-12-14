@@ -9,6 +9,8 @@ use crate::TaskFlowCommand;
 use crate::TaskFlowCommandStatus;
 use crate::TaskFlowDefinition;
 use crate::TaskFlowEdgeSpec;
+use crate::TaskFlowError;
+use crate::TaskFlowEventRun;
 use crate::TaskFlowFence;
 use crate::TaskFlowNodeKind;
 use crate::TaskFlowNodeSpec;
@@ -126,14 +128,18 @@ async fn paged_history_keeps_one_verified_snapshot() {
         .taskflow_event_page(run_id, /*cursor*/ None)
         .await
         .expect("first verified page");
-    assert_eq!(first.run, projection);
+    assert_eq!(first.run, TaskFlowEventRun::from(&projection));
+    assert!(first.run.matches_verified_snapshot(&projection));
+    let mut different_lease = projection.clone();
+    different_lease.lease_expires_at_ms = Some(1);
+    assert!(!first.run.matches_verified_snapshot(&different_lease));
     assert_eq!(first.events.len(), 256);
     assert!(first.next_cursor.is_some());
     let second = store
         .taskflow_event_page(run_id, first.next_cursor.as_ref())
         .await
         .expect("second verified page");
-    assert_eq!(second.run, projection);
+    assert_eq!(second.run, TaskFlowEventRun::from(&projection));
     assert_eq!(second.events.len(), 7);
     assert_eq!(second.next_cursor, None);
     let repeated = store
@@ -172,14 +178,49 @@ async fn paged_history_keeps_one_verified_snapshot() {
     assert_eq!(last.owner_id.as_deref(), Some(fence.owner_id.as_str()));
     assert_eq!(last.owner_epoch, Some(fence.owner_epoch));
     assert_eq!(last.generation, Some(fence.generation));
-    assert_eq!(
-        last.fencing_token.as_deref(),
-        Some(fence.fencing_token.as_str())
-    );
+    assert!(last.payload_json.contains("history-token-129"));
+    let serialized = serde_json::to_string(&first).expect("serializable metadata");
+    let debug = format!("{first:?}");
+    for output in [serialized, debug] {
+        assert!(!output.contains("history-fence"));
+        assert!(!output.contains("history-token-"));
+    }
     assert_eq!(
         store.taskflow_run(run_id).await.expect("unchanged run"),
         Some(projection)
     );
+    let wait = TaskFlowCommand::new(
+        run_id,
+        "wait-after-first-snapshot",
+        fence,
+        revision,
+        TaskFlowTransition::Wait {
+            token: "current-wait".to_owned(),
+            resume_node: None,
+        },
+        /*now_ms*/ 500,
+    )
+    .expect("new wait");
+    assert_eq!(
+        store
+            .apply_taskflow_command(&wait)
+            .await
+            .expect("append wait")
+            .status,
+        TaskFlowCommandStatus::Applied
+    );
+    assert!(matches!(
+        store
+            .taskflow_event_page(run_id, first.next_cursor.as_ref())
+            .await,
+        Err(TaskFlowError::Conflict(_))
+    ));
+    let fresh = store
+        .taskflow_event_page(run_id, /*cursor*/ None)
+        .await
+        .expect("fresh page");
+    assert!(fresh.run.matches_wait_token(Some("current-wait")));
+    assert!(!fresh.run.matches_wait_token(Some("other-wait")));
     store.close().await;
     directory.close().expect("remove owned database directory");
 }

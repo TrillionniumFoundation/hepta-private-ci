@@ -31,6 +31,7 @@ const MAX_CELL_WIDTH: usize = 512;
 pub struct ProjectionSourcePinsV1 {
     pub encoder_digest: Digest32,
     pub tokenizer_digest: Digest32,
+    pub preprocessor_digest: Digest32,
     pub normalizer_digest: Digest32,
     pub quantization_digest: Digest32,
 }
@@ -78,6 +79,7 @@ impl PinnedQ24ProjectionV1 {
         if [
             config.source.encoder_digest,
             config.source.tokenizer_digest,
+            config.source.preprocessor_digest,
             config.source.normalizer_digest,
             config.source.quantization_digest,
         ]
@@ -111,6 +113,7 @@ impl PinnedQ24ProjectionV1 {
         for digest in [
             config.source.encoder_digest,
             config.source.tokenizer_digest,
+            config.source.preprocessor_digest,
             config.source.normalizer_digest,
             config.source.quantization_digest,
         ] {
@@ -173,6 +176,7 @@ impl PinnedQ24ProjectionV1 {
             .map_err(|_| ProjectionErrorV1::InvalidPins)?;
         if source_identity.encoder_digest != self.config.source.encoder_digest
             || source_identity.tokenizer_digest != self.config.source.tokenizer_digest
+            || source_identity.preprocessor_digest != self.config.source.preprocessor_digest
             || source_identity.normalizer_digest != self.config.source.normalizer_digest
             || source_identity.quantization_digest != self.config.source.quantization_digest
         {

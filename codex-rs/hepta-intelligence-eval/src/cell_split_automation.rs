@@ -686,16 +686,17 @@ impl CellSplitTaskFlowJournalOwnerV1 {
             .map(|owner| CellSplitRoleLedgerViewV1::read(owner, split_id))
             .transpose()?;
         let run_id = cell_split_run_id(split_id);
-        // This lookup distinguishes absence only; its projection is discarded.
-        if self
+        // Keep the full owner projection private and bind every verified page
+        // to it, including lease, fence, and wait state. A concurrent change
+        // between this lookup and the first page is rejected conservatively.
+        let Some(observed_run) = self
             .store
             .taskflow_run(&run_id)
             .await
             .map_err(taskflow_error)?
-            .is_none()
-        {
+        else {
             return Ok(None);
-        }
+        };
         let definition = cell_split_taskflow_definition().map_err(taskflow_error)?;
         let registered = self
             .store
@@ -724,15 +725,25 @@ impl CellSplitTaskFlowJournalOwnerV1 {
                 .taskflow_event_page(&run_id, cursor.as_ref())
                 .await
                 .map_err(taskflow_error)?;
-            validate_cell_split_taskflow_binding(&page.run, split_id, &definition, &self.fence)?;
+            if !page.run.matches_verified_snapshot(&observed_run) {
+                return Err(CellSplitAutomationErrorV1::Binding(
+                    "TaskFlow pagination changed",
+                ));
+            }
+            validate_cell_split_taskflow_binding(
+                &observed_run,
+                split_id,
+                &definition,
+                &self.fence,
+            )?;
             if let Some(pinned) = &pinned_run {
-                if pinned != &page.run {
+                if !page.run.matches_verified_snapshot(pinned) {
                     return Err(CellSplitAutomationErrorV1::Binding(
                         "TaskFlow pagination changed",
                     ));
                 }
             } else {
-                pinned_run = Some(page.run.clone());
+                pinned_run = Some(observed_run.clone());
             }
             if page.events.is_empty() {
                 return Err(CellSplitAutomationErrorV1::Binding("empty TaskFlow page"));

@@ -38,6 +38,7 @@ mod history;
 pub use history::TaskFlowEvent;
 pub use history::TaskFlowEventCursor;
 pub use history::TaskFlowEventPage;
+pub use history::TaskFlowEventRun;
 
 pub const TASKFLOW_SCHEMA_VERSION: u32 = 1;
 // Retained for on-disk compatibility with the original ledger namespace. The

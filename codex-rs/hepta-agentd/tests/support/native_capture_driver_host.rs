@@ -53,15 +53,20 @@ impl DriverHost {
             .prefix("ncap")
             .permissions(Permissions::from_mode(0o700));
         let agent = AgentId::parse("00000000-0000-4000-8000-000000000032")?;
-        // Use a short owned directory when Bazel has a private /tmp.
+        // An explicit short fixture directory can avoid a /tmp quota. Keep
+        // Bazel's existing private Linux root and all Observer ancestry checks.
         #[cfg(target_os = "linux")]
         let root = fixture.tempdir_in(
-            std::env::var_os("CODEX_BAZEL_LINUX_SOCKET_TMPDIR")
+            std::env::var_os("HEPTA_NATIVE_CAPTURE_TEST_TMPDIR")
+                .or_else(|| std::env::var_os("CODEX_BAZEL_LINUX_SOCKET_TMPDIR"))
                 .map_or_else(|| PathBuf::from("/tmp"), PathBuf::from),
         )?;
         // The root-owned sticky system directory keeps Darwin sockets short.
         #[cfg(target_os = "macos")]
-        let root = fixture.tempdir_in("/tmp")?;
+        let root = fixture.tempdir_in(
+            std::env::var_os("HEPTA_NATIVE_CAPTURE_TEST_TMPDIR")
+                .map_or_else(|| PathBuf::from("/tmp"), PathBuf::from),
+        )?;
         #[cfg(not(any(target_os = "linux", target_os = "macos")))]
         let root = {
             let root = fixture.tempdir()?;
