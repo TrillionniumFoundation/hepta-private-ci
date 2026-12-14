@@ -60,13 +60,21 @@ mod drain_control;
 
 #[path = "owner_pft_sidecars.rs"]
 mod pft_sidecars;
-#[path = "owner_withdrawal_floor.rs"]
-mod withdrawal_floor;
 
 #[path = "owner_manifest_provenance.rs"]
 mod manifest_provenance;
 
+#[path = "owner_revocation.rs"]
+mod revocation;
+
+#[path = "owner_revocation_records.rs"]
+mod revocation_records;
+
+#[path = "owner_withdrawal_floor.rs"]
+mod withdrawal_floor;
+
 pub(crate) use pft_sidecars::PublicationPayloadV1;
+pub use revocation_records::DatasetRevocationPublicationReceiptV1;
 
 pub use current_reader::ArtifactOwnerCurrentReaderV1;
 use current_reader::ArtifactOwnerStoreReader;
@@ -503,6 +511,7 @@ impl LearningArtifactOwnerHost {
         expected_registry_predecessor_head: Digest32,
         now: u64,
     ) -> Result<ArtifactPublicationTransactionV1, ArtifactOwnerHostError> {
+        self.require_no_pending_dataset_revocation()?;
         let writer = self.require_current_writer(now)?;
         if admission.validated_manifest.manifest.producer_id != writer.producer_id
             || admission.withdrawal_scope_digest != self.verifier.trust.withdrawal_scope_digest
@@ -576,6 +585,7 @@ impl LearningArtifactOwnerHost {
         bytes: &[u8],
         now: u64,
     ) -> Result<PathBuf, ArtifactOwnerHostError> {
+        self.require_no_pending_dataset_revocation()?;
         self.require_current_writer(now)?;
         let manifest = &transaction.intent().admission.validated_manifest.manifest;
         let relative = PathBuf::from("payloads").join(format!(
@@ -628,6 +638,7 @@ impl LearningArtifactOwnerHost {
         binding: Digest32,
         now: u64,
     ) -> Result<RegistrySnapshotReceipt, ArtifactOwnerHostError> {
+        self.require_no_pending_dataset_revocation()?;
         self.require_current_writer(now)?;
         self.persist_manifest_provenance(transaction, registry)?;
         let encoded = encode_snapshot(registry, binding)?;
@@ -683,6 +694,7 @@ impl LearningArtifactOwnerHost {
         withdrawal_registry: &DatasetWithdrawalRegistry,
         now: u64,
     ) -> Result<RegistryHeadWitnessReceipt, ArtifactOwnerHostError> {
+        self.require_no_pending_dataset_revocation()?;
         self.require_current_writer(now)?;
         let current = self.discover_current_head(now)?;
         let expected_predecessor = transaction.intent().expected_registry_predecessor_head;
@@ -789,6 +801,7 @@ impl LearningArtifactOwnerHost {
         withdrawal_registry: &DatasetWithdrawalRegistry,
         now: u64,
     ) -> Result<crate::ArtifactPublicationReceiptV1, ArtifactOwnerHostError> {
+        self.require_no_pending_dataset_revocation()?;
         self.require_current_writer(now)?;
         let current = self
             .discover_current_head(now)?
@@ -872,6 +885,14 @@ impl LearningArtifactOwnerHost {
                 Some(_) => {}
                 None => matched = Some(receipt),
             }
+        }
+        if let Some(receipt) =
+            revocation_records::registry_receipt(&self.root, head_digest, /*current*/ None)?
+        {
+            if matched.is_some_and(|existing| existing != receipt) {
+                return Err(ArtifactOwnerHostError::IdentityConflict);
+            }
+            matched = Some(receipt);
         }
         let receipt = matched.ok_or(ArtifactOwnerHostError::CheckpointMissing)?;
         self.read_durable_registry(receipt)
@@ -1513,6 +1534,9 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 
 #[derive(Debug)]
 pub enum ArtifactOwnerHostError {
+    DatasetRevocationRecoveryRequired(StableId),
+    DatasetRevocationNoticeMismatch,
+    DatasetRevocationNoChange,
     DatasetRevocation(crate::DatasetRevocationError),
     ManifestProvenanceMissing,
     ManifestProvenanceMismatch,

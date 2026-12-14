@@ -57,11 +57,20 @@ impl LearningArtifactOwnerHost {
     ) -> Result<PreparedDatasetRevocation, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
         let view = self.current_registry_view(now)?;
-        if view.registry().snapshot().head_digest != expected_head {
+        self.prepare_registry_dataset_revocation(view.registry(), expected_head, request)
+    }
+
+    pub(super) fn prepare_registry_dataset_revocation(
+        &self,
+        registry: &ArtifactRegistry,
+        expected_head: Digest32,
+        request: &DatasetRevocationRequest,
+    ) -> Result<PreparedDatasetRevocation, ArtifactOwnerHostError> {
+        if registry.snapshot().head_digest != expected_head {
             return Err(ArtifactOwnerHostError::RegistryPredecessorMismatch);
         }
         let mut targets = Vec::new();
-        for record in view.registry().records() {
+        for record in registry.records() {
             if let ArtifactEvent::Register { manifest, .. } = &record.event {
                 let relative =
                     PathBuf::from(DIRECTORY).join(format!("{}.manifest", manifest.support_digest));
@@ -91,7 +100,7 @@ impl LearningArtifactOwnerHost {
                 }
             }
         }
-        prepare_dataset_revocation_for_targets(view.registry(), expected_head, request, targets)
+        prepare_dataset_revocation_for_targets(registry, expected_head, request, targets)
             .map_err(ArtifactOwnerHostError::DatasetRevocation)
     }
 }

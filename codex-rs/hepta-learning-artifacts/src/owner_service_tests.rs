@@ -795,3 +795,79 @@ fn uncertain_withdrawal_persistence_fences_use_until_exact_reconciliation() {
         .revalidate_current_registry_view(&view, /*now*/ 20)
         .fixture("revalidate after the durable retry");
 }
+
+#[test]
+fn revocation_requires_durable_withdrawal_frontier_until_exact_reconciliation() {
+    use pretty_assertions::assert_eq;
+
+    let root = artifact_test_dir();
+    let config = configuration(&root);
+    let mut next = config.withdrawal_registry.clone();
+    let notice = next
+        .append(crate::DatasetWithdrawalNoticeV1 {
+            notice_id: id("revocation-withdrawal"),
+            dataset_digest: digest("dataset"),
+            source_tombstone_digest: digest("source-tombstone"),
+            authority_id: id("authority"),
+            credential_chain_digest: digest("credential-chain"),
+            signing_key_digest: digest("notice-signing-key"),
+            authority_epoch: 1,
+            issued_at: 20,
+        })
+        .fixture("append authenticated host fixture notice");
+    let mut owner = LearningArtifactOwnerService::open(config).fixture("open");
+    let publication = publish_request(&owner);
+    let before = publication.signed_current_head.clone();
+    owner.publish(publication).fixture("initial publication");
+    let before_registry = owner.registry().snapshot();
+    let request = crate::DatasetRevocationRequest {
+        operation_id: id("revoke-after-durable-frontier"),
+        dataset_digest: digest("dataset"),
+        source_revocation_digest: notice.event_digest,
+        evaluator_id: id("owner-authority"),
+    };
+    let prepared = owner
+        .prepare_dataset_revocation(&request, /*now*/ 20)
+        .fixture("prepare exact committed dataset relation");
+    let mut after = before.clone();
+    after.witness.generation = before.witness.generation.next().fixture("next generation");
+    after.witness.predecessor_head_digest = before.witness.head_digest;
+    after.witness.head_digest = prepared.summary().after_head;
+    after.signature = key().sign(&after.signing_bytes()).to_bytes();
+
+    let floor = root.path().join("writer/withdrawal-floor-v1");
+    let original = fs::read(&floor).fixture("original durable floor");
+    fs::write(&floor, b"incomplete floor").fixture("simulate torn floor storage");
+    assert!(owner.install_withdrawal_frontier(next.clone()).is_err());
+    assert!(matches!(
+        owner.prepare_dataset_revocation(&request, /*now*/ 20),
+        Err(LearningArtifactOwnerServiceError::WithdrawalDurabilityUnknown)
+    ));
+    assert!(matches!(
+        owner.publish_dataset_revocation(request.clone(), after.clone(), /*now*/ 20),
+        Err(LearningArtifactOwnerServiceError::WithdrawalDurabilityUnknown)
+    ));
+    assert_eq!(owner.registry().snapshot(), before_registry);
+    assert!(!root.path().join("dataset-revocations-v1").exists());
+
+    fs::write(&floor, original).fixture("restore exact previous durable bytes");
+    owner
+        .install_withdrawal_frontier(next)
+        .fixture("reconcile exact source frontier");
+    let recovered_preparation = owner
+        .prepare_dataset_revocation(&request, /*now*/ 20)
+        .fixture("preview after durable reconciliation");
+    assert_eq!(recovered_preparation.summary(), prepared.summary());
+    let receipt = owner
+        .publish_dataset_revocation(request, after.clone(), /*now*/ 20)
+        .fixture("publish after durable reconciliation");
+    let view = owner
+        .current_registry_view(/*now*/ 20)
+        .fixture("current revoked registry");
+    assert_eq!(view.signed_head(), &after);
+    assert_eq!(view.receipt(), receipt.registry_receipt);
+    assert_eq!(
+        view.registry().state(&id("candidate")),
+        Some(crate::ArtifactState::Revoked)
+    );
+}
