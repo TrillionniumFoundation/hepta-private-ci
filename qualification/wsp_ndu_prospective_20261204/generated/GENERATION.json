@@ -1,0 +1,176 @@
+{
+  "affinity": [
+    0
+  ],
+  "all_history_unseen_proved": false,
+  "known_historical_schedules": 17076,
+  "missing_original_schedules": 512,
+  "new_model_calls": 0,
+  "new_training_steps": 0,
+  "numpy": "2.3.5",
+  "plan_sha256": "cb03233d54502c84203140ff25f172774b523895d0bb0ecacc587f0705517572",
+  "schema": "hepta.prospective-worlds.v1",
+  "scipy": "1.17.0",
+  "seed_receipt_sha256": "e4317c01a0801f9508e966b8984a6acfa63cf72d55927835a1057cd158cecd49",
+  "status": "DRAW_COMPLETE",
+  "threadpools": [
+    {
+      "architecture": "SkylakeX",
+      "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.30"
+    },
+    {
+      "architecture": "SkylakeX",
+      "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.30"
+    }
+  ],
+  "worlds": [
+    {
+      "cohort": {
+        "cpu_seconds": 0.008003147000000044,
+        "expected_missing": {},
+        "files": {
+          "iid_fit53_0000/boundary_1.json": "a88f464b70c549e186fc0070970a3b7cae912d8d37ed5d0c435fe1597ed91a1a",
+          "iid_fit53_0000/boundary_2.json": "5686207ca036265d943a198827236a13a38d19bf623304a8e98791341867a972",
+          "iid_fit53_0000/boundary_3.json": "6187b3b9abb604a64a8178e55451d586c9a6b22637594c3d69a28c74e0ddcc99",
+          "iid_fit53_0000/boundary_4.json": "9573be3e69ffa23814b8001f6cf34e7417a20c1b53ee9bd0a87b162ee335da36",
+          "iid_fit53_0000/boundary_5.json": "15b4bf6ed62ecdd746f2e7745e6e6ad23298cd00bf94d08dedd8a898098ec866",
+          "iid_fit53_0000/boundary_6.json": "0d9af203d2fe30f260fba5c22182c926f845c54f48bb532d922ee8a5427910fe",
+          "iid_fit53_0000/evaluator.json": "92375217f5c2184ee7cd2b294f8eeb29d1e07f63c82d6b9bb0877c98e1893a7a",
+          "iid_fit53_0000/public.json": "c36ca8e326844c5bb77c768881302d666cd9e96b9f45c964282eef63279d4c1b"
+        },
+        "law": {
+          "approximation": "finite-space CTMC, independent scipy expm",
+          "n_grid": 31,
+          "physical": {
+            "boundary": 1.009991674991576,
+            "diffusion": 0.5581565695953127,
+            "drift_bias": 0.019933598924991164,
+            "gain": 0.2204267961633382,
+            "recovery_rate": 1.037790504703164,
+            "reset_minus": -0.2556686897938411,
+            "reset_plus": 0.2556686897938411,
+            "reset_sd": 0.09391916609427116
+          },
+          "positive_label": "normalized_coordinate>0; zero belongs to label0",
+          "raw": [
+            0.1,
+            -0.15,
+            0.25,
+            0.1,
+            0.45,
+            -0.45,
+            -0.2,
+            0.2
+          ],
+          "schema": "joint-independent-renewal-law-v1",
+          "state_order": "active internal ascending nodes, lower_ref, upper_ref"
+        },
+        "payload_sha256": [
+          "a88f464b70c549e186fc0070970a3b7cae912d8d37ed5d0c435fe1597ed91a1a",
+          "5686207ca036265d943a198827236a13a38d19bf623304a8e98791341867a972",
+          "6187b3b9abb604a64a8178e55451d586c9a6b22637594c3d69a28c74e0ddcc99",
+          "9573be3e69ffa23814b8001f6cf34e7417a20c1b53ee9bd0a87b162ee335da36",
+          "15b4bf6ed62ecdd746f2e7745e6e6ad23298cd00bf94d08dedd8a898098ec866",
+          "0d9af203d2fe30f260fba5c22182c926f845c54f48bb532d922ee8a5427910fe"
+        ],
+        "published_source_commit": "36e9ddd099e09688593bccf2c32d1dfabc39ac99",
+        "records": [
+          {
+            "fit": 53,
+            "folder": "/tmp/hepta-v2-prospective-764c/generated/iid_fit53_0000",
+            "id": "iid_fit53_0000",
+            "split": "iid"
+          }
+        ],
+        "schema": "joint-dynamic-cohort-v1",
+        "wall_seconds": 0.0074102060025325045
+      },
+      "original_generated_public_sha256": "c36ca8e326844c5bb77c768881302d666cd9e96b9f45c964282eef63279d4c1b",
+      "overlap_known_history": false,
+      "public_path": "generated/iid_PUBLIC.json",
+      "public_sha256": "f1cda0ba70de17d98e06d165672816ab212e704c5d29de339d83ef27bee5e418",
+      "schedule13_sha256": "9147ae59dc5fb5ead1796ae1f23203a712e49208db25eee08f5ef435e23be33e",
+      "split": "iid"
+    },
+    {
+      "cohort": {
+        "cpu_seconds": 0.004081280999999937,
+        "expected_missing": {},
+        "files": {
+          "ood_fit53_0000/boundary_1.json": "fd53412faeb832e0e9372cbbda5cc934f68b72dfd536f1bbaf76359b87eac4d1",
+          "ood_fit53_0000/boundary_2.json": "f306e17dc56d767c2c9a4061817d54ba33749fcfa0193b48217ba3af1a5936dc",
+          "ood_fit53_0000/boundary_3.json": "034ab00cde531412566efcecaa6054c58cd169e0a570763a5ddb1284c051aa3f",
+          "ood_fit53_0000/boundary_4.json": "a984c94e40d417a80b22420d18d9fbcd056b9175d7197e00457aeef2c9e8bb8c",
+          "ood_fit53_0000/boundary_5.json": "a0f5add9fe60aa34477e0e81fae8856470cae029822bd7f44e6b959f540f4dc0",
+          "ood_fit53_0000/boundary_6.json": "258bfc2a3762ec7ec5468b7054a59c0857b489887246005fe72f29f07fc9cdb6",
+          "ood_fit53_0000/evaluator.json": "8bac0ac877cd95b3bd08fb355ccb41e0f5c7e15ff38e114a264add46cd2a8bbb",
+          "ood_fit53_0000/public.json": "4827879127231dc07c01fe828e82e68574ba1b924f9c1095b4739a426cb7ca21"
+        },
+        "law": {
+          "approximation": "finite-space CTMC, independent scipy expm",
+          "n_grid": 31,
+          "physical": {
+            "boundary": 1.009991674991576,
+            "diffusion": 0.5581565695953127,
+            "drift_bias": 0.019933598924991164,
+            "gain": 0.2204267961633382,
+            "recovery_rate": 1.037790504703164,
+            "reset_minus": -0.2556686897938411,
+            "reset_plus": 0.2556686897938411,
+            "reset_sd": 0.09391916609427116
+          },
+          "positive_label": "normalized_coordinate>0; zero belongs to label0",
+          "raw": [
+            0.1,
+            -0.15,
+            0.25,
+            0.1,
+            0.45,
+            -0.45,
+            -0.2,
+            0.2
+          ],
+          "schema": "joint-independent-renewal-law-v1",
+          "state_order": "active internal ascending nodes, lower_ref, upper_ref"
+        },
+        "payload_sha256": [
+          "fd53412faeb832e0e9372cbbda5cc934f68b72dfd536f1bbaf76359b87eac4d1",
+          "f306e17dc56d767c2c9a4061817d54ba33749fcfa0193b48217ba3af1a5936dc",
+          "034ab00cde531412566efcecaa6054c58cd169e0a570763a5ddb1284c051aa3f",
+          "a984c94e40d417a80b22420d18d9fbcd056b9175d7197e00457aeef2c9e8bb8c",
+          "a0f5add9fe60aa34477e0e81fae8856470cae029822bd7f44e6b959f540f4dc0",
+          "258bfc2a3762ec7ec5468b7054a59c0857b489887246005fe72f29f07fc9cdb6"
+        ],
+        "published_source_commit": "36e9ddd099e09688593bccf2c32d1dfabc39ac99",
+        "records": [
+          {
+            "fit": 53,
+            "folder": "/tmp/hepta-v2-prospective-764c/generated/ood_fit53_0000",
+            "id": "ood_fit53_0000",
+            "split": "ood"
+          }
+        ],
+        "schema": "joint-dynamic-cohort-v1",
+        "wall_seconds": 0.004312689998187125
+      },
+      "original_generated_public_sha256": "4827879127231dc07c01fe828e82e68574ba1b924f9c1095b4739a426cb7ca21",
+      "overlap_known_history": false,
+      "public_path": "generated/ood_PUBLIC.json",
+      "public_sha256": "12fef777d2102b802405a39017b176c1e4565c9bd046db47773f44f27d84f4ee",
+      "schedule13_sha256": "cb799613f60ec42dc3caa4188dd4edbb8b9514eb836ced73269ea95795337056",
+      "split": "ood"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "scope": "independent reviewer counterexamples and source inspection; no production behavior test or CUDA run",
+  "module_unchanged_during_check": true,
+  "checked_module_sha256": "a8f938f6ad0655b556a94b82a5fab4bea57230c127ed23be6ff8afa8e962ec12",
+  "counterexample_checks": [
+    {
+      "case": "nan_events",
+      "invalid_rejected": true,
+      "message": "event indicators must be finite booleans or zero/one"
+    },
+    {
+      "case": "negative_matrix",
+      "invalid_rejected": true,
+      "message": "a nonempty finite nonnegative kernel with nonzero rows is required"
+    },
+    {
+      "case": "nan_matrix",
+      "invalid_rejected": true,
+      "message": "a nonempty finite nonnegative kernel with nonzero rows is required"
+    },
+    {
+      "case": "empty_matrix",
+      "invalid_rejected": true,
+      "message": "a nonempty finite nonnegative kernel with nonzero rows is required"
+    },
+    {
+      "case": "long_time_event_no_unneeded_survival",
+      "finite": true,
+      "log_density": [
+        [
+          -13888888924.527628,
+          -13888888922.461006
+        ]
+      ]
+    },
+    {
+      "case": "integer_vertex_nll",
+      "nll": -0.0
+    },
+    {
+      "case": "zero_probability_trial_backtracked",
+      "weights": [
+        0.09999999999999447,
+        0.3000000000000019,
+        0.6000000000000036
+      ],
+      "gap": 5.5289106626332796e-14,
+      "steps": 6
+    }
+  ],
+  "inspected_sources": {
+    "qualification/hcsn_reset_identification_20261204/reset_mixture.py": "a8f938f6ad0655b556a94b82a5fab4bea57230c127ed23be6ff8afa8e962ec12",
+    "qualification/hcsn_reset_identification_20261204/test_reset_mixture.py": "cbe5199af86c888b3c41f3284e0b2468adf42f0a0f4762accc5c401d60b4b9cd",
+    "qualification/hcsn_reset_identification_20261204/gpu_experiment.py": "f2e5b496a8393170309cc838545c66b869ce146acf699278532a6351e8a2f250",
+    "qualification/hcsn_reset_identification_20261204/PROTOCOL.md": "85118af7e1e912b03504084731704594cf44e81c4471d84e3e2f9985da61c645",
+    "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs": "3cefcb09577644c478134de35900db6a9030b2da1b0513a17fa40a4674d14c69",
+    "codex-rs/hepta-agentd/src/hcsn_pen_model.rs": "7dce795f6054ac0813b7e4ed5e851093f17732ad01da9ad9e423085963d26041",
+    "codex-rs/hepta-learning-artifacts/src/hcsn_candidate.rs": "6ed338bf71d1ece130f35ab7e318dc1dbaaba8adb9bc5c629ae01285c7548de6"
+  },
+  "frozen_source_seal_sha256": "83ce6ed14f1f6d42a49bebd539cdeeee931837125c44646a9dfbcdd7c47812de",
+  "frozen_source_identity_recheck": {
+    "reset_mixture.py": {
+      "expected": "a8f938f6ad0655b556a94b82a5fab4bea57230c127ed23be6ff8afa8e962ec12",
+      "observed": "a8f938f6ad0655b556a94b82a5fab4bea57230c127ed23be6ff8afa8e962ec12",
+      "matches_review": true
+    },
+    "gpu_experiment.py": {
+      "expected": "f2e5b496a8393170309cc838545c66b869ce146acf699278532a6351e8a2f250",
+      "observed": "f2e5b496a8393170309cc838545c66b869ce146acf699278532a6351e8a2f250",
+      "matches_review": true
+    },
+    "test_reset_mixture.py": {
+      "expected": "cbe5199af86c888b3c41f3284e0b2468adf42f0a0f4762accc5c401d60b4b9cd",
+      "observed": "cbe5199af86c888b3c41f3284e0b2468adf42f0a0f4762accc5c401d60b4b9cd",
+      "matches_review": true
+    },
+    "PROTOCOL.md": {
+      "expected": "85118af7e1e912b03504084731704594cf44e81c4471d84e3e2f9985da61c645",
+      "observed": "85118af7e1e912b03504084731704594cf44e81c4471d84e3e2f9985da61c645",
+      "matches_review": true
+    }
+  },
+  "remaining_first_run_artifact_limitations": [
+    "Both CPU support-control fits omit the original generated training and held arrays from observations.npz.",
+    "The complete CPU control Newton traces are not archived; only final summaries are recorded.",
+    "Later exact-version regeneration must be labeled a separate reproduction, not original cloud output."
+  ]
+}

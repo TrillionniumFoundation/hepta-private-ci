@@ -72,7 +72,12 @@ id = "memory_production_writer_open"
 symbol = "ProductionDurableWriter::open_with_live_verifier"
 definition_path = "codex-rs/hepta-memory/src/production_writer.rs"
 definition_markers = ["pub struct ProductionDurableWriter", "pub async fn open_with_live_verifier", "ProductionAuthorityVerifier"]
-product_callers = ["codex-rs/hepta-agentd/src/production_writer_host.rs"]
+# This opt-in host binds recovery and every use to an active ticket from the
+# distinct owner process. It is not a second configurable production writer.
+product_callers = [
+  "codex-rs/hepta-agentd/src/production_writer_host.rs",
+  "codex-rs/hepta-agentd/src/dev_native_record_host.rs",
+]
 caller_markers = ["ProductionDurableWriter::open_with_live_verifier", "verifier"]
 
 [[boundary]]
@@ -80,7 +85,10 @@ id = "cognitive_store_recovery_open"
 symbol = "CognitiveStore::open_with_recovery"
 definition_path = "codex-rs/hepta-memory/src/cognitive_store_recovery.rs"
 definition_markers = ["pub async fn open_with_recovery", "ProductionAuthorityVerifier", "CognitiveStoreOpenGuard::acquire_exclusive"]
-product_callers = ["codex-rs/hepta-agentd/src/production_writer_host.rs"]
+product_callers = [
+  "codex-rs/hepta-agentd/src/production_writer_host.rs",
+  "codex-rs/hepta-agentd/src/dev_native_record_host.rs",
+]
 caller_markers = ["CognitiveStore::open_with_recovery", "ProductionAuthorityVerifier"]
 
 [[boundary]]
@@ -89,7 +97,10 @@ symbol = "ProductionDurableWriter::cognitive_mutation_capability"
 call_pattern = '\bcognitive_mutation_capability\s*\('
 definition_path = "codex-rs/hepta-memory/src/production_writer.rs"
 definition_markers = ["pub struct ProductionCognitiveMutationCapability", "pub fn cognitive_mutation_capability", "production_cognitive_mutation_sealed"]
-product_callers = ["codex-rs/hepta-agentd/src/production_writer_host.rs"]
+product_callers = [
+  "codex-rs/hepta-agentd/src/production_writer_host.rs",
+  "codex-rs/hepta-agentd/src/dev_native_record.rs",
+]
 caller_markers = ["cognitive_mutation_capability", "production_mutation"]
 
 [[boundary]]
@@ -224,7 +235,7 @@ receiver_type = "FinalUseAuthority"
 receiver_methods = ["with_verified_use", "enter_verified_use"]
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn with_verified_use", "pub fn enter_verified_use", "Arc::ptr_eq", "validate_live"]
-product_callers = ["codex-rs/hepta-memory/src/production_writer.rs", "codex-rs/hepta-ndu/src/owner.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-prompt-registry/src/admission.rs", "codex-rs/hepta-prompt-registry/src/durable.rs", "codex-rs/hepta-runtime/src/organs.rs"]
+product_callers = ["codex-rs/hepta-memory/src/production_writer.rs", "codex-rs/hepta-ndu/src/owner.rs", "codex-rs/hepta-prompt-registry/src/admission.rs", "codex-rs/hepta-prompt-registry/src/durable.rs", "codex-rs/hepta-runtime/src/organs.rs"]
 caller_markers = ["with_verified_use", "binding"]
 
 [[boundary]]
@@ -544,6 +555,21 @@ path = "codex-rs/hepta-bao-adapter/src/final_use_host.rs"
 required = ["pub struct RegisteredBaoConsumer", "pub struct BaoFinalUseHost", "pub fn apply_revocation_update", "pub async fn consume_kv_v2", "StaleRevocationFeed", "AuthorityClock", "UnregisteredConsumer", "approval_verifier", "revocation_verifier"]
 forbidden = ["impl Default for BaoFinalUseHost", "permit_all"]
 
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/dev_native_record_host.rs"
+required = ["impl ProductionAuthorityVerifier for ActivePending", "client.begin_bootstrap(operation)", "CognitiveRecoveryRequirement::ExactCurrentCut(ticket.cut())", "ProductionDurableWriter::open_with_live_verifier", "ticket.acknowledge(cut"]
+forbidden = ["permit_all", "AllowVerifier"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/dev_memory_owner_client.rs"
+required = ["stream.peer_cred()?.uid() == client.pin.owner_uid", "impl ProductionAuthorityVerifier for DevMemoryOwnerTicketV1", "LocalState::Pending(head) if head == &self.head", "Action::Check", "reply.head == self.head"]
+forbidden = ["permit_all", "AllowVerifier"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/dev_native_record.rs"
+required = ["pending_operation_digest != &self.operation_digest", "verify_current_authority()", "cognitive_mutation_capability()", "require_receipt(writer, &receipt, &expected_input)"]
+forbidden = ["permit_all", "AllowVerifier"]
+
 [authority]
 runtime_authority = false
 production_caller = false
@@ -577,5 +603,5 @@ symbol = "FinalUseAuthority::with_verified_effect"
 call_pattern = '\bauthority\s*\.\s*with_verified_effect\s*\('
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn with_verified_effect", "enter_verified_effect", "active_dispatches"]
-product_callers = ["codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs"]
+product_callers = ["codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-operations/src/durable_store.rs"]
 caller_markers = ["with_verified_effect"]

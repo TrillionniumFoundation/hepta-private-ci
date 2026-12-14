@@ -52,7 +52,7 @@ async fn assert_original_schema_selection(pool: &SqlitePool) {
     let batched = read_required_schema_objects(pool)
         .await
         .expect("bounded schema batch");
-    assert_eq!(batched.len(), 131, "the migration-16 schema inventory");
+    assert_eq!(batched.len(), 135, "the migration-17 schema inventory");
     for ((name, _), row) in REQUIRED_SCHEMA_OBJECTS.iter().zip(batched) {
         // This is the original production statement, including its unordered
         // first-row selection when a table and trigger share a name.

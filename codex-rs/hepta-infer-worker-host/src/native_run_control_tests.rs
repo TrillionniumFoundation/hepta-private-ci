@@ -311,3 +311,67 @@ fn intelligence_handoff_is_committed_to_native_admission_identity() {
         )
     );
 }
+
+#[test]
+fn persistent_history_separates_identity_without_changing_default_domains() {
+    let socket = std::path::Path::new("/tmp/native-owner.sock");
+    let intelligence = NativeIntelligenceRunBinding {
+        run_id: "history-intelligence".to_string(),
+        expected_revision: 2,
+        context_digest: "a".repeat(64),
+        envelope_digest: "b".repeat(64),
+    };
+    for binding in [None, Some(&intelligence)] {
+        let original =
+            native_source_payload_digest("prompt", &None, socket, 5000, binding).unwrap();
+        assert_eq!(
+            bind_thread_history(original.clone(), false).unwrap(),
+            original
+        );
+        let persistent = bind_thread_history(original.clone(), true).unwrap();
+        assert_ne!(persistent, original);
+        assert_eq!(persistent, bind_thread_history(original, true).unwrap());
+    }
+}
+
+#[tokio::test]
+async fn changing_history_mode_rejects_before_connecting_or_mutating_journal() {
+    use codex_hepta_infer_core::durable_control::Error as ControlError;
+
+    for original_persistent in [false, true] {
+        let (driver, path) = fixture(if original_persistent {
+            "history-persistent"
+        } else {
+            "history-ephemeral"
+        });
+        let mut original = request(&driver);
+        original.payload_digest =
+            bind_thread_history(original.payload_digest, original_persistent).unwrap();
+        let mut journal = DurableInferenceControl::open(&path, 8).unwrap();
+        let record = journal.reserve_native(original, 1).unwrap();
+        let before = std::fs::read(&path).unwrap();
+        let changed = if original_persistent {
+            driver
+        } else {
+            driver.with_persistent_thread_history()
+        };
+        let error = changed
+            .run(
+                &mut journal,
+                admission(),
+                "prompt".into(),
+                None,
+                &CancellationToken::new(),
+            )
+            .await
+            .unwrap_err();
+        assert_eq!(
+            error.downcast_ref::<ControlError>(),
+            Some(&ControlError::Conflict)
+        );
+        assert_eq!(journal.native_record("r1"), Some(&record));
+        assert_eq!(std::fs::read(&path).unwrap(), before);
+        drop(journal);
+        std::fs::remove_file(path).unwrap();
+    }
+}

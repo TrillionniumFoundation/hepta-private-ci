@@ -1,0 +1,20 @@
+{
+  "kind": "same-source replay after relocating the complete archive",
+  "source_sha256": "3e362cceeda9164d729ad2f782f448cc783a1c5e258b0035973ef02b8d1cf7de",
+  "changed_result_paths": [
+    "/grid_records/0/elapsed_seconds",
+    "/grid_records/1/elapsed_seconds",
+    "/grid_records/2/elapsed_seconds",
+    "/grid_records/3/elapsed_seconds",
+    "/elapsed_seconds"
+  ],
+  "independent_checks": {
+    "dense_sparse_transitions": true,
+    "dense_sparse_cycle_moments": true,
+    "original_equity_ode": true,
+    "ctmc_drift_consistency": true,
+    "rate_preserving_fano_identity": true,
+    "rate_preserving_price_identity": true
+  },
+  "note": "Original result files remain unchanged; this is a new local portability replay, not an extra seed or external validation."
+}

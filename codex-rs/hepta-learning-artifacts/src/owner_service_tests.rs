@@ -301,6 +301,64 @@ fn owner_service_terminal_retry_rejects_payload_and_head_drift() {
     );
 }
 
+#[cfg(unix)]
+#[test]
+fn owner_service_durable_drain_survives_reopen_and_exact_retry() {
+    let directory = artifact_test_dir();
+    let config = configuration(&directory);
+    let mut service = LearningArtifactOwnerService::open(config.clone()).fixture("service");
+    service.begin_drain_durable().fixture("persist stop");
+    service.begin_drain_durable().fixture("exact stop retry");
+    assert!(service.status(20).draining);
+    assert!(!service.status(20).ready);
+    drop(service);
+
+    let mut reopened = LearningArtifactOwnerService::open(config).fixture("recover durable stop");
+    assert!(reopened.status(20).draining);
+    assert!(!reopened.status(20).ready);
+    let request = publish_request(&reopened);
+    assert!(matches!(
+        reopened.publish(request),
+        Err(LearningArtifactOwnerServiceError::ShuttingDown)
+    ));
+}
+
+#[cfg(unix)]
+#[test]
+fn owner_service_invalid_durable_drain_does_not_acknowledge_or_reopen() {
+    use std::io::Write;
+    use std::os::unix::fs::OpenOptionsExt;
+
+    let directory = artifact_test_dir();
+    let config = configuration(&directory);
+    let mut service = LearningArtifactOwnerService::open(config.clone()).fixture("service");
+    let marker = directory.path().join("writer/DRAIN.v1");
+    fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .mode(0o600)
+        .open(&marker)
+        .and_then(|mut file| file.write_all(b"incomplete drain record"))
+        .fixture("write incomplete private marker");
+
+    assert!(matches!(
+        service.begin_drain_durable(),
+        Err(LearningArtifactOwnerServiceError::Host(
+            ArtifactOwnerHostError::IdentityConflict
+        ))
+    ));
+    assert!(service.status(20).draining);
+    assert!(!service.status(20).ready);
+    drop(service);
+
+    assert!(matches!(
+        LearningArtifactOwnerService::open(config),
+        Err(LearningArtifactOwnerServiceError::Host(
+            ArtifactOwnerHostError::IdentityConflict
+        ))
+    ));
+}
+
 #[test]
 fn owner_service_shutdown_closes_admission_without_losing_fence() {
     let directory = artifact_test_dir();
@@ -655,3 +713,85 @@ fn owner_service_readonly_ack_survives_expiry_and_shutdown_without_mutation() {
 
 #[path = "owner_service_current_view_tests.rs"]
 mod current_view;
+
+fn next_withdrawal(config: &LearningArtifactOwnerServiceConfigV1) -> DatasetWithdrawalRegistry {
+    let mut next = config.withdrawal_registry.clone();
+    next.append(crate::DatasetWithdrawalNoticeV1 {
+        notice_id: id("new-withdrawal"),
+        dataset_digest: digest("withdrawn-dataset"),
+        source_tombstone_digest: digest("source-tombstone"),
+        authority_id: id("authority"),
+        credential_chain_digest: digest("credential-chain"),
+        signing_key_digest: digest("notice-signing-key"),
+        authority_epoch: 1,
+        issued_at: 20,
+    })
+    .fixture("append withdrawal notice");
+    next
+}
+
+#[test]
+fn owner_open_does_not_admit_a_withdrawal_prefix_rollback() {
+    let root = artifact_test_dir();
+    let mut config = configuration(&root);
+    let base = config.clone();
+    let next = next_withdrawal(&config);
+    let mut owner = LearningArtifactOwnerService::open(config.clone()).fixture("open");
+    owner
+        .install_withdrawal_frontier(next.clone())
+        .fixture("advance");
+    drop(owner);
+    assert!(LearningArtifactOwnerService::open(base).is_err());
+    config.withdrawal_registry = next.clone();
+    let reopened = LearningArtifactOwnerService::open(config).fixture("reopen with matching head");
+    assert_eq!(
+        reopened.withdrawal_registry().head_digest(),
+        next.head_digest()
+    );
+}
+
+#[test]
+fn uncertain_withdrawal_persistence_fences_use_until_exact_reconciliation() {
+    let root = artifact_test_dir();
+    let config = configuration(&root);
+    let next = next_withdrawal(&config);
+    let mut owner = LearningArtifactOwnerService::open(config).fixture("open");
+    let request = publish_request(&owner);
+    owner
+        .publish(request.clone())
+        .fixture("initial publication");
+    let view = owner
+        .current_registry_view(20)
+        .fixture("initial owner view");
+
+    let floor = root.path().join("writer/withdrawal-floor-v1");
+    let original = fs::read(&floor).fixture("original floor");
+    fs::write(&floor, b"incomplete floor").fixture("simulate torn storage");
+    assert!(owner.install_withdrawal_frontier(next.clone()).is_err());
+    assert_eq!(
+        owner.withdrawal_registry().head_digest(),
+        next.head_digest()
+    );
+    assert!(!owner.status(20).ready);
+    assert!(matches!(
+        owner.current_registry_view(20),
+        Err(LearningArtifactOwnerServiceError::WithdrawalDurabilityUnknown)
+    ));
+    assert!(matches!(
+        owner.revalidate_current_registry_view(&view, 20),
+        Err(LearningArtifactOwnerServiceError::WithdrawalDurabilityUnknown)
+    ));
+    assert!(matches!(
+        owner.publish(request),
+        Err(LearningArtifactOwnerServiceError::WithdrawalDurabilityUnknown)
+    ));
+
+    fs::write(&floor, original).fixture("restore exact previous durable bytes");
+    owner
+        .install_withdrawal_frontier(next)
+        .fixture("exact retry");
+    assert!(owner.status(20).ready);
+    owner
+        .revalidate_current_registry_view(&view, 20)
+        .fixture("revalidate after the durable retry");
+}

@@ -1,0 +1,406 @@
+{
+  "schema": "hepta.native.rank.v1",
+  "pins": {
+    "geometry_review/audit.py": "fdca84564faca7536cd2cb16702f790f35903d9855bd602938b3dd84e5ae7d94",
+    "geometry_review/RESULT.json": "cba09f74e49c899a2491e01cf4759971a5620f586fb6246a05132fdd0fd9f658"
+  },
+  "source": "9e88c9a24d4e30330a4618d2cc649e0158b9b8b3a42c336d5df042eea241a8c1",
+  "flags": [
+    "gcc",
+    "-std=c11",
+    "-O3",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fPIC",
+    "-shared",
+    "-Wall",
+    "-Werror"
+  ],
+  "cpu": 8,
+  "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "verification": {
+    "raw": {
+      "max_abs_v": 5.523359547510154e-14,
+      "max_cost_residual": 8.260059303211165e-14,
+      "NEWTON8": {
+        "mismatches": 0,
+        "differences": [],
+        "fallback": 0,
+        "lookups": 0
+      },
+      "GUARDED": {
+        "mismatches": 0,
+        "differences": [],
+        "fallback": 0,
+        "lookups": 2
+      },
+      "MIDPOINT": {
+        "mismatches": 1,
+        "differences": [
+          {
+            "row": 6149,
+            "split": 0,
+            "saved": 5,
+            "pred": 1
+          }
+        ],
+        "fallback": 0,
+        "lookups": 0
+      }
+    },
+    "rbf": {
+      "max_abs_v": 2.3370194668359545e-14,
+      "max_cost_residual": 8.971295928361656e-14,
+      "NEWTON8": {
+        "mismatches": 0,
+        "differences": [],
+        "fallback": 0,
+        "lookups": 0
+      },
+      "GUARDED": {
+        "mismatches": 0,
+        "differences": [],
+        "fallback": 0,
+        "lookups": 7
+      },
+      "MIDPOINT": {
+        "mismatches": 0,
+        "differences": [],
+        "fallback": 0,
+        "lookups": 0
+      }
+    },
+    "hit": {
+      "max_abs_v": 1.9262369477246466e-14,
+      "max_cost_residual": 7.249756350802272e-14,
+      "NEWTON8": {
+        "mismatches": 0,
+        "differences": [],
+        "fallback": 0,
+        "lookups": 0
+      },
+      "GUARDED": {
+        "mismatches": 0,
+        "differences": [],
+        "fallback": 0,
+        "lookups": 6
+      },
+      "MIDPOINT": {
+        "mismatches": 0,
+        "differences": [],
+        "fallback": 0,
+        "lookups": 0
+      }
+    },
+    "renewal": {
+      "max_abs_v": 1.587618925213974e-14,
+      "max_cost_residual": 8.837375276016246e-14,
+      "NEWTON8": {
+        "mismatches": 0,
+        "differences": [],
+        "fallback": 0,
+        "lookups": 0
+      },
+      "GUARDED": {
+        "mismatches": 0,
+        "differences": [],
+        "fallback": 0,
+        "lookups": 8
+      },
+      "MIDPOINT": {
+        "mismatches": 0,
+        "differences": [],
+        "fallback": 0,
+        "lookups": 0
+      }
+    }
+  },
+  "synthetic_tie_fallback": true,
+  "rounds_ns": [
+    {
+      "raw": {
+        "NEWTON8": 145157329,
+        "GUARDED": 6418852,
+        "MIDPOINT": 2389924
+      },
+      "rbf": {
+        "NEWTON8": 147777830,
+        "GUARDED": 5554903,
+        "MIDPOINT": 2058078
+      },
+      "hit": {
+        "NEWTON8": 157163772,
+        "GUARDED": 5891219,
+        "MIDPOINT": 2106415
+      },
+      "renewal": {
+        "NEWTON8": 149767617,
+        "GUARDED": 5839414,
+        "MIDPOINT": 2121709
+      }
+    },
+    {
+      "rbf": {
+        "NEWTON8": 151692291,
+        "MIDPOINT": 2119872,
+        "GUARDED": 5122378
+      },
+      "hit": {
+        "NEWTON8": 156875810,
+        "MIDPOINT": 2019160,
+        "GUARDED": 5345389
+      },
+      "renewal": {
+        "NEWTON8": 160582770,
+        "MIDPOINT": 2147869,
+        "GUARDED": 5539117
+      },
+      "raw": {
+        "NEWTON8": 148602512,
+        "MIDPOINT": 1941445,
+        "GUARDED": 5163515
+      }
+    },
+    {
+      "hit": {
+        "GUARDED": 5575889,
+        "NEWTON8": 152854994,
+        "MIDPOINT": 2065267
+      },
+      "renewal": {
+        "GUARDED": 5919613,
+        "NEWTON8": 151905969,
+        "MIDPOINT": 2854554
+      },
+      "raw": {
+        "GUARDED": 5202135,
+        "NEWTON8": 154824032,
+        "MIDPOINT": 4868461
+      },
+      "rbf": {
+        "GUARDED": 5654875,
+        "NEWTON8": 148773346,
+        "MIDPOINT": 2279626
+      }
+    },
+    {
+      "renewal": {
+        "GUARDED": 5907250,
+        "MIDPOINT": 2152665,
+        "NEWTON8": 144809356
+      },
+      "raw": {
+        "GUARDED": 4696028,
+        "MIDPOINT": 1913599,
+        "NEWTON8": 147430637
+      },
+      "rbf": {
+        "GUARDED": 5616965,
+        "MIDPOINT": 2398401,
+        "NEWTON8": 146065164
+      },
+      "hit": {
+        "GUARDED": 5500590,
+        "MIDPOINT": 2001453,
+        "NEWTON8": 148831686
+      }
+    },
+    {
+      "raw": {
+        "MIDPOINT": 2094646,
+        "NEWTON8": 149851155,
+        "GUARDED": 5210823
+      },
+      "rbf": {
+        "MIDPOINT": 2059257,
+        "NEWTON8": 147567367,
+        "GUARDED": 5857925
+      },
+      "hit": {
+        "MIDPOINT": 2141149,
+        "NEWTON8": 146790092,
+        "GUARDED": 5469501
+      },
+      "renewal": {
+        "MIDPOINT": 1947295,
+        "NEWTON8": 150187302,
+        "GUARDED": 5191002
+      }
+    },
+    {
+      "rbf": {
+        "MIDPOINT": 2341122,
+        "GUARDED": 5595632,
+        "NEWTON8": 146103845
+      },
+      "hit": {
+        "MIDPOINT": 1913330,
+        "GUARDED": 5262589,
+        "NEWTON8": 149091070
+      },
+      "renewal": {
+        "MIDPOINT": 2317939,
+        "GUARDED": 5475702,
+        "NEWTON8": 147049309
+      },
+      "raw": {
+        "MIDPOINT": 2138106,
+        "GUARDED": 4785921,
+        "NEWTON8": 156723137
+      }
+    }
+  ],
+  "passes": 4,
+  "rows_per_model": 10992,
+  "summaries": {
+    "raw": {
+      "ns_per_row": {
+        "NEWTON8": {
+          "median": 3393.987297580058,
+          "min": 3301.4312454512374,
+          "max": 3564.4818276928677
+        },
+        "GUARDED": {
+          "median": 117.87720614992722,
+          "min": 106.80558588064046,
+          "max": 145.98917394468705
+        },
+        "MIDPOINT": {
+          "median": 48.134461426491995,
+          "min": 43.522539119359536,
+          "max": 110.72736990538573
+        }
+      },
+      "paired_newton_over_guarded": {
+        "median": 29.270482388318435,
+        "min": 22.614219645506704,
+        "max": 32.74670371700662
+      },
+      "paired_guarded_over_midpoint": {
+        "median": 2.470857997320289,
+        "min": 1.0685378808621453,
+        "max": 2.6857975400054563
+      }
+    },
+    "rbf": {
+      "ns_per_row": {
+        "NEWTON8": {
+          "median": 3358.638066320961,
+          "min": 3322.0788755458516,
+          "max": 3450.06120360262
+        },
+        "GUARDED": {
+          "median": 127.50860853347889,
+          "min": 116.50241084425036,
+          "max": 133.23155476710335
+        },
+        "MIDPOINT": {
+          "median": 50.030681404657926,
+          "min": 46.808542576419214,
+          "max": 54.548785480349345
+        }
+      },
+      "paired_newton_over_guarded": {
+        "median": 26.209601960871318,
+        "min": 25.19106458344892,
+        "max": 29.613646435307977
+      },
+      "paired_guarded_over_midpoint": {
+        "median": 2.4484885862792254,
+        "min": 2.3419624157928554,
+        "max": 2.844678930313215
+      }
+    },
+    "hit": {
+      "ns_per_row": {
+        "NEWTON8": {
+          "median": 3433.7025109170304,
+          "min": 3338.5665029112083,
+          "max": 3574.5035480349343
+        },
+        "GUARDED": {
+          "median": 124.7508528930131,
+          "min": 119.69134370451238,
+          "max": 133.98878729985444
+        },
+        "MIDPOINT": {
+          "median": 46.44772334425036,
+          "min": 43.51642103347889,
+          "max": 48.697893922852984
+        }
+      },
+      "paired_newton_over_guarded": {
+        "median": 27.23548437438389,
+        "min": 26.67763191285199,
+        "max": 29.347875337042822
+      },
+      "paired_guarded_over_midpoint": {
+        "median": 2.7240688278135963,
+        "min": 2.55447005322843,
+        "max": 2.796798826442083
+      }
+    },
+    "renewal": {
+      "ns_per_row": {
+        "NEWTON8": {
+          "median": 3411.0593954694323,
+          "min": 3293.517012372635,
+          "max": 3652.2646015283844
+        },
+        "GUARDED": {
+          "median": 129.39559452328967,
+          "min": 118.06318231441048,
+          "max": 134.6345751455604
+        },
+        "MIDPOINT": {
+          "median": 48.90527201601165,
+          "min": 44.28891466521106,
+          "max": 64.92344432314411
+        }
+      },
+      "paired_newton_over_guarded": {
+        "median": 26.25817378042476,
+        "min": 24.51383571035592,
+        "max": 28.990680283518113
+      },
+      "paired_guarded_over_midpoint": {
+        "median": 2.622319884717533,
+        "min": 2.073743569047914,
+        "max": 2.7522219116759183
+      }
+    },
+    "pooled": {
+      "ns_per_row": {
+        "NEWTON8": {
+          "median": 3408.2568828466156,
+          "min": 3338.432740856987,
+          "max": 3512.5169611990536
+        },
+        "GUARDED": {
+          "median": 123.52757687409024,
+          "min": 120.08644923580786,
+          "max": 134.7820460334789
+        },
+        "MIDPOINT": {
+          "median": 48.73500045487627,
+          "min": 46.78599208515284,
+          "max": 68.61756277292577
+        }
+      },
+      "paired_newton_over_guarded": {
+        "median": 27.285598582875938,
+        "min": 25.306139437137123,
+        "max": 29.18005385727496
+      },
+      "paired_guarded_over_midpoint": {
+        "median": 2.5692405037820447,
+        "min": 1.8522275774724168,
+        "max": 2.7321396669435187
+      }
+    }
+  },
+  "passed": true
+}

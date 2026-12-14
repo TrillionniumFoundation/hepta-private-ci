@@ -1,0 +1,64 @@
+{
+  "artifact_comparisons": {
+    "gradient/output/CANDIDATE.json": {
+      "equal": true,
+      "original_sha256": "ee84d4568bb9de642c24e88c59e5f56bcc1e504a2e93759a093dbf41fec707f5",
+      "replay_sha256": "ee84d4568bb9de642c24e88c59e5f56bcc1e504a2e93759a093dbf41fec707f5"
+    },
+    "output/CANDIDATE_APPROVED.json": {
+      "equal": true,
+      "original_sha256": "78de5a8e2d3ff38a5e75b53039804c54deeb788c3a095824061dae317d867695",
+      "replay_sha256": "78de5a8e2d3ff38a5e75b53039804c54deeb788c3a095824061dae317d867695"
+    },
+    "output/CONSTRAINTS.json.gz": {
+      "equal": true,
+      "original_sha256": "d0d79ec790fb76fb2abd9d66b16927fbc954014a8f4417f67aff04612bf0bab9",
+      "replay_sha256": "d0d79ec790fb76fb2abd9d66b16927fbc954014a8f4417f67aff04612bf0bab9"
+    }
+  },
+  "claim": "single observed paired replay of fixed finite feasibility solvers only",
+  "gradient_final_margin_pass": true,
+  "gradient_iterations": 50000,
+  "gradient_run_function_seconds": 3.623670688000857,
+  "gradient_training_seconds": 3.0700625789977494,
+  "lp_final_margin_pass": true,
+  "lp_script_wall_seconds": 0.9558141849993262,
+  "lp_solver_seconds": 0.13650272599625168,
+  "native_calls": 0,
+  "objectives_equal": false,
+  "original_inputs_and_outputs_unchanged": true,
+  "original_model_training_feature_capture_and_native_validation_in_outer_wall": false,
+  "outer_measurements": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/tmp/hepta-ndu-paired-replay-20261204-v1/child_bootstrap.py",
+        "/tmp/hepta-ndu-paired-replay-20261204-v1/compile_repair.py",
+        "[\"/tmp/hepta-ndu-paired-replay-20261204-v1\", \"2fe023e729328052e2106c42e3e66f910cfc476065c747004ea8daaa0a6eba47\"]",
+        "/tmp/hepta-ndu-paired-replay-20261204-v1/lp.runtime.json"
+      ],
+      "outer_child_cpu_seconds": 1.82361,
+      "outer_wall_seconds": 1.8345723250022274,
+      "returncode": 0,
+      "solver": "lp"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/tmp/hepta-ndu-paired-replay-20261204-v1/child_bootstrap.py",
+        "/tmp/hepta-ndu-paired-replay-20261204-v1/gradient/run_control.py",
+        "[\"26ec71b617fec94168b5b4e8afd261dc25ce4359469b679b67b2ec5c08d55ade\"]",
+        "/tmp/hepta-ndu-paired-replay-20261204-v1/gradient.runtime.json"
+      ],
+      "outer_child_cpu_seconds": 3.966423,
+      "outer_wall_seconds": 4.049515368998982,
+      "returncode": 0,
+      "solver": "gradient"
+    }
+  ],
+  "plan_sha256": "f48fbf85a220439d87e685de2e6c2284de99cfd16d8b7fc13d37415ffb7de73f",
+  "preprocessing_imports_candidate_serialization_included_in_outer_wall": true,
+  "same_exact_constraints": true,
+  "schema": "hepta.ndu-two-fixed-solvers-paired-replay-result.v1",
+  "total_child_cpu_seconds": 5.790032999999999
+}

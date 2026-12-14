@@ -1,0 +1,97 @@
+--- preseed/evaluate.py
++++ final/evaluate.py
+@@ -92,6 +92,8 @@
+                 original_group[a].append((j,cost,probability))
+                 reference_group[a].append((j,cost,u.mass(e.band(reference_p))))
+         assert seen == set(source)
++        for group in list(original_group.values())+list(reference_group.values()):
++            assert sum(p[0] for _,_,p in group) <= 1 <= sum(p[1] for _,_,p in group)
+         native_edges.append(original_group);ref_edges.append(reference_group)
+     reachable = {0};queue = [0]
+     for i in queue:
+@@ -99,6 +101,13 @@
+             for j,_,_ in group:
+                 if j not in reachable:reachable.add(j);queue.append(j)
+     assert len(reachable) == n
++    policy_root = {}
++    for name,choices in actions.items():
++        support = {(0,0)};queue = [(0,0)]
++        for i,c in queue:
++            for j,fee,_ in native_edges[i].get(choices[i],[]):
++                if (j,c+fee) not in support:support.add((j,c+fee));queue.append((j,c+fee))
++        policy_root[name] = support
+     results = []
+     for law,edges,posterior in [('stored_native',native_edges,native_post),
+                                 ('normalized_CTMC_fitted_decoder',ref_edges,ref_post)]:
+@@ -140,6 +149,30 @@
+             comparisons[new+'-'+old] = {'all_cost_contexts':summary(delta[new,old,i,c] for i,c in domain),
+                 'state_cost_zero':summary(delta[new,old,i,0] for i in range(n)),
+                 'root_delta':band(delta[new,old,0,0]),'negative_contexts':negative}
++            if negative:
++                worst = min(negative,key=lambda item:(F(item['delta']['hi']),item['state'],item['cost_raw']))
++                i,c = worst['state'],worst['cost_raw'];trace = [];trace_status = 'STOP_WITHOUT_ACTION_DIVERGENCE'
++                while actions[new][i] == actions[old][i] and actions[new][i] in (1,2,3):
++                    a = actions[new][i]
++                    certified = [edge for edge in edges[i][a] if delta[new,old,edge[0],c+edge[1]][1] < 0]
++                    if not certified:
++                        trace_status = 'NO_CERTIFIED_NEGATIVE_CHILD';break
++                    j,fee,_ = min(certified,key=lambda edge:delta[new,old,edge[0],c+edge[1]][1])
++                    trace.append({'state':i,'cost_raw':c,'shared_action':a,'child':j,'fee_raw':fee,
++                        'child_delta':band(delta[new,old,j,c+fee])})
++                    i,c = j,c+fee
++                if actions[new][i] != actions[old][i]:trace_status = 'ACTION_DIVERGENCE'
++                start_i,start_c = worst['state'],worst['cost_raw']
++                comparisons[new+'-'+old]['minimal_witness'] = dict(worst,
++                    actions={name:actions[name][start_i] for name in names},
++                    values={name:band(values[name,start_i,start_c]) for name in names},
++                    root_context_reachable={name:(start_i,start_c) in policy_root[name] for name in names},
++                    root_state_reachable={name:any(s==start_i for s,_ in policy_root[name]) for name in names},
++                    joint_minus_belief=band(delta['joint','belief_only',start_i,start_c]),
++                    explanatory_trace={'status':trace_status,'state':i,'cost_raw':c,'new_action':actions[new][i],
++                        'old_action':actions[old][i],'state_value':rows[i]['state'],'shared_action_trace':trace},
++                    v2_scores_f64_le_hex=responses['v2']['worlds'][wi]['rows'][start_i]['candidate_scores_f64_le_hex'],
++                    joint_scores_f64_le_hex=rows[start_i]['candidate_scores_f64_le_hex'])
+         details = {'world':wi,'law':law,'native_states':n,'actions':actions,
+             'rows':[{'state':i,'cost_raw':c,'values':{name:band(values[name,i,c]) for name in names},
+                 'deltas':{a+'-'+b:band(delta[a,b,i,c]) for a,b in pairs}} for i,c in sorted(domain)]}
+@@ -148,7 +181,9 @@
+         with detail_path.open('xb') as file:file.write(packed)
+         results.append({'world':wi,'law':law,'native_states':n,'cost_contexts':len(domain),
+             'comparisons':comparisons,'details_sha256':sha(packed),'details_path':detail_path.name,
+-            'root_values':{name:band(values[name,0,0]) for name in names}})
++            'root_values':{name:band(values[name,0,0]) for name in names},
++            'v2_action_changes_from_joint':[{'state':i,'joint_action':a,'v2_action':b}
++                for i,(a,b) in enumerate(zip(actions['joint'],actions['v2'])) if a != b]})
+     return results
+ 
+ 
+@@ -158,9 +193,21 @@
+     cfg,digest = plan('PRESEED_PLAN.json' if preseed else 'PLAN.json')
+     directory = ROOT/('preseed' if preseed else 'native')
+     inputs = json.loads((directory/'INPUTS.json').read_bytes())
++    assert len(inputs['worlds']) == 2
+     if not preseed:
+         generation = json.loads((ROOT/'generated/GENERATION.json').read_bytes())
+         assert generation['status'] == 'DRAW_COMPLETE' and generation['plan_sha256'] == digest
++        assert len(generation['worlds']) == 2 and [w['split'] for w in generation['worlds']] == ['iid','ood']
++        seed_raw = (ROOT/'generated/SEED.json').read_bytes();seed = json.loads(seed_raw)
++        assert sha(seed_raw) == generation['seed_receipt_sha256']
++        assert seed['plan_sha256'] == digest and seed['candidate_sha256'] == cfg['models']['v2']
++        nonce = bytes.fromhex(seed['nonce_hex']);assert len(nonce) == 32
++        seed_base = int(sha(b'hepta-v2-prospective-v1\0'+nonce+bytes.fromhex(digest)),16)
++        assert str(seed_base) == seed['seed_base'] and seed['explicit_world_seed_entropy_draws'] == 1
++        frozen = json.loads((ROOT/'FREEZE.json').read_bytes())
++        assert frozen['plan_sha256'] == digest and frozen['monotonic_ns'] < seed['draw_monotonic_ns']
++        original_protocol = json.loads((ROOT/'sources/hcsn/digital_joint_20261102/joint_protocol.json').read_bytes())
++        assert json.loads((ROOT/'generated/CHALLENGE_PROTOCOL.json').read_bytes()) == dict(original_protocol,confirmation_seed_base=seed_base)
+         assert inputs['worlds'] == [{'path':w['public_path'],'sha256':w['public_sha256']} for w in generation['worlds']]
+         execution = json.loads((directory/'EXECUTION.json').read_bytes())
+         assert execution['status'] == 'COMPLETE' and execution['plan_sha256'] == digest
+@@ -188,6 +235,7 @@
+         raw = (ROOT/pin['path']).read_bytes();assert sha(raw) == pin['sha256']
+         assert responses['joint']['worlds'][wi]['public_sha256'] == pin['sha256']
+         worlds += evaluate_world(wi,json.loads(raw),responses,cfg,u,e,output)
++    assert len(worlds) == 4
+     primary = [w['comparisons']['v2-'+b]['all_cost_contexts'] for w in worlds for b in ('original','belief_only','joint')]
+     negative = sum(s['strict_negative'] for s in primary);unknown = sum(s['retention_unresolved'] for s in primary)
+     status = 'FAIL' if negative else ('INCOMPLETE' if unknown else 'PASS')
