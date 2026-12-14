@@ -2,6 +2,8 @@
 
 本清点使用根任务固定的 `remote-heads.tsv`，副本为 [current.tsv](current.tsv)。基线是 `research/cell-r11/scope/second`，当前主线固定为 [`e76b324a27d8fdb4a3aeddbf2794123c860c48d5`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/e76b324a27d8fdb4a3aeddbf2794123c860c48d5)。快照之后的远端变动不包含在本分母内。
 
+后续补审已覆盖这份快照中原先只登记名称/SHA的301个HIA名称头，见[补审报告](../hia_branch_followup/README.zh-CN.md)。两组现共绑定5796×21=121716个关键路径位置；下文保留最初清点阶段的分母与来源，不改写历史清单。最新main b49的两文件增量另见[主线复核](../main_followup.md)。
+
 ## 当前 main 的字节覆盖
 
 |指标|结果|

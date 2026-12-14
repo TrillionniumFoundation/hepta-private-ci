@@ -4,6 +4,8 @@
 
 专用修复已建立 [draft PR #8565](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8565)。创建后的 GitHub 观察显示三个工作流排队，不能记为 CI 通过；主机上的 37 项实际验证与远端 CI 状态分别记录。见 [PR 身份](pull_request.json) 与 [CI 观察](ci_observation.json)。
 
+2026-12-13 22:54:53（纽约时间）的[后续只读查询](ci_followup.json)显示：`blocking-ci` 仍排队，`v8-canary` 与架构收敛工作流正在运行，三者均无结论；PR 仍为 draft/open、未合并。main 仍是 b49，修复头仍是 a8a8bb48。该观察不改变上述 37 项主机验证，也不增加 CI 通过项。
+
 ## 缺陷与最小修复
 
 原代码将 quarantine、phase、generation、snapshot 的准入检查放在一个有持久化错误收尾的闭包中。对已经 Committed 的 owner 发出重复或错误调用，本应直接拒绝，却会在错误收尾写入 Migrating 信封、推进 journal head，并将落盘 writer fence 改回 predecessor；内存阶段可能仍是 Committed。冷重开就会把已完成的迁移当作未完成状态而隔离。RolledBack 等阶段也会受错误收尾影响。

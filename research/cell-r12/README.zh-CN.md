@@ -10,11 +10,14 @@
 
 - [清点与覆盖口径](inventory/README.zh-CN.md)：12,548 个 main 跟踪文件、5,796 个固定分支头。
 - [最新主线增量](main_followup.md)：b49 的 12,550 个文件；三项测试诊断变更完整阅读，生产关键路径不变。
+- [HIA 名称分支补审](hia_branch_followup/README.zh-CN.md)：301 个固定头的源码树和关键路径绑定，全部 67 份 HIA/Hepta 源码结构检查，以及重点执行和研究证据复核。
 - [延迟学习代码与完整回放](delayed_learning/README.zh-CN.md)：409 条序列、2,454 个窗口、三种反馈模式。
 - [因果教学核、证明与 Kaggle 回执](causal_traces/README.md)：三个原生 HIA 原语与独立前缀公式一致。
 - [统一观察可见性及完整云实验](observation_replay/README.zh-CN.md)：64 条合成流 × 256 步 × 三模式，49,152 条原生日志独立复核。
 - [CellSplit 恢复修复](cell_split_recovery/README.zh-CN.md)：六个阶段的 23 次拒绝调用，37 个不同 runtime 测试通过；专用 main 修复分支已推送。
 - [十项神经科学原始研究](literature.md)：证据、工程推论和限制分别列出。
+- [复用已有 HIA 回路证书](circuit_certificate_design.md)：精确向上量化、共同权重、完整图和生命周期前提，区分数值有界、收缩与任务记忆。
+- [持久推理回读的独立接线审查](typed_feature_readback_review.md)：复用真实控制 owner，核对完整结果、原授权、崩溃窗口与实际调用者；该接线尚未实现。
 - [上游因果审计](upstream_causality.md)：原始数据、特征、训练窗口和结果可见性。
 - [七笔历史云请求对账](historical_cloud_reconciliation/README.zh-CN.md)：7 条本地原请求映射核对；远端终态、释放、费用仍分别 0/7 可确认。
 
@@ -28,7 +31,9 @@
 
 增量 b49 新增两个测试辅助文件、修改一个测试入口，成为 12,550 个文件、175,725,937 个工作树语义字节、6,836 个 Rust 文件；`.hia`/`.hepta` 仍为零。完整 98 行 patch 已阅读，21 条生产/研究关键路径的 blob 全部不变，下面的架构结论仍适用。这次增量复核没有刷新全部远端头，也没有执行其受 feature 限制的 Matrixd 测试。
 
-5,796 个远端头中，5,495 个不匹配 HIA 名称的头有 commit/tree/21 个关键路径的存在或缺失绑定。5,420 个同 SHA 头复用 R11 证据；本轮新读 75 个 commit、74 棵不同根树。301 个名字包含 HIA 的引用只记录名称与 SHA。名称匹配不代表内容分类；消失的一个匹配名其实包含 `without-hia`，不能写成删除了一个 HIA 实现。
+5,796 个固定远端头的 21 个关键路径现均有 commit/tree/存在或缺失绑定，共 121,716 个绑定位置。最初 5,495 个不匹配 HIA 名称的头中，5,420 个同 SHA 头复用 R11 证据；新读 75 个 commit、74 棵不同根树。随后补审此前只记录名称/SHA 的 301 个 HIA 名称引用：298 个不同 commit、295 棵根树，完整递归清点 3,032,248 个树内路径位置、25,137 个不同路径。两组并集为 5,638 个不同 commit、5,600 棵根树。名称匹配不代表内容分类；消失的一个匹配名其实包含 `without-hia`，不能写成删除了一个 HIA 实现。
+
+301 个补审头中，260 个含 `.hia`/`.hepta`，41 个没有；合计 58 个不同语言路径、67 份不同源内容，2,130,122 字节、38,916 个按换行计数的行。全部语言 blob 做了结构、指令及变体检查；重点神经/续体/宿主/证书链进一步语义审阅。按公开路径与扩展名规则取得的其他源码字节及补充证据分别登记，读取和哈希校验不冒充逐行语义证明。没有修改这些 HIA 引用。
 
 所有 main 跟踪字节覆盖，**不等于 12,548 个文件逐行语义精读**；关键路径同头存在也不证明编译、调用可达或集成完成。固定快照之后包括本次发布在内的远端变动不计入旧分母。
 
@@ -39,7 +44,7 @@
 | `hepta-agentd/src/terminal_host.rs` | 2 | 不存在 | 显式 V4 装配在 R10/R11 研究头 |
 | `hepta-agentd/src/shared_terminal_replay.rs` | 2 | 不存在 | 窄任务训练/回放接入同样在研究头 |
 
-七类定义与 Rust 路由同头存在为 2；七类定义与显式 V4 宿主同头存在为 0。该计数严格来自 [bindings](inventory/bindings.csv.gz)，不是仅据文件名推断生产缺陷。
+七类定义与 Rust 路由同头存在为 2；七类定义与显式 V4 宿主同头存在为 0。该计数来自原 [bindings](inventory/bindings.csv.gz) 与 [补审 bindings](hia_branch_followup/bindings.csv.gz)；后者在上表四条精确路径均没有新增。精确路径缺失不排除改名或不同布局的等价实现，后续内容审查另行登记；同头存在也不证明真实调用。
 
 ### 2.2 代码能力与登记能力分别看
 
@@ -61,6 +66,23 @@
 
 这些结果支持继续修正方法与候选空间，不支持通过增加细胞数、重命名模块或重复同面板来宣称 RSI。
 
+### 2.4 HIA 分支补审补齐的真实进展
+
+**以下是本轮补读并核对的既有源码/研究记录，不是 R12 新执行的实验。** 完整身份、原始指标和限制见 [原生链审阅](hia_branch_followup/native_execution_review.md) 与 [研究声明审阅](hia_branch_followup/research_claims.md)。这些分支包含真实执行与学习工作，不能概括为只有接口或 fixture。
+
+| 已有工作 | 核实到的进展 | 仍不能得出的结论 |
+|---|---|---|
+| 工具逻辑 HIA 移植 | Linux x86-64 GNU 的静态链接路径，源码→B0/B1/B2/B3→ELF object→Rust FFI；部分职责经 `hia-native` feature 调用 | 工具逻辑移植不等于七类神经学习；默认启用、行为验证和编译器正确性分别验收 |
+| Q24 CellHead 原生资格 | 早期宽度 1–3 小头之后，已有真实训练得到的 64D/10-action parent/child，经 Rust codec、HIA 64 参数 scalar 与通用 borrowed-buffer，在 CI/ai395 两环境精确对齐 | 这些是固定域推理资格，不证明训练/运行提速或默认采用；另一个面向更广数值域的商余数桥接原任务仍无确认终态 |
+| Cell 续体与模型 | HIA begin/resume/recover 约束 SQLite 持久调用边界；内层有真实 GRU。另有 Rust composed/temporal Q24 固定权重工作器 | HIA 续体不等于 HIA 执行 tensor 学习；公开 factory/资格调用不等于默认 daemon 装配 |
+| 图文未来预测 | 受控 MNIST 图文任务先持久化预测再生成未来；1,432 来源对，MSE 0.11997 对 persistence 0.20709；ID 子集改善约 0.00499 | 原 native ECE 未过；候选生产准入被拒；后续 1,000 来源对重用已有来源，新独立 N=0，不能计为新独立成功 |
+| HCSN 信息/读出 | 12,288 个新合成任务 episode 在不同网络间共享，73,728 次实际网络 episode；96 组中 12 过线，保留全部失败 | 48 个 wide、32 个 periodic8、48 个最终状态 Z/H 组均失败；不是通用预测质量或同父 editor 优势 |
+| EVOLVE-1 改进器转移 | 三个不同 seed 的本地发现谱系；四臂合计 12 个 run，每臂 3 个，共 72 个最终 attempt；同 solver-start 比较已实际做过 | S0 后代相对初代 gain 差为 −5.859375 个百分点，保留损失较小；完整资格确认 0、未决 12；成本与来源证据尚未闭合，不能称为 RSI 正证据 |
+
+图文实验的 pooled 改善主要来自构造的 complete-absence 条件，必须同时报告 ID 子集；本地写入顺序不是外部时间认证。EVOLVE 的字段 `net_improvement` 实际等于 heldout_delta，费用尚未完整折算；字段名本身不能提供净效用结论。HCSN 最终状态读出失败也不证明不存在更好的读出器或信息论下界，它定位了下一轮需要分解的具体问题。
+
+较广 Q24 桥接的原 x230/job 在本轮 2026-12-13 22:39:53（纽约时间）沿原身份执行 status/read，均返回原任务目录不存在，见 [当前原位查询回执](hia_bridge_reconciliation.json)。这不能证明历史未执行、已终止或零费用；没有重投。该未知与已完成的 native64 资格是不同对象。
+
 ## 三、干细胞怎么选、到底需要几类
 
 ### 3.1 一个共同契约，两种计算实现家族
@@ -75,14 +97,18 @@ C=(id,lineage,phenotype,\theta,h,m,e,ports,capabilities,budget,version).
 
 先保留两种可比较的实现：
 
-1. **共享冻结 encoder + 小型 head/adapter + 局部统计。** 它最接近现有可执行代码，可用来隔离学习、信用与结构的增益。当前 head 推理允许 4,096 维，而 `HeadStatisticsV1` 的统计契约只有 64 维；不能把推理上限当作全维训练能力。第一条闭环应在已有学习域内验收，或显式增加投影/分块及其误差预算。
+1. **共享冻结 encoder + 小型 head/adapter + 局部统计。** 它最接近现有可执行代码，可用来隔离学习、信用与结构的增益。`CellHeadV1` 推理表示允许 4,096 维；通用 `model_worker.rs` 的 V1 neuron-feature 路径另限制输入/输出宽度至 512；`HeadStatisticsV1` 的学习契约则只有 64 维。不能把一个表示层上限当成所有调用链或全维训练能力。第一条闭环应在实际采用链路的共同支持域内验收，优先审查复用已完成的 native64 标量/缓冲区资格；扩大范围时显式增加投影/分块及误差预算。另一个广域商余数桥接的未知终态不否定已有 native64 结果，也不能由它替代查回。
 2. **有界时间状态的递归计算单元。** 让 HCSN/解析算子与简单泄漏积分、SSM、小型注意力等同预算竞争。需要它的原因是任务确实依赖历史状态，而不是名字更像神经元。解析公式正确必须再接受预测误差、失配、长期回放和真实决策效用检验。
+
+已有 native64 的输出是 10 个 action logits 加 value/uncertainty；`NeuronFeatureReceiptV1` 需要的是 drive/prediction 两个满足约定宽度的向量。相同“64 维”不提供语义兼容性；复用计算核前须明确模型、投影、单位和版本契约。
 
 可共享 encoder 和不可变参数制品，运行状态必须按 cell/episode/generation 隔离。逻辑 cell 不必对应 OS 进程；为每个细胞另建数据库和进程会放大通信、排队及恢复开销。现有 `CellBatchQueueV1` 包含 head/weights 身份的相等分组也不自动等于异构 head 全共享 encoder 的批处理。
 
 ### 3.2 七类适合作为第一版职责，不是最优数定理
 
 保留已有七类功能：感知编码、记忆联想、预测模拟、决策协调、动作生成、验证与元认知、学习发育。主线 [`CellRoleV1`](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e76b324a27d8fdb4a3aeddbf2794123c860c48d5/codex-rs/hepta-types/src/cell_role.rs) 的 11 个语义角色是无执行权限的描述层，可以按下表组织，但当前没有自动获得此七类生产装配。HNMF 的七个 engram populations 是记忆内部分类，不能混成这七类。
+
+补审中的 [`PopulationPlan`](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f8e54c63700c8ffc40c9ddaec4e3fd44817da0fb/scripts/hepta_cells/population.py) 已实际绑定 `PERC/MEM/PRED/CTRL/VERIFY/ACT/LEARN` 七类、family、kernel、objective、update rule、evaluation profile 与实例预算：`shared_semantic` 支持 PERC/MEM/VERIFY 的冻结或独立 head，`stateful_temporal` 支持 PRED/CTRL/ACT 的 GRU/diagonal SSM，`deterministic` 服务全部七类。计划要求 7–128 个逻辑实例、七类全覆盖，可学习实例默认上限 2、可配置上限 3。这是现有研究注册约束，不是最优生物类型数或可扩展性结论。LEARN 在此 registry 仅落入冻结 deterministic family，不能仅凭标签声称改进器自身已学会更有效的更新；独立 EVOLVE/R11 editor 实验需另外评价。
 
 | 七类功能 | 可对应的 main 语义角色 |
 |---|---|
@@ -224,7 +250,7 @@ P_t=256p_t+(P_{t-1}-p_{t-9})/2,
 
 新增真实临时 journal 回归覆盖 Committed、RolledBack、Empty、Prepared、Migrating、Quarantined 六阶段，共 23 次拒绝调用及冷重开。精确 main e76 的旧实现实际失败，修复后通过。Rust 1.96.0 下常规 runtime library 33 项通过；另以原有目录 fsync EIO 拦截器显式运行 4 项 ignored 故障测试，4 项全部通过，按不同测试名共 37 项。首次编译的 `/tmp` 配额失败被单独保留，没有冒充红测试。最后执行 `just fmt`，生产源字节不变，测试仅排版变化，遵照 AGENTS 未再运行测试。
 
-该修复单独发布于以 main b49 为父的 [`a8a8bb48`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/a8a8bb48dc720a55f4417d852a89b0d94545e88e)，仅两份 Rust 文件，已建立 [draft PR #8565](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8565)；R12 也集成了同一修复。b49 相对已测试 e76 的变化仅为 Matrixd 测试诊断。完整红绿、源码身份、故障注入和独立审阅见 [恢复证据](cell_split_recovery/README.zh-CN.md)。它关闭了此拒绝调用缺陷，没有宣称 main 已合并/部署，也不替代跨机迁移收益或默认 Cell 纵切面验收。创建后观察到的三个 GitHub 工作流仍排队，没有将其记为 CI 通过。
+该修复单独发布于以 main b49 为父的 [`a8a8bb48`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/a8a8bb48dc720a55f4417d852a89b0d94545e88e)，仅两份 Rust 文件，已建立 [draft PR #8565](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8565)；R12 也集成了同一修复。b49 相对已测试 e76 的变化仅为 Matrixd 测试诊断。完整红绿、源码身份、故障注入和独立审阅见 [恢复证据](cell_split_recovery/README.zh-CN.md)。它关闭了此拒绝调用缺陷，没有宣称 main 已合并/部署，也不替代跨机迁移收益或默认 Cell 纵切面验收。创建后观察到三个 GitHub 工作流排队；22:54:53 的后续查询为一项排队、两项运行，均未有结论。原始与后续观察分别保存，没有将其记为 CI 通过。
 
 ## 七、架构需要重构到什么程度
 
@@ -268,7 +294,9 @@ flowchart TD
 
 这是一个保守的充分条件，不是当前 HCSN 或全部 Hepta 回路已满足的证明。各代矩阵分别谱半径小于 1 也不够：`A1=[[0,2],[0,0]]` 和 `A2=[[0,0],[2,0]]` 各自谱半径为零，交替两步却可将第二分量放大四倍。共同权重条件允许矩阵按状态变化，但每一步都必须使用同一组 w/rho。
 
-对参数更新、边重连和 cell split，必须把状态重置/维度迁移也包含在受证书约束的转移中；不能只验证 split 前后各自矩阵。可以将未激活 cell 零填充到固定最大维度，或另证迁移映射与各段范数之间的增益。HIA 可检查事先证明的整数上界证书，但仍须独立验证任务效用与表达能力损失。
+对参数更新、边重连和 cell split，必须把状态重置/维度迁移也包含在受证书约束的转移中；不能只验证 split 前后各自矩阵。可以将未激活 cell 零填充到固定最大维度，或另证迁移映射与各段范数之间的增益。
+
+补审确认已有 HIA `row4` 单行整数核：12 个 u16 参数，经扩展后做安全 u64 乘加；历史 24 输入、48 VM/48 native 调用与预期一致，同一 ELF、没有优化收益。它可复用，但没有自动绑定全网共同 w/rho、完整边、实际 M 上界及迁移映射，也没有该 ABI/乘法 profile 的全输入独立机器码证明。[补充设计](circuit_certificate_design.md) 给出从已证实有理增益上界向 u16 精确上量化的充分推导与拒绝条件。现有 temporal Q24 的截断区间有界是另一种已有性质；统一严格收缩不应被误用为所有长期记忆的硬要求。
 
 ## 八、怎样严格判断真正 RSI 与范式优势
 
@@ -282,7 +310,7 @@ flowchart TD
 G(E;P,H,B,\xi)=U_D(\operatorname{Apply}(P,E(P,H,B;\xi)))-U_D(P)-C_{full}(E;P,H,B,\xi).
 \]
 
-成本 C_full 包括生成、搜索、失败候选、训练、编译、验证、通信、迁移与恢复，并按提前确定的单位转换；不能在看过结果后调成本权重。核心比较是同父、同历史、同预算的 `G(Ek)-G(E0)`，同时保留从初代固定 E0 的整条谱系反事实。
+成本 C_full 包括生成、搜索、失败候选、训练、编译、验证、通信、迁移与恢复，并按提前确定的单位转换；已经在 U_D 中扣除的费用不重复计入 C_full。不能在看过结果后调成本权重。核心比较是同父、同历史、同预算的 `G(Ek)-G(E0)`，同时保留从初代固定 E0 的整条谱系反事实。
 
 相对差值为正仍可能只是减少损害：若父效用为 10，E0 的候选为 0，Ek 的候选为 9，成本均为零，则相对改善为 9，但 Ek 的净收益仍为 −1。验收须同时要求后代相对 no-change 的绝对净收益下界，以及相对初代 editor 的差值下界，分别超过预定实际门槛。下界针对预先声明的未见父程序/历史分布与编辑随机性，不能用单次挑选结果代替。
 

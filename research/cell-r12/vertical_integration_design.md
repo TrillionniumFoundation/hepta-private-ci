@@ -1,12 +1,12 @@
 # Agentd → Cell → 提交 → 反馈：最小纵向接入设计
 
-2026-12-13，America/New_York。只读审阅；本轮没有修改生产源码、没有启动新 owner、没有运行 Rust 大编译。下文把实际代码与待实施设计分开。
+2026-12-13，America/New_York。本文记录纵向接入的只读设计阶段，尚未启动新的 Cell 生产 owner 或完成该接入。R12 后续另行完成了 [现有 CellSplit 恢复缺陷修复及 37 项 Rust 验证](cell_split_recovery/README.zh-CN.md)；该局部修复不等于本文纵切面已实现。下文把实际代码与待实施设计分开。
 
 ## 1. 结论与基准
 
 最小合理改动是接通一个使用真实观察、原生推理、持久状态、至少两个合法业务动作和独立结果回执的 Cell。保留 Agentd、inference.control、Cell journal、intuition.policy、learning.ledger 的既有所有权，先使用 V1 数值核完成一条纵向路径，再扩展多群体与更多细胞。
 
-**没有发现能在本轮 ≤300 行内真实闭合、又可独立验证的现成生产接入 bug。** 当前主要缺口是尚未实现的纵向组合及其版本、生命周期协议。加一个没有真实启动/消费点的 wrapper 或复制七角色 enum 不解决这些问题，因此本轮不改生产源码。
+**本设计阶段没有发现一个 ≤300 行、可独立验证的修补就能闭合默认生产接入。** 当前主要缺口是尚未实现的纵向组合及其版本、生命周期协议。加一个没有真实启动/消费点的 wrapper 或复制七角色 enum 不解决这些问题。局部恢复 bug 与默认 Cell 接入应分别修复和验收。
 
 版本必须明确区分：主线基准是 `e76b324a27d8fdb4a3aeddbf2794123c860c48d5`；R11 研究基准是 `3442fe7b416365b0ed565705ebe89cb3679832d3`。当前 R12 工作树继承研究线；审阅时本地提交对应的同树远端提交为 `13afa8d044997b10ad7ee87915f16271954ea1e2`，树为 `7b0d2dc9c38387f91e48098ca5ce202003554ee6`。
 
@@ -87,9 +87,13 @@ Cell CAS 与 Decision ledger 是独立提交，不存在跨 journal 原子事务
 
 复用现有低层边界：infer-core 定义 feature request/receipt，neuron 定义 `NeuronInferenceControlPort`、`CellInferenceReadbackPortV1`。Agentd 接受这些受控接口。具体 `InferenceWorker<D>` 适配器放在 worker-host 或上层组合根；那里本就可以依赖 Agentd。
 
+已有 native64 CellHead 的 action logits/value/uncertainty 与此端口要求的 drive/prediction 不是相同输出语义；不能仅凭输入都为 64 维直接连接。须选定真实支持 feature 合同的模型，或先定义并验证显式投影与版本。
+
 `InferenceWorker::run_neuron_features_receipt` 已能把真实 worker observation 投影为 typed receipt，应作为具体适配器内部路径。reservation/current grant/期限/请求状态继续由 inference.control 管；Agentd 不能从 digest 自造授权或观测回执。首版可以是受信嵌入式组合根，但必须有真实可执行启动测试，不仅导出一个泛型类型。
 
 尚缺通用持久 readback：未发现非测试 `CellInferenceReadbackPortV1` 实现。一次 `run_neuron_features_receipt` 返回值不等于持久结果查询服务。应在 inference.control 边界保留完整 typed receipt/向量、原 request digest、terminal status 与实际成本；只知道通用 request status/运行计数不足以恢复 drive/prediction。
+
+b49 的[独立接线审阅](typed_feature_readback_review.md)进一步确认可复用 `DurableInferenceControl` 的单 writer journal，但 generic record 未保存完整 typed 向量；native text/capture 的持久字节不能改名替代。另有 host queue 采样在控制调用后才落盘的崩溃窗口：即使后端结果可查回，原 queue 计量缺失仍须保留 pending，不能补零或用恢复时长替代。后续协议应逐项关闭这些子项。
 
 来源：[Agentd Cargo](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e76b324a27d8fdb4a3aeddbf2794123c860c48d5/codex-rs/hepta-agentd/Cargo.toml)、[worker-host Cargo](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e76b324a27d8fdb4a3aeddbf2794123c860c48d5/codex-rs/hepta-infer-worker-host/Cargo.toml)、[worker feature receipt](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e76b324a27d8fdb4a3aeddbf2794123c860c48d5/codex-rs/hepta-infer-worker-host/src/model_worker.rs)、[control port](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e76b324a27d8fdb4a3aeddbf2794123c860c48d5/codex-rs/hepta-neuron/src/inference_control.rs)。
 
@@ -103,7 +107,7 @@ Cell commit 不是结果标签。反馈继续走 `AppServerModelDriver::run_inte
 
 候选通过独立评估、no-change、保留能力和总成本门槛后，由 artifacts/selector/FinalUse/生命周期 owner 采用新bundle，并启动下一generation/journal。它与temporal state commit是不同操作。若首版只完成结果→候选工件，应保留“采用尚未完成”blocker。
 
-e76 已有 `CellSplitExecutionOwnerV1` 七步 orchestration/receipt ledger，但明确未在Agentd startup安装真实ports。它可以约束将来的 artifact→migration→shadow→selection→FinalUse→fence→CNS切换；不能把这个协调器或纯 `split_state_v1` 投影当成真实migration已实现。
+e76 已有 `CellSplitExecutionOwnerV1` 七步 orchestration/receipt ledger，但明确未在Agentd startup安装真实ports。它可以约束将来的 artifact→migration→shadow→selection→FinalUse→fence→CNS切换；不能把这个协调器或纯 `split_state_v1` 投影当成默认生产迁移已接入。
 
 来源：[原生结果捕获](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e76b324a27d8fdb4a3aeddbf2794123c860c48d5/codex-rs/hepta-infer-worker-host/src/native_terminal_learning.rs)、[Outcome提交](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e76b324a27d8fdb4a3aeddbf2794123c860c48d5/codex-rs/hepta-agentd/src/native_terminal_capture.rs)、[Cell update](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e76b324a27d8fdb4a3aeddbf2794123c860c48d5/codex-rs/hepta-neuron/src/cell_update.rs)、[主线Split owner](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e76b324a27d8fdb4a3aeddbf2794123c860c48d5/codex-rs/hepta-agentd/src/cell_split_owner.rs)。
 
@@ -117,7 +121,7 @@ e76 已有 `CellSplitExecutionOwnerV1` 七步 orchestration/receipt ledger，但
 
 V2不只是替换checkpoint：当前 `NeuronFeatureRequestV1.expected_output_width` 同时约束drive和prediction；V2要求 temporal_drive长度为temporal_width、prediction长度为activation_width，两者可不同。须显式版本化输出契约与digest，不能任意padding/截断或偷偷复用旧width。
 
-新V2 journal绑定model/generation、normalization、population partition/projection/inhibition、state schema、clock epoch、scope/frontier，并用专有核重放。`PopulationSparseSignalReceiptV2.requires_calibration`恒为true，不能直接套用旧结构校准。
+新 PopulationSparseV2 journal 绑定model/generation、normalization、population partition/projection/inhibition、state schema、clock epoch、scope/frontier，并用专有核重放。`PopulationSparseSignalReceiptV2.requires_calibration`恒为true，不能直接套用旧结构校准。
 
 迁移顺序：明确处理旧pending→封存可信V1 anchor→生成迁移候选→新generation/新journal引导V2→shadow→独立评估→原supervisor/CNS切换。映射对每个状态分量明确版本；e76 split投影要求recurrent/eligibility partition、optimizer reset，本身不发布checkpoint。切分/投影不保证行为等价。完成这些前，V2仅作shadow/资格机制，V1继续承担产品回放，两者可以共存。
 
@@ -148,6 +152,6 @@ V2不只是替换checkpoint：当前 `NeuronFeatureRequestV1.expected_output_wid
 
 ## 10. 本轮交付边界
 
-已完成e76/R11差异定位、实际调用链审查、Cell调用位置、策略签名交接、超时worker约束、依赖环、readback持久化、V1/V2兼容以及feedback/采用设计。未进行生产代码修改、owner启动、动态策略签名接入、持久feature readback或新端到端验收。
+已完成e76/R11差异定位、实际调用链审查、Cell调用位置、策略签名交接、超时worker约束、依赖环、readback持久化、V1/V2兼容以及feedback/采用设计。该设计尚未完成新的owner启动、动态策略签名接入、持久feature readback或新端到端验收；另行发布的CellSplit修复有独立源码、测试和PR证据。
 
 下一步应使一个Cell的新观察真正改变可执行决策，并让推理、提交、结果与更新在同一稳定身份下恢复和核算。这个纵向闭环比增加角色标签更接近原目标。
