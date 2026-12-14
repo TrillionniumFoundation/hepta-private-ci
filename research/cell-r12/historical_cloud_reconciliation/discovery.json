@@ -1,0 +1,369 @@
+{
+  "schema": "cell-r12-cloud-discovery-v1",
+  "host_list": {
+    "hosts": [
+      {
+        "allow_execute": true,
+        "allow_pty": true,
+        "allow_write": true,
+        "execution_mode": "operator",
+        "name": "ai395",
+        "operator_tools": true,
+        "platform": "linux",
+        "privileged_actions": []
+      },
+      {
+        "allow_execute": true,
+        "allow_pty": true,
+        "allow_write": true,
+        "execution_mode": "operator",
+        "name": "desktop",
+        "operator_tools": true,
+        "platform": "linux",
+        "privileged_actions": []
+      },
+      {
+        "allow_execute": true,
+        "allow_pty": true,
+        "allow_write": true,
+        "execution_mode": "operator",
+        "name": "mac",
+        "operator_tools": true,
+        "platform": "macos",
+        "privileged_actions": []
+      },
+      {
+        "allow_execute": true,
+        "allow_pty": true,
+        "allow_write": true,
+        "execution_mode": "operator",
+        "name": "main",
+        "operator_tools": true,
+        "platform": "macos",
+        "privileged_actions": []
+      },
+      {
+        "allow_execute": true,
+        "allow_pty": true,
+        "allow_write": true,
+        "execution_mode": "operator",
+        "name": "pocket4",
+        "operator_tools": true,
+        "platform": "linux",
+        "privileged_actions": []
+      },
+      {
+        "allow_execute": true,
+        "allow_pty": true,
+        "allow_write": true,
+        "execution_mode": "operator",
+        "name": "rog",
+        "operator_tools": true,
+        "platform": "linux",
+        "privileged_actions": []
+      },
+      {
+        "allow_execute": true,
+        "allow_pty": true,
+        "allow_write": true,
+        "execution_mode": "operator",
+        "name": "x230",
+        "operator_tools": true,
+        "platform": "linux",
+        "privileged_actions": []
+      }
+    ]
+  },
+  "effective_config": {
+    "schema": "hepta-effective-config-v1",
+    "scope": "loaded_runtime_policy_capabilities",
+    "semantics": "Configured flags and counts only; target reachability, path availability, specific argument authorization and existing sudo authorization are not verified.",
+    "redaction": "capabilities_and_counts_only",
+    "policy_mutation_supported": false,
+    "target_probe_performed": false,
+    "controller": {
+      "workspace_root_count": 1,
+      "file_workspace_roots_configured": true
+    },
+    "hosts": [
+      {
+        "alias": "ai395",
+        "platform": "linux",
+        "execution_mode": "operator",
+        "permissions": {
+          "allow_execute": true,
+          "allow_pty": true,
+          "allow_write": true,
+          "allow_job_network": true,
+          "allow_detached_fallback": true
+        },
+        "file_api": {
+          "read_root_count": 1,
+          "write_root_count": 1,
+          "read_paths_configured": true,
+          "write_paths_authorized_and_configured": true
+        },
+        "named_privileged_action_count": 0,
+        "checkpoint_pin_configured": false
+      },
+      {
+        "alias": "desktop",
+        "platform": "linux",
+        "execution_mode": "operator",
+        "permissions": {
+          "allow_execute": true,
+          "allow_pty": true,
+          "allow_write": true,
+          "allow_job_network": true,
+          "allow_detached_fallback": true
+        },
+        "file_api": {
+          "read_root_count": 1,
+          "write_root_count": 1,
+          "read_paths_configured": true,
+          "write_paths_authorized_and_configured": true
+        },
+        "named_privileged_action_count": 0,
+        "checkpoint_pin_configured": false
+      },
+      {
+        "alias": "mac",
+        "platform": "macos",
+        "execution_mode": "operator",
+        "permissions": {
+          "allow_execute": true,
+          "allow_pty": true,
+          "allow_write": true,
+          "allow_job_network": true,
+          "allow_detached_fallback": true
+        },
+        "file_api": {
+          "read_root_count": 1,
+          "write_root_count": 1,
+          "read_paths_configured": true,
+          "write_paths_authorized_and_configured": true
+        },
+        "named_privileged_action_count": 0,
+        "checkpoint_pin_configured": false
+      },
+      {
+        "alias": "main",
+        "platform": "macos",
+        "execution_mode": "operator",
+        "permissions": {
+          "allow_execute": true,
+          "allow_pty": true,
+          "allow_write": true,
+          "allow_job_network": true,
+          "allow_detached_fallback": true
+        },
+        "file_api": {
+          "read_root_count": 1,
+          "write_root_count": 1,
+          "read_paths_configured": true,
+          "write_paths_authorized_and_configured": true
+        },
+        "named_privileged_action_count": 0,
+        "checkpoint_pin_configured": false
+      },
+      {
+        "alias": "pocket4",
+        "platform": "linux",
+        "execution_mode": "operator",
+        "permissions": {
+          "allow_execute": true,
+          "allow_pty": true,
+          "allow_write": true,
+          "allow_job_network": true,
+          "allow_detached_fallback": true
+        },
+        "file_api": {
+          "read_root_count": 1,
+          "write_root_count": 1,
+          "read_paths_configured": true,
+          "write_paths_authorized_and_configured": true
+        },
+        "named_privileged_action_count": 0,
+        "checkpoint_pin_configured": false
+      },
+      {
+        "alias": "rog",
+        "platform": "linux",
+        "execution_mode": "operator",
+        "permissions": {
+          "allow_execute": true,
+          "allow_pty": true,
+          "allow_write": true,
+          "allow_job_network": true,
+          "allow_detached_fallback": true
+        },
+        "file_api": {
+          "read_root_count": 1,
+          "write_root_count": 1,
+          "read_paths_configured": true,
+          "write_paths_authorized_and_configured": true
+        },
+        "named_privileged_action_count": 0,
+        "checkpoint_pin_configured": false
+      },
+      {
+        "alias": "x230",
+        "platform": "linux",
+        "execution_mode": "operator",
+        "permissions": {
+          "allow_execute": true,
+          "allow_pty": true,
+          "allow_write": true,
+          "allow_job_network": true,
+          "allow_detached_fallback": true
+        },
+        "file_api": {
+          "read_root_count": 1,
+          "write_root_count": 1,
+          "read_paths_configured": true,
+          "write_paths_authorized_and_configured": true
+        },
+        "named_privileged_action_count": 0,
+        "checkpoint_pin_configured": true
+      }
+    ],
+    "limits": {
+      "concurrent_execution": "unbounded_by_runtime",
+      "maximum_summary_host_entries": 256,
+      "maximum_summary_response_bytes": 262144
+    }
+  },
+  "host_health": {
+    "authenticated": true,
+    "diagnostics_redacted": true,
+    "host": "rog",
+    "measurement": "SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.",
+    "platform": "linux",
+    "reachable": true,
+    "schema": "hepta-host-health-v1",
+    "ssh_roundtrip_ms": 2974.637167,
+    "status": "healthy",
+    "timeout_ms": 10000,
+    "transport": "ssh"
+  },
+  "cli_observation": [
+    {
+      "args": [
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "inspect",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "usage: bootstrap_fixed.py inspect [-h] --request-id REQUEST_ID\n\noptions:\n  -h, --help            show this help message and exit\n  --request-id REQUEST_ID\n",
+      "stderr": ""
+    },
+    {
+      "cli_sha256": "66213676630370f9c65caec2d73aff3bc5083fe8ef6249939a9fea36a30cf4ef",
+      "wrapper_bytes": 461,
+      "wrapper_lines": 5,
+      "shebang": "#!/bin/sh",
+      "bootstrap_paths": [
+        "\"/home/qian-qi/.hepta-kaggle-adoption-releases/v10-private-inputs-diagnose-46c1-20261204-v3/bootstrap_fixed.py\"",
+        "/home/qian-qi/.hepta-kaggle-adoption-releases/v12-colab-live-capacity-6660/bootstrap_fixed.py"
+      ]
+    }
+  ],
+  "bootstrap_source_identity": [
+    {
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v12-colab-live-capacity-6660/bootstrap_fixed.py",
+      "exists": true,
+      "sha256": "ae5ea9b7292b89d06993d4e3d587d276255a3feb308b41be4b37bd88355a5aff",
+      "bytes": 4270,
+      "functions": [
+        {
+          "name": "refuse",
+          "line": 22,
+          "end": 24
+        },
+        {
+          "name": "checked_file",
+          "line": 27,
+          "end": 46
+        },
+        {
+          "name": "main",
+          "line": 49,
+          "end": 85
+        }
+      ],
+      "imports": [
+        "from __future__ import annotations",
+        "import hashlib",
+        "import importlib",
+        "import json",
+        "import os",
+        "from pathlib import Path",
+        "import pwd",
+        "import stat",
+        "import sys"
+      ]
+    },
+    {
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v10-private-inputs-diagnose-46c1-20261204-v3/bootstrap_fixed.py",
+      "exists": true,
+      "sha256": "70e495e986c2c3409c5cc91901180e61906889fe1a02c9a37207f3d05d9c9fb7",
+      "bytes": 4286,
+      "functions": [
+        {
+          "name": "refuse",
+          "line": 22,
+          "end": 24
+        },
+        {
+          "name": "checked_file",
+          "line": 27,
+          "end": 46
+        },
+        {
+          "name": "main",
+          "line": 49,
+          "end": 85
+        }
+      ],
+      "imports": [
+        "from __future__ import annotations",
+        "import hashlib",
+        "import importlib",
+        "import json",
+        "import os",
+        "from pathlib import Path",
+        "import pwd",
+        "import stat",
+        "import sys"
+      ]
+    }
+  ],
+  "inspection_process": {
+    "host": "rog",
+    "job_id": "1a2726fe9f7-10ced-15d99",
+    "idempotency_key": "cell12-historical-reconcile-seven-original-inspect-b139-01",
+    "request_digest": "c9f272c63f0616270f89a9f16838617fbd2e344e70d394dae3ad7e08331f1753",
+    "created_unix_ms": 1797216266743,
+    "executable": "/usr/bin/python3",
+    "launch_backend": "systemd"
+  },
+  "transport_observations": [
+    {
+      "operation": "process_read/process_status on CLI discovery job",
+      "outcome": "SSH connection closed; the exact same process ID was subsequently read successfully"
+    },
+    {
+      "operation": "router loader source read metadata process start",
+      "idempotency_key": "cell12-historical-reconcile-router-loader-b139-01",
+      "outcome": "MCP request timed out; launch unknown; no retry with new identity"
+    }
+  ],
+  "raw_provider_stdout_exported": false
+}

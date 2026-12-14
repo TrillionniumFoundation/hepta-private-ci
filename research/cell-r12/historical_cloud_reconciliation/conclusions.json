@@ -1,0 +1,300 @@
+{
+  "schema": "cell-r12-historical-cloud-reconciliation-v1",
+  "observation_started_at_utc": "2026-12-14T02:44:28.585331+00:00",
+  "observation_finished_at_utc": "2026-12-14T03:05:49.832967+00:00",
+  "observation_started_at_user_timezone": "2026-12-13T21:44:28.585331-05:00",
+  "observation_finished_at_user_timezone": "2026-12-13T22:05:49.832967-05:00",
+  "user_timezone": "America/New_York",
+  "source_scope": "R11 previous six plus R11 right; R12 new requests excluded",
+  "counts": {
+    "historical_requests": 7,
+    "colab_current_observation_blocked": 1,
+    "provider_terminal_confirmed": 0,
+    "resource_release_confirmed": 0,
+    "actual_cost_evidence_confirmed": 0,
+    "fully_closed": 0,
+    "local_request_mappings_checked": 7,
+    "kaggle_adapter_original_records_read": 6,
+    "provider_identity_verification_confirmed": 0,
+    "full_effect_stage_records_matched": 7
+  },
+  "actions_requested": {
+    "compute_inspect": 7,
+    "kaggle_batch_status": 8,
+    "controller_database_readonly_records": 7,
+    "plan": 0,
+    "execute": 0,
+    "collect": 0,
+    "direct_resume": 0,
+    "cancel": 0,
+    "delete": 0,
+    "controller_database_readonly_effect_records": 7
+  },
+  "semantics": "inspect saves local observation metadata and may internally reconcile the original binding. The inspected Kaggle resume method does not submit a new job. No plan, execute, collect, release, cancellation or deletion entry point was requested by this audit. Unknown remote history remains unknown.",
+  "blocker_x01_historical_reconciliation_closed": false,
+  "requests": [
+    {
+      "request_id": "cells9-aws-kaggle-92276e",
+      "provider": "kaggle",
+      "provider_request_id": "hc-1b8b9901c4c4949153a4a34c4936c80579687c0c",
+      "controller_state": "RECONCILIATION_REQUIRED",
+      "controller_updated_at_utc": "2026-12-14T02:45:14.084744+00:00",
+      "last_error": "HTTP_ERROR",
+      "observation_error": "HTTP_ERROR",
+      "provider_terminal_confirmed": false,
+      "resource_release_confirmed": false,
+      "actual_cost_evidence_confirmed": false,
+      "actual_cost_amount": null,
+      "actual_cost_currency": null,
+      "fully_closed": false,
+      "provider_client_command_succeeded": true,
+      "submission_state": "UNKNOWN",
+      "remote_submission_state": "MAY_HAVE_BEEN_SENT",
+      "remote_state": "UNKNOWN",
+      "identity_verified": false,
+      "remote_effect_unknown": true,
+      "unresolved_reason": "Original provider ledger reports a possibly sent request without verified remote identity; no terminal, release or billing proof.",
+      "local_request_mapping_checked": true,
+      "provider_identity_verified": false,
+      "effect_stage_names": [
+        "submit"
+      ],
+      "effects": {
+        "submit": {
+          "at": "2026-12-13T02:12:42.378174+00:00",
+          "error_code": "HTTP_ERROR",
+          "status": "unknown"
+        }
+      },
+      "receipt_names": [],
+      "source_record_sha256": "dbf14d6cc700adb5332235d80233f50761f0c52c54df798198b701c7e81fef86",
+      "adapter_status_read_finished_at_utc": "2026-12-14T02:55:06.561342+00:00"
+    },
+    {
+      "request_id": "cells-r3-protect-43ddd4",
+      "provider": "kaggle",
+      "provider_request_id": "hc-2978d199e15e9173e807e339a8026e8f1f5c1e3c",
+      "controller_state": "RECONCILIATION_REQUIRED",
+      "controller_updated_at_utc": "2026-12-14T02:45:02.147516+00:00",
+      "last_error": "HTTP_ERROR",
+      "observation_error": "HTTP_ERROR",
+      "provider_terminal_confirmed": false,
+      "resource_release_confirmed": false,
+      "actual_cost_evidence_confirmed": false,
+      "actual_cost_amount": null,
+      "actual_cost_currency": null,
+      "fully_closed": false,
+      "provider_client_command_succeeded": true,
+      "submission_state": "UNKNOWN",
+      "remote_submission_state": "MAY_HAVE_BEEN_SENT",
+      "remote_state": "UNKNOWN",
+      "identity_verified": false,
+      "remote_effect_unknown": true,
+      "unresolved_reason": "Original provider ledger reports a possibly sent request without verified remote identity; no terminal, release or billing proof.",
+      "local_request_mapping_checked": true,
+      "provider_identity_verified": false,
+      "effect_stage_names": [
+        "submit"
+      ],
+      "effects": {
+        "submit": {
+          "at": "2026-12-12T12:18:26.783790+00:00",
+          "error_code": "HTTP_ERROR",
+          "status": "unknown"
+        }
+      },
+      "receipt_names": [],
+      "source_record_sha256": "dec7a69d33423eead4fdac3ed965fa55cd51e7b970f7299ac2b35484c2f05750",
+      "adapter_status_read_finished_at_utc": "2026-12-14T02:56:32.989811+00:00"
+    },
+    {
+      "request_id": "cells-r3-exactclock-43ddd4",
+      "provider": "colab",
+      "provider_request_id": "hc-8148f6447946c314351678f74bbdb051866cb48d",
+      "controller_state": "RECONCILIATION_REQUIRED",
+      "controller_updated_at_utc": "2026-12-14T02:44:29.657082+00:00",
+      "last_error": "ALLOCATION_NOT_CONFIRMED",
+      "observation_error": "AUTH_KEYRING_LOCKED",
+      "provider_terminal_confirmed": false,
+      "resource_release_confirmed": false,
+      "actual_cost_evidence_confirmed": false,
+      "actual_cost_amount": null,
+      "actual_cost_currency": null,
+      "fully_closed": false,
+      "provider_client_command_succeeded": false,
+      "retained_provision_observation_at_utc": "2026-12-13T08:27:35.264780+00:00",
+      "retained_allocation_phase": "allocation_unknown",
+      "runtime_submit_attempts": 1,
+      "kernel_submit_attempts": 0,
+      "unresolved_reason": "Current provider observation blocked by locked keyring; retained historical allocation_unknown receipt is not current release evidence.",
+      "local_request_mapping_checked": true,
+      "provider_identity_verified": null,
+      "effect_stage_names": [
+        "allocate"
+      ],
+      "effects": {
+        "allocate": {
+          "at": "2026-12-12T12:11:08.166283+00:00",
+          "status": "unknown"
+        }
+      },
+      "receipt_names": [
+        "allocate",
+        "provision_observation"
+      ],
+      "source_record_sha256": "0aeb4206fdbeebfe4f88a4b1cc92f56a03856a7a05fa85a6d42a4cdedda91c6c",
+      "adapter_status_read_finished_at_utc": null
+    },
+    {
+      "request_id": "cells-r3-kaggleclock-43ddd4",
+      "provider": "kaggle",
+      "provider_request_id": "hc-57a7106b69b9b58b8b79889e2a8f0dec251f2802",
+      "controller_state": "RECONCILIATION_REQUIRED",
+      "controller_updated_at_utc": "2026-12-14T02:44:42.897409+00:00",
+      "last_error": "HTTP_ERROR",
+      "observation_error": "HTTP_ERROR",
+      "provider_terminal_confirmed": false,
+      "resource_release_confirmed": false,
+      "actual_cost_evidence_confirmed": false,
+      "actual_cost_amount": null,
+      "actual_cost_currency": null,
+      "fully_closed": false,
+      "provider_client_command_succeeded": true,
+      "submission_state": "UNKNOWN",
+      "remote_submission_state": "MAY_HAVE_BEEN_SENT",
+      "remote_state": "UNKNOWN",
+      "identity_verified": false,
+      "remote_effect_unknown": true,
+      "unresolved_reason": "Original provider ledger reports a possibly sent request without verified remote identity; no terminal, release or billing proof.",
+      "local_request_mapping_checked": true,
+      "provider_identity_verified": false,
+      "effect_stage_names": [
+        "submit"
+      ],
+      "effects": {
+        "submit": {
+          "at": "2026-12-12T11:55:14.765476+00:00",
+          "error_code": "HTTP_ERROR",
+          "status": "unknown"
+        }
+      },
+      "receipt_names": [],
+      "source_record_sha256": "6da554f156d8b934241c02c8f36100a0297af863eabd075b716b44646079df03",
+      "adapter_status_read_finished_at_utc": "2026-12-14T02:56:34.389328+00:00"
+    },
+    {
+      "request_id": "cells7-kaggle-f4ef9-92276e",
+      "provider": "kaggle",
+      "provider_request_id": "hc-d6bc96569711f19d99a1cc92c21c062f39a8c1d2",
+      "controller_state": "RECONCILIATION_REQUIRED",
+      "controller_updated_at_utc": "2026-12-14T02:45:08.689267+00:00",
+      "last_error": "HTTP_ERROR",
+      "observation_error": "HTTP_ERROR",
+      "provider_terminal_confirmed": false,
+      "resource_release_confirmed": false,
+      "actual_cost_evidence_confirmed": false,
+      "actual_cost_amount": null,
+      "actual_cost_currency": null,
+      "fully_closed": false,
+      "provider_client_command_succeeded": true,
+      "submission_state": "UNKNOWN",
+      "remote_submission_state": "MAY_HAVE_BEEN_SENT",
+      "remote_state": "UNKNOWN",
+      "identity_verified": false,
+      "remote_effect_unknown": true,
+      "unresolved_reason": "Original provider ledger reports a possibly sent request without verified remote identity; no terminal, release or billing proof.",
+      "local_request_mapping_checked": true,
+      "provider_identity_verified": false,
+      "effect_stage_names": [
+        "submit"
+      ],
+      "effects": {
+        "submit": {
+          "at": "2026-12-12T17:02:21.429883+00:00",
+          "error_code": "HTTP_ERROR",
+          "status": "unknown"
+        }
+      },
+      "receipt_names": [],
+      "source_record_sha256": "a3d3da482cbb4bd25833fec23b92e2efe567fc3d7b4e91b7eb5b432f29ae75ea",
+      "adapter_status_read_finished_at_utc": "2026-12-14T02:55:06.559668+00:00"
+    },
+    {
+      "request_id": "cells10-interval-kaggle-92276e",
+      "provider": "kaggle",
+      "provider_request_id": "hc-6b8a3efabfaa0bdb62714a8becde74ef5fa81a59",
+      "controller_state": "RECONCILIATION_REQUIRED",
+      "controller_updated_at_utc": "2026-12-14T02:45:24.801730+00:00",
+      "last_error": "HTTP_ERROR",
+      "observation_error": "HTTP_ERROR",
+      "provider_terminal_confirmed": false,
+      "resource_release_confirmed": false,
+      "actual_cost_evidence_confirmed": false,
+      "actual_cost_amount": null,
+      "actual_cost_currency": null,
+      "fully_closed": false,
+      "provider_client_command_succeeded": true,
+      "submission_state": "UNKNOWN",
+      "remote_submission_state": "MAY_HAVE_BEEN_SENT",
+      "remote_state": "UNKNOWN",
+      "identity_verified": false,
+      "remote_effect_unknown": true,
+      "unresolved_reason": "Original provider ledger reports a possibly sent request without verified remote identity; no terminal, release or billing proof.",
+      "local_request_mapping_checked": true,
+      "provider_identity_verified": false,
+      "effect_stage_names": [
+        "submit"
+      ],
+      "effects": {
+        "submit": {
+          "at": "2026-12-13T07:26:10.408223+00:00",
+          "error_code": "HTTP_ERROR",
+          "status": "unknown"
+        }
+      },
+      "receipt_names": [],
+      "source_record_sha256": "0dc22317717818b95417f699722b85490a525ec50a8a500bf6155de4e52420d0",
+      "adapter_status_read_finished_at_utc": "2026-12-14T02:55:06.560780+00:00"
+    },
+    {
+      "request_id": "cell11-credit-kaggle-b7480e",
+      "provider": "kaggle",
+      "provider_request_id": "hc-db90fdcf41db9a83356f4eaaa3efe6bcd4c2ac86",
+      "controller_state": "RECONCILIATION_REQUIRED",
+      "controller_updated_at_utc": "2026-12-14T02:45:19.169702+00:00",
+      "last_error": "HTTP_ERROR",
+      "observation_error": "HTTP_ERROR",
+      "provider_terminal_confirmed": false,
+      "resource_release_confirmed": false,
+      "actual_cost_evidence_confirmed": false,
+      "actual_cost_amount": null,
+      "actual_cost_currency": null,
+      "fully_closed": false,
+      "provider_client_command_succeeded": true,
+      "submission_state": "UNKNOWN",
+      "remote_submission_state": "MAY_HAVE_BEEN_SENT",
+      "remote_state": "UNKNOWN",
+      "identity_verified": false,
+      "remote_effect_unknown": true,
+      "unresolved_reason": "Original provider ledger reports a possibly sent request without verified remote identity; no terminal, release or billing proof.",
+      "local_request_mapping_checked": true,
+      "provider_identity_verified": false,
+      "effect_stage_names": [
+        "submit"
+      ],
+      "effects": {
+        "submit": {
+          "at": "2026-12-13T08:33:49.169454+00:00",
+          "error_code": "HTTP_ERROR",
+          "status": "unknown"
+        }
+      },
+      "receipt_names": [],
+      "source_record_sha256": "2155107cb88306d8e2f52c658afe89d92c693f001901eb762fee3758059c1b03",
+      "adapter_status_read_finished_at_utc": "2026-12-14T02:55:13.023135+00:00"
+    }
+  ],
+  "last_adapter_status_read_finished_at_utc": "2026-12-14T02:56:34.389328+00:00",
+  "identity_semantics": "7/7 means comparison of original local controller records against historical request_id/provider_request_id mappings. It does not mean remote provider identity confirmation; all six Kaggle adapter records explicitly set identity_verified=false.",
+  "projection_correction": "Initial effect projections omitted submit. The separate complete-stage read matches all seven original record SHA256 values. Final conclusions use effect_stages.jsonl; original projected receipts remain unchanged."
+}

@@ -16,6 +16,7 @@
 - [CellSplit 恢复修复](cell_split_recovery/README.zh-CN.md)：六个阶段的 23 次拒绝调用，37 个不同 runtime 测试通过；专用 main 修复分支已推送。
 - [十项神经科学原始研究](literature.md)：证据、工程推论和限制分别列出。
 - [上游因果审计](upstream_causality.md)：原始数据、特征、训练窗口和结果可见性。
+- [七笔历史云请求对账](historical_cloud_reconciliation/README.zh-CN.md)：7 条本地原请求映射核对；远端终态、释放、费用仍分别 0/7 可确认。
 
 这些改进没有把七类功能自动变成一个生产闭环，没有升级 `CLAIMS.json` 的能力登记，也没有重写历史失败结果。完整 Rust 工作区、全部平台和真实多模态业务没有在本轮全部执行。
 
@@ -223,7 +224,7 @@ P_t=256p_t+(P_{t-1}-p_{t-9})/2,
 
 新增真实临时 journal 回归覆盖 Committed、RolledBack、Empty、Prepared、Migrating、Quarantined 六阶段，共 23 次拒绝调用及冷重开。精确 main e76 的旧实现实际失败，修复后通过。Rust 1.96.0 下常规 runtime library 33 项通过；另以原有目录 fsync EIO 拦截器显式运行 4 项 ignored 故障测试，4 项全部通过，按不同测试名共 37 项。首次编译的 `/tmp` 配额失败被单独保留，没有冒充红测试。最后执行 `just fmt`，生产源字节不变，测试仅排版变化，遵照 AGENTS 未再运行测试。
 
-该修复单独发布于以 main b49 为父的 [`a8a8bb48`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/a8a8bb48dc720a55f4417d852a89b0d94545e88e)，仅两份 Rust 文件；R12 也集成了同一修复。b49 相对已测试 e76 的变化仅为 Matrixd 测试诊断。完整红绿、源码身份、故障注入和独立审阅见 [恢复证据](cell_split_recovery/README.zh-CN.md)。它关闭了此拒绝调用缺陷，没有宣称 main 已合并/部署，也不替代跨机迁移收益或默认 Cell 纵切面验收。
+该修复单独发布于以 main b49 为父的 [`a8a8bb48`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/a8a8bb48dc720a55f4417d852a89b0d94545e88e)，仅两份 Rust 文件，已建立 [draft PR #8565](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8565)；R12 也集成了同一修复。b49 相对已测试 e76 的变化仅为 Matrixd 测试诊断。完整红绿、源码身份、故障注入和独立审阅见 [恢复证据](cell_split_recovery/README.zh-CN.md)。它关闭了此拒绝调用缺陷，没有宣称 main 已合并/部署，也不替代跨机迁移收益或默认 Cell 纵切面验收。创建后观察到的三个 GitHub 工作流仍排队，没有将其记为 CI 通过。
 
 ## 七、架构需要重构到什么程度
 

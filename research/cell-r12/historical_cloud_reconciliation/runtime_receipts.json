@@ -1,0 +1,112 @@
+{
+  "schema": "cell-r12-historical-runtime-receipts-v1",
+  "note": "These identities describe controller observation processes, not successful cloud computation. EOF at read is not a terminal provider state.",
+  "stages": [
+    {
+      "script": "inspect_original.py",
+      "host": "rog",
+      "job_id": "1a2726fe9f7-10ced-15d99",
+      "idempotency_key": "cell12-historical-reconcile-seven-original-inspect-b139-01",
+      "request_digest": "c9f272c63f0616270f89a9f16838617fbd2e344e70d394dae3ad7e08331f1753",
+      "created_unix_ms": 1797216266743,
+      "launch_backend": "systemd",
+      "launched": true,
+      "reused": false,
+      "read_pages": [
+        {
+          "offset": 0,
+          "next_offset": 1700,
+          "size": 1700,
+          "text_bytes_utf8": 1700,
+          "stderr_size": 0,
+          "stderr_text": "",
+          "stdout_eof_at_read": true
+        },
+        {
+          "offset": 1700,
+          "next_offset": 3356,
+          "size": 3356,
+          "text_bytes_utf8": 1656,
+          "stderr_size": 0,
+          "stderr_text": "",
+          "stdout_eof_at_read": true
+        },
+        {
+          "offset": 3356,
+          "next_offset": 11621,
+          "size": 11621,
+          "text_bytes_utf8": 8265,
+          "stderr_size": 0,
+          "stderr_text": "",
+          "stdout_eof_at_read": true
+        }
+      ]
+    },
+    {
+      "script": "read_controller_records.py",
+      "host": "rog",
+      "job_id": "1a272772eab-10ced-15e0d",
+      "idempotency_key": "cell12-historical-reconcile-seven-records-readonly-b139-01",
+      "request_digest": "d0ec9266968ba1f54bdf2b53a1edbda2e4c6165a127d5d69b2a87e6e985232ed",
+      "created_unix_ms": 1797216743083,
+      "launch_backend": "systemd",
+      "launched": true,
+      "reused": false,
+      "read_pages": [
+        {
+          "offset": 0,
+          "next_offset": 15214,
+          "size": 15214,
+          "text_bytes_utf8": 15214,
+          "stderr_size": 0,
+          "stderr_text": "",
+          "stdout_eof_at_read": true
+        }
+      ]
+    },
+    {
+      "script": "inspect_provider_original.py",
+      "host": "rog",
+      "job_id": "1a272799f9b-10ced-15e41",
+      "idempotency_key": "cell12-historical-reconcile-six-provider-status-b139-01",
+      "request_digest": "69fab9e73d25927587b02344ac4e1bd89a6d283d82a4b0287548161d89003a31",
+      "created_unix_ms": 1797216903067,
+      "launch_backend": "systemd",
+      "launched": true,
+      "reused": false,
+      "read_pages": [
+        {
+          "offset": 0,
+          "next_offset": 7424,
+          "size": 7424,
+          "text_bytes_utf8": 7424,
+          "stderr_size": 0,
+          "stderr_text": "",
+          "stdout_eof_at_read": true
+        }
+      ]
+    },
+    {
+      "script": "retry_busy_provider_status.py",
+      "host": "rog",
+      "job_id": "1a2727ad3ab-10ced-15e4f",
+      "idempotency_key": "cell12-historical-reconcile-two-busy-status-sequential-b139-01",
+      "request_digest": "ec2a65ab7323fc9284887f10520bd29f2f61143c48019411996f60b7a8c5c948",
+      "created_unix_ms": 1797216981931,
+      "launch_backend": "systemd",
+      "launched": true,
+      "reused": false,
+      "read_pages": [
+        {
+          "offset": 0,
+          "next_offset": 3048,
+          "size": 3048,
+          "text_bytes_utf8": 3048,
+          "stderr_size": 0,
+          "stderr_text": "",
+          "stdout_eof_at_read": true
+        }
+      ]
+    }
+  ]
+}

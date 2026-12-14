@@ -1,0 +1,18 @@
+{
+  "schema": "cell-r12-historical-projection-correction-v1",
+  "affected_files": [
+    "inspect_receipts.jsonl",
+    "controller_receipts.jsonl"
+  ],
+  "affected_projection": "effects",
+  "cause": "Initial scalar-field whitelist omitted the outer effect stage name submit. Empty projected objects must not be treated as empty source effects.",
+  "corrective_receipt": "effect_stages.jsonl",
+  "source_records_unchanged": true,
+  "source_record_sha256_checked_count": 7,
+  "correct_effects": {
+    "kaggle": "submit.status=unknown; submit.error_code=HTTP_ERROR (six records)",
+    "colab": "allocate.status=unknown (one record)"
+  },
+  "original_receipts_preserved": true,
+  "remote_status_release_billing_conclusion_changed": false
+}

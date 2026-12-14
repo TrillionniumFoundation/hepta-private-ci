@@ -2,6 +2,8 @@
 
 已修复现有 Rust `CellSplitMigrationOwnerV1::migrate` 的一个真实状态一致性缺陷，并完成修复前失败、修复后通过的实际回归。修复已推到基于 main b49 的专用分支 [`fix/cell-split-admission-20261213-b139`](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fix/cell-split-admission-20261213-b139)，提交为 [`a8a8bb48`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/a8a8bb48dc720a55f4417d852a89b0d94545e88e)。同一两文件修复也进入 R12 研究分支，提交 [`bcfcf971`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/bcfcf9712bf6d4b9b4f940581f03d9a1c448cf07)。这两个发布不等于已经合并或部署 main。
 
+专用修复已建立 [draft PR #8565](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8565)。创建后的 GitHub 观察显示三个工作流排队，不能记为 CI 通过；主机上的 37 项实际验证与远端 CI 状态分别记录。见 [PR 身份](pull_request.json) 与 [CI 观察](ci_observation.json)。
+
 ## 缺陷与最小修复
 
 原代码将 quarantine、phase、generation、snapshot 的准入检查放在一个有持久化错误收尾的闭包中。对已经 Committed 的 owner 发出重复或错误调用，本应直接拒绝，却会在错误收尾写入 Migrating 信封、推进 journal head，并将落盘 writer fence 改回 predecessor；内存阶段可能仍是 Committed。冷重开就会把已完成的迁移当作未完成状态而隔离。RolledBack 等阶段也会受错误收尾影响。

@@ -1,0 +1,32 @@
+{
+  "schema": "cell-r12-historical-offline-verification-v1",
+  "expected_request_count": 7,
+  "inspect_receipt_count": 7,
+  "controller_receipt_count": 7,
+  "provider_first_receipt_count": 6,
+  "provider_sequential_receipt_count": 2,
+  "identity_and_observation_fields_match": true,
+  "accounting_field_scan_contains_no_amount": true,
+  "all_published_python_parses": true,
+  "known_credential_format_scan_hits": [],
+  "credential_scan_limit": "A finite format scan is not proof of absence of arbitrary secrets; publication also uses explicit field whitelists and omits account/configuration/provider raw bytes.",
+  "not_claimed": [
+    "provider jobs completed",
+    "resources released",
+    "zero cost",
+    "full provider billing audit",
+    "all historical event semantics reviewed",
+    "R12 new tasks reconciled"
+  ],
+  "adapter_request_ids_match_original_local_mappings": true,
+  "does_not_confirm_remote_provider_identity": true,
+  "full_effect_stage_records_checked": 7,
+  "complete_effect_record_sha256_matches_original_read": true,
+  "projection_correction_documented": true,
+  "publication_formatting": {
+    "python_ast_equal": true,
+    "csv_rows_equal": true,
+    "provider_queries_rerun": false,
+    "details": "formatting_adjustments.json"
+  }
+}
