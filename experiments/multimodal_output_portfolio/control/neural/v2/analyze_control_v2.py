@@ -290,10 +290,10 @@ def audit(args):
                 close(ev["oracle_" + name + "__net"], expected_net, 1e-12, "oracle value")
                 close(summary["oracle"][name]["net"], expected_net.mean(), 1e-12, "oracle mean")
                 close(summary["oracle"][name]["minus_fixed"], (expected_net - fixed).mean(), 1e-12, "oracle minus fixed")
-            for kind, bound in (("old_causal", "old_paid"), ("all_open", "all_open_paid"),
+            for kind, oracle_name in (("old_causal", "old_paid"), ("all_open", "all_open_paid"),
                                 ("text_open", "text_open_paid"), ("text_feedback", "text_feedback_paid")):
                 net, query = ev[kind + "__net"], KAPPA * ev[kind + "__query_mac"]
-                if np.max(net - ev["oracle_" + bound + "__net"]) > 3e-6:
+                if np.max(net - ev["oracle_" + oracle_name + "__net"]) > 3e-6:
                     raise AssertionError("policy exceeded enlarged-class hindsight bound")
                 decomposed = summary["methods"][kind]["decomposition"]
                 close(decomposed["trace_gain_before_query_fee"], (net + query - fixed).mean(), 1e-12, "free-query trace gain")

@@ -1,0 +1,61 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/zipfile/__init__.py", line 1962, in write
+    shutil.copyfileobj(src, dest, 1024*8)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "/usr/lib/python3.13/zipfile/__init__.py", line 1298, in write
+    self._fileobj.write(data)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+OSError: [Errno 27] File too large
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/content/hepta_jobs/267338f0-3372-44f8-8931-ac6da4999cdf/code.py", line 158, in archive
+    bundle.write(path, path.relative_to(root).as_posix(), compress_type=compression)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/zipfile/__init__.py", line 1961, in write
+    with open(filename, "rb") as src, self.open(zinfo, 'w') as dest:
+                                      ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3.13/zipfile/__init__.py", line 1336, in close
+    self._fileobj.seek(self._zinfo.header_offset)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 27] File too large
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/zipfile/__init__.py", line 2059, in close
+    self.fp.seek(self.start_dir)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+OSError: [Errno 27] File too large
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import resource,runpy,sys; resource.setrlimit(resource.RLIMIT_FSIZE, (33554432, 33554432)); runpy.run_path(sys.argv[1], run_name='__main__')
+                                                                                                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/content/hepta_jobs/267338f0-3372-44f8-8931-ac6da4999cdf/code.py", line 216, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/content/hepta_jobs/267338f0-3372-44f8-8931-ac6da4999cdf/code.py", line 207, in main
+    metadata = archive(root)
+  File "/content/hepta_jobs/267338f0-3372-44f8-8931-ac6da4999cdf/code.py", line 155, in archive
+    with zipfile.ZipFile(ARTIFACT, "x") as bundle:
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/zipfile/__init__.py", line 1475, in __exit__
+    self.close()
+    ~~~~~~~~~~^^
+  File "/usr/lib/python3.13/zipfile/__init__.py", line 2064, in close
+    self._fpclose(fp)
+    ~~~~~~~~~~~~~^^^^
+  File "/usr/lib/python3.13/zipfile/__init__.py", line 2164, in _fpclose
+    fp.close()
+    ~~~~~~~~^^
+OSError: [Errno 27] File too large
