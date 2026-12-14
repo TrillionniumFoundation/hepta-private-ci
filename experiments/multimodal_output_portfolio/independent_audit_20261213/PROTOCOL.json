@@ -1,0 +1,30 @@
+{
+  "schema": "hepta-output-portfolio-research-v7",
+  "source_base": "e76b324a27d8fdb4a3aeddbf2794123c860c48d5",
+  "frozen_before_full_finite_suite": true,
+  "earlier_work": "Unit tests and analytic calibration preceded this baseline revision; no full 36-case finite suite result had been generated.",
+  "scope": "finite synthetic control and mathematical calibration; no foundation-model efficacy claim",
+  "modalities": ["text", "audio", "image", "video"],
+  "quality_levels": [0, 1, 2],
+  "cost_units": "abstract action units, not measured MACs or wall time",
+  "action_costs": [1, 1, 2, 2],
+  "budgets": [4, 6, 8],
+  "prior_regime_one": ["1/5", "1/2", "4/5"],
+  "risk_aversion": [0.0, 0.4],
+  "alignment_bonus": [0.0, 2.0],
+  "cost_price": 0.06,
+  "observation_accuracy": "9/10",
+  "baselines": ["exact_dynamic", "best_prepaid_committed", "best_fixed_priority", "greedy", "no_alignment", "frozen_belief"],
+  "baseline_definitions": {
+    "best_prepaid_committed": "Best budget-feasible fixed attempt counts. Every reserved attempt is charged, including post-saturation attempts; no outcome feedback or refund.",
+    "best_fixed_priority": "Oracle best of 24 fixed modality permutations, scored under the true declared model. Each decision selects the first unsaturated affordable modality in that order; skips are free, no probe or belief is used. Quality and budget feedback are allowed. This is not the set of all static policies.",
+    "frozen_belief": "Every real decision input and every imagined planning successor uses the initial prior. No Bayesian updating occurs anywhere in this planner; evaluation uses the true Bayesian model.",
+    "no_alignment": "Plan without alignment bonus, then evaluate under the true declared objective.",
+    "greedy": "Choose by one-step terminal utility, with the same true transition and objective.",
+    "exact_dynamic": "Backward induction with Bayesian belief, hard remaining budget, nested entropic utility, and optional stop."
+  },
+  "primary_check": "exact dynamic recursive utility dominates every admissible comparator under the same declared model and objective",
+  "tolerance": 1e-9,
+  "controller_cost": "record wall seconds and cached states separately; no free-planning efficiency claim",
+  "reporting": "retain every case and failed assertion"
+}
