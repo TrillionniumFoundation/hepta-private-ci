@@ -5,6 +5,7 @@ use std::os::unix::fs::PermissionsExt;
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Duration;
+use std::time::Instant;
 
 use codex_arg0::Arg0DispatchPaths;
 use codex_hepta_agentd::*;
@@ -41,8 +42,15 @@ pub(super) struct DriverHost {
     issuer: tokio::task::JoinHandle<TestResult<()>>,
 }
 
+fn observe_capture_host_phase(started: Instant, phase: &'static str) {
+    let elapsed_us = started.elapsed().as_micros();
+    eprintln!("CAPTURE_HOST_PHASE phase={phase} elapsed_us={elapsed_us}");
+}
+
 impl DriverHost {
     pub async fn start(base_url: &str) -> TestResult<(Self, AgentdIdentity, FleetRegistry)> {
+        let observed_start = Instant::now();
+        observe_capture_host_phase(observed_start, "start-enter");
         // The Observer requires protected socket ancestry even under a
         // group-writable umask.
         let mut fixture = tempfile::Builder::new();
@@ -97,6 +105,7 @@ impl DriverHost {
             std::os::unix::net::SocketAddr::from_pathname(socket)?;
         }
         let registry = FleetRegistry::initialize(fleet.clone())?;
+        observe_capture_host_phase(observed_start, "registry-initialized");
         let workspace = canonical.join("workspace");
         std::fs::create_dir(&workspace)?;
         let record = registry.register(AgentManifest::new(
@@ -104,6 +113,7 @@ impl DriverHost {
             WorkspaceBinding::new(&workspace, &fleet)?,
             ResourceBudget::local_default(),
         )?)?;
+        observe_capture_host_phase(observed_start, "consumer-registered");
         registry.compare_and_transition(&agent, 0, AgentLifecycle::Starting)?;
         let config = AgentdConfig::load(
             fleet_path,
@@ -151,7 +161,9 @@ impl DriverHost {
             WorkspaceBinding::new(&source_workspace, &fleet)?,
             ResourceBudget::local_default(),
         )?)?;
+        observe_capture_host_phase(observed_start, "source-store-open-start");
         let source = Arc::new(CognitiveStore::open(&source_record.layout).await?);
+        observe_capture_host_phase(observed_start, "source-store-open-done");
         let consumer = FederationConsumerAccess::new(
             agent.clone(),
             workspace_binding_digest(&identity.workspace),
@@ -173,7 +185,9 @@ impl DriverHost {
         let config = config
             .with_intuition_policy_host(policy_host)?
             .with_shared_terminal_runtime(bootstrap)?;
+        observe_capture_host_phase(observed_start, "seed-replay-start");
         let policy = seed_replay(&source, &consumer).await?;
+        observe_capture_host_phase(observed_start, "seed-replay-done");
         let executable = if let Some(path) = std::env::var_os("HEPTA_COGNITIVE_TEST_CODEX_EXE") {
             std::path::PathBuf::from(path)
         } else if codex_utils_cargo_bin::runfiles_available() {
@@ -193,9 +207,11 @@ impl DriverHost {
                 "model = \"mock-model\"\napproval_policy = \"never\"\nsandbox_mode = \"read-only\"\nmodel_provider = \"capture_fixture\"\n[model_providers.capture_fixture]\nname = \"Native capture qualification\"\nbase_url = \"{base_url}/v1\"\nwire_api = \"responses\"\nrequest_max_retries = 0\nstream_max_retries = 0\n"
             ),
         )?;
+        observe_capture_host_phase(observed_start, "config-written");
         codex_utils_home_dir::set_process_codex_home_override(
             AbsolutePathBuf::from_absolute_path(identity.home_root.clone())?,
         )?;
+        observe_capture_host_phase(observed_start, "runtime-spawn-start");
         let mut runtime = tokio::spawn(codex_hepta_agentd::run(
             config,
             Arg0DispatchPaths {
@@ -203,6 +219,7 @@ impl DriverHost {
                 ..Arg0DispatchPaths::default()
             },
         ));
+        observe_capture_host_phase(observed_start, "runtime-spawn-done");
         let client = AgentdClient::new(identity.control_socket.clone(), agent.clone(), 1)?;
         let mut promoted = false;
         let mut health_probe_count = 0_u64;
@@ -245,6 +262,7 @@ impl DriverHost {
                 runtime.is_finished(),
             )
         })??;
+        observe_capture_host_phase(observed_start, "readiness-complete");
         let (authorizer, issuer) =
             effect::start(&canonical.join("effect"), agent.clone().to_string(), 2).await?;
         let driver = AppServerModelDriver::new(NativeWorkerConfig {
