@@ -8,6 +8,8 @@
 
 完整部署输出的后置校准与原生 Belief 分箱关系见 [CALIBRATION_PARTITION.zh-CN.md](CALIBRATION_PARTITION.zh-CN.md)。固定正权重与对应 B 中位数在精确算术下保持分箱，实际 28,985 个原生有限行证书已验证；B200 原件重拟合得到零权重，必须保留这一例外。原始 scorer、后置校准后的部署输出和同 profile 的研究干预分别报告。
 
+由零标量权重引出的固定完整概率算子见 [PROBABILITY_TRANSPORT.zh-CN.md](PROBABILITY_TRANSPORT.zh-CN.md)。它用 B200、alpha1 的软计数直接生成 49 个后置概率系数；给出构造联合 CE 最优、训练逐行 CE 不劣于同人口 Laplace1、精确秩和协方差恒等式，以及 marker 变化与信息不足的反例。实际部署张量不因此被修改，日期等权损失、持出质量与 NDU 收益也不由训练定理保证。
+
 这里只讨论有限时域的截断 NDU。令 K>0，0<γ≤1，C(x)=min(K,max(−K,x))，终端 U_T=0，逐路径定义
 
 \[
