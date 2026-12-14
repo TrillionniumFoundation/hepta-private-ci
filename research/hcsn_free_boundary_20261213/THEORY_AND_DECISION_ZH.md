@@ -163,6 +163,8 @@
 
 如果损失还依赖事件时刻 `x(t*)=0`，则 `dt*/dtheta=-(partial_theta x)/(partial_t x)` 只适用于横穿且事件序列局部固定；擦边时分母趋零。连续消息可避免普通 step 的链式零梯度，但不会消灭所有事件奇异性。硬脉冲也并非只能依靠 surrogate：EventProp 给出了满足条件的事件梯度方法，见 [原论文](https://www.nature.com/articles/s41598-021-91786-z)。
 
+有限精度也是协议条件。本轮 [CPU FP32 诊断](PRECISION_FEASIBILITY_ZH.md) 中，定价与 Jacobian 的采样误差通过预算，但绝对 V 编码使 `x=1e-8` 舍入消失，并出现同输入 FP32／FP64 的侧别翻转。直接在源头保存 log-margin 或相对边界尺度可避免先编码到大绝对数再相减的这类信息损失；不能从“连续函数误差很小”推出事件标签稳定。若已证明全部误差上界 Delta，只有 `abs(x_calculated)>Delta` 才据此保证侧别。这里的采样最大误差不是全域 Delta，原生产核保持 FP64。
+
 ## 6. 直接编辑能替代哪些训练
 
 冻结特征 H、平方损失与 ridge 正则时，读出可通过线性系统求解：

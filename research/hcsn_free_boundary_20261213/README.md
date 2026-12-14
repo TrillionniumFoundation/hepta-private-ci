@@ -11,6 +11,7 @@
 - [NOVELTY_AND_BASELINES_ZH.md](NOVELTY_AND_BASELINES_ZH.md)：金融／神经边界先例、期权激活、最新连续时间与事件梯度基线，以及分离通道形状和内生边界贡献的四格消融。
 - [DIRECT_SOLVE_AND_TRAINING_ZH.md](DIRECT_SOLVE_AND_TRAINING_ZH.md)：可训练 contact 特征与精确 ridge 读出的变量投影集成；训练目标的包络梯度，以及外层目标不能省略的读出导数。
 - [PARAMETER_GEOMETRY_ZH.md](PARAMETER_GEOMETRY_ZH.md)：货币／时间尺度的两条冗余方向、六个无量纲形状参数，以及如何避免归一化接收端消掉边界消息。
+- [PRECISION_FEASIBILITY_ZH.md](PRECISION_FEASIBILITY_ZH.md)：单次 CPU FP32 私有副本诊断；算术预算通过，绝对资产编码丢失近界裕度的失败保留。
 - [INTERVAL_PROOF_REPLAY_ZH.md](INTERVAL_PROOF_REPLAY_ZH.md)：实际重跑固定双稳态、跨零周期和连续相位传输的整数区间验证；明确其与新原生算子的范围关系。
 - [REPO_AUDIT_ZH.md](REPO_AUDIT_ZH.md)：主线完整文件清单与远端分支盘点、关键实现、较新研究线、真实正负实验及复现缺口。
 - [INTEGRATION_AUDIT_ZH.md](INTEGRATION_AUDIT_ZH.md)：沿 39 份关键文件追踪真实 Rust／Agentd／CI 调用链，区分已有可选集成与默认训练／预测闭环。
@@ -40,6 +41,7 @@
 | 边界几何 | 重新计算跨零斜率、局部状态信息与显式 flow 平衡点线性化 | `boundary_geometry_receipt.json` |
 | 参数尺度与通信 | 从定价方程推导两条尺度对称；固定 x 与固定 V 分开验收 | `parameter_geometry_receipt.json`：10 项通过；解析秩上界为 6，采样 SVD 未被当作满秩证明 |
 | 固定周期区间证明 | 新编译、执行原 GMP 验证器，复算全部 17 行证书 | `interval_proof_replay_receipt.json`：逐字节匹配原输出，来源未改；固定外环落入新核 margin 域，未转移为浮点流证书 |
+| FP32 精度诊断 | 90 个直接状态、3,240 个导数项及 6 个固定资产输入；生产核未改 | `fp32_feasibility_receipt.json`：算术预算通过，资产编码分辨率 FAIL；不能视为 CUDA 或生产 FP32 验收 |
 | 历史复现准备 | 恢复 18 个固定依赖与 175 个逻辑档案；核对 7 个冻结/发布绑定 | `replay_recovery_receipt.json`：16 项准备检查通过；原科学实验未重跑，历史 native 编译器路径仍阻塞 |
 
 新双贴合原生算子位于 [native_contact_20261213](../../tools/hcsn/native_contact_20261213/README.md)，局部状态域是 `[-.1,.3]`，八个物理参数采用小盒和逐输入充分条件检查。它包含本轮重新验证的固定外环 `x∈[-.094561462993381,.174025510187554]`，但没有覆盖最新 flow 表的全部 `[-8,8]`。固定精确流的周期证书不自动成为浮点积分器、训练后参数或整个网络的持续发放证书；跨实现身份见 `interval_proof_comparison_identity.json`。
@@ -49,6 +51,8 @@
 R22 原生桥与新双贴合桥都限定 CPU float64、一阶 autograd。子进程传输是资格验证接口，未声明训练吞吐优势。所有 self-teacher 拟合都只检验梯度能传到上游参数，不是独立任务泛化。
 
 新增 `tensor_kernel.py` 消除了定价路径中的子进程调用，保持内生 B/alpha 与物理参数的真实张量求导。已执行的 CPU FP64 对照最大值差为 2.14e-14、scaled Jacobian 差为 1.23e-14；交叉广播梯度差为 3.51e-15。它接受 CUDA FP64 张量，但尚无 CUDA 验收，数据依赖检查会同步设备状态。没有据此宣称 GPU 提速、FP32 合格或边界二阶可微。
+
+随后在只改变 dtype gate 的私有内存副本上执行了一次 CPU FP32 诊断，未改生产文件或原守护合同。其同输入前向／一阶导数在预定预算内，但 `B≈57.8` 时通过绝对资产 V 编码的 `x=1e-8` 被舍入为零；另有固定资产样本发生边界侧别翻转。整体失败回执保留，原 API 仍拒绝 FP32。直接传 log-margin 是候选协议；若语义保持固定 V，仍需保留边界链式梯度及完整误差预算。
 
 ## 本地复现
 
