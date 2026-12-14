@@ -60,6 +60,8 @@ pub struct MatrixSdkClient {
     config: MatrixSidecarConfig,
     paths: MatrixSdkPaths,
     sync_fenced: AtomicBool,
+    #[cfg(feature = "qualification-failpoints")]
+    qualification_sync_gate: crate::qualification::SyncAcknowledgementGate,
 }
 
 impl MatrixSdkClient {
@@ -423,7 +425,14 @@ impl MatrixSdkClient {
             config,
             paths,
             sync_fenced: AtomicBool::new(false),
+            #[cfg(feature = "qualification-failpoints")]
+            qualification_sync_gate: crate::qualification::SyncAcknowledgementGate::default(),
         })
+    }
+
+    #[cfg(feature = "qualification-failpoints")]
+    pub(super) fn qualification_sync_gate(&self) -> &crate::qualification::SyncAcknowledgementGate {
+        &self.qualification_sync_gate
     }
 
     pub fn client(&self) -> &Client {
@@ -481,6 +490,8 @@ impl MatrixSdkClient {
         {
             return Err(MatrixSdkError::Sync);
         }
+        #[cfg(feature = "qualification-failpoints")]
+        let qualification_cycle = self.qualification_sync_gate.sync_cycle();
         let result = async {
             self.verify_authenticated_identity()?;
             let checkpoint = store
@@ -489,9 +500,26 @@ impl MatrixSdkClient {
                 .map_err(|_| MatrixSdkError::Store)?;
             let settings =
                 bounded_sync_settings(&self.config)?.token(hepta_sync_token(checkpoint.as_ref()));
+            #[cfg(feature = "qualification-failpoints")]
+            let qualification_sync_deadline = tokio::time::Instant::now()
+                + self.config.sync_timeout
+                + MATRIX_STARTUP_REQUEST_TIMEOUT;
             let response = tokio::time::timeout(
                 self.config.sync_timeout + MATRIX_STARTUP_REQUEST_TIMEOUT,
                 self.client.sync_once(settings),
+            )
+            .await
+            .map_err(|_| MatrixSdkError::Sync)?
+            .map_err(|_| MatrixSdkError::Sync)?;
+            // In the explicit response-loss fixture only, the independent
+            // /sync acknowledgement waits for the second real PUT response.
+            // Keep the entire response and checkpoint; do not filter events or
+            // advance the Hepta cursor while waiting. This uses the original
+            // sync request's absolute deadline, not an additional allowance.
+            #[cfg(feature = "qualification-failpoints")]
+            tokio::time::timeout_at(
+                qualification_sync_deadline,
+                self.qualification_sync_gate.wait_for_second_response(),
             )
             .await
             .map_err(|_| MatrixSdkError::Sync)?
@@ -517,6 +545,8 @@ impl MatrixSdkClient {
         }
         .await;
         if result.is_ok() {
+            #[cfg(feature = "qualification-failpoints")]
+            qualification_cycle.complete();
             self.sync_fenced.store(false, Ordering::Release);
         } else {
             ingress.fence();
@@ -1157,3 +1187,7 @@ mod startup_diagnostics {
         }
     }
 }
+
+#[cfg(all(test, feature = "qualification-failpoints"))]
+#[path = "qualification_sync_owner_tests.rs"]
+mod qualification_sync_owner_tests;
