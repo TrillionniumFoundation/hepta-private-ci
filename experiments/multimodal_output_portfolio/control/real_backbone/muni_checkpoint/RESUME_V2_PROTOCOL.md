@@ -1,0 +1,7 @@
+# Second explicit MUNI transport continuation
+
+The initial download and the first continuation remain failed, immutable receipts. The first continuation 1a275ac98bd-10ced-1a769 received an exact HTTP 206 for bytes 1009778688-1315848918/1315848919, then reached its own 600-second bound after 602.8162975310115 seconds. It preserved 1,149,239,296 bytes with SHA256 prefix 46a7e07004fb51fc968730386a528f5d820b886e6761950460ef5f9e2bd55a0a. No checkpoint was loaded.
+
+This second operation copies and verifies that exact larger prefix, preserving both earlier partials. It makes one normal HTTPS Range request for the remaining 166,609,623 bytes. Exact status/range/length and final 1,315,848,919-byte SHA256 067063aa20bfd2c78f00557e21458228aa7e6db5c1542661b9fd3d13912ad523 checks are unchanged, including a second persisted-file hash. No automatic retry or resource/profile/access change occurs.
+
+The observed first-continuation transfer rate was approximately 0.23 MB/s. A separate prospective 1,200-second source / 1,260-second process bound is therefore declared for this remaining transport operation. Its memory limit stays 256 MiB and CPU limit one core. This longer data-transfer window is not a training run or extra independent experiment. It does not change any scientific acceptance test. The original inventory source/protocol remain unchanged and can run only after the complete cache identity succeeds.

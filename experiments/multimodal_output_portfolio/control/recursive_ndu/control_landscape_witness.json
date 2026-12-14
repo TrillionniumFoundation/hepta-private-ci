@@ -1,0 +1,981 @@
+{
+  "schema": "control-landscape-exact-witness-v1",
+  "complete": true,
+  "python": "3.14.4",
+  "source_sha256": "3dfad88e323f9d3e5b987dde09a8e4812a906e34b96b6f7e6ef60be1f7937920",
+  "rational_sat_cases": [
+    {
+      "name": "sat_two_units",
+      "n": 2,
+      "m": 2,
+      "formula": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "satisfiable": true,
+      "value": {
+        "numerator": 9,
+        "denominator": 10,
+        "decimal": 0.9
+      },
+      "maximum_satisfied": 2,
+      "all_assignments": [
+        [
+          [
+            0,
+            0
+          ],
+          0,
+          {
+            "numerator": -8991,
+            "denominator": 200000,
+            "decimal": -0.044955
+          }
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          1,
+          {
+            "numerator": 779769,
+            "denominator": 3200000,
+            "decimal": 0.2436778125
+          }
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          1,
+          {
+            "numerator": 779769,
+            "denominator": 3200000,
+            "decimal": 0.2436778125
+          }
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          2,
+          {
+            "numerator": 9,
+            "denominator": 10,
+            "decimal": 0.9
+          }
+        ]
+      ],
+      "root_stop": {
+        "numerator": 11009,
+        "denominator": 200000,
+        "decimal": 0.055045
+      },
+      "full_fee": {
+        "numerator": 1,
+        "denominator": 10,
+        "decimal": 0.1
+      },
+      "unsat_cap": {
+        "numerator": 779769,
+        "denominator": 3200000,
+        "decimal": 0.2436778125
+      },
+      "delta": {
+        "numerator": 2100231,
+        "denominator": 3200000,
+        "decimal": 0.6563221875
+      },
+      "weak_gap_bound": {
+        "numerator": 99,
+        "denominator": 400,
+        "decimal": 0.2475
+      },
+      "strong_gap_bound": {
+        "numerator": 9,
+        "denominator": 20,
+        "decimal": 0.45
+      },
+      "value_error_budget": {
+        "numerator": 99,
+        "denominator": 1600,
+        "decimal": 0.061875
+      },
+      "classification_threshold": {
+        "numerator": 621,
+        "denominator": 800,
+        "decimal": 0.77625
+      },
+      "explicit_tree_states": 7
+    },
+    {
+      "name": "unsat_two_units",
+      "n": 1,
+      "m": 2,
+      "formula": [
+        [
+          1
+        ],
+        [
+          -1
+        ]
+      ],
+      "satisfiable": false,
+      "value": {
+        "numerator": 779769,
+        "denominator": 3200000,
+        "decimal": 0.2436778125
+      },
+      "maximum_satisfied": 1,
+      "all_assignments": [
+        [
+          [
+            0
+          ],
+          1,
+          {
+            "numerator": 779769,
+            "denominator": 3200000,
+            "decimal": 0.2436778125
+          }
+        ],
+        [
+          [
+            1
+          ],
+          1,
+          {
+            "numerator": 779769,
+            "denominator": 3200000,
+            "decimal": 0.2436778125
+          }
+        ]
+      ],
+      "root_stop": {
+        "numerator": 11009,
+        "denominator": 200000,
+        "decimal": 0.055045
+      },
+      "full_fee": {
+        "numerator": 1,
+        "denominator": 10,
+        "decimal": 0.1
+      },
+      "unsat_cap": {
+        "numerator": 779769,
+        "denominator": 3200000,
+        "decimal": 0.2436778125
+      },
+      "delta": {
+        "numerator": 2100231,
+        "denominator": 3200000,
+        "decimal": 0.6563221875
+      },
+      "weak_gap_bound": {
+        "numerator": 99,
+        "denominator": 400,
+        "decimal": 0.2475
+      },
+      "strong_gap_bound": {
+        "numerator": 9,
+        "denominator": 20,
+        "decimal": 0.45
+      },
+      "value_error_budget": {
+        "numerator": 99,
+        "denominator": 1600,
+        "decimal": 0.061875
+      },
+      "classification_threshold": {
+        "numerator": 621,
+        "denominator": 800,
+        "decimal": 0.77625
+      },
+      "explicit_tree_states": 3
+    },
+    {
+      "name": "unsat_with_dummy",
+      "n": 3,
+      "m": 2,
+      "formula": [
+        [
+          1
+        ],
+        [
+          -1
+        ]
+      ],
+      "satisfiable": false,
+      "value": {
+        "numerator": 779769,
+        "denominator": 3200000,
+        "decimal": 0.2436778125
+      },
+      "maximum_satisfied": 1,
+      "all_assignments": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          1,
+          {
+            "numerator": 779769,
+            "denominator": 3200000,
+            "decimal": 0.2436778125
+          }
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          1,
+          {
+            "numerator": 779769,
+            "denominator": 3200000,
+            "decimal": 0.2436778125
+          }
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          1,
+          {
+            "numerator": 779769,
+            "denominator": 3200000,
+            "decimal": 0.2436778125
+          }
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          1,
+          {
+            "numerator": 779769,
+            "denominator": 3200000,
+            "decimal": 0.2436778125
+          }
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          1,
+          {
+            "numerator": 779769,
+            "denominator": 3200000,
+            "decimal": 0.2436778125
+          }
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          1,
+          {
+            "numerator": 779769,
+            "denominator": 3200000,
+            "decimal": 0.2436778125
+          }
+        ],
+        [
+          [
+            1,
+            1,
+            0
+          ],
+          1,
+          {
+            "numerator": 779769,
+            "denominator": 3200000,
+            "decimal": 0.2436778125
+          }
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          1,
+          {
+            "numerator": 779769,
+            "denominator": 3200000,
+            "decimal": 0.2436778125
+          }
+        ]
+      ],
+      "root_stop": {
+        "numerator": 11009,
+        "denominator": 200000,
+        "decimal": 0.055045
+      },
+      "full_fee": {
+        "numerator": 1,
+        "denominator": 10,
+        "decimal": 0.1
+      },
+      "unsat_cap": {
+        "numerator": 779769,
+        "denominator": 3200000,
+        "decimal": 0.2436778125
+      },
+      "delta": {
+        "numerator": 2100231,
+        "denominator": 3200000,
+        "decimal": 0.6563221875
+      },
+      "weak_gap_bound": {
+        "numerator": 99,
+        "denominator": 400,
+        "decimal": 0.2475
+      },
+      "strong_gap_bound": {
+        "numerator": 9,
+        "denominator": 20,
+        "decimal": 0.45
+      },
+      "value_error_budget": {
+        "numerator": 99,
+        "denominator": 1600,
+        "decimal": 0.061875
+      },
+      "classification_threshold": {
+        "numerator": 621,
+        "denominator": 800,
+        "decimal": 0.77625
+      },
+      "explicit_tree_states": 15
+    },
+    {
+      "name": "unsat_four_units",
+      "n": 2,
+      "m": 4,
+      "formula": [
+        [
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          2
+        ],
+        [
+          -2
+        ]
+      ],
+      "satisfiable": false,
+      "value": {
+        "numerator": 779769,
+        "denominator": 3200000,
+        "decimal": 0.2436778125
+      },
+      "maximum_satisfied": 2,
+      "all_assignments": [
+        [
+          [
+            0,
+            0
+          ],
+          2,
+          {
+            "numerator": 779769,
+            "denominator": 3200000,
+            "decimal": 0.2436778125
+          }
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          2,
+          {
+            "numerator": 779769,
+            "denominator": 3200000,
+            "decimal": 0.2436778125
+          }
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          2,
+          {
+            "numerator": 779769,
+            "denominator": 3200000,
+            "decimal": 0.2436778125
+          }
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          2,
+          {
+            "numerator": 779769,
+            "denominator": 3200000,
+            "decimal": 0.2436778125
+          }
+        ]
+      ],
+      "root_stop": {
+        "numerator": 11009,
+        "denominator": 200000,
+        "decimal": 0.055045
+      },
+      "full_fee": {
+        "numerator": 1,
+        "denominator": 10,
+        "decimal": 0.1
+      },
+      "unsat_cap": {
+        "numerator": 25015689,
+        "denominator": 51200000,
+        "decimal": 0.48858767578125
+      },
+      "delta": {
+        "numerator": 21064311,
+        "denominator": 51200000,
+        "decimal": 0.41141232421875
+      },
+      "weak_gap_bound": {
+        "numerator": 99,
+        "denominator": 800,
+        "decimal": 0.12375
+      },
+      "strong_gap_bound": {
+        "numerator": 9,
+        "denominator": 40,
+        "decimal": 0.225
+      },
+      "value_error_budget": {
+        "numerator": 99,
+        "denominator": 3200,
+        "decimal": 0.0309375
+      },
+      "classification_threshold": {
+        "numerator": 1341,
+        "denominator": 1600,
+        "decimal": 0.838125
+      },
+      "explicit_tree_states": 7
+    },
+    {
+      "name": "unsat_all_eight_assignments",
+      "n": 3,
+      "m": 8,
+      "formula": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          -3
+        ],
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          1,
+          -2,
+          -3
+        ],
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -1,
+          2,
+          -3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          -3
+        ]
+      ],
+      "satisfiable": false,
+      "value": {
+        "numerator": 546657129,
+        "denominator": 819200000,
+        "decimal": 0.6673060656738281
+      },
+      "maximum_satisfied": 7,
+      "all_assignments": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          7,
+          {
+            "numerator": 546657129,
+            "denominator": 819200000,
+            "decimal": 0.6673060656738281
+          }
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          7,
+          {
+            "numerator": 546657129,
+            "denominator": 819200000,
+            "decimal": 0.6673060656738281
+          }
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          7,
+          {
+            "numerator": 546657129,
+            "denominator": 819200000,
+            "decimal": 0.6673060656738281
+          }
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          7,
+          {
+            "numerator": 546657129,
+            "denominator": 819200000,
+            "decimal": 0.6673060656738281
+          }
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          7,
+          {
+            "numerator": 546657129,
+            "denominator": 819200000,
+            "decimal": 0.6673060656738281
+          }
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          7,
+          {
+            "numerator": 546657129,
+            "denominator": 819200000,
+            "decimal": 0.6673060656738281
+          }
+        ],
+        [
+          [
+            1,
+            1,
+            0
+          ],
+          7,
+          {
+            "numerator": 546657129,
+            "denominator": 819200000,
+            "decimal": 0.6673060656738281
+          }
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          7,
+          {
+            "numerator": 546657129,
+            "denominator": 819200000,
+            "decimal": 0.6673060656738281
+          }
+        ]
+      ],
+      "root_stop": {
+        "numerator": 11009,
+        "denominator": 200000,
+        "decimal": 0.055045
+      },
+      "full_fee": {
+        "numerator": 1,
+        "denominator": 10,
+        "decimal": 0.1
+      },
+      "unsat_cap": {
+        "numerator": 546657129,
+        "denominator": 819200000,
+        "decimal": 0.6673060656738281
+      },
+      "delta": {
+        "numerator": 190622871,
+        "denominator": 819200000,
+        "decimal": 0.2326939343261719
+      },
+      "weak_gap_bound": {
+        "numerator": 99,
+        "denominator": 1600,
+        "decimal": 0.061875
+      },
+      "strong_gap_bound": {
+        "numerator": 9,
+        "denominator": 80,
+        "decimal": 0.1125
+      },
+      "value_error_budget": {
+        "numerator": 99,
+        "denominator": 6400,
+        "decimal": 0.01546875
+      },
+      "classification_threshold": {
+        "numerator": 2781,
+        "denominator": 3200,
+        "decimal": 0.8690625
+      },
+      "explicit_tree_states": 15
+    }
+  ],
+  "exact_gap_factorizations": [
+    {
+      "m": 2,
+      "q": {
+        "numerator": 11,
+        "denominator": 20,
+        "decimal": 0.55
+      },
+      "delta": {
+        "numerator": 2100231,
+        "denominator": 3200000,
+        "decimal": 0.6563221875
+      },
+      "factorization": {
+        "numerator": 2100231,
+        "denominator": 3200000,
+        "decimal": 0.6563221875
+      }
+    },
+    {
+      "m": 3,
+      "q": {
+        "numerator": 7,
+        "denominator": 10,
+        "decimal": 0.7
+      },
+      "delta": {
+        "numerator": 101391,
+        "denominator": 200000,
+        "decimal": 0.506955
+      },
+      "factorization": {
+        "numerator": 101391,
+        "denominator": 200000,
+        "decimal": 0.506955
+      }
+    },
+    {
+      "m": 7,
+      "q": {
+        "numerator": 61,
+        "denominator": 70,
+        "decimal": 0.8714285714285714
+      },
+      "delta": {
+        "numerator": 125434431,
+        "denominator": 480200000,
+        "decimal": 0.26121289254477303
+      },
+      "factorization": {
+        "numerator": 125434431,
+        "denominator": 480200000,
+        "decimal": 0.26121289254477303
+      }
+    },
+    {
+      "m": 10,
+      "q": {
+        "numerator": 91,
+        "denominator": 100,
+        "decimal": 0.91
+      },
+      "delta": {
+        "numerator": 381825351,
+        "denominator": 2000000000,
+        "decimal": 0.1909126755
+      },
+      "factorization": {
+        "numerator": 381825351,
+        "denominator": 2000000000,
+        "decimal": 0.1909126755
+      }
+    },
+    {
+      "m": 100,
+      "q": {
+        "numerator": 991,
+        "denominator": 1000,
+        "decimal": 0.991
+      },
+      "delta": {
+        "numerator": 418652184951,
+        "denominator": 20000000000000,
+        "decimal": 0.02093260924755
+      },
+      "factorization": {
+        "numerator": 418652184951,
+        "denominator": 20000000000000,
+        "decimal": 0.02093260924755
+      }
+    },
+    {
+      "m": 1000,
+      "q": {
+        "numerator": 9991,
+        "denominator": 10000,
+        "decimal": 0.9991
+      },
+      "delta": {
+        "numerator": 422562862380951,
+        "denominator": 200000000000000000,
+        "decimal": 0.002112814311904755
+      },
+      "factorization": {
+        "numerator": 422562862380951,
+        "denominator": 200000000000000000,
+        "decimal": 0.002112814311904755
+      }
+    }
+  ],
+  "hessian_at_zero": {
+    "weights": [
+      {
+        "numerator": 1,
+        "denominator": 2,
+        "decimal": 0.5
+      },
+      {
+        "numerator": 1,
+        "denominator": 2,
+        "decimal": 0.5
+      }
+    ],
+    "gradients": [
+      [
+        {
+          "numerator": 1,
+          "denominator": 1,
+          "decimal": 1.0
+        },
+        {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal": 0.0
+        }
+      ],
+      [
+        {
+          "numerator": -1,
+          "denominator": 1,
+          "decimal": -1.0
+        },
+        {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal": 0.0
+        }
+      ]
+    ],
+    "hessians": [
+      [
+        [
+          {
+            "numerator": -1,
+            "denominator": 1,
+            "decimal": -1.0
+          },
+          {
+            "numerator": 0,
+            "denominator": 1,
+            "decimal": 0.0
+          }
+        ],
+        [
+          {
+            "numerator": 0,
+            "denominator": 1,
+            "decimal": 0.0
+          },
+          {
+            "numerator": -1,
+            "denominator": 1,
+            "decimal": -1.0
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "numerator": -1,
+            "denominator": 1,
+            "decimal": -1.0
+          },
+          {
+            "numerator": 0,
+            "denominator": 1,
+            "decimal": 0.0
+          }
+        ],
+        [
+          {
+            "numerator": 0,
+            "denominator": 1,
+            "decimal": 0.0
+          },
+          {
+            "numerator": -1,
+            "denominator": 1,
+            "decimal": -1.0
+          }
+        ]
+      ]
+    ],
+    "eta0": [
+      [
+        {
+          "numerator": -1,
+          "denominator": 1,
+          "decimal": -1.0
+        },
+        {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal": 0.0
+        }
+      ],
+      [
+        {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal": 0.0
+        },
+        {
+          "numerator": -1,
+          "denominator": 1,
+          "decimal": -1.0
+        }
+      ]
+    ],
+    "eta4": [
+      [
+        {
+          "numerator": -5,
+          "denominator": 1,
+          "decimal": -5.0
+        },
+        {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal": 0.0
+        }
+      ],
+      [
+        {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal": 0.0
+        },
+        {
+          "numerator": -1,
+          "denominator": 1,
+          "decimal": -1.0
+        }
+      ]
+    ],
+    "independent_expression": "-(x*x+y*y)/2 - log(cosh(4*x))/4"
+  },
+  "failed_concavity": {
+    "deterministic_four_quality_jensen_gap": {
+      "numerator": 45,
+      "denominator": 1024,
+      "decimal": 0.0439453125
+    },
+    "discrete_actions_abs_x_midpoint_gap": {
+      "numerator": 1,
+      "denominator": 1,
+      "decimal": 1.0
+    },
+    "belief_eta4_midpoint": "0.168749313160533892265562200792605670828337815099168519610786383600586354133492935192226450",
+    "belief_jensen_gap": "0.331250686839466107734437799207394329171662184900831480389213616399413645866507064807773550",
+    "affine_eta_values_2_4_6": [
+      "0.283109584758486406486752657549936068320583535775948448285269396352710171156468145933170385",
+      "0.168749313160533892265562200792605670828337815099168519610786383600586354133492935192226450",
+      "0.115111915903702476647728739902442266549794368283046858103763943448237691138947031147706222"
+    ],
+    "affine_eta_jensen_gap": "0.030361437170560549301678497933583496606851136930329133583730286299887577014214653348211854",
+    "decimal_precision": 90
+  },
+  "excluded_m1_example": {
+    "empty_clause_full_assignment_bound": {
+      "numerator": -8991,
+      "denominator": 200000,
+      "decimal": -0.044955
+    },
+    "root_stop": {
+      "numerator": 11009,
+      "denominator": 200000,
+      "decimal": 0.055045
+    }
+  },
+  "elapsed_seconds": 0.0014689969830214977,
+  "scope": "Five small SAT-control instances and exact algebraic witnesses; not empirical proof of NP-hardness or P!=NP."
+}

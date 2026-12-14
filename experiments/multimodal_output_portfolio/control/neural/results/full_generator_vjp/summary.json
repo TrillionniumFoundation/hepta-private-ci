@@ -1,0 +1,835 @@
+{
+  "schema": "fixed-policy-full-generator-vjp-v1",
+  "complete": true,
+  "source_sha256": "daee72fda48f4c71edd97bfaf691a08de598619a33a2ee4fd03e7986b7615da0",
+  "core_sha256": "91e3bf6cb0e0ecdd5d8782018346eccc166335cad4dcc8bc0e0b7a0e92e31ae5",
+  "protocol_sha256": "b2e3a967b91d93e30dbaa49d939581dcb6cc982e807453e2326294c91c84772b",
+  "python": "3.14.4",
+  "numpy": "2.3.5",
+  "torch": "2.14.1+cpu",
+  "scipy": "1.16.3",
+  "device": "cpu",
+  "dtype": "float64",
+  "steps": [
+    1e-05,
+    1e-06
+  ],
+  "fd_atol": 2e-09,
+  "fd_rtol": 2e-06,
+  "failures": [],
+  "optimizer_steps": 0,
+  "policy_reoptimizations": 0,
+  "law_parameter_derivatives": false,
+  "input_bindings": {
+    "operator-task-workspace/frozen/inputs/original/artifact-manifest.json": "520ddcf4982d881eb9daa7b4fe6543830904ceb999d02b050e004acf12536c1d",
+    "operator-task-workspace/frozen/inputs/residual/artifact-manifest.json": "9dcc3b00f5b2f62b870779073c4a7a389060e6f57ede680d6d4ed795fc8a8b0a",
+    "operator-task-workspace/outputs/recursive_specialization_v1/outputs/recursive/artifact-manifest.json": "038ca6c0b4526e295544ee43bdc7e11da3cf593a0584bcb1e511d929136c3b80",
+    "operator-task-workspace/recursive-audit-theory-20261214/fixed_settlement_actual_v1/artifact-manifest.json": "79b1bee04251ba26a872a746797a3fb4e7cefd2a8861bc00e0929d6a6999ab2d",
+    "operator-task-workspace/h2-head-vjp-theory-20261214/actual_v1/artifact-manifest.json": "cebc8a4c25739ce2e4b33d09d1e730ecaf24dccb04db6a38196a13edabae9e97",
+    "operator-task-workspace/outputs/recursive_specialization_v1/outputs/recursive/conditional_data.npz": "f30eae742adf3f0ca33277bfee59b1c7e9fe76a251e699667c809d744fcca218",
+    "operator-task-workspace/frozen/inputs/original/checkpoint_11_hepta.pt": "daeaba3919a1938c0be07641df658f9683d93100925991538b9a310681aa5874",
+    "operator-task-workspace/frozen/inputs/residual/residual_11_hepta_latest.pt": "2219353f9ecc11ee6cb8a1b8a268f38ed7a67c6bcf77e1cbd8ac63ea651ab140",
+    "operator-task-workspace/recursive-audit-theory-20261214/fixed_settlement_actual_v1/fixed_settlement_tree_11_hepta_latest_0p2.npz": "3191d3a0a080978aab5be687b095dbb3eb3b90083f062ada6af024737c9c1a02",
+    "operator-task-workspace/h2-head-vjp-theory-20261214/actual_v1/h2_head_vjp_11_hepta_latest.npz": "ae936492ae028ac91e7e3541f15512bd60d49f8c140c16420f016e032c1307b7",
+    "operator-task-workspace/frozen/inputs/residual/residual_11_hepta_initial_only.pt": "0fff9b229dd34c983d6fc5764cd93ffd1ef8e46f03e7a2ee0e8fc5fe4dc84736",
+    "operator-task-workspace/recursive-audit-theory-20261214/fixed_settlement_actual_v1/fixed_settlement_tree_11_hepta_initial_only_0p2.npz": "d6ad87d9668cfaa5ba7479f32797a8f34d9a0b4103c488f72e95423ee774365e",
+    "operator-task-workspace/h2-head-vjp-theory-20261214/actual_v1/h2_head_vjp_11_hepta_initial_only.npz": "1ff6f48c751b8ec485c46d4e176e9fa92185c80b3332de9efeae0a33a488dd88",
+    "operator-task-workspace/frozen/inputs/original/checkpoint_11_ordinary.pt": "c192c92ac13c5605736159a2b8619f96837c1c9b3f43b6b026cb404d03d3cdd0",
+    "operator-task-workspace/frozen/inputs/residual/residual_11_ordinary_latest.pt": "739dc7963699fec74e95d8cdc569998ac20ce21e564d9a00a1e8ae361b10d16b",
+    "operator-task-workspace/recursive-audit-theory-20261214/fixed_settlement_actual_v1/fixed_settlement_tree_11_ordinary_latest_0p2.npz": "c33c58b67be82c31e2b1307973ea5125c3a2cc45a316e8dff3cbfcc639868792",
+    "operator-task-workspace/h2-head-vjp-theory-20261214/actual_v1/h2_head_vjp_11_ordinary_latest.npz": "f9b3f09347f386048d6719dcdb77a5d1648ea7980448a90c499f63c1198a39f5",
+    "operator-task-workspace/frozen/inputs/residual/residual_11_ordinary_initial_only.pt": "fc1b64fc6cd9ad52bbe320135d77c1d04c6c705f307cfedf1c72eec8dd53dfd8",
+    "operator-task-workspace/recursive-audit-theory-20261214/fixed_settlement_actual_v1/fixed_settlement_tree_11_ordinary_initial_only_0p2.npz": "7be7d9049d7e9df8dc87fb43bbb64acb5dd17e48cf108d2ab3db588bc6eb9746",
+    "operator-task-workspace/h2-head-vjp-theory-20261214/actual_v1/h2_head_vjp_11_ordinary_initial_only.npz": "aa3166b90865d79ae7b3ff49734ec3f000bb00de3e5a150638973672873b11d7"
+  },
+  "request_direction_checks": 52992,
+  "mean_direction_checks": 1656,
+  "full_mean_parameter_partials": 201504,
+  "registered_parameters": 16792,
+  "parameter_tensors": 67,
+  "directions_per_cell": 69,
+  "cells": 12,
+  "elapsed_seconds": 14.228413940989412,
+  "models": [
+    {
+      "mode": "hepta",
+      "arm": "latest",
+      "parameter_groups": {
+        "encoder": 2544,
+        "fusion": 588,
+        "core": 1308,
+        "base_refine_unused": 624,
+        "first_heads": 1248,
+        "last_heads": 5200,
+        "residual_drive": 4656,
+        "residual_delta": 624
+      },
+      "checks": {
+        "original_f64_vs_prior_numpy_z": 1.1102230246251565e-15,
+        "original_f64_vs_prior_numpy_u": 3.3306690738754696e-16,
+        "wrapper_original_sparse_z_error": 0.0,
+        "wrapper_original_sparse_core_error": 0.0,
+        "sparse_numpy_vs_f64_u": 2.220446049250313e-16,
+        "neutral_independent_value": 2.220446049250313e-16,
+        "constant_independent_value": 2.220446049250313e-16,
+        "increasing_independent_value": 2.220446049250313e-16
+      },
+      "sparse_active_pairs": 110,
+      "sparse_terminal_pairs": 73,
+      "original_f64_dense_ledger": {
+        "forward_linear_macs": 9510912,
+        "backward_linear_macs": 0,
+        "forward_calls": 666,
+        "backward_calls": 0
+      },
+      "dense_boundary_summary": {
+        "calls": 73,
+        "entries": 28032,
+        "minimum_abs_d": 0.7392439091294767,
+        "minimum_abs_logcdf_before_clamp": 0.5123673224753234,
+        "minimum_abs_rz": 0.9593595706424781,
+        "nonpositive_d": 0,
+        "logcdf_clamped": 0,
+        "rz_positive": 0,
+        "genuine_boundary_entries": 0
+      },
+      "sparse_boundary_summary": {
+        "calls": 7,
+        "entries": 1320,
+        "minimum_abs_d": 0.7442811533203664,
+        "minimum_abs_logcdf_before_clamp": 0.5428217987739885,
+        "minimum_abs_rz": 1.0076230965190816,
+        "nonpositive_d": 0,
+        "logcdf_clamped": 0,
+        "rz_positive": 0,
+        "genuine_boundary_entries": 0
+      },
+      "softplus_boundary": {
+        "minimum_threshold_distance": 19.328263640403748,
+        "threshold_or_above": 0
+      },
+      "torch_numpy_branch_compare": {
+        "genuine_branch_crossings": 0,
+        "equivalent_rz_switch_crossings": 0
+      },
+      "full_torch_ledger": {
+        "forward_linear_macs": 10721088,
+        "backward_linear_macs": 110953920,
+        "forward_calls": 810,
+        "backward_calls": 7064
+      },
+      "reverse_passes": 99,
+      "numpy_fd_ledger": {
+        "latent_linear_macs": 90006912,
+        "terminal_head_linear_macs": 123789312,
+        "diagnostic_linear_macs": 21859200
+      },
+      "fd_boundary_summary": {
+        "genuine_branch_crossings": 0,
+        "equivalent_rz_switch_crossings": 0,
+        "minimum_abs_d": 0.7442801443932228,
+        "minimum_abs_logcdf_before_clamp": 0.5428199148789479
+      },
+      "arrays": {
+        "path": "full_generator_vjp_11_hepta_latest.npz",
+        "bytes": 4455680,
+        "sha256": "1b1286650717753753b527d988a420d35f2c80c553742a929bb55300195ee516"
+      },
+      "profiles": [
+        {
+          "profile": "neutral",
+          "etas": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_value": 0.5970049981074803,
+          "mean_gradient_norm": 0.06482396553484918,
+          "request_gradient_norm_min": 0.09540791975437604,
+          "request_gradient_norm_max": 0.4114263489306277,
+          "adjoint_chain_error": 2.6020852139652106e-18,
+          "prior_head_gradient_error": 2.6020852139652106e-18,
+          "unused_parameter_count": 624,
+          "max_request_fd_error": 1.785893286553042e-10,
+          "max_mean_fd_error": 7.530641648462177e-11,
+          "failed_directions": 0,
+          "exactly_zero_mean_tensors": [
+            "base.refine.0.weight",
+            "base.refine.0.bias",
+            "base.refine.1.weight",
+            "base.refine.1.bias",
+            "base.refine.2.weight",
+            "base.refine.2.bias",
+            "base.refine.3.weight",
+            "base.refine.3.bias",
+            "drive.1.weight",
+            "drive.1.bias",
+            "drive.2.weight",
+            "drive.2.bias",
+            "drive.3.weight",
+            "drive.3.bias",
+            "delta.1.weight",
+            "delta.1.bias",
+            "delta.2.weight",
+            "delta.2.bias",
+            "delta.3.weight",
+            "delta.3.bias"
+          ]
+        },
+        {
+          "profile": "constant",
+          "etas": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "mean_value": 0.595598793622701,
+          "mean_gradient_norm": 0.06439585370144144,
+          "request_gradient_norm_min": 0.09310156541025985,
+          "request_gradient_norm_max": 0.41385372603484305,
+          "adjoint_chain_error": 3.0357660829594124e-18,
+          "prior_head_gradient_error": 4.336808689942018e-18,
+          "unused_parameter_count": 624,
+          "max_request_fd_error": 1.5708633374113268e-10,
+          "max_mean_fd_error": 8.375159100309018e-11,
+          "failed_directions": 0,
+          "exactly_zero_mean_tensors": [
+            "base.refine.0.weight",
+            "base.refine.0.bias",
+            "base.refine.1.weight",
+            "base.refine.1.bias",
+            "base.refine.2.weight",
+            "base.refine.2.bias",
+            "base.refine.3.weight",
+            "base.refine.3.bias",
+            "drive.1.weight",
+            "drive.1.bias",
+            "drive.2.weight",
+            "drive.2.bias",
+            "drive.3.weight",
+            "drive.3.bias",
+            "delta.1.weight",
+            "delta.1.bias",
+            "delta.2.weight",
+            "delta.2.bias",
+            "delta.3.weight",
+            "delta.3.bias"
+          ]
+        },
+        {
+          "profile": "increasing",
+          "etas": [
+            2.0,
+            4.0,
+            8.0
+          ],
+          "mean_value": 0.5941996563805817,
+          "mean_gradient_norm": 0.06391350524154348,
+          "request_gradient_norm_min": 0.09402607349039255,
+          "request_gradient_norm_max": 0.41706699320962387,
+          "adjoint_chain_error": 3.0357660829594124e-18,
+          "prior_head_gradient_error": 3.469446951953614e-18,
+          "unused_parameter_count": 624,
+          "max_request_fd_error": 1.3438533966181332e-10,
+          "max_mean_fd_error": 8.724334882997953e-11,
+          "failed_directions": 0,
+          "exactly_zero_mean_tensors": [
+            "base.refine.0.weight",
+            "base.refine.0.bias",
+            "base.refine.1.weight",
+            "base.refine.1.bias",
+            "base.refine.2.weight",
+            "base.refine.2.bias",
+            "base.refine.3.weight",
+            "base.refine.3.bias",
+            "drive.1.weight",
+            "drive.1.bias",
+            "drive.2.weight",
+            "drive.2.bias",
+            "drive.3.weight",
+            "drive.3.bias",
+            "delta.1.weight",
+            "delta.1.bias",
+            "delta.2.weight",
+            "delta.2.bias",
+            "delta.3.weight",
+            "delta.3.bias"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "hepta",
+      "arm": "initial_only",
+      "parameter_groups": {
+        "encoder": 2544,
+        "fusion": 588,
+        "core": 1308,
+        "base_refine_unused": 624,
+        "first_heads": 1248,
+        "last_heads": 5200,
+        "residual_drive": 4656,
+        "residual_delta": 624
+      },
+      "checks": {
+        "original_f64_vs_prior_numpy_z": 1.1102230246251565e-15,
+        "original_f64_vs_prior_numpy_u": 3.3306690738754696e-16,
+        "wrapper_original_sparse_z_error": 0.0,
+        "wrapper_original_sparse_core_error": 0.0,
+        "sparse_numpy_vs_f64_u": 2.220446049250313e-16,
+        "neutral_independent_value": 2.220446049250313e-16,
+        "constant_independent_value": 2.220446049250313e-16,
+        "increasing_independent_value": 2.220446049250313e-16
+      },
+      "sparse_active_pairs": 110,
+      "sparse_terminal_pairs": 73,
+      "original_f64_dense_ledger": {
+        "forward_linear_macs": 9510912,
+        "backward_linear_macs": 0,
+        "forward_calls": 666,
+        "backward_calls": 0
+      },
+      "dense_boundary_summary": {
+        "calls": 73,
+        "entries": 28032,
+        "minimum_abs_d": 0.7392439091294767,
+        "minimum_abs_logcdf_before_clamp": 0.5124310975608831,
+        "minimum_abs_rz": 0.959685218846065,
+        "nonpositive_d": 0,
+        "logcdf_clamped": 0,
+        "rz_positive": 0,
+        "genuine_boundary_entries": 0
+      },
+      "sparse_boundary_summary": {
+        "calls": 7,
+        "entries": 1320,
+        "minimum_abs_d": 0.7442811533203664,
+        "minimum_abs_logcdf_before_clamp": 0.5390505878682125,
+        "minimum_abs_rz": 1.0056598256066025,
+        "nonpositive_d": 0,
+        "logcdf_clamped": 0,
+        "rz_positive": 0,
+        "genuine_boundary_entries": 0
+      },
+      "softplus_boundary": {
+        "minimum_threshold_distance": 19.328263640403748,
+        "threshold_or_above": 0
+      },
+      "torch_numpy_branch_compare": {
+        "genuine_branch_crossings": 0,
+        "equivalent_rz_switch_crossings": 0
+      },
+      "full_torch_ledger": {
+        "forward_linear_macs": 10721088,
+        "backward_linear_macs": 110953920,
+        "forward_calls": 810,
+        "backward_calls": 7064
+      },
+      "reverse_passes": 99,
+      "numpy_fd_ledger": {
+        "latent_linear_macs": 90006912,
+        "terminal_head_linear_macs": 123789312,
+        "diagnostic_linear_macs": 21859200
+      },
+      "fd_boundary_summary": {
+        "genuine_branch_crossings": 0,
+        "equivalent_rz_switch_crossings": 0,
+        "minimum_abs_d": 0.7442801443932228,
+        "minimum_abs_logcdf_before_clamp": 0.5390487076458105
+      },
+      "arrays": {
+        "path": "full_generator_vjp_11_hepta_initial_only.npz",
+        "bytes": 4450009,
+        "sha256": "da8ca3935843498aa2b259320aafeb1b2fe38abb905d96fe10104b5845cbbb88"
+      },
+      "profiles": [
+        {
+          "profile": "neutral",
+          "etas": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_value": 0.5969947364816884,
+          "mean_gradient_norm": 0.0650545650908299,
+          "request_gradient_norm_min": 0.09529008591884698,
+          "request_gradient_norm_max": 0.411338144406591,
+          "adjoint_chain_error": 2.6020852139652106e-18,
+          "prior_head_gradient_error": 3.0357660829594124e-18,
+          "unused_parameter_count": 624,
+          "max_request_fd_error": 1.785893286553042e-10,
+          "max_mean_fd_error": 9.782558199914956e-11,
+          "failed_directions": 0,
+          "exactly_zero_mean_tensors": [
+            "base.refine.0.weight",
+            "base.refine.0.bias",
+            "base.refine.1.weight",
+            "base.refine.1.bias",
+            "base.refine.2.weight",
+            "base.refine.2.bias",
+            "base.refine.3.weight",
+            "base.refine.3.bias",
+            "drive.1.weight",
+            "drive.1.bias",
+            "drive.2.weight",
+            "drive.2.bias",
+            "drive.3.weight",
+            "drive.3.bias",
+            "delta.1.weight",
+            "delta.1.bias",
+            "delta.2.weight",
+            "delta.2.bias",
+            "delta.3.weight",
+            "delta.3.bias"
+          ]
+        },
+        {
+          "profile": "constant",
+          "etas": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "mean_value": 0.5955880611918887,
+          "mean_gradient_norm": 0.06463492648110829,
+          "request_gradient_norm_min": 0.09304469408234943,
+          "request_gradient_norm_max": 0.4137673277065392,
+          "adjoint_chain_error": 3.0357660829594124e-18,
+          "prior_head_gradient_error": 4.7704895589362195e-18,
+          "unused_parameter_count": 624,
+          "max_request_fd_error": 1.5708633374113268e-10,
+          "max_mean_fd_error": 9.729415892194802e-11,
+          "failed_directions": 0,
+          "exactly_zero_mean_tensors": [
+            "base.refine.0.weight",
+            "base.refine.0.bias",
+            "base.refine.1.weight",
+            "base.refine.1.bias",
+            "base.refine.2.weight",
+            "base.refine.2.bias",
+            "base.refine.3.weight",
+            "base.refine.3.bias",
+            "drive.1.weight",
+            "drive.1.bias",
+            "drive.2.weight",
+            "drive.2.bias",
+            "drive.3.weight",
+            "drive.3.bias",
+            "delta.1.weight",
+            "delta.1.bias",
+            "delta.2.weight",
+            "delta.2.bias",
+            "delta.3.weight",
+            "delta.3.bias"
+          ]
+        },
+        {
+          "profile": "increasing",
+          "etas": [
+            2.0,
+            4.0,
+            8.0
+          ],
+          "mean_value": 0.5941881366470685,
+          "mean_gradient_norm": 0.06414903901700302,
+          "request_gradient_norm_min": 0.09402607349039255,
+          "request_gradient_norm_max": 0.4169850233379276,
+          "adjoint_chain_error": 3.469446951953614e-18,
+          "prior_head_gradient_error": 3.0357660829594124e-18,
+          "unused_parameter_count": 624,
+          "max_request_fd_error": 1.3438533966181332e-10,
+          "max_mean_fd_error": 8.076311847958029e-11,
+          "failed_directions": 0,
+          "exactly_zero_mean_tensors": [
+            "base.refine.0.weight",
+            "base.refine.0.bias",
+            "base.refine.1.weight",
+            "base.refine.1.bias",
+            "base.refine.2.weight",
+            "base.refine.2.bias",
+            "base.refine.3.weight",
+            "base.refine.3.bias",
+            "drive.1.weight",
+            "drive.1.bias",
+            "drive.2.weight",
+            "drive.2.bias",
+            "drive.3.weight",
+            "drive.3.bias",
+            "delta.1.weight",
+            "delta.1.bias",
+            "delta.2.weight",
+            "delta.2.bias",
+            "delta.3.weight",
+            "delta.3.bias"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "ordinary",
+      "arm": "latest",
+      "parameter_groups": {
+        "encoder": 2544,
+        "fusion": 588,
+        "core": 1308,
+        "base_refine_unused": 624,
+        "first_heads": 1248,
+        "last_heads": 5200,
+        "residual_drive": 4656,
+        "residual_delta": 624
+      },
+      "checks": {
+        "original_f64_vs_prior_numpy_z": 8.881784197001252e-16,
+        "original_f64_vs_prior_numpy_u": 3.3306690738754696e-16,
+        "wrapper_original_sparse_z_error": 0.0,
+        "wrapper_original_sparse_core_error": 0.0,
+        "sparse_numpy_vs_f64_u": 2.220446049250313e-16,
+        "neutral_independent_value": 2.220446049250313e-16,
+        "constant_independent_value": 2.220446049250313e-16,
+        "increasing_independent_value": 2.220446049250313e-16
+      },
+      "sparse_active_pairs": 110,
+      "sparse_terminal_pairs": 72,
+      "original_f64_dense_ledger": {
+        "forward_linear_macs": 9510912,
+        "backward_linear_macs": 0,
+        "forward_calls": 666,
+        "backward_calls": 0
+      },
+      "dense_boundary_summary": {
+        "calls": 0,
+        "entries": 0,
+        "genuine_boundary_entries": 0
+      },
+      "sparse_boundary_summary": {
+        "calls": 0,
+        "entries": 0,
+        "genuine_boundary_entries": 0
+      },
+      "softplus_boundary": {
+        "minimum_threshold_distance": 19.327725887298584,
+        "threshold_or_above": 0
+      },
+      "torch_numpy_branch_compare": {
+        "genuine_branch_crossings": 0,
+        "equivalent_rz_switch_crossings": 0
+      },
+      "full_torch_ledger": {
+        "forward_linear_macs": 10721088,
+        "backward_linear_macs": 111481920,
+        "forward_calls": 918,
+        "backward_calls": 12078
+      },
+      "reverse_passes": 99,
+      "numpy_fd_ledger": {
+        "latent_linear_macs": 90006912,
+        "terminal_head_linear_macs": 122093568,
+        "diagnostic_linear_macs": 0
+      },
+      "fd_boundary_summary": {
+        "genuine_branch_crossings": 0,
+        "equivalent_rz_switch_crossings": 0,
+        "minimum_abs_d": null,
+        "minimum_abs_logcdf_before_clamp": null
+      },
+      "arrays": {
+        "path": "full_generator_vjp_11_ordinary_latest.npz",
+        "bytes": 4477111,
+        "sha256": "d2e140e93f26908bb758d6de47926e136846acad0f4c947f8c66fad301164b95"
+      },
+      "profiles": [
+        {
+          "profile": "neutral",
+          "etas": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_value": 0.5955700170184,
+          "mean_gradient_norm": 0.05805840270844977,
+          "request_gradient_norm_min": 0.09855575920745428,
+          "request_gradient_norm_max": 0.464851638372572,
+          "adjoint_chain_error": 1.8431436932253575e-18,
+          "prior_head_gradient_error": 2.6020852139652106e-18,
+          "unused_parameter_count": 624,
+          "max_request_fd_error": 1.8588101977773386e-10,
+          "max_mean_fd_error": 1.1558762562542679e-10,
+          "failed_directions": 0,
+          "exactly_zero_mean_tensors": [
+            "base.refine.0.weight",
+            "base.refine.0.bias",
+            "base.refine.1.weight",
+            "base.refine.1.bias",
+            "base.refine.2.weight",
+            "base.refine.2.bias",
+            "base.refine.3.weight",
+            "base.refine.3.bias",
+            "drive.2.weight",
+            "drive.2.bias",
+            "drive.3.weight",
+            "drive.3.bias",
+            "delta.2.weight",
+            "delta.2.bias",
+            "delta.3.weight",
+            "delta.3.bias"
+          ]
+        },
+        {
+          "profile": "constant",
+          "etas": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "mean_value": 0.5942199386501312,
+          "mean_gradient_norm": 0.05776322199282107,
+          "request_gradient_norm_min": 0.09663113024067502,
+          "request_gradient_norm_max": 0.4650848406640971,
+          "adjoint_chain_error": 3.0357660829594124e-18,
+          "prior_head_gradient_error": 2.6020852139652106e-18,
+          "unused_parameter_count": 624,
+          "max_request_fd_error": 1.6449407420492286e-10,
+          "max_mean_fd_error": 7.91254764346324e-11,
+          "failed_directions": 0,
+          "exactly_zero_mean_tensors": [
+            "base.refine.0.weight",
+            "base.refine.0.bias",
+            "base.refine.1.weight",
+            "base.refine.1.bias",
+            "base.refine.2.weight",
+            "base.refine.2.bias",
+            "base.refine.3.weight",
+            "base.refine.3.bias",
+            "drive.2.weight",
+            "drive.2.bias",
+            "drive.3.weight",
+            "drive.3.bias",
+            "delta.2.weight",
+            "delta.2.bias",
+            "delta.3.weight",
+            "delta.3.bias"
+          ]
+        },
+        {
+          "profile": "increasing",
+          "etas": [
+            2.0,
+            4.0,
+            8.0
+          ],
+          "mean_value": 0.592882186704782,
+          "mean_gradient_norm": 0.057420338825878575,
+          "request_gradient_norm_min": 0.09668756533117238,
+          "request_gradient_norm_max": 0.46505536303899303,
+          "adjoint_chain_error": 2.6020852139652106e-18,
+          "prior_head_gradient_error": 3.469446951953614e-18,
+          "unused_parameter_count": 624,
+          "max_request_fd_error": 1.4404125910080843e-10,
+          "max_mean_fd_error": 1.0625600234208908e-10,
+          "failed_directions": 0,
+          "exactly_zero_mean_tensors": [
+            "base.refine.0.weight",
+            "base.refine.0.bias",
+            "base.refine.1.weight",
+            "base.refine.1.bias",
+            "base.refine.2.weight",
+            "base.refine.2.bias",
+            "base.refine.3.weight",
+            "base.refine.3.bias",
+            "drive.2.weight",
+            "drive.2.bias",
+            "drive.3.weight",
+            "drive.3.bias",
+            "delta.2.weight",
+            "delta.2.bias",
+            "delta.3.weight",
+            "delta.3.bias"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "ordinary",
+      "arm": "initial_only",
+      "parameter_groups": {
+        "encoder": 2544,
+        "fusion": 588,
+        "core": 1308,
+        "base_refine_unused": 624,
+        "first_heads": 1248,
+        "last_heads": 5200,
+        "residual_drive": 4656,
+        "residual_delta": 624
+      },
+      "checks": {
+        "original_f64_vs_prior_numpy_z": 1.3322676295501878e-15,
+        "original_f64_vs_prior_numpy_u": 3.3306690738754696e-16,
+        "wrapper_original_sparse_z_error": 0.0,
+        "wrapper_original_sparse_core_error": 0.0,
+        "sparse_numpy_vs_f64_u": 2.220446049250313e-16,
+        "neutral_independent_value": 2.220446049250313e-16,
+        "constant_independent_value": 2.220446049250313e-16,
+        "increasing_independent_value": 3.3306690738754696e-16
+      },
+      "sparse_active_pairs": 112,
+      "sparse_terminal_pairs": 74,
+      "original_f64_dense_ledger": {
+        "forward_linear_macs": 9510912,
+        "backward_linear_macs": 0,
+        "forward_calls": 666,
+        "backward_calls": 0
+      },
+      "dense_boundary_summary": {
+        "calls": 0,
+        "entries": 0,
+        "genuine_boundary_entries": 0
+      },
+      "sparse_boundary_summary": {
+        "calls": 0,
+        "entries": 0,
+        "genuine_boundary_entries": 0
+      },
+      "softplus_boundary": {
+        "minimum_threshold_distance": 19.327725887298584,
+        "threshold_or_above": 0
+      },
+      "torch_numpy_branch_compare": {
+        "genuine_branch_crossings": 0,
+        "equivalent_rz_switch_crossings": 0
+      },
+      "full_torch_ledger": {
+        "forward_linear_macs": 10735104,
+        "backward_linear_macs": 112869504,
+        "forward_calls": 918,
+        "backward_calls": 12078
+      },
+      "reverse_passes": 99,
+      "numpy_fd_ledger": {
+        "latent_linear_macs": 91358208,
+        "terminal_head_linear_macs": 125485056,
+        "diagnostic_linear_macs": 0
+      },
+      "fd_boundary_summary": {
+        "genuine_branch_crossings": 0,
+        "equivalent_rz_switch_crossings": 0,
+        "minimum_abs_d": null,
+        "minimum_abs_logcdf_before_clamp": null
+      },
+      "arrays": {
+        "path": "full_generator_vjp_11_ordinary_initial_only.npz",
+        "bytes": 4471315,
+        "sha256": "90e229d017c8a3bb3daf335a3446a280e3c47d5cf402f6076c421f486465a2b7"
+      },
+      "profiles": [
+        {
+          "profile": "neutral",
+          "etas": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_value": 0.5955904666715951,
+          "mean_gradient_norm": 0.05707176831778542,
+          "request_gradient_norm_min": 0.09843410454361277,
+          "request_gradient_norm_max": 0.4632591215264329,
+          "adjoint_chain_error": 3.469446951953614e-18,
+          "prior_head_gradient_error": 2.6020852139652106e-18,
+          "unused_parameter_count": 624,
+          "max_request_fd_error": 1.8588101977773386e-10,
+          "max_mean_fd_error": 1.0410808716845854e-10,
+          "failed_directions": 0,
+          "exactly_zero_mean_tensors": [
+            "base.refine.0.weight",
+            "base.refine.0.bias",
+            "base.refine.1.weight",
+            "base.refine.1.bias",
+            "base.refine.2.weight",
+            "base.refine.2.bias",
+            "base.refine.3.weight",
+            "base.refine.3.bias",
+            "drive.2.weight",
+            "drive.2.bias",
+            "drive.3.weight",
+            "drive.3.bias",
+            "delta.2.weight",
+            "delta.2.bias",
+            "delta.3.weight",
+            "delta.3.bias"
+          ]
+        },
+        {
+          "profile": "constant",
+          "etas": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "mean_value": 0.5942375534168117,
+          "mean_gradient_norm": 0.0581034362649436,
+          "request_gradient_norm_min": 0.09655199190634059,
+          "request_gradient_norm_max": 0.46349729659157024,
+          "adjoint_chain_error": 3.469446951953614e-18,
+          "prior_head_gradient_error": 5.204170427930421e-18,
+          "unused_parameter_count": 624,
+          "max_request_fd_error": 1.6449407420492286e-10,
+          "max_mean_fd_error": 9.457342981661343e-11,
+          "failed_directions": 0,
+          "exactly_zero_mean_tensors": [
+            "base.refine.0.weight",
+            "base.refine.0.bias",
+            "base.refine.1.weight",
+            "base.refine.1.bias",
+            "base.refine.2.weight",
+            "base.refine.2.bias",
+            "base.refine.3.weight",
+            "base.refine.3.bias",
+            "drive.2.weight",
+            "drive.2.bias",
+            "drive.3.weight",
+            "drive.3.bias",
+            "delta.2.weight",
+            "delta.2.bias",
+            "delta.3.weight",
+            "delta.3.bias"
+          ]
+        },
+        {
+          "profile": "increasing",
+          "etas": [
+            2.0,
+            4.0,
+            8.0
+          ],
+          "mean_value": 0.59289905875,
+          "mean_gradient_norm": 0.057751025978336305,
+          "request_gradient_norm_min": 0.09668756533117238,
+          "request_gradient_norm_max": 0.4634663102612188,
+          "adjoint_chain_error": 3.469446951953614e-18,
+          "prior_head_gradient_error": 4.336808689942018e-18,
+          "unused_parameter_count": 624,
+          "max_request_fd_error": 1.4705039356327498e-10,
+          "max_mean_fd_error": 8.109404487202968e-11,
+          "failed_directions": 0,
+          "exactly_zero_mean_tensors": [
+            "base.refine.0.weight",
+            "base.refine.0.bias",
+            "base.refine.1.weight",
+            "base.refine.1.bias",
+            "base.refine.2.weight",
+            "base.refine.2.bias",
+            "base.refine.3.weight",
+            "base.refine.3.bias",
+            "drive.2.weight",
+            "drive.2.bias",
+            "drive.3.weight",
+            "drive.3.bias",
+            "delta.2.weight",
+            "delta.2.bias",
+            "delta.3.weight",
+            "delta.3.bias"
+          ]
+        }
+      ]
+    }
+  ]
+}
