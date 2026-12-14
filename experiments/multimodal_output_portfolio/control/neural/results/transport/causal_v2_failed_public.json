@@ -1,0 +1,29 @@
+{
+  "schema": "hepta-neural-cloud-failure-public-v1",
+  "request_id": "ndu-neural-portfolio-causal-20261213-v2",
+  "provider": "kaggle",
+  "provider_kernel_id": 152022153,
+  "requested_accelerator": "T4",
+  "provider_terminal_state": "ERROR",
+  "router_state": "COLLECTED",
+  "compute_succeeded": false,
+  "neural_complete": false,
+  "neural_runs": 0,
+  "failure": "RuntimeError: CUDA required but unavailable",
+  "elapsed_task_seconds": 0.015044441999975788,
+  "task_source_sha256": "3dd126ff60f7c09fc305081667a3afda51970f18ae490c99935729e4f64c05e7",
+  "base_source_sha256": "9ba7ff07db3a3666290b8911b6668cfae8aa93f387ed11ffc2ae860af7ec7804",
+  "wrapper_sha256": "fc47c11925ba36a25268a3f6eeb7c3fa71b48e613b148504acfba3d423b1d28d",
+  "input_manifest_sha256": "15d260fa76fb971c870d108584bb17a64766451ce2893aedbf564acae27677d4",
+  "input_files": 10,
+  "input_total_bytes": 1270024,
+  "input_remote_manifest_admitted": true,
+  "mount_attestation_collected": false,
+  "missing_expected_artifacts": [
+    "causal_artifacts.zip",
+    "hepta-input-attestation.json"
+  ],
+  "provider_log_sha256": "be65e2e992ee14012898cd65266313bdd2661f75a9cefe0c30436882a0e4fd06",
+  "no_cpu_fallback": true,
+  "science_interpretation": "Environment failure before training, not a numerical result. Provider T4 request alone does not prove CUDA execution."
+}
