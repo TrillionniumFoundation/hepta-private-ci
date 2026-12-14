@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-c",
+    "import sys; print('exception-out',flush=True); print('exception-before',file=sys.stderr,flush=True); raise RuntimeError('synthetic-exception-marker')"
+  ],
+  "automatic_retry": false,
+  "case_id": "exception_return",
+  "control_error": null,
+  "elapsed_seconds": 0.08575913100139587,
+  "expected_returncodes": [
+    0
+  ],
+  "partial_output": false,
+  "passed": false,
+  "returncode": 1,
+  "started_unix_ns": 1797238582484000681,
+  "stderr": {
+    "bytes": 132,
+    "path": "stderr.bin",
+    "sha256": "33c7058a57ad4efff7664ab3008c5a2df49a33ca6c06cf6edd31faa9233647b3"
+  },
+  "stdout": {
+    "bytes": 14,
+    "path": "stdout.bin",
+    "sha256": "2a7216357a0e9834f9c827f8062369aa57ba2f94e6a16e3a4c91c41a6890142e"
+  },
+  "terminal_observed": true,
+  "termination": null,
+  "timed_out": false,
+  "timeout_seconds": 10.0,
+  "validation": null
+}
