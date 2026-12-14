@@ -902,45 +902,7 @@ fn target_host_hnmf_validates_full_structural_ceiling() {
         values[rank.saturating_sub(1).min(values.len() - 1)]
     }
 
-    let cue = cue();
-    let candidates = (1..=512_u64)
-        .map(|number| candidate(number, FixedQ32::ONE.raw()))
-        .collect::<Vec<_>>();
-    let nodes = (1..=4096_u64)
-        .map(|number| {
-            node(
-                &format!("ceiling-node:{number:04}"),
-                EngramPopulationV1::SemanticConcept,
-                vec![support(((number - 1) % 512) + 1)],
-                FixedQ32::ZERO,
-            )
-        })
-        .collect::<Vec<_>>();
-    let mut synapses = Vec::with_capacity(32_768);
-    for source in 1..=4096_u64 {
-        for offset in 1..=8_u64 {
-            let target = ((source - 1 + offset) % 4096) + 1;
-            synapses.push(synapse(
-                &format!("ceiling-node:{source:04}"),
-                &format!("ceiling-node:{target:04}"),
-                SynapseRelationV1::Associative,
-                FixedQ32::from_raw(1_i64 << 20),
-            ));
-        }
-    }
-    assert_eq!(nodes.len(), MAX_ENGRAM_NODES);
-    assert_eq!(synapses.len(), MAX_ENGRAM_SYNAPSES);
-
-    let build_started = std::time::Instant::now();
-    let snapshot = EngramSnapshotV1::new(
-        cue.snapshot_key.vector_digest,
-        digest("qualification-full-structural-ceiling"),
-        nodes,
-        synapses,
-    )
-    .expect("full structural-ceiling snapshot");
-    let build_us = build_started.elapsed().as_micros();
-
+    let (cue, candidates, snapshot, build_us) = indexed::structural_ceiling_fixture();
     let validate_started = std::time::Instant::now();
     snapshot.validate().expect("structural ceiling validates");
     let validate_us = validate_started.elapsed().as_micros();
@@ -1179,3 +1141,9 @@ fn recomputed_engram_cannot_claim_zero_activity_or_wrong_path_semantics() {
         Err(EngramErrorV1::NonCanonical("engram_resources"))
     );
 }
+
+#[path = "engram_streamed_receipt_tests.rs"]
+mod streamed_receipt;
+
+#[path = "engram_indexed_tests.rs"]
+mod indexed;
