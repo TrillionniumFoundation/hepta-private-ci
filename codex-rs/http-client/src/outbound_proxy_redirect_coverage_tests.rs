@@ -212,7 +212,7 @@ fn spawn_failing_listener() -> (std::net::SocketAddr, std::thread::JoinHandle<()
             }
         };
         stream
-            .set_nonblocking(false)
+            .set_nonblocking(/*nonblocking*/ false)
             .expect("failing stream should become blocking");
         stream
             .set_read_timeout(Some(Duration::from_secs(2)))

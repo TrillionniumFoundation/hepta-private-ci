@@ -20,7 +20,11 @@ fn make_private(paths: &[&Path]) {
 #[test]
 fn local_file_runtime_runs_lifecycle_but_requires_external_power_witness() {
     let directory = tempfile::tempdir().expect("directory");
-    let root = directory.path();
+    let root = directory
+        .path()
+        .canonicalize()
+        .expect("canonical runtime root");
+    let root = root.as_path();
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
@@ -117,7 +121,11 @@ fn local_file_runtime_runs_lifecycle_but_requires_external_power_witness() {
 #[test]
 fn local_runtime_performs_real_file_lifecycle_and_requires_external_power_witness() {
     let directory = tempdir().expect("tempdir");
-    let root = directory.path();
+    let root = directory
+        .path()
+        .canonicalize()
+        .expect("canonical runtime root");
+    let root = root.as_path();
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
@@ -193,7 +201,11 @@ fn local_runtime_performs_real_file_lifecycle_and_requires_external_power_witnes
 #[test]
 fn local_runtime_refuses_to_label_restart_as_power_loss() {
     let directory = tempdir().expect("tempdir");
-    let root = directory.path();
+    let root = directory
+        .path()
+        .canonicalize()
+        .expect("canonical runtime root");
+    let root = root.as_path();
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
@@ -247,7 +259,11 @@ fn local_runtime_refuses_to_label_restart_as_power_loss() {
 #[test]
 fn local_runtime_reopens_after_process_restart_and_rolls_back_from_persisted_parent() {
     let directory = tempdir().expect("tempdir");
-    let root = directory.path();
+    let root = directory
+        .path()
+        .canonicalize()
+        .expect("canonical runtime root");
+    let root = root.as_path();
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
@@ -345,7 +361,11 @@ fn local_runtime_reopens_after_process_restart_and_rolls_back_from_persisted_par
 #[test]
 fn local_runtime_rejects_route_state_pair_tampering_on_reopen() {
     let directory = tempdir().expect("tempdir");
-    let root = directory.path();
+    let root = directory
+        .path()
+        .canonicalize()
+        .expect("canonical runtime root");
+    let root = root.as_path();
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
@@ -417,7 +437,11 @@ fn local_runtime_rejects_route_state_pair_tampering_on_reopen() {
 #[test]
 fn local_runtime_rejects_tampered_parent_snapshot_on_reopen() {
     let directory = tempdir().expect("tempdir");
-    let root = directory.path();
+    let root = directory
+        .path()
+        .canonicalize()
+        .expect("canonical runtime root");
+    let root = root.as_path();
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;

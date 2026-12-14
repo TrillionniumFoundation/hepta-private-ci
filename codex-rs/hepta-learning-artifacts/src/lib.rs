@@ -43,6 +43,7 @@ mod publication;
 mod registry;
 mod selection;
 mod sensor_core_registry;
+mod snapshot_directory;
 pub mod stable;
 mod storage;
 mod storage_hygiene;

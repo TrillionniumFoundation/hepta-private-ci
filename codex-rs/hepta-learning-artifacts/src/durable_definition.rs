@@ -252,7 +252,7 @@ fn sync_parent(path: &Path) -> std::io::Result<()> {
         .parent()
         .filter(|parent| !parent.as_os_str().is_empty())
         .unwrap_or_else(|| Path::new("."));
-    File::open(parent)?.sync_all()
+    crate::snapshot_directory::sync_directory(parent)
 }
 
 fn encode_snapshot(
