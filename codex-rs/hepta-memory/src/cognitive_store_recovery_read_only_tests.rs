@@ -130,6 +130,7 @@ async fn cold_recovery_rejects_revision_change_and_forgetting_rollback() {
     assert!(!root.exists());
 }
 
+#[cfg(unix)]
 #[tokio::test]
 async fn stable_inspection_metadata_cannot_authenticate_changed_content() {
     let temp = TempDir::new().expect("temp");
