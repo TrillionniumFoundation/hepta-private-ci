@@ -41,6 +41,13 @@ const CHILD_MODE_ENV: &str = "HEPTA_TEST_SUPERVISORD_CHILD";
 const CHILD_FLEET_ROOT_ENV: &str = "HEPTA_TEST_SUPERVISORD_FLEET_ROOT";
 const READY_TIMEOUT: Duration = Duration::from_secs(120);
 const DAEMON_TIMEOUT: Duration = Duration::from_secs(15);
+
+fn observe_supervisord_phase(started: Instant, phase: &'static str) {
+    eprintln!(
+        "SUPERVISORD_PHASE phase={phase} elapsed_us={}",
+        started.elapsed().as_micros()
+    );
+}
 const AGENT_IDS: [&str; 5] = [
     "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12",
     "019153a4-3088-7e03-a56a-9b1964f75dd3",
@@ -74,18 +81,23 @@ fn supervisord_child_entry() -> Result<()> {
 #[tokio::test(flavor = "multi_thread", worker_threads = 8)]
 async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_changes()
 -> Result<()> {
+    let scenario_started = Instant::now();
+    observe_supervisord_phase(scenario_started, "case-entered");
     let temp = tempfile::tempdir()?;
     let root = temp.path().canonicalize()?;
     let fleet_root = HeptaFleetRoot::parse(root.join("fleet"))?;
     let registry = FleetRegistry::initialize(fleet_root.clone())?;
+    observe_supervisord_phase(scenario_started, "registry-initialized");
     let agents = register_agents(&registry, &fleet_root, &root)?;
     assert_distinct_roots(&agents)?;
+    observe_supervisord_phase(scenario_started, "five-registered");
 
     let model = responses::start_mock_server().await;
     for agent in &agents {
         MockResponsesConfig::new(&model.uri()).write(agent.layout.home_root())?;
     }
 
+    observe_supervisord_phase(scenario_started, "mock-configs-written");
     let sources = root.join("release-sources");
     std::fs::create_dir(&sources)?;
     // The installed wrapper starts from an Agent workspace. Resolve Bazel's
@@ -97,18 +109,23 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
     let release_v2 = ReleaseId::parse("agentd-v2")?;
     registry.install_release(release_v1.clone(), &source_v1, Vec::new())?;
     registry.install_release(release_v2.clone(), &source_v2, Vec::new())?;
+    observe_supervisord_phase(scenario_started, "two-releases-installed");
     for agent in &agents {
         registry.allow_release(&agent.agent_id, &release_v1)?;
     }
     registry.allow_release(&agents[0].agent_id, &release_v2)?;
+    observe_supervisord_phase(scenario_started, "release-authorizations-ready");
 
     let log_path = root.join("supervisord-child.log");
     let mut process_guard = AgentProcessGuard::default();
     let mut daemon = DaemonChild::spawn(&fleet_root, &log_path)?;
+    observe_supervisord_phase(scenario_started, "daemon-spawn-return");
     let client = wait_for_daemon(&registry, &mut daemon, &log_path).await?;
+    observe_supervisord_phase(scenario_started, "daemon-ready");
     let first_supervisor_epoch = client.health().await?.supervisor_epoch;
 
     for agent in &agents[..2] {
+        observe_supervisord_phase(scenario_started, "initial-two-agent-start-begin");
         let before = client.snapshot(agent.agent_id.clone()).await?;
         let accepted = client
             .start(before.control_fence.clone(), release_v1.clone())
@@ -121,7 +138,9 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
                 );
             })?;
         assert_mutation_accepted(SupervisordMutation::Start, &before.control_fence, &accepted)?;
+        observe_supervisord_phase(scenario_started, "agent-start-return");
         wait_for_release(&client, agent, &release_v1, None, &mut process_guard).await?;
+        observe_supervisord_phase(scenario_started, "agent-ready");
     }
     let dual = client.roster(16).await?;
     ensure!(
@@ -162,6 +181,7 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
     )?;
 
     for agent in &agents[2..] {
+        observe_supervisord_phase(scenario_started, "remaining-three-agent-start-begin");
         let before = client.snapshot(agent.agent_id.clone()).await?;
         let accepted = client
             .start(before.control_fence.clone(), release_v1.clone())
@@ -174,7 +194,9 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
                 );
             })?;
         assert_mutation_accepted(SupervisordMutation::Start, &before.control_fence, &accepted)?;
+        observe_supervisord_phase(scenario_started, "agent-start-return");
         wait_for_release(&client, agent, &release_v1, None, &mut process_guard).await?;
+        observe_supervisord_phase(scenario_started, "agent-ready");
     }
     let five = client.roster(16).await?;
     ensure!(
@@ -190,6 +212,7 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
         )?;
     }
 
+    observe_supervisord_phase(scenario_started, "all-five-ready-and-fenced");
     let before_drain = client.snapshot(agents[4].agent_id.clone()).await?;
     let accepted = client.drain(before_drain.control_fence.clone()).await?;
     assert_mutation_accepted(
@@ -198,6 +221,7 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
         &accepted,
     )?;
     wait_for_stopped(&client, &agents[4], &mut process_guard).await?;
+    observe_supervisord_phase(scenario_started, "peer-drain-stopped");
     let stopped = client.snapshot(agents[4].agent_id.clone()).await?;
     let accepted = client.restart(stopped.control_fence.clone()).await?;
     assert_mutation_accepted(
@@ -206,6 +230,7 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
         &accepted,
     )?;
     wait_for_release(&client, &agents[4], &release_v1, None, &mut process_guard).await?;
+    observe_supervisord_phase(scenario_started, "drained-peer-restarted");
 
     let before_stop = client.snapshot(agents[3].agent_id.clone()).await?;
     let accepted = client.stop(before_stop.control_fence.clone()).await?;
@@ -215,6 +240,7 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
         &accepted,
     )?;
     wait_for_stopped(&client, &agents[3], &mut process_guard).await?;
+    observe_supervisord_phase(scenario_started, "peer-stop-completed");
     let stopped = client.snapshot(agents[3].agent_id.clone()).await?;
     let accepted = client.restart(stopped.control_fence.clone()).await?;
     assert_mutation_accepted(
@@ -223,11 +249,13 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
         &accepted,
     )?;
     wait_for_release(&client, &agents[3], &release_v1, None, &mut process_guard).await?;
+    observe_supervisord_phase(scenario_started, "stopped-peer-restarted");
 
     let mut peer_status_baseline =
         peer_baseline(&client, &agents[1..], "after peer stop/restart", &log_path).await?;
     let initial_a = client.snapshot(agents[0].agent_id.clone()).await?;
     let initial_a_pid = require_pid(&initial_a)?;
+    observe_supervisord_phase(scenario_started, "target-kill-begin");
 
     let accepted = client.kill(initial_a.control_fence.clone()).await?;
     assert_mutation_accepted(
@@ -236,6 +264,7 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
         &accepted,
     )?;
     wait_for_stopped(&client, &agents[0], &mut process_guard).await?;
+    observe_supervisord_phase(scenario_started, "target-kill-stopped");
     assert_peers_unchanged(&client, &agents[1..], &peer_status_baseline).await?;
 
     let stopped_a = client.snapshot(agents[0].agent_id.clone()).await?;
@@ -262,6 +291,10 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
     );
     assert_peers_unchanged(&client, &agents[1..], &peer_status_baseline).await?;
 
+    observe_supervisord_phase(
+        scenario_started,
+        "target-restarted-concurrent-restart-begin",
+    );
     let concurrent_fence = restarted_a.control_fence.clone();
     let (left, right) = tokio::join!(
         client.restart(concurrent_fence.clone()),
@@ -290,6 +323,7 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
         wait_for_release(&client, &agents[0], &release_v1, None, &mut process_guard).await?;
     assert_peers_unchanged(&client, &agents[1..], &peer_status_baseline).await?;
 
+    observe_supervisord_phase(scenario_started, "concurrent-restart-ready-upgrade-begin");
     let accepted = client
         .upgrade(restarted_a.control_fence.clone(), release_v2.clone())
         .await?;
@@ -312,13 +346,16 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
     );
     assert_peers_unchanged(&client, &agents[1..], &peer_status_baseline).await?;
 
+    observe_supervisord_phase(scenario_started, "upgrade-ready");
     let before_daemon_restart = snapshot_all(&client, &agents).await?;
     assert_agentd_endpoints(&agents, &before_daemon_restart).await?;
     daemon.kill()?;
+    observe_supervisord_phase(scenario_started, "old-daemon-killed");
     assert_agentd_endpoints(&agents, &before_daemon_restart).await?;
 
     let mut restarted_daemon = DaemonChild::spawn(&fleet_root, &log_path)?;
     let restarted_client = wait_for_daemon(&registry, &mut restarted_daemon, &log_path).await?;
+    observe_supervisord_phase(scenario_started, "new-daemon-ready");
     let restarted_supervisor_epoch = restarted_client.health().await?.supervisor_epoch;
     ensure!(
         restarted_supervisor_epoch != first_supervisor_epoch,
@@ -338,6 +375,7 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
         )
         .await?;
         assert_runtime_status(before, &adopted, "daemon restart replaced an agent")?;
+        observe_supervisord_phase(scenario_started, "agent-adopted");
         ensure!(
             adopted.control_fence.supervisor_epoch == restarted_supervisor_epoch,
             "adopted Agent did not receive the restarted daemon epoch"
@@ -352,6 +390,7 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
     )
     .await?;
 
+    observe_supervisord_phase(scenario_started, "all-adopted-rollback-begin");
     let before_rollback = restarted_client
         .snapshot(agents[0].agent_id.clone())
         .await?;
@@ -377,6 +416,7 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
     );
     assert_peers_unchanged(&restarted_client, &agents[1..], &peer_status_baseline).await?;
 
+    observe_supervisord_phase(scenario_started, "rollback-ready-final-stop-begin");
     for agent in &agents {
         let before = restarted_client.snapshot(agent.agent_id.clone()).await?;
         let accepted = restarted_client.kill(before.control_fence.clone()).await?;
@@ -386,6 +426,7 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
         wait_for_stopped(&restarted_client, agent, &mut process_guard).await?;
     }
     restarted_daemon.kill()?;
+    observe_supervisord_phase(scenario_started, "case-completed");
     Ok(())
 }
 

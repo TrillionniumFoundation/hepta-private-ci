@@ -68,6 +68,13 @@ const SIX_AGENT_IDS: [&str; 6] = [
 ];
 const RELEASE_WAIT: Duration = Duration::from_secs(90);
 
+fn observe_fleet_phase(started: Instant, phase: &'static str) {
+    eprintln!(
+        "FLEET_PHASE phase={phase} elapsed_us={}",
+        started.elapsed().as_micros()
+    );
+}
+
 // Each scenario starts a real fleet. Keep the two independent fixtures from
 // competing for the host's Unix socket buffers, while keeping all peers in
 // each fleet alive concurrently.
@@ -90,6 +97,7 @@ async fn five_real_agentd_processes_roll_one_agent_without_stopping_peers() -> R
         agents.push(fleet.register(agent_id, &format!("workspace-{index}"))?);
     }
     assert_distinct_agent_roots(&agents)?;
+    observe_fleet_phase(scenario_started, "registration-done");
 
     let model = responses::start_mock_server().await;
     for agent in &agents {
@@ -108,11 +116,13 @@ async fn five_real_agentd_processes_roll_one_agent_without_stopping_peers() -> R
     let failing = failing_wrapper(&release_root, "agentd-failing")?;
     std::fs::set_permissions(&release_root, std::fs::Permissions::from_mode(0o555))?;
     let _release_root_guard = ImmutableReleaseRoot(release_root.clone());
+    observe_fleet_phase(scenario_started, "immutable-wrappers-ready");
 
     // Install the immutable fixture launcher for every agent. Each launcher
     // starts the same real Agentd executable; this lifecycle test must not copy
     // and repeatedly hash a gigabyte debug binary once per isolated peer.
     for (index, agent) in agents.iter().enumerate() {
+        observe_fleet_phase(scenario_started, "release-install-begin");
         eprintln!("FLEET_STAGE install agent={index}");
         let initial = release(
             &fleet.registry,
@@ -120,8 +130,10 @@ async fn five_real_agentd_processes_roll_one_agent_without_stopping_peers() -> R
             &format!("initial-{index}"),
             &v1,
         )?;
+        observe_fleet_phase(scenario_started, "release-install-done");
         eprintln!("FLEET_STAGE start agent={index}");
         fleet.start_release(agent, initial)?;
+        observe_fleet_phase(scenario_started, "start-release-return");
         let (control, health) = fleet.wait_ready(agent, 1).await?;
         eprintln!("FLEET_STAGE ready agent={index}");
         eprintln!(
@@ -785,14 +797,18 @@ async fn raw_health_response(agent: &AgentFixture, generation: u64) -> Result<St
 }
 
 async fn create_peer_threads(fleet: &FleetHarness, peers: &[AgentFixture]) -> Result<Vec<String>> {
+    let peer_threads_started = Instant::now();
     let mut thread_ids = Vec::new();
     for peer in peers {
         let control = fleet.control_client(peer, 1)?;
         eprintln!("FLEET_THREAD ingress-request agent={}", peer.agent_id);
+        observe_fleet_phase(peer_threads_started, "peer-ingress-begin");
         let ingress = control.session_ingress().await?;
         eprintln!("FLEET_THREAD app-connect agent={}", peer.agent_id);
+        observe_fleet_phase(peer_threads_started, "peer-connect-begin");
         let client = connect_app_server(&ingress.socket_path, "hepta-five-agent-e2e", 64).await?;
         eprintln!("FLEET_THREAD start-request agent={}", peer.agent_id);
+        observe_fleet_phase(peer_threads_started, "peer-thread-start-begin");
         let response: ThreadStartResponse = client
             .request_typed(ClientRequest::ThreadStart {
                 request_id: RequestId::Integer(1),
@@ -804,10 +820,13 @@ async fn create_peer_threads(fleet: &FleetHarness, peers: &[AgentFixture]) -> Re
             })
             .await?;
         eprintln!("FLEET_THREAD start-response agent={}", peer.agent_id);
+        observe_fleet_phase(peer_threads_started, "peer-thread-start-return");
         thread_ids.push(response.thread.id);
         eprintln!("FLEET_THREAD client-shutdown agent={}", peer.agent_id);
+        observe_fleet_phase(peer_threads_started, "peer-client-shutdown-begin");
         client.shutdown().await?;
         eprintln!("FLEET_THREAD client-stopped agent={}", peer.agent_id);
+        observe_fleet_phase(peer_threads_started, "peer-client-shutdown-return");
     }
     Ok(thread_ids)
 }
