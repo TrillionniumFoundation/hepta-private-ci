@@ -139,6 +139,19 @@ def command_specs() -> list[dict[str, Any]]:
             "argv": ["cargo", "fmt", "--all", "--", "--check"],
         },
         {
+            "name": "native-test-helpers",
+            "cwd": CODEX_RS,
+            "argv": [
+                "cargo",
+                "build",
+                "--locked",
+                "-p",
+                "codex-cli",
+                "--bin",
+                "codex",
+            ],
+        },
+        {
             "name": "unit-tests",
             "cwd": CODEX_RS,
             "argv": [
