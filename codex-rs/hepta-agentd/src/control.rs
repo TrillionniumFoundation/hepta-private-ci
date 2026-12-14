@@ -397,12 +397,9 @@ mod tests {
         let root = temp.path().canonicalize()?;
         let state = control_owner_test_state(&root)?;
         let socket = root.join("control.sock");
-        let predecessor = AgentdControlServer::bind(
-            socket.clone(),
-            Arc::clone(&state),
-            CancellationToken::new(),
-        )
-        .await?;
+        let predecessor =
+            AgentdControlServer::bind(socket.clone(), Arc::clone(&state), CancellationToken::new())
+                .await?;
         let predecessor_identity = control_socket_identity(&socket)?;
         // This fixture owns the private directory and replaces its own rendezvous.
         std::fs::remove_file(&socket)?;
@@ -424,7 +421,6 @@ mod tests {
         ));
         Ok(())
     }
-
 
     #[tokio::test]
     async fn control_socket_identity_matches_the_bound_path_after_permission_setup()
