@@ -538,7 +538,7 @@ mod tests {
         let mut changed = binding.clone();
         changed.config.generation = Generation::new(/*value*/ 3).unwrap();
         assert!(parsed.matches(&changed).is_err());
-        let mut changed = binding.clone();
+        let mut changed = binding;
         changed.config.tokenizer_digest = digest(/*name*/ "different-tokenizer");
         assert!(parsed.matches(&changed).is_err());
     }
@@ -551,14 +551,14 @@ mod tests {
         let mut spaced = bytes.clone();
         spaced.push(/*value*/ b'\n');
         assert!(decode_descriptor(&spaced).is_err());
-        let mut wrong = descriptor.clone();
+        let mut wrong = descriptor;
         wrong.schema = "unknown-v1".to_owned();
         assert!(decode_descriptor(&serde_json::to_vec(&wrong).unwrap()).is_err());
         let mut unknown = bytes.clone();
         unknown.pop();
         unknown.extend_from_slice(/*other*/ br#","unexpected":true}"#);
         assert!(decode_descriptor(&unknown).is_err());
-        let mut duplicate = bytes.clone();
+        let mut duplicate = bytes;
         duplicate.pop();
         duplicate.extend_from_slice(/*other*/ br#","model_id":"different"}"#);
         assert!(decode_descriptor(&duplicate).is_err());

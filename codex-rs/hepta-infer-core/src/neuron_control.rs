@@ -79,7 +79,9 @@ impl DurableInferenceControl {
         {
             return Err(Error::CapacityExceeded);
         }
-        self.commit_neuron_event(Event::Admit { binding })
+        self.commit_neuron_event(Event::Admit {
+            binding: Box::new(binding),
+        })
     }
 
     /// Commit once before any external effect. The evidence is retained audit

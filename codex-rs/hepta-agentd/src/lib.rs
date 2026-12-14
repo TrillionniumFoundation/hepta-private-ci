@@ -69,6 +69,10 @@ mod native_memory_tick_owner;
 mod native_memory_types;
 mod neuron_runtime;
 mod neuron_selected_artifact;
+#[cfg(target_os = "linux")]
+mod notes_bootstrap;
+#[cfg(unix)]
+mod notes_channel;
 #[cfg(feature = "frozen-credit-preview")]
 mod objective_frozen_credit;
 mod objective_input_replay;
@@ -274,6 +278,8 @@ pub use evidence_frontier::evidence_recovery_frontier_signing_bytes;
 pub use evidence_host::kernel_evidence_claims;
 #[cfg(target_os = "linux")]
 pub use hos2_device::AgentdHos2Device;
+#[cfg(target_os = "linux")]
+pub use hos2_device::AgentdHos2Usage;
 pub use intelligence_ingress::AgentdIntelligenceInvocationProviderV1;
 pub use intelligence_ingress::AgentdIntelligenceInvocationV1;
 pub use intelligence_ingress::AgentdIntuitionProductInvocationV1;
@@ -339,6 +345,8 @@ pub use neuron_selected_artifact::NeuronCandidateModelArtifactErrorV1;
 pub use neuron_selected_artifact::NeuronCandidateModelArtifactV1;
 pub use neuron_selected_artifact::NeuronModelArtifactOwnerContextV1;
 pub use neuron_selected_artifact::NeuronSelectedModelDescriptorV1;
+#[cfg(unix)]
+pub use notes_channel::AgentdNotesChannel;
 pub use objective_input_replay::AgentdObjectiveReplayInputV1;
 pub use objective_input_replay::AgentdStoredObjectiveInputV1;
 pub use objective_input_replay::ObjectiveInputReplayErrorV1;

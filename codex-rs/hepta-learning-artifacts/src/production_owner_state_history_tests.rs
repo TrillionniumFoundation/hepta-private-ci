@@ -150,7 +150,7 @@ fn reopen_rejects_signed_history_gap_or_duplicate_head() {
     owner
         .commit(
             id("operation.chain.2"),
-            cell.clone(),
+            cell,
             generation,
             schema,
             first.state_digest,

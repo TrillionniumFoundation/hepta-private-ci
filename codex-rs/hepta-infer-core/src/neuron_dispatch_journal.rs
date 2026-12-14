@@ -151,7 +151,7 @@ impl NeuronFeatureRecordV1 {
 #[serde(deny_unknown_fields)]
 pub(super) enum Event {
     Admit {
-        binding: NeuronFeatureBindingV1,
+        binding: Box<NeuronFeatureBindingV1>,
     },
     Dispatch {
         request_id: String,
@@ -246,7 +246,7 @@ impl NeuronJournal {
                     return Err(Error::Conflict);
                 }
                 NeuronFeatureRecordV1 {
-                    binding: binding.clone(),
+                    binding: binding.as_ref().clone(),
                     revision: 1,
                     state: NeuronFeatureStateV1::Assigned,
                     dispatch: None,

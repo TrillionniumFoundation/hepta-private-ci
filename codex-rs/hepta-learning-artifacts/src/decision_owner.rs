@@ -455,7 +455,7 @@ impl DecisionCellOwnerV1 {
                 .iter()
                 .any(|(receipt, _)| receipt == &initial_state)
             {
-                return Err(ProductionOwnerError::StateNotFound(definition.cell_id.clone()).into());
+                return Err(ProductionOwnerError::StateNotFound(definition.cell_id).into());
             }
             return Ok(Self {
                 definition,
