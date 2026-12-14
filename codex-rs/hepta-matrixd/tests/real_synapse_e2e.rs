@@ -246,6 +246,7 @@ fn refresh_qualification_revocation_feeds(
 }
 
 struct QualificationFinalUseBroker {
+    root: PathBuf,
     socket: PathBuf,
     verifying_key: [u8; 32],
     issued: Arc<Mutex<Vec<QualificationGrantIssue>>>,
@@ -257,7 +258,7 @@ struct QualificationFinalUseBroker {
 impl QualificationFinalUseBroker {
     async fn start(runtime_root: &Path) -> Result<Self> {
         let root = runtime_root.join("matrix-final-use-broker");
-        std::fs::create_dir_all(&root)?;
+        std::fs::create_dir(&root)?;
         std::fs::set_permissions(&root, std::fs::Permissions::from_mode(0o700))?;
         let root = root.canonicalize()?;
         let socket = root.join("broker.sock");
@@ -301,6 +302,7 @@ impl QualificationFinalUseBroker {
             }
         });
         Ok(Self {
+            root,
             socket,
             verifying_key,
             issued,
@@ -375,6 +377,8 @@ impl QualificationFinalUseBroker {
         {
             return Err(error.into());
         }
+        std::fs::remove_dir(&self.root)
+            .context("failed to remove the final-use broker directory")?;
         Ok(())
     }
 }
@@ -6861,3 +6865,7 @@ fn now_ms() -> Result<u64> {
             .as_millis(),
     )?)
 }
+
+#[cfg(test)]
+#[path = "fixtures/real_synapse_broker_cleanup_tests.rs"]
+mod real_synapse_broker_cleanup_tests;
