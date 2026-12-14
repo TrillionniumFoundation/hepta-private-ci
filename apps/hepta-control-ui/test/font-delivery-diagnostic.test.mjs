@@ -39,14 +39,20 @@ test('requires EOF, exact manifest bytes/hash and nonaborted normal finalization
   r=>r.installed=false,r=>r.errors.push('probe failed'),r=>r.overflow++,
  ]){const result=good();change(result);assert.equal(validateDelivery(result,manifest),false);}
 });
-test('opt-in config cannot replace primary config or omit strict product cases',async()=>{
+test('diagnostic comparison stays separate from the pinned strict product profile',async()=>{
  const config=await readFile(new URL('../playwright.font-diagnostic.config.mjs',import.meta.url),'utf8');
  assert.match(config,/hashDiagnosticFile\(executablePath\)!==FIXED_BINARY_SHA/);
  assert.match(config,/\['baseline','fixed'\]/);assert.match(config,/\[false,true\]/);
  assert.match(config,/robrix-product-status\.spec\.mjs/);
  const primary=await readFile(new URL('../playwright.product.config.mjs',import.meta.url),'utf8');
- assert.doesNotMatch(primary,/DIAGNOSTIC|executablePath|continue-on-error/);
+ assert.doesNotMatch(primary,/DIAGNOSTIC|continue-on-error/);
+ assert.match(primary,/process\.env\.HEPTA_PRODUCT_BROWSER/);
+ assert.match(primary,/hashDiagnosticFile\(executablePath\)!==FIXED_BINARY_SHA/);
+ assert.match(primary,/productBrowserQualification:true,expectedBrowser:FIXED_BROWSER_VERSION/);
+ assert.match(primary,/robrix-font-transport\.spec\.mjs/);
+ assert.match(config,/delete comparisonUse\.launchOptions/);
  const spec=await readFile(new URL('../e2e/robrix-product-status.spec.mjs',import.meta.url),'utf8');
+ assert.match(spec,/recordProductBrowser\(browser,testInfo\)/);
  assert.match(spec,/expect\(faults\)\.toEqual\(\[\]\)/);
  assert.match(spec,/expect\(requests\)\.toEqual\(\[\]\)/);
  assert.match(spec,/for\(const width of \[1280,640\]\)for\(const scenario of \['timeout','navigation','background'\]\)/);

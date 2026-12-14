@@ -1,7 +1,7 @@
 // Real Rust UI + real gateway NotAttached path. This does not create a production host.
 import {test,expect} from '@playwright/test';
 import {observeFontDelivery} from '../tools/font-delivery-diagnostic.mjs';
-import {recordDiagnosticBrowser} from '../tools/font-diagnostic-browser-identity.mjs';
+import {recordProductBrowser} from '../tools/font-diagnostic-browser-identity.mjs';
 import {readFile,writeFile} from 'node:fs/promises';
 import {robrixSourceIdentity} from '../tools/robrix-source-identity.mjs';
 import {createHash} from 'node:crypto';
@@ -10,7 +10,7 @@ import {auditProductConsole} from '../tools/product-console-audit.mjs';
 import {execFileSync} from 'node:child_process';
 import {readScreenshotText,screenshotConversationTabs,screenshotWordCenter} from '../tools/verify-robrix-pixels.mjs';
 for(const width of [1280,640])for(const scenario of ['timeout','navigation','background'])test(`actual missing-owner status ${width} ${scenario}`,async({page,baseURL,browser},testInfo)=>{
- await recordDiagnosticBrowser(browser,testInfo);
+ const browserIdentity=await recordProductBrowser(browser,testInfo);
  let sdkDelivery;
  const sourceSha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
  expect(execFileSync('git',['status','--porcelain','--untracked-files=normal'],{encoding:'utf8'}).trim()).toBe('');
@@ -22,15 +22,16 @@ for(const width of [1280,640])for(const scenario of ['timeout','navigation','bac
  expect(gateway.sourceCommit).toBe(sourceSha);
  expect(gateway.sourceTree).toBe(execFileSync('git',['rev-parse','HEAD^{tree}'],{encoding:'utf8'}).trim());
  expect(hash(await readFile(binary))).toBe(gateway.binarySha256);
- const binding={sourceSha,sourceTree:gateway.sourceTree,uiSourceIdentity:manifest.sourceIdentity.sha256,uiManifestSha256:hash(manifestBytes),gateway,...(testInfo.project.metadata.diagnosticOnly?{diagnosticOnly:true,project:testInfo.project.name}:{})};
+ const binding={sourceSha,sourceTree:gateway.sourceTree,uiSourceIdentity:manifest.sourceIdentity.sha256,uiManifestSha256:hash(manifestBytes),gateway,browserIdentity,...(testInfo.project.metadata.diagnosticOnly?{diagnosticOnly:true,project:testInfo.project.name}:{})};
  await writeFile(testInfo.outputPath('binding.json'),JSON.stringify(binding,null,2)+'\n');
  await writeFile(testInfo.outputPath('ui-build-manifest.json'),manifestBytes);
  const faults=[],responses=[],requests=[],errors=[],faultCases=[],networkFailures=[],finishedResponses=[];const pendingFonts=new Set();
  // Diagnostic observers only: do not consume bodies, cancel requests, alter cache,
  // replace SDK APIs, or waive any existing font/console/lifecycle assertion.
  const diagnosticStart=performance.now(),fontRequests=[],fontEvents=[],fontResponseFinished=[],consoleEvents=[],cdpFontEvents=[],diagnosticWaits=[];
+ const apiNetworkEvents=[],apiWaits=[];
  let diagnosticComplete=false,diagnosticFailed=false;
- const diagnosticOverflow={fontRequests:0,fontEvents:0,consoleEvents:0,cdpFontEvents:0};
+ const diagnosticOverflow={fontRequests:0,fontEvents:0,consoleEvents:0,cdpFontEvents:0,apiNetworkEvents:0,apiWaits:0};
  const diagnosticMs=()=>Math.round((performance.now()-diagnosticStart)*1000)/1000;
  const appendDiagnostic=(name,values,value)=>{if(diagnosticComplete)return;if(values.length<512)values.push(value);else diagnosticOverflow[name]++;};
  const diagnosticPath=value=>{try{return new URL(value,baseURL).pathname.slice(0,512);}catch{return 'unavailable';}};
@@ -45,7 +46,7 @@ for(const width of [1280,640])for(const scenario of ['timeout','navigation','bac
    return settled;
   }finally{clearTimeout(timer);}
  }
- const fontRequestIds=new Map(),cdpFontIds=new Set();let cdp=null,browserLifecycle=null;
+ const fontRequestIds=new Map(),cdpFontIds=new Set(),cdpApiIds=new Map();let cdp=null,browserLifecycle=null;
  function fontRecord(request){
   if(!fontRequestIds.has(request)){
    if(diagnosticComplete||fontRequestIds.size>=512){diagnosticOverflow.fontRequests++;return null;}
@@ -63,11 +64,19 @@ for(const width of [1280,640])for(const scenario of ['timeout','navigation','bac
   appendDiagnostic('fontEvents',fontEvents,{id,event,phase,ms:diagnosticMs(),...details});
  }
  function cdpFontEvent(event,details){appendDiagnostic('cdpFontEvents',cdpFontEvents,{event,phase,ms:diagnosticMs(),...details});}
+ function cdpApiEvent(event,details){appendDiagnostic('apiNetworkEvents',apiNetworkEvents,{event,phase,ms:diagnosticMs(),...cdpApiIds.get(details.requestId),...details});}
+ function apiWait(name,state){appendDiagnostic('apiWaits',apiWaits,{name,state,phase,ms:diagnosticMs()});}
  async function observeFontInitiators(){
   // The product config is Chromium-only. CDP is passive observation here: no
   // Fetch domain, request interception, cache overrides or response body reads.
   cdp=await page.context().newCDPSession(page);
   cdp.on('Network.requestWillBeSent',event=>{
+   if(!diagnosticComplete&&(event.request.url===ownerUrl||event.request.url===runtimeUrl)){
+    if(cdpApiIds.has(event.requestId)||cdpApiIds.size<128){
+     cdpApiIds.set(event.requestId,{path:diagnosticPath(event.request.url),phase});
+     cdpApiEvent('requestWillBeSent',{requestId:event.requestId,path:diagnosticPath(event.request.url),method:event.request.method,type:event.type,timestamp:event.timestamp});
+    }else diagnosticOverflow.apiNetworkEvents++;
+   }
    if(!/\.(?:ttf|otf)(?:[?#]|$)/i.test(event.request.url))return;
    if(diagnosticComplete)return;
    if(!cdpFontIds.has(event.requestId)&&cdpFontIds.size>=512){diagnosticOverflow.cdpFontEvents++;return;}
@@ -76,12 +85,24 @@ for(const width of [1280,640])for(const scenario of ['timeout','navigation','bac
    cdpFontEvent('requestWillBeSent',{requestId:event.requestId,path:diagnosticPath(event.request.url),method:event.request.method,type:event.type,loaderId:event.loaderId,frameId:event.frameId,documentPath:diagnosticPath(event.documentURL),timestamp:event.timestamp,initiator:{type:initiator.type,path:initiator.url?diagnosticPath(initiator.url):null,lineNumber:initiator.lineNumber,columnNumber:initiator.columnNumber,callFrames:initiator.stack?.callFrames?.slice(0,12).map(diagnosticFrame),parentCallFrames:initiator.stack?.parent?.callFrames?.slice(0,12).map(diagnosticFrame)}});
   });
   cdp.on('Network.responseReceived',event=>{
+   if(cdpApiIds.has(event.requestId)){
+    const response=event.response;
+    const header=name=>String(Object.entries(response.headers).find(([key])=>key.toLowerCase()===name)?.[1]??'').slice(0,256);
+    cdpApiEvent('responseReceived',{requestId:event.requestId,path:diagnosticPath(response.url),timestamp:event.timestamp,status:response.status,protocol:response.protocol,mimeType:response.mimeType,fromDiskCache:response.fromDiskCache,fromServiceWorker:response.fromServiceWorker,headers:{contentLength:header('content-length'),transferEncoding:header('transfer-encoding'),contentEncoding:header('content-encoding'),cacheControl:header('cache-control')}});
+   }
    if(!cdpFontIds.has(event.requestId))return;
    const response=event.response;
    cdpFontEvent('responseReceived',{requestId:event.requestId,timestamp:event.timestamp,type:event.type,path:diagnosticPath(response.url),status:response.status,mimeType:response.mimeType,protocol:response.protocol,fromDiskCache:response.fromDiskCache,fromServiceWorker:response.fromServiceWorker,encodedDataLength:response.encodedDataLength,timing:response.timing});
   });
-  cdp.on('Network.loadingFinished',event=>{if(cdpFontIds.has(event.requestId))cdpFontEvent('loadingFinished',{requestId:event.requestId,timestamp:event.timestamp,encodedDataLength:event.encodedDataLength});});
-  cdp.on('Network.loadingFailed',event=>{if(cdpFontIds.has(event.requestId))cdpFontEvent('loadingFailed',{requestId:event.requestId,timestamp:event.timestamp,type:event.type,errorText:diagnosticError(event.errorText),canceled:event.canceled,blockedReason:event.blockedReason,corsError:event.corsErrorStatus?.corsError});});
+  cdp.on('Network.dataReceived',event=>{if(cdpApiIds.has(event.requestId))cdpApiEvent('dataReceived',{requestId:event.requestId,timestamp:event.timestamp,dataLength:event.dataLength,encodedDataLength:event.encodedDataLength});});
+  cdp.on('Network.loadingFinished',event=>{
+   if(cdpApiIds.has(event.requestId))cdpApiEvent('loadingFinished',{requestId:event.requestId,timestamp:event.timestamp,encodedDataLength:event.encodedDataLength});
+   if(cdpFontIds.has(event.requestId))cdpFontEvent('loadingFinished',{requestId:event.requestId,timestamp:event.timestamp,encodedDataLength:event.encodedDataLength});
+  });
+  cdp.on('Network.loadingFailed',event=>{
+   if(cdpApiIds.has(event.requestId))cdpApiEvent('loadingFailed',{requestId:event.requestId,timestamp:event.timestamp,type:event.type,errorText:diagnosticError(event.errorText),canceled:event.canceled,blockedReason:event.blockedReason});
+   if(cdpFontIds.has(event.requestId))cdpFontEvent('loadingFailed',{requestId:event.requestId,timestamp:event.timestamp,type:event.type,errorText:diagnosticError(event.errorText),canceled:event.canceled,blockedReason:event.blockedReason,corsError:event.corsErrorStatus?.corsError});
+  });
   await cdp.send('Network.enable');
   await page.addInitScript(()=>{
    window.__heptaProductLifecycle=[];window.__heptaProductLifecycleOverflow=0;
@@ -99,7 +120,7 @@ for(const width of [1280,640])for(const scenario of ['timeout','navigation','bac
   if(!requestRecords.has(request)){const record={id:++nextRequestId,url:request.url(),method:request.method(),phase};requestRecords.set(request,record);requests.push(record);}
   return requestRecords.get(request);
  }
- function rawAudit(){return {binding,scenario,errors,requests,responses,failures:networkFailures,cancellations,proofs,sdkUrl,runtimeUrl,ownerUrl,faults,fontDiagnostics:{fontRequests,fontEvents,cdpFontEvents,consoleEvents,browserLifecycle,diagnosticOverflow,diagnosticWaits}};}
+ function rawAudit(){return {binding,scenario,errors,requests,responses,failures:networkFailures,cancellations,proofs,sdkUrl,runtimeUrl,ownerUrl,faults,apiDiagnostics:{network:apiNetworkEvents,waits:apiWaits},fontDiagnostics:{fontRequests,fontEvents,cdpFontEvents,consoleEvents,browserLifecycle,diagnosticOverflow,diagnosticWaits}};}
  async function audit(name){
   await Promise.all(finishedResponses);
   await settleFontObservations(name);
@@ -207,7 +228,8 @@ for(const width of [1280,640])for(const scenario of ['timeout','navigation','bac
   const timeoutReply=await timeoutLegacy;expect(timeoutReply.status()).toBe(503);
   // Release the held real owner response only after timeout and single-flight
   // are confirmed, before requiring the runtime response to finish.
-  await held.finish();
+  apiWait('held-owner.finish','start');await held.finish();apiWait('held-owner.finish','done');
+  apiWait('timeout-runtime.finished','start');
   let runtimeCompletionTimer;
   try{
    const finished=await Promise.race([
@@ -216,7 +238,7 @@ for(const width of [1280,640])for(const scenario of ['timeout','navigation','bac
    ]);
    expect(finished).toBeNull();
   }finally{clearTimeout(runtimeCompletionTimer);}
-  await timeoutSdk503;
+  apiWait('timeout-runtime.finished','done');await timeoutSdk503;
   expectedState='timedOut';
  }else if(scenario==='navigation'){
   const currentTabs=await screenshotConversationTabs((await observedText('reading')).path,page.viewportSize(),{recordOcr:true});
@@ -230,7 +252,7 @@ for(const width of [1280,640])for(const scenario of ['timeout','navigation','bac
   await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true})));
   expectedState='noObservation';
  }
- if(scenario!=='timeout')await held.finish();
+ if(scenario!=='timeout'){apiWait('held-owner.finish','start');await held.finish();apiWait('held-owner.finish','done');}
  expect(ownerCount()).toBe(beforeCancellation+1);
  const late=await observedText('late-after-'+scenario,expectedState);expect(late.passed).toBe(true);
  await expect.poll(()=>networkFailures.filter(f=>f.id===held.requestId).length).toBe(1);
