@@ -337,6 +337,8 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
             RUNNER_OS="Linux",
             BAZEL_NATIVE_DISK_CACHE="restored native cache",
             BAZEL_PROBE_FAIL="1",
+            # RUNNER_OS is simulated; preserve labels in the actual Git Bash host.
+            MSYS2_ARG_CONV_EXCL="//",
         )
         result, calls = self.run_wrapper("--", "test", "--", "//fake:target")
         self.assertEqual(result.returncode, 37, result.stdout + result.stderr)
