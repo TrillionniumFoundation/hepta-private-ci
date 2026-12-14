@@ -256,6 +256,72 @@ $$
 
 若可用收益和相关性随状态变化，最优组合还依赖 continuation value 与状态对冲项。即使仍是真实金融式模型，简单瞬时均值–方差排名也不等于一般动态最优策略。这里可以借用随机控制，不需要虚构可交易输出、风险中性定价或无套利复制。
 
+### 4.1.1 偏好对冲与递归风险项：一个可精确复核的桥接特例
+
+这里仍假定真正的正财富与可交易持仓，不将输出或计算预算改名为财富。令 alpha=mu-r1，W 表示财富，共同 Brownian 驱动记作 \(\mathcal B\)，并取
+
+$$
+dW=W(r+\pi^\top\alpha)\,dt+W\pi^\top\sigma\,d\mathcal B,\qquad
+dP=b_P\,dt+A\,d\mathcal B.
+$$
+
+本小节的 b_P、A、sigma 不依赖 pi，Sigma=sigma sigma^T 严格正定。P 可以是内生演化的偏好状态；若其系数进一步受 pi 控制，下面的简式必须增加那些控制导数。对于给定的光滑标量价值函数 V(t,W,P)，
+
+$$
+Z=WV_W\sigma^\top\pi+A^\top\nabla_PV.
+$$
+
+Hamiltonian 中与 pi 有关的项为
+
+$$
+\mathcal H(\pi)
+=WV_W\pi^\top\alpha
++\tfrac12W^2V_{WW}\pi^\top\Sigma\pi
++W\pi^\top\sigma A^\top\nabla_PV_W
++f(t,W,P,\pi,V,Z).
+$$
+
+因此无约束内点的一阶条件是
+
+$$
+0=WV_W\alpha+W^2V_{WW}\Sigma\pi
++W\sigma A^\top\nabla_PV_W
++f_\pi+WV_W\sigma f_Z,
+$$
+
+其中 f_pi 是保持 Z 不变的偏导；最后一项来自 Z 对持仓的依赖。不能只把 CRRA 的 gamma 换成一个预测标量，就删掉偏好对冲与递归 driver 项。
+
+进一步限定
+
+$$
+f=r_0(t,W,P)-\delta V-\frac{\eta}{2}\lVert Z\rVert^2,\qquad \eta\ge0,
+$$
+
+r0 对 pi、Z 无额外依赖。若有效曲率 V_WW-eta*V_W^2<0，则 Hamiltonian Hessian 为 W^2*(V_WW-eta*V_W^2)*Sigma，严格负定，给定 V 后的唯一无约束最大点是
+
+$$
+\pi^*
+=-\frac{\Sigma^{-1}
+\left[
+V_W\alpha+
+\sigma A^\top\left(\nabla_PV_W-\eta V_W\nabla_PV\right)
+\right]}
+{W\left(V_{WW}-\eta V_W^2\right)}.
+$$
+
+这是依赖未知 V 及其导数的隐式控制公式；尚未求解 V、检验全局 admissibility 或完成原随机控制问题。若有 portfolio 约束，需要 KKT 或相应 Sigma 度量投影，逐坐标截断一般不正确。
+
+精确有理数 witness 取 W=2、V_W=3、V_WW=-4、V_P=2、V_WP=1/4、alpha=sigma=A=1、eta=1/2。此时
+
+$$
+\mathcal H(\pi)=-17\pi^2+\frac12\pi-1+\text{其他与 pi 无关的项},
+\qquad \pi^*=\frac1{68}.
+$$
+
+严格凹性与恒等式 H(pi)-H(1/68)=-17*(pi-1/68)^2 给出该 Hamiltonian 的全局证书。仅去掉递归风险项时最大点为 13/32；再去掉偏好对冲项才得到 3/8。这三个数比较的是不同 driver/状态假设下、给定同一个局部 value jet 的 Hamiltonian，不是三个已解控制问题的性能。
+
+[verify_portfolio_semantics.py](verify_portfolio_semantics.py) 的第九项使用 Fraction 检验上述系数、零梯度、严格曲率及平方差恒等式；结果另存 [semantics_v3.json](results/semantics_v3.json)，保留早期八项收据。该推导解释 NDU 与 Merton 的结构联系，不扩大生成系统可交易性或全局最优性的主张。
+
 ### 4.2 本目录精确求解器的完整问题域
 
 [portfolio_qp.py](portfolio_qp.py) 使用 Fraction，求解
@@ -507,12 +573,14 @@ HIA 的扩展目标可以包括已定义的 bounded kernel：状态推进、Firs
 verify_portfolio_semantics.py 仅使用 Python 标准库，以 Fraction 精确代数与有限枚举核验：
 
 - Merton 常系数 CRRA 特例的一阶条件和严格凹性证书；
+- 给定 value jet 时，偏好对冲与递归风险改变 Hamiltonian 最大点的精确证书；
 - 增量混合与计算时间分配的不同方差；
 - 分支 greedy “满 cap 失败则全拒绝”的严格次优输入；
 - 正定但不对角占优的 covariance；
 - 期望预算与硬预算的差异；
 - 中途信息反馈的价值；
-- encoder 信息混叠下界。
+- encoder 信息混叠下界；
+- 先对隐藏真值取未来最大再回归所产生的特权前瞻偏差。
 
 脚本没有执行 Rust binary，也没有训练神经网络。其结果可以关闭这些**模型与代数**问题，不能关闭真实多模态训练、HIA 运行时接入或规模扩展问题。
 

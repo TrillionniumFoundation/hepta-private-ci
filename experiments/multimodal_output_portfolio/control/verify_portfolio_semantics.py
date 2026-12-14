@@ -8,6 +8,7 @@ Run with --output PATH to save a machine-readable receipt.
 
 import argparse
 from fractions import Fraction as F
+from hashlib import sha256
 import json
 from pathlib import Path
 
@@ -65,6 +66,68 @@ def merton_special_case() -> dict:
         "gradient": [scalar(x) for x in gradient],
         "objective": scalar(objective(optimum)),
         "certificate": "F(w)-F(w*) = -gamma/2 (w-w*)^T Sigma (w-w*)",
+        "general_generative_optimality_claim": False,
+    }
+
+
+def recursive_merton_hamiltonian() -> dict:
+    # This is a given local value-function jet, not a computed HJB solution.
+    wealth, value_w, value_ww = F(2), F(3), F(-4)
+    value_p, value_wp = F(2), F(1, 4)
+    excess, sigma, preference_sigma, eta = F(1), F(1), F(1), F(1, 2)
+    z_slope = wealth * value_w * sigma
+    z_intercept = preference_sigma * value_p
+    linear = (
+        wealth * value_w * excess
+        + wealth * sigma * preference_sigma * value_wp
+        - eta * z_slope * z_intercept
+    )
+    quadratic = (
+        wealth**2 * value_ww * sigma**2 / 2
+        - eta * z_slope**2 / 2
+    )
+    constant = -eta * z_intercept**2 / 2
+    optimum = -linear / (2 * quadratic)
+    assert (linear, quadratic, constant) == (F(1, 2), F(-17), F(-1))
+    assert quadratic < 0 and optimum == F(1, 68)
+    assert linear + 2 * quadratic * optimum == 0
+
+    def objective(weight: F) -> F:
+        return quadratic * weight**2 + linear * weight + constant
+
+    no_recursive_risk = -(value_w * excess + sigma * preference_sigma * value_wp) / (
+        wealth * value_ww * sigma**2
+    )
+    no_preference_or_recursive_risk = -value_w * excess / (
+        wealth * value_ww * sigma**2
+    )
+    assert no_recursive_risk == F(13, 32)
+    assert no_preference_or_recursive_risk == F(3, 8)
+    for probe in (F(-1), F(0), F(1), no_recursive_risk, no_preference_or_recursive_risk):
+        # Strict negative curvature supplies globality for this Hamiltonian.
+        # These probes check the arithmetic of the complete-square identity.
+        difference = objective(probe) - objective(optimum)
+        assert difference == quadratic * (probe - optimum) ** 2
+        assert difference < 0
+    return {
+        "scope": "unconstrained local financial Hamiltonian at a supplied smooth-value jet; not an HJB solution",
+        "recursive_driver_control_term": "-eta * |Z|^2 / 2",
+        "wealth": scalar(wealth),
+        "value_derivatives": {
+            "V_W": scalar(value_w), "V_WW": scalar(value_ww),
+            "V_P": scalar(value_p), "V_WP": scalar(value_wp),
+        },
+        "excess_return": scalar(excess),
+        "wealth_sigma": scalar(sigma),
+        "preference_sigma": scalar(preference_sigma),
+        "eta": scalar(eta),
+        "quadratic_coefficient": scalar(quadratic),
+        "linear_coefficient": scalar(linear),
+        "constant_from_recursive_risk": scalar(constant),
+        "unique_hamiltonian_maximizer": scalar(optimum),
+        "maximizer_after_removing_recursive_risk": scalar(no_recursive_risk),
+        "maximizer_after_also_removing_preference_hedge": scalar(no_preference_or_recursive_risk),
+        "certificate": "H(pi)-H(pi*) = -17 * (pi-pi*)^2",
         "general_generative_optimality_claim": False,
     }
 
@@ -228,11 +291,13 @@ def main() -> None:
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     report = {
-        "schema": "hepta.ndu.output-portfolio.mathematical-witnesses.v2",
+        "schema": "hepta.ndu.output-portfolio.mathematical-witnesses.v3",
+        "source_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
         "evidence_type": "exact rational algebra and finite-model enumeration",
         "stochastic_neural_training": False,
         "checks": {
             "merton_special_case": merton_special_case(),
+            "recursive_merton_hamiltonian": recursive_merton_hamiltonian(),
             "allocation_clock_counterexample": allocation_clock_counterexample(),
             "full_cap_rejection_counterexample": full_cap_rejection_counterexample(),
             "covariance_admission_counterexample": covariance_admission_counterexample(),
