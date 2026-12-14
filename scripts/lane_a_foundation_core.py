@@ -143,7 +143,9 @@ def validate_operations_capability_map(value: dict[str, Any]) -> dict[str, Any]:
             or row.get("productionCaller") is not None
             or row.get("receiptStatus") != "native_workflow_required"
         ):
-            raise VerificationError("standalone operations capability state/caller mismatch")
+            raise VerificationError(
+                "standalone operations capability state/caller mismatch"
+            )
     return {row["capabilityId"]: row for row in entries}
 
 
@@ -166,7 +168,10 @@ def validate_capability_map(
     ]
     by_module = {row["module"]: row for row in matrix["modules"]}
     standalone = validate_operations_capability_map(
-        read_json(root / "docs/lane-a-foundation/kernel.operations/CAPABILITY_EVIDENCE_V2.json")
+        read_json(
+            root
+            / "docs/lane-a-foundation/kernel.operations/CAPABILITY_EVIDENCE_V2.json"
+        )
     )
     observed: list[tuple[str, str]] = []
     ids: set[str] = set()
