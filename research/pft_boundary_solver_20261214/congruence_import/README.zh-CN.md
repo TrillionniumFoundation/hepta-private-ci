@@ -27,7 +27,11 @@ CGC^\mathsf T=Q^2\operatorname{diag}(4,0).
 - [四个新增 native 测试](../../../codex-rs/hepta-neuron/src/head_congruence_moments_tests.rs)：非 SDD 奇异/正定案例与行见证及闭式解比较、无效变换与不定矩阵拒绝、最大 profile 的取消和正常拒绝、原目标与精确参数预算。
 - [完整理论](theory/THEORY.zh-CN.md)和[独立静态审阅](independent_static_review/REVIEW.zh-CN.md)已经完成；[预先确定的执行范围](theory/PROTOCOL.zh-CN.md)区分四个 native 测试和未执行的独立算术工作例。
 
-本文件对应执行前源检查点，native 首次编译和测试仍待实际运行。NATIVE_SOURCE_MANIFEST.json 固定待执行源；后续实际输出应另存，不改写这一冻结记录。没有因源码存在就计入通过数。
+执行前源检查点 `a06881fde377c0fd875db6b84f28ab9e2830dd12` 已在 ROG 的隔离 checkout 实际运行 `just test -p codex-hepta-neuron`，原日志为 **338 tests run: 338 passed, 0 skipped**，包含四个新测试的实际 PASS。原始归档的 23 个成员按长度、SHA 与执行前 Git blob 全部核对，独立证据读回另完成 105 项比较；这些读取比较不是新增测试数。
+
+随后实际 `just fix -p codex-hepta-neuron` 和 scoped `just fmt` 均退出 0，之后没有重测。审阅并合入的补丁只改变测试排版、等价 closure block 与 lib 导出排序；生产 congruence 模块与 ridge 模块前后逐字节相同。原始 `NATIVE_SOURCE_MANIFEST.json` 仍固定实际测试前源码；前后源码、补丁和执行阶段身份另存于[完整原生记录](../validation/native_congruence/README.zh-CN.md)，并附[独立实际审阅](independent_actual_review/ACTUAL_NATIVE_REVIEW.zh-CN.md)与[root 原件读回](../validation/native_congruence/ROOT_ARTIFACT_READBACK.json)。没有重写冻结身份或把排版后文件冒称为实际测试前字节。
+
+测试外层命令用时 13.829074 秒，nextest 自身总结为 6.795 秒；fix 为 8.408998 秒、fmt 为 0.158958 秒。这些属于 crate 验证时间，不能作为模型训练或网络效率测量。
 
 ## 明确的适用范围
 

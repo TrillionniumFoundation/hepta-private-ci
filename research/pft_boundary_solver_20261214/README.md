@@ -11,6 +11,7 @@ Start with the [Chinese research report](REPORT.zh-CN.md). It records repository
 - [Rust execution evidence](validation/rust/README.zh-CN.md) and [box execution evidence](validation/box/VALIDATION.json), obtained through HeptaRuntime on ROG Linux.
 - [Actual peer-to-native conformance](peer_native_compile/PROTOCOL.zh-CN.md): the real peer moments, a separately reconstructed synthetic row witness, the existing Rust solver and actual head consumer. [Original native output](validation/native_peer/attempt2/extracted/conformance-results/results.json).
 - [Statistics-only native ingress](stats_only_import/API.zh-CN.md): a separate checked symmetric diagonally dominant quadratic type, exact shard merging and the shared ridge compiler. [Proof](stats_only_import/theory/THEORY.zh-CN.md), [actual native execution](validation/native_sdd/VALIDATION.json) and [independent 36-check readback](stats_only_import/independent_native_readback/REVIEW.zh-CN.md).
+- [Bounded integer congruence ingress](congruence_import/README.zh-CN.md): accepts additional singular or positive non-SDD Gram matrices using an exact change-of-basis PSD check, while solving the unchanged original objective. Actual ROG source `a06881f` passed all 338 crate tests; [original execution](validation/native_congruence/README.zh-CN.md) and [independent actual readback](congruence_import/independent_actual_review/ACTUAL_NATIVE_REVIEW.zh-CN.md) retain pre/post-format source identities.
 
 ## Mathematical and cloud evidence
 

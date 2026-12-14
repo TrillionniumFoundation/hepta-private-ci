@@ -1,8 +1,8 @@
 {
   "schema": "hepta.pft-boundary.execution-summary.v1",
-  "snapshot_time_utc": "2026-12-14T17:18:51.473138+00:00",
+  "snapshot_time_utc": "2026-12-14T17:58:09.472820+00:00",
   "user_timezone": "America/New_York",
-  "snapshot_kind": "Finite control cloud receipt, approximate path bounds, identity audit and exact factor-graph qualification",
+  "snapshot_kind": "Actual congruence native validation after bounded source freeze",
   "repository_audit": {
     "default_heads_inventoried": 37,
     "all_historical_branches_line_by_line": false,
@@ -27,13 +27,22 @@
     "retained_startup_failure": "validation/native_peer/attempt1",
     "independent_readback_checks": 34,
     "sdd_source_commit": "25cd3427e015c2a751617d6f6501c55cc375f951",
-    "latest_full_crate_passed": 334,
+    "latest_full_crate_passed": 338,
     "latest_full_crate_skipped": 0,
     "sdd_fixed_fixtures": 3,
     "sdd_runner_checks": 27,
     "sdd_independent_readback_checks": 36,
     "sdd_candidate_identical_to_row_witness": true,
-    "sdd_request_raw_rows_or_seed": false
+    "sdd_request_raw_rows_or_seed": false,
+    "congruence_source_commit": "a06881fde377c0fd875db6b84f28ab9e2830dd12",
+    "congruence_new_tests": 4,
+    "congruence_archive_members": 23,
+    "congruence_independent_evidence_comparisons": 105,
+    "congruence_production_source_unchanged_after_fix_fmt": true,
+    "congruence_fix_fmt_reviewed_and_applied": true,
+    "congruence_tests_rerun_after_fix_fmt": false,
+    "congruence_native_validation_seconds": 13.829074323060922,
+    "congruence_time_scope": "Outer just test command; not model training or communication cost"
   },
   "cloud": [
     {
@@ -126,7 +135,7 @@
   "notes": [
     "Raw failures and negative model/cost results are retained.",
     "Finite test counts do not represent independent large models or production deployments.",
-    "Stats-only native ingress is now verified for a separately declared SDD numerical profile. Broader PSD, source truth, joint row realizability and production adoption remain distinct goals."
+    "Stats-only native ingress is verified for separate SDD and bounded congruence numerical profiles. Neither is a complete PSD criterion or proof of source truth, joint row realizability, quality or production adoption."
   ],
   "finite_parameter_control": {
     "source_manifest": "finite_boundary_control/SOURCE_MANIFEST.json",
