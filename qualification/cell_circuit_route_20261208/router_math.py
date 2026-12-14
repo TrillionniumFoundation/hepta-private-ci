@@ -70,18 +70,43 @@ def numerical_head(cell, encoder, actions, weights, bias):
 
 
 def native_outputs(head, features):
-    """Python unbounded accumulator; bias enters BEFORE the single division."""
+    """CellHead V1 numerical contract; identity checks stay with the native owner.
+
+    Mirror CellHeadV1::new/evaluate and SharedFeatureBatchV1 value bounds before
+    arithmetic. Python's unbounded accumulator is exact here; the same bounded
+    dimensions and Q24 values fit the native i128 accumulator. Bias enters before
+    the single division, which truncates toward zero.
+    """
     width = head["input_width"]
+    actions = head["action_width"]
+    if type(width) is not int or not 1 <= width <= 4096:
+        raise ValueError("native input width differs")
+    if type(actions) is not int or not 1 <= actions <= 16:
+        raise ValueError("native action width differs")
+    rows = actions + 2
+    weights, biases = head["weights_q24"], head["bias_q24"]
+    if len(weights) != rows * width or len(biases) != rows:
+        raise ValueError("native parameter shape differs")
+    if any(type(value) is not int or abs(value) > 8 * Q
+           for vector in (weights, biases) for value in vector):
+        raise ValueError("native parameter integer range differs")
+    threshold = head["abstain_threshold_q24"]
+    if type(threshold) is not int or not 0 <= threshold <= 8 * Q:
+        raise ValueError("native uncertainty threshold range differs")
     if len(features) != width:
         raise ValueError("width differs")
+    if any(type(value) is not int or abs(value) > 8 * Q for value in features):
+        raise ValueError("native feature integer range differs")
     result = []
-    for i, bias in enumerate(head["bias_q24"]):
-        total = bias * Q + sum(w * x for w, x in zip(head["weights_q24"][i * width:(i + 1) * width], features))
+    for i, bias in enumerate(biases):
+        total = bias * Q + sum(w * x for w, x in zip(weights[i * width:(i + 1) * width], features))
         value = total // Q if total >= 0 else -((-total) // Q)
         if abs(value) > 8 * Q:
             raise ValueError("native output range would fail")
         result.append(value)
-    return result[:head["action_width"]], result[-1] > head["abstain_threshold_q24"]
+    if result[-1] < 0:
+        raise ValueError("native uncertainty output range would fail")
+    return result[:actions], result[-1] > threshold
 
 
 def select_route(logits, abstain, rule):
