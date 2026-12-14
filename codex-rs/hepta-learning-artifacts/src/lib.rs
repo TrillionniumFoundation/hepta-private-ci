@@ -20,6 +20,7 @@ mod iteration;
 mod iteration_ledger;
 mod lifecycle_journal;
 mod limits;
+mod manifest_provenance;
 mod model;
 mod owner_host;
 mod owner_service;

@@ -28,7 +28,6 @@ use ed25519_dalek::Signature;
 use ed25519_dalek::VerifyingKey;
 
 use crate::ArtifactEvent;
-use crate::ArtifactManifest;
 use crate::ArtifactPublicationError;
 use crate::ArtifactPublicationPhaseV1;
 use crate::ArtifactPublicationTransactionSnapshotV1;
@@ -63,6 +62,9 @@ mod drain_control;
 mod pft_sidecars;
 #[path = "owner_withdrawal_floor.rs"]
 mod withdrawal_floor;
+
+#[path = "owner_manifest_provenance.rs"]
+mod manifest_provenance;
 
 pub(crate) use pft_sidecars::PublicationPayloadV1;
 
@@ -545,25 +547,9 @@ impl LearningArtifactOwnerHost {
             transaction.intent().intent_digest
         ))
         .map_err(|_| ArtifactOwnerHostError::InternalInvariant)?;
-        let predecessor_id = if v2.predecessor_ids.len() == 1 {
-            v2.predecessor_ids.first().cloned()
-        } else {
-            None
-        };
         Ok(registry.append(ArtifactEvent::Register {
             event_id,
-            manifest: ArtifactManifest {
-                artifact_id: v2.artifact_id.clone(),
-                kind: v2.kind,
-                generation: v2.generation,
-                predecessor_id,
-                content_digest: v2.bytes_digest,
-                objective_digest: v2.objective_class_digest,
-                support_digest: admission.validated_manifest.manifest_digest,
-                producer_id: v2.producer_id.clone(),
-                compatibility_digest: v2.compatibility_digest,
-                encoded_size_bytes: v2.encoded_size_bytes,
-            },
+            manifest: admission.validated_manifest.compatibility_manifest(),
         })?)
     }
 
@@ -643,6 +629,7 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<RegistrySnapshotReceipt, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
+        self.persist_manifest_provenance(transaction, registry)?;
         let encoded = encode_snapshot(registry, binding)?;
         let expected = RegistrySnapshotReceipt {
             binding,
@@ -1526,6 +1513,9 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 
 #[derive(Debug)]
 pub enum ArtifactOwnerHostError {
+    DatasetRevocation(crate::DatasetRevocationError),
+    ManifestProvenanceMissing,
+    ManifestProvenanceMismatch,
     ParameterShards(crate::PftParameterShardErrorV1),
     ShardedPayloadRequired,
     LegacyShardedCheckpoint,
@@ -2289,3 +2279,7 @@ mod tests {
 #[cfg(test)]
 #[path = "owner_current_reader_tests.rs"]
 mod current_reader_tests;
+
+#[cfg(test)]
+#[path = "owner_manifest_provenance_tests.rs"]
+mod manifest_provenance_tests;
