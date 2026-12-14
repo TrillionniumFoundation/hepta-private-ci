@@ -11,6 +11,7 @@
 - [NOVELTY_AND_BASELINES_ZH.md](NOVELTY_AND_BASELINES_ZH.md)：金融／神经边界先例、期权激活、最新连续时间与事件梯度基线，以及分离通道形状和内生边界贡献的四格消融。
 - [DIRECT_SOLVE_AND_TRAINING_ZH.md](DIRECT_SOLVE_AND_TRAINING_ZH.md)：可训练 contact 特征与精确 ridge 读出的变量投影集成；训练目标的包络梯度，以及外层目标不能省略的读出导数。
 - [PARAMETER_GEOMETRY_ZH.md](PARAMETER_GEOMETRY_ZH.md)：货币／时间尺度的两条冗余方向、六个无量纲形状参数，以及如何避免归一化接收端消掉边界消息。
+- [INTERVAL_PROOF_REPLAY_ZH.md](INTERVAL_PROOF_REPLAY_ZH.md)：实际重跑固定双稳态、跨零周期和连续相位传输的整数区间验证；明确其与新原生算子的范围关系。
 - [REPO_AUDIT_ZH.md](REPO_AUDIT_ZH.md)：主线完整文件清单与远端分支盘点、关键实现、较新研究线、真实正负实验及复现缺口。
 - [REPLAY_RECOVERY_ZH.md](REPLAY_RECOVERY_ZH.md)：R19 三个历史入口的精确依赖与档案恢复；默认只读、隔离写入，保留原失败结果与编译器阻塞。
 - [LATEST_RECHECK_ZH.md](LATEST_RECHECK_ZH.md)：本轮真正重新数值计算与仅复核历史日志的区分。
@@ -37,9 +38,10 @@
 | 最新反馈反例 | 重新计算多个根、二周期与受限修复条件 | 同一复算 receipt；保持光滑不等于全局唯一性的反例 |
 | 边界几何 | 重新计算跨零斜率、局部状态信息与显式 flow 平衡点线性化 | `boundary_geometry_receipt.json` |
 | 参数尺度与通信 | 从定价方程推导两条尺度对称；固定 x 与固定 V 分开验收 | `parameter_geometry_receipt.json`：10 项通过；解析秩上界为 6，采样 SVD 未被当作满秩证明 |
+| 固定周期区间证明 | 新编译、执行原 GMP 验证器，复算全部 17 行证书 | `interval_proof_replay_receipt.json`：逐字节匹配原输出，来源未改；固定外环落入新核 margin 域，未转移为浮点流证书 |
 | 历史复现准备 | 恢复 18 个固定依赖与 175 个逻辑档案；核对 7 个冻结/发布绑定 | `replay_recovery_receipt.json`：16 项准备检查通过；原科学实验未重跑，历史 native 编译器路径仍阻塞 |
 
-新双贴合原生算子位于 [native_contact_20261213](../../tools/hcsn/native_contact_20261213/README.md)，局部状态域是 `[-.1,.3]`，八个物理参数采用小盒和逐输入充分条件检查。这个有限域没有覆盖最新 flow 表的全部 `[-8,8]`，也没有单凭静态算子证明整个网络自主持续发放。
+新双贴合原生算子位于 [native_contact_20261213](../../tools/hcsn/native_contact_20261213/README.md)，局部状态域是 `[-.1,.3]`，八个物理参数采用小盒和逐输入充分条件检查。它包含本轮重新验证的固定外环 `x∈[-.094561462993381,.174025510187554]`，但没有覆盖最新 flow 表的全部 `[-8,8]`。固定精确流的周期证书不自动成为浮点积分器、训练后参数或整个网络的持续发放证书；跨实现身份见 `interval_proof_comparison_identity.json`。
 
 原生求值用 16 点 Gauss–Legendre 求积；65 位 closed resolvent、权益 Green 积分、逐期限债务积分和现有 SciPy 闭式实现提供不同表示的核验。它们检验同一个数学合同，不是四套相互独立的经济模型。角点和采样测试不构成全域统一误差证明。
 
