@@ -1,0 +1,43 @@
+{
+  "checked_members": 45,
+  "corruption_checks": [
+    {
+      "error": "packed model sha256",
+      "name": "packed_byte_flip",
+      "rejected": true
+    },
+    {
+      "error": "bundle/fast/PROTOCOL.md: plain: sha256",
+      "name": "member_plain_byte_flip",
+      "rejected": true
+    },
+    {
+      "error": "bundle/fast/PROTOCOL.md: stored: sha256",
+      "name": "incompatible_zlib_stream",
+      "rejected": true
+    },
+    {
+      "error": "bundle: complete zip: sha256",
+      "name": "literal_directory_byte_flip",
+      "rejected": true
+    },
+    {
+      "error": "pinned original entry: sha256",
+      "name": "original_entry_byte_flip",
+      "rejected": true
+    }
+  ],
+  "experiment_executed": false,
+  "generated_source_bytes": 234128,
+  "generated_source_sha256": "0e33f4c8d726e32b86bd43917224105a49f263012f93c7c9800a4006d1e44062",
+  "original_entry_byte_equality": true,
+  "original_zip_byte_equality": true,
+  "passed": true,
+  "remote_task_started": false,
+  "schema": "hepta.r17.lossless-transport-validation.v1",
+  "standalone_exit_code": 0,
+  "standalone_outer_wall_seconds": 0.26619102000040584,
+  "standalone_receipt_sha256": "9ca7a197f9fb31cd7083795396730f84e99a0d887bbe7eaf207a88f95785aca9",
+  "standalone_reconstruction_cpu_seconds": 0.262117052,
+  "standalone_reconstruction_wall_seconds": 0.2661881029998767
+}
