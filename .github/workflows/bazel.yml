@@ -129,7 +129,7 @@ jobs:
             test
             --test_tag_filters=-argument-comment-lint
             --test_verbose_timeout_warnings
-            --build_metadata=COMMIT_SHA=${GITHUB_SHA}
+            "--build_metadata=COMMIT_SHA=${GITHUB_SHA}"
           )
           if [[ "${RUNNER_OS}" == "Linux" ]]; then
             # Bazel can replace /tmp, and runner homes need not have protected
@@ -178,7 +178,7 @@ jobs:
             --strategy=TestRunner=sandboxed \
             --test_tag_filters=-argument-comment-lint \
             --nocache_test_results \
-            --build_metadata=COMMIT_SHA=${GITHUB_SHA} \
+            "--build_metadata=COMMIT_SHA=${GITHUB_SHA}" \
             --build_metadata=TAG_job=native-openssh-test \
             -- \
             //codex-rs/hepta-operator-acceptance:hepta-operator-acceptance-tests
@@ -199,7 +199,7 @@ jobs:
             --test_tag_filters=-argument-comment-lint \
             --test_verbose_timeout_warnings \
             --nocache_test_results \
-            --build_metadata=COMMIT_SHA=${GITHUB_SHA} \
+            "--build_metadata=COMMIT_SHA=${GITHUB_SHA}" \
             --build_metadata=TAG_job=native-core-integration-test \
             -- \
             //codex-rs/core:core-all-test \
@@ -343,8 +343,8 @@ jobs:
             --skip_incompatible_explicit_targets
             --test_tag_filters=-argument-comment-lint
             --test_verbose_timeout_warnings
-            --build_metadata=COMMIT_SHA=${GITHUB_SHA}
-            --build_metadata=TAG_windows_test_shard=${BAZEL_TEST_SHARD}
+            "--build_metadata=COMMIT_SHA=${GITHUB_SHA}"
+            "--build_metadata=TAG_windows_test_shard=${BAZEL_TEST_SHARD}"
           )
 
           ./.github/scripts/run-bazel-ci.sh \
@@ -460,7 +460,7 @@ jobs:
             --platforms=//:windows_x86_64_msvc
             --test_tag_filters=-argument-comment-lint
             --test_verbose_timeout_warnings
-            --build_metadata=COMMIT_SHA=${GITHUB_SHA}
+            "--build_metadata=COMMIT_SHA=${GITHUB_SHA}"
             --build_metadata=TAG_windows_native_main=true
           )
 
@@ -525,7 +525,7 @@ jobs:
             target: aarch64-apple-darwin
           - os: windows-latest
             target: x86_64-pc-windows-msvc
-    runs-on: ${{ matrix.runs_on || matrix.os }}
+    runs-on: ${{ matrix.os }}
     name: Bazel clippy on ${{ matrix.os }} for ${{ matrix.target }}
     environment:
       name: bazel
@@ -557,7 +557,7 @@ jobs:
         run: |
           bazel_clippy_args=(
             --config=clippy
-            --build_metadata=COMMIT_SHA=${GITHUB_SHA}
+            "--build_metadata=COMMIT_SHA=${GITHUB_SHA}"
             --build_metadata=TAG_job=clippy
           )
           bazel_wrapper_args=()
@@ -640,7 +640,7 @@ jobs:
             target: aarch64-apple-darwin
           - os: windows-latest
             target: x86_64-pc-windows-msvc
-    runs-on: ${{ matrix.runs_on || matrix.os }}
+    runs-on: ${{ matrix.os }}
     name: Verify release build on ${{ matrix.os }} for ${{ matrix.target }}
     environment:
       name: bazel
@@ -681,7 +681,7 @@ jobs:
             --compilation_mode=fastbuild
             --@rules_rust//rust/settings:extra_rustc_flag=-Cdebug-assertions=no
             --@rules_rust//rust/settings:extra_exec_rustc_flag=-Cdebug-assertions=no
-            --build_metadata=COMMIT_SHA=${GITHUB_SHA}
+            "--build_metadata=COMMIT_SHA=${GITHUB_SHA}"
             --build_metadata=TAG_job=verify-release-build
             --build_metadata=TAG_rust_debug_assertions=off
           )
@@ -717,7 +717,7 @@ jobs:
             --print-failed-action-summary \
             -- \
             build \
-            --build_metadata=COMMIT_SHA=${GITHUB_SHA} \
+            "--build_metadata=COMMIT_SHA=${GITHUB_SHA}" \
             --build_metadata=TAG_job=verify-bwrap \
             -- \
             //codex-rs/bwrap:bwrap
