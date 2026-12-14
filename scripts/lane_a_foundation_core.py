@@ -70,6 +70,8 @@ MIGRATIONS = [
     "0010_authbus_outbox.sql",
     "0011_qualification_evidence.sql",
     "0012_authbus_recovery.sql",
+    "0018_authbus_time_floor.sql",
+    "0019_seed_authbus_time_floor.sql",
 ]
 PACKAGES = [
     "codex-hepta-types",
