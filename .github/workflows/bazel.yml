@@ -229,6 +229,14 @@ jobs:
           path: ${{ runner.temp }}/bazel-execution-logs
           if-no-files-found: ignore
 
+      - name: Save private native action cache
+        if: always() && !cancelled() && steps.prepare_bazel.outputs.native-disk-cache-path != '' && steps.prepare_bazel.outputs.native-disk-cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: ${{ steps.prepare_bazel.outputs.native-disk-cache-path }}
+          key: ${{ steps.prepare_bazel.outputs.native-disk-cache-key }}
+
       # Save the job-scoped Bazel repository cache after cache misses. Keep the
       # upload non-fatal so cache service issues never fail the job itself.
       - name: Save bazel repository cache
@@ -597,6 +605,14 @@ jobs:
           path: ${{ runner.temp }}/bazel-execution-logs
           if-no-files-found: ignore
 
+      - name: Save private native action cache
+        if: always() && !cancelled() && steps.prepare_bazel.outputs.native-disk-cache-path != '' && steps.prepare_bazel.outputs.native-disk-cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: ${{ steps.prepare_bazel.outputs.native-disk-cache-path }}
+          key: ${{ steps.prepare_bazel.outputs.native-disk-cache-key }}
+
       # Save the job-scoped Bazel repository cache after cache misses. Keep the
       # upload non-fatal so cache service issues never fail the job itself.
       - name: Save bazel repository cache
@@ -726,6 +742,14 @@ jobs:
           name: bazel-execution-logs-verify-release-build-${{ matrix.target }}
           path: ${{ runner.temp }}/bazel-execution-logs
           if-no-files-found: ignore
+
+      - name: Save private native action cache
+        if: always() && !cancelled() && steps.prepare_bazel.outputs.native-disk-cache-path != '' && steps.prepare_bazel.outputs.native-disk-cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: ${{ steps.prepare_bazel.outputs.native-disk-cache-path }}
+          key: ${{ steps.prepare_bazel.outputs.native-disk-cache-key }}
 
       # Save the job-scoped Bazel repository cache after cache misses. Keep the
       # upload non-fatal so cache service issues never fail the job itself.
