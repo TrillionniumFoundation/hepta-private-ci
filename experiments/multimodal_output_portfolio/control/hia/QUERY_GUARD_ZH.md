@@ -54,6 +54,8 @@
 
 ## 4. 工件身份
 
-公开目录保留可核对的 Core、object、共享库、verification/proof、五份 SMT 查询和正式测量。原生 build 收据如包含主机私有路径，公开副本必须明确标注删改，并保留原始哈希；不能将删改后的 JSON 冒充原字节。
+[汇总收据](query_guard_receipt.json)与[15 项工件清单](query_guard_proof/manifest.json)绑定 [Core](query_guard_proof/core.json)、[object](query_guard_proof/query_guard.o)、[共享库](query_guard.so)、[verification](query_guard_proof/verification_receipt.json)、[独立 proof](query_guard_proof/proof_evidence.json)、[evaluation](query_guard_proof/evaluation_receipt.json)、五份 SMT 查询及[完整原生测量](query_guard_proof/measurements.json.gz)。测量解压为 1,919,729 bytes，SHA-256 为 `98c70044f161d3e642c61d927b7a66e0210191038639d38f164d2990ad613369`；本次根审查逐项核对了全部清单成员与解压后的原字节。
+
+[公开 build 收据](query_guard_proof/build_receipt_public.json)明确标为删改投影并保留原始哈希；原版本包含主机私有路径，故没有把公开 JSON 冒充原字节。verification、proof 和 SMT 原文未改。
 
 神经反事实的基础参考 JSON 与实际 native JSON 分开保留。它们和正式 512 样例并非独立重复的模型效果实验，计数不能相加后称为生成任务准确率。

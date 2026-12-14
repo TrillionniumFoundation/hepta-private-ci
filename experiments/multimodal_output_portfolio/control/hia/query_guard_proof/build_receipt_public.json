@@ -1,0 +1,160 @@
+{
+  "schema": "hepta-public-redacted-build-receipt-v1",
+  "projection_not_original_receipt": true,
+  "original_receipt_sha256": "547d358b1a58621d1e6c45873c0e03d02a20c24b79485a56edb6f6203a45097f",
+  "redaction": "Operator home paths, exact command argv, subprocess environment and temporary directories omitted. Original receipt retained privately; this projection does not impersonate its bytes.",
+  "candidate": {
+    "id": "a-3739d540431f4fbd8ea84cb59fc9209b",
+    "sha256": "0d63a28360b19a85bb683def65d053d35def59dc33319b4aa7149785ae4d1e8e",
+    "uri": "hia://artifacts/02c5b504fae64f0ebbf6e835120ce626"
+  },
+  "core_sha256": "0d63a28360b19a85bb683def65d053d35def59dc33319b4aa7149785ae4d1e8e",
+  "object_artifact": {
+    "id": "a-a9321e2d56544bd8b7f8e445905b3b1b",
+    "sha256": "c4fef6b00b80775db7233ea3712654b626445164d963bec2be49ab6cf3e3bbd2",
+    "uri": "hia://artifacts/2faab82f27f8447eba1a323f692c7bd5"
+  },
+  "native_artifact": {
+    "id": "a-ec31c7551d4a4da7bc97065f2fe7fdf1",
+    "sha256": "1a704ead2ee6d3a8db7689377301f58be96e78a37fa65c0a0014ea4024a41e37",
+    "uri": "hia://artifacts/644a6bdbc38f44a9a194f2d90aa73def"
+  },
+  "signatures": {
+    "can_refine_after_query": {
+      "params": [
+        "u64",
+        "u64",
+        "u64",
+        "u64"
+      ],
+      "returns": [
+        "u64"
+      ]
+    }
+  },
+  "installation": {
+    "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+    "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+  },
+  "backend_profile": {
+    "id": "hia-backend-v1",
+    "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+  },
+  "target_profile": {
+    "id": "hia-target-v1",
+    "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+  },
+  "codegen": {
+    "kind": "canonical",
+    "lowering_profile": {
+      "id": "hia-lowering-v1",
+      "sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29"
+    }
+  },
+  "output_kind": "shared",
+  "native_build": {
+    "artifact_bytes": 13728,
+    "artifact_sha256": "1a704ead2ee6d3a8db7689377301f58be96e78a37fa65c0a0014ea4024a41e37",
+    "binary_inventory": {
+      "claims": {
+        "backend_refinement_proven": false,
+        "binary_abi_observed": true,
+        "native_execution_proven": false,
+        "whole_language_memory_safety_proven": false
+      },
+      "dynamic_exports": [
+        "can_refine_after_query"
+      ],
+      "format": "ELF64",
+      "kind": "ET_DYN",
+      "machine": 62,
+      "schema": "hepta.elf-shared-abi.v1",
+      "source_exports_rechecked": true,
+      "unresolved_imports": [
+        "abort"
+      ]
+    },
+    "build_host": {
+      "byteorder": "little",
+      "long_bits": 64,
+      "machine": "x86_64",
+      "pointer_bits": 64,
+      "size_t_bits": 64,
+      "system": "Linux"
+    },
+    "claims": {
+      "assembler_used": false,
+      "backend_refinement_proved": false,
+      "c_codegen_used": false,
+      "direct_machine_code": true,
+      "external_linker_used": true,
+      "fallback_used": false,
+      "foreign_buffer_entrypoints_exposed": false,
+      "llvm_codegen_used": false,
+      "llvm_ir_used": false,
+      "native_execution_qualified": false,
+      "rust_codegen_used": false,
+      "rust_reference_required": false,
+      "self_hosted": false,
+      "source_ast_required": false,
+      "standalone_core_reverified": true,
+      "whole_language_soundness_proved": false
+    },
+    "core_sha256": "0d63a28360b19a85bb683def65d053d35def59dc33319b4aa7149785ae4d1e8e",
+    "exports": [
+      "can_refine_after_query"
+    ],
+    "external_abi": "SysV AMD64 scalar C functions; resources and multiple results are internal",
+    "flags": [
+      "-m",
+      "elf_x86_64",
+      "-shared",
+      "-z",
+      "defs",
+      "-z",
+      "noexecstack",
+      "-z",
+      "relro",
+      "-z",
+      "now",
+      "--build-id=none"
+    ],
+    "foreign_buffer_exports": [],
+    "function_frames": {
+      "can_refine_after_query": 208
+    },
+    "implementation_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+    "implicit_profitability_optimizer_used": false,
+    "kind": "shared",
+    "machine_plan_sha256": null,
+    "machine_text_bytes": 497,
+    "machine_text_sha256": "1f9769c4a94ce9ae49d4cc2ac516fcb31b5ef8c9ee711cea778a7aa38c66ecc9",
+    "object_artifact": {
+      "id": "a-a9321e2d56544bd8b7f8e445905b3b1b",
+      "sha256": "c4fef6b00b80775db7233ea3712654b626445164d963bec2be49ab6cf3e3bbd2",
+      "uri": "hia://artifacts/2faab82f27f8447eba1a323f692c7bd5"
+    },
+    "object_sha256": "c4fef6b00b80775db7233ea3712654b626445164d963bec2be49ab6cf3e3bbd2",
+    "ok": true,
+    "parent_death_guarded_linker": true,
+    "profile": "hepta.hia.program.direct-linux-x86_64.v1",
+    "runtime_assumptions": [
+      "Linux x86-64 LP64 runtime and ordinary C scalar ABI",
+      "calloc/malloc return null or fresh nonaliasing allocations; calloc initializes every byte",
+      "free releases a live allocation; libc memory functions implement their standard byte semantics",
+      "abort terminates execution; traps do not promise cleanup",
+      "linker, loader, libc and host hardware are trusted; native execution has no VM step/heap/call quotas"
+    ],
+    "schema": "hepta.hia.program.direct-native.v1",
+    "status": "native_emitted_not_executed",
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "toolchain": {
+    "default_target": "elf_x86_64 (explicit emulation)",
+    "mode": "gnu-ld",
+    "role": "link_generated_object_only",
+    "sha256": "53573e462af34c7f18048f8f497cc1c8ce586ce398148f40e222d33b58459abb",
+    "version": "GNU ld (GNU Binutils for Ubuntu) 2.42"
+  }
+}

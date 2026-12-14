@@ -1,0 +1,112 @@
+{
+  "schema": "hepta-query-guard-native-evidence-v1",
+  "source_commit": "4aebbdcee466989004a403ce8b2c57c44d3d3854",
+  "source_sha256": "9b12eaef0acc2a27190b6c4e7392cf52c8e847385f627e1961f909789457ba79",
+  "source_bytes": 811,
+  "workload_sha256": "78c7f55099354ba380e2a2197e56cb4afa241d2166700f01f333cb44351ce289",
+  "workload_bytes": 134180,
+  "reference_sha256": "0af8d713d929dbcfa8c43c300178bf6231056d17f4fed0b0a254c1f001342618",
+  "canonical_core_sha256": "0d63a28360b19a85bb683def65d053d35def59dc33319b4aa7149785ae4d1e8e",
+  "object_sha256": "c4fef6b00b80775db7233ea3712654b626445164d963bec2be49ab6cf3e3bbd2",
+  "native_image_sha256": "1a704ead2ee6d3a8db7689377301f58be96e78a37fa65c0a0014ea4024a41e37",
+  "native_image_bytes": 13728,
+  "abi": "Linux x86_64 SysV; can_refine_after_query(u64,u64,u64,u64)->u64",
+  "build_receipt_original_sha256": "547d358b1a58621d1e6c45873c0e03d02a20c24b79485a56edb6f6203a45097f",
+  "build_receipt_public_is_redacted_projection": true,
+  "native_verification_receipt_sha256": "1e152a4135a5d3bc80715ebbc46bf6fa2d588426746428647223d6c1e1bcacbf",
+  "independent_evidence_sha256": "247cfda14b643249ab5c8a1d4f306ee30b29d3720d503b5eb73aaf6bc6049837",
+  "evaluation_receipt_sha256": "430e15bff44823b63996b4192f4c7ba3a309e6941cdc66556414c95a0c03eeb6",
+  "measurement_original_sha256": "98c70044f161d3e642c61d927b7a66e0210191038639d38f164d2990ad613369",
+  "measurement_original_bytes": 1919729,
+  "measurement_gzip_sha256": "e2c42953bca4b69da20b8ddc1bf676f83a479cc32c49bfd1c5d4b4149aabca7f",
+  "measurement_gzip_bytes": 32921,
+  "verification": {
+    "core_admission": "proved",
+    "encoding_check": "proved; complete same-implementation rederivation",
+    "native_lowering_refinement": "proved",
+    "method": "independent_safe_core_machine_validation",
+    "service_profile": "hia.agent.safe-core.scalar-supplied-elf.x86_64.v1",
+    "artifact_profile": "hia.safe-core.unsigned-acyclic-single-borrow.supplied-elf.x86_64.v1",
+    "checker_sha256": "c5dc044607db861e68d6139a0d38a8195e15e235e6df787e6b67ee8d1e22e11e",
+    "solver": {
+      "binding_sha256": "47a3218e5e032a0d5b3ea0fdd581a721d1cb64f2ab7b7320549a8e2f41c86f61",
+      "library_sha256": "56d9977b9276bcb8cda9973a14058fcaa9f3bfee14ed57408b9faacd76d4d8f3",
+      "name": "Z3",
+      "version": "4.15.4"
+    },
+    "model_counts": {
+      "core_terminal_paths": 1,
+      "decoded_instructions": 85,
+      "machine_terminal_paths": 2,
+      "maximum_observed_stack_bytes": 280,
+      "symbolic_machine_steps": 91
+    },
+    "obligations": [
+      {
+        "elapsed_seconds": 0.006372230127453804,
+        "expected": "sat",
+        "name": "caller_contract_nonvacuous",
+        "query_file": "00-caller_contract_nonvacuous.smt2",
+        "query_sha256": "088dbc8f1c236bb887dccc6f0ce750250570e9b8aee9c29ead77080eeb59fb6f",
+        "result": "sat"
+      },
+      {
+        "elapsed_seconds": 0.0001694168895483017,
+        "expected": "unsat",
+        "name": "machine_memory_access_bounds",
+        "query_file": "01-machine_memory_access_bounds.smt2",
+        "query_sha256": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83",
+        "result": "unsat"
+      },
+      {
+        "elapsed_seconds": 0.00023366417735815048,
+        "expected": "unsat",
+        "name": "sysv_stack_alignment_and_preservation",
+        "query_file": "02-sysv_stack_alignment_and_preservation.smt2",
+        "query_sha256": "b56533100faed59f67015e5547aa100e12676724ff75a6c93ecf6061716c6bc5",
+        "result": "unsat"
+      },
+      {
+        "elapsed_seconds": 0.00019642245024442673,
+        "expected": "unsat",
+        "name": "all_inputs_reach_a_terminal_model_outcome",
+        "query_file": "03-all_inputs_reach_a_terminal_model_outcome.smt2",
+        "query_sha256": "15de21d7a1fc04c18148414aff37cc90d902412749fea85df1fcb4a7218c411d",
+        "result": "unsat"
+      },
+      {
+        "elapsed_seconds": 0.00020552240312099457,
+        "expected": "unsat",
+        "name": "core_to_final_image_return_abort_and_caller_bytes",
+        "query_file": "04-core_to_final_image_return_abort_and_caller_bytes.smt2",
+        "query_sha256": "09977a1aba72adfa362a78f74725a53d03f693abe07878c3e6baf280f221806e",
+        "result": "unsat"
+      }
+    ],
+    "full_unmodified_scope_files": [
+      "query_guard_proof/verification_receipt.json",
+      "query_guard_proof/proof_evidence.json"
+    ]
+  },
+  "finite_native_evaluation": {
+    "planned_cases": 512,
+    "completed_cases_per_image": 512,
+    "baseline_and_candidate_are_same_image": true,
+    "all_expected_vm_and_native_results_match": true,
+    "mismatches": 0,
+    "outcome": "unchanged",
+    "planned_workload_complete": true,
+    "report_complete": true,
+    "termination_confirmed": true,
+    "performance_improvement_claim": false,
+    "finite_tests_are_not_source_of_universal_proof": true
+  },
+  "semantics_limits": [
+    "Return 1 only means the budget permits reserved emission plus a critic query plus one minimum-cost legal refinement. It does not predict that querying improves utility.",
+    "Minimum action cost must be the true minimum of a nonempty legal candidate set; an empty set is rejected by the caller before calling this function.",
+    "Return 0 does not authorize emitting when the reserved emission itself is unaffordable.",
+    "The independent all-input claim is conditional on the exact Core/x86/ELF models, solver and caller/loader assumptions, not a kernel-checked full hardware ISA or whole-HIA theorem.",
+    "No deployment/adoption performed. Research fixture, no total training-throughput or model-quality claim."
+  ],
+  "external_costs_complete": false
+}

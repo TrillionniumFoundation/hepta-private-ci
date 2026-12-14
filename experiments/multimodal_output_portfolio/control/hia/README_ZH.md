@@ -1,5 +1,7 @@
 # HIA 整数输出动作选择核
 
+本页记录原 11 参数 `select_action`。新增四参数查询前预算核的独立全输入模型证明、512 个样例和 3,191 次神经轨迹原生调用，见 [QUERY_GUARD_ZH.md](QUERY_GUARD_ZH.md)；两个入口的证明域与证据分开保留。
+
 这是 Linux x86_64 / SysV ABI 的研究 fixture。HIA 源码已经通过当前已部署工具链的 Core admission、直接机器码生成和 encoding check，并在真实 native evaluation 中完成冻结的 512 个输入。这里保留源程序、独立 Python 数学参考、精确原始 shared image 和不含账户或运行端点的技术回执。
 
 本核只执行预算可行性过滤和整数 Q 值选择。Q 值的研究定义、Bellman 递归、神经 critic 以及生成器训练均在核之外；不能把这个成功结果解释为 HIA 已完成全模态训练或整个 NDU 求解器。
