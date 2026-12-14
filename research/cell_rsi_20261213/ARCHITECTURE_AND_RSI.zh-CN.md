@@ -65,7 +65,7 @@ Hepta 适合继续发展为有状态、共享表示、稀疏激活、分层学�
 |---|---|---|
 | **Stem** | 表示提供者、artifact digest、kernel kind、数值 ABI、输入/输出 schema、可训练 mask、更新规则版本 | 共享 stem 只计算一次时，缓存键必须绑定模型和输入版本；更换 stem 不得继续消费旧 hidden state 或旧特征而无迁移证据；先提供冻结参考实现，再资格化 HIA |
 | **Cell state** | scope、参数版本、hidden state、源时钟、输入 frontier、必要的 eligibility trace、随机源状态和 checkpoint | 参数与 run 状态分别拥有；恢复必须同时恢复时钟与状态；同时刻事件、缺失输入和超长间隔有明确语义；训练恢复和 serving 恢复是不同路径 |
-| **Circuit snapshot** | 所有 cell/bundle 的不可变 manifest、共享参数组、拓扑、路由配置、schema、源 frontier 与总预算 | 一次决策绑定一份完整 snapshot；评价与采用的是同一个组合；在途 session 固定旧 snapshot，后继 session 使用新 snapshot；跨 owner 的联合发布另行实现 |
+| **Circuit snapshot** | 所有 cell/bundle 的不可变 manifest、共享参数组、拓扑、路由配置、schema、源 frontier 与总预算 | 一次决策绑定一份完整 snapshot；评价与采用的是同一个组合；首版停止准入并完成旧会话/状态交接，再为后继会话固定新版本；并发多版本和跨 owner 联合采用另行实现 |
 | **Observation** | 实际输入、实际动作、真实反馈、来源与版本、反馈可用时间、行为概率/支持域、延迟/缺失标志、成本及操作身份 | 只收入已经可用的反馈；缺失不填成成功或零损失；不把预测的未选动作回报冒充观察；离线估计的支持条件由日志生成合同保证 |
 | **Candidate** | 基础 snapshot、变更清单、参数/结构 patch、不可变 artifact、训练数据摘要、全程资源回执、预定评价协议 | 只能提出许可范围内的后继；不能自行扩大 mask、权限、评价集或预算；`NoUpdate` 是合法结果；失败候选也进入搜索成本账本 |
 | **Acceptance** | 候选冻结记录、独立评价结果、选择理由、完整 snapshot 的发布条件、CAS predecessor、回滚记录 | 学习器和 VERIFY 不自授准入；通过数值测试不等于通过效用；评价 eligible 不等于已经采用；采用与下一次消费均须有 owner 回执 |
@@ -138,9 +138,19 @@ PRED 的条件误差与 CTRL 的实际效用是两个目标。对于具有真实
 
 ### 5.4 联合采用必须有自己的协议
 
-如果 MEM/PRED/CTRL 分别评价、分别采用，线上可能出现从未共同评价过的组合。建议为首条链实现：先持久化所有不可变候选 artifact，准备完整 circuit manifest；由组合 owner 核验依赖、源 frontier 和资格结果；完成必要状态准备后，以单个 active-manifest CAS 发布新 snapshot；在途 session 继续消费旧 manifest，新 session 绑定新 manifest。失败在发布前保持旧 snapshot，发布后通过回执与 manifest readback 处理不确定结果。
+如果 MEM/PRED/CTRL 分别评价、分别采用，线上可能出现从未共同评价过的组合。先持久化所有不可变候选 artifact，准备完整 circuit manifest，由组合 owner 核验依赖、源 frontier 和资格结果。源码续审表明，当前 canonical freshness 要求 owner current binding 精确一致，Cell journal header 固定原定义，产品 owner 还有不可变配置 pin；这些机制不能直接支持更新 owner 后让旧会话继续运行。首版应停止新准入、完成或明确终结旧会话，交接或按协议重置状态，在 `start_canonical_intelligence` 的 `provider.build` 之前固定完整新 manifest，再开放后继 generation。活动选择/交接需要持久记录及恢复，不能由内存 CAS 替代。[R16]
+
+后续若实现并发热切换，才加入多版本会话租约、active-manifest durable CAS、旧版本引用保留和状态迁移：在途 session 继续消费旧 manifest，新 session 绑定新 manifest。失败在发布前保持旧 snapshot，发布后通过回执与 manifest readback 处理不确定结果。这是后续设计目标，尚非现有主线保证。[R16]
 
 这个设计需要明确 crash points、retirement、引用生命周期、状态重置/迁移和资源占用；多个独立 journal 或 generation fence 并不会自动提供跨 owner 原子性。不能先修改若干 cell 的活动指针，再用一个最终标志掩盖中间混合版本。若当前系统暂时不能实现联合发布，应让候选停留在研究状态，并把“联合采用”保留为未闭合 blocker。[R4][R5][R6]
+
+### 5.5 先接通真实输出，再接学习采用
+
+对正常 ObjectiveStart 链的源码续审发现：`AgentdIntelligenceOwnerInputsV1` 预先装入相互独立的 neural 和 intuition 请求；实际神经端口执行 `sparse_tick` 并返回 checkpoint 摘要，策略端口使用原 `intuition_request`。阶段回执的 predecessor 摘要能证明执行顺序，不能证明新 MEM/PRED 输出进入 CTRL 的评分。因此，接入必须同时改变真实数据依赖，并保证现有 intuition owner 认证的候选、分数、校准、模型绑定和 propensity 与 canonical 决策完全相同。[R16]
+
+源码也有实际 shared-terminal 的冻结、拟合、发布、加载和预测，且 daemon 可在 bootstrap 配置存在时启动该服务；需要补普通调度和通用 Cell learner，而非另造一套无来源的训练账本。重型训练应在锁内冻结合法数据、锁外计算、提交前复核；不能把现有窄表格同步拟合直接扩大成持 learning writer 锁的长训练。N1–N6 分别是正常 composition、Cell 执行/数据依赖、观察/冻结数据、真实有界 learner、整回路评价/选择、完整快照采用。首个切片冻结拓扑和 CTRL 参数，只学习 MEM/PRED 两个实例，但 CTRL 必须实际消费二者的输出并接受联合收益评价。[R16]
+
+`SparseCheckpoint` 尚不是研究 GRU/diag-SSM 隐状态及优化器状态的 native codec。若首版使用有状态 temporal stem，版本化状态格式和恢复是依赖；若先采用现有 sparse/stateless 路径，就如实收窄能力。不能用职责名字、digest 或单 Cell journal 代替这些实现。[R16]
 
 ## 6. 可计算性、并行效率与成本模型
 
@@ -250,6 +260,8 @@ G1 与 G2 的准备工作可以并行，但不能拿 G0 数值通过跳过任务
 - **[R14]** 本轮 `research/cell_rsi_20261213/stem_ablation/RESULTS.zh-CN.md`、`stem_ablation_results.json`、`CLOUD_RUN.json`、`REPRODUCTION_COMPARISON.json` 和 `RESULTS_REVIEW.md`。同种子跨宿主复现不增加独立科学样本。
 
 - **[R15]** 本轮 `SOURCE_SPECIFIC_CREDIT_FAILURE.md`、`SOURCE_SPECIFIC_CREDIT_FAILURE_MANIFEST.json`、`POSITION_INVARIANCE_PROOF.zh-CN.md` 和 `source-specific-credit-evidence/`。仅复核原已暴露记录和代数，没有新增科学拟合或确认样本。
+
+- **[R16]** 本轮 `NATIVE_INTEGRATION_SLICE.md`、`NATIVE_INTEGRATION_SOURCE_SEARCH.json` 和 `native-integration-source/`。固定主线的 51 个源码文件身份、37 个文件实际函数体阅读范围及 16 次按清单 pathspec 限定的查询，其中部分覆盖整个 `codex-rs`；具体生产/外部部署未执行。
 
 ### 一手研究：这里只引用影响设计的结论
 

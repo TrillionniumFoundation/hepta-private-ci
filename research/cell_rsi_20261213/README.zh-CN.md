@@ -34,6 +34,10 @@ Hepta 可以继续发展成以有状态 cell 为执行单元、共享表示、�
   实际回归、负结果与运行接线缺口。
 - [CONTRACT_WIRING_AUDIT.md](CONTRACT_WIRING_AUDIT.md)：整个 `codex-rs` 的角色契约引用、
   V1 实际执行边界，以及双 objective 的历史兼容性与未定义业务关系。
+- [NATIVE_INTEGRATION_SLICE.md](NATIVE_INTEGRATION_SLICE.md)：正常 ObjectiveStart 的实际调用链、
+  MEM/PRED 到 CTRL 的数据依赖断点、已有终端学习与发布代码，以及 N1–N6 最小完整接入切片。
+- [NATIVE_DATA_DEPENDENCY_PROOF.zh-CN.md](NATIVE_DATA_DEPENDENCY_PROOF.zh-CN.md)：
+  当前策略路径的条件非依赖性、分别通过仍可能联合退化的反例，以及 margin 保持的有限充分条件。
 - [NEUROSCIENCE_AND_METHODS.zh-CN.md](NEUROSCIENCE_AND_METHODS.zh-CN.md)：
   一手研究、七职责逐项 HIA 路线、chosen-only 信用的可识别性与新目标。
 - [ARCHITECTURE_AND_RSI.zh-CN.md](ARCHITECTURE_AND_RSI.zh-CN.md)：六个执行/学习边界、
@@ -56,6 +60,25 @@ ACT、LEARN 是功能 lineage；HNMF 七类记忆 population 又是另一层分�
 双 `objective_digest` 的差异已在合法成功路径 golden 中固定，并且两者分别入摘要。
 未找到必须相等的规范，故未添加会破坏历史读取/摘要有效域的 equality 检查。
 已将这一校验边界写入 Rust 字段/方法文档；后续仍需明确目标的业务关系及 actual owner 的版本化 execution-binding。
+
+### 正常运行链：摘要先后关系不等于模型输出依赖
+
+进一步固定源码审查了 37 个文件的关键函数体，并保留 16 次按清单 pathspec 限定的查询，
+其中部分覆盖整个 `codex-rs`。
+正常 canonical 入口的 `collect_neural_signal` 调用 `sparse_tick`，返回 checkpoint 摘要；
+`decide_intuition` 消费预先装入的独立请求。当前这条具体路径没有把 MEM/PRED 输出交给 CTRL。
+所以，仅插入一次 Cell 推理或把阶段摘要串起来，还不能改变后续实际决策。
+
+仓库同时已有真实的 shared-terminal Freeze/Train/Publish/Load/Predict、源数据复核、
+durable artifact 发布和选择校验。这些应复用，不能描述为“完全没有学习代码”。
+缺口是正常 composition、Cell 数据依赖、观察到冻结数据、真实 learner、整回路评价/选择、
+完整快照采用六个连接。源码查询未发现普通产品的具体 invocation provider 或连接 worker 的
+`NeuronInferenceControlPort` 实现；这是有界源码审查结论，不是对外部宿主的不可达性证明。
+
+第一版采用应在 `provider.build` 前固定完整 manifest，停止新准入并明确交接旧会话及状态，
+再开放后继版本。当前 owner freshness 和 journal header 不自动支持旧会话、新 owner 同时存活。
+`CellParameterBundleOwnerV1` 的内存 CAS、artifact registry 的 CURRENT、已选择的在线回路
+是不同概念。跨版本热切换及多版本会话租约是后续待实现能力。
 
 ## 本轮已实际复现
 
@@ -160,7 +183,7 @@ interaction−raw 的正下界为 **12/12**。线性环境 raw−uniform 为 12/
 
 | 编号 | 缺口 | 闭合要求 |
 |---|---|---|
-| B1 | 七角色与主线真实执行分离 | 最小依赖完整的移植、普通 caller、真实输入/终态回执、重启消费 |
+| B1 | 七角色与主线真实执行分离；正常神经/策略端口之间缺实际表征数据依赖 | N1–N6 依赖完整接入；普通 caller、真实输入/终态回执、重启消费 |
 | B2 | HIA 数值基线已完成；完整状态/owner 与性能仍未完成 | 继续接上历史/状态/参数 ABI、目标机恢复、生产 caller、同域全成本 |
 | B3 | 原 DEV 机制已查明；R2 有限表示改进成立，真实 utility 仍未修复 | 共享候选/反对称表示、可识别反馈、独立未来任务与强基线 |
 | B4 | 个别 cell 改善不保证联合电路改善 | MEM/PRED/CTRL 联合采用、联合效用、旧能力保持和回滚 |

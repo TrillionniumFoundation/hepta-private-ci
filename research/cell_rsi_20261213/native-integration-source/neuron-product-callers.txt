@@ -1,0 +1,27 @@
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/lib.rs:244:pub use neuron_runtime::AgentdNeuronOwner;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/neuron_runtime.rs:19:pub struct AgentdNeuronOwner<W, P>
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/neuron_runtime.rs:28:impl<W, P> AgentdNeuronOwner<W, P>
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/neuron_runtime_tests.rs:9:use super::AgentdNeuronOwner;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/neuron_runtime_tests.rs:40:    let name = std::any::type_name::<AgentdNeuronOwner<StubWitness, StubInferenceControl>>();
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/neuron_runtime_tests.rs:41:    assert!(name.contains("AgentdNeuronOwner"));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs:989:        .submit_parameter_plasticity_v1(request.clone(), 50)
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs:1000:        .submit_topology_plasticity_v1(topology_request.clone(), 50)
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs:1065:        .submit_parameter_plasticity_v1(request, 50)
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs:1076:        .submit_topology_plasticity_v1(topology_request, 50)
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/state.rs:245:    pub(crate) async fn submit_parameter_plasticity_v1(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/state.rs:262:    pub(crate) async fn submit_topology_plasticity_v1(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs:75:        .run_intelligence_with_learning(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs:107:        .run_intelligence_with_learning(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs:163:        .run_intelligence_with_learning(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs:180:        .run_intelligence_with_learning(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs:198:    let run = host.driver.run_intelligence_with_learning(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs:236:        let call = host.driver.run_intelligence_with_learning(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs:62:        .run_intelligence_with_durable_learning(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs:163:    let call = host.driver.run_intelligence_with_durable_learning(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs:233:        .run_intelligence_with_durable_learning(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/tests/native_terminal_capture_durable_history.rs:64:        host.driver.run_intelligence_with_durable_learning(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs:234:    pub async fn run_intelligence_with_durable_learning(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-infer-worker-host/src/native_terminal_learning.rs:125:    pub async fn run_intelligence_with_learning(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/lib.rs:139:pub use neuron_runtime::run_neuron_tick_v1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/neuron_runtime.rs:15:pub fn run_neuron_tick_v1<W, P>(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/neuron_runtime_tests.rs:241:    let output = checked(run_neuron_tick_v1(&mut runtime, &mut adapter, tick()));
