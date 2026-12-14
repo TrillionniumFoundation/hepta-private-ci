@@ -42,6 +42,9 @@ pub struct SharedFeatureBatchV1 {
     feature_digest: Digest32,
     feature_vector_q24: Arc<[i64]>,
     cell_ids: Arc<[StableId]>,
+    // Positions sorted by id, preserving the public input order in cell_ids.
+    // Shared clones retain at most one usize per Cell, plus Arc metadata.
+    cell_indices_by_id: Arc<[usize]>,
 }
 
 impl SharedFeatureBatchV1 {
@@ -76,6 +79,11 @@ impl SharedFeatureBatchV1 {
         &self.feature_vector_q24
     }
 
+    /// Retain the real batch's immutable allocation without minting a batch.
+    pub(crate) fn shared_feature_vector_q24(&self) -> Arc<[i64]> {
+        Arc::clone(&self.feature_vector_q24)
+    }
+
     #[must_use]
     pub fn cell_ids(&self) -> &[StableId] {
         &self.cell_ids
@@ -84,9 +92,9 @@ impl SharedFeatureBatchV1 {
     /// Every accepted Cell receives this same slice; no per-Cell copy is made.
     #[must_use]
     pub fn features_for_cell(&self, cell_id: &StableId) -> Option<&[i64]> {
-        self.cell_ids
-            .iter()
-            .any(|candidate| candidate == cell_id)
+        self.cell_indices_by_id
+            .binary_search_by(|&index| self.cell_ids[index].as_str().cmp(cell_id.as_str()))
+            .is_ok()
             .then_some(self.feature_vector_q24())
     }
 }
@@ -123,6 +131,7 @@ pub enum SharedEncoderError {
     OutputLimitExceeded(usize),
     InputRangeViolation,
     OutputRangeViolation,
+    InvalidFeatureWidth(usize),
     Driver(SharedEncoderDriverError),
 }
 
@@ -204,7 +213,7 @@ where
         cell_ids: &[StableId],
     ) -> Result<SharedFeatureBatchV1, SharedEncoderError> {
         validate_request(self, request)?;
-        validate_cells(cell_ids)?;
+        let cell_indices_by_id = validate_cells(cell_ids)?;
 
         let output = self.driver.encode(request)?;
         validate_output(self, request, &output)?;
@@ -219,6 +228,7 @@ where
             feature_digest: output.feature_digest,
             feature_vector_q24,
             cell_ids,
+            cell_indices_by_id,
         })
     }
 
@@ -265,19 +275,33 @@ fn validate_request<D>(
     Ok(())
 }
 
-fn validate_cells(cell_ids: &[StableId]) -> Result<(), SharedEncoderError> {
+fn validate_cells(cell_ids: &[StableId]) -> Result<Arc<[usize]>, SharedEncoderError> {
     if cell_ids.is_empty() {
         return Err(SharedEncoderError::EmptyCells);
     }
     if cell_ids.len() > MAX_SHARED_ENCODER_CELLS_V1 {
         return Err(SharedEncoderError::CellLimitExceeded(cell_ids.len()));
     }
-    for (index, cell_id) in cell_ids.iter().enumerate() {
-        if cell_ids[..index].iter().any(|previous| previous == cell_id) {
-            return Err(SharedEncoderError::DuplicateCellId(cell_id.to_string()));
-        }
+    let mut indices: Arc<[usize]> = (0..cell_ids.len()).collect();
+    // This newly created Arc has no other readers, so make_mut sorts in place.
+    Arc::make_mut(&mut indices).sort_unstable_by(|&left, &right| {
+        cell_ids[left]
+            .as_str()
+            .cmp(cell_ids[right].as_str())
+            .then(left.cmp(&right))
+    });
+    // Equal ids are ordered by their original positions. The minimum repeated
+    // position preserves the former left-to-right first-duplicate error.
+    if let Some(index) = indices
+        .windows(/*size*/ 2)
+        .filter_map(|pair| (cell_ids[pair[0]] == cell_ids[pair[1]]).then_some(pair[1]))
+        .min()
+    {
+        return Err(SharedEncoderError::DuplicateCellId(
+            cell_ids[index].to_string(),
+        ));
     }
-    Ok(())
+    Ok(indices)
 }
 
 fn validate_output<D>(
@@ -319,6 +343,33 @@ fn validate_output<D>(
         return Err(SharedEncoderError::OutputDigestMismatch);
     }
     Ok(())
+}
+
+/// Bind the static Q24 coordinate recipe, separate from per-Cell learned state.
+/// The host must still authenticate these declarations and actual execution.
+pub fn canonical_shared_encoder_space_digest_v1(
+    config: &crate::NeuronRuntimeConfigV1,
+) -> Result<Digest32, SharedEncoderError> {
+    if !(1..=MAX_SHARED_ENCODER_FEATURES_V1).contains(&config.input_feature_dimension) {
+        return Err(SharedEncoderError::InvalidFeatureWidth(
+            config.input_feature_dimension,
+        ));
+    }
+    let mut bytes = b"hepta.neuron.shared-encoder.runtime-feature-space.q24.v1".to_vec();
+    for (name, digest) in [
+        ("encoder", config.encoder_digest),
+        ("tokenizer", config.tokenizer_digest),
+        ("preprocessor", config.preprocessor_digest),
+        ("normalization", config.normalization_digest),
+        ("quantization", config.quantization_digest),
+    ] {
+        if digest.is_zero() {
+            return Err(SharedEncoderError::EmptyDigest(name));
+        }
+        bytes.extend_from_slice(digest.as_array());
+    }
+    bytes.extend_from_slice(&(config.input_feature_dimension as u64).to_be_bytes());
+    Ok(Digest32::of_bytes(&bytes))
 }
 
 pub fn canonical_shared_encoder_input_digest_v1(values: &[i64]) -> Digest32 {
