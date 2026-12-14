@@ -382,6 +382,34 @@ async fn exec_command_uses_installed_environment_shell_policy_with_explicit_over
         .into_iter()
         .next()
         .context("thread should select its executor environment")?;
+    let shell_environment_policy = ShellEnvironmentPolicy {
+        inherit: ShellEnvironmentPolicyInherit::None,
+        include_only: vec![EnvironmentVariablePattern::new_case_insensitive("KEEP")],
+        r#set: harness
+            .test()
+            .config
+            .permissions
+            .shell_environment_policy
+            .r#set
+            .clone(),
+        ..Default::default()
+    };
+    #[cfg(windows)]
+    let shell_environment_policy = {
+        let mut policy = shell_environment_policy;
+        // Explicitly supply the Windows loader inputs without inheriting the owner's policy.
+        for name in ["SystemRoot", "WINDIR"] {
+            policy
+                .include_only
+                .push(EnvironmentVariablePattern::new_case_insensitive(name));
+            policy.r#set.insert(
+                name.to_string(),
+                std::env::var(name)
+                    .with_context(|| format!("Windows test host is missing {name}"))?,
+            );
+        }
+        policy
+    };
     harness
         .test()
         .codex
@@ -390,18 +418,7 @@ async fn exec_command_uses_installed_environment_shell_policy_with_explicit_over
             EnvironmentConfig {
                 allow_login_shell: true,
                 permission_profile: PermissionProfileSnapshot::legacy(PermissionProfile::Disabled),
-                shell_environment_policy: ShellEnvironmentPolicy {
-                    inherit: ShellEnvironmentPolicyInherit::None,
-                    include_only: vec![EnvironmentVariablePattern::new_case_insensitive("KEEP")],
-                    r#set: harness
-                        .test()
-                        .config
-                        .permissions
-                        .shell_environment_policy
-                        .r#set
-                        .clone(),
-                    ..Default::default()
-                },
+                shell_environment_policy,
                 exec_policy: None,
                 mcp_policy: None,
                 network_policy: None,
