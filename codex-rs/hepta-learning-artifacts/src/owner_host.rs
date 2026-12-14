@@ -76,6 +76,16 @@ mod withdrawal_floor;
 pub(crate) use pft_sidecars::PublicationPayloadV1;
 pub use revocation_records::DatasetRevocationPublicationReceiptV1;
 
+#[path = "owner_pending_retirement.rs"]
+mod pending_retirement;
+pub use pending_retirement::ArtifactPublicationRetirementV1;
+
+#[path = "owner_current_closure.rs"]
+mod current_closure;
+pub use current_closure::ArtifactCurrentClosureV1;
+pub use current_closure::ArtifactCurrentClosureWithdrawalV1;
+pub use current_closure::ArtifactWithdrawnCurrentClosureV1;
+
 pub use current_reader::ArtifactOwnerCurrentReaderV1;
 use current_reader::ArtifactOwnerStoreReader;
 
@@ -513,6 +523,7 @@ impl LearningArtifactOwnerHost {
     ) -> Result<ArtifactPublicationTransactionV1, ArtifactOwnerHostError> {
         self.require_no_pending_dataset_revocation()?;
         let writer = self.require_current_writer(now)?;
+        self.require_unretired_operation(&operation_id)?;
         if admission.validated_manifest.manifest.producer_id != writer.producer_id
             || admission.withdrawal_scope_digest != self.verifier.trust.withdrawal_scope_digest
             || withdrawal_registry.scope_digest()
@@ -541,6 +552,7 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<RegistryAppendReceipt, ArtifactOwnerHostError> {
         let writer = self.require_current_writer(now)?;
+        self.require_unretired_operation(&transaction.intent().operation_id)?;
         let admission = &transaction.intent().admission;
         let v2 = &admission.validated_manifest.manifest;
         if v2.producer_id != writer.producer_id {
@@ -587,6 +599,7 @@ impl LearningArtifactOwnerHost {
     ) -> Result<PathBuf, ArtifactOwnerHostError> {
         self.require_no_pending_dataset_revocation()?;
         self.require_current_writer(now)?;
+        self.require_unretired_operation(&transaction.intent().operation_id)?;
         let manifest = &transaction.intent().admission.validated_manifest.manifest;
         let relative = PathBuf::from("payloads").join(format!(
             "{}-{}.bin",
@@ -640,6 +653,7 @@ impl LearningArtifactOwnerHost {
     ) -> Result<RegistrySnapshotReceipt, ArtifactOwnerHostError> {
         self.require_no_pending_dataset_revocation()?;
         self.require_current_writer(now)?;
+        self.require_unretired_operation(&transaction.intent().operation_id)?;
         self.persist_manifest_provenance(transaction, registry)?;
         let encoded = encode_snapshot(registry, binding)?;
         let expected = RegistrySnapshotReceipt {
@@ -696,6 +710,7 @@ impl LearningArtifactOwnerHost {
     ) -> Result<RegistryHeadWitnessReceipt, ArtifactOwnerHostError> {
         self.require_no_pending_dataset_revocation()?;
         self.require_current_writer(now)?;
+        self.require_unretired_operation(&transaction.intent().operation_id)?;
         let current = self.discover_current_head(now)?;
         let expected_predecessor = transaction.intent().expected_registry_predecessor_head;
         let requirement = match current.as_ref() {
@@ -745,6 +760,16 @@ impl LearningArtifactOwnerHost {
             file_digest: Digest32::of_bytes(&encoded),
             encoded_bytes: encoded.len(),
         };
+        // Validate the full transition before publishing any witness or CURRENT.
+        // Keep the original state until the durable head is read back exactly.
+        let mut staged = transaction.clone();
+        staged.record_witness_durable(
+            &signed.witness,
+            &requirement,
+            expected_receipt,
+            withdrawal_registry,
+            now,
+        )?;
         let relative = Self::witness_path(signed.witness.generation, verified.witness_digest);
         let receipt = match write_registry_head_witness_beneath(
             &self.root,
@@ -766,6 +791,9 @@ impl LearningArtifactOwnerHost {
             }
             Err(error) => return Err(error.into()),
         };
+        if receipt != expected_receipt {
+            return Err(ArtifactPublicationError::WitnessReceiptMismatch.into());
+        }
         sync_owner_directory(&self.root.join("witnesses"))?;
         self.persist_signed_head_record(signed)?;
         let discovered = self
@@ -774,13 +802,7 @@ impl LearningArtifactOwnerHost {
         if discovered.signed != *signed {
             return Err(ArtifactOwnerHostError::CurrentHeadConflict);
         }
-        transaction.record_witness_durable(
-            &signed.witness,
-            &requirement,
-            receipt,
-            withdrawal_registry,
-            now,
-        )?;
+        *transaction = staged;
         self.persist_checkpoint(transaction)?;
         Ok(receipt)
     }
@@ -803,6 +825,7 @@ impl LearningArtifactOwnerHost {
     ) -> Result<crate::ArtifactPublicationReceiptV1, ArtifactOwnerHostError> {
         self.require_no_pending_dataset_revocation()?;
         self.require_current_writer(now)?;
+        self.require_unretired_operation(&transaction.intent().operation_id)?;
         let current = self
             .discover_current_head(now)?
             .ok_or(ArtifactOwnerHostError::CurrentHeadConflict)?;
@@ -1040,6 +1063,7 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<ArtifactPublicationTransactionV1, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
+        self.require_unretired_operation(&snapshot.intent.operation_id)?;
         let recovery = self
             .recover_publication(&snapshot.intent.operation_id)?
             .ok_or(ArtifactOwnerHostError::CheckpointMissing)?;
@@ -1565,6 +1589,14 @@ pub enum ArtifactOwnerHostError {
     CheckpointMissing,
     CheckpointGap,
     CheckpointMismatch,
+    PublicationRetired,
+    RetirementNotPermitted,
+    RetirementFrontierConflict,
+    RetirementMismatch,
+    PublicationClosedWithoutAcknowledgement,
+    CurrentClosureNotPermitted,
+    CurrentClosureFrontierConflict,
+    CurrentClosureMismatch,
     IdentityConflict,
     PathBoundary,
     Capacity,
@@ -1603,6 +1635,10 @@ impl From<ArtifactRegistryError> for ArtifactOwnerHostError {
         Self::Registry(value)
     }
 }
+
+#[cfg(test)]
+#[path = "owner_host_witness_preflight_tests.rs"]
+mod witness_preflight_tests;
 
 #[cfg(test)]
 mod tests {

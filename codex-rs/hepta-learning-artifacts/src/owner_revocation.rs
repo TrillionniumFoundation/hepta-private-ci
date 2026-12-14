@@ -97,14 +97,17 @@ impl LearningArtifactOwnerHost {
     }
 
     fn begin_dataset_revocation(
-        &self,
+        &mut self,
         request: &DatasetRevocationRequest,
         head: &SignedCurrentArtifactHeadV1,
         withdrawals: &DatasetWithdrawalRegistry,
         now: u64,
     ) -> Result<(Checkpoint, PreparedDatasetRevocation), ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
-        if let Some(pending) = self.recovery_required_operations()?.first() {
+        let pending = self.recovery_required_operations()?;
+        let pending =
+            self.reconcile_publication_dispositions(pending, withdrawals, head.binding, now)?;
+        if let Some(pending) = pending.first() {
             return Err(ArtifactOwnerHostError::DatasetRevocationRecoveryRequired(
                 pending.operation_id.clone(),
             ));
