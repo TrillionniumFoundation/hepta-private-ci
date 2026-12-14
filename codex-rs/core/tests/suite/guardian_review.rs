@@ -43,6 +43,7 @@ use codex_protocol::protocol::ThreadSource;
 use codex_protocol::protocol::TurnAbortReason;
 use codex_protocol::protocol::TurnEnvironmentSelections;
 use codex_protocol::user_input::UserInput;
+use core_test_support::PathExt;
 use core_test_support::fs_wait;
 use core_test_support::responses::assert_parent_turn;
 use core_test_support::responses::assert_root_turn;
@@ -909,7 +910,7 @@ async fn interrupted_guardian_tool_review_aborts_without_executing_the_command()
             .set_legacy_sandbox_policy(sandbox_policy_for_config)
             .expect("set sandbox policy");
     });
-    let test = builder.build_with_auto_env(&server).await?;
+    let test = builder.build_with_remote_and_local_env(&server).await?;
 
     let output_file = test.cwd.path().join("guardian-interrupted.txt");
     let command = format!("printf should-not-run > {}", output_file.display());
@@ -970,7 +971,7 @@ async fn interrupted_guardian_tool_review_aborts_without_executing_the_command()
                 text_elements: Vec::new(),
             }])
             .with_thread_settings(ThreadSettingsOverrides {
-                environments: Some(local_selections(test.config.cwd.clone())),
+                environments: Some(local_selections(test.cwd.path().abs())),
                 approval_policy: Some(approval_policy),
                 approvals_reviewer: Some(ApprovalsReviewer::AutoReview),
                 sandbox_policy: Some(sandbox_policy),

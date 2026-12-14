@@ -1234,6 +1234,10 @@ async fn unified_exec_network_denial_test(
     server: &wiremock::MockServer,
 ) -> Result<(TestCodex, PermissionProfile)> {
     use codex_config::Constrained;
+    use codex_core::config::NetworkProxySpec;
+    use codex_network_proxy::NetworkMode;
+    use codex_network_proxy::NetworkProxyConfig;
+    use codex_network_proxy::RemoteNetworkProxyConfig;
     use std::sync::Arc;
     use tempfile::TempDir;
 
@@ -1267,6 +1271,38 @@ allow_local_binding = true
                 .permissions
                 .set_permission_profile(permission_profile_for_config)
                 .expect("set permission profile");
+            if core_test_support::is_remote_test_environment() {
+                // These cases send plain HTTP. Preserve the managed policy while using the
+                // remote protocol's supported proxy settings, as in network_approval.rs.
+                let original_policy = config
+                    .permissions
+                    .network
+                    .as_ref()
+                    .expect("managed proxy fixture")
+                    .environment_policy();
+                let requirements = config
+                    .config_layer_stack
+                    .requirements()
+                    .network
+                    .as_ref()
+                    .map(|network| network.value.clone());
+                let proxy_config = NetworkProxyConfig {
+                    enabled: true,
+                    mode: NetworkMode::Limited,
+                    allow_local_binding: true,
+                    ..NetworkProxyConfig::default()
+                };
+                RemoteNetworkProxyConfig::from_effective_config(&proxy_config)
+                    .expect("plain HTTP fixture proxy must support remote execution");
+                let proxy = NetworkProxySpec::from_config_and_constraints(
+                    proxy_config,
+                    requirements,
+                    config.permissions.permission_profile(),
+                )
+                .expect("preserve managed proxy constraints");
+                assert_eq!(proxy.environment_policy(), original_policy);
+                config.permissions.network = Some(proxy);
+            }
             #[cfg(windows)]
             config.set_windows_sandbox_enabled(/*value*/ true);
         });

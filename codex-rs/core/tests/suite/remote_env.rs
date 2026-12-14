@@ -2867,6 +2867,10 @@ async fn exec_command_routes_to_selected_remote_environment() -> Result<()> {
     Ok(())
 }
 
+#[expect(
+    clippy::print_stderr,
+    reason = "retain the original test error before mock-drop verification can mask it"
+)]
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn remote_exec_materializes_target_roots_before_sandbox_selection() -> Result<()> {
     skip_if_no_network!(Ok(()));
@@ -2995,8 +2999,14 @@ async fn remote_exec_materializes_target_roots_before_sandbox_selection() -> Res
                 ..Default::default()
             }),
         )
-        .await?;
+        .await
+        .inspect_err(|error| {
+            eprintln!("remote target-roots start_or_steer_turn failed: {error:#}");
+        })?;
     wait_for_event(&test.codex, |event| {
+        if let EventMsg::Error(error) = event {
+            eprintln!("remote target-roots task error before completion: {error:?}");
+        }
         matches!(event, EventMsg::TurnComplete(_))
     })
     .await;

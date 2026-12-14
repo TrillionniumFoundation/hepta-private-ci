@@ -2902,6 +2902,7 @@ async fn permission_request_hook_allow_bypasses_strict_auto_review() -> Result<(
     .await;
 
     let mut builder = test_codex()
+        .with_host_command_hook_cwd()
         .with_pre_build_hook(|home| {
             install_allow_permission_request_hook(home)
                 .expect("failed to write permission request hook test fixture");

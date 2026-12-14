@@ -196,6 +196,7 @@ async fn tool_start_receives_rewritten_payload_and_post_hook_history() -> Result
     let mut extensions = ExtensionRegistryBuilder::<Config>::new();
     extensions.tool_lifecycle_contributor(recorder.clone());
     let test = test_codex()
+        .with_host_command_hook_cwd()
         .with_extensions(Arc::new(extensions.build()))
         .with_pre_build_hook(move |home| {
             write_pre_tool_hook(home, "^update_plan$", &hook_output)
@@ -286,6 +287,7 @@ async fn tool_start_is_not_called_when_pre_tool_hook_prevents_execution() -> Res
         let mut extensions = ExtensionRegistryBuilder::<Config>::new();
         extensions.tool_lifecycle_contributor(recorder.clone());
         let test = test_codex()
+            .with_host_command_hook_cwd()
             .with_extensions(Arc::new(extensions.build()))
             .with_pre_build_hook(move |home| {
                 write_pre_tool_hook(home, matcher, &hook_output)
