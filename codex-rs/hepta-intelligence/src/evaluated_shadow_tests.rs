@@ -490,6 +490,70 @@ fn ledger_conflict_and_capacity_cannot_report_learning_recorded() {
     drop(reader);
     drop(ledger);
     assert_eq!(closed_ledger_bytes(&path), before_closed);
+
+    let path = temp.path().join("faulted-ledger");
+    #[cfg(windows)]
+    {
+        let (ledger, mut reader) = ledger_at(&path, &fixture);
+        let original = locked_bytes(&mut reader);
+        let contender = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(&path)
+            .unwrap();
+        assert!(matches!(
+            DurableLedger::recover(
+                contender,
+                digest("host-authorized-ledger"),
+                /*max_records*/ 1,
+                LedgerRecovery::Unacknowledged,
+            ),
+            Err(DurableLedgerError::Busy)
+        ));
+        assert!(ledger.records().unwrap().is_empty());
+        assert_eq!(locked_bytes(&mut reader), original);
+        drop(reader);
+        drop(ledger);
+
+        // A closed-owner fixture isolates recovery from live Windows locking.
+        let corrupt = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(&path)
+            .unwrap();
+        corrupt.set_len(/*size*/ 0).unwrap();
+        corrupt.sync_all().unwrap();
+        assert!(matches!(
+            DurableLedger::recover(
+                corrupt,
+                digest("host-authorized-ledger"),
+                /*max_records*/ 1,
+                LedgerRecovery::Unacknowledged,
+            ),
+            Err(DurableLedgerError::MissingHeader)
+        ));
+    }
+    #[cfg(not(windows))]
+    {
+        let (mut ledger, _) = ledger_at(&path, &fixture);
+        OpenOptions::new()
+            .write(true)
+            .open(&path)
+            .unwrap()
+            .set_len(/*size*/ 0)
+            .unwrap();
+        let mut ports = Ports::new(&fixture);
+        assert!(matches!(
+            run_evaluated_shadow_v1(fixture.request(), &mut ledger, &mut ports, /*now*/ 50),
+            Err(EvaluatedShadowError::Ledger(
+                ProductionLedgerError::Durable(DurableLedgerError::Corrupt)
+            ))
+        ));
+        assert!(matches!(
+            ledger.records(),
+            Err(ProductionLedgerError::Durable(DurableLedgerError::Poisoned))
+        ));
+    }
 }
 
 #[test]

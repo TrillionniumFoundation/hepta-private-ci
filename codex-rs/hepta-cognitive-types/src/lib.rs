@@ -13,6 +13,9 @@ pub mod lane_c;
 // Keep the historical typed shadow API path while preserving root readout exports.
 pub mod memory_cell;
 mod memory_cell_shadow;
+mod memory_cell_values;
+mod memory_inventory;
+mod memory_inventory_values;
 pub mod wire;
 
 pub use memory_cell::MemoryOperationV1;
@@ -22,6 +25,23 @@ pub use memory_cell::MemoryReadoutV1;
 pub use memory_cell::MemoryRequestV1;
 pub use memory_cell::decode_memory_readout_v1;
 pub use memory_cell::decode_memory_request_v1;
+pub use memory_cell_values::MemoryCellKindV1;
+pub use memory_cell_values::execute_memory_cell_program_v1;
+pub use memory_cell_values::validate_memory_cell_value_v1;
+pub use memory_inventory::MemoryInventoryReadoutV1;
+pub use memory_inventory::MemoryInventoryRequestV1;
+pub use memory_inventory::decode_memory_inventory_readout_v1;
+pub use memory_inventory::decode_memory_inventory_request_v1;
+pub use memory_inventory_values::MemoryInventoryExecutionStatusV1;
+pub use memory_inventory_values::MemoryInventoryExecutionV1;
+pub use memory_inventory_values::MemoryInventoryKindV1;
+pub use memory_inventory_values::MemoryInventoryOpcodeV1;
+pub use memory_inventory_values::MemoryInventoryPolicyV1;
+pub use memory_inventory_values::MemoryInventoryProgramV1;
+pub use memory_inventory_values::MemoryInventoryStepV1;
+pub use memory_inventory_values::MemoryInventoryValueV1;
+pub use memory_inventory_values::execute_memory_inventory_program_v1;
+pub use memory_inventory_values::validate_memory_inventory_value_v1;
 
 use std::collections::BTreeSet;
 use std::error::Error as StdError;

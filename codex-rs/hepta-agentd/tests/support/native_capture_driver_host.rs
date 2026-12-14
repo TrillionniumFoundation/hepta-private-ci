@@ -75,7 +75,14 @@ impl DriverHost {
         } else {
             #[cfg(any(target_os = "linux", target_os = "macos"))]
             {
-                fixture.tempdir_in("/tmp")?
+                // Preserve the dedicated scratch override when the common
+                // socket root is absent; production ancestry checks still run.
+                let fixture_root = std::env::var_os("HEPTA_NATIVE_CAPTURE_TEST_TMPDIR");
+                fixture.tempdir_in(
+                    fixture_root
+                        .as_deref()
+                        .map_or_else(|| std::path::Path::new("/tmp"), std::path::Path::new),
+                )?
             }
             #[cfg(not(any(target_os = "linux", target_os = "macos")))]
             {

@@ -10,6 +10,7 @@ pub mod cell_worker;
 pub mod durable_control;
 mod generation_step;
 mod neuron_feature;
+pub mod pinned_projection_v1;
 pub mod sequence_feature_v3;
 mod shared_feature_snapshot;
 pub mod shared_feature_v2;
