@@ -353,12 +353,16 @@
         {
           "path": "codex-rs/hepta-supervisor/src/daemon_client.rs",
           "symbol": "pub async fn signed_upgrade(",
-          "role": "signed_request_transport"
+          "role": "signed_request_transport",
+          "ownerModule": "runtime.supervisor",
+          "buildTarget": "codex-hepta-supervisor"
         },
         {
           "path": "codex-rs/hepta-supervisor/src/daemon_client.rs",
           "symbol": "pub async fn signed_rollback(",
-          "role": "signed_request_transport"
+          "role": "signed_request_transport",
+          "ownerModule": "runtime.supervisor",
+          "buildTarget": "codex-hepta-supervisor"
         }
       ],
       "tests": [
@@ -390,12 +394,16 @@
         {
           "path": "codex-rs/hepta-supervisor/src/lock_metrics.rs",
           "symbol": "pub(crate) async fn lock(",
-          "role": "existing_mutex_observation"
+          "role": "existing_mutex_observation",
+          "ownerModule": "runtime.supervisor",
+          "buildTarget": "codex-hepta-supervisor"
         },
         {
           "path": "codex-rs/hepta-supervisor/src/durable_publish.rs",
           "symbol": "pub(crate) fn write_atomic(",
-          "role": "durable_snapshot_publication"
+          "role": "durable_snapshot_publication",
+          "ownerModule": "runtime.supervisor",
+          "buildTarget": "codex-hepta-supervisor"
         }
       ],
       "tests": [
@@ -433,17 +441,23 @@
         {
           "path": "codex-rs/hepta-supervisor/src/daemon_client_roster.rs",
           "symbol": "pub(super) async fn collect(",
-          "role": "bounded_complete_client_assembly"
+          "role": "bounded_complete_client_assembly",
+          "ownerModule": "runtime.supervisor",
+          "buildTarget": "codex-hepta-supervisor"
         },
         {
           "path": "codex-rs/hepta-supervisor/src/daemon_roster.rs",
           "symbol": "pub(super) async fn page<D: ProcessDriver>(",
-          "role": "fresh_server_snapshot"
+          "role": "fresh_server_snapshot",
+          "ownerModule": "runtime.supervisor",
+          "buildTarget": "codex-hepta-supervisor"
         },
         {
           "path": "codex-rs/hepta-supervisor/src/daemon_roster_codec.rs",
           "symbol": "pub(crate) fn snapshot(",
-          "role": "bounded_snapshot_identity"
+          "role": "bounded_snapshot_identity",
+          "ownerModule": "runtime.supervisor",
+          "buildTarget": "codex-hepta-supervisor"
         }
       ],
       "tests": [
