@@ -1,0 +1,30 @@
+{
+  "schema": "ndu-auditor-import-checks-v1",
+  "checks": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/neural/critic_specialization/verify_algebra.py",
+      "exit_code": 0
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/neural/decoder_affine/analyze_decoder_affine.py",
+      "exit_code": 0
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/neural/decoder_affine/cpu/analyze_decoder_affine_cpu.py",
+      "exit_code": 0
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/neural/lazy_decoder/analyze_lazy_decoder.py",
+      "exit_code": 0
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/neural/v2/analyze_control_v2.py",
+      "exit_code": 0
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/neural/v2/compare_control_replay.py",
+      "exit_code": 0
+    }
+  ],
+  "scope": "CLI import and help only; no numerical experiment rerun."
+}

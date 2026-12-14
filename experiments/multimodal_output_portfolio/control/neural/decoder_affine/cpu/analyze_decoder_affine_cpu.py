@@ -38,10 +38,12 @@ def close(a, b, tolerance, label):
 
 
 def exact(a, b, label):
-    try:
-        equal = np.array_equal(a, b)
-    except ValueError:
+    # NumPy array_equal returns False for identical ragged Python paths in 2.3.
+    # Compare JSON/Python containers directly; numeric arrays retain exact equality.
+    if isinstance(a, (list, tuple)) and isinstance(b, (list, tuple)):
         equal = a == b
+    else:
+        equal = np.array_equal(a, b)
     if not equal:
         raise AssertionError(label)
 
@@ -297,7 +299,7 @@ def audit(args):
               "float64_factor_argmin_disagreements": 0, "unchanged_latent_node_arrays": 0,
               "paired_policy_requests": 0, "maximum_utility_replay_error": 0.,
               "maximum_weight_solve_error": 0., "neural_hook_checks": 0, "cpu_accounting_checks": 0}
-    rows = []
+    rows, differences = [], {}
 
     for record in result["runs"]:
         identity = tuple(record[k] for k in ("seed", "mode", "arm"))
