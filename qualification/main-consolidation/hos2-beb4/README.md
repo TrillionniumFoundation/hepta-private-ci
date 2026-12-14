@@ -39,3 +39,7 @@ The original repository just fmt passed. Normal Cargo workspace lock generation 
 The original caller-proof self-test and full source verification passed. The original 17 parser unit tests reported nine instances of a macOS temporary-root canonicalization error (/var versus /private/var). This actual failure is retained for a separate path-handling correction; no classification, assertion or selector was relaxed.
 
 Bazel lock generation, Rust compilation and bounded native tests remain pending. Earlier source-review statements describe that earlier phase. No device, kernel, production-authority or platform acceptance is asserted.
+
+### macOS caller-proof follow-up
+
+The separate caller-proof correction canonicalizes the API root once before indexing. Explicit manifest paths keep their existing meaning. All 17 original parser unit tests now pass against the same formatted HOS2 Rust source, using the normal macOS temporary directory. The nine earlier errors remain in the preceding phase's record. The scanner, classifications, tests and assertions are unchanged.

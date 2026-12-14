@@ -1577,5 +1577,38 @@
       }
     ],
     "no_device_or_production_qualification": true
+  },
+  "root_caller_path_fix": {
+    "parent_source_commit": "4c1bfa6c993e7bdfcd88f696c93ad049f782c52e",
+    "path": "scripts/verify_hepta_callers.py",
+    "before_sha256": "e42fb09f4165067053852821a4b901e21c4a521468a01d11150feb605bf7e21b",
+    "after_sha256": "2d9bcbff55e9d2f77d308507e3a349466a50582d60a4fe9e0739b61b83fa6cb7",
+    "only_change": "Canonicalize the verify API root before relative source indexing; explicit manifest paths retain cwd semantics.",
+    "unchanged": [
+      "scanner",
+      "typed receiver logic",
+      "source escape and symlink guards",
+      "classification manifests",
+      "all original test methods"
+    ],
+    "original_failure_retained": {
+      "job": "1a2735f5173-10ced-17089",
+      "tests": 17,
+      "errors": 9
+    },
+    "actual_fixed_test_result": {
+      "job": "1a2736b1d6f-10ced-17197",
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0,
+      "stderr_sha256": "552c5ae4f88e00cdf002cb77306edc9e7056baa400e347d9932b4a684ff5f131",
+      "source_preparation_sha256": "84ae0c31cb50c9b735bbd95efc34ce370fa559a36096fb21c5b293c908cfac87",
+      "Rust_text_files": 7174,
+      "source_after_unchanged": true,
+      "TMPDIR_override": false
+    },
+    "Bazel_and_native_tests_still_pending": true
   }
 }
