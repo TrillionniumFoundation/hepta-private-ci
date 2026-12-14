@@ -1,5 +1,5 @@
 {
-  "schema": "hepta.ndu.output-portfolio.mathematical-witnesses.v1",
+  "schema": "hepta.ndu.output-portfolio.mathematical-witnesses.v2",
   "evidence_type": "exact rational algebra and finite-model enumeration",
   "stochastic_neural_training": false,
   "checks": {
@@ -307,6 +307,38 @@
         "decimal": 0.5
       },
       "scope": "decoder/controller sees only the aliased code and fresh randomness"
+    },
+    "privileged_lookahead_counterexample": {
+      "scope": "fixed information, unobserved equiprobable bit, risk-neutral two-stage control",
+      "future_observation": "constant; no reward or hidden bit is revealed before the terminal action",
+      "training_only_label_use_is_test_leakage": false,
+      "oracle_expected_maximum": {
+        "exact": "1",
+        "decimal": 1.0
+      },
+      "best_information_admissible_expected_reward": {
+        "exact": "1/2",
+        "decimal": 0.5
+      },
+      "continuation_utility_cost": {
+        "exact": "3/4",
+        "decimal": 0.75
+      },
+      "privileged_continuation_label": {
+        "exact": "1/4",
+        "decimal": 0.25
+      },
+      "causal_continuation_value": {
+        "exact": "-1/4",
+        "decimal": -0.25
+      },
+      "privileged_label_selected_action": "continue",
+      "optimal_deployable_action": "stop",
+      "deployable_regret_if_following_privileged_label": {
+        "exact": "1/4",
+        "decimal": 0.25
+      },
+      "repair": "Choose the future action with a frozen target-free policy, then score that chosen path using training targets; conditional regression is policy evaluation, not an exact optimality certificate."
     }
   }
 }

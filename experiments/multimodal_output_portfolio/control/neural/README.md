@@ -41,3 +41,9 @@ trajectory risk, general FBSDE training or a foundation model. OOD has four
 unseen clean factor combinations with repeated noisy inputs; latency samples
 are three repetitions of one request, not p95. See the interpretation audit in
 `PROTOCOL.md` before reporting results.
+
+The two-step critic teacher is target-informed oracle-label distillation. Taking
+the maximum of per-target future utilities before regression can be optimistic
+under partial observation; it is not generally Bayes-consistent deployable Q.
+This distinction does not imply test-label leakage. The frozen execution and
+its negative or positive outcomes must retain this interpretation.

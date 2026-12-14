@@ -31,7 +31,7 @@ parameter-matched ordinary-gate comparison.
   selects the best fixed schedule and feedback stopping penalty. Test and OOD
   labels are accessed only after online action traces have been frozen.
 - A refinement action updates one modality's latent and decodes that head.
-  A trained critic approximates complete finite-horizon Q targets for at most
+  A trained critic distills privileged finite-horizon oracle labels for at most
   two refinements, including STOP and dense-MAC costs. The training teacher
   enumerates every legal successor, rather than substituting one-step marginal
   gain for continuation. Its inputs are compressed latent state, current
@@ -120,10 +120,11 @@ Only this explanatory document and README may change during that execution.
    or exchange updated cross-modal latents. The controller sees four branches
    and the utility couples their qualities. A fully interacting joint field is
    not tested here.
-5. **Q scope:** exact enumeration produces labels for a depth-two tree under
-   the frozen generator. A small critic regresses on compressed observations.
-   This does not prove exact learned Q values, Bellman consistency outside this
-   tree or global optimality.
+5. **Q scope:** exact enumeration produces target-informed labels for a
+   depth-two tree under the frozen generator. A small critic regresses on
+   compressed observations. This does not prove exact learned Q values,
+   executable-policy Bellman consistency or global optimality. See the
+   privileged-label distinction below.
 6. **Ablation scope:** matching trainable parameters and dense MACs does not
    match wall time. Hepta performs additional special/scalar functions. The
    ordinary branch is a sigmoid substitute in the same structure, not a broad
@@ -134,3 +135,26 @@ Only this explanatory document and README may change during that execution.
 8. **Statistical scope:** all three paired training seeds share the data. Report
    paired seed differences, their mean/spread/signs. Do not treat seed-by-case
    cells as independent tasks, especially for the four OOD clean targets.
+
+## Privileged teacher labels versus implementable continuation
+
+At a training root, the teacher takes the maximum over second-action terminal
+utilities separately for each training target, and only then regresses those
+labels on the controller's observations. Under noisy partial observation,
+
+`E[max_j U_j(target) | features] >= max_j E[U_j(target) | features]`.
+
+The inequality can be strict: with two equally likely hidden target states and
+two actions each succeeding only in its corresponding hidden state, the
+target-informed maximum is always one, while a controller without informative
+observations achieves at most one half. Therefore even infinite critic capacity
+does not generally make this two-step teacher a Bayes-consistent deployable Q
+teacher. Current features also omit the core's content/voltage/adaptation/event
+state tensors, retaining only latent outputs, summaries, counts and budget.
+
+This is **privileged oracle-label distillation**, not a test-label leak: clean
+targets are used only in training-label construction, validation selection and
+offline evaluation; the online policy API still receives no test target. The
+frozen run tests whether that distilled policy helps empirically. A later
+implementable-policy Bellman correction must be a separately versioned protocol
+with a fixed observation model, rather than a retroactive relabeling of this run.

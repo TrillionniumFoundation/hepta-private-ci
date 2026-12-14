@@ -195,12 +195,40 @@ def encoder_aliasing_counterexample() -> dict:
     }
 
 
+def privileged_lookahead_counterexample() -> dict:
+    # The hidden fair bit is never observed before the terminal guess.
+    hidden = (0, 1)
+    pay = F(3, 4)
+    oracle = sum(F(max(int(a == h) for a in hidden), 2) for h in hidden)
+    admissible = max(sum(F(int(a == h), 2) for h in hidden) for a in hidden)
+    for probability_of_zero in (F(0), F(1, 4), F(1, 2), F(1)):
+        randomized = (probability_of_zero + 1 - probability_of_zero) / 2
+        assert randomized == admissible
+    privileged_continue, causal_continue, stop = oracle - pay, admissible - pay, F(0)
+    assert oracle == 1 and admissible == F(1, 2)
+    assert privileged_continue > stop > causal_continue
+    return {
+        "scope": "fixed information, unobserved equiprobable bit, risk-neutral two-stage control",
+        "future_observation": "constant; no reward or hidden bit is revealed before the terminal action",
+        "training_only_label_use_is_test_leakage": False,
+        "oracle_expected_maximum": scalar(oracle),
+        "best_information_admissible_expected_reward": scalar(admissible),
+        "continuation_utility_cost": scalar(pay),
+        "privileged_continuation_label": scalar(privileged_continue),
+        "causal_continuation_value": scalar(causal_continue),
+        "privileged_label_selected_action": "continue",
+        "optimal_deployable_action": "stop",
+        "deployable_regret_if_following_privileged_label": scalar(-causal_continue),
+        "repair": "Choose the future action with a frozen target-free policy, then score that chosen path using training targets; conditional regression is policy evaluation, not an exact optimality certificate.",
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     report = {
-        "schema": "hepta.ndu.output-portfolio.mathematical-witnesses.v1",
+        "schema": "hepta.ndu.output-portfolio.mathematical-witnesses.v2",
         "evidence_type": "exact rational algebra and finite-model enumeration",
         "stochastic_neural_training": False,
         "checks": {
@@ -211,6 +239,7 @@ def main() -> None:
             "hard_budget_counterexample": hard_budget_counterexample(),
             "feedback_counterexample": feedback_counterexample(),
             "encoder_aliasing_counterexample": encoder_aliasing_counterexample(),
+            "privileged_lookahead_counterexample": privileged_lookahead_counterexample(),
         },
     }
     encoded = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
