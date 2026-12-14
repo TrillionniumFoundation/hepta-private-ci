@@ -1,0 +1,40 @@
+{
+  "schema": "muni-checkpoint-inventory-v1",
+  "complete": false,
+  "repository": "32V/MUNI",
+  "revision": "052aabbb6f07673a671edae187280a4196fb5917",
+  "expected_bytes": 1315848919,
+  "expected_sha256": "067063aa20bfd2c78f00557e21458228aa7e6db5c1542661b9fd3d13912ad523",
+  "source_sha256": "ab73e343edb9009173bcef2417d1229259b2de69c2fed487b135deb069b46398",
+  "protocol_sha256": "36918f30b43cf5fa7e3d0f425576a9ffd0b1f0824806451ba7b0c0b10a95912b",
+  "python": "3.14.4",
+  "utc_start": "2026-12-14T17:32:50.748331+00:00",
+  "device": "cpu",
+  "storage_mode": "file_mmap",
+  "cloud_run": false,
+  "checkpoint_loaded": false,
+  "neural_forward_calls": 0,
+  "training_steps": 0,
+  "phases": {},
+  "failures": [
+    "Traceback (most recent call last):\n  File \"operator-task-workspace/muni-checkpoint-root-20261214-v1/inventory_checkpoint.py\", line 56, in main\n    if time.perf_counter()-tick>600: raise TimeoutError(\"600-second download bound\")\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: 600-second download bound\n"
+  ],
+  "unsupported": [],
+  "file_size_limit": [
+    -1,
+    -1
+  ],
+  "resource_limits_modified": false,
+  "cache_hit": false,
+  "partial_download": {
+    "bytes": 1009778688,
+    "sha256_prefix": "54cfa92a4480a5d5fa7e28c4049b06e193a4c21c015c064493a62e0c07b08f26"
+  },
+  "seconds": 611.9400654439814,
+  "peak_rss_bytes": 30007296,
+  "process_cpu_seconds": 2.51828,
+  "final_file_size_limit": [
+    -1,
+    -1
+  ]
+}

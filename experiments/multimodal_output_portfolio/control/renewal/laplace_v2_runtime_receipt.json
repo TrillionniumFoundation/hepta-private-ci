@@ -1,0 +1,144 @@
+{
+  "schema": "renewal-laplace-v2-runtime-receipt-v1",
+  "job_id": "1a276147721-10ced-1aca5",
+  "idempotency_key": "ndu-renewal-laplace-v2-actual-v1-20261214",
+  "state": "succeeded",
+  "exit_code": 0,
+  "output_complete": true,
+  "output_durable": true,
+  "source_compile_job": "1a27613b111-10ced-1ac95",
+  "source_compile_complete": true,
+  "limits": {
+    "science_seconds": 120,
+    "durable_seconds": 150,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100
+  },
+  "summary_sha256": "dd8e60bd498f577c022d3a218f933842749f6f32168954ff43ec827b07831872",
+  "manifest_sha256": "b25fd48a0c8ff598be3ed75b7ee9311ff51c36a1b8e2dc2bf34385dea7b46d2e",
+  "source_bindings": [
+    {
+      "name": "renewal_reference.py",
+      "bytes": 9376,
+      "sha256": "662be979fdec1eebaef3817ea63d7ba04452bc678d648f31e0adc9e179f2d7f1",
+      "blobsha": "f86da7fdcb20d38844240b1882a36d458a77c72d"
+    },
+    {
+      "name": "verify_renewal_v1.py",
+      "bytes": 11442,
+      "sha256": "d2d4c97e32e34df69c807989aaef1a267b6b714af2c70239af7cadc7c8534c77",
+      "blobsha": "fdc7c6012e1102e54549b8a02eed686db57a4b5f"
+    },
+    {
+      "name": "renewal_reference_v2.py",
+      "bytes": 9629,
+      "sha256": "5a491cf08d27121783e9f45fb829829eab802e58bc979468f7dbc602a59f8b3b",
+      "blobsha": "3dda28a95ec25d3a144a0fac9ca21b645e41ea56"
+    },
+    {
+      "name": "verify_renewal_v2_regression.py",
+      "bytes": 10526,
+      "sha256": "7d55d62412b16640751234f8c93f5091c4dd10eef83fb4101c4a3c9a40e91f51",
+      "blobsha": "bc8357368c5a23898af9cbeb87b0921a8be8be19"
+    },
+    {
+      "name": "verify_laplace_boundary_v2.py",
+      "bytes": 7450,
+      "sha256": "1d5a9d199f73a3961ad798febcf300bb560648fdc928cd6ff200c3a153cd0ec0",
+      "blobsha": "221f2a98d08a412d71880b904a424ffdd1b46aa6"
+    },
+    {
+      "name": "LAPLACE_V2_PROTOCOL.md",
+      "bytes": 3661,
+      "sha256": "b2fc2287785aec67906a0b79e583062b88d41d3ec09d687ca264e7b358bac350",
+      "blobsha": "a0ad54d973882a9b843ccd97b2db0de5795a642c"
+    }
+  ],
+  "result_members": [
+    {
+      "path": "analysis.json",
+      "bytes": 41173,
+      "sha256": "c27e93fc0be39a3e90b7f5d36036077fc9a2fb22a1e271dd9d3b0b832bca7244"
+    },
+    {
+      "path": "boundary_partial.json",
+      "bytes": 39823,
+      "sha256": "a04fc762ab10a3ec159a51b6e02e528df53c81d03b62c0235fb24e8e87ebc752"
+    },
+    {
+      "path": "deterministic_regression/analysis.json",
+      "bytes": 693928,
+      "sha256": "b5825f1317bae6141ed7980a231a1ff9337eeddd4a368825fa587cb56e5f378a"
+    },
+    {
+      "path": "deterministic_regression/artifact-manifest.json",
+      "bytes": 528,
+      "sha256": "c8dc5c6eb88143d6a48bf53429346d51246e21a06e1feec3bae850e742b25a03"
+    },
+    {
+      "path": "deterministic_regression/partial.json",
+      "bytes": 691542,
+      "sha256": "0b4a53a0c0e54c5ba2630f7a68edd77429868ca6b60feaa8eaa21f65f62edcdd"
+    },
+    {
+      "path": "deterministic_regression/summary.json",
+      "bytes": 1152,
+      "sha256": "62cf17c575546494097362e5514bf132f042922059c2a954515e057b18addc10"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 3563,
+      "sha256": "dd8e60bd498f577c022d3a218f933842749f6f32168954ff43ec827b07831872"
+    }
+  ],
+  "boundary_cases": 57,
+  "max_v2_relative_error": "6.02297613380268031953347053287160796705496718114831744101673170355951362651328750130575712E-15",
+  "legacy_exceptions": 9,
+  "legacy_finite_relative_failures": 12,
+  "nonnegative_drift_identical_cases": 32,
+  "regression_summary": {
+    "schema": "frozen-renewal-reference-v2-deterministic-regression",
+    "complete": true,
+    "source_sha256": "7d55d62412b16640751234f8c93f5091c4dd10eef83fb4101c4a3c9a40e91f51",
+    "reference_sha256": "5a491cf08d27121783e9f45fb829829eab802e58bc979468f7dbc602a59f8b3b",
+    "protocol_sha256": "b2fc2287785aec67906a0b79e583062b88d41d3ec09d687ca264e7b358bac350",
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "model_calls": 0,
+    "training_steps": 0,
+    "failures": [],
+    "warnings": [],
+    "work": {
+      "density_calls": 444507,
+      "killed_density_calls": 134760,
+      "laplace_calls": 1905
+    },
+    "mean_closure_counterexample": {
+      "center_hit": 0.3173105078629141,
+      "mixture_hit": 0.3753447399948449,
+      "mixture_minus_center": 0.05803423213193082
+    },
+    "invalid_inputs_rejected": 6,
+    "seconds": 0.4804224419640377,
+    "process_cpu_seconds": 0.667921,
+    "peak_rss_bytes": 76541952,
+    "cases": 324,
+    "laplace_cases": 9,
+    "sampling_cases": 0,
+    "max_cdf_error": 7.771561172376096e-16,
+    "max_count_mean_error": 3.597122599785507e-14,
+    "max_frozen_mean_difference": 1.5442308245933623,
+    "max_laplace_error": 4.973799150320701e-14
+  },
+  "elapsed_seconds": 0.4900172509951517,
+  "process_cpu_seconds": 0.673803,
+  "peak_rss_bytes": 76955648,
+  "training_steps": 0,
+  "model_calls": 0,
+  "new_monte_carlo_paths": 0,
+  "staging_aliases": {
+    "verify_renewal_v1.py": "unchanged published control/renewal/verify_renewal.py, blob fdc7c6012e1102e54549b8a02eed686db57a4b5f"
+  },
+  "scope": "Finite floating-point cancellation correction; original v1 and evidence retained. No new renewal model, training or parameter-quality claim."
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "muni-saved-evidence-independent-audit-v1",
+  "complete": false,
+  "failures": [
+    "Traceback (most recent call last):\n  File \"operator-task-workspace/muni-independent-runtime-20261214-v1/verify_saved_evidence.py\", line 88, in main\n    assert counter[\"linear_calls\"] == counter[\"batch_calls\"] * len(linear_weights)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  ],
+  "analyzer_sha256": "b8a02bdfa332f7268f479d40273bea0bbeffe95a4494b2e6d5eb53a7ac42cd9a",
+  "scope": [
+    "Original file identities, saved arrays and ledgers only.",
+    "No checkpoint loading, neural forward, optimizer or native HIA execution.",
+    "Inventory tensor identities are cross-checked against saved bindings, not rehashed from model weights.",
+    "Saved seeded inputs are checked for geometry and finiteness; Torch RNG generation is not repeated.",
+    "Finite saved-case conformance is not natural-media quality or general control optimality."
+  ],
+  "new_model_forwards": 0,
+  "new_training_steps": 0,
+  "new_native_calls": 0,
+  "seconds": 0.007016213960014284
+}

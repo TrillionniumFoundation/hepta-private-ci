@@ -1,0 +1,13 @@
+{
+  "schema": "muni-static-ledger-auditor-correction-v1",
+  "original_analyzer_sha256": "b8a02bdfa332f7268f479d40273bea0bbeffe95a4494b2e6d5eb53a7ac42cd9a",
+  "corrected_analyzer_sha256": "dd590ab0881743b81e8c07b6b3824d8f614310449cfe97984c4720e8e3a039bc",
+  "pinned_upstream_mlp_git_blob": "78250faa1392b28dc4f49c034592a083459ddccb",
+  "cause": "The first auditor assumed every two-dimensional Linear weight executed on every image-denoiser call. Pinned MLPFlowDenoiser.forward omits context_proj for the unconditional CFG branch.",
+  "correction": "Two context_proj weights execute on 176 conditional calls, while other image Linear weights execute on all 352 calls. Exact recorded hook counts and MACs then agree.",
+  "numeric_tolerances_changed": false,
+  "original_scientific_source_or_outputs_changed": false,
+  "new_model_forwards": 0,
+  "new_native_calls": 0,
+  "failures_preserved": true
+}
