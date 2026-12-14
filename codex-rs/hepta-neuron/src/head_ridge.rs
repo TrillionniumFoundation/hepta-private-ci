@@ -5,8 +5,8 @@
 //! integer residual bounds their distance from the unique real minimizer.
 //! The result is an immutable candidate in the source generation. Its owner
 //! still supplies feature/target semantics and evaluates downstream behavior.
-//! The separate SDD entry solves a declared convex quadratic without asserting
-//! that finite bounded rows jointly realize those declared coefficients.
+//! Separate SDD and integer-congruence entries solve checked convex quadratic
+//! declarations without asserting that finite bounded rows jointly realize them.
 
 use std::collections::BTreeSet;
 use std::fmt;
@@ -15,6 +15,7 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
 use crate::CellHeadV1;
+use crate::HeadCongruenceMomentsV1;
 use crate::HeadLearningContractV1;
 use crate::HeadSddMomentsV1;
 use crate::HeadStatisticsV1;
@@ -156,7 +157,27 @@ pub fn compile_head_sdd_ridge_v1(
     )
 }
 
-// Only the two checked concrete types above can reach this private view.
+/// Solve original moments after an exact integer congruence proves Gram PSD.
+/// The change of basis is used only for admission; the objective stays unchanged.
+pub fn compile_head_congruence_ridge_v1(
+    moments: &HeadCongruenceMomentsV1,
+    prior: &CellHeadV1,
+    config: &HeadRidgeConfigV1,
+) -> Result<HeadRidgeSolutionV1, HeadRidgeErrorV1> {
+    compile_ridge_moments(
+        RidgeMoments {
+            contract: moments.contract(),
+            sample_count: moments.sample_count(),
+            gram_q48: moments.gram_q48(),
+            rhs_q48: moments.rhs_q48(),
+            digest: moments.digest(),
+        },
+        prior,
+        config,
+    )
+}
+
+// Only the three checked concrete types above can reach this private view.
 struct RidgeMoments<'a> {
     contract: &'a HeadLearningContractV1,
     sample_count: usize,
