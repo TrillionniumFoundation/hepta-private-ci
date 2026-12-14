@@ -2130,5 +2130,20 @@
         "No production schema, 16--32-row contract or option ordering was changed."
       ]
     }
+  },
+  "two_layer_middle_removal_synthetic": {
+    "scope": "New synthetic scalar research only; no Runtime, HIA, full-ABI, model-quality, or financial evidence.",
+    "source_sha256": "199f5e18db945f357ff153614fe6b58d3f4c819cb57bf0e657dcd59eaae726ee",
+    "result_sha256": "c5ba0d08bd66bcad1d81bab311ab8379d597b5e382abf8bb955a09a6c7f3b6a6",
+    "exact_arithmetic": "Fraction / ReLU; old C v=1; new C v=3/2 with residual1/2 rejected; stale residual1",
+    "numerical_f32_gelu": {
+      "old_C_weight": 1.0232797861099243,
+      "fresh_C_residual": 0.737982988357544
+    },
+    "write_disjoint_dependency_proved": true,
+    "suffix_rejection_then_changed_acceptance_and_exception_checked": true,
+    "no_rejected_history_resurrection": true,
+    "all_passed": true,
+    "actual_Rust_HIA_ABI_executed_by_this_oracle": false
   }
 }

@@ -1,0 +1,559 @@
+{
+  "schema": "hepta.wsp.synthetic-middle-removal-oracle.v1",
+  "scope": "New synthetic scalar research only; no Runtime, HIA, full-ABI, model-quality, or financial evidence.",
+  "source_sha256": "199f5e18db945f357ff153614fe6b58d3f4c819cb57bf0e657dcd59eaae726ee",
+  "fixed_requests": [
+    {
+      "name": "A",
+      "kind": "first",
+      "target": 1
+    },
+    {
+      "name": "B",
+      "kind": "first",
+      "target": 2
+    },
+    {
+      "name": "C",
+      "kind": "last",
+      "target": 2
+    },
+    {
+      "name": "D",
+      "kind": "last",
+      "target": 1
+    }
+  ],
+  "readout_guard": {
+    "bound": "3/2",
+    "maximum_residual": "1/4"
+  },
+  "exact_relu": {
+    "mode": "exact_relu",
+    "old_ABC": [
+      {
+        "request": "A",
+        "accepted": true,
+        "hidden": "1",
+        "proposed": "1",
+        "residual": null,
+        "after": {
+          "scalars": [
+            "1",
+            "0"
+          ],
+          "owners": {
+            "u": "A"
+          },
+          "accepted": [
+            "A"
+          ]
+        }
+      },
+      {
+        "request": "B",
+        "accepted": true,
+        "hidden": "2",
+        "proposed": "2",
+        "residual": null,
+        "after": {
+          "scalars": [
+            "2",
+            "0"
+          ],
+          "owners": {
+            "u": "B"
+          },
+          "accepted": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      {
+        "request": "C",
+        "accepted": true,
+        "hidden": "2",
+        "proposed": "1",
+        "residual": "0",
+        "after": {
+          "scalars": [
+            "2",
+            "1"
+          ],
+          "owners": {
+            "u": "B",
+            "v": "C"
+          },
+          "accepted": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      }
+    ],
+    "delete_B_fresh": [
+      {
+        "request": "A",
+        "accepted": true,
+        "hidden": "1",
+        "proposed": "1",
+        "residual": null,
+        "after": {
+          "scalars": [
+            "1",
+            "0"
+          ],
+          "owners": {
+            "u": "A"
+          },
+          "accepted": [
+            "A"
+          ]
+        }
+      },
+      {
+        "request": "C",
+        "accepted": false,
+        "hidden": "1",
+        "proposed": "3/2",
+        "residual": "1/2",
+        "after": {
+          "scalars": [
+            "1",
+            "0"
+          ],
+          "owners": {
+            "u": "A"
+          },
+          "accepted": [
+            "A"
+          ]
+        }
+      }
+    ],
+    "old_C_stale_residual": "1",
+    "stale_patch_is_different": true,
+    "rejected_C_not_resurrected": true,
+    "old_ABCD": [
+      {
+        "request": "A",
+        "accepted": true,
+        "hidden": "1",
+        "proposed": "1",
+        "residual": null,
+        "after": {
+          "scalars": [
+            "1",
+            "0"
+          ],
+          "owners": {
+            "u": "A"
+          },
+          "accepted": [
+            "A"
+          ]
+        }
+      },
+      {
+        "request": "B",
+        "accepted": true,
+        "hidden": "2",
+        "proposed": "2",
+        "residual": null,
+        "after": {
+          "scalars": [
+            "2",
+            "0"
+          ],
+          "owners": {
+            "u": "B"
+          },
+          "accepted": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      {
+        "request": "C",
+        "accepted": true,
+        "hidden": "2",
+        "proposed": "1",
+        "residual": "0",
+        "after": {
+          "scalars": [
+            "2",
+            "1"
+          ],
+          "owners": {
+            "u": "B",
+            "v": "C"
+          },
+          "accepted": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      },
+      {
+        "request": "D",
+        "accepted": true,
+        "hidden": "2",
+        "proposed": "1/2",
+        "residual": "0",
+        "after": {
+          "scalars": [
+            "2",
+            "1/2"
+          ],
+          "owners": {
+            "u": "B",
+            "v": "D"
+          },
+          "accepted": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      }
+    ],
+    "delete_B_fresh_ABCD": [
+      {
+        "request": "A",
+        "accepted": true,
+        "hidden": "1",
+        "proposed": "1",
+        "residual": null,
+        "after": {
+          "scalars": [
+            "1",
+            "0"
+          ],
+          "owners": {
+            "u": "A"
+          },
+          "accepted": [
+            "A"
+          ]
+        }
+      },
+      {
+        "request": "C",
+        "accepted": false,
+        "hidden": "1",
+        "proposed": "3/2",
+        "residual": "1/2",
+        "after": {
+          "scalars": [
+            "1",
+            "0"
+          ],
+          "owners": {
+            "u": "A"
+          },
+          "accepted": [
+            "A"
+          ]
+        }
+      },
+      {
+        "request": "D",
+        "accepted": true,
+        "hidden": "1",
+        "proposed": "1",
+        "residual": "0",
+        "after": {
+          "scalars": [
+            "1",
+            "1"
+          ],
+          "owners": {
+            "u": "A",
+            "v": "D"
+          },
+          "accepted": [
+            "A",
+            "D"
+          ]
+        }
+      }
+    ],
+    "exception_after_reaccepted_D_restores_scalars_owners_history": true,
+    "before_exception_state_sha256": "0afe082878fe439dd3ef07240b2d1c391b0e20fc01f0eb28f740eccf8d572389",
+    "after_exception_state_sha256": "0afe082878fe439dd3ef07240b2d1c391b0e20fc01f0eb28f740eccf8d572389",
+    "successful_removal_would_differ": true
+  },
+  "numerical_gelu": {
+    "mode": "f32_libm_gelu",
+    "old_ABC": [
+      {
+        "request": "A",
+        "accepted": true,
+        "hidden": 0.8413447141647339,
+        "proposed": 1.0,
+        "residual": null,
+        "after": {
+          "scalars": [
+            "0000803f",
+            "00000000"
+          ],
+          "owners": {
+            "u": "A"
+          },
+          "accepted": [
+            "A"
+          ]
+        }
+      },
+      {
+        "request": "B",
+        "accepted": true,
+        "hidden": 1.9544997215270996,
+        "proposed": 2.0,
+        "residual": null,
+        "after": {
+          "scalars": [
+            "00000040",
+            "00000000"
+          ],
+          "owners": {
+            "u": "B"
+          },
+          "accepted": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      {
+        "request": "C",
+        "accepted": true,
+        "hidden": 1.9544997215270996,
+        "proposed": 1.0232797861099243,
+        "residual": 0.0,
+        "after": {
+          "scalars": [
+            "00000040",
+            "d5fa823f"
+          ],
+          "owners": {
+            "u": "B",
+            "v": "C"
+          },
+          "accepted": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      }
+    ],
+    "delete_B_fresh": [
+      {
+        "request": "A",
+        "accepted": true,
+        "hidden": 0.8413447141647339,
+        "proposed": 1.0,
+        "residual": null,
+        "after": {
+          "scalars": [
+            "0000803f",
+            "00000000"
+          ],
+          "owners": {
+            "u": "A"
+          },
+          "accepted": [
+            "A"
+          ]
+        }
+      },
+      {
+        "request": "C",
+        "accepted": false,
+        "hidden": 0.8413447141647339,
+        "proposed": 1.5,
+        "residual": 0.737982988357544,
+        "after": {
+          "scalars": [
+            "0000803f",
+            "00000000"
+          ],
+          "owners": {
+            "u": "A"
+          },
+          "accepted": [
+            "A"
+          ]
+        }
+      }
+    ],
+    "old_C_stale_residual": 1.1390689611434937,
+    "stale_patch_is_different": true,
+    "rejected_C_not_resurrected": true,
+    "old_ABCD": [
+      {
+        "request": "A",
+        "accepted": true,
+        "hidden": 0.8413447141647339,
+        "proposed": 1.0,
+        "residual": null,
+        "after": {
+          "scalars": [
+            "0000803f",
+            "00000000"
+          ],
+          "owners": {
+            "u": "A"
+          },
+          "accepted": [
+            "A"
+          ]
+        }
+      },
+      {
+        "request": "B",
+        "accepted": true,
+        "hidden": 1.9544997215270996,
+        "proposed": 2.0,
+        "residual": null,
+        "after": {
+          "scalars": [
+            "00000040",
+            "00000000"
+          ],
+          "owners": {
+            "u": "B"
+          },
+          "accepted": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      {
+        "request": "C",
+        "accepted": true,
+        "hidden": 1.9544997215270996,
+        "proposed": 1.0232797861099243,
+        "residual": 0.0,
+        "after": {
+          "scalars": [
+            "00000040",
+            "d5fa823f"
+          ],
+          "owners": {
+            "u": "B",
+            "v": "C"
+          },
+          "accepted": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      },
+      {
+        "request": "D",
+        "accepted": true,
+        "hidden": 1.9544997215270996,
+        "proposed": 0.5116398930549622,
+        "residual": 0.0,
+        "after": {
+          "scalars": [
+            "00000040",
+            "d5fa023f"
+          ],
+          "owners": {
+            "u": "B",
+            "v": "D"
+          },
+          "accepted": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      }
+    ],
+    "delete_B_fresh_ABCD": [
+      {
+        "request": "A",
+        "accepted": true,
+        "hidden": 0.8413447141647339,
+        "proposed": 1.0,
+        "residual": null,
+        "after": {
+          "scalars": [
+            "0000803f",
+            "00000000"
+          ],
+          "owners": {
+            "u": "A"
+          },
+          "accepted": [
+            "A"
+          ]
+        }
+      },
+      {
+        "request": "C",
+        "accepted": false,
+        "hidden": 0.8413447141647339,
+        "proposed": 1.5,
+        "residual": 0.737982988357544,
+        "after": {
+          "scalars": [
+            "0000803f",
+            "00000000"
+          ],
+          "owners": {
+            "u": "A"
+          },
+          "accepted": [
+            "A"
+          ]
+        }
+      },
+      {
+        "request": "D",
+        "accepted": true,
+        "hidden": 0.8413447141647339,
+        "proposed": 1.1885734796524048,
+        "residual": 0.0,
+        "after": {
+          "scalars": [
+            "0000803f",
+            "2d23983f"
+          ],
+          "owners": {
+            "u": "A",
+            "v": "D"
+          },
+          "accepted": [
+            "A",
+            "D"
+          ]
+        }
+      }
+    ],
+    "exception_after_reaccepted_D_restores_scalars_owners_history": true,
+    "before_exception_state_sha256": "9b0a72ee025c4593b022bf7c6ec19ff0d1cd62019a87b86e5a24033206fca53f",
+    "after_exception_state_sha256": "9b0a72ee025c4593b022bf7c6ec19ff0d1cd62019a87b86e5a24033206fca53f",
+    "successful_removal_would_differ": true
+  },
+  "exact_gelu_proof_bounds": {
+    "h1": "0 < GELU(1) < 1",
+    "h2": "7/4 < GELU(2) < 2",
+    "old_C_real_optimum": "1 < v < 8/7 < 3/2",
+    "fresh_C_minimum_residual": "2 - (3/2)*GELU(1) > 1/2 > 1/4",
+    "qualification": "Normal-CDF inequalities prove the real model. The libm calculation separately checks this platform, not an error theorem for every libm implementation."
+  },
+  "all_passed": true
+}

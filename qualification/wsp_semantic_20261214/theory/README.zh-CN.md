@@ -380,6 +380,8 @@ python3 -B pwlin.py < fixture.json > rebuilt.json
 
 删除非末尾编辑的依赖重放研究见 [REPLAY_CONTRACT.zh-CN.md](REPLAY_CONTRACT.zh-CN.md)。独立有理状态机在 13,374 个删除案例中匹配全新参照，包含后缀重新准入与异常恢复；这项合成验证尚未成为真实 HeptaRuntime 的任意历史编辑回滚功能。
 
+一个用于原生接口验收的具体两层构造见 [LIFECYCLE_MIDDLE_FIXTURE.zh-CN.md](LIFECYCLE_MIDDLE_FIXTURE.zh-CN.md)。它证明写集不相交仍会存在隐藏表示依赖：删除中间第一层请求后，后续读出请求的有界最优解也无法通过原准入条件；再加入一个可重新接受的请求，可检验真正改变状态之后的异常恢复。独立 Fraction/ReLU 与本平台 F32/GELU oracle 均已执行，仍明确属于新的合成证据，实际 Rust/HIA 和完整参数 ABI 须分别核验。
+
 [Arora 等的 ICLR 2018 论文](https://openreview.net/forum?id=B1J_rgWRW)研究 ReLU 网络与连续分段线性函数的关系。本文使用一维斜率跳变表示，新增的工作是把两权 NDU 的支付、已有收入、缺价和观测转移编入同一后向控制模型，并提供全收入范围的误差与残差界。
 
 [Tracr，NeurIPS 2023](https://proceedings.neurips.cc/paper_files/paper/2023/hash/771155abaae744e08576f1f3b4b7ac0d-Abstract-Conference.html)展示从有明确语义的程序生成神经网络权重。这里的可编译对象是已确定的有限控制方程。上游状态与条件支付律仍需用数据估计。
