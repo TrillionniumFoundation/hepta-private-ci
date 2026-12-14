@@ -1,0 +1,55 @@
+{
+  "schema": "named-model-cache-metadata-v1",
+  "scope": "Only five exact standard cache paths and bounded refs/snapshots directory metadata; no recursive home search, no model bytes or authentication files read.",
+  "known_configured_asset_paths_not_resolved": [
+    "clap.pt",
+    "lightweight_audio_ae.pth",
+    "gemmae_3.pt",
+    "assets/image_text_audio/stats"
+  ],
+  "models": [
+    {
+      "model": "openai/CLIP-ViT-L-14",
+      "relative_default_cache": ".cache/clip/ViT-L-14.pt",
+      "exists": false,
+      "reason": "default exact path absent"
+    },
+    {
+      "model": "google/embeddinggemma-300m",
+      "relative_default_cache": ".cache/huggingface/hub/models--google--embeddinggemma-300m",
+      "exists": false,
+      "reason": "default exact path absent"
+    },
+    {
+      "model": "flowbind/gemma-3-1b-pt",
+      "relative_default_cache": ".cache/huggingface/hub/models--flowbind--gemma-3-1b-pt",
+      "exists": false,
+      "reason": "default exact path absent"
+    },
+    {
+      "model": "stabilityai/stable-diffusion-2-1-unclip-small",
+      "relative_default_cache": ".cache/huggingface/hub/models--stabilityai--stable-diffusion-2-1-unclip-small",
+      "exists": false,
+      "reason": "default exact path absent"
+    },
+    {
+      "model": "cvssp/audioldm-m-full",
+      "relative_default_cache": ".cache/huggingface/hub/models--cvssp--audioldm-m-full",
+      "exists": false,
+      "reason": "default exact path absent"
+    }
+  ],
+  "host_memory_snapshot": {
+    "MemTotal_kB": 128651320,
+    "MemAvailable_kB": 15265668,
+    "SwapTotal_kB": 8388604,
+    "SwapFree_kB": 12
+  },
+  "model_loaded": false,
+  "model_downloaded": false,
+  "credentials_read": false,
+  "authentication_access_inferred": false,
+  "unknown_prior_discovery_job_reexecuted": false,
+  "limits_or_profiles_changed": false,
+  "timestamp_utc": "2026-12-14T20:11:59Z"
+}

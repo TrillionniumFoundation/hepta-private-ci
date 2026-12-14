@@ -1,0 +1,225 @@
+{
+  "schema": "generator-repair-cloud-runtime-public-v1",
+  "request_id": "ndu-generator-repair-20261214-v1",
+  "provider": "colab",
+  "provider_request_id": "hc-fdc591606224400131602ade40dc24e5225ce0eb",
+  "adapter_job_id": "6effd3b9-e5a2-4bdc-aa6e-6ee2ab0f952a",
+  "state": "COLLECTED",
+  "actual_runtime": {
+    "torch": "2.14.1+cu130",
+    "numpy": "2.4.6",
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "cuda_version": "13.0",
+    "cuda_available": true,
+    "threads": 1,
+    "deterministic_algorithms": true,
+    "matmul_tf32": false,
+    "cudnn_tf32": false,
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false,
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "dtype": "float32",
+    "AMP": false,
+    "torch_compile": false
+  },
+  "scientific_elapsed_seconds": 126.08607476700001,
+  "actual_cost": {
+    "all_forward_dense_macs": 16984276992,
+    "training_forward_dense_macs": 15500574720,
+    "training_backward_dense_macs": 23191879680,
+    "all_forward_backward_dense_macs": 40176156672,
+    "all_linear_calls": 119880,
+    "optimizer_steps": 5760,
+    "parameter_update_entries": 52600320
+  },
+  "result_sha256": "98c25542f3c33a2f77e6a3a5d1326f206d1fbedbdd43e8a851ddd68d60af6b7c",
+  "scientific_manifest_sha256": "3b9006f5ec08ea1780c561d3ccbdd8dc370e8a319a1e07b785a5938085e3320c",
+  "scientific_artifact_metadata_original_bytes_preserved": true,
+  "receipts": {
+    "allocate": {
+      "actual_spec": {
+        "accelerator": "T4",
+        "shape": "STANDARD",
+        "variant": "GPU"
+      },
+      "phase": "runtime_ready",
+      "owned_runtime": true,
+      "owned_kernel": false,
+      "kernel_submit_attempts": 0,
+      "runtime_submit_attempts": 1,
+      "updated_at": "2026-12-14T20:01:41.484028+00:00"
+    },
+    "bind": {
+      "actual_spec": {
+        "accelerator": "T4",
+        "shape": "STANDARD",
+        "variant": "GPU"
+      },
+      "phase": "bound",
+      "owned_runtime": true,
+      "owned_kernel": true,
+      "kernel_submit_attempts": 1,
+      "runtime_submit_attempts": 1,
+      "updated_at": "2026-12-14T20:01:52.480285+00:00",
+      "profile_hash": "889f136978b0cd2616a63187ccc150c8a53c892437c8f688b68e24fbb8ef38e3"
+    },
+    "observation": {
+      "submit_attempts": 1,
+      "code_sha256": "864ebd8409312d228f07c422103bf90c9813e5a869d509328da735db7c3051ea",
+      "payload_sha256": "49ecf8eb583cbe33f030d5d6e5c75a47424bacd5052d3badb9050a9b6e93fefe",
+      "job_id": "6effd3b9-e5a2-4bdc-aa6e-6ee2ab0f952a",
+      "state": "succeeded",
+      "error_code": null,
+      "cloud_execution_stopped": true,
+      "updated_at": 1797278660.8995132
+    },
+    "release": {
+      "actual_spec": {
+        "accelerator": "T4",
+        "shape": "STANDARD",
+        "variant": "GPU"
+      },
+      "phase": "released",
+      "owned_runtime": true,
+      "owned_kernel": true,
+      "kernel_submit_attempts": 1,
+      "runtime_submit_attempts": 1,
+      "release_submit_attempts": 1,
+      "updated_at": "2026-12-14T20:15:24.272648+00:00",
+      "profile_hash": "889f136978b0cd2616a63187ccc150c8a53c892437c8f688b68e24fbb8ef38e3"
+    },
+    "run": {
+      "submit_attempts": 1,
+      "code_sha256": "864ebd8409312d228f07c422103bf90c9813e5a869d509328da735db7c3051ea",
+      "payload_sha256": "49ecf8eb583cbe33f030d5d6e5c75a47424bacd5052d3badb9050a9b6e93fefe",
+      "job_id": "6effd3b9-e5a2-4bdc-aa6e-6ee2ab0f952a",
+      "state": "succeeded",
+      "error_code": null,
+      "cloud_execution_stopped": true,
+      "updated_at": 1797278660.8995132
+    },
+    "submit_local": {
+      "submit_attempts": 0,
+      "code_sha256": "864ebd8409312d228f07c422103bf90c9813e5a869d509328da735db7c3051ea",
+      "payload_sha256": "49ecf8eb583cbe33f030d5d6e5c75a47424bacd5052d3badb9050a9b6e93fefe",
+      "job_id": "6effd3b9-e5a2-4bdc-aa6e-6ee2ab0f952a",
+      "state": "queued",
+      "error_code": null,
+      "cloud_execution_stopped": false,
+      "updated_at": 1797278513.457295
+    }
+  },
+  "effects": {
+    "allocate": {
+      "at": "2026-12-14T20:01:30.433606+00:00",
+      "status": "confirmed"
+    },
+    "bind": {
+      "at": "2026-12-14T20:01:41.560435+00:00",
+      "status": "confirmed"
+    },
+    "release": {
+      "at": "2026-12-14T20:15:15.391538+00:00",
+      "status": "confirmed"
+    },
+    "run": {
+      "at": "2026-12-14T20:01:53.503396+00:00",
+      "status": "confirmed"
+    },
+    "submit_local": {
+      "at": "2026-12-14T20:01:52.558251+00:00",
+      "status": "confirmed"
+    }
+  },
+  "artifact_manifest": {
+    "generator_repair_00.zip": {
+      "sha256": "292303566a3ef6bde21059e6da47c7bc2d86baed212ff8140e9a38879113b92f",
+      "size": 24803121
+    },
+    "generator_repair_01.zip": {
+      "sha256": "6216af2d3ae2ac4edc21cb3a3eca8ebaed95fb5367fd09e79af175c7b6f3ee1d",
+      "size": 24410568
+    },
+    "generator_repair_02.zip": {
+      "sha256": "60d6fd8cc7dc6cd185e43bf70d384fe9a6f90f269d9f781e232e2d1f395bc09a",
+      "size": 24326858
+    },
+    "generator_repair_03.zip": {
+      "sha256": "5151fd83440bcdc8f1e20e7ea912b8234595f51c0f549df53245b79f0e071cbd",
+      "size": 24737491
+    },
+    "generator_repair_04.zip": {
+      "sha256": "68a72e01ad5e464260501b96f500f7bad615264af0b9abaa86058b6f2257b594",
+      "size": 24832170
+    },
+    "generator_repair_05.zip": {
+      "sha256": "b57090d43766e4efa01e359198317e6f09f7768b8fe4f58a18a85b7a7fc35bc0",
+      "size": 24929503
+    },
+    "generator_repair_06.zip": {
+      "sha256": "f733e29ecfbd2c675007320dd2e2c7c13789212bd05c84b1026a302ebdef30dd",
+      "size": 24806994
+    },
+    "generator_repair_07.zip": {
+      "sha256": "5d098a0ea7f257328140cf0cb3cc6839cb333a74725f65de890a660e6ebf995e",
+      "size": 24803505
+    },
+    "generator_repair_08.zip": {
+      "sha256": "a490781ce8445b0f0634845f60c17a0be95128458ab304228be958fad65b49ad",
+      "size": 24901227
+    },
+    "generator_repair_09.zip": {
+      "sha256": "776c0bbbf640023a588ea9b24b6055bb2c3f14cbeacb31eb17a7c67c91a66c19",
+      "size": 24774069
+    },
+    "generator_repair_10.zip": {
+      "sha256": "e9a7246f1e4e7370cec7002bc898af462b0ae018e1e7ae0c6caaf8b105b0693e",
+      "size": 24039927
+    },
+    "generator_repair_11.zip": {
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "size": 22
+    },
+    "generator_repair_12.zip": {
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "size": 22
+    },
+    "generator_repair_13.zip": {
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "size": 22
+    },
+    "generator_repair_14.zip": {
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "size": 22
+    },
+    "generator_repair_15.zip": {
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "size": 22
+    },
+    "generator_repair_manifest.json": {
+      "sha256": "d29a76316e1ac53a549667fec0504c8c7fa491cb2d2e3ec6e936ef2a9a71b126",
+      "size": 113147
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "b23ab33b159c3cc25b842506a8296cd56b3f55685988184d73ab4be40e2c5a92",
+      "size": 2823
+    }
+  },
+  "raw_execute_receipt_sha256": "f2fdc527b4581b75c00638f7e35d943c9ef095af69e9bf5057fe81705a273821",
+  "raw_collect_receipt_sha256": "e063005a855946c1c7ad9f567f72db887879c0dcda40f833feaaae0db374c90f",
+  "raw_private_provider_receipts_not_published": true,
+  "profile_or_access_limit_changes": false,
+  "independent_audit_job": {
+    "id": "1a27635eb95-10ced-1add0",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_durable": true
+  },
+  "science_repeated_for_collection": false
+}

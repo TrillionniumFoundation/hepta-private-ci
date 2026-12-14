@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<string>", line 9, in <module>
+    out={"request_id":request,"provider":r.get("provider"),"provider_request_id":r.get("provider_request_id"),"adapter_job_id":r.get("adapter_job_id"),"state":r.get("state"),"outcome":r.get("outcome"),"source":{k:r.get("source",{}).get(k) for k in ("sha256","bytes")},"artifact_manifest":r.get("artifact_manifest")}
+                                                                                                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'
