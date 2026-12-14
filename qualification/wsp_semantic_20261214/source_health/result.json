@@ -1,0 +1,560 @@
+{
+  "schema": "hepta.wsp.configured-source-health-audit.v1",
+  "scope": "Configured Pocket4 IB PAPER source and existing caches. Read-only historical observations; no causal claim that a code defect or model weight caused this outage.",
+  "runtime_observed_at_utc": "2026-12-14T15:11:06.357000+00:00",
+  "dependency_observed_at_utc": "2026-12-14T15:15:25.938000+00:00",
+  "read_only": true,
+  "native_calls": 0,
+  "network_requests_by_this_audit": 0,
+  "production_writes": 0,
+  "orders_sent": 0,
+  "credential_reads": 0,
+  "configuration_sha256": "4428063fc149344022ff55e33bfabedac98e7ef5324cd2ccc64a6b6003259bf9",
+  "source_files": {
+    "resident_feed.py": {
+      "sha256": "8a4f2bcf460c82cbf7045edbe8e4770e7a543a00f53609c7b68deaee18f12e1c",
+      "bytes": 3958
+    },
+    "shadow_source.py": {
+      "sha256": "d129a9520bbd9779e51d1174668e9dc949aa4ee4f48cd2e724c926596c3621c6",
+      "bytes": 14741
+    },
+    "feed_health.py": {
+      "sha256": "32d9f7d9908128a928fac7cfa613d48e50c8fc8ad9a58ee338a208a1bfdc7392",
+      "bytes": 10315
+    },
+    "resident_live_source.py": {
+      "sha256": "ba653d74615f1f0c0e49603114bdcfd29fb20a831b18b3e0e1ad0de0effc519c",
+      "bytes": 3687
+    },
+    "resident_resource_guard.py": {
+      "sha256": "ea7975279de41cbdbfe796844f0637322283437581d56b278a255deca4d797c5",
+      "bytes": 42005
+    },
+    "resident_data.py": {
+      "sha256": "9f1a7966ac099cf7a5ef926506d934c3a1c4628626cb70c787afdf025fda4565",
+      "bytes": 9616
+    },
+    "hepta_operator_clients.py": {
+      "sha256": "87a1be2e138e3a7e42d93de0f684682eef13f8e21d26409fb3cd93d3963dd036",
+      "bytes": 7285
+    }
+  },
+  "feed": {
+    "at_ms": 1797260757820,
+    "at_utc": "2026-12-14T15:05:57.820000+00:00",
+    "status_sha256": "be59331846b7fb7a122a53ededdd5d0071d3503dec191f0300331712390d8489",
+    "process_state": "RUNNING",
+    "data_state": "CAPTURE_UNAVAILABLE",
+    "quote_fresh_now": false,
+    "counts": {
+      "FAILURE": 254,
+      "QUOTE": 0
+    },
+    "failure_reasons": {
+      "SOCKET_CONNECT_FAILED": 254
+    },
+    "startup_history_scan_limit_segments": 200,
+    "last_valid_quote_unknown_in_bounded_startup_scan": true,
+    "recorded_failure_sample_count": 17,
+    "recorded_failure_segment_count": 6,
+    "recorded_failures_with_tool_diagnostic": 15,
+    "recorded_failure_reason_counts": {
+      "SOCKET_CONNECT_FAILED": 15,
+      "AUTHORITATIVE_QUOTE_STALE": 2
+    },
+    "recovery_live_tail_is_historical_not_a_current_numeric_segment": true,
+    "recorded_failure_first_at_utc": "2026-10-07T08:47:45.359000+00:00",
+    "recorded_failure_last_at_utc": "2026-12-14T15:05:58.809000+00:00",
+    "single_common_tool_diagnostic": {
+      "diagnostic_only_not_quote_authority": true,
+      "exit_code": 4,
+      "reason_code": "SOCKET_CONNECT_FAILED",
+      "reason_origin": "STDERR_DIAGNOSTIC",
+      "schema": "heptatrader.quote-tool-diagnostic.v1",
+      "stderr_chars": 22,
+      "stderr_text_sha256": "24e3dd7eaa4e1a1261ecb380ff2f334f68d082855a28dd9948f8858176d6edda",
+      "stdout_chars": 0,
+      "stdout_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "market_calendar_does_not_authorize_quote": true
+  },
+  "services": {
+    "heptatrader-gateway.service": {
+      "unit_sha256": "7ec5c61ba4f31c22bf7a57d9bb47fcf3646c9372b9c36a8da405ff5dd3e9e7fe",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "UnitFileState": "linked",
+      "MainPID": "262828",
+      "NRestarts": "3652",
+      "ExecMainStatus": "0"
+    },
+    "heptatrader-execution.service": {
+      "unit_sha256": "ec505dd42f21d843740e11c1b25e3f80067f97fb4ab8971420aecfd131da2e32",
+      "LoadState": "loaded",
+      "ActiveState": "activating",
+      "SubState": "auto-restart",
+      "UnitFileState": "linked",
+      "MainPID": "0",
+      "NRestarts": "29072",
+      "ExecMainStatus": "6"
+    },
+    "heptatrader-paper-driver.service": {
+      "unit_sha256": "026d34b699a11a3a2ac48388e245fbc7aff559d6ae4f965755ff6febbce9f709",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "UnitFileState": "enabled",
+      "MainPID": "3378",
+      "NRestarts": "0",
+      "ExecMainStatus": "0"
+    },
+    "heptatrader-crypto-driver.service": {
+      "unit_sha256": "8f8c7f0c177495f6d8bcced2ec54b663a8668514b7651ef4719697d8a275b673",
+      "LoadState": "loaded",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "UnitFileState": "disabled",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "ExecMainStatus": "0"
+    },
+    "heptatrader-laya-feed.service": {
+      "unit_sha256": "678b5a89fb942d2c4cce859299ab211af1a67abbb42ef7d531e13c9c9f786fd1",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "UnitFileState": "enabled",
+      "MainPID": "2111034",
+      "NRestarts": "0",
+      "ExecMainStatus": "0"
+    },
+    "heptatrader-laya-trainer.service": {
+      "unit_sha256": "616f9fc8cdf8571b411ab8aa4a2f7a778a41de795ad86b3354661099a1edcdfb",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "UnitFileState": "enabled",
+      "MainPID": "3298",
+      "NRestarts": "0",
+      "ExecMainStatus": "0"
+    },
+    "heptatrader-laya-evaluator.service": {
+      "unit_sha256": "7da4dc9978899952955f70314ce2d92b8e71751ba2409b1b8fedcd6da386bcf4",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "UnitFileState": "enabled",
+      "MainPID": "3209",
+      "NRestarts": "0",
+      "ExecMainStatus": "0"
+    }
+  },
+  "socket_metadata": [
+    {
+      "socket": "tools.sock",
+      "lexists": false
+    },
+    {
+      "socket": "supervisor.sock",
+      "lexists": false
+    }
+  ],
+  "matching_proc_net_unix_entries": 0,
+  "bounded_journal_rejection_codes": {
+    "IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID": {
+      "occurrences_in_bounded_selected_tail": 14,
+      "first_at_utc": "2026-12-14T15:08:18.114000+00:00",
+      "last_at_utc": "2026-12-14T15:14:58.109000+00:00",
+      "unit": "heptatrader-execution.service"
+    },
+    "TOOL_GATEWAY_EXECUTION_EVENT_READINESS_TIMEOUT:connect failed": {
+      "occurrences_in_bounded_selected_tail": 2,
+      "first_at_utc": "2026-12-14T15:11:14.131000+00:00",
+      "last_at_utc": "2026-12-14T15:15:19.293000+00:00",
+      "unit": "heptatrader-gateway.service"
+    }
+  },
+  "configured_cache_root_inventory": [
+    {
+      "label": "driver_state_directories:BTC.USD",
+      "exists": true,
+      "entry_count": 5,
+      "total_top_file_bytes": 17223
+    },
+    {
+      "label": "driver_state_directories:EUR.USD",
+      "exists": true,
+      "entry_count": 6,
+      "total_top_file_bytes": 90791
+    },
+    {
+      "label": "export_directories:BTC.USD",
+      "exists": false,
+      "entry_count": null,
+      "total_top_file_bytes": null
+    },
+    {
+      "label": "export_directories:EUR.USD",
+      "exists": true,
+      "entry_count": 8,
+      "total_top_file_bytes": 1519783
+    },
+    {
+      "label": "feed_archive",
+      "exists": true,
+      "entry_count": 103,
+      "total_top_file_bytes": 1232562
+    },
+    {
+      "label": "datasets",
+      "exists": true,
+      "entry_count": 116,
+      "total_top_file_bytes": 681390903
+    }
+  ],
+  "driver_caches": [
+    {
+      "instrument": "BTC.USD",
+      "file_kind": "state.json",
+      "sha256": "56f62128d2850fd7889da66467d219f66486cef14af22b9417c48f9c89334bb5",
+      "bytes": 16990,
+      "file_mtime_utc": "2026-10-24T14:39:50.379000+00:00",
+      "latest_cached_quote_observed_ms": 1792639862585,
+      "latest_cached_quote_utc": "2026-10-22T03:31:02.585000+00:00",
+      "quote_walk_limit_reached": false,
+      "last_error": "native rejected: EXECUTION_EVENT_SERVICE_NOT_READY",
+      "file_mtime_is_not_quote_authority": true
+    },
+    {
+      "instrument": "EUR.USD",
+      "file_kind": "state.json",
+      "sha256": "b848b41fd5726f149047eeca07cb8854737dac9aaa762e5938b9272d6d116271",
+      "bytes": 84823,
+      "file_mtime_utc": "2026-11-27T11:24:07.168000+00:00",
+      "latest_cached_quote_observed_ms": 1793745118629,
+      "latest_cached_quote_utc": "2026-11-03T22:31:58.629000+00:00",
+      "quote_walk_limit_reached": false,
+      "last_error": "original command awaiting correlation-bound Broker reconciliation",
+      "file_mtime_is_not_quote_authority": true
+    },
+    {
+      "instrument": "EUR.USD",
+      "file_kind": "state.observation.json",
+      "sha256": "59647db5f38032c3be2653870c83b75c331107cbf4b39884084b171817b87778",
+      "bytes": 5735,
+      "file_mtime_utc": "2026-12-14T15:15:21.922000+00:00",
+      "latest_cached_quote_observed_ms": 1793745118629,
+      "latest_cached_quote_utc": "2026-11-03T22:31:58.629000+00:00",
+      "quote_walk_limit_reached": false,
+      "last_error": null,
+      "file_mtime_is_not_quote_authority": true
+    }
+  ],
+  "export_caches": [
+    {
+      "instrument": "EUR.USD",
+      "source_file_sha256": "aa4667f008bd8e751308d874852a0d2ec624a25e7915cb1a2ee6b5b6fbc90733",
+      "bytes": 32700,
+      "records": 44,
+      "event_kinds": {
+        "HEADER": 1,
+        "DECISION": 4,
+        "QUOTE": 33,
+        "MODEL_INPUT": 3,
+        "FORECAST": 3
+      },
+      "parse_errors": 0,
+      "latest_quote_observed_ms": 1791320394826,
+      "latest_quote_observed_utc": "2026-10-06T20:59:54.826000+00:00",
+      "scope": "Existing JSON record metadata, not a new full source-chain replay."
+    },
+    {
+      "instrument": "EUR.USD",
+      "source_file_sha256": "ecc819df4447d06a6b13a9e31e6dac5a341da989765ffbdf2ba486c96168289c",
+      "bytes": 11896,
+      "records": 16,
+      "event_kinds": {
+        "HEADER": 1,
+        "DECISION": 2,
+        "QUOTE": 11,
+        "MODEL_INPUT": 1,
+        "FORECAST": 1
+      },
+      "parse_errors": 0,
+      "latest_quote_observed_ms": 1791322775930,
+      "latest_quote_observed_utc": "2026-10-06T21:39:35.930000+00:00",
+      "scope": "Existing JSON record metadata, not a new full source-chain replay."
+    },
+    {
+      "instrument": "EUR.USD",
+      "source_file_sha256": "0c6a4ed6476d82655f77e62ade4a7615f85650e73670b287e4e687c13bedbf3a",
+      "bytes": 1466163,
+      "records": 1907,
+      "event_kinds": {
+        "HEADER": 1,
+        "DECISION": 152,
+        "QUOTE": 1453,
+        "MODEL_INPUT": 151,
+        "FORECAST": 150
+      },
+      "parse_errors": 0,
+      "latest_quote_observed_ms": 1791319933415,
+      "latest_quote_observed_utc": "2026-10-06T20:52:13.415000+00:00",
+      "scope": "Existing JSON record metadata, not a new full source-chain replay."
+    },
+    {
+      "instrument": "EUR.USD",
+      "source_file_sha256": "28cae776f6e2ebe18436385b4e2711e0e71b94b433448db7a136ec6106382780",
+      "bytes": 8315,
+      "records": 9,
+      "event_kinds": {
+        "HEADER": 1,
+        "DECISION": 4,
+        "QUOTE": 2,
+        "MODEL_INPUT": 1,
+        "FORECAST": 1
+      },
+      "parse_errors": 0,
+      "latest_quote_observed_ms": 1791340119716,
+      "latest_quote_observed_utc": "2026-10-07T02:28:39.716000+00:00",
+      "scope": "Existing JSON record metadata, not a new full source-chain replay."
+    }
+  ],
+  "complete_driver_quote_metadata_clock_check": {
+    "schema": "hepta.wsp.configured-cache-clock.v1",
+    "at_ms": 1797262044206,
+    "configuration_sha256": "4428063fc149344022ff55e33bfabedac98e7ef5324cd2ccc64a6b6003259bf9",
+    "driver_caches": [
+      {
+        "instrument": "BTC.USD",
+        "file_kind": "state.json",
+        "sha256": "56f62128d2850fd7889da66467d219f66486cef14af22b9417c48f9c89334bb5",
+        "bytes": 16990,
+        "visited_objects": 651,
+        "quote_object_count": 60,
+        "all_quote_metadata_maxima": {
+          "observed_at_ms": 1792639862585
+        },
+        "maxima_utc": {
+          "observed_at_ms": "2026-10-22T03:31:02.585000+00:00"
+        },
+        "walk_complete": true,
+        "market_value_or_order_content_included": false
+      },
+      {
+        "instrument": "EUR.USD",
+        "file_kind": "state.json",
+        "sha256": "b848b41fd5726f149047eeca07cb8854737dac9aaa762e5938b9272d6d116271",
+        "bytes": 84823,
+        "visited_objects": 2428,
+        "quote_object_count": 60,
+        "all_quote_metadata_maxima": {
+          "observed_at_ms": 1793745118629
+        },
+        "maxima_utc": {
+          "observed_at_ms": "2026-11-03T22:31:58.629000+00:00"
+        },
+        "walk_complete": true,
+        "market_value_or_order_content_included": false
+      },
+      {
+        "instrument": "EUR.USD",
+        "file_kind": "state.observation.json",
+        "sha256": "761725bd524a2bc15fafd4a366662a38865235a4065a29a11e0ddd3d27b93492",
+        "bytes": 5735,
+        "visited_objects": 334,
+        "quote_object_count": 60,
+        "all_quote_metadata_maxima": {
+          "observed_at_ms": 1793745118629
+        },
+        "maxima_utc": {
+          "observed_at_ms": "2026-11-03T22:31:58.629000+00:00"
+        },
+        "walk_complete": true,
+        "market_value_or_order_content_included": false
+      }
+    ],
+    "read_only": true,
+    "network_requests": 0,
+    "native_calls": 0,
+    "production_writes": 0,
+    "source_scope": "Configured driver state and observation cache only; quote metadata, not renewed source authority."
+  },
+  "configured_completed_history_source_count": 0,
+  "actual_trainer_completed_history_source_count": 0,
+  "actual_trainer_original_config_sha256": "3c84d73798023a82dd5957730d17ca1c62757581de9411bd0e777dfc3bb694fa",
+  "actual_trainer_runtime_release": "5662989b3ad20f9f05f3d9aa5995286d64c4b416a55ebb3638fcf772e52b3743",
+  "feed_runtime_release": "cfd9bff500eac0332dfcba2d51db254ed48c419291ca55bbb909b3266c53ee71",
+  "canonical_owner_state": "NOT_ENROLLED_NOT_IMPERSONATED",
+  "canonical_owner_endpoint_configured": false,
+  "source_health": {
+    "assessment_elapsed_ms": 32,
+    "assessment_kind": "STALE_HOLD_HEARTBEAT",
+    "at_ms": 1797261395281,
+    "automatic_trial_registration": false,
+    "cached_result_may_grant_ready": false,
+    "latest_quote_age_at_publish_ms": 3493042323,
+    "latest_quote_age_ms": 3493042291,
+    "latest_source_quote_ms": 1793768352990,
+    "old_failed_windows_changed": false,
+    "orders_sent": 0,
+    "past_probe_labels_are_not_independent_efficacy_samples": true,
+    "period_sha256": "61995fcedc2993d7ac33d2ed86c9613068c5a3ecd0d1c377e612639cd5a0958f",
+    "probe_results_at_ms": 1797261305280,
+    "published_at_ms": 1797261395313,
+    "schema": "heptatrader.quote-readiness-status.v1",
+    "source_asof_ms": 1797261305280,
+    "source_assessed_at_ms": 1797261305280,
+    "source_prefix_digest": "36e2f00acbc2fd015c8188d9faa4616988a80733be3dc9bf500509ed134edc5c",
+    "source_revalidation_pending": true,
+    "source_verified_at_ms": 1797261305280,
+    "state": "HOLD_NEW_FUSION_WINDOW",
+    "trading_authority": false,
+    "unusable": 24,
+    "usable": 0,
+    "rule": {
+      "endpoint_tolerance_ms": 5000,
+      "horizon_ms": 300000,
+      "input_grace_ms": 60000,
+      "input_probes": 24,
+      "maximum_missing": 4,
+      "minimum_usable": 20,
+      "path_gap_max_ms": 30000,
+      "schema": "heptatrader.quote-readiness.v1",
+      "source_ttl_ms": 5000,
+      "spacing_ms": 60000,
+      "statistics_scope": "OVERLAPPING_OPERATIONAL_COVERAGE_NOT_PERFORMANCE"
+    },
+    "reasons": [
+      "INSUFFICIENT_COMPLETE_HISTORY_SPAN",
+      "LATEST_AUTHORITATIVE_QUOTE_NOT_FRESH",
+      "INSUFFICIENT_ENDPOINT_AND_PATH_COVERAGE"
+    ],
+    "counts": {
+      "INPUT_UNAVAILABLE": 24
+    },
+    "status_sha256": "ce2f6963465aad7c480f29ae47cb3329a1551030764ba60bf12224d0f704f53f",
+    "source_prefix_count": 114,
+    "probe_count": 24
+  },
+  "execution_release_identity": {
+    "schema": "hepta.wsp.execution-release-readonly.v1",
+    "at_ms": 1797261891125,
+    "manifest_sha256": "6f70823eab97befc03f34f87e51498634754e504d54afebea2da6b357ee85beb",
+    "manifest_bytes": 33802,
+    "manifest_declared_source_sha": "f7fdb01d1bdeb1e23e0c9d730ddc408dd91ee006",
+    "release_directory_label": "12b68ec-fx100k-gateway",
+    "selected_binaries": [
+      {
+        "path": "bin/hepta-ib-executiond",
+        "actual": {
+          "bytes": 5811816,
+          "sha256": "a7f08557daff9e07eac0b3c8cad2644bdf5710c274fbfae97f4900e28d7d5172",
+          "mode": "0o755"
+        },
+        "manifest_sha256": "a7f08557daff9e07eac0b3c8cad2644bdf5710c274fbfae97f4900e28d7d5172",
+        "manifest_bytes": 5811816,
+        "matches_manifest": true
+      },
+      {
+        "path": "bin/hepta-tool-gatewayd",
+        "actual": {
+          "bytes": 1955432,
+          "sha256": "25183e1221703ffe70b2b958d49e3e5aac443a96ceb9929380b4227d5541683b",
+          "mode": "0o555"
+        },
+        "manifest_sha256": "d65a6b1d6a13687595f5503f41e836008fc5c630c320affbb56939b729a67a05",
+        "manifest_bytes": 1955432,
+        "matches_manifest": false
+      }
+    ],
+    "source_commit_from_directory_name_is_not_provenance": true,
+    "read_only": true,
+    "network_requests": 0,
+    "binary_executions": 0,
+    "production_writes": 0,
+    "credential_reads": 0
+  },
+  "prior_root_historical_source_observation": {
+    "at_utc": "2026-12-14T14:59:34.651959+00:00",
+    "status": 429,
+    "retry_after": null,
+    "provider": "Dukascopy historical ticks",
+    "new_requests_in_this_audit": 0,
+    "distinct_from_configured_live_IB_source": true
+  },
+  "private_input_bindings": {
+    "fresh_inventory.json": {
+      "sha256": "4c8c8fcb3343c65738ebcdc2ce835dc033a2b96a6fb758171be7b5b548d6960f",
+      "bytes": 17088
+    },
+    "fresh_runtime.json": {
+      "sha256": "8e72da6ab2ba476b93ec9828f297972f06207b077742dc85807a775bb1396bae",
+      "bytes": 51069
+    },
+    "fresh_dependency.json": {
+      "sha256": "bbfee397262595ea6ab12a91076b837ff129e90c4ba36eaccc23562b3b3b4da6",
+      "bytes": 44338
+    },
+    "fresh_clock.json": {
+      "sha256": "281c360deb877e646522e67ddc443d71a994fff958e70481c36ef7c621ce2a1a",
+      "bytes": 5516
+    },
+    "fresh_release.json": {
+      "sha256": "e64669ef76d63c143d4bb1c320352185871ae57c70039a91fd3d3c7e578a3ae2",
+      "bytes": 1297
+    },
+    "fresh_cache_clock.json": {
+      "sha256": "46f456f56c78e2890b0fffc27596ad3e74b97f9d25dc2b64ed2123e3d452f905",
+      "bytes": 1941
+    },
+    "fresh_source/admission_2_status.json": {
+      "sha256": "ce2f6963465aad7c480f29ae47cb3329a1551030764ba60bf12224d0f704f53f",
+      "bytes": 55542
+    },
+    "fresh_input_observation.json": {
+      "sha256": "2d624e514b65b8791f024cf686de577ec2e7fe9a6278de447ef9198da244a2b3",
+      "bytes": 8593
+    },
+    "fresh_source/admission_1_3c84d73798023a82dd5957730d17ca1c62757581de9411bd0e777dfc3bb694fa.json": {
+      "sha256": "3c84d73798023a82dd5957730d17ca1c62757581de9411bd0e777dfc3bb694fa",
+      "bytes": 27180
+    },
+    "fresh_inventory_receipt_v2.json": {
+      "sha256": "f6bd8467abd132ec3e49c217c42fede93efac5601e307161b986652dbf5ece5c",
+      "bytes": 1865
+    },
+    "fresh_runtime_receipt.json": {
+      "sha256": "fc123b939716ca0421ba9880e3a20833392ddbfe5d62229a1918b3522486fa85",
+      "bytes": 1864
+    },
+    "fresh_release_receipt.json": {
+      "sha256": "883f4c87c8556a5ee8cf4a8b99f72d549bd7fab6d8b10472e406fa3457b78617",
+      "bytes": 1862
+    },
+    "fresh_cache_clock_receipt.json": {
+      "sha256": "b4e9a30e70af1045b2bfd9ac459128d1202d44502b219c2dad02039c05422f26",
+      "bytes": 1866
+    },
+    "fresh_clock_dependency_receipts.json": {
+      "sha256": "59f8427090fe3291a1380198d9dee2e6e9d11feffc980889cc864e8a96a88078",
+      "bytes": 4039
+    },
+    "fresh_inventory_retirement.json": {
+      "sha256": "02cc18b507f0b80694ac4fddad0ae6b09043e810a63487949ee1e9651fa9057a",
+      "bytes": 1163
+    }
+  },
+  "discovery_inventory_erratum": "The initial discovery script iterated dict keys as paths for driver/export roots. Its known_root_inventory is excluded; runtime_probe.py uses dict values and supplies all published root inventory.",
+  "conclusion": {
+    "local_parser_or_health_defect_demonstrated": false,
+    "observed_upstream_execution_recovery_rejection": true,
+    "configured_fresh_alternate_cache_found": false,
+    "gateway_binary_matches_selected_release_manifest": false,
+    "offending_private_execution_branch_identified": false,
+    "outage_repaired": false,
+    "new_independent_efficacy_samples_obtained": 0
+  }
+}
