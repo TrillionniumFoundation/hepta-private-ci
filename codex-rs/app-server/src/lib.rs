@@ -719,6 +719,22 @@ pub async fn run_main_with_transport_options(
     runtime_options: AppServerRuntimeOptions,
 ) -> IoResult<()> {
     validate_hepta_local_lifecycle_runtime_options(&runtime_options)?;
+    // Opt-in diagnostics preserve the original startup awaits and readiness budget.
+    let startup_started = std::time::Instant::now();
+    let startup_observation =
+        std::env::var_os("HEPTA_WORKER_STARTUP_PHASES").is_some_and(|value| value == "1");
+    let startup_phase = |phase: &str| {
+        if startup_observation {
+            use std::io::Write as _;
+            let _ = writeln!(
+                std::io::stderr().lock(),
+                "WORKER_APP_SERVER_STARTUP phase={phase} pid={} elapsed_us={}",
+                std::process::id(),
+                startup_started.elapsed().as_micros()
+            );
+        }
+    };
+    startup_phase("entry");
     let loader_overrides = loader_overrides_with_test_user_config_file(
         loader_overrides,
         test_user_config_file_from_env(),
@@ -782,6 +798,7 @@ pub async fn run_main_with_transport_options(
             // startup continues without managed cloud config.
         }
     };
+    startup_phase("preload-complete");
     let mut config_warnings = Vec::new();
     let config = match config_manager
         .load_latest_config(/*fallback_cwd*/ None)
@@ -806,6 +823,7 @@ pub async fn run_main_with_transport_options(
             })?
         }
     };
+    startup_phase("config-ready");
     config.auth_config().validate()?;
     enforce_required_sqlite_home(
         runtime_options.required_sqlite_home.as_ref(),
@@ -859,6 +877,7 @@ pub async fn run_main_with_transport_options(
     }
     .map(Arc::new)
     .map_err(std::io::Error::other)?;
+    startup_phase("environment-ready");
 
     let otel = codex_core::otel_init::build_provider(
         &config,
@@ -877,12 +896,15 @@ pub async fn run_main_with_transport_options(
     let unix_socket_startup_lock = match &transport {
         AppServerTransport::UnixSocket { socket_path } => {
             let startup_lock_path = app_server_startup_lock_path(&codex_home)?;
+            startup_phase("startup-lock-begin");
             let startup_lock = acquire_app_server_startup_lock(startup_lock_path).await?;
+            startup_phase("startup-lock-acquired");
             prepare_control_socket_path(socket_path.as_path()).await?;
             Some(startup_lock)
         }
         _ => None,
     };
+    startup_phase("state-init-begin");
     let state_db_init = match init_sqlite_state_db_with_fresh_start_on_corruption(&config).await {
         Ok(state_db_init) => state_db_init,
         Err(err) => {
@@ -892,6 +914,7 @@ pub async fn run_main_with_transport_options(
             )));
         }
     };
+    startup_phase("state-init-ready");
     let state_db = state_db_init.state_db;
     if let Some(recovery_notice) = state_db_init.recovery_notice {
         config_warnings.push(ConfigWarningNotification {
@@ -989,7 +1012,9 @@ pub async fn run_main_with_transport_options(
             "remote control is disabled by managed requirements",
         ));
     }
+    startup_phase("installation-id-begin");
     let installation_id = resolve_installation_id(&config.codex_home).await?;
+    startup_phase("installation-id-ready");
     let transport_shutdown_token = CancellationToken::new();
     let mut transport_accept_handles = Vec::<JoinHandle<()>>::new();
 
@@ -1010,12 +1035,14 @@ pub async fn run_main_with_transport_options(
             .await?;
         }
         AppServerTransport::UnixSocket { socket_path } => {
+            startup_phase("listener-bind-begin");
             let accept_handle = start_control_socket_acceptor(
                 socket_path.clone(),
                 transport_event_tx.clone(),
                 transport_shutdown_token.clone(),
             )
             .await?;
+            startup_phase("listener-bind-ready");
             transport_accept_handles.push(accept_handle);
         }
         AppServerTransport::WebSocket { bind_address } => {
