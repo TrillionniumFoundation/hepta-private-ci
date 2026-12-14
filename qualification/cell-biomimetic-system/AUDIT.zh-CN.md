@@ -89,7 +89,7 @@ Cell 应同时拥有逻辑身份、明确输入输出、实例状态、有效参
 
 共享语义底座的首批新增对照可纳入 EmbeddingGemma 2。
 其2026-11-09技术报告v2及官方模型卡描述统一多模态表示、按模态加载和可截短 embedding；
-模型卡给出270M文本/代码核心、全模态740M参数和768维共享表示。[M1][M2]
+模型卡给出270M文本/代码核心、全模态740M参数和768维共享表示。[M1]、[M2]
 本次未运行其权重，作者 benchmark 不能代替 Hepta 的中文、代码、跨模态事件和工具任务验收。
 它提供 embedding，答案、语音、图像或工具参数生成仍需对应 decoder 或服务。
 
@@ -122,13 +122,13 @@ owner 具有实际的版本、预算、intent、pending/readback、采用和已�
 研究七职责是上述 PERC/MEM/PRED/CTRL/VERIFY/ACT/LEARN；
 main 的 CellRoleV1 有11个细粒度语义角色；
 HNMF 的七个 population 是 Sensory Trace、Episodic Binding、Semantic Concept、Procedural Skill、Predictive World、Utility/Salience、Meta-Memory。
-后三者是记忆内部功能组织，并非同一份七类执行清单。
+HNMF 的七个 population 是记忆内部功能组织，并非同一份七类执行清单。
 
 ## 6. Framework 要改哪些地方
 
 main 已有 prepare → infer → decide → commit，包含snapshot/cohort、deadline、mask、预算、generation/frontier和CAS；
 共享encoder使用真实 Arc 特征存储及成员检查；
-cell_update 已检查参数mask、来源frontier、预算和successor代际。[S1][S2][S3]
+cell_update 已检查参数mask、来源frontier、预算和successor代际。[S1]、[S2]、[S3]
 这些不能等同于默认产品的七类学习闭环。
 
 在已检查的固定 main 中，CellInputEncoderV1 的具体实现位于测试/测试支持，
@@ -174,7 +174,7 @@ $$
 
 推荐区分NDU目标、credit estimator、更新算子和采用gate；
 比较广播标量、标量乘正确局部资格迹、个体信用乘资格迹、稀疏扩散，并保留打乱信用和BPTT参照。
-2026树突教学研究支持按神经元因果角色分析教学信息；2026扩散研究的收益集中在所测稀疏反馈条件。[N1][N2]
+2026树突教学研究支持按神经元因果角色分析教学信息；2026扩散研究的收益集中在所测稀疏反馈条件。[N1]、[N2]
 这提供实验假说，没有给出通用无梯度训练保证。
 
 对于一个连续子回路，若所有允许模式具有共同非负Lipschitz上界L，且谱半径rho(L)<1，
@@ -261,7 +261,7 @@ hidden中独立公平latent flip使每个候选在可见信息下的失败概率
 
 ## 9. 历史负结果应继续约束研发选择
 
-以下来自前次固定审计，不是本轮新跑出的独立科学结果。[R1][R2]
+以下来自前次固定审计，不是本轮新跑出的独立科学结果。[R1]、[R2]
 
 | 方向 | 已有证据 | 应保留的解释 |
 | --- | --- | --- |
@@ -281,8 +281,8 @@ lambda=2的加权值可以转正，但它是事后敏感度分析，单位不是
 
 完整的生物实证、计算模型、预印本日期和可否定实验见[神经科学报告](NEUROSCIENCE.zh-CN.md)。
 2026-11的Fezf2研究启发身份与活动接线分层；2026-07的程序性回放支持检验MEM/ACT两种回放；
-2026-12-02的多巴胺研究支持将快速行动倾向与慢学习分开。[N3][N4][N5]
-Titans及Nested Learning可提供不同更新时标的人工模型对照，不能代替Hepta的自身验证。[M3][M4]
+2026-12-02的多巴胺研究支持将快速行动倾向与慢学习分开。[N3]、[N4]、[N5]
+Titans及Nested Learning可提供不同更新时标的人工模型对照，不能代替Hepta的自身验证。[M3]、[M4]
 
 | 职责 | 先做的具体工程与HIA算子 | 研究对照与验收 |
 | --- | --- | --- |
