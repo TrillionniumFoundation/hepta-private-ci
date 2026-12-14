@@ -52,6 +52,8 @@ mod native_memory_control_tests;
 mod native_memory_current;
 #[cfg(all(test, unix))]
 mod native_memory_current_test_support;
+#[cfg(all(test, unix))]
+mod native_memory_current_tests;
 mod native_memory_factory_lifecycle;
 mod native_memory_model;
 mod native_memory_process;
