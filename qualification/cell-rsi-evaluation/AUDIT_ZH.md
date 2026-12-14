@@ -112,6 +112,16 @@ MEM NLL 从 `0.6931471805599453` 降到 `0.1640689840064376`；PRED 从 `0.76330
 
 缺口是独立谱系与 source-group 证明、独立 native evaluator、后继 native 使用/恢复、完整费用，以及真正确认性的任务面板。记录中 CPU penalty 为 0，`net_improvement` 因而等于 heldout gain；能源/供应商费用为 `null`，known lower bound=0 仅代表非负下界，**不得填成实测零成本**。3 条声明谱系不是 72 个独立样本。旧数据可映射为回顾性诊断表，不能重新包装成预注册确认集；新门槛状态必须是 **INCOMPLETE**。精确来源、源文件 hash、成本和映射条件见 [EVOLVE1_EXACT_SUMMARY.json](evidence/EVOLVE1_EXACT_SUMMARY.json)。
 
+### 适应—保持权衡的额外核算
+
+负 gain 差不能推出所有效用都下降。由三个 lineage 的原始四臂值精确计算，平均 retention loss 差为 $-103/1536$。若回顾性定义 $U_\lambda=\mathrm{gain}-\lambda\,\mathrm{retention\ loss}$，则
+
+$$\Delta U_\lambda=\frac{-85+103\lambda}{1536}.$$
+
+因此 $\lambda>85/103\approx0.825243$ 时差值转正；$\lambda=2$ 时为 $121/1536\approx0.0787760$，即 **7.87760 个加权效用百分点刻度单位**，不能称为新任务准确率提高 7.87760 个百分点。S0、S1 分别为 $21/256$ 与 $29/384$，六个 lineage×stage 对比在该权重下都为正。此处没有适应/保持两目标上的单方严格支配。
+
+权重 2 有历史 discovery 评分依据，但未作为最终确认阶段共同效用主终点冻结；原验收使用 gain≥0.05、retention loss≤0.15 两个约束。故本次将其保留为回顾性敏感度，不改原门槛或 HOLD 状态，也不把未归一化效用直接填入新 `[0,1]` 评分 gate。该结果支持下一轮事先统一 NDU/保持/成本的效用定义，再做新来源确认。完整数值见 [敏感度证据](evidence/EVOLVE1_UTILITY_SENSITIVITY.json)，由 [精确计算程序](analyze_evolve_tradeoff.py) 产生并独立复核。
+
 ## 五、计算神经科学给出的研究方向
 
 以下是有范围限制的机制依据；从论文到 Hepta 的部分是研发推论，不是论文已经验证了本项目。

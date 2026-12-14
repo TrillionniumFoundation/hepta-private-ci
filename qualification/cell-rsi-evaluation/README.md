@@ -23,6 +23,7 @@ agreement. It does not claim to invent crossed editor evaluation.
 | `evaluate.py` | Fixed protocol and observation schema, panel/source matching, all-attempt cost declarations, cluster-based bound, exact rational lower bound, descriptive stage effects. |
 | `test_evaluate.py` | Synthetic counterexamples for incorrect attribution, mismatched panels, duplicate sources, cost omission, failed edits, callback errors and statistical boundaries. |
 | `qualify_native.py` | Pinned direct x86-64 emission, GNU ld linking, actual calls, independent VM comparison, isolated invalid-input traps and four full synthetic host/native panels. |
+| `analyze_evolve_tradeoff.py` | Exact retrospective gain/retention utility sensitivity of the historical four-arm data; preserves the registered outcome and incomplete qualification. |
 | `evidence/native/` | New execution records retained after rebuilding the transient environment. |
 | `evidence/cloud/` | Actual Kaggle numerical replication, source/protocol identities, per-seed analysis and download verification. |
 
@@ -224,3 +225,15 @@ Recent primary references motivating the distinction between target and editor:
 
 These publications did not evaluate this repository. The repository's historical
 EVOLVE study and this new Kaggle replication are the project-specific evidence.
+
+The [historical utility sensitivity](evidence/EVOLVE1_UTILITY_SENSITIVITY.json)
+also guards against an overbroad negative conclusion. I1 has less adaptation
+gain and less forgetting. Its mean difference under `gain - lambda*loss` is
+`(-85 + 103*lambda)/1536`; at the historical discovery weight of two it is
+`121/1536`, despite a negative gain-only contrast. This is a descriptive
+tradeoff, not a newly preregistered primary endpoint or a change to HOLD. It
+does not include unknown physical costs and is not an accuracy difference.
+
+```sh
+python3 -B analyze_evolve_tradeoff.py --source evidence/EVOLVE1_EXACT_SUMMARY.json --output /absolute/new/utility-sensitivity.json
+```
