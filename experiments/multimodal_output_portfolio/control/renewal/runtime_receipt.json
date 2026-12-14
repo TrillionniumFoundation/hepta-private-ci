@@ -1,0 +1,46 @@
+{
+  "schema": "frozen-renewal-runtime-receipt-v1",
+  "actual_execution": true,
+  "executor": "local-scientific-runtime",
+  "utc_launch_observation": "2026-12-14 19:03:26 UTC",
+  "source_frozen_before_execution": true,
+  "preexecution_blobs": {
+    "EXACT_FROZEN_RENEWAL_ZH.md": "f0248af6acd3aa23d36dbc6f503957c15145e566",
+    "PROTOCOL.md": "3798e85051f8546a29424d19b8017f50d24bd5fa",
+    "renewal_reference.py": "f86da7fdcb20d38844240b1882a36d458a77c72d",
+    "verify_renewal.py": "fdc7c6012e1102e54549b8a02eed686db57a4b5f"
+  },
+  "entrypoint": "verify_renewal.py --protocol PROTOCOL.md --output <new-output-directory>",
+  "execution_session": 4460,
+  "exit_code": 0,
+  "science_seconds": 1.1269795270054601,
+  "process_cpu_seconds": 1.876103,
+  "peak_rss_bytes": 73744384,
+  "science_cap_seconds": 120,
+  "external_wall_cap_seconds": 150,
+  "external_termination_grace_seconds": 5,
+  "thread_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "model_calls": 0,
+  "training_steps": 0,
+  "new_packages_installed": false,
+  "shared_environment_changed": false,
+  "cloud_allocation": false,
+  "reason_for_local_execution": "Bounded analytic scalar reference; existing local SciPy available while ROG transport was unavailable. No substantial neural workload rerouted.",
+  "complete": true,
+  "deterministic_cases": 324,
+  "laplace_cases": 9,
+  "sampling_cases": 16,
+  "sampling_paths": 800000,
+  "sampling_used_as_pass_gate": false,
+  "summary_sha256": "c52d206be7a03f0e64a5f2d782de33148a28f37282e564aea69a3e48d193f7e7",
+  "limits": [
+    "One-sided fixed coefficients, instantaneous reset to zero.",
+    "No actual neural checkpoint drift/state extraction in this experiment.",
+    "Analytic truncation bounds are not outward-rounded floating-point enclosures.",
+    "No semantic quality or training improvement assertion."
+  ]
+}
