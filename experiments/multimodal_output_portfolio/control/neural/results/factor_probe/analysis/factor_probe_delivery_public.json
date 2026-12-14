@@ -1,0 +1,520 @@
+{
+  "files": [
+    {
+      "path": "operator-task-workspace/independent_audit_v2/analyze_factor_probe.py",
+      "bytes": 40721,
+      "sha256": "4ca081421b875ea85bee13ae061449e1f505bc84c189e02164e4c22f6d84a9a4"
+    },
+    {
+      "path": "operator-task-workspace/independent_audit_v2/factor_probe_independent_analysis.json",
+      "bytes": 36728,
+      "sha256": "288424e1d5fefa4d7f892b9be0537f254893f8f172c494395bfd32d58cb19799"
+    },
+    {
+      "path": "operator-task-workspace/independent_audit_v2/factor_probe_numeric_differences.npz",
+      "bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "path": "operator-task-workspace/independent_audit_v2/factor_probe_root_replay.npz",
+      "bytes": 6607937,
+      "sha256": "59c1769f7ca5d0e76235da17fcccabe3fc198cdaf5693fdd3bbbb160f84cac68"
+    },
+    {
+      "path": "operator-task-workspace/independent_audit_v2/factor_probe_brief.json",
+      "bytes": 34588,
+      "sha256": "22697b330e10e2e893cbe6865d7c35dde89894133f916cf1250125c64369204a"
+    },
+    {
+      "path": "operator-task-workspace/independent_audit_v2/diagnose_text_gauge.py",
+      "bytes": 3886,
+      "sha256": "c821d97cecdedea0e4e11504c65f97d2209e31271d9d1cc93306ec9c8800cf59"
+    },
+    {
+      "path": "operator-task-workspace/independent_audit_v2/decoder_affine_text_gauge.json",
+      "bytes": 8879,
+      "sha256": "3a275af3737b7d2741af2b356ece5c52b8b65304ba4ee8793f540d4914fa67c0"
+    }
+  ],
+  "compact": {
+    "test": {
+      "raw": {
+        "linear": {
+          "factor_accuracy": [
+            0.9462890625,
+            0.9850260416666666,
+            0.8671875
+          ],
+          "joint_correct": 0.822265625,
+          "factor_ce": 0.2116456163262986,
+          "rendered_utility": 0.8998045428015757,
+          "selected_epochs": [
+            20,
+            20,
+            20
+          ]
+        },
+        "mlp": {
+          "factor_accuracy": [
+            0.9827473958333334,
+            0.9934895833333334,
+            0.8795572916666666
+          ],
+          "joint_correct": 0.8658854166666666,
+          "factor_ce": 0.13159544145078042,
+          "rendered_utility": 0.9214091173877629,
+          "selected_epochs": [
+            15,
+            15,
+            15
+          ]
+        }
+      },
+      "latent": {
+        "hepta_linear": {
+          "mean": {
+            "joint_correct": 0.17013888888888892,
+            "factor_ce": 0.9063102840542948,
+            "rendered_utility": 0.5800970788275461,
+            "paired_joint_correct_minus_raw": -0.652126736111111,
+            "paired_factor_ce_minus_raw": 0.6946646677279963
+          },
+          "joint_by_base_seed": [
+            0.18684895833333334,
+            0.14973958333333334,
+            0.173828125
+          ],
+          "factor_accuracy_by_base_seed": [
+            [
+              0.5768229166666666,
+              0.8782552083333334,
+              0.3746744791666667
+            ],
+            [
+              0.5472005208333334,
+              0.9059244791666666,
+              0.3118489583333333
+            ],
+            [
+              0.5882161458333334,
+              0.8678385416666666,
+              0.3427734375
+            ]
+          ],
+          "selected_epochs_by_base_seed": [
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              20,
+              20,
+              20
+            ]
+          ]
+        },
+        "hepta_mlp": {
+          "mean": {
+            "joint_correct": 0.3679470486111111,
+            "factor_ce": 0.5987525829671844,
+            "rendered_utility": 0.7080882840738113,
+            "paired_joint_correct_minus_raw": -0.4979383680555555,
+            "paired_factor_ce_minus_raw": 0.4671571415164039
+          },
+          "joint_by_base_seed": [
+            0.3740234375,
+            0.3684895833333333,
+            0.361328125
+          ],
+          "factor_accuracy_by_base_seed": [
+            [
+              0.8645833333333334,
+              0.916015625,
+              0.451171875
+            ],
+            [
+              0.8356119791666666,
+              0.9524739583333334,
+              0.4453125
+            ],
+            [
+              0.8802083333333334,
+              0.9091796875,
+              0.4319661458333333
+            ]
+          ],
+          "selected_epochs_by_base_seed": [
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              20,
+              20,
+              20
+            ]
+          ]
+        },
+        "ordinary_linear": {
+          "mean": {
+            "joint_correct": 0.1644965277777778,
+            "factor_ce": 0.9086414544565035,
+            "rendered_utility": 0.5785438861316329,
+            "paired_joint_correct_minus_raw": -0.6577690972222222,
+            "paired_factor_ce_minus_raw": 0.6969958381302047
+          },
+          "joint_by_base_seed": [
+            0.1826171875,
+            0.15852864583333334,
+            0.15234375
+          ],
+          "factor_accuracy_by_base_seed": [
+            [
+              0.5764973958333334,
+              0.8714192708333334,
+              0.3720703125
+            ],
+            [
+              0.564453125,
+              0.9166666666666666,
+              0.3251953125
+            ],
+            [
+              0.5572916666666666,
+              0.8681640625,
+              0.31640625
+            ]
+          ],
+          "selected_epochs_by_base_seed": [
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              20,
+              20,
+              20
+            ]
+          ]
+        },
+        "ordinary_mlp": {
+          "mean": {
+            "joint_correct": 0.36870659722222227,
+            "factor_ce": 0.5933079408083964,
+            "rendered_utility": 0.7094956025571769,
+            "paired_joint_correct_minus_raw": -0.4971788194444444,
+            "paired_factor_ce_minus_raw": 0.46171249935761605
+          },
+          "joint_by_base_seed": [
+            0.3704427083333333,
+            0.3746744791666667,
+            0.3610026041666667
+          ],
+          "factor_accuracy_by_base_seed": [
+            [
+              0.8629557291666666,
+              0.9143880208333334,
+              0.4534505208333333
+            ],
+            [
+              0.85546875,
+              0.9557291666666666,
+              0.447265625
+            ],
+            [
+              0.8766276041666666,
+              0.9098307291666666,
+              0.4339192708333333
+            ]
+          ],
+          "selected_epochs_by_base_seed": [
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              20,
+              20,
+              20
+            ]
+          ]
+        }
+      }
+    },
+    "ood": {
+      "raw": {
+        "linear": {
+          "factor_accuracy": [
+            0.20703125,
+            0.4173177083333333,
+            0.7021484375
+          ],
+          "joint_correct": 0.08170572916666667,
+          "factor_ce": 1.5892877440201119,
+          "rendered_utility": 0.47752842253733735,
+          "selected_epochs": [
+            20,
+            20,
+            20
+          ]
+        },
+        "mlp": {
+          "factor_accuracy": [
+            0.2972005208333333,
+            0.5615234375,
+            0.7060546875
+          ],
+          "joint_correct": 0.1123046875,
+          "factor_ce": 1.3802522904934449,
+          "rendered_utility": 0.5062978085285673,
+          "selected_epochs": [
+            15,
+            15,
+            15
+          ]
+        }
+      },
+      "latent": {
+        "hepta_linear": {
+          "mean": {
+            "joint_correct": 0.006076388888888889,
+            "factor_ce": 1.7068819799719173,
+            "rendered_utility": 0.4094433500043427,
+            "paired_joint_correct_minus_raw": -0.07562934027777778,
+            "paired_factor_ce_minus_raw": 0.11759423595180533
+          },
+          "joint_by_base_seed": [
+            0.0,
+            0.0,
+            0.018229166666666668
+          ],
+          "factor_accuracy_by_base_seed": [
+            [
+              0.004557291666666667,
+              0.5035807291666666,
+              0.3304036458333333
+            ],
+            [
+              0.0068359375,
+              0.8528645833333334,
+              0.3235677083333333
+            ],
+            [
+              0.11751302083333333,
+              0.7877604166666666,
+              0.4111328125
+            ]
+          ],
+          "selected_epochs_by_base_seed": [
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              20,
+              20,
+              20
+            ]
+          ]
+        },
+        "hepta_mlp": {
+          "mean": {
+            "joint_correct": 0.015516493055555558,
+            "factor_ce": 1.7520035882480443,
+            "rendered_utility": 0.4488810424971032,
+            "paired_joint_correct_minus_raw": -0.09678819444444446,
+            "paired_factor_ce_minus_raw": 0.37175129775459936
+          },
+          "joint_by_base_seed": [
+            0.0087890625,
+            0.0003255208333333333,
+            0.037434895833333336
+          ],
+          "factor_accuracy_by_base_seed": [
+            [
+              0.078125,
+              0.4817708333333333,
+              0.328125
+            ],
+            [
+              0.038411458333333336,
+              0.8382161458333334,
+              0.427734375
+            ],
+            [
+              0.2747395833333333,
+              0.6435546875,
+              0.3369140625
+            ]
+          ],
+          "selected_epochs_by_base_seed": [
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              20,
+              20,
+              20
+            ]
+          ]
+        },
+        "ordinary_linear": {
+          "mean": {
+            "joint_correct": 0.004991319444444445,
+            "factor_ce": 1.824781245034602,
+            "rendered_utility": 0.40359809654506135,
+            "paired_joint_correct_minus_raw": -0.07671440972222222,
+            "paired_factor_ce_minus_raw": 0.23549350101449007
+          },
+          "joint_by_base_seed": [
+            0.0,
+            0.0,
+            0.014973958333333334
+          ],
+          "factor_accuracy_by_base_seed": [
+            [
+              0.004557291666666667,
+              0.5035807291666666,
+              0.3411458333333333
+            ],
+            [
+              0.007486979166666667,
+              0.8466796875,
+              0.3017578125
+            ],
+            [
+              0.09993489583333333,
+              0.7018229166666666,
+              0.3899739583333333
+            ]
+          ],
+          "selected_epochs_by_base_seed": [
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              20,
+              20,
+              20
+            ]
+          ]
+        },
+        "ordinary_mlp": {
+          "mean": {
+            "joint_correct": 0.007052951388888889,
+            "factor_ce": 1.9543333139962569,
+            "rendered_utility": 0.43662946356602733,
+            "paired_joint_correct_minus_raw": -0.1052517361111111,
+            "paired_factor_ce_minus_raw": 0.574081023502812
+          },
+          "joint_by_base_seed": [
+            0.0006510416666666666,
+            0.0,
+            0.0205078125
+          ],
+          "factor_accuracy_by_base_seed": [
+            [
+              0.027018229166666668,
+              0.4361979166666667,
+              0.341796875
+            ],
+            [
+              0.033203125,
+              0.8229166666666666,
+              0.4117838541666667
+            ],
+            [
+              0.2060546875,
+              0.5364583333333334,
+              0.353515625
+            ]
+          ],
+          "selected_epochs_by_base_seed": [
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              20,
+              20,
+              20
+            ],
+            [
+              20,
+              20,
+              20
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "totals": {
+    "root_rows": 43008,
+    "probe_rows": 301056,
+    "factor_argmins": 903168,
+    "float64_factor_disagreements": 0,
+    "original_stop_portfolios": 18432,
+    "rendered_portfolios": 129024,
+    "max_root_error": 5.835143850885238e-07,
+    "max_probe_error": 3.5891447396352305e-06,
+    "max_probe_bound": 0.007287097403503206,
+    "original_stop_factor_disagreements": 0
+  },
+  "publication_map": {
+    "analyze_factor_probe.py": "experiments/multimodal_output_portfolio/control/neural/factor_probe/analyze_factor_probe.py",
+    "diagnose_text_gauge.py": "experiments/multimodal_output_portfolio/control/neural/decoder_affine/cpu/diagnose_text_gauge.py",
+    "factor_probe_independent_analysis.json": "experiments/multimodal_output_portfolio/control/neural/results/factor_probe/analysis/factor_probe_independent_analysis.json",
+    "factor_probe_numeric_differences.npz": "experiments/multimodal_output_portfolio/control/neural/results/factor_probe/analysis/factor_probe_numeric_differences.npz",
+    "factor_probe_root_replay.npz": "experiments/multimodal_output_portfolio/control/neural/results/factor_probe/analysis/factor_probe_root_replay.npz",
+    "factor_probe_brief.json": "experiments/multimodal_output_portfolio/control/neural/results/factor_probe/analysis/factor_probe_brief.json",
+    "decoder_affine_text_gauge.json": "experiments/multimodal_output_portfolio/control/neural/results/decoder_affine_cpu/analysis/decoder_affine_text_gauge.json"
+  },
+  "original_delivery_sha256": "dfc81163eae0f8e24f5b2705cf46c9b3778e6559214580e6a4ea212d52d52d77",
+  "metadata_privacy_export": "Only exact operator task prefix replaced. Every NPZ copied byte-for-byte; original/public per-file identities in seventeenth_source_integrity.json."
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "factor-probe-independent-analysis-public-v1",
+  "scientific_manifest_sha256": "0d146d634d5c8d56a93cd1704006dbc7ec593cf43499435393616529768097e6",
+  "scientific_result_sha256": "5965f75ebdbba9ce5618cf7edb46016ce9729cad9e2dae75d3affb6a87f0bc5b",
+  "analyzer_sha256": "4ca081421b875ea85bee13ae061449e1f505bc84c189e02164e4c22f6d84a9a4",
+  "files": [
+    {
+      "file": "factor_probe_independent_analysis.json",
+      "bytes": 36662,
+      "sha256": "fdeb337a6816e3614fc4d7677e43e0901db338a0a509e2d417fd138f2530d2e5"
+    },
+    {
+      "file": "factor_probe_numeric_differences.npz",
+      "bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "file": "factor_probe_root_replay.npz",
+      "bytes": 6607937,
+      "sha256": "59c1769f7ca5d0e76235da17fcccabe3fc198cdaf5693fdd3bbbb160f84cac68"
+    },
+    {
+      "file": "factor_probe_brief.json",
+      "bytes": 34522,
+      "sha256": "e9cef8825453185b871eae762543d71387f46970d5d81d09d86e2898ed88b269"
+    },
+    {
+      "file": "factor_probe_delivery_public.json",
+      "bytes": 14551,
+      "sha256": "07dcafccc14592a1d15449f4dff5e1101409ab0452423ebeece2ec909eb2de10"
+    }
+  ],
+  "scope": [
+    "All fresh noisy inputs and targets were regenerated independently; all six frozen encoders' initial z states were recomputed in float64 NumPy.",
+    "At the root v=a=e=0, recovery/regeneration gate multipliers vanish. The independent root calculation simplifies these zero terms; actual producer work still charges all gates and both adapter arms.",
+    "Root comparison uses a stated engineering tolerance of atol=rtol=2e-5, not a universal floating-point proof. Probe replays condition on the stored actual float32 standardized inputs.",
+    "All five candidate readouts and both heldout readouts were recomputed with explicit affine/ReLU arithmetic envelopes; native versus float64 argmax differences are retained.",
+    "Checkpoint hashes, optimizer final states, sample-order hashes and update counts were checked. The full gradient/AdamW training trajectory was not independently reexecuted.",
+    "Primary rows average three probe seeds within each of three base seeds; raw controls and requests are shared. No 42-independent-model significance claim is made.",
+    "Known analytic rendering is privileged synthetic structure. Shared agreement is constructed, and finite probe failure does not prove information-theoretic loss.",
+    "No old gate, hyperparameter, split, model, or scientific output was modified by this audit."
+  ],
+  "not_a_new_scientific_run": true,
+  "scientific_files_modified": false,
+  "full_optimizer_trajectory_independently_reexecuted": false
+}
