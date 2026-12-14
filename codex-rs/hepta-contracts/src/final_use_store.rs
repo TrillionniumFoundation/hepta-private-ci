@@ -18,6 +18,8 @@ use std::io::Seek;
 use std::io::SeekFrom;
 use std::io::Write;
 use std::path::Path;
+use std::sync::atomic::AtomicU64;
+use std::sync::atomic::Ordering;
 
 #[cfg(windows)]
 #[path = "final_use_store_windows.rs"]
@@ -82,6 +84,9 @@ pub(super) struct Store {
     root: File,
     signer_id: String,
     trust: StoreTrust,
+    // Physical bytes observed at open or durably published by this owner.
+    // The authority state mutex serializes append/transition operations.
+    claim_journal_bytes: AtomicU64,
     _lock: File,
 }
 
@@ -161,6 +166,7 @@ impl Store {
             root,
             signer_id: signer_id.to_owned(),
             trust,
+            claim_journal_bytes: AtomicU64::default(),
             _lock: lock,
         };
         let has_state = entry_exists(&store.root, "authority.json")?;
@@ -301,12 +307,22 @@ impl Store {
             return Err(FinalUseError::InvalidTrust);
         }
         let mut file = open_private(&self.root, "authority.claims", Access::Write)?;
-        file.seek(SeekFrom::End(0))
+        let expected = self.claim_journal_bytes.load(Ordering::Relaxed);
+        let observed = file
+            .seek(SeekFrom::End(0))
             .map_err(|_| FinalUseError::Unavailable)?;
+        if observed != expected {
+            return Err(FinalUseError::InvalidTrust);
+        }
+        let next = expected
+            .checked_add(u64::try_from(CLAIM_FRAME_BYTES).map_err(|_| FinalUseError::InvalidTrust)?)
+            .ok_or(FinalUseError::InvalidTrust)?;
         file.write_all(&authority_epoch.to_be_bytes())
             .and_then(|()| file.write_all(&nonce))
             .and_then(|()| file.sync_all())
-            .map_err(|_| FinalUseError::Unavailable)
+            .map_err(|_| FinalUseError::Unavailable)?;
+        self.claim_journal_bytes.store(next, Ordering::Relaxed);
+        Ok(())
     }
 
     fn persist_snapshot(&self, head: &FinalUseRevocations) -> Result<(), FinalUseError> {
@@ -357,6 +373,10 @@ impl Store {
         if claims.len() > MAX_CLAIMS {
             return Err(FinalUseError::InvalidTrust);
         }
+        self.claim_journal_bytes.store(
+            u64::try_from(bytes.len()).map_err(|_| FinalUseError::InvalidTrust)?,
+            Ordering::Relaxed,
+        );
         Ok(claims)
     }
 
@@ -368,6 +388,11 @@ impl Store {
         if authority_epoch == 0 || claims.len() > MAX_CLAIMS {
             return Err(FinalUseError::InvalidTrust);
         }
+        let next_bytes = claims
+            .len()
+            .checked_mul(CLAIM_FRAME_BYTES)
+            .and_then(|value| u64::try_from(value).ok())
+            .ok_or(FinalUseError::InvalidTrust)?;
         let mut file = open_private(&self.root, "authority.claims.next", Access::Create)?;
         file.set_len(0).map_err(|_| FinalUseError::Unavailable)?;
         for nonce in claims {
@@ -380,7 +405,12 @@ impl Store {
         }
         file.sync_all().map_err(|_| FinalUseError::Unavailable)?;
         replace_claims(&self.root)?;
-        self.root.sync_all().map_err(|_| FinalUseError::Unavailable)
+        self.root
+            .sync_all()
+            .map_err(|_| FinalUseError::Unavailable)?;
+        self.claim_journal_bytes
+            .store(next_bytes, Ordering::Relaxed);
+        Ok(())
     }
 }
 
