@@ -1,0 +1,135 @@
+{
+  "schema": "neural-fixed-policy-adjoint-audit-v1",
+  "complete": true,
+  "driver_sha256": "45bc2349eb3fbe5b4a0a7fbe63f6da109c9f736db59651712009bd344aa81401",
+  "python": "3.14.4",
+  "numpy": "2.3.5",
+  "value_gradient_tolerance": 2e-12,
+  "directional_tolerance": 5e-09,
+  "request_policies": 10368,
+  "original_result_sha256": "61980a77e711e395d1a2118851f5e5f94af5f0cfd761c8cecf9e821393128091",
+  "original_manifest_sha256": "038ca6c0b4526e295544ee43bdc7e11da3cf593a0584bcb1e511d929136c3b80",
+  "fixed_analysis_sha256": "92da24f2810eb76441ee492030d6db107b70a72718400839024df5b5827fbef8",
+  "fixed_manifest_sha256": "79b1bee04251ba26a872a746797a3fb4e7cefd2a8861bc00e0929d6a6999ab2d",
+  "core_sha256": "ae228ee9057389905bfe0ea8ef293161b439e54c21abf5d22f50de3ddf600c87",
+  "risk_reference_sha256": "dfcc5a541a51e7507f897a31c5ebaa95c8929b7c761f45ba748161ac77261825",
+  "protocol_sha256": "367034a2e96edffff2ff362073f8bea7debfcf443df81bef94292d7f6a0ec86d",
+  "new_training_steps": 0,
+  "new_neural_forward_calls": 0,
+  "check_counts": {
+    "input_binding": 7,
+    "manifest_bytes": 75,
+    "manifest_sha256": 75,
+    "manifest_counts": 1,
+    "fixed_audit_passed": 1,
+    "utility_shape": 36,
+    "nonnegative_weights": 10368,
+    "same_terminal_nodes": 10368,
+    "constant_flat_weights": 6912,
+    "fixed_policy_directional_derivative": 324,
+    "weight_mass": 324,
+    "saved_root_value": 324,
+    "physical_expected_mac": 324,
+    "physical_maximum_mac": 324,
+    "all_path_budgets": 324,
+    "group_count": 1,
+    "request_policies": 1,
+    "gradient_files": 1
+  },
+  "maximum_errors": {
+    "constant_flat_weights": 4.440892098500626e-16,
+    "fixed_policy_directional_derivative": 7.163022952560993e-11,
+    "weight_mass": 2.220446049250313e-16,
+    "saved_root_value": 4.440892098500626e-16,
+    "physical_expected_mac": 0.0,
+    "physical_maximum_mac": 0.0
+  },
+  "failures": [],
+  "seconds": 10.564343914040364,
+  "limits": [
+    "Fixed deterministic policy and probabilities, not an actor gradient.",
+    "Terminal utility weights require a separate true-quality neural VJP.",
+    "This audit does not backpropagate through actual frozen Torch checkpoints.",
+    "No global model-weight optimum or belief calibration claim.",
+    "Floating checks are not outward-rounded certificates.",
+    "Offline full-tree derivatives do not make the enumerating planner free."
+  ],
+  "analysis_sha256": "99357f3aa01fb694a1a5912b48d967d3a839de1afbea1e4ef82116e23e682661",
+  "analysis_bytes": 211541,
+  "gradient_file_count": 36,
+  "gradient_array_bytes": 9819544,
+  "profile_noise_groups": [
+    {
+      "profile": "neutral",
+      "noise_norm": 0.0,
+      "groups": 36,
+      "maximum_flat_root_eta_weight_difference": 2.220446049250313e-16,
+      "maximum_flat_terminal_eta_weight_difference": 2.220446049250313e-16,
+      "maximum_directional_error": 6.316530631877981e-11
+    },
+    {
+      "profile": "neutral",
+      "noise_norm": 0.05,
+      "groups": 36,
+      "maximum_flat_root_eta_weight_difference": 2.220446049250313e-16,
+      "maximum_flat_terminal_eta_weight_difference": 2.220446049250313e-16,
+      "maximum_directional_error": 7.163022952560993e-11
+    },
+    {
+      "profile": "neutral",
+      "noise_norm": 0.2,
+      "groups": 36,
+      "maximum_flat_root_eta_weight_difference": 2.220446049250313e-16,
+      "maximum_flat_terminal_eta_weight_difference": 2.220446049250313e-16,
+      "maximum_directional_error": 7.163022952560993e-11
+    },
+    {
+      "profile": "constant",
+      "noise_norm": 0.0,
+      "groups": 36,
+      "maximum_flat_root_eta_weight_difference": 4.440892098500626e-16,
+      "maximum_flat_terminal_eta_weight_difference": 4.440892098500626e-16,
+      "maximum_directional_error": 5.42189487751088e-11
+    },
+    {
+      "profile": "constant",
+      "noise_norm": 0.05,
+      "groups": 36,
+      "maximum_flat_root_eta_weight_difference": 4.440892098500626e-16,
+      "maximum_flat_terminal_eta_weight_difference": 4.440892098500626e-16,
+      "maximum_directional_error": 5.31207300369374e-11
+    },
+    {
+      "profile": "constant",
+      "noise_norm": 0.2,
+      "groups": 36,
+      "maximum_flat_root_eta_weight_difference": 4.440892098500626e-16,
+      "maximum_flat_terminal_eta_weight_difference": 4.440892098500626e-16,
+      "maximum_directional_error": 6.545916586553346e-11
+    },
+    {
+      "profile": "increasing",
+      "noise_norm": 0.0,
+      "groups": 36,
+      "maximum_flat_root_eta_weight_difference": 0.1380064934999639,
+      "maximum_flat_terminal_eta_weight_difference": 5.551115123125783e-16,
+      "maximum_directional_error": 4.82428264003687e-11
+    },
+    {
+      "profile": "increasing",
+      "noise_norm": 0.05,
+      "groups": 36,
+      "maximum_flat_root_eta_weight_difference": 0.1380064934999639,
+      "maximum_flat_terminal_eta_weight_difference": 0.0021513879230457,
+      "maximum_directional_error": 4.903927264265917e-11
+    },
+    {
+      "profile": "increasing",
+      "noise_norm": 0.2,
+      "groups": 36,
+      "maximum_flat_root_eta_weight_difference": 0.1380064934999639,
+      "maximum_flat_terminal_eta_weight_difference": 0.00857415246736537,
+      "maximum_directional_error": 5.074847486685741e-11
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schema": "fixed-policy-recursive-adjoint-witness-v1",
+  "complete": true,
+  "tests": 7,
+  "failures": 0,
+  "errors": 0,
+  "seconds": 0.029203830999904312,
+  "python": "3.12.16",
+  "witnesses": {
+    "coordinate_and_flatten": {
+      "profiles": 4,
+      "coordinate_derivatives": 56,
+      "maximum_constant_eta_weight_error": 1.1102230246251565e-16,
+      "maximum_finite_difference_error": 8.758008207543355e-11
+    },
+    "max_policy_boundary": {
+      "unique_gradients": [
+        -1,
+        1
+      ],
+      "tie_right_direction": 1.0,
+      "tie_left_direction": 1.0,
+      "chosen_stop_gradient_dot_left": -1,
+      "interpretation": "An active policy derivative is not every directional derivative at a tie."
+    },
+    "price_derivative": {
+      "adjoint": -3.9647971866005953,
+      "finite_difference": -3.964797186589708,
+      "physical_expected_mac": 4.0
+    },
+    "changing_probability_score_term": [
+      {
+        "eta": 0,
+        "score_term": -0.225,
+        "finite_difference": -0.2250000000203478,
+        "fixed_utility_only_gradient": 0
+      },
+      {
+        "eta": 2,
+        "score_term": -0.1790744675497561,
+        "finite_difference": -0.1790744675878031,
+        "fixed_utility_only_gradient": 0
+      }
+    ],
+    "true_quality_shared_parameter": [
+      {
+        "eta": [
+          4,
+          4,
+          4
+        ],
+        "quality_path_vjp": -0.008842398800381512,
+        "finite_difference": -0.00884239881315807,
+        "decode_only_wrong": 0.01830837502632588
+      },
+      {
+        "eta": [
+          2,
+          4,
+          8
+        ],
+        "quality_path_vjp": -0.1527905271611356,
+        "finite_difference": -0.1527905272302732,
+        "decode_only_wrong": -0.020999295015123112
+      }
+    ],
+    "variable_eta_flat_weight_mismatch": {
+      "2": 0.24412349568924663,
+      "8": 0.08277882363774602
+    },
+    "zero_probability_and_feasibility": {
+      "terminal": 2,
+      "unit_weight": 1.0,
+      "budget_rejected": 4,
+      "cycle_rejected": true
+    }
+  },
+  "source_sha256": "ae228ee9057389905bfe0ea8ef293161b439e54c21abf5d22f50de3ddf600c87",
+  "verifier_sha256": "c30db508d022dad073fb6ab391fbac5b8177dd59517845033c92576a5fa5b26f",
+  "risk_reference_sha256": "dfcc5a541a51e7507f897a31c5ebaa95c8929b7c761f45ba748161ac77261825",
+  "limits": [
+    "Fixed policy and fixed probabilities, not an actor gradient.",
+    "A terminal utility VJP still requires the true generator quality path.",
+    "No claim of global model-weight optimality.",
+    "Float witnesses, not outward-rounded formal certificates."
+  ]
+}

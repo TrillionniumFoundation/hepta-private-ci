@@ -1,5 +1,10 @@
 # NDU controlled output generation: bounded references
 
+The [2026-12-14 continued research status](CURRENT_STATUS_20261214_ZH.md) records
+the newer neural controller, actual recursive-utility and adjoint audits,
+probability-calibration proofs, pending experiments, and remaining scope limits.
+The earlier reports below retain their original snapshot and experiment claims.
+
 Research status: mathematical and executable reference implementations. Python 3.10 or newer is required. These
 files are not a production generator or an efficacy claim for a foundation model.
 The audited starting snapshot is

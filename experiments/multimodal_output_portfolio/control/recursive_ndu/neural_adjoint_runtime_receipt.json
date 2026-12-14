@@ -1,0 +1,256 @@
+{
+  "schema": "neural-fixed-policy-adjoint-runtime-receipt-v1",
+  "role": "actual terminal-utility derivative audit, not neural-parameter backpropagation",
+  "host": "rog",
+  "job_id": "1a27546e7ce-10ced-19edc",
+  "state": "succeeded",
+  "exit_code": 0,
+  "output_complete": true,
+  "output_durable": true,
+  "output_directory": "operator-task-workspace/recursive-adjoint-theory-20261214/actual_v1",
+  "summary": {
+    "schema": "neural-fixed-policy-adjoint-audit-v1",
+    "complete": true,
+    "driver_sha256": "45bc2349eb3fbe5b4a0a7fbe63f6da109c9f736db59651712009bd344aa81401",
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "value_gradient_tolerance": 2e-12,
+    "directional_tolerance": 5e-9,
+    "request_policies": 10368,
+    "original_result_sha256": "61980a77e711e395d1a2118851f5e5f94af5f0cfd761c8cecf9e821393128091",
+    "original_manifest_sha256": "038ca6c0b4526e295544ee43bdc7e11da3cf593a0584bcb1e511d929136c3b80",
+    "fixed_analysis_sha256": "92da24f2810eb76441ee492030d6db107b70a72718400839024df5b5827fbef8",
+    "fixed_manifest_sha256": "79b1bee04251ba26a872a746797a3fb4e7cefd2a8861bc00e0929d6a6999ab2d",
+    "core_sha256": "ae228ee9057389905bfe0ea8ef293161b439e54c21abf5d22f50de3ddf600c87",
+    "risk_reference_sha256": "dfcc5a541a51e7507f897a31c5ebaa95c8929b7c761f45ba748161ac77261825",
+    "protocol_sha256": "367034a2e96edffff2ff362073f8bea7debfcf443df81bef94292d7f6a0ec86d",
+    "new_training_steps": 0,
+    "new_neural_forward_calls": 0,
+    "check_counts": {
+      "input_binding": 7,
+      "manifest_bytes": 75,
+      "manifest_sha256": 75,
+      "manifest_counts": 1,
+      "fixed_audit_passed": 1,
+      "utility_shape": 36,
+      "nonnegative_weights": 10368,
+      "same_terminal_nodes": 10368,
+      "constant_flat_weights": 6912,
+      "fixed_policy_directional_derivative": 324,
+      "weight_mass": 324,
+      "saved_root_value": 324,
+      "physical_expected_mac": 324,
+      "physical_maximum_mac": 324,
+      "all_path_budgets": 324,
+      "group_count": 1,
+      "request_policies": 1,
+      "gradient_files": 1
+    },
+    "maximum_errors": {
+      "constant_flat_weights": 4.440892098500626e-16,
+      "fixed_policy_directional_derivative": 7.163022952560993e-11,
+      "weight_mass": 2.220446049250313e-16,
+      "saved_root_value": 4.440892098500626e-16,
+      "physical_expected_mac": 0,
+      "physical_maximum_mac": 0
+    },
+    "failures": [],
+    "seconds": 10.564343914040364,
+    "limits": [
+      "Fixed deterministic policy and probabilities, not an actor gradient.",
+      "Terminal utility weights require a separate true-quality neural VJP.",
+      "This audit does not backpropagate through actual frozen Torch checkpoints.",
+      "No global model-weight optimum or belief calibration claim.",
+      "Floating checks are not outward-rounded certificates.",
+      "Offline full-tree derivatives do not make the enumerating planner free."
+    ],
+    "analysis_sha256": "99357f3aa01fb694a1a5912b48d967d3a839de1afbea1e4ef82116e23e682661",
+    "analysis_bytes": 211541,
+    "gradient_file_count": 36,
+    "gradient_array_bytes": 9819544,
+    "profile_noise_groups": [
+      {
+        "profile": "neutral",
+        "noise_norm": 0,
+        "groups": 36,
+        "maximum_flat_root_eta_weight_difference": 2.220446049250313e-16,
+        "maximum_flat_terminal_eta_weight_difference": 2.220446049250313e-16,
+        "maximum_directional_error": 6.316530631877981e-11
+      },
+      {
+        "profile": "neutral",
+        "noise_norm": 0.05,
+        "groups": 36,
+        "maximum_flat_root_eta_weight_difference": 2.220446049250313e-16,
+        "maximum_flat_terminal_eta_weight_difference": 2.220446049250313e-16,
+        "maximum_directional_error": 7.163022952560993e-11
+      },
+      {
+        "profile": "neutral",
+        "noise_norm": 0.2,
+        "groups": 36,
+        "maximum_flat_root_eta_weight_difference": 2.220446049250313e-16,
+        "maximum_flat_terminal_eta_weight_difference": 2.220446049250313e-16,
+        "maximum_directional_error": 7.163022952560993e-11
+      },
+      {
+        "profile": "constant",
+        "noise_norm": 0,
+        "groups": 36,
+        "maximum_flat_root_eta_weight_difference": 4.440892098500626e-16,
+        "maximum_flat_terminal_eta_weight_difference": 4.440892098500626e-16,
+        "maximum_directional_error": 5.42189487751088e-11
+      },
+      {
+        "profile": "constant",
+        "noise_norm": 0.05,
+        "groups": 36,
+        "maximum_flat_root_eta_weight_difference": 4.440892098500626e-16,
+        "maximum_flat_terminal_eta_weight_difference": 4.440892098500626e-16,
+        "maximum_directional_error": 5.31207300369374e-11
+      },
+      {
+        "profile": "constant",
+        "noise_norm": 0.2,
+        "groups": 36,
+        "maximum_flat_root_eta_weight_difference": 4.440892098500626e-16,
+        "maximum_flat_terminal_eta_weight_difference": 4.440892098500626e-16,
+        "maximum_directional_error": 6.545916586553346e-11
+      },
+      {
+        "profile": "increasing",
+        "noise_norm": 0,
+        "groups": 36,
+        "maximum_flat_root_eta_weight_difference": 0.1380064934999639,
+        "maximum_flat_terminal_eta_weight_difference": 5.551115123125783e-16,
+        "maximum_directional_error": 4.82428264003687e-11
+      },
+      {
+        "profile": "increasing",
+        "noise_norm": 0.05,
+        "groups": 36,
+        "maximum_flat_root_eta_weight_difference": 0.1380064934999639,
+        "maximum_flat_terminal_eta_weight_difference": 0.0021513879230457,
+        "maximum_directional_error": 4.903927264265917e-11
+      },
+      {
+        "profile": "increasing",
+        "noise_norm": 0.2,
+        "groups": 36,
+        "maximum_flat_root_eta_weight_difference": 0.1380064934999639,
+        "maximum_flat_terminal_eta_weight_difference": 0.00857415246736537,
+        "maximum_directional_error": 5.074847486685741e-11
+      }
+    ]
+  },
+  "files": [
+    {
+      "name": "summary.json",
+      "bytes": 5212,
+      "sha256": "f8053e9dda4deb378d8d7ae318932525dfcf46154029020658900433fb0e0c23"
+    },
+    {
+      "name": "analysis.json",
+      "bytes": 211541,
+      "sha256": "99357f3aa01fb694a1a5912b48d967d3a839de1afbea1e4ef82116e23e682661"
+    },
+    {
+      "name": "artifact-manifest.json",
+      "bytes": 6762,
+      "sha256": "7de68908888324f3f532f94ae039102c6fef7ef5daf71da5589e7e524d342fe9"
+    }
+  ],
+  "synthetic_witness": {
+    "schema": "fixed-policy-recursive-adjoint-witness-v1",
+    "complete": true,
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 0.029203830999904312,
+    "python": "3.12.16",
+    "witnesses": {
+      "coordinate_and_flatten": {
+        "profiles": 4,
+        "coordinate_derivatives": 56,
+        "maximum_constant_eta_weight_error": 1.1102230246251565e-16,
+        "maximum_finite_difference_error": 8.758008207543355e-11
+      },
+      "max_policy_boundary": {
+        "unique_gradients": [
+          -1,
+          1
+        ],
+        "tie_right_direction": 1,
+        "tie_left_direction": 1,
+        "chosen_stop_gradient_dot_left": -1,
+        "interpretation": "An active policy derivative is not every directional derivative at a tie."
+      },
+      "price_derivative": {
+        "adjoint": -3.9647971866005953,
+        "finite_difference": -3.964797186589708,
+        "physical_expected_mac": 4
+      },
+      "changing_probability_score_term": [
+        {
+          "eta": 0,
+          "score_term": -0.225,
+          "finite_difference": -0.2250000000203478,
+          "fixed_utility_only_gradient": 0
+        },
+        {
+          "eta": 2,
+          "score_term": -0.1790744675497561,
+          "finite_difference": -0.1790744675878031,
+          "fixed_utility_only_gradient": 0
+        }
+      ],
+      "true_quality_shared_parameter": [
+        {
+          "eta": [
+            4,
+            4,
+            4
+          ],
+          "quality_path_vjp": -0.008842398800381512,
+          "finite_difference": -0.00884239881315807,
+          "decode_only_wrong": 0.01830837502632588
+        },
+        {
+          "eta": [
+            2,
+            4,
+            8
+          ],
+          "quality_path_vjp": -0.1527905271611356,
+          "finite_difference": -0.1527905272302732,
+          "decode_only_wrong": -0.020999295015123112
+        }
+      ],
+      "variable_eta_flat_weight_mismatch": {
+        "2": 0.24412349568924663,
+        "8": 0.08277882363774602
+      },
+      "zero_probability_and_feasibility": {
+        "terminal": 2,
+        "unit_weight": 1,
+        "budget_rejected": 4,
+        "cycle_rejected": true
+      }
+    },
+    "source_sha256": "ae228ee9057389905bfe0ea8ef293161b439e54c21abf5d22f50de3ddf600c87",
+    "verifier_sha256": "c30db508d022dad073fb6ab391fbac5b8177dd59517845033c92576a5fa5b26f",
+    "risk_reference_sha256": "dfcc5a541a51e7507f897a31c5ebaa95c8929b7c761f45ba748161ac77261825",
+    "limits": [
+      "Fixed policy and fixed probabilities, not an actor gradient.",
+      "A terminal utility VJP still requires the true generator quality path.",
+      "No claim of global model-weight optimality.",
+      "Float witnesses, not outward-rounded formal certificates."
+    ]
+  },
+  "upstream": {
+    "repository": "TrillionniumFoundation/NDU",
+    "ref": "a9bb347c1f957faebfce0bca1f161de121d80f28",
+    "semantics_blob": "24cd0773e2d4c1730cda38085bbf8d4c5a7edcf0",
+    "shared_actor_blob": "edacc9f24f8254bf37303caa8a1882a68a6d2a36"
+  }
+}

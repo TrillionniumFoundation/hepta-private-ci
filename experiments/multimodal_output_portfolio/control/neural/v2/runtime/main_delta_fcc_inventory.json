@@ -1,0 +1,35 @@
+{
+  "schema": "hepta-main-delta-audit-v1",
+  "date": "2026-12-14",
+  "base": "c88fb902634ee664a1598649d815648bb00eccfe",
+  "head": "fcc0dc0884ac35ffb1685f84a2d038536606ffb8",
+  "ahead_by": 12,
+  "files": [
+    {
+      "filename": "codex-rs/hepta-control-plane/src/planner_store.rs",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 10,
+      "changes": 13,
+      "previous_filename": null
+    },
+    {
+      "filename": "codex-rs/hepta-control-plane/src/planner_store_fs.rs",
+      "status": "modified",
+      "additions": 24,
+      "deletions": 12,
+      "changes": 36,
+      "previous_filename": null
+    }
+  ],
+  "net_changed_lines": 49,
+  "full_diff_reviewed": true,
+  "full_file_read": {
+    "path": "codex-rs/hepta-control-plane/src/planner_store_fs.rs",
+    "git_blob_sha": "c81041f37d5d052d0e86d97b84265e8c4b31e5e1"
+  },
+  "other_file_coverage": "changed hunks only",
+  "delta": "@@ -409,21 +409,14 @@ impl PlannerStoreV1 {\n         prospective.push(entry.clone());\n         replay(&prospective)?;\n         let frame = codec::encode_entry(self.checkpoint.checkpoint.store_id, &entry)?;\n-        if self.files.active.metadata()?.len() + frame.len() as u64\n-            > self.options.rotate_after_bytes\n-        {\n+        if self.files.active_len()? + frame.len() as u64 > self.options.rotate_after_bytes {\n             self.compact()?;\n         }\n         self.files\n             .check_capacity(&self.options, frame.len(), /*new_segment*/ false)?;\n         #[cfg(test)]\n         if self.fault == Some(TestFault::PartialAppend) {\n-            use std::io::Seek;\n-            use std::io::SeekFrom;\n-            use std::io::Write;\n-            self.files.active.seek(SeekFrom::End(0))?;\n-            self.files.active.write_all(&frame[..frame.len() / 2])?;\n-            self.files.active.sync_all()?;\n+            self.files.append_and_sync(&frame[..frame.len() / 2])?;\n             self.poisoned = true;\n             return Err(PlannerStoreError::InjectedFailure);\n         }\n@@ -589,7 +582,7 @@ impl PlannerStoreV1 {\n             }\n             Ok(true)\n         })?;\n-        if files.active.metadata()?.len() != codec::HEADER_BYTES as u64 {\n+        if files.active_len()? != codec::HEADER_BYTES as u64 {\n             return Err(PlannerStoreError::IdentityConflict);\n         }\n         files.replace_active(&bytes)?;\n@@ -24,7 +24,7 @@ use super::codec::Header;\n \n pub(super) struct StoreFiles {\n     pub root: PathBuf,\n-    pub active: File,\n+    active: Option<File>,\n     pub header: Header,\n     _lock: File,\n }\n@@ -75,7 +75,7 @@ impl StoreFiles {\n         }\n         Ok(Self {\n             root: root.to_path_buf(),\n-            active,\n+            active: Some(active),\n             header,\n             _lock: lock,\n         })\n@@ -144,7 +144,7 @@ impl StoreFiles {\n         additional: usize,\n         new_segment: bool,\n     ) -> Result<(), PlannerStoreError> {\n-        let mut total = self.active.metadata()?.len();\n+        let mut total = self.active_len()?;\n         let mut count = usize::from(new_segment);\n         for entry in fs::read_dir(self.root.join(\"segments\"))? {\n             let entry = entry?;\n@@ -172,10 +172,16 @@ impl StoreFiles {\n         Ok(())\n     }\n \n+    pub fn active_len(&self) -> Result<u64, PlannerStoreError> {\n+        let active = self.active.as_ref().ok_or(PlannerStoreError::Poisoned)?;\n+        Ok(active.metadata()?.len())\n+    }\n+\n     pub fn append_and_sync(&mut self, frame: &[u8]) -> Result<(), PlannerStoreError> {\n-        self.active.seek(SeekFrom::End(0))?;\n-        self.active.write_all(frame)?;\n-        self.active.sync_all()?;\n+        let active = self.active.as_mut().ok_or(PlannerStoreError::Poisoned)?;\n+        active.seek(SeekFrom::End(0))?;\n+        active.write_all(frame)?;\n+        active.sync_all()?;\n         Ok(())\n     }\n \n@@ -196,9 +202,9 @@ impl StoreFiles {\n         let path = self.root.join(\"segments\").join(format!(\"{digest}.orphan\"));\n         self.check_capacity(options, tail.len(), !path.exists())?;\n         atomic_create(&path, tail)?;\n-        self.active\n-            .set_len(u64::try_from(end).map_err(|_| PlannerStoreError::LimitExceeded)?)?;\n-        self.active.sync_all()?;\n+        let active = self.active.as_ref().ok_or(PlannerStoreError::Poisoned)?;\n+        active.set_len(u64::try_from(end).map_err(|_| PlannerStoreError::LimitExceeded)?)?;\n+        active.sync_all()?;\n         #[cfg(unix)]\n         sync_directory(&self.root)?;\n         Ok(Some(digest))\n@@ -230,9 +236,15 @@ impl StoreFiles {\n     }\n \n     pub fn replace_active(&mut self, bytes: &[u8]) -> Result<(), PlannerStoreError> {\n-        atomic_replace(&self.root.join(\"active.hcp\"), bytes)?;\n-        self.active = open_options().open(self.root.join(\"active.hcp\"))?;\n-        self.header = Header::decode(bytes)?;\n+        let header = Header::decode(bytes)?;\n+        let path = self.root.join(\"active.hcp\");\n+        // Windows cannot replace an open destination with MoveFileExW. Keep\n+        // the writer lock while closing the old file and opening the new one.\n+        // A publication or reopen failure leaves this store unusable until reopened.\n+        drop(self.active.take());\n+        atomic_replace(&path, bytes)?;\n+        self.active = Some(open_options().open(path)?);\n+        self.header = header;\n         Ok(())\n     }\n }",
+  "rust_tests_executed_in_this_audit": false,
+  "scope": "Snapshot delta inspection, not a claim of complete line-by-line repository review."
+}
