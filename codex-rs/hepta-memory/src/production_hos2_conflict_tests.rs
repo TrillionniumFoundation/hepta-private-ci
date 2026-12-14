@@ -523,11 +523,15 @@ impl ProductionAuthorityVerifier for RetirementVerifier {
                 .ok_or_else(|| "missing authority-check notification".to_string())?
                 .send(())
                 .map_err(|_| "authority-check observer closed".to_string())?;
-            self.resume
-                .lock()
-                .map_err(|error| error.to_string())?
-                .recv_timeout(Duration::from_secs(/*secs*/ 5))
-                .map_err(|error| error.to_string())?;
+            // SQLx returns pooled connections in spawned tasks. Let Tokio run
+            // those tasks while this synchronous verifier waits for the test.
+            tokio::task::block_in_place(|| {
+                self.resume
+                    .lock()
+                    .map_err(|error| error.to_string())?
+                    .recv_timeout(Duration::from_secs(/*secs*/ 5))
+                    .map_err(|error| error.to_string())
+            })?;
         }
         Ok(())
     }
@@ -574,10 +578,10 @@ async fn retirement_rechecks_original_live_authority_after_sqlite_awaits() -> Te
         );
     }
     resume_tx.send(())?;
+    let blocked = tokio::time::timeout(Duration::from_millis(/*millis*/ 20), &mut retirement).await;
     assert!(
-        tokio::time::timeout(Duration::from_millis(/*millis*/ 20), &mut retirement)
-            .await
-            .is_err()
+        blocked.is_err(),
+        "retirement completed while every owning SQLite connection was held: {blocked:?}",
     );
     verifier.revoked.store(true, Ordering::SeqCst);
     drop(held);
