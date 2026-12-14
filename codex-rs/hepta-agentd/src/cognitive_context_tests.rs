@@ -38,6 +38,8 @@ mod hnmf;
 async fn context_reads_real_owner_content_and_removes_committed_tombstones() {
     let temp = tempfile::tempdir().unwrap();
     let fleet = temp.path().join("fleet");
+    #[cfg(windows)]
+    drop(codex_utils_path::open_private_state_directory(&fleet).unwrap());
     std::fs::create_dir_all(&fleet).unwrap();
     let fleet = std::fs::canonicalize(&fleet).unwrap();
     let owner = AgentId::parse("00000000-0000-4000-8000-000000000119").unwrap();
@@ -195,6 +197,8 @@ async fn context_reads_real_owner_content_and_removes_committed_tombstones() {
 async fn final_use_binds_complete_owner_cut_not_only_memory_snapshot() {
     let temp = tempfile::tempdir().unwrap();
     let fleet = temp.path().join("fleet");
+    #[cfg(windows)]
+    drop(codex_utils_path::open_private_state_directory(&fleet).unwrap());
     std::fs::create_dir_all(&fleet).unwrap();
     let fleet = std::fs::canonicalize(&fleet).unwrap();
     let owner = AgentId::parse("00000000-0000-4000-8000-000000000121").unwrap();

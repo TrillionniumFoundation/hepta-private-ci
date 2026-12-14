@@ -1175,6 +1175,11 @@ mod tests {
     async fn prepared() -> (TempDir, CognitiveStore, QualificationTurnWriterInput) {
         let temp = TempDir::new().expect("temp");
         let fleet_root = temp.path().join("fleet");
+        #[cfg(windows)]
+        drop(
+            codex_utils_path::open_private_state_directory(&fleet_root)
+                .expect("private fleet root"),
+        );
         fs::create_dir_all(&fleet_root).expect("fleet root");
         let fleet = HeptaFleetRoot::parse(fleet_root).expect("fleet");
         let owner = AgentId::parse("00000000-0000-4000-8000-000000000981").expect("owner");

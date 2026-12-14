@@ -1354,6 +1354,11 @@ mod tests {
     async fn revoke_removes_prepared_federated_context_from_next_physical_send() {
         let temp = tempfile::tempdir().expect("tempdir");
         let fleet_root = temp.path().join("fleet");
+        #[cfg(windows)]
+        drop(
+            codex_utils_path::open_private_state_directory(&fleet_root)
+                .expect("private fleet root"),
+        );
         std::fs::create_dir_all(&fleet_root).expect("fleet root");
         // Resolve temporary-directory aliases before the store's canonical-root
         // guard; the provider workspace below has its own PathUri wire identity.
