@@ -320,9 +320,28 @@ impl RuntimeReceiptV1 {
         if self.execution.outcome_digest != Some(self.tool_outcome.outcome_digest()) {
             return Err(ExecutionContractError::OutcomeDigestMismatch);
         }
-        if matches!(self.execution.status, ExecutionStatusV1::Completed)
-            && !self.tool_outcome.terminal_observed
+        let status = self.execution.status;
+        let outcome = &self.tool_outcome;
+        if status == ExecutionStatusV1::Completed
+            && (!outcome.terminal_observed || outcome.exit_code.is_some_and(|code| code != 0))
         {
+            return Err(ExecutionContractError::StatusOutcomeMismatch);
+        }
+        // A pre-admission rejection cannot describe any observed tool result.
+        let rejected = status == ExecutionStatusV1::Rejected;
+        if rejected
+            && (outcome.terminal_observed
+                || outcome.exit_code.is_some()
+                || outcome.stdout_digest.is_some()
+                || outcome.stderr_digest.is_some())
+        {
+            return Err(ExecutionContractError::StatusOutcomeMismatch);
+        }
+        // Both fields must agree before an adapter signals a fresh attempt.
+        // Reconciliation of an admitted operation does not admit a new one.
+        let retry_before_admission =
+            self.execution.recovery == RecoveryDispositionV1::RetryBeforeAdmission;
+        if (retry_before_admission && !rejected) || outcome.retryable != retry_before_admission {
             return Err(ExecutionContractError::StatusOutcomeMismatch);
         }
         Ok(())
