@@ -144,10 +144,23 @@ jobs:
         run: |
           sudo DEBIAN_FRONTEND=noninteractive apt-get update
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends pkg-config libcap-dev
+      - name: Restore native argument lint build cache
+        id: argument_lint_cache
+        if: ${{ runner.os != 'Windows' }}
+        uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: ${{ runner.temp }}/hepta-argument-comment-bazel-cache
+          key: argument-lint-native-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.bazelversion', 'MODULE.bazel.lock', 'codex-rs/rust-toolchain.toml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            argument-lint-native-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.bazelversion', 'MODULE.bazel.lock', 'codex-rs/rust-toolchain.toml') }}-
       - name: Run argument comment lint on codex-rs via Bazel
         if: ${{ runner.os != 'Windows' }}
+        # Leave time in the 120-minute job to save completed build actions.
+        # A build timeout still fails this diagnostic run.
+        timeout-minutes: 90
         env:
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+          BAZEL_DISK_CACHE: ${{ runner.temp }}/hepta-argument-comment-bazel-cache
         shell: bash
         run: |
           bazel_targets="$(./tools/argument-comment-lint/list-bazel-targets.sh)"
@@ -159,6 +172,13 @@ jobs:
             --build_metadata=COMMIT_SHA=${GITHUB_SHA} \
             -- \
             ${bazel_targets}
+      # A new attempt key lets a failed cold build extend the restored cache.
+      - name: Save native argument lint build cache
+        if: ${{ always() && !cancelled() && runner.os != 'Windows' && steps.argument_lint_cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: ${{ runner.temp }}/hepta-argument-comment-bazel-cache
+          key: ${{ steps.argument_lint_cache.outputs.cache-primary-key }}
       - name: Run argument comment lint on codex-rs via Bazel
         if: ${{ runner.os == 'Windows' }}
         env:
