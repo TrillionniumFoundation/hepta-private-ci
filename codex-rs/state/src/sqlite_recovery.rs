@@ -124,10 +124,56 @@ impl SqliteConfig {
         &self,
         path: &Path,
     ) -> Result<ExistingSqliteRecoveryGuard, SqliteRecoveryError> {
-        if path.parent() != Some(self.home()) {
+        if !self.has_recovery_parent(path) {
             return Err(SqliteRecoveryError::Indeterminate);
         }
         ExistingSqliteRecoveryGuard::bind(path)
+    }
+
+    // Match only the local drive namespace spellings accepted by the retained
+    // Windows backend. This is a path precondition, never a file-identity proof.
+    fn has_recovery_parent(&self, path: &Path) -> bool {
+        let Some(parent) = path.parent() else {
+            return false;
+        };
+        #[cfg(not(windows))]
+        {
+            parent == self.home()
+        }
+        #[cfg(windows)]
+        {
+            use std::path::Component;
+            use std::path::Prefix;
+
+            let mut actual = parent.components();
+            let mut expected = self.home().components();
+            let (Some(Component::Prefix(actual_drive)), Some(Component::Prefix(expected_drive))) =
+                (actual.next(), expected.next())
+            else {
+                return false;
+            };
+            let same_drive = matches!(
+                (actual_drive.kind(), expected_drive.kind()),
+                (
+                    Prefix::Disk(left) | Prefix::VerbatimDisk(left),
+                    Prefix::Disk(right) | Prefix::VerbatimDisk(right),
+                ) if left == right
+            );
+            if !same_drive
+                || !matches!(actual.next(), Some(Component::RootDir))
+                || !matches!(expected.next(), Some(Component::RootDir))
+            {
+                return false;
+            }
+            loop {
+                match (actual.next(), expected.next()) {
+                    (Some(Component::Normal(left)), Some(Component::Normal(right)))
+                        if left == right => {}
+                    (None, None) => return true,
+                    _ => return false,
+                }
+            }
+        }
     }
 
     /// Fail closed instead of returning a reconnect-capable inspection pool.
@@ -229,7 +275,7 @@ impl ExistingSqliteRecoveryGuard {
     }
 
     fn revalidate_for(&self, config: &SqliteConfig) -> Result<(), SqliteRecoveryError> {
-        if self.inner.database_path.parent() != Some(config.home()) {
+        if !config.has_recovery_parent(&self.inner.database_path) {
             return Err(SqliteRecoveryError::Indeterminate);
         }
         self.revalidate()
@@ -237,7 +283,7 @@ impl ExistingSqliteRecoveryGuard {
 
     #[cfg(any(unix, windows))]
     fn revalidate_metadata_for(&self, config: &SqliteConfig) -> Result<(), SqliteRecoveryError> {
-        if self.inner.database_path.parent() != Some(config.home()) {
+        if !config.has_recovery_parent(&self.inner.database_path) {
             return Err(SqliteRecoveryError::Indeterminate);
         }
         self.revalidate_metadata()
