@@ -213,7 +213,7 @@ async fn local_notes_hint_rejects_stale_catalog_before_preparation() -> anyhow::
         .prepare_local_notes_thread_hint()
         .context("prepare the valid local notes hint")?;
     *fixture.tool_catalog_revision.write().await += 1;
-    let preparation_ran = Arc::new(AtomicBool::new(false));
+    let preparation_ran = Arc::new(AtomicBool::new(/*v*/ false));
     let marker = Arc::clone(&preparation_ran);
 
     let error = call
