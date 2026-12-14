@@ -163,14 +163,22 @@ fn exact_digest_legacy_directive_does_not_bypass_signed_recovery() -> Result<(),
     assert!(first_report.faults.is_empty());
     assert!(quarantined.production_recovery_required(&fleet.agent_id)?);
     assert!(quarantined.any_production_recovery_required());
-    assert!(!quarantined.snapshot(&fleet.agent_id).expect("snapshot").active);
+    assert!(
+        !quarantined
+            .snapshot(&fleet.agent_id)
+            .expect("snapshot")
+            .active
+    );
     let unresolved = read_signed_intent(record.layout.run_root())
         .map_err(|error| SupervisorError::Invalid(error.to_string()))?
         .expect("recovery-required intent");
     assert_eq!(unresolved.status, SignedIntentStatus::RecoveryRequired);
     assert_eq!(unresolved, intent);
     let unresolved_bytes = std::fs::read(
-        record.layout.run_root().join(codex_hepta_supervisor::SIGNED_INTENT_FILE),
+        record
+            .layout
+            .run_root()
+            .join(codex_hepta_supervisor::SIGNED_INTENT_FILE),
     )?;
     drop(quarantined);
 
@@ -198,7 +206,12 @@ fn exact_digest_legacy_directive_does_not_bypass_signed_recovery() -> Result<(),
     );
     assert!(!directive_path.try_exists()?);
     assert_eq!(
-        std::fs::read(record.layout.run_root().join(codex_hepta_supervisor::SIGNED_INTENT_FILE))?,
+        std::fs::read(
+            record
+                .layout
+                .run_root()
+                .join(codex_hepta_supervisor::SIGNED_INTENT_FILE)
+        )?,
         unresolved_bytes
     );
 
@@ -217,14 +230,24 @@ fn exact_digest_legacy_directive_does_not_bypass_signed_recovery() -> Result<(),
     assert!(report.faults.is_empty());
     assert!(recovered.production_recovery_required(&fleet.agent_id)?);
     assert!(recovered.any_production_recovery_required());
-    assert!(!recovered.snapshot(&fleet.agent_id).expect("snapshot").active);
+    assert!(
+        !recovered
+            .snapshot(&fleet.agent_id)
+            .expect("snapshot")
+            .active
+    );
     let persisted = read_signed_intent(record.layout.run_root())
         .map_err(|error| SupervisorError::Invalid(error.to_string()))?
         .expect("still unresolved intent");
     assert_eq!(persisted, unresolved);
     assert_eq!(persisted.target_release, "target-release");
     assert_eq!(
-        std::fs::read(record.layout.run_root().join(codex_hepta_supervisor::SIGNED_INTENT_FILE))?,
+        std::fs::read(
+            record
+                .layout
+                .run_root()
+                .join(codex_hepta_supervisor::SIGNED_INTENT_FILE)
+        )?,
         unresolved_bytes
     );
     drop(recovered);
@@ -235,7 +258,12 @@ fn exact_digest_legacy_directive_does_not_bypass_signed_recovery() -> Result<(),
     assert!(report.faults.is_empty());
     assert!(restarted.production_recovery_required(&fleet.agent_id)?);
     assert!(restarted.any_production_recovery_required());
-    assert!(!restarted.snapshot(&fleet.agent_id).expect("snapshot").active);
+    assert!(
+        !restarted
+            .snapshot(&fleet.agent_id)
+            .expect("snapshot")
+            .active
+    );
     assert_eq!(
         read_signed_intent(record.layout.run_root())
             .map_err(|error| SupervisorError::Invalid(error.to_string()))?
@@ -243,7 +271,12 @@ fn exact_digest_legacy_directive_does_not_bypass_signed_recovery() -> Result<(),
         unresolved
     );
     assert_eq!(
-        std::fs::read(record.layout.run_root().join(codex_hepta_supervisor::SIGNED_INTENT_FILE))?,
+        std::fs::read(
+            record
+                .layout
+                .run_root()
+                .join(codex_hepta_supervisor::SIGNED_INTENT_FILE)
+        )?,
         unresolved_bytes
     );
     Ok(())
