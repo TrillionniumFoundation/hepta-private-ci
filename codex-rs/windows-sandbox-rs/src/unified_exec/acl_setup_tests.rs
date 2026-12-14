@@ -442,11 +442,19 @@ fn protected_fixture_reports_acl_setup_failure_without_launching_a_process() -> 
             .expect_err("the protected test file must reject deny ACL changes");
     assert_eq!(
         error.to_string(),
-        format!("open ACL repair handle for {}", fixture.protected_file.as_path().display()),
+        format!(
+            "open ACL repair handle for {}",
+            fixture.protected_file.as_path().display()
+        ),
     );
     assert_eq!(
-        error.downcast_ref::<std::io::Error>().map(|error| (error.kind(), error.raw_os_error())),
-        Some((std::io::ErrorKind::PermissionDenied, Some(ERROR_ACCESS_DENIED as i32))),
+        error
+            .downcast_ref::<std::io::Error>()
+            .map(|error| (error.kind(), error.raw_os_error())),
+        Some((
+            std::io::ErrorKind::PermissionDenied,
+            Some(ERROR_ACCESS_DENIED as i32)
+        )),
     );
     assert!(error.chain().any(|cause| {
         cause

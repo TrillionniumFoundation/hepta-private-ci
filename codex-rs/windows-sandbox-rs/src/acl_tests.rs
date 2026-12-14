@@ -1,12 +1,10 @@
-use std::fs::OpenOptions;
-use std::io::Read;
-use std::os::windows::fs::OpenOptionsExt;
-use windows_sys::Win32::Storage::FileSystem::FILE_READ_DATA;
-use windows_sys::Win32::Storage::FileSystem::SYNCHRONIZE;
 use super::*;
 use crate::token::LocalSid;
 use pretty_assertions::assert_eq;
 use std::fs::File;
+use std::fs::OpenOptions;
+use std::io::Read;
+use std::os::windows::fs::OpenOptionsExt;
 use std::os::windows::io::AsRawHandle;
 use windows_sys::Win32::Foundation::ERROR_ACCESS_DENIED;
 use windows_sys::Win32::Foundation::HANDLE;
@@ -16,7 +14,9 @@ use windows_sys::Win32::Security::AddAccessDeniedAceEx;
 use windows_sys::Win32::Security::Authorization::SE_FILE_OBJECT;
 use windows_sys::Win32::Security::InitializeAcl;
 use windows_sys::Win32::Security::NO_PROPAGATE_INHERIT_ACE;
+use windows_sys::Win32::Storage::FileSystem::FILE_READ_DATA;
 use windows_sys::Win32::Storage::FileSystem::FILE_READ_EA;
+use windows_sys::Win32::Storage::FileSystem::SYNCHRONIZE;
 struct NativeAcl(Vec<u32>);
 impl NativeAcl {
     fn new() -> Result<Self> {
@@ -420,7 +420,9 @@ fn normalized_deny_pair_requires_every_right_in_effective_and_recursive_scopes()
         let mut complete = NativeAcl::new()?;
         complete.deny(&sid, mapped, /*flags*/ 0)?;
         complete.deny(&sid, kind.mask(), inheritance)?;
-        assert!(unsafe { kind.already_present(complete.as_ptr(), sid.as_ptr(), DenyAceScope::Recursive) });
+        assert!(unsafe {
+            kind.already_present(complete.as_ptr(), sid.as_ptr(), DenyAceScope::Recursive)
+        });
         for bit in (0..32)
             .map(|index| 1_u32 << index)
             .filter(|bit| mapped & bit != 0)
@@ -430,7 +432,13 @@ fn normalized_deny_pair_requires_every_right_in_effective_and_recursive_scopes()
                 incomplete.deny(&sid, effective, /*flags*/ 0)?;
                 incomplete.deny(&sid, recursive, inheritance)?;
                 assert!(
-                    !unsafe { kind.already_present(incomplete.as_ptr(), sid.as_ptr(), DenyAceScope::Recursive) },
+                    !unsafe {
+                        kind.already_present(
+                            incomplete.as_ptr(),
+                            sid.as_ptr(),
+                            DenyAceScope::Recursive,
+                        )
+                    },
                     "missing right {bit:#x}, effective={effective:#x}, recursive={recursive:#x}",
                 );
             }
@@ -461,18 +469,28 @@ fn normalized_deny_pair_cannot_combine_wrong_identity_or_nonrecursive_scope() ->
             let mut acl = NativeAcl::new()?;
             acl.deny(&sid, kind.mask(), /*flags*/ 0)?;
             acl.deny(recursive_sid, kind.mask(), flags)?;
-            assert!(!unsafe { kind.already_present(acl.as_ptr(), sid.as_ptr(), DenyAceScope::Recursive) });
+            assert!(!unsafe {
+                kind.already_present(acl.as_ptr(), sid.as_ptr(), DenyAceScope::Recursive)
+            });
         }
         let mut acl = NativeAcl::new()?;
         acl.deny(&sid, kind.mask(), /*flags*/ 0)?;
         if unsafe {
-            AddAccessAllowedAceEx(acl.as_ptr(), ACL_REVISION, /*aceflags*/ 0, FILE_ALL_ACCESS, sid.as_ptr())
+            AddAccessAllowedAceEx(
+                acl.as_ptr(),
+                ACL_REVISION,
+                /*aceflags*/ 0,
+                FILE_ALL_ACCESS,
+                sid.as_ptr(),
+            )
         } == 0
         {
             return Err(std::io::Error::last_os_error().into());
         }
         acl.deny(&sid, kind.mask(), inheritance | u32::from(INHERIT_ONLY_ACE))?;
-        assert!(!unsafe { kind.already_present(acl.as_ptr(), sid.as_ptr(), DenyAceScope::Recursive) });
+        assert!(!unsafe {
+            kind.already_present(acl.as_ptr(), sid.as_ptr(), DenyAceScope::Recursive)
+        });
     }
     Ok(())
 }

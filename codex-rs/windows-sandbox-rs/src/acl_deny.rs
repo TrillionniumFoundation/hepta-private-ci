@@ -162,7 +162,12 @@ pub(super) unsafe fn add_deny_ace(
         },
     };
     let mut new_dacl = std::ptr::null_mut();
-    let code = SetEntriesInAclW(/*ccountofexplicitentries*/ 1, &entry, current_dacl, &mut new_dacl);
+    let code = SetEntriesInAclW(
+        /*ccountofexplicitentries*/ 1,
+        &entry,
+        current_dacl,
+        &mut new_dacl,
+    );
     let _new_allocation = LocalAllocation(new_dacl.cast());
     acl_api_result(path, "SetEntriesInAclW", code)?;
     if new_dacl.is_null() {
