@@ -17,6 +17,8 @@ use std::path::PathBuf;
 pub mod capture;
 #[path = "native_control.rs"]
 pub mod native;
+#[path = "neuron_feature_journal.rs"]
+pub mod feature;
 
 const MAX_RECORDS: usize = 16_384;
 const MAX_JOURNAL_BYTES: u64 = 64 * 1024 * 1024;
@@ -153,6 +155,7 @@ pub enum Error {
     Io(String),
     ArithmeticOverflow,
     WriterUnavailable,
+    FeatureContract,
 }
 
 impl fmt::Display for Error {
@@ -176,6 +179,7 @@ pub struct DurableInferenceControl {
     records: BTreeMap<String, RequestRecord>,
     native: native::NativeJournal,
     capture: capture::NativeCaptureJournal,
+    features: feature::NeuronFeatureJournal,
     capacity: usize,
     journal_bytes: u64,
     poisoned: bool,
@@ -215,6 +219,7 @@ impl DurableInferenceControl {
         let mut records = BTreeMap::new();
         let mut native = native::NativeJournal::default();
         let mut capture = capture::NativeCaptureJournal::default();
+        let mut features = feature::NeuronFeatureJournal::default();
         let mut reader = BufReader::new(file.try_clone()?);
         let mut journal_bytes = 0_u64;
         let mut line = Vec::new();
@@ -246,8 +251,14 @@ impl DurableInferenceControl {
                 native.replay(json)?;
             } else if let Some(json) = line.strip_prefix(capture::JOURNAL_PREFIX) {
                 capture.replay(json, &native.records)?;
+            } else if let Some(json) = line.strip_prefix(feature::JOURNAL_PREFIX) {
+                features.replay(json, &records)?;
             } else {
-                apply_event(&mut records, &decode_event(line)?, /*replay*/ true)?;
+                let event = decode_event(line)?;
+                if let Event::Settle { request_id, observation, .. } = &event {
+                    features.validate_settlement(request_id, observation)?;
+                }
+                apply_event(&mut records, &event, /*replay*/ true)?;
             }
             if records.len() + native.records.len() > capacity
                 || capture.records.len() > capacity
@@ -255,6 +266,18 @@ impl DurableInferenceControl {
             {
                 return Err(Error::CapacityExceeded);
             }
+            if journal_bytes + capture.pending_response_bytes() + features.pending_response_bytes()
+                > MAX_JOURNAL_BYTES
+            {
+                return Err(Error::CapacityExceeded);
+            }
+        }
+        // Empty historical lines still consume physical bytes, including at
+        // EOF where no following event would recheck the reserved responses.
+        if journal_bytes + capture.pending_response_bytes() + features.pending_response_bytes()
+            > MAX_JOURNAL_BYTES
+        {
+            return Err(Error::CapacityExceeded);
         }
         #[cfg(unix)]
         {
@@ -270,6 +293,7 @@ impl DurableInferenceControl {
             records,
             native,
             capture,
+            features,
             capacity,
             journal_bytes,
             poisoned: false,
@@ -387,6 +411,7 @@ impl DurableInferenceControl {
         validate_identity(request_id, "request")?;
         validate_digest(&observation_digest, "observation")?;
         validate_observation(&observation)?;
+        self.features.validate_settlement(request_id, &observation)?;
         let record = self.records.get(request_id).ok_or(Error::RequestNotFound)?;
         if record.revision != expected_revision {
             return Err(Error::StaleRevision);
@@ -477,6 +502,15 @@ impl DurableInferenceControl {
         encoded: &str,
         pending_response_bytes: u64,
     ) -> Result<(), Error> {
+        self.append_with_response_budget(encoded, pending_response_bytes, self.features.pending_response_bytes())
+    }
+
+    fn append_with_response_budget(
+        &mut self,
+        encoded: &str,
+        pending_capture_bytes: u64,
+        pending_feature_bytes: u64,
+    ) -> Result<(), Error> {
         if self.poisoned {
             return Err(Error::WriterUnavailable);
         }
@@ -485,7 +519,8 @@ impl DurableInferenceControl {
             .checked_add(encoded.len() as u64)
             .ok_or(Error::ArithmeticOverflow)?;
         let required_bytes = next_bytes
-            .checked_add(pending_response_bytes)
+            .checked_add(pending_capture_bytes)
+            .and_then(|bytes| bytes.checked_add(pending_feature_bytes))
             .ok_or(Error::ArithmeticOverflow)?;
         if encoded.len() > MAX_JOURNAL_LINE_BYTES || required_bytes > MAX_JOURNAL_BYTES {
             return Err(Error::CapacityExceeded);
