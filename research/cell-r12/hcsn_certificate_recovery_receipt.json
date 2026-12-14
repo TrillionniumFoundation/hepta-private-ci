@@ -1,0 +1,50 @@
+{
+  "argv": [
+    "python3",
+    "/workspace/scratch/b1390e117dcd/hepta-cell-audit/research/cell-r12/hcsn_certificate_followup.py",
+    "--git-repo",
+    "/workspace/scratch/b1390e117dcd/hepta-cell-audit",
+    "--output",
+    "/workspace/scratch/b1390e117dcd/hepta-cell-audit/research/cell-r12/hcsn_certificate_followup.json"
+  ],
+  "earlier_failed_attempt": {
+    "exit_code": 1,
+    "reason": "ENOSPC during JSON write, then workspace disappeared; partial output is not a success artifact"
+  },
+  "earlier_observed_success": {
+    "scope": "pre-invariant-domain checker output; historical observed identity only; original file was lost",
+    "sha256": "47c85f23c282d1a493b5b3eb382e2946a163bbb5aa5a54a32825881b0bfd251b"
+  },
+  "elapsed_wall_seconds": 0.5288560390472412,
+  "exit_code": 0,
+  "format": {
+    "after_sha256": {
+      "research/cell-r12/hcsn_certificate_followup.json": "4061aa3af09a82d56cde0804f50fbf4e15fcb76083b39282bf78ef474a3d6450",
+      "research/cell-r12/hcsn_certificate_followup.md": "db4c71d4b6eb55a15ce30424266b1ba5d17cd963d5cfb6657d71d74ec7eb1193",
+      "research/cell-r12/hcsn_certificate_followup.py": "27316a6c1124d976cb1bce27286db03219a978bf18acd84ae2a5e97c5d343411",
+      "research/cell-r12/hcsn_certificate_independent_review.md": "0da2f243c2ee99e39529ca28f3ca3990b128c2790a35588829e3aded4750d6bf"
+    },
+    "argv": [
+      "/tmp/hepta-b139-recovery/bin/just",
+      "fmt"
+    ],
+    "before_sha256": {
+      "research/cell-r12/hcsn_certificate_followup.json": "4061aa3af09a82d56cde0804f50fbf4e15fcb76083b39282bf78ef474a3d6450",
+      "research/cell-r12/hcsn_certificate_followup.md": "db4c71d4b6eb55a15ce30424266b1ba5d17cd963d5cfb6657d71d74ec7eb1193",
+      "research/cell-r12/hcsn_certificate_followup.py": "27316a6c1124d976cb1bce27286db03219a978bf18acd84ae2a5e97c5d343411",
+      "research/cell-r12/hcsn_certificate_independent_review.md": "0da2f243c2ee99e39529ca28f3ca3990b128c2790a35588829e3aded4750d6bf"
+    },
+    "cwd": "/workspace/scratch/b1390e117dcd/hepta-cell-audit/codex-rs",
+    "exit_code": 0,
+    "just_sha256": "3fae4508b25e85bec16c2985bb76f731d35b103434c5bf264af0fa2ab07e889a",
+    "scope": "Repository just fmt invocation; report actual output. Research Python is outside the configured formatter paths. A no-op does not mean Ruff or Rustfmt formatted the research script.",
+    "stderr": "",
+    "stdout": "No changed files need formatting. Use --all for a full repository check.\n",
+    "wall_seconds": 0.284346342086792
+  },
+  "recovered_remote_commit": "11efbf2d7eca1b159e6a9268c5ce8345e3366f9a",
+  "run_label": "recovery_run_after_workspace_loss",
+  "schema": "hepta.cell-r12.hcsn-certificate-recovery-receipt.v1",
+  "stderr": "",
+  "stdout": "{\"output\": \"/workspace/scratch/b1390e117dcd/hepta-cell-audit/research/cell-r12/hcsn_certificate_followup.json\", \"sha256\": \"4061aa3af09a82d56cde0804f50fbf4e15fcb76083b39282bf78ef474a3d6450\", \"paths_proved\": 2, \"block_proved\": true, \"cost\": {\"self_cpu_seconds\": 0.453722542, \"wall_seconds\": 0.47060299500003566, \"scope\": \"This invocation including Git reads; excludes earlier nomination, probe, source acquisition and review. Child-process CPU not measured.\"}}\n"
+}
