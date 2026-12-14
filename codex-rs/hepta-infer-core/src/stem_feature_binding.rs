@@ -122,8 +122,12 @@ pub fn stem_feature_vector_digest_v1(values: &[i64]) -> Result<Digest32, StemFea
 /// Matryoshka/quantization projection, feature dimension and generation.
 /// Using *only* the model weights digest would permit incompatible features
 /// to masquerade as the same encoder across different Cell Heads.
-#[must_use]
-pub fn stem_encoder_pipeline_digest_v1(source: &StemFeatureRefV1) -> Digest32 {
+pub fn stem_encoder_pipeline_digest_v1(
+    source: &StemFeatureRefV1,
+) -> Result<Digest32, StemFeatureBindingError> {
+    if !(1..=MAX_FEATURE_WIDTH).contains(&source.feature_width) {
+        return Err(StemFeatureBindingError::InvalidFeatureWidth);
+    }
     let mut bytes = b"hepta.inference.stem-encoder-pipeline.v1".to_vec();
     let model_id = source.stem_model_id.to_string();
     bytes.extend_from_slice(&(model_id.len() as u32).to_be_bytes());
@@ -138,7 +142,7 @@ pub fn stem_encoder_pipeline_digest_v1(source: &StemFeatureRefV1) -> Digest32 {
     ] {
         bytes.extend_from_slice(digest.as_array());
     }
-    Digest32::of_bytes(&bytes)
+    Ok(Digest32::of_bytes(&bytes))
 }
 
 /// Pure, fail-closed assembly of an existing NeuronFeatureRequestV1.
@@ -196,7 +200,7 @@ pub fn bind_stem_feature_request_v1(
     if selected_head.expected_output_width == 0 || selected_head.expected_output_width > 512 {
         return Err(StemFeatureBindingError::InvalidHead);
     }
-    let pipeline_digest = stem_encoder_pipeline_digest_v1(source);
+    let pipeline_digest = stem_encoder_pipeline_digest_v1(source)?;
     if selected_head.required_stem_model_id != source.stem_model_id
         || selected_head.required_stem_generation != source.stem_generation
         || selected_head.required_encoder_digest != pipeline_digest

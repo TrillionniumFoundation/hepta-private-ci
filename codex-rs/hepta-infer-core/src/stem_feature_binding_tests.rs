@@ -50,7 +50,8 @@ fn fixture() -> (
         head_weights_digest: digest(b"head-weights"),
         required_stem_model_id: id("jina-v5-text-nano"),
         required_stem_generation: generation(7),
-        required_encoder_digest: stem_encoder_pipeline_digest_v1(&source),
+        required_encoder_digest: stem_encoder_pipeline_digest_v1(&source)
+            .expect("valid Stem width"),
         required_tokenizer_digest: digest(b"tokenizer"),
         required_preprocessor_digest: digest(b"preprocessor"),
         required_projection_digest: digest(b"matryoshka256-q24"),
@@ -135,7 +136,8 @@ fn head_cannot_rebind_to_another_stem_or_feature_projection() {
         bind_stem_feature_request_v1(&source, &access, selected.clone(), &values),
         Err(StemFeatureBindingError::IncompatibleHead)
     );
-    selected.required_encoder_digest = stem_encoder_pipeline_digest_v1(&source);
+    selected.required_encoder_digest =
+        stem_encoder_pipeline_digest_v1(&source).expect("valid Stem width");
     selected.required_projection_digest = digest(b"other-projection");
     assert_eq!(
         bind_stem_feature_request_v1(&source, &access, selected.clone(), &values),
@@ -183,4 +185,16 @@ fn exact_q24_width_and_bytes_must_match_feature_ref() {
         stem_feature_vector_digest_v1(&[MAX_Q24 + 1]),
         Err(StemFeatureBindingError::InvalidFeatureValue)
     );
+}
+
+#[test]
+fn rejects_invalid_width_before_serializing_the_pipeline_digest() {
+    let (mut source, _, _, _) = fixture();
+    for width in [0, MAX_FEATURE_WIDTH + 1, usize::MAX] {
+        source.feature_width = width;
+        assert_eq!(
+            stem_encoder_pipeline_digest_v1(&source),
+            Err(StemFeatureBindingError::InvalidFeatureWidth)
+        );
+    }
 }
