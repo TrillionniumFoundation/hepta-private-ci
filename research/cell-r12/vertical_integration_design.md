@@ -95,6 +95,8 @@ Cell CAS 与 Decision ledger 是独立提交，不存在跨 journal 原子事务
 
 b49 的[独立接线审阅](typed_feature_readback_review.md)进一步确认可复用 `DurableInferenceControl` 的单 writer journal，但 generic record 未保存完整 typed 向量；native text/capture 的持久字节不能改名替代。另有 host queue 采样在控制调用后才落盘的崩溃窗口：即使后端结果可查回，原 queue 计量缺失仍须保留 pending，不能补零或用恢复时长替代。后续协议应逐项关闭这些子项。
 
+[原费用恢复协议设计](feature_dispatch_cost_protocol.md)提出让原 host 采样随原请求进入同一控制 journal，再由长期 owner 按完整绑定补回 Cell 测量。该版本化上下文仍未实现；完整 typed receipt 存储与这个费用窗口是两个独立子项。
+
 来源：[Agentd Cargo](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e76b324a27d8fdb4a3aeddbf2794123c860c48d5/codex-rs/hepta-agentd/Cargo.toml)、[worker-host Cargo](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e76b324a27d8fdb4a3aeddbf2794123c860c48d5/codex-rs/hepta-infer-worker-host/Cargo.toml)、[worker feature receipt](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e76b324a27d8fdb4a3aeddbf2794123c860c48d5/codex-rs/hepta-infer-worker-host/src/model_worker.rs)、[control port](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e76b324a27d8fdb4a3aeddbf2794123c860c48d5/codex-rs/hepta-neuron/src/inference_control.rs)。
 
 ## 7. feedback、候选学习与采用
