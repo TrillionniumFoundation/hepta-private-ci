@@ -204,7 +204,16 @@ for(const width of [1280,640])for(const scenario of ['timeout','navigation','bac
   for(let index=0;index<3;index++)await page.mouse.click(refresh.x,refresh.y);
   await settle();expect(ownerCount()).toBe(beforeCancellation+1);
   await expect.poll(async()=> (await observedText('timed-out','timedOut')).passed,{timeout:15000,intervals:[250]}).toBe(true);
-  const timeoutReply=await timeoutLegacy;expect(timeoutReply.status()).toBe(503);expect(await timeoutReply.finished()).toBeNull();await timeoutSdk503;
+  const timeoutReply=await timeoutLegacy;expect(timeoutReply.status()).toBe(503);
+  let runtimeCompletionTimer;
+  try{
+   const finished=await Promise.race([
+    timeoutReply.finished(),
+    new Promise((_,reject)=>{runtimeCompletionTimer=setTimeout(()=>reject(new Error('runtime response did not finish within 5000 ms')),5000);}),
+   ]);
+   expect(finished).toBeNull();
+  }finally{clearTimeout(runtimeCompletionTimer);}
+  await timeoutSdk503;
   expectedState='timedOut';
  }else if(scenario==='navigation'){
   const currentTabs=await screenshotConversationTabs((await observedText('reading')).path,page.viewportSize(),{recordOcr:true});
