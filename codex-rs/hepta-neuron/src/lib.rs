@@ -59,6 +59,7 @@ mod journal;
 mod journal_lock;
 mod learned_cell_features;
 mod learned_cell_head;
+mod local_checkpoint_binding;
 mod memory_model;
 mod metrics;
 mod multimodal_stem;
@@ -306,6 +307,7 @@ pub use learned_cell_head::LearnedCellLogits770V1;
 pub use learned_cell_head::LearnedHeadError770V1;
 pub use learned_cell_head::LearnedHeadMode770V1;
 pub use learned_cell_head::LearnedHeadPins770V1;
+pub use local_checkpoint_binding::NeuronLocalCheckpointBindingV1;
 pub use memory_model::MAX_MEMORY_CELL_ARTIFACT_BYTES;
 pub use memory_model::MEMORY_CELL_Q12_PROFILE_V1;
 pub use memory_model::MemoryCellArtifactV1;
@@ -460,6 +462,7 @@ pub use witness::FileAnchorWitnessStore;
 
 // Pure state split planning is independent of worker and journal ownership.
 mod cell_split;
+mod cell_state_migration;
 pub use cell_split::CellStateSplitChildV1;
 pub use cell_split::CellStateSplitChildV1 as NeuronCellStateSplitChildV1;
 pub use cell_split::CellStateSplitError;
@@ -467,6 +470,13 @@ pub use cell_split::CellStateSplitPlanV1;
 pub use cell_split::CellStateSplitPlanV1 as NeuronCellStateSplitPlanV1;
 pub use cell_split::MAX_CELL_SPLIT_CHILDREN_V1;
 pub use cell_split::canonical_partition_digest_v1;
+pub use cell_state_migration::CellStateBatchReceiptV1;
+pub use cell_state_migration::CellStateCasReceiptV1;
+pub use cell_state_migration::CellStateMigrationErrorV1;
+pub use cell_state_migration::CellStateMigrationPhaseV1;
+pub use cell_state_migration::CellStateMigrationReceiptV1;
+pub use cell_state_migration::CellStateMigrationV1;
+pub use cell_state_migration::encode_cell_state_v1;
 
 const MAX_FEATURES: usize = 4_096;
 
@@ -631,3 +641,11 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 #[cfg(test)]
 #[path = "lib_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "cell_state_migration_tests.rs"]
+mod cell_state_migration_tests;
+
+#[cfg(all(test, unix))]
+#[path = "cell_state_migration_positive_tests.rs"]
+mod cell_state_migration_positive_tests;

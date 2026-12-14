@@ -410,6 +410,37 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
         }))
     }
 
+    /// Read a diagnostic from the persisted V2 model tuple and the current
+    /// owner-held journal state plus its independently retained witness.
+    /// Legacy V1 journals cannot be relabelled using a supplied runtime config.
+    /// This neither selects a route nor authorizes model execution or final use.
+    pub fn read_local_checkpoint_binding_v1(
+        &self,
+    ) -> Result<crate::NeuronLocalCheckpointBindingV1, NeuronRuntimeError> {
+        if self.pending.is_some() {
+            return Err(NeuronRuntimeError::PendingReconciliation);
+        }
+        let bound = self
+            .binding
+            .as_ref()
+            .ok_or(crate::NeuronRuntimeBindingErrorV2::Missing)?;
+        if bound.binding.config != self.config {
+            return Err(crate::NeuronRuntimeBindingErrorV2::Mismatch.into());
+        }
+        let anchor = self
+            .journal
+            .current_anchor()?
+            .ok_or(NeuronRuntimeError::CheckpointMismatch)?;
+        if self.witness.current()? != Some(anchor) {
+            return Err(NeuronRuntimeError::RecoveryWitnessMismatch);
+        }
+        Ok(crate::NeuronLocalCheckpointBindingV1::from_owner(
+            self.config.clone(),
+            self.journal.registered_scope(),
+            anchor,
+        ))
+    }
+
     pub fn current_eligibility_sample(
         &self,
     ) -> Result<Option<crate::EligibilityTraceSampleV1>, NeuronRuntimeError> {
