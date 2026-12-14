@@ -86,7 +86,7 @@ async fn streaming_output_harness_with_subscription(
 #[tokio::test]
 async fn terminal_capture_survives_late_subscription_and_polling() -> anyhow::Result<()> {
     for chunk_count in [1, 80] {
-        let (stderr_tx, stderr_rx) = broadcast::channel(8);
+        let (stderr_tx, stderr_rx) = broadcast::channel(/*capacity*/ 8);
         let StreamingOutputHarness {
             process,
             stdout_tx,
@@ -166,7 +166,7 @@ async fn terminal_capture_survives_late_subscription_and_polling() -> anyhow::Re
             .send(0)
             .map_err(|code| anyhow::anyhow!("exit receiver closed before status {code}"))?;
         tokio::time::timeout(
-            Duration::from_secs(5),
+            Duration::from_secs(/*secs*/ 5),
             process.cancellation_token().cancelled(),
         )
         .await?;
