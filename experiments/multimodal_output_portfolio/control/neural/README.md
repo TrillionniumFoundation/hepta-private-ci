@@ -126,18 +126,58 @@ remain unchanged.
 - [Stored preview: seed 11, Hepta](results/causal/preview_11_hepta.json); the other five previews and all checkpoints/samples are in the same archive directory
 - [Independent ledger analysis](results/causal_independent_analysis.json) and [native replay receipt](results/causal_hia_replay.json)
 
-## Frozen residual follow-up: results pending
+## Completed anchored residual follow-up
 
 [PROTOCOL_RESIDUAL.md](PROTOCOL_RESIDUAL.md) and
 [run_residual_refinement.py](run_residual_refinement.py) define the separate
 anchored residual and latest-state versus initial-state exchange experiment.
 Frozen executable SHA-256:
 ad5069bf236ee16b103a0def0dea2654886e0de7d7d24cfa521fc1cc6d67603e.
-The source and protocol are frozen and published; **GPU execution results and
-acceptance gates remain to be verified**. The protocol freezes the original
-initialization, retains the absolute compute price, uses independent validation
-gates and preserves all 12 arms or the predeclared failure outcome. Frozen code
-is not evidence of a successful result.
+All 12 runs completed on a Colab Tesla T4 in **72.622661181 script seconds**:
+3,072 adapter optimizer steps and 2,880 critic optimizer steps. All 37 manifest
+members were verified and the owned runtime was released. The source and
+protocol stayed frozen; the initial generator remained unchanged, absolute
+compute price remained .01/18336, and all arms were retained.
+
+The refiner screen passed. Every selected fixed path beat immediate STOP on
+the independent development gate, by +0.000720918 to +0.002378464 in mean net
+utility. All selected fixed paths refine text once (seed11) or twice
+(seeds23/37); they do not establish deployment-time cross-modal exchange gains.
+
+| Core / arm | Fixed−STOP | Causal−STOP | Causal−fixed | Positive causal−fixed seeds |
+| --- | ---: | ---: | ---: | ---: |
+| Hepta / latest | +0.00142070 | +0.00038189 | −0.00103881 | 0/3 |
+| Hepta / initial_only | +0.00142747 | +0.00040164 | −0.00102584 | 0/3 |
+| Ordinary / latest | +0.00146524 | +0.00089544 | −0.00056980 | 1/3 |
+| Ordinary / initial_only | +0.00147124 | +0.00083111 | −0.00064013 | 1/3 |
+
+All four controller groups failed the predeclared strong-fixed gate. The
+program returned `controller_gate_failed_test_not_opened`: **sealed test and
+OOD sets were not created or evaluated**. These are development results, not
+sealed-test performance or evidence that every adaptive controller must fail.
+
+Ordinary causal latest−initial_only is positive in all three seeds, with mean
++0.000064333, mainly because it spends fewer MACs; mean quality is slightly
+lower. Hepta has mean −0.000019749, with two negative seeds. Preserve this small
+ordinary-core signal without calling it a proven semantic or structural gain.
+Per-action forward MACs match between arms, but latest requires 14,155,776 more
+adapter backward dense contractions per 256-step fit. Equal matrix shapes and
+optimizer steps do not mean equal total training cost.
+
+The independent audit checks 12,288 strategy requests and 1,080 dense ledger
+identities without inconsistency, including selection/ties, both gates, paired
+metadata and preview utilities. Raw critic scores were not retained in this
+runner, so it does not support the independent argmax replay performed for the
+earlier causal experiment.
+
+- [Independent residual review](RESIDUAL_RESULTS_REVIEW_ZH.md)
+- [Complete result](results/residual/result.json) and [independent analysis](results/residual_independent_analysis.json)
+- [Provider receipt](results/residual/cloud_receipt.json), [manifest](results/residual/artifact-manifest.json) and [integrity](results/residual/integrity.json)
+- [Reproducible read-only analyzer](analyze_residual_results.py)
+
+Separately, the [HIA query guard](../hia/QUERY_GUARD_ZH.md) has a scoped
+independent native model proof and a [fixed-trace short-circuit analysis](QUERY_SHORTCIRCUIT_REVIEW_ZH.md).
+That analysis does not modify any of the frozen neural runners.
 
 See [ARCHITECTURE_ZH.md](../ARCHITECTURE_ZH.md) for full state, joint latents,
 paid controller queries, outer training and the remaining acceptance gates.
