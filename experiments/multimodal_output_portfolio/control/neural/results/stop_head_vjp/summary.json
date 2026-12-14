@@ -1,0 +1,280 @@
+{
+  "schema": "real-stop-head-parameter-vjp-audit-v1",
+  "complete": true,
+  "python": "3.14.4",
+  "numpy": "2.3.5",
+  "source_sha256": "732933c6b8bfacf027b5dd464da6b15115415d1558fe5d491abaa523fc025639",
+  "protocol_sha256": "e6aa4a7d06bfda32fae6177d60226aba3c1fc0a9c23b9b2977462381121adc67",
+  "new_training_steps": 0,
+  "torch_calls": 0,
+  "seed": 11,
+  "rows": 32,
+  "parameters": 5200,
+  "etas": [
+    0.0,
+    4.0,
+    8.0
+  ],
+  "steps": [
+    0.0001,
+    1e-05
+  ],
+  "failures": [],
+  "input_bindings": {
+    "operator-task-workspace/frozen/sources/base.py": "9ba7ff07db3a3666290b8911b6668cfae8aa93f387ed11ffc2ae860af7ec7804",
+    "operator-task-workspace/independent_audit_v2/checkpoint_numpy.py": "b11c5ec8aa07394701d46e9b9c85c5f302f0b70ed5ab5c440fa4276c6f0db5f5",
+    "operator-task-workspace/outputs/combined_replay1/outputs/control_v2/artifact-manifest.json": "e6aac12e0ef8afef95ed52dba046281960d365ed1b812d7c1e74b4a08a45187c",
+    "operator-task-workspace/outputs/combined_replay1/outputs/control_v2/result.json": "457e990f38d91118b4a546a53080439dfe3d7fb6876c4c4484ec20a8494f7365",
+    "operator-task-workspace/frozen/inputs/original/artifact-manifest.json": "520ddcf4982d881eb9daa7b4fe6543830904ceb999d02b050e004acf12536c1d",
+    "operator-task-workspace/frozen/inputs/original/checkpoint_11_hepta.pt": "daeaba3919a1938c0be07641df658f9683d93100925991538b9a310681aa5874",
+    "operator-task-workspace/outputs/combined_replay1/outputs/control_v2/evidence_11_hepta_latest_test.npz": "2847e160da5b7aafffee40235ca3a6d8a1da9d060b0761a41b9bda7f8e969e60",
+    "operator-task-workspace/outputs/combined_replay1/outputs/control_v2/evidence_11_hepta_latest_ood.npz": "fee06c66ab9ac36b079dab8b936e75247cbc136fecff011072168c1be3ed8d15",
+    "operator-task-workspace/frozen/inputs/original/checkpoint_11_ordinary.pt": "c192c92ac13c5605736159a2b8619f96837c1c9b3f43b6b026cb404d03d3cdd0",
+    "operator-task-workspace/outputs/combined_replay1/outputs/control_v2/evidence_11_ordinary_latest_test.npz": "0c2a0dce63042c9ece76d566fab23a4ac1c84d92be675d39a8d16c4b78b2816d",
+    "operator-task-workspace/outputs/combined_replay1/outputs/control_v2/evidence_11_ordinary_latest_ood.npz": "717a3752428f04ed1048f57efc4455828720d9699723a9325f01b85efb8adfd4"
+  },
+  "limits": [
+    "Only final affine heads; saved z and first head layers fixed.",
+    "Empirical cross-request CE, not full conditional recursive NDU.",
+    "Already-open test/ood; not a new sealed performance evaluation.",
+    "Float64 real-valued audit, not differentiation of float32 rounding.",
+    "No training, model comparison, global optimum or calibration claim."
+  ],
+  "direction_names": [
+    "head0_weight",
+    "head0_bias",
+    "head1_weight",
+    "head1_bias",
+    "head2_weight",
+    "head2_bias",
+    "head3_weight",
+    "head3_bias",
+    "dense_sin",
+    "dense_cos"
+  ],
+  "maximum_errors": {
+    "reconstructed_losses": 1.3329490644586883e-07,
+    "reconstructed_utility": 1.0999357769048146e-07,
+    "scalar_utility": 2.220446049250313e-16,
+    "scalar_features": 2.220446049250313e-16,
+    "parameter_directional_derivative": 5.120203577530652e-12,
+    "weight_mass": 2.220446049250313e-16,
+    "text_shift_gradient": 1.734723475976807e-18,
+    "text_shift_objective": 2.220446049250313e-16
+  },
+  "cells_count": 12,
+  "directional_derivatives": 240,
+  "gradient_file_count": 4,
+  "parameter_derivatives_saved": 62400,
+  "numpy_vectorized_head_batches": 4,
+  "independent_scalar_head_batches": 168,
+  "scalar_head_sample_evaluations": 5376,
+  "seconds": 1.6770845360588282,
+  "cells": [
+    {
+      "mode": "hepta",
+      "split": "test",
+      "data_seed": 920505,
+      "eta": 0.0,
+      "objective": 0.6100230819681497,
+      "mean_utility": 0.6100230819681497,
+      "gradient_norm": 0.0355701324432731,
+      "head_gradient_norms": [
+        0.03315092024966029,
+        0.012150949518513464,
+        0.0038273599832338093,
+        0.001989107837682711
+      ],
+      "risk_weight_min": 0.03125,
+      "risk_weight_max": 0.03125
+    },
+    {
+      "mode": "hepta",
+      "split": "test",
+      "data_seed": 920505,
+      "eta": 4.0,
+      "objective": 0.6045934893038734,
+      "mean_utility": 0.6100230819681497,
+      "gradient_norm": 0.03925952957589035,
+      "head_gradient_norms": [
+        0.03676116588443497,
+        0.012905726160419751,
+        0.00425715403682153,
+        0.0022904622058211826
+      ],
+      "risk_weight_min": 0.020185228875047576,
+      "risk_weight_max": 0.04332357499006739
+    },
+    {
+      "mode": "hepta",
+      "split": "test",
+      "data_seed": 920505,
+      "eta": 8.0,
+      "objective": 0.5994346148305676,
+      "mean_utility": 0.6100230819681497,
+      "gradient_norm": 0.04454160208621184,
+      "head_gradient_norms": [
+        0.041804521435726404,
+        0.014315317725875108,
+        0.004905082086460649,
+        0.0027107475110478263
+      ],
+      "risk_weight_min": 0.012511044500615453,
+      "risk_weight_max": 0.05763347233310443
+    },
+    {
+      "mode": "hepta",
+      "split": "ood",
+      "data_seed": 920606,
+      "eta": 0.0,
+      "objective": 0.5331909211706258,
+      "mean_utility": 0.5331909211706258,
+      "gradient_norm": 0.13848863386953672,
+      "head_gradient_norms": [
+        0.12074239284334774,
+        0.06597623395467718,
+        0.013717397812669346,
+        0.007703624596250261
+      ],
+      "risk_weight_min": 0.03125,
+      "risk_weight_max": 0.03125
+    },
+    {
+      "mode": "hepta",
+      "split": "ood",
+      "data_seed": 920606,
+      "eta": 4.0,
+      "objective": 0.5273027615840223,
+      "mean_utility": 0.5331909211706258,
+      "gradient_norm": 0.13439977685112894,
+      "head_gradient_norms": [
+        0.11513193188222308,
+        0.06752052391122787,
+        0.013739785077103814,
+        0.007754704087758862
+      ],
+      "risk_weight_min": 0.021617874261552424,
+      "risk_weight_max": 0.03819615789828197
+    },
+    {
+      "mode": "hepta",
+      "split": "ood",
+      "data_seed": 920606,
+      "eta": 8.0,
+      "objective": 0.5219570028676364,
+      "mean_utility": 0.5331909211706258,
+      "gradient_norm": 0.13235553726930768,
+      "head_gradient_norms": [
+        0.11191074019620378,
+        0.0688711369010685,
+        0.013768779113829073,
+        0.007820594494904878
+      ],
+      "risk_weight_min": 0.014328571104362139,
+      "risk_weight_max": 0.0447317892622685
+    },
+    {
+      "mode": "ordinary",
+      "split": "test",
+      "data_seed": 920505,
+      "eta": 0.0,
+      "objective": 0.6078283629425079,
+      "mean_utility": 0.6078283629425079,
+      "gradient_norm": 0.03526864494259134,
+      "head_gradient_norms": [
+        0.03274050563591079,
+        0.012398879764625767,
+        0.0037532255024447375,
+        0.002029208146450033
+      ],
+      "risk_weight_min": 0.03125,
+      "risk_weight_max": 0.03125
+    },
+    {
+      "mode": "ordinary",
+      "split": "test",
+      "data_seed": 920505,
+      "eta": 4.0,
+      "objective": 0.6027163141242773,
+      "mean_utility": 0.6078283629425079,
+      "gradient_norm": 0.039071514156993975,
+      "head_gradient_norms": [
+        0.03648103782637489,
+        0.013158748687007794,
+        0.004152044862940811,
+        0.0023075862018747183
+      ],
+      "risk_weight_min": 0.020226417254053986,
+      "risk_weight_max": 0.04265042769762995
+    },
+    {
+      "mode": "ordinary",
+      "split": "test",
+      "data_seed": 920505,
+      "eta": 8.0,
+      "objective": 0.5978751810953967,
+      "mean_utility": 0.6078283629425079,
+      "gradient_norm": 0.044238474459693526,
+      "head_gradient_norms": [
+        0.04145992195100767,
+        0.014432247640431852,
+        0.004752000634506836,
+        0.002691878963141656
+      ],
+      "risk_weight_min": 0.012594127442241023,
+      "risk_weight_max": 0.05599857049432066
+    },
+    {
+      "mode": "ordinary",
+      "split": "ood",
+      "data_seed": 920606,
+      "eta": 0.0,
+      "objective": 0.5353508698899343,
+      "mean_utility": 0.5353508698899343,
+      "gradient_norm": 0.13894906679528016,
+      "head_gradient_norms": [
+        0.12187745201445924,
+        0.06483018074665599,
+        0.013782414979877887,
+        0.007734504212990498
+      ],
+      "risk_weight_min": 0.03125,
+      "risk_weight_max": 0.03125
+    },
+    {
+      "mode": "ordinary",
+      "split": "ood",
+      "data_seed": 920606,
+      "eta": 4.0,
+      "objective": 0.5292600182965039,
+      "mean_utility": 0.5353508698899343,
+      "gradient_norm": 0.13467093937810234,
+      "head_gradient_norms": [
+        0.11612369057467965,
+        0.06634017790854514,
+        0.013784607518471558,
+        0.00777918960566228
+      ],
+      "risk_weight_min": 0.02162667308355488,
+      "risk_weight_max": 0.038344588272534015
+    },
+    {
+      "mode": "ordinary",
+      "split": "ood",
+      "data_seed": 920606,
+      "eta": 8.0,
+      "objective": 0.5237335069891347,
+      "mean_utility": 0.5353508698899343,
+      "gradient_norm": 0.1325283878562588,
+      "head_gradient_norms": [
+        0.11285260869520525,
+        0.067647964665227,
+        0.013796646914572202,
+        0.007840134503481316
+      ],
+      "risk_weight_min": 0.014319516099974772,
+      "risk_weight_max": 0.04501498078847438
+    }
+  ],
+  "analysis_sha256": "9d586b112f1815c09438cac99307309d0a4c16e44898a0aef4f35e728071db7c"
+}
