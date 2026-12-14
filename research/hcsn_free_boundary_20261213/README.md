@@ -9,6 +9,7 @@
 - [THEORY_AND_DECISION_ZH.md](THEORY_AND_DECISION_ZH.md)：金融模型如何映射、双贴合边界的非零风险梯度、持续发放条件、BP 与权重编辑的边界，以及 HIA 的职责。
 - [MOVING_BOUNDARY_THEORY_ZH.md](MOVING_BOUNDARY_THEORY_ZH.md)：移动边界的生成元闭合、共同负荷下的有效定价参数、冻结边界反例及完整隐函数 Jacobian。
 - [NOVELTY_AND_BASELINES_ZH.md](NOVELTY_AND_BASELINES_ZH.md)：金融／神经边界先例、期权激活、最新连续时间与事件梯度基线，以及分离通道形状和内生边界贡献的四格消融。
+- [DIRECT_SOLVE_AND_TRAINING_ZH.md](DIRECT_SOLVE_AND_TRAINING_ZH.md)：可训练 contact 特征与精确 ridge 读出的变量投影集成；训练目标的包络梯度，以及外层目标不能省略的读出导数。
 - [REPO_AUDIT_ZH.md](REPO_AUDIT_ZH.md)：主线完整文件清单与远端分支盘点、关键实现、较新研究线、真实正负实验及复现缺口。
 - [LATEST_RECHECK_ZH.md](LATEST_RECHECK_ZH.md)：本轮真正重新数值计算与仅复核历史日志的区分。
 - [RUNTIME_AND_HIA_ZH.md](RUNTIME_AND_HIA_ZH.md)：实际 Colab/Kaggle readiness、云任务状态，以及 live HIA profile 的能力范围。
@@ -29,6 +30,7 @@
 | 双贴合版本交叉 | 对固定 Dec12 的现有闭式实现独立比较 | `contact_closed_form_crosscheck.json`：32 行同点交叉及状态导数 |
 | 双贴合 autograd | 跨零真实一阶 BP；固定 V 链式；全部样本从 x=0 初始化 | `contact_autograd_verification.json`：10 项通过，损失 .0210920 → 7.1946e-10，33/31 个负/正状态 |
 | 双贴合纯张量实现 | 同一局部参数域；共享物理参数与资产广播；真实 tensor autograd | `contact_tensor_verification.json`：CPU FP64 的 12 项检查通过，776 值行、27,936 Jacobian 项；CUDA 未执行 |
+| 动态特征与直接读出 | 每步重解 ridge，真实更新 11 个上游参数；独立 sin/poly 标签 | `variable_projection_v2_receipt.json`：10 项通过；训练 envelope 梯度与独立 QR 差分一致；外层 detach 的漏项反例保留 |
 | 最新显式 flow | 重算 30,001 个插值点、逆映射、50 组输入/权重方向导数 | `latest_recheck_receipt.json`；HX BPTT 方向误差最大约 4.61e-11 |
 | 最新反馈反例 | 重新计算多个根、二周期与受限修复条件 | 同一复算 receipt；保持光滑不等于全局唯一性的反例 |
 | 边界几何 | 重新计算跨零斜率、局部状态信息与显式 flow 平衡点线性化 | `boundary_geometry_receipt.json` |
