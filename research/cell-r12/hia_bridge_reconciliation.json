@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.cell.r12.original-hia-build-observation.v1",
+  "observed_utc": "2026-12-14 03:39:53 UTC",
+  "historical_source_commit": "ff441193f25156c66db59754e788c6d28337208a",
+  "historical_evidence_directory": "qualification/hia_cell_q24_bridge_20261204_3f50/hia-evidence",
+  "original_host": "x230",
+  "original_job_id": "1a23fc0978a-e37d-81db",
+  "original_request_id": "hia_82d1ec106e883de6cfddd509bcf14a8993bfe4a9ef6f8881857135a5a11899ac",
+  "original_request_sha256": "82d1ec106e883de6cfddd509bcf14a8993bfe4a9ef6f8881857135a5a11899ac",
+  "actions": [
+    {
+      "tool": "process_status",
+      "arguments": {
+        "host": "x230",
+        "job_id": "1a23fc0978a-e37d-81db"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on x230-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a23fc0978a-e37d-81db'"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "tool": "process_read",
+      "arguments": {
+        "host": "x230",
+        "job_id": "1a23fc0978a-e37d-81db",
+        "limit": 8192,
+        "stdout_offset": 0,
+        "stderr_offset": 0
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on x230-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a23fc0978a-e37d-81db'"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    }
+  ],
+  "conclusions": {
+    "current_observation": "original job directory not found by the configured host helper",
+    "terminal_outcome_confirmed": false,
+    "termination_confirmed": false,
+    "native_artifact_available_from_these_reads": false,
+    "historical_execution_and_costs": "unknown",
+    "new_launches": 0,
+    "new_cancellations": 0,
+    "adopted": false,
+    "limitation": "Missing retained job directory is not proof that the historical operation did not execute, completed, terminated or incurred no cost. No replacement request was created."
+  }
+}
