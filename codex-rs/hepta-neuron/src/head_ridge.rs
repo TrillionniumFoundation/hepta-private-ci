@@ -15,9 +15,9 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
 use crate::CellHeadV1;
-use crate::HeadStatisticsV1;
 use crate::HeadLearningContractV1;
 use crate::HeadSddMomentsV1;
+use crate::HeadStatisticsV1;
 use crate::MAX_CELL_HEAD_Q24_V1;
 use crate::canonical_cell_head_digest_v1;
 
@@ -123,11 +123,17 @@ pub fn compile_head_ridge_v1(
     prior: &CellHeadV1,
     config: &HeadRidgeConfigV1,
 ) -> Result<HeadRidgeSolutionV1, HeadRidgeErrorV1> {
-    compile_ridge_moments(RidgeMoments {
-        contract: statistics.contract(), sample_count: statistics.sample_count(),
-        gram_q48: statistics.gram_q48(), rhs_q48: statistics.rhs_q48(),
-        digest: statistics.digest().map_err(|_| HeadRidgeErrorV1::Binding)?,
-    }, prior, config)
+    compile_ridge_moments(
+        RidgeMoments {
+            contract: statistics.contract(),
+            sample_count: statistics.sample_count(),
+            gram_q48: statistics.gram_q48(),
+            rhs_q48: statistics.rhs_q48(),
+            digest: statistics.digest().map_err(|_| HeadRidgeErrorV1::Binding)?,
+        },
+        prior,
+        config,
+    )
 }
 
 /// Solve a checked convex quadratic declaration, without claiming honest rows.
@@ -137,10 +143,17 @@ pub fn compile_head_sdd_ridge_v1(
     prior: &CellHeadV1,
     config: &HeadRidgeConfigV1,
 ) -> Result<HeadRidgeSolutionV1, HeadRidgeErrorV1> {
-    compile_ridge_moments(RidgeMoments {
-        contract: moments.contract(), sample_count: moments.sample_count(),
-        gram_q48: moments.gram_q48(), rhs_q48: moments.rhs_q48(), digest: moments.digest(),
-    }, prior, config)
+    compile_ridge_moments(
+        RidgeMoments {
+            contract: moments.contract(),
+            sample_count: moments.sample_count(),
+            gram_q48: moments.gram_q48(),
+            rhs_q48: moments.rhs_q48(),
+            digest: moments.digest(),
+        },
+        prior,
+        config,
+    )
 }
 
 // Only the two checked concrete types above can reach this private view.

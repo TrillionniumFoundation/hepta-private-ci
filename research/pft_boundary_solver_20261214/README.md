@@ -10,6 +10,7 @@ Start with the [Chinese research report](REPORT.zh-CN.md). It records repository
 - [Explicit input-box analysis](../../codex-rs/hepta-neuron/src/cell_head_box.rs): owner-bound feature-domain declaration and exact native output extrema for every action, value, and uncertainty row. [Derivation and execution](NATIVE_INPUT_BOX.zh-CN.md).
 - [Rust execution evidence](validation/rust/README.zh-CN.md) and [box execution evidence](validation/box/VALIDATION.json), obtained through HeptaRuntime on ROG Linux.
 - [Actual peer-to-native conformance](peer_native_compile/PROTOCOL.zh-CN.md): the real peer moments, a separately reconstructed synthetic row witness, the existing Rust solver and actual head consumer. [Original native output](validation/native_peer/attempt2/extracted/conformance-results/results.json).
+- [Statistics-only native ingress](stats_only_import/API.zh-CN.md): a separate checked symmetric diagonally dominant quadratic type, exact shard merging and the shared ridge compiler. [Proof](stats_only_import/theory/THEORY.zh-CN.md), [actual native execution](validation/native_sdd/VALIDATION.json) and [independent 36-check readback](stats_only_import/independent_native_readback/REVIEW.zh-CN.md).
 
 ## Mathematical and cloud evidence
 

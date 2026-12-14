@@ -95,4 +95,6 @@ Native solver 在固定 e5497a989f495fca0994bc7f1a4bfc66bc03dbc6 上运行 `just
 
 真实ROG→Colab→ROG分片链也已闭合有限资格：两个宿主各生自己384行，只发送统计；最终ROG只接收两份统计且无seed/raw rows。两端反向收包得到同一完整candidate SHA256 a60a6fb871c65f27b35a694d6a1b901801f3e5e5ae472594d4ee6964ae6a3ff5，精确正规残差0/1，7拒绝项均成立，但语义伪造统计仍可通过结构校验并改变解。统计JSON55,634B，三阶段3件artifact封装总146,419B，均不等于总WAN流量。可观察控制span约1816.25秒，Colab控制CLI合计158.97秒，核心计算单列，不能包装为训练加速。见peer-round-20261214/README.zh-CN.md、CONTROL_SPANS.json及三份独立实际阶段审阅。
 
+原生consumer衔接又在固定936a122c9ee85e34fbc6c1125b38578f52d4b198上完成实际ROG资格：cargo build example成功，当前全crate327 passed/0 skipped，3份冻结fixture及25项检查全部通过；零预算与破坏Gram正确拒绝，原consumer6个probe通过、1个宽域probe拒绝。该实验用完整行见证建立HeadStatistics，未声称stats-only import。最初新sparse worktree漏scripts导致just启动失败，未开始测试，原失败完整保留；补检出同commit脚本后继续，未改代码/预算。fix/fmt仅example格式，原编译源316cc7…和后格式源1547f0…明确分列，未fmt后重测。完整证据见native-peer-conformance-20261214/README.zh-CN.md与VALIDATION.json。
+
 以上工作没有修改HIA分支，没有关闭内容hash校验，没有以本地数据填充缺失的云artifact，没有把未知或部分collect改写为成功。后续仍需区分固定特征资格、原生consumer衔接、真实动态模型训练与全参数可辨识性。

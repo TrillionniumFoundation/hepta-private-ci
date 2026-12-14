@@ -1,8 +1,8 @@
 {
   "schema": "hepta.pft-boundary.execution-summary.v1",
-  "snapshot_time_utc": "2026-12-14T15:39:36.641840+00:00",
+  "snapshot_time_utc": "2026-12-14T16:21:22.796796+00:00",
   "user_timezone": "America/New_York",
-  "snapshot_kind": "Research checkpoint with ongoing stats-only ingress work",
+  "snapshot_kind": "Research checkpoint with verified stats-only SDD native ingress",
   "repository_audit": {
     "default_heads_inventoried": 37,
     "all_historical_branches_line_by_line": false,
@@ -25,7 +25,15 @@
     "format_only_patch": "validation/native_peer/936a-fix-fmt.patch",
     "tests_rerun_after_fix_or_fmt": false,
     "retained_startup_failure": "validation/native_peer/attempt1",
-    "independent_readback_checks": 34
+    "independent_readback_checks": 34,
+    "sdd_source_commit": "25cd3427e015c2a751617d6f6501c55cc375f951",
+    "latest_full_crate_passed": 334,
+    "latest_full_crate_skipped": 0,
+    "sdd_fixed_fixtures": 3,
+    "sdd_runner_checks": 27,
+    "sdd_independent_readback_checks": 36,
+    "sdd_candidate_identical_to_row_witness": true,
+    "sdd_request_raw_rows_or_seed": false
   },
   "cloud": [
     {
@@ -106,6 +114,6 @@
   "notes": [
     "Raw failures and negative model/cost results are retained.",
     "Finite test counts do not represent independent large models or production deployments.",
-    "Stats-only native ingress is a separate subsequent source change and is not included as completed in this checkpoint."
+    "Stats-only native ingress is now verified for a separately declared SDD numerical profile. Broader PSD, source truth, joint row realizability and production adoption remain distinct goals."
   ]
 }
