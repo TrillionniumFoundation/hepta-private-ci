@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.wsp.B200-calibration-ablation.protocol.v1",
+  "objective": "Separate the effect of fixed postprocessing calibration from already frozen checkpoint edits on exactly the same B200 population.",
+  "fixed_adapters": {
+    "original": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "direct_m4_r128": "e877c10853c07dd75aaa77b904c0ea2dc5a820ae6451aafaa29654dfba8c4dc4",
+    "CE_r128": "37e42e43330040a590598fff9ce530e1404496fdce584e559561b9ee7a8ce273",
+    "fullprice": "f586be7740388b7a4f793a7d2ec030ec9afbadc7bbee3c996961fa7704651cd7"
+  },
+  "models": "All four fixed before this ablation. No new model choice, candidate menu, neural update or F-based mapping.",
+  "population": "Same 200 B rows with valid primary labels; labels and row identities are bound to the existing settlement archive and cached states. No C/F label participates in fitting.",
+  "algorithm": "Original v3 bounded centered-Brier closed-form numerical recipe, alpha=1, including constant-probability/constant-label special cases, nonnegative-intercept upper bound and up to eight nextafter corrections.",
+  "algorithm_sha256": "623e2e871644d6f68efaba91e331150da0a453b557155aec4665b21b28dd0a96",
+  "original_formula_check": "Refit the original 32 rows with the unchanged production fit and require exact whole-profile equality. Independently implemented numerical fields and apply arithmetic must also match exactly. Source training_rows_for_job reconstructs actual outcome availability from the immutable original dataset; no timestamp is fabricated.",
+  "pre_fit_harness_correction": "Attempt v1 stopped at the production causal-row check before B200 fitting or C/F metrics because the audit harness omitted timed_rows enrichment. Attempt v2 uses the original production row reconstruction and pins resident_training_v2.py. Formula, population, four checkpoints, metrics and all hyperparameters remain frozen.",
+  "reporting_only_correction": "Attempt v2 completed all fits and froze profile bytes before C/F metric computation, then failed while assembling the report because this NumPy version lacks string-array min/max. Attempt v3 uses Python min/max only for the date strings and requires its profiles to exactly equal the frozen v2 bytes, SHA1769e298a54f23cd56afcf438e1e7902554a75057c3fe5bee2d4e5359f48ee8f, before C/F metrics. No model, numerical calibration recipe or fitted value may change.",
+  "production_boundary": "Production fit/validate retain their 16--32-row requirement. B200 uses hepta.wsp.research-only.B200-centered-brier.v1 and is never passed as a production profile. No validator, metadata binding or deployment status is changed.",
+  "declared_outputs": ["raw probabilities", "same old frozen original calibration (counterfactual for edited adapters)", "same-B200 refitted research calibration", "B Laplace-1 constant prior", "B Jeffreys-0.5 constant prior", "original 32-row training prior"],
+  "metrics": "Report all C/F day-mean and row-mean NLL, Brier, hits, confusion, prediction counts, missing labels and paired daily differences. Zero probabilities are not floored; any infinite NLL is explicitly counted and encoded as null.",
+  "fit_checks": "All profiles freeze to a private SHA-bound file before C/F metric computation. Check bounded-quadratic KKT, training Brier versus the matching prior, exact polynomial agreement and fitted mean versus prior.",
+  "forward_scope": "Recompute the actual pinned full F32 price scorer for all four checkpoints from the same 935 post-LN cached states. Prior independent fresh tokenizer/encoder/LN validation remains limited to 32 examples.",
+  "causal_scope": "C and F are previously reused historical partitions. Calibration quality is not trading NDU or an independent future test. Original model saw 32 earlier rows; edited models previously used B and C selection, all disclosed.",
+  "private_only": "Raw inputs, probabilities, logits, complete research profiles, row identities and weights remain on pocket4. Publish source and aggregates plus hashes only.",
+  "resources": {"threads": 2, "memory_cap_GiB": 2, "nice": 10, "start_available_GiB": 3, "timeout_seconds": 180},
+  "neural_training": false,
+  "source_writes": false,
+  "production_change": false
+}
