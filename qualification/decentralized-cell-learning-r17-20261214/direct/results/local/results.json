@@ -1,0 +1,1286 @@
+{
+  "completed_mode": "full",
+  "entrypoint_cpu_ns": 149386830965,
+  "entrypoint_wall_ns": 150911300456,
+  "metadata": {
+    "dataset_sha256": "118f91e31b0894d399bb940bc143cd0b8e9732f077c7219d9fbc525bfebf5bb9",
+    "fast_manifest_sha256": "aef4124d487bc436b051826ed039d9c39418b7401e8bf15a278b6e78363e1145",
+    "numpy": "2.3.5",
+    "numpy_runtime": "Build Dependencies:\n  blas:\n    detection method: pkgconfig\n    found: true\n    include directory: /opt/_internal/cpython-3.12.12/lib/python3.12/site-packages/scipy_openblas64/include\n    lib directory: /opt/_internal/cpython-3.12.12/lib/python3.12/site-packages/scipy_openblas64/lib\n    name: scipy-openblas\n    openblas configuration: OpenBLAS 0.3.30  USE64BITINT DYNAMIC_ARCH NO_AFFINITY\n      Haswell MAX_THREADS=64\n    pc file directory: /project/.openblas\n    version: 0.3.30\n  lapack:\n    detection method: pkgconfig\n    found: true\n    include directory: /opt/_internal/cpython-3.12.12/lib/python3.12/site-packages/scipy_openblas64/include\n    lib directory: /opt/_internal/cpython-3.12.12/lib/python3.12/site-packages/scipy_openblas64/lib\n    name: scipy-openblas\n    openblas configuration: OpenBLAS 0.3.30  USE64BITINT DYNAMIC_ARCH NO_AFFINITY\n      Haswell MAX_THREADS=64\n    pc file directory: /project/.openblas\n    version: 0.3.30\nCompilers:\n  c:\n    commands: cc\n    linker: ld.bfd\n    name: gcc\n    version: 14.2.1\n  c++:\n    commands: c++\n    linker: ld.bfd\n    name: gcc\n    version: 14.2.1\n  cython:\n    commands: cython\n    linker: cython\n    name: cython\n    version: 3.2.1\nMachine Information:\n  build:\n    cpu: x86_64\n    endian: little\n    family: x86_64\n    system: linux\n  host:\n    cpu: x86_64\n    endian: little\n    family: x86_64\n    system: linux\nPython Information:\n  path: /tmp/build-env-aw1mwcap/bin/python\n  version: '3.12'\nSIMD Extensions:\n  baseline:\n  - SSE\n  - SSE2\n  - SSE3\n  found:\n  - SSSE3\n  - SSE41\n  - POPCNT\n  - SSE42\n  - AVX\n  - F16C\n  - FMA3\n  - AVX2\n  - AVX512F\n  - AVX512CD\n  - AVX512_SKX\n  - AVX512_CLX\n  - AVX512_CNL\n  - AVX512_ICL\n  - AVX512_SPR\n  not found:\n  - AVX512_KNL\n  - AVX512_KNM\n\n[{'numpy_version': '2.3.5',\n  'python': '3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]',\n  'uname': uname_result(system='Linux', node='0890bead59f5', release='6.18.64', version='#1 SMP Fri Nov 20 00:21:14 UTC 2026', machine='x86_64')},\n {'simd_extensions': {'baseline': ['SSE', 'SSE2', 'SSE3'],\n                      'found': ['SSSE3',\n                                'SSE41',\n                                'POPCNT',\n                                'SSE42',\n                                'AVX',\n                                'F16C',\n                                'FMA3',\n                                'AVX2',\n                                'AVX512F',\n                                'AVX512CD',\n                                'AVX512_SKX',\n                                'AVX512_CLX',\n                                'AVX512_CNL',\n                                'AVX512_ICL',\n                                'AVX512_SPR'],\n                      'not_found': ['AVX512_KNL', 'AVX512_KNM']}},\n {'ignore_floating_point_errors_in_matmul': False},\n {'architecture': 'SkylakeX',\n  'filepath': '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so',\n  'internal_api': 'openblas',\n  'num_threads': 1,\n  'prefix': 'libscipy_openblas',\n  'threading_layer': 'pthreads',\n  'user_api': 'blas',\n  'version': '0.3.30'},\n {'architecture': 'SkylakeX',\n  'filepath': '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so',\n  'internal_api': 'openblas',\n  'num_threads': 1,\n  'prefix': 'libscipy_openblas',\n  'threading_layer': 'pthreads',\n  'user_api': 'blas',\n  'version': '0.3.30'}]\n",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "random_order_seed": 17018,
+    "repeats": 3,
+    "restoration": {
+      "ast_unchanged": true,
+      "canonical_bytes": 9033,
+      "canonical_git_blob": "1549e6b2db31fa0f18d9d9dcde4d0543ede4f829",
+      "canonical_sha256": "24dd3989f6f67377e3b040e1ff2ef7e4cd87a13efaa626df4ba8d41d71690d3e",
+      "original_repository_bytes_unchanged": true,
+      "restored_bytes": 9034,
+      "restored_sha256": "2495548fe70a6cc28c7754b9ee94f9d252e18ad247867f861862f636d374d36b",
+      "transformation": "append exactly one LF at EOF"
+    },
+    "scipy": "1.17.0",
+    "scope": "known development panel; exact certificate, no floating oracle",
+    "source_sha256": {
+      "PROTOCOL.md": "b2d02c240ad739103cab4b2de33acd313ad9a4ced5553443636132db3bda0435",
+      "direct_guard.py": "9b2aec2f50070e116748a1d14bdc5475153719b950cbeeec63ed8c33358da303",
+      "run.py": "4d9306c2b78d98adc1187a38f6571de0fdb056c7ed80f1716f565974bb572e6d",
+      "test_direct.py": "32cfce3a0ea3bb3b676f5a7ef107f35a12d2501e33b93e81757f50442d22e125"
+    },
+    "widths": [
+      8,
+      256
+    ]
+  },
+  "runs": [
+    {
+      "archive_sha256": "78186dd8a97d9854477df656a33b8ab8d503789e23b6cfb3f244d3fdf8b5adca",
+      "arm": "FLOAT_RESOLVE",
+      "branch_counts": {},
+      "cpu_ns": 780516516,
+      "diagnostic": {
+        "float_historical_disagreements": 0
+      },
+      "identity": "w8-FLOAT_RESOLVE-r0",
+      "phase_cpu_ns": [
+        342509650,
+        438006866
+      ],
+      "prediction_sha256": "36e6f1612bacdbac8cb82a3cbafc2acbb58b3ae6ebc9e9c4ef0c493d4cd6607f",
+      "repeat": 0,
+      "wall_ns": 839066412,
+      "width": 8
+    },
+    {
+      "archive_sha256": "6afdafb103d7be86618b906882b0520410db7e36af111b857d12173cec8d7b99",
+      "arm": "DIRECT_A",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 11231,
+        "bounded_i64_norm_columns": 303237,
+        "bounded_i64_products": 7882,
+        "q24_witnesses": 3943,
+        "quantized_coefficients": 6600582,
+        "zero_products": 4
+      },
+      "candidate_method": "fresh_current_exact_moments_cholesky",
+      "candidate_solve_calls": 3943,
+      "cost_ns": {
+        "candidate_decision_ns": 1519727432,
+        "candidate_solve_ns": 659959024,
+        "candidate_witness_ns": 1237275950,
+        "fallback_decision_ns": 0,
+        "fallback_solve_ns": 0,
+        "fallback_witness_ns": 0,
+        "integer_state_update_ns": 499394122
+      },
+      "counts": [
+        {
+          "candidate_certified": 15589,
+          "decisions": 15607,
+          "fallback_calls": 0,
+          "fallback_certified": 0,
+          "fallback_rows": 0,
+          "unresolved": 10,
+          "zero_rhs": 8
+        },
+        {
+          "candidate_certified": 15597,
+          "decisions": 15607,
+          "fallback_calls": 0,
+          "fallback_certified": 0,
+          "fallback_rows": 0,
+          "unresolved": 5,
+          "zero_rhs": 5
+        }
+      ],
+      "cpu_ns": 4100681920,
+      "diagnostic": {
+        "abstained_rows": 15,
+        "abstention_ids": [
+          [
+            5558,
+            7646,
+            9965,
+            10749,
+            12135,
+            12529,
+            13066,
+            13588,
+            14968,
+            15092
+          ],
+          [
+            5257,
+            5686,
+            6044,
+            14237,
+            14303
+          ]
+        ],
+        "accepted_rows": 31199,
+        "additional_accepted_rows": 0,
+        "certified_vs_float_diagnostic": 0,
+        "changed_proposals": 0,
+        "changed_statuses": 0,
+        "jointly_accepted_action_disagreements": 0,
+        "lost_accepted_rows": 0
+      },
+      "fallback_policy": "abstain_after_fresh_candidate; no repeated identical solve",
+      "final_candidate_max_abs": 0.0,
+      "identity": "w8-DIRECT_A-r0",
+      "measured_other_cpu_ns": 184325392,
+      "phase_cpu_ns": [
+        2248367878,
+        1852314042
+      ],
+      "prediction_sha256": "bbcb639e90b025c325a7d2e70ec0aebedb86c6cea5b673a9fb1fa059e39da8a4",
+      "profile": "q24_exact",
+      "proposal_sha256": "474c484295e3aeec7056190d1ed285b53c9464db71cee9ccc896a0098d58811d",
+      "rebuild_checks": 88,
+      "repeat": 0,
+      "status_sha256": "a908b97c6ff760cb09faff2d4482618d0eadaac368fb2d7e25f056d2b009d26e",
+      "wall_ns": 4216672514,
+      "width": 8
+    },
+    {
+      "archive_sha256": "6afdafb103d7be86618b906882b0520410db7e36af111b857d12173cec8d7b99",
+      "arm": "RLS_A",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 11246,
+        "bounded_i64_norm_columns": 303642,
+        "bounded_i64_products": 7912,
+        "q24_witnesses": 3958,
+        "quantized_coefficients": 6625692,
+        "zero_products": 4
+      },
+      "cost_ns": {
+        "candidate_decision_ns": 1344523241,
+        "candidate_witness_ns": 1008338618,
+        "fallback_decision_ns": 3021627,
+        "fallback_solve_ns": 6927919,
+        "fallback_witness_ns": 6974896,
+        "integer_state_update_ns": 425517090,
+        "recurrence_update_ns": 587691208
+      },
+      "counts": [
+        {
+          "candidate_certified": 15589,
+          "decisions": 15607,
+          "fallback_calls": 10,
+          "fallback_rows": 10,
+          "unresolved": 10,
+          "zero_rhs": 8
+        },
+        {
+          "candidate_certified": 15597,
+          "decisions": 15607,
+          "fallback_calls": 5,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 5
+        }
+      ],
+      "cpu_ns": 3564088990,
+      "diagnostic": {
+        "abstained_rows": 15,
+        "abstention_ids": [
+          [
+            5558,
+            7646,
+            9965,
+            10749,
+            12135,
+            12529,
+            13066,
+            13588,
+            14968,
+            15092
+          ],
+          [
+            5257,
+            5686,
+            6044,
+            14237,
+            14303
+          ]
+        ],
+        "accepted_rows": 31199,
+        "additional_accepted_rows": 0,
+        "certified_vs_float_diagnostic": 0,
+        "changed_proposals": 0,
+        "changed_statuses": 0,
+        "control_array_differences": {
+          "predictions": 0,
+          "proposals": 0,
+          "statuses": 0
+        },
+        "jointly_accepted_action_disagreements": 0,
+        "lost_accepted_rows": 0
+      },
+      "final_candidate_max_abs": 1.1310123670948968e-10,
+      "identity": "w8-RLS_A-r0",
+      "measured_other_cpu_ns": 181094391,
+      "phase_cpu_ns": [
+        1811002697,
+        1753086293
+      ],
+      "prediction_sha256": "bbcb639e90b025c325a7d2e70ec0aebedb86c6cea5b673a9fb1fa059e39da8a4",
+      "profile": "q24_exact",
+      "proposal_sha256": "474c484295e3aeec7056190d1ed285b53c9464db71cee9ccc896a0098d58811d",
+      "rebuild_checks": 88,
+      "repeat": 0,
+      "status_sha256": "a908b97c6ff760cb09faff2d4482618d0eadaac368fb2d7e25f056d2b009d26e",
+      "wall_ns": 3573438378,
+      "width": 8
+    },
+    {
+      "archive_sha256": "6afdafb103d7be86618b906882b0520410db7e36af111b857d12173cec8d7b99",
+      "arm": "DIRECT_A",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 11231,
+        "bounded_i64_norm_columns": 303237,
+        "bounded_i64_products": 7882,
+        "q24_witnesses": 3943,
+        "quantized_coefficients": 6600582,
+        "zero_products": 4
+      },
+      "candidate_method": "fresh_current_exact_moments_cholesky",
+      "candidate_solve_calls": 3943,
+      "cost_ns": {
+        "candidate_decision_ns": 1529014037,
+        "candidate_solve_ns": 654283941,
+        "candidate_witness_ns": 1261816374,
+        "fallback_decision_ns": 0,
+        "fallback_solve_ns": 0,
+        "fallback_witness_ns": 0,
+        "integer_state_update_ns": 506644006
+      },
+      "counts": [
+        {
+          "candidate_certified": 15589,
+          "decisions": 15607,
+          "fallback_calls": 0,
+          "fallback_certified": 0,
+          "fallback_rows": 0,
+          "unresolved": 10,
+          "zero_rhs": 8
+        },
+        {
+          "candidate_certified": 15597,
+          "decisions": 15607,
+          "fallback_calls": 0,
+          "fallback_certified": 0,
+          "fallback_rows": 0,
+          "unresolved": 5,
+          "zero_rhs": 5
+        }
+      ],
+      "cpu_ns": 4119906471,
+      "diagnostic": {
+        "abstained_rows": 15,
+        "abstention_ids": [
+          [
+            5558,
+            7646,
+            9965,
+            10749,
+            12135,
+            12529,
+            13066,
+            13588,
+            14968,
+            15092
+          ],
+          [
+            5257,
+            5686,
+            6044,
+            14237,
+            14303
+          ]
+        ],
+        "accepted_rows": 31199,
+        "additional_accepted_rows": 0,
+        "certified_vs_float_diagnostic": 0,
+        "changed_proposals": 0,
+        "changed_statuses": 0,
+        "jointly_accepted_action_disagreements": 0,
+        "lost_accepted_rows": 0
+      },
+      "fallback_policy": "abstain_after_fresh_candidate; no repeated identical solve",
+      "final_candidate_max_abs": 0.0,
+      "identity": "w8-DIRECT_A-r1",
+      "measured_other_cpu_ns": 168148113,
+      "phase_cpu_ns": [
+        1931511059,
+        2188395412
+      ],
+      "prediction_sha256": "bbcb639e90b025c325a7d2e70ec0aebedb86c6cea5b673a9fb1fa059e39da8a4",
+      "profile": "q24_exact",
+      "proposal_sha256": "474c484295e3aeec7056190d1ed285b53c9464db71cee9ccc896a0098d58811d",
+      "rebuild_checks": 88,
+      "repeat": 1,
+      "status_sha256": "a908b97c6ff760cb09faff2d4482618d0eadaac368fb2d7e25f056d2b009d26e",
+      "wall_ns": 4657322188,
+      "width": 8
+    },
+    {
+      "archive_sha256": "6afdafb103d7be86618b906882b0520410db7e36af111b857d12173cec8d7b99",
+      "arm": "RLS_A",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 11246,
+        "bounded_i64_norm_columns": 303642,
+        "bounded_i64_products": 7912,
+        "q24_witnesses": 3958,
+        "quantized_coefficients": 6625692,
+        "zero_products": 4
+      },
+      "cost_ns": {
+        "candidate_decision_ns": 1151147862,
+        "candidate_witness_ns": 861947161,
+        "fallback_decision_ns": 2249405,
+        "fallback_solve_ns": 2069359,
+        "fallback_witness_ns": 3506610,
+        "integer_state_update_ns": 386975173,
+        "recurrence_update_ns": 506910029
+      },
+      "counts": [
+        {
+          "candidate_certified": 15589,
+          "decisions": 15607,
+          "fallback_calls": 10,
+          "fallback_rows": 10,
+          "unresolved": 10,
+          "zero_rhs": 8
+        },
+        {
+          "candidate_certified": 15597,
+          "decisions": 15607,
+          "fallback_calls": 5,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 5
+        }
+      ],
+      "cpu_ns": 3066903365,
+      "diagnostic": {
+        "abstained_rows": 15,
+        "abstention_ids": [
+          [
+            5558,
+            7646,
+            9965,
+            10749,
+            12135,
+            12529,
+            13066,
+            13588,
+            14968,
+            15092
+          ],
+          [
+            5257,
+            5686,
+            6044,
+            14237,
+            14303
+          ]
+        ],
+        "accepted_rows": 31199,
+        "additional_accepted_rows": 0,
+        "certified_vs_float_diagnostic": 0,
+        "changed_proposals": 0,
+        "changed_statuses": 0,
+        "control_array_differences": {
+          "predictions": 0,
+          "proposals": 0,
+          "statuses": 0
+        },
+        "jointly_accepted_action_disagreements": 0,
+        "lost_accepted_rows": 0
+      },
+      "final_candidate_max_abs": 1.1310123670948968e-10,
+      "identity": "w8-RLS_A-r1",
+      "measured_other_cpu_ns": 152097766,
+      "phase_cpu_ns": [
+        1483528401,
+        1583374964
+      ],
+      "prediction_sha256": "bbcb639e90b025c325a7d2e70ec0aebedb86c6cea5b673a9fb1fa059e39da8a4",
+      "profile": "q24_exact",
+      "proposal_sha256": "474c484295e3aeec7056190d1ed285b53c9464db71cee9ccc896a0098d58811d",
+      "rebuild_checks": 88,
+      "repeat": 1,
+      "status_sha256": "a908b97c6ff760cb09faff2d4482618d0eadaac368fb2d7e25f056d2b009d26e",
+      "wall_ns": 3068508822,
+      "width": 8
+    },
+    {
+      "archive_sha256": "78186dd8a97d9854477df656a33b8ab8d503789e23b6cfb3f244d3fdf8b5adca",
+      "arm": "FLOAT_RESOLVE",
+      "branch_counts": {},
+      "cpu_ns": 380919864,
+      "diagnostic": {
+        "float_historical_disagreements": 0
+      },
+      "identity": "w8-FLOAT_RESOLVE-r1",
+      "phase_cpu_ns": [
+        201816686,
+        179103178
+      ],
+      "prediction_sha256": "36e6f1612bacdbac8cb82a3cbafc2acbb58b3ae6ebc9e9c4ef0c493d4cd6607f",
+      "repeat": 1,
+      "wall_ns": 381168049,
+      "width": 8
+    },
+    {
+      "archive_sha256": "6afdafb103d7be86618b906882b0520410db7e36af111b857d12173cec8d7b99",
+      "arm": "RLS_A",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 11246,
+        "bounded_i64_norm_columns": 303642,
+        "bounded_i64_products": 7912,
+        "q24_witnesses": 3958,
+        "quantized_coefficients": 6625692,
+        "zero_products": 4
+      },
+      "cost_ns": {
+        "candidate_decision_ns": 1605577111,
+        "candidate_witness_ns": 1113888184,
+        "fallback_decision_ns": 3145779,
+        "fallback_solve_ns": 3033468,
+        "fallback_witness_ns": 4521016,
+        "integer_state_update_ns": 503795853,
+        "recurrence_update_ns": 605326168
+      },
+      "counts": [
+        {
+          "candidate_certified": 15589,
+          "decisions": 15607,
+          "fallback_calls": 10,
+          "fallback_rows": 10,
+          "unresolved": 10,
+          "zero_rhs": 8
+        },
+        {
+          "candidate_certified": 15597,
+          "decisions": 15607,
+          "fallback_calls": 5,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 5
+        }
+      ],
+      "cpu_ns": 4022948920,
+      "diagnostic": {
+        "abstained_rows": 15,
+        "abstention_ids": [
+          [
+            5558,
+            7646,
+            9965,
+            10749,
+            12135,
+            12529,
+            13066,
+            13588,
+            14968,
+            15092
+          ],
+          [
+            5257,
+            5686,
+            6044,
+            14237,
+            14303
+          ]
+        ],
+        "accepted_rows": 31199,
+        "additional_accepted_rows": 0,
+        "certified_vs_float_diagnostic": 0,
+        "changed_proposals": 0,
+        "changed_statuses": 0,
+        "control_array_differences": {
+          "predictions": 0,
+          "proposals": 0,
+          "statuses": 0
+        },
+        "jointly_accepted_action_disagreements": 0,
+        "lost_accepted_rows": 0
+      },
+      "final_candidate_max_abs": 1.1310123670948968e-10,
+      "identity": "w8-RLS_A-r2",
+      "measured_other_cpu_ns": 183661341,
+      "phase_cpu_ns": [
+        1815079690,
+        2207869230
+      ],
+      "prediction_sha256": "bbcb639e90b025c325a7d2e70ec0aebedb86c6cea5b673a9fb1fa059e39da8a4",
+      "profile": "q24_exact",
+      "proposal_sha256": "474c484295e3aeec7056190d1ed285b53c9464db71cee9ccc896a0098d58811d",
+      "rebuild_checks": 88,
+      "repeat": 2,
+      "status_sha256": "a908b97c6ff760cb09faff2d4482618d0eadaac368fb2d7e25f056d2b009d26e",
+      "wall_ns": 4023390197,
+      "width": 8
+    },
+    {
+      "archive_sha256": "78186dd8a97d9854477df656a33b8ab8d503789e23b6cfb3f244d3fdf8b5adca",
+      "arm": "FLOAT_RESOLVE",
+      "branch_counts": {},
+      "cpu_ns": 443949693,
+      "diagnostic": {
+        "float_historical_disagreements": 0
+      },
+      "identity": "w8-FLOAT_RESOLVE-r2",
+      "phase_cpu_ns": [
+        218609561,
+        225340132
+      ],
+      "prediction_sha256": "36e6f1612bacdbac8cb82a3cbafc2acbb58b3ae6ebc9e9c4ef0c493d4cd6607f",
+      "repeat": 2,
+      "wall_ns": 445262502,
+      "width": 8
+    },
+    {
+      "archive_sha256": "6afdafb103d7be86618b906882b0520410db7e36af111b857d12173cec8d7b99",
+      "arm": "DIRECT_A",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 11231,
+        "bounded_i64_norm_columns": 303237,
+        "bounded_i64_products": 7882,
+        "q24_witnesses": 3943,
+        "quantized_coefficients": 6600582,
+        "zero_products": 4
+      },
+      "candidate_method": "fresh_current_exact_moments_cholesky",
+      "candidate_solve_calls": 3943,
+      "cost_ns": {
+        "candidate_decision_ns": 950780833,
+        "candidate_solve_ns": 408075364,
+        "candidate_witness_ns": 738819785,
+        "fallback_decision_ns": 0,
+        "fallback_solve_ns": 0,
+        "fallback_witness_ns": 0,
+        "integer_state_update_ns": 320098677
+      },
+      "counts": [
+        {
+          "candidate_certified": 15589,
+          "decisions": 15607,
+          "fallback_calls": 0,
+          "fallback_certified": 0,
+          "fallback_rows": 0,
+          "unresolved": 10,
+          "zero_rhs": 8
+        },
+        {
+          "candidate_certified": 15597,
+          "decisions": 15607,
+          "fallback_calls": 0,
+          "fallback_certified": 0,
+          "fallback_rows": 0,
+          "unresolved": 5,
+          "zero_rhs": 5
+        }
+      ],
+      "cpu_ns": 2515977217,
+      "diagnostic": {
+        "abstained_rows": 15,
+        "abstention_ids": [
+          [
+            5558,
+            7646,
+            9965,
+            10749,
+            12135,
+            12529,
+            13066,
+            13588,
+            14968,
+            15092
+          ],
+          [
+            5257,
+            5686,
+            6044,
+            14237,
+            14303
+          ]
+        ],
+        "accepted_rows": 31199,
+        "additional_accepted_rows": 0,
+        "certified_vs_float_diagnostic": 0,
+        "changed_proposals": 0,
+        "changed_statuses": 0,
+        "jointly_accepted_action_disagreements": 0,
+        "lost_accepted_rows": 0
+      },
+      "fallback_policy": "abstain_after_fresh_candidate; no repeated identical solve",
+      "final_candidate_max_abs": 0.0,
+      "identity": "w8-DIRECT_A-r2",
+      "measured_other_cpu_ns": 98202558,
+      "phase_cpu_ns": [
+        1199862817,
+        1316114400
+      ],
+      "prediction_sha256": "bbcb639e90b025c325a7d2e70ec0aebedb86c6cea5b673a9fb1fa059e39da8a4",
+      "profile": "q24_exact",
+      "proposal_sha256": "474c484295e3aeec7056190d1ed285b53c9464db71cee9ccc896a0098d58811d",
+      "rebuild_checks": 88,
+      "repeat": 2,
+      "status_sha256": "a908b97c6ff760cb09faff2d4482618d0eadaac368fb2d7e25f056d2b009d26e",
+      "wall_ns": 2516434431,
+      "width": 8
+    },
+    {
+      "archive_sha256": "cb99900abbcd084b751340a2a686e4e19eb11304dec2140d7f1767d4eec7a1f7",
+      "arm": "RLS_A",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 992,
+        "bounded_i64_norm_columns": 26784,
+        "bounded_i64_products": 340,
+        "q24_witnesses": 172,
+        "quantized_coefficients": 287928,
+        "zero_products": 4
+      },
+      "cost_ns": {
+        "candidate_decision_ns": 152891607,
+        "candidate_witness_ns": 43213813,
+        "fallback_decision_ns": 516822,
+        "fallback_solve_ns": 574388,
+        "fallback_witness_ns": 702836,
+        "integer_state_update_ns": 164155267,
+        "recurrence_update_ns": 187916058
+      },
+      "counts": [
+        {
+          "candidate_certified": 15350,
+          "decisions": 15607,
+          "fallback_calls": 1,
+          "fallback_rows": 1,
+          "unresolved": 1,
+          "zero_rhs": 256
+        },
+        {
+          "candidate_certified": 15493,
+          "decisions": 15607,
+          "fallback_calls": 2,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 109
+        }
+      ],
+      "cpu_ns": 572787536,
+      "diagnostic": {
+        "abstained_rows": 6,
+        "abstention_ids": [
+          [
+            13121
+          ],
+          [
+            457,
+            4604,
+            4616,
+            5947,
+            8740
+          ]
+        ],
+        "accepted_rows": 31208,
+        "additional_accepted_rows": 0,
+        "certified_vs_float_diagnostic": 0,
+        "changed_proposals": 0,
+        "changed_statuses": 0,
+        "control_array_differences": {
+          "predictions": 0,
+          "proposals": 0,
+          "statuses": 0
+        },
+        "jointly_accepted_action_disagreements": 0,
+        "lost_accepted_rows": 0
+      },
+      "final_candidate_max_abs": 2.4197976955520062e-11,
+      "identity": "w256-RLS_A-r0",
+      "measured_other_cpu_ns": 22816745,
+      "phase_cpu_ns": [
+        217569843,
+        355217693
+      ],
+      "prediction_sha256": "39be2883939d6ae768a56e8b1139b5b3c620b3a83d154e1f210778142f75b816",
+      "profile": "q24_exact",
+      "proposal_sha256": "554b8d889ef491ce11517890e6f20fd6e14e09d23da97e7dc840cf22256b2f0e",
+      "rebuild_checks": 88,
+      "repeat": 0,
+      "status_sha256": "c440916569948e3967297e34c03546d718c980da765f28ec0a736508f7b3e1f8",
+      "wall_ns": 572786374,
+      "width": 256
+    },
+    {
+      "archive_sha256": "cb99900abbcd084b751340a2a686e4e19eb11304dec2140d7f1767d4eec7a1f7",
+      "arm": "DIRECT_A",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 989,
+        "bounded_i64_norm_columns": 26703,
+        "bounded_i64_products": 334,
+        "q24_witnesses": 169,
+        "quantized_coefficients": 282906,
+        "zero_products": 4
+      },
+      "candidate_method": "fresh_current_exact_moments_cholesky",
+      "candidate_solve_calls": 169,
+      "cost_ns": {
+        "candidate_decision_ns": 143513175,
+        "candidate_solve_ns": 23288369,
+        "candidate_witness_ns": 42635023,
+        "fallback_decision_ns": 0,
+        "fallback_solve_ns": 0,
+        "fallback_witness_ns": 0,
+        "integer_state_update_ns": 161004495
+      },
+      "counts": [
+        {
+          "candidate_certified": 15350,
+          "decisions": 15607,
+          "fallback_calls": 0,
+          "fallback_certified": 0,
+          "fallback_rows": 0,
+          "unresolved": 1,
+          "zero_rhs": 256
+        },
+        {
+          "candidate_certified": 15493,
+          "decisions": 15607,
+          "fallback_calls": 0,
+          "fallback_certified": 0,
+          "fallback_rows": 0,
+          "unresolved": 5,
+          "zero_rhs": 109
+        }
+      ],
+      "cpu_ns": 391853957,
+      "diagnostic": {
+        "abstained_rows": 6,
+        "abstention_ids": [
+          [
+            13121
+          ],
+          [
+            457,
+            4604,
+            4616,
+            5947,
+            8740
+          ]
+        ],
+        "accepted_rows": 31208,
+        "additional_accepted_rows": 0,
+        "certified_vs_float_diagnostic": 0,
+        "changed_proposals": 0,
+        "changed_statuses": 0,
+        "jointly_accepted_action_disagreements": 0,
+        "lost_accepted_rows": 0
+      },
+      "fallback_policy": "abstain_after_fresh_candidate; no repeated identical solve",
+      "final_candidate_max_abs": 0.0,
+      "identity": "w256-DIRECT_A-r0",
+      "measured_other_cpu_ns": 21412895,
+      "phase_cpu_ns": [
+        174193854,
+        217660103
+      ],
+      "prediction_sha256": "39be2883939d6ae768a56e8b1139b5b3c620b3a83d154e1f210778142f75b816",
+      "profile": "q24_exact",
+      "proposal_sha256": "554b8d889ef491ce11517890e6f20fd6e14e09d23da97e7dc840cf22256b2f0e",
+      "rebuild_checks": 88,
+      "repeat": 0,
+      "status_sha256": "c440916569948e3967297e34c03546d718c980da765f28ec0a736508f7b3e1f8",
+      "wall_ns": 391874677,
+      "width": 256
+    },
+    {
+      "archive_sha256": "7b32704331f1d0c6f59b151770f04d4b1ccf1a0b4784a44da37207569bf2e51e",
+      "arm": "FLOAT_RESOLVE",
+      "branch_counts": {},
+      "cpu_ns": 32251361,
+      "diagnostic": {
+        "float_historical_disagreements": 0
+      },
+      "identity": "w256-FLOAT_RESOLVE-r0",
+      "phase_cpu_ns": [
+        14718496,
+        17532865
+      ],
+      "prediction_sha256": "feb0fcdc8a248af30fef27f447fe105a85683f6f91bd27fd22af041d5f803d0b",
+      "repeat": 0,
+      "wall_ns": 32270027,
+      "width": 256
+    },
+    {
+      "archive_sha256": "cb99900abbcd084b751340a2a686e4e19eb11304dec2140d7f1767d4eec7a1f7",
+      "arm": "RLS_A",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 992,
+        "bounded_i64_norm_columns": 26784,
+        "bounded_i64_products": 340,
+        "q24_witnesses": 172,
+        "quantized_coefficients": 287928,
+        "zero_products": 4
+      },
+      "cost_ns": {
+        "candidate_decision_ns": 136221732,
+        "candidate_witness_ns": 38244878,
+        "fallback_decision_ns": 400029,
+        "fallback_solve_ns": 348080,
+        "fallback_witness_ns": 484981,
+        "integer_state_update_ns": 143690859,
+        "recurrence_update_ns": 183403654
+      },
+      "counts": [
+        {
+          "candidate_certified": 15350,
+          "decisions": 15607,
+          "fallback_calls": 1,
+          "fallback_rows": 1,
+          "unresolved": 1,
+          "zero_rhs": 256
+        },
+        {
+          "candidate_certified": 15493,
+          "decisions": 15607,
+          "fallback_calls": 2,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 109
+        }
+      ],
+      "cpu_ns": 522901562,
+      "diagnostic": {
+        "abstained_rows": 6,
+        "abstention_ids": [
+          [
+            13121
+          ],
+          [
+            457,
+            4604,
+            4616,
+            5947,
+            8740
+          ]
+        ],
+        "accepted_rows": 31208,
+        "additional_accepted_rows": 0,
+        "certified_vs_float_diagnostic": 0,
+        "changed_proposals": 0,
+        "changed_statuses": 0,
+        "control_array_differences": {
+          "predictions": 0,
+          "proposals": 0,
+          "statuses": 0
+        },
+        "jointly_accepted_action_disagreements": 0,
+        "lost_accepted_rows": 0
+      },
+      "final_candidate_max_abs": 2.4197976955520062e-11,
+      "identity": "w256-RLS_A-r1",
+      "measured_other_cpu_ns": 20107349,
+      "phase_cpu_ns": [
+        257471493,
+        265430069
+      ],
+      "prediction_sha256": "39be2883939d6ae768a56e8b1139b5b3c620b3a83d154e1f210778142f75b816",
+      "profile": "q24_exact",
+      "proposal_sha256": "554b8d889ef491ce11517890e6f20fd6e14e09d23da97e7dc840cf22256b2f0e",
+      "rebuild_checks": 88,
+      "repeat": 1,
+      "status_sha256": "c440916569948e3967297e34c03546d718c980da765f28ec0a736508f7b3e1f8",
+      "wall_ns": 523862631,
+      "width": 256
+    },
+    {
+      "archive_sha256": "cb99900abbcd084b751340a2a686e4e19eb11304dec2140d7f1767d4eec7a1f7",
+      "arm": "DIRECT_A",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 989,
+        "bounded_i64_norm_columns": 26703,
+        "bounded_i64_products": 334,
+        "q24_witnesses": 169,
+        "quantized_coefficients": 282906,
+        "zero_products": 4
+      },
+      "candidate_method": "fresh_current_exact_moments_cholesky",
+      "candidate_solve_calls": 169,
+      "cost_ns": {
+        "candidate_decision_ns": 221030654,
+        "candidate_solve_ns": 34109555,
+        "candidate_witness_ns": 72126969,
+        "fallback_decision_ns": 0,
+        "fallback_solve_ns": 0,
+        "fallback_witness_ns": 0,
+        "integer_state_update_ns": 228184675
+      },
+      "counts": [
+        {
+          "candidate_certified": 15350,
+          "decisions": 15607,
+          "fallback_calls": 0,
+          "fallback_certified": 0,
+          "fallback_rows": 0,
+          "unresolved": 1,
+          "zero_rhs": 256
+        },
+        {
+          "candidate_certified": 15493,
+          "decisions": 15607,
+          "fallback_calls": 0,
+          "fallback_certified": 0,
+          "fallback_rows": 0,
+          "unresolved": 5,
+          "zero_rhs": 109
+        }
+      ],
+      "cpu_ns": 593494014,
+      "diagnostic": {
+        "abstained_rows": 6,
+        "abstention_ids": [
+          [
+            13121
+          ],
+          [
+            457,
+            4604,
+            4616,
+            5947,
+            8740
+          ]
+        ],
+        "accepted_rows": 31208,
+        "additional_accepted_rows": 0,
+        "certified_vs_float_diagnostic": 0,
+        "changed_proposals": 0,
+        "changed_statuses": 0,
+        "jointly_accepted_action_disagreements": 0,
+        "lost_accepted_rows": 0
+      },
+      "fallback_policy": "abstain_after_fresh_candidate; no repeated identical solve",
+      "final_candidate_max_abs": 0.0,
+      "identity": "w256-DIRECT_A-r1",
+      "measured_other_cpu_ns": 38042161,
+      "phase_cpu_ns": [
+        276552946,
+        316941068
+      ],
+      "prediction_sha256": "39be2883939d6ae768a56e8b1139b5b3c620b3a83d154e1f210778142f75b816",
+      "profile": "q24_exact",
+      "proposal_sha256": "554b8d889ef491ce11517890e6f20fd6e14e09d23da97e7dc840cf22256b2f0e",
+      "rebuild_checks": 88,
+      "repeat": 1,
+      "status_sha256": "c440916569948e3967297e34c03546d718c980da765f28ec0a736508f7b3e1f8",
+      "wall_ns": 593536435,
+      "width": 256
+    },
+    {
+      "archive_sha256": "7b32704331f1d0c6f59b151770f04d4b1ccf1a0b4784a44da37207569bf2e51e",
+      "arm": "FLOAT_RESOLVE",
+      "branch_counts": {},
+      "cpu_ns": 40990273,
+      "diagnostic": {
+        "float_historical_disagreements": 0
+      },
+      "identity": "w256-FLOAT_RESOLVE-r1",
+      "phase_cpu_ns": [
+        18075362,
+        22914911
+      ],
+      "prediction_sha256": "feb0fcdc8a248af30fef27f447fe105a85683f6f91bd27fd22af041d5f803d0b",
+      "repeat": 1,
+      "wall_ns": 41105855,
+      "width": 256
+    },
+    {
+      "archive_sha256": "cb99900abbcd084b751340a2a686e4e19eb11304dec2140d7f1767d4eec7a1f7",
+      "arm": "RLS_A",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 992,
+        "bounded_i64_norm_columns": 26784,
+        "bounded_i64_products": 340,
+        "q24_witnesses": 172,
+        "quantized_coefficients": 287928,
+        "zero_products": 4
+      },
+      "cost_ns": {
+        "candidate_decision_ns": 137683084,
+        "candidate_witness_ns": 39562881,
+        "fallback_decision_ns": 316683,
+        "fallback_solve_ns": 280906,
+        "fallback_witness_ns": 479764,
+        "integer_state_update_ns": 145235914,
+        "recurrence_update_ns": 185679421
+      },
+      "counts": [
+        {
+          "candidate_certified": 15350,
+          "decisions": 15607,
+          "fallback_calls": 1,
+          "fallback_rows": 1,
+          "unresolved": 1,
+          "zero_rhs": 256
+        },
+        {
+          "candidate_certified": 15493,
+          "decisions": 15607,
+          "fallback_calls": 2,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 109
+        }
+      ],
+      "cpu_ns": 529926918,
+      "diagnostic": {
+        "abstained_rows": 6,
+        "abstention_ids": [
+          [
+            13121
+          ],
+          [
+            457,
+            4604,
+            4616,
+            5947,
+            8740
+          ]
+        ],
+        "accepted_rows": 31208,
+        "additional_accepted_rows": 0,
+        "certified_vs_float_diagnostic": 0,
+        "changed_proposals": 0,
+        "changed_statuses": 0,
+        "control_array_differences": {
+          "predictions": 0,
+          "proposals": 0,
+          "statuses": 0
+        },
+        "jointly_accepted_action_disagreements": 0,
+        "lost_accepted_rows": 0
+      },
+      "final_candidate_max_abs": 2.4197976955520062e-11,
+      "identity": "w256-RLS_A-r2",
+      "measured_other_cpu_ns": 20688265,
+      "phase_cpu_ns": [
+        262718268,
+        267208650
+      ],
+      "prediction_sha256": "39be2883939d6ae768a56e8b1139b5b3c620b3a83d154e1f210778142f75b816",
+      "profile": "q24_exact",
+      "proposal_sha256": "554b8d889ef491ce11517890e6f20fd6e14e09d23da97e7dc840cf22256b2f0e",
+      "rebuild_checks": 88,
+      "repeat": 2,
+      "status_sha256": "c440916569948e3967297e34c03546d718c980da765f28ec0a736508f7b3e1f8",
+      "wall_ns": 529916054,
+      "width": 256
+    },
+    {
+      "archive_sha256": "7b32704331f1d0c6f59b151770f04d4b1ccf1a0b4784a44da37207569bf2e51e",
+      "arm": "FLOAT_RESOLVE",
+      "branch_counts": {},
+      "cpu_ns": 28486553,
+      "diagnostic": {
+        "float_historical_disagreements": 0
+      },
+      "identity": "w256-FLOAT_RESOLVE-r2",
+      "phase_cpu_ns": [
+        11716827,
+        16769726
+      ],
+      "prediction_sha256": "feb0fcdc8a248af30fef27f447fe105a85683f6f91bd27fd22af041d5f803d0b",
+      "repeat": 2,
+      "wall_ns": 28504107,
+      "width": 256
+    },
+    {
+      "archive_sha256": "cb99900abbcd084b751340a2a686e4e19eb11304dec2140d7f1767d4eec7a1f7",
+      "arm": "DIRECT_A",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 989,
+        "bounded_i64_norm_columns": 26703,
+        "bounded_i64_products": 334,
+        "q24_witnesses": 169,
+        "quantized_coefficients": 282906,
+        "zero_products": 4
+      },
+      "candidate_method": "fresh_current_exact_moments_cholesky",
+      "candidate_solve_calls": 169,
+      "cost_ns": {
+        "candidate_decision_ns": 127449110,
+        "candidate_solve_ns": 21844310,
+        "candidate_witness_ns": 38546407,
+        "fallback_decision_ns": 0,
+        "fallback_solve_ns": 0,
+        "fallback_witness_ns": 0,
+        "integer_state_update_ns": 134558427
+      },
+      "counts": [
+        {
+          "candidate_certified": 15350,
+          "decisions": 15607,
+          "fallback_calls": 0,
+          "fallback_certified": 0,
+          "fallback_rows": 0,
+          "unresolved": 1,
+          "zero_rhs": 256
+        },
+        {
+          "candidate_certified": 15493,
+          "decisions": 15607,
+          "fallback_calls": 0,
+          "fallback_certified": 0,
+          "fallback_rows": 0,
+          "unresolved": 5,
+          "zero_rhs": 109
+        }
+      ],
+      "cpu_ns": 340929840,
+      "diagnostic": {
+        "abstained_rows": 6,
+        "abstention_ids": [
+          [
+            13121
+          ],
+          [
+            457,
+            4604,
+            4616,
+            5947,
+            8740
+          ]
+        ],
+        "accepted_rows": 31208,
+        "additional_accepted_rows": 0,
+        "certified_vs_float_diagnostic": 0,
+        "changed_proposals": 0,
+        "changed_statuses": 0,
+        "jointly_accepted_action_disagreements": 0,
+        "lost_accepted_rows": 0
+      },
+      "fallback_policy": "abstain_after_fresh_candidate; no repeated identical solve",
+      "final_candidate_max_abs": 0.0,
+      "identity": "w256-DIRECT_A-r2",
+      "measured_other_cpu_ns": 18531586,
+      "phase_cpu_ns": [
+        153401168,
+        187528672
+      ],
+      "prediction_sha256": "39be2883939d6ae768a56e8b1139b5b3c620b3a83d154e1f210778142f75b816",
+      "profile": "q24_exact",
+      "proposal_sha256": "554b8d889ef491ce11517890e6f20fd6e14e09d23da97e7dc840cf22256b2f0e",
+      "rebuild_checks": 88,
+      "repeat": 2,
+      "status_sha256": "c440916569948e3967297e34c03546d718c980da765f28ec0a736508f7b3e1f8",
+      "wall_ns": 340922901,
+      "width": 256
+    }
+  ],
+  "summary": {
+    "256": {
+      "cpu_median_ns": {
+        "DIRECT_A": 391853957,
+        "FLOAT_RESOLVE": 32251361,
+        "RLS_A": 529926918
+      },
+      "direct_over_float": 12.149997545840003,
+      "paired_repeats": [
+        {
+          "cpu_ns": {
+            "DIRECT_A": 391853957,
+            "FLOAT_RESOLVE": 32251361,
+            "RLS_A": 572787536
+          },
+          "direct_over_float": 12.149997545840003,
+          "repeat": 0,
+          "rls_over_direct": 1.4617372767783483
+        },
+        {
+          "cpu_ns": {
+            "DIRECT_A": 593494014,
+            "FLOAT_RESOLVE": 40990273,
+            "RLS_A": 522901562
+          },
+          "direct_over_float": 14.4788987865487,
+          "repeat": 1,
+          "rls_over_direct": 0.881056168495745
+        },
+        {
+          "cpu_ns": {
+            "DIRECT_A": 340929840,
+            "FLOAT_RESOLVE": 28486553,
+            "RLS_A": 529926918
+          },
+          "direct_over_float": 11.968097368607568,
+          "repeat": 2,
+          "rls_over_direct": 1.5543576883736547
+        }
+      ],
+      "rls_over_direct": 1.3523582154358595
+    },
+    "8": {
+      "cpu_median_ns": {
+        "DIRECT_A": 4100681920,
+        "FLOAT_RESOLVE": 443949693,
+        "RLS_A": 3564088990
+      },
+      "direct_over_float": 9.236816658864093,
+      "paired_repeats": [
+        {
+          "cpu_ns": {
+            "DIRECT_A": 4100681920,
+            "FLOAT_RESOLVE": 780516516,
+            "RLS_A": 3564088990
+          },
+          "direct_over_float": 5.253805442856254,
+          "repeat": 0,
+          "rls_over_direct": 0.8691454395955686
+        },
+        {
+          "cpu_ns": {
+            "DIRECT_A": 4119906471,
+            "FLOAT_RESOLVE": 380919864,
+            "RLS_A": 3066903365
+          },
+          "direct_over_float": 10.815677680174746,
+          "repeat": 1,
+          "rls_over_direct": 0.7444109196623556
+        },
+        {
+          "cpu_ns": {
+            "DIRECT_A": 2515977217,
+            "FLOAT_RESOLVE": 443949693,
+            "RLS_A": 4022948920
+          },
+          "direct_over_float": 5.667257476851099,
+          "repeat": 2,
+          "rls_over_direct": 1.5989607905897028
+        }
+      ],
+      "rls_over_direct": 0.8691454395955686
+    }
+  },
+  "unit": {
+    "accepted": 2806,
+    "compared": 2996,
+    "exact_state_rebuilds_checked": true,
+    "exact_zero_rhs_queries": 618,
+    "false_certificates": 0,
+    "fault_candidate_accepted": 51,
+    "fault_candidate_refused": 171,
+    "fresh_candidate_per_event": true,
+    "insertion_withdrawal_checked": true,
+    "no_redundant_fallback": true,
+    "ordinary_systems": 100,
+    "refused": 190,
+    "scope": "independent exact-rational action oracle; not task utility",
+    "seed": 17019,
+    "zero_candidate_fault_systems": 8
+  }
+}
