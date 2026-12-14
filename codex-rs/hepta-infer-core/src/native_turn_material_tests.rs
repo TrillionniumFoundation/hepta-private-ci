@@ -4,6 +4,21 @@ use crate::durable_control::material::MAX_TURN_MATERIAL_INPUT_BYTES_V1;
 use crate::durable_control::material::NativeTurnObservedMaterialV1;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
+use std::io::Read;
+use std::io::Seek;
+use std::io::SeekFrom;
+
+// Windows denies reads through a second handle while this owner holds its lock.
+// Borrow the original locked handle and restore its cursor even if reading fails.
+fn read_locked_journal(mut file: &std::fs::File) -> Vec<u8> {
+    let position = file.stream_position().unwrap();
+    file.rewind().unwrap();
+    let mut bytes = Vec::new();
+    let read_result = file.read_to_end(&mut bytes);
+    file.seek(SeekFrom::Start(position)).unwrap();
+    read_result.unwrap();
+    bytes
+}
 
 fn material_input(control: &mut DurableInferenceControl) -> (String, NativePreEffectAbortToken) {
     material_input_with_slots(control, /*maximum_in_flight*/ 1)
@@ -41,30 +56,30 @@ fn input_precedes_terminal_and_cold_material_never_becomes_a_live_grant() {
     let path = path("material-order");
     let mut control = DurableInferenceControl::open(&path, /*capacity*/ 2).unwrap();
     let (input, _permit) = material_input(&mut control);
-    let before = std::fs::read(&path).unwrap();
+    let before = read_locked_journal(&control.file);
     assert!(
         control
             .complete_native_turn_material("r1", /*observed*/ None)
             .is_err()
     );
-    assert_eq!(std::fs::read(&path).unwrap(), before);
+    assert_eq!(read_locked_journal(&control.file), before);
     let pending = control
         .begin_native_turn_material("r1", input.clone(), /*teacher_profile_digest*/ None)
         .unwrap();
-    let bytes = std::fs::read(&path).unwrap();
+    let bytes = read_locked_journal(&control.file);
     assert_eq!(
         control
             .begin_native_turn_material("r1", input, /*teacher_profile_digest*/ None)
             .unwrap(),
         pending
     );
-    assert_eq!(std::fs::read(&path).unwrap(), bytes);
+    assert_eq!(read_locked_journal(&control.file), bytes);
     assert!(
         control
             .complete_native_turn_material("r1", /*observed*/ None)
             .is_err()
     );
-    assert_eq!(std::fs::read(&path).unwrap(), bytes);
+    assert_eq!(read_locked_journal(&control.file), bytes);
     material_terminal(&mut control);
     let native = control.native_record("r1").unwrap().clone();
     let final_record = control
@@ -73,14 +88,14 @@ fn input_precedes_terminal_and_cold_material_never_becomes_a_live_grant() {
     assert_eq!(final_record.authority(), AuthorityPosture::DENY_ALL);
     assert_eq!(final_record.completion.as_ref().unwrap().observed, None);
     assert_eq!(control.native_record("r1"), Some(&native));
-    let bytes = std::fs::read(&path).unwrap();
+    let bytes = read_locked_journal(&control.file);
     assert_eq!(
         control
             .complete_native_turn_material("r1", /*observed*/ None)
             .unwrap(),
         final_record
     );
-    assert_eq!(std::fs::read(&path).unwrap(), bytes);
+    assert_eq!(read_locked_journal(&control.file), bytes);
     drop(control);
     let control = DurableInferenceControl::open(&path, /*capacity*/ 2).unwrap();
     assert_eq!(
@@ -146,7 +161,7 @@ fn refused_or_late_input_cannot_be_completed_and_does_not_poison_the_writer() {
     let path = path("material-refused");
     let mut control = DurableInferenceControl::open(&path, /*capacity*/ 2).unwrap();
     let (input, _permit) = material_input(&mut control);
-    let original = std::fs::read(&path).unwrap();
+    let original = read_locked_journal(&control.file);
     assert_eq!(
         control.begin_native_turn_material(
             "r1",
@@ -172,9 +187,9 @@ fn refused_or_late_input_cannot_be_completed_and_does_not_poison_the_writer() {
         Err(Error::Conflict)
     );
     assert_eq!(control.native_turn_material("r1").unwrap(), None);
-    assert_eq!(std::fs::read(&path).unwrap(), original);
+    assert_eq!(read_locked_journal(&control.file), original);
     material_terminal(&mut control);
-    let terminal = std::fs::read(&path).unwrap();
+    let terminal = read_locked_journal(&control.file);
     assert_eq!(
         control.begin_native_turn_material("r1", input, /*teacher_profile_digest*/ None),
         Err(Error::InvalidTransition)
@@ -183,7 +198,7 @@ fn refused_or_late_input_cannot_be_completed_and_does_not_poison_the_writer() {
         control.complete_native_turn_material("r1", /*observed*/ None),
         Err(Error::RequestNotFound)
     );
-    assert_eq!(std::fs::read(&path).unwrap(), terminal);
+    assert_eq!(read_locked_journal(&control.file), terminal);
     assert!(
         control
             .reserve_native(request("r2"), /*maximum_in_flight*/ 1)
@@ -201,7 +216,7 @@ fn material_io_failure_keeps_dispatch_unknown_and_fences_the_original_writer() {
     let path = path("material-io");
     let mut control = DurableInferenceControl::open(&path, /*capacity*/ 2).unwrap();
     let (input, _permit) = material_input(&mut control);
-    let original = std::fs::read(&path).unwrap();
+    let original = read_locked_journal(&control.file);
     let native = control.native_record("r1").unwrap().clone();
     // Keep the real exclusive lease while making the next write fail on a real
     // read-only descriptor; no fake I/O interface or recovery repair is used.
@@ -222,7 +237,7 @@ fn material_io_failure_keeps_dispatch_unknown_and_fences_the_original_writer() {
     assert_eq!(native.state, NativeReservationState::Dispatching);
     assert_eq!(native.pre_dispatch_stop, None);
     assert_eq!(native.dispatch_rejection, None);
-    assert_eq!(std::fs::read(&path).unwrap(), original);
+    assert_eq!(read_locked_journal(&locked_file), original);
     drop(control);
     drop(locked_file);
     let control = DurableInferenceControl::open(&path, /*capacity*/ 2).unwrap();
@@ -292,7 +307,7 @@ fn late_usage_preserves_the_historical_completion_but_not_a_reordered_cut() {
         control.native_turn_material("r1").unwrap(),
         Some(&completed)
     );
-    let bytes = std::fs::read(&path).unwrap();
+    let bytes = read_locked_journal(&control.file);
     assert_eq!(
         control
             .complete_native_turn_material("r1", /*observed*/ None)
@@ -310,7 +325,7 @@ fn late_usage_preserves_the_historical_completion_but_not_a_reordered_cut() {
         ),
         Err(Error::Conflict)
     );
-    assert_eq!(std::fs::read(&path).unwrap(), bytes);
+    assert_eq!(read_locked_journal(&control.file), bytes);
     drop(control);
     let mut control = DurableInferenceControl::open(&path, /*capacity*/ 2).unwrap();
     assert_eq!(control.native_record("r1"), Some(&current_native));
@@ -324,7 +339,7 @@ fn late_usage_preserves_the_historical_completion_but_not_a_reordered_cut() {
             .unwrap(),
         completed
     );
-    assert_eq!(std::fs::read(&path).unwrap(), bytes);
+    assert_eq!(read_locked_journal(&control.file), bytes);
     drop(control);
 
     // The same Complete bytes are invalid after the later native revision.
@@ -611,7 +626,7 @@ fn typed_digest_material_round_trips_real_journal_and_rejects_noncanonical_wire(
             .native_record_digest
             .to_string()
     );
-    let bytes = std::fs::read(&path).unwrap();
+    let bytes = read_locked_journal(&control.file);
     drop(control);
     let reopened = DurableInferenceControl::open(&path, /*capacity*/ 2).unwrap();
     assert_eq!(

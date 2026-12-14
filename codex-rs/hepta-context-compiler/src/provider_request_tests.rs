@@ -153,7 +153,7 @@ fn candidate(
     )
     .unwrap_or_else(|error| panic!("admission record: {error}"));
     let admission = verify_admission_v2(admission, snapshot, &AdmissionVerifier)
-        .unwrap_or_else(|error| panic!("verified admission: {error}"));
+        .unwrap_or_else(|_| panic!("verified admission"));
     (
         ContextCandidateV2 {
             item_id: item_id.clone(),
@@ -204,7 +204,7 @@ fn fixture() -> Fixture {
         candidates: vec![candidate],
         mandatory_groups: Vec::new(),
     })
-    .unwrap_or_else(|error| panic!("compile: {error}"));
+    .unwrap_or_else(|_| panic!("compile"));
     let canonical = record_canonical_serialization_v2(
         &compiled,
         &profile(),

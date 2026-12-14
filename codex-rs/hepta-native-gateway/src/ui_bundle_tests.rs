@@ -519,11 +519,10 @@ async fn actual_entry_serves_verified_ui_and_not_attached_without_initializing_l
             assert_eq!(body, b"<canvas></canvas>");
         }
         if method == "GET" && path == "/api/hepta/owner-status" {
+            // Match the complete fixed producer response without parsing socket data.
             assert_eq!(
-                serde_json::from_slice::<serde_json::Value>(body)?,
-                serde_json::json!({
-                    "schema":"hepta.owner-lease-observation.v1","observation":{"status":"not_attached"}
-                })
+                body,
+                br#"{"schema":"hepta.owner-lease-observation.v1","observation":{"status":"not_attached"}}"#
             );
         }
         assert!(!String::from_utf8_lossy(body).contains("missing-owner-state"));

@@ -338,7 +338,7 @@ fn secret_detector_covers_common_key_shapes() {
         "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.signature",
         "-----BEGIN PRIVATE KEY----- payload",
     ] {
-        assert!(secret_like(secret.as_bytes()), "missed {secret}");
+        assert!(secret_like(secret.as_bytes()), "missed synthetic key shape");
     }
     assert!(!secret_like(b"remember that API keys must never be stored"));
 }

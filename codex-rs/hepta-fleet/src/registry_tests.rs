@@ -349,8 +349,7 @@ fn fresh_agent_roots_satisfy_private_owner_contract() -> Result<(), FleetRegistr
         assert_eq!(
             fs::symlink_metadata(root)?.permissions().mode() & 0o777,
             0o700,
-            "{}",
-            root.display()
+            "private owner directory permissions"
         );
     }
     Ok(())
