@@ -110,6 +110,20 @@ struct RecoveryGuardInner {
     ancestors: Vec<File>,
 }
 
+fn is_configured_home(parent: Option<&Path>, home: &Path) -> bool {
+    let Some(parent) = parent else {
+        return false;
+    };
+    #[cfg(windows)]
+    {
+        windows::same_directory_spelling(parent, home)
+    }
+    #[cfg(not(windows))]
+    {
+        parent == home
+    }
+}
+
 impl SqliteConfig {
     /// Retain the parent, database, WAL, SHM, and rollback-journal identities.
     ///
@@ -124,7 +138,7 @@ impl SqliteConfig {
         &self,
         path: &Path,
     ) -> Result<ExistingSqliteRecoveryGuard, SqliteRecoveryError> {
-        if path.parent() != Some(self.home()) {
+        if !is_configured_home(path.parent(), self.home()) {
             return Err(SqliteRecoveryError::Indeterminate);
         }
         ExistingSqliteRecoveryGuard::bind(path)
@@ -229,7 +243,7 @@ impl ExistingSqliteRecoveryGuard {
     }
 
     fn revalidate_for(&self, config: &SqliteConfig) -> Result<(), SqliteRecoveryError> {
-        if self.inner.database_path.parent() != Some(config.home()) {
+        if !is_configured_home(self.inner.database_path.parent(), config.home()) {
             return Err(SqliteRecoveryError::Indeterminate);
         }
         self.revalidate()

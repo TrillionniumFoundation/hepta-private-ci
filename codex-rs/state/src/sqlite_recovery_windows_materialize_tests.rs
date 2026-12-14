@@ -66,3 +66,63 @@ fn retained_bytes(file: &File) -> anyhow::Result<Vec<u8>> {
     descriptor_io::read_exact_at(file, &mut bytes)?;
     Ok(bytes)
 }
+
+#[test]
+fn retained_windows_verbatim_paths_preserve_home_and_source_identity() -> anyhow::Result<()> {
+    let fixture = Fixture::bundle()?;
+    let paths = fixture.paths();
+    let files = paths
+        .iter()
+        .map(File::open)
+        .collect::<std::io::Result<Vec<_>>>()?;
+    let snapshots = files
+        .iter()
+        .map(|file| identity::snapshot(file, Kind::File))
+        .collect::<Result<Vec<_>, _>>()?;
+    let bytes = files
+        .iter()
+        .map(retained_bytes)
+        .collect::<anyhow::Result<Vec<_>>>()?;
+    let source = fixture.path.canonicalize()?;
+    assert_ne!(source.parent(), Some(fixture.sqlite.home()));
+    let guard = fixture
+        .sqlite
+        .bind_existing_recovery_database(&source)
+        .context("bind canonical verbatim source under normalized SQLite home")?;
+    guard.verify_inspection_unchanged()?;
+    let candidate = fixture
+        .home
+        .canonicalize()?
+        .join("verbatim-materialized.sqlite3");
+    fixture
+        .sqlite
+        .materialize_identity_bound_recovery_copy(&guard, &candidate)
+        .context("materialize canonical verbatim candidate under the same retained home")?;
+
+    for (index, suffix) in [(0, ""), (1, "-wal"), (3, "-journal")] {
+        assert_eq!(
+            std::fs::read(sqlite_sidecar_path(&candidate, suffix))?,
+            bytes[index]
+        );
+    }
+    assert!(!sqlite_sidecar_path(&candidate, "-shm").try_exists()?);
+    for ((file, snapshot), original_bytes) in files.iter().zip(&snapshots).zip(&bytes) {
+        assert_eq!(&identity::snapshot(file, Kind::File)?, snapshot);
+        assert_eq!(&retained_bytes(file)?, original_bytes);
+    }
+    for (path, snapshot) in paths.iter().zip(&snapshots) {
+        assert_eq!(
+            &identity::snapshot(&File::open(path)?, Kind::File)?,
+            snapshot
+        );
+    }
+
+    let other = Fixture::bundle()?;
+    assert!(matches!(
+        fixture
+            .sqlite
+            .bind_existing_recovery_database(&other.path.canonicalize()?),
+        Err(super::super::SqliteRecoveryError::Indeterminate)
+    ));
+    Ok(())
+}

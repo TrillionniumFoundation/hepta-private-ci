@@ -44,6 +44,26 @@ enum Kind {
     File,
 }
 
+pub(super) fn same_directory_spelling(requested: &Path, configured: &Path) -> bool {
+    // AbsolutePathBuf removes the verbatim drive prefix returned by
+    // canonicalize(). Compare that spelling only; every remaining component
+    // must still match before retained-handle identity checks can run.
+    let mut requested = requested.components();
+    let mut configured = configured.components();
+    let (Some(Component::Prefix(left)), Some(Component::Prefix(right))) =
+        (requested.next(), configured.next())
+    else {
+        return false;
+    };
+    match (left.kind(), right.kind()) {
+        (
+            Prefix::Disk(left) | Prefix::VerbatimDisk(left),
+            Prefix::Disk(right) | Prefix::VerbatimDisk(right),
+        ) => left == right && requested.eq(configured),
+        _ => false,
+    }
+}
+
 #[derive(Debug)]
 pub(super) struct RetainedObject {
     pub(super) descriptor: File,
