@@ -1,3 +1,4 @@
+use std::error::Error;
 use std::io::Write;
 use std::process::Command;
 use std::process::Output;
@@ -28,42 +29,39 @@ fn fixture() -> (Vec<String>, String) {
     (pins, input)
 }
 
-fn run(pins: &[String], input: &[u8]) -> Output {
-    let executable = codex_utils_cargo_bin::cargo_bin("ndu-generation-rollout")
-        .expect("declared rollout binary");
+fn run(pins: &[String], input: &[u8]) -> Result<Output, Box<dyn Error>> {
+    let executable = codex_utils_cargo_bin::cargo_bin("ndu-generation-rollout")?;
     let mut child = Command::new(executable)
         .args(pins)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
-        .spawn()
-        .expect("start rollout binary");
+        .spawn()?;
     child
         .stdin
         .take()
-        .expect("piped stdin")
-        .write_all(input)
-        .expect("write bounded input");
-    child.wait_with_output().expect("read rollout result")
+        .ok_or("piped stdin")?
+        .write_all(input)?;
+    Ok(child.wait_with_output()?)
 }
 
-fn success(output: &Output) -> Value {
+fn success(output: &Output) -> serde_json::Result<Value> {
     assert!(
         output.status.success(),
         "rollout failed: {}",
         String::from_utf8_lossy(&output.stderr)
     );
     assert_eq!(output.stderr.as_slice(), b"");
-    serde_json::from_slice(&output.stdout).expect("one complete JSON receipt")
+    serde_json::from_slice(&output.stdout)
 }
 
 #[test]
-fn cli_replays_bound_receipt_with_exact_fixed_point_resources() {
+fn cli_replays_bound_receipt_with_exact_fixed_point_resources() -> Result<(), Box<dyn Error>> {
     let (pins, input) = fixture();
-    let output = run(&pins, input.as_bytes());
-    let receipt = success(&output);
-    let replay = run(&pins, input.as_bytes());
-    success(&replay);
+    let output = run(&pins, input.as_bytes())?;
+    let receipt = success(&output)?;
+    let replay = run(&pins, input.as_bytes())?;
+    success(&replay)?;
     assert_eq!(output.stdout, replay.stdout);
     assert_eq!(
         json!({
@@ -97,10 +95,10 @@ fn cli_replays_bound_receipt_with_exact_fixed_point_resources() {
     );
     let joint = receipt["evaluated_candidates"]
         .as_array()
-        .expect("candidate array")
+        .ok_or("candidate array")?
         .iter()
         .find(|candidate| candidate["candidate_id"] == "joint")
-        .expect("joint candidate");
+        .ok_or("joint candidate")?;
     assert_eq!(
         json!({
             "utility": joint["utility_q32"],
@@ -117,29 +115,31 @@ fn cli_replays_bound_receipt_with_exact_fixed_point_resources() {
         })
     );
     assert_eq!(receipt["rejected_candidates"], json!([]));
+    Ok(())
 }
 
 #[test]
-fn cli_rejects_missing_malformed_or_mismatched_pins_without_stdout() {
+fn cli_rejects_missing_malformed_or_mismatched_pins_without_stdout() -> Result<(), Box<dyn Error>> {
     let (pins, input) = fixture();
     let mut malformed = pins.clone();
     malformed[0] = "not-a-digest".to_owned();
     for arguments in [Vec::new(), pins[..2].to_vec(), malformed] {
-        let output = run(&arguments, b"");
+        let output = run(&arguments, b"")?;
         assert!(!output.status.success());
         assert_eq!(output.stdout.as_slice(), b"");
         assert!(!output.stderr.is_empty());
     }
     let mut mismatched = pins;
     mismatched[2] = Digest32::of_bytes(b"different model").to_string();
-    let output = run(&mismatched, input.as_bytes());
+    let output = run(&mismatched, input.as_bytes())?;
     assert!(!output.status.success());
     assert_eq!(output.stdout.as_slice(), b"");
     assert!(!output.stderr.is_empty());
+    Ok(())
 }
 
 #[test]
-fn cli_rejects_noncanonical_invalid_utf8_and_oversized_stdin() {
+fn cli_rejects_noncanonical_invalid_utf8_and_oversized_stdin() -> Result<(), Box<dyn Error>> {
     let (pins, input) = fixture();
     let mut oversized = input.as_bytes().to_vec();
     let oversized_length = GENERATION_ROLLOUT_MAX_BYTES + 1;
@@ -152,15 +152,16 @@ fn cli_rejects_noncanonical_invalid_utf8_and_oversized_stdin() {
         vec![0xff],
         oversized,
     ] {
-        let output = run(&pins, &invalid);
+        let output = run(&pins, &invalid)?;
         assert!(!output.status.success());
         assert_eq!(output.stdout.as_slice(), b"");
         assert!(!output.stderr.is_empty());
     }
+    Ok(())
 }
 
 #[test]
-fn cli_serializes_modality_and_independent_resource_rejections() {
+fn cli_serializes_modality_and_independent_resource_rejections() -> Result<(), Box<dyn Error>> {
     let (pins, input) = fixture();
     for (modified, reason) in [
         (
@@ -176,7 +177,7 @@ fn cli_serializes_modality_and_independent_resource_rejections() {
             "ResourceCeilingExceeded",
         ),
     ] {
-        let receipt = success(&run(&pins, modified.as_bytes()));
+        let receipt = success(&run(&pins, modified.as_bytes())?)?;
         assert_eq!(
             receipt["rejected_candidates"],
             json!([{"candidate_id": "joint", "reasons": [reason]}])
@@ -185,19 +186,20 @@ fn cli_serializes_modality_and_independent_resource_rejections() {
         assert!(
             receipt["evaluated_candidates"]
                 .as_array()
-                .expect("candidate array")
+                .ok_or("candidate array")?
                 .iter()
                 .all(|candidate| candidate["candidate_id"] != "joint")
         );
     }
+    Ok(())
 }
 
 #[test]
-fn cli_changed_measurement_changes_input_and_evaluation_identity() {
+fn cli_changed_measurement_changes_input_and_evaluation_identity() -> Result<(), Box<dyn Error>> {
     let (pins, input) = fixture();
-    let original = success(&run(&pins, input.as_bytes()));
+    let original = success(&run(&pins, input.as_bytes())?)?;
     let changed = input.replace("\t123456789\t", "\t123456790\t");
-    let modified = success(&run(&pins, changed.as_bytes()));
+    let modified = success(&run(&pins, changed.as_bytes())?)?;
     assert_ne!(original["input_digest"], modified["input_digest"]);
     assert_ne!(
         original["evaluation_digest_v2"],
@@ -207,4 +209,5 @@ fn cli_changed_measurement_changes_input_and_evaluation_identity() {
         modified["input_digest"],
         Digest32::of_bytes(changed.as_bytes()).to_string()
     );
+    Ok(())
 }

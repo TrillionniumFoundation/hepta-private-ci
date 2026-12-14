@@ -32,6 +32,7 @@ use super::open_pinned_directory;
 use super::open_writable_journal;
 use super::read_private_regular_file;
 use super::unavailable;
+#[cfg(unix)]
 use super::validate_journal_metadata;
 use crate::EvidenceFrontierBackend;
 use crate::EvidenceFrontierBackendError;

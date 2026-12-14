@@ -696,6 +696,16 @@ fn read_private_regular_file(
     Ok(bytes)
 }
 
+#[cfg(not(unix))]
+fn read_private_regular_file(
+    _path: &Path,
+    _expected_parent: &Path,
+    _expected_uid: u32,
+    _maximum: u64,
+) -> Result<Vec<u8>, EvidenceFrontierBackendError> {
+    Err(EvidenceFrontierBackendError::Unsupported)
+}
+
 #[cfg(unix)]
 fn open_existing_journal(
     path: &Path,
