@@ -813,6 +813,8 @@ pub enum LearningArtifactOwnerServiceError {
     UnexpectedPhase,
     ShuttingDown,
     NonMonotonicTime,
+    ClockUnavailable,
+    ClockRegression,
 }
 
 impl fmt::Display for LearningArtifactOwnerServiceError {

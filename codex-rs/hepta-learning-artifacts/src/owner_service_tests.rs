@@ -871,3 +871,6 @@ fn revocation_requires_durable_withdrawal_frontier_until_exact_reconciliation() 
         Some(crate::ArtifactState::Revoked)
     );
 }
+
+#[path = "typed_candidate_owner_current_tests.rs"]
+mod typed_candidate_owner_current_tests;

@@ -7,6 +7,7 @@
 
 mod admin;
 mod admission_v3;
+mod candidate_review;
 mod cell_bundle;
 mod cell_parameter_bundle;
 mod cell_parameter_bundle_owner;
@@ -44,6 +45,7 @@ mod storage;
 mod storage_hygiene;
 #[cfg(test)]
 mod test_support;
+mod typed_candidate_v5;
 
 pub use admin::ArtifactOwnerStatusV1;
 pub use admin::inspect_artifact_owner_status_v1;
@@ -52,6 +54,15 @@ pub use admission_v3::WithdrawalBoundArtifactAdmissionV3;
 pub use admission_v3::admit_manifest_at_withdrawal_head_v3;
 pub use admission_v3::validate_artifact_publication_v3;
 pub use admission_v3::verify_artifact_admission_v3;
+pub use candidate_review::ScientificCandidatePolicyV1;
+pub use candidate_review::ScientificCandidatePublicationReceiptV1;
+pub use candidate_review::ScientificCandidatePublisherV1;
+pub use candidate_review::ScientificCandidateReviewError;
+pub use candidate_review::ScientificComparisonPolicyV1;
+pub use candidate_review::ScientificMeasurementStatusV1;
+pub use candidate_review::ScientificMeasurementV1;
+pub use candidate_review::ScientificReviewEvidenceV1;
+pub use candidate_review::SignedScientificCandidateReviewV1;
 pub use cell_bundle::CellBundleComponentsV1;
 pub use cell_bundle::CellBundleCutoverPlanV1;
 pub use cell_bundle::CellBundleCutoverReceiptV1;
@@ -243,3 +254,8 @@ pub use storage::write_registry_snapshot;
 pub use storage::write_registry_snapshot_beneath;
 pub use storage_hygiene::OrphanCleanupDispositionV1;
 pub use storage_hygiene::cleanup_zero_length_orphan_beneath;
+pub use typed_candidate_v5::OwnerCandidateContextV5;
+pub use typed_candidate_v5::OwnerTypedCandidateErrorV5;
+pub use typed_candidate_v5::OwnerTypedSelectedCandidateV5;
+pub use typed_candidate_v5::TypedCandidateErrorV5;
+pub use typed_candidate_v5::TypedSelectedCandidateV5;
