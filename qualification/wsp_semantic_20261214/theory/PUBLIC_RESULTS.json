@@ -535,5 +535,329 @@
     ],
     "full_transport_package_hash_verified": true,
     "phase_dependence": "F_later is a subset of F; neither independent sampling nor statistical confidence bounds asserted"
+  },
+  "global_reset_synthetic_research": {
+    "synthetic": true,
+    "scope": "Synthetic exact arithmetic only. Reset modifies rights, not utility history. No fitted cross-hour market law or real-return experiment.",
+    "source_artifact_sha256": {
+      "global_reset.py": "cc1dc35afd27506b6a4635103e8b4de422366ee3b94f030ebed315fcb97a6746",
+      "global_reset.json": "a7b3cae5dcc119a9e3f9561e32aee5317c043d7fed7f9b08c9e91bcb319cf1ae",
+      "global_reset_integer.py": "fe3de51f7d9af996c282b92f195d108161ca476996669c80cd1895d903f6dc35",
+      "global_reset_native.json": "6305cc6fece7ac2cf7e5197cb97b21e3031c4249979471a406853426b3cc15b8",
+      "GLOBAL_RESET.zh-CN.md": "c078b5214e6ad35d5d20587cc04b69bf1c7c7d5c1d3d59cf6795bc84e3347fd6"
+    },
+    "minimal_counterexample": {
+      "global_optimum": "1697/2400",
+      "episode_local_global_value": "14359/24000",
+      "episode_local_sum_of_episode_ndu": "5249/7500",
+      "global_policy_expected_cash": "33/50",
+      "episode_local_expected_cash": "5249/7500",
+      "global_advantage": "2611/24000",
+      "history_oracle_nodes": 64,
+      "prefix_cache": {
+        "hits": 9,
+        "misses": 31,
+        "maxsize": null,
+        "currsize": 31
+      },
+      "normalized_cache": {
+        "hits": 13,
+        "misses": 25,
+        "maxsize": null,
+        "currsize": 25
+      },
+      "first_action": 1,
+      "next_episode": [
+        {
+          "settled_instant": "-2",
+          "rights_after_reset": 1,
+          "global_action": -1,
+          "episode_local_action": 1,
+          "root_unit_scores": [
+            [
+              0,
+              "-2"
+            ],
+            [
+              1,
+              "-15751/8000"
+            ],
+            [
+              -1,
+              "-15279/8000"
+            ]
+          ]
+        },
+        {
+          "settled_instant": "0",
+          "rights_after_reset": 1,
+          "global_action": 1,
+          "episode_local_action": 1,
+          "root_unit_scores": [
+            [
+              0,
+              "0"
+            ],
+            [
+              1,
+              "249/8000"
+            ],
+            [
+              -1,
+              "-399/8000"
+            ]
+          ]
+        },
+        {
+          "settled_instant": "4",
+          "rights_after_reset": 1,
+          "global_action": 0,
+          "episode_local_action": 1,
+          "root_unit_scores": [
+            [
+              0,
+              "4"
+            ],
+            [
+              1,
+              "29861/8000"
+            ],
+            [
+              -1,
+              "37/10"
+            ]
+          ]
+        }
+      ],
+      "no_reset_one_right_optimum": "2/3",
+      "reset_discards_prefix": false,
+      "first_action_scores": [
+        [
+          0,
+          "249/8000"
+        ],
+        [
+          1,
+          "1697/2400"
+        ],
+        [
+          -1,
+          "-13363/24000"
+        ]
+      ]
+    },
+    "four_slot_two_right_shape": {
+      "global_optimum": "76365/131072",
+      "episode_local_global_value": "129231/262144",
+      "episode_local_sum_of_episode_ndu": "745621/1280000",
+      "global_policy_expected_cash": "33/50",
+      "episode_local_expected_cash": "5249/7500",
+      "global_advantage": "23499/262144",
+      "history_oracle_nodes": 229,
+      "prefix_cache": {
+        "hits": 9,
+        "misses": 109,
+        "maxsize": null,
+        "currsize": 109
+      },
+      "normalized_cache": {
+        "hits": 14,
+        "misses": 82,
+        "maxsize": null,
+        "currsize": 82
+      }
+    },
+    "all_four_reset_rights_used": {
+      "global_optimum": "3600991/1048576",
+      "episode_local_global_value": "3600991/1048576",
+      "episode_local_sum_of_episode_ndu": "31/8",
+      "global_policy_expected_cash": "4",
+      "episode_local_expected_cash": "4",
+      "global_advantage": "0",
+      "history_oracle_nodes": 2177,
+      "prefix_cache": {
+        "hits": 0,
+        "misses": 2177,
+        "maxsize": null,
+        "currsize": 2177
+      },
+      "normalized_cache": {
+        "hits": 152,
+        "misses": 753,
+        "maxsize": null,
+        "currsize": 753
+      },
+      "trace": [
+        {
+          "t": 0,
+          "rights_before": 2,
+          "action": 1
+        },
+        {
+          "t": 1,
+          "rights_before": 1,
+          "action": 1
+        },
+        {
+          "t": 2,
+          "rights_before": 0,
+          "action": 0
+        },
+        {
+          "t": 3,
+          "rights_before": 0,
+          "action": 0
+        },
+        {
+          "t": 4,
+          "rights_before": 2,
+          "action": 1
+        },
+        {
+          "t": 5,
+          "rights_before": 1,
+          "action": 1
+        },
+        {
+          "t": 6,
+          "rights_before": 0,
+          "action": 0
+        },
+        {
+          "t": 7,
+          "rights_before": 0,
+          "action": 0
+        }
+      ],
+      "without_reset_two_total_rights": "31/16"
+    },
+    "boundary_joint_law_counterexample": {
+      "original_optimum": "15/16",
+      "reversed_boundary_optimum": "15/16",
+      "original_first_action": 1,
+      "reversed_first_action": -1,
+      "frozen_original_policy_on_reversed_boundary": "27/64",
+      "exact_regret": "33/64",
+      "same_first_payment_marginal": true,
+      "same_next_cell_marginal": true,
+      "identical_second_episode_conditional_laws": true,
+      "scope": "Synthetic boundary-joint-law counterexample; no empirical market independence assertion."
+    },
+    "random_fixtures": {
+      "models": 12,
+      "history_nodes": 23688,
+      "prefix_states": 6694,
+      "normalized_states": 2623,
+      "strict_global_improvements": 5
+    },
+    "integer_full_lattice": {
+      "input_integer_min": -135,
+      "input_integer_max": 135,
+      "pair_order": "alpha ascending; beta from alpha through 135",
+      "pairs_checked": 36856,
+      "heads_checked": 2,
+      "oracle_sha256": "ee23d54e01239aaeadba61d281e140a8c48dace888863e81db5399a4bbc7a00d",
+      "digest_encoding": "UTF-8 comma-separated signed decimal integers: alpha,beta,root_wait,root_Call,root_Put,second_wait,second_Call,second_Put followed by LF; score denominators are declared in oracle table."
+    },
+    "eight_slot_verification": {
+      "pairs_checked": 36856,
+      "exact_oracle_sha256": "d48fd154b29bb8f9527b2609fcd0e91ec888215b2bbfde6c40fd7a56ad1fdb1d",
+      "digest_encoding": "UTF-8 alpha,beta,optimal_value_integer followed by LF; denominator is eight_slot_oracle.root_score_scale.",
+      "simplification": "J8(alpha,beta) = gamma^3 J2(alpha/gamma^3,beta/gamma^3); valid for this forced-zero tick fixture only.",
+      "simplified_nodes": 344,
+      "original_nodes": 1511,
+      "original_vs_simplified_rational_pairs": 28,
+      "unoptimized_naive_integer_bound": "exceeds i64; original 1511-node circuit is not certified by this integer export"
+    },
+    "integer_networks": {
+      "global_root": {
+        "input_scale": 15,
+        "input_abs_bound": 135,
+        "input_order": [
+          "alpha",
+          "beta"
+        ],
+        "input_constraint": "alpha_int <= beta_int",
+        "maximum_scale": 288000,
+        "maximum_absolute_bound": 10115071680,
+        "maximum_integer_coefficient": 3375,
+        "arithmetic": "Exact signed i64 on the declared lattice; no division or rounding in forward execution.",
+        "nodes": 341
+      },
+      "after_reset": {
+        "input_scale": 15,
+        "input_abs_bound": 135,
+        "input_order": [
+          "alpha",
+          "beta"
+        ],
+        "input_constraint": "alpha_int <= beta_int",
+        "maximum_scale": 30000,
+        "maximum_absolute_bound": 40112304,
+        "maximum_integer_coefficient": 1125,
+        "arithmetic": "Exact signed i64 on the declared lattice; no division or rounding in forward execution.",
+        "nodes": 66
+      },
+      "four_slot_two_right_simplified": {
+        "input_scale": 15,
+        "input_abs_bound": 135,
+        "input_order": [
+          "alpha",
+          "beta"
+        ],
+        "input_constraint": "alpha_int <= beta_int",
+        "maximum_scale": 1179648000,
+        "maximum_absolute_bound": 39978466920000,
+        "maximum_integer_coefficient": 11390625,
+        "arithmetic": "Exact signed i64 on the declared lattice; no division or rounding in forward execution.",
+        "nodes": 344
+      }
+    },
+    "native_execution": "recorded independently by runtime agent; Python exact results do not imply native execution",
+    "real_cross_hour_model_status": "not fitted; no real-return improvement claim"
+  },
+  "real_B_reset_adjacency": {
+    "schema": "hepta.wsp.reset-adjacency.v1",
+    "panel_sha256": "2e40aa4c76424b1ba1baa18b4d71ad84e18413f6e3f97a6d6c5b3d27ac06aab5",
+    "phase": "B",
+    "hour_records": 70,
+    "successive_B_pairs": 69,
+    "exact_adjacent_hour_pairs": 68,
+    "gap_more_than_hour_pairs": 1,
+    "duplicate_or_reversed": 0,
+    "overlapping_partial_hour": 0,
+    "unaligned_pairs": 0,
+    "omitted_whole_hours_between_B_records": 50,
+    "adjacent_cross_date_pairs": 1,
+    "boundary_input_t3_t0_counts": {
+      "10": 7,
+      "11": 47,
+      "00": 6,
+      "01": 8
+    },
+    "boundary_input_and_settlement_known_counts": {
+      "1": {
+        "10": 9,
+        "11": 38,
+        "01": 9,
+        "00": 12
+      },
+      "250": {
+        "10": 9,
+        "11": 37,
+        "01": 10,
+        "00": 12
+      },
+      "1000": {
+        "10": 10,
+        "11": 34,
+        "01": 13,
+        "00": 11
+      }
+    },
+    "bit_order": "previous t3, next t0; 1 denotes available",
+    "scope": "Availability counts only, no payment values or labels exported; no new law fit. Current frozen law terminates at t3 and does not contain cross-reset transitions.",
+    "aggregate_sha256": "4f0d38454b251be52538ee9fbbf60defafe97163843de0dd62b79a6ecc1363c2",
+    "inference": "availability only; no joint payoff/next-state law identified and no policy fitted"
   }
 }
