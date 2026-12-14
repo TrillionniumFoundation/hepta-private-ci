@@ -132,6 +132,7 @@ pub enum SharedEncoderError {
     InputRangeViolation,
     OutputRangeViolation,
     InvalidFeatureWidth(usize),
+    OutputWidthMismatch { expected: usize, actual: usize },
     Driver(SharedEncoderDriverError),
 }
 
@@ -161,6 +162,8 @@ pub trait SharedEncoderDriver {
 /// Owner for one immutable Encoder artifact and generation.
 pub struct SharedEncoderOwnerV1<D> {
     encoder_digest: Digest32,
+    driver_encoder_digest: Digest32,
+    feature_width: Option<usize>,
     generation: Generation,
     driver: D,
 }
@@ -169,6 +172,8 @@ impl<D> SharedEncoderOwnerV1<D>
 where
     D: SharedEncoderDriver,
 {
+    /// Explicit opaque identity: the caller owns its complete feature semantics.
+    /// This constructor does not authenticate a runtime context or model driver.
     pub fn new(
         encoder_digest: Digest32,
         generation: Generation,
@@ -179,6 +184,8 @@ where
         }
         Ok(Self {
             encoder_digest,
+            driver_encoder_digest: encoder_digest,
+            feature_width: None,
             generation,
             driver,
         })
@@ -186,13 +193,22 @@ where
 
     /// Bind one shared Encoder owner to the existing runtime configuration.
     ///
-    /// The runtime config supplies the immutable Encoder digest and generation;
-    /// the concrete driver remains the only host/model execution boundary.
+    /// Batches and heads use the static feature-space composite returned by
+    /// `encoder_digest()`. The concrete driver still receives and returns the
+    /// original Encoder artifact identity. Private head/dynamics/calibration
+    /// changes do not split an otherwise identical shared feature space.
     pub fn from_runtime_config(
         config: &crate::NeuronRuntimeConfigV1,
         driver: D,
     ) -> Result<Self, SharedEncoderError> {
-        Self::new(config.encoder_digest, config.generation, driver)
+        let mut owner = Self::new(
+            canonical_shared_encoder_space_digest_v1(config)?,
+            config.generation,
+            driver,
+        )?;
+        owner.driver_encoder_digest = config.encoder_digest;
+        owner.feature_width = Some(config.input_feature_dimension);
+        Ok(owner)
     }
 
     #[must_use]
@@ -215,7 +231,13 @@ where
         validate_request(self, request)?;
         let cell_indices_by_id = validate_cells(cell_ids)?;
 
-        let output = self.driver.encode(request)?;
+        let output = if self.driver_encoder_digest == self.encoder_digest {
+            self.driver.encode(request)?
+        } else {
+            let mut driver_request = request.clone();
+            driver_request.encoder_digest = self.driver_encoder_digest;
+            self.driver.encode(&driver_request)?
+        };
         validate_output(self, request, &output)?;
 
         let feature_vector_q24 = Arc::from(output.feature_vector_q24.into_boxed_slice());
@@ -315,7 +337,7 @@ fn validate_output<D>(
     if output.generation != request.generation || output.generation != owner.generation {
         return Err(SharedEncoderError::GenerationMismatch);
     }
-    if output.encoder_digest != owner.encoder_digest {
+    if output.encoder_digest != owner.driver_encoder_digest {
         return Err(SharedEncoderError::EncoderBindingMismatch);
     }
     if output.input_digest != request.input_digest {
@@ -328,6 +350,14 @@ fn validate_output<D>(
         return Err(SharedEncoderError::OutputLimitExceeded(
             output.feature_vector_q24.len(),
         ));
+    }
+    if let Some(expected) = owner.feature_width
+        && output.feature_vector_q24.len() != expected
+    {
+        return Err(SharedEncoderError::OutputWidthMismatch {
+            expected,
+            actual: output.feature_vector_q24.len(),
+        });
     }
     if output
         .feature_vector_q24
@@ -392,3 +422,7 @@ fn digest_q24_vector(domain: &[u8], values: &[i64]) -> Digest32 {
 #[cfg(test)]
 #[path = "shared_encoder_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "shared_encoder_runtime_fence_tests.rs"]
+mod runtime_fence_tests;
