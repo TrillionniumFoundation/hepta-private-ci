@@ -1,0 +1,56 @@
+{
+  "schema": "hcsn-four-state-point-return-preparation-protocol-v1",
+  "frozen_before_execution": true,
+  "sources": {
+    "theory/causal_return_preparation.py": "a2c076fa350f2fc76be70b83605170750598db6ed0c3a387b2425454a19c2e9a",
+    "theory/causal_spiking_v1/autonomous_far_large.json": "f110a9a9b30b6a49c505bd15dabc77626810d0a2f6080b1c3b96ee70739973c9",
+    "learning/independent_review.py": "8037559744198f351e277189eaf824d44d674650060cea62773e638fb14de443",
+    "causal_network.py": "61dce2d874fe94d7c9515a0a5496d04367bf8a0ee64cc1e4217bc4cf2b543826",
+    "reference/liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8"
+  },
+  "seed_path": "theory/causal_spiking_v1/autonomous_far_large.json",
+  "seed_rule": "Last qualified downward zero event of retained far/large autonomous trajectory; set x exactly zero, retain h,z,w without fitting.",
+  "theta": [
+    0.1,
+    0.7,
+    0.0004,
+    2.0
+  ],
+  "constant_drive": -0.005000000000000001,
+  "maximum_return_search_time": 80.0,
+  "initial_event_exclusion_time": 1e-06,
+  "solver": {
+    "method": "DOP853",
+    "rtol": 2e-11,
+    "atol": 2e-13,
+    "max_step": 0.125
+  },
+  "refined_solver": {
+    "method": "DOP853",
+    "rtol": 2e-12,
+    "atol": 2e-14,
+    "max_step": 0.0625
+  },
+  "conditioning_sample_count": 257,
+  "finite_difference_steps": [
+    0.0001,
+    0.0001,
+    0.0001
+  ],
+  "minimum_downward_return_speed": 0.0001,
+  "numerical_budgets": {
+    "local_analytic_jacobian": 1e-10,
+    "return_derivative_vs_fourth_order_fd": 1e-05,
+    "return_derivative_vs_refined": 1e-07,
+    "return_state_vs_refined": 1e-08,
+    "return_residual_inf": 1e-07,
+    "neutral_flow_identity": 1e-07
+  },
+  "do_not_claim": [
+    "strict periodic existence",
+    "whole-neighborhood derivative bound",
+    "full-domain contraction",
+    "stable multipliers resolved below floating-point precision"
+  ],
+  "purpose": "Preparation for an interval-return-map proof, not the proof itself. One retained parameter family point; no optimization or parameter scan."
+}
