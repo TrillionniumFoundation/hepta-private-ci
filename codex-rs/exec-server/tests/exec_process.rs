@@ -774,7 +774,7 @@ async fn remote_process_preserves_empty_workspace_roots() -> Result<()> {
             cwd,
             shell_snapshot: None,
             env_policy: None,
-            env: HashMap::new(),
+            env: HashMap::from([("PATH".to_string(), std::env::var("PATH")?)]),
             tty: false,
             pipe_stdin: false,
             arg0: None,
@@ -790,7 +790,11 @@ async fn remote_process_preserves_empty_workspace_roots() -> Result<()> {
     let wake_rx = session.process.subscribe_wake();
     phase("read-loop-begin");
     let result = collect_process_output_from_reads(session.process, wake_rx).await;
-    phase(if result.is_ok() { "read-loop-ok" } else { "read-loop-error" });
+    phase(if result.is_ok() {
+        "read-loop-ok"
+    } else {
+        "read-loop-error"
+    });
     let (output, exit_code, closed) = result?;
 
     assert!(!output.contains("excluded"), "unexpected output: {output}");
@@ -818,7 +822,11 @@ async fn read_process_until_change(
         let _ = writeln!(
             std::io::stderr().lock(),
             "exec_deadline_wait phase={} pid={} after_seq={after_seq:?} next_seq={} exited={} closed={} chunks={} failure_present={}",
-            if wait_result.is_err() { "wake-timeout" } else { "wake-channel-closed" },
+            if wait_result.is_err() {
+                "wake-timeout"
+            } else {
+                "wake-channel-closed"
+            },
             std::process::id(),
             response.next_seq,
             response.exited,
