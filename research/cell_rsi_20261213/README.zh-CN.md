@@ -42,11 +42,14 @@ Hepta 可以继续发展成以有状态 cell 为执行单元、共享表示、�
   一手研究、七职责逐项 HIA 路线、chosen-only 信用的可识别性与新目标。
 - [ARCHITECTURE_AND_RSI.zh-CN.md](ARCHITECTURE_AND_RSI.zh-CN.md)：六个执行/学习边界、
   七职责的 HIA 验收、联合 snapshot、全成本对照与多代改进器实验定义。
+- [HIA_EXISTING_BRANCHES.zh-CN.md](HIA_EXISTING_BRANCHES.zh-CN.md)：已有 40-module opt-in
+  分支和真实 64D CellHead 历史结果，以及它们与本轮数值移植的范围差异。
 
 这是全树与模块地图清点，加关键细胞执行链和研究分支深审，不是对所有历史分支
 每一行代码的语义证明，也没有重跑整个上游 Codex workspace 和外部服务测试。
 
 主线目前没有 tracked `.hepta` / `.hia` 文件，也没有 `scripts/hepta_cells`。
+未合并的 HIA 分支已有产品 helper 接入和真实 64D head 结果；不能据主线文件清点否认这些工作。
 主线的 11 个 `CellRoleV1` 是语义契约；研究的 PERC、MEM、PRED、CTRL、VERIFY、
 ACT、LEARN 是功能 lineage；HNMF 七类记忆 population 又是另一层分类。
 研究分支相对固定主线为 diverged，242 ahead / 15,309 behind。
@@ -141,6 +144,18 @@ Selected-only 修好 2 个 numeric 旧错，却新增 3 个 sequence 和 1 个 t
 
 此处完成的是有限域原生算术基线和一个限定优化，未接管完整历史聚合、状态 owner、
 生产采用或 serving，也没有证明任务/训练加速。
+
+### CellHead 完整数值域：源码与资格语料冻结
+
+[新 head 数值包](hia_head/README.md)保持当前 `CellHeadV1` 的宽度 1–4096、动作数 1–16
+和 ±8Q 输入/参数域。商余分解在 i64 内精确实现原 i128 点积后的单次趋零除法，
+输入和输出拒绝都承诺整 frame 不变。协议、数学边界和独立 Python oracle 已静态复核，
+HIA 与原 Rust 数值摘录已编译；本条冻结记录本身不表示原生资格已经通过。
+
+[冻结协议](hia_head/PROTOCOL.json)包含 558 个 byte cases：预期 454 成功、80 输入拒绝、
+24 输出拒绝。128 项来自两份旧训练 head 和同一批 64 行 TRAIN 输入，不是新科学样本。
+完整 corpus、原始输入、源码 pin 和八项明确错误公式的数学区分均保留。数值包不包含
+owner、身份、generation、digest 或生产采用实现，也没有性能加速声明。
 
 ### 直接动作效用候选：保留负结果
 
