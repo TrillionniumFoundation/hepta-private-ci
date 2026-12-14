@@ -560,12 +560,26 @@ fn query_agent_health_once(
     })
 }
 
+// Retain the transport stage and original I/O source without changing the
+// error kind used by the existing incomplete-drain classification.
+#[derive(Debug, thiserror::Error)]
+#[error("Agentd drain {stage}: {source}")]
+struct DrainIoError {
+    stage: &'static str,
+    #[source]
+    source: std::io::Error,
+}
+
+fn drain_io_error(stage: &'static str, source: std::io::Error) -> std::io::Error {
+    std::io::Error::new(source.kind(), DrainIoError { stage, source })
+}
+
 fn read_agent_drain_frame(
     identity: &AgentHealthProbeIdentity,
     reference: Option<&ProcessRef>,
     request: &[u8],
 ) -> std::io::Result<Vec<u8>> {
-    control_io::exchange_frame(
+    control_io::exchange_drain_frame(
         &identity.control_socket,
         identity.process_id,
         reference,
