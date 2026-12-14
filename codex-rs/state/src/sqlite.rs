@@ -28,7 +28,6 @@ use std::str::FromStr;
 use std::time::Duration;
 use std::time::Instant;
 
-
 fn observe_sqlite_startup_phase(phase: &'static str, elapsed: Duration) {
     use std::io::Write as _;
 

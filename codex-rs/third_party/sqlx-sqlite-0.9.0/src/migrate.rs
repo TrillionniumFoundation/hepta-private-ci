@@ -24,7 +24,6 @@ use std::time::Instant;
 pub(crate) use sqlx_core::migrate::*;
 use sqlx_core::query_scalar::query_scalar;
 
-
 fn observe_migration_phase(phase: &'static str, version: i64, elapsed: Duration) {
     use std::io::Write as _;
 
