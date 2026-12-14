@@ -14,15 +14,16 @@ fn must<T, E: fmt::Debug>(value: Result<T, E>) -> T {
 }
 
 fn prior(weights: Vec<i64>, bias: Vec<i64>) -> CellHeadV1 {
+    let input_width = weights.len() / 4;
     let id = must(StableId::new("cell:ridge"));
     let generation = must(Generation::new(/*value*/ 1));
     let encoder = Digest32::of_bytes(b"encoder:fixed");
     let digest = canonical_cell_head_digest_v1(
-        &id, generation, encoder, /*input_width*/ 1, /*action_width*/ 2,
+        &id, generation, encoder, input_width, /*action_width*/ 2,
         &weights, &bias, /*abstain_threshold_q24*/ Q,
     );
     must(CellHeadV1::new(
-        id, generation, encoder, digest, /*input_width*/ 1, /*action_width*/ 2,
+        id, generation, encoder, digest, input_width, /*action_width*/ 2,
         weights, bias, /*abstain_threshold_q24*/ Q,
     ))
 }
@@ -37,7 +38,7 @@ fn schema(head: &CellHeadV1, ids: &[&str]) -> HeadLearningContractV1 {
         objective_digest: head_ridge_objective_digest_v1(Q as u32),
         prior_digest: must(head_ridge_prior_digest_v1(head, &action_ids)),
         generation: head.generation(),
-        feature_width: 1,
+        feature_width: head.input_width(),
         action_ids,
     }
 }
@@ -126,6 +127,30 @@ fn quantization_has_an_outward_integer_error_bound() {
     assert_eq!(result.maximum_normal_residual_q72, 2 * (Q as u128).pow(2));
     request.maximum_per_action_error_q24 = 0;
     assert_eq!(compile_head_ridge_v1(&stats, &original, &request), Err(HeadRidgeErrorV1::NumericallyUnresolved));
+}
+
+#[test]
+fn correlated_features_and_bias_match_an_independent_constructed_solution() {
+    let original = prior(vec![0; 8], vec![0; 4]);
+    let contract = schema(&original, &["left", "right"]);
+    let rows = [
+        ([0, 0], [2 * Q, -Q]),
+        ([Q, 0], [9 * Q / 2, -9 * Q / 4]),
+        ([0, Q], [-7 * Q / 2, 7 * Q / 4]),
+    ].into_iter().enumerate().map(|(index, (features, targets))| HeadTrainingRowV1 {
+        sample_id: Digest32::of_bytes(&(index as u64).to_be_bytes()),
+        features_q24: features.to_vec(),
+        targets_q24: targets.to_vec(),
+    }).collect::<Vec<_>>();
+    let stats = must(HeadStatisticsV1::from_rows(contract, &rows));
+    let mut request = config();
+    request.maximum_delta_squared_q48 = u128::MAX;
+    let result = must(compile_head_ridge_v1(&stats, &original, &request));
+    // Direct substitution into A^T(Aw-y)+3w=0 gives w=(1,-1,1/2)
+    // for the first action and exactly minus half that vector for the second.
+    let expected = prior(vec![Q, -Q, -Q / 2, Q / 2, 0, 0, 0, 0], vec![Q / 2, -Q / 4, 0, 0]);
+    assert_eq!(result.candidate, expected);
+    assert_eq!(result.maximum_normal_residual_q72, 0);
 }
 
 #[test]
