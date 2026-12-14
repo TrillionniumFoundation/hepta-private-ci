@@ -31,6 +31,10 @@ use crate::cognitive_test_support::source;
 #[path = "cognitive_store_recovery_read_only_tests.rs"]
 mod cold_read_only;
 
+#[cfg(not(any(unix, windows)))]
+#[path = "cognitive_store_recovery_unsupported_platform_tests.rs"]
+mod unsupported_platform;
+
 #[cfg(windows)]
 #[path = "cognitive_store_recovery_windows_fixture.rs"]
 mod windows_fixture;
