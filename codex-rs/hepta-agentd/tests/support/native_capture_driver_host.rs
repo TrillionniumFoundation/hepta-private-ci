@@ -55,7 +55,16 @@ impl DriverHost {
         // that the production Observer correctly rejects. The root-owned
         // sticky system directory also keeps the Darwin socket path short.
         #[cfg(any(target_os = "linux", target_os = "macos"))]
-        let root = fixture.tempdir_in("/tmp")?;
+        let root = {
+            // An explicit short, private directory lets local tests avoid a
+            // quota on /tmp without relaxing the Observer's ancestry checks.
+            let fixture_root = std::env::var_os("HEPTA_NATIVE_CAPTURE_TEST_TMPDIR");
+            fixture.tempdir_in(
+                fixture_root
+                    .as_deref()
+                    .map_or_else(|| std::path::Path::new("/tmp"), std::path::Path::new),
+            )?
+        };
         #[cfg(not(any(target_os = "linux", target_os = "macos")))]
         let root = {
             let root = fixture.tempdir()?;
