@@ -250,7 +250,11 @@ pub fn check_cell_head_input_box_v1(
         return Err(E::FeatureWidth);
     }
     let mut rows = Vec::with_capacity(head.action_width() + 2);
-    for (row, weights) in head.weights_q24().chunks_exact(head.input_width()).enumerate() {
+    for (row, weights) in head
+        .weights_q24()
+        .chunks_exact(head.input_width())
+        .enumerate()
+    {
         let bias = i128::from(head.bias_q24()[row])
             .checked_mul(Q24)
             .ok_or(E::ArithmeticOverflow)?;
@@ -267,8 +271,12 @@ pub fn check_cell_head_input_box_v1(
             let at_upper = i128::from(weight)
                 .checked_mul(i128::from(upper))
                 .ok_or(E::ArithmeticOverflow)?;
-            minimum = minimum.checked_add(at_lower.min(at_upper)).ok_or(E::ArithmeticOverflow)?;
-            maximum = maximum.checked_add(at_lower.max(at_upper)).ok_or(E::ArithmeticOverflow)?;
+            minimum = minimum
+                .checked_add(at_lower.min(at_upper))
+                .ok_or(E::ArithmeticOverflow)?;
+            maximum = maximum
+                .checked_add(at_lower.max(at_upper))
+                .ok_or(E::ArithmeticOverflow)?;
         }
         let kind = if row < head.action_width() {
             CellHeadBoxRowKindV1::Action(row)
