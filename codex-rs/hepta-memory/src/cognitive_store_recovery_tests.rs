@@ -35,6 +35,10 @@ mod cold_read_only;
 #[path = "cognitive_store_recovery_unsupported_platform_tests.rs"]
 mod unsupported_platform;
 
+#[cfg(unix)]
+#[path = "cognitive_store_bootstrap_crash_tests.rs"]
+mod bootstrap_crash;
+
 #[cfg(windows)]
 #[path = "cognitive_store_recovery_windows_fixture.rs"]
 mod windows_fixture;
