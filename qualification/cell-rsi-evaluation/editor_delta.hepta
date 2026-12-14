@@ -1,0 +1,59 @@
+hia-asm.v1 hepta.hia.program.v8 cell_editor_comparison
+exports(paired_delta,crossed_sum,confidence_gate)
+fn paired_delta(base:i64,evolved:i64) -> (i64) effects(trap) entry(entry)
+block entry(base:i64,evolved:i64)
+  zero:i64 = const() {"value":0}
+  scale:i64 = const() {"value":1000000}
+  no:bool = const() {"value":false}
+  b_low:bool = compare.ge(base,zero)
+  e_low:bool = compare.ge(evolved,zero)
+  b_high:bool = compare.le(base,scale)
+  e_high:bool = compare.le(evolved,scale)
+  low_ok:bool = select(b_low,e_low,no)
+  high_ok:bool = select(b_high,e_high,no)
+  valid:bool = select(low_ok,high_ok,no)
+  branch valid subtract(base,evolved) invalid()
+block subtract(b:i64,e:i64)
+  delta:i64 = int.sub.checked(e,b)
+  ret(delta)
+block invalid()
+  trap user
+end
+fn crossed_sum(base_initial:i64,evolved_initial:i64,base_mature:i64,evolved_mature:i64) -> (i64) effects(trap) entry(entry)
+block entry(base_initial:i64,evolved_initial:i64,base_mature:i64,evolved_mature:i64)
+  initial_delta:i64 = call(base_initial,evolved_initial) {"function":"paired_delta"}
+  mature_delta:i64 = call(base_mature,evolved_mature) {"function":"paired_delta"}
+  total:i64 = int.add.checked(initial_delta,mature_delta)
+  ret(total)
+end
+fn confidence_gate(delta_sum:i64,pairs:i64,margin_q:i64) -> (bool) effects(trap) entry(entry)
+block entry(delta_sum:i64,pairs:i64,margin_q:i64)
+  zero:i64 = const() {"value":0}
+  one:i64 = const() {"value":1}
+  max_pairs:i64 = const() {"value":16384}
+  max_margin:i64 = const() {"value":16000000}
+  no:bool = const() {"value":false}
+  p_low:bool = compare.ge(pairs,one)
+  p_high:bool = compare.le(pairs,max_pairs)
+  m_low:bool = compare.ge(margin_q,zero)
+  m_high:bool = compare.le(margin_q,max_margin)
+  p_ok:bool = select(p_low,p_high,no)
+  m_ok:bool = select(m_low,m_high,no)
+  args_ok:bool = select(p_ok,m_ok,no)
+  branch args_ok bounds(delta_sum,pairs,margin_q) invalid()
+block bounds(total:i64,count:i64,margin:i64)
+  scale:i64 = const() {"value":1000000}
+  no_bound:bool = const() {"value":false}
+  upper:i64 = int.mul.checked(count,scale)
+  lower:i64 = int.neg.checked(upper)
+  d_low:bool = compare.ge(total,lower)
+  d_high:bool = compare.le(total,upper)
+  delta_ok:bool = select(d_low,d_high,no_bound)
+  branch delta_ok decide(total,count,margin) invalid()
+block decide(admitted_sum:i64,admitted_count:i64,admitted_margin:i64)
+  threshold:i64 = int.mul.checked(admitted_count,admitted_margin)
+  passed:bool = compare.gt(admitted_sum,threshold)
+  ret(passed)
+block invalid()
+  trap user
+end
