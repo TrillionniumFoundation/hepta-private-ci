@@ -1,0 +1,4332 @@
+{
+  "schema": "hepta.wsp.transport-replay-interned.v1",
+  "original_sha256": "0f82f90ca2533809f810da120a080d8f66fa7dcadcd38ca3397c4ed0cbe8127b",
+  "original_bytes": 1878405,
+  "reconstruction": "replace each evaluations[phase] reference with tables[table_sha256]; json.dumps(indent=2, allow_nan=False) plus newline",
+  "report": {
+    "B_law_fit_only": true,
+    "C_F_is_reused_history": true,
+    "complete": true,
+    "existing_31_plus_2_menu_modified": false,
+    "fixed_controls": 2,
+    "fixed_operators": 14,
+    "implementation_sha256": "37b1a2568180f4fdb4c0b7d387b4415c696405e690d9bd21ee5c496b174658ba",
+    "new_selection_performed": false,
+    "objectives": 2,
+    "panel_sha256": "2e40aa4c76424b1ba1baa18b4d71ad84e18413f6e3f97a6d6c5b3d27ac06aab5",
+    "private_outputs_sha256": "3a9e2eae6f61f978a87c2f20a981068e447278961fddcc800cbb71fe805ec809",
+    "probabilities_sha256": "5bac8152b33aa2aba46cf12905fe67511db75e6beab69aebbf148467d88c77ad",
+    "production_eligible": false,
+    "results": [
+      {
+        "F_counterfactual": {
+          "groups": 242,
+          "known": 772,
+          "known_residual_sum": -434.4201219838345,
+          "residual_high_sum": 90.35405272543527,
+          "residual_low_sum": -1299.7396972745648,
+          "selection_used": false,
+          "total": 964
+        },
+        "actual_partition": "direct supplied q marker arithmetic, B median; no conversion required in deployed operator",
+        "compiled_weights_sha256": "c8731fa4f55041230d7e9c11f06b0cd728478d98186b85fdab9df0e92057cc3d",
+        "evaluations": {
+          "B": {
+            "table_sha256": "05a285f949a917d109b7be496355ab229dc0b08316c31a55ce8b3f77455e3800"
+          },
+          "C": {
+            "table_sha256": "2e7c79512a4b96f60e00f90ba7dbfdcb86aad9b60724f79259087743f37e2c6e"
+          },
+          "F": {
+            "table_sha256": "e7ca99ac56caa493eabcb9eab62fc5c7a3204b8f43af0f804f8c3b9963d0e650"
+          },
+          "F_later": {
+            "table_sha256": "14a6a7c7c4f8694f14887ab80186327185e989f9d893b52633b78acf1989b8e0"
+          }
+        },
+        "law_sha256": "c728bf54262611a6e98ddeb955a08d6039987717d64e917a2eb7291726aa56cd",
+        "log_softmax_partition_differences": 0,
+        "model": "B_Jeffreys05_prior",
+        "objective": "preclipped_cash_instant",
+        "partition": {
+          "direction_threshold_B": -0.16707616707616724,
+          "fit_split": "B",
+          "kind": "probability_operator",
+          "missing_cell": 4,
+          "objective": "preclipped_cash_instant",
+          "spread_threshold_B": 0.2679348954331567
+        },
+        "probability_log_softmax_max_abs": 1.1102230246251565e-16
+      },
+      {
+        "F_counterfactual": {
+          "groups": 242,
+          "known": 772,
+          "known_residual_sum": -439.8280200454057,
+          "residual_high_sum": 82.91313961974154,
+          "residual_low_sum": -1307.1806103802578,
+          "selection_used": false,
+          "total": 964
+        },
+        "actual_partition": "direct supplied q marker arithmetic, B median; no conversion required in deployed operator",
+        "compiled_weights_sha256": "625a7891553467bd54d0f78426ab498ab8b5b4beac6a8da1ad801b5d98c457f9",
+        "evaluations": {
+          "B": {
+            "table_sha256": "b5fcbc4af8d65a0781d5d55a19b7d6c3df26a5fc76fdadf9e17aaa1bc25c23a1"
+          },
+          "C": {
+            "table_sha256": "cf68555e1fb8391385687d1f73c330343025df5171d13bb7f7bcef4144966fb0"
+          },
+          "F": {
+            "table_sha256": "73d5c788b3b65e798f88264b948bcd0cad2c4680fa4db60fc58b4234238f3549"
+          },
+          "F_later": {
+            "table_sha256": "f21267de7bea031a89dc9c5e58be61fbdc0ddda368ce6a348bb79629ce56164f"
+          }
+        },
+        "law_sha256": "c728bf54262611a6e98ddeb955a08d6039987717d64e917a2eb7291726aa56cd",
+        "log_softmax_partition_differences": 0,
+        "model": "B_Jeffreys05_prior",
+        "objective": "raw_cash_before_outer_clip",
+        "partition": {
+          "direction_threshold_B": -0.16707616707616724,
+          "fit_split": "B",
+          "kind": "probability_operator",
+          "missing_cell": 4,
+          "objective": "raw_cash_before_outer_clip",
+          "spread_threshold_B": 0.2679348954331567
+        },
+        "probability_log_softmax_max_abs": 1.1102230246251565e-16
+      },
+      {
+        "F_counterfactual": {
+          "groups": 242,
+          "known": 772,
+          "known_residual_sum": -434.4201219838345,
+          "residual_high_sum": 90.35405272543527,
+          "residual_low_sum": -1299.7396972745648,
+          "selection_used": false,
+          "total": 964
+        },
+        "actual_partition": "direct supplied q marker arithmetic, B median; no conversion required in deployed operator",
+        "compiled_weights_sha256": "c8731fa4f55041230d7e9c11f06b0cd728478d98186b85fdab9df0e92057cc3d",
+        "evaluations": {
+          "B": {
+            "table_sha256": "05a285f949a917d109b7be496355ab229dc0b08316c31a55ce8b3f77455e3800"
+          },
+          "C": {
+            "table_sha256": "2e7c79512a4b96f60e00f90ba7dbfdcb86aad9b60724f79259087743f37e2c6e"
+          },
+          "F": {
+            "table_sha256": "e7ca99ac56caa493eabcb9eab62fc5c7a3204b8f43af0f804f8c3b9963d0e650"
+          },
+          "F_later": {
+            "table_sha256": "14a6a7c7c4f8694f14887ab80186327185e989f9d893b52633b78acf1989b8e0"
+          }
+        },
+        "law_sha256": "c728bf54262611a6e98ddeb955a08d6039987717d64e917a2eb7291726aa56cd",
+        "log_softmax_partition_differences": 0,
+        "model": "B_Laplace1_prior",
+        "objective": "preclipped_cash_instant",
+        "partition": {
+          "direction_threshold_B": -0.1642512077294686,
+          "fit_split": "B",
+          "kind": "probability_operator",
+          "missing_cell": 4,
+          "objective": "preclipped_cash_instant",
+          "spread_threshold_B": 0.2679348954331567
+        },
+        "probability_log_softmax_max_abs": 5.551115123125783e-17
+      },
+      {
+        "F_counterfactual": {
+          "groups": 242,
+          "known": 772,
+          "known_residual_sum": -439.8280200454057,
+          "residual_high_sum": 82.91313961974154,
+          "residual_low_sum": -1307.1806103802578,
+          "selection_used": false,
+          "total": 964
+        },
+        "actual_partition": "direct supplied q marker arithmetic, B median; no conversion required in deployed operator",
+        "compiled_weights_sha256": "625a7891553467bd54d0f78426ab498ab8b5b4beac6a8da1ad801b5d98c457f9",
+        "evaluations": {
+          "B": {
+            "table_sha256": "b5fcbc4af8d65a0781d5d55a19b7d6c3df26a5fc76fdadf9e17aaa1bc25c23a1"
+          },
+          "C": {
+            "table_sha256": "cf68555e1fb8391385687d1f73c330343025df5171d13bb7f7bcef4144966fb0"
+          },
+          "F": {
+            "table_sha256": "73d5c788b3b65e798f88264b948bcd0cad2c4680fa4db60fc58b4234238f3549"
+          },
+          "F_later": {
+            "table_sha256": "f21267de7bea031a89dc9c5e58be61fbdc0ddda368ce6a348bb79629ce56164f"
+          }
+        },
+        "law_sha256": "c728bf54262611a6e98ddeb955a08d6039987717d64e917a2eb7291726aa56cd",
+        "log_softmax_partition_differences": 0,
+        "model": "B_Laplace1_prior",
+        "objective": "raw_cash_before_outer_clip",
+        "partition": {
+          "direction_threshold_B": -0.1642512077294686,
+          "fit_split": "B",
+          "kind": "probability_operator",
+          "missing_cell": 4,
+          "objective": "raw_cash_before_outer_clip",
+          "spread_threshold_B": 0.2679348954331567
+        },
+        "probability_log_softmax_max_abs": 5.551115123125783e-17
+      },
+      {
+        "F_counterfactual": {
+          "groups": 400,
+          "known": 772,
+          "known_residual_sum": -439.03882584656543,
+          "residual_high_sum": 90.62646910055096,
+          "residual_low_sum": -1299.4672808994485,
+          "selection_used": false,
+          "total": 964
+        },
+        "actual_partition": "direct supplied q marker arithmetic, B median; no conversion required in deployed operator",
+        "compiled_weights_sha256": "a22c764c9da4005ad66e4e4e37a583bc63b52632c1dfc1690cb6dbeeed61b0b1",
+        "evaluations": {
+          "B": {
+            "table_sha256": "05a285f949a917d109b7be496355ab229dc0b08316c31a55ce8b3f77455e3800"
+          },
+          "C": {
+            "table_sha256": "2e7c79512a4b96f60e00f90ba7dbfdcb86aad9b60724f79259087743f37e2c6e"
+          },
+          "F": {
+            "table_sha256": "e7ca99ac56caa493eabcb9eab62fc5c7a3204b8f43af0f804f8c3b9963d0e650"
+          },
+          "F_later": {
+            "table_sha256": "14a6a7c7c4f8694f14887ab80186327185e989f9d893b52633b78acf1989b8e0"
+          }
+        },
+        "law_sha256": "6dd264d3d961da4ab621d22ec01d0de571e70307ff4afa3034bbccada63ccf9c",
+        "log_softmax_partition_differences": 0,
+        "model": "CE_r128_raw",
+        "objective": "preclipped_cash_instant",
+        "partition": {
+          "direction_threshold_B": 0.47192320004140287,
+          "fit_split": "B",
+          "kind": "probability_operator",
+          "missing_cell": 4,
+          "objective": "preclipped_cash_instant",
+          "spread_threshold_B": 0.2679348954331567
+        },
+        "probability_log_softmax_max_abs": 1.1102230246251565e-16
+      },
+      {
+        "F_counterfactual": {
+          "groups": 400,
+          "known": 772,
+          "known_residual_sum": -443.85897213800433,
+          "residual_high_sum": 83.6175645950862,
+          "residual_low_sum": -1306.476185404915,
+          "selection_used": false,
+          "total": 964
+        },
+        "actual_partition": "direct supplied q marker arithmetic, B median; no conversion required in deployed operator",
+        "compiled_weights_sha256": "d9b4ce1c1d96459f66b87afa79c47de9ef4502ad05ff67b4ca9749ea334352c8",
+        "evaluations": {
+          "B": {
+            "table_sha256": "b5fcbc4af8d65a0781d5d55a19b7d6c3df26a5fc76fdadf9e17aaa1bc25c23a1"
+          },
+          "C": {
+            "table_sha256": "cf68555e1fb8391385687d1f73c330343025df5171d13bb7f7bcef4144966fb0"
+          },
+          "F": {
+            "table_sha256": "73d5c788b3b65e798f88264b948bcd0cad2c4680fa4db60fc58b4234238f3549"
+          },
+          "F_later": {
+            "table_sha256": "f21267de7bea031a89dc9c5e58be61fbdc0ddda368ce6a348bb79629ce56164f"
+          }
+        },
+        "law_sha256": "6dd264d3d961da4ab621d22ec01d0de571e70307ff4afa3034bbccada63ccf9c",
+        "log_softmax_partition_differences": 0,
+        "model": "CE_r128_raw",
+        "objective": "raw_cash_before_outer_clip",
+        "partition": {
+          "direction_threshold_B": 0.47192320004140287,
+          "fit_split": "B",
+          "kind": "probability_operator",
+          "missing_cell": 4,
+          "objective": "raw_cash_before_outer_clip",
+          "spread_threshold_B": 0.2679348954331567
+        },
+        "probability_log_softmax_max_abs": 1.1102230246251565e-16
+      },
+      {
+        "F_counterfactual": {
+          "groups": 400,
+          "known": 772,
+          "known_residual_sum": -439.03882584656543,
+          "residual_high_sum": 90.62646910055096,
+          "residual_low_sum": -1299.4672808994485,
+          "selection_used": false,
+          "total": 964
+        },
+        "actual_partition": "direct supplied q marker arithmetic, B median; no conversion required in deployed operator",
+        "compiled_weights_sha256": "a22c764c9da4005ad66e4e4e37a583bc63b52632c1dfc1690cb6dbeeed61b0b1",
+        "evaluations": {
+          "B": {
+            "table_sha256": "05a285f949a917d109b7be496355ab229dc0b08316c31a55ce8b3f77455e3800"
+          },
+          "C": {
+            "table_sha256": "2e7c79512a4b96f60e00f90ba7dbfdcb86aad9b60724f79259087743f37e2c6e"
+          },
+          "F": {
+            "table_sha256": "e7ca99ac56caa493eabcb9eab62fc5c7a3204b8f43af0f804f8c3b9963d0e650"
+          },
+          "F_later": {
+            "table_sha256": "14a6a7c7c4f8694f14887ab80186327185e989f9d893b52633b78acf1989b8e0"
+          }
+        },
+        "law_sha256": "6dd264d3d961da4ab621d22ec01d0de571e70307ff4afa3034bbccada63ccf9c",
+        "log_softmax_partition_differences": 0,
+        "model": "CE_r128_scalar",
+        "objective": "preclipped_cash_instant",
+        "partition": {
+          "direction_threshold_B": -0.16141896157507285,
+          "fit_split": "B",
+          "kind": "probability_operator",
+          "missing_cell": 4,
+          "objective": "preclipped_cash_instant",
+          "spread_threshold_B": 0.2679348954331567
+        },
+        "probability_log_softmax_max_abs": 1.6653345369377348e-16
+      },
+      {
+        "F_counterfactual": {
+          "groups": 400,
+          "known": 772,
+          "known_residual_sum": -443.85897213800433,
+          "residual_high_sum": 83.6175645950862,
+          "residual_low_sum": -1306.476185404915,
+          "selection_used": false,
+          "total": 964
+        },
+        "actual_partition": "direct supplied q marker arithmetic, B median; no conversion required in deployed operator",
+        "compiled_weights_sha256": "d9b4ce1c1d96459f66b87afa79c47de9ef4502ad05ff67b4ca9749ea334352c8",
+        "evaluations": {
+          "B": {
+            "table_sha256": "b5fcbc4af8d65a0781d5d55a19b7d6c3df26a5fc76fdadf9e17aaa1bc25c23a1"
+          },
+          "C": {
+            "table_sha256": "cf68555e1fb8391385687d1f73c330343025df5171d13bb7f7bcef4144966fb0"
+          },
+          "F": {
+            "table_sha256": "73d5c788b3b65e798f88264b948bcd0cad2c4680fa4db60fc58b4234238f3549"
+          },
+          "F_later": {
+            "table_sha256": "f21267de7bea031a89dc9c5e58be61fbdc0ddda368ce6a348bb79629ce56164f"
+          }
+        },
+        "law_sha256": "6dd264d3d961da4ab621d22ec01d0de571e70307ff4afa3034bbccada63ccf9c",
+        "log_softmax_partition_differences": 0,
+        "model": "CE_r128_scalar",
+        "objective": "raw_cash_before_outer_clip",
+        "partition": {
+          "direction_threshold_B": -0.16141896157507285,
+          "fit_split": "B",
+          "kind": "probability_operator",
+          "missing_cell": 4,
+          "objective": "raw_cash_before_outer_clip",
+          "spread_threshold_B": 0.2679348954331567
+        },
+        "probability_log_softmax_max_abs": 1.6653345369377348e-16
+      },
+      {
+        "F_counterfactual": {
+          "groups": 398,
+          "known": 772,
+          "known_residual_sum": -419.7639620725805,
+          "residual_high_sum": 114.22220896713056,
+          "residual_low_sum": -1275.87154103287,
+          "selection_used": false,
+          "total": 964
+        },
+        "actual_partition": "direct supplied q marker arithmetic, B median; no conversion required in deployed operator",
+        "compiled_weights_sha256": "01f5f2068709a40ed938b2c3f17434c215ca3fe0f395be66182b52f33fd5b65d",
+        "evaluations": {
+          "B": {
+            "table_sha256": "05a285f949a917d109b7be496355ab229dc0b08316c31a55ce8b3f77455e3800"
+          },
+          "C": {
+            "table_sha256": "2e7c79512a4b96f60e00f90ba7dbfdcb86aad9b60724f79259087743f37e2c6e"
+          },
+          "F": {
+            "table_sha256": "e7ca99ac56caa493eabcb9eab62fc5c7a3204b8f43af0f804f8c3b9963d0e650"
+          },
+          "F_later": {
+            "table_sha256": "14a6a7c7c4f8694f14887ab80186327185e989f9d893b52633b78acf1989b8e0"
+          }
+        },
+        "law_sha256": "133818c8c377f539bfac6a10a4b72cc183e60af1bdafdea177bb0a6c1084f4b6",
+        "log_softmax_partition_differences": 0,
+        "model": "CE_r128_transport",
+        "objective": "preclipped_cash_instant",
+        "partition": {
+          "direction_threshold_B": -0.16344587930498772,
+          "fit_split": "B",
+          "kind": "probability_operator",
+          "missing_cell": 4,
+          "objective": "preclipped_cash_instant",
+          "spread_threshold_B": 0.2679348954331567
+        },
+        "probability_log_softmax_max_abs": 1.6653345369377348e-16
+      },
+      {
+        "F_counterfactual": {
+          "groups": 398,
+          "known": 772,
+          "known_residual_sum": -426.49735222813746,
+          "residual_high_sum": 104.98518160328487,
+          "residual_low_sum": -1285.1085683967162,
+          "selection_used": false,
+          "total": 964
+        },
+        "actual_partition": "direct supplied q marker arithmetic, B median; no conversion required in deployed operator",
+        "compiled_weights_sha256": "0838d8f9dbb9579125d5512fce943f6c346ba403882f939fd6795f1d530b56ad",
+        "evaluations": {
+          "B": {
+            "table_sha256": "b5fcbc4af8d65a0781d5d55a19b7d6c3df26a5fc76fdadf9e17aaa1bc25c23a1"
+          },
+          "C": {
+            "table_sha256": "cf68555e1fb8391385687d1f73c330343025df5171d13bb7f7bcef4144966fb0"
+          },
+          "F": {
+            "table_sha256": "73d5c788b3b65e798f88264b948bcd0cad2c4680fa4db60fc58b4234238f3549"
+          },
+          "F_later": {
+            "table_sha256": "f21267de7bea031a89dc9c5e58be61fbdc0ddda368ce6a348bb79629ce56164f"
+          }
+        },
+        "law_sha256": "133818c8c377f539bfac6a10a4b72cc183e60af1bdafdea177bb0a6c1084f4b6",
+        "log_softmax_partition_differences": 0,
+        "model": "CE_r128_transport",
+        "objective": "raw_cash_before_outer_clip",
+        "partition": {
+          "direction_threshold_B": -0.16344587930498772,
+          "fit_split": "B",
+          "kind": "probability_operator",
+          "missing_cell": 4,
+          "objective": "raw_cash_before_outer_clip",
+          "spread_threshold_B": 0.2679348954331567
+        },
+        "probability_log_softmax_max_abs": 1.6653345369377348e-16
+      },
+      {
+        "F_counterfactual": {
+          "groups": 374,
+          "known": 772,
+          "known_residual_sum": -474.6528385229409,
+          "residual_high_sum": 40.385100891723404,
+          "residual_low_sum": -1349.7086491082773,
+          "selection_used": false,
+          "total": 964
+        },
+        "actual_partition": "direct supplied q marker arithmetic, B median; no conversion required in deployed operator",
+        "compiled_weights_sha256": "b2c49fb9ba336b25589543a00391463b67aea050e148e4d1e6926c0f09b27788",
+        "evaluations": {
+          "B": {
+            "table_sha256": "05a285f949a917d109b7be496355ab229dc0b08316c31a55ce8b3f77455e3800"
+          },
+          "C": {
+            "table_sha256": "2e7c79512a4b96f60e00f90ba7dbfdcb86aad9b60724f79259087743f37e2c6e"
+          },
+          "F": {
+            "table_sha256": "e7ca99ac56caa493eabcb9eab62fc5c7a3204b8f43af0f804f8c3b9963d0e650"
+          },
+          "F_later": {
+            "table_sha256": "14a6a7c7c4f8694f14887ab80186327185e989f9d893b52633b78acf1989b8e0"
+          }
+        },
+        "law_sha256": "49edbafa77025c3e337f2162805867b74c0176dbaa2f50b5cc5c4f4eb7ce3f81",
+        "log_softmax_partition_differences": 0,
+        "model": "direct_m4_r128_raw",
+        "objective": "preclipped_cash_instant",
+        "partition": {
+          "direction_threshold_B": -0.002007413646819556,
+          "fit_split": "B",
+          "kind": "probability_operator",
+          "missing_cell": 4,
+          "objective": "preclipped_cash_instant",
+          "spread_threshold_B": 0.2679348954331567
+        },
+        "probability_log_softmax_max_abs": 1.1102230246251565e-16
+      },
+      {
+        "F_counterfactual": {
+          "groups": 374,
+          "known": 772,
+          "known_residual_sum": -479.7288714894365,
+          "residual_high_sum": 33.092927213135255,
+          "residual_low_sum": -1357.0008227868648,
+          "selection_used": false,
+          "total": 964
+        },
+        "actual_partition": "direct supplied q marker arithmetic, B median; no conversion required in deployed operator",
+        "compiled_weights_sha256": "14eefd73b3c31f4b0d30f1e18129eafa056c142310c332339f831340a1ef8666",
+        "evaluations": {
+          "B": {
+            "table_sha256": "b5fcbc4af8d65a0781d5d55a19b7d6c3df26a5fc76fdadf9e17aaa1bc25c23a1"
+          },
+          "C": {
+            "table_sha256": "cf68555e1fb8391385687d1f73c330343025df5171d13bb7f7bcef4144966fb0"
+          },
+          "F": {
+            "table_sha256": "73d5c788b3b65e798f88264b948bcd0cad2c4680fa4db60fc58b4234238f3549"
+          },
+          "F_later": {
+            "table_sha256": "f21267de7bea031a89dc9c5e58be61fbdc0ddda368ce6a348bb79629ce56164f"
+          }
+        },
+        "law_sha256": "49edbafa77025c3e337f2162805867b74c0176dbaa2f50b5cc5c4f4eb7ce3f81",
+        "log_softmax_partition_differences": 0,
+        "model": "direct_m4_r128_raw",
+        "objective": "raw_cash_before_outer_clip",
+        "partition": {
+          "direction_threshold_B": -0.002007413646819556,
+          "fit_split": "B",
+          "kind": "probability_operator",
+          "missing_cell": 4,
+          "objective": "raw_cash_before_outer_clip",
+          "spread_threshold_B": 0.2679348954331567
+        },
+        "probability_log_softmax_max_abs": 1.1102230246251565e-16
+      },
+      {
+        "F_counterfactual": {
+          "groups": 374,
+          "known": 772,
+          "known_residual_sum": -474.6528385229409,
+          "residual_high_sum": 40.385100891723404,
+          "residual_low_sum": -1349.7086491082773,
+          "selection_used": false,
+          "total": 964
+        },
+        "actual_partition": "direct supplied q marker arithmetic, B median; no conversion required in deployed operator",
+        "compiled_weights_sha256": "b2c49fb9ba336b25589543a00391463b67aea050e148e4d1e6926c0f09b27788",
+        "evaluations": {
+          "B": {
+            "table_sha256": "05a285f949a917d109b7be496355ab229dc0b08316c31a55ce8b3f77455e3800"
+          },
+          "C": {
+            "table_sha256": "2e7c79512a4b96f60e00f90ba7dbfdcb86aad9b60724f79259087743f37e2c6e"
+          },
+          "F": {
+            "table_sha256": "e7ca99ac56caa493eabcb9eab62fc5c7a3204b8f43af0f804f8c3b9963d0e650"
+          },
+          "F_later": {
+            "table_sha256": "14a6a7c7c4f8694f14887ab80186327185e989f9d893b52633b78acf1989b8e0"
+          }
+        },
+        "law_sha256": "49edbafa77025c3e337f2162805867b74c0176dbaa2f50b5cc5c4f4eb7ce3f81",
+        "log_softmax_partition_differences": 0,
+        "model": "direct_m4_r128_scalar",
+        "objective": "preclipped_cash_instant",
+        "partition": {
+          "direction_threshold_B": -0.16468442435909442,
+          "fit_split": "B",
+          "kind": "probability_operator",
+          "missing_cell": 4,
+          "objective": "preclipped_cash_instant",
+          "spread_threshold_B": 0.2679348954331567
+        },
+        "probability_log_softmax_max_abs": 1.1102230246251565e-16
+      },
+      {
+        "F_counterfactual": {
+          "groups": 374,
+          "known": 772,
+          "known_residual_sum": -479.7288714894365,
+          "residual_high_sum": 33.092927213135255,
+          "residual_low_sum": -1357.0008227868648,
+          "selection_used": false,
+          "total": 964
+        },
+        "actual_partition": "direct supplied q marker arithmetic, B median; no conversion required in deployed operator",
+        "compiled_weights_sha256": "14eefd73b3c31f4b0d30f1e18129eafa056c142310c332339f831340a1ef8666",
+        "evaluations": {
+          "B": {
+            "table_sha256": "b5fcbc4af8d65a0781d5d55a19b7d6c3df26a5fc76fdadf9e17aaa1bc25c23a1"
+          },
+          "C": {
+            "table_sha256": "cf68555e1fb8391385687d1f73c330343025df5171d13bb7f7bcef4144966fb0"
+          },
+          "F": {
+            "table_sha256": "73d5c788b3b65e798f88264b948bcd0cad2c4680fa4db60fc58b4234238f3549"
+          },
+          "F_later": {
+            "table_sha256": "f21267de7bea031a89dc9c5e58be61fbdc0ddda368ce6a348bb79629ce56164f"
+          }
+        },
+        "law_sha256": "49edbafa77025c3e337f2162805867b74c0176dbaa2f50b5cc5c4f4eb7ce3f81",
+        "log_softmax_partition_differences": 0,
+        "model": "direct_m4_r128_scalar",
+        "objective": "raw_cash_before_outer_clip",
+        "partition": {
+          "direction_threshold_B": -0.16468442435909442,
+          "fit_split": "B",
+          "kind": "probability_operator",
+          "missing_cell": 4,
+          "objective": "raw_cash_before_outer_clip",
+          "spread_threshold_B": 0.2679348954331567
+        },
+        "probability_log_softmax_max_abs": 1.1102230246251565e-16
+      },
+      {
+        "F_counterfactual": {
+          "groups": 412,
+          "known": 772,
+          "known_residual_sum": -431.8045998082415,
+          "residual_high_sum": 102.1821645878354,
+          "residual_low_sum": -1287.9115854121658,
+          "selection_used": false,
+          "total": 964
+        },
+        "actual_partition": "direct supplied q marker arithmetic, B median; no conversion required in deployed operator",
+        "compiled_weights_sha256": "12261787fddad3cc33d7d2ea37b1270f3d8a0321ab0e12bb62aff13138c1eb68",
+        "evaluations": {
+          "B": {
+            "table_sha256": "05a285f949a917d109b7be496355ab229dc0b08316c31a55ce8b3f77455e3800"
+          },
+          "C": {
+            "table_sha256": "2e7c79512a4b96f60e00f90ba7dbfdcb86aad9b60724f79259087743f37e2c6e"
+          },
+          "F": {
+            "table_sha256": "e7ca99ac56caa493eabcb9eab62fc5c7a3204b8f43af0f804f8c3b9963d0e650"
+          },
+          "F_later": {
+            "table_sha256": "14a6a7c7c4f8694f14887ab80186327185e989f9d893b52633b78acf1989b8e0"
+          }
+        },
+        "law_sha256": "395c92b0d22e7250c46a84da3ef6586069c4933713cc48d13b8cf1e1b817f375",
+        "log_softmax_partition_differences": 0,
+        "model": "direct_m4_r128_transport",
+        "objective": "preclipped_cash_instant",
+        "partition": {
+          "direction_threshold_B": -0.16360562418837926,
+          "fit_split": "B",
+          "kind": "probability_operator",
+          "missing_cell": 4,
+          "objective": "preclipped_cash_instant",
+          "spread_threshold_B": 0.2679348954331567
+        },
+        "probability_log_softmax_max_abs": 1.1102230246251565e-16
+      },
+      {
+        "F_counterfactual": {
+          "groups": 412,
+          "known": 772,
+          "known_residual_sum": -438.4283400609573,
+          "residual_high_sum": 93.07525262979037,
+          "residual_low_sum": -1297.0184973702094,
+          "selection_used": false,
+          "total": 964
+        },
+        "actual_partition": "direct supplied q marker arithmetic, B median; no conversion required in deployed operator",
+        "compiled_weights_sha256": "389f6de4db3247aa26fd14be78ea8662104c259ffc9044fb77c2975034a65b51",
+        "evaluations": {
+          "B": {
+            "table_sha256": "b5fcbc4af8d65a0781d5d55a19b7d6c3df26a5fc76fdadf9e17aaa1bc25c23a1"
+          },
+          "C": {
+            "table_sha256": "cf68555e1fb8391385687d1f73c330343025df5171d13bb7f7bcef4144966fb0"
+          },
+          "F": {
+            "table_sha256": "73d5c788b3b65e798f88264b948bcd0cad2c4680fa4db60fc58b4234238f3549"
+          },
+          "F_later": {
+            "table_sha256": "f21267de7bea031a89dc9c5e58be61fbdc0ddda368ce6a348bb79629ce56164f"
+          }
+        },
+        "law_sha256": "395c92b0d22e7250c46a84da3ef6586069c4933713cc48d13b8cf1e1b817f375",
+        "log_softmax_partition_differences": 0,
+        "model": "direct_m4_r128_transport",
+        "objective": "raw_cash_before_outer_clip",
+        "partition": {
+          "direction_threshold_B": -0.16360562418837926,
+          "fit_split": "B",
+          "kind": "probability_operator",
+          "missing_cell": 4,
+          "objective": "raw_cash_before_outer_clip",
+          "spread_threshold_B": 0.2679348954331567
+        },
+        "probability_log_softmax_max_abs": 1.1102230246251565e-16
+      },
+      {
+        "F_counterfactual": {
+          "groups": 402,
+          "known": 772,
+          "known_residual_sum": -421.0233534652604,
+          "residual_high_sum": 114.07665010973592,
+          "residual_low_sum": -1276.017099890264,
+          "selection_used": false,
+          "total": 964
+        },
+        "actual_partition": "direct supplied q marker arithmetic, B median; no conversion required in deployed operator",
+        "compiled_weights_sha256": "d096d73fe68189e41ee87cc3ac0cbbd9acf393a3b26203dcd326bdeda03c7446",
+        "evaluations": {
+          "B": {
+            "table_sha256": "05a285f949a917d109b7be496355ab229dc0b08316c31a55ce8b3f77455e3800"
+          },
+          "C": {
+            "table_sha256": "2e7c79512a4b96f60e00f90ba7dbfdcb86aad9b60724f79259087743f37e2c6e"
+          },
+          "F": {
+            "table_sha256": "e7ca99ac56caa493eabcb9eab62fc5c7a3204b8f43af0f804f8c3b9963d0e650"
+          },
+          "F_later": {
+            "table_sha256": "14a6a7c7c4f8694f14887ab80186327185e989f9d893b52633b78acf1989b8e0"
+          }
+        },
+        "law_sha256": "677fc4fedcbfc91aeb007fa9ad29141382ead0b1c82cfbe9813e2702b3c7868f",
+        "log_softmax_partition_differences": 0,
+        "model": "fullprice_raw",
+        "objective": "preclipped_cash_instant",
+        "partition": {
+          "direction_threshold_B": -0.37965434323995984,
+          "fit_split": "B",
+          "kind": "probability_operator",
+          "missing_cell": 4,
+          "objective": "preclipped_cash_instant",
+          "spread_threshold_B": 0.2679348954331567
+        },
+        "probability_log_softmax_max_abs": 1.6653345369377348e-16
+      },
+      {
+        "F_counterfactual": {
+          "groups": 402,
+          "known": 772,
+          "known_residual_sum": -426.5020614296145,
+          "residual_high_sum": 106.47654681535847,
+          "residual_low_sum": -1283.6172031846415,
+          "selection_used": false,
+          "total": 964
+        },
+        "actual_partition": "direct supplied q marker arithmetic, B median; no conversion required in deployed operator",
+        "compiled_weights_sha256": "052ccd14cf5993ac7050a42678f7d0996cd39f76c10233d12de208c94012f7ed",
+        "evaluations": {
+          "B": {
+            "table_sha256": "b5fcbc4af8d65a0781d5d55a19b7d6c3df26a5fc76fdadf9e17aaa1bc25c23a1"
+          },
+          "C": {
+            "table_sha256": "cf68555e1fb8391385687d1f73c330343025df5171d13bb7f7bcef4144966fb0"
+          },
+          "F": {
+            "table_sha256": "73d5c788b3b65e798f88264b948bcd0cad2c4680fa4db60fc58b4234238f3549"
+          },
+          "F_later": {
+            "table_sha256": "f21267de7bea031a89dc9c5e58be61fbdc0ddda368ce6a348bb79629ce56164f"
+          }
+        },
+        "law_sha256": "677fc4fedcbfc91aeb007fa9ad29141382ead0b1c82cfbe9813e2702b3c7868f",
+        "log_softmax_partition_differences": 0,
+        "model": "fullprice_raw",
+        "objective": "raw_cash_before_outer_clip",
+        "partition": {
+          "direction_threshold_B": -0.37965434323995984,
+          "fit_split": "B",
+          "kind": "probability_operator",
+          "missing_cell": 4,
+          "objective": "raw_cash_before_outer_clip",
+          "spread_threshold_B": 0.2679348954331567
+        },
+        "probability_log_softmax_max_abs": 1.6653345369377348e-16
+      },
+      {
+        "F_counterfactual": {
+          "groups": 402,
+          "known": 772,
+          "known_residual_sum": -421.0233534652604,
+          "residual_high_sum": 114.07665010973592,
+          "residual_low_sum": -1276.017099890264,
+          "selection_used": false,
+          "total": 964
+        },
+        "actual_partition": "direct supplied q marker arithmetic, B median; no conversion required in deployed operator",
+        "compiled_weights_sha256": "d096d73fe68189e41ee87cc3ac0cbbd9acf393a3b26203dcd326bdeda03c7446",
+        "evaluations": {
+          "B": {
+            "table_sha256": "05a285f949a917d109b7be496355ab229dc0b08316c31a55ce8b3f77455e3800"
+          },
+          "C": {
+            "table_sha256": "2e7c79512a4b96f60e00f90ba7dbfdcb86aad9b60724f79259087743f37e2c6e"
+          },
+          "F": {
+            "table_sha256": "e7ca99ac56caa493eabcb9eab62fc5c7a3204b8f43af0f804f8c3b9963d0e650"
+          },
+          "F_later": {
+            "table_sha256": "14a6a7c7c4f8694f14887ab80186327185e989f9d893b52633b78acf1989b8e0"
+          }
+        },
+        "law_sha256": "677fc4fedcbfc91aeb007fa9ad29141382ead0b1c82cfbe9813e2702b3c7868f",
+        "log_softmax_partition_differences": 0,
+        "model": "fullprice_scalar",
+        "objective": "preclipped_cash_instant",
+        "partition": {
+          "direction_threshold_B": -0.15852828631839055,
+          "fit_split": "B",
+          "kind": "probability_operator",
+          "missing_cell": 4,
+          "objective": "preclipped_cash_instant",
+          "spread_threshold_B": 0.2679348954331567
+        },
+        "probability_log_softmax_max_abs": 1.6653345369377348e-16
+      },
+      {
+        "F_counterfactual": {
+          "groups": 402,
+          "known": 772,
+          "known_residual_sum": -426.5020614296145,
+          "residual_high_sum": 106.47654681535847,
+          "residual_low_sum": -1283.6172031846415,
+          "selection_used": false,
+          "total": 964
+        },
+        "actual_partition": "direct supplied q marker arithmetic, B median; no conversion required in deployed operator",
+        "compiled_weights_sha256": "052ccd14cf5993ac7050a42678f7d0996cd39f76c10233d12de208c94012f7ed",
+        "evaluations": {
+          "B": {
+            "table_sha256": "b5fcbc4af8d65a0781d5d55a19b7d6c3df26a5fc76fdadf9e17aaa1bc25c23a1"
+          },
+          "C": {
+            "table_sha256": "cf68555e1fb8391385687d1f73c330343025df5171d13bb7f7bcef4144966fb0"
+          },
+          "F": {
+            "table_sha256": "73d5c788b3b65e798f88264b948bcd0cad2c4680fa4db60fc58b4234238f3549"
+          },
+          "F_later": {
+            "table_sha256": "f21267de7bea031a89dc9c5e58be61fbdc0ddda368ce6a348bb79629ce56164f"
+          }
+        },
+        "law_sha256": "677fc4fedcbfc91aeb007fa9ad29141382ead0b1c82cfbe9813e2702b3c7868f",
+        "log_softmax_partition_differences": 0,
+        "model": "fullprice_scalar",
+        "objective": "raw_cash_before_outer_clip",
+        "partition": {
+          "direction_threshold_B": -0.15852828631839055,
+          "fit_split": "B",
+          "kind": "probability_operator",
+          "missing_cell": 4,
+          "objective": "raw_cash_before_outer_clip",
+          "spread_threshold_B": 0.2679348954331567
+        },
+        "probability_log_softmax_max_abs": 1.6653345369377348e-16
+      },
+      {
+        "F_counterfactual": {
+          "groups": 412,
+          "known": 772,
+          "known_residual_sum": -424.5850974757462,
+          "residual_high_sum": 108.4330329586958,
+          "residual_low_sum": -1281.6607170413035,
+          "selection_used": false,
+          "total": 964
+        },
+        "actual_partition": "direct supplied q marker arithmetic, B median; no conversion required in deployed operator",
+        "compiled_weights_sha256": "8acf9494545e1b6af74bea87458f7ab77dacfb9454f18cffe3e2edd4054995d4",
+        "evaluations": {
+          "B": {
+            "table_sha256": "05a285f949a917d109b7be496355ab229dc0b08316c31a55ce8b3f77455e3800"
+          },
+          "C": {
+            "table_sha256": "2e7c79512a4b96f60e00f90ba7dbfdcb86aad9b60724f79259087743f37e2c6e"
+          },
+          "F": {
+            "table_sha256": "e7ca99ac56caa493eabcb9eab62fc5c7a3204b8f43af0f804f8c3b9963d0e650"
+          },
+          "F_later": {
+            "table_sha256": "14a6a7c7c4f8694f14887ab80186327185e989f9d893b52633b78acf1989b8e0"
+          }
+        },
+        "law_sha256": "fa56503fe79a7b52dac3f829b18e8031eaf390e5120e25d8fc79440398cfc6e0",
+        "log_softmax_partition_differences": 0,
+        "model": "fullprice_transport",
+        "objective": "preclipped_cash_instant",
+        "partition": {
+          "direction_threshold_B": -0.16244284429881578,
+          "fit_split": "B",
+          "kind": "probability_operator",
+          "missing_cell": 4,
+          "objective": "preclipped_cash_instant",
+          "spread_threshold_B": 0.2679348954331567
+        },
+        "probability_log_softmax_max_abs": 1.6653345369377348e-16
+      },
+      {
+        "F_counterfactual": {
+          "groups": 412,
+          "known": 772,
+          "known_residual_sum": -430.7491997716407,
+          "residual_high_sum": 99.93568971915808,
+          "residual_low_sum": -1290.1580602808433,
+          "selection_used": false,
+          "total": 964
+        },
+        "actual_partition": "direct supplied q marker arithmetic, B median; no conversion required in deployed operator",
+        "compiled_weights_sha256": "92aa1b27e0337701029cc806c6d343d916afc72e98c1ae8a90ca4f17fc83a9ba",
+        "evaluations": {
+          "B": {
+            "table_sha256": "b5fcbc4af8d65a0781d5d55a19b7d6c3df26a5fc76fdadf9e17aaa1bc25c23a1"
+          },
+          "C": {
+            "table_sha256": "cf68555e1fb8391385687d1f73c330343025df5171d13bb7f7bcef4144966fb0"
+          },
+          "F": {
+            "table_sha256": "73d5c788b3b65e798f88264b948bcd0cad2c4680fa4db60fc58b4234238f3549"
+          },
+          "F_later": {
+            "table_sha256": "f21267de7bea031a89dc9c5e58be61fbdc0ddda368ce6a348bb79629ce56164f"
+          }
+        },
+        "law_sha256": "fa56503fe79a7b52dac3f829b18e8031eaf390e5120e25d8fc79440398cfc6e0",
+        "log_softmax_partition_differences": 0,
+        "model": "fullprice_transport",
+        "objective": "raw_cash_before_outer_clip",
+        "partition": {
+          "direction_threshold_B": -0.16244284429881578,
+          "fit_split": "B",
+          "kind": "probability_operator",
+          "missing_cell": 4,
+          "objective": "raw_cash_before_outer_clip",
+          "spread_threshold_B": 0.2679348954331567
+        },
+        "probability_log_softmax_max_abs": 1.6653345369377348e-16
+      },
+      {
+        "F_counterfactual": {
+          "groups": 408,
+          "known": 772,
+          "known_residual_sum": -419.30673741049094,
+          "residual_high_sum": 108.25411039349044,
+          "residual_low_sum": -1281.8396396065098,
+          "selection_used": false,
+          "total": 964
+        },
+        "actual_partition": "direct supplied q marker arithmetic, B median; no conversion required in deployed operator",
+        "compiled_weights_sha256": "7d68554517ebd51e1bfe21dcd39a658212aaa95c087f93f61183c7b8331950f9",
+        "evaluations": {
+          "B": {
+            "table_sha256": "05a285f949a917d109b7be496355ab229dc0b08316c31a55ce8b3f77455e3800"
+          },
+          "C": {
+            "table_sha256": "2e7c79512a4b96f60e00f90ba7dbfdcb86aad9b60724f79259087743f37e2c6e"
+          },
+          "F": {
+            "table_sha256": "e7ca99ac56caa493eabcb9eab62fc5c7a3204b8f43af0f804f8c3b9963d0e650"
+          },
+          "F_later": {
+            "table_sha256": "14a6a7c7c4f8694f14887ab80186327185e989f9d893b52633b78acf1989b8e0"
+          }
+        },
+        "law_sha256": "98f46bc951e175592689c5e261711d03f996ff144b08645ee18abf128c28b371",
+        "log_softmax_partition_differences": 0,
+        "model": "original_raw",
+        "objective": "preclipped_cash_instant",
+        "partition": {
+          "direction_threshold_B": -0.9763583779533436,
+          "fit_split": "B",
+          "kind": "probability_operator",
+          "missing_cell": 4,
+          "objective": "preclipped_cash_instant",
+          "spread_threshold_B": 0.2679348954331567
+        },
+        "probability_log_softmax_max_abs": 1.6653345369377348e-16
+      },
+      {
+        "F_counterfactual": {
+          "groups": 408,
+          "known": 772,
+          "known_residual_sum": -424.83049348474896,
+          "residual_high_sum": 100.48399323787227,
+          "residual_low_sum": -1289.6097567621266,
+          "selection_used": false,
+          "total": 964
+        },
+        "actual_partition": "direct supplied q marker arithmetic, B median; no conversion required in deployed operator",
+        "compiled_weights_sha256": "c9c911cc26c17138ee942af70f0ac4700e9cb1190128b5e3187b8e8733fa1e5a",
+        "evaluations": {
+          "B": {
+            "table_sha256": "b5fcbc4af8d65a0781d5d55a19b7d6c3df26a5fc76fdadf9e17aaa1bc25c23a1"
+          },
+          "C": {
+            "table_sha256": "cf68555e1fb8391385687d1f73c330343025df5171d13bb7f7bcef4144966fb0"
+          },
+          "F": {
+            "table_sha256": "73d5c788b3b65e798f88264b948bcd0cad2c4680fa4db60fc58b4234238f3549"
+          },
+          "F_later": {
+            "table_sha256": "f21267de7bea031a89dc9c5e58be61fbdc0ddda368ce6a348bb79629ce56164f"
+          }
+        },
+        "law_sha256": "98f46bc951e175592689c5e261711d03f996ff144b08645ee18abf128c28b371",
+        "log_softmax_partition_differences": 0,
+        "model": "original_raw",
+        "objective": "raw_cash_before_outer_clip",
+        "partition": {
+          "direction_threshold_B": -0.9763583779533436,
+          "fit_split": "B",
+          "kind": "probability_operator",
+          "missing_cell": 4,
+          "objective": "raw_cash_before_outer_clip",
+          "spread_threshold_B": 0.2679348954331567
+        },
+        "probability_log_softmax_max_abs": 1.6653345369377348e-16
+      },
+      {
+        "F_counterfactual": {
+          "groups": 242,
+          "known": 772,
+          "known_residual_sum": -434.4201219838345,
+          "residual_high_sum": 90.35405272543527,
+          "residual_low_sum": -1299.7396972745648,
+          "selection_used": false,
+          "total": 964
+        },
+        "actual_partition": "direct supplied q marker arithmetic, B median; no conversion required in deployed operator",
+        "compiled_weights_sha256": "c8731fa4f55041230d7e9c11f06b0cd728478d98186b85fdab9df0e92057cc3d",
+        "evaluations": {
+          "B": {
+            "table_sha256": "05a285f949a917d109b7be496355ab229dc0b08316c31a55ce8b3f77455e3800"
+          },
+          "C": {
+            "table_sha256": "2e7c79512a4b96f60e00f90ba7dbfdcb86aad9b60724f79259087743f37e2c6e"
+          },
+          "F": {
+            "table_sha256": "e7ca99ac56caa493eabcb9eab62fc5c7a3204b8f43af0f804f8c3b9963d0e650"
+          },
+          "F_later": {
+            "table_sha256": "14a6a7c7c4f8694f14887ab80186327185e989f9d893b52633b78acf1989b8e0"
+          }
+        },
+        "law_sha256": "c728bf54262611a6e98ddeb955a08d6039987717d64e917a2eb7291726aa56cd",
+        "log_softmax_partition_differences": 0,
+        "model": "original_scalar",
+        "objective": "preclipped_cash_instant",
+        "partition": {
+          "direction_threshold_B": -0.1642512077294686,
+          "fit_split": "B",
+          "kind": "probability_operator",
+          "missing_cell": 4,
+          "objective": "preclipped_cash_instant",
+          "spread_threshold_B": 0.2679348954331567
+        },
+        "probability_log_softmax_max_abs": 5.551115123125783e-17
+      },
+      {
+        "F_counterfactual": {
+          "groups": 242,
+          "known": 772,
+          "known_residual_sum": -439.8280200454057,
+          "residual_high_sum": 82.91313961974154,
+          "residual_low_sum": -1307.1806103802578,
+          "selection_used": false,
+          "total": 964
+        },
+        "actual_partition": "direct supplied q marker arithmetic, B median; no conversion required in deployed operator",
+        "compiled_weights_sha256": "625a7891553467bd54d0f78426ab498ab8b5b4beac6a8da1ad801b5d98c457f9",
+        "evaluations": {
+          "B": {
+            "table_sha256": "b5fcbc4af8d65a0781d5d55a19b7d6c3df26a5fc76fdadf9e17aaa1bc25c23a1"
+          },
+          "C": {
+            "table_sha256": "cf68555e1fb8391385687d1f73c330343025df5171d13bb7f7bcef4144966fb0"
+          },
+          "F": {
+            "table_sha256": "73d5c788b3b65e798f88264b948bcd0cad2c4680fa4db60fc58b4234238f3549"
+          },
+          "F_later": {
+            "table_sha256": "f21267de7bea031a89dc9c5e58be61fbdc0ddda368ce6a348bb79629ce56164f"
+          }
+        },
+        "law_sha256": "c728bf54262611a6e98ddeb955a08d6039987717d64e917a2eb7291726aa56cd",
+        "log_softmax_partition_differences": 0,
+        "model": "original_scalar",
+        "objective": "raw_cash_before_outer_clip",
+        "partition": {
+          "direction_threshold_B": -0.1642512077294686,
+          "fit_split": "B",
+          "kind": "probability_operator",
+          "missing_cell": 4,
+          "objective": "raw_cash_before_outer_clip",
+          "spread_threshold_B": 0.2679348954331567
+        },
+        "probability_log_softmax_max_abs": 5.551115123125783e-17
+      },
+      {
+        "F_counterfactual": {
+          "groups": 408,
+          "known": 772,
+          "known_residual_sum": -417.59509518610923,
+          "residual_high_sum": 110.31720633659846,
+          "residual_low_sum": -1279.7765436634018,
+          "selection_used": false,
+          "total": 964
+        },
+        "actual_partition": "direct supplied q marker arithmetic, B median; no conversion required in deployed operator",
+        "compiled_weights_sha256": "6d83528fd49b1b27eca87339785ec63d128188155d21a1e589da2f2c05696f83",
+        "evaluations": {
+          "B": {
+            "table_sha256": "05a285f949a917d109b7be496355ab229dc0b08316c31a55ce8b3f77455e3800"
+          },
+          "C": {
+            "table_sha256": "2e7c79512a4b96f60e00f90ba7dbfdcb86aad9b60724f79259087743f37e2c6e"
+          },
+          "F": {
+            "table_sha256": "e7ca99ac56caa493eabcb9eab62fc5c7a3204b8f43af0f804f8c3b9963d0e650"
+          },
+          "F_later": {
+            "table_sha256": "14a6a7c7c4f8694f14887ab80186327185e989f9d893b52633b78acf1989b8e0"
+          }
+        },
+        "law_sha256": "a74e59667183913b2a6b04c08db2239f3e4d1e24b54a487be94b7889305f65d9",
+        "log_softmax_partition_differences": 0,
+        "model": "original_transport",
+        "objective": "preclipped_cash_instant",
+        "partition": {
+          "direction_threshold_B": -0.16222123903504299,
+          "fit_split": "B",
+          "kind": "probability_operator",
+          "missing_cell": 4,
+          "objective": "preclipped_cash_instant",
+          "spread_threshold_B": 0.2679348954331567
+        },
+        "probability_log_softmax_max_abs": 1.6653345369377348e-16
+      },
+      {
+        "F_counterfactual": {
+          "groups": 408,
+          "known": 772,
+          "known_residual_sum": -422.78861542626976,
+          "residual_high_sum": 102.86867655143776,
+          "residual_low_sum": -1287.2250734485624,
+          "selection_used": false,
+          "total": 964
+        },
+        "actual_partition": "direct supplied q marker arithmetic, B median; no conversion required in deployed operator",
+        "compiled_weights_sha256": "66d789b70bb782e4eec1762219f9711891a6722e83fb65eadf3a22470d1c2755",
+        "evaluations": {
+          "B": {
+            "table_sha256": "b5fcbc4af8d65a0781d5d55a19b7d6c3df26a5fc76fdadf9e17aaa1bc25c23a1"
+          },
+          "C": {
+            "table_sha256": "cf68555e1fb8391385687d1f73c330343025df5171d13bb7f7bcef4144966fb0"
+          },
+          "F": {
+            "table_sha256": "73d5c788b3b65e798f88264b948bcd0cad2c4680fa4db60fc58b4234238f3549"
+          },
+          "F_later": {
+            "table_sha256": "f21267de7bea031a89dc9c5e58be61fbdc0ddda368ce6a348bb79629ce56164f"
+          }
+        },
+        "law_sha256": "a74e59667183913b2a6b04c08db2239f3e4d1e24b54a487be94b7889305f65d9",
+        "log_softmax_partition_differences": 0,
+        "model": "original_transport",
+        "objective": "raw_cash_before_outer_clip",
+        "partition": {
+          "direction_threshold_B": -0.16222123903504299,
+          "fit_split": "B",
+          "kind": "probability_operator",
+          "missing_cell": 4,
+          "objective": "raw_cash_before_outer_clip",
+          "spread_threshold_B": 0.2679348954331567
+        },
+        "probability_log_softmax_max_abs": 1.6653345369377348e-16
+      },
+      {
+        "evaluations": {
+          "B": {
+            "table_sha256": "05a285f949a917d109b7be496355ab229dc0b08316c31a55ce8b3f77455e3800"
+          },
+          "C": {
+            "table_sha256": "2e7c79512a4b96f60e00f90ba7dbfdcb86aad9b60724f79259087743f37e2c6e"
+          },
+          "F": {
+            "table_sha256": "e7ca99ac56caa493eabcb9eab62fc5c7a3204b8f43af0f804f8c3b9963d0e650"
+          },
+          "F_later": {
+            "table_sha256": "14a6a7c7c4f8694f14887ab80186327185e989f9d893b52633b78acf1989b8e0"
+          }
+        },
+        "model": "drift",
+        "objective": "preclipped_cash_instant",
+        "partition": {
+          "direction_threshold_B": 0.0,
+          "fit_split": "B",
+          "kind": "drift",
+          "missing_cell": 4,
+          "objective": "preclipped_cash_instant",
+          "spread_threshold_B": 0.2679348954331567
+        }
+      },
+      {
+        "evaluations": {
+          "B": {
+            "table_sha256": "b5fcbc4af8d65a0781d5d55a19b7d6c3df26a5fc76fdadf9e17aaa1bc25c23a1"
+          },
+          "C": {
+            "table_sha256": "cf68555e1fb8391385687d1f73c330343025df5171d13bb7f7bcef4144966fb0"
+          },
+          "F": {
+            "table_sha256": "73d5c788b3b65e798f88264b948bcd0cad2c4680fa4db60fc58b4234238f3549"
+          },
+          "F_later": {
+            "table_sha256": "f21267de7bea031a89dc9c5e58be61fbdc0ddda368ce6a348bb79629ce56164f"
+          }
+        },
+        "model": "drift",
+        "objective": "raw_cash_before_outer_clip",
+        "partition": {
+          "direction_threshold_B": 0.0,
+          "fit_split": "B",
+          "kind": "drift",
+          "missing_cell": 4,
+          "objective": "raw_cash_before_outer_clip",
+          "spread_threshold_B": 0.2679348954331567
+        }
+      },
+      {
+        "evaluations": {
+          "B": {
+            "table_sha256": "05a285f949a917d109b7be496355ab229dc0b08316c31a55ce8b3f77455e3800"
+          },
+          "C": {
+            "table_sha256": "2e7c79512a4b96f60e00f90ba7dbfdcb86aad9b60724f79259087743f37e2c6e"
+          },
+          "F": {
+            "table_sha256": "e7ca99ac56caa493eabcb9eab62fc5c7a3204b8f43af0f804f8c3b9963d0e650"
+          },
+          "F_later": {
+            "table_sha256": "14a6a7c7c4f8694f14887ab80186327185e989f9d893b52633b78acf1989b8e0"
+          }
+        },
+        "model": "unconditional",
+        "objective": "preclipped_cash_instant",
+        "partition": {
+          "direction_threshold_B": -0.9763583779533436,
+          "fit_split": "B",
+          "kind": "unconditional",
+          "missing_cell": 4,
+          "objective": "preclipped_cash_instant",
+          "spread_threshold_B": 0.2679348954331567
+        }
+      },
+      {
+        "evaluations": {
+          "B": {
+            "table_sha256": "b5fcbc4af8d65a0781d5d55a19b7d6c3df26a5fc76fdadf9e17aaa1bc25c23a1"
+          },
+          "C": {
+            "table_sha256": "cf68555e1fb8391385687d1f73c330343025df5171d13bb7f7bcef4144966fb0"
+          },
+          "F": {
+            "table_sha256": "73d5c788b3b65e798f88264b948bcd0cad2c4680fa4db60fc58b4234238f3549"
+          },
+          "F_later": {
+            "table_sha256": "f21267de7bea031a89dc9c5e58be61fbdc0ddda368ce6a348bb79629ce56164f"
+          }
+        },
+        "model": "unconditional",
+        "objective": "raw_cash_before_outer_clip",
+        "partition": {
+          "direction_threshold_B": -0.9763583779533436,
+          "fit_split": "B",
+          "kind": "unconditional",
+          "missing_cell": 4,
+          "objective": "raw_cash_before_outer_clip",
+          "spread_threshold_B": 0.2679348954331567
+        }
+      }
+    ],
+    "schema": "hepta.wsp.transport-native-replay.public.v1",
+    "seconds": 0.230221042,
+    "source_adapter_mutation": false,
+    "source_classification_result_sha256": "31b2ba55eb7bbc622c523b6c53919cb91bde7bdd8758d9162c9e37d94fa3e1af",
+    "source_runtime_commit": "6172ae83979017cc1513d21006acb738bdfd9f52",
+    "full_result_sha256": "88ecf371114f85a2bf430fea271b884be505bc5ef41c5aeb815d5075d4d0a57e",
+    "full_result_bytes": 9598142,
+    "five_refusals": [
+      {
+        "case": "file_hash",
+        "exit_code": 1,
+        "output_absent": true,
+        "stderr": "Error: probability file identity\n"
+      },
+      {
+        "case": "row_order",
+        "exit_code": 1,
+        "output_absent": true,
+        "stderr": "Error: row identity and order\n"
+      },
+      {
+        "case": "negative_probability",
+        "exit_code": 1,
+        "output_absent": true,
+        "stderr": "Error: probability simplex\n"
+      },
+      {
+        "case": "missing_arm",
+        "exit_code": 1,
+        "output_absent": true,
+        "stderr": "Error: fixed model menu\n"
+      },
+      {
+        "case": "result_binding",
+        "exit_code": 1,
+        "output_absent": true,
+        "stderr": "Error: result identity\n"
+      }
+    ],
+    "build_binary_sha256": "22d02df3cf086f3308b7dd031b177dff71a58c1e3f9f7f763c6dcf6ed84354d4",
+    "driver_seconds": 0.9748440620023757,
+    "source_files_unchanged": true,
+    "projection_rule": "Every stress summary retained; daily tables retained for fixed250ms/.1bp scenario, others exact hash on source host."
+  },
+  "tables": {
+    "05a285f949a917d109b7be496355ab229dc0b08316c31a55ce8b3f77455e3800": {
+      "all_quotes": true,
+      "phase": "B",
+      "scenarios": [
+        {
+          "actions_sha256": "69d1dd23400db4d733f791605f2c0fa179946191311e258477824a29c29bac68",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.0,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "521dfb28d7a8f2b30ef446bc17579d7039277d297341705b8409057f45dab47c",
+          "daily_rows": 3
+        },
+        {
+          "actions_sha256": "69d1dd23400db4d733f791605f2c0fa179946191311e258477824a29c29bac68",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.1,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "521dfb28d7a8f2b30ef446bc17579d7039277d297341705b8409057f45dab47c",
+          "daily_rows": 3
+        },
+        {
+          "actions_sha256": "69d1dd23400db4d733f791605f2c0fa179946191311e258477824a29c29bac68",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.25,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "521dfb28d7a8f2b30ef446bc17579d7039277d297341705b8409057f45dab47c",
+          "daily_rows": 3
+        },
+        {
+          "actions_sha256": "69d1dd23400db4d733f791605f2c0fa179946191311e258477824a29c29bac68",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.5,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "521dfb28d7a8f2b30ef446bc17579d7039277d297341705b8409057f45dab47c",
+          "daily_rows": 3
+        },
+        {
+          "actions_sha256": "69d1dd23400db4d733f791605f2c0fa179946191311e258477824a29c29bac68",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.0,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "521dfb28d7a8f2b30ef446bc17579d7039277d297341705b8409057f45dab47c",
+          "daily_rows": 3
+        },
+        {
+          "actions_sha256": "69d1dd23400db4d733f791605f2c0fa179946191311e258477824a29c29bac68",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.1,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "521dfb28d7a8f2b30ef446bc17579d7039277d297341705b8409057f45dab47c",
+          "daily_rows": 3,
+          "daily": [
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 0,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 24,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 24,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 1,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 22,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 22,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 2,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 24,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 24,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            }
+          ]
+        },
+        {
+          "actions_sha256": "69d1dd23400db4d733f791605f2c0fa179946191311e258477824a29c29bac68",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.25,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "521dfb28d7a8f2b30ef446bc17579d7039277d297341705b8409057f45dab47c",
+          "daily_rows": 3
+        },
+        {
+          "actions_sha256": "69d1dd23400db4d733f791605f2c0fa179946191311e258477824a29c29bac68",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.5,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "521dfb28d7a8f2b30ef446bc17579d7039277d297341705b8409057f45dab47c",
+          "daily_rows": 3
+        },
+        {
+          "actions_sha256": "69d1dd23400db4d733f791605f2c0fa179946191311e258477824a29c29bac68",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.0,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "521dfb28d7a8f2b30ef446bc17579d7039277d297341705b8409057f45dab47c",
+          "daily_rows": 3
+        },
+        {
+          "actions_sha256": "69d1dd23400db4d733f791605f2c0fa179946191311e258477824a29c29bac68",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.1,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "521dfb28d7a8f2b30ef446bc17579d7039277d297341705b8409057f45dab47c",
+          "daily_rows": 3
+        },
+        {
+          "actions_sha256": "69d1dd23400db4d733f791605f2c0fa179946191311e258477824a29c29bac68",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.25,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "521dfb28d7a8f2b30ef446bc17579d7039277d297341705b8409057f45dab47c",
+          "daily_rows": 3
+        },
+        {
+          "actions_sha256": "69d1dd23400db4d733f791605f2c0fa179946191311e258477824a29c29bac68",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.5,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "521dfb28d7a8f2b30ef446bc17579d7039277d297341705b8409057f45dab47c",
+          "daily_rows": 3
+        }
+      ],
+      "strict": false,
+      "worst_cash": 0.0,
+      "worst_utility": 0.0
+    },
+    "2e7c79512a4b96f60e00f90ba7dbfdcb86aad9b60724f79259087743f37e2c6e": {
+      "all_quotes": true,
+      "phase": "C",
+      "scenarios": [
+        {
+          "actions_sha256": "d13a7164fb3362dea4929841b129d59e9f8c39e653183e4499fc51950c3f24da",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.0,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "2c275dd362e9a2f5d8fb023f62da71c19509871bf6eded92e4cb003db291d1b7",
+          "daily_rows": 8
+        },
+        {
+          "actions_sha256": "d13a7164fb3362dea4929841b129d59e9f8c39e653183e4499fc51950c3f24da",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.1,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "2c275dd362e9a2f5d8fb023f62da71c19509871bf6eded92e4cb003db291d1b7",
+          "daily_rows": 8
+        },
+        {
+          "actions_sha256": "d13a7164fb3362dea4929841b129d59e9f8c39e653183e4499fc51950c3f24da",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.25,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "2c275dd362e9a2f5d8fb023f62da71c19509871bf6eded92e4cb003db291d1b7",
+          "daily_rows": 8
+        },
+        {
+          "actions_sha256": "d13a7164fb3362dea4929841b129d59e9f8c39e653183e4499fc51950c3f24da",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.5,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "2c275dd362e9a2f5d8fb023f62da71c19509871bf6eded92e4cb003db291d1b7",
+          "daily_rows": 8
+        },
+        {
+          "actions_sha256": "d13a7164fb3362dea4929841b129d59e9f8c39e653183e4499fc51950c3f24da",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.0,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "2c275dd362e9a2f5d8fb023f62da71c19509871bf6eded92e4cb003db291d1b7",
+          "daily_rows": 8
+        },
+        {
+          "actions_sha256": "d13a7164fb3362dea4929841b129d59e9f8c39e653183e4499fc51950c3f24da",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.1,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "2c275dd362e9a2f5d8fb023f62da71c19509871bf6eded92e4cb003db291d1b7",
+          "daily_rows": 8,
+          "daily": [
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 3,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 8,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 8,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 4,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 8,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 8,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 5,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 8,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 8,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 6,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 8,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 8,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 7,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 8,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 8,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 8,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 10,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 10,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 9,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 10,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 10,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 10,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 7,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 7,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            }
+          ]
+        },
+        {
+          "actions_sha256": "d13a7164fb3362dea4929841b129d59e9f8c39e653183e4499fc51950c3f24da",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.25,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "2c275dd362e9a2f5d8fb023f62da71c19509871bf6eded92e4cb003db291d1b7",
+          "daily_rows": 8
+        },
+        {
+          "actions_sha256": "d13a7164fb3362dea4929841b129d59e9f8c39e653183e4499fc51950c3f24da",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.5,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "2c275dd362e9a2f5d8fb023f62da71c19509871bf6eded92e4cb003db291d1b7",
+          "daily_rows": 8
+        },
+        {
+          "actions_sha256": "d13a7164fb3362dea4929841b129d59e9f8c39e653183e4499fc51950c3f24da",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.0,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "2c275dd362e9a2f5d8fb023f62da71c19509871bf6eded92e4cb003db291d1b7",
+          "daily_rows": 8
+        },
+        {
+          "actions_sha256": "d13a7164fb3362dea4929841b129d59e9f8c39e653183e4499fc51950c3f24da",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.1,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "2c275dd362e9a2f5d8fb023f62da71c19509871bf6eded92e4cb003db291d1b7",
+          "daily_rows": 8
+        },
+        {
+          "actions_sha256": "d13a7164fb3362dea4929841b129d59e9f8c39e653183e4499fc51950c3f24da",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.25,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "2c275dd362e9a2f5d8fb023f62da71c19509871bf6eded92e4cb003db291d1b7",
+          "daily_rows": 8
+        },
+        {
+          "actions_sha256": "d13a7164fb3362dea4929841b129d59e9f8c39e653183e4499fc51950c3f24da",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.5,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "2c275dd362e9a2f5d8fb023f62da71c19509871bf6eded92e4cb003db291d1b7",
+          "daily_rows": 8
+        }
+      ],
+      "strict": false,
+      "worst_cash": 0.0,
+      "worst_utility": 0.0
+    },
+    "e7ca99ac56caa493eabcb9eab62fc5c7a3204b8f43af0f804f8c3b9963d0e650": {
+      "all_quotes": true,
+      "phase": "F",
+      "scenarios": [
+        {
+          "actions_sha256": "2c2634c9ec9e2bf6c88c17ad7f836a059b17aebdc58923a93bfea3c2fa53777d",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.0,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "6c1dafc814dd1bbe0e04b5e45239d0d15e9b7577df893132c6a55b5bbb2a7254",
+          "daily_rows": 17
+        },
+        {
+          "actions_sha256": "2c2634c9ec9e2bf6c88c17ad7f836a059b17aebdc58923a93bfea3c2fa53777d",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.1,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "6c1dafc814dd1bbe0e04b5e45239d0d15e9b7577df893132c6a55b5bbb2a7254",
+          "daily_rows": 17
+        },
+        {
+          "actions_sha256": "2c2634c9ec9e2bf6c88c17ad7f836a059b17aebdc58923a93bfea3c2fa53777d",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.25,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "6c1dafc814dd1bbe0e04b5e45239d0d15e9b7577df893132c6a55b5bbb2a7254",
+          "daily_rows": 17
+        },
+        {
+          "actions_sha256": "2c2634c9ec9e2bf6c88c17ad7f836a059b17aebdc58923a93bfea3c2fa53777d",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.5,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "6c1dafc814dd1bbe0e04b5e45239d0d15e9b7577df893132c6a55b5bbb2a7254",
+          "daily_rows": 17
+        },
+        {
+          "actions_sha256": "2c2634c9ec9e2bf6c88c17ad7f836a059b17aebdc58923a93bfea3c2fa53777d",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.0,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "6c1dafc814dd1bbe0e04b5e45239d0d15e9b7577df893132c6a55b5bbb2a7254",
+          "daily_rows": 17
+        },
+        {
+          "actions_sha256": "2c2634c9ec9e2bf6c88c17ad7f836a059b17aebdc58923a93bfea3c2fa53777d",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.1,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "6c1dafc814dd1bbe0e04b5e45239d0d15e9b7577df893132c6a55b5bbb2a7254",
+          "daily_rows": 17,
+          "daily": [
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 10,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 3,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 3,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 11,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 8,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 8,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 12,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 10,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 10,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 13,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 13,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 13,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 14,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 15,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 15,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 15,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 3,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 3,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 16,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 3,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 3,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 17,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 7,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 7,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 18,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 14,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 14,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 19,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 14,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 14,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 20,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 14,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 14,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 21,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 12,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 12,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 22,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 14,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 14,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 23,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 14,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 14,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 24,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 13,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 13,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 25,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 9,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 9,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 26,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 9,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 9,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            }
+          ]
+        },
+        {
+          "actions_sha256": "2c2634c9ec9e2bf6c88c17ad7f836a059b17aebdc58923a93bfea3c2fa53777d",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.25,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "6c1dafc814dd1bbe0e04b5e45239d0d15e9b7577df893132c6a55b5bbb2a7254",
+          "daily_rows": 17
+        },
+        {
+          "actions_sha256": "2c2634c9ec9e2bf6c88c17ad7f836a059b17aebdc58923a93bfea3c2fa53777d",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.5,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "6c1dafc814dd1bbe0e04b5e45239d0d15e9b7577df893132c6a55b5bbb2a7254",
+          "daily_rows": 17
+        },
+        {
+          "actions_sha256": "2c2634c9ec9e2bf6c88c17ad7f836a059b17aebdc58923a93bfea3c2fa53777d",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.0,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "6c1dafc814dd1bbe0e04b5e45239d0d15e9b7577df893132c6a55b5bbb2a7254",
+          "daily_rows": 17
+        },
+        {
+          "actions_sha256": "2c2634c9ec9e2bf6c88c17ad7f836a059b17aebdc58923a93bfea3c2fa53777d",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.1,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "6c1dafc814dd1bbe0e04b5e45239d0d15e9b7577df893132c6a55b5bbb2a7254",
+          "daily_rows": 17
+        },
+        {
+          "actions_sha256": "2c2634c9ec9e2bf6c88c17ad7f836a059b17aebdc58923a93bfea3c2fa53777d",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.25,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "6c1dafc814dd1bbe0e04b5e45239d0d15e9b7577df893132c6a55b5bbb2a7254",
+          "daily_rows": 17
+        },
+        {
+          "actions_sha256": "2c2634c9ec9e2bf6c88c17ad7f836a059b17aebdc58923a93bfea3c2fa53777d",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.5,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "6c1dafc814dd1bbe0e04b5e45239d0d15e9b7577df893132c6a55b5bbb2a7254",
+          "daily_rows": 17
+        }
+      ],
+      "strict": false,
+      "worst_cash": 0.0,
+      "worst_utility": 0.0
+    },
+    "14a6a7c7c4f8694f14887ab80186327185e989f9d893b52633b78acf1989b8e0": {
+      "all_quotes": true,
+      "phase": "F_later",
+      "scenarios": [
+        {
+          "actions_sha256": "d7e85e8173ceb41b4cd5248bbec41b553960b2c9bd1e938ccf357550040ccdc2",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.0,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "c790c41cba71081389a88fe53bbbc6e3799fb1fa94dbc804750e7d75ef579771",
+          "daily_rows": 16
+        },
+        {
+          "actions_sha256": "d7e85e8173ceb41b4cd5248bbec41b553960b2c9bd1e938ccf357550040ccdc2",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.1,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "c790c41cba71081389a88fe53bbbc6e3799fb1fa94dbc804750e7d75ef579771",
+          "daily_rows": 16
+        },
+        {
+          "actions_sha256": "d7e85e8173ceb41b4cd5248bbec41b553960b2c9bd1e938ccf357550040ccdc2",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.25,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "c790c41cba71081389a88fe53bbbc6e3799fb1fa94dbc804750e7d75ef579771",
+          "daily_rows": 16
+        },
+        {
+          "actions_sha256": "d7e85e8173ceb41b4cd5248bbec41b553960b2c9bd1e938ccf357550040ccdc2",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.5,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "c790c41cba71081389a88fe53bbbc6e3799fb1fa94dbc804750e7d75ef579771",
+          "daily_rows": 16
+        },
+        {
+          "actions_sha256": "d7e85e8173ceb41b4cd5248bbec41b553960b2c9bd1e938ccf357550040ccdc2",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.0,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "c790c41cba71081389a88fe53bbbc6e3799fb1fa94dbc804750e7d75ef579771",
+          "daily_rows": 16
+        },
+        {
+          "actions_sha256": "d7e85e8173ceb41b4cd5248bbec41b553960b2c9bd1e938ccf357550040ccdc2",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.1,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "c790c41cba71081389a88fe53bbbc6e3799fb1fa94dbc804750e7d75ef579771",
+          "daily_rows": 16,
+          "daily": [
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 11,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 8,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 8,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 12,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 10,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 10,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 13,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 13,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 13,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 14,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 15,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 15,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 15,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 3,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 3,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 16,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 3,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 3,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 17,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 7,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 7,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 18,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 14,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 14,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 19,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 14,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 14,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 20,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 14,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 14,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 21,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 12,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 12,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 22,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 14,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 14,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 23,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 14,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 14,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 24,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 13,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 13,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 25,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 9,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 9,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 26,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 9,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 9,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            }
+          ]
+        },
+        {
+          "actions_sha256": "d7e85e8173ceb41b4cd5248bbec41b553960b2c9bd1e938ccf357550040ccdc2",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.25,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "c790c41cba71081389a88fe53bbbc6e3799fb1fa94dbc804750e7d75ef579771",
+          "daily_rows": 16
+        },
+        {
+          "actions_sha256": "d7e85e8173ceb41b4cd5248bbec41b553960b2c9bd1e938ccf357550040ccdc2",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.5,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "c790c41cba71081389a88fe53bbbc6e3799fb1fa94dbc804750e7d75ef579771",
+          "daily_rows": 16
+        },
+        {
+          "actions_sha256": "d7e85e8173ceb41b4cd5248bbec41b553960b2c9bd1e938ccf357550040ccdc2",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.0,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "c790c41cba71081389a88fe53bbbc6e3799fb1fa94dbc804750e7d75ef579771",
+          "daily_rows": 16
+        },
+        {
+          "actions_sha256": "d7e85e8173ceb41b4cd5248bbec41b553960b2c9bd1e938ccf357550040ccdc2",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.1,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "c790c41cba71081389a88fe53bbbc6e3799fb1fa94dbc804750e7d75ef579771",
+          "daily_rows": 16
+        },
+        {
+          "actions_sha256": "d7e85e8173ceb41b4cd5248bbec41b553960b2c9bd1e938ccf357550040ccdc2",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.25,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "c790c41cba71081389a88fe53bbbc6e3799fb1fa94dbc804750e7d75ef579771",
+          "daily_rows": 16
+        },
+        {
+          "actions_sha256": "d7e85e8173ceb41b4cd5248bbec41b553960b2c9bd1e938ccf357550040ccdc2",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.5,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "c790c41cba71081389a88fe53bbbc6e3799fb1fa94dbc804750e7d75ef579771",
+          "daily_rows": 16
+        }
+      ],
+      "strict": false,
+      "worst_cash": 0.0,
+      "worst_utility": 0.0
+    },
+    "b5fcbc4af8d65a0781d5d55a19b7d6c3df26a5fc76fdadf9e17aaa1bc25c23a1": {
+      "all_quotes": true,
+      "phase": "B",
+      "scenarios": [
+        {
+          "actions_sha256": "69d1dd23400db4d733f791605f2c0fa179946191311e258477824a29c29bac68",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.0,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "78ef3a8bdff3d70f5b3e3e1fe5dc06be1b9e2f34c5701640ac2de5878e7ccbe8",
+          "daily_rows": 3
+        },
+        {
+          "actions_sha256": "69d1dd23400db4d733f791605f2c0fa179946191311e258477824a29c29bac68",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.1,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "78ef3a8bdff3d70f5b3e3e1fe5dc06be1b9e2f34c5701640ac2de5878e7ccbe8",
+          "daily_rows": 3
+        },
+        {
+          "actions_sha256": "69d1dd23400db4d733f791605f2c0fa179946191311e258477824a29c29bac68",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.25,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "78ef3a8bdff3d70f5b3e3e1fe5dc06be1b9e2f34c5701640ac2de5878e7ccbe8",
+          "daily_rows": 3
+        },
+        {
+          "actions_sha256": "69d1dd23400db4d733f791605f2c0fa179946191311e258477824a29c29bac68",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.5,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "78ef3a8bdff3d70f5b3e3e1fe5dc06be1b9e2f34c5701640ac2de5878e7ccbe8",
+          "daily_rows": 3
+        },
+        {
+          "actions_sha256": "69d1dd23400db4d733f791605f2c0fa179946191311e258477824a29c29bac68",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.0,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "78ef3a8bdff3d70f5b3e3e1fe5dc06be1b9e2f34c5701640ac2de5878e7ccbe8",
+          "daily_rows": 3
+        },
+        {
+          "actions_sha256": "69d1dd23400db4d733f791605f2c0fa179946191311e258477824a29c29bac68",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.1,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "78ef3a8bdff3d70f5b3e3e1fe5dc06be1b9e2f34c5701640ac2de5878e7ccbe8",
+          "daily_rows": 3,
+          "daily": [
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 0,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 24,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 1,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 22,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 2,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 24,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            }
+          ]
+        },
+        {
+          "actions_sha256": "69d1dd23400db4d733f791605f2c0fa179946191311e258477824a29c29bac68",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.25,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "78ef3a8bdff3d70f5b3e3e1fe5dc06be1b9e2f34c5701640ac2de5878e7ccbe8",
+          "daily_rows": 3
+        },
+        {
+          "actions_sha256": "69d1dd23400db4d733f791605f2c0fa179946191311e258477824a29c29bac68",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.5,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "78ef3a8bdff3d70f5b3e3e1fe5dc06be1b9e2f34c5701640ac2de5878e7ccbe8",
+          "daily_rows": 3
+        },
+        {
+          "actions_sha256": "69d1dd23400db4d733f791605f2c0fa179946191311e258477824a29c29bac68",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.0,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "78ef3a8bdff3d70f5b3e3e1fe5dc06be1b9e2f34c5701640ac2de5878e7ccbe8",
+          "daily_rows": 3
+        },
+        {
+          "actions_sha256": "69d1dd23400db4d733f791605f2c0fa179946191311e258477824a29c29bac68",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.1,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "78ef3a8bdff3d70f5b3e3e1fe5dc06be1b9e2f34c5701640ac2de5878e7ccbe8",
+          "daily_rows": 3
+        },
+        {
+          "actions_sha256": "69d1dd23400db4d733f791605f2c0fa179946191311e258477824a29c29bac68",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.25,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "78ef3a8bdff3d70f5b3e3e1fe5dc06be1b9e2f34c5701640ac2de5878e7ccbe8",
+          "daily_rows": 3
+        },
+        {
+          "actions_sha256": "69d1dd23400db4d733f791605f2c0fa179946191311e258477824a29c29bac68",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.5,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "78ef3a8bdff3d70f5b3e3e1fe5dc06be1b9e2f34c5701640ac2de5878e7ccbe8",
+          "daily_rows": 3
+        }
+      ],
+      "strict": false,
+      "worst_cash": 0.0,
+      "worst_utility": 0.0
+    },
+    "cf68555e1fb8391385687d1f73c330343025df5171d13bb7f7bcef4144966fb0": {
+      "all_quotes": true,
+      "phase": "C",
+      "scenarios": [
+        {
+          "actions_sha256": "d13a7164fb3362dea4929841b129d59e9f8c39e653183e4499fc51950c3f24da",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.0,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "39c20e1f966588c0e806a297356092839a19c2ad4364bf11a8bee427bfe4458a",
+          "daily_rows": 8
+        },
+        {
+          "actions_sha256": "d13a7164fb3362dea4929841b129d59e9f8c39e653183e4499fc51950c3f24da",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.1,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "39c20e1f966588c0e806a297356092839a19c2ad4364bf11a8bee427bfe4458a",
+          "daily_rows": 8
+        },
+        {
+          "actions_sha256": "d13a7164fb3362dea4929841b129d59e9f8c39e653183e4499fc51950c3f24da",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.25,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "39c20e1f966588c0e806a297356092839a19c2ad4364bf11a8bee427bfe4458a",
+          "daily_rows": 8
+        },
+        {
+          "actions_sha256": "d13a7164fb3362dea4929841b129d59e9f8c39e653183e4499fc51950c3f24da",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.5,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "39c20e1f966588c0e806a297356092839a19c2ad4364bf11a8bee427bfe4458a",
+          "daily_rows": 8
+        },
+        {
+          "actions_sha256": "d13a7164fb3362dea4929841b129d59e9f8c39e653183e4499fc51950c3f24da",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.0,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "39c20e1f966588c0e806a297356092839a19c2ad4364bf11a8bee427bfe4458a",
+          "daily_rows": 8
+        },
+        {
+          "actions_sha256": "d13a7164fb3362dea4929841b129d59e9f8c39e653183e4499fc51950c3f24da",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.1,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "39c20e1f966588c0e806a297356092839a19c2ad4364bf11a8bee427bfe4458a",
+          "daily_rows": 8,
+          "daily": [
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 3,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 8,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 4,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 8,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 5,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 8,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 6,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 8,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 7,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 8,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 8,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 10,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 9,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 10,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 10,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 7,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            }
+          ]
+        },
+        {
+          "actions_sha256": "d13a7164fb3362dea4929841b129d59e9f8c39e653183e4499fc51950c3f24da",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.25,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "39c20e1f966588c0e806a297356092839a19c2ad4364bf11a8bee427bfe4458a",
+          "daily_rows": 8
+        },
+        {
+          "actions_sha256": "d13a7164fb3362dea4929841b129d59e9f8c39e653183e4499fc51950c3f24da",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.5,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "39c20e1f966588c0e806a297356092839a19c2ad4364bf11a8bee427bfe4458a",
+          "daily_rows": 8
+        },
+        {
+          "actions_sha256": "d13a7164fb3362dea4929841b129d59e9f8c39e653183e4499fc51950c3f24da",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.0,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "39c20e1f966588c0e806a297356092839a19c2ad4364bf11a8bee427bfe4458a",
+          "daily_rows": 8
+        },
+        {
+          "actions_sha256": "d13a7164fb3362dea4929841b129d59e9f8c39e653183e4499fc51950c3f24da",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.1,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "39c20e1f966588c0e806a297356092839a19c2ad4364bf11a8bee427bfe4458a",
+          "daily_rows": 8
+        },
+        {
+          "actions_sha256": "d13a7164fb3362dea4929841b129d59e9f8c39e653183e4499fc51950c3f24da",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.25,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "39c20e1f966588c0e806a297356092839a19c2ad4364bf11a8bee427bfe4458a",
+          "daily_rows": 8
+        },
+        {
+          "actions_sha256": "d13a7164fb3362dea4929841b129d59e9f8c39e653183e4499fc51950c3f24da",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.5,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "39c20e1f966588c0e806a297356092839a19c2ad4364bf11a8bee427bfe4458a",
+          "daily_rows": 8
+        }
+      ],
+      "strict": false,
+      "worst_cash": 0.0,
+      "worst_utility": 0.0
+    },
+    "73d5c788b3b65e798f88264b948bcd0cad2c4680fa4db60fc58b4234238f3549": {
+      "all_quotes": true,
+      "phase": "F",
+      "scenarios": [
+        {
+          "actions_sha256": "2c2634c9ec9e2bf6c88c17ad7f836a059b17aebdc58923a93bfea3c2fa53777d",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.0,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "e445defa06a6b4038c87b8cd62b874976653e4e1d3e92c498e31a92aec040328",
+          "daily_rows": 17
+        },
+        {
+          "actions_sha256": "2c2634c9ec9e2bf6c88c17ad7f836a059b17aebdc58923a93bfea3c2fa53777d",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.1,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "e445defa06a6b4038c87b8cd62b874976653e4e1d3e92c498e31a92aec040328",
+          "daily_rows": 17
+        },
+        {
+          "actions_sha256": "2c2634c9ec9e2bf6c88c17ad7f836a059b17aebdc58923a93bfea3c2fa53777d",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.25,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "e445defa06a6b4038c87b8cd62b874976653e4e1d3e92c498e31a92aec040328",
+          "daily_rows": 17
+        },
+        {
+          "actions_sha256": "2c2634c9ec9e2bf6c88c17ad7f836a059b17aebdc58923a93bfea3c2fa53777d",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.5,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "e445defa06a6b4038c87b8cd62b874976653e4e1d3e92c498e31a92aec040328",
+          "daily_rows": 17
+        },
+        {
+          "actions_sha256": "2c2634c9ec9e2bf6c88c17ad7f836a059b17aebdc58923a93bfea3c2fa53777d",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.0,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "e445defa06a6b4038c87b8cd62b874976653e4e1d3e92c498e31a92aec040328",
+          "daily_rows": 17
+        },
+        {
+          "actions_sha256": "2c2634c9ec9e2bf6c88c17ad7f836a059b17aebdc58923a93bfea3c2fa53777d",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.1,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "e445defa06a6b4038c87b8cd62b874976653e4e1d3e92c498e31a92aec040328",
+          "daily_rows": 17,
+          "daily": [
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 10,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 3,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 11,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 8,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 12,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 10,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 13,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 13,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 14,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 15,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 15,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 3,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 16,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 3,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 17,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 7,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 18,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 14,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 19,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 14,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 20,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 14,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 21,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 12,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 22,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 14,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 23,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 14,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 24,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 13,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 25,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 9,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 26,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 9,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            }
+          ]
+        },
+        {
+          "actions_sha256": "2c2634c9ec9e2bf6c88c17ad7f836a059b17aebdc58923a93bfea3c2fa53777d",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.25,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "e445defa06a6b4038c87b8cd62b874976653e4e1d3e92c498e31a92aec040328",
+          "daily_rows": 17
+        },
+        {
+          "actions_sha256": "2c2634c9ec9e2bf6c88c17ad7f836a059b17aebdc58923a93bfea3c2fa53777d",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.5,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "e445defa06a6b4038c87b8cd62b874976653e4e1d3e92c498e31a92aec040328",
+          "daily_rows": 17
+        },
+        {
+          "actions_sha256": "2c2634c9ec9e2bf6c88c17ad7f836a059b17aebdc58923a93bfea3c2fa53777d",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.0,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "e445defa06a6b4038c87b8cd62b874976653e4e1d3e92c498e31a92aec040328",
+          "daily_rows": 17
+        },
+        {
+          "actions_sha256": "2c2634c9ec9e2bf6c88c17ad7f836a059b17aebdc58923a93bfea3c2fa53777d",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.1,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "e445defa06a6b4038c87b8cd62b874976653e4e1d3e92c498e31a92aec040328",
+          "daily_rows": 17
+        },
+        {
+          "actions_sha256": "2c2634c9ec9e2bf6c88c17ad7f836a059b17aebdc58923a93bfea3c2fa53777d",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.25,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "e445defa06a6b4038c87b8cd62b874976653e4e1d3e92c498e31a92aec040328",
+          "daily_rows": 17
+        },
+        {
+          "actions_sha256": "2c2634c9ec9e2bf6c88c17ad7f836a059b17aebdc58923a93bfea3c2fa53777d",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.5,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "e445defa06a6b4038c87b8cd62b874976653e4e1d3e92c498e31a92aec040328",
+          "daily_rows": 17
+        }
+      ],
+      "strict": false,
+      "worst_cash": 0.0,
+      "worst_utility": 0.0
+    },
+    "f21267de7bea031a89dc9c5e58be61fbdc0ddda368ce6a348bb79629ce56164f": {
+      "all_quotes": true,
+      "phase": "F_later",
+      "scenarios": [
+        {
+          "actions_sha256": "d7e85e8173ceb41b4cd5248bbec41b553960b2c9bd1e938ccf357550040ccdc2",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.0,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "5c875bc2db01e11c27161e4dc53c115dd04f4e109194e6d8a7a1a31ebab4aef2",
+          "daily_rows": 16
+        },
+        {
+          "actions_sha256": "d7e85e8173ceb41b4cd5248bbec41b553960b2c9bd1e938ccf357550040ccdc2",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.1,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "5c875bc2db01e11c27161e4dc53c115dd04f4e109194e6d8a7a1a31ebab4aef2",
+          "daily_rows": 16
+        },
+        {
+          "actions_sha256": "d7e85e8173ceb41b4cd5248bbec41b553960b2c9bd1e938ccf357550040ccdc2",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.25,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "5c875bc2db01e11c27161e4dc53c115dd04f4e109194e6d8a7a1a31ebab4aef2",
+          "daily_rows": 16
+        },
+        {
+          "actions_sha256": "d7e85e8173ceb41b4cd5248bbec41b553960b2c9bd1e938ccf357550040ccdc2",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.5,
+          "gaps": 0,
+          "lag_ms": 1,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "5c875bc2db01e11c27161e4dc53c115dd04f4e109194e6d8a7a1a31ebab4aef2",
+          "daily_rows": 16
+        },
+        {
+          "actions_sha256": "d7e85e8173ceb41b4cd5248bbec41b553960b2c9bd1e938ccf357550040ccdc2",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.0,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "5c875bc2db01e11c27161e4dc53c115dd04f4e109194e6d8a7a1a31ebab4aef2",
+          "daily_rows": 16
+        },
+        {
+          "actions_sha256": "d7e85e8173ceb41b4cd5248bbec41b553960b2c9bd1e938ccf357550040ccdc2",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.1,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "5c875bc2db01e11c27161e4dc53c115dd04f4e109194e6d8a7a1a31ebab4aef2",
+          "daily_rows": 16,
+          "daily": [
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 11,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 8,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 12,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 10,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 13,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 13,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 14,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 15,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 15,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 3,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 16,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 3,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 17,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 7,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 18,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 14,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 19,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 14,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 20,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 14,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 21,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 12,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 22,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 14,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 23,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 14,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 24,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 13,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 25,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 9,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            },
+            {
+              "calls": 0,
+              "cash_observed": 0.0,
+              "compiler_gap": 0.0,
+              "day": 26,
+              "gaps": 0,
+              "law_residual": 0.0,
+              "ledger_paths": 9,
+              "model_initial": 0.0,
+              "puts": 0,
+              "q32_checked_paths": 0,
+              "q32_max_error": 0.0,
+              "utility_high": 0.0,
+              "utility_low": 0.0
+            }
+          ]
+        },
+        {
+          "actions_sha256": "d7e85e8173ceb41b4cd5248bbec41b553960b2c9bd1e938ccf357550040ccdc2",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.25,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "5c875bc2db01e11c27161e4dc53c115dd04f4e109194e6d8a7a1a31ebab4aef2",
+          "daily_rows": 16
+        },
+        {
+          "actions_sha256": "d7e85e8173ceb41b4cd5248bbec41b553960b2c9bd1e938ccf357550040ccdc2",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.5,
+          "gaps": 0,
+          "lag_ms": 250,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "5c875bc2db01e11c27161e4dc53c115dd04f4e109194e6d8a7a1a31ebab4aef2",
+          "daily_rows": 16
+        },
+        {
+          "actions_sha256": "d7e85e8173ceb41b4cd5248bbec41b553960b2c9bd1e938ccf357550040ccdc2",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.0,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "5c875bc2db01e11c27161e4dc53c115dd04f4e109194e6d8a7a1a31ebab4aef2",
+          "daily_rows": 16
+        },
+        {
+          "actions_sha256": "d7e85e8173ceb41b4cd5248bbec41b553960b2c9bd1e938ccf357550040ccdc2",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.1,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "5c875bc2db01e11c27161e4dc53c115dd04f4e109194e6d8a7a1a31ebab4aef2",
+          "daily_rows": 16
+        },
+        {
+          "actions_sha256": "d7e85e8173ceb41b4cd5248bbec41b553960b2c9bd1e938ccf357550040ccdc2",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.25,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "5c875bc2db01e11c27161e4dc53c115dd04f4e109194e6d8a7a1a31ebab4aef2",
+          "daily_rows": 16
+        },
+        {
+          "actions_sha256": "d7e85e8173ceb41b4cd5248bbec41b553960b2c9bd1e938ccf357550040ccdc2",
+          "calls": 0,
+          "cash_known": true,
+          "cash_observed": 0.0,
+          "delete_two_cash": 0.0,
+          "delete_two_utility_low": 0.0,
+          "fee": 0.5,
+          "gaps": 0,
+          "lag_ms": 1000,
+          "puts": 0,
+          "settlements_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utility_high": 0.0,
+          "utility_low": 0.0,
+          "daily_sha256": "5c875bc2db01e11c27161e4dc53c115dd04f4e109194e6d8a7a1a31ebab4aef2",
+          "daily_rows": 16
+        }
+      ],
+      "strict": false,
+      "worst_cash": 0.0,
+      "worst_utility": 0.0
+    }
+  }
+}
