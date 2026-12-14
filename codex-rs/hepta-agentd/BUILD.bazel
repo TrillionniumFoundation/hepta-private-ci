@@ -136,6 +136,86 @@ workspace_root_test(
     workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
 )
 
+# Exercise required-owner startup rejection with a matching read-only
+# no-default-features product. The public wrapper is an ordinary //... test;
+# only its private implementation binary follows the existing manual convention.
+rust_library(
+    name = "hepta-agentd-cognitive-readonly-product-lib",
+    testonly = True,
+    srcs = glob(["src/**/*.rs"]),
+    compile_data = _HCSN_PEN_FIXTURES + ["tests/support/intuition_policy_v3_fixture.rs"],
+    crate_features = [],
+    crate_name = "codex_hepta_agentd",
+    crate_root = "src/lib.rs",
+    edition = "2024",
+    target_compatible_with = _COGNITIVE_E2E_COMPATIBILITY,
+    visibility = ["//visibility:private"],
+    deps = all_crate_deps(),
+)
+
+rust_binary(
+    name = "hepta-agentd-cognitive-readonly-product-bin",
+    testonly = True,
+    srcs = glob(["src/**/*.rs"]),
+    crate_features = [],
+    crate_name = "codex_hepta_agentd",
+    crate_root = "src/main.rs",
+    edition = "2024",
+    rustc_env = {
+        "CARGO_BIN_NAME": "codex-hepta-agentd",
+    },
+    rustc_flags = WINDOWS_RUSTC_LINK_FLAGS + [
+        "--remap-path-prefix=../codex-rs=",
+        "--remap-path-prefix=codex-rs=",
+    ],
+    tags = ["manual"],
+    target_compatible_with = _COGNITIVE_E2E_COMPATIBILITY,
+    visibility = ["//visibility:private"],
+    deps = [":hepta-agentd-cognitive-readonly-product-lib"] + all_crate_deps(),
+)
+
+rust_test(
+    name = "hepta-agentd-cognitive-readonly-product-test-bin",
+    srcs = ["tests/cognitive_product_e2e.rs"] + glob(["tests/support/**/*.rs"]),
+    compile_data = _HCSN_PEN_FIXTURES + [
+        "src/native_terminal_owners_test_support.rs",
+        "tests/support/intuition_policy_v3_fixture.rs",
+    ],
+    crate_features = [],
+    crate_name = "cognitive_product_e2e",
+    crate_root = "tests/cognitive_product_e2e.rs",
+    data = glob(["tests/support/**"]),
+    edition = "2024",
+    rustc_flags = WINDOWS_RUSTC_LINK_FLAGS + [
+        "--remap-path-prefix=../codex-rs=",
+        "--remap-path-prefix=codex-rs=",
+    ],
+    tags = ["manual"],
+    target_compatible_with = _COGNITIVE_E2E_COMPATIBILITY,
+    visibility = ["//visibility:private"],
+    deps = [":hepta-agentd-cognitive-readonly-product-lib"] + all_crate_deps(
+        normal = True,
+        normal_dev = True,
+    ),
+)
+
+workspace_root_test(
+    name = "hepta-agentd-cognitive-readonly-product-test",
+    timeout = "long",
+    args = [
+        "--exact",
+        "cognitive_store_unavailable_fails_closed_before_provider",
+    ],
+    runfile_env = {
+        ":hepta-agentd-cognitive-readonly-product-bin": "CARGO_BIN_EXE_codex-hepta-agentd",
+    },
+    target_compatible_with = _COGNITIVE_E2E_COMPATIBILITY,
+    test_bin = ":hepta-agentd-cognitive-readonly-product-test-bin",
+    test_threads = 1,
+    visibility = ["//visibility:public"],
+    workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
+)
+
 # Caller evidence inspected by the Hepta contracts tests.
 exports_files(
     [
