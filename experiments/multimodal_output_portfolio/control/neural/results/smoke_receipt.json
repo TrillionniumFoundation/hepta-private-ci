@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.neural-cloud.receipt.v1",
+  "stage": "structural_smoke",
+  "request_id": "ndu-neural-portfolio-smoke-20261213-v2",
+  "provider": "colab",
+  "provider_job_id": "414debf7-5333-4946-9a08-a2d9ed9fb3ae",
+  "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+  "wrapper_source_sha256": "e16372dbea227a4a7041ad078e6afe529e3ec4f185497a6bd61cfe2148e09d5a",
+  "experiment_source_sha256": "9ba7ff07db3a3666290b8911b6668cfae8aa93f387ed11ffc2ae860af7ec7804",
+  "provider_timeout_seconds": 180,
+  "provider_terminal_state": "succeeded",
+  "compute_succeeded": true,
+  "state": "COLLECTED",
+  "release_confirmed": true,
+  "actual_accelerator": "T4",
+  "device": "cuda",
+  "device_name": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "script_elapsed_seconds": 10.632423328000016,
+  "artifact_sha256": "f9fe95f75cfed74e9a7bfeae9034aff01b924a6ff002df6289e138f19519e847",
+  "artifact_bytes": 164641,
+  "runs": [
+    {
+      "mode": "hepta",
+      "seed": 11,
+      "parameters": 11512,
+      "cuda_event_types": 49,
+      "blas_device_events": 20,
+      "device_us": 4131.914000000006
+    },
+    {
+      "mode": "ordinary",
+      "seed": 11,
+      "parameters": 11512,
+      "cuda_event_types": 41,
+      "blas_device_events": 20,
+      "device_us": 3577.139000000015
+    }
+  ],
+  "prior_unexecuted_plan_failure": "ACCOUNT_OR_REQUEST_BUSY on a different configured alias; no compute was started for that plan",
+  "scope": "Structural validation only; not the full three-seed scientific result."
+}
