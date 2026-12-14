@@ -1,0 +1,88 @@
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role.rs:26:pub enum CellRoleV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role.rs:40:impl CellRoleV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role.rs:147:    pub role: CellRoleV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role.rs:157:    pub fallback_role: Option<CellRoleV1>,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role.rs:255:pub struct CellDefinitionV2 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role.rs:260:    pub role: CellRoleV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role.rs:267:    pub fallback_role: Option<CellRoleV1>,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role.rs:272:impl CellDefinitionV2 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role.rs:357:    pub role: CellRoleV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role.rs:510:    fn profile(role: CellRoleV1) -> CellCapabilityProfileV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role.rs:522:            fallback_role: Some(CellRoleV1::Evaluator),
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role.rs:532:        let capability = profile(CellRoleV1::Representation);
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role.rs:534:        let definition = CellDefinitionV2 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role.rs:539:            role: CellRoleV1::Representation,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role.rs:546:            fallback_role: Some(CellRoleV1::Evaluator),
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role.rs:566:        let capability = profile(CellRoleV1::Predictor);
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role.rs:567:        let mut definition = CellDefinitionV2 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role.rs:572:            role: CellRoleV1::Decision,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role.rs:579:            fallback_role: Some(CellRoleV1::Evaluator),
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role.rs:587:        definition.role = CellRoleV1::Predictor;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role.rs:601:            role: CellRoleV1::Decision,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role.rs:625:        let mut capability = profile(CellRoleV1::Decision);
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role.rs:626:        capability.fallback_role = Some(CellRoleV1::Decision);
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates.rs:10:use crate::CellRoleV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates.rs:127:    pub parent_role: CellRoleV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates.rs:128:    pub child_role: CellRoleV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates.rs:202:    EmptyMetricProfile(CellRoleV1),
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates.rs:203:    EmptyMetricReceipt(CellRoleV1),
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates.rs:205:        expected: CellRoleV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates.rs:206:        actual: CellRoleV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs:1:use crate::CellRoleV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs:68:    pub const fn role(self) -> CellRoleV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs:75:            | Self::RepresentationMemory => CellRoleV1::Representation,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs:80:            | Self::MemoryReadSourceProvenance => CellRoleV1::MemoryRead,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs:86:            | Self::PredictorWorldRevisionCompatibility => CellRoleV1::Predictor,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs:91:            | Self::ValueNegativeTransfer => CellRoleV1::Value,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs:96:            | Self::DecisionTaskSuccess => CellRoleV1::Decision,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs:101:            | Self::EvaluatorRollbackPrecision => CellRoleV1::Evaluator,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs:106:            | Self::PlannerRecovery => CellRoleV1::Planner,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs:111:            | Self::RouterFallback => CellRoleV1::Router,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs:115:            | Self::ActionProposalExpiryHandling => CellRoleV1::ActionProposal,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs:120:            | Self::PlasticityResourceCost => CellRoleV1::Plasticity,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs:125:            | Self::CommunicationBackpressure => CellRoleV1::Communication,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs:226:    pub const fn standard_for_role(role: CellRoleV1) -> &'static [Self] {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs:228:            CellRoleV1::Representation => &[
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs:236:            CellRoleV1::MemoryRead => &[
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs:243:            CellRoleV1::Predictor => &[
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs:251:            CellRoleV1::Value => &[
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs:258:            CellRoleV1::Decision => &[
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs:265:            CellRoleV1::Evaluator => &[
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs:272:            CellRoleV1::Planner => &[
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs:279:            CellRoleV1::Router => &[
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs:286:            CellRoleV1::ActionProposal => &[
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs:292:            CellRoleV1::Plasticity => &[
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs:299:            CellRoleV1::Communication => &[
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_receipts.rs:9:use crate::CellRoleV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_receipts.rs:50:    pub role: CellRoleV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_receipts.rs:61:        role: CellRoleV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/metric_receipts.rs:143:    pub role: CellRoleV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/tests.rs:26:        parent_role: CellRoleV1::Decision,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/tests.rs:27:        child_role: CellRoleV1::Value,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/tests.rs:69:        CellRoleV1::Router,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/tests.rs:92:        role: CellRoleV1::Router,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/tests.rs:108:        CellRoleV1::Decision,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_gates/tests.rs:117:        role: CellRoleV1::Decision,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_split_admission.rs:16:use crate::CellRoleV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_split_admission.rs:35:    pub role: CellRoleV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_split_admission.rs:60:    pub role: CellRoleV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_split_admission.rs:172:    if evidence.role != CellRoleV1::Plasticity {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_split_admission_tests.rs:12:        CellRoleV1::Plasticity,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_split_admission_tests.rs:24:        role: CellRoleV1::Plasticity,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_split_admission_tests.rs:60:        role: CellRoleV1::Plasticity,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_split_metrics.rs:14:use crate::CellRoleV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_split_metrics.rs:35:    fn validate(&self, role: CellRoleV1) -> Result<(), RoleSplitMetricBindingErrorV1> {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_split_metrics.rs:51:    pub role: CellRoleV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_split_metrics.rs:131:    pub role: CellRoleV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_split_metrics.rs:175:        expected: CellRoleV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_split_metrics.rs:176:        actual: CellRoleV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_split_metrics_tests.rs:14:        CellRoleV1::Communication,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_split_metrics_tests.rs:35:        role: CellRoleV1::Communication,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_role_split_metrics_tests.rs:54:        role: CellRoleV1::Communication,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_split_proposal.rs:14:use crate::CellRoleV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_split_proposal.rs:27:    pub role: CellRoleV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_split_proposal.rs:132:    pub role: CellRoleV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_split_proposal_tests.rs:15:        role: CellRoleV1::Decision,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/cell_split_proposal_tests.rs:49:        role: CellRoleV1::Decision,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/lib.rs:41:pub use cell_role::CellDefinitionV2;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-types/src/lib.rs:44:pub use cell_role::CellRoleV1;

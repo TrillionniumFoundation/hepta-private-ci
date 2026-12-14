@@ -28,6 +28,8 @@ Hepta 可以继续发展成以有状态 cell 为执行单元、共享表示、�
 - [MODULE_MAP.md](MODULE_MAP.md)：40 个模块的责任人、源根和文件映射。
 - [SEVEN_CELL_AUDIT.md](SEVEN_CELL_AUDIT.md)：七职责实现、准确分支、
   实际回归、负结果与运行接线缺口。
+- [CONTRACT_WIRING_AUDIT.md](CONTRACT_WIRING_AUDIT.md)：整个 `codex-rs` 的角色契约引用、
+  V1 实际执行边界，以及双 objective 的历史兼容性与未定义业务关系。
 - [NEUROSCIENCE_AND_METHODS.zh-CN.md](NEUROSCIENCE_AND_METHODS.zh-CN.md)：
   一手研究、七职责逐项 HIA 路线、chosen-only 信用的可识别性与新目标。
 
@@ -39,6 +41,15 @@ Hepta 可以继续发展成以有状态 cell 为执行单元、共享表示、�
 ACT、LEARN 是功能 lineage；HNMF 七类记忆 population 又是另一层分类。
 研究分支相对固定主线为 diverged，242 ahead / 15,309 behind。
 因此，旧研究分支不能直接充当当前主线的完整后继。
+
+进一步对全 `codex-rs` 的 10,329 个 tracked 文件进行固定提交搜索：角色/V2 的
+88 处直接命中全部在 `hepta-types`；V2 的五处引用仅是定义、实现、两项测试和导出。
+实际执行 owner 消费另一套 V1。恢复这些历史只读契约的 PR 明确没有恢复旧 runtime，
+因此不能把这次恢复当作生产分化已经完成。
+
+双 `objective_digest` 的差异已在合法成功路径 golden 中固定，并且两者分别入摘要。
+未找到必须相等的规范，故未添加会破坏历史读取/摘要有效域的 equality 检查。
+已将这一校验边界写入 Rust 字段/方法文档；后续仍需明确目标的业务关系及 actual owner 的版本化 execution-binding。
 
 ## 本轮已实际复现
 
