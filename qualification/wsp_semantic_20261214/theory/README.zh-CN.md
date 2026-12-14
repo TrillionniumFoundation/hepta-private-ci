@@ -4,6 +4,8 @@
 
 跨多个 episode 连续递推、仅重置行权预算的全局扩展见 [GLOBAL_RESET.zh-CN.md](GLOBAL_RESET.zh-CN.md)。该补充给出归一化双阈值 Bellman、逐 episode 与全局最优不同的合法反例、直接生成的有理/整数 ReLU 图和独立合成验收。现有真实原生回放仍按每小时 terminal=0 的目标记录；真实跨小时联合事件律须另行识别。
 
+整数图之外的非格点查询误差见 [THRESHOLD_QUANTIZATION.zh-CN.md](THRESHOLD_QUANTIZATION.zh-CN.md)：在前缀精确 carry 的额外契约下，得到跨 reset 的全时域量化后悔界、严格正损失例及直接规划 q 的方法。这里仍区分原生已执行的有限格点、新的数学包装与尚未识别的真实条件律。
+
 这里只讨论有限时域的截断 NDU。令 K>0，0<γ≤1，C(x)=min(K,max(−K,x))，终端 U_T=0，逐路径定义
 
 \[
