@@ -188,9 +188,10 @@ fn open_exact_file(
     if !metadata.is_file() || metadata.nlink() != 1 {
         return invalid("plasticity iteration journal must have one regular file identity");
     }
+    let identity = rustix::fs::fstat(&file).map_err(std::io::Error::from)?;
     let entry = rustix::fs::statat(&directory, name, AtFlags::SYMLINK_NOFOLLOW)
         .map_err(std::io::Error::from)?;
-    if metadata.dev() != entry.st_dev || metadata.ino() != entry.st_ino {
+    if identity.st_dev != entry.st_dev || identity.st_ino != entry.st_ino {
         return invalid("plasticity iteration journal identity changed during open");
     }
     Ok((file, directory))
