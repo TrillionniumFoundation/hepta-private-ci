@@ -168,7 +168,7 @@
         "deployed fleet revocation wire fanout and measured convergence/freshness SLA",
         "external durable anti-rollback oracle for legacy final-use state",
         "attested trusted-time service and clock rollback detection",
-        "cross-platform durable authority backend",
+        "selected-host qualification of existing Unix and Windows durable backends and implementation on other platforms",
         "selected product-process activation and operator acceptance"
       ],
       "sourceAnchors": [
@@ -180,7 +180,6 @@
             "pub struct VerifiedUseToken",
             "pub fn claim_final_use(",
             "pub fn deliver_final_use",
-            "verify_strict",
             "const MAX_LIFETIME_MS: u64 = 300_000;"
           ]
         },
@@ -227,7 +226,15 @@
             "pub struct FleetAuthorityPort",
             "pub fn issue(",
             ".verify_use(",
-            ".with_verified_use("
+            "dispatch_authority_lease_with_witness("
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-contracts/src/final_use_claim.rs",
+          "mustContain": [
+            "pub fn claim(",
+            ".verify_strict(",
+            "claim_verified"
           ]
         }
       ]
@@ -255,7 +262,12 @@
         "atomic SQLite OperationIntentV1 and source outbox owner",
         "bounded durable dispatch attempts expiry renewal backoff and takeover",
         "full semantic final-use dispatch destination CAS and independent terminal reconciliation",
-        "explicit Agentd daemon lifecycle composition with observer-only reconciler and fail-closed default"
+        "explicit Agentd daemon lifecycle composition with observer-only reconciler and fail-closed default",
+        "atomic durable operation ledger and source outbox co-commit",
+        "bounded leased outbox claims with generation fencing and crash-reopen takeover",
+        "final-use authority dispatch admission with indeterminate recovery and terminal reconciliation",
+        "destination-owner transaction dedupe primitive with immutable apply receipts",
+        "bounded retention tombstones and backlog metrics"
       ],
       "targetOnlyCapabilities": [
         "external production authority/grant enrollment and selected-host activation",
@@ -336,7 +348,16 @@
           "mustContain": [
             "run_production_operation_reconciler",
             "attach_production_operations",
-            "CompletedRuntimeTask::Operations"
+            "\"production-operation-reconciler\"",
+            "tasks.spawn_required("
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-operations/src/lib.rs",
+          "mustContain": [
+            "pub use durable_store::DurableOperationStore;",
+            "pub use durable_model::OperationIntentV1 as DurableOperationIntentV1;",
+            "pub use model::OperationIntentV1;"
           ]
         }
       ]
@@ -480,7 +501,7 @@
         "Bao KV-v2 operation quota final-use and signed settlement composition"
       ],
       "targetOnlyCapabilities": [
-        "production-durable kernel.operations transaction owner",
+        "selected product binding and qualification of an existing durable kernel.operations owner with the Bao caller",
         "independently operated issuer key trusted-time and checkpoint services",
         "distributed multi-host AuthBus ownership",
         "target-host qualification independent acceptance promotion and release"
@@ -499,7 +520,7 @@
         {
           "path": "codex-rs/hepta-authbus/src/host.rs",
           "mustContain": [
-            "pub struct AuthBusAuthorityHost",
+            "pub(crate) struct AuthBusAuthorityHost",
             "pub async fn sync_checkpoint",
             "pub async fn reserve(",
             "pub async fn settle("
@@ -571,6 +592,17 @@
             "FinalUseAuthority",
             "settle_observed"
           ]
+        },
+        {
+          "path": "codex-rs/hepta-authbus/src/owner.rs",
+          "mustContain": [
+            "pub struct AuthBusAuthorityOwner",
+            "pub struct AuthBusAdminPort",
+            "pub struct AuthBusEffectPort",
+            "pub struct AuthBusReadPort",
+            "pub async fn bootstrap_new(",
+            "pub async fn open("
+          ]
         }
       ],
       "namedProductCallers": [
@@ -603,8 +635,8 @@
       "targetOnlyCapabilities": [
         "secret mutation",
         "generic secret lease renewal API",
-        "durable operation and evidence composition",
-        "fleet revocation distribution and freshness enforcement",
+        "selected durable operation owner and evidence composition",
+        "deployed fleet revocation distribution and measured freshness SLA",
         "automatic production enrollment and selected process caller"
       ],
       "sourceAnchors": [
@@ -635,7 +667,7 @@
           "path": "codex-rs/hepta-bao-adapter/README.md",
           "mustContain": [
             "Authorized HeptaBao HTTPS consumer",
-            "Only read operations exist here"
+            "Provider 401/403 is denied;"
           ]
         }
       ]

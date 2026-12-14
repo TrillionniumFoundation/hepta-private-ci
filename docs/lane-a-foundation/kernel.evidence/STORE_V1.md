@@ -16,6 +16,7 @@ ordered and checksum-bound:
 9. `0009_authbus_replay.sql`
 10. `0010_authbus_outbox.sql`
 11. `0011_qualification_evidence.sql`
+12. `0012_authbus_recovery.sql`
 
 Unknown, missing, incomplete, failed or checksum-mismatched migration rows cause
 store open to **fail closed**. They are never treated as an empty, current or
@@ -42,6 +43,11 @@ manifest checks, canonical qualification-row reconstruction/digest verification,
 lineage validation, provider projections/effect validation and foreign-key
 checks. `open_existing_read_only` requires an existing complete lineage and
 never creates or migrates it.
+
+Migration `0012` records the AuthBus replay checkpoint, pending successor
+publication and retired issuer epochs. The schema is part of the same exact
+migration and integrity checks; its existence does not supply an independently
+retained external witness.
 
 ## Concurrency
 
