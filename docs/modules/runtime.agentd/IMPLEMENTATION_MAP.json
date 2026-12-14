@@ -310,16 +310,34 @@
       "delegatedCallees": [
         {
           "path": "codex-rs/hepta-learning-ledger/src/production.rs",
-          "symbol": "LedgerWriter"
+          "symbol": "LedgerWriter",
+          "ownerModule": "learning.ledger",
+          "buildTarget": "codex-hepta-learning-ledger",
+          "role": "sole_writer_policy_recording"
         }
       ],
       "tests": [
-        "codex-rs/hepta-agentd/src/intuition_policy_recording_tests.rs",
-        "codex-rs/hepta-agentd/src/intelligence_learning_host_tests.rs"
+        {
+          "path": "codex-rs/hepta-agentd/src/intuition_policy_recording_tests.rs",
+          "kind": "normal_native_source_fixture",
+          "command": "just test --locked -p codex-hepta-agentd --lib"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/intelligence_learning_host_tests.rs",
+          "kind": "normal_native_source_fixture",
+          "command": "just test --locked -p codex-hepta-agentd --lib"
+        }
       ],
       "sourceSemantics": "Locks outbox then the sole existing writer; full prepared proof and fresh admission are checked under that writer. Known committed and physically unknown facts remain distinct. Observation-only recovery cannot append without the missing proof.",
       "sourcePathExists": true,
-      "sourceBlob": "ba0d43772b435e01ad9f86e5cbd942c8a9fd3d9b"
+      "sourceBlob": "ba0d43772b435e01ad9f86e5cbd942c8a9fd3d9b",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-agentd/src/intelligence_policy_recording.rs",
+        "symbol": "pub(crate) fn record_policy_decision(",
+        "buildTarget": "codex-hepta-agentd"
+      },
+      "buildTarget": "codex-hepta-agentd"
     },
     {
       "operation": "advertise_configured_canonical_capability",
@@ -331,11 +349,22 @@
       "authority": "none",
       "delegatedCallees": [],
       "tests": [
-        "codex-rs/hepta-agentd/src/intuition_policy_capability_tests.rs"
+        {
+          "path": "codex-rs/hepta-agentd/src/intuition_policy_capability_tests.rs",
+          "kind": "normal_native_source_fixture",
+          "command": "just test --locked -p codex-hepta-agentd --lib"
+        }
       ],
       "sourceSemantics": "The actual response requires the runner/provider pair and the existing serving-profile host predicate. Missing or legacy Production host does not advertise; explicit Development/Test compatibility remains. This is configuration readiness, not current request admission.",
       "sourcePathExists": true,
-      "sourceBlob": "aa7423c500dbc05d98dce17693d43c14b24dbe05"
+      "sourceBlob": "aa7423c500dbc05d98dce17693d43c14b24dbe05",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-agentd/src/state.rs",
+        "symbol": "canonical_intelligence_enabled",
+        "buildTarget": "codex-hepta-agentd"
+      },
+      "buildTarget": "codex-hepta-agentd"
     },
     {
       "operation": "retrieval_context_provider",
