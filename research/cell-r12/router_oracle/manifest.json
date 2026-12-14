@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.router-oracle.numeric-repair.v1",
+  "observed_utc": "2026-12-14T01:43:38.684997+00:00",
+  "base_commit": "e76b324a27d8fdb4a3aeddbf2794123c860c48d5",
+  "candidate_commit": "56fafd93fbd57580b78ce4e6e6e4fbd090829997",
+  "python": "3.12.16",
+  "correction": [
+    "Reject negative uncertainty like native CellHeadV1::evaluate",
+    "Reject incomplete or extra parameter/bias rows instead of zip truncation",
+    "Match native numerical dimensions and Q24 integer/range/threshold acceptance"
+  ],
+  "source_contracts": [
+    "codex-rs/hepta-neuron/src/cell_head.rs",
+    "codex-rs/hepta-neuron/src/shared_encoder.rs"
+  ],
+  "red": {
+    "command": "python -m unittest discover -s qualification/cell_circuit_route_20261208 -p test_router_math.py -v",
+    "exit": 1,
+    "methods": 9,
+    "failed_subtests": 18,
+    "errored_subtests": 1
+  },
+  "green": {
+    "command": "python -m unittest discover -s qualification/cell_circuit_route_20261208 -p test_*.py -v",
+    "exit": 0,
+    "methods": 16,
+    "failed": 0,
+    "new_methods": 9,
+    "prior_methods": 7,
+    "exact_rational_cases": 32
+  },
+  "format": {
+    "command": "/workspace/scratch/34a59fc4ba50/task-bin/just fmt",
+    "working_directory": "codex-rs",
+    "exit": 0,
+    "result": "No changed files need formatting. Qualification Python paths have no configured formatter. No source changed; tests were not rerun afterwards."
+  },
+  "limits": [
+    "Python numerical/adapter tests only; no new native binary or full Rust workspace execution",
+    "No historic source, experiment, model, or result file rewritten",
+    "Native identity/owner/generation checks remain outside this numerical oracle"
+  ],
+  "files": {
+    "qualification/cell_circuit_route_20261208/router_math.py": "d7be0b14d5a73365d48cb0a13c70c75dddc4f43deb97f8b6d2556b83945163ba",
+    "qualification/cell_circuit_route_20261208/test_router_math.py": "d82e936d22485d13a9f573caefbc330bbf62aa12accb6e75d6f16a0f2e26ff3d"
+  },
+  "evidence_files": {
+    "fmt.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "fmt.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fmt.stdout": "b6a6d5ad920f48c9b49a3ca8c2308227b7849b9e0a498dc452f3a7bd2f7fb752",
+    "green.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "green.stderr": "f48cc84783a8c16a8a2fb125a0decc30654163dc23f9ac8480de0ca7385de596",
+    "green.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "red.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "red.stderr": "1a0ccabe48d1f5d6a96f83d9604fb2ce4e7bcd68159ff7bf01c53c3d12b83f35",
+    "red.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "router_math.before.py": "df62aff3d50ff044f92043ee06755e78aadd961b13de56e329ddccb7aa3739bb",
+    "router_math.py": "d7be0b14d5a73365d48cb0a13c70c75dddc4f43deb97f8b6d2556b83945163ba",
+    "test_router_math.py": "d82e936d22485d13a9f573caefbc330bbf62aa12accb6e75d6f16a0f2e26ff3d"
+  }
+}
