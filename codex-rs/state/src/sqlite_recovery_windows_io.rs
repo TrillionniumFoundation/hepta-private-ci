@@ -40,5 +40,5 @@ pub(super) fn read_exact_from(file: &File, buffer: &mut [u8], mut offset: u64) -
 
 #[cfg(test)]
 pub(in crate::sqlite_recovery) fn read_exact_at(file: &File, bytes: &mut [u8]) -> io::Result<()> {
-    read_exact_from(file, bytes, 0)
+    read_exact_from(file, bytes, /*offset*/ 0)
 }

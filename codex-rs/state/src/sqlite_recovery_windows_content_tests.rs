@@ -16,11 +16,11 @@ fn retained_windows_reads_restore_cursor_after_success_and_short_read() -> anyho
     guard.verify_inspection_unchanged()?;
     assert_eq!(cursor.stream_position()?, 7);
     let mut bytes = vec![0; b"original database bytes".len()];
-    object.read_exact_at(&mut bytes, 0)?;
+    object.read_exact_at(&mut bytes, /*offset*/ 0)?;
     assert_eq!(bytes, b"original database bytes");
     assert_eq!(cursor.stream_position()?, 7);
     bytes.push(0);
-    assert!(object.read_exact_at(&mut bytes, 0).is_err());
+    assert!(object.read_exact_at(&mut bytes, /*offset*/ 0).is_err());
     assert_eq!(cursor.stream_position()?, 7);
     guard.verify_inspection_unchanged()?;
     assert_eq!(cursor.stream_position()?, 7);
