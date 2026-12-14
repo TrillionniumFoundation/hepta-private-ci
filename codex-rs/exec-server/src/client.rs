@@ -3168,7 +3168,7 @@ mod tests {
         let lazy = LazyRemoteExecServerClient::new(
             ExecServerTransportParams::websocket_url(
                 "ws://127.0.0.1:0".to_owned(),
-                Duration::from_secs(1),
+                Duration::from_secs(/*secs*/ 1),
             ),
             HttpClientFactory::new(OutboundProxyPolicy::ReqwestDefault),
         );
@@ -3213,7 +3213,7 @@ mod tests {
             .await;
         });
 
-        let result = timeout(Duration::from_secs(3), discovery)
+        let result = timeout(Duration::from_secs(/*secs*/ 3), discovery)
             .await
             .expect("discovery should finish")
             .expect("discovery task should not panic")
