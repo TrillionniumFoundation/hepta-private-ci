@@ -1,0 +1,363 @@
+{
+  "schema": "hepta.output-control.finite-reference.v1",
+  "claim": "exact_known_finite_model_only",
+  "utility_profile": "nested entropic CE of terminal quality minus urgency-priced refinements; decoding is a reserved physical cost, with no separate utility price",
+  "comparison": "same hard budget ceiling; actual consumption is reported separately and need not be equal",
+  "uses_neural_model": false,
+  "uses_real_multimodal_data": false,
+  "source_sha256": {
+    "finite_control.py": "fc99fb06469f7d45afb53cdfffd65500d9e076b589208f191cc33106e23e8132",
+    "finite_benchmark.py": "bf9eb6d5601f428e4b2130269722657a35138eccec1f99d0a7e46360a1c780ab"
+  },
+  "python": "3.13.18",
+  "elapsed_seconds": 15.258939604000005,
+  "delayed_complementarity": {
+    "optimal": 0.8,
+    "greedy": 0.0,
+    "optimal_first_action": 0
+  },
+  "results": [
+    {
+      "context": "balanced",
+      "probabilities": [
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "joint_weight": 0.0,
+      "registered_risk_aversion": 0.4,
+      "physical_budget_including_decode": 7,
+      "exact_bellman_utility": 0.9080729732837098,
+      "exact_bellman_first_action": 0,
+      "greedy_utility": 0.9080729732837098,
+      "balanced_fixed_utility": 0.8204169651393289,
+      "best_length_bounded_plan_utility": 0.8204169651393289,
+      "best_length_bounded_plan": [
+        0,
+        1,
+        0,
+        1,
+        2,
+        3
+      ],
+      "plan_class": "length<=6, completed modalities skipped; NOT all possible precommitted schedules",
+      "length_bounded_plans_exhaustively_evaluated": 5461,
+      "best_static_priority_with_completion_feedback_utility": 0.9080729732837098,
+      "best_static_priority": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "static_priorities_exhaustively_evaluated": 24,
+      "best_priority_physical_cost": {
+        "expected_terminal_quality": 0.970624,
+        "expected_physical_cost": 5.8531200000000005,
+        "maximum_physical_cost": 7,
+        "probability_mass": 1.0,
+        "terminal_paths": 57
+      },
+      "optimal_physical_cost": {
+        "expected_terminal_quality": 0.970624,
+        "expected_physical_cost": 5.8531200000000005,
+        "maximum_physical_cost": 7,
+        "probability_mass": 1.0,
+        "terminal_paths": 57
+      },
+      "greedy_physical_cost": {
+        "expected_terminal_quality": 0.970624,
+        "expected_physical_cost": 5.8531200000000005,
+        "maximum_physical_cost": 7,
+        "probability_mass": 1.0,
+        "terminal_paths": 57
+      },
+      "bellman_states": 163
+    },
+    {
+      "context": "balanced",
+      "probabilities": [
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "joint_weight": 0.75,
+      "registered_risk_aversion": 0.4,
+      "physical_budget_including_decode": 7,
+      "exact_bellman_utility": 0.8441169826101782,
+      "exact_bellman_first_action": 0,
+      "greedy_utility": 0.8441169826101782,
+      "balanced_fixed_utility": 0.5743245246265997,
+      "best_length_bounded_plan_utility": 0.5743245246265997,
+      "best_length_bounded_plan": [
+        0,
+        1,
+        0,
+        1,
+        2,
+        3
+      ],
+      "plan_class": "length<=6, completed modalities skipped; NOT all possible precommitted schedules",
+      "length_bounded_plans_exhaustively_evaluated": 5461,
+      "best_static_priority_with_completion_feedback_utility": 0.8441169826101782,
+      "best_static_priority": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "static_priorities_exhaustively_evaluated": 24,
+      "best_priority_physical_cost": {
+        "expected_terminal_quality": 0.918496,
+        "expected_physical_cost": 5.8531200000000005,
+        "maximum_physical_cost": 7,
+        "probability_mass": 1.0,
+        "terminal_paths": 57
+      },
+      "optimal_physical_cost": {
+        "expected_terminal_quality": 0.918496,
+        "expected_physical_cost": 5.8531200000000005,
+        "maximum_physical_cost": 7,
+        "probability_mass": 1.0,
+        "terminal_paths": 57
+      },
+      "greedy_physical_cost": {
+        "expected_terminal_quality": 0.918496,
+        "expected_physical_cost": 5.8531200000000005,
+        "maximum_physical_cost": 7,
+        "probability_mass": 1.0,
+        "terminal_paths": 57
+      },
+      "bellman_states": 163
+    },
+    {
+      "context": "unequal",
+      "probabilities": [
+        0.95,
+        0.85,
+        0.65,
+        0.55
+      ],
+      "joint_weight": 0.0,
+      "registered_risk_aversion": 0.4,
+      "physical_budget_including_decode": 7,
+      "exact_bellman_utility": 0.8694736854301925,
+      "exact_bellman_first_action": 1,
+      "greedy_utility": 0.869014248731701,
+      "balanced_fixed_utility": 0.7355696987372342,
+      "best_length_bounded_plan_utility": 0.803030735479178,
+      "best_length_bounded_plan": [
+        3,
+        0,
+        2,
+        1,
+        2,
+        3
+      ],
+      "plan_class": "length<=6, completed modalities skipped; NOT all possible precommitted schedules",
+      "length_bounded_plans_exhaustively_evaluated": 5461,
+      "best_static_priority_with_completion_feedback_utility": 0.8690174039150034,
+      "best_static_priority": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "static_priorities_exhaustively_evaluated": 24,
+      "best_priority_physical_cost": {
+        "expected_terminal_quality": 0.9369285703125,
+        "expected_physical_cost": 6.13395625,
+        "maximum_physical_cost": 7,
+        "probability_mass": 1.0,
+        "terminal_paths": 57
+      },
+      "optimal_physical_cost": {
+        "expected_terminal_quality": 0.936924078125,
+        "expected_physical_cost": 6.13395625,
+        "maximum_physical_cost": 7,
+        "probability_mass": 1.0,
+        "terminal_paths": 57
+      },
+      "greedy_physical_cost": {
+        "expected_terminal_quality": 0.9369314140625,
+        "expected_physical_cost": 6.13395625,
+        "maximum_physical_cost": 7,
+        "probability_mass": 1.0,
+        "terminal_paths": 57
+      },
+      "bellman_states": 163
+    },
+    {
+      "context": "unequal",
+      "probabilities": [
+        0.95,
+        0.85,
+        0.65,
+        0.55
+      ],
+      "joint_weight": 0.75,
+      "registered_risk_aversion": 0.4,
+      "physical_budget_including_decode": 7,
+      "exact_bellman_utility": 0.723284466884178,
+      "exact_bellman_first_action": 2,
+      "greedy_utility": 0.7227842152516564,
+      "balanced_fixed_utility": 0.37773028415888565,
+      "best_length_bounded_plan_utility": 0.5466687942457122,
+      "best_length_bounded_plan": [
+        3,
+        0,
+        2,
+        1,
+        2,
+        3
+      ],
+      "plan_class": "length<=6, completed modalities skipped; NOT all possible precommitted schedules",
+      "length_bounded_plans_exhaustively_evaluated": 5461,
+      "best_static_priority_with_completion_feedback_utility": 0.7227915677764237,
+      "best_static_priority": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "static_priorities_exhaustively_evaluated": 24,
+      "best_priority_physical_cost": {
+        "expected_terminal_quality": 0.813398900390625,
+        "expected_physical_cost": 6.13395625,
+        "maximum_physical_cost": 7,
+        "probability_mass": 1.0,
+        "terminal_paths": 57
+      },
+      "optimal_physical_cost": {
+        "expected_terminal_quality": 0.8133748320312499,
+        "expected_physical_cost": 6.133956250000001,
+        "maximum_physical_cost": 7,
+        "probability_mass": 1.0,
+        "terminal_paths": 57
+      },
+      "greedy_physical_cost": {
+        "expected_terminal_quality": 0.813399611328125,
+        "expected_physical_cost": 6.13395625,
+        "maximum_physical_cost": 7,
+        "probability_mass": 1.0,
+        "terminal_paths": 57
+      },
+      "bellman_states": 163
+    },
+    {
+      "context": "difficult_video",
+      "probabilities": [
+        0.9,
+        0.9,
+        0.9,
+        0.3
+      ],
+      "joint_weight": 0.0,
+      "registered_risk_aversion": 0.4,
+      "physical_budget_including_decode": 7,
+      "exact_bellman_utility": 0.8301198261390372,
+      "exact_bellman_first_action": 0,
+      "greedy_utility": 0.8297862685371392,
+      "balanced_fixed_utility": 0.73964406719647,
+      "best_length_bounded_plan_utility": 0.7671241897187986,
+      "best_length_bounded_plan": [
+        3,
+        0,
+        1,
+        2,
+        3,
+        3
+      ],
+      "plan_class": "length<=6, completed modalities skipped; NOT all possible precommitted schedules",
+      "length_bounded_plans_exhaustively_evaluated": 5461,
+      "best_static_priority_with_completion_feedback_utility": 0.8297862685371392,
+      "best_static_priority": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "static_priorities_exhaustively_evaluated": 24,
+      "best_priority_physical_cost": {
+        "expected_terminal_quality": 0.9005715000000001,
+        "expected_physical_cost": 6.3439,
+        "maximum_physical_cost": 7,
+        "probability_mass": 1.0,
+        "terminal_paths": 57
+      },
+      "optimal_physical_cost": {
+        "expected_terminal_quality": 0.90045,
+        "expected_physical_cost": 6.3439,
+        "maximum_physical_cost": 7,
+        "probability_mass": 1.0,
+        "terminal_paths": 57
+      },
+      "greedy_physical_cost": {
+        "expected_terminal_quality": 0.9005715000000001,
+        "expected_physical_cost": 6.3439,
+        "maximum_physical_cost": 7,
+        "probability_mass": 1.0,
+        "terminal_paths": 57
+      },
+      "bellman_states": 163
+    },
+    {
+      "context": "difficult_video",
+      "probabilities": [
+        0.9,
+        0.9,
+        0.9,
+        0.3
+      ],
+      "joint_weight": 0.75,
+      "registered_risk_aversion": 0.4,
+      "physical_budget_including_decode": 7,
+      "exact_bellman_utility": 0.5775014948332566,
+      "exact_bellman_first_action": 0,
+      "greedy_utility": 0.5770379313750666,
+      "balanced_fixed_utility": 0.3210139123417067,
+      "best_length_bounded_plan_utility": 0.4686893470122366,
+      "best_length_bounded_plan": [
+        3,
+        0,
+        1,
+        2,
+        3,
+        3
+      ],
+      "plan_class": "length<=6, completed modalities skipped; NOT all possible precommitted schedules",
+      "length_bounded_plans_exhaustively_evaluated": 5461,
+      "best_static_priority_with_completion_feedback_utility": 0.5770379313750666,
+      "best_static_priority": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "static_priorities_exhaustively_evaluated": 24,
+      "best_priority_physical_cost": {
+        "expected_terminal_quality": 0.677851875,
+        "expected_physical_cost": 6.3439,
+        "maximum_physical_cost": 7,
+        "probability_mass": 1.0,
+        "terminal_paths": 57
+      },
+      "optimal_physical_cost": {
+        "expected_terminal_quality": 0.6778214999999999,
+        "expected_physical_cost": 6.3439,
+        "maximum_physical_cost": 7,
+        "probability_mass": 1.0,
+        "terminal_paths": 57
+      },
+      "greedy_physical_cost": {
+        "expected_terminal_quality": 0.677851875,
+        "expected_physical_cost": 6.3439,
+        "maximum_physical_cost": 7,
+        "probability_mass": 1.0,
+        "terminal_paths": 57
+      },
+      "bellman_states": 163
+    }
+  ]
+}
