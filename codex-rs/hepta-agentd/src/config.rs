@@ -724,7 +724,7 @@ fn require_exact_path(actual: &Path, expected: &Path, label: &str) -> Result<(),
 mod tests;
 
 #[cfg(test)]
-#[path = "compaction_recovery_runtime_test_support.rs"]
+#[path = "compaction_recovery_runtime_fixture_tests.rs"]
 mod compaction_recovery_test_support;
 
 #[cfg(test)]
