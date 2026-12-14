@@ -58,7 +58,7 @@ impl Fixture {
                 scope_digest: d("cell-owner-journal"),
                 objective_digest: d("journal-owner"),
             },
-            checked(Generation::new(1)),
+            checked(Generation::new(/*value*/ 1)),
             /*max_records*/ 64,
         ))
     }
@@ -146,7 +146,7 @@ fn mismatched_admission_cannot_write_unreplayable_history() {
             ChangedBinding::Config => invalid.model_request.config_id = id("other-config"),
             ChangedBinding::Model => invalid.model_request.model_id = id("other-model"),
             ChangedBinding::Generation => {
-                invalid.model_request.generation = checked(Generation::new(2))
+                invalid.model_request.generation = checked(Generation::new(/*value*/ 2))
             }
             ChangedBinding::Encoder => invalid.model_request.encoder_digest = d("other-encoder"),
             ChangedBinding::Head => invalid.model_request.head_digest = d("other-head"),
@@ -459,7 +459,7 @@ fn journal_lock_excludes_a_second_owner_before_it_reads_or_repairs() {
             scope_digest: d("cell-owner-journal"),
             objective_digest: d("journal-owner"),
         },
-        checked(Generation::new(1)),
+        checked(Generation::new(/*value*/ 1)),
         /*max_records*/ 64,
     ));
     assert!(matches!(
