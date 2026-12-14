@@ -1,0 +1,64 @@
+{
+  "cloud_commands": [
+    "python3 -B verify.py --panel inputs/panel.json --output cloud_verified.json",
+    "python3 -B audit.py --panel inputs/panel.json --output cloud_audited.json"
+  ],
+  "expected_output_equivalence": {
+    "cloud_audited.json": "audit_results.json",
+    "cloud_verified.json": "verification.json"
+  },
+  "external_inputs": {
+    "../../decentralized-cell-learning-r14-20261213/outcome/panel.json": {
+      "bytes": 63063,
+      "git_blob": "b778ab2793c042bfe87b1a292a2d5435dd581f56",
+      "sha256": "ea9b1a0a899c99fe90b2fc356685d443634158889e5d6f8d8882d0a76a721102"
+    }
+  },
+  "files": {
+    "PROTOCOL.md": {
+      "bytes": 5462,
+      "sha256": "f3b4ad4c40a78c4187efd90e3705dcd4421404b67a77fb3bd7dc38d197230b30"
+    },
+    "README.zh-CN.md": {
+      "bytes": 6131,
+      "sha256": "0207f0d9cae0c1dd0b87a1294af0bf043a7deb29fd3918e61d67987496119ba1"
+    },
+    "THEORY.zh-CN.md": {
+      "bytes": 5061,
+      "sha256": "242bf98beeff8a1692b980984c202b26cdafbce48f7d787614dfba6184c2aed3"
+    },
+    "audit.py": {
+      "bytes": 6265,
+      "sha256": "16ae290508374bad5337ab4df22c708962fb3e572699a5d1df572824a9fe57ff"
+    },
+    "audit_results.json": {
+      "bytes": 366,
+      "sha256": "8957bc89bf0c360e77075533e24c5d5491cc0a55ddf0d79d38f5055333c3814c"
+    },
+    "optimized_rejection.json": {
+      "bytes": 367,
+      "sha256": "67a63cafabf50df24b43611ab0d420834a20d087a03ad993d59139dd4ee9164d"
+    },
+    "results.json": {
+      "bytes": 2266402,
+      "sha256": "33bf600932b18c24f3ed826489056263d7699aadee4787d4553fe25a4a2cd8b7"
+    },
+    "retry.py": {
+      "bytes": 9546,
+      "sha256": "92583175eb834f9c0dd6ad0475f3e56e8c30ff2bb8a2129b01d2ce6bb254e987"
+    },
+    "verification.json": {
+      "bytes": 1048,
+      "sha256": "09b3dcefc1b75398ef1fe33e3205b20690d046b772ba5f01173cf9709b0c079b"
+    },
+    "verify.py": {
+      "bytes": 5932,
+      "sha256": "96e83541e38bb3b248132e0c63e77b31ed6bb2b2075ce32d05e5a457a7a155b3"
+    }
+  },
+  "frozen_date": "2026-12-14",
+  "input_parent_commit": "4740b5d39213ee9e807586de92b5119c446a5e18",
+  "published_protocol_commit": "85b4afe71d88f25e23035895f19033e69f620025",
+  "schema": "hepta.r17.circuit.artifact-manifest.v1",
+  "scope": "Frozen empirical-marginal computation; no live agent, new sample, or operational retry."
+}

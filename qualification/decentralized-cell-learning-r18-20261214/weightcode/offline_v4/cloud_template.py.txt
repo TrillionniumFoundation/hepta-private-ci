@@ -1,0 +1,215 @@
+"""Single bounded cloud task; retained failures, outputs and complete process accounting."""
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import resource
+import subprocess
+import signal
+import sys
+import time
+import traceback
+import zipfile
+
+DRIVER = __DRIVER__
+MANIFEST = __MANIFEST__
+PROTOCOL = __PROTOCOL__
+OFFLINE_PROTOCOL = __OFFLINE_PROTOCOL__
+SUPERVISOR = __SUPERVISOR__
+SUPERVISOR_PROTOCOL = __SUPERVISOR_PROTOCOL__
+ROOT = Path.cwd() / "cell-r18-weightcode-scan-f14e-v4"
+BEGAN_WALL, BEGAN_CPU = time.perf_counter_ns(), time.process_time_ns()
+INITIAL_USAGE = resource.getrusage(resource.RUSAGE_CHILDREN)
+ROOT.mkdir(exist_ok=False)
+wrapper = ROOT / "wrapper"
+wrapper.mkdir()
+record = {"schema":"r18-weightcode-cloud-execution-v1","complete":False,
+          "child_exit_code":None,"timed_out":False,"stages":[],"performance_comparison":False}
+for name, text in (("replay.py",DRIVER),("UPSTREAM_SOURCE_MANIFEST.json",MANIFEST),("PROTOCOL.md",PROTOCOL),("TRANSPORT_PROTOCOL.md",OFFLINE_PROTOCOL),
+                   ("supervise_command_v3.py",SUPERVISOR),("SUPERVISOR_V3_PROTOCOL.md",SUPERVISOR_PROTOCOL)):
+    with (ROOT/name).open("x",encoding="utf-8") as handle:
+        handle.write(text)
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def dump(path, value):
+    with path.open("x",encoding="utf-8") as handle:
+        json.dump(value,handle,indent=2,sort_keys=True,allow_nan=False)
+        handle.write("\n")
+
+
+def remaining():
+    seconds = 875 - (time.perf_counter_ns()-BEGAN_WALL)/1e9
+    if seconds <= 1:
+        raise TimeoutError("Complete task budget exhausted before next stage")
+    return seconds
+
+
+def command(name, argv, timeout):
+    before_cpu,before_wall=time.process_time_ns(),time.perf_counter_ns()
+    before_child=resource.getrusage(resource.RUSAGE_CHILDREN)
+    budget=min(timeout,remaining())
+    if budget<=6:
+        raise TimeoutError("No time remains for command and bounded cleanup")
+    supervision_path=wrapper/(name+".supervisor.json")
+    supervised=[sys.executable,"-u","-B",str(ROOT/"supervise_command_v3.py"),
+                "--timeout",str(budget-6),"--report",str(supervision_path),"--",*argv]
+    code=None
+    outer_expired=False
+    with (wrapper/(name+".stdout")).open("xb") as stdout, (wrapper/(name+".stderr")).open("xb") as stderr:
+        process=subprocess.Popen(supervised,stdout=stdout,stderr=stderr,start_new_session=True)
+        try:
+            code=process.wait(timeout=budget)
+        except subprocess.TimeoutExpired:
+            outer_expired=True
+            record["timed_out"]=True
+            record["descendant_cleanup_unconfirmed"]=True
+            # This stops only the supervisor's group. Without its terminal
+            # ECHILD receipt the descendants remain explicitly unconfirmed.
+            try:
+                os.killpg(process.pid,signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            process.wait(timeout=1)
+    supervision=json.loads(supervision_path.read_text()) if supervision_path.exists() else None
+    clean=bool(supervision and supervision.get("cleanup_confirmed_no_children"))
+    if supervision and supervision.get("timed_out"):
+        record["timed_out"]=True
+    after_child=resource.getrusage(resource.RUSAGE_CHILDREN)
+    phase=dict(name=name,returncode=code,
+        command_exit_code=supervision.get("command_exit_code") if supervision else None,
+        cleanup_confirmed_no_children=clean,outer_timeout=outer_expired,
+        parent_cpu_ns=time.process_time_ns()-before_cpu,wall_ns=time.perf_counter_ns()-before_wall,
+        child_cpu_seconds=(after_child.ru_utime+after_child.ru_stime)-(before_child.ru_utime+before_child.ru_stime))
+    record["stages"].append(phase)
+    if not clean:
+        record["descendant_cleanup_unconfirmed"]=True
+    return 0 if code==0 and supervision and supervision.get("complete") and clean else (code or 125)
+
+
+try:
+    if sha(PROTOCOL.encode())!="137da8a20dba63e499d954925a366b6cc543a776a84cab2483c9671f04fc75b1":
+        raise ValueError("protocol identity")
+    if sha(DRIVER.encode())!="bfc77d4d42ed70c7b360c1dd3aaf4542cd0db8e26f7489d1e06e07f6d8ae5573":
+        raise ValueError("driver identity")
+    if sys.version_info[:2]!=(3,13):
+        raise RuntimeError("Frozen offline wheel requires Python 3.13")
+    source_manifest=json.loads(MANIFEST)
+    input_file=Path(os.environ["HEPTA_PRIVATE_INPUT_ROOT"])/"weightcode_inputs.zip"
+    started_cpu,started_wall=time.process_time_ns(),time.perf_counter_ns()
+    raw=input_file.read_bytes()
+    if len(raw)!=21662163 or sha(raw)!="0f431599fdcdac95d58e2230892694c7cc5368c6d46a4f4f3c77dd1fb5871bad":
+        raise ValueError("frozen offline input archive identity")
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        input_text=archive.read("INPUTS.json")
+        if sha(input_text)!="0500241a9debc61bbda5ce576e1fb8b553c71bd0784cc9a6bf18ce7e96f3b78f":
+            raise ValueError("offline file manifest identity")
+        input_manifest=json.loads(input_text)
+        declared=input_manifest["files"]
+        if len(declared)!=264 or input_manifest["model_executed"] is not False:
+            raise ValueError("unexpected preparation manifest")
+        members=archive.namelist()
+        if len(members)!=len(set(members)) or set(members)!={"INPUTS.json",*declared}:
+            raise ValueError("archive member set")
+        if sum(item["bytes"] for item in declared.values())>128*2**20:
+            raise ValueError("expanded input bound")
+        destination=ROOT/"inputs";destination.mkdir()
+        for name,item in declared.items():
+            if name.startswith("/") or any(x in ("",".","..") for x in name.split("/")):
+                raise ValueError("input member path")
+            entry=archive.getinfo(name)
+            if entry.file_size!=item["bytes"]:
+                raise ValueError("input member size")
+            content=archive.read(entry)
+            if sha(content)!=item["sha256"]:
+                raise ValueError("input member hash")
+            path=destination/name;path.parent.mkdir(parents=True,exist_ok=True)
+            with path.open("xb") as handle:handle.write(content)
+    source=destination/"source"
+    for item in source_manifest["files"]:
+        content=(source/item["path"]).read_bytes()
+        if len(content)!=item["bytes"] or hashlib.sha1(b"blob "+str(len(content)).encode()+b"\0"+content).hexdigest()!=item["git_sha"]:
+            raise ValueError("source identity after offline unpack")
+    with (wrapper/"INPUTS.json").open("xb") as handle:handle.write(input_text)
+    record["stages"].append(dict(name="offline_input_verify_unpack",
+        parent_cpu_ns=time.process_time_ns()-started_cpu,wall_ns=time.perf_counter_ns()-started_wall,
+        files=264,archive_bytes=len(raw),archive_sha256=sha(raw),child_cpu_seconds=0.0,returncode=0))
+    # A private venv keeps both the parent and the upstream -I child on the same NumPy.
+    if sys.version_info<(3,12):
+        raise RuntimeError("The available interpreter is older than upstream's required Python 3.12")
+    if command("venv",[sys.executable,"-m","venv","--system-site-packages",str(ROOT/"venv")],90)!=0:
+        raise RuntimeError("Private venv setup failed")
+    python=str(ROOT/"venv/bin/python")
+    wheel=destination/"wheels"/input_manifest["wheel"]["filename"]
+    if command("numpy_install",[python,"-m","pip","install","--disable-pip-version-check","--no-input",
+            "--no-index","--no-deps",str(wheel)],120)!=0:
+        raise RuntimeError("Pinned NumPy setup failed")
+    replay_supervisor_exit=command("replay",
+        [python,"-u","-B",str(ROOT/"replay.py"),"--source",str(source),"--output",str(ROOT/"result"),
+         "--prepared-downloads",str(destination/"downloads")],remaining())
+    record["child_exit_code"]=record["stages"][-1]["command_exit_code"]
+    record["replay_supervisor_exit_code"]=replay_supervisor_exit
+    record["complete"]=(replay_supervisor_exit==0 and record["child_exit_code"]==0
+                        and not record.get("descendant_cleanup_unconfirmed",False))
+except BaseException:
+    record["failure"]=traceback.format_exc()
+    with (wrapper/"failure.txt").open("x",encoding="utf-8") as handle:
+        handle.write(record["failure"])
+finally:
+    final_usage=resource.getrusage(resource.RUSAGE_CHILDREN)
+    record.update(parent_cpu_ns_before_archive=time.process_time_ns()-BEGAN_CPU,
+        wall_ns_before_archive=time.perf_counter_ns()-BEGAN_WALL,
+        all_children_cpu_seconds=(final_usage.ru_utime+final_usage.ru_stime)-
+                                 (INITIAL_USAGE.ru_utime+INITIAL_USAGE.ru_stime),
+        actual_runner="upstream published-program UnisolatedRunner, sha256-pinned; no newly synthesized code",
+        parent_and_phase_counters_are_nested=True)
+    candidates=[path for path in sorted(wrapper.rglob("*")) if path.is_file()]
+    for retained_root in (ROOT/"result/artifacts",ROOT/"result/upstream/runs"):
+        if retained_root.exists():
+            candidates += [path for path in sorted(retained_root.rglob("*")) if path.is_file()]
+    candidates += [ROOT/"PROTOCOL.md",ROOT/"TRANSPORT_PROTOCOL.md",ROOT/"replay.py",
+                   ROOT/"UPSTREAM_SOURCE_MANIFEST.json",ROOT/"supervise_command_v3.py",
+                   ROOT/"SUPERVISOR_V3_PROTOCOL.md"]
+    files=[];total=0;seen=set();omitted=[]
+    for path in candidates:
+        relative=str(path.relative_to(ROOT))
+        if relative in seen:
+            continue
+        seen.add(relative)
+        size=path.stat().st_size
+        if path.is_symlink() or ROOT.resolve() not in path.resolve().parents:
+            omitted.append(dict(path=relative,bytes=size,reason="non-owned or symbolic path"))
+        elif total+size>127*2**20:
+            omitted.append(dict(path=relative,bytes=size,reason="retained-output cap"))
+        else:
+            files.append(path);total+=size
+    record["retained_original_run_files"]=sum("result/upstream/runs/" in str(p.relative_to(ROOT)) for p in files)
+    record["omitted_files"]=omitted
+    if omitted:
+        record["complete"]=False
+        record["retained_output_incomplete"]=True
+    dump(wrapper/"execution.json",record)
+    files.append(wrapper/"execution.json")
+    total+=files[-1].stat().st_size
+    if total>128*2**20:
+        raise RuntimeError("Metadata exceeded reserved result capacity")
+    archive_path=Path.cwd()/"weightcode_artifacts.zip"
+    with zipfile.ZipFile(archive_path,"x",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as archive:
+        for path in files:
+            archive.write(path,str(path.relative_to(ROOT)))
+    receipt=dict(complete=record["complete"],artifact_bytes=archive_path.stat().st_size,
+        artifact_sha256=sha(archive_path.read_bytes()),retained_uncompressed_bytes=total,
+        files={str(path.relative_to(ROOT)):dict(bytes=path.stat().st_size,sha256=sha(path.read_bytes())) for path in files},
+        excluded_inputs="Public source package, download cache and venv are excluded; actual upstream run files are retained even on failure, subject to explicit omitted_files.",
+        omitted_files=omitted,
+        program_reconstruction="Actual derived patch and fixed upstream model identities reproduce the edited model.",
+        wall_ns_through_archive=time.perf_counter_ns()-BEGAN_WALL,
+        parent_cpu_ns_through_archive=time.process_time_ns()-BEGAN_CPU)
+    dump(Path.cwd()/"weightcode_receipt.json",receipt)
+    dump(Path.cwd()/"weightcode_execution.json",record)
+    print(json.dumps({"complete":record["complete"],"artifact_sha256":receipt["artifact_sha256"],
+        "artifact_bytes":receipt["artifact_bytes"],"execution":record}),flush=True)

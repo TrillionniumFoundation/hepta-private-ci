@@ -1,0 +1,148 @@
+"""Single bounded cloud task; retained failures, outputs and complete process accounting."""
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import resource
+import subprocess
+import sys
+import time
+import traceback
+import urllib.request
+import zipfile
+
+DRIVER = __DRIVER__
+MANIFEST = __MANIFEST__
+PROTOCOL = __PROTOCOL__
+ROOT = Path.cwd() / "cell-r18-weightcode-scan-f14e-v1"
+BEGAN_WALL, BEGAN_CPU = time.perf_counter_ns(), time.process_time_ns()
+INITIAL_USAGE = resource.getrusage(resource.RUSAGE_CHILDREN)
+ROOT.mkdir(exist_ok=False)
+wrapper = ROOT / "wrapper"
+wrapper.mkdir()
+record = {"schema":"r18-weightcode-cloud-execution-v1","complete":False,
+          "child_exit_code":None,"timed_out":False,"stages":[],"performance_comparison":False}
+for name, text in (("replay.py",DRIVER),("UPSTREAM_SOURCE_MANIFEST.json",MANIFEST),("PROTOCOL.md",PROTOCOL)):
+    with (ROOT/name).open("x",encoding="utf-8") as handle:
+        handle.write(text)
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def dump(path, value):
+    with path.open("x",encoding="utf-8") as handle:
+        json.dump(value,handle,indent=2,sort_keys=True,allow_nan=False)
+        handle.write("\n")
+
+
+def remaining():
+    seconds = 875 - (time.perf_counter_ns()-BEGAN_WALL)/1e9
+    if seconds <= 1:
+        raise TimeoutError("Complete task budget exhausted before next stage")
+    return seconds
+
+
+def command(name, argv, timeout):
+    before_cpu,before_wall=time.process_time_ns(),time.perf_counter_ns()
+    before_child=resource.getrusage(resource.RUSAGE_CHILDREN)
+    with (wrapper/(name+".stdout")).open("xb") as stdout, (wrapper/(name+".stderr")).open("xb") as stderr:
+        try:
+            done=subprocess.run(argv,stdout=stdout,stderr=stderr,timeout=min(timeout,remaining()),check=False)
+            code=done.returncode
+        except subprocess.TimeoutExpired:
+            record["timed_out"]=True
+            code=None
+    after_child=resource.getrusage(resource.RUSAGE_CHILDREN)
+    record["stages"].append(dict(name=name,returncode=code,parent_cpu_ns=time.process_time_ns()-before_cpu,
+        wall_ns=time.perf_counter_ns()-before_wall,
+        child_cpu_seconds=(after_child.ru_utime+after_child.ru_stime)-(before_child.ru_utime+before_child.ru_stime)))
+    return code
+
+
+try:
+    if sha(PROTOCOL.encode())!="137da8a20dba63e499d954925a366b6cc543a776a84cab2483c9671f04fc75b1":
+        raise ValueError("protocol identity")
+    if sha(DRIVER.encode())!="7d60067acfb257ae8ec6308cd7cda5a44ac109c75d1e8ffc2c44fe34f1191939":
+        raise ValueError("driver identity")
+    manifest=json.loads(MANIFEST)
+    source=ROOT/"upstream"
+    source.mkdir()
+    started=time.perf_counter_ns()
+    url="https://codeload.github.com/Gen-Verse/WeightCode/zip/297c24db4b63c09a78d3552ac5f90865eaf95c9a"
+    request=urllib.request.Request(url,headers={"User-Agent":"hepta-weightcode-reproduction"})
+    with urllib.request.urlopen(request,timeout=min(60,remaining())) as response:
+        raw=response.read(64*2**20+1)
+    if len(raw)>64*2**20:
+        raise ValueError("upstream source archive exceeds declared download bound")
+    prefix="WeightCode-297c24db4b63c09a78d3552ac5f90865eaf95c9a/"
+    checked={}
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        for item in manifest["files"]:
+            name=item["path"]
+            if name.startswith("/") or any(x in ("",".","..") for x in name.split("/")):
+                raise ValueError("invalid declared source path")
+            entry=archive.getinfo(prefix+name)
+            if entry.file_size!=item["bytes"]:
+                raise ValueError("upstream source size differs: "+name)
+            content=archive.read(entry)
+            git_sha=hashlib.sha1(b"blob "+str(len(content)).encode()+b"\0"+content).hexdigest()
+            if git_sha!=item["git_sha"]:
+                raise ValueError("upstream Git blob differs: "+name)
+            path=source/name
+            path.parent.mkdir(parents=True,exist_ok=True)
+            with path.open("xb") as handle:
+                handle.write(content)
+            checked[name]=dict(bytes=len(content),git_sha=git_sha,sha256=sha(content))
+    dump(wrapper/"upstream_readback.json",dict(complete=True,files=checked,
+        archive_sha256=sha(raw),archive_bytes=len(raw),wall_ns=time.perf_counter_ns()-started))
+    # A private venv keeps both the parent and the upstream -I child on the same NumPy.
+    if sys.version_info<(3,12):
+        raise RuntimeError("The available interpreter is older than upstream's required Python 3.12")
+    if command("venv",[sys.executable,"-m","venv","--system-site-packages",str(ROOT/"venv")],90)!=0:
+        raise RuntimeError("Private venv setup failed")
+    python=str(ROOT/"venv/bin/python")
+    if command("numpy_install",[python,"-m","pip","install","--disable-pip-version-check","--no-input",
+            "--index-url","https://pypi.org/simple","--only-binary=:all:","--no-deps","numpy==2.3.5"],120)!=0:
+        raise RuntimeError("Pinned NumPy setup failed")
+    record["child_exit_code"]=command("replay",
+        [python,"-u","-B",str(ROOT/"replay.py"),"--source",str(source),"--output",str(ROOT/"result")],remaining())
+    record["complete"]=record["child_exit_code"]==0
+except BaseException:
+    record["failure"]=traceback.format_exc()
+    with (wrapper/"failure.txt").open("x",encoding="utf-8") as handle:
+        handle.write(record["failure"])
+finally:
+    final_usage=resource.getrusage(resource.RUSAGE_CHILDREN)
+    record.update(parent_cpu_ns_before_archive=time.process_time_ns()-BEGAN_CPU,
+        wall_ns_before_archive=time.perf_counter_ns()-BEGAN_WALL,
+        all_children_cpu_seconds=(final_usage.ru_utime+final_usage.ru_stime)-
+                                 (INITIAL_USAGE.ru_utime+INITIAL_USAGE.ru_stime),
+        actual_runner="upstream published-program UnisolatedRunner, sha256-pinned; no newly synthesized code",
+        parent_and_phase_counters_are_nested=True)
+    dump(wrapper/"execution.json",record)
+    files=[path for path in sorted(wrapper.rglob("*")) if path.is_file()]
+    artifact_root=ROOT/"result/artifacts"
+    if artifact_root.exists():
+        files += [path for path in sorted(artifact_root.rglob("*")) if path.is_file()]
+    files += [ROOT/"PROTOCOL.md",ROOT/"replay.py",ROOT/"UPSTREAM_SOURCE_MANIFEST.json"]
+    total=sum(path.stat().st_size for path in files)
+    if total>128*2**20:
+        raise RuntimeError("Retained output exceeds frozen cap; original files remain in task directory")
+    archive_path=Path.cwd()/"weightcode_artifacts.zip"
+    with zipfile.ZipFile(archive_path,"x",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as archive:
+        for path in files:
+            archive.write(path,str(path.relative_to(ROOT)))
+    receipt=dict(complete=record["complete"],artifact_bytes=archive_path.stat().st_size,
+        artifact_sha256=sha(archive_path.read_bytes()),retained_uncompressed_bytes=total,
+        files={str(path.relative_to(ROOT)):dict(bytes=path.stat().st_size,sha256=sha(path.read_bytes())) for path in files},
+        excluded_inputs="Public source package, downloaded weights and venv are not duplicated in this result archive.",
+        program_reconstruction="Actual derived patch and fixed upstream model identities reproduce the edited model.",
+        wall_ns_through_archive=time.perf_counter_ns()-BEGAN_WALL,
+        parent_cpu_ns_through_archive=time.process_time_ns()-BEGAN_CPU)
+    dump(Path.cwd()/"weightcode_receipt.json",receipt)
+    dump(Path.cwd()/"weightcode_execution.json",record)
+    print(json.dumps({"complete":record["complete"],"artifact_sha256":receipt["artifact_sha256"],
+        "artifact_bytes":receipt["artifact_bytes"],"execution":record}),flush=True)

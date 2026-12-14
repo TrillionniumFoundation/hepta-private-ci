@@ -1,0 +1,245 @@
+{
+  "ok": true,
+  "result": {
+    "account": "tomas",
+    "account_identity_sha256": "b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0",
+    "adapter_job_id": "eaab0db1-045e-49e7-87ea-697e5b70c355",
+    "artifact_manifest": {
+      "sparse_direct_artifacts.zip": {
+        "sha256": "5a6ccafa8dd7a9248af79d875b1b098517109016dc082e949d0884663fdc8ea0",
+        "size": 213313
+      },
+      "sparse_direct_execution.json": {
+        "sha256": "a5c2c09d26c1eccb1cb04af50509e2ec72186eaf9a7cb6fd79c017d9948aff34",
+        "size": 627
+      },
+      "stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "stdout": {
+        "sha256": "d6f36ea227370a6976ff25bb847235c68ea98d212099337755fa32fa4fc75065",
+        "size": 908
+      },
+      "transport_receipt.json": {
+        "sha256": "4382bc4583bdf2e55757448cf4e029072ca2b8057ac6491d2253388d6b5c2ba5",
+        "size": 18963
+      }
+    },
+    "created_at": "2026-12-14T09:08:00.229379+00:00",
+    "digest": "f9e780d704b552b18b9ba9b50528f2874a26fd26b7c5c7c0ed9db26667bddf45",
+    "effects": {
+      "allocate": {
+        "at": "2026-12-14T09:10:22.830249+00:00",
+        "status": "confirmed"
+      },
+      "bind": {
+        "at": "2026-12-14T09:10:35.976741+00:00",
+        "status": "confirmed"
+      },
+      "run": {
+        "at": "2026-12-14T09:10:50.615638+00:00",
+        "status": "confirmed"
+      },
+      "submit_local": {
+        "at": "2026-12-14T09:10:49.752648+00:00",
+        "status": "confirmed"
+      }
+    },
+    "evaluation": {
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "account": "tomas",
+          "account_identity_sha256": "b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0",
+          "active_runtime_count": 0,
+          "allocation_blockers": [],
+          "authenticated": true,
+          "blockers": [],
+          "completed_at": "2026-12-14T09:08:00.224761+00:00",
+          "observed_at": "2026-12-14T09:07:46.234992+00:00",
+          "profile_binding_ready": true,
+          "provider": "colab",
+          "ready": true,
+          "resource": {
+            "accelerator": "cpu",
+            "eligibility_evidence": "public_runtime_specs_eligible_true",
+            "eligible": true
+          }
+        }
+      ],
+      "elapsed_seconds": 13.991,
+      "observed_at": "2026-12-14T09:08:00.225221+00:00",
+      "quota_is_allocation_guarantee": false,
+      "schema": "hepta-compute-evaluation-v1"
+    },
+    "events": [
+      {
+        "at": "2026-12-14T09:08:00.229387+00:00",
+        "event": "planned"
+      },
+      {
+        "at": "2026-12-14T09:10:15.920226+00:00",
+        "event": "execution_claimed"
+      },
+      {
+        "at": "2026-12-14T09:10:22.830274+00:00",
+        "event": "effect_intent_persisted",
+        "stage": "allocate"
+      },
+      {
+        "at": "2026-12-14T09:10:35.972614+00:00",
+        "event": "effect_response_received",
+        "stage": "allocate"
+      },
+      {
+        "at": "2026-12-14T09:10:35.976753+00:00",
+        "event": "effect_intent_persisted",
+        "stage": "bind"
+      },
+      {
+        "at": "2026-12-14T09:10:49.748527+00:00",
+        "event": "effect_response_received",
+        "stage": "bind"
+      },
+      {
+        "at": "2026-12-14T09:10:49.752660+00:00",
+        "event": "effect_intent_persisted",
+        "stage": "submit_local"
+      },
+      {
+        "at": "2026-12-14T09:10:50.608558+00:00",
+        "event": "effect_response_received",
+        "stage": "submit_local"
+      },
+      {
+        "at": "2026-12-14T09:10:50.612642+00:00",
+        "event": "adapter_job_bound"
+      },
+      {
+        "at": "2026-12-14T09:10:50.615645+00:00",
+        "event": "effect_intent_persisted",
+        "stage": "run"
+      },
+      {
+        "at": "2026-12-14T09:15:35.751215+00:00",
+        "event": "effect_response_received",
+        "stage": "run"
+      },
+      {
+        "at": "2026-12-14T09:15:44.177425+00:00",
+        "event": "observed_original_binding"
+      }
+    ],
+    "execution_configuration": {
+      "network": "provider_default",
+      "visibility": "authenticated_account_runtime"
+    },
+    "intent": {
+      "accelerator": "cpu",
+      "artifacts": [
+        "sparse_direct_artifacts.zip",
+        "sparse_direct_execution.json",
+        "transport_receipt.json"
+      ],
+      "kaggle_internet": false,
+      "kaggle_private": true,
+      "requested_account": "tomas",
+      "requested_provider": "colab",
+      "source_sha256": "46dc8f18671a1ab91273bdc1ec51da09fd253703f8a99d8ad7e348a0789c1698",
+      "timeout": 600
+    },
+    "lease_until": 0,
+    "outcome": {
+      "accelerator_execution_verification": "requires_task_specific_artifact",
+      "accelerator_requested": "cpu",
+      "compute_succeeded": true,
+      "provider_terminal_state": "succeeded"
+    },
+    "provider": "colab",
+    "provider_request_id": "hc-f444f9b6231c1c34aa374ea1cd47a77f3c92e7b4",
+    "provision_key": "hc-f444f9b6231c1c34aa374ea1cd47a77f3c92e7b4",
+    "receipts": {
+      "allocate": {
+        "actual_spec": {
+          "accelerator": "NONE",
+          "shape": "STANDARD",
+          "variant": "DEFAULT"
+        },
+        "endpoint": "m-s-usc1b6-2ldf4p90yo302",
+        "kernel_submit_attempts": 0,
+        "key": "hc-f444f9b6231c1c34aa374ea1cd47a77f3c92e7b4",
+        "owned_kernel": false,
+        "owned_runtime": true,
+        "phase": "runtime_ready",
+        "runtime_submit_attempts": 1,
+        "updated_at": "2026-12-14T09:10:35.903102+00:00"
+      },
+      "bind": {
+        "actual_spec": {
+          "accelerator": "NONE",
+          "shape": "STANDARD",
+          "variant": "DEFAULT"
+        },
+        "endpoint": "m-s-usc1b6-2ldf4p90yo302",
+        "kernel_id": "0946c2f0-ce61-48ea-958c-3f8dbd47eb29",
+        "kernel_submit_attempts": 1,
+        "key": "hc-f444f9b6231c1c34aa374ea1cd47a77f3c92e7b4",
+        "owned_kernel": true,
+        "owned_runtime": true,
+        "phase": "bound",
+        "profile_hash": "530216d79cd355db10d6d2c7ce7db4e56d77e90109750e3a7f235cb7a98fc01c",
+        "runtime_submit_attempts": 1,
+        "updated_at": "2026-12-14T09:10:49.681096+00:00"
+      },
+      "observation": {
+        "cloud_execution_stopped": true,
+        "code_sha256": "46dc8f18671a1ab91273bdc1ec51da09fd253703f8a99d8ad7e348a0789c1698",
+        "endpoint": "m-s-usc1b6-2ldf4p90yo302",
+        "error_code": null,
+        "job_id": "eaab0db1-045e-49e7-87ea-697e5b70c355",
+        "kernel_id": "0946c2f0-ce61-48ea-958c-3f8dbd47eb29",
+        "local_only_cancel": false,
+        "payload_sha256": "e2255f4d3e251c3510300c18c572288a9f3a98a56ddb865cbe3897d79a137c41",
+        "session_id": "61050538-1120-4a32-9518-8bb15bd4e1b7",
+        "state": "succeeded",
+        "submit_attempts": 1,
+        "updated_at": 1797239722.704302
+      },
+      "run": {
+        "cloud_execution_stopped": true,
+        "code_sha256": "46dc8f18671a1ab91273bdc1ec51da09fd253703f8a99d8ad7e348a0789c1698",
+        "endpoint": "m-s-usc1b6-2ldf4p90yo302",
+        "error_code": null,
+        "job_id": "eaab0db1-045e-49e7-87ea-697e5b70c355",
+        "kernel_id": "0946c2f0-ce61-48ea-958c-3f8dbd47eb29",
+        "local_only_cancel": false,
+        "payload_sha256": "e2255f4d3e251c3510300c18c572288a9f3a98a56ddb865cbe3897d79a137c41",
+        "session_id": "61050538-1120-4a32-9518-8bb15bd4e1b7",
+        "state": "succeeded",
+        "submit_attempts": 1,
+        "updated_at": 1797239722.704302
+      },
+      "submit_local": {
+        "cloud_execution_stopped": false,
+        "code_sha256": "46dc8f18671a1ab91273bdc1ec51da09fd253703f8a99d8ad7e348a0789c1698",
+        "endpoint": "m-s-usc1b6-2ldf4p90yo302",
+        "error_code": null,
+        "job_id": "eaab0db1-045e-49e7-87ea-697e5b70c355",
+        "kernel_id": "0946c2f0-ce61-48ea-958c-3f8dbd47eb29",
+        "local_only_cancel": false,
+        "payload_sha256": "e2255f4d3e251c3510300c18c572288a9f3a98a56ddb865cbe3897d79a137c41",
+        "session_id": "61050538-1120-4a32-9518-8bb15bd4e1b7",
+        "state": "queued",
+        "submit_attempts": 0,
+        "updated_at": 1797239450.5706916
+      }
+    },
+    "request_id": "cell-r18-sparse-direct-colab-tomas-f14e-20261214-v2",
+    "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+    "schema": "hepta-compute-job-v1",
+    "source": "/home/qian-qi/.local/state/hepta-compute/jobs/f444f9b6231c1c34aa374ea1cd47a77f3c92e7b4d89bf2cca8998859a48a1465/source.py",
+    "state": "REMOTE_TERMINAL",
+    "updated_at": "2026-12-14T09:15:44.177407+00:00"
+  }
+}
