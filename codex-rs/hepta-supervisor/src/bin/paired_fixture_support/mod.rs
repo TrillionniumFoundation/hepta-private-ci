@@ -14,11 +14,9 @@ use std::path::PathBuf;
 use anyhow::Context;
 use anyhow::Result;
 use codex_hepta_agent_protocol::AGENTD_CONTROL_SCHEMA_VERSION;
-use codex_hepta_agent_protocol::AgentdMethod;
 use codex_hepta_agent_protocol::AgentdPayload;
 use codex_hepta_agent_protocol::AgentdRequest;
 use codex_hepta_agent_protocol::AgentdResponse;
-use codex_hepta_agent_protocol::DrainSnapshot;
 use codex_hepta_agent_protocol::HealthSnapshot;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::Sha256Digest;
@@ -31,6 +29,8 @@ use codex_hepta_matrix_protocol::MatrixdPayload;
 use codex_hepta_matrix_protocol::MatrixdRequest;
 use codex_hepta_matrix_protocol::MatrixdResponse;
 use codex_hepta_paths::HeptaFleetRoot;
+
+mod agent_fixture;
 
 pub(crate) fn run() -> Result<()> {
     if std::env::var_os("HEPTA_MATRIXD_CONTROL_SOCKET").is_some() {
@@ -60,46 +60,24 @@ fn run_agent_child() -> Result<()> {
             PathBuf::from(std::env::var_os("HEPTA_AGENT_HOME").context("HEPTA_AGENT_HOME")?);
         let workspace = std::env::current_dir()?;
         let lifecycle = latest_lifecycle(&run_root)?;
-        let payload = if request.schema_version != AGENTD_CONTROL_SCHEMA_VERSION
-            || request.spawn_generation != spawn_generation
-        {
-            AgentdPayload::Error {
-                code: "invalid_fixture_envelope".to_string(),
-                message: "fixture schema or spawn generation does not match".to_string(),
-            }
-        } else {
-            match request.method {
-                AgentdMethod::Health => AgentdPayload::Health(HealthSnapshot {
-                    promotion_ready: true,
-                    ready: lifecycle.lifecycle == AgentLifecycle::Running && !admission_closed,
-                    fenced: false,
-                    lifecycle: lifecycle.lifecycle,
-                    process_id: std::process::id(),
-                    workspace,
-                    home_root,
-                    run_root,
-                }),
-                AgentdMethod::Drain
-                    if lifecycle.lifecycle == AgentLifecycle::Draining
-                        && spawn_generation.checked_add(2) == Some(lifecycle.generation) =>
-                {
-                    // This child admits no work. Acknowledge only the persisted
-                    // draining generation, never a Health response.
-                    admission_closed = true;
-                    AgentdPayload::Drain(DrainSnapshot {
-                        admission_closed,
-                        running_turns: 0,
-                        drained: true,
-                        lifecycle: lifecycle.lifecycle,
-                        fenced: false,
-                    })
-                }
-                _ => AgentdPayload::Error {
-                    code: "invalid_fixture_method_or_lifecycle".to_string(),
-                    message: "fixture supports health and the exact drain transition".to_string(),
-                },
-            }
-        };
+        let payload = agent_fixture::payload(
+            &request,
+            spawn_generation,
+            lifecycle.generation,
+            HealthSnapshot {
+                promotion_ready: true,
+                ready: lifecycle.lifecycle == AgentLifecycle::Running && !admission_closed,
+                fenced: false,
+                lifecycle: lifecycle.lifecycle,
+                process_id: std::process::id(),
+                workspace,
+                home_root,
+                run_root,
+            },
+        );
+        if let AgentdPayload::Drain(snapshot) = &payload {
+            admission_closed = snapshot.admission_closed;
+        }
         let response = AgentdResponse {
             schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
             request_id: request.request_id,
