@@ -1,0 +1,88 @@
+{
+  "actual_packets": [
+    {
+      "actual_input_sha256": "e19a5ea799c42657fe48d202c41d187ada09c615567e8d01bc511a7249b013d4",
+      "bytes_removed": 25732,
+      "compact_bytes": 2072,
+      "compact_over_full_exact": "74/993",
+      "compact_sha256": "8a5aab338f9d9f00956f5f9402be6bdd707e7d3f3419a20eb6abced9ca64238a",
+      "decode_once": {
+        "cpu_ns": 5780068,
+        "wall_ns": 5778184
+      },
+      "deterministic_compact_bytes": true,
+      "encode_once": {
+        "cpu_ns": 5580099,
+        "wall_ns": 5585611
+      },
+      "fraction_removed_exact": "919/993",
+      "full_packet_bytes": 27804,
+      "ids_array_json_bytes": 25729,
+      "original_validator_role_and_all_moments_equal": true,
+      "role": "rog",
+      "roundtrip_complete_bytes_equal": true,
+      "sample_count": 384
+    }
+  ],
+  "claim_scope": "lossless canonical transport for preallocated IDs only; no statistical honesty, privacy or total training speed claim",
+  "controls": {
+    "refusal_count": 9,
+    "refusals": {
+      "altered_gram_unchanged_original_digest": {
+        "reason": "reconstructed original packet digest mismatch",
+        "rejected": true
+      },
+      "different_trusted_epoch": {
+        "reason": "reconstructed original packet digest mismatch",
+        "rejected": true
+      },
+      "explicit_ids_in_compact_body": {
+        "reason": "compact packet structure",
+        "rejected": true
+      },
+      "invalid_original_body_digest": {
+        "reason": "content digest",
+        "rejected": true
+      },
+      "nonallocated_id_rehashed": {
+        "reason": "allocated sample identities",
+        "rejected": true
+      },
+      "noncanonical_compact_bytes": {
+        "reason": "noncanonical compact packet bytes",
+        "rejected": true
+      },
+      "noncanonical_full_bytes": {
+        "reason": "noncanonical full packet bytes",
+        "rejected": true
+      },
+      "wrong_external_common_pin": {
+        "reason": "trusted common digest mismatch",
+        "rejected": true
+      },
+      "wrong_original_packet_digest": {
+        "reason": "reconstructed original packet digest mismatch",
+        "rejected": true
+      }
+    },
+    "semantic_forgery": {
+      "canonical_moments_changed": true,
+      "codec_roundtrip_accepted": true,
+      "complete_forged_bytes_preserved": true,
+      "forged_full_sha256": "54e588a8839ee82c2199c554d03c823d82e8aac80993651fef2ab5622b22a472",
+      "meaning": "content binding preserves, but does not strengthen, original statistical truth assumptions",
+      "original_validator_accepted": true
+    }
+  },
+  "execution": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "qualification_cpu_ns_before_result_write": 55935700,
+    "qualification_wall_ns_before_result_write": 57013471
+  },
+  "passed": true,
+  "protocol": "allocated-id-codec-v1",
+  "source_manifest_sha256": "67cab2eb17aa0bfcad9c86c44b127ba36408c7edad42c8a2d643bb6200af0d51",
+  "timing_scope": "single full function call, includes source hashing and original validation; excludes imports, input read and output write",
+  "trusted_common_sha256": "b6a10a9c2b3855d643118e9fad397c9ca6407c39aedffab15244594f0c9a70b5"
+}

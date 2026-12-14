@@ -1,0 +1,119 @@
+{
+  "schema": "hepta-interval-independent-cloud-readback-v1",
+  "passed": true,
+  "checks": {
+    "cloud_result_identity": true,
+    "all_five_frozen_scientific_files_equal_original": true,
+    "inner_identity": true,
+    "outer_identity": true,
+    "returncode_zero": true,
+    "nine_original_criteria_pass": true,
+    "seven_fixed_cases": true,
+    "same_case_input_identities_and_plans": true,
+    "same_reported_source_identity": true,
+    "binary64_storage_and_guard": true,
+    "reported_underflow_examples_exact": true,
+    "all_40_primitive_corner_enclosures_recomputed": true,
+    "all_six_independent_exp_refinement_flags": true,
+    "zero_denominator_rejection": true,
+    "all_seven_independent_fraction_polynomial_flags": true,
+    "all_seven_high_precision_diagnostic_flags": true,
+    "all_84_reported_outward_conversion_flags": true,
+    "all_reported_decimal_and_hex_upper_values_agree": true,
+    "all_polynomial_output_distances_recomputed_exactly": true,
+    "zero_time_all_four_bounds_exact_zero": true,
+    "six_accurate_cases_original_threshold": true,
+    "scalar_exact_errors_recomputed": true,
+    "scalar_nonrepresentability_recomputed": true,
+    "scalar_truncation_only_failure_recomputed": true,
+    "scalar_total_bounds_cover_recomputed_exact_errors": true
+  },
+  "original_criteria": {
+    "basic_interval_operations_exact_fraction_check": true,
+    "rational_exp_independent_refinement_contained": true,
+    "zero_denominator_rejected": true,
+    "seven_independent_fraction_polynomials_contained": true,
+    "all_reported_upper_conversions_are_outward": true,
+    "zero_time_total_bounds_are_zero": true,
+    "six_accurate_cases_total_bound_below_1e_8": true,
+    "nonrepresentable_scalar_truncation_only_gap_demonstrated": true,
+    "independent_high_precision_diagnostic_inside_enclosures": true
+  },
+  "result_sha256": "f0fcefab79a98a87cd371e71f5ac1b03a1e267dd16f5a0bd219cab6a0346e0fe",
+  "evidence_path": "/workspace/scratch/27970ba03330/runtime-audit/cloud-interval-20261214/fallback/extracted/interval/results.cloud.json",
+  "cloud_execution": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "numpy": "2.4.6",
+    "mpmath": "1.3.0",
+    "float_radix": 2,
+    "float_mantissa_bits": 53,
+    "gradual_underflow_guard_passed": true,
+    "normal_min_half_hex": "0x0.8000000000000p-1022",
+    "smallest_subnormal_twice_hex": "0x0.0000000000002p-1022",
+    "total_seconds": 1.808317570999975
+  },
+  "local_execution": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "numpy": "2.3.5",
+    "mpmath": "1.3.0",
+    "float_radix": 2,
+    "float_mantissa_bits": 53,
+    "gradual_underflow_guard_passed": true,
+    "normal_min_half_hex": "0x0.8000000000000p-1022",
+    "smallest_subnormal_twice_hex": "0x0.0000000000002p-1022",
+    "total_seconds": 0.9458420410010149
+  },
+  "numerical_environment_differences": [
+    {
+      "name": "hcsn_signed_10_state",
+      "changed_kernel_components": {
+        "kernel_value_hex": 1,
+        "kernel_direction_hex": 1
+      },
+      "changed_total_bounds": {
+        "state_l1": {
+          "local": "0x1.4cd85060bc6dap-48",
+          "cloud": "0x1.4ed85060bc6dap-48"
+        },
+        "state_direction_l1": {
+          "local": "0x1.08fa49d4e21e6p-50",
+          "cloud": "0x1.08f249d4e21e6p-50"
+        }
+      }
+    }
+  ],
+  "hcsn_actual_total_error_bounds": {
+    "state_l1": {
+      "binary64_upper": 4.64690753195e-15,
+      "binary64_upper_hex": "0x1.4ed85060bc6dap-48",
+      "rounded_outward_checked_exactly": true,
+      "rational_numerator_bits": 10713,
+      "rational_denominator_bits": 10761
+    },
+    "state_direction_l1": {
+      "binary64_upper": 9.192176154985743e-16,
+      "binary64_upper_hex": "0x1.08f249d4e21e6p-50",
+      "rounded_outward_checked_exactly": true,
+      "rational_numerator_bits": 10769,
+      "rational_denominator_bits": 10819
+    },
+    "reward_linf": {
+      "binary64_upper": 1.387903657147121e-15,
+      "binary64_upper_hex": "0x1.900936d90d07bp-50",
+      "rounded_outward_checked_exactly": true,
+      "rational_numerator_bits": 10752,
+      "rational_denominator_bits": 10802
+    },
+    "reward_direction_linf": {
+      "binary64_upper": 9.506203636700665e-17,
+      "binary64_upper_hex": "0x1.b665718eab870p-54",
+      "rounded_outward_checked_exactly": true,
+      "rational_numerator_bits": 10818,
+      "rational_denominator_bits": 10872
+    }
+  },
+  "scope": "Readback of unchanged source/input/plan identities and nine fixed criteria; exact Fraction reconstruction of all 40 primitive corners, all polynomial output distances and nonrepresentable scalar errors. No oracle or cloud task rerun, no threshold change. Independent Fraction reference/tail rational values are not fully serialized, so their reported containment/conversion flags are preserved alongside the verified frozen code rather than falsely claimed as recomputed here.",
+  "lifecycle": "Fallback Colab request succeeded and COLLECTED with all three provider artifacts and 16 ZIP members verified by runtime. Original request had no provider effects before EXPIRED; preserved separately."
+}
