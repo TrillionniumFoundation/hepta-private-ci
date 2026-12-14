@@ -366,6 +366,8 @@ python3 -B pwlin.py < fixture.json > rebuilt.json
 
 ## 7　已有研究关系
 
+最新 ALTER 的目标口径及固定 B 适用条件，另见 [ALTER_MERGE.zh-CN.md](ALTER_MERGE.zh-CN.md)。该补充推导同一基座上的旧/新适配器保护合并、总 rank 约束的白化 SVD 全局解，并提供精确反例和独立数值消融；结论限定为固定统计下的单层二次代理。
+
 [Arora 等的 ICLR 2018 论文](https://openreview.net/forum?id=B1J_rgWRW)研究 ReLU 网络与连续分段线性函数的关系。本文使用一维斜率跳变表示，新增的工作是把两权 NDU 的支付、已有收入、缺价和观测转移编入同一后向控制模型，并提供全收入范围的误差与残差界。
 
 [Tracr，NeurIPS 2023](https://proceedings.neurips.cc/paper_files/paper/2023/hash/771155abaae744e08576f1f3b4b7ac0d-Abstract-Conference.html)展示从有明确语义的程序生成神经网络权重。这里的可编译对象是已确定的有限控制方程。上游状态与条件支付律仍需用数据估计。
