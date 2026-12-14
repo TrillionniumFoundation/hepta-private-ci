@@ -2,6 +2,7 @@
 import {test,expect} from '@playwright/test';
 import {observeFontDelivery} from '../tools/font-delivery-diagnostic.mjs';
 import {recordProductBrowser} from '../tools/font-diagnostic-browser-identity.mjs';
+import {holdOwnerResponse} from '../tools/hold-owner-response.mjs';
 import {readFile,writeFile} from 'node:fs/promises';
 import {robrixSourceIdentity} from '../tools/robrix-source-identity.mjs';
 import {createHash} from 'node:crypto';
@@ -26,6 +27,7 @@ for(const width of [1280,640])for(const scenario of ['timeout','navigation','bac
  await writeFile(testInfo.outputPath('binding.json'),JSON.stringify(binding,null,2)+'\n');
  await writeFile(testInfo.outputPath('ui-build-manifest.json'),manifestBytes);
  const faults=[],responses=[],requests=[],errors=[],faultCases=[],networkFailures=[],finishedResponses=[];const pendingFonts=new Set();
+ const ownerHoldDiagnostics=[];
  // Diagnostic observers only: do not consume bodies, cancel requests, alter cache,
  // replace SDK APIs, or waive any existing font/console/lifecycle assertion.
  const diagnosticStart=performance.now(),fontRequests=[],fontEvents=[],fontResponseFinished=[],consoleEvents=[],cdpFontEvents=[],diagnosticWaits=[];
@@ -120,7 +122,7 @@ for(const width of [1280,640])for(const scenario of ['timeout','navigation','bac
   if(!requestRecords.has(request)){const record={id:++nextRequestId,url:request.url(),method:request.method(),phase};requestRecords.set(request,record);requests.push(record);}
   return requestRecords.get(request);
  }
- function rawAudit(){return {binding,scenario,errors,requests,responses,failures:networkFailures,cancellations,proofs,sdkUrl,runtimeUrl,ownerUrl,faults,apiDiagnostics:{network:apiNetworkEvents,waits:apiWaits},fontDiagnostics:{fontRequests,fontEvents,cdpFontEvents,consoleEvents,browserLifecycle,diagnosticOverflow,diagnosticWaits}};}
+ function rawAudit(){return {binding,scenario,errors,requests,responses,failures:networkFailures,cancellations,proofs,sdkUrl,runtimeUrl,ownerUrl,faults,ownerHoldDiagnostics,apiDiagnostics:{network:apiNetworkEvents,waits:apiWaits},fontDiagnostics:{fontRequests,fontEvents,cdpFontEvents,consoleEvents,browserLifecycle,diagnosticOverflow,diagnosticWaits}};}
  async function audit(name){
   await Promise.all(finishedResponses);
   await settleFontObservations(name);
@@ -193,26 +195,24 @@ for(const width of [1280,640])for(const scenario of ['timeout','navigation','bac
   await writeFile(testInfo.outputPath(name+'-ocr.json'),JSON.stringify(observation,null,2)+'\n');
   return {path,...observation};
  }
- const pendingReleases=new Set();
+ const ownerHolds=new Set();
  async function holdOwner(name){
-  let release,entered,rejectReady,finished,requestId=null;const gate=new Promise(resolve=>{release=resolve;});
-  const ready=new Promise((resolve,reject)=>{entered=resolve;rejectReady=reject;});const done=new Promise(resolve=>{finished=resolve;});
-  const record={name,mode:'hold actual gateway response bytes',lateFulfillReturned:false};pendingReleases.add(release);
-  const handler=async route=>{
-   try{
-    if(requestId!==null)throw new Error('More than one held owner request in a fresh-page case');
-    requestId=requestRecord(route.request()).id;record.requestId=requestId;
-    const response=await route.fetch({timeout:5000});expect(response.status()).toBe(200);
+  const hold=await holdOwnerResponse(page,'**/api/hepta/owner-status',request=>requestRecord(request).id,name,{
+   verifyResponse:async response=>{
+    expect(response.status()).toBe(200);
     expect(await response.json()).toEqual({schema:'hepta.owner-lease-observation.v1',observation:{status:'not_attached'}});
-    entered();await gate;
-    try{await route.fulfill({response});record.lateFulfillReturned=true;}
-    catch(error){record.lateFulfillError=String(error).slice(0,500);}
-   }catch(error){rejectReady(error);try{await route.abort();}catch{}}
-   finally{pendingReleases.delete(release);finished();}
-  };
-  await page.route('**/api/hepta/owner-status',handler);
-  return {ready,get requestId(){return requestId;},async finish(){release();await done;await page.unroute('**/api/hepta/owner-status',handler);faultCases.push(record);}};
+   },
+   onRecord:record=>ownerHoldDiagnostics.push(record),
+  });
+  ownerHolds.add(hold);
+  let published=false;
+  return {ready:hold.ready,get requestId(){return hold.requestId;},async finish(){
+   const record=await hold.finish();ownerHolds.delete(hold);
+   if(!published){published=true;faultCases.push(record);}
+   return record;
+  }};
  }
+ let ownerScenarioFailure,ownerScenarioFailed=false;
  // Hold a real response, then exercise the actual Rust five-second timeout and
  // disabled/single-flight control. No fabricated success body is injected.
  try {
@@ -258,7 +258,15 @@ for(const width of [1280,640])for(const scenario of ['timeout','navigation','bac
  await expect.poll(()=>networkFailures.filter(f=>f.id===held.requestId).length).toBe(1);
  cancellations.push({requestId:held.requestId,phase:scenario});
  proofs[scenario]={ownerState:expectedState,ownerVerified:late.passed,transportVerified:/runtime unavailable\s*\(Transport\)/i.test(late.text)};
- }finally{for(const release of pendingReleases)release();await page.unrouteAll({behavior:'ignoreErrors'});}
+ }catch(error){ownerScenarioFailure=error;ownerScenarioFailed=true;throw error;}finally{
+  const cleanup=await Promise.allSettled([...ownerHolds].map(hold=>hold.finish()));ownerHolds.clear();
+  const cleanupErrors=cleanup.filter(result=>result.status==='rejected').map(result=>result.reason);
+  if(cleanupErrors.length){
+   const failures=[...new Set([...(ownerScenarioFailed?[ownerScenarioFailure]:[]),...cleanupErrors])];
+   if(failures.length===1)throw failures[0];
+   throw new AggregateError(failures,'Owner scenario and bounded route cleanup failed');
+  }
+ }
  await Promise.all(finishedResponses);
  expect(requests.map(item=>({method:item.method,path:new URL(item.url).pathname,phase:item.phase}))).toEqual([
   {method:'GET',path:'/api/hepta/owner-status',phase:'initial'},

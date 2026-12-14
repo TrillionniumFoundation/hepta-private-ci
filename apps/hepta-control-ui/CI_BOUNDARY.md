@@ -47,3 +47,36 @@ in that original commit, not copied into `.github/workflows`. The original
 No browser, SDK fault arm, Windows fixture, Rust test or Bazel analysis was
 executed for this source review. Runtime version strings, hashes and retained
 test source identify the intended inputs; they do not record a current pass.
+
+## Bounded owner-route test control
+
+The strict product fixture keeps the existing Page.Route path and its actual
+fetched response. Its control helper bounds registration, readiness, fetch,
+verification, release and exact-handler removal waits at 5000 ms each. These
+are test-control deadlines, separate from the Rust owner's deadline. A timed
+out Playwright operation can still complete later; its record keeps the
+deadline and actual operation settlement separately. Late registration gets
+another bounded removal attempt. This is not proof of cancellation or
+physical cleanup.
+
+The fixture still verifies the 200 response and exact NotAttached observation,
+then releases the held response before requiring the runtime response to
+finish with null. The existing cancellation, rendered-state, font and request
+assertions remain. Both an original scenario error and cleanup errors remain
+observable. The helper is not a production owner or an execution grant.
+
+The original CDP Fetch helper and its eleven fake-CDP cases at
+338fb6d8a4873cabdf2929615ef211a5c0deead1 remain in native history. They are not
+registered as tests of the current Page.Route adapter. In particular the old
+raw-body length/hash and detach observations are not new current results.
+The separate source-only normal fixture is
+test/hold-owner-response-normal.test.mjs; it uses in-memory response and route
+objects without a browser, network or injected failure. It is not added to
+the compatibility test selector.
+
+The one-off cargo policy evidence workflow at
+3c210354052ddc8405d59ad54ae5ad24deaefb55 also remains only in native history.
+Its fixed-source commands, failure propagation and seven-day artifact
+declaration do not qualify current policy, availability or runtime behavior.
+No browser, historical mixed control, policy command or new normal fixture
+was executed for this static adaptation review.
