@@ -1,0 +1,16 @@
+hia-asm.v1 hepta.hia.program.v8 query_guard
+exports(can_refine_after_query)
+fn can_refine_after_query(remaining:u64,reserved_emit:u64,query_cost:u64,min_action_cost:u64) -> (u64) effects() entry(entry)
+block entry(remaining:u64,reserved_emit:u64,query_cost:u64,min_action_cost:u64)
+  no:u64 = const() {"value":0}
+  yes:u64 = const() {"value":1}
+  covers_emit:bool = compare.ge(remaining,reserved_emit)
+  after_emit:u64 = int.sub.wrap(remaining,reserved_emit)
+  covers_query:bool = compare.ge(after_emit,query_cost)
+  after_query:u64 = int.sub.wrap(after_emit,query_cost)
+  covers_action:bool = compare.ge(after_query,min_action_cost)
+  covers_first_two:bool = bool.and(covers_emit,covers_query)
+  feasible:bool = bool.and(covers_first_two,covers_action)
+  result:u64 = select(feasible,yes,no)
+  ret(result)
+end
