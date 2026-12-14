@@ -13,7 +13,8 @@
 
 本轮闭合了三个受限问题：可分四变量组合的精确 LP/QP；已知有限模型的预算、反馈、递归 CE 与 STOP 联合求解；完整行动值经 Q32 送入实际 HIA 原生动作选择器的执行一致性。
 本轮 Colab CPU 运行通过 15 项测试，并产生六组有限控制基准；HIA 原生核完成独立的 512 输入核验，另完成 978 个模型—状态对的 Bellman 桥接。
-新增六组小型神经训练也已在 Colab T4 实际完成，原反馈策略未胜强固定基线，详见 §6.3。这些结果支持继续检验真实生成链路，尚不能据此宣布真实大模型、learned critic、实测成本、风险校准和 Hepta 特异优势的全部 blocker 已闭合。
+另完成九项精确代数/有限枚举 witness，涵盖 NDU 的局部 Merton Hamiltonian、执行时钟和特权未来标签等语义边界，见 [最新收据](results/semantics_v3.json)。它们不属于神经训练收益证据。
+六组小型神经训练及六组冻结生成器上的因果 controller 重拟合均已在 Colab T4 完成。原反馈未胜强固定；因果修正相对匹配 privileged 两阶段主对照没有正收益，相对强固定的 IID 三 seed 全负，有限 OOD 正均值仅由 seed 23 驱动，详见 §6.3–§6.4。全部产物已核对、资源已释放。真实大模型、learned critic 的稳定任务收益、完整实测成本、递归风险与 Hepta 特异优势仍未闭合；下一步架构与有界验收见 [ARCHITECTURE_ZH.md](ARCHITECTURE_ZH.md)。
 
 ## 2. 清点范围与审计覆盖
 
@@ -46,6 +47,8 @@
 新实现增加私有成员索引，保持公开 Cell 顺序、第一次重复错误、验证优先级、一次编码和共享 feature 所有权。重复检查的比较次数由 O(n²) 改为 O(n log n)，成员查询由 O(n) 改为 O(log n)，增加 O(n) 索引存储；没有实际速度测量。NDU、Bellman、QVI、绑定及研究规格未改，原数学与模型能力结论保持。
 
 由于没有文件增删，12,550 个文件的树计数保持；原先的远端分支/tip/HIA 命名统计没有重清点，不改标为当前引用数。新主线主要 CI 在上述时刻仍 queued；原 b49 的 blocking/postmerge 已 cancelled、CodeQL success。没有全仓 CI 全部通过的证据，也不能把取消解释为新增代码测试失败。此处只审读增量源码和测试，没有重新运行 Rust 测试。
+
+[追加状态收据](results/final_repository_status.json) 记录 2026-12-14 07:09:14 UTC 主线仍为 7c2c37af…；blocking-ci 与 postmerge-ci 仍 queued，dynamic Push on main 为 in_progress，尚未全绿。这是后续观察，保留上面的 06:02 历史快照。
 
 ## 3. 主线已经具备什么
 
@@ -211,6 +214,8 @@ adaptive 先观察一模态候选的一个评分，据此选择另一模态的�
 最大模型声明成本均不超过 7；这是抽象成本单位，未测神经 kernel 的真实 GPU/FLOPs/能耗。
 独立的延迟互补例中，Bellman 值 0.8、一步 greedy 值 0，验证了“当前单路无收益但组合完成有价值”的机制；它没有证明真实数据存在同幅度提升。
 
+[九项精确 witness 收据](results/semantics_v3.json) 另行覆盖 CRRA Merton 特例、递归偏好局部 Hamiltonian、时钟/混合区别、满 cap 拒绝、SPD 接纳域、逐路径/期望预算、反馈价值、encoder 混叠与 privileged lookahead。新局部 Hamiltonian 例给定 V 的导数后得到唯一极值 1/68；它没有解出 V，更不证明生成模型全局最优。旧收据保留，精确代数与上述 Colab 15 项测试、神经实验分别计数。
+
 ### 6.2 HIA 512 输入与 978 状态桥接
 
 [HIA 原生收据](hia/native_receipt.json) 和 [核说明](hia/README_ZH.md) 记录 `direct-linux-x86_64.v1`、`self_hosted=false` 的实际部署工具链。
@@ -248,6 +253,27 @@ Hepta−ordinary 的反馈净值差在 test 三种子为 +0.00253564、−0.0007
 独立复核 3,072 个策略—请求记录，轨迹成本、forward-hook 汇总与预算无差异。初始工作 10,368 MAC，四种 refine 为 2,352/2,352/2,448/4,176，critic 每次 1,632，总上限 18,336。反馈策略两次 refine 只能容纳 text/audio 组合，固定日程可容纳更多组合；这是控制开销造成的可行集差异。账本不包含特殊函数、内存、标量操作或完整 FLOPs。
 
 原 teacher 按训练样本真目标取未来最大，再回归可见特征，属于 privileged lookahead 蒸馏。它不是测试标签泄露，但也不是可执行未来策略的 Bellman target。THEORY §9.6 给出精确反例；另行冻结的 [因果修正协议](neural/PROTOCOL_CAUSAL.md) 使用冻结末步策略、独立 root 标签样本和相同容量/初始化/批次的 privileged 对照。原始负结果保留。
+
+### 6.4 完整因果修正版：语义修复没有带来匹配主对照收益
+
+[完整结果](neural/results/causal/result.json)、[T4 收据](neural/results/causal/cloud_receipt.json)、[完整性核验](neural/results/causal/integrity.json)、[四行汇总来源](neural/results/causal_summary.json) 和 [独立结果复核](neural/CAUSAL_RESULTS_REVIEW_ZH.md) 已齐备。冻结源 3dd126ff…在原六个冻结生成器上重拟合 controller，没有重训生成器；实际 Tesla T4、PyTorch 2.14.1+cu130，六组 complete，脚本计算 24.574041076 秒。原 manifest 中 19 个成员——结果、六份 controller checkpoint、六份 samples、六份 preview——均完成字节数与 SHA-256 核对；provider succeeded、结果 COLLECTED、资源释放确认。
+
+下表为三个配对 seed 的平均净效用，已扣实际 dense MAC；IID/OOD 使用新噪声 505/606，不能把与原 303/404 的绝对均值差解释为方法提升。
+
+| 核与分割 | 强固定 | matched privileged 两阶段 | causal 两阶段 | causal−privileged | causal−固定 |
+|---|---:|---:|---:|---:|---:|
+| Hepta / IID | 0.60716802 | 0.60635984 | 0.60634563 | −0.00001421 | −0.00082239 |
+| ordinary / IID | 0.60664364 | 0.60589975 | 0.60589975 | 0 | −0.00074389 |
+| Hepta / OOD | 0.51490273 | 0.51598612 | 0.51598612 | 0 | +0.00108339 |
+| ordinary / OOD | 0.51333014 | 0.51534003 | 0.51532696 | −0.00001307 | +0.00199682 |
+
+预声明的匹配主对照没有正收益：768 个请求中只有四条轨迹不同，四次 causal 净效用都较低。相对强固定，IID 两种 core 的三个 seed 全部为负；OOD 正均值均仅由 seed 23 驱动，另外两个 seed 为负。IID 的小幅质量改善未覆盖成本。causal 在 712/768 个请求立即停止；新旧 controller 容量与训练量不同，因此相对旧反馈的改善不能归因给标签修正。语义修复成立，不等于此次实验已建立性能或 Hepta 特异优势。
+
+[独立账本复核](neural/results/causal_independent_analysis.json) 检查 4,608 个策略—请求：超预算、轨迹与 MAC、MAC 与 forward hooks、净效用重算均零不一致。[397 条真实 native 回放](neural/results/causal_hia_replay.json) 则把 causal IID 的已记录 critic 分数送入冻结 HIA shared image，量化动作不一致与相对原浮点动作变化均为零。前者验证本实验的 dense MAC 会计，后者验证记录上的量化与选择实现；两者不证明完整硬件成本、Q 准确性、全局最优或延迟收益，也不是替换策略后的新 rollout。
+
+数据仍只有 60 个 IID、4 个 OOD 干净组合，目标仍为风险中性终端联合质量减成本。每个新策略有 3,322 个 critic 参数、240 拟合步，配对实验共享 terminal 后实际为 360 步；标签构建费用单列，不能把相同部署容量写成相同训练总费用。更详细的逐 seed 数值和成本去重公式见独立复核。
+
+后续 [残差协议](neural/PROTOCOL_RESIDUAL.md) 与 [独立源码](neural/run_residual_refinement.py) 已冻结推送，源码 SHA-256 为 ad5069bf236ee16b103a0def0dea2654886e0de7d7d24cfa521fc1cc6d67603e：固定原初态、比较 latest/initial-only 交换，并设预声明失败停止门。GPU 新轮的实际执行结果与验收尚待验证；不能将已冻结的设计计为已获正收益。完整状态、收费 query、外层训练与真实全模态验收见 [ARCHITECTURE_ZH.md](ARCHITECTURE_ZH.md)。
 
 ## 7. 训练与推理应怎样实现
 
@@ -294,7 +320,7 @@ HIA 的价值是让已定义的计算更直接地执行与核验，不是用语�
 | 生成路径缺少完整预算/CE/STOP 参考 | 在已知有限 Markov 模型闭合 | 扩大到真实生成后，重新验证状态、转移、效用和成本，不继承 toy 的无条件最优性 |
 | continuation 进入实际 native 选择器 | 六模型完整可达域桥接闭合 | 新 profile、动作语义或数值范围必须重新验证；未证明任意输入机器码 refinement |
 | 真实四模态生成与共享语义状态 | 未由这些控制实验闭合 | 同任务真实四模态输出、固定独立评价、条件一致性和缺失输入测试 |
-| 真实任务上的 learned critic/world model | 未由已知转移 oracle 闭合 | 持出预测误差、策略 gap、分布外处理、因果状态与无未来泄露证据 |
+| 真实任务上的 learned critic/world model | 已完成小型冻结生成器上的因果重拟合；真实任务稳定收益未闭合 | 持出预测误差、策略 gap、分布外处理、因果状态与无未来泄露证据 |
 | 逐请求真实成本与约束 | 模型账本已核验，跨真实生成执行未闭合 | 实际 kernel/服务成本、终局预留、并行资源规则与逐路径预算审计 |
 | 样本外风险约束 | 未闭合；R11Q 有 16/36 持出越限 | 独立校准及持出覆盖，变化条件下的风险边界；有限样本零越限不能替代保证 |
 | Hepta 特异优势与训练方法优势 | 未闭合 | 同信息、同容量、同训练/推理成本击败强控制器，置信区间和消融支持结构贡献 |
@@ -307,7 +333,8 @@ HIA 的价值是让已定义的计算更直接地执行与核验，不是用语�
 ## 9. 交付与复核入口
 
 - [THEORY_ZH.md](THEORY_ZH.md)：完整模型假设、HJB、执行语义反例、QP/KKT 与量化界证明。
+- [ARCHITECTURE_ZH.md](ARCHITECTURE_ZH.md)：完整状态、联合 latent、收费 query、外层训练与未闭合验收门。
 - [RELATED_WORK_ZH.md](RELATED_WORK_ZH.md)：论文主源、已有方法及本项目可检验的新意边界。
-- [有限结果](results/finite_results.json)、[Colab 收据](results/cloud_finite_receipt.json)、[语义反例收据](results/semantics.json)：本轮控制参考及其执行身份。
+- [有限结果](results/finite_results.json)、[Colab 收据](results/cloud_finite_receipt.json)、[九项精确 witness](results/semantics_v3.json)、[早期语义收据](results/semantics.json)：本轮控制参考及其执行身份。
 - [HIA 源与实测说明](hia/README_ZH.md)、[native 收据](hia/native_receipt.json)、[Bellman 桥接](results/hia_bellman_bridge.json)：标量真实原生执行范围。
 - 历史资料的身份、分数方向和实物 checkpoint 观察见 §5；历史结果与新增运行分别记账，不把文件存在当作新的效果实验。
