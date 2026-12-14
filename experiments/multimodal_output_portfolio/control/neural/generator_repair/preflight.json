@@ -1,0 +1,694 @@
+{
+  "complete": true,
+  "scope": "static source/hash/parameter/Linear-algebra preflight; no scientific run",
+  "sources": {
+    "PROTOCOL.md": {
+      "bytes": 13319,
+      "sha256": "af1529fafbaf87dccaece8147c29b8c64d83651dff2b74601a3d09bfb043fc86"
+    },
+    "contract.py": {
+      "bytes": 4698,
+      "sha256": "1b92ff71001d36c53fa2edfa79492b3bd44614b3d7f74b127ef2c2845b0b410a"
+    },
+    "preflight_generator_repair.py": {
+      "bytes": 9049,
+      "sha256": "e4086537ab7ca66c99c7c2696a4878fd8e4863c3b1ce085a9af7bf518a567227"
+    },
+    "run_generator_repair.py": {
+      "bytes": 47643,
+      "sha256": "1b9fc429d1c57f712790f743b56057157ff509f80a3160d914ff30f8b6ab2563"
+    }
+  },
+  "contract_sha256": "ce6584492f0f5d800b453c3a54ad8ece3a3c04807c2192dd6228b8d0b2d72ce5",
+  "original_generator_parameters": 11512,
+  "per_arm": {
+    "decoder_only": {
+      "trainable_parameter_count": 6604,
+      "trainable_generator_names": [
+        "heads.0.0.bias",
+        "heads.0.0.weight",
+        "heads.0.2.bias",
+        "heads.0.2.weight",
+        "heads.1.0.bias",
+        "heads.1.0.weight",
+        "heads.1.2.bias",
+        "heads.1.2.weight",
+        "heads.2.0.bias",
+        "heads.2.0.weight",
+        "heads.2.2.bias",
+        "heads.2.2.weight",
+        "heads.3.0.bias",
+        "heads.3.0.weight",
+        "heads.3.2.bias",
+        "heads.3.2.weight"
+      ],
+      "frozen_generator_names": [
+        "core.adaptation",
+        "core.bias",
+        "core.boundary",
+        "core.cin.bias",
+        "core.cin.weight",
+        "core.cs.weight",
+        "core.decay",
+        "core.diffusion",
+        "core.drift.weight",
+        "core.gates.bias",
+        "core.gates.weight",
+        "core.norm.bias",
+        "core.norm.weight",
+        "core.out.weight",
+        "core.rate",
+        "core.recovery",
+        "core.regeneration",
+        "enc.0.bias",
+        "enc.0.weight",
+        "enc.1.bias",
+        "enc.1.weight",
+        "enc.2.bias",
+        "enc.2.weight",
+        "enc.3.bias",
+        "enc.3.weight",
+        "fuse.bias",
+        "fuse.weight",
+        "refine.0.bias",
+        "refine.0.weight",
+        "refine.1.bias",
+        "refine.1.weight",
+        "refine.2.bias",
+        "refine.2.weight",
+        "refine.3.bias",
+        "refine.3.weight"
+      ],
+      "per_request_forward_mac": 10512,
+      "per_request_backward_mac": 11280,
+      "per_request_training_mac": 21792,
+      "linears": [
+        {
+          "name": "enc.0",
+          "forward_mac": 384,
+          "input_requires_grad": false,
+          "weight_requires_grad": false,
+          "output_gradient_expected_reached": false,
+          "backward_mac": 0
+        },
+        {
+          "name": "enc.1",
+          "forward_mac": 384,
+          "input_requires_grad": false,
+          "weight_requires_grad": false,
+          "output_gradient_expected_reached": false,
+          "backward_mac": 0
+        },
+        {
+          "name": "enc.2",
+          "forward_mac": 432,
+          "input_requires_grad": false,
+          "weight_requires_grad": false,
+          "output_gradient_expected_reached": false,
+          "backward_mac": 0
+        },
+        {
+          "name": "enc.3",
+          "forward_mac": 1296,
+          "input_requires_grad": false,
+          "weight_requires_grad": false,
+          "output_gradient_expected_reached": false,
+          "backward_mac": 0
+        },
+        {
+          "name": "fuse",
+          "forward_mac": 576,
+          "input_requires_grad": false,
+          "weight_requires_grad": false,
+          "output_gradient_expected_reached": false,
+          "backward_mac": 0
+        },
+        {
+          "name": "core.gates",
+          "forward_mac": 576,
+          "input_requires_grad": false,
+          "weight_requires_grad": false,
+          "output_gradient_expected_reached": false,
+          "backward_mac": 0
+        },
+        {
+          "name": "core.drift",
+          "forward_mac": 144,
+          "input_requires_grad": false,
+          "weight_requires_grad": false,
+          "output_gradient_expected_reached": false,
+          "backward_mac": 0
+        },
+        {
+          "name": "core.cin",
+          "forward_mac": 144,
+          "input_requires_grad": false,
+          "weight_requires_grad": false,
+          "output_gradient_expected_reached": false,
+          "backward_mac": 0
+        },
+        {
+          "name": "core.cs",
+          "forward_mac": 144,
+          "input_requires_grad": false,
+          "weight_requires_grad": false,
+          "output_gradient_expected_reached": false,
+          "backward_mac": 0
+        },
+        {
+          "name": "core.out",
+          "forward_mac": 144,
+          "input_requires_grad": false,
+          "weight_requires_grad": false,
+          "output_gradient_expected_reached": false,
+          "backward_mac": 0
+        },
+        {
+          "name": "heads.0.0",
+          "forward_mac": 288,
+          "input_requires_grad": false,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 288
+        },
+        {
+          "name": "heads.0.2",
+          "forward_mac": 768,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 1536
+        },
+        {
+          "name": "heads.1.0",
+          "forward_mac": 288,
+          "input_requires_grad": false,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 288
+        },
+        {
+          "name": "heads.1.2",
+          "forward_mac": 768,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 1536
+        },
+        {
+          "name": "heads.2.0",
+          "forward_mac": 288,
+          "input_requires_grad": false,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 288
+        },
+        {
+          "name": "heads.2.2",
+          "forward_mac": 864,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 1728
+        },
+        {
+          "name": "heads.3.0",
+          "forward_mac": 288,
+          "input_requires_grad": false,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 288
+        },
+        {
+          "name": "heads.3.2",
+          "forward_mac": 2592,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 5184
+        },
+        {
+          "name": "auxiliary",
+          "forward_mac": 144,
+          "input_requires_grad": false,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 144
+        }
+      ]
+    },
+    "initial_full": {
+      "trainable_parameter_count": 10396,
+      "trainable_generator_names": [
+        "core.bias",
+        "core.boundary",
+        "core.cin.bias",
+        "core.cin.weight",
+        "core.cs.weight",
+        "core.diffusion",
+        "core.drift.weight",
+        "core.norm.bias",
+        "core.norm.weight",
+        "core.out.weight",
+        "core.rate",
+        "enc.0.bias",
+        "enc.0.weight",
+        "enc.1.bias",
+        "enc.1.weight",
+        "enc.2.bias",
+        "enc.2.weight",
+        "enc.3.bias",
+        "enc.3.weight",
+        "fuse.bias",
+        "fuse.weight",
+        "heads.0.0.bias",
+        "heads.0.0.weight",
+        "heads.0.2.bias",
+        "heads.0.2.weight",
+        "heads.1.0.bias",
+        "heads.1.0.weight",
+        "heads.1.2.bias",
+        "heads.1.2.weight",
+        "heads.2.0.bias",
+        "heads.2.0.weight",
+        "heads.2.2.bias",
+        "heads.2.2.weight",
+        "heads.3.0.bias",
+        "heads.3.0.weight",
+        "heads.3.2.bias",
+        "heads.3.2.weight"
+      ],
+      "frozen_generator_names": [
+        "core.adaptation",
+        "core.decay",
+        "core.gates.bias",
+        "core.gates.weight",
+        "core.recovery",
+        "core.regeneration",
+        "refine.0.bias",
+        "refine.0.weight",
+        "refine.1.bias",
+        "refine.1.weight",
+        "refine.2.bias",
+        "refine.2.weight",
+        "refine.3.bias",
+        "refine.3.weight"
+      ],
+      "per_request_forward_mac": 10512,
+      "per_request_backward_mac": 17952,
+      "per_request_training_mac": 28464,
+      "linears": [
+        {
+          "name": "enc.0",
+          "forward_mac": 384,
+          "input_requires_grad": false,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 384
+        },
+        {
+          "name": "enc.1",
+          "forward_mac": 384,
+          "input_requires_grad": false,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 384
+        },
+        {
+          "name": "enc.2",
+          "forward_mac": 432,
+          "input_requires_grad": false,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 432
+        },
+        {
+          "name": "enc.3",
+          "forward_mac": 1296,
+          "input_requires_grad": false,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 1296
+        },
+        {
+          "name": "fuse",
+          "forward_mac": 576,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 1152
+        },
+        {
+          "name": "core.gates",
+          "forward_mac": 576,
+          "input_requires_grad": true,
+          "weight_requires_grad": false,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 576
+        },
+        {
+          "name": "core.drift",
+          "forward_mac": 144,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 288
+        },
+        {
+          "name": "core.cin",
+          "forward_mac": 144,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 288
+        },
+        {
+          "name": "core.cs",
+          "forward_mac": 144,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 288
+        },
+        {
+          "name": "core.out",
+          "forward_mac": 144,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 288
+        },
+        {
+          "name": "heads.0.0",
+          "forward_mac": 288,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 576
+        },
+        {
+          "name": "heads.0.2",
+          "forward_mac": 768,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 1536
+        },
+        {
+          "name": "heads.1.0",
+          "forward_mac": 288,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 576
+        },
+        {
+          "name": "heads.1.2",
+          "forward_mac": 768,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 1536
+        },
+        {
+          "name": "heads.2.0",
+          "forward_mac": 288,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 576
+        },
+        {
+          "name": "heads.2.2",
+          "forward_mac": 864,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 1728
+        },
+        {
+          "name": "heads.3.0",
+          "forward_mac": 288,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 576
+        },
+        {
+          "name": "heads.3.2",
+          "forward_mac": 2592,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 5184
+        },
+        {
+          "name": "auxiliary",
+          "forward_mac": 144,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 288
+        }
+      ]
+    },
+    "initial_full_factor": {
+      "trainable_parameter_count": 10396,
+      "trainable_generator_names": [
+        "core.bias",
+        "core.boundary",
+        "core.cin.bias",
+        "core.cin.weight",
+        "core.cs.weight",
+        "core.diffusion",
+        "core.drift.weight",
+        "core.norm.bias",
+        "core.norm.weight",
+        "core.out.weight",
+        "core.rate",
+        "enc.0.bias",
+        "enc.0.weight",
+        "enc.1.bias",
+        "enc.1.weight",
+        "enc.2.bias",
+        "enc.2.weight",
+        "enc.3.bias",
+        "enc.3.weight",
+        "fuse.bias",
+        "fuse.weight",
+        "heads.0.0.bias",
+        "heads.0.0.weight",
+        "heads.0.2.bias",
+        "heads.0.2.weight",
+        "heads.1.0.bias",
+        "heads.1.0.weight",
+        "heads.1.2.bias",
+        "heads.1.2.weight",
+        "heads.2.0.bias",
+        "heads.2.0.weight",
+        "heads.2.2.bias",
+        "heads.2.2.weight",
+        "heads.3.0.bias",
+        "heads.3.0.weight",
+        "heads.3.2.bias",
+        "heads.3.2.weight"
+      ],
+      "frozen_generator_names": [
+        "core.adaptation",
+        "core.decay",
+        "core.gates.bias",
+        "core.gates.weight",
+        "core.recovery",
+        "core.regeneration",
+        "refine.0.bias",
+        "refine.0.weight",
+        "refine.1.bias",
+        "refine.1.weight",
+        "refine.2.bias",
+        "refine.2.weight",
+        "refine.3.bias",
+        "refine.3.weight"
+      ],
+      "per_request_forward_mac": 10512,
+      "per_request_backward_mac": 17952,
+      "per_request_training_mac": 28464,
+      "linears": [
+        {
+          "name": "enc.0",
+          "forward_mac": 384,
+          "input_requires_grad": false,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 384
+        },
+        {
+          "name": "enc.1",
+          "forward_mac": 384,
+          "input_requires_grad": false,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 384
+        },
+        {
+          "name": "enc.2",
+          "forward_mac": 432,
+          "input_requires_grad": false,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 432
+        },
+        {
+          "name": "enc.3",
+          "forward_mac": 1296,
+          "input_requires_grad": false,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 1296
+        },
+        {
+          "name": "fuse",
+          "forward_mac": 576,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 1152
+        },
+        {
+          "name": "core.gates",
+          "forward_mac": 576,
+          "input_requires_grad": true,
+          "weight_requires_grad": false,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 576
+        },
+        {
+          "name": "core.drift",
+          "forward_mac": 144,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 288
+        },
+        {
+          "name": "core.cin",
+          "forward_mac": 144,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 288
+        },
+        {
+          "name": "core.cs",
+          "forward_mac": 144,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 288
+        },
+        {
+          "name": "core.out",
+          "forward_mac": 144,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 288
+        },
+        {
+          "name": "heads.0.0",
+          "forward_mac": 288,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 576
+        },
+        {
+          "name": "heads.0.2",
+          "forward_mac": 768,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 1536
+        },
+        {
+          "name": "heads.1.0",
+          "forward_mac": 288,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 576
+        },
+        {
+          "name": "heads.1.2",
+          "forward_mac": 768,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 1536
+        },
+        {
+          "name": "heads.2.0",
+          "forward_mac": 288,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 576
+        },
+        {
+          "name": "heads.2.2",
+          "forward_mac": 864,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 1728
+        },
+        {
+          "name": "heads.3.0",
+          "forward_mac": 288,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 576
+        },
+        {
+          "name": "heads.3.2",
+          "forward_mac": 2592,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 5184
+        },
+        {
+          "name": "auxiliary",
+          "forward_mac": 144,
+          "input_requires_grad": true,
+          "weight_requires_grad": true,
+          "output_gradient_expected_reached": true,
+          "backward_mac": 288
+        }
+      ]
+    }
+  },
+  "planned_cost": {
+    "training_forward_dense_macs": 15500574720,
+    "training_forward_backward_dense_macs": 38692454400,
+    "training_backward_dense_macs": 23191879680,
+    "candidate_and_selected_evaluation_forward_macs": 1356300288,
+    "original_heldout_baseline_forward_macs": 127401984,
+    "all_forward_dense_macs": 16984276992,
+    "all_forward_backward_dense_macs": 40176156672,
+    "training_linear_calls": 109440,
+    "candidate_and_selected_evaluation_linear_calls": 9576,
+    "original_heldout_baseline_linear_calls": 864,
+    "all_linear_calls": 119880,
+    "optimizer_steps": 5760,
+    "parameter_update_entries": 52600320,
+    "steps_per_run": 320,
+    "requests_per_run": 81920,
+    "runs": 18
+  },
+  "unresolved_globals": [],
+  "training_dictionary_call_absent": true,
+  "all_training_before_dictionary_and_select": true,
+  "all_selection_freeze_before_heldout_construction": true,
+  "actual_backward_reachability": "Not asserted by static algebra; live first-batch and full-run hooks must pass."
+}
