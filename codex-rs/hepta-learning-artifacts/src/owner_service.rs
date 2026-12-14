@@ -378,7 +378,7 @@ impl LearningArtifactOwnerService {
             return Err(LearningArtifactOwnerServiceError::RequestMismatch);
         }
 
-        self.authenticate_head(request, request.now, false)?;
+        self.authenticate_head(request, request.now, /*historical*/ false)?;
         if let Some(current) = self.host.discover_current_head(request.now)? {
             let witness = &request.signed_current_head.witness;
             if current.signed == request.signed_current_head {

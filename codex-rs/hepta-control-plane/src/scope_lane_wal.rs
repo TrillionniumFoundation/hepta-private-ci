@@ -675,7 +675,7 @@ fn read_slice<'a>(
 }
 
 fn read_digest(bytes: &[u8], offset: &mut usize) -> Result<Digest32, ScopeLaneWalError> {
-    let array: [u8; 32] = read_slice(bytes, offset, 32)?
+    let array: [u8; 32] = read_slice(bytes, offset, /*length*/ 32)?
         .try_into()
         .map_err(|_| ScopeLaneWalError::Truncated)?;
     Ok(Digest32::from_array(array))
