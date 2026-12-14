@@ -5,7 +5,7 @@ import unittest
 
 import numpy as np
 
-from hepta_pred1.models import KINDS, Model
+from hepta_pred1.models import KINDS, Model, coarsened_nll_and_gradient
 
 from .cfc import CfCModel
 from .temporal import TemporalConfig, TemporalKernel
@@ -117,6 +117,29 @@ class TemporalNumericsTests(unittest.TestCase):
                     [[True, False, True], [False, True, False], [True, True, True]],
                     [0.0, 2.0, 3.0],
                 )
+
+    def test_finite_weight_rescaling_preserves_the_weighted_objective(self):
+        logits = np.asarray([[2.0, 0.0], [0.0, 3.0], [-1.0, 1.0]])
+        allowed = np.asarray([[True, False], [True, False], [True, True]])
+        weights = np.asarray([1.0, 2.0, 3.0])
+        expected = decimal_coarsened_loss(logits, allowed, weights)
+        for scale in (1.0, 1e-308, 4e307):
+            with self.subTest(scale=scale), np.errstate(all="raise"):
+                actual = coarsened_nll_and_gradient(logits, allowed, weights * scale)
+                np.testing.assert_allclose(actual[0], expected[0], rtol=3e-14, atol=0)
+                np.testing.assert_allclose(actual[1], expected[1], rtol=3e-14, atol=0)
+
+    def test_unrepresentable_logit_range_is_rejected_without_nonfinite_output(self):
+        for allowed in ([[True, False]], [[False, True]], [[True, True]]):
+            with self.subTest(allowed=allowed), np.errstate(all="raise"):
+                with self.assertRaisesRegex(ValueError, "logit range"):
+                    coarsened_nll_and_gradient([[1e308, -1e308]], allowed)
+        # A large common offset is harmless when its differences are finite.
+        loss, gradient = coarsened_nll_and_gradient(
+            [[1e308, 1e308]], [[True, False]]
+        )
+        self.assertEqual(loss, float(np.log(2.0)))
+        np.testing.assert_array_equal(gradient, [[-0.5, 0.5]])
 
     def test_all_allowed_retains_zero_information_and_optimizer_state(self):
         for kind in (*KINDS, "cfc"):

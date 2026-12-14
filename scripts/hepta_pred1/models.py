@@ -54,11 +54,17 @@ def coarsened_nll_and_gradient(logits, allowed_mask, sample_weights=None):
         weights.shape != (len(logits),)
         or not np.isfinite(weights).all()
         or (weights < 0).any()
-        or weights.sum() <= 0
+        or weights.max() <= 0
     ):
         raise ValueError("invalid sample weights")
+    # Finite individual weights can have an overflowing sum. Their common
+    # scale is irrelevant to the objective, so remove it before summation.
+    weights = weights / weights.max()
     weights = weights / weights.sum()
-    shifted = logits - logits.max(axis=1, keepdims=True)
+    with np.errstate(over="ignore"):
+        shifted = logits - logits.max(axis=1, keepdims=True)
+    if not np.isfinite(shifted).all():
+        raise ValueError("logit range exceeds finite float64 representation")
     selected = np.where(allowed, shifted, -np.inf)
     excluded = np.where(allowed, -np.inf, shifted)
     log_ratio = np.logaddexp.reduce(excluded, axis=1) - np.logaddexp.reduce(

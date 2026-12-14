@@ -141,14 +141,16 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=scripts \
   --output /absolute/new/attempt-directory
 ```
 
-The explicit unittest command runs 23 tests covering recurrent gradients and
+The explicit unittest command runs 25 tests covering recurrent gradients and
 optimizer recovery, seven-lineage owner execution and receipt replay, and
 semantic and temporal loss/gradient accuracy through actual candidate training.
 Listing each module makes a missing module fail instead of silently discovering
 zero tests. Temporal numerical regressions compare every PRED-1 kernel and CfC
 against an independent 800-digit oracle, including partially allowed labels,
 common-logit shifts, saturated correct predictions and unknown-only batches.
-CI runs these same modules with a minimum count of 23.
+Finite sample-weight rescaling preserves the weighted objective; an
+unrepresentable float64 logit range is explicitly rejected before normalization.
+CI runs these same modules with a minimum count of 25.
 
 The differentiation reference freezes protocol and source hashes, preserves
 training receipts, parameters, owner journals and failures, and refuses to
