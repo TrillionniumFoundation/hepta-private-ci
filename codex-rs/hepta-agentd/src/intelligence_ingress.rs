@@ -19,6 +19,7 @@ use codex_hepta_neuron::SparseConfig;
 use codex_hepta_neuron::SparseTick;
 use codex_hepta_objective::ObjectiveAdmissionContextV1;
 use codex_hepta_objective::ObjectiveAdmissionProfileV1;
+use codex_hepta_objective::ObjectiveSourceAuthenticationV1;
 use codex_hepta_objective::ObjectiveSourceEnvelopeV1;
 use codex_hepta_prompt_optimizer::OptimizationRequest;
 use std::sync::Arc;
@@ -35,6 +36,9 @@ use codex_hepta_types::Digest32;
 use crate::AgentdError;
 use crate::AgentdIdentity;
 use crate::AgentdIntelligenceOwnerInputsV1;
+
+#[path = "intelligence_ingress_authoritative.rs"]
+mod authoritative;
 
 type RequestOwnerV1 = dyn Fn(&AgentdIdentity, &RunStartRecordV1) -> Result<CanonicalIntelligenceRunRequestV1, AgentdError>
     + Send
@@ -241,21 +245,8 @@ impl AgentdIntelligenceInvocationV1 {
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
     ) -> Result<(), AgentdError> {
+        validate_request_identity(&self.request, identity, record)?;
         let snapshot = &record.snapshot;
-        if self.request.run_id != snapshot.run_id
-            || self.request.snapshot.objective_digest() != snapshot.objective_digest
-            || self.request.snapshot.authority_epoch() != snapshot.authority_epoch
-            || self.request.snapshot.body_generation().get() != snapshot.generation
-            || self.request.legal_candidates.state_digest != snapshot.objective_digest
-            || identity.spawn_generation.checked_add(1) != Some(snapshot.generation)
-            || snapshot.fence_digest.to_string()
-                != crate::state::objective_run_fence(identity, snapshot.generation)
-        {
-            return Err(AgentdError::Invalid(
-                "canonical intelligence invocation does not match the durable RunStart identity"
-                    .to_string(),
-            ));
-        }
 
         if let Some(product) = &self.intuition_product {
             let request = &self.inputs.intuition_request;
@@ -318,6 +309,15 @@ impl AgentdIntelligenceInvocationProviderV1 for AuthoritativeInvocationProviderV
         record: &RunStartRecordV1,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
         let request = (self.request_owner)(identity, record)?;
+        validate_request_identity(&request, identity, record)?;
+        if request.snapshot.configuration_digest()
+            != AgentdIntelligenceInvocationV1::configuration_digest(record)
+        {
+            return Err(AgentdError::Invalid(
+                "canonical intelligence configuration does not match the durable RunStart"
+                    .to_string(),
+            ));
+        }
         let (objective_envelope, objective_profile, objective_context) =
             (self.objective_owner)(identity, record)?;
         let (utility_contributions, utility_profile, utility_scalarization, utility_policy) =
@@ -348,9 +348,50 @@ impl AgentdIntelligenceInvocationProviderV1 for AuthoritativeInvocationProviderV
                 signed_evaluation,
             },
         };
+        let inputs = &invocation.inputs;
+        if inputs.neural_tick.body_digest != record.runtime_body_digest
+            || inputs.prompt_request.registry_snapshot_digest
+                != record.snapshot.prompt_registry_digest
+            || inputs.objective_envelope.intent_digest != record.admission.intent_digest
+            || inputs.objective_context.selected_profile_digest != record.admission.profile_digest
+            || inputs.objective_profile.digest().ok() != Some(record.admission.profile_digest)
+            || !matches!(
+                &inputs.objective_context.source_authentication,
+                ObjectiveSourceAuthenticationV1::AuthorizedAdapter { source_identity, source_digest }
+                    if source_identity == &record.authentication.issuer_id
+                        && source_digest == &record.admission.supplied_source_digest
+            )
+        {
+            return Err(AgentdError::Invalid(
+                "canonical intelligence owner inputs do not match the durable RunStart".to_string(),
+            ));
+        }
         invocation.validate(identity, record)?;
         Ok(invocation)
     }
+}
+
+fn validate_request_identity(
+    request: &CanonicalIntelligenceRunRequestV1,
+    identity: &AgentdIdentity,
+    record: &RunStartRecordV1,
+) -> Result<(), AgentdError> {
+    let snapshot = &record.snapshot;
+    if request.run_id != snapshot.run_id
+        || request.snapshot.objective_digest() != snapshot.objective_digest
+        || request.snapshot.authority_epoch() != snapshot.authority_epoch
+        || request.snapshot.body_generation().get() != snapshot.generation
+        || request.legal_candidates.state_digest != snapshot.objective_digest
+        || identity.spawn_generation.checked_add(1) != Some(snapshot.generation)
+        || snapshot.fence_digest.to_string()
+            != crate::state::objective_run_fence(identity, snapshot.generation)
+    {
+        return Err(AgentdError::Invalid(
+            "canonical intelligence invocation does not match the durable RunStart identity"
+                .to_string(),
+        ));
+    }
+    Ok(())
 }
 
 /// Composition seam for the seven canonical intelligence owners.
