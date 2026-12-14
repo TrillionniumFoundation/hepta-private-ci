@@ -6,6 +6,7 @@ fn pins() -> ProjectionSourcePinsV1 {
     ProjectionSourcePinsV1 {
         encoder_digest: Digest32::of_bytes(b"pinned-modernbert-weights"),
         tokenizer_digest: Digest32::of_bytes(b"pinned-tokenizer"),
+        preprocessor_digest: Digest32::of_bytes(b"source-preprocessor"),
         normalizer_digest: Digest32::of_bytes(b"source-normalizer"),
         quantization_digest: Digest32::of_bytes(b"source-q24"),
     }
@@ -21,7 +22,7 @@ fn identity(input: &str) -> SharedFeatureIdentityV2 {
         authority_epoch: 4,
         encoder_digest: p.encoder_digest,
         tokenizer_digest: p.tokenizer_digest,
-        preprocessor_digest: Digest32::of_bytes(b"source-preprocessor"),
+        preprocessor_digest: p.preprocessor_digest,
         normalizer_digest: p.normalizer_digest,
         quantization_digest: p.quantization_digest,
         source_frontier_digest: Digest32::of_bytes(b"source-frontier"),
@@ -67,6 +68,9 @@ fn full_768_wide_source_is_explicitly_projected_and_reused() {
     assert_eq!(snapshot.features_q24.as_ref(), &[Q24 / 2, -(Q24 / 4)]);
     assert_eq!(snapshot.identity.input_digest, source.input_digest);
     assert_eq!(snapshot.identity.principal_id, source.principal_id);
+    let mut expected_identity = source.clone();
+    expected_identity.normalizer_digest = projector.projected_normalizer_digest();
+    assert_eq!(snapshot.identity, expected_identity);
     assert_ne!(
         snapshot.identity.normalizer_digest,
         source.normalizer_digest
@@ -119,6 +123,18 @@ fn rejects_implicit_truncation_and_wrong_model_pins() {
     );
     let mut wrong = source.clone();
     wrong.tokenizer_digest = Digest32::of_bytes(b"different-tokenizer");
+    assert_eq!(
+        projector.project_into_cache(
+            &mut cache,
+            /*now_ms*/ 1,
+            /*expires_at_ms*/ 10,
+            &wrong,
+            &[Q24, 0, Q24]
+        ),
+        Err(ProjectionErrorV1::InvalidPins)
+    );
+    wrong = source;
+    wrong.preprocessor_digest = Digest32::of_bytes(b"different-preprocessor");
     assert_eq!(
         projector.project_into_cache(
             &mut cache,
@@ -217,5 +233,25 @@ fn projection_weights_change_the_selected_preprocessor_identity() {
     assert_ne!(
         first.projected_normalizer_digest(),
         second.projected_normalizer_digest()
+    );
+}
+
+#[test]
+fn preprocessor_pin_is_required_and_separates_projection_identity() {
+    let config = config(/*source_width*/ 1, /*cell_width*/ 1, vec![Q24]);
+    let original = PinnedQ24ProjectionV1::new(config.clone()).expect("original");
+    let mut invalid = config.clone();
+    invalid.source.preprocessor_digest = Digest32::ZERO;
+    assert_eq!(
+        PinnedQ24ProjectionV1::new(invalid).err(),
+        Some(ProjectionErrorV1::InvalidPins)
+    );
+    let mut changed = config;
+    changed.source.preprocessor_digest = Digest32::of_bytes(b"different-preprocessor");
+    let changed = PinnedQ24ProjectionV1::new(changed).expect("changed");
+    assert_ne!(original.projection_digest(), changed.projection_digest());
+    assert_ne!(
+        original.projected_normalizer_digest(),
+        changed.projected_normalizer_digest()
     );
 }
