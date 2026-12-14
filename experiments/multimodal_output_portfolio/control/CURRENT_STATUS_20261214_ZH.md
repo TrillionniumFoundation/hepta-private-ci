@@ -1,18 +1,20 @@
 # 2026-12-14 持续研究状态：递归 NDU、多输出生成与实际执行
 
-本页更新截至本轮 17:32 UTC（纽约 12:32），用于接续 [早期完整审计](AUDIT_ZH.md)，不覆盖或改写已冻结的旧实验。研究正在推进；本页不是“所有 blocker 已关闭”或“已运行20小时”的声明。没有创建每小时续研自动任务。源码、原始数组、失败收据、独立复算和实际推送分别保留。
+本页更新截至本轮 20:02 UTC（纽约 15:02），用于接续 [早期完整审计](AUDIT_ZH.md)，不覆盖或改写已冻结的旧实验。研究正在推进；本页不是“所有 blocker 已关闭”或“已运行20小时”的声明。没有创建每小时续研自动任务。源码、原始数组、失败收据、独立复算和实际推送分别保留。
 
 ## 结论与当前最重要的缺口
 
 encoder 初始化多模态生成状态，再以递归 NDU 控制 refinement、停止和计算分配，在明确状态、信息、效用和预算的有限问题中可以实现，也能证明相应最优值存在。当前已经有实际神经 forward、条件风险 Bellman、已收费的可执行控制器，以及真实树上的效用伴随。尚未得到可训练的通用全模态基础模型、Hepta 的普适优势或完整预算下的可部署全局最优策略。
 
-现阶段最应优先解决的是生成的共同语义质量。在本轮12个小型冻结 residual 模型、21条路径的受控干预诊断中，四模态共同正确及共同一致均为0。这里严格限定到该小型合成模型；不能外推为整个 Hepta 项目或所有历史训练都为0。控制器提高合成代理净分，不会自动修复这个缺口。末层直接修复已经实际完成并独立复算：IID共同正确率从0升到约0.46%，OOD仍为0且净分下降。原始输入的解析结构基线约99%共同正确，下一步以相同数据的raw/z探针定位表示与读出瓶颈。
+现阶段最应优先解决的是生成的共同语义质量。在本轮12个小型冻结 residual 模型、21条路径的受控干预诊断中，四模态共同正确及共同一致均为0。这里严格限定到该小型合成模型；不能外推为整个 Hepta 项目或所有历史训练都为0。控制器提高合成代理净分，不会自动修复这个缺口。末层直接修复已经实际完成并独立复算：IID共同正确率从0升到约0.46%，OOD仍为0且净分下降。原始输入的解析结构基线约99%共同正确。随后42个因素探针已完成及独立复算：raw MLP的IID共同因素正确约86.59%，冻结z12约36.8%；raw在OOD也降到约11.23%。不能把瓶颈全部归给最后一层，更不能将有限探针失败解释为互信息为0。实际四输出头的三臂训练已冻结，正按正常Colab合同接续。
 
 ## 1. 仓库审计范围与项目既有进展
 
 起始固定主树12,550个blob、5,803个heads快照及40个模块绑定已完整清点，但未逐行审阅所有文件，也未逐分支复现全部实验。2个production登记不能换算为“完成5%”。主线已有共享encoder/stem、NDU规格与有限递归、Hepta状态、MP1预算/反馈owner、Bellman表格原语及限定weight edit，不能说项目只有文档。
 
-本轮持续复核主线到了 fcc0dc0884ac35ffb1685f84a2d038536606ffb8。最近 c88→fcc 的12个可达提交净改两个Planner文件49行，没有改变神经生成或NDU实现；该增量只做源码检查，没有冒称重跑Windows/Rust测试。见 [最新主线增量](neural/v2/runtime/MAIN_DELTA_FCC.md)。
+本轮持续复核先到 fcc0dc0884ac35ffb1685f84a2d038536606ffb8。最近 c88→fcc 的12个可达提交净改两个Planner文件49行，没有改变神经生成或NDU实现；该增量只做源码检查，没有冒称重跑Windows/Rust测试。见 [最新主线增量](neural/v2/runtime/MAIN_DELTA_FCC.md)。
+
+此后已直接比较 fcc→816c5c27eaa994c0499932df0ee8d903637e74c7：10个可达提交净改两个compaction host/test文件228行，未改NDU或生成器。此项是源码增量审查，不是全Rust回归。PR元数据中的旧base_sha不是主线已回退的证据；本轮另行compare确认该旧值是816的祖先。
 
 还直接审阅了 NDU 上游最新理论源及活跃训练分支，而不再只依赖旧摘要。UPA是有条件的价值逼近；当前NDU-RL稿已撤回超出一般RL的严格分离主张；真实Qwen LoRA更新已经存在，但单seed最终正确概率仍很低，强采用确认也没有证明主方法优于近oracle强基线。具体版本、读取范围、未重跑的实验数值与接合约束见 [上游审计](neural/v2/runtime/UPSTREAM_NDU_AUDIT_20261214_ZH.md)。
 
@@ -69,6 +71,20 @@ OOD上，text_open和text_feedback相对直接STOP分别平均 -0.00269766、-0.
 
 独立程序核对5个原清单成员、786,432个似然数值、6,144个posterior决定、4,096个portfolio和12,288个旧模型配对，0个argmax差异。该输入基线和新affine实验的数据seed不同，不能直接把两个百分比差当作因果效应。[原输入证据](neural/results/input_semantics/)
 
+### 2.6 冻结表示探针完成：表示与OOD支持都有缺口
+
+正常Colab Tesla T4实际完成42个线性/MLP探针、84个持出评价、101个原科学成员，科学用时59.012261269秒。三个探针初始化先在同一base seed内平均，训练重复单位仍是三个base seed。
+
+| 表示与读出 | IID共同因素正确率 | OOD共同因素正确率 |
+|---|---:|---:|
+| raw208 + MLP | 86.58854167% | 11.23046875% |
+| Hepta z12 + MLP，三base seed均值 | 36.79470486% | 1.55164931% |
+| ordinary z12 + MLP，三base seed均值 | 36.87065972% | 0.70529514% |
+
+raw线性读出IID约82.23%、OOD约8.17%。所有原STOP四输出的共同正确仍为0。known renderer的agreement为1是按同一个因素字典生成的结构事实，不是实际学习的多模态decoder成功。
+
+独立程序核对101个清单成员、7,168个重新生成的输入、43,008个F64根状态、301,056次readout、903,168个因素argmin及全部计算账，argmax差异0。最大根状态差5.8351e-7、logit差3.5892e-6。没有独立重训整个AdamW轨迹；初始化、步数、样本顺序、候选选择因果性和最终数值单独核验。[原始结果与独立分析](neural/results/factor_probe/)
+
 ## 3. 递归 NDU 的实际闭合部分
 
 ### 3.1 真正的条件递归与同终时结算
@@ -93,7 +109,15 @@ OOD上，text_open和text_feedback相对直接STOP分别平均 -0.00269766、-0.
 
 预定10方向×2步长的7,680请求检查和240均值检查全保留，最大误差分别1.8631e-11/1.3043e-11。保存全部62,400个均值参数导数，科学程序3.926011秒。目标是32个请求各自条件NDU的算术平均，未再套一个跨请求CE。
 
-这仍是固定policy/posterior/coins下的末层子空间，训练步数0、policy重优化0。encoder/core/First Passage/mean-reset/first heads和共享状态完整链正在扩展，不能把上述结果写成全模型梯度或质量改进。[H2协议](recursive_ndu/H2_HEAD_VJP_PROTOCOL.md)
+这仍是固定policy/posterior/coins下的末层子空间，训练步数0、policy重优化0。这一早期末层子空间不能被写成全模型梯度或质量改进；下面3.4节给出后续完成的完整参数链及有限更新。[H2协议](recursive_ndu/H2_HEAD_VJP_PROTOCOL.md)
+
+### 3.4 全参数VJP、有限真实更新与公开重放
+
+已将固定策略递归目标接到实际16,792个注册参数、67个张量：覆盖encoder、fuse、Core、解析first-passage、原mean-reset、first heads、residual drive/delta和共享状态。12个固定profile保存201,504个均值偏导；69个方向、两个步长，52,992个请求及1,656个均值有限差分全部通过。原F64/独立NumPy的latent误差1.33e-15、U误差3.33e-16；最大有限差分误差分别约1.86e-10/1.16e-10。原初值包装器的no_grad保持；新训练包装器明确恢复该链，未改原历史语义。
+
+在固定叶概率、策略、偏好及费用下，终端效用的真实有限变化d满足：grad J(U)·d−eta_max*osc(d)^2/8 <= J(U+d)−J(U) <= grad J(U)·d。这个界不需要额外乘时间深度，也不声称权重目标全局凹。实际36个独立theta+alpha*g候选保留全部alpha=.01/.05/.1，未选择最佳alpha；36个平均下界均正，实际平均DeltaJ为3.25225e-5至4.15357e-4。但1,152个请求—候选中仍有114个请求下降，不能称逐请求或持出改进。均为同一已打开32请求、固定history policy，没有新heldout或多步优化。
+
+公开输入迁移也已实际重放：从d15 Git对象隔离核13个源、6个family、138个成员（80,640,404 B，其中117个数值成员74,038,970 B），重新执行全部12格。四个NPZ中的104个数组、7,876,892个数值连同容器SHA逐字节相同。旧源与其旧hash门未改；公开入口绑定新的manifest。迁移重放不计为新独立实验。相应新结果按原科学身份持续收仓。[递归算子与合同](recursive_ndu/)
 
 ## 4. 新的证明与方法论约束
 
@@ -107,17 +131,29 @@ OOD上，text_open和text_feedback相对直接STOP分别平均 -0.00269766、-0.
 
 这些证明和有限数值见证是实际完成的研究工作，不能算成神经训练收益、更多独立seed或真实基础模型实验。风险参数变化时，费用、信息时序与概率训练的语义尤其不能在不同公式间混用。
 
+### 4.1 从命中概率进一步到 reset 联合分布
+
+独立冻结的一维参考已证明即时归零后继续演化的 E N=sum_n H(n*b-v)、E V=v+mu*T-b*E N、计数尾界及同均值不同下一段命中率反例。324格与9个Laplace恒等式均独立数值通过，80万条精确等待时间采样路径保留。另一次独立审阅发现旧Laplace表达在负mu、极小折现时分母消去；v2最小符号分支修复后57格90位验证全部通过，旧9次异常和12次超容差有限值保留，原324/9回归无warning。旧源与结果没有被覆盖。
+
+实际6个Hepta checkpoint的168,192个标量状态随后做了局部诊断，观测前后整个forward逐字节相同。即时reset与原区间末reset电位均值的归一化平均绝对差为1.02%–2.10%，最大13.28%；单区间至少两次命中概率最高5.35%。新均值从未反馈到后续模型，不能把这个差异当作实际语义损失或修复收益。[实际状态诊断](renewal/checkpoint/RESULTS_ZH.md)
+
+新的带符号计数与终值CE保留N,V依赖：C_eta^mu(rN+qV)=q(v+mu*T)−eta*q²*sigma²*T/2+C_eta^(mu−eta*q*sigma²)((r−q*b)N)。576个90位计数对照、48个原漂移最大值/终点双重积分全过，最大差分别4.99e-12/4.08e-12。非线性continuation在最细网格的一步/分步差3.68e-15，均值代入低0.01524。这是冻结系数/固定eta的精确风险特例，截断界没有向外舍入，半群积分只有声明网格的数值收敛证据。[推导](renewal/SIGNED_JOINT_NDU_ZH.md) · [实际结果](renewal/RISK_RESULTS_ZH.md)
+
+law/eta的全导数也已独立90位检查。概率随参数变化必须加入概率律导数；把已学习belief或风险偏好也当作可自由提高分数的参数，会改变问题。固定law的终端效用凹性不意味着神经权重目标凹，也不保证一般混合控制能在多项式时间全局求解。[控制结构](recursive_ndu/CONTROL_LANDSCAPE_ZH.md) · [law梯度](recursive_ndu/LAW_GRADIENT_ZH.md)
+
 ## 5. 当前继续推进的实验与真实模型接口
 
-**最终才解码。** 冻结代码与审计器已经完成。Kaggle原lazy身份仍为reconciliation-required/HTTP_ERROR，没有kernel/version；不重复execute，未取得真实GPU结果。[协议](neural/lazy_decoder/PROTOCOL.md)
+**实际四输出生成器修复。** 探针已经完成。新的三臂使用六个原始base checkpoint，各自训练decoder_only、initial_full、initial_full_factor，共18条轨迹；保留真实原四输出head，辅助因素分类器不替代生成媒体。原Core公式保持，全初始输出可达参数恢复梯度，初值零状态导致无输出作用的门控/适应支路显式冻结。20epoch、320次更新；同数据和更新次数，不同实际反传MAC，不能称同计算预算。
 
-**冻结表示的因素探针。** 新协议比较六个独特base encoder的z12与原始raw208；线性/小MLP两档、三个初始化，共42个probe，固定20epochs并分离训练/select/test/OOD。相同新heldout重算原STOP作配对；所有模型选定后才生成持出。源码和协议已随c59cbce冻结发布，新Colab T4 request已正常提交，仍等待真实完成与101件产物，不能把提交当GPU成功。探针失败只能说明这个有限函数族的可读出性不足，不能证明z没有互信息；解析字典renderer也不能冒充学得alignment。当前没有该新实验的结果。
+新train/select/IID/OOD seed为990101/990202/990303/990404，4096/1024/1024/1024请求。全部18条训练结束后才select，全部18个选择写freeze后才生成新heldout。总计划40,176,156,672 Linear MAC、5,760次optimizer更新。runner、合同、实际反传到达hook及独立NumPy审计器已冻结/静态复核。第二十批发布科学源码；标准Colab plan已通过，唯一科学请求按正常execute提交，尚未获得GPU科学完成收据。优先使用正常T4、480秒science/600秒provider合同，不改资源限制。
 
-**真实开源生成器接口。** 固定MUNI 581bcab的原FlowSampler/FlowDecoderAdapter源码，实际完成384个配置、1,536次snapshot恢复；最终张量全逐位一致，上游和游标各3,168次denoiser调用。科学程序1.241174秒。使用真实Torch/einops与确定性fixture权重，未加载pretrained checkpoint，不能当作自然媒体生成质量。
+**最终才解码。** 原Kaggle lazy身份仍单独reconcile，未知身份不重复execute。代码/审计合同存在，仍不报GPU结果。[协议](neural/lazy_decoder/PROTOCOL.md)
 
-随后实际连接已有HIA query_guard.so：16个冻结配置中128次原生调用，64次拒绝均未执行网络、64次准入驱动132次网络调用，所有输出仍与原上游保留数组一致，科学程序0.602743秒。它是NFE维度的原生准入桥，不是HIA张量图或墙钟提速证明。[迁移审查与接口](real_backbone/REAL_BACKBONE_MIGRATION_ZH.md)
+**实际公开MUNI权重。** 原384个fixture游标测试与128次HIA准入仍作为历史基线。之后正常ROG下载公开固定revision的1,315,848,919字节checkpoint，完整SHA核对成功；两次有界下载失败及正常Range续传成功均保留，不把续传当新科学trial。CPU/mmap清点692个有限float32张量、328,901,888个元素；这里的文本adapter不等于完整Gemma基座。
 
-真实MUNI公开权重的revision、1.316GB体积和SHA已查明。已优先检查Colab CPU：其32MiB文件合同不能存该cache，接口也未给出独立内存加载的RAM下限。冻结正常ROG CPU/mmap只读清点，不修改云限制，不把fallback写成云实跑；目前没有下载/加载完成证据。新神经训练仍优先Colab。现有公开MUNI配置没有视频输出，四路自然媒体任务仍是开放验收。
+实际预训练组件已执行四个冻结游标配置（三个encoder mean context下Euler25及image context下Heun7），251个选定张量、243,085,824参数全部严格绑定且前后不变；原上游与游标最终输出逐字节相同，各176次网络batch调用。164次HIA准入里82拒绝、82准入，拒绝前未执行对应网络。独立保存数组审计复核42个数组、82步轨迹和全部账本；首版审计对CFG无条件支路的context层重数写错，失败及依上游修正的成功均保留。
+
+上述是真实预训练权重与数值执行，输入仍是合成feature，既没有自然媒体质量结论，也没有完整文本/音视频renderer或视频模块。下一步按官方精确CLIP ViT-L/14、原mean/std及自然图像输入设计最小feature reconstruction/retrieval合同；cache未确认时不推定存在或缺失，不以同宽encoder替代。新科学训练继续优先Colab/Kaggle。大checkpoint合同不支持时不改云32MiB限制。[真实backbone接口](real_backbone/)
 
 ## 6. HIA 的实际位置
 
@@ -131,17 +167,23 @@ HIA是否能带来端到端优势仍须由相应tensor/GPU、内存、数值、�
 
 | Blocker | 当前状态 | 继续关闭所需证据 |
 |---|---|---|
-| 原始输入→充分任务状态 | 解析64字典约99%正确；冻结z探针待执行 | 真实输入的条件信息保留、概率校准与持出决策质量 |
+| 原始输入→充分任务状态 | 解析字典约99%；raw/z探针已实跑与独立复算，latent读出及OOD明显不足 | 真实输入的条件信息保留、概率校准与持出决策质量 |
 | 多输出共同语义 | 末层修复后IID共同正确仍低于0.5%、OOD为0 | 共同正确、时序/实体一致性及独立真实媒体评价 |
 | 递归价值计算 | 已闭合本有限H2参考及固定T修正 | 未知/学习转移下的误差与部署代价 |
-| NDU→真实权重更新 | dV/dU及H2真实5,200末层VJP完成；尚无该目标更新 | 完整共享参数链、固定目标训练、持出改进 |
+| NDU→真实权重更新 | 全16,792参数VJP及36个有限端点更新通过；仍仅已开32请求 | 新数据上完整固定目标训练、持出语义与OOD改进 |
 | 动态控制净收益 | v2 IID改善；OOD、普适优势开放 | 独立训练seed与任务，STOP及强fixed同报，完整费用 |
 | 执行优化 | critic代数折叠已实测；lazy待结果 | 同输出/同轨迹、各策略共同优化、同步耗时/显存 |
 | 全预算最优性 | 已清点完整动作范围；旧协议明确H2 | 更大范围的准确参照或可验证误差界，计入求解成本 |
+| reset随机过程与均值状态 | 冻结renewal分布、实际checkpoint差异及signed CE已复算；Laplace边界修正完成 | 自适应/双障碍/相关噪声的完整分布与梯度，训练收益 |
 | Hepta特异优势 | 未建立 | 强普通core、相同参数/资源与多任务消融 |
-| HIA全模型训练/推理 | 已有原生核实际接入MUNI接口预算准入；其他开放 | 对应真实算子与模型的编译、数值、反向和执行收益 |
+| HIA全模型训练/推理 | 原生核已接入真实MUNI预训练feature组件准入；tensor/完整媒体开放 | 对应真实算子与模型的编译、数值、反向和执行收益 |
 | 云任务生命周期 | 大部分实际结果已收回；个别reconciliation/cleanup开放 | 原身份正常inspect/collect/release或权威retirement证据 |
 
 原combined-v2的32MiB归档失败已保留，后续transport replay完整回收且身份不算新试验；原身份被权威inspect标记retired/remote-absent。recursive/specialization原身份在16:56:18 UTC经正常inspect取得assignment_count=0、RETIRED_REMOTE_ABSENT证据，历史输出保留，没有远端修改，也没有冒称此前release callback成功。Colab正常evaluate重新显示三个候选ready且assignment为0；Kaggle lazy未知身份仍单独保留，不得重放。
 
 当前推进顺序由这些证据决定：先把语义生成、真实参数导数和可执行费用打通，再扩大任务/时域；不以长时间空跑、更多同分布噪声或不断换代理分数来宣称接近基础模型。
+
+
+## 发布状态
+
+最新独立读回的研究头为514c0cfc04413e0157fd3e79d75a45bf2d01e596（第二十一批）；完整工作继续在[PR 8570](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8570)中保留draft。该批已经保存实际checkpoint reset诊断、signed joint风险结果的完整原始ZIP和逐成员hash收据。MUNI实际、有限更新、公开重放、Laplace v2的已完成件继续按唯一原身份收仓；源码已冻结不等于GPU已完成。没有改写主线或合并未经验证的研究结论。
