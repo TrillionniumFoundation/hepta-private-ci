@@ -1,0 +1,78 @@
+{
+  "attempts": [
+    {
+      "command": [
+        "python3",
+        "/workspace/scratch/b1390e117dcd/hepta-cell-audit/research/cell-r12/hcsn_quadratic_followup.nominate.py",
+        "--input",
+        "/workspace/scratch/b1390e117dcd/hepta-cell-audit/research/cell-r12/hcsn_invariant_domain_followup.json",
+        "--output",
+        "/workspace/scratch/b1390e117dcd/hepta-cell-audit/research/cell-r12/hcsn_quadratic_followup.proposals.json"
+      ],
+      "exit_code": 0,
+      "external_wall_seconds": 0.2094862461090088,
+      "stderr": "",
+      "stdout": "{\"sha256\": \"f2a7db6f335d2ce91f5e5509b2a7763d1c04ddba787a26bed92049a054f8124a\", \"spectral_radius_range\": [0.9758520504965906, 0.9759735874461702], \"candidates\": [{\"center\": \"mean_of_48_points\", \"q\": {\"numerator\": \"4290064166\", \"denominator\": \"4294967296\"}, \"nominated\": true, \"maximum_factor_estimate\": 0.9977168019089949, \"reason\": \"floating_common_factor_below_one; exact_verification_required\"}], \"cost\": {\"self_cpu_seconds\": 0.514797378, \"wall_seconds\": 0.15345618299988928, \"scope\": \"This nomination invocation including NumPy import and all finite candidates; no exact proof decision.\"}}\n"
+    },
+    {
+      "command": [
+        "python3",
+        "/workspace/scratch/b1390e117dcd/hepta-cell-audit/research/cell-r12/hcsn_quadratic_followup.py",
+        "--input",
+        "/workspace/scratch/b1390e117dcd/hepta-cell-audit/research/cell-r12/hcsn_invariant_domain_followup.json",
+        "--proposals",
+        "/workspace/scratch/b1390e117dcd/hepta-cell-audit/research/cell-r12/hcsn_quadratic_followup.proposals.json",
+        "--output",
+        "/workspace/scratch/b1390e117dcd/hepta-cell-audit/research/cell-r12/hcsn_quadratic_followup.json"
+      ],
+      "exit_code": 0,
+      "external_wall_seconds": 4.66672420501709,
+      "stderr": "",
+      "stdout": "{\"sha256\": \"f57522be97e74f7f59d0b16e7db962ee81de69838ae3b6a7f5815df8ff92ccfe\", \"passed\": true, \"counts\": {\"candidate_records\": 1, \"point_positive_checks\": 48, \"point_positive_passes\": 48, \"geometry_evaluations\": 0, \"numpy_imports\": 0, \"network_forwards\": 0, \"fits\": 0, \"LP_calls\": 0}, \"cost\": {\"self_cpu_seconds\": 4.497216517, \"wall_seconds\": 4.501761908999924, \"scope\": \"This exact certificate invocation including frozen input reads and all Bareiss checks; nomination and independent review excluded.\"}}\n"
+    }
+  ],
+  "checker_sha256": "ef8a26bc15aaa3713a86cc5aa10cfdc8c085d0bda72a478fb29888baf1fb3af3",
+  "format": {
+    "after_sha256": {
+      "research/cell-r12/hcsn_quadratic_followup.independent_review.md": "e2c87e9ccd428372220cf0ad97def759063e4612442fc865e1df014a72aaa616",
+      "research/cell-r12/hcsn_quadratic_followup.json": "f57522be97e74f7f59d0b16e7db962ee81de69838ae3b6a7f5815df8ff92ccfe",
+      "research/cell-r12/hcsn_quadratic_followup.md": "2f03f4ebdb8c4f8139b25df4a78e95393b59b4f0cc925f4f56ea21a04ec60c75",
+      "research/cell-r12/hcsn_quadratic_followup.nominate.py": "65cd8d7aaa942c06d66e9a6a869b1167e6a52e055f3ac3ffde6fc65d5a7bcdc3",
+      "research/cell-r12/hcsn_quadratic_followup.proposals.json": "f2a7db6f335d2ce91f5e5509b2a7763d1c04ddba787a26bed92049a054f8124a",
+      "research/cell-r12/hcsn_quadratic_followup.py": "ef8a26bc15aaa3713a86cc5aa10cfdc8c085d0bda72a478fb29888baf1fb3af3"
+    },
+    "before_sha256": {
+      "research/cell-r12/hcsn_quadratic_followup.independent_review.md": "e2c87e9ccd428372220cf0ad97def759063e4612442fc865e1df014a72aaa616",
+      "research/cell-r12/hcsn_quadratic_followup.json": "f57522be97e74f7f59d0b16e7db962ee81de69838ae3b6a7f5815df8ff92ccfe",
+      "research/cell-r12/hcsn_quadratic_followup.md": "2f03f4ebdb8c4f8139b25df4a78e95393b59b4f0cc925f4f56ea21a04ec60c75",
+      "research/cell-r12/hcsn_quadratic_followup.nominate.py": "65cd8d7aaa942c06d66e9a6a869b1167e6a52e055f3ac3ffde6fc65d5a7bcdc3",
+      "research/cell-r12/hcsn_quadratic_followup.proposals.json": "f2a7db6f335d2ce91f5e5509b2a7763d1c04ddba787a26bed92049a054f8124a",
+      "research/cell-r12/hcsn_quadratic_followup.py": "ef8a26bc15aaa3713a86cc5aa10cfdc8c085d0bda72a478fb29888baf1fb3af3"
+    },
+    "command": [
+      "/tmp/hepta-b139-recovery/bin/just",
+      "fmt"
+    ],
+    "cwd": "/workspace/scratch/b1390e117dcd/hepta-cell-audit/codex-rs",
+    "exit_code": 0,
+    "external_wall_seconds": 0.31750917434692383,
+    "just_sha256": "3fae4508b25e85bec16c2985bb76f731d35b103434c5bf264af0fa2ab07e889a",
+    "scope": "Repository just fmt invocation; research Python is outside configured formatter paths. A no-op is not a claim that Ruff or Rustfmt formatted the research scripts.",
+    "stderr": "",
+    "stdout": "No changed files need formatting. Use --all for a full repository check.\n"
+  },
+  "independent_review": {
+    "file": "hcsn_quadratic_followup.independent_review.md",
+    "geometry_evaluations": 0,
+    "independent_exact_divisions": 303849,
+    "matching_positive_principal_minors": 1323,
+    "network_forwards": 0,
+    "numpy_imported": false,
+    "positive_definite_matrices": 49,
+    "self_cpu_seconds": 11.035801316,
+    "sha256": "e2c87e9ccd428372220cf0ad97def759063e4612442fc865e1df014a72aaa616",
+    "wall_seconds": 11.227753823
+  },
+  "nomination_source_sha256": "65cd8d7aaa942c06d66e9a6a869b1167e6a52e055f3ac3ffde6fc65d5a7bcdc3",
+  "schema": "hepta.cell-r12.hcsn-quadratic-receipt.v1"
+}
