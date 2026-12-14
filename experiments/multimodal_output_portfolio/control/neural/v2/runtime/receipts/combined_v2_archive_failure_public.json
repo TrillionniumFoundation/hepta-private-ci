@@ -1,0 +1,103 @@
+{
+  "schema": "hepta-cloud-public-receipt-v2",
+  "request_id": "ndu-control-v2-intervention-20261214-v2",
+  "provider": "colab",
+  "provider_job_id": "267338f0-3372-44f8-8931-ac6da4999cdf",
+  "wrapper_sha256": "01fb70ab2df896bbb4de6fe7d223dd632f5279caef1b8fa7be0894f9a7c95a0d",
+  "provider_terminal_state": "failed",
+  "provider_compute_succeeded": false,
+  "cloud_execution_stopped": true,
+  "source_commit": "125dfb1d2767de32c9fda5f61579d1de9ba4f786",
+  "scientific_stages": [
+    {
+      "stage": "control_v2",
+      "source_sha256": "ba58cd351ecd7bca711a49e4186bdcedc3c7caa73b35edbd2739531be3de18f8",
+      "source_exit_code": 0,
+      "subprocess_elapsed_seconds": 39.933834257,
+      "result_metadata_from_verified_execution_json": {
+        "complete": true,
+        "outcome": "completed_full_test_package",
+        "test_evaluated": true,
+        "old_sealed_data_opened": false,
+        "failure": null,
+        "elapsed_seconds": 33.905623926000004,
+        "device": "cuda",
+        "device_name": "Tesla T4",
+        "cuda_available": true,
+        "torch": "2.14.1+cu130",
+        "source_sha256": "ba58cd351ecd7bca711a49e4186bdcedc3c7caa73b35edbd2739531be3de18f8",
+        "ridge_source_sha256": "0949ebe907a5c627160dbf6b4730c0630b2706546394787e61d0a0178b270e83",
+        "protocol_sha256": "364ab0a9fc8f597985394e11a6a362eff6044c90c8d400d533a09afdfe11827f"
+      },
+      "reported_original_result_sha256": "8f0ee55fe8efdc95dd38c9a056e73591086c391a6a959bd0a378c509fcf099b2",
+      "full_original_result_file_recovered": false
+    },
+    {
+      "stage": "intervention",
+      "source_sha256": "fcb32d5022ed967b4ba0933d5d474830957be598bdd2096d7a93cefd934ad526",
+      "source_exit_code": 0,
+      "subprocess_elapsed_seconds": 8.893597666999995,
+      "result_metadata_from_verified_execution_json": {
+        "complete": true,
+        "outcome": null,
+        "test_evaluated": null,
+        "old_sealed_data_opened": null,
+        "failure": null,
+        "elapsed_seconds": 5.753579677999994,
+        "device": "cuda",
+        "device_name": "Tesla T4",
+        "cuda_available": null,
+        "torch": "2.14.1+cu130",
+        "source_sha256": "fcb32d5022ed967b4ba0933d5d474830957be598bdd2096d7a93cefd934ad526",
+        "ridge_source_sha256": null,
+        "protocol_sha256": "1ec523d1b2df3de06960d77ed44ae8a8e01fcf67eb032c222de0daca536b95d4"
+      },
+      "reported_original_result_sha256": "9b5cdb2b9474357e6124a683feba3d175c805233764610b7ff95351995677b4b",
+      "full_original_result_file_recovered": false
+    }
+  ],
+  "wrapper_work_elapsed_seconds": 50.953288731000015,
+  "archive": {
+    "declared_name": "v2_combined_artifacts.zip",
+    "bytes": 33554432,
+    "sha256": "0f1a8d98ad1dc0d0fbbf91945bc9aa7191c70a615ddd1ab93d44150ee356bcc1",
+    "original_bytes_fetched_and_verified": true,
+    "complete_zip": false,
+    "failure": "OSError: [Errno 27] File too large in ZIP archive writing",
+    "existing_provider_per_file_cap_bytes": 33554432,
+    "limit_or_profile_changed": false
+  },
+  "stderr": {
+    "bytes": 2914,
+    "sha256": "6a3ee54e9e041ffddbaecb28a2320c12a5e39df392e201ec2de0abde93b8e1bc",
+    "fetched_and_verified": true
+  },
+  "prefix_recovery": {
+    "complete_crc_verified_members": 44,
+    "control_v2_manifest_verified_members": 36,
+    "control_v2_manifest_missing_members": 25,
+    "complete_control_v2_controllers": 12,
+    "complete_control_v2_npz_files": 24,
+    "intervention_manifest_recovered": false,
+    "execution_json_bytes": 18549,
+    "execution_json_sha256": "d3ccadea50c69518560d22acdf4a8e032a4e01fe23995c7ef9ad7f086bdf62c1",
+    "recovery_receipt_sha256": "fd71de716790b197d3e65a6dd87748617930f9bc1983a509e91d1a792de90a11",
+    "control_v2_manifest_sha256": "6cbfb68a01733488e5be18df5eabc66274806cd5f42925cf0fe153cab3d451a0"
+  },
+  "resource_reconciliation": {
+    "normal_collect_downloads_verified": true,
+    "normal_collect_final_error": "FIXED_RUNTIME_NOT_FOUND",
+    "normal_inspect_state_after_error": "REMOTE_TERMINAL",
+    "normal_collect_repeat_error": "FIXED_RUNTIME_NOT_FOUND",
+    "release_receipt_available": false,
+    "not_claimed_released": true,
+    "ledger_or_profile_manually_modified": false
+  },
+  "transport_replay": {
+    "request_id": "ndu-control-v2-intervention-20261214-replay1",
+    "original_experiment_sources_inputs_seeds_and_protocol_unchanged": true,
+    "new_independent_test_sample": false,
+    "required_comparison": "All 12 recovered controller checkpoints and 24 recovered NPZ numerical contents; preserve any mismatch."
+  },
+  "redaction": "Account identities, runtime endpoint, kernel/session identities and operator filesystem paths omitted; originals retained with the owner."
+}
