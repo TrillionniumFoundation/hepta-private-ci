@@ -1,0 +1,48 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_cell_trace8
+exports(trace8)
+fn trace8(previous:i64,expired:i64,value:i64) -> (i64) effects(trap) entry(entry)
+block entry(previous:i64,expired:i64,value:i64)
+  u0:i64 = const() {"value":0}
+  u1:bool = compare.ge(previous,u0)
+  u2:i64 = const() {"value":7665}
+  u3:bool = compare.le(previous,u2)
+  u4:bool = bool.and(u1,u3)
+  u5:i64 = const() {"value":0}
+  u6:bool = compare.ge(expired,u5)
+  u7:i64 = const() {"value":15}
+  u8:bool = compare.le(expired,u7)
+  u9:bool = bool.and(u6,u8)
+  u10:i64 = const() {"value":0}
+  u11:bool = compare.ge(value,u10)
+  u12:i64 = const() {"value":15}
+  u13:bool = compare.le(value,u12)
+  u14:bool = bool.and(u11,u13)
+  u15:bool = bool.and(u4,u9)
+  u16:bool = bool.and(u15,u14)
+  u17:i64 = const() {"value":0}
+  u18:i64 = select(u16,previous,u17)
+  u19:i64 = const() {"value":0}
+  u20:i64 = select(u16,expired,u19)
+  u21:i64 = const() {"value":0}
+  u22:i64 = select(u16,value,u21)
+  u23:i64 = int.sub.wrap(u18,u20)
+  u24:i64 = const() {"value":2}
+  u25:i64 = int.div.checked(u23,u24)
+  u26:i64 = const() {"value":0}
+  u27:bool = compare.ge(u23,u26)
+  u28:i64 = const() {"value":2}
+  u29:i64 = int.mul.wrap(u25,u28)
+  u30:bool = compare.eq(u29,u23)
+  u31:bool = bool.and(u27,u30)
+  u32:i64 = const() {"value":256}
+  u33:i64 = int.mul.wrap(u32,u22)
+  u34:i64 = int.add.wrap(u25,u33)
+  u35:i64 = const() {"value":7665}
+  u36:bool = compare.le(u34,u35)
+  u37:bool = bool.and(u31,u36)
+  u38:i64 = const() {"value":-1}
+  u39:i64 = select(u37,u34,u38)
+  u40:i64 = const() {"value":-1}
+  u41:i64 = select(u16,u39,u40)
+  ret(u41)
+end

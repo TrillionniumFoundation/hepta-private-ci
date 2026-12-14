@@ -1,0 +1,95 @@
+{
+  "source": {
+    "source_sha256": "41cde5241e90b5267d5d3ebc54bf1d69dc19478713fdc5d5762ce6d317fdc09e",
+    "source_bytes": 343038,
+    "request_id": "cell12-native-traces-v2-b139"
+  },
+  "collection": {
+    "code": null,
+    "command": "collect",
+    "ok": true,
+    "outcome": {
+      "accelerator_execution_verification": "requires_task_specific_artifact",
+      "accelerator_requested": "cpu",
+      "compute_succeeded": true,
+      "provider_terminal_state": "COMPLETE"
+    },
+    "provider": "kaggle",
+    "provider_request_id": "hc-e3f7c1482fa12eddb2723c97605c6fc2edd03f85",
+    "request_id": "cell12-native-traces-v2-b139",
+    "state": "COLLECTED",
+    "updated_at": "2026-12-14T02:04:34.991999+00:00"
+  },
+  "process_job_id": "1a2724a2260-10ced-15b45",
+  "artifact": {
+    "input_identities": {
+      "research/cell-r10/hia/input/hia_sources.zip": "3f5d78a3210af662ee8bb63bea6c6305aab8f6fd5e7831deee024f126ab017cb",
+      "research/cell-r10/hia/input/upstream.json": "76047893e34e1f7fb1f1240d6fefee2b9d1b23d6410da4a6e0c5f2ea828ec529",
+      "research/cell-r10/hia/kernel.py": "17429e36a2ee4b43a617f55054ea5e1664e72113bda6f1e656f1c6f33662d426",
+      "research/cell-r12/causal_traces/built/bounded_step16.hepta": "edb29b875ff1a04833d531e006a927f68a36df17a11dd8adac70f0905fb6fc6f",
+      "research/cell-r12/causal_traces/built/pair_credit8.hepta": "caf3776328173438d20517afee17402719c68fba2f929cf114614f1d55d3d8f9",
+      "research/cell-r12/causal_traces/built/results.json": "12ce1d42f346fc7d633d33f58765146feba1d9aec4b13c9b15621835fcccdca7",
+      "research/cell-r12/causal_traces/built/trace8.hepta": "416f7d5af30d823a1263ee7de801df033f05f2e9c3a507dffcb5eefe6307f745",
+      "research/cell-r12/causal_traces/kernel.py": "70ce67fe2edc37471bd6e2bb131aabc267e1455b4efd6dfea99df491c635dac3",
+      "research/cell-r12/causal_traces/verify.py": "15dab810d67f69ceeab0c8d9e0f3ab9f15b3eec9fe6b468140c57188120a2f8f"
+    },
+    "receipt": {
+      "assertions_enabled": true,
+      "cpu_seconds": 2.2682010609999996,
+      "linker": "GNU ld (GNU Binutils for Ubuntu) 2.42",
+      "machine": "x86_64",
+      "max_rss_kib": 32316,
+      "native": {
+        "bounded_step16": {
+          "native": "5b8c75a91eb5ca9362fe091233424f32f2e7e065cbcaff687c3ae6b0a28347f6",
+          "samples": 4096,
+          "src": "edb29b875ff1a04833d531e006a927f68a36df17a11dd8adac70f0905fb6fc6f"
+        },
+        "pair_credit8": {
+          "native": "2ce16c073d97465c7e62a8b4852569286738f715c62525f7513452d9bf1b834f",
+          "samples": 4096,
+          "src": "caf3776328173438d20517afee17402719c68fba2f929cf114614f1d55d3d8f9"
+        },
+        "trace8": {
+          "native": "48400323db1581705f3b854db75a0d4007de1be76957f81e69da50ebe67c2cad",
+          "samples": 4096,
+          "src": "416f7d5af30d823a1263ee7de801df033f05f2e9c3a507dffcb5eefe6307f745"
+        }
+      },
+      "python": "3.13.18",
+      "results": {
+        "bounded_update_cases": 208998,
+        "claim": "finite integer causality and boundedness; no task efficacy claim",
+        "cross_episode_credit": 0,
+        "exhaustive_binary_pairs": 5461,
+        "future_witness": [
+          0,
+          1920
+        ],
+        "horizon": 8,
+        "impulse_cases": 34,
+        "invalid_cases": 17,
+        "native_generic_cases": 12288,
+        "prefix_checks": 41558,
+        "prefix_noninterference_cases": 64,
+        "random_expiration_cases": 256,
+        "scale": 256,
+        "schema": "hepta.cell.r12.causal_traces.v1",
+        "stream_cases": 5816,
+        "stream_digest": "3d5b13280d621ce8dc0b05da72eaeb8d98fb6500292537efc916ec8a1b3490df"
+      },
+      "seconds": 2.4542191650000404,
+      "sources": {
+        "kernel.py": "70ce67fe2edc37471bd6e2bb131aabc267e1455b4efd6dfea99df491c635dac3",
+        "verify.py": "15dab810d67f69ceeab0c8d9e0f3ab9f15b3eec9fe6b468140c57188120a2f8f"
+      },
+      "system": "Linux"
+    },
+    "returncode": 0,
+    "schema": "hepta.cell.r12.cloud.v1",
+    "stderr": "",
+    "stdout": "{\"assertions_enabled\": true, \"cpu_seconds\": 2.2682010609999996, \"linker\": \"GNU ld (GNU Binutils for Ubuntu) 2.42\", \"machine\": \"x86_64\", \"max_rss_kib\": 32316, \"native\": {\"bounded_step16\": {\"native\": \"5b8c75a91eb5ca9362fe091233424f32f2e7e065cbcaff687c3ae6b0a28347f6\", \"samples\": 4096, \"src\": \"edb29b875ff1a04833d531e006a927f68a36df17a11dd8adac70f0905fb6fc6f\"}, \"pair_credit8\": {\"native\": \"2ce16c073d97465c7e62a8b4852569286738f715c62525f7513452d9bf1b834f\", \"samples\": 4096, \"src\": \"caf3776328173438d20517afee17402719c68fba2f929cf114614f1d55d3d8f9\"}, \"trace8\": {\"native\": \"48400323db1581705f3b854db75a0d4007de1be76957f81e69da50ebe67c2cad\", \"samples\": 4096, \"src\": \"416f7d5af30d823a1263ee7de801df033f05f2e9c3a507dffcb5eefe6307f745\"}}, \"python\": \"3.13.18\", \"results\": {\"bounded_update_cases\": 208998, \"claim\": \"finite integer causality and boundedness; no task efficacy claim\", \"cross_episode_credit\": 0, \"exhaustive_binary_pairs\": 5461, \"future_witness\": [0, 1920], \"horizon\": 8, \"impulse_cases\": 34, \"invalid_cases\": 17, \"native_generic_cases\": 12288, \"prefix_checks\": 41558, \"prefix_noninterference_cases\": 64, \"random_expiration_cases\": 256, \"scale\": 256, \"schema\": \"hepta.cell.r12.causal_traces.v1\", \"stream_cases\": 5816, \"stream_digest\": \"3d5b13280d621ce8dc0b05da72eaeb8d98fb6500292537efc916ec8a1b3490df\"}, \"seconds\": 2.4542191650000404, \"sources\": {\"kernel.py\": \"70ce67fe2edc37471bd6e2bb131aabc267e1455b4efd6dfea99df491c635dac3\", \"verify.py\": \"15dab810d67f69ceeab0c8d9e0f3ab9f15b3eec9fe6b468140c57188120a2f8f\"}, \"system\": \"Linux\"}\n"
+  },
+  "artifact_bytes": 4719,
+  "artifact_sha256": "0867b4592646b1d88b8f25d53d5d33025b33233bcbcf56121a469cac46c34663"
+}

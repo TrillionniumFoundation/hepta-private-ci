@@ -1,0 +1,88 @@
+{
+  "collection": {
+    "code": null,
+    "command": "collect",
+    "ok": true,
+    "outcome": {
+      "accelerator_execution_verification": "requires_task_specific_artifact",
+      "accelerator_requested": "cpu",
+      "compute_succeeded": true,
+      "provider_terminal_state": "COMPLETE"
+    },
+    "provider": "kaggle",
+    "provider_request_id": "hc-740946e3a53fc482cb1a1530dca944136b2cfe22",
+    "request_id": "cell12-native-traces-b139",
+    "state": "COLLECTED",
+    "updated_at": "2026-12-14T01:56:11.706897+00:00"
+  },
+  "artifact": {
+    "input_identities": {
+      "research/cell-r10/hia/input/hia_sources.zip": "3f5d78a3210af662ee8bb63bea6c6305aab8f6fd5e7831deee024f126ab017cb",
+      "research/cell-r10/hia/input/upstream.json": "76047893e34e1f7fb1f1240d6fefee2b9d1b23d6410da4a6e0c5f2ea828ec529",
+      "research/cell-r10/hia/kernel.py": "17429e36a2ee4b43a617f55054ea5e1664e72113bda6f1e656f1c6f33662d426",
+      "research/cell-r12/causal_traces/built/bounded_step16.hepta": "edb29b875ff1a04833d531e006a927f68a36df17a11dd8adac70f0905fb6fc6f",
+      "research/cell-r12/causal_traces/built/pair_credit8.hepta": "caf3776328173438d20517afee17402719c68fba2f929cf114614f1d55d3d8f9",
+      "research/cell-r12/causal_traces/built/results.json": "12ce1d42f346fc7d633d33f58765146feba1d9aec4b13c9b15621835fcccdca7",
+      "research/cell-r12/causal_traces/built/trace8.hepta": "416f7d5af30d823a1263ee7de801df033f05f2e9c3a507dffcb5eefe6307f745",
+      "research/cell-r12/causal_traces/kernel.py": "70ce67fe2edc37471bd6e2bb131aabc267e1455b4efd6dfea99df491c635dac3",
+      "research/cell-r12/causal_traces/verify.py": "82b08b0a03430d886e69823360492f39638d41df6830230007bc634c5d882e96"
+    },
+    "receipt": {
+      "cpu_seconds": 2.486590646,
+      "linker": "GNU ld (GNU Binutils for Ubuntu) 2.42",
+      "machine": "x86_64",
+      "max_rss_kib": 32776,
+      "native": {
+        "bounded_step16": {
+          "native": "5b8c75a91eb5ca9362fe091233424f32f2e7e065cbcaff687c3ae6b0a28347f6",
+          "samples": 4096,
+          "src": "edb29b875ff1a04833d531e006a927f68a36df17a11dd8adac70f0905fb6fc6f"
+        },
+        "pair_credit8": {
+          "native": "2ce16c073d97465c7e62a8b4852569286738f715c62525f7513452d9bf1b834f",
+          "samples": 4096,
+          "src": "caf3776328173438d20517afee17402719c68fba2f929cf114614f1d55d3d8f9"
+        },
+        "trace8": {
+          "native": "48400323db1581705f3b854db75a0d4007de1be76957f81e69da50ebe67c2cad",
+          "samples": 4096,
+          "src": "416f7d5af30d823a1263ee7de801df033f05f2e9c3a507dffcb5eefe6307f745"
+        }
+      },
+      "python": "3.13.18",
+      "results": {
+        "bounded_update_cases": 208998,
+        "claim": "finite integer causality and boundedness; no task efficacy claim",
+        "cross_episode_credit": 0,
+        "exhaustive_binary_pairs": 5461,
+        "future_witness": [
+          0,
+          1920
+        ],
+        "horizon": 8,
+        "impulse_cases": 34,
+        "invalid_cases": 17,
+        "native_generic_cases": 12288,
+        "prefix_checks": 41558,
+        "prefix_noninterference_cases": 64,
+        "random_expiration_cases": 256,
+        "scale": 256,
+        "schema": "hepta.cell.r12.causal_traces.v1",
+        "stream_cases": 5816,
+        "stream_digest": "3d5b13280d621ce8dc0b05da72eaeb8d98fb6500292537efc916ec8a1b3490df"
+      },
+      "seconds": 2.6990177459999813,
+      "sources": {
+        "kernel.py": "70ce67fe2edc37471bd6e2bb131aabc267e1455b4efd6dfea99df491c635dac3",
+        "verify.py": "82b08b0a03430d886e69823360492f39638d41df6830230007bc634c5d882e96"
+      },
+      "system": "Linux"
+    },
+    "returncode": 0,
+    "schema": "hepta.cell.r12.cloud.v1",
+    "stderr": "",
+    "stdout": "{\"cpu_seconds\": 2.486590646, \"linker\": \"GNU ld (GNU Binutils for Ubuntu) 2.42\", \"machine\": \"x86_64\", \"max_rss_kib\": 32776, \"native\": {\"bounded_step16\": {\"native\": \"5b8c75a91eb5ca9362fe091233424f32f2e7e065cbcaff687c3ae6b0a28347f6\", \"samples\": 4096, \"src\": \"edb29b875ff1a04833d531e006a927f68a36df17a11dd8adac70f0905fb6fc6f\"}, \"pair_credit8\": {\"native\": \"2ce16c073d97465c7e62a8b4852569286738f715c62525f7513452d9bf1b834f\", \"samples\": 4096, \"src\": \"caf3776328173438d20517afee17402719c68fba2f929cf114614f1d55d3d8f9\"}, \"trace8\": {\"native\": \"48400323db1581705f3b854db75a0d4007de1be76957f81e69da50ebe67c2cad\", \"samples\": 4096, \"src\": \"416f7d5af30d823a1263ee7de801df033f05f2e9c3a507dffcb5eefe6307f745\"}}, \"python\": \"3.13.18\", \"results\": {\"bounded_update_cases\": 208998, \"claim\": \"finite integer causality and boundedness; no task efficacy claim\", \"cross_episode_credit\": 0, \"exhaustive_binary_pairs\": 5461, \"future_witness\": [0, 1920], \"horizon\": 8, \"impulse_cases\": 34, \"invalid_cases\": 17, \"native_generic_cases\": 12288, \"prefix_checks\": 41558, \"prefix_noninterference_cases\": 64, \"random_expiration_cases\": 256, \"scale\": 256, \"schema\": \"hepta.cell.r12.causal_traces.v1\", \"stream_cases\": 5816, \"stream_digest\": \"3d5b13280d621ce8dc0b05da72eaeb8d98fb6500292537efc916ec8a1b3490df\"}, \"seconds\": 2.6990177459999813, \"sources\": {\"kernel.py\": \"70ce67fe2edc37471bd6e2bb131aabc267e1455b4efd6dfea99df491c635dac3\", \"verify.py\": \"82b08b0a03430d886e69823360492f39638d41df6830230007bc634c5d882e96\"}, \"system\": \"Linux\"}\n"
+  },
+  "artifact_bytes": 4643,
+  "artifact_sha256": "962c9104c7848be0bac3aa8adec3446fe35c50d24cc9197c40fbec9959ea86b3"
+}

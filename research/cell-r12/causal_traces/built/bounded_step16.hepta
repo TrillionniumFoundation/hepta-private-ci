@@ -1,0 +1,38 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_cell_bounded_step16
+exports(bounded_step16)
+fn bounded_step16(encoded_weight:i64,encoded_target:i64,rate:i64) -> (i64) effects(trap) entry(entry)
+block entry(encoded_weight:i64,encoded_target:i64,rate:i64)
+  u0:i64 = const() {"value":0}
+  u1:bool = compare.ge(encoded_weight,u0)
+  u2:i64 = const() {"value":2048}
+  u3:bool = compare.le(encoded_weight,u2)
+  u4:bool = bool.and(u1,u3)
+  u5:i64 = const() {"value":0}
+  u6:bool = compare.ge(encoded_target,u5)
+  u7:i64 = const() {"value":2048}
+  u8:bool = compare.le(encoded_target,u7)
+  u9:bool = bool.and(u6,u8)
+  u10:i64 = const() {"value":0}
+  u11:bool = compare.ge(rate,u10)
+  u12:i64 = const() {"value":16}
+  u13:bool = compare.le(rate,u12)
+  u14:bool = bool.and(u11,u13)
+  u15:bool = bool.and(u4,u9)
+  u16:bool = bool.and(u15,u14)
+  u17:i64 = const() {"value":0}
+  u18:i64 = select(u16,encoded_weight,u17)
+  u19:i64 = const() {"value":0}
+  u20:i64 = select(u16,encoded_target,u19)
+  u21:i64 = const() {"value":0}
+  u22:i64 = select(u16,rate,u21)
+  u23:i64 = const() {"value":16}
+  u24:i64 = int.sub.wrap(u23,u22)
+  u25:i64 = int.mul.wrap(u24,u18)
+  u26:i64 = int.mul.wrap(u22,u20)
+  u27:i64 = int.add.wrap(u25,u26)
+  u28:i64 = const() {"value":16}
+  u29:i64 = int.div.checked(u27,u28)
+  u30:i64 = const() {"value":-1}
+  u31:i64 = select(u16,u29,u30)
+  ret(u31)
+end
