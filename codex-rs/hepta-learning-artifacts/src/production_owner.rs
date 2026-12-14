@@ -480,6 +480,9 @@ impl StateCheckpointOwnerV1 {
             if existing.bytes == bytes
                 && existing.receipt.generation == generation
                 && existing.receipt.state_schema_digest == state_schema_digest
+                && existing.receipt.predecessor_state_digest == predecessor_state_digest
+                && existing.receipt.host_evidence_digest == host_evidence_digest
+                && existing.receipt.observer_evidence_digest == observer_evidence_digest
             {
                 return Ok(existing.receipt.clone());
             }
@@ -541,6 +544,10 @@ impl StateCheckpointOwnerV1 {
         cell_id: &StableId,
         receipt: &StateCommitReceiptV1,
     ) -> Result<Vec<u8>, ProductionOwnerError> {
+        // Serving a tombstoned cell must not recover historical bytes.
+        if self.tombstones.contains_key(cell_id) {
+            return Err(ProductionOwnerError::StateTombstoned(cell_id.clone()));
+        }
         receipt.verify(&self.signing_key.verifying_key())?;
         let entry = self
             .entries
@@ -560,6 +567,10 @@ impl StateCheckpointOwnerV1 {
         cell_id: &StableId,
         target: &StateCommitReceiptV1,
     ) -> Result<Vec<u8>, ProductionOwnerError> {
+        // Tombstones are terminal, including for an old but valid signed target.
+        if self.tombstones.contains_key(cell_id) {
+            return Err(ProductionOwnerError::StateTombstoned(cell_id.clone()));
+        }
         target.verify(&self.signing_key.verifying_key())?;
         let history = self
             .entries
@@ -598,6 +609,14 @@ impl StateCheckpointOwnerV1 {
         }
         if self.tombstones.contains_key(&cell_id) {
             return Err(ProductionOwnerError::StateTombstoned(cell_id));
+        }
+        // A retirement generation may never precede a signed generation that
+        // this owner already committed, even when the active head was rolled back.
+        if self.entries[&cell_id]
+            .iter()
+            .any(|entry| entry.receipt.generation > generation)
+        {
+            return Err(ProductionOwnerError::StateConflict(cell_id));
         }
         let mut receipt = StateTombstoneReceiptV1 {
             cell_id: cell_id.clone(),
@@ -686,9 +705,15 @@ impl StateCheckpointOwnerV1 {
         }
         for receipt in snapshot.tombstones {
             receipt.verify(&owner.signing_key.verifying_key())?;
+            let history = owner
+                .entries
+                .get(&receipt.cell_id)
+                .ok_or(ProductionOwnerError::InvalidReceipt)?;
             if receipt.owner_id != owner.owner_id
                 || receipt.reason_digest.is_zero()
-                || !owner.entries.contains_key(&receipt.cell_id)
+                || history
+                    .iter()
+                    .any(|entry| entry.receipt.generation > receipt.generation)
                 || owner.tombstones.contains_key(&receipt.cell_id)
             {
                 return Err(ProductionOwnerError::InvalidReceipt);
@@ -989,3 +1014,7 @@ mod tests {
         ));
     }
 }
+
+#[cfg(test)]
+#[path = "production_owner_state_history_tests.rs"]
+mod state_history_tests;

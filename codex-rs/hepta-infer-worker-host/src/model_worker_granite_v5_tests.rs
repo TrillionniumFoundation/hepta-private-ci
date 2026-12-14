@@ -62,7 +62,7 @@ fn input() -> Result<(GraniteFeatureExpectationV5, Value), Box<dyn std::error::E
         "authority_epoch": id.base.authority_epoch,
         "input_ids": token_ids,
         "attention_mask": mask,
-        "values_q24": [row.clone(),row.clone(),row].concat(),
+        "values_q24": ([row.clone(), row.clone(), row].concat()),
         "width": WIDTH,
         "expires_at_ms": 150,
         "encoder_forwards": 1,

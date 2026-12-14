@@ -341,6 +341,10 @@ async fn real_run_owns_cell_queries_from_startup_through_generation_fence_and_ex
                 Err(Error::NotReady) => {
                     tokio::time::sleep(Duration::from_millis(/*millis*/ 20)).await
                 }
+                Err(Error::Closed) => {
+                    let outcome = (&mut task).await;
+                    panic!("Running generation owner closed; real run returned {outcome:?}");
+                }
                 result => break result.expect("real host export"),
             }
         }

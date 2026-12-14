@@ -348,32 +348,7 @@ impl DecisionCellOwnerV1 {
         state_owner: StateCheckpointOwnerV1,
         initial_state: StateCommitReceiptV1,
     ) -> Result<Self, DecisionCellOwnerErrorV1> {
-        definition
-            .validate()
-            .map_err(DecisionCellOwnerErrorV1::Definition)?;
-        if definition.role != CellRoleV1::Decision
-            || definition.owner_module.as_str() != DecisionAdapterV1::OWNER_MODULE
-        {
-            return Err(DecisionCellOwnerErrorV1::Binding("decision owner"));
-        }
-        artifact.validate()?;
-        let profile_digest = canonical_policy_profile_digest_v1(&profile)?;
-        let payload = decision_policy_artifact_payload_v1(&profile)?;
-        if artifact.expected_write.artifact_digest != Digest32::of_bytes(&payload)
-            || definition.parameter_bundle_digest != profile_digest
-        {
-            return Err(DecisionCellOwnerErrorV1::Binding("policy artifact"));
-        }
-        if initial_state.cell_id != definition.cell_id
-            || initial_state.generation != definition.generation
-            || initial_state.state_schema_digest != definition.state_schema_digest
-            || artifact.state_checkpoint_digest != initial_state.content_digest()
-        {
-            return Err(DecisionCellOwnerErrorV1::Binding("initial state"));
-        }
-        if initial_state.state_digest.is_zero() || initial_state.authority.grants_any() {
-            return Err(DecisionCellOwnerErrorV1::InvalidReceipt);
-        }
+        Self::validate_initial_binding(&definition, &profile, &artifact, &initial_state)?;
         state_owner.reload(&definition.cell_id, &initial_state)?;
         Ok(Self {
             definition,
@@ -394,6 +369,41 @@ impl DecisionCellOwnerV1 {
         })
     }
 
+    fn validate_initial_binding(
+        definition: &CellDefinitionV2,
+        profile: &CanonicalPolicyProfileV1,
+        artifact: &DecisionPolicyArtifactBindingV1,
+        initial_state: &StateCommitReceiptV1,
+    ) -> Result<(), DecisionCellOwnerErrorV1> {
+        definition
+            .validate()
+            .map_err(DecisionCellOwnerErrorV1::Definition)?;
+        if definition.role != CellRoleV1::Decision
+            || definition.owner_module.as_str() != DecisionAdapterV1::OWNER_MODULE
+        {
+            return Err(DecisionCellOwnerErrorV1::Binding("decision owner"));
+        }
+        artifact.validate()?;
+        let profile_digest = canonical_policy_profile_digest_v1(profile)?;
+        let payload = decision_policy_artifact_payload_v1(profile)?;
+        if artifact.expected_write.artifact_digest != Digest32::of_bytes(&payload)
+            || definition.parameter_bundle_digest != profile_digest
+        {
+            return Err(DecisionCellOwnerErrorV1::Binding("policy artifact"));
+        }
+        if initial_state.cell_id != definition.cell_id
+            || initial_state.generation != definition.generation
+            || initial_state.state_schema_digest != definition.state_schema_digest
+            || artifact.state_checkpoint_digest != initial_state.content_digest()
+        {
+            return Err(DecisionCellOwnerErrorV1::Binding("initial state"));
+        }
+        if initial_state.state_digest.is_zero() || initial_state.authority.grants_any() {
+            return Err(DecisionCellOwnerErrorV1::InvalidReceipt);
+        }
+        Ok(())
+    }
+
     /// Reconstruct the owner after a clean process restart from the signed
     /// state snapshot. The caller still supplies the immutable definition,
     /// policy artifact binding and initial checkpoint identity, so a snapshot
@@ -409,8 +419,9 @@ impl DecisionCellOwnerV1 {
         artifact_owner: ArtifactCasOwnerV1,
         initial_state: StateCommitReceiptV1,
     ) -> Result<Self, DecisionCellOwnerErrorV1> {
-        let snapshot = DurableStateOwnerV1::load(path.as_ref())?;
         let state_owner = DurableStateOwnerV1::reopen(path, owner_id, signing_key)?;
+        // Read the exact history authenticated and synchronized by this reopen.
+        let snapshot = state_owner.snapshot();
         let active_head = snapshot
             .active_heads
             .iter()
@@ -430,6 +441,40 @@ impl DecisionCellOwnerV1 {
         {
             return Err(DecisionCellOwnerErrorV1::Binding("active state identity"));
         }
+        if snapshot
+            .tombstones
+            .iter()
+            .any(|receipt| receipt.cell_id == definition.cell_id)
+        {
+            Self::validate_initial_binding(&definition, &profile, &artifact, &initial_state)?;
+            // Reopening a terminal diagnostic handle does not serve state bytes.
+            // The initial receipt must exactly belong to the authenticated
+            // history; a matching state digest alone is not sufficient.
+            if !snapshot
+                .entries
+                .iter()
+                .any(|(receipt, _)| receipt == &initial_state)
+            {
+                return Err(ProductionOwnerError::StateNotFound(definition.cell_id.clone()).into());
+            }
+            return Ok(Self {
+                definition,
+                profile,
+                artifact,
+                artifact_owner,
+                state_owner,
+                state_schema_digest: initial_state.state_schema_digest,
+                current_state,
+                initial_state,
+                loaded: None,
+                pending: None,
+                last: None,
+                phase: DecisionCellPhaseV1::Tombstoned,
+                host_evidence_digest: None,
+                observer_evidence_digest: None,
+                durability_recovery_required: false,
+            });
+        }
         state_owner.reload(&definition.cell_id, &current_state)?;
         let mut owner = Self::new(
             definition,
@@ -440,13 +485,6 @@ impl DecisionCellOwnerV1 {
             initial_state,
         )?;
         owner.current_state = current_state;
-        if snapshot
-            .tombstones
-            .iter()
-            .any(|receipt| receipt.cell_id == owner.definition.cell_id)
-        {
-            owner.phase = DecisionCellPhaseV1::Tombstoned;
-        }
         Ok(owner)
     }
 
