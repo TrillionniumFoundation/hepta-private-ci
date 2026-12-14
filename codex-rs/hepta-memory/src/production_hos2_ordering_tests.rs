@@ -1,6 +1,7 @@
 //! Original SQLite admission, terminal event provenance and native retirement.
 
 use super::*;
+use pretty_assertions::assert_eq;
 
 #[tokio::test]
 async fn original_transaction_serializes_namespace_admission_and_blocks_unknown_predecessors()

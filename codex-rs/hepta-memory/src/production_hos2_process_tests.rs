@@ -1,6 +1,7 @@
 //! SIGKILL boundaries around the actual SQLite writer and FinalUse dispatcher.
 
 use super::*;
+use pretty_assertions::assert_eq;
 use std::process::Child;
 use std::process::Command;
 use std::process::ExitStatus;

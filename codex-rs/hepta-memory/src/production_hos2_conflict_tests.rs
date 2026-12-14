@@ -1,6 +1,7 @@
 //! Original SQLite conflict quarantine and the final source authority check.
 
 use super::*;
+use pretty_assertions::assert_eq;
 use std::sync::Mutex;
 use std::sync::mpsc;
 use tokio::sync::Notify;
