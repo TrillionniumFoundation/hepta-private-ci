@@ -893,7 +893,17 @@ async fn interrupted_guardian_tool_review_aborts_without_executing_the_command()
         "Guardian approval actions require host-native paths"
     );
 
+    let diagnostic_started = std::time::Instant::now();
+    let phase = |phase: &'static str| {
+        trace_remote15_fixture_phase(
+            diagnostic_started,
+            "interrupted_guardian_tool_review_aborts_without_executing_the_command",
+            phase,
+        );
+    };
+    phase("setup.begin");
     let server = start_mock_server().await;
+    phase("mock.ready");
     let approval_policy = AskForApproval::OnRequest;
     let sandbox_policy = SandboxPolicy::WorkspaceWrite {
         writable_roots: vec![],
@@ -911,6 +921,7 @@ async fn interrupted_guardian_tool_review_aborts_without_executing_the_command()
             .expect("set sandbox policy");
     });
     let test = builder.build_with_remote_and_local_env(&server).await?;
+    phase("setup.complete");
 
     let output_file = test.cwd.path().join("guardian-interrupted.txt");
     let command = format!("printf should-not-run > {}", output_file.display());
@@ -964,6 +975,7 @@ async fn interrupted_guardian_tool_review_aborts_without_executing_the_command()
     )
     .await;
 
+    phase("turn.submit");
     test.codex
         .start_or_steer_turn(
             TurnInputRequest::user_input(vec![UserInput::Text {
@@ -980,6 +992,7 @@ async fn interrupted_guardian_tool_review_aborts_without_executing_the_command()
         )
         .await?;
 
+    phase("guardian.request.await");
     tokio::time::timeout(Duration::from_secs(5), async {
         while pending_guardian.requests().is_empty() {
             tokio::task::yield_now().await;
@@ -987,12 +1000,18 @@ async fn interrupted_guardian_tool_review_aborts_without_executing_the_command()
     })
     .await
     .context("timed out waiting for Guardian review request")?;
+    phase("guardian.request.observed");
 
     test.codex.submit(Op::Interrupt).await?;
+    phase("interrupt.submitted");
     wait_for_event(&test.codex, |event| {
+        if matches!(event, EventMsg::Error(_)) {
+            phase("event.error");
+        }
         matches!(event, EventMsg::TurnAborted(_))
     })
     .await;
+    phase("turn.aborted");
     tokio::time::sleep(Duration::from_millis(350)).await;
     assert!(
         !output_file.exists(),
@@ -1008,6 +1027,7 @@ async fn interrupted_guardian_tool_review_aborts_without_executing_the_command()
         ]),
     )
     .await;
+    phase("followup.submit");
     test.codex
         .start_or_steer_turn(TurnInputRequest::user_input(vec![UserInput::Text {
             text: "verify Guardian cancellation left the next turn clean".into(),
@@ -1015,9 +1035,13 @@ async fn interrupted_guardian_tool_review_aborts_without_executing_the_command()
         }]))
         .await?;
     wait_for_event(&test.codex, |event| {
+        if matches!(event, EventMsg::Error(_)) {
+            phase("event.error");
+        }
         matches!(event, EventMsg::TurnComplete(_))
     })
     .await;
+    phase("followup.complete");
     let follow_up_request = follow_up.single_request();
     assert!(
         follow_up_request
@@ -1032,6 +1056,7 @@ async fn interrupted_guardian_tool_review_aborts_without_executing_the_command()
         "unexpected interrupted tool output: {interrupted_output}"
     );
 
+    phase("assertions.verified");
     Ok(())
 }
 
@@ -1550,4 +1575,19 @@ printf '%s\n' "${@: -1}" >> "${payload_path}""#,
     assert_eq!(fs::read_to_string(&output_file)?, "guardian-approved");
 
     Ok(())
+}
+
+#[expect(
+    clippy::print_stderr,
+    reason = "fixed test phases locate original remote fixture timeouts without logging payloads"
+)]
+fn trace_remote15_fixture_phase(
+    started: std::time::Instant,
+    case: &'static str,
+    phase: &'static str,
+) {
+    eprintln!(
+        "[remote15 fixture] case={case} phase={phase} elapsed={:.3}s",
+        started.elapsed().as_secs_f64()
+    );
 }

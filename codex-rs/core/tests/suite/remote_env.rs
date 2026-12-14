@@ -2884,7 +2884,12 @@ async fn remote_exec_materializes_target_roots_before_sandbox_selection() -> Res
     const SECRET_FILE: &str = "secret.txt";
 
     let server = start_mock_server().await;
-    let test = unified_exec_test(&server).await?;
+    let mut builder = test_codex().with_config(|config| {
+        // The selected workspace is intentionally unreadable. Project-document
+        // discovery is outside this command-sandbox test's scope.
+        config.project_doc_max_bytes = 0;
+    });
+    let test = builder.build_with_remote_and_local_env(&server).await?;
     let local_cwd = TempDir::new()?;
     let remote_cwd = PathBuf::from(format!(
         "/tmp/codex-remote-target-roots-{}",
