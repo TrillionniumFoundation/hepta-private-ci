@@ -38,6 +38,8 @@ mod evidence_frontier;
 mod evidence_host;
 mod evidence_trust;
 mod hcsn_pen_model;
+#[cfg(target_os = "linux")]
+mod hos2_device;
 mod intelligence_ingress;
 mod intelligence_product;
 mod intuition_policy;
@@ -266,6 +268,8 @@ pub use error::AgentdError;
 pub use evidence_frontier::EvidenceRecoveryFrontierV1;
 pub use evidence_frontier::evidence_recovery_frontier_signing_bytes;
 pub use evidence_host::kernel_evidence_claims;
+#[cfg(target_os = "linux")]
+pub use hos2_device::AgentdHos2Device;
 pub use intelligence_ingress::AgentdIntelligenceInvocationProviderV1;
 pub use intelligence_ingress::AgentdIntelligenceInvocationV1;
 pub use intelligence_ingress::AgentdIntuitionProductInvocationV1;

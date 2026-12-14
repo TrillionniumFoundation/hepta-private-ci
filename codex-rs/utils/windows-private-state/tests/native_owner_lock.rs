@@ -130,12 +130,7 @@ impl ChildCleanup {
                 thread::sleep(Duration::from_millis(10));
             }
         }
-        if self
-            .reader
-            .as_ref()
-            .is_some_and(thread::JoinHandle::is_finished)
-        {
-            let reader = self.reader.take().expect("finished reader is retained");
+        if let Some(reader) = self.reader.take_if(|reader| reader.is_finished()) {
             let result = reader
                 .join()
                 .map_err(|_| io::Error::other("readiness reader panicked"))

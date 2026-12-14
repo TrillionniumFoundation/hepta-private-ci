@@ -1,4 +1,5 @@
 use super::*;
+use pretty_assertions::assert_eq;
 use std::fs;
 use std::path::Path;
 use std::sync::atomic::AtomicU64;
@@ -331,10 +332,6 @@ async fn exchange(
     ui: Option<Arc<UiBundle>>,
     packet: impl FnOnce(std::net::SocketAddr) -> String,
 ) -> Result<Vec<u8>> {
-    use tokio::io::AsyncReadExt;
-    use tokio::io::AsyncWriteExt;
-    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await?;
-    let address = listener.local_addr()?;
     let root = codex_hepta_paths::HeptaStateRoot::parse(
         std::env::temp_dir().join("hepta-ui-socket-fixture"),
     )?;
@@ -342,15 +339,22 @@ async fn exchange(
         root,
         Arc::new(SocketAdapter),
     ));
+    exchange_with_runtime(Some(runtime), ui, packet).await
+}
+
+#[cfg(unix)]
+async fn exchange_with_runtime(
+    runtime: Option<Arc<codex_hepta_runtime::HeptaRuntime>>,
+    ui: Option<Arc<UiBundle>>,
+    packet: impl FnOnce(std::net::SocketAddr) -> String,
+) -> Result<Vec<u8>> {
+    use tokio::io::AsyncReadExt;
+    use tokio::io::AsyncWriteExt;
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await?;
+    let address = listener.local_addr()?;
     let server = tokio::spawn(async move {
         let (stream, _) = listener.accept().await?;
-        crate::serve_connection(
-            stream,
-            Some(runtime),
-            ui,
-            crate::OwnerStatusProvider::default(),
-        )
-        .await
+        crate::serve_connection(stream, runtime, ui, crate::OwnerStatusProvider::default()).await
     });
     let mut client = tokio::net::TcpStream::connect(address).await?;
     client.write_all(packet(address).as_bytes()).await?;
@@ -429,7 +433,16 @@ async fn real_ui_socket_serves_selected_bytes_and_preserves_read_only_apis() -> 
                 .starts_with(&format!("HTTP/1.1 {expected}"))
         );
     }
-    let missing = exchange(/*ui*/ None, |address| {
+    let legacy = exchange(/*ui*/ None, |address| {
+        format!("GET / HTTP/1.1\r\nHost: {address}\r\n\r\n")
+    })
+    .await?;
+    let (headers, body) = http_parts(&legacy)?;
+    assert!(headers.starts_with("HTTP/1.1 200 OK"));
+    assert!(headers.contains("Content-Type: text/html; charset=utf-8\r\n"));
+    assert_eq!(body, crate::CONTROL_SHELL.as_bytes());
+
+    let missing = exchange_with_runtime(/*runtime*/ None, /*ui*/ None, |address| {
         format!("GET / HTTP/1.1\r\nHost: {address}\r\n\r\n")
     })
     .await?;

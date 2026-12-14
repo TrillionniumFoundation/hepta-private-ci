@@ -592,6 +592,7 @@ def _verify_protected_files(root: Path, data: dict[str, Any]) -> list[str]:
 
 
 def verify(root: Path = ROOT, manifest_path: Path | None = None) -> dict[str, Any]:
+    root = root.resolve()
     path = manifest_path or root / "CALLERS.toml"
     data = _load_manifest(path)
     source_roots = _string_tuple(data, "source_roots")

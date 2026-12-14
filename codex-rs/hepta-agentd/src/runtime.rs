@@ -549,8 +549,13 @@ async fn run_production_operation_reconciler(
     cancellation: CancellationToken,
 ) -> Result<(), AgentdError> {
     loop {
-        // Reconcile immediately after startup/restart, then at a bounded
-        // cadence. Agentd never dispatches from this recovery loop.
+        // Retry only native pre-boundary proofs with a fresh external grant.
+        // The observer below never resends an unknown external effect.
+        // Cancellation is checked before this bounded pair of batches.
+        if cancellation.is_cancelled() {
+            return Ok(());
+        }
+        host.reauthorize_pending(/*limit*/ 256).await?;
         host.reconcile(/*limit*/ 256).await?;
         tokio::select! {
             _ = cancellation.cancelled() => return Ok(()),
@@ -718,3 +723,7 @@ async fn shutdown_signal() -> Result<(), AgentdError> {
 #[cfg(test)]
 #[path = "runtime_tests.rs"]
 mod tests;
+
+#[cfg(all(test, unix))]
+#[path = "production_hos2_host_tests.rs"]
+mod hos2_recovery_tests;
