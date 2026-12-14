@@ -1,0 +1,21 @@
+{
+  "schema": "hepta.neural.hia-decision-replay.v1",
+  "source_trace_or_result_sha256": "6aadc70c3c6897becf270b8e3a881a2167c4b990dd652a0b2374743851c7f479",
+  "native_sha256": "da0d699f7f4bd631939c30377a4fcdcdda09a09d9d6b7aaa594d618e5feb771a",
+  "decisions_checked": 397,
+  "groups": {
+    "11:hepta:test": 68,
+    "11:ordinary:test": 68,
+    "23:hepta:test": 66,
+    "23:ordinary:test": 67,
+    "37:hepta:test": 64,
+    "37:ordinary:test": 64
+  },
+  "quantized_action_mismatches": 0,
+  "floating_action_changes": 0,
+  "maximum_predicted_score_regret": 0.0,
+  "one_decision_predicted_score_rounding_bound": 2.3283064365386963e-10,
+  "reserved_emit": 0,
+  "budget_semantics": "Initial heads already paid; each refinement includes decoding; critic paid before dispatch.",
+  "scope": "Replay of recorded critic scores through real native code, not a replacement-policy rollout or quality/latency guarantee."
+}
