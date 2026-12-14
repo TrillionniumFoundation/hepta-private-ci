@@ -251,7 +251,7 @@ async fn actual_reconciler_asks_original_issuer_for_same_k_d_and_does_not_resend
         final_use,
         Arc::new(ProductionHos2Target::new(device.clone())),
         issuer.clone(),
-        Duration::from_millis(20),
+        Duration::from_millis(/*millis*/ 20),
     );
     let (host, interval) = composition.attach(Arc::new(host)).await?;
     let request = Hos2InstallBudgetV1 {
@@ -269,7 +269,7 @@ async fn actual_reconciler_asks_original_issuer_for_same_k_d_and_does_not_resend
         StableId::new(HOS2_DESTINATION_V1)?,
         Digest32::of_bytes(request.to_json()?.as_bytes()),
         request.scope_digest(),
-        Generation::new(1)?,
+        Generation::new(/*value*/ 1)?,
         /*expected_predecessor*/ None,
     )?;
     let queued = host
@@ -309,12 +309,12 @@ async fn actual_reconciler_asks_original_issuer_for_same_k_d_and_does_not_resend
         cancellation.clone(),
     ));
     let result: Result<(), Box<dyn Error>> = async {
-        let deadline = Instant::now() + Duration::from_secs(15);
+        let deadline = Instant::now() + Duration::from_secs(/*secs*/ 15);
         while issuer.requests.load(Ordering::SeqCst) < 2 {
             if Instant::now() >= deadline {
                 return Err("runtime never requested renewal from the external issuer".into());
             }
-            tokio::time::sleep(Duration::from_millis(10)).await;
+            tokio::time::sleep(Duration::from_millis(/*millis*/ 10)).await;
         }
         assert_eq!(device.installs.load(Ordering::SeqCst), 0);
         assert_eq!(
@@ -327,7 +327,7 @@ async fn actual_reconciler_asks_original_issuer_for_same_k_d_and_does_not_resend
             if Instant::now() >= deadline {
                 return Err("runtime did not dispatch the freshly authorized original D".into());
             }
-            tokio::time::sleep(Duration::from_millis(10)).await;
+            tokio::time::sleep(Duration::from_millis(/*millis*/ 10)).await;
         }
         assert_eq!(device.installs.load(Ordering::SeqCst), 1);
         assert_eq!(
@@ -346,7 +346,7 @@ async fn actual_reconciler_asks_original_issuer_for_same_k_d_and_does_not_resend
             StableId::new(HOS2_DESTINATION_V1)?,
             Digest32::of_bytes(next.to_json()?.as_bytes()),
             next.scope_digest(),
-            Generation::new(1)?,
+            Generation::new(/*value*/ 1)?,
             /*expected_predecessor*/ None,
         )?;
         let unknown = host
@@ -364,7 +364,7 @@ async fn actual_reconciler_asks_original_issuer_for_same_k_d_and_does_not_resend
             if Instant::now() >= deadline {
                 return Err("runtime never queried the original unknown D".into());
             }
-            tokio::time::sleep(Duration::from_millis(10)).await;
+            tokio::time::sleep(Duration::from_millis(/*millis*/ 10)).await;
         }
         assert_eq!(issuer.requests.load(Ordering::SeqCst), grants_before);
         assert_eq!(device.installs.load(Ordering::SeqCst), 1);
@@ -376,6 +376,6 @@ async fn actual_reconciler_asks_original_issuer_for_same_k_d_and_does_not_resend
     }
     .await;
     cancellation.cancel();
-    tokio::time::timeout(Duration::from_secs(5), worker).await???;
+    tokio::time::timeout(Duration::from_secs(/*secs*/ 5), worker).await???;
     result
 }
