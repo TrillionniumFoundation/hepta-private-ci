@@ -1,0 +1,103 @@
+{
+  "schema": "hepta-cell-r12-ci-followup-v1",
+  "capture_recorded_utc": "2026-12-14 04:42:27 UTC",
+  "query_time_note": "API responses were obtained immediately before this clock sample; the exact request timestamp was not recorded.",
+  "repo": "TrillionniumFoundation/hepta-private-ci",
+  "commit": "a8a8bb48dc720a55f4417d852a89b0d94545e88e",
+  "pr": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8565",
+      "number": 8565,
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "draft": true,
+      "body": "## Problem\n\n`CellSplitMigrationOwnerV1::migrate` routes admission failures through its persistence cleanup. A duplicate or mismatched request after a committed migration can therefore write a `Migrating` journal with the predecessor writer fence while memory still reports `Committed`; a cold reopen then quarantines the previously completed migration. Rolled-back and other rejected phases can also have their journal changed.\n\n## Change\n\nMove the existing quarantine, phase, generation and exact-snapshot checks before the closure that persists actual migration failures. Add a persistent-journal regression covering six phases, 23 rejected calls and cold reopen. Successful migration and existing crash, rollback and durability-unknown handling retain their control flow.\n\n## Validation\n\nExecuted with the pinned Rust 1.96.0 and `just test` in an isolated exact-e76 main checkout:\n\n- New regression failed on the original implementation (exit 100), then passed with the fix.\n- Runtime library: 33 ordinary tests passed.\n- Four existing ignored directory-fsync EIO tests were explicitly selected and all passed, for 37 distinct tests in total.\n- Final `just fmt` passed. Production source bytes did not change; only the test call's layout changed. Tests were not rerun after formatting, per AGENTS.md.\n- An initial compiler `/tmp` quota failure was retained separately and was not counted as a reproduced regression.\n\n[Full execution evidence, source identities and independent review](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/bc4d6399ba25f6cbfe936eb4840484d267f8d1b8/research/cell-r12/cell_split_recovery).\n\nThis branch starts at main b49, whose increment from tested e76 changes only three Matrixd test-diagnostic files. The PR changes two runtime Rust files. Full-workspace, cross-platform and deployed Cell-system verification remain outside this targeted validation.",
+      "title": "fix(runtime): preserve split journal on rejected migration",
+      "base": "main",
+      "base_sha": "b49ecb2b7b88c95a855572b815bc514ac8413ca2",
+      "head": "fix/cell-split-admission-20261213-b139",
+      "head_sha": "a8a8bb48dc720a55f4417d852a89b0d94545e88e",
+      "head_repo_id": 1320694176,
+      "head_repo_full_name": "TrillionniumFoundation/hepta-private-ci",
+      "merge_commit_sha": "7b18ffa444818dc545f4b9b759b8f1d21f3892ff",
+      "user": {
+        "login": "ProfHepta",
+        "name": "ProfHepta",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+        "id": 102159240
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-12-14T03:02:26Z",
+      "updated_at": "2026-12-14T03:02:26Z",
+      "closed_at": null,
+      "merged_at": null,
+      "commits": 1,
+      "changed_files": 2,
+      "additions": 121,
+      "deletions": 8,
+      "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8565",
+      "display_title": "fix(runtime): preserve split journal on rejected migration"
+    },
+    "isError": false
+  },
+  "workflows": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "workflow_runs": [
+        {
+          "id": 49202519007,
+          "name": "v8-canary",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 41897,
+          "jobs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/49202519007/jobs",
+          "logs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/49202519007/logs",
+          "workflow_id": 336746138
+        },
+        {
+          "id": 49202519220,
+          "name": "blocking-ci",
+          "status": "in_progress",
+          "conclusion": null,
+          "run_number": 42161,
+          "jobs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/49202519220/jobs",
+          "logs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/49202519220/logs",
+          "workflow_id": 336746106
+        },
+        {
+          "id": 49202518990,
+          "name": "Hepta architecture convergence",
+          "status": "queued",
+          "conclusion": null,
+          "run_number": 28897,
+          "jobs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/49202518990/jobs",
+          "logs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/49202518990/logs",
+          "workflow_id": 344551465
+        }
+      ]
+    },
+    "isError": false
+  },
+  "claims": {
+    "merged": false,
+    "deployed": false,
+    "all_ci_passed": false
+  },
+  "note": "v8-canary succeeded; blocking-ci was in progress and architecture convergence queued. This is a separate observation from the earlier ci_followup.json."
+}

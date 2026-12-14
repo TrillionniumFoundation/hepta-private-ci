@@ -17,6 +17,7 @@
 - [CellSplit 恢复修复](cell_split_recovery/README.zh-CN.md)：六个阶段的 23 次拒绝调用，37 个不同 runtime 测试通过；专用 main 修复分支已推送。
 - [十项神经科学原始研究](literature.md)：证据、工程推论和限制分别列出。
 - [复用已有 HIA 回路证书](circuit_certificate_design.md)：精确向上量化、共同权重、完整图和生命周期前提，区分数值有界、收缩与任务记忆。
+- [HCSN 精确证书与不变域](hcsn_certificate_followup.md)：原两种路径范数的所有正权重均被严格排除；同一固定被动模型有 16 步 TV 收缩证书，并从真实初态证明一个排除纯 age 顶点的凸不变域。附完整整数证据与独立复核。
 - [持久推理回读的独立接线审查](typed_feature_readback_review.md)：复用真实控制 owner，核对完整结果、原授权、崩溃窗口与实际调用者；该接线尚未实现。
 - [上游因果审计](upstream_causality.md)：原始数据、特征、训练窗口和结果可见性。
 - [七笔历史云请求对账](historical_cloud_reconciliation/README.zh-CN.md)：7 条本地原请求映射核对；远端终态、释放、费用仍分别 0/7 可确认。
@@ -250,7 +251,7 @@ P_t=256p_t+(P_{t-1}-p_{t-9})/2,
 
 新增真实临时 journal 回归覆盖 Committed、RolledBack、Empty、Prepared、Migrating、Quarantined 六阶段，共 23 次拒绝调用及冷重开。精确 main e76 的旧实现实际失败，修复后通过。Rust 1.96.0 下常规 runtime library 33 项通过；另以原有目录 fsync EIO 拦截器显式运行 4 项 ignored 故障测试，4 项全部通过，按不同测试名共 37 项。首次编译的 `/tmp` 配额失败被单独保留，没有冒充红测试。最后执行 `just fmt`，生产源字节不变，测试仅排版变化，遵照 AGENTS 未再运行测试。
 
-该修复单独发布于以 main b49 为父的 [`a8a8bb48`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/a8a8bb48dc720a55f4417d852a89b0d94545e88e)，仅两份 Rust 文件，已建立 [draft PR #8565](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8565)；R12 也集成了同一修复。b49 相对已测试 e76 的变化仅为 Matrixd 测试诊断。完整红绿、源码身份、故障注入和独立审阅见 [恢复证据](cell_split_recovery/README.zh-CN.md)。它关闭了此拒绝调用缺陷，没有宣称 main 已合并/部署，也不替代跨机迁移收益或默认 Cell 纵切面验收。创建后观察到三个 GitHub 工作流排队；22:54:53 的后续查询为一项排队、两项运行，均未有结论。原始与后续观察分别保存，没有将其记为 CI 通过。
+该修复单独发布于以 main b49 为父的 [`a8a8bb48`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/a8a8bb48dc720a55f4417d852a89b0d94545e88e)，仅两份 Rust 文件，已建立 [draft PR #8565](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8565)；R12 也集成了同一修复。b49 相对已测试 e76 的变化仅为 Matrixd 测试诊断。完整红绿、源码身份、故障注入和独立审阅见 [恢复证据](cell_split_recovery/README.zh-CN.md)。它关闭了此拒绝调用缺陷，没有宣称 main 已合并/部署，也不替代跨机迁移收益或默认 Cell 纵切面验收。创建后观察到三个 GitHub 工作流排队；22:54:53 的后续查询为一项排队、两项运行，均未有结论。23:42 的[再次观察](cell_split_recovery/ci_followup_2342.json)为 v8-canary 成功、blocking-ci 运行、architecture convergence 排队；所有观察分别保存，尚不登记整套 CI 通过。
 
 ## 七、架构需要重构到什么程度
 
@@ -297,6 +298,16 @@ flowchart TD
 对参数更新、边重连和 cell split，必须把状态重置/维度迁移也包含在受证书约束的转移中；不能只验证 split 前后各自矩阵。可以将未激活 cell 零填充到固定最大维度，或另证迁移映射与各段范数之间的增益。
 
 补审确认已有 HIA `row4` 单行整数核：12 个 u16 参数，经扩展后做安全 u64 乘加；历史 24 输入、48 VM/48 native 调用与预期一致，同一 ELF、没有优化收益。它可复用，但没有自动绑定全网共同 w/rho、完整边、实际 M 上界及迁移映射，也没有该 ABI/乘法 profile 的全输入独立机器码证明。[补充设计](circuit_certificate_design.md) 给出从已证实有理增益上界向 u16 精确上量化的充分推导与拒绝条件。现有 temporal Q24 的截断区间有界是另一种已有性质；统一严格收缩不应被误用为所有长期记忆的硬要求。
+
+### HCSN：证书失败、实际不稳定与可达域不是同一问题
+
+本轮从冻结 TABLES 和原 192-bit 外向区间验证器，补出三项可独立检查的实数参考结论，完整推导见 [HCSN 后续证明](hcsn_certificate_followup.md)、[整数结果](hcsn_certificate_followup.json)及[独立审阅](hcsn_certificate_independent_review.md)。模型参数仍取原 binary32 位值精确解释，证明没有覆盖逐操作 FP32 舍入。
+
+1. **原两种路径范数的所有正权重均不可能通过原放宽目标。** 在 `u=0, s=e_age0`，self Jacobian 退化为同一被动矩阵 A(0)。两条原路径各有精确整数下界 `0<=L<=|P A(0) B|` 与非零非负 v，满足 `Lv>=(101/100)v`。任何正权重若满足 `|P A(0) B|^T w<=q w`，必有 `q>=101/100`。这覆盖原全单纯形目标的 48 个 distinct self blocks，排除了继续在这两个范数类里调权重得到 q<1；它不是网络不稳定、所有范数无效或真实轨迹失败的证明。
+2. **同一固定被动矩阵有正证书。** 从 A(0) 的非负整数下界做四次矩阵平方，全部 378 对列的重叠均至少 1/2000，故零和子空间上的 `||A(0)^16||_TV<=1999/2000`。按已有块范数构造，以 `rho=39999/40000` 得到一步严格收缩范数。该结论只适用于独立钳定的固定被动 A(0)，不能外推到实际 self-feedback、任意时变输入或跨 Cell 图。
+3. **真实初态属于更小的凸不变域。** 原固定参数在全部 `|u|<=30` 下的 active 留存下界严格大于 3/5。因此 `K={s in Delta28: m_active>=9/25, age1<=2/5}` 包含初始 reset 分布并前向不变；它排除了上述纯 age 反例。K 有 104 个顶点，self Jacobian 对 s 仿射，给出了后续减少状态放宽的合法入口。本文没有把顶点化推导记作已经通过的 self-family 收缩检验。
+
+这些结果直接改变下一步研究选择：保留真实状态域，先检查受限域下的完整反馈 Jacobian，再考虑共同多步范数与跨 Cell 增益。不要继续把原 uniform fallback 或数值 LP 失败当作网络不可能，也不能把被动 16 步正证书当作整个 HCSN 已认证。回路 row4 需要真实增益**上界**；这里用于排除某类范数的 L 是**下界**，不能送入 row4 冒充稳定性证据。
 
 ## 八、怎样严格判断真正 RSI 与范式优势
 
