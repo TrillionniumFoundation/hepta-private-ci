@@ -118,7 +118,7 @@ HIA 的合理迁移单位是拥有明确输入、状态和数值语义的 kernel
 
 ### 5.1 为什么先做联合链
 
-当前可复现的 MEM/PRED 更新证明了候选生命周期，但原研究已有 selected-only 更新降低 MSE、DEV 选择错误却由 2/12 增至 4/12 的反例；普通同 mask SVD 同样没有解决。因此，下一目标应是：**同一份 circuit snapshot 上，MEM 提供的信息、PRED 的条件估计和 CTRL 的选择共同提高未来任务全成本效用，并能由正常 owner 采用与恢复。** 仅提高某个 head 的训练分数不再满足这一目标。[R1]
+当前可复现的 MEM/PRED 更新证明了候选生命周期，但原研究已有 selected-only 更新降低 MSE、DEV 选择错误却由 2/12 增至 4/12 的反例；普通同 mask SVD 同样没有解决。因此，下一目标应是：**同一份 circuit snapshot 上，MEM 提供的信息、PRED 的条件估计和 CTRL 的选择共同提高未来任务全成本效用，并能由正常 owner 采用与恢复。** 仅提高某个 head 的训练分数不再满足这一目标。[R1] 后续对原始 35 份证据和 104 份冻结源码的审计已定位其机制：numeric 修好两题，sequence/text 新增四错，聚合 MSE 被 numeric 的校准收益拉低；冻结 gap 还含候选交换后不变的公共偏移。按当前线性表示强制 gap 反对称后只剩 A·δ，严格正确排列两个旧 numeric 例子需要互相矛盾的 A 符号。这些事实解释了为何还需更充分的共享候选表示；没有在旧 DEV 上拟合修复。[R15]
 
 第一轮可以冻结 PERC、VERIFY、ACT、LEARN 和 CTRL 的策略规则，只允许 MEM/PRED 两个实例可塑，检验它们是否在既定决策规则下带来真实收益。后续另立协议开放 CTRL 的可塑性，保持不超过当前显式 3 槽限制；不能边看评价结果边改变可塑范围。[R2]
 
@@ -248,6 +248,8 @@ G1 与 G2 的准备工作可以并行，但不能拿 G0 数值通过跳过任务
 - **[R13]** 本轮 `research/cell_rsi_20261213/stem_ablation/FREEZE.json`、`PROTOCOL.json`、`STEM_R2_STATIC_REVIEW.md` 和 `STEM_IDENTIFIABILITY.zh-CN.md`；源代码和协议冻结于 [`cfc3613c71ad22729ae444e0860fa256edb8fb02`](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/cfc3613c71ad22729ae444e0860fa256edb8fb02)。这项冻结记录本身不是实验结果。
 
 - **[R14]** 本轮 `research/cell_rsi_20261213/stem_ablation/RESULTS.zh-CN.md`、`stem_ablation_results.json`、`CLOUD_RUN.json`、`REPRODUCTION_COMPARISON.json` 和 `RESULTS_REVIEW.md`。同种子跨宿主复现不增加独立科学样本。
+
+- **[R15]** 本轮 `SOURCE_SPECIFIC_CREDIT_FAILURE.md`、`SOURCE_SPECIFIC_CREDIT_FAILURE_MANIFEST.json`、`POSITION_INVARIANCE_PROOF.zh-CN.md` 和 `source-specific-credit-evidence/`。仅复核原已暴露记录和代数，没有新增科学拟合或确认样本。
 
 ### 一手研究：这里只引用影响设计的结论
 
