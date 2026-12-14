@@ -7,6 +7,9 @@ mod linux_qualification;
 #[path = "fixtures/real_synapse_process_diagnostics.rs"]
 mod process_diagnostics;
 
+#[path = "fixtures/real_synapse_message_projection.rs"]
+mod message_projection;
+
 use std::collections::BTreeMap;
 use std::collections::BTreeSet;
 use std::fs::OpenOptions;
@@ -105,8 +108,9 @@ use matrix_sdk::ruma::OwnedUserId;
 use matrix_sdk::ruma::events::AnySyncMessageLikeEvent;
 use matrix_sdk::ruma::events::AnySyncTimelineEvent;
 use matrix_sdk::ruma::events::SyncMessageLikeEvent;
-use matrix_sdk::ruma::events::room::message::MessageType;
 use matrix_sdk::ruma::events::room::message::RoomMessageEventContent;
+use message_projection::DecryptedMatrixMessage;
+use message_projection::DecryptedMatrixTimeline;
 use reqwest::Client;
 use serde::Deserialize;
 use serde::Serialize;
@@ -6543,18 +6547,11 @@ struct PairObservation {
     fence: MatrixdFence,
 }
 
-#[derive(Clone)]
-struct DecryptedMatrixMessage {
-    event_id: String,
-    sender: String,
-    body: String,
-}
-
 struct EncryptedMatrixClient {
     client: MatrixE2eSdkClient,
     room_id: OwnedRoomId,
     access_token: String,
-    seen: Vec<DecryptedMatrixMessage>,
+    timeline: DecryptedMatrixTimeline,
 }
 
 impl EncryptedMatrixClient {
@@ -6587,7 +6584,7 @@ impl EncryptedMatrixClient {
             client,
             room_id: room.room_id().to_owned(),
             access_token: login.access_token,
-            seen: Vec::new(),
+            timeline: DecryptedMatrixTimeline::default(),
         };
         eprintln!("R4_STAGE human_initial_sync:start");
         matrix.sync_once(0).await?;
@@ -6600,7 +6597,7 @@ impl EncryptedMatrixClient {
             room.latest_encryption_state().await?.is_encrypted(),
             "Matrix SDK created a DM without the required encryption state"
         );
-        matrix.seen.clear();
+        matrix.timeline = DecryptedMatrixTimeline::default();
         Ok(matrix)
     }
 
@@ -6645,37 +6642,11 @@ impl EncryptedMatrixClient {
     }
 
     fn assert_body_count(&self, body: &str, expected: usize) -> Result<()> {
-        let actual = self.seen.iter().filter(|event| event.body == body).count();
-        ensure!(
-            actual == expected,
-            "decrypted body {body:?} appeared {actual} times"
-        );
-        Ok(())
+        self.timeline.assert_body_count(body, expected)
     }
 
     fn assert_response_not_token_fragmented(&self, sender: &str, final_body: &str) -> Result<()> {
-        let fragments: Vec<_> = self
-            .seen
-            .iter()
-            .filter(|event| {
-                event.sender == sender
-                    && !event.body.is_empty()
-                    && final_body.starts_with(&event.body)
-                    && event.body != final_body
-            })
-            .map(|event| format!("event_id={} body={:?}", event.event_id, event.body))
-            .collect();
-        if !fragments.is_empty() {
-            eprintln!(
-                "R4_TOKEN_FRAGMENT sender={sender} final={final_body:?} matches={fragments:?}"
-            );
-        }
-        ensure!(
-            fragments.is_empty(),
-            "encrypted response {final_body:?} leaked {} token fragments",
-            fragments.len()
-        );
-        Ok(())
+        self.timeline.assert_response_not_token_fragmented(sender, final_body)
     }
 
     async fn sync_once(&mut self, timeout_ms: u64) -> Result<Vec<DecryptedMatrixMessage>> {
@@ -6692,14 +6663,9 @@ impl EncryptedMatrixClient {
                 AnySyncTimelineEvent::MessageLike(AnySyncMessageLikeEvent::RoomMessage(
                     SyncMessageLikeEvent::Original(event),
                 )) => {
-                    let MessageType::Text(text) = event.content.msgtype else {
-                        continue;
-                    };
-                    messages.push(DecryptedMatrixMessage {
-                        event_id: event.event_id.to_string(),
-                        sender: event.sender.to_string(),
-                        body: text.body,
-                    });
+                    if let Some(message) = self.timeline.observe(event)? {
+                        messages.push(message);
+                    }
                 }
                 AnySyncTimelineEvent::MessageLike(AnySyncMessageLikeEvent::RoomEncrypted(_)) => {
                     bail!("human Matrix SDK left an encrypted timeline event undecrypted");
@@ -6707,7 +6673,6 @@ impl EncryptedMatrixClient {
                 _ => {}
             }
         }
-        self.seen.extend(messages.iter().cloned());
         Ok(messages)
     }
 }
