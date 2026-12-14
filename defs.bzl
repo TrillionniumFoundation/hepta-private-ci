@@ -576,6 +576,9 @@ def codex_rust_crate(
 
     integration_tests = native.glob(["tests/*.rs"], allow_empty = True)
     integration_test_names = [_integration_test_target_name(name, test) for test in integration_tests]
+    for test_name in integration_test_dependency_replacements:
+        if test_name not in integration_test_names:
+            fail("unknown integration_test_dependency_replacements key: {}".format(test_name))
     if integration_test_library_targets and not lib_srcs:
         fail("integration_test_library_targets requires a crate library")
     for test_name, library_target in integration_test_library_targets.items():

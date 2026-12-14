@@ -43,6 +43,8 @@ elif command == 'query':
         sys.stdout.buffer.write(b'//codex-rs/fake:library\\r\\n')
     else:
         print('//codex-rs/fake:library')
+elif command == 'cquery':
+    sys.stdout.buffer.write(Path(os.environ['BAZEL_PROBE_CQUERY_FILE']).read_bytes())
 elif os.environ.get('BUILDBUDDY_API_KEY') and os.environ.get('BAZEL_PROBE_REMOTE_ERROR'):
     print(os.environ['BAZEL_PROBE_REMOTE_ERROR'])
     sys.exit(2)
@@ -167,6 +169,10 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
             f"{unix_control}\n{unix_caller}\n{compatible_supervisor}\n",
             encoding="utf-8",
         )
+        configured_query_output = self.root / "clippy-configured-query.txt"
+        configured_query_output.write_text(
+            f"{unit}\n{native}\n{compatible_supervisor}\n", encoding="utf-8"
+        )
         script = SCRIPTS.parents[1] / "scripts/list-bazel-clippy-targets.sh"
         for runner_os, flags, integration in (
             ("Windows", [], [native, compatible_supervisor]),
@@ -201,6 +207,7 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
                         **self.env,
                         "RUNNER_OS": runner_os,
                         "BAZEL_PROBE_QUERY_FILE": str(query_output),
+                        "BAZEL_PROBE_CQUERY_FILE": str(configured_query_output),
                     },
                     capture_output=True,
                     text=True,
