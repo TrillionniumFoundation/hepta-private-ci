@@ -260,15 +260,21 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
                 self.env.pop("BAZEL_NATIVE_DISK_CACHE", None)
                 self.log.unlink(missing_ok=True)
                 baseline, baseline_calls = self.run_wrapper(
-                    "--", "test", "--test_tag_filters=-argument-comment-lint",
-                    "--", *targets,
+                    "--",
+                    "test",
+                    "--test_tag_filters=-argument-comment-lint",
+                    "--",
+                    *targets,
                 )
                 self.assertEqual(baseline.returncode, 0, baseline.stderr)
                 self.log.unlink()
                 self.env["BAZEL_NATIVE_DISK_CACHE"] = cache_path
                 result, calls = self.run_wrapper(
-                    "--", "test", "--test_tag_filters=-argument-comment-lint",
-                    "--", *targets,
+                    "--",
+                    "test",
+                    "--test_tag_filters=-argument-comment-lint",
+                    "--",
+                    *targets,
                 )
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertEqual(len(calls), 1)
@@ -291,7 +297,11 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
             with self.subTest(choice=choice):
                 self.log.unlink(missing_ok=True)
                 result, calls = self.run_wrapper(
-                    "--", "test", *choice, "--", "//fake:target",
+                    "--",
+                    "test",
+                    *choice,
+                    "--",
+                    "//fake:target",
                 )
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertEqual(len(calls), 1)
@@ -309,7 +319,10 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
                 self.log.unlink(missing_ok=True)
                 self.env.update(RUNNER_OS=runner, GITHUB_REPOSITORY=repository)
                 result, calls = self.run_wrapper(
-                    "--", "test", "--", "//fake:target",
+                    "--",
+                    "test",
+                    "--",
+                    "//fake:target",
                 )
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertFalse(

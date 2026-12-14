@@ -37,11 +37,7 @@ fn run(pins: &[String], input: &[u8]) -> Result<Output, Box<dyn Error>> {
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()?;
-    child
-        .stdin
-        .take()
-        .ok_or("piped stdin")?
-        .write_all(input)?;
+    child.stdin.take().ok_or("piped stdin")?.write_all(input)?;
     Ok(child.wait_with_output()?)
 }
 
