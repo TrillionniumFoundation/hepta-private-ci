@@ -94,7 +94,7 @@ flowchart TD
 
 ## 4. 七职责的具体 HIA 路线与联合验收
 
-HIA 的合理迁移单位是拥有明确输入、状态和数值语义的 kernel。授权、工具宿主、事务、签名和独立评价仍由相应 owner 承担。先证明同一个计算与参考实现一致，再比较目标机的成本和任务收益。表中实现项均为下一步候选，除本轮 Q24 子核外，不应视为已经完成的 HIA serving 路径。[R2][R9]
+HIA 的合理迁移单位是拥有明确输入、状态和数值语义的 kernel。授权、工具宿主、事务、签名和独立评价仍由相应 owner 承担。先证明同一个计算与参考实现一致，再比较目标机的成本和任务收益。表中列出的是实现方向；本轮已资格化的 Q24 更新和 CellHead 数值核，也尚未构成完整 HIA serving 路径。[R2][R9]
 
 | 职责 | 建议的首个 HIA 实现 | 单职责需要验证什么 | 放入完整电路后必须验证什么 |
 |---|---|---|---|
@@ -113,6 +113,21 @@ HIA 的合理迁移单位是拥有明确输入、状态和数值语义的 kernel
 本轮 Q24 子核保留两次独立 ties-to-even 舍入、局部 clamp 和最后的 L1 趋零缩放；2,235 个有效样本与 39 个非法样本分别支持有限样本上的输出一致和拒绝且不写入。输入界的静态证明、独立有理数 oracle 与原 Rust helper 对照共同提供了可审查基线，但它们没有执行完整的历史聚合、owner 和生产 caller。[R9]
 
 后续固定八字节读写展开在同一 corpus 上通过，并在预定原生计时协议中使 HIA 自身改善 2.32–4.17 倍；候选仍耗用 Rust 时间的 11.79–18.91 倍，且代码和 helper 栈帧变大。这是有限主机上的性能结果，不能宣传为 HIA 相对 Rust 加速，更不能外推为训练或 agent 加速。接下来应分别定位主循环状态搬移、重复 header 读取、内部调用封送等成本，再决定是否值得增加编译器优化；新 compiler 或新内存 primitive 必须有自己的资格化边界。[R10]
+
+### 4.2 后续实际增量
+
+[完整宽度 CellHead](hia_head/RESULTS.zh-CN.md)已经通过 558 项原生资格，包含 104 项
+拒绝不写和历史 64D 训练头回归；原运行丢失的原始文件通过事前登记的同源环境
+复现获得可复核证据，两个运行身份分开保留。它扩展 G0 的数值范围，不构成 G2
+的 owner 接入或 G1 的效用改善。
+
+[舍入强度削减](hia_rounding/RESULTS.zh-CN.md)消除了 rounded 的三处 IDIV，保持
+原 2,274 项有限资格；整体时延仍有负向配置和明显波动。下一步应以完整运行的
+成本分布决定优化重点，不能将指令消除等同于 agent 提速。
+
+持续采用还需要[跨轮误差与净效用规则](SEQUENTIAL_NET_UTILITY_PROOF.zh-CN.md)：
+按总预算分配各轮错误额度，使用选择后的条件期望和完整成本上界。该数学条件
+尚未因此接入 native selector；它不替代源数据、状态或独立评价的实际实现。
 
 ## 5. 第一条完整链：MEM/PRED/CTRL 联合真实收益
 
@@ -229,7 +244,7 @@ S_I = I(S;E,B),\qquad S_{I'}=I'(S;E,B).
 
 | 阶段 | 进入下一阶段所需证据 | 当前可确认状态 | 仍需完成 |
 |---|---|---|---|
-| **G0 Numeric** | 数值域/溢出证明、ABI、非法输入不写入、独立 oracle 与原实现、恢复状态格式；目标机成本可审查 | Q24 子核完成有限 corpus parity；限定优化相对自身改善，但仍慢于 Rust | 相关 head、GRU/diag recurrence、梯度/优化器、状态历史与完整 owner 的覆盖；不将子核 PASS 扩成全部 HIA PASS |
+| **G0 Numeric** | 数值域/溢出证明、ABI、非法输入不写入、独立 oracle 与原实现、恢复状态格式；目标机成本可审查 | Q24 更新及全宽 head 完成有限 corpus parity；首次优化改善自身，舍入候选整体提速未稳定，仍慢于 Rust | head 宿主绑定、GRU/diag recurrence、梯度/优化器、状态历史与完整 owner 的覆盖；不将子核 PASS 扩成全部 HIA PASS |
 | **G1 Actor utility** | 真实 observed feedback、支持条件、冻结协议、强基线、未见任务、完整成本效用与旧能力保持 | 单步 IPS 诊断已执行；当前 IPS 配置不采用；R2 表示消融获得限定正结果；原 DEV 排序退化未修复 | 隔离表示/优化因素，重放定位旧失败，以新任务确认真实 MEM/PRED/CTRL 联合收益 |
 | **G2 Owner integration** | 普通 caller、源绑定、完整 snapshot 评价/发布、重启消费、crash/readback、回滚与在途 session | Python MEM/PRED 生命周期复现；主线有可复用 owner/journal/evaluator 主干 | 版本化 execution binding、依赖完整移植、原生调用链、联合采用及其失败恢复；独立评价 custody 不能仅靠子进程声称 |
 | **G3 Structure** | 同信息/容量/激活/搜索预算的 homogeneous/shared/no-change/split/merge/retire 比较，效用—成本改善 | 布局参考对照为等价，HOLD；无自动结构搜索收益证据 | 真正冲突任务、路由与结构干预、负迁移诊断、拓扑/状态迁移和规模边界验证；CfC/HCSN 另走准入 |

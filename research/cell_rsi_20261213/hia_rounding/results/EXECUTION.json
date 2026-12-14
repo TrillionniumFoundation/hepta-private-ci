@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.cell.rounded-frozen-execution.v1",
+  "freeze_commit": "7e1104c1fd26cbce9a6bea8e62649b4a20fbe870",
+  "package": "/workspace/scratch/0a09960735c7/hepta-audit/research/cell_rsi_20261213/hia_rounding",
+  "frozen_manifest_sha256": "60ac363b1bb1836a928ad7d9b933ba7ec817ec46606a6acc132c43d96b2dc4ca",
+  "native_run_attempts": 1,
+  "driver_argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/0a09960735c7/hepta-audit/research/cell_rsi_20261213/hia_rounding/investigate.py",
+    "--baseline-dir",
+    "/workspace/scratch/0a09960735c7/hepta-audit/research/cell_rsi_20261213/hia",
+    "--compiler",
+    "/workspace/scratch/0a09960735c7/hia-tool-recovery/stack-module-compiler",
+    "--rustc",
+    "/workspace/scratch/hepta-web-continuation/rust-toolchain/bin/rustc",
+    "--rust-subject",
+    "/workspace/scratch/0a09960735c7/hepta-audit/codex-rs/hepta-neuron/src/plasticity.rs",
+    "--freeze-commit",
+    "7e1104c1fd26cbce9a6bea8e62649b4a20fbe870",
+    "--output",
+    "/dev/shm/hepta-rounding-0a0996/qualified-run-01"
+  ],
+  "start_unix_ns": 1797223020610605776,
+  "driver_sha256": "82989ac798bd6b0f48ff76db49771c06819a03f6da7a0e66d99795d6931cf76d",
+  "compiler_sha256": "b1c851a0896fa6071f800e1146c3c27d0c6cf85059e9a6281b46d42908a3f59f",
+  "rustc_sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6",
+  "measurement_repeated": false,
+  "driver_returncode": 0,
+  "driver_stdout": "{\"status\": \"PASS_FINITE_PARITY_AND_FIXED_BENCHMARK\", \"qualification\": {\"valid\": 2235, \"invalid\": 39, \"all_three_native_variants_byte_equal\": true, \"rational_reference_checked\": true, \"corpus_jsonl_sha256\": \"98dbbd659f9316b0fc5f6e0dcf29d53fb87cccb4b945a3130b9029f3a43d3464\"}, \"timing_blocks\": 432, \"noise\": {\"load_average_end\": [4.47705078125, 2.64013671875, 1.46142578125], \"voluntary_switches\": 0, \"involuntary_switches\": 121, \"cpu_migration_blocks\": 0, \"wall_over_cpu_max\": 2.0017831400342563}}\n",
+  "driver_stderr": "",
+  "native_run_end_unix_ns": 1797223023096846935,
+  "analyze_argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/0a09960735c7/hepta-audit/research/cell_rsi_20261213/hia_rounding/analyze.py",
+    "/dev/shm/hepta-rounding-0a0996/qualified-run-01"
+  ],
+  "analyze_returncode": 0,
+  "analyze_stdout": "",
+  "analyze_stderr": ""
+}

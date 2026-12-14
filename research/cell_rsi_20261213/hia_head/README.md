@@ -1,3 +1,6 @@
+> Current qualification: [558-case native results and explicit environment reproduction](RESULTS.zh-CN.md).
+> The design and protocol text below records the source-freeze stage; the linked results describe subsequent execution.
+
 # Full-domain CellHead numeric core in HIA
 
 This research package ports the bounded **numeric** part of `CellHeadV1.evaluate`:
