@@ -191,9 +191,7 @@ pub fn compile_head_ridge_v1(
                 .iter()
                 .map(|value| {
                     let rounded = value.round();
-                    if !rounded.is_finite()
-                        || rounded.abs() > MAX_CELL_HEAD_Q24_V1 as f64
-                    {
+                    if !rounded.is_finite() || rounded.abs() > MAX_CELL_HEAD_Q24_V1 as f64 {
                         return Err(E::ParameterRange);
                     }
                     Ok(rounded as i64)
@@ -210,8 +208,14 @@ pub fn compile_head_ridge_v1(
                 }
                 residuals.push(residual);
             }
-            let residual = residuals.iter().map(|v| v.unsigned_abs()).max().unwrap_or(0);
-            let numerator = residual.checked_mul(width as u128).ok_or(E::ArithmeticOverflow)?;
+            let residual = residuals
+                .iter()
+                .map(|v| v.unsigned_abs())
+                .max()
+                .unwrap_or(0);
+            let numerator = residual
+                .checked_mul(width as u128)
+                .ok_or(E::ArithmeticOverflow)?;
             let error = numerator.div_ceil(diagonal as u128);
             if error <= u128::from(config.maximum_per_action_error_q24) {
                 accepted = Some((words, residual, error));
@@ -219,7 +223,11 @@ pub fn compile_head_ridge_v1(
             }
             let mut correction: Vec<_> = residuals.iter().map(|v| *v as f64 / scale).collect();
             solve_factor(&lower, &mut correction);
-            proposed = words.iter().zip(correction).map(|(p, g)| *p as f64 - g).collect();
+            proposed = words
+                .iter()
+                .zip(correction)
+                .map(|(p, g)| *p as f64 - g)
+                .collect();
         }
         let (words, residual, error) = accepted.ok_or(E::NumericallyUnresolved)?;
         maximum_residual = maximum_residual.max(residual);
@@ -237,13 +245,27 @@ pub fn compile_head_ridge_v1(
         return Err(E::TrustRegion);
     }
     let digest = canonical_cell_head_digest_v1(
-        prior.cell_id(), prior.generation(), prior.encoder_digest(), prior.input_width(),
-        prior.action_width(), &weights, &bias, prior.abstain_threshold_q24(),
+        prior.cell_id(),
+        prior.generation(),
+        prior.encoder_digest(),
+        prior.input_width(),
+        prior.action_width(),
+        &weights,
+        &bias,
+        prior.abstain_threshold_q24(),
     );
     let candidate = CellHeadV1::new(
-        prior.cell_id().clone(), prior.generation(), prior.encoder_digest(), digest,
-        prior.input_width(), prior.action_width(), weights, bias, prior.abstain_threshold_q24(),
-    ).map_err(|_| E::ParameterRange)?;
+        prior.cell_id().clone(),
+        prior.generation(),
+        prior.encoder_digest(),
+        digest,
+        prior.input_width(),
+        prior.action_width(),
+        weights,
+        bias,
+        prior.abstain_threshold_q24(),
+    )
+    .map_err(|_| E::ParameterRange)?;
     Ok(HeadRidgeSolutionV1 {
         candidate,
         statistics_digest: statistics.digest().map_err(|_| E::Binding)?,
