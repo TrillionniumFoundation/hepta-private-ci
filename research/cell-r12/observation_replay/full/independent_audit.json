@@ -1,0 +1,87 @@
+{
+  "audit_cost": {
+    "cpu_seconds": 7.134958244,
+    "wall_seconds": 7.147840602000542
+  },
+  "differences": {
+    "both_delayed": 4238,
+    "mixed": 5935,
+    "observation_now": 0
+  },
+  "expected_operation_calls_per_backend": {
+    "both_delayed": 212992,
+    "mixed": 159448,
+    "observation_now": 212992
+  },
+  "limits": [
+    "No HIA/backend-execution attestation from logs alone",
+    "Equal-action ties do not reveal the internal selected index",
+    "Timing values are reported measurements, not independently timed here"
+  ],
+  "log_sha256": {
+    "both_delayed.jsonl.gz": "4461f365c8416d6a233ad9513f732dacc17e62274e5581c088f94fffff72ad74",
+    "mixed.jsonl.gz": "8adb22676e8f512f8deb086c28d1dcbe53dc2c383630681c36c632d35705c05b",
+    "observation_now.jsonl.gz": "43040e8b71cb0e8b451d920381a186f0119c49a2cefe5ef6e8cafbb0eaf66ae8"
+  },
+  "modes": {
+    "both_delayed": {
+      "tie_checks": {
+        "observable_disagreement": 1598,
+        "same_action_internal_index_unobservable": 838,
+        "tied_maximum": 2436
+      },
+      "totals": {
+        "applied": 16384,
+        "hits": 11870,
+        "last_direction_hits": 5832,
+        "majority_hits": 6552,
+        "missing_labels": 0,
+        "missing_observations": 0,
+        "observations": 16448,
+        "points": 16384,
+        "streams": 64
+      }
+    },
+    "mixed": {
+      "tie_checks": {
+        "observable_disagreement": 1711,
+        "same_action_internal_index_unobservable": 579,
+        "tied_maximum": 2290
+      },
+      "totals": {
+        "applied": 9272,
+        "hits": 10437,
+        "last_direction_hits": 7743,
+        "late": 2650,
+        "majority_hits": 7463,
+        "missing_labels": 4462,
+        "missing_observations": 1646,
+        "observations": 14802,
+        "points": 16384,
+        "streams": 64
+      }
+    },
+    "observation_now": {
+      "tie_checks": {
+        "observable_disagreement": 1134,
+        "same_action_internal_index_unobservable": 153,
+        "tied_maximum": 1287
+      },
+      "totals": {
+        "applied": 16384,
+        "hits": 14282,
+        "last_direction_hits": 13309,
+        "majority_hits": 12456,
+        "missing_labels": 0,
+        "missing_observations": 0,
+        "observations": 16448,
+        "points": 16384,
+        "streams": 64
+      }
+    }
+  },
+  "native_decisions": 49152,
+  "schema": "hepta.observation-independent-audit.v1",
+  "source_sha256": "ce4447ba7c632b390fe5f267d9a1a0dceeb2ea73365bac3b568f8a5bf681f235",
+  "verified": true
+}
