@@ -27,8 +27,10 @@ use std::collections::HashMap;
 use std::fs;
 use std::fs::File;
 use std::fs::OpenOptions;
+use std::io::Read;
 use std::io::Seek;
 use std::io::SeekFrom;
+use std::io::Write;
 use std::os::windows::io::AsRawHandle;
 use std::os::windows::io::FromRawHandle;
 use std::os::windows::io::OwnedHandle;
@@ -114,6 +116,95 @@ fn sandbox_log(codex_home: &Path) -> String {
     let log_path = crate::current_log_file_path(&codex_home.join(".sandbox"));
     fs::read_to_string(&log_path)
         .unwrap_or_else(|err| format!("failed to read {}: {err}", log_path.display()))
+}
+
+const FAILURE_DIAGNOSTIC_BYTES: usize = 4096;
+const FAILURE_DIAGNOSTIC_CHUNKS: usize = 8;
+
+struct FailureOnlyDiagnostics<F: Fn()> {
+    emit: F,
+}
+
+impl<F: Fn()> Drop for FailureOnlyDiagnostics<F> {
+    fn drop(&mut self) {
+        if std::thread::panicking() {
+            (self.emit)();
+        }
+    }
+}
+
+fn bounded_failure_text(bytes: &[u8]) -> String {
+    let start = bytes.len().saturating_sub(FAILURE_DIAGNOSTIC_BYTES);
+    String::from_utf8_lossy(&bytes[start..]).into_owned()
+}
+
+fn bounded_failure_file(path: &Path) -> String {
+    let read = || -> std::io::Result<Vec<u8>> {
+        let mut file = File::open(path)?;
+        let length = file.metadata()?.len();
+        file.seek(SeekFrom::Start(
+            length.saturating_sub(FAILURE_DIAGNOSTIC_BYTES as u64),
+        ))?;
+        let mut bytes = Vec::new();
+        file.take(FAILURE_DIAGNOSTIC_BYTES as u64)
+            .read_to_end(&mut bytes)?;
+        Ok(bytes)
+    };
+    match read() {
+        Ok(bytes) => bounded_failure_text(&bytes),
+        Err(error) => format!(
+            "unavailable: kind={:?} os={:?}",
+            error.kind(),
+            error.raw_os_error()
+        ),
+    }
+}
+
+fn available_failure_output(receiver: &mut mpsc::Receiver<Vec<u8>>) -> String {
+    let mut output = Vec::new();
+    for _ in 0..FAILURE_DIAGNOSTIC_CHUNKS {
+        let Ok(chunk) = receiver.try_recv() else {
+            break;
+        };
+        let remaining = FAILURE_DIAGNOSTIC_BYTES.saturating_sub(output.len());
+        output.extend_from_slice(&chunk[..chunk.len().min(remaining)]);
+        if output.len() == FAILURE_DIAGNOSTIC_BYTES {
+            break;
+        }
+    }
+    bounded_failure_text(&output)
+}
+
+fn print_fixture_failure(home: &Path, workspace: Option<&Path>, elapsed: Duration) {
+    let mut stderr = std::io::stderr().lock();
+    let _ = writeln!(
+        stderr,
+        "sandbox fixture failure: elapsed_ms={} host_SystemRoot_present={} host_WINDIR_present={}",
+        elapsed.as_millis(),
+        std::env::var_os("SystemRoot").is_some(),
+        std::env::var_os("WINDIR").is_some()
+    );
+    let log = crate::current_log_file_path(&home.join(".sandbox"));
+    let _ = writeln!(stderr, "sandbox log tail={:?}", bounded_failure_file(&log));
+    if let Some(workspace) = workspace {
+        for name in ["descendant.stdout", "descendant.stderr"] {
+            let _ = writeln!(
+                stderr,
+                "{name} tail={:?}",
+                bounded_failure_file(&workspace.join(name))
+            );
+        }
+    }
+}
+
+fn print_capture_failure(exit_code: i32, timed_out: bool, stdout: &[u8], stderr: &[u8]) {
+    let mut diagnostic = std::io::stderr().lock();
+    let _ = writeln!(
+        diagnostic,
+        "capture failure: exit_code={exit_code} timed_out={timed_out} stdout_tail={:?} stderr_tail={:?}",
+        bounded_failure_text(stdout),
+        bounded_failure_text(stderr)
+    );
 }
 
 fn workspace_roots_for(root: &Path) -> Vec<AbsolutePathBuf> {
@@ -419,6 +510,16 @@ fn legacy_non_tty_powershell_interrupt_terminates_process() {
     runtime.block_on(async move {
         let cwd = sandbox_cwd();
         let codex_home = sandbox_home("legacy-non-tty-pwsh");
+        let diagnostic_started = Instant::now();
+        let _failure_diagnostics = FailureOnlyDiagnostics {
+            emit: || {
+                print_fixture_failure(
+                    codex_home.path(),
+                    /*workspace*/ None,
+                    diagnostic_started.elapsed(),
+                );
+            },
+        };
         println!("pwsh codex_home={}", codex_home.path().display());
         let permission_profile = PermissionProfile::read_only();
         let spawned = spawn_windows_sandbox_session_legacy(
@@ -446,7 +547,7 @@ fn legacy_non_tty_powershell_interrupt_terminates_process() {
         let codex_utils_pty::SpawnedProcess {
             session,
             mut stdout_rx,
-            stderr_rx: _stderr_rx,
+            mut stderr_rx,
             exit_rx,
         } = spawned;
         timeout(Duration::from_secs(5), async {
@@ -458,15 +559,17 @@ fn legacy_non_tty_powershell_interrupt_terminates_process() {
                 }
             }
             panic!(
-                "PowerShell exited before emitting its readiness marker\n{}",
-                sandbox_log(codex_home.path())
+                "PowerShell exited before emitting its readiness marker\n{}\nstderr={:?}",
+                sandbox_log(codex_home.path()),
+                stderr_rx.as_mut().map(available_failure_output)
             );
         })
         .await
         .unwrap_or_else(|_| {
             panic!(
-                "timed out waiting for PowerShell readiness marker\n{}",
-                sandbox_log(codex_home.path())
+                "timed out waiting for PowerShell readiness marker\n{}\nstderr={:?}",
+                sandbox_log(codex_home.path()),
+                stderr_rx.as_mut().map(available_failure_output)
             )
         });
 
@@ -639,6 +742,16 @@ fn elevated_capture_emits_output_and_preserves_descendant_after_normal_exit() {
     // Lifecycle data must stay outside the protected sandbox control directory.
     let workspace = TempDir::new().expect("create writable lifecycle workspace");
     let codex_home = sandbox_home("elevated-capture-pwsh");
+    let diagnostic_started = Instant::now();
+    let _failure_diagnostics = FailureOnlyDiagnostics {
+        emit: || {
+            print_fixture_failure(
+                codex_home.path(),
+                Some(workspace.path()),
+                diagnostic_started.elapsed(),
+            );
+        },
+    };
     println!("capture pwsh codex_home={}", codex_home.path().display());
     let ready_marker = workspace.path().join("descendant-started");
     let release_marker = workspace.path().join("release-descendant");
@@ -685,6 +798,16 @@ fn elevated_capture_emits_output_and_preserves_descendant_after_normal_exit() {
         },
     )
     .expect("run elevated capture powershell");
+    let _capture_diagnostics = FailureOnlyDiagnostics {
+        emit: || {
+            print_capture_failure(
+                result.exit_code,
+                result.timed_out,
+                &result.stdout,
+                &result.stderr,
+            );
+        },
+    };
     let descendant_pid = fs::read_to_string(&ready_marker)
         .expect("read descendant pid")
         .trim()
@@ -749,6 +872,16 @@ fn elevated_capture_cancellation_terminates_descendants_without_timeout() {
     // Lifecycle data must stay outside the protected sandbox control directory.
     let workspace = TempDir::new().expect("create writable lifecycle workspace");
     let codex_home = sandbox_home("elevated-capture-cancel");
+    let diagnostic_started = Instant::now();
+    let _failure_diagnostics = FailureOnlyDiagnostics {
+        emit: || {
+            print_fixture_failure(
+                codex_home.path(),
+                Some(workspace.path()),
+                diagnostic_started.elapsed(),
+            );
+        },
+    };
     let descendant_marker = workspace.path().join("descendant-survived");
     let ready_marker = workspace.path().join("descendant-started");
     let descendant_command = format!(
@@ -810,6 +943,16 @@ fn elevated_capture_cancellation_terminates_descendants_without_timeout() {
         },
     )
     .expect("run elevated capture powershell with cancellation");
+    let _capture_diagnostics = FailureOnlyDiagnostics {
+        emit: || {
+            print_capture_failure(
+                result.exit_code,
+                result.timed_out,
+                &result.stdout,
+                &result.stderr,
+            );
+        },
+    };
 
     assert!(
         started_at.elapsed() < Duration::from_secs(10),
@@ -849,6 +992,16 @@ async fn assert_elevated_tty_descendant_lifecycle(
         ElevatedTtyDescendantLifecycle::Terminate => "elevated-tty-descendant-terminate",
         ElevatedTtyDescendantLifecycle::Preserve => "elevated-tty-descendant-preserve",
     });
+    let diagnostic_started = Instant::now();
+    let _failure_diagnostics = FailureOnlyDiagnostics {
+        emit: || {
+            print_fixture_failure(
+                codex_home.path(),
+                Some(workspace.path()),
+                diagnostic_started.elapsed(),
+            );
+        },
+    };
     let ready_marker = workspace.path().join("descendant-started");
     let release_marker = workspace.path().join("release-descendant");
     let survival_marker = workspace.path().join("descendant-survived");
@@ -874,7 +1027,7 @@ async fn assert_elevated_tty_descendant_lifecycle(
     let parent_command =
         start_powershell_child(pwsh, workspace.path(), &child_command, &parent_tail);
     let permission_profile = PermissionProfile::workspace_write();
-    let spawned = spawn_windows_sandbox_session_elevated_for_permission_profile(
+    let mut spawned = spawn_windows_sandbox_session_elevated_for_permission_profile(
         &permission_profile,
         workspace_roots_for(workspace.path()).as_slice(),
         codex_home.path(),
@@ -902,7 +1055,9 @@ async fn assert_elevated_tty_descendant_lifecycle(
     .expect("spawn elevated sandbox ConPTY lifecycle test");
     assert!(
         wait_for_path(&ready_marker, Duration::from_secs(10)),
-        "{lifecycle:?} descendant did not start"
+        "{lifecycle:?} descendant did not start; pending stdout={:?}; pending stderr={:?}",
+        available_failure_output(&mut spawned.stdout_rx),
+        spawned.stderr_rx.as_mut().map(available_failure_output)
     );
     let descendant_pid = fs::read_to_string(&ready_marker)
         .expect("read descendant pid")
@@ -962,6 +1117,16 @@ fn legacy_tty_powershell_emits_output_and_accepts_input() {
     runtime.block_on(async move {
         let cwd = sandbox_cwd();
         let codex_home = sandbox_home("legacy-tty-pwsh");
+        let diagnostic_started = Instant::now();
+        let _failure_diagnostics = FailureOnlyDiagnostics {
+            emit: || {
+                print_fixture_failure(
+                    codex_home.path(),
+                    /*workspace*/ None,
+                    diagnostic_started.elapsed(),
+                );
+            },
+        };
         println!("tty pwsh codex_home={}", codex_home.path().display());
         let permission_profile = PermissionProfile::read_only();
         let spawned = spawn_windows_sandbox_session_legacy(
