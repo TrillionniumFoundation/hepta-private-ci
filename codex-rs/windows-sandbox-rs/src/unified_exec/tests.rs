@@ -93,6 +93,18 @@ fn pwsh_path() -> Option<PathBuf> {
     path.is_file().then_some(path)
 }
 
+fn powershell_test_environment() -> HashMap<String, String> {
+    ["SystemRoot", "WINDIR"]
+        .into_iter()
+        .map(|name| {
+            (
+                name.to_string(),
+                std::env::var(name).expect("Windows test host loader environment"),
+            )
+        })
+        .collect()
+}
+
 fn sandbox_cwd() -> PathBuf {
     if let Ok(workspace_root) = std::env::var("INSTA_WORKSPACE_ROOT") {
         return PathBuf::from(workspace_root);
@@ -533,7 +545,7 @@ fn legacy_non_tty_powershell_interrupt_terminates_process() {
                 "Write-Output LEGACY-NONTTY-DIRECT; [System.Threading.ManualResetEvent]::new($false).WaitOne()".to_string(),
             ],
             cwd.as_path(),
-            HashMap::new(),
+            powershell_test_environment(),
             /*timeout_ms*/ None,
             &[],
             &[],
@@ -784,7 +796,7 @@ fn elevated_capture_emits_output_and_preserves_descendant_after_normal_exit() {
                 parent_command,
             ],
             cwd: workspace.path(),
-            env_map: HashMap::new(),
+            env_map: powershell_test_environment(),
             timeout_ms: Some(10_000),
             cancellation: None,
             use_private_desktop: true,
@@ -929,7 +941,7 @@ fn elevated_capture_cancellation_terminates_descendants_without_timeout() {
                 parent_command,
             ],
             cwd: workspace.path(),
-            env_map: HashMap::new(),
+            env_map: powershell_test_environment(),
             timeout_ms: Some(30_000),
             cancellation: Some(cancellation),
             use_private_desktop: true,
@@ -1038,7 +1050,7 @@ async fn assert_elevated_tty_descendant_lifecycle(
             parent_command,
         ],
         workspace.path(),
-        HashMap::new(),
+        powershell_test_environment(),
         /*proxy_enforced*/ false,
         /*network_proxy_restricting_sid*/ None,
         Some(30_000),
@@ -1142,7 +1154,7 @@ fn legacy_tty_powershell_emits_output_and_accepts_input() {
                 "$PID; Write-Output ready".to_string(),
             ],
             cwd.as_path(),
-            HashMap::new(),
+            powershell_test_environment(),
             Some(10_000),
             &[],
             &[],
