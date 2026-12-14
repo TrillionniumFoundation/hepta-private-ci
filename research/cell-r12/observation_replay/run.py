@@ -16,7 +16,8 @@ from checks import qualify
 
 
 def main():
-    assert __debug__, "Do not use -O for this verifier"
+    if not __debug__:
+        raise SystemExit("Do not use -O for this verifier")
     parser = argparse.ArgumentParser()
     parser.add_argument("--sanity", action="store_true")
     parser.add_argument("--out", default="observation-results")
@@ -33,7 +34,7 @@ def main():
     result = dict(schema="hepta.observation-visible.v1", sanity=args.sanity, sources=sources,
                   streams=count, points_per_stream=size, modes={}, comparisons={})
     measurements = dict(python=platform.python_version(), machine=platform.machine(),
-        system=platform.system(), sqlite=sqlite3.sqlite_version(),
+        system=platform.system(), sqlite=sqlite3.sqlite_version,
         linker=subprocess.check_output(["ld", "--version"], text=True).splitlines()[0], runs=[])
     trajectories = {}
     with tempfile.TemporaryDirectory() as temporary:

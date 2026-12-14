@@ -1,0 +1,64 @@
+{
+  "python": "3.12.16",
+  "machine": "x86_64",
+  "system": "Linux",
+  "sqlite": "3.53.1",
+  "linker": "GNU ld (GNU Binutils for Debian) 2.44",
+  "runs": [
+    {
+      "mode": "observation_now",
+      "backend": "native",
+      "cpu_seconds": 0.008225672999999989,
+      "wall_seconds": 0.008229351000409224,
+      "operation_calls": 832,
+      "includes_log_write": true
+    },
+    {
+      "mode": "observation_now",
+      "backend": "scalar",
+      "cpu_seconds": 0.00728437500000001,
+      "wall_seconds": 0.007286549000127707,
+      "operation_calls": 832,
+      "includes_log_write": false
+    },
+    {
+      "mode": "both_delayed",
+      "backend": "native",
+      "cpu_seconds": 0.007203446000000002,
+      "wall_seconds": 0.007204554000054486,
+      "operation_calls": 832,
+      "includes_log_write": true
+    },
+    {
+      "mode": "both_delayed",
+      "backend": "scalar",
+      "cpu_seconds": 0.0055161080000000196,
+      "wall_seconds": 0.005518066000149702,
+      "operation_calls": 832,
+      "includes_log_write": false
+    },
+    {
+      "mode": "mixed",
+      "backend": "native",
+      "cpu_seconds": 0.006371881000000079,
+      "wall_seconds": 0.006373086999701627,
+      "operation_calls": 664,
+      "includes_log_write": true
+    },
+    {
+      "mode": "mixed",
+      "backend": "scalar",
+      "cpu_seconds": 0.006557509999999933,
+      "wall_seconds": 0.006559567999829596,
+      "operation_calls": 664,
+      "includes_log_write": false
+    }
+  ],
+  "total_cpu_seconds": 0.527894164,
+  "total_wall_seconds": 0.6141396779994466,
+  "trace_bytes": {
+    "observation_now.jsonl.gz": 1469,
+    "mixed.jsonl.gz": 985,
+    "both_delayed.jsonl.gz": 1001
+  }
+}

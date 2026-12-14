@@ -1,0 +1,40 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_cell_credit_add
+exports(credit_add)
+fn credit_add(old:i64,vote:i64,label:i64) -> (i64) effects() entry(entry)
+block entry(old:i64,vote:i64,label:i64)
+  u0:i64 = const() {"value":0}
+  u1:bool = compare.ge(old,u0)
+  u2:i64 = const() {"value":4096}
+  u3:bool = compare.le(old,u2)
+  u4:bool = bool.and(u1,u3)
+  u5:i64 = const() {"value":0}
+  u6:bool = compare.ge(vote,u5)
+  u7:i64 = const() {"value":1}
+  u8:bool = compare.le(vote,u7)
+  u9:bool = bool.and(u6,u8)
+  u10:i64 = const() {"value":0}
+  u11:bool = compare.ge(label,u10)
+  u12:i64 = const() {"value":1}
+  u13:bool = compare.le(label,u12)
+  u14:bool = bool.and(u11,u13)
+  u15:bool = bool.and(u4,u9)
+  u16:bool = bool.and(u15,u14)
+  u17:i64 = const() {"value":0}
+  u18:i64 = select(u16,old,u17)
+  u19:i64 = const() {"value":0}
+  u20:i64 = select(u16,vote,u19)
+  u21:i64 = const() {"value":0}
+  u22:i64 = select(u16,label,u21)
+  u23:bool = compare.eq(u20,u22)
+  u24:i64 = const() {"value":1}
+  u25:i64 = const() {"value":0}
+  u26:i64 = select(u23,u24,u25)
+  u27:i64 = int.add.wrap(u18,u26)
+  u28:i64 = const() {"value":4096}
+  u29:bool = compare.le(u27,u28)
+  u30:i64 = const() {"value":-1}
+  u31:i64 = select(u29,u27,u30)
+  u32:i64 = const() {"value":-1}
+  u33:i64 = select(u16,u31,u32)
+  ret(u33)
+end

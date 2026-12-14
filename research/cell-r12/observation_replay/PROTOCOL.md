@@ -13,7 +13,8 @@ current target value cannot be an input to its own prediction. The deterministic
 generator combines an 8/16/24-step direction cycle, changing drift, and hashed
 integer noise. This is a correctness fixture, not independent real-world data.
 
-Three schedules are fixed by series/index hashes, never by values or labels:
+Three schedules are fixed by series/index hashes, never by values or labels.
+All delays below are relative to the first deliverable clock i+1, not clock i:
 
 1. observation_now: observation i at i+1; credit nominally at i+13.
 2. both_delayed: observation i at i+13; credit nominally at i+13.
