@@ -25,6 +25,8 @@
 
 [不应期分析](REFRACTORY_SCOPE_ZH.md)给出幅度约束下无统一绝对不应期的显式反例，并提供再武装事件定义。[返回映射准备](CAUSAL_RETURN_PREPARATION_ZH.md)记录点态计算以及尚未完成的邻域包含问题；它没有被写成稳定周期存在性证明。
 
+[返回映射后验界](CAUSAL_RETURN_POSTERIORI_ZH.md)进一步给出精确有理全域常数与具体残差/轨迹缺陷预算；[独立审阅](learning/RETURN_POSTERIORI_REVIEW_ZH.md)保留了公共返回分支与区间流尚未验证的范围。
+
 ![四态场的有限轨迹与双脉冲实验](figures/causal_spiking_evidence.png)
 
 ## 审计与文献
