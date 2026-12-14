@@ -202,7 +202,7 @@ async fn native_worker_live_capture_reaches_separate_dev_owner_and_cold_memory()
                     revision: 1,
                     revoked_grant_ids: BTreeSet::new(),
                 },
-                /*nonce*/ 1,
+                /*grant_sequence*/ 1,
                 /*denial_reason*/ None,
             )
             .await

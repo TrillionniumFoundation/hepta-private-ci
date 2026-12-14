@@ -1161,10 +1161,7 @@ mod tests {
             device_digest: "2".repeat(64),
             maximum_tokens: 128,
         };
-        // 1024 resident + one 16-byte input + 64 output + 2*(1528-32) = 4096.
-        // A larger report breaches the cohort grant even with the shared input.
-        // Less than 32 bytes cannot represent one row's outputs.
-        for (transient, permitted) in [(1528_u64, true), (1529_u64, false), (31, false)] {
+        let load_worker = |transient, maximum_memory_bytes| {
             let grant = super::super::ResourceGrant {
                 grant_id: "grant.shared".into(),
                 authority_epoch: 2,
@@ -1173,7 +1170,7 @@ mod tests {
                 revoked: false,
                 maximum_models: 1,
                 maximum_active_requests: 4,
-                maximum_memory_bytes: 4096,
+                maximum_memory_bytes,
                 semantic_digest: "1".repeat(64),
             };
             let mut worker = InferenceWorker::new(
@@ -1194,6 +1191,51 @@ mod tests {
                     identity.normalizer_digest,
                 )
                 .expect("load");
+            worker
+        };
+
+        // A tight grant fits one shared input but not two equal-content
+        // allocations. The latter must fail before invoking the driver.
+        let mut distinct = requests.clone();
+        let snapshot = Arc::make_mut(&mut distinct[1].snapshot);
+        snapshot.features_q24 = Arc::from(snapshot.features_q24.as_ref());
+        assert!(!Arc::ptr_eq(
+            &distinct[0].snapshot.features_q24,
+            &distinct[1].snapshot.features_q24
+        ));
+        let mut tight_worker = load_worker(
+            /*transient*/ 32,
+            /*maximum_memory_bytes*/ 1024 + 16 + 64,
+        );
+        assert_eq!(
+            tight_worker.run_shared_neuron_features_batch_v2(
+                /*now_ms*/ 100,
+                "model.shared",
+                distinct
+            ),
+            Err(Error::ModelCapacity)
+        );
+        assert_eq!(tight_worker.driver.calls, 0);
+        assert!(tight_worker.active_requests.is_empty());
+        assert!(!tight_worker.poisoned);
+        assert_eq!(
+            tight_worker
+                .run_shared_neuron_features_batch_v2(
+                    /*now_ms*/ 100,
+                    "model.shared",
+                    requests.clone()
+                )
+                .expect("one physical Arc fits the tight grant")
+                .len(),
+            2
+        );
+        assert_eq!(tight_worker.driver.calls, 1);
+
+        // 1024 resident + one 16-byte input + 64 output + 2*(1528-32) = 4096.
+        // A larger report breaches the cohort grant even with the shared input.
+        // Less than 32 bytes cannot represent one row's outputs.
+        for (transient, permitted) in [(1528_u64, true), (1529_u64, false), (31, false)] {
+            let mut worker = load_worker(transient, /*maximum_memory_bytes*/ 4096);
             let result = worker.run_shared_neuron_features_batch_v2(
                 /*now_ms*/ 100,
                 "model.shared",

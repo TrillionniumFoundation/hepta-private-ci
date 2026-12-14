@@ -89,7 +89,7 @@ async fn linux_connected_peer_is_bound_before_and_after_grant_exchange() -> Resu
                 revision: 1,
                 revoked_grant_ids: BTreeSet::new(),
             },
-            /*nonce*/ 11,
+            /*grant_sequence*/ 11,
             /*denial_reason*/ None,
         )
         .await
