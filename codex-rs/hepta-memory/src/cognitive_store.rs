@@ -47,6 +47,10 @@ use crate::cognitive_model::SourceRevisionId;
 use crate::cognitive_path::canonical_path_without_redirection;
 use crate::framing::frame_part;
 
+#[path = "cognitive_store_sync.rs"]
+mod sync;
+use sync::sync_cognitive_directory;
+
 #[path = "cognitive_store_recovery.rs"]
 mod recovery;
 pub use recovery::CognitiveRecoveryAnchor;
@@ -201,6 +205,16 @@ const REQUIRED_SCHEMA_OBJECTS: &[(&str, &str)] = &[
     ("cognitive_operation_dispatch_claims_no_delete", "trigger"),
     ("cognitive_operation_dispatch_claims_active_lookup", "index"),
     ("cognitive_operation_dispatch_claims_expiry_lookup", "index"),
+    ("cognitive_operation_pre_boundary_rejections", "table"),
+    (
+        "cognitive_operation_pre_boundary_rejections_no_update",
+        "trigger",
+    ),
+    (
+        "cognitive_operation_pre_boundary_rejections_no_delete",
+        "trigger",
+    ),
+    ("cognitive_local_outbox_hos2_delivery", "index"),
     ("cognitive_operation_destination_terminal", "table"),
     (
         "cognitive_operation_destination_terminal_no_update",
@@ -216,7 +230,7 @@ const REQUIRED_SCHEMA_OBJECTS: &[(&str, &str)] = &[
     ),
 ];
 const REQUIRED_SCHEMA_ORACLE_SHA256: &str =
-    "52b2a019104711e17dc1604f72289565f04b1545c8dbea27c1b2a3c73befe320";
+    "5ee864095c4cfbdece7326d739d7b40d18d5bb680887763d432c5d6e745a7e72";
 
 #[derive(Debug, thiserror::Error)]
 pub enum CognitiveStoreError {
@@ -368,13 +382,17 @@ impl CognitiveStore {
         })
     }
 
-    /// Close the shared connection pool before releasing this handle's store fence.
+    /// On completion, close the shared SQLite pool before releasing this
+    /// handle's store fence.
     ///
-    /// Dropping a pool does not await its SQLite connection workers. A host
-    /// handing the database to exact-cut recovery must await this method and
-    /// drop its other handles before opening the recovered generation.
+    /// Await this to completion before starting recovery. Cancelling this
+    /// future or dropping a store does not provide a shutdown barrier for
+    /// SQLx's connection-return tasks or SQLite's final WAL/SHM cleanup. The
+    /// pool is shared by all clones; other store handles must also be dropped
+    /// before recovery can obtain the exclusive fence.
     pub async fn close(self) {
         self.pool.close().await;
+        drop(self);
     }
 
     pub fn path(&self) -> &Path {
@@ -1677,23 +1695,40 @@ pub(crate) fn publish_active_database(
             .mode(0o600)
             .custom_flags(libc::O_CLOEXEC | libc::O_NOFOLLOW)
             .open(&temporary)
-            .map_err(unavailable)?
+            .map_err(|error| {
+                unavailable(format!(
+                    "open cognitive active pointer temporary file: {error}"
+                ))
+            })?
     };
     #[cfg(not(unix))]
     let mut file = OpenOptions::new()
         .write(true)
         .create_new(true)
         .open(&temporary)
-        .map_err(unavailable)?;
+        .map_err(|error| {
+            unavailable(format!(
+                "open cognitive active pointer temporary file: {error}"
+            ))
+        })?;
 
     let result = (|| {
-        file.write_all(file_name.as_bytes()).map_err(unavailable)?;
-        file.write_all(b"\n").map_err(unavailable)?;
-        file.sync_all().map_err(unavailable)?;
-        fs::rename(&temporary, &pointer).map_err(unavailable)?;
-        File::open(root)
-            .and_then(|directory| directory.sync_all())
-            .map_err(unavailable)?;
+        file.write_all(file_name.as_bytes()).map_err(|error| {
+            unavailable(format!("write cognitive active pointer payload: {error}"))
+        })?;
+        file.write_all(b"\n").map_err(|error| {
+            unavailable(format!(
+                "write cognitive active pointer terminator: {error}"
+            ))
+        })?;
+        file.sync_all().map_err(|error| {
+            unavailable(format!(
+                "sync cognitive active pointer temporary file: {error}"
+            ))
+        })?;
+        fs::rename(&temporary, &pointer)
+            .map_err(|error| unavailable(format!("rename cognitive active pointer: {error}")))?;
+        sync_cognitive_directory(root)?;
         Ok(())
     })();
     if result.is_err() {

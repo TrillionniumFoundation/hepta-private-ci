@@ -1,6 +1,20 @@
 use super::*;
 use pretty_assertions::assert_eq;
 
+fn private_directory() -> std::io::Result<tempfile::TempDir> {
+    #[cfg(unix)]
+    let directory = {
+        use std::os::unix::fs::PermissionsExt as _;
+
+        tempfile::Builder::new()
+            .permissions(std::fs::Permissions::from_mode(/*mode*/ 0o700))
+            .tempdir()
+    };
+    #[cfg(not(unix))]
+    let directory = tempfile::tempdir();
+    directory
+}
+
 #[test]
 fn local_harness_persists_restart_and_no_resurrection() {
     let mut harness = CellSplitTargetHostHarnessV1::new(
@@ -25,7 +39,7 @@ fn local_harness_persists_restart_and_no_resurrection() {
     harness.retain().expect("retain");
     harness.retire().expect("retire");
 
-    let directory = tempfile::tempdir().expect("private directory");
+    let directory = private_directory().expect("private directory");
     let path = tempfile::NamedTempFile::new_in(directory.path()).expect("tempfile");
     harness.persist(path.path()).expect("persist");
     let reopened = CellSplitTargetHostHarnessV1::reopen(path.path()).expect("reopen");
@@ -131,7 +145,7 @@ fn reopening_fixture_rejects_forged_production_claims() {
         /* resource_budget_units */ 10,
     )
     .expect("harness");
-    let directory = tempfile::tempdir().expect("private directory");
+    let directory = private_directory().expect("private directory");
     let path = tempfile::NamedTempFile::new_in(directory.path()).expect("tempfile");
     harness.persist(path.path()).expect("persist");
     let mut value: serde_json::Value =

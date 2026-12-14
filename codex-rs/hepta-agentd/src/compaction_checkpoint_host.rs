@@ -343,7 +343,7 @@ fn latency_summary(mut values: Vec<Duration>) -> CompactEngineLatencySummaryV1 {
     values.sort_unstable();
     let [p50_micros, p95_micros, p99_micros, maximum_micros] =
         [50, 95, 99, 100].map(|percentile| {
-            let rank = (values.len() * percentile).div_ceil(100);
+            let rank = (values.len() * percentile).div_ceil(/*rhs*/ 100);
             u64::try_from(values[rank - 1].as_micros()).unwrap_or(u64::MAX)
         });
     CompactEngineLatencySummaryV1 {

@@ -1,5 +1,7 @@
 use super::*;
 
+use pretty_assertions::assert_eq;
+
 #[test]
 fn rolling_timing_window_retains_only_recent_completed_operations() {
     let mut window = TimingWindow(VecDeque::new());
@@ -13,7 +15,7 @@ fn rolling_timing_window_retains_only_recent_completed_operations() {
         window.record(TimingSample {
             queue_wait: Duration::from_micros(index),
             end_to_end: Duration::from_micros(index * 2),
-            succeeded: index.is_multiple_of(2),
+            succeeded: index.is_multiple_of(/*rhs*/ 2),
         });
     }
     let summary = summarize_timings(window.0);

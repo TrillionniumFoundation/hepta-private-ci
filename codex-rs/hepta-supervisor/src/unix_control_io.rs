@@ -349,11 +349,27 @@ fn exchange_frame_with_mode(
 ) -> io::Result<Vec<u8>> {
     #[cfg(any(target_os = "linux", target_os = "macos"))]
     {
-        platform::exchange_frame(path, expected_pid, reference, request, maximum, budget, mode)
+        platform::exchange_frame(
+            path,
+            expected_pid,
+            reference,
+            request,
+            maximum,
+            budget,
+            mode,
+        )
     }
     #[cfg(not(any(target_os = "linux", target_os = "macos")))]
     {
-        let _ = (path, expected_pid, reference, request, maximum, budget, mode);
+        let _ = (
+            path,
+            expected_pid,
+            reference,
+            request,
+            maximum,
+            budget,
+            mode,
+        );
         Err(io::Error::new(
             io::ErrorKind::Unsupported,
             "bounded control transport is unsupported",
