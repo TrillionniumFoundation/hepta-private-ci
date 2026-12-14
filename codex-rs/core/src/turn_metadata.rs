@@ -366,28 +366,36 @@ impl TurnMetadataState {
     }
 
     fn responses_metadata_template(&self) -> CodexResponsesMetadata {
-        let mut metadata = self.mcp_metadata_template();
-        metadata.extra.extend(
-            self.responses_api_metadata
-                .read()
-                .unwrap_or_else(std::sync::PoisonError::into_inner)
-                .clone(),
-        );
+        // Use one product configuration snapshot for filtering and merging.
+        // Connection and recovery identity still bind the complete merged map.
+        let configured_extra = self
+            .responses_api_metadata
+            .read()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .clone();
+        let mut metadata = self.metadata_template(&configured_extra);
+        metadata.extra.extend(configured_extra);
         metadata
     }
 
     fn mcp_metadata_template(&self) -> CodexResponsesMetadata {
+        let configured_extra = self
+            .responses_api_metadata
+            .read()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        self.metadata_template(&configured_extra)
+    }
+
+    fn metadata_template(
+        &self,
+        configured_extra: &BTreeMap<String, String>,
+    ) -> CodexResponsesMetadata {
         let mut extra = self
             .responsesapi_client_metadata
             .read()
             .unwrap_or_else(std::sync::PoisonError::into_inner)
             .clone();
-        for key in self
-            .responses_api_metadata
-            .read()
-            .unwrap_or_else(std::sync::PoisonError::into_inner)
-            .keys()
-        {
+        for key in configured_extra.keys() {
             extra.remove(key);
         }
         CodexResponsesMetadata {

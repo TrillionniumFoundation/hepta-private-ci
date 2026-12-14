@@ -191,18 +191,11 @@ async fn valid_width_but_semantically_corrupt_receipts_fail_after_reopen() -> Te
         .await
         .expect("inject width-valid owner row");
         raw.close().await;
-        let store = DestinationDedupeStore::open_standalone(&path)
-            .await
-            .expect("structural reopen");
+        // Reopening validates every receipt before exposing an owner handle.
         assert!(matches!(
-            store.observe(&original).await,
+            DestinationDedupeStore::open_standalone(&path).await,
             Err(DurableOperationError::Corrupt(_))
         ));
-        assert!(matches!(
-            store.begin_apply(&original).await,
-            Err(DurableOperationError::Corrupt(_))
-        ));
-        store.close().await;
     }
     Ok(())
 }
