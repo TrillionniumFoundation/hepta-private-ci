@@ -165,7 +165,10 @@ async fn route_aware_pool_sanitizes_redirected_failure_logs() {
         disabled_target_url.as_str(),
         "error=",
     ] {
-        assert!(!logs.contains(secret), "logs exposed {secret}:\n{logs}");
+        assert!(
+            !logs.contains(secret),
+            "sensitive fixture data appeared in captured logs"
+        );
     }
 }
 
