@@ -1,0 +1,502 @@
+{
+  "adoption": {
+    "adoptions": {
+      "mem": {
+        "budget": {
+          "max_elapsed_ms": 60000,
+          "max_input_bytes": 65536,
+          "max_output_bytes": 65536,
+          "max_state_bytes": 65536,
+          "max_work_units": 1000000
+        },
+        "digest": "4fade2e2ab7ce37abb7dffad1d0c2573022d7673887a72a4be89c18813bcf5b7",
+        "epoch": 1,
+        "identity": {
+          "bundle_digest": "c9fbfb23f8d7302d149e85688ade5f4c10e1d62c5ca52a41d1ec6707acc9adad",
+          "configuration_digest": null,
+          "effectful": false,
+          "implementation": "shared-semantic-v1"
+        },
+        "partition": {
+          "agent_id": "agent:closure",
+          "cell_id": "mem",
+          "principal_id": "principal:closure",
+          "run_id": "train:0"
+        },
+        "population": {
+          "cell_id": "mem",
+          "lineage": "MEM",
+          "logical_epoch": 1,
+          "plan_digest": "b4bf1158c144661ec3a93194997ded7d0911315a6dad83a6c1a5ce44bc16f622",
+          "trainable": "heads"
+        },
+        "remaining_work_units": 99999808,
+        "retrieval_view": null,
+        "sequence": 9,
+        "state": {
+          "bundle_digest": "c9fbfb23f8d7302d149e85688ade5f4c10e1d62c5ca52a41d1ec6707acc9adad",
+          "cell_id": "mem",
+          "observations": 0,
+          "partition": null,
+          "steps": 0
+        }
+      },
+      "pred": {
+        "budget": {
+          "max_elapsed_ms": 60000,
+          "max_input_bytes": 65536,
+          "max_output_bytes": 65536,
+          "max_state_bytes": 65536,
+          "max_work_units": 1000000
+        },
+        "digest": "ef034cf2085e572551b60b405aac41fcc605ed77bb26eeefcbe336689a86dff1",
+        "epoch": 1,
+        "identity": {
+          "bundle_digest": "5c746b08c27b0c47028a936e26193d4b4687cf00d71061cc686ad35f28dcf610",
+          "configuration_digest": null,
+          "effectful": false,
+          "implementation": "hepta.temporal.v1"
+        },
+        "partition": {
+          "agent_id": "agent:closure",
+          "cell_id": "pred",
+          "principal_id": "principal:closure",
+          "run_id": "train:0"
+        },
+        "population": {
+          "cell_id": "pred",
+          "lineage": "PRED",
+          "logical_epoch": 1,
+          "plan_digest": "b4bf1158c144661ec3a93194997ded7d0911315a6dad83a6c1a5ce44bc16f622",
+          "trainable": "kernel_and_heads"
+        },
+        "remaining_work_units": 99999764,
+        "retrieval_view": null,
+        "sequence": 3,
+        "state": {
+          "cell_id": "pred",
+          "config_sha256": "571e35e763285e4fcdb573d2bdcc952319615f435eb7bb6bfea375a9622a36f4",
+          "cursor": 0,
+          "episode_id": "train:0",
+          "hidden": {
+            "fast": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "schema": "hepta.cell.temporal-state.v1",
+          "weights_sha256": "a21158a836a417a38e876238616421c460022b2cf5e87fdc4a5ffe322882457b"
+        }
+      }
+    },
+    "explicit_negative_control_rollbacks": 2,
+    "learn_attempts": {
+      "mem": [
+        {
+          "elapsed_ns": 7722521,
+          "outcome": "ConnectionError",
+          "phase": "invocation",
+          "readback_elapsed_ns": null,
+          "work_units": null
+        },
+        {
+          "elapsed_ns": 7722521,
+          "outcome": "observed",
+          "phase": "readback",
+          "readback_elapsed_ns": 502469,
+          "work_units": 392
+        },
+        {
+          "elapsed_ns": 7722521,
+          "outcome": "committed",
+          "phase": "settled",
+          "readback_elapsed_ns": null,
+          "work_units": 392
+        }
+      ],
+      "pred": [
+        {
+          "elapsed_ns": 54567248,
+          "outcome": "committed",
+          "phase": "settled",
+          "readback_elapsed_ns": null,
+          "work_units": 7568
+        }
+      ]
+    },
+    "negative_controls": {
+      "mem:consumed_observations_after_rollback": "not enough unused committed observations for an update",
+      "mem:stale_run": "another run has already changed the logical-cell version",
+      "mem:unbound_qualification": true,
+      "pred:stale_run": "another run has already changed the logical-cell version",
+      "pred:unbound_qualification": true
+    }
+  },
+  "attempt_cost_rule": "count original invocation elapsed once from settled receipt, then add readback_elapsed_ns; attempt rows repeat original cost",
+  "child_cpu_s": 0.53,
+  "elapsed_wall_s": 0.8125784889998613,
+  "evaluation": {
+    "mem": {
+      "accepted": true,
+      "candidate_identity": "def41f647e3bcf6a06b7a8b652e550cdf84e1be892d53c1a6e736fa52e4d1402",
+      "candidate_nll": 0.1640689840064376,
+      "evaluation_profile": "8463ac7c6fddc919ce787cf25b53964dad0aa068b6daca4697f6c6be53152346",
+      "evaluation_rows_sha256": "8ea09fde45e61024f2cccecc08bc78fd6a8812816d391275e11fbb1e0a7885de",
+      "evaluator_pid": 5,
+      "parent_nll": 0.6931471805599453,
+      "scope": "separate computation under same trusted host; not independent credentials or native authorization",
+      "source_identity": "268c35969bfd46503c87ff8ad576391d9eb9909b335f579af98c75e25c362b7d"
+    },
+    "pred": {
+      "accepted": true,
+      "candidate_identity": "61402730d7d4ff23942e431eadd13c0e9cb14eb6044a6fb77e570ecd71c6f7c3",
+      "candidate_nll": 0.00027536574765332284,
+      "evaluation_profile": "8463ac7c6fddc919ce787cf25b53964dad0aa068b6daca4697f6c6be53152346",
+      "evaluation_rows_sha256": "8ea09fde45e61024f2cccecc08bc78fd6a8812816d391275e11fbb1e0a7885de",
+      "evaluator_pid": 5,
+      "parent_nll": 0.7633060857223191,
+      "scope": "separate computation under same trusted host; not independent credentials or native authorization",
+      "source_identity": "41745da554236ea61286eb5155e1666be20d1f3a1a5011c0514a9596b7bf6032"
+    }
+  },
+  "fresh_use_scope": "new cue and run of the same frozen numeric task; not a new task family",
+  "limitations": [
+    "trusted Python host and SQLite research owner",
+    "same-principal evaluator process is not cryptographic role isolation",
+    "synthetic numeric task, not seven learned competencies",
+    "no native daemon activation, physical CellSplit, or RSI",
+    "individual qualification and sequential adoption do not prove joint NDU benefit or provide atomic group adoption",
+    "fresh same-task cue is not new-task-family generalization",
+    "work units are not complete physical costs",
+    "post-commit ACK exception is not arbitrary process-kill recovery"
+  ],
+  "max_plastic_cells": 2,
+  "parent_cpu_s": 0.27171310400000004,
+  "parent_pid": 2,
+  "plastic_cells": [
+    "mem",
+    "pred"
+  ],
+  "population_digest": "b4bf1158c144661ec3a93194997ded7d0911315a6dad83a6c1a5ce44bc16f622",
+  "protocol": {
+    "evaluation_cues": [
+      -0.9,
+      -0.6,
+      -0.3,
+      0.3,
+      0.6,
+      0.9
+    ],
+    "fresh_cue": 0.8,
+    "mem_lr": 0.2,
+    "mem_steps": 64,
+    "native_authority": false,
+    "pred_clip": 5.0,
+    "pred_lr": 0.03,
+    "pred_updates": 64,
+    "qualification": "finite held-out cue NLL strictly below parent; no task-general efficacy claim",
+    "rsi_claim": false,
+    "schema": "hepta.population-owner-closure.v1",
+    "teacher": "class 1 iff the first observed cue is positive; host-defined numeric task",
+    "training_cues": [
+      -1.0,
+      -0.75,
+      -0.5,
+      -0.25,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ]
+  },
+  "resume": {
+    "consumed_original_observations": 24,
+    "current": {
+      "mem": {
+        "bundle": {
+          "artifact_id": "artifact:mem:candidate",
+          "components": {
+            "base": "fffa050ca9526005a698e451d83f21e2c79a2a1afc231cb679fdf8d568252fef",
+            "calibration": "cead64b2614d9553ce7219d6f6ee8410dba6ff1d302a6d507ca3b18f8f38967d",
+            "cell_adapter": null,
+            "composition": "548edbb57f02f89020a24dbc66be1c0bb112f6675918c30ddfb6afd286b6cc7b",
+            "encoder": "0ec85722f26eac978e1a358b803c88d04173601546e4b0a19a4c0b62ae8b0d0b",
+            "heads": "4142ce5cc242617593b83d5de6ce90a15ba6ff982263cbc2c1d5ea00b8d40afa",
+            "normalizer": "aa020c8d24daac1135ca7acc57c09f6df405de2130c628422b2f08c84dd8601d",
+            "numeric_profile": "9507593ac922cbc5dfa069df0724b3288c93bf0ce58455726d999bff1114fec4",
+            "organ_adapter": null,
+            "output_schema": "c0c248e2a7ea8f0081a960ca2b06d0a8d9427f57106acbb813053ef00cfc59de",
+            "state_schema": "2f15dcefcb1d2979c1a19106341540b9ad143640e1258ce59b1931da07d276d4",
+            "state_semantics": "1e9083fe841d8c6b704c3123736b1b1f63d4d6d12216b73294a7d63992850cdf",
+            "tokenizer": "afaeb45985a0459a3f89364ca5833cf137ee93c81f7b540020b7fe8c701c12ee"
+          },
+          "generation": 2,
+          "rollback_predecessor": "13b371855297d8cd57186dd51d9c9de2c3b3be7d1b10ef6212fad25906d30600",
+          "training_lineage": {
+            "dataset": "ea46e75e69e7c95bcbe82401d7b7f3c5d93b54ae3241a2cb6ee526c6e0ae0b97",
+            "evaluation_profile": "8463ac7c6fddc919ce787cf25b53964dad0aa068b6daca4697f6c6be53152346",
+            "source_bundle": "13b371855297d8cd57186dd51d9c9de2c3b3be7d1b10ef6212fad25906d30600",
+            "update_rule": "85a1ddc9ba44dc41d2bf1b40f3aef8c1c497d74be714b1be71fd6b4ae4676c18"
+          }
+        },
+        "epoch": 3
+      },
+      "pred": {
+        "bundle": {
+          "artifact_id": "artifact:pred:candidate",
+          "components": {
+            "base": "222ccfd402d268f071a05d1fdf22b8982ec13db718a7f925486b487c3304d55d",
+            "calibration": "731df49bcdae6cb5d283aaba35332e865eb4664c869ec718c0dcd806d61b617b",
+            "cell_adapter": null,
+            "composition": "571e35e763285e4fcdb573d2bdcc952319615f435eb7bb6bfea375a9622a36f4",
+            "encoder": "2299aa7339ef009ad943e069449dab539e1079a3952375d86893117a0a8bc483",
+            "heads": "0e8ace7fa2776c7df31380ea088573de3d655c3d02eb71176f82c324857763ed",
+            "normalizer": "fa856baba2ae7b3aa2637a0a246af3644b90a39e8518bbeaa504ff6e22ba715d",
+            "numeric_profile": "0291eff2aa2054ae3efb100b0e4446e4c4fb01b65ce8291a17f342cba385696e",
+            "organ_adapter": null,
+            "output_schema": "b583d43db5df01ec522d9b5bc3b9b852b94a63dbd1e6978dd6a666a90ffd6cd9",
+            "state_schema": "a9d56b7dd9dbab3ea72d9db5760a052e502006fe1c1cb17a3a1ef0356dc25a0b",
+            "state_semantics": "f2442b1778b80cdac2e9d9bdd003383ebf2d6bff3d38e2691eb2ca0d4c28ab2f",
+            "tokenizer": "6d580c490fc25dad42ac7806e5775c93045aab72503f65e270661d40b27b9498"
+          },
+          "generation": 2,
+          "rollback_predecessor": "98e41d5f09ef275493819e07e50762c2f302f2edc4176a4bd3eb21212dbf3107",
+          "training_lineage": {
+            "dataset": "477b5909f20b2542ce5447f6c942c1e1c1897297456af677a1e664be1464f558",
+            "evaluation_profile": "8463ac7c6fddc919ce787cf25b53964dad0aa068b6daca4697f6c6be53152346",
+            "source_bundle": "98e41d5f09ef275493819e07e50762c2f302f2edc4176a4bd3eb21212dbf3107",
+            "update_rule": "00666d325718038df7b91d1f33f7b1d22d3ede60b46c87096d83bea0719e6595"
+          }
+        },
+        "epoch": 1
+      }
+    },
+    "external_effects": 0,
+    "old_new_run_rejected": [
+      "mem",
+      "pred"
+    ],
+    "pid": 6,
+    "receipt_replays_without_new_tool_invocation": 3,
+    "receipts": {
+      "act": {
+        "bundle_digest": "da9c67a7e4e513a50353341c0043ed476e6838632eace1342bb3ef1e0ccf5b25",
+        "elapsed_ns": 2190372,
+        "epoch": 0,
+        "identity_digest": "5ac97bfa8035d19d4139247057a1ce84063ee70f7ace9b8f9c607f6a4d3db88c",
+        "output": {
+          "external_effects": 0,
+          "recorded_local_action": 1
+        },
+        "partition_digest": "6f2b4daf00659c07cde68c3b86283d3fb61a486851373d8018a74afce80e12cf",
+        "population": {
+          "cell_id": "act",
+          "lineage": "ACT",
+          "logical_epoch": 0,
+          "plan_digest": "b4bf1158c144661ec3a93194997ded7d0911315a6dad83a6c1a5ce44bc16f622",
+          "trainable": "frozen"
+        },
+        "request_id": "fresh",
+        "requires_recovery": false,
+        "sequence": 1,
+        "state_applied": true,
+        "state_digest": "90feebbeb6367dbf37eb3f822c01411cc3cb7aba074651a629be3aae3105de44",
+        "status": "committed",
+        "work_units": 1
+      },
+      "ctrl": {
+        "bundle_digest": "f7f262e7d2cf68cff5c022a0a1593cbac5900768efa5cada7b8077fe371be3d4",
+        "elapsed_ns": 42226,
+        "epoch": 0,
+        "identity_digest": "345ab82175ee86d34eef99ef79c0ae253b467c7ffebf982336b05a3e8d450a9a",
+        "output": {
+          "value": 11.65333528925676
+        },
+        "partition_digest": "ea17664614ad689cf18081bd30f3d2e25279c07f5d7c112d5ae14f83d6195d8e",
+        "population": {
+          "cell_id": "ctrl",
+          "lineage": "CTRL",
+          "logical_epoch": 0,
+          "plan_digest": "b4bf1158c144661ec3a93194997ded7d0911315a6dad83a6c1a5ce44bc16f622",
+          "trainable": "frozen"
+        },
+        "request_id": "fresh",
+        "requires_recovery": false,
+        "sequence": 1,
+        "state_applied": true,
+        "state_digest": "46c45f44cb61bf84f4d395226596e7bd8fef5eb20baafc2ba0efb554a0b52a98",
+        "status": "committed",
+        "work_units": 2
+      },
+      "mem": {
+        "bundle_digest": "c9fbfb23f8d7302d149e85688ade5f4c10e1d62c5ca52a41d1ec6707acc9adad",
+        "elapsed_ns": 219263,
+        "epoch": 0,
+        "identity_digest": "def41f647e3bcf6a06b7a8b652e550cdf84e1be892d53c1a6e736fa52e4d1402",
+        "output": {
+          "logits": [
+            [
+              -1.326322695095773,
+              1.326322695095773
+            ]
+          ],
+          "measurement": {
+            "binding": [
+              "fffa050ca9526005a698e451d83f21e2c79a2a1afc231cb679fdf8d568252fef",
+              "bdeaebf5db6c3b34f375cd4a192042f47b413b787181f5da69ea1b9709592bf2",
+              "0ec85722f26eac978e1a358b803c88d04173601546e4b0a19a4c0b62ae8b0d0b",
+              "afaeb45985a0459a3f89364ca5833cf137ee93c81f7b540020b7fe8c701c12ee",
+              "9507593ac922cbc5dfa069df0724b3288c93bf0ce58455726d999bff1114fec4",
+              null
+            ],
+            "feature_array_bytes": 16,
+            "gpu_memory_measured": false,
+            "host_wall_ns": 30817,
+            "items": 1,
+            "work_unit_scope": "input bytes plus local feature/head slots; excludes encoder FLOPs"
+          }
+        },
+        "partition_digest": "58c24823488a4137f2ece478aae57eb117f118823a52bdb0e88d611970756ae7",
+        "population": {
+          "cell_id": "mem",
+          "lineage": "MEM",
+          "logical_epoch": 3,
+          "plan_digest": "b4bf1158c144661ec3a93194997ded7d0911315a6dad83a6c1a5ce44bc16f622",
+          "trainable": "heads"
+        },
+        "request_id": "fresh",
+        "requires_recovery": false,
+        "sequence": 1,
+        "state_applied": true,
+        "state_digest": "0f50dd06e270a9006050ce4a8b2d51846a6546015c8b3b11250c215c8d3a623e",
+        "status": "committed",
+        "work_units": 24
+      },
+      "perc": {
+        "bundle_digest": "3fc0f3336c957ed48fbf40d013a3f9ff86240804f2acb0ba21db11c4ad65a509",
+        "elapsed_ns": 238599,
+        "epoch": 0,
+        "identity_digest": "2366d32ff341dbdef81e3c444d9bc1c9ab21125dcbb970717767b42a93885a3b",
+        "output": {
+          "logits": [
+            [
+              0.8,
+              0.0
+            ]
+          ],
+          "measurement": {
+            "binding": [
+              "fffa050ca9526005a698e451d83f21e2c79a2a1afc231cb679fdf8d568252fef",
+              "bdeaebf5db6c3b34f375cd4a192042f47b413b787181f5da69ea1b9709592bf2",
+              "0ec85722f26eac978e1a358b803c88d04173601546e4b0a19a4c0b62ae8b0d0b",
+              "afaeb45985a0459a3f89364ca5833cf137ee93c81f7b540020b7fe8c701c12ee",
+              "9507593ac922cbc5dfa069df0724b3288c93bf0ce58455726d999bff1114fec4",
+              null
+            ],
+            "feature_array_bytes": 16,
+            "gpu_memory_measured": false,
+            "host_wall_ns": 45698,
+            "items": 1,
+            "work_unit_scope": "input bytes plus local feature/head slots; excludes encoder FLOPs"
+          }
+        },
+        "partition_digest": "63a7b87536d8266722e7ea66f2a9f00eb12a235e9d9bfc04f3f238fefab4b94c",
+        "population": {
+          "cell_id": "perc",
+          "lineage": "PERC",
+          "logical_epoch": 0,
+          "plan_digest": "b4bf1158c144661ec3a93194997ded7d0911315a6dad83a6c1a5ce44bc16f622",
+          "trainable": "frozen"
+        },
+        "request_id": "fresh",
+        "requires_recovery": false,
+        "sequence": 1,
+        "state_applied": true,
+        "state_digest": "0abde51bea030b0da62b6f18d20ce3fe633dea45f6eccff9f6c7e8f28160ea86",
+        "status": "committed",
+        "work_units": 24
+      },
+      "pred": {
+        "bundle_digest": "5c746b08c27b0c47028a936e26193d4b4687cf00d71061cc686ad35f28dcf610",
+        "elapsed_ns": 187207,
+        "epoch": 0,
+        "identity_digest": "61402730d7d4ff23942e431eadd13c0e9cb14eb6044a6fb77e570ecd71c6f7c3",
+        "output": {
+          "cost": {
+            "energy_joules": null,
+            "process_cpu_seconds": 9.770399999997625e-05,
+            "wall_seconds": 9.811700010686764e-05,
+            "work_unit_kind": "parameter_count_per_single_step"
+          },
+          "cursor": 2,
+          "logits": [
+            -5.485620183178714,
+            3.515069715886499
+          ]
+        },
+        "partition_digest": "dcac0d038845b0ea85791b3d0656fe35255f7f049ea32cfe909ae0a6c17de6f7",
+        "population": {
+          "cell_id": "pred",
+          "lineage": "PRED",
+          "logical_epoch": 1,
+          "plan_digest": "b4bf1158c144661ec3a93194997ded7d0911315a6dad83a6c1a5ce44bc16f622",
+          "trainable": "kernel_and_heads"
+        },
+        "request_id": "fresh",
+        "requires_recovery": false,
+        "sequence": 3,
+        "state_applied": true,
+        "state_digest": "49f21e7d597a4609154d8127ce444b44179c6d1ac1ce12d90bc579c0bcb1e7a0",
+        "status": "committed",
+        "work_units": 118
+      },
+      "verify": {
+        "bundle_digest": "30b3438a5709c900e6cc65cf139dc33e8c6a8a7667e67b2babe5b2863c71a821",
+        "elapsed_ns": 36619,
+        "epoch": 0,
+        "identity_digest": "52a1626799534c5fc39c2c890fcd849925e714c8928378aa6bad2e4bf1d2c056",
+        "output": {
+          "failed_rules": [],
+          "passed": true
+        },
+        "partition_digest": "e857f9d45454eed58d84920a4465c9e1e0b47c52f5f2a61c9cdf653fbf46c639",
+        "population": {
+          "cell_id": "verify",
+          "lineage": "VERIFY",
+          "logical_epoch": 0,
+          "plan_digest": "b4bf1158c144661ec3a93194997ded7d0911315a6dad83a6c1a5ce44bc16f622",
+          "trainable": "frozen"
+        },
+        "request_id": "fresh",
+        "requires_recovery": false,
+        "sequence": 1,
+        "state_applied": true,
+        "state_digest": "e349b95359cf465a65310568aef78192fae367af99e47a31dba00b1a63103cea",
+        "status": "committed",
+        "work_units": 5
+      }
+    },
+    "tool_invocations": {
+      "act": 1,
+      "learn": 2
+    }
+  },
+  "subprocesses": {
+    "evaluate": {
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "wall_s_including_startup": 0.2505276289998619
+    },
+    "resume": {
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "wall_s_including_startup": 0.2917947739997544
+    }
+  }
+}
