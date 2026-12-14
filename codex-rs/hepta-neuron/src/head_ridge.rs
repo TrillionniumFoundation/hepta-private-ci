@@ -1,7 +1,7 @@
 //! Direct action-head fitting from exact, globally merged Q24 moments.
 //!
-//! The objective is mean squared error / 2 plus lambda * ||W-W0||^2 / 2,
-//! including the bias. Floating-point Cholesky proposes coefficients; an exact
+//! The objective is sum_i ||a_i W - t_i||^2 / (2 n)
+//! plus lambda * ||W-W0||^2 / 2, including the bias. Floating-point Cholesky proposes coefficients; an exact
 //! integer residual bounds their distance from the unique real minimizer.
 //! The result is an immutable candidate in the source generation. Its owner
 //! still supplies feature/target semantics and evaluates downstream behavior.

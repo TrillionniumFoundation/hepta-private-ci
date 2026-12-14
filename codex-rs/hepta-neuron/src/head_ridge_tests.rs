@@ -152,3 +152,68 @@ fn statistics_identity_retains_sample_provenance_and_merge_order() {
     assert_ne!(must(first.digest()), must(second.digest()));
     assert_eq!(must(must(first.merge_exact(&second)).digest()), must(must(second.merge_exact(&first)).digest()));
 }
+
+#[test]
+fn repeating_the_data_with_new_ids_preserves_the_mean_loss_solution() {
+    let original = prior(vec![Q / 2, -Q / 2, Q / 4, 0], vec![-Q / 2, Q / 2, Q / 8, Q / 8]);
+    let contract = schema(&original, &["left", "right"]);
+    let first = must(HeadStatisticsV1::from_rows(contract.clone(), &[row(1, -1, [-1, 3]), row(2, 1, [3, -1])]));
+    let repeated = must(HeadStatisticsV1::from_rows(contract, &[row(3, -1, [-1, 3]), row(4, 1, [3, -1])]));
+    let once = must(compile_head_ridge_v1(&first, &original, &config()));
+    let twice = must(compile_head_ridge_v1(&must(first.merge_exact(&repeated)), &original, &config()));
+    assert_eq!(once.candidate, twice.candidate);
+    assert_eq!(once.delta_squared_q48, twice.delta_squared_q48);
+    assert_ne!(once.statistics_digest, twice.statistics_digest);
+}
+
+#[test]
+fn a_valid_candidate_still_uses_the_existing_runtime_output_domain_check() {
+    use crate::CellHeadError;
+    use crate::SharedEncoderDriver;
+    use crate::SharedEncoderDriverError;
+    use crate::SharedEncoderOutputV1;
+    use crate::SharedEncoderOwnerV1;
+    use crate::SharedEncoderRequestV1;
+    use crate::canonical_shared_encoder_feature_digest_v1;
+    use crate::canonical_shared_encoder_input_digest_v1;
+
+    struct IdentityDriver;
+    impl SharedEncoderDriver for IdentityDriver {
+        fn encode(&mut self, request: &SharedEncoderRequestV1) -> Result<SharedEncoderOutputV1, SharedEncoderDriverError> {
+            Ok(SharedEncoderOutputV1 {
+                request_id: request.request_id.clone(),
+                generation: request.generation,
+                encoder_digest: request.encoder_digest,
+                input_digest: request.input_digest,
+                feature_digest: canonical_shared_encoder_feature_digest_v1(&request.input_features_q24),
+                feature_vector_q24: request.input_features_q24.clone(),
+            })
+        }
+    }
+    let original = prior(vec![0; 4], vec![0; 4]);
+    let mut contract = schema(&original, &["left", "right"]);
+    let mut request = config();
+    request.regularization_q24 = 2 * Q as u32;
+    request.maximum_delta_squared_q48 = u128::MAX;
+    contract.objective_digest = head_ridge_objective_digest_v1(request.regularization_q24);
+    let stats = must(HeadStatisticsV1::from_rows(contract, &[row(1, 1, [8, 8])]));
+    let solution = must(compile_head_ridge_v1(&stats, &original, &request));
+    assert_eq!(solution.candidate.weights_q24(), &[2 * Q, 2 * Q, 0, 0]);
+    assert_eq!(solution.candidate.bias_q24(), &[2 * Q, 2 * Q, 0, 0]);
+    let mut encoder = must(SharedEncoderOwnerV1::new(original.encoder_digest(), original.generation(), IdentityDriver));
+    for (input, expected) in [
+        (Q, Ok(vec![4 * Q, 4 * Q])),
+        (8 * Q, Err(CellHeadError::OutputRangeViolation)),
+    ] {
+        let features = vec![input];
+        let encode_request = SharedEncoderRequestV1 {
+            request_id: must(StableId::new("ridge:holdout")),
+            generation: original.generation(),
+            encoder_digest: original.encoder_digest(),
+            input_digest: canonical_shared_encoder_input_digest_v1(&features),
+            input_features_q24: features,
+        };
+        let batch = must(encoder.encode_for_cells(&encode_request, &[original.cell_id().clone()]));
+        assert_eq!(solution.candidate.evaluate(&batch).map(|value| value.action_logits_q24.to_vec()), expected);
+    }
+}
