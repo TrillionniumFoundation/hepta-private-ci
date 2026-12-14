@@ -1,0 +1,2263 @@
+[
+  {
+    "dependencies": {
+      "codex-extension-api": {
+        "workspace": true
+      },
+      "codex-hepta-contracts": {
+        "workspace": true
+      },
+      "codex-hepta-evidence": {
+        "workspace": true
+      },
+      "codex-state": {
+        "workspace": true
+      },
+      "serde_json": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "sync"
+        ],
+        "workspace": true
+      },
+      "tracing": {
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "codex-utils-absolute-path": {
+        "workspace": true
+      },
+      "tempfile": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "macros",
+          "rt-multi-thread"
+        ],
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-governance",
+    "path": "codex-rs/ext/hepta-governance/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-extension-api": {
+        "workspace": true
+      },
+      "codex-hepta-contracts": {
+        "workspace": true
+      },
+      "codex-hepta-memory": {
+        "workspace": true
+      },
+      "codex-hepta-paths": {
+        "path": "../../hepta-paths"
+      },
+      "codex-protocol": {
+        "workspace": true
+      },
+      "codex-state": {
+        "workspace": true
+      },
+      "codex-tools": {
+        "workspace": true
+      },
+      "codex-utils-absolute-path": {
+        "path": "../../utils/absolute-path"
+      },
+      "codex-utils-path-uri": {
+        "path": "../../utils/path-uri"
+      },
+      "serde": {
+        "features": [
+          "derive"
+        ],
+        "workspace": true
+      },
+      "serde_json": {
+        "workspace": true
+      },
+      "sha2": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "time"
+        ],
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "codex-hepta-paths": {
+        "workspace": true
+      },
+      "codex-utils-absolute-path": {
+        "workspace": true
+      },
+      "codex-utils-output-truncation": {
+        "workspace": true
+      },
+      "codex-utils-path-uri": {
+        "workspace": true
+      },
+      "codex-utils-time": {
+        "workspace": true
+      },
+      "tempfile": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "macros",
+          "rt-multi-thread",
+          "test-util",
+          "time"
+        ],
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-memory-extension",
+    "path": "codex-rs/ext/hepta-memory/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-extension-api": {
+        "workspace": true
+      },
+      "codex-hepta-types": {
+        "path": "../../hepta-types"
+      },
+      "tokio": {
+        "features": [
+          "sync"
+        ],
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "codex-protocol": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "macros",
+          "rt-multi-thread"
+        ],
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-prompt-extension",
+    "path": "codex-rs/ext/hepta-prompt/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-automation": {
+        "workspace": true
+      },
+      "codex-hepta-contracts": {
+        "workspace": true
+      },
+      "codex-hepta-fleet": {
+        "workspace": true
+      },
+      "serde": {
+        "features": [
+          "derive"
+        ],
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "serde_json": {
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-agent-protocol",
+    "path": "codex-rs/hepta-agent-protocol/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "anyhow": {
+        "workspace": true
+      },
+      "codex-app-server": {
+        "workspace": true
+      },
+      "codex-app-server-client": {
+        "workspace": true
+      },
+      "codex-app-server-protocol": {
+        "workspace": true
+      },
+      "codex-arg0": {
+        "workspace": true
+      },
+      "codex-config": {
+        "workspace": true
+      },
+      "codex-features": {
+        "workspace": true
+      },
+      "codex-hepta-agent-protocol": {
+        "workspace": true
+      },
+      "codex-hepta-authbus": {
+        "path": "../hepta-authbus"
+      },
+      "codex-hepta-automation": {
+        "workspace": true
+      },
+      "codex-hepta-bellman-operator": {
+        "path": "../hepta-bellman-operator"
+      },
+      "codex-hepta-codex-adapter": {
+        "workspace": true
+      },
+      "codex-hepta-cognitive-read": {
+        "path": "../hepta-cognitive-read"
+      },
+      "codex-hepta-cognitive-store": {
+        "path": "../hepta-cognitive-store"
+      },
+      "codex-hepta-compact-engine": {
+        "path": "../hepta-compact-engine"
+      },
+      "codex-hepta-context-compiler": {
+        "path": "../hepta-context-compiler"
+      },
+      "codex-hepta-contracts": {
+        "workspace": true
+      },
+      "codex-hepta-control-plane": {
+        "path": "../hepta-control-plane"
+      },
+      "codex-hepta-evidence": {
+        "workspace": true
+      },
+      "codex-hepta-fleet": {
+        "workspace": true
+      },
+      "codex-hepta-intelligence": {
+        "path": "../hepta-intelligence"
+      },
+      "codex-hepta-intelligence-eval": {
+        "path": "../hepta-intelligence-eval"
+      },
+      "codex-hepta-intuition": {
+        "path": "../hepta-intuition"
+      },
+      "codex-hepta-learning-artifacts": {
+        "path": "../hepta-learning-artifacts"
+      },
+      "codex-hepta-learning-ledger": {
+        "path": "../hepta-learning-ledger"
+      },
+      "codex-hepta-memory": {
+        "workspace": true
+      },
+      "codex-hepta-memory-extension": {
+        "workspace": true
+      },
+      "codex-hepta-memory-retrieval": {
+        "path": "../hepta-memory-retrieval"
+      },
+      "codex-hepta-ndu": {
+        "path": "../hepta-ndu"
+      },
+      "codex-hepta-neuron": {
+        "path": "../hepta-neuron"
+      },
+      "codex-hepta-objective": {
+        "path": "../hepta-objective"
+      },
+      "codex-hepta-paths": {
+        "workspace": true
+      },
+      "codex-hepta-plasticity": {
+        "path": "../hepta-plasticity"
+      },
+      "codex-hepta-prompt-optimizer": {
+        "path": "../hepta-prompt-optimizer"
+      },
+      "codex-hepta-prompt-registry": {
+        "path": "../hepta-prompt-registry"
+      },
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      },
+      "codex-model-provider": {
+        "workspace": true
+      },
+      "codex-otel": {
+        "workspace": true
+      },
+      "codex-protocol": {
+        "workspace": true
+      },
+      "codex-state": {
+        "workspace": true
+      },
+      "codex-uds": {
+        "workspace": true
+      },
+      "codex-utils-absolute-path": {
+        "workspace": true
+      },
+      "codex-utils-cli": {
+        "workspace": true
+      },
+      "codex-utils-home-dir": {
+        "workspace": true
+      },
+      "ed25519-dalek": {
+        "workspace": true
+      },
+      "http": {
+        "workspace": true
+      },
+      "serde": {
+        "features": [
+          "derive"
+        ],
+        "workspace": true
+      },
+      "serde_json": {
+        "workspace": true
+      },
+      "sha2": {
+        "workspace": true
+      },
+      "thiserror": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "fs",
+          "io-util",
+          "macros",
+          "rt-multi-thread",
+          "signal",
+          "sync",
+          "time"
+        ],
+        "workspace": true
+      },
+      "tokio-util": {
+        "workspace": true
+      },
+      "tracing": {
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "app_test_support": {
+        "workspace": true
+      },
+      "codex-hepta-cognitive-types": {
+        "path": "../hepta-cognitive-types"
+      },
+      "codex-hepta-context-compiler": {
+        "path": "../hepta-context-compiler"
+      },
+      "codex-hepta-infer-core": {
+        "path": "../hepta-infer-core"
+      },
+      "codex-hepta-infer-worker-host": {
+        "default-features": false,
+        "path": "../hepta-infer-worker-host"
+      },
+      "codex-hepta-learning-ledger": {
+        "features": [
+          "qualification-legacy-write"
+        ],
+        "path": "../hepta-learning-ledger"
+      },
+      "codex-hepta-operations": {
+        "workspace": true
+      },
+      "codex-hepta-supervisor": {
+        "workspace": true
+      },
+      "codex-utils-cargo-bin": {
+        "workspace": true
+      },
+      "core_test_support": {
+        "workspace": true
+      },
+      "sqlx": {
+        "workspace": true
+      },
+      "tempfile": {
+        "workspace": true
+      },
+      "wiremock": {
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-agentd",
+    "path": "codex-rs/hepta-agentd/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      },
+      "codex-state": {
+        "workspace": true
+      },
+      "codex-utils-absolute-path": {
+        "workspace": true
+      },
+      "ed25519-dalek": {
+        "workspace": true
+      },
+      "serde": {
+        "features": [
+          "derive"
+        ],
+        "workspace": true
+      },
+      "serde_json": {
+        "workspace": true
+      },
+      "sqlx": {
+        "workspace": true
+      },
+      "thiserror": {
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "pretty_assertions": {
+        "workspace": true
+      },
+      "tempfile": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "macros",
+          "rt-multi-thread"
+        ],
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-authbus",
+    "path": "codex-rs/hepta-authbus/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-authbus": {
+        "path": "../hepta-authbus"
+      },
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      }
+    },
+    "dev_dependencies": {},
+    "package": "codex-hepta-authbus-p1-3-qualification",
+    "path": "codex-rs/hepta-authbus-p1-3-qualification/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-contracts": {
+        "workspace": true
+      },
+      "codex-hepta-operations": {
+        "workspace": true
+      },
+      "codex-hepta-paths": {
+        "workspace": true
+      },
+      "codex-hepta-types": {
+        "workspace": true
+      },
+      "codex-state": {
+        "workspace": true
+      },
+      "codex-utils-absolute-path": {
+        "workspace": true
+      },
+      "serde": {
+        "features": [
+          "derive"
+        ],
+        "workspace": true
+      },
+      "serde_json": {
+        "workspace": true
+      },
+      "sha2": {
+        "workspace": true
+      },
+      "sqlx": {
+        "workspace": true
+      },
+      "thiserror": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "sync",
+          "time"
+        ],
+        "workspace": true
+      },
+      "uuid": {
+        "features": [
+          "serde",
+          "v7"
+        ],
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "codex-hepta-fleet": {
+        "workspace": true
+      },
+      "ed25519-dalek": {
+        "workspace": true
+      },
+      "pretty_assertions": {
+        "workspace": true
+      },
+      "tempfile": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "macros",
+          "rt-multi-thread",
+          "sync",
+          "time"
+        ],
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-automation",
+    "path": "codex-rs/hepta-automation/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-authbus": {
+        "path": "../hepta-authbus"
+      },
+      "codex-hepta-contracts": {
+        "path": "../hepta-contracts"
+      },
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      },
+      "codex-http-client": {
+        "workspace": true
+      },
+      "http": {
+        "workspace": true
+      },
+      "serde": {
+        "features": [
+          "derive"
+        ],
+        "workspace": true
+      },
+      "serde_json": {
+        "workspace": true
+      },
+      "thiserror": {
+        "workspace": true
+      },
+      "url": {
+        "workspace": true
+      },
+      "zeroize": {
+        "features": [
+          "serde"
+        ],
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "ed25519-dalek": {
+        "workspace": true
+      },
+      "pretty_assertions": {
+        "workspace": true
+      },
+      "rcgen": {
+        "workspace": true
+      },
+      "rustls": {
+        "workspace": true
+      },
+      "tempfile": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "macros",
+          "rt-multi-thread",
+          "net",
+          "io-util",
+          "time"
+        ],
+        "workspace": true
+      },
+      "tokio-rustls": {
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-bao-adapter",
+    "path": "codex-rs/hepta-bao-adapter/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-learning-ledger": {
+        "path": "../hepta-learning-ledger"
+      },
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      }
+    },
+    "dev_dependencies": {
+      "ed25519-dalek": {
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-bellman-operator",
+    "path": "codex-rs/hepta-bellman-operator/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-app-server-client": {
+        "workspace": true
+      },
+      "codex-app-server-protocol": {
+        "workspace": true
+      },
+      "codex-hepta-prompt-extension": {
+        "workspace": true
+      },
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      },
+      "codex-hepta-wire": {
+        "path": "../hepta-wire"
+      },
+      "codex-protocol": {
+        "workspace": true
+      },
+      "serde": {
+        "features": [
+          "derive"
+        ],
+        "workspace": true
+      },
+      "serde_json": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "sync",
+          "time"
+        ],
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "codex-app-server-client": {
+        "features": [
+          "test-support"
+        ],
+        "workspace": true
+      },
+      "futures": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "macros",
+          "rt-multi-thread",
+          "net",
+          "sync",
+          "io-util",
+          "io-std"
+        ],
+        "workspace": true
+      },
+      "tokio-tungstenite": {
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-codex-adapter",
+    "path": "codex-rs/hepta-codex-adapter/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-cognitive-types": {
+        "path": "../hepta-cognitive-types"
+      },
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      }
+    },
+    "dev_dependencies": {},
+    "package": "codex-hepta-cognitive-read",
+    "path": "codex-rs/hepta-cognitive-read/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-cognitive-types": {
+        "path": "../hepta-cognitive-types"
+      },
+      "codex-hepta-memory": {
+        "workspace": true
+      },
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      }
+    },
+    "dev_dependencies": {},
+    "package": "codex-hepta-cognitive-store",
+    "path": "codex-rs/hepta-cognitive-store/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      },
+      "ed25519-dalek": {
+        "workspace": true
+      },
+      "serde": {
+        "features": [
+          "derive"
+        ],
+        "workspace": true
+      },
+      "serde_json": {
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {},
+    "package": "codex-hepta-cognitive-types",
+    "path": "codex-rs/hepta-cognitive-types/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-cognitive-types": {
+        "path": "../hepta-cognitive-types"
+      },
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      },
+      "codex-state": {
+        "workspace": true
+      },
+      "ed25519-dalek": {
+        "workspace": true
+      },
+      "sha2": {
+        "workspace": true
+      },
+      "sqlx": {
+        "workspace": true
+      },
+      "thiserror": {
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "tempfile": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "macros",
+          "rt-multi-thread"
+        ],
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-compact-engine",
+    "path": "codex-rs/hepta-compact-engine/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      }
+    },
+    "dev_dependencies": {},
+    "package": "codex-hepta-compiled-use",
+    "path": "codex-rs/hepta-compiled-use/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-contracts": {
+        "path": "../hepta-contracts"
+      },
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      },
+      "codex-hepta-wire": {
+        "path": "../hepta-wire"
+      },
+      "serde": {
+        "features": [
+          "derive"
+        ],
+        "workspace": true
+      },
+      "serde_json": {
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {},
+    "package": "codex-hepta-context-compiler",
+    "path": "codex-rs/hepta-context-compiler/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "ed25519-dalek": {
+        "workspace": true
+      },
+      "rustix": {
+        "features": [
+          "fs",
+          "process"
+        ],
+        "workspace": true
+      },
+      "serde": {
+        "features": [
+          "derive"
+        ],
+        "workspace": true
+      },
+      "serde_json": {
+        "workspace": true
+      },
+      "sha2": {
+        "workspace": true
+      },
+      "zeroize": {
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "codex-utils-cargo-bin": {
+        "workspace": true
+      },
+      "pretty_assertions": {
+        "workspace": true
+      },
+      "serde_json": {
+        "workspace": true
+      },
+      "tempfile": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "macros",
+          "rt"
+        ],
+        "workspace": true
+      },
+      "toml": {
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-contracts",
+    "path": "codex-rs/hepta-contracts/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-ndu": {
+        "path": "../hepta-ndu"
+      },
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      },
+      "ed25519-dalek": {
+        "workspace": true
+      },
+      "libc": {
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "codex-hepta-contracts": {
+        "workspace": true
+      },
+      "codex-hepta-operations": {
+        "workspace": true
+      },
+      "pretty_assertions": {
+        "workspace": true
+      },
+      "tempfile": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "macros",
+          "rt-multi-thread",
+          "time"
+        ],
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-control-plane",
+    "path": "codex-rs/hepta-control-plane/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-authbus": {
+        "path": "../hepta-authbus"
+      },
+      "codex-hepta-contracts": {
+        "workspace": true
+      },
+      "codex-hepta-types": {
+        "workspace": true
+      },
+      "codex-state": {
+        "workspace": true
+      },
+      "serde": {
+        "workspace": true
+      },
+      "serde_json": {
+        "workspace": true
+      },
+      "sqlx": {
+        "workspace": true
+      },
+      "thiserror": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "sync"
+        ],
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "codex-utils-absolute-path": {
+        "workspace": true
+      },
+      "ed25519-dalek": {
+        "workspace": true
+      },
+      "tempfile": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "macros",
+          "rt-multi-thread"
+        ],
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-evidence",
+    "path": "codex-rs/hepta-evidence/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-contracts": {
+        "workspace": true
+      },
+      "codex-hepta-paths": {
+        "workspace": true
+      },
+      "serde": {
+        "features": [
+          "derive"
+        ],
+        "workspace": true
+      },
+      "serde_json": {
+        "workspace": true
+      },
+      "sha2": {
+        "workspace": true
+      },
+      "thiserror": {
+        "workspace": true
+      },
+      "toml": {
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "ed25519-dalek": {
+        "workspace": true
+      },
+      "pretty_assertions": {
+        "workspace": true
+      },
+      "tempfile": {
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-fleet",
+    "path": "codex-rs/hepta-fleet/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      },
+      "serde": {
+        "features": [
+          "derive"
+        ],
+        "workspace": true
+      },
+      "serde_json": {
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {},
+    "package": "codex-hepta-infer-core",
+    "path": "codex-rs/hepta-infer-core/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-app-server-client": {
+        "workspace": true
+      },
+      "codex-app-server-protocol": {
+        "workspace": true
+      },
+      "codex-hepta-agentd": {
+        "default-features": false,
+        "path": "../hepta-agentd"
+      },
+      "codex-hepta-codex-adapter": {
+        "path": "../hepta-codex-adapter"
+      },
+      "codex-hepta-contracts": {
+        "workspace": true
+      },
+      "codex-hepta-infer-core": {
+        "path": "../hepta-infer-core"
+      },
+      "codex-hepta-neuron": {
+        "path": "../hepta-neuron"
+      },
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      },
+      "codex-utils-absolute-path": {
+        "workspace": true
+      },
+      "ed25519-dalek": {
+        "workspace": true
+      },
+      "libc": {
+        "workspace": true
+      },
+      "rustix": {
+        "features": [
+          "process"
+        ],
+        "workspace": true
+      },
+      "serde": {
+        "features": [
+          "derive"
+        ],
+        "workspace": true
+      },
+      "serde_json": {
+        "workspace": true
+      },
+      "sha2": {
+        "workspace": true
+      },
+      "tempfile": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "io-std",
+          "io-util",
+          "macros",
+          "net",
+          "rt-multi-thread",
+          "signal",
+          "time"
+        ],
+        "workspace": true
+      },
+      "tokio-util": {
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "codex-app-server-client": {
+        "features": [
+          "test-support"
+        ],
+        "workspace": true
+      },
+      "codex-utils-cargo-bin": {
+        "workspace": true
+      },
+      "core_test_support": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "process"
+        ],
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-infer-worker-host",
+    "path": "codex-rs/hepta-infer-worker-host/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      }
+    },
+    "dev_dependencies": {},
+    "package": "codex-hepta-inferd",
+    "path": "codex-rs/hepta-inferd/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-cognitive-read": {
+        "path": "../hepta-cognitive-read"
+      },
+      "codex-hepta-cognitive-types": {
+        "path": "../hepta-cognitive-types"
+      },
+      "codex-hepta-context-compiler": {
+        "path": "../hepta-context-compiler"
+      },
+      "codex-hepta-intelligence-eval": {
+        "path": "../hepta-intelligence-eval"
+      },
+      "codex-hepta-intuition": {
+        "path": "../hepta-intuition"
+      },
+      "codex-hepta-learning-artifacts": {
+        "path": "../hepta-learning-artifacts"
+      },
+      "codex-hepta-learning-ledger": {
+        "path": "../hepta-learning-ledger"
+      },
+      "codex-hepta-ndu": {
+        "path": "../hepta-ndu"
+      },
+      "codex-hepta-neuron": {
+        "path": "../hepta-neuron"
+      },
+      "codex-hepta-objective": {
+        "path": "../hepta-objective"
+      },
+      "codex-hepta-plasticity": {
+        "path": "../hepta-plasticity"
+      },
+      "codex-hepta-prompt-optimizer": {
+        "path": "../hepta-prompt-optimizer"
+      },
+      "codex-hepta-prompt-registry": {
+        "path": "../hepta-prompt-registry"
+      },
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      }
+    },
+    "dev_dependencies": {
+      "codex-hepta-contracts": {
+        "path": "../hepta-contracts"
+      },
+      "codex-hepta-infer-core": {
+        "path": "../hepta-infer-core"
+      },
+      "codex-hepta-neuron": {
+        "path": "../hepta-neuron"
+      },
+      "codex-hepta-plasticity": {
+        "path": "../hepta-plasticity"
+      },
+      "codex-hepta-prompt-optimizer": {
+        "path": "../hepta-prompt-optimizer"
+      },
+      "ed25519-dalek": {
+        "workspace": true
+      },
+      "pretty_assertions": {
+        "workspace": true
+      },
+      "tempfile": {
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-intelligence",
+    "path": "codex-rs/hepta-intelligence/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-learning-ledger": {
+        "path": "../hepta-learning-ledger"
+      },
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      }
+    },
+    "dev_dependencies": {
+      "ed25519-dalek": {
+        "workspace": true
+      },
+      "pretty_assertions": {
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-intelligence-eval",
+    "path": "codex-rs/hepta-intelligence-eval/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      }
+    },
+    "dev_dependencies": {},
+    "package": "codex-hepta-intuition",
+    "path": "codex-rs/hepta-intuition/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-prompt-registry": {
+        "path": "../hepta-prompt-registry"
+      },
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      }
+    },
+    "dev_dependencies": {},
+    "package": "codex-hepta-kg",
+    "path": "codex-rs/hepta-kg/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      },
+      "ed25519-dalek": {
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "pretty_assertions": {
+        "workspace": true
+      },
+      "tempfile": {
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-learning-artifacts",
+    "path": "codex-rs/hepta-learning-artifacts/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-intuition": {
+        "path": "../hepta-intuition"
+      },
+      "codex-hepta-memory-retrieval": {
+        "path": "../hepta-memory-retrieval"
+      },
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      },
+      "ed25519-dalek": {
+        "workspace": true
+      },
+      "serde": {
+        "features": [
+          "derive"
+        ],
+        "workspace": true
+      },
+      "serde_json": {
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "pretty_assertions": {
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-learning-ledger",
+    "path": "codex-rs/hepta-learning-ledger/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-contracts": {
+        "workspace": true
+      },
+      "serde": {
+        "features": [
+          "derive"
+        ],
+        "workspace": true
+      },
+      "serde_json": {
+        "workspace": true
+      },
+      "thiserror": {
+        "workspace": true
+      },
+      "url": {
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {},
+    "package": "codex-hepta-matrix-protocol",
+    "path": "codex-rs/hepta-matrix-protocol/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-contracts": {
+        "workspace": true
+      },
+      "codex-hepta-matrix-protocol": {
+        "workspace": true
+      },
+      "codex-hepta-matrix-store": {
+        "workspace": true
+      },
+      "codex-hepta-paths": {
+        "workspace": true
+      },
+      "matrix-sdk": {
+        "workspace": true
+      },
+      "serde": {
+        "features": [
+          "derive"
+        ],
+        "workspace": true
+      },
+      "serde_json": {
+        "workspace": true
+      },
+      "thiserror": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "macros",
+          "rt-multi-thread",
+          "sync",
+          "time"
+        ],
+        "workspace": true
+      },
+      "tokio-util": {
+        "features": [
+          "rt"
+        ],
+        "workspace": true
+      },
+      "url": {
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "ed25519-dalek": {
+        "workspace": true
+      },
+      "pretty_assertions": {
+        "workspace": true
+      },
+      "tempfile": {
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-matrix-sdk",
+    "path": "codex-rs/hepta-matrix-sdk/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-contracts": {
+        "workspace": true
+      },
+      "codex-hepta-matrix-protocol": {
+        "workspace": true
+      },
+      "codex-hepta-paths": {
+        "workspace": true
+      },
+      "codex-state": {
+        "workspace": true
+      },
+      "codex-utils-absolute-path": {
+        "workspace": true
+      },
+      "serde": {
+        "features": [
+          "derive"
+        ],
+        "workspace": true
+      },
+      "serde_json": {
+        "workspace": true
+      },
+      "sqlx": {
+        "workspace": true
+      },
+      "thiserror": {
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "pretty_assertions": {
+        "workspace": true
+      },
+      "tempfile": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "macros",
+          "rt-multi-thread"
+        ],
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-matrix-store",
+    "path": "codex-rs/hepta-matrix-store/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "anyhow": {
+        "workspace": true
+      },
+      "codex-app-server-client": {
+        "workspace": true
+      },
+      "codex-app-server-protocol": {
+        "workspace": true
+      },
+      "codex-hepta-agentd": {
+        "workspace": true
+      },
+      "codex-hepta-contracts": {
+        "workspace": true
+      },
+      "codex-hepta-fleet": {
+        "workspace": true
+      },
+      "codex-hepta-matrix-protocol": {
+        "workspace": true
+      },
+      "codex-hepta-matrix-sdk": {
+        "workspace": true
+      },
+      "codex-hepta-matrix-store": {
+        "workspace": true
+      },
+      "codex-hepta-paths": {
+        "workspace": true
+      },
+      "codex-protocol": {
+        "workspace": true
+      },
+      "codex-uds": {
+        "workspace": true
+      },
+      "codex-utils-absolute-path": {
+        "workspace": true
+      },
+      "serde": {
+        "workspace": true
+      },
+      "serde_json": {
+        "workspace": true
+      },
+      "thiserror": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "fs",
+          "io-util",
+          "macros",
+          "net",
+          "rt-multi-thread",
+          "signal",
+          "sync",
+          "time"
+        ],
+        "workspace": true
+      },
+      "tokio-util": {
+        "features": [
+          "rt"
+        ],
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "anyhow": {
+        "workspace": true
+      },
+      "app_test_support": {
+        "workspace": true
+      },
+      "codex-hepta-paths": {
+        "workspace": true
+      },
+      "codex-hepta-supervisor": {
+        "workspace": true
+      },
+      "core_test_support": {
+        "workspace": true
+      },
+      "ed25519-dalek": {
+        "workspace": true
+      },
+      "futures": {
+        "workspace": true
+      },
+      "matrix-sdk": {
+        "workspace": true
+      },
+      "pretty_assertions": {
+        "workspace": true
+      },
+      "reqwest": {
+        "workspace": true
+      },
+      "tempfile": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "macros",
+          "process",
+          "rt-multi-thread",
+          "sync",
+          "time"
+        ],
+        "workspace": true
+      },
+      "tokio-tungstenite": {
+        "workspace": true
+      },
+      "url": {
+        "workspace": true
+      },
+      "wiremock": {
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-matrixd",
+    "path": "codex-rs/hepta-matrixd/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "base64": {
+        "workspace": true
+      },
+      "codex-hepta-cognitive-read": {
+        "path": "../hepta-cognitive-read"
+      },
+      "codex-hepta-cognitive-types": {
+        "path": "../hepta-cognitive-types"
+      },
+      "codex-hepta-contracts": {
+        "workspace": true
+      },
+      "codex-hepta-kg": {
+        "path": "../hepta-kg"
+      },
+      "codex-hepta-memory-federation": {
+        "path": "../hepta-memory-federation"
+      },
+      "codex-hepta-memory-retrieval": {
+        "path": "../hepta-memory-retrieval"
+      },
+      "codex-hepta-operations": {
+        "path": "../hepta-operations"
+      },
+      "codex-hepta-paths": {
+        "workspace": true
+      },
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      },
+      "codex-state": {
+        "workspace": true
+      },
+      "codex-utils-absolute-path": {
+        "workspace": true
+      },
+      "ed25519-dalek": {
+        "workspace": true
+      },
+      "futures": {
+        "features": [
+          "std"
+        ],
+        "workspace": true
+      },
+      "libc": {
+        "workspace": true
+      },
+      "serde": {
+        "features": [
+          "derive"
+        ],
+        "workspace": true
+      },
+      "serde_json": {
+        "workspace": true
+      },
+      "sha2": {
+        "workspace": true
+      },
+      "sqlx": {
+        "workspace": true
+      },
+      "thiserror": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "time"
+        ],
+        "workspace": true
+      },
+      "unicode-segmentation": {
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "pretty_assertions": {
+        "workspace": true
+      },
+      "tempfile": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "macros",
+          "rt-multi-thread"
+        ],
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-memory",
+    "path": "codex-rs/hepta-memory/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      }
+    },
+    "dev_dependencies": {},
+    "package": "codex-hepta-memory-federation",
+    "path": "codex-rs/hepta-memory-federation/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-cognitive-types": {
+        "path": "../hepta-cognitive-types"
+      },
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      }
+    },
+    "dev_dependencies": {},
+    "package": "codex-hepta-memory-retrieval",
+    "path": "codex-rs/hepta-memory-retrieval/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "anyhow": {
+        "workspace": true
+      },
+      "codex-hepta-paths": {
+        "workspace": true
+      },
+      "codex-hepta-runtime": {
+        "workspace": true
+      },
+      "serde_json": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "io-util",
+          "macros",
+          "net",
+          "rt-multi-thread",
+          "signal",
+          "time"
+        ],
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "codex-hepta-wire": {
+        "path": "../hepta-wire"
+      },
+      "pretty_assertions": {
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-native-gateway",
+    "path": "codex-rs/hepta-native-gateway/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-contracts": {
+        "path": "../hepta-contracts"
+      },
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      }
+    },
+    "dev_dependencies": {
+      "ed25519-dalek": {
+        "workspace": true
+      },
+      "pretty_assertions": {
+        "workspace": true
+      },
+      "tempfile": {
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-ndu",
+    "path": "codex-rs/hepta-ndu/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-infer-core": {
+        "path": "../hepta-infer-core"
+      },
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      },
+      "serde": {
+        "features": [
+          "derive"
+        ],
+        "workspace": true
+      },
+      "serde_json": {
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "pretty_assertions": {
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-neuron",
+    "path": "codex-rs/hepta-neuron/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      },
+      "serde": {
+        "features": [
+          "derive"
+        ],
+        "workspace": true
+      },
+      "serde_json": {
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "pretty_assertions": {
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-objective",
+    "path": "codex-rs/hepta-objective/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-contracts": {
+        "workspace": true
+      },
+      "codex-hepta-types": {
+        "workspace": true
+      },
+      "codex-state": {
+        "workspace": true
+      },
+      "codex-utils-absolute-path": {
+        "workspace": true
+      },
+      "sqlx": {
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "ed25519-dalek": {
+        "workspace": true
+      },
+      "tempfile": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "macros",
+          "rt-multi-thread",
+          "time"
+        ],
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-operations",
+    "path": "codex-rs/hepta-operations/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "base64": {
+        "workspace": true
+      },
+      "ed25519-dalek": {
+        "workspace": true
+      },
+      "libc": {
+        "workspace": true
+      },
+      "rand": {
+        "workspace": true
+      },
+      "serde": {
+        "features": [
+          "derive"
+        ],
+        "workspace": true
+      },
+      "serde_json": {
+        "workspace": true
+      },
+      "sha2": {
+        "workspace": true
+      },
+      "thiserror": {
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "pretty_assertions": {
+        "workspace": true
+      },
+      "tempfile": {
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-operator-acceptance",
+    "path": "codex-rs/hepta-operator-acceptance/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "anyhow": {
+        "workspace": true
+      },
+      "codex-hepta-contracts": {
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "pretty_assertions": {
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-paths",
+    "path": "codex-rs/hepta-paths/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      }
+    },
+    "dev_dependencies": {},
+    "package": "codex-hepta-plasticity",
+    "path": "codex-rs/hepta-plasticity/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-kg": {
+        "path": "../hepta-kg"
+      },
+      "codex-hepta-learning-ledger": {
+        "path": "../hepta-learning-ledger"
+      },
+      "codex-hepta-prompt-registry": {
+        "path": "../hepta-prompt-registry"
+      },
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      }
+    },
+    "dev_dependencies": {
+      "codex-hepta-contracts": {
+        "path": "../hepta-contracts"
+      },
+      "ed25519-dalek": {
+        "workspace": true
+      },
+      "tempfile": {
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-prompt-optimizer",
+    "path": "codex-rs/hepta-prompt-optimizer/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-contracts": {
+        "path": "../hepta-contracts"
+      },
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      },
+      "ed25519-dalek": {
+        "workspace": true
+      },
+      "rustix": {
+        "features": [
+          "fs",
+          "process"
+        ],
+        "workspace": true
+      },
+      "serde": {
+        "features": [
+          "derive"
+        ],
+        "workspace": true
+      },
+      "serde_json": {
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "tempfile": {
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-prompt-registry",
+    "path": "codex-rs/hepta-prompt-registry/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "anyhow": {
+        "workspace": true
+      },
+      "codex-hepta-contracts": {
+        "workspace": true
+      },
+      "codex-hepta-control-plane": {
+        "path": "../hepta-control-plane"
+      },
+      "codex-hepta-paths": {
+        "workspace": true
+      },
+      "codex-hepta-plasticity": {
+        "path": "../hepta-plasticity"
+      },
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      },
+      "codex-hepta-wire": {
+        "path": "../hepta-wire"
+      },
+      "hmac": {
+        "workspace": true
+      },
+      "libc": {
+        "workspace": true
+      },
+      "serde": {
+        "features": [
+          "derive"
+        ],
+        "workspace": true
+      },
+      "serde_json": {
+        "features": [
+          "raw_value"
+        ],
+        "workspace": true
+      },
+      "sha2": {
+        "workspace": true
+      },
+      "sqlx": {
+        "workspace": true
+      },
+      "tempfile": {
+        "workspace": true
+      },
+      "zeroize": {
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "codex-hepta-intelligence": {
+        "path": "../hepta-intelligence"
+      },
+      "codex-hepta-learning-ledger": {
+        "path": "../hepta-learning-ledger"
+      },
+      "ed25519-dalek": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "macros",
+          "rt"
+        ],
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-runtime",
+    "path": "codex-rs/hepta-runtime/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "libc": {
+        "workspace": true
+      },
+      "rand": {
+        "workspace": true
+      },
+      "serde": {
+        "features": [
+          "derive"
+        ],
+        "workspace": true
+      },
+      "serde_json": {
+        "workspace": true
+      },
+      "sha2": {
+        "workspace": true
+      },
+      "sqlx": {
+        "workspace": true
+      },
+      "thiserror": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "io-util",
+          "macros",
+          "net",
+          "process",
+          "rt",
+          "sync",
+          "time"
+        ],
+        "workspace": true
+      },
+      "toml": {
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "codex-hepta-bellman-operator": {
+        "path": "../hepta-bellman-operator"
+      },
+      "codex-hepta-intelligence-eval": {
+        "path": "../hepta-intelligence-eval"
+      },
+      "codex-hepta-learning-artifacts": {
+        "path": "../hepta-learning-artifacts"
+      },
+      "codex-hepta-learning-ledger": {
+        "features": [
+          "qualification-legacy-write"
+        ],
+        "path": "../hepta-learning-ledger"
+      },
+      "codex-hepta-ndu": {
+        "path": "../hepta-ndu"
+      },
+      "codex-hepta-objective": {
+        "features": [
+          "qualification-legacy-compile"
+        ],
+        "path": "../hepta-objective"
+      },
+      "codex-hepta-types": {
+        "path": "../hepta-types"
+      },
+      "codex-hepta-wire": {
+        "path": "../hepta-wire"
+      },
+      "ed25519-dalek": {
+        "workspace": true
+      },
+      "pretty_assertions": {
+        "workspace": true
+      },
+      "tempfile": {
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-shadow-qualification",
+    "path": "codex-rs/hepta-shadow-qualification/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "anyhow": {
+        "workspace": true
+      },
+      "base64": {
+        "workspace": true
+      },
+      "codex-hepta-agent-protocol": {
+        "workspace": true
+      },
+      "codex-hepta-contracts": {
+        "workspace": true
+      },
+      "codex-hepta-control-plane": {
+        "path": "../hepta-control-plane"
+      },
+      "codex-hepta-fleet": {
+        "workspace": true
+      },
+      "codex-hepta-intelligence-eval": {
+        "path": "../hepta-intelligence-eval"
+      },
+      "codex-hepta-matrix-protocol": {
+        "workspace": true
+      },
+      "codex-hepta-memory": {
+        "workspace": true
+      },
+      "codex-hepta-paths": {
+        "workspace": true
+      },
+      "codex-hepta-types": {
+        "workspace": true
+      },
+      "codex-uds": {
+        "workspace": true
+      },
+      "constant_time_eq": {
+        "workspace": true
+      },
+      "ed25519-dalek": {
+        "workspace": true
+      },
+      "libc": {
+        "workspace": true
+      },
+      "rustix": {
+        "features": [
+          "process"
+        ],
+        "workspace": true
+      },
+      "serde": {
+        "features": [
+          "derive"
+        ],
+        "workspace": true
+      },
+      "serde_json": {
+        "workspace": true
+      },
+      "sha2": {
+        "workspace": true
+      },
+      "thiserror": {
+        "workspace": true
+      },
+      "tokio": {
+        "features": [
+          "fs",
+          "io-util",
+          "macros",
+          "rt-multi-thread",
+          "signal",
+          "sync",
+          "time"
+        ],
+        "workspace": true
+      },
+      "tokio-util": {
+        "workspace": true
+      },
+      "uuid": {
+        "features": [
+          "v4"
+        ],
+        "workspace": true
+      },
+      "zeroize": {
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {
+      "codex-utils-cargo-bin": {
+        "workspace": true
+      },
+      "jsonschema": {
+        "default-features": false,
+        "version": "=0.33.0"
+      },
+      "pretty_assertions": {
+        "workspace": true
+      },
+      "tempfile": {
+        "workspace": true
+      }
+    },
+    "package": "codex-hepta-supervisor",
+    "path": "codex-rs/hepta-supervisor/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "sha2": {
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {},
+    "package": "codex-hepta-types",
+    "path": "codex-rs/hepta-types/Cargo.toml"
+  },
+  {
+    "dependencies": {
+      "codex-hepta-types": {
+        "workspace": true
+      }
+    },
+    "dev_dependencies": {},
+    "package": "codex-hepta-wire",
+    "path": "codex-rs/hepta-wire/Cargo.toml"
+  }
+]
