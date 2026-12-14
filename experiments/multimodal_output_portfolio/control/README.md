@@ -1,6 +1,6 @@
 # NDU controlled output generation: bounded references
 
-Research status: mathematical and executable reference implementations. These
+Research status: mathematical and executable reference implementations. Python 3.10 or newer is required. These
 files are not a production generator or an efficacy claim for a foundation model.
 The audited starting snapshot is
 `b49ecb2b7b88c95a855572b815bc514ac8413ca2`.
@@ -66,9 +66,30 @@ would lose feasible value.
 
 ## Evidence and scope
 
-The surrounding repository already contains budget/receipt owners for modality
+The surrounding repository already contains bounded tabular Bellman/operator
+references and learning, as well as budget/receipt owners for modality
 refinement and continuation values. Supplying feasible externally computed
 values is different from implementing a numerical Bellman solver. The references
 here close that limited mathematical implementation gap. Neural training,
 calibration, real execution accounting, and integration must be qualified
 separately.
+
+
+## Reports and observed execution
+
+- [Chinese audit and implementation assessment](AUDIT_ZH.md)
+- [Mathematical model, assumptions, certificates, and counterexamples](THEORY_ZH.md)
+- [Primary related work and novelty boundaries](RELATED_WORK_ZH.md)
+- [Pinned source inventory](results/source_inventory.json) and [scope](results/audit_scope.json)
+- [Actual Colab CPU receipt](results/cloud_finite_receipt.json) and [results](results/finite_results.json)
+- [Finite Bellman to HIA native bridge](results/hia_bellman_bridge.json)
+
+`make_cloud_bundle.py --output /tmp/finite_cloud_bundle.py` rebuilds the exact
+self-contained CPU job. `audit_repository.py --repo . --output inventory.json`
+reproduces the fixed-revision source counts without checking out every blob.
+The branch snapshot is retained in `results/remote_refs.tsv.gz`.
+
+The HIA bridge validates quantized action selection with an actual emitted native
+library. Value computation remains in the Python reference; it is not HIA neural
+training. Run `validate_hia_bridge.py --library /absolute/portfolio_selector.so --output bridge.json`
+with the image whose hash is pinned by that script.

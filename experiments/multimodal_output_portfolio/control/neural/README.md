@@ -1,0 +1,43 @@
+# Runnable review package
+
+Requirements: Python 3, PyTorch, NumPy. No downloads or network calls.
+`run_neural_portfolio.py` embeds the historical kernel and is a single source
+file. Read `PROTOCOL.md` before interpreting results.
+
+The authoring environment lacks PyTorch. Syntax compilation passed; numerical
+execution is pending the runtime agent's reviewed cloud run.
+
+Structural smoke (not a substantive result):
+
+```sh
+python run_neural_portfolio.py --output smoke --request-id neural-portfolio-smoke-v1 --device cuda --seeds 11 --steps 6 --critic-steps 12 --train 64 --val 16 --test 16 --max-seconds 90
+```
+
+Predeclared three-seed mechanism run:
+
+```sh
+python run_neural_portfolio.py --output results --request-id neural-portfolio-three-seed-v1 --device cuda --max-seconds 540
+```
+
+Estimated full runtime: 1–5 minutes on a suitable CPU/T4, not yet measured.
+The cloud allocation should allow 600 seconds including setup and artifacts.
+Use `--device cpu` for a disclosed CPU run. `--device cuda` fails explicitly
+when CUDA is unavailable. The script records CUDA availability, actual device
+name and PyTorch version. Incomplete runs exit 4 and preserve partial results.
+
+Outputs: `result.json`; `checkpoint_{11,23,37}_{hepta,ordinary}.pt`;
+`samples_{11,23,37}_{hepta,ordinary}.pt`; `artifact-manifest.json`.
+Expected total size is below a few MB. Sample tensors contain the network's
+direct predictions for all four modalities; synthetic targets are separate.
+
+Generator weights are fixed across every controller comparison in a mode/seed.
+Test/OOD labels only score frozen policy traces or the separately labeled offline
+oracle. Controller training, counterfactual label construction and validation
+selection overhead are all retained. Negative outcomes remain in the report.
+
+Interpretation: supervised synthetic neural reconstruction plus a risk-neutral
+terminal-utility controller. This does not implement recursive NDU, entropic
+trajectory risk, general FBSDE training or a foundation model. OOD has four
+unseen clean factor combinations with repeated noisy inputs; latency samples
+are three repetitions of one request, not p95. See the interpretation audit in
+`PROTOCOL.md` before reporting results.
