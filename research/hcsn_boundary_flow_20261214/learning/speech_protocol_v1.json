@@ -1,0 +1,149 @@
+{
+  "schema": "hcsn-real-audiomnist-short-time-encoder-v1",
+  "frozen_before_any_label_training": true,
+  "source_sha256": {
+    "learning/vectorized_torch_smooth.py": "3af8424c335a5629573aef066ce437db1f7d2003ff0d65a85adbbb2ada323831",
+    "learning/speech_models.py": "7c311f7ae45975c7cf01927a377a277de24a2c8fea43fba99ebce28d86dcd390",
+    "learning/speech_boundary_models.py": "b8509b916722ac7b8ef80680e79e5a5538c199aa3a7a1d8124333fbe267a8d12",
+    "learning/speech_experiment.py": "b4cbecc02c6031af500bd9ccc27a6f1aa3fc05549173ae93d5ffc664d923e39f",
+    "learning/make_speech_payload.py": "5704045c5a9691d647819df8a896e5a4a5467987450fcb9a3371aa8a5acc10d8",
+    "reference/liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "learning/speech_batch_schedule_v1.npy": "a9928036827a1f04604b4336b1cbf5392663ff75124ba786fe6f6bf2984511ab"
+  },
+  "data_sha256": {
+    "new_cal.npz": "a9076ed42c7fddd3726249a5ae06badfb8d566f437cac0c6555333b90a81aae6",
+    "new_dev.npz": "92b21f06f0eae6024b06968c8d24ed138eef80eedd1da25b894cba84965a9b02",
+    "new_test.npz": "ba83a9c2ecf5f29460231d517e05166aa28d32473fc71f6c702ee3375b454bc7"
+  },
+  "data_source_manifest_sha256": "c57ca16cbcc4254add7fe0208a1731b5c56d539afc9be5c32242295148b5c186",
+  "seeds": [
+    1403,
+    1427,
+    1459
+  ],
+  "models": [
+    "hcsn",
+    "linearized_hcsn",
+    "lif",
+    "sdpa"
+  ],
+  "parameter_counts": {
+    "hcsn": 858,
+    "linearized_hcsn": 858,
+    "lif": 858,
+    "sdpa": 954
+  },
+  "run_order": [
+    [
+      1403,
+      "hcsn"
+    ],
+    [
+      1403,
+      "linearized_hcsn"
+    ],
+    [
+      1403,
+      "lif"
+    ],
+    [
+      1403,
+      "sdpa"
+    ],
+    [
+      1427,
+      "sdpa"
+    ],
+    [
+      1427,
+      "lif"
+    ],
+    [
+      1427,
+      "linearized_hcsn"
+    ],
+    [
+      1427,
+      "hcsn"
+    ],
+    [
+      1459,
+      "linearized_hcsn"
+    ],
+    [
+      1459,
+      "hcsn"
+    ],
+    [
+      1459,
+      "sdpa"
+    ],
+    [
+      1459,
+      "lif"
+    ]
+  ],
+  "updates": 128,
+  "batch_size": 32,
+  "evaluation_batch_size": 128,
+  "learning_rate": 0.01,
+  "adam_betas": [
+    0.9,
+    0.999
+  ],
+  "adam_epsilon": 1e-08,
+  "gradient_norm_max": 5.0,
+  "gradient_clip_denominator_epsilon": 1e-06,
+  "weight_decay": 0.0,
+  "substeps_per_frame": 16,
+  "step_size": 0.0078125,
+  "frames": 6,
+  "model_time_horizon": 0.75,
+  "test_accuracy_gate": 0.75,
+  "financial_ablation_gate": {
+    "minimum_seed_mean_accuracy_difference": 0.02,
+    "paired_speaker_interval_lower_min": 0.0
+  },
+  "normalization": "Per-feature mean and population standard deviation over new_cal's samples and six frames; standard deviation floor 1e-6. No heldout statistic or parent model is used.",
+  "inputs": "Only x acoustic features enter the model. Speaker, record and filenames are excluded; labels only enter training cross-entropy or final evaluation.",
+  "hcsn": {
+    "cells": 16,
+    "states_per_cell": 4,
+    "fixed_financial_coefficients": 448,
+    "fixed_parameters": {
+      "eta": 0.7,
+      "amplitude": 0.0004,
+      "kappa": 2.0
+    },
+    "initial_state": "x=.05,z=w=.1,h=1.62R(.05,.1), identical cells; fixed parameters make this a fixed physical state too.",
+    "drive": ".05*tanh(Linear16to16(frame))",
+    "physical_connection": ".5*tanh(raw_connection)/16, hence row absolute sum < .5",
+    "readout": "Only the actual emitted normalized boundary b(z)/.001 from the wire's direct Chebyshev recurrence; subtract initial emitted boundary and divide by fixed .05. Concatenate six-frame mean and last message, 32 features; learned affine32to10. Classifier never receives a,h,z,w directly.",
+    "trained": "All input matrix/bias, 256 raw recurrent connections and readout matrix/bias. Financial table and eta/e/kappa are fixed.",
+    "gradient": "Ordinary Torch graph except a first-order custom VJP for the actual six-Newton program; its forward executes all stages and its backward uses the complete finite-iteration derivative. Not the ideal inverse derivative; no double-backward claim.",
+    "events": "Downward sign changes of consecutive actual SSPRK substep endpoints, x_n>0>=x_(n+1). Record counts per sample/cell and active-unit fraction; not a rigorous continuous no-missed-root count or a reset rule."
+  },
+  "linearized_hcsn": "Same 16 cells, initialization, parameter shapes, receiver, boundary, transport, integration, batches and boundary-only readout. K=K0, R=R0+Rx0(x-.05)+Rz0(z-.1). At x=d this preserves the entire initial vector-field Jacobian; it does not preserve K's separate derivative or the global nonlinear field. All actual stage-domain and R-range guards must pass; do not transfer the original global invariance theorem or clip an invalid risk.",
+  "pretraining_design_change": "The earlier frozen speech_models.py eight-cell/all-state encoder and 850-parameter synthetic qualification remain unchanged. Before any real-label training, the experiment was changed to a separate sixteen-cell/boundary-only encoder to test the user's downstream boundary communication mechanism directly. The three recurrent models now have identical trainable shapes and initialization sequence; the actual dynamical and readout variables still differ. No earlier real-data score exists for the discarded draft design.",
+  "lif": "16 leaky integrate-and-fire units; 96 substeps, leak=exp(-(1/128)/.1), input softplus(Linear16to16), .5*tanh(rawW)/16 recurrent previous spikes, threshold1, subtractive detached reset. Forward spikes are exact 0/1; backward fast-sigmoid slope1/(1+abs(v-1))^2. Readout concatenates whole-window firing rates and final membrane, affine32to10.",
+  "sdpa": "Six tokens, width8, learned positional embeddings, one pre-LayerNorm block, two 4-dimensional attention heads, noncausal SDPA, 8to16to8 GELU feedforward, no dropout; concatenate mean and final token, affine16to10.",
+  "selection_policy": "Exactly the last of 128 Adam updates; no early stopping, development selection, restarts, best-checkpoint or architecture search. Both new_dev and new_test are first evaluated only after training. The final train evaluation also occurs after updates.",
+  "quality_policy": "Completion, classification gate, and comparisons are separate. A test accuracy below .75 remains an observed failed quality gate, without tuning or replacing the result. The financial-kernel superiority gate requires both a >=.02 seed-mean difference and positive lower paired speaker interval against its linearized sibling.",
+  "uncertainty": {
+    "speaker_bootstrap_replicates": 4096,
+    "seed": 418217,
+    "random_generator": "numpy.random.Generator(numpy.random.PCG64(seed))",
+    "percentile_method": "linear",
+    "policy": "First compute each seed-by-speaker accuracy; average those three accuracies for each speaker, without probability or prediction ensembling. Paired-resample the same 12 speaker indices for both models. Percentile 95% interval is conditional on these three seeds and this historical panel; do not treat 1440 utterances as independent speakers. The superiority gate requires a strictly positive lower interval endpoint."
+  },
+  "timing": "CPU FP64, one numerical thread, sequential distinct model/seed jobs. Method window begins before source/data identity checks and training normalization, and includes initialization, all guarded updates, final three-split evaluations, and retained update arrays. Payload import/extraction/packing is reported separately. Historical feature extraction and network acquisition are not measured here. Fixed-update cost is not an equal-achieved-quality training-time comparison.",
+  "cooperative_seconds": 1680.0,
+  "execution": {
+    "cpu_cores": 1,
+    "numeric_threads": 1,
+    "memory_bytes": 2147483648,
+    "outer_limit_seconds": 1800
+  },
+  "failure_policy": "Guard, nonfinite, time or runtime failures retain partial progress and traces; no silent state/risk clipping, no changed-data retry and no altered optimizer budget. Incomplete configurations prevent a complete three-seed comparative claim.",
+  "scope": "Real ten-class recording recognition after a fixed untrained acoustic frontend. Historical speaker-disjoint panels, not a pristine external test. Short .75 model-time encoder horizon; success without crossings is continuous representation learning, not evidence of learned sustained firing. Similar parameter counts do not imply equal FLOPs or optimized baselines; no foundation-model, raw-waveform, energy, or global superiority claim."
+}
