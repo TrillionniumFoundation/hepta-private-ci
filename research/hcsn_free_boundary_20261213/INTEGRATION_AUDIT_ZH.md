@@ -73,6 +73,8 @@
 这是“某个 BP 训练产物如何准备发布”的合同，不是训练器，不是接受任意权重编辑器的证明。
 只有把真实 worker、终态回执、候选校验、注册和运行时消费者贯通，才能主张该训练闭环已集成。
 
+本轮变量投影的发布资格另需明确。[候选实现][candidate] 实际强制 `gradient_parameters == expected.trainable_parameters`，并要求 BP rule、完整 cell 覆盖和既定 steps；[现有测试][candidate-tests] 将 40 个声明参数的梯度覆盖改为 39 后要求拒绝。如果 admitted 集合包括 11 个上游自由参数和 6 个 ridge 头权重，仅有 11 个真实上游梯度就不满足该门，不能把精确求解伪记为头参数 BP。另一方面，此接口只是预先绑定一个整数，没有枚举张量或定义解析派生头是否属于独立可训练参数，因此不能断言所有变量投影方案必被拒。本轮脚本没有产生 handoff/binding，未取得旧发布资格。合理后续是版本化的混合训练合同，分别绑定独立优化参数与解析头、目标和 lambda、头驻点残差、上游梯度覆盖及 solver/源码身份；当前保护门保持不变。机器证据的 `candidate_contract_followup` 记录本次追加复核身份。
+
 研究训练则确有具体路径：[run_fits.py][fits] 启动 [training.py][training]，
 后者执行 `make_model → Adam → loss.backward → optimizer.step`。
 最新快照的 `bench/run.py` 也有独立 NumPy 梯度及 Adam 更新。
@@ -146,6 +148,7 @@ HCSN 模块和 crate tests 属于这条 Rust 工程测试路径。
 [taskflow-test]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e76b324a27d8fdb4a3aeddbf2794123c860c48d5/codex-rs/hepta-automation/tests/hcsn_taskflow.rs
 [effect-host]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e76b324a27d8fdb4a3aeddbf2794123c860c48d5/codex-rs/hepta-agentd/src/automation_effect_host.rs
 [candidate]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e76b324a27d8fdb4a3aeddbf2794123c860c48d5/codex-rs/hepta-learning-artifacts/src/hcsn_candidate.rs
+[candidate-tests]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e76b324a27d8fdb4a3aeddbf2794123c860c48d5/codex-rs/hepta-learning-artifacts/src/hcsn_candidate_tests.rs
 [fits]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e76b324a27d8fdb4a3aeddbf2794123c860c48d5/tools/hcsn/unified_cell_r12_20261031/run_fits.py
 [training]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e76b324a27d8fdb4a3aeddbf2794123c860c48d5/tools/hcsn/unified_cell_r12_20261031/training.py
 [blocking]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e76b324a27d8fdb4a3aeddbf2794123c860c48d5/.github/workflows/blocking-ci.yml
