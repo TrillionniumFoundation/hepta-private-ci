@@ -1,5 +1,6 @@
 use codex_utils_cargo_bin::cargo_bin;
 use codex_utils_cargo_bin::runfiles::Runfiles;
+use pretty_assertions::assert_eq;
 use std::env;
 use std::error::Error;
 use std::fs;
