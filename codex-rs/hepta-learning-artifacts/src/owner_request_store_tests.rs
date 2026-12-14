@@ -130,5 +130,6 @@ fn journal_store_requires_a_private_root_before_creating_host_directories() {
     let store = FsOwnerDurableStoreV1::from_owner(&owner).fixture("private store");
     assert_eq!(store.binding().trust_digest(), owner.trust_digest());
     assert_eq!(store.binding().storage_binding(), owner.storage_binding);
-    assert_eq!(store.root(), directory.path());
+    let expected_root = fs::canonicalize(directory.path()).fixture("canonical private root");
+    assert_eq!(store.root(), expected_root.as_path());
 }
