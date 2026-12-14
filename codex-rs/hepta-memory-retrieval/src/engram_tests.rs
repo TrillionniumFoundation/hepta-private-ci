@@ -1162,7 +1162,7 @@ fn structural_ceiling_fixture() -> (
             )
         })
         .collect::<Vec<_>>();
-    let mut synapses = Vec::with_capacity(32_768);
+    let mut synapses = Vec::with_capacity(/*capacity*/ 32_768);
     for source in 1..=4096_u64 {
         for offset in 1..=8_u64 {
             let target = ((source - 1 + offset) % 4096) + 1;
@@ -1170,7 +1170,7 @@ fn structural_ceiling_fixture() -> (
                 &format!("ceiling-node:{source:04}"),
                 &format!("ceiling-node:{target:04}"),
                 SynapseRelationV1::Associative,
-                FixedQ32::from_raw(1_i64 << 20),
+                FixedQ32::from_raw(/*raw*/ 1_i64 << 20),
             ));
         }
     }
@@ -1208,7 +1208,7 @@ fn indexed_fixture() -> EngramSnapshotV1 {
         let name = format!("cell:{i:03}");
         let mut supports = vec![support(u64::try_from(i + 1).expect("record"))];
         if i % 11 == 0 {
-            supports.push(support(700));
+            supports.push(support(/*number*/ 700));
             supports.sort();
         }
         let mut n = node(
@@ -1238,13 +1238,13 @@ fn indexed_fixture() -> EngramSnapshotV1 {
             &name,
             &other,
             SynapseRelationV1::Contradicts,
-            FixedQ32::from_raw(1),
+            FixedQ32::from_raw(/*raw*/ 1),
         ));
         edges.push(synapse(
             &other,
             &name,
             SynapseRelationV1::Contradicts,
-            FixedQ32::from_raw(1),
+            FixedQ32::from_raw(/*raw*/ 1),
         ));
     }
     nodes.reverse();
@@ -1267,7 +1267,7 @@ fn indexed_settling_matches_reference_across_hops_populations_and_limits() {
     );
     let cue = cue();
     let unit = FixedQ32::ONE.raw();
-    let retrieval = retrieval_policy(9);
+    let retrieval = retrieval_policy(/*maximum_results*/ 9);
     for count in [0, 1, 13, 77] {
         let candidates = (1..=count)
             .map(|n| {
@@ -1321,8 +1321,8 @@ fn indexed_validation_rejects_changes_and_preserves_error_priority() {
     let cue = cue();
     let union = build_candidate_union(
         &cue,
-        &retrieval_policy(1),
-        vec![candidate(1, FixedQ32::ONE.raw())],
+        &retrieval_policy(/*maximum_results*/ 1),
+        vec![candidate(/*number*/ 1, FixedQ32::ONE.raw())],
     )
     .expect("union");
     let policy = EngramDynamicsPolicyV1::product_default().expect("policy");
@@ -1347,12 +1347,12 @@ fn indexed_validation_rejects_changes_and_preserves_error_priority() {
     modified.synapses[2].support_digest = Digest32::ZERO;
     reject(&modified, EngramErrorV1::EmptyDigest("synapse_support"));
     let mut modified = snapshot.clone();
-    modified.synapses.swap(1, 2);
+    modified.synapses.swap(/*a*/ 1, /*b*/ 2);
     reject(&modified, EngramErrorV1::NonCanonical("synapses"));
     modified.synapses[2].target_node_id = id("absent");
     reject(&modified, EngramErrorV1::MissingSynapseEndpoint);
     let mut modified = snapshot.clone();
-    modified.nodes.swap(0, 1);
+    modified.nodes.swap(/*a*/ 0, /*b*/ 1);
     modified.nodes[0].support.clear();
     reject(&modified, EngramErrorV1::NonCanonical("nodes"));
     let mut modified = snapshot.clone();
@@ -1378,7 +1378,7 @@ fn indexed_validation_rejects_changes_and_preserves_error_priority() {
 #[ignore = "target-host alternating reference and indexed full-ceiling recall"]
 fn target_host_hnmf_indexed_alternating_full_ceiling() {
     let (cue, candidates, snapshot, _) = structural_ceiling_fixture();
-    let retrieval = retrieval_policy(16);
+    let retrieval = retrieval_policy(/*maximum_results*/ 16);
     let policy = EngramDynamicsPolicyV1::product_default().expect("policy");
     let before = || {
         let t = std::time::Instant::now();
@@ -1629,7 +1629,7 @@ mod reference {
                     .flat_map(|synapses| synapses.iter().copied())
                 {
                     traversed_synapses = traversed_synapses
-                        .checked_add(1)
+                        .checked_add(/*rhs*/ 1)
                         .ok_or(EngramErrorV1::Arithmetic)?;
                     let source = activation
                         .get(&synapse.source_node_id)
@@ -1951,7 +1951,7 @@ mod reference {
     }
 
     fn strictly_sorted_by<T, K: Ord>(values: &[T], key: impl Fn(&T) -> K) -> bool {
-        values.windows(2).all(|pair| key(&pair[0]) < key(&pair[1]))
+        values.windows(/*size*/ 2).all(|pair| key(&pair[0]) < key(&pair[1]))
     }
 }
 
@@ -2001,9 +2001,9 @@ impl EngramRecallReceiptV1 {
             if !active_ids.insert(node.node_id.clone()) {
                 return Err(EngramErrorV1::DuplicateNode(node.node_id.to_string()));
             }
-            let population_count = population_counts.entry(node.population).or_insert(0);
+            let population_count = population_counts.entry(node.population).or_insert(/*default*/ 0);
             *population_count = population_count
-                .checked_add(1)
+                .checked_add(/*rhs*/ 1)
                 .ok_or(EngramErrorV1::Arithmetic)?;
             if *population_count > MAX_ACTIVE_PER_POPULATION {
                 return Err(EngramErrorV1::ActivePopulationLimitExceeded);
@@ -2076,13 +2076,13 @@ impl EngramRecallReceiptV1 {
             return Err(EngramErrorV1::AuthorityGranted);
         }
         self.resources.validate()?;
-        if usize::try_from(self.resources.traversed_synapses).unwrap_or(0)
+        if usize::try_from(self.resources.traversed_synapses).unwrap_or(/*default*/ 0)
             < self.activation_paths.len().max(self.contradictions.len())
             || self.resources.settling_steps != self.settling_steps
             || usize::try_from(self.resources.active_nodes).unwrap_or(usize::MAX)
                 != self.active_nodes.len()
-            || usize::try_from(self.resources.expanded_nodes).unwrap_or(0) < self.active_nodes.len()
-            || usize::try_from(self.resources.candidate_records).unwrap_or(0)
+            || usize::try_from(self.resources.expanded_nodes).unwrap_or(/*default*/ 0) < self.active_nodes.len()
+            || usize::try_from(self.resources.candidate_records).unwrap_or(/*default*/ 0)
                 < self.selected_support.len()
         {
             return Err(EngramErrorV1::NonCanonical("engram_resources"));
@@ -2151,7 +2151,7 @@ impl EngramRecallReceiptV1 {
 #[test]
 fn streamed_receipt_matches_flat_encoding_and_rechecks_the_tail() {
     for supports in [2, 127, 512] {
-        let (_, _, mut receipt) = ranking_fixture_with_outside_support(2, supports);
+        let (_, _, mut receipt) = ranking_fixture_with_outside_support(/*nodes_per_population*/ 2, supports);
         assert_eq!(receipt.compute_receipt_digest(), receipt.flat_digest());
         assert_eq!(receipt.validate(), Ok(()));
         let tail = receipt
@@ -2161,8 +2161,8 @@ fn streamed_receipt_matches_flat_encoding_and_rechecks_the_tail() {
             .support
             .last_mut()
             .expect("last support");
-        tail.record_id = id(&"z".repeat(128));
-        tail.record_revision = revision(17);
+        tail.record_id = id(&"z".repeat(/*n*/ 128));
+        tail.record_revision = revision(/*value*/ 17);
         assert_eq!(receipt.compute_receipt_digest(), receipt.flat_digest());
         assert_eq!(
             receipt.validate(),
@@ -2176,7 +2176,7 @@ fn streamed_receipt_matches_flat_encoding_and_rechecks_the_tail() {
             .last_mut()
             .expect("last active")
             .support
-            .swap(0, 1);
+            .swap(/*a*/ 0, /*b*/ 1);
         receipt.receipt_digest = receipt.flat_digest();
         assert_eq!(
             receipt.validate(),
@@ -2194,7 +2194,7 @@ fn streamed_receipt_preserves_relation_and_support_framing() {
     let candidates = (1..=77)
         .map(|i| candidate(i, FixedQ32::ONE.raw()))
         .collect();
-    let union = build_candidate_union(&cue, &retrieval_policy(16), candidates).expect("union");
+    let union = build_candidate_union(&cue, &retrieval_policy(/*maximum_results*/ 16), candidates).expect("union");
     let snapshot = indexed_fixture();
     let mut receipt = settle_engram(&cue, &union, &snapshot, &policy).expect("settled");
     assert!(!receipt.activation_paths.is_empty());
@@ -2221,7 +2221,7 @@ fn streamed_receipt_preserves_relation_and_support_framing() {
 #[test]
 #[ignore = "alternating full receipt validation with out-of-cut support"]
 fn target_host_hnmf_receipt_alternating_outside_support() {
-    let (_, _, receipt) = ranking_fixture_with_outside_support(MAX_ACTIVE_PER_POPULATION, 512);
+    let (_, _, receipt) = ranking_fixture_with_outside_support(MAX_ACTIVE_PER_POPULATION, /*supports_per_node*/ 512);
     assert_eq!(receipt.active_nodes.len(), 448);
     let support_events: usize = receipt.active_nodes.iter().map(|n| n.support.len()).sum();
     assert_eq!(support_events, 229_376);
