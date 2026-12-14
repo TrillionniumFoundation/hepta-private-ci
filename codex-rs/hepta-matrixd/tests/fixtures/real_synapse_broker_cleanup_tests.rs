@@ -36,7 +36,9 @@ async fn broker_shutdown_refuses_to_delete_unexpected_directory_contents() -> Re
         .expect_err("a nonempty broker directory must fail explicit cleanup");
 
     assert_eq!(
-        error.downcast_ref::<std::io::Error>().map(std::io::Error::kind),
+        error
+            .downcast_ref::<std::io::Error>()
+            .map(std::io::Error::kind),
         Some(std::io::ErrorKind::DirectoryNotEmpty)
     );
     assert!(!broker_socket.exists());
@@ -66,7 +68,9 @@ async fn broker_start_rejects_an_existing_unowned_directory() -> Result<()> {
             .context("an existing broker directory must not grant cleanup ownership")?;
 
         assert_eq!(
-            error.downcast_ref::<std::io::Error>().map(std::io::Error::kind),
+            error
+                .downcast_ref::<std::io::Error>()
+                .map(std::io::Error::kind),
             Some(std::io::ErrorKind::AlreadyExists)
         );
         assert!(broker_root.is_dir());
