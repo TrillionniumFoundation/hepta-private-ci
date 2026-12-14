@@ -1,0 +1,163 @@
+{
+  "schema": "hepta.ndu.public-aggregate.v1",
+  "scope": "Hashes and aggregate results only. Actual fitted-law results are not evidence of out-of-sample profitability.",
+  "initial_native_checks": [
+    {
+      "source_sha256": "8a40b9bbc02b193c4bf5aff461c645cf45ebfe16a42f0cc270f063c27c6a6a60",
+      "estimator_status": "superseded_initial_pool_including_no_input_origins",
+      "models": [
+        {
+          "name": "selected",
+          "objective": "preclipped_cash_instant",
+          "atoms": 1400,
+          "panels": 30,
+          "full_domain_points": 12078,
+          "initial_value": "0",
+          "max_coefficient_score_error": 5.987807392857455e-15,
+          "max_first_score_error": 1.5417488997338066e-15,
+          "max_value_error": 0.0,
+          "max_full_fp32_score_bound": 0.0001679951665368339,
+          "max_observed_fp32_score_error": 2.423831352628125e-06,
+          "max_observed_fp32_policy_regret": 4.1765689611022605e-15,
+          "credit_dependent_panels": 21,
+          "history_states": 43293,
+          "history_root_exact": "0",
+          "zero_credit_model_regret": "0"
+        },
+        {
+          "name": "original",
+          "objective": "preclipped_cash_instant",
+          "atoms": 1400,
+          "panels": 30,
+          "full_domain_points": 12078,
+          "initial_value": "0",
+          "max_coefficient_score_error": 5.987807392857455e-15,
+          "max_first_score_error": 1.5417488997338066e-15,
+          "max_value_error": 0.0,
+          "max_full_fp32_score_bound": 0.0001679951665368339,
+          "max_observed_fp32_score_error": 2.423831352628125e-06,
+          "max_observed_fp32_policy_regret": 4.1765689611022605e-15,
+          "credit_dependent_panels": 21,
+          "history_states": 43293,
+          "history_root_exact": "0",
+          "zero_credit_model_regret": "0"
+        },
+        {
+          "name": "drift",
+          "objective": "preclipped_cash_instant",
+          "atoms": 1400,
+          "panels": 30,
+          "full_domain_points": 11628,
+          "initial_value": "0",
+          "max_coefficient_score_error": 6.00483088749671e-15,
+          "max_first_score_error": 1.5720260007896925e-15,
+          "max_value_error": 0.0,
+          "max_full_fp32_score_bound": 0.00015423523594425837,
+          "max_observed_fp32_score_error": 1.9519808384261163e-06,
+          "max_observed_fp32_policy_regret": 8.408824731886871e-15,
+          "credit_dependent_panels": 22,
+          "history_states": 43538,
+          "history_root_exact": "0",
+          "zero_credit_model_regret": "0"
+        }
+      ]
+    },
+    {
+      "source_sha256": "e30c42eb5fdb08963f255b323a362bd90b262240bdddc2e31ecd7fa480cabb86",
+      "estimator_status": "superseded_initial_pool_including_no_input_origins",
+      "models": [
+        {
+          "name": "selected",
+          "objective": "raw_cash_before_outer_clip",
+          "atoms": 1400,
+          "panels": 30,
+          "full_domain_points": 25656,
+          "initial_value": "0",
+          "max_coefficient_score_error": 5.987807392857455e-15,
+          "max_first_score_error": 1.2988808418367348e-15,
+          "max_value_error": 0.0,
+          "max_full_fp32_score_bound": 0.0001679951665368339,
+          "max_observed_fp32_score_error": 3.564823232744373e-06,
+          "max_observed_fp32_policy_regret": 1.0730844828225729e-13,
+          "credit_dependent_panels": 24,
+          "history_states": 51169,
+          "history_root_exact": "0",
+          "zero_credit_model_regret": "0"
+        },
+        {
+          "name": "original",
+          "objective": "raw_cash_before_outer_clip",
+          "atoms": 1400,
+          "panels": 30,
+          "full_domain_points": 25656,
+          "initial_value": "0",
+          "max_coefficient_score_error": 5.987807392857455e-15,
+          "max_first_score_error": 1.2988808418367348e-15,
+          "max_value_error": 0.0,
+          "max_full_fp32_score_bound": 0.0001679951665368339,
+          "max_observed_fp32_score_error": 3.564823232744373e-06,
+          "max_observed_fp32_policy_regret": 1.0730844828225729e-13,
+          "credit_dependent_panels": 24,
+          "history_states": 51169,
+          "history_root_exact": "0",
+          "zero_credit_model_regret": "0"
+        },
+        {
+          "name": "drift",
+          "objective": "raw_cash_before_outer_clip",
+          "atoms": 1400,
+          "panels": 30,
+          "full_domain_points": 25098,
+          "initial_value": "0",
+          "max_coefficient_score_error": 6.00483088749671e-15,
+          "max_first_score_error": 1.2938633540372671e-15,
+          "max_value_error": 0.0,
+          "max_full_fp32_score_bound": 0.00015423523594425837,
+          "max_observed_fp32_score_error": 2.86102294921875e-06,
+          "max_observed_fp32_policy_regret": 4.3e-14,
+          "credit_dependent_panels": 24,
+          "history_states": 51169,
+          "history_root_exact": "0",
+          "zero_credit_model_regret": "0"
+        }
+      ]
+    }
+  ],
+  "independent_B_support_correction": {
+    "source_sha256": "8a40b9bbc02b193c4bf5aff461c645cf45ebfe16a42f0cc270f063c27c6a6a60",
+    "preserves_true_quote_gaps_and_future_missing_input": true,
+    "native_corrected_export_verification": "pending",
+    "models": [
+      {
+        "model": "selected",
+        "old_best_first_trade_value": -0.5320046354480247,
+        "restricted_pool_best_first_trade_value": -0.2776048035229424,
+        "restricted_pool_value": "0",
+        "all_initial_cell_values_zero": true,
+        "positive_first_trade_states": 0
+      },
+      {
+        "model": "original",
+        "old_best_first_trade_value": -0.5320046354480247,
+        "restricted_pool_best_first_trade_value": -0.2776048035229424,
+        "restricted_pool_value": "0",
+        "all_initial_cell_values_zero": true,
+        "positive_first_trade_states": 0
+      },
+      {
+        "model": "drift",
+        "old_best_first_trade_value": -0.5375419557020311,
+        "restricted_pool_best_first_trade_value": -0.26037402374420077,
+        "restricted_pool_value": "0",
+        "all_initial_cell_values_zero": true,
+        "positive_first_trade_states": 0
+      }
+    ]
+  },
+  "cash_constraint_on_declared_initial_model": {
+    "ndu_optimum": "0",
+    "cash_nonnegative_ndu_optimum": "0",
+    "attaining_policy": "always_wait",
+    "unknown_quote_gap_cash": "not_imputed; bound follows from declared NDU optimum and feasible zero-trade policy"
+  }
+}
