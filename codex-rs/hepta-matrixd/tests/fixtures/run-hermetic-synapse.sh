@@ -2314,6 +2314,40 @@ cleanup_fixture() {
     fi
   fi
 
+  # Failed qualification logs are diagnostic-only and must never enter the
+  # formally published artifact directory. Preserve this fixed credential-free
+  # file set before deleting the private fixture; the existing quarantine
+  # tombstone marks every retained byte non-promotable.
+  if [[ -n "$artifacts_staging_dir" && "$artifacts_dir" == "$artifacts_staging_dir" ]] \
+    && ((fixture_rc != 0 || cleanup_error != 0)); then
+    local failure_evidence_name
+    for failure_evidence_name in \
+      test.log \
+      synapse.log \
+      synapse-loopback-proxy.log \
+      agentd-build.jsonl \
+      matrixd-build.jsonl \
+      test-build.jsonl \
+      process-identity-ledger.json; do
+      if [[ ! -e "$fixture_root/$failure_evidence_name" \
+        && ! -L "$fixture_root/$failure_evidence_name" ]]; then
+        continue
+      fi
+      if [[ -L "$fixture_root/$failure_evidence_name" \
+        || ! -f "$fixture_root/$failure_evidence_name" \
+        || "$("$stat_bin" -f '%Lp' "$fixture_root/$failure_evidence_name")" != 600 \
+        || "$("$stat_bin" -f '%l' "$fixture_root/$failure_evidence_name")" != 1 ]]; then
+        echo "failed qualification evidence has unsafe type/mode/links: $failure_evidence_name" >&2
+        cleanup_error=1
+      elif ! durable_install_file \
+        "$fixture_root/$failure_evidence_name" \
+        "$artifacts_staging_dir/failed-$failure_evidence_name" 600; then
+        echo "failed to retain diagnostic evidence: $failure_evidence_name" >&2
+        cleanup_error=1
+      fi
+    done
+  fi
+
   case "$fixture_root" in
     "$fixture_tmp_base"/r4.*)
       if ! make_runtime_tree_removable "$runtime_tmp_root"; then
