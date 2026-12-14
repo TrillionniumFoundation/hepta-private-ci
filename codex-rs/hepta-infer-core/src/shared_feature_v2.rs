@@ -871,7 +871,12 @@ mod tests {
             ),
             Err(SharedFeatureErrorV2::Fenced)
         );
-        assert!(cache.get(/*now_ms*/ 2, &stale).expect("stale lookup").is_none());
+        assert!(
+            cache
+                .get(/*now_ms*/ 2, &stale)
+                .expect("stale lookup")
+                .is_none()
+        );
         assert_eq!(
             cache.revoke_before_epoch(&principal, &purpose, /*minimum_epoch*/ 2),
             0
@@ -901,7 +906,12 @@ mod tests {
                 Arc::from([3_i64]),
             )
             .expect("unrelated scope");
-        assert!(cache.get(/*now_ms*/ 3, &current).expect("new lookup").is_some());
+        assert!(
+            cache
+                .get(/*now_ms*/ 3, &current)
+                .expect("new lookup")
+                .is_some()
+        );
         assert_eq!(frame.features_q24.as_ref(), &[1]);
     }
 
@@ -1029,11 +1039,7 @@ mod tests {
         );
         assert!(cache.get(/*now_ms*/ 2, &old).expect("lookup").is_some());
         assert_eq!(
-            cache.revoke_before_epoch(
-                &old.principal_id,
-                &old.purpose_id,
-                /*minimum_epoch*/ 4
-            ),
+            cache.revoke_before_epoch(&old.principal_id, &old.purpose_id, /*minimum_epoch*/ 4),
             1
         );
         let current = identity("p", "purpose", /*epoch*/ 4);
