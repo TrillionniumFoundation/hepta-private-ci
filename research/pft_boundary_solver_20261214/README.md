@@ -40,3 +40,5 @@ python3 research/pft_boundary_solver_20261214/reachability/qualify_reachability.
 Reward qualification requires NumPy, SciPy and mpmath; its exact environment and original results are retained. The affine and reachability qualifiers use the standard library. Run native checks through the repository's `just test` entry and pinned Rust toolchain, as specified by `AGENTS.md`.
 
 The code generates candidates, numerical bounds and research evidence. Full nonlinear parameter recovery, held-out model quality, complete distributed training cost and live adoption remain separate, explicitly tracked goals.
+
+- [非二次参数边界控制：精确模型、首次结果与独立读回](finite_boundary_control/README.zh-CN.md)。

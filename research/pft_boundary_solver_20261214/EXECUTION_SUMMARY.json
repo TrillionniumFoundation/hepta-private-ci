@@ -1,8 +1,8 @@
 {
   "schema": "hepta.pft-boundary.execution-summary.v1",
-  "snapshot_time_utc": "2026-12-14T16:21:22.796796+00:00",
+  "snapshot_time_utc": "2026-12-14T16:40:40.981590+00:00",
   "user_timezone": "America/New_York",
-  "snapshot_kind": "Research checkpoint with verified stats-only SDD native ingress",
+  "snapshot_kind": "Verified native statistics and first exact nonquadratic finite parameter control checkpoint",
   "repository_audit": {
     "default_heads_inventoried": 37,
     "all_historical_branches_line_by_line": false,
@@ -115,5 +115,22 @@
     "Raw failures and negative model/cost results are retained.",
     "Finite test counts do not represent independent large models or production deployments.",
     "Stats-only native ingress is now verified for a separately declared SDD numerical profile. Broader PSD, source truth, joint row realizability and production adoption remain distinct goals."
-  ]
+  ],
+  "finite_parameter_control": {
+    "source_manifest": "finite_boundary_control/SOURCE_MANIFEST.json",
+    "local_first_passed": true,
+    "fixed_models": 6,
+    "enumerated_grid_paths": 27810,
+    "message_packets": 1677,
+    "instantaneous_edges": 2236,
+    "zero_factor_packets": 175,
+    "rejections": 10,
+    "independent_global_checks": 13,
+    "independent_checks_per_model": 14,
+    "local_core_wall_seconds": 0.6353294489999826,
+    "cloud_receipt_obtained": false,
+    "llm_checkpoint_used": false,
+    "physical_asynchronous_message_experiment": false,
+    "other_input_response_decreased_all_six": true
+  }
 }
