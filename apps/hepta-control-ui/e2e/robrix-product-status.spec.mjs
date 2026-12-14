@@ -205,6 +205,9 @@ for(const width of [1280,640])for(const scenario of ['timeout','navigation','bac
   await settle();expect(ownerCount()).toBe(beforeCancellation+1);
   await expect.poll(async()=> (await observedText('timed-out','timedOut')).passed,{timeout:15000,intervals:[250]}).toBe(true);
   const timeoutReply=await timeoutLegacy;expect(timeoutReply.status()).toBe(503);
+  // Release the held real owner response only after timeout and single-flight
+  // are confirmed, before requiring the runtime response to finish.
+  await held.finish();
   let runtimeCompletionTimer;
   try{
    const finished=await Promise.race([
@@ -227,7 +230,8 @@ for(const width of [1280,640])for(const scenario of ['timeout','navigation','bac
   await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true})));
   expectedState='noObservation';
  }
- await held.finish();expect(ownerCount()).toBe(beforeCancellation+1);
+ if(scenario!=='timeout')await held.finish();
+ expect(ownerCount()).toBe(beforeCancellation+1);
  const late=await observedText('late-after-'+scenario,expectedState);expect(late.passed).toBe(true);
  await expect.poll(()=>networkFailures.filter(f=>f.id===held.requestId).length).toBe(1);
  cancellations.push({requestId:held.requestId,phase:scenario});
