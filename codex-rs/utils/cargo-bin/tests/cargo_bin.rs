@@ -38,6 +38,7 @@ fn cargo_bin_preserves_optional_bazel_lookup() -> Result<(), Box<dyn Error>> {
         match scenario.as_str() {
             "bazel-absent"
             | "bazel-undeclared-sibling"
+            | "bazel-undeclared-sibling-with-other-binary"
             | "cargo-absent"
             | "cargo-absent-manifest"
             | "cargo-path-only"
@@ -162,6 +163,7 @@ fn cargo_bin_preserves_optional_bazel_lookup() -> Result<(), Box<dyn Error>> {
         for scenario in [
             "bazel-absent",
             "bazel-undeclared-sibling",
+            "bazel-undeclared-sibling-with-other-binary",
             "declared-primary",
             "declared-underscore",
             "invalid-primary",
@@ -207,6 +209,15 @@ fn cargo_bin_preserves_optional_bazel_lookup() -> Result<(), Box<dyn Error>> {
                     command
                         .env("RUNFILES_MANIFEST_ONLY", "1")
                         .env("RUNFILES_MANIFEST_FILE", directory.join("absent-manifest"));
+                }
+                "bazel-undeclared-sibling-with-other-binary" => {
+                    command
+                        .env("RUNFILES_MANIFEST_ONLY", "1")
+                        .env("RUNFILES_MANIFEST_FILE", &manifest)
+                        .env(
+                            "CARGO_BIN_EXE_codex-cargo-bin-unrelated-fixture",
+                            "_main/cargo-bin-fixture",
+                        );
                 }
                 "declared-primary" | "declared-underscore" | "invalid-primary" => {
                     if manifest_resolution {
