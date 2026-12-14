@@ -22,7 +22,7 @@ fn request() -> TrainingRequest {
     TrainingRequest {
         artifact_id: id("bellman-1"),
         producer_id: id("trainer-1"),
-        generation: must(Generation::new(1)),
+        generation: must(Generation::new(/*value*/ 1)),
         gamma: FixedQ32::from_raw(1_i64 << 31),
         dataset: DatasetSnapshot {
             snapshot_id: id("dataset-1"),

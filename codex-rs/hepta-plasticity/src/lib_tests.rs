@@ -80,7 +80,7 @@ fn legacy_request() -> ProposalRequest {
         candidate_generation: generation(2),
         evaluation_digest: digest(b"evaluation"),
         evaluation_eligible: true,
-        maximum_absolute_delta: FixedQ32::from_raw(10),
+        maximum_absolute_delta: FixedQ32::from_raw(/*raw*/ 10),
         parameter_deltas: vec![ParameterDelta {
             parameter_id: id("parameter:1"),
             delta: FixedQ32::from_raw(5),
@@ -121,8 +121,8 @@ fn parameter_delta(layer: &str, parameter: &str, value: i64, evidence: &[u8]) ->
         layer_id: id(layer),
         parameter_id: id(parameter),
         delta: FixedQ32::from_raw(value),
-        lower_bound: FixedQ32::from_raw(-10),
-        upper_bound: FixedQ32::from_raw(10),
+        lower_bound: FixedQ32::from_raw(/*raw*/ -10),
+        upper_bound: FixedQ32::from_raw(/*raw*/ 10),
         evidence_digest: digest(evidence),
     }
 }
@@ -456,15 +456,15 @@ fn update_candidates_reject_empty_zero_duplicate_and_unprofiled_deltas() {
 #[test]
 fn update_candidates_reject_bad_bounds_and_missing_evidence() {
     let mut request = v2_request();
-    request.candidates[0].parameter_deltas[0].lower_bound = FixedQ32::from_raw(5);
-    request.candidates[0].parameter_deltas[0].upper_bound = FixedQ32::from_raw(-5);
+    request.candidates[0].parameter_deltas[0].lower_bound = FixedQ32::from_raw(/*raw*/ 5);
+    request.candidates[0].parameter_deltas[0].upper_bound = FixedQ32::from_raw(/*raw*/ -5);
     assert_eq!(
         propose_v2(request),
         Err(Error::InvertedBounds("parameter:b".to_string()))
     );
 
     let mut request = v2_request();
-    request.candidates[0].parameter_deltas[0].upper_bound = FixedQ32::from_raw(-4);
+    request.candidates[0].parameter_deltas[0].upper_bound = FixedQ32::from_raw(/*raw*/ -4);
     assert_eq!(
         propose_v2(request),
         Err(Error::DeltaOutsideBounds("parameter:b".to_string()))
