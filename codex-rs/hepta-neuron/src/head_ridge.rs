@@ -5,6 +5,8 @@
 //! integer residual bounds their distance from the unique real minimizer.
 //! The result is an immutable candidate in the source generation. Its owner
 //! still supplies feature/target semantics and evaluates downstream behavior.
+//! The separate SDD entry solves a declared convex quadratic without asserting
+//! that finite bounded rows jointly realize those declared coefficients.
 
 use std::collections::BTreeSet;
 use std::fmt;
@@ -14,6 +16,8 @@ use codex_hepta_types::StableId;
 
 use crate::CellHeadV1;
 use crate::HeadStatisticsV1;
+use crate::HeadLearningContractV1;
+use crate::HeadSddMomentsV1;
 use crate::MAX_CELL_HEAD_Q24_V1;
 use crate::canonical_cell_head_digest_v1;
 
@@ -119,8 +123,42 @@ pub fn compile_head_ridge_v1(
     prior: &CellHeadV1,
     config: &HeadRidgeConfigV1,
 ) -> Result<HeadRidgeSolutionV1, HeadRidgeErrorV1> {
+    compile_ridge_moments(RidgeMoments {
+        contract: statistics.contract(), sample_count: statistics.sample_count(),
+        gram_q48: statistics.gram_q48(), rhs_q48: statistics.rhs_q48(),
+        digest: statistics.digest().map_err(|_| HeadRidgeErrorV1::Binding)?,
+    }, prior, config)
+}
+
+/// Solve a checked convex quadratic declaration, without claiming honest rows.
+/// The statistics digest uses the separate SDD-declaration identity domain.
+pub fn compile_head_sdd_ridge_v1(
+    moments: &HeadSddMomentsV1,
+    prior: &CellHeadV1,
+    config: &HeadRidgeConfigV1,
+) -> Result<HeadRidgeSolutionV1, HeadRidgeErrorV1> {
+    compile_ridge_moments(RidgeMoments {
+        contract: moments.contract(), sample_count: moments.sample_count(),
+        gram_q48: moments.gram_q48(), rhs_q48: moments.rhs_q48(), digest: moments.digest(),
+    }, prior, config)
+}
+
+// Only the two checked concrete types above can reach this private view.
+struct RidgeMoments<'a> {
+    contract: &'a HeadLearningContractV1,
+    sample_count: usize,
+    gram_q48: &'a [i128],
+    rhs_q48: &'a [i128],
+    digest: Digest32,
+}
+
+fn compile_ridge_moments(
+    statistics: RidgeMoments<'_>,
+    prior: &CellHeadV1,
+    config: &HeadRidgeConfigV1,
+) -> Result<HeadRidgeSolutionV1, HeadRidgeErrorV1> {
     use HeadRidgeErrorV1 as E;
-    let contract = statistics.contract();
+    let contract = statistics.contract;
     contract.require_head(prior).map_err(|_| E::Binding)?;
     if config.regularization_q24 == 0 {
         return Err(E::InvalidRegularization);
@@ -131,11 +169,11 @@ pub fn compile_head_ridge_v1(
         return Err(E::Binding);
     }
     let width = contract.feature_width + 1;
-    let diagonal = (statistics.sample_count() as i128)
+    let diagonal = (statistics.sample_count as i128)
         .checked_mul(i128::from(config.regularization_q24))
         .and_then(|value| value.checked_mul(Q24))
         .ok_or(E::ArithmeticOverflow)?;
-    let mut hessian = statistics.gram_q48().to_vec();
+    let mut hessian = statistics.gram_q48.to_vec();
     for index in 0..width {
         let entry = &mut hessian[index * width + index];
         *entry = entry.checked_add(diagonal).ok_or(E::ArithmeticOverflow)?;
@@ -173,7 +211,7 @@ pub fn compile_head_ridge_v1(
             .copied()
             .chain([prior.bias_q24()[action]])
             .collect();
-        let rhs: Vec<_> = statistics.rhs_q48()[action * width..(action + 1) * width]
+        let rhs: Vec<_> = statistics.rhs_q48[action * width..(action + 1) * width]
             .iter()
             .zip(&original)
             .map(|(target, word)| {
@@ -268,7 +306,7 @@ pub fn compile_head_ridge_v1(
     .map_err(|_| E::ParameterRange)?;
     Ok(HeadRidgeSolutionV1 {
         candidate,
-        statistics_digest: statistics.digest().map_err(|_| E::Binding)?,
+        statistics_digest: statistics.digest,
         source_head_digest: prior.head_digest(),
         maximum_normal_residual_q72: maximum_residual,
         per_action_error_upper_q24: maximum_error,
