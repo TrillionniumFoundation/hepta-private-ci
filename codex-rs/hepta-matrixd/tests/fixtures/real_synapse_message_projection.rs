@@ -26,6 +26,11 @@ pub(super) struct DecryptedMatrixTimeline {
 }
 
 impl DecryptedMatrixTimeline {
+    /// Number of decrypted text events, including physical replacement events.
+    pub(super) fn observed_text_event_count(&self) -> usize {
+        self.raw.len()
+    }
+
     pub(super) fn observe(
         &mut self,
         event: OriginalSyncRoomMessageEvent,

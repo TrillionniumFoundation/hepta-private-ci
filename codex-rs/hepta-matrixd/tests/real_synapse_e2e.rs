@@ -1264,8 +1264,8 @@ async fn run_real_synapse_qualification_inner(
     encrypted_matrix_a.sync_once(0).await?;
     encrypted_matrix_b.sync_once(0).await?;
     matrix.sync_once(0).await?;
-    let frozen_human_a_events = encrypted_matrix_a.seen.len();
-    let frozen_human_b_events = encrypted_matrix_b.seen.len();
+    let frozen_human_a_events = encrypted_matrix_a.timeline.observed_text_event_count();
+    let frozen_human_b_events = encrypted_matrix_b.timeline.observed_text_event_count();
     let frozen_raw_room_events = matrix.seen.len();
     for window in 1..=3 {
         tokio::time::sleep(Duration::from_millis(500)).await;
@@ -1281,11 +1281,11 @@ async fn run_real_synapse_qualification_inner(
             "Agent B provider count changed in freeze window {window}"
         );
         ensure!(
-            encrypted_matrix_a.seen.len() == frozen_human_a_events,
+            encrypted_matrix_a.timeline.observed_text_event_count() == frozen_human_a_events,
             "Agent A decrypted timeline changed in freeze window {window}"
         );
         ensure!(
-            encrypted_matrix_b.seen.len() == frozen_human_b_events,
+            encrypted_matrix_b.timeline.observed_text_event_count() == frozen_human_b_events,
             "Agent B decrypted timeline changed in freeze window {window}"
         );
         ensure!(

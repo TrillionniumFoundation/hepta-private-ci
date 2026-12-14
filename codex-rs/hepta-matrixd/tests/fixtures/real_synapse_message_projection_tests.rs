@@ -72,7 +72,7 @@ fn same_sender_replacements_render_one_message_and_retain_physical_events() -> R
     );
     timeline.assert_body_count(FINAL, /*expected*/ 1)?;
     timeline.assert_response_not_token_fragmented(AGENT, FINAL)?;
-    assert_eq!(timeline.raw.len(), 3);
+    assert_eq!(timeline.observed_text_event_count(), 3);
     assert_eq!(
         serde_json::to_value(&timeline.raw[0].content)?["body"],
         PREFIX
@@ -95,7 +95,7 @@ fn same_sender_replacements_render_one_message_and_retain_physical_events() -> R
         )?)
         .is_err());
     assert_eq!(timeline.seen, displayed);
-    assert_eq!(timeline.raw.len(), 4);
+    assert_eq!(timeline.observed_text_event_count(), 4);
     Ok(())
 }
 
