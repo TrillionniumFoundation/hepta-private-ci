@@ -7,6 +7,7 @@
 ## 阅读入口
 
 - [THEORY_AND_DECISION_ZH.md](THEORY_AND_DECISION_ZH.md)：金融模型如何映射、双贴合边界的非零风险梯度、持续发放条件、BP 与权重编辑的边界，以及 HIA 的职责。
+- [MOVING_BOUNDARY_THEORY_ZH.md](MOVING_BOUNDARY_THEORY_ZH.md)：移动边界的生成元闭合、共同负荷下的有效定价参数、冻结边界反例及完整隐函数 Jacobian。
 - [REPO_AUDIT_ZH.md](REPO_AUDIT_ZH.md)：主线完整文件清单与远端分支盘点、关键实现、较新研究线、真实正负实验及复现缺口。
 - [LATEST_RECHECK_ZH.md](LATEST_RECHECK_ZH.md)：本轮真正重新数值计算与仅复核历史日志的区分。
 - [RUNTIME_AND_HIA_ZH.md](RUNTIME_AND_HIA_ZH.md)：实际 Colab/Kaggle readiness、云任务状态，以及 live HIA profile 的能力范围。
