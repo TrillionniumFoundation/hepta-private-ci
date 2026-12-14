@@ -209,8 +209,7 @@ fn runtime_feature_context_accepts_distinct_private_cell_state() {
     assert_eq!(batch.generation(), request.generation);
     assert_eq!(batch.feature_vector_q24(), request.input_features_q24);
     assert_eq!(batch.cell_ids(), cells);
-    assert!(std::ptr::eq(
-        checked(batch.features_for_cell(&cells[0]).ok_or("missing first cell")),
-        checked(batch.features_for_cell(&cells[1]).ok_or("missing second cell")),
-    ));
+    let first: &[i64] = checked(batch.features_for_cell(&cells[0]).ok_or("missing first cell"));
+    let second: &[i64] = checked(batch.features_for_cell(&cells[1]).ok_or("missing second cell"));
+    assert!(std::ptr::eq(first, second));
 }
