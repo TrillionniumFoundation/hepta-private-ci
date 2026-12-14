@@ -121,25 +121,15 @@ async fn guardian_network_approval_preserves_action_and_outcome_routing() -> Res
         ("deny the network request", second_call_id, false),
     ] {
         let response_id = format!("{call_id}-parent");
-        mount_sse_once_match(
-            &server,
-            move |request: &wiremock::Request| {
-                !is_guardian_request(request)
-                    && request_body_contains(request, prompt)
-                    && !request_body_contains(request, call_id)
-            },
-            sse(vec![
-                ev_response_created(&response_id),
-                ev_function_call(
-                    call_id,
-                    "exec_command",
-                    &serde_json::to_string(&network_fetch_args(LOCAL_ENVIRONMENT_ID))?,
-                ),
-                ev_completed(&response_id),
-            ]),
-        )
-        .await;
-
+        let parent = sse(vec![
+            ev_response_created(&response_id),
+            ev_function_call(
+                call_id,
+                "exec_command",
+                &serde_json::to_string(&network_fetch_args(LOCAL_ENVIRONMENT_ID))?,
+            ),
+            ev_completed(&response_id),
+        ]);
         let review_id = format!("{call_id}-review");
         let decision = if approved {
             json!({
@@ -156,31 +146,29 @@ async fn guardian_network_approval_preserves_action_and_outcome_routing() -> Res
                 "rationale": denial,
             })
         };
-        let review = mount_sse_once_match(
-            &server,
-            move |request: &wiremock::Request| guardian_request_is_for(request, call_id),
-            sse(vec![
-                ev_response_created(&review_id),
-                ev_assistant_message(&format!("{review_id}-message"), &decision.to_string()),
-                ev_completed(&review_id),
-            ]),
-        )
-        .await;
-
+        let guardian = sse(vec![
+            ev_response_created(&review_id),
+            ev_assistant_message(&format!("{review_id}-message"), &decision.to_string()),
+            ev_completed(&review_id),
+        ]);
         let final_id = format!("{call_id}-final");
-        let completion = mount_sse_once_match(
+        let done = sse(vec![
+            ev_response_created(&final_id),
+            ev_assistant_message(
+                &format!("{final_id}-message"),
+                if approved { "approved" } else { "denied" },
+            ),
+            ev_completed(&final_id),
+        ]);
+        let responses = mount_network_response_fixture(
             &server,
-            move |request: &wiremock::Request| {
-                !is_guardian_request(request) && request_body_contains(request, call_id)
-            },
-            sse(vec![
-                ev_response_created(&final_id),
-                ev_assistant_message(
-                    &format!("{final_id}-message"),
-                    if approved { "approved" } else { "denied" },
-                ),
-                ev_completed(&final_id),
-            ]),
+            vec![NetworkTurnScript {
+                call_id: call_id.to_string(),
+                prompt: prompt.to_string(),
+                parent,
+                guardian: Some(guardian),
+                done,
+            }],
         )
         .await;
 
@@ -204,25 +192,26 @@ async fn guardian_network_approval_preserves_action_and_outcome_routing() -> Res
             event => anyhow::bail!("{call_id}: expected turn completion, received {event:?}"),
         }
 
-        actions.extend(guardian_network_actions(&review)?);
-        let requests = completion.requests();
+        actions.extend(guardian_network_actions(&responses.requests)?);
+        let requests = responses.terminal_requests(call_id);
         assert_eq!(
             requests.len(),
             1,
             "{call_id}: expected one parent follow-up"
         );
-        let output = requests[0]
-            .function_call_output_text(call_id)
+        let output = responses
+            .terminal_output(call_id)
             .with_context(|| format!("expected network tool output for {call_id}"))?;
         if approved {
             assert!(!output.contains("rejected"));
         } else {
             assert!(output.contains(denial));
         }
+        responses.verify(/*original_requests*/ 3);
     }
 
-    // Count even requests rejected by the one-shot mocks. A third review still
-    // fails the test, but cannot reorder the two parents' replies.
+    // Count even unmatched requests. Each exact action still permits only
+    // one review; process continuation cannot consume a Guardian response.
     let all_requests = server
         .received_requests()
         .await
@@ -246,7 +235,7 @@ async fn guardian_network_approval_preserves_action_and_outcome_routing() -> Res
             "trigger": {
                 "callId": first_call_id,
                 "command": expected_command,
-                "cwd": test.config.cwd,
+                "cwd": test.cwd.path().abs(),
                 "sandboxPermissions": "use_default",
                 "toolName": "exec_command",
                 "tty": false,
@@ -1523,7 +1512,7 @@ async fn unattributed_network_request_uses_active_turn_environment_fallback() ->
     let proxy_request = tokio::spawn(raw_http_proxy_request(proxy_addr, NETWORK_TEST_HOST));
     let approval = expect_network_approval(&test, LOCAL_ENVIRONMENT_ID).await?;
     assert_eq!(approval.command, ["network-access", NETWORK_TEST_TARGET]);
-    assert_eq!(approval.cwd, test.config.cwd);
+    assert_eq!(approval.cwd, test.cwd.path().abs());
     test.codex
         .submit(Op::ExecApproval {
             id: approval.effective_approval_id(),
@@ -1866,7 +1855,7 @@ async fn remote_guardian_network_decisions_are_scoped_to_each_request_and_enviro
     skip_if_no_remote_env!(Ok(()));
 
     let server = start_mock_server().await;
-    let test = managed_network_unified_exec_test(&server).await?;
+    let test = managed_network_unified_exec_test_with_remote_proxy(&server).await?;
     let remote = test.executor_environment().selection().clone();
     assert_eq!(remote.environment_id, REMOTE_ENVIRONMENT_ID);
     let remote_shell = test
@@ -1980,7 +1969,46 @@ async fn remote_guardian_network_decisions_are_scoped_to_each_request_and_enviro
         ev_assistant_message("msg-remote-guardian-session-probe-done", "done"),
         ev_completed("resp-remote-guardian-session-probe-done"),
     ]));
-    let responses = mount_sse_sequence(&server, scripted_responses).await;
+    let mut bodies = scripted_responses.into_iter();
+    let mut scripts = Vec::new();
+    for (call_id, _, _, _, _) in &cases {
+        if *call_id == "local-guardian-deny" {
+            scripts.push(NetworkTurnScript {
+                call_id: session_call_id.to_string(),
+                prompt: "approve the remote destination for this session".to_string(),
+                parent: bodies.next().context("original session parent response")?,
+                guardian: None,
+                done: bodies
+                    .next()
+                    .context("original session terminal response")?,
+            });
+        }
+        scripts.push(NetworkTurnScript {
+            call_id: call_id.to_string(),
+            prompt: format!("review network request {call_id}"),
+            parent: bodies.next().context("original network parent response")?,
+            guardian: Some(bodies.next().context("original Guardian response")?),
+            done: bodies
+                .next()
+                .context("original network terminal response")?,
+        });
+    }
+    scripts.push(NetworkTurnScript {
+        call_id: session_probe_call_id.to_string(),
+        prompt: "verify the remote session approval remains active".to_string(),
+        parent: bodies
+            .next()
+            .context("original session-probe parent response")?,
+        guardian: None,
+        done: bodies
+            .next()
+            .context("original session-probe terminal response")?,
+    });
+    assert!(
+        bodies.next().is_none(),
+        "all original responses must be assigned"
+    );
+    let responses = mount_network_response_fixture(&server, scripts).await;
 
     for (call_id, _, environment, _, _) in &cases {
         if *call_id == "local-guardian-deny" {
@@ -2063,9 +2091,12 @@ async fn remote_guardian_network_decisions_are_scoped_to_each_request_and_enviro
             },
         }));
     }
-    assert_eq!(guardian_network_actions(&responses)?, expected_actions);
+    assert_eq!(
+        guardian_network_actions(&responses.requests)?,
+        expected_actions
+    );
 
-    let requests = responses.requests();
+    responses.verify(/*original_requests*/ cases.len() * 3 + 4);
     for (call_id, marker) in [
         (session_call_id, "REMOTE_GUARDIAN_SESSION:HTTP/1.1 502"),
         (
@@ -2073,17 +2104,15 @@ async fn remote_guardian_network_decisions_are_scoped_to_each_request_and_enviro
             "REMOTE_GUARDIAN_SESSION_PROBE:HTTP/1.1 502",
         ),
     ] {
-        let output = requests
-            .iter()
-            .find_map(|request| request.function_call_output_text(call_id))
+        let output = responses
+            .terminal_output(call_id)
             .with_context(|| format!("expected remote session network output for {call_id}"))?;
         assert!(output.contains(marker));
         assert!(!output.contains("rejected"));
     }
     for (call_id, _, _, rationale, approved) in &cases {
-        let output = requests
-            .iter()
-            .find_map(|request| request.function_call_output_text(call_id))
+        let output = responses
+            .terminal_output(call_id)
             .with_context(|| format!("expected network tool output for {call_id}"))?;
         if *approved {
             assert!(output.contains("REMOTE_GUARDIAN_ALLOW:HTTP/1.1 502"));
@@ -2660,6 +2689,257 @@ async fn submit_managed_network_turn(
         .await?;
 
     Ok(())
+}
+
+#[derive(Clone)]
+struct NetworkTurnScript {
+    call_id: String,
+    prompt: String,
+    parent: String,
+    guardian: Option<String>,
+    done: String,
+}
+
+#[derive(Default)]
+struct NetworkTurnState {
+    parent_sent: bool,
+    guardian_sent: bool,
+    expected_output_call_id: String,
+    polls: usize,
+    process_id: Option<i32>,
+    terminal_request: Option<core_test_support::responses::ResponsesRequest>,
+    terminal_output: Option<String>,
+    output_segments: Vec<String>,
+}
+
+#[derive(Clone)]
+struct NetworkResponseFixture {
+    scripts: Arc<Vec<NetworkTurnScript>>,
+    states: Arc<std::sync::Mutex<Vec<NetworkTurnState>>>,
+    requests: ResponseMock,
+}
+
+impl NetworkResponseFixture {
+    fn script_index(&self, request: &wiremock::Request) -> Option<usize> {
+        let bytes = decoded_request_body(request)?;
+        let body: Value = serde_json::from_slice(&bytes).ok()?;
+        let user = body
+            .get("input")?
+            .as_array()?
+            .iter()
+            .rev()
+            .find(|item| item.get("role").and_then(Value::as_str) == Some("user"))?;
+        let texts = user
+            .get("content")?
+            .as_array()?
+            .iter()
+            .filter_map(|part| part.get("text").and_then(Value::as_str))
+            .collect::<Vec<_>>();
+        if is_guardian_request(request) {
+            let action = texts.iter().rev().find_map(|text| {
+                serde_json::from_str::<Value>(text).ok().filter(|value| {
+                    value.get("tool").and_then(Value::as_str) == Some("network_access")
+                })
+            })?;
+            let call_id = action.pointer("/trigger/callId")?.as_str()?;
+            self.scripts
+                .iter()
+                .position(|script| script.call_id == call_id)
+        } else {
+            self.scripts
+                .iter()
+                .position(|script| texts.contains(&script.prompt.as_str()))
+        }
+    }
+
+    fn respond(&self, request: &wiremock::Request) -> wiremock::ResponseTemplate {
+        let index = self
+            .script_index(request)
+            .expect("request must match one exact network script");
+        let current_request = ResponseMock::default();
+        assert!(current_request.matches(request));
+        let recorded = current_request.single_request();
+        assert!(self.requests.matches(request));
+        let script = &self.scripts[index];
+        let mut states = self.states.lock().expect("network script state");
+        let state = &mut states[index];
+        assert!(
+            state.terminal_request.is_none(),
+            "request after terminal network response"
+        );
+        let body = if is_guardian_request(request) {
+            assert!(
+                state.parent_sent,
+                "Guardian must review an issued tool call"
+            );
+            assert!(
+                !state.guardian_sent,
+                "each network action must receive exactly one review"
+            );
+            state.guardian_sent = true;
+            script
+                .guardian
+                .as_ref()
+                .expect("this turn must not ask Guardian for approval")
+                .clone()
+        } else if !state.parent_sent {
+            assert!(!recorded.has_function_call(&script.call_id));
+            state.parent_sent = true;
+            state.expected_output_call_id = script.call_id.clone();
+            script.parent.clone()
+        } else {
+            let input = recorded.input();
+            let latest_output = input
+                .iter()
+                .rev()
+                .find(|item| {
+                    item.get("type").and_then(Value::as_str) == Some("function_call_output")
+                })
+                .expect("parent continuation must contain the actual tool output");
+            assert_eq!(
+                latest_output.get("call_id").and_then(Value::as_str),
+                Some(state.expected_output_call_id.as_str()),
+                "continuation must answer the one outstanding tool call"
+            );
+            let output = recorded
+                .function_call_output_text(&state.expected_output_call_id)
+                .expect("capture the actual output of the outstanding tool call");
+            state.output_segments.push(output.clone());
+            let session = output
+                .lines()
+                .take_while(|line| *line != "Output:" && *line != "Final output:")
+                .find_map(|line| {
+                    line.strip_prefix("Process running with session ID ")
+                        .map(|value| {
+                            value
+                                .parse::<i32>()
+                                .expect("actual unified-exec session id")
+                        })
+                });
+            if let Some(session_id) = session {
+                if let Some(process_id) = state.process_id {
+                    assert_eq!(
+                        session_id, process_id,
+                        "continuations must keep the same actual process"
+                    );
+                } else {
+                    state.process_id = Some(session_id);
+                }
+                state.polls = state
+                    .polls
+                    .checked_add(1)
+                    .expect("network continuation count");
+                let poll_call_id = format!("{}-network-poll-{}", script.call_id, state.polls);
+                state.expected_output_call_id = poll_call_id.clone();
+                let response_id = format!("{poll_call_id}-response");
+                // Continue the same real process. The original exec yield and
+                // enclosing turn/test deadlines remain unchanged.
+                sse(vec![
+                    ev_response_created(&response_id),
+                    ev_function_call(
+                        &poll_call_id,
+                        "write_stdin",
+                        &json!({
+                            "session_id": session_id,
+                            "chars": "",
+                            "yield_time_ms": 1_000,
+                        })
+                        .to_string(),
+                    ),
+                    ev_completed(&response_id),
+                ])
+            } else {
+                assert_eq!(
+                    state.guardian_sent,
+                    script.guardian.is_some(),
+                    "the terminal output must retain the original review obligation"
+                );
+                state.terminal_output = Some(state.output_segments.join("\n"));
+                state.terminal_request = Some(recorded);
+                script.done.clone()
+            }
+        };
+        sse_response(body)
+    }
+
+    fn terminal_requests(
+        &self,
+        call_id: &str,
+    ) -> Vec<core_test_support::responses::ResponsesRequest> {
+        let index = self
+            .scripts
+            .iter()
+            .position(|script| script.call_id == call_id)
+            .expect("known original network call");
+        self.states.lock().expect("network script state")[index]
+            .terminal_request
+            .iter()
+            .cloned()
+            .collect()
+    }
+
+    fn terminal_output(&self, call_id: &str) -> Result<String> {
+        let index = self
+            .scripts
+            .iter()
+            .position(|script| script.call_id == call_id)
+            .context("known original network call")?;
+        self.states.lock().expect("network script state")[index]
+            .terminal_output
+            .clone()
+            .context("model must receive a terminal output for the original network call")
+    }
+
+    fn verify(&self, original_requests: usize) {
+        let states = self.states.lock().expect("network script state");
+        let required = self
+            .scripts
+            .iter()
+            .map(|script| 2 + usize::from(script.guardian.is_some()))
+            .sum::<usize>();
+        assert_eq!(
+            required, original_requests,
+            "preserve every original scripted response"
+        );
+        for (script, state) in self.scripts.iter().zip(states.iter()) {
+            assert!(state.parent_sent, "original parent response was not used");
+            assert!(
+                state.terminal_request.is_some(),
+                "original terminal response was not used"
+            );
+            assert_eq!(state.guardian_sent, script.guardian.is_some());
+        }
+        let polls = states.iter().map(|state| state.polls).sum::<usize>();
+        assert_eq!(
+            self.requests.requests().len(),
+            original_requests + polls,
+            "every physical request must be one original response or one real-process continuation"
+        );
+    }
+}
+
+async fn mount_network_response_fixture(
+    server: &wiremock::MockServer,
+    scripts: Vec<NetworkTurnScript>,
+) -> NetworkResponseFixture {
+    let fixture = NetworkResponseFixture {
+        states: Arc::new(std::sync::Mutex::new(
+            (0..scripts.len())
+                .map(|_| NetworkTurnState::default())
+                .collect(),
+        )),
+        scripts: Arc::new(scripts),
+        requests: ResponseMock::default(),
+    };
+    let matcher = fixture.clone();
+    let responder = fixture.clone();
+    wiremock::Mock::given(wiremock::matchers::method("POST"))
+        .and(wiremock::matchers::path_regex(".*/responses$"))
+        .and(move |request: &wiremock::Request| matcher.script_index(request).is_some())
+        .respond_with(move |request: &wiremock::Request| responder.respond(request))
+        .mount(server)
+        .await;
+    fixture
 }
 
 fn decoded_request_body(request: &wiremock::Request) -> Option<Vec<u8>> {
