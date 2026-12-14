@@ -18,7 +18,7 @@ import zipfile
 COMMIT = "125dfb1d2767de32c9fda5f61579d1de9ba4f786"
 PREFIX = "experiments/multimodal_output_portfolio/control/neural/"
 REMOTE = "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/" + COMMIT + "/" + PREFIX
-REQUEST = "ndu-control-v2-intervention-20261214-v1"
+REQUEST = "ndu-control-v2-intervention-20261214-v2"
 ARTIFACT = "v2_combined_artifacts.zip"
 PINS = [
     ("run_neural_portfolio.py", "sources/base.py", 19981, "9ba7ff07db3a3666290b8911b6668cfae8aa93f387ed11ffc2ae860af7ec7804"),
@@ -164,7 +164,10 @@ def archive(root):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--prepare-only")
+    parser.add_argument("provider_source_path", nargs="?")
     args = parser.parse_args()
+    if args.provider_source_path is not None and Path(args.provider_source_path).resolve() != Path(__file__).resolve():
+        raise ValueError("provider source argument must identify this exact script")
     if args.prepare_only:
         root = Path(args.prepare_only).resolve()
         root.mkdir(parents=True, exist_ok=True)
