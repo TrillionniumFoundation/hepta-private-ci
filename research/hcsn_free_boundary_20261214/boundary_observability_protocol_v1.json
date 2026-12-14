@@ -1,0 +1,20 @@
+{
+  "schema": "hcsn-boundary-observability-finite-v1",
+  "scope": "Local reconstruction from sampled boundary histories for known-input three-state cells; no training, no global observability or noisy robustness claim.",
+  "seed": 2026121471,
+  "relative_initial_states": [[0.02, 0.15, 0.3], [-0.04, 0.12, -0.2], [0.0, 0.16, 0.05]],
+  "amplitudes": [0.0004, 0.000001],
+  "adaptation_rate": 0.7,
+  "known_input": 0.015,
+  "observation_steps": [0.01, 0.001, 0.0001],
+  "observation_noise_std": [0.0, 0.00000001, 0.000001],
+  "noise_pairing": "One fixed seed gives one five-sample normal vector per initial-state/observation-step; the same vector is scaled and reused across amplitudes and noise levels.",
+  "solver": {"method": "DOP853", "rtol": 1e-12, "atol": 1e-14, "max_step": 0.001},
+  "observation_domain": "Five points [-2h,-h,0,h,2h], independently integrated forward and backward from the exact same specified initial state.",
+  "boundary_derivative_reference": {"precision_digits": 65, "method": "mpmath differentiation of explicit CDF matching formula, exact binary64 center values as inputs"},
+  "inverse": "brentq on the reachable liquidity range, followed by atanh; refuse out-of-range observations and reconstructed contact margins, do not clip",
+  "noiseless_acceptance": {"observation_step": 0.01, "maximum_state_error": 0.00005, "maximum_boundary_reference_error": 0.0000000000001},
+  "other_steps_and_noise": "All retained as descriptive conditioning diagnostics without selecting the best step or changing the model.",
+  "zero_amplitude_counterexample": "All outputs and time derivatives vanish at amplitude zero despite distinct a,h; this is a structural singularity, not an inverse failure to hide.",
+  "frozen_before_execution": true
+}
