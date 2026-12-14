@@ -1951,7 +1951,9 @@ mod reference {
     }
 
     fn strictly_sorted_by<T, K: Ord>(values: &[T], key: impl Fn(&T) -> K) -> bool {
-        values.windows(/*size*/ 2).all(|pair| key(&pair[0]) < key(&pair[1]))
+        values
+            .windows(/*size*/ 2)
+            .all(|pair| key(&pair[0]) < key(&pair[1]))
     }
 }
 
@@ -2001,7 +2003,9 @@ impl EngramRecallReceiptV1 {
             if !active_ids.insert(node.node_id.clone()) {
                 return Err(EngramErrorV1::DuplicateNode(node.node_id.to_string()));
             }
-            let population_count = population_counts.entry(node.population).or_insert(/*default*/ 0);
+            let population_count = population_counts
+                .entry(node.population)
+                .or_insert(/*default*/ 0);
             *population_count = population_count
                 .checked_add(/*rhs*/ 1)
                 .ok_or(EngramErrorV1::Arithmetic)?;
@@ -2081,7 +2085,8 @@ impl EngramRecallReceiptV1 {
             || self.resources.settling_steps != self.settling_steps
             || usize::try_from(self.resources.active_nodes).unwrap_or(usize::MAX)
                 != self.active_nodes.len()
-            || usize::try_from(self.resources.expanded_nodes).unwrap_or(/*default*/ 0) < self.active_nodes.len()
+            || usize::try_from(self.resources.expanded_nodes).unwrap_or(/*default*/ 0)
+                < self.active_nodes.len()
             || usize::try_from(self.resources.candidate_records).unwrap_or(/*default*/ 0)
                 < self.selected_support.len()
         {
@@ -2151,7 +2156,8 @@ impl EngramRecallReceiptV1 {
 #[test]
 fn streamed_receipt_matches_flat_encoding_and_rechecks_the_tail() {
     for supports in [2, 127, 512] {
-        let (_, _, mut receipt) = ranking_fixture_with_outside_support(/*nodes_per_population*/ 2, supports);
+        let (_, _, mut receipt) =
+            ranking_fixture_with_outside_support(/*nodes_per_population*/ 2, supports);
         assert_eq!(receipt.compute_receipt_digest(), receipt.flat_digest());
         assert_eq!(receipt.validate(), Ok(()));
         let tail = receipt
@@ -2194,7 +2200,8 @@ fn streamed_receipt_preserves_relation_and_support_framing() {
     let candidates = (1..=77)
         .map(|i| candidate(i, FixedQ32::ONE.raw()))
         .collect();
-    let union = build_candidate_union(&cue, &retrieval_policy(/*maximum_results*/ 16), candidates).expect("union");
+    let union = build_candidate_union(&cue, &retrieval_policy(/*maximum_results*/ 16), candidates)
+        .expect("union");
     let snapshot = indexed_fixture();
     let mut receipt = settle_engram(&cue, &union, &snapshot, &policy).expect("settled");
     assert!(!receipt.activation_paths.is_empty());
@@ -2221,7 +2228,10 @@ fn streamed_receipt_preserves_relation_and_support_framing() {
 #[test]
 #[ignore = "alternating full receipt validation with out-of-cut support"]
 fn target_host_hnmf_receipt_alternating_outside_support() {
-    let (_, _, receipt) = ranking_fixture_with_outside_support(MAX_ACTIVE_PER_POPULATION, /*supports_per_node*/ 512);
+    let (_, _, receipt) = ranking_fixture_with_outside_support(
+        MAX_ACTIVE_PER_POPULATION,
+        /*supports_per_node*/ 512,
+    );
     assert_eq!(receipt.active_nodes.len(), 448);
     let support_events: usize = receipt.active_nodes.iter().map(|n| n.support.len()).sum();
     assert_eq!(support_events, 229_376);

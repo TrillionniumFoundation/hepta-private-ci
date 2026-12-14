@@ -114,9 +114,8 @@ fn readonly_capability_preserves_files_and_reports_denied_writes() -> Result<()>
     let capability = LocalSid::from_string("S-1-5-21-101-202-303-502")?;
     // SAFETY: both tokens and the capability SID remain alive through the guard.
     let base = OwnedToken(unsafe { get_current_token_for_restriction()? });
-    let (raw_token, _) = unsafe {
-        create_readonly_token_with_cap_from(base.0, capability.as_ptr())?
-    };
+    let (raw_token, _) =
+        unsafe { create_readonly_token_with_cap_from(base.0, capability.as_ptr())? };
     let token = OwnedToken(raw_token);
 
     let failures = {
@@ -125,12 +124,16 @@ fn readonly_capability_preserves_files_and_reports_denied_writes() -> Result<()>
         [
             fs::write(&existing, "replacement").expect_err("read-only token must not overwrite"),
             fs::write(&new_file, "new").expect_err("read-only token must not create a file"),
-            fs::create_dir(&new_directory).expect_err("read-only token must not create a directory"),
+            fs::create_dir(&new_directory)
+                .expect_err("read-only token must not create a directory"),
         ]
         .map(|error| (error.kind(), error.raw_os_error()))
     };
 
-    let denied = (ErrorKind::PermissionDenied, Some(ERROR_ACCESS_DENIED as i32));
+    let denied = (
+        ErrorKind::PermissionDenied,
+        Some(ERROR_ACCESS_DENIED as i32),
+    );
     assert_eq!(failures, [denied; 3]);
     assert_eq!(fs::read_to_string(&existing)?, "unchanged");
     assert!(!new_file.try_exists()?);

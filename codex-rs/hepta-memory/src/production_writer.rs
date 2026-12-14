@@ -3915,8 +3915,14 @@ mod takeover_regression_tests {
         crate::cognitive_test_support::with_lease_test_unix_seconds(clock_start, async {
             let owner = store.owner_agent_id().clone();
             let old_expiry = now_unix_seconds().expect("clock") + 2;
-            let old_authority =
-                authority_for(owner.clone(), b"grant-old", /*authority_epoch*/ 9, /*owner_epoch*/ 40, old_expiry, b"token-old");
+            let old_authority = authority_for(
+                owner.clone(),
+                b"grant-old",
+                /*authority_epoch*/ 9,
+                /*owner_epoch*/ 40,
+                old_expiry,
+                b"token-old",
+            );
             let old = ProductionDurableWriter::open(
                 store.clone(),
                 old_authority,

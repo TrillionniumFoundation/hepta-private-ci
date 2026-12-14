@@ -11,8 +11,7 @@ fn unavailable_request_owner_does_not_contact_other_owners() {
     let root = temp.path().canonicalize().expect("fixture absolute path");
     let fleet_root = root.join("fleet");
     let fleet = HeptaFleetRoot::parse(fleet_root.clone()).expect("fixture fleet");
-    let agent_id =
-        AgentId::parse("00000000-0000-4000-8000-000000000032").expect("fixture Agent");
+    let agent_id = AgentId::parse("00000000-0000-4000-8000-000000000032").expect("fixture Agent");
     let layout = fleet.layout().agent(&agent_id);
     let identity = AgentdIdentity {
         agent_id,

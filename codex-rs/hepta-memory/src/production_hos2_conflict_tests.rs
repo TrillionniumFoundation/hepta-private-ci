@@ -566,8 +566,11 @@ async fn retirement_rechecks_original_live_authority_after_sqlite_awaits() -> Te
     let mut held = Vec::new();
     for _ in 0..fixture.writer.store.pool.options().get_max_connections() {
         held.push(
-            tokio::time::timeout(Duration::from_secs(/*secs*/ 5), fixture.writer.store.pool.acquire())
-                .await??,
+            tokio::time::timeout(
+                Duration::from_secs(/*secs*/ 5),
+                fixture.writer.store.pool.acquire(),
+            )
+            .await??,
         );
     }
     resume_tx.send(())?;
