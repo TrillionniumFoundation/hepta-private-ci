@@ -27,6 +27,8 @@
 
 [返回映射后验界](CAUSAL_RETURN_POSTERIORI_ZH.md)进一步给出精确有理全域常数与具体残差/轨迹缺陷预算；[独立审阅](learning/RETURN_POSTERIORI_REVIEW_ZH.md)保留了公共返回分支与区间流尚未验证的范围。
 
+[连续边界静态表达定理](STATIC_BOUNDARY_EXPRESSIVITY_ZH.md)从严格单调平衡与正边界斜率推出连续 sigmoid 子类的一致逼近能力，并将数学表达、数值误差、有限时间动力学和训练效率分别说明。
+
 ![四态场的有限轨迹与双脉冲实验](figures/causal_spiking_evidence.png)
 
 ## 审计与文献
