@@ -126,6 +126,7 @@ fn batch(cells: &[&str]) -> SharedFeatureBatchV1 {
 
 struct Fixture {
     directory: TempDir,
+    config: LearningArtifactOwnerServiceConfigV1,
     owner: LearningArtifactOwnerService,
     verifier: ArtifactSelectionVerifierV1,
     manifest: LearningArtifactManifestV2,
@@ -215,6 +216,7 @@ impl Fixture {
         let verifier = selection_verifier(&config.trust, /*revoked_at*/ None);
         Self {
             directory,
+            config,
             owner,
             verifier,
             manifest,
@@ -450,4 +452,133 @@ fn later_block_failure_or_substituted_provenance_returns_no_receipt() {
         Err(CellCompositeCurrentErrorV1::Binding)
     ));
     assert_eq!(fixture.files(), before);
+}
+
+#[test]
+fn current_withdrawal_frontier_blocks_a_still_registry_eligible_artifact() {
+    let mut fixture = Fixture::new();
+    let mut consumer = must(fixture.load());
+    let mut next = fixture.owner.withdrawal_registry().clone();
+    must(next.append(DatasetWithdrawalNoticeV1 {
+        notice_id: id("withdrawal"),
+        dataset_digest: digest("dataset"),
+        source_tombstone_digest: digest("tombstone"),
+        authority_id: id("dataset-owner"),
+        credential_chain_digest: digest("credential"),
+        signing_key_digest: digest("withdrawal-key"),
+        authority_epoch: 1,
+        issued_at: 21,
+    }));
+    must(fixture.owner.install_withdrawal_frontier(next));
+    assert!(
+        fixture
+            .owner
+            .registry()
+            .is_eligible(&fixture.manifest.artifact_id)
+    );
+    assert!(matches!(
+        consumer.evaluate_current(
+            &fixture.owner,
+            &fixture.verifier,
+            &batch(&["cell:0", "cell:16"]),
+            || 25
+        ),
+        Err(CellCompositeCurrentErrorV1::Manifest(
+            ArtifactClosureError::WithdrawnDataset
+        ))
+    ));
+}
+
+#[test]
+fn revocation_expiry_after_io_and_clock_rollback_close_the_cache() {
+    let input = batch(&["cell:0", "cell:16"]);
+    let fixture = Fixture::new();
+    let mut consumer = must(fixture.load());
+    let revoked = selection_verifier(&fixture.config.trust, /*revoked_at*/ Some(30));
+    assert!(matches!(
+        consumer.evaluate_current(&fixture.owner, &revoked, &input, || 30),
+        Err(CellCompositeCurrentErrorV1::Selection(
+            ArtifactSelectionError::SelectorRevoked
+        ))
+    ));
+    let mut consumer = must(fixture.load());
+    let mut times = [25, 25, 60].into_iter();
+    assert!(matches!(
+        consumer.evaluate_current(&fixture.owner, &fixture.verifier, &input, || times
+            .next()
+            .unwrap_or_else(|| panic!("missing fixture value"))),
+        Err(CellCompositeCurrentErrorV1::Owner(
+            LearningArtifactOwnerServiceError::Host(ArtifactOwnerHostError::SignerRevoked)
+        ))
+    ));
+    let mut consumer = must(fixture.load());
+    let mut times = [25, 24].into_iter();
+    assert!(matches!(
+        consumer.evaluate_current(&fixture.owner, &fixture.verifier, &input, || times
+            .next()
+            .unwrap_or_else(|| panic!("missing fixture value"))),
+        Err(CellCompositeCurrentErrorV1::ClockRollback)
+    ));
+    let mut expiring = Fixture::new();
+    expiring.selection.expires_at = 30;
+    expiring.selection.signature = selector_key()
+        .sign(&expiring.selection.signing_bytes())
+        .to_bytes();
+    let mut consumer = must(expiring.load());
+    let mut times = [25, 25, 31].into_iter();
+    assert!(matches!(
+        consumer.evaluate_current(&expiring.owner, &expiring.verifier, &input, || times
+            .next()
+            .unwrap_or_else(|| panic!("missing fixture value"))),
+        Err(CellCompositeCurrentErrorV1::Selection(
+            ArtifactSelectionError::SelectionContext
+        ))
+    ));
+}
+
+#[test]
+fn advanced_current_and_removed_signed_head_never_revive_a_cached_selection() {
+    let mut fixture = Fixture::new();
+    let input = batch(&["cell:0", "cell:16"]);
+    let mut old = must(fixture.load());
+    fixture.manifest.artifact_id = id("composite-next");
+    let head = publish(
+        &mut fixture.owner,
+        &fixture.manifest,
+        &fixture.payload,
+        /*generation*/ 2,
+    );
+    assert!(matches!(
+        old.evaluate_current(&fixture.owner, &fixture.verifier, &input, || 25),
+        Err(CellCompositeCurrentErrorV1::Selection(
+            ArtifactSelectionError::CurrentHeadMismatch
+        ))
+    ));
+    fixture.selection = signed_selection(&fixture.owner, &fixture.manifest.artifact_id);
+    let mut current = must(fixture.load());
+    let head_path = fixture.directory.path().join("heads").join(format!(
+        "{}-{}.head",
+        head.witness.generation.get(),
+        Digest32::of_bytes(&head.signing_bytes())
+    ));
+    must(fs::remove_file(head_path));
+    assert!(matches!(
+        current.evaluate_current(&fixture.owner, &fixture.verifier, &input, || 25),
+        Err(CellCompositeCurrentErrorV1::Owner(
+            LearningArtifactOwnerServiceError::Host(ArtifactOwnerHostError::CurrentHeadConflict)
+        ))
+    ));
+    assert!(matches!(
+        ArtifactOwnerCurrentReaderV1::open_existing(
+            fixture.directory.path(),
+            fixture.config.trust.clone(),
+            head,
+            /*now*/ 25
+        ),
+        Err(ArtifactOwnerHostError::CurrentHeadRollback)
+    ));
+    assert!(matches!(
+        old.evaluate_current(&fixture.owner, &fixture.verifier, &input, || 25),
+        Err(CellCompositeCurrentErrorV1::Unavailable)
+    ));
 }
