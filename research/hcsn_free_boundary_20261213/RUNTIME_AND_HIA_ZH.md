@@ -157,6 +157,8 @@ submit_attempts=0、local_only_cancel=true。这里的 local cancellation 不等
 release effect 为 **status=unknown，error_code=AUTH_KEYRING_LOCKED**。
 当前不能声称 runtime 已释放，也没有留置人为延时、保活或长训练脚本。
 
+之后在 `2026-12-14T02:27:16.610210+00:00` 完成了一次同一原请求的官方 `inspect → collect → inspect`。结果仍为 `AUTH_KEYRING_LOCKED` 与 release `unknown`，新增科学执行、新分配、新 cloud job 都为 0。原始清理回执不变，新增 [后续回执](colab_cleanup_followup.receipt.json)；没有安排自动循环重试。
+
 清理过程中还遇到一次 ROG 控制进程 launch_unknown；原 remote job 目录不存在，
 随后用官方 `process_retire_unobserved` 对该精确 digest 建立不可重启的 fence。
 回执明确历史执行仍 unknown，不把 fence 当作业务效果撤销。后续清理使用新的核验操作，

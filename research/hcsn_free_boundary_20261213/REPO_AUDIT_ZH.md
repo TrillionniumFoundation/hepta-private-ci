@@ -138,6 +138,8 @@ research/hcsn_continuous_boundary/audit/native_continuation/hcsn_qvi_native/
 
 ## 8. 面向原目标的剩余工作与闭合标准
 
+随后补做了 [入口与工程集成审计](INTEGRATION_AUDIT_ZH.md)，对主线和最新快照的完整路径清单、39 份关键文件及六条调用链留存身份。主线已有真实 Rust 构建、Agentd 的 Pen 模型数值预测、任务回执接口和工程 CI；不能概括为只有研究脚本。另一方面，默认 bootstrap 为 None、actor 需显式装配，HCSN worker 到候选及消费者的默认闭环尚无本次源码证据。PD01、QVI、Rollover encoder 与本轮 contact 算子分别记账，未审查外部已安装产品的运行配置，也未把历史测试数量当作本轮新执行结果。
+
 | 缺口 | 已有进展 | 能够闭合该缺口的证据 |
 |---|---|---|
 | 统一模型身份 | 原金融核、QVI、PEN、双贴合 oscillator、隐式训练体均存在 | 固定版本的状态/参数/读出/重置/积分器 schema；每个 checkpoint 与代码、数据、算术模式绑定 |

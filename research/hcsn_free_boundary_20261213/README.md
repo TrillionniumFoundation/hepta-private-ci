@@ -13,6 +13,7 @@
 - [PARAMETER_GEOMETRY_ZH.md](PARAMETER_GEOMETRY_ZH.md)：货币／时间尺度的两条冗余方向、六个无量纲形状参数，以及如何避免归一化接收端消掉边界消息。
 - [INTERVAL_PROOF_REPLAY_ZH.md](INTERVAL_PROOF_REPLAY_ZH.md)：实际重跑固定双稳态、跨零周期和连续相位传输的整数区间验证；明确其与新原生算子的范围关系。
 - [REPO_AUDIT_ZH.md](REPO_AUDIT_ZH.md)：主线完整文件清单与远端分支盘点、关键实现、较新研究线、真实正负实验及复现缺口。
+- [INTEGRATION_AUDIT_ZH.md](INTEGRATION_AUDIT_ZH.md)：沿 39 份关键文件追踪真实 Rust／Agentd／CI 调用链，区分已有可选集成与默认训练／预测闭环。
 - [REPLAY_RECOVERY_ZH.md](REPLAY_RECOVERY_ZH.md)：R19 三个历史入口的精确依赖与档案恢复；默认只读、隔离写入，保留原失败结果与编译器阻塞。
 - [LATEST_RECHECK_ZH.md](LATEST_RECHECK_ZH.md)：本轮真正重新数值计算与仅复核历史日志的区分。
 - [RUNTIME_AND_HIA_ZH.md](RUNTIME_AND_HIA_ZH.md)：实际 Colab/Kaggle readiness、云任务状态，以及 live HIA profile 的能力范围。

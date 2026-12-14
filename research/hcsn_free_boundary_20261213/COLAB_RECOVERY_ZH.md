@@ -1,6 +1,6 @@
 # Colab 原任务恢复与释放说明
 
-这是截至 `2026-12-14T01:48:57.275324+00:00` 的原请求状态记录。
+初始清理记录截至 `2026-12-14T01:48:57.275324+00:00`；最新单次官方后续核验为 `2026-12-14T02:27:16.610210+00:00`（America/New_York 的 2026-12-13 21:27:16），释放仍未确认。
 恢复前需要 owner 在 ROG 的既有桌面会话解锁原登录 keyring；不要求在聊天中发送口令或 token。
 
 ## 保留的原始身份
@@ -31,6 +31,8 @@ Runtime、kernel、session 的原始绑定与 ownership 证明完整保留于
   控制脚本退出码 0 仅表示它记录完各步结果，不代表 release 成功。
 
 ## 解锁后的官方入口
+
+后续核验仍只操作同一原 router request，执行一次 `inspect → collect → inspect`。`collect` 继续返回 `AUTH_KEYRING_LOCKED`，release 为 `unknown`；没有新 cloud job、资源分配、科学执行或自动重试计划。原 receipts 保持不变，完整追加证据见 [colab_cleanup_followup.receipt.json](colab_cleanup_followup.receipt.json)。
 
 在同一 ROG operator 用户下，先读取原请求：
 
