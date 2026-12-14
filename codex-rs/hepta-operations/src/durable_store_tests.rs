@@ -145,7 +145,6 @@ async fn expired_safe_lease_can_be_taken_over_by_higher_generation() {
 #[cfg(unix)]
 fn authority_fixture(
     operation: &OperationIntentV1,
-    nonce: u8,
 ) -> (
     codex_hepta_contracts::FinalUseAuthority,
     SignedFinalUseGrant,
@@ -158,6 +157,8 @@ fn authority_fixture(
     use std::time::UNIX_EPOCH;
 
     let signing = SigningKey::from_bytes(&[47; 32]);
+    let directory = tempfile::tempdir().expect("authority tempdir");
+    let fixture_nonce = Digest32::of_bytes(directory.path().as_os_str().as_encoded_bytes());
     let now = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .expect("clock")
@@ -166,8 +167,8 @@ fn authority_fixture(
         schema_version: 1,
         signer_id: "security-owner".to_owned(),
         authority_epoch: 9,
-        grant_id: format!("grant-{nonce}"),
-        nonce: [nonce; 32],
+        grant_id: format!("grant-{fixture_nonce}"),
+        nonce: *fixture_nonce.as_array(),
         binding: operation.final_use_binding(),
         not_before_unix_ms: now.saturating_sub(1_000),
         expires_at_unix_ms: now + 30_000,
@@ -176,7 +177,6 @@ fn authority_fixture(
         .sign(&grant.signing_bytes().expect("signing bytes"))
         .to_bytes()
         .to_vec();
-    let directory = tempfile::tempdir().expect("authority tempdir");
     std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(0o700))
         .expect("permissions");
     let authority = codex_hepta_contracts::FinalUseAuthority::open_state_dir(
@@ -215,7 +215,7 @@ async fn crash_after_dispatch_admission_recovers_as_indeterminate_not_retryable(
         .await
         .expect("claim")
         .expect("row");
-    let (authority, signed, _authority_dir) = authority_fixture(&claim.intent, /*nonce*/ 5);
+    let (authority, signed, _authority_dir) = authority_fixture(&claim.intent);
     let authorized = store
         .authorize_dispatch(&authority, &signed, &claim)
         .await
@@ -265,7 +265,7 @@ async fn acknowledgement_loss_stays_indeterminate_until_terminal_observer() {
     let operation = intent(b"payload");
     let store = DurableOperationStore::open(&path).await.expect("open");
     store.prepare_intent(&operation).await.expect("prepare");
-    let (authority, signed, _authority_dir) = authority_fixture(&operation, /*nonce*/ 6);
+    let (authority, signed, _authority_dir) = authority_fixture(&operation);
     let claim = store
         .claim_next(
             &operation.destination,
@@ -339,8 +339,7 @@ async fn newer_generation_adopts_unsettled_dispatch_and_fences_predecessor() {
         .await
         .expect("claim")
         .expect("row");
-    let (authority, signed, _authority_dir) =
-        authority_fixture(&stale_claim.intent, /*nonce*/ 17);
+    let (authority, signed, _authority_dir) = authority_fixture(&stale_claim.intent);
     let authorized = store
         .authorize_dispatch(&authority, &signed, &stale_claim)
         .await
@@ -446,8 +445,7 @@ async fn newer_generation_handoff_before_effect_entry_keeps_old_effect_count_zer
         .await
         .expect("claim")
         .expect("row");
-    let (authority, signed, _authority_dir) =
-        authority_fixture(&stale_claim.intent, /*nonce*/ 31);
+    let (authority, signed, _authority_dir) = authority_fixture(&stale_claim.intent);
     let authorized = store
         .authorize_dispatch(&authority, &signed, &stale_claim)
         .await
@@ -500,7 +498,7 @@ async fn revocation_before_effect_entry_keeps_effect_count_zero_and_requeues() {
         .await
         .expect("claim")
         .expect("row");
-    let (authority, signed, _authority_dir) = authority_fixture(&claim.intent, /*nonce*/ 32);
+    let (authority, signed, _authority_dir) = authority_fixture(&claim.intent);
     let authorized = store
         .authorize_dispatch(&authority, &signed, &claim)
         .await
@@ -553,7 +551,7 @@ async fn proven_not_dispatched_requeues_with_a_new_fence() {
     let operation = intent(b"payload");
     let store = DurableOperationStore::open(&path).await.expect("open");
     store.prepare_intent(&operation).await.expect("prepare");
-    let (authority, signed, _authority_dir) = authority_fixture(&operation, /*nonce*/ 7);
+    let (authority, signed, _authority_dir) = authority_fixture(&operation);
     let claim = store
         .claim_next(
             &operation.destination,

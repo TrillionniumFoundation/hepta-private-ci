@@ -1068,6 +1068,10 @@ impl NetworkProxyState {
 }
 
 #[cfg(test)]
+#[path = "runtime_dns_tests.rs"]
+pub(crate) mod dns_tests;
+
+#[cfg(test)]
 pub(crate) fn network_proxy_state_for_policy(
     mut config: crate::config::NetworkProxyConfig,
 ) -> NetworkProxyState {
@@ -1283,7 +1287,10 @@ mod tests {
 
     #[tokio::test]
     async fn add_allowed_domain_removes_matching_deny_entry() {
-        let state = network_proxy_state_for_policy(network_settings(&[], &["example.com"]));
+        let state = dns_tests::network_proxy_state_with_example_dns(network_settings(
+            &[],
+            &["example.com"],
+        ));
 
         state.add_allowed_domain("ExAmPlE.CoM").await.unwrap();
 
