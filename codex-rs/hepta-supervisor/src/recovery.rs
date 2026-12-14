@@ -149,7 +149,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         if slot.runtime.is_some() || slot.matrix.runtime.is_some() {
             return Err(SupervisorError::AlreadyActive(agent_id.clone()));
         }
-        let record = self.record(agent_id)?;
+        let record = self.record_for_admission(agent_id)?;
         if read_lease(record.layout.run_root())?.is_some()
             || read_matrix_lease(record.layout.matrixd_process_lease())?.is_some()
         {

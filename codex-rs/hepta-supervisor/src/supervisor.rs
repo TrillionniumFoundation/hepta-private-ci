@@ -4,10 +4,12 @@ use std::time::Instant;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_fleet::AgentLifecycle;
+use codex_hepta_fleet::AgentManifest;
 use codex_hepta_fleet::AgentRecord;
 use codex_hepta_fleet::FleetRegistry;
 use codex_hepta_fleet::ReleaseId;
 use codex_hepta_memory::H7SignedArtifactEnvelope;
+use codex_hepta_paths::HeptaAgentLayout;
 
 use crate::AgentCommand;
 use crate::AgentFault;
@@ -45,12 +47,33 @@ use crate::signed_intent::read_intent;
 use crate::signed_intent::read_recovery_directive;
 use crate::signed_intent::write_intent;
 
+/// Identity admitted by the constructor's complete fleet-isolation check.
+/// Lifecycle and release state are deliberately absent: every control read
+/// obtains those mutable fences from the current owner files.
+struct AdmittedAgentIdentity {
+    manifest: AgentManifest,
+    layout: HeptaAgentLayout,
+}
+
+impl AdmittedAgentIdentity {
+    fn check(&self, record: AgentRecord) -> Result<AgentRecord, SupervisorError> {
+        if record.manifest != self.manifest || record.layout != self.layout {
+            return Err(SupervisorError::Invalid(format!(
+                "agent {} registered identity changed after admission",
+                record.manifest.agent_id
+            )));
+        }
+        Ok(record)
+    }
+}
+
 /// Lifecycle-only controller with one process handle and bounded buffers per agent.
 pub struct Supervisor<D: ProcessDriver> {
     pub(crate) registry: FleetRegistry,
     pub(crate) driver: D,
     pub(crate) config: SupervisorConfig,
     slots: BTreeMap<AgentId, AgentSlot<D::Process>>,
+    admitted_identities: BTreeMap<AgentId, AdmittedAgentIdentity>,
 }
 
 #[path = "constructor_recovery.rs"]
@@ -59,6 +82,10 @@ mod constructor_recovery;
 #[cfg(test)]
 #[path = "supervisor_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "supervisor_identity_tests.rs"]
+mod identity_tests;
 
 impl<D: ProcessDriver> Supervisor<D> {
     pub fn recover(
@@ -69,6 +96,19 @@ impl<D: ProcessDriver> Supervisor<D> {
     ) -> Result<(Self, TickReport), SupervisorError> {
         config.validate()?;
         let snapshot = registry.load()?;
+        let admitted_identities = snapshot
+            .agents
+            .iter()
+            .map(|(agent_id, record)| {
+                (
+                    agent_id.clone(),
+                    AdmittedAgentIdentity {
+                        manifest: record.manifest.clone(),
+                        layout: record.layout.clone(),
+                    },
+                )
+            })
+            .collect();
         let slots = snapshot
             .agents
             .keys()
@@ -80,6 +120,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             driver,
             config,
             slots,
+            admitted_identities,
         };
         let mut report = TickReport::default();
         for (agent_id, record) in snapshot.agents {
@@ -1262,12 +1303,34 @@ impl<D: ProcessDriver> Supervisor<D> {
         Ok(next.generation)
     }
 
+    /// Read the current owner fences without repeatedly enumerating every peer.
+    /// A changed manifest or layout never changes the admitted child's identity.
+    /// A new Agent requires a fresh globally validated constructor.
     pub(crate) fn record(&self, agent_id: &AgentId) -> Result<AgentRecord, SupervisorError> {
-        self.registry
+        let admitted = self
+            .admitted_identities
+            .get(agent_id)
+            .ok_or_else(|| SupervisorError::UnknownAgent(agent_id.clone()))?;
+        admitted.check(self.registry.load_agent(agent_id)?)
+    }
+
+    /// Starting a new main or companion generation retains the complete global
+    /// admission check. Ordinary owner reads are not substitutes for admission.
+    pub(crate) fn record_for_admission(
+        &self,
+        agent_id: &AgentId,
+    ) -> Result<AgentRecord, SupervisorError> {
+        let admitted = self
+            .admitted_identities
+            .get(agent_id)
+            .ok_or_else(|| SupervisorError::UnknownAgent(agent_id.clone()))?;
+        let record = self
+            .registry
             .load()?
             .agent(agent_id)
             .cloned()
-            .ok_or_else(|| SupervisorError::UnknownAgent(agent_id.clone()))
+            .ok_or_else(|| SupervisorError::UnknownAgent(agent_id.clone()))?;
+        admitted.check(record)
     }
 
     fn record_fault(

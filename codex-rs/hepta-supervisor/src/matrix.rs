@@ -90,7 +90,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         // process. The registry's Running lifecycle generation is the next
         // value and must not be passed as the agentd protocol fence.
         let attached_agent_generation = agent_runtime.spawn_generation;
-        let record = match self.record(agent_id) {
+        let record = match self.record_for_admission(agent_id) {
             Ok(record) => record,
             Err(error) => {
                 self.degrade_matrix(

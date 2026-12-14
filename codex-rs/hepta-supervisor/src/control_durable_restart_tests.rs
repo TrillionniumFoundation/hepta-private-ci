@@ -201,7 +201,10 @@ impl Fixture {
             healthy: running,
             fenced: false,
         });
-        slot.last_command = Some(AgentCommand::new("/unused-test-child", Vec::new())?);
+        slot.last_command = Some(AgentCommand::new(
+            root.join("unused-test-child"),
+            Vec::new(),
+        )?);
         Ok(Self {
             _temp: temp,
             registry,

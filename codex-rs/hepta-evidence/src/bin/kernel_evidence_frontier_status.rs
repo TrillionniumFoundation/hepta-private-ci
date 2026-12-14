@@ -108,14 +108,20 @@ fn required(value: Option<OsString>, flag: &str) -> Result<OsString, CliError> {
 mod tests {
     use super::*;
 
+    fn fixture_root(name: &str) -> PathBuf {
+        std::env::current_dir()
+            .expect("absolute fixture parent")
+            .join(name)
+    }
+
     fn valid_arguments() -> Vec<OsString> {
         vec![
             "--backend-root".into(),
-            "/external/evidence".into(),
+            fixture_root("external-evidence").into_os_string(),
             "--backend-identity-sha256".into(),
             "11".repeat(32).into(),
             "--local-rollback-root".into(),
-            "/var/lib/hepta".into(),
+            fixture_root("local-rollback").into_os_string(),
             "--store-id".into(),
             "store:production".into(),
         ]
@@ -127,8 +133,8 @@ mod tests {
             Ok(parsed) => parsed,
             Err(error) => panic!("valid status arguments were rejected: {error}"),
         };
-        assert_eq!(parsed.backend_root, PathBuf::from("/external/evidence"));
-        assert_eq!(parsed.local_rollback_root, PathBuf::from("/var/lib/hepta"));
+        assert_eq!(parsed.backend_root, fixture_root("external-evidence"));
+        assert_eq!(parsed.local_rollback_root, fixture_root("local-rollback"));
         assert_eq!(parsed.store_id, "store:production");
     }
 

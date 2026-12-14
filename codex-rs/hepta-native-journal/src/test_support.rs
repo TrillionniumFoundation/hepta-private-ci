@@ -20,7 +20,15 @@ pub(crate) fn tempdir() -> std::io::Result<PrivateTempDir> {
         held.sync_all()?;
         path
     };
-    #[cfg(not(windows))]
+    #[cfg(unix)]
+    let path = {
+        use std::os::unix::fs::DirBuilderExt;
+
+        let path = directory.path().join("private-journal");
+        std::fs::DirBuilder::new().mode(0o700).create(&path)?;
+        path
+    };
+    #[cfg(not(any(unix, windows)))]
     let path = directory.path().to_path_buf();
     Ok(PrivateTempDir {
         _directory: directory,
