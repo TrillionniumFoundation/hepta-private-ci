@@ -983,5 +983,108 @@
       13.651825706204594,
       173.27169239629356
     ]
+  },
+  "conditional_softmax_synthetic": {
+    "schema": "hepta.wsp.conditional-softmax-synthetic.v1",
+    "source_sha256": "d7c9d7914b807869c3343e40d06b6b467afd14aa620fdc3b1e78ef690279833e",
+    "scope": "Synthetic fixed-input proxy and numerical checks; no checkpoint or F data read.",
+    "states": 200,
+    "options": 7,
+    "dimension": 13,
+    "guard_rows": 8,
+    "new_rows": 192,
+    "normalization": "Separate means over group rows and all seven options.",
+    "maxima": {
+      "lstsq_row": 1.354472090042691e-13,
+      "translation_row": 1.8601786777594498e-13,
+      "objective_identity": 3.410605131648481e-13,
+      "quantization_identity_with_residual": 1.49646448323134e-14,
+      "normal_residual": 3.587379963147037e-14
+    },
+    "random_logit_checks": 512,
+    "largest_hessian_eigenvalue": 0.4938880479343408,
+    "largest_random_KL_bound_ratio": 0.5704353313283165,
+    "near_sharp_KL_bound_ratio": 0.9999998336063243,
+    "centered_guard_rank_64d": 48,
+    "arithmetic_counterexample": {
+      "real_arithmetic_logits": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "sequential_f32_logits": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "decoded_f32_factor_real_proxy_mse": 0,
+      "actual_supplied_logits": {
+        "centered_per_option_mse": 0.12244897959183677,
+        "teacher_KL": 0.09227897073550803,
+        "teacher_KL_upper": 0.21428571428571436,
+        "mean_absolute_hard_CE_change": 0.7804879685697177,
+        "mean_absolute_hard_CE_change_upper": 1.3093073414159544,
+        "strict_argmax_certificates": 0,
+        "certificates_preserved": 0,
+        "actual_argmax_agreements": 1
+      },
+      "scope": "A specified scalar F32 reduction, not a claim about a particular BLAS kernel."
+    }
+  },
+  "accepted_history_replay_synthetic": {
+    "schema": "hepta.wsp.accepted-history-replay-synthetic.v1",
+    "source_sha256": "17d330f106333445885b465eac151e136c739f4b992046d71acfc9dd0f3acf07",
+    "reference": "https://arxiv.org/html/2612.11933v1",
+    "scope": "Independent exact toy model; not an author-code or neural-benchmark reproduction.",
+    "arithmetic": "Fraction for state transitions; one explicitly specified binary32 example.",
+    "fixed_topology": true,
+    "exhaustive": {
+      "histories": 4680,
+      "attempted_submissions": 17580,
+      "accepted_submissions": 13374,
+      "removals": 13374,
+      "exact_matches": 13374,
+      "stale_weight_mismatches": 3373,
+      "stale_owner_mismatches": 2695,
+      "suffix_refusals": 510,
+      "nonfinal_removals": 8706,
+      "per_policy": {
+        "none": {
+          "removals": 4984,
+          "stale_weight_mismatches": 800,
+          "suffix_refusals": 130
+        },
+        "mask": {
+          "removals": 5204,
+          "stale_weight_mismatches": 1872,
+          "suffix_refusals": 300
+        },
+        "reject": {
+          "removals": 3186,
+          "stale_weight_mismatches": 701,
+          "suffix_refusals": 80
+        }
+      },
+      "canonical_check_sha256": "f0fe857f5780de6c4c8665ae88f69a9208cd459d18cf627205e6ea2ea691d95a",
+      "scope": "All length 1..4 submission sequences over five programs, three policies, two limits, one base. Only accepted requests survive."
+    },
+    "limitations": [
+      "No actual Hepta checkpoint was edited by this program.",
+      "No topology growth, external effects, nondeterministic editors, or process crash consistency is implemented.",
+      "Fresh reference and replay use the same deterministic installer but share no stored suffix updates.",
+      "Atomicity is for accepted in-memory state after ordinary Python exceptions; it does not undo external trades."
+    ]
   }
 }
