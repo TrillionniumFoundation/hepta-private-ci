@@ -134,7 +134,7 @@ PRED 的条件误差与 CTRL 的实际效用是两个目标。对于具有真实
 
 本轮冻结后在 Kaggle 收回的 36-case 诊断应改变方法选择：在可用线性信息环境，plain IPS＋L2 动作净回报 0.550785，而 ridge 为 0.678175；对 uniform 的预登记正下界分别为 0/12 与 12/12。XOR 与隐藏必要信息环境都没有通过下界。这不证明 IPS 一般无效，但足以拒绝当前配置取代强对照。72 个正式比较是两类候选分别对 uniform，而不是 IPS 对 ridge 的显著性检验；这些回报还没有扣训练、探索和筛选成本。[R11]
 
-这一设计已落实为 R2 表示消融：源码与协议在 `cfc3613c71ad22729ae444e0860fa256edb8fb02` 冻结，采用十二个新种子，固定 ridge、可拟合容量、策略温度和正则，仅比较原始表示、可见交互项与无关交互项；已完成独立静态复核。[R13] 先问“缺表示还是缺信用/优化”，再研究局部更新规则。隐藏必要变量的环境要求新增真实可观察信息或接受不可识别限制；增加 cell 数或更新次数本身不会产生该信息。此阶段允许得到可信负结论，不以持续产生候选替代有效进展。[R11]
+这一设计已落实为 R2 表示消融：源码与协议在 `cfc3613c71ad22729ae444e0860fa256edb8fb02` 冻结，采用十二个新种子，固定 ridge、可拟合容量、策略温度和正则，仅比较原始表示、可见交互项与无关交互项；已完成独立静态复核。[R13] 随后真实 Kaggle 结果显示，XOR 的 interaction−raw 12/12 正下界，query 动作净回报由 0.485323 到 0.722241；无关交互没有通过同一界，hidden 条件也没有正下界。该结果只支持这项手工表示干预，未修复旧 DEV，也未形成自动 stem 发现或全成本收益。[R14] 先问“缺表示还是缺信用/优化”，再研究局部更新规则。隐藏必要变量的环境要求新增真实可观察信息或接受不可识别限制；增加 cell 数或更新次数本身不会产生该信息。此阶段允许得到可信负结论，不以持续产生候选替代有效进展。[R11]
 
 ### 5.4 联合采用必须有自己的协议
 
@@ -220,7 +220,7 @@ S_I = I(S;E,B),\qquad S_{I'}=I'(S;E,B).
 | 阶段 | 进入下一阶段所需证据 | 当前可确认状态 | 仍需完成 |
 |---|---|---|---|
 | **G0 Numeric** | 数值域/溢出证明、ABI、非法输入不写入、独立 oracle 与原实现、恢复状态格式；目标机成本可审查 | Q24 子核完成有限 corpus parity；限定优化相对自身改善，但仍慢于 Rust | 相关 head、GRU/diag recurrence、梯度/优化器、状态历史与完整 owner 的覆盖；不将子核 PASS 扩成全部 HIA PASS |
-| **G1 Actor utility** | 真实 observed feedback、支持条件、冻结协议、强基线、未见任务、完整成本效用与旧能力保持 | 单步 IPS 诊断已执行；当前 IPS 配置不采用；R2 表示消融已冻结；原 DEV 排序退化未修复 | 隔离表示/优化因素，重放定位旧失败，以新任务确认真实 MEM/PRED/CTRL 联合收益 |
+| **G1 Actor utility** | 真实 observed feedback、支持条件、冻结协议、强基线、未见任务、完整成本效用与旧能力保持 | 单步 IPS 诊断已执行；当前 IPS 配置不采用；R2 表示消融获得限定正结果；原 DEV 排序退化未修复 | 隔离表示/优化因素，重放定位旧失败，以新任务确认真实 MEM/PRED/CTRL 联合收益 |
 | **G2 Owner integration** | 普通 caller、源绑定、完整 snapshot 评价/发布、重启消费、crash/readback、回滚与在途 session | Python MEM/PRED 生命周期复现；主线有可复用 owner/journal/evaluator 主干 | 版本化 execution binding、依赖完整移植、原生调用链、联合采用及其失败恢复；独立评价 custody 不能仅靠子进程声称 |
 | **G3 Structure** | 同信息/容量/激活/搜索预算的 homogeneous/shared/no-change/split/merge/retire 比较，效用—成本改善 | 布局参考对照为等价，HOLD；无自动结构搜索收益证据 | 真正冲突任务、路由与结构干预、负迁移诊断、拓扑/状态迁移和规模边界验证；CfC/HCSN 另走准入 |
 | **G4 Meta-improver** | 同 S、D、B 的 I 与 I′ 后继收益比较，独立确认，多代重复与完整成本 | 尚无符合该定义的 RSI 证据 | 可评价的改进器变更、元训练/搜索对照、全流程防泄漏与多代结果；有限成功保持有限结论 |
@@ -246,6 +246,8 @@ G1 与 G2 的准备工作可以并行，但不能拿 G0 数值通过跳过任务
 - **[R12]** 本轮 `research/cell_rsi_20261213/CONTRACT_WIRING_AUDIT.md` 及 `contract-audit-evidence/`；其中区分固定源码引用、历史恢复意图与实际执行消费者。
 
 - **[R13]** 本轮 `research/cell_rsi_20261213/stem_ablation/FREEZE.json`、`PROTOCOL.json`、`STEM_R2_STATIC_REVIEW.md` 和 `STEM_IDENTIFIABILITY.zh-CN.md`；源代码和协议冻结于 [`cfc3613c71ad22729ae444e0860fa256edb8fb02`](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/cfc3613c71ad22729ae444e0860fa256edb8fb02)。这项冻结记录本身不是实验结果。
+
+- **[R14]** 本轮 `research/cell_rsi_20261213/stem_ablation/RESULTS.zh-CN.md`、`stem_ablation_results.json`、`CLOUD_RUN.json`、`REPRODUCTION_COMPARISON.json` 和 `RESULTS_REVIEW.md`。同种子跨宿主复现不增加独立科学样本。
 
 ### 一手研究：这里只引用影响设计的结论
 

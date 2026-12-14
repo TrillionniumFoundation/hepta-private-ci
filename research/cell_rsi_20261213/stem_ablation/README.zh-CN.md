@@ -1,6 +1,8 @@
 # R2：固定表示、同一 ridge 的 stem 消融
 
-**当前状态：实现与静态检查完成，尚未运行 R2。** 没有生成训练、评估或 query 数据，没有拟合策略，也没有实验结果。正式运行应由根任务在源码和协议冻结之后，通过独立 Kaggle CPU 作业执行。
+**当前状态：冻结后的一次 Kaggle CPU 实验已执行并完整收回；登记后的同源本地复现也已保留。** 36 cases / 108 正式比较：XOR 的 interaction−raw 为 12/12 正下界，线性 raw−uniform 为 12/12，其余为 0。见[实际结果与范围](RESULTS.zh-CN.md)、[云端回执](CLOUD_RUN.json)和[独立复核](RESULTS_REVIEW.md)。
+
+原预运行 MANIFEST/FREEZE 描述 [cfc3613](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/cfc3613c71ad22729ae444e0860fa256edb8fb02/research/cell_rsi_20261213/stem_ablation) 的冻结快照；其中 README 哈希属于当时版本。源码与协议未变，当前 README 已补充后运行状态。
 
 本轮只考察固定表示的改变。R1 同时改变目标函数、优化器、策略尺度与正则配置，因此其 IPS/ridge 差异不能单因子归因。R2 的三个训练策略全部调用原封不动的 R1 `fit_ridge`，共同使用同一批 chosen-action reward、相同正则、相同策略尺度与相同拟合维度。
 
@@ -87,12 +89,12 @@
 
 把 R2 源码与这两份依赖放在同一执行目录，或者通过 `PYTHONPATH` 指向固定依赖目录。唯一命令行参数是输出路径，不能在执行时改 seeds、表示或科学配置。源码会拒绝覆盖已有结果文件。
 
-冻结并获根任务审查之后，另一个作业才运行：
+本轮已在冻结和审查后按下式执行；复现时使用全新输出目录：
 
 ```sh
 python stem_experiment.py --output stem_ablation_results.json
 ```
 
-成功结果将包含三十六个 case、全部冻结权重、输入/权重/协议/源码哈希、108 个正式 paired IPS 判定、query 报告以及资源和时序信息。当前交付不含这个结果文件。
+已交付的 stem_ablation_results.json 包含三十六个 case、全部冻结权重、输入/权重/协议/源码哈希、108 个正式 paired IPS 判定、query 报告以及资源和时序信息。
 
 `PROTOCOL.json` 从源码的字面量协议静态提取；`STATIC_REVIEW.json` 只记录源码解析、非执行编译、静态配置与顺序检查。它不是实验运行报告，也不是运行时测试通过的声明。
