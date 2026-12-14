@@ -1,5 +1,7 @@
 use std::fmt::Debug;
 
+use pretty_assertions::assert_eq;
+
 use super::*;
 
 struct FakeDriver {
@@ -188,4 +190,97 @@ fn stale_driver_request_or_generation_cannot_be_shared() {
             Err(expected)
         );
     }
+}
+
+#[test]
+fn unordered_cells_preserve_order_and_share_one_feature_allocation() {
+    let mut owner = owner();
+    let request = shared_encoder_request();
+    let cells = vec![id("cell:z"), id("cell:a"), id("cell:m"), id("cell:b")];
+    let batch = must(owner.encode_for_cells(&request, &cells));
+    let cloned = batch.clone();
+    assert_eq!(batch.cell_ids(), cells.as_slice());
+    for cell in &cells {
+        let features = batch
+            .features_for_cell(cell)
+            .unwrap_or_else(|| panic!("missing accepted cell: {cell}"));
+        assert_eq!(features, &[11, 12, 13, 14]);
+        assert!(std::ptr::eq(features, batch.feature_vector_q24()));
+        assert!(std::ptr::eq(
+            cloned
+                .features_for_cell(cell)
+                .unwrap_or_else(|| panic!("missing cloned cell: {cell}")),
+            features
+        ));
+    }
+    for absent in ["cell:0", "cell:aa", "cell:zz"] {
+        assert_eq!(batch.features_for_cell(&id(absent)), None);
+    }
+    assert_eq!(owner.driver.calls, 1);
+}
+
+#[test]
+fn first_repeated_input_and_request_error_precedence_are_preserved() {
+    let mut owner = owner();
+    let request = shared_encoder_request();
+    let cases = [
+        (vec!["cell:z", "cell:a", "cell:z", "cell:a"], "cell:z"),
+        (vec!["cell:z", "cell:z", "cell:a", "cell:a"], "cell:z"),
+        (
+            vec!["cell:z", "cell:b", "cell:a", "cell:b", "cell:z", "cell:a"],
+            "cell:b",
+        ),
+        (
+            vec!["cell:a", "cell:z", "cell:z", "cell:a", "cell:z"],
+            "cell:z",
+        ),
+    ];
+    for (raw_ids, first_repeated) in cases {
+        let cells = raw_ids.into_iter().map(id).collect::<Vec<_>>();
+        assert_eq!(
+            owner.encode_for_cells(&request, &cells),
+            Err(SharedEncoderError::DuplicateCellId(
+                first_repeated.to_owned()
+            ))
+        );
+    }
+    let mut wrong_generation = request.clone();
+    wrong_generation.generation =
+        Generation::new(request.generation.get() + 1).unwrap_or_else(|error| panic!("{error:?}"));
+    assert_eq!(
+        owner.encode_for_cells(&wrong_generation, &[id("cell:a"), id("cell:a")]),
+        Err(SharedEncoderError::GenerationMismatch)
+    );
+    assert_eq!(
+        owner.encode_for_cells(&request, &[]),
+        Err(SharedEncoderError::EmptyCells)
+    );
+    assert_eq!(owner.driver.calls, 0);
+}
+
+#[test]
+fn maximum_cell_batch_is_shared_once_and_overflow_precedes_duplicates() {
+    let mut owner = owner();
+    let request = shared_encoder_request();
+    let mut cells = (0..MAX_SHARED_ENCODER_CELLS_V1)
+        .rev()
+        .map(|index| id(&format!("cell:{index:04}")))
+        .collect::<Vec<_>>();
+    let batch = must(owner.encode_for_cells(&request, &cells));
+    assert_eq!(batch.cell_ids(), cells.as_slice());
+    for cell in &cells {
+        let features = batch
+            .features_for_cell(cell)
+            .unwrap_or_else(|| panic!("missing maximum-batch cell: {cell}"));
+        assert!(std::ptr::eq(features, batch.feature_vector_q24()));
+    }
+    assert_eq!(batch.features_for_cell(&id("cell:outside")), None);
+    assert_eq!(owner.driver.calls, 1);
+
+    cells.push(cells[0].clone());
+    assert_eq!(
+        owner.encode_for_cells(&request, &cells),
+        Err(SharedEncoderError::CellLimitExceeded(cells.len()))
+    );
+    assert_eq!(owner.driver.calls, 1);
 }
