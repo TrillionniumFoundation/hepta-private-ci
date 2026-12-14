@@ -13,8 +13,8 @@
 | C1 饱和与实际六次 Newton 反解 | [smooth_receiver.py](smooth_receiver.py) | [一阶导数与范围](SMOOTH_RECEIVER_THEORY_ZH.md)、[独立高精度复核](learning/SMOOTH_RECEIVER_REVIEW_ZH.md) |
 | 全静态映射保持的半衰期编辑 | [half_life_edit.py](half_life_edit.py) | [结构证明与案例](HALF_LIFE_EDIT_ZH.md) |
 | 完整连接矩阵与速率的条件直接辨识 | [stage_operator_identification.py](learning/stage_operator_identification.py) | [推导与成本](STAGE_OPERATOR_IDENTIFICATION_ZH.md)、[原始观测](results/stage_operator_v1/) |
-| 连续状态的实际 BP 与前向导数优化 | [smooth_learning_core.py](learning/smooth_learning_core.py) | [四态结果](learning/SMOOTH_IDENTIFICATION_RESULT_ZH.md)、[三态前瞻比较](learning/PROSPECTIVE_CONFIRMATION_RESULT_ZH.md) |
-| 首次发放时刻的实际离散伴随 | [event_time_learning.py](learning/event_time_learning.py) | [公式和冻结合同](FIRST_EVENT_LEARNING_THEORY_ZH.md) |
+| 连续状态的实际 BP 与前向导数优化 | [smooth_learning_core.py](learning/smooth_learning_core.py) | [四态首轮](learning/SMOOTH_IDENTIFICATION_RESULT_ZH.md)、[128 步修复](learning/SMOOTH_ADAM_REPAIR_RESULT_ZH.md)、[三态前瞻比较](learning/PROSPECTIVE_CONFIRMATION_RESULT_ZH.md) |
+| 首次发放时刻的实际离散伴随 | [event_time_learning.py](learning/event_time_learning.py) | [公式和冻结合同](FIRST_EVENT_LEARNING_THEORY_ZH.md)、[实际学习结果](FIRST_EVENT_LEARNING_RESULT_ZH.md) |
 | HIA 定点外围恢复力原语 | [hia/README_ZH.md](hia/README_ZH.md) | 两次实际 native 运行及保留测量 |
 
 这些模块的参数域、状态域、观测条件和数学身份各自固定。使用前应阅读对应协议；例如完整矩阵直接辨识需要内部实际 RK 阶段观测，半衰期公式编辑保留静态映射但会改变动态响应。
