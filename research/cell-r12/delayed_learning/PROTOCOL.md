@@ -40,7 +40,8 @@ do not turn this into a GPU or optimized-kernel speed claim.
 
 Check unseen-outcome prefix invariance, generation rejection, repeated issue,
 duplicate/conflicting receipt, genuine late receipt, reopening a persisted
-owner, transaction rollback after a mid-vector failure, and source withdrawal.
+owner, concurrent duplicate receipts, transaction rollback after a mid-vector
+failure, and source withdrawal.
 Withdrawal rebuilds local statistics. Dependent candidates are rebuilt from the
 changed predecessor; existing descendant state and committed actions stay
 unchanged. Candidate installation, deployment revocation and production training

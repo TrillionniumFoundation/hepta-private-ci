@@ -25,6 +25,8 @@ def validate_parent(parent, scope, generation):
         require(parent.get("digest") == digest(value) and parent.get("scope") == scope)
         require(parent.get("generation") == generation - 1)
         require(parent.get("selection_authority") is False)
+        require(len(parent["scores"]) == 6 and all(type(x) is int and 0 <= x <= LIMIT
+                                                   for x in parent["scores"]))
 
 
 class Owner:
@@ -36,7 +38,8 @@ class Owner:
         self.db = sqlite3.connect(path, timeout=20, isolation_level=None)
         self.db.execute("PRAGMA journal_mode=WAL")
         self.db.executescript("""
-            CREATE TABLE IF NOT EXISTS head(scope TEXT, generation INTEGER, clock INTEGER,
+            CREATE TABLE IF NOT EXISTS head(id INTEGER PRIMARY KEY CHECK(id=1),
+                scope TEXT, generation INTEGER, clock INTEGER,
                 last_tick INTEGER, scores TEXT, initial TEXT, parent TEXT);
             CREATE TABLE IF NOT EXISTS events(id TEXT PRIMARY KEY, tick INTEGER UNIQUE,
                 votes TEXT, selected INTEGER, before_digest TEXT);
@@ -47,18 +50,20 @@ class Owner:
         initial = [0] * 6 if parent is None else parent["scores"]
         parent_id = "" if parent is None else parent["digest"]
         require(len(initial) == 6 and all(type(x) is int and 0 <= x <= LIMIT for x in initial))
-        rows = self.db.execute("SELECT scope,generation,initial,parent FROM head").fetchall()
-        if not rows:
-            self.db.execute("INSERT INTO head VALUES(?,?,0,0,?,?,?)",
-                            (scope, generation, packed(initial), packed(initial), parent_id))
-        else:
-            require(rows == [(scope, generation, packed(initial), parent_id)])
+        with self.db as db:
+            db.execute("BEGIN IMMEDIATE")
+            rows = db.execute("SELECT scope,generation,initial,parent FROM head").fetchall()
+            if not rows:
+                db.execute("INSERT INTO head VALUES(1,?,?,0,0,?,?,?)",
+                           (scope, generation, packed(initial), packed(initial), parent_id))
+            else:
+                require(rows == [(scope, generation, packed(initial), parent_id)])
 
     def scores(self):
         return json.loads(self.db.execute("SELECT scores FROM head").fetchone()[0])
 
     def issue(self, scope, generation, event_id, tick, votes):
-        require(scope == self.scope and generation == self.generation)
+        require(scope == self.scope and type(generation) is int and generation == self.generation)
         require(type(tick) is int and 1 <= tick < 2**31)
         require(isinstance(event_id, str) and 0 < len(event_id) <= 256)
         require(len(votes) == 6 and all(type(x) is int and x in (0, 1) for x in votes))
@@ -80,7 +85,7 @@ class Owner:
             return votes[selected], True
 
     def receive(self, scope, generation, event_id, now, label):
-        require(scope == self.scope and generation == self.generation)
+        require(scope == self.scope and type(generation) is int and generation == self.generation)
         require(type(now) is int and 0 < now < 2**31 and type(label) is int and label in (0, 1))
         with self.db as db:
             db.execute("BEGIN IMMEDIATE")

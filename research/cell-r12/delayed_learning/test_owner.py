@@ -1,6 +1,8 @@
 """Behavioral checks include independent recount, temporal interventions and crash rollback."""
 import copy
 import random
+import concurrent.futures
+import threading
 import unittest
 
 from owner import Owner
@@ -82,6 +84,25 @@ class OwnerTests(unittest.TestCase):
         self.assertEqual(owner.db.execute("SELECT count(*) FROM receipts").fetchone()[0], 0)
         owner.operations = good
         self.assertEqual(owner.receive("rollback", 1, "a", 2, 1), "applied")
+        self.assertEqual(owner.scores(), [0, 1, 0, 1, 0, 1])
+        owner.close()
+
+    def test_concurrent_duplicate_receipts_linearize_once(self):
+        path = str(DIRECTORY / "concurrent.sqlite")
+        owner = Owner(self.ops(), "concurrent", 1, path)
+        owner.issue("concurrent", 1, "a", 1, (0, 1, 0, 1, 0, 1))
+        barrier = threading.Barrier(8)
+
+        def receive(index):
+            connection = Owner(self.ops(), "concurrent", 1, path)
+            barrier.wait(timeout=10)
+            result = connection.receive("concurrent", 1, "a", 2, 1)
+            connection.close()
+            return result
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+            outcomes = list(pool.map(receive, range(8)))
+        self.assertEqual(sorted(outcomes), ["applied"] + ["duplicate"] * 7)
         self.assertEqual(owner.scores(), [0, 1, 0, 1, 0, 1])
         owner.close()
 
