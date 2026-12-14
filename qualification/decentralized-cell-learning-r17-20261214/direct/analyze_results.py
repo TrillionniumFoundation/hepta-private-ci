@@ -51,7 +51,11 @@ def analyze(args):
     references={}
     for width in WIDTHS:
         name=f"expected/predictions-{width}-q24_exact.npz"
-        raw=(fast/name).read_bytes()
+        reference=fast/name
+        if not reference.exists():
+            reference=(fast.parent.parent/"decentralized-cell-learning-r16-20261213"
+                       /"residual"/"results"/Path(name).name)
+        raw=reference.read_bytes()
         require(sha(raw)==fm["files"][name],"reference bytes differ")
         references[width]=load_arrays(raw)
     raw=args.artifact.read_bytes()
