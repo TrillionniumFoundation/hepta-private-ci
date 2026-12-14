@@ -32,6 +32,8 @@ Hepta 可以继续发展成以有状态 cell 为执行单元、共享表示、�
   V1 实际执行边界，以及双 objective 的历史兼容性与未定义业务关系。
 - [NEUROSCIENCE_AND_METHODS.zh-CN.md](NEUROSCIENCE_AND_METHODS.zh-CN.md)：
   一手研究、七职责逐项 HIA 路线、chosen-only 信用的可识别性与新目标。
+- [ARCHITECTURE_AND_RSI.zh-CN.md](ARCHITECTURE_AND_RSI.zh-CN.md)：六个执行/学习边界、
+  七职责的 HIA 验收、联合 snapshot、全成本对照与多代改进器实验定义。
 
 这是全树与模块地图清点，加关键细胞执行链和研究分支深审，不是对所有历史分支
 每一行代码的语义证明，也没有重跑整个上游 Codex workspace 和外部服务测试。
