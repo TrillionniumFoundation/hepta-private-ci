@@ -22,7 +22,7 @@ fn transform(seed: u8, kind: CellStateTransformKindV1) -> CellStateTransformV1 {
     }
 }
 
-fn split() -> CellSplitV1 {
+pub(super) fn split() -> CellSplitV1 {
     let children = vec![
         CellChildV1 {
             child_cell_id: id("cell.a"),
