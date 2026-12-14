@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "operator-task-workspace/runtime/restore_multipart.py", line 123, in <module>
+    report = restore(Path(args.input).resolve(), Path(args.manifest).resolve(),
+                     Path(args.output).resolve(), args.sha256)
+  File "operator-task-workspace/runtime/restore_multipart.py", line 53, in restore
+    raise ValueError("declared part count or aggregate bound mismatch")
+ValueError: declared part count or aggregate bound mismatch
