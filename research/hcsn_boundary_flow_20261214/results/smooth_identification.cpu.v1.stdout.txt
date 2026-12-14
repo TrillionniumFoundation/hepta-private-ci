@@ -1,0 +1,16 @@
+{"source_sha256": "ad53d488af9d254e5f61458cbc891f1985dec59640e4805756618c135279bcde", "source_bytes": 103011, "protocol_sha256": "9ca200cbc9a3b9d7fe9ba918a3ff84512fe80afa0f7c9bc6c9d7e1de80ebed34", "payload_written_manifest_sha256": "4ea78c8ea7d736885877190e94a0139ab3822426411cebbd94c29d94604add36", "embedded_files_verified": 14, "device": "cpu", "fresh_output_check": true, "external_timeout_seconds": 600}
+{"event": "preflight", "method": null, "iteration": null, "post_update_train_mse": null, "status": null}
+{"event": "before_training", "method": "adjoint_adam", "iteration": null, "post_update_train_mse": null, "status": null}
+{"event": "adjoint_adam_iteration", "method": "adjoint_adam", "iteration": 1, "post_update_train_mse": 0.0004661735564908821, "status": null}
+{"event": "adjoint_adam_iteration", "method": "adjoint_adam", "iteration": 2, "post_update_train_mse": 0.00033640361165314283, "status": null}
+{"event": "adjoint_adam_iteration", "method": "adjoint_adam", "iteration": 3, "post_update_train_mse": 0.00022190806746631676, "status": null}
+{"event": "adjoint_adam_iteration", "method": "adjoint_adam", "iteration": 4, "post_update_train_mse": 0.00012816996099194563, "status": null}
+{"event": "adjoint_adam_iteration", "method": "adjoint_adam", "iteration": 5, "post_update_train_mse": 5.951936976321076e-05, "status": null}
+{"event": "adjoint_adam_iteration", "method": "adjoint_adam", "iteration": 6, "post_update_train_mse": 1.821538813631969e-05, "status": null}
+{"event": "completed_method_run", "method": "adjoint_adam", "iteration": null, "post_update_train_mse": null, "status": "quality_fail"}
+{"event": "before_training", "method": "box_gn", "iteration": null, "post_update_train_mse": null, "status": null}
+{"event": "box_gn_iteration", "method": "box_gn", "iteration": 1, "post_update_train_mse": 0.00011259300420234256, "status": null}
+{"event": "box_gn_iteration", "method": "box_gn", "iteration": 2, "post_update_train_mse": 3.383476237754757e-07, "status": null}
+{"event": "completed_method_run", "method": "box_gn", "iteration": null, "post_update_train_mse": null, "status": "pass"}
+{"schema": "hcsn-smooth-four-state-identification-result-v1", "status": "quality_fail", "pass": false, "summary": {"learning_tasks": 1, "timing_pairs": 1, "common_train_and_heldout_quality": false, "identical_teacher_hashes": true, "identical_baselines": true, "qualified_single_cost_comparison": false}, "checks": {"four_dimensional_qp_check": true, "actual_program_gradient_preflight": true, "both_planned_methods_completed": true, "both_common_train_and_heldout_quality": false, "same_teacher_hashes_and_baselines": true, "within_whole_payload_budget": true}, "payload_entry_to_completed_result_seconds": 14.794985683984123}
+{"completed": true, "payload_sha256": "ad53d488af9d254e5f61458cbc891f1985dec59640e4805756618c135279bcde", "protocol_sha256": "9ca200cbc9a3b9d7fe9ba918a3ff84512fe80afa0f7c9bc6c9d7e1de80ebed34", "payload_seconds": 14.803636664059013, "runner_exit_code": 1, "outputs_sha256": {"payload_manifest.json": "4ea78c8ea7d736885877190e94a0139ab3822426411cebbd94c29d94604add36", "smooth_identification.cpu.v1.json": "a9fac02ff8aa8cbc41f0123072e95b8b51367bc0b64274341b7195fff751b83e", "smooth_identification.cpu.v1.progress.jsonl": "7e9f03229fd537319cfbca870dbe86e7da349d6ffb0813071422bc7f2f4019a9"}}
