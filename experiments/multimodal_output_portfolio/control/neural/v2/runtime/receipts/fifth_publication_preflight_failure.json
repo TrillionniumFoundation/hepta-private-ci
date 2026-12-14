@@ -1,0 +1,8 @@
+{
+  "schema": "ndu-publication-recovery-v1",
+  "operator_job_id": "1a27555cd3f-10ced-19ffc",
+  "failure": "Local git porcelain parser stripped a leading status space and rejected an allowed modified report path.",
+  "failure_after_file_prepare": true,
+  "failure_before_git_add_commit_push": true,
+  "recovery": "Retain exact prepared content; compare every byte and parse porcelain without leading whitespace removal. No numerical source or results changed."
+}

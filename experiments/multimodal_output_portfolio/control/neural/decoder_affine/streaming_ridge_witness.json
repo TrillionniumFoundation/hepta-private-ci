@@ -1,0 +1,42 @@
+{
+  "schema": "decoder-streaming-ridge-witness-v1",
+  "complete": true,
+  "streaming_source_sha256": "319064829c32bca46e9f259614d9dd607fd026eaf901b382d7ac267f3e15faec",
+  "verifier_sha256": "c49f9f04f5992da2e7b27ceb008cb4f8cc9bac9dbf303976a0b461a1634131ea",
+  "numpy": "2.3.5",
+  "cases": [
+    {
+      "case": "full_rank",
+      "requests": 29,
+      "path_rows": 609,
+      "output_dim": 7,
+      "maximum_weight_error_vs_full_row_lapack": 5.619060772232842e-12,
+      "maximum_bias_error_vs_full_row_lapack": 1.5980272660698347e-14,
+      "objective_error_vs_full_row_residuals": 3.108624468950438e-14,
+      "normal_equation_residual": 3.552713678800501e-14
+    },
+    {
+      "case": "rank_deficient",
+      "requests": 29,
+      "path_rows": 609,
+      "output_dim": 7,
+      "maximum_weight_error_vs_full_row_lapack": 2.4809931886693448e-11,
+      "maximum_bias_error_vs_full_row_lapack": 6.661338147750939e-16,
+      "objective_error_vs_full_row_residuals": 3.277378368693462e-13,
+      "normal_equation_residual": 1.0658141036401503e-14
+    },
+    {
+      "case": "constant_feature_prior_weight_and_free_intercept",
+      "requests": 11,
+      "path_rows": 231,
+      "output_dim": 3,
+      "maximum_weight_error_vs_full_row_lapack": 1.1102230246251565e-13,
+      "maximum_bias_error_vs_full_row_lapack": 2.6645352591003757e-12,
+      "objective_error_vs_full_row_residuals": 1.3322676295501878e-15,
+      "normal_equation_residual": 2.465190328815662e-32
+    }
+  ],
+  "target_translation_invariance": true,
+  "dataset_repetition_invariance": true,
+  "scope": "CPU synthetic numeric verification only; not actual frozen-model data, GPU execution or semantic benefit."
+}

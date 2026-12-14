@@ -1,0 +1,85 @@
+{
+  "schema": "hepta-risk-calibration-runtime-receipt-v1",
+  "date_utc": "2026-12-14",
+  "runtime": "shared task execution host",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "argv": [
+    "python",
+    "-B",
+    "experiments/multimodal_output_portfolio/control/recursive_ndu/verify_risk_calibration.py",
+    "--output",
+    "experiments/multimodal_output_portfolio/control/recursive_ndu/risk_calibration_witness.json"
+  ],
+  "exit_code": 0,
+  "tool_wall_time_seconds": 0.380316689,
+  "stdout": {
+    "schema": "hepta-risk-calibration-witness-v1",
+    "complete": true,
+    "elapsed_seconds": 0.3861047660029726,
+    "precision_digits": 90,
+    "flat_cases": 30,
+    "binary_derivative_bisections": [
+      {
+        "eta": 0.2,
+        "root": "0.86188325029039215582338498394266679210013502531408737997856921092653638054474653460550751",
+        "discrepancy": 0
+      },
+      {
+        "eta": 1,
+        "root": "0.75000000000000000000000000000000000000000000000000000001900962149488545192929177584307152",
+        "discrepancy": 1.1102230246251565e-16
+      },
+      {
+        "eta": 4,
+        "root": "0.60812675726859313513132407014479557987943373692205795618802130630375308178315702564429325",
+        "discrepancy": 0
+      },
+      {
+        "eta": 8,
+        "root": "0.56073266412957460047386610091599562659210472799811723592811771489866393220339126345886455",
+        "discrepancy": 1.1102230246251565e-16
+      }
+    ],
+    "flat_maximum_score_error": 2.6645352591003757e-15,
+    "inversion_maximum_error": 1.1102230246251565e-16,
+    "log_kkt_maximum_spread": 2.6645352591003757e-15,
+    "hierarchy_cases": 25,
+    "grid_points_per_case": 969,
+    "grid_evaluations": 24225,
+    "hierarchy_maximum_score_error": 2.220446049250313e-16,
+    "maximum_hierarchy_directional_derivative": 1.982051314382612e-15,
+    "properized_grid_count": 495,
+    "properized_maximum_score_error": 8.881784197001252e-16,
+    "invalid_inputs_rejected": 7,
+    "scope": "Known finite data laws; independent scalar moments, binary root solves and finite witnesses. No neural training or population calibration claim.",
+    "source_sha256": "e869e879d77ce08b61c218b7382d43917478ab308903d6e053c8c2455ab5f588",
+    "verifier_sha256": "d229ea6723355a25c096fd32f3d0557e1ad3409b6e8fa8f85fdece8d15605453"
+  },
+  "files": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/recursive_ndu/risk_calibration.py",
+      "blob": "c8e5d8c5f1c6c4f90d3648b4cc0419cbb46d0787",
+      "sha256": "e869e879d77ce08b61c218b7382d43917478ab308903d6e053c8c2455ab5f588",
+      "bytes": 6626
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/recursive_ndu/verify_risk_calibration.py",
+      "blob": "ec963e312ed4b056c276ca293a32b8bb97d599a9",
+      "sha256": "d229ea6723355a25c096fd32f3d0557e1ad3409b6e8fa8f85fdece8d15605453",
+      "bytes": 8038
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/recursive_ndu/RISK_CALIBRATION_ZH.md",
+      "blob": "de226269bb17cdfc82358c5aac590ac48a6cf984",
+      "sha256": "e7b01de0ff8b37175bcca9766bef1ccb18ec3e32aaafecd53975644e8131b06e",
+      "bytes": 8979
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/recursive_ndu/risk_calibration_witness.json",
+      "blob": "07929e7aadd052de79e6c60a80029e25c2bbc626",
+      "sha256": "9559ea0a82f1e1e6fa772ee79299381697220822214b42b779a08e31a41757f0",
+      "bytes": 43610
+    }
+  ],
+  "scope": "Final independent scalar mathematics verification; not a neural training job or a provider reservation."
+}
