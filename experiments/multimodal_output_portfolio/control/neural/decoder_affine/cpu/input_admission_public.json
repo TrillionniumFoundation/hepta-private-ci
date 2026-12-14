@@ -1,0 +1,230 @@
+{
+  "schema": "ndu-cpu-affine-input-admission-v1",
+  "source_files": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/neural/decoder_affine/cpu/run_decoder_affine_cpu.py",
+      "git_blob": "806c4432aab237449af8763c76b3ec807b0420c9",
+      "sha256": "42504c524e722e563ff520d2be49cd080c7b3113361cad2c29f6eb4065d7804e",
+      "bytes": 27020
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/neural/decoder_affine/cpu/PROTOCOL.md",
+      "git_blob": "8fef647d0120d612fa49af9653d5d83ab18f6d5d",
+      "sha256": "a657d853149250e43629475d4281d9895900a1763ff9071b6bcb5e1d9cce69b4",
+      "bytes": 5716
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/neural/decoder_affine/cpu/analyze_decoder_affine_cpu.py",
+      "git_blob": "604053c246b616e907a244d7f7420572975f55e5",
+      "sha256": "91fc7c21b45095b43a4af4ffbd7879e2325c3ca6dff7cdfe9cdd8f20340671b8",
+      "bytes": 31725
+    }
+  ],
+  "original_input_provenance": {
+    "schema": "hepta-public-pinned-inputs-v1",
+    "commit": "453f80c2875b494bb04e29351efad034e4e325d2",
+    "files": [
+      {
+        "path": "inputs/original/artifact-manifest.json",
+        "repository_path": "experiments/multimodal_output_portfolio/control/neural/results/original/artifact-manifest.json",
+        "commit": "453f80c2875b494bb04e29351efad034e4e325d2",
+        "bytes": 2155,
+        "sha256": "520ddcf4982d881eb9daa7b4fe6543830904ceb999d02b050e004acf12536c1d"
+      },
+      {
+        "path": "inputs/original/checkpoint_11_hepta.pt",
+        "repository_path": "experiments/multimodal_output_portfolio/control/neural/results/original/checkpoint_11_hepta.pt",
+        "commit": "453f80c2875b494bb04e29351efad034e4e325d2",
+        "bytes": 70618,
+        "sha256": "daeaba3919a1938c0be07641df658f9683d93100925991538b9a310681aa5874"
+      },
+      {
+        "path": "inputs/original/checkpoint_11_ordinary.pt",
+        "repository_path": "experiments/multimodal_output_portfolio/control/neural/results/original/checkpoint_11_ordinary.pt",
+        "commit": "453f80c2875b494bb04e29351efad034e4e325d2",
+        "bytes": 70865,
+        "sha256": "c192c92ac13c5605736159a2b8619f96837c1c9b3f43b6b026cb404d03d3cdd0"
+      },
+      {
+        "path": "inputs/original/checkpoint_23_hepta.pt",
+        "repository_path": "experiments/multimodal_output_portfolio/control/neural/results/original/checkpoint_23_hepta.pt",
+        "commit": "453f80c2875b494bb04e29351efad034e4e325d2",
+        "bytes": 70618,
+        "sha256": "aa68846b518e702014c1855fa423fc081e2a6868a356826dfe6f3972d17ce0b6"
+      },
+      {
+        "path": "inputs/original/checkpoint_23_ordinary.pt",
+        "repository_path": "experiments/multimodal_output_portfolio/control/neural/results/original/checkpoint_23_ordinary.pt",
+        "commit": "453f80c2875b494bb04e29351efad034e4e325d2",
+        "bytes": 70865,
+        "sha256": "0405ba053efaa62e0d6ab21bea0c17a8e1a6609af5c35f6f30525e24023d9fc7"
+      },
+      {
+        "path": "inputs/original/checkpoint_37_hepta.pt",
+        "repository_path": "experiments/multimodal_output_portfolio/control/neural/results/original/checkpoint_37_hepta.pt",
+        "commit": "453f80c2875b494bb04e29351efad034e4e325d2",
+        "bytes": 70618,
+        "sha256": "381519c922678d522da27b6da4dc7931ce7a66dc7246395b6a9869f694978706"
+      },
+      {
+        "path": "inputs/original/checkpoint_37_ordinary.pt",
+        "repository_path": "experiments/multimodal_output_portfolio/control/neural/results/original/checkpoint_37_ordinary.pt",
+        "commit": "453f80c2875b494bb04e29351efad034e4e325d2",
+        "bytes": 70865,
+        "sha256": "286155be9a79c5eb907631de7fdbb853b91146d1a90e1734ef7e8d66235b65f7"
+      },
+      {
+        "path": "inputs/original/result.json",
+        "repository_path": "experiments/multimodal_output_portfolio/control/neural/results/original/result.json",
+        "commit": "453f80c2875b494bb04e29351efad034e4e325d2",
+        "bytes": 802287,
+        "sha256": "4b2f011a81c2ce97ea4d1166ef5abd73a5bca0abe3f6ecde8d2358051c5f2138"
+      },
+      {
+        "path": "inputs/residual/artifact-manifest.json",
+        "repository_path": "experiments/multimodal_output_portfolio/control/neural/results/residual/artifact-manifest.json",
+        "commit": "453f80c2875b494bb04e29351efad034e4e325d2",
+        "bytes": 6400,
+        "sha256": "9dcc3b00f5b2f62b870779073c4a7a389060e6f57ede680d6d4ed795fc8a8b0a"
+      },
+      {
+        "path": "inputs/residual/residual_11_hepta_initial_only.pt",
+        "repository_path": "experiments/multimodal_output_portfolio/control/neural/results/residual/residual_11_hepta_initial_only.pt",
+        "commit": "453f80c2875b494bb04e29351efad034e4e325d2",
+        "bytes": 27757,
+        "sha256": "0fff9b229dd34c983d6fc5764cd93ffd1ef8e46f03e7a2ee0e8fc5fe4dc84736"
+      },
+      {
+        "path": "inputs/residual/residual_11_hepta_latest.pt",
+        "repository_path": "experiments/multimodal_output_portfolio/control/neural/results/residual/residual_11_hepta_latest.pt",
+        "commit": "453f80c2875b494bb04e29351efad034e4e325d2",
+        "bytes": 27561,
+        "sha256": "2219353f9ecc11ee6cb8a1b8a268f38ed7a67c6bcf77e1cbd8ac63ea651ab140"
+      },
+      {
+        "path": "inputs/residual/residual_11_ordinary_initial_only.pt",
+        "repository_path": "experiments/multimodal_output_portfolio/control/neural/results/residual/residual_11_ordinary_initial_only.pt",
+        "commit": "453f80c2875b494bb04e29351efad034e4e325d2",
+        "bytes": 27823,
+        "sha256": "fc1b64fc6cd9ad52bbe320135d77c1d04c6c705f307cfedf1c72eec8dd53dfd8"
+      },
+      {
+        "path": "inputs/residual/residual_11_ordinary_latest.pt",
+        "repository_path": "experiments/multimodal_output_portfolio/control/neural/results/residual/residual_11_ordinary_latest.pt",
+        "commit": "453f80c2875b494bb04e29351efad034e4e325d2",
+        "bytes": 27627,
+        "sha256": "739dc7963699fec74e95d8cdc569998ac20ce21e564d9a00a1e8ae361b10d16b"
+      },
+      {
+        "path": "inputs/residual/residual_23_hepta_initial_only.pt",
+        "repository_path": "experiments/multimodal_output_portfolio/control/neural/results/residual/residual_23_hepta_initial_only.pt",
+        "commit": "453f80c2875b494bb04e29351efad034e4e325d2",
+        "bytes": 27757,
+        "sha256": "f54104430114c48b3f23ddd7ae65d2a6ed0552a98813d2c7201ae2bb98181893"
+      },
+      {
+        "path": "inputs/residual/residual_23_hepta_latest.pt",
+        "repository_path": "experiments/multimodal_output_portfolio/control/neural/results/residual/residual_23_hepta_latest.pt",
+        "commit": "453f80c2875b494bb04e29351efad034e4e325d2",
+        "bytes": 27561,
+        "sha256": "6f779b756b6689ab3cf1d5cfdd5fce7ae7c29362902ad51db61380e060374ae8"
+      },
+      {
+        "path": "inputs/residual/residual_23_ordinary_initial_only.pt",
+        "repository_path": "experiments/multimodal_output_portfolio/control/neural/results/residual/residual_23_ordinary_initial_only.pt",
+        "commit": "453f80c2875b494bb04e29351efad034e4e325d2",
+        "bytes": 27823,
+        "sha256": "6162eba989d3b661e10d08b2456348dbd3291b918dd3b9da4513eb5f8a34716b"
+      },
+      {
+        "path": "inputs/residual/residual_23_ordinary_latest.pt",
+        "repository_path": "experiments/multimodal_output_portfolio/control/neural/results/residual/residual_23_ordinary_latest.pt",
+        "commit": "453f80c2875b494bb04e29351efad034e4e325d2",
+        "bytes": 27627,
+        "sha256": "77656a993ed930a34fff6313f215eab3bce8aa135e9f7a1a59931f98c9e7ead5"
+      },
+      {
+        "path": "inputs/residual/residual_37_hepta_initial_only.pt",
+        "repository_path": "experiments/multimodal_output_portfolio/control/neural/results/residual/residual_37_hepta_initial_only.pt",
+        "commit": "453f80c2875b494bb04e29351efad034e4e325d2",
+        "bytes": 27757,
+        "sha256": "7baaefbd3e1e3616cfd64de9508c795b2de607c9662249a2359394b2c7ba81a7"
+      },
+      {
+        "path": "inputs/residual/residual_37_hepta_latest.pt",
+        "repository_path": "experiments/multimodal_output_portfolio/control/neural/results/residual/residual_37_hepta_latest.pt",
+        "commit": "453f80c2875b494bb04e29351efad034e4e325d2",
+        "bytes": 27561,
+        "sha256": "ef6254445819d401bdd3516d046fbc691a87496e9e0780859f036925ac38db51"
+      },
+      {
+        "path": "inputs/residual/residual_37_ordinary_initial_only.pt",
+        "repository_path": "experiments/multimodal_output_portfolio/control/neural/results/residual/residual_37_ordinary_initial_only.pt",
+        "commit": "453f80c2875b494bb04e29351efad034e4e325d2",
+        "bytes": 27823,
+        "sha256": "bb245bc062648c9282a43bf943066217e07614b6e92f8f2994f5703f9e7f9445"
+      },
+      {
+        "path": "inputs/residual/residual_37_ordinary_latest.pt",
+        "repository_path": "experiments/multimodal_output_portfolio/control/neural/results/residual/residual_37_ordinary_latest.pt",
+        "commit": "453f80c2875b494bb04e29351efad034e4e325d2",
+        "bytes": 27627,
+        "sha256": "4a68c32b04f2172dd9faacc460b963a74ed5291941a9ad75d1bb1aa4400eed4b"
+      },
+      {
+        "path": "inputs/residual/result.json",
+        "repository_path": "experiments/multimodal_output_portfolio/control/neural/results/residual/result.json",
+        "commit": "453f80c2875b494bb04e29351efad034e4e325d2",
+        "bytes": 2392801,
+        "sha256": "fe8c5da8b87159b3039b8548dbce55947c6d9113be51036b8c8b15571cd9d850"
+      },
+      {
+        "path": "sources/base.py",
+        "repository_path": "experiments/multimodal_output_portfolio/control/neural/run_neural_portfolio.py",
+        "commit": "453f80c2875b494bb04e29351efad034e4e325d2",
+        "bytes": 19981,
+        "sha256": "9ba7ff07db3a3666290b8911b6668cfae8aa93f387ed11ffc2ae860af7ec7804"
+      },
+      {
+        "path": "sources/decoder_affine/PROTOCOL.md",
+        "repository_path": "experiments/multimodal_output_portfolio/control/neural/decoder_affine/PROTOCOL.md",
+        "commit": "453f80c2875b494bb04e29351efad034e4e325d2",
+        "bytes": 7611,
+        "sha256": "b32af0d66d418632f1220d7aebee71892a6303519db806a671d14950217adac8"
+      },
+      {
+        "path": "sources/decoder_affine/run_decoder_affine.py",
+        "repository_path": "experiments/multimodal_output_portfolio/control/neural/decoder_affine/run_decoder_affine.py",
+        "commit": "453f80c2875b494bb04e29351efad034e4e325d2",
+        "bytes": 26642,
+        "sha256": "23653231750478ca61d8b911d7886b41cc480082d0cf38ffef0bbf203910c08b"
+      },
+      {
+        "path": "sources/decoder_affine/streaming_ridge.py",
+        "repository_path": "experiments/multimodal_output_portfolio/control/neural/decoder_affine/streaming_ridge.py",
+        "commit": "453f80c2875b494bb04e29351efad034e4e325d2",
+        "bytes": 7376,
+        "sha256": "319064829c32bca46e9f259614d9dd607fd026eaf901b382d7ac267f3e15faec"
+      },
+      {
+        "path": "sources/residual.py",
+        "repository_path": "experiments/multimodal_output_portfolio/control/neural/run_residual_refinement.py",
+        "commit": "453f80c2875b494bb04e29351efad034e4e325d2",
+        "bytes": 22642,
+        "sha256": "ad5069bf236ee16b103a0def0dea2654886e0de7d7d24cfa521fc1cc6d67603e"
+      }
+    ],
+    "py_compile_passed": [
+      "sources/base.py",
+      "sources/residual.py",
+      "sources/decoder_affine/run_decoder_affine.py",
+      "sources/decoder_affine/streaming_ridge.py"
+    ],
+    "elapsed_seconds": 20.270334140979685
+  },
+  "source_contract_delta_sha256": "e9bc4adef780e58ef2bb124c5cfb1ae7616f4508a60a9001951579577f8777a7",
+  "gpu_decoder_executed": false,
+  "cpu_scientific_execution_started": false,
+  "separate_from_unknown_lazy_kaggle_request": true,
+  "source_changes": "Device admission, metadata, original provenance and CUDA-only setup; all scientific splits, fitting, selection, costs and 480-second bound unchanged."
+}
