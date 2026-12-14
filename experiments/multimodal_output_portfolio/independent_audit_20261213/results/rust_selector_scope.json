@@ -1,0 +1,60 @@
+{
+  "source_commit": "5c4834fb92b10d0baa9f8ab05c43b9b11136ee0a",
+  "source_file": "codex-rs/hepta-ndu/src/output_portfolio.rs",
+  "rust_executed": false,
+  "scope": "Static source interpretation; independent LP/eigenvalue checks only.",
+  "allocation": {
+    "utility": [
+      10,
+      1
+    ],
+    "cost": [
+      2,
+      1
+    ],
+    "caps": [
+      1,
+      1
+    ],
+    "budget": 1,
+    "risk_covariance": 0,
+    "source_greedy_inferred_weights": [
+      0,
+      1
+    ],
+    "source_greedy_utility": 1,
+    "LP_weights": [
+      0.5,
+      0.0
+    ],
+    "LP_utility": 5.0,
+    "proof_upper": "10a+b <= 5(2a+b) <= 5 for a,b>=0; attained at a=.5,b=0"
+  },
+  "covariance": {
+    "matrix": [
+      [
+        1.0,
+        0.9,
+        0.9
+      ],
+      [
+        0.9,
+        1.0,
+        0.9
+      ],
+      [
+        0.9,
+        0.9,
+        1.0
+      ]
+    ],
+    "eigenvalues": [
+      0.0999999999999999,
+      0.10000000000000026,
+      2.8000000000000003
+    ],
+    "diagonal": 1,
+    "off_diagonal_abs_sum": 1.8,
+    "source_check_rejects": true
+  }
+}
