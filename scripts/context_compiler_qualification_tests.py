@@ -119,6 +119,18 @@ class QualificationGateTests(unittest.TestCase):
             matches[0]["argv"], ["cargo", "deny", "--locked", "check", "advisories"]
         )
 
+    def test_native_cli_helper_is_built_before_selected_unit_tests(self):
+        specs = qualification.command_specs()
+        names = [spec["name"] for spec in specs]
+        self.assertEqual(names.count("native-test-helpers"), 1)
+        helper = specs[names.index("native-test-helpers")]
+        self.assertEqual(helper["cwd"], qualification.CODEX_RS)
+        self.assertEqual(
+            helper["argv"],
+            ["cargo", "build", "--locked", "-p", "codex-cli", "--bin", "codex"],
+        )
+        self.assertLess(names.index("native-test-helpers"), names.index("unit-tests"))
+
 
 if __name__ == "__main__":
     unittest.main()
