@@ -3809,6 +3809,7 @@ dependencies = [
  "codex-hepta-contracts",
  "codex-hepta-infer-core",
  "codex-hepta-memory",
+ "codex-hepta-ndu",
  "codex-hepta-neuron",
  "codex-hepta-paths",
  "codex-hepta-types",
@@ -3817,6 +3818,7 @@ dependencies = [
  "core_test_support",
  "ed25519-dalek",
  "libc",
+ "pretty_assertions",
  "rustix 1.1.6",
  "serde",
  "serde_json",
@@ -3902,6 +3904,8 @@ dependencies = [
  "codex-utils-path",
  "ed25519-dalek",
  "pretty_assertions",
+ "serde",
+ "serde_json",
  "tempfile",
 ]
 
@@ -4103,6 +4107,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "codex-hepta-native-journal"
+version = "0.0.0"
+dependencies = [
+ "codex-utils-path",
+ "pretty_assertions",
+ "rustix 1.1.6",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "codex-hepta-ndu"
 version = "0.0.0"
 dependencies = [
@@ -4227,6 +4245,7 @@ dependencies = [
  "codex-hepta-contracts",
  "codex-hepta-control-plane",
  "codex-hepta-intelligence",
+ "codex-hepta-learning-artifacts",
  "codex-hepta-learning-ledger",
  "codex-hepta-paths",
  "codex-hepta-plasticity",
