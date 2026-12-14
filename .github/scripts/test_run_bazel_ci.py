@@ -156,16 +156,43 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
         native = "//codex-rs/fake:fake-integration-test-bin"
         cross = "//codex-rs/fake:fake-integration-test-windows-cross-bin"
         unix_process = "//codex-rs/hepta-agentd:hepta-agentd-cognitive-product-qualification-test-bin"
+        unix_control = "//codex-rs/hepta-supervisor:hepta-supervisor-control-plane-qualification-test-bin"
+        unix_caller = "//codex-rs/hepta-supervisor:hepta-supervisor-production-caller-feature-test-bin"
+        compatible_supervisor = (
+            "//codex-rs/hepta-supervisor:hepta-supervisor-qualification-unit-tests-bin"
+        )
         query_output = self.root / "clippy-query.txt"
         query_output.write_text(
-            f"{unit}\n{native}\n{cross}\n{unix_process}\n", encoding="utf-8"
+            f"{unit}\n{native}\n{cross}\n{unix_process}\n"
+            f"{unix_control}\n{unix_caller}\n{compatible_supervisor}\n",
+            encoding="utf-8",
         )
         script = SCRIPTS.parents[1] / "scripts/list-bazel-clippy-targets.sh"
         for runner_os, flags, integration in (
-            ("Windows", [], [native]),
-            ("Windows", ["--windows-cross-compile"], [cross]),
-            ("Linux", [], [native, unix_process]),
-            ("macOS", [], [native, unix_process]),
+            ("Windows", [], [native, compatible_supervisor]),
+            ("Windows", ["--windows-cross-compile"], [cross, compatible_supervisor]),
+            (
+                "Linux",
+                [],
+                [
+                    native,
+                    unix_process,
+                    unix_control,
+                    unix_caller,
+                    compatible_supervisor,
+                ],
+            ),
+            (
+                "macOS",
+                [],
+                [
+                    native,
+                    unix_process,
+                    unix_control,
+                    unix_caller,
+                    compatible_supervisor,
+                ],
+            ),
         ):
             with self.subTest(runner_os=runner_os, flags=flags):
                 result = subprocess.run(

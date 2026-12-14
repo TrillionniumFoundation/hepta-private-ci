@@ -38,10 +38,13 @@ fi
 
 if [[ "${RUNNER_OS:-}" == "Windows" ]]; then
   # Expanding a manual label turns Bazel's platform skip into an analysis
-  # error. This process test only supports UnixProcessDriver (Linux/macOS).
+  # error. These targets explicitly require Unix in their BUILD constraints.
   manual_rust_test_targets="$(
     printf '%s\n' "${manual_rust_test_targets}" |
-      grep -Fxv -- "//codex-rs/hepta-agentd:hepta-agentd-cognitive-product-qualification-test-bin" || true
+      grep -Fxv \
+        -e "//codex-rs/hepta-agentd:hepta-agentd-cognitive-product-qualification-test-bin" \
+        -e "//codex-rs/hepta-supervisor:hepta-supervisor-control-plane-qualification-test-bin" \
+        -e "//codex-rs/hepta-supervisor:hepta-supervisor-production-caller-feature-test-bin" || true
   )"
 fi
 
