@@ -1,0 +1,76 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_cell_choose6
+exports(choose6)
+fn choose6(x0:i64,x1:i64,x2:i64,x3:i64,x4:i64,x5:i64) -> (i64) effects() entry(entry)
+block entry(x0:i64,x1:i64,x2:i64,x3:i64,x4:i64,x5:i64)
+  u0:i64 = const() {"value":0}
+  u1:bool = compare.ge(x0,u0)
+  u2:i64 = const() {"value":4096}
+  u3:bool = compare.le(x0,u2)
+  u4:bool = bool.and(u1,u3)
+  u5:i64 = const() {"value":0}
+  u6:bool = compare.ge(x1,u5)
+  u7:i64 = const() {"value":4096}
+  u8:bool = compare.le(x1,u7)
+  u9:bool = bool.and(u6,u8)
+  u10:i64 = const() {"value":0}
+  u11:bool = compare.ge(x2,u10)
+  u12:i64 = const() {"value":4096}
+  u13:bool = compare.le(x2,u12)
+  u14:bool = bool.and(u11,u13)
+  u15:i64 = const() {"value":0}
+  u16:bool = compare.ge(x3,u15)
+  u17:i64 = const() {"value":4096}
+  u18:bool = compare.le(x3,u17)
+  u19:bool = bool.and(u16,u18)
+  u20:i64 = const() {"value":0}
+  u21:bool = compare.ge(x4,u20)
+  u22:i64 = const() {"value":4096}
+  u23:bool = compare.le(x4,u22)
+  u24:bool = bool.and(u21,u23)
+  u25:i64 = const() {"value":0}
+  u26:bool = compare.ge(x5,u25)
+  u27:i64 = const() {"value":4096}
+  u28:bool = compare.le(x5,u27)
+  u29:bool = bool.and(u26,u28)
+  u30:bool = bool.and(u4,u9)
+  u31:bool = bool.and(u30,u14)
+  u32:bool = bool.and(u31,u19)
+  u33:bool = bool.and(u32,u24)
+  u34:bool = bool.and(u33,u29)
+  u35:i64 = const() {"value":0}
+  u36:i64 = select(u34,x0,u35)
+  u37:i64 = const() {"value":0}
+  u38:i64 = select(u34,x1,u37)
+  u39:i64 = const() {"value":0}
+  u40:i64 = select(u34,x2,u39)
+  u41:i64 = const() {"value":0}
+  u42:i64 = select(u34,x3,u41)
+  u43:i64 = const() {"value":0}
+  u44:i64 = select(u34,x4,u43)
+  u45:i64 = const() {"value":0}
+  u46:i64 = select(u34,x5,u45)
+  u47:bool = compare.gt(u38,u36)
+  u48:i64 = const() {"value":1}
+  u49:i64 = const() {"value":0}
+  u50:i64 = select(u47,u48,u49)
+  u51:i64 = select(u47,u38,u36)
+  u52:bool = compare.gt(u40,u51)
+  u53:i64 = const() {"value":2}
+  u54:i64 = select(u52,u53,u50)
+  u55:i64 = select(u52,u40,u51)
+  u56:bool = compare.gt(u42,u55)
+  u57:i64 = const() {"value":3}
+  u58:i64 = select(u56,u57,u54)
+  u59:i64 = select(u56,u42,u55)
+  u60:bool = compare.gt(u44,u59)
+  u61:i64 = const() {"value":4}
+  u62:i64 = select(u60,u61,u58)
+  u63:i64 = select(u60,u44,u59)
+  u64:bool = compare.gt(u46,u63)
+  u65:i64 = const() {"value":5}
+  u66:i64 = select(u64,u65,u62)
+  u67:i64 = select(u64,u46,u63)
+  u68:i64 = const() {"value":-1}
+  u69:i64 = select(u34,u66,u68)
+  ret(u69)
+end
