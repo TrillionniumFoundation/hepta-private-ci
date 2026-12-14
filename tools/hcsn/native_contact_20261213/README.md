@@ -44,3 +44,15 @@ python tools/hcsn/native_contact_20261213/verify_torch_bridge.py --binary /tmp/h
 ```
 
 The check covers both regions and zero, fixed-asset gradients, strict dtype handling, and a four-parameter synthetic fit initialized with every margin equal to zero. Risk provides the initial upstream gradient; the tanh coordinate keeps training inside the registered domain. Its loss reduction establishes integration, not generalization or a training-speed advantage. Numerical qualification receipts precede the repository's mechanical `just fmt`; `research/hcsn_free_boundary_20261213/contact_format_identity.json` preserves exact pre/post-format source hashes and diffs without rewriting the original results.
+
+## Batched tensor implementation
+
+`tensor_kernel.contact_values` and `tensor_kernel.asset_values` implement the same bounded contract using ordinary PyTorch tensor operations. Pricing, endogenous B/alpha, normalization, and differentiation stay on the input device; there is no subprocess bridge, NumPy conversion, or substituted gradient. Shared physical parameters are evaluated once before broadcasting assets. The numerical method remains 16-point quadrature.
+
+The executed qualification is **CPU float64 only**. The code accepts CUDA float64 tensors, but CUDA execution has not been qualified; data-dependent guards synchronize device status. FP32 is rejected. The pure tensor graph supports differentiation within smooth regions, but the mathematical channels are only C1 at zero, so a branch-computed Hessian there is not a two-sided second derivative. No GPU, compilation, throughput, or network-quality advantage is claimed.
+
+```sh
+python tools/hcsn/native_contact_20261213/verify_tensor.py --binary /tmp/hcsn-contact --output /tmp/hcsn-contact-tensor.json
+```
+
+The recorded CPU check compares 776 value rows and 27,936 Jacobian entries against the qualified native implementation, checks shared parameter/asset broadcasting against the explicit fixed-asset chain rule, and includes `V=B` in gradcheck. At this C1 boundary, central differences of equity with respect to a boundary-moving parameter have first-order truncation error. The verifier records its independently derived coefficient and three-step convergence before using a smaller finite-difference step; it does not omit the boundary or relax tolerances. The four-parameter native-target fit again starts with all margins at zero. See `research/hcsn_free_boundary_20261213/contact_tensor_verification.json` for exact source identities and results.

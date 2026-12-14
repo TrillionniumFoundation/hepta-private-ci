@@ -26,6 +26,7 @@
 | 新双贴合 native | 联立恢复额与 B，alpha 内生；四输出、九方向 AD；支持负 margin 与跨零 C1 | `contact_native_verification.json`：1,035 值行、256 角点、828 Jacobian 项 |
 | 双贴合版本交叉 | 对固定 Dec12 的现有闭式实现独立比较 | `contact_closed_form_crosscheck.json`：32 行同点交叉及状态导数 |
 | 双贴合 autograd | 跨零真实一阶 BP；固定 V 链式；全部样本从 x=0 初始化 | `contact_autograd_verification.json`：10 项通过，损失 .0210920 → 7.1946e-10，33/31 个负/正状态 |
+| 双贴合纯张量实现 | 同一局部参数域；共享物理参数与资产广播；真实 tensor autograd | `contact_tensor_verification.json`：CPU FP64 的 12 项检查通过，776 值行、27,936 Jacobian 项；CUDA 未执行 |
 | 最新显式 flow | 重算 30,001 个插值点、逆映射、50 组输入/权重方向导数 | `latest_recheck_receipt.json`；HX BPTT 方向误差最大约 4.61e-11 |
 | 最新反馈反例 | 重新计算多个根、二周期与受限修复条件 | 同一复算 receipt；保持光滑不等于全局唯一性的反例 |
 | 边界几何 | 重新计算跨零斜率、局部状态信息与显式 flow 平衡点线性化 | `boundary_geometry_receipt.json` |
@@ -35,6 +36,8 @@
 原生求值用 16 点 Gauss–Legendre 求积；65 位 closed resolvent、权益 Green 积分、逐期限债务积分和现有 SciPy 闭式实现提供不同表示的核验。它们检验同一个数学合同，不是四套相互独立的经济模型。角点和采样测试不构成全域统一误差证明。
 
 R22 原生桥与新双贴合桥都限定 CPU float64、一阶 autograd。子进程传输是资格验证接口，未声明训练吞吐优势。所有 self-teacher 拟合都只检验梯度能传到上游参数，不是独立任务泛化。
+
+新增 `tensor_kernel.py` 消除了定价路径中的子进程调用，保持内生 B/alpha 与物理参数的真实张量求导。已执行的 CPU FP64 对照最大值差为 2.14e-14、scaled Jacobian 差为 1.23e-14；交叉广播梯度差为 3.51e-15。它接受 CUDA FP64 张量，但尚无 CUDA 验收，数据依赖检查会同步设备状态。没有据此宣称 GPU 提速、FP32 合格或边界二阶可微。
 
 ## 本地复现
 
@@ -47,15 +50,20 @@ python -B tools/hcsn/native_value_channels_r22_20261102/verify_torch_bridge.py -
 rustc --edition=2024 -O tools/hcsn/native_contact_20261213/main.rs -o /tmp/hcsn-contact
 python -B tools/hcsn/native_contact_20261213/verify.py --binary /tmp/hcsn-contact --output /tmp/hcsn-contact-check.json
 python -B tools/hcsn/native_contact_20261213/verify_torch_bridge.py --binary /tmp/hcsn-contact --output /tmp/hcsn-contact-autograd.json
+python -B tools/hcsn/native_contact_20261213/verify_tensor.py --binary /tmp/hcsn-contact --output /tmp/hcsn-contact-tensor.json
 ```
 
 `--prior-binary` 可额外检查 R22 旧域逐项一致，需先在固定旧源码构建对应执行文件。原始验收回执保留实际执行身份；仓库 `just fmt` 只拆分 import 和调整换行，`contact_format_identity.json` 保存新双贴合核的准确格式化前后 hash 与机械差异，没有把原结果悄悄改绑到另一个 binary。
 
 ## 云端诊断的界限
 
+实际 Colab **Tesla T4 smoke 已执行并通过**，包括 FP32/FP64 矩阵梯度与 257 点 CDF 导数。后续 contact 输入已完整传输并校验 SHA，但科研 job 在 dispatch 前遇到 `AUTH_KEYRING_LOCKED`，`submit_attempts=0`，现已本地取消；contact CUDA 验收尚未运行。原 owned runtime 的官方 collect 已收回 smoke，释放仍为 `unknown`，不能标记为已释放。[COLAB_RECOVERY_ZH.md](COLAB_RECOVERY_ZH.md) 保留解锁后协调同一原请求的路径。
+
 `colab_gpu_smoke.py` 用于实际 CUDA 设备、矩阵与 CDF 导数检查。`make_cloud_reference.py` 从固定 Dec12 源码生成 3,465 个新位置和 C1 Hermite 表；`cloud_contact_check.py` 明确要求 CUDA，检查 FP32/FP64 前向和一阶梯度、GPU gradcheck 与一个四参数合成拟合。没有 CUDA 会明确失败。
 
 该表固定了金融物理参数，验证的是 K/R 及状态导数；它不证明八个物理参数在 GPU 上训练，也不验证隐式递归模型或大任务收益。其数据生成有 CPU preflight；**只有实际 CUDA 任务和收回的验真产物才能计为云端实验成功**。执行状态与资源释放以运行时报告和原请求回执为准。
+
+发布前只删除了两个 cloud helper 的文件尾多余空行；`cloud_format_identity.json` 记录原始与发布源码 SHA、准确差异和 Python AST 一致性。上传回执继续绑定实际上传时的原字节，没有改绑科研结果。
 
 ## 仍需保留的研究问题
 
