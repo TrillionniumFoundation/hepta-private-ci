@@ -4,6 +4,9 @@
 #[path = "fixtures/linux_qualification/mod.rs"]
 mod linux_qualification;
 
+#[path = "fixtures/real_synapse_process_diagnostics.rs"]
+mod process_diagnostics;
+
 use std::collections::BTreeMap;
 use std::collections::BTreeSet;
 use std::fs::OpenOptions;
@@ -834,9 +837,16 @@ async fn run_real_synapse_qualification_inner(
         first_event == duplicate_event,
         "Synapse did not preserve transaction-id idempotency"
     );
-    let first_reply_event = encrypted_matrix_a
+    let first_reply_event = match encrypted_matrix_a
         .wait_for_body(AGENT_A_MXID, "agent-a-first")
-        .await?;
+        .await
+    {
+        Ok(event_id) => event_id,
+        Err(error) => {
+            fleet.dump_process_failure_diagnostics("first_encrypted_turn");
+            return Err(error);
+        }
+    };
     // A decrypted final can reach the human client slightly before the
     // product sidecar has published the terminal turn and drained its first
     // Matrix dispatch.  Do not admit the ACK-loss probe into that transition
@@ -5613,11 +5623,7 @@ impl FleetHarness {
                 eprintln!("R4_DIAGNOSTIC agent={agent_id} event={event:?}");
             }
             for log in snapshot.logs.iter().rev().take(32).rev() {
-                let mut text = String::from_utf8_lossy(&log.bytes).into_owned();
-                if text.len() > 8_192 {
-                    text.truncate(8_192);
-                    text.push_str("...[truncated]");
-                }
+                let text = process_diagnostics::bounded_process_log(&log.bytes);
                 eprintln!(
                     "R4_DIAGNOSTIC agent={agent_id} stream={:?} log={text}",
                     log.stream
