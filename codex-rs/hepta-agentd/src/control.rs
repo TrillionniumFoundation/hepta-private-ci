@@ -336,6 +336,96 @@ fn ensure_control_peer(stream: &UnixStream) -> Result<(), AgentdError> {
 mod tests {
     use super::*;
 
+    fn control_owner_test_state(root: &Path) -> anyhow::Result<Arc<AgentdState>> {
+        let fleet_path = root.join("fleet");
+        let fleet_root = codex_hepta_paths::HeptaFleetRoot::parse(fleet_path.clone())?;
+        let registry = codex_hepta_fleet::FleetRegistry::initialize(fleet_root.clone())?;
+        let workspace = root.join("workspace");
+        std::fs::create_dir(&workspace)?;
+        let agent_id =
+            codex_hepta_contracts::AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12")?;
+        let record = registry.register(codex_hepta_fleet::AgentManifest::new(
+            agent_id.clone(),
+            codex_hepta_fleet::WorkspaceBinding::new(&workspace, &fleet_root)?,
+            codex_hepta_fleet::ResourceBudget::local_default(),
+        )?)?;
+        registry.compare_and_transition(
+            &agent_id,
+            /* expected_generation */ 0,
+            codex_hepta_fleet::AgentLifecycle::Starting,
+        )?;
+        let identity = crate::AgentdIdentity {
+            agent_id,
+            layout: record.layout.clone(),
+            spawn_generation: 1,
+            fleet_root: fleet_path,
+            workspace,
+            resources: record.manifest.resources,
+            home_root: record.layout.home_root().to_path_buf(),
+            run_root: record.layout.run_root().to_path_buf(),
+            control_socket: root.join("control.sock"),
+            app_server_socket: root.join("app.sock"),
+        };
+        Ok(Arc::new(AgentdState::new_with_intuition_profile(
+            identity,
+            registry,
+            /* event_capacity */ 16,
+            crate::intuition_policy_serving::ServingProfile::Production,
+        )?))
+    }
+
+    #[tokio::test]
+    async fn control_server_drop_removes_its_own_socket() -> anyhow::Result<()> {
+        let temp = tempfile::tempdir()?;
+        let root = temp.path().canonicalize()?;
+        let state = control_owner_test_state(&root)?;
+        let socket = root.join("control.sock");
+        let server =
+            AgentdControlServer::bind(socket.clone(), state, CancellationToken::new()).await?;
+        assert!(control_socket_identity(&socket)?.is_some());
+        drop(server);
+        assert!(matches!(
+            std::fs::symlink_metadata(&socket),
+            Err(error) if error.kind() == ErrorKind::NotFound
+        ));
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn control_server_drop_keeps_a_live_successor_socket() -> anyhow::Result<()> {
+        let temp = tempfile::tempdir()?;
+        let root = temp.path().canonicalize()?;
+        let state = control_owner_test_state(&root)?;
+        let socket = root.join("control.sock");
+        let predecessor = AgentdControlServer::bind(
+            socket.clone(),
+            Arc::clone(&state),
+            CancellationToken::new(),
+        )
+        .await?;
+        let predecessor_identity = control_socket_identity(&socket)?;
+        // This fixture owns the private directory and replaces its own rendezvous.
+        std::fs::remove_file(&socket)?;
+        let mut successor =
+            AgentdControlServer::bind(socket.clone(), state, CancellationToken::new()).await?;
+        let successor_identity = control_socket_identity(&socket)?;
+        assert_ne!(predecessor_identity, successor_identity);
+        drop(predecessor);
+        assert_eq!(control_socket_identity(&socket)?, successor_identity);
+        let client = UnixStream::connect(&socket).await?;
+        let peer = successor.listener.accept().await?;
+        ensure_control_peer(&peer)?;
+        drop(peer);
+        drop(client);
+        drop(successor);
+        assert!(matches!(
+            std::fs::symlink_metadata(&socket),
+            Err(error) if error.kind() == ErrorKind::NotFound
+        ));
+        Ok(())
+    }
+
+
     #[tokio::test]
     async fn control_socket_identity_matches_the_bound_path_after_permission_setup()
     -> anyhow::Result<()> {
