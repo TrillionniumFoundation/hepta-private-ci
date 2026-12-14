@@ -205,7 +205,7 @@ jobs:
           fi
           df -h . "${archive_dir}"
           trap 'df -h . "${archive_dir}"' EXIT
-          cargo nextest archive \
+          cargo nextest archive --locked \
             --target "${CODEX_CI_TARGET}" \
             --cargo-profile "${CODEX_CI_PROFILE}" \
             --timings \
@@ -230,14 +230,14 @@ jobs:
           mkdir -p "${helper_dir}"
 
           if [[ "${RUNNER_OS}" == "Linux" ]]; then
-            cargo build \
+            cargo build --locked \
               --target "${CODEX_CI_TARGET}" \
               --profile "${CODEX_CI_PROFILE}" \
               -p codex-linux-sandbox \
               --bin codex-linux-sandbox
             cp "${CARGO_TARGET_DIR}/${CODEX_CI_TARGET}/${CODEX_CI_PROFILE}/codex-linux-sandbox" "${helper_dir}/"
           else
-            cargo build \
+            cargo build --locked \
               --target "${CODEX_CI_TARGET}" \
               --profile "${CODEX_CI_PROFILE}" \
               -p codex-windows-sandbox \
