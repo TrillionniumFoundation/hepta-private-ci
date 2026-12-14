@@ -146,10 +146,11 @@
       "id": "PFT-12",
       "question": "Do byte hashes and structural checks prove that an open node honestly computed declared moments?",
       "status": "not_established_counterexample_retained",
-      "achieved": "A rehashed positive-diagonal moment forgery passes structural checks and changes the solution; seven separate malformed/stale/missing controls are rejected.",
+      "achieved": "A rehashed positive-diagonal moment forgery passes structural checks and changes the solution; seven separate malformed/stale/missing controls are rejected. A separate conditional owner-row identity audit now checks specified trusted rows against fixed moments with independent integer challenges; it does not establish the external truth of those rows.",
       "evidence": [
         "peer_round/PROTOCOL.zh-CN.md",
-        "peer_round/PEER_ROUND_REVIEW.zh-CN.md"
+        "peer_round/PEER_ROUND_REVIEW.zh-CN.md",
+        "moment_identity_audit/README.zh-CN.md"
       ],
       "remaining": "Supply actual data/feature authority, authenticated identities and a suitable semantic verification protocol with measured cost."
     },
@@ -256,15 +257,72 @@
     {
       "id": "PFT-21",
       "question": "Can a known nonquadratic terminal objective select a computable parameter path law through decomposable Cell boundary potentials?",
-      "status": "conditional_theory_and_exact_local_qualification_verified",
-      "achieved": "Classical KL/Doob control specialized to explicit finite parameter semantics; six frozen continuous-semigroup models with exact joint/factor/message/path checks and independent numerical readback. Same-input variance gain, negative other-input covariance, coupling and restricted shared-rate controls retained.",
+      "status": "conditional_theory_exact_local_and_colab_verified",
+      "achieved": "Classical KL/Doob control specialized to explicit finite parameter semantics; six frozen continuous-semigroup models with exact joint/factor/message/path checks and independent numerical readback. Same-input variance gain, negative other-input covariance, coupling and restricted shared-rate controls retained. Actual Colab first execution was collected and released; all scientific fields match the local first run, with all 18 archive members and six frozen sources verified and 20 independent cloud readback checks.",
       "evidence": [
         "finite_boundary_control/THEORY.zh-CN.md",
         "finite_boundary_control/README.zh-CN.md",
         "finite_boundary_control/results.first.json",
-        "finite_boundary_control/independent_actual_review/READBACK.first.json"
+        "finite_boundary_control/independent_actual_review/READBACK.first.json",
+        "validation/cloud_finite_control/CURRENT_STATE.json",
+        "finite_boundary_control/independent_cloud_review/READBACK.first.json"
       ],
-      "remaining": "Low-complexity terminal representation, actual writable parameter dynamics, full-time approximation bounds, independent cloud receipt, physical snapshot consistency, retained-task quality and complete cost for a real model."
+      "remaining": "Low-complexity terminal representation and actual writable parameter dynamics for a real model, application-specific full-time approximation bounds, physical snapshot consistency, retained-task quality and complete cost. General residual-to-path bounds are separately recorded in PFT-22."
+    },
+    {
+      "id": "PFT-22",
+      "question": "How does an approximate backward potential affect the full controlled path law and original KL objective?",
+      "status": "conditional_full_path_bounds_and_analytic_qualification_verified",
+      "achieved": "Normalized backward residual state oscillation yields both directed path KL bounds, total variation and exact original-objective gap; scalar gauge, fixed initial law, deterministic refresh corrections and inconsistent-edge limitations proved. Five first analytic cases and 21 independent closed-form readback checks passed.",
+      "evidence": [
+        "approximate_boundary_control/THEORY.zh-CN.md",
+        "approximate_boundary_control/README.zh-CN.md",
+        "approximate_boundary_control/results.first.json",
+        "approximate_boundary_control/LOCAL_READBACK.first.json",
+        "approximate_boundary_control/independent_theory_review/REVIEW.zh-CN.md"
+      ],
+      "remaining": "Supply valid full-time residual or predictable intensity-error bounds for the real parameter implementation and actual state/epoch-consistent control. Finite snapshots alone do not establish these conditions."
+    },
+    {
+      "id": "PFT-23",
+      "question": "Can trusted owner rows verify a previously fixed moment declaration more cheaply than complete matrix reconstruction?",
+      "status": "conditional_identity_audit_first_qualification_verified",
+      "achieved": "Exact integer matrix-vector identity with three independent 48-bit-coordinate challenge rounds; fixed-error acceptance upper bound 2^-144 under stated protocol assumptions. Both actual shards and merged claim accepted, three wrong-data/claim controls rejected in all rounds, ten malformed inputs rejected, and 20 independent actual-readback checks passed.",
+      "evidence": [
+        "moment_identity_audit/THEORY.zh-CN.md",
+        "moment_identity_audit/README.zh-CN.md",
+        "moment_identity_audit/CHALLENGES.json",
+        "moment_identity_audit/results.first.json",
+        "moment_identity_audit/independent_actual_review/READBACK.first.json"
+      ],
+      "remaining": "Externally trusted row provenance and feature generation, authenticated declaration-before-challenge timing, real network/native implementation and complete cost. A source digest or arithmetic identity does not establish data authority."
+    },
+    {
+      "id": "PFT-24",
+      "question": "Can a structured multi-target terminal objective avoid explicit exponential product expansion when selecting Cell parameter endpoints?",
+      "status": "bounded_factor_graph_inference_and_first_exact_qualification_verified",
+      "achieved": "Known positive terminal factors and independent finite reference Cells admit exact bucket elimination and reverse sum-product cavities; zero unary entries, repeated equal-valued factors and disconnected roots handled. Three fixed models, 13 snapshots, 96 cavity entries, 47 edges, 323 endpoint probabilities and 64 grid paths passed; 236 independent evidence/closed-form readback checks. Complexity is explicit in the supplied induced width, input table sizes and rational bit costs.",
+      "evidence": [
+        "factor_graph_control/THEORY.zh-CN.md",
+        "factor_graph_control/README.zh-CN.md",
+        "factor_graph_control/first_run/results.first.json",
+        "factor_graph_control/FIRST_READBACK.json"
+      ],
+      "remaining": "A low-width computable terminal representation for the actual LLM, factor-generation and full-model evaluation cost, parameter discretization, actual common-state consistency and physical peer execution. Endpoint-conditioned bridge control has an extra information-cost term when the endpoint is revealed."
+    },
+    {
+      "id": "PFT-25",
+      "question": "Has the native statistics solver been qualified across ROG and cloud under one new compact executable identity?",
+      "status": "new_compact_elf_rog_passed_cloud_submission_unknown_permission_blocked",
+      "achieved": "New independent stripped-debug ELF passed the original three fixtures and 27 checks on ROG, matching all old stdout/stderr and candidate bytes. All 40 archive members and full decompressed ELF SHA verified, plus 120 independent evidence checks. Original strict allocated-section metadata comparison remains false; loader-range comparison separately recorded.",
+      "evidence": [
+        "validation/native_sdd_compact/README.zh-CN.md",
+        "validation/native_sdd_compact/CURRENT_STATE.json",
+        "validation/native_sdd_compact/LOADER_INPUT_READBACK.json",
+        "validation/native_sdd_compact/independent-static-review/ROG_ACTUAL_READBACK.json",
+        "validation/native_sdd_compact/cloud/raw/READBACK_MANIFEST.json"
+      ],
+      "remaining": "Original new Kaggle submit is MAY_HAVE_BEEN_SENT after transport failure, with identity unverified and original kernels.get denied by HTTP 403. No cloud science result exists here. The old debug-ELF private-input route separately has datasets.get HTTP 403. Neither request was bypassed or relabeled as successful."
     }
   ]
 }

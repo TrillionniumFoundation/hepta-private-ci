@@ -42,3 +42,9 @@ Reward qualification requires NumPy, SciPy and mpmath; its exact environment and
 The code generates candidates, numerical bounds and research evidence. Full nonlinear parameter recovery, held-out model quality, complete distributed training cost and live adoption remain separate, explicitly tracked goals.
 
 - [非二次参数边界控制：精确模型、首次结果与独立读回](finite_boundary_control/README.zh-CN.md)。
+
+- [近似反向势到完整路径和原控制目标的误差界](approximate_boundary_control/README.zh-CN.md)，含五个首次解析案例、刷新和快照反例。
+- [指定 owner 数据的统计恒等式抽查](moment_identity_audit/README.zh-CN.md)，含独立随机挑战、固定点位宽证明、实际正负控制与独立读回。
+
+- [低宽度终端因子图求解与联合终点分解](factor_graph_control/README.zh-CN.md)，三个固定模型、精确 cavity/控制边/端点核验和显式消息成本。
+- [新原生 ELF 的 ROG 资格与 Kaggle 原状态](validation/native_sdd_compact/README.zh-CN.md)，保留严格元数据检查失败、旧输入权限拒绝和新提交未知，不声称云端通过。

@@ -1,0 +1,260 @@
+{
+  "schema": "hepta.approximate-doob.qualification.v1",
+  "passed": true,
+  "case_count": 5,
+  "cases": [
+    {
+      "name": "constant_wrong_backward",
+      "checks": {
+        "rational_endpoints": true,
+        "candidate_rates_and_residual": true,
+        "semigroup_decays": true,
+        "candidate_occupation": true,
+        "optimal_occupation": true,
+        "entropy_exact_polynomial": true,
+        "objective_exact_polynomial": true,
+        "likelihood_objective_identity": true,
+        "reverse_kl_exact_polynomial": true,
+        "forward_kl_nonnegative_and_bounded": true,
+        "reverse_kl_nonnegative_and_bounded": true,
+        "objective_gap_equals_beta_kl": true,
+        "endpoint_tv_below_path_tv_upper": true
+      },
+      "reference_terminal_p1": "15/32",
+      "normalizer": "47/64",
+      "optimal_terminal_p1": "30/47",
+      "candidate_terminal_p1": "31/40",
+      "candidate_rates": [
+        "2",
+        "1/2"
+      ],
+      "residual": [
+        "1",
+        "-1/2"
+      ],
+      "occupied0_polynomial_in_log2": [
+        "31/100",
+        "2/5"
+      ],
+      "optimal_occupied0_polynomial_in_log2": [
+        "15/94",
+        "1"
+      ],
+      "kl_to_reference_polynomial_in_log2": [
+        "-93/200",
+        "47/40"
+      ],
+      "objective_polynomial_before_beta_logz": [
+        "-93/200",
+        "7/5"
+      ],
+      "kl_forward": "0.19667057113431016350168291106456149574874988396304986424538030313720755244520539",
+      "kl_reverse": "0.20152359349730018944191110463077613892345555611011603467599766285365521796581773",
+      "objective_gap": "0.19667057113431016350168291106456149574874988396304986424538030313720755244520539",
+      "omega": "2.0794415416798359282516963643745297042265004030807657623620400284801808659090842",
+      "kl_upper": "0.54050964065797660275049034211749809319687207054386378522522215032662355504231381",
+      "path_tv_upper": "0.47759225007251711497046358616588681224590178549888681532761157829101001230736742",
+      "endpoint_tv": "257/1880",
+      "full_path_tv_evaluated": false
+    },
+    {
+      "name": "pure_scalar_gauge",
+      "checks": {
+        "polynomial_derivative_identity": true,
+        "positive_polynomial_coefficients": true,
+        "same_potential_for_both_states": true,
+        "endpoint_and_residual_gauge_cancel": true
+      },
+      "scalar_coefficients": [
+        "1",
+        "16",
+        "120",
+        "560",
+        "1820",
+        "4368",
+        "8008",
+        "11440",
+        "12870",
+        "11440",
+        "8008",
+        "4368",
+        "1820",
+        "560",
+        "120",
+        "16",
+        "1"
+      ],
+      "terminal_scalar": "65536",
+      "terminal_log_error": "11.090354888959124950675713943330825089208002149764084065930880151894297951515115",
+      "absolute_residual_integral": "11.090354888959124950675713943330825089208002149764084065930880151894297951515116",
+      "rates_unchanged_by_exact_common_ratio": true,
+      "omega": "0",
+      "path_kl": "0",
+      "path_tv": "0",
+      "objective_gap": "0"
+    },
+    {
+      "name": "hidden_between_snapshots",
+      "checks": {
+        "expanded_polynomial": true,
+        "primitive_derivative": true,
+        "snapshot_values_exact": true,
+        "integrated_hazard_error_exact": true,
+        "maximum_by_polynomial_factor_proof": true,
+        "positive_full_path_tv_lower": true
+      },
+      "b_coefficients": [
+        "0",
+        "0",
+        "210",
+        "-1260",
+        "2730",
+        "-2520",
+        "840"
+      ],
+      "primitive_coefficients": [
+        "0",
+        "0",
+        "0",
+        "70",
+        "-315",
+        "546",
+        "-420",
+        "120"
+      ],
+      "snapshot_times": [
+        "0",
+        "1/2",
+        "1"
+      ],
+      "uniform_h_range_from_factor_proof": [
+        "1",
+        "53/18"
+      ],
+      "integrated_hazard_error": "1",
+      "no_jump_log_density_ratio_exact": "-1",
+      "reference_no_jump_probability": "0.36787944117144232159552377016146086744581113103176783450783680169746149574489980",
+      "candidate_no_jump_probability": "0.13533528323661269189399949497248440340763154590957588146815887265407337410148769",
+      "path_tv_lower": "0.23254415793482962970152427518897646403817958512219195303967792904338812164341211",
+      "one_jump_path_checks": [
+        {
+          "absorption_time": "1/4",
+          "b": "945/512",
+          "integrated_b": "617/2048",
+          "direct_log_ratio": "0.7445406499056970479950259011909418066664882232585187178711063338412570323760999",
+          "residual_integral": "-0.7445406499056970479950259011909418066664882232585187178711063338412570323760999",
+          "identity_defect": "0E-79"
+        },
+        {
+          "absorption_time": "3/4",
+          "b": "945/512",
+          "integrated_b": "1431/2048",
+          "direct_log_ratio": "0.3470797124056970479950259011909418066664882232585187178711063338412570323760999",
+          "residual_integral": "-0.3470797124056970479950259011909418066664882232585187178711063338412570323760999",
+          "identity_defect": "0E-79"
+        }
+      ],
+      "full_path_kl_evaluated": false
+    },
+    {
+      "name": "deterministic_refresh",
+      "checks": {
+        "rates_exact": true,
+        "direct_no_jump_ratio_exact": true,
+        "omitted_refresh_is_factor_two_wrong": true,
+        "refresh_log_jump_coefficients": true,
+        "complete_path_kl_identity": true,
+        "complete_path_kl_bounded": true
+      },
+      "actual_phase_rates": [
+        "2",
+        "1/2"
+      ],
+      "phase_durations": [
+        "1/2",
+        "1/2"
+      ],
+      "no_jump_log_ratio_exact": "-1/4",
+      "correct_no_jump_log_polynomial": [
+        "-1/4"
+      ],
+      "incorrect_no_jump_log_polynomial": [
+        "-1/4",
+        "1"
+      ],
+      "refresh_log_jumps_in_log2": [
+        "1",
+        "-1"
+      ],
+      "expected_occupations": [
+        "0.31606027941427883920223811491926956627709443448411608274608159915126925212755010",
+        "0.16274928862250444254127668702724652930532067740703357483890918097064572089024237"
+      ],
+      "path_kl": "0.14706234274955231239399991841830172564284235639623011579722555844402179582234092",
+      "path_kl_from_density": "0.14706234274955231239399991841830172564284235639623011579722555844402179582234093",
+      "omega_with_refresh": "2.8294415416798359282516963643745297042265004030807657623620400284801808659090842",
+      "kl_upper": "1.0007174297229458392976834104377224127393408961215073656681046556666574674002671"
+    },
+    {
+      "name": "fixed_initial_distribution",
+      "checks": {
+        "conditional_initial_preserved": true,
+        "global_tilt_changes_initial": true,
+        "initial_tv_exact": true,
+        "fixed_initial_has_no_available_state_change": true
+      },
+      "fixed_initial": [
+        "1/2",
+        "1/2"
+      ],
+      "conditional_optimal_initial": [
+        "1/2",
+        "1/2"
+      ],
+      "invalid_global_tilt_initial": [
+        "1/3",
+        "2/3"
+      ],
+      "initial_tv_violation": "1/6",
+      "fixed_initial_path_kl": "0",
+      "fixed_initial_objective": "0.34657359027997265470861606072908828403775006718012762706034000474669681098484736"
+    }
+  ],
+  "failure": null,
+  "strict_machine_bound_claimed": false,
+  "old_finite_qualification_rerun": false,
+  "owner_adoption": false,
+  "actual_distributed_control": false,
+  "probability_lemma": {
+    "checks": {
+      "tv_exact": true,
+      "tv_tanh_constant_attained": true,
+      "both_kl_bounds": true
+    },
+    "density_ratios": [
+      "1/4",
+      "4"
+    ],
+    "omega": "2.7725887222397812376689284858327062723020005374410210164827200379735744878787789",
+    "tv": "3/5",
+    "tanh_upper": "0.59999999999999999999999999999999999999999999999999999999999999999999999999999999",
+    "kl_forward": "0.83177661667193437130067854574981188169060016123230630494481601139207234636363362",
+    "kl_reverse": "0.83177661667193437130067854574981188169060016123230630494481601139207234636363362"
+  },
+  "source_sha256": {
+    "THEORY.zh-CN.md": "0e25092d1af6f07b4f667439cb78b639225a1426fa3be7d4ed606b21c7dcd5aa",
+    "PROTOCOL.zh-CN.md": "fbe08bc02174b5ffb40c5388ed9f6662848ff59c7ba5ea7a1fd50027b9765c8d",
+    "fixed_inputs.json": "ab92c10849f20a2fab3eeddf4280e4ad0559af8d12af921ad0e4435d0b9e5da5",
+    "SOURCES.json": "6bfa38e6ad71a139f531880096ef5a6f72223811c9612dc78e32d6765a2a8664",
+    "qualify_approximate_doob.py": "92ff4b41ba9d1be48b01487a74912e02f8f62b5ec11e1158ab22c4cf61fb8797",
+    "ROOT_STATIC_REVIEW.json": "78bb94b9d45d196dc9d01360b5bedc225bd541556b354e3c80348c7d4d921e2d"
+  },
+  "source_manifest_sha256": "58753aae612785e123c3cf206825bc46e80aab0c7cee4a55f0d3c528c554a8e5",
+  "execution": {
+    "python": "3.12.16",
+    "decimal_precision": 80,
+    "wall_seconds": 0.0028106749996368308,
+    "cpu_seconds": 0.0028082499999999982,
+    "scope": "Source read/hash, fixed input parsing and Fraction/Decimal qualification only."
+  }
+}

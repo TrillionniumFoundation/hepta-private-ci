@@ -50,6 +50,6 @@
 python qualify_finite_control.py --output results.new.json
 ```
 
-云 worker 为 [finite_control_cloud_task.py](finite_control_cloud_task.py)，65,661 B，SHA256 `2b484ee60e956f053ffcb3a5209fa4324696f572ba967f2903bcf5db2f2d3cdb`。它只携带冻结源、输入和协议，不包含本地结果；六份预定产物见 [云源清单](CLOUD_SOURCE_MANIFEST.json)。此 README 写入时尚未取得云回执。云端比较应仅排除 execution 和各 case 的 elapsed_seconds，其余科学字段及源码身份均须一致。
+云 worker 为 [finite_control_cloud_task.py](finite_control_cloud_task.py)，65,661 B，SHA256 `2b484ee60e956f053ffcb3a5209fa4324696f572ba967f2903bcf5db2f2d3cdb`。它只携带冻结源、输入和协议，不包含本地结果；六份预定产物见 [云源清单](CLOUD_SOURCE_MANIFEST.json)。同一冻结源已在 Colab 实际执行并正式 COLLECTED，资源释放已确认。全部科学字段与首次本地结果相同，比较只排除 execution 和各 case 的 elapsed_seconds。119,440 B 原 ZIP 的 18 个成员及六份源均按原字节核对，20 项独立云读回检查通过。见 [实际云回收](../validation/cloud_finite_control/README.zh-CN.md) 和 [独立云读回](independent_cloud_review/REVIEW.zh-CN.md)。
 
 本目录尚无 LLM checkpoint 训练、物理异步 Cell 控制或生产 owner 采用记录。它提供可检查的有限参数控制模型，并把推广所需的表示复杂度、耦合、控制族和其他输入信息具体化。

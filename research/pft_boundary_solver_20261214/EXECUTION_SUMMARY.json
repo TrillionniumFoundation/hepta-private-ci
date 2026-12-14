@@ -1,8 +1,8 @@
 {
   "schema": "hepta.pft-boundary.execution-summary.v1",
-  "snapshot_time_utc": "2026-12-14T16:40:40.981590+00:00",
+  "snapshot_time_utc": "2026-12-14T17:18:51.473138+00:00",
   "user_timezone": "America/New_York",
-  "snapshot_kind": "Verified native statistics and first exact nonquadratic finite parameter control checkpoint",
+  "snapshot_kind": "Finite control cloud receipt, approximate path bounds, identity audit and exact factor-graph qualification",
   "repository_audit": {
     "default_heads_inventoried": 37,
     "all_historical_branches_line_by_line": false,
@@ -67,6 +67,18 @@
       "original_criteria_passed": 9,
       "independent_readback_checks_passed": 25,
       "arithmetic_assumptions": "Bounded binary64 inputs; documented adjacent-rounding operations and gradual underflow guard"
+    },
+    {
+      "name": "finite_parameter_control",
+      "original_request_collected": true,
+      "fixed_problems": 6,
+      "archive_members": 18,
+      "frozen_source_files": 6,
+      "independent_readback_checks": 20,
+      "scientific_equality_excludes": [
+        "top-level execution",
+        "per-case elapsed_seconds"
+      ]
     }
   ],
   "physical_peers": {
@@ -128,9 +140,79 @@
     "independent_global_checks": 13,
     "independent_checks_per_model": 14,
     "local_core_wall_seconds": 0.6353294489999826,
-    "cloud_receipt_obtained": false,
+    "cloud_receipt_obtained": true,
     "llm_checkpoint_used": false,
     "physical_asynchronous_message_experiment": false,
-    "other_input_response_decreased_all_six": true
+    "other_input_response_decreased_all_six": true,
+    "cloud_collected": true,
+    "cloud_runtime_released": true,
+    "cloud_archive_members": 18,
+    "cloud_independent_readback_checks": 20,
+    "cloud_scientific_fields_equal": true,
+    "cloud_core_wall_seconds": 2.281073509
+  },
+  "approximate_parameter_control": {
+    "fixed_analytic_cases": 5,
+    "case_checks": 33,
+    "probability_lemma_checks": 3,
+    "independent_closed_form_readback_checks": 21,
+    "full_time_residual_to_both_path_kl_and_tv_proved": true,
+    "refresh_and_random_initial_corrections_included": true,
+    "actual_full_model_residual_available": false
+  },
+  "owner_row_identity_audit": {
+    "first_result_passed": true,
+    "fixed_cases": 6,
+    "independent_challenge_rounds": 3,
+    "coordinate_alphabet_bits": 48,
+    "conditional_fixed_wrong_claim_acceptance_bound": "2^-144",
+    "malformed_input_rejections": 10,
+    "tiny_alphabet_assignments": 54,
+    "tiny_alphabet_acceptances": [
+      9,
+      7
+    ],
+    "independent_actual_readback_checks": 20,
+    "public_challenge_adaptive_claim_counterexample_retained": true,
+    "external_provenance_or_network_commitment_workflow_executed": false,
+    "native_api_modified": false,
+    "core_wall_seconds": 0.17597844500050996,
+    "preparation_action_major_rhs_bug_found_before_first_scientific_execution": true
+  },
+  "factor_graph_control": {
+    "fixed_models": 3,
+    "snapshots": 13,
+    "cavity_entries": 96,
+    "instantaneous_edges": 47,
+    "endpoint_probabilities": 323,
+    "grid_paths": 64,
+    "logical_messages": 60,
+    "logical_rational_entries": 206,
+    "canonical_packet_json_bytes": 30411,
+    "persisted_original_message_packets": 16,
+    "first_assertions": 554,
+    "independent_readback_checks": 236,
+    "core_and_qualifier_rerun_by_readback": false,
+    "physical_network_execution": false,
+    "internal_qualification_wall_seconds": 0.114814042,
+    "outer_subprocess_wall_seconds": 0.214703988
+  },
+  "native_compact_transport": {
+    "new_elf_sha256": "20f59dfcb902c08fb38bf7e319f4a14cc62103225dc932cd547f0fa223329cb1",
+    "new_elf_bytes": 2081896,
+    "rog_first_qualification_passed": true,
+    "fixtures": 3,
+    "runner_checks": 27,
+    "independent_readback_checks": 120,
+    "archive_members": 40,
+    "strict_allocated_section_metadata_equal": false,
+    "new_identity_used": true,
+    "cloud_submission_state": "MAY_HAVE_BEEN_SENT",
+    "cloud_remote_effect_unknown": true,
+    "cloud_identity_verified": false,
+    "cloud_result_obtained": false,
+    "original_resume_denied_permission": "kernels.get",
+    "old_private_input_route_denied_permission": "datasets.get",
+    "resubmitted_unknown_request": false
   }
 }
