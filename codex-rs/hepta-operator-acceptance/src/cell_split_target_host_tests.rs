@@ -40,9 +40,11 @@ fn local_harness_persists_restart_and_no_resurrection() {
     harness.retire().expect("retire");
 
     let directory = private_directory().expect("private directory");
-    let path = tempfile::NamedTempFile::new_in(directory.path()).expect("tempfile");
-    harness.persist(path.path()).expect("persist");
-    let reopened = CellSplitTargetHostHarnessV1::reopen(path.path()).expect("reopen");
+    let path = tempfile::NamedTempFile::new_in(directory.path())
+        .expect("tempfile")
+        .into_temp_path();
+    harness.persist(&path).expect("persist");
+    let reopened = CellSplitTargetHostHarnessV1::reopen(&path).expect("reopen");
     assert_eq!(reopened.report(), harness.report());
     assert!(!reopened.try_resurrect());
 }
@@ -146,11 +148,13 @@ fn reopening_fixture_rejects_forged_production_claims() {
     )
     .expect("harness");
     let directory = private_directory().expect("private directory");
-    let path = tempfile::NamedTempFile::new_in(directory.path()).expect("tempfile");
-    harness.persist(path.path()).expect("persist");
+    let path = tempfile::NamedTempFile::new_in(directory.path())
+        .expect("tempfile")
+        .into_temp_path();
+    harness.persist(&path).expect("persist");
     let mut value: serde_json::Value =
-        serde_json::from_slice(&std::fs::read(path.path()).expect("read")).expect("json");
+        serde_json::from_slice(&std::fs::read(&path).expect("read")).expect("json");
     value["productionEvidence"] = serde_json::Value::Bool(true);
-    std::fs::write(path.path(), serde_json::to_vec(&value).expect("encode")).expect("tamper");
-    assert!(CellSplitTargetHostHarnessV1::reopen(path.path()).is_err());
+    std::fs::write(&path, serde_json::to_vec(&value).expect("encode")).expect("tamper");
+    assert!(CellSplitTargetHostHarnessV1::reopen(&path).is_err());
 }

@@ -38,6 +38,7 @@ use crate::CellDefinitionPublicationReceiptV1;
 use crate::CellDefinitionRegistrySnapshotV1;
 use crate::DefinitionPublicationDispositionV1;
 use crate::ProductionOwnerError;
+use crate::snapshot_directory::sync_parent;
 
 const MAGIC: &[u8] = b"HEPTA-CELL-DEFINITION-SNAPSHOT-V1\0";
 const MAX_RECORDS: usize = 16_384;
@@ -245,14 +246,6 @@ fn persist_snapshot(path: &Path, temp: &Path, bytes: &[u8]) -> std::io::Result<(
     drop(file);
     fs::rename(temp, path)?;
     sync_parent(path)
-}
-
-fn sync_parent(path: &Path) -> std::io::Result<()> {
-    let parent = path
-        .parent()
-        .filter(|parent| !parent.as_os_str().is_empty())
-        .unwrap_or_else(|| Path::new("."));
-    File::open(parent)?.sync_all()
 }
 
 fn encode_snapshot(
