@@ -1,0 +1,52 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/Users/qianqi/HeptaRuntimeTasks/cell-r17-f14e5a18275d/native/sparse-source/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#libc@0.2.186` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.19` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.157` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229` which wasn't produced by cargo metadata
+   Compiling yansi v1.0.1
+   Compiling diff v0.1.13
+   Compiling pretty_assertions v1.4.1
+   Compiling codex-hepta-neuron v0.0.0 (/Users/qianqi/HeptaRuntimeTasks/cell-r17-f14e5a18275d/native/sparse-source/codex-rs/hepta-neuron)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.45s
+────────────
+ Nextest run ID 097b3394-8a39-4f97-86bc-513aaa9582cf with nextest profile: local
+    Starting 28 tests across 6 binaries (266 tests skipped)
+        PASS [   0.022s] ( 1/28) codex-hepta-neuron deletion::tests::deletion_rebuild_rejects_skipped_generation_and_missing_deletion
+        PASS [   0.024s] ( 2/28) codex-hepta-neuron cell::tests::updates_are_next_generation_bounded_candidates_and_do_not_mutate_live_state
+        PASS [   0.024s] ( 3/28) codex-hepta-neuron cell_head::tests::each_cell_gets_private_head_outputs_from_one_shared_feature_artifact
+        PASS [   0.025s] ( 4/28) codex-hepta-neuron deletion::tests::deletion_rebuild_is_fresh_generation_and_never_reuses_state
+        PASS [   0.028s] ( 5/28) codex-hepta-neuron cell_head::tests::binding_generation_cell_and_width_fences_fail_closed
+        PASS [   0.029s] ( 6/28) codex-hepta-neuron cell::tests::competing_prepared_writers_and_frontier_reset_are_fenced
+        PASS [   0.028s] ( 7/28) codex-hepta-neuron cell_head::tests::head_definition_is_digest_and_shape_bound
+        PASS [   0.014s] ( 8/28) codex-hepta-neuron head_learning_contract::tests::bounded_rows_reject_duplicates_and_out_of_range_values
+        PASS [   0.013s] ( 9/28) codex-hepta-neuron head_learning_contract::tests::duplicate_unknown_partial_and_out_of_range_actions_are_rejected
+        PASS [   0.012s] (10/28) codex-hepta-neuron head_learning_contract::tests::semantic_pins_cannot_be_permuted_or_silently_changed
+        PASS [   0.014s] (11/28) codex-hepta-neuron head_learning_contract::tests::legacy_head_digest_and_bytes_are_unchanged_and_binding_is_checked
+        PASS [   0.015s] (12/28) codex-hepta-neuron head_learning_contract::tests::swapped_actions_fail_exact_merge_but_explicit_permutation_equals_centralized
+        PASS [   0.015s] (13/28) codex-hepta-neuron plasticity::temporal_credit::tests::drift_in_model_owner_generation_source_or_checkpoint_fails_closed
+        PASS [   0.013s] (14/28) codex-hepta-neuron shared_encoder::tests::duplicate_cells_and_bad_output_are_rejected_before_sharing
+        PASS [   0.013s] (15/28) codex-hepta-neuron shared_encoder::tests::generation_and_digest_fences_fail_closed
+        PASS [   0.010s] (16/28) codex-hepta-neuron shared_encoder::tests::one_forward_is_shared_by_all_cells
+        PASS [   0.010s] (17/28) codex-hepta-neuron shared_encoder::tests::stale_driver_request_or_generation_cannot_be_shared
+        PASS [   0.010s] (18/28) codex-hepta-neuron sparse::tests::ticks_advance_sequence_without_changing_artifact_generation
+        PASS [   0.009s] (19/28) codex-hepta-neuron tests::generation_must_advance
+        PASS [   0.013s] (20/28) codex-hepta-neuron::hcsn_pen_phase constant_drive_matches_independent_analytic_hit_and_reset_solution
+        PASS [   0.057s] (21/28) codex-hepta-neuron journal::tests::wrong_generation_and_scope_do_not_reinitialize_journal
+        PASS [   0.016s] (22/28) codex-hepta-neuron::hcsn_qvi_golden reset_uses_new_frame_and_age_is_full_fifo
+        PASS [   0.138s] (23/28) codex-hepta-neuron cell_journal::tests::persisted_frontier_fence_resets_state_and_rejects_prepared_writer
+        PASS [   0.098s] (24/28) codex-hepta-neuron runtime::tests::deletion_rebuild_starts_fresh_successor_generation_without_old_state
+        PASS [   0.089s] (25/28) codex-hepta-neuron witness::tests::wrong_scope_generation_and_corruption_never_reinitialize_history
+        PASS [   0.265s] (26/28) codex-hepta-neuron cell_journal::tests::export::historical_receipts_cannot_replace_current_state_before_or_after_a_frontier_reset
+        PASS [   0.272s] (27/28) codex-hepta-neuron runtime::tests::bound_tests::witnessed_native_identity_rejects_replaced_kernel_generation_and_width_bindings
+        PASS [   0.316s] (28/28) codex-hepta-neuron cell_journal::tests::history::historical_batch_preserves_exact_states_across_partitions_reset_pending_and_reopen
+────────────
+     Summary [   0.323s] 28 tests run: 28 passed, 266 skipped
