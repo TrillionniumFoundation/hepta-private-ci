@@ -4,6 +4,65 @@ use pretty_assertions::assert_eq;
 use std::io::Seek;
 use std::io::SeekFrom;
 
+#[tokio::test]
+async fn retained_windows_cold_image_accepts_verbatim_source_without_mutation() -> anyhow::Result<()>
+{
+    let fixture = Fixture::new()?;
+    let path = fixture.home.join("cold.sqlite3");
+    let source = fixture.sqlite.open_durable_evidence_pool(&path).await?;
+    sqlx::query("CREATE TABLE fact(value TEXT); INSERT INTO fact VALUES ('original')")
+        .execute(&source)
+        .await?;
+    source.close().await;
+    let canonical = path.canonicalize()?;
+    assert_ne!(canonical.parent(), Some(fixture.sqlite.home()));
+    let original = std::fs::File::open(&canonical)?;
+    let snapshot = super::super::identity::snapshot(&original, super::super::Kind::File)?;
+    let bytes = std::fs::read(&canonical)?;
+    let guard = fixture
+        .sqlite
+        .bind_existing_recovery_database(&canonical)
+        .context("bind canonical cold-image source under normalized SQLite home")?;
+    let other = Fixture::new()?;
+    assert!(matches!(
+        other.sqlite.open_cold_image_read_only_pool(&guard).await,
+        Err(super::super::SqliteRecoveryError::Indeterminate)
+    ));
+    let pool = fixture
+        .sqlite
+        .open_cold_image_read_only_pool(&guard)
+        .await
+        .context("open the same retained canonical cold image")?;
+    let value: String = sqlx::query_scalar("SELECT value FROM fact")
+        .fetch_one(&pool)
+        .await?;
+    assert_eq!(value, "original");
+    sqlx::query("PRAGMA query_only = OFF")
+        .execute(&pool)
+        .await?;
+    assert!(
+        sqlx::query("UPDATE fact SET value = 'mutated'")
+            .execute(&pool)
+            .await
+            .is_err()
+    );
+    pool.close().await;
+    guard.verify_inspection_unchanged()?;
+    assert_eq!(std::fs::read(&canonical)?, bytes);
+    assert_eq!(
+        super::super::identity::snapshot(&original, super::super::Kind::File)?,
+        snapshot
+    );
+    assert_eq!(
+        super::super::identity::snapshot(
+            &std::fs::File::open(&canonical)?,
+            super::super::Kind::File
+        )?,
+        snapshot
+    );
+    Ok(())
+}
+
 #[test]
 fn retained_windows_reads_restore_cursor_after_success_and_short_read() -> anyhow::Result<()> {
     let fixture = Fixture::new()?;

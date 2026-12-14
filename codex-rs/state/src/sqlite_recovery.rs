@@ -251,7 +251,7 @@ impl ExistingSqliteRecoveryGuard {
 
     #[cfg(any(unix, windows))]
     fn revalidate_metadata_for(&self, config: &SqliteConfig) -> Result<(), SqliteRecoveryError> {
-        if self.inner.database_path.parent() != Some(config.home()) {
+        if !is_configured_home(self.inner.database_path.parent(), config.home()) {
             return Err(SqliteRecoveryError::Indeterminate);
         }
         self.revalidate_metadata()
