@@ -27,7 +27,7 @@ pub(in crate::sqlite_recovery) fn materialize(
     guard: &ExistingSqliteRecoveryGuard,
     target: &Path,
 ) -> Result<(), SqliteRecoveryError> {
-    if target.parent() != Some(config.home()) || target == guard.inner.database_path {
+    if !config.has_recovery_parent(target) || target == guard.inner.database_path {
         return Err(SqliteRecoveryError::Indeterminate);
     }
     let suffixes = ["", "-wal", "-shm", "-journal"];
