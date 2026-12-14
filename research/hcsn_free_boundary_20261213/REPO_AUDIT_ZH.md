@@ -132,6 +132,8 @@ research/hcsn_continuous_boundary/audit/native_continuation/hcsn_qvi_native/
 
 本轮观察主线受保护，GitHub blocking-ci run `49186249456` 有多项通过，包括 scope、codespell、blob size、Python SDK、contract gate、Windows native、cargo deny、build/test 等；另有 queued/in_progress 作业。没有观察到完整最终全绿矩阵，因此不能报告全仓 CI 已通过，也不能把排队当失败。此状态是观测时刻的快照，后续必须重新查询。[该次 CI](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49186249456)
 
+本轮随后完成了 [隔离恢复入口](REPLAY_RECOVERY_ZH.md)：三个历史输入清单共同固定的 18 个依赖中，16 个缺少 main 路径，另两个只是末尾换行不同。新增离线缓存、精确 manifest 和默认只读的恢复工具，在新目录恢复固定字节。unknown-generator 的 175 个档案原本就在三个 transport part 中，已经完整核验 97 个内容对象；不能把未物化路径误写成证据丢失。恢复后 7 个冻结/发布绑定匹配、六模块导入与四个 `--help` 通过；原 continuous confirmation/followup 的两个 `false` 保持不变。历史 native 编译器绝对路径仍缺失，原科学 campaign 未重跑，所以这里闭合的是依赖及档案准备，未宣称全部历史执行环境已重建。
+
 根 `AGENTS.md` 已读取：研究放 research/ 合适；Python 3、不引入 future imports；Rust 使用项目的 just fmt 与针对性 just test；小步修改与实测，不能拿静态 readiness 充当生产证据。所查 research、tools/hcsn、hepta-neuron 路径没有更具体的 AGENTS。审计文档没有触发需要额外用户确认的规则。
 
 ## 8. 面向原目标的剩余工作与闭合标准
