@@ -1,0 +1,112 @@
+{
+  "all_21_frozen_key_path_bindings_unchanged": true,
+  "base": {
+    "sha": "e76b324a27d8fdb4a3aeddbf2794123c860c48d5",
+    "tracked_files": 12548,
+    "tree": "7ecfd2d62f36f8d3427bf72b3a8a125069b993b1",
+    "worktree_semantics_bytes": 175723743
+  },
+  "changes": [
+    {
+      "new_blob": "93b2df70a987608954a2c46747f24cd533bfab2f",
+      "new_bytes": 596,
+      "new_lines": 19,
+      "new_sha256": "eefe75a4b2156e8643080b3ee5f4af2d63bfe0c3cab8b718d5f6970cff4d1209",
+      "old_blob": null,
+      "old_bytes": 0,
+      "path": "codex-rs/hepta-matrixd/tests/fixtures/real_synapse_process_diagnostics.rs",
+      "status": "added"
+    },
+    {
+      "new_blob": "935a0d5dd8358446df95358ced8a5fbb99bf5393",
+      "new_bytes": 1668,
+      "new_lines": 41,
+      "new_sha256": "a71011df40987ad26fd2c1d4d39b6c273dd578911cf5556b345cf73fea4c4cea",
+      "old_blob": null,
+      "old_bytes": 0,
+      "path": "codex-rs/hepta-matrixd/tests/fixtures/real_synapse_process_diagnostics_tests.rs",
+      "status": "added"
+    },
+    {
+      "new_blob": "6368e2df9f45441fbd4336e6a32152bd8e588a42",
+      "new_bytes": 247242,
+      "new_lines": 6424,
+      "new_sha256": "ddc6d1f1011d296e28dfdf86c610ed7926829cfef884c6f06cad37100cf9c349",
+      "old_blob": "0cea482c99504c88702f9caa4e5c7e557a832d46",
+      "old_bytes": 247312,
+      "path": "codex-rs/hepta-matrixd/tests/real_synapse_e2e.rs",
+      "status": "modified"
+    }
+  ],
+  "conclusion": "Only Matrix integration-test diagnostic log handling changed. Frozen seven-role, explicit V4 host, HIA source-count, learning and RSI conclusions are unchanged by this delta.",
+  "counts": {
+    "added_files": 2,
+    "changed_paths": 3,
+    "deleted_files": 0,
+    "modified_files": 1,
+    "patch_bytes": 4141,
+    "patch_lines_read": 98,
+    "runtime_tests_executed": 0
+  },
+  "coverage": "Complete recursive tree comparison and all 98 patch lines read. New-main byte count is derived from the independently verified frozen manifest plus all three changed blobs; unchanged paths retain identical modes and blob IDs. Not a new line-by-line semantic review or test run of all main files.",
+  "followup": {
+    "commit_subject": "Merge pull request #8562 from TrillionniumFoundation/fix/rust-consolidation-matrix-test-utf8-log-bound-20261214-5757",
+    "hia_suffix_files": 0,
+    "parents": [
+      "e76b324a27d8fdb4a3aeddbf2794123c860c48d5",
+      "00aa56da5cd5a0c8fe64315a98d349a352a39e7b"
+    ],
+    "rust_files": 6836,
+    "sha": "b49ecb2b7b88c95a855572b815bc514ac8413ca2",
+    "tracked_files": 12550,
+    "tree": "790ce6fe9c3022ddaa2e5c78aab152a50d408bb3",
+    "worktree_semantics_bytes": 175725937
+  },
+  "git_diff_numstat": [
+    "19\t0\tcodex-rs/hepta-matrixd/tests/fixtures/real_synapse_process_diagnostics.rs",
+    "41\t0\tcodex-rs/hepta-matrixd/tests/fixtures/real_synapse_process_diagnostics_tests.rs",
+    "4\t5\tcodex-rs/hepta-matrixd/tests/real_synapse_e2e.rs"
+  ],
+  "key_path_bindings_sha256": "4b304f2f0a0be4d877993459ad4894f3465c72c96f3c9bf09f9fb8618d246d2e",
+  "key_paths": {
+    "codex-rs/hepta-agentd/src/shared_terminal_replay.rs": {
+      "blob": null,
+      "present": false
+    },
+    "codex-rs/hepta-agentd/src/terminal_host.rs": {
+      "blob": null,
+      "present": false
+    },
+    "codex-rs/hepta-intelligence/src/cell_circuit_route.rs": {
+      "blob": "fb5986c9de97e1a3f2b24b7363a44b9e8cd76d3e",
+      "present": true
+    },
+    "codex-rs/hepta-neuron/src/cell_roles.rs": {
+      "blob": null,
+      "present": false
+    }
+  },
+  "new_ls_tree_z_sha256": "689a081d2f507767f1c7348df6f0c96effc7fc0caaf54e21ca6a6401b1772e39",
+  "patch_sha256": "2714d7853a220115cd6f24ffcccc1b621336f41a8ecf19cf7d5b6b032f954079",
+  "reproduce": {
+    "diff": [
+      "git",
+      "diff",
+      "--no-ext-diff",
+      "--no-color",
+      "--no-renames",
+      "e76b324a27d8fdb4a3aeddbf2794123c860c48d5",
+      "b49ecb2b7b88c95a855572b815bc514ac8413ca2",
+      "--"
+    ],
+    "tree": [
+      "git",
+      "ls-tree",
+      "-r",
+      "-z",
+      "--full-tree",
+      "b49ecb2b7b88c95a855572b815bc514ac8413ca2"
+    ]
+  },
+  "schema": "hepta.main_followup_delta.v1"
+}
