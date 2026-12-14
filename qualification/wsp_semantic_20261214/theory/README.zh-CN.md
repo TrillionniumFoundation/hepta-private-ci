@@ -6,6 +6,8 @@
 
 整数图之外的非格点查询误差见 [THRESHOLD_QUANTIZATION.zh-CN.md](THRESHOLD_QUANTIZATION.zh-CN.md)：在前缀精确 carry 的额外契约下，得到跨 reset 的全时域量化后悔界、严格正损失例及直接规划 q 的方法。这里仍区分原生已执行的有限格点、新的数学包装与尚未识别的真实条件律。
 
+完整部署输出的后置校准与原生 Belief 分箱关系见 [CALIBRATION_PARTITION.zh-CN.md](CALIBRATION_PARTITION.zh-CN.md)。固定正权重与对应 B 中位数在精确算术下保持分箱，实际 28,985 个原生有限行证书已验证；B200 原件重拟合得到零权重，必须保留这一例外。原始 scorer、后置校准后的部署输出和同 profile 的研究干预分别报告。
+
 这里只讨论有限时域的截断 NDU。令 K>0，0<γ≤1，C(x)=min(K,max(−K,x))，终端 U_T=0，逐路径定义
 
 \[
@@ -367,6 +369,8 @@ python3 -B pwlin.py < fixture.json > rebuilt.json
 缺价的悲观填值不等于真实支付。保持 Call/Put 由同一个未知 gross 生成并保留原子与 next-cell 联合关系，可给有限模型的补全识别界。默认预截断的原/选模型最悲观完成值为零；一个明确共同补全可达约 1.08834，而乐观端点的已证放宽上界约为 1.16134。补全不是已观察市场，未知现金仍未识别。完整定理、严格耦合反例、原始现金分支与算法见 [GAP_BOUNDS.zh-CN.md](GAP_BOUNDS.zh-CN.md)。
 
 ## 7　已有研究关系
+
+最新 Program-as-Weights、Tracr 的一手出处及其与 HIA 的编译边界，见 [PROGRAM_AS_WEIGHTS.zh-CN.md](PROGRAM_AS_WEIGHTS.zh-CN.md)。PAW 是训练后的规格到适配器前向编译，Tracr 正式记录为 NeurIPS 2023；两者都不能直接替代已验证有限 NDU 模型与完整 artifact 契约。配套程序固定作者源码，只执行公开格式函数，并独立核验三个既有合成 HIA 图的整数结构和每次乘加范围；没有把这些检查记为 PAW checkpoint 质量复现。
 
 最新 ALTER 的目标口径及固定 B 适用条件，另见 [ALTER_MERGE.zh-CN.md](ALTER_MERGE.zh-CN.md)。该补充推导同一基座上的旧/新适配器保护合并、总 rank 约束的白化 SVD 全局解，并提供精确反例和独立数值消融；结论限定为固定统计下的单层二次代理。
 

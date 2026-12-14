@@ -1352,5 +1352,389 @@
       "Protecting the selected eight B rows does not certify population performance.",
       "No fresh holdout, trading benefit, or universal impossibility theorem follows from these aggregate results."
     ]
+  },
+  "calibration_partition_synthetic": {
+    "source_file": "calibration_partition.py",
+    "result_file": "calibration_partition.json",
+    "result_sha256": "aac8259dc8535b62ac6d40bf8dea3fb6616eb6f676c7a6e8eede554994f3aa34",
+    "result": {
+      "schema": "hepta.wsp.calibrator-median-invariance-synthetic.v1",
+      "source_sha256": "9ba8a69851905c9866a5537336a838a5abcbefc35a28a48c83c57844a00427d4",
+      "scope": "Synthetic profiles and exact rational invariance; no actual profile values or market rows loaded.",
+      "source_contract_sha256": "623e2e871644d6f68efaba91e331150da0a453b557155aec4665b21b28dd0a96",
+      "native_partition_source_sha256": "d929393adde4f10089be92ba64e5e1352065c2135aa4e14c4e05033763430d7f",
+      "counts": {
+        "profiles": 64,
+        "rows": 1536,
+        "partition_equalities": 1536,
+        "KL_contractions": 768,
+        "certified_perturbed_rows": 1485,
+        "normalization_constants_not_one": 64
+      },
+      "canonical_check_sha256": "7aef8ef672615fd8d4c2ee0536f3960947d13ec5d5d8c2e73e47b92cbc52e743",
+      "largest_float_KL_to_rho_bound_ratio": 0.5000076304206162,
+      "argmax_counterexample": {
+        "raw": [
+          "1/10",
+          "1/2",
+          "2/25",
+          "2/25",
+          "2/25",
+          "2/25",
+          "2/25"
+        ],
+        "calibrated": [
+          "347/700",
+          "5/42",
+          "809/10500",
+          "809/10500",
+          "809/10500",
+          "809/10500",
+          "809/10500"
+        ],
+        "raw_argmax": 1,
+        "calibrated_argmax": 0
+      },
+      "nonlinear_even_median_counterexample": {
+        "training": [
+          "0",
+          "2"
+        ],
+        "probe": "6/5",
+        "raw_threshold": "1",
+        "transformed_threshold": "2"
+      },
+      "positive_weight_float_collapse": {
+        "weight": "1/1152921504606846976",
+        "raw_direction": [
+          -0.5,
+          0.5
+        ],
+        "computed_direction": [
+          0.0,
+          0.0
+        ],
+        "scope": "Specified F64 toy arithmetic, not observed Hepta failure."
+      },
+      "limits": [
+        "Actual Torch F32 softmax, native F64 softmax and accumulation order must be compared separately.",
+        "The raw baseline in the exact theorem is the same normalized probability vector fed to the calibrator.",
+        "Positive affine invariance is for linear marker plus corresponding B median; not argmax, entropy, arbitrary nonlinear beliefs or an old unfitted threshold.",
+        "If lambda is zero, the direction becomes constant and the partition can change.",
+        "No classification or trading benefit follows from a preserved partition."
+      ]
+    }
+  },
+  "complete_output_partition_aggregate_review": {
+    "source_file": "verify_calibration_evidence.py",
+    "result_file": "verify_calibration_evidence.json",
+    "result_sha256": "d3713528b9cc84462f1005741cfa2470e55f820cc534847444aa7e65479d4fc8",
+    "result": {
+      "schema": "hepta.wsp.calibration-aggregate-independent-check.v1",
+      "source_sha256": "0877cd9061fce5583293e491793aa4377f657b3898a5970113336773e22697ca",
+      "inputs": {
+        "native_sha256": "9597f09f77d96414666a521ace9e59eddcf6ae12ef2fd9c506a5cc0825bcaa80",
+        "B200_sha256": "bc331250b754885ab4c8c8de1d3c08521b2bba96bd00a3d4dc6d8e0d521c4fc6"
+      },
+      "scope": "Checks already-produced public aggregate receipts and scalar optimality algebra; no independent private-row or new checkpoint forward.",
+      "frozen_v8": {
+        "weight": 0.0397510467570488,
+        "native_candidates": 31,
+        "native_rows": 28985,
+        "certified_rows": 28985,
+        "flips": 0,
+        "raw_threshold_ties": 0,
+        "largest_observed_residual": 6.119578711664348e-16,
+        "formula_exact_checks": 30855,
+        "deployment_original": {
+          "rows": 935,
+          "phase_flips": {
+            "B": 0,
+            "C": 0,
+            "F": 0
+          },
+          "total_direction_flips": 0,
+          "exact_raw_threshold_ties": 0,
+          "minimum_raw_threshold_distance": 3.6209821701049805e-05,
+          "minimum_calibrated_threshold_distance": 1.441345901076474e-06,
+          "maximum_affine_observed_residual": 3.9448983947581035e-08,
+          "median_affine_observed_residual": 1.2446957227249776e-09,
+          "exact_observed_residual_margin_certified_rows": 935,
+          "residual_certificate_arithmetic": "Exact Fraction of the observed F64 values and fixed intercepts; finite observed rows only",
+          "raw_threshold_matches_native_report": null,
+          "raw_threshold_native_report_error": null,
+          "native_f64_vs_deployment_f32_raw_partition_flips": 0
+        },
+        "native_to_deployment": {
+          "rows": 935,
+          "phase_flips": {
+            "B": 0,
+            "C": 0,
+            "F": 0
+          },
+          "total_direction_flips": 0,
+          "exact_raw_threshold_ties": 0,
+          "minimum_raw_threshold_distance": 3.566127438914268e-05,
+          "minimum_calibrated_threshold_distance": 1.441345901076474e-06,
+          "maximum_affine_observed_residual": 3.204036187498576e-07,
+          "median_affine_observed_residual": 3.205719205925346e-08,
+          "exact_observed_residual_margin_certified_rows": 935,
+          "residual_certificate_arithmetic": "Exact Fraction of the observed F64 values and fixed intercepts; finite observed rows only",
+          "raw_threshold_matches_native_report": null,
+          "raw_threshold_native_report_error": null,
+          "residual_scope": "Includes native F64 versus Torch F32 softmax input discrepancy and post-calibrator floating arithmetic"
+        }
+      },
+      "B200": {
+        "rows": 200,
+        "models": [
+          {
+            "model": "original",
+            "weight": 0.0,
+            "maximum": 0.01659523620661157,
+            "positive_slope_requirement_satisfied": false,
+            "scalar_KKT_violation": 0,
+            "B_brier": 0.7314439076757918,
+            "F_metrics": {
+              "valid_labels": 426,
+              "hits": 228,
+              "nll_day": 1.3279058996517192,
+              "brier": 0.6566495051900236
+            }
+          },
+          {
+            "model": "direct_m4_r128",
+            "weight": 0.06120038783131648,
+            "maximum": 0.06120038783131648,
+            "positive_slope_requirement_satisfied": true,
+            "scalar_KKT_violation": 0,
+            "B_brier": 0.7298710691725677,
+            "F_metrics": {
+              "valid_labels": 426,
+              "hits": 228,
+              "nll_day": 1.3275749979639784,
+              "brier": 0.6568983762508915
+            }
+          },
+          {
+            "model": "CE_r128",
+            "weight": 0.08770629169791333,
+            "maximum": 0.08770629169791333,
+            "positive_slope_requirement_satisfied": true,
+            "scalar_KKT_violation": 0,
+            "B_brier": 0.7292865214783575,
+            "F_metrics": {
+              "valid_labels": 426,
+              "hits": 228,
+              "nll_day": 1.3314498178570178,
+              "brier": 0.6578382810065614
+            }
+          },
+          {
+            "model": "fullprice",
+            "weight": 0.3114583624278395,
+            "maximum": 0.3114583624278395,
+            "positive_slope_requirement_satisfied": true,
+            "scalar_KKT_violation": 0,
+            "B_brier": 0.7228989178060112,
+            "F_metrics": {
+              "valid_labels": 426,
+              "hits": 223,
+              "nll_day": 1.3410243602852607,
+              "brier": 0.6605480984310471
+            }
+          }
+        ],
+        "profiles_frozen_before_C_F": true,
+        "production_eligible": false,
+        "original_equals_Laplace1": true,
+        "F_Laplace1": {
+          "valid_labels": 426,
+          "hits": 228,
+          "nll_day": 1.3279058996517192,
+          "brier": 0.6566495051900236
+        },
+        "F_Jeffreys05": {
+          "valid_labels": 426,
+          "hits": 228,
+          "nll_day": 1.3257917869644977,
+          "brier": 0.6552564323959278
+        }
+      },
+      "limitations": [
+        "The 30 edited native arms use an identity-incompatible fixed original profile only as interventions.",
+        "The 224 native B input rows and the 200 B rows with valid class labels have different roles.",
+        "The exact positive-slope theorem does not cover original B200 lambda=0.",
+        "Brier-family optimality does not imply NLL, market return, or future partition guarantees.",
+        "F has prior exploratory reuse; no model was selected or recalibrated using it here."
+      ]
+    }
+  },
+  "program_as_weights_source_and_HIA_contract_review": {
+    "source_file": "program_weight_contract.py",
+    "result_file": "program_weight_contract.json",
+    "result_sha256": "f99603254b240205c93ded4c5f193e6c66ce82757e7dd9b308bbf637685e8368",
+    "result": {
+      "schema": "hepta.wsp.program-weight-contract-probe.v1",
+      "source_sha256": "180df761f6bccb24a69bb830337e010c5ef6763633cc36ed921da1974644f4e5",
+      "sources": {
+        "PAW": {
+          "repository": "programasweights/compiler",
+          "commit": "13f144537fde0a58e6d9161ec876dc6470280960",
+          "file": "compile.py",
+          "git_blob": "bb4c1189311acb59833395a98da7ed45c6e475cf",
+          "sha256": "198351a5d485de885c715b5a540b03de1db5ef410836a3a7c3cbfa91d43882cb"
+        },
+        "Tracr": {
+          "repository": "google-deepmind/tracr",
+          "commit": "9ce2b8c82b6ba10e62e86cf6f390e7536d4fd2cd",
+          "file": "tracr/compiler/compiling.py",
+          "git_blob": "ae8a5720cc1e1d7b22da957db848d2055cf92f40",
+          "sha256": "45a432183b455219f70fd55d84e5d412b0d483d69019bedc4942bc283ebf0ebf"
+        },
+        "HIA_oracle_sha256": "6305cc6fece7ac2cf7e5197cb97b21e3031c4249979471a406853426b3cc15b8"
+      },
+      "PAW": {
+        "executed_whitelisted_functions": [
+          "build_compiler_input",
+          "bundle_program",
+          "compiler_prompt_examples",
+          "pseudo_token_budget",
+          "render_chat",
+          "render_interpreter_prompt",
+          "runtime_manifest"
+        ],
+        "checks": [
+          "short_spec_budget",
+          "last_valid_spec_budget",
+          "long_spec_rejected",
+          "trained_prefix_prompt_exact",
+          "wrong_prefix_vocabulary_rejected",
+          "compact_prompt_exact",
+          "standard_reserved_marker_rejected",
+          "standard_runtime_bound_to_interpreter",
+          "standard_synthetic_bundle_manifest_exact",
+          "compact_reserved_marker_rejected",
+          "compact_runtime_bound_to_interpreter",
+          "compact_synthetic_bundle_manifest_exact"
+        ],
+        "compiler_configs": {
+          "standard": {
+            "checkpoint": "programasweights/paw-4b-qwen3-0.6b",
+            "revision": "20260407",
+            "interpreter": "Qwen/Qwen3-0.6B",
+            "layers": 28,
+            "runtime_id": "qwen3-0.6b-q6_k",
+            "modules": [
+              "down_proj",
+              "gate_proj",
+              "k_proj",
+              "o_proj",
+              "q_proj",
+              "up_proj",
+              "v_proj"
+            ]
+          },
+          "compact": {
+            "checkpoint": "programasweights/paw-4b-gpt2",
+            "revision": "20260406",
+            "interpreter": "gpt2",
+            "layers": 12,
+            "runtime_id": "gpt2-q8_0",
+            "modules": [
+              "attn_c_proj",
+              "c_attn",
+              "c_fc",
+              "mlp_c_proj"
+            ]
+          }
+        },
+        "neural_mapper_executed": false,
+        "compiler_checkpoint_loaded": false,
+        "standard_tokenizer_downloaded": false,
+        "full_author_test_suite_run": false,
+        "directly_compatible_with_Hepta_price_adapter_ABI": false
+      },
+      "Tracr": {
+        "required_domain_inputs": [
+          "program",
+          "vocab",
+          "max_seq_len"
+        ],
+        "mlp_exactness_default": 100,
+        "warns_unsupported_silent_errors": true,
+        "warns_approximation_and_numerical_issues": true,
+        "actual_Tracr_compile_executed": false
+      },
+      "HIA": {
+        "validated_synthetic_graphs": {
+          "global_root": {
+            "nodes": 341,
+            "outputs": 4,
+            "relu": 86,
+            "multiply_and_add_checks": 872,
+            "largest_magnitude": 1377997128,
+            "magnitude_bits": 31,
+            "input_scale": 15,
+            "input_integer_range": [
+              -135,
+              135
+            ],
+            "claim": "Exact integer operations on the declared lattice; no semantic or market guarantee"
+          },
+          "after_reset": {
+            "nodes": 66,
+            "outputs": 4,
+            "relu": 16,
+            "multiply_and_add_checks": 158,
+            "largest_magnitude": 13381200,
+            "magnitude_bits": 24,
+            "input_scale": 15,
+            "input_integer_range": [
+              -135,
+              135
+            ],
+            "claim": "Exact integer operations on the declared lattice; no semantic or market guarantee"
+          },
+          "four_slot_two_right_simplified": {
+            "nodes": 344,
+            "outputs": 2,
+            "relu": 86,
+            "multiply_and_add_checks": 878,
+            "largest_magnitude": 5757088851000,
+            "magnitude_bits": 43,
+            "input_scale": 15,
+            "input_integer_range": [
+              -135,
+              135
+            ],
+            "claim": "Exact integer operations on the declared lattice; no semantic or market guarantee"
+          }
+        },
+        "rejected_malformed_proposals": [
+          "input_order",
+          "negative_scale",
+          "forward_parent",
+          "boolean_coefficient",
+          "float_coefficient",
+          "overflow_product",
+          "relu_scale",
+          "understated_bound",
+          "GELU_without_contract",
+          "negative_output",
+          "duplicate_action",
+          "unknown_action"
+        ],
+        "runtime_integration": false,
+        "new_native_machine_execution": false
+      },
+      "limits": [
+        "No pretrained PAW model or FuzzyBench benchmark was executed.",
+        "Pure author functions and synthetic archive assets do not establish neural semantic correctness.",
+        "HIA arithmetic admission is necessary but not sufficient: a finite-law semantic proof and artifact identity are still required.",
+        "No natural-language contract is treated as an executable proof of NDU or cash performance.",
+        "The existing HIA oracle is synthetic and finite-horizon; no actual cross-reset market law was fitted."
+      ]
+    }
   }
 }
