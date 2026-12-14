@@ -22,7 +22,10 @@
           "credit_dependent_panels": 21,
           "history_states": 43293,
           "history_root_exact": "0",
-          "zero_credit_model_regret": "0"
+          "zero_credit_model_regret": "0",
+          "maximum_exact_hinges_per_q": 127,
+          "total_exact_q_hinges": 6325,
+          "maximum_native_hinges_per_q": 139
         },
         {
           "name": "original",
@@ -40,7 +43,10 @@
           "credit_dependent_panels": 21,
           "history_states": 43293,
           "history_root_exact": "0",
-          "zero_credit_model_regret": "0"
+          "zero_credit_model_regret": "0",
+          "maximum_exact_hinges_per_q": 127,
+          "total_exact_q_hinges": 6325,
+          "maximum_native_hinges_per_q": 139
         },
         {
           "name": "drift",
@@ -58,7 +64,10 @@
           "credit_dependent_panels": 22,
           "history_states": 43538,
           "history_root_exact": "0",
-          "zero_credit_model_regret": "0"
+          "zero_credit_model_regret": "0",
+          "maximum_exact_hinges_per_q": 119,
+          "total_exact_q_hinges": 6215,
+          "maximum_native_hinges_per_q": 128
         }
       ]
     },
@@ -82,7 +91,10 @@
           "credit_dependent_panels": 24,
           "history_states": 51169,
           "history_root_exact": "0",
-          "zero_credit_model_regret": "0"
+          "zero_credit_model_regret": "0",
+          "maximum_exact_hinges_per_q": 127,
+          "total_exact_q_hinges": 6325,
+          "maximum_native_hinges_per_q": 139
         },
         {
           "name": "original",
@@ -100,7 +112,10 @@
           "credit_dependent_panels": 24,
           "history_states": 51169,
           "history_root_exact": "0",
-          "zero_credit_model_regret": "0"
+          "zero_credit_model_regret": "0",
+          "maximum_exact_hinges_per_q": 127,
+          "total_exact_q_hinges": 6325,
+          "maximum_native_hinges_per_q": 139
         },
         {
           "name": "drift",
@@ -118,7 +133,10 @@
           "credit_dependent_panels": 24,
           "history_states": 51169,
           "history_root_exact": "0",
-          "zero_credit_model_regret": "0"
+          "zero_credit_model_regret": "0",
+          "maximum_exact_hinges_per_q": 119,
+          "total_exact_q_hinges": 6215,
+          "maximum_native_hinges_per_q": 128
         }
       ]
     }
@@ -126,7 +144,7 @@
   "independent_B_support_correction": {
     "source_sha256": "8a40b9bbc02b193c4bf5aff461c645cf45ebfe16a42f0cc270f063c27c6a6a60",
     "preserves_true_quote_gaps_and_future_missing_input": true,
-    "native_corrected_export_verification": "pending",
+    "native_corrected_export_verification": "complete; corrected native objects independently verified and reported separately",
     "models": [
       {
         "model": "selected",
@@ -152,12 +170,370 @@
         "all_initial_cell_values_zero": true,
         "positive_first_trade_states": 0
       }
-    ]
+    ],
+    "difference_from_corrected_native": "only available-cell pooling changed; legacy unavailable-cell transition pool retained; this intermediate diagnostic is distinct from the corrected native object"
   },
   "cash_constraint_on_declared_initial_model": {
     "ndu_optimum": "0",
     "cash_nonnegative_ndu_optimum": "0",
     "attaining_policy": "always_wait",
     "unknown_quote_gap_cash": "not_imputed; bound follows from declared NDU optimum and feasible zero-trade policy"
+  },
+  "missing_price_identification_diagnostic": {
+    "source_sha256": "8a40b9bbc02b193c4bf5aff461c645cf45ebfe16a42f0cc270f063c27c6a6a60",
+    "transform": "independently reconstructed available-only shrink8 and B initial distribution",
+    "assumptions": "fixed B probabilities and next-cell joint law; one common gross per unknown event; nonnegative unknown cost; settlement observable before next decision",
+    "scope": "NDU model-completion bounds, not cash guarantees or confidence intervals",
+    "models": [
+      {
+        "name": "selected",
+        "objective": "preclipped_cash_instant",
+        "minimum_decimal": 0.0,
+        "feasible_completion_maximum_lower_bound_decimal": 1.1040201353734618,
+        "coupled_sensitivity_upper_decimal": 1.5798808749920314,
+        "uncoupled_rectangular_upper_decimal": 1.1755856722704052,
+        "best_proved_supremum_upper_decimal": 1.1755856722704052
+      },
+      {
+        "name": "drift",
+        "objective": "preclipped_cash_instant",
+        "minimum_decimal": 0.0,
+        "feasible_completion_maximum_lower_bound_decimal": 1.0795988807894394,
+        "coupled_sensitivity_upper_decimal": 1.5439661170752645,
+        "uncoupled_rectangular_upper_decimal": 1.2196987414872802,
+        "best_proved_supremum_upper_decimal": 1.2196987414872802
+      }
+    ],
+    "estimator_scope": "intermediate available-only pooling reconstruction, with legacy unavailable-cell transition pool"
+  },
+  "corrected_native_checks": [
+    {
+      "source_sha256": "79735308073491695715ddaba0ef0422f072c365baad4d959dfba1324c995d5a",
+      "estimator_status": "origin_availability_stratified_with_empirical_B_initial_distribution",
+      "source_object_complete_json": true,
+      "full_transport_package_hash_verified": true,
+      "full_transport_package_sha256": "5d87ab156078d52029b9977bca720cd04243a2dbaec222d6ba4c176c5c32e819",
+      "source_authentication_scope": "complete export byte length and source package SHA verified; audit objects separately hashed",
+      "models": [
+        {
+          "name": "selected",
+          "objective": "raw_cash_before_outer_clip",
+          "atoms": 952,
+          "panels": 30,
+          "full_domain_points": 21936,
+          "initial_value": "0",
+          "max_coefficient_score_error": 5.058434552701e-15,
+          "max_first_score_error": 1.3e-15,
+          "max_value_error": 0.0,
+          "max_full_fp32_score_bound": 0.00017383917472659456,
+          "max_observed_fp32_score_error": 3.396360071801069e-06,
+          "max_observed_fp32_policy_regret": 5.6925e-14,
+          "credit_dependent_panels": 24,
+          "history_states": 49229,
+          "history_root_exact": "0",
+          "zero_credit_model_regret": "0",
+          "maximum_exact_hinges_per_q": 133,
+          "total_exact_q_hinges": 5409,
+          "maximum_native_hinges_per_q": 144
+        },
+        {
+          "name": "original",
+          "objective": "raw_cash_before_outer_clip",
+          "atoms": 952,
+          "panels": 30,
+          "full_domain_points": 21936,
+          "initial_value": "0",
+          "max_coefficient_score_error": 5.058434552701e-15,
+          "max_first_score_error": 1.3e-15,
+          "max_value_error": 0.0,
+          "max_full_fp32_score_bound": 0.00017383917472659456,
+          "max_observed_fp32_score_error": 3.396360071801069e-06,
+          "max_observed_fp32_policy_regret": 5.6925e-14,
+          "credit_dependent_panels": 24,
+          "history_states": 49229,
+          "history_root_exact": "0",
+          "zero_credit_model_regret": "0",
+          "maximum_exact_hinges_per_q": 133,
+          "total_exact_q_hinges": 5409,
+          "maximum_native_hinges_per_q": 144
+        },
+        {
+          "name": "drift",
+          "objective": "raw_cash_before_outer_clip",
+          "atoms": 952,
+          "panels": 30,
+          "full_domain_points": 21488,
+          "initial_value": "0",
+          "max_coefficient_score_error": 5.322268566709444e-15,
+          "max_first_score_error": 1.3e-15,
+          "max_value_error": 0.0,
+          "max_full_fp32_score_bound": 0.00016679583766551087,
+          "max_observed_fp32_score_error": 3.470909949640068e-06,
+          "max_observed_fp32_policy_regret": 3.4e-14,
+          "credit_dependent_panels": 24,
+          "history_states": 49229,
+          "history_root_exact": "0",
+          "zero_credit_model_regret": "0",
+          "maximum_exact_hinges_per_q": 125,
+          "total_exact_q_hinges": 5289,
+          "maximum_native_hinges_per_q": 138
+        }
+      ]
+    },
+    {
+      "source_sha256": "b873a4bc8e907fe3c7bfd93375a5ff6e39d835b58512f186885f93876a100f5e",
+      "estimator_status": "origin_availability_stratified_with_empirical_B_initial_distribution",
+      "source_object_complete_json": true,
+      "full_transport_package_hash_verified": true,
+      "full_transport_package_sha256": "5d87ab156078d52029b9977bca720cd04243a2dbaec222d6ba4c176c5c32e819",
+      "source_authentication_scope": "complete export byte length and source package SHA verified; audit objects separately hashed",
+      "models": [
+        {
+          "name": "selected",
+          "objective": "preclipped_cash_instant",
+          "atoms": 952,
+          "panels": 30,
+          "full_domain_points": 10406,
+          "initial_value": "0",
+          "max_coefficient_score_error": 5.058434552701e-15,
+          "max_first_score_error": 1.3e-15,
+          "max_value_error": 0.0,
+          "max_full_fp32_score_bound": 0.00017383917472659456,
+          "max_observed_fp32_score_error": 2.349848444030556e-06,
+          "max_observed_fp32_policy_regret": 6.622687883308473e-15,
+          "credit_dependent_panels": 21,
+          "history_states": 41491,
+          "history_root_exact": "0",
+          "zero_credit_model_regret": "0",
+          "maximum_exact_hinges_per_q": 133,
+          "total_exact_q_hinges": 5409,
+          "maximum_native_hinges_per_q": 144
+        },
+        {
+          "name": "original",
+          "objective": "preclipped_cash_instant",
+          "atoms": 952,
+          "panels": 30,
+          "full_domain_points": 10406,
+          "initial_value": "0",
+          "max_coefficient_score_error": 5.058434552701e-15,
+          "max_first_score_error": 1.3e-15,
+          "max_value_error": 0.0,
+          "max_full_fp32_score_bound": 0.00017383917472659456,
+          "max_observed_fp32_score_error": 2.349848444030556e-06,
+          "max_observed_fp32_policy_regret": 6.622687883308473e-15,
+          "credit_dependent_panels": 21,
+          "history_states": 41491,
+          "history_root_exact": "0",
+          "zero_credit_model_regret": "0",
+          "maximum_exact_hinges_per_q": 133,
+          "total_exact_q_hinges": 5409,
+          "maximum_native_hinges_per_q": 144
+        },
+        {
+          "name": "drift",
+          "objective": "preclipped_cash_instant",
+          "atoms": 952,
+          "panels": 30,
+          "full_domain_points": 9806,
+          "initial_value": "0",
+          "max_coefficient_score_error": 5.322268566709444e-15,
+          "max_first_score_error": 1.3e-15,
+          "max_value_error": 0.0,
+          "max_full_fp32_score_bound": 0.00016679583766551087,
+          "max_observed_fp32_score_error": 2.288461853328601e-06,
+          "max_observed_fp32_policy_regret": 4.445876763932921e-15,
+          "credit_dependent_panels": 22,
+          "history_states": 41740,
+          "history_root_exact": "0",
+          "zero_credit_model_regret": "0",
+          "maximum_exact_hinges_per_q": 125,
+          "total_exact_q_hinges": 5289,
+          "maximum_native_hinges_per_q": 138
+        }
+      ]
+    }
+  ],
+  "corrected_missing_price_identification": [
+    {
+      "source_sha256": "79735308073491695715ddaba0ef0422f072c365baad4d959dfba1324c995d5a",
+      "objective": "raw_cash_before_outer_clip",
+      "full_transport_package_hash_verified": true,
+      "full_transport_package_sha256": "5d87ab156078d52029b9977bca720cd04243a2dbaec222d6ba4c176c5c32e819",
+      "scope": "fixed fitted-law NDU completion bounds; unknown cash remains unidentified; upper endpoint uses an explicitly labelled relaxation",
+      "assumptions": [
+        "fixed probabilities and joint next cells",
+        "one common gross per source event for both directions",
+        "unknown spread cost nonnegative with no finite upper bound",
+        "completion reveals settlement before the next decision",
+        "unknown cash not bounded or imputed"
+      ],
+      "models": [
+        {
+          "name": "selected",
+          "objective": "raw_cash_before_outer_clip",
+          "minimum_decimal": 0.0,
+          "feasible_completion_maximum_lower_bound_decimal": 1.0596265300349763,
+          "coupled_sensitivity_upper_decimal": 2.8530718418161283,
+          "uncoupled_rectangular_upper_decimal": 1.1450536291404791,
+          "best_proved_supremum_upper_decimal": 1.1450536291404791
+        },
+        {
+          "name": "original",
+          "objective": "raw_cash_before_outer_clip",
+          "minimum_decimal": 0.0,
+          "feasible_completion_maximum_lower_bound_decimal": 1.0596265300349763,
+          "coupled_sensitivity_upper_decimal": 2.8530718418161283,
+          "uncoupled_rectangular_upper_decimal": 1.1450536291404791,
+          "best_proved_supremum_upper_decimal": 1.1450536291404791
+        },
+        {
+          "name": "drift",
+          "objective": "raw_cash_before_outer_clip",
+          "minimum_decimal": 0.0,
+          "feasible_completion_maximum_lower_bound_decimal": 1.032311836812557,
+          "coupled_sensitivity_upper_decimal": 2.796066018655502,
+          "uncoupled_rectangular_upper_decimal": 1.1607502551220459,
+          "best_proved_supremum_upper_decimal": 1.1607502551220459
+        }
+      ]
+    },
+    {
+      "source_sha256": "b873a4bc8e907fe3c7bfd93375a5ff6e39d835b58512f186885f93876a100f5e",
+      "objective": "preclipped_cash_instant",
+      "full_transport_package_hash_verified": true,
+      "full_transport_package_sha256": "5d87ab156078d52029b9977bca720cd04243a2dbaec222d6ba4c176c5c32e819",
+      "scope": "fixed fitted-law NDU completion bounds; unknown cash remains unidentified; upper endpoint uses an explicitly labelled relaxation",
+      "assumptions": [
+        "fixed probabilities and joint next cells",
+        "one common gross per source event for both directions",
+        "unknown spread cost nonnegative with no finite upper bound",
+        "completion reveals settlement before the next decision",
+        "unknown cash not bounded or imputed"
+      ],
+      "models": [
+        {
+          "name": "selected",
+          "objective": "preclipped_cash_instant",
+          "minimum_decimal": 0.0,
+          "feasible_completion_maximum_lower_bound_decimal": 1.0883400701817723,
+          "coupled_sensitivity_upper_decimal": 1.5540709570310254,
+          "uncoupled_rectangular_upper_decimal": 1.1613376515212557,
+          "best_proved_supremum_upper_decimal": 1.1613376515212557
+        },
+        {
+          "name": "original",
+          "objective": "preclipped_cash_instant",
+          "minimum_decimal": 0.0,
+          "feasible_completion_maximum_lower_bound_decimal": 1.0883400701817723,
+          "coupled_sensitivity_upper_decimal": 1.5540709570310254,
+          "uncoupled_rectangular_upper_decimal": 1.1613376515212557,
+          "best_proved_supremum_upper_decimal": 1.1613376515212557
+        },
+        {
+          "name": "drift",
+          "objective": "preclipped_cash_instant",
+          "minimum_decimal": 0.0,
+          "feasible_completion_maximum_lower_bound_decimal": 1.0631777054841574,
+          "coupled_sensitivity_upper_decimal": 1.5094565858959144,
+          "uncoupled_rectangular_upper_decimal": 1.1941845760202539,
+          "best_proved_supremum_upper_decimal": 1.1941845760202539
+        }
+      ]
+    }
+  ],
+  "verification_numerics": {
+    "native_float64_parameter_quantization": "exact stored binary64 before binary32 ties-even; no decimal round trip",
+    "midpoint_regressions": 4,
+    "old_six_model_rerun_summary_changed": false,
+    "verifier_sha256": "b396e5f55f01e89327e46fc87a5db1debb3d27224a70a72470bd3beeb27387d5",
+    "float32_reference_sha256": "16dab3c02b0c8537f39462a7c68f86b372b69a2d6bc2d1c2b030e28e0040c027",
+    "counterfactual_verifier_sha256": "f10c576789ddd33f8e570c00ba4d7e9bf9a1233ff3be02c4ae610d6bfeab2225",
+    "coupled_gap_bounds_sha256": "f98f20b22b350cd738a62e8a803d336a0b60bad1aedd593d240c10df89988ec3"
+  },
+  "frozen_default_model_counterfactual_diagnostic": {
+    "objective": "preclipped_cash_instant",
+    "fee": "1/10",
+    "lag_ms": 250,
+    "panel_sha256": "2e40aa4c76424b1ba1baa18b4d71ad84e18413f6e3f97a6d6c5b3d27ac06aab5",
+    "scope": "retrospective first-action residual, frozen selected B law; passive prices and no market impact; no policy fitting or selection",
+    "sign": "predicted minus observed one-step frozen continuation target; negative means underprediction on this sample",
+    "missing": "NDU interval retained, no raw cash imputation",
+    "statistical_scope": "empirical interval means, not confidence bounds; rows/actions/days need not be independent",
+    "eligible_facts": 482,
+    "maximum_known_absolute_residual": 5.334206601644687,
+    "maximum_wait_residual": 0.0,
+    "audit_sha256": "b873a4bc8e907fe3c7bfd93375a5ff6e39d835b58512f186885f93876a100f5e",
+    "facts_sha256": "5a20737acafce416966531066198e7bae6a29804f71e2a82d56325706b3348bd",
+    "native_comparison": {
+      "report_sha256": "6d2de6dc7c5de02512ae770ade4bae51efc82c995cbe7ebb7847943ba789d671",
+      "daily_state_action_groups": 808,
+      "maximum_sum_error": 5.586737296887096e-15,
+      "count_match": true
+    },
+    "aggregates": [
+      {
+        "n": 482,
+        "known": 386,
+        "gaps": 96,
+        "mean_residual_low": -1.2721503950187838,
+        "mean_residual_high": 0.1698555697115067,
+        "known_mean_residual": -0.4968390134030383,
+        "known_mean_predicted": -0.7264003809562394,
+        "known_mean_target": -0.2295613675532011,
+        "phase": "F",
+        "action": -1,
+        "state_groups": 16,
+        "state_mean_intervals_strictly_negative": 6,
+        "state_mean_intervals_strictly_positive": 0
+      },
+      {
+        "n": 482,
+        "known": 386,
+        "gaps": 96,
+        "mean_residual_low": -1.387267944413809,
+        "mean_residual_high": 0.05473802031648145,
+        "known_mean_residual": -0.5894478710800991,
+        "known_mean_predicted": -0.9732705793190853,
+        "known_mean_target": -0.38382270823898623,
+        "phase": "F",
+        "action": 1,
+        "state_groups": 16,
+        "state_mean_intervals_strictly_negative": 9,
+        "state_mean_intervals_strictly_positive": 0
+      },
+      {
+        "n": 476,
+        "known": 385,
+        "gaps": 91,
+        "mean_residual_low": -1.2339291303014206,
+        "mean_residual_high": 0.1502989750032012,
+        "known_mean_residual": -0.48842232224159277,
+        "known_mean_predicted": -0.7248039562682249,
+        "known_mean_target": -0.2363816340266321,
+        "phase": "F_later",
+        "action": -1,
+        "state_groups": 16,
+        "state_mean_intervals_strictly_negative": 6,
+        "state_mean_intervals_strictly_positive": 0
+      },
+      {
+        "n": 476,
+        "known": 385,
+        "gaps": 91,
+        "mean_residual_low": -1.3641679580837613,
+        "mean_residual_high": 0.02006014722086041,
+        "known_mean_residual": -0.597058100565773,
+        "known_mean_predicted": -0.9736649762230264,
+        "known_mean_target": -0.3766068756572534,
+        "phase": "F_later",
+        "action": 1,
+        "state_groups": 16,
+        "state_mean_intervals_strictly_negative": 9,
+        "state_mean_intervals_strictly_positive": 0
+      }
+    ],
+    "full_transport_package_hash_verified": true,
+    "phase_dependence": "F_later is a subset of F; neither independent sampling nor statistical confidence bounds asserted"
   }
 }

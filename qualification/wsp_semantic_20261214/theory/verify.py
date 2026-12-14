@@ -64,7 +64,9 @@ def f32(x):return struct.unpack('<f',struct.pack('<f',float(x)))[0]
 
 
 def nearest32(q):
-    q=rat(q)
+    # A native float is an already stored binary64 value. Its shortest decimal
+    # spelling can fall on the other side of an exact binary32 midpoint.
+    q=F.from_float(q)if isinstance(q,float)else rat(q)
     if q==0:return 0.
     sign=-1 if q<0 else 1;q=abs(q)
     v=struct.unpack('<I',struct.pack('<f',float(q)))[0]
@@ -172,6 +174,10 @@ def model_checks(raw):
 
 def main():
     raw=fixture();summary=prefix_checks();report,compiled=model_checks(raw);summary.update(model=report)
+    for value in [1.+2.**-24,-1.-2.**-24,1.+3*2.**-24,-1.-3*2.**-24]:
+        assert nearest32(value)==f32(value)
+    assert nearest32(1.+2.**-24)==1.
+    summary['native_binary64_to_binary32_midpoint_checks']=4
     legal=compile_model(legal_credit_fixture());alias=credit_aliasing(legal,(0,1,0),[-2,0,4])
     assert [r['action']for r in alias['credits']]==[-1,1,0]
     assert rat(alias['unavoidable_regret'])==F(97,2400)
