@@ -10,13 +10,22 @@ fn paired_and_cross_fold_share_budget_after_file_recovery() -> TestResult {
     let first = paired("paired-first");
     owner.consume_paired(&first)?;
     let first_anchor = owner.anchor();
-    let first_bytes = fs::read(&path.0)?;
+    let first_bytes = owner
+        .store_for_test()
+        .inner_for_test()
+        .snapshot_bytes_for_test()?;
     assert_eq!(
         owner.consume_paired(&first),
         Err(FencedHoldoutError::Rejected)
     );
     assert_eq!(
-        (owner.anchor(), fs::read(&path.0)?),
+        (
+            owner.anchor(),
+            owner
+                .store_for_test()
+                .inner_for_test()
+                .snapshot_bytes_for_test()?
+        ),
         (first_anchor, first_bytes)
     );
     let mut store = owner.into_store();
@@ -46,13 +55,22 @@ fn paired_and_cross_fold_share_budget_after_file_recovery() -> TestResult {
     );
     owner.consume(&named_plan("cross-fold-second", /*alpha_ppm*/ 50_000)?)?;
     let full_anchor = owner.anchor();
-    let full_bytes = fs::read(&path.0)?;
+    let full_bytes = owner
+        .store_for_test()
+        .inner_for_test()
+        .snapshot_bytes_for_test()?;
     assert_eq!(
         owner.consume_paired(&paired("paired-excess")),
         Err(FencedHoldoutError::Rejected)
     );
     assert_eq!(
-        (owner.anchor(), fs::read(&path.0)?),
+        (
+            owner.anchor(),
+            owner
+                .store_for_test()
+                .inner_for_test()
+                .snapshot_bytes_for_test()?
+        ),
         (full_anchor, full_bytes)
     );
     assert_eq!(
