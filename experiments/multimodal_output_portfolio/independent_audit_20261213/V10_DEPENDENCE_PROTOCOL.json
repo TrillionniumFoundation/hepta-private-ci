@@ -1,0 +1,62 @@
+{
+  "schema": "frozen_v10_dependence_protocol_v1",
+  "source_commit": "b06697dcd64f41ab740f00a82ea3be3b0047927a",
+  "purpose": "Exploratory dependence sensitivity of the registered approximate V10 first-action planner using frozen real-model predictions.",
+  "methods": ["original_independent_bellman", "robust_pure_fixed_marginals", "robust_mixed_common_ex_ante_coupling"],
+  "archival_replay_methods": ["original_independent_bellman", "original_precommitted_first_group"],
+  "primary_subset": "additional_two_sentences",
+  "extension_subset": "reference_six_sentences_exploratory_same_actors",
+  "model_owners": ["feedback", "committed"],
+  "model_seeds": [27, 53, 79, 101, 137],
+  "pairing_seeds": [412513, 412514, 412515],
+  "eta": 1.5,
+  "actor_groups": 27,
+  "scenarios_per_request": 8,
+  "requests_per_pair": 2,
+  "paths_per_request": 17,
+  "budget": {
+    "mode": "strict_equal_MAC_only_for_new_methods",
+    "cap_per_request": 80000,
+    "initial_MAC_per_request": 59552,
+    "legal_mask": "pair_total <= 160000 AND pair_total == reserved_of_original_precommitted_expected_full_path_argmax",
+    "unchanged": "V10 path menus, first groups, last-action menus, fixed MAC, terminal objective and scenario marginals",
+    "controller_cost": "Measure LP/runtime overhead separately; equal generator MAC does not imply equal wall time or energy."
+  },
+  "observability": {
+    "first_stage": ["visible_forecast[2,8,17]", "visible_early[2,17]", "fixed menus and costs"],
+    "second_stage": "Only after first-group selection, expose original prefix-derived conditional benefits for active requests and chosen first actions. No terminal true loss enters the chooser.",
+    "scoring_only": "Access terminal_loss[2,17] only after all group continuation paths have been chosen from legal observations.",
+    "approximation": "Scenario-wise continuation max presumes sampled future feedback identifies the scenario. This remains the registered approximate V10 planner, not a true-information Bellman theorem."
+  },
+  "ambiguity_set": "All joint laws of the two fixed uniform 8-point conditional marginals, including product independence. No fitted rho or same-actor law is asserted.",
+  "mixed_strategy": "One common coupling precedes private randomization of the first group. Evaluate exact randomized-mixture expectation of exp(eta*terminal_loss), not a sampled actual deployment. Action-dependent nature is a different problem.",
+  "aggregation": "Average exp-moments over requests within actor and pairing, equally over 3 pairings and 10 models, then 27 actors; CE=log(mean moment)/eta. Actor clustering preserves within-actor dependence.",
+  "bootstrap": {
+    "seed": 412513,
+    "replicates": 9999,
+    "unit": "actor",
+    "interval": [0.025, 0.975],
+    "report": "Paired delta CE, actor wins, owner and pairing breakdowns; exploratory without multiplicity-adjusted confirmation."
+  },
+  "replay_gate": {
+    "required": ["10 canonical model hashes", "14 pinned source SHA256", "refit/planner/memory canonical hashes", "cached paths equal live original deliver paths", "path counts and MAC equal archival aggregates", "archival CE and actor bootstrap statistics"],
+    "archived_paths_limitation": "Published JSON retains path counts, not per-request paths. Cached paths must equal original live deliver paths; archival equality is aggregate.",
+    "float_atol": 1e-11,
+    "float_rtol": 1e-11,
+    "decoded_target_error_max": 1e-10,
+    "path_and_MAC_tolerance": 0,
+    "old_modes": ["equal", "limit"],
+    "failure": "Stop, retain failure receipt, publish no valid numerical cache. Never adjust tolerance, fit to test, drop models, change pairing or retune."
+  },
+  "solver": {
+    "mixed_lp": "scipy.optimize.linprog(method=highs), independent primal/dual plus assignment best responses",
+    "certificate_tolerance": 1e-8,
+    "pure_tie": "First sorted first-group label at exact np.argmax of lower bounds",
+    "original_tie": "Original solve retains precommitted first group unless scenario value improves by more than 1e-13",
+    "mixed_weights": "Clip negative numerical roundoff and normalize; require maximum absolute change <= 1e-10 or fail; report correction and raw certificate."
+  },
+  "data_status": "All heldout actors were repeatedly used in prior research. The additional set is the predesignated primary audit subset, not untouched confirmation. Reference extension shares actors.",
+  "fit_policy": "No new fitting, calibration or hyperparameter selection. Reconstruct original train/development-only regressions and verify exact published hashes.",
+  "privacy": "Export anonymous actor group indexes and numerical predictions/loss tables only. Exclude raw media, prompts, source names and raw actor IDs.",
+  "not_claimed": ["new training", "fresh untouched confirmation", "actual online robust deployment", "calibrated conditional scenario marginals", "zero controller overhead", "optimality for true multimodal generation"]
+}
