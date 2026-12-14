@@ -1,3 +1,6 @@
+#[cfg(unix)]
+use std::fs::File;
+use std::fs::OpenOptions;
 use std::path::Path;
 use std::path::PathBuf;
 use std::time::Duration;
@@ -28,12 +31,17 @@ use crate::MAX_DURABLE_CLAIM_BATCH;
 use crate::MAX_DURABLE_LEASE_MS;
 use crate::MAX_DURABLE_OUTBOX_ATTEMPTS;
 use crate::MAX_DURABLE_PENDING_OPERATIONS;
+use crate::OperationArchiveSegment;
 use crate::OperationBacklogMetrics;
 use crate::OutboxStatusV1;
 use crate::PrepareDisposition;
 use crate::PreparedIntent;
 use crate::ReconciliationOutcome;
 use crate::ReconciliationReceiptV1;
+
+use crate::durable_model::standalone_semantic_digest;
+use crate::schema_manifest::verify_source_schema;
+use crate::sqlite::open_durable_pool;
 
 static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("./migrations");
 
@@ -100,6 +108,83 @@ impl DurableOperationStore {
 
     pub async fn close(&self) {
         self.pool.close().await;
+    }
+
+    /// Create a consistent backup without replacing an existing destination.
+    ///
+    /// Build and verify the image in a newly created private staging directory.
+    /// Legacy unknown tombstone semantics remain explicitly unverified. Only a
+    /// verified image is linked into the requested name with no replacement.
+    /// An error may leave owned staging evidence or a published-but-unsynced
+    /// destination; no error path removes a caller-supplied destination.
+    pub async fn checkpoint_and_backup(
+        &self,
+        destination: &Path,
+    ) -> Result<(), DurableOperationError> {
+        let parent = destination
+            .parent()
+            .filter(|value| !value.as_os_str().is_empty())
+            .unwrap_or_else(|| Path::new("."));
+        let parent = std::fs::canonicalize(parent)
+            .map_err(|error| DurableOperationError::Unavailable(error.to_string()))?;
+        let name = destination
+            .file_name()
+            .ok_or(DurableOperationError::Invalid("backup destination"))?;
+        let destination = parent.join(name);
+        let (busy, log_frames, checkpointed_frames): (i64, i64, i64) =
+            sqlx::query_as("PRAGMA wal_checkpoint(FULL)")
+                .fetch_one(&self.pool)
+                .await
+                .map_err(sqlx_error)?;
+        if busy != 0 || checkpointed_frames < log_frames {
+            return Err(DurableOperationError::Unavailable(
+                "backup checkpoint remained busy".to_owned(),
+            ));
+        }
+        let staging = create_backup_staging_directory(&parent)?;
+        let image = staging.join("snapshot.sqlite3");
+        let mut options = OpenOptions::new();
+        options
+            .read(/*read*/ true)
+            .write(/*write*/ true)
+            .create_new(/*create_new*/ true);
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::OpenOptionsExt;
+            options.mode(/*mode*/ 0o600);
+        }
+        let output = options
+            .open(&image)
+            .map_err(|error| DurableOperationError::Unavailable(error.to_string()))?;
+        let image_text = image
+            .to_str()
+            .ok_or(DurableOperationError::Invalid("backup path encoding"))?;
+        sqlx::query("VACUUM INTO ?")
+            .bind(image_text)
+            .execute(&self.pool)
+            .await
+            .map_err(sqlx_error)?;
+        let verification_pool = open_durable_pool(&image).await?;
+        let verification = verify_store(&verification_pool).await;
+        verification_pool.close().await;
+        verification?;
+        output
+            .sync_all()
+            .map_err(|error| DurableOperationError::Unavailable(error.to_string()))?;
+        std::fs::hard_link(&image, &destination)
+            .map_err(|error| DurableOperationError::Unavailable(error.to_string()))?;
+        drop(output);
+        // Publication never replaces a destination. Cleanup is limited to the
+        // image and directory just created by this method, after publication.
+        std::fs::remove_file(&image)
+            .map_err(|error| DurableOperationError::Unavailable(error.to_string()))?;
+        std::fs::remove_dir(&staging)
+            .map_err(|error| DurableOperationError::Unavailable(error.to_string()))?;
+        #[cfg(unix)]
+        File::open(&parent)
+            .and_then(|directory| directory.sync_all())
+            .map_err(|error| DurableOperationError::Unavailable(error.to_string()))?;
+        Ok(())
     }
 
     /// Atomically creates the operation ledger row and its source-side outbox.
@@ -225,21 +310,16 @@ impl DurableOperationStore {
         scope_id: &StableId,
         operation_id: &StableId,
     ) -> Result<Option<OutboxStatusV1>, DurableOperationError> {
-        let row = sqlx::query(OUTBOX_SELECT)
-            .bind(destination.as_str())
-            .bind(scope_id.as_str())
-            .bind(operation_id.as_str())
-            .fetch_optional(&self.pool)
-            .await
-            .map_err(sqlx_error)?;
-        let Some(row) = row else {
-            return Ok(None);
-        };
-        let operation = self
-            .operation(scope_id, operation_id)
-            .await?
-            .ok_or_else(|| DurableOperationError::Missing(operation_id.clone()))?;
-        Ok(Some(decode_outbox(&row, operation.intent)?))
+        let mut tx = self.pool.begin().await.map_err(sqlx_error)?;
+        let status = load_outbox_tx(&mut tx, destination, scope_id, operation_id).await?;
+        if let Some(ref status) = status {
+            let operation = load_operation_tx(&mut tx, scope_id, operation_id)
+                .await?
+                .ok_or_else(|| DurableOperationError::Missing(operation_id.clone()))?;
+            validate_outbox_status(status, &operation)?;
+        }
+        tx.commit().await.map_err(sqlx_error)?;
+        Ok(status)
     }
 
     /// Claim one ready source-side outbox row. Expired leases are recovered
@@ -1023,8 +1103,9 @@ impl DurableOperationStore {
             .map_err(sqlx_error)?;
         let now = now_millis()?;
         let rows = sqlx::query(
-            "SELECT l.scope_id, l.operation_id, l.semantic_digest, l.destination,
-                    l.payload_digest, l.terminal_outcome, l.terminal_evidence_digest
+            "SELECT l.scope_id, l.operation_id, l.semantic_digest,
+                    l.predecessor_operation_id, l.destination, l.payload_digest,
+                    l.terminal_outcome, l.terminal_evidence_digest
              FROM operation_ledger l
              JOIN cross_owner_outbox o ON o.scope_id = l.scope_id AND o.operation_id = l.operation_id
              WHERE l.terminal_at_ms IS NOT NULL AND l.terminal_at_ms <= ?
@@ -1040,6 +1121,9 @@ impl DurableOperationStore {
             let scope: String = row.try_get("scope_id").map_err(sqlx_error)?;
             let operation_id: String = row.try_get("operation_id").map_err(sqlx_error)?;
             let semantic: Vec<u8> = row.try_get("semantic_digest").map_err(sqlx_error)?;
+            let predecessor: Option<String> = row
+                .try_get("predecessor_operation_id")
+                .map_err(sqlx_error)?;
             let destination: String = row.try_get("destination").map_err(sqlx_error)?;
             let payload: Vec<u8> = row.try_get("payload_digest").map_err(sqlx_error)?;
             let outcome: String = row.try_get("terminal_outcome").map_err(sqlx_error)?;
@@ -1054,15 +1138,40 @@ impl DurableOperationStore {
             )
             .bind(&scope)
             .bind(&operation_id)
-            .bind(semantic)
-            .bind(destination)
-            .bind(payload)
-            .bind(outcome)
-            .bind(evidence)
+            .bind(&semantic)
+            .bind(&destination)
+            .bind(&payload)
+            .bind(&outcome)
+            .bind(&evidence)
             .bind(now)
             .execute(&mut *tx)
             .await
             .map_err(sqlx_error)?;
+            sqlx::query(
+                "INSERT INTO operation_tombstone_semantics (
+                    scope_id, operation_id, predecessor_operation_id, predecessor_known
+                 ) VALUES (?, ?, ?, 1) ON CONFLICT DO NOTHING",
+            )
+            .bind(&scope)
+            .bind(&operation_id)
+            .bind(&predecessor)
+            .execute(&mut *tx)
+            .await
+            .map_err(sqlx_error)?;
+            verify_tombstone_tx(
+                &mut tx,
+                ExpectedTombstone {
+                    scope_id: &scope,
+                    operation_id: &operation_id,
+                    semantic_digest: &semantic,
+                    predecessor: predecessor.as_deref(),
+                    destination: &destination,
+                    payload_digest: &payload,
+                    outcome: &outcome,
+                    evidence: &evidence,
+                },
+            )
+            .await?;
             sqlx::query("DELETE FROM cross_owner_outbox WHERE scope_id = ? AND operation_id = ?")
                 .bind(&scope)
                 .bind(&operation_id)
@@ -1078,6 +1187,106 @@ impl DurableOperationStore {
         }
         tx.commit().await.map_err(sqlx_error)?;
         u32::try_from(rows.len()).map_err(|_| DurableOperationError::Capacity)
+    }
+
+    /// Archive at most one bounded group with fully retained semantic fields.
+    ///
+    /// Legacy tombstones whose predecessor was never stored remain permanent
+    /// anti-resurrection records. They are not assigned a fabricated predecessor
+    /// and are not included in a verified archive segment. None means no eligible
+    /// fully reconstructible entries, not that all legacy history was verified.
+    pub async fn archive_tombstones(
+        &self,
+        retired_before_unix_ms: u64,
+        limit: u32,
+    ) -> Result<Option<OperationArchiveSegment>, DurableOperationError> {
+        if limit == 0 || limit > MAX_DURABLE_CLAIM_BATCH {
+            return Err(DurableOperationError::Invalid("archive limit"));
+        }
+        let before = i64::try_from(retired_before_unix_ms).unwrap_or(i64::MAX);
+        let mut tx = self
+            .pool
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .map_err(sqlx_error)?;
+        let now = now_millis()?;
+        let rows = sqlx::query(
+            "SELECT t.scope_id, t.operation_id, t.semantic_digest,
+                    s.predecessor_operation_id, s.predecessor_known, t.destination, t.payload_digest,
+                    t.terminal_outcome, t.terminal_evidence_digest, t.retired_at_ms
+             FROM operation_tombstones t
+             JOIN operation_tombstone_semantics s
+               ON s.scope_id = t.scope_id AND s.operation_id = t.operation_id
+             LEFT JOIN operation_tombstone_segment_membership m
+               ON m.scope_id = t.scope_id AND m.operation_id = t.operation_id
+             WHERE m.operation_id IS NULL AND s.predecessor_known = 1
+               AND t.retired_at_ms <= ?
+             ORDER BY t.retired_at_ms, t.scope_id, t.operation_id
+             LIMIT ?",
+        )
+        .bind(before)
+        .bind(i64::from(limit))
+        .fetch_all(&mut *tx)
+        .await
+        .map_err(sqlx_error)?;
+        if rows.is_empty() {
+            tx.commit().await.map_err(sqlx_error)?;
+            return Ok(None);
+        }
+        let mut entries = Vec::with_capacity(rows.len());
+        for row in &rows {
+            entries.push(decode_archived_tombstone(row)?);
+        }
+        let retired_from = entries
+            .first()
+            .map(|entry| entry.retired_at_unix_ms)
+            .ok_or(DurableOperationError::Capacity)?;
+        let retired_through = entries
+            .last()
+            .map(|entry| entry.retired_at_unix_ms)
+            .ok_or(DurableOperationError::Capacity)?;
+        if to_u64(now)? < retired_through {
+            return Err(DurableOperationError::ClockRollback);
+        }
+        let segment_digest = archive_segment_digest(&entries)?;
+        let entry_count =
+            u32::try_from(entries.len()).map_err(|_| DurableOperationError::Capacity)?;
+        sqlx::query(
+            "INSERT INTO operation_tombstone_segments (
+                segment_digest, format_version, entry_count, retired_from_ms,
+                retired_through_ms, created_at_ms
+             ) VALUES (?, 1, ?, ?, ?, ?)",
+        )
+        .bind(segment_digest.as_array().as_slice())
+        .bind(i64::from(entry_count))
+        .bind(to_i64(retired_from)?)
+        .bind(to_i64(retired_through)?)
+        .bind(now)
+        .execute(&mut *tx)
+        .await
+        .map_err(sqlx_error)?;
+        for (ordinal, entry) in entries.iter().enumerate() {
+            sqlx::query(
+                "INSERT INTO operation_tombstone_segment_membership (
+                    scope_id, operation_id, segment_digest, ordinal
+                 ) VALUES (?, ?, ?, ?)",
+            )
+            .bind(entry.scope_id.as_str())
+            .bind(entry.operation_id.as_str())
+            .bind(segment_digest.as_array().as_slice())
+            .bind(i64::try_from(ordinal).map_err(|_| DurableOperationError::Capacity)?)
+            .execute(&mut *tx)
+            .await
+            .map_err(sqlx_error)?;
+        }
+        tx.commit().await.map_err(sqlx_error)?;
+        Ok(Some(OperationArchiveSegment {
+            segment_digest,
+            entry_count,
+            retired_from_unix_ms: retired_from,
+            retired_through_unix_ms: retired_through,
+            created_at_unix_ms: to_u64(now)?,
+        }))
     }
 
     /// Resolve an authoritative destination dedupe receipt as terminal applied
@@ -1543,7 +1752,7 @@ async fn load_outbox_tx(
     let operation = load_operation_tx(tx, scope_id, operation_id)
         .await?
         .ok_or_else(|| DurableOperationError::Missing(operation_id.clone()))?;
-    Ok(Some(decode_outbox(&row, operation.intent)?))
+    Ok(Some(decode_outbox(&row, &operation)?))
 }
 
 fn decode_operation(
@@ -1565,16 +1774,25 @@ fn decode_operation(
         .map_err(sqlx_error)?
         .map(|value| parse_outcome(&value))
         .transpose()?;
-    Ok(DurableOperationRecord {
-        intent: OperationIntentV1 {
-            scope_id,
-            operation_id,
-            expected_predecessor,
-            destination,
-            payload_digest,
-            owner_generation,
-        },
+    let intent = OperationIntentV1 {
+        scope_id,
+        operation_id,
+        expected_predecessor,
+        destination,
+        payload_digest,
+        owner_generation,
+    };
+    intent.validate().map_err(|_| {
+        DurableOperationError::Corrupt("invalid stored operation intent".to_owned())
+    })?;
+    if intent.expected_predecessor.as_ref() == Some(&intent.operation_id) {
+        return Err(DurableOperationError::Corrupt(
+            "stored operation has a self predecessor".to_owned(),
+        ));
+    }
+    let record = DurableOperationRecord {
         semantic_digest: decode_digest(row.try_get("semantic_digest").map_err(sqlx_error)?)?,
+        intent,
         revision: to_u64(row.try_get("revision").map_err(sqlx_error)?)?,
         writer_fence: to_u64(row.try_get("writer_fence").map_err(sqlx_error)?)?,
         state: DurableOperationState::parse(&state_text)?,
@@ -1621,18 +1839,34 @@ fn decode_operation(
             .map_err(sqlx_error)?
             .map(to_u64)
             .transpose()?,
-    })
+    };
+    validate_operation_record(&record)?;
+    Ok(record)
 }
 
 fn decode_outbox(
     row: &sqlx::sqlite::SqliteRow,
-    mut intent: OperationIntentV1,
+    operation: &DurableOperationRecord,
 ) -> Result<OutboxStatusV1, DurableOperationError> {
+    let destination = parse_id(row.try_get("destination").map_err(sqlx_error)?)?;
+    let scope_id = parse_id(row.try_get("scope_id").map_err(sqlx_error)?)?;
+    let operation_id = parse_id(row.try_get("operation_id").map_err(sqlx_error)?)?;
+    let payload_digest = decode_digest(row.try_get("payload_digest").map_err(sqlx_error)?)?;
+    let owner_generation = decode_generation(row.try_get("owner_generation").map_err(sqlx_error)?)?;
+    if destination != operation.intent.destination
+        || scope_id != operation.intent.scope_id
+        || operation_id != operation.intent.operation_id
+        || payload_digest != operation.intent.payload_digest
+        || owner_generation != operation.intent.owner_generation
+    {
+        return Err(DurableOperationError::Corrupt(format!(
+            "outbox identity disagrees with operation {}",
+            operation.intent.operation_id
+        )));
+    }
     let state_text: String = row.try_get("state").map_err(sqlx_error)?;
-    intent.owner_generation =
-        decode_generation(row.try_get("owner_generation").map_err(sqlx_error)?)?;
-    Ok(OutboxStatusV1 {
-        intent,
+    let status = OutboxStatusV1 {
+        intent: operation.intent.clone(),
         state: DurableOutboxState::parse(&state_text)?,
         fence: to_u64(row.try_get("fence").map_err(sqlx_error)?)?,
         attempts: to_u32(row.try_get("attempts").map_err(sqlx_error)?)?,
@@ -1659,55 +1893,14 @@ fn decode_outbox(
             .map_err(sqlx_error)?
             .map(to_u64)
             .transpose()?,
-    })
+    };
+    Ok(status)
 }
 
 async fn verify_store(pool: &SqlitePool) -> Result<(), DurableOperationError> {
     verify_quick_check(pool).await?;
-    let rows = sqlx::query(
-        "SELECT version, description, success, checksum FROM _sqlx_migrations ORDER BY version",
-    )
-    .fetch_all(pool)
-    .await
-    .map_err(sqlx_error)?;
-    if rows.len() != MIGRATOR.migrations.len() {
-        return Err(DurableOperationError::Corrupt(
-            "migration ledger count does not match current lineage".to_owned(),
-        ));
-    }
-    for (row, migration) in rows.iter().zip(MIGRATOR.migrations.iter()) {
-        let version: i64 = row.try_get("version").map_err(sqlx_error)?;
-        let description: String = row.try_get("description").map_err(sqlx_error)?;
-        let success: bool = row.try_get("success").map_err(sqlx_error)?;
-        let checksum: Vec<u8> = row.try_get("checksum").map_err(sqlx_error)?;
-        if version != migration.version
-            || description != migration.description.as_ref()
-            || !success
-            || checksum.as_slice() != migration.checksum.as_ref()
-        {
-            return Err(DurableOperationError::Corrupt(format!(
-                "migration ledger entry {version} differs from current lineage"
-            )));
-        }
-    }
-    for table in [
-        "operation_ledger",
-        "cross_owner_outbox",
-        "operation_tombstones",
-    ] {
-        let count: i64 = sqlx::query_scalar(
-            "SELECT COUNT(*) FROM sqlite_schema WHERE type = 'table' AND name = ?",
-        )
-        .bind(table)
-        .fetch_one(pool)
-        .await
-        .map_err(sqlx_error)?;
-        if count != 1 {
-            return Err(DurableOperationError::Corrupt(format!(
-                "required table {table} is missing"
-            )));
-        }
-    }
+    verify_migration_lineage(pool).await?;
+    verify_source_schema(pool).await?;
     let foreign_key_rows = sqlx::query("PRAGMA foreign_key_check")
         .fetch_all(pool)
         .await
@@ -1717,7 +1910,12 @@ async fn verify_store(pool: &SqlitePool) -> Result<(), DurableOperationError> {
             "foreign key check failed".to_owned(),
         ));
     }
-    Ok(())
+    let mut tx = pool
+        .begin_with("BEGIN IMMEDIATE")
+        .await
+        .map_err(sqlx_error)?;
+    verify_source_data(&mut tx).await?;
+    tx.commit().await.map_err(sqlx_error)
 }
 
 async fn verify_quick_check(pool: &SqlitePool) -> Result<(), DurableOperationError> {
@@ -1838,3 +2036,891 @@ fn sqlx_error(error: sqlx::Error) -> DurableOperationError {
 #[cfg(test)]
 #[path = "durable_store_tests.rs"]
 mod tests;
+
+#[derive(Clone)]
+struct ArchivedTombstone {
+    scope_id: StableId,
+    operation_id: StableId,
+    semantic_digest: Digest32,
+    expected_predecessor: Option<StableId>,
+    predecessor_known: bool,
+    destination: StableId,
+    payload_digest: Digest32,
+    terminal_outcome: ReconciliationOutcome,
+    terminal_evidence_digest: Digest32,
+    retired_at_unix_ms: u64,
+}
+
+struct ExpectedTombstone<'a> {
+    scope_id: &'a str,
+    operation_id: &'a str,
+    semantic_digest: &'a [u8],
+    predecessor: Option<&'a str>,
+    destination: &'a str,
+    payload_digest: &'a [u8],
+    outcome: &'a str,
+    evidence: &'a [u8],
+}
+
+async fn verify_tombstone_tx(
+    tx: &mut Transaction<'_, Sqlite>,
+    expected: ExpectedTombstone<'_>,
+) -> Result<(), DurableOperationError> {
+    let ExpectedTombstone {
+        scope_id: expected_scope,
+        operation_id: expected_operation_id,
+        semantic_digest: expected_semantic,
+        predecessor: expected_predecessor,
+        destination: expected_destination,
+        payload_digest: expected_payload,
+        outcome: expected_outcome,
+        evidence: expected_evidence,
+    } = expected;
+    let row = sqlx::query(
+        "SELECT t.scope_id, t.operation_id, t.semantic_digest,
+                s.predecessor_operation_id, s.predecessor_known, t.destination, t.payload_digest,
+                t.terminal_outcome, t.terminal_evidence_digest, t.retired_at_ms
+         FROM operation_tombstones t
+         JOIN operation_tombstone_semantics s
+           ON s.scope_id = t.scope_id AND s.operation_id = t.operation_id
+         WHERE t.scope_id = ? AND t.operation_id = ?",
+    )
+    .bind(expected_scope)
+    .bind(expected_operation_id)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(sqlx_error)?
+    .ok_or_else(|| {
+        DurableOperationError::Corrupt(format!(
+            "tombstone {expected_scope}/{expected_operation_id} is missing its semantic row"
+        ))
+    })?;
+    let stored_semantic: Vec<u8> = row.try_get("semantic_digest").map_err(sqlx_error)?;
+    let stored_predecessor: Option<String> = row
+        .try_get("predecessor_operation_id")
+        .map_err(sqlx_error)?;
+    let stored_destination: String = row.try_get("destination").map_err(sqlx_error)?;
+    let stored_payload: Vec<u8> = row.try_get("payload_digest").map_err(sqlx_error)?;
+    let stored_outcome: String = row.try_get("terminal_outcome").map_err(sqlx_error)?;
+    let stored_evidence: Vec<u8> = row
+        .try_get("terminal_evidence_digest")
+        .map_err(sqlx_error)?;
+    if row
+        .try_get::<i64, _>("predecessor_known")
+        .map_err(sqlx_error)?
+        != 1
+        || stored_semantic != expected_semantic
+        || stored_predecessor.as_deref() != expected_predecessor
+        || stored_destination != expected_destination
+        || stored_payload != expected_payload
+        || stored_outcome != expected_outcome
+        || stored_evidence != expected_evidence
+    {
+        return Err(DurableOperationError::Corrupt(format!(
+            "tombstone {expected_scope}/{expected_operation_id} conflicts with terminal source truth"
+        )));
+    }
+    decode_archived_tombstone(&row).map(|_| ())
+}
+
+fn decode_archived_tombstone(
+    row: &sqlx::sqlite::SqliteRow,
+) -> Result<ArchivedTombstone, DurableOperationError> {
+    let scope_id = parse_id(row.try_get("scope_id").map_err(sqlx_error)?)?;
+    let operation_id = parse_id(row.try_get("operation_id").map_err(sqlx_error)?)?;
+    let expected_predecessor = row
+        .try_get::<Option<String>, _>("predecessor_operation_id")
+        .map_err(sqlx_error)?
+        .map(parse_id)
+        .transpose()?;
+    let predecessor_known = match row
+        .try_get::<i64, _>("predecessor_known")
+        .map_err(sqlx_error)?
+    {
+        0 => false,
+        1 => true,
+        _ => {
+            return Err(DurableOperationError::Corrupt(
+                "invalid legacy semantic marker".to_owned(),
+            ));
+        }
+    };
+    if !predecessor_known && expected_predecessor.is_some() {
+        return Err(DurableOperationError::Corrupt(
+            "legacy unknown predecessor must not carry a fabricated value".to_owned(),
+        ));
+    }
+    if expected_predecessor.as_ref() == Some(&operation_id) {
+        return Err(DurableOperationError::Corrupt(format!(
+            "tombstone {scope_id}/{operation_id} has a self predecessor"
+        )));
+    }
+    let destination = parse_id(row.try_get("destination").map_err(sqlx_error)?)?;
+    let payload_digest = decode_digest(row.try_get("payload_digest").map_err(sqlx_error)?)?;
+    if payload_digest.is_zero() {
+        return Err(DurableOperationError::Corrupt(format!(
+            "tombstone {scope_id}/{operation_id} has a zero payload digest"
+        )));
+    }
+    let semantic_digest = decode_digest(row.try_get("semantic_digest").map_err(sqlx_error)?)?;
+    let expected_semantic = standalone_semantic_digest(
+        &scope_id,
+        &operation_id,
+        expected_predecessor.as_ref(),
+        &destination,
+        payload_digest,
+    );
+    if predecessor_known && semantic_digest != expected_semantic {
+        return Err(DurableOperationError::Corrupt(format!(
+            "tombstone {scope_id}/{operation_id} semantic digest does not match its stored fields"
+        )));
+    }
+    let terminal_outcome_text: String = row.try_get("terminal_outcome").map_err(sqlx_error)?;
+    let terminal_outcome = parse_outcome(&terminal_outcome_text)?;
+    let terminal_evidence_digest = decode_digest(
+        row.try_get("terminal_evidence_digest")
+            .map_err(sqlx_error)?,
+    )?;
+    if terminal_evidence_digest.is_zero() {
+        return Err(DurableOperationError::Corrupt(format!(
+            "tombstone {scope_id}/{operation_id} has zero terminal evidence"
+        )));
+    }
+    Ok(ArchivedTombstone {
+        scope_id,
+        operation_id,
+        semantic_digest,
+        expected_predecessor,
+        predecessor_known,
+        destination,
+        payload_digest,
+        terminal_outcome,
+        terminal_evidence_digest,
+        retired_at_unix_ms: to_u64(row.try_get("retired_at_ms").map_err(sqlx_error)?)?,
+    })
+}
+
+fn archive_segment_digest(
+    entries: &[ArchivedTombstone],
+) -> Result<Digest32, DurableOperationError> {
+    let mut bytes = b"hepta.kernel.operations.tombstone-archive-segment.v1\0".to_vec();
+    bytes.extend_from_slice(
+        &u32::try_from(entries.len())
+            .map_err(|_| DurableOperationError::Capacity)?
+            .to_be_bytes(),
+    );
+    for entry in entries {
+        if !entry.predecessor_known {
+            return Err(DurableOperationError::Invalid(
+                "legacy semantic identity is not reconstructible",
+            ));
+        }
+        push_archive_text(&mut bytes, entry.scope_id.as_str())?;
+        push_archive_text(&mut bytes, entry.operation_id.as_str())?;
+        bytes.extend_from_slice(entry.semantic_digest.as_array());
+        match entry.expected_predecessor.as_ref() {
+            Some(predecessor) => {
+                bytes.push(1);
+                push_archive_text(&mut bytes, predecessor.as_str())?;
+            }
+            None => bytes.push(0),
+        }
+        push_archive_text(&mut bytes, entry.destination.as_str())?;
+        bytes.extend_from_slice(entry.payload_digest.as_array());
+        bytes.push(match entry.terminal_outcome {
+            ReconciliationOutcome::Applied => 0,
+            ReconciliationOutcome::NotApplied => 1,
+            ReconciliationOutcome::Quarantined => 2,
+        });
+        bytes.extend_from_slice(entry.terminal_evidence_digest.as_array());
+        bytes.extend_from_slice(&entry.retired_at_unix_ms.to_be_bytes());
+    }
+    Ok(Digest32::of_bytes(&bytes))
+}
+
+fn push_archive_text(bytes: &mut Vec<u8>, value: &str) -> Result<(), DurableOperationError> {
+    let length = u32::try_from(value.len()).map_err(|_| DurableOperationError::Capacity)?;
+    bytes.extend_from_slice(&length.to_be_bytes());
+    bytes.extend_from_slice(value.as_bytes());
+    Ok(())
+}
+
+fn validate_operation_record(record: &DurableOperationRecord) -> Result<(), DurableOperationError> {
+    if record.semantic_digest != record.intent.semantic_digest() {
+        return Err(DurableOperationError::Corrupt(format!(
+            "operation {} semantic digest does not match its stored fields",
+            record.intent.operation_id
+        )));
+    }
+    if record.revision == 0
+        || record.updated_at_unix_ms < record.created_at_unix_ms
+        || record
+            .terminal_at_unix_ms
+            .is_some_and(|terminal| terminal < record.created_at_unix_ms)
+    {
+        return Err(DurableOperationError::Corrupt(format!(
+            "operation {} has invalid revision or timestamps",
+            record.intent.operation_id
+        )));
+    }
+    for (name, digest) in [
+        ("authority", record.authority_digest),
+        ("dispatch", record.dispatch_digest),
+        ("indeterminate", record.indeterminate_digest),
+        ("terminal evidence", record.terminal_evidence_digest),
+    ] {
+        if digest.is_some_and(Digest32::is_zero) {
+            return Err(DurableOperationError::Corrupt(format!(
+                "operation {} has a zero {name} digest",
+                record.intent.operation_id
+            )));
+        }
+    }
+    let terminal_fields_complete = record.terminal_outcome.is_some()
+        && record.terminal_evidence_digest.is_some()
+        && record.terminal_observer_id.is_some()
+        && record.terminal_observer_generation.is_some()
+        && record.terminal_at_unix_ms.is_some();
+    if record.state.is_terminal() != terminal_fields_complete {
+        return Err(DurableOperationError::Corrupt(format!(
+            "operation {} terminal fields disagree with state {:?}",
+            record.intent.operation_id, record.state
+        )));
+    }
+    if record.state.is_terminal()
+        && record.terminal_outcome
+            != Some(match record.state {
+                DurableOperationState::Applied => ReconciliationOutcome::Applied,
+                DurableOperationState::NotApplied => ReconciliationOutcome::NotApplied,
+                DurableOperationState::Quarantined => ReconciliationOutcome::Quarantined,
+                _ => unreachable!("terminal state checked above"),
+            })
+    {
+        return Err(DurableOperationError::Corrupt(format!(
+            "operation {} terminal outcome disagrees with terminal state",
+            record.intent.operation_id
+        )));
+    }
+    match record.state {
+        DurableOperationState::Prepared => {
+            if record.authority_epoch.is_some()
+                || record.authority_digest.is_some()
+                || record.dispatch_digest.is_some()
+                || record.indeterminate_digest.is_some()
+            {
+                return Err(DurableOperationError::Corrupt(format!(
+                    "prepared operation {} carries dispatch evidence",
+                    record.intent.operation_id
+                )));
+            }
+        }
+        DurableOperationState::Dispatching => {
+            if record.authority_epoch.is_none()
+                || record.authority_digest.is_none()
+                || record.dispatch_digest.is_some()
+                || record.indeterminate_digest.is_some()
+            {
+                return Err(DurableOperationError::Corrupt(format!(
+                    "dispatching operation {} has incomplete authority evidence",
+                    record.intent.operation_id
+                )));
+            }
+        }
+        DurableOperationState::Dispatched => {
+            if record.authority_epoch.is_none()
+                || record.authority_digest.is_none()
+                || record.dispatch_digest.is_none()
+                || record.indeterminate_digest.is_some()
+            {
+                return Err(DurableOperationError::Corrupt(format!(
+                    "dispatched operation {} has incomplete dispatch evidence",
+                    record.intent.operation_id
+                )));
+            }
+        }
+        DurableOperationState::Indeterminate => {
+            if record.indeterminate_digest.is_none() {
+                return Err(DurableOperationError::Corrupt(format!(
+                    "indeterminate operation {} lacks uncertainty evidence",
+                    record.intent.operation_id
+                )));
+            }
+        }
+        DurableOperationState::Applied
+        | DurableOperationState::NotApplied
+        | DurableOperationState::Quarantined => {}
+    }
+    Ok(())
+}
+
+fn validate_outbox_status(
+    status: &OutboxStatusV1,
+    operation: &DurableOperationRecord,
+) -> Result<(), DurableOperationError> {
+    if status.attempts > MAX_DURABLE_OUTBOX_ATTEMPTS
+        || status.fence < operation.writer_fence
+        || status.updated_at_unix_ms < status.created_at_unix_ms
+        || status.created_at_unix_ms != operation.created_at_unix_ms
+        || status.acknowledgement_digest.is_some_and(Digest32::is_zero)
+    {
+        return Err(DurableOperationError::Corrupt(format!(
+            "outbox metadata is invalid for operation {}",
+            operation.intent.operation_id
+        )));
+    }
+    let pair_is_legal = matches!(
+        (operation.state, status.state),
+        (
+            DurableOperationState::Dispatched,
+            DurableOutboxState::Leased
+        ) | (DurableOperationState::Prepared, DurableOutboxState::Queued)
+            | (DurableOperationState::Prepared, DurableOutboxState::Leased)
+            | (
+                DurableOperationState::Dispatching,
+                DurableOutboxState::Leased
+            )
+            | (
+                DurableOperationState::Dispatched,
+                DurableOutboxState::Acknowledged
+            )
+            | (
+                DurableOperationState::Indeterminate,
+                DurableOutboxState::Indeterminate
+            )
+            | (
+                DurableOperationState::Indeterminate,
+                DurableOutboxState::Acknowledged
+            )
+            | (
+                DurableOperationState::Applied,
+                DurableOutboxState::Acknowledged
+            )
+            | (
+                DurableOperationState::NotApplied,
+                DurableOutboxState::Acknowledged
+            )
+            | (
+                DurableOperationState::Quarantined,
+                DurableOutboxState::Acknowledged
+            )
+            | (
+                DurableOperationState::Quarantined,
+                DurableOutboxState::Quarantined
+            )
+    );
+    if !pair_is_legal {
+        return Err(DurableOperationError::Corrupt(format!(
+            "illegal operation/outbox state pair {:?}/{:?} for {}",
+            operation.state, status.state, operation.intent.operation_id
+        )));
+    }
+    match status.state {
+        DurableOutboxState::Queued => {
+            if status.worker_id.is_some()
+                || status.lease_until_unix_ms.is_some()
+                || status.terminal_at_unix_ms.is_some()
+                || status.acknowledgement_digest.is_some()
+            {
+                return Err(DurableOperationError::Corrupt(
+                    "queued outbox carries lease or terminal evidence".to_owned(),
+                ));
+            }
+        }
+        DurableOutboxState::Leased => {
+            if status.worker_id.is_none()
+                || status.lease_until_unix_ms.is_none()
+                || status.terminal_at_unix_ms.is_some()
+                || status.acknowledgement_digest.is_some()
+            {
+                return Err(DurableOperationError::Corrupt(
+                    "leased outbox has incomplete lease metadata".to_owned(),
+                ));
+            }
+        }
+        DurableOutboxState::Acknowledged => {
+            if status.worker_id.is_some()
+                || status.lease_until_unix_ms.is_some()
+                || status.terminal_at_unix_ms.is_none()
+                || status.acknowledgement_digest.is_none()
+            {
+                return Err(DurableOperationError::Corrupt(
+                    "acknowledged outbox has incomplete terminal metadata".to_owned(),
+                ));
+            }
+        }
+        DurableOutboxState::Indeterminate | DurableOutboxState::Quarantined => {
+            if status.worker_id.is_some()
+                || status.lease_until_unix_ms.is_some()
+                || status.terminal_at_unix_ms.is_none()
+                || status.acknowledgement_digest.is_some()
+            {
+                return Err(DurableOperationError::Corrupt(
+                    "terminal outbox state carries invalid lease or acknowledgement metadata"
+                        .to_owned(),
+                ));
+            }
+        }
+    }
+    Ok(())
+}
+
+async fn verify_migration_lineage(pool: &SqlitePool) -> Result<(), DurableOperationError> {
+    let rows = sqlx::query(
+        "SELECT version, description, success, checksum FROM _sqlx_migrations ORDER BY version",
+    )
+    .fetch_all(pool)
+    .await
+    .map_err(sqlx_error)?;
+    if rows.len() != MIGRATOR.migrations.len() {
+        return Err(DurableOperationError::Corrupt(
+            "migration ledger count does not match current lineage".to_owned(),
+        ));
+    }
+    for (row, migration) in rows.iter().zip(MIGRATOR.migrations.iter()) {
+        let version: i64 = row.try_get("version").map_err(sqlx_error)?;
+        let description: String = row.try_get("description").map_err(sqlx_error)?;
+        let success: bool = row.try_get("success").map_err(sqlx_error)?;
+        let checksum: Vec<u8> = row.try_get("checksum").map_err(sqlx_error)?;
+        if version != migration.version
+            || description != migration.description.as_ref()
+            || !success
+            || checksum.as_slice() != migration.checksum.as_ref()
+        {
+            return Err(DurableOperationError::Corrupt(format!(
+                "migration ledger entry {version} differs from current lineage"
+            )));
+        }
+    }
+    Ok(())
+}
+
+async fn verify_source_data(tx: &mut Transaction<'_, Sqlite>) -> Result<(), DurableOperationError> {
+    verify_ledger_outbox_parity(tx).await?;
+    verify_predecessor_edges(tx).await?;
+    verify_operation_rows(tx).await?;
+    verify_tombstone_rows(tx).await?;
+    verify_archive_segments(tx).await
+}
+
+async fn verify_ledger_outbox_parity(
+    tx: &mut Transaction<'_, Sqlite>,
+) -> Result<(), DurableOperationError> {
+    let missing_outbox = sqlx::query(
+        "SELECT l.scope_id, l.operation_id
+         FROM operation_ledger l
+         LEFT JOIN cross_owner_outbox o
+           ON o.scope_id = l.scope_id AND o.operation_id = l.operation_id
+         WHERE o.operation_id IS NULL
+         LIMIT 1",
+    )
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(sqlx_error)?;
+    if let Some(row) = missing_outbox {
+        let scope: String = row.try_get("scope_id").map_err(sqlx_error)?;
+        let operation: String = row.try_get("operation_id").map_err(sqlx_error)?;
+        return Err(DurableOperationError::Corrupt(format!(
+            "operation {scope}/{operation} has no outbox row"
+        )));
+    }
+    let orphan_outbox = sqlx::query(
+        "SELECT o.scope_id, o.operation_id
+         FROM cross_owner_outbox o
+         LEFT JOIN operation_ledger l
+           ON l.scope_id = o.scope_id AND l.operation_id = o.operation_id
+         WHERE l.operation_id IS NULL
+         LIMIT 1",
+    )
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(sqlx_error)?;
+    if let Some(row) = orphan_outbox {
+        let scope: String = row.try_get("scope_id").map_err(sqlx_error)?;
+        let operation: String = row.try_get("operation_id").map_err(sqlx_error)?;
+        return Err(DurableOperationError::Corrupt(format!(
+            "outbox {scope}/{operation} has no operation row"
+        )));
+    }
+    let duplicate_outbox = sqlx::query(
+        "SELECT scope_id, operation_id, COUNT(*) AS row_count
+         FROM cross_owner_outbox
+         GROUP BY scope_id, operation_id
+         HAVING COUNT(*) != 1
+         LIMIT 1",
+    )
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(sqlx_error)?;
+    if let Some(row) = duplicate_outbox {
+        let scope: String = row.try_get("scope_id").map_err(sqlx_error)?;
+        let operation: String = row.try_get("operation_id").map_err(sqlx_error)?;
+        let count: i64 = row.try_get("row_count").map_err(sqlx_error)?;
+        return Err(DurableOperationError::Corrupt(format!(
+            "operation {scope}/{operation} has {count} outbox rows"
+        )));
+    }
+    let active_tombstone_collision = sqlx::query(
+        "SELECT l.scope_id, l.operation_id
+         FROM operation_ledger l
+         JOIN operation_tombstones t
+           ON t.scope_id = l.scope_id AND t.operation_id = l.operation_id
+         LIMIT 1",
+    )
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(sqlx_error)?;
+    if let Some(row) = active_tombstone_collision {
+        let scope: String = row.try_get("scope_id").map_err(sqlx_error)?;
+        let operation: String = row.try_get("operation_id").map_err(sqlx_error)?;
+        return Err(DurableOperationError::Corrupt(format!(
+            "operation {scope}/{operation} exists in both active and retired identity sets"
+        )));
+    }
+    let missing_semantics = sqlx::query(
+        "SELECT t.scope_id, t.operation_id
+         FROM operation_tombstones t
+         LEFT JOIN operation_tombstone_semantics s
+           ON s.scope_id = t.scope_id AND s.operation_id = t.operation_id
+         WHERE s.operation_id IS NULL
+         LIMIT 1",
+    )
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(sqlx_error)?;
+    if let Some(row) = missing_semantics {
+        let scope: String = row.try_get("scope_id").map_err(sqlx_error)?;
+        let operation: String = row.try_get("operation_id").map_err(sqlx_error)?;
+        return Err(DurableOperationError::Corrupt(format!(
+            "tombstone {scope}/{operation} has no semantic continuation row"
+        )));
+    }
+    let orphan_semantics = sqlx::query(
+        "SELECT s.scope_id, s.operation_id
+         FROM operation_tombstone_semantics s
+         LEFT JOIN operation_tombstones t
+           ON t.scope_id = s.scope_id AND t.operation_id = s.operation_id
+         WHERE t.operation_id IS NULL
+         LIMIT 1",
+    )
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(sqlx_error)?;
+    if let Some(row) = orphan_semantics {
+        let scope: String = row.try_get("scope_id").map_err(sqlx_error)?;
+        let operation: String = row.try_get("operation_id").map_err(sqlx_error)?;
+        return Err(DurableOperationError::Corrupt(format!(
+            "tombstone semantics {scope}/{operation} has no tombstone"
+        )));
+    }
+    Ok(())
+}
+
+async fn verify_predecessor_edges(
+    tx: &mut Transaction<'_, Sqlite>,
+) -> Result<(), DurableOperationError> {
+    let invalid = sqlx::query(
+        "SELECT child.scope_id, child.operation_id, child.predecessor_operation_id
+         FROM operation_ledger child
+         LEFT JOIN operation_ledger predecessor
+           ON predecessor.scope_id = child.scope_id
+          AND predecessor.operation_id = child.predecessor_operation_id
+         LEFT JOIN operation_tombstones retired
+           ON retired.scope_id = child.scope_id
+          AND retired.operation_id = child.predecessor_operation_id
+         WHERE child.predecessor_operation_id IS NOT NULL
+           AND retired.operation_id IS NULL
+           AND predecessor.operation_id IS NULL
+         LIMIT 1",
+    )
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(sqlx_error)?;
+    if let Some(row) = invalid {
+        let scope: String = row.try_get("scope_id").map_err(sqlx_error)?;
+        let operation: String = row.try_get("operation_id").map_err(sqlx_error)?;
+        let predecessor: String = row
+            .try_get("predecessor_operation_id")
+            .map_err(sqlx_error)?;
+        return Err(DurableOperationError::Corrupt(format!(
+            "operation {scope}/{operation} has missing predecessor {predecessor}"
+        )));
+    }
+    let invalid_retired = sqlx::query(
+        "SELECT child.scope_id, child.operation_id, child.predecessor_operation_id
+         FROM operation_tombstone_semantics child
+         LEFT JOIN operation_ledger predecessor
+           ON predecessor.scope_id = child.scope_id
+          AND predecessor.operation_id = child.predecessor_operation_id
+         LEFT JOIN operation_tombstones retired
+           ON retired.scope_id = child.scope_id
+          AND retired.operation_id = child.predecessor_operation_id
+         WHERE child.predecessor_operation_id IS NOT NULL
+           AND retired.operation_id IS NULL
+           AND predecessor.operation_id IS NULL
+         LIMIT 1",
+    )
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(sqlx_error)?;
+    if let Some(row) = invalid_retired {
+        let scope: String = row.try_get("scope_id").map_err(sqlx_error)?;
+        let operation: String = row.try_get("operation_id").map_err(sqlx_error)?;
+        let predecessor: String = row
+            .try_get("predecessor_operation_id")
+            .map_err(sqlx_error)?;
+        return Err(DurableOperationError::Corrupt(format!(
+            "retired operation {scope}/{operation} has missing predecessor {predecessor}"
+        )));
+    }
+    Ok(())
+}
+
+async fn verify_operation_rows(
+    tx: &mut Transaction<'_, Sqlite>,
+) -> Result<(), DurableOperationError> {
+    let mut after: Option<(String, String)> = None;
+    loop {
+        let rows = match after.as_ref() {
+            Some((scope, operation)) => sqlx::query(
+                "SELECT scope_id, operation_id, semantic_digest, predecessor_operation_id,
+                        destination, payload_digest, owner_generation, revision, writer_fence,
+                        state, authority_epoch, authority_digest, dispatch_digest,
+                        indeterminate_digest, terminal_outcome, terminal_evidence_digest,
+                        terminal_observer_id, terminal_observer_generation,
+                        created_at_ms, updated_at_ms, terminal_at_ms
+                 FROM operation_ledger
+                 WHERE scope_id > ? OR (scope_id = ? AND operation_id > ?)
+                 ORDER BY scope_id, operation_id LIMIT 256",
+            )
+            .bind(scope)
+            .bind(scope)
+            .bind(operation)
+            .fetch_all(&mut **tx)
+            .await
+            .map_err(sqlx_error)?,
+            None => sqlx::query(
+                "SELECT scope_id, operation_id, semantic_digest, predecessor_operation_id,
+                        destination, payload_digest, owner_generation, revision, writer_fence,
+                        state, authority_epoch, authority_digest, dispatch_digest,
+                        indeterminate_digest, terminal_outcome, terminal_evidence_digest,
+                        terminal_observer_id, terminal_observer_generation,
+                        created_at_ms, updated_at_ms, terminal_at_ms
+                 FROM operation_ledger
+                 ORDER BY scope_id, operation_id LIMIT 256",
+            )
+            .fetch_all(&mut **tx)
+            .await
+            .map_err(sqlx_error)?,
+        };
+        if rows.is_empty() {
+            return Ok(());
+        }
+        for row in &rows {
+            let operation = decode_operation(row)?;
+            let outbox = sqlx::query(OUTBOX_SELECT)
+                .bind(operation.intent.destination.as_str())
+                .bind(operation.intent.scope_id.as_str())
+                .bind(operation.intent.operation_id.as_str())
+                .fetch_optional(&mut **tx)
+                .await
+                .map_err(sqlx_error)?
+                .ok_or_else(|| {
+                    DurableOperationError::Corrupt(format!(
+                        "operation {}/{} has no exact outbox identity",
+                        operation.intent.scope_id, operation.intent.operation_id
+                    ))
+                })?;
+            let status = decode_outbox(&outbox, &operation)?;
+            validate_outbox_status(&status, &operation)?;
+        }
+        let last = rows.last().ok_or(DurableOperationError::Capacity)?;
+        after = Some((
+            last.try_get("scope_id").map_err(sqlx_error)?,
+            last.try_get("operation_id").map_err(sqlx_error)?,
+        ));
+    }
+}
+
+async fn verify_tombstone_rows(
+    tx: &mut Transaction<'_, Sqlite>,
+) -> Result<(), DurableOperationError> {
+    let mut after: Option<(String, String)> = None;
+    loop {
+        let rows = match after.as_ref() {
+            Some((scope, operation)) => sqlx::query(
+                "SELECT t.scope_id, t.operation_id, t.semantic_digest,
+                        s.predecessor_operation_id, s.predecessor_known, t.destination, t.payload_digest,
+                        t.terminal_outcome, t.terminal_evidence_digest, t.retired_at_ms
+                 FROM operation_tombstones t
+                 JOIN operation_tombstone_semantics s
+                   ON s.scope_id = t.scope_id AND s.operation_id = t.operation_id
+                 WHERE t.scope_id > ? OR (t.scope_id = ? AND t.operation_id > ?)
+                 ORDER BY t.scope_id, t.operation_id LIMIT 256",
+            )
+            .bind(scope)
+            .bind(scope)
+            .bind(operation)
+            .fetch_all(&mut **tx)
+            .await
+            .map_err(sqlx_error)?,
+            None => sqlx::query(
+                "SELECT t.scope_id, t.operation_id, t.semantic_digest,
+                        s.predecessor_operation_id, s.predecessor_known, t.destination, t.payload_digest,
+                        t.terminal_outcome, t.terminal_evidence_digest, t.retired_at_ms
+                 FROM operation_tombstones t
+                 JOIN operation_tombstone_semantics s
+                   ON s.scope_id = t.scope_id AND s.operation_id = t.operation_id
+                 ORDER BY t.scope_id, t.operation_id LIMIT 256",
+            )
+            .fetch_all(&mut **tx)
+            .await
+            .map_err(sqlx_error)?,
+        };
+        if rows.is_empty() {
+            return Ok(());
+        }
+        for row in &rows {
+            decode_archived_tombstone(row)?;
+        }
+        let last = rows.last().ok_or(DurableOperationError::Capacity)?;
+        after = Some((
+            last.try_get("scope_id").map_err(sqlx_error)?,
+            last.try_get("operation_id").map_err(sqlx_error)?,
+        ));
+    }
+}
+
+async fn verify_archive_segments(
+    tx: &mut Transaction<'_, Sqlite>,
+) -> Result<(), DurableOperationError> {
+    let mut after_digest: Option<Vec<u8>> = None;
+    loop {
+        let rows = match after_digest.as_ref() {
+            Some(digest) => sqlx::query(
+                "SELECT segment_digest, format_version, entry_count, retired_from_ms,
+                        retired_through_ms, created_at_ms
+                 FROM operation_tombstone_segments
+                 WHERE segment_digest > ?
+                 ORDER BY segment_digest LIMIT 128",
+            )
+            .bind(digest)
+            .fetch_all(&mut **tx)
+            .await
+            .map_err(sqlx_error)?,
+            None => sqlx::query(
+                "SELECT segment_digest, format_version, entry_count, retired_from_ms,
+                        retired_through_ms, created_at_ms
+                 FROM operation_tombstone_segments
+                 ORDER BY segment_digest LIMIT 128",
+            )
+            .fetch_all(&mut **tx)
+            .await
+            .map_err(sqlx_error)?,
+        };
+        if rows.is_empty() {
+            return Ok(());
+        }
+        for row in &rows {
+            let raw_segment_digest: Vec<u8> = row.try_get("segment_digest").map_err(sqlx_error)?;
+            let segment_digest = decode_digest(raw_segment_digest.clone())?;
+            let format_version: i64 = row.try_get("format_version").map_err(sqlx_error)?;
+            let entry_count = to_u32(row.try_get("entry_count").map_err(sqlx_error)?)?;
+            let retired_from = to_u64(row.try_get("retired_from_ms").map_err(sqlx_error)?)?;
+            let retired_through = to_u64(row.try_get("retired_through_ms").map_err(sqlx_error)?)?;
+            let created_at = to_u64(row.try_get("created_at_ms").map_err(sqlx_error)?)?;
+            if format_version != 1
+                || entry_count == 0
+                || entry_count > MAX_DURABLE_CLAIM_BATCH
+                || retired_through < retired_from
+                || created_at < retired_through
+            {
+                return Err(DurableOperationError::Corrupt(format!(
+                    "archive segment {segment_digest} has invalid metadata"
+                )));
+            }
+            let membership = sqlx::query(
+                "SELECT m.ordinal, t.scope_id, t.operation_id, t.semantic_digest,
+                        s.predecessor_operation_id, s.predecessor_known, t.destination, t.payload_digest,
+                        t.terminal_outcome, t.terminal_evidence_digest, t.retired_at_ms
+                 FROM operation_tombstone_segment_membership m
+                 JOIN operation_tombstones t
+                   ON t.scope_id = m.scope_id AND t.operation_id = m.operation_id
+                 JOIN operation_tombstone_semantics s
+                   ON s.scope_id = t.scope_id AND s.operation_id = t.operation_id
+                 WHERE m.segment_digest = ?
+                 ORDER BY m.ordinal",
+            )
+            .bind(segment_digest.as_array().as_slice())
+            .fetch_all(&mut **tx)
+            .await
+            .map_err(sqlx_error)?;
+            if membership.len()
+                != usize::try_from(entry_count).map_err(|_| DurableOperationError::Capacity)?
+            {
+                return Err(DurableOperationError::Corrupt(format!(
+                    "archive segment {segment_digest} entry count disagrees with membership"
+                )));
+            }
+            let mut entries = Vec::with_capacity(membership.len());
+            for (expected_ordinal, member) in membership.iter().enumerate() {
+                let ordinal = to_u64(member.try_get("ordinal").map_err(sqlx_error)?)?;
+                if ordinal
+                    != u64::try_from(expected_ordinal)
+                        .map_err(|_| DurableOperationError::Capacity)?
+                {
+                    return Err(DurableOperationError::Corrupt(format!(
+                        "archive segment {segment_digest} has non-contiguous ordinals"
+                    )));
+                }
+                entries.push(decode_archived_tombstone(member)?);
+            }
+            let first = entries.first().ok_or_else(|| {
+                DurableOperationError::Corrupt(format!(
+                    "archive segment {segment_digest} has no members"
+                ))
+            })?;
+            let last = entries.last().ok_or_else(|| {
+                DurableOperationError::Corrupt(format!(
+                    "archive segment {segment_digest} has no members"
+                ))
+            })?;
+            if first.retired_at_unix_ms != retired_from
+                || last.retired_at_unix_ms != retired_through
+                || archive_segment_digest(&entries)? != segment_digest
+            {
+                return Err(DurableOperationError::Corrupt(format!(
+                    "archive segment {segment_digest} digest or retirement bounds are invalid"
+                )));
+            }
+            after_digest = Some(raw_segment_digest);
+        }
+        if rows.len() < 128 {
+            return Ok(());
+        }
+    }
+}
+
+fn create_backup_staging_directory(parent: &Path) -> Result<PathBuf, DurableOperationError> {
+    let stamp = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_err(|_| DurableOperationError::ClockRollback)?
+        .as_nanos();
+    for attempt in 0..16 {
+        let path = parent.join(format!(
+            ".hepta-operations-backup-{}-{stamp}-{attempt}",
+            std::process::id(),
+        ));
+        let mut builder = std::fs::DirBuilder::new();
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::DirBuilderExt;
+            builder.mode(/*mode*/ 0o700);
+        }
+        match builder.create(&path) {
+            Ok(()) => return Ok(path),
+            Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(error) => return Err(DurableOperationError::Unavailable(error.to_string())),
+        }
+    }
+    Err(DurableOperationError::Capacity)
+}

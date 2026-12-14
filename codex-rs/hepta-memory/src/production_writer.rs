@@ -1605,10 +1605,13 @@ impl ProductionDurableWriter {
                 return Err(ProductionWriterError::FinalUse(error));
             }
         };
-        let future = match final_use
-            .with_verified_use(token, expected, || target.dispatch(request.clone()))
+        // Keep the existing effect fence alive while the selected target future runs.
+        // This covers targets whose durable write begins only when polled.
+        let outcome = match final_use
+            .with_verified_use_async(token, expected, || target.dispatch(request.clone()))
+            .await
         {
-            Ok(future) => future,
+            Ok(outcome) => outcome,
             Err(error) => {
                 if request.topic == crate::HOS2_INSTALL_TOPIC_V1
                     && inherited_from_generation.is_none()
@@ -1650,7 +1653,6 @@ impl ProductionDurableWriter {
                 return Err(ProductionWriterError::FinalUse(error));
             }
         };
-        let outcome = future.await;
         let observed_contradiction = matches!(
             &outcome,
             ProductionTargetOutcome::Hos2ProtocolConflict { .. }
@@ -1672,7 +1674,7 @@ impl ProductionDurableWriter {
         };
         if observed_contradiction
             && settled.is_ok()
-            && let Some(owner) = hos2_owner.as_deref_mut()
+            && let Some(owner) = hos2_owner
         {
             owner.contradiction_recorded();
         }

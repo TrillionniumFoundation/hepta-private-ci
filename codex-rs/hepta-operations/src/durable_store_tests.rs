@@ -817,3 +817,409 @@ async fn retirement_cutoff_range_never_retires_pending_work_or_relaxes_batch_lim
     ));
     store.close().await;
 }
+
+// Compatible archive controls retained from the reviewed historical proposal.
+// Existing controls above remain unchanged.
+
+fn named_intent(
+    operation_id: &str,
+    payload: &[u8],
+    expected_predecessor: Option<StableId>,
+) -> OperationIntentV1 {
+    OperationIntentV1 {
+        operation_id: stable_id(operation_id),
+        expected_predecessor,
+        ..intent(payload)
+    }
+}
+
+async fn terminalize_not_applied(
+    store: &DurableOperationStore,
+    operation: &OperationIntentV1,
+    worker: &str,
+) -> Result<DurableOperationRecord, DurableOperationError> {
+    store.prepare_intent(operation).await?;
+    let claim = store
+        .claim_next(
+            &operation.destination,
+            &stable_id(worker),
+            operation.owner_generation,
+            Duration::from_secs(/*secs*/ 1),
+        )
+        .await?
+        .ok_or_else(|| DurableOperationError::Missing(operation.operation_id.clone()))?;
+    // Establish both sides of the fixture's uncertainty state in one transaction.
+    // This fixture is not a product dispatch or a final-use authorization.
+    let mut tx = store
+        .pool
+        .begin_with("BEGIN IMMEDIATE")
+        .await
+        .map_err(sqlx_error)?;
+    let now = now_millis()?;
+    sqlx::query(
+        "UPDATE operation_ledger SET state = 'indeterminate', indeterminate_digest = ?,
+         revision = revision + 1, updated_at_ms = ?
+         WHERE scope_id = ? AND operation_id = ?",
+    )
+    .bind(
+        Digest32::of_bytes(b"test-indeterminate")
+            .as_array()
+            .as_slice(),
+    )
+    .bind(now)
+    .bind(operation.scope_id.as_str())
+    .bind(operation.operation_id.as_str())
+    .execute(&mut *tx)
+    .await
+    .map_err(sqlx_error)?;
+    sqlx::query(
+        "UPDATE cross_owner_outbox SET state = 'indeterminate', fence = fence + 1,
+         worker_id = NULL, lease_until_ms = NULL, updated_at_ms = ?, terminal_at_ms = ?
+         WHERE destination = ? AND scope_id = ? AND operation_id = ?",
+    )
+    .bind(now)
+    .bind(now)
+    .bind(operation.destination.as_str())
+    .bind(operation.scope_id.as_str())
+    .bind(operation.operation_id.as_str())
+    .execute(&mut *tx)
+    .await
+    .map_err(sqlx_error)?;
+    tx.commit().await.map_err(sqlx_error)?;
+    store
+        .observe_terminal(
+            &operation.scope_id,
+            &operation.operation_id,
+            &ReconciliationReceiptV1 {
+                outcome: ReconciliationOutcome::NotApplied,
+                evidence_digest: Digest32::of_bytes(operation.operation_id.as_str().as_bytes()),
+                observer_id: stable_id("observer:test"),
+                observer_generation: claim.owner_generation,
+            },
+        )
+        .await
+}
+
+#[tokio::test]
+async fn predecessor_requires_existing_same_scope_and_survives_compaction() {
+    let directory = tempfile::tempdir().expect("tempdir");
+    let path = directory.path().join("operations.sqlite3");
+    let store = DurableOperationStore::open(&path).await.expect("open");
+    let pending = named_intent(
+        "operation:test:pending-predecessor",
+        b"pending",
+        /*expected_predecessor*/ None,
+    );
+    store
+        .prepare_intent(&pending)
+        .await
+        .expect("prepare pending");
+    let blocked = named_intent(
+        "operation:test:blocked-child",
+        b"blocked child",
+        Some(pending.operation_id.clone()),
+    );
+    let prepared = store
+        .prepare_intent(&blocked)
+        .await
+        .expect("existing pending predecessor accepted");
+    assert_eq!(prepared.record.intent, blocked);
+    assert_eq!(prepared.record.state, DurableOperationState::Prepared);
+
+    let missing = named_intent(
+        "operation:test:missing-child",
+        b"missing child",
+        Some(stable_id("operation:test:missing-predecessor")),
+    );
+    assert!(matches!(
+        store.prepare_intent(&missing).await,
+        Err(DurableOperationError::Missing(_))
+    ));
+
+    let predecessor = named_intent(
+        "operation:test:terminal-predecessor",
+        b"terminal",
+        /*expected_predecessor*/ None,
+    );
+    let terminal = terminalize_not_applied(&store, &predecessor, "worker:predecessor")
+        .await
+        .expect("terminal fixture");
+    let child = named_intent(
+        "operation:test:terminal-child",
+        b"terminal child",
+        Some(predecessor.operation_id.clone()),
+    );
+    store
+        .prepare_intent(&child)
+        .await
+        .expect("terminal predecessor accepted");
+    let terminal_at = terminal.terminal_at_unix_ms.expect("terminal timestamp");
+    assert_eq!(
+        store
+            .prune_terminal(terminal_at, MAX_DURABLE_CLAIM_BATCH)
+            .await
+            .expect("prune predecessor"),
+        1
+    );
+    let after_compaction = named_intent(
+        "operation:test:tombstone-child",
+        b"tombstone child",
+        Some(predecessor.operation_id.clone()),
+    );
+    store
+        .prepare_intent(&after_compaction)
+        .await
+        .expect("tombstone predecessor accepted");
+    store.close().await;
+    DurableOperationStore::open(&path)
+        .await
+        .expect("reopen exact predecessor graph")
+        .close()
+        .await;
+}
+
+#[tokio::test]
+async fn reopen_recomputes_operation_semantics_after_trigger_preserving_tamper() {
+    let directory = tempfile::tempdir().expect("tempdir");
+    let path = directory.path().join("operations.sqlite3");
+    let operation = intent(b"semantic tamper");
+    let store = DurableOperationStore::open(&path).await.expect("open");
+    store.prepare_intent(&operation).await.expect("prepare");
+    store.close().await;
+
+    let pool = crate::sqlite::open_durable_pool(&path)
+        .await
+        .expect("raw open");
+    sqlx::query("DROP TRIGGER operation_ledger_identity_immutable")
+        .execute(&pool)
+        .await
+        .expect("drop guard");
+    sqlx::query(
+        "UPDATE operation_ledger SET semantic_digest = ?
+         WHERE scope_id = ? AND operation_id = ?",
+    )
+    .bind(
+        Digest32::of_bytes(b"tampered semantic")
+            .as_array()
+            .as_slice(),
+    )
+    .bind(operation.scope_id.as_str())
+    .bind(operation.operation_id.as_str())
+    .execute(&pool)
+    .await
+    .expect("tamper semantic digest");
+    sqlx::query(concat!(
+        "CREATE TRIGGER operation_ledger_identity_immutable BEFORE UPDATE OF\n",
+        "    scope_id, operation_id, semantic_digest, predecessor_operation_id,\n",
+        "    destination, payload_digest, created_at_ms\n",
+        "    ON operation_ledger\n",
+        "BEGIN\n",
+        "    SELECT RAISE(ABORT, 'operation identity is immutable');\n",
+        "END",
+    ))
+    .execute(&pool)
+    .await
+    .expect("restore exact guard");
+    pool.close().await;
+    assert!(matches!(
+        DurableOperationStore::open(&path).await,
+        Err(DurableOperationError::Corrupt(_))
+    ));
+}
+
+#[tokio::test]
+async fn reopen_rejects_ledger_outbox_parity_loss() {
+    let directory = tempfile::tempdir().expect("tempdir");
+    let path = directory.path().join("operations.sqlite3");
+    let operation = intent(b"parity tamper");
+    let store = DurableOperationStore::open(&path).await.expect("open");
+    store.prepare_intent(&operation).await.expect("prepare");
+    store.close().await;
+
+    let pool = crate::sqlite::open_durable_pool(&path)
+        .await
+        .expect("raw open");
+    sqlx::query("DROP TRIGGER cross_owner_outbox_active_no_delete")
+        .execute(&pool)
+        .await
+        .expect("drop delete guard");
+    sqlx::query("DELETE FROM cross_owner_outbox")
+        .execute(&pool)
+        .await
+        .expect("delete outbox");
+    sqlx::query(concat!(
+        "CREATE TRIGGER cross_owner_outbox_active_no_delete BEFORE DELETE ON cross_owner_outbox\n",
+        "WHEN OLD.state IN ('queued', 'leased')\n",
+        "BEGIN\n",
+        "    SELECT RAISE(ABORT, 'active outbox rows cannot be deleted');\n",
+        "END",
+    ))
+    .execute(&pool)
+    .await
+    .expect("restore delete guard");
+    pool.close().await;
+    assert!(matches!(
+        DurableOperationStore::open(&path).await,
+        Err(DurableOperationError::Corrupt(_))
+    ));
+}
+
+#[tokio::test]
+async fn reopen_rejects_missing_schema_trigger() {
+    let directory = tempfile::tempdir().expect("tempdir");
+    let path = directory.path().join("operations.sqlite3");
+    let store = DurableOperationStore::open(&path).await.expect("open");
+    store.close().await;
+    let pool = crate::sqlite::open_durable_pool(&path)
+        .await
+        .expect("raw open");
+    sqlx::query("DROP TRIGGER operation_ledger_terminal_immutable")
+        .execute(&pool)
+        .await
+        .expect("drop required trigger");
+    pool.close().await;
+    assert!(matches!(
+        DurableOperationStore::open(&path).await,
+        Err(DurableOperationError::Corrupt(_))
+    ));
+}
+
+#[tokio::test]
+async fn tombstone_archive_is_bounded_deterministic_and_verified_on_reopen() {
+    let directory = tempfile::tempdir().expect("tempdir");
+    let path = directory.path().join("operations.sqlite3");
+    let store = DurableOperationStore::open(&path).await.expect("open");
+    let first = named_intent(
+        "operation:test:archive-one",
+        b"archive one",
+        /*expected_predecessor*/ None,
+    );
+    let second = named_intent(
+        "operation:test:archive-two",
+        b"archive two",
+        /*expected_predecessor*/ None,
+    );
+    terminalize_not_applied(&store, &first, "worker:archive-one")
+        .await
+        .expect("terminal fixture");
+    terminalize_not_applied(&store, &second, "worker:archive-two")
+        .await
+        .expect("terminal fixture");
+    assert_eq!(
+        store
+            .prune_terminal(u64::MAX, MAX_DURABLE_CLAIM_BATCH)
+            .await
+            .expect("prune"),
+        2
+    );
+    let segment = store
+        .archive_tombstones(u64::MAX, MAX_DURABLE_CLAIM_BATCH)
+        .await
+        .expect("archive")
+        .expect("segment");
+    assert_eq!(segment.entry_count, 2);
+    assert!(
+        store
+            .archive_tombstones(u64::MAX, MAX_DURABLE_CLAIM_BATCH)
+            .await
+            .expect("archive replay")
+            .is_none()
+    );
+    store.close().await;
+    let reopened = DurableOperationStore::open(&path)
+        .await
+        .expect("reopen verified archive");
+    let stored: Vec<u8> =
+        sqlx::query_scalar("SELECT segment_digest FROM operation_tombstone_segments")
+            .fetch_one(&reopened.pool)
+            .await
+            .expect("stored segment");
+    assert_eq!(
+        decode_digest(stored).expect("digest"),
+        segment.segment_digest
+    );
+}
+
+#[tokio::test]
+async fn reopen_rejects_archive_metadata_tamper_with_schema_restored() {
+    let directory = tempfile::tempdir().expect("tempdir");
+    let path = directory.path().join("operations.sqlite3");
+    let store = DurableOperationStore::open(&path).await.expect("open");
+    let first = named_intent(
+        "operation:test:archive-tamper-one",
+        b"one",
+        /*expected_predecessor*/ None,
+    );
+    let second = named_intent(
+        "operation:test:archive-tamper-two",
+        b"two",
+        /*expected_predecessor*/ None,
+    );
+    terminalize_not_applied(&store, &first, "worker:tamper-one")
+        .await
+        .expect("terminal fixture");
+    terminalize_not_applied(&store, &second, "worker:tamper-two")
+        .await
+        .expect("terminal fixture");
+    store
+        .prune_terminal(u64::MAX, MAX_DURABLE_CLAIM_BATCH)
+        .await
+        .expect("prune");
+    store
+        .archive_tombstones(u64::MAX, MAX_DURABLE_CLAIM_BATCH)
+        .await
+        .expect("archive")
+        .expect("segment");
+    store.close().await;
+
+    let pool = crate::sqlite::open_durable_pool(&path)
+        .await
+        .expect("raw open");
+    sqlx::query("DROP TRIGGER operation_tombstone_segments_immutable")
+        .execute(&pool)
+        .await
+        .expect("drop segment guard");
+    sqlx::query("UPDATE operation_tombstone_segments SET entry_count = 1")
+        .execute(&pool)
+        .await
+        .expect("tamper segment metadata");
+    sqlx::query(concat!(
+        "CREATE TRIGGER operation_tombstone_segments_immutable\n",
+        "BEFORE UPDATE ON operation_tombstone_segments\n",
+        "BEGIN\n",
+        "    SELECT RAISE(ABORT, 'operation tombstone archive segments are immutable');\n",
+        "END",
+    ))
+    .execute(&pool)
+    .await
+    .expect("restore segment guard");
+    pool.close().await;
+    assert!(matches!(
+        DurableOperationStore::open(&path).await,
+        Err(DurableOperationError::Corrupt(_))
+    ));
+}
+
+#[tokio::test]
+async fn verified_backup_reopens_with_the_exact_operation_snapshot() {
+    let directory = tempfile::tempdir().expect("tempdir");
+    let path = directory.path().join("operations.sqlite3");
+    let backup = directory.path().join("operations.backup.sqlite3");
+    let operation = intent(b"backup payload");
+    let store = DurableOperationStore::open(&path).await.expect("open");
+    store.prepare_intent(&operation).await.expect("prepare");
+    store
+        .checkpoint_and_backup(&backup)
+        .await
+        .expect("verified backup");
+    let restored = DurableOperationStore::open(&backup)
+        .await
+        .expect("reopen backup");
+    let record = restored
+        .operation(&operation.scope_id, &operation.operation_id)
+        .await
+        .expect("lookup")
+        .expect("backed-up operation");
+    assert_eq!(record.semantic_digest, operation.semantic_digest());
+    assert_eq!(record.state, DurableOperationState::Prepared);
+}

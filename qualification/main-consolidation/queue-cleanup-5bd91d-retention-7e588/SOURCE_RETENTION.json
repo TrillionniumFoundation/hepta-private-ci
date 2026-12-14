@@ -1,0 +1,275 @@
+{
+  "schema": "ordinary-queue-cleanup-5bd91d-retention/v1",
+  "reviewed_current": {
+    "commit": "079da280e1527f7b56526f19543dafe765d69e21",
+    "tree": "ae6d1a32796e0e340a45a83d528d410dfa9b15ca"
+  },
+  "original_tip": "5bd91d442f4cc89bc8eec09a37dd00eced82b705",
+  "original_nodes": [
+    {
+      "oid": "924565a5399efa803d5e68c9140a34ab7efe60d5",
+      "parents": [
+        "f0fb978a70a8bff2756248abf9e676774bafe3a2"
+      ],
+      "subject": "fix(ci): preserve Windows native shell executable environment for queue hooks"
+    },
+    {
+      "oid": "20c423bd7938fe622cd195d0f210f148a79ba82a",
+      "parents": [
+        "924565a5399efa803d5e68c9140a34ab7efe60d5"
+      ],
+      "subject": "fix(queue): defer idle dispatch until exact terminal cleanup completes"
+    },
+    {
+      "oid": "5bd91d442f4cc89bc8eec09a37dd00eced82b705",
+      "parents": [
+        "20c423bd7938fe622cd195d0f210f148a79ba82a"
+      ],
+      "subject": "fix(test): return NotFound for undeclared Bazel binaries"
+    }
+  ],
+  "genuine_history": {
+    "original_ancestor_count": 33914,
+    "introduced_node_count": 3,
+    "guard_input_sha256": "100bdc5bcd546f45e150485b1debd6fdaa60b3bf1bc13ff18c26aa16daf9e221",
+    "original_all_ancestor_hits": {
+      "actual": [],
+      "pending": [],
+      "preserved": [],
+      "conservative": []
+    },
+    "new_node_hits": {
+      "actual": [],
+      "pending": [],
+      "preserved": [],
+      "conservative": []
+    },
+    "no_hia_ref_or_guard_change": true
+  },
+  "source_dispositions": [
+    {
+      "path": ".bazelrc",
+      "original_tip": {
+        "mode": "100644",
+        "oid": "e4502d89f0ca4f27d5adf4a575c27a633966436e",
+        "bytes": 13774,
+        "sha256": "95ba599ca6df0de4cbec2751e19221a1e5c71dd9bf49c1f2e21ed3c56abf1487"
+      },
+      "current_base": {
+        "mode": "100644",
+        "oid": "2a65cdb98f29e28a0cdd5e6a456684a2b4a4a2f6",
+        "bytes": 15191,
+        "sha256": "04b3d887e61d1dc87032702de6c394f1329654607943b8e98a9420ec98c13d61"
+      },
+      "disposition": "retain-current"
+    },
+    {
+      "path": "codex-rs/core/src/agent/control/execution.rs",
+      "original_tip": {
+        "mode": "100644",
+        "oid": "3201b5886d2be0d6ad97749254a0e482d6cc532c",
+        "bytes": 4123,
+        "sha256": "7325b38ff82e7edec0632b59b639d722c757396510fa0561484ea6387c04c7d3"
+      },
+      "current_base": {
+        "mode": "100644",
+        "oid": "3201b5886d2be0d6ad97749254a0e482d6cc532c",
+        "bytes": 4123,
+        "sha256": "7325b38ff82e7edec0632b59b639d722c757396510fa0561484ea6387c04c7d3"
+      },
+      "disposition": "exact-current-production"
+    },
+    {
+      "path": "codex-rs/core/src/codex_thread.rs",
+      "original_tip": {
+        "mode": "100644",
+        "oid": "fe6ad06cba5e22a9f7d75cc0226baab08b213396",
+        "bytes": 48338,
+        "sha256": "cbcfec36f1358582a15f7b9852a95c6a711410fb40b929c6896450e3dc0e4f60"
+      },
+      "current_base": {
+        "mode": "100644",
+        "oid": "db4b6b41b5ebe7990d749de7cf16114ac05d9b81",
+        "bytes": 49123,
+        "sha256": "ce1b472b19c7a41ba90997485850d3673b6c37327f443389e423b7a806b52c80"
+      },
+      "disposition": "retain-current-production-and-exact-original-methods"
+    },
+    {
+      "path": "codex-rs/core/src/session/tests.rs",
+      "original_tip": {
+        "mode": "100644",
+        "oid": "721dbe6db96f776bd487c44effbd09d58655b4d7",
+        "bytes": 499247,
+        "sha256": "e9cda55575e470e2bec54f5baee780121a1cf73cf8d540cbcee67bca12ac956b"
+      },
+      "current_base": {
+        "mode": "100644",
+        "oid": "fd65f987732e2fe347ccb4083e864c3f24b1239b",
+        "bytes": 504852,
+        "sha256": "27a202bd391251189b309ea6075069db1369964c8e54ef542e44a44bb73cc3df"
+      },
+      "disposition": "retain-current-controls"
+    },
+    {
+      "path": "codex-rs/core/src/tasks/mod.rs",
+      "original_tip": {
+        "mode": "100644",
+        "oid": "d61d0750755b95cae2925d8d97544e0cad054b4a",
+        "bytes": 177216,
+        "sha256": "9ff506d3733e74885981073caa5ae67e70520abce89b51868135a599f9c463bd"
+      },
+      "current_base": {
+        "mode": "100644",
+        "oid": "78c637642c2ba9a8e5d515a55f24e6e9207ea261",
+        "bytes": 181376,
+        "sha256": "cb99c33d07b636a5bbae582adbc471f8c5679a3df4c4ff32f3d018f2d57dd606"
+      },
+      "disposition": "retain-current-production"
+    },
+    {
+      "path": "codex-rs/ext/queue/src/service.rs",
+      "original_tip": {
+        "mode": "100644",
+        "oid": "cec6b2e96ad9df9d2bd9189203f6884a0d7716d9",
+        "bytes": 83811,
+        "sha256": "225923b4a1cc2a156e012a2afc8ff563878a3da58547353f7234636b84c12223"
+      },
+      "current_base": {
+        "mode": "100644",
+        "oid": "55a7636525b629027396f1e53e66e9f6095ba428",
+        "bytes": 81745,
+        "sha256": "f2c89ffe27e4b9fa1adb8874ea2a84e6f4c257c163df036272edf319a56ae0bc"
+      },
+      "disposition": "retain-current-production"
+    },
+    {
+      "path": "codex-rs/ext/queue/tests/queue_service.rs",
+      "original_tip": {
+        "mode": "100644",
+        "oid": "0de9e3f1ff43fd28328f73fde44931b423b77ef0",
+        "bytes": 106580,
+        "sha256": "fffaff3950202536df440252606a734f5968eb1c12942a4ceb164770cc907ed5"
+      },
+      "current_base": {
+        "mode": "100644",
+        "oid": "e08ec5a6698713f8e73d4d4ca5a76a8300758d2e",
+        "bytes": 111876,
+        "sha256": "56252b309e25728cdd86647d7855666e5e7452d7e4b963b63b72c39b72cf1a92"
+      },
+      "disposition": "retain-current-controls-with-explicit-legacy-limits"
+    },
+    {
+      "path": "codex-rs/utils/cargo-bin/src/lib.rs",
+      "original_tip": {
+        "mode": "100644",
+        "oid": "fac44e12582512d4cc133a404f5a1b703280d96d",
+        "bytes": 8466,
+        "sha256": "49287adb1ca36cde0900e9e8f90d490508569cec977d6872741b9c16642ecc23"
+      },
+      "current_base": {
+        "mode": "100644",
+        "oid": "10b2bf6ea20dea2b1f588cf52b437c3c8773bbb1",
+        "bytes": 8366,
+        "sha256": "a3005a8ae234eef239764512569f39f40dba1508d248ac6c4c449b0ba4751395"
+      },
+      "disposition": "retain-current-production"
+    },
+    {
+      "path": "codex-rs/utils/cargo-bin/tests/manifest_only.rs",
+      "original_tip": {
+        "mode": "100644",
+        "oid": "75234e0855055c00cf2455165f6ef640a1a670c0",
+        "bytes": 1997,
+        "sha256": "f6b39cd748bd679bda0adb6e72be10ce91d8c5de7df2342533f85018ac37b5ef"
+      },
+      "current_base": null,
+      "disposition": "history-original-current-matrix-adaptation"
+    }
+  ],
+  "active_delta": {
+    "path": "codex-rs/utils/cargo-bin/tests/cargo_bin.rs",
+    "before_oid": "492c812b2ba3fe701f28dff760532dd8b42680c0",
+    "after_oid": "6277aaf1b0dd62198c7d012ae3e27adc4d7dcfed",
+    "after_sha256": "a6dc4e673c5e3ddfff6bea5e9ebb0a82ccf513176d3420301dd541bba8d6dc84",
+    "old_cases": 11,
+    "new_cases": 12,
+    "unchanged_assertion_blocks": 6,
+    "meaning": "Adds unrelated declared binary to the current isolated manifest-only NotFound scenario; every existing case/assertion is retained. No production, manifest, lock or gate changes."
+  },
+  "semantic_groups": [
+    "Typed NotIdle and exact persisted admission remain in current Core; cleanup completion is observation, not admission authority.",
+    "Current cleanup owns both completion latches and identity/epoch; deferred Queue work additionally binds exact loaded thread and interruption generation.",
+    "Current queue keeps process lock, lease re-CAS, exact client/payload and uncertain-owner handling through durable admission.",
+    "Current Cargo-bin returns NotFound before Cargo fallback for missing requested manifest-only keys; the distinct unrelated-key case is explicitly adapted into the current matrix.",
+    "Current Windows Cmd fixture, computed PATH and child PATHEXT handling remain. Original global PATHEXT inheritance/default-PowerShell and old marker/direct-Python fixture are genuine history only, not equivalent current platform controls."
+  ],
+  "original_control_mapping": [
+    [
+      "admission_fence_waiters_observe_cleanup_without_retiring_its_owner",
+      "Complete function and six assertions byte-identical current."
+    ],
+    [
+      "registered_queue_waits_for_terminal_cleanup_without_admitting_other_callers",
+      "Seven original assertion token streams preserved in order; current eight, retaining current cleanup settlement."
+    ],
+    [
+      "python_hook_uses_resolved_interpreter_without_child_path",
+      "Original named body absent current; exact history retained. Current configured-Cmd fixture is not equivalent default-PowerShell coverage."
+    ],
+    [
+      "rejecting_queue_hook_runs_with_real_platform_python",
+      "Current configured-shell test retains rejection output assertions through a different explicit route."
+    ],
+    [
+      "undeclared_bazel_binary_returns_not_found",
+      "Current bazel-absent checks exact requested name and expected env keys."
+    ],
+    [
+      "unrelated_bazel_binary_does_not_enable_cargo_fallback",
+      "New current bazel-unrelated-declaration checks the original unrelated CARGO_BIN_EXE_codex while requesting a different fixture name."
+    ]
+  ],
+  "normal_merge": {
+    "exit": 1,
+    "conflict_paths": 6,
+    "changed_paths": 8,
+    "stdout_sha256": "cb5301ed2cc7e0b9fc3523aa704406dd4012bcb70e4b13f72f480a5d4d90a874",
+    "stderr_sha256": "274179984f42fad5ae490747c9bc4657a4088dad60195e9c8b0003e25bb3d4c2",
+    "resolution": "All eight normal differences explicitly retain current blob/absence, then the one current-test adaptation and this inert record are added."
+  },
+  "full_review_evidence": [
+    {
+      "name": "complete-static-source-review.json",
+      "bytes": 51219,
+      "sha256": "88e55c0458867beac544d0dab710626a02a9b5eb2fedf3fb640f400b8dc7ba72"
+    },
+    {
+      "name": "complete-native-source-inventory.json",
+      "bytes": 89469,
+      "sha256": "a012a90ba31ac259707706cea16711337c3a037b6e3062e2f3eef1c1968df999"
+    },
+    {
+      "name": "complete-inverse-and-control-preservation.json",
+      "bytes": 32854,
+      "sha256": "82dcf60fbc3bd6cde2970417db0bcc812f477afb0091554fff41b3440ee5a5ef"
+    },
+    {
+      "name": "normal-preflight-and-original-closure.json",
+      "bytes": 56235,
+      "sha256": "7a04718357607452cec2e454fdfe7ec219e88568eb81c4c6675dcade70666074"
+    }
+  ],
+  "reconstruction": [
+    "Read each original node with git cat-file commit <oid>; follow its unmodified parent edge.",
+    "Reconstruct a path with git show <original-node>:<repo-path>; original source objects remain in that genuine ancestry.",
+    "The full audit has immutable SHA256 bindings above. This compact record is an index, not a substitute for complete source review or an executable gate."
+  ],
+  "limits": [
+    "Static source/native preparation only; original or added test, formatter, Cargo, Bazel, shell hook, service and model executions were not performed.",
+    "Commit-message test claims do not transfer to this integration.",
+    "Original Windows fixture/environment differences are explicit and non-equivalent; no claim of platform acceptance, race immunity or hard time bounds.",
+    "The prior metadata collector's wrong defs.bzl path failure and ordinary merge exit 1/nested-alternates diagnostic remain preserved.",
+    "No canonical commit/ref or shared worktree was changed. Frozen branch identities do not confer live deletion qualification."
+  ]
+}

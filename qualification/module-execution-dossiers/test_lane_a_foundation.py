@@ -22,7 +22,6 @@ class LaneAFoundationTruthTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.matrix = verify.read_json(verify.MATRIX_PATH)
         cls.capability_map = verify.read_json(verify.CAPABILITY_MAP_PATH)
-        cls.operations_capability_map = verify.read_json(verify.OPS_CAPABILITY_MAP_PATH)
 
     def test_exact_repository_truth_is_valid(self) -> None:
         verify.validate_matrix(self.matrix)
@@ -44,21 +43,13 @@ class LaneAFoundationTruthTests(unittest.TestCase):
         mapped = [
             (entry["module"], entry["summary"])
             for entry in self.capability_map["entries"]
-            if entry["module"] != "kernel.operations"
         ]
-        mapped.extend(
-            ("kernel.operations", entry["summary"])
-            for entry in self.operations_capability_map["entries"]
-        )
-        mapped.append(
-            ("kernel.operations", verify.REFERENCE_OPERATIONS_SUMMARY)
-        )
         self.assertEqual(len(declared), len(set(declared)))
         self.assertEqual(len(mapped), len(set(mapped)))
         self.assertCountEqual(mapped, declared)
         self.assertEqual(
-            self.operations_capability_map["entryCount"],
-            len(self.operations_capability_map["entries"]),
+            self.capability_map["entryCount"],
+            len(self.capability_map["entries"]),
         )
 
     def test_operations_cannot_claim_unimplemented_durability(self) -> None:
@@ -135,8 +126,7 @@ class LaneAFoundationTruthTests(unittest.TestCase):
         self.assertEqual(receipt["moduleCoverage"], 7)
         self.assertEqual(
             receipt["capabilityCoverage"],
-            self.capability_map["entryCount"]
-            + self.operations_capability_map["entryCount"],
+            self.capability_map["entryCount"],
         )
         self.assertEqual(
             receipt["currentImplementationTruth"], "source_and_test_anchored"
@@ -185,7 +175,7 @@ class LaneAFoundationTruthTests(unittest.TestCase):
         self.assertIn('begin_with("BEGIN IMMEDIATE")', store)
         self.assertIn("recover_expired_leases_tx", store)
         self.assertIn("authority.claim(signed, &binding)?", store)
-        self.assertIn(".with_verified_use(token, &self.binding", store)
+        self.assertIn(".with_verified_effect(token, &self.binding", store)
         self.assertIn(
             "crash_after_dispatch_admission_recovers_as_indeterminate_not_retryable",
             tests,
@@ -211,10 +201,27 @@ class LaneAFoundationTruthTests(unittest.TestCase):
         self.assertEqual(registry["lane"], "LANE-A-FOUNDATION")
         self.assertEqual(registry["authority"], "none")
         self.assertEqual(
-            [row["module"] for row in registry["protocols"]],
-            verify.EXPECTED_MODULES,
+            [(row["module"], row["protocolId"]) for row in registry["protocols"]],
+            [
+                ("platform.types", "hepta.platform.types.primitives.v1"),
+                ("platform.wire", "hepta.platform.wire.versioned-envelope.v2"),
+                ("kernel.authority", "hepta.kernel.authority.final-use.v1"),
+                (
+                    "kernel.operations",
+                    "hepta.kernel.operations.durable-ledger-outbox.v1",
+                ),
+                ("kernel.operations", "hepta.kernel.operations.durable-owner.v1"),
+                ("kernel.evidence", "hepta.kernel.evidence.sqlite-lineage.v1"),
+                ("auth.authbus", "hepta.authbus.signed-message.v1"),
+                ("secrets.heptabao", "hepta.secrets.heptabao.kv-v2-read.v1"),
+            ],
         )
-        self.assertEqual(len(registry["protocols"]), 7)
+        self.assertEqual(len(registry["protocols"]), 8)
+        self.assertEqual(
+            {row["module"] for row in registry["protocols"]},
+            set(verify.EXPECTED_MODULES),
+        )
+        self.assertEqual(len({row["module"] for row in registry["protocols"]}), 7)
         for row in registry["protocols"]:
             self.assertTrue(row["protocolId"].startswith("hepta."))
             self.assertTrue(row["source"])
@@ -228,6 +235,52 @@ class LaneAFoundationTruthTests(unittest.TestCase):
             operations["legacyProtocolId"],
             "hepta.kernel.operations.reference-model.v1",
         )
+
+        self.assertEqual(
+            operations["kind"],
+            "sqlite_durable_operation_ledger_and_transactional_outbox",
+        )
+        self.assertEqual(
+            operations["source"],
+            [
+                "codex-rs/hepta-operations/src/durable_model.rs",
+                "codex-rs/hepta-operations/src/durable_store.rs",
+                "codex-rs/hepta-operations/src/dispatcher.rs",
+                "codex-rs/hepta-operations/src/destination_dedupe.rs",
+                "codex-rs/hepta-operations/migrations/0001_durable_operations.sql",
+            ],
+        )
+        for invariant in (
+            "operation intent and source outbox are co-committed in one BEGIN IMMEDIATE transaction",
+            "a real non-serializable kernel.authority final-use token is consumed immediately around effect entry",
+            "source implementation does not grant product activation operator acceptance promotion or release",
+        ):
+            self.assertIn(invariant, operations["invariants"])
+        product_operations = registry["protocols"][4]
+        self.assertEqual(
+            product_operations["protocolId"],
+            "hepta.kernel.operations.durable-owner.v1",
+        )
+        self.assertEqual(
+            product_operations["kind"],
+            "sqlite_durable_operation_outbox_and_reconciliation",
+        )
+        self.assertEqual(
+            product_operations["source"],
+            [
+                "codex-rs/hepta-operations/src/model.rs",
+                "codex-rs/hepta-memory/migrations/0011_kernel_operations.sql",
+                "codex-rs/hepta-memory/migrations/0012_kernel_operation_dispatch_claims.sql",
+                "codex-rs/hepta-memory/src/production_writer.rs",
+                "codex-rs/hepta-memory/src/production_cognitive_source_target.rs",
+            ],
+        )
+        for invariant in (
+            "OperationIntentV1 semantic digest binds operation subject destination payload scope policy generation and optional predecessor",
+            "dispatch request carries full semantic digest and predecessor expectation to the destination",
+            "transport acknowledgement is not terminality and lost acknowledgement reconciles through an independent destination observer",
+        ):
+            self.assertIn(invariant, product_operations["invariants"])
 
     def test_native_observation_manifest_binds_current_candidate_blobs(self) -> None:
         bindings = json.loads(
