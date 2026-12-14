@@ -62,7 +62,10 @@ fn definition(generation: u64) -> CellDefinitionV2 {
 
 #[test]
 fn normal_publication_replay_and_reopen_preserve_snapshot() {
-    let directory = tempfile::tempdir().expect("private temporary directory");
+    let directory = tempfile::Builder::new()
+        .permissions(fs::Permissions::from_mode(/*mode*/ 0o700))
+        .tempdir()
+        .expect("private temporary directory");
     assert_eq!(
         fs::metadata(directory.path())
             .expect("directory metadata")

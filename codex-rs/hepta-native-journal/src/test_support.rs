@@ -12,6 +12,15 @@ impl PrivateTempDir {
     }
 }
 pub(crate) fn tempdir() -> std::io::Result<PrivateTempDir> {
+    #[cfg(unix)]
+    let directory = {
+        use std::os::unix::fs::PermissionsExt as _;
+
+        ::tempfile::Builder::new()
+            .permissions(std::fs::Permissions::from_mode(/*mode*/ 0o700))
+            .tempdir()?
+    };
+    #[cfg(not(unix))]
     let directory = ::tempfile::tempdir()?;
     #[cfg(windows)]
     let path = {
