@@ -1226,6 +1226,24 @@ mod tests {
 
     #[test]
     fn automation_effect_wire_round_trip_is_strict_and_bounded() {
+        #[derive(Serialize)]
+        struct LegacyEffectMethod<'a> {
+            #[serde(rename = "type")]
+            kind: &'static str,
+            intent: &'a AuthorizedEffectIntent,
+            wire_payload_hex: &'a str,
+            signed_grant: &'a SignedFinalUseGrant,
+            command_id: &'a str,
+        }
+
+        #[derive(Serialize)]
+        struct LegacyEffectRequest<'a> {
+            schema_version: u32,
+            request_id: u64,
+            spawn_generation: u64,
+            method: LegacyEffectMethod<'a>,
+        }
+
         let payload = b"{\"effect\":\"test\"}";
         let payload_digest = Sha256Digest::for_bytes(payload);
         let intent = AuthorizedEffectIntent {
@@ -1262,6 +1280,19 @@ mod tests {
             .collect::<String>();
         let signed_grant_wire =
             serde_json::to_value(&signed_grant).expect("serialize unboxed effect grant");
+        let legacy_bytes = serde_json::to_vec(&LegacyEffectRequest {
+            schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+            request_id: 11,
+            spawn_generation: 3,
+            method: LegacyEffectMethod {
+                kind: "automation_execute_effect",
+                intent: &intent,
+                wire_payload_hex: &wire_payload_hex,
+                signed_grant: &signed_grant,
+                command_id: "effect-command",
+            },
+        })
+        .expect("serialize the original by-value wire layout");
         let request = AgentdRequest::automation_execute_effect(
             11,
             3,
@@ -1271,6 +1302,8 @@ mod tests {
             "effect-command".to_string(),
         );
         let bytes = serde_json::to_vec(&request).expect("serialize effect request");
+        assert_eq!(bytes, legacy_bytes);
+        assert!(std::mem::size_of::<AgentdMethod>() < 512);
         let method_wire = serde_json::to_value(&request.method).expect("serialize effect method");
         assert_eq!(method_wire["type"], "automation_execute_effect");
         assert_eq!(method_wire["signed_grant"], signed_grant_wire);
@@ -1279,6 +1312,13 @@ mod tests {
             serde_json::from_slice::<AgentdRequest>(&bytes).expect("parse effect request"),
             request
         );
+
+        let mut unknown = serde_json::to_value(&request).expect("effect JSON");
+        unknown["method"]["unexpected"] = serde_json::json!(true);
+        assert!(serde_json::from_value::<AgentdRequest>(unknown).is_err());
+        let mut null_grant = serde_json::to_value(&request).expect("effect JSON");
+        null_grant["method"]["signed_grant"] = serde_json::Value::Null;
+        assert!(serde_json::from_value::<AgentdRequest>(null_grant).is_err());
 
         let response =
             AgentdPayload::AutomationEffectReconcile(AutomationEffectReconcileSnapshot {
