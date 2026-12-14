@@ -1,0 +1,58 @@
+{
+  "schema": "hepta-cell-generation-identity-source-audit-v1",
+  "commit": "b49ecb2b7b88c95a855572b815bc514ac8413ca2",
+  "scope": "Static source implications, no runtime or mixed-generation experiment.",
+  "sources": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell.rs",
+      "blob": "2ed26e46ec0628a227982d1a57d6879074138361",
+      "sha256": "6054b63cc1e7387ce171881eab753db0b9c893f4075b982443d1d78bd00454ea",
+      "bytes": 11657,
+      "verified_fragments": [
+        "generation: r.generation",
+        "let r = &definition.runtime;"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_types.rs",
+      "blob": "79eb64c6dbbcb8cf09f6178352fc73c626eae2f4",
+      "sha256": "e9d8f982810b4f76bcc000644acaa596af2dfd369ffb2ff371ec17f41f1b097b",
+      "bytes": 21476,
+      "verified_fragments": [
+        "self.generation != native.generation",
+        "self.calibration.validate(self.generation)"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature.rs",
+      "blob": "03fab127ea8daedd4f5b1d332a47c2e78aa5f8b6",
+      "sha256": "8190ce5400a47dff96df33dd9cfc00d43f3ae2e51f8ba4d4055c4d5374797d44",
+      "bytes": 15317,
+      "verified_fragments": [
+        "bytes.extend_from_slice(&request.generation.get().to_be_bytes());",
+        "receipt.request_digest != neuron_feature_request_view_digest_v1(request)?"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "blob": "b4112130bad55a3b2c2e1f5b0f411f96bb40c6c7",
+      "sha256": "84d0d57fe54f697c9c3bd51e7b43d50716daf1ced38d02ac5abc3faa77e9750a",
+      "bytes": 37474,
+      "verified_fragments": [
+        "generation != grant.generation",
+        "Generation::new(observed.worker_generation)",
+        "generation,"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_types.rs",
+      "blob": "712fe850d16abeea3dc859827e0082bf3343c780",
+      "sha256": "04e0d7e973103f79275d1b552f60394b697c45402a9c3452d029a934090961c6",
+      "bytes": 12226,
+      "verified_fragments": [
+        "pub writer_epoch: u64",
+        "pub revision: u64"
+      ]
+    }
+  ]
+}

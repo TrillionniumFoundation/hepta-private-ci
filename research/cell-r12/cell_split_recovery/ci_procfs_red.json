@@ -1,0 +1,31 @@
+{
+  "schema": "hepta-cell-r12-procfs-red-observation-v1",
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-v",
+    "-s",
+    "scripts",
+    "-p",
+    "test_hepta_ci_exec_procfs.py"
+  ],
+  "cwd": "/workspace/scratch/b1390e117dcd/split-ci-fix",
+  "source_sha256": {
+    "scripts/test_hepta_ci_exec_deadline.py": "17f6044dfa570bd45072e1927f90a91cd12e1f80d85518d70028e05b618de3f4",
+    "scripts/test_hepta_ci_exec_procfs.py": "4d5f295eb74154855fc1212eeb196a15f3bf12e17f6691b1b85b2685cababc32"
+  },
+  "tool_chunk_id": "33879b",
+  "exit_code": 1,
+  "wall_time_seconds": 0.07007621,
+  "tests_run": 3,
+  "errors": 2,
+  "scope": "Original procfs checking loop extracted unchanged into a shared assertion; deterministic observation fixtures reproduce ESRCH. Real original CI failure is separately preserved. Full stdout of this local red call was not materialized.",
+  "failures": [
+    "ProcessLookupError: [Errno 3] reaped during read",
+    "ProcessLookupError: [Errno 3] reaped"
+  ],
+  "footer": "Ran 3 tests in 0.010s; FAILED (errors=2)"
+}

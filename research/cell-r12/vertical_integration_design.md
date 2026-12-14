@@ -109,6 +109,8 @@ Cell commit 不是结果标签。反馈继续走 `AppServerModelDriver::run_inte
 
 候选通过独立评估、no-change、保留能力和总成本门槛后，由 artifacts/selector/FinalUse/生命周期 owner 采用新bundle，并启动下一generation/journal。它与temporal state commit是不同操作。若首版只完成结果→候选工件，应保留“采用尚未完成”blocker。
 
+现有 V1 typed worker 回执还隐含 runtime generation 与 worker generation 相等：[固定 b49 身份审计](generation_identity_audit.md)已沿请求构造、摘要、worker 与回执投影核对。独立 Cell 采用不同模型世代时，可保留不同 worker 实例，但不能假定一个当前 worker 同时支持这些世代。后续新版本须显式分离模型制品、Cell 写者、worker 隔离及 authority 身份，并保存 V1 历史解释；本纵切面继续遵守现有相等约束。
+
 e76 已有 `CellSplitExecutionOwnerV1` 七步 orchestration/receipt ledger，但明确未在Agentd startup安装真实ports。它可以约束将来的 artifact→migration→shadow→selection→FinalUse→fence→CNS切换；不能把这个协调器或纯 `split_state_v1` 投影当成默认生产迁移已接入。
 
 来源：[原生结果捕获](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e76b324a27d8fdb4a3aeddbf2794123c860c48d5/codex-rs/hepta-infer-worker-host/src/native_terminal_learning.rs)、[Outcome提交](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e76b324a27d8fdb4a3aeddbf2794123c860c48d5/codex-rs/hepta-agentd/src/native_terminal_capture.rs)、[Cell update](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e76b324a27d8fdb4a3aeddbf2794123c860c48d5/codex-rs/hepta-neuron/src/cell_update.rs)、[主线Split owner](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e76b324a27d8fdb4a3aeddbf2794123c860c48d5/codex-rs/hepta-agentd/src/cell_split_owner.rs)。

@@ -17,8 +17,9 @@
 - [CellSplit 恢复修复](cell_split_recovery/README.zh-CN.md)：六个阶段的 23 次拒绝调用，37 个不同 runtime 测试通过；专用 main 修复分支已推送。
 - [十项神经科学原始研究](literature.md)：证据、工程推论和限制分别列出。
 - [复用已有 HIA 回路证书](circuit_certificate_design.md)：精确向上量化、共同权重、完整图和生命周期前提，区分数值有界、收缩与任务记忆。
-- [HCSN 精确证书与不变域](hcsn_certificate_followup.md)：原两种路径范数的所有正权重均被严格排除；同一固定被动模型有 16 步 TV 收缩证书，并从真实初态证明一个排除纯 age 顶点的凸不变域。附完整整数证据与独立复核。
-- [持久推理回读的独立接线审查](typed_feature_readback_review.md)：复用真实控制 owner，核对完整结果、原授权、崩溃窗口与实际调用者；该接线尚未实现。
+- [HCSN 精确证书与不变域](hcsn_certificate_followup.md)：原两种路径范数的所有正权重均被严格排除；同一固定被动模型有 16 步 TV 收缩证书，并从真实初态证明一个凸不变域。[后续完整 self Jacobian 检查](hcsn_invariant_domain_followup.md)进一步在真实初态及独立 u=0 上完成 96 份整数反证，说明收紧到该不变域仍不能挽救原两类范数。各批都有完整证据及独立复核。
+- [持久推理回读的独立接线审查](typed_feature_readback_review.md)：复用真实控制 owner，核对完整结果、原授权、崩溃窗口与实际调用者；第一阶段完整请求/回执 journal 已推[独立开发提交](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/785796309f8a899138348b1d3f472ddf89e0101b)，完整工作器接线与新增故障回归仍在开发。
+- [模型与 worker 世代身份](generation_identity_audit.md)：既有 V1 回执隐含两者相等；同一 worker 的多模型共驻不自动支持不同模型世代，后续独立 Cell 演化需版本化解耦。
 - [上游因果审计](upstream_causality.md)：原始数据、特征、训练窗口和结果可见性。
 - [七笔历史云请求对账](historical_cloud_reconciliation/README.zh-CN.md)：7 条本地原请求映射核对；远端终态、释放、费用仍分别 0/7 可确认。
 
@@ -251,7 +252,7 @@ P_t=256p_t+(P_{t-1}-p_{t-9})/2,
 
 新增真实临时 journal 回归覆盖 Committed、RolledBack、Empty、Prepared、Migrating、Quarantined 六阶段，共 23 次拒绝调用及冷重开。精确 main e76 的旧实现实际失败，修复后通过。Rust 1.96.0 下常规 runtime library 33 项通过；另以原有目录 fsync EIO 拦截器显式运行 4 项 ignored 故障测试，4 项全部通过，按不同测试名共 37 项。首次编译的 `/tmp` 配额失败被单独保留，没有冒充红测试。最后执行 `just fmt`，生产源字节不变，测试仅排版变化，遵照 AGENTS 未再运行测试。
 
-该修复单独发布于以 main b49 为父的 [`a8a8bb48`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/a8a8bb48dc720a55f4417d852a89b0d94545e88e)，仅两份 Rust 文件，已建立 [draft PR #8565](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8565)；R12 也集成了同一修复。b49 相对已测试 e76 的变化仅为 Matrixd 测试诊断。完整红绿、源码身份、故障注入和独立审阅见 [恢复证据](cell_split_recovery/README.zh-CN.md)。它关闭了此拒绝调用缺陷，没有宣称 main 已合并/部署，也不替代跨机迁移收益或默认 Cell 纵切面验收。创建后观察到三个 GitHub 工作流排队；22:54:53 的后续查询为一项排队、两项运行，均未有结论。23:42 的[再次观察](cell_split_recovery/ci_followup_2342.json)为 v8-canary 成功、blocking-ci 运行、architecture convergence 排队；所有观察分别保存，尚不登记整套 CI 通过。
+该修复单独发布于以 main b49 为父的 [`a8a8bb48`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/a8a8bb48dc720a55f4417d852a89b0d94545e88e)，首个提交仅两份 Rust 文件，已建立 [draft PR #8565](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8565)；R12 也集成了同一修复。b49 相对已测试 e76 的变化仅为 Matrixd 测试诊断。完整红绿、源码身份、故障注入和独立审阅见 [恢复证据](cell_split_recovery/README.zh-CN.md)。它关闭了此拒绝调用缺陷，没有宣称 main 已合并/部署，也不替代跨机迁移收益或默认 Cell 纵切面验收。23:57 的 CI 观察为 v8-canary 成功、blocking-ci 运行；architecture 的 source-head 成功、base-merge 因 procfs 观察竞态失败。随后已推[精确 ESRCH 修复](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/1c261dc8d3ba2443b46115b8028230f1875a9a64)，另含两份 Python 测试文件，完整选定命令执行 suite 48 项通过。原 CI 失败与后续红绿、格式结果分别保存于[CI 跟进报告](cell_split_recovery/ci_procfs_followup.md)，新提交的全套 CI 尚未登记通过。
 
 ## 七、架构需要重构到什么程度
 
@@ -278,6 +279,8 @@ flowchart TD
 4. **分区生命周期需要明确。** `CellOwnerJournalV1` 的初始 partition/definition/source-frontier 表是冻结的。第一条纵切面可每个已准入 run 固定一个分区；动态新 cell/generation 需要显式的生命周期转移，不能随意塞进既有 journal。
 5. **V2 绑定不等于 V2 多群体持久化。** `NeuronRuntimeBindingV2` 仍可绑定原 SparseConfig/SparseJournal。`PopulationSparseConfigV2` 是另一套纯数值机制；即使有纯快照投影，也没有自动获得多群体持久 journal。先保持 V1 执行/恢复，再独立定义版本化 codec、迁移和回滚。
 6. **学习、路由、结构、基座分别版本化。** 将参数 theta、路由/终止策略 rho、结构 G、共享表示 B 当作四种不同演化对象。固定其余三项后测一项，再做交互实验。否则额外容量和搜索被误记为“分化收益”。
+
+另一个已有 V1 约束是：Cell 请求的 generation 来自模型 runtime，而 worker 投影回执时使用 worker_generation；完整请求摘要校验使两者必须相等。同一 InferenceWorker 实例因此不能为不同模型世代提供可验证的这类 V1 receipt。多 worker 实例仍可并存；它不是系统禁止混合世代。为支持七类 Cell 独立采用和同机多世代共驻，后续协议须区分制品 generation、Cell writer epoch、worker fencing epoch 和原 authority epoch，保持旧 digest 语义。详见[身份审计及验收](generation_identity_audit.md)。
 
 详细接入位置和分阶段验收见 [vertical_integration_design.md](vertical_integration_design.md)。这项设计没有声称生产入口已经改通。把旧研究树整体覆盖新 main 还会丢失较新的主线修改，应逐项移植并在目标提交重建。
 
@@ -307,7 +310,9 @@ flowchart TD
 2. **同一固定被动矩阵有正证书。** 从 A(0) 的非负整数下界做四次矩阵平方，全部 378 对列的重叠均至少 1/2000，故零和子空间上的 `||A(0)^16||_TV<=1999/2000`。按已有块范数构造，以 `rho=39999/40000` 得到一步严格收缩范数。该结论只适用于独立钳定的固定被动 A(0)，不能外推到实际 self-feedback、任意时变输入或跨 Cell 图。
 3. **真实初态属于更小的凸不变域。** 原固定参数在全部 `|u|<=30` 下的 active 留存下界严格大于 3/5。因此 `K={s in Delta28: m_active>=9/25, age1<=2/5}` 包含初始 reset 分布并前向不变；它排除了上述纯 age 反例。K 有 104 个顶点，self Jacobian 对 s 仿射，给出了后续减少状态放宽的合法入口。本文没有把顶点化推导记作已经通过的 self-family 收缩检验。
 
-这些结果直接改变下一步研究选择：保留真实状态域，先检查受限域下的完整反馈 Jacobian，再考虑共同多步范数与跨 Cell 增益。不要继续把原 uniform fallback 或数值 LP 失败当作网络不可能，也不能把被动 16 步正证书当作整个 HCSN 已认证。回路 row4 需要真实增益**上界**；这里用于排除某类范数的 L 是**下界**，不能送入 row4 冒充稳定性证据。
+[随后实际完成的受限域检查](hcsn_invariant_domain_followup.md)保留完整反馈项 `J(0,s0)=A(0)+(A'(0)s0)c^T`，在真实初态 s0 和独立放宽的 u=0 上，对 48 self blocks × 两条路径全部得到 `Lv>=1.01v` 的严格整数反证。96/96 通过，最弱比值分别约 1.043556239 和 1.189432178；无需扫描其余 104 个 K 顶点，也无需继续这两类正权重的 LP。s0 虽在 K 边界，但若同一 w/q 的完整 Z 矩阵条件在 K 全部相对内点成立，由 J 的连续性也必须延伸到 s0，故仅删除边界点不能恢复这种统一条件。真实输入是否能与初态同时产生 u=0 仍未证明，实际可达轨迹不稳定也未证明。
+
+这些结果直接改变下一步研究选择：保留真实状态域，改变范数类，处理真正的多步 Jacobian 乘积，或进一步约束输入与状态的联合可达域。不要继续把原 uniform fallback 或数值 LP 失败当作网络不可能，也不能把被动 16 步正证书当作整个 HCSN 已认证。回路 row4 需要真实增益**上界**；这里用于排除某类范数的 L 是**下界**，不能送入 row4 冒充稳定性证据。
 
 ## 八、怎样严格判断真正 RSI 与范式优势
 
