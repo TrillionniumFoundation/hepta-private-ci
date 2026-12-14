@@ -53,3 +53,35 @@ pub(crate) fn memory_revision(
         citations: vec![citation],
     }
 }
+
+tokio::task_local! {
+    // Test-only time is local to the scoped future, not the process or thread.
+    static LEASE_TEST_UNIX_SECONDS: std::cell::Cell<u64>;
+}
+
+pub(crate) fn lease_test_unix_seconds() -> Option<u64> {
+    LEASE_TEST_UNIX_SECONDS.try_with(std::cell::Cell::get).ok()
+}
+
+pub(crate) async fn with_lease_test_unix_seconds<T>(
+    seconds: u64,
+    future: impl std::future::Future<Output = T>,
+) -> T {
+    LEASE_TEST_UNIX_SECONDS
+        .scope(std::cell::Cell::new(seconds), future)
+        .await
+}
+
+pub(crate) fn advance_lease_test_unix_seconds_to(seconds: u64) {
+    LEASE_TEST_UNIX_SECONDS.with(|current| {
+        assert!(
+            seconds >= current.get(),
+            "test lease clock must not move backwards"
+        );
+        current.set(seconds);
+    });
+}
+
+#[cfg(test)]
+#[path = "cognitive_test_support_tests.rs"]
+mod tests;
