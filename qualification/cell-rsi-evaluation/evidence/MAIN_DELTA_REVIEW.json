@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.audit-main-delta-review.v1",
+  "audited_baseline": "e76b324a27d8fdb4a3aeddbf2794123c860c48d5",
+  "later_observed_main": "b49ecb2b7b88c95a855572b815bc514ac8413ca2",
+  "comparison_status": "ahead",
+  "ahead_by": 2,
+  "behind_by": 0,
+  "commits": [
+    {
+      "sha": "00aa56da5cd5a0c8fe64315a98d349a352a39e7b",
+      "message": "Keep existing Matrix qualification process log truncation UTF-8 safe"
+    },
+    {
+      "sha": "b49ecb2b7b88c95a855572b815bc514ac8413ca2",
+      "message": "Merge pull request #8562 from TrillionniumFoundation/fix/rust-consolidation-matrix-test-utf8-log-bound-20261214-5757"
+    }
+  ],
+  "files": [
+    {
+      "path": "codex-rs/hepta-matrixd/tests/fixtures/real_synapse_process_diagnostics.rs",
+      "status": "added",
+      "changes": 19,
+      "patch": "@@ -0,0 +1,19 @@\n+const MAX_PROCESS_LOG_BYTES: usize = 8_192;\n+const TRUNCATION_MARKER: &str = \"...[truncated]\";\n+\n+pub(super) fn bounded_process_log(bytes: &[u8]) -> String {\n+    let mut text = String::from_utf8_lossy(bytes).into_owned();\n+    if text.len() > MAX_PROCESS_LOG_BYTES {\n+        let mut boundary = MAX_PROCESS_LOG_BYTES - TRUNCATION_MARKER.len();\n+        while !text.is_char_boundary(boundary) {\n+            boundary -= 1;\n+        }\n+        text.truncate(boundary);\n+        text.push_str(TRUNCATION_MARKER);\n+    }\n+    text\n+}\n+\n+#[cfg(test)]\n+#[path = \"real_synapse_process_diagnostics_tests.rs\"]\n+mod tests;"
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/tests/fixtures/real_synapse_process_diagnostics_tests.rs",
+      "status": "added",
+      "changes": 41,
+      "patch": "@@ -0,0 +1,41 @@\n+use super::MAX_PROCESS_LOG_BYTES;\n+use super::TRUNCATION_MARKER;\n+use super::bounded_process_log;\n+\n+#[test]\n+fn ascii_logs_preserve_the_exact_limit_and_bound_truncated_output() {\n+    for length in [0, 1, MAX_PROCESS_LOG_BYTES - 1, MAX_PROCESS_LOG_BYTES] {\n+        let input = vec![b'a'; length];\n+        assert_eq!(bounded_process_log(&input), \"a\".repeat(length));\n+    }\n+\n+    let input = vec![b'a'; MAX_PROCESS_LOG_BYTES + 1];\n+    let prefix = \"a\".repeat(MAX_PROCESS_LOG_BYTES - TRUNCATION_MARKER.len());\n+    let result = bounded_process_log(&input);\n+    assert_eq!(result, format!(\"{prefix}{TRUNCATION_MARKER}\"));\n+    assert_eq!(result.len(), MAX_PROCESS_LOG_BYTES);\n+}\n+\n+#[test]\n+fn multibyte_logs_retreat_to_a_complete_character_before_the_marker() {\n+    let prefix = \"a\".repeat(MAX_PROCESS_LOG_BYTES - TRUNCATION_MARKER.len() - 1);\n+    for character in [\"é\", \"界\", \"🦀\"] {\n+        let input = format!(\"{prefix}{character}{}\", \"b\".repeat(MAX_PROCESS_LOG_BYTES));\n+        let result = bounded_process_log(input.as_bytes());\n+        assert_eq!(result, format!(\"{prefix}{TRUNCATION_MARKER}\"));\n+        assert!(result.len() <= MAX_PROCESS_LOG_BYTES);\n+    }\n+}\n+\n+#[test]\n+fn invalid_utf8_is_lossy_and_truncates_on_a_character_boundary() {\n+    assert_eq!(bounded_process_log(&[b'a', 0xff, b'b']), \"a�b\");\n+\n+    let prefix = \"a\".repeat(MAX_PROCESS_LOG_BYTES - TRUNCATION_MARKER.len() - 1);\n+    let mut input = prefix.as_bytes().to_vec();\n+    input.push(0xff);\n+    input.extend(vec![b'b'; MAX_PROCESS_LOG_BYTES]);\n+    let result = bounded_process_log(&input);\n+    assert_eq!(result, format!(\"{prefix}{TRUNCATION_MARKER}\"));\n+    assert!(result.len() <= MAX_PROCESS_LOG_BYTES);\n+}"
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/tests/real_synapse_e2e.rs",
+      "status": "modified",
+      "changes": 9,
+      "patch": "@@ -1,5 +1,8 @@\n #![cfg(all(unix, feature = \"real-synapse-e2e\"))]\n \n+#[path = \"fixtures/real_synapse_process_diagnostics.rs\"]\n+mod process_diagnostics;\n+\n use std::collections::BTreeMap;\n use std::collections::BTreeSet;\n use std::fs::OpenOptions;\n@@ -5203,11 +5206,7 @@ impl FleetHarness {\n                 eprintln!(\"R4_DIAGNOSTIC agent={agent_id} event={event:?}\");\n             }\n             for log in snapshot.logs.iter().rev().take(32).rev() {\n-                let mut text = String::from_utf8_lossy(&log.bytes).into_owned();\n-                if text.len() > 8_192 {\n-                    text.truncate(8_192);\n-                    text.push_str(\"...[truncated]\");\n-                }\n+                let text = process_diagnostics::bounded_process_log(&log.bytes);\n                 eprintln!(\n                     \"R4_DIAGNOSTIC agent={agent_id} stream={:?} log={text}\",\n                     log.stream"
+    }
+  ],
+  "conclusion": "The later two commits only change Matrix real-Synapse test log truncation and its test fixture. No cell, learning, HIA, module registry or seven-cell research path changes. Audit numerical results retain their original source identities; no whole-workspace retest claimed."
+}

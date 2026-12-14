@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.colab-residual-cleanup-observation.v1",
+  "provision_key": "cell-rsi-audit-cpu-20261213-v1",
+  "original_colab_job": "6f48e473-bcff-4820-9bf1-9c7e162efbd5",
+  "read_only_observation_job": "1a2725b4c46-10ced-15c43",
+  "command": "hepta-colab-account qiqian manage reconcile --key cell-rsi-audit-cpu-20261213-v1",
+  "result": {
+    "error_code": "AUTH_KEYRING_LOCKED",
+    "status": "authorization_required"
+  },
+  "last_bound_receipt": {
+    "phase": "bound",
+    "owned_runtime": true,
+    "owned_kernel": true,
+    "runtime_create_attempts": 1,
+    "kernel_create_attempts": 1
+  },
+  "prior_local_ledger": {
+    "submit_attempts": 0,
+    "dispatched": false,
+    "local_only_cancel": true
+  },
+  "release_confirmed": false,
+  "current_provider_liveness_known": false,
+  "automatic_runtime_release_policy_verified": false,
+  "task_wall_limit_is_not_vm_release_guarantee": true,
+  "remaining_action_after_official_authorization_restored": "hepta-colab-account qiqian manage close-unstarted --key cell-rsi-audit-cpu-20261213-v1",
+  "no_repeat_create_run_or_close_during_this_observation": true
+}

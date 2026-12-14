@@ -1,0 +1,219 @@
+{
+  "schema": "hepta.cell-cloud-audit-ledger.v1",
+  "provider": "kaggle",
+  "host": "rog",
+  "account_alias": "qiqian",
+  "provision_key": "cell-rsi-audit-cpu-20261213-v1",
+  "readiness_job": "1a27233fc4c-10ced-159ae",
+  "create_job": "1a272376488-10ced-159f8",
+  "bind_job": "1a272382e51-10ced-15a0c",
+  "source_transfer_job": "1a272383fdc-10ced-15a0d",
+  "creation_observed": "runtime_ready",
+  "actual_spec": {
+    "accelerator": "NONE",
+    "shape": "STANDARD",
+    "variant": "DEFAULT"
+  },
+  "experiment_started": true,
+  "phase": "kaggle-results-verified",
+  "profile_hash": "3da8d6288871e083436a0f7a3e18b46fcad3bdd9e22b25fa9f5591da06943c9a",
+  "source_transfer_verified": true,
+  "submit_job": "1a27239d0a9-10ced-15a30",
+  "code_sha256": "7bb0344753300ca5eb29f505663bb58a0c96225f3f54d2abfc235f241594f8bb",
+  "payload_sha256": "553fdf23942d218e48cee234e5f888dca9caf2758ca8510cf09602a35b50e486",
+  "transport_observations": [
+    "read original deadline expired",
+    "read SSH connection closed",
+    "host health authenticated reachable",
+    "original job stdout recovered"
+  ],
+  "original_run_job": "1a2723d08fb-10ced-15a69",
+  "original_run_retirement": {
+    "state": "retired_unobserved",
+    "future_original_launch_fenced": true,
+    "historical_execution_outcome": "unknown",
+    "business_effects_reverted": false,
+    "original_request_must_not_be_replayed": true,
+    "retirement_publication_confirmed": true,
+    "fence_sha256": "b3fa7d27dd63316a7fc90ff4cad7eac42a0eb874929eb8007cb815f4537c24ee"
+  },
+  "recovery_run_job": "1a2723f08bb-10ced-15a7f",
+  "worker_result": {
+    "job": "1a2723f08bb-10ced-15a7f",
+    "state": "failed",
+    "exit_code": 2,
+    "adapter_code": "AUTH_KEYRING_LOCKED",
+    "adapter_error": "AuthRequired"
+  },
+  "colab_local_status": {
+    "job": "6f48e473-bcff-4820-9bf1-9c7e162efbd5",
+    "state": "queued",
+    "submit_attempts": 0,
+    "dispatched": false,
+    "cloud_receipt_present": false
+  },
+  "kaggle_fallback_readiness": {
+    "job": "1a272408f54-10ced-15a91",
+    "ready": true,
+    "authorization_verified": true,
+    "cloud_mutation_performed": false,
+    "allocation_guaranteed": false,
+    "submission_must_recheck": true
+  },
+  "colab_local_cancel": {
+    "job": "1a27242b831-10ced-15ab8",
+    "state": "cancelled",
+    "submit_attempts": 0,
+    "local_only_cancel": true,
+    "cloud_execution_stopped": false
+  },
+  "colab_cleanup": {
+    "job": "1a2724336f8-10ced-15ac3",
+    "status": "authorization_required",
+    "error_code": "AUTH_KEYRING_LOCKED",
+    "release_confirmed": false
+  },
+  "kaggle_request_id": "cell-rsi-audit-new-seeds-20261213-v1",
+  "kaggle_wrapper_sha256": "a6635d201f62517581cf9847db2645066f24222d8854c9eaf05d34eb053c12d2",
+  "kaggle_submit_job": "1a272439e9c-10ced-15acf",
+  "kaggle_submission": {
+    "submission_state": "ACCEPTED",
+    "remote_submission_state": "ACKNOWLEDGED",
+    "remote_effect_unknown": false,
+    "remote_state": "UNKNOWN",
+    "notebook_ref": "alexqipku/hepta-cell-rsi-audit-new-df1a87597ec8cdb783b3f7f7",
+    "notebook_version": 1,
+    "kernel_id": 151978331,
+    "kernel_session_id": null,
+    "input_digest": "2ab264b526aac399dd5750b79663bcf4b25abd7b690fe843fcef4a3e11a4cac1",
+    "created_at_utc": "2026-12-14T01:56:07.186968+00:00",
+    "updated_at_utc": "2026-12-14T01:56:10.553934+00:00",
+    "intent": {
+      "timeout_seconds": 900,
+      "accelerator": "cpu",
+      "internet": true,
+      "is_private": true
+    }
+  },
+  "kaggle_latest_observation": {
+    "remote_state": "COMPLETE",
+    "identity_verified": true,
+    "observed_remote": true,
+    "notebook_version": 1,
+    "updated_at": "2026-12-14T02:07:26.445993+00:00"
+  },
+  "experiment_completed": true,
+  "kaggle_raw_artifact_directory": "/home/qian-qi/.local/state/hepta-kaggle-accounts/qiqian/batch/requests/cell-rsi-audit-new-seeds-20261213-v1/artifacts/v1",
+  "kaggle_artifact_download": {
+    "job": "1a2724718bd-10ced-15b1c",
+    "remote_manifest_verified": true,
+    "verification_policy": "manifest-and-http-v1",
+    "provider_sizes_all_match": false,
+    "total_bytes": 38657477,
+    "archive_sha256": "a5f3a0c8008a6b790b6e54656c0e5a2709b512b9a36450bf7398d4c6eb76ec9e",
+    "warnings": [
+      {
+        "actual_bytes": 572,
+        "code": "PROVIDER_SIZE_CONFLICT",
+        "http_content_length": 572,
+        "path": "artifact-manifest.json",
+        "provider_list_size": 920,
+        "verification_authority": "http_length_and_local_hash"
+      },
+      {
+        "actual_bytes": 567,
+        "code": "PROVIDER_SIZE_CONFLICT",
+        "http_content_length": 567,
+        "path": "RUNNER_PROTOCOL.json",
+        "provider_list_size": 914,
+        "verification_authority": "execution_manifest_size_and_sha256"
+      },
+      {
+        "actual_bytes": 1542,
+        "code": "PROVIDER_SIZE_CONFLICT",
+        "http_content_length": 1542,
+        "path": "SUMMARY.json",
+        "provider_list_size": 890,
+        "verification_authority": "execution_manifest_size_and_sha256"
+      },
+      {
+        "actual_bytes": 38654796,
+        "code": "PROVIDER_SIZE_CONFLICT",
+        "http_content_length": 38654796,
+        "path": "results.tar.gz",
+        "provider_list_size": 897,
+        "verification_authority": "execution_manifest_size_and_sha256"
+      }
+    ]
+  },
+  "independent_archive_verification": {
+    "job": "1a2724903d0-10ced-15b36",
+    "all_hashes_match": true,
+    "manifest_files": 4659,
+    "manifest_total_bytes": 59632173
+  },
+  "kaggle_computation": {
+    "adoption_authorized": false,
+    "archive_bytes": 38654796,
+    "archive_sha256": "a5f3a0c8008a6b790b6e54656c0e5a2709b512b9a36450bf7398d4c6eb76ec9e",
+    "differentiation": {
+      "decision": "NoUpdate",
+      "fits": 12,
+      "independent_real_tasks": 0,
+      "learned_routing_tested": false,
+      "negative_transfer_tested": false,
+      "optimizer_steps": 288,
+      "scientific_acceptance": "HOLD",
+      "status": "REFERENCE_EQUIVALENT"
+    },
+    "elapsed_seconds": 116.45188600099993,
+    "finite_plan_sha256": "4307887d75f8be97eeae241626f65583d81372c5add84fba45667bc066671a42",
+    "improvement": {
+      "mean_confirmation_mse_delta": 0.0,
+      "mean_saved_dense_mac": 29947.666666666668,
+      "models": 96,
+      "promoted_program": {
+        "development_rows": 32,
+        "private_rows": 16,
+        "private_scale": 1.0,
+        "residual_threshold": 0.2,
+        "shared_rows": 16
+      },
+      "status": "COMPLETED_FINITE_META_OPTIMIZATION",
+      "wall_seconds": 105.638901906
+    },
+    "improvement_evidence": {
+      "generic_recursive_self_improvement_demonstrated": false,
+      "illustrative_mac_break_even_tasks": 2744,
+      "independent_confirmation_seed_groups": 8,
+      "native_runtime_adoption": false,
+      "ordinary_same_final_program": true,
+      "ordinary_same_proposals_same_costs_same_losses": true,
+      "ordinary_training_selected_same_program": true,
+      "search_dense_mac": 82173168
+    },
+    "schema": "hepta.cell-cloud-replication-result.v1",
+    "source_commit": "962e8614fc5e94861a31db8925b08f995adb5cf6",
+    "source_unchanged": true,
+    "status": "COMPLETED"
+  },
+  "archive_copied_into_workspace": false,
+  "small_evidence_files_copied_into_workspace": true,
+  "derived_analysis": {
+    "path": "kaggle_verified/DERIVED_ANALYSIS.json",
+    "sha256": "99871ad2f898255cf30eab8f6029132d68b4dcf924e43cfd70c08abb265cfb54",
+    "bytes": 16522,
+    "remote_generation_job": "1a2724d647b-10ced-15b70",
+    "numeric_experiment_rerun": false
+  },
+  "kaggle_final_status_job": "1a2724dcdf1-10ced-15b79",
+  "preferred_provider": "colab",
+  "executed_provider": "kaggle",
+  "colab_user_code_started": false,
+  "kaggle_user_code_completed": true,
+  "colab_job": "6f48e473-bcff-4820-9bf1-9c7e162efbd5",
+  "colab_submit_observation": {
+    "state": "queued",
+    "submit_attempts": 0
+  }
+}
