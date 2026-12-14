@@ -1,13 +1,13 @@
 //! Real control journal tests; fixture values do not authenticate teacher data.
 use super::*;
-use std::io::Read;
-use std::io::Seek;
-use std::io::SeekFrom;
 use crate::durable_control::MAX_JOURNAL_BYTES;
 use crate::durable_control::material::MAX_TURN_MATERIAL_INPUT_BYTES_V1;
 use crate::durable_control::material::NativeTurnObservedMaterialV1;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
+use std::io::Read;
+use std::io::Seek;
+use std::io::SeekFrom;
 
 // Observe the same exclusively locked journal without releasing its owner.
 fn owned_journal_bytes(file: &mut std::fs::File) -> std::io::Result<Vec<u8>> {
@@ -19,7 +19,9 @@ fn owned_journal_bytes(file: &mut std::fs::File) -> std::io::Result<Vec<u8>> {
             .take(MAX_JOURNAL_BYTES + 1)
             .read_to_end(&mut bytes)?;
         if bytes.len() as u64 > MAX_JOURNAL_BYTES {
-            return Err(std::io::Error::other("journal exceeds its existing byte limit"));
+            return Err(std::io::Error::other(
+                "journal exceeds its existing byte limit",
+            ));
         }
         Ok(bytes)
     })();
