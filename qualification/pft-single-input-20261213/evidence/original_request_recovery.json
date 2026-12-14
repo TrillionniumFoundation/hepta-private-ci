@@ -1,5 +1,5 @@
 {
-  "schema": "hepta-pft-original-request-recovery-v2",
+  "schema": "hepta-pft-original-request-recovery-v3",
   "prepared_at_utc": "2026-12-14T06:57:21.632963+00:00",
   "new_h_calls_paused": false,
   "r2": {
@@ -70,7 +70,7 @@
     "source_bytes": 8139,
     "plan_job": "1a27311ebf2-10ced-169bf",
     "execute_job": "1a27313e292-10ced-169e8",
-    "last_completed_inspect_job": "1a2731638d3-10ced-16a19",
+    "last_completed_inspect_job": "1a273e3dbc7-10ced-17c10",
     "state": "RECONCILIATION_REQUIRED",
     "allocation_confirmed": true,
     "binding_confirmed": true,
@@ -106,6 +106,33 @@
       "original_endpoint_present": false
     },
     "latest_observation": {
+      "official_inspect": {
+        "job": "1a273e3dbc7-10ced-17c10",
+        "observed_at_utc": "2026-12-14T09:30:50.313172+00:00",
+        "returncode": 2,
+        "error_code": "FIXED_RUNTIME_NOT_FOUND",
+        "resubmitted": false
+      },
+      "isolated_guard": {
+        "job": "1a273e0d6db-10ced-17bc2",
+        "observed_at_utc": "2026-12-14T09:27:26.870314+00:00",
+        "currently_configured_accounts_checked": 3,
+        "valid_current_ledgers_without_original_key": 3,
+        "original_account_mapping_claimed": false,
+        "historical_nonexecution_proven": false
+      },
+      "official_readiness": {
+        "observed_at_utc": "2026-12-14T09:30:58.940604+00:00",
+        "kaggle_accounts_ready": 3,
+        "colab_accounts_ready": 3,
+        "colab_active_runtime_count_each": 0,
+        "allocation_confirmed": false
+      },
+      "release_acknowledged": false,
+      "scientific_outputs_collected": false
+    },
+    "latest_observation_job": "1a273e3dbc7-10ced-17c10",
+    "prior_observation_0737": {
       "schema": "hepta-pft-r3-original-identity-observation-v1",
       "request_id": "pft-token-field-20261213-91d79-v1",
       "provider_request_id": "hc-fc7b80ece6b40335c0f084bccab66ba240bc85f4",
@@ -157,14 +184,14 @@
         "No fresh local-absence or inventory-absence claim is made by this failed observation; earlier successful observations retain only their own timestamps."
       ]
     },
-    "latest_observation_job": "1a2737ab7f8-10ced-17308"
+    "prior_observation_job_0737": "1a2737ab7f8-10ced-17308"
   },
   "qualification": [
     "No unknown cloud effect was replayed, relabeled as absent, or replaced by a new request.",
     "Diagnostic and current-absence proposals are isolated and do not restore either original request.",
     "The original exact-Python diagnostic job has been collected. The original binding observer remains launch_unknown; a separately timestamped read-only observation of the same scientific request returned dispatch/authentication errors."
   ],
-  "updated_at_utc": "2026-12-14T07:40:46.654650+00:00",
+  "updated_at_utc": "2026-12-14T09:41:35.025451+00:00",
   "original_observation_jobs": [
     {
       "job_id": "1a27338c53e-10ced-16d59",
