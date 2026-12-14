@@ -1,0 +1,36 @@
+hia-asm.v1 hepta.hia.program.v8 portfolio_selector
+exports(select_action)
+fn select_action(budget:u64,reserved_emit:u64,cost0:u64,cost1:u64,cost2:u64,cost3:u64,qstop:i64,q0:i64,q1:i64,q2:i64,q3:i64) -> (i64) effects() entry(entry)
+block entry(budget:u64,reserved_emit:u64,cost0:u64,cost1:u64,cost2:u64,cost3:u64,qstop:i64,q0:i64,q1:i64,q2:i64,q3:i64)
+  stop:i64 = const() {"value":-1}
+  action0:i64 = const() {"value":0}
+  action1:i64 = const() {"value":1}
+  action2:i64 = const() {"value":2}
+  action3:i64 = const() {"value":3}
+  budget_valid:bool = compare.ge(budget,reserved_emit)
+  remainder:u64 = int.sub.wrap(budget,reserved_emit)
+  fits0:bool = compare.le(cost0,remainder)
+  feasible0:bool = bool.and(budget_valid,fits0)
+  improves0:bool = compare.gt(q0,qstop)
+  take0:bool = bool.and(feasible0,improves0)
+  bestq0:i64 = select(take0,q0,qstop)
+  best0:i64 = select(take0,action0,stop)
+  fits1:bool = compare.le(cost1,remainder)
+  feasible1:bool = bool.and(budget_valid,fits1)
+  improves1:bool = compare.gt(q1,bestq0)
+  take1:bool = bool.and(feasible1,improves1)
+  bestq1:i64 = select(take1,q1,bestq0)
+  best1:i64 = select(take1,action1,best0)
+  fits2:bool = compare.le(cost2,remainder)
+  feasible2:bool = bool.and(budget_valid,fits2)
+  improves2:bool = compare.gt(q2,bestq1)
+  take2:bool = bool.and(feasible2,improves2)
+  bestq2:i64 = select(take2,q2,bestq1)
+  best2:i64 = select(take2,action2,best1)
+  fits3:bool = compare.le(cost3,remainder)
+  feasible3:bool = bool.and(budget_valid,fits3)
+  improves3:bool = compare.gt(q3,bestq2)
+  take3:bool = bool.and(feasible3,improves3)
+  selected:i64 = select(take3,action3,best2)
+  ret(selected)
+end
