@@ -117,9 +117,11 @@ async fn admission_diagnostic_error_classes_never_format_error_messages() {
 
 #[tokio::test]
 async fn admission_diagnostic_records_real_sqlite_code_without_sql_or_payload() {
-    let mut connection = sqlx::SqliteConnection::connect("sqlite::memory:")
+    let pool = codex_state::SqliteConfig::open_durable_evidence_url("sqlite::memory:")
         .await
         .expect("open SQLite");
+    let mut connection = pool.acquire().await.expect("acquire SQLite").detach();
+    pool.close().await;
     sqlx::query("CREATE TABLE private_payload_marker (value TEXT UNIQUE)")
         .execute(&mut connection)
         .await
