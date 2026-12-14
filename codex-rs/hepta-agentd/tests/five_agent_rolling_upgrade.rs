@@ -652,10 +652,29 @@ fn actual_agentd_wrapper(root: &Path, name: &str, agentd: &Path) -> Result<PathB
         "fixture binary path cannot contain a shell quote"
     );
     let wrapper = root.join(name);
-    std::fs::write(
-        &wrapper,
-        format!("#!/bin/sh\nexec '{}' \"$@\"\n", agentd.display()),
-    )?;
+    let script = match std::env::var_os("HEPTA_AGENTD_STARTUP_DIAGNOSTIC_ROOT") {
+        Some(value) => {
+            let diagnostics = PathBuf::from(value);
+            ensure!(
+                diagnostics.is_absolute()
+                    && diagnostics.canonicalize()? == diagnostics
+                    && diagnostics.metadata()?.permissions().mode() & 0o777 == 0o700
+                    && diagnostics.is_dir(),
+                "startup diagnostics require the pre-created private canonical directory"
+            );
+            ensure!(
+                !diagnostics.to_string_lossy().contains('\'') && !name.contains('\''),
+                "fixture diagnostic path cannot contain a shell quote"
+            );
+            format!(
+                "#!/bin/sh\nset -C\nexport HEPTA_SQLITE_STARTUP_PHASES=1\nexec '{}' \"$@\" >'{}/rolling-{name}-'$$'.stdout'\n",
+                agentd.display(),
+                diagnostics.display()
+            )
+        }
+        None => format!("#!/bin/sh\nexec '{}' \"$@\"\n", agentd.display()),
+    };
+    std::fs::write(&wrapper, script)?;
     std::fs::set_permissions(&wrapper, std::fs::Permissions::from_mode(0o555))?;
     Ok(wrapper)
 }
