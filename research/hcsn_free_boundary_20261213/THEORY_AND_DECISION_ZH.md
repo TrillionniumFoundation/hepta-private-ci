@@ -201,6 +201,8 @@ CfC 已经研究连续时间网络的闭式近似，见 [Closed-form Continuous-
 
 仓库已有结果目前更支持“有用候选部件”而不是“总体替代”：最大列出的约 118 万参数字节任务，HX+attention 优于所测小 attention，但更简单的 leak+attention 又在质量和时间上优于 HX；全模态和能耗优势仍开放。未来判定应预先固定未反复使用的数据、强基线、训练与验证预算、随机种子和同质量首达时间；不能在结果出来后换计权或选赢家。
 
+相关工作的进一步核查见 [新颖性与必要基线](NOVELTY_AND_BASELINES_ZH.md)：Lipton 2020 已用共同边界方法处理结构违约与 integrate-and-fire；Podlaski–Machens 2024 已研究稳定／不稳定潜在边界；2026 AFNO 预印本明确使用 Black–Scholes call 激活作为神经算子 decoder。因此候选贡献应限定为 rollover 内生边界、双通道动力学和可训练通信的具体组合，本次未找到同一完整组合不等于优先权证明。比较还应加入 CfC、Gated DeltaNet、Mamba-3，以及 EventProp / Eventax 等精确事件梯度方法；单步解析不自动提供序列并行性。
+
 ## 8. HIA 的职责与实现顺序
 
 HIA 可用于明确状态/参数契约、定点边界通信、可验证的算子变换、候选与机器码身份，以及面向具体硬件的数值 kernel。当前 live 声明的后端与语言 catalog 是整数/布尔 Linux x86-64 profile，没有已声明的浮点、normal CDF、tensor/matmul、AD 或 CUDA primitive；详见运行时报告。可以用整数实现软件浮点、定点近似与手写导数，但那是实际需要完成的数值库工作。
