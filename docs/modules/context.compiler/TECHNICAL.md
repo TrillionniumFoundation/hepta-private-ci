@@ -8,7 +8,7 @@
 - Working branch: `integration/context-compiler-six-heads-20261210`
 - Source manifest: `docs/modules/context.compiler/MODULE_MANIFEST.json`
 - Canonical manifest SHA-256: `62e32451fe28f69fd9b214a42fff42d53b19b1d5d13ddfbedee2d543cde4ee0d`
-- Source fingerprint SHA-256: `1107cd4a17721a915f7f0ea0d1b01cc65dbc45cbaa3837314a55ed8951184024`
+- Source fingerprint SHA-256: `9cf8d106604e740a4a01fd71b29b490cec299fb8d4b54246e728d54bb1f327d0`
 - Work package: `CTX-1-CONTEXT-COMPILER` / `integration_in_progress`
 - Generator: `scripts/generate_context_compiler_module_docs.py`
 
