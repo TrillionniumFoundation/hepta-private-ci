@@ -885,6 +885,10 @@ async fn guardian_session_is_reused_for_consecutive_tool_reviews_without_prewarm
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+#[expect(
+    clippy::print_stderr,
+    reason = "observe fixed counters and already-ready errors only after the original test timeout"
+)]
 async fn interrupted_guardian_tool_review_aborts_without_executing_the_command() -> Result<()> {
     skip_if_no_network!(Ok(()));
     skip_if_sandbox!(Ok(()));
@@ -931,7 +935,7 @@ async fn interrupted_guardian_tool_review_aborts_without_executing_the_command()
         "sandbox_permissions": SandboxPermissions::RequireEscalated,
         "justification": "Exercise interrupted Guardian approval.",
     });
-    mount_sse_once(
+    let parent_response = mount_sse_once(
         &server,
         sse(vec![
             ev_response_created("resp-parent-interrupted-tool"),
@@ -993,13 +997,43 @@ async fn interrupted_guardian_tool_review_aborts_without_executing_the_command()
         .await?;
 
     phase("guardian.request.await");
-    tokio::time::timeout(Duration::from_secs(5), async {
+    let guardian_request = tokio::time::timeout(Duration::from_secs(5), async {
         while pending_guardian.requests().is_empty() {
             tokio::task::yield_now().await;
         }
     })
-    .await
-    .context("timed out waiting for Guardian review request")?;
+    .await;
+    if guardian_request.is_err() {
+        // Observe only events already ready after the original timeout has failed.
+        // The successful path and the original interruption sequence are unchanged.
+        let mut ready_events = Vec::new();
+        for _ in 0..16 {
+            match futures::FutureExt::now_or_never(test.codex.next_event()) {
+                Some(Ok(event)) => {
+                    let observation = match event.msg {
+                        EventMsg::Error(error) => format!("error: {}", error.message),
+                        EventMsg::TurnStarted(_) => "turn_started".to_string(),
+                        EventMsg::TurnComplete(_) => "turn_complete".to_string(),
+                        EventMsg::TurnAborted(_) => "turn_aborted".to_string(),
+                        other => format!("other_kind: {:?}", std::mem::discriminant(&other)),
+                    };
+                    ready_events.push(observation);
+                }
+                Some(Err(error)) => {
+                    ready_events.push(format!("event_read_error: {error}"));
+                    break;
+                }
+                None => break,
+            }
+        }
+        let parent_recorder_count = parent_response.requests().len();
+        let guardian_recorder_count = pending_guardian.requests().len();
+        let marker_exists = output_file.exists();
+        eprintln!(
+            "[remote15 guardian timeout] parent_recorder_count={parent_recorder_count} guardian_recorder_count={guardian_recorder_count} marker_exists={marker_exists} ready_events={ready_events:?}"
+        );
+    }
+    guardian_request.context("timed out waiting for Guardian review request")?;
     phase("guardian.request.observed");
 
     test.codex.submit(Op::Interrupt).await?;
