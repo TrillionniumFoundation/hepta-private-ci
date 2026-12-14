@@ -45,7 +45,9 @@ jobs:
 
   sdks:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    # Allow the observed cold LLVM/V8 and Rust build before the complete SDK checks.
+    # The separate Python SDK job and every SDK build, lint, and test command stay unchanged.
+    timeout-minutes: 180
     environment:
       name: bazel
       deployment: false

@@ -69,10 +69,63 @@ if [[ "${RUNNER_OS:-}" == "Windows" ]]; then
   fi
 fi
 
-./.github/scripts/run-bazel-ci.sh \
-  "${bazel_wrapper_args[@]}" \
-  -- \
-  build \
-  "${bazel_lint_args[@]}" \
-  -- \
-  "${final_build_targets[@]}"
+run_lint_build() {
+  ./.github/scripts/run-bazel-ci.sh \
+    "${bazel_wrapper_args[@]}" \
+    -- \
+    build \
+    "${bazel_lint_args[@]}" \
+    -- \
+    "${final_build_targets[@]}"
+}
+
+# Only this repository's default Windows lint caller owns the native fallback.
+# Explicit caller platforms, remote policies, and unknown configs stay strict.
+allow_native_fallback=0
+if [[ "${RUNNER_OS:-}" == "Windows" &&
+      "${GITHUB_ACTIONS:-}" == "true" &&
+      "${GITHUB_REPOSITORY:-}" == "TrillionniumFoundation/hepta-private-ci" &&
+      -n "${BUILDBUDDY_API_KEY:-}" ]]; then
+  allow_native_fallback=1
+  has_lint_config=0
+  for arg in "${bazel_lint_args[@]}"; do
+    case "$arg" in
+      --config=argument-comment-lint) has_lint_config=1 ;;
+      --keep_going | --skip_incompatible_explicit_targets | --build_metadata=*) ;;
+      *) allow_native_fallback=0 ;;
+    esac
+  done
+  if [[ $has_lint_config -eq 0 ]]; then
+    allow_native_fallback=0
+  fi
+fi
+
+if [[ $allow_native_fallback -eq 0 ]]; then
+  run_lint_build
+  exit $?
+fi
+
+bazel_lint_console_log="$(mktemp)"
+trap 'rm -f "$bazel_lint_console_log"' EXIT
+set +e
+run_lint_build 2>&1 | tee "$bazel_lint_console_log"
+lint_pipeline_status=("${PIPESTATUS[@]}")
+set -e
+if [[ ${lint_pipeline_status[1]} -ne 0 ]]; then
+  exit "${lint_pipeline_status[1]}"
+fi
+bazel_lint_status="${lint_pipeline_status[0]}"
+
+# This is a capability-negotiation failure before compilation, not a
+# general exit-2 retry. Preserve mixed compiler/test failures as failures too.
+if [[ $bazel_lint_status -eq 2 ]] &&
+   grep -Eq 'RemoteExecutionCapabilitiesException: .*UNAVAILABLE: .*https://buildbuddy[.]io/contact' "$bazel_lint_console_log" &&
+   ! grep -Eq '(^|[[:space:]])error(\[[^]]+\])?:|^(FAIL|TIMEOUT):|^ERROR: .* (Compiling|Linking|Testing|Running).*failed' "$bazel_lint_console_log"; then
+  echo "::warning::BuildBuddy capabilities unavailable; running the complete Windows lint build locally once."
+  # Rebuild from the original arrays: the keyed call injected Linux RBE
+  # options which must not leak into the existing MSVC-host/gnullvm-target path.
+  BUILDBUDDY_API_KEY="" run_lint_build
+  exit $?
+fi
+
+exit "$bazel_lint_status"

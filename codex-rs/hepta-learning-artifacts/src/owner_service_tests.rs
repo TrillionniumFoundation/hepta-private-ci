@@ -48,7 +48,7 @@ fn trust(key: &SigningKey, scope_digest: Digest32) -> ArtifactOwnerTrustV1 {
     ArtifactOwnerTrustV1 {
         registry_id: id("learning-artifacts"),
         withdrawal_scope_digest: scope_digest,
-        minimum_registry_generation: Generation::new(1).fixture("generation"),
+        minimum_registry_generation: Generation::new(/*value*/ 1).fixture("generation"),
         genesis_predecessor_head_digest: Digest32::ZERO,
         minimum_authority_epoch: 1,
         writer_signers: vec![signer(key)],
@@ -76,7 +76,7 @@ fn manifest() -> LearningArtifactManifestV2 {
     LearningArtifactManifestV2 {
         artifact_id: id("candidate"),
         kind: ArtifactKind::Model,
-        generation: Generation::new(1).fixture("generation"),
+        generation: Generation::new(/*value*/ 1).fixture("generation"),
         provenance_mode: ProvenanceModeV1::DatasetDerived,
         source_dataset_digests: vec![digest("dataset")],
         lineage_digests: vec![digest("lineage")],
@@ -140,7 +140,7 @@ fn publish_request(service: &LearningArtifactOwnerService) -> LearningArtifactPu
         binding: digest("binding"),
         witness: RegistryHeadWitnessV1 {
             registry_id: id("learning-artifacts"),
-            generation: Generation::new(1).fixture("generation"),
+            generation: Generation::new(/*value*/ 1).fixture("generation"),
             head_digest: staged.snapshot().head_digest,
             predecessor_head_digest: predecessor,
             authority_epoch: 1,
