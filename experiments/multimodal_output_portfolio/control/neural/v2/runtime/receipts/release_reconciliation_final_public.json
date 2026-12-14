@@ -1,0 +1,45 @@
+{
+  "schema": "ndu-resource-reconciliation-public-v1",
+  "observed_at": "2026-12-14T15:06:21.235674+00:00",
+  "standard_inspection_only": true,
+  "manual_profile_or_state_edits": false,
+  "new_compute_submitted": false,
+  "inspect_exit_code": 0,
+  "raw_postinspect_sha256": "a57fc416c3cdaf0fdd38a600f6d854945a8b5ee97e7b041ac865230f33101699",
+  "prior_retry_receipt": "release_reconciliation_retry_public.json",
+  "requests": [
+    {
+      "request_id": "ndu-control-v2-intervention-20261214-v2",
+      "state": "RETIRED_REMOTE_ABSENT",
+      "source_sha256": "01fb70ab2df896bbb4de6fe7d223dd632f5279caef1b8fa7be0894f9a7c95a0d",
+      "cloud_execution_stopped": true,
+      "release_phase": null,
+      "reservation_retirement": {
+        "at": "2026-12-14T15:01:19.069078+00:00",
+        "schema": "hepta-compute-reservation-retirement-v1",
+        "prior_state": "REMOTE_TERMINAL",
+        "remote_mutation_performed": false,
+        "original_request_must_not_be_replayed": true,
+        "evidence": {
+          "assignment_count": 0,
+          "execution_history": "previously_terminal_outputs_retained",
+          "method": "colab_account_assignments_and_consumption",
+          "observed_at": "2026-12-14T15:01:15.071583+00:00"
+        }
+      },
+      "normal_release_confirmed": false,
+      "remote_absence_reconciled": true
+    },
+    {
+      "request_id": "ndu-recursive-specialization-20261214-v1",
+      "state": "REMOTE_TERMINAL",
+      "source_sha256": "c9220af0d46ef93ba19682d6a97f1d0a5c2cae3d4682bc06cde7fefa7f17a224",
+      "cloud_execution_stopped": true,
+      "release_phase": null,
+      "normal_release_confirmed": false,
+      "remote_absence_reconciled": false
+    }
+  ],
+  "all_reservations_reconciled": false,
+  "retirement_not_labeled_successful_release": true
+}

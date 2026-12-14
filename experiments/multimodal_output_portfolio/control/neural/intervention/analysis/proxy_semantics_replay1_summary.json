@@ -1,0 +1,540 @@
+{
+  "schema": "synthetic-proxy-semantic-calibration-v1",
+  "complete": true,
+  "source_sha256": "8dc2ae0fda5d8e41ebfeb4e1a2ab61164376ac6e33d8ef3793ec65dd2afde343",
+  "protocol_sha256": "e85b3c232742edb8099c01a1ea023f0e81d55a35a6bdd60b6c23f936d5d92654",
+  "input_result_sha256": "7943a92e405e43d8d62f0c6489a36e09fda1b1c739cb7406ef544b4d8f894a8a",
+  "seconds": 0.28814085002522916,
+  "utility_checks": {
+    "maximum_recomputation_error": 1.5327029700973327e-07,
+    "maximum_lower_bound_excess": 0.0,
+    "sharp_bound_witness_error": 1.1102230246251565e-16,
+    "one_loss_one_three_zero": 0.6286291716882224,
+    "four_losses_quarter": 0.5938861792164218
+  },
+  "row_count": 48,
+  "baseline": {
+    "iid": {
+      "mean_utility": 0.5850337385790817,
+      "mean_loss": [
+        0.7322754967340432,
+        0.20662734115801784,
+        0.08168543705033655,
+        0.08016461772253718
+      ],
+      "factor_accuracy": [
+        0.013671875,
+        0.017578125,
+        0.013671875,
+        0.009765625
+      ],
+      "mean_correct_modalities": 0.0546875,
+      "all_four_correct": 0.0,
+      "all_four_agree": 0.0,
+      "mean_loss_gradient_share": [
+        0.2096212210023038,
+        0.25349861156447545,
+        0.2683330433986593,
+        0.2685471240345612
+      ],
+      "utility_correct_modality_pearson": 0.17022571010016815,
+      "requests": 512,
+      "predicted_factors": [
+        7,
+        52,
+        20,
+        36
+      ],
+      "present_factor_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ]
+    },
+    "ood": {
+      "mean_utility": 0.5428426283071872,
+      "mean_loss": [
+        0.863468459336981,
+        0.23209527566923718,
+        0.10753412973578298,
+        0.09641658982559712
+      ],
+      "factor_accuracy": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_correct_modalities": 0.0,
+      "all_four_correct": 0.0,
+      "all_four_agree": 0.0,
+      "mean_loss_gradient_share": [
+        0.19939904334395597,
+        0.2552287810126524,
+        0.2718633245082804,
+        0.273508851135111
+      ],
+      "utility_correct_modality_pearson": null,
+      "requests": 512,
+      "predicted_factors": [
+        7,
+        52,
+        20,
+        36
+      ],
+      "present_factor_ids": [
+        60,
+        61,
+        62,
+        63
+      ]
+    }
+  },
+  "semantic_sufficient_conditions": {
+    "minimum_text_hamming": 2,
+    "margin": 1e-06,
+    "synthetic_positive_modalities": 256,
+    "certified_modalities": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "certificate_disagreements": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "groups": [
+    {
+      "mode": "hepta",
+      "training_arm": "initial_only",
+      "context": "initial_only",
+      "split": "iid",
+      "models": 3,
+      "mean_stop_utility_minus_constant": 0.02627509465586178,
+      "positive_stop_models": 3,
+      "mean_utility_oracle_minus_constant": 0.032853280639484846,
+      "mean_stop_factor_accuracy": [
+        0.060546875,
+        0.107421875,
+        0.016276041666666668,
+        0.009765625
+      ],
+      "mean_gradient_share": [
+        0.21330510405750006,
+        0.2573509509703347,
+        0.26463589898352885,
+        0.2647080459886359
+      ],
+      "mean_utility_oracle_semantic_regret_fraction": 0.038411458333333336
+    },
+    {
+      "mode": "hepta",
+      "training_arm": "initial_only",
+      "context": "initial_only",
+      "split": "ood",
+      "models": 3,
+      "mean_stop_utility_minus_constant": -0.01510786381450486,
+      "positive_stop_models": 0,
+      "mean_utility_oracle_minus_constant": -0.00874297057838494,
+      "mean_stop_factor_accuracy": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_gradient_share": [
+        0.1951258671850006,
+        0.2569413411279485,
+        0.2732440834525873,
+        0.2746887082344625
+      ],
+      "mean_utility_oracle_semantic_regret_fraction": 0.0
+    },
+    {
+      "mode": "hepta",
+      "training_arm": "initial_only",
+      "context": "latest",
+      "split": "iid",
+      "models": 3,
+      "mean_stop_utility_minus_constant": 0.02627509465586178,
+      "positive_stop_models": 3,
+      "mean_utility_oracle_minus_constant": 0.03289276543761698,
+      "mean_stop_factor_accuracy": [
+        0.060546875,
+        0.107421875,
+        0.016276041666666668,
+        0.009765625
+      ],
+      "mean_gradient_share": [
+        0.21330482796081252,
+        0.2573507546237614,
+        0.2646361303465624,
+        0.26470828706886157
+      ],
+      "mean_utility_oracle_semantic_regret_fraction": 0.038411458333333336
+    },
+    {
+      "mode": "hepta",
+      "training_arm": "initial_only",
+      "context": "latest",
+      "split": "ood",
+      "models": 3,
+      "mean_stop_utility_minus_constant": -0.01510786381450486,
+      "positive_stop_models": 0,
+      "mean_utility_oracle_minus_constant": -0.008745935579619104,
+      "mean_stop_factor_accuracy": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_gradient_share": [
+        0.1951259106159153,
+        0.25694298430705065,
+        0.2732426419876754,
+        0.27468846308935885
+      ],
+      "mean_utility_oracle_semantic_regret_fraction": 0.0
+    },
+    {
+      "mode": "hepta",
+      "training_arm": "latest",
+      "context": "initial_only",
+      "split": "iid",
+      "models": 3,
+      "mean_stop_utility_minus_constant": 0.02627509465586178,
+      "positive_stop_models": 3,
+      "mean_utility_oracle_minus_constant": 0.03285681737576706,
+      "mean_stop_factor_accuracy": [
+        0.060546875,
+        0.107421875,
+        0.016276041666666668,
+        0.009765625
+      ],
+      "mean_gradient_share": [
+        0.21330478387024052,
+        0.25735031141189696,
+        0.26463645206965475,
+        0.2647084526482077
+      ],
+      "mean_utility_oracle_semantic_regret_fraction": 0.038411458333333336
+    },
+    {
+      "mode": "hepta",
+      "training_arm": "latest",
+      "context": "initial_only",
+      "split": "ood",
+      "models": 3,
+      "mean_stop_utility_minus_constant": -0.01510786381450486,
+      "positive_stop_models": 0,
+      "mean_utility_oracle_minus_constant": -0.008716452332225982,
+      "mean_stop_factor_accuracy": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_gradient_share": [
+        0.19512531338445208,
+        0.25694467291140105,
+        0.27324175791201966,
+        0.2746882557921283
+      ],
+      "mean_utility_oracle_semantic_regret_fraction": 0.0
+    },
+    {
+      "mode": "hepta",
+      "training_arm": "latest",
+      "context": "latest",
+      "split": "iid",
+      "models": 3,
+      "mean_stop_utility_minus_constant": 0.02627509465586178,
+      "positive_stop_models": 3,
+      "mean_utility_oracle_minus_constant": 0.03289711052308885,
+      "mean_stop_factor_accuracy": [
+        0.060546875,
+        0.107421875,
+        0.016276041666666668,
+        0.009765625
+      ],
+      "mean_gradient_share": [
+        0.21330471844094548,
+        0.2573502261567056,
+        0.26463652472410865,
+        0.26470853067823885
+      ],
+      "mean_utility_oracle_semantic_regret_fraction": 0.037760416666666664
+    },
+    {
+      "mode": "hepta",
+      "training_arm": "latest",
+      "context": "latest",
+      "split": "ood",
+      "models": 3,
+      "mean_stop_utility_minus_constant": -0.01510786381450486,
+      "positive_stop_models": 0,
+      "mean_utility_oracle_minus_constant": -0.008716416883760486,
+      "mean_stop_factor_accuracy": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_gradient_share": [
+        0.19512577634217887,
+        0.2569464642381822,
+        0.27324002111582774,
+        0.27468773830381205
+      ],
+      "mean_utility_oracle_semantic_regret_fraction": 0.0
+    },
+    {
+      "mode": "ordinary",
+      "training_arm": "initial_only",
+      "context": "initial_only",
+      "split": "iid",
+      "models": 3,
+      "mean_stop_utility_minus_constant": 0.025938766677762393,
+      "positive_stop_models": 3,
+      "mean_utility_oracle_minus_constant": 0.03316586722609682,
+      "mean_stop_factor_accuracy": [
+        0.06510416666666667,
+        0.119140625,
+        0.016276041666666668,
+        0.009765625
+      ],
+      "mean_gradient_share": [
+        0.213134912130256,
+        0.25757386395351006,
+        0.26462384986720855,
+        0.26466737404902424
+      ],
+      "mean_utility_oracle_semantic_regret_fraction": 0.043619791666666664
+    },
+    {
+      "mode": "ordinary",
+      "training_arm": "initial_only",
+      "context": "initial_only",
+      "split": "ood",
+      "models": 3,
+      "mean_stop_utility_minus_constant": -0.016320820819210925,
+      "positive_stop_models": 0,
+      "mean_utility_oracle_minus_constant": -0.008881623865428115,
+      "mean_stop_factor_accuracy": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_gradient_share": [
+        0.1947409914016951,
+        0.2575396869860908,
+        0.27325624912045354,
+        0.2744630724917591
+      ],
+      "mean_utility_oracle_semantic_regret_fraction": 0.0
+    },
+    {
+      "mode": "ordinary",
+      "training_arm": "initial_only",
+      "context": "latest",
+      "split": "iid",
+      "models": 3,
+      "mean_stop_utility_minus_constant": 0.025938766677762393,
+      "positive_stop_models": 3,
+      "mean_utility_oracle_minus_constant": 0.033204390744111516,
+      "mean_stop_factor_accuracy": [
+        0.06510416666666667,
+        0.119140625,
+        0.016276041666666668,
+        0.009765625
+      ],
+      "mean_gradient_share": [
+        0.213135004586827,
+        0.25757366630915984,
+        0.26462386396470233,
+        0.2646674651393098
+      ],
+      "mean_utility_oracle_semantic_regret_fraction": 0.044921875
+    },
+    {
+      "mode": "ordinary",
+      "training_arm": "initial_only",
+      "context": "latest",
+      "split": "ood",
+      "models": 3,
+      "mean_stop_utility_minus_constant": -0.016320820819210925,
+      "positive_stop_models": 0,
+      "mean_utility_oracle_minus_constant": -0.008882921352994982,
+      "mean_stop_factor_accuracy": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_gradient_share": [
+        0.1947372420253036,
+        0.25754160773757834,
+        0.27325600756380747,
+        0.2744651426733094
+      ],
+      "mean_utility_oracle_semantic_regret_fraction": 0.0
+    },
+    {
+      "mode": "ordinary",
+      "training_arm": "latest",
+      "context": "initial_only",
+      "split": "iid",
+      "models": 3,
+      "mean_stop_utility_minus_constant": 0.025938766677762393,
+      "positive_stop_models": 3,
+      "mean_utility_oracle_minus_constant": 0.03316467963459375,
+      "mean_stop_factor_accuracy": [
+        0.06510416666666667,
+        0.119140625,
+        0.016276041666666668,
+        0.009765625
+      ],
+      "mean_gradient_share": [
+        0.21313434015715682,
+        0.2575738705244119,
+        0.26462426224319197,
+        0.2646675270752397
+      ],
+      "mean_utility_oracle_semantic_regret_fraction": 0.041666666666666664
+    },
+    {
+      "mode": "ordinary",
+      "training_arm": "latest",
+      "context": "initial_only",
+      "split": "ood",
+      "models": 3,
+      "mean_stop_utility_minus_constant": -0.016320820819210925,
+      "positive_stop_models": 0,
+      "mean_utility_oracle_minus_constant": -0.008877988641783638,
+      "mean_stop_factor_accuracy": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_gradient_share": [
+        0.1947442576112588,
+        0.25754427338482794,
+        0.273253162048751,
+        0.27445830695516227
+      ],
+      "mean_utility_oracle_semantic_regret_fraction": 0.0
+    },
+    {
+      "mode": "ordinary",
+      "training_arm": "latest",
+      "context": "latest",
+      "split": "iid",
+      "models": 3,
+      "mean_stop_utility_minus_constant": 0.025938766677762393,
+      "positive_stop_models": 3,
+      "mean_utility_oracle_minus_constant": 0.03320274406878682,
+      "mean_stop_factor_accuracy": [
+        0.06510416666666667,
+        0.119140625,
+        0.016276041666666668,
+        0.009765625
+      ],
+      "mean_gradient_share": [
+        0.2131346997137077,
+        0.2575737929650155,
+        0.2646240913206476,
+        0.26466741600062943
+      ],
+      "mean_utility_oracle_semantic_regret_fraction": 0.042317708333333336
+    },
+    {
+      "mode": "ordinary",
+      "training_arm": "latest",
+      "context": "latest",
+      "split": "ood",
+      "models": 3,
+      "mean_stop_utility_minus_constant": -0.016320820819210925,
+      "positive_stop_models": 0,
+      "mean_utility_oracle_minus_constant": -0.008876900643588398,
+      "mean_stop_factor_accuracy": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_gradient_share": [
+        0.1947407315722526,
+        0.25754649671649266,
+        0.2732526371997819,
+        0.2744601345114729
+      ],
+      "mean_utility_oracle_semantic_regret_fraction": 0.0
+    }
+  ],
+  "analysis_path": "operator-task-workspace/receipts/proxy_semantics_replay1.json",
+  "analysis_bytes": 950664,
+  "analysis_sha256": "3efa54eea88eef79988313a63f8510eab3286e1c19db1ebf5edad789eb00d449"
+}

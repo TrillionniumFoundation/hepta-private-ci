@@ -1,0 +1,63 @@
+{
+  "schema": "ndu-release-reconciliation-public-v1",
+  "started_at": "2026-12-14T15:01:08.242219+00:00",
+  "standard_cli_only": true,
+  "manual_profile_or_state_edits": false,
+  "new_compute_submitted": false,
+  "attempts": [
+    {
+      "label": "original_v2",
+      "request_id": "ndu-control-v2-intervention-20261214-v2",
+      "source_sha256": "01fb70ab2df896bbb4de6fe7d223dd632f5279caef1b8fa7be0894f9a7c95a0d",
+      "inspect": {
+        "exit_code": 0,
+        "timed_out": false,
+        "ok": true,
+        "state": "RETIRED_REMOTE_ABSENT",
+        "release_phase": null,
+        "error_code": null,
+        "stdout_bytes": 9035,
+        "stdout_sha256": "499b06750845c82750d784a6d3b82f082e038a74d898995d3811117486b3d6b7",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cloud_execution_stopped": true,
+      "skipped_reason": "inspect_state_did_not_allow_terminal_collection",
+      "release_confirmed": false
+    },
+    {
+      "label": "recursive_specialization",
+      "request_id": "ndu-recursive-specialization-20261214-v1",
+      "source_sha256": "c9220af0d46ef93ba19682d6a97f1d0a5c2cae3d4682bc06cde7fefa7f17a224",
+      "inspect": {
+        "exit_code": 0,
+        "timed_out": false,
+        "ok": true,
+        "state": "REMOTE_TERMINAL",
+        "release_phase": null,
+        "error_code": null,
+        "stdout_bytes": 12421,
+        "stdout_sha256": "58368bceb5ee95daf99b1a3093e34ee792a96023711f482d6434e2f0d4be86b7",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cloud_execution_stopped": true,
+      "collect_retry": {
+        "exit_code": 2,
+        "timed_out": false,
+        "ok": false,
+        "state": null,
+        "release_phase": null,
+        "error_code": "FIXED_RUNTIME_NOT_FOUND",
+        "stdout_bytes": 69,
+        "stdout_sha256": "dbb7d42d806ae1a97177169a6a649e29873f0c26bedf68bbc3bcb2286fba714e",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retry_required": true,
+      "release_confirmed": false
+    }
+  ],
+  "completed_at": "2026-12-14T15:01:30.512098+00:00",
+  "all_releases_confirmed": false
+}
