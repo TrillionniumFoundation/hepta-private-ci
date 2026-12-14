@@ -1,0 +1,69 @@
+{
+  "schema": "hepta-muni-flow-cursor-conformance-v1",
+  "complete": true,
+  "upstream_commit": "581bcab7921f2046342c294dc4559c806d5e301c",
+  "upstream_blobs": {
+    "flow.py": "1a159225ca2c8322f024a24d00e5d55afc52e662",
+    "core.py": "b673cb78e8c74f16de1de37cadb8ce0de7a5b045",
+    "ops.py": "176e72f4be47ff3f0e1bbaccae19192f581eded0",
+    "LICENSE": "70b25de0fad24f73b6163614dc64a7183f25495f"
+  },
+  "python": "3.14.4",
+  "torch": "2.14.1+cpu",
+  "einops": "0.8.1",
+  "numpy": "2.3.5",
+  "checkpoint_loaded": false,
+  "training_steps": 0,
+  "device": "cpu",
+  "failure_cases": {
+    "stop_is_terminal_and_preserves_intermediate_latent": true,
+    "different_model_id_rejected": true,
+    "different_context_id_rejected": true,
+    "different_context_tensor_rejected": true,
+    "corrupt_execution_ledger_rejected": true,
+    "registered_tensor_mutation_rejected_before_execute": true,
+    "sampler_mutation_rejected_before_execute": true,
+    "failed_second_slope_charged_and_terminal": [
+      {
+        "index": 0,
+        "method": "heun",
+        "u": 0.0,
+        "u_next": 0.1428571492433548,
+        "reserved_nfe": 2,
+        "actual_nfe": 2,
+        "status": "failed",
+        "error": "RuntimeError"
+      }
+    ],
+    "nonfinite_successor_charged_and_terminal": [
+      {
+        "index": 0,
+        "method": "euler",
+        "u": 0.0,
+        "u_next": 0.1428571492433548,
+        "reserved_nfe": 1,
+        "actual_nfe": 1,
+        "status": "failed",
+        "error": "CursorInvalid"
+      }
+    ]
+  },
+  "source_sha256": "802fc432fc3ddb6cb07d28d0d33cf18a8658d8ec8c316d84ddfb6a3efaa720ab",
+  "cursor_sha256": "caa4e36fa97b647b2ecdf382a9bdf8a2d3fb473d170eed50b048bcd971154248",
+  "protocol_sha256": "9cfbe286f9778b43ec1cde09d5368f64f12d7a1abfbb09992a61ae9c353708b8",
+  "executed_definition_ast_sha256": {
+    "core.py": "b5c3112ac0abfb40d56f7f13c4969c2f83005b2850a9425d5dbc01f6228b5265",
+    "ops.py": "fed29d8f8d21fbba6bb116122b030e2785f735cc6ef0d7404d505a743b77ea53",
+    "flow.py": "5650b6b6ca79596ae6faa84c791ddad2a817b90ab73b426b3ce5eaa8524c7318"
+  },
+  "configurations": 384,
+  "checkpoint_restores": 1536,
+  "reference_nfe": 3168,
+  "cursor_nfe": 3168,
+  "sample_nfe": 6336,
+  "maximum_final_error": 0.0,
+  "seconds": 1.2411742850672454,
+  "experiment_scope": "Pinned upstream code with deterministic fixture weights, not a pretrained model",
+  "nfe_scope": "Actual batch denoiser calls, not total FLOPs or GPU latency",
+  "analysis_sha256": "ac41feeace99674daaba99af1021d0ee25f7daecb4032b39bce62587d3a4eaec"
+}
