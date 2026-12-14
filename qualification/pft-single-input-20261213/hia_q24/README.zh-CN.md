@@ -32,13 +32,13 @@ HIA Core 直接生成 x86-64 object；实际构建未用 LLVM IR、LLVM/C/Rust c
 | object，1,144 B | 66b311aa8a06320b7e4b9689b30fbd257b27a44c1e15faf0142d883cab549f46 |
 | ELF，13,712 B | 88e8ed37e46c563da27d809dbd013b42b2581ad4b3c42a679a493d3cfd031160 |
 | 本地完整压缩记录，20,219 B | 6b1f67f3e3bc37ac76bcefc301eb804a0d67d3656aa768b671058ad4bab38753 |
-| 原服务测量完整原件目标 SHA | 46150cf928227d9f53c72cc93dcc880c9ec3834b8df66cf4d792b7b20de33aa0 |
+| 原服务完整测量原件 SHA | 46150cf928227d9f53c72cc93dcc880c9ec3834b8df66cf4d792b7b20de33aa0 |
 
 build.public.json 为带原始 artifact 身份的构建摘录，仅省略含具体主机路径的 linker/process argv；它不冒充原构建文件的逐字节副本。原构建状态是 emitted-not-executed，后续执行由各自评价/本地执行记录证明。
 
 ## 原服务评价与证据范围
 
-原服务对同一个 ELF 分别作 baseline 和 candidate，实际 312-case workload 已完成，outcome=unchanged，未采用候选。两个角色相同不构成优化或提速。当前已读取其中全部 native observations 及对应 Core observations，完整测量文件的最后 reference-run 分页仍在采集；该原件只有完整重组并核对上表 SHA 后才宣称全文件读回完成。
+原服务对同一个 ELF 分别作 baseline 和 candidate，实际 312-case workload 已完成，outcome=unchanged，未采用候选。两个角色相同不构成优化或提速。原服务完整测量文件现已读回并重组为 1,013,657 字节，SHA 与原 artifact 完全一致。`measurements.json.gz` 保留全部原始字节，压缩大小 33,094 字节。主审查器逐项核对 312 个输入的 baseline/candidate native 与 Core 四类结果，共 1,248 条 observations，均与任意精度整数 oracle 一致；两个原生子进程和两个 reference 子进程均报告完整且退出已确认。详见 `root_service_verification.json` 与上级目录 `verify_hia_service_records.py`。这是原记录复核，没有再次执行远端评价。
 
 Core admission 与 encoding-check 已返回相应 proved 结果；后者主要验证同实现重发机器码的一致性，不能替代独立 ISA 语义证明。当前独立 native proof profile 的 unsigned 范围也不覆盖这里的 signed-i64 程序。上述执行信用只覆盖本轮具体有限用例。
 
