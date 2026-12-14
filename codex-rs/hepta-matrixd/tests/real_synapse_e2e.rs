@@ -6646,7 +6646,8 @@ impl EncryptedMatrixClient {
     }
 
     fn assert_response_not_token_fragmented(&self, sender: &str, final_body: &str) -> Result<()> {
-        self.timeline.assert_response_not_token_fragmented(sender, final_body)
+        self.timeline
+            .assert_response_not_token_fragmented(sender, final_body)
     }
 
     async fn sync_once(&mut self, timeout_ms: u64) -> Result<Vec<DecryptedMatrixMessage>> {

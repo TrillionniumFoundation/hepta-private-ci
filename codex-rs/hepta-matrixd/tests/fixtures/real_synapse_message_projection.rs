@@ -43,7 +43,10 @@ impl DecryptedMatrixTimeline {
             sender: event.sender.to_string(),
             body: text.body.clone(),
         };
-        let duplicate = self.raw.iter().any(|previous| previous.event_id == event.event_id);
+        let duplicate = self
+            .raw
+            .iter()
+            .any(|previous| previous.event_id == event.event_id);
         // Keep facts even when validation below rejects this observation. The
         // displayed messages are changed only after every edit check succeeds.
         self.raw.push(event.clone());
@@ -62,7 +65,10 @@ impl DecryptedMatrixTimeline {
             event.sender,
             Sha256Digest::for_bytes(message.body.as_bytes()),
         );
-        ensure!(!duplicate, "human Matrix SDK repeated a physical message event");
+        ensure!(
+            !duplicate,
+            "human Matrix SDK repeated a physical message event"
+        );
 
         match &event.content.relates_to {
             Some(Relation::Replacement(replacement)) => {
@@ -107,7 +113,11 @@ impl DecryptedMatrixTimeline {
         Ok(())
     }
 
-    pub(super) fn assert_response_not_token_fragmented(&self, sender: &str, final_body: &str) -> Result<()> {
+    pub(super) fn assert_response_not_token_fragmented(
+        &self,
+        sender: &str,
+        final_body: &str,
+    ) -> Result<()> {
         let fragments: Vec<_> = self
             .seen
             .iter()
@@ -131,7 +141,6 @@ impl DecryptedMatrixTimeline {
         );
         Ok(())
     }
-
 }
 
 #[cfg(test)]
