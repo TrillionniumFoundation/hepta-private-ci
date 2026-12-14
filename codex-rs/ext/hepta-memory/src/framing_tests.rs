@@ -60,7 +60,11 @@ fn transported_workspace_uses_only_registry_supported_windows_prefixes() {
 
     for (requested, canonical, accepted) in [
         (r"C:\workspace", r"\\?\C:\workspace", true),
-        (r"\\server\share\workspace", r"\\?\UNC\server\share\workspace", true),
+        (
+            r"\\server\share\workspace",
+            r"\\?\UNC\server\share\workspace",
+            true,
+        ),
         (r"\\.\C:\workspace", r"\\?\C:\workspace", false),
         (r"C:\WORKSPACE", r"\\?\C:\workspace", false),
         (r"C:\other-workspace", r"\\?\C:\workspace", false),
