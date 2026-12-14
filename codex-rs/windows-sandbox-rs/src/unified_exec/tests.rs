@@ -561,7 +561,7 @@ fn legacy_non_tty_powershell_interrupt_terminates_process() {
             panic!(
                 "PowerShell exited before emitting its readiness marker\n{}\nstderr={:?}",
                 sandbox_log(codex_home.path()),
-                stderr_rx.as_mut().map(available_failure_output)
+                available_failure_output(&mut stderr_rx)
             );
         })
         .await
@@ -569,7 +569,7 @@ fn legacy_non_tty_powershell_interrupt_terminates_process() {
             panic!(
                 "timed out waiting for PowerShell readiness marker\n{}\nstderr={:?}",
                 sandbox_log(codex_home.path()),
-                stderr_rx.as_mut().map(available_failure_output)
+                available_failure_output(&mut stderr_rx)
             )
         });
 
@@ -1057,7 +1057,7 @@ async fn assert_elevated_tty_descendant_lifecycle(
         wait_for_path(&ready_marker, Duration::from_secs(10)),
         "{lifecycle:?} descendant did not start; pending stdout={:?}; pending stderr={:?}",
         available_failure_output(&mut spawned.stdout_rx),
-        spawned.stderr_rx.as_mut().map(available_failure_output)
+        available_failure_output(&mut spawned.stderr_rx)
     );
     let descendant_pid = fs::read_to_string(&ready_marker)
         .expect("read descendant pid")
