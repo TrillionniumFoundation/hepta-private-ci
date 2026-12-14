@@ -24,6 +24,59 @@ def softmax(x):
     return z / z.sum(axis=-1, keepdims=True)
 
 
+def coarsened_nll_and_gradient(logits, allowed_mask, sample_weights=None):
+    """Stable NLL and logit derivative for a nonempty allowed category event.
+
+    If A and B are allowed and excluded exponential masses, loss=log1p(B/A).
+    Its derivative is -P(B)*P(i|A) on A and P(B)*P(i|B) on B. Computing those
+    masses directly retains small excluded tails; subtracting two log partitions
+    or two near-unit probabilities would discard them. All-allowed rows have
+    exactly zero loss and gradient.
+    """
+    logits = np.asarray(logits, dtype=np.float64)
+    allowed = np.asarray(allowed_mask, dtype=bool)
+    if (
+        logits.ndim != 2
+        or min(logits.shape) < 1
+        or not np.isfinite(logits).all()
+        or allowed.shape != logits.shape
+        or not allowed.any(axis=1).all()
+    ):
+        raise ValueError(
+            "finite logits and at least one allowed category per row required"
+        )
+    weights = (
+        np.ones(len(logits))
+        if sample_weights is None
+        else np.asarray(sample_weights, dtype=float)
+    )
+    if (
+        weights.shape != (len(logits),)
+        or not np.isfinite(weights).all()
+        or (weights < 0).any()
+        or weights.sum() <= 0
+    ):
+        raise ValueError("invalid sample weights")
+    weights = weights / weights.sum()
+    shifted = logits - logits.max(axis=1, keepdims=True)
+    selected = np.where(allowed, shifted, -np.inf)
+    excluded = np.where(allowed, -np.inf, shifted)
+    log_ratio = np.logaddexp.reduce(excluded, axis=1) - np.logaddexp.reduce(
+        selected, axis=1
+    )
+    losses = np.logaddexp(0.0, log_ratio)
+    excluded_probability = sigmoid(log_ratio)[:, None]
+    gradient = -excluded_probability * softmax(selected)
+    informative = ~allowed.all(axis=1)
+    # The excluded event is empty for unknown labels, so never normalize it.
+    gradient[informative] = np.where(
+        allowed[informative],
+        gradient[informative],
+        excluded_probability[informative] * softmax(excluded[informative]),
+    )
+    return float(weights @ losses), gradient * weights[:, None]
+
+
 class Model:
     """A history encoder plus action-conditioned discrete joint-distribution head."""
 
@@ -180,27 +233,7 @@ class Model:
     def loss_and_grads(self, x, action, allowed_mask, sample_weights=None, **kwargs):
         """Coarsened NLL: unknown/all-allowed targets contribute zero information."""
         logits = self.forward(x, action, cache=True, **kwargs)
-        allowed = np.asarray(allowed_mask, dtype=bool)
-        if allowed.shape != logits.shape or not allowed.any(axis=1).all():
-            raise ValueError("each label must allow at least one joint category")
-        weights = (
-            np.ones(len(logits))
-            if sample_weights is None
-            else np.asarray(sample_weights, dtype=float)
-        )
-        if (
-            weights.shape != (len(logits),)
-            or not np.isfinite(weights).all()
-            or (weights < 0).any()
-            or weights.sum() <= 0
-        ):
-            raise ValueError("invalid sample weights")
-        weights = weights / weights.sum()
-        logz = np.logaddexp.reduce(logits, axis=1)
-        allowed_logits = np.where(allowed, logits, -np.inf)
-        logza = np.logaddexp.reduce(allowed_logits, axis=1)
-        loss = float(weights @ (logz - logza))
-        dl = (softmax(logits) - softmax(allowed_logits)) * weights[:, None]
+        loss, dl = coarsened_nll_and_gradient(logits, allowed_mask, sample_weights)
         p = self.params
         g = {key: np.zeros_like(value) for key, value in p.items()}
         history, (features, hidden) = self._cache

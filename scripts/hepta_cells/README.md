@@ -134,17 +134,21 @@ declared scope; it does not measure LLM/VLM serving or language quality.
 python3 -m pip install -r scripts/hepta_cells/requirements.txt
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=scripts \
   python3 -B -m unittest hepta_pred1.test_models \
-  hepta_cells.test_dependency_integration hepta_cells.test_semantic_numerics -v
+  hepta_cells.test_dependency_integration hepta_cells.test_semantic_numerics \
+  hepta_cells.test_temporal_numerics -v
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=scripts \
   python3 -m hepta_cells.differentiation_reference \
   --output /absolute/new/attempt-directory
 ```
 
-The explicit unittest command runs 16 tests covering recurrent gradients and
+The explicit unittest command runs 23 tests covering recurrent gradients and
 optimizer recovery, seven-lineage owner execution and receipt replay, and
-semantic loss/gradient accuracy through actual dense and low-rank training.
+semantic and temporal loss/gradient accuracy through actual candidate training.
 Listing each module makes a missing module fail instead of silently discovering
-zero tests. CI runs the same modules with a minimum count of 16.
+zero tests. Temporal numerical regressions compare every PRED-1 kernel and CfC
+against an independent 800-digit oracle, including partially allowed labels,
+common-logit shifts, saturated correct predictions and unknown-only batches.
+CI runs these same modules with a minimum count of 23.
 
 The differentiation reference freezes protocol and source hashes, preserves
 training receipts, parameters, owner journals and failures, and refuses to
@@ -154,7 +158,12 @@ and SQLite owner inference. Its synthetic layout-equivalence result retains
 `HOLD / NoUpdate`; it does not establish useful differentiation or real-task
 advantage. See [`POPULATION.md`](POPULATION.md) for the full comparison boundary.
 
-The original PRED-1 files are copied without changing their bytes from commit
-`3959aac6829a345ef674b7901cbdd62316305d89`. Engineering evidence and source identities
-for the restored dependency are recorded in
+The PRED-1 dependency was originally restored byte-for-byte from commit
+`3959aac6829a345ef674b7901cbdd62316305d89`. Its current `models.py` has a subsequent
+numerical correction: both PRED-1 and CfC now use the shared
+`coarsened_nll_and_gradient` helper, preserving representable excluded-event loss
+and gradient tails. The current file is therefore not byte-identical to that
+upstream revision. Existing experiment source pins and recorded results continue
+to identify their original bytes; fresh fits must record the changed source.
+Engineering evidence and source identities for the original restored dependency are recorded in
 [`qualification/cell_repairs_20261208`](../../qualification/cell_repairs_20261208/README.md).
