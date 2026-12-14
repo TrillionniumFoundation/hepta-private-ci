@@ -26,6 +26,11 @@ If the residual certificate accepts that action on the same G,T,Q,x, this
 native decision therefore agrees with the ideal real ridge decision. This is
 composition of two exact implications, not an empirical agreement assumption.
 
+The returned certified action must equal the native winner. In particular,
+R16's zero-RHS shortcut certifies action zero for the all-zero ideal solution;
+an arbitrary nonzero candidate can have a different proposed argmax. A Boolean
+success flag alone is insufficient to compose those two paths.
+
 Every arrow has a separate failure case. A stale generation is not the same
 matrix. A different encoder is not the same x. A successful subset of blocks
 does not contain all alternatives. A per-block softmax, offset or scale can
@@ -72,8 +77,9 @@ One host's kernel timing does not determine either network-wide total.
 ## Historical coupling intervals are not new outcome observations
 
 The circuit analysis optimizes over empirical success/cost marginals. Its
-rectangular lower endpoint is pathwise valid for that stated finite coupling
-set. It is not automatically a bound on an unobserved future population,
+rectangular lower endpoint bounds the expected utility of every coupling in
+that stated finite set, not every realized execution. It is not automatically
+a bound on an unobserved future population,
 an actual reset operation, or a runtime failure detector. A common-permutation
 interval additionally assumes the same permutation applies across tasks.
 
