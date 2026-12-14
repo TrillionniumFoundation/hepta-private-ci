@@ -18,7 +18,7 @@ def counts(model):
     close(sum(d['nll_sum']for d in daily)/n,model['nll_row'])
     close(sum(d['nll_mean']for d in daily)/len(daily),model['nll_day'])
 def main():
-    names=(R/'PUBLISH_FILES.txt').read_text().splitlines();assert len(names)==len(set(names))==25
+    names=(R/'PUBLISH_FILES.txt').read_text().splitlines();assert len(names)==len(set(names))==28
     manifest=read('manifest.json')
     assert set(manifest['files'])==set(names)-{'manifest.json','verification.json'}
     for name,info in manifest['files'].items():
@@ -76,6 +76,29 @@ def main():
         assert v['native_existing_guard_accepted']and v['native_exit_code']==0
         assert v['argmax_disagreements']==0 and v['rows_with_margin_greater_than_2_centered_error']==32
         assert v['raw_max_abs']>1e-4
+    physical=read('price_lora_physical_result.json');physical_protocol=read('price_lora_physical_protocol.json')
+    winner=next(v for v in l['candidates']if v['id']==l['C_selected'])
+    assert physical['candidate_sha256']==physical_protocol['candidate_sha256']==winner['candidate_sha256']
+    assert physical['complete']and physical['rows']==32 and physical['new_F_selection']is False
+    assert physical['source_adapter_sha256']==source and physical['base_sha256']==q['base_sha256']
+    for key in ['selection_sha256','fresh_z_sha256','native_binary_sha256']:
+        assert physical[key]==physical_protocol[key]
+    assert physical['actual_pinned_PyTorch_class']and physical['encoder_rerun']is False
+    assert physical['ACT_output_recomputed']is False
+    for key in ['ACT_parameter_bytes_unchanged','all_nonprice_bytes_unchanged',
+                'baseline_pre_GELU_H_logits_exact_fresh_cache','unchanged_764_pre_and_GELU_channels_exact',
+                'in_memory_factor_restore_exact','full_price_scorer_restore_exact',
+                'isolated_byte_rollback_exact','source_files_unchanged']:
+        assert physical[key],key
+    assert physical['changed_F32_values_by_factor']=={'A1':1536,'B1':8,'A3':676,'B3':1}
+    assert physical['trainable_parameter_count']==2313
+    assert physical['first4_GELU_changed_count_by_channel']==[224]*4
+    assert physical['output_B3_changed']and physical['output_B3_nonzero']
+    assert physical['native_exit_code']==0 and physical['native_existing_guard_accepted']
+    comparison=physical['native_comparison']
+    assert comparison['argmax_disagreements']==0 and comparison['rows_with_margin_greater_than_2_centered_error']==32
+    assert comparison['raw_max_abs']>1e-4
+    assert {k:v['argmax_disagreements']for k,v in physical['factor_restore_interventions'].items()}=={'A1':30,'B1':32,'A3':32,'B3':32}
     scope=a['used_partitions'];inv=a['later_file_inventory']
     assert scope==read('archive_range.json')and inv==read('archive_inventory.json')
     assert scope['partitions']['F']['input_last']=='2026-12-11'
@@ -87,10 +110,11 @@ def main():
     for record in [d,c,l]:assert record.get('source_adapter_unchanged',record.get('source_unchanged',False))
     assert f['source_files_unchanged']
     out=dict(schema='hepta.wsp.fullridge-public-verification.v1',verified=True,
-        manifest_sha256=SHA((R/'manifest.json').read_bytes()),public_files=25,
+        manifest_sha256=SHA((R/'manifest.json').read_bytes()),public_files=28,
         checks=['file hashes and sizes','frozen C choices','fixed prior control','confusion and daily sums',
             'actual F32 norms','converged normal-equation residuals','CE convex gaps',
-            'all price-LoRA controls','fresh32 source scope and observed decision margins','archive date scope'],
+            'all price-LoRA controls','fresh32 source scope and observed decision margins',
+            'fixed full-price-scorer parity, factor wiring and rollback','archive date scope'],
         interpretation='Aggregate and artifact consistency only; no model replay, new market evidence, or directed-rounding proof.',
         SVD_lower_bound_scope='retained-rank model; full-matrix finite-radius extension requires truncation-error control')
     (R/'verification.json').write_text(json.dumps(out,indent=2)+'\n');print(json.dumps(out))
