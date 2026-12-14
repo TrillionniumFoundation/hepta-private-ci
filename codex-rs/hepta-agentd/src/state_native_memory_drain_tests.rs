@@ -168,6 +168,12 @@ async fn direct_native_memory_snapshot_waits_for_work_completion() {
             .env("CODEX_HOME", home.path())
             .env(codex_state::SQLITE_HOME_ENV, home.path())
             .env_remove("CODEX_APP_SERVER_TEST_USER_CONFIG_FILE")
+            // Keep this local fixture independent of remote exec configuration.
+            .env_remove("CODEX_EXEC_SERVER_URL")
+            .env_remove("CODEX_EXEC_SERVER_NOISE_REGISTRY_URL")
+            .env_remove("CODEX_EXEC_SERVER_NOISE_ENVIRONMENT_ID")
+            .env_remove("CODEX_EXEC_SERVER_NOISE_AUTH_TOKEN")
+            .env_remove("CODEX_EXEC_SERVER_NOISE_CHATGPT_ACCOUNT_ID")
             .current_dir(home.path())
             .kill_on_drop(true);
         let output = timeout(Duration::from_secs(/*secs*/ 30), command.output())
@@ -229,7 +235,13 @@ async fn direct_native_memory_snapshot_waits_for_work_completion() {
     // Let the actual App Server shutdown state machine acknowledge its empty
     // workload. Otherwise its false gate would hide the native-owner bug.
     codex_app_server::run_main_with_transport_options(
-        Arg0DispatchPaths::default(),
+        Arg0DispatchPaths {
+            codex_self_exe: Some(
+                codex_utils_cargo_bin::cargo_bin("codex")
+                    .expect("the App Server drain fixture requires the real Codex binary"),
+            ),
+            ..Default::default()
+        },
         CliConfigOverrides::default(),
         LoaderOverrides {
             ignore_user_config: true,

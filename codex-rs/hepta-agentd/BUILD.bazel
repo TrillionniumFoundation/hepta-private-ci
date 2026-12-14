@@ -37,6 +37,7 @@ codex_rust_crate(
         "//scripts/memory_cell_native:native_tick_interop.py",
     ],
     unit_test_dependency_replacements = _UNIT_TEST_DEPENDENCIES,
+    unit_test_extra_binaries = ["//codex-rs/cli:codex"],
     windows_unit_test_namespaces = ["prompt_runtime::tests::"],
 )
 
@@ -88,6 +89,7 @@ rust_test(
     crate = ":hepta-agentd-cognitive-write-qualification-lib",
     crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
     data = [
+        "//codex-rs/cli:codex",
         "//scripts/memory_cell_native:native_tick_contract.py",
         "//scripts/memory_cell_native:native_tick_interop.py",
     ],
@@ -106,6 +108,9 @@ rust_test(
 workspace_root_test(
     name = "hepta-agentd-cognitive-write-qualification-test",
     args = ["runtime::tests::qualification_"],
+    runfile_env = {
+        "//codex-rs/cli:codex": "CARGO_BIN_EXE_codex",
+    },
     test_bin = ":hepta-agentd-cognitive-write-qualification-test-bin",
     workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
 )
