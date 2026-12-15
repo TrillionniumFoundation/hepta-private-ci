@@ -111,6 +111,29 @@ pub use cognitive_readback::ProductionCognitiveReadbackError;
 #[path = "production_cognitive_marker.rs"]
 mod cognitive_marker;
 
+#[path = "production_reauthorization.rs"]
+mod reauthorization;
+pub(crate) use reauthorization::PreBoundaryRejected;
+
+#[path = "production_hos2_owner.rs"]
+mod hos2_owner;
+pub use hos2_owner::Hos2RetirementObservation;
+pub use hos2_owner::Hos2RetirementPermit;
+
+#[path = "production_hos2_execution.rs"]
+mod hos2_execution;
+use hos2_execution::Hos2OwnerGate;
+use hos2_execution::Hos2OwnerUse;
+
+#[path = "production_hos2_dispatch.rs"]
+mod hos2_dispatch;
+#[path = "production_hos2_reconcile.rs"]
+mod hos2_reconcile;
+
+#[cfg(all(test, unix))]
+#[path = "production_hos2_tests.rs"]
+mod hos2_tests;
+
 #[path = "production_notes_owner.rs"]
 mod notes_owner;
 pub use notes_owner::NotesRetirementPermit;
@@ -500,6 +523,7 @@ pub struct ProductionDurableWriter {
 struct DurableWriterLock {
     _file: File,
     _path: PathBuf,
+    hos2_uses: Hos2OwnerGate,
 }
 
 impl DurableWriterLock {
@@ -551,6 +575,7 @@ impl DurableWriterLock {
             Ok(()) => Ok(Arc::new(Self {
                 _file: file,
                 _path: path,
+                hos2_uses: Hos2OwnerGate::default(),
             })),
             Err(std::fs::TryLockError::WouldBlock) => Err(ProductionWriterError::WriterBusy),
             Err(std::fs::TryLockError::Error(error)) => Err(ProductionWriterError::Durability(
@@ -1007,6 +1032,9 @@ impl ProductionDurableWriter {
     where
         T: FinalUseProductionOutboxTarget + ?Sized,
     {
+        if target.destination_id() == crate::HOS2_DESTINATION_V1 {
+            return self.reconcile_hos2_target_batch(target, limit, cursor).await;
+        }
         self.verify_authority().await?;
         if !(1..=256).contains(&limit) {
             return Err(ProductionWriterError::Invalid(
@@ -1028,6 +1056,10 @@ impl ProductionDurableWriter {
                 .reconciliation_request(&operation_id, target.destination_id())
                 .await?;
             match target.observe_terminal(&request).await {
+                ProductionTerminalObservation::Hos2ProtocolConflict { evidence } => {
+                    self.settle_hos2_protocol_conflict(request, &evidence).await?;
+                    reconciled += 1;
+                }
                 ProductionTerminalObservation::Applied { receipt } => {
                     if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
                         self.settle_notes_terminal(
@@ -1326,6 +1358,11 @@ impl ProductionDurableWriter {
         expected: &FinalUseBinding,
         receipt: ProductionQueuedReceipt,
     ) -> Result<ProductionDispatchReceipt, ProductionWriterError> {
+        if receipt.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+            return self
+                .dispatch_hos2_final_use_target(final_use, target, signed, expected, receipt)
+                .await;
+        }
         self.verify_authority().await?;
         self.validate_queued_receipt(&receipt)?;
         if receipt.inherited_from_generation.is_none() {
@@ -1535,8 +1572,14 @@ impl ProductionDurableWriter {
         outcome: ProductionTargetOutcome,
     ) -> Result<ProductionDispatchReceipt, ProductionWriterError> {
         match outcome {
+            ProductionTargetOutcome::Hos2ProtocolConflict { evidence } => {
+                self.settle_hos2_protocol_conflict(request, &evidence).await
+            }
             ProductionTargetOutcome::Committed { receipt } => {
-                let local = if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                let local = if request.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+                    self.settle_hos2_terminal(&request, &receipt, LocalReconcileOutcome::Committed)
+                        .await?
+                } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
                     self.settle_notes_terminal(&request, &receipt, LocalReconcileOutcome::Committed)
                         .await?
                 } else {
@@ -1557,7 +1600,10 @@ impl ProductionDurableWriter {
                 })
             }
             ProductionTargetOutcome::NotApplied { reason } => {
-                let local = if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                let local = if request.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+                    self.settle_hos2_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
+                        .await?
+                } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
                     self.settle_notes_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
                         .await?
                 } else {
@@ -1614,10 +1660,16 @@ impl ProductionDurableWriter {
         outcome: ProductionTargetOutcome,
     ) -> Result<ProductionDispatchReceipt, ProductionWriterError> {
         match outcome {
+            ProductionTargetOutcome::Hos2ProtocolConflict { evidence } => {
+                self.settle_hos2_protocol_conflict(request, &evidence).await
+            }
             ProductionTargetOutcome::Committed {
                 receipt: target_receipt,
             } => {
-                let applied = if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                let applied = if request.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+                    self.settle_hos2_terminal(&request, &target_receipt, LocalReconcileOutcome::Committed)
+                        .await
+                } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
                     self.settle_notes_terminal(
                         &request,
                         &target_receipt,
@@ -1643,7 +1695,10 @@ impl ProductionDurableWriter {
                 }
             }
             ProductionTargetOutcome::NotApplied { reason } => {
-                let local = if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                let local = if request.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+                    self.settle_hos2_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
+                        .await?
+                } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
                     self.settle_notes_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
                         .await?
                 } else {
@@ -2280,6 +2335,9 @@ pub struct ProductionDispatchRequest {
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum ProductionTargetOutcome {
+    Hos2ProtocolConflict {
+        evidence: Box<crate::Hos2ProtocolConflict>,
+    },
     Committed {
         receipt: String,
     },
@@ -2312,6 +2370,7 @@ pub type ProductionDispatchFuture<'a> =
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum ProductionTerminalObservation {
+    Hos2ProtocolConflict { evidence: Box<crate::Hos2ProtocolConflict> },
     Applied { receipt: String },
     NotApplied { reason: String },
     Quarantined { reason: String },
