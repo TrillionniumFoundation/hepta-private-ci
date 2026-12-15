@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.monotone-ce.protocol.v1",
+  "frozen_before_numerical_execution": true,
+  "source": {
+    "path": "experiments/multimodal_output_portfolio/control_20261214/monotone_ce_checks.mjs",
+    "git_blob_sha": "7a404d89c43b7a34eb6db3910b25272042172722",
+    "encoding": "utf-8",
+    "execution": "Evaluate the exact immutable expression-module text to obtain the runner; invoke it once with this parsed protocol."
+  },
+  "analytic_document_git_blob_sha": "ad71d70011376e6307999384b6cbb461a94a80a4",
+  "seed": 202612150,
+  "contexts": 24,
+  "actions": 2,
+  "environment_outcomes": 3,
+  "parameter_count": 8,
+  "pairs_per_context": 8,
+  "difference_step": 0.00001,
+  "profile": "T=c+d CE_eta,p(u), d=exp(-beta*dt), c=r*dt; joint p(a,o)=softmax(policy logits)_a * softmax(environment logits for a)_o.",
+  "parameterization": {
+    "theta[0:4]": "Shared linear features in policy logits, conditional environment logits and six tanh utility values. Additionally theta0 enters running utility, theta1 eta, theta2 beta, theta3 dt.",
+    "eta": "0.15+softplus(theta4+0.2*theta1)",
+    "beta": "softplus(theta5+0.1*theta2)",
+    "dt": "0.05+0.2*softplus(theta6+0.1*theta3)",
+    "running": "r=0.4*tanh(context.runningBase+theta7+0.1*theta0)",
+    "interpretation": "Sensitivity coordinates only. No optimization of eta, discount, reward weights or external objective is performed."
+  },
+  "generation": "Mulberry32 with fixed seed. Uniform symmetric features in source-defined sequential order: policy/env bases +/-0.3, weights +/-0.7, utility bases +/-0.4 and weights +/-0.7, running base +/-0.3, theta +/-0.5. Eight order/Lipschitz/translation triples consume the same deterministic stream after each case. No filtering, replacement, hyperparameter search or seed selection.",
+  "independence": "Analytic value and tilted weights use log-sum-exp and stable softmax; finite-difference evaluator directly computes -log(sum p exp(-eta u))/eta and uses unshifted normalized exponentials for model probabilities. It does not call the analytic-gradient function.",
+  "derivatives": "Complete theta gradient includes pathwise utility, joint policy/environment score, eta direct term, c=r*dt product rule, and exponential discount beta/dt terms. Direct independent partial checks cover six u coordinates, five normalized simplex p directions and c,d,eta.",
+  "counts": {
+    "full_parameter_centered_difference_pairs": 192,
+    "direct_partial_centered_difference_pairs": 336,
+    "total_centered_difference_pairs": 528,
+    "sorting_pairs": 192,
+    "lipschitz_pairs": 192,
+    "translation_pairs": 192
+  },
+  "tolerances": {
+    "value_identity": 2e-12,
+    "full_gradient_fd": 2e-7,
+    "direct_u_fd": 2e-7,
+    "simplex_p_fd": 2e-7,
+    "c_d_eta_fd": 2e-7,
+    "probability_mass": 2e-12,
+    "tilted_mass": 2e-12,
+    "score_mass": 2e-12,
+    "eta_kl_identity": 2e-12,
+    "monotonicity_violation": 2e-12,
+    "lipschitz_violation": 2e-12,
+    "translation_error": 2e-12,
+    "bound_violation": 2e-12
+  },
+  "negative_controls": [
+    "Omit only the direct eta derivative while retaining all other paths.",
+    "Omit only the joint probability/likelihood derivative while retaining all other paths."
+  ],
+  "negative_threshold": 0.000001,
+  "minimum_negative_detections": 1,
+  "action_lottery_counterexample": {
+    "action_probabilities": [
+      0.5,
+      0.5
+    ],
+    "deterministic_action_payoffs": [
+      1,
+      -1
+    ],
+    "eta": 0.8,
+    "wrong_averaged_conditional_ce": 0,
+    "required": "The joint CE is strictly lower; record exact evaluated gap."
+  },
+  "recording": "Keep all 24 records, errors and negative-control gradients. Any failed/exceptional attempt remains an attempt; do not edit this frozen protocol/source after observing values. Commit protocol/source before the first runner invocation. Results are separate new blobs; no previous frozen experiment changes.",
+  "maximum_result_bytes": 131072,
+  "nonclaims": [
+    "No training, parameter selection, neural generation, physical resource or performance evaluation.",
+    "No eta=0 numerical implementation, extreme-tail stability or Q32 compatibility validation.",
+    "No multi-step policy optimization, global NDU theorem, transition-law robustness or PDE convergence proof."
+  ]
+}
