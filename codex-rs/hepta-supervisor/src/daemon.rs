@@ -1724,8 +1724,14 @@ mod tests {
     fn unresolved_launch_wire_error_preserves_indeterminate_and_mutation_precedence() {
         let agent_id = AgentId::parse(AGENT_ID).expect("fixed AgentId");
         for (mutation_started, message) in [
-            (false, "main-child launch outcome is indeterminate; recovery is required"),
-            (true, "operation outcome is indeterminate; refresh before retry"),
+            (
+                false,
+                "main-child launch outcome is indeterminate; recovery is required",
+            ),
+            (
+                true,
+                "operation outcome is indeterminate; refresh before retry",
+            ),
         ] {
             let payload = safe_rejection(
                 SupervisorError::UnresolvedLaunch(agent_id.clone()),

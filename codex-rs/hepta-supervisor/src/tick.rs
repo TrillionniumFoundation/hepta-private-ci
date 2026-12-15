@@ -84,7 +84,9 @@ impl<D: ProcessDriver> Supervisor<D> {
                 let record = self.record(agent_id)?;
                 #[cfg(unix)]
                 if !crate::process_launch_witness::failed_restart_was_before_creation(
-                    record.layout.run_root(), &record.lifecycle, slot.restart_attempt,
+                    record.layout.run_root(),
+                    &record.lifecycle,
+                    slot.restart_attempt,
                 )? {
                     return Err(error);
                 }

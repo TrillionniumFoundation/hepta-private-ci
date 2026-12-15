@@ -151,7 +151,9 @@ impl<D: ProcessDriver> Supervisor<D> {
         };
         #[cfg(unix)]
         let launch = crate::process_launch_witness::begin(
-            record.layout.run_root(), starting.clone(), release.release_id().clone(),
+            record.layout.run_root(),
+            starting.clone(),
+            release.release_id().clone(),
             slot.restart_attempt,
         )?;
         let mut spawned = match self.driver.spawn(&spec) {
@@ -160,7 +162,8 @@ impl<D: ProcessDriver> Supervisor<D> {
                 #[cfg(unix)]
                 if error.process_creation_was_not_attempted() {
                     let proof = crate::process_launch_witness::record_before_creation(
-                        record.layout.run_root(), &launch,
+                        record.layout.run_root(),
+                        &launch,
                     )?;
                     self.settle_launch_refusal(agent_id, slot, proof)?;
                 }
@@ -214,8 +217,11 @@ impl<D: ProcessDriver> Supervisor<D> {
         });
         #[cfg(unix)]
         self.acknowledge_runtime_launch(
-            agent_id, slot.runtime.as_mut().ok_or_else(|| {
-                SupervisorError::Invalid("spawned runtime disappeared before lease handoff".to_owned())
+            agent_id,
+            slot.runtime.as_mut().ok_or_else(|| {
+                SupervisorError::Invalid(
+                    "spawned runtime disappeared before lease handoff".to_owned(),
+                )
             })?,
         )?;
         slot.event(starting.generation, SupervisorEventKind::Spawned);

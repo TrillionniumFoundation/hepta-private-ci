@@ -256,7 +256,10 @@ impl<D: ProcessDriver> Supervisor<D> {
         #[cfg(unix)]
         crate::process_exit_settlement::require_no_pending_exit(agent_id, slot)?;
         #[cfg(unix)]
-        crate::process_launch_witness::check_startable(self.record(agent_id)?.layout.run_root(), agent_id)?;
+        crate::process_launch_witness::check_startable(
+            self.record(agent_id)?.layout.run_root(),
+            agent_id,
+        )?;
         if slot.release_change.is_some()
             || slot.restart_pending
             || slot
@@ -423,7 +426,10 @@ impl<D: ProcessDriver> Supervisor<D> {
         now: Instant,
     ) -> Result<bool, SupervisorError> {
         #[cfg(unix)]
-        crate::process_launch_witness::check_startable(self.record(agent_id)?.layout.run_root(), agent_id)?;
+        crate::process_launch_witness::check_startable(
+            self.record(agent_id)?.layout.run_root(),
+            agent_id,
+        )?;
         let Some(mut change) = slot.release_change.take() else {
             return Ok(false);
         };
@@ -648,7 +654,10 @@ impl<D: ProcessDriver> Supervisor<D> {
         now: Instant,
     ) -> Result<bool, SupervisorError> {
         #[cfg(unix)]
-        crate::process_launch_witness::check_startable(self.record(agent_id)?.layout.run_root(), agent_id)?;
+        crate::process_launch_witness::check_startable(
+            self.record(agent_id)?.layout.run_root(),
+            agent_id,
+        )?;
         let Some(mut change) = slot.release_change.take() else {
             return Ok(false);
         };
@@ -686,7 +695,12 @@ impl<D: ProcessDriver> Supervisor<D> {
         slot.active_release = None;
         if let Err(error) = self.start_release_slot(agent_id, slot, rollback, now) {
             #[cfg(unix)]
-            if crate::process_launch_witness::check_startable(self.record(agent_id)?.layout.run_root(), agent_id).is_err() {
+            if crate::process_launch_witness::check_startable(
+                self.record(agent_id)?.layout.run_root(),
+                agent_id,
+            )
+            .is_err()
+            {
                 return Err(error);
             }
             let failed_generation = self.record(agent_id)?.lifecycle.generation;

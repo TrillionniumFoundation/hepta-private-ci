@@ -64,7 +64,9 @@ impl<D: ProcessDriver> Supervisor<D> {
             return Ok(false);
         };
         if &witness.agent_id != agent_id {
-            return Err(SupervisorError::CorruptLease("foreign main launch owner".to_owned()));
+            return Err(SupervisorError::CorruptLease(
+                "foreign main launch owner".to_owned(),
+            ));
         }
         if witness.completed() {
             crate::process_launch_witness::acknowledge(record.layout.run_root(), &witness)?;
@@ -80,7 +82,8 @@ impl<D: ProcessDriver> Supervisor<D> {
             return Ok(false);
         }
         if witness.before_creation() {
-            let proof = crate::process_launch_witness::acknowledge(record.layout.run_root(), &witness)?;
+            let proof =
+                crate::process_launch_witness::acknowledge(record.layout.run_root(), &witness)?;
             self.settle_launch_refusal(agent_id, slot, proof)?;
             return Ok(true);
         }
@@ -106,19 +109,24 @@ impl<D: ProcessDriver> Supervisor<D> {
             return Ok(());
         };
         if &witness.agent_id != agent_id {
-            return Err(SupervisorError::CorruptLease("foreign main launch owner".to_owned()));
+            return Err(SupervisorError::CorruptLease(
+                "foreign main launch owner".to_owned(),
+            ));
         }
         if !witness.completed() {
             if !witness.before_creation() {
                 return Err(SupervisorError::UnresolvedLaunch(agent_id.clone()));
             }
-            let proof = crate::process_launch_witness::acknowledge(record.layout.run_root(), &witness)?;
+            let proof =
+                crate::process_launch_witness::acknowledge(record.layout.run_root(), &witness)?;
             self.settle_launch_refusal(agent_id, slot, proof)?;
         }
         let current = self.record(agent_id)?;
         if slot.restart_pending
             && crate::process_launch_witness::failed_restart_was_before_creation(
-                current.layout.run_root(), &current.lifecycle, slot.restart_attempt,
+                current.layout.run_root(),
+                &current.lifecycle,
+                slot.restart_attempt,
             )?
         {
             // Resume the same refused claim; never invoke its driver a second time.

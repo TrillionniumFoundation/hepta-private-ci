@@ -22,7 +22,10 @@ impl ProcessDriverError {
     /// A generic OS spawn error, a kill request, or a missing health response
     /// is not this proof. Drivers are trusted to uphold this explicit contract.
     pub fn before_process_creation(message: impl Into<String>) -> Self {
-        Self { message: message.into(), before_process_creation: true }
+        Self {
+            message: message.into(),
+            before_process_creation: true,
+        }
     }
 
     pub fn process_creation_was_not_attempted(&self) -> bool {

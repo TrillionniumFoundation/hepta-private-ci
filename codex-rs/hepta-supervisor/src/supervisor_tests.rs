@@ -346,7 +346,9 @@ impl ProcessDriver for FakeDriver {
     ) -> Result<SpawnedProcess<Self::Process>, ProcessDriverError> {
         let mut world = self.world.lock().expect("fake world lock");
         if world.reject_spawn_programs.contains(&spec.command.program) {
-            return Err(ProcessDriverError::before_process_creation("injected spawn failure"));
+            return Err(ProcessDriverError::before_process_creation(
+                "injected spawn failure",
+            ));
         }
         world.next_id += 1;
         let id = world.next_id;

@@ -33,7 +33,6 @@ use crate::lease::PROCESS_LEASE_SCHEMA_VERSION;
 use crate::lease::ProcessLease;
 use crate::lease::read_lease;
 
-
 const FILE_NAME: &str = "supervisor-launch-attempt.json";
 const MAX_BYTES: u64 = 16_384;
 static SEQUENCE: AtomicU64 = AtomicU64::new(1);
@@ -69,7 +68,9 @@ impl LaunchWitness {
         restart_attempt: u32,
     ) -> Result<Self, SupervisorError> {
         let mut failed = starting.clone();
-        failed.generation = failed.generation.checked_add(1)
+        failed.generation = failed
+            .generation
+            .checked_add(1)
             .ok_or_else(|| corrupt("launch lifecycle generation overflow"))?;
         failed.lifecycle = AgentLifecycle::Failed;
         let mut record = Self {
@@ -99,7 +100,10 @@ impl LaunchWitness {
     }
 
     pub(crate) fn before_creation(&self) -> bool {
-        matches!(self.phase, Phase::BeforeCreation | Phase::SettledBeforeCreation)
+        matches!(
+            self.phase,
+            Phase::BeforeCreation | Phase::SettledBeforeCreation
+        )
     }
 
     pub(crate) fn settled_before_creation(&self) -> bool {
@@ -155,7 +159,9 @@ impl LaunchWitness {
             || self.operation_sha256 != self.operation_digest()?
             || self.record_sha256 != self.record_digest()?
         {
-            return Err(corrupt("launch identity, exact successor or digest differs"));
+            return Err(corrupt(
+                "launch identity, exact successor or digest differs",
+            ));
         }
         ReleaseId::parse(self.release_id.as_str().to_owned())?;
         match (self.phase, self.handed_off_lease.as_ref()) {
@@ -350,12 +356,14 @@ fn publish(
     ));
     check_parent(root, &parent)?;
     crate::durable_publish::write_atomic(
-        &temp, &root.join(FILE_NAME), &bytes, record.durability_component(),
+        &temp,
+        &root.join(FILE_NAME),
+        &bytes,
+        record.durability_component(),
     )?;
     check_parent(root, &parent)?;
     acknowledge(root, record)
 }
-
 
 pub(crate) fn begin(
     root: &Path,
@@ -370,12 +378,12 @@ pub(crate) fn begin(
             || record.agent_id != next.agent_id
             || record.starting.generation >= next.starting.generation
         {
-            return Err(SupervisorError::UnresolvedLaunch(next.agent_id.clone()));
+            return Err(SupervisorError::UnresolvedLaunch(next.agent_id));
         }
         acknowledge(root, record)?;
     }
     if read_lease(root)?.is_some() {
-        return Err(SupervisorError::UnresolvedLease(next.agent_id.clone()));
+        return Err(SupervisorError::UnresolvedLease(next.agent_id));
     }
     publish(root, previous.as_ref(), &next)?;
     Ok(next)
@@ -391,7 +399,9 @@ pub(crate) fn record_before_creation(
         || current.phase == Phase::HandedOff
         || read_lease(root)?.is_some()
     {
-        return Err(corrupt("pre-creation refusal does not own the pending launch"));
+        return Err(corrupt(
+            "pre-creation refusal does not own the pending launch",
+        ));
     }
     if current.before_creation() {
         return acknowledge(root, &current);
@@ -404,7 +414,10 @@ pub(crate) fn record_before_creation(
 
 fn acknowledge_failed_lifecycle(proof: &AcknowledgedLaunch) -> Result<(), SupervisorError> {
     proof.guard()?;
-    let path = proof.root.join(format!("lifecycle-{:020}.json", proof.record.failed.generation));
+    let path = proof.root.join(format!(
+        "lifecycle-{:020}.json",
+        proof.record.failed.generation
+    ));
     let (file, metadata, bytes) = read_bounded(&path)?;
     let state: AgentLifecycleState =
         serde_json::from_slice(&bytes).map_err(|error| corrupt(&error.to_string()))?;
@@ -421,7 +434,9 @@ pub(crate) fn complete_before_creation(
 ) -> Result<AcknowledgedLaunch, SupervisorError> {
     proof.guard()?;
     if !proof.record.before_creation() || read_lease(&proof.root)?.is_some() {
-        return Err(corrupt("launch has no pre-creation refusal or still has a lease"));
+        return Err(corrupt(
+            "launch has no pre-creation refusal or still has a lease",
+        ));
     }
     acknowledge_failed_lifecycle(proof)?;
     if proof.record.settled_before_creation() {
@@ -441,7 +456,10 @@ pub(crate) fn handoff(root: &Path, lease: &ProcessLease) -> Result<(), Superviso
     };
     if !current.matches_lease(lease)
         || current.before_creation()
-        || current.handed_off_lease.as_ref().is_some_and(|stored| stored != lease)
+        || current
+            .handed_off_lease
+            .as_ref()
+            .is_some_and(|stored| stored != lease)
     {
         return Err(corrupt("launch handoff lease identity differs"));
     }
@@ -451,7 +469,9 @@ pub(crate) fn handoff(root: &Path, lease: &ProcessLease) -> Result<(), Superviso
     let actual: ProcessLease =
         serde_json::from_slice(&bytes).map_err(|error| corrupt(&error.to_string()))?;
     if actual != *lease || metadata.nlink() != 1 {
-        return Err(corrupt("launch handoff requires its exact singly linked lease"));
+        return Err(corrupt(
+            "launch handoff requires its exact singly linked lease",
+        ));
     }
     crate::durability::sync_all(&file, "launch_lease")?;
     opened.sync_parent("launch_lease")?;
