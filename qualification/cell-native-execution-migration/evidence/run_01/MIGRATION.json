@@ -1,0 +1,2659 @@
+{
+  "PRED_state_unchanged": true,
+  "accepted_execution_snapshot": {
+    "envelope_digest": "3f9c2720477d842ee3654155b02374cda1a4a984f5db017e7d6577c9a4ace226",
+    "execution_epoch": 1,
+    "execution_version": {
+      "bundle": {
+        "artifact_id": "artifact:mem:native-execution",
+        "components": {
+          "base": "4b32602de61118121c92b1b8df15465a019b24f81f094b201f8e1fa6ff229eaf",
+          "calibration": "cead64b2614d9553ce7219d6f6ee8410dba6ff1d302a6d507ca3b18f8f38967d",
+          "cell_adapter": null,
+          "composition": "ea1d224373b16e33e8cd4b7ed10504a9f3b92a91f434635acbe82e749837d013",
+          "encoder": "96a6fd7c9614ab7fcde55d64f9117a39f3c404ff055ea0c68e1a8c227aaa85d7",
+          "heads": "f52a33dcb8d1d3e3c413e1250d0ac1a6c385941bde07020ed0f7957cd218b585",
+          "normalizer": "aa020c8d24daac1135ca7acc57c09f6df405de2130c628422b2f08c84dd8601d",
+          "numeric_profile": "21d3cdf872a6e44532f10d3b13d9390095b697f9f26adf42d7af8f9d01e7dc6a",
+          "organ_adapter": null,
+          "output_schema": "4016903608f598e23ef49e10d21a5d0f89571ed6d23227631be08fe569a4e923",
+          "state_schema": "2f15dcefcb1d2979c1a19106341540b9ad143640e1258ce59b1931da07d276d4",
+          "state_semantics": "1e9083fe841d8c6b704c3123736b1b1f63d4d6d12216b73294a7d63992850cdf",
+          "tokenizer": "8af671988dd25e2a44ae5d6bea5439deafe486067a25361683257f94f6d45728"
+        },
+        "generation": 3,
+        "rollback_predecessor": "2dc7761c70139ffc22d9862847ef4ba733b69a3c2a058fe792cc3fe091bc3255",
+        "training_lineage": {
+          "dataset": "79c8c9fa36325175ae87019e21b9f10b74963e98f5ea1da745b8b00d9d433269",
+          "evaluation_profile": "99c3c6b96a67857e6a35021caa5339f7c22d55521a5121a42a827fe246308d83",
+          "source_bundle": "2dc7761c70139ffc22d9862847ef4ba733b69a3c2a058fe792cc3fe091bc3255",
+          "update_rule": "db601ab46dd5e0d6edbe1ad65054620f8c6148f408c2910385456b26a3d58000"
+        }
+      },
+      "execution_predecessor": {
+        "bundle_digest": "cab9d89733e090dd8ba4c7bda21f7a70848317bee80f2a9d44b9ec49e9d0143a",
+        "identity": {
+          "bundle_digest": "cab9d89733e090dd8ba4c7bda21f7a70848317bee80f2a9d44b9ec49e9d0143a",
+          "configuration_digest": null,
+          "effectful": false,
+          "implementation": "shared-semantic-v1"
+        }
+      },
+      "identity": {
+        "bundle_digest": "573a5afa8f01a2fa2a52947d052fd574c588ca58541120736da080c5ead4bdae",
+        "configuration_digest": null,
+        "effectful": false,
+        "implementation": "shared-semantic-v1"
+      },
+      "provider": {
+        "component_class": "original exact SemanticComponent",
+        "implementation_sha256": "62fa2266285e23190ba43a8c8480498a969279956a600b20ab62d3cebfcb0e0d",
+        "kernel": {
+          "abi": "HIFQ24V1",
+          "core_sha256": "3275fb82a8c92c5cd225d77cab3971bba1931d2368c48bf9d638a8f70b7b7795",
+          "elf_sha256": "f8f821cacd077b054a7f6c7fc3cda6f78472651782a328d5f854b94bfe64ef1a",
+          "entrypoint": "cell_linear_infer",
+          "reused_qualified_artifact": true,
+          "source_commit": "616e2c1794badfeca74f1a612eef00a3b04f12ad",
+          "source_sha256": "88e28ad51f9801f0cbdb11ef0d8049a9e4d7f1b0e2f04eb386cf329c2a455f68"
+        },
+        "numeric": {
+          "feature_absolute_bound": 4,
+          "feature_coordinates": [
+            "cue0",
+            "cue1",
+            "cue2",
+            "cue3",
+            "bias1"
+          ],
+          "feature_quantization": "exact binary64 to Q24 ties-to-even; bias exactly one",
+          "host_probability": "original binary64 softmax",
+          "maximum_absolute_accumulator": 4796477356376064,
+          "parameters_q24": [
+            12631769,
+            16455633,
+            -34226729,
+            7916317,
+            -970537
+          ],
+          "probability_logit": "native raw Q48 accumulator divided by 2^48",
+          "raw_choice": "diagnostic only; class1 iff raw accumulator positive",
+          "rounded_q24_logit": "diagnostic only",
+          "schema": "hepta.native-mem-raw-q48.v1",
+          "two_logits": "symmetric -A/2^49,+A/2^49"
+        },
+        "provider_class": "NativeQ24SemanticPool",
+        "schema": "hepta.native-semantic-provider.v1"
+      }
+    },
+    "policy": {
+      "current_models": [
+        {
+          "cell_id": "act",
+          "identity": {
+            "bundle_digest": "efac66596426341dc5442e7f516672bbaf77a518b149475b9adc78913f1915cf",
+            "configuration_digest": "7f09dacfd7710b6a8bd24a7a06c4414c223af0753b899a6849a246f5a3fe38be",
+            "effectful": false,
+            "implementation": "numeric_dot"
+          },
+          "logical_epoch": 0
+        },
+        {
+          "cell_id": "ctrl",
+          "identity": {
+            "bundle_digest": "fbc258c56b9f3c46a86ba83391c1b582ce470a7023c7512368dac2458a38121d",
+            "configuration_digest": "7f09dacfd7710b6a8bd24a7a06c4414c223af0753b899a6849a246f5a3fe38be",
+            "effectful": false,
+            "implementation": "numeric_dot"
+          },
+          "logical_epoch": 0
+        },
+        {
+          "cell_id": "learn",
+          "identity": {
+            "bundle_digest": "ee637a5dd03a848a01800bf11ddd3037c736e26741c1d463f056ee531c73e9eb",
+            "configuration_digest": "b69741ca076cad7aa7be91bfc87017acd631f5e91f69101b713a32451e1c3dc0",
+            "effectful": true,
+            "implementation": "host_tool"
+          },
+          "logical_epoch": 0
+        },
+        {
+          "cell_id": "mem",
+          "identity": {
+            "bundle_digest": "573a5afa8f01a2fa2a52947d052fd574c588ca58541120736da080c5ead4bdae",
+            "configuration_digest": null,
+            "effectful": false,
+            "implementation": "shared-semantic-v1"
+          },
+          "logical_epoch": 2
+        },
+        {
+          "cell_id": "perc",
+          "identity": {
+            "bundle_digest": "c151e41990894a08138d7a46dd26c44449fea90ae34e8df4f971488c521e4b39",
+            "configuration_digest": null,
+            "effectful": false,
+            "implementation": "shared-semantic-v1"
+          },
+          "logical_epoch": 0
+        },
+        {
+          "cell_id": "pred",
+          "identity": {
+            "bundle_digest": "4c003cb2d9b62b72ba77aa45fe5dcf585a81e8707559f37f234e4574ee80c1b6",
+            "configuration_digest": null,
+            "effectful": false,
+            "implementation": "hepta.temporal.v1"
+          },
+          "logical_epoch": 1
+        },
+        {
+          "cell_id": "verify",
+          "identity": {
+            "bundle_digest": "b15e8e83b499eea4e07a00157d986a8e6e34facc01c8b90a32e6fde0fb42e045",
+            "configuration_digest": "bae41daa0a0bc1cada772d0623facf3a6ad9eb8565870b232d0dd123fea1b937",
+            "effectful": false,
+            "implementation": "rule_verifier"
+          },
+          "logical_epoch": 0
+        }
+      ],
+      "envelope_digest": "6e96730e3e791f1de7a15ba7bb678446df9dfe4933904ae2613c378e42cb8d3c",
+      "groups": [
+        {
+          "definition_digest": "cc2bd3ba10eeaba843a9cd18fdee46a4f0310601a9399a1dab68c3ca04edf787",
+          "group_epoch": 3,
+          "group_id": "integrated:seven",
+          "members": [
+            {
+              "identity": {
+                "bundle_digest": "efac66596426341dc5442e7f516672bbaf77a518b149475b9adc78913f1915cf",
+                "configuration_digest": "7f09dacfd7710b6a8bd24a7a06c4414c223af0753b899a6849a246f5a3fe38be",
+                "effectful": false,
+                "implementation": "numeric_dot"
+              },
+              "logical_epoch": 0,
+              "owner_generation": 0,
+              "partition": {
+                "agent_id": "agent:integration",
+                "cell_id": "act",
+                "principal_id": "principal:integration",
+                "run_id": "train:0"
+              }
+            },
+            {
+              "identity": {
+                "bundle_digest": "fbc258c56b9f3c46a86ba83391c1b582ce470a7023c7512368dac2458a38121d",
+                "configuration_digest": "7f09dacfd7710b6a8bd24a7a06c4414c223af0753b899a6849a246f5a3fe38be",
+                "effectful": false,
+                "implementation": "numeric_dot"
+              },
+              "logical_epoch": 0,
+              "owner_generation": 0,
+              "partition": {
+                "agent_id": "agent:integration",
+                "cell_id": "ctrl",
+                "principal_id": "principal:integration",
+                "run_id": "train:0"
+              }
+            },
+            {
+              "identity": {
+                "bundle_digest": "ee637a5dd03a848a01800bf11ddd3037c736e26741c1d463f056ee531c73e9eb",
+                "configuration_digest": "b69741ca076cad7aa7be91bfc87017acd631f5e91f69101b713a32451e1c3dc0",
+                "effectful": true,
+                "implementation": "host_tool"
+              },
+              "logical_epoch": 0,
+              "owner_generation": 0,
+              "partition": {
+                "agent_id": "agent:integration",
+                "cell_id": "learn",
+                "principal_id": "principal:integration",
+                "run_id": "train:0"
+              }
+            },
+            {
+              "identity": {
+                "bundle_digest": "573a5afa8f01a2fa2a52947d052fd574c588ca58541120736da080c5ead4bdae",
+                "configuration_digest": null,
+                "effectful": false,
+                "implementation": "shared-semantic-v1"
+              },
+              "logical_epoch": 2,
+              "owner_generation": 2,
+              "partition": {
+                "agent_id": "agent:integration",
+                "cell_id": "mem",
+                "principal_id": "principal:integration",
+                "run_id": "train:0"
+              }
+            },
+            {
+              "identity": {
+                "bundle_digest": "c151e41990894a08138d7a46dd26c44449fea90ae34e8df4f971488c521e4b39",
+                "configuration_digest": null,
+                "effectful": false,
+                "implementation": "shared-semantic-v1"
+              },
+              "logical_epoch": 0,
+              "owner_generation": 0,
+              "partition": {
+                "agent_id": "agent:integration",
+                "cell_id": "perc",
+                "principal_id": "principal:integration",
+                "run_id": "train:0"
+              }
+            },
+            {
+              "identity": {
+                "bundle_digest": "4c003cb2d9b62b72ba77aa45fe5dcf585a81e8707559f37f234e4574ee80c1b6",
+                "configuration_digest": null,
+                "effectful": false,
+                "implementation": "hepta.temporal.v1"
+              },
+              "logical_epoch": 1,
+              "owner_generation": 8,
+              "partition": {
+                "agent_id": "agent:integration",
+                "cell_id": "pred",
+                "principal_id": "principal:integration",
+                "run_id": "train:0"
+              }
+            },
+            {
+              "identity": {
+                "bundle_digest": "b15e8e83b499eea4e07a00157d986a8e6e34facc01c8b90a32e6fde0fb42e045",
+                "configuration_digest": "bae41daa0a0bc1cada772d0623facf3a6ad9eb8565870b232d0dd123fea1b937",
+                "effectful": false,
+                "implementation": "rule_verifier"
+              },
+              "logical_epoch": 0,
+              "owner_generation": 0,
+              "partition": {
+                "agent_id": "agent:integration",
+                "cell_id": "verify",
+                "principal_id": "principal:integration",
+                "run_id": "train:0"
+              }
+            }
+          ],
+          "population_plan_digest": "0c4e811729fc6ff9b6e5f2b4c66719f979aeb3b00d13c7de71d00cbfbcc2e4b6",
+          "schema": "hepta.joint-owner-snapshot.v1"
+        }
+      ],
+      "owner_limits": {
+        "max_cells": 128,
+        "max_checkpoints": 4096,
+        "max_epochs": 4096,
+        "max_intents": 8192
+      },
+      "policy_epoch": 1,
+      "population_plan": {
+        "agent_id": "agent:integration",
+        "cells": [
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "act",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "3131c6b8f942b3ff5c82e9fba2aeff6fb0fa30d56026cf007dbca21a30d3c135",
+            "kernel": "numerical",
+            "lineage": "ACT",
+            "min_observations": 1,
+            "objective": "synthetic:act",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "ctrl",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "d3acfd20d706ca26b2e6ac2bbcbdc72986efd2f4dc834ca6266f6b9af6f74a56",
+            "kernel": "numerical",
+            "lineage": "CTRL",
+            "min_observations": 1,
+            "objective": "synthetic:ctrl",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "learn",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "5226db6d737759a1e0293d470d23b44e57c9bd111df62733f2067f412f444144",
+            "kernel": "tool_wrapper",
+            "lineage": "LEARN",
+            "min_observations": 1,
+            "objective": "synthetic:learn",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "mem",
+            "evaluation_profile": "99c3c6b96a67857e6a35021caa5339f7c22d55521a5121a42a827fe246308d83",
+            "family": "shared_semantic",
+            "initial_identity": "875c497c0005cceec5005f34e65ec1220533cb703654abf7036f584117e274b9",
+            "kernel": "shared_head",
+            "lineage": "MEM",
+            "min_observations": 256,
+            "objective": "synthetic:mem",
+            "total_work_units": 1000000000000,
+            "trainable": "heads",
+            "update_rule": "db601ab46dd5e0d6edbe1ad65054620f8c6148f408c2910385456b26a3d58000"
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "perc",
+            "evaluation_profile": null,
+            "family": "shared_semantic",
+            "initial_identity": "15c8cf3eba42bf1a98a42a6eb0cd34b64884c8f3c96354faec27e41ea2b017e9",
+            "kernel": "shared_head",
+            "lineage": "PERC",
+            "min_observations": 1,
+            "objective": "synthetic:perc",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "pred",
+            "evaluation_profile": "99c3c6b96a67857e6a35021caa5339f7c22d55521a5121a42a827fe246308d83",
+            "family": "stateful_temporal",
+            "initial_identity": "b2059a843cf10e2255c42cbdf339515447ae8ef98fb170847ed34bea37b34be1",
+            "kernel": "gru",
+            "lineage": "PRED",
+            "min_observations": 2048,
+            "objective": "synthetic:pred",
+            "total_work_units": 1000000000000,
+            "trainable": "kernel_and_heads",
+            "update_rule": "baa2752c92c23a03c88da2792866b0b2549c27ef5b05e194ec0aba491a3fb0ae"
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "verify",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "858ae481fba8733e2cd4c64ae671ae16a76311593fcef8396b0023a3f29451fd",
+            "kernel": "rule_verifier",
+            "lineage": "VERIFY",
+            "min_observations": 1,
+            "objective": "synthetic:verify",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          }
+        ],
+        "max_plastic_cells": 2,
+        "principal_id": "principal:integration",
+        "schema": "hepta.cell.population-plan.v1"
+      },
+      "population_plan_digest": "0c4e811729fc6ff9b6e5f2b4c66719f979aeb3b00d13c7de71d00cbfbcc2e4b6",
+      "schema": "hepta.policy-owner-snapshot.v1"
+    },
+    "schema": "hepta.execution-owner-snapshot.v1"
+  },
+  "envelope": {
+    "evaluator_digest": "b0ae9d2013e32731b986fbe30ce2b1f5cd419e268d2e560cd21a23ef3f1e1d80",
+    "max_migrations": 1,
+    "native_contract_digest": "43e588100059f47cf94bd9d45315ab032ee098c5296d828a94ed9039b071386f",
+    "population_plan_digest": "0c4e811729fc6ff9b6e5f2b4c66719f979aeb3b00d13c7de71d00cbfbcc2e4b6",
+    "protocol_digest": "6814c9df182ef2feee66ea608267cfade4c65612ea1f72d149a18f2b8e38f5a9",
+    "source_identity": "1799908332e0ded7a10b7ca43c42f8127bc74debbac06bb72b4f76b38aa81c9d",
+    "target_identity": "744c5b2a73025ec6855d927f3265f849713b8755178f2641130039db214a9bd7"
+  },
+  "evaluation": {
+    "candidate_check_sha256": "555956712c9226d8821aa0dfdf0a78b2879ef3f8e1a02c9b096d984f667a61e7",
+    "old_serving_sha256": "f5d191d2276108df075c209a89bd876c0e46ad13a6d00125a014e700c1f91625",
+    "scope": "old phase-1701 engineering compatibility; no new efficacy or confidence claim"
+  },
+  "old_replay_host_reference_work_recomputed": true,
+  "old_replay_native_calls": 0,
+  "old_serving_receipts_preserved": 16,
+  "receipt": {
+    "accepted_group": {
+      "definition_digest": "cc2bd3ba10eeaba843a9cd18fdee46a4f0310601a9399a1dab68c3ca04edf787",
+      "group_epoch": 3,
+      "group_id": "integrated:seven",
+      "members": [
+        {
+          "identity": {
+            "bundle_digest": "efac66596426341dc5442e7f516672bbaf77a518b149475b9adc78913f1915cf",
+            "configuration_digest": "7f09dacfd7710b6a8bd24a7a06c4414c223af0753b899a6849a246f5a3fe38be",
+            "effectful": false,
+            "implementation": "numeric_dot"
+          },
+          "logical_epoch": 0,
+          "owner_generation": 0,
+          "partition": {
+            "agent_id": "agent:integration",
+            "cell_id": "act",
+            "principal_id": "principal:integration",
+            "run_id": "train:0"
+          }
+        },
+        {
+          "identity": {
+            "bundle_digest": "fbc258c56b9f3c46a86ba83391c1b582ce470a7023c7512368dac2458a38121d",
+            "configuration_digest": "7f09dacfd7710b6a8bd24a7a06c4414c223af0753b899a6849a246f5a3fe38be",
+            "effectful": false,
+            "implementation": "numeric_dot"
+          },
+          "logical_epoch": 0,
+          "owner_generation": 0,
+          "partition": {
+            "agent_id": "agent:integration",
+            "cell_id": "ctrl",
+            "principal_id": "principal:integration",
+            "run_id": "train:0"
+          }
+        },
+        {
+          "identity": {
+            "bundle_digest": "ee637a5dd03a848a01800bf11ddd3037c736e26741c1d463f056ee531c73e9eb",
+            "configuration_digest": "b69741ca076cad7aa7be91bfc87017acd631f5e91f69101b713a32451e1c3dc0",
+            "effectful": true,
+            "implementation": "host_tool"
+          },
+          "logical_epoch": 0,
+          "owner_generation": 0,
+          "partition": {
+            "agent_id": "agent:integration",
+            "cell_id": "learn",
+            "principal_id": "principal:integration",
+            "run_id": "train:0"
+          }
+        },
+        {
+          "identity": {
+            "bundle_digest": "573a5afa8f01a2fa2a52947d052fd574c588ca58541120736da080c5ead4bdae",
+            "configuration_digest": null,
+            "effectful": false,
+            "implementation": "shared-semantic-v1"
+          },
+          "logical_epoch": 2,
+          "owner_generation": 2,
+          "partition": {
+            "agent_id": "agent:integration",
+            "cell_id": "mem",
+            "principal_id": "principal:integration",
+            "run_id": "train:0"
+          }
+        },
+        {
+          "identity": {
+            "bundle_digest": "c151e41990894a08138d7a46dd26c44449fea90ae34e8df4f971488c521e4b39",
+            "configuration_digest": null,
+            "effectful": false,
+            "implementation": "shared-semantic-v1"
+          },
+          "logical_epoch": 0,
+          "owner_generation": 0,
+          "partition": {
+            "agent_id": "agent:integration",
+            "cell_id": "perc",
+            "principal_id": "principal:integration",
+            "run_id": "train:0"
+          }
+        },
+        {
+          "identity": {
+            "bundle_digest": "4c003cb2d9b62b72ba77aa45fe5dcf585a81e8707559f37f234e4574ee80c1b6",
+            "configuration_digest": null,
+            "effectful": false,
+            "implementation": "hepta.temporal.v1"
+          },
+          "logical_epoch": 1,
+          "owner_generation": 8,
+          "partition": {
+            "agent_id": "agent:integration",
+            "cell_id": "pred",
+            "principal_id": "principal:integration",
+            "run_id": "train:0"
+          }
+        },
+        {
+          "identity": {
+            "bundle_digest": "b15e8e83b499eea4e07a00157d986a8e6e34facc01c8b90a32e6fde0fb42e045",
+            "configuration_digest": "bae41daa0a0bc1cada772d0623facf3a6ad9eb8565870b232d0dd123fea1b937",
+            "effectful": false,
+            "implementation": "rule_verifier"
+          },
+          "logical_epoch": 0,
+          "owner_generation": 0,
+          "partition": {
+            "agent_id": "agent:integration",
+            "cell_id": "verify",
+            "principal_id": "principal:integration",
+            "run_id": "train:0"
+          }
+        }
+      ],
+      "population_plan_digest": "0c4e811729fc6ff9b6e5f2b4c66719f979aeb3b00d13c7de71d00cbfbcc2e4b6",
+      "schema": "hepta.joint-owner-snapshot.v1"
+    },
+    "checkpoint": {
+      "budget": {
+        "max_elapsed_ms": 60000,
+        "max_input_bytes": 65536,
+        "max_output_bytes": 65536,
+        "max_state_bytes": 65536,
+        "max_work_units": 1000000000
+      },
+      "digest": "df6815306b7f273081d8aea1a5ef642b540c4c3750dba50d51bca18c8fb1789a",
+      "epoch": 2,
+      "identity": {
+        "bundle_digest": "573a5afa8f01a2fa2a52947d052fd574c588ca58541120736da080c5ead4bdae",
+        "configuration_digest": null,
+        "effectful": false,
+        "implementation": "shared-semantic-v1"
+      },
+      "partition": {
+        "agent_id": "agent:integration",
+        "cell_id": "mem",
+        "principal_id": "principal:integration",
+        "run_id": "train:0"
+      },
+      "population": {
+        "cell_id": "mem",
+        "lineage": "MEM",
+        "logical_epoch": 2,
+        "plan_digest": "0c4e811729fc6ff9b6e5f2b4c66719f979aeb3b00d13c7de71d00cbfbcc2e4b6",
+        "trainable": "heads"
+      },
+      "remaining_work_units": 999999988178,
+      "retrieval_view": {
+        "action": [
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ]
+        ],
+        "goal": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "length": 8,
+        "outcome": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "profile": "99c3c6b96a67857e6a35021caa5339f7c22d55521a5121a42a827fe246308d83",
+        "rows": 256,
+        "schema": "hepta.integration.synthetic-teacher.v1",
+        "scope": "synthetic exogenous teacher under the same trusted host",
+        "selected_arrays_sha256": "429accf4c12a6d99c11ee4d18877faed2c1528c3bbeb6e2980c9d9136ffa7113"
+      },
+      "sequence": 259,
+      "state": {
+        "bundle_digest": "573a5afa8f01a2fa2a52947d052fd574c588ca58541120736da080c5ead4bdae",
+        "cell_id": "mem",
+        "observations": 0,
+        "partition": null,
+        "steps": 0
+      }
+    },
+    "decision": {
+      "evaluation_digest": "79281ea29985fd6168a81fc8a5fbb253419555fcf4f56b31758b8e831fc7a20a",
+      "evaluator_digest": "b0ae9d2013e32731b986fbe30ce2b1f5cd419e268d2e560cd21a23ef3f1e1d80",
+      "migration_digest": "574fdfb2d74af167cae0b7f22138a6e7992056d4a058dc0d2862cc4d98cf74fc",
+      "source_digest": "0712ed5ef4557480f5bc6ccd467f72f7399ca573f18545ea2189fbe55df97468"
+    },
+    "operation_id": "execution:host-to-native",
+    "population_policy_unchanged": true,
+    "proposal": {
+      "changed_component_fields": [
+        "composition",
+        "numeric_profile"
+      ],
+      "expected_group": {
+        "definition_digest": "cc2bd3ba10eeaba843a9cd18fdee46a4f0310601a9399a1dab68c3ca04edf787",
+        "group_epoch": 3,
+        "group_id": "integrated:seven",
+        "members": [
+          {
+            "identity": {
+              "bundle_digest": "efac66596426341dc5442e7f516672bbaf77a518b149475b9adc78913f1915cf",
+              "configuration_digest": "7f09dacfd7710b6a8bd24a7a06c4414c223af0753b899a6849a246f5a3fe38be",
+              "effectful": false,
+              "implementation": "numeric_dot"
+            },
+            "logical_epoch": 0,
+            "owner_generation": 0,
+            "partition": {
+              "agent_id": "agent:integration",
+              "cell_id": "act",
+              "principal_id": "principal:integration",
+              "run_id": "train:0"
+            }
+          },
+          {
+            "identity": {
+              "bundle_digest": "fbc258c56b9f3c46a86ba83391c1b582ce470a7023c7512368dac2458a38121d",
+              "configuration_digest": "7f09dacfd7710b6a8bd24a7a06c4414c223af0753b899a6849a246f5a3fe38be",
+              "effectful": false,
+              "implementation": "numeric_dot"
+            },
+            "logical_epoch": 0,
+            "owner_generation": 0,
+            "partition": {
+              "agent_id": "agent:integration",
+              "cell_id": "ctrl",
+              "principal_id": "principal:integration",
+              "run_id": "train:0"
+            }
+          },
+          {
+            "identity": {
+              "bundle_digest": "ee637a5dd03a848a01800bf11ddd3037c736e26741c1d463f056ee531c73e9eb",
+              "configuration_digest": "b69741ca076cad7aa7be91bfc87017acd631f5e91f69101b713a32451e1c3dc0",
+              "effectful": true,
+              "implementation": "host_tool"
+            },
+            "logical_epoch": 0,
+            "owner_generation": 0,
+            "partition": {
+              "agent_id": "agent:integration",
+              "cell_id": "learn",
+              "principal_id": "principal:integration",
+              "run_id": "train:0"
+            }
+          },
+          {
+            "identity": {
+              "bundle_digest": "573a5afa8f01a2fa2a52947d052fd574c588ca58541120736da080c5ead4bdae",
+              "configuration_digest": null,
+              "effectful": false,
+              "implementation": "shared-semantic-v1"
+            },
+            "logical_epoch": 2,
+            "owner_generation": 2,
+            "partition": {
+              "agent_id": "agent:integration",
+              "cell_id": "mem",
+              "principal_id": "principal:integration",
+              "run_id": "train:0"
+            }
+          },
+          {
+            "identity": {
+              "bundle_digest": "c151e41990894a08138d7a46dd26c44449fea90ae34e8df4f971488c521e4b39",
+              "configuration_digest": null,
+              "effectful": false,
+              "implementation": "shared-semantic-v1"
+            },
+            "logical_epoch": 0,
+            "owner_generation": 0,
+            "partition": {
+              "agent_id": "agent:integration",
+              "cell_id": "perc",
+              "principal_id": "principal:integration",
+              "run_id": "train:0"
+            }
+          },
+          {
+            "identity": {
+              "bundle_digest": "4c003cb2d9b62b72ba77aa45fe5dcf585a81e8707559f37f234e4574ee80c1b6",
+              "configuration_digest": null,
+              "effectful": false,
+              "implementation": "hepta.temporal.v1"
+            },
+            "logical_epoch": 1,
+            "owner_generation": 8,
+            "partition": {
+              "agent_id": "agent:integration",
+              "cell_id": "pred",
+              "principal_id": "principal:integration",
+              "run_id": "train:0"
+            }
+          },
+          {
+            "identity": {
+              "bundle_digest": "b15e8e83b499eea4e07a00157d986a8e6e34facc01c8b90a32e6fde0fb42e045",
+              "configuration_digest": "bae41daa0a0bc1cada772d0623facf3a6ad9eb8565870b232d0dd123fea1b937",
+              "effectful": false,
+              "implementation": "rule_verifier"
+            },
+            "logical_epoch": 0,
+            "owner_generation": 0,
+            "partition": {
+              "agent_id": "agent:integration",
+              "cell_id": "verify",
+              "principal_id": "principal:integration",
+              "run_id": "train:0"
+            }
+          }
+        ],
+        "population_plan_digest": "0c4e811729fc6ff9b6e5f2b4c66719f979aeb3b00d13c7de71d00cbfbcc2e4b6",
+        "schema": "hepta.joint-owner-snapshot.v1"
+      },
+      "migration_digest": "574fdfb2d74af167cae0b7f22138a6e7992056d4a058dc0d2862cc4d98cf74fc",
+      "native_contract": {
+        "component_class": "original exact SemanticComponent",
+        "implementation_sha256": "62fa2266285e23190ba43a8c8480498a969279956a600b20ab62d3cebfcb0e0d",
+        "kernel": {
+          "abi": "HIFQ24V1",
+          "core_sha256": "3275fb82a8c92c5cd225d77cab3971bba1931d2368c48bf9d638a8f70b7b7795",
+          "elf_sha256": "f8f821cacd077b054a7f6c7fc3cda6f78472651782a328d5f854b94bfe64ef1a",
+          "entrypoint": "cell_linear_infer",
+          "reused_qualified_artifact": true,
+          "source_commit": "616e2c1794badfeca74f1a612eef00a3b04f12ad",
+          "source_sha256": "88e28ad51f9801f0cbdb11ef0d8049a9e4d7f1b0e2f04eb386cf329c2a455f68"
+        },
+        "numeric": {
+          "feature_absolute_bound": 4,
+          "feature_coordinates": [
+            "cue0",
+            "cue1",
+            "cue2",
+            "cue3",
+            "bias1"
+          ],
+          "feature_quantization": "exact binary64 to Q24 ties-to-even; bias exactly one",
+          "host_probability": "original binary64 softmax",
+          "maximum_absolute_accumulator": 4796477356376064,
+          "parameters_q24": [
+            12631769,
+            16455633,
+            -34226729,
+            7916317,
+            -970537
+          ],
+          "probability_logit": "native raw Q48 accumulator divided by 2^48",
+          "raw_choice": "diagnostic only; class1 iff raw accumulator positive",
+          "rounded_q24_logit": "diagnostic only",
+          "schema": "hepta.native-mem-raw-q48.v1",
+          "two_logits": "symmetric -A/2^49,+A/2^49"
+        },
+        "provider_class": "NativeQ24SemanticPool",
+        "schema": "hepta.native-semantic-provider.v1"
+      },
+      "new_training": false,
+      "owner_implementation_sha256": "5e210fd2db08999b3547217981bff4cd7ddd6d44c0cbecf66acea33d6d44ee0f",
+      "parameter_training_lineage_preserved": true,
+      "schema": "hepta.execution-migration-proposal.v1",
+      "source_bundle": {
+        "artifact_id": "artifact:mem:native-policy",
+        "components": {
+          "base": "4b32602de61118121c92b1b8df15465a019b24f81f094b201f8e1fa6ff229eaf",
+          "calibration": "cead64b2614d9553ce7219d6f6ee8410dba6ff1d302a6d507ca3b18f8f38967d",
+          "cell_adapter": null,
+          "composition": "72e35ac8d0251bd7581204092bec26ea402e58eb855bf94c4585ccb39e6bbebc",
+          "encoder": "96a6fd7c9614ab7fcde55d64f9117a39f3c404ff055ea0c68e1a8c227aaa85d7",
+          "heads": "f52a33dcb8d1d3e3c413e1250d0ac1a6c385941bde07020ed0f7957cd218b585",
+          "normalizer": "aa020c8d24daac1135ca7acc57c09f6df405de2130c628422b2f08c84dd8601d",
+          "numeric_profile": "7d91ee3e0026dcc0f4f902cca5ab82a9f88baf0ec3be1aa1c7816cd79f742de3",
+          "organ_adapter": null,
+          "output_schema": "4016903608f598e23ef49e10d21a5d0f89571ed6d23227631be08fe569a4e923",
+          "state_schema": "2f15dcefcb1d2979c1a19106341540b9ad143640e1258ce59b1931da07d276d4",
+          "state_semantics": "1e9083fe841d8c6b704c3123736b1b1f63d4d6d12216b73294a7d63992850cdf",
+          "tokenizer": "8af671988dd25e2a44ae5d6bea5439deafe486067a25361683257f94f6d45728"
+        },
+        "generation": 2,
+        "rollback_predecessor": "2dc7761c70139ffc22d9862847ef4ba733b69a3c2a058fe792cc3fe091bc3255",
+        "training_lineage": {
+          "dataset": "79c8c9fa36325175ae87019e21b9f10b74963e98f5ea1da745b8b00d9d433269",
+          "evaluation_profile": "99c3c6b96a67857e6a35021caa5339f7c22d55521a5121a42a827fe246308d83",
+          "source_bundle": "2dc7761c70139ffc22d9862847ef4ba733b69a3c2a058fe792cc3fe091bc3255",
+          "update_rule": "db601ab46dd5e0d6edbe1ad65054620f8c6148f408c2910385456b26a3d58000"
+        }
+      },
+      "source_digest": "0712ed5ef4557480f5bc6ccd467f72f7399ca573f18545ea2189fbe55df97468",
+      "state_plan": {
+        "cursor": 17,
+        "decision": "explicit zero reset",
+        "new_binding": {
+          "cell_id": "mem",
+          "kernel_digest": "e10ccc85d1bca978a40719a6c5dfdbbc0b251d5878c7ca2c98e4513cbbd454e6",
+          "owner_generation": 2,
+          "snapshot_digest": "f36e2c0405858ee3e00f591075ad35c8ab93ea7f1208153ad2a1b82b16119440",
+          "width": 5
+        },
+        "old_binding": {
+          "cell_id": "mem",
+          "kernel_digest": "e10ccc85d1bca978a40719a6c5dfdbbc0b251d5878c7ca2c98e4513cbbd454e6",
+          "owner_generation": 1,
+          "snapshot_digest": "56b955af93fe0e384235c1ba0d50600ed2ba8f40c657953e443f41e29a2b1464",
+          "width": 5
+        },
+        "old_state_digest": "33b3e23db8af32c566366cf25084669851995c13ed6757938b55872a8ea4a2a5"
+      },
+      "target_bundle": {
+        "artifact_id": "artifact:mem:native-execution",
+        "components": {
+          "base": "4b32602de61118121c92b1b8df15465a019b24f81f094b201f8e1fa6ff229eaf",
+          "calibration": "cead64b2614d9553ce7219d6f6ee8410dba6ff1d302a6d507ca3b18f8f38967d",
+          "cell_adapter": null,
+          "composition": "ea1d224373b16e33e8cd4b7ed10504a9f3b92a91f434635acbe82e749837d013",
+          "encoder": "96a6fd7c9614ab7fcde55d64f9117a39f3c404ff055ea0c68e1a8c227aaa85d7",
+          "heads": "f52a33dcb8d1d3e3c413e1250d0ac1a6c385941bde07020ed0f7957cd218b585",
+          "normalizer": "aa020c8d24daac1135ca7acc57c09f6df405de2130c628422b2f08c84dd8601d",
+          "numeric_profile": "21d3cdf872a6e44532f10d3b13d9390095b697f9f26adf42d7af8f9d01e7dc6a",
+          "organ_adapter": null,
+          "output_schema": "4016903608f598e23ef49e10d21a5d0f89571ed6d23227631be08fe569a4e923",
+          "state_schema": "2f15dcefcb1d2979c1a19106341540b9ad143640e1258ce59b1931da07d276d4",
+          "state_semantics": "1e9083fe841d8c6b704c3123736b1b1f63d4d6d12216b73294a7d63992850cdf",
+          "tokenizer": "8af671988dd25e2a44ae5d6bea5439deafe486067a25361683257f94f6d45728"
+        },
+        "generation": 3,
+        "rollback_predecessor": "2dc7761c70139ffc22d9862847ef4ba733b69a3c2a058fe792cc3fe091bc3255",
+        "training_lineage": {
+          "dataset": "79c8c9fa36325175ae87019e21b9f10b74963e98f5ea1da745b8b00d9d433269",
+          "evaluation_profile": "99c3c6b96a67857e6a35021caa5339f7c22d55521a5121a42a827fe246308d83",
+          "source_bundle": "2dc7761c70139ffc22d9862847ef4ba733b69a3c2a058fe792cc3fe091bc3255",
+          "update_rule": "db601ab46dd5e0d6edbe1ad65054620f8c6148f408c2910385456b26a3d58000"
+        }
+      },
+      "target_identity": {
+        "bundle_digest": "573a5afa8f01a2fa2a52947d052fd574c588ca58541120736da080c5ead4bdae",
+        "configuration_digest": null,
+        "effectful": false,
+        "implementation": "shared-semantic-v1"
+      }
+    },
+    "request_digest": "a792566a9e8e982cca49bebc0eff2f475be2b13a8fe061bb8b6c30f95e92dafa",
+    "schema": "hepta.execution-migration-receipt.v1",
+    "source_owner_state": {
+      "bundle_digest": "cab9d89733e090dd8ba4c7bda21f7a70848317bee80f2a9d44b9ec49e9d0143a",
+      "cell_id": "mem",
+      "observations": 1,
+      "partition": "d4760188dd96762c2df9f077e75dc18337bd521197cc741e4ab3b8b416b25dda",
+      "steps": 1
+    },
+    "state_reset": {
+      "binding_digest": "60a3c726b0757f9a3bcb0c5339ef070451db781d004f17bf9e73ad63594a06f9",
+      "cursor": 17,
+      "migration_id": "execution:host-to-native",
+      "new_state_digest": "21a07a0dac02622e913aa8b2048117d785eef8f6bbcc2c2a547c0b636b0f4a75",
+      "old_binding_digest": "eecb893579f8a22b29ea4325e6e8dfc36e4adf917557116f1132481fedb30c9c",
+      "old_state_digest": "33b3e23db8af32c566366cf25084669851995c13ed6757938b55872a8ea4a2a5",
+      "policy": "explicit_zero_reset",
+      "reason": "explicit native-execution reset; no derivative transfer",
+      "replayed": false,
+      "schema": "hepta.cell.native-state-reset.v1"
+    },
+    "target_owner_state": {
+      "bundle_digest": "573a5afa8f01a2fa2a52947d052fd574c588ca58541120736da080c5ead4bdae",
+      "cell_id": "mem",
+      "observations": 0,
+      "partition": null,
+      "steps": 0
+    },
+    "training_lineage_preserved": true
+  },
+  "refusals": [
+    {
+      "case": "ordinary head adoption cannot change backend",
+      "native_calls": 0,
+      "reason": "update changed frozen components or contains no change",
+      "unchanged_database": true
+    },
+    {
+      "case": "wrong native Core identity",
+      "native_calls": 0,
+      "reason": "native source/Core/ELF identity differs",
+      "unchanged_database": true
+    },
+    {
+      "case": "missing separate execution decision",
+      "native_calls": 0,
+      "reason": "host did not qualify this exact execution migration",
+      "unchanged_database": true
+    },
+    {
+      "case": "changed learned parameters",
+      "native_calls": 0,
+      "reason": "native execution changed frozen parameters",
+      "unchanged_database": true
+    },
+    {
+      "case": "wrong numeric profile",
+      "native_calls": 0,
+      "reason": "target numeric/composition contract or bundle differs",
+      "unchanged_database": true
+    },
+    {
+      "case": "stale source snapshot for new consumption",
+      "native_calls": 0,
+      "reason": "consumer snapshot is no longer the accepted group",
+      "unchanged_database": true
+    },
+    {
+      "case": "stale execution predecessor",
+      "native_calls": 0,
+      "reason": "execution predecessor snapshot is stale",
+      "unchanged_database": true
+    }
+  ],
+  "reset_state": {
+    "binding_digest": "60a3c726b0757f9a3bcb0c5339ef070451db781d004f17bf9e73ad63594a06f9",
+    "cell_id": "mem",
+    "cursor": 17,
+    "eligibility": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "state_digest": "21a07a0dac02622e913aa8b2048117d785eef8f6bbcc2c2a547c0b636b0f4a75"
+  },
+  "source_execution_snapshot": {
+    "envelope_digest": "3f9c2720477d842ee3654155b02374cda1a4a984f5db017e7d6577c9a4ace226",
+    "execution_epoch": 0,
+    "execution_version": {
+      "bundle": {
+        "artifact_id": "artifact:mem:native-policy",
+        "components": {
+          "base": "4b32602de61118121c92b1b8df15465a019b24f81f094b201f8e1fa6ff229eaf",
+          "calibration": "cead64b2614d9553ce7219d6f6ee8410dba6ff1d302a6d507ca3b18f8f38967d",
+          "cell_adapter": null,
+          "composition": "72e35ac8d0251bd7581204092bec26ea402e58eb855bf94c4585ccb39e6bbebc",
+          "encoder": "96a6fd7c9614ab7fcde55d64f9117a39f3c404ff055ea0c68e1a8c227aaa85d7",
+          "heads": "f52a33dcb8d1d3e3c413e1250d0ac1a6c385941bde07020ed0f7957cd218b585",
+          "normalizer": "aa020c8d24daac1135ca7acc57c09f6df405de2130c628422b2f08c84dd8601d",
+          "numeric_profile": "7d91ee3e0026dcc0f4f902cca5ab82a9f88baf0ec3be1aa1c7816cd79f742de3",
+          "organ_adapter": null,
+          "output_schema": "4016903608f598e23ef49e10d21a5d0f89571ed6d23227631be08fe569a4e923",
+          "state_schema": "2f15dcefcb1d2979c1a19106341540b9ad143640e1258ce59b1931da07d276d4",
+          "state_semantics": "1e9083fe841d8c6b704c3123736b1b1f63d4d6d12216b73294a7d63992850cdf",
+          "tokenizer": "8af671988dd25e2a44ae5d6bea5439deafe486067a25361683257f94f6d45728"
+        },
+        "generation": 2,
+        "rollback_predecessor": "2dc7761c70139ffc22d9862847ef4ba733b69a3c2a058fe792cc3fe091bc3255",
+        "training_lineage": {
+          "dataset": "79c8c9fa36325175ae87019e21b9f10b74963e98f5ea1da745b8b00d9d433269",
+          "evaluation_profile": "99c3c6b96a67857e6a35021caa5339f7c22d55521a5121a42a827fe246308d83",
+          "source_bundle": "2dc7761c70139ffc22d9862847ef4ba733b69a3c2a058fe792cc3fe091bc3255",
+          "update_rule": "db601ab46dd5e0d6edbe1ad65054620f8c6148f408c2910385456b26a3d58000"
+        }
+      },
+      "execution_predecessor": null,
+      "identity": {
+        "bundle_digest": "cab9d89733e090dd8ba4c7bda21f7a70848317bee80f2a9d44b9ec49e9d0143a",
+        "configuration_digest": null,
+        "effectful": false,
+        "implementation": "shared-semantic-v1"
+      },
+      "provider": "original hosted SharedSemanticPool"
+    },
+    "policy": {
+      "current_models": [
+        {
+          "cell_id": "act",
+          "identity": {
+            "bundle_digest": "efac66596426341dc5442e7f516672bbaf77a518b149475b9adc78913f1915cf",
+            "configuration_digest": "7f09dacfd7710b6a8bd24a7a06c4414c223af0753b899a6849a246f5a3fe38be",
+            "effectful": false,
+            "implementation": "numeric_dot"
+          },
+          "logical_epoch": 0
+        },
+        {
+          "cell_id": "ctrl",
+          "identity": {
+            "bundle_digest": "fbc258c56b9f3c46a86ba83391c1b582ce470a7023c7512368dac2458a38121d",
+            "configuration_digest": "7f09dacfd7710b6a8bd24a7a06c4414c223af0753b899a6849a246f5a3fe38be",
+            "effectful": false,
+            "implementation": "numeric_dot"
+          },
+          "logical_epoch": 0
+        },
+        {
+          "cell_id": "learn",
+          "identity": {
+            "bundle_digest": "ee637a5dd03a848a01800bf11ddd3037c736e26741c1d463f056ee531c73e9eb",
+            "configuration_digest": "b69741ca076cad7aa7be91bfc87017acd631f5e91f69101b713a32451e1c3dc0",
+            "effectful": true,
+            "implementation": "host_tool"
+          },
+          "logical_epoch": 0
+        },
+        {
+          "cell_id": "mem",
+          "identity": {
+            "bundle_digest": "cab9d89733e090dd8ba4c7bda21f7a70848317bee80f2a9d44b9ec49e9d0143a",
+            "configuration_digest": null,
+            "effectful": false,
+            "implementation": "shared-semantic-v1"
+          },
+          "logical_epoch": 1
+        },
+        {
+          "cell_id": "perc",
+          "identity": {
+            "bundle_digest": "c151e41990894a08138d7a46dd26c44449fea90ae34e8df4f971488c521e4b39",
+            "configuration_digest": null,
+            "effectful": false,
+            "implementation": "shared-semantic-v1"
+          },
+          "logical_epoch": 0
+        },
+        {
+          "cell_id": "pred",
+          "identity": {
+            "bundle_digest": "4c003cb2d9b62b72ba77aa45fe5dcf585a81e8707559f37f234e4574ee80c1b6",
+            "configuration_digest": null,
+            "effectful": false,
+            "implementation": "hepta.temporal.v1"
+          },
+          "logical_epoch": 1
+        },
+        {
+          "cell_id": "verify",
+          "identity": {
+            "bundle_digest": "b15e8e83b499eea4e07a00157d986a8e6e34facc01c8b90a32e6fde0fb42e045",
+            "configuration_digest": "bae41daa0a0bc1cada772d0623facf3a6ad9eb8565870b232d0dd123fea1b937",
+            "effectful": false,
+            "implementation": "rule_verifier"
+          },
+          "logical_epoch": 0
+        }
+      ],
+      "envelope_digest": "6e96730e3e791f1de7a15ba7bb678446df9dfe4933904ae2613c378e42cb8d3c",
+      "groups": [
+        {
+          "definition_digest": "cc2bd3ba10eeaba843a9cd18fdee46a4f0310601a9399a1dab68c3ca04edf787",
+          "group_epoch": 2,
+          "group_id": "integrated:seven",
+          "members": [
+            {
+              "identity": {
+                "bundle_digest": "efac66596426341dc5442e7f516672bbaf77a518b149475b9adc78913f1915cf",
+                "configuration_digest": "7f09dacfd7710b6a8bd24a7a06c4414c223af0753b899a6849a246f5a3fe38be",
+                "effectful": false,
+                "implementation": "numeric_dot"
+              },
+              "logical_epoch": 0,
+              "owner_generation": 0,
+              "partition": {
+                "agent_id": "agent:integration",
+                "cell_id": "act",
+                "principal_id": "principal:integration",
+                "run_id": "train:0"
+              }
+            },
+            {
+              "identity": {
+                "bundle_digest": "fbc258c56b9f3c46a86ba83391c1b582ce470a7023c7512368dac2458a38121d",
+                "configuration_digest": "7f09dacfd7710b6a8bd24a7a06c4414c223af0753b899a6849a246f5a3fe38be",
+                "effectful": false,
+                "implementation": "numeric_dot"
+              },
+              "logical_epoch": 0,
+              "owner_generation": 0,
+              "partition": {
+                "agent_id": "agent:integration",
+                "cell_id": "ctrl",
+                "principal_id": "principal:integration",
+                "run_id": "train:0"
+              }
+            },
+            {
+              "identity": {
+                "bundle_digest": "ee637a5dd03a848a01800bf11ddd3037c736e26741c1d463f056ee531c73e9eb",
+                "configuration_digest": "b69741ca076cad7aa7be91bfc87017acd631f5e91f69101b713a32451e1c3dc0",
+                "effectful": true,
+                "implementation": "host_tool"
+              },
+              "logical_epoch": 0,
+              "owner_generation": 0,
+              "partition": {
+                "agent_id": "agent:integration",
+                "cell_id": "learn",
+                "principal_id": "principal:integration",
+                "run_id": "train:0"
+              }
+            },
+            {
+              "identity": {
+                "bundle_digest": "cab9d89733e090dd8ba4c7bda21f7a70848317bee80f2a9d44b9ec49e9d0143a",
+                "configuration_digest": null,
+                "effectful": false,
+                "implementation": "shared-semantic-v1"
+              },
+              "logical_epoch": 1,
+              "owner_generation": 1,
+              "partition": {
+                "agent_id": "agent:integration",
+                "cell_id": "mem",
+                "principal_id": "principal:integration",
+                "run_id": "train:0"
+              }
+            },
+            {
+              "identity": {
+                "bundle_digest": "c151e41990894a08138d7a46dd26c44449fea90ae34e8df4f971488c521e4b39",
+                "configuration_digest": null,
+                "effectful": false,
+                "implementation": "shared-semantic-v1"
+              },
+              "logical_epoch": 0,
+              "owner_generation": 0,
+              "partition": {
+                "agent_id": "agent:integration",
+                "cell_id": "perc",
+                "principal_id": "principal:integration",
+                "run_id": "train:0"
+              }
+            },
+            {
+              "identity": {
+                "bundle_digest": "4c003cb2d9b62b72ba77aa45fe5dcf585a81e8707559f37f234e4574ee80c1b6",
+                "configuration_digest": null,
+                "effectful": false,
+                "implementation": "hepta.temporal.v1"
+              },
+              "logical_epoch": 1,
+              "owner_generation": 8,
+              "partition": {
+                "agent_id": "agent:integration",
+                "cell_id": "pred",
+                "principal_id": "principal:integration",
+                "run_id": "train:0"
+              }
+            },
+            {
+              "identity": {
+                "bundle_digest": "b15e8e83b499eea4e07a00157d986a8e6e34facc01c8b90a32e6fde0fb42e045",
+                "configuration_digest": "bae41daa0a0bc1cada772d0623facf3a6ad9eb8565870b232d0dd123fea1b937",
+                "effectful": false,
+                "implementation": "rule_verifier"
+              },
+              "logical_epoch": 0,
+              "owner_generation": 0,
+              "partition": {
+                "agent_id": "agent:integration",
+                "cell_id": "verify",
+                "principal_id": "principal:integration",
+                "run_id": "train:0"
+              }
+            }
+          ],
+          "population_plan_digest": "0c4e811729fc6ff9b6e5f2b4c66719f979aeb3b00d13c7de71d00cbfbcc2e4b6",
+          "schema": "hepta.joint-owner-snapshot.v1"
+        }
+      ],
+      "owner_limits": {
+        "max_cells": 128,
+        "max_checkpoints": 4096,
+        "max_epochs": 4096,
+        "max_intents": 8192
+      },
+      "policy_epoch": 1,
+      "population_plan": {
+        "agent_id": "agent:integration",
+        "cells": [
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "act",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "3131c6b8f942b3ff5c82e9fba2aeff6fb0fa30d56026cf007dbca21a30d3c135",
+            "kernel": "numerical",
+            "lineage": "ACT",
+            "min_observations": 1,
+            "objective": "synthetic:act",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "ctrl",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "d3acfd20d706ca26b2e6ac2bbcbdc72986efd2f4dc834ca6266f6b9af6f74a56",
+            "kernel": "numerical",
+            "lineage": "CTRL",
+            "min_observations": 1,
+            "objective": "synthetic:ctrl",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "learn",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "5226db6d737759a1e0293d470d23b44e57c9bd111df62733f2067f412f444144",
+            "kernel": "tool_wrapper",
+            "lineage": "LEARN",
+            "min_observations": 1,
+            "objective": "synthetic:learn",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "mem",
+            "evaluation_profile": "99c3c6b96a67857e6a35021caa5339f7c22d55521a5121a42a827fe246308d83",
+            "family": "shared_semantic",
+            "initial_identity": "875c497c0005cceec5005f34e65ec1220533cb703654abf7036f584117e274b9",
+            "kernel": "shared_head",
+            "lineage": "MEM",
+            "min_observations": 256,
+            "objective": "synthetic:mem",
+            "total_work_units": 1000000000000,
+            "trainable": "heads",
+            "update_rule": "db601ab46dd5e0d6edbe1ad65054620f8c6148f408c2910385456b26a3d58000"
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "perc",
+            "evaluation_profile": null,
+            "family": "shared_semantic",
+            "initial_identity": "15c8cf3eba42bf1a98a42a6eb0cd34b64884c8f3c96354faec27e41ea2b017e9",
+            "kernel": "shared_head",
+            "lineage": "PERC",
+            "min_observations": 1,
+            "objective": "synthetic:perc",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "pred",
+            "evaluation_profile": "99c3c6b96a67857e6a35021caa5339f7c22d55521a5121a42a827fe246308d83",
+            "family": "stateful_temporal",
+            "initial_identity": "b2059a843cf10e2255c42cbdf339515447ae8ef98fb170847ed34bea37b34be1",
+            "kernel": "gru",
+            "lineage": "PRED",
+            "min_observations": 2048,
+            "objective": "synthetic:pred",
+            "total_work_units": 1000000000000,
+            "trainable": "kernel_and_heads",
+            "update_rule": "baa2752c92c23a03c88da2792866b0b2549c27ef5b05e194ec0aba491a3fb0ae"
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "verify",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "858ae481fba8733e2cd4c64ae671ae16a76311593fcef8396b0023a3f29451fd",
+            "kernel": "rule_verifier",
+            "lineage": "VERIFY",
+            "min_observations": 1,
+            "objective": "synthetic:verify",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          }
+        ],
+        "max_plastic_cells": 2,
+        "principal_id": "principal:integration",
+        "schema": "hepta.cell.population-plan.v1"
+      },
+      "population_plan_digest": "0c4e811729fc6ff9b6e5f2b4c66719f979aeb3b00d13c7de71d00cbfbcc2e4b6",
+      "schema": "hepta.policy-owner-snapshot.v1"
+    },
+    "schema": "hepta.execution-owner-snapshot.v1"
+  }
+}

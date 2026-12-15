@@ -32,7 +32,7 @@
 
 验收包括错误artifact、旧snapshot、缺decision、变参数、错误numeric和状态schema拒绝；成功切换、postcommit中断读回、完全回放零新调用。不得新建一个同时任意改候选和批准自己的全权owner绕过现有约束。
 
-对应八文件实现已独立审阅并远端冻结为 `9cd9d7fb025ac89fd32208e0b8a2c021badc40ae`；正式phase1801结果单独保留。它是原Python研究owner的有限扩展，主线Rust bundle切换仍需实际接入。
+对应八文件实现已独立审阅并远端冻结为 `9cd9d7fb025ac89fd32208e0b8a2c021badc40ae`；首次正式phase1801已通过，35次真实原生调用、7项拒绝、提交后真实退出/恢复和零native回放均有保留证据。它闭合原Python研究owner的有限扩展，主线Rust bundle切换仍需实际接入。
 
 ### P2：原生时序学习
 

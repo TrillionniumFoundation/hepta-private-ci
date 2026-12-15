@@ -110,7 +110,9 @@ Communication 横跨职责。早期“PRED 118 参数且 action 全零”“CTRL
 
 已新增并独立审阅 scope 受限的 execution migration：同一 SQLite 事务改变 MEM 执行身份、epoch、checkpoint 和 cohort，保留训练参数、目标、规则、PRED 状态以及历史回执，显式 reset MEM 状态和资格迹。原有单 Cell/group/policy 护栏继续生效。迁移前后的整体 CTRL 动作 margin 由 raw Q48 logit、sigmoid 和实际 PRED 概率共同校验；不用 head 分类相同代替动作相同。
 
-此包正式结果将在源码远端冻结后独立记录，当前不把开发期 4 行消费当正式结果。理论边界、近零梯度和有限 RSI 外层估计见 [数学契约](MATHEMATICAL_CONTRACTS.md)。
+八文件先推 `9cd9d7fb025ac89fd32208e0b8a2c021badc40ae`，首次正式 phase1801 已通过：16 个旧兼容案例、3 个极小 raw-margin fixture、16 个新后继案例共 **35 次实际原生前向调用**；oracle、replay、feedback 均零原生调用。四进程退出码为 `[76,0,0,0]`，调用数 `[1,7,8,0]`，完成真实提交后中断、恢复与完整回放。七项拒绝均保持数据库逻辑摘要不变。
+
+新 16 行均正确且满足完整 CTRL margin 界；最大概率差 `9.953e-10`，最大动作 margin 差 `1.9865e-9`，最小原动作 margin `0.9651`。这是固定已学候选的执行迁移和描述性接线结果，参数未更新，不能称第三代学习。原 16 组宿主结果保留旧身份；PRED 和 2,304 条既有训练观察未被改写。此增量闭合了此前“原生前向核与接受后继消费分离”的研究接口，主线 Rust 产品集成仍开放。见 [结果和全部尝试](../cell-native-execution-migration/RESULTS.md)。理论边界、近零梯度和有限 RSI 外层估计见 [数学契约](MATHEMATICAL_CONTRACTS.md)。
 
 ## 7. 必须保留的历史正负结果
 

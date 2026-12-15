@@ -91,10 +91,12 @@ distinguish new execution from historical evidence readback.
 | [Fresh native HIA inference](../cell-hia-native-inference/RESULTS.md) | 397 numerical cases + 4,096 retained rows; 8,986 actual native calls | Bounded numerical semantics and old-data engineering regression |
 | [Native learner and original consumer](../cell-native-policy-consumer/RESULTS.md) | 2,048 reproduced learning steps; separate rule/model decisions; 16 new consumer cases; actual postcommit exit and recovery | Trusted original research owner, hosted inference, no efficacy/RSI inference |
 | [Native coupled recurrence](../cell-hia-coupled-credit/RESULTS.md) | 384 trajectories; 12,984 actual calls; all 38,016 coordinate errors inside the declared bound | State and full sensitivity arithmetic; smooth-reference derivative, no optimizer yet |
+| [Explicit native execution migration](../cell-native-execution-migration/RESULTS.md) | 35 native calls; 7 unchanged-database refusals; real postcommit exit/recovery; zero native replay calls | Original research owner consumes actual HIA forward; fixed parameters, hosted sigmoid/PRED/transactions |
 
-An [explicit native execution migration](../cell-native-execution-migration/README.md)
-has also been independently reviewed before its formal source freeze. Its formal
-successor-consumption result will be reported separately when executed.
+The native execution migration was independently reviewed, published at
+`9cd9d7fb025ac89fd32208e0b8a2c021badc40ae`, and then passed its first formal
+phase-1801 run. This joins the previously separate native-forward and
+accepted-successor paths; it does not add a learning generation.
 
 These increments were published as source/protocol freezes before the full runs.
 They do not activate the main production runtime or merge the historical research
