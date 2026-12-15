@@ -128,3 +128,13 @@ python3 -B replay.py "$d" > replay.out && cmp results.json replay.out
 python3 -B adversary.py "$d" 16,500 16,250 32,250 64,165 64,150 128,140 128,125 > upper.out && cmp limits.json upper.out
 python3 -B thin.py "$d" 32,20000 64,16500 128,15500 256,15100 512,15000 1024,14900 2048,14800 4096,14900 > reduced.out && cmp reduced.json reduced.out
 ```
+
+## 结算输入校验
+
+预先冻结的 replay.score 用于已绑定归档，需要调用方保证输入合法。外部传入正无穷时，旧函数会在递推中视其为坏值，但缺口计数仅识别 NaN。冻结脚本保持原校验和。新增的 [checked.settle](checked.py) 在调用前统一检查数组形状、动作与权利数、情景、非负成本和有限性。缺失必须为一对 NaN，只有成交的缺失才计入缺口。计算溢出也会拒绝。本轮追加的设备下游重放采用这个入口。
+
+[复核](checked.json)覆盖 16 个非法输入、两种缺失对照，以及六钟归档逐小时的两种方向序列、全部时延和费用。12,072 次合法回放与已锁函数的七个输出字段逐项一致。
+
+```bash
+python3 -B checked.py "$R13/control/sample.npz" | cmp - checked.json
+```

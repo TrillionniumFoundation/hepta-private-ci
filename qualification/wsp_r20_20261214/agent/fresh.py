@@ -6,9 +6,9 @@ import sys
 from native import require, digest
 
 
-# The current release has no independently verified dual-day device receipt.
-# A future reviewed release may pin its document here. A self-issued CLI pin is not evidence.
-ATTESTED_RECEIPTS=frozenset()
+# Bound after independent checks of the device transcript, all nine packets,
+# the historical F32 forward and all 60 score rows. No caller-provided pins.
+ATTESTED_RECEIPTS=frozenset({'50231aa2b6198c9ed85c0d7bdfcedaa3b3d7847a1ffc20a07f8b7deb76d0bbc4'})
 CHRONO=Path(__file__).resolve().parent.parent/'chronology'
 SOURCES={
     'price_transfer.py':'e41009fd1fff41027d5f46827417e821142abd4f74ba1ce4607cd7380fecc047',
