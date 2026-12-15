@@ -35,7 +35,12 @@ def integrity():
             h,path=line.split(maxsplit=1)
             assert digest(index.parent/path.lstrip('*'))==h,path
     for index in ROOT.rglob('PUBLISH_MANIFEST.json'):
-        for name,info in read(index)['files'].items():
+        files=read(index)['files']
+        if isinstance(files,list):
+            assert len(files)==read(index)['file_count']
+            assert sum(row['size'] for row in files)==read(index)['total_bytes']
+            files={v['path']:dict(bytes=v['size'],sha256=v['sha256']) for v in files}
+        for name,info in files.items():
             f=index.parent/name
             assert digest(f)==info['sha256'] and f.stat().st_size==info['bytes'],f
     u=read('audit/union.json')
@@ -76,7 +81,8 @@ assert source==(p/'merged.hia').read_bytes()
     assert c['joint_now']['false_fire']-c['average_now']['false_fire']==209
     for folder,cmd in [('stream','check_archive.py'),('graph','verify_text.py'),('value','verify.py'),
         ('shared','verify.py'),('views','audit.py'),('scan','check_archive.py'),('scan','test_numeric.py'),
-        ('frontier','check_archive.py'),('frontier','test_separate.py'),('gates','test_gates.py')]:
+        ('frontier','check_archive.py'),('frontier','test_separate.py'),('slots','test_slots.py'),
+        ('slots','check_archive.py'),('tariff','audit.py'),('growth','check.py'),('gates','test_gates.py')]:
         execute(folder,cmd)
     for cmd in ['analysis.py','ledger.py']:execute('gates',cmd,'--verify')
     assert json.loads(execute('intent','review.py'))==read('intent/evidence/review.json')
@@ -109,6 +115,9 @@ def validate(args,temp):
         if args.hepta:
             execute('transfer','export.py',args.run,saved,temp/'export.json',args.hepta)
             assert read(temp/'export.json')==read('transfer/export.json')
+    if args.tau:
+        execute('use','verify.py',ROOT/'use/final_results','--tau',args.tau,'--intent',ROOT/'intent',
+                '--telecom',ROOT/'telecom')
     if args.tau and args.hepta:
         execute('intent','edge.py',args.tau,args.hepta,temp/'edge')
         for item in ('native.json','decoder.hia','sender.json'):
