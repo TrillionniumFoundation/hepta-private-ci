@@ -113,6 +113,8 @@ mod notes_channel;
 #[cfg(target_os = "linux")]
 mod notes_document_observer;
 #[cfg(target_os = "linux")]
+mod notes_organ;
+#[cfg(target_os = "linux")]
 mod notes_recovery_process;
 #[cfg(feature = "frozen-credit-preview")]
 mod objective_frozen_credit;
@@ -489,6 +491,10 @@ pub use notes_channel::AgentdNotesRecoveryChannel;
 #[cfg(target_os = "linux")]
 pub use notes_document_observer::AgentdNotesDocumentObserver;
 #[cfg(target_os = "linux")]
+pub use notes_organ::run_notes_organ;
+#[cfg(target_os = "linux")]
+pub use notes_organ::run_notes_organ_with_previous_recovery;
+#[cfg(target_os = "linux")]
 pub use notes_recovery_process::AgentdNotesPreviousRecoveryLaunch;
 pub use objective_input_replay::AgentdObjectiveReplayInputV1;
 pub use objective_input_replay::AgentdStoredObjectiveInputV1;
@@ -496,6 +502,7 @@ pub use objective_input_replay::ObjectiveInputReplayErrorV1;
 pub use objective_runtime::AgentdObjectiveInputOwnerV1;
 pub use objective_runtime::AgentdObservedObjectiveInputV1;
 pub use objective_runtime::ObjectiveInputCapacityV1;
+pub use objective_runtime::authbus_objective_claims;
 pub use plasticity_host::AgentdPlasticityAdmissionInputV1;
 pub use plasticity_host::AgentdPlasticityAnchorStoreV1;
 pub use plasticity_host::AgentdPlasticityHostErrorV1;
@@ -540,6 +547,7 @@ pub use prompt_runtime::PromptRuntimeStageDisposition;
 pub use runtime::run;
 pub use runtime_tasks::RuntimeTaskFailure;
 pub use runtime_tasks::RuntimeTasks;
+pub use state::AgentdNotesObjectiveConfig;
 pub use topology_plasticity_host::AgentdTopologyAdmissionInputV1;
 pub use topology_plasticity_host::AgentdTopologyAnchorStoreV1;
 pub use topology_plasticity_host::AgentdTopologyHostErrorV1;

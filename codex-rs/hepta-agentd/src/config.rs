@@ -99,6 +99,7 @@ pub struct AgentdConfig {
     evidence_recovery_frontier_file: Option<PathBuf>,
     evidence_recovery_frontier_trust_file: Option<PathBuf>,
     objective_profile_file: Option<PathBuf>,
+    notes_objective: Option<crate::AgentdNotesObjectiveConfig>,
     objective_input_owner: Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>>,
     authbus_checkpoint_file: Option<PathBuf>,
     cognitive_ranker: Option<std::sync::Arc<crate::PinnedCognitiveRanker>>,
@@ -257,6 +258,7 @@ impl AgentdConfig {
             evidence_recovery_frontier_file: None,
             evidence_recovery_frontier_trust_file: None,
             objective_profile_file: None,
+            notes_objective: None,
             objective_input_owner: None,
             authbus_checkpoint_file: None,
             cognitive_ranker: None,
@@ -736,6 +738,59 @@ impl AgentdConfig {
         &self,
     ) -> Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>> {
         self.objective_input_owner.clone()
+    }
+
+    /// One frozen literal Notes profile; no general AI executor.
+    pub fn with_notes_objective(
+        mut self,
+        config: crate::AgentdNotesObjectiveConfig,
+    ) -> Result<Self, AgentdError> {
+        config.validate()?;
+        if self.notes_objective.is_some() {
+            return Err(AgentdError::Invalid(
+                "Notes Objective adapter already configured".into(),
+            ));
+        }
+        self.notes_objective = Some(config);
+        Ok(self)
+    }
+
+    #[cfg(target_os = "linux")]
+    pub(crate) fn require_finite_notes_profile(&self) -> Result<(), AgentdError> {
+        if self.production_writer_host.is_none()
+            || self.notes_objective.is_none()
+            || self.authbus_trust_file.is_none()
+            || self.authbus_checkpoint_file.is_none()
+            || self.objective_profile_file.is_none()
+            || self.production_operations.is_some()
+            || self.dev_memory_owner_file.is_some()
+            || self.evidence_trust_file.is_some()
+            || self.evidence_recovery_frontier_file.is_some()
+            || self.evidence_recovery_frontier_trust_file.is_some()
+            || self.automation_effect_host_file.is_some()
+            || self.objective_input_owner.is_some()
+            || self.cognitive_ranker.is_some()
+            || self.native_memory_cell.is_some()
+            || self.native_memory_registration.is_some()
+            || self.cognitive_retrieval_mode != CognitiveRetrievalMode::Compatibility
+            || self.cognitive_retrieval_context.is_some()
+            || self.cognitive_retrieval_learning.is_some()
+            || self.plasticity_bootstrap.is_some()
+            || self.shared_terminal_bootstrap.is_some()
+            || self.cell_evidence_bootstrap.is_some()
+            || self.intuition_policy_host.is_some()
+            || self.intelligence_product_runner.is_some()
+            || self.intelligence_invocation_provider.is_some()
+        {
+            return Err(AgentdError::Invalid(
+                "finite Notes profile requires its original writer, Notes, AuthBus and admission owners without another execution plane".into(),
+            ));
+        }
+        Ok(())
+    }
+
+    pub(crate) fn notes_objective(&self) -> Option<crate::AgentdNotesObjectiveConfig> {
+        self.notes_objective.clone()
     }
 
     pub fn identity(&self) -> &AgentdIdentity {

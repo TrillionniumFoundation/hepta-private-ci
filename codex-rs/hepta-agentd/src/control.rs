@@ -28,6 +28,42 @@ const CONNECTION_CAPACITY: usize = 32;
 const IO_TIMEOUT: Duration = Duration::from_secs(2);
 const OVERLOAD_WRITE_TIMEOUT: Duration = Duration::from_millis(50);
 
+/// Static host composition keeps finite Organ dispatch out of the full router.
+/// Neither the request schema nor the peer chooses this profile.
+trait ControlProfile {
+    fn response(
+        state: &AgentdState,
+        request: crate::AgentdRequest,
+    ) -> impl std::future::Future<Output = Result<AgentdResponse, AgentdError>> + Send;
+}
+
+struct FullControlProfile;
+#[cfg(target_os = "linux")]
+struct NotesControlProfile;
+
+impl ControlProfile for FullControlProfile {
+    async fn response(
+        state: &AgentdState,
+        request: crate::AgentdRequest,
+    ) -> Result<AgentdResponse, AgentdError> {
+        state
+            .response(request.request_id, request.spawn_generation, request.method)
+            .await
+    }
+}
+
+#[cfg(target_os = "linux")]
+impl ControlProfile for NotesControlProfile {
+    async fn response(
+        state: &AgentdState,
+        request: crate::AgentdRequest,
+    ) -> Result<AgentdResponse, AgentdError> {
+        state
+            .notes_response(request.request_id, request.spawn_generation, request.method)
+            .await
+    }
+}
+
 pub(crate) struct AgentdControlServer {
     listener: UnixListener,
     #[cfg(unix)]
@@ -102,6 +138,79 @@ impl AgentdControlServer {
             });
         }
     }
+    #[cfg(target_os = "linux")]
+    pub(crate) async fn run_notes(mut self) -> Result<(), AgentdError> {
+        let mut connections = tokio::task::JoinSet::new();
+        let mut failure = None;
+        loop {
+            let accepted = tokio::select! {
+                biased;
+                _ = self.cancellation.cancelled() => break,
+                Some(completion) = connections.join_next(), if !connections.is_empty() => {
+                    retain_notes_connection_failure(&mut failure, completion);
+                    continue;
+                }
+                accepted = self.listener.accept() => accepted,
+            };
+            let stream = match accepted {
+                Ok(stream) => stream,
+                Err(error) => {
+                    failure.get_or_insert_with(|| error.into());
+                    break;
+                }
+            };
+            // Preserve the current kernel peer check before allocating a slot.
+            if let Err(error) = ensure_control_peer(&stream) {
+                eprintln!("rejecting unauthenticated Agentd control peer: {error}");
+                continue;
+            }
+            let Ok(permit) = Arc::clone(&self.connections).try_acquire_owned() else {
+                let mut stream = stream;
+                let _ = timeout(OVERLOAD_WRITE_TIMEOUT, async {
+                    stream.write_all(AGENTD_CONTROL_OVERLOAD_FRAME).await?;
+                    stream.shutdown().await
+                })
+                .await;
+                continue;
+            };
+            let state = Arc::clone(&self.state);
+            connections.spawn(async move {
+                let _permit = permit;
+                timeout(
+                    IO_TIMEOUT,
+                    serve_connection_for::<NotesControlProfile>(stream, state),
+                )
+                .await
+                .map_err(|_| AgentdError::Protocol("agentd control connection timed out".into()))?
+            });
+        }
+        // Stop admission, then join all accepted requests. Dropping this task
+        // drops the owned JoinSet; no accepted continuation is detached here.
+        while let Some(completion) = connections.join_next().await {
+            retain_notes_connection_failure(&mut failure, completion);
+        }
+        if let Some(error) = failure {
+            return Err(error);
+        }
+        Ok(())
+    }
+}
+
+#[cfg(target_os = "linux")]
+fn retain_notes_connection_failure(
+    failure: &mut Option<AgentdError>,
+    completion: Result<Result<(), AgentdError>, tokio::task::JoinError>,
+) {
+    let error = match completion {
+        Ok(Ok(())) => return,
+        Ok(Err(error)) => error,
+        Err(error) => {
+            AgentdError::Protocol(format!("agentd control connection task failed: {error}"))
+        }
+    };
+    if failure.is_none() {
+        *failure = Some(error);
+    }
 }
 
 impl Drop for AgentdControlServer {
@@ -151,6 +260,13 @@ fn control_socket_identity(path: &Path) -> std::io::Result<Option<(u64, u64)>> {
 }
 
 async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result<(), AgentdError> {
+    serve_connection_for::<FullControlProfile>(stream, state).await
+}
+
+async fn serve_connection_for<P: ControlProfile>(
+    stream: UnixStream,
+    state: Arc<AgentdState>,
+) -> Result<(), AgentdError> {
     let (reader, mut writer) = tokio::io::split(stream);
     let mut reader = BufReader::new(reader).take(MAX_CONTROL_FRAME_BYTES + 1);
     let mut frame = Vec::new();
@@ -170,15 +286,14 @@ async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result
             "unsupported agentd control schema",
         )
     } else {
-        match state
-            .response(request.request_id, request.spawn_generation, request.method)
-            .await
-        {
+        let request_id = request.request_id;
+        let spawn_generation = request.spawn_generation;
+        match P::response(&state, request).await {
             Ok(response) => response,
             Err(error) => error_response(
                 &state,
-                request.request_id,
-                request.spawn_generation,
+                request_id,
+                spawn_generation,
                 "request_rejected",
                 &error.to_string(),
             ),

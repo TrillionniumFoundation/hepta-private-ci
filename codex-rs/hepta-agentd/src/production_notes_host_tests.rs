@@ -407,3 +407,6 @@ async fn notes_recovered_writer_persists_lost_reply_and_retires_without_replay()
 
 #[path = "production_notes_gui_tests.rs"]
 mod gui_tests;
+
+#[path = "notes_objective_tests.rs"]
+mod objective_tests;

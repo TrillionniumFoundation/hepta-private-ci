@@ -100,6 +100,7 @@ fn expired_historical_request_matches_after_reopen_without_changing_journal() {
     .expect("reopen");
     let state = ObjectiveHostState {
         highest_sequences: replay_frontier(&journal).expect("frontier"),
+        notes_cursor: 0,
         journal,
     };
     assert_eq!(
