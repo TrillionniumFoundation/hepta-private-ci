@@ -95,6 +95,7 @@ use codex_hepta_supervisor::Supervisor;
 use codex_hepta_supervisor::SupervisorConfig;
 use codex_hepta_supervisor::TickReport;
 use codex_hepta_supervisor::UnixProcessDriver;
+use codex_uds::OwnerLocalStream;
 use codex_utils_absolute_path::AbsolutePathBuf;
 use core_test_support::responses;
 use core_test_support::responses::ResponseMock;
@@ -1521,7 +1522,7 @@ async fn matrixd_control_request(
     let request_id = request.request_id;
     let mut frame = serde_json::to_vec(&request)?;
     frame.push(b'\n');
-    let mut stream = UnixStream::connect(agent.layout.matrixd_control_socket()).await?;
+    let mut stream = OwnerLocalStream::connect(agent.layout.matrixd_control_socket()).await?;
     stream.write_all(&frame).await?;
     stream.shutdown().await?;
     let mut response_frame = Vec::new();

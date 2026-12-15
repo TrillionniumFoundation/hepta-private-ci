@@ -29,7 +29,9 @@ use codex_hepta_matrix_protocol::MatrixdSnapshot;
 use codex_hepta_matrix_store::MatrixDurableError;
 use codex_hepta_matrix_store::MatrixDurableStore;
 use codex_hepta_matrix_store::PendingApprovalKind;
-use codex_uds::UnixListener;
+use codex_uds::OwnerLocalIncoming;
+use codex_uds::OwnerLocalListener;
+#[cfg(unix)]
 use codex_uds::UnixStream;
 use tokio::io::AsyncBufReadExt;
 use tokio::io::AsyncReadExt;
@@ -44,7 +46,7 @@ use tokio_util::sync::CancellationToken;
 use crate::MatrixBridgeError;
 use crate::RemoteMatrixAppServerTransport;
 
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 const CONNECTION_CAPACITY: usize = 32;
 const IO_TIMEOUT: Duration = Duration::from_secs(2);
 const MAX_ERROR_MESSAGE_CHARS: usize = 512;
@@ -333,7 +335,8 @@ impl MatrixdControlState {
 }
 
 pub(crate) struct MatrixdControlServer {
-    listener: UnixListener,
+    listener: OwnerLocalListener,
+    #[cfg(unix)]
     socket_path: PathBuf,
     state: Arc<MatrixdControlState>,
     cancellation: CancellationToken,
@@ -341,17 +344,20 @@ pub(crate) struct MatrixdControlServer {
 }
 
 impl MatrixdControlServer {
-    #[cfg(unix)]
+    #[cfg(any(unix, windows))]
     pub(crate) async fn bind(
         socket_path: PathBuf,
         state: Arc<MatrixdControlState>,
         cancellation: CancellationToken,
     ) -> Result<Self, MatrixdControlError> {
+        #[cfg(unix)]
         prepare_socket(&socket_path).await?;
-        let listener = UnixListener::bind(&socket_path).await?;
+        let listener = OwnerLocalListener::bind(&socket_path).await?;
+        #[cfg(unix)]
         set_owner_only(&socket_path).await?;
         Ok(Self {
             listener,
+            #[cfg(unix)]
             socket_path,
             state,
             cancellation,
@@ -359,7 +365,7 @@ impl MatrixdControlServer {
         })
     }
 
-    #[cfg(not(unix))]
+    #[cfg(not(any(unix, windows)))]
     pub(crate) async fn bind(
         _socket_path: PathBuf,
         _state: Arc<MatrixdControlState>,
@@ -393,6 +399,7 @@ impl MatrixdControlServer {
     }
 }
 
+#[cfg(unix)]
 impl Drop for MatrixdControlServer {
     fn drop(&mut self) {
         if let Err(error) = std::fs::remove_file(&self.socket_path)
@@ -407,10 +414,10 @@ impl Drop for MatrixdControlServer {
 }
 
 async fn serve_connection(
-    stream: UnixStream,
+    stream: OwnerLocalIncoming,
     state: Arc<MatrixdControlState>,
 ) -> Result<(), MatrixdControlError> {
-    stream.ensure_current_user_peer()?;
+    let stream = stream.authenticate().await?;
     let (reader, mut writer) = tokio::io::split(stream);
     let mut reader = BufReader::new(reader).take(MAX_MATRIXD_CONTROL_FRAME_BYTES + 1);
     let mut frame = Vec::new();
@@ -565,11 +572,13 @@ mod tests {
     use codex_hepta_matrix_store::PendingApprovalDraft;
     use codex_hepta_paths::HeptaAgentLayout;
     use codex_hepta_paths::HeptaFleetRoot;
+    #[cfg(any(unix, windows))]
+    use codex_uds::OwnerLocalStream;
     use pretty_assertions::assert_eq;
     use tempfile::TempDir;
-    #[cfg(unix)]
+    #[cfg(any(unix, windows))]
     use tokio::io::AsyncBufReadExt;
-    #[cfg(unix)]
+    #[cfg(any(unix, windows))]
     use tokio::io::AsyncWriteExt;
 
     use super::*;
@@ -891,13 +900,16 @@ mod tests {
         Ok(())
     }
 
-    #[cfg(unix)]
+    #[cfg(any(unix, windows))]
     #[tokio::test]
     async fn health_tracks_real_task_state_and_owner_uds_serves_exact_identity() -> TestResult {
+        #[cfg(unix)]
         let mut builder = tempfile::Builder::new();
+        #[cfg(unix)]
         builder.prefix("hmx-");
         // An explicit short root must be usable as given; do not silently
         // fall back to a different filesystem when the caller selects it.
+        #[cfg(unix)]
         let temp = if let Some(socket_tmp) = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR") {
             let socket_tmp = std::path::PathBuf::from(socket_tmp);
             if !socket_tmp.is_absolute() {
@@ -950,6 +962,8 @@ mod tests {
                 builder.tempdir_in("/tmp")?
             }
         };
+        #[cfg(windows)]
+        let temp = TempDir::new()?;
         let fake = Arc::new(FakeTransport::default());
         let (state, connections) = state(&temp, fake).await?;
         let socket = layout(&temp, &agent_id()?)?
@@ -960,7 +974,7 @@ mod tests {
             MatrixdControlServer::bind(socket.clone(), Arc::clone(&state), cancel.clone()).await?;
         let task = tokio::spawn(server.run());
 
-        let mut stream = UnixStream::connect(&socket).await?;
+        let mut stream = OwnerLocalStream::connect(&socket).await?;
         let request = MatrixdRequest {
             schema_version: MATRIXD_CONTROL_SCHEMA_VERSION,
             request_id: 41,
