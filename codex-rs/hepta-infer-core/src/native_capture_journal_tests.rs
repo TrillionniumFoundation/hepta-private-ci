@@ -245,7 +245,23 @@ fn identity_drift_and_nonterminal_records_cannot_start_capture() -> TestResult {
 #[test]
 fn pending_captures_keep_space_for_their_own_responses() -> TestResult {
     let directory = Directory::new()?;
-    let mut owner = DurableInferenceControl::open(directory.path(), /*capacity*/ 3)?;
+    // This reservation-pressure case retains its original append-only scope.
+    // Supply the actual file without a pathname-replacement capability; the
+    // checkpoint composition cases separately cover the path-owning writer.
+    let mut options = OpenOptions::new();
+    options.create_new(true).read(true).append(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        options.mode(0o600);
+    }
+    let file = options.open(directory.path())?;
+    let mut owner = DurableInferenceControl::replay_file(
+        file,
+        directory.path(),
+        /*capacity*/ 3,
+        /*writer_lock*/ None,
+    )?;
     let first = request(&physical(&mut owner, "one")?)?;
     let second = request(&physical(&mut owner, "two")?)?;
     owner.begin_native_capture(first.clone())?;
@@ -431,3 +447,6 @@ fn uncertain_append_poison_fences_both_query_and_further_capture() -> TestResult
     assert_eq!(recovered.response, None);
     Ok(())
 }
+
+#[path = "native_capture_checkpoint_tests.rs"]
+mod checkpoint;

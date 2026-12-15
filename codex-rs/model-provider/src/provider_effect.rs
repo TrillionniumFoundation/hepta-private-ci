@@ -221,7 +221,7 @@ impl HttpProviderEffectContractAttestation {
         Sha256Digest::parse(contract_sha256.as_str().to_string())
             .map_err(|error| format!("invalid contract digest: {error}"))?;
         let statement = Self::statement_for(&contract_id, &contract_sha256, authority_epoch);
-        let verifying_key = VerifyingKey::from_bytes(pinned_key)
+        let verifying_key: VerifyingKey = VerifyingKey::from_bytes(pinned_key)
             .map_err(|error| format!("invalid pinned Ed25519 key: {error}"))?;
         if verifying_key.is_weak() {
             return Err("pinned Ed25519 key is weak".to_string());

@@ -78,6 +78,7 @@ fn cognitive_retrieval_mode_from_process_environment() -> Result<CognitiveRetrie
 }
 
 pub struct AgentdConfig {
+    borrowed_provider_auth_store: Option<codex_app_server::BorrowedProviderAuthStore>,
     identity: AgentdIdentity,
     registry: FleetRegistry,
     authbus_trust_file: Option<PathBuf>,
@@ -89,6 +90,7 @@ pub struct AgentdConfig {
     evidence_recovery_frontier_trust_file: Option<PathBuf>,
     objective_profile_file: Option<PathBuf>,
     objective_input_owner: Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>>,
+    predecision_input_owner: Option<std::sync::Arc<crate::AgentdPredecisionInputOwnerV1>>,
     authbus_checkpoint_file: Option<PathBuf>,
     cognitive_ranker: Option<std::sync::Arc<crate::PinnedCognitiveRanker>>,
     production_operations: Option<crate::AgentdProductionOperationRuntimeConfig>,
@@ -197,6 +199,7 @@ impl AgentdConfig {
         let app_server_socket = layout.app_server_socket().to_path_buf();
 
         Ok(Self {
+            borrowed_provider_auth_store: None,
             identity: AgentdIdentity {
                 agent_id,
                 layout,
@@ -220,6 +223,7 @@ impl AgentdConfig {
             evidence_recovery_frontier_trust_file: None,
             objective_profile_file: None,
             objective_input_owner: None,
+            predecision_input_owner: None,
             authbus_checkpoint_file: None,
             cognitive_ranker: None,
             production_operations: None,
@@ -246,6 +250,28 @@ impl AgentdConfig {
 
     pub(crate) fn dev_memory_owner_file(&self) -> Option<&Path> {
         self.dev_memory_owner_file.as_deref()
+    }
+
+    /// Attach an explicitly opened same-host provider store without changing
+    /// this agent's private data home or granting any learning authority.
+    pub fn with_borrowed_provider_auth_store(
+        mut self,
+        store: codex_app_server::BorrowedProviderAuthStore,
+    ) -> Result<Self, AgentdError> {
+        if self.borrowed_provider_auth_store.is_some() {
+            return Err(AgentdError::Invalid(
+                "provider auth store already configured".into(),
+            ));
+        }
+        store.require_runtime_home(&self.identity.home_root)?;
+        self.borrowed_provider_auth_store = Some(store);
+        Ok(self)
+    }
+
+    pub(crate) fn take_borrowed_provider_auth_store(
+        &mut self,
+    ) -> Option<codex_app_server::BorrowedProviderAuthStore> {
+        self.borrowed_provider_auth_store.take()
     }
 
     /// Explicit owner-managed public-key/route registry. No file is generated
@@ -684,6 +710,30 @@ impl AgentdConfig {
         &self,
     ) -> Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>> {
         self.objective_input_owner.clone()
+    }
+
+    /// Require durable structured input capture before the canonical runner.
+    /// Original objective capture must also be attached; no sharing is granted.
+    pub fn with_predecision_input_owner(
+        mut self,
+        owner: std::sync::Arc<crate::AgentdPredecisionInputOwnerV1>,
+    ) -> Result<Self, AgentdError> {
+        owner
+            .require_identity(&self.identity)
+            .map_err(|e| AgentdError::Invalid(e.to_string()))?;
+        if self.predecision_input_owner.is_some() {
+            return Err(AgentdError::Invalid(
+                "predecision input owner already configured".into(),
+            ));
+        }
+        self.predecision_input_owner = Some(owner);
+        Ok(self)
+    }
+
+    pub(crate) fn predecision_input_owner(
+        &self,
+    ) -> Option<std::sync::Arc<crate::AgentdPredecisionInputOwnerV1>> {
+        self.predecision_input_owner.clone()
     }
 
     pub fn identity(&self) -> &AgentdIdentity {

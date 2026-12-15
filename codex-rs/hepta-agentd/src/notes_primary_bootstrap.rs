@@ -95,9 +95,12 @@ async fn primary_notes_runtime_bounded(
             "primary Notes requires this unregistered recovered original owner".into(),
         ));
     }
-    verifier
-        .verify(writer.authority(), writer.owner_agent_id())
-        .map_err(AgentdError::GenerationFenced)?;
+    ProductionAuthorityVerifier::verify(
+        verifier.as_ref(),
+        writer.authority(),
+        writer.owner_agent_id(),
+    )
+    .map_err(AgentdError::GenerationFenced)?;
     tokio::time::timeout(
         remaining_before(deadline, total)?,
         writer.verify_current_authority(),

@@ -33,6 +33,7 @@ fn main() -> anyhow::Result<()> {
         let mut args = std::env::args_os().skip(1);
         let mut authbus_trust = None;
         let mut dev_memory_owner_file = None;
+        let mut borrowed_provider_auth_store: Option<PathBuf> = None;
         let mut intelligence_authority_file = None;
         let mut intelligence_authority_signer = None;
         let mut intelligence_authority_verifying_key = None;
@@ -59,7 +60,13 @@ fn main() -> anyhow::Result<()> {
             let path = args
                 .next()
                 .ok_or_else(|| anyhow::anyhow!("{flag:?} requires a value"))?;
-            if flag == "--authbus-trust-file" {
+            if flag == "--borrowed-provider-auth-store" {
+                anyhow::ensure!(
+                    borrowed_provider_auth_store.is_none(),
+                    "duplicate --borrowed-provider-auth-store"
+                );
+                borrowed_provider_auth_store = Some(path.into());
+            } else if flag == "--authbus-trust-file" {
                 anyhow::ensure!(authbus_trust.is_none(), "duplicate --authbus-trust-file");
                 authbus_trust = Some(path);
             } else if flag == "--dev-memory-owner-file" {
@@ -161,6 +168,15 @@ fn main() -> anyhow::Result<()> {
             } else {
                 anyhow::bail!("unknown Agentd argument {flag:?}");
             }
+        }
+        if let Some(source_home) = borrowed_provider_auth_store {
+            let store = codex_app_server::BorrowedProviderAuthStore::open_for_operator(
+                &source_home,
+                &config.identity().home_root,
+                &config.identity().workspace,
+            )
+            .await?;
+            config = config.with_borrowed_provider_auth_store(store)?;
         }
         match (
             intelligence_authority_file,

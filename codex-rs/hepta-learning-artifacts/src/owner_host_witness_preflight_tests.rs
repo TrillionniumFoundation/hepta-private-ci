@@ -240,6 +240,30 @@ fn owner_witness_current_before_checkpoint_failure_reconciles_exactly() {
         .owner
         .checkpoint_path(&id("operation"), ArtifactPublicationPhaseV1::WitnessDurable);
     fs::create_dir(&blocked).fixture("block the next checkpoint file");
+    let files = stored_files(fixture.directory.path(), &fixture.owner);
+    let error = fixture
+        .owner
+        .ensure_witness_durable(
+            &mut fixture.transaction,
+            &fixture.signed,
+            &fixture.withdrawals,
+            /*now*/ 20,
+        )
+        .fixture_error("a known invalid future checkpoint is rejected before publication");
+    assert!(matches!(error, ArtifactOwnerHostError::PathBoundary));
+    assert_eq!(fixture.transaction.snapshot(), before);
+    assert_eq!(
+        stored_files(fixture.directory.path(), &fixture.owner),
+        files
+    );
+    assert!(
+        fixture
+            .owner
+            .discover_current_head(/*now*/ 20)
+            .fixture("current remains absent")
+            .is_none()
+    );
+    fs::remove_dir(&blocked).fixture("remove only the deliberate preflight obstruction");
     fixture
         .owner
         .ensure_witness_durable(
@@ -248,7 +272,11 @@ fn owner_witness_current_before_checkpoint_failure_reconciles_exactly() {
             &fixture.withdrawals,
             /*now*/ 20,
         )
-        .fixture_error("CURRENT can commit before the checkpoint fails");
+        .fixture("actual durable witness and CURRENT");
+    // Build the crash cut after real CURRENT publication but before the next
+    // checkpoint became durable. The signed head and all prior checkpoints
+    // remain the original writer's bytes; no checkpoint is fabricated.
+    fs::remove_file(&blocked).fixture("simulate loss of only the final checkpoint");
     assert_eq!(
         fixture.transaction.phase(),
         ArtifactPublicationPhaseV1::WitnessDurable
@@ -264,9 +292,6 @@ fn owner_witness_current_before_checkpoint_failure_reconciles_exactly() {
     );
     let heads = stored_files(&fixture.directory.path().join("heads"), &fixture.owner);
     drop(fixture.owner);
-    // Remove only the deliberate test obstruction. Production recovery never
-    // deletes a corrupt checkpoint or rolls CURRENT back to the predecessor.
-    fs::remove_dir(blocked).fixture("release test-only filesystem obstruction");
     let key = signer();
     let scope_digest = withdrawal_scope().digest();
     let reopened = LearningArtifactOwnerHost::open_with_required_current_head(

@@ -21,3 +21,17 @@ layout, trailing punctuation, single-expression block layout and same-order
 derive grouping. Existing minimal dependency patches, upstream README files
 and license bytes are retained. This record does not claim a new runtime test
 result or a successful full-repository formatting check.
+
+## Explicit verifier dispatch follow-up
+
+The two generic JWS decode functions in src/jose/jws.rs now spell the existing
+V: Verifier calls as Verifier::verify(verifier, ...). This makes the selected
+trait explicit to repository caller analysis. Both calls retain the same borrowed
+&V, payload and signature slice, associated output and error types, and error
+context. The verifier implementation, algorithms, public bounds, and dependency
+patch remain unchanged.
+
+This is a source syntax clarification after the formatting record above, rather
+than an additional formatting-only change. The historical formatting hashes
+continue to describe that earlier stage. This note does not claim new native or
+cryptographic qualification.

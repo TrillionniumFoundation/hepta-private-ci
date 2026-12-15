@@ -5,6 +5,8 @@
 //! It does not implement a second runtime kernel or a fleet-wide message bus.
 
 mod app_runtime;
+#[cfg(target_os = "linux")]
+mod artifact_original_head;
 mod authbus_checkpoint;
 mod authbus_dispatch;
 mod authbus_ingress;
@@ -53,6 +55,11 @@ mod intuition_policy;
 mod intuition_policy_service;
 mod intuition_policy_serving;
 mod lane_b_runtime;
+#[cfg(target_os = "linux")]
+mod learning_owner_command_channel;
+mod learning_owner_journal;
+#[cfg(target_os = "linux")]
+mod learning_owner_peer;
 mod native_memory;
 mod native_memory_context_binding;
 #[cfg(test)]
@@ -85,6 +92,7 @@ mod plasticity_learning_producer;
 mod plasticity_owner_evidence;
 mod plasticity_process_bootstrap;
 mod plasticity_runtime;
+mod predecision_input;
 mod production_writer_host;
 mod prompt_runtime;
 mod qualification_writer;
@@ -98,6 +106,18 @@ mod shared_terminal_publication;
 mod shared_terminal_runtime;
 mod shared_terminal_source_binding;
 mod state;
+#[cfg(target_os = "linux")]
+pub use artifact_original_head::ArtifactHeadSigningConfigV1;
+#[cfg(target_os = "linux")]
+pub use artifact_original_head::OriginalArtifactHeadConnectionV1;
+#[cfg(target_os = "linux")]
+pub use artifact_original_head::OriginalArtifactHeadErrorV1;
+#[cfg(target_os = "linux")]
+pub use artifact_original_head::OriginalArtifactHeadOwnerV1;
+#[cfg(target_os = "linux")]
+pub use artifact_original_head::OriginalArtifactRegistrySourceClientV1;
+#[cfg(target_os = "linux")]
+pub use artifact_original_head::OriginalArtifactRegistrySourceOwnerV1;
 pub use cross_owner_terminal::CrossOwnerTerminalPreviewV1;
 pub use cross_owner_terminal::CrossOwnerTerminalRecipientPolicyV1;
 pub use cross_owner_terminal::CrossOwnerTerminalReuseRequestV1;
@@ -114,6 +134,9 @@ pub use hcsn_pen_model::HcsnPenModelErrorV1;
 pub use hcsn_pen_model::HcsnPenModelPredictionV1;
 pub use hcsn_pen_model::HcsnPenPhaseProfileV1;
 pub use hcsn_pen_model::PublishedHcsnPenPhaseModelV1;
+pub use learning_owner_journal::LearningOriginalOwnerErrorV1;
+#[cfg(target_os = "linux")]
+pub use learning_owner_peer::LearningIterationEvidencePeerV1;
 pub use shared_dense_cell::AgentdSharedDenseReplayHostV1;
 pub use shared_dense_cell::SharedDenseCandidateV1;
 pub use shared_dense_cell::SharedDenseCellError;
@@ -376,6 +399,12 @@ pub use plasticity_runtime::PlasticityRuntimeCallErrorV1;
 pub use plasticity_runtime::PlasticityRuntimeHandleV1;
 pub use plasticity_runtime::PlasticityRuntimeOwnerV1;
 pub use plasticity_runtime::plasticity_runtime_channel_v1;
+pub use predecision_input::AgentdObservedInvocationInputV1;
+pub use predecision_input::AgentdPredecisionInputOwnerV1;
+pub use predecision_input::PredecisionInputErrorV1;
+pub use predecision_input::PredecisionInputScopeV1;
+pub use predecision_input::descriptive_calibrated_request_bytes_v1;
+pub use predecision_input::descriptive_calibrated_request_from_bytes_v1;
 pub use production_writer_host::AgentdFinalUseGrantProvider;
 pub use production_writer_host::AgentdProductionOperationRuntimeConfig;
 pub use production_writer_host::AgentdProductionWriterHost;
@@ -494,14 +523,14 @@ mod calculator_channel;
 mod calculator_deadline;
 #[cfg(target_os = "linux")]
 mod calculator_recovery_process;
+#[cfg(all(test, target_os = "linux"))]
+mod helper_readiness_test_support;
 #[cfg(unix)]
 mod notes_channel;
 #[cfg(target_os = "linux")]
 mod notes_document_observer;
 #[cfg(target_os = "linux")]
 mod notes_recovery_process;
-#[cfg(all(test, target_os = "linux"))]
-mod helper_readiness_test_support;
 
 #[cfg(target_os = "linux")]
 pub use calculator_channel::AgentdCalculatorChannel;
@@ -519,11 +548,11 @@ pub use notes_document_observer::AgentdNotesDocumentObserver;
 pub use notes_recovery_process::AgentdNotesPreviousRecoveryLaunch;
 
 #[cfg(target_os = "linux")]
-mod authority_host_registration;
+mod authority_host_lane_paths;
 #[cfg(target_os = "linux")]
 mod authority_host_process;
 #[cfg(target_os = "linux")]
-mod authority_host_lane_paths;
+mod authority_host_registration;
 #[cfg(target_os = "linux")]
 mod authority_writer_registration;
 #[cfg(target_os = "linux")]

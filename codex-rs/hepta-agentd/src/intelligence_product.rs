@@ -653,7 +653,7 @@ fn verify_authority_file(
             requested.clone(),
         ));
     }
-    let verifying_key = VerifyingKey::from_bytes(&verifier.verifying_key)
+    let verifying_key: VerifyingKey = VerifyingKey::from_bytes(&verifier.verifying_key)
         .map_err(|_| CanonicalIntelligenceError::FreshnessUnavailable(requested.clone()))?;
     let signature_bytes: [u8; 64] = file
         .signature

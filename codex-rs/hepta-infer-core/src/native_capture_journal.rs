@@ -17,7 +17,11 @@ use super::native::NativeRunRecord;
 use super::validate_digest;
 use super::validate_identity;
 
+#[path = "native_capture_checkpoint.rs"]
+mod checkpoint;
+
 pub(super) const JOURNAL_PREFIX: &str = "native-capture-v1|";
+pub(super) const CHECKPOINT_PREFIX: &str = "native-capture-checkpoint-v1|";
 pub const MAX_CAPTURE_REQUEST_BYTES_V1: usize = 64 * 1024;
 pub const MAX_CAPTURE_RESPONSE_BYTES_V1: usize = 256 * 1024;
 const RESPONSE_RESERVE_BYTES: u64 = (MAX_CAPTURE_RESPONSE_BYTES_V1 * 6 + 4096) as u64;
@@ -88,6 +92,9 @@ pub fn native_capture_request_v1(
 #[derive(Clone, Debug, Default)]
 pub(super) struct NativeCaptureJournal {
     pub(super) records: BTreeMap<String, NativeCaptureRecordV1>,
+    // Retain the actual physical cut observed by Begin, including through later
+    // native usage refinements. The public exact-current check stays unchanged.
+    physical: BTreeMap<String, NativeRunRecord>,
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -134,12 +141,19 @@ impl DurableInferenceControl {
         let encoded = encode(&event)?;
         // Keep the original native dispatch/output headroom, and leave space
         // for the bounded response before asking the external Observer.
+        let generation_reserved = self.generation.reserved_bytes()?;
         let reserved = self
             .journal_bytes
             .checked_add(encoded.len() as u64)
             .and_then(|bytes| bytes.checked_add(self.capture.pending_response_bytes()))
             .and_then(|bytes| bytes.checked_add(RESPONSE_RESERVE_BYTES))
-            .and_then(|bytes| bytes.checked_add(2 * super::MAX_JOURNAL_LINE_BYTES as u64))
+            .and_then(|bytes| {
+                bytes.checked_add(
+                    self.reserved_headroom_bytes
+                        .max(2 * super::MAX_JOURNAL_LINE_BYTES as u64),
+                )
+            })
+            .and_then(|bytes| bytes.checked_add(generation_reserved))
             .ok_or(Error::ArithmeticOverflow)?;
         if reserved > super::MAX_JOURNAL_BYTES {
             return Err(Error::CapacityExceeded);
@@ -278,6 +292,8 @@ impl NativeCaptureJournal {
                 if self.records.contains_key(&request.native_request_id) {
                     return Err(Error::Conflict);
                 }
+                self.physical
+                    .insert(request.native_request_id.clone(), physical.clone());
                 self.records.insert(
                     request.native_request_id.clone(),
                     NativeCaptureRecordV1 {

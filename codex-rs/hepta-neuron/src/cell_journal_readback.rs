@@ -1,17 +1,21 @@
 //! Read-only access to a completely acknowledged Cell journal.
 
 use std::fs::File;
+use std::sync::Arc;
 
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
 use super::CellJournalPartitionV1;
 use super::check_journal_limits;
+use super::guarded_header;
 use super::header;
 use super::replay_journal;
 use crate::AnchorWitnessStore;
 use crate::CellDecisionReceiptV1;
 use crate::CellExecutionError;
+use crate::CellGenerationCurrentV1;
+use crate::CellGenerationOwnerBindingV1;
 use crate::CellInferenceAdmissionV1;
 use crate::CellOwnerSnapshotV1;
 use crate::CellScopeV1;
@@ -27,6 +31,10 @@ pub struct CellOwnerJournalReadbackV1<W: AnchorWitnessStore> {
     owner: CellPartitionOwnerV1,
     witness: W,
     head: JournalAnchor,
+    current: Option<(
+        Arc<dyn CellGenerationCurrentV1>,
+        CellGenerationOwnerBindingV1,
+    )>,
 }
 
 impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
@@ -40,8 +48,41 @@ impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
         specs: Vec<CellJournalPartitionV1>,
         max_records: usize,
     ) -> Result<Self, CellExecutionError> {
+        Self::open_inner(file, witness, specs, max_records, /*current*/ None)
+    }
+
+    /// Read the exact acknowledged guarded cut through the existing shared
+    /// reader. This route retains no writer, repair, append or witness-CAS path.
+    pub fn open_guarded(
+        file: File,
+        witness: W,
+        specs: Vec<CellJournalPartitionV1>,
+        max_records: usize,
+        binding: CellGenerationOwnerBindingV1,
+        current: Arc<dyn CellGenerationCurrentV1>,
+    ) -> Result<Self, CellExecutionError> {
+        Self::open_inner(file, witness, specs, max_records, Some((current, binding)))
+    }
+
+    fn open_inner(
+        file: File,
+        witness: W,
+        specs: Vec<CellJournalPartitionV1>,
+        max_records: usize,
+        current: Option<(
+            Arc<dyn CellGenerationCurrentV1>,
+            CellGenerationOwnerBindingV1,
+        )>,
+    ) -> Result<Self, CellExecutionError> {
         check_journal_limits(&specs, max_records)?;
-        let header = header(&specs)?;
+        let header = if let Some((guard, binding)) = &current {
+            guard
+                .check_current(binding)
+                .map_err(|_| CellExecutionError::OwnerUnavailable)?;
+            guarded_header(&specs, max_records, binding)?
+        } else {
+            header(&specs)?
+        };
         let mut file =
             LockedFile::acquire_shared(file).map_err(|_| CellExecutionError::OwnerUnavailable)?;
         let head = witness
@@ -57,6 +98,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
             owner: replayed.owner,
             witness,
             head,
+            current,
         };
         readback.require_current()?;
         Ok(readback)
@@ -91,6 +133,11 @@ impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
     }
 
     fn require_current(&self) -> Result<(), CellExecutionError> {
+        if let Some((current, binding)) = &self.current {
+            current
+                .check_current(binding)
+                .map_err(|_| CellExecutionError::OwnerUnavailable)?;
+        }
         if self
             .witness
             .current()
@@ -98,6 +145,11 @@ impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
             != Some(self.head)
         {
             return Err(CellExecutionError::CommitUncertain);
+        }
+        if let Some((current, binding)) = &self.current {
+            current
+                .check_current(binding)
+                .map_err(|_| CellExecutionError::OwnerUnavailable)?;
         }
         Ok(())
     }

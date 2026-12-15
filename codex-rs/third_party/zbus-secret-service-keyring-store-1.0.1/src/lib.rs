@@ -50,6 +50,15 @@ Note that existing items created or updated by 3rd party applications may have
 additional attributes; such items will be found when searching for items with
 the same service and user.
 
+## Compatibility with keyring 3.x default entries
+
+Consumers migrating existing default entries may explicitly use
+[`Store::build_legacy_default`]. It first searches all collections for the service,
+username, and `target=default`. If there are no matches, it searches only the
+default collection by service and username, preserving keyring 3.x's fallback.
+That fallback does not additionally filter an item's target attribute.
+The ordinary store builder and its target-optional behavior are unchanged.
+
 ## Features
 
 This crate has no features of its own: all of its features are simply passed
@@ -111,3 +120,7 @@ pub mod store;
 pub use store::Store;
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+#[path = "legacy_default_tests.rs"]
+mod legacy_default_tests;

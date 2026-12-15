@@ -90,23 +90,23 @@ fn current_pending(
         .path()
         .join("transactions")
         .join(format!("{digest}-3.checkpoint"));
-    if phase == ArtifactPublicationPhaseV1::RegistryDurable {
-        fs::create_dir(&blocked).fixture("block only the next checkpoint");
-    }
-    let result = fixture.service.host.ensure_witness_durable(
-        &mut fixture.transaction,
-        &fixture.request.signed_current_head,
-        fixture.service.withdrawal_registry(),
-        fixture.request.now,
-    );
+    fixture
+        .service
+        .host
+        .ensure_witness_durable(
+            &mut fixture.transaction,
+            &fixture.request.signed_current_head,
+            fixture.service.withdrawal_registry(),
+            fixture.request.now,
+        )
+        .fixture("actual durable witness and CURRENT");
     match phase {
         ArtifactPublicationPhaseV1::RegistryDurable => {
-            result.fixture_error("real CURRENT may commit before checkpoint failure");
-            fs::remove_dir(blocked).fixture("release the test-only obstruction");
+            // Retain real CURRENT and the complete original registry prefix,
+            // modeling a crash before only the next checkpoint was durable.
+            fs::remove_file(blocked).fixture("simulate loss of the trailing checkpoint");
         }
-        ArtifactPublicationPhaseV1::WitnessDurable => {
-            result.fixture("actual WitnessDurable");
-        }
+        ArtifactPublicationPhaseV1::WitnessDurable => {}
         _ => panic!("fixture requires an actual CURRENT and an unacknowledged phase"),
     }
     assert_eq!(

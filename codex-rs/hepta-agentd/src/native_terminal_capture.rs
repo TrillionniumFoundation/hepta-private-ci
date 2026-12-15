@@ -103,7 +103,8 @@ impl SharedTerminalRuntimeOwnerV1 {
                     // Both signatures are checked using the same live owner's trust.
                     // Sample after Memory I/O, writer acquisition and witness reads.
                     let now = SharedTerminalClockV1::NativeMilliseconds.now()?;
-                    let verifier = writer.verifier();
+                    let verifier: &codex_hepta_learning_ledger::LearningEvidenceVerifierV1 =
+                        writer.verifier();
                     let observer = verifier
                         .verify(
                             LearningEvidenceRoleV1::Observer,

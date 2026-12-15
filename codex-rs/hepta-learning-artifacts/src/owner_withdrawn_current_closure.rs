@@ -116,7 +116,7 @@ impl LearningArtifactOwnerHost {
             {
                 continue;
             }
-            let record = decode_withdrawn_current_closure(&read_small_record(
+            let record = decode_withdrawn_current_closure(&read_terminal_record(
                 &entry.path(),
                 MAX_SMALL_RECORD_BYTES,
             )?)?;
@@ -144,7 +144,7 @@ impl LearningArtifactOwnerHost {
         &self,
         operation: &StableId,
     ) -> Result<Option<ArtifactWithdrawnCurrentClosureV1>, ArtifactOwnerHostError> {
-        let bytes = match read_small_record(
+        let bytes = match read_terminal_record(
             &self.withdrawn_current_closure_path(operation),
             MAX_SMALL_RECORD_BYTES,
         ) {

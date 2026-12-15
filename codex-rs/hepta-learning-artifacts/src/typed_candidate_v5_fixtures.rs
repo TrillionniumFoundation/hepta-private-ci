@@ -195,7 +195,7 @@ impl Fixture {
             signature: [0; 64],
         };
         signed.signature = self.selector_key.sign(&signed.signing_bytes()).to_bytes();
-        let verifier = must(ArtifactSelectionVerifierV1::new(
+        let verifier: ArtifactSelectionVerifierV1 = must(ArtifactSelectionVerifierV1::new(
             ArtifactSelectionTrustV1 {
                 registry_id: id("registry"),
                 withdrawal_scope_digest: digest("scope"),

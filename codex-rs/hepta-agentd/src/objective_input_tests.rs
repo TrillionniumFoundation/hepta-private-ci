@@ -22,6 +22,10 @@ use serde_json::json;
 use std::os::unix::fs::PermissionsExt;
 use std::sync::Arc;
 use tokio_util::sync::CancellationToken;
+
+#[path = "predecision_input_tests.rs"]
+mod predecision;
+
 fn id(value: &str) -> StableId {
     StableId::new(value).unwrap()
 }

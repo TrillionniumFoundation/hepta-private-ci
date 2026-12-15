@@ -11,6 +11,12 @@ use keyring_core::error::Result;
 
 use crate::service::Service;
 
+#[derive(Debug, Clone, Copy)]
+enum SearchMode {
+    Attributes,
+    LegacyDefault,
+}
+
 /// The specifier for an item in the secret-service.
 ///
 /// The label and target are captured from the modifiers
@@ -18,6 +24,7 @@ use crate::service::Service;
 /// available when a matching item needs to be created.
 pub struct Specifier {
     ss: Arc<Service<'static>>,
+    search_mode: SearchMode,
     pub label: String,
     pub target: Option<String>,
     pub service: String,
@@ -27,6 +34,7 @@ pub struct Specifier {
 impl std::fmt::Debug for Specifier {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("Specifier")
+            .field("search_mode", &self.search_mode)
             .field("label", &self.label)
             .field("target", &self.target)
             .field("service", &self.service)
@@ -44,12 +52,39 @@ impl Specifier {
         service: &str,
         user: &str,
     ) -> Arc<Self> {
+        Self::new_with_search_mode(ss, label, target, service, user, SearchMode::Attributes)
+    }
+
+    pub(crate) fn new_legacy_default(
+        ss: Arc<Service<'static>>,
+        service: &str,
+        user: &str,
+    ) -> Arc<Self> {
+        Self::new_with_search_mode(
+            ss,
+            /*label*/ None,
+            Some("default"),
+            service,
+            user,
+            SearchMode::LegacyDefault,
+        )
+    }
+
+    fn new_with_search_mode(
+        ss: Arc<Service<'static>>,
+        label: Option<&str>,
+        target: Option<&str>,
+        service: &str,
+        user: &str,
+        search_mode: SearchMode,
+    ) -> Arc<Self> {
         let label = match label {
             None => format!("keyring:{user}@{service}"),
             Some(l) => l.to_string(),
         };
         Arc::new(Self {
             ss,
+            search_mode,
             label,
             target: target.map(|s| s.to_string()),
             service: service.to_string(),
@@ -83,7 +118,12 @@ impl Specifier {
     }
 
     fn get_unique_item(&self) -> Result<OwnedObjectPath> {
-        let paths = self.ss.find_matching_items(&self.search_attributes())?;
+        let paths = match self.search_mode {
+            SearchMode::Attributes => self.ss.find_matching_items(&self.search_attributes())?,
+            SearchMode::LegacyDefault => self
+                .ss
+                .find_legacy_default_items(&self.service, &self.user)?,
+        };
         match paths.len() {
             0 => Err(Error::NoEntry),
             1 => Ok(paths[0].clone()),

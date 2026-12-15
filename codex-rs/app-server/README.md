@@ -2,6 +2,35 @@
 
 `codex app-server` is the interface Codex uses to power rich interfaces such as the [Codex VS Code extension](https://marketplace.visualstudio.com/items?itemName=openai.chatgpt).
 
+## Embedding-owned provider authentication
+
+An embedding may explicitly open `BorrowedProviderAuthStore::open_for_operator`
+and supply it through `AppServerRuntimeOptions::borrowed_provider_auth_store`.
+The default is absent. This Unix-only capability references an existing same-user,
+file-backed ordinary ChatGPT login. It retains the runtime's separate home, SQLite,
+thread store, and initialize identity; it neither copies credentials nor grants
+learning authority. Source and runtime authentication/provider policies must agree.
+Normal account-bound token refresh remains with the original AuthManager/store.
+
+Agentd accepts `--borrowed-provider-auth-store <source-home>` as an explicit
+operator option. It opens the capability for the registered runtime home and
+workspace before starting its embedded AppServer.
+
+The request guard rejects account login/logout/cancellation, Bedrock setup/discovery,
+`getAuthStatus` with `includeToken: true`, config value/batch writes, experimental
+feature enablement, external-agent config import, thread resume/fork/settings
+updates, and remote-control enablement/pairing-start.
+For `thread/start`, it checks config overrides, model-provider selection, cwd,
+nonempty environment selections and runtime workspace-root overrides. For
+`turn/start`, it checks cwd, nonempty environment selections and runtime
+workspace-root overrides. Empty environment selections are accepted by this guard.
+
+Other RPCs retain their existing authorization and execution rules. Borrowing
+credentials does not require every operation to use a fresh thread or establish
+a general filesystem/process boundary. Existing sandbox and runtime controls
+continue to govern those operations.
+Other credential modes require their own owner-bound implementation and are rejected.
+
 ## Table of Contents
 
 - [Protocol](#protocol)

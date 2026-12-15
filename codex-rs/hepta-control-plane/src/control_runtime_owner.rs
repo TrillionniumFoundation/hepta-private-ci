@@ -471,7 +471,8 @@ where
         let mut summaries = Vec::with_capacity(envelopes.len());
         let mut admitted_owners = BTreeSet::new();
         for envelope in envelopes {
-            let admission = self.authenticator.verify(&envelope, now)?;
+            let authenticator: &Ed25519OwnerPortAuthenticatorV1 = &self.authenticator;
+            let admission = authenticator.verify(&envelope, now)?;
             if !admitted_owners.insert(admission.owner_id.clone()) {
                 return Err(OwnerPortAuthenticationErrorV1::InvalidEnvelope.into());
             }

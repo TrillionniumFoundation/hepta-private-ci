@@ -399,7 +399,7 @@ pub trait ProductionAuthorityVerifier: Send + Sync {
         local_generation: u64,
         spawn_generation: u64,
     ) -> Result<(), String> {
-        self.verify(authority, expected_agent)?;
+        ProductionAuthorityVerifier::verify(self, authority, expected_agent)?;
         if spawn_generation == 0 || spawn_generation != local_generation {
             return Err("sender process generation is not authorized by this verifier".into());
         }
@@ -688,8 +688,7 @@ impl ProductionDurableWriter {
     {
         let lease_id = lease_id.into();
         validate_text(&lease_id, "production lease id", /*max_bytes*/ 512)?;
-        verifier
-            .verify(&authority, store.owner_agent_id())
+        ProductionAuthorityVerifier::verify(verifier, &authority, store.owner_agent_id())
             .map_err(ProductionWriterError::AuthorityRejected)?;
         authority.validate_for_agent(store.owner_agent_id())?;
         verify_durable_store(&store).await?;
@@ -1420,9 +1419,12 @@ impl ProductionDurableWriter {
         self.authority
             .validate_for_agent(self.store.owner_agent_id())?;
         if let Some(verifier) = &self.live_verifier {
-            verifier
-                .verify(&self.authority, self.store.owner_agent_id())
-                .map_err(ProductionWriterError::AuthorityRejected)?;
+            ProductionAuthorityVerifier::verify(
+                verifier.as_ref(),
+                &self.authority,
+                self.store.owner_agent_id(),
+            )
+            .map_err(ProductionWriterError::AuthorityRejected)?;
         }
         verify_durable_store(&self.store).await?;
         self.lease.verify_current_hot_path().await?;

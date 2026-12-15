@@ -6,6 +6,7 @@
 
 use std::io::ErrorKind;
 use std::io::Write;
+use std::path::PathBuf;
 
 use codex_hepta_types::Digest32;
 
@@ -26,6 +27,41 @@ impl LearningArtifactOwnerHost {
         registry: &DatasetWithdrawalRegistry,
         binding: Digest32,
     ) -> Result<(), ArtifactOwnerHostError> {
+        let (writer, record) = self.withdrawal_floor_record(registry, binding)?;
+        let path = writer.join(WITHDRAWAL_FLOOR_NAME);
+        // Publish without touching the previous floor until bytes are synced.
+        // Repeating an exact update also retries an uncertain durability result.
+        let mut staged = tempfile::NamedTempFile::new_in(&writer)?;
+        staged.write_all(record.as_bytes())?;
+        staged
+            .as_file()
+            .sync_all()
+            .map_err(|_| ArtifactOwnerHostError::Indeterminate)?;
+        let staged = staged.into_temp_path();
+        #[cfg(windows)]
+        codex_utils_path::replace_synced_file(&staged, &path)
+            .map_err(|_| ArtifactOwnerHostError::Indeterminate)?;
+        #[cfg(not(windows))]
+        std::fs::rename(&staged, &path).map_err(|_| ArtifactOwnerHostError::Indeterminate)?;
+        sync_owner_directory(&writer)
+    }
+
+    /// Validate an original frontier against the retained writer floor before
+    /// any staging or recovery write. This check creates and changes no files.
+    pub(crate) fn check_withdrawal_floor(
+        &self,
+        registry: &DatasetWithdrawalRegistry,
+        binding: Digest32,
+    ) -> Result<(), ArtifactOwnerHostError> {
+        let _ = self.withdrawal_floor_record(registry, binding)?;
+        Ok(())
+    }
+
+    fn withdrawal_floor_record(
+        &self,
+        registry: &DatasetWithdrawalRegistry,
+        binding: Digest32,
+    ) -> Result<(PathBuf, String), ArtifactOwnerHostError> {
         let snapshot = registry.snapshot();
         let scope = snapshot
             .scope()
@@ -73,20 +109,6 @@ impl LearningArtifactOwnerHost {
             Err(error) => return Err(error),
         }
 
-        // Publish without touching the previous floor until bytes are synced.
-        // Repeating an exact update also retries an uncertain durability result.
-        let mut staged = tempfile::NamedTempFile::new_in(&writer)?;
-        staged.write_all(record(records.len(), registry.head_digest()).as_bytes())?;
-        staged
-            .as_file()
-            .sync_all()
-            .map_err(|_| ArtifactOwnerHostError::Indeterminate)?;
-        let staged = staged.into_temp_path();
-        #[cfg(windows)]
-        codex_utils_path::replace_synced_file(&staged, &path)
-            .map_err(|_| ArtifactOwnerHostError::Indeterminate)?;
-        #[cfg(not(windows))]
-        std::fs::rename(&staged, &path).map_err(|_| ArtifactOwnerHostError::Indeterminate)?;
-        sync_owner_directory(&writer)
+        Ok((writer, record(records.len(), registry.head_digest())))
     }
 }

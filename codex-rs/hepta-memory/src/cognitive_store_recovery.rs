@@ -140,8 +140,7 @@ impl CognitiveStore {
         V: ProductionAuthorityVerifier + ?Sized,
     {
         let expected = validate_requirement(layout, requirement)?;
-        verifier
-            .verify(authority, layout.agent_id())
+        ProductionAuthorityVerifier::verify(verifier, authority, layout.agent_id())
             .map_err(CognitiveRecoveryError::AccessDenied)?;
         authority
             .validate_for_agent(layout.agent_id())

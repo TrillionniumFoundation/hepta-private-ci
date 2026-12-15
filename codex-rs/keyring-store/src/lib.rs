@@ -58,11 +58,26 @@ fn ensure_default_store() -> Result<(), KeyringError> {
         .map_err(|error| KeyringError::Invalid("default_store".to_string(), error.to_string()))
 }
 
+fn default_entry(service: &str, account: &str) -> Result<Entry, KeyringError> {
+    ensure_default_store()?;
+    #[cfg(all(
+        unix,
+        not(any(target_os = "macos", target_os = "ios", target_os = "android"))
+    ))]
+    if let Some(store) = keyring_core::get_default_store()
+        && let Some(store) = store
+            .as_any()
+            .downcast_ref::<zbus_secret_service_keyring_store::Store>()
+    {
+        return Ok(store.build_legacy_default(service, account));
+    }
+    Entry::new(service, account)
+}
+
 impl KeyringStore for DefaultKeyringStore {
     fn load(&self, service: &str, account: &str) -> Result<Option<String>, CredentialStoreError> {
         trace!("keyring.load start, service={service}, account={account}");
-        ensure_default_store().map_err(CredentialStoreError::new)?;
-        let entry = Entry::new(service, account).map_err(CredentialStoreError::new)?;
+        let entry = default_entry(service, account).map_err(CredentialStoreError::new)?;
         match entry.get_password() {
             Ok(password) => {
                 trace!("keyring.load success, service={service}, account={account}");
@@ -84,8 +99,7 @@ impl KeyringStore for DefaultKeyringStore {
             "keyring.save start, service={service}, account={account}, value_len={}",
             value.len()
         );
-        ensure_default_store().map_err(CredentialStoreError::new)?;
-        let entry = Entry::new(service, account).map_err(CredentialStoreError::new)?;
+        let entry = default_entry(service, account).map_err(CredentialStoreError::new)?;
         match entry.set_password(value) {
             Ok(()) => {
                 trace!("keyring.save success, service={service}, account={account}");
@@ -100,8 +114,7 @@ impl KeyringStore for DefaultKeyringStore {
 
     fn delete(&self, service: &str, account: &str) -> Result<bool, CredentialStoreError> {
         trace!("keyring.delete start, service={service}, account={account}");
-        ensure_default_store().map_err(CredentialStoreError::new)?;
-        let entry = Entry::new(service, account).map_err(CredentialStoreError::new)?;
+        let entry = default_entry(service, account).map_err(CredentialStoreError::new)?;
         match entry.delete_credential() {
             Ok(()) => {
                 trace!("keyring.delete success, service={service}, account={account}");

@@ -204,13 +204,16 @@ impl AgentdProductionOperationRuntimeConfig {
                     .to_string(),
             ));
         }
-        self.verifier
-            .verify(&self.authority, recovered_host.writer.owner_agent_id())
-            .map_err(|reason| {
-                AgentdError::GenerationFenced(format!(
-                    "production operation authority rejected: {reason}"
-                ))
-            })?;
+        ProductionAuthorityVerifier::verify(
+            self.verifier.as_ref(),
+            &self.authority,
+            recovered_host.writer.owner_agent_id(),
+        )
+        .map_err(|reason| {
+            AgentdError::GenerationFenced(format!(
+                "production operation authority rejected: {reason}"
+            ))
+        })?;
         Ok(())
     }
 
@@ -226,11 +229,14 @@ impl AgentdProductionOperationRuntimeConfig {
         // runtime inputs and check the sole writer's live lease first.
         recovered_host.writer.verify_current_authority().await?;
         self.validate_recovered_owner(recovered_host)?;
-        let original_verifier = recovered_host.registered_process_verifier.as_ref().ok_or_else(|| {
-            AgentdError::GenerationFenced(
-                "operation attachment requires the original factory verifier".to_string(),
-            )
-        })?;
+        let original_verifier = recovered_host
+            .registered_process_verifier
+            .as_ref()
+            .ok_or_else(|| {
+                AgentdError::GenerationFenced(
+                    "operation attachment requires the original factory verifier".to_string(),
+                )
+            })?;
         // The original factory's process binding is the final check. No await
         // separates it from publication, and no replacement verifier is accepted.
         original_verifier
