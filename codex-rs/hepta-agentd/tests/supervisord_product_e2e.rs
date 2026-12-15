@@ -1064,7 +1064,10 @@ fn separate_status_observations_accept_health_change_only_with_new_digest() -> R
             .map_err(anyhow::Error::msg)?;
     assert_observed_identity_stable(&healthy, &unhealthy, "became unhealthy")?;
     assert_observed_identity_stable(&unhealthy, &healthy, "became healthy")?;
-    ensure!(healthy.healthy && !unhealthy.healthy, "observations were rewritten");
+    ensure!(
+        healthy.healthy && !unhealthy.healthy,
+        "observations were rewritten"
+    );
     Ok(())
 }
 
@@ -1073,9 +1076,7 @@ fn separate_status_observations_reject_unexplained_or_missing_digest_change() ->
     let before = observed_status_fixture()?;
     let mut changed = before.clone();
     changed.healthy = false;
-    ensure!(
-        assert_observed_identity_stable(&before, &changed, "missing digest change").is_err()
-    );
+    ensure!(assert_observed_identity_stable(&before, &changed, "missing digest change").is_err());
     changed.healthy = true;
     changed.control_fence.state_digest =
         codex_hepta_supervisor::ControlStateDigest::parse("b".repeat(64))
@@ -1085,9 +1086,7 @@ fn separate_status_observations_reject_unexplained_or_missing_digest_change() ->
     );
     changed.healthy = false;
     changed.control_fence.lifecycle_generation += 1;
-    ensure!(
-        assert_observed_identity_stable(&before, &changed, "incoherent new fence").is_err()
-    );
+    ensure!(assert_observed_identity_stable(&before, &changed, "incoherent new fence").is_err());
     let mut incoherent_before = before.clone();
     incoherent_before.control_fence.spawn_generation = None;
     ensure!(
@@ -1156,17 +1155,26 @@ fn separate_status_observations_reject_every_stable_field_during_health_change()
         |matrix: &mut codex_hepta_supervisor::SupervisordMatrixStatus| matrix.healthy = true,
         |matrix: &mut codex_hepta_supervisor::SupervisordMatrixStatus| matrix.degraded = true,
         |matrix: &mut codex_hepta_supervisor::SupervisordMatrixStatus| matrix.process_id = Some(99),
-        |matrix: &mut codex_hepta_supervisor::SupervisordMatrixStatus| matrix.attached_agent_generation = Some(2),
-        |matrix: &mut codex_hepta_supervisor::SupervisordMatrixStatus| matrix.binding_revision = Some(1),
+        |matrix: &mut codex_hepta_supervisor::SupervisordMatrixStatus| {
+            matrix.attached_agent_generation = Some(2)
+        },
+        |matrix: &mut codex_hepta_supervisor::SupervisordMatrixStatus| {
+            matrix.binding_revision = Some(1)
+        },
         |matrix: &mut codex_hepta_supervisor::SupervisordMatrixStatus| matrix.restart_attempt = 1,
-        |matrix: &mut codex_hepta_supervisor::SupervisordMatrixStatus| matrix.last_error = Some("bounded fault".to_owned()),
+        |matrix: &mut codex_hepta_supervisor::SupervisordMatrixStatus| {
+            matrix.last_error = Some("bounded fault".to_owned())
+        },
     ];
     for update in matrix_updates {
         let mut changed = health_only.clone();
         update(&mut changed.matrix);
         variants.push(changed);
     }
-    ensure!(variants.len() == 20, "stable-field mutation coverage changed");
+    ensure!(
+        variants.len() == 20,
+        "stable-field mutation coverage changed"
+    );
     for changed in variants {
         ensure!(
             assert_observed_identity_stable(&before, &changed, "stable field changed").is_err(),

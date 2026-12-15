@@ -144,7 +144,10 @@ async fn failed_late_migration_preserves_committed_prefix_without_partial_schema
     .expect("install the isolated late-failure fixture");
     let before_ledger = migration_ledger(&pool).await;
     assert_eq!(
-        before_ledger.iter().map(|row| row.version).collect::<Vec<_>>(),
+        before_ledger
+            .iter()
+            .map(|row| row.version)
+            .collect::<Vec<_>>(),
         vec![1, 2]
     );
     let before_schema = schema_inventory(&pool).await;
@@ -158,10 +161,8 @@ async fn failed_late_migration_preserves_committed_prefix_without_partial_schema
         }
         Err(error) => error,
     };
-    assert!(
-        matches!(error, CognitiveStoreError::Unavailable(message)
-            if message.contains("cognitive migration atomicity fixture"))
-    );
+    assert!(matches!(error, CognitiveStoreError::Unavailable(message)
+            if message.contains("cognitive migration atomicity fixture")));
 
     let home = AbsolutePathBuf::try_from(
         agent_layout
@@ -181,12 +182,11 @@ async fn failed_late_migration_preserves_committed_prefix_without_partial_schema
         .await
         .expect("retained preexisting data");
     assert_eq!(retained, vec!["retained owner data".to_owned()]);
-    let stored_owner: String = sqlx::query_scalar(
-        "SELECT owner_agent_id FROM cognitive_meta WHERE singleton = 1",
-    )
-    .fetch_one(&inspected)
-    .await
-    .expect("retained owner binding");
+    let stored_owner: String =
+        sqlx::query_scalar("SELECT owner_agent_id FROM cognitive_meta WHERE singleton = 1")
+            .fetch_one(&inspected)
+            .await
+            .expect("retained owner binding");
     assert_eq!(stored_owner, owner.as_str());
     assert_evidence_pragmas(&inspected).await;
 
