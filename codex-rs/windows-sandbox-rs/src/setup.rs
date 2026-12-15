@@ -31,6 +31,7 @@ use crate::setup_error::clear_setup_error_report;
 use crate::setup_error::extract_failure;
 use crate::setup_error::failure;
 use crate::setup_error::read_setup_error_report;
+use crate::setup_mutex::acquire_named_mutex;
 use crate::ssh_config_dependencies::ssh_config_dependency_paths;
 use anyhow::Result;
 use anyhow::anyhow;
@@ -53,6 +54,8 @@ const ERROR_CANCELLED: u32 = 1223;
 const SECURITY_BUILTIN_DOMAIN_RID: u32 = 0x0000_0020;
 const DOMAIN_ALIAS_RID_ADMINS: u32 = 0x0000_0220;
 const SETUP_EXE_FILENAME: &str = "codex-windows-sandbox-setup.exe";
+// Setup changes machine-wide accounts as well as per-home marker and credentials.
+pub(crate) const SETUP_MUTEX_NAME: &str = "Global\\CodexSandboxSetup";
 const USERPROFILE_ROOT_EXCLUSIONS: &[&str] = &[
     ".ssh",
     ".tsh",
@@ -349,6 +352,8 @@ fn run_setup_refresh_inner(
         mode: SetupMode::Full,
         refresh_only: true,
     };
+    // Acquire before joining a flight: an outer identity operation can already own this mutex.
+    let _setup_guard = acquire_named_mutex(SETUP_MUTEX_NAME)?;
     let json = serde_json::to_vec(&payload)?;
     let b64 = BASE64_STANDARD.encode(json);
     run_setup_singleflight(b64.clone(), || {
@@ -897,6 +902,8 @@ fn run_setup_exe(
     needs_elevation: bool,
     codex_home: &Path,
 ) -> Result<()> {
+    // Keep helper exit, completion validation, and the shared error report in one operation.
+    let _setup_guard = acquire_named_mutex(SETUP_MUTEX_NAME)?;
     let payload_json = serde_json::to_string(payload).map_err(|err| {
         failure(
             SetupErrorCode::OrchestratorPayloadSerializeFailed,

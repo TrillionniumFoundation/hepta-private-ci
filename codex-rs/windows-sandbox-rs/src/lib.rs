@@ -110,6 +110,13 @@ mod sandbox_utils;
 mod setup;
 
 #[cfg(target_os = "windows")]
+mod setup_mutex;
+
+#[cfg(all(target_os = "windows", test))]
+#[path = "setup_mutex_tests.rs"]
+mod setup_mutex_tests;
+
+#[cfg(target_os = "windows")]
 mod setup_error;
 
 #[cfg(target_os = "windows")]
