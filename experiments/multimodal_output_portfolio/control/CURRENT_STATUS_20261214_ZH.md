@@ -176,6 +176,8 @@ law/eta的全导数也已独立90位检查。概率随参数变化必须加入�
 
 上述是真实预训练权重与数值执行，输入仍是合成feature，既没有自然媒体质量结论，也没有完整文本/音视频renderer或视频模块。下一步按官方精确CLIP ViT-L/14、原mean/std及自然图像输入设计最小feature reconstruction/retrieval合同；cache未确认时不推定存在或缺失，不以同宽encoder替代。新科学训练继续优先Colab/Kaggle。大checkpoint合同不支持时不改云32MiB限制。[真实backbone接口](real_backbone/)
 
+**自然媒体独立审计准备（未执行质量重放）。** 2026-12-15接续时，独立NumPy指标与调用账本审计器已冻结，六组纯定义fixtures通过；没有读取自然输出或新增神经执行。既有CLIP续传作业1a2764ec7c9-10ced-1af13仍等待权威回执，MCP读取超时不能当作失败、缺失或已完成。候选runner的两项记录增强未应用；若旧作业已经执行，将保留其原结果并用独立证据核查，不为补flag重复forward。[恢复与审计合同](real_backbone/muni_natural_quality/audit/RECOVERY_CONTRACT.md)
+
 ## 6. HIA 的实际位置
 
 HIA已经在严格限定的整数/bool动作选择和查询预算核上完成直接机器码、真实native replay；其中四参数query guard取得限定Core/x86/ELF模型的全输入精化证明。该证明不自动升级另一个11参数signed selector，更不覆盖整个张量训练系统。
@@ -210,3 +212,5 @@ HIA是否能带来端到端优势仍须由相应tensor/GPU、内存、数值、�
 恢复时独立读回的完整研究头为7926896ab2d42d2070abda1d01a15ce7090387d6（第二十四批），[PR 8570](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8570)保持draft。本次第二十五批以该提交为父，使用正常fast-forward及expected-head核验发布已冻结joint/Core小文件，原149个文件保持。第一轮大包push失败与后续成功入ref分别记账，不重写历史，不重跑科学。
 
 第二十五批的确切文件范围和未交付原件见 [出版收据](neural/v2/runtime/receipts/batch25_partial_publication.json)。原始1.55MB联合逐格分析、summary、partial、manifest与preflight仍在ROG待恢复读取；本次不冒称已完整入仓。研究继续推进，没有改写主线或合并未经验证的结论。
+
+随后第二十六批只追加自然媒体独立审计的准备源码、定义fixture收据与恢复合同；这不构成自然媒体科学完成。原joint五项交付缺口和本轮格式门仍按上述状态保留，待原ROG身份与原件恢复。
