@@ -341,7 +341,7 @@ mod tests {
                 .expect("private fleet root"),
         );
         fs::create_dir_all(&fleet_root).expect("fleet root");
-        let fleet = HeptaFleetRoot::parse(fleet_root).expect("fleet");
+        let fleet = HeptaFleetRoot::parse(fleet_root.canonicalize().expect("canonical fleet root")).expect("fleet");
         let owner = AgentId::parse("00000000-0000-4000-8000-000000000913").expect("owner");
         CognitiveStore::open(&fleet.layout().agent(&owner))
             .await
