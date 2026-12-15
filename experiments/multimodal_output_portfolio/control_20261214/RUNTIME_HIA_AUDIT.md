@@ -4,7 +4,7 @@
 
 ## 结论
 
-现有 Hepta Runtime 已有适合承载研究任务的 Colab/Kaggle 编排源码：固定任务身份、分配、执行、回收和产物校验都有明确入口。本轮实际发现调用均超时，当前执行容器也没有已安装的账号启动器或 provider 配置，因此**本轮尚未取得可用云端主机、分配 GPU 或运行云端训练的证据**。本地数值推导和小规模验证可以继续；云端实验需要恢复同一运行时发现通道后再推进。
+现有 Hepta Runtime 已有适合承载研究任务的 Colab/Kaggle 编排源码：固定任务身份、分配、执行、回收和产物校验都有明确入口。初期发现调用超时；随后同一 Runtime 通道恢复，返回真实配置主机，且 `desktop` 已以 Rust 1.96.0 完成原生 solver 编译及独立差分：35 个模型、1,224 个单元全部通过；完整 Cargo workspace 上的 `just test --locked --offline -p codex-hepta-ndu` 随后 166/166 通过，`just fmt` 也成功。`rog` 上确实存在两个 provider 的启动器与账号配置文件，但本轮两次只读 readiness 的原任务均为 `launch_unknown`，按原 key 恢复也未获得 provider 结果。因此**已确认原生 CPU 验证通道，但尚未确认 Colab/Kaggle 账号资格、分配 GPU 或运行云端训练**。未知 provider 提交没有换 key 重放；没有凭空生成账号、设备或训练回执。
 
 HIA 当前适合实现预算核算、离散动作可行性检查、任务状态机、确定性的候选筛选和经过验证的控制代码。当前 Hepta 主线的 primitive Core 类型表没有原生浮点、张量或自动微分类型；现有 Runtime 的原生 F32 Linear 只是受限 CPU 单层算子。因此不能把目前的 HIA Worker 当成已完成的多模态 GPU 训练引擎。完整训练仍需要独立的数值后端与模型实现，之后再按实际热点迁移到 HIA。
 
@@ -27,7 +27,7 @@ HIA 当前适合实现预算核算、离散动作可行性检查、任务状态�
 
 ## 2. 本轮实际计算资源发现
 
-### 2.1 运行时通道
+### 2.1 初期运行时通道观察（保留历史）
 
 已实际调用以下三个入口：
 
@@ -66,6 +66,22 @@ HIA 当前适合实现预算核算、离散动作可行性检查、任务状态�
 
 这些结果只说明当前容器没有 provider 账号配置；不能代替配置好的 Linux worker 上的实际资源评估。此次评估没有创建 notebook、分配 runtime 或发起训练。
 
+### 2.3 同一通道恢复后的实时证据
+
+后续 `host_list` 成功返回 `ai395`、`desktop`、`mac`、`main`、`pocket4`、`rog`、`x230` 等配置别名。主机别名来自实际返回，没有拼接 SSH 地址。只读探测和独立任务的结果为：
+
+| 主机/项目 | 实际观察 | 可据此关闭的缺口 |
+| --- | --- | --- |
+| `desktop` | Rust 1.96.0 实际运行成功；rustfmt 1.9.0、just 1.51.0、cargo-nextest 0.9.137 可运行 | 可编译原生 driver，具备标准 crate gate 工具 |
+| `ai395` | Rust 1.96.0 已安装；未发现 just/provider 启动器 | 备用编译通道，尚未用作本轮验证 |
+| `rog` | Rust 1.96.0 已安装；just 1.58.0；两个 provider 启动器及账号配置文件存在 | provider 配置存在性已核验，账号资格尚未核验 |
+| 原生 solver | job `1a27806046d-10ced-1c68b` exit 0、日志完整持久；35 models / 1,224 cells PASS | 原生编译及与独立完整策略枚举的差分验证闭合 |
+| Rust crate gate | job `1a278148ddd-10ced-1c792` exit 0；标准 just/nextest 路径 166 tests PASS、0 skipped；just fmt/fix exit 0，fix 后源码与锁文件不变 | 包含 6 个新增 solver 单测和 1 个 typed feedback 集成测试 |
+| Colab readiness | 原 job `1a2780008cb-10ced-1c619` 为 `launch_unknown`，原 key 重查 `reused=true` | 未取得 provider 结果；没有分配或训练证据 |
+| Kaggle readiness | 原 job `1a2780014d1-10ced-1c61c` 为 `launch_unknown`，原 key 重查 `reused=true` | 未取得 provider 结果；没有分配或训练证据 |
+
+provider 任务随后观察到远端 job 目录缺失；此结果不能证明远端评估完成或未执行。没有换身份重复提交，没有读取账号密钥，没有修改基础服务。当前原生验证只需 CPU，未为这项小型离散控制计算占用 GPU。原生差分的精确编译器、源文件和二进制哈希见 `NATIVE_REMOTE_RESULTS.json`、`FORMATTED_MANIFEST.json` 与 `DIFFERENTIAL_RESULTS.json`。最初受阻记录保留在 `DIFFERENTIAL_ATTEMPTS.json`。
+
 ## 3. 现有云端编排已经实现的契约
 
 固定主线的 [cloud-compute 说明](https://github.com/TrillionniumFoundation/hepta-runtime/blob/70ff5927b1605cef632ea5c15c2bd6847a2d4886/tools/cloud-compute/README.md)、[router 说明](https://github.com/TrillionniumFoundation/hepta-runtime/blob/70ff5927b1605cef632ea5c15c2bd6847a2d4886/tools/cloud-compute/router/README.md) 与 [router 源码](https://github.com/TrillionniumFoundation/hepta-runtime/blob/70ff5927b1605cef632ea5c15c2bd6847a2d4886/tools/cloud-compute/router/hepta_compute.py) 给出的路径是：
@@ -93,7 +109,7 @@ Colab 的 600 秒 profile 限制意味着较长训练应设计可恢复的小阶
 
 Kaggle adapter 文档明确保留“不透明 notebook ownership 响应会阻止提交”的边界。该条件需要实时 provider 证据，不能由历史配额或离线单测通过来覆盖。[Kaggle adapter 说明](https://github.com/TrillionniumFoundation/hepta-runtime/blob/70ff5927b1605cef632ea5c15c2bd6847a2d4886/tools/cloud-compute/kaggle/README.md)
 
-恢复通道后，应先运行两种 provider 的 `evaluate`；确认 worker、已安装入口和 readiness 后，才生成绑定源码与产物的具体 `plan`。本轮没有为不存在的主机或账号编造可执行命令。
+恢复通道后，已沿实际返回主机和已安装入口尝试两种 provider 的 `evaluate`；它们仍需回收同一任务的真实 readiness 结果，才能生成绑定源码与产物的具体 `plan`。本轮没有为不存在的主机或账号编造可执行命令。
 
 ## 4. HIA 与模型训练的实际边界
 
@@ -128,13 +144,25 @@ Runtime 的 [F32 Linear 实现契约](https://github.com/TrillionniumFoundation/
 
 若先将组合权重离散化到整数格点，HIA 可以表达严格可行的预算与动作检查。不过格点最优只是该离散问题的最优，不能据此宣布连续控制问题达到全局最优。浮点连续控制、协方差估计、梯度训练与模型执行必须保持清楚的数值语义和误差界。
 
+### 4.4 可直接对接当前 solver 的 HIA 边界
+
+当前实现最适合先迁移的是精确的整数可行性 mask，而不是浮点 Bellman 价值。对状态 `s`、剩余预算 `b`、剩余步数 `h`、动作 `a`，先要求 `emit_units(s) <= b`；细化动作还要求 `h > 0`、`cost_units(a) <= b`，以及每个可能后继 `s′` 都满足 `emit_units(s′) <= b - cost_units(a)`。先比较再做无符号减法，避免预算下溢。当前 Rust profile 已在边界验证每条 outcome 的概率严格为正，因此该已验证输入上的后继遍历、预算比较和 mask 合成只需要整数、布尔与有界缓冲区。概率、单位和模型摘要的验证必须先完成；HIA mask 不能为未经验证的转移模型提供正确性背书。
+
+本轮已沿这个边界实现并真实执行一个有界 HIA 小核，详见 `hia_reserve/README.md` 与 `hia_reserve/NATIVE_RESULTS.json`。接口为 20 个 u32 标量返回 bool，预算上限 4,096、最多 16 个后继；分支先验证预算，再做 checked subtraction。126 个固定边界及多后继案例由独立 Python predicate、实际 Rust Bellman solver 与 HIA 原生镜像对照：70 个准入、56 个拒绝，全部一致；Rust 侧含 117 个有效模型与 9 个无效 profile 拒绝。HIA 同一镜像执行两轮共 252 次调用、零 mismatch。实际 Core admission、direct x86-64 编译、GNU ld 2.42 链接和执行回执已回收；不是将 Rust 函数改名为 HIA。
+
+这关闭了整数 reserve mask 的有限原生执行与交叉验证缺口。它没有证明编译器对所有输入的语义精化；encoding check 使用同一实现，20 参数程序超过当前独立 Safe Core SMT profile。镜像两臂相同，evaluation 为 unchanged，没有性能或净收益声明，也没有采用部署。完整目标文件已无损保存；provider 已保留并执行完整 shared image，但本地最后一页与更大 raw measurement 的尾部仍沿原 read job 等待回收。两份完整的逐案例 native report 已取得并逐项核验，未用不完整二进制伪装完整产物。全浮点 Bellman、张量及 GPU 训练仍不属于这次 HIA 小核实现。
+
+未来若将价值近似为定点数，可以先给出误差门槛再实现。对于固定正风险厌恶系数，熵确定性等价的单调性和平移等变性直接推出其在无穷范数下为 1-Lipschitz；最大化操作也具有此性质。因此在相同的精确可行性 mask 下，若终值误差至多 `epsilon_0`、每层总数值误差至多 `epsilon`，有限 `H` 层的值误差至多 `epsilon_0 + H * epsilon`。动作价值误差界为 `delta` 时，只有最佳动作与次佳动作的间隔严格大于 `2 * delta`，才能保证近似计算保留相同最优动作；无法认证该间隔时应回退参考数值路径；确实相等时保留参考实现的确定性规则。这是未来实现的分析条件，不是当前 HIA 定点 exp/log 已交付或加速收益为正的证据。
+
 ## 5. 本轮未闭合项及可验证的关闭条件
 
 | 项目 | 本轮状态 | 关闭条件 |
 | --- | --- | --- |
-| Runtime 实时资源发现 | BLOCKED：三条调用 timeout | 同一可用通道返回当前 host/config，验证已配置 worker 的可达性 |
-| Colab/Kaggle 可执行任务 | UNVERIFIED：本地无账号配置；无远端分配证据 | 真实 `evaluate → plan → execute → collect` 原任务链完整 |
+| Runtime 实时资源发现 | CLOSED：初期超时后，真实主机发现与 desktop 原生任务已成功 | 已有当前配置别名、可达性及真实执行回执 |
+| Colab/Kaggle 可执行任务 | UNVERIFIED：rog 配置存在；原 readiness 任务 launch_unknown；无远端分配证据 | 真实 `evaluate → plan → execute → collect` 原任务链完整 |
 | 云端 GPU 算术 | NOT RUN | 工作负载报告真实设备、完成指定设备算术、保存结果及数值检查 |
+| HIA 整数 reserve mask 有限验证 | CLOSED：126 个案例与 Python/实际 Rust 一致；HIA 两轮共 252 次真实调用，零 mismatch | 已有源码、固定 workload、真实原生回执、完整逐案例报告及目标文件 |
+| HIA 完整原始产物本地回收 | PARTIAL：完整 object 与逐案例报告已回收；shared image 尾页与 raw measurement 尾部原 read job 未闭合 | 沿原 job 回收完整字节并核对 provider 的完整 artifact digest |
 | 多模态训练后端 | 未由 Runtime 或 HIA 当前类型表提供 | 实际编码器、生成器、梯度、优化器、checkpoint 恢复与独立评测 |
 | HIA 数值加速收益 | 未测量 | 相同语义、同预算、全生命周期成本比较；保留慢例和失败 |
 | HIA 原生完整训练 | OPEN | 明确浮点/张量/设备/自动微分实现及端到端模型验证 |
