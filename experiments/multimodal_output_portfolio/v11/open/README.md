@@ -4,6 +4,8 @@
 
 [预先约定](PROTOCOL.md) · [数字模型设计](EVENT.md) · [全部结果](results.json) · [复算与重新渲染](REPLAY.md) · [线下盲评](BLIND.md)
 
+[另 60 个地区的独立复核](fresh/README.md)仅比较两种确定性句式。主联合改由年份前置占优，48 对 41。三路转录都通过、且不得额外带出其他候选地名时，地点前置占优，21 对 10。本次没有向新组应用旧组的三处针对性修补。
+
 ## 案例 009
 
 [二稿成片](example/motion.mp4) · [语音](example/speech.wav) · [文字](example/text.txt) · [静帧](example/still.png) · [改用句首地名的成片](example/location.mp4)

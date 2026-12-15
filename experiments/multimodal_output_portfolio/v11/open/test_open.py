@@ -81,6 +81,16 @@ class Contract(unittest.TestCase):
         self.assertTrue(again["sync"] and again["geometry"])
         self.assertFalse(all(parse(inputs()[9], score.records("edit_asr.jsonl")[10][2])))
 
+    def test_repaired_readback(self):
+        import repairs
+        data = repairs.evaluate()
+        self.assertEqual(data, json.loads((ROOT / "repairs.json").read_text()))
+        self.assertEqual(data["changed_audio"], [2])
+        self.assertEqual(data["extra_places"], [4])
+        path = ROOT / "example" / "location.mp4"
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),
+                         score.records("location_media.jsonl")[9]["hashes"]["motion.mp4"])
+
     def test_receipts_and_results(self):
         recovered = score.run()
         self.assertEqual(recovered, json.loads((ROOT / "results.json").read_text()))
