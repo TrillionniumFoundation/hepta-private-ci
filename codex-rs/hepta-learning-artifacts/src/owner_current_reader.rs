@@ -108,6 +108,38 @@ pub(super) struct ArtifactOwnerStoreReader<'a> {
 }
 
 impl ArtifactOwnerStoreReader<'_> {
+    #[cfg(target_os = "linux")]
+    pub(super) fn recovery_required_operations(
+        &self,
+    ) -> Result<Vec<super::ArtifactOwnerPublicationCheckpointV1>, ArtifactOwnerHostError> {
+        let mut latest: BTreeMap<
+            codex_hepta_types::StableId,
+            super::ArtifactOwnerPublicationCheckpointV1,
+        > = BTreeMap::new();
+        for entry in fs::read_dir(self.root.join("transactions"))? {
+            let entry = entry?;
+            let metadata = fs::symlink_metadata(entry.path())?;
+            if metadata.file_type().is_symlink() || !metadata.is_file() {
+                return Err(ArtifactOwnerHostError::CheckpointMismatch);
+            }
+            if entry.path().extension().and_then(|value| value.to_str()) != Some("checkpoint") {
+                continue;
+            }
+            let checkpoint =
+                decode_checkpoint(&read_small_record(&entry.path(), MAX_SMALL_RECORD_BYTES)?)?;
+            match latest.get(&checkpoint.operation_id) {
+                Some(existing) if phase_code(existing.phase) >= phase_code(checkpoint.phase) => {}
+                Some(_) | None => {
+                    latest.insert(checkpoint.operation_id.clone(), checkpoint);
+                }
+            }
+        }
+        Ok(latest
+            .into_values()
+            .filter(|checkpoint| checkpoint.phase != ArtifactPublicationPhaseV1::Acknowledged)
+            .collect())
+    }
+
     fn current_registry_receipt(
         &self,
         current: &VerifiedCurrentArtifactHeadV1,
@@ -154,7 +186,7 @@ impl ArtifactOwnerStoreReader<'_> {
         matched.ok_or(ArtifactOwnerHostError::CheckpointMissing)
     }
 
-    fn registry_snapshot_path(&self, receipt: RegistrySnapshotReceipt) -> PathBuf {
+    pub(super) fn registry_snapshot_path(&self, receipt: RegistrySnapshotReceipt) -> PathBuf {
         self.root.join("registries").join(format!(
             "{}-{}.snapshot",
             receipt.head_digest, receipt.file_digest
@@ -171,7 +203,15 @@ impl ArtifactOwnerStoreReader<'_> {
         let current = self
             .discover_current_head(now)?
             .ok_or(ArtifactOwnerHostError::CurrentHeadContext)?;
-        let receipt = self.current_registry_receipt(&current)?;
+        let registry = self.registry_at_current(&current)?;
+        Ok((registry, current))
+    }
+
+    pub(super) fn registry_at_current(
+        &self,
+        current: &VerifiedCurrentArtifactHeadV1,
+    ) -> Result<VerifiedCurrentRegistryViewV1, ArtifactOwnerHostError> {
+        let receipt = self.current_registry_receipt(current)?;
         let registry = read_registry_snapshot(
             open_owner_file(&self.registry_snapshot_path(receipt))?,
             receipt,
@@ -179,15 +219,12 @@ impl ArtifactOwnerStoreReader<'_> {
         if registry.snapshot().head_digest != current.signed.witness.head_digest {
             return Err(ArtifactOwnerHostError::CurrentHeadConflict);
         }
-        Ok((
-            VerifiedCurrentRegistryViewV1::new(
-                receipt,
-                registry,
-                current.witness_digest,
-                current.trust_digest,
-                current.signed.clone(),
-            ),
-            current,
+        Ok(VerifiedCurrentRegistryViewV1::new(
+            receipt,
+            registry,
+            current.witness_digest,
+            current.trust_digest,
+            current.signed.clone(),
         ))
     }
 

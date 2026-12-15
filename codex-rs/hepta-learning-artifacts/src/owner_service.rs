@@ -46,6 +46,10 @@ mod retirement;
 #[path = "owner_service_withdrawn_current_closure.rs"]
 mod withdrawn_current_closure;
 
+#[cfg(target_os = "linux")]
+#[path = "owner_service_original_read_view.rs"]
+mod original_read_view;
+
 #[derive(Clone, Debug)]
 pub struct LearningArtifactOwnerServiceConfigV1 {
     pub root: PathBuf,
@@ -83,6 +87,8 @@ pub struct LearningArtifactOwnerService {
     host: LearningArtifactOwnerHost,
     withdrawal_registry: DatasetWithdrawalRegistry,
     withdrawal_persistence_uncertain: bool,
+    #[cfg(target_os = "linux")]
+    original_withdrawal_frontier: Option<DatasetWithdrawalRegistry>,
     registry: ArtifactRegistry,
     storage_binding: Digest32,
     recovery_required: Option<StableId>,
@@ -167,6 +173,8 @@ impl LearningArtifactOwnerService {
             host,
             withdrawal_registry: config.withdrawal_registry,
             withdrawal_persistence_uncertain: false,
+            #[cfg(target_os = "linux")]
+            original_withdrawal_frontier: None,
             registry,
             storage_binding: config.storage_binding,
             recovery_required,
@@ -315,10 +323,37 @@ impl LearningArtifactOwnerService {
         {
             return Err(LearningArtifactOwnerServiceError::WithdrawalFrontierConflict);
         }
+        #[cfg(target_os = "linux")]
+        if let Some(before) = &self.original_withdrawal_frontier
+            && self.withdrawal_persistence_uncertain
+            && next_snapshot != current
+        {
+            // Complete the already accepted frontier before accepting a longer
+            // one. The pending bytes still describe that original exact intent,
+            // including an uncertain idempotent update of the same frontier.
+            self.host
+                .persist_withdrawal_floor(&self.withdrawal_registry, self.storage_binding)?;
+            self.host.install_original_withdrawal_frontier(
+                before,
+                &self.withdrawal_registry,
+                self.storage_binding,
+            )?;
+            self.original_withdrawal_frontier = Some(self.withdrawal_registry.clone());
+        }
+
         self.withdrawal_registry = next;
         self.withdrawal_persistence_uncertain = true;
         self.host
             .persist_withdrawal_floor(&self.withdrawal_registry, self.storage_binding)?;
+        #[cfg(target_os = "linux")]
+        if let Some(before) = &self.original_withdrawal_frontier {
+            self.host.install_original_withdrawal_frontier(
+                before,
+                &self.withdrawal_registry,
+                self.storage_binding,
+            )?;
+            self.original_withdrawal_frontier = Some(self.withdrawal_registry.clone());
+        }
         self.withdrawal_persistence_uncertain = false;
         Ok(())
     }
@@ -326,6 +361,13 @@ impl LearningArtifactOwnerService {
     fn require_durable_withdrawal_floor(&self) -> Result<(), LearningArtifactOwnerServiceError> {
         if self.withdrawal_persistence_uncertain {
             return Err(LearningArtifactOwnerServiceError::WithdrawalDurabilityUnknown);
+        }
+        #[cfg(target_os = "linux")]
+        if self.original_withdrawal_frontier.is_some() {
+            self.host.require_original_withdrawal_frontier(
+                &self.withdrawal_registry,
+                self.storage_binding,
+            )?;
         }
         Ok(())
     }
