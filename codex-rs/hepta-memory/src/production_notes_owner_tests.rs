@@ -321,3 +321,6 @@ fn committed_notes_observation_keeps_historical_grant_binding() -> TestResult {
     assert_eq!(request.operation_digest, recovered_digest);
     Ok(())
 }
+
+#[path = "production_retained_operation_tests.rs"]
+mod retained_operation_tests;

@@ -35,6 +35,9 @@ use crate::framing::frame_part;
 use crate::production_hos2::Hos2ProtocolConflict;
 use crate::production_hos2::Hos2TerminalReceipt;
 
+#[path = "local_retained_operation.rs"]
+mod retained_operation;
+
 #[path = "local_hos2_ordering.rs"]
 mod hos2_ordering;
 pub(crate) use hos2_ordering::validate_hos2_predecessor;
@@ -2946,7 +2949,7 @@ impl LocalLeaseOutbox {
         validate_text(&occurrence_key, "occurrence key", /*max_bytes*/ 512)?;
         let mut transaction = self
             .store
-            .pool
+            .observation_pool()
             .begin()
             .await
             .map_err(crate::cognitive_store::unavailable)?;
@@ -2988,7 +2991,7 @@ impl LocalLeaseOutbox {
         )
         .await?;
         transaction
-            .commit()
+            .rollback()
             .await
             .map_err(crate::cognitive_store::unavailable)?;
         Ok(state)

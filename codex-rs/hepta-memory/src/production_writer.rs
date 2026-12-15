@@ -80,6 +80,10 @@ pub(crate) use objective_sender::verify_sender_store;
 #[path = "production_owner_publication.rs"]
 mod owner_publication;
 
+#[path = "production_retained_operation.rs"]
+mod retained_operation;
+pub use retained_operation::ProductionRetainedOperation;
+
 #[path = "production_reauthorization.rs"]
 mod reauthorization;
 pub(crate) use reauthorization::PreBoundaryRejected;
@@ -1024,8 +1028,10 @@ impl ProductionDurableWriter {
         &self,
         occurrence_key: impl Into<String>,
     ) -> Result<LocalOutcomeState, ProductionWriterError> {
-        self.verify_authority().await?;
-        Ok(self.lease.status(occurrence_key).await?)
+        self.verify_observation_authority().await?;
+        let state = self.lease.status(occurrence_key).await?;
+        self.verify_observation_live_authority()?;
+        Ok(state)
     }
 
     /// Reconcile an indeterminate occurrence under the current durable fence.

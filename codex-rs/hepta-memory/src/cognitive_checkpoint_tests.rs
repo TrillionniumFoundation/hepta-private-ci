@@ -420,3 +420,9 @@ async fn protected_checkpoint_mismatched_dirty_ack_never_opens_commit_permission
     assert!(sender.snapshot(&ticket).await.is_ok());
     assert!(sender.mark_send_started(&ticket).await.is_err());
 }
+
+#[path = "cognitive_checkpoint_observation_tests.rs"]
+mod observation_tests;
+
+#[path = "cognitive_checkpoint_owner_readback_tests.rs"]
+mod owner_readback_tests;
