@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 import hashlib
 import importlib.util
 import json
+import shlex
 from pathlib import Path
 import tempfile
 import unittest
@@ -155,6 +156,40 @@ class JunitGateTests(unittest.TestCase):
         for raw in [b'<!DOCTYPE testsuites><testsuites/>', b"x" * (guard.MAX_REPORT + 1)]:
             with self.assertRaises(ValueError):
                 guard.check_xml(raw, "native", self.start, self.end, 9)
+
+
+    def test_complete_commands_match_the_two_literal_workflow_invocations(self):
+        workflow = (Path(__file__).resolve().parents[3] /
+                    ".github/workflows/ui-product-foundation.yml").read_text()
+        commands = {}
+        for line in workflow.splitlines():
+            if " -- just test " not in line or "--profile native-composition-" not in line:
+                continue
+            argv = shlex.split("just test " + line.split(" -- just test ", 1)[1])
+            mode = argv[argv.index("--profile") + 1].removeprefix("native-composition-")
+            self.assertNotIn(mode, commands)
+            commands[mode] = argv
+        self.assertEqual(set(commands), set(guard.MODES))
+        for mode, argv in commands.items():
+            with self.subTest(mode=mode):
+                self.assertEqual(argv, guard.command(mode))
+                self.assertEqual(
+                    argv[argv.index("--config-file") + 1],
+                    "../apps/hepta-control-ui/rust/.config/nextest.toml")
+
+    def test_missing_or_changed_explicit_ui_config_is_rejected(self):
+        start, execution, output, original = self.bundle()
+        for config in [None, "../apps/hepta-control-ui/rust/.config/other.toml"]:
+            with self.subTest(config=config):
+                receipt = copy.deepcopy(original)
+                index = receipt["command"].index("--config-file")
+                if config is None:
+                    del receipt["command"][index:index + 2]
+                else:
+                    receipt["command"][index + 1] = config
+                execution.write_text(json.dumps(receipt))
+                with self.assertRaisesRegex(ValueError, "original complete --lib command"):
+                    guard.verify(start, execution, output)
 
 
 if __name__ == "__main__":
