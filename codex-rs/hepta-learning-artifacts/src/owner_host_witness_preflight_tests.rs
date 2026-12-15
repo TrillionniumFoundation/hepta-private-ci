@@ -83,10 +83,7 @@ fn registry_ready() -> RegistryReady {
     }
 }
 
-fn stored_files(
-    root: &Path,
-    owner: &LearningArtifactOwnerHost,
-) -> BTreeMap<PathBuf, Vec<u8>> {
+fn stored_files(root: &Path, owner: &LearningArtifactOwnerHost) -> BTreeMap<PathBuf, Vec<u8>> {
     let mut files = BTreeMap::new();
     let mut pending = vec![root.to_owned()];
     while let Some(directory) = pending.pop() {
@@ -149,7 +146,10 @@ fn owner_witness_rejects_advanced_withdrawal_before_any_store_write() {
             ))
         ));
         assert_eq!(fixture.transaction.snapshot(), before);
-        assert_eq!(stored_files(fixture.directory.path(), &fixture.owner), files);
+        assert_eq!(
+            stored_files(fixture.directory.path(), &fixture.owner),
+            files
+        );
         assert!(
             fixture
                 .owner
@@ -189,7 +189,10 @@ fn owner_witness_rejects_validly_signed_receipt_mismatches_before_writes() {
             ArtifactOwnerHostError::Publication(ArtifactPublicationError::WitnessReceiptMismatch)
         ));
         assert_eq!(fixture.transaction.snapshot(), before);
-        assert_eq!(stored_files(fixture.directory.path(), &fixture.owner), files);
+        assert_eq!(
+            stored_files(fixture.directory.path(), &fixture.owner),
+            files
+        );
         assert!(
             fixture
                 .owner
@@ -298,7 +301,10 @@ fn owner_witness_current_before_checkpoint_failure_reconciles_exactly() {
         .acknowledge(&mut resumed, &fixture.withdrawals, /*now*/ 21)
         .fixture("acknowledge");
     assert_eq!(resumed.phase(), ArtifactPublicationPhaseV1::Acknowledged);
-    assert_eq!(stored_files(&fixture.directory.path().join("heads"), &reopened), heads);
+    assert_eq!(
+        stored_files(&fixture.directory.path().join("heads"), &reopened),
+        heads
+    );
     drop(reopened);
 }
 
@@ -309,8 +315,10 @@ fn owned_store_snapshot_preserves_fence_bytes_cursor_and_exclusion() {
 
     let fixture = registry_ready();
     let mut file = &fixture.owner.writer_fence;
-    file.write_all(b"held writer fence").fixture("write owned fence bytes");
-    file.seek(SeekFrom::Start(3)).fixture("set owned fence cursor");
+    file.write_all(b"held writer fence")
+        .fixture("write owned fence bytes");
+    file.seek(SeekFrom::Start(3))
+        .fixture("set owned fence cursor");
     let files = stored_files(fixture.directory.path(), &fixture.owner);
     assert_eq!(
         files.get(Path::new("writer/owner.lock")),

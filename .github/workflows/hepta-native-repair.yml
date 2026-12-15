@@ -25,10 +25,8 @@ jobs:
     if: >-
       github.repository == 'TrillionniumFoundation/hepta-private-ci' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
-      ((github.event.pull_request.number == 8467 &&
-        github.event.pull_request.head.ref == 'integration/rust-neuron-source-reviewed-20261212-e6cc') ||
-       (github.event.pull_request.number == 8585 &&
-        github.event.pull_request.head.ref == 'integration/rust-neuron-source-next-20261212-e6cc'))
+      (github.event.pull_request.number == 8467 ||
+       github.event.pull_request.number == 8585)
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -169,8 +167,7 @@ jobs:
     if: >-
       github.repository == 'TrillionniumFoundation/hepta-private-ci' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
-      github.event.pull_request.number == 8585 &&
-      github.event.pull_request.head.ref == 'integration/rust-neuron-source-next-20261212-e6cc'
+      github.event.pull_request.number == 8585
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
