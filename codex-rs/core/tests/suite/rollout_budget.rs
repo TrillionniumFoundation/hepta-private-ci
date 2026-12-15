@@ -16,6 +16,7 @@ use core_test_support::responses::ev_response_created;
 use core_test_support::responses::mount_sse_once_match;
 use core_test_support::responses::mount_sse_sequence;
 use core_test_support::responses::sse;
+use core_test_support::responses::sse_response;
 use core_test_support::responses::start_mock_server;
 use core_test_support::skip_if_no_network;
 use core_test_support::test_codex::test_codex;
@@ -25,6 +26,9 @@ use serde_json::json;
 use std::time::Duration;
 use test_case::test_case;
 use tokio::time::timeout;
+use wiremock::Mock;
+use wiremock::matchers::method;
+use wiremock::matchers::path_regex;
 
 const MULTI_AGENT_V2_NAMESPACE: &str = "collaboration";
 
@@ -202,9 +206,10 @@ async fn subagent_usage_draws_from_the_shared_budget() -> Result<()> {
         ]),
     )
     .await;
-    let child_response = mount_sse_once_match(
-        &server,
-        |request: &wiremock::Request| {
+    // Count responses actually served, not requests seen by an early matcher.
+    let child_response = Mock::given(method("POST"))
+        .and(path_regex(".*/responses$"))
+        .and(|request: &wiremock::Request| {
             request.body_json::<serde_json::Value>().is_ok_and(|body| {
                 body["input"].as_array().is_some_and(|items| {
                     items.iter().any(|item| {
@@ -217,18 +222,20 @@ async fn subagent_usage_draws_from_the_shared_budget() -> Result<()> {
                     })
                 })
             })
-        },
-        sse(vec![
+        })
+        .respond_with(sse_response(sse(vec![
             ev_response_created("child-1"),
             ev_completed_with_tokens("child-1", /*total_tokens*/ 30),
-        ]),
-    )
-    .await;
+        ])))
+        .up_to_n_times(1)
+        .expect(1)
+        .mount_as_scoped(&server)
+        .await;
     // The parent can receive a child completion notice before issuing this
     // request. Match the parent tool result, not the absence of agent messages.
-    let parent_continuation = mount_sse_once_match(
-        &server,
-        |request: &wiremock::Request| {
+    let parent_continuation = Mock::given(method("POST"))
+        .and(path_regex(".*/responses$"))
+        .and(|request: &wiremock::Request| {
             request.body_json::<serde_json::Value>().is_ok_and(|body| {
                 body["input"].as_array().is_some_and(|items| {
                     items.iter().any(|item| {
@@ -236,13 +243,15 @@ async fn subagent_usage_draws_from_the_shared_budget() -> Result<()> {
                     })
                 })
             })
-        },
-        sse(vec![
+        })
+        .respond_with(sse_response(sse(vec![
             ev_response_created("root-2"),
             ev_completed_with_tokens("root-2", /*total_tokens*/ 10),
-        ]),
-    )
-    .await;
+        ])))
+        .up_to_n_times(1)
+        .expect(1)
+        .mount_as_scoped(&server)
+        .await;
     let follow_up = mount_sse_once_match(
         &server,
         |request: &wiremock::Request| wire_request_contains(request, FOLLOW_UP_PROMPT),
@@ -275,8 +284,8 @@ async fn subagent_usage_draws_from_the_shared_budget() -> Result<()> {
     .await;
     test.submit_turn(FOLLOW_UP_PROMPT).await?;
 
-    assert_eq!(child_response.requests().len(), 1);
-    assert_eq!(parent_continuation.requests().len(), 1);
+    drop(child_response);
+    drop(parent_continuation);
     let requests = follow_up
         .requests()
         .into_iter()
