@@ -20,7 +20,7 @@ fn binding(owners: u32, parameters: u64) -> PftBoundaryBindingV1 {
         base_checkpoint_digest: digest,
         dataset_digest: digest,
         boundary_digest: digest,
-        target_generation: Generation::new(1).fixture("generation"),
+        target_generation: Generation::new(/*value*/ 1).fixture("generation"),
         outer_step_budget: 2,
         logical_owners: owners,
         trainable_parameters: parameters,

@@ -132,7 +132,7 @@ pub fn fit_transition_model(
         model_id,
         dataset_digest,
         samples,
-        None,
+        /*control*/ None,
         MAX_COMPATIBILITY_SAMPLES,
     )
 }
@@ -160,7 +160,7 @@ fn fit_transition_model_inner(
     control: Option<&WorkControlV1>,
     sample_limit: usize,
 ) -> Result<TabularWorldModelV1, WorldModelError> {
-    checkpoint(control, 0)?;
+    checkpoint(control, /*completed_operations*/ 0)?;
     require_digest(dataset_digest, "world-model dataset")?;
     if samples.is_empty() {
         return Err(WorldModelError::EmptyDataset);
