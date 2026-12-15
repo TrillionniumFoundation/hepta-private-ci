@@ -13,9 +13,14 @@ class Outcome(NamedTuple):
 
 def conditional(v, p, gamma):
     """Broadcast over leading axes. Final axis of v and p indexes physical outcomes."""
-    v, p = np.broadcast_arrays(np.asarray(v, float), np.asarray(p, float))
-    g = np.broadcast_to(np.asarray(gamma, float), v.shape[:-1])[..., None]
-    if (v.ndim < 1 or not v.shape[-1] or not np.isfinite(v).all()
+    v, p = np.asarray(v, float), np.asarray(p, float)
+    if min(v.ndim,p.ndim) == 0 or v.shape[-1] != p.shape[-1] or not v.shape[-1]:
+        raise ValueError("missing or unequal support")
+    g = np.asarray(gamma, float)
+    shape = np.broadcast_shapes(v.shape[:-1], p.shape[:-1], g.shape)
+    v, p = (np.broadcast_to(z,shape+(v.shape[-1],)) for z in (v,p))
+    g = np.broadcast_to(g,shape)[...,None]
+    if (not np.isfinite(v).all()
             or not np.isfinite(p).all() or np.any(p < 0)
             or np.any(abs(p.sum(-1) - 1) > 1e-12)
             or not np.isfinite(g).all() or np.any(g < 0)):
