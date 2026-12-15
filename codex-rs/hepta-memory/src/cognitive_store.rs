@@ -51,12 +51,22 @@ use crate::framing::frame_part;
 mod sync;
 use sync::sync_cognitive_directory;
 
+#[path = "cognitive_store_barrier.rs"]
+mod barrier;
+#[path = "cognitive_store_gate.rs"]
+mod gate;
+pub(crate) use gate::CognitiveCommitGate;
+
+#[path = "cognitive_checkpoint_bind.rs"]
+mod checkpoint_bind;
+
 #[path = "cognitive_store_recovery.rs"]
 mod recovery;
 pub use recovery::CognitiveRecoveryAnchor;
 pub use recovery::CognitiveRecoveryError;
 pub use recovery::CognitiveRecoveryRequirement;
 pub use recovery::RecoveredCognitiveReadOnly;
+pub(crate) use recovery::capture as capture_recovery_anchor;
 
 const COGNITIVE_DB_FILENAME: &str = "cognitive_1.sqlite3";
 const COGNITIVE_ACTIVE_DB_POINTER: &str = ".cognitive-active-v1";
@@ -253,8 +263,12 @@ pub enum CognitiveStoreError {
 #[derive(Clone)]
 pub struct CognitiveStore {
     pub(crate) pool: SqlitePool,
+    observation_pool: Option<SqlitePool>,
+    checkpoint_barrier: Option<codex_state::SqliteReadBarrier>,
+    bound_publication: Option<Arc<dyn crate::cognitive_checkpoint::BoundOwnerPublication>>,
     pub(crate) owner_agent_id: AgentId,
     path: PathBuf,
+    pub(crate) commit_gate: CognitiveCommitGate,
     _open_guard: Option<Arc<CognitiveStoreOpenGuard>>,
 }
 
@@ -262,6 +276,7 @@ pub struct CognitiveStore {
 pub(crate) struct CognitiveStoreOpenGuard {
     _file: File,
     _path: PathBuf,
+    exclusive: bool,
 }
 
 impl CognitiveStoreOpenGuard {
@@ -312,6 +327,7 @@ impl CognitiveStoreOpenGuard {
         Ok(Arc::new(Self {
             _file: file,
             _path: path,
+            exclusive: false,
         }))
     }
 
@@ -325,6 +341,7 @@ impl CognitiveStoreOpenGuard {
         Ok(Self {
             _file: file,
             _path: path,
+            exclusive: true,
         })
     }
 }
@@ -337,8 +354,12 @@ impl CognitiveStore {
     ) -> Self {
         Self {
             pool,
+            observation_pool: None,
+            checkpoint_barrier: None,
+            bound_publication: None,
             owner_agent_id,
             path,
+            commit_gate: CognitiveCommitGate::default(),
             _open_guard: None,
         }
     }
@@ -361,8 +382,10 @@ impl CognitiveStore {
         sqlite_config
             .prepare_private_bootstrap_database(&path)
             .map_err(unavailable)?;
+        let commit_gate = CognitiveCommitGate::default();
+        let connection_gate = commit_gate.clone();
         let pool = sqlite_config
-            .open_durable_evidence_pool(&path)
+            .open_durable_evidence_pool_guarded(&path, move || connection_gate.commit_allowed())
             .await
             .map_err(unavailable)?;
         MIGRATOR.run(&pool).await.map_err(classify_migrate_error)?;
@@ -380,8 +403,12 @@ impl CognitiveStore {
         verify_store(&pool, layout.agent_id()).await?;
         Ok(Self {
             pool,
+            observation_pool: None,
+            checkpoint_barrier: None,
+            bound_publication: None,
             owner_agent_id: layout.agent_id().clone(),
             path,
+            commit_gate,
             _open_guard: Some(open_guard),
         })
     }
@@ -395,12 +422,30 @@ impl CognitiveStore {
     /// pool is shared by all clones; other store handles must also be dropped
     /// before recovery can obtain the exclusive fence.
     pub async fn close(self) {
+        if let Some(barrier) = &self.checkpoint_barrier {
+            barrier.close().await;
+        }
+        if let Some(pool) = &self.observation_pool {
+            pool.close().await;
+        }
         self.pool.close().await;
         drop(self);
     }
 
     pub fn path(&self) -> &Path {
         &self.path
+    }
+
+    /// Managed observation retains this owner's original recovery fence.
+    /// Legacy stores retain their original pool and gain no new authority.
+    pub(crate) fn observation_pool(&self) -> &SqlitePool {
+        self.observation_pool.as_ref().unwrap_or(&self.pool)
+    }
+
+    pub(crate) fn bound_owner_publication(
+        &self,
+    ) -> Option<&Arc<dyn crate::cognitive_checkpoint::BoundOwnerPublication>> {
+        self.bound_publication.as_ref()
     }
 
     pub fn owner_agent_id(&self) -> &AgentId {
@@ -420,11 +465,7 @@ impl CognitiveStore {
         access: &CognitiveAccess,
         draft: &SourceDraft,
     ) -> Result<SourceRevisionId, CognitiveStoreError> {
-        let mut transaction = self
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
+        let mut transaction = self.begin_write_transaction().await?;
         let source = self
             .append_source_tx(&mut transaction, access, draft)
             .await?;

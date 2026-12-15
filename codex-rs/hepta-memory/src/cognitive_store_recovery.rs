@@ -25,6 +25,7 @@ use sqlx::SqliteConnection;
 use sqlx::TypeInfo;
 use sqlx::ValueRef;
 
+use super::CognitiveCommitGate;
 use super::CognitiveStore;
 use super::CognitiveStoreError;
 use super::CognitiveStoreOpenGuard;
@@ -97,6 +98,15 @@ impl CognitiveStore {
     /// Capture one coherent bounded owner cut. The host retains/authenticates it
     /// independently; this method does not publish an acknowledgement witness.
     pub async fn recovery_anchor(&self) -> Result<CognitiveRecoveryAnchor, CognitiveStoreError> {
+        if let Some(pool) = &self.observation_pool {
+            // Physical READONLY observation cannot take the SQLite writer lock.
+            // This read transaction supplies one coherent snapshot; publication
+            // separately holds the actual lock-only write barrier.
+            let mut transaction = pool.begin().await.map_err(unavailable)?;
+            let anchor = capture(&mut transaction, &self.owner_agent_id).await?;
+            transaction.rollback().await.map_err(unavailable)?;
+            return Ok(anchor);
+        }
         let mut transaction = self
             .pool
             .begin_with("BEGIN IMMEDIATE")
@@ -165,8 +175,12 @@ impl CognitiveStore {
             .map_err(recovery_error)?;
 
         let result = async {
+            let commit_gate = CognitiveCommitGate::default();
+            let connection_gate = commit_gate.clone();
             let pool = config
-                .open_durable_evidence_pool(&candidate)
+                .open_durable_evidence_pool_guarded(&candidate, move || {
+                    connection_gate.commit_allowed()
+                })
                 .await
                 .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
             let authenticated = async {
@@ -236,8 +250,11 @@ impl CognitiveStore {
             sync_cognitive_directory(&canonical_root)
                 .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
 
+            let connection_gate = commit_gate.clone();
             let pool = config
-                .open_durable_evidence_pool(&candidate)
+                .open_durable_evidence_pool_guarded(&candidate, move || {
+                    connection_gate.commit_allowed()
+                })
                 .await
                 .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
             let final_check = async {
@@ -276,8 +293,12 @@ impl CognitiveStore {
             // immediately after a security-sensitive recovery.
             Ok(CognitiveStore {
                 pool,
+                observation_pool: None,
+                checkpoint_barrier: None,
+                bound_publication: None,
                 owner_agent_id: layout.agent_id().clone(),
                 path: candidate.clone(),
+                commit_gate,
                 _open_guard: Some(std::sync::Arc::new(exclusive_guard)),
             })
         }
@@ -372,7 +393,7 @@ fn recovery_error(error: SqliteRecoveryError) -> CognitiveRecoveryError {
     }
 }
 
-async fn capture(
+pub(crate) async fn capture(
     connection: &mut SqliteConnection,
     owner: &AgentId,
 ) -> Result<CognitiveRecoveryAnchor, CognitiveStoreError> {

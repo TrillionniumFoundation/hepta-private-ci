@@ -58,6 +58,9 @@ use crate::local_lease_outbox::legacy_dispatch_operation_digest;
 use crate::operation_claims;
 use crate::operation_claims::DurableDispatchClaim;
 
+#[path = "production_owner_publication.rs"]
+mod owner_publication;
+
 #[path = "production_reauthorization.rs"]
 mod reauthorization;
 pub(crate) use reauthorization::PreBoundaryRejected;
@@ -159,6 +162,8 @@ pub enum ProductionWriterError {
     FinalUse(#[from] FinalUseError),
     #[error("consumer rejected dispatch before effect entry: {0}")]
     ConsumerEntryRejected(String),
+    #[error("the owner generation is fenced after uncertain checkpoint publication")]
+    CheckpointFenced,
     #[error("production semantic mutation requires a retained live authority verifier")]
     LiveVerifierRequired,
 }
@@ -752,10 +757,26 @@ impl ProductionDurableWriter {
     /// Revalidate the external authority immediately before a semantic owner
     /// mutation. Legacy qualification writers fail closed at this boundary.
     pub async fn verify_current_authority(&self) -> Result<(), ProductionWriterError> {
+        self.store
+            .commit_gate
+            .require_open()
+            .map_err(|_| ProductionWriterError::CheckpointFenced)?;
         if self.live_verifier.is_none() {
             return Err(ProductionWriterError::LiveVerifierRequired);
         }
-        self.verify_authority().await
+        self.verify_authority().await?;
+        // A coordinated checkout may have discovered uncertain Dirty publication.
+        // Do not return a mutation capability after it fenced this same owner.
+        self.store
+            .commit_gate
+            .require_open()
+            .map_err(|_| ProductionWriterError::CheckpointFenced)
+    }
+
+    /// All clones of the bound owner share this permanent commit fence.
+    /// Independent readback can reconcile a cut but cannot rearm this generation.
+    pub fn checkpoint_fenced(&self) -> bool {
+        self.store.commit_gate.is_fenced()
     }
 
     /// Mint the only production cognitive mutation capability. A legacy writer

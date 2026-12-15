@@ -10,6 +10,8 @@
 pub use codex_hepta_memory_federation::FederatedCoverageV2;
 pub use codex_hepta_memory_federation::FederatedFailureCoverageV2;
 
+mod cognitive_checkpoint;
+mod cognitive_checkpoint_wire;
 mod cognitive_compact;
 mod cognitive_federation;
 mod cognitive_intelligence_writer;
@@ -40,6 +42,7 @@ mod logical_turn_registry;
 mod memory_admission;
 mod model_receipt;
 mod neuron_proposal;
+mod objective_sender_checkpoint;
 mod operation_claims;
 mod production_cognitive_source_target;
 mod production_hos2;
@@ -49,6 +52,27 @@ mod recall;
 mod shadow_advisory;
 mod shadow_model_runtime;
 mod shared_experience;
+
+pub use cognitive_checkpoint::CognitiveCheckpointTransport;
+pub use cognitive_checkpoint::ProtectedCognitiveCheckpoint;
+pub use cognitive_checkpoint_wire::COGNITIVE_CHECKPOINT_FRAME_LIMIT;
+pub use cognitive_checkpoint_wire::CognitiveCheckpointCommand;
+pub use cognitive_checkpoint_wire::CognitiveCheckpointHead;
+pub use cognitive_checkpoint_wire::CognitiveCheckpointPeerLifetime;
+pub use cognitive_checkpoint_wire::CognitiveCheckpointPhase;
+pub use cognitive_checkpoint_wire::CognitiveCheckpointProposal;
+pub use cognitive_checkpoint_wire::CognitiveCheckpointReason;
+pub use cognitive_checkpoint_wire::CognitiveCheckpointReceipt;
+pub use cognitive_checkpoint_wire::CognitiveCheckpointRequest;
+pub use cognitive_checkpoint_wire::CognitiveCheckpointResponse;
+pub use cognitive_checkpoint_wire::CognitiveCheckpointRetainedProposal;
+pub use cognitive_checkpoint_wire::CognitiveCheckpointRetainedRequest;
+pub use cognitive_checkpoint_wire::CognitiveCheckpointStatus;
+pub use cognitive_checkpoint_wire::CognitiveCheckpointToken;
+pub use cognitive_checkpoint_wire::CognitiveCheckpointWriterBinding;
+pub use objective_sender_checkpoint::ObjectiveSenderCheckpoint;
+pub use objective_sender_checkpoint::ObjectiveSenderCheckpointError;
+pub use objective_sender_checkpoint::ObjectiveSenderWriterFence;
 
 pub use production_hos2::HOS2_CPU_PERIOD_NS;
 pub use production_hos2::HOS2_DESTINATION_V1;
