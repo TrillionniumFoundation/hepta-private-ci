@@ -6,6 +6,7 @@ use codex_hepta_contracts::ProviderRequestKind;
 use codex_hepta_contracts::ProviderTerminal;
 use codex_hepta_contracts::ProviderTransport;
 use codex_hepta_contracts::Sha256Digest;
+use codex_hepta_types::Digest32;
 use codex_state::SqliteConfig;
 use codex_utils_absolute_path::AbsolutePathBuf;
 use tempfile::TempDir;
@@ -30,14 +31,25 @@ async fn fixture() -> (TempDir, SqliteConfig, HeptaEvidenceStore) {
     (temp, sqlite, store)
 }
 
-fn intent(nonce: u8, thread_id: &str, turn_id: &str) -> ProviderInvocationIntent {
+fn intent(
+    fixture: &TempDir,
+    attempt: u8,
+    thread_id: &str,
+    turn_id: &str,
+) -> ProviderInvocationIntent {
+    // Stable within this isolated store, distinct across fixture instances and attempts.
+    let mut identity = fixture.path().as_os_str().as_encoded_bytes().to_vec();
+    identity.push(attempt);
+    let digest = Digest32::of_bytes(&identity);
+    let mut nonce = [0; 16];
+    nonce.copy_from_slice(&digest.as_array()[..16]);
     ProviderInvocationIntent::new(
-        [nonce; 16],
+        nonce,
         ProviderRequestBinding {
             schema_version: PROVIDER_EVIDENCE_SCHEMA_VERSION,
             thread_id: thread_id.to_string(),
             turn_id: turn_id.to_string(),
-            host_request_binding_id_sha256: Sha256Digest::for_bytes(&[nonce]),
+            host_request_binding_id_sha256: Sha256Digest::for_bytes(&identity),
             request_kind: ProviderRequestKind::Turn,
             provider_id: "snapshot-provider".to_string(),
             provider_config_sha256: Sha256Digest::for_bytes(b"provider"),
@@ -56,7 +68,7 @@ fn intent(nonce: u8, thread_id: &str, turn_id: &str) -> ProviderInvocationIntent
 
 #[tokio::test]
 async fn turn_snapshot_preserves_all_terminals_pending_and_exact_scope() {
-    let (_temp, _sqlite, store) = fixture().await;
+    let (temp, _sqlite, store) = fixture().await;
     let terminals = [
         None,
         Some(ProviderTerminal::Completed {
@@ -82,6 +94,7 @@ async fn turn_snapshot_preserves_all_terminals_pending_and_exact_scope() {
     let mut attempts = Vec::new();
     for (index, terminal) in terminals.into_iter().enumerate() {
         let intent = intent(
+            &temp,
             u8::try_from(index).expect("fixture index"),
             "thread",
             "turn",
@@ -107,8 +120,8 @@ async fn turn_snapshot_preserves_all_terminals_pending_and_exact_scope() {
         });
     }
     for unrelated in [
-        intent(/*nonce*/ 90, "other-thread", "turn"),
-        intent(/*nonce*/ 91, "thread", "other-turn"),
+        intent(&temp, /*attempt*/ 90, "other-thread", "turn"),
+        intent(&temp, /*attempt*/ 91, "thread", "other-turn"),
     ] {
         store
             .append_provider_intent(&unrelated)
@@ -180,10 +193,10 @@ async fn turn_snapshot_rejects_invalid_query_and_limit_without_writes() {
 
 #[tokio::test]
 async fn turn_snapshot_rejects_overflow_instead_of_returning_a_prefix() {
-    let (_temp, _sqlite, store) = fixture().await;
+    let (temp, _sqlite, store) = fixture().await;
     let mut attempts = Vec::new();
     for nonce in 1..=2 {
-        let intent = intent(nonce, "thread", "turn");
+        let intent = intent(&temp, nonce, "thread", "turn");
         store.append_provider_intent(&intent).await.expect("intent");
         attempts.push(StoredProviderAttemptEvidence {
             intent: StoredProviderIntent {
@@ -217,8 +230,8 @@ async fn turn_snapshot_rejects_overflow_instead_of_returning_a_prefix() {
 
 #[tokio::test]
 async fn turn_snapshot_reopen_preserves_pending_without_creating_a_terminal() {
-    let (_temp, sqlite, store) = fixture().await;
-    let intent = intent(/*nonce*/ 1, "thread", "turn");
+    let (temp, sqlite, store) = fixture().await;
+    let intent = intent(&temp, /*attempt*/ 1, "thread", "turn");
     store
         .append_provider_intent(&intent)
         .await
@@ -250,8 +263,8 @@ async fn turn_snapshot_reopen_preserves_pending_without_creating_a_terminal() {
 
 #[tokio::test]
 async fn turn_snapshot_wal_reader_does_not_mix_later_terminal_or_intent() {
-    let (_temp, sqlite, writer) = fixture().await;
-    let first = intent(/*nonce*/ 1, "thread", "turn");
+    let (temp, sqlite, writer) = fixture().await;
+    let first = intent(&temp, /*attempt*/ 1, "thread", "turn");
     writer
         .append_provider_intent(&first)
         .await
@@ -295,7 +308,7 @@ async fn turn_snapshot_wal_reader_does_not_mix_later_terminal_or_intent() {
         .append_provider_receipt(&receipt)
         .await
         .expect("commit while read transaction remains open");
-    let second = intent(/*nonce*/ 2, "thread", "turn");
+    let second = intent(&temp, /*attempt*/ 2, "thread", "turn");
     writer
         .append_provider_intent(&second)
         .await
@@ -351,8 +364,8 @@ async fn turn_snapshot_reuses_canonical_and_authoritative_row_validation() {
         Corruption::IntentIndex,
         Corruption::TerminalIndex,
     ] {
-        let (_temp, _sqlite, store) = fixture().await;
-        let intent = intent(/*nonce*/ 1, "thread", "turn");
+        let (temp, _sqlite, store) = fixture().await;
+        let intent = intent(&temp, /*attempt*/ 1, "thread", "turn");
         store.append_provider_intent(&intent).await.expect("intent");
         let receipt = ProviderInvocationReceipt::new(
             intent.clone(),
