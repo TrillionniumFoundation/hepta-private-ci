@@ -1,5 +1,5 @@
 {
-  "schema": "hepta.cell-system-audit.runtime-attempts.v2",
+  "schema": "hepta.cell-system-audit.runtime-attempts.v3",
   "client_date": "2026-12-14",
   "timezone": "America/New_York",
   "initial_host_discovery": {
@@ -53,11 +53,87 @@
     "host": "rog",
     "executable": "/usr/bin/python3",
     "idempotency_key": "hepta-cell-audit-7434-compute-path-discovery-v1",
-    "status": "response_not_obtained_before_controller_wait_terminated",
+    "status": "succeeded",
+    "durable_job_id": "1a2780b6b05-10ced-1c6ef",
     "effect_scope": "read-only path/tool availability discovery",
-    "durable_job_id": null
+    "compute_absolute_executable_found": true,
+    "remote_cargo_and_rustc_found": true
   },
   "new_provider_job_id": null,
   "new_cloud_execution_confirmed": false,
-  "new_qualifications_location": "local Linux x86-64 CPU"
+  "new_qualifications_location": "local Linux x86-64 CPU",
+  "absolute_evaluate": {
+    "host": "rog",
+    "idempotency_key": "hepta-cell-audit-7434-compute-evaluate-absolute-v1",
+    "durable_job_id": "1a2780dbd3b-10ced-1c712",
+    "command": "resolved absolute hepta-compute executable, argv [evaluate]",
+    "status": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "log_truncated": false,
+    "observed_at": "2026-12-15T04:54:59.465292+00:00",
+    "elapsed_seconds": 1.398,
+    "automatic_account_rotation": false,
+    "quota_is_allocation_guarantee": false,
+    "candidates": [
+      {
+        "provider": "kaggle",
+        "candidate_ordinal": 1,
+        "authenticated": false,
+        "ready": false,
+        "blockers": [
+          "HTTP_ERROR"
+        ]
+      },
+      {
+        "provider": "kaggle",
+        "candidate_ordinal": 2,
+        "authenticated": false,
+        "ready": false,
+        "blockers": [
+          "AUTH_INVALID"
+        ]
+      },
+      {
+        "provider": "kaggle",
+        "candidate_ordinal": 3,
+        "authenticated": false,
+        "ready": false,
+        "blockers": [
+          "AUTH_INVALID"
+        ]
+      },
+      {
+        "provider": "colab",
+        "candidate_ordinal": 1,
+        "authenticated": false,
+        "ready": false,
+        "blockers": [
+          "AUTH_KEYRING_LOCKED"
+        ]
+      },
+      {
+        "provider": "colab",
+        "candidate_ordinal": 2,
+        "authenticated": false,
+        "ready": false,
+        "blockers": [
+          "AUTH_KEYRING_LOCKED"
+        ]
+      },
+      {
+        "provider": "colab",
+        "candidate_ordinal": 3,
+        "authenticated": false,
+        "ready": false,
+        "blockers": [
+          "AUTH_KEYRING_LOCKED"
+        ]
+      }
+    ]
+  },
+  "account_identifiers": "omitted; provider-local ordinals preserve candidate counts without publishing account names",
+  "conclusion": "All six provider/account readiness probes returned ready=false and authenticated=false. No cloud training/qualification job was submitted. HTTP_ERROR is not classified as quota exhaustion without further evidence. Colab credential access is blocked by AUTH_KEYRING_LOCKED; two Kaggle credentials are AUTH_INVALID.",
+  "local_compiler_limit": "Local container cargo/rustc unavailable at initial check. Read-only remote ROG discovery later found both; no new Rust source compilation is claimed."
 }

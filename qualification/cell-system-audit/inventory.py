@@ -32,6 +32,7 @@ def inventory(repository, revision):
     documents = {row["module"]: row for row in read(module_root + "MODULE_DOCS.json")["modules"]}
     cargo = read(module_root + "CARGO_BINDINGS.json")["bindings"]
     all_sources, failures, differences, rows = set(), [], [], []
+    projection_failures = []
     for module in modules:
         name = module["id"]
         mapping_path = module_root + name + "/IMPLEMENTATION_MAP.json"
@@ -47,13 +48,25 @@ def inventory(repository, revision):
                  "documents": documents[name]["production_implementation"],
                  "implementation_map": mapping.get("productionImplementation"),
                  "claim_boundary": mapping.get("claimBoundary", {}).get("productionImplementation")}
+        # These are two generation chains, not five interchangeable readiness facts.
+        projection_checks = {}
+        for group, keys in (("registry", ("modules", "bindings", "documents")),
+                            ("implementation_map", ("implementation_map", "claim_boundary"))):
+            values = [flags[key] for key in keys]
+            consistent = all(type(value) is bool for value in values) and len(set(values)) == 1
+            projection_checks[group + "_projection_consistent"] = consistent
+            if not consistent:
+                projection_failures.append({"module": name, "projection": group,
+                                            "flags": {key: flags[key] for key in keys}})
+        projection_checks["cross_chain_scope_and_provenance_equivalence"] = "not_established"
         if missing_roots or missing_paths:
             failures.append({"module": name, "missing_roots": missing_roots, "missing_paths": missing_paths})
         if len(set(flags.values())) != 1:
             differences.append({"module": name, "flags": flags})
         rows.append({"module": name, "roots": roots, "technical_document": documents[name]["path"],
                      "mapping_path": mapping_path, "mapping_blob": objects[mapping_path]["blob"],
-                     "operations": len(operations), "source_paths": paths, "production_flags": flags})
+                     "operations": len(operations), "source_paths": paths, "production_flags": flags,
+                     "production_status_checks": projection_checks})
     missing_cargo = [row["packagePath"] + "/Cargo.toml" for row in cargo
                      if row["packagePath"] + "/Cargo.toml" not in objects]
     hepta_paths = [path for path in objects if path.startswith("codex-rs/hepta-")]
@@ -68,6 +81,15 @@ def inventory(repository, revision):
             "operation_count": sum(row["operations"] for row in rows),
             "distinct_operation_source_paths": len(all_sources), "missing_cargo_manifests": missing_cargo,
             "path_failures": failures, "production_flag_differences": differences, "modules": rows,
+            "production_status_projection_failures": projection_failures,
+            "production_flag_comparison": {
+                "raw_flags_and_differences": "observations_only_not_readiness_equivalence",
+                "registry_source": "docs/modules/MODULES.json",
+                "registry_definition": "docs/readiness/STATUS_MODEL.json#/moduleFacts/production_implementation",
+                "registry_projection_generator": "scripts/hepta_module_views.py",
+                "map_claim_generator": "scripts/hepta-implementation-maps.py",
+                "map_claim_class": "EXECUTION_CLAIMS",
+                "cross_chain_scope_and_provenance_equivalence": "not_established"},
             "coverage": "complete tree and every module map; focused implementation review is separate",
             "execution_efficacy_or_production_qualification": False}
 
@@ -79,7 +101,8 @@ def main():
     args = parser.parse_args()
     report = inventory(args.repository, args.revision)
     print(json.dumps(report, indent=2, sort_keys=True))
-    return int(bool(report["path_failures"] or report["missing_cargo_manifests"]))
+    return int(bool(report["path_failures"] or report["missing_cargo_manifests"]
+                    or report["production_status_projection_failures"]))
 
 
 if __name__ == "__main__":

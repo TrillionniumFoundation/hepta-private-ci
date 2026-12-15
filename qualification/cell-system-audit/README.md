@@ -36,9 +36,20 @@ been deeply reviewed or executed.
 The development documentation verifier returned `PASS_HEPTA_DEVELOPMENT_DOCS_V8`
 for this baseline. It reports 205 contracts, 58 protocols, 67 data domains and
 91 work packages. These are documentation counts, not deployed-capability scores.
-The registry/map production flags still disagree for `objective.compiler` and
-`cognitive.store`; the exact fields are preserved in the inventory, without
-rewriting either owner's capability claim.
+The three canonical registry projections agree. The implementation-map
+production flag belongs to a separately reviewed execution claim, so its values
+for `objective.compiler` and `cognitive.store` are not directly interchangeable
+with the registry's product-composition field. The inventory checks each chain
+independently and preserves the cross-chain differences. One stale
+`cognitive.store` interpretation string has been corrected without changing any
+production flag. [The status and CI review](STATUS_AND_CI_REVIEW.md) gives the
+definitions, generator behavior and exact-source evidence.
+
+The baseline's recorded GitHub CI contains 46 successful, 24 failed, 19 cancelled
+and 6 skipped checks. Four scoped native shards passed, including the actual
+cognitive-store product writer test; the overall Blocking CI and Postmerge CI
+did not pass. These counts include aggregate/platform duplicates, not independent
+experiments. Historical CI is not a new test of this research branch.
 
 ## Three classifications and two source lines
 
@@ -69,6 +80,8 @@ distinguish new execution from historical evidence readback.
 - [Source and integration review](CODE_REVIEW.zh-CN.md)
 - [Neuroscience review](NEUROSCIENCE.zh-CN.md) and [primary sources](SOURCES.md)
 - [Role-specific development dependencies](DEVELOPMENT_PLAN.zh-CN.md)
+- [Mathematical assumptions and bounds](MATHEMATICAL_CONTRACTS.md)
+- [Independent source and retained-evidence review](INDEPENDENT_REVIEW.md)
 - [Historical archive integrity readback](HISTORICAL_EVIDENCE_READBACK.json)
 - [Current compute-provider attempts](RUNTIME_ATTEMPTS.json)
 
@@ -77,6 +90,11 @@ distinguish new execution from historical evidence readback.
 | [Coupled-credit reference](../cell-coupled-credit/RESULTS.md) | 1,152 rows; 2,304 exact gradient coordinates; diagonal approximations cause 248/120 loss increases | Known-answer derivative qualification |
 | [Fresh native HIA inference](../cell-hia-native-inference/RESULTS.md) | 397 numerical cases + 4,096 retained rows; 8,986 actual native calls | Bounded numerical semantics and old-data engineering regression |
 | [Native learner and original consumer](../cell-native-policy-consumer/RESULTS.md) | 2,048 reproduced learning steps; separate rule/model decisions; 16 new consumer cases; actual postcommit exit and recovery | Trusted original research owner, hosted inference, no efficacy/RSI inference |
+| [Native coupled recurrence](../cell-hia-coupled-credit/RESULTS.md) | 384 trajectories; 12,984 actual calls; all 38,016 coordinate errors inside the declared bound | State and full sensitivity arithmetic; smooth-reference derivative, no optimizer yet |
+
+An [explicit native execution migration](../cell-native-execution-migration/README.md)
+has also been independently reviewed before its formal source freeze. Its formal
+successor-consumption result will be reported separately when executed.
 
 These increments were published as source/protocol freezes before the full runs.
 They do not activate the main production runtime or merge the historical research

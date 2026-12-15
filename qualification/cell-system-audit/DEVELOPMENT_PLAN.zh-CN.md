@@ -18,7 +18,7 @@
 
 ### P0：有限数值闭合
 
-完整敏感度参考、native Q24前向、原生已学候选的原owner消费分别有独立冻结与结果。继续固定两细胞回路的state和完整2×2敏感度一步更新，验证逐步RNE和累计误差。敏感度针对光滑参考模型，不是对舍入离散程序求普通导数。
+完整敏感度参考、native Q24前向、原生已学候选的原owner消费分别有独立冻结与结果。两细胞回路的state和完整2×2敏感度原生一步更新也已通过384轨迹正式资格，逐步RNE与累计误差界全部通过。接续缺口是terminal loss/gradient和有界参数步，特别是近零梯度、舍入后的真实参数步和越出参数域时的NoUpdate；不能把精确梯度的降损保证直接转给近似梯度。敏感度针对光滑参考模型，不是对舍入离散程序求普通导数。
 
 单核通过只支持明确位宽、维度、状态界、ABI和累计误差范围，不支持任意大模型或产品接线。
 
@@ -31,6 +31,8 @@
 原概率点积CTRL的动作结果需要整体margin检验：head分类保持不代表两个action-value排序保持。应冻结使用rawQ48还是roundedlogit产生概率、host sigmoid误差及value误差界。
 
 验收包括错误artifact、旧snapshot、缺decision、变参数、错误numeric和状态schema拒绝；成功切换、postcommit中断读回、完全回放零新调用。不得新建一个同时任意改候选和批准自己的全权owner绕过现有约束。
+
+对应八文件实现已独立审阅并远端冻结为 `9cd9d7fb025ac89fd32208e0b8a2c021badc40ae`；正式phase1801结果单独保留。它是原Python研究owner的有限扩展，主线Rust bundle切换仍需实际接入。
 
 ### P2：原生时序学习
 
@@ -59,6 +61,6 @@ RSI另设外层试验：旧/新改进器以同预算改进未见targets，比较
 
 ## 5. 计算资源和当前开放项
 
-优先hepta-runtime Colab/Kaggle。初次接口返回`-32603 Internal error`；恢复后host discovery已成功，原evaluate请求因要求绝对命令路径而明确拒绝，后续只读路径发现尚待原身份回执。没有新provider job。已完成的小规模算术/事务执行按真实本地CPU记录；继续inspect原operation，再做有预算provider计划，不把排队/旧归档算成新云训练。
+优先hepta-runtime Colab/Kaggle。初次接口错误和绝对路径问题已进一步诊断，原稳定请求的只读路径发现与corrected evaluate均取得完整成功退出回执。实际provider探测：三个Colab均AUTH_KEYRING_LOCKED；Kaggle一个HTTP_ERROR、两个AUTH_INVALID；六个候选均未认证且未就绪，未提交新的云训练任务。明细见RUNTIME_ATTEMPTS.json。ROG已找到cargo/rustc，工具链存在不等于主线接线已验证。已完成的小规模算术/事务资格按真实本地CPU记录。
 
-开放项：真实共享encoder E0–E4、长切换失败、完整原生时序学习、execution migration、typed ports/coordinator生产安装、独立EVAL和总费用、跨代未见任务RSI。必须以相应运行和实验闭合，不能仅以文档或单个有限数值核关单。
+开放项：真实共享encoder E0–E4、长切换失败、完整原生时序学习、主线execution migration接线、typed ports/coordinator生产安装、独立EVAL和总费用、跨代未见任务RSI；全局CI根失败也需分别诊断。必须以相应运行和实验闭合，不能仅以文档或单个有限数值核关单。

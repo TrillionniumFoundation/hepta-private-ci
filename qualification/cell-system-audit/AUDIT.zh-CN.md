@@ -18,7 +18,9 @@ Hepta 有发展为 Cell 系统的工程基础：版本化参数与状态、单 w
 
 开发文档检查实际返回 `PASS_HEPTA_DEVELOPMENT_DOCS_V8`。205 个 contracts、58 个 protocols、67 个 data domains 和 91 个 work packages 是结构计数；该检查不重验历史实验、不激活 lease。文档 gap 标为 closed 不等于产品能力完成。
 
-`objective.compiler` 和 `cognitive.store` 的 production 字段跨文件不一致：MODULES/SOURCE_BINDINGS/MODULE_DOCS 为 true，implementationMap/claimBoundary 为 false。清单保留原值，没有用文档字段代替实际运行证据。
+进一步核对状态定义和生成器后，三个 canonical registry 投影彼此一致；implementation map 的 production 字段属于另一条独立审阅的执行声明。registry 的 true 指已具名的产品调用接线和可执行产品测试，不代表 exact candidate 独立验收、发布或未来收益。`objective.compiler` 和 `cognitive.store` 的两链布尔值不同，应结合各自范围和证据解释，不能直接当成同一事实的矛盾。已确认并修正 `SOURCE_BINDINGS` 中 cognitive.store 一处仍写 production=false 的过期解释，所有 production 布尔值保持原样。见 [状态与 CI 复核](STATUS_AND_CI_REVIEW.md)。
+
+固定 main 的 GitHub 记录有 95 个 checks：46 success、24 failure、19 cancelled、6 skipped，包含聚合项和平台重复，不能当作 95 个独立实验。四个 scoped native shards 共 19,526 pass、60 skip，其中 cognitive-store 产品 writer 的真实集成测试通过；全局 Blocking CI 与 Postmerge CI 仍失败，不能称 main 全绿，也不能把未诊断失败泛称基础设施。它们是该固定 main 的历史运行，本轮新增研究提交没有冒用这批结果。
 
 main 不包含七类研究的 `scripts/hepta_cells/`、`scripts/hepta_pred1/`。其 51 份原始 Python 源固定在 `b98332e42a15986c576b7adbdaf6bd53a10c4d65` 并已核对。main 同时包含 f63 缺少的共享 feature、bundle、learning iteration 和运行时修复，不能用研究分支覆盖 main。
 
@@ -96,6 +98,20 @@ Communication 横跨职责。早期“PRED 118 参数且 action 全零”“CTRL
 
 开发第一次发现来源清单超出原 owner JSON 大小限制；失败保留，修复为独立来源文件 SHA 绑定，没有放宽 owner 限制。当前 policy 只允许 update_rule 迁移，不能将新前向实现静默塞进已接受 bundle；这需要显式执行实现/数值身份迁移。
 
+### 6.4 原生递归状态与完整敏感度
+
+源码冻结 `b72645f0eefb5da67fbb4cedd7aa65ae7f0c0453` 后，HIA 实际实现两状态和完整 2×2 敏感度的一步递归。每个坐标完整 Q48 累加后仅做一次 RNE；本地误差至多 `1/(2Q)`，由 `||A||∞=7/8` 推得零初始误差下 `E_t<=4(1-(7/8)^t)/Q`。
+
+384 条轨迹、6,336 递归步和 156 额外数值/拒绝案例，各执行两次，共 **12,984 次正式 native 调用**。38,016 个状态/敏感度坐标全部满足各自时间步误差界，最大累计误差约 `6.41475e-8`，最高占理论界 27.34%。47 个 core 拒绝均返回精确 status 1，1 个 ABI 拒绝返回 4294967296，所有拒绝缓冲区保持不变。
+
+两次正式启动先后因固定编译器目录消失、恢复的 sparse checkout 缺少 ABI 文档而失败，均为零数值案例、零 native 调用；原始记录保留。恢复同一 compiler commit 的全部 3,335 个 Git blobs 并核对后，以不变源码和协议完成正式运行。此结果闭合了跨细胞敏感度的有限原生算术缺口；敏感度近似的是光滑参考，不是对舍入程序求导，loss/optimizer 和生产 owner 仍另有工作。见 [完整结果](../cell-hia-coupled-credit/RESULTS.md)。
+
+### 6.5 原 owner 的原生执行迁移
+
+已新增并独立审阅 scope 受限的 execution migration：同一 SQLite 事务改变 MEM 执行身份、epoch、checkpoint 和 cohort，保留训练参数、目标、规则、PRED 状态以及历史回执，显式 reset MEM 状态和资格迹。原有单 Cell/group/policy 护栏继续生效。迁移前后的整体 CTRL 动作 margin 由 raw Q48 logit、sigmoid 和实际 PRED 概率共同校验；不用 head 分类相同代替动作相同。
+
+此包正式结果将在源码远端冻结后独立记录，当前不把开发期 4 行消费当正式结果。理论边界、近零梯度和有限 RSI 外层估计见 [数学契约](MATHEMATICAL_CONTRACTS.md)。
+
 ## 7. 必须保留的历史正负结果
 
 本轮核对 92 个已有归档、1,718 个成员及其摘要，属于证据读回。旧 joint owner 19/19、policy owner 10/10、系统集成 2,304 训练观察和 16/16 消费，是原保留结果，不重新计作本轮实验。
@@ -110,8 +126,8 @@ Communication 横跨职责。早期“PRED 118 参数且 action 全零”“CTRL
 
 已有 IterationEnvelope/Ledger、CrossFoldPlan、fenced holdout owner、physical-work/pricing 可以复用。LearningIterationBudget 不是全搜索预算；`sequential.rs` 是多步 DR/IS 估计，不是 alpha-spending。trial预留、未知费用、评价计划和NextUse应绑定进原owner，不另建事实库。
 
-优先尝试 hepta-runtime host discovery 与 `hepta-compute evaluate`，起初返回 MCP `-32603 Internal error`。执行环境恢复后，host discovery 已成功；用原 operation key 对账时，路由命令因要求绝对路径而明确拒绝。随后以独立稳定 key 做只读路径发现，尚未取得该进程回执。详细尝试在 `RUNTIME_ATTEMPTS.json`，没有新的 provider job ID。本轮已完成数值/事务资格实际在本地CPU；没有宣称新的Colab/Kaggle训练完成。未知旧云任务保持原身份，不换ID重复提交。
+优先尝试 hepta-runtime host discovery 与 `hepta-compute evaluate`，起初返回 MCP `-32603 Internal error`。恢复后已按原稳定 key 取得只读路径发现回执，并以正确绝对路径完成 evaluate，远程 job `1a2780dbd3b-10ced-1c712` 成功退出、日志完整。三个 Colab 候选均为 `AUTH_KEYRING_LOCKED`；三个 Kaggle 候选为一个 `HTTP_ERROR`、两个 `AUTH_INVALID`，六者均未认证且未就绪，不能把 HTTP_ERROR 擅称额度耗尽。实际结果与初始失败均见 `RUNTIME_ATTEMPTS.json`。没有提交新的 provider 训练任务；已完成的数值/事务资格按实际本地 CPU 记录。
 
-本轮无Rust源修改；已有 `just` 二进制执行fmt返回无待格式化变更，不代表Rust编译测试通过。本环境未发现cargo/rustc，因此未把未编译的生产owner接线标成完成。
+本轮无 Rust 源修改；已有 `just` 二进制执行 fmt 返回无待格式化变更，不代表 Rust 编译测试通过。当前容器最初未发现 cargo/rustc；后续只读探测已在 ROG 找到二者。生产 owner 接线仍未执行，也没有借历史 CI 或工具链存在宣称新接线已完成。
 
 研究机制和文献细节见 [NEUROSCIENCE.zh-CN.md](NEUROSCIENCE.zh-CN.md)；分角色下一步、成本/评价和原生迁移依赖见 [DEVELOPMENT_PLAN.zh-CN.md](DEVELOPMENT_PLAN.zh-CN.md)；一手来源见 [SOURCES.md](SOURCES.md)。
