@@ -284,7 +284,7 @@ is a backward chain through the discrete solver, not a trained-task benchmark.
 | State error vs DOP853 | 3.61e-12 | 1.18e-10 |
 
 At zero liquidity amplitude, boundary b is constant, so a boundary-only
-outgoing value carries no varying pulse information. The margin `x=V-Vb`,
+outgoing value carries no varying pulse information. The log margin `x=log(V/Vb)`,
 or a continuous channel function, varies and can serve as a future output.
 Coupling it to another cell changes that field; this isolated proof establishes
 neither synchronization nor periodicity of a coupled network. Event-time

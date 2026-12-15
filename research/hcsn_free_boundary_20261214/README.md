@@ -1,6 +1,8 @@
 # HCSN：解析通道、动态边界与训练机制的连续研究
 
-日期：2026-12-14（America/New_York）。本目录接续 [12 月 13 日完整入口](../hcsn_free_boundary_20261213/README.md)，保留每项实验的冻结协议、原始结果、失败对照与来源摘要。GitHub 工作入口为 [PR #8563](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8563)。
+日期：2026-12-14 至 15（America/New_York）。本目录接续 [12 月 13 日完整入口](../hcsn_free_boundary_20261213/README.md)，保留每项实验的冻结协议、原始结果、失败对照与来源摘要。GitHub 工作入口为 [PR #8563](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8563)。
+
+**最新续研入口：[CONTINUATION_ZH.md](CONTINUATION_ZH.md)。** 新增精确首达再生、正时钟保护、边界历史可观测性、实际零违约接触的周期存在性与有限轨迹、事件时刻梯度，以及不经过 BPTT 的单向边界连接辨识。完整原始结果和独立审查分模块保存；原有任务负结果和历史失败继续有效。
 
 **目前可以成立的判断：He–Xiong 的边界匹配方法可以提供一组可微、可计算、可嵌入神经动力学的解析特征；把这些特征组织成网络以后，训练质量、计算优势和持续发放需要各自的证据。** 已完成的回忆任务没有显示原金融递归结构稳定优于 GRU。已知任务规则可以直接编入同一参数结构，但这不等于发现了无需学习的一般多模态训练方法。
 
@@ -168,3 +170,11 @@ python3 research/hcsn_free_boundary_20261214/adaptive_boundary_reference.py --ou
 [全仓与研究审计](renewal/AUDIT_ZH.md)区分主线完整路径清点、重点源码深读和既有分支成果；[实际结果](renewal/RESULTS_ZH.md)记录合成参数校准、分布矩非闭合反例和实测成本。新参考的固定延时合同与 R12 Erlang 恢复、双接触反馈图各自独立。
 
 [云与格式化记录](renewal/CLOUD_AND_FORMAT_ZH.md)保留当前认证阻塞及隔离 just fmt 的真实范围。本轮没有新增云 GPU 或全模态优势结论。
+
+## 续研：周期、信息与直接连接辨识
+
+[guarded_clock](guarded_clock/README.md) 在父参数与初值盒内给出正时钟下界，并保留改动前后完整轨迹。[oscillator](oscillator/README.md) 建立指定近似场的周期存在性与有限 BP；[contact_oscillator](contact_oscillator/README.md) 进一步把恢复目标设为实际接触 `x=0`，证明周期反复横截 `V=V_b`，冻结 T=400 记录上下各四次穿越。两个变体分开定义，边界恒定时由 log margin/channel 携带变化信号。
+
+[observability](observability/OBSERVABILITY_ZH.md) 给出边界历史局部重构的秩条件及精确退化例；[event_sensitivity](event_sensitivity/EVENT_SENSITIVITY_ZH.md) 验证固定穿越事件的参数导数。[integral_identification](integral_identification/THEORY_ZH.md) 用积分消元直接识别单向连接及隐藏恢复初值；一般反馈矩阵与增益扩展的代数结论、实际单向实验和观测条件均明确区分。
+
+[有限反馈图条件](NETWORK_EXTENSION_ZH.md) 扩展了正不变盒的解析界；任意图软件和学习质量还需验收。[最新 main 复查](MAIN_REFRESH.json)记录与冻结主线之间四个测试文件的变化；[最终格式门](FINAL_FORMAT_ZH.md)记录新增 24 个 Python 文件的真实隔离 `just fmt` 调用，默认配方仍未选择研究 Python。
