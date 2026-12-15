@@ -1,0 +1,126 @@
+{
+  "observed_utc": "2026-12-15T05:03:25.434067+00:00",
+  "initial_transport_evidence": "ACCESS.json",
+  "pocket4_access_recovered": true,
+  "actual_checkpoint_read_this_turn": true,
+  "actual_training_activation_replayed": true,
+  "source_readiness": "HOLD_NEW_FUSION_WINDOW",
+  "usable_windows": 0,
+  "total_windows": 24,
+  "live_training_or_trading_services_changed": false,
+  "model_source_mutated": false,
+  "stage0_recovered": false,
+  "stage1_read": false,
+  "stage2_read": false,
+  "public_first_hour": {
+    "time_utc": "2026-12-15T04:52:29.852298+00:00",
+    "url": "https://www.dukascopy.com/datafeed/EURUSD/2026/09/05/05h_ticks.bi5",
+    "network_attempts": 1,
+    "origin_fallback": false,
+    "status": 200,
+    "bytes": 10475,
+    "sha256": "5dbac7db361513f878d018a68614e5492d1b1d0f2f781bf3cdc4f0cab876a1c5",
+    "published_bytes_match": true
+  },
+  "local_stage0_failure": {
+    "attempt_sha256": "45de36e02f46a5f939ae0fe0f8fa58d74f5f68eddd061928701e8ad8f8ab8b05",
+    "cached_file_hashes_are_not_validation": true,
+    "cached_files_at_failure": [
+      {
+        "bytes": 10475,
+        "path": "2026/09/05/05h_ticks.bi5",
+        "sha256": "5dbac7db361513f878d018a68614e5492d1b1d0f2f781bf3cdc4f0cab876a1c5"
+      },
+      {
+        "bytes": 18546,
+        "path": "2026/09/05/09h_ticks.bi5",
+        "sha256": "405e40a536087ef96f2e044aa4b9cfa04261f555309e65e02038b3d8fe6787c9"
+      }
+    ],
+    "complete": false,
+    "error": "CollectionFailed",
+    "hours": [
+      {
+        "bytes": 10475,
+        "complete": true,
+        "errors": [],
+        "observed": "2026-12-15T04:58:52.921422+00:00",
+        "path": "2026/09/05/05h_ticks.bi5",
+        "sha256": "5dbac7db361513f878d018a68614e5492d1b1d0f2f781bf3cdc4f0cab876a1c5",
+        "source": "cache"
+      },
+      {
+        "complete": false,
+        "errors": [
+          {
+            "code": 503,
+            "error": "HTTPError",
+            "retry_after": null,
+            "site": "www"
+          },
+          {
+            "code": 503,
+            "error": "HTTPError",
+            "retry_after": null,
+            "site": "datafeed"
+          }
+        ],
+        "path": "2026/09/05/06h_ticks.bi5"
+      },
+      {
+        "complete": false,
+        "errors": [
+          {
+            "code": 503,
+            "error": "HTTPError",
+            "retry_after": null,
+            "site": "www"
+          },
+          {
+            "code": 503,
+            "error": "HTTPError",
+            "retry_after": null,
+            "site": "datafeed"
+          }
+        ],
+        "path": "2026/09/05/07h_ticks.bi5"
+      },
+      {
+        "complete": false,
+        "errors": [
+          {
+            "code": 503,
+            "error": "HTTPError",
+            "retry_after": null,
+            "site": "www"
+          }
+        ],
+        "path": "2026/09/05/08h_ticks.bi5",
+        "stopped_after_peer_refusal": true
+      },
+      {
+        "bytes": 18546,
+        "complete": true,
+        "errors": [],
+        "observed": "2026-12-15T04:59:55.482707+00:00",
+        "path": "2026/09/05/09h_ticks.bi5",
+        "sha256": "405e40a536087ef96f2e044aa4b9cfa04261f555309e65e02038b3d8fe6787c9",
+        "source": "cache"
+      }
+    ],
+    "message": "not all locked hours available; no substitute dates",
+    "remaining_hours_not_dispatched": 83,
+    "stage": 0
+  },
+  "pocket4_same_source_probe": {
+    "job_id": "1a27813ac7f-10ced-1c783",
+    "url": "https://www.dukascopy.com/datafeed/EURUSD/2026/09/05/06h_ticks.bi5",
+    "time_utc": "2026-12-15T05:01:25.961499+00:00",
+    "network_attempts": 1,
+    "origin_fallback": false,
+    "status": 200,
+    "bytes": 25401,
+    "sha256": "2481524aa0324ec63c3fade3f5bc59165114f1f5cd6c46cdfb2e0100e0066801",
+    "published_bytes_match": true
+  }
+}

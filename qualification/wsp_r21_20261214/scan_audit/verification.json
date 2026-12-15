@@ -1,0 +1,48 @@
+{
+  "actual_audit": {
+    "F_examples_read": false,
+    "F_predictions_evaluated": false,
+    "candidates": 48,
+    "jobs_launched": 0,
+    "missing": [
+      6,
+      7
+    ],
+    "private_checkpoint_read": false,
+    "provider_calls": 0,
+    "selection_freezable": false,
+    "shards": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "command": "python -B qualification/wsp_r21_20261214/scan_audit/test_continuation.py -v",
+  "exit_code": 0,
+  "formatter": {
+    "command": "just fmt",
+    "cwd": "codex-rs",
+    "exit_code": 127,
+    "reason": "just is not installed; scripts/format.py referenced by the repository recipe is also absent"
+  },
+  "python": "3.12.16",
+  "schema": "wsp.scan.continuation-verification.v1",
+  "sha256": {
+    "audit_48.json": "1ff6c8b2ae53ce7974727bdf83cf43156828edd0b3d2f3e6c8dc0f989ca96291",
+    "continuation_lock.json": "73252687b808ed0dfc936154cff567adbabc85c7e423b3718e400a4e84ca37d3",
+    "test_continuation.py": "c258550354be9dfe255212b998704811936a7650e0f2f37d304eb291c4ec2a1d",
+    "verify_continuation.py": "682dc400a236b281573efc2d6a3cbd23c419dd1650f106365ddb2cbfc6768332"
+  },
+  "test_names": [
+    "test_changed_source_and_candidate_are_rejected",
+    "test_duplicate_cannot_be_counted_as_progress",
+    "test_incomplete_cannot_freeze_or_satisfy_gate",
+    "test_real_archive_reproduces_and_stays_closed",
+    "test_uncollected_and_cpu_cannot_fill_cloud_gap"
+  ],
+  "test_runtime_seconds_reported": 0.839,
+  "tests_passed": 5
+}

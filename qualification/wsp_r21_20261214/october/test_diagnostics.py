@@ -11,6 +11,7 @@ import urllib.error
 import numpy as np
 import collect
 import missing_targets
+import stage_gate
 
 
 class MissingTargetChecks(unittest.TestCase):
@@ -64,14 +65,18 @@ class CollectionChecks(unittest.TestCase):
     def test_changed_frozen_artifact_refuses_next_stage(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            source, document = root / "fit.json", root / "freeze.json"
+            source = root / "runtime-fit.json"
             source.write_bytes(b"{}")
-            document.write_text(json.dumps({"next_stage": 1, "artifacts": [
-                {"path": str(source), "sha256": collect.sha(source.read_bytes())}]}))
-            self.assertEqual(len(collect.verify_freeze(document, 1)), 64)
+            (root / "stage0.json").write_bytes(b"{}")
+            paths = {"runtime_fit": source, "stage0_receipt": root / "stage0.json",
+                     "ci_fit": stage_gate.input_guard.PRIOR / "october/fit.json"}
+            document = {"schema": stage_gate.SCHEMA, "next_stage": 1,
+                        "artifacts": {role: {"path": str(path), "sha256": collect.sha(path.read_bytes())}
+                                      for role, path in paths.items()}}
+            self.assertEqual(set(stage_gate.frozen_artifacts(document, 1, root)), set(paths))
             source.write_bytes(b'{"changed":true}')
             with self.assertRaisesRegex(ValueError, "artifact changed"):
-                collect.verify_freeze(document, 1)
+                stage_gate.frozen_artifacts(document, 1, root)
 
 
 if __name__ == "__main__":

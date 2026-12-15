@@ -177,5 +177,15 @@
   "training_source_sha256": {
     "model": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d",
     "resident_model": "5d4c0dc65fd5b765f4f01e949220854a352ef5cb2e984e5551d2470ec4f34cdb"
-  }
+  },
+  "scorer_full_sequence": [
+    "LayerNorm(768, eps=1e-5)",
+    "RowLoRALinear(768,768,rows=0..3,rank=2)",
+    "GELU(approximate=none)",
+    "RowLoRALinear(768,1,rows=0,rank=1)"
+  ],
+  "upstream_common_sha256": "09367ede4c900fba2116e3dfdfe857dce63aa717e773b63f91051a1bc1191e7f",
+  "upstream_common_git_blob": "45b5e2a43d437cb50e4ac41320c4c18181749cda",
+  "legacy_training_cache_hook": "scorer input, before LayerNorm",
+  "r18_native_z_hook": "after scorer LayerNorm"
 }

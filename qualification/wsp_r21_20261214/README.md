@@ -20,11 +20,26 @@ on a separate research branch; it does not activate an edited trading model.
    completions of three missing targets and compare the claimed extrema with
    an augmented least-squares solve. They also check exact-data binding,
    freeze invalidation, and stopping after HTTP 429.
+4. `checkpoint/` contains this turn's actual pocket4 model, trainer, activation
+   and lineage audit. Replaying the source and parent on 32 already-used
+   training rows reproduced the old cached probabilities exactly. Those rows
+   are a forward-consistency diagnostic, not a new held-out quality test.
+5. `october/stage_gate.py` recomputes prior data, ridge decisions and the pinned
+   native fit/veto before exposing another stage. Immutable attempts bind the
+   fit, code and data at first exposure. Durable source cooldowns, atomic
+   publication, failure receipts and one nonblocking process lock protect
+   collection across retries. Detailed independent regression evidence is in
+   `scan_audit/collector_review.md`.
+6. `literature/README.md` reviews the current primary WSP papers and code.
+   `scan_audit/` verifies the inherited 48/64-candidate SCAN comparison and
+   the exact conditions required to resume its missing two shards.
 
-The corresponding Runtime continuation implements the previously locked
-finite HIA controller experiment. Its actual build and validation evidence
-must be read separately; this document is not a native-runtime completion
-claim.
+The corresponding Runtime continuation is commit
+`1709dee22860b6f79de7fd03931922ccaeab6bca`, under `examples/wsp20/ternary`.
+It implements the previously locked finite HIA controller experiment and
+private parameter preview/restore. Native arithmetic, ABI and phase-separation
+evidence is separate from actual market quality and production adoption.
+The comprehensive Chinese discussion is in [REPORT_ZH.md](REPORT_ZH.md).
 
 ## Why missing targets matter
 
@@ -80,12 +95,18 @@ its split-isolation, seven independent ridge solves, strict threshold,
 two-right limit, deletion sensitivity, altered-outcome and lock-rejection
 checks. These are generated-data tests, not October performance measurements.
 
-The current Hepta host-list and effective-configuration calls timed out;
-`host_health(pocket4)` returned an internal error. The public Dukascopy
-retrieval returned HTTP 429. Collection was stopped and no later-stage data
-were opened. See `ACCESS.json` for the observed access results. No current
-pocket4 process inspection, current checkpoint read, or new end-to-end
-profit measurement is claimed by R21 at this point.
+The initial transport failures remain in `ACCESS.json`. Access subsequently
+recovered: actual source/parent bytes, the complete base digest, trainer source,
+114 candidate manifests and authenticated activations were inspected on pocket4.
+The observed training source remains blocked by freshness and coverage.
+See [checkpoint/README.md](checkpoint/README.md) and `ACCESS_FOLLOWUP.json`.
+
+Public-history availability is intermittent. The first recovered hour matches
+the old digest. Subsequent local requests received HTTP 503 and collection
+stopped with an immutable failure record. A single request for the same next
+hour on pocket4 returned HTTP 200 and matched the published digest. This is
+input recovery, not a new fitting or profitability result; the full phase
+receipts govern whether later dates may be used.
 
 ## Run
 

@@ -4,8 +4,9 @@ The read-only observation in [pocket4_live_audit.json](pocket4_live_audit.json)
 was taken on **December 14, 2026, at approximately 23:42 America/New_York**.
 It supersedes the earlier R21 transport failure as the status of pocket4 access.
 It is a sequence of stable file reads and process observations, not an atomic
-snapshot of the entire machine. No process was stopped or started and no live
-parameter was changed.
+snapshot of the entire machine. No training or trading service was stopped or
+started, and no live parameter was changed. Separate bounded diagnostic
+processes performed the reads and replay described here.
 
 ## Actual bytes and current training status
 
@@ -94,8 +95,48 @@ coordinate, a quality gain, or a change in downstream actions.
 `BA` also avoids a basic attribution error: replacing factors by `BQ` and
 `Q^-1 A` preserves the operator for any invertible rank-space basis change.
 The largest raw factor entries therefore need not be the most causal weights.
-The next localization step needs authenticated activations and matched forward
-counterfactuals, with outcome and action semantics kept separate.
+Authenticated activations and matched forward counterfactuals, described below,
+provide the next localization step, with outcome and action semantics separate.
+
+## Actual activation replay and causal factor ablations
+
+[activation_cache_identity.json](activation_cache_identity.json) binds the old
+32-row training cache to this actual source, parent, base and trainer. Its scope
+is explicitly `ORIGINAL_ALREADY_USED_32_TRAINING_ROWS_NOT_HELDOUT`. The R18 cache
+contains previously reported B/C/F diagnostics; it was not reopened as a fresh
+test set. The initial identity pass read its array headers and published output.
+
+[live_activation_replay.py](live_activation_replay.py) was executed on pocket4
+CPU, without gradients and with two threads. The accepted run took about 2.04
+seconds. Parent hidden states, parent probabilities and source probabilities
+matched the old training cache with maximum error zero. The actual base head
+tensors and saved parent factors were bitwise identical. Reconstructed source
+preactivation, hidden, logits and probabilities were also bitwise identical,
+including the untouched 764 hidden channels.
+
+| Restore one source factor to parent | Maximum probability change | Argmax changes / 32 |
+| --- | ---: | ---: |
+| `scorer.1.A` | 0.0000184774 | 0 |
+| `scorer.1.B` | 0.0000187159 | 0 |
+| `scorer.3.A` | 0.0014123321 | 0 |
+| `scorer.3.B` | 0.0016468167 | 0 |
+| Complete parent versus source | 0.0018640757 | 0 |
+
+Thus all four factors participate in the actual PRICE computation. This is
+causal localization on old training inputs; no labels were read for this replay
+and it establishes neither a quality gain nor improved trading returns.
+See [live_activation_result.json](live_activation_result.json).
+
+An important boundary check was required: the old `scorer_features` cache is
+**before LayerNorm**, whereas R18 native `z` is after LayerNorm. An attempted
+replay that skipped this normalization produced a hidden mismatch of 4271.554
+and probability mismatch of about 0.808. It was rejected, not diagnosed as a
+checkpoint defect. The accepted replay binds the actual upstream scorer source
+SHA `09367ede4c900fba2116e3dfdfe857dce63aa717e773b63f91051a1bc1191e7f`
+and follows `LayerNorm -> Linear -> GELU -> Linear`. Rejected attempts are kept
+in [live_activation_attempts.json](live_activation_attempts.json). A future
+activation receipt must bind the semantic boundary and upstream transform,
+in addition to shape and checkpoint identity.
 
 Reproduce the numerical inspection on private inputs:
 
