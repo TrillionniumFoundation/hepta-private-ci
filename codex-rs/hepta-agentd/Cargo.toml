@@ -18,6 +18,8 @@ default = ["production-cognitive-write"]
 production-cognitive-write = []
 # Adds an opt-in read-only response to the existing signed ObjectiveStart route.
 frozen-credit-preview = []
+# Explicit Linux desktop binding to an independently supplied original owner.
+desktop-objective-ui = ["dep:hepta-control-core"]
 # Adds the qualification-only turn-lifecycle witness seam on top of the real
 # product mutation profile. It never substitutes for production authority.
 qualification-cognitive-write = ["production-cognitive-write"]
@@ -111,7 +113,12 @@ rustix = { workspace = true, features = ["fs"] }
 codex-utils-path = { workspace = true }
 winapi-util = { workspace = true }
 
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = { workspace = true }
+hepta-control-core = { path = "../../apps/hepta-control-ui/rust/core", optional = true }
+
 [dev-dependencies]
+insta = { workspace = true }
 codex-hepta-learning-ledger = { path = "../hepta-learning-ledger", features = ["qualification-legacy-write", "qualification-state-observation"] }
 codex-hepta-operations = { workspace = true }
 codex-hepta-cognitive-types = { path = "../hepta-cognitive-types" }
