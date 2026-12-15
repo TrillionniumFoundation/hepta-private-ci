@@ -27,14 +27,42 @@ def exact_paired():
 
 
 def main():
+    from har_summary import main as sensor_summary
+    from sweep_summary import validate
+    bundles = set()
     for row in Path("GPU_ZH.md").read_text().splitlines():
         if not row.startswith("| [pack_"): continue
         _,key,source,result,_ = [s.strip() for s in row.split("|")]
         name = key.split("(")[1].split(")")[0]
         out = "colab_"+name[5:-3].replace("cloud","result")+".json"
+        bundles.add(name)
         if (sha256(subprocess.check_output([sys.executable,name])).hexdigest()!=source
                 or sha256(Path(out).read_bytes()).hexdigest()!=result):
             raise ValueError("GPU artifact mismatch "+name)
+    assert bundles=={"pack_"+k+".py" for k in ("cloud","compare","har","cuda","sweep","moments")}
+    for tag in ("har","moments"):
+        original = read(tag+"_summary.json")
+        rebuilt = sensor_summary(tag)
+        assert original.keys()==rebuilt.keys()
+        for key,row in original.items():
+            for stat,v in row.items():
+                np.testing.assert_allclose(v,rebuilt[key][stat],atol=1e-8)
+    validate(read("colab_sweep.json"),read("colab_compare.json"))
+    for fn,amp in (("contact_train.json",.45),("contact_strong.json",.90)):
+        c = read(fn)
+        assert c["drive"]==amp and len(c["runs"])==40
+        assert all(row["max_gradient_error"]<1e-8 for row in c["checks"].values())
+        for row in c["runs"]:
+            assert not row["changed"] and row["max_logit_error"]<1e-9
+            assert (row["down"]>0)==(amp>.45)
+    cr = read("contact_reach.json")
+    assert min(r["x_lo"] for r in cr["weak"])/cr["denominator"]>.054
+    assert cr["strong_receiver"][-1]["x_hi"]/cr["denominator"]<-.01
+    for record in read("metric_gate.json").values():
+        assert all(r["same_end"]==record["n"] for r in record["cases"] if r["sd"]==.1)
+    idx = read("indexed.json")
+    assert len(idx)==5 and all(max(r["checks"].values())<1e-7 for r in idx)
+    assert len(read("wedge_train.json"))==30
     c = read("colab_compare.json")
     assert len(c["runs"])==18 and len(c["probe"])==15
     assert max(c["verify"].values())<2e-15

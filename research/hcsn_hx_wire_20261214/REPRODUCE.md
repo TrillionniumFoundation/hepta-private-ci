@@ -36,7 +36,12 @@ python3 cascade.py
 python3 moving.py
 python3 feedback.py
 python3 wedge.py
+python3 indexed.py
+python3 contact_check.py
+python3 contact_reach.py
 python3 long_dynamics.py --audio ../audio
+python3 retention.py --audio ../audio
+python3 metric_gate.py --audio ../audio
 python3 qvi_replay.py --fixtures ../prior_tmp --out ../replay.json
 python3 old_flow_bounds.py --upstream ../prior_tmp --out ../bounds.json
 python3 old_flow.py --upstream ../prior_tmp --audio ../audio --out ../old.json
@@ -52,6 +57,8 @@ python3 experiment.py digits --checkpoints ../ckpts
 python3 summarize.py
 python3 stack.py
 python3 wedge_train.py
+python3 contact_train.py
+python3 contact_train.py --strong
 python3 trajectory_edit.py
 python3 crossing_edit.py
 python3 paired.py
@@ -64,9 +71,9 @@ python3 lossless.py
 前两条共生成 100 组记录。聚合程序在存在 results 子目录时要求全部记录齐备。主实验的模型种子和选模规则见[对照方案](PROTOCOL.md)。独立训练的直接解、长期分析、核读出及多层实验均为补充探索。若不同线性代数库导致极小舍入差，重训后可单独比较 logits、类别及下穿轨迹。归档散列用于核对原始工件。不会要求新机器的运行时间或重新打包的 NPZ 文件逐字节相同。
 
 - 运行 [CPU 缓存实现和梯度检查](native_cpu/README.md)需要支持 C++17 的编译器。直接计时也调用该实现。
-- [Rust 2021 推理](rust_inference/README.md)只用标准库，导出用 NumPy 和 SciPy。
+- [Rust 2021 推理](rust_inference/README.md)只用标准库，导出用 NumPy 和 SciPy。[两类权重复核](rust_inference/DIRECT_ZH.md)包含量化复算和直接导出。
 - [HIA 定点门及误差分析](HIA_RUNTIME.md)包含原生记录的离线验证和 20 个检查点的量化对照。后者读取前面的 ../ckpts。
-- [Colab 实测](GPU_ZH.md)给出打包器和返回散列。每次用独立工作目录运行打包脚本。CUDA 训练另需带 CUDA 的 PyTorch 和兼容的 NVIDIA 驱动，[融合实现](CUDA.md)还使用 NVRTC。打包器只读当前目录的源代码，将自包含脚本写到标准输出。例如在本目录执行以下命令。
+- [Colab 实测](GPU_ZH.md)给出打包器和返回散列。每次用独立工作目录运行打包脚本。[传感器实验](HAR_ZH.md)另需 UCI HAR 官方压缩包。CUDA 训练另需带 CUDA 的 PyTorch 和兼容的 NVIDIA 驱动，[融合实现](CUDA.md)还使用 NVRTC。打包器只读当前目录的源代码，将自包含脚本写到标准输出。例如在本目录执行以下命令。
 
 ```sh
 mkdir -p ../t4_replay
