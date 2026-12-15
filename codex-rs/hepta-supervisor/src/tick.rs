@@ -62,7 +62,10 @@ impl<D: ProcessDriver> Supervisor<D> {
                 .is_none_or(|eligible| now >= eligible)
         {
             #[cfg(unix)]
-            crate::process_exit_witness::check_startable(self.record(agent_id)?.layout.run_root(), agent_id)?;
+            crate::process_exit_witness::check_startable(
+                self.record(agent_id)?.layout.run_root(),
+                agent_id,
+            )?;
             let release = slot.active_release.clone().or_else(|| {
                 slot.last_command
                     .clone()
@@ -318,7 +321,9 @@ impl<D: ProcessDriver> Supervisor<D> {
         let pending = runtime.pending_exit.take().ok_or_else(|| {
             SupervisorError::Invalid("settled exit lost its original observation".to_owned())
         })?;
-        Ok(RuntimeTickOutcome::Exited { restart_fault: pending.restart_fault })
+        Ok(RuntimeTickOutcome::Exited {
+            restart_fault: pending.restart_fault,
+        })
     }
 
     #[cfg(not(unix))]

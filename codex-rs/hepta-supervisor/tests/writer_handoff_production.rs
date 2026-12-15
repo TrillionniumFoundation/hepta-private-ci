@@ -308,9 +308,13 @@ async fn recovered_handoff_physically_fences_old_writer_before_successor_admissi
     let before = (
         registry.snapshot(),
         registry.active_generation(&abi.module_id),
-        registry.record(&abi.module_id, predecessor_generation).cloned(),
+        registry
+            .record(&abi.module_id, predecessor_generation)
+            .cloned(),
         registry.record(&abi.module_id, abi.generation).cloned(),
-        registry.record(&abi.module_id, rollback_generation).cloned(),
+        registry
+            .record(&abi.module_id, rollback_generation)
+            .cloned(),
     );
     assert_eq!(
         registry.rollback_active_to_predecessor_content(
@@ -325,9 +329,13 @@ async fn recovered_handoff_physically_fences_old_writer_before_successor_admissi
         (
             registry.snapshot(),
             registry.active_generation(&abi.module_id),
-            registry.record(&abi.module_id, predecessor_generation).cloned(),
+            registry
+                .record(&abi.module_id, predecessor_generation)
+                .cloned(),
             registry.record(&abi.module_id, abi.generation).cloned(),
-            registry.record(&abi.module_id, rollback_generation).cloned(),
+            registry
+                .record(&abi.module_id, rollback_generation)
+                .cloned(),
         ),
         before
     );
@@ -348,7 +356,10 @@ async fn recovered_handoff_physically_fences_old_writer_before_successor_admissi
     registry
         .register_candidate(next)
         .expect("rejected rollback leaves the next generation available");
-    assert_eq!(registry.active_generation(&abi.module_id), Some(abi.generation));
+    assert_eq!(
+        registry.active_generation(&abi.module_id),
+        Some(abi.generation)
+    );
     recovered
         .advance(step(
             WriterHandoffPhaseV1::Retired,
