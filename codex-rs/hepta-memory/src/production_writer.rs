@@ -111,6 +111,10 @@ pub use cognitive_readback::ProductionCognitiveReadbackError;
 #[path = "production_cognitive_marker.rs"]
 mod cognitive_marker;
 
+#[path = "production_notes_owner.rs"]
+mod notes_owner;
+pub use notes_owner::NotesRetirementPermit;
+
 #[path = "production_reconciliation_cursor.rs"]
 mod reconciliation_cursor;
 #[path = "production_terminal_journal.rs"]
@@ -1025,19 +1029,37 @@ impl ProductionDurableWriter {
                 .await?;
             match target.observe_terminal(&request).await {
                 ProductionTerminalObservation::Applied { receipt } => {
-                    self.reconcile_terminal_observation(
-                        &request,
-                        TerminalObservation::Committed { receipt: &receipt },
-                    )
-                    .await?;
+                    if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                        self.settle_notes_terminal(
+                            &request,
+                            &receipt,
+                            LocalReconcileOutcome::Committed,
+                        )
+                        .await?;
+                    } else {
+                        self.reconcile_terminal_observation(
+                            &request,
+                            TerminalObservation::Committed { receipt: &receipt },
+                        )
+                        .await?;
+                    }
                     reconciled += 1;
                 }
                 ProductionTerminalObservation::NotApplied { reason } => {
-                    self.reconcile_terminal_observation(
-                        &request,
-                        TerminalObservation::NotApplied { reason: &reason },
-                    )
-                    .await?;
+                    if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                        self.settle_notes_terminal(
+                            &request,
+                            &reason,
+                            LocalReconcileOutcome::Rejected,
+                        )
+                        .await?;
+                    } else {
+                        self.reconcile_terminal_observation(
+                            &request,
+                            TerminalObservation::NotApplied { reason: &reason },
+                        )
+                        .await?;
+                    }
                     reconciled += 1;
                 }
                 ProductionTerminalObservation::Quarantined { reason } => {
@@ -1056,6 +1078,8 @@ impl ProductionDurableWriter {
                 ProductionTerminalObservation::Unavailable { .. } => {}
             }
         }
+        // Failure retains source terminality and permits a later exact ACK.
+        let _ = self.retry_notes_retirement(target).await;
         Ok(reconciled)
     }
 
@@ -1479,6 +1503,14 @@ impl ProductionDurableWriter {
             )
             .await;
         }
+        if let Ok(receipt) = &settled
+            && receipt.request.topic == crate::NOTES_REPLACE_TOPIC_V1
+            && receipt.state == LocalOutcomeState::Committed
+        {
+            let _ = self
+                .retire_notes_receipt(target, &receipt.request.occurrence_key)
+                .await;
+        }
         settled
     }
 
@@ -1504,12 +1536,16 @@ impl ProductionDurableWriter {
     ) -> Result<ProductionDispatchReceipt, ProductionWriterError> {
         match outcome {
             ProductionTargetOutcome::Committed { receipt } => {
-                let local = self
-                    .reconcile_terminal_observation(
+                let local = if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                    self.settle_notes_terminal(&request, &receipt, LocalReconcileOutcome::Committed)
+                        .await?
+                } else {
+                    self.reconcile_terminal_observation(
                         &request,
                         TerminalObservation::Committed { receipt: &receipt },
                     )
-                    .await?;
+                    .await?
+                };
                 Ok(ProductionDispatchReceipt {
                     request,
                     state: LocalOutcomeState::Committed,
@@ -1521,12 +1557,16 @@ impl ProductionDurableWriter {
                 })
             }
             ProductionTargetOutcome::NotApplied { reason } => {
-                let local = self
-                    .reconcile_terminal_observation(
+                let local = if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                    self.settle_notes_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
+                        .await?
+                } else {
+                    self.reconcile_terminal_observation(
                         &request,
                         TerminalObservation::NotApplied { reason: &reason },
                     )
-                    .await?;
+                    .await?
+                };
                 Ok(ProductionDispatchReceipt {
                     request,
                     state: LocalOutcomeState::Rejected,
@@ -1577,7 +1617,16 @@ impl ProductionDurableWriter {
             ProductionTargetOutcome::Committed {
                 receipt: target_receipt,
             } => {
-                let applied = self.apply(occurrence_key, target_receipt.clone()).await;
+                let applied = if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                    self.settle_notes_terminal(
+                        &request,
+                        &target_receipt,
+                        LocalReconcileOutcome::Committed,
+                    )
+                    .await
+                } else {
+                    self.apply(occurrence_key, target_receipt.clone()).await
+                };
                 match applied {
                     Ok(local) => Ok(ProductionDispatchReceipt {
                         request,
@@ -1594,7 +1643,12 @@ impl ProductionDurableWriter {
                 }
             }
             ProductionTargetOutcome::NotApplied { reason } => {
-                let local = self.reject(occurrence_key, &reason).await?;
+                let local = if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                    self.settle_notes_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
+                        .await?
+                } else {
+                    self.reject(occurrence_key, &reason).await?
+                };
                 Ok(ProductionDispatchReceipt {
                     request,
                     state: LocalOutcomeState::Rejected,
@@ -2277,6 +2331,12 @@ pub trait ProductionOutboxTarget: Send + Sync {
 /// target cannot accidentally turn transport acknowledgement into terminality.
 pub trait FinalUseProductionOutboxTarget: ProductionOutboxTarget {
     fn destination_id(&self) -> &str;
+
+    /// Metadata-only receipt acknowledgement. A target without the exact
+    /// Notes recovery lane refuses it and retains its ordinary behavior.
+    fn retire_notes_receipt(&self, _permit: &NotesRetirementPermit) -> Result<(), String> {
+        Err("target does not provide Notes receipt retirement".to_string())
+    }
 
     fn observe_terminal<'a>(
         &'a self,

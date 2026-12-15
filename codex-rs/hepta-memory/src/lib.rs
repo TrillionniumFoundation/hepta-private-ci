@@ -42,11 +42,21 @@ mod model_receipt;
 mod neuron_proposal;
 mod operation_claims;
 mod production_cognitive_source_target;
+mod production_notes;
 mod production_writer;
 mod recall;
 mod shadow_advisory;
 mod shadow_model_runtime;
 mod shared_experience;
+
+pub use production_notes::NOTES_REPLACE_TOPIC_V1;
+pub use production_notes::NOTES_REQUEST_MAX_BYTES;
+pub use production_notes::NOTES_RESPONSE_MAX_BYTES;
+pub use production_notes::NotesPrivateChannel;
+pub use production_notes::NotesTargetIdentity;
+pub use production_notes::ProductionNotesTarget;
+pub use production_notes::notes_operation_intent;
+pub use production_writer::NotesRetirementPermit;
 
 pub use shared_experience::SharedExperienceGrantV1;
 pub use shared_experience::SharedExperiencePurposeV1;

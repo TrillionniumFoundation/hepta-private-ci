@@ -2365,6 +2365,36 @@ impl LocalLeaseOutbox {
         outcome: LocalReconcileOutcome,
         payload: String,
     ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
+        self.reconcile_with_optional_notes_receipt(
+            occurrence_key,
+            outcome,
+            payload,
+            /*notes*/ None,
+        )
+        .await
+    }
+
+    pub(crate) async fn reconcile_notes_terminal(
+        &self,
+        occurrence_key: &str,
+        receipt: &crate::production_notes::NotesTerminalReceipt,
+    ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
+        self.reconcile_with_optional_notes_receipt(
+            occurrence_key.to_string(),
+            receipt.outcome(),
+            receipt.as_str().to_string(),
+            Some(receipt),
+        )
+        .await
+    }
+
+    async fn reconcile_with_optional_notes_receipt(
+        &self,
+        occurrence_key: String,
+        outcome: LocalReconcileOutcome,
+        payload: String,
+        notes: Option<&crate::production_notes::NotesTerminalReceipt>,
+    ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
         validate_text(&occurrence_key, "occurrence key", /*max_bytes*/ 512)?;
         validate_text(
             &payload,
@@ -2417,6 +2447,17 @@ impl LocalLeaseOutbox {
             &admission,
             &outbox,
         )?;
+
+        if let Some(receipt) = notes {
+            if outbox.topic != crate::NOTES_REPLACE_TOPIC_V1 {
+                return Err(LocalLeaseOutboxError::Invalid(
+                    "Notes evidence targets another outbox".to_string(),
+                ));
+            }
+            receipt
+                .matches(&outbox.payload_json)
+                .map_err(LocalLeaseOutboxError::Invalid)?;
+        }
 
         let current = current_outcome(
             &mut transaction,
