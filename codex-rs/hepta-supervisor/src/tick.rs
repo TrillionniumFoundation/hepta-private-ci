@@ -37,8 +37,15 @@ impl<D: ProcessDriver> Supervisor<D> {
         slot: &mut AgentSlot<D::Process>,
         now: Instant,
     ) -> Result<(), SupervisorError> {
+        #[cfg(unix)]
+        self.resume_launch_refusal(agent_id, slot)?;
         let mut post_exit_fault = None;
         if let Some(mut runtime) = slot.runtime.take() {
+            #[cfg(unix)]
+            if let Err(error) = self.acknowledge_runtime_launch(agent_id, &mut runtime) {
+                slot.runtime = Some(runtime);
+                return Err(error);
+            }
             let outcome = match self.tick_runtime(agent_id, slot, &mut runtime, now) {
                 Ok(outcome) => outcome,
                 Err(error) => {
@@ -75,6 +82,12 @@ impl<D: ProcessDriver> Supervisor<D> {
                 release.ok_or_else(|| SupervisorError::NoPreviousCommand(agent_id.clone()))?;
             if let Err(error) = self.start_release_slot(agent_id, slot, release, now) {
                 let record = self.record(agent_id)?;
+                #[cfg(unix)]
+                if !crate::process_launch_witness::failed_restart_was_before_creation(
+                    record.layout.run_root(), &record.lifecycle, slot.restart_attempt,
+                )? {
+                    return Err(error);
+                }
                 crate::restart_budget::complete_restart(record.layout.run_root())
                     .map_err(|persist| SupervisorError::Invalid(persist.to_string()))?;
                 slot.restart_pending = false;

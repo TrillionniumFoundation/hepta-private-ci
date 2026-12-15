@@ -314,6 +314,7 @@ impl<D: ProcessDriver> Supervisor<D> {
     pub(crate) fn preflight_start(&self, agent_id: &AgentId) -> Result<(), SupervisorError> {
         let record = self.record(agent_id)?;
         crate::process_exit_witness::check_startable(record.layout.run_root(), agent_id)?;
+        crate::process_launch_witness::check_startable(record.layout.run_root(), agent_id)?;
         let slot = self
             .slots
             .get(agent_id)
@@ -398,6 +399,7 @@ impl<D: ProcessDriver> Supervisor<D> {
     #[cfg(unix)]
     pub(crate) fn preflight_restart(&self, agent_id: &AgentId) -> Result<(), SupervisorError> {
         let record = self.record(agent_id)?;
+        crate::process_launch_witness::check_startable(record.layout.run_root(), agent_id)?;
         let available = crate::restart_budget::restart_available(
             record.layout.run_root(),
             self.config.restart_max_attempts,

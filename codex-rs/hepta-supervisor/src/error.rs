@@ -6,13 +6,27 @@ use thiserror::Error;
 #[error("{message}")]
 pub struct ProcessDriverError {
     message: String,
+    before_process_creation: bool,
 }
 
 impl ProcessDriverError {
     pub fn new(message: impl Into<String>) -> Self {
         Self {
             message: message.into(),
+            before_process_creation: false,
         }
+    }
+
+    /// Report a refusal before invoking any process-creation operation.
+    ///
+    /// A generic OS spawn error, a kill request, or a missing health response
+    /// is not this proof. Drivers are trusted to uphold this explicit contract.
+    pub fn before_process_creation(message: impl Into<String>) -> Self {
+        Self { message: message.into(), before_process_creation: true }
+    }
+
+    pub fn process_creation_was_not_attempted(&self) -> bool {
+        self.before_process_creation
     }
 }
 
@@ -48,6 +62,8 @@ pub enum SupervisorError {
     TargetReleaseUnchanged(AgentId),
     #[error("agent {0} has an unresolved process lease")]
     UnresolvedLease(AgentId),
+    #[error("agent {0} has an unresolved main-child launch")]
+    UnresolvedLaunch(AgentId),
     #[error("corrupt supervisor process lease: {0}")]
     CorruptLease(String),
     #[error("process driver failed for agent {agent_id}: {message}")]

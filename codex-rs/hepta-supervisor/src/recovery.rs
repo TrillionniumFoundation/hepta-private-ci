@@ -115,6 +115,8 @@ impl<D: ProcessDriver> Supervisor<D> {
         let record = self.record(agent_id)?;
         #[cfg(unix)]
         crate::process_exit_witness::acknowledge_startable(record.layout.run_root(), agent_id)?;
+        #[cfg(unix)]
+        crate::process_launch_witness::check_startable(record.layout.run_root(), agent_id)?;
         if read_lease(record.layout.run_root())?.is_some() {
             return Err(SupervisorError::UnresolvedLease(agent_id.clone()));
         }
@@ -147,9 +149,22 @@ impl<D: ProcessDriver> Supervisor<D> {
             logs_root: record.layout.logs_root().to_path_buf(),
             command: release.command().clone(),
         };
+        #[cfg(unix)]
+        let launch = crate::process_launch_witness::begin(
+            record.layout.run_root(), starting.clone(), release.release_id().clone(),
+            slot.restart_attempt,
+        )?;
         let mut spawned = match self.driver.spawn(&spec) {
             Ok(spawned) => spawned,
             Err(error) => {
+                #[cfg(unix)]
+                if error.process_creation_was_not_attempted() {
+                    let proof = crate::process_launch_witness::record_before_creation(
+                        record.layout.run_root(), &launch,
+                    )?;
+                    self.settle_launch_refusal(agent_id, slot, proof)?;
+                }
+                #[cfg(not(unix))]
                 self.transition_without_runtime(
                     agent_id,
                     slot,
@@ -168,6 +183,9 @@ impl<D: ProcessDriver> Supervisor<D> {
         };
         if let Err(error) = write_lease(record.layout.run_root(), &lease) {
             let _ = spawned.process.kill();
+            // A kill request is not an exit or absence proof. The Unix launch
+            // fence remains unresolved until exact ownership is recovered.
+            #[cfg(not(unix))]
             self.transition_without_runtime(
                 agent_id,
                 slot,
@@ -191,7 +209,15 @@ impl<D: ProcessDriver> Supervisor<D> {
             fenced: false,
             #[cfg(unix)]
             pending_exit: None,
+            #[cfg(unix)]
+            pending_launch_ack: true,
         });
+        #[cfg(unix)]
+        self.acknowledge_runtime_launch(
+            agent_id, slot.runtime.as_mut().ok_or_else(|| {
+                SupervisorError::Invalid("spawned runtime disappeared before lease handoff".to_owned())
+            })?,
+        )?;
         slot.event(starting.generation, SupervisorEventKind::Spawned);
         Ok(())
     }
@@ -203,6 +229,10 @@ impl<D: ProcessDriver> Supervisor<D> {
         record: &AgentRecord,
         now: Instant,
     ) -> Result<(), SupervisorError> {
+        #[cfg(unix)]
+        if self.recover_launch_attempt(agent_id, slot, record)? {
+            return Ok(());
+        }
         #[cfg(unix)]
         if self.recover_observed_exit(agent_id, slot, record)? {
             return Ok(());
@@ -276,6 +306,8 @@ impl<D: ProcessDriver> Supervisor<D> {
                                         fenced: true,
                                         #[cfg(unix)]
                                         pending_exit: None,
+                                        #[cfg(unix)]
+                                        pending_launch_ack: false,
                                     });
                                     if is_live_lifecycle(record.lifecycle.lifecycle) {
                                         let failed = self.transition_without_runtime(
@@ -330,6 +362,8 @@ impl<D: ProcessDriver> Supervisor<D> {
                     fenced: false,
                     #[cfg(unix)]
                     pending_exit: None,
+                    #[cfg(unix)]
+                    pending_launch_ack: false,
                 });
                 slot.event(
                     record.lifecycle.generation,

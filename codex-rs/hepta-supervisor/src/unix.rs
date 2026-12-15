@@ -3,6 +3,7 @@ use std::io::BufReader;
 use std::io::Read;
 use std::io::Write;
 use std::net::Shutdown;
+use std::os::unix::ffi::OsStrExt;
 use std::path::PathBuf;
 use std::process::Child;
 use std::process::Command;
@@ -120,6 +121,15 @@ impl ProcessDriver for UnixProcessDriver {
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped());
+        // This rejection is proven before entering any process-creation API.
+        // Errors returned by Command::spawn remain indeterminate.
+        if command.get_program().as_bytes().contains(&0)
+            || command.get_args().any(|arg| arg.as_bytes().contains(&0))
+        {
+            return Err(ProcessDriverError::before_process_creation(
+                "child program or argument contains NUL",
+            ));
+        }
         let mut child = command.spawn()?;
         let agent_control = AgentHealthProbeIdentity::from_spawn(spec, child.id());
         let health_probe =

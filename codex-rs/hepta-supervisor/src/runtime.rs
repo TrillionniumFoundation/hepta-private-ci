@@ -41,6 +41,8 @@ pub(crate) struct AgentRuntime<P> {
     pub fenced: bool,
     #[cfg(unix)]
     pub pending_exit: Option<crate::process_exit_settlement::PendingExit>,
+    #[cfg(unix)]
+    pub pending_launch_ack: bool,
 }
 
 #[derive(Clone, Copy, Debug)]
