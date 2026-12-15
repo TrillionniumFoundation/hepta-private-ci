@@ -71,6 +71,8 @@ The Bellman recursion is
  V_{k+1}(s',b-c(s,a,s'))\right]\right\}.
 \]
 
+Here `g(s,b)` is eligible only when a legal joint emission is affordable. A state with no admitted terminal or continuation action has value bottom (`-infinity` mathematically, `None` in the implementation). The terminal boundary applies to feasible states; no zero-valued abstention is added implicitly. The implementation additionally requires the current state to retain an immediate emission reserve before considering continuation.
+
 The state includes duration if it affects terminal value or the deadline. A discounted profile uses its registered duration-dependent discount, rather than one identical discount per neuron activation.
 
 **Proposition 1: exact finite optimality and budget feasibility.** Under the preceding assumptions, backward induction returns the supremum expected return among the admitted history-adapted policies; a deterministic Markov policy attains it. Every executed trajectory respects the modeled resource budget and retains a terminal reserve.
@@ -133,6 +135,47 @@ the smooth Markov candidate has `Z = grad_z(V)^T Sigma^a` and `K_e = V(J_e(s))-V
 **Proof.** Under any policy, Ito's formula gives drift `partial_t V + L^a V`. The HJB makes it `-f_J-delta`, with `delta >= 0`. The resulting BSDE for `V(t,S_t)` has the same terminal value and a nonnegative added driver relative to the policy's BSDE. Comparison gives domination. For the maximizing selector, `delta=0`, so uniqueness gives equality. QED. Existence of such a smooth solution, comparison, a sufficient filtration, and a usable selector are hypotheses; a small neural PDE residual does not prove them. A viscosity/nonsmooth theory or additional orthogonal martingale is needed outside this scope.
 
 The repository's general-driver regression remains `Z Sigma_increment = B_crossmoment`. The Brownian expression above is a special coordinate convention, not a replacement for the registered conditional-covariance convention.
+
+### An explicit entropic driver for continuous and token-jump generation
+
+For one fixed admissible policy and constant `eta>0`, define
+
+\[
+ U_t=-\eta^{-1}\log E_t\exp\left[-\eta\left(
+ \int_t^T r_s\,ds+G(S_T)\right)\right].
+\]
+
+Assume the exponential terminal variable is integrable, the relevant martingale
+has the stated representation, the continuous driver satisfies
+`d<M>_t=Q_t dt`, and compensated counting processes have predictable intensities
+`lambda_(t,e)`. Index simultaneous correlated changes as joint marks `e`; do not
+treat a joint event as independent single-modality jumps. With
+`dU=-f dt+Z dM+sum K_e dNtilde_e`, the exact special-case driver is
+
+\[
+ f_t=r_t-\frac{\eta}{2}Z_tQ_tZ_t^\top
+ -\frac1\eta\sum_e\lambda_{t,e}
+ \left(e^{-\eta K_{t,e}}-1+\eta K_{t,e}\right).
+\]
+
+**Derivation.** Put `A_t=integral_0^t r_s ds`. The definition makes
+`exp[-eta(U_t+A_t)] = E_t exp[-eta(A_T+G)]` a true martingale. Ito's formula with
+jumps gives its relative drift as
+`eta(f-r) + eta^2 ZQZ^T/2 + sum lambda_e(exp(-eta K_e)-1+eta K_e)`.
+Setting that drift to zero yields the displayed driver. This uses the actual
+exponential conditional expectation; cancelling a local drift alone would not
+establish the required true-martingale property. An additional orthogonal driver
+requires its own contribution.
+
+In the Markov HJB, `K_e=V(J_e(s))-V(s)`. Combining this driver with the jump part
+`sum lambda_e K_e` of the ordinary generator leaves
+`-sum lambda_e(exp(-eta K_e)-1)/eta`, so the compensator must not be counted twice.
+For small `eta K_e`, the risk correction has leading term
+`eta sum lambda_e K_e^2/2`; its per-time error is bounded by
+`eta^2 sum lambda_e |K_e|^3 exp(eta |K_e|)/6` by Taylor's theorem. A covariance-only
+approximation therefore loses higher jump cumulants. This is a concrete nonlinear
+profile for hybrid generation under explicit representation/integrability
+conditions, not a derivation or implementation of arbitrary learned NDU.
 
 ## 5. Exactly what transfers from Merton
 
@@ -226,6 +269,8 @@ The natural implementation has the encoder and modality operators as admitted ne
 Two interfaces deserve explicit versioned semantics: `(joint state, remaining budget, completion mask, duration, model/objective reference) -> feasible action values`, and `(selected action, predecessor state) -> measured joint successor and actual cost`. The offline completed-rollout adapter remains the endpoint evaluation boundary. An ex-post best observed candidate score is not a prediction that an online controller could have known before generation.
 
 HIA can usefully implement the bounded value evaluator, feasibility/reserve arithmetic, common latent operators, and eventually fused tensor/backward kernels. The mathematical objective is independent of implementation language. A HIA port should first match the finite oracle and exact resource accounting, then be evaluated for end-to-end latency and numerical error under a fixed model. Training a large model additionally needs validated tensor kernels, gradient/optimizer support, device execution, batching, checkpointing, and distributed collectives; an efficient scalar controller does not supply those components.
+
+The existing Q32 recursion also requires an explicit training convention. Exact rounding and projection are not the same differentiable map as a floating-point surrogate: rounding is piecewise constant, and clipping has nondifferentiable boundaries. A float training model, a declared biased straight-through estimate, or discrete parameter optimization can each be defined, but none is silently the exact derivative of the executed fixed-point program. Qualification must measure the resulting decision/value discrepancy at the chosen numeric precision.
 
 The inference cost is
 `encoder + controller/critic + selected neuron transitions + synchronization + decoder`.
