@@ -561,30 +561,22 @@ async fn retirement_rechecks_original_live_authority_after_sqlite_awaits() -> Te
     let through = fixture.request(/*sequence*/ 1)?.delivery;
     let writer = fixture.writer.clone();
     let target = fixture.target.clone();
-    let mut retirement =
+    let retirement =
         tokio::spawn(async move { writer.retire_hos2_through(&target, &through).await });
     tokio::time::timeout(Duration::from_secs(/*secs*/ 5), checked_rx).await??;
-    // Prefix verification has committed. Exhaust the actual owning pool while
-    // the second live check is paused, so its following SQLite await cannot
-    // finish before this test revokes the original authority.
-    let mut held = Vec::new();
-    for _ in 0..fixture.writer.store.pool.options().get_max_connections() {
-        held.push(
-            tokio::time::timeout(
-                Duration::from_secs(/*secs*/ 5),
-                fixture.writer.store.pool.acquire(),
-            )
-            .await??,
-        );
-    }
-    resume_tx.send(())?;
-    let blocked = tokio::time::timeout(Duration::from_millis(/*millis*/ 20), &mut retirement).await;
+    // The second issuer check has reached a deterministic rendezvous AFTER
+    // hos2_durable_prefix's SQLite awaits but BEFORE verify_authority's
+    // subsequent SQLite awaits and the native retirement effect. Revocation
+    // must be observed by the final synchronous issuer check, even if the
+    // paused verifier returns Ok after the issuer has revoked the grant.
+    // Observe this ordering directly at the issuer rendezvous; avoid a
+    // second pool-exhaustion timing dependency while that verifier is paused.
     assert!(
-        blocked.is_err(),
-        "retirement completed while every owning SQLite connection was held: {blocked:?}",
+        !retirement.is_finished(),
+        "retirement crossed the paused issuer check before revocation"
     );
     verifier.revoked.store(true, Ordering::SeqCst);
-    drop(held);
+    resume_tx.send(())?;
     let result = tokio::time::timeout(Duration::from_secs(/*secs*/ 5), retirement).await??;
     assert!(matches!(
         result,

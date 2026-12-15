@@ -4,8 +4,9 @@ use super::*;
 use crate::operation_claims::ReauthorizationBinding;
 use crate::operation_claims::RejectionStage;
 
-/// Not Clone, Deserialize, public or constructible by a target. Only the two
-/// synchronous FinalUse error branches in the parent writer create this value.
+/// Not Clone, Deserialize, public or constructible by a target. Only the parent
+/// writer's synchronous FinalUse rejection and typed consumer-refusal branches
+/// create this value; consumers cannot construct a durable non-entry proof.
 pub(crate) struct PreBoundaryRejected {
     binding: ReauthorizationBinding,
     entered: DurableDispatchClaim,

@@ -1099,6 +1099,29 @@ pub use metered::NeuronObservedTokenDiagnosticV1;
 #[path = "model_worker_neuron_assignment.rs"]
 mod neuron_assignment;
 
+#[path = "model_worker_granite_v5.rs"]
+mod granite_v5;
+pub use granite_v5::GraniteFeatureExpectationV5;
+pub use granite_v5::GraniteFeatureImportErrorV5;
+pub use granite_v5::ImportedGraniteFeaturesV5;
+pub use granite_v5::granite97_complete_input_digest_v5;
+pub use granite_v5::granite97_encoder_identity_v5;
+pub use granite_v5::import_granite97_token_v5;
+
+#[path = "model_worker_granite_v6.rs"]
+mod reviewed_granite_v6;
+pub use reviewed_granite_v6::GraniteReviewAdmissionV6;
+pub use reviewed_granite_v6::ReviewedGraniteBatchV6;
+pub use reviewed_granite_v6::ReviewedGraniteErrorV6;
+pub use reviewed_granite_v6::read_independently_reviewed_granite_v6;
+
+#[path = "model_worker_granite_v7.rs"]
+mod granite_shadow_v7;
+pub use granite_shadow_v7::GraniteShadowSummaryV7;
+pub use granite_shadow_v7::ShadowAdmissionErrorV7;
+pub use granite_shadow_v7::ShadowCellSummaryV7;
+pub use granite_shadow_v7::read_shadow_granite_v3_v7;
+
 #[cfg(test)]
 #[path = "model_worker_tests.rs"]
 mod tests;

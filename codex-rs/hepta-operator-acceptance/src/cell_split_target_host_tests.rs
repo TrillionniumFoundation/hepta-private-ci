@@ -40,6 +40,7 @@ fn local_harness_persists_restart_and_no_resurrection() {
     harness.retire().expect("retire");
 
     let directory = private_directory().expect("private directory");
+    // Close the fixture handle before the durable owner replaces this path.
     let path = tempfile::NamedTempFile::new_in(directory.path())
         .expect("tempfile")
         .into_temp_path();
@@ -148,6 +149,7 @@ fn reopening_fixture_rejects_forged_production_claims() {
     )
     .expect("harness");
     let directory = private_directory().expect("private directory");
+    // Close the fixture handle before the durable owner replaces this path.
     let path = tempfile::NamedTempFile::new_in(directory.path())
         .expect("tempfile")
         .into_temp_path();

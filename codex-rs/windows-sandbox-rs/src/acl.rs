@@ -45,13 +45,15 @@ use windows_sys::Win32::Storage::FileSystem::FILE_FLAG_BACKUP_SEMANTICS;
 use windows_sys::Win32::Storage::FileSystem::FILE_GENERIC_EXECUTE;
 use windows_sys::Win32::Storage::FileSystem::FILE_GENERIC_READ;
 use windows_sys::Win32::Storage::FileSystem::FILE_GENERIC_WRITE;
-use windows_sys::Win32::Storage::FileSystem::FILE_READ_ATTRIBUTES;
 use windows_sys::Win32::Storage::FileSystem::FILE_SHARE_DELETE;
 use windows_sys::Win32::Storage::FileSystem::FILE_SHARE_READ;
 use windows_sys::Win32::Storage::FileSystem::FILE_SHARE_WRITE;
+use windows_sys::Win32::Storage::FileSystem::FILE_STANDARD_INFO;
 use windows_sys::Win32::Storage::FileSystem::FILE_WRITE_ATTRIBUTES;
 use windows_sys::Win32::Storage::FileSystem::FILE_WRITE_DATA;
 use windows_sys::Win32::Storage::FileSystem::FILE_WRITE_EA;
+use windows_sys::Win32::Storage::FileSystem::FileStandardInfo;
+use windows_sys::Win32::Storage::FileSystem::GetFileInformationByHandleEx;
 use windows_sys::Win32::Storage::FileSystem::OPEN_EXISTING;
 use windows_sys::Win32::Storage::FileSystem::READ_CONTROL;
 use windows_sys::Win32::Storage::FileSystem::WRITE_DAC;
@@ -648,20 +650,31 @@ impl DenyAceKind {
 }
 
 unsafe fn add_deny_ace(path: &Path, psid: *mut c_void, kind: DenyAceKind) -> Result<bool> {
-    // Bind the target kind, inspected DACL and update to the same object. A
-    // separate path metadata lookup could mistake a redirected directory for
-    // a file and accept an effective-only deny without recursive protection.
+    // Retain one object for the type query, DACL inspection, and update.
+    // Excluding delete sharing prevents replacement of this opened leaf.
     let file = OpenOptions::new()
-        .access_mode(READ_CONTROL | WRITE_DAC | FILE_READ_ATTRIBUTES)
-        .share_mode(FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE)
+        .access_mode(READ_CONTROL | WRITE_DAC)
+        .share_mode(FILE_SHARE_READ | FILE_SHARE_WRITE)
         .custom_flags(FILE_FLAG_BACKUP_SEMANTICS)
         .open(path)?;
-    let scope = if file.metadata()?.is_dir() {
+    let handle = file.as_raw_handle() as HANDLE;
+    let mut info: FILE_STANDARD_INFO = std::mem::zeroed();
+    // Query the opened object's kind without requesting attribute access that
+    // an existing read deny may already prohibit.
+    if GetFileInformationByHandleEx(
+        handle,
+        FileStandardInfo,
+        (&mut info as *mut FILE_STANDARD_INFO).cast(),
+        std::mem::size_of::<FILE_STANDARD_INFO>() as u32,
+    ) == 0
+    {
+        return Err(std::io::Error::last_os_error().into());
+    }
+    let scope = if info.Directory != 0 {
         DenyAceScope::Recursive
     } else {
         DenyAceScope::Object
     };
-    let handle = file.as_raw_handle() as HANDLE;
     let mut p_sd: *mut c_void = std::ptr::null_mut();
     let mut p_dacl: *mut ACL = std::ptr::null_mut();
     let code = GetSecurityInfo(

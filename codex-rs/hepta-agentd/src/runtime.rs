@@ -42,6 +42,7 @@ pub async fn run(
     let production_operations = config.take_production_operations();
     let plasticity_bootstrap = config.take_plasticity_runtime_bootstrap();
     let shared_terminal_runtime = config.take_shared_terminal_runtime();
+    let cell_evidence_runtime = config.take_cell_evidence_runtime();
     let trust_file = config
         .authbus_trust_file()
         .map(std::path::Path::to_path_buf);
@@ -403,6 +404,12 @@ pub async fn run(
                 owner.run(Arc::clone(&state), cancellation.clone()),
             )?;
         }
+        if let Some(owner) = cell_evidence_runtime {
+            tasks.spawn_required(
+                "cell-evidence-owner",
+                owner.run(Arc::clone(&state), cancellation.clone()),
+            )?;
+        }
         spawn_automation_service(
             &mut tasks,
             automation_store,
@@ -613,6 +620,7 @@ async fn monitor_runtime(
 
 async fn probe_app_server(identity: &AgentdIdentity) -> Result<(), AgentdError> {
     let socket_path = AbsolutePathBuf::from_absolute_path(&identity.app_server_socket)?;
+    let expected_home = AbsolutePathBuf::from_absolute_path_checked(&identity.home_root)?;
     let client = timeout(
         APP_SERVER_PROBE_TIMEOUT,
         RemoteAppServerClient::connect(RemoteAppServerConnectArgs {
@@ -627,7 +635,7 @@ async fn probe_app_server(identity: &AgentdIdentity) -> Result<(), AgentdError> 
     )
     .await
     .map_err(|_| AgentdError::Protocol("App Server readiness probe timed out".to_string()))??;
-    let expected_home = identity.home_root.to_string_lossy();
+    let expected_home = expected_home.to_string_lossy();
     if client.codex_home() != Some(expected_home.as_ref()) {
         let actual = client.codex_home().unwrap_or("<missing>").to_string();
         let _ = client.shutdown().await;

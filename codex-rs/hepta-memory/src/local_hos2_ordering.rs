@@ -181,21 +181,115 @@ async fn verified_terminal(
 }
 
 impl LocalLeaseOutbox {
-    /// The exact current writer reads every member of the requested prefix
-    /// from its original database. No cursor or caller receipt is trusted.
+    /// Read one already terminal original operation. Reuse the identical
+    /// immutable admission/outbox/operation/event verifier used by retirement.
+    pub(crate) async fn retained_hos2_terminal(
+        &self,
+        transaction: &mut Transaction<'_, Sqlite>,
+        operation_id: &str,
+    ) -> Result<crate::ProductionRetainedHos2Terminal, LocalLeaseOutboxError> {
+        validate_text(operation_id, "operation id", /*max_bytes*/ 512)?;
+        let lease = self.current_lease(transaction).await?;
+        ensure_current_active(&lease, self)?;
+        let (request, _) = verified_terminal(
+            transaction,
+            &self.owner_agent_id,
+            &self.lease_id,
+            operation_id,
+        )
+        .await?;
+        let event = latest_occurrence_event(
+            transaction,
+            &self.lease_id,
+            operation_id,
+            &self.owner_agent_id,
+        )
+        .await?
+        .ok_or_else(|| corrupt("original terminal disappeared"))?;
+        let state = match event.kind.as_str() {
+            "reconcile_committed" => crate::LocalOutcomeState::Committed,
+            "reconcile_rejected" => crate::LocalOutcomeState::Rejected,
+            _ => return Err(corrupt("original HOS2 event is not terminal")),
+        };
+        Ok(crate::ProductionRetainedHos2Terminal {
+            occurrence_key: operation_id.into(),
+            request_json: request.to_json().map_err(LocalLeaseOutboxError::Corrupt)?,
+            terminal_json: event.payload_json,
+            local_event_id: event.event_id,
+            state,
+        })
+    }
+    /// Observe the next D in this exact original namespace. This does not
+    /// reserve a number: admission still performs its original atomic checks.
+    pub(crate) async fn next_hos2_delivery_sequence(
+        &self,
+        transaction: &mut Transaction<'_, Sqlite>,
+        namespace_probe: &Hos2DeliveryId,
+    ) -> Result<u64, LocalLeaseOutboxError> {
+        let (boot, space) = namespace(namespace_probe)?;
+        let lease = self.current_lease(transaction).await?;
+        ensure_current_active(&lease, self)?;
+        let last: Option<String> = sqlx::query_scalar(
+            "SELECT json_extract(payload_json, '$.delivery.sequence') FROM cognitive_local_outbox
+             WHERE topic = 'hepta.hos2.install-budget.v1'
+               AND json_extract(payload_json, '$.delivery.boot_id') = ?
+               AND json_extract(payload_json, '$.delivery.space_id') = ?
+             ORDER BY json_extract(payload_json, '$.delivery.sequence') DESC LIMIT 1",
+        )
+        .bind(boot)
+        .bind(space)
+        .fetch_optional(&mut **transaction)
+        .await
+        .map_err(crate::cognitive_store::unavailable)?;
+        let Some(last) = last else {
+            return Ok(1);
+        };
+        let sequence = u64::from_str_radix(&last, /*radix*/ 16)
+            .map_err(|_| corrupt("invalid original HOS2 sequence"))?;
+        let through =
+            Hos2DeliveryId::new(namespace_probe.boot_id, namespace_probe.space_id, sequence)
+                .map_err(LocalLeaseOutboxError::Corrupt)?;
+        self.hos2_durable_prefix_in_transaction(transaction, &through)
+            .await?;
+        sequence
+            .checked_add(/*rhs*/ 1)
+            .filter(|value| *value < u64::MAX)
+            .ok_or_else(|| corrupt("original HOS2 sequence exhausted"))
+    }
+
+    /// Verify the original terminal prefix inside its existing local barrier.
     pub(crate) async fn hos2_durable_prefix(
         &self,
         through: &Hos2DeliveryId,
     ) -> Result<Sha256Digest, LocalLeaseOutboxError> {
-        let frontier = through.sequence().map_err(LocalLeaseOutboxError::Invalid)?;
-        let (boot, space) = namespace(through)?;
+        // Preserve namespace validation before acquiring the original barrier.
+        namespace(through)?;
         let mut transaction = self
             .store
             .pool
             .begin_with("BEGIN IMMEDIATE")
             .await
             .map_err(crate::cognitive_store::unavailable)?;
-        let lease = self.current_lease(&mut transaction).await?;
+        let digest = self
+            .hos2_durable_prefix_in_transaction(&mut transaction, through)
+            .await?;
+        transaction
+            .commit()
+            .await
+            .map_err(crate::cognitive_store::unavailable)?;
+        Ok(digest)
+    }
+
+    /// The exact current writer reads every member of the requested prefix
+    /// from its original database. No cursor or caller receipt is trusted.
+    async fn hos2_durable_prefix_in_transaction(
+        &self,
+        transaction: &mut Transaction<'_, Sqlite>,
+        through: &Hos2DeliveryId,
+    ) -> Result<Sha256Digest, LocalLeaseOutboxError> {
+        let frontier = through.sequence().map_err(LocalLeaseOutboxError::Invalid)?;
+        let (boot, space) = namespace(through)?;
+        let lease = self.current_lease(transaction).await?;
         ensure_current_active(&lease, self)?;
         let pairs: Vec<(String, String)> = sqlx::query_as(
             "SELECT lease_id, occurrence_key FROM cognitive_local_outbox
@@ -209,7 +303,7 @@ impl LocalLeaseOutbox {
         .bind(space)
         .bind(format!("{frontier:016x}"))
         .bind((MAX_OUTBOX_ROWS + 1) as i64)
-        .fetch_all(&mut *transaction)
+        .fetch_all(&mut **transaction)
         .await
         .map_err(crate::cognitive_store::unavailable)?;
         if pairs.len() > MAX_OUTBOX_ROWS || u64::try_from(pairs.len()).ok() != Some(frontier) {
@@ -222,13 +316,9 @@ impl LocalLeaseOutbox {
         digest.update(through.boot_id);
         digest.update(through.space_id);
         for (index, (source_lease, operation)) in pairs.iter().enumerate() {
-            let (payload, event_digest) = verified_terminal(
-                &mut transaction,
-                &self.owner_agent_id,
-                source_lease,
-                operation,
-            )
-            .await?;
+            let (payload, event_digest) =
+                verified_terminal(transaction, &self.owner_agent_id, source_lease, operation)
+                    .await?;
             if payload.delivery.boot_id != through.boot_id
                 || payload.delivery.space_id != through.space_id
                 || payload
@@ -246,10 +336,6 @@ impl LocalLeaseOutbox {
         }
         let digest = Sha256Digest::parse(format!("{:x}", digest.finalize()))
             .map_err(LocalLeaseOutboxError::Corrupt)?;
-        transaction
-            .commit()
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
         Ok(digest)
     }
 }

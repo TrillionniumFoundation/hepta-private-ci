@@ -14,6 +14,7 @@ mod automation_effect_host;
 mod automation_effect_payload;
 mod automation_recovery;
 mod browser_servo;
+mod cell_evidence_runtime;
 pub mod cell_split_owner;
 mod client;
 mod cognitive_context;
@@ -23,6 +24,10 @@ mod cognitive_retrieval_learning;
 pub mod compaction_checkpoint_host;
 mod config;
 mod control;
+#[cfg(target_os = "linux")]
+mod cpu_policy;
+#[cfg(target_os = "linux")]
+mod cpu_policy_consumer;
 mod cross_owner_terminal;
 mod cross_owner_terminal_relation;
 #[cfg(unix)]
@@ -37,6 +42,9 @@ mod event_buffer;
 mod evidence_frontier;
 mod evidence_host;
 mod evidence_trust;
+#[cfg(target_os = "linux")]
+mod final_use_issuer;
+mod grant_provider_worker;
 mod hcsn_native24_model;
 mod hcsn_pen_model;
 #[cfg(target_os = "linux")]
@@ -69,6 +77,10 @@ mod native_memory_tick_owner;
 mod native_memory_types;
 mod neuron_runtime;
 mod neuron_selected_artifact;
+#[cfg(target_os = "linux")]
+mod notes_bootstrap;
+#[cfg(unix)]
+mod notes_channel;
 #[cfg(feature = "frozen-credit-preview")]
 mod objective_frozen_credit;
 mod objective_input_replay;
@@ -168,6 +180,9 @@ pub use browser_servo::BrowserServoPort;
 pub use browser_servo::BrowserServoProcessConfig;
 pub use browser_servo::BrowserServoTransport;
 pub use browser_servo::ChildBrowserTransport;
+pub use cell_evidence_runtime::AgentdCellEvidenceBootstrapV1;
+pub use cell_evidence_runtime::AgentdCellEvidenceErrorV1;
+pub use cell_evidence_runtime::AgentdCellEvidenceHandleV1;
 pub use client::AgentdClient;
 pub use codex_hepta_agent_protocol::AGENTD_CAPABILITY_AUTOMATION_CALENDAR_V2;
 pub use codex_hepta_agent_protocol::AGENTD_CAPABILITY_AUTOMATION_EXTERNAL_EFFECT;
@@ -261,6 +276,26 @@ pub use config::HEPTA_AGENT_HOME_ENV;
 pub use config::HEPTA_AGENT_ID_ENV;
 pub use config::HEPTA_AGENT_RUN_ROOT_ENV;
 pub use config::HEPTA_COGNITIVE_RETRIEVAL_MODE_ENV;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::CPU_POLICY_INTERVAL_NS;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::CPU_POLICY_MAX_AGE_NS;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::CpuBudgetProposal;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::CpuDemandSample;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::CpuPolicy;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::CpuPolicyError;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::CpuPolicyKind;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::ObservedCpuDemand;
+#[cfg(target_os = "linux")]
+pub use cpu_policy_consumer::CpuPolicyConsumer;
+#[cfg(target_os = "linux")]
+pub use cpu_policy_consumer::CpuPolicySubmission;
 #[cfg(unix)]
 pub use dev_memory_owner::DevMemoryOwnerStartupV1;
 #[cfg(unix)]
@@ -274,7 +309,15 @@ pub use evidence_frontier::EvidenceRecoveryFrontierV1;
 pub use evidence_frontier::evidence_recovery_frontier_signing_bytes;
 pub use evidence_host::kernel_evidence_claims;
 #[cfg(target_os = "linux")]
+pub use final_use_issuer::AgentdFinalUseIssuerError;
+#[cfg(target_os = "linux")]
+pub use final_use_issuer::AgentdFinalUseIssuerPeer;
+#[cfg(target_os = "linux")]
+pub use final_use_issuer::AgentdUnixFinalUseGrantProvider;
+#[cfg(target_os = "linux")]
 pub use hos2_device::AgentdHos2Device;
+#[cfg(target_os = "linux")]
+pub use hos2_device::AgentdHos2Usage;
 pub use intelligence_ingress::AgentdIntelligenceInvocationProviderV1;
 pub use intelligence_ingress::AgentdIntelligenceInvocationV1;
 pub use intelligence_ingress::AgentdIntuitionProductInvocationV1;
@@ -340,6 +383,8 @@ pub use neuron_selected_artifact::NeuronCandidateModelArtifactErrorV1;
 pub use neuron_selected_artifact::NeuronCandidateModelArtifactV1;
 pub use neuron_selected_artifact::NeuronModelArtifactOwnerContextV1;
 pub use neuron_selected_artifact::NeuronSelectedModelDescriptorV1;
+#[cfg(unix)]
+pub use notes_channel::AgentdNotesChannel;
 pub use objective_input_replay::AgentdObjectiveReplayInputV1;
 pub use objective_input_replay::AgentdStoredObjectiveInputV1;
 pub use objective_input_replay::ObjectiveInputReplayErrorV1;

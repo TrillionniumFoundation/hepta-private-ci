@@ -13,6 +13,11 @@ pub(crate) fn sync_parent(path: &Path) -> io::Result<()> {
         .parent()
         .filter(|parent| !parent.as_os_str().is_empty())
         .unwrap_or_else(|| Path::new("."));
+    sync_directory(parent)
+}
+
+/// Flush the admitted directory through the same platform-native handle.
+pub(crate) fn sync_directory(path: &Path) -> io::Result<()> {
     let mut options = OpenOptions::new();
     options.read(true);
     #[cfg(windows)]
@@ -28,7 +33,7 @@ pub(crate) fn sync_parent(path: &Path) -> io::Result<()> {
             .write(true)
             .custom_flags(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT);
     }
-    let directory = options.open(parent)?;
+    let directory = options.open(path)?;
     let metadata = directory.metadata()?;
     if !metadata.is_dir() {
         return Err(io::Error::new(

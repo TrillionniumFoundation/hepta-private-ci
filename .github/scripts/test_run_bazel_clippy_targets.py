@@ -118,6 +118,36 @@ class ClippyTargetSelectionTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual([line for line in result.stdout.splitlines() if line], PREFIX)
 
+    def test_crlf_records_preserve_native_selection_and_exact_exclusion(self):
+        unix_only = "//codex-rs/hepta-agentd:hepta-agentd-cognitive-product-qualification-test-bin"
+        near_match = unix_only + "-other"
+        labels = LABELS + [unix_only, near_match]
+        result, _ = self.invoke("Windows", labels=[label + "\r" for label in labels])
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(
+            result.stdout.splitlines(),
+            PREFIX + [LABELS[0], LABELS[1], LABELS[3], near_match],
+        )
+
+    def test_crlf_records_preserve_cross_selection(self):
+        result, _ = self.invoke(
+            "Windows",
+            ("--windows-cross-compile",),
+            labels=[label + "\r" for label in LABELS],
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(
+            result.stdout.splitlines(), PREFIX + [LABELS[0], LABELS[2], LABELS[3]]
+        )
+
+    def test_unix_only_target_remains_in_native_nonwindows_selection(self):
+        unix_only = "//codex-rs/hepta-agentd:hepta-agentd-cognitive-product-qualification-test-bin"
+        for runner in ("Linux", "macOS"):
+            with self.subTest(runner=runner):
+                result, _ = self.invoke(runner, labels=[unix_only + "\r"])
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout.splitlines(), PREFIX + [unix_only])
+
 
 if __name__ == "__main__":
     unittest.main()

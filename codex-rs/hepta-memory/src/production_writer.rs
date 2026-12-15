@@ -66,6 +66,11 @@ pub(crate) use reauthorization::PreBoundaryRejected;
 mod hos2_owner;
 pub use hos2_owner::Hos2RetirementObservation;
 pub use hos2_owner::Hos2RetirementPermit;
+pub use hos2_owner::ProductionRetainedHos2Terminal;
+
+#[path = "production_notes_owner.rs"]
+mod notes_owner;
+pub use notes_owner::NotesRetirementPermit;
 
 #[path = "production_hos2_execution.rs"]
 mod hos2_execution;
@@ -152,6 +157,8 @@ pub enum ProductionWriterError {
     WriterBusy,
     #[error("final-use authority rejected dispatch: {0}")]
     FinalUse(#[from] FinalUseError),
+    #[error("consumer rejected dispatch before effect entry: {0}")]
+    ConsumerEntryRejected(String),
     #[error("production semantic mutation requires a retained live authority verifier")]
     LiveVerifierRequired,
 }
@@ -1080,6 +1087,13 @@ impl ProductionDurableWriter {
                             LocalReconcileOutcome::Committed,
                         )
                         .await?;
+                    } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                        self.settle_notes_terminal(
+                            &request,
+                            &receipt,
+                            LocalReconcileOutcome::Committed,
+                        )
+                        .await?;
                     } else {
                         self.reconcile_terminal_observation(
                             &request,
@@ -1092,6 +1106,13 @@ impl ProductionDurableWriter {
                 ProductionTerminalObservation::NotApplied { reason } => {
                     if request.topic == crate::HOS2_INSTALL_TOPIC_V1 {
                         self.settle_hos2_terminal(
+                            &request,
+                            &reason,
+                            LocalReconcileOutcome::Rejected,
+                        )
+                        .await?;
+                    } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                        self.settle_notes_terminal(
                             &request,
                             &reason,
                             LocalReconcileOutcome::Rejected,
@@ -1127,6 +1148,8 @@ impl ProductionDurableWriter {
                 ProductionTerminalObservation::Unavailable { .. } => {}
             }
         }
+        // A failed ACK retains the durable source terminal result for a later retry.
+        let _ = self.retry_notes_retirement(target).await;
         Ok(reconciled)
     }
 
@@ -1605,10 +1628,54 @@ impl ProductionDurableWriter {
                 return Err(ProductionWriterError::FinalUse(error));
             }
         };
-        let future = match final_use
-            .with_verified_use(token, expected, || target.dispatch(request.clone()))
+        // Keep the existing effect fence alive while the selected target future runs.
+        // This covers targets whose durable write begins only when polled.
+        let outcome = match final_use
+            .with_verified_use_async(token, expected, || {
+                // Admission runs synchronously after active-guard acquisition.
+                // Keep that same guard through the actual selected future.
+                let entered = target.enter(request.clone());
+                async move {
+                    match entered {
+                        Ok(future) => Ok(future.await),
+                        Err(reason) => Err(reason),
+                    }
+                }
+            })
+            .await
         {
-            Ok(future) => future,
+            Ok(Ok(outcome)) => outcome,
+            Ok(Err(reason)) => {
+                if request.topic == crate::HOS2_INSTALL_TOPIC_V1
+                    && inherited_from_generation.is_none()
+                {
+                    // The consumer contract proves it did not enter its device.
+                    // Retain the same original K/D and current internal proof;
+                    // refusal is not a fabricated native terminal observation.
+                    let proof = PreBoundaryRejected::at_rejected_entry(
+                        self.reauthorization_binding(&request),
+                        entered_claim,
+                        dispatch_claim_event_id,
+                        operation_claims::RejectionStage::Entry,
+                        signed.grant.nonce,
+                    );
+                    operation_claims::record_rejection(&self.store, proof, now_unix_ms()?).await?;
+                } else {
+                    self.settle_pre_dispatch_rejection(
+                        &receipt.occurrence_key,
+                        inherited_from_generation.is_some(),
+                        reason.clone(),
+                    )
+                    .await?;
+                    let _ = operation_claims::mark_settled(
+                        &self.store,
+                        &entered_claim,
+                        now_unix_ms().unwrap_or(/*default*/ 1),
+                    )
+                    .await;
+                }
+                return Err(ProductionWriterError::ConsumerEntryRejected(reason));
+            }
             Err(error) => {
                 if request.topic == crate::HOS2_INSTALL_TOPIC_V1
                     && inherited_from_generation.is_none()
@@ -1650,7 +1717,6 @@ impl ProductionDurableWriter {
                 return Err(ProductionWriterError::FinalUse(error));
             }
         };
-        let outcome = future.await;
         let observed_contradiction = matches!(
             &outcome,
             ProductionTargetOutcome::Hos2ProtocolConflict { .. }
@@ -1689,6 +1755,14 @@ impl ProductionDurableWriter {
             )
             .await;
         }
+        if let Ok(receipt) = &settled
+            && receipt.request.topic == crate::NOTES_REPLACE_TOPIC_V1
+            && receipt.state == LocalOutcomeState::Committed
+        {
+            let _ = self
+                .retire_notes_receipt(target, &receipt.request.occurrence_key)
+                .await;
+        }
         settled
     }
 
@@ -1720,6 +1794,9 @@ impl ProductionDurableWriter {
                 let local = if request.topic == crate::HOS2_INSTALL_TOPIC_V1 {
                     self.settle_hos2_terminal(&request, &receipt, LocalReconcileOutcome::Committed)
                         .await?
+                } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                    self.settle_notes_terminal(&request, &receipt, LocalReconcileOutcome::Committed)
+                        .await?
                 } else {
                     self.reconcile_terminal_observation(
                         &request,
@@ -1740,6 +1817,9 @@ impl ProductionDurableWriter {
             ProductionTargetOutcome::NotApplied { reason } => {
                 let local = if request.topic == crate::HOS2_INSTALL_TOPIC_V1 {
                     self.settle_hos2_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
+                        .await?
+                } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                    self.settle_notes_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
                         .await?
                 } else {
                     self.reconcile_terminal_observation(
@@ -1808,6 +1888,13 @@ impl ProductionDurableWriter {
                         LocalReconcileOutcome::Committed,
                     )
                     .await
+                } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                    self.settle_notes_terminal(
+                        &request,
+                        &target_receipt,
+                        LocalReconcileOutcome::Committed,
+                    )
+                    .await
                 } else {
                     self.apply(occurrence_key, target_receipt.clone()).await
                 };
@@ -1829,6 +1916,9 @@ impl ProductionDurableWriter {
             ProductionTargetOutcome::NotApplied { reason } => {
                 let local = if request.topic == crate::HOS2_INSTALL_TOPIC_V1 {
                     self.settle_hos2_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
+                        .await?
+                } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                    self.settle_notes_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
                         .await?
                 } else {
                     self.reject(occurrence_key, &reason).await?
@@ -2533,6 +2623,25 @@ pub trait ProductionOutboxTarget: Send + Sync {
 /// target cannot accidentally turn transport acknowledgement into terminality.
 pub trait FinalUseProductionOutboxTarget: ProductionOutboxTarget {
     fn destination_id(&self) -> &str;
+
+    /// Perform synchronous consumer admission before returning the effect future.
+    /// Err must mean no device or effect entry occurred. An error after entry
+    /// belongs in the returned outcome as indeterminate. The original writer
+    /// invokes this under its existing async FinalUse active-effect guard and
+    /// retains that guard until the returned future completes or is dropped.
+    /// The writer alone records any durable pre-entry proof for the original K/D.
+    fn enter<'a>(
+        &'a self,
+        request: ProductionDispatchRequest,
+    ) -> Result<ProductionDispatchFuture<'a>, String> {
+        Ok(self.dispatch(request))
+    }
+
+    /// Notes-only metadata retirement. A caller cannot construct this permit;
+    /// the original writer derives it from its existing durable terminal event.
+    fn retire_notes_receipt(&self, _permit: &NotesRetirementPermit) -> Result<(), String> {
+        Err("target does not provide Notes receipt retirement".to_string())
+    }
 
     fn observe_terminal<'a>(
         &'a self,

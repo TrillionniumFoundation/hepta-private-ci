@@ -14,21 +14,22 @@ use codex_hepta_types::CellRoleV1;
 use codex_hepta_types::CellUpdateModeV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
+use codex_hepta_types::IdentityError;
 use codex_hepta_types::StableId;
 use pretty_assertions::assert_eq;
 
 use crate::DefinitionPublicationDispositionV1;
 use crate::DurableCellDefinitionOwnerV1;
 
-fn id(value: &str) -> StableId {
-    StableId::new(value).expect("id")
+fn id(value: &str) -> Result<StableId, IdentityError> {
+    StableId::new(value)
 }
 
-fn definition(generation: u64) -> CellDefinitionV2 {
+fn definition(generation: u64) -> Result<CellDefinitionV2, IdentityError> {
     let digest = Digest32::of_bytes(&[generation as u8]);
-    CellDefinitionV2 {
-        cell_id: id("cell.definition.positive"),
-        generation: Generation::new(generation).expect("generation"),
+    Ok(CellDefinitionV2 {
+        cell_id: id("cell.definition.positive")?,
+        generation: Generation::new(generation)?,
         scope_digest: digest,
         lineage_digest: Digest32::of_bytes(b"lineage"),
         role: CellRoleV1::Representation,
@@ -40,7 +41,7 @@ fn definition(generation: u64) -> CellDefinitionV2 {
             input_port_digest: digest,
             output_port_digest: digest,
             termination_port_digest: digest,
-            owner_module: id("hepta.neuron"),
+            owner_module: id("hepta.neuron")?,
             persistence_class: CellPersistenceClassV1::Checkpointed,
             update_mode: CellUpdateModeV1::InferenceOnly,
             fallback_role: None,
@@ -52,16 +53,16 @@ fn definition(generation: u64) -> CellDefinitionV2 {
         parameter_bundle_digest: digest,
         state_schema_digest: digest,
         port_abi_digest: digest,
-        owner_module: id("hepta.neuron"),
+        owner_module: id("hepta.neuron")?,
         objective_digest: digest,
         fallback_role: None,
-        evidence_owner: id("hepta.observer"),
+        evidence_owner: id("hepta.observer")?,
         authority: AuthorityPosture::DENY_ALL,
-    }
+    })
 }
 
 #[test]
-fn normal_publication_replay_and_reopen_preserve_snapshot() {
+fn normal_publication_replay_and_reopen_preserve_snapshot() -> Result<(), IdentityError> {
     let directory = tempfile::Builder::new()
         .permissions(fs::Permissions::from_mode(/*mode*/ 0o700))
         .tempdir()
@@ -78,7 +79,7 @@ fn normal_publication_replay_and_reopen_preserve_snapshot() {
     let mut owner = DurableCellDefinitionOwnerV1::open(&path).expect("open registry");
     assert_eq!(owner.head_digest(), Digest32::ZERO);
 
-    let first_definition = definition(/*generation*/ 1);
+    let first_definition = definition(/*generation*/ 1)?;
     let first = owner
         .publish_if_head(first_definition.clone(), Digest32::ZERO)
         .expect("append first definition");
@@ -106,7 +107,7 @@ fn normal_publication_replay_and_reopen_preserve_snapshot() {
         first_bytes
     );
 
-    let second_definition = definition(/*generation*/ 2);
+    let second_definition = definition(/*generation*/ 2)?;
     let second = owner
         .publish_if_head(second_definition.clone(), first.head_digest)
         .expect("append successor");
@@ -125,7 +126,7 @@ fn normal_publication_replay_and_reopen_preserve_snapshot() {
     let mut reopened = DurableCellDefinitionOwnerV1::open(&path).expect("reopen registry");
     assert_eq!(reopened.snapshot(), confirmed);
     assert_eq!(
-        reopened.latest(&id("cell.definition.positive")),
+        reopened.latest(&id("cell.definition.positive")?),
         Some(&second_definition)
     );
     assert!(!reopened.recovery_required());
@@ -145,4 +146,5 @@ fn normal_publication_replay_and_reopen_preserve_snapshot() {
     );
     drop(reopened);
     directory.close().expect("remove owned temporary directory");
+    Ok(())
 }

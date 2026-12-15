@@ -892,8 +892,10 @@ mod tests {
                 builder.tempdir_in("/tmp")?
             }
         };
-        #[cfg(not(target_os = "linux"))]
+        #[cfg(target_os = "macos")]
         let temp = builder.tempdir_in("/tmp")?;
+        #[cfg(not(any(target_os = "linux", target_os = "macos")))]
+        let temp = builder.tempdir()?;
         let fake = Arc::new(FakeTransport::default());
         let (state, connections) = state(&temp, fake).await?;
         let socket = layout(&temp, &agent_id()?)?

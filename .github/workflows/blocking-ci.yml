@@ -117,6 +117,18 @@ jobs:
     uses: ./.github/workflows/repo-checks.yml
     secrets: inherit
 
+  granite-v3-export:
+    name: Granite V3 export source checks
+    needs: scope
+    if: needs.scope.outputs.full_repo == 'true'
+    uses: ./.github/workflows/hepta-granite-v3-export.yml
+
+  granite-v3-independent-review:
+    name: Granite V3 independent review source checks
+    needs: scope
+    if: needs.scope.outputs.full_repo == 'true'
+    uses: ./.github/workflows/hepta-granite-v3-independent-review.yml
+
   rust-ci:
     name: rust-ci
     needs: scope
@@ -275,6 +287,8 @@ jobs:
       - cargo-deny
       - codespell
       - repo-checks
+      - granite-v3-export
+      - granite-v3-independent-review
       - rust-ci
       - sdk
       - hepta-scoped
