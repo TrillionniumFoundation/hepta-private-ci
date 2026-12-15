@@ -1,5 +1,5 @@
 {
-  "status": "NATIVE_DIFFERENTIAL_PASS_CRATE_TEST_PENDING",
+  "status": "PASS_NATIVE_DIFFERENTIAL_AND_SEPARATE_CARGO_GATE",
   "scope": "standalone native control plus oracle differential; Cargo crate gate separate",
   "records": [
     {
@@ -72,5 +72,7 @@
   },
   "standalone_unit_test_compile": "FAILED: external pretty_assertions dev dependency requires Cargo; no unit tests executed by standalone attempt",
   "runtime_job_id": "1a27806046d-10ced-1c68b",
-  "execution_host_alias": "desktop"
+  "execution_host_alias": "desktop",
+  "cargo_gate_result_file": "RUST_GATE_RESULTS.json",
+  "cargo_gate_note": "Later full workspace gate passed 166/166; the earlier bare-rustc test compile failure remains in records."
 }
