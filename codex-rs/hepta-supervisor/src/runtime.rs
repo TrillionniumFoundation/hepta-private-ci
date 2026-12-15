@@ -91,6 +91,10 @@ pub(crate) struct MatrixCompanionSlot<P> {
     pub restart_after_exit: bool,
     pub restart_exhausted: bool,
     pub last_error: Option<String>,
+    /// ACK of this slot's empty Matrix projection, not the main budget or
+    /// current file identity. A recovered slot must obtain its own ACK.
+    #[cfg(unix)]
+    pub empty_restart_budget_ack: Option<ReleaseId>,
 }
 
 impl<P> MatrixCompanionSlot<P> {
@@ -106,6 +110,8 @@ impl<P> MatrixCompanionSlot<P> {
             restart_after_exit: false,
             restart_exhausted: false,
             last_error: None,
+            #[cfg(unix)]
+            empty_restart_budget_ack: None,
         }
     }
 }
