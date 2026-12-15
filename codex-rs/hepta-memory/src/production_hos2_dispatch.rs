@@ -3,7 +3,9 @@
 use super::*;
 
 impl ProductionDurableWriter {
-    pub(super) async fn dispatch_hos2_final_use_target<T: FinalUseProductionOutboxTarget + ?Sized>(
+    pub(super) async fn dispatch_hos2_final_use_target<
+        T: FinalUseProductionOutboxTarget + ?Sized,
+    >(
         &self,
         final_use: &FinalUseAuthority,
         target: &T,
@@ -26,7 +28,9 @@ impl ProductionDurableWriter {
         result
     }
 
-    async fn dispatch_hos2_final_use_target_with_owner<T: FinalUseProductionOutboxTarget + ?Sized>(
+    async fn dispatch_hos2_final_use_target_with_owner<
+        T: FinalUseProductionOutboxTarget + ?Sized,
+    >(
         &self,
         final_use: &FinalUseAuthority,
         target: &T,
@@ -290,12 +294,8 @@ impl ProductionDurableWriter {
             owner.contradiction_observed();
         }
         let settled = if inherited_from_generation.is_some() {
-            self.settle_inherited_dispatch_outcome(
-                request,
-                dispatch_claim_event_id,
-                outcome,
-            )
-            .await
+            self.settle_inherited_dispatch_outcome(request, dispatch_claim_event_id, outcome)
+                .await
         } else {
             self.settle_dispatch_outcome(
                 request,
@@ -334,5 +334,4 @@ impl ProductionDurableWriter {
         }
         settled
     }
-
 }

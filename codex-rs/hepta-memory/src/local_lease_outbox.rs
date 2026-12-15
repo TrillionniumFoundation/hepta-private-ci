@@ -2439,7 +2439,9 @@ impl LocalLeaseOutbox {
             occurrence_key.to_string(),
             LocalReconcileOutcome::StillIndeterminate,
             evidence.to_json().map_err(LocalLeaseOutboxError::Invalid)?,
-            Some(DestinationReconciliationEvidence::Hos2ProtocolConflict(evidence)),
+            Some(DestinationReconciliationEvidence::Hos2ProtocolConflict(
+                evidence,
+            )),
         )
         .await
     }
@@ -2466,15 +2468,17 @@ impl LocalLeaseOutbox {
             ("rolled_back", LocalOutcomeState::RolledBack)
         } else {
             match outcome {
-            LocalReconcileOutcome::Committed => {
-                ("reconcile_committed", LocalOutcomeState::Committed)
+                LocalReconcileOutcome::Committed => {
+                    ("reconcile_committed", LocalOutcomeState::Committed)
+                }
+                LocalReconcileOutcome::Rejected => {
+                    ("reconcile_rejected", LocalOutcomeState::Rejected)
+                }
+                LocalReconcileOutcome::StillIndeterminate => (
+                    "reconcile_still_indeterminate",
+                    LocalOutcomeState::Indeterminate,
+                ),
             }
-            LocalReconcileOutcome::Rejected => ("reconcile_rejected", LocalOutcomeState::Rejected),
-            LocalReconcileOutcome::StillIndeterminate => (
-                "reconcile_still_indeterminate",
-                LocalOutcomeState::Indeterminate,
-            ),
-        }
         };
         let payload_sha256 = Sha256Digest::for_bytes(payload.as_bytes());
 

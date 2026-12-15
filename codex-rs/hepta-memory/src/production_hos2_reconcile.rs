@@ -64,26 +64,19 @@ impl ProductionDurableWriter {
             match target.observe_terminal(&request).await {
                 ProductionTerminalObservation::Hos2ProtocolConflict { evidence } => {
                     owner.contradiction_observed();
-                    self.settle_hos2_protocol_conflict(request, &evidence).await?;
+                    self.settle_hos2_protocol_conflict(request, &evidence)
+                        .await?;
                     owner.contradiction_recorded();
                     reconciled += 1;
                 }
                 ProductionTerminalObservation::Applied { receipt } => {
-                    self.settle_hos2_terminal(
-                        &request,
-                        &receipt,
-                        LocalReconcileOutcome::Committed,
-                    )
-                    .await?;
+                    self.settle_hos2_terminal(&request, &receipt, LocalReconcileOutcome::Committed)
+                        .await?;
                     reconciled += 1;
                 }
                 ProductionTerminalObservation::NotApplied { reason } => {
-                    self.settle_hos2_terminal(
-                        &request,
-                        &reason,
-                        LocalReconcileOutcome::Rejected,
-                    )
-                    .await?;
+                    self.settle_hos2_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
+                        .await?;
                     reconciled += 1;
                 }
                 ProductionTerminalObservation::Quarantined { .. }

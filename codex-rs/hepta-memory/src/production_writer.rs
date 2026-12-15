@@ -1033,7 +1033,9 @@ impl ProductionDurableWriter {
         T: FinalUseProductionOutboxTarget + ?Sized,
     {
         if target.destination_id() == crate::HOS2_DESTINATION_V1 {
-            return self.reconcile_hos2_target_batch(target, limit, cursor).await;
+            return self
+                .reconcile_hos2_target_batch(target, limit, cursor)
+                .await;
         }
         self.verify_authority().await?;
         if !(1..=256).contains(&limit) {
@@ -1057,7 +1059,8 @@ impl ProductionDurableWriter {
                 .await?;
             match target.observe_terminal(&request).await {
                 ProductionTerminalObservation::Hos2ProtocolConflict { evidence } => {
-                    self.settle_hos2_protocol_conflict(request, &evidence).await?;
+                    self.settle_hos2_protocol_conflict(request, &evidence)
+                        .await?;
                     reconciled += 1;
                 }
                 ProductionTerminalObservation::Applied { receipt } => {
@@ -1667,8 +1670,12 @@ impl ProductionDurableWriter {
                 receipt: target_receipt,
             } => {
                 let applied = if request.topic == crate::HOS2_INSTALL_TOPIC_V1 {
-                    self.settle_hos2_terminal(&request, &target_receipt, LocalReconcileOutcome::Committed)
-                        .await
+                    self.settle_hos2_terminal(
+                        &request,
+                        &target_receipt,
+                        LocalReconcileOutcome::Committed,
+                    )
+                    .await
                 } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
                     self.settle_notes_terminal(
                         &request,
@@ -2370,12 +2377,24 @@ pub type ProductionDispatchFuture<'a> =
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum ProductionTerminalObservation {
-    Hos2ProtocolConflict { evidence: Box<crate::Hos2ProtocolConflict> },
-    Applied { receipt: String },
-    NotApplied { reason: String },
-    Quarantined { reason: String },
-    Indeterminate { reason: String },
-    Unavailable { reason: String },
+    Hos2ProtocolConflict {
+        evidence: Box<crate::Hos2ProtocolConflict>,
+    },
+    Applied {
+        receipt: String,
+    },
+    NotApplied {
+        reason: String,
+    },
+    Quarantined {
+        reason: String,
+    },
+    Indeterminate {
+        reason: String,
+    },
+    Unavailable {
+        reason: String,
+    },
 }
 
 pub type ProductionTerminalObservationFuture<'a> =

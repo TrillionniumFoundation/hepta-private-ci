@@ -228,8 +228,14 @@ const REQUIRED_SCHEMA_OBJECTS: &[(&str, &str)] = &[
         "index",
     ),
     ("cognitive_operation_pre_boundary_rejections", "table"),
-    ("cognitive_operation_pre_boundary_rejections_no_update", "trigger"),
-    ("cognitive_operation_pre_boundary_rejections_no_delete", "trigger"),
+    (
+        "cognitive_operation_pre_boundary_rejections_no_update",
+        "trigger",
+    ),
+    (
+        "cognitive_operation_pre_boundary_rejections_no_delete",
+        "trigger",
+    ),
     ("cognitive_local_outbox_hos2_delivery", "index"),
 ];
 const REQUIRED_SCHEMA_ORACLE_SHA256: &str =
