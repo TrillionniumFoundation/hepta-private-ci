@@ -11,7 +11,7 @@ use pretty_assertions::assert_eq;
 #[test]
 fn concurrent_first_sessions_initialize_one_shared_array_buffer_pool() {
     initialize_v8(V8JitMode::Enabled).expect("initialize process V8");
-    let barrier = Arc::new(Barrier::new(8));
+    let barrier = Arc::new(Barrier::new(/*n*/ 8));
     std::thread::scope(|threads| {
         let workers = (0..8)
             .map(|index| {
