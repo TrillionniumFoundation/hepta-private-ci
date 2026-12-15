@@ -647,6 +647,19 @@ ignored = [
 # across local dev builds.
 debug = "limited"
 
+# Matrix store reopening performs the full passphrase KDF for four stores.
+# Optimize its generic consumer and SHA-256 implementation while retaining
+# debug checks. The test and ci-test profiles inherit these dev overrides.
+[profile.dev.package."matrix-sdk-store-encryption@0.19.1"]
+opt-level = 3
+debug-assertions = true
+overflow-checks = true
+
+[profile.dev.package."sha2@0.11.0"]
+opt-level = 3
+debug-assertions = true
+overflow-checks = true
+
 [profile.dev-small]
 inherits = "dev"
 opt-level = 0
@@ -712,8 +725,9 @@ imbl = { path = "third_party/imbl-6.1.0" }
 # API stable while replacing the unmaintained implementation with anymap3.
 anymap2 = { path = "third_party/anymap2-compat" }
 # Align Matrix's rusqlite and SQLx on libsqlite3-sys 0.39.1 with manifest
-# compatibility patches. Matrix source bytes are unchanged. The SQLx vendor
-# also carries formatting and import-order changes; its Rust syntax and
+# compatibility patches. The Matrix vendor also isolates cipher key derivation
+# from the async executor. The SQLx vendor carries formatting and import-order
+# changes; its Rust syntax and
 # comments were compared separately with the published 0.9.0 crate.
 matrix-sdk-sqlite = { path = "third_party/matrix-sdk-sqlite-0.19.1" }
 sqlx-sqlite = { path = "third_party/sqlx-sqlite-0.9.0" }
