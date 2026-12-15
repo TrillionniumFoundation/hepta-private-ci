@@ -12,6 +12,8 @@ export async function robrixSourceIdentity(root){
    const child=join(path,entry.name);if(entry.isDirectory())await walk(child);else await add(child);
   }
  }
+ // Shared modules are compiled through core/src/lib.rs path attributes.
+ for(const name of ['chat.rs','chat_transport.rs'])await add(join(root,'../hepta-ui-shared',name));
  for(const name of ['Cargo.toml','Cargo.lock'])await add(join(root,'rust',name));
  for(const name of ['core','robrix-ui']){await add(join(root,'rust',name,'Cargo.toml'));await walk(join(root,'rust',name,'src'));}
  await walk(join(root,'rust/robrix-ui/patches'));

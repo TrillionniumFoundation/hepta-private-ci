@@ -78,6 +78,17 @@ export async function preparePlatform(workspace,makepadRoot,revision){
  await writeFile(join(draw,'Cargo.toml'),drawManifest);
  await mkdir(app,{recursive:true});
  for(const name of ['core','web','robrix-ui']) {await rm(join(app,name),{recursive:true,force:true});await cp(join(workspace,name),join(app,name),{recursive:true});}
+ // The retained core imports these sibling modules by their repository-relative
+ // paths. Preserve that geometry inside our owned target directory; replacing
+ // these two generated files never changes the canonical shared source.
+ const sharedSource=join(workspace,'../../hepta-ui-shared');
+ const sharedOverlay=join(app,'../../hepta-ui-shared');
+ await mkdir(sharedOverlay,{recursive:true});
+ for(const name of ['chat.rs','chat_transport.rs']){
+  const bytes=await readFile(join(sharedSource,name));
+  await writeFile(join(sharedOverlay,name),bytes);
+  if(sha(await readFile(join(sharedOverlay,name)))!==sha(bytes))throw new Error('Shared UI source copy changed: '+name);
+ }
  await cp(join(workspace,'Cargo.lock'),join(app,'Cargo.lock'));
  const sourceManifest=await readFile(join(workspace,'Cargo.toml'),'utf8');
  await writeFile(join(app,'Cargo.toml'),sourceManifest+'\n[patch."https://github.com/kevinaboos/makepad"]\nmakepad-platform = { path = "../makepad-platform" }\nmakepad-draw = { path = "../makepad-draw" }\n');
