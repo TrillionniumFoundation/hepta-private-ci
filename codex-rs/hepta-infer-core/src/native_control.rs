@@ -3,6 +3,7 @@
 //! Unknown execution retains that slot; unknown token usage remains `None`.
 
 use std::collections::BTreeMap;
+use std::sync::Arc;
 
 use serde::Deserialize;
 use serde::Serialize;
@@ -11,6 +12,12 @@ use super::DurableInferenceControl;
 use super::Error;
 use super::validate_digest;
 use super::validate_identity;
+
+#[path = "native_prepared_input_v2.rs"]
+mod prepared_input_v2;
+pub use prepared_input_v2::NativeIntelligenceInputBindingV2;
+pub use prepared_input_v2::NativePreparedInputV2;
+pub use prepared_input_v2::NativeRunSnapshotV2;
 
 pub(super) const JOURNAL_PREFIX: &str = "native-v1|";
 
@@ -166,11 +173,13 @@ pub struct NativeDispatch {
 /// In-memory proof that this live process has durably prepared one dispatch but
 /// has not crossed the external App Server effect boundary.
 ///
-/// The token is deliberately non-cloneable and non-serializable. Recovery can
-/// never recreate it, so a recovered Dispatching record remains reconcile-only.
+/// The token is deliberately non-cloneable and non-serializable. It belongs to
+/// the exact live journal instance that prepared the dispatch. Reopening a
+/// journal cannot reuse an old token, so recovery remains reconcile-only.
 pub struct NativePreEffectAbortToken {
     request_id: String,
     dispatch_revision: u64,
+    journal_instance: Arc<()>,
 }
 
 impl std::fmt::Debug for NativePreEffectAbortToken {
@@ -217,7 +226,9 @@ pub struct NativeRunRecord {
 
 #[derive(Clone, Debug, Default)]
 pub(super) struct NativeJournal {
+    instance: Arc<()>,
     maximum_in_flight: Option<usize>,
+    active_reservations: usize,
     pub(super) records: BTreeMap<String, NativeRunRecord>,
 }
 
@@ -255,6 +266,21 @@ enum Event {
         request_id: String,
         output: NativeRunOutput,
     },
+}
+
+impl Event {
+    fn request_id(&self) -> &str {
+        match self {
+            Self::Reserve { request, .. } => &request.request_id,
+            Self::Dispatch { request_id, .. }
+            | Self::Started { request_id, .. }
+            | Self::RejectBeforeStart { request_id, .. }
+            | Self::Cancel { request_id }
+            | Self::Stop { request_id, .. }
+            | Self::AbortBeforeEffect { request_id, .. }
+            | Self::Observe { request_id, .. } => request_id,
+        }
+    }
 }
 
 impl DurableInferenceControl {
@@ -336,18 +362,25 @@ impl DurableInferenceControl {
             NativePreEffectAbortToken {
                 request_id: request_id.to_string(),
                 dispatch_revision: record.revision,
+                journal_instance: Arc::clone(&self.native.instance),
             },
         ))
     }
 
-    /// Release a prepared dispatch only while the same live process still owns
-    /// the exact one-shot pre-effect proof. If the process died, this proof is
-    /// gone and recovery must reconcile instead of declaring the effect unsent.
+    /// Release a prepared dispatch only while the same live journal instance
+    /// owns the exact one-shot pre-effect proof. A different owner or reopened
+    /// journal must reconcile instead of declaring the effect unsent.
     pub fn abort_native_before_effect(
         &mut self,
         token: NativePreEffectAbortToken,
         reason: String,
     ) -> Result<NativeRunRecord, Error> {
+        if self.poisoned {
+            return Err(Error::WriterUnavailable);
+        }
+        if !Arc::ptr_eq(&self.native.instance, &token.journal_instance) {
+            return Err(Error::AssignmentMismatch);
+        }
         let record = self
             .native
             .records
@@ -493,12 +526,28 @@ impl DurableInferenceControl {
     }
 
     fn commit_native(&mut self, request_id: &str, event: Event) -> Result<NativeRunRecord, Error> {
-        let mut next = self.native.clone();
+        if self.poisoned {
+            return Err(Error::WriterUnavailable);
+        }
+        if event.request_id() != request_id {
+            return Err(Error::AssignmentMismatch);
+        }
+        // Stage only the affected record. The admission count still covers
+        // every record owned by this journal, including uncertain executions.
+        let mut next = NativeJournal {
+            instance: Arc::clone(&self.native.instance),
+            maximum_in_flight: self.native.maximum_in_flight,
+            active_reservations: self.native.active_reservations,
+            records: BTreeMap::new(),
+        };
+        if let Some(previous) = self.native.records.get(request_id) {
+            next.records
+                .insert(request_id.to_string(), previous.clone());
+        }
         next.apply(event.clone())?;
         let updated = next
             .records
-            .get(request_id)
-            .cloned()
+            .remove(request_id)
             .ok_or(Error::RequestNotFound)?;
         // Retries may repeat the provider's raw boundary status even after
         // the owner has normalized it. Do not grow the journal for that no-op.
@@ -513,7 +562,11 @@ impl DurableInferenceControl {
         let json =
             serde_json::to_string(&event).map_err(|_| Error::CorruptJournal("native encode"))?;
         self.append(&format!("{JOURNAL_PREFIX}{json}\n"))?;
-        self.native = next;
+        self.native.maximum_in_flight = next.maximum_in_flight;
+        self.native.active_reservations = next.active_reservations;
+        self.native
+            .records
+            .insert(request_id.to_string(), updated.clone());
         Ok(updated)
     }
 }
@@ -550,15 +603,13 @@ impl NativeJournal {
             {
                 return Err(Error::Conflict);
             }
-            if self
-                .records
-                .values()
-                .filter(|record| record.state != NativeReservationState::Released)
-                .count()
-                >= maximum_in_flight
-            {
+            if self.active_reservations >= maximum_in_flight {
                 return Err(Error::CapacityExceeded);
             }
+            let active_reservations = self
+                .active_reservations
+                .checked_add(/*rhs*/ 1)
+                .ok_or(Error::ArithmeticOverflow)?;
             self.maximum_in_flight = Some(maximum_in_flight);
             self.records.insert(
                 request.request_id.clone(),
@@ -574,6 +625,7 @@ impl NativeJournal {
                     observation: None,
                 },
             );
+            self.active_reservations = active_reservations;
             return Ok(());
         }
         let id = match &event {
@@ -587,6 +639,7 @@ impl NativeJournal {
             | Event::Observe { request_id, .. } => request_id,
         };
         let record = self.records.get_mut(id).ok_or(Error::RequestNotFound)?;
+        let was_active = record.state != NativeReservationState::Released;
         match event {
             Event::Reserve { .. } => return Err(Error::InvalidTransition),
             Event::Dispatch { dispatch, .. } => {
@@ -767,6 +820,20 @@ impl NativeJournal {
             .revision
             .checked_add(1)
             .ok_or(Error::ArithmeticOverflow)?;
+        let is_active = record.state != NativeReservationState::Released;
+        self.active_reservations = match (was_active, is_active) {
+            (true, false) => self
+                .active_reservations
+                .checked_sub(/*rhs*/ 1)
+                .ok_or(Error::ArithmeticOverflow)?,
+            // A later observation can restore uncertainty after a local stop.
+            // Retain that truth even when it exceeds the admission limit.
+            (false, true) => self
+                .active_reservations
+                .checked_add(/*rhs*/ 1)
+                .ok_or(Error::ArithmeticOverflow)?,
+            _ => self.active_reservations,
+        };
         Ok(())
     }
 }
