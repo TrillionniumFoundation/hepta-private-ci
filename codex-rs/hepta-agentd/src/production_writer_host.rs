@@ -45,6 +45,9 @@ use crate::grant_provider_worker::GrantProviderWorker;
 mod protected_host;
 pub use protected_host::AgentdProtectedCheckpointInputs;
 
+#[path = "production_writer_reconcile.rs"]
+mod reconcile;
+
 /// Externally owned grant source. Agentd asks for a grant bound to the exact
 /// FinalUseBinding; it never receives or constructs the issuer signing key.
 /// Implementations must bound their synchronous work. The original host runs
@@ -600,34 +603,6 @@ impl AgentdProductionWriterHost {
         Ok(dispatcher
             .dispatch(self.writer.as_ref(), &signed, &binding, receipt)
             .await?)
-    }
-
-    /// Bounded observer-only reconciliation. This never invokes target
-    /// dispatch, so an acknowledgement-loss/restart cannot become a resend.
-    pub async fn reconcile(&self, limit: usize) -> Result<usize, AgentdError> {
-        if !(1..=256).contains(&limit) {
-            return Err(AgentdError::Protocol(
-                "production operation reconcile limit must be 1..=256".to_string(),
-            ));
-        }
-        if self.dispatchers.is_empty() {
-            return Err(AgentdError::Protocol(
-                "production final-use outbox dispatcher is not explicitly attached".to_string(),
-            ));
-        }
-        let mut total = 0_usize;
-        if let Some((_current_destination, previous)) = &self.previous_notes {
-            total += previous.reconcile(self.writer.as_ref(), limit).await?;
-        }
-        for dispatcher in self.dispatchers.values() {
-            if total >= limit {
-                break;
-            }
-            total += dispatcher
-                .reconcile(self.writer.as_ref(), limit - total)
-                .await?;
-        }
-        Ok(total)
     }
 
     /// Retry only an internally proved pre-boundary rejection, with a fresh

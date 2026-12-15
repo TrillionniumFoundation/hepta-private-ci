@@ -112,6 +112,8 @@ mod notes_bootstrap;
 mod notes_channel;
 #[cfg(target_os = "linux")]
 mod notes_document_observer;
+#[cfg(target_os = "linux")]
+mod notes_recovery_process;
 #[cfg(feature = "frozen-credit-preview")]
 mod objective_frozen_credit;
 mod objective_input_replay;
@@ -486,6 +488,8 @@ pub use notes_channel::AgentdNotesChannel;
 pub use notes_channel::AgentdNotesRecoveryChannel;
 #[cfg(target_os = "linux")]
 pub use notes_document_observer::AgentdNotesDocumentObserver;
+#[cfg(target_os = "linux")]
+pub use notes_recovery_process::AgentdNotesPreviousRecoveryLaunch;
 pub use objective_input_replay::AgentdObjectiveReplayInputV1;
 pub use objective_input_replay::AgentdStoredObjectiveInputV1;
 pub use objective_input_replay::ObjectiveInputReplayErrorV1;
