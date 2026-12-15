@@ -10,6 +10,7 @@ import torch
 
 from frontier import (ETA, LABEL_FEE, LOG_FEE, PRICE, label_terms, quantized_loss)
 from ledger import reprice
+from information import price
 from consistency import neighbors, repair
 
 
@@ -66,6 +67,19 @@ class LawTests(unittest.TestCase):
         bad = dict(log,risk_capital={**log["risk_capital"],"blocks":2})
         with self.assertRaises(ValueError):
             reprice([log,bad],plan,"risk",F(1,2))
+
+    def test_blind_counterfactual_matched_cost(self):
+        # Two equally likely prefixes. Refinement helps in just the second.
+        values = np.array([[[[1.,4.]],[[4.,1.]]]])
+        initial = np.zeros((1,2),dtype=bool)
+        event = np.array([[False,True]])
+        correct = price(values,initial,event)
+        wrong = price(values,initial,~event)
+        self.assertAlmostEqual(correct["matched_moment_reduction"],1.5)
+        self.assertAlmostEqual(wrong["matched_moment_reduction"],-1.5)
+        self.assertAlmostEqual(correct["observed_and_blind_mean_credits"],130.)
+        self.assertEqual(correct["blind_matched_ce"],wrong["blind_matched_ce"])
+        self.assertGreater(correct["observed_ce"],wrong["observed_ce"])
 
     def test_empirical_partition_optimizer(self):
         # Exhaustive comparison with arbitrary non-empty finite bins.
@@ -186,6 +200,22 @@ class ReceiptTests(unittest.TestCase):
         self.assertAlmostEqual(results["held_speakers"]["actor_ce"],
                                read("tree")["at_tariff"]["policy_action_marginal_ce"],places=12)
 
+
+    def test_prefix_information_upper_bounds(self):
+        d = read("information")
+        self.assertEqual(d["model_sha256"],read("main")["final_sha256"])
+        for split in ("train","fresh_recordings","held_speakers"):
+            panel = d[split]
+            self.assertGreaterEqual(panel["full_oracle_bound_ce"]+1e-12,
+                                    panel["prefix_oracle_bound_ce"])
+            self.assertGreaterEqual(panel["prefix_oracle_bound_ce"]+1e-12,
+                                    panel["public_oracle_ce"])
+            self.assertGreaterEqual(panel["prefix_oracle_bound_ce"]+1e-12,
+                                    panel["observed_ce"])
+            self.assertGreaterEqual(panel["public_oracle_ce"]+1e-12,
+                                    panel["initial_ce"])
+            self.assertAlmostEqual(panel["matched_moment_reduction"],
+                                   -panel["within_input_covariance"],places=12)
 
     def test_consistency_receipts_and_raw_comparators(self):
         d=read("consistency")

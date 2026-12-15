@@ -98,3 +98,26 @@ python3 -B -m unittest discover -v
 测试使用本目录的留存结果以及独立的数学例子，不会自动下载数据或重新训练。重跑可把新 JSON 与留存结果逐项比较。跨版本的算术末位及媒体压缩字节可能改变散列，程序内部的同一次执行仍要求合格的前向和媒体身份。
 
 手写图来自 scikit-learn 的 [load_digits](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html) 随包数组，使用 UCI 的光学手写数字数据。语音来自 Jakobovski 与贡献者的 [Free Spoken Digit Dataset 固定版本](https://github.com/Jakobovski/free-spoken-digit-dataset/tree/26eb9aaf76e81b692f806f9140c2d2777410d7a1)，按其第 0 至 4 号测试、其余训练的规则划分。原项目注明 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。脚本对原录音进行重采样、截长或补齐、峰值归一和掩码。可选本地示例含由其复原的音频，本仓未另行分发原录音。
+
+## 同一输入下首次事件的价值
+
+分组策略在两个面板只使用两条计划。为隔离“何时多做”和“总共多做多少”的差异，[分叉实验](information.py)固定这是可选集合。在同一公开输入 $x$ 下，交叉首次 shared 的 $P$ 份创新和后续 $F$ 份独立创新，各后续都供两种计划使用。文字仍精确积分。计算的是原始输出律，另行增加的投影修复不进入本节。
+
+令 $Z_{xijc}$ 是该格的指数损失，$c$ 取 0 表示停，取 1 表示追加 text 和 audio 再停。令 $d_{xi}=F^{-1}\sum_j(Z_{xij1}-Z_{xij0})$。在训练集上按初始 context 分组，初态政策读组内平均差 $b_g$。首次事件政策再读 $u_{xi}=H_{xi}-p_x$，其中 $H$ 是原核 32 个二值事件，$p$ 是共同前向中的全局命中概率诊断。两者均可在动作选择前观测。仅以同一输入内的变化训练斜率
+
+$$\theta_g=\arg\min_\theta\sum_{x\in g,i}
+ [(d_{xi}-\bar d_x)-\theta^\top(u_{xi}-\bar u_x)]^2+\|\theta\|^2.$$
+
+若 $b_g+\theta_g^\top u_{xi}<0$ 则继续。输入内均值只在训练斜率时使用，部署无需模拟其他创新或读标签。对照政策在相同 $x$ 下以实际继续比例 $\bar a_x$ 随机选择，同该次事件独立。该对照需要整个评测组的选择比例，仅作归因。每个输入下两种政策的平均费用完全相同，盲选相对观察事件多出的经验指数损失恰为
+
+$$\widehat E[ (\bar a_x-a_{xi})d_{xi} ]
+=-\widehat E_x[\operatorname{Cov}_i(a_{xi},d_{xi})].$$
+
+因此观察事件的正效用差无法由平均多花预算解释。还比较三种诊断上界。先对所有 $i,j$ 求均值再逐输入取最优，得到 public 全知基准。先只对 $j$ 求均值再逐 $x,i$ 取最优，得到前缀上界。直接在每格取最优，得到全知上界。逐次把最小值移到均值内侧只会降低损失。上界已利用目标，只对这两条计划和给定样本成立。训练每例用 8×4，评测每例用 12×8。它们是交叉的重复观测，不能按相互独立的样本数构造置信区间。
+
+使用前述复现命令中设置好 checkpoint 的位置参数，运行下列命令生成新结果。
+
+
+~~~sh
+python3 -B information.py "$@" > "$D/information.json"
+~~~
