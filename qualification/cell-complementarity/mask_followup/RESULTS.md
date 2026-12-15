@@ -1,10 +1,13 @@
 # Frozen confirmation: event prior qualifies, masking alone does not
 
-**Storage interruption: 21 original condition archives were lost before upload
-when the executor restarted and cleared its temporary disk. The original raw
-confirmation evidence is incomplete. A separately labeled deterministic replay
-is being compared against the retained original hashes; it is not a new independent
-confirmation, and evidence recovery is not claimed until those comparisons pass.**
+**Storage interruption and recovery: 21 original condition archives were lost
+before upload when the executor restarted and cleared its temporary disk.
+A separately labeled replay now matches all 720 deterministic scientific files
+and 18,912 arrays against the retained original hashes. All recorded scientific
+scores and qualification decisions match; an independent second check agrees.
+The 21 original timing-bearing containers remain lost. Replay timings are new,
+and the replay is not a new independent confirmation.** See `RECOVERY.md` for the
+hash chain, both replay storage failures, and verified archive reconstruction.
 The recorded original results show that the supplied event-canonical representation
 passes this preregistered finite synthetic panel, while masking missing-feedback
 actions alone fails length transfer. The original report blob is retained by SHA
