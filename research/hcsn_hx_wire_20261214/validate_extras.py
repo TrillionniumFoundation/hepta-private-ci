@@ -60,6 +60,13 @@ def main():
     assert cr["strong_receiver"][-1]["x_hi"]/cr["denominator"]<-.01
     for record in read("metric_gate.json").values():
         assert all(r["same_end"]==record["n"] for r in record["cases"] if r["sd"]==.1)
+    memory = read("address.json")
+    assert memory["bounds"]["drive_error"]<.12
+    for j in (0,1):
+        rows = [batch["rates"][j] for batch in memory["runs"]]
+        assert sum(r["correct"] for r in rows)==49152
+        assert sum(r["updated_correct"] for r in rows)==6144
+        assert sum(r["retained_correct"] for r in rows)==43008
     idx = read("indexed.json")
     assert len(idx)==5 and all(max(r["checks"].values())<1e-7 for r in idx)
     assert len(read("wedge_train.json"))==30

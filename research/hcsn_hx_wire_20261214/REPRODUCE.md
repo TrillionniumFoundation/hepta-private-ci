@@ -66,6 +66,7 @@ python3 active_edit.py
 python3 active_time.py
 python3 direct_readout.py
 python3 lossless.py
+python3 address.py
 ```
 
 前两条共生成 100 组记录。聚合程序在存在 results 子目录时要求全部记录齐备。主实验的模型种子和选模规则见[对照方案](PROTOCOL.md)。独立训练的直接解、长期分析、核读出及多层实验均为补充探索。若不同线性代数库导致极小舍入差，重训后可单独比较 logits、类别及下穿轨迹。归档散列用于核对原始工件。不会要求新机器的运行时间或重新打包的 NPZ 文件逐字节相同。
