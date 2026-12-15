@@ -149,4 +149,3 @@ class Decoder:
             else:
                 f = inc(f,m)
         return [self.finish(m,media[m]) for m in MODES], x, f
-

@@ -1,6 +1,6 @@
 # 从输入编码到可中断的四路输出
 
-[在线入口](portable.py) · [权重](../joint/checkpoint.json) · [解码与定价数据](bundle.json) · [动态规划](plan.py) · [HIA 执行](online.py) · [联合训练](TRAINING.md) · [策略压缩](COMPACT.md)
+[360 字节原生执行](NATIVE.md) · [在线入口](portable.py) · [权重](../joint/checkpoint.json) · [解码与定价数据](bundle.json) · [动态规划](plan.py) · [HIA 执行](online.py) · [联合训练](TRAINING.md) · [策略压缩](COMPACT.md)
 
 **每次决策都可能改变交付物。** 同一条输入先经过训练好的 Hepta 证据编码器，四个输出头各写一份草稿。之后最多用四个时隙，每次选择一条输出升级一级或直接提交。升级成功才写入新内容，超时保留原稿。四路的进度可以不同。对 4,096 条新模拟请求，原生 HIA 做了 16,384 次选择，5,445 次升级超时。最终四路全部能回读成同一语义码，其中 4,034 条对应真实目标。
 
