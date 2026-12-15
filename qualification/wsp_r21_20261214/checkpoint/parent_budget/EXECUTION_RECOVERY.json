@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.wsp.parent-budget-offline-recovery.v1",
+  "state": "EXECUTION_UNKNOWN_NO_ACTUAL_RESULT",
+  "stable_idempotency_key": "wsp-r21-parent-budget-9a6f4cbbf374",
+  "original_exact_tool_request_sha256": "d2f379ba36650f40b21fd52f530df4a4838367760d99d926c6d191d064dc8225",
+  "original_request_preserved_in_session_store": true,
+  "request_repacked": false,
+  "formal_same_identity_process_start_calls": 3,
+  "responses": "All three returned MCP request timed out; no budget job_id or request_digest received",
+  "controller_local_identity_lookup": "One process_list_page also timed out without exposing identities",
+  "launch_confirmed": false,
+  "completion_confirmed": false,
+  "new_actual_checkpoint_results_available": false,
+  "only_frozen_public_sources_recovered": true,
+  "all_five_source_sha256_match_pre_offline_manifest": true,
+  "lock_sha256": "9a6f4cbbf374577e73db9dd58465d17bd93ba9b7f2d6deac5c705b2ad5cf29e1",
+  "mathematical_unit_tests_observed_before_offline": 5,
+  "original_test_stdout_not_recovered_from_store": true,
+  "test_success_is_not_actual_checkpoint_validation": true,
+  "private_host_paths_packed_request_weights_activations_excluded": true,
+  "primary_workspace_status": "offline",
+  "future_recovery": "Reconcile only the preserved exact original request with the same idempotency key. A timeout does not establish unlaunched or completed. Do not reconstruct/repack argv, create a new identity, or claim checkpoint results until authoritative evidence is available.",
+  "other_local_documents_not_byte_recovered": [
+    "MATHEMATICS.md",
+    "README_ZH.md",
+    "test_math.txt",
+    "execution_status.json"
+  ],
+  "production_writes": 0,
+  "source_checkpoint_mutation": 0,
+  "broker_calls": 0
+}
