@@ -108,6 +108,12 @@ initial_full相对decoder_only在三个base seed的IID共同正确均改善；�
 
 独立数据/参数重放核对112个原成员、90个候选checkpoint、7,168个重新生成请求、141,312个根状态及565,248次输出因素argmin，F64 argmin差异为0；未重新训练整条AdamW轨迹。原18组权重、训练/选择/持出数组、账本、原manifest及独立21.85MB重放都在第二十四批。[实际结果](neural/results/generator_repair/) · [独立精简汇总](neural/results/generator_repair/analysis/generator_repair_compact_v1.json)
 
+### 2.8 下一干预：真实 AdamW 候选步的主任务保护（源码已冻结，训练未执行）
+
+新三臂保持原初始生成图和20 epochs，比较native、factor和factor_projected；每臂都计算原生/混合的两个AdamW影子候选，momentum、clip、eps及decoupled decay均已进入实际参数步。半空间投影只给出原位置主任务梯度下的局部一阶不增证据，实际有限步loss、共同语义和OOD仍必须测量。两项精确有理数反例已保留：当前辅助梯度为0仍可有历史momentum干扰；负的一阶额外步仍可使有限native loss升高。[冻结协议](neural/step_projection/PROTOCOL.md) · [反例证书](neural/step_projection/OPTIMIZER_COUNTEREXAMPLES_ZH.md)
+
+全部8角色源和独立CPU工程driver已核Git/SHA256/AST；专用无PR分支ca502f6f0f57000fb3dec05e8b4a36b010be0b80创建了一次目标Actions run49482031585。截至本次记录该唯一job152327614144为queued，不能当作Torch语义预检已通过。CPU工程仅检查小张量AdamW/None-zero/投影及两个四样本图，不打开科学checkpoint或12000101等新科学数据；完整训练仍优先正常HeptaRuntime Colab/Kaggle并要求T4同源预检。正式科学产物当前估计约450–500MB，尚需按实际provider合同核验输出和回收上限，不能把此估计当已观测大小。[CPU准备/资源合同](neural/step_projection/ci/WORKFLOW_PROPOSAL.json)
+
 ## 3. 递归 NDU 的实际闭合部分
 
 ### 3.1 真正的条件递归与同终时结算
@@ -172,6 +178,8 @@ v2在恢复后的本地一线程参考环境一次完成：600个90位score差�
 
 这是冻结系数随机算子的下游接口及有限数值/统计验证；不是媒体训练收益、严格积分/F64包围或全模型全局最优。它也不补替仍在ROG待交付的早前八参数joint VJP原件。[完整结果与边界](renewal/RESET_GAP_RESULTS_ZH.md) · [证明](renewal/RESET_GAP_TRAINING_ZH.md) · [原始数据](renewal/reset_gap_results/actual_v2/)
 
+固定gap的原保存数组也完成独立long double重放（实际平台`nmant=63`）：6个manifest原件、8个源绑定、196,608个既有draw及9组梯度/协方差/SE/ESS全核；没有生产sampler/estimator导入或新抽样。独立score最大差8.2261e−15、梯度最大差3.9437e−15，原统计判据一致。这不增加Monte Carlo独立trial数，也不是严格概率界。[原独审源码与回执](renewal/reset_gap_results/audit/)
+
 ## 5. 当前继续推进的实验与真实模型接口
 
 **实际四输出生成器修复（已完成）。** 六个base、三臂、18条实际轨迹已经完成，112个原科学成员正常COLLECTED并交付到Git，独立数值重放完成。实际train/select/IID/OOD为990101/990202/990303/990404，4096/1024/1024/1024请求；全部选择epoch20。标准请求 `ndu-generator-repair-20261214-v1` 沿原身份回收，未因传输失败重复科学执行。共同正确与OOD缺口见2.7节；下一方法改进不得事后更换本轮指标、阈值或选择规则。
@@ -232,3 +240,5 @@ HIA是否能带来端到端优势仍须由相应tensor/GPU、内存、数值、�
 第二十七批补入固定主线b71增量审计、Actions短数学后备的只读调查、自然feature支配论证、未应用的runner候选v2及未执行的全产物审计driver草稿。没有创建或dispatch Actions工作流；本地执行面恢复后继续原短参考路线，投影CPU语义预检的短CI仍仅为准备选项。ROG host_health仍返回MCP timeout，原joint五项原件与格式门仍开放。
 
 第二十八批完整保全固定gap v2原始结果、源码/证明/协议、监督/preflight及未执行v1源码lineage；本次通过Git API逐原件字节构造对象，原3个NPZ未重采样。此包与早前仍待ROG补交的joint八参数结果明确分开。
+
+第二十九批追加固定gap保存draw的独审原件，并将已审定的投影干预源与CPU工程合同收回研究分支。可执行workflow只存在于明确的专用无PR分支；研究分支不新增该workflow。CPU目标run身份保持唯一，结果尚未取得，不以queued冒充执行。

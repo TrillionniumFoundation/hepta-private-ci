@@ -1,0 +1,93 @@
+{
+  "schema": "ndu-cpu-preflight-workflow-proposal-v1",
+  "prepared_at_utc": "2026-12-15 06:36:03 UTC",
+  "review_status": "Prepared for parent review; no workflow ref created and no execution",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "base_commit": "65b84cc1d6fe8caeba1ee3539edcc758f6dacf1f",
+  "branch": "research/ndu-step-projection-cpu-preflight-20261215-v1",
+  "open_pull_request": false,
+  "workflow": {
+    "path": ".github/workflows/ndu-step-projection-cpu-preflight.yml",
+    "git_blob": "b4b928cea503a06d00ad7ba9561a984a2d954e2a",
+    "sha256": "95ff85288e240eabc4eb02740e4da7b8e90751d5ccd4ad7f0a5bd8dff6563ab9"
+  },
+  "source_manifest": {
+    "git_blob": "748f3f661c36263132bfc49b665820759b04ae54",
+    "sha256": "12710d79c2158bbd1a8c2fb129adcb83fd87a4f9410e8cfcc0153e48d3d66ea7",
+    "runner_git_blob": "9002f5e822f51b359392649a680084c98b699365"
+  },
+  "files": {
+    "run_cpu_preflight": "aac6d349fe2447b2808859be1d3793690f08d7f2",
+    "cpu_job": "21eb0eea0a8a6806e3f957703082ece65072253e",
+    "requirements": "289f1d16a94510d97255b08926dca12d01303c1f",
+    "dependency_verification": "03e3ca3334d7df6215d47ee89e1a92aabd0ea737",
+    "admission": "bac2d2e2c7d30a2fb5889d36bc37ca7811258bec"
+  },
+  "python": {
+    "version": "3.12.16",
+    "official_versions_manifest_blob": "a2d9f3f10a0fbc3b37ff74a9b91f725e2bf5a45e",
+    "linux_x64_release": {
+      "filename": "python-3.12.16-linux-24.04-x64.tar.gz",
+      "arch": "x64",
+      "platform": "linux",
+      "platform_version": "24.04",
+      "download_url": "https://github.com/actions/python-versions/releases/download/3.12.16-40260402378/python-3.12.16-linux-24.04-x64.tar.gz"
+    }
+  },
+  "scope": "CPU engineering fixtures only; no scientific checkpoints/data, no model training study, no T4 equivalence claim",
+  "admission": {
+    "schema": "ndu-step-projection-cpu-engineering-admission-v1",
+    "request_id": "ndu-step-projection-cpu-engineering-20261215-v1",
+    "branch": "research/ndu-step-projection-cpu-preflight-20261215-v1",
+    "source_manifest_git_blob": "748f3f661c36263132bfc49b665820759b04ae54",
+    "source_manifest_sha256": "12710d79c2158bbd1a8c2fb129adcb83fd87a4f9410e8cfcc0153e48d3d66ea7",
+    "driver_git_blob": "aac6d349fe2447b2808859be1d3793690f08d7f2",
+    "driver_sha256": "641da7afdbaed90f78054b749dc2e189f03d402776f9401bdabb8f9567598c7e",
+    "cpu_job_git_blob": "21eb0eea0a8a6806e3f957703082ece65072253e",
+    "cpu_job_sha256": "a8a8293bc585d5ac9ed48f925daef65a269e1fa8afbf3b45f3861fcf3f1d05c4",
+    "requirements_git_blob": "289f1d16a94510d97255b08926dca12d01303c1f",
+    "requirements_sha256": "3de3095b88055a3f36418d27e007c579f18bb4f04548ec84f0232b8cfb69184c",
+    "python_series": "3.12",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.4.6",
+    "dependency_verification_git_blob": "03e3ca3334d7df6215d47ee89e1a92aabd0ea737",
+    "science_scope": "CPU engineering fixtures only; no scientific checkpoints/data, no model training study, no T4 equivalence claim",
+    "fixtures": {
+      "shadow_adamw_modes": 2,
+      "steps_per_mode": 4,
+      "none_zero_semantics": true,
+      "projection_cases": 6,
+      "graph_modes": 2,
+      "samples_per_graph": 4
+    },
+    "resources": {
+      "workflow_minutes": 10,
+      "cpu_affinity_count": 1,
+      "numeric_threads": 1,
+      "cpu_soft_seconds": 120,
+      "cpu_hard_seconds": 121,
+      "address_space_bytes": 4294967296,
+      "outer_fixture_seconds": 180
+    },
+    "first_attempt_only": true,
+    "no_automatic_retry": true,
+    "no_existing_remote_job_reexecution": true,
+    "scientific_training_route": "HeptaRuntime Colab/Kaggle remains preferred; this fixture does not replace the same-source preflight on admitted T4"
+  },
+  "static_verification": {
+    "yaml_parse": true,
+    "python_ast": true,
+    "exact_push_branch_path": true,
+    "read_only_job_token": true,
+    "job_timeout_minutes": 10,
+    "pinned_actions": 3,
+    "artifact_always_preserved": true,
+    "workflow_git_blob": "b4b928cea503a06d00ad7ba9561a984a2d954e2a",
+    "workflow_sha256": "95ff85288e240eabc4eb02740e4da7b8e90751d5ccd4ad7f0a5bd8dff6563ab9",
+    "ref_updated": false,
+    "fixture_executed": false
+  },
+  "actions_trigger_audit": "73 existing workflows at fixed b71 main reviewed. No PR opened; exact dedicated branch/admission-file push avoids existing main/full-ci/PR workflows.",
+  "permission_boundary": "If the normal GitHub App denies writing a workflow ref, preserve the rejection and report the blocker; do not route around its permission boundary.",
+  "existing_runtime_jobs_repeated": 0
+}
