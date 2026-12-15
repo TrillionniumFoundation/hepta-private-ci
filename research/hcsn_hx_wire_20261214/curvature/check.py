@@ -1,4 +1,4 @@
-"""Check saved evidence and deploy all four second-variation checkpoints."""
+"""Replay saved checkpoints and cross-check the independent runs."""
 import sys
 sys.dont_write_bytecode = True
 import json
@@ -21,11 +21,13 @@ def main():
     old = load("../runs.json")
     compressed = load("compact.json")
     factors = load("factor.json")
+    time = load("runtime.json")
+    scales = load("radial.json")
     np.testing.assert_allclose(factor.test_factorization(), factors["volterra_errors"], atol=1e-13)
     compact.verify()
     validated = 0
     for name in ("digits", "audio"):
-        _, target, groups = q.exp.load_data(name, q.HERE.parents[1]/"audio")[-1]
+        test, target, _ = q.exp.load_data(name, q.HERE.parents[1]/"audio")[-1]
         n = len(target)
         for task in ("clean","pair"):
             stem = f"{name}_{task}"
@@ -45,7 +47,14 @@ def main():
                     assert r["epoch"] == baseline["selected_epoch"]
                     np.testing.assert_allclose(r["ce"], baseline["test"]["ce"], atol=1e-10)
                     validated += 1
-        test = q.exp.load_data(name, q.HERE.parents[1]/"audio")[-1][0]
+        for method in ("jet", "compact_square", "compact_hx", "kernel"):
+            timings = [r for r in time[name]["runs"] if r["method"]==method]
+            assert len(timings)==5
+            assert all(t["correct"]==scales[name][method]["raw"]["1.0"]["correct"] for t in timings)
+        for method, summary in time[name]["summary"].items():
+            timings = [r for r in time[name]["runs"] if r["method"]==method]
+            for field in ("cpu","wall"):
+                np.testing.assert_allclose(summary[field]["median"],np.median([r[field] for r in timings]))
         for kind, model in compressed[name]["models"].items():
             score = compact.replay(model, test)
             assert q.exp.metrics(score, target, None)["correct"]==compressed[name]["rows"][kind]["correct"]
