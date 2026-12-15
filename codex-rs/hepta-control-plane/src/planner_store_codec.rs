@@ -237,12 +237,12 @@ impl<'a> Cursor<'a> {
     }
 
     fn byte(&mut self) -> Result<u8, PlannerStoreError> {
-        Ok(self.take(1)?[0])
+        Ok(self.take(/*length*/ 1)?[0])
     }
 
     fn u32(&mut self) -> Result<u32, PlannerStoreError> {
         Ok(u32::from_be_bytes(
-            self.take(4)?
+            self.take(/*length*/ 4)?
                 .try_into()
                 .map_err(|_| PlannerStoreError::Corrupt)?,
         ))
@@ -250,7 +250,7 @@ impl<'a> Cursor<'a> {
 
     fn u64(&mut self) -> Result<u64, PlannerStoreError> {
         Ok(u64::from_be_bytes(
-            self.take(8)?
+            self.take(/*length*/ 8)?
                 .try_into()
                 .map_err(|_| PlannerStoreError::Corrupt)?,
         ))
@@ -258,7 +258,7 @@ impl<'a> Cursor<'a> {
 
     fn digest(&mut self) -> Result<Digest32, PlannerStoreError> {
         Ok(Digest32::from_array(
-            self.take(32)?
+            self.take(/*length*/ 32)?
                 .try_into()
                 .map_err(|_| PlannerStoreError::Corrupt)?,
         ))

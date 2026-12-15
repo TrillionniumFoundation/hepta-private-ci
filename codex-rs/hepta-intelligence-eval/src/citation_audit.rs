@@ -174,8 +174,8 @@ pub fn citation_request_payload_v1(
     request: &CitationAuditRequestV1,
 ) -> Result<Vec<u8>, CitationAuditError> {
     let mut out = b"hepta.memory-citation.request.v1\0".to_vec();
-    text(&mut out, &request.query_id, 1024)?;
-    text(&mut out, &request.scope, 1024)?;
+    text(&mut out, &request.query_id, /*bound*/ 1024)?;
+    text(&mut out, &request.scope, /*bound*/ 1024)?;
     for digest in [
         request.experiment_digest,
         request.family_digest,
@@ -186,9 +186,9 @@ pub fn citation_request_payload_v1(
         }
         out.extend_from_slice(digest.as_array());
     }
-    text(&mut out, &request.question, 16384)?;
-    text(&mut out, &request.question_time, 256)?;
-    text(&mut out, &request.answer, 65536)?;
+    text(&mut out, &request.question, /*bound*/ 16384)?;
+    text(&mut out, &request.question_time, /*bound*/ 256)?;
+    text(&mut out, &request.answer, /*bound*/ 65536)?;
     if request.sources.len() > 256 {
         return Err(CitationAuditError::Invalid("source bound"));
     }
@@ -208,10 +208,10 @@ pub fn citation_request_payload_v1(
         {
             return Err(CitationAuditError::Invalid("source identity"));
         }
-        text(&mut out, &source.label, 7)?;
-        text(&mut out, &source.identity, 1024)?;
+        text(&mut out, &source.label, /*bound*/ 7)?;
+        text(&mut out, &source.identity, /*bound*/ 1024)?;
         out.extend_from_slice(source.source_root.as_array());
-        text(&mut out, &source.excerpt, 32768)?;
+        text(&mut out, &source.excerpt, /*bound*/ 32768)?;
         if out.len() > 1_048_576 {
             return Err(CitationAuditError::Invalid("payload bound"));
         }

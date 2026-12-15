@@ -98,7 +98,7 @@ fn independent_pin_and_all_truncations_are_checked() {
             2 => stale.dataset_digest = hash("other-dataset"),
             3 => stale.sensor_core_digest = hash("other-core"),
             4 => stale.training_profile_digest = hash("other-profile"),
-            5 => stale.generation = Generation::new(3).expect("other generation"),
+            5 => stale.generation = Generation::new(/*value*/ 3).expect("other generation"),
             6 => stale.artifact_digest = Digest32::ZERO,
             _ => unreachable!(),
         }
@@ -122,7 +122,7 @@ fn invalid_statistics_grid_and_authority_cannot_be_encoded() {
         let mut invalid = artifact.clone();
         match operation {
             0 => invalid.cells[0].sample_count = 0,
-            1 => invalid.cells[0].minimum_target = FixedQ32::from_raw(20),
+            1 => invalid.cells[0].minimum_target = FixedQ32::from_raw(/*raw*/ 20),
             2 => invalid.cells.push(invalid.cells[0].clone()),
             3 => invalid.cells[0].evidence_digest = Digest32::ZERO,
             _ => unreachable!(),
@@ -178,7 +178,7 @@ fn loaded_process_predicts_only_the_host_pinned_candidate() {
         // Public source values cannot mutate the already-loaded private value.
         let loaded =
             LoadedTabularOperatorV1::from_pinned_payload(&bytes, &admission).expect("pinned load");
-        decoded.cells[0].mean_target = FixedQ32::from_raw(999);
+        decoded.cells[0].mean_target = FixedQ32::from_raw(/*raw*/ 999);
         let actual = loaded
             .predict(&id("state"), &id("read"))
             .expect("predict")

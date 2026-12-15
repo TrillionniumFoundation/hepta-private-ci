@@ -134,7 +134,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             max_records,
             expected_first,
         )?;
-        witness.compare_and_swap(None, expected_first)?;
+        witness.compare_and_swap(/*expected*/ None, expected_first)?;
         Ok(Self::from_bound_journal(record, journal, witness))
     }
 
