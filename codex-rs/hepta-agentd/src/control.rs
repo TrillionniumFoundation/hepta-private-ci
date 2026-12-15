@@ -70,6 +70,8 @@ pub(crate) struct AgentdControlServer {
     socket_path: PathBuf,
     #[cfg(unix)]
     socket_identity: (u64, u64),
+    #[cfg(target_os = "linux")]
+    root_path_custody: bool,
     state: Arc<AgentdState>,
     cancellation: CancellationToken,
     connections: Arc<Semaphore>,
@@ -102,6 +104,36 @@ impl AgentdControlServer {
             socket_path,
             #[cfg(unix)]
             socket_identity,
+            #[cfg(target_os = "linux")]
+            root_path_custody: false,
+            state,
+            cancellation,
+            connections: Arc::new(Semaphore::new(CONNECTION_CAPACITY)),
+        })
+    }
+
+    #[cfg(target_os = "linux")]
+    pub(crate) fn from_root_bound(
+        socket: std::os::fd::OwnedFd,
+        socket_path: PathBuf,
+        state: Arc<AgentdState>,
+        cancellation: CancellationToken,
+    ) -> Result<Self, AgentdError> {
+        let socket_identity = control_socket_identity(&socket_path)?.ok_or_else(|| {
+            AgentdError::Protocol("Root control rendezvous is not its original socket".into())
+        })?;
+        let socket = crate::listen_root_bound_socket(socket, &socket_path)?;
+        let listener = UnixListener::from_inherited(socket, &socket_path)?;
+        if control_socket_identity(&socket_path)? != Some(socket_identity) {
+            return Err(AgentdError::Protocol(
+                "Root control rendezvous changed during adoption".into(),
+            ));
+        }
+        Ok(Self {
+            listener,
+            socket_path,
+            socket_identity,
+            root_path_custody: true,
             state,
             cancellation,
             connections: Arc::new(Semaphore::new(CONNECTION_CAPACITY)),
@@ -159,8 +191,16 @@ impl AgentdControlServer {
                     break;
                 }
             };
-            // Preserve the current kernel peer check before allocating a slot.
-            if let Err(error) = ensure_control_peer(&stream) {
+            // Root keeps the inherited pathname and its supervisor access.
+            // Ordinary Notes bindings keep the original owner-only peer gate.
+            let authenticated = if self.root_path_custody {
+                stream
+                    .ensure_current_user_or_root_peer()
+                    .map_err(AgentdError::Io)
+            } else {
+                ensure_control_peer(&stream)
+            };
+            if let Err(error) = authenticated {
                 eprintln!("rejecting unauthenticated Agentd control peer: {error}");
                 continue;
             }
@@ -215,6 +255,10 @@ fn retain_notes_connection_failure(
 
 impl Drop for AgentdControlServer {
     fn drop(&mut self) {
+        #[cfg(target_os = "linux")]
+        if self.root_path_custody {
+            return;
+        }
         // On Windows the path is not unlinked by an old owner: a newer
         // generation can own the same rendezvous after a restart.
         #[cfg(unix)]

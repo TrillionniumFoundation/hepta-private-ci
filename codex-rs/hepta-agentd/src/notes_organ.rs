@@ -5,6 +5,7 @@
 //! App Server, automation plane or federation reader. It does not install
 //! authority, initialize an owner, or retry an unknown application effect.
 
+use std::os::fd::OwnedFd;
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -27,7 +28,10 @@ pub async fn run_notes_organ(
     config: AgentdConfig,
     root: Arc<AgentdRootAuthoritySession>,
 ) -> Result<(), AgentdError> {
-    run_notes_organ_inner(config, root, /*previous*/ None).await
+    run_notes_organ_inner(
+        config, root, /*previous*/ None, /*root_control*/ None,
+    )
+    .await
 }
 
 /// Trusted startup may explicitly attach one old retained operation to the
@@ -38,13 +42,22 @@ pub async fn run_notes_organ_with_previous_recovery(
     root: Arc<AgentdRootAuthoritySession>,
     previous: crate::AgentdNotesPreviousRecoveryLaunch,
 ) -> Result<(), AgentdError> {
-    run_notes_organ_inner(config, root, Some(previous)).await
+    run_notes_organ_inner(config, root, Some(previous), /*root_control*/ None).await
+}
+
+pub(crate) async fn run_notes_organ_from_root_control(
+    config: AgentdConfig,
+    root: Arc<AgentdRootAuthoritySession>,
+    control: OwnedFd,
+) -> Result<(), AgentdError> {
+    run_notes_organ_inner(config, root, /*previous*/ None, Some(control)).await
 }
 
 async fn run_notes_organ_inner(
     config: AgentdConfig,
     root: Arc<AgentdRootAuthoritySession>,
     previous: Option<crate::AgentdNotesPreviousRecoveryLaunch>,
+    root_control: Option<OwnedFd>,
 ) -> Result<(), AgentdError> {
     let runtime_handle = tokio::runtime::Handle::current();
     if runtime_handle.runtime_flavor() != tokio::runtime::RuntimeFlavor::MultiThread
@@ -126,12 +139,22 @@ async fn run_notes_organ_inner(
     state.attach_cognitive_store(Arc::clone(store))?;
     state.mark_runtime_prerequisites_ready()?;
     let cancellation = CancellationToken::new();
-    let control = AgentdControlServer::bind(
-        identity.control_socket,
-        Arc::clone(&state),
-        cancellation.clone(),
-    )
-    .await?;
+    let control = match root_control {
+        Some(socket) => AgentdControlServer::from_root_bound(
+            socket,
+            identity.control_socket,
+            Arc::clone(&state),
+            cancellation.clone(),
+        )?,
+        None => {
+            AgentdControlServer::bind(
+                identity.control_socket,
+                Arc::clone(&state),
+                cancellation.clone(),
+            )
+            .await?
+        }
+    };
     // Binding and every fallible owner open precede readiness/task startup.
     state.mark_notes_organ_ready()?;
     let mut tasks = RuntimeTasks::new(cancellation.clone(), Duration::from_secs(/*secs*/ 3))?;

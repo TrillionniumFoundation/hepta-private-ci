@@ -116,6 +116,8 @@ mod notes_document_observer;
 mod notes_organ;
 #[cfg(target_os = "linux")]
 mod notes_recovery_process;
+#[cfg(target_os = "linux")]
+mod notes_root_startup;
 #[cfg(feature = "frozen-credit-preview")]
 mod objective_frozen_credit;
 mod objective_input_replay;
@@ -129,6 +131,8 @@ mod plasticity_runtime;
 mod production_writer_host;
 mod prompt_runtime;
 mod qualification_writer;
+#[cfg(target_os = "linux")]
+mod root_bound_socket;
 #[cfg(target_os = "linux")]
 mod root_observation_cache;
 #[cfg(target_os = "linux")]
@@ -496,6 +500,10 @@ pub use notes_organ::run_notes_organ;
 pub use notes_organ::run_notes_organ_with_previous_recovery;
 #[cfg(target_os = "linux")]
 pub use notes_recovery_process::AgentdNotesPreviousRecoveryLaunch;
+#[cfg(target_os = "linux")]
+pub use notes_root_startup::AgentdNotesProductionLaunch;
+#[cfg(target_os = "linux")]
+pub use notes_root_startup::AgentdNotesProductionStartup;
 pub use objective_input_replay::AgentdObjectiveReplayInputV1;
 pub use objective_input_replay::AgentdStoredObjectiveInputV1;
 pub use objective_input_replay::ObjectiveInputReplayErrorV1;
@@ -544,6 +552,10 @@ pub use prompt_runtime::AgentdPromptPipelineOwner;
 pub use prompt_runtime::AgentdPromptRuntimeError;
 pub use prompt_runtime::AgentdPromptRuntimeOwner;
 pub use prompt_runtime::PromptRuntimeStageDisposition;
+#[cfg(target_os = "linux")]
+pub use root_bound_socket::bind_root_agentd_socket;
+#[cfg(target_os = "linux")]
+pub use root_bound_socket::listen_root_bound_socket;
 pub use runtime::run;
 pub use runtime_tasks::RuntimeTaskFailure;
 pub use runtime_tasks::RuntimeTasks;
