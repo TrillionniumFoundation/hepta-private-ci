@@ -166,7 +166,7 @@ fn fixture() -> Fixture {
     let v1_manifest = ArtifactManifest {
         artifact_id: artifact_id.clone(),
         kind: ArtifactKind::Parameters,
-        generation: Generation::new(1).expect("generation"),
+        generation: Generation::new(/*value*/ 1).expect("generation"),
         predecessor_id: None,
         content_digest: Digest32::of_bytes(payload),
         objective_digest: digest("objective-exact"),
@@ -217,7 +217,7 @@ fn fixture() -> Fixture {
     let v2_manifest = LearningArtifactManifestV2 {
         artifact_id,
         kind: ArtifactKind::Parameters,
-        generation: Generation::new(1).expect("generation"),
+        generation: Generation::new(/*value*/ 1).expect("generation"),
         provenance_mode: ProvenanceModeV1::DatasetDerived,
         source_dataset_digests: vec![dataset_digest],
         lineage_digests: vec![digest("dataset-lineage")],
@@ -434,7 +434,7 @@ fn verified_current_view(fixture: &Fixture, now: u64) -> VerifiedCurrentRegistry
     let verifier = ArtifactOwnerVerifierV1::new(ArtifactOwnerTrustV1 {
         registry_id: id("artifact-registry"),
         withdrawal_scope_digest: scope,
-        minimum_registry_generation: Generation::new(1).expect("generation"),
+        minimum_registry_generation: Generation::new(/*value*/ 1).expect("generation"),
         genesis_predecessor_head_digest: Digest32::ZERO,
         minimum_authority_epoch: 1,
         writer_signers: vec![signer.clone()],
@@ -443,7 +443,7 @@ fn verified_current_view(fixture: &Fixture, now: u64) -> VerifiedCurrentRegistry
     .expect("artifact owner verifier");
     let witness = RegistryHeadWitnessV1 {
         registry_id: id("artifact-registry"),
-        generation: Generation::new(1).expect("generation"),
+        generation: Generation::new(/*value*/ 1).expect("generation"),
         head_digest: fixture.snapshot_receipt.head_digest,
         predecessor_head_digest: Digest32::ZERO,
         authority_epoch: 1,
@@ -466,7 +466,7 @@ fn verified_current_view(fixture: &Fixture, now: u64) -> VerifiedCurrentRegistry
             &signed,
             &RegistryHeadRequirementV1 {
                 registry_id: id("artifact-registry"),
-                minimum_generation: Generation::new(1).expect("generation"),
+                minimum_generation: Generation::new(/*value*/ 1).expect("generation"),
                 expected_predecessor_head_digest: Digest32::ZERO,
                 minimum_authority_epoch: 1,
                 now,

@@ -38,7 +38,7 @@ impl Fixture {
             base_checkpoint_digest: digest,
             dataset_digest: digest,
             boundary_digest: digest,
-            target_generation: Generation::new(7).fixture("generation"),
+            target_generation: Generation::new(/*value*/ 7).fixture("generation"),
             outer_step_budget: 1,
             logical_owners: 3,
             trainable_parameters: 5,
@@ -249,7 +249,7 @@ fn rejects_external_receipt_job_generation_and_layout_rebinding() {
         match change {
             0 => binding.operation_id = StableId::new("another-job").fixture("id"),
             1 => binding.request_digest = Digest32::of_bytes(b"another request"),
-            _ => binding.target_generation = Generation::new(8).fixture("generation"),
+            _ => binding.target_generation = Generation::new(/*value*/ 8).fixture("generation"),
         }
         assert_eq!(
             load_pft_parameter_shards_v1(
