@@ -114,12 +114,12 @@ fn open_ledger_directory(path: &std::path::Path) -> std::fs::File {
     #[cfg(windows)]
     {
         use std::os::windows::fs::OpenOptionsExt;
-        // Windows directory handles require BACKUP_SEMANTICS. This actual,
-        // writable handle remains subject to the ledger's sync verification.
+        // Open the directory itself with BACKUP_SEMANTICS and OPEN_REPARSE_POINT.
+        // The writable handle remains subject to the ledger's sync verification.
         OpenOptions::new()
             .read(true)
             .write(true)
-            .custom_flags(0x0200_0000)
+            .custom_flags(0x0200_0000 | 0x0020_0000)
             .open(path)
             .unwrap_or_else(|err| panic!("open ledger directory handle: {err}"))
     }
@@ -603,3 +603,30 @@ mod locking;
 
 #[path = "evaluated_shadow_segment_tests.rs"]
 mod segmented;
+
+#[test]
+fn owned_handle_truncation_cannot_report_learning_recorded() {
+    let fixture = Fixture::new();
+    let temp = tempfile::tempdir().unwrap();
+    let path = temp.path().join("owned-handle-faulted-ledger");
+    let (mut ledger, observer) = ledger_at(&path, &fixture);
+    let witness_before = ledger.witness_frontier().unwrap();
+
+    // This fixture retains a duplicate of the owner's file handle before locking.
+    // Fault injection never opens a second path or releases the live owner lock.
+    observer.set_len(/*size*/ 0).unwrap();
+    observer.sync_all().unwrap();
+    let mut ports = Ports::new(&fixture);
+    assert!(matches!(
+        run_evaluated_shadow_v1(fixture.request(), &mut ledger, &mut ports, /*now*/ 50),
+        Err(EvaluatedShadowError::Ledger(
+            ProductionLedgerError::Durable(DurableLedgerError::Corrupt)
+        ))
+    ));
+    assert!(matches!(
+        ledger.records(),
+        Err(ProductionLedgerError::Durable(DurableLedgerError::Poisoned))
+    ));
+    assert_eq!(ledger.witness_frontier().unwrap(), witness_before);
+    assert_eq!(observer.metadata().unwrap().len(), 0);
+}
