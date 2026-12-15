@@ -898,7 +898,8 @@ async fn policy_gated_runtime_never_registers_legacy_turn_callback() {
     #[cfg(windows)]
     drop(codex_utils_path::open_private_state_directory(&fleet_root).expect("private fleet root"));
     fs::create_dir_all(&fleet_root).expect("fleet root");
-    let fleet = HeptaFleetRoot::parse(fleet_root).expect("fleet");
+    let fleet = HeptaFleetRoot::parse(fleet_root.canonicalize().expect("canonical fleet root"))
+        .expect("fleet");
     let owner = AgentId::parse("00000000-0000-4000-8000-000000000103").expect("owner");
     let store = Arc::new(
         CognitiveStore::open(&fleet.layout().agent(&owner))
