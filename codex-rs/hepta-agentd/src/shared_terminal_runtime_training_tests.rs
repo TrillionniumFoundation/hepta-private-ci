@@ -35,7 +35,6 @@ use codex_hepta_types::FixedQ32;
 use codex_hepta_types::Generation;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
-use pretty_assertions::assert_eq;
 
 use crate::DecisionReplayBindingV1;
 use crate::SharedTerminalCandidateV1;
@@ -128,7 +127,8 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         request.candidate_ids = vec![id("read-all-lines"), id("read-first-line"), id("abstain")];
         request.completeness.candidate_count = 3;
         request.completeness.candidates_digest = candidate_ids_digest_v2(&request.candidate_ids);
-        request.completeness.canonical_order_digest = candidate_order_digest_v2(&request.candidate_ids);
+        request.completeness.canonical_order_digest =
+            candidate_order_digest_v2(&request.candidate_ids);
         request.selected_candidate_id = id(selected);
         let evidence = fixture.signing.sign(
             LearningEvidenceRoleV1::Generator,
@@ -153,20 +153,37 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         let observation = Capture::observe_terminal(&fixture, &original, || {
             output = read_action(&input, selected);
             output.clone()
-        }).await;
-        let Reply::NativeTerminalPrepared(prepared) = fixture.handle.call(Request::PrepareNativeTerminal {
-            policy_id: source.policy_id().clone(),
-            observation: Box::new(observation),
-            decision: Box::new(original.clone()),
-        }).await.expect("capture actual terminal before releasing the run") else {
+        })
+        .await;
+        let Reply::NativeTerminalPrepared(prepared) = fixture
+            .handle
+            .call(Request::PrepareNativeTerminal {
+                policy_id: source.policy_id().clone(),
+                observation: Box::new(observation),
+                decision: Box::new(original.clone()),
+            })
+            .await
+            .expect("capture actual terminal before releasing the run")
+        else {
             panic!("expected capture");
         };
-        fixture.state.response(1, fixture.identity.spawn_generation, crate::AgentdMethod::RunReleaseClosed {
-            run_id: original.decision.episode_id.to_string(),
-            expected_revision: prepared.binding().run.terminal_revision,
-        }).await.expect("release actual terminal slot before the delayed result");
+        fixture
+            .state
+            .response(
+                1,
+                fixture.identity.spawn_generation,
+                crate::AgentdMethod::RunReleaseClosed {
+                    run_id: original.decision.episode_id.to_string(),
+                    expected_revision: prepared.binding().run.terminal_revision,
+                },
+            )
+            .await
+            .expect("release actual terminal slot before the delayed result");
         // The test Observer scores actual output only after the action terminates.
-        let value = if output.windows(b"answer=42".len()).any(|part| part == b"answer=42") {
+        let value = if output
+            .windows(b"answer=42".len())
+            .any(|part| part == b"answer=42")
+        {
             FixedQ32::ONE
         } else {
             FixedQ32::ZERO
@@ -180,7 +197,10 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
             observed_at: Some(observed),
             value: Some(value),
             unit_profile_digest: digest("native-reward-units"),
-            support_digest: prepared.binding().outcome_support_digest().expect("original terminal binding"),
+            support_digest: prepared
+                .binding()
+                .outcome_support_digest()
+                .expect("original terminal binding"),
             watermark: OutcomeWatermarkV1 {
                 latest_observable_at: observed,
                 expected_delay_profile_digest: digest("native-delay-profile"),
@@ -196,23 +216,40 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         );
         let relation_evidence = fixture.signing.sign(
             LearningEvidenceRoleV1::Observer,
-            &native_terminal_outcome_relation_payload_v1(prepared.binding(), &outcome).expect("relation"),
+            &native_terminal_outcome_relation_payload_v1(prepared.binding(), &outcome)
+                .expect("relation"),
         );
-        pending.push((prepared, crate::SignedNativeTerminalOutcomeV1 {
-            outcome, outcome_evidence, relation_evidence,
-        }));
+        pending.push((
+            prepared,
+            crate::SignedNativeTerminalOutcomeV1 {
+                outcome,
+                outcome_evidence,
+                relation_evidence,
+            },
+        ));
     }
     // Feedback arrives opposite to dispatch order, after all slots are released.
     for (prepared, signed) in pending.into_iter().rev() {
-        let Reply::NativeTerminalPrepared(refreshed) = fixture.handle
+        let Reply::NativeTerminalPrepared(refreshed) = fixture
+            .handle
             .refresh_native_terminal(prepared.clone(), Box::new(signed.clone()))
-            .await.expect("retained original episode and refreshed CAS") else {
-                panic!("expected fresh intent");
-            };
+            .await
+            .expect("retained original episode and refreshed CAS")
+        else {
+            panic!("expected fresh intent");
+        };
         assert_eq!(refreshed.binding(), prepared.binding());
-        assert!(matches!(fixture.handle.call(Request::CommitNativeTerminal {
-            prepared: refreshed, signed: Box::new(signed),
-        }).await.expect("signed delayed native Outcome"), Reply::Append(_)));
+        assert!(matches!(
+            fixture
+                .handle
+                .call(Request::CommitNativeTerminal {
+                    prepared: refreshed,
+                    signed: Box::new(signed),
+                })
+                .await
+                .expect("signed delayed native Outcome"),
+            Reply::Append(_)
+        ));
     }
     let Reply::Snapshot(snapshot) = fixture
         .handle
@@ -365,14 +402,28 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         prediction.authority,
         codex_hepta_types::AuthorityPosture::DENY_ALL
     );
-    let Reply::Prediction(first_line) = fixture.handle.call(Request::Predict {
-        model: model.clone(), sensor: id("native-qualified-state"), action: id("read-first-line"),
-    }).await.expect("other observed action") else {
+    let Reply::Prediction(first_line) = fixture
+        .handle
+        .call(Request::Predict {
+            model: model.clone(),
+            sensor: id("native-qualified-state"),
+            action: id("read-first-line"),
+        })
+        .await
+        .expect("other observed action")
+    else {
         panic!("expected second prediction");
     };
     assert_eq!(first_line.value, FixedQ32::ZERO);
-    assert_eq!(first_line.authority, codex_hepta_types::AuthorityPosture::DENY_ALL);
-    let selected = if prediction.value > first_line.value { "read-all-lines" } else { "read-first-line" };
+    assert_eq!(
+        first_line.authority,
+        codex_hepta_types::AuthorityPosture::DENY_ALL
+    );
+    let selected = if prediction.value > first_line.value {
+        "read-all-lines"
+    } else {
+        "read-first-line"
+    };
     assert_eq!(read_action(&input, selected), b"header\nanswer=42\n");
     let mut other = Fixture::new(WitnessMode::Writable).await;
     other.state.mark_app_server_ready().expect("other ready");
@@ -456,7 +507,8 @@ fn read_action(input: &Path, action: &str) -> Vec<u8> {
         "read-first-line" => {
             let mut line = Vec::new();
             BufReader::new(File::open(input).expect("open actual file"))
-                .read_until(b'\n', &mut line).expect("read actual first line");
+                .read_until(b'\n', &mut line)
+                .expect("read actual first line");
             line
         }
         "abstain" => Vec::new(),

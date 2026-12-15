@@ -205,6 +205,82 @@ fn exact_retries_are_read_only_and_conflicting_attempts_are_rejected() -> TestRe
 }
 
 #[test]
+fn refreshed_commit_intent_is_single_exact_durable_and_preserves_observer_bytes() -> TestResult {
+    let directory = Directory::new()?;
+    let mut owner = DurableInferenceControl::open(directory.path(), /*capacity*/ 2)?;
+    let native = physical(&mut owner, "one")?;
+    let original = request(&native)?;
+    owner.begin_native_capture(original.clone())?;
+    let response_json = r#"{"claim":"unchanged-signed-response"}"#.to_string();
+    let intent = NativeCaptureCommitIntentV1 {
+        attempt_id: original.attempt_id.clone(),
+        request_digest: original.request_digest.clone(),
+        response_digest: Digest32::of_bytes(response_json.as_bytes()).to_string(),
+        expected_predecessor: digest("refreshed-predecessor").to_string(),
+    };
+    let before = owner.file.metadata()?.len();
+    assert_eq!(
+        owner.record_native_capture_commit_intent("one", intent.clone()),
+        Err(Error::Conflict)
+    );
+    assert_eq!(owner.file.metadata()?.len(), before);
+    let signed = owner.record_native_capture_response(
+        "one",
+        &original.attempt_id,
+        &original.request_digest,
+        response_json,
+    )?;
+    let before = owner.file.metadata()?.len();
+    for field in 0..3 {
+        let mut changed = intent.clone();
+        match field {
+            0 => changed.attempt_id = digest("other-attempt").to_string(),
+            1 => changed.request_digest = digest("other-request").to_string(),
+            _ => changed.response_digest = digest("other-response").to_string(),
+        }
+        assert_eq!(
+            owner.record_native_capture_commit_intent("one", changed),
+            Err(Error::Conflict)
+        );
+        assert_eq!(owner.file.metadata()?.len(), before);
+    }
+    let saved = owner.record_native_capture_commit_intent("one", intent.clone())?;
+    assert_eq!(saved.request, signed.request);
+    assert_eq!(saved.response, signed.response);
+    assert_eq!(saved.commit_intent, Some(intent.clone()));
+    assert_eq!(owner.native_record("one"), Some(&native));
+    let after = owner.file.metadata()?.len();
+    assert_eq!(
+        owner.record_native_capture_commit_intent("one", intent.clone())?,
+        saved
+    );
+    let mut changed = intent;
+    changed.expected_predecessor = digest("second-refresh-forbidden").to_string();
+    assert_eq!(
+        owner.record_native_capture_commit_intent("one", changed.clone()),
+        Err(Error::Conflict)
+    );
+    assert_eq!(owner.file.metadata()?.len(), after);
+    drop(owner);
+    let owner = DurableInferenceControl::open(directory.path(), /*capacity*/ 2)?;
+    assert_eq!(owner.native_capture_record("one")?, Some(&saved));
+    assert_eq!(owner.native_record("one"), Some(&native));
+    drop(owner);
+
+    // Cold replay applies the same one-intent rule as the live owner.
+    let forbidden = Event::CommitIntent {
+        native_request_id: "one".into(),
+        intent: changed,
+    };
+    OpenOptions::new()
+        .append(true)
+        .open(directory.path())?
+        .write_all(encode(&forbidden)?.as_bytes())?;
+    assert!(DurableInferenceControl::open(directory.path(), /*capacity*/ 2).is_err());
+    Ok(())
+}
+
+#[test]
 fn identity_drift_and_nonterminal_records_cannot_start_capture() -> TestResult {
     let directory = Directory::new()?;
     let mut owner = DurableInferenceControl::open(directory.path(), 3)?;

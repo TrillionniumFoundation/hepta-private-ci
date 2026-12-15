@@ -161,6 +161,22 @@ pub enum SharedTerminalRuntimeErrorV1 {
 }
 
 impl SharedTerminalRuntimeErrorV1 {
+    /// Classify a returned CommitNativeTerminal error only. These branches occur
+    /// before a ledger write; absence of a recovery receipt alone is insufficient.
+    /// A closed channel, I/O uncertainty or witness failure still requires history.
+    pub fn native_capture_append_refused(&self) -> bool {
+        matches!(
+            self,
+            Self::Busy
+                | Self::NotReady
+                | Self::Binding(_)
+                | Self::CaptureRefused(_)
+                | Self::Ledger(ProductionLedgerError::Durable(
+                    codex_hepta_learning_ledger::DurableLedgerError::Conflict
+                ))
+        )
+    }
+
     pub fn recovery(&self) -> Option<SharedTerminalRuntimeRecoveryV1> {
         match self {
             Self::AdmissionChanged { recovery } => recovery.as_deref().cloned(),

@@ -49,6 +49,20 @@ pub struct NativeCaptureResponseV1 {
 pub struct NativeCaptureRecordV1 {
     pub request: NativeCaptureRequestV1,
     pub response: Option<NativeCaptureResponseV1>,
+    #[serde(default)]
+    pub commit_intent: Option<NativeCaptureCommitIntentV1>,
+}
+
+/// One explicitly refreshed append intent, persisted before the first Commit.
+/// The original Observer request and response remain byte-for-byte unchanged.
+/// This is an untrusted local claim, not a permission or proof of ledger append.
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct NativeCaptureCommitIntentV1 {
+    pub attempt_id: String,
+    pub request_digest: String,
+    pub response_digest: String,
+    pub expected_predecessor: String,
 }
 
 /// This digest binds the exact local physical journal snapshot, including its
@@ -101,6 +115,10 @@ enum Event {
         attempt_id: String,
         request_digest: String,
         response: NativeCaptureResponseV1,
+    },
+    CommitIntent {
+        native_request_id: String,
+        intent: NativeCaptureCommitIntentV1,
     },
 }
 
@@ -182,6 +200,33 @@ impl DurableInferenceControl {
             attempt_id: attempt_id.to_string(),
             request_digest: request_digest.to_string(),
             response,
+        };
+        let encoded = encode(&event)?;
+        self.commit_capture(native_request_id, event, encoded)
+    }
+
+    /// Sync one intent for the existing exact signed response. Exact replay is
+    /// read-only; a second predecessor is a conflict, even if the first CAS failed.
+    pub fn record_native_capture_commit_intent(
+        &mut self,
+        native_request_id: &str,
+        intent: NativeCaptureCommitIntentV1,
+    ) -> Result<NativeCaptureRecordV1, Error> {
+        self.require_capture_writer()?;
+        let current = self
+            .native_capture_record(native_request_id)?
+            .ok_or(Error::RequestNotFound)?;
+        validate_commit_intent(current, &intent)?;
+        if let Some(existing) = &current.commit_intent {
+            return if *existing == intent {
+                Ok(current.clone())
+            } else {
+                Err(Error::Conflict)
+            };
+        }
+        let event = Event::CommitIntent {
+            native_request_id: native_request_id.to_string(),
+            intent,
         };
         let encoded = encode(&event)?;
         self.commit_capture(native_request_id, event, encoded)
@@ -283,6 +328,7 @@ impl NativeCaptureJournal {
                     NativeCaptureRecordV1 {
                         request,
                         response: None,
+                        commit_intent: None,
                     },
                 );
             }
@@ -312,9 +358,42 @@ impl NativeCaptureJournal {
                 }
                 record.response = Some(response);
             }
+            Event::CommitIntent {
+                native_request_id,
+                intent,
+            } => {
+                let record = self
+                    .records
+                    .get_mut(&native_request_id)
+                    .ok_or(Error::RequestNotFound)?;
+                let physical = native
+                    .get(&native_request_id)
+                    .ok_or(Error::RequestNotFound)?;
+                validate_request(&record.request, physical)?;
+                validate_commit_intent(record, &intent)?;
+                if record.commit_intent.is_some() {
+                    return Err(Error::Conflict);
+                }
+                record.commit_intent = Some(intent);
+            }
         }
         Ok(())
     }
+}
+
+fn validate_commit_intent(
+    record: &NativeCaptureRecordV1,
+    intent: &NativeCaptureCommitIntentV1,
+) -> Result<(), Error> {
+    let response = record.response.as_ref().ok_or(Error::Conflict)?;
+    validate_digest(&intent.expected_predecessor, "capture commit predecessor")?;
+    if intent.attempt_id != record.request.attempt_id
+        || intent.request_digest != record.request.request_digest
+        || intent.response_digest != response.response_digest
+    {
+        return Err(Error::Conflict);
+    }
+    Ok(())
 }
 
 fn validate_native(native: &NativeRunRecord) -> Result<(), Error> {

@@ -127,9 +127,9 @@ impl Capture {
             decision: request,
             evidence,
         };
-        let observation = Self::observe_terminal(&fixture, &original, || {
-            b"fixture physical output".to_vec()
-        }).await;
+        let observation =
+            Self::observe_terminal(&fixture, &original, || b"fixture physical output".to_vec())
+                .await;
         Self {
             fixture,
             source,

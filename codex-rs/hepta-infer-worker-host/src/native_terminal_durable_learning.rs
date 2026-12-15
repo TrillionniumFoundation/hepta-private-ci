@@ -17,6 +17,7 @@ use codex_hepta_agentd::native_terminal_capture_payload_v1;
 use codex_hepta_agentd::native_terminal_outcome_relation_payload_v1;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_infer_core::durable_control::DurableInferenceControl;
+use codex_hepta_infer_core::durable_control::capture::NativeCaptureCommitIntentV1;
 use codex_hepta_infer_core::durable_control::capture::NativeCaptureRecordV1;
 use codex_hepta_infer_core::durable_control::capture::NativeCaptureRequestV1;
 use codex_hepta_infer_core::durable_control::capture::native_capture_record_digest_v1;
@@ -136,10 +137,16 @@ impl NativeDurableTerminalLearningV1 {
             }
         }
         let signed = signed_response(&record, &self.observer)?;
+        let predecessor = record
+            .commit_intent
+            .as_ref()
+            .map_or(&record.request.expected_predecessor, |intent| {
+                &intent.expected_predecessor
+            });
         let history = self
             .runtime
             .call(SharedTerminalRuntimeRequestV1::HistoricalOutcome {
-                predecessor: record.request.expected_predecessor.parse()?,
+                predecessor: predecessor.parse()?,
                 outcome: Box::new(signed.outcome),
                 evidence: Box::new(signed.outcome_evidence),
             });
@@ -210,6 +217,12 @@ pub enum NativeDurableCaptureV1 {
         reason: String,
     },
     SignedIntentStored {
+        attempt_id: String,
+        reason: String,
+    },
+    /// This invocation made no ledger append. Its persisted intent is immutable;
+    /// a later caller may only query history, never automatically rebase or rerun.
+    AppendRefused {
         attempt_id: String,
         reason: String,
     },
@@ -397,6 +410,64 @@ async fn capture_prepared(
     if cancellation.is_cancelled() || Instant::now() >= deadline {
         return stored(&record, "capture cancelled after storing signed intent");
     }
+    // This is the first Commit for this journal attempt. Refresh itself is
+    // read-only and queries the exact original intent before considering a CAS.
+    let refresh = learning
+        .runtime
+        .refresh_native_terminal(prepared, Box::new(signed.clone()));
+    let refreshed = tokio::select! {
+        biased;
+        _ = cancellation.cancelled() => return stored(&record, "capture cancelled before Commit"),
+        result = timeout_at(deadline, refresh) => match result {
+            Ok(result) => result,
+            Err(_) => return stored(&record, "refresh timed out before Commit"),
+        },
+    };
+    let prepared = match refreshed {
+        Ok(SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(prepared)) => prepared,
+        Ok(SharedTerminalRuntimeReplyV1::HistoricalAppend(Some(receipt))) => {
+            return NativeDurableCaptureV1::HistoricalOutcomeReceipt {
+                attempt_id: record.request.attempt_id,
+                recovery: Box::new(SharedTerminalRuntimeRecoveryV1::HistoricalAppend(*receipt)),
+            };
+        }
+        Ok(_) => return stored(&record, "unexpected refresh reply; no Commit submitted"),
+        Err(error) => {
+            if let Some(recovery @ SharedTerminalRuntimeRecoveryV1::HistoricalAppend(_)) =
+                error.recovery()
+            {
+                return NativeDurableCaptureV1::HistoricalOutcomeReceipt {
+                    attempt_id: record.request.attempt_id,
+                    recovery: Box::new(recovery),
+                };
+            }
+            return NativeDurableCaptureV1::AppendRefused {
+                attempt_id: record.request.attempt_id,
+                reason: bounded(format!("refresh refused before Commit: {error}")),
+            };
+        }
+    };
+    let Some(response) = &record.response else {
+        return stored(&record, "signed response unavailable before intent sync");
+    };
+    let intent = NativeCaptureCommitIntentV1 {
+        attempt_id: record.request.attempt_id.clone(),
+        request_digest: record.request.request_digest.clone(),
+        response_digest: response.response_digest.clone(),
+        expected_predecessor: prepared.expected_predecessor().to_string(),
+    };
+    record = match control.record_native_capture_commit_intent(request_id, intent) {
+        Ok(record) => record,
+        Err(error) => {
+            return journal_unavailable(Some(record.request.attempt_id), error.to_string());
+        }
+    };
+    if cancellation.is_cancelled() || Instant::now() >= deadline {
+        return NativeDurableCaptureV1::AppendRefused {
+            attempt_id: record.request.attempt_id,
+            reason: "capture ended after intent sync and before Commit".to_string(),
+        };
+    }
     let commit = learning
         .runtime
         .call(SharedTerminalRuntimeRequestV1::CommitNativeTerminal {
@@ -421,6 +492,12 @@ async fn capture_prepared(
                 value @ (SharedTerminalRuntimeRecoveryV1::LedgerAcknowledged(_)
                 | SharedTerminalRuntimeRecoveryV1::LedgerCommittedUnacknowledged(_)),
             ) => value,
+            _ if error.native_capture_append_refused() => {
+                return NativeDurableCaptureV1::AppendRefused {
+                    attempt_id: record.request.attempt_id,
+                    reason: bounded(error.to_string()),
+                };
+            }
             _ => return stored(&record, &error.to_string()),
         },
     };

@@ -8,11 +8,16 @@ use std::sync::Arc;
 use std::sync::atomic::Ordering;
 use std::time::Duration;
 
+use codex_hepta_agentd::AgentdClient;
 use codex_hepta_agentd::SharedTerminalRuntimeRecoveryV1;
+use codex_hepta_agentd::SharedTerminalRuntimeReplyV1;
+use codex_hepta_agentd::SharedTerminalRuntimeRequestV1;
 use codex_hepta_infer_core::durable_control::DurableInferenceControl;
 use codex_hepta_infer_worker_host::native_app_server::*;
 use codex_hepta_learning_ledger::HistoricalAppendStateV1;
+use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
 use codex_hepta_learning_ledger::LedgerEvent;
+use codex_hepta_learning_ledger::decision_signing_payload_v2;
 use core_test_support::responses;
 use tokio_util::sync::CancellationToken;
 
@@ -45,7 +50,7 @@ async fn actual_driver_journals_before_observer_and_cold_recovery_never_resubmit
     let endpoint = endpoint::Endpoint::start(
         &host.root.path().join("observer"),
         Arc::clone(&observer),
-        endpoint::ReplyMode::Immediate,
+        endpoint::ReplyMode::HoldAfterPersist,
     )
     .await?;
     let client = endpoint.client(host.signing.principals[1].principal_id.clone())?;
@@ -57,15 +62,58 @@ async fn actual_driver_journals_before_observer_and_cold_recovery_never_resubmit
         Duration::from_secs(5),
     )?;
     let first_id = host.request().admission.request_id;
-    let result = host
-        .driver
-        .run_intelligence_with_durable_learning(
-            &mut control,
-            host.request(),
-            Some(&learning),
-            &CancellationToken::new(),
-        )
-        .await?;
+    let cancellation = CancellationToken::new();
+    let call = host.driver.run_intelligence_with_durable_learning(
+        &mut control,
+        host.request(),
+        Some(&learning),
+        &cancellation,
+    );
+    let interleave = async {
+        tokio::time::timeout(Duration::from_secs(10), endpoint.saved.notified()).await?;
+        // Preparation has already verified this exact terminal. Release the real
+        // daemon slot and advance the shared writer while its Observer reply waits.
+        let client = AgentdClient::new(
+            host.identity.control_socket.clone(),
+            host.identity.agent_id.clone(),
+            /*spawn_generation*/ 1,
+        )?;
+        let run = client
+            .run_status(host.intelligence.run_id.clone())
+            .await?
+            .ok_or("actual terminal run missing")?;
+        client
+            .run_release_closed(host.intelligence.run_id.clone(), run.revision)
+            .await?;
+        let SharedTerminalRuntimeReplyV1::Snapshot(snapshot) = host
+            .handle
+            .call(SharedTerminalRuntimeRequestV1::Snapshot)
+            .await?
+        else {
+            return Err("missing current ledger".into());
+        };
+        let other = owners::decision("durable-concurrent")?;
+        let evidence = host.signing.sign(
+            LearningEvidenceRoleV1::Generator,
+            &decision_signing_payload_v2(&other)?,
+        )?;
+        let SharedTerminalRuntimeReplyV1::Append(append) = host
+            .handle
+            .call(SharedTerminalRuntimeRequestV1::Decision {
+                predecessor: snapshot.head_digest,
+                decision: Box::new(other),
+                evidence: Box::new(evidence),
+            })
+            .await?
+        else {
+            return Err("missing concurrent append".into());
+        };
+        endpoint.release.notify_one();
+        Ok::<_, Box<dyn std::error::Error + Send + Sync>>(append.chain_digest)
+    };
+    let (result, interleaved_head) = tokio::join!(call, interleave);
+    let interleaved_head = interleaved_head?;
+    let result = result?;
     assert!(result.output.succeeded());
     let NativeDurableCaptureV1::KnownCommit {
         attempt_id,
@@ -87,13 +135,30 @@ async fn actual_driver_journals_before_observer_and_cold_recovery_never_resubmit
         .clone();
     assert_eq!(saved.request.attempt_id, attempt_id);
     assert!(saved.response.is_some());
+    let intent = saved
+        .commit_intent
+        .as_ref()
+        .ok_or("refreshed intent was not durably saved")?;
+    assert_eq!(intent.expected_predecessor, interleaved_head.to_string());
+    assert_ne!(
+        intent.expected_predecessor,
+        saved.request.expected_predecessor
+    );
+    assert_eq!(
+        intent.response_digest,
+        saved
+            .response
+            .as_ref()
+            .ok_or("signed response")?
+            .response_digest
+    );
     assert_eq!(endpoint.submits.load(Ordering::SeqCst), 1);
     assert_eq!(endpoint.queries.load(Ordering::SeqCst), 0);
     assert_eq!(observer.calls.load(Ordering::SeqCst), 1);
     let before = host.records().await?;
-    assert_eq!(before.len(), 2);
-    assert_eq!(append.event_digest, before[1].event_digest);
-    let LedgerEvent::AuthenticatedOutcomeV2(outcome) = &before[1].event else {
+    assert_eq!(before.len(), 3);
+    assert_eq!(append.event_digest, before[2].event_digest);
+    let LedgerEvent::AuthenticatedOutcomeV2(outcome) = &before[2].event else {
         return Err("expected censored Outcome".into());
     };
     assert_eq!(outcome.value, None);
@@ -183,7 +248,7 @@ async fn actual_driver_journals_before_observer_and_cold_recovery_never_resubmit
     assert_eq!(endpoint.submits.load(Ordering::SeqCst), 1);
     assert_eq!(observer.calls.load(Ordering::SeqCst), 2);
     let before = host.records().await?;
-    assert_eq!(before.len(), 3, "timeout must not create an Outcome");
+    assert_eq!(before.len(), 4, "timeout must not create an Outcome");
     let physical = control
         .native_record(&second_id)
         .cloned()
@@ -222,6 +287,7 @@ async fn actual_driver_journals_before_observer_and_cold_recovery_never_resubmit
         .clone();
     assert_eq!(after.request, pending.request);
     assert!(after.response.is_some());
+    assert_eq!(after.commit_intent, None);
     assert_eq!(endpoint.submits.load(Ordering::SeqCst), 0);
     assert_eq!(endpoint.queries.load(Ordering::SeqCst), 1);
     assert_eq!(observer.calls.load(Ordering::SeqCst), 2);

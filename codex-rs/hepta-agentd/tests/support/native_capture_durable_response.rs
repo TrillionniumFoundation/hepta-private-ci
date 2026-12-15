@@ -23,7 +23,8 @@ pub(super) fn capture_reason(capture: &NativeDurableCaptureV1) -> &str {
         NativeDurableCaptureV1::NoAttempt { reason }
         | NativeDurableCaptureV1::JournalUnavailable { reason, .. }
         | NativeDurableCaptureV1::Pending { reason, .. }
-        | NativeDurableCaptureV1::SignedIntentStored { reason, .. } => reason,
+        | NativeDurableCaptureV1::SignedIntentStored { reason, .. }
+        | NativeDurableCaptureV1::AppendRefused { reason, .. } => reason,
         NativeDurableCaptureV1::ConfigurationMissing => "configuration missing",
         NativeDurableCaptureV1::KnownCommit { .. } => "known commit",
         NativeDurableCaptureV1::HistoricalOutcomeReceipt { .. } => "historical Outcome receipt",

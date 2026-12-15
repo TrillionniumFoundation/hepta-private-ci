@@ -156,29 +156,30 @@ impl SharedTerminalRuntimeOwnerV1 {
             .read_source(&prepared.policy_id)
             .await
             .map_err(|error| Error::CaptureRefused(Box::new(error.into())))?;
-        self.learning.with_writer(|writer| -> Result<Reply, Error> {
-            let admission = (|| -> Result<(), Error> {
-                Self::require_admission(state, cancellation)?;
-                // Preparation already verified the original run's actual terminal.
-                // Releasing its slot cannot replace that fact with a newer run.
-                prepared.lifecycle = NativeTerminalLifecycle::Retained;
-                require_current_capture(writer, state, &prepared, &source)?;
-                require_observer(writer, &prepared.binding, &signed)?;
-                Ok(())
-            })();
-            admission.map_err(|error| Error::CaptureRefused(Box::new(error)))?;
-            // The other authorized ledger caller may have committed during Memory
-            // I/O. Recheck history under the same mutex used to sample the new CAS.
-            if let Some(receipt) = writer.historical_outcome_receipt(
-                prepared.predecessor,
-                &signed.outcome,
-                &signed.outcome_evidence,
-            )? {
-                return Ok(Reply::HistoricalAppend(Some(Box::new(receipt))));
-            }
-            prepared.predecessor = writer.snapshot()?.head_digest;
-            Ok(Reply::NativeTerminalPrepared(Box::new(prepared)))
-        })?
+        self.learning
+            .with_writer(|writer| -> Result<Reply, Error> {
+                let admission = (|| -> Result<(), Error> {
+                    Self::require_admission(state, cancellation)?;
+                    // Preparation already verified the original run's actual terminal.
+                    // Releasing its slot cannot replace that fact with a newer run.
+                    prepared.lifecycle = NativeTerminalLifecycle::Retained;
+                    require_current_capture(writer, state, &prepared, &source)?;
+                    require_observer(writer, &prepared.binding, &signed)?;
+                    Ok(())
+                })();
+                admission.map_err(|error| Error::CaptureRefused(Box::new(error)))?;
+                // The other authorized ledger caller may have committed during Memory
+                // I/O. Recheck history under the same mutex used to sample the new CAS.
+                if let Some(receipt) = writer.historical_outcome_receipt(
+                    prepared.predecessor,
+                    &signed.outcome,
+                    &signed.outcome_evidence,
+                )? {
+                    return Ok(Reply::HistoricalAppend(Some(Box::new(receipt))));
+                }
+                prepared.predecessor = writer.snapshot()?.head_digest;
+                Ok(Reply::NativeTerminalPrepared(Box::new(prepared)))
+            })?
     }
 }
 

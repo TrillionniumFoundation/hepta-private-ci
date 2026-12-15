@@ -165,17 +165,15 @@ impl SharedTerminalRuntimeOwnerV1 {
             };
             self.prune_models();
             let result = match state.automation_admission_ready() {
-                Ok(true) if !cancellation.is_cancelled() => {
-                    match command.request {
-                        Operation::Request(request) => {
-                            self.execute(request, &state, &cancellation).await
-                        }
-                        Operation::RefreshNativeTerminal { prepared, signed } => {
-                            self.refresh_native_terminal(*prepared, *signed, &state, &cancellation)
-                                .await
-                        }
+                Ok(true) if !cancellation.is_cancelled() => match command.request {
+                    Operation::Request(request) => {
+                        self.execute(request, &state, &cancellation).await
                     }
-                }
+                    Operation::RefreshNativeTerminal { prepared, signed } => {
+                        self.refresh_native_terminal(*prepared, *signed, &state, &cancellation)
+                            .await
+                    }
+                },
                 Ok(_) => {
                     self.models.clear();
                     Err(SharedTerminalRuntimeErrorV1::NotReady)
