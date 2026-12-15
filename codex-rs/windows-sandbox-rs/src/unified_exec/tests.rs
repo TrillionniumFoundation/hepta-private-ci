@@ -636,12 +636,13 @@ fn elevated_capture_emits_output_and_preserves_descendant_after_normal_exit() {
     let _guard = legacy_process_test_guard();
     let _account_lock = lock_elevated_sandbox_test_accounts()
         .unwrap_or_else(|error| panic!("lock elevated sandbox test accounts: {error:#}"));
-    let cwd = sandbox_cwd();
+    // Lifecycle data must stay outside the protected sandbox control directory.
+    let workspace = TempDir::new().expect("create writable lifecycle workspace");
     let codex_home = sandbox_home("elevated-capture-pwsh");
     println!("capture pwsh codex_home={}", codex_home.path().display());
-    let ready_marker = codex_home.path().join("descendant-started");
-    let release_marker = codex_home.path().join("release-descendant");
-    let survival_marker = codex_home.path().join("descendant-survived");
+    let ready_marker = workspace.path().join("descendant-started");
+    let release_marker = workspace.path().join("release-descendant");
+    let survival_marker = workspace.path().join("descendant-survived");
     let descendant_command = format!(
         "$deadline=(Get-Date).AddSeconds(30); Set-Content -LiteralPath '{}' -Value $PID; while (-not (Test-Path -LiteralPath '{}')) {{ if ((Get-Date) -ge $deadline) {{ exit 3 }}; Start-Sleep -Milliseconds 25 }}; Set-Content -LiteralPath '{}' -Value survived",
         powershell_literal(&ready_marker),
@@ -654,14 +655,14 @@ fn elevated_capture_emits_output_and_preserves_descendant_after_normal_exit() {
     );
     let parent_command = format!(
         "Write-Output ELEVATED-CAPTURE-DIRECT; {}",
-        start_powershell_child(&pwsh, codex_home.path(), &descendant_command, &parent_tail,),
+        start_powershell_child(&pwsh, workspace.path(), &descendant_command, &parent_tail,),
     );
     let permission_profile = PermissionProfile::workspace_write();
     // The test command writes only its own lifecycle markers.
     let result = run_windows_sandbox_capture_for_permission_profile_elevated(
         ElevatedSandboxProfileCaptureRequest {
             permission_profile: &permission_profile,
-            workspace_roots: &workspace_roots_for(cwd.as_path()),
+            workspace_roots: &workspace_roots_for(workspace.path()),
             codex_home: codex_home.path(),
             command: vec![
                 pwsh.display().to_string(),
@@ -669,7 +670,7 @@ fn elevated_capture_emits_output_and_preserves_descendant_after_normal_exit() {
                 "-Command".to_string(),
                 parent_command,
             ],
-            cwd: cwd.as_path(),
+            cwd: workspace.path(),
             env_map: HashMap::new(),
             timeout_ms: Some(10_000),
             cancellation: None,
@@ -678,7 +679,7 @@ fn elevated_capture_emits_output_and_preserves_descendant_after_normal_exit() {
             network_proxy_restricting_sid: None,
             read_roots_override: None,
             read_roots_include_platform_defaults: true,
-            write_roots_override: Some(&[codex_home.path().to_path_buf()]),
+            write_roots_override: Some(&[workspace.path().to_path_buf()]),
             deny_read_paths_override: &[],
             deny_write_paths_override: &[],
         },
@@ -745,10 +746,11 @@ fn elevated_capture_cancellation_terminates_descendants_without_timeout() {
     let _guard = legacy_process_test_guard();
     let _account_lock = lock_elevated_sandbox_test_accounts()
         .unwrap_or_else(|error| panic!("lock elevated sandbox test accounts: {error:#}"));
-    let cwd = sandbox_cwd();
+    // Lifecycle data must stay outside the protected sandbox control directory.
+    let workspace = TempDir::new().expect("create writable lifecycle workspace");
     let codex_home = sandbox_home("elevated-capture-cancel");
-    let descendant_marker = codex_home.path().join("descendant-survived");
-    let ready_marker = codex_home.path().join("descendant-started");
+    let descendant_marker = workspace.path().join("descendant-survived");
+    let ready_marker = workspace.path().join("descendant-started");
     let descendant_command = format!(
         "Set-Content -LiteralPath '{}' -Value $PID; Start-Sleep -Seconds 1; Set-Content -LiteralPath '{}' -Value survived",
         powershell_literal(&ready_marker),
@@ -756,7 +758,7 @@ fn elevated_capture_cancellation_terminates_descendants_without_timeout() {
     );
     let parent_command = start_powershell_child(
         &pwsh,
-        codex_home.path(),
+        workspace.path(),
         &descendant_command,
         "Start-Sleep -Seconds 30",
     );
@@ -785,7 +787,7 @@ fn elevated_capture_cancellation_terminates_descendants_without_timeout() {
     let result = run_windows_sandbox_capture_for_permission_profile_elevated(
         ElevatedSandboxProfileCaptureRequest {
             permission_profile: &permission_profile,
-            workspace_roots: &workspace_roots_for(cwd.as_path()),
+            workspace_roots: &workspace_roots_for(workspace.path()),
             codex_home: codex_home.path(),
             command: vec![
                 pwsh.display().to_string(),
@@ -793,7 +795,7 @@ fn elevated_capture_cancellation_terminates_descendants_without_timeout() {
                 "-Command".to_string(),
                 parent_command,
             ],
-            cwd: cwd.as_path(),
+            cwd: workspace.path(),
             env_map: HashMap::new(),
             timeout_ms: Some(30_000),
             cancellation: Some(cancellation),
@@ -802,7 +804,7 @@ fn elevated_capture_cancellation_terminates_descendants_without_timeout() {
             network_proxy_restricting_sid: None,
             read_roots_override: None,
             read_roots_include_platform_defaults: true,
-            write_roots_override: Some(&[codex_home.path().to_path_buf()]),
+            write_roots_override: Some(&[workspace.path().to_path_buf()]),
             deny_read_paths_override: &[],
             deny_write_paths_override: &[],
         },
@@ -841,14 +843,15 @@ async fn assert_elevated_tty_descendant_lifecycle(
     pwsh: &Path,
     lifecycle: ElevatedTtyDescendantLifecycle,
 ) {
-    let cwd = sandbox_cwd();
+    // Lifecycle data must stay outside the protected sandbox control directory.
+    let workspace = TempDir::new().expect("create writable lifecycle workspace");
     let codex_home = sandbox_home(match lifecycle {
         ElevatedTtyDescendantLifecycle::Terminate => "elevated-tty-descendant-terminate",
         ElevatedTtyDescendantLifecycle::Preserve => "elevated-tty-descendant-preserve",
     });
-    let ready_marker = codex_home.path().join("descendant-started");
-    let release_marker = codex_home.path().join("release-descendant");
-    let survival_marker = codex_home.path().join("descendant-survived");
+    let ready_marker = workspace.path().join("descendant-started");
+    let release_marker = workspace.path().join("release-descendant");
+    let survival_marker = workspace.path().join("descendant-survived");
     let child_tail = match lifecycle {
         ElevatedTtyDescendantLifecycle::Terminate => "Start-Sleep -Seconds 30".to_string(),
         ElevatedTtyDescendantLifecycle::Preserve => format!(
@@ -869,11 +872,11 @@ async fn assert_elevated_tty_descendant_lifecycle(
         ),
     };
     let parent_command =
-        start_powershell_child(pwsh, codex_home.path(), &child_command, &parent_tail);
+        start_powershell_child(pwsh, workspace.path(), &child_command, &parent_tail);
     let permission_profile = PermissionProfile::workspace_write();
     let spawned = spawn_windows_sandbox_session_elevated_for_permission_profile(
         &permission_profile,
-        workspace_roots_for(cwd.as_path()).as_slice(),
+        workspace_roots_for(workspace.path()).as_slice(),
         codex_home.path(),
         vec![
             pwsh.display().to_string(),
@@ -881,14 +884,14 @@ async fn assert_elevated_tty_descendant_lifecycle(
             "-Command".to_string(),
             parent_command,
         ],
-        cwd.as_path(),
+        workspace.path(),
         HashMap::new(),
         /*proxy_enforced*/ false,
         /*network_proxy_restricting_sid*/ None,
         Some(30_000),
         /*read_roots_override*/ None,
         /*read_roots_include_platform_defaults*/ true,
-        /*write_roots_override*/ Some(&[codex_home.path().to_path_buf()]),
+        /*write_roots_override*/ Some(&[workspace.path().to_path_buf()]),
         &[],
         &[],
         /*tty*/ true,

@@ -88,7 +88,7 @@ fn candidate(
         normalized_score: FixedQ32::ONE,
         ood: ProbabilityQ32::ZERO,
         support_digest: digest(support),
-        contradiction_group_digest: None,
+        contradiction_evidence: None,
         generation_vector_digest: cue().snapshot_key.vector_digest,
     }
 }
@@ -133,7 +133,7 @@ fn policy() -> RetrievalPolicyV1 {
             },
         ],
         maximum_results: 8,
-        minimum_total_score: FixedQ32::from_raw(1),
+        minimum_total_score: FixedQ32::from_raw(/*raw*/ 1),
         maximum_ood: ProbabilityQ32::ONE,
         minimum_distinct_channels: 2,
         abstain_on_contradiction: true,
@@ -149,7 +149,7 @@ fn lexical_policy() -> RetrievalPolicyV1 {
             maximum_candidates: 16,
         }],
         maximum_results: 8,
-        minimum_total_score: FixedQ32::from_raw(1),
+        minimum_total_score: FixedQ32::from_raw(/*raw*/ 1),
         maximum_ood: ProbabilityQ32::ONE,
         minimum_distinct_channels: 1,
         abstain_on_contradiction: true,
