@@ -112,6 +112,14 @@ impl fmt::Debug for LearningArtifactOwnerService {
 }
 
 impl LearningArtifactOwnerService {
+    #[cfg(test)]
+    pub(crate) fn read_owned_store_file_for_test(
+        &self,
+        path: &std::path::Path,
+    ) -> std::io::Result<Vec<u8>> {
+        self.host.read_owned_store_file_for_test(path)
+    }
+
     pub fn open(
         config: LearningArtifactOwnerServiceConfigV1,
     ) -> Result<Self, LearningArtifactOwnerServiceError> {

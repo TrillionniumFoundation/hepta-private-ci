@@ -413,6 +413,28 @@ impl Drop for LearningArtifactOwnerHost {
 }
 
 impl LearningArtifactOwnerHost {
+    #[cfg(test)]
+    pub(crate) fn read_owned_store_file_for_test(&self, path: &Path) -> std::io::Result<Vec<u8>> {
+        use std::io::Seek;
+        use std::io::SeekFrom;
+
+        let path = fs::canonicalize(path)?;
+        if path != self.root.join("writer").join("owner.lock") {
+            return fs::read(path);
+        }
+        // A second Windows handle cannot read the range this owner has locked.
+        // Use the original handle and restore its cursor without releasing the fence.
+        let mut file = &self.writer_fence;
+        let position = file.stream_position()?;
+        file.rewind()?;
+        let mut bytes = Vec::new();
+        let read = file.read_to_end(&mut bytes);
+        let restore = file.seek(SeekFrom::Start(position));
+        read?;
+        restore?;
+        Ok(bytes)
+    }
+
     fn store_reader(&self) -> ArtifactOwnerStoreReader<'_> {
         ArtifactOwnerStoreReader {
             root: &self.root,

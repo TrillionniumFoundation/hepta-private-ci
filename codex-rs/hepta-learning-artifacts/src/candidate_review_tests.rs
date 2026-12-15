@@ -290,14 +290,20 @@ fn fixture() -> Fixture {
     }
 }
 
-fn bytes_beneath(root: &Path) -> BTreeMap<PathBuf, Vec<u8>> {
+fn bytes_beneath(
+    root: &Path,
+    publisher: &ScientificCandidatePublisherV1,
+) -> BTreeMap<PathBuf, Vec<u8>> {
     let mut files = BTreeMap::new();
     for entry in must(fs::read_dir(root)) {
         let path = must(entry).path();
         if path.is_dir() {
-            files.extend(bytes_beneath(&path));
+            files.extend(bytes_beneath(&path, publisher));
         } else {
-            files.insert(path.clone(), must(fs::read(path)));
+            files.insert(
+                path.clone(),
+                must(publisher.service.read_owned_store_file_for_test(&path)),
+            );
         }
     }
     files
@@ -349,7 +355,7 @@ fn accepted_measurements_publish_only_a_candidate_and_preserve_baseline() {
         policy(),
         signer(&reviewer_key, "reviewer"),
     ));
-    let before_retry = bytes_beneath(&directory);
+    let before_retry = bytes_beneath(&directory, &publisher);
     assert!(matches!(
         publisher.publish(
             request.clone(),
@@ -359,7 +365,7 @@ fn accepted_measurements_publish_only_a_candidate_and_preserve_baseline() {
             LearningArtifactOwnerServiceError::NonMonotonicTime
         ))
     ));
-    assert_eq!(bytes_beneath(&directory), before_retry);
+    assert_eq!(bytes_beneath(&directory, &publisher), before_retry);
     // Reopening observed time 21. A legitimate retry must use the host's
     // current time while preserving the original signed publication intent.
     let mut request = request;
@@ -378,7 +384,7 @@ fn accepted_measurements_publish_only_a_candidate_and_preserve_baseline() {
 #[test]
 fn missing_and_each_failed_measurement_leave_all_owner_bytes_unchanged() {
     let mut f = fixture();
-    let before = bytes_beneath(&f.directory);
+    let before = bytes_beneath(&f.directory, &f.publisher);
     assert!(matches!(
         f.publisher
             .publish(f.request.clone(), ScientificReviewEvidenceV1::Missing),
@@ -406,7 +412,7 @@ fn missing_and_each_failed_measurement_leave_all_owner_bytes_unchanged() {
                     )
                     .is_err()
             );
-            assert_eq!(bytes_beneath(&f.directory), before);
+            assert_eq!(bytes_beneath(&f.directory, &f.publisher), before);
         }
     }
     assert_eq!(f.publisher.registry().records().len(), 1);
@@ -415,7 +421,7 @@ fn missing_and_each_failed_measurement_leave_all_owner_bytes_unchanged() {
 #[test]
 fn every_signed_field_and_measurement_is_covered_by_signature() {
     let mut f = fixture();
-    let before = bytes_beneath(&f.directory);
+    let before = bytes_beneath(&f.directory, &f.publisher);
     let mut variants = Vec::new();
     macro_rules! mutate {
         ($field:ident, $value:expr) => {{
@@ -470,14 +476,14 @@ fn every_signed_field_and_measurement_is_covered_by_signature() {
                 )
                 .is_err()
         );
-        assert_eq!(bytes_beneath(&f.directory), before);
+        assert_eq!(bytes_beneath(&f.directory, &f.publisher), before);
     }
 }
 
 #[test]
 fn forged_payload_manifest_policy_and_expiry_reject_before_owner_write() {
     let mut f = fixture();
-    let before = bytes_beneath(&f.directory);
+    let before = bytes_beneath(&f.directory, &f.publisher);
     let mut variants = Vec::new();
     let mut wrong = f.request.clone();
     wrong.payload.push(1);
@@ -503,7 +509,7 @@ fn forged_payload_manifest_policy_and_expiry_reject_before_owner_write() {
                 )
                 .is_err()
         );
-        assert_eq!(bytes_beneath(&f.directory), before);
+        assert_eq!(bytes_beneath(&f.directory, &f.publisher), before);
     }
     f.publisher.policy.total_cost.maximum_upper_bound = 2.0;
     assert!(
@@ -514,13 +520,13 @@ fn forged_payload_manifest_policy_and_expiry_reject_before_owner_write() {
             )
             .is_err()
     );
-    assert_eq!(bytes_beneath(&f.directory), before);
+    assert_eq!(bytes_beneath(&f.directory, &f.publisher), before);
 }
 
 #[test]
 fn current_source_withdrawal_rejects_previously_signed_candidate() {
     let mut f = fixture();
-    let before = bytes_beneath(&f.directory);
+    let before = bytes_beneath(&f.directory, &f.publisher);
     let previous_frontier = f.publisher.service.withdrawal_registry().clone();
     let mut withdrawn = previous_frontier.clone();
     must(withdrawn.append(DatasetWithdrawalNoticeV1 {
@@ -536,7 +542,7 @@ fn current_source_withdrawal_rejects_previously_signed_candidate() {
     must(f.publisher.install_withdrawal_frontier(withdrawn));
     // The current owner persists the valid monotonic withdrawal before it
     // evaluates the now-stale review. Only that authorized write may change it.
-    let after_withdrawal = bytes_beneath(&f.directory);
+    let after_withdrawal = bytes_beneath(&f.directory, &f.publisher);
     assert!(
         after_withdrawal != before,
         "the valid withdrawal must be durable"
@@ -553,13 +559,13 @@ fn current_source_withdrawal_rejects_previously_signed_candidate() {
         ),
         Err(ScientificCandidateReviewError::Admission)
     ));
-    assert_eq!(bytes_beneath(&f.directory), after_withdrawal);
+    assert_eq!(bytes_beneath(&f.directory, &f.publisher), after_withdrawal);
 }
 
 #[test]
 fn correctly_signed_invalid_metrics_still_fail_each_numeric_gate() {
     let mut f = fixture();
-    let before = bytes_beneath(&f.directory);
+    let before = bytes_beneath(&f.directory, &f.publisher);
     for index in 0..3 {
         for defect in 0..6 {
             let mut review = f.review.clone();
@@ -586,7 +592,7 @@ fn correctly_signed_invalid_metrics_still_fail_each_numeric_gate() {
                 ),
                 Err(ScientificCandidateReviewError::GateFailed(_))
             ));
-            assert_eq!(bytes_beneath(&f.directory), before);
+            assert_eq!(bytes_beneath(&f.directory, &f.publisher), before);
         }
     }
     let mut review = f.review.clone();
@@ -601,13 +607,13 @@ fn correctly_signed_invalid_metrics_still_fail_each_numeric_gate() {
         ),
         Err(ScientificCandidateReviewError::GateFailed("total_cost"))
     ));
-    assert_eq!(bytes_beneath(&f.directory), before);
+    assert_eq!(bytes_beneath(&f.directory, &f.publisher), before);
 }
 
 #[test]
 fn validly_readmitted_stale_generation_and_registry_parent_cannot_write() {
     let mut f = fixture();
-    let before = bytes_beneath(&f.directory);
+    let before = bytes_beneath(&f.directory, &f.publisher);
     let mut request = f.request.clone();
     let mut manifest = request.admission.validated_manifest.manifest.clone();
     manifest.generation = generation(1);
@@ -639,13 +645,13 @@ fn validly_readmitted_stale_generation_and_registry_parent_cannot_write() {
         ),
         Err(ScientificCandidateReviewError::Predecessor)
     ));
-    assert_eq!(bytes_beneath(&f.directory), before);
+    assert_eq!(bytes_beneath(&f.directory, &f.publisher), before);
 }
 
 #[test]
 fn independent_host_reviewer_trust_cannot_be_replaced_by_request() {
     let mut f = fixture();
-    let before = bytes_beneath(&f.directory);
+    let before = bytes_beneath(&f.directory, &f.publisher);
     let mut review = f.review.clone();
     review.signature = SigningKey::from_bytes(&[88; 32])
         .sign(&review.signing_bytes())
@@ -675,13 +681,13 @@ fn independent_host_reviewer_trust_cannot_be_replaced_by_request() {
         ),
         Err(ScientificCandidateReviewError::ReviewerAuthority)
     ));
-    assert_eq!(bytes_beneath(&f.directory), before);
+    assert_eq!(bytes_beneath(&f.directory, &f.publisher), before);
 }
 
 #[test]
 fn frozen_task_margin_is_strict_while_retention_and_cost_limits_are_inclusive() {
     let mut f = fixture();
-    let before = bytes_beneath(&f.directory);
+    let before = bytes_beneath(&f.directory, &f.publisher);
     let mut review = f.review.clone();
     if let ScientificMeasurementStatusV1::Measured(value) = &mut review.task {
         value.upper_bound = f.publisher.policy.task.maximum_upper_bound;
@@ -694,7 +700,7 @@ fn frozen_task_margin_is_strict_while_retention_and_cost_limits_are_inclusive() 
         ),
         Err(ScientificCandidateReviewError::GateFailed("task"))
     ));
-    assert_eq!(bytes_beneath(&f.directory), before);
+    assert_eq!(bytes_beneath(&f.directory, &f.publisher), before);
     let mut review = f.review.clone();
     if let ScientificMeasurementStatusV1::Measured(value) = &mut review.retention {
         value.upper_bound = f.publisher.policy.retention.maximum_upper_bound;
@@ -717,7 +723,7 @@ fn acknowledged_artifact_rejects_different_operation_even_with_a_fresh_signature
         f.request.clone(),
         ScientificReviewEvidenceV1::Signed(Box::new(f.review.clone())),
     ));
-    let before = bytes_beneath(&f.directory);
+    let before = bytes_beneath(&f.directory, &f.publisher);
     let mut request = f.request.clone();
     request.operation_id = id("different-operation");
     assert!(matches!(
@@ -727,7 +733,7 @@ fn acknowledged_artifact_rejects_different_operation_even_with_a_fresh_signature
         ),
         Err(ScientificCandidateReviewError::ReviewBinding)
     ));
-    assert_eq!(bytes_beneath(&f.directory), before);
+    assert_eq!(bytes_beneath(&f.directory, &f.publisher), before);
     let mut review = f.review.clone();
     review.operation_id = request.operation_id.clone();
     review.signature = f.reviewer_key.sign(&review.signing_bytes()).to_bytes();
@@ -738,7 +744,7 @@ fn acknowledged_artifact_rejects_different_operation_even_with_a_fresh_signature
         ),
         Err(ScientificCandidateReviewError::Predecessor)
     ));
-    assert_eq!(bytes_beneath(&f.directory), before);
+    assert_eq!(bytes_beneath(&f.directory, &f.publisher), before);
     assert_eq!(
         must(f.publisher.publish(
             f.request.clone(),

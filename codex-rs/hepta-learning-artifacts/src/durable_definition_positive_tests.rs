@@ -62,7 +62,7 @@ fn definition(generation: u64) -> CellDefinitionV2 {
 
 #[test]
 fn normal_publication_replay_and_reopen_preserve_snapshot() {
-    let directory = tempfile::tempdir().expect("private temporary directory");
+    let directory = crate::test_support::artifact_test_dir();
     assert_eq!(
         fs::metadata(directory.path())
             .expect("directory metadata")
