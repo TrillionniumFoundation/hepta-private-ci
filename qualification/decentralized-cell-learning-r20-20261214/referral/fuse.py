@@ -4,6 +4,10 @@ sys.path.insert(0,str(D.parent/'expansion'))
 from specialize import specialize,Host,digest,read
 from shift import inject,SETS
 
+def snapshot(endpoint):
+    # The upstream API returns its live database object. A cache must own a copy.
+    return endpoint.get_details_by_id(LINE['line_id']).model_copy(deep=True)
+
 class Cache:
     def __init__(self,tool,owner,values):
         self.tool=tool
@@ -23,7 +27,7 @@ def simulate(s,key,env,route,fn,plan,compact):
     w=inject(s,key,SETS[goal[0]] if env else ())
     host=Host(w,plan[goal[0]] if compact else ())
     if compact:
-        line=host.tools.get_details_by_id(LINE['line_id'])
+        line=snapshot(host.tools)
         host.sync_tools()
         expired=bool(line.contract_end_date and line.contract_end_date<TODAY)
         active=str(line.status)=='LineStatus.ACTIVE'
@@ -44,7 +48,8 @@ def simulate(s,key,env,route,fn,plan,compact):
         host.tools=Cache(host.tools,host,{'get_details_by_id':line})
         host.user_tools=Cache(host.user_tools,host,{'check_network_status':net})
         # A probe must preserve the reused line datum in this frozen simulator.
-        assert w.tools.get_details_by_id(LINE['line_id'])==line
+        after=w.tools.get_details_by_id(LINE['line_id'])
+        assert after is not line and after.model_dump(mode='json')==line.model_dump(mode='json')
         cost=0
     else:
         x,probe,_=observations(w,True)

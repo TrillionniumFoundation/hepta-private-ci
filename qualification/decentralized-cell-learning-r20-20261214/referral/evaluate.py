@@ -15,7 +15,7 @@ TRANS='transfer_to_human_agents'
 TODAY=date(2025,2,25)
 ALL=list(product([0,1],repeat=3))
 def observations(w,interactive):
-    line=w.tools.get_details_by_id(LINE['line_id'])
+    line=w.tools.get_details_by_id(LINE['line_id']).model_copy(deep=True)
     w.sync_tools()
     def sim():
         reply=w.user_tools.check_sim_status()
@@ -30,6 +30,19 @@ def observations(w,interactive):
         current=sim()
     active=str(line.status)=='LineStatus.ACTIVE'
     return (int(expired),int('locked' in current),int(active)),applied,missing
+
+def sim_only(read_status,reseat,sync):
+    # No line object, contract date, task ID, ground truth or reference probe bit.
+    current=read_status()
+    sync()
+    applied='No SIM card' in current
+    if applied:
+        reseat()
+        sync()
+        current=read_status()
+        sync()
+        assert 'No SIM card' not in current
+    return int('locked' in current),applied
 
 def transferred(s,k):
     return int('ACTION' in s.tasks[k]['evaluation_criteria']['reward_basis'])
@@ -91,14 +104,29 @@ def ceiling(rows):
 
 def evaluate(s,keys,fn,route,panels):
     meta=collections.Counter()
+    blind=collections.Counter()
+    passive=[]
     rowdata={k:[] for k in ['sensors','base','after','extended','no_contract','no_lock']}
     per={key:collections.Counter() for key in panels}
     for key in keys:
+        # A separately reset simulator never obtains a line query for this route.
+        trial=s.reset(key)
+        locked,inserted=sim_only(trial.user_tools.check_sim_status,
+                                 trial.user_tools.reseat_sim_card,trial.sync_tools)
+        proposed=route(locked<<1)
+        assert proposed==route((locked<<1)|4)==locked
         w=s.reset(key)
         sensor=json.dumps([s.goal(key),observe(w)],sort_keys=True)
         raw,_,missing=observations(w,False)
         x,probe,_=observations(w,True)
         y=transferred(s,key)
+        passive.append((locked,y))
+        assert inserted==missing and (not probe or inserted)
+        blind.update(n=1,reads=1+int(inserted),writes=int(inserted),
+                     extra_probes=int(inserted and not probe),routed=proposed,
+                     hits=int(y==proposed),false_positive=int(not y and proposed),
+                     false_negative=int(y and not proposed),
+                     post_mask_disagreement=int(proposed!=x[1]))
         for k,values in dict(sensors=sensor,base=raw[1:],after=x[1:],extended=x,no_contract=(0,*x[1:]),no_lock=(x[0],0,x[2])).items():
             rowdata[k].append((values,y))
         for method,pack in panels.items():
@@ -141,7 +169,8 @@ def evaluate(s,keys,fn,route,panels):
             meta['fixed_clean']+=int(ok and not(set(seq)-set(reference(s,key))))
         meta['writes']+=len(seq)
     meta['combined']=meta['fixed']+meta['handoff_and_assertions']
-    return dict(result=meta,oracle={k:ceiling(v)for k,v in rowdata.items()},ablations=per)
+    assert blind['hits']+blind['false_positive']+blind['false_negative']==blind['n']
+    return dict(result=meta,sim_only=dict(summary=blind,oracle=ceiling(passive)),oracle={k:ceiling(v)for k,v in rowdata.items()},ablations=per)
 def run(tau,repo,tmp):
     s=Suite(tau)
     examples=samples(s)

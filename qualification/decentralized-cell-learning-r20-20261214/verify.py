@@ -85,6 +85,7 @@ assert source==(p/'merged.hia').read_bytes()
         ('slots','check_archive.py'),('tariff','audit.py'),('growth','check.py'),('gates','test_gates.py')]:
         execute(folder,cmd)
     execute('drift','check.py')
+    execute('referral','check.py')
     assert json.loads(execute('drift','value.py'))==read('drift/value.json')
     assert read('sequence/stop.json')['conditional_bounds'][0][1]==10961
     assert read('port/results.json')['totals']['provable_on_sample']==15607
