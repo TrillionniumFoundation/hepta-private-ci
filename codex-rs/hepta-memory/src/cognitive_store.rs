@@ -375,7 +375,15 @@ impl CognitiveStore {
             .open_durable_evidence_pool(&path)
             .await
             .map_err(unavailable)?;
-        MIGRATOR.run(&pool).await.map_err(classify_migrate_error)?;
+        let mut migration = pool
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .map_err(unavailable)?;
+        MIGRATOR
+            .run(&mut *migration)
+            .await
+            .map_err(classify_migrate_error)?;
+        migration.commit().await.map_err(unavailable)?;
         #[cfg(not(unix))]
         protect_database_file(&path)?;
         sqlx::query(
@@ -1786,3 +1794,7 @@ fn protect_database_file(_path: &Path) -> Result<(), CognitiveStoreError> {
 #[cfg(test)]
 #[path = "cognitive_schema_tests.rs"]
 mod schema_tests;
+
+#[cfg(test)]
+#[path = "cognitive_migration_atomicity_tests.rs"]
+mod migration_atomicity_tests;
