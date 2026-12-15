@@ -39,7 +39,7 @@ async fn health_tracks_real_task_state_without_socket_capabilities() -> TestResu
     Ok(())
 }
 
-#[cfg(not(unix))]
+#[cfg(not(any(unix, windows)))]
 #[tokio::test]
 async fn owner_control_refuses_without_changing_missing_or_existing_paths() -> TestResult {
     let temp = TempDir::new()?;
@@ -84,4 +84,44 @@ fn socket_directory_image(
         .collect::<std::io::Result<Vec<_>>>()?;
     image.sort();
     Ok(image)
+}
+
+#[cfg(windows)]
+#[tokio::test]
+async fn owner_control_pipe_preserves_missing_and_existing_filesystem_identifiers() -> TestResult {
+    let temp = TempDir::new()?;
+    let fake = Arc::new(FakeTransport::default());
+    let (state, _) = state(&temp, fake).await?;
+    let missing_parent = temp.path().join("missing-control");
+    let existing_parent = temp.path().join("existing-control");
+    std::fs::create_dir(&existing_parent)?;
+    let existing_socket = existing_parent.join("control.sock");
+    std::fs::write(&existing_socket, b"existing rendezvous must survive")?;
+    let sentinel = existing_parent.join("sentinel");
+    std::fs::write(&sentinel, b"unrelated owner data")?;
+    let before = socket_directory_image(&existing_parent)?;
+
+    for endpoint in [missing_parent.join("control.sock"), existing_socket] {
+        let server = MatrixdControlServer::bind(
+            endpoint.clone(),
+            Arc::clone(&state),
+            CancellationToken::new(),
+        )
+        .await?;
+        assert!(!missing_parent.try_exists()?);
+        assert_eq!(socket_directory_image(&existing_parent)?, before);
+        assert!(
+            MatrixdControlServer::bind(
+                endpoint,
+                Arc::clone(&state),
+                CancellationToken::new(),
+            )
+            .await
+            .is_err()
+        );
+        drop(server);
+        assert!(!missing_parent.try_exists()?);
+        assert_eq!(socket_directory_image(&existing_parent)?, before);
+    }
+    Ok(())
 }
