@@ -9,6 +9,7 @@ import sys
 
 import numpy as np
 import flow
+from inference import load_checkpoint
 from experiment import load_data, metrics
 from manifest import verify
 from summarize import aggregate
@@ -57,6 +58,10 @@ def main():
         np.testing.assert_allclose(pred,exact,rtol=0,atol=2e-10)
         score = metrics(pred,y,groups)
         require(score["correct"]==r[task+"_13_hx"]["test"]["correct"],"checkpoint "+task)
+        direct = load_checkpoint(task,"direct")
+        pred = flow.run("hx",direct,x)[0]
+        target = read("active_edit.json")[task]["blocks"][0]["direct"]["test"]
+        require(metrics(pred,y,groups)["correct"]==target["correct"],"direct "+task)
     colab = read("colab_result.json")
     require(colab["device"]=="cuda" and colab["test_hits"]==303,"T4 first run")
     require(max(colab["torch.float64"].values())<1e-12, "T4 double")
@@ -72,7 +77,7 @@ def main():
     for run in read("stack.json")["results"]:
         for task in ("audio","digits"):
             require(run[task]["muted_acc"]<.12,"mute control")
-    for f in (["hia/verify_native.py"],["-m","unittest","test_flow","test_baselines"]):
+    for f in (["rust_inference/direct_verify.py"],["validate_extras.py"],["hia/verify_native.py"],["-m","unittest","test_flow","test_baselines"]):
         subprocess.run([sys.executable,*f],check=True)
     print("Verified tree, grouped results, HIA returns, T4 replay artifact and available checkpoints.")
 
