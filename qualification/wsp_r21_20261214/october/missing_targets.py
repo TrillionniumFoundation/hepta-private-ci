@@ -15,10 +15,7 @@ for key in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ[key] = "1"
 import numpy as np
 
-HERE = Path(__file__).resolve().parent
-PRIOR = HERE.parents[1] / "wsp_r20_20261214"
-sys.path.insert(0, str(PRIOR / "october"))
-import match
+import input_guard
 
 
 def bounds(x, y, missing, query, ridge=16.0, target_bound=4.0):
@@ -57,14 +54,9 @@ def bounds(x, y, missing, query, ridge=16.0, target_bound=4.0):
 
 
 def inspect(root):
-    published = json.loads((PRIOR / "october/fit.json").read_text())
-    days = match.DATES[:8]
-    if days != published["fit"]:
-        raise ValueError("fit dates differ")
-    for day, digest in zip(days, published["data"]):
-        if match.digest(root / f"{day:02}.npz") != digest:
-            raise ValueError("fitting input is not the published R20 checkpoint input")
-    panels = [match.read(root, d, "Y") for d in days]
+    guarded, panels, match = input_guard.load_verified_fit(root)
+    published = guarded["verified_fit"]
+    days = published["fit"]
     x = np.vstack([match.features(p, "direct") for p in panels])
     y = np.concatenate([match.target(p, "direct") for p in panels])
     missing = np.concatenate([np.isnan(p["pay"][p["ix"], 1, 0]) for p in panels])
@@ -91,7 +83,9 @@ def inspect(root):
             "ridge": 16, "unknown_target_interval": [-4, 4],
             "normal_residual": result["normal_residual"],
             "solve_residual": result["solve_residual"], "states": rows,
-            "changes_primary_protocol": False, "outward_rounding": False}
+            "verified_input": guarded,
+            "changes_primary_protocol": False, "outward_rounding": False,
+            "establishes_action_or_ndu_stability": False}
 
 
 if __name__ == "__main__":
