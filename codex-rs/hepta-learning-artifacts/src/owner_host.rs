@@ -81,6 +81,15 @@ pub use current_closure::ArtifactWithdrawnCurrentClosureV1;
 pub use current_reader::ArtifactOwnerCurrentReaderV1;
 use current_reader::ArtifactOwnerStoreReader;
 
+#[cfg(target_os = "linux")]
+#[path = "owner_original_reader.rs"]
+mod original_reader;
+#[cfg(target_os = "linux")]
+#[path = "owner_withdrawal_frontier.rs"]
+mod withdrawal_frontier;
+#[cfg(target_os = "linux")]
+pub use original_reader::LearningArtifactReadViewV1;
+
 const MAX_TRUSTED_SIGNERS: usize = 32;
 const MAX_HEAD_RECORDS: usize = 4_096;
 const MAX_SMALL_RECORD_BYTES: usize = 16 * 1024;

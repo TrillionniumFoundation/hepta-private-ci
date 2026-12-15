@@ -27,6 +27,13 @@ use crate::EventBuffer;
 use crate::RunReceipt;
 use crate::RuntimeComposition;
 
+#[path = "notes_objective_state.rs"]
+mod notes_objective;
+pub use notes_objective::AgentdNotesObjectiveConfig;
+
+#[path = "notes_organ_state.rs"]
+mod notes_organ;
+
 #[path = "state_control.rs"]
 mod control;
 #[path = "state_current_objective.rs"]
@@ -34,6 +41,9 @@ mod current_objective;
 pub(crate) use current_objective::CurrentObjectiveReadV1;
 
 pub(crate) struct AgentdState {
+    #[cfg(target_os = "linux")]
+    pub(crate) notes_organ_root: std::sync::OnceLock<Arc<crate::AgentdRootAuthoritySession>>,
+    pub(crate) notes_objective: std::sync::OnceLock<AgentdNotesObjectiveConfig>,
     pub(crate) native_memory_factory: std::sync::OnceLock<
         Arc<crate::native_memory_factory_lifecycle::NativeMemoryFactoryLifecycle>,
     >,
@@ -79,10 +89,12 @@ struct RuntimeState {
     current_generation: u64,
     lifecycle: AgentLifecycle,
     app_server_ready: bool,
+    notes_organ_ready: bool,
     critical_stores_ready: bool,
     revocation_ready: bool,
     required_ports_ready: bool,
     admission_open: bool,
+    drain_requested: bool,
     fenced: bool,
 }
 
@@ -201,6 +213,9 @@ impl AgentdState {
         })?;
         let prompt_pipeline = Arc::new(prompt_pipeline);
         Ok(Self {
+            #[cfg(target_os = "linux")]
+            notes_organ_root: std::sync::OnceLock::new(),
+            notes_objective: std::sync::OnceLock::new(),
             native_memory_factory: std::sync::OnceLock::new(),
             native_memory_cell: std::sync::OnceLock::new(),
             #[cfg(unix)]
@@ -224,10 +239,12 @@ impl AgentdState {
                 current_generation: identity.spawn_generation,
                 lifecycle: AgentLifecycle::Starting,
                 app_server_ready: false,
+                notes_organ_ready: false,
                 critical_stores_ready: false,
                 revocation_ready: false,
                 required_ports_ready: false,
                 admission_open: false,
+                drain_requested: false,
                 fenced: false,
             }),
             identity,
@@ -448,10 +465,13 @@ impl AgentdState {
                 AgentLifecycle::Draining | AgentLifecycle::Stopped | AgentLifecycle::Failed
             ) {
                 runtime.app_server_ready = false;
+                runtime.notes_organ_ready = false;
                 runtime.required_ports_ready = false;
+                runtime.drain_requested = true;
             }
             if runtime.lifecycle == AgentLifecycle::Running
-                && runtime.app_server_ready
+                && (runtime.app_server_ready || runtime.notes_organ_ready)
+                && !runtime.drain_requested
                 && runtime.critical_stores_ready
                 && runtime.revocation_ready
                 && runtime.required_ports_ready
@@ -518,6 +538,9 @@ impl AgentdState {
 
     pub(crate) fn mark_app_server_ready(&self) -> Result<(), AgentdError> {
         let mut runtime = self.runtime.lock().map_err(poisoned_state)?;
+        if runtime.drain_requested {
+            return Ok(());
+        }
         if !runtime.app_server_ready {
             runtime.app_server_ready = true;
             runtime.required_ports_ready = true;
@@ -541,7 +564,9 @@ impl AgentdState {
             factory.begin_drain();
         }
         let mut runtime = self.runtime.lock().map_err(poisoned_state)?;
+        runtime.drain_requested = true;
         runtime.app_server_ready = false;
+        runtime.notes_organ_ready = false;
         runtime.required_ports_ready = false;
         runtime.admission_open = false;
         self.app_server_drain.request_drain();
@@ -618,6 +643,7 @@ impl AgentdState {
         }
         if let Ok(mut runtime) = self.runtime.lock() {
             runtime.app_server_ready = false;
+            runtime.notes_organ_ready = false;
             runtime.required_ports_ready = false;
             runtime.admission_open = false;
             runtime.fenced = true;
@@ -840,7 +866,7 @@ impl AgentdState {
     }
 
     fn require_current_run_start(&self, record: &RunStartRecordV1) -> Result<u64, AgentdError> {
-        crate::authbus_ingress::require_ready(self)?;
+        crate::authbus_ingress::require_objective_ready(self)?;
         let now_ms = crate::authbus_ingress::now_ms()?;
         let current_generation = self
             .runtime

@@ -159,6 +159,7 @@ mod cognitive_marker;
 
 #[path = "production_reconciliation_cursor.rs"]
 mod reconciliation_cursor;
+pub(crate) use reconciliation_cursor::ReconciliationCursor;
 #[path = "production_terminal_journal.rs"]
 mod terminal_journal;
 
@@ -1084,11 +1085,27 @@ impl ProductionDurableWriter {
         .await
     }
 
-    async fn reconcile_target_batch_with_cursor<T>(
+    pub(crate) async fn reconcile_target_batch_with_cursor<T>(
         &self,
         target: &T,
         limit: usize,
         cursor: &reconciliation_cursor::ReconciliationCursor,
+    ) -> Result<usize, ProductionWriterError>
+    where
+        T: FinalUseProductionOutboxTarget + ?Sized,
+    {
+        self.reconcile_target_batch_with_cursor_and_notes_retirement(
+            target, limit, cursor, /*notes_retirement_operation*/ None,
+        )
+        .await
+    }
+
+    pub(crate) async fn reconcile_target_batch_with_cursor_and_notes_retirement<T>(
+        &self,
+        target: &T,
+        limit: usize,
+        cursor: &reconciliation_cursor::ReconciliationCursor,
+        notes_retirement_operation: Option<&str>,
     ) -> Result<usize, ProductionWriterError>
     where
         T: FinalUseProductionOutboxTarget + ?Sized,
@@ -1101,7 +1118,13 @@ impl ProductionDurableWriter {
         }
         if target.destination_id() != crate::HOS2_DESTINATION_V1 {
             return self
-                .reconcile_target_batch_with_owner(target, limit, cursor, /*hos2_owner*/ None)
+                .reconcile_target_batch_with_owner(
+                    target,
+                    limit,
+                    cursor,
+                    /*hos2_owner*/ None,
+                    notes_retirement_operation,
+                )
                 .await;
         }
         // Every current caller enters through this cursor wrapper. Keep the
@@ -1111,7 +1134,13 @@ impl ProductionDurableWriter {
             return Ok(0);
         };
         let result = self
-            .reconcile_target_batch_with_owner(target, limit, cursor, Some(&mut owner))
+            .reconcile_target_batch_with_owner(
+                target,
+                limit,
+                cursor,
+                Some(&mut owner),
+                notes_retirement_operation,
+            )
             .await;
         owner.complete();
         result
@@ -1123,6 +1152,7 @@ impl ProductionDurableWriter {
         limit: usize,
         cursor: &reconciliation_cursor::ReconciliationCursor,
         mut hos2_owner: Option<&mut Hos2OwnerUse<'_>>,
+        notes_retirement_operation: Option<&str>,
     ) -> Result<usize, ProductionWriterError>
     where
         T: FinalUseProductionOutboxTarget + ?Sized,
@@ -1246,7 +1276,13 @@ impl ProductionDurableWriter {
             }
         }
         // A failed ACK retains the durable source terminal result for a later retry.
-        let _ = self.retry_notes_retirement(target).await;
+        // Explicit old-Notes recovery attempts only its selected receipt once;
+        // ordinary targets keep the existing destination-latest selection.
+        if let Some(operation_id) = notes_retirement_operation {
+            let _ = self.retire_notes_receipt(target, operation_id).await;
+        } else {
+            let _ = self.retry_notes_retirement(target).await;
+        }
         let _ = self.retry_calculator_retirement(target).await;
         Ok(reconciled)
     }

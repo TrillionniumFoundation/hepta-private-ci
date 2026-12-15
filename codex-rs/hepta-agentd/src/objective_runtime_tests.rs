@@ -88,6 +88,7 @@ fn state_with(record: RunStartRecordV1) -> (TempDir, ObjectiveHostState) {
         ObjectiveHostState {
             journal,
             highest_sequences,
+            notes_cursor: 0,
         },
     )
 }

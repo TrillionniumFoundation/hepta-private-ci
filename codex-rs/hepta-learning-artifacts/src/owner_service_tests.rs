@@ -809,3 +809,7 @@ mod clock_positive_tests;
 
 #[path = "typed_candidate_owner_positive_tests.rs"]
 mod typed_candidate_owner_positive_tests;
+
+#[cfg(target_os = "linux")]
+#[path = "owner_read_view_tests.rs"]
+mod original_read_view;

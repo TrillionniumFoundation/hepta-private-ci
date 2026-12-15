@@ -90,3 +90,33 @@ impl LearningArtifactOwnerHost {
         sync_owner_directory(&writer)
     }
 }
+
+/// Compare the original physical snapshot with this store's current authenticated
+/// withdrawal floor. Reading this record does not authenticate a new frontier.
+#[cfg(target_os = "linux")]
+pub(super) fn require_original_read_view_floor(
+    root: &std::path::Path,
+    registry_id: &codex_hepta_types::StableId,
+    registry: &DatasetWithdrawalRegistry,
+    binding: Digest32,
+) -> Result<(), ArtifactOwnerHostError> {
+    let snapshot = registry.snapshot();
+    let scope = snapshot
+        .scope()
+        .ok_or(ArtifactOwnerHostError::WithdrawalFloorConflict)?;
+    if binding.is_zero() || snapshot.records().len() > MAX_DURABLE_ARTIFACT_RECORDS {
+        return Err(ArtifactOwnerHostError::WithdrawalFloorConflict);
+    }
+    let registry_id = Digest32::of_bytes(registry_id.as_str().as_bytes());
+    let scope_digest = scope.digest();
+    let count = snapshot.records().len();
+    let head = registry.head_digest();
+    let expected = format!(
+        "HEPTA-WITHDRAWAL-FLOOR-V1\n{registry_id}\n{scope_digest}\n{binding}\n{count}\n{head}\n"
+    );
+    let path = root.join("writer").join(WITHDRAWAL_FLOOR_NAME);
+    if read_small_record(&path, MAX_FLOOR_BYTES)? != expected.as_bytes() {
+        return Err(ArtifactOwnerHostError::WithdrawalFloorConflict);
+    }
+    Ok(())
+}

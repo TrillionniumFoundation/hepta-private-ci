@@ -214,6 +214,8 @@ pub use owner_host::ArtifactOwnerVerifierV1;
 pub use owner_host::ArtifactPublicationRetirementV1;
 pub use owner_host::ArtifactWithdrawnCurrentClosureV1;
 pub use owner_host::LearningArtifactOwnerHost;
+#[cfg(target_os = "linux")]
+pub use owner_host::LearningArtifactReadViewV1;
 pub use owner_host::SignedArtifactWriterLeaseV1;
 pub use owner_host::SignedCurrentArtifactHeadV1;
 pub use owner_host::TrustedArtifactSignerV1;

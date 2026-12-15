@@ -71,6 +71,7 @@ pub async fn run(
         .map(std::path::Path::to_path_buf);
     let ranker = config.cognitive_ranker();
     let mut production_writer_host = config.production_writer_host();
+    let notes_objective = config.notes_objective();
     let native_memory_cell = config.native_memory_cell();
     let native_memory_registration = config.native_memory_registration();
     if native_memory_registration.is_some()
@@ -112,6 +113,17 @@ pub async fn run(
     let intelligence_product = config.intelligence_product_runner();
     let intelligence_invocation = config.intelligence_invocation_provider();
     let objective_input_owner = config.objective_input_owner();
+    if notes_objective.is_some()
+        && (production_writer_host.is_none()
+            || objective_profile_file.is_none()
+            || intuition_policy_host.is_some()
+            || intelligence_product.is_some()
+            || intelligence_invocation.is_some())
+    {
+        return Err(AgentdError::Invalid(
+            "Notes Objective requires its original writer/profile without another canonical executor".into(),
+        ));
+    }
     let (identity, registry, writer_lock) = config.into_parts();
     let _writer_lock = writer_lock;
     let federation_owner_layouts = registry
@@ -126,6 +138,12 @@ pub async fn run(
         registry,
         EVENT_CAPACITY,
     )?);
+    if let Some(notes) = notes_objective {
+        state
+            .notes_objective
+            .set(notes)
+            .map_err(|_| AgentdError::Invalid("Notes Objective already attached".into()))?;
+    }
     if let Some(cell) = native_memory_cell.as_ref() {
         state
             .native_memory_cell
@@ -277,9 +295,22 @@ pub async fn run(
                 )
             })?;
             let (host, interval) = operations.attach(Arc::clone(recovered_host)).await?;
+            if let Some(notes) = state.notes_objective.get() {
+                notes.validate_host(&host)?;
+            }
             state.attach_production_operations(Arc::clone(&host))?;
             production_writer_host = Some(Arc::clone(&host));
             Some((host, interval))
+        }
+        None if state.notes_objective.get().is_some() => {
+            let host = production_writer_host.as_ref().ok_or_else(|| {
+                AgentdError::Protocol("Notes requires its precomposed original owner".into())
+            })?;
+            if let Some(notes) = state.notes_objective.get() {
+                notes.validate_host(host)?;
+            }
+            state.attach_production_operations(Arc::clone(host))?;
+            Some((Arc::clone(host), GENERATION_POLL_INTERVAL))
         }
         None => None,
     };
@@ -571,6 +602,33 @@ async fn run_production_operation_reconciler(
     }
 }
 
+#[cfg(target_os = "linux")]
+pub(crate) async fn run_notes_operation_reconciler(
+    host: Arc<crate::AgentdProductionWriterHost>,
+    notes: crate::AgentdNotesObjectiveConfig,
+    interval: Duration,
+    cancellation: CancellationToken,
+) -> Result<(), AgentdError> {
+    notes.validate_host(&host)?;
+    let destination = notes.target.destination_id();
+    loop {
+        // Retry only native pre-boundary proofs with a fresh external grant.
+        // The observer below never resends an unknown external effect.
+        // Cancellation is checked before this bounded pair of batches.
+        if cancellation.is_cancelled() {
+            return Ok(());
+        }
+        host.reauthorize_pending_for_destination(&destination, /*limit*/ 256)
+            .await?;
+        host.reconcile_for_destination(&destination, /*limit*/ 256)
+            .await?;
+        tokio::select! {
+            _ = cancellation.cancelled() => return Ok(()),
+            _ = tokio::time::sleep(interval) => {}
+        }
+    }
+}
+
 async fn monitor_runtime(
     state: Arc<AgentdState>,
     cancellation: CancellationToken,
@@ -611,6 +669,9 @@ async fn monitor_runtime(
                 Err(_not_ready) => {}
             }
         }
+        if app_server_ready && let Some(host) = state.objective_runtime.get() {
+            host.reconcile_notes(&state).await?;
+        }
         tokio::select! {
             () = cancellation.cancelled() => return Ok(()),
             () = tokio::time::sleep(GENERATION_POLL_INTERVAL) => {}
@@ -647,7 +708,7 @@ async fn probe_app_server(identity: &AgentdIdentity) -> Result<(), AgentdError> 
     Ok(())
 }
 
-async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdError> {
+pub(crate) async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdError> {
     state.mark_draining()?;
     let native_memory = state.native_memory_cell.get();
     let native_factory = state.native_memory_factory.get();
@@ -709,7 +770,7 @@ async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdError> {
 }
 
 #[cfg(unix)]
-async fn shutdown_signal() -> Result<(), AgentdError> {
+pub(crate) async fn shutdown_signal() -> Result<(), AgentdError> {
     let mut terminate = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())?;
     let mut interrupt = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::interrupt())?;
     tokio::select! {

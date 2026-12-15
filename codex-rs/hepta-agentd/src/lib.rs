@@ -103,12 +103,21 @@ mod native_memory_test_support;
 mod native_memory_tick_binding;
 mod native_memory_tick_owner;
 mod native_memory_types;
+mod neuron_generation;
 mod neuron_runtime;
 mod neuron_selected_artifact;
 #[cfg(target_os = "linux")]
 mod notes_bootstrap;
 #[cfg(unix)]
 mod notes_channel;
+#[cfg(target_os = "linux")]
+mod notes_document_observer;
+#[cfg(target_os = "linux")]
+mod notes_organ;
+#[cfg(target_os = "linux")]
+mod notes_recovery_process;
+#[cfg(target_os = "linux")]
+mod notes_root_startup;
 #[cfg(feature = "frozen-credit-preview")]
 mod objective_frozen_credit;
 mod objective_input_replay;
@@ -122,6 +131,8 @@ mod plasticity_runtime;
 mod production_writer_host;
 mod prompt_runtime;
 mod qualification_writer;
+#[cfg(target_os = "linux")]
+mod root_bound_socket;
 #[cfg(target_os = "linux")]
 mod root_observation_cache;
 #[cfg(target_os = "linux")]
@@ -471,6 +482,7 @@ pub use native_memory_types::NativeMemoryError;
 pub use native_memory_types::NativeMemoryExecutionV1;
 pub use native_memory_types::NativeMemoryModelConfigV1;
 pub use native_memory_types::NativeMemoryPinsV1;
+pub use neuron_generation::AgentdNeuronGenerationOwnerV2;
 pub use neuron_runtime::AgentdNeuronOwner;
 pub use neuron_selected_artifact::NeuronCandidateModelArtifactErrorV1;
 pub use neuron_selected_artifact::NeuronCandidateModelArtifactV1;
@@ -480,12 +492,25 @@ pub use neuron_selected_artifact::NeuronSelectedModelDescriptorV1;
 pub use notes_channel::AgentdNotesChannel;
 #[cfg(unix)]
 pub use notes_channel::AgentdNotesRecoveryChannel;
+#[cfg(target_os = "linux")]
+pub use notes_document_observer::AgentdNotesDocumentObserver;
+#[cfg(target_os = "linux")]
+pub use notes_organ::run_notes_organ;
+#[cfg(target_os = "linux")]
+pub use notes_organ::run_notes_organ_with_previous_recovery;
+#[cfg(target_os = "linux")]
+pub use notes_recovery_process::AgentdNotesPreviousRecoveryLaunch;
+#[cfg(target_os = "linux")]
+pub use notes_root_startup::AgentdNotesProductionLaunch;
+#[cfg(target_os = "linux")]
+pub use notes_root_startup::AgentdNotesProductionStartup;
 pub use objective_input_replay::AgentdObjectiveReplayInputV1;
 pub use objective_input_replay::AgentdStoredObjectiveInputV1;
 pub use objective_input_replay::ObjectiveInputReplayErrorV1;
 pub use objective_runtime::AgentdObjectiveInputOwnerV1;
 pub use objective_runtime::AgentdObservedObjectiveInputV1;
 pub use objective_runtime::ObjectiveInputCapacityV1;
+pub use objective_runtime::authbus_objective_claims;
 pub use plasticity_host::AgentdPlasticityAdmissionInputV1;
 pub use plasticity_host::AgentdPlasticityAnchorStoreV1;
 pub use plasticity_host::AgentdPlasticityHostErrorV1;
@@ -527,9 +552,14 @@ pub use prompt_runtime::AgentdPromptPipelineOwner;
 pub use prompt_runtime::AgentdPromptRuntimeError;
 pub use prompt_runtime::AgentdPromptRuntimeOwner;
 pub use prompt_runtime::PromptRuntimeStageDisposition;
+#[cfg(target_os = "linux")]
+pub use root_bound_socket::bind_root_agentd_socket;
+#[cfg(target_os = "linux")]
+pub use root_bound_socket::listen_root_bound_socket;
 pub use runtime::run;
 pub use runtime_tasks::RuntimeTaskFailure;
 pub use runtime_tasks::RuntimeTasks;
+pub use state::AgentdNotesObjectiveConfig;
 pub use topology_plasticity_host::AgentdTopologyAdmissionInputV1;
 pub use topology_plasticity_host::AgentdTopologyAnchorStoreV1;
 pub use topology_plasticity_host::AgentdTopologyHostErrorV1;

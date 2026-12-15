@@ -48,9 +48,35 @@ pub struct ProductionNotesRecoveryTarget {
     inner: ProductionNotesTarget,
     operation_id: String,
     payload_sha256: Sha256Digest,
+    // Volatile discovery progress shared by every host retaining this target.
+    // The cursor holds only a Weak owner identity and confers no authority.
+    reconciliation_cursor: crate::production_writer::ReconciliationCursor,
 }
 
 impl ProductionNotesRecoveryTarget {
+    /// Observe and reconcile through the original writer while retaining this
+    /// exact target's volatile discovery progress across bounded calls. Host
+    /// clones share this target; the cursor retains only a Weak owner identity.
+    /// The count records processed observations, including indeterminate or
+    /// quarantined results; it is not an ACK count or proof the backlog is empty.
+    pub async fn reconcile(
+        &self,
+        writer: &ProductionDurableWriter,
+        limit: usize,
+    ) -> Result<usize, ProductionWriterError> {
+        // This capability names one exact retained operation, which may be an
+        // older committed row. The batch tail retries that typed ACK once,
+        // instead of also retrying the destination's latest terminal first.
+        writer
+            .reconcile_target_batch_with_cursor_and_notes_retirement(
+                self,
+                limit,
+                &self.reconciliation_cursor,
+                Some(self.operation_id.as_str()),
+            )
+            .await
+    }
+
     fn matches(&self, request: &ProductionDispatchRequest) -> bool {
         request.occurrence_key == self.operation_id && request.payload_sha256 == self.payload_sha256
     }
@@ -149,6 +175,7 @@ impl ProductionDurableWriter {
                 .map_err(ProductionWriterError::Invalid)?,
             operation_id: operation_id.to_owned(),
             payload_sha256: Sha256Digest::for_bytes(retained.payload_json.as_bytes()),
+            reconciliation_cursor: Default::default(),
         };
         self.verify_current_authority().await?;
         Ok(recovery)
@@ -254,6 +281,7 @@ impl ProductionDurableWriter {
             .map_err(ProductionWriterError::Invalid)?,
             operation_id: receipt.operation_id,
             payload_sha256,
+            reconciliation_cursor: Default::default(),
         };
         self.verify_current_authority().await?;
         Ok(Some(target))

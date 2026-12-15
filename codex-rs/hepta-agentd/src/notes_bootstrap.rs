@@ -26,6 +26,7 @@ use crate::AgentdConfig;
 use crate::AgentdError;
 use crate::AgentdFinalUseGrantProvider;
 use crate::AgentdNotesChannel;
+use crate::AgentdNotesDocumentObserver;
 use crate::AgentdProductionOperationRuntimeConfig;
 use crate::AgentdProductionWriterHost;
 
@@ -79,6 +80,20 @@ impl AgentdProductionWriterHost {
         final_use: FinalUseAuthority,
         grants: Arc<dyn AgentdFinalUseGrantProvider>,
     ) -> Result<(Self, NotesTargetIdentity), AgentdError> {
+        let (host, target, _) = self
+            .attach_notes_from_session_with_observer(bootstrap, final_use, grants)
+            .await?;
+        Ok((host, target))
+    }
+
+    /// Register the same fixed target and return a restricted read-only handle
+    /// for the trusted compiler's actual document predecessor observation.
+    pub async fn attach_notes_from_session_with_observer(
+        self,
+        bootstrap: UnixDatagram,
+        final_use: FinalUseAuthority,
+        grants: Arc<dyn AgentdFinalUseGrantProvider>,
+    ) -> Result<(Self, NotesTargetIdentity, AgentdNotesDocumentObserver), AgentdError> {
         self.attach_session_notes(bootstrap, final_use, Attachment::Primary(grants))
             .await
     }
@@ -95,8 +110,10 @@ impl AgentdProductionWriterHost {
                 "Notes bootstrap requires the original grant provider".to_string(),
             ));
         }
-        self.attach_session_notes(bootstrap, final_use, Attachment::Additional)
-            .await
+        let (host, target, _) = self
+            .attach_session_notes(bootstrap, final_use, Attachment::Additional)
+            .await?;
+        Ok((host, target))
     }
 
     async fn attach_session_notes(
@@ -104,36 +121,28 @@ impl AgentdProductionWriterHost {
         bootstrap: UnixDatagram,
         final_use: FinalUseAuthority,
         attachment: Attachment,
-    ) -> Result<(Self, NotesTargetIdentity), AgentdError> {
+    ) -> Result<(Self, NotesTargetIdentity, AgentdNotesDocumentObserver), AgentdError> {
         let deadline = Instant::now() + Duration::from_secs(2);
         let (offer, endpoint, recovery) = receive_session(&bootstrap, deadline)?;
         let identity = offer.target.clone();
         let attached = tokio::time::timeout(remaining(deadline)?, async {
-            match attachment {
+            let target = self
+                .notes_recoverable_target(identity.clone(), endpoint, recovery)
+                .await?;
+            let observer = AgentdNotesDocumentObserver::new(target.document_observer());
+            let host = match attachment {
                 Attachment::Primary(grants) => {
-                    self.attach_notes_recoverable_target(
-                        identity.clone(),
-                        endpoint,
-                        recovery,
-                        final_use,
-                        grants,
-                    )
-                    .await
+                    self.attach_target(final_use, Arc::new(target), grants)
                 }
                 Attachment::Additional => {
-                    self.attach_additional_notes_recoverable_target(
-                        identity.clone(),
-                        endpoint,
-                        recovery,
-                        final_use,
-                    )
-                    .await
+                    self.attach_additional_target(final_use, Arc::new(target))
                 }
-            }
+            }?;
+            Ok::<_, AgentdError>((host, observer))
         })
         .await;
-        let host = match attached {
-            Ok(Ok(host)) => host,
+        let (host, observer) = match attached {
+            Ok(Ok(attached)) => attached,
             Ok(Err(error)) => {
                 let _ = acknowledge(&bootstrap, &offer, RegistrationStatus::Rejected, deadline);
                 return Err(error);
@@ -147,7 +156,7 @@ impl AgentdProductionWriterHost {
         acknowledge(&bootstrap, &offer, RegistrationStatus::Attached, deadline)?;
         // Dropping bootstrap closes the sole handoff channel. A second offer
         // has no receive path and cannot replace this fixed target.
-        Ok((host, identity))
+        Ok((host, identity, observer))
     }
 }
 
@@ -163,6 +172,22 @@ impl AgentdProductionOperationRuntimeConfig {
         bootstrap: UnixDatagram,
         final_use: FinalUseAuthority,
     ) -> Result<(Self, NotesTargetIdentity), AgentdError> {
+        let (configured, target, _) = self
+            .with_notes_from_session_with_observer(config, recovered_host, bootstrap, final_use)
+            .await?;
+        Ok((configured, target))
+    }
+
+    /// Preserve the read-only observer of this exact inherited application for
+    /// the trusted Notes compiler. Returning an identity alone is insufficient
+    /// to observe its real predecessor revision through the private channel.
+    pub async fn with_notes_from_session_with_observer(
+        self,
+        config: &AgentdConfig,
+        recovered_host: &AgentdProductionWriterHost,
+        bootstrap: UnixDatagram,
+        final_use: FinalUseAuthority,
+    ) -> Result<(Self, NotesTargetIdentity, AgentdNotesDocumentObserver), AgentdError> {
         self.with_notes_from_session_channel(
             config,
             recovered_host,
@@ -191,14 +216,16 @@ impl AgentdProductionOperationRuntimeConfig {
     where
         F: FnOnce(UnixStream, UnixDatagram) -> Result<Arc<dyn NotesPrivateChannel>, AgentdError>,
     {
-        self.with_notes_from_session_channel(
-            config,
-            recovered_host,
-            bootstrap,
-            final_use,
-            channel_factory,
-        )
-        .await
+        let (configured, target, _) = self
+            .with_notes_from_session_channel(
+                config,
+                recovered_host,
+                bootstrap,
+                final_use,
+                channel_factory,
+            )
+            .await?;
+        Ok((configured, target))
     }
 
     async fn with_notes_from_session_channel<F>(
@@ -208,7 +235,7 @@ impl AgentdProductionOperationRuntimeConfig {
         bootstrap: UnixDatagram,
         final_use: FinalUseAuthority,
         channel_factory: F,
-    ) -> Result<(Self, NotesTargetIdentity), AgentdError>
+    ) -> Result<(Self, NotesTargetIdentity, AgentdNotesDocumentObserver), AgentdError>
     where
         F: FnOnce(UnixStream, UnixDatagram) -> Result<Arc<dyn NotesPrivateChannel>, AgentdError>,
     {
@@ -230,6 +257,7 @@ impl AgentdProductionOperationRuntimeConfig {
         let target =
             ProductionNotesTarget::new(identity.clone(), channel_factory(endpoint, recovery)?)
                 .map_err(AgentdError::Invalid)?;
+        let observer = AgentdNotesDocumentObserver::new(target.document_observer());
         let configured = match self.with_additional_target(final_use, Arc::new(target)) {
             Ok(configured) => configured,
             Err(error) => {
@@ -238,7 +266,7 @@ impl AgentdProductionOperationRuntimeConfig {
             }
         };
         acknowledge(&bootstrap, &offer, RegistrationStatus::Attached, deadline)?;
-        Ok((configured, identity))
+        Ok((configured, identity, observer))
     }
 }
 

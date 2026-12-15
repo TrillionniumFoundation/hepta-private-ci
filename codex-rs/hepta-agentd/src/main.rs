@@ -1,7 +1,10 @@
 use std::path::PathBuf;
 
+#[cfg(not(target_os = "linux"))]
 use codex_hepta_agentd::AgentdConfig;
 use codex_hepta_agentd::AgentdIntelligenceProductRunnerV1;
+#[cfg(target_os = "linux")]
+use codex_hepta_agentd::AgentdNotesProductionStartup;
 use codex_hepta_agentd::IntelligenceAuthorityVerifierV1;
 use codex_hepta_agentd::load_plasticity_process_bootstrap_v1;
 use codex_hepta_types::Digest32;
@@ -11,12 +14,22 @@ use std::sync::Arc;
 
 fn main() -> anyhow::Result<()> {
     codex_arg0::dispatch_helper_mode();
+    let arguments = std::env::args_os().skip(1).collect::<Vec<_>>();
+    #[cfg(target_os = "linux")]
+    let (startup, arguments) = AgentdNotesProductionStartup::from_process_environment(arguments)?;
+    #[cfg(not(target_os = "linux"))]
     let mut config = AgentdConfig::from_process_environment()?;
-    let codex_home = AbsolutePathBuf::from_absolute_path(&config.identity().home_root)?;
+    #[cfg(target_os = "linux")]
+    let identity = startup.identity();
+    #[cfg(not(target_os = "linux"))]
+    let identity = config.identity();
+    let codex_home = AbsolutePathBuf::from_absolute_path(&identity.home_root)?;
     codex_utils_home_dir::set_process_codex_home_override(codex_home)?;
     codex_arg0::arg0_dispatch_or_else(move |arg0_paths| async move {
         // Helper re-execs must reach arg0 dispatch before daemon-only flags.
-        let mut args = std::env::args_os().skip(1);
+        #[cfg(target_os = "linux")]
+        let (mut config, notes_launch) = startup.receive().await?;
+        let mut args = arguments.into_iter();
         let mut authbus_trust = None;
         let mut dev_memory_owner_file = None;
         let mut intelligence_authority_file = None;
@@ -191,6 +204,12 @@ fn main() -> anyhow::Result<()> {
             ),
         }
 
+        #[cfg(target_os = "linux")]
+        match notes_launch {
+            Some(launch) => launch.run(config).await?,
+            None => codex_hepta_agentd::run(config, arg0_paths).await?,
+        }
+        #[cfg(not(target_os = "linux"))]
         codex_hepta_agentd::run(config, arg0_paths).await?;
         Ok(())
     })
