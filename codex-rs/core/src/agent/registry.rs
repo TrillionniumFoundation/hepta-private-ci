@@ -171,7 +171,9 @@ impl AgentRegistry {
                 .and_then(|agent| active_agents.agent_tree.remove(agent.path.as_str()));
             (
                 metadata.is_some(),
-                metadata.as_ref().is_some_and(AgentMetadata::counts_against_spawn_budget),
+                metadata
+                    .as_ref()
+                    .is_some_and(AgentMetadata::counts_against_spawn_budget),
             )
         };
         if removed_counted_agent {
