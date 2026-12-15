@@ -177,11 +177,15 @@ impl ProductionDurableWriter {
         })?;
         self.authority
             .validate_for_agent(self.store.owner_agent_id())?;
-        self.live_verifier
-            .as_ref()
-            .ok_or(ProductionWriterError::LiveVerifierRequired)?
-            .verify(&self.authority, self.store.owner_agent_id())
-            .map_err(ProductionWriterError::AuthorityRejected)
+        super::ProductionAuthorityVerifier::verify(
+            self.live_verifier
+                .as_ref()
+                .ok_or(ProductionWriterError::LiveVerifierRequired)?
+                .as_ref(),
+            &self.authority,
+            self.store.owner_agent_id(),
+        )
+        .map_err(ProductionWriterError::AuthorityRejected)
     }
 }
 

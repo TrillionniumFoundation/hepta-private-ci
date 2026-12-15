@@ -18,6 +18,7 @@ mod withdrawn;
 pub use withdrawn::ArtifactCurrentClosureWithdrawalV1;
 pub use withdrawn::ArtifactWithdrawnCurrentClosureV1;
 
+use super::pending_retirement::read_terminal_record;
 use super::pending_retirement::write_retirement_atomically_or_exact as write_terminal_record;
 use codec::decode_current_closure;
 use codec::encode_current_closure;
@@ -179,8 +180,10 @@ impl LearningArtifactOwnerHost {
             if closed.len() >= MAX_HEAD_RECORDS {
                 return Err(ArtifactOwnerHostError::Capacity);
             }
-            let record =
-                decode_current_closure(&read_small_record(&entry.path(), MAX_SMALL_RECORD_BYTES)?)?;
+            let record = decode_current_closure(&read_terminal_record(
+                &entry.path(),
+                MAX_SMALL_RECORD_BYTES,
+            )?)?;
             let operation = &record.checkpoint.operation_id;
             if entry.path() != self.current_closure_path(operation)
                 || !closed.insert(operation.clone())
@@ -205,7 +208,7 @@ impl LearningArtifactOwnerHost {
         &self,
         operation: &StableId,
     ) -> Result<Option<ArtifactCurrentClosureV1>, ArtifactOwnerHostError> {
-        let bytes = match read_small_record(
+        let bytes = match read_terminal_record(
             &self.current_closure_path(operation),
             MAX_SMALL_RECORD_BYTES,
         ) {

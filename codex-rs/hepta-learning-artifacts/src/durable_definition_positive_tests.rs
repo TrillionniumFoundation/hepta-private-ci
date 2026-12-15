@@ -19,16 +19,17 @@ use pretty_assertions::assert_eq;
 
 use crate::DefinitionPublicationDispositionV1;
 use crate::DurableCellDefinitionOwnerV1;
+use crate::test_support::FixtureValue;
 
 fn id(value: &str) -> StableId {
-    StableId::new(value).expect("id")
+    StableId::new(value).fixture("id")
 }
 
 fn definition(generation: u64) -> CellDefinitionV2 {
     let digest = Digest32::of_bytes(&[generation as u8]);
     CellDefinitionV2 {
         cell_id: id("cell.definition.positive"),
-        generation: Generation::new(generation).expect("generation"),
+        generation: Generation::new(generation).fixture("generation"),
         scope_digest: digest,
         lineage_digest: Digest32::of_bytes(b"lineage"),
         role: CellRoleV1::Representation,

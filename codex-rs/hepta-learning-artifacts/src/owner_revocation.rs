@@ -11,11 +11,7 @@ impl LearningArtifactOwnerHost {
     pub(crate) fn pending_dataset_revocations(
         &self,
     ) -> Result<Vec<StableId>, ArtifactOwnerHostError> {
-        Ok(super::revocation_records::latest(&self.root)?
-            .into_iter()
-            .filter(|value| value.phase != Phase::Acknowledged)
-            .map(|value| value.request.operation_id)
-            .collect())
+        self.store_reader().pending_dataset_revocations()
     }
 
     pub(crate) fn require_no_pending_dataset_revocation(

@@ -149,8 +149,10 @@ impl LearningArtifactOwnerHost {
             if entry.path().extension().and_then(|value| value.to_str()) != Some("retired") {
                 continue;
             }
-            let record =
-                decode_retirement(&read_small_record(&entry.path(), MAX_SMALL_RECORD_BYTES)?)?;
+            let record = decode_retirement(&read_terminal_record(
+                &entry.path(),
+                MAX_SMALL_RECORD_BYTES,
+            )?)?;
             if entry.path() != self.retirement_path(&record.checkpoint.operation_id)
                 || !retired.insert(record.checkpoint.operation_id.clone())
                 || pending.iter().any(|checkpoint| {
@@ -178,7 +180,7 @@ impl LearningArtifactOwnerHost {
         operation: &StableId,
     ) -> Result<Option<ArtifactPublicationRetirementV1>, ArtifactOwnerHostError> {
         let bytes =
-            match read_small_record(&self.retirement_path(operation), MAX_SMALL_RECORD_BYTES) {
+            match read_terminal_record(&self.retirement_path(operation), MAX_SMALL_RECORD_BYTES) {
                 Ok(bytes) => bytes,
                 Err(ArtifactOwnerHostError::Io(std::io::ErrorKind::NotFound)) => return Ok(None),
                 Err(error) => return Err(error),
@@ -242,13 +244,16 @@ pub(super) fn write_retirement_atomically_or_exact(
     }
     let parent = path.parent().ok_or(ArtifactOwnerHostError::PathBoundary)?;
     let temporary = path.with_extension("retiring");
-    match open_small_record(path, MAX_SMALL_RECORD_BYTES) {
+    match open_terminal_record(path, MAX_SMALL_RECORD_BYTES) {
         Ok((file, existing)) => {
             if existing != bytes {
                 return Err(ArtifactOwnerHostError::IdentityConflict);
             }
             sync_recovered_owner_file(&file)?;
             remove_retirement_staging(&temporary)?;
+            // A recovered installation is usable only after the reserved
+            // second name is gone and the ordinary single-link rule holds.
+            verify_owner_file(&file, path)?;
             return sync_owner_directory(parent);
         }
         Err(ArtifactOwnerHostError::Io(std::io::ErrorKind::NotFound)) => {}
@@ -269,7 +274,7 @@ pub(super) fn write_retirement_atomically_or_exact(
     match fs::hard_link(&temporary, path) {
         Ok(()) => {}
         Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {
-            let (file, existing) = open_small_record(path, MAX_SMALL_RECORD_BYTES)?;
+            let (file, existing) = open_terminal_record(path, MAX_SMALL_RECORD_BYTES)?;
             if existing != bytes {
                 return Err(ArtifactOwnerHostError::IdentityConflict);
             }
@@ -278,6 +283,7 @@ pub(super) fn write_retirement_atomically_or_exact(
         Err(error) => return Err(error.into()),
     }
     remove_retirement_staging(&temporary)?;
+    owner_file_metadata(path)?;
     sync_owner_directory(parent)
 }
 
@@ -366,4 +372,89 @@ fn decode_retirement(
         return Err(ArtifactOwnerHostError::RetirementMismatch);
     }
     Ok(record)
+}
+
+// Only the original Host's terminal-disposition paths use this reader. The
+// public read-only view and all ordinary owner files keep the single-link rule.
+// A canonical name plus its exact reserved staging name is the sole recoverable
+// two-link state; bytes are still decoded and authenticated before cleanup.
+pub(super) fn read_terminal_record(
+    path: &Path,
+    limit: usize,
+) -> Result<Vec<u8>, ArtifactOwnerHostError> {
+    open_terminal_record(path, limit).map(|(_, bytes)| bytes)
+}
+
+fn open_terminal_record(
+    path: &Path,
+    limit: usize,
+) -> Result<(File, Vec<u8>), ArtifactOwnerHostError> {
+    #[cfg(not(unix))]
+    {
+        open_small_record(path, limit)
+    }
+    #[cfg(unix)]
+    {
+        match open_small_record(path, limit) {
+            Err(ArtifactOwnerHostError::PathBoundary) => {}
+            outcome => return outcome,
+        }
+        let located =
+            fs::symlink_metadata(path).map_err(|_| ArtifactOwnerHostError::PathBoundary)?;
+        verify_terminal_installation(&located, path)?;
+        let mut file = File::open(path).map_err(|_| ArtifactOwnerHostError::Indeterminate)?;
+        verify_terminal_installation(&file.metadata()?, path)?;
+        if file.metadata()?.len() > limit as u64 {
+            return Err(ArtifactOwnerHostError::Capacity);
+        }
+        match file.try_lock_shared() {
+            Ok(()) => {}
+            Err(TryLockError::WouldBlock) => return Err(ArtifactOwnerHostError::WriterFenceBusy),
+            Err(TryLockError::Error(error)) => return Err(error.into()),
+        }
+        let result = (|| -> Result<Vec<u8>, ArtifactOwnerHostError> {
+            let mut bytes = Vec::new();
+            (&mut file).take(limit as u64 + 1).read_to_end(&mut bytes)?;
+            verify_terminal_installation(&file.metadata()?, path)?;
+            if bytes.len() > limit {
+                return Err(ArtifactOwnerHostError::Capacity);
+            }
+            Ok(bytes)
+        })();
+        let _ = file.unlock();
+        Ok((file, result?))
+    }
+}
+
+#[cfg(unix)]
+fn verify_terminal_installation(
+    opened: &fs::Metadata,
+    path: &Path,
+) -> Result<(), ArtifactOwnerHostError> {
+    if !matches!(
+        path.extension().and_then(|extension| extension.to_str()),
+        Some("retired" | "current-closed" | "current-withdrawn")
+    ) {
+        return Err(ArtifactOwnerHostError::PathBoundary);
+    }
+    let parent = path.parent().ok_or(ArtifactOwnerHostError::PathBoundary)?;
+    let directory =
+        fs::symlink_metadata(parent).map_err(|_| ArtifactOwnerHostError::PathBoundary)?;
+    let located = fs::symlink_metadata(path).map_err(|_| ArtifactOwnerHostError::PathBoundary)?;
+    let staged = fs::symlink_metadata(path.with_extension("retiring"))
+        .map_err(|_| ArtifactOwnerHostError::PathBoundary)?;
+    if !directory.is_dir() || directory.mode() & 0o022 != 0 {
+        return Err(ArtifactOwnerHostError::PathBoundary);
+    }
+    for metadata in [&located, &staged, opened] {
+        if !metadata.is_file()
+            || metadata.nlink() != 2
+            || metadata.mode() & 0o077 != 0
+            || metadata.uid() != directory.uid()
+            || (metadata.dev(), metadata.ino()) != (opened.dev(), opened.ino())
+        {
+            return Err(ArtifactOwnerHostError::PathBoundary);
+        }
+    }
+    Ok(())
 }

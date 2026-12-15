@@ -4,12 +4,14 @@
 //! floor and durable checkpoint checks. This module has no publication route.
 
 use std::collections::BTreeMap;
+use std::collections::BTreeSet;
 use std::fs;
-use std::fs::File;
 use std::path::Path;
 use std::path::PathBuf;
 
+use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
+use codex_hepta_types::StableId;
 
 use crate::ArtifactPublicationPhaseV1;
 use crate::ArtifactRegistry;
@@ -19,6 +21,8 @@ use crate::VerifiedCurrentRegistryViewV1;
 use crate::read_registry_snapshot;
 
 use super::ArtifactOwnerHostError;
+use super::ArtifactOwnerPublicationCheckpointV1;
+use super::ArtifactOwnerRecoveryV1;
 use super::ArtifactOwnerTrustV1;
 use super::ArtifactOwnerVerifierV1;
 use super::MAX_HEAD_RECORDS;
@@ -28,6 +32,8 @@ use super::VerifiedCurrentArtifactHeadV1;
 use super::decode_checkpoint;
 use super::decode_signed_head;
 use super::encode_signed_head;
+use super::open_owner_file;
+use super::ordered_phases;
 use super::phase_code;
 use super::read_small_record;
 use super::verify_signer_context;
@@ -164,7 +170,7 @@ impl ArtifactOwnerStoreReader<'_> {
         matched.ok_or(ArtifactOwnerHostError::CheckpointMissing)
     }
 
-    fn registry_snapshot_path(&self, receipt: RegistrySnapshotReceipt) -> PathBuf {
+    pub(super) fn registry_snapshot_path(&self, receipt: RegistrySnapshotReceipt) -> PathBuf {
         self.root.join("registries").join(format!(
             "{}-{}.snapshot",
             receipt.head_digest, receipt.file_digest
@@ -181,22 +187,138 @@ impl ArtifactOwnerStoreReader<'_> {
         let current = self
             .discover_current_head(now)?
             .ok_or(ArtifactOwnerHostError::CurrentHeadContext)?;
-        let receipt = self.current_registry_receipt(&current)?;
-        let registry =
-            read_registry_snapshot(File::open(self.registry_snapshot_path(receipt))?, receipt)?;
+        Ok((self.registry_at_current(&current)?, current))
+    }
+
+    pub(super) fn registry_at_current(
+        &self,
+        current: &VerifiedCurrentArtifactHeadV1,
+    ) -> Result<VerifiedCurrentRegistryViewV1, ArtifactOwnerHostError> {
+        let receipt = self.current_registry_receipt(current)?;
+        let registry = read_registry_snapshot(
+            open_owner_file(&self.registry_snapshot_path(receipt))?,
+            receipt,
+        )?;
         if registry.snapshot().head_digest != current.signed.witness.head_digest {
             return Err(ArtifactOwnerHostError::CurrentHeadConflict);
         }
-        Ok((
-            VerifiedCurrentRegistryViewV1::new(
-                receipt,
-                registry,
-                current.witness_digest,
-                current.trust_digest,
-                current.signed.clone(),
-            ),
-            current,
+        Ok(VerifiedCurrentRegistryViewV1::new(
+            receipt,
+            registry,
+            current.witness_digest,
+            current.trust_digest,
+            current.signed.clone(),
         ))
+    }
+
+    pub(super) fn recovery_required_operations(
+        &self,
+    ) -> Result<Vec<ArtifactOwnerPublicationCheckpointV1>, ArtifactOwnerHostError> {
+        let mut operation_ids = BTreeSet::new();
+        for entry in fs::read_dir(self.root.join("transactions"))? {
+            let entry = entry?;
+            let path = entry.path();
+            let metadata = fs::symlink_metadata(&path)?;
+            if metadata.file_type().is_symlink() || !metadata.is_file() {
+                return Err(ArtifactOwnerHostError::CheckpointMismatch);
+            }
+            if path.extension().and_then(|value| value.to_str()) != Some("checkpoint") {
+                continue;
+            }
+            let checkpoint = decode_checkpoint(&read_small_record(&path, MAX_SMALL_RECORD_BYTES)?)?;
+            if path != self.checkpoint_path(&checkpoint.operation_id, checkpoint.phase) {
+                return Err(ArtifactOwnerHostError::CheckpointMismatch);
+            }
+            operation_ids.insert(checkpoint.operation_id);
+        }
+        // Startup and explicit recovery must agree on the latest valid phase.
+        let mut pending = Vec::new();
+        for operation_id in operation_ids {
+            let recovery = self
+                .recover_publication(&operation_id)?
+                .ok_or(ArtifactOwnerHostError::CheckpointMissing)?;
+            if recovery.checkpoint.phase != ArtifactPublicationPhaseV1::Acknowledged {
+                pending.push(recovery.checkpoint);
+            }
+        }
+        Ok(pending)
+    }
+
+    pub(super) fn checkpoint_path(
+        &self,
+        operation_id: &StableId,
+        phase: ArtifactPublicationPhaseV1,
+    ) -> PathBuf {
+        let operation_digest = Digest32::of_bytes(operation_id.as_str().as_bytes());
+        self.root.join("transactions").join(format!(
+            "{}-{}.checkpoint",
+            operation_digest,
+            phase_code(phase)
+        ))
+    }
+
+    pub(super) fn read_original_publication_checkpoints(
+        &self,
+        operation_id: &StableId,
+    ) -> Result<Vec<ArtifactOwnerPublicationCheckpointV1>, ArtifactOwnerHostError> {
+        let mut observed = Vec::new();
+        let mut missing_seen = false;
+        let mut invariant = None;
+        for phase in ordered_phases() {
+            let path = self.checkpoint_path(operation_id, phase);
+            let bytes = match read_small_record(&path, MAX_SMALL_RECORD_BYTES) {
+                Ok(bytes) => bytes,
+                Err(ArtifactOwnerHostError::Io(std::io::ErrorKind::NotFound)) => {
+                    missing_seen = true;
+                    continue;
+                }
+                Err(error) => return Err(error),
+            };
+            if missing_seen {
+                return Err(ArtifactOwnerHostError::CheckpointGap);
+            }
+            let checkpoint = decode_checkpoint(&bytes)?;
+            if checkpoint.operation_id != *operation_id || checkpoint.phase != phase {
+                return Err(ArtifactOwnerHostError::CheckpointMismatch);
+            }
+            let key = (
+                checkpoint.intent_digest,
+                checkpoint.admission_digest,
+                checkpoint.withdrawal_scope_digest,
+                checkpoint.withdrawal_head_digest,
+                checkpoint.expected_registry_predecessor_head,
+            );
+            if invariant.is_some_and(|value| value != key) {
+                return Err(ArtifactOwnerHostError::CheckpointMismatch);
+            }
+            invariant = Some(key);
+            observed.push(checkpoint);
+        }
+        Ok(observed)
+    }
+
+    pub(super) fn recover_publication(
+        &self,
+        operation_id: &StableId,
+    ) -> Result<Option<ArtifactOwnerRecoveryV1>, ArtifactOwnerHostError> {
+        let latest = self
+            .read_original_publication_checkpoints(operation_id)?
+            .pop();
+        Ok(latest.map(|checkpoint| ArtifactOwnerRecoveryV1 {
+            requires_exact_snapshot: checkpoint.phase != ArtifactPublicationPhaseV1::Acknowledged,
+            checkpoint,
+            authority: AuthorityPosture::DENY_ALL,
+        }))
+    }
+
+    pub(super) fn pending_dataset_revocations(
+        &self,
+    ) -> Result<Vec<StableId>, ArtifactOwnerHostError> {
+        Ok(super::revocation_records::latest(self.root)?
+            .into_iter()
+            .filter(|value| value.phase != super::revocation_records::Phase::Acknowledged)
+            .map(|value| value.request.operation_id)
+            .collect())
     }
 
     pub(super) fn recover_current_registry(
@@ -207,8 +329,10 @@ impl ArtifactOwnerStoreReader<'_> {
             return Ok(ArtifactRegistry::new());
         };
         let receipt = self.current_registry_receipt(&current)?;
-        let registry =
-            read_registry_snapshot(File::open(self.registry_snapshot_path(receipt))?, receipt)?;
+        let registry = read_registry_snapshot(
+            open_owner_file(&self.registry_snapshot_path(receipt))?,
+            receipt,
+        )?;
         if registry.snapshot().head_digest != current.signed.witness.head_digest {
             return Err(ArtifactOwnerHostError::CurrentHeadConflict);
         }
@@ -231,8 +355,11 @@ impl ArtifactOwnerStoreReader<'_> {
         now: u64,
     ) -> Result<Option<VerifiedCurrentArtifactHeadV1>, ArtifactOwnerHostError> {
         let mut records = Vec::new();
-        for entry in fs::read_dir(self.root.join("heads"))? {
-            if records.len() >= MAX_HEAD_RECORDS {
+        for (index, entry) in fs::read_dir(self.root.join("heads"))?
+            .take(MAX_HEAD_RECORDS + 1)
+            .enumerate()
+        {
+            if index >= MAX_HEAD_RECORDS {
                 return Err(ArtifactOwnerHostError::Capacity);
             }
             let entry = entry?;

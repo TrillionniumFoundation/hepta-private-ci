@@ -41,10 +41,10 @@ impl ProductionAuthorityVerifier for ActivePending {
             .ticket
             .lock()
             .map_err(|_| "dev active owner lock poisoned")?;
-        ticket
+        let pending: &Arc<DevMemoryOwnerTicketV1> = ticket
             .as_ref()
-            .ok_or("dev operation has no active owner Pending")?
-            .verify(authority, agent)
+            .ok_or("dev operation has no active owner Pending")?;
+        pending.verify(authority, agent)
     }
 }
 

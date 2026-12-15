@@ -82,7 +82,8 @@ impl SignedMessage {
             .map_err(|_| Error::InvalidSignature)?;
         // Reuse the structural/expiry/scope checks, but do not represent this
         // temporary single-message model as durable replay protection.
-        let receipt = ReplayWindow::new(/*maximum_replay_keys*/ 1).verify(
+        let receipt = ReplayWindow::verify(
+            &mut ReplayWindow::new(/*maximum_replay_keys*/ 1),
             TrustedReplayContext {
                 issuer_id: issuer.issuer_id.clone(),
                 key_epoch: issuer.key_epoch,

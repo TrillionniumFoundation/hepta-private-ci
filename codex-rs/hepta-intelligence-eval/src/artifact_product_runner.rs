@@ -236,8 +236,8 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
                 "artifact execution identity",
             ));
         }
-        self.evaluate_temporal_comparison(
-            &plan.product,
+        self.evaluate_bound_artifact_comparison(
+            plan,
             candidate_temporal,
             baseline_temporal,
             &mut BoundProvider {

@@ -252,7 +252,8 @@ where
         signing_key: SigningKey,
     ) -> Result<Self, MemoryReadQualificationOwnerErrorV1> {
         self.confirmed_state_bytes()?;
-        self.current_state
+        let current_state: &StateCommitReceiptV1 = &self.current_state;
+        current_state
             .verify(&signing_key.verifying_key())
             .map_err(|_| MemoryReadQualificationOwnerErrorV1::Binding("recovery key"))?;
         self.state_recovery_key = Some(signing_key);

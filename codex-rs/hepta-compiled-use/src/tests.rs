@@ -221,13 +221,13 @@ fn verifier_rejects_wrong_capability_and_generation() {
     let mut action = click(/*sequence*/ 1);
     action.capability_digest = digest(b"other");
     assert_eq!(
-        verifier().verify(&action),
+        ActionVerifierV1::verify(&verifier(), &action),
         Err(ActionErrorV1::CapabilityDenied)
     );
     action = click(/*sequence*/ 1);
     action.generation = 8;
     assert_eq!(
-        verifier().verify(&action),
+        ActionVerifierV1::verify(&verifier(), &action),
         Err(ActionErrorV1::GenerationMismatch)
     );
 }

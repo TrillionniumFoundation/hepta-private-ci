@@ -569,6 +569,8 @@ fn retired_history_rejects_withdrawal_rollback_fork_storage_drift_and_corruption
         .fixture("retire");
     let before = files(fixture.directory.path());
     drop(fixture.service);
+    // The persisted writer floor rejects rollback, forks and binding drift
+    // before terminal reconciliation can perform any recovery write.
     for frontier in [
         original_frontier.clone(),
         advance(&original_frontier, "forked", "different-notice"),
@@ -578,7 +580,7 @@ fn retired_history_rejects_withdrawal_rollback_fork_storage_drift_and_corruption
         assert!(matches!(
             LearningArtifactOwnerService::open(config),
             Err(LearningArtifactOwnerServiceError::Host(
-                ArtifactOwnerHostError::RetirementFrontierConflict
+                ArtifactOwnerHostError::WithdrawalFloorConflict
             ))
         ));
         assert_eq!(files(fixture.directory.path()), before);
@@ -589,7 +591,7 @@ fn retired_history_rejects_withdrawal_rollback_fork_storage_drift_and_corruption
     assert!(matches!(
         LearningArtifactOwnerService::open(changed_binding),
         Err(LearningArtifactOwnerServiceError::Host(
-            ArtifactOwnerHostError::RetirementFrontierConflict
+            ArtifactOwnerHostError::WithdrawalFloorConflict
         ))
     ));
     let reopened =
@@ -618,20 +620,19 @@ fn already_current_or_acknowledged_operations_cannot_be_retired_as_unpublished()
             .path()
             .join("transactions")
             .join(format!("{digest}-3.checkpoint"));
+        fixture
+            .service
+            .host
+            .ensure_witness_durable(
+                &mut fixture.transaction,
+                &fixture.request.signed_current_head,
+                fixture.service.withdrawal_registry(),
+                /*now*/ 20,
+            )
+            .fixture("actual durable witness and CURRENT");
         if phase == ArtifactPublicationPhaseV1::RegistryDurable {
-            fs::create_dir(&blocked).fixture("block only WitnessDurable checkpoint");
-        }
-        let result = fixture.service.host.ensure_witness_durable(
-            &mut fixture.transaction,
-            &fixture.request.signed_current_head,
-            fixture.service.withdrawal_registry(),
-            /*now*/ 20,
-        );
-        if phase == ArtifactPublicationPhaseV1::RegistryDurable {
-            result.fixture_error("CURRENT persisted before checkpoint failure");
-            fs::remove_dir(blocked).fixture("remove test-only obstruction");
-        } else {
-            result.fixture("actual witness durable");
+            // The real CURRENT survives a crash before the trailing checkpoint.
+            fs::remove_file(blocked).fixture("simulate loss of the trailing checkpoint");
         }
         let receipt = if phase == ArtifactPublicationPhaseV1::Acknowledged {
             Some(
@@ -855,3 +856,155 @@ fn retirement_retains_the_original_cross_process_writer_fence() {
 
 #[path = "owner_pending_retirement_revocation_tests.rs"]
 mod revocation_tests;
+
+#[cfg(unix)]
+#[test]
+fn retirement_recovery_rejects_foreign_extra_or_nonprivate_links() {
+    use std::os::unix::fs::MetadataExt;
+    use std::os::unix::fs::PermissionsExt;
+
+    #[derive(Debug)]
+    enum Alias {
+        UnrelatedName,
+        ThirdLink,
+        NonPrivate,
+        StagingSymlink,
+        DifferentStagingInode,
+    }
+
+    #[derive(Debug, PartialEq)]
+    enum Observed {
+        File(Vec<u8>),
+        Symlink(PathBuf),
+    }
+    let snapshot = |root: &Path| {
+        let mut result = BTreeMap::new();
+        let mut directories = vec![root.to_owned()];
+        while let Some(directory) = directories.pop() {
+            for entry in fs::read_dir(directory).fixture("read fixture directory") {
+                let entry = entry.fixture("fixture entry");
+                let kind = entry.file_type().fixture("fixture entry type");
+                if kind.is_dir() {
+                    directories.push(entry.path());
+                    continue;
+                }
+                let value = if kind.is_symlink() {
+                    Observed::Symlink(fs::read_link(entry.path()).fixture("retain link target"))
+                } else {
+                    assert!(kind.is_file());
+                    Observed::File(fs::read(entry.path()).fixture("retain file bytes"))
+                };
+                result.insert(
+                    entry
+                        .path()
+                        .strip_prefix(root)
+                        .fixture("relative path")
+                        .to_owned(),
+                    value,
+                );
+            }
+        }
+        result
+    };
+
+    for alias in [
+        Alias::UnrelatedName,
+        Alias::ThirdLink,
+        Alias::NonPrivate,
+        Alias::StagingSymlink,
+        Alias::DifferentStagingInode,
+    ] {
+        let mut fixture = pending(ArtifactPublicationPhaseV1::Prepared);
+        let operation = fixture.request.operation_id.clone();
+        let advanced = advance(
+            fixture.service.withdrawal_registry(),
+            "unrelated",
+            "retirement-link-boundary",
+        );
+        fixture
+            .service
+            .install_withdrawal_frontier(advanced.clone())
+            .fixture("actual withdrawal extension");
+        fixture
+            .service
+            .retire_pending_after_withdrawal(&operation, /*now*/ 20)
+            .fixture("actual complete retirement");
+        let canonical = retired_path(fixture.directory.path(), &operation);
+        let temporary = canonical.with_extension("retiring");
+        let foreign = fixture.directory.path().join("foreign-retirement-alias");
+        let canonical_bytes = fs::read(&canonical).fixture("original terminal bytes");
+        match alias {
+            Alias::UnrelatedName => {
+                fs::hard_link(&canonical, &foreign).fixture("unrecognized second name");
+            }
+            Alias::ThirdLink => {
+                fs::hard_link(&canonical, &temporary).fixture("reserved staging link");
+                fs::hard_link(&canonical, &foreign).fixture("unrecognized third name");
+            }
+            Alias::NonPrivate => {
+                fs::hard_link(&canonical, &temporary).fixture("reserved staging link");
+                fs::set_permissions(&canonical, fs::Permissions::from_mode(0o640))
+                    .fixture("nonprivate canonical inode");
+            }
+            Alias::StagingSymlink => {
+                fs::hard_link(&canonical, &foreign).fixture("unrecognized second name");
+                std::os::unix::fs::symlink(&canonical, &temporary)
+                    .fixture("staging must not follow a symlink");
+            }
+            Alias::DifferentStagingInode => {
+                fs::hard_link(&canonical, &foreign).fixture("unrecognized second name");
+                fs::write(&temporary, &canonical_bytes).fixture("same bytes in another inode");
+                fs::set_permissions(&temporary, fs::Permissions::from_mode(0o600))
+                    .fixture("private but unrelated staging inode");
+            }
+        }
+        fixture.config.withdrawal_registry = advanced;
+        fixture.config.now = 20;
+        let before = snapshot(fixture.directory.path());
+        let metadata = fs::symlink_metadata(&canonical).fixture("canonical metadata");
+        let original_identity = (
+            metadata.dev(),
+            metadata.ino(),
+            metadata.nlink(),
+            metadata.mode(),
+        );
+        drop(fixture.service);
+        let error = LearningArtifactOwnerService::open(fixture.config)
+            .fixture_error("invalid aliases cannot be adopted or cleaned up");
+        // Startup inventories every transaction entry before terminal recovery,
+        // so a symlink is refused by the original checkpoint boundary first.
+        assert!(
+            matches!(
+                (&alias, &error),
+                (
+                    Alias::StagingSymlink,
+                    LearningArtifactOwnerServiceError::Host(
+                        ArtifactOwnerHostError::CheckpointMismatch
+                    )
+                ) | (
+                    Alias::UnrelatedName
+                        | Alias::ThirdLink
+                        | Alias::NonPrivate
+                        | Alias::DifferentStagingInode,
+                    LearningArtifactOwnerServiceError::Host(ArtifactOwnerHostError::PathBoundary)
+                )
+            ),
+            "{alias:?}: {error:?}"
+        );
+        assert_eq!(snapshot(fixture.directory.path()), before);
+        let metadata = fs::symlink_metadata(&canonical).fixture("unchanged canonical metadata");
+        assert_eq!(
+            (
+                metadata.dev(),
+                metadata.ino(),
+                metadata.nlink(),
+                metadata.mode()
+            ),
+            original_identity
+        );
+        assert_eq!(
+            fs::read(&canonical).fixture("unchanged terminal"),
+            canonical_bytes
+        );
+    }
+}

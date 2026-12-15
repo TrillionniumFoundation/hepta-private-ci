@@ -544,8 +544,7 @@ impl JWS {
             .decode(&self.payload)
             .context("decode payload")?;
 
-        let verifier_output = verifier
-            .verify(&payload, &signatures)
+        let verifier_output = Verifier::verify(verifier, &payload, &signatures)
             .context("signer verify signatures")?;
 
         let signatures = signatures
@@ -629,8 +628,7 @@ impl JWSFlattened {
             .decode(&self.payload)
             .context("decode payload")?;
 
-        let verify_output = verifier
-            .verify(&payload, std::slice::from_ref(&to_verify))
+        let verify_output = Verifier::verify(verifier, &payload, std::slice::from_ref(&to_verify))
             .context("signer verify signature")?;
 
         let signature = to_verify.decoded_signature;

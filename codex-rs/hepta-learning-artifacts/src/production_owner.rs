@@ -658,6 +658,7 @@ impl StateCheckpointOwnerV1 {
         let expected_active_heads = snapshot.active_heads.clone();
         let mut owner = Self::new(owner_id, signing_key)?;
         for (receipt, bytes) in snapshot.entries {
+            let receipt: StateCommitReceiptV1 = receipt;
             receipt.verify(&owner.signing_key.verifying_key())?;
             if receipt.owner_id != owner.owner_id {
                 return Err(ProductionOwnerError::InvalidReceipt);

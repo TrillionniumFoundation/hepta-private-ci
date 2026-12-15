@@ -20,7 +20,7 @@ impl ProductionAuthorityVerifier for RegisteredWriterVerifier {
         authority: &ProductionAuthorityLease,
         expected_agent: &AgentId,
     ) -> Result<(), String> {
-        self.inner.verify(authority, expected_agent)
+        ProductionAuthorityVerifier::verify(self.inner.as_ref(), authority, expected_agent)
     }
 
     fn verify_sender_process_binding(

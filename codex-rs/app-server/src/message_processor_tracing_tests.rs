@@ -275,6 +275,7 @@ async fn build_test_processor(
         analytics_events_client.clone(),
     ));
     let processor = Arc::new(MessageProcessor::new(MessageProcessorArgs {
+        borrowed_provider_auth_store: None,
         outgoing,
         analytics_events_client,
         arg0_paths,

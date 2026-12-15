@@ -775,7 +775,7 @@ fn named_agentd_pipeline_stages_exact_registry_bytes_for_app_server_host() {
 fn windows_prompt_runtime_private_owner_reopens_without_reset_or_acl_waiver() {
     let temp = tempfile::tempdir().unwrap_or_else(|error| panic!("fixture: {error}"));
     let root = temp.path().join("prompt-runtime-owner");
-    let (mut store, initial) =
+    let (store, initial) =
         PromptRuntimeStore::open(&root).unwrap_or_else(|error| panic!("secure open: {error}"));
     assert_eq!(initial, PromptRuntimeState::default());
     store

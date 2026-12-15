@@ -5,6 +5,10 @@ import copy
 import gzip
 import importlib.util
 import json
+import os
+import shutil
+import socket
+import stat
 from pathlib import Path
 import subprocess
 import sys
@@ -198,6 +202,193 @@ class EvidenceValidationTests(unittest.TestCase):
             )
 
 
+class FixtureBinaryBindingTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.directory = Path(self.temporary.name)
+        self.sequence = 0
+
+    def tearDown(self):
+        self.temporary.cleanup()
+
+    def fixture(self, alter=None):
+        from types import SimpleNamespace
+
+        self.sequence += 1
+        base = self.directory / str(self.sequence)
+        root = base / "source"
+        out = base / "evidence"
+        target = base / "external-target"
+        qualified = base / "evidence-qualified-cli"
+        for path in (root, out, target):
+            path.mkdir(parents=True)
+        definitions = {
+            **repair.TEST_FIXTURE_BINARIES,
+            "codex": ("codex-cli", "codex-rs/cli"),
+        }
+        packages = []
+        for binary, (name, relative) in definitions.items():
+            manifest = root / relative / "Cargo.toml"
+            manifest.parent.mkdir(parents=True, exist_ok=True)
+            manifest.write_text("[package]\nname = " + json.dumps(name) + "\n")
+            packages.append(
+                {
+                    "name": name,
+                    "id": "local#" + name,
+                    "manifest_path": str(manifest),
+                    "targets": [{"name": binary, "kind": ["bin"]}],
+                }
+            )
+        metadata = {
+            "packages": packages,
+            "target_directory": str(target),
+        }
+        (root / "codex-rs/vendor/bubblewrap").mkdir(parents=True)
+        calls = []
+        evidence = SimpleNamespace(
+            root=root,
+            out=out,
+            env={},
+            summary={},
+            tree=lambda: "a" * 40,
+            save=lambda: None,
+        )
+
+        def checked(label, argv, **options):
+            calls.append((label, argv, options))
+            if "--bin" not in argv:
+                self.assertEqual(argv[1:], ["--version"])
+                stdout = label + ".txt"
+                (out / stdout).write_text("bubblewrap built for Codex\n")
+                return {"stdout": stdout}
+            binary = argv[argv.index("--bin") + 1]
+            name, relative = definitions[binary]
+            executable = target / (binary + (".exe" if repair.os.name == "nt" else ""))
+            signature = b"MZ00" if repair.os.name == "nt" else b"\x7fELF"
+            executable.write_bytes(signature + binary.encode())
+            row = {
+                "reason": "compiler-artifact",
+                "target": {"name": binary, "kind": ["bin"]},
+                "package_id": "local#" + name,
+                "manifest_path": str(root / relative / "Cargo.toml"),
+                "executable": str(executable),
+                "profile": {"test": False},
+            }
+            rows = [row]
+            if alter is not None:
+                alter(rows, executable, root)
+            stdout = label + ".jsonl"
+            (out / stdout).write_text("".join(json.dumps(item) + "\n" for item in rows))
+            return {"stdout": stdout}
+
+        evidence.checked = checked
+        return evidence, metadata, calls, qualified
+
+    def test_cli_build_also_binds_all_three_current_fixture_binaries(self):
+        evidence, metadata, calls, qualified = self.fixture()
+        repair.bind_cli(evidence, metadata)
+        self.assertEqual(sum(args[0] == "cargo" for _, args, _ in calls), 4)
+        self.assertEqual(
+            set(evidence.summary["bound_test_fixtures"]),
+            set(repair.TEST_FIXTURE_BINARIES),
+        )
+        for binary, (package, _) in repair.TEST_FIXTURE_BINARIES.items():
+            record = evidence.summary["bound_test_fixtures"][binary]
+            bound = Path(record["path"])
+            self.assertEqual(bound.parent, qualified)
+            self.assertEqual(
+                bound.read_bytes(), Path(record["source_artifact"]).read_bytes()
+            )
+            self.assertEqual(record["source_tree"], "a" * 40)
+            for spelling in {binary, binary.replace("-", "_")}:
+                self.assertEqual(evidence.env["CARGO_BIN_EXE_" + spelling], str(bound))
+            call = next(
+                args
+                for _, args, _ in calls
+                if "--bin" in args and args[args.index("--bin") + 1] == binary
+            )
+            self.assertEqual(call[call.index("-p") + 1], package)
+            self.assertIn("--locked", call)
+            self.assertEqual(call[call.index("--profile") + 1], "ci-test")
+
+    def test_linux_fixture_refuses_explicit_unavailable_bwrap_build(self):
+        evidence, metadata, _, qualified = self.fixture()
+        qualified.mkdir()
+        evidence.summary["bound_cli"] = {"path": str(qualified / "codex")}
+        evidence.env["CODEX_SKIP_BWRAP_BUILD"] = "1"
+        with patch.object(repair.sys, "platform", "linux"):
+            with self.assertRaisesRegex(ValueError, "unavailable bwrap stub"):
+                repair.bind_test_fixtures(evidence, metadata)
+        self.assertNotIn("bound_test_fixtures", evidence.summary)
+
+    def test_fixture_requires_the_declared_original_workspace_target(self):
+        for problem in (
+            "missing",
+            "duplicate",
+            "foreign_manifest",
+            "wrong_kind",
+            "required_feature",
+        ):
+            with self.subTest(problem=problem):
+                evidence, metadata, _, qualified = self.fixture()
+                qualified.mkdir()
+                evidence.summary["bound_cli"] = {"path": str(qualified / "codex")}
+                package = metadata["packages"][0]
+                if problem == "missing":
+                    metadata["packages"].pop(0)
+                elif problem == "duplicate":
+                    metadata["packages"].append(copy.deepcopy(package))
+                elif problem == "foreign_manifest":
+                    package["manifest_path"] = str(
+                        self.directory / "foreign/Cargo.toml"
+                    )
+                elif problem == "wrong_kind":
+                    package["targets"][0]["kind"] = ["example"]
+                else:
+                    package["targets"][0]["required-features"] = ["unreviewed-feature"]
+                with self.assertRaises(ValueError):
+                    repair.bind_test_fixtures(evidence, metadata)
+                self.assertNotIn("bound_test_fixtures", evidence.summary)
+
+    def test_fixture_rejects_mismatched_or_ambiguous_compiler_artifacts(self):
+        for problem in (
+            "package",
+            "manifest",
+            "test_profile",
+            "outside_target",
+            "format",
+            "duplicate",
+            "target",
+        ):
+            with self.subTest(problem=problem):
+
+                def alter(rows, executable, root, problem=problem):
+                    row = rows[0]
+                    if problem == "package":
+                        row["package_id"] = "local#wrong"
+                    elif problem == "manifest":
+                        row["manifest_path"] = str(root / "foreign/Cargo.toml")
+                    elif problem == "test_profile":
+                        row["profile"]["test"] = True
+                    elif problem == "outside_target":
+                        outside = root / "outside"
+                        outside.write_bytes(executable.read_bytes())
+                        row["executable"] = str(outside)
+                    elif problem == "format":
+                        executable.write_bytes(b"wrong executable format")
+                    elif problem == "duplicate":
+                        rows.append(copy.deepcopy(row))
+                    else:
+                        row["target"]["name"] = "wrong"
+
+                evidence, metadata, _, qualified = self.fixture(alter)
+                qualified.mkdir()
+                evidence.summary["bound_cli"] = {"path": str(qualified / "codex")}
+                with self.assertRaises(ValueError):
+                    repair.bind_test_fixtures(evidence, metadata)
+                self.assertNotIn("bound_test_fixtures", evidence.summary)
+
+
 class PrivateGitEvidenceTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
@@ -236,7 +427,31 @@ class PrivateGitEvidenceTests(unittest.TestCase):
         return subprocess.check_output(["git", *args], cwd=self.checkout)
 
     def evidence(self, label="evidence"):
-        return repair.Evidence(self.checkout, self.directory / label, self.identity)
+        evidence = repair.Evidence(self.checkout, self.directory / label, self.identity)
+        self.addCleanup(shutil.rmtree, evidence.tmp, ignore_errors=True)
+        return evidence
+
+    def test_long_evidence_path_keeps_original_unix_socket_paths_valid(self):
+        evidence = self.evidence("long-evidence-" + "x" * 90)
+        if not sys.platform.startswith("linux"):
+            self.assertEqual(
+                evidence.tmp,
+                evidence.out.with_name(evidence.out.name + "-native-tmp"),
+            )
+            self.assertEqual(evidence.env["TMPDIR"], str(evidence.tmp))
+            return
+        self.assertLessEqual(len(os.fsencode(evidence.tmp)), 32)
+        self.assertFalse(evidence.tmp.is_symlink())
+        self.assertEqual(evidence.tmp.stat().st_uid, os.getuid())
+        self.assertEqual(stat.S_IMODE(evidence.tmp.stat().st_mode), 0o700)
+        self.assertEqual(evidence.summary["native_tmp"], str(evidence.tmp))
+        for key in ("TMPDIR", "TMP", "TEMP"):
+            self.assertEqual(evidence.env[key], str(evidence.tmp))
+        path = evidence.tmp / ".tmpNative" / "fleet" / "run" / ("a" * 26 + ".ctl")
+        path.parent.mkdir(parents=True)
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as listener:
+            listener.bind(str(path))
+            self.assertTrue(path.exists())
 
     def test_private_copy_snapshot_includes_new_source_without_touching_checkout(self):
         evidence = self.evidence()

@@ -260,7 +260,7 @@ impl NduAuthenticatedOwnerV1 {
         mutation: NduOwnerMutationV1,
     ) -> Result<NduProjectionEntryV1, NduOwnerError> {
         let expected = self.final_use_binding(&mutation)?;
-        let authority = self.authority.clone();
+        let authority: FinalUseAuthority = self.authority.clone();
         let token = authority.claim(signed, &expected)?;
         authority
             .with_verified_use(token, &expected, || match mutation {

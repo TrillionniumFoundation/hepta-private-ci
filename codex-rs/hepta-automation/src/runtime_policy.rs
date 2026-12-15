@@ -117,7 +117,9 @@ pub const fn classify_automation_error(error: &AutomationError) -> AutomationFai
         AutomationError::AccessDenied | AutomationError::TimerFenced => {
             AutomationFailureDisposition::Fence
         }
-        AutomationError::Corrupt | AutomationError::Invalid => {
+        AutomationError::Corrupt
+        | AutomationError::Invalid
+        | AutomationError::LegacyRecoveryMigrationRequired => {
             AutomationFailureDisposition::FailStop
         }
         AutomationError::Unavailable | AutomationError::Dispatch => {

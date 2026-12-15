@@ -38,6 +38,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "CALLERS.toml"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from hepta_typed_callers import (
+    AuthorityFields,
     UnresolvedTypedReceiver,
     authority_fields,
     has_authority_call,
@@ -399,7 +400,10 @@ def _rust_item_end(source: str, start: int) -> int | None:
     # An attribute can guard a struct field or a struct-expression entry. Those
     # end at a top-level comma, not at the next function body or semicolon.
     # Preserve the enclosing brace even when the final field has no comma.
-    field = re.match(r"(?:pub(?:\([^)]*\))?\s+)?\w+\s*:(?!:)", source[start:])
+    field = re.match(
+        r"(?:pub(?:\([^)]*\))?\s+)?\w+\s*:(?!:)|\w+\s*(?=[,}])",
+        source[start:],
+    )
     if field:
         paren = bracket = brace = angle = 0
         for index in range(start, len(source)):
@@ -483,6 +487,7 @@ def _verify_boundary(
     boundary: Boundary,
     source_index: dict[str, str],
     ignored_fragments: tuple[str, ...],
+    fields_by_type: dict[str, AuthorityFields] | None = None,
 ) -> dict[str, Any]:
     definition = root / boundary.definition_path
     if not definition.is_file():
@@ -499,11 +504,15 @@ def _verify_boundary(
     else:
         call_pattern = re.compile(boundary.call_pattern)
     try:
-        fields = (
-            authority_fields(source_index, boundary.receiver_type)
-            if boundary.receiver_type
-            else {}
-        )
+        if boundary.receiver_type:
+            if fields_by_type is not None and boundary.receiver_type in fields_by_type:
+                fields = fields_by_type[boundary.receiver_type]
+            else:
+                fields = authority_fields(source_index, boundary.receiver_type)
+                if fields_by_type is not None:
+                    fields_by_type[boundary.receiver_type] = fields
+        else:
+            fields = {}
     except UnresolvedTypedReceiver as error:
         raise VerificationFailure(f"{boundary.identifier}: {error}") from error
     observed: set[str] = set()
@@ -606,8 +615,10 @@ def verify(root: Path = ROOT, manifest_path: Path | None = None) -> dict[str, An
         source_index[source_path.relative_to(root).as_posix()] = _strip_cfg_test_items(
             code
         )
+    # This index belongs to this immutable source snapshot and this verify call.
+    fields_by_type: dict[str, AuthorityFields] = {}
     results = [
-        _verify_boundary(root, boundary, source_index, ignored)
+        _verify_boundary(root, boundary, source_index, ignored, fields_by_type)
         for boundary in boundaries
     ]
     protected = _verify_protected_files(root, data)

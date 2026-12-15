@@ -246,13 +246,16 @@ fn competing_fence_and_nonappend_transitions_cannot_reset_budget_history() -> Te
     let empty = FinalHoldoutCasRecordV1::new(
         policy.binding(),
         fence(/*generation*/ 3),
-        FinalHoldoutJournalV1::new().snapshot(),
+        FinalHoldoutJournalV1::new().snapshot().try_into()?,
     )?;
     assert_eq!(
         store.compare_and_swap(policy.binding(), Some(current.state_digest), &empty),
         Err(FinalHoldoutCasStoreError::Rejected)
     );
-    let mut journal = FinalHoldoutJournalV1::from_snapshot(current.journal.clone())?;
+    let mut journal = crate::holdout_envelope::HoldoutJournalV2::from_snapshot_with_record_limit(
+        current.journal.clone(),
+        1_000_000,
+    )?;
     journal.consume(
         journal.head_digest(),
         &named_plan("batch-a", /*alpha_ppm*/ 10_000)?,
@@ -333,6 +336,91 @@ fn uncertain_committed_write_remains_spent_and_poisoned_until_reconciled() -> Te
             holdout: anchor,
             authority: AuthorityPosture::DENY_ALL,
         })
+    );
+    Ok(())
+}
+
+#[test]
+fn mixed_cross_fold_and_paired_risk_stays_spent_after_cold_recovery() -> TestResult {
+    let policy = policy()?;
+    let (path, mut owner) = file_owner(&policy)?;
+    owner.consume(&named_plan(
+        "mixed-risk-cross-fold",
+        /*alpha_ppm*/ 40_000,
+    )?)?;
+    let paired = crate::freeze_paired_plan_v1(crate::PairedPlanSpecV1 {
+        plan_id: id("mixed-risk-paired"),
+        candidate_id: id("mixed-risk-candidate"),
+        baseline_id: id("mixed-risk-baseline"),
+        holdout_window_id: id("mixed-risk-paired-window"),
+        objective_digest: digest("mixed-risk-objective"),
+        dataset_digest: digest("mixed-risk-dataset"),
+        holdout_digest: digest("mixed-risk-paired-cohort"),
+        context_manifest_digest: digest("mixed-risk-context"),
+        version_manifest_digest: digest("mixed-risk-versions"),
+        source_bundle_digest: digest("mixed-risk-sources"),
+        outcome_bundle_digest: digest("mixed-risk-outcomes"),
+        metric_digest: digest("mixed-risk-metric"),
+        audit_observer_digest: digest("mixed-risk-auditor"),
+        reward_observer_digest: digest("mixed-risk-reward-observer"),
+        estimand_digest: digest("mixed-risk-estimand"),
+        source_cases: 2,
+        seeds: 1,
+        family_alpha_ppm: 60_000,
+        simultaneous_comparisons: 2,
+        required_modalities: 3,
+        minimum_loss_improvement: FixedQ32::ZERO,
+        maximum_fact_error_increase: FixedQ32::ZERO,
+    })?;
+    owner.consume_paired(&paired)?;
+    let full = owner.anchor();
+    let mut store = owner.into_store();
+    assert_eq!(
+        store.risk_anchor()?,
+        Some(FinalHoldoutRiskAnchorV1 {
+            policy_binding: policy.binding(),
+            global_alpha_ppm: 100_000,
+            spent_alpha_ppm: 100_000,
+            remaining_alpha_ppm: 0,
+            holdout: full,
+            authority: AuthorityPosture::DENY_ALL,
+        }),
+    );
+    drop(store);
+    let file = OpenOptions::new().read(true).write(true).open(&path.0)?;
+    let raw = LockedFileFinalHoldoutCasStoreV1::recover(file, policy.binding(), Some(full))?;
+    let mut owner = FencedFinalHoldoutOwnerV1::recover(
+        BudgetedFinalHoldoutCasStoreV1::new(raw, policy.clone()),
+        policy.binding(),
+        fence(/*generation*/ 2),
+    )?;
+    let recovered = owner.anchor();
+    let recovered_bytes = owner.store_mut().inner_mut().locked_file_bytes()?;
+    assert_eq!(
+        owner.consume_paired(&paired),
+        Err(FencedHoldoutError::Rejected)
+    );
+    assert_eq!(
+        owner.consume(&named_plan("mixed-risk-over-budget", /*alpha_ppm*/ 1)?),
+        Err(FencedHoldoutError::Rejected),
+    );
+    assert_eq!(
+        (
+            owner.anchor(),
+            owner.store_mut().inner_mut().locked_file_bytes()?
+        ),
+        (recovered, recovered_bytes),
+    );
+    assert_eq!(
+        owner.into_store().risk_anchor()?,
+        Some(FinalHoldoutRiskAnchorV1 {
+            policy_binding: policy.binding(),
+            global_alpha_ppm: 100_000,
+            spent_alpha_ppm: 100_000,
+            remaining_alpha_ppm: 0,
+            holdout: recovered,
+            authority: AuthorityPosture::DENY_ALL,
+        }),
     );
     Ok(())
 }

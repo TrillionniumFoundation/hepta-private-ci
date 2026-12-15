@@ -14,15 +14,22 @@ mod ack_only_recovery;
 mod causal_v2;
 mod checkpoint;
 mod dataset_receipt_v3;
+mod dataset_records;
 mod durable;
 mod durable_codec;
 mod durable_lock;
 mod error;
+mod input_reservation;
+#[cfg(test)]
+#[path = "input_reservation_tests.rs"]
+mod input_reservation_tests;
 mod journal;
 mod ledger;
 mod model;
 mod production;
 mod protocol;
+mod reserved_decision;
+mod reserved_outcome;
 mod retrieval_assignment;
 mod run_start;
 mod segment_codec;
@@ -85,6 +92,8 @@ pub use durable::LedgerAnchor;
 pub use durable::LedgerRecovery;
 pub use durable::inspect_ledger;
 pub use error::LedgerError;
+pub use input_reservation::AuthenticatedInputReservationRecordV1;
+pub use input_reservation::InputReservationContextV1;
 pub use journal::DurableLearningJournal;
 pub use ledger::LearningLedger;
 pub use model::AppendDisposition;
@@ -110,11 +119,17 @@ pub use model::UnlearningLineageEventV1;
 pub use production::DatasetFreezePlanV2;
 pub use production::FeedbackProjectionError;
 pub use production::FeedbackReplayProfileV1;
+pub use production::FreshAcknowledgedInputReservationV1;
 pub use production::HistoricalAppendReceiptV1;
 pub use production::HistoricalAppendStateV1;
+pub use production::InputReservationAppendOutcomeV1;
 pub use production::LedgerWriter;
 pub use production::ProductionDecisionV2;
+pub use production::ProductionInputReservationV1;
 pub use production::ProductionLedgerError;
+pub use production::ProductionReservedDecisionV3;
+pub use production::ProductionReservedOutcomeV3;
+pub use production::ReservedDatasetSnapshotReceiptV1;
 pub use production::TerminalFeedbackProjectionV1;
 pub use production::TerminalFeedbackSampleV1;
 pub use production::UnlearningLineageReceiptV1;
@@ -125,7 +140,11 @@ pub use production::credit_batch_signing_payload_v2;
 pub use production::dataset_freeze_signing_payload_v2;
 pub use production::decision_signing_payload_v2;
 pub use production::freeze_dataset_from_ledger;
+pub use production::input_reservation_signing_payload_v1;
 pub use production::outcome_signing_payload_v2;
+pub use production::reserved_dataset_freeze_signing_payload_v1;
+pub use production::reserved_decision_signing_payload_v3;
+pub use production::reserved_outcome_signing_payload_v3;
 pub use production::sync_directory_handle;
 pub use production::unlearning_signing_payload_v1;
 pub use protocol::CreditAllocationV1 as CreditAllocationProtocolV1;
@@ -149,6 +168,11 @@ pub use protocol::encode_dataset_snapshot_v1;
 pub use protocol::encode_learning_decision_v1;
 pub use protocol::encode_learning_episode_v1;
 pub use protocol::encode_outcome_receipt_v1;
+pub use reserved_decision::AuthenticatedDecisionRecordV3;
+pub use reserved_decision::DecisionReservationBindingV1;
+pub use reserved_decision::input_reservation_context_digest_v1;
+pub use reserved_outcome::AuthenticatedReservedOutcomeRecordV3;
+pub use reserved_outcome::ReservedOutcomeBindingV1;
 pub use retrieval_assignment::RetrievalAssignmentBridgeError;
 pub use retrieval_assignment::retrieval_assignment_event;
 pub use retrieval_assignment::retrieval_assignment_event_with_delivery;
@@ -205,3 +229,35 @@ mod shadow_tests;
 mod recovery_work;
 pub use recovery_work::LedgerRecoveryWorkV1;
 pub use recovery_work::measure_ledger_recovery_work;
+
+#[cfg(unix)]
+pub use durable::LedgerReadOnlyCutV1;
+
+#[cfg(unix)]
+pub use durable::LedgerReadOnlyObservationV1;
+
+#[cfg(unix)]
+pub use durable::ReadOnlyLedgerViewV1;
+
+#[cfg(unix)]
+pub use durable::decode_readonly_ledger_data_v1;
+
+#[cfg(unix)]
+pub use durable::encode_readonly_ledger_data_v1;
+
+pub use run_start::RunStartPublication;
+
+#[cfg(unix)]
+pub use run_start::OriginalRunStartPrefixV1;
+
+#[cfg(unix)]
+pub use run_start::ReadOnlyRunStartViewV1;
+
+#[cfg(unix)]
+pub use run_start::RunStartReadOnlyFrameV1;
+
+#[cfg(unix)]
+pub use run_start::RunStartReadOnlyPublicationV1;
+
+#[cfg(unix)]
+pub use run_start::observe_original_run_start_prefix_v1;

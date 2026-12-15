@@ -358,3 +358,7 @@ mod tests {
             .contains("invalid secret key"));
     }
 }
+
+#[cfg(test)]
+#[path = "dpop_port_tests.rs"]
+mod port_tests;

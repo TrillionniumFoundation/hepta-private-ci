@@ -225,6 +225,7 @@ fn verify_census(
         now,
     } = context;
     let payload = memory_citation_census_payload_v1(census)?;
+    let verifier: &LearningEvidenceVerifierV1 = verifier;
     let observer = verifier.verify(LearningEvidenceRoleV1::Observer, signed, &payload, now)?;
     let snapshots = census
         .snapshots

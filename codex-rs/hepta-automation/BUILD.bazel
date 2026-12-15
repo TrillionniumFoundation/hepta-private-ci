@@ -4,9 +4,15 @@ load("//:defs.bzl", "WINDOWS_RUSTC_LINK_FLAGS", "codex_rust_crate", "workspace_r
 
 codex_rust_crate(
     name = "hepta-automation",
-    compile_data = glob(["migrations/**"]),
+    compile_data = glob([
+        "migrations/**",
+        "legacy-migrations/**",
+    ]),
     crate_name = "codex_hepta_automation",
-    integration_compile_data_extra = glob(["migrations/**"]),
+    integration_compile_data_extra = glob([
+        "migrations/**",
+        "legacy-migrations/**",
+    ]),
 )
 
 # Keep structural qualification out of the product library's feature set.
@@ -15,7 +21,10 @@ rust_library(
     name = "hepta-automation-taskflow-qualification-lib",
     testonly = True,
     srcs = glob(["src/**/*.rs"]),
-    compile_data = glob(["migrations/**"]),
+    compile_data = glob([
+        "migrations/**",
+        "legacy-migrations/**",
+    ]),
     crate_features = ["taskflow-structural-qualification"],
     crate_name = "codex_hepta_automation",
     crate_root = "src/lib.rs",

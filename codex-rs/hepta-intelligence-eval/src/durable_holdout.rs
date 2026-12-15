@@ -22,7 +22,7 @@ use crate::FinalHoldoutJournalV1;
 use crate::HoldoutUseDispositionV1;
 use crate::closure::decode_holdout_plan;
 use crate::closure::encode_holdout_plan;
-use crate::holdout_file_lock::HoldoutFileLock;
+use crate::holdout_file_lock::AcquiredFile;
 use codex_hepta_types::Digest32;
 
 const MAGIC: &[u8; 8] = b"HEPTHO01";
@@ -86,12 +86,13 @@ impl From<io::Error> for DurableHoldoutError {
 }
 
 pub struct DurableFinalHoldoutJournalV1 {
-    file: HoldoutFileLock,
+    file: AcquiredFile,
     journal: FinalHoldoutJournalV1,
     binding: Digest32,
     length: u64,
     poisoned: bool,
 }
+
 impl DurableFinalHoldoutJournalV1 {
     /// Explicit initialization only; never use creation as a recovery fallback.
     pub fn create(file: File, binding: Digest32) -> Result<Self, DurableHoldoutError> {
@@ -210,6 +211,9 @@ impl DurableFinalHoldoutJournalV1 {
         expected: HoldoutAnchorV1,
         plan: &CrossFoldPlanReceiptV1,
     ) -> Result<FinalHoldoutJournalReceiptV1, DurableHoldoutError> {
+        self.file
+            .check_process()
+            .map_err(|_| DurableHoldoutError::Indeterminate)?;
         if self.poisoned {
             return Err(DurableHoldoutError::Poisoned);
         }
@@ -261,6 +265,9 @@ impl DurableFinalHoldoutJournalV1 {
         expected: HoldoutAnchorV1,
         plan: &CrossFoldPlanReceiptV1,
     ) -> Result<FinalHoldoutJournalReceiptV1, DurableHoldoutError> {
+        self.file
+            .check_process()
+            .map_err(|_| DurableHoldoutError::Indeterminate)?;
         if self.poisoned {
             return Err(DurableHoldoutError::Poisoned);
         }
@@ -322,14 +329,14 @@ impl DurableFinalHoldoutJournalV1 {
     }
 }
 
-fn acquire(file: File, binding: Digest32) -> Result<HoldoutFileLock, DurableHoldoutError> {
+fn acquire(file: File, binding: Digest32) -> Result<AcquiredFile, DurableHoldoutError> {
     if binding.is_zero() {
         return Err(DurableHoldoutError::Binding);
     }
     if !file.metadata()?.is_file() {
         return Err(DurableHoldoutError::NotRegular);
     }
-    HoldoutFileLock::acquire(file).map_err(|error| match error {
+    AcquiredFile::acquire(file).map_err(|error| match error {
         TryLockError::WouldBlock => DurableHoldoutError::Busy,
         TryLockError::Error(error) => DurableHoldoutError::Io(error.kind()),
     })

@@ -106,7 +106,7 @@ fn payload_drift_and_replay_are_rejected() {
         /*generation*/ 1,
         [4; FEDERATION_NONCE_BYTES],
     );
-    let mut tampered = frame.clone();
+    let mut tampered: AuthenticatedFederationFrameV1 = frame.clone();
     let FederationWireMessageV1::Query(query) = &mut tampered.message else {
         panic!("query")
     };

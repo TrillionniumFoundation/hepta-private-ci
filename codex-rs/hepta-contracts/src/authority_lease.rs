@@ -215,6 +215,16 @@ pub struct LeaseVerifiedUseToken {
     lease: AuthorityLease,
 }
 
+impl LeaseVerifiedUseToken {
+    /// The exact public lease snapshot retained by this opaque token. Reading
+    /// it grants no authority and does not revalidate time or revocation. The
+    /// token must still be consumed through the original verifier around the
+    /// actual consumer; copying these fields cannot reconstruct that token.
+    pub fn lease(&self) -> &AuthorityLease {
+        &self.lease
+    }
+}
+
 impl fmt::Debug for LeaseVerifiedUseToken {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str("LeaseVerifiedUseToken([REDACTED])")

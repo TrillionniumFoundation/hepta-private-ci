@@ -79,10 +79,14 @@ impl ProductionDurableWriter {
     pub(super) fn retirement_live_check(&self) -> Result<(), ProductionWriterError> {
         self.authority
             .validate_for_agent(self.store.owner_agent_id())?;
-        self.live_verifier
-            .as_ref()
-            .ok_or(ProductionWriterError::LiveVerifierRequired)?
-            .verify(&self.authority, self.store.owner_agent_id())
-            .map_err(ProductionWriterError::AuthorityRejected)
+        ProductionAuthorityVerifier::verify(
+            self.live_verifier
+                .as_ref()
+                .ok_or(ProductionWriterError::LiveVerifierRequired)?
+                .as_ref(),
+            &self.authority,
+            self.store.owner_agent_id(),
+        )
+        .map_err(ProductionWriterError::AuthorityRejected)
     }
 }

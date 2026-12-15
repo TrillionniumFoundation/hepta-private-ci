@@ -26,6 +26,9 @@ use crate::activate_learning_trust;
 #[path = "dataset_ledger_binding_tests.rs"]
 mod dataset_ledger_binding_tests;
 
+#[path = "trust_lifetime_writer_tests.rs"]
+mod trust_lifetime_writer_tests;
+
 #[track_caller]
 fn must<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
     match result {

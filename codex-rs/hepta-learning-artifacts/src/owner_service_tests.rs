@@ -17,6 +17,22 @@ use crate::admit_manifest_at_withdrawal_head_v3;
 use crate::test_support::FixtureValue;
 use crate::test_support::artifact_test_dir;
 
+pub(super) struct TestDir(pub(super) PathBuf);
+
+impl TestDir {
+    pub(super) fn new() -> Self {
+        // Reuse the current platform-private directory fixture. The original
+        // split-protocol tests retain their PathBuf-shaped owner and cleanup.
+        Self(artifact_test_dir().keep())
+    }
+}
+
+impl Drop for TestDir {
+    fn drop(&mut self) {
+        let _ = fs::remove_dir_all(&self.0);
+    }
+}
+
 #[cfg(unix)]
 #[path = "owner_pending_retirement_tests.rs"]
 mod retirement_tests;
@@ -25,16 +41,16 @@ mod retirement_tests;
 #[path = "owner_current_closure_tests.rs"]
 mod current_closure_tests;
 
-fn id(value: &str) -> StableId {
+pub(super) fn id(value: &str) -> StableId {
     StableId::new(value.to_owned()).fixture("stable id")
 }
-fn digest(value: &str) -> Digest32 {
+pub(super) fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
 }
-fn key() -> SigningKey {
+pub(super) fn key() -> SigningKey {
     SigningKey::from_bytes(&[9u8; 32])
 }
-fn scope() -> DatasetWithdrawalScopeV1 {
+pub(super) fn scope() -> DatasetWithdrawalScopeV1 {
     DatasetWithdrawalScopeV1 {
         authority_domain_id: id("dataset-authority"),
         registry_id: id("withdrawals"),
@@ -52,7 +68,7 @@ fn signer(key: &SigningKey) -> TrustedArtifactSignerV1 {
         revoked_at: None,
     }
 }
-fn trust(key: &SigningKey, scope_digest: Digest32) -> ArtifactOwnerTrustV1 {
+pub(super) fn trust(key: &SigningKey, scope_digest: Digest32) -> ArtifactOwnerTrustV1 {
     ArtifactOwnerTrustV1 {
         registry_id: id("learning-artifacts"),
         withdrawal_scope_digest: scope_digest,
@@ -63,7 +79,7 @@ fn trust(key: &SigningKey, scope_digest: Digest32) -> ArtifactOwnerTrustV1 {
         head_signers: vec![signer(key)],
     }
 }
-fn lease(key: &SigningKey, scope_digest: Digest32) -> SignedArtifactWriterLeaseV1 {
+pub(super) fn lease(key: &SigningKey, scope_digest: Digest32) -> SignedArtifactWriterLeaseV1 {
     let mut lease = SignedArtifactWriterLeaseV1 {
         lease_id: id("writer-lease"),
         producer_id: id("trainer"),
@@ -80,7 +96,7 @@ fn lease(key: &SigningKey, scope_digest: Digest32) -> SignedArtifactWriterLeaseV
     lease.signature = key.sign(&lease.signing_bytes()).to_bytes();
     lease
 }
-fn manifest() -> LearningArtifactManifestV2 {
+pub(super) fn manifest() -> LearningArtifactManifestV2 {
     LearningArtifactManifestV2 {
         artifact_id: id("candidate"),
         kind: ArtifactKind::Model,
@@ -117,7 +133,9 @@ fn configuration(directory: &TempDir) -> LearningArtifactOwnerServiceConfigV1 {
         now: 20,
     }
 }
-fn publish_request(service: &LearningArtifactOwnerService) -> LearningArtifactPublishRequestV1 {
+pub(super) fn publish_request(
+    service: &LearningArtifactOwnerService,
+) -> LearningArtifactPublishRequestV1 {
     let predecessor = service.registry().snapshot().head_digest;
     let admission = admit_manifest_at_withdrawal_head_v3(
         service.withdrawal_registry(),
@@ -892,3 +910,7 @@ mod typed_candidate_owner_current_tests;
 #[cfg(unix)]
 #[path = "owner_terminal_revocation_tests.rs"]
 mod terminal_revocation_tests;
+
+#[cfg(target_os = "linux")]
+#[path = "owner_read_view_tests.rs"]
+mod original_read_view;

@@ -14,6 +14,7 @@ import signal
 import stat
 import subprocess
 import sys
+import tempfile
 import time
 import tomllib
 import traceback
@@ -33,6 +34,11 @@ CORE_PACKAGES = {
 DRAFT_PACKAGES = {
     "codex-hepta-agentd": "codex-rs/hepta-agentd",
     "codex-hepta-automation": "codex-rs/hepta-automation",
+}
+TEST_FIXTURE_BINARIES = {
+    "test_stdio_server": ("codex-rmcp-client", "codex-rs/rmcp-client"),
+    "codex-code-mode-host": ("codex-code-mode-host", "codex-rs/code-mode-host"),
+    "bwrap": ("codex-bwrap", "codex-rs/bwrap"),
 }
 LOCK_PATHS = {"codex-rs/Cargo.lock", "MODULE.bazel.lock"}
 CALLER_PYTHON = {
@@ -369,8 +375,15 @@ class Evidence:
         self.git("config", "core.longpaths", "true")
         self.git("checkout", "--detach", identity["head"])
         self.env["CODEX_REPO_ROOT"] = str(self.root)
-        self.tmp = self.out.with_name(self.out.name + "-native-tmp")
-        self.tmp.mkdir(mode=0o700)
+        if sys.platform.startswith("linux"):
+            self.tmp = Path(tempfile.mkdtemp(prefix="hpn-", dir="/tmp"))
+            require(
+                len(os.fsencode(self.tmp)) <= 32,
+                "native temporary root leaves no room for original Unix sockets",
+            )
+        else:
+            self.tmp = self.out.with_name(self.out.name + "-native-tmp")
+            self.tmp.mkdir(mode=0o700)
         if os.name != "nt":
             require(
                 self.tmp.stat().st_uid == os.getuid()
@@ -378,6 +391,7 @@ class Evidence:
                 "native temporary root is not private",
             )
         self.env.update(TMPDIR=str(self.tmp), TEMP=str(self.tmp), TMP=str(self.tmp))
+        self.summary["native_tmp"] = str(self.tmp)
         self.original = self.snapshot("original")
         require(
             self.original["tree"]
@@ -862,6 +876,128 @@ def bind_cli(evidence, metadata):
         CARGO_BIN_EXE_codex=str(bound), HEPTA_COGNITIVE_TEST_CODEX_EXE=str(bound)
     )
     evidence.save()
+    bind_test_fixtures(evidence, metadata)
+
+
+def bind_test_fixtures(evidence, metadata):
+    destination = Path(evidence.summary["bound_cli"]["path"]).parent
+    require(
+        destination == evidence.out.with_name(evidence.out.name + "-qualified-cli")
+        and destination.is_dir()
+        and not destination.is_symlink(),
+        "fixture destination differs from the current qualified CLI",
+    )
+    bound = {}
+    for binary, (package_name, relative) in TEST_FIXTURE_BINARIES.items():
+        packages = [
+            package
+            for package in metadata.get("packages", [])
+            if package.get("name") == package_name
+        ]
+        require(len(packages) == 1, "fixture workspace package missing or ambiguous")
+        package = packages[0]
+        manifest = evidence.root / relative / "Cargo.toml"
+        require(
+            Path(package["manifest_path"]).resolve() == manifest,
+            "fixture package resolved outside its original workspace path",
+        )
+        targets = [
+            target
+            for target in package.get("targets", [])
+            if target.get("name") == binary and target.get("kind") == ["bin"]
+        ]
+        require(
+            len(targets) == 1 and not targets[0].get("required-features"),
+            "original fixture binary target missing or requires reviewed features",
+        )
+        if binary == "bwrap" and sys.platform.startswith("linux"):
+            require(
+                "CODEX_SKIP_BWRAP_BUILD" not in evidence.env,
+                "Linux qualification cannot use the unavailable bwrap stub",
+            )
+            vendor = evidence.root / "codex-rs/vendor/bubblewrap"
+            require(
+                vendor.is_dir() and not vendor.is_symlink(),
+                "current vendored bubblewrap source is absent",
+            )
+            evidence.env["CODEX_BWRAP_SOURCE_DIR"] = str(vendor)
+        record = evidence.checked(
+            "build-current-" + binary,
+            [
+                "cargo",
+                "build",
+                "--locked",
+                "--profile",
+                "ci-test",
+                "-p",
+                package_name,
+                "--bin",
+                binary,
+                "--message-format=json",
+            ],
+            cwd=evidence.root / "codex-rs",
+        )
+        artifacts = []
+        for line in (
+            (evidence.out / record["stdout"]).read_text(encoding="utf-8").splitlines()
+        ):
+            try:
+                artifact = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if (
+                artifact.get("reason") == "compiler-artifact"
+                and artifact.get("target", {}).get("name") == binary
+                and artifact.get("target", {}).get("kind") == ["bin"]
+                and artifact.get("executable")
+            ):
+                artifacts.append(artifact)
+        require(len(artifacts) == 1, "source-built fixture missing or ambiguous")
+        artifact = artifacts[0]
+        require(
+            artifact.get("package_id") == package["id"]
+            and Path(artifact["manifest_path"]).resolve() == manifest
+            and artifact.get("profile", {}).get("test") is False,
+            "fixture compiler artifact differs from the original package target",
+        )
+        executable = Path(artifact["executable"])
+        require(
+            executable.is_absolute()
+            and executable.is_file()
+            and not executable.is_symlink()
+            and executable.resolve().is_relative_to(
+                Path(metadata["target_directory"]).resolve()
+            ),
+            "fixture executable escaped Cargo's declared target directory",
+        )
+        executable = executable.resolve()
+        target = destination / (binary + (".exe" if os.name == "nt" else ""))
+        with executable.open("rb") as source, target.open("xb") as output:
+            shutil.copyfileobj(source, output)
+            output.flush()
+            os.fsync(output.fileno())
+        target.chmod(0o555)
+        require(digest(target) == digest(executable), "bound fixture bytes differ")
+        with target.open("rb") as source:
+            signature = source.read(4)
+        require(
+            signature[:2] == b"MZ" if os.name == "nt" else signature == b"\x7fELF",
+            "fixture format does not match the native platform",
+        )
+        bound[binary] = {
+            "path": str(target),
+            "source_artifact": str(executable),
+            "sha256": digest(target),
+            "bytes": target.stat().st_size,
+            "source_tree": evidence.tree(),
+            "compiler_artifact": artifact,
+        }
+        if binary == "bwrap" and sys.platform.startswith("linux"):
+            evidence.checked("current-bwrap-version", [str(target), "--version"])
+        for spelling in {binary, binary.replace("-", "_")}:
+            evidence.env["CARGO_BIN_EXE_" + spelling] = str(target)
+    evidence.summary["bound_test_fixtures"] = bound
+    evidence.save()
 
 
 def native_junit_path(root, metadata):
@@ -947,8 +1083,8 @@ def native_test(evidence, label, packages, metadata, feature=False):
             and row["filter_match"]["status"] == "matches"
         ]
         require(
-            len(cohort) == 810,
-            "Linux draft Agentd/Automation inventory differs from the original 810 default cases",
+            len(cohort) == 819,
+            "Linux draft Agentd/Automation inventory differs from the retained 810 plus 9 default cases",
         )
     junit = native_junit_path(evidence.root, metadata)
     if junit.exists():
@@ -1100,6 +1236,12 @@ def native(evidence, prepared):
             digest(bound["path"]) == bound["sha256"],
             "bound current CLI changed during native qualification",
         )
+        for fixture in evidence.summary["bound_test_fixtures"].values():
+            require(
+                digest(fixture["path"]) == fixture["sha256"]
+                and digest(fixture["source_artifact"]) == fixture["sha256"],
+                "bound current test fixture changed during native qualification",
+            )
     post_native = evidence.snapshot("post-native")
     require(
         post_native["tree"] == tested["tree"]
