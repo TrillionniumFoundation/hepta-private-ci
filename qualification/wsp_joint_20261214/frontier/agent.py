@@ -27,6 +27,10 @@ def screen(rows,selected):
         reasons.append('validation_failed')
     if not winner['fits_original_budget']:
         reasons.append('wide_radius_diagnostic_only')
+    require(type(winner.get("all_condition_mask")) is int and
+            0<=winner['all_condition_mask']<4096,'missing or invalid native stress verdict')
+    if winner['all_condition_mask']:
+        reasons.append('native_joint_stress_failed')
     if winner['stress_mask']:
         reasons.append('incomplete_or_failed_stress')
     if winner['F_nominal_and_coverage_mask'] & 7:
@@ -98,10 +102,15 @@ def process(path,binary,reference,expected_packet=None):
         ok=d3<=0.0020821878778443555 and raw<=1. and r['words']<=1024
         summary.append(dict(name=name,raw_distance=raw,absolute_row_distance=d3,C_eligible=p['C']['pick_pass'],words=r['words'],
             F_nominal_and_coverage_mask=r['reject_mask'],stress_mask=r['stress_mask'],
+            all_condition_mask=r['all_condition_mask'],worst_ndu_floor_micro=r['worst_ndu_floor_micro'],
             reverted=r['inverse_readback'],fits_original_budget=ok))
+    count=sum(item['all_condition_mask']==0 for item in summary)
+    require(count==result['intersection_count'] and result['empty_patch']==(count==0)
+            and (result['offline_pick'] is None)==(count==0),'invalid native intersection')
     decision,reasons=screen(summary,selected)
     require((path/'native/input/latest.safetensors').read_bytes()==src,'source no longer matches')
-    return dict(schema='wsp19.offline_review.v1',decision=decision,
+    return dict(schema='wsp19.offline_review.v2',decision=decision,
+        native_common_count=count,native_empty_patch=result['empty_patch'],
         reasons=reasons,
         mechanism='last PRICE LoRA A only',locked=['first layer','ACT','v3 production profile'],
         proposal_count=len(names),selected_on_C=ref['selection'],review=summary,
