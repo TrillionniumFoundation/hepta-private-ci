@@ -74,7 +74,12 @@ impl ControlFixture {
             .ok_or("original operations missing")?;
         let (host, _) = operations.attach(host).await?;
         let (identity, registry, writer_lock) = config.into_parts();
-        let state = Arc::new(AgentdState::new(identity.clone(), registry.clone(), 128)?);
+        let state = Arc::new(AgentdState::new_with_intuition_profile(
+            identity.clone(),
+            registry.clone(),
+            128,
+            crate::intuition_policy_serving::ServingProfile::Test,
+        )?);
         let cognitive = host.cognitive_runtime();
         state.attach_cognitive_store(Arc::clone(
             cognitive
