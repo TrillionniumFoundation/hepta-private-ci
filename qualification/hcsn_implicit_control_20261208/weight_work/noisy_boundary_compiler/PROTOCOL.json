@@ -1,0 +1,60 @@
+{
+  "schema": "hcsn.noisy-boundary-compiler.protocol.v1",
+  "date": "2026-12-08",
+  "scope": "Conditional writing of 24 internal strict-2+2 same-step QVI parameters at fixed current full laws; not task-label target discovery or a moving-law trajectory test.",
+  "sealed_source": "math_work/coupled_boundary/COMPILER_RESULTS.json",
+  "teacher": "Use the sealed admissible conditional_source_program; original_program supplies two exact retention targets. Verify the teacher preserves these targets.",
+  "norm_weights": [1.0, 1.0, 1.4, 1.4],
+  "contraction_budget": 0.75,
+  "global_edit_budget": 0.2,
+  "trust_radius_per_row": 0.1,
+  "retention_preactivation_tolerance": 2e-10,
+  "original_exact_projection_tolerance": 2e-10,
+  "training_new_context_counts": [8, 32],
+  "training_contexts": "The sealed 8 requested contexts, plus 24 newly generated contexts for the 32-context arm; the larger set contains the smaller one.",
+  "new_training_context_seed": 202612081401,
+  "holdout_contexts": 24,
+  "holdout_seed": 202612081402,
+  "context_distribution": {"input_uniform": [-1.2, 1.2], "law_dirichlet_concentration": 2.0},
+  "noise_absolute_control_bounds": [0.0, 1e-8, 1e-6, 1e-4, 1e-2],
+  "uniform_noise_seeds": [202612081411, 202612081412, 202612081413],
+  "noise_models": {
+    "uniform": "Each requested target control gets eta*Uniform[-1,1]. The same seed direction is reused across levels and nested context sets. Exact retention targets remain unchanged.",
+    "quantization": "Round each requested target control to the nearest multiple of 2*eta; maximum absolute quantization error is eta. eta=0 is the identity. One deterministic repeat per level. Retention is exact."
+  },
+  "target_policy": "No clipping, rejection if a noisy control reaches/leaves its legal open control box or design construction is nonfinite. Noise corrupts both the transformed RHS and target-dependent C/R/b design columns.",
+  "methods": {
+    "exact_projection": "Call the sealed original compiler unchanged on retention+noisy requested rows. Its equality/domain/edit refusals are outcomes, not erased.",
+    "retention_ls": "Parameterize theta=theta0+N*z with N an orthonormal null basis of the exact retention design. Least-squares the noisy requested rows, then check strict domain/edit/retention gates.",
+    "retention_ridge": "Same null-space parameterization. Minimize ||A*z-y||^2/(2*m)+lambda_i*||z||^2/2, lambda_i=(beta_i*eta/0.1)^2. beta_i=L_atanh_i+0.75*v_i/min(v), using OBSERVED noisy training control max+eta for L_atanh; no access to clean target controls inside fitting. lambda=0 at eta=0. No holdout tuning.",
+    "retention_trust": "Minimize the unregularized requested-row least-squares objective with per-row ||z||<=0.1 and weighted L1 contraction row bound<=0.75 enforced during optimization. Six-coordinate rows are reconstructed exactly in the retention affine space. A slightly inward numerical budget is used and final outer domain is checked without clipping."
+  },
+  "trust_solver": {"method": "SLSQP", "maxiter": 800, "ftol": 1e-12, "analytic_objective_and_constraint_jacobians": true, "start": "original program (z=0), feasible for all cases", "feasible_unconstrained_ls_fast_path": true, "contraction_representation": "Enumerate all sign faces of the weighted L1 ball: 8 affine constraints for each lower row, 32 for each upper row; no absolute-value optimizer kink."},
+  "primary_reports": [
+    "accepted/refused and exact reason; every case retained",
+    "parameter distance to original and to known teacher, per row and global",
+    "rank and singular values of full and retention-reduced noisy designs",
+    "strict weighted contraction row certificate and execution domain guard",
+    "autonomous holdout boundary/control error against the clean teacher, plus separate upper-layer metrics",
+    "autonomous exact-retention error against the original program",
+    "teacher-versus-original no-edit baseline on the same holdout",
+    "noise-to-parameter and parameter-to-boundary bounds, explicitly marking conservative and posterior bounds",
+    "cost of teacher targets, target-value construction, fitting and autonomous validation separately"
+  ],
+  "predeclared_behavior_thresholds": {
+    "retention_boundary_max_error": 1e-9,
+    "holdout_boundary_max_error": 1e-4,
+    "additional_descriptive_boundary_thresholds": [1e-6, 1e-3, 1e-2]
+  },
+  "qualification_gates_not_performance_claims": {
+    "upstream_hashes_unchanged": true,
+    "zero_noise_exact_projection_boundary_max_error": 3e-9,
+    "teacher_retention_control_max_error": 3e-9,
+    "all_accepted_candidates_meet_domain_edit_retention_checks": true,
+    "analytic_boundary_perturbation_bound_contains_observed_error": true,
+    "independent_oracle_first_holdout_checks_max_error": 3e-9,
+    "explicit_edge_and_nonfinite_target_rejections": true
+  },
+  "failure_policy": "A method's refusal or failure of the holdout fidelity threshold is a substantive result, not a failed experiment to be removed. Solver failures are retained. Any code/qualification failure is archived before correction; neither noise levels nor thresholds are tuned after holdout inspection.",
+  "not_claimed": ["No GD/BP efficiency rerun", "No target acquisition from task labels", "No long-horizon moving-law guarantee", "No statement that more contexts necessarily resolve structural collinearity"]
+}

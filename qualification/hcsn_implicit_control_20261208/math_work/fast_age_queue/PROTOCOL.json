@@ -1,0 +1,62 @@
+{
+  "schema": "hcsn.fast-age-queue.protocol.v1",
+  "date": "2026-12-08",
+  "scope": "Algebraically identical finite-age queue and local observations for the sealed temporal QVI Network; full FIFO retained; synthetic-only qualification; no training dataset.",
+  "unchanged": ["166 trainable parameters", "active finite-volume update", "end-frame physical reset", "initialization", "gains", "boundary-only topology", "readout", "memory arm"],
+  "age_index": "Index j has remaining time (j+1/2)*dt. At step t, release=hit[t-m], new hit goes to index m-1.",
+  "recurrence": {"mass": "M_new=M-release+hit", "discounted_mass": "W_new=exp(r*dt)*(W-wait[0]*release)+wait[m-1]*hit"},
+  "rebasing": "Every m completed steps, recompute M and W from the full FIFO without detach; the ring pointer is then zero. Only periodic rebase and final diagnostics materialize the age array.",
+  "numpy_queue_qualification": {
+    "seed": 202612081501,
+    "age_counts": [1, 8, 32, 128],
+    "short_lengths": "m-1 (if positive), m, m+1, 3m+2",
+    "long_fp32_age_counts": [8, 128],
+    "long_steps": 32768,
+    "synthetic_hit_bound": "Nonnegative hit mass <=1/(2m), so every true refractory mass <=1/2.",
+    "negative_control": "Same W recurrence without rebase; retain growing discrepancy/nonfinite onset instead of hiding it.",
+    "linear_hit_jacobian_check": "Impulse basis at every hit time for T=3m+2; equality of every M/W/release response verifies the full linear queue map, not only one random trace.",
+    "float64_maximum_moment_error_gate": 1e-12,
+    "float32_maximum_moment_error_gate": 5e-5
+  },
+  "torch_qualification": {
+    "seed": 202612081502,
+    "full_gradient_cases": [
+      {"arm": "qvi", "spacing": 0.05, "ages": 8, "batch": 2, "steps": 25},
+      {"arm": "frozen", "spacing": 0.05, "ages": 8, "batch": 2, "steps": 25},
+      {"arm": "memory", "spacing": 0.05, "ages": 8, "batch": 2, "steps": 25},
+      {"arm": "qvi", "spacing": 0.025, "ages": 32, "batch": 2, "steps": 67},
+      {"arm": "qvi", "spacing": 0.0125, "ages": 128, "batch": 1, "steps": 131}
+    ],
+    "gradient_objective": "Shared random cotangents of logits plus active/age/escape diagnostics, to exercise the full FIFO gradient. Compare all seven trainable arrays and every input gradient entry.",
+    "extra_short_lengths": [1, 7, 8, 9],
+    "independent_numpy_oracle": {"arms": ["qvi", "frozen", "memory"], "batch": 2, "steps": 17},
+    "fp32_long": {"arm": "qvi", "spacing": 0.05, "ages": 8, "batch": 2, "steps": 2048},
+    "fp32_samebatch_gradient": {"arm": "qvi", "spacing": 0.05, "ages": 8, "batch": 256, "steps": 80},
+    "float64_forward_absolute_gate": 2e-10,
+    "float64_all_gradient_absolute_gate": 2e-9,
+    "float32_samebatch_gradient_absolute_gate": 2e-5,
+    "float32_samebatch_gradient_relative_l2_gate": 1e-3,
+    "fp32_long_field_absolute_gate": 2e-4,
+    "fp32_mass_gate": 5e-4,
+    "fp32_minimum_probability_gate": -1e-7,
+    "cut_input_gradient_gate": 0.0
+  },
+  "profile": {
+    "optional": true,
+    "device": "Actual selected GPU when available; CPU fallback labeled as CPU.",
+    "batch": 4,
+    "dtype": "float32",
+    "warmup_passes": 1,
+    "timed_repeats": 2,
+    "cases": [
+      {"spacing": 0.05, "ages": 8, "steps": 80},
+      {"spacing": 0.025, "ages": 32, "steps": 320},
+      {"spacing": 0.0125, "ages": 128, "steps": 1280}
+    ],
+    "samebatch_case": {"spacing": 0.05, "ages": 8, "steps": 80, "batch": 256},
+    "report": ["wall time with CUDA synchronization", "CUDA peak allocated memory", "autograd saved tensor payload and unique storage bytes in a separate untimed pass", "all parameter gradients finite"],
+    "no_speed_gate": "A slowdown is a result. No universal training-speed or model-quality claim."
+  },
+  "failure_policy": "Preserve failed qualifications and source hashes. Do not tune tolerance or shorten the declared long test after observing results. No task training follows a failed qualification.",
+  "limits": ["Same real-arithmetic finite discretization, not bitwise equality", "Age observer optimization is not a two-moment law closure", "Rebase controls the local age recurrence's roundoff amplification; it is not a theorem that the complete nonlinear network's long-time FP error is independent of T"]
+}

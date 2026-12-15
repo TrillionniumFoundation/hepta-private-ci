@@ -1,0 +1,107 @@
+{
+  "schema": "hcsn.independent-scheme-convergence-review.v1",
+  "date": "2026-12-08",
+  "reviewer": "repository_audit",
+  "decision": "No substantive gap found in the frozen forward proof under its explicit hypotheses; hidden-adjoint convergence remains open.",
+  "review_type": "Analytical source/proof audit and provenance verification; no rerun of local matrix arithmetic or numerical convergence experiment.",
+  "manifest_checks": {
+    "scheme_convergence": {
+      "files": 7,
+      "mismatches": []
+    },
+    "feedback_wellposedness": {
+      "files": 13,
+      "mismatches": []
+    }
+  },
+  "source_hashes": {
+    "math_work/scheme_convergence/README.md": "75256ef87ef86e0edea011e821857b16f784ab397c8433d56faa952380aeba8d",
+    "math_work/scheme_convergence/SENSITIVITY.md": "7144f56f463823c42c1b8e6d8c031b0b68a4561776d7402d9bc081e2fdbbcf87",
+    "math_work/scheme_convergence/SOURCE_AUDIT.json": "83bf5e1228bd8f2c594b580de1ceb4776afe63fc89f608c6e45f2d457a8e8945",
+    "math_work/scheme_convergence/SOURCES.md": "d9a23a19f130241aa9dff9178b14c59938253d4b5f08fb2932db54f208b4f2de",
+    "math_work/scheme_convergence/STATUS.json": "7c98c31208f8164074959044a45bc1611c02f9a60b4e1d018dcca7d4d20a62a3",
+    "math_work/scheme_convergence/DELIVERY_MANIFEST.json": "8a23623bc3138d9ed283dbbfcd7ab3bb32a056e7495d2b046d423ab03bce1e74",
+    "math_work/qvi_temporal_network/neuron.py": "fb9560c4d7d194a40c99e6728cd5a2f4c9161174c3db0b24dc0d76c30d8ac13c",
+    "math_work/feedback_wellposedness/README.md": "785433050b61cd4c24595fc73a6ab2dd5db2cf813a95fd47a4ecbafd9f568b95",
+    "math_work/feedback_wellposedness/FINITE_CORRIDOR.md": "71c433febd2666add2e9cce4f45fffc615db90c489959705f6139c6932619d05",
+    "repo_audit/SCHEME_CONVERGENCE_REVIEW.md": "402d7ccf525ffd7e9a4ab6d4926b7be3cf8b6c7b5ca33cc20212fc8741ed97b3"
+  },
+  "primary_source": {
+    "url": "https://link.springer.com/content/pdf/10.1007/BF00587353.pdf",
+    "location": "Rebolledo (1980), Section II, Proposition 1",
+    "independently_opened_original": true,
+    "checked_conditions": [
+      "uniformly vanishing bounded martingale jumps",
+      "predictable bracket convergence to deterministic sigma^2 t",
+      "integrated drift correction vanishes"
+    ]
+  },
+  "checked_steps": [
+    {
+      "step": "endpoint_defect",
+      "status": "accepted",
+      "evidence": "README Sections 3-4; neuron.py 131-144",
+      "reason": "Exact first-exit hazard identity gives expected endpoint occupation <=h^2/(2D); integrated drift and bracket defects vanish."
+    },
+    {
+      "step": "auxiliary_continuation",
+      "status": "accepted",
+      "evidence": "README Section 5.1",
+      "reason": "Independent postkill continuation supplies deterministic bracket without modifying the model."
+    },
+    {
+      "step": "first_exit_and_type",
+      "status": "accepted",
+      "evidence": "README Section 5.2",
+      "reason": "Interpolated numerical first hit equals actual kill time; Brownian immediate crossing and separated walls give exit-time/type CMT."
+    },
+    {
+      "step": "random_births_and_queue",
+      "status": "accepted",
+      "evidence": "README Sections 2 and 6",
+      "reason": "Sequential kernel convergence, compact reset support away from both walls, exact grid delay and finite excursion count support induction."
+    },
+    {
+      "step": "phase_topology_and_initial_atoms",
+      "status": "accepted_with_stated_caveats",
+      "evidence": "README Sections 2, 6, 8",
+      "reason": "Closed tagged components permit left limits; deterministic initial-age release times need aligned/one-sided fixed-time conventions."
+    },
+    {
+      "step": "integrated_observations",
+      "status": "accepted",
+      "evidence": "README Section 7",
+      "reason": "Bounded finite-corridor fields, finite phase jumps, active interpolation and age midpoint errors give L1 moment convergence."
+    },
+    {
+      "step": "feedback_identification",
+      "status": "accepted",
+      "evidence": "README Section 8; feedback_wellposedness/FINITE_CORRIDOR.md",
+      "reason": "Equi-Lipschitz walls, prescribed-wall convergence and previous uniqueness identify every subsequential limit."
+    },
+    {
+      "step": "compact_parameter_forward_extension",
+      "status": "accepted_for_fixed_input_schedule",
+      "evidence": "README Sections 1 and 9",
+      "reason": "Common compact constants and diagonal parameter subsequence; no uniform claim over arbitrary bounded oscillatory input sequences."
+    },
+    {
+      "step": "readout_derivatives_and_fixed_secants",
+      "status": "accepted",
+      "evidence": "SENSITIVITY.md Sections 1-2",
+      "reason": "Head does not feed back; fixed nonzero hidden secants follow from forward convergence."
+    }
+  ],
+  "interpretive_clarifications": [
+    "Finite-horizon exit conclusions concern censored exits outside the observed horizon.",
+    "Compact-parameter uniformity retains the fixed-input/common L1-refinement assumption.",
+    "Per-cell marginal laws and deterministic distribution feedback do not specify an arbitrary cross-cell Brownian-noise copula."
+  ],
+  "remaining_open": [
+    "Continuum hidden/input/initial-boundary differentiability in the relevant full model.",
+    "Uniform stability and consistency of differentiated FV, boundary killing, age queue and reset deposition.",
+    "Finite-grid hidden autograd-adjoint convergence.",
+    "Error rate, fixed-FP32 unlimited refinement, physical-cap removal, global coupled optimality and task/compute superiority."
+  ],
+  "upstream_modified": false
+}
