@@ -64,8 +64,8 @@ pub fn intelligence_product_evaluation_binding_payload_v1(
     }
     let mut bytes = b"hepta.agentd.product-evaluation-use.v1\0".to_vec();
     for id in [&binding.run_id, &binding.selected_candidate_id] {
-        let length = u64::try_from(id.as_str().len())
-            .map_err(|_| AgentdProductEvaluationError::Binding)?;
+        let length =
+            u64::try_from(id.as_str().len()).map_err(|_| AgentdProductEvaluationError::Binding)?;
         bytes.extend_from_slice(&length.to_be_bytes());
         bytes.extend_from_slice(id.as_str().as_bytes());
     }
@@ -153,8 +153,7 @@ impl AgentdProductEvaluationSessionV1 {
             candidate_set_digest: input.candidate_set_digest,
             selected_candidate_id: candidate.clone(),
         };
-        let payload =
-            intelligence_product_evaluation_binding_payload_v1(&binding, qualification)?;
+        let payload = intelligence_product_evaluation_binding_payload_v1(&binding, qualification)?;
         let verified = self
             .trust
             .verifier()

@@ -6,7 +6,15 @@ pub(super) fn signed_fixture() -> (
     Fixture,
     codex_hepta_learning_ledger::ActivatedLearningTrustV1,
 ) {
-    let mut value = fixture();
+    signed_fixture_from(fixture())
+}
+
+pub(super) fn signed_fixture_from(
+    mut value: Fixture,
+) -> (
+    Fixture,
+    codex_hepta_learning_ledger::ActivatedLearningTrustV1,
+) {
     value.request.legal_candidates.candidates.insert(
         /*index*/ 0,
         LegalActionCandidateV1 {
@@ -28,10 +36,9 @@ pub(super) fn signed_fixture() -> (
             .expect("complete candidate order");
     intuition.completeness.candidate_count =
         u32::try_from(intuition.candidates.len()).expect("candidate count");
-    let key = SigningKey::from_bytes(&[47; 32]);
     for owner in &mut value.owners {
         if owner.owner_id.as_str() == "learning.eval" {
-            owner.key_digest = Digest32::of_bytes(&key.verifying_key().to_bytes());
+            owner.key_digest = super::super::evaluation_tests::fixture_evaluator_key_digest();
         }
     }
     let snapshot = &value.request.snapshot;

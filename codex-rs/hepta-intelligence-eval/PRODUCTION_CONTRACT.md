@@ -11,11 +11,11 @@ never selects, activates, promotes or releases a candidate. Every evaluation
 decision remains `AuthorityPosture::DENY_ALL`.
 
 `ProductEvaluationRunnerV1` is the composition that derives intervals from actual
-estimator receipts and invokes signature-verified V2/V3 admission. Agentd offers
-an explicit sealed-product preparation entry point in addition to its existing
-signed V2 supplied-bundle compatibility path. Callers must choose the new entry
-point to require product provenance; the old path is not silently upgraded.
-These are different evidence paths, as detailed below. Asserted
+estimator receipts and invokes signature-verified V2/V3 admission. Configured
+Agentd ObjectiveStart requires a typed sealed-product invocation. The public
+composition API also offers explicit product preparation alongside its existing
+signed V2 supplied-bundle compatibility entry points. Those legacy signing
+contracts are not reinterpreted. Asserted
 `AuthenticatedPrincipalV1` values alone are not external authentication.
 
 ## API status
@@ -24,8 +24,9 @@ These are different evidence paths, as detailed below. Asserted
 |---|---|---|
 | `ProductEvaluationRunnerV1::qualify_and_persist` | **Production ingress** | Builds the exact bound bundle internally, runs signed V2/V3 verification and requires durable evidence publication |
 | `AgentdIntelligenceProductRunnerV1::prepare_product_qualified_for_composition` | **Explicit product consumer** | Requires a sealed receipt, its exact dataset snapshot and a fresh request-bound evaluator use-attestation; produces an advisory envelope through existing owner/currentness gates |
+| `AgentdState::start_canonical_intelligence` | **Configured ObjectiveStart consumer** | Requires `build_product_qualified`; a provider implementing only legacy `build` fails closed before owner preparation or run admission |
 | `evaluation_signing_payload_v2` / `longitudinal_evaluation_signing_payload_v3` | **Public signer contracts** | External signers attest exactly the runner-derived bundle/timing bytes |
-| `decide_with_signed_evidence_v2` | **Public signed-admission primitive** | Used by ProductRunner and current Agentd; verifies the supplied bundle and signatures but does not recompute its estimator inputs |
+| `decide_with_signed_evidence_v2` | **Public signed-admission primitive** | Used by ProductRunner and Agentd compatibility preparation; verifies the supplied bundle and signatures but does not recompute its estimator inputs |
 | `decide_with_signed_longitudinal_evidence_v3` | **Crate-internal verification primitive** | Used by the product runner for signed observer/time admission |
 | `freeze_product_evaluation_plan_v1` | **Production plan freeze** | Freezes V2 metric roles, metric-to-estimator mapping and candidate/baseline temporal plan identities before holdout release |
 | `FencedFinalHoldoutOwnerV1` + `FinalHoldoutCasStoreV1` | **Production-required when multiple writers/hosts can contend** | Linearizable CAS, monotonic writer fencing and accepted-or-unknown reconciliation |
@@ -147,13 +148,32 @@ candidate and terminal qualification/publication identities. It never re-runs
 low-level admission over caller-replacement intervals. Supplying legacy signed
 evidence together with this new input is rejected, without fallback.
 
-Both entry points share the existing bounded worker, owner algorithms, stage
-budgets and final currentness fence. The new entry point produces an advisory
-prepared envelope; it does not itself admit a run, load a Cell, consume FinalUse
-or authorize an external effect. Existing ObjectiveStart/invocation providers
-continue to use their original signed path until explicitly migrated. Dataset
-row truth, independent control domains, target-host execution and forward gains
-remain separate evidence obligations.
+Both preparation entry points share the existing bounded worker, owner algorithms,
+stage budgets and final currentness fence. Preparation produces an advisory
+envelope; it does not itself admit a run, load a Cell, consume FinalUse or authorize
+an external effect. Dataset row truth, independent control domains, target-host
+execution and forward gains remain separate evidence obligations.
+
+The configured `ObjectiveRuntimeHost::submit` ->
+`AgentdState::start_canonical_intelligence` route now calls
+`AgentdIntelligenceInvocationProviderV1::build_product_qualified`, which returns
+an in-process `AgentdProductQualifiedInvocationV1` with a nonoptional product
+qualification. Its default returns `product_qualification_required`; the daemon
+never calls legacy `build` as a fallback. The original invocation validation,
+live AuthBus/Fleet checks, durable Running generation/fence, intuition policy
+gate and run/context admission remain in place. An unmigrated configured provider
+therefore stops at this boundary; the explicit no-composition development profile
+has not been redefined as product qualification.
+
+Host implementations must supply an already-published receipt and a fresh
+use-attestation from its real evaluator. This synchronous provider boundary runs
+before the bounded worker and must not reconsume holdout data to manufacture a
+receipt on each retry. No receipt deserializer, private-seal constructor, signing
+owner or CLI provider is added here. Provisioning a concrete production producer,
+durable receipt lookup/recovery, physical execution and FinalUse remain open
+integration obligations. Tests of this consumer use real ProductRunner receipts,
+SQLite AuthBus, Fleet and a durable RunStart under the explicit Test intuition
+profile; they do not establish the separate production intuition workflow.
 
 ## CI closure evidence
 

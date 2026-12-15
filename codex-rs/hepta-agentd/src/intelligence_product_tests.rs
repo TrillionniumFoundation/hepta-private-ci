@@ -380,8 +380,14 @@ fn fixture() -> Fixture {
 }
 
 fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
+    fixture_with_envelope(owners, objective_envelope())
+}
+
+fn fixture_with_envelope(
+    owners: Vec<OwnerBindingV1>,
+    envelope: ObjectiveSourceEnvelopeV1,
+) -> Fixture {
     let profile = objective_profile();
-    let envelope = objective_envelope();
     let objective_context = objective_context(&profile, &envelope);
     let objective = admit_and_compile_objective_v1(&envelope, &profile, &objective_context)
         .expect("objective admission")
@@ -1003,7 +1009,7 @@ async fn aborted_owner_work_retains_its_budget_until_computation_finishes() {
 mod signed;
 
 #[path = "intelligence_product_qualified_tests.rs"]
-mod product_qualified;
+pub(super) mod product_qualified;
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
@@ -1012,31 +1018,8 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     use codex_hepta_learning_ledger::RunStartObjectiveDispositionV1;
     use codex_hepta_paths::HeptaFleetRoot;
 
-    let mut owners = owner_bindings();
-    let evaluator = owners
-        .iter_mut()
-        .find(|owner| owner.owner_id.as_str() == "learning.eval")
-        .expect("evaluation owner");
-    evaluator.key_digest = super::evaluation_tests::fixture_evaluator_key_digest();
-    evaluator.key_epoch = 1;
-    let mut fixture = fixture_with_owners(owners);
-    let eval_binding = AgentdEvaluationBindingV1 {
-        run_id: fixture.request.run_id.clone(),
-        objective_digest: fixture.request.snapshot.objective_digest(),
-        snapshot_digest: fixture.request.snapshot.digest(),
-        context_receipt_digest: compile(fixture.inputs.context_request.clone())
-            .expect("actual context compiler")
-            .context_digest,
-        candidate_set_digest: codex_hepta_intelligence::build_legal_candidates(
-            fixture.request.legal_candidates.clone(),
-        )
-        .expect("actual legal candidates")
-        .candidate_set_digest,
-        selected_candidate_id: fixture.inputs.evaluation_request.candidate_id.clone(),
-    };
-    let (evaluation_trust, signed_evaluation) =
-        super::evaluation_tests::evidence_fixture(&eval_binding, wall_clock_ms().expect("clock"));
-    fixture.inputs.signed_evaluation = Some(signed_evaluation);
+    let (fixture, evaluation_trust, product) =
+        product_qualified::qualified_fixture(signed::signed_fixture().0, generation(7));
     let tmp = tempfile::tempdir().expect("temporary authority root");
     let root = tmp.path().canonicalize().expect("absolute path");
     let fleet = HeptaFleetRoot::parse(root.join("fleet")).expect("fleet");
@@ -1091,7 +1074,12 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
         .with_evaluation_trust(evaluation_trust)
         .expect("activated independent evaluator trust");
     let outcome = runner
-        .prepare_for_run_start(&record, invocation.request, invocation.inputs)
+        .prepare_product_qualified_for_run_start(
+            &record,
+            invocation.request,
+            invocation.inputs,
+            product,
+        )
         .await
         .expect("owner preparation");
     let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = outcome else {

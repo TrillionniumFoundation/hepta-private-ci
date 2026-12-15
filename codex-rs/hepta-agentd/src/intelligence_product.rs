@@ -745,6 +745,9 @@ impl StdError for AgentdIntelligenceLedgerError {}
 #[path = "intelligence_product_tests.rs"]
 mod tests;
 
+#[cfg(all(test, unix))]
+pub(crate) use tests::product_qualified::objective_start_fixture;
+
 #[cfg(test)]
 #[path = "intelligence_evaluation_tests.rs"]
 mod evaluation_tests;

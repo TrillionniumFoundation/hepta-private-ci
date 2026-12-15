@@ -206,6 +206,7 @@ pub use evidence_host::kernel_evidence_claims;
 pub use intelligence_ingress::AgentdIntelligenceInvocationProviderV1;
 pub use intelligence_ingress::AgentdIntelligenceInvocationV1;
 pub use intelligence_ingress::AgentdIntuitionProductInvocationV1;
+pub use intelligence_ingress::AgentdProductQualifiedInvocationV1;
 pub use intelligence_product::AgentdEvaluationBindingV1;
 pub use intelligence_product::AgentdIntelligenceAdmittedOutcomeV1;
 pub use intelligence_product::AgentdIntelligenceEvaluationError;

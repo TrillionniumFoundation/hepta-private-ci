@@ -103,20 +103,21 @@ impl AgentdIntelligenceProductRunnerV1 {
             .await
     }
 
-    /// The signed ObjectiveStart path supplies the previously revalidated durable
-    /// RunStart. Its Running epoch may differ from the daemon's process spawn.
-    pub(crate) async fn prepare_for_run_start(
+    /// ObjectiveStart requires a published qualification and carries the already
+    /// revalidated durable RunStart fence, including its distinct Running epoch.
+    pub(crate) async fn prepare_product_qualified_for_run_start(
         &self,
         record: &codex_hepta_learning_ledger::RunStartRecordV1,
         request: CanonicalIntelligenceRunRequestV1,
         inputs: AgentdIntelligenceOwnerInputsV1,
+        product: AgentdProductEvaluationV1,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
         self.prepare_with_run_fence(
             request,
             inputs,
             record.snapshot.generation,
             record.snapshot.fence_digest.to_string(),
-            AgentdEvaluationModeV1::Signed,
+            AgentdEvaluationModeV1::Product(Box::new(product)),
         )
         .await
     }
@@ -182,16 +183,15 @@ impl AgentdIntelligenceProductRunnerV1 {
                     .current(&owner_id)
                     .map_err(AgentdIntelligenceProductError::Canonical)?;
                 Some(match mode {
-                    AgentdEvaluationModeV1::Signed => {
-                        AgentdOwnerEvaluationSessionV1::Signed(Box::new(AgentdEvaluationSessionV1 {
+                    AgentdEvaluationModeV1::Signed => AgentdOwnerEvaluationSessionV1::Signed(
+                        Box::new(AgentdEvaluationSessionV1 {
                             run_id: request.run_id.clone(),
                             current_owner,
                             trust: std::sync::Arc::clone(trust),
-                            signed: signed.ok_or(
-                                AgentdIntelligenceProductError::InvalidAuthorityVerifier,
-                            )?,
-                        }))
-                    }
+                            signed: signed
+                                .ok_or(AgentdIntelligenceProductError::InvalidAuthorityVerifier)?,
+                        }),
+                    ),
                     AgentdEvaluationModeV1::Product(product) => {
                         AgentdOwnerEvaluationSessionV1::Product(Box::new(
                             AgentdProductEvaluationSessionV1 {

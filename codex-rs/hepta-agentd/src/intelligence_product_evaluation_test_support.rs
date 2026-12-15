@@ -38,7 +38,8 @@ impl ProductQualificationEvidenceSinkV1 for Sink {
         execution_digest: Digest32,
         decision: &SignedEvaluationDecisionV1,
     ) -> Result<Digest32, ProductEvidenceSinkErrorV1> {
-        let bytes = format!("test-product-publication:{execution_digest}:{decision:?}").into_bytes();
+        let bytes =
+            format!("test-product-publication:{execution_digest}:{decision:?}").into_bytes();
         self.0
             .write_all(&bytes)
             .and_then(|()| self.0.as_file().sync_all())
@@ -145,7 +146,8 @@ pub(in crate::intelligence_product) fn product_fixture(
     let holdout = tempfile::NamedTempFile::new().unwrap();
     let holdout_binding = digest("product-holdout-owner");
     let store =
-        LockedFileFinalHoldoutCasStoreV1::create(holdout.reopen().unwrap(), holdout_binding).unwrap();
+        LockedFileFinalHoldoutCasStoreV1::create(holdout.reopen().unwrap(), holdout_binding)
+            .unwrap();
     let owner = FencedFinalHoldoutOwnerV1::initialize(
         store,
         holdout_binding,
@@ -196,7 +198,8 @@ pub(in crate::intelligence_product) fn product_fixture(
             &mut Sink(tempfile::NamedTempFile::new().unwrap()),
         )
         .unwrap();
-    let payload = intelligence_product_evaluation_binding_payload_v1(binding, &qualification).unwrap();
+    let payload =
+        intelligence_product_evaluation_binding_payload_v1(binding, &qualification).unwrap();
     let use_attestation = sign(
         trust.verifier(),
         &context.evaluator,

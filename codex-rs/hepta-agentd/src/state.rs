@@ -677,7 +677,10 @@ impl AgentdState {
         // The caller authenticates ObjectiveStart; repeat the current trust and Fleet
         // checks at the host-owned provider boundary before any owner work.
         self.require_current_run_start(record)?;
-        let invocation = provider.build(&self.identity, record)?;
+        let crate::AgentdProductQualifiedInvocationV1 {
+            invocation,
+            evaluation,
+        } = provider.build_product_qualified(&self.identity, record)?;
         invocation.validate(&self.identity, record)?;
         let crate::AgentdIntelligenceInvocationV1 {
             request,
@@ -691,7 +694,7 @@ impl AgentdState {
         // Carry the current, authenticated durable generation and fence into both
         // the prepared run snapshot and its context attachment.
         let outcome = runner
-            .prepare_for_run_start(record, request, inputs)
+            .prepare_product_qualified_for_run_start(record, request, inputs, evaluation)
             .await
             .map_err(|error| {
                 AgentdError::Protocol(format!(

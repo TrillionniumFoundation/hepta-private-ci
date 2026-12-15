@@ -18,6 +18,7 @@ use codex_hepta_types::Digest32;
 use crate::AgentdError;
 use crate::AgentdIdentity;
 use crate::AgentdIntelligenceOwnerInputsV1;
+use crate::AgentdProductEvaluationV1;
 
 /// Host-owned authenticated product material for the intuition stage.
 ///
@@ -52,6 +53,16 @@ pub struct AgentdIntelligenceInvocationV1 {
     /// `None` is explicit compatibility mode and is accepted only when no
     /// intuition product host is attached to Agentd.
     pub intuition_product: Option<AgentdIntuitionProductInvocationV1>,
+}
+
+/// In-process product material required by the configured ObjectiveStart path.
+///
+/// The provider carries an already-published ProductRunner qualification and a
+/// fresh evaluator use-attestation. This object has no wire deserializer and
+/// cannot construct a private receipt seal or grant FinalUse authority.
+pub struct AgentdProductQualifiedInvocationV1 {
+    pub invocation: AgentdIntelligenceInvocationV1,
+    pub evaluation: AgentdProductEvaluationV1,
 }
 
 impl AgentdIntelligenceInvocationV1 {
@@ -126,9 +137,26 @@ impl AgentdIntelligenceInvocationV1 {
 /// and therefore cannot substitute policy, model, artifact, trust, currentness,
 /// signer evidence, or learning-ledger predecessor inputs.
 pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
+    /// Legacy composition interface. Configured ObjectiveStart does not call it.
     fn build(
         &self,
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError>;
+
+    /// Supply published product evidence for this exact durable RunStart.
+    ///
+    /// Preparation occurs before the bounded owner worker, so implementations
+    /// retrieve existing qualification material rather than execute or repeat
+    /// holdout consumption here. The default rejects a provider that has not
+    /// migrated; it never falls back to legacy supplied metric intervals.
+    fn build_product_qualified(
+        &self,
+        _identity: &AgentdIdentity,
+        _record: &RunStartRecordV1,
+    ) -> Result<AgentdProductQualifiedInvocationV1, AgentdError> {
+        Err(AgentdError::Invalid(
+            "agentd.intelligence.product_qualification_required".to_string(),
+        ))
+    }
 }
