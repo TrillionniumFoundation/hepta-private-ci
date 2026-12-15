@@ -103,6 +103,7 @@ mod native_memory_test_support;
 mod native_memory_tick_binding;
 mod native_memory_tick_owner;
 mod native_memory_types;
+mod neuron_generation;
 mod neuron_runtime;
 mod neuron_selected_artifact;
 #[cfg(target_os = "linux")]
@@ -473,6 +474,7 @@ pub use native_memory_types::NativeMemoryError;
 pub use native_memory_types::NativeMemoryExecutionV1;
 pub use native_memory_types::NativeMemoryModelConfigV1;
 pub use native_memory_types::NativeMemoryPinsV1;
+pub use neuron_generation::AgentdNeuronGenerationOwnerV2;
 pub use neuron_runtime::AgentdNeuronOwner;
 pub use neuron_selected_artifact::NeuronCandidateModelArtifactErrorV1;
 pub use neuron_selected_artifact::NeuronCandidateModelArtifactV1;
