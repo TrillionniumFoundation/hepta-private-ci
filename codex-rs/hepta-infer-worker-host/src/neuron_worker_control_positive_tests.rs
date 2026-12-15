@@ -16,7 +16,8 @@ use crate::neuron_worker_control::NeuronWorkerMeteredResultV1;
 use crate::neuron_worker_control::WorkerNeuronControlPort;
 
 #[test]
-fn current_owner_typed_port_retains_exact_receipt_usage_and_witness_on_reopen() {
+fn current_owner_typed_port_retains_exact_receipt_usage_and_witness_on_reopen() -> FixtureResult<()>
+{
     let root = tempfile::tempdir().expect("private fixture root");
     let signer = SigningKey::from_bytes(&[51; 32]);
     let authority = FinalUseAuthority::open_state_dir_with_clock(
@@ -32,7 +33,7 @@ fn current_owner_typed_port_retains_exact_receipt_usage_and_witness_on_reopen() 
     )
     .expect("qualification-only local authority");
     let ndu_root = tempfile::tempdir().expect("private NDU fixture directory");
-    let (ndu, projection) = current_ndu(ndu_root.path(), &authority, &signer);
+    let (ndu, projection) = current_ndu(ndu_root.path(), &authority, &signer)?;
     let calls = Arc::new(AtomicUsize::new(/*v*/ 0));
     let mut worker = InferenceWorker::new(
         NOW,
@@ -55,9 +56,9 @@ fn current_owner_typed_port_retains_exact_receipt_usage_and_witness_on_reopen() 
     )
     .expect("actual Worker owner");
     let request = NeuronFeatureRequestV1 {
-        request_id: id("feature.request"),
+        request_id: id("feature.request")?,
         generation: Generation::new(/*value*/ 2).expect("logical generation"),
-        model_id: id("feature.model"),
+        model_id: id("feature.model")?,
         encoder_digest: digest("encoder"),
         head_digest: digest("head"),
         weights_digest: digest("weights"),
@@ -130,7 +131,7 @@ fn current_owner_typed_port_retains_exact_receipt_usage_and_witness_on_reopen() 
         assignment.final_use_binding().clone(),
         "feature.effect.grant",
         /*nonce*/ 4,
-    );
+    )?;
     let token = authority
         .claim(&grant, assignment.final_use_binding())
         .expect("one actual final-use claim");
@@ -148,7 +149,7 @@ fn current_owner_typed_port_retains_exact_receipt_usage_and_witness_on_reopen() 
     assert!(port.reservation_unconsumed());
     let model_request = NeuronModelRequestV1 {
         request_id: request.request_id.clone(),
-        config_id: id("feature.fixture.config"),
+        config_id: id("feature.fixture.config")?,
         generation: request.generation,
         model_id: request.model_id.clone(),
         encoder_digest: request.encoder_digest,
@@ -171,9 +172,9 @@ fn current_owner_typed_port_retains_exact_receipt_usage_and_witness_on_reopen() 
         weights_digest: runtime.weights_digest,
         tokenizer_digest: runtime.tokenizer_digest,
         preprocessor_digest: runtime.preprocessor_digest,
-        quantization_id: id(&format!("quantization:{quantization_digest}")),
+        quantization_id: id(&format!("quantization:{quantization_digest}"))?,
         quantization_digest,
-        backend_id: id(&format!("runtime:{runtime_digest}")),
+        backend_id: id(&format!("runtime:{runtime_digest}"))?,
         runtime_digest,
         device_identity_digest: runtime.device_digest,
         latency_micros: 2,
@@ -292,4 +293,5 @@ fn current_owner_typed_port_retains_exact_receipt_usage_and_witness_on_reopen() 
         authority.capacity().expect("same original consumed nonce"),
         capacity_after_claim
     );
+    Ok(())
 }

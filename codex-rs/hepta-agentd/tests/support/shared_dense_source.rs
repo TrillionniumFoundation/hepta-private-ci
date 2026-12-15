@@ -69,7 +69,12 @@ pub(super) struct SourceFixture {
 impl SourceFixture {
     pub(super) async fn new(content: String, grant_purpose: SharedExperiencePurposeV1) -> Self {
         let temp = tempfile::tempdir().unwrap();
-        let fleet = HeptaFleetRoot::parse(temp.path().to_path_buf())
+        let fleet_root = temp.path().join("fleet");
+        #[cfg(windows)]
+        let _fleet_directory = codex_utils_path::open_private_state_directory(&fleet_root).unwrap();
+        #[cfg(not(windows))]
+        std::fs::create_dir(&fleet_root).unwrap();
+        let fleet = HeptaFleetRoot::parse(fleet_root.canonicalize().unwrap())
             .unwrap()
             .layout();
         let owner = AgentId::parse("00000000-0000-4000-8000-000000000031").unwrap();

@@ -349,7 +349,7 @@ impl Fixture {
             StableId::new(HOS2_DESTINATION_V1)?,
             Digest32::of_bytes(request.to_json()?.as_bytes()),
             request.scope_digest(),
-            Generation::new(1)?,
+            Generation::new(/*value*/ 1)?,
             /*expected_predecessor*/ None,
         )?)
     }

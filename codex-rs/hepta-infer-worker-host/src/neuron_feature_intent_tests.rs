@@ -26,6 +26,8 @@ use pretty_assertions::assert_eq;
 
 use super::*;
 
+type FixtureResult<T> = Result<T, Box<dyn std::error::Error>>;
+
 struct FixtureClock;
 
 impl AuthorityClock for FixtureClock {
@@ -37,19 +39,19 @@ impl AuthorityClock for FixtureClock {
 fn digest(value: &[u8]) -> Digest32 {
     Digest32::of_bytes(value)
 }
-fn id(value: &str) -> StableId {
-    StableId::new(value).expect("fixture identity")
+fn id(value: &str) -> FixtureResult<StableId> {
+    Ok(StableId::new(value)?)
 }
 
 #[test]
-fn signed_neuron_intent_and_complete_receipt_reopen_without_new_claim() {
+fn signed_neuron_intent_and_complete_receipt_reopen_without_new_claim() -> FixtureResult<()> {
     let root = tempfile::tempdir().expect("private fixture root");
     let journal_path = root.path().join("control.wal");
     let authority_path = root.path().join("authority");
     let request = NeuronFeatureRequestV1 {
-        request_id: id("feature.request.1"),
+        request_id: id("feature.request.1")?,
         generation: Generation::new(/*value*/ 2).expect("logical generation"),
-        model_id: id("feature.model"),
+        model_id: id("feature.model")?,
         encoder_digest: digest(b"encoder"),
         head_digest: digest(b"head"),
         weights_digest: digest(b"weights"),
@@ -199,4 +201,5 @@ fn signed_neuron_intent_and_complete_receipt_reopen_without_new_claim() {
             .used_nonces,
         1
     );
+    Ok(())
 }

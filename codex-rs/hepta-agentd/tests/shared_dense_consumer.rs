@@ -52,7 +52,13 @@ async fn dense_artifact_cold_load_and_advisory_use_revalidate_each_real_owner() 
         assert_ne!(purpose, source_support::purpose());
         let source = SourceFixture::new(serde_json::to_string(&doc).unwrap(), purpose).await;
         let receiver_root = tempfile::tempdir().unwrap();
-        let receiver_layout = HeptaFleetRoot::parse(receiver_root.path().to_path_buf())
+        let receiver_fleet_root = receiver_root.path().join("fleet");
+        #[cfg(windows)]
+        let _receiver_fleet_directory =
+            codex_utils_path::open_private_state_directory(&receiver_fleet_root).unwrap();
+        #[cfg(not(windows))]
+        std::fs::create_dir(&receiver_fleet_root).unwrap();
+        let receiver_layout = HeptaFleetRoot::parse(receiver_fleet_root.canonicalize().unwrap())
             .unwrap()
             .layout();
         let receiver = CognitiveStore::open(&receiver_layout.agent(&receiver_id()))

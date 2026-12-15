@@ -98,6 +98,7 @@ rust_test(
     crate = ":hepta-agentd-cognitive-write-qualification-lib",
     crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
     data = [
+        "//codex-rs/cli:codex",
         "//scripts/memory_cell_native:native_tick_contract.py",
         "//scripts/memory_cell_native:native_tick_interop.py",
     ],
@@ -116,6 +117,9 @@ rust_test(
 workspace_root_test(
     name = "hepta-agentd-cognitive-write-qualification-test",
     args = ["runtime::tests::qualification_"],
+    runfile_env = {
+        "//codex-rs/cli:codex": "CARGO_BIN_EXE_codex",
+    },
     test_bin = ":hepta-agentd-cognitive-write-qualification-test-bin",
     workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
 )

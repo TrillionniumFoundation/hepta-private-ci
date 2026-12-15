@@ -920,7 +920,12 @@ fn local_turn_lifecycle_requires_explicit_enable_and_available_store() {
 async fn policy_gated_runtime_never_registers_legacy_turn_callback() {
     let temp = TempDir::new().expect("temp");
     let fleet_root = temp.path().join("fleet");
+    #[cfg(windows)]
+    let _fleet_directory = codex_utils_path::open_private_state_directory(&fleet_root)
+        .expect("private fixture fleet root");
+    #[cfg(not(windows))]
     fs::create_dir_all(&fleet_root).expect("fleet root");
+    let fleet_root = fs::canonicalize(&fleet_root).expect("canonical fleet root");
     let fleet = HeptaFleetRoot::parse(fleet_root).expect("fleet");
     let owner = AgentId::parse("00000000-0000-4000-8000-000000000103").expect("owner");
     let store = Arc::new(

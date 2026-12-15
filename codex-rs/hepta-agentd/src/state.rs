@@ -490,6 +490,9 @@ impl AgentdState {
                 if let Some(factory) = self.native_memory_factory.get() {
                     factory.begin_drain();
                 }
+                if let Some(cell) = self.native_memory_cell.get() {
+                    cell.lifecycle.begin_drain();
+                }
                 self.runs
                     .lock()
                     .map_err(poisoned_state)?
@@ -563,6 +566,9 @@ impl AgentdState {
         if let Some(factory) = self.native_memory_factory.get() {
             factory.begin_drain();
         }
+        if let Some(cell) = self.native_memory_cell.get() {
+            cell.lifecycle.begin_drain();
+        }
         let mut runtime = self.runtime.lock().map_err(poisoned_state)?;
         runtime.drain_requested = true;
         runtime.app_server_ready = false;
@@ -631,7 +637,11 @@ impl AgentdState {
                 && self
                     .native_memory_factory
                     .get()
-                    .is_none_or(|factory| factory.is_drained()),
+                    .is_none_or(|factory| factory.is_drained())
+                && self
+                    .native_memory_cell
+                    .get()
+                    .is_none_or(|cell| cell.lifecycle.is_drained()),
             lifecycle: runtime.lifecycle,
             fenced: runtime.fenced,
         })
@@ -983,6 +993,10 @@ fn poisoned_state<T>(_error: std::sync::PoisonError<T>) -> AgentdError {
 #[cfg(test)]
 #[path = "state_isolation_tests.rs"]
 mod isolation_tests;
+
+#[cfg(test)]
+#[path = "state_native_memory_drain_tests.rs"]
+mod native_memory_drain_tests;
 
 #[cfg(all(test, unix))]
 #[path = "objective_runtime_current_tests.rs"]

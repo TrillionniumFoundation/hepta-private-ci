@@ -59,6 +59,8 @@ use crate::model_worker::WorkerRequest;
 
 const NOW: u64 = 1_000;
 
+type FixtureResult<T> = Result<T, Box<dyn std::error::Error>>;
+
 struct FixedClock;
 impl AuthorityClock for FixedClock {
     fn now_unix_ms(&self) -> Result<u64, AuthorityTrustError> {
@@ -68,8 +70,8 @@ impl AuthorityClock for FixedClock {
 fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
 }
-fn id(value: &str) -> StableId {
-    StableId::new(value).expect("ordinary fixture id")
+fn id(value: &str) -> FixtureResult<StableId> {
+    Ok(StableId::new(value)?)
 }
 
 fn signed(
@@ -77,7 +79,7 @@ fn signed(
     binding: FinalUseBinding,
     label: &str,
     nonce: u8,
-) -> SignedFinalUseGrant {
+) -> FixtureResult<SignedFinalUseGrant> {
     let grant = FinalUseGrant {
         schema_version: 1,
         signer_id: "feature.fixture.issuer".into(),
@@ -88,79 +90,75 @@ fn signed(
         not_before_unix_ms: 900,
         expires_at_unix_ms: 4_000,
     };
-    let signature = signer
-        .sign(&grant.signing_bytes().expect("signing bytes"))
-        .to_bytes()
-        .to_vec();
-    SignedFinalUseGrant { grant, signature }
+    let signature = signer.sign(&grant.signing_bytes()?).to_bytes().to_vec();
+    Ok(SignedFinalUseGrant { grant, signature })
 }
 
-fn policy() -> NduProductionPolicyV1 {
+fn policy() -> FixtureResult<NduProductionPolicyV1> {
     let utility_profile = UtilityProfile {
-        profile_id: id("production-utility-v1"),
+        profile_id: id("production-utility-v1")?,
         axis_registry_digest: digest("production-utility-axis-registry"),
         normalization_manifest_digest: digest("production-utility-normalization"),
-        dimensions: vec![(id("success"), AxisDirection::Maximize)],
+        dimensions: vec![(id("success")?, AxisDirection::Maximize)],
         risk_ceilings: vec![AxisLimit {
-            axis: id("privacy-risk"),
+            axis: id("privacy-risk")?,
             maximum: FixedQ32::ZERO,
         }],
         resource_ceilings: vec![AxisLimit {
-            axis: id("compute"),
+            axis: id("compute")?,
             maximum: FixedQ32::ONE,
         }],
         required_organs: RequiredOrganSet {
-            organ_ids: vec![id("planner")],
+            organ_ids: vec![id("planner")?],
         },
     };
-    NduProductionPolicyV1 {
+    Ok(NduProductionPolicyV1 {
         evaluation_policy: EvaluationPolicyV1 {
-            policy_id: id("production-policy-v1"),
+            policy_id: id("production-policy-v1")?,
             utility_rules: vec![AxisAggregationRule {
-                axis: id("success"),
+                axis: id("success")?,
                 operator: AggregationOperator::Sum,
             }],
             risk_rules: vec![AxisAggregationRule {
-                axis: id("privacy-risk"),
+                axis: id("privacy-risk")?,
                 operator: AggregationOperator::Maximum,
             }],
             resource_rules: vec![AxisAggregationRule {
-                axis: id("compute"),
+                axis: id("compute")?,
                 operator: AggregationOperator::Sum,
             }],
             uncertainty_rules: vec![AxisAggregationRule {
-                axis: id("success"),
+                axis: id("success")?,
                 operator: AggregationOperator::Maximum,
             }],
             pareto_absolute_tolerances: vec![AxisValue {
-                axis: id("success"),
+                axis: id("success")?,
                 value: FixedQ32::ZERO,
             }],
         },
         utility_profile,
         scalarization: None,
-    }
+    })
 }
 
 fn current_ndu(
     root: &std::path::Path,
     authority: &FinalUseAuthority,
     signer: &SigningKey,
-) -> (NduAuthenticatedOwnerV1, NduCurrentProjectionV1) {
+) -> FixtureResult<(NduAuthenticatedOwnerV1, NduCurrentProjectionV1)> {
     let mut owner = NduAuthenticatedOwnerV1::open(
         root,
         authority.clone(),
         NduOwnerContextV1 {
-            principal_id: id("feature.principal"),
-            owner_id: id("feature.ndu"),
+            principal_id: id("feature.principal")?,
+            owner_id: id("feature.ndu")?,
             host_generation: 5,
             principal_scope_digest: digest("feature scope"),
             fence_digest: digest("NDU fixture fence"),
             revocation_frontier_digest: digest("NDU fixture frontier"),
         },
-        policy(),
-    )
-    .expect("actual NDU store");
+        policy()?,
+    )?;
     let append = NduOwnerMutationV1::AppendProjection {
         kind: NduProjectionKindV1::Preference,
         identity_digest: digest("append projection"),
@@ -168,25 +166,24 @@ fn current_ndu(
         subject_digest: digest("subject"),
         projection_digest: digest("projection"),
     };
-    let binding = owner.final_use_binding(&append).expect("append binding");
-    let grant = signed(signer, binding, "append.grant", /*nonce*/ 1);
-    owner.apply_mutation(&grant, append).expect("signed append");
+    let binding = owner.final_use_binding(&append)?;
+    let grant = signed(signer, binding, "append.grant", /*nonce*/ 1)?;
+    owner.apply_mutation(&grant, append)?;
     let select = NduOwnerMutationV1::SelectProjection {
         identity_digest: digest("select projection"),
         objective_digest: digest("objective"),
         subject_digest: digest("subject"),
         projection_digest: digest("projection"),
     };
-    let binding = owner.final_use_binding(&select).expect("select binding");
-    let grant = signed(signer, binding, "select.grant", /*nonce*/ 2);
-    owner.apply_mutation(&grant, select).expect("signed select");
+    let binding = owner.final_use_binding(&select)?;
+    let grant = signed(signer, binding, "select.grant", /*nonce*/ 2)?;
+    owner.apply_mutation(&grant, select)?;
 
     let feed_signer = SigningKey::from_bytes(&[52; 32]);
     let verifier = FinalUseRevocationFeedVerifier::new(
         "feature.fixture.feed".into(),
         feed_signer.verifying_key().to_bytes(),
-    )
-    .expect("actual feed verifier");
+    )?;
     owner = owner.with_current_reads(verifier, Arc::new(FixedClock));
     let update = FinalUseRevocationUpdate::new(
         "feature.fixture.feed".into(),
@@ -199,25 +196,19 @@ fn current_ndu(
         /*expires_at_unix_ms*/ 5_000,
     );
     let signature = feed_signer
-        .sign(&update.signing_bytes().expect("feed signing bytes"))
+        .sign(&update.signing_bytes()?)
         .to_bytes()
         .to_vec();
-    owner
-        .apply_read_revocation_update(&SignedFinalUseRevocationUpdate { update, signature })
-        .expect("authenticated feed");
+    owner.apply_read_revocation_update(&SignedFinalUseRevocationUpdate { update, signature })?;
     let read = NduProjectionReadRequestV1 {
         request_id: digest("read projection"),
         objective_digest: digest("objective"),
         subject_digest: digest("subject"),
     };
-    let binding = owner
-        .current_projection_binding(&read)
-        .expect("actual read binding");
-    let grant = signed(signer, binding, "read.grant", /*nonce*/ 3);
-    let proof = owner
-        .read_current_projection(&read, &grant)
-        .expect("actual current proof");
-    (owner, proof)
+    let binding = owner.current_projection_binding(&read)?;
+    let grant = signed(signer, binding, "read.grant", /*nonce*/ 3)?;
+    let proof = owner.read_current_projection(&read, &grant)?;
+    Ok((owner, proof))
 }
 
 struct ObservedDriver {
@@ -277,7 +268,8 @@ impl MeteredNeuronFeatureDriver for ObservedDriver {
 }
 
 #[test]
-fn signed_current_neuron_dispatch_preserves_full_terminal_and_unknown_quota_on_reopen() {
+fn signed_current_neuron_dispatch_preserves_full_terminal_and_unknown_quota_on_reopen()
+-> FixtureResult<()> {
     let root = tempfile::tempdir().expect("private fixture root");
     let signer = SigningKey::from_bytes(&[51; 32]);
     let authority = FinalUseAuthority::open_state_dir_with_clock(
@@ -293,7 +285,7 @@ fn signed_current_neuron_dispatch_preserves_full_terminal_and_unknown_quota_on_r
     )
     .expect("qualification-only local authority");
     let ndu_root = tempfile::tempdir().expect("private NDU fixture directory");
-    let (ndu, projection) = current_ndu(ndu_root.path(), &authority, &signer);
+    let (ndu, projection) = current_ndu(ndu_root.path(), &authority, &signer)?;
     let calls = Arc::new(AtomicUsize::new(/*v*/ 0));
     let mut worker = InferenceWorker::new(
         NOW,
@@ -316,9 +308,9 @@ fn signed_current_neuron_dispatch_preserves_full_terminal_and_unknown_quota_on_r
     )
     .expect("actual Worker owner");
     let request = NeuronFeatureRequestV1 {
-        request_id: id("feature.request"),
+        request_id: id("feature.request")?,
         generation: Generation::new(/*value*/ 2).expect("logical generation"),
-        model_id: id("feature.model"),
+        model_id: id("feature.model")?,
         encoder_digest: digest("encoder"),
         head_digest: digest("head"),
         weights_digest: digest("weights"),
@@ -391,7 +383,7 @@ fn signed_current_neuron_dispatch_preserves_full_terminal_and_unknown_quota_on_r
         assignment.final_use_binding().clone(),
         "feature.effect.grant",
         /*nonce*/ 4,
-    );
+    )?;
     let token = authority
         .claim(&grant, assignment.final_use_binding())
         .expect("one actual final-use claim");
@@ -503,6 +495,7 @@ fn signed_current_neuron_dispatch_preserves_full_terminal_and_unknown_quota_on_r
             .used_nonces,
         capacity_after_claim.used_nonces
     );
+    Ok(())
 }
 
 #[path = "neuron_worker_control_positive_tests.rs"]

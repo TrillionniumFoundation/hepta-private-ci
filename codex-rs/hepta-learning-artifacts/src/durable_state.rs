@@ -28,6 +28,7 @@ use crate::StateCheckpointOwnerV1;
 use crate::StateCheckpointSnapshotV1;
 use crate::StateCommitReceiptV1;
 use crate::StateTombstoneReceiptV1;
+use crate::snapshot_directory::sync_parent;
 
 const MAGIC: &[u8] = b"HEPTA-STATE-SNAPSHOT-V2\0";
 const MAX_ENTRIES: usize = 16_384;
@@ -209,14 +210,6 @@ fn reject_snapshot_path(path: &Path) -> Result<(), DurableStateError> {
         Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(()),
         Err(error) => Err(error.into()),
     }
-}
-
-fn sync_parent(path: &Path) -> io::Result<()> {
-    let parent = path
-        .parent()
-        .filter(|parent| !parent.as_os_str().is_empty())
-        .unwrap_or_else(|| Path::new("."));
-    crate::snapshot_directory::sync_directory(parent)
 }
 
 enum SnapshotAccess {

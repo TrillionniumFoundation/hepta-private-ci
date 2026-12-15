@@ -161,6 +161,23 @@ pub struct AgentdSharedReplayHostV1 {
 }
 
 impl AgentdSharedReplayHostV1 {
+    /// Require the exact purpose fixed by owner bootstrap. Scope strings have
+    /// no implicit family inheritance and a manifest cannot expand this grant.
+    pub(crate) fn require_parameter_scope(
+        &self,
+        expected: &str,
+    ) -> Result<(), SharedTerminalCellError> {
+        match &self.purpose {
+            SharedExperiencePurposeV1::Replay {
+                parameter_scope,
+                artifact_consumer,
+            } if parameter_scope == expected && artifact_consumer == self.consumer.agent_id() => {
+                Ok(())
+            }
+            _ => Err(SharedTerminalCellError::Binding("Replay parameter scope")),
+        }
+    }
+
     pub(crate) fn require_native_consumer(
         &self,
         agent_id: &AgentId,

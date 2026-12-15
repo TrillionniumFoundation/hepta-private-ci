@@ -3264,6 +3264,10 @@ fn now_unix_ms() -> Result<u64, ProductionWriterError> {
 }
 
 fn now_unix_seconds() -> Result<u64, ProductionWriterError> {
+    #[cfg(test)]
+    if let Some(seconds) = crate::cognitive_test_support::lease_test_unix_seconds() {
+        return Ok(seconds);
+    }
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map(|duration| duration.as_secs())
@@ -3296,7 +3300,10 @@ mod tests {
 
     async fn store(temp: &TempDir) -> CognitiveStore {
         let fleet_root = temp.path().join("fleet");
+        #[cfg(not(windows))]
         std::fs::create_dir_all(&fleet_root).unwrap();
+        #[cfg(windows)]
+        crate::cognitive_test_support::prepare_private_fleet_root(&fleet_root).unwrap();
         let fleet = HeptaFleetRoot::parse(fleet_root.canonicalize().unwrap()).unwrap();
         CognitiveStore::open(&fleet.layout().agent(&agent_id(OWNER)))
             .await
@@ -4226,9 +4233,7 @@ mod tests {
 mod takeover_regression_tests {
     use super::*;
     use codex_hepta_paths::HeptaFleetRoot;
-    use std::time::Duration;
     use tempfile::TempDir;
-    use tokio::time::sleep;
 
     fn test_agent() -> AgentId {
         AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2cfe").expect("agent")
@@ -4248,7 +4253,10 @@ mod takeover_regression_tests {
 
     async fn test_store(temp: &TempDir) -> CognitiveStore {
         let fleet_root = temp.path().join("fleet-takeover");
+        #[cfg(not(windows))]
         std::fs::create_dir_all(&fleet_root).expect("fleet root");
+        #[cfg(windows)]
+        crate::cognitive_test_support::prepare_private_fleet_root(&fleet_root).expect("fleet root");
         let fleet = HeptaFleetRoot::parse(fleet_root.canonicalize().expect("canonical fleet"))
             .expect("fleet");
         CognitiveStore::open(&fleet.layout().agent(&test_agent()))
@@ -4279,73 +4287,91 @@ mod takeover_regression_tests {
     async fn expired_active_writer_is_terminalized_and_successor_reconciles_unknown_effect() {
         let temp = TempDir::new().expect("temp");
         let store = test_store(&temp).await;
-        let owner = store.owner_agent_id().clone();
-        let old_expiry = now_unix_seconds().expect("clock") + 2;
-        let old_authority = authority_for(
-            owner.clone(),
-            b"grant-old",
-            /*authority_epoch*/ 9,
-            /*owner_epoch*/ 40,
-            old_expiry,
-            b"token-old",
-        );
-        let old = ProductionDurableWriter::open(
-            store.clone(),
-            old_authority,
-            &TakeoverAllowVerifier,
-            "production:h4:takeover",
-            /*generation*/ 1,
-        )
-        .await
-        .expect("old writer");
-        old.admit("occurrence:takeover", "destination.write", "{\"value\":1}")
+        let clock_start = now_unix_seconds().expect("clock");
+        crate::cognitive_test_support::with_lease_test_unix_seconds(clock_start, async {
+            let owner = store.owner_agent_id().clone();
+            let old_expiry = now_unix_seconds().expect("clock") + 2;
+            let old_authority = authority_for(
+                owner.clone(),
+                b"grant-old",
+                /*authority_epoch*/ 9,
+                /*owner_epoch*/ 40,
+                old_expiry,
+                b"token-old",
+            );
+            let old = ProductionDurableWriter::open(
+                store.clone(),
+                old_authority,
+                &TakeoverAllowVerifier,
+                "production:h4:takeover",
+                /*generation*/ 1,
+            )
             .await
-            .expect("admission");
-        old.mark_indeterminate("occurrence:takeover", "ack-lost")
-            .await
-            .expect("indeterminate");
-        drop(old);
-
-        sleep(Duration::from_millis(2_100)).await;
-
-        let new_authority = authority_for(
-            owner,
-            b"grant-new",
-            /*authority_epoch*/ 9,
-            /*owner_epoch*/ 41,
-            now_unix_seconds().expect("clock") + 3_600,
-            b"token-new",
-        );
-        let successor = ProductionDurableWriter::open(
-            store,
-            new_authority,
-            &TakeoverAllowVerifier,
-            "production:h4:takeover",
-            /*generation*/ 2,
-        )
-        .await
-        .expect("successor writer");
-        assert_eq!(successor.generation(), 2);
-        assert_eq!(
-            successor
-                .status("occurrence:takeover")
+            .expect("old writer");
+            old.admit("occurrence:takeover", "destination.write", "{\"value\":1}")
                 .await
-                .expect("inherited status"),
-            LocalOutcomeState::Indeterminate
-        );
-
-        let settled = successor
-            .reconcile("occurrence:takeover", LocalReconcileOutcome::Committed)
-            .await
-            .expect("successor reconciliation");
-        assert_eq!(settled.state, LocalOutcomeState::Committed);
-        assert_eq!(
-            successor
-                .status("occurrence:takeover")
+                .expect("admission");
+            old.mark_indeterminate("occurrence:takeover", "ack-lost")
                 .await
-                .expect("terminal status"),
-            LocalOutcomeState::Committed
-        );
+                .expect("indeterminate");
+            drop(old);
+
+            let before_expiry = store
+                .inspect_local_lease_head("production:h4:takeover")
+                .await
+                .expect("active predecessor inspection");
+            assert_eq!(before_expiry.disposition, LocalLeaseHeadDisposition::Active);
+            crate::cognitive_test_support::advance_lease_test_unix_seconds_to(old_expiry);
+            let at_expiry = store
+                .inspect_local_lease_head("production:h4:takeover")
+                .await
+                .expect("expired predecessor inspection");
+            assert_eq!(
+                at_expiry.disposition,
+                LocalLeaseHeadDisposition::ExpiredActive
+            );
+            assert_eq!(at_expiry.head, before_expiry.head);
+
+            let new_authority = authority_for(
+                owner,
+                b"grant-new",
+                /*authority_epoch*/ 9,
+                /*owner_epoch*/ 41,
+                now_unix_seconds().expect("clock") + 3_600,
+                b"token-new",
+            );
+            let successor = ProductionDurableWriter::open(
+                store,
+                new_authority,
+                &TakeoverAllowVerifier,
+                "production:h4:takeover",
+                /*generation*/ 2,
+            )
+            .await
+            .expect("successor writer");
+            assert_eq!(successor.generation(), 2);
+            assert_eq!(
+                successor
+                    .status("occurrence:takeover")
+                    .await
+                    .expect("inherited status"),
+                LocalOutcomeState::Indeterminate
+            );
+
+            let settled = successor
+                .reconcile("occurrence:takeover", LocalReconcileOutcome::Committed)
+                .await
+                .expect("successor reconciliation");
+            assert_eq!(settled.state, LocalOutcomeState::Committed);
+            assert_eq!(
+                successor
+                    .status("occurrence:takeover")
+                    .await
+                    .expect("terminal status"),
+                LocalOutcomeState::Committed
+            );
+        })
+        .await;
     }
 }
 

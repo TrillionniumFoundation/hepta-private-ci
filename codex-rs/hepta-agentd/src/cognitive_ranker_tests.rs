@@ -317,6 +317,10 @@ async fn sqlite_read_consumer_uses_fitted_order_before_limit_and_rechecks_deleti
 
     let directory = tempfile::tempdir().unwrap();
     let fleet = directory.path().join("fleet");
+    #[cfg(windows)]
+    let _fleet_directory =
+        codex_utils_path::open_private_state_directory(&fleet).expect("private fixture fleet root");
+    #[cfg(not(windows))]
     std::fs::create_dir(&fleet).unwrap();
     let fleet = std::fs::canonicalize(&fleet).unwrap();
     let layout = HeptaFleetRoot::parse(fleet)
