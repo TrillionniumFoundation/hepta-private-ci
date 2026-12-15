@@ -1331,6 +1331,11 @@ fn safe_rejection(
             "selected Agent has an unresolved process lease",
             actual,
         ),
+        SupervisorError::UnresolvedLaunch(_) => error_payload(
+            "operation_indeterminate",
+            "main-child launch outcome is indeterminate; recovery is required",
+            actual,
+        ),
         SupervisorError::GenerationFence { .. }
         | SupervisorError::Registry(FleetRegistryError::StaleGeneration { .. })
         | SupervisorError::Registry(FleetRegistryError::StaleReleaseGeneration { .. }) => {
@@ -1713,6 +1718,34 @@ mod tests {
         .expect("derive status")
         .control_fence
         .state_digest
+    }
+
+    #[test]
+    fn unresolved_launch_wire_error_preserves_indeterminate_and_mutation_precedence() {
+        let agent_id = AgentId::parse(AGENT_ID).expect("fixed AgentId");
+        for (mutation_started, message) in [
+            (false, "main-child launch outcome is indeterminate; recovery is required"),
+            (true, "operation outcome is indeterminate; refresh before retry"),
+        ] {
+            let payload = safe_rejection(
+                SupervisorError::UnresolvedLaunch(agent_id.clone()),
+                /*actual*/ None,
+                mutation_started,
+            );
+            let wire = serde_json::to_value(&payload).expect("serialize unresolved launch");
+            assert_eq!(
+                wire,
+                serde_json::json!({
+                    "type": "error",
+                    "code": "operation_indeterminate",
+                    "message": message,
+                    "actual": null,
+                }),
+            );
+            let decoded: SupervisordPayload =
+                serde_json::from_value(wire).expect("decode unresolved launch");
+            assert_eq!(decoded, payload);
+        }
     }
 
     #[test]
