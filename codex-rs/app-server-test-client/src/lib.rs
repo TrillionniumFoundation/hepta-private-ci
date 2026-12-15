@@ -1195,10 +1195,10 @@ async fn test_login(
 
                 loop {
                     let notification = client.next_notification()?;
-                    if let Ok(ServerNotification::AccountUpdated(account_updated)) =
+                    if let Ok(ServerNotification::AccountUpdated(_)) =
                         ServerNotification::try_from(notification)
                     {
-                        println!("< account/updated notification: {account_updated:?}");
+                        println!("< account/updated notification received");
                         break;
                     }
                 }
@@ -1231,13 +1231,7 @@ async fn test_login(
             println!("Login succeeded.");
             Ok(())
         } else {
-            bail!(
-                "login failed: {}",
-                completion
-                    .error
-                    .as_deref()
-                    .unwrap_or("unknown error from account/login/completed")
-            );
+            bail!("account/login/completed reported login failure");
         }
     })
     .await
@@ -1266,15 +1260,15 @@ async fn test_logout(endpoint: &Endpoint, config_overrides: &[String]) -> Result
         let initialize = client.initialize()?;
         println!("< initialize response: {initialize:?}");
 
-        let response = client.logout_account()?;
-        println!("< account/logout response: {response:?}");
+        client.logout_account()?;
+        println!("< account/logout response received");
 
         loop {
             let notification = client.next_notification()?;
-            if let Ok(ServerNotification::AccountUpdated(account_updated)) =
+            if let Ok(ServerNotification::AccountUpdated(_)) =
                 ServerNotification::try_from(notification)
             {
-                println!("< account/updated notification: {account_updated:?}");
+                println!("< account/updated notification received");
                 return Ok(());
             }
         }
@@ -1575,6 +1569,12 @@ enum ClientTransport {
         url: String,
         socket: Box<WebSocket<MaybeTlsStream<TcpStream>>>,
     },
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum ResponseLogging {
+    Full,
+    Redacted,
 }
 
 struct CodexClient {
@@ -1911,13 +1911,10 @@ impl CodexClient {
                             return Ok(completion);
                         }
 
-                        println!(
-                            "[ignoring account/login/completed for unexpected login_id: {:?}]",
-                            completion.login_id
-                        );
+                        println!("[ignoring account/login/completed for an unexpected login id]");
                     }
-                    ServerNotification::AccountRateLimitsUpdated(snapshot) => {
-                        println!("< accountRateLimitsUpdated notification: {snapshot:?}");
+                    ServerNotification::AccountRateLimitsUpdated(_) => {
+                        println!("< account/rateLimits/updated notification received");
                     }
                     _ => {}
                 }
@@ -1928,6 +1925,10 @@ impl CodexClient {
     fn stream_turn(&mut self, thread_id: &str, turn_id: &str) -> Result<()> {
         loop {
             let notification = self.next_notification()?;
+            if notification.method.starts_with("account/") {
+                println!("< account notification received (contents omitted)");
+                continue;
+            }
 
             let Ok(server_notification) = ServerNotification::try_from(notification) else {
                 continue;
@@ -2056,14 +2057,13 @@ impl CodexClient {
             .context("client request was not a valid JSON-RPC request")?;
         request.trace = current_span_w3c_trace_context();
         let request_json = serde_json::to_string(&request)?;
-        let mut request_for_logging = serde_json::to_value(&request)?;
-        if request.method == "account/login/start"
-            && let Some(api_key) = request_for_logging.pointer_mut("/params/apiKey")
-        {
-            *api_key = Value::String("<redacted>".to_string());
+        if request.method.starts_with("account/") {
+            println!("> account request sent (contents omitted)");
+        } else {
+            let request_for_logging = serde_json::to_value(&request)?;
+            let request_pretty = serde_json::to_string_pretty(&request_for_logging)?;
+            print_multiline_with_prefix("> ", &request_pretty);
         }
-        let request_pretty = serde_json::to_string_pretty(&request_for_logging)?;
-        print_multiline_with_prefix("> ", &request_pretty);
         self.write_payload(&request_json)
     }
 
@@ -2072,17 +2072,33 @@ impl CodexClient {
         T: DeserializeOwned,
     {
         loop {
-            let message = self.read_jsonrpc_message()?;
+            let logging = if method.starts_with("account/") {
+                ResponseLogging::Redacted
+            } else {
+                ResponseLogging::Full
+            };
+            let message = self.read_jsonrpc_message(logging)?;
 
             match message {
                 JSONRPCMessage::Response(JSONRPCResponse { id, result }) => {
                     if id == request_id {
+                        if method.starts_with("account/") {
+                            return serde_json::from_value(result).map_err(|_| {
+                                anyhow::anyhow!("{method} response has an invalid payload")
+                            });
+                        }
                         return serde_json::from_value(result)
                             .with_context(|| format!("{method} response missing payload"));
                     }
                 }
                 JSONRPCMessage::Error(err) => {
                     if err.id == request_id {
+                        if method.starts_with("account/") {
+                            bail!(
+                                "{method} failed with code {} (response details omitted)",
+                                err.error.code
+                            );
+                        }
                         bail!("{method} failed: {err:?}");
                     }
                 }
@@ -2102,7 +2118,7 @@ impl CodexClient {
         }
 
         loop {
-            let message = self.read_jsonrpc_message()?;
+            let message = self.read_jsonrpc_message(ResponseLogging::Redacted)?;
 
             match message {
                 JSONRPCMessage::Notification(notification) => return Ok(notification),
@@ -2117,7 +2133,10 @@ impl CodexClient {
         }
     }
 
-    fn read_jsonrpc_message(&mut self) -> Result<JSONRPCMessage> {
+    fn read_jsonrpc_message(
+        &mut self,
+        response_logging: ResponseLogging,
+    ) -> Result<JSONRPCMessage> {
         loop {
             let raw = self.read_payload()?;
             let trimmed = raw.trim();
@@ -2127,10 +2146,25 @@ impl CodexClient {
 
             let parsed: Value =
                 serde_json::from_str(trimmed).context("response was not valid JSON-RPC")?;
-            let pretty = serde_json::to_string_pretty(&parsed)?;
-            print_multiline_with_prefix("< ", &pretty);
-            let message: JSONRPCMessage = serde_json::from_value(parsed)
-                .context("response was not a valid JSON-RPC message")?;
+            let redact_payload = parsed
+                .get("method")
+                .and_then(Value::as_str)
+                .is_some_and(|method| method.starts_with("account/"))
+                || (response_logging == ResponseLogging::Redacted
+                    && (parsed.get("method").and_then(Value::as_str).is_none()
+                        || parsed.get("result").is_some()
+                        || parsed.get("error").is_some()));
+            let message: JSONRPCMessage = if redact_payload {
+                println!("< account JSON-RPC message received (contents omitted)");
+                serde_json::from_value(parsed).map_err(|_| {
+                    anyhow::anyhow!("account response was not a valid JSON-RPC message")
+                })?
+            } else {
+                let pretty = serde_json::to_string_pretty(&parsed)?;
+                print_multiline_with_prefix("< ", &pretty);
+                serde_json::from_value(parsed)
+                    .context("response was not a valid JSON-RPC message")?
+            };
             return Ok(message);
         }
     }
@@ -2140,6 +2174,9 @@ impl CodexClient {
     }
 
     fn handle_server_request(&mut self, request: JSONRPCRequest) -> Result<()> {
+        if request.method.starts_with("account/") {
+            bail!("received unsupported account request (contents omitted)");
+        }
         let server_request = ServerRequest::try_from(request)
             .context("failed to deserialize ServerRequest from JSONRPCRequest")?;
 
