@@ -473,3 +473,200 @@ fn artifact_comparison_uses_original_signed_qualification_and_committed_sink() -
     assert!(!qualified.authority.grants_any());
     Ok(())
 }
+
+struct TakeoverAdapter {
+    adapter: Adapter,
+    cas: MemoryCas,
+    during_release: bool,
+}
+
+fn take_over_artifact_owner(cas: MemoryCas) {
+    let mut successor = fence();
+    successor.generation = 2;
+    successor.lease_digest = digest("artifact-replay-successor");
+    FencedFinalHoldoutOwnerV1::recover(cas, digest("artifact-replay-binding"), successor)
+        .expect("take over the original artifact test store");
+}
+
+impl ProductArtifactHoldoutProviderV1 for TakeoverAdapter {
+    fn manifest_digest(&mut self) -> Result<Digest32, ProductProviderErrorV1> {
+        self.adapter.manifest_digest()
+    }
+
+    fn release_after_consumption(
+        &mut self,
+        receipt: &FinalHoldoutJournalReceiptV1,
+        artifacts: ProductArtifactPairV1<'_>,
+    ) -> Result<ProductArtifactComparisonInputsV1, ProductProviderErrorV1> {
+        let response = self.adapter.release_after_consumption(receipt, artifacts);
+        if self.during_release {
+            take_over_artifact_owner(self.cas.clone());
+        }
+        response
+    }
+}
+
+#[test]
+fn artifact_replay_keeps_fresh_only_entry_and_rechecks_original_owner() -> TestResult {
+    for during_release in [false, true] {
+        let fixture = fixture();
+        let artifacts = pair();
+        let plan = freeze(&fixture, artifacts);
+        let cas = MemoryCas::default();
+        let owner = FencedFinalHoldoutOwnerV1::initialize(
+            cas.clone(),
+            digest("artifact-replay-binding"),
+            fence(),
+        )?;
+        let mut runner = ProductEvaluationRunnerV1::new(owner);
+        let mut adapter = Adapter {
+            original: fixture.provider,
+            response: Response::Exact,
+            observed: Vec::new(),
+        };
+        runner.evaluate_artifact_temporal_comparison(
+            &plan,
+            &fixture.candidate_plan,
+            &fixture.baseline_plan,
+            artifacts,
+            &mut adapter,
+        )?;
+        adapter.original.inputs = super::fixture().provider.inputs;
+        let anchor = runner.holdout_anchor();
+        assert_eq!(
+            runner.evaluate_temporal_comparison(
+                plan.product_plan(),
+                &fixture.candidate_plan,
+                &fixture.baseline_plan,
+                &mut adapter.original,
+            ),
+            Err(ProductEvaluationError::Binding(
+                "final holdout already consumed"
+            )),
+        );
+        assert_eq!(adapter.original.release_count, 1);
+        assert_eq!(runner.holdout_anchor(), anchor);
+        let mut provider = TakeoverAdapter {
+            adapter,
+            cas: cas.clone(),
+            during_release,
+        };
+        if !during_release {
+            take_over_artifact_owner(cas);
+        }
+        assert!(matches!(
+            runner.evaluate_artifact_temporal_comparison(
+                &plan,
+                &fixture.candidate_plan,
+                &fixture.baseline_plan,
+                artifacts,
+                &mut provider,
+            ),
+            Err(ProductEvaluationError::Holdout(_))
+        ));
+        assert!(runner.holdout.is_poisoned());
+        assert_eq!(
+            provider.adapter.original.release_count,
+            if during_release { 2 } else { 1 }
+        );
+    }
+    Ok(())
+}
+
+#[test]
+fn artifact_replay_uses_original_record_and_current_head_after_another_plan() -> TestResult {
+    let fixture = fixture();
+    let artifacts = pair();
+    let plan = freeze(&fixture, artifacts);
+    let (_path, mut runner) = file_runner()?;
+    let mut adapter = Adapter {
+        original: fixture.provider,
+        response: Response::Exact,
+        observed: Vec::new(),
+    };
+    let first = runner.evaluate_artifact_temporal_comparison(
+        &plan,
+        &fixture.candidate_plan,
+        &fixture.baseline_plan,
+        artifacts,
+        &mut adapter,
+    )?;
+
+    let other_plan = |name: &str| {
+        let mut other = super::fixture();
+        let window = id(&format!("{name}-window"));
+        other.cross_fold.plan_id = id(name);
+        other.cross_fold.final_holdout_window_id = window.clone();
+        other.cross_fold.final_holdout_digest = digest(&format!("{name}-manifest"));
+        other.cross_fold.folds[0].holdout_windows = vec![window];
+        freeze(&other, artifacts)
+    };
+    let later = other_plan("artifact-later-plan");
+    let later_use = runner.holdout.consume(&later.product_plan().frozen_plan)?;
+    assert_eq!(later_use.disposition, HoldoutUseDispositionV1::Recorded);
+    assert_ne!(later_use.record_digest, first.holdout.record_digest);
+    let anchor = runner.holdout_anchor();
+    let bytes = runner.holdout.store_mut().locked_file_bytes()?;
+    let (namespace, canonical) = runner
+        .holdout
+        .read_artifact_replay_for_execution(&plan.product_plan().frozen_plan)?;
+    assert_eq!(namespace, digest("artifact-holdout"));
+    assert_eq!(
+        (
+            canonical.disposition,
+            canonical.use_receipt.disposition,
+            canonical.sequence,
+            canonical.record_digest,
+            canonical.head_digest,
+        ),
+        (
+            HoldoutUseDispositionV1::IdempotentReplay,
+            HoldoutUseDispositionV1::IdempotentReplay,
+            first.holdout.sequence,
+            first.holdout.record_digest,
+            later_use.head_digest,
+        ),
+    );
+    assert_eq!(runner.holdout_anchor(), anchor);
+    assert_eq!(runner.holdout.store_mut().locked_file_bytes()?, bytes);
+
+    let unknown = other_plan("artifact-unconsumed-plan");
+    assert!(matches!(
+        runner
+            .holdout
+            .read_artifact_replay_for_execution(&unknown.product_plan().frozen_plan),
+        Err(FencedHoldoutError::Binding),
+    ));
+    assert_eq!(runner.holdout_anchor(), anchor);
+    assert_eq!(runner.holdout.store_mut().locked_file_bytes()?, bytes);
+
+    adapter.original.inputs = super::fixture().provider.inputs;
+    let replay = runner.evaluate_artifact_temporal_comparison(
+        &plan,
+        &fixture.candidate_plan,
+        &fixture.baseline_plan,
+        artifacts,
+        &mut adapter,
+    )?;
+    assert_eq!(replay.holdout, canonical);
+    assert_eq!(replay.candidate, first.candidate);
+    assert_eq!(replay.baseline, first.baseline);
+    assert_eq!(adapter.original.release_count, 2);
+    assert_eq!(runner.holdout_anchor(), anchor);
+    assert_eq!(runner.holdout.store_mut().locked_file_bytes()?, bytes);
+    assert_eq!(
+        runner.evaluate_temporal_comparison(
+            plan.product_plan(),
+            &fixture.candidate_plan,
+            &fixture.baseline_plan,
+            &mut adapter.original,
+        ),
+        Err(ProductEvaluationError::Binding(
+            "final holdout already consumed"
+        )),
+    );
+    assert_eq!(adapter.original.release_count, 2);
+    assert_eq!(runner.holdout_anchor(), anchor);
+    assert_eq!(runner.holdout.store_mut().locked_file_bytes()?, bytes);
+    Ok(())
+}
