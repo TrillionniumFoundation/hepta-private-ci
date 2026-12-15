@@ -111,13 +111,9 @@ async fn owner_control_pipe_preserves_missing_and_existing_filesystem_identifier
         assert!(!missing_parent.try_exists()?);
         assert_eq!(socket_directory_image(&existing_parent)?, before);
         assert!(
-            MatrixdControlServer::bind(
-                endpoint,
-                Arc::clone(&state),
-                CancellationToken::new(),
-            )
-            .await
-            .is_err()
+            MatrixdControlServer::bind(endpoint, Arc::clone(&state), CancellationToken::new(),)
+                .await
+                .is_err()
         );
         drop(server);
         assert!(!missing_parent.try_exists()?);

@@ -572,10 +572,10 @@ mod tests {
     use codex_hepta_matrix_store::PendingApprovalDraft;
     use codex_hepta_paths::HeptaAgentLayout;
     use codex_hepta_paths::HeptaFleetRoot;
-    use pretty_assertions::assert_eq;
-    use tempfile::TempDir;
     #[cfg(any(unix, windows))]
     use codex_uds::OwnerLocalStream;
+    use pretty_assertions::assert_eq;
+    use tempfile::TempDir;
     #[cfg(any(unix, windows))]
     use tokio::io::AsyncBufReadExt;
     #[cfg(any(unix, windows))]
