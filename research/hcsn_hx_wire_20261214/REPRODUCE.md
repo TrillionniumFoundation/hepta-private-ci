@@ -83,3 +83,17 @@ python3 pack_cuda.py > ../t4_replay/run.py
 ```
 
 论文方程的直接求值与插值表分开核对。所有 GPU 训练和推理时间均以各文件注明的起止点为准。下载、环境准备、编译、占用等待、实验开发和事后分析属于不同成本。比较时应为实际使用场景选择对应窗口。
+
+## 第二轮的离线核对
+
+在当前目录运行下列命令。基础检查只使用已保存的数值、源文件和哈希。第二个命令另做三个区间证明、三类动态定价复算。确定性 JSON 的逐项比较要求上列锁定版本及一致的浮点环境。云端计时、Rust 构建及模型训练在此只核对归档，独立重训见各实验目录。
+
+~~~bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python3 -B check_round2.py
+python3 -B check_round2.py --proofs
+~~~
+
+- [GPU 记录](cloud_runs.json)列出脚本打包指令、提交前和取回后的 SHA-256。请在各个结果所在目录运行打包器并重定向至单独的脚本。每份脚本需要独立的 CUDA 进程和输出路径。脚本在工作目录生成 result.json。不要将复跑的计时直接覆盖已存记录。
+- [Rust 对照](rust_debt/README.md)在修正精确参考的静息常数以前运行。当时的 [arc.py](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4f6fa489f5bdd598b6d3932bd41a358a8aac544f/research/hcsn_hx_wire_20261214/debt_put/arc.py)可按固定提交提取。离线检查在内存中还原其字节核对哈希。两端训练均使用插值，改动只涉及测试时的直接解析参考。[静息点校准](debt_put/README.md)记录了重新训练后的比较。
+- 全量输入重跑见各目录。涉及网络下载的真实文本、图像、视频和电流不纳入本包。图文和音视频的使用范围受上游条款限制。固定的 55,680 个测试字符、音频说话人和手写序列已在多轮探索中重复评估。追加配置需要在独立材料上确认。
