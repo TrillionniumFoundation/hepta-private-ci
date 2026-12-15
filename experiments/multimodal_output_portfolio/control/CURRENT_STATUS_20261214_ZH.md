@@ -176,7 +176,7 @@ law/eta的全导数也已独立90位检查。概率随参数变化必须加入�
 
 v2在恢复后的本地一线程参考环境一次完成：600个90位score差分、48个线性效用八梯度格点、6个非线性效用格点、196,608个联合状态样本与9组Monte Carlo梯度检查全部通过；最大score、线性和非线性梯度误差分别5.46e−12、3.12e−12、2.87e−9。科学2.98756秒，RSS96,595,968B，实际512MiB地址空间和180/181秒CPU、200秒外层限制，warnings/failures为0。原6个科学文件13,314,913B及manifest、preflight和监督回执已按原SHA保存入本次Git提交，没有重新采样。
 
-这是冻结系数随机算子的下游接口及有限数值/统计验证；不是媒体训练收益、严格积分/F64包围或全模型全局最优。它也不补替仍在ROG待交付的早前八参数joint VJP原件。[完整结果与边界](renewal/RESET_GAP_RESULTS_ZH.md) · [证明](renewal/RESET_GAP_TRAINING_ZH.md) · [原始数据](renewal/reset_gap_results/actual_v2/)
+这是冻结系数随机算子的下游接口及有限数值/统计验证；不是媒体训练收益、严格积分/F64包围或全模型全局最优。早前八参数joint VJP的原件现也已按原SHA完整补交；二者仍是独立科学对象，不相互替代。[完整结果与边界](renewal/RESET_GAP_RESULTS_ZH.md) · [证明](renewal/RESET_GAP_TRAINING_ZH.md) · [原始数据](renewal/reset_gap_results/actual_v2/)
 
 固定gap的原保存数组也完成独立long double重放（实际平台`nmant=63`）：6个manifest原件、8个源绑定、196,608个既有draw及9组梯度/协方差/SE/ESS全核；没有生产sampler/estimator导入或新抽样。独立score最大差8.2261e−15、梯度最大差3.9437e−15，原统计判据一致。这不增加Monte Carlo独立trial数，也不是严格概率界。[原独审源码与回执](renewal/reset_gap_results/audit/)
 
@@ -192,7 +192,7 @@ v2在恢复后的本地一线程参考环境一次完成：600个90位score差�
 
 **实际四输出生成器修复（已完成）。** 六个base、三臂、18条实际轨迹已经完成，112个原科学成员正常COLLECTED并交付到Git，独立数值重放完成。实际train/select/IID/OOD为990101/990202/990303/990404，4096/1024/1024/1024请求；全部选择epoch20。标准请求 `ndu-generator-repair-20261214-v1` 沿原身份回收，未因传输失败重复科学执行。共同正确与OOD缺口见2.7节；下一方法改进不得事后更换本轮指标、阈值或选择规则。
 
-**冻结reset law梯度（已完成，联合原件待补交）。** 五物理参数count VJP的80格、800个90位差分已完整入仓。之后联合N,V风险的8参数VJP一次完成96个count reward/eta格、48个联合格、1,152个90位导数比较，最大误差7.644321094907586e-12；另有128个原漂移联合密度积分导数比较，最大误差2.0589945637361495e-8。真实CPU科学9.58684911893215秒，无新模型训练。四个raw文件及source preflight仍需从ROG按原hash补交，不能将小文件出版当作全证据交付。[冻结协议](renewal/JOINT_VJP_PROTOCOL.md) · [当前交付范围](renewal/joint_vjp_results/README.md)
+**冻结reset law梯度（已完成，原件完整交付）。** 五物理参数count VJP的80格、800个90位差分已完整入仓。之后联合N,V风险的8参数VJP一次完成96个count reward/eta格、48个联合格、1,152个90位导数比较，最大误差7.644321094907586e-12；另有128个原漂移联合密度积分导数比较，最大误差2.0589945637361495e-8。真实CPU科学9.58684911893215秒，无新模型训练。四个raw文件及source preflight现已从原ROG路径完整只读取回，24块analysis绑定同一文件version，并核全部原SHA及Git对象后正常补交。没有重跑旧科学。[冻结协议](renewal/JOINT_VJP_PROTOCOL.md) · [当前交付范围](renewal/joint_vjp_results/README.md)
 
 **最终才解码。** 原Kaggle lazy身份仍单独reconcile，未知身份不重复execute。代码/审计合同存在，仍不报GPU结果。[协议](neural/lazy_decoder/PROTOCOL.md)
 
@@ -252,3 +252,5 @@ HIA是否能带来端到端优势仍须由相应tensor/GPU、内存、数值、�
 第二十九批追加固定gap保存draw的独审原件，并将已审定的投影干预源与CPU工程合同收回研究分支。可执行workflow只存在于明确的专用无PR分支；研究分支不新增该workflow。CPU目标run身份保持唯一，结果尚未取得，不以queued冒充执行。
 
 第三十批保存 Fisher 主推导、全部描述性矩阵与精确有理数包络、源绑定及旧版 lineage。CPU 工程预检唯一 run `49482031585` 在 2026-12-15 07:07 UTC 仍为 queued，未观察到执行或结果，没有自动重试。H 同一只读原件读取操作的精确请求重试返回 MCP Internal error，未取得 operation_id；旧 ROG 科学和自然质量状态仍未知。本批没有新科学调度，原 joint 原件与当前 `just fmt` 门仍待恢复。Torch 接口尚在静态准备，未混入既有冻结 CPU workflow。
+
+第三十一批闭合早前八参数 joint VJP 的五项原件交付缺口：1,553,572B analysis、summary、partial、manifest与原7源preflight均已按未修改字节入ref。恢复接续再次权威核验原job succeeded/exit0/durable；传输短断没有触发科学重跑。此前部分交付README保留原版，当前README逐件给出完整原hash。原 `just fmt` 门、投影T4资源准入、自然CLIP身份与其他云生命周期仍按各自实际证据推进。

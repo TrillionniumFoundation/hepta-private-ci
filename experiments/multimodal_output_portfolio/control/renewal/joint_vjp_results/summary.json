@@ -1,0 +1,49 @@
+{
+  "schema": "joint_frozen_reset_vjp_v1",
+  "complete": true,
+  "passed": true,
+  "counts": {
+    "count_cells": 96,
+    "joint_cells": 48,
+    "density_cells": 8,
+    "conservation_cells": 16,
+    "zero_payoff_cells": 8
+  },
+  "cost": {
+    "reference_tables": 430,
+    "reference_hit_cdf_calls": 55470,
+    "reference_values": 2448,
+    "mp_derivative_comparisons": 1152,
+    "density_points": 6690816,
+    "density_value_pairs": 264,
+    "density_derivative_comparisons": 128,
+    "production_derivative_terms": 1184,
+    "production_value_terms": 619,
+    "production_count_calls": 96,
+    "production_joint_calls": 80,
+    "wall_seconds": 9.58684911893215,
+    "cpu_seconds": 9.538796645,
+    "peak_rss_bytes": 89481216,
+    "neural_linear_MAC": 0,
+    "training_steps": 0,
+    "gpu_seconds": 0,
+    "scope": "special functions, sums, high-precision finite differences and quadrature"
+  },
+  "failed_cells": [],
+  "failure": null,
+  "max_mp_derivative_error": 7.644321094907586e-12,
+  "max_density_derivative_error": 2.0589945637361495e-08,
+  "max_mp_value_error": 3.557174356425763e-14,
+  "count_eta_methods": [
+    "centered_entropy",
+    "tilted_mean_minus_ce",
+    "zero_reward",
+    "zero_risk_variance"
+  ],
+  "count_voltage_independence_assumed": false,
+  "sampled_count_pathwise_AD": false,
+  "floating_point_enclosure": false,
+  "certified_quadrature_error": false,
+  "model_modified": false,
+  "trained": false
+}
