@@ -15,9 +15,15 @@ fn local_checkpoint_binding_reads_only_the_witnessed_persisted_tuple() {
     let mut model = FakeModel::new();
     checked(runtime.tick(&mut model, input(/*sequence*/ 1, Digest32::ZERO)));
     let anchor = checked(runtime.current_anchor()).expect("committed anchor");
-    let journal = checked(fs::read(fixture.0.join("journal")));
-    let record = checked(fs::read(fixture.0.join("binding")));
-    let witness = checked(fs::read(fixture.0.join("witness")));
+    let journal = checked(runtime.journal.snapshot_bytes());
+    let record = checked(
+        runtime
+            .binding
+            .as_mut()
+            .expect("persisted binding")
+            .snapshot_bytes(),
+    );
+    let witness = checked(runtime.witness.snapshot_bytes());
     let binding = checked(runtime.read_local_checkpoint_binding_v1());
     assert_eq!(binding.config, prepared().config);
     assert_eq!(binding.scope, scope());
@@ -26,9 +32,18 @@ fn local_checkpoint_binding_reads_only_the_witnessed_persisted_tuple() {
     assert!(binding.validate_integrity());
     assert_eq!(checked(runtime.read_local_checkpoint_binding_v1()), binding);
     assert_eq!(model.calls, 1);
-    assert_eq!(checked(fs::read(fixture.0.join("journal"))), journal);
-    assert_eq!(checked(fs::read(fixture.0.join("binding"))), record);
-    assert_eq!(checked(fs::read(fixture.0.join("witness"))), witness);
+    assert_eq!(checked(runtime.journal.snapshot_bytes()), journal);
+    assert_eq!(
+        checked(
+            runtime
+                .binding
+                .as_mut()
+                .expect("persisted binding")
+                .snapshot_bytes(),
+        ),
+        record
+    );
+    assert_eq!(checked(runtime.witness.snapshot_bytes()), witness);
 
     let mut changed = binding;
     changed.scope.objective_digest = Digest32::of_bytes(b"changed diagnostic objective");
@@ -54,8 +69,14 @@ fn local_checkpoint_binding_rejects_pending_or_unavailable_or_drifted_witness() 
         runtime.tick(&mut model, first.clone()),
         Err(NeuronRuntimeError::WitnessAfterCommit { .. })
     ));
-    let journal = checked(fs::read(fixture.0.join("journal")));
-    let record = checked(fs::read(fixture.0.join("binding")));
+    let journal = checked(runtime.journal.snapshot_bytes());
+    let record = checked(
+        runtime
+            .binding
+            .as_mut()
+            .expect("persisted binding")
+            .snapshot_bytes(),
+    );
     let cas_calls = witness.cas_calls.load(Ordering::SeqCst);
     assert!(matches!(
         runtime.read_local_checkpoint_binding_v1(),
@@ -86,8 +107,17 @@ fn local_checkpoint_binding_rejects_pending_or_unavailable_or_drifted_witness() 
         anchor
     );
     assert_eq!(witness.cas_calls.load(Ordering::SeqCst), cas_calls);
-    assert_eq!(checked(fs::read(fixture.0.join("journal"))), journal);
-    assert_eq!(checked(fs::read(fixture.0.join("binding"))), record);
+    assert_eq!(checked(runtime.journal.snapshot_bytes()), journal);
+    assert_eq!(
+        checked(
+            runtime
+                .binding
+                .as_mut()
+                .expect("persisted binding")
+                .snapshot_bytes(),
+        ),
+        record
+    );
     assert_eq!(model.calls, 1);
 }
 
@@ -105,15 +135,15 @@ fn local_checkpoint_binding_never_relabels_a_legacy_committed_journal() {
     ));
     let mut model = FakeModel::new();
     checked(runtime.tick(&mut model, input(/*sequence*/ 1, Digest32::ZERO)));
-    let journal = checked(fs::read(fixture.0.join("journal")));
-    let witness = checked(fs::read(fixture.0.join("witness")));
+    let journal = checked(runtime.journal.snapshot_bytes());
+    let witness = checked(runtime.witness.snapshot_bytes());
     assert!(matches!(
         runtime.read_local_checkpoint_binding_v1(),
         Err(NeuronRuntimeError::Binding(
             NeuronRuntimeBindingErrorV2::Missing
         ))
     ));
-    assert_eq!(checked(fs::read(fixture.0.join("journal"))), journal);
-    assert_eq!(checked(fs::read(fixture.0.join("witness"))), witness);
+    assert_eq!(checked(runtime.journal.snapshot_bytes()), journal);
+    assert_eq!(checked(runtime.witness.snapshot_bytes()), witness);
     assert_eq!(model.calls, 1);
 }

@@ -123,6 +123,11 @@ pub(crate) struct RuntimeBindingRecordV2 {
 }
 
 impl RuntimeBindingRecordV2 {
+    #[cfg(test)]
+    pub(crate) fn snapshot_bytes(&mut self) -> std::io::Result<Vec<u8>> {
+        crate::journal_lock::snapshot_bytes(&mut self._file)
+    }
+
     /// Caller must first establish an empty journal and empty witness. This
     /// path may resume a partially written payload only after the entire
     /// expected digest header survived; an unidentifiable prefix is rejected.

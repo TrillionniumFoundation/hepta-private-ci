@@ -16,9 +16,14 @@ async fn guarded_evidence_connections_preserve_recursive_delete_protection() -> 
     let guarded = config
         .open_durable_evidence_pool_guarded(&canonical_home.join("guarded-union.sqlite3"), || true)
         .await?;
+    // SQLx splits the query before percent-decoding the SQLite filename.
     let compaction_url = format!(
         "sqlite://{}",
-        canonical_home.join("compaction-union.sqlite3").display()
+        canonical_home
+            .join("compaction-union.sqlite3")
+            .to_string_lossy()
+            .replace('%', "%25")
+            .replace('?', "%3F")
     );
     let compaction = SqliteConfig::open_compaction_pool(&compaction_url).await?;
     for (kind, pool, connections) in [("guarded", guarded, 5), ("compaction", compaction, 4)] {
