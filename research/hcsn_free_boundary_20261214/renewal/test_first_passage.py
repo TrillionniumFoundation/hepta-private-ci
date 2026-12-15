@@ -67,6 +67,33 @@ class FirstPassageTests(unittest.TestCase):
         numerical = central_difference(lambda a: first_passage(*a).log_probability, point)
         assert_allclose(result.log_jacobian, numerical, rtol=2e-8, atol=2e-6)
 
+    def test_small_noise_deterministic_contact_is_resolved(self):
+        # Independent 110-digit evaluations retained in the numerical review.
+        for sigma in (1e-5, 1e-7, 1e-9, 1.0423174293933057e-12):
+            result = first_passage(1., -1., sigma, 1.)
+            assert_allclose(result.probability, .5 + sigma / math.sqrt(8 * math.pi),
+                            rtol=2e-14, atol=0)
+            assert_allclose(result.jacobian[2], .19947114020071635,
+                            rtol=2e-10, atol=0)
+            assert_allclose(result.jacobian[1] * sigma, -1 / math.sqrt(2 * math.pi),
+                            rtol=3e-11, atol=0)
+
+    def test_discount_recovers_deterministic_limit(self):
+        g, log_g = discounted_first_passage(1., -1., 1e-9, 2., 1.)
+        assert_allclose([g, log_g], [math.exp(-1), -1], rtol=3e-15)
+        # The tiny tilted-drift increment matters at the contact itself.
+        for sigma, reference in ((1e-7, .18393974260012155),
+                                 (1e-9, .18393972080586515)):
+            value, _ = discounted_first_passage(1., -1., sigma, 1., 1.)
+            assert_allclose(value, reference, rtol=3e-13, atol=0)
+
+    def test_value_derivative_survives_probability_underflow(self):
+        result = first_passage(4e-99, 0., 1e-100, 1.)
+        self.assertEqual(float(result.probability), 0.)
+        log_expected = math.log(2) - 800 - .5 * math.log(2 * math.pi) + 100 * math.log(10)
+        assert_allclose(result.jacobian[0], -math.exp(log_expected), rtol=2e-12)
+        self.assertNotEqual(float(result.jacobian[0]), 0.)
+
     def test_discounted_integral_and_q_zero(self):
         for mu in [-0.4, 0, 0.6]:
             x, sigma, t = 0.5, 0.7, 1.4

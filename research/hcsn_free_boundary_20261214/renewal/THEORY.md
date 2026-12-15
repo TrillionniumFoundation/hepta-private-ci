@@ -85,6 +85,27 @@ F_a=-{2C\over\sigma\sqrt t}\{A\,m(w)+[1-wm(w)]\}.
 
 Both bracketed terms are positive. Use `m(w)=sqrt(pi/2)*erfcx(w/sqrt(2))`, with the asymptotic expansion `1-w*m(w)=w^-2-3w^-4+15w^-6-...` when cancellation matters. A controlled parameter box can instead check the direct expression's absolute error explicitly.
 
+The current implementation uses the Mills form for `w=-z_plus>0`.
+For `H(w)=1-w*m(w)` it uses 21 alternating terms when `w>=16`.
+The integral `H(w)=w^-2*integral_0^infinity u*exp(-u)*exp(-u^2/(2*w^2)) du`
+and the alternating Taylor remainder give a truncation bound by the first
+omitted term. Relative to `w^-2*(1-3/w^2)`, that bound is at most
+`1.525e-24` for `w>=16`. This is a real-arithmetic truncation bound; floating
+evaluation, `erfcx`, and conditioning still require separate checks.
+Keeping H and scaled signed derivatives in log form avoids erasing a
+representable derivative merely because its unscaled Gaussian density underflows.
+
+For the discounted first hit, exponential tilting gives
+`G(x,t;nu,sigma,q)=exp[-x*(nu+kappa)/sigma^2]*F(x,t;-kappa,sigma)`,
+where `kappa=sqrt(nu^2+2*q*sigma^2)`. When `nu<0`, evaluate the exponent rate as
+`2*q/(kappa-nu)`; subtracting nearly equal `kappa+nu` first loses the discount
+in the small-noise limit. Near deterministic contact, the standardized Gaussian
+distance additionally retains the rationalized increment
+`(kappa-abs(nu))*sqrt(t)/sigma=2*q*sigma*sqrt(t)/(kappa+abs(nu))`
+before adding it to the unshifted distance; rounding kappa first loses this
+small but observable contribution. This corrected implementation preserves the known
+deterministic-limit counterexample rather than clipping a bad probability.
+
 ## 3. Regularity despite changing sum length
 
 For fixed `a>0`, `F(a,t)` and all parameter/time derivatives vanish faster than any polynomial as `t` tends to zero from above; the Gaussian exponent contains `-a^2/(2*sigma^2*t)`. The extension by zero to `t<=0` is smooth. On a compact neighborhood with `x0,xr,d,sigma>0`, only finitely many summands are nonzero. Therefore `M` is `C^infinity`, including at `T=k*d`, where a new computational term enters. No derivative of the integer sum limit is needed because the entering term is flat.

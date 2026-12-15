@@ -9,7 +9,7 @@ from dataclasses import dataclass
 import math
 
 import numpy as np
-from scipy.special import log_ndtr
+from scipy.special import erfcx, log_ndtr, logsumexp
 
 
 @dataclass(frozen=True)
@@ -50,6 +50,27 @@ def _resolved(*values):
         raise FloatingPointError("analytic reference unresolved in binary64")
 
 
+def _log_mills(y):
+    """log M(y), log(1-y M(y)), y>0, avoiding the large-y subtraction.
+
+    M(y)=Phi(-y)/phi(y). The alternating integral expansion of the remainder
+    has error bounded by its first omitted term; 21 terms are used for y>=16.
+    Keeping the remainder logarithmic also avoids premature underflow.
+    """
+    m = math.sqrt(math.pi / 2) * erfcx(y / math.sqrt(2))
+    log_h = np.empty_like(y)
+    large = y >= 16
+    inv_square = (1 / y[large]) ** 2
+    term = np.ones_like(inv_square)
+    polynomial = term.copy()
+    for n in range(1, 21):
+        term *= -(2 * n + 1) * inv_square
+        polynomial += term
+    log_h[large] = -2 * np.log(y[large]) + np.log(polynomial)
+    log_h[~large] = np.log(1 - y[~large] * m[~large])
+    return np.log(m), log_h
+
+
 def first_passage(x, mu, sigma, t):
     """P(inf{s: x + mu*s + sigma*W_s <= 0} <= t), with broadcasting.
 
@@ -59,24 +80,40 @@ def first_passage(x, mu, sigma, t):
     Unrepresentable intermediate values raise FloatingPointError.
     """
     x, mu, sigma, t = _inputs(x, mu, sigma, t)
-    with np.errstate(over="raise", divide="raise", invalid="raise", under="ignore"):
+    with np.errstate(over="raise", divide="ignore", invalid="raise", under="ignore"):
         scale = sigma * np.sqrt(t)
         d1, d2 = (-x - mu * t) / scale, (-x + mu * t) / scale
-        sigma2 = sigma * sigma
-        log_r = -2 * mu * x / sigma2 + log_ndtr(d2)
-        log_f = np.logaddexp(log_ndtr(d1), log_r)
         log_c = -0.5 * d1 * d1 - 0.5 * math.log(2 * math.pi)
-        c, r = np.exp(log_c), np.exp(log_r)
-        c_ratio, r_ratio = np.exp(log_c - log_f), np.exp(log_r - log_f)
-        jac = np.stack((-2 * c / scale - 2 * mu * r / sigma2,
-                        -2 * x * r / sigma2,
-                        2 * x * c / (sigma * scale) + 4 * mu * x * r / (sigma2 * sigma),
-                        x * c / (scale * t)), axis=-1)
-        log_jac = np.stack((-2 * c_ratio / scale - 2 * mu * r_ratio / sigma2,
-                            -2 * x * r_ratio / sigma2,
-                            2 * x * c_ratio / (sigma * scale)
-                            + 4 * mu * x * r_ratio / (sigma2 * sigma),
-                            x * c_ratio / (scale * t)), axis=-1)
+        lx, ls, lt = np.log(x), np.log(sigma), np.log(t)
+        log_r, log_fx, log_fs = (np.empty_like(x) for _ in range(3))
+        sign_fs = np.ones_like(x)
+        tail = d2 < 0
+        lm, lh = _log_mills(-d2[tail])
+        log_r[tail] = log_c[tail] + lm
+        log_fx[tail] = (math.log(2) + log_c[tail] - np.log(scale[tail])
+                       + np.logaddexp(lh, lx[tail] - np.log(scale[tail]) + lm))
+        bracket, sign_fs[tail] = logsumexp(
+            np.stack((lh, np.log(np.abs(d1[tail])) + lm)),
+            b=np.stack((np.ones_like(lh), -np.sign(d1[tail]))),
+            axis=0, return_sign=True)
+        log_fs[tail] = (math.log(2) + lx[tail] + log_c[tail]
+                       - 2 * ls[tail] - .5 * lt[tail] + bracket)
+        other = ~tail
+        log_r[other] = (-2 * (mu[other] / sigma[other])
+                       * (x[other] / sigma[other]) + log_ndtr(d2[other]))
+        log_fx[other] = np.logaddexp(
+            math.log(2) + log_c[other] - np.log(scale[other]),
+            math.log(2) + np.log(mu[other]) + log_r[other] - 2 * ls[other])
+        log_fs[other] = np.logaddexp(
+            math.log(2) + lx[other] + log_c[other] - 2 * ls[other] - .5 * lt[other],
+            math.log(4) + np.log(mu[other]) + lx[other] + log_r[other] - 3 * ls[other])
+        log_f = np.logaddexp(log_ndtr(d1), log_r)
+        logs = np.stack((log_fx, math.log(2) + lx + log_r - 2 * ls,
+                         log_fs, lx + log_c - ls - 1.5 * lt), axis=-1)
+        signs = np.stack((-np.ones_like(x), -np.ones_like(x), sign_fs,
+                          np.ones_like(x)), axis=-1)
+        jac = signs * np.exp(logs)
+        log_jac = signs * np.exp(logs - log_f[..., None])
         probability = np.exp(log_f)
     _resolved(probability, log_f, jac, log_jac)
     return FirstPassageResult(probability, log_f, jac, log_jac)
@@ -88,12 +125,28 @@ def discounted_first_passage(x, mu, sigma, t, q):
     x, mu, sigma, t, q = np.broadcast_arrays(x, mu, sigma, t, _real(q))
     if not np.isfinite(q).all() or np.any(q < 0):
         raise ValueError("discount rate must be finite and nonnegative")
-    with np.errstate(over="raise", divide="raise", invalid="raise", under="ignore"):
-        scale, sigma2 = sigma * np.sqrt(t), sigma * sigma
+    with np.errstate(over="raise", divide="ignore", invalid="raise", under="ignore"):
         nu = np.hypot(mu, math.sqrt(2) * np.sqrt(q) * sigma)
-        left = (nu - mu) * x / sigma2 + log_ndtr((-x - nu * t) / scale)
-        right = -(nu + mu) * x / sigma2 + log_ndtr((-x + nu * t) / scale)
-        log_g = np.logaddexp(left, right)
+        rate = np.empty_like(x)
+        negative = mu < 0
+        rate[negative] = np.exp(math.log(2) + np.log(q[negative])
+                                - np.log(nu[negative] - mu[negative]))
+        rate[~negative] = ((nu[~negative] + mu[~negative]) / sigma[~negative]
+                           / sigma[~negative])
+        # Preserve the small kappa-|mu| increment before forming standardized
+        # distances. Rounding kappa first loses an O(sigma) CDF contribution
+        # near the deterministic contact, even after rationalizing the tilt.
+        scale = sigma * np.sqrt(t)
+        increment = np.zeros_like(x)
+        positive_q = q > 0
+        increment[positive_q] = np.exp(
+            math.log(2) + np.log(q[positive_q]) + np.log(scale[positive_q])
+            - np.log(nu[positive_q] + np.abs(mu[positive_q])))
+        d1 = (np.abs(mu) * t - x) / scale + increment
+        d2 = -(np.abs(mu) * t + x) / scale - increment
+        lm, _ = _log_mills(-d2)
+        log_c = -.5 * d1 * d1 - .5 * math.log(2 * math.pi)
+        log_g = -rate * x + np.logaddexp(log_ndtr(d1), log_c + lm)
         g = np.exp(log_g)
     _resolved(g, log_g)
     return g, log_g
