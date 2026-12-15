@@ -355,7 +355,7 @@ fn random_bytes<const N: usize>() -> Result<[u8; N]> {
     let mut bytes = [0; N];
     let status = unsafe {
         BCryptGenRandom(
-            /*halgorithm*/ 0,
+            /*halgorithm*/ std::ptr::null_mut(),
             bytes.as_mut_ptr(),
             N as u32,
             BCRYPT_USE_SYSTEM_PREFERRED_RNG,
