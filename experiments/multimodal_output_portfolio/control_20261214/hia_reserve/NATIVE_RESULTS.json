@@ -1,0 +1,95 @@
+{
+  "schema": "hepta.reserve-admission.native-results.v1",
+  "status": "PASS_FINITE_NATIVE_CROSSCHECK",
+  "case_count": 126,
+  "positive_cases": 70,
+  "negative_cases": 56,
+  "native_runs": 2,
+  "native_measured_calls": 252,
+  "native_mismatches": 0,
+  "rust_valid_models": 117,
+  "rust_invalid_profile_rejections": 9,
+  "rust_status": "PASS",
+  "profile": {
+    "budget_max": 4096,
+    "supported_successors_min": 1,
+    "supported_successors_max": 16,
+    "abi": "20 u32 scalar parameters -> bool",
+    "caller_preconditions": [
+      "positive remaining refinement horizon",
+      "validated positive-probability support and successor identity"
+    ]
+  },
+  "source_sha256": "3d5402bb0721bda36bdd13fe26b452f9735434e8659a534fd62ac4d2a6b31d6b",
+  "canonical_core_sha256": "341479e98cc4f0ebea2ed59f98a569e89ecfe7d6837deb0ecd1e440bcf6a47ad",
+  "object_sha256": "c376a75abafa652f8b813ddbafc262d7301df8cb48c74a54882485d49d2ebbf6",
+  "object_bytes": 6280,
+  "native_image": {
+    "id": "a-0ab91f01db46430897f76f5ab5e7865e",
+    "sha256": "921d8f18912868b240dbea128f224ca4e75ffafa302bfbee180d86efd2e0b84b",
+    "uri": "hia://artifacts/6438abab447f47ac935bf8be8b4591c7"
+  },
+  "native_image_bytes": 17808,
+  "machine_text_bytes": 5504,
+  "function_frame_bytes": 1696,
+  "compiler_installation": {
+    "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+    "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+  },
+  "linker_version": "GNU ld (GNU Binutils for Ubuntu) 2.42",
+  "linker_sha256": "53573e462af34c7f18048f8f497cc1c8ce586ce398148f40e222d33b58459abb",
+  "codegen_claims": {
+    "assembler_used": false,
+    "backend_refinement_proved": false,
+    "c_codegen_used": false,
+    "direct_machine_code": true,
+    "external_linker_used": true,
+    "fallback_used": false,
+    "foreign_buffer_entrypoints_exposed": false,
+    "llvm_codegen_used": false,
+    "llvm_ir_used": false,
+    "native_execution_qualified": false,
+    "rust_codegen_used": false,
+    "rust_reference_required": false,
+    "self_hosted": false,
+    "source_ast_required": false,
+    "standalone_core_reverified": true,
+    "whole_language_soundness_proved": false
+  },
+  "execution_job": {
+    "host": "x230",
+    "job_id": "1a2782c7ea1-10ced-1c8de",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true
+  },
+  "rust_comparison_job": {
+    "host": "desktop",
+    "job_id": "1a27828f450-10ced-1c8b0"
+  },
+  "evaluation_outcome": "unchanged",
+  "planned_workload_complete": true,
+  "source_measurements_artifact": {
+    "id": "a-ebedec9422714eca88cedaefe16c45a3",
+    "sha256": "c68331ec9e37d7aa188ae036cdaa155f07218e7bb7affa41d40430c041ec9468",
+    "uri": "hia://artifacts/ec9d5104a219493a9f88dd9c4575bd83"
+  },
+  "local_collection": {
+    "object": "complete; lossless gzip",
+    "shared_image": "provider-retained and executed; suffix page recovery unresolved",
+    "shared_image_read_job": "1a2782ec89f-10ced-1c8ef",
+    "measurements": "both complete native report subobjects retained; remaining raw report tail unresolved",
+    "measurements_tail_read_job": "1a278335abc-10ced-1c928"
+  },
+  "unproved": [
+    "all-input compiler semantic refinement",
+    "whole-language soundness",
+    "performance superiority",
+    "full lifecycle net benefit",
+    "floating-point NDU or tensor/autodiff/GPU training"
+  ],
+  "net_optimization_benefit_proved": false,
+  "adopted": false
+}
