@@ -156,6 +156,8 @@ pub enum ProductionWriterError {
     WriterBusy,
     #[error("final-use authority rejected dispatch: {0}")]
     FinalUse(#[from] FinalUseError),
+    #[error("consumer rejected dispatch before effect entry: {0}")]
+    ConsumerEntryRejected(String),
     #[error("production semantic mutation requires a retained live authority verifier")]
     LiveVerifierRequired,
 }
@@ -1628,10 +1630,51 @@ impl ProductionDurableWriter {
         // Keep the existing effect fence alive while the selected target future runs.
         // This covers targets whose durable write begins only when polled.
         let outcome = match final_use
-            .with_verified_use_async(token, expected, || target.dispatch(request.clone()))
+            .with_verified_use_async(token, expected, || {
+                // Admission runs synchronously after active-guard acquisition.
+                // Keep that same guard through the actual selected future.
+                let entered = target.enter(request.clone());
+                async move {
+                    match entered {
+                        Ok(future) => Ok(future.await),
+                        Err(reason) => Err(reason),
+                    }
+                }
+            })
             .await
         {
-            Ok(outcome) => outcome,
+            Ok(Ok(outcome)) => outcome,
+            Ok(Err(reason)) => {
+                if request.topic == crate::HOS2_INSTALL_TOPIC_V1
+                    && inherited_from_generation.is_none()
+                {
+                    // The consumer contract proves it did not enter its device.
+                    // Retain the same original K/D and current internal proof;
+                    // refusal is not a fabricated native terminal observation.
+                    let proof = PreBoundaryRejected::at_rejected_entry(
+                        self.reauthorization_binding(&request),
+                        entered_claim,
+                        dispatch_claim_event_id,
+                        operation_claims::RejectionStage::Entry,
+                        signed.grant.nonce,
+                    );
+                    operation_claims::record_rejection(&self.store, proof, now_unix_ms()?).await?;
+                } else {
+                    self.settle_pre_dispatch_rejection(
+                        &receipt.occurrence_key,
+                        inherited_from_generation.is_some(),
+                        reason.clone(),
+                    )
+                    .await?;
+                    let _ = operation_claims::mark_settled(
+                        &self.store,
+                        &entered_claim,
+                        now_unix_ms().unwrap_or(/*default*/ 1),
+                    )
+                    .await;
+                }
+                return Err(ProductionWriterError::ConsumerEntryRejected(reason));
+            }
             Err(error) => {
                 if request.topic == crate::HOS2_INSTALL_TOPIC_V1
                     && inherited_from_generation.is_none()
@@ -2579,6 +2622,19 @@ pub trait ProductionOutboxTarget: Send + Sync {
 /// target cannot accidentally turn transport acknowledgement into terminality.
 pub trait FinalUseProductionOutboxTarget: ProductionOutboxTarget {
     fn destination_id(&self) -> &str;
+
+    /// Perform synchronous consumer admission before returning the effect future.
+    /// Err must mean no device or effect entry occurred. An error after entry
+    /// belongs in the returned outcome as indeterminate. The original writer
+    /// invokes this under its existing async FinalUse active-effect guard and
+    /// retains that guard until the returned future completes or is dropped.
+    /// The writer alone records any durable pre-entry proof for the original K/D.
+    fn enter<'a>(
+        &'a self,
+        request: ProductionDispatchRequest,
+    ) -> Result<ProductionDispatchFuture<'a>, String> {
+        Ok(self.dispatch(request))
+    }
 
     /// Notes-only metadata retirement. A caller cannot construct this permit;
     /// the original writer derives it from its existing durable terminal event.

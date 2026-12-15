@@ -139,8 +139,7 @@ fn journal_length_observation_tracks_normal_append_and_reopen() {
     );
     drop(owner);
 
-    let (reopened, state) =
-        Store::open_exact(directory.path(), "owner", [47; 32], head.clone()).unwrap();
+    let (reopened, state) = Store::open_exact(directory.path(), "owner", [47; 32], head).unwrap();
     assert_eq!(state.used_nonces, BTreeSet::from([[5; 32], [6; 32]]));
     assert_eq!(
         reopened.claim_journal_bytes.load(Ordering::Relaxed),
