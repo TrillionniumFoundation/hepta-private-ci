@@ -43,7 +43,7 @@ fn scope() -> Digest32 {
 }
 
 fn generation() -> Generation {
-    Generation::new(1).expect("generation")
+    Generation::new(/*value*/ 1).expect("generation")
 }
 
 fn event(value: u8) -> NeuronBatchMetricV1 {

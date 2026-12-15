@@ -156,7 +156,7 @@ fn original_graph_solver_agrees_on_fee_placement() {
 fn exact_backup_does_not_round_away_half_a_q32_unit() {
     let branch = InformationBranchV1 {
         weight: ProbabilityQ32::from_raw(1_u64 << 31).unwrap(),
-        continuation: FixedQ32::from_raw(-1),
+        continuation: FixedQ32::from_raw(/*raw*/ -1),
         outcome_fee: FixedQ32::ZERO,
     };
     assert_eq!(
@@ -182,7 +182,7 @@ fn positive_planning_fee_breaks_single_state_free_keep_guarantee() {
         gross_common_keep_choice_v1(&q),
         Ok(GrossKeepChoiceV1::Proposed)
     );
-    let fee = cost(&p, &c, FixedQ32::from_raw(1));
+    let fee = cost(&p, &c, FixedQ32::from_raw(/*raw*/ 1));
     assert_eq!(
         information_pre_spend_v1(
             &p,
