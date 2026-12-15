@@ -23,6 +23,9 @@ use crate::OpeAction;
 use crate::OpePlan;
 use crate::TemporalFoldPlan;
 
+#[path = "product_publication_runner_tests.rs"]
+mod publication_tests;
+
 fn id(value: &str) -> StableId {
     match StableId::new(value) {
         Ok(value) => value,

@@ -13,13 +13,21 @@ The normative production surface is [`PRODUCTION_CONTRACT.md`](PRODUCTION_CONTRA
 `AuthenticatedPrincipalV1::validate`, the legacy evaluator and the V1/V2 dataset
 receipt APIs validate supplied structure and digests. They do not authenticate an
 external caller or prove that an estimate was produced by an independent actor.
-They are available only through the explicit `trusted-inprocess-eval`
-compatibility feature. Default builds do not expose direct evaluator entrypoints.
+Legacy direct evaluators are available only through the explicit
+`trusted-inprocess-eval` compatibility feature. Default builds omit those
+trusted-only entrypoints; the signed V2 primitive remains public.
 
-Qualification-scoped product evaluation enters through `ProductEvaluationRunnerV1::qualify_and_persist`. The runner derives the exact bundle from sealed estimator receipts and invokes signed V2 verification internally. A `SystemLongitudinal` request uses the same runner with V3 observed-time evidence. The low-level `decide_with_signed_evidence_v2` and `decide_with_signed_longitudinal_evidence_v3` functions are crate-internal verification primitives, not default cross-crate ingress; signed window names alone are insufficient. V1/V2 authenticate the submitted bytes, then reject that stronger
+Qualification-scoped product evaluation enters through `ProductEvaluationRunnerV1::qualify_and_persist`. The runner derives the exact bundle from sealed estimator receipts and invokes signed V2 verification internally. A `SystemLongitudinal` request uses the same runner with V3 observed-time evidence. The low-level `decide_with_signed_evidence_v2` function is a public signed-admission primitive: it verifies a supplied bundle and its signatures without recomputing estimator inputs. `decide_with_signed_longitudinal_evidence_v3` remains crate-internal. Signed window names alone are insufficient. V1/V2 authenticate the submitted bytes, then reject that stronger
 claim with `MissingLongitudinalTiming`. The host constructs `LearningEvidenceVerifierV1`
 from its authority store and distributes the resulting trust digest to signers.
 Never construct that verifier from the same remote request being evaluated.
+
+Requiring a sealed product receipt at the configured Agentd `ObjectiveStart`
+boundary covers that consumer only. Public legacy Agentd entrypoints and the
+governed-plasticity consumer still use signed V2 admission. This scoped migration
+does not establish all-entry sealed admission, provision a production invocation
+provider or trust distribution, restore persisted receipt seals, or grant
+FinalUse authority.
 
 1. Register scoped Ed25519 public keys, role assignments, controlling authorities,
    credential lifetimes, objective and authority epoch in host-owned trust state.

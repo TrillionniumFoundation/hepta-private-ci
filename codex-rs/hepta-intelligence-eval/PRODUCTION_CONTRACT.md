@@ -23,6 +23,7 @@ contracts are not reinterpreted. Asserted
 | Surface | Status | Permitted use |
 |---|---|---|
 | `ProductEvaluationRunnerV1::qualify_and_persist` | **Production ingress** | Builds the exact bound bundle internally, runs signed V2/V3 verification and requires durable evidence publication |
+| `LockedFileProductEvidenceSinkV1` | **Owner-local publication adapter** | Durably records the full decision under namespace/execution identity; lookup is a storage observation, never a recovered sealed qualification |
 | `AgentdIntelligenceProductRunnerV1::prepare_product_qualified_for_composition` | **Explicit product consumer** | Requires a sealed receipt, its exact dataset snapshot and a fresh request-bound evaluator use-attestation; produces an advisory envelope through existing owner/currentness gates |
 | `AgentdState::start_canonical_intelligence` | **Configured ObjectiveStart consumer** | Requires `build_product_qualified`; a provider implementing only legacy `build` fails closed before owner preparation or run admission |
 | `evaluation_signing_payload_v2` / `longitudinal_evaluation_signing_payload_v3` | **Public signer contracts** | External signers attest exactly the runner-derived bundle/timing bytes |
@@ -118,6 +119,44 @@ joint lineage relations, the complete decision/row universe, true outcomes,
 cluster independence and family error across repeated or cross-generation
 evaluations remain separate evidence obligations. This check protects the
 ProductRunner path only.
+
+### Durable local publication and reconciliation
+
+`LockedFileProductEvidenceSinkV1` implements the product sink using the existing
+exclusive file-lock capability. The trusted host supplies an authorized regular
+file and a nonzero binding for its namespace and owner generation. It also owns
+containing-directory durability and independently retained checkpoints. The
+constructor does not authenticate a namespace or create a signer. This is a
+cooperating single-filesystem owner boundary, not a distributed publication quorum.
+The host must transfer exclusive access to this open file description, excluding
+cloned or aliased reads, seeks, writes and lock/unlock operations while the store
+owns it. The adapter does not dynamically prove that no aliases exist; separately
+opened read-only descriptions are not excluded by this condition. The host must
+retain each required minimum checkpoint independently before relying on rollback
+detection for that prefix. The adapter does not atomically commit that external
+checkpoint with the journal; checkpoint-owner reconciliation remains the host's job.
+
+Each record commits the namespace, execution, sequence, previous record and every
+field of the signed decision, including ordered failed metrics. It uses the
+existing canonical V1 encoding under a new storage type. Existing evaluator
+signing bytes, qualification evidence digests and private receipt seals are
+unchanged. Identical retries return the same durable publication digest without
+appending; a different decision for the same execution rejects. The adapter caps
+the file at 32 MiB, decisions at 32 KiB and records at 1,024. These are storage
+bounds, not a process-memory or throughput claim.
+At capacity, new records reject while committed idempotent retries remain
+available; automatic deletion, rotation and checkpoint reset are not provided.
+
+A publication returns only after `sync_all`. Uncertain writes poison the handle.
+Recovery requires a minimum checkpoint from independent trusted state, validates
+the whole bounded hash chain and never truncates an incomplete tail. Lookup must
+match the exact decision; `NotObserved` refers only to the validated local prefix.
+Recovery errors or uncertain storage must not be translated into nonpublication
+or permission to consume a holdout again. A complete recovered record can resolve
+a storage observation; it cannot recreate `ProductQualificationReceiptV1`'s
+private seal, authenticate a new evaluator, satisfy current owner/trust checks or
+grant FinalUse. The production CLI provider, independently durable checkpoint
+owner and sealed-receipt recovery protocol remain separate integration work.
 
 ## Canonical product consumer
 
