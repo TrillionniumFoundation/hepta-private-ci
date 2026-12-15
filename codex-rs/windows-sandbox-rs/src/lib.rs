@@ -116,6 +116,10 @@ mod setup_mutex;
 #[path = "setup_mutex_tests.rs"]
 mod setup_mutex_tests;
 
+#[cfg(all(target_os = "windows", test))]
+#[path = "setup_mutex_split_token_tests.rs"]
+mod setup_mutex_split_token_tests;
+
 #[cfg(target_os = "windows")]
 mod setup_error;
 
