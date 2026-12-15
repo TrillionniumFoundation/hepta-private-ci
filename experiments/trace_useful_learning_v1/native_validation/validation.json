@@ -1,0 +1,51 @@
+[
+  {
+    "stage": "clippy",
+    "command": [
+      "just",
+      "fix",
+      "-p",
+      "codex-hepta-neuron",
+      "--locked",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 29.354117425000368,
+    "workspace_isolation": false,
+    "cargo_lock_changed": false
+  },
+  {
+    "stage": "example",
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "-p",
+      "codex-hepta-neuron",
+      "--example",
+      "head_ridge_fit"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 8.33999595000023,
+    "workspace_isolation": false,
+    "cargo_lock_changed": false
+  },
+  {
+    "stage": "neuron-tests-final",
+    "command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-neuron",
+      "--locked",
+      "--test-threads",
+      "2"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 32.05608707299871,
+    "workspace_isolation": false,
+    "cargo_lock_changed": false
+  }
+]
