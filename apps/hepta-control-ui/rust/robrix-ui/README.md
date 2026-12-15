@@ -48,7 +48,7 @@ Pure presentation tests can run without graphics through the repository test
 entry:
 
 ```sh
-just test --manifest-path ../apps/hepta-control-ui/rust/Cargo.toml -p hepta-robrix-ui --no-default-features --lib
+rustup run 1.96.0 just --justfile ../../justfile test --locked --manifest-path ../apps/hepta-control-ui/rust/Cargo.toml --config-file ../apps/hepta-control-ui/rust/.config/nextest.toml -p hepta-robrix-ui --no-default-features --lib --retries 0
 ```
 
 This command exercises the package's non-graphics behavior. It does not qualify
@@ -62,6 +62,8 @@ This import preserves the original Rust implementation and source attribution.
 Historical screenshots, compilation reports and test results are not transferred
 to the current commit. Current default and optional-feature builds, rendered
 glyphs, real keyboard/IME interaction, accessibility, browser packaging and
-production owner composition need their own results. Browser packaging helpers
-and product gateway integration are reviewed separately during branch
-consolidation; the existing npm build remains the current web entry.
+production owner composition need their own results. The application now includes the exact SDK packaging helpers, source guards
+and browser tests described in [MAIN_INTEGRATION.md](../../MAIN_INTEGRATION.md).
+`npm run build` selects the Robrix bundle, while `npm test` retains the JavaScript
+contract tests. Current source/merge browser results and gateway integration are
+qualified separately; a source port is not original-branch ancestry closure.

@@ -171,6 +171,8 @@ pub struct HomeScreen {
     #[rust]
     mobile_page: Option<(LiveId, [WidgetUid; 3])>,
     #[rust]
+    composition_controls_rendered: Option<([WidgetUid; 2], bool)>,
+    #[rust]
     owner_refresh_rendered: Option<(WidgetUid, bool)>,
     #[rust]
     rendered: Option<RoomKey>,
@@ -364,12 +366,23 @@ impl Widget for HomeScreen {
                 }
                 self.mobile_page = Some((page, identities));
             }
-            self.view
-                .button(cx, ids!(conversations))
-                .set_enabled(cx, !workspace.composing);
-            self.view
-                .button(cx, ids!(mobile_theme_switch))
-                .set_enabled(cx, !workspace.composing);
+            let controls = [
+                self.view.widget(cx, ids!(conversations)),
+                self.view.widget(cx, ids!(mobile_theme_switch)),
+            ];
+            let identities = controls.each_ref().map(|button| button.widget_uid());
+            let enabled = !workspace.composing;
+            // ButtonRef::set_enabled redraws even when its value is unchanged.
+            // Apply once per live pair and composition state, including a new
+            // compact host created after the previous controls were detached.
+            if !controls.iter().any(WidgetRef::is_empty)
+                && self.composition_controls_rendered != Some((identities, enabled))
+            {
+                for control in controls {
+                    control.as_button().set_enabled(cx, enabled);
+                }
+                self.composition_controls_rendered = Some((identities, enabled));
+            }
         }
         let step = self.view.draw_walk(cx, scope, walk);
         let status = cx
