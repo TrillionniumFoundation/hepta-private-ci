@@ -332,6 +332,19 @@ def _strip_cfg_test_items(code: str) -> str:
     alternatives such as `cfg(any(test, unix))` and `cfg(not(test))` are retained.
     """
 
+    # Leading inner attributes apply to the whole source file. Stop at the
+    # first item so a nested module's inner cfg cannot erase product callers.
+    prefix = _skip_space(code, 0)
+    while code.startswith("#![", prefix):
+        attr_end = _matching_delimiter(code, prefix + 2, "[", "]")
+        if attr_end is None:
+            raise VerificationFailure("unbalanced Rust file attribute in caller scan")
+        attribute = code[prefix : attr_end + 1]
+        cfg = re.fullmatch(r"#!\[\s*cfg\s*\((.*)\)\s*\]", attribute, re.DOTALL)
+        if cfg is not None and _cfg_without_test(cfg.group(1)) is False:
+            return "".join("\n" if char == "\n" else " " for char in code)
+        prefix = _skip_space(code, attr_end + 1)
+
     output = list(code)
     index = 0
     while index < len(code):
