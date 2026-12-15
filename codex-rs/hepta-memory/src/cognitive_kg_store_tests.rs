@@ -32,7 +32,7 @@ fn revision(scope: CognitiveScope, content: &str) -> MemoryRevisionDraft {
 #[tokio::test]
 async fn product_projection_is_scoped_cited_append_only_and_fts_backed() {
     let temp = TempDir::new().expect("temp dir");
-    let agent_id = agent_id(4);
+    let agent_id = agent_id(/*suffix*/ 4);
     let store = CognitiveStore::open(&layout(&temp, &agent_id))
         .await
         .expect("store");
@@ -89,7 +89,7 @@ async fn product_projection_is_scoped_cited_append_only_and_fts_backed() {
         .correct_with_kg(
             &access,
             &first.memory.id.memory_id,
-            1,
+            /*expected_revision*/ 1,
             &source(scope.clone(), "kg-correction", corrected_content),
             &revision(scope.clone(), corrected_content),
             &KgFactSetDraft {

@@ -1,0 +1,199 @@
+{
+  "AST_prefix_certificate": {
+    "executed_function_AST_sha256": "7f1cadfceafab74997d2df03d5a4a63794452830931d66c48ea7c2f0a052a33a",
+    "original_body_statements": 19,
+    "original_prefix_AST_sha256": "77c50db0b4bbb137647398e864cb406c25e51407272a32974fca07cb59c9fe33",
+    "removed_DP_statements": 3,
+    "removed_return_fields": [
+      "qstar",
+      "optimal_values"
+    ],
+    "retained_return_fields": [
+      "schema",
+      "public",
+      "keys",
+      "states",
+      "masks",
+      "posterior",
+      "terminal",
+      "edges",
+      "order",
+      "initial",
+      "state_order_sha256",
+      "probability_error"
+    ],
+    "source_sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118",
+    "suffix_outputs_are_not_used_by_graph_or_features": true,
+    "unchanged_prefix_statements": 15
+  },
+  "actual_numeric_profile": {
+    "cpu_affinity": [
+      0
+    ],
+    "extension_files": {
+      "numpy._core._multiarray_umath": {
+        "bytes": 10800697,
+        "sha256": "61052ef771d926665ca135b1840662516f058d5c98843aa429ef2abdd7f46a04"
+      },
+      "numpy.random._bounded_integers": {
+        "bytes": 311864,
+        "sha256": "bbcdcd9e4d0f6ee9f1e838a188e60db65ff0c7b59850a52e263f8f4329c3a0c8"
+      },
+      "numpy.random._common": {
+        "bytes": 241304,
+        "sha256": "15f6b44633cb382139e5471bffa67d8bc32401ed7bacd3d7c56de01d3f2691ab"
+      },
+      "numpy.random._generator": {
+        "bytes": 813416,
+        "sha256": "e0be61876f9a32008477174de2fef9e559bb14d4a76f9639fd11c45edee1c23f"
+      },
+      "numpy.random._pcg64": {
+        "bytes": 141312,
+        "sha256": "f1a2cbe33d6cf51cc266436801ce006e63656877f8cba7bf710178a9611a4a34"
+      },
+      "numpy.random.bit_generator": {
+        "bytes": 222000,
+        "sha256": "cd3a8d37c8213c57c1db81429cd12d34558789667d89188836b4d16ce8b5b497"
+      }
+    },
+    "float64_add_multiply_divide_dispatch": "AVX2",
+    "full_profile_sha256": "0cec1dd0b164ad6e3c25e27ee3dc20af2dfa59487e9d221592be379299784f56",
+    "installed_distribution_binding_sha256": "78bce81c06f47af652fc37404b5f440f61a0d819225a6b685142449bd01c74b2",
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "python": "3.14.4"
+  },
+  "actual_zip": {
+    "bytes": 161650,
+    "members": 24,
+    "sha256": "0c6d3d2fd4e7ee706d85ed8b05272cd75c75ee829c20c2da56a417340db6e87d"
+  },
+  "all_law_backend_equivalence_proved_by_two_cases": false,
+  "arithmetic_audit": {
+    "count": 2716,
+    "max_abs_difference": 4.440892098500626e-16,
+    "max_input_abs": 1.0,
+    "max_output_abs": 1.0,
+    "nonfinite_count": 0
+  },
+  "cost": {
+    "combined_CPU_seconds": 0.883989,
+    "owner_CPU_seconds": 0.074295,
+    "owner_wall_seconds": 3.233049788977951,
+    "waited_child_CPU_seconds": 0.809694
+  },
+  "exact_original_artifacts_unchanged": true,
+  "failure_history": {
+    "frozen_package_library_transfer": "transfer_failed; no Library identity returned; exact read-only search empty is not proof of absence; no duplicate write. Full frozen source package first persisted with fsync/readback to AI395 before the scientific run.",
+    "full_unknown_prior_costs": "retained as unknown; not assigned zero",
+    "stage_log_read": "one SSH connection closed; same durable completed job read back later, no re-execution"
+  },
+  "known_costs_are_not_total_research_cost": true,
+  "oracle_value_cache_sizes": [
+    0,
+    0
+  ],
+  "original_graph_work": {
+    "own_graphs": 2,
+    "own_optimal_DPs": 0,
+    "semantic_complete_rows": 573,
+    "semantic_physical_calls": 142
+  },
+  "owner_result_sha256": "5178e7cf85e2e783811c0f7ce361427d83a8e011b2039ff5613e796705458b10",
+  "population_CI_enabled": false,
+  "protocol_sha256": "95641abc8d137f7f351bc06535e6622f9e71e17cc62f073bf19d1d8bf678c27e",
+  "qualified": true,
+  "schema": "hepta.producer-profile-qualified.safe-summary.v1",
+  "scientific_result_sha256": "c4674e8ec64b771ab88cd97804d545c0ce6f715353b3da7790f62f2ec54dd82f",
+  "separate_prior_measured_costs": {
+    "local_mechanical_input_preparation_CPU": 0.043506,
+    "metadata_only_CPU": 0.058464,
+    "source_stage_CPU": 0.042212
+  },
+  "status": "COMPLETE_PROFILE_QUALIFICATION",
+  "work": {
+    "checked_mm_calls": 2716,
+    "checked_mm_matmul_audits": 2716,
+    "checked_mm_reference_products": 2327854,
+    "complete_edges": 596,
+    "complete_graphs": 2,
+    "complete_states": 573,
+    "forbidden_neural_or_DP_attempts": 0,
+    "graph_prefix_calls": 2,
+    "model_constructions": 3,
+    "new_hidden_forwards": 0,
+    "new_neural_readouts": 0,
+    "new_optimal_DP": 0,
+    "new_policy_DP": 0,
+    "new_seed_draws": 0,
+    "optimizer_steps": 0,
+    "oracle_constructions": 2,
+    "oracle_future_mass_calls": 573,
+    "oracle_mass_calls": 142,
+    "oracle_posterior_calls": 573,
+    "parameter_candidates": 0,
+    "representation_calls": 142
+  },
+  "worlds": [
+    {
+      "X85_word_comparison": {
+        "actual_sha256": "3a40e3f7f48426766dab9e232380896f628eafdebf7bdf97d4a00ca5e8e246ab",
+        "actual_words": 28390,
+        "different_word_count": 0,
+        "expected_sha256": "3a40e3f7f48426766dab9e232380896f628eafdebf7bdf97d4a00ca5e8e246ab",
+        "expected_words": 28390,
+        "first_16_differences": [],
+        "identical": true,
+        "max_ULP_distance": 0,
+        "max_absolute_difference": 0.0
+      },
+      "actual_states": 334,
+      "complete_original_graph_comparison": {
+        "counts": {
+          "differences": 0,
+          "float_words": 4621,
+          "leaves": 11718
+        },
+        "first_16_differences": [],
+        "word_and_type_identical": true
+      },
+      "edges": 345,
+      "feature_counts": {
+        "complete_feature_rows": 334,
+        "physical_feature_keys": 71
+      },
+      "label": "IID_003",
+      "qualified": true
+    },
+    {
+      "X85_word_comparison": {
+        "actual_sha256": "7528e899a273dc77951a7e396fb5339389f4c8f3d4da6baa4330aacc31dcd64b",
+        "actual_words": 20315,
+        "different_word_count": 0,
+        "expected_sha256": "7528e899a273dc77951a7e396fb5339389f4c8f3d4da6baa4330aacc31dcd64b",
+        "expected_words": 20315,
+        "first_16_differences": [],
+        "identical": true,
+        "max_ULP_distance": 0,
+        "max_absolute_difference": 0.0
+      },
+      "actual_states": 239,
+      "complete_original_graph_comparison": {
+        "counts": {
+          "differences": 0,
+          "float_words": 3275,
+          "leaves": 8235
+        },
+        "first_16_differences": [],
+        "word_and_type_identical": true
+      },
+      "edges": 251,
+      "feature_counts": {
+        "complete_feature_rows": 239,
+        "physical_feature_keys": 71
+      },
+      "label": "OOD_006",
+      "qualified": true
+    }
+  ]
+}

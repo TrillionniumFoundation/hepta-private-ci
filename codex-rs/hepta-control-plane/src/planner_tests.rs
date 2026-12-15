@@ -53,7 +53,7 @@ fn q32(value: i64) -> FixedQ32 {
 fn summary(readiness: OwnerReadinessV1, observed: u64, expires: u64) -> OwnerSummaryV1 {
     OwnerSummaryV1 {
         owner_id: id("planner"),
-        revision: must(Revision::new(3)),
+        revision: must(Revision::new(/*value*/ 3)),
         objective_digest: digest("objective"),
         body_generation: must(Generation::new(/*value*/ 7)),
         configuration_digest: digest("configuration"),
@@ -103,10 +103,13 @@ fn planning_request(work_resource: i64) -> PlanningRequestV1 {
         deadline_micros: 1_900,
         evaluation_policy_digest: digest("policy"),
         resource_profile_digest: digest("resource-profile"),
-        candidates: vec![candidate("abstain", 0), candidate("work", work_resource)],
+        candidates: vec![
+            candidate("abstain", /*resource*/ 0),
+            candidate("work", work_resource),
+        ],
         resource_reservations: vec![ResourceReservationV1 {
             axis: id("compute"),
-            endowment: q32(10),
+            endowment: q32(/*value*/ 10),
             essential_floor: FixedQ32::ZERO,
         }],
     }
@@ -140,16 +143,25 @@ fn evaluation(
 fn coherent_snapshot_prepares_finalizes_and_emits_authority_free_grant_requests() {
     let snapshot = must(collect_snapshot(
         snapshot_request(),
-        vec![summary(OwnerReadinessV1::Ready, 950, 1_800)],
+        vec![summary(
+            OwnerReadinessV1::Ready,
+            /*observed*/ 950,
+            /*expires*/ 1_800,
+        )],
     ));
-    let prepared = must(prepare_plan(&snapshot, planning_request(1)));
+    let prepared = must(prepare_plan(
+        &snapshot,
+        planning_request(/*work_resource*/ 1),
+    ));
     let ndu = evaluation(
         &prepared,
         PlanningEvaluationDispositionV1::UniqueParetoRecommendation,
         vec![id("work")],
         Some(id("work")),
     );
-    let receipt = must(finalize_plan(&snapshot, &prepared, &ndu, 1_100));
+    let receipt = must(finalize_plan(
+        &snapshot, &prepared, &ndu, /*now_micros*/ 1_100,
+    ));
 
     assert_eq!(receipt.chosen_candidate_id, Some(id("work")));
     assert_eq!(receipt.chosen_plan_digest, Some(digest("plan:work")));
@@ -158,7 +170,7 @@ fn coherent_snapshot_prepares_finalizes_and_emits_authority_free_grant_requests(
     assert_eq!(receipt.ndu_evaluation_digest, ndu.evaluation_digest);
 
     let grants = must(request_execution_grants(
-        &snapshot, &prepared, &receipt, 1_200,
+        &snapshot, &prepared, &receipt, /*now_micros*/ 1_200,
     ));
     assert_eq!(grants.requests.len(), 1);
     assert_eq!(
@@ -170,10 +182,18 @@ fn coherent_snapshot_prepares_finalizes_and_emits_authority_free_grant_requests(
 
 #[test]
 fn undeclared_owner_summary_cannot_affect_snapshot() {
-    let required = summary(OwnerReadinessV1::Ready, 990, 1_900);
+    let required = summary(
+        OwnerReadinessV1::Ready,
+        /*observed*/ 990,
+        /*expires*/ 1_900,
+    );
     let unexpected = OwnerSummaryV1 {
         owner_id: id("undeclared"),
-        ..summary(OwnerReadinessV1::Ready, 995, 1_100)
+        ..summary(
+            OwnerReadinessV1::Ready,
+            /*observed*/ 995,
+            /*expires*/ 1_100,
+        )
     };
 
     let error = must_err(collect_snapshot(
@@ -189,9 +209,13 @@ fn undeclared_owner_summary_cannot_affect_snapshot() {
 fn duplicate_final_payloads_are_not_silently_canonicalized() {
     let snapshot = must(collect_snapshot(
         snapshot_request(),
-        vec![summary(OwnerReadinessV1::Ready, 990, 1_900)],
+        vec![summary(
+            OwnerReadinessV1::Ready,
+            /*observed*/ 990,
+            /*expires*/ 1_900,
+        )],
     ));
-    let mut request = planning_request(1);
+    let mut request = planning_request(/*work_resource*/ 1);
     request.candidates[1].final_payload_digests = vec![digest("payload"), digest("payload")];
 
     let error = must_err(prepare_plan(&snapshot, request));
@@ -202,17 +226,24 @@ fn duplicate_final_payloads_are_not_silently_canonicalized() {
 fn missing_or_stale_required_owner_blocks_global_planning() {
     let missing = must(collect_snapshot(snapshot_request(), Vec::new()));
     assert_eq!(
-        must_err(prepare_plan(&missing, planning_request(1))),
+        must_err(prepare_plan(
+            &missing,
+            planning_request(/*work_resource*/ 1)
+        )),
         PlannerError::IncompleteSnapshot
     );
 
     let stale = must(collect_snapshot(
         snapshot_request(),
-        vec![summary(OwnerReadinessV1::Ready, 800, 1_800)],
+        vec![summary(
+            OwnerReadinessV1::Ready,
+            /*observed*/ 800,
+            /*expires*/ 1_800,
+        )],
     ));
     assert_eq!(stale.stale_owner_ids, vec![id("planner")]);
     assert_eq!(
-        must_err(prepare_plan(&stale, planning_request(1))),
+        must_err(prepare_plan(&stale, planning_request(/*work_resource*/ 1))),
         PlannerError::IncompleteSnapshot
     );
 }
@@ -221,10 +252,14 @@ fn missing_or_stale_required_owner_blocks_global_planning() {
 fn essential_floor_survives_overload_before_ndu_evaluation() {
     let snapshot = must(collect_snapshot(
         snapshot_request(),
-        vec![summary(OwnerReadinessV1::Ready, 950, 1_800)],
+        vec![summary(
+            OwnerReadinessV1::Ready,
+            /*observed*/ 950,
+            /*expires*/ 1_800,
+        )],
     ));
-    let mut request = planning_request(9);
-    request.resource_reservations[0].essential_floor = q32(2);
+    let mut request = planning_request(/*work_resource*/ 9);
+    request.resource_reservations[0].essential_floor = q32(/*value*/ 2);
     let prepared = must(prepare_plan(&snapshot, request));
 
     assert_eq!(prepared.resource_rejected_candidate_ids, vec![id("work")]);
@@ -237,7 +272,9 @@ fn essential_floor_survives_overload_before_ndu_evaluation() {
         vec![id("abstain")],
         Some(id("abstain")),
     );
-    let receipt = must(finalize_plan(&snapshot, &prepared, &ndu, 1_100));
+    let receipt = must(finalize_plan(
+        &snapshot, &prepared, &ndu, /*now_micros*/ 1_100,
+    ));
     assert_eq!(receipt.chosen_candidate_id, Some(id("abstain")));
     assert_eq!(receipt.chosen_plan_digest, Some(digest("plan:abstain")));
 }
@@ -246,26 +283,39 @@ fn essential_floor_survives_overload_before_ndu_evaluation() {
 fn changed_configuration_invalidates_prepared_plan() {
     let snapshot = must(collect_snapshot(
         snapshot_request(),
-        vec![summary(OwnerReadinessV1::Ready, 950, 1_800)],
+        vec![summary(
+            OwnerReadinessV1::Ready,
+            /*observed*/ 950,
+            /*expires*/ 1_800,
+        )],
     ));
-    let prepared = must(prepare_plan(&snapshot, planning_request(1)));
+    let prepared = must(prepare_plan(
+        &snapshot,
+        planning_request(/*work_resource*/ 1),
+    ));
     let ndu = evaluation(
         &prepared,
         PlanningEvaluationDispositionV1::UniqueParetoRecommendation,
         vec![id("work")],
         Some(id("work")),
     );
-    let receipt = must(finalize_plan(&snapshot, &prepared, &ndu, 1_100));
+    let receipt = must(finalize_plan(
+        &snapshot, &prepared, &ndu, /*now_micros*/ 1_100,
+    ));
 
     let mut changed_request = snapshot_request();
     changed_request.configuration_digest = digest("changed-configuration");
-    let mut changed_summary = summary(OwnerReadinessV1::Ready, 950, 1_800);
+    let mut changed_summary = summary(
+        OwnerReadinessV1::Ready,
+        /*observed*/ 950,
+        /*expires*/ 1_800,
+    );
     changed_summary.configuration_digest = digest("changed-configuration");
     let changed = must(collect_snapshot(changed_request, vec![changed_summary]));
 
     assert_eq!(
         must_err(request_execution_grants(
-            &changed, &prepared, &receipt, 1_200,
+            &changed, &prepared, &receipt, /*now_micros*/ 1_200,
         )),
         PlannerError::PreparedPlanMismatch
     );
@@ -275,9 +325,16 @@ fn changed_configuration_invalidates_prepared_plan() {
 fn evaluation_must_cover_exact_prepared_candidate_set() {
     let snapshot = must(collect_snapshot(
         snapshot_request(),
-        vec![summary(OwnerReadinessV1::Ready, 950, 1_800)],
+        vec![summary(
+            OwnerReadinessV1::Ready,
+            /*observed*/ 950,
+            /*expires*/ 1_800,
+        )],
     ));
-    let prepared = must(prepare_plan(&snapshot, planning_request(1)));
+    let prepared = must(prepare_plan(
+        &snapshot,
+        planning_request(/*work_resource*/ 1),
+    ));
     let ndu = must(bind_ndu_plan_evaluation_v1(NduPlanEvaluationInputV1 {
         objective_digest: prepared.objective_digest,
         body_generation: prepared.body_generation,
@@ -292,7 +349,9 @@ fn evaluation_must_cover_exact_prepared_candidate_set() {
     }));
 
     assert_eq!(
-        must_err(finalize_plan(&snapshot, &prepared, &ndu, 1_100)),
+        must_err(finalize_plan(
+            &snapshot, &prepared, &ndu, /*now_micros*/ 1_100
+        )),
         PlannerError::EvaluationCandidateSetMismatch
     );
 }
@@ -301,9 +360,16 @@ fn evaluation_must_cover_exact_prepared_candidate_set() {
 fn tampered_ndu_binding_is_rejected() {
     let snapshot = must(collect_snapshot(
         snapshot_request(),
-        vec![summary(OwnerReadinessV1::Ready, 950, 1_800)],
+        vec![summary(
+            OwnerReadinessV1::Ready,
+            /*observed*/ 950,
+            /*expires*/ 1_800,
+        )],
     ));
-    let prepared = must(prepare_plan(&snapshot, planning_request(1)));
+    let prepared = must(prepare_plan(
+        &snapshot,
+        planning_request(/*work_resource*/ 1),
+    ));
     let mut ndu = evaluation(
         &prepared,
         PlanningEvaluationDispositionV1::UniqueParetoRecommendation,
@@ -313,7 +379,9 @@ fn tampered_ndu_binding_is_rejected() {
     ndu.uncertainty_digest = digest("tampered");
 
     assert_eq!(
-        must_err(finalize_plan(&snapshot, &prepared, &ndu, 1_100)),
+        must_err(finalize_plan(
+            &snapshot, &prepared, &ndu, /*now_micros*/ 1_100
+        )),
         PlannerError::EvaluationBindingMismatch
     );
 }
@@ -322,9 +390,13 @@ fn tampered_ndu_binding_is_rejected() {
 fn missing_resource_axis_is_unavailable_not_zero_cost() {
     let snapshot = must(collect_snapshot(
         snapshot_request(),
-        vec![summary(OwnerReadinessV1::Ready, 950, 1_800)],
+        vec![summary(
+            OwnerReadinessV1::Ready,
+            /*observed*/ 950,
+            /*expires*/ 1_800,
+        )],
     ));
-    let mut request = planning_request(1);
+    let mut request = planning_request(/*work_resource*/ 1);
     request.candidates[1].resource_costs.clear();
 
     assert_eq!(
@@ -340,16 +412,25 @@ fn missing_resource_axis_is_unavailable_not_zero_cost() {
 fn tampered_candidate_payload_is_rejected_before_grant_request() {
     let snapshot = must(collect_snapshot(
         snapshot_request(),
-        vec![summary(OwnerReadinessV1::Ready, 950, 1_800)],
+        vec![summary(
+            OwnerReadinessV1::Ready,
+            /*observed*/ 950,
+            /*expires*/ 1_800,
+        )],
     ));
-    let prepared = must(prepare_plan(&snapshot, planning_request(1)));
+    let prepared = must(prepare_plan(
+        &snapshot,
+        planning_request(/*work_resource*/ 1),
+    ));
     let ndu = evaluation(
         &prepared,
         PlanningEvaluationDispositionV1::UniqueParetoRecommendation,
         vec![id("work")],
         Some(id("work")),
     );
-    let receipt = must(finalize_plan(&snapshot, &prepared, &ndu, 1_100));
+    let receipt = must(finalize_plan(
+        &snapshot, &prepared, &ndu, /*now_micros*/ 1_100,
+    ));
     let mut tampered = prepared;
     let candidate = tampered
         .feasible_candidates
@@ -360,7 +441,7 @@ fn tampered_candidate_payload_is_rejected_before_grant_request() {
 
     assert_eq!(
         must_err(request_execution_grants(
-            &snapshot, &tampered, &receipt, 1_200,
+            &snapshot, &tampered, &receipt, /*now_micros*/ 1_200,
         )),
         PlannerError::PreparedPlanMismatch
     );
@@ -370,31 +451,40 @@ fn tampered_candidate_payload_is_rejected_before_grant_request() {
 fn tampered_candidate_operation_resource_or_owner_is_rejected() {
     let snapshot = must(collect_snapshot(
         snapshot_request(),
-        vec![summary(OwnerReadinessV1::Ready, 950, 1_800)],
+        vec![summary(
+            OwnerReadinessV1::Ready,
+            /*observed*/ 950,
+            /*expires*/ 1_800,
+        )],
     ));
-    let prepared = must(prepare_plan(&snapshot, planning_request(1)));
+    let prepared = must(prepare_plan(
+        &snapshot,
+        planning_request(/*work_resource*/ 1),
+    ));
     let ndu = evaluation(
         &prepared,
         PlanningEvaluationDispositionV1::UniqueParetoRecommendation,
         vec![id("work")],
         Some(id("work")),
     );
-    let receipt = must(finalize_plan(&snapshot, &prepared, &ndu, 1_100));
+    let receipt = must(finalize_plan(
+        &snapshot, &prepared, &ndu, /*now_micros*/ 1_100,
+    ));
 
     let mut operation = prepared.clone();
     operation.feasible_candidates[1].operation_id = id("tampered-operation");
     assert_eq!(
         must_err(request_execution_grants(
-            &snapshot, &operation, &receipt, 1_200
+            &snapshot, &operation, &receipt, /*now_micros*/ 1_200
         )),
         PlannerError::PreparedPlanMismatch
     );
 
     let mut resource = prepared.clone();
-    resource.feasible_candidates[1].resource_costs[0].value = q32(2);
+    resource.feasible_candidates[1].resource_costs[0].value = q32(/*value*/ 2);
     assert_eq!(
         must_err(request_execution_grants(
-            &snapshot, &resource, &receipt, 1_200
+            &snapshot, &resource, &receipt, /*now_micros*/ 1_200
         )),
         PlannerError::PreparedPlanMismatch
     );
@@ -402,7 +492,9 @@ fn tampered_candidate_operation_resource_or_owner_is_rejected() {
     let mut owner = prepared;
     owner.feasible_candidates[1].required_owner_ids.clear();
     assert_eq!(
-        must_err(request_execution_grants(&snapshot, &owner, &receipt, 1_200)),
+        must_err(request_execution_grants(
+            &snapshot, &owner, &receipt, /*now_micros*/ 1_200
+        )),
         PlannerError::PreparedPlanMismatch
     );
 }
@@ -411,22 +503,31 @@ fn tampered_candidate_operation_resource_or_owner_is_rejected() {
 fn grant_request_revalidates_snapshot_masks_and_digest() {
     let snapshot = must(collect_snapshot(
         snapshot_request(),
-        vec![summary(OwnerReadinessV1::Ready, 950, 1_800)],
+        vec![summary(
+            OwnerReadinessV1::Ready,
+            /*observed*/ 950,
+            /*expires*/ 1_800,
+        )],
     ));
-    let prepared = must(prepare_plan(&snapshot, planning_request(1)));
+    let prepared = must(prepare_plan(
+        &snapshot,
+        planning_request(/*work_resource*/ 1),
+    ));
     let ndu = evaluation(
         &prepared,
         PlanningEvaluationDispositionV1::UniqueParetoRecommendation,
         vec![id("work")],
         Some(id("work")),
     );
-    let receipt = must(finalize_plan(&snapshot, &prepared, &ndu, 1_100));
+    let receipt = must(finalize_plan(
+        &snapshot, &prepared, &ndu, /*now_micros*/ 1_100,
+    ));
     let mut tampered = snapshot;
     tampered.stale_owner_ids.push(id("planner"));
 
     assert_eq!(
         must_err(request_execution_grants(
-            &tampered, &prepared, &receipt, 1_200,
+            &tampered, &prepared, &receipt, /*now_micros*/ 1_200,
         )),
         PlannerError::PreparedPlanMismatch
     );
@@ -436,9 +537,16 @@ fn grant_request_revalidates_snapshot_masks_and_digest() {
 fn evaluation_policy_is_frozen_before_ndu_evaluation() {
     let snapshot = must(collect_snapshot(
         snapshot_request(),
-        vec![summary(OwnerReadinessV1::Ready, 950, 1_800)],
+        vec![summary(
+            OwnerReadinessV1::Ready,
+            /*observed*/ 950,
+            /*expires*/ 1_800,
+        )],
     ));
-    let prepared = must(prepare_plan(&snapshot, planning_request(1)));
+    let prepared = must(prepare_plan(
+        &snapshot,
+        planning_request(/*work_resource*/ 1),
+    ));
     let ndu = must(bind_ndu_plan_evaluation_v1(NduPlanEvaluationInputV1 {
         objective_digest: prepared.objective_digest,
         body_generation: prepared.body_generation,
@@ -457,7 +565,9 @@ fn evaluation_policy_is_frozen_before_ndu_evaluation() {
     }));
 
     assert_eq!(
-        must_err(finalize_plan(&snapshot, &prepared, &ndu, 1_100)),
+        must_err(finalize_plan(
+            &snapshot, &prepared, &ndu, /*now_micros*/ 1_100
+        )),
         PlannerError::EvaluationBindingMismatch
     );
 }
@@ -466,9 +576,13 @@ fn evaluation_policy_is_frozen_before_ndu_evaluation() {
 fn resource_profile_and_snapshot_policy_are_mandatory_and_digest_bound() {
     let snapshot = must(collect_snapshot(
         snapshot_request(),
-        vec![summary(OwnerReadinessV1::Ready, 950, 1_800)],
+        vec![summary(
+            OwnerReadinessV1::Ready,
+            /*observed*/ 950,
+            /*expires*/ 1_800,
+        )],
     ));
-    let mut request = planning_request(1);
+    let mut request = planning_request(/*work_resource*/ 1);
     request.resource_profile_digest = Digest32::ZERO;
     assert_eq!(
         must_err(prepare_plan(&snapshot, request)),
@@ -478,7 +592,10 @@ fn resource_profile_and_snapshot_policy_are_mandatory_and_digest_bound() {
     let mut changed = snapshot;
     changed.snapshot_policy_digest = digest("changed-snapshot-policy");
     assert_eq!(
-        must_err(prepare_plan(&changed, planning_request(1))),
+        must_err(prepare_plan(
+            &changed,
+            planning_request(/*work_resource*/ 1)
+        )),
         PlannerError::PreparedPlanMismatch
     );
 }

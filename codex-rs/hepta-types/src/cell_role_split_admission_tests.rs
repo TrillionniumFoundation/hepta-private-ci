@@ -10,10 +10,10 @@ fn digest(seed: u8) -> Digest32 {
 fn profile() -> CellRoleMetricProfileV1 {
     CellRoleMetricProfileV1::standard_for_role(
         CellRoleV1::Plasticity,
-        digest(150),
-        digest(151),
-        digest(152),
-        digest(153),
+        digest(/*seed*/ 150),
+        digest(/*seed*/ 151),
+        digest(/*seed*/ 152),
+        digest(/*seed*/ 153),
     )
 }
 
@@ -38,7 +38,7 @@ fn metrics(split: &CellSplitV1, profile: &CellRoleMetricProfileV1) -> CellRoleMe
                 observation_digest: digest(kind.tag()),
             })
             .collect(),
-        evidence_digest: digest(154),
+        evidence_digest: digest(/*seed*/ 154),
         authority: AuthorityPosture::DENY_ALL,
     }
 }
@@ -58,10 +58,10 @@ fn evidence(
     };
     RoleSplitAdmissionEvidenceV1 {
         role: CellRoleV1::Plasticity,
-        candidate_artifact_digest: digest(160),
-        candidate_artifact_receipt_digest: digest(161),
-        candidate_qualification_digest: digest(162),
-        trust_region_digest: digest(163),
+        candidate_artifact_digest: digest(/*seed*/ 160),
+        candidate_artifact_receipt_digest: digest(/*seed*/ 161),
+        candidate_qualification_digest: digest(/*seed*/ 162),
+        trust_region_digest: digest(/*seed*/ 163),
         rollback_predecessor_digest: split.rollback_predecessor_digest,
         no_change_baseline_digest: profile.no_change_baseline_digest,
         retention_receipt_digest: observation(CellRoleMetricKindV1::PlasticityRetention),
@@ -112,7 +112,7 @@ fn admission_rejects_future_window_mismatch() {
     let profile = profile();
     let metrics = metrics(&split, &profile);
     let mut evidence = evidence(&split, &profile, &metrics);
-    evidence.future_window_digest = digest(200);
+    evidence.future_window_digest = digest(/*seed*/ 200);
     assert_eq!(
         RoleSplitAdmissionV1::admit(&split, evidence, &profile, &metrics),
         Err(RoleSplitAdmissionErrorV1::FutureWindowMismatch)

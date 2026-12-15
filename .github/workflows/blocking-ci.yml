@@ -15,7 +15,7 @@ permissions:
 jobs:
   scope:
     name: Select blocking CI scope
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
       inference: ${{ steps.scope.outputs.inference }}
@@ -117,6 +117,18 @@ jobs:
     uses: ./.github/workflows/repo-checks.yml
     secrets: inherit
 
+  granite-v3-export:
+    name: Granite V3 export source checks
+    needs: scope
+    if: needs.scope.outputs.full_repo == 'true'
+    uses: ./.github/workflows/hepta-granite-v3-export.yml
+
+  granite-v3-independent-review:
+    name: Granite V3 independent review source checks
+    needs: scope
+    if: needs.scope.outputs.full_repo == 'true'
+    uses: ./.github/workflows/hepta-granite-v3-independent-review.yml
+
   rust-ci:
     name: rust-ci
     needs: scope
@@ -140,9 +152,9 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3]
     runs-on: ubuntu-24.04
-    # The full-workspace fallback retains one feature-unified test run on shard 0.
-    # Allow its cold helper and test compilation without changing per-test limits.
-    timeout-minutes: ${{ matrix.shard == 0 && 120 || 40 }}
+    # Preserve main's full-workspace shard and private cold-build allowances.
+    # All commands, shard selection and per-test limits remain unchanged.
+    timeout-minutes: ${{ (github.repository == 'TrillionniumFoundation/hepta-private-ci' || matrix.shard == 0) && 120 || 40 }}
     env:
       CARGO_BUILD_JOBS: "2"
       CARGO_INCREMENTAL: "0"
@@ -194,7 +206,8 @@ jobs:
           HEPTA_CI_LANE: source-head
           SHARD_INDEX: ${{ matrix.shard }}
         run: >-
-          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/impact-test.json" --
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/impact-test.json"
+          --timeout-seconds ${{ (github.repository == 'TrillionniumFoundation/hepta-private-ci' || matrix.shard == 0) && 6600 || 1800 }} --
           python3 scripts/hepta_ci_dependencies.py --base "$BASE_SHA" --tested "$TESTED_SHA"
           --shard-count 4 --shard-index "$SHARD_INDEX"
           --output "$RUNNER_TEMP/cargo-impact.json" --run
@@ -274,12 +287,14 @@ jobs:
       - cargo-deny
       - codespell
       - repo-checks
+      - granite-v3-export
+      - granite-v3-independent-review
       - rust-ci
       - sdk
       - hepta-scoped
       - windows-scope-wal
       - lightweight
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:

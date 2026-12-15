@@ -1,0 +1,23 @@
+{
+  "schema": "hcsn.anchored-readout-validation-pilot.v1",
+  "purpose": "Test a coordinate-change repair of the reproduced SG optimization failure. This remains full-network BP and does not replace the QVI main research line.",
+  "seed": 85101,
+  "execution_order": ["live_original", "live_anchored", "frozen_original", "frozen_anchored"],
+  "data": "UCI PenDigits official training rows only; the packaged NPZ must contain exactly the train array. No official test rows or API are packaged.",
+  "split": "Stratified one-fifth validation with RNG seed 20261208851, sorted indices; fit 5999, validation 1495.",
+  "input": "8 spatial points, xy/50-1, first differences and position linspace(-1,1,8), each repeated twice; 16 internal steps at dt=.025, not measured physical time.",
+  "anchor": "xy=dxy=0; the same fixed 8-position linspace repeated twice; independent of samples and labels, no learned anchor.",
+  "initialization": "Original seed 85101 parameters. Per-pricing fit-only initial feature center and std with floor 1e-9 are computed once and shared by the pair. Anchored zeta is the exact coordinate transform of the original offset so the pair initially implements the same function.",
+  "trainable_parameters": {"live": 206, "frozen": 198},
+  "frozen_mask": "Exclude the inactive initial_control group, as in the sealed original protocol.",
+  "optimizer": {"name": "Adam", "learning_rate": 0.01, "beta1": 0.9, "beta2": 0.999, "epsilon": 1e-8, "global_gradient_clip": 5.0},
+  "epochs": 5,
+  "batch_size": 256,
+  "optimizer_steps_per_arm": 120,
+  "batch_order": "Independent RNG initialization to seed+1000000 for every arm, giving identical minibatches.",
+  "selection": "Lowest validation CE at epochs 0,1,2,3,4,5; first tie. Keep every epoch, final weights and selected weights. No hyperparameter selection or extension of this run.",
+  "numerical_gate": "The original FP64 law mass tolerance 1e-9 and minimum-state tolerance -1e-13 remain unchanged; reject nonfinite gradients.",
+  "timing": "Rerun all four candidates under this protocol. Separate shared data/calibration work, anchored offset conversion, paired initial-function validation preflight, fitting+validation and final train evaluation. Existing 40-epoch timings are not a baseline.",
+  "qualification": "Require success from the exact current source-bound synthetic qualification before running any fit step.",
+  "claim_limit": "Validation-only mechanism repair, one seed and five epochs; no held-out score, general superiority, FP32 qualification or no-BP claim."
+}

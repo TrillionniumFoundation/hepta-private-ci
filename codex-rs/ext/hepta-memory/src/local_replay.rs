@@ -547,7 +547,10 @@ mod tests {
     use super::*;
 
     fn fence(token: &str) -> CompactFence {
-        CompactFence::new(3, 4, 1, token).expect("fence")
+        CompactFence::new(
+            /*authority_epoch*/ 3, /*owner_epoch*/ 4, /*generation*/ 1, token,
+        )
+        .expect("fence")
     }
 
     fn unix_seconds() -> u64 {
@@ -563,9 +566,9 @@ mod tests {
             CompactLease::from_snapshot(
                 CompactParentSnapshot::new(
                     "ctx:h15",
-                    1,
-                    2,
-                    3,
+                    /*parent_event_start*/ 1,
+                    /*parent_event_end*/ 2,
+                    /*expected_parent_revision*/ 3,
                     Sha256Digest::for_bytes(b"state:h15"),
                     fence,
                 )
@@ -577,15 +580,26 @@ mod tests {
                 Sha256Digest::for_bytes(b"model:h15"),
                 Sha256Digest::for_bytes(b"policy:h15"),
             ),
-            CompactLossReport::new(Vec::new(), 0, Vec::new(), 0).expect("loss"),
-            0,
+            CompactLossReport::new(
+                Vec::new(),
+                /*omitted_span_count*/ 0,
+                Vec::new(),
+                /*semantic_loss_score_ppm*/ 0,
+            )
+            .expect("loss"),
+            /*checkpoint_revision*/ 0,
         )
         .expect("checkpoint")
     }
 
     async fn opened_store(temp: &TempDir) -> CognitiveStore {
         let fleet_root = temp.path().join("fleet");
+        #[cfg(windows)]
+        let _fleet_directory = codex_utils_path::open_private_state_directory(&fleet_root)
+            .expect("private fixture fleet root");
+        #[cfg(not(windows))]
         fs::create_dir_all(&fleet_root).expect("fleet root");
+        let fleet_root = fs::canonicalize(&fleet_root).expect("canonical fleet root");
         let fleet = HeptaFleetRoot::parse(fleet_root).expect("fleet");
         let owner = AgentId::parse("00000000-0000-4000-8000-000000000915").expect("owner");
         CognitiveStore::open(&fleet.layout().agent(&owner))
@@ -606,7 +620,7 @@ mod tests {
         let current_fence = fence("h15-fence");
         let checkpoint = checkpoint(current_fence.clone());
         let lease = match store
-            .acquire_local_lease("lease:h15", 1, "h15-fence")
+            .acquire_local_lease("lease:h15", /*generation*/ 1, "h15-fence")
             .await
             .expect("lease")
         {
@@ -654,7 +668,12 @@ mod tests {
             &turn_store,
             &lease,
             &executor,
-            LocalRehydrationHostInput::new("turn:h15", "op:h15", &checkpoint, 0),
+            LocalRehydrationHostInput::new(
+                "turn:h15",
+                "op:h15",
+                &checkpoint,
+                /*expected_revision*/ 0,
+            ),
         )
         .await
         .expect("replay plan");
@@ -690,7 +709,7 @@ mod tests {
             "turn:h15",
             &turn_store,
             "op:h15",
-            0,
+            /*expected_revision*/ 0,
             &checkpoint,
             &lease,
             &executor,
@@ -723,7 +742,7 @@ mod tests {
     async fn consumes_complete_read_without_rehydrating_again() {
         let (_temp, turn_store, lease, executor, checkpoint, current_fence) = prepared().await;
         executor
-            .rehydrate("op:h15", &checkpoint, 0)
+            .rehydrate("op:h15", &checkpoint, /*expected_revision*/ 0)
             .await
             .expect("explicit witness");
         let before_counts = lease.snapshot_counts().await.expect("before counts");
@@ -732,7 +751,12 @@ mod tests {
             &turn_store,
             &lease,
             &executor,
-            LocalRehydrationHostInput::new("turn:h15", "op:h15", &checkpoint, 0),
+            LocalRehydrationHostInput::new(
+                "turn:h15",
+                "op:h15",
+                &checkpoint,
+                /*expected_revision*/ 0,
+            ),
         )
         .await
         .expect("replay plan");
@@ -757,7 +781,7 @@ mod tests {
         let (_temp, turn_store, lease, executor, current_checkpoint, _current_fence) =
             prepared().await;
         executor
-            .rehydrate("op:h15", &current_checkpoint, 0)
+            .rehydrate("op:h15", &current_checkpoint, /*expected_revision*/ 0)
             .await
             .expect("explicit witness");
         let before_counts = lease.snapshot_counts().await.expect("before counts");
@@ -772,7 +796,7 @@ mod tests {
             "turn:h15",
             &turn_store,
             "op:h15",
-            0,
+            /*expected_revision*/ 0,
             &current_checkpoint,
             &lease,
             &executor,
@@ -783,7 +807,7 @@ mod tests {
             "turn:h15",
             &turn_store,
             "op:h15",
-            0,
+            /*expected_revision*/ 0,
             &current_checkpoint,
             &lease,
             &executor,
@@ -836,7 +860,7 @@ mod tests {
             "turn:h15",
             &turn_store,
             "op:h15",
-            0,
+            /*expected_revision*/ 0,
             &checkpoint,
             &lease,
             &executor,
@@ -943,7 +967,12 @@ mod tests {
             &turn_store,
             &lease,
             &executor,
-            LocalRehydrationHostInput::new("turn:h15-expiry", "op:h15-expiry", &checkpoint, 0),
+            LocalRehydrationHostInput::new(
+                "turn:h15-expiry",
+                "op:h15-expiry",
+                &checkpoint,
+                /*expected_revision*/ 0,
+            ),
         )
         .await
         .expect_err("H14 must reject expired active lease");
@@ -958,7 +987,7 @@ mod tests {
             "turn:h15-expiry",
             &turn_store,
             "op:h15-expiry",
-            0,
+            /*expected_revision*/ 0,
             &checkpoint,
             &lease,
             &executor,
@@ -991,11 +1020,22 @@ mod tests {
             &turn_store,
             &lease,
             &executor,
-            LocalRehydrationHostInput::new("turn:h15", "op:h15", &checkpoint, 0),
+            LocalRehydrationHostInput::new(
+                "turn:h15",
+                "op:h15",
+                &checkpoint,
+                /*expected_revision*/ 0,
+            ),
         )
         .await
         .expect("runtime plan");
-        let stale = CompactFence::new(3, 4, 2, "next-fence").expect("stale fence");
+        let stale = CompactFence::new(
+            /*authority_epoch*/ 3,
+            /*owner_epoch*/ 4,
+            /*generation*/ 2,
+            "next-fence",
+        )
+        .expect("stale fence");
         let error =
             consume_local_rehydration_runtime_plan(&runtime, "turn:h15", lease.lease_id(), &stale)
                 .expect_err("stale fence must fail closed");
@@ -1026,7 +1066,7 @@ mod tests {
                 "auto-compact-h15",
                 &turn_store,
                 "op:h15",
-                0,
+                /*expected_revision*/ 0,
                 &current_checkpoint,
                 &lease,
                 &executor,
@@ -1043,7 +1083,7 @@ mod tests {
                 "turn:h15",
                 &turn_store,
                 "op:other",
-                0,
+                /*expected_revision*/ 0,
                 &current_checkpoint,
                 &lease,
                 &executor,
@@ -1060,7 +1100,7 @@ mod tests {
                 "turn:h15",
                 &turn_store,
                 "op:h15",
-                1,
+                /*expected_revision*/ 1,
                 &current_checkpoint,
                 &lease,
                 &executor,
@@ -1086,7 +1126,7 @@ mod tests {
                 "turn:h15",
                 &turn_store,
                 "op:h15",
-                0,
+                /*expected_revision*/ 0,
                 &wrong_checkpoint,
                 &lease,
                 &executor,
@@ -1098,14 +1138,21 @@ mod tests {
             LocalRehydrationReplayError::Runtime(_)
         ));
 
-        let stale_checkpoint =
-            checkpoint(CompactFence::new(3, 4, 2, "stale-h15").expect("stale fence"));
+        let stale_checkpoint = checkpoint(
+            CompactFence::new(
+                /*authority_epoch*/ 3,
+                /*owner_epoch*/ 4,
+                /*generation*/ 2,
+                "stale-h15",
+            )
+            .expect("stale fence"),
+        );
         let stale_fence =
             observe_local_rehydration_replay(LocalRehydrationReplayLifecycleInput::new(
                 "turn:h15",
                 &turn_store,
                 "op:h15",
-                0,
+                /*expected_revision*/ 0,
                 &stale_checkpoint,
                 &lease,
                 &executor,
@@ -1129,7 +1176,12 @@ mod tests {
             &turn_store,
             &lease,
             &executor,
-            LocalRehydrationHostInput::new("turn:h15", "op:h15", &checkpoint, 0),
+            LocalRehydrationHostInput::new(
+                "turn:h15",
+                "op:h15",
+                &checkpoint,
+                /*expected_revision*/ 0,
+            ),
         )
         .await
         .expect("runtime plan");

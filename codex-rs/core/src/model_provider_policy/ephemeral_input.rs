@@ -380,7 +380,7 @@ mod tests {
             (&stores.0, &stores.1, &stores.2),
             &base_sha256,
             ModelProviderRequestKind::Turn,
-            true,
+            /*generate*/ true,
         );
         let content = "keep </tag> & \"quoted\"";
         let prepared = prepare_ephemeral_model_input(
@@ -389,7 +389,7 @@ mod tests {
                 &context,
                 content,
                 bytes_sha256(content.as_bytes()).expect("content digest"),
-                17,
+                /*claimed_token_count*/ 17,
             ),
         )
         .expect("prepared input");
@@ -435,7 +435,7 @@ mod tests {
             (&stores.0, &stores.1, &stores.2),
             &base_sha256,
             ModelProviderRequestKind::Turn,
-            true,
+            /*generate*/ true,
         );
         let content = "cognitive memory";
         let proposal = EphemeralModelInputProposal::new(
@@ -447,7 +447,7 @@ mod tests {
             bytes_sha256(b"cognitive-source-binding").expect("source binding"),
             bytes_sha256(content.as_bytes()).expect("content digest"),
             content,
-            16,
+            /*claimed_token_count*/ 16,
         )
         .expect("proposal");
 
@@ -466,7 +466,7 @@ mod tests {
             (&stores.0, &stores.1, &stores.2),
             &base_sha256,
             ModelProviderRequestKind::Turn,
-            true,
+            /*generate*/ true,
         );
         let content = "federated cognitive memory";
         let proposal = EphemeralModelInputProposal::new(
@@ -478,7 +478,7 @@ mod tests {
             bytes_sha256(b"federation-source-binding").expect("source binding"),
             bytes_sha256(content.as_bytes()).expect("content digest"),
             content,
-            27,
+            /*claimed_token_count*/ 27,
         )
         .expect("proposal");
 
@@ -498,7 +498,7 @@ mod tests {
             (&stores.0, &stores.1, &stores.2),
             &base_sha256,
             ModelProviderRequestKind::Turn,
-            true,
+            /*generate*/ true,
         );
         let secret = "raw-secret-marker";
 
@@ -513,7 +513,7 @@ mod tests {
                 bytes_sha256(b"source-binding").expect("source binding"),
                 bytes_sha256(secret.as_bytes()).expect("content digest"),
                 secret,
-                1,
+                /*claimed_token_count*/ 1,
             )
             .expect("proposal"),
         ));
@@ -534,7 +534,7 @@ mod tests {
                 bytes_sha256(b"source-binding").expect("source binding"),
                 bytes_sha256(secret.as_bytes()).expect("content digest"),
                 secret,
-                1,
+                /*claimed_token_count*/ 1,
             )
             .expect("proposal"),
         ));
@@ -550,7 +550,7 @@ mod tests {
                 &context,
                 secret,
                 bytes_sha256(b"different").expect("wrong digest"),
-                1,
+                /*claimed_token_count*/ 1,
             ),
         ));
         assert_eq!(
@@ -567,7 +567,7 @@ mod tests {
                 &over_budget_context,
                 secret,
                 bytes_sha256(secret.as_bytes()).expect("content digest"),
-                1,
+                /*claimed_token_count*/ 1,
             ),
         ));
         assert_eq!(
@@ -602,7 +602,7 @@ mod tests {
                     &context,
                     content,
                     bytes_sha256(content.as_bytes()).expect("content digest"),
-                    1,
+                    /*claimed_token_count*/ 1,
                 ),
             ));
             assert_eq!(error.reason_code(), "ephemeral_model_input_scope_invalid");
@@ -612,7 +612,7 @@ mod tests {
             (&stores.0, &stores.1, &stores.2),
             &base_sha256,
             ModelProviderRequestKind::Turn,
-            true,
+            /*generate*/ true,
         );
         relative_cwd.cwd = Path::new("relative");
         let content = "bounded";
@@ -622,7 +622,7 @@ mod tests {
                 &relative_cwd,
                 content,
                 bytes_sha256(content.as_bytes()).expect("content digest"),
-                1,
+                /*claimed_token_count*/ 1,
             ),
         ));
         assert_eq!(error.reason_code(), "ephemeral_model_input_scope_invalid");
@@ -632,7 +632,7 @@ mod tests {
             (&stores.0, &wrong_thread_store, &stores.2),
             &base_sha256,
             ModelProviderRequestKind::Turn,
-            true,
+            /*generate*/ true,
         );
         let error = unwrap_error(prepare_ephemeral_model_input(
             &wrong_store_context,
@@ -640,7 +640,7 @@ mod tests {
                 &wrong_store_context,
                 content,
                 bytes_sha256(content.as_bytes()).expect("content digest"),
-                1,
+                /*claimed_token_count*/ 1,
             ),
         ));
         assert_eq!(error.reason_code(), "ephemeral_model_input_scope_invalid");

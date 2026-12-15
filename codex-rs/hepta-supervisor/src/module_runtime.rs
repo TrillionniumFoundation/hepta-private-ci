@@ -996,13 +996,18 @@ mod tests {
         let temp = tempfile::tempdir().expect("temp");
         let mut supervisor = RuntimeModuleSupervisorV1::new();
         supervisor
-            .register_bootstrap(abi(1, "v1", None))
+            .register_bootstrap(abi(
+                /*generation_value*/ 1, "v1", /*predecessor*/ None,
+            ))
             .expect("bootstrap");
         supervisor
-            .register_shadow_for_test(abi(2, "v2", Some((1, "v1"))), digest("selection"))
+            .register_shadow_for_test(
+                abi(/*generation_value*/ 2, "v2", Some((1, "v1"))),
+                digest("selection"),
+            )
             .expect("shadow");
         supervisor
-            .enter_canary(&id("memory.retrieval"), generation(2))
+            .enter_canary(&id("memory.retrieval"), generation(/*value*/ 2))
             .expect("canary");
 
         let file = std::fs::OpenOptions::new()
@@ -1016,8 +1021,8 @@ mod tests {
             domain_id: id("memory-ledger"),
             source_writer: id("memory.retrieval"),
             target_writer: id("memory.retrieval"),
-            old_generation: generation(1),
-            new_generation: generation(2),
+            old_generation: generation(/*value*/ 1),
+            new_generation: generation(/*value*/ 2),
             authority_epoch: 7,
             migration_plan_digest: digest("migration"),
             schema_digest: digest("schema"),
@@ -1046,12 +1051,12 @@ mod tests {
         let snapshot = supervisor
             .promote_after_writer_handoff(
                 &id("memory.retrieval"),
-                generation(2),
+                generation(/*value*/ 2),
                 digest("canary"),
                 journal.checkpoint(),
             )
             .expect("promote");
-        assert_eq!(snapshot.active[0].generation, generation(2));
+        assert_eq!(snapshot.active[0].generation, generation(/*value*/ 2));
     }
 }
 

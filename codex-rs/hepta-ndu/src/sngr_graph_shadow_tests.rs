@@ -36,7 +36,7 @@ fn test_graph() -> SngrGraphShadowV1 {
                     ],
                 },
             ),
-            ("guess".to_owned(), terminal(1.0)),
+            ("guess".to_owned(), terminal(/*utility*/ 1.0)),
             (
                 "chance".to_owned(),
                 SngrGraphNodeShadowV1::Chance {
@@ -46,8 +46,8 @@ fn test_graph() -> SngrGraphShadowV1 {
                     ],
                 },
             ),
-            ("good".to_owned(), terminal(5.0)),
-            ("bad".to_owned(), terminal(1.0)),
+            ("good".to_owned(), terminal(/*utility*/ 5.0)),
+            ("bad".to_owned(), terminal(/*utility*/ 1.0)),
         ]),
         legal_actions: BTreeSet::from(["guess".to_owned(), "inspect".to_owned()]),
     }
@@ -90,8 +90,8 @@ fn tie_breaks_by_name_even_when_edge_order_reverses() {
                     ],
                 },
             ),
-            ("a".to_owned(), terminal(2.0)),
-            ("b".to_owned(), terminal(2.0)),
+            ("a".to_owned(), terminal(/*utility*/ 2.0)),
+            ("b".to_owned(), terminal(/*utility*/ 2.0)),
         ]),
         legal_actions: BTreeSet::from(["a".to_owned(), "b".to_owned()]),
     };
@@ -130,7 +130,7 @@ fn exact_dag_sharing_memoizes_one_descendant() {
                     actions: vec![action("a", "shared", /*cost*/ 0.4)],
                 },
             ),
-            ("shared".to_owned(), terminal(3.0)),
+            ("shared".to_owned(), terminal(/*utility*/ 3.0)),
         ]),
         legal_actions: BTreeSet::from(["a".to_owned()]),
     };
@@ -219,7 +219,9 @@ fn reject_missing_root_broken_edges_and_node_limit() {
     );
     let mut graph = test_graph();
     for i in 0..257 {
-        graph.nodes.insert(format!("extra-{i}"), terminal(0.0));
+        graph
+            .nodes
+            .insert(format!("extra-{i}"), terminal(/*utility*/ 0.0));
     }
     assert_eq!(
         evaluate_sngr_graph_shadow(&graph),
@@ -245,7 +247,7 @@ fn value_graph_depth_is_explicitly_bounded() {
     for i in 0..67 {
         let next = i + 1;
         let node = if i == 66 {
-            terminal(1.0)
+            terminal(/*utility*/ 1.0)
         } else {
             SngrGraphNodeShadowV1::Chance {
                 outcomes: vec![chance(&format!("node-{next}"), /*probability*/ 1.0)],
@@ -268,7 +270,9 @@ fn value_graph_depth_is_explicitly_bounded() {
 fn cached_unreachable_branches_still_count_towards_the_depth_limit() {
     let mut graph = test_graph();
     let last = format!("detached-{MAX_SNG_GRAPH_DEPTH:03}");
-    graph.nodes.insert("detached-000".to_owned(), terminal(0.0));
+    graph
+        .nodes
+        .insert("detached-000".to_owned(), terminal(/*utility*/ 0.0));
     for depth in 1..=MAX_SNG_GRAPH_DEPTH {
         let successor = format!("detached-{:03}", depth - 1);
         graph.nodes.insert(

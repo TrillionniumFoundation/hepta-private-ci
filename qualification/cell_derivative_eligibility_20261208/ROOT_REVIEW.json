@@ -1,0 +1,100 @@
+{
+  "schema": "hepta.eligibility.root-independent-static-review.v1",
+  "source_files_verified": 15,
+  "artifact_files_verified": 69,
+  "raw_parameter_arrays_verified": 117,
+  "coordinates": 696,
+  "finite_difference_estimates": 2088,
+  "max_abs_exact_vs_original_bptt": 2.220446049250313e-16,
+  "max_abs_all_fd_vs_original_bptt": 3.9075125357612706e-09,
+  "rank_one_relative_residual": 0.7071067811865476,
+  "cases": [
+    {
+      "case": "diag_ssm_ordinary_17",
+      "parameters": 46,
+      "local_encoder_relative_l2": 5.354500369163724e-16,
+      "exact_pass": true,
+      "all_three_fd_grids_pass": true,
+      "compressed_pass": true
+    },
+    {
+      "case": "diag_ssm_ordinary_29",
+      "parameters": 46,
+      "local_encoder_relative_l2": 2.8532690350466703e-16,
+      "exact_pass": true,
+      "all_three_fd_grids_pass": true,
+      "compressed_pass": true
+    },
+    {
+      "case": "gru_ordinary_17",
+      "parameters": 88,
+      "local_encoder_relative_l2": 0.2904833990431409,
+      "exact_pass": true,
+      "all_three_fd_grids_pass": true
+    },
+    {
+      "case": "gru_ordinary_29",
+      "parameters": 88,
+      "local_encoder_relative_l2": 0.2795470006548425,
+      "exact_pass": true,
+      "all_three_fd_grids_pass": true
+    },
+    {
+      "case": "cfc_ordinary_17",
+      "parameters": 106,
+      "local_encoder_relative_l2": 0.13730889104738078,
+      "exact_pass": true,
+      "all_three_fd_grids_pass": true
+    },
+    {
+      "case": "cfc_ordinary_29",
+      "parameters": 106,
+      "local_encoder_relative_l2": 0.5413413077087714,
+      "exact_pass": true,
+      "all_three_fd_grids_pass": true
+    },
+    {
+      "case": "gru_diagonal_positive",
+      "parameters": 88,
+      "local_encoder_relative_l2": 7.416636604353018e-17,
+      "exact_pass": true,
+      "all_three_fd_grids_pass": true
+    },
+    {
+      "case": "gru_cross_two_step",
+      "parameters": 41,
+      "local_encoder_relative_l2": 0.31622776601683794,
+      "exact_pass": true,
+      "all_three_fd_grids_pass": true,
+      "bn0_true": -0.25,
+      "bn0_local": 0.0
+    },
+    {
+      "case": "gru_cross_one_step",
+      "parameters": 41,
+      "local_encoder_relative_l2": 0.0,
+      "exact_pass": true,
+      "all_three_fd_grids_pass": true
+    },
+    {
+      "case": "diag_scalar_class0",
+      "parameters": 23,
+      "local_encoder_relative_l2": 0.0,
+      "exact_pass": true,
+      "all_three_fd_grids_pass": true,
+      "compressed_pass": true
+    },
+    {
+      "case": "diag_scalar_class1",
+      "parameters": 23,
+      "local_encoder_relative_l2": 0.0,
+      "exact_pass": true,
+      "all_three_fd_grids_pass": true,
+      "compressed_pass": true
+    }
+  ],
+  "model_imports": 0,
+  "model_forward_calls": 0,
+  "optimizer_steps": 0,
+  "scope": "read archived bytes, hashes and arrays; independent numerical recomputation of declared metrics, not a new model campaign"
+}

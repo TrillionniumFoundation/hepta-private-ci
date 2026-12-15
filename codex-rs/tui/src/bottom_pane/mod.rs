@@ -1722,6 +1722,11 @@ impl BottomPane {
             || self.composer.is_in_paste_burst()
     }
 
+    #[cfg(test)]
+    pub(crate) fn buffer_composer_paste_burst_for_test(&mut self, text: &str) {
+        self.composer.buffer_paste_burst_for_test(text);
+    }
+
     pub(crate) fn on_history_lookup_response(&mut self, response: HistoryLookupResponse) {
         let updated = match response {
             HistoryLookupResponse::Entry {

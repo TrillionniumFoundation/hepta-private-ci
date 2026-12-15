@@ -70,7 +70,8 @@ pub(crate) fn receipt_digest(
     learning_iteration_receipt_signing_bytes_v1(receipt).map(|bytes| Digest32::of_bytes(&bytes))
 }
 
-/// Complete canonical payload for the existing learning-evidence signer.
+/// Complete canonical payload for a host-supplied learning-evidence signer.
+/// These bytes do not verify a signature or establish signer authority.
 pub fn learning_iteration_receipt_signing_bytes_v1(
     receipt: &LearningIterationReceiptV1,
 ) -> Result<Vec<u8>, LearningIterationError> {

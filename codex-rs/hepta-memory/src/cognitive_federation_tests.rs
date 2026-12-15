@@ -24,8 +24,8 @@ use crate::cognitive_test_support::workspace;
 #[tokio::test]
 async fn explicit_grant_is_owner_written_consumer_read_only_and_scope_exact() {
     let temp = TempDir::new().expect("temp dir");
-    let owner_id = agent_id(30);
-    let consumer_id = agent_id(31);
+    let owner_id = agent_id(/*suffix*/ 30);
+    let consumer_id = agent_id(/*suffix*/ 31);
     let owner_layout = layout(&temp, &owner_id);
     let owner = CognitiveStore::open(&owner_layout)
         .await
@@ -117,7 +117,7 @@ async fn explicit_grant_is_owner_written_consumer_read_only_and_scope_exact() {
         .await
         .expect("grant");
     let listed = owner
-        .list_federation_capabilities(16)
+        .list_federation_capabilities(/*limit*/ 16)
         .await
         .expect("list grants");
     assert_eq!(listed.len(), 1);
@@ -135,13 +135,17 @@ async fn explicit_grant_is_owner_written_consumer_read_only_and_scope_exact() {
     assert_eq!(capability.generation(), 1);
     assert_eq!(capability.revision(), 1);
 
-    let readers = FederatedMemoryReader::discover(&owner_layout, &consumer_id, 150)
-        .await
-        .expect("discover");
+    let readers =
+        FederatedMemoryReader::discover(&owner_layout, &consumer_id, /*now_unix_seconds*/ 150)
+            .await
+            .expect("discover");
     assert_eq!(readers.len(), 1);
     let access = FederationConsumerAccess::new(consumer_id.clone(), consumer_workspace);
     let (batch, observed_frontier, owner_exhausted) = readers[0]
-        .retrieve_with_frontier(&access, &RetrievalRequest::new("orbital", 150))
+        .retrieve_with_frontier(
+            &access,
+            &RetrievalRequest::new("orbital", /*now_unix_seconds*/ 150),
+        )
         .await
         .expect("federated retrieval");
     assert_eq!(observed_frontier, 1);
@@ -160,7 +164,7 @@ async fn explicit_grant_is_owner_written_consumer_read_only_and_scope_exact() {
         readers[0]
             .retrieve(
                 &FederationConsumerAccess::new(consumer_id, workspace("wrong-workspace")),
-                &RetrievalRequest::new("orbital", 150),
+                &RetrievalRequest::new("orbital", /*now_unix_seconds*/ 150),
             )
             .await,
         Err(CognitiveStoreError::AccessDenied(_))
@@ -170,8 +174,8 @@ async fn explicit_grant_is_owner_written_consumer_read_only_and_scope_exact() {
 #[tokio::test]
 async fn revoke_is_observed_by_the_next_physical_send_revalidation() {
     let temp = TempDir::new().expect("temp dir");
-    let owner_id = agent_id(40);
-    let consumer_id = agent_id(41);
+    let owner_id = agent_id(/*suffix*/ 40);
+    let consumer_id = agent_id(/*suffix*/ 41);
     let owner_layout = layout(&temp, &owner_id);
     let owner = CognitiveStore::open(&owner_layout)
         .await
@@ -218,14 +222,18 @@ async fn revoke_is_observed_by_the_next_physical_send_revalidation() {
         )
         .await
         .expect("grant");
-    let reader = FederatedMemoryReader::discover(&owner_layout, &consumer_id, 150)
-        .await
-        .expect("discover")
-        .pop()
-        .expect("reader");
+    let reader =
+        FederatedMemoryReader::discover(&owner_layout, &consumer_id, /*now_unix_seconds*/ 150)
+            .await
+            .expect("discover")
+            .pop()
+            .expect("reader");
     let access = FederationConsumerAccess::new(consumer_id, consumer_workspace);
     let prepared = reader
-        .retrieve(&access, &RetrievalRequest::new("physical send", 150))
+        .retrieve(
+            &access,
+            &RetrievalRequest::new("physical send", /*now_unix_seconds*/ 150),
+        )
         .await
         .expect("prepare")
         .candidates
@@ -233,12 +241,18 @@ async fn revoke_is_observed_by_the_next_physical_send_revalidation() {
         .expect("candidate")
         .revalidation;
     assert!(matches!(
-        reader.revalidate(&access, &prepared, 150).await,
+        reader
+            .revalidate(&access, &prepared, /*now_unix_seconds*/ 150)
+            .await,
         Ok(FederatedRevalidationStatus::Current(_))
     ));
 
     let revocation = owner
-        .revoke_federated_recall(&owner_access, &capability, 151)
+        .revoke_federated_recall(
+            &owner_access,
+            &capability,
+            /*revoked_at_unix_seconds*/ 151,
+        )
         .await
         .expect("revoke");
     assert_eq!(revocation.generation, 1);
@@ -254,7 +268,7 @@ async fn revoke_is_observed_by_the_next_physical_send_revalidation() {
     );
     assert_eq!(
         reader
-            .revalidate(&access, &prepared, 152)
+            .revalidate(&access, &prepared, /*now_unix_seconds*/ 152)
             .await
             .expect("physical-send revalidation"),
         FederatedRevalidationStatus::Stale(FederationRevalidationDrift::Revoked)
@@ -264,8 +278,8 @@ async fn revoke_is_observed_by_the_next_physical_send_revalidation() {
 #[tokio::test]
 async fn expired_and_corrupt_capabilities_fail_closed_without_cross_agent_fallback() {
     let temp = TempDir::new().expect("temp dir");
-    let owner_id = agent_id(50);
-    let consumer_id = agent_id(51);
+    let owner_id = agent_id(/*suffix*/ 50);
+    let consumer_id = agent_id(/*suffix*/ 51);
     let owner_layout = layout(&temp, &owner_id);
     let owner = CognitiveStore::open(&owner_layout)
         .await
@@ -312,15 +326,19 @@ async fn expired_and_corrupt_capabilities_fail_closed_without_cross_agent_fallba
         )
         .await
         .expect("grant");
-    let reader = FederatedMemoryReader::discover(&owner_layout, &consumer_id, 150)
-        .await
-        .expect("discover")
-        .pop()
-        .expect("reader");
+    let reader =
+        FederatedMemoryReader::discover(&owner_layout, &consumer_id, /*now_unix_seconds*/ 150)
+            .await
+            .expect("discover")
+            .pop()
+            .expect("reader");
     let access = FederationConsumerAccess::new(consumer_id, consumer_workspace);
     assert!(matches!(
         reader
-            .retrieve(&access, &RetrievalRequest::new("Expiring", 200))
+            .retrieve(
+                &access,
+                &RetrievalRequest::new("Expiring", /*now_unix_seconds*/ 200)
+            )
             .await,
         Err(CognitiveStoreError::AccessDenied(_))
     ));
@@ -338,7 +356,10 @@ async fn expired_and_corrupt_capabilities_fail_closed_without_cross_agent_fallba
     .expect("corrupt event");
     assert!(matches!(
         reader
-            .retrieve(&access, &RetrievalRequest::new("Expiring", 150))
+            .retrieve(
+                &access,
+                &RetrievalRequest::new("Expiring", /*now_unix_seconds*/ 150)
+            )
             .await,
         Err(CognitiveStoreError::Corrupt(_))
     ));
@@ -408,12 +429,19 @@ async fn five_agents_keep_private_stores_and_only_explicit_consumers_federate() 
     }
 
     for consumer_index in 1..5 {
-        let set =
-            FederatedRecallSet::discover(ids[consumer_index].clone(), layouts.clone(), 150).await;
+        let set = FederatedRecallSet::discover(
+            ids[consumer_index].clone(),
+            layouts.clone(),
+            /*now_unix_seconds*/ 150,
+        )
+        .await;
         let access =
             FederationConsumerAccess::new(ids[consumer_index].clone(), shared_workspace.clone());
         let batch = set
-            .retrieve(&access, &RetrievalRequest::new("constellation", 150))
+            .retrieve(
+                &access,
+                &RetrievalRequest::new("constellation", /*now_unix_seconds*/ 150),
+            )
             .await
             .expect("set retrieval");
         if [1usize, 3usize].contains(&consumer_index) {
@@ -432,8 +460,8 @@ async fn five_agents_keep_private_stores_and_only_explicit_consumers_federate() 
 #[tokio::test]
 async fn exact_scope_is_applied_before_channel_ranking_and_top_k() {
     let temp = TempDir::new().expect("temp dir");
-    let owner_id = agent_id(60);
-    let consumer_id = agent_id(61);
+    let owner_id = agent_id(/*suffix*/ 60);
+    let consumer_id = agent_id(/*suffix*/ 61);
     let owner_layout = layout(&temp, &owner_id);
     let owner = CognitiveStore::open(&owner_layout)
         .await
@@ -516,13 +544,17 @@ async fn exact_scope_is_applied_before_channel_ranking_and_top_k() {
         .await
         .expect("grant");
 
-    let readers = FederatedMemoryReader::discover(&owner_layout, &consumer_id, 150)
-        .await
-        .expect("discover");
+    let readers =
+        FederatedMemoryReader::discover(&owner_layout, &consumer_id, /*now_unix_seconds*/ 150)
+            .await
+            .expect("discover");
     assert_eq!(readers.len(), 1);
     let access = FederationConsumerAccess::new(consumer_id, consumer_workspace);
     let (batch, _frontier, owner_exhausted) = readers[0]
-        .retrieve_with_frontier(&access, &RetrievalRequest::new("Beacon", 150))
+        .retrieve_with_frontier(
+            &access,
+            &RetrievalRequest::new("Beacon", /*now_unix_seconds*/ 150),
+        )
         .await
         .expect("exact-scope retrieval");
 

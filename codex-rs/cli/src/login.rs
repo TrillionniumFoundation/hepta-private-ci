@@ -463,8 +463,8 @@ pub async fn run_login_status(cli_config_overrides: CliConfigOverrides) -> ! {
     {
         Ok(Some(auth)) => match auth.auth_mode() {
             AuthMode::ApiKey => match auth.get_token() {
-                Ok(api_key) => {
-                    eprintln!("Logged in using an API key - {}", safe_format_key(&api_key));
+                Ok(_) => {
+                    eprintln!("Logged in using an API key");
                     std::process::exit(0);
                 }
                 Err(e) => {
@@ -576,6 +576,7 @@ async fn load_config_or_exit(cli_config_overrides: CliConfigOverrides) -> Config
     }
 }
 
+#[cfg(test)]
 fn safe_format_key(key: &str) -> String {
     if key.len() <= 13 || !key.bytes().all(|byte| byte.is_ascii_graphic()) {
         return "***".to_string();

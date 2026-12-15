@@ -1,0 +1,19 @@
+{
+  "actual_TRAIN_rows_read": 0,
+  "model_calls": 0,
+  "observed_adam_steps": 500,
+  "observed_adam_stop": "PREDECLARED_NUMERIC_TRAINING_THRESHOLD",
+  "observed_last_diagnostic": {
+    "iteration": 500,
+    "l1": 1.0000028404960055,
+    "linf": 1.0000028404960055,
+    "max_internal_violation": -2.840496005518389e-06,
+    "objective": 0.0,
+    "training_cpu_seconds": 0.013393113000000012,
+    "training_wall_seconds": 0.01339615200413391
+  },
+  "phase": "synthetic optimizer smoke assertion",
+  "reason": "Control incorrectly required both algorithms to satisfy the threshold at exactly 250 steps; Adam has a different convergence rate. Do not alter any algorithm or real-data budget. Check the predeclared threshold and bounded stop instead.",
+  "source_sha256": "c8c2c903406a884f23947a6c594f6bd3dd6fe9748556fc31578bb6040817e473",
+  "status": "FAIL"
+}

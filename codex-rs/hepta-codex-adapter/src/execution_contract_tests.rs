@@ -21,7 +21,7 @@ fn digest(value: &str) -> Digest32 {
 
 fn intent() -> RuntimeToolIntentV1 {
     let organ = id("organ:build");
-    let generation = generation(3);
+    let generation = generation(/*value*/ 3);
     RuntimeToolIntentV1 {
         cell: CellExecutionIntentV1 {
             operation_id: id("operation:1"),
@@ -53,8 +53,8 @@ fn intent_digest_is_deterministic_and_generation_bound() {
     assert_eq!(first.cell.intent_digest(), second.cell.intent_digest());
 
     let mut successor = second;
-    successor.cell.generation = generation(4);
-    successor.cell.final_payload.generation = generation(4);
+    successor.cell.generation = generation(/*value*/ 4);
+    successor.cell.final_payload.generation = generation(/*value*/ 4);
     assert_ne!(first.cell.intent_digest(), successor.cell.intent_digest());
 }
 
@@ -73,7 +73,7 @@ fn codex_cell_intent_enters_existing_adapter_spine() {
         codex_home_digest: digest("codex-home"),
         connection_id: 1,
     });
-    let receipt = adapt_codex_cell_intent(1, value.cell).expect("cell admission");
+    let receipt = adapt_codex_cell_intent(/*now_ms*/ 1, value.cell).expect("cell admission");
     assert_eq!(receipt.status, AdapterStatus::Indeterminate);
 }
 
@@ -142,7 +142,7 @@ fn runtime_receipt_rechecks_tool_outcome_digest() {
         stderr_digest: None,
         retryable: false,
     };
-    let receipt = RuntimeReceiptV1 {
+    let mut receipt = RuntimeReceiptV1 {
         execution: ExecutionReceiptV1 {
             operation_id: value.cell.operation_id.clone(),
             intent_digest: value.cell.intent_digest(),
@@ -156,14 +156,68 @@ fn runtime_receipt_rechecks_tool_outcome_digest() {
         tool_outcome: outcome,
     };
     assert_eq!(receipt.validate_against(&value), Ok(()));
+    receipt.tool_outcome.exit_code = None;
+    receipt.execution.outcome_digest = Some(receipt.tool_outcome.outcome_digest());
+    assert_eq!(receipt.validate_against(&value), Ok(()));
+
+    receipt.tool_outcome.exit_code = Some(1);
+    receipt.execution.outcome_digest = Some(receipt.tool_outcome.outcome_digest());
+    assert_eq!(
+        receipt.validate_against(&value),
+        Err(ExecutionContractError::StatusOutcomeMismatch)
+    );
+}
+
+#[test]
+fn runtime_receipt_accepts_pre_admission_retry_and_same_operation_reconciliation() {
+    let value = intent();
+    for (status, recovery, outcome) in [
+        (
+            ExecutionStatusV1::Rejected,
+            RecoveryDispositionV1::RetryBeforeAdmission,
+            ToolOutcomeV1 {
+                terminal_observed: false,
+                exit_code: None,
+                stdout_digest: None,
+                stderr_digest: None,
+                retryable: true,
+            },
+        ),
+        (
+            ExecutionStatusV1::Indeterminate,
+            RecoveryDispositionV1::ReconcileSameOperation,
+            ToolOutcomeV1 {
+                terminal_observed: false,
+                exit_code: None,
+                stdout_digest: Some(digest("partial output")),
+                stderr_digest: None,
+                retryable: false,
+            },
+        ),
+    ] {
+        let receipt = RuntimeReceiptV1 {
+            execution: ExecutionReceiptV1 {
+                operation_id: value.cell.operation_id.clone(),
+                intent_digest: value.cell.intent_digest(),
+                generation: value.cell.generation,
+                final_payload_digest: value.cell.final_payload.clone(),
+                outcome_digest: Some(outcome.outcome_digest()),
+                status,
+                recovery,
+                authority: AuthorityPosture::DENY_ALL,
+            },
+            tool_outcome: outcome,
+        };
+        assert_eq!(receipt.validate_against(&value), Ok(()));
+    }
 }
 
 #[test]
 fn fence_requires_old_writer_and_route_cutover() {
     let base = GenerationFenceWitnessV1 {
         scope_id: id("organ:build"),
-        generation: generation(3),
-        predecessor_generation: Some(generation(2)),
+        generation: generation(/*value*/ 3),
+        predecessor_generation: Some(generation(/*value*/ 2)),
         old_writer_id: id("writer:old"),
         new_writer_id: id("writer:new"),
         fence_digest: digest("fence"),

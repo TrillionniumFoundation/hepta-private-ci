@@ -52,6 +52,9 @@ const MAX_RUN_START_RECORDS: usize = 4_096;
 const RUN_START_DIRECTORY: &str = "objective-run-start-v1";
 const RUN_START_FILE: &str = "journal.bin";
 
+#[path = "objective_history.rs"]
+mod history;
+
 #[path = "objective_input.rs"]
 mod input;
 pub use input::AgentdObjectiveInputOwnerV1;
@@ -78,11 +81,33 @@ struct ObjectiveHostState {
 }
 
 impl ObjectiveRuntimeHost {
+    pub(crate) fn with_run_start<T>(
+        &self,
+        run_id: &StableId,
+        read: impl FnOnce(&RunStartRecordV1, Digest32) -> Result<T, AgentdError>,
+    ) -> Result<T, AgentdError> {
+        let state = self.state.lock().map_err(|_| {
+            AgentdError::Protocol("objective runtime mutex is poisoned".to_string())
+        })?;
+        let record = state
+            .journal
+            .get(run_id)
+            .map_err(store_error)?
+            .ok_or_else(|| invalid("no compiled durable objective for this run"))?;
+        if record.admission.profile_digest != self.profile_digest {
+            return Err(invalid(
+                "durable objective profile does not match the attached owner",
+            ));
+        }
+        read(record, state.journal.head_digest())
+    }
+
     pub(crate) fn open(
         identity: &AgentdIdentity,
         profile_file: &Path,
     ) -> Result<Self, AgentdError> {
-        let bytes = read_private_owner_file(profile_file, identity, 262_144)?;
+        let bytes =
+            read_private_owner_file(profile_file, identity, /*maximum_bytes*/ 262_144)?;
         let profile = decode_admission_profile_json_v1(&bytes)
             .map_err(|error| invalid(&format!("objective profile: {error}")))?;
         if profile.allowed_trusted_source_identities.is_empty() {
@@ -399,6 +424,36 @@ fn permits_frozen_credit_preview(disposition: &str) -> bool {
     matches!(disposition, "compiled" | "canonical_ready")
 }
 
+// Historical matching uses the complete current typed body, including optional
+// fields. It grants no current admission; the submit gate below stays unchanged.
+fn objective_body_payload(body: &AuthBusObjectiveBody) -> Result<Vec<u8>, AgentdError> {
+    if body.spawn_generation == 0
+        || body.objective_revision == 0
+        || body.authority_epoch == 0
+        || body.source_envelope_json.is_empty()
+        || body.source_envelope_json.len() > PRODUCT_SOURCE_JSON_BYTES
+    {
+        return Err(invalid(
+            "objective generation, revision, authority or source bound is invalid",
+        ));
+    }
+    StableId::new(&body.run_id).map_err(|error| invalid(&format!("objective run id: {error}")))?;
+    for (digest, field) in [
+        (&body.runtime_body_digest, "runtime body"),
+        (&body.preference_state_digest, "preference state"),
+        (&body.model_tuple_digest, "model tuple"),
+        (&body.prompt_registry_digest, "prompt registry"),
+        (&body.artifact_set_digest, "artifact set"),
+    ] {
+        parse_digest(digest, field)?;
+    }
+    let bytes = serde_json::to_vec(body)?;
+    if bytes.len() > PRODUCT_BODY_JSON_BYTES {
+        return Err(invalid("encoded objective body exceeds 48 KiB"));
+    }
+    Ok(bytes)
+}
+
 fn objective_payload(
     identity: &AgentdIdentity,
     body: &AuthBusObjectiveBody,
@@ -649,4 +704,4 @@ pub(crate) use tests::record as test_run_start_record;
 
 #[cfg(test)]
 #[path = "objective_runtime_tests.rs"]
-mod tests;
+pub(crate) mod tests;

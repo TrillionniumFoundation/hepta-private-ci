@@ -47,7 +47,7 @@ fn join_error_terminal_preserves_stable_indeterminate_reason() {
             ToolCallOutcome::Indeterminate {
                 reason_code: "handler_task_join_error",
             },
-            true,
+            /*authorization_exists*/ true,
         ),
         HandlerOutcome::Indeterminate {
             reason_code: "handler_task_join_error".to_string(),

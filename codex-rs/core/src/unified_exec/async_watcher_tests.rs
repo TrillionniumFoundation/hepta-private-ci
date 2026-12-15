@@ -22,6 +22,7 @@ use codex_protocol::protocol::ExecOutputStream;
 use codex_sandboxing::SandboxType;
 
 use pretty_assertions::assert_eq;
+use tokio::sync::broadcast;
 use tokio::time::Duration;
 use tokio::time::Instant;
 
@@ -35,11 +36,12 @@ struct StreamingOutputHarness {
 }
 
 async fn streaming_output_harness() -> anyhow::Result<StreamingOutputHarness> {
-    streaming_output_harness_with_subscription(/*subscribe*/ true).await
+    streaming_output_harness_with_subscription(/*subscribe*/ true, /*stderr_rx*/ None).await
 }
 
 async fn streaming_output_harness_with_subscription(
     subscribe: bool,
+    stderr_rx: Option<broadcast::Receiver<Vec<u8>>>,
 ) -> anyhow::Result<StreamingOutputHarness> {
     let (writer_tx, _writer_rx) = tokio::sync::mpsc::channel::<Vec<u8>>(1);
     let (stdout_tx, stdout_rx) = tokio::sync::broadcast::channel::<Vec<u8>>(8);
@@ -47,7 +49,7 @@ async fn streaming_output_harness_with_subscription(
     let spawned = codex_utils_pty::spawn_from_driver(codex_utils_pty::ProcessDriver {
         writer_tx,
         stdout_rx,
-        stderr_rx: None,
+        stderr_rx,
         exit_rx,
         terminator: None,
         writer_handle: None,
@@ -84,6 +86,7 @@ async fn streaming_output_harness_with_subscription(
 #[tokio::test]
 async fn terminal_capture_survives_late_subscription_and_polling() -> anyhow::Result<()> {
     for chunk_count in [1, 80] {
+        let (stderr_tx, stderr_rx) = broadcast::channel(/*capacity*/ 8);
         let StreamingOutputHarness {
             process,
             stdout_tx,
@@ -91,7 +94,9 @@ async fn terminal_capture_survives_late_subscription_and_polling() -> anyhow::Re
             transcript,
             context,
             rx_event,
-        } = streaming_output_harness_with_subscription(/*subscribe*/ false).await?;
+        } = streaming_output_harness_with_subscription(/*subscribe*/ false, Some(stderr_rx))
+            .await?;
+        let mut lagging_live_output = process.output_receiver();
         let mut all_bytes = Vec::new();
         for index in 0..chunk_count {
             let mut chunk = vec![b'a' + (index % 26) as u8; 16 * 1024];
@@ -132,6 +137,12 @@ async fn terminal_capture_survives_late_subscription_and_polling() -> anyhow::Re
                 all_bytes.len().min(UNIFIED_EXEC_OUTPUT_MAX_BYTES)
             );
         }
+        if chunk_count > 1 {
+            assert!(matches!(
+                lagging_live_output.try_recv(),
+                Err(broadcast::error::TryRecvError::Lagged(_))
+            ));
+        }
         // Reading a tool response must not consume the independent terminal transcript.
         let _ = std::mem::take(&mut *process.output_handles().output_buffer.lock().await);
         start_streaming_output(&process, &context);
@@ -154,7 +165,15 @@ async fn terminal_capture_survives_late_subscription_and_polling() -> anyhow::Re
         exit_tx
             .send(0)
             .map_err(|code| anyhow::anyhow!("exit receiver closed before status {code}"))?;
+        tokio::time::timeout(
+            Duration::from_secs(/*secs*/ 5),
+            process.cancellation_token().cancelled(),
+        )
+        .await?;
+        let trailing_stderr = b"LATE-STDERR\n";
+        stderr_tx.send(trailing_stderr.to_vec())?;
         drop(stdout_tx);
+        drop(stderr_tx);
         let item = tokio::time::timeout(Duration::from_secs(5), async {
             loop {
                 if let EventMsg::ItemCompleted(completed) = rx_event.recv().await?.msg
@@ -170,6 +189,10 @@ async fn terminal_capture_survives_late_subscription_and_polling() -> anyhow::Re
         let actual = item
             .aggregated_output
             .ok_or_else(|| anyhow::anyhow!("terminal output is missing"))?;
+        all_bytes.extend_from_slice(trailing_stderr);
+        let omitted = all_bytes
+            .len()
+            .saturating_sub(UNIFIED_EXEC_OUTPUT_MAX_BYTES);
         let expected = if omitted == 0 {
             all_bytes
         } else {

@@ -42,7 +42,7 @@ pub fn export(
         ));
     }
     fs::write(dir.join("queries.tsv"), queries).map_err(|e| e.to_string())?;
-    infer(dir, expected, None)
+    infer(dir, expected, /*revocations*/ None)
 }
 
 pub fn infer(dir: &Path, output: &Path, revocations: Option<&Path>) -> Result<(), String> {

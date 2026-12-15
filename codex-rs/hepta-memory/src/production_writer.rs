@@ -58,6 +58,51 @@ use crate::local_lease_outbox::legacy_dispatch_operation_digest;
 use crate::operation_claims;
 use crate::operation_claims::DurableDispatchClaim;
 
+#[path = "production_reauthorization.rs"]
+mod reauthorization;
+pub(crate) use reauthorization::PreBoundaryRejected;
+
+#[path = "production_hos2_owner.rs"]
+mod hos2_owner;
+pub use hos2_owner::Hos2RetirementObservation;
+pub use hos2_owner::Hos2RetirementPermit;
+pub use hos2_owner::ProductionRetainedHos2Terminal;
+
+#[path = "production_notes_owner.rs"]
+mod notes_owner;
+pub use notes_owner::NotesRetirementPermit;
+
+#[path = "production_hos2_execution.rs"]
+mod hos2_execution;
+use hos2_execution::Hos2OwnerGate;
+use hos2_execution::Hos2OwnerUse;
+
+#[cfg(all(test, unix))]
+#[path = "production_hos2_tests.rs"]
+mod hos2_tests;
+
+#[path = "memory_cell_invocation.rs"]
+mod memory_cell_invocation;
+#[path = "memory_cell_source.rs"]
+mod memory_cell_source;
+#[path = "memory_cell_types.rs"]
+mod memory_cell_types;
+pub use memory_cell_invocation::MemoryCellAdmissionV1;
+pub use memory_cell_invocation::MemoryCellUseReceiptV1;
+pub use memory_cell_types::MemoryCellDocumentV1;
+pub use memory_cell_types::MemoryCellKeyV1;
+pub use memory_cell_types::MemoryCellQueryV1;
+pub use memory_cell_types::MemoryCellRoleV1;
+pub use memory_cell_types::MemoryCellSourceBindingV1;
+pub use memory_cell_types::MemoryCellSourceClaimV1;
+pub use memory_cell_types::MemoryCellSourceError;
+#[cfg(test)]
+#[path = "memory_cell_test_support.rs"]
+mod memory_cell_test_support;
+#[cfg(test)]
+#[path = "memory_cell_tests.rs"]
+mod memory_cell_tests;
+
 #[path = "production_cognitive_readback.rs"]
 mod cognitive_readback;
 pub use cognitive_readback::ProductionCognitiveCommitAcknowledgementV1;
@@ -112,6 +157,8 @@ pub enum ProductionWriterError {
     WriterBusy,
     #[error("final-use authority rejected dispatch: {0}")]
     FinalUse(#[from] FinalUseError),
+    #[error("consumer rejected dispatch before effect entry: {0}")]
+    ConsumerEntryRejected(String),
     #[error("production semantic mutation requires a retained live authority verifier")]
     LiveVerifierRequired,
 }
@@ -454,6 +501,7 @@ pub struct ProductionDurableWriter {
 struct DurableWriterLock {
     _file: File,
     _path: PathBuf,
+    hos2_uses: Hos2OwnerGate,
 }
 
 impl DurableWriterLock {
@@ -505,6 +553,7 @@ impl DurableWriterLock {
             Ok(()) => Ok(Arc::new(Self {
                 _file: file,
                 _path: path,
+                hos2_uses: Hos2OwnerGate::default(),
             })),
             Err(std::fs::TryLockError::WouldBlock) => Err(ProductionWriterError::WriterBusy),
             Err(std::fs::TryLockError::Error(error)) => Err(ProductionWriterError::Durability(
@@ -967,6 +1016,34 @@ impl ProductionDurableWriter {
                 "reconcile batch limit must be 1..=256".to_string(),
             ));
         }
+        if target.destination_id() != crate::HOS2_DESTINATION_V1 {
+            return self
+                .reconcile_target_batch_with_owner(target, limit, cursor, /*hos2_owner*/ None)
+                .await;
+        }
+        // Every current caller enters through this cursor wrapper. Keep the
+        // cross-process writer fence and serialize HOS2 observation against
+        // live dispatch by this owner's clones.
+        let Some(mut owner) = self._writer_lock.hos2_uses.observe()? else {
+            return Ok(0);
+        };
+        let result = self
+            .reconcile_target_batch_with_owner(target, limit, cursor, Some(&mut owner))
+            .await;
+        owner.complete();
+        result
+    }
+
+    async fn reconcile_target_batch_with_owner<T>(
+        &self,
+        target: &T,
+        limit: usize,
+        cursor: &reconciliation_cursor::ReconciliationCursor,
+        mut hos2_owner: Option<&mut Hos2OwnerUse<'_>>,
+    ) -> Result<usize, ProductionWriterError>
+    where
+        T: FinalUseProductionOutboxTarget + ?Sized,
+    {
         let mut observed = std::collections::BTreeSet::new();
         let mut reconciled = 0;
         for _ in 0..limit {
@@ -981,29 +1058,86 @@ impl ProductionDurableWriter {
             let request = self
                 .reconciliation_request(&operation_id, target.destination_id())
                 .await?;
+            if request.topic == crate::HOS2_INSTALL_TOPIC_V1
+                && operation_claims::has_rejection_proof(
+                    &self.store,
+                    &self.reauthorization_binding(&request),
+                )
+                .await?
+            {
+                continue;
+            }
             match target.observe_terminal(&request).await {
+                ProductionTerminalObservation::Hos2ProtocolConflict { evidence } => {
+                    if let Some(owner) = hos2_owner.as_deref_mut() {
+                        owner.contradiction_observed();
+                    }
+                    self.settle_hos2_protocol_conflict(request, &evidence)
+                        .await?;
+                    if let Some(owner) = hos2_owner.as_deref_mut() {
+                        owner.contradiction_recorded();
+                    }
+                    reconciled += 1;
+                }
                 ProductionTerminalObservation::Applied { receipt } => {
-                    self.reconcile_terminal_observation(
-                        &request,
-                        TerminalObservation::Committed { receipt: &receipt },
-                    )
-                    .await?;
+                    if request.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+                        self.settle_hos2_terminal(
+                            &request,
+                            &receipt,
+                            LocalReconcileOutcome::Committed,
+                        )
+                        .await?;
+                    } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                        self.settle_notes_terminal(
+                            &request,
+                            &receipt,
+                            LocalReconcileOutcome::Committed,
+                        )
+                        .await?;
+                    } else {
+                        self.reconcile_terminal_observation(
+                            &request,
+                            TerminalObservation::Committed { receipt: &receipt },
+                        )
+                        .await?;
+                    }
                     reconciled += 1;
                 }
                 ProductionTerminalObservation::NotApplied { reason } => {
-                    self.reconcile_terminal_observation(
-                        &request,
-                        TerminalObservation::NotApplied { reason: &reason },
-                    )
-                    .await?;
+                    if request.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+                        self.settle_hos2_terminal(
+                            &request,
+                            &reason,
+                            LocalReconcileOutcome::Rejected,
+                        )
+                        .await?;
+                    } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                        self.settle_notes_terminal(
+                            &request,
+                            &reason,
+                            LocalReconcileOutcome::Rejected,
+                        )
+                        .await?;
+                    } else {
+                        self.reconcile_terminal_observation(
+                            &request,
+                            TerminalObservation::NotApplied { reason: &reason },
+                        )
+                        .await?;
+                    }
                     reconciled += 1;
                 }
                 ProductionTerminalObservation::Quarantined { reason } => {
-                    self.reconcile_terminal_observation(
-                        &request,
-                        TerminalObservation::Quarantined { reason: &reason },
-                    )
-                    .await?;
+                    if request.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+                        self.reconcile(&operation_id, LocalReconcileOutcome::StillIndeterminate)
+                            .await?;
+                    } else {
+                        self.reconcile_terminal_observation(
+                            &request,
+                            TerminalObservation::Quarantined { reason: &reason },
+                        )
+                        .await?;
+                    }
                     reconciled += 1;
                 }
                 ProductionTerminalObservation::Indeterminate { .. } => {
@@ -1014,6 +1148,8 @@ impl ProductionDurableWriter {
                 ProductionTerminalObservation::Unavailable { .. } => {}
             }
         }
+        // A failed ACK retains the durable source terminal result for a later retry.
+        let _ = self.retry_notes_retirement(target).await;
         Ok(reconciled)
     }
 
@@ -1260,26 +1396,39 @@ impl ProductionDurableWriter {
         expected: &FinalUseBinding,
         receipt: ProductionQueuedReceipt,
     ) -> Result<ProductionDispatchReceipt, ProductionWriterError> {
+        if receipt.topic != crate::HOS2_INSTALL_TOPIC_V1 {
+            return self
+                .dispatch_final_use_target_with_owner(
+                    final_use, target, signed, expected, receipt, /*hos2_owner*/ None,
+                )
+                .await;
+        }
+        let mut owner = self._writer_lock.hos2_uses.dispatch().await?;
+        let result = self
+            .dispatch_final_use_target_with_owner(
+                final_use,
+                target,
+                signed,
+                expected,
+                receipt,
+                Some(&mut owner),
+            )
+            .await;
+        owner.complete();
+        result
+    }
+
+    async fn dispatch_final_use_target_with_owner<T: FinalUseProductionOutboxTarget + ?Sized>(
+        &self,
+        final_use: &FinalUseAuthority,
+        target: &T,
+        signed: &SignedFinalUseGrant,
+        expected: &FinalUseBinding,
+        receipt: ProductionQueuedReceipt,
+        mut hos2_owner: Option<&mut Hos2OwnerUse<'_>>,
+    ) -> Result<ProductionDispatchReceipt, ProductionWriterError> {
         self.verify_authority().await?;
         self.validate_queued_receipt(&receipt)?;
-        if receipt.inherited_from_generation.is_none() {
-            self.lease
-                .verify_queued_receipt_binding(
-                    &receipt.occurrence_key,
-                    &receipt.event_id,
-                    &receipt.outbox_id,
-                    &receipt.topic,
-                    &receipt.payload_json,
-                    &receipt.payload_sha256,
-                )
-                .await
-                .map_err(|error| match error {
-                    LocalLeaseOutboxError::StaleFence(_)
-                    | LocalLeaseOutboxError::IllegalTransition(_)
-                    | LocalLeaseOutboxError::CasConflict(_) => ProductionWriterError::StaleReceipt,
-                    other => ProductionWriterError::Local(other),
-                })?;
-        }
         let durable_operation = self
             .lease
             .verify_operation_dispatch_binding(&receipt.occurrence_key, target.destination_id())
@@ -1315,59 +1464,151 @@ impl ProductionDurableWriter {
             expected,
         )?;
 
-        // Acquire the retryable owner-local lease first. This claim may be
-        // renewed or taken over after expiry only while the operation has not
-        // crossed the one-shot Indeterminate/effect-entry fence.
-        let owner_claim = self
-            .claim_dispatch_lease(&receipt, PRODUCTION_DISPATCH_CLAIM_LEASE_MS)
-            .await?;
+        // A pre-boundary proof can authorize only the same original HOS2
+        // request under this exact owner fence. A new claim atomically consumes
+        // that proof; ordinary unknown operations still use the one-shot gate.
+        let reauthorized = if request.topic == crate::HOS2_INSTALL_TOPIC_V1
+            && receipt.inherited_from_generation.is_none()
+        {
+            operation_claims::claim_reauthorization(
+                &self.store,
+                &self.reauthorization_binding(&request),
+                &receipt,
+                signed.grant.nonce,
+                now_unix_ms()?,
+                PRODUCTION_DISPATCH_CLAIM_LEASE_MS,
+            )
+            .await?
+        } else {
+            None
+        };
+        let owner_claim = match reauthorized.as_ref() {
+            Some(reauthorized) => reauthorized.claim.clone(),
+            None => {
+                // Only an exact current internal proof can bypass Queued.
+                // The proof branch verifies this same immutable receipt
+                // before consuming it. Every ordinary, proof-less or raced
+                // unknown request still meets the original one-shot gate.
+                if receipt.inherited_from_generation.is_none() {
+                    self.lease
+                        .verify_queued_receipt_binding(
+                            &receipt.occurrence_key,
+                            &receipt.event_id,
+                            &receipt.outbox_id,
+                            &receipt.topic,
+                            &receipt.payload_json,
+                            &receipt.payload_sha256,
+                        )
+                        .await
+                        .map_err(|error| match error {
+                            LocalLeaseOutboxError::StaleFence(_)
+                            | LocalLeaseOutboxError::IllegalTransition(_)
+                            | LocalLeaseOutboxError::CasConflict(_) => {
+                                ProductionWriterError::StaleReceipt
+                            }
+                            other => ProductionWriterError::Local(other),
+                        })?;
+                }
+                self.claim_dispatch_lease(&receipt, PRODUCTION_DISPATCH_CLAIM_LEASE_MS)
+                    .await?
+            }
+        };
+        let is_reauthorization = reauthorized.is_some();
+        #[cfg(all(test, unix))]
+        if is_reauthorization {
+            hos2_tests::checkpoint("new-claimed")
+                .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        }
 
         // Now make the ambiguous external boundary durable. A crash from this
         // point onward reopens as Indeterminate and must reconcile; the
         // per-operation claim is no longer allowed to authorize a resend.
         let inherited_from_generation = receipt.inherited_from_generation;
-        let dispatch_claim_event_id = match inherited_from_generation {
-            Some(source_generation) => {
-                self.lease
-                    .claim_inherited_dispatch(
-                        &receipt.occurrence_key,
-                        &receipt.event_id,
-                        &receipt.outbox_id,
-                        source_generation,
-                        &receipt.topic,
-                        &receipt.payload_json,
-                        &receipt.payload_sha256,
-                        &self.authority.grant_digest,
-                        &request.operation_digest,
-                    )
-                    .await
+        let dispatch_claim_event_id = if let Some(reauthorized) = reauthorized {
+            reauthorized.dispatch_event_id
+        } else {
+            match inherited_from_generation {
+                Some(source_generation) => {
+                    self.lease
+                        .claim_inherited_dispatch(
+                            &receipt.occurrence_key,
+                            &receipt.event_id,
+                            &receipt.outbox_id,
+                            source_generation,
+                            &receipt.topic,
+                            &receipt.payload_json,
+                            &receipt.payload_sha256,
+                            &self.authority.grant_digest,
+                            &request.operation_digest,
+                        )
+                        .await
+                }
+                None => {
+                    self.lease
+                        .claim_dispatch(
+                            &receipt.occurrence_key,
+                            &self.authority.grant_digest,
+                            &request.operation_digest,
+                        )
+                        .await
+                }
             }
-            None => {
-                self.lease
-                    .claim_dispatch(
-                        &receipt.occurrence_key,
-                        &self.authority.grant_digest,
-                        &request.operation_digest,
-                    )
-                    .await
-            }
+            .map_err(|error| match error {
+                LocalLeaseOutboxError::StaleFence(_)
+                | LocalLeaseOutboxError::IllegalTransition(_)
+                | LocalLeaseOutboxError::CasConflict(_) => ProductionWriterError::StaleReceipt,
+                other => ProductionWriterError::Local(other),
+            })?
+            .event_id
+        };
+        let entered_claim = if is_reauthorization {
+            operation_claims::enter_reauthorization(
+                &self.store,
+                &self.reauthorization_binding(&request),
+                &owner_claim,
+                &dispatch_claim_event_id,
+                now_unix_ms()?,
+            )
+            .await?
+        } else {
+            operation_claims::mark_entered(&self.store, &owner_claim, now_unix_ms()?).await?
+        };
+
+        #[cfg(all(test, unix))]
+        if is_reauthorization {
+            hos2_tests::checkpoint("new-entered")
+                .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
         }
-        .map_err(|error| match error {
-            LocalLeaseOutboxError::StaleFence(_)
-            | LocalLeaseOutboxError::IllegalTransition(_)
-            | LocalLeaseOutboxError::CasConflict(_) => ProductionWriterError::StaleReceipt,
-            other => ProductionWriterError::Local(other),
-        })?
-        .event_id;
-        let entered_claim =
-            operation_claims::mark_entered(&self.store, &owner_claim, now_unix_ms()?).await?;
 
         // Then consume the single-use grant and revalidate it immediately at
         // target entry. If either check fails before the adapter is entered we
-        // know no external effect happened, so settle local state as Rejected.
+        // know no external effect happened. HOS2 retains an internal proof
+        // for fresh authorization of the same K/D; other destinations retain
+        // their existing terminal Rejected behavior.
         let token = match final_use.claim(signed, expected) {
             Ok(token) => token,
             Err(error) => {
+                if request.topic == crate::HOS2_INSTALL_TOPIC_V1
+                    && inherited_from_generation.is_none()
+                {
+                    let proof = PreBoundaryRejected::at_rejected_entry(
+                        self.reauthorization_binding(&request),
+                        entered_claim,
+                        dispatch_claim_event_id,
+                        operation_claims::RejectionStage::Claim,
+                        signed.grant.nonce,
+                    );
+                    // If this transaction fails, no proof exists: preserve the
+                    // original Indeterminate state and never infer non-entry.
+                    #[cfg(all(test, unix))]
+                    hos2_tests::checkpoint("before-proof")
+                        .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+                    operation_claims::record_rejection(&self.store, proof, now_unix_ms()?).await?;
+                    #[cfg(all(test, unix))]
+                    hos2_tests::checkpoint("after-proof")
+                        .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+                    return Err(ProductionWriterError::FinalUse(error));
+                }
                 if self
                     .settle_pre_dispatch_rejection(
                         &receipt.occurrence_key,
@@ -1387,11 +1628,76 @@ impl ProductionDurableWriter {
                 return Err(ProductionWriterError::FinalUse(error));
             }
         };
-        let future = match final_use
-            .with_verified_use(token, expected, || target.dispatch(request.clone()))
+        // Keep the existing effect fence alive while the selected target future runs.
+        // This covers targets whose durable write begins only when polled.
+        let outcome = match final_use
+            .with_verified_use_async(token, expected, || {
+                // Admission runs synchronously after active-guard acquisition.
+                // Keep that same guard through the actual selected future.
+                let entered = target.enter(request.clone());
+                async move {
+                    match entered {
+                        Ok(future) => Ok(future.await),
+                        Err(reason) => Err(reason),
+                    }
+                }
+            })
+            .await
         {
-            Ok(future) => future,
+            Ok(Ok(outcome)) => outcome,
+            Ok(Err(reason)) => {
+                if request.topic == crate::HOS2_INSTALL_TOPIC_V1
+                    && inherited_from_generation.is_none()
+                {
+                    // The consumer contract proves it did not enter its device.
+                    // Retain the same original K/D and current internal proof;
+                    // refusal is not a fabricated native terminal observation.
+                    let proof = PreBoundaryRejected::at_rejected_entry(
+                        self.reauthorization_binding(&request),
+                        entered_claim,
+                        dispatch_claim_event_id,
+                        operation_claims::RejectionStage::Entry,
+                        signed.grant.nonce,
+                    );
+                    operation_claims::record_rejection(&self.store, proof, now_unix_ms()?).await?;
+                } else {
+                    self.settle_pre_dispatch_rejection(
+                        &receipt.occurrence_key,
+                        inherited_from_generation.is_some(),
+                        reason.clone(),
+                    )
+                    .await?;
+                    let _ = operation_claims::mark_settled(
+                        &self.store,
+                        &entered_claim,
+                        now_unix_ms().unwrap_or(/*default*/ 1),
+                    )
+                    .await;
+                }
+                return Err(ProductionWriterError::ConsumerEntryRejected(reason));
+            }
             Err(error) => {
+                if request.topic == crate::HOS2_INSTALL_TOPIC_V1
+                    && inherited_from_generation.is_none()
+                {
+                    let proof = PreBoundaryRejected::at_rejected_entry(
+                        self.reauthorization_binding(&request),
+                        entered_claim,
+                        dispatch_claim_event_id,
+                        operation_claims::RejectionStage::Entry,
+                        signed.grant.nonce,
+                    );
+                    // If this transaction fails, no proof exists: preserve the
+                    // original Indeterminate state and never infer non-entry.
+                    #[cfg(all(test, unix))]
+                    hos2_tests::checkpoint("before-proof")
+                        .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+                    operation_claims::record_rejection(&self.store, proof, now_unix_ms()?).await?;
+                    #[cfg(all(test, unix))]
+                    hos2_tests::checkpoint("after-proof")
+                        .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+                    return Err(ProductionWriterError::FinalUse(error));
+                }
                 if self
                     .settle_pre_dispatch_rejection(
                         &receipt.occurrence_key,
@@ -1411,7 +1717,13 @@ impl ProductionDurableWriter {
                 return Err(ProductionWriterError::FinalUse(error));
             }
         };
-        let outcome = future.await;
+        let observed_contradiction = matches!(
+            &outcome,
+            ProductionTargetOutcome::Hos2ProtocolConflict { .. }
+        );
+        if observed_contradiction && let Some(owner) = hos2_owner.as_deref_mut() {
+            owner.contradiction_observed();
+        }
         let settled = if inherited_from_generation.is_some() {
             self.settle_inherited_dispatch_outcome(request, dispatch_claim_event_id, outcome)
                 .await
@@ -1424,6 +1736,12 @@ impl ProductionDurableWriter {
             )
             .await
         };
+        if observed_contradiction
+            && settled.is_ok()
+            && let Some(owner) = hos2_owner
+        {
+            owner.contradiction_recorded();
+        }
         if let Ok(dispatch_receipt) = settled.as_ref()
             && dispatch_receipt.target_disposition != ProductionTargetDisposition::Indeterminate
         {
@@ -1436,6 +1754,14 @@ impl ProductionDurableWriter {
                 now_unix_ms().unwrap_or(1),
             )
             .await;
+        }
+        if let Ok(receipt) = &settled
+            && receipt.request.topic == crate::NOTES_REPLACE_TOPIC_V1
+            && receipt.state == LocalOutcomeState::Committed
+        {
+            let _ = self
+                .retire_notes_receipt(target, &receipt.request.occurrence_key)
+                .await;
         }
         settled
     }
@@ -1461,13 +1787,23 @@ impl ProductionDurableWriter {
         outcome: ProductionTargetOutcome,
     ) -> Result<ProductionDispatchReceipt, ProductionWriterError> {
         match outcome {
+            ProductionTargetOutcome::Hos2ProtocolConflict { evidence } => {
+                self.settle_hos2_protocol_conflict(request, &evidence).await
+            }
             ProductionTargetOutcome::Committed { receipt } => {
-                let local = self
-                    .reconcile_terminal_observation(
+                let local = if request.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+                    self.settle_hos2_terminal(&request, &receipt, LocalReconcileOutcome::Committed)
+                        .await?
+                } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                    self.settle_notes_terminal(&request, &receipt, LocalReconcileOutcome::Committed)
+                        .await?
+                } else {
+                    self.reconcile_terminal_observation(
                         &request,
                         TerminalObservation::Committed { receipt: &receipt },
                     )
-                    .await?;
+                    .await?
+                };
                 Ok(ProductionDispatchReceipt {
                     request,
                     state: LocalOutcomeState::Committed,
@@ -1479,12 +1815,19 @@ impl ProductionDurableWriter {
                 })
             }
             ProductionTargetOutcome::NotApplied { reason } => {
-                let local = self
-                    .reconcile_terminal_observation(
+                let local = if request.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+                    self.settle_hos2_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
+                        .await?
+                } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                    self.settle_notes_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
+                        .await?
+                } else {
+                    self.reconcile_terminal_observation(
                         &request,
                         TerminalObservation::NotApplied { reason: &reason },
                     )
-                    .await?;
+                    .await?
+                };
                 Ok(ProductionDispatchReceipt {
                     request,
                     state: LocalOutcomeState::Rejected,
@@ -1532,10 +1875,29 @@ impl ProductionDurableWriter {
         outcome: ProductionTargetOutcome,
     ) -> Result<ProductionDispatchReceipt, ProductionWriterError> {
         match outcome {
+            ProductionTargetOutcome::Hos2ProtocolConflict { evidence } => {
+                self.settle_hos2_protocol_conflict(request, &evidence).await
+            }
             ProductionTargetOutcome::Committed {
                 receipt: target_receipt,
             } => {
-                let applied = self.apply(occurrence_key, target_receipt.clone()).await;
+                let applied = if request.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+                    self.settle_hos2_terminal(
+                        &request,
+                        &target_receipt,
+                        LocalReconcileOutcome::Committed,
+                    )
+                    .await
+                } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                    self.settle_notes_terminal(
+                        &request,
+                        &target_receipt,
+                        LocalReconcileOutcome::Committed,
+                    )
+                    .await
+                } else {
+                    self.apply(occurrence_key, target_receipt.clone()).await
+                };
                 match applied {
                     Ok(local) => Ok(ProductionDispatchReceipt {
                         request,
@@ -1552,7 +1914,15 @@ impl ProductionDurableWriter {
                 }
             }
             ProductionTargetOutcome::NotApplied { reason } => {
-                let local = self.reject(occurrence_key, &reason).await?;
+                let local = if request.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+                    self.settle_hos2_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
+                        .await?
+                } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                    self.settle_notes_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
+                        .await?
+                } else {
+                    self.reject(occurrence_key, &reason).await?
+                };
                 Ok(ProductionDispatchReceipt {
                     request,
                     state: LocalOutcomeState::Rejected,
@@ -1649,8 +2019,12 @@ impl ProductionCognitiveMutation for ProductionCognitiveMutationCapability {
     ) -> ProductionCognitiveMutationFuture<'a> {
         Box::pin(async move {
             self.writer.verify_current_authority().await?;
-            let prepared =
-                self.prepare_semantic_mutation("remember", source, None, &(draft, facts))?;
+            let prepared = self.prepare_semantic_mutation(
+                "remember",
+                source,
+                /*expected_predecessor_revision*/ None,
+                &(draft, facts),
+            )?;
             let mut transaction = self
                 .writer
                 .store()
@@ -2180,6 +2554,11 @@ pub struct ProductionDispatchRequest {
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum ProductionTargetOutcome {
+    /// The native adapter observed a contradiction for this exact K/D. This
+    /// disables only the local intent; the external effect remains unknown.
+    Hos2ProtocolConflict {
+        evidence: Box<crate::Hos2ProtocolConflict>,
+    },
     Committed {
         receipt: String,
     },
@@ -2212,11 +2591,24 @@ pub type ProductionDispatchFuture<'a> =
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum ProductionTerminalObservation {
-    Applied { receipt: String },
-    NotApplied { reason: String },
-    Quarantined { reason: String },
-    Indeterminate { reason: String },
-    Unavailable { reason: String },
+    Hos2ProtocolConflict {
+        evidence: Box<crate::Hos2ProtocolConflict>,
+    },
+    Applied {
+        receipt: String,
+    },
+    NotApplied {
+        reason: String,
+    },
+    Quarantined {
+        reason: String,
+    },
+    Indeterminate {
+        reason: String,
+    },
+    Unavailable {
+        reason: String,
+    },
 }
 
 pub type ProductionTerminalObservationFuture<'a> =
@@ -2231,6 +2623,25 @@ pub trait ProductionOutboxTarget: Send + Sync {
 /// target cannot accidentally turn transport acknowledgement into terminality.
 pub trait FinalUseProductionOutboxTarget: ProductionOutboxTarget {
     fn destination_id(&self) -> &str;
+
+    /// Perform synchronous consumer admission before returning the effect future.
+    /// Err must mean no device or effect entry occurred. An error after entry
+    /// belongs in the returned outcome as indeterminate. The original writer
+    /// invokes this under its existing async FinalUse active-effect guard and
+    /// retains that guard until the returned future completes or is dropped.
+    /// The writer alone records any durable pre-entry proof for the original K/D.
+    fn enter<'a>(
+        &'a self,
+        request: ProductionDispatchRequest,
+    ) -> Result<ProductionDispatchFuture<'a>, String> {
+        Ok(self.dispatch(request))
+    }
+
+    /// Notes-only metadata retirement. A caller cannot construct this permit;
+    /// the original writer derives it from its existing durable terminal event.
+    fn retire_notes_receipt(&self, _permit: &NotesRetirementPermit) -> Result<(), String> {
+        Err("target does not provide Notes receipt retirement".to_string())
+    }
 
     fn observe_terminal<'a>(
         &'a self,
@@ -2586,6 +2997,10 @@ fn now_unix_ms() -> Result<u64, ProductionWriterError> {
 }
 
 fn now_unix_seconds() -> Result<u64, ProductionWriterError> {
+    #[cfg(test)]
+    if let Some(seconds) = crate::cognitive_test_support::lease_test_unix_seconds() {
+        return Ok(seconds);
+    }
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map(|duration| duration.as_secs())
@@ -2618,7 +3033,10 @@ mod tests {
 
     async fn store(temp: &TempDir) -> CognitiveStore {
         let fleet_root = temp.path().join("fleet");
+        #[cfg(not(windows))]
         std::fs::create_dir_all(&fleet_root).unwrap();
+        #[cfg(windows)]
+        crate::cognitive_test_support::prepare_private_fleet_root(&fleet_root).unwrap();
         let fleet = HeptaFleetRoot::parse(fleet_root.canonicalize().unwrap()).unwrap();
         CognitiveStore::open(&fleet.layout().agent(&agent_id(OWNER)))
             .await
@@ -2629,8 +3047,8 @@ mod tests {
         ProductionAuthorityLease::from_verified_parts(
             agent,
             Sha256Digest::for_bytes(b"signed-grant"),
-            9,
-            4,
+            /*authority_epoch*/ 9,
+            /*owner_epoch*/ 4,
             now_unix_seconds().unwrap() + 3_600,
             ProductionAuthorityToken::from_verified_bytes(b"opaque-supervisor-token".to_vec())
                 .unwrap(),
@@ -2738,9 +3156,15 @@ mod tests {
         let lease_id = "production:h4:semantic-capability";
 
         let legacy = Arc::new(
-            ProductionDurableWriter::open(store.clone(), auth.clone(), &AllowVerifier, lease_id, 1)
-                .await
-                .unwrap(),
+            ProductionDurableWriter::open(
+                store.clone(),
+                auth.clone(),
+                &AllowVerifier,
+                lease_id,
+                /*generation*/ 1,
+            )
+            .await
+            .unwrap(),
         );
         assert!(matches!(
             legacy.cognitive_mutation_capability(),
@@ -2755,7 +3179,7 @@ mod tests {
                 auth,
                 live_verifier,
                 lease_id,
-                1,
+                /*generation*/ 1,
             )
             .await
             .unwrap(),
@@ -2782,7 +3206,7 @@ mod tests {
                 auth,
                 verifier,
                 "production:h4:post-open-revoke",
-                1,
+                /*generation*/ 1,
             )
             .await
             .unwrap(),
@@ -2837,7 +3261,7 @@ mod tests {
                 auth.clone(),
                 Arc::clone(&verifier),
                 lease_id,
-                1,
+                /*generation*/ 1,
             )
             .await
             .unwrap(),
@@ -2897,7 +3321,7 @@ mod tests {
                 auth,
                 verifier,
                 lease_id,
-                1,
+                /*generation*/ 1,
             )
             .await
             .unwrap(),
@@ -2936,7 +3360,7 @@ mod tests {
             auth.clone(),
             &DenyVerifier,
             "production:h4:test",
-            1,
+            /*generation*/ 1,
         )
         .await
         .unwrap_err();
@@ -2945,10 +3369,15 @@ mod tests {
             ProductionWriterError::AuthorityRejected(_)
         ));
 
-        let writer =
-            ProductionDurableWriter::open(store, auth, &AllowVerifier, "production:h4:test", 1)
-                .await
-                .unwrap();
+        let writer = ProductionDurableWriter::open(
+            store,
+            auth,
+            &AllowVerifier,
+            "production:h4:test",
+            /*generation*/ 1,
+        )
+        .await
+        .unwrap();
         let queued = writer
             .admit("occurrence:1", "memory.write", "{\"x\":1}")
             .await
@@ -2973,10 +3402,15 @@ mod tests {
         let store = store(&temp).await;
         let owner = store.owner_agent_id().clone();
         let auth = authority(owner);
-        let writer =
-            ProductionDurableWriter::open(store, auth, &AllowVerifier, "production:h4:unknown", 1)
-                .await
-                .unwrap();
+        let writer = ProductionDurableWriter::open(
+            store,
+            auth,
+            &AllowVerifier,
+            "production:h4:unknown",
+            /*generation*/ 1,
+        )
+        .await
+        .unwrap();
         let queued = writer
             .admit("occurrence:unknown", "memory.write", "payload")
             .await
@@ -3014,7 +3448,7 @@ mod tests {
             auth,
             &AllowVerifier,
             "production:h4:recovery-peer",
-            1,
+            /*generation*/ 1,
         )
         .await
         .unwrap();
@@ -3075,7 +3509,7 @@ mod tests {
             auth,
             &AllowVerifier,
             "production:h4:receipt-binding",
-            1,
+            /*generation*/ 1,
         )
         .await
         .unwrap();
@@ -3115,7 +3549,7 @@ mod tests {
             auth,
             &AllowVerifier,
             "production:h4:claim-binding",
-            1,
+            /*generation*/ 1,
         )
         .await
         .unwrap();
@@ -3187,7 +3621,7 @@ mod tests {
             auth.clone(),
             &AllowVerifier,
             "production:h4:restart",
-            1,
+            /*generation*/ 1,
         )
         .await
         .unwrap();
@@ -3196,10 +3630,15 @@ mod tests {
             .await
             .unwrap();
         drop(writer);
-        let reopened =
-            ProductionDurableWriter::open(store, auth, &AllowVerifier, "production:h4:restart", 1)
-                .await
-                .unwrap();
+        let reopened = ProductionDurableWriter::open(
+            store,
+            auth,
+            &AllowVerifier,
+            "production:h4:restart",
+            /*generation*/ 1,
+        )
+        .await
+        .unwrap();
         let replay = reopened
             .admit("occurrence:restart", "memory.write", "payload")
             .await
@@ -3216,10 +3655,15 @@ mod tests {
         let owner = store.owner_agent_id().clone();
         let auth = authority(owner);
         let lease_id = "production:h4:single-writer";
-        let first =
-            ProductionDurableWriter::open(store.clone(), auth.clone(), &AllowVerifier, lease_id, 1)
-                .await
-                .unwrap();
+        let first = ProductionDurableWriter::open(
+            store.clone(),
+            auth.clone(),
+            &AllowVerifier,
+            lease_id,
+            /*generation*/ 1,
+        )
+        .await
+        .unwrap();
         first
             .admit("occurrence:single-writer", "memory.write", "payload")
             .await
@@ -3244,9 +3688,14 @@ mod tests {
         .await
         .unwrap();
         assert!(store.is_same_local_store(&second_store));
-        let second =
-            ProductionDurableWriter::open(second_store, auth.clone(), &AllowVerifier, lease_id, 1)
-                .await;
+        let second = ProductionDurableWriter::open(
+            second_store,
+            auth.clone(),
+            &AllowVerifier,
+            lease_id,
+            /*generation*/ 1,
+        )
+        .await;
         assert!(matches!(second, Err(ProductionWriterError::WriterBusy)));
         let head = store.inspect_local_lease_head(lease_id).await.unwrap();
         assert_eq!(head.disposition, LocalLeaseHeadDisposition::Active);
@@ -3255,9 +3704,15 @@ mod tests {
         // A normal close releases the OS lock, while the append-only lease
         // remains replayable for the next owner handle.
         drop(first);
-        let reopened = ProductionDurableWriter::open(store, auth, &AllowVerifier, lease_id, 1)
-            .await
-            .unwrap();
+        let reopened = ProductionDurableWriter::open(
+            store,
+            auth,
+            &AllowVerifier,
+            lease_id,
+            /*generation*/ 1,
+        )
+        .await
+        .unwrap();
         let replay = reopened
             .admit("occurrence:single-writer", "memory.write", "payload")
             .await
@@ -3276,7 +3731,7 @@ mod tests {
             auth.clone(),
             &AllowVerifier,
             "production:h4:dispatch-crash",
-            1,
+            /*generation*/ 1,
         )
         .await
         .unwrap();
@@ -3305,7 +3760,7 @@ mod tests {
             auth,
             &AllowVerifier,
             "production:h4:dispatch-crash",
-            1,
+            /*generation*/ 1,
         )
         .await
         .unwrap();
@@ -3333,7 +3788,7 @@ mod tests {
             auth,
             &AllowVerifier,
             "production:h4:dispatch-race",
-            1,
+            /*generation*/ 1,
         )
         .await
         .unwrap();
@@ -3382,7 +3837,7 @@ mod tests {
             original.clone(),
             &AllowVerifier,
             "production:h4:grant-binding",
-            1,
+            /*generation*/ 1,
         )
         .await
         .unwrap();
@@ -3409,7 +3864,7 @@ mod tests {
             rebound,
             &AllowVerifier,
             "production:h4:grant-binding",
-            1,
+            /*generation*/ 1,
         )
         .await;
         assert!(matches!(result, Err(ProductionWriterError::StaleReceipt)));
@@ -3432,8 +3887,8 @@ mod tests {
         let expired = ProductionAuthorityLease::from_verified_parts(
             owner.clone(),
             Sha256Digest::for_bytes(b"expired-grant"),
-            9,
-            4,
+            /*authority_epoch*/ 9,
+            /*owner_epoch*/ 4,
             now_unix_seconds().unwrap().saturating_sub(1),
             ProductionAuthorityToken::from_verified_bytes(b"expired-token".to_vec()).unwrap(),
         )
@@ -3443,7 +3898,7 @@ mod tests {
             expired,
             &AllowVerifier,
             "production:h4:expired-open",
-            1,
+            /*generation*/ 1,
         )
         .await;
         assert!(matches!(
@@ -3467,7 +3922,7 @@ mod tests {
             original.clone(),
             &AllowVerifier,
             lease_id,
-            1,
+            /*generation*/ 1,
         )
         .await
         .unwrap();
@@ -3489,9 +3944,14 @@ mod tests {
                 .unwrap(),
         )
         .unwrap();
-        let rebound_result =
-            ProductionDurableWriter::open(store.clone(), rebound, &AllowVerifier, lease_id, 1)
-                .await;
+        let rebound_result = ProductionDurableWriter::open(
+            store.clone(),
+            rebound,
+            &AllowVerifier,
+            lease_id,
+            /*generation*/ 1,
+        )
+        .await;
         assert!(matches!(
             rebound_result,
             Err(ProductionWriterError::StaleReceipt)
@@ -3506,9 +3966,7 @@ mod tests {
 mod takeover_regression_tests {
     use super::*;
     use codex_hepta_paths::HeptaFleetRoot;
-    use std::time::Duration;
     use tempfile::TempDir;
-    use tokio::time::sleep;
 
     fn test_agent() -> AgentId {
         AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2cfe").expect("agent")
@@ -3528,7 +3986,10 @@ mod takeover_regression_tests {
 
     async fn test_store(temp: &TempDir) -> CognitiveStore {
         let fleet_root = temp.path().join("fleet-takeover");
+        #[cfg(not(windows))]
         std::fs::create_dir_all(&fleet_root).expect("fleet root");
+        #[cfg(windows)]
+        crate::cognitive_test_support::prepare_private_fleet_root(&fleet_root).expect("fleet root");
         let fleet = HeptaFleetRoot::parse(fleet_root.canonicalize().expect("canonical fleet"))
             .expect("fleet");
         CognitiveStore::open(&fleet.layout().agent(&test_agent()))
@@ -3559,67 +4020,91 @@ mod takeover_regression_tests {
     async fn expired_active_writer_is_terminalized_and_successor_reconciles_unknown_effect() {
         let temp = TempDir::new().expect("temp");
         let store = test_store(&temp).await;
-        let owner = store.owner_agent_id().clone();
-        let old_expiry = now_unix_seconds().expect("clock") + 2;
-        let old_authority =
-            authority_for(owner.clone(), b"grant-old", 9, 40, old_expiry, b"token-old");
-        let old = ProductionDurableWriter::open(
-            store.clone(),
-            old_authority,
-            &TakeoverAllowVerifier,
-            "production:h4:takeover",
-            1,
-        )
-        .await
-        .expect("old writer");
-        old.admit("occurrence:takeover", "destination.write", "{\"value\":1}")
+        let clock_start = now_unix_seconds().expect("clock");
+        crate::cognitive_test_support::with_lease_test_unix_seconds(clock_start, async {
+            let owner = store.owner_agent_id().clone();
+            let old_expiry = now_unix_seconds().expect("clock") + 2;
+            let old_authority = authority_for(
+                owner.clone(),
+                b"grant-old",
+                /*authority_epoch*/ 9,
+                /*owner_epoch*/ 40,
+                old_expiry,
+                b"token-old",
+            );
+            let old = ProductionDurableWriter::open(
+                store.clone(),
+                old_authority,
+                &TakeoverAllowVerifier,
+                "production:h4:takeover",
+                /*generation*/ 1,
+            )
             .await
-            .expect("admission");
-        old.mark_indeterminate("occurrence:takeover", "ack-lost")
-            .await
-            .expect("indeterminate");
-        drop(old);
-
-        sleep(Duration::from_millis(2_100)).await;
-
-        let new_authority = authority_for(
-            owner,
-            b"grant-new",
-            9,
-            41,
-            now_unix_seconds().expect("clock") + 3_600,
-            b"token-new",
-        );
-        let successor = ProductionDurableWriter::open(
-            store,
-            new_authority,
-            &TakeoverAllowVerifier,
-            "production:h4:takeover",
-            2,
-        )
-        .await
-        .expect("successor writer");
-        assert_eq!(successor.generation(), 2);
-        assert_eq!(
-            successor
-                .status("occurrence:takeover")
+            .expect("old writer");
+            old.admit("occurrence:takeover", "destination.write", "{\"value\":1}")
                 .await
-                .expect("inherited status"),
-            LocalOutcomeState::Indeterminate
-        );
-
-        let settled = successor
-            .reconcile("occurrence:takeover", LocalReconcileOutcome::Committed)
-            .await
-            .expect("successor reconciliation");
-        assert_eq!(settled.state, LocalOutcomeState::Committed);
-        assert_eq!(
-            successor
-                .status("occurrence:takeover")
+                .expect("admission");
+            old.mark_indeterminate("occurrence:takeover", "ack-lost")
                 .await
-                .expect("terminal status"),
-            LocalOutcomeState::Committed
-        );
+                .expect("indeterminate");
+            drop(old);
+
+            let before_expiry = store
+                .inspect_local_lease_head("production:h4:takeover")
+                .await
+                .expect("active predecessor inspection");
+            assert_eq!(before_expiry.disposition, LocalLeaseHeadDisposition::Active);
+            crate::cognitive_test_support::advance_lease_test_unix_seconds_to(old_expiry);
+            let at_expiry = store
+                .inspect_local_lease_head("production:h4:takeover")
+                .await
+                .expect("expired predecessor inspection");
+            assert_eq!(
+                at_expiry.disposition,
+                LocalLeaseHeadDisposition::ExpiredActive
+            );
+            assert_eq!(at_expiry.head, before_expiry.head);
+
+            let new_authority = authority_for(
+                owner,
+                b"grant-new",
+                /*authority_epoch*/ 9,
+                /*owner_epoch*/ 41,
+                now_unix_seconds().expect("clock") + 3_600,
+                b"token-new",
+            );
+            let successor = ProductionDurableWriter::open(
+                store,
+                new_authority,
+                &TakeoverAllowVerifier,
+                "production:h4:takeover",
+                /*generation*/ 2,
+            )
+            .await
+            .expect("successor writer");
+            assert_eq!(successor.generation(), 2);
+            assert_eq!(
+                successor
+                    .status("occurrence:takeover")
+                    .await
+                    .expect("inherited status"),
+                LocalOutcomeState::Indeterminate
+            );
+
+            let settled = successor
+                .reconcile("occurrence:takeover", LocalReconcileOutcome::Committed)
+                .await
+                .expect("successor reconciliation");
+            assert_eq!(settled.state, LocalOutcomeState::Committed);
+            assert_eq!(
+                successor
+                    .status("occurrence:takeover")
+                    .await
+                    .expect("terminal status"),
+                LocalOutcomeState::Committed
+            );
+        })
+        .await;
     }
 }
 
@@ -3713,8 +4198,8 @@ mod final_use_dispatch_tests {
             StableId::new(destination)?,
             Digest32::of_bytes(payload.as_bytes()),
             Digest32::of_bytes(b"scope:production-test"),
-            codex_hepta_types::Generation::new(1)?,
-            None,
+            codex_hepta_types::Generation::new(/*value*/ 1)?,
+            /*expected_predecessor*/ None,
         )?)
     }
 
@@ -3722,8 +4207,8 @@ mod final_use_dispatch_tests {
         Ok(ProductionAuthorityLease::from_verified_parts(
             owner,
             Sha256Digest::for_bytes(b"production-grant"),
-            31,
-            41,
+            /*authority_epoch*/ 31,
+            /*owner_epoch*/ 41,
             now_unix_seconds()? + 3_600,
             ProductionAuthorityToken::from_verified_bytes(b"production-token".to_vec())?,
         )?)
@@ -3812,7 +4297,7 @@ mod final_use_dispatch_tests {
             production_authority(owner.clone())?,
             &FinalUseVerifier,
             "production:h4:reconcile-fairness",
-            1,
+            /*generation*/ 1,
         )
         .await?;
 
@@ -3852,9 +4337,9 @@ mod final_use_dispatch_tests {
             assert_eq!(outcome.state, LocalOutcomeState::Indeterminate);
         }
 
-        assert_eq!(dispatcher.reconcile(&writer, 1).await?, 0);
-        assert_eq!(dispatcher.clone().reconcile(&writer, 1).await?, 0);
-        assert_eq!(dispatcher.reconcile(&writer, 3).await?, 0);
+        assert_eq!(dispatcher.reconcile(&writer, /*limit*/ 1).await?, 0);
+        assert_eq!(dispatcher.clone().reconcile(&writer, /*limit*/ 1).await?, 0);
+        assert_eq!(dispatcher.reconcile(&writer, /*limit*/ 3).await?, 0);
 
         let observed = target
             .observed
@@ -3888,7 +4373,7 @@ mod final_use_dispatch_tests {
             production_authority(owner.clone())?,
             &FinalUseVerifier,
             "production:h4:final-use",
-            1,
+            /*generation*/ 1,
         )
         .await
         .expect("writer");
@@ -4010,7 +4495,7 @@ mod final_use_dispatch_tests {
             production_authority(owner.clone())?,
             &FinalUseVerifier,
             "production:h4:claim-lease",
-            1,
+            /*generation*/ 1,
         )
         .await
         .expect("writer");
@@ -4030,17 +4515,17 @@ mod final_use_dispatch_tests {
             .expect("queued");
 
         let first = writer
-            .claim_dispatch_lease(&queued, 1_000)
+            .claim_dispatch_lease(&queued, /*lease_duration_ms*/ 1_000)
             .await
             .expect("first claim");
         let replay = writer
-            .claim_dispatch_lease(&queued, 1_000)
+            .claim_dispatch_lease(&queued, /*lease_duration_ms*/ 1_000)
             .await
             .expect("same-owner claim replay");
         assert_eq!(replay, first);
 
         let renewed = writer
-            .renew_dispatch_claim(&first, 2_000)
+            .renew_dispatch_claim(&first, /*lease_duration_ms*/ 2_000)
             .await
             .expect("renewed claim");
         assert_eq!(renewed.attempt, 1);
@@ -4060,7 +4545,7 @@ mod final_use_dispatch_tests {
             production_authority(owner.clone())?,
             &FinalUseVerifier,
             "production:h4:queued-handoff",
-            1,
+            /*generation*/ 1,
         )
         .await
         .expect("old writer");
@@ -4080,7 +4565,7 @@ mod final_use_dispatch_tests {
             .expect("queued");
         assert_eq!(queued.inherited_from_generation, None);
         let old_claim = old
-            .claim_dispatch_lease(&queued, 1)
+            .claim_dispatch_lease(&queued, /*lease_duration_ms*/ 1)
             .await
             .expect("old generation claim");
         assert_eq!(old_claim.attempt, 1);
@@ -4095,8 +4580,8 @@ mod final_use_dispatch_tests {
         let next_authority = ProductionAuthorityLease::from_verified_parts(
             owner.clone(),
             Sha256Digest::for_bytes(b"production-grant-next"),
-            31,
-            42,
+            /*authority_epoch*/ 31,
+            /*owner_epoch*/ 42,
             now_unix_seconds()? + 7_200,
             ProductionAuthorityToken::from_verified_bytes(b"production-token-next".to_vec())
                 .expect("token"),
@@ -4107,7 +4592,7 @@ mod final_use_dispatch_tests {
             next_authority,
             &FinalUseVerifier,
             "production:h4:queued-handoff",
-            2,
+            /*generation*/ 2,
         )
         .await
         .expect("successor writer");

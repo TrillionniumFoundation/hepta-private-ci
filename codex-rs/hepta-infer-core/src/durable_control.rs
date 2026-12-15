@@ -15,8 +15,12 @@ use std::path::PathBuf;
 
 #[path = "native_capture_journal.rs"]
 pub mod capture;
+#[path = "native_turn_material.rs"]
+pub mod material;
 #[path = "native_control.rs"]
 pub mod native;
+#[path = "neuron_control.rs"]
+pub mod neuron;
 
 const MAX_RECORDS: usize = 16_384;
 const MAX_JOURNAL_BYTES: u64 = 64 * 1024 * 1024;
@@ -176,6 +180,8 @@ pub struct DurableInferenceControl {
     records: BTreeMap<String, RequestRecord>,
     native: native::NativeJournal,
     capture: capture::NativeCaptureJournal,
+    material: material::NativeTurnMaterialJournal,
+    neuron: neuron::NeuronJournal,
     capacity: usize,
     journal_bytes: u64,
     poisoned: bool,
@@ -215,6 +221,8 @@ impl DurableInferenceControl {
         let mut records = BTreeMap::new();
         let mut native = native::NativeJournal::default();
         let mut capture = capture::NativeCaptureJournal::default();
+        let mut material = material::NativeTurnMaterialJournal::default();
+        let mut neuron = neuron::NeuronJournal::default();
         let mut reader = BufReader::new(file.try_clone()?);
         let mut journal_bytes = 0_u64;
         let mut line = Vec::new();
@@ -246,13 +254,46 @@ impl DurableInferenceControl {
                 native.replay(json)?;
             } else if let Some(json) = line.strip_prefix(capture::JOURNAL_PREFIX) {
                 capture.replay(json, &native.records)?;
+            } else if let Some(json) = line.strip_prefix(material::JOURNAL_PREFIX) {
+                material.replay(json, &native.records)?;
+            } else if let Some(json) = line.strip_prefix(neuron::JOURNAL_PREFIX) {
+                if count as u64 > neuron::MAX_FRAME_BYTES {
+                    return Err(Error::CapacityExceeded);
+                }
+                neuron.replay(json)?;
             } else {
                 apply_event(&mut records, &decode_event(line)?, /*replay*/ true)?;
             }
-            if records.len() + native.records.len() > capacity
+            if records.len() + native.records.len() + neuron.records.len() > capacity
                 || capture.records.len() > capacity
+                || material.records.len() > capacity
                 || records.keys().any(|id| native.records.contains_key(id))
+                || neuron
+                    .records
+                    .keys()
+                    .any(|id| records.contains_key(id) || native.records.contains_key(id))
             {
+                return Err(Error::CapacityExceeded);
+            }
+            if records.values().any(|record| {
+                record.reservation.as_ref().is_some_and(|reservation| {
+                    neuron
+                        .reservation_owners
+                        .contains_key(&reservation.reservation_id)
+                })
+            }) {
+                return Err(Error::CorruptJournal(
+                    "Neuron reservation overlaps legacy history",
+                ));
+            }
+        }
+        if !neuron.records.is_empty() {
+            let committed_and_reserved = journal_bytes
+                .checked_add(capture.pending_response_bytes())
+                .and_then(|bytes| bytes.checked_add(material.pending_completion_bytes()))
+                .and_then(|bytes| bytes.checked_add(neuron.pending_completion_bytes()))
+                .ok_or(Error::ArithmeticOverflow)?;
+            if committed_and_reserved > MAX_JOURNAL_BYTES {
                 return Err(Error::CapacityExceeded);
             }
         }
@@ -270,6 +311,8 @@ impl DurableInferenceControl {
             records,
             native,
             capture,
+            material,
+            neuron,
             capacity,
             journal_bytes,
             poisoned: false,
@@ -288,10 +331,14 @@ impl DurableInferenceControl {
             }
             return Err(Error::Conflict);
         }
-        if self.native.records.contains_key(&request.request_id) {
+        if self.native.records.contains_key(&request.request_id)
+            || self.neuron.records.contains_key(&request.request_id)
+        {
             return Err(Error::Conflict);
         }
-        if self.records.len() + self.native.records.len() >= self.capacity {
+        if self.records.len() + self.native.records.len() + self.neuron.records.len()
+            >= self.capacity
+        {
             return Err(Error::CapacityExceeded);
         }
         let event = Event::Submit(request);
@@ -307,6 +354,13 @@ impl DurableInferenceControl {
     ) -> Result<ControlReceipt, Error> {
         validate_identity(request_id, "request")?;
         validate_reservation(now_ms, &reservation)?;
+        if self
+            .neuron
+            .reservation_owners
+            .contains_key(&reservation.reservation_id)
+        {
+            return Err(Error::Conflict);
+        }
         let record = self.records.get(request_id).ok_or(Error::RequestNotFound)?;
         if record.revision != expected_revision {
             return Err(Error::StaleRevision);
@@ -469,13 +523,33 @@ impl DurableInferenceControl {
     }
 
     fn append(&mut self, encoded: &str) -> Result<(), Error> {
-        self.append_with_capture_budget(encoded, self.capture.pending_response_bytes())
+        self.append_with_optional_budgets(
+            encoded,
+            self.capture.pending_response_bytes(),
+            self.material.pending_completion_bytes(),
+        )
     }
 
-    fn append_with_capture_budget(
+    fn append_with_optional_budgets(
         &mut self,
         encoded: &str,
         pending_response_bytes: u64,
+        pending_material_bytes: u64,
+    ) -> Result<(), Error> {
+        self.append_with_all_optional_budgets(
+            encoded,
+            pending_response_bytes,
+            pending_material_bytes,
+            self.neuron.pending_completion_bytes(),
+        )
+    }
+
+    fn append_with_all_optional_budgets(
+        &mut self,
+        encoded: &str,
+        pending_response_bytes: u64,
+        pending_material_bytes: u64,
+        pending_neuron_bytes: u64,
     ) -> Result<(), Error> {
         if self.poisoned {
             return Err(Error::WriterUnavailable);
@@ -486,6 +560,8 @@ impl DurableInferenceControl {
             .ok_or(Error::ArithmeticOverflow)?;
         let required_bytes = next_bytes
             .checked_add(pending_response_bytes)
+            .and_then(|bytes| bytes.checked_add(pending_material_bytes))
+            .and_then(|bytes| bytes.checked_add(pending_neuron_bytes))
             .ok_or(Error::ArithmeticOverflow)?;
         if encoded.len() > MAX_JOURNAL_LINE_BYTES || required_bytes > MAX_JOURNAL_BYTES {
             return Err(Error::CapacityExceeded);

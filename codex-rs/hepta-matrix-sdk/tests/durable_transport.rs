@@ -195,7 +195,7 @@ async fn enqueue_final(
 ) -> TestResult<OutboxRecord> {
     let room_id = room(ALLOWED_ROOM)?;
     let logical_outbox_id = outbox_id(agent_id, &room_id, "thread-1", "turn-1", "item-1", "final");
-    let txn_id = transaction_id(&logical_outbox_id, 1)?;
+    let txn_id = transaction_id(&logical_outbox_id, /*revision*/ 1)?;
     let disposition = store
         .enqueue_outbox(&OutboxDraft {
             logical_outbox_id,
@@ -495,7 +495,7 @@ async fn duplicate_sync_event_is_exactly_idempotent() -> TestResult {
         IngressDisposition::Accepted
     );
     assert_eq!(ingress.ingest(event).await?, IngressDisposition::Duplicate);
-    assert_eq!(store.pending_inbox(10).await?.len(), 1);
+    assert_eq!(store.pending_inbox(/*limit*/ 10).await?.len(), 1);
     assert_eq!(ingress.metrics().accepted, 1);
     assert_eq!(ingress.metrics().duplicate, 1);
     store.close().await;
@@ -543,7 +543,7 @@ async fn exact_room_sender_and_mention_gate_precedes_persistence() -> TestResult
             .await?,
         IngressDisposition::Ignored(IngressIgnoredReason::MissingExplicitMention)
     );
-    assert!(store.pending_inbox(10).await?.is_empty());
+    assert!(store.pending_inbox(/*limit*/ 10).await?.is_empty());
     assert_eq!(ingress.metrics().ignored, 3);
     store.close().await;
     Ok(())
@@ -575,7 +575,7 @@ async fn malformed_remote_event_is_nonfatal_and_does_not_block_the_next_event() 
             .await?,
         IngressDisposition::Accepted
     );
-    assert_eq!(store.pending_inbox(10).await?.len(), 1);
+    assert_eq!(store.pending_inbox(/*limit*/ 10).await?.len(), 1);
     assert!(!ingress.fatal());
     store.close().await;
     Ok(())
@@ -589,8 +589,10 @@ async fn expired_crash_lease_reuses_the_stable_transaction_after_reopen() -> Tes
     let agent_id = agent(FIRST_AGENT)?;
     let layout = layout(&temp, &agent_id)?;
     let store = prepared_store(&layout).await?;
-    let original = enqueue_final(&store, &agent_id, 10).await?;
-    let claimed = store.claim_outbox(10, 20, 1).await?;
+    let original = enqueue_final(&store, &agent_id, /*created_at_ms*/ 10).await?;
+    let claimed = store
+        .claim_outbox(/*now_ms*/ 10, /*lease_ms*/ 20, /*limit*/ 1)
+        .await?;
     assert_eq!(claimed.len(), 1);
     assert_eq!(claimed[0].stable_txn_id, original.stable_txn_id);
     store.close().await;
@@ -611,7 +613,7 @@ async fn expired_crash_lease_reuses_the_stable_transaction_after_reopen() -> Tes
             idle_poll: Duration::from_millis(10),
         },
         &CancellationToken::new(),
-        31,
+        /*now_ms*/ 31,
     )
     .await?;
     assert_eq!(stats.sent, 0);
@@ -656,7 +658,7 @@ async fn retry_preserves_stable_transaction_and_shutdown_is_bounded() -> TestRes
     let agent_id = agent(FIRST_AGENT)?;
     let layout = layout(&temp, &agent_id)?;
     let store = prepared_store(&layout).await?;
-    let original = enqueue_final(&store, &agent_id, 10).await?;
+    let original = enqueue_final(&store, &agent_id, /*created_at_ms*/ 10).await?;
     let transport = FakeTransport::new([
         Err(MatrixTransportError::Retryable),
         Ok(event("$sent-after-retry")?),
@@ -672,9 +674,16 @@ async fn retry_preserves_stable_transaction_and_shutdown_is_bounded() -> TestRes
     let cancel = CancellationToken::new();
 
     assert_eq!(
-        dispatch_outbox_once(&store, &transport, &authorizer, &config, &cancel, 10)
-            .await?
-            .retry_scheduled,
+        dispatch_outbox_once(
+            &store,
+            &transport,
+            &authorizer,
+            &config,
+            &cancel,
+            /*now_ms*/ 10
+        )
+        .await?
+        .retry_scheduled,
         1
     );
     let retry_at = store
@@ -733,7 +742,7 @@ async fn post_send_ack_loss_reuses_txn_and_commits_same_synapse_event_id() -> Te
     let agent_id = agent(FIRST_AGENT)?;
     let layout = layout(&temp, &agent_id)?;
     let store = prepared_store(&layout).await?;
-    let original = enqueue_final(&store, &agent_id, 10).await?;
+    let original = enqueue_final(&store, &agent_id, /*created_at_ms*/ 10).await?;
     let accepted_event_id = event("$synapse-accepted-before-ack-loss")?;
     let transport = PostSendAckLossTransport::new(accepted_event_id.clone());
     let config = OutboxDispatchConfig {
@@ -746,7 +755,15 @@ async fn post_send_ack_loss_reuses_txn_and_commits_same_synapse_event_id() -> Te
     };
     let cancel = CancellationToken::new();
 
-    let first = dispatch_outbox_once(&store, &transport, &authorizer, &config, &cancel, 10).await?;
+    let first = dispatch_outbox_once(
+        &store,
+        &transport,
+        &authorizer,
+        &config,
+        &cancel,
+        /*now_ms*/ 10,
+    )
+    .await?;
     assert_eq!(first.retry_scheduled, 1);
     let after_response_loss = store
         .outbox_for_txn(&original.stable_txn_id)
@@ -775,11 +792,11 @@ async fn post_send_ack_loss_reuses_txn_and_commits_same_synapse_event_id() -> Te
     assert_eq!(accepted.attempts, 2);
     assert_eq!(accepted.sent_event_id, None);
     let first_claim = store
-        .dispatch_authority_claim(&original.stable_txn_id, 1)
+        .dispatch_authority_claim(&original.stable_txn_id, /*attempt*/ 1)
         .await?
         .ok_or("first authority claim disappeared")?;
     let second_claim = store
-        .dispatch_authority_claim(&original.stable_txn_id, 2)
+        .dispatch_authority_claim(&original.stable_txn_id, /*attempt*/ 2)
         .await?
         .ok_or("second authority claim disappeared")?;
     assert_ne!(first_claim.grant_id, second_claim.grant_id);
@@ -807,11 +824,11 @@ async fn post_send_ack_loss_reuses_txn_and_commits_same_synapse_event_id() -> Te
 
     let reopened = MatrixDurableStore::open(&layout, MatrixDurableConfig::default()).await?;
     let reopened_first = reopened
-        .dispatch_authority_claim(&original.stable_txn_id, 1)
+        .dispatch_authority_claim(&original.stable_txn_id, /*attempt*/ 1)
         .await?
         .ok_or("first authority claim did not survive reopen")?;
     let reopened_second = reopened
-        .dispatch_authority_claim(&original.stable_txn_id, 2)
+        .dispatch_authority_claim(&original.stable_txn_id, /*attempt*/ 2)
         .await?
         .ok_or("second authority claim did not survive reopen")?;
     assert_eq!(reopened_first.grant_id, first_claim.grant_id);
@@ -828,7 +845,7 @@ async fn sync_echo_after_retry_claim_uses_prior_entered_proof() -> TestResult {
     let agent_id = agent(FIRST_AGENT)?;
     let layout = layout(&temp, &agent_id)?;
     let store = prepared_store(&layout).await?;
-    let original = enqueue_final(&store, &agent_id, 10).await?;
+    let original = enqueue_final(&store, &agent_id, /*created_at_ms*/ 10).await?;
     let transport = FakeTransport::new([Err(MatrixTransportError::ResponseLost)]);
     let config = OutboxDispatchConfig {
         lease_ms: 5_000,
@@ -845,7 +862,7 @@ async fn sync_echo_after_retry_claim_uses_prior_entered_proof() -> TestResult {
         &authorizer,
         &config,
         &CancellationToken::new(),
-        10,
+        /*now_ms*/ 10,
     )
     .await?;
     assert_eq!(first.retry_scheduled, 1);
@@ -859,7 +876,7 @@ async fn sync_echo_after_retry_claim_uses_prior_entered_proof() -> TestResult {
     );
     assert!(
         store
-            .dispatch_authority_claim(&original.stable_txn_id, 1)
+            .dispatch_authority_claim(&original.stable_txn_id, /*attempt*/ 1)
             .await?
             .is_some(),
         "attempt one must retain its qualified entered-use lineage",
@@ -873,13 +890,15 @@ async fn sync_echo_after_retry_claim_uses_prior_entered_proof() -> TestResult {
         .await?
         .ok_or("scheduled retry disappeared")?
         .next_attempt_at_ms;
-    let retry_claim = store.claim_outbox(retry_at, config.lease_ms, 1).await?;
+    let retry_claim = store
+        .claim_outbox(retry_at, config.lease_ms, /*limit*/ 1)
+        .await?;
     assert_eq!(retry_claim.len(), 1);
     assert_eq!(retry_claim[0].stable_txn_id, original.stable_txn_id);
     assert_eq!(retry_claim[0].attempts, 2);
     assert!(
         store
-            .dispatch_authority_claim(&original.stable_txn_id, 2)
+            .dispatch_authority_claim(&original.stable_txn_id, /*attempt*/ 2)
             .await?
             .is_none(),
         "attempt two has not crossed final-use verification",
@@ -934,7 +953,7 @@ async fn pre_io_crash_cuts_never_cross_network_and_retry_uses_fresh_grant() -> T
     let agent_id = agent(FIRST_AGENT)?;
     let layout = layout(&temp, &agent_id)?;
     let store = prepared_store(&layout).await?;
-    let original = enqueue_final(&store, &agent_id, 10).await?;
+    let original = enqueue_final(&store, &agent_id, /*created_at_ms*/ 10).await?;
     let accepted_event_id = event("$after-pre-io-crashes")?;
     let transport = FakeTransport::new([Ok(accepted_event_id)]);
     let config = OutboxDispatchConfig {
@@ -948,10 +967,16 @@ async fn pre_io_crash_cuts_never_cross_network_and_retry_uses_fresh_grant() -> T
 
     // Cut 1: the sender has pinned immutable content/scope and consumed the
     // grant nonce, but Matrix has not recorded authority or entered transport.
-    let mut first = store.claim_outbox_fenced(10, config.lease_ms, 1).await?;
+    let mut first = store
+        .claim_outbox_fenced(/*now_ms*/ 10, config.lease_ms, /*limit*/ 1)
+        .await?;
     let first = first.pop().ok_or("missing first crash-cut claim")?;
-    let prepared = store.prepare_outbox_dispatch(first.record(), 10).await?;
-    store.record_outbox_prepared(&first, 11).await?;
+    let prepared = store
+        .prepare_outbox_dispatch(first.record(), /*now_ms*/ 10)
+        .await?;
+    store
+        .record_outbox_prepared(&first, /*recorded_at_ms*/ 11)
+        .await?;
     let request = build_matrix_final_use_request(
         agent_id.as_str(),
         &prepared,
@@ -959,7 +984,12 @@ async fn pre_io_crash_cuts_never_cross_network_and_retry_uses_fresh_grant() -> T
         &fake_outbound_identity(),
     )?;
     store
-        .pin_outbox_content(&first, &request.payload_digest, &request.scope_digest, 12)
+        .pin_outbox_content(
+            &first,
+            &request.payload_digest,
+            &request.scope_digest,
+            /*recorded_at_ms*/ 12,
+        )
         .await?;
     let signed = authorizer.signed_grant(&request).await?;
     authorizer.refresh_revocations()?;
@@ -984,12 +1014,16 @@ async fn pre_io_crash_cuts_never_cross_network_and_retry_uses_fresh_grant() -> T
     // marked dispatching, but has not crossed kernel entry and has not created
     // or polled the lazy transport future.
     let store = MatrixDurableStore::open(&layout, MatrixDurableConfig::default()).await?;
-    let mut second = store.claim_outbox_fenced(5_011, config.lease_ms, 1).await?;
+    let mut second = store
+        .claim_outbox_fenced(/*now_ms*/ 5_011, config.lease_ms, /*limit*/ 1)
+        .await?;
     let second = second.pop().ok_or("missing second crash-cut claim")?;
     let prepared = store
-        .prepare_outbox_dispatch(second.record(), 5_011)
+        .prepare_outbox_dispatch(second.record(), /*now_ms*/ 5_011)
         .await?;
-    store.record_outbox_prepared(&second, 5_012).await?;
+    store
+        .record_outbox_prepared(&second, /*recorded_at_ms*/ 5_012)
+        .await?;
     let request = build_matrix_final_use_request(
         agent_id.as_str(),
         &prepared,
@@ -1001,7 +1035,7 @@ async fn pre_io_crash_cuts_never_cross_network_and_retry_uses_fresh_grant() -> T
             &second,
             &request.payload_digest,
             &request.scope_digest,
-            5_013,
+            /*recorded_at_ms*/ 5_013,
         )
         .await?;
     let signed = authorizer.signed_grant(&request).await?;
@@ -1015,7 +1049,7 @@ async fn pre_io_crash_cuts_never_cross_network_and_retry_uses_fresh_grant() -> T
         revocation_head_sha256: hex_digest(token.claimed_revocation_head_sha256()),
     };
     store
-        .record_outbox_authorized(&second, &witness, 5_014)
+        .record_outbox_authorized(&second, &witness, /*recorded_at_ms*/ 5_014)
         .await?;
     store
         .record_dispatch_authority_claim(
@@ -1040,7 +1074,9 @@ async fn pre_io_crash_cuts_never_cross_network_and_retry_uses_fresh_grant() -> T
             },
         )
         .await?;
-    store.record_outbox_dispatching(&second, 5_015).await?;
+    store
+        .record_outbox_dispatching(&second, /*recorded_at_ms*/ 5_015)
+        .await?;
     assert!(transport.txn_ids()?.is_empty());
     let durable_second = store
         .dispatch_authority_claim(&original.stable_txn_id, second.record().attempts)
@@ -1057,7 +1093,7 @@ async fn pre_io_crash_cuts_never_cross_network_and_retry_uses_fresh_grant() -> T
         &authorizer,
         &config,
         &CancellationToken::new(),
-        10_012,
+        /*now_ms*/ 10_012,
     )
     .await?;
     assert_eq!(stats.transport_accepted, 1);
@@ -1083,7 +1119,7 @@ async fn revoked_grant_never_enters_the_physical_matrix_adapter() -> TestResult 
     let agent_id = agent(FIRST_AGENT)?;
     let layout = layout(&temp, &agent_id)?;
     let store = prepared_store(&layout).await?;
-    let original = enqueue_final(&store, &agent_id, 10).await?;
+    let original = enqueue_final(&store, &agent_id, /*created_at_ms*/ 10).await?;
     let transport = FakeTransport::new([Ok(event("$must-not-send")?)]);
     let config = OutboxDispatchConfig {
         lease_ms: 5_000,
@@ -1100,7 +1136,7 @@ async fn revoked_grant_never_enters_the_physical_matrix_adapter() -> TestResult 
         &authorizer,
         &config,
         &CancellationToken::new(),
-        10,
+        /*now_ms*/ 10,
     )
     .await;
     assert!(matches!(
@@ -1110,7 +1146,7 @@ async fn revoked_grant_never_enters_the_physical_matrix_adapter() -> TestResult 
     assert!(transport.txn_ids()?.is_empty());
     assert!(
         store
-            .dispatch_authority_claim(&original.stable_txn_id, 1)
+            .dispatch_authority_claim(&original.stable_txn_id, /*attempt*/ 1)
             .await?
             .is_none()
     );
@@ -1126,15 +1162,19 @@ async fn revocation_after_claim_before_adapter_entry_never_crosses_network() -> 
     let agent_id = agent(FIRST_AGENT)?;
     let layout = layout(&temp, &agent_id)?;
     let store = prepared_store(&layout).await?;
-    let original = enqueue_final(&store, &agent_id, 10).await?;
+    let original = enqueue_final(&store, &agent_id, /*created_at_ms*/ 10).await?;
     let transport = FakeTransport::new([Ok(event("$must-not-send-revocation-race")?)]);
 
-    let claimed = store.claim_outbox(10, 20, 1).await?;
+    let claimed = store
+        .claim_outbox(/*now_ms*/ 10, /*lease_ms*/ 20, /*limit*/ 1)
+        .await?;
     let claimed = claimed
         .first()
         .ok_or("missing revocation-race claim")?
         .clone();
-    let prepared = store.prepare_outbox_dispatch(&claimed, 10).await?;
+    let prepared = store
+        .prepare_outbox_dispatch(&claimed, /*now_ms*/ 10)
+        .await?;
     let request = build_matrix_final_use_request(
         agent_id.as_str(),
         &prepared,
@@ -1182,7 +1222,7 @@ async fn wrong_signer_grant_never_enters_the_physical_matrix_adapter() -> TestRe
     let agent_id = agent(FIRST_AGENT)?;
     let layout = layout(&temp, &agent_id)?;
     let store = prepared_store(&layout).await?;
-    let original = enqueue_final(&store, &agent_id, 10).await?;
+    let original = enqueue_final(&store, &agent_id, /*created_at_ms*/ 10).await?;
     let transport = FakeTransport::new([Ok(event("$must-not-send-wrong-signer")?)]);
     let config = OutboxDispatchConfig {
         lease_ms: 5_000,
@@ -1199,7 +1239,7 @@ async fn wrong_signer_grant_never_enters_the_physical_matrix_adapter() -> TestRe
         &authorizer,
         &config,
         &CancellationToken::new(),
-        10,
+        /*now_ms*/ 10,
     )
     .await;
     assert!(matches!(
@@ -1209,7 +1249,7 @@ async fn wrong_signer_grant_never_enters_the_physical_matrix_adapter() -> TestRe
     assert!(transport.txn_ids()?.is_empty());
     assert!(
         store
-            .dispatch_authority_claim(&original.stable_txn_id, 1)
+            .dispatch_authority_claim(&original.stable_txn_id, /*attempt*/ 1)
             .await?
             .is_none()
     );
@@ -1224,7 +1264,7 @@ async fn later_permanent_rejection_cannot_erase_prior_transport_acceptance() -> 
     let agent_id = agent(FIRST_AGENT)?;
     let layout = layout(&temp, &agent_id)?;
     let store = prepared_store(&layout).await?;
-    let original = enqueue_final(&store, &agent_id, 10).await?;
+    let original = enqueue_final(&store, &agent_id, /*created_at_ms*/ 10).await?;
     let accepted_event_id = event("$accepted-before-later-rejection")?;
     let transport = FakeTransport::new([
         Ok(accepted_event_id.clone()),
@@ -1240,8 +1280,15 @@ async fn later_permanent_rejection_cannot_erase_prior_transport_acceptance() -> 
     };
     let cancel = CancellationToken::new();
 
-    let accepted =
-        dispatch_outbox_once(&store, &transport, &authorizer, &config, &cancel, 10).await?;
+    let accepted = dispatch_outbox_once(
+        &store,
+        &transport,
+        &authorizer,
+        &config,
+        &cancel,
+        /*now_ms*/ 10,
+    )
+    .await?;
     assert_eq!(accepted.transport_accepted, 1);
     assert_eq!(accepted.sent, 0);
     let retry_at = store
@@ -1293,7 +1340,7 @@ async fn transient_failures_use_bounded_backoff_and_then_park_for_reconciliation
     let agent_id = agent(FIRST_AGENT)?;
     let layout = layout(&temp, &agent_id)?;
     let store = prepared_store(&layout).await?;
-    let original = enqueue_final(&store, &agent_id, 10).await?;
+    let original = enqueue_final(&store, &agent_id, /*created_at_ms*/ 10).await?;
     let transport = FakeTransport::new([
         Err(MatrixTransportError::Retryable),
         Err(MatrixTransportError::Retryable),
@@ -1310,9 +1357,16 @@ async fn transient_failures_use_bounded_backoff_and_then_park_for_reconciliation
     let cancel = CancellationToken::new();
 
     assert_eq!(
-        dispatch_outbox_once(&store, &transport, &authorizer, &config, &cancel, 10)
-            .await?
-            .retry_scheduled,
+        dispatch_outbox_once(
+            &store,
+            &transport,
+            &authorizer,
+            &config,
+            &cancel,
+            /*now_ms*/ 10
+        )
+        .await?
+        .retry_scheduled,
         1
     );
     let first_retry = store

@@ -1,0 +1,151 @@
+{
+  "schema": "hepta.dev-memory-owner-lock-custody.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_commit": "dd24278b2769fa89569dd4c6e86bfe75688742ee",
+  "physical_commit": "f641cc8c7e154c2298b2229da0c6a55d79d2e752",
+  "producer_commit": "9b4818f8561d48cb6e16ef30d59c4ddad1bcf1ab",
+  "producer_tree": "234f74cc5374598c6531dfecf79cd7188bc822c0",
+  "run_id": 46647328591,
+  "job_id": 142641929021,
+  "job_conclusion": "success",
+  "artifact_id": 15487909347,
+  "original_zip": {
+    "bytes": 787968,
+    "sha256": "96c644e817d55b201541326ee49632fb81ffa47e91684d7c690e4fa50a9c5692",
+    "git_blob": "e73468909e8777eef4ab0855348027d66ba99e19",
+    "members": 270,
+    "manifest_entries": 269
+  },
+  "source_scope": {
+    "selected_files": 243,
+    "tree_entries": 12726,
+    "truncated": false,
+    "comparison": "Every retained raw SOURCE_BEFORE file matched its manifest byte length and SHA256, and the exact complete Git tree blob identity."
+  },
+  "generated_lock": {
+    "path": "MODULE.bazel.lock",
+    "before_git_blob": "14aa1e84d3f064cbfbec69b528b725740fe21b8c",
+    "after_git_blob": "14aa1e84d3f064cbfbec69b528b725740fe21b8c",
+    "source_diff_empty": true,
+    "source_status_empty": true
+  },
+  "original_job_log": {
+    "bytes": 105858,
+    "sha256": "a24564a9aa58bd30c011514c127daa2bbdcef4932be6143cfdfc7f7fb030ee3c",
+    "git_blob": "32a9066fcc418b003fa9dbec6e1d115860f92ddf",
+    "container": "ORIGINAL_JOB.log.gz",
+    "container_identity": {
+      "bytes": 105886,
+      "sha256": "ef493c5d5a0c86c7985a60bbd36a28eca99ae4d00f512d93c3897f449b73be16",
+      "git_blob": "c8e6fd5eb5ce355b8d168cee7eac3065a0082bc2"
+    },
+    "encoding": "RFC 1952 gzip with stored DEFLATE blocks; original UTF-8 bytes unchanged"
+  },
+  "private_process_responses": [
+    {
+      "name": "PROCESS_START.tool.json",
+      "bytes": 9778,
+      "sha256": "7f43776d03c8e71a7725efa8905e9ed3c2c3db1227e27915cb222c8c26e95bb4"
+    },
+    {
+      "name": "PROCESS_STATUS.tool.json",
+      "bytes": 950,
+      "sha256": "cd2a9afe2c9cc5559990a73a74202152dc8c25e1f519f95875123a368f3ed93d"
+    },
+    {
+      "name": "PROCESS_READ.tool.json",
+      "bytes": 2799,
+      "sha256": "ad48b294f6a22a90ce823e8bc370601ebba2376ad4d3ef60b44fb030edacb7c0"
+    }
+  ],
+  "private_process_scope": "Exact raw tool responses retained as mode 0600 files in the owner's private receiver directory; only their identities and the sanitized process receipt are public.",
+  "original_commands": [
+    {
+      "argv": [
+        "just",
+        "--version"
+      ],
+      "child_cpu_seconds": 0.0013110000000000344,
+      "exit_code": 0,
+      "name": "just-version",
+      "wall_seconds": 0.00148465500000583
+    },
+    {
+      "argv": [
+        "bazel",
+        "--version"
+      ],
+      "child_cpu_seconds": 0.24755000000000008,
+      "exit_code": 0,
+      "name": "bazel-version",
+      "wall_seconds": 0.5391980559999965
+    },
+    {
+      "argv": [
+        "just",
+        "fmt",
+        "--check",
+        "--base",
+        "a468dec1a7b91e39c82b82f989c292853ce87294"
+      ],
+      "child_cpu_seconds": 1.0894059999999999,
+      "exit_code": 0,
+      "name": "source-fmt",
+      "wall_seconds": 1.5192068059999997
+    },
+    {
+      "argv": [
+        "just",
+        "bazel-lock-update"
+      ],
+      "child_cpu_seconds": 0.621424,
+      "exit_code": 0,
+      "name": "bazel-lock-update",
+      "wall_seconds": 21.898186569000003
+    },
+    {
+      "argv": [
+        "just",
+        "bazel-lock-check"
+      ],
+      "child_cpu_seconds": 0.6891860000000003,
+      "exit_code": 0,
+      "name": "bazel-lock-check",
+      "wall_seconds": 15.279387194000009
+    },
+    {
+      "argv": [
+        "bazel",
+        "query",
+        "//codex-rs/hepta-agentd:hepta-dev-memory-owner",
+        "--output=label"
+      ],
+      "child_cpu_seconds": 0.02296100000000012,
+      "exit_code": 0,
+      "name": "new-binary-query",
+      "wall_seconds": 4.014784461000005
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "child_cpu_seconds": 0.032626000000000266,
+      "exit_code": 0,
+      "name": "diff-check",
+      "wall_seconds": 0.015394591000003288
+    }
+  ],
+  "measured_cost_scope": "RUSAGE_CHILDREN covers waited command children and excludes persistent Bazel server CPU. Wrapper wall excludes checkout and tool setup. These values are engineering evidence, not total useful-work cost.",
+  "native_tests_run": false,
+  "model_evaluation_run": false,
+  "ordinary_agentd_memory_capability": false,
+  "other_blocking_results": {
+    "run_id": 46647328717,
+    "repo_check_job_id": 142642174225,
+    "repo_check": "failed: five inherited workflow formatting paths",
+    "musl_job_id": 142642175296,
+    "musl": "failed: signed_recovery_frontier_rejects_valid_older_database_image; later core/app-server automatic retries reported flaky. Independently under investigation; not covered or erased by this lock-only result."
+  }
+}

@@ -17,9 +17,14 @@ fn completes_only_after_next_task_and_replays_every_durable_boundary() {
     for stage in STAGES {
         assert_eq!(coordinator.next_stage(), Some(stage));
         let observed = receipt(&coordinator);
-        coordinator.record(observed.clone(), 20).fixture("record");
+        coordinator
+            .record(observed.clone(), /*now_unix_seconds*/ 20)
+            .fixture("record");
         let expected = coordinator.snapshot().clone();
-        assert_eq!(coordinator.record(observed, 200), Ok(expected.head_digest));
+        assert_eq!(
+            coordinator.record(observed, /*now_unix_seconds*/ 200),
+            Ok(expected.head_digest)
+        );
         coordinator =
             LearningIterationCoordinatorV1::from_snapshot(expected.clone()).fixture("restart");
         assert_eq!(coordinator.snapshot(), &expected);
@@ -47,11 +52,15 @@ fn failed_validation_never_advances_checkpoint() {
     for change in changes {
         let mut observed = receipt(&coordinator);
         change(&mut observed);
-        assert!(coordinator.record(observed, 20).is_err());
+        assert!(
+            coordinator
+                .record(observed, /*now_unix_seconds*/ 20)
+                .is_err()
+        );
         assert_eq!(coordinator.snapshot(), &original);
     }
     assert_eq!(
-        coordinator.record(receipt(&coordinator), 100),
+        coordinator.record(receipt(&coordinator), /*now_unix_seconds*/ 100),
         Err(LearningIterationError::DeadlineExceeded)
     );
     assert_eq!(coordinator.snapshot(), &original);
@@ -62,7 +71,7 @@ fn over_budget_dataset_and_cross_dataset_training_are_rejected() {
     let mut coordinator =
         LearningIterationCoordinatorV1::new(request(), owners()).fixture("coordinator");
     coordinator
-        .record(receipt(&coordinator), 20)
+        .record(receipt(&coordinator), /*now_unix_seconds*/ 20)
         .fixture("experience");
     let before = coordinator.snapshot().clone();
     let mut over_budget = receipt(&coordinator);
@@ -70,12 +79,12 @@ fn over_budget_dataset_and_cross_dataset_training_are_rejected() {
         *rows = 11;
     }
     assert_eq!(
-        coordinator.record(over_budget, 20),
+        coordinator.record(over_budget, /*now_unix_seconds*/ 20),
         Err(LearningIterationError::ContextMismatch)
     );
     assert_eq!(coordinator.snapshot(), &before);
     coordinator
-        .record(receipt(&coordinator), 20)
+        .record(receipt(&coordinator), /*now_unix_seconds*/ 20)
         .fixture("dataset");
     let mut wrong = receipt(&coordinator);
     if let LearningIterationObservationV1::Training { candidate, .. } = &mut wrong.observation {
@@ -86,7 +95,7 @@ fn over_budget_dataset_and_cross_dataset_training_are_rejected() {
             .dataset = digest("other-dataset");
     }
     assert_eq!(
-        coordinator.record(wrong, 20),
+        coordinator.record(wrong, /*now_unix_seconds*/ 20),
         Err(LearningIterationError::ContextMismatch)
     );
     assert_eq!(
@@ -102,7 +111,7 @@ fn no_update_keeps_baseline_and_replays_selection_and_actual_next_use() {
             LearningIterationCoordinatorV1::new(request(), owners()).fixture("coordinator");
         for _ in 0..stage_count {
             coordinator
-                .record(receipt(&coordinator), 20)
+                .record(receipt(&coordinator), /*now_unix_seconds*/ 20)
                 .fixture("stage");
         }
         let mut decision = receipt(&coordinator);
@@ -115,7 +124,9 @@ fn no_update_keeps_baseline_and_replays_selection_and_actual_next_use() {
             }
             _ => panic!("wrong test stage"),
         }
-        coordinator.record(decision, 20).fixture("no update");
+        coordinator
+            .record(decision, /*now_unix_seconds*/ 20)
+            .fixture("no update");
         assert_eq!(
             coordinator.disposition(),
             LearningIterationDispositionV1::NoUpdate
@@ -159,15 +170,18 @@ fn no_update_keeps_baseline_and_replays_selection_and_actual_next_use() {
                 _ => panic!("wrong test stage"),
             }
             assert_eq!(
-                coordinator.record(wrong, 20),
+                coordinator.record(wrong, /*now_unix_seconds*/ 20),
                 Err(LearningIterationError::ContextMismatch)
             );
             assert_eq!(coordinator.snapshot(), &before);
             coordinator
-                .record(actual.clone(), 20)
+                .record(actual.clone(), /*now_unix_seconds*/ 20)
                 .fixture("retained baseline");
             let committed = coordinator.snapshot().clone();
-            assert_eq!(coordinator.record(actual, 200), Ok(committed.head_digest));
+            assert_eq!(
+                coordinator.record(actual, /*now_unix_seconds*/ 200),
+                Ok(committed.head_digest)
+            );
             coordinator = LearningIterationCoordinatorV1::from_snapshot(committed.clone())
                 .fixture("reopen committed");
             assert_eq!(coordinator.snapshot(), &committed);
@@ -187,7 +201,7 @@ fn no_update_cannot_skip_selection_or_substitute_a_no_admissible_proposal() {
         LearningIterationCoordinatorV1::new(request(), owners()).fixture("coordinator");
     for _ in 0..3 {
         coordinator
-            .record(receipt(&coordinator), 20)
+            .record(receipt(&coordinator), /*now_unix_seconds*/ 20)
             .fixture("stage");
     }
     let mut decision = receipt(&coordinator);
@@ -197,7 +211,7 @@ fn no_update_cannot_skip_selection_or_substitute_a_no_admissible_proposal() {
         *disposition = LearningEvaluationDispositionV1::NoUpdate;
     }
     coordinator
-        .record(decision, 20)
+        .record(decision, /*now_unix_seconds*/ 20)
         .fixture("rejected evaluation");
     let before = coordinator.snapshot().clone();
     let mut wrong = receipt(&coordinator);
@@ -213,18 +227,18 @@ fn no_update_cannot_skip_selection_or_substitute_a_no_admissible_proposal() {
         disposition: LearningProposalDispositionV1::NoAdmissibleUpdate,
     };
     assert_eq!(
-        coordinator.record(wrong, 20),
+        coordinator.record(wrong, /*now_unix_seconds*/ 20),
         Err(LearningIterationError::WrongStage)
     );
     assert_eq!(coordinator.snapshot(), &before);
     coordinator
-        .record(receipt(&coordinator), 20)
+        .record(receipt(&coordinator), /*now_unix_seconds*/ 20)
         .fixture("selection");
     let next_use = receipt(&coordinator);
     let mut restored =
         LearningIterationCoordinatorV1::from_snapshot(before.clone()).fixture("old cut");
     assert_eq!(
-        restored.record(next_use, 20),
+        restored.record(next_use, /*now_unix_seconds*/ 20),
         Err(LearningIterationError::WrongStage)
     );
     assert_eq!(restored.snapshot(), &before);
@@ -236,7 +250,7 @@ fn replay_rejects_missing_receipts_changed_budget_and_false_next_use() {
         LearningIterationCoordinatorV1::new(request(), owners()).fixture("coordinator");
     for _ in 0..6 {
         coordinator
-            .record(receipt(&coordinator), 20)
+            .record(receipt(&coordinator), /*now_unix_seconds*/ 20)
             .fixture("stage");
     }
     let before = coordinator.snapshot().clone();
@@ -278,7 +292,7 @@ fn replay_rejects_missing_receipts_changed_budget_and_false_next_use() {
         let mut next_use = receipt(&coordinator);
         change(&mut next_use.observation);
         assert_eq!(
-            coordinator.record(next_use, 20),
+            coordinator.record(next_use, /*now_unix_seconds*/ 20),
             Err(LearningIterationError::ContextMismatch)
         );
     }

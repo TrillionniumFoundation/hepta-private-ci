@@ -304,10 +304,15 @@ async fn crash_restart_and_duplicate_event_admit_core_exactly_once() -> anyhow::
         store.ingest_inbox(&draft).await?,
         InboxDisposition::Accepted(_)
     ));
-    let resume_cursor = store.snapshot(12, 10).await?.cursor;
+    let resume_cursor = store
+        .snapshot(/*now_ms*/ 12, /*queue_limit*/ 10)
+        .await?
+        .cursor;
     let first_runtime = MatrixRuntime::new(store, fake.clone());
     assert!(matches!(
-        first_runtime.process_event(&event_id, 20).await?,
+        first_runtime
+            .process_event(&event_id, /*now_ms*/ 20)
+            .await?,
         MatrixDispatchOutcome::Queued { .. }
     ));
     assert_eq!(fake.admissions(), 1);
@@ -319,7 +324,9 @@ async fn crash_restart_and_duplicate_event_admit_core_exactly_once() -> anyhow::
     let restarted = MatrixRuntime::new(reopened, fake.clone());
     let recovery_started = tokio::time::Instant::now();
     let recovery_elapsed_ms = || u64::try_from(recovery_started.elapsed().as_millis());
-    let queued_recovery = restarted.recover_pending(10, 30).await?;
+    let queued_recovery = restarted
+        .recover_pending(/*limit*/ 10, /*now_ms*/ 30)
+        .await?;
     assert!(matches!(
         queued_recovery.outcomes.as_slice(),
         [MatrixDispatchOutcome::Queued { .. }]
@@ -332,7 +339,7 @@ async fn crash_restart_and_duplicate_event_admit_core_exactly_once() -> anyhow::
     // Recovery persists its input time plus time spent reaching the store.
     // Keep subsequent fixture times ahead of that durable scheduling cut.
     let admitted_recovery = restarted
-        .recover_pending(10, 40 + recovery_elapsed_ms()?)
+        .recover_pending(/*limit*/ 10, 40 + recovery_elapsed_ms()?)
         .await?;
     let recovery_elapsed_ms = recovery_elapsed_ms()?;
     let after_recovery = |fixture_ms| fixture_ms + recovery_elapsed_ms;
@@ -394,7 +401,7 @@ async fn crash_restart_and_duplicate_event_admit_core_exactly_once() -> anyhow::
         .await?
         .expect("durable inbox");
     assert_eq!(inbox.state, InboxState::Processed);
-    let outbox = restarted.store().pending_outbox(10).await?;
+    let outbox = restarted.store().pending_outbox(/*limit*/ 10).await?;
     assert_eq!(outbox.len(), 2);
     assert_eq!(outbox[0].kind, OutboxKind::Final);
     assert_eq!(outbox[0].payload, b"hello world");
@@ -410,11 +417,14 @@ async fn crash_restart_and_duplicate_event_admit_core_exactly_once() -> anyhow::
             ..
         }
     ));
-    assert_eq!(restarted.store().pending_outbox(10).await?.len(), 2);
+    assert_eq!(
+        restarted.store().pending_outbox(/*limit*/ 10).await?.len(),
+        2
+    );
 
     let claimed_root = restarted
         .store()
-        .claim_outbox(after_recovery(101), 30, 1)
+        .claim_outbox(after_recovery(101), /*lease_ms*/ 30, /*limit*/ 1)
         .await?;
     assert_eq!(claimed_root.len(), 1);
     assert_eq!(claimed_root[0].kind, OutboxKind::Final);
@@ -440,7 +450,7 @@ async fn crash_restart_and_duplicate_event_admit_core_exactly_once() -> anyhow::
     ));
     let claimed_after_edit = restarted
         .store()
-        .claim_outbox(after_recovery(103), 30, 10)
+        .claim_outbox(after_recovery(103), /*lease_ms*/ 30, /*limit*/ 10)
         .await?;
     let corrected = claimed_after_edit
         .iter()
@@ -455,7 +465,10 @@ async fn crash_restart_and_duplicate_event_admit_core_exactly_once() -> anyhow::
         "agent_message",
     );
     assert_eq!(corrected.payload, b"hello corrected world");
-    assert_eq!(corrected.stable_txn_id, transaction_id(&logical_stream, 4)?);
+    assert_eq!(
+        corrected.stable_txn_id,
+        transaction_id(&logical_stream, /*revision*/ 4)?
+    );
     assert_eq!(corrected.replaces_event_id.as_ref(), Some(&root_event_id));
 
     assert!(matches!(
@@ -467,7 +480,10 @@ async fn crash_restart_and_duplicate_event_admit_core_exactly_once() -> anyhow::
             ..
         }
     ));
-    let changes = restarted.store().read_changes(resume_cursor, 64).await?;
+    let changes = restarted
+        .store()
+        .read_changes(resume_cursor, /*limit*/ 64)
+        .await?;
     assert!(!changes.gap);
     assert_eq!(changes.next_cursor, changes.latest_cursor);
     let kinds = changes
@@ -592,7 +608,7 @@ async fn unsupported_room_messages_fail_closed_without_core_admission() -> anyho
             .ingest_inbox(&text_inbox(event_id.clone(), payload))
             .await?;
         assert!(matches!(
-            runtime.process_event(&event_id, 20).await?,
+            runtime.process_event(&event_id, /*now_ms*/ 20).await?,
             MatrixDispatchOutcome::IgnoredUnsupported { .. }
         ));
         assert!(runtime.store().inbox_dispatch(&event_id).await?.is_none());
@@ -600,7 +616,7 @@ async fn unsupported_room_messages_fail_closed_without_core_admission() -> anyho
     assert_eq!(fake.admissions(), 0);
     assert!(matches!(
         runtime
-            .project_app_server_event(&AppServerEvent::Lagged { skipped: 2 }, 30)
+            .project_app_server_event(&AppServerEvent::Lagged { skipped: 2 }, /*now_ms*/ 30)
             .await,
         Err(MatrixRuntimeError::Protocol(message)) if message.contains("snapshot/resync")
     ));
@@ -623,15 +639,15 @@ async fn queued_recovery_never_recreates_a_missing_core_record() -> anyhow::Resu
         ))
         .await?;
     let runtime = MatrixRuntime::new(store, fake.clone());
-    runtime.process_event(&event_id, 20).await?;
+    runtime.process_event(&event_id, /*now_ms*/ 20).await?;
     let client_id = client_user_message_id(&agent_id, &room_id(), &event_id);
     fake.lose_core_record(&client_id);
 
-    let recovery = runtime.recover_pending(10, 30).await?;
+    let recovery = runtime.recover_pending(/*limit*/ 10, /*now_ms*/ 30).await?;
     assert_eq!(recovery.quarantined, 1);
     assert!(recovery.outcomes.is_empty());
     assert!(matches!(
-        runtime.process_event(&event_id, 40).await,
+        runtime.process_event(&event_id, /*now_ms*/ 40).await,
         Err(MatrixRuntimeError::RecoveryDeferred)
     ));
     assert_eq!(

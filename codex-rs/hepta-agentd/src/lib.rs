@@ -11,8 +11,10 @@ mod authbus_ingress;
 mod authbus_trust;
 mod automation;
 mod automation_effect_host;
+mod automation_effect_payload;
 mod automation_recovery;
 mod browser_servo;
+mod cell_evidence_runtime;
 pub mod cell_split_owner;
 mod client;
 mod cognitive_context;
@@ -22,21 +24,63 @@ mod cognitive_retrieval_learning;
 pub mod compaction_checkpoint_host;
 mod config;
 mod control;
+#[cfg(target_os = "linux")]
+mod cpu_policy;
+#[cfg(target_os = "linux")]
+mod cpu_policy_consumer;
 mod cross_owner_terminal;
 mod cross_owner_terminal_relation;
+#[cfg(unix)]
+mod dev_memory_owner;
+#[cfg(unix)]
+mod dev_native_record;
+mod dev_native_record_diagnostics;
+#[cfg(unix)]
+mod dev_native_record_host;
 mod error;
 mod event_buffer;
 mod evidence_frontier;
 mod evidence_host;
 mod evidence_trust;
+#[cfg(target_os = "linux")]
+mod final_use_issuer;
+mod grant_provider_worker;
+mod hcsn_native24_model;
 mod hcsn_pen_model;
+#[cfg(target_os = "linux")]
+mod hos2_device;
 mod intelligence_ingress;
 mod intelligence_product;
 mod intuition_policy;
 mod intuition_policy_service;
 mod intuition_policy_serving;
 mod lane_b_runtime;
+mod native_memory;
+mod native_memory_context_binding;
+#[cfg(test)]
+#[path = "native_memory_control_tests.rs"]
+mod native_memory_control_tests;
+mod native_memory_current;
+#[cfg(all(test, unix))]
+mod native_memory_current_test_support;
+#[cfg(all(test, unix))]
+mod native_memory_current_tests;
+mod native_memory_factory_lifecycle;
+mod native_memory_model;
+mod native_memory_process;
+mod native_memory_registration;
+mod native_memory_shadow_namespace;
+#[cfg(test)]
+mod native_memory_test_support;
+mod native_memory_tick_binding;
+mod native_memory_tick_owner;
+mod native_memory_types;
 mod neuron_runtime;
+mod neuron_selected_artifact;
+#[cfg(target_os = "linux")]
+mod notes_bootstrap;
+#[cfg(unix)]
+mod notes_channel;
 #[cfg(feature = "frozen-credit-preview")]
 mod objective_frozen_credit;
 mod objective_input_replay;
@@ -52,6 +96,8 @@ mod prompt_runtime;
 mod qualification_writer;
 mod runtime;
 mod runtime_tasks;
+mod shared_dense_cell;
+mod shared_dense_source;
 mod shared_terminal_cell;
 mod shared_terminal_clock;
 mod shared_terminal_publication;
@@ -66,10 +112,32 @@ pub use cross_owner_terminal_relation::CrossOwnerTerminalReuseBindingV1;
 pub use cross_owner_terminal_relation::CrossOwnerTerminalReuseErrorV1;
 pub use cross_owner_terminal_relation::SignedCrossOwnerTerminalReuseV1;
 pub use cross_owner_terminal_relation::cross_owner_terminal_reuse_payload_v1;
+pub use hcsn_native24_model::HcsnNative24LoadV1;
+pub use hcsn_native24_model::HcsnNative24ModelErrorV1;
+pub use hcsn_native24_model::HcsnNative24ModelPredictionV1;
+pub use hcsn_native24_model::HcsnNative24ModelProfileV1;
 pub use hcsn_pen_model::HcsnPenModelErrorV1;
 pub use hcsn_pen_model::HcsnPenModelPredictionV1;
 pub use hcsn_pen_model::HcsnPenPhaseProfileV1;
 pub use hcsn_pen_model::PublishedHcsnPenPhaseModelV1;
+pub use shared_dense_cell::AgentdSharedDenseReplayHostV1;
+pub use shared_dense_cell::SharedDenseCandidateV1;
+pub use shared_dense_cell::SharedDenseCellError;
+pub use shared_dense_cell::SharedDenseModelV1;
+pub use shared_dense_cell::SharedDensePredictionV1;
+pub use shared_dense_cell::SharedDenseTrainingSessionV1;
+pub use shared_dense_cell::SharedDenseUpdateAdmissionV1;
+pub use shared_dense_cell::shared_dense_parameter_scope_v1;
+pub use shared_dense_source::FrozenSharedDenseSourceV1;
+pub use shared_dense_source::SHARED_DENSE_PROJECTION_PROFILE_V1;
+pub use shared_dense_source::SHARED_DENSE_SOURCE_PROFILE_V1;
+pub use shared_dense_source::SharedDenseInputOriginV1;
+pub use shared_dense_source::SharedDenseRowRoleV1;
+pub use shared_dense_source::SharedDenseSampleV1;
+pub use shared_dense_source::SharedDenseSourceDocumentV1;
+pub use shared_dense_source::SharedDenseSourceError;
+pub use shared_dense_source::SharedDenseSourceRowV1;
+pub use shared_dense_source::freeze_shared_dense_source_v1;
 pub use shared_terminal_cell::AgentdSharedReplayHostV1;
 pub use shared_terminal_cell::PublishedSharedTerminalCandidateV1;
 pub use shared_terminal_cell::PublishedSharedTerminalModelV1;
@@ -112,6 +180,9 @@ pub use browser_servo::BrowserServoPort;
 pub use browser_servo::BrowserServoProcessConfig;
 pub use browser_servo::BrowserServoTransport;
 pub use browser_servo::ChildBrowserTransport;
+pub use cell_evidence_runtime::AgentdCellEvidenceBootstrapV1;
+pub use cell_evidence_runtime::AgentdCellEvidenceErrorV1;
+pub use cell_evidence_runtime::AgentdCellEvidenceHandleV1;
 pub use client::AgentdClient;
 pub use codex_hepta_agent_protocol::AGENTD_CAPABILITY_AUTOMATION_CALENDAR_V2;
 pub use codex_hepta_agent_protocol::AGENTD_CAPABILITY_AUTOMATION_EXTERNAL_EFFECT;
@@ -168,6 +239,12 @@ pub use codex_hepta_agent_protocol::MemoryFederationCapabilityId;
 pub use codex_hepta_agent_protocol::MemoryFederationCapabilitySnapshot;
 pub use codex_hepta_agent_protocol::MemoryFederationCapabilityState;
 pub use codex_hepta_agent_protocol::MemoryFederationScopeKind;
+pub use codex_hepta_agent_protocol::ObjectiveAdmissionOutcome;
+pub use codex_hepta_agent_protocol::ObjectiveAdmissionPublication;
+pub use codex_hepta_agent_protocol::ObjectiveAdmissionQuery;
+pub use codex_hepta_agent_protocol::ObjectiveAdmissionUnknownReason;
+pub use codex_hepta_agent_protocol::ObjectiveJournalAnchor;
+pub use codex_hepta_agent_protocol::ObjectivePublicationOutcome;
 pub use codex_hepta_agent_protocol::ObjectiveRunAdmission;
 pub use codex_hepta_agent_protocol::ObjectiveStartOutcome;
 pub use codex_hepta_agent_protocol::ReadinessSnapshot;
@@ -199,10 +276,48 @@ pub use config::HEPTA_AGENT_HOME_ENV;
 pub use config::HEPTA_AGENT_ID_ENV;
 pub use config::HEPTA_AGENT_RUN_ROOT_ENV;
 pub use config::HEPTA_COGNITIVE_RETRIEVAL_MODE_ENV;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::CPU_POLICY_INTERVAL_NS;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::CPU_POLICY_MAX_AGE_NS;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::CpuBudgetProposal;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::CpuDemandSample;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::CpuPolicy;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::CpuPolicyError;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::CpuPolicyKind;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::ObservedCpuDemand;
+#[cfg(target_os = "linux")]
+pub use cpu_policy_consumer::CpuPolicyConsumer;
+#[cfg(target_os = "linux")]
+pub use cpu_policy_consumer::CpuPolicySubmission;
+#[cfg(unix)]
+pub use dev_memory_owner::DevMemoryOwnerStartupV1;
+#[cfg(unix)]
+pub use dev_memory_owner::DevMemoryOwnerStatusV1;
+#[cfg(unix)]
+pub use dev_memory_owner::prepare_dev_memory_current_owner_v1;
+#[cfg(unix)]
+pub use dev_memory_owner::serve_dev_memory_current_owner_v1;
 pub use error::AgentdError;
 pub use evidence_frontier::EvidenceRecoveryFrontierV1;
 pub use evidence_frontier::evidence_recovery_frontier_signing_bytes;
 pub use evidence_host::kernel_evidence_claims;
+#[cfg(target_os = "linux")]
+pub use final_use_issuer::AgentdFinalUseIssuerError;
+#[cfg(target_os = "linux")]
+pub use final_use_issuer::AgentdFinalUseIssuerPeer;
+#[cfg(target_os = "linux")]
+pub use final_use_issuer::AgentdUnixFinalUseGrantProvider;
+#[cfg(target_os = "linux")]
+pub use hos2_device::AgentdHos2Device;
+#[cfg(target_os = "linux")]
+pub use hos2_device::AgentdHos2Usage;
 pub use intelligence_ingress::AgentdIntelligenceInvocationProviderV1;
 pub use intelligence_ingress::AgentdIntelligenceInvocationV1;
 pub use intelligence_ingress::AgentdIntuitionProductInvocationV1;
@@ -241,7 +356,35 @@ pub use lane_b_runtime::RunReceipt;
 pub use lane_b_runtime::RunRecovery;
 pub use lane_b_runtime::RunSnapshot;
 pub use lane_b_runtime::RuntimeComposition;
+pub use native_memory::AgentdNativeMemoryCell;
+pub use native_memory_context_binding::NativeMemoryContextBindingV1;
+pub use native_memory_current::AgentdNativeMemoryContextHostV1;
+pub use native_memory_current::AgentdNativeMemoryCurrentContextV1;
+pub use native_memory_current::AgentdNativeMemoryPreparedReadV1;
+pub use native_memory_current::NativeMemoryClockObservationV1;
+pub use native_memory_current::NativeMemoryTickClockV1;
+pub use native_memory_current::native_memory_subject_digest_v1;
+pub use native_memory_registration::AgentdNativeMemoryHostV1;
+pub use native_memory_registration::AgentdNativeMemoryRegistrationV1;
+pub use native_memory_registration::NativeMemorySourceConfigV1;
+pub use native_memory_shadow_namespace::NativeMemoryShadowFilesV1;
+pub use native_memory_shadow_namespace::NativeMemoryShadowProfileV1;
+pub use native_memory_shadow_namespace::NativeMemoryShadowStartV1;
+pub use native_memory_tick_owner::AgentdNativeMemoryShadowOwner;
+pub use native_memory_tick_owner::NativeMemoryContextAuthorityV1;
+pub use native_memory_tick_owner::NativeMemoryShadowReadV1;
+pub use native_memory_tick_owner::NativeMemoryTickContextV1;
+pub use native_memory_types::NativeMemoryError;
+pub use native_memory_types::NativeMemoryExecutionV1;
+pub use native_memory_types::NativeMemoryModelConfigV1;
+pub use native_memory_types::NativeMemoryPinsV1;
 pub use neuron_runtime::AgentdNeuronOwner;
+pub use neuron_selected_artifact::NeuronCandidateModelArtifactErrorV1;
+pub use neuron_selected_artifact::NeuronCandidateModelArtifactV1;
+pub use neuron_selected_artifact::NeuronModelArtifactOwnerContextV1;
+pub use neuron_selected_artifact::NeuronSelectedModelDescriptorV1;
+#[cfg(unix)]
+pub use notes_channel::AgentdNotesChannel;
 pub use objective_input_replay::AgentdObjectiveReplayInputV1;
 pub use objective_input_replay::AgentdStoredObjectiveInputV1;
 pub use objective_input_replay::ObjectiveInputReplayErrorV1;

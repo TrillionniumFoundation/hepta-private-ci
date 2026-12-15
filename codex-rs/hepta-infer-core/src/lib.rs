@@ -8,12 +8,26 @@
 pub mod cell_batch;
 pub mod cell_worker;
 pub mod durable_control;
+mod generation_step;
+pub mod microbatch;
 mod neuron_feature;
 pub mod pinned_projection_v1;
+pub mod scoped_cache;
 pub mod sequence_feature_v3;
+pub mod shared_feature;
 mod shared_feature_snapshot;
 pub mod shared_feature_v2;
 mod stem_feature_binding;
+
+pub use generation_step::GENERATION_MAX_BYTES;
+pub use generation_step::GENERATION_SCHEMA;
+pub use generation_step::GenerationActionV1;
+pub use generation_step::GenerationContractError;
+pub use generation_step::GenerationExecutionV1;
+pub use generation_step::GenerationModelPinsV1;
+pub use generation_step::GenerationRequestV1;
+pub use generation_step::GenerationStateV1;
+pub use generation_step::generation_json_digest;
 
 pub use neuron_feature::NeuronFeatureContractError;
 pub use neuron_feature::NeuronFeatureObservationV1;
@@ -29,17 +43,20 @@ pub use neuron_feature::neuron_feature_request_view_digest_v1;
 pub use neuron_feature::verify_neuron_feature_receipt_v1;
 pub use neuron_feature::verify_neuron_feature_receipt_view_v1;
 
+pub use shared_feature::SharedFeatureBufferV1;
 pub use shared_feature_snapshot::FeatureSnapshotBindingV1;
 pub use shared_feature_snapshot::FeatureSnapshotError;
 pub use shared_feature_snapshot::FeatureSnapshotRefV1;
 pub use shared_feature_snapshot::NeuronFeatureRequestMetadataV1;
-
 pub use stem_feature_binding::BoundStemNeuronRequestV1;
+pub use stem_feature_binding::SharedStemQ24BufferV1;
 pub use stem_feature_binding::StemAccessContextV1;
 pub use stem_feature_binding::StemFeatureBindingError;
 pub use stem_feature_binding::StemFeatureRefV1;
+pub use stem_feature_binding::StemFeatureRequestViewV1;
 pub use stem_feature_binding::StemHeadBindingV1;
 pub use stem_feature_binding::bind_stem_feature_request_v1;
+pub use stem_feature_binding::borrow_stem_feature_request_v1;
 pub use stem_feature_binding::stem_encoder_pipeline_digest_v1;
 pub use stem_feature_binding::stem_feature_vector_digest_v1;
 

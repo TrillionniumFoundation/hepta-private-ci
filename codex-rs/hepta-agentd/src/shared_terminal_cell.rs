@@ -161,6 +161,23 @@ pub struct AgentdSharedReplayHostV1 {
 }
 
 impl AgentdSharedReplayHostV1 {
+    /// Require the exact purpose fixed by owner bootstrap. Scope strings have
+    /// no implicit family inheritance and a manifest cannot expand this grant.
+    pub(crate) fn require_parameter_scope(
+        &self,
+        expected: &str,
+    ) -> Result<(), SharedTerminalCellError> {
+        match &self.purpose {
+            SharedExperiencePurposeV1::Replay {
+                parameter_scope,
+                artifact_consumer,
+            } if parameter_scope == expected && artifact_consumer == self.consumer.agent_id() => {
+                Ok(())
+            }
+            _ => Err(SharedTerminalCellError::Binding("Replay parameter scope")),
+        }
+    }
+
     pub(crate) fn require_native_consumer(
         &self,
         agent_id: &AgentId,
@@ -304,7 +321,11 @@ impl AgentdSharedReplayHostV1 {
                 None => Err(source),
             };
         }
-        let published = prepared.publish(owner, clock.now()?)?;
+        let published = prepared.publish(owner, clock.now()?, &mut || {
+            clock.now().map_err(|_| {
+                codex_hepta_learning_artifacts::LearningArtifactOwnerServiceError::ClockUnavailable
+            })
+        })?;
         // If source permission changes during publication, keep the durable
         // owner's truthful result but do not return a usable consumer handle.
         self.revalidate_with_ledger_check(&candidate, clock, &mut check_ledger)

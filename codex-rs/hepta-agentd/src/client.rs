@@ -45,6 +45,9 @@ use crate::MemoryFederationScopeKind;
 use crate::ObjectiveStartOutcome;
 use crate::SessionIngress;
 
+#[path = "client_dev_memory.rs"]
+mod dev_memory;
+
 pub struct AgentdClient {
     socket_path: PathBuf,
     expected_agent_id: AgentId,
@@ -154,6 +157,27 @@ impl AgentdClient {
                 run_id,
                 conflict_digest,
             }),
+            payload => unexpected(payload),
+        }
+    }
+
+    /// Read one exact request's historical publication. This never retries the
+    /// request and cannot prove non-admission or an external-effect outcome.
+    pub async fn objective_admission(
+        &self,
+        query: crate::ObjectiveAdmissionQuery,
+    ) -> Result<crate::ObjectiveAdmissionOutcome, AgentdError> {
+        match self
+            .send(AgentdRequest {
+                schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+                request_id: self.request_id(),
+                spawn_generation: self.spawn_generation,
+                method: crate::AgentdMethod::ObjectiveAdmission { query },
+            })
+            .await?
+            .payload
+        {
+            AgentdPayload::ObjectiveAdmission { outcome } => Ok(outcome),
             payload => unexpected(payload),
         }
     }
@@ -711,6 +735,38 @@ impl AgentdClient {
             .payload
         {
             AgentdPayload::MemoryFederationStatus { capability } => Ok(capability),
+            payload => unexpected(payload),
+        }
+    }
+
+    pub async fn memory_cell_read_start(
+        &self,
+        request: codex_hepta_agent_protocol::MemoryCellReadIngress,
+    ) -> Result<codex_hepta_agent_protocol::MemoryCellReadSnapshot, AgentdError> {
+        let request = AgentdRequest {
+            schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+            request_id: self.request_id(),
+            spawn_generation: self.spawn_generation,
+            method: crate::AgentdMethod::MemoryCellReadStart { request },
+        };
+        match self.send(request).await?.payload {
+            AgentdPayload::MemoryCellRead(snapshot) => Ok(snapshot),
+            payload => unexpected(payload),
+        }
+    }
+
+    pub async fn memory_cell_read_status(
+        &self,
+        invocation_id: String,
+    ) -> Result<codex_hepta_agent_protocol::MemoryCellReadSnapshot, AgentdError> {
+        let request = AgentdRequest {
+            schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+            request_id: self.request_id(),
+            spawn_generation: self.spawn_generation,
+            method: crate::AgentdMethod::MemoryCellReadStatus { invocation_id },
+        };
+        match self.send(request).await?.payload {
+            AgentdPayload::MemoryCellRead(snapshot) => Ok(snapshot),
             payload => unexpected(payload),
         }
     }

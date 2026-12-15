@@ -42,7 +42,7 @@ async fn claimed_outbox_is_reconciled_after_restart_and_completed_once() {
         trust.root.verifying_key().to_bytes(),
         std::slice::from_ref(&trust.manifest_bytes),
         "outbox-test-lease",
-        1,
+        /*lease_epoch*/ 1,
         now + 100,
         now,
     )
@@ -142,12 +142,22 @@ async fn trust_revocation_is_one_way_and_epoch_scoped() {
     .expect("insert trust");
     let key_id = StableId::new("eval-key".to_string()).expect("key id");
     store
-        .revoke_trust(CompactionTrustRoleV1::Evaluator, &key_id, 7, 50)
+        .revoke_trust(
+            CompactionTrustRoleV1::Evaluator,
+            &key_id,
+            /*trust_epoch*/ 7,
+            /*revoked_at_unix_seconds*/ 50,
+        )
         .await
         .expect("revoke");
     assert!(matches!(
         store
-            .revoke_trust(CompactionTrustRoleV1::Evaluator, &key_id, 7, 51)
+            .revoke_trust(
+                CompactionTrustRoleV1::Evaluator,
+                &key_id,
+                /*trust_epoch*/ 7,
+                /*revoked_at_unix_seconds*/ 51
+            )
             .await,
         Err(DurableCompactionError::Conflict(_))
     ));
@@ -231,4 +241,72 @@ fn artifact_limits_cover_the_production_ceiling() {
         checkpoint_image: vec![3],
     };
     assert!(oversized.validate().is_err());
+}
+
+#[cfg(target_os = "linux")]
+async fn seed_payload_history(url: &str, owner: &str, rows: u64, payload_bytes: usize) {
+    let store = DurableCompactionStoreV1::open(url, owner)
+        .await
+        .expect("seed store");
+    let mut transaction = store.pool.begin().await.expect("seed transaction");
+    let mut payload = vec![0x5a; payload_bytes];
+    for index in 0..rows {
+        payload[..8].copy_from_slice(&index.to_be_bytes());
+        let digest = Digest32::of_bytes(&payload).to_string();
+        sqlx::query(
+            "INSERT INTO compaction_payloads
+             (owner_id, payload_digest, payload_bytes, payload_bytes_digest,
+              encoded_bytes, token_count, generator_key_id, generator_trust_epoch,
+              tokenizer_key_id, tokenizer_trust_epoch, created_at_unix_seconds)
+             VALUES (?, ?, ?, ?, ?, 1, 'generator', 1, 'tokenizer', 1, 1)",
+        )
+        .bind(owner)
+        .bind(&digest)
+        .bind(&payload)
+        .bind(&digest)
+        .bind(i64::try_from(payload.len()).expect("bounded fixture length"))
+        .execute(&mut *transaction)
+        .await
+        .expect("persist independent payload");
+    }
+    transaction.commit().await.expect("seed commit");
+    store.pool.close().await;
+}
+
+#[cfg(target_os = "linux")]
+fn peak_rss_kib() -> u64 {
+    std::fs::read_to_string("/proc/self/status")
+        .expect("Linux process status")
+        .lines()
+        .find_map(|line| line.strip_prefix("VmHWM:"))
+        .and_then(|line| line.split_whitespace().next())
+        .expect("Linux peak RSS")
+        .parse()
+        .expect("peak RSS in KiB")
+}
+
+#[cfg(target_os = "linux")]
+#[tokio::test]
+async fn cold_reopen_does_not_materialize_retained_payload_history() {
+    const HISTORY_ROWS: u64 = 64;
+    const PAYLOAD_BYTES: usize = 1024 * 1024;
+    const MAX_REOPEN_GROWTH_KIB: u64 = 24 * 1024;
+    let temp = TempDir::new().expect("tempdir");
+    let url = database_url(&temp);
+    let owner = "payload-memory-owner";
+    seed_payload_history(&url, owner, HISTORY_ROWS, PAYLOAD_BYTES).await;
+    let before = peak_rss_kib();
+    let reopened = DurableCompactionStoreV1::open(&url, owner)
+        .await
+        .expect("cold reopen verifies complete retained history");
+    let after = peak_rss_kib();
+    let growth = after.saturating_sub(before);
+    reopened.pool.close().await;
+    println!(
+        "COMPACTION_PAYLOAD_REOPEN rows={HISTORY_ROWS} bytes_per_row={PAYLOAD_BYTES} peak_before_kib={before} peak_after_kib={after} growth_kib={growth}"
+    );
+    assert!(
+        growth <= MAX_REOPEN_GROWTH_KIB,
+        "cold reopen retained {growth} KiB; fixture budget is {MAX_REOPEN_GROWTH_KIB} KiB"
+    );
 }

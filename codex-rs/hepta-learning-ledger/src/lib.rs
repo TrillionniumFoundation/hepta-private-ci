@@ -12,6 +12,7 @@ mod ack_only_nonce;
 #[cfg(feature = "qualification-ack-only-recovery")]
 mod ack_only_recovery;
 mod causal_v2;
+mod cell_split;
 mod checkpoint;
 mod dataset_receipt_v3;
 mod durable;
@@ -68,6 +69,9 @@ pub use causal_v2::freeze_dataset;
 pub use causal_v2::validate_authenticated_outcome;
 pub use causal_v2::validate_candidate_set_completeness;
 pub use causal_v2::verify_independent_roles;
+pub use cell_split::CellSplitLearningLedgerV1;
+pub use cell_split::CellSplitLifecycleAppendReceiptV1;
+pub use cell_split::CellSplitLifecycleRecordV1;
 pub use checkpoint::LedgerCheckpointError;
 pub use checkpoint::LedgerIndexCheckpointV1;
 pub use checkpoint::LedgerIndexEntryV1;
@@ -108,11 +112,16 @@ pub use model::RetrievalAssignmentFact;
 pub use model::Revocation;
 pub use model::UnlearningLineageEventV1;
 pub use production::DatasetFreezePlanV2;
+pub use production::DatasetHistoryReplayBoundsV1;
+pub use production::FeedbackProjectionError;
+pub use production::FeedbackReplayProfileV1;
 pub use production::HistoricalAppendReceiptV1;
 pub use production::HistoricalAppendStateV1;
 pub use production::LedgerWriter;
 pub use production::ProductionDecisionV2;
 pub use production::ProductionLedgerError;
+pub use production::TerminalFeedbackProjectionV1;
+pub use production::TerminalFeedbackSampleV1;
 pub use production::UnlearningLineageReceiptV1;
 pub use production::UnlearningLineageRequestV1;
 pub use production::candidate_ids_digest_v2;
@@ -158,6 +167,7 @@ pub use run_start::RunStartAuthenticationV1;
 pub use run_start::RunStartConflictRecordV1;
 pub use run_start::RunStartJournal;
 pub use run_start::RunStartObjectiveDispositionV1;
+pub use run_start::RunStartPublication;
 pub use run_start::RunStartRecordV1;
 pub use run_start::RunStartRecovery;
 pub use run_start::RunStartSnapshotV1;
@@ -193,6 +203,10 @@ pub use trust_distribution::SignedLearningTrustDistributionV1;
 pub use trust_distribution::activate_learning_trust;
 pub use witness::LedgerWitnessFrontier;
 pub use witness::LedgerWitnessStore;
+
+#[cfg(test)]
+#[path = "cell_split_tests.rs"]
+mod cell_split_tests;
 
 #[cfg(test)]
 #[path = "shadow_tests.rs"]

@@ -1,0 +1,111 @@
+{
+  "generated_utc": "2026-12-05T03:13:27.161917+00:00",
+  "synthetic_only": true,
+  "actual_cloud_result_read": false,
+  "scientific_producer_not_executed": true,
+  "original_validator_modified": false,
+  "validator_sha256": "2ff3a96c73f3f082bdd110866415d6e75f23174f79d2aa76e969b6b1b71605f3",
+  "checks": [
+    {
+      "name": "synthetic_preflight_failure_is_faithful_failure_not_success",
+      "pass": true,
+      "artifact_validation_pass": true,
+      "all_eight_arms_trained": false,
+      "failed_check_names": []
+    },
+    {
+      "name": "fake_success_flag_rejected",
+      "pass": true,
+      "artifact_validation_pass": false,
+      "all_eight_arms_trained": false,
+      "failed_check_names": [
+        "failed_preflight.no_completed_training"
+      ]
+    },
+    {
+      "name": "missing_failure_record_rejected",
+      "pass": true,
+      "artifact_validation_pass": false,
+      "all_eight_arms_trained": false,
+      "failed_check_names": [
+        "failed_preflight.no_completed_training"
+      ]
+    },
+    {
+      "name": "wrong_seed_rejected",
+      "pass": true,
+      "artifact_validation_pass": false,
+      "all_eight_arms_trained": false,
+      "failed_check_names": [
+        "result.schema_mode_seed"
+      ]
+    },
+    {
+      "name": "wrong_result_source_sha_rejected",
+      "pass": true,
+      "artifact_validation_pass": false,
+      "all_eight_arms_trained": false,
+      "failed_check_names": [
+        "result.exact_source_build"
+      ]
+    },
+    {
+      "name": "wrong_build_rejected",
+      "pass": true,
+      "artifact_validation_pass": false,
+      "all_eight_arms_trained": false,
+      "failed_check_names": [
+        "result.exact_source_build"
+      ]
+    },
+    {
+      "name": "unsupported_empty_complete_claim_rejected",
+      "pass": true,
+      "artifact_validation_pass": false,
+      "all_eight_arms_trained": false,
+      "failed_check_names": [
+        "validation_completed_without_exception"
+      ]
+    },
+    {
+      "name": "duplicate_json_field_rejected",
+      "pass": true,
+      "artifact_validation_pass": false,
+      "all_eight_arms_trained": false,
+      "failed_check_names": [
+        "validation_completed_without_exception"
+      ]
+    },
+    {
+      "name": "nonfinite_json_rejected",
+      "pass": true,
+      "artifact_validation_pass": false,
+      "all_eight_arms_trained": false,
+      "failed_check_names": [
+        "validation_completed_without_exception"
+      ]
+    },
+    {
+      "name": "changed_source_bytes_rejected",
+      "pass": true,
+      "artifact_validation_pass": false,
+      "all_eight_arms_trained": false,
+      "failed_check_names": [
+        "source_sha_exact",
+        "validation_completed_without_exception"
+      ]
+    },
+    {
+      "name": "unexpected_prediction_key_rejected",
+      "pass": true,
+      "artifact_validation_pass": false,
+      "all_eight_arms_trained": false,
+      "failed_check_names": [
+        "predictions.registered_keys_only",
+        "logit_array.unexpected",
+        "validation_completed_without_exception"
+      ]
+    }
+  ],
+  "all_pass": true
+}

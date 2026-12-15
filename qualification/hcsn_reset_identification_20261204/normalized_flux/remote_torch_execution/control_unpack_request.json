@@ -1,0 +1,10 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-B",
+    "-c",
+    "import os,pathlib,gzip,json,hashlib,base64\nroot=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/hcsn-normalized-flux-cpu-20261204-v1\")\nraw=(root/\"bundle.json.gz\").read_bytes()\nassert len(raw)==30563 and hashlib.sha256(raw).hexdigest()==\"ca5385169b53eb99d7d7840f61e532d86a90589fcb22fc74fcf40bfed73e081b\"\nbody=gzip.decompress(raw);assert len(body)<1048576;d=json.loads(body)\nassert set(d)=={\"files\",\"sha256\"} and len(d[\"files\"])==10 and set(d[\"files\"])==set(d[\"sha256\"])\npending={}\nfor name,encoded in d[\"files\"].items():\n assert pathlib.Path(name).name==name and name not in (\".\",\"..\",\"bundle.json.gz\",\"unpack_manifest.json\")\n b=base64.b64decode(encoded,validate=True);assert hashlib.sha256(b).hexdigest()==d[\"sha256\"][name];pending[name]=b\nrecords=[]\nfor name,b in pending.items():\n fd=os.open(root/name,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)\n with os.fdopen(fd,\"wb\") as out:out.write(b);out.flush();os.fsync(out.fileno())\n records.append({\"name\":name,\"bytes\":len(b),\"sha256\":hashlib.sha256((root/name).read_bytes()).hexdigest()})\nresult={\"bundle_sha256\":hashlib.sha256(raw).hexdigest(),\"verified_files\":records,\"computation_performed\":False}\nfd=os.open(root/\"unpack_manifest.json\",os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)\nwith os.fdopen(fd,\"w\") as out:out.write(json.dumps(result,indent=2)+\"\\n\")\nprint(json.dumps(result))"
+  ],
+  "idempotency_key": "hcsn-normalized-flux-cpu-unpack-20261204-v1"
+}

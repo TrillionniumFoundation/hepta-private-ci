@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.retained-original-tool-receipts.v1",
+  "saved_utc": "2026-12-05T00:47:37.997Z",
+  "receipts": {
+    "safe_owner_start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import base64,hashlib,io,json,os,pathlib,runpy,sys,tarfile\\nspec=json.load(sys.stdin)\\nraw=base64.b64decode(spec['base64'],validate=True)\\nassert len(raw)==spec['bytes'] and hashlib.sha256(raw).hexdigest()==spec['sha256']\\nroot=pathlib.Path(spec['remote']);os.umask(0o077);root.mkdir(mode=0o700,exist_ok=False)\\nwith tarfile.open(fileobj=io.BytesIO(raw),mode='r:gz') as arc:\\n members=arc.getmembers()\\n assert len(members)==len(spec['files']) and {x.name for x in members}==set(spec['files'])\\n for member in members:\\n  assert member.isfile() and '/' not in member.name and member.name not in ('.','..')\\n  content=arc.extractfile(member).read()\\n  target=root/member.name\\n  with target.open('xb') as f:f.write(content);f.flush();os.fsync(f.fileno())\\nassert hashlib.sha256((root/'PLAN.json').read_bytes()).hexdigest()==spec['plan_sha256']\\nsys.path.insert(0,str(root));os.chdir(root)\\nrunpy.run_path(str(root/'owner_once.py'),run_name='__main__')\\n\"\n    ],\n    \"created_unix_ms\": 1796431585318,\n    \"cwd\": null,\n    \"env_keys\": [\n      \"MKL_NUM_THREADS\",\n      \"NUMEXPR_NUM_THREADS\",\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\",\n      \"RUST_MIN_STACK\",\n      \"TOKIO_WORKER_THREADS\"\n    ],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a243aaa026-e37d-c792\",\n    \"idempotency_key\": \"wsp-train64-safe-action-owner-20261204-v1-once\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a243aaa026-e37d-c792\",\n    \"request_digest\": \"2230dcdce8387df8b194543f95fca1ac6098e742f7995a4d03c19a4f8f22a4ee\",\n    \"request_fingerprint\": 2463711837518593528,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a243aaa026-e37d-c792\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a243aaa026-e37d-c792\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "safe_owner_final_0": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1796431594786,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a243aaa026-e37d-c792\",\n  \"launch_nonce\": \"403d23932ca2bfa6edb09bd663238c3b\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 380,\n      \"stored\": 380\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "safe_owner_final_1": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/.local/state/wsp-train64-safe-action-owner-20261204-v1/output/RESULT.json\",\"sha256\":\"0ebb1be4f201351a76911285fdacea30bf87542dc43835c617986d6ef844c2a7\",\"size\":234251,\"version\":\"66306:28324275:234251:1796431594750734186:1796431594750734186\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "safe_owner_final_2": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a243aaa026-e37d-c792\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22737461747573223a2022524f554e44545249505f434f4d504c45544544222c20227265666572656e63655f67756172645f7175616c6966696564223a20747275652c202272656365697074223a207b2270617468223a20222f686f6d652f7169616e2d71692f2e6c6f63616c2f73746174652f7773702d747261696e36342d736166652d616374696f6e2d6f776e65722d32303236313230342d76312f6f75747075742f524553554c542e6a736f6e222c20226279746573223a203233343235312c2022736861323536223a202230656262316265346632303133353161373639313132383566646163656133306266383735343264633433383335633631373938366436656638343463326137227d2c20226f776e65725f746f6f6c5f63616c6c73223a20312c20227270635f636f756e74223a20332c2022636865636b73223a203135382c202277616c6c5f7365636f6e6473223a20382e3535323736323335363939343230382c20226572726f72223a206e756c6c7d0a\",\n    \"eof\": true,\n    \"next_offset\": 380,\n    \"offset\": 0,\n    \"size\": 380,\n    \"text\": \"{\\\"status\\\": \\\"ROUNDTRIP_COMPLETED\\\", \\\"reference_guard_qualified\\\": true, \\\"receipt\\\": {\\\"path\\\": \\\"/home/qian-qi/.local/state/wsp-train64-safe-action-owner-20261204-v1/output/RESULT.json\\\", \\\"bytes\\\": 234251, \\\"sha256\\\": \\\"0ebb1be4f201351a76911285fdacea30bf87542dc43835c617986d6ef844c2a7\\\"}, \\\"owner_tool_calls\\\": 1, \\\"rpc_count\\\": 3, \\\"checks\\\": 158, \\\"wall_seconds\\\": 8.552762356994208, \\\"error\\\": null}\\n\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "safe_owner_result_chunk_3_initial_failure": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.1 port 22"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    }
+  }
+}

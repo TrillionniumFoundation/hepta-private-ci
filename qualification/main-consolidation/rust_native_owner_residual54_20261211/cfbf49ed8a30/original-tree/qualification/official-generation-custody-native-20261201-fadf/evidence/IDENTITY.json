@@ -1,0 +1,301 @@
+{
+  "schema": "hepta.official-generation.native-publication.preparation.v1",
+  "scope": "Original failure observations plus new pure transport source controls; no publication run",
+  "original_publication": {
+    "head": "58779fb203d7fc077ead24bac91344b06c78c2ba",
+    "run_id": 46693643875,
+    "job_id": 142807556017,
+    "attempt": 1,
+    "conclusion": "failure",
+    "verified_blob_creations_reported_by_producer": 21,
+    "planned_blobs": 25,
+    "failed_request": "blob-21",
+    "http_status": 422,
+    "error_body_bytes": 240,
+    "error_body_sha256": "22970568d7bdb2b2d6d95efaf8d26b752ab0228c62f6ee4d74b2b109caa343d7",
+    "error_body_retained": false,
+    "specific_service_reason": "UNKNOWN",
+    "original_target_observed_after": "ABSENT_404"
+  },
+  "failed_zip": {
+    "artifact_id": 15511887225,
+    "bytes": 214407628,
+    "service_sha256": "2b4fae8b60ece79a14a1dbe5dbe63bf792541f72be7cdfb8ffa4272664c768f1",
+    "whole_bytes_independently_verified": false,
+    "central_directory_members_observed": 119,
+    "complete_selected_json_members": 5,
+    "actual_source_bytes_reread": false,
+    "source_before_after_metadata_equal": true
+  },
+  "readback_history": {
+    "local_session_id": 41303,
+    "local_transfer_outcome": "UNKNOWN",
+    "old_directory_on_new_executor": "ABSENT",
+    "original_pending_transfer_restarted": false,
+    "mac_first_range_http": 403,
+    "first_http_reason": "UNKNOWN",
+    "normal_url_refreshes": 1,
+    "mac_second_read_status": "PARTIAL_DIAGNOSTIC_COMPLETE",
+    "mac_second_http_requests": 18,
+    "mac_second_http_response_reserve_bytes": 47467,
+    "archive_code_executions": 0
+  },
+  "new_source": {
+    "status": "PUBLISHER_NOT_RUN",
+    "parent": "58779fb203d7fc077ead24bac91344b06c78c2ba",
+    "source_entries": [
+      {
+        "path": "qualification/official-generation-custody-native-20261201-fadf/publish.py",
+        "sha": "023e93e2d2d9b132e864b7cf086a7313f80993e4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "qualification/official-generation-custody-native-20261201-fadf/hooks/pre-push",
+        "sha": "079a195dcdba22994e49ba2252af33086e34fc88",
+        "mode": "100755",
+        "type": "blob"
+      },
+      {
+        "path": "qualification/official-generation-custody-native-20261201-fadf/hook_controls.py",
+        "sha": "ebd2765a5b260569f273c1026fa81dd53939a6ef",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "qualification/official-generation-custody-native-20261201-fadf/README.md",
+        "sha": "3f70da6d9da7bb504a5fd195b1694c942571db30",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": ".github/workflows/hepta-official-generation-custody-native.yml",
+        "sha": "e04e77c461df4cf5aeb9110cac0fdfed30056882",
+        "mode": "100644",
+        "type": "blob"
+      }
+    ],
+    "actual_ast_files": 3,
+    "actual_hook_controls_passed": 10,
+    "git_network_requests_in_controls": 0,
+    "native_pushes": 0,
+    "prettier_version": "3.5.3",
+    "prettier_package_bytes": 2030462,
+    "prettier_package_sha256": "14841de7b71a93123d22997db22d088debb13976778d869e3622199108e85b4b",
+    "actual_package_files_matched": 54,
+    "original_formatter_configuration_commit": "58779fb203d7fc077ead24bac91344b06c78c2ba",
+    "source_bytes_changed_by_preflight": false,
+    "original_just_fmt": {
+      "actual_baseline": "a5e971e1ebf27a14750d6c4050212fbaea5fc064",
+      "method": "new sparse local clone with unchanged original formatter files matching 58779; original checkout read-only",
+      "status": "PASS",
+      "scoped_files": 23,
+      "formatted_groups": 0,
+      "source_unchanged": true,
+      "tests_after_fmt": 0,
+      "actual_just_version": "1.59.0",
+      "driver_raw_git_blob": "332b94ae25c00c843ead574aa37315fb5501d79c"
+    }
+  },
+  "preserved_capsules": [
+    {
+      "path": "qualification/official-generation-custody-native-20261201-fadf/evidence/API_RESULT.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 21466,
+      "sha256": "b6d3d256fd45c3af1708e76e91c64ce6a2e1d3674d9e3d92b95ce58a2c3f01ba",
+      "raw_bytes": 21443,
+      "raw_sha256": "bf000a11df1dc49b31861c09522e9e61cc75bf401bb5e3f728cc2deb0f38336e",
+      "sha": "b7cb16bd2afcc5de34ab0111938d30b92c398e16"
+    },
+    {
+      "path": "qualification/official-generation-custody-native-20261201-fadf/evidence/API_BLOB_21_INTENT.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 299,
+      "sha256": "72c3b2b57033e9af443ec83a6f154b6474d6c67e3243421d14355bf515fde6f8",
+      "raw_bytes": 276,
+      "raw_sha256": "b8878740c7c0f41f5fcc7a8f29fa47a82f38892c9423326a4f2d722ed48dfda3",
+      "sha": "4ff034aa07309c407510a4fbec48829aa44a37b0"
+    },
+    {
+      "path": "qualification/official-generation-custody-native-20261201-fadf/evidence/API_BLOB_21_RECEIPT.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 497,
+      "sha256": "f484975bfc81c842ef857c34186445ca0436de5e034c7f808fd77f7f05cb8f0a",
+      "raw_bytes": 474,
+      "raw_sha256": "bc83dcf7435f66cf6b9c999c5c8677ac71836233b612c61038d9645d7c3d9aed",
+      "sha": "be597e1b1a14057f87840e25d0cfeb446b5bbbaa"
+    },
+    {
+      "path": "qualification/official-generation-custody-native-20261201-fadf/evidence/API_SOURCE_BEFORE.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 7421,
+      "sha256": "a13b64488b33e4f85dd0107e7e4de708e51350a9c4d8ce85186a9282580aa633",
+      "raw_bytes": 7398,
+      "raw_sha256": "71c100f341fd6669f8217205767008a4a9b6a26438e052d4a4a168ba95bb0feb",
+      "sha": "4dd8252b10f8ef89dd69ce2d5bd23d0f1e866da8"
+    },
+    {
+      "path": "qualification/official-generation-custody-native-20261201-fadf/evidence/API_SOURCE_AFTER.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 7421,
+      "sha256": "a13b64488b33e4f85dd0107e7e4de708e51350a9c4d8ce85186a9282580aa633",
+      "raw_bytes": 7398,
+      "raw_sha256": "71c100f341fd6669f8217205767008a4a9b6a26438e052d4a4a168ba95bb0feb",
+      "sha": "4dd8252b10f8ef89dd69ce2d5bd23d0f1e866da8"
+    },
+    {
+      "path": "qualification/official-generation-custody-native-20261201-fadf/evidence/API_FULL_JOB.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 22111,
+      "sha256": "d8ba8becff88649cf1458f376a3e2e4738c3c0d9d8b0d1b8b6bfee9fba4f6d2b",
+      "raw_bytes": 22088,
+      "raw_sha256": "7c5d00d567e021c2a79c66355a5ca9ad3a2a921b17660005eb13df1b68f87333",
+      "sha": "35cecc053b6908931e84f6f29d1acb78c6f394d9"
+    },
+    {
+      "path": "qualification/official-generation-custody-native-20261201-fadf/evidence/PARTIAL_DIAGNOSTIC.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 8804,
+      "sha256": "c4e68df2064ca50895ccf132dce7e02c68f5370317d71c0ed81ffcc617aac8a1",
+      "raw_bytes": 8781,
+      "raw_sha256": "ff9080e066edf0b9bcfa39f08a3e08932380fad617b57c61fc6d1ae1f5c58370",
+      "sha": "45de5236119fe5f2c260aff988f2a1d828d99fa2"
+    },
+    {
+      "path": "qualification/official-generation-custody-native-20261201-fadf/evidence/PARTIAL_READER.py.gz",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 5821,
+      "sha256": "84d417bc88b8c181234a93b87dcf602e93dd45076cbc6f6b5d5415d605a4aa57",
+      "raw_bytes": 5798,
+      "raw_sha256": "fef34d6dbde4172a5785223b39ac65743af5cdb31d0aa9c62348338b21c6b628",
+      "sha": "82dea528e601546b5ef3033ed5b55806ee581d52"
+    },
+    {
+      "path": "qualification/official-generation-custody-native-20261201-fadf/evidence/PARTIAL_RESOURCE.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 189,
+      "sha256": "335056cacd18845c180db6b9a190844d3819aa0e6111f5452ae534826deb09e1",
+      "raw_bytes": 166,
+      "raw_sha256": "632a63cc9cec747936f7fe5087e29b0f738040dd8d85cdfbc73018646ccdfdf6",
+      "sha": "3755f1eb5b21672348bdb9ac160339a9106cbb58"
+    },
+    {
+      "path": "qualification/official-generation-custody-native-20261201-fadf/evidence/FIRST_RANGE_HTTP403.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 732,
+      "sha256": "8c009e105d601d36158439a2b0b9e9b38868132f7cef385776baa86516271b26",
+      "raw_bytes": 709,
+      "raw_sha256": "9c9b25300c63a25a7fa7ce7cfc6e1caef65679039ce6b9a670b6eac1ff111a2f",
+      "sha": "3566b2e454de7495db2c5f48f8671e50c61f4aef"
+    },
+    {
+      "path": "qualification/official-generation-custody-native-20261201-fadf/evidence/LOCAL_INPUTS.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 2234,
+      "sha256": "d5ad8f2b20382bd1177457c3d8afaa62dc2c94a0ba458cec25b4e0bd230dfb34",
+      "raw_bytes": 2211,
+      "raw_sha256": "5d8564f7b3491a54390ff8a34fb9834b35a2b95eed180ebb6beb2758e5fb2931",
+      "sha": "bc96c102e672e8ecb9b5c21237e05fcc5761868b"
+    },
+    {
+      "path": "qualification/official-generation-custody-native-20261201-fadf/evidence/LOCAL_AST_CONTROLS.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 1319,
+      "sha256": "7f14b85820adbe65e0c97090489427d090e759c51161dca386010dc09eac4447",
+      "raw_bytes": 1296,
+      "raw_sha256": "c203dfd863fc8af346e4d0fe703e4a590d0eecd609827161c06f6acbfebcf82f",
+      "sha": "5d617026b03d0ca7c119612933eb5c8a0c9f5624"
+    },
+    {
+      "path": "qualification/official-generation-custody-native-20261201-fadf/evidence/LOCAL_HOOK_CONTROLS.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 4205,
+      "sha256": "60991fd4108e9e4666ea05aaf4a3482befa8022872bd680f56c405c6aa9f1d27",
+      "raw_bytes": 4182,
+      "raw_sha256": "fd4d6143efc5af2714fa62075b1de5bc26e8153a8d06cfa0237baf14efd93300",
+      "sha": "f9b81b8332ee3ee36ece4a44e157d452ecc3e69e"
+    },
+    {
+      "path": "qualification/official-generation-custody-native-20261201-fadf/evidence/LOCAL_PRETTIER.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 9590,
+      "sha256": "b85da7ef731da90cef6e233ec1222865bb536868ce813b0f83b86757ff293016",
+      "raw_bytes": 9567,
+      "raw_sha256": "fd5b7b26b99a01ef327f94d1c025b0c430bc0b26f2e117269f6d643b11c26a0c",
+      "sha": "54327c114e001f5f3cf1b44ad4dc45bfa1a57edd"
+    },
+    {
+      "path": "qualification/official-generation-custody-native-20261201-fadf/evidence/LOCAL_PRETTIER.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 89,
+      "sha256": "b02babaf6a0efb2633b74a44860f65dc2bbecf1178f7697a801be4339f9e154f",
+      "raw_bytes": 66,
+      "raw_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "sha": "bd6ce64f12377b90f6ae2214a2e0a1a17d7a901a"
+    },
+    {
+      "path": "qualification/official-generation-custody-native-20261201-fadf/evidence/PREPARATION_ERRORS.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 612,
+      "sha256": "4a326442a0ee00ec17dd94b38ae57cba0ad3bf001a810d82433dcc51bac16686",
+      "raw_bytes": 589,
+      "raw_sha256": "887dfa3901254bea798341a506d47e7ad13dcf677e99e1b08f6551fbc2a0ca30",
+      "sha": "fa8aaa2c24e699233c9251aa63393ddbb39f5f0a"
+    },
+    {
+      "path": "qualification/official-generation-custody-native-20261201-fadf/evidence/LOCAL_FINAL_JUST_FMT.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22c0bc526fcbcb637189d4f20ffb28a903d85194",
+      "bytes": 15317,
+      "sha256": "90bed42e4acf9718aa80530ea4d0c3721627dc7576d235ef0d9dde7c4833f503",
+      "raw_bytes": 15294,
+      "raw_sha256": "d3503da1e70ca9eda5772eb69157abea7b8f854b681aa487320fc6402c09d4a7"
+    },
+    {
+      "path": "qualification/official-generation-custody-native-20261201-fadf/evidence/LOCAL_FINAL_JUST_FMT.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f0a403690d169dd0ed267cb9e435ca1f5f1a9ed8",
+      "bytes": 96,
+      "sha256": "a9bb4921e4059913dcd1c7e94195b7e15ee28b07b904b8cb542a0a4ee4596481",
+      "raw_bytes": 73,
+      "raw_sha256": "b6a6d5ad920f48c9b49a3ca8c2308227b7849b9e0a498dc452f3a7bd2f7fb752"
+    },
+    {
+      "path": "qualification/official-generation-custody-native-20261201-fadf/evidence/LOCAL_FORMATTER_DRIVER.py.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93c5b0f121694553db3cf070742ef135caadfada",
+      "bytes": 5208,
+      "sha256": "648f04288b2dc063cf28ffa6c8b3ed112c955348234349559bec9e8a43417a1c",
+      "raw_bytes": 5185,
+      "raw_sha256": "0885545df88f232303bf7c535fcc82d18c8022633bab4dc2e8112a39158173ec"
+    }
+  ],
+  "execution": {
+    "official_generator_calls": 0,
+    "task_executions": 0,
+    "model_calls": 0,
+    "docker_calls": 0,
+    "training": 0,
+    "adoption": 0,
+    "payment": 0
+  }
+}

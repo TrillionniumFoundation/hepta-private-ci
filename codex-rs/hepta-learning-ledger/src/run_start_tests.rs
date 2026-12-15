@@ -9,6 +9,9 @@ use std::sync::atomic::Ordering;
 
 use pretty_assertions::assert_eq;
 
+#[path = "run_start_publication_tests.rs"]
+mod publication;
+
 static NEXT: AtomicU64 = AtomicU64::new(0);
 
 fn must<T, E: fmt::Debug>(result: Result<T, E>) -> T {
@@ -295,7 +298,7 @@ fn predecessor_and_binding_are_fenced() {
         DurableRunStartJournal::recover(
             fixture.file(),
             digest("wrong-binding"),
-            16,
+            /*max_records*/ 16,
             RunStartRecovery::Acknowledged(RunStartAnchor {
                 sequence: 1,
                 chain_digest: first.chain_digest,

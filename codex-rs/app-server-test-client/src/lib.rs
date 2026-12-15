@@ -1176,7 +1176,7 @@ async fn test_login(
             TestLoginMode::ChatgptDeviceCode => client.login_account_chatgpt_device_code()?,
             TestLoginMode::AmazonBedrock { api_key, region } => {
                 let request_id = client.request_id();
-                let login_response: LoginAccountResponse = client.send_request(
+                let _login_response: LoginAccountResponse = client.send_request(
                     ClientRequest::LoginAccount {
                         request_id: request_id.clone(),
                         params: codex_app_server_protocol::LoginAccountParams::AmazonBedrock {
@@ -1187,11 +1187,11 @@ async fn test_login(
                     request_id,
                     "account/login/start",
                 )?;
-                println!("< account/login/start response: {login_response:?}");
+                println!("< account/login/start response received");
 
                 let completion =
                     client.wait_for_account_login_completion(/*expected_login_id*/ None)?;
-                println!("< account/login/completed notification: {completion:?}");
+                println!("< account/login/completed notification: success={}", completion.success);
 
                 loop {
                     let notification = client.next_notification()?;
@@ -1205,7 +1205,7 @@ async fn test_login(
                 return Ok(());
             }
         };
-        println!("< account/login/start response: {login_response:?}");
+        println!("< account/login/start response received");
         let login_id = match login_response {
             LoginAccountResponse::Chatgpt { login_id, auth_url } => {
                 println!("Open the following URL in your browser to continue:\n{auth_url}");
@@ -1225,7 +1225,7 @@ async fn test_login(
         };
 
         let completion = client.wait_for_account_login_completion(Some(&login_id))?;
-        println!("< account/login/completed notification: {completion:?}");
+        println!("< account/login/completed notification: success={}", completion.success);
 
         if completion.success {
             println!("Login succeeded.");

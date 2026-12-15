@@ -925,6 +925,7 @@ mod tests {
             let mut ace: *mut c_void = std::ptr::null_mut();
             // SAFETY: The index is within the ACL's reported ACE count.
             assert_ne!(unsafe { GetAce(dacl, index, &mut ace) }, 0);
+            assert!(!ace.is_null(), "GetAce returned a null ACE");
             let allowed = ace.cast::<ACCESS_ALLOWED_ACE>();
             // ACCESS_ALLOWED_ACE_TYPE is 0; other ACE types have different layouts.
             if unsafe { (*allowed).Header.AceType } == 0 {

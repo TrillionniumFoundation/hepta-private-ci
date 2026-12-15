@@ -59,6 +59,7 @@ pub use final_use::deliver_final_use;
 pub use final_use::deliver_final_use_with_witness;
 pub use final_use::dispatch_final_use;
 pub use final_use::dispatch_final_use_with_witness;
+pub use final_use::effect_final_use_with_witness;
 pub use final_use_control::FinalUseApproval;
 pub use final_use_control::FinalUseApprovalVerifier;
 pub use final_use_control::FinalUseControlError;

@@ -12,7 +12,7 @@ use crate::SupervisorError;
 use crate::SupervisorEventKind;
 use crate::lease::PROCESS_LEASE_SCHEMA_VERSION;
 use crate::lease::ProcessLease;
-use crate::lease::remove_lease;
+use crate::lease::ProcessLeaseRemoval;
 use crate::restart_budget::RestartBudgetError;
 use crate::runtime::AgentRuntime;
 use crate::runtime::AgentSlot;
@@ -34,7 +34,6 @@ impl<D: ProcessDriver> Supervisor<D> {
         slot: &mut AgentSlot<D::Process>,
         now: Instant,
     ) -> Result<(), SupervisorError> {
-        let mut post_exit_fault = None;
         if let Some(mut runtime) = slot.runtime.take() {
             let outcome = match self.tick_runtime(agent_id, slot, &mut runtime, now) {
                 Ok(outcome) => outcome,
@@ -46,8 +45,10 @@ impl<D: ProcessDriver> Supervisor<D> {
             match outcome {
                 RuntimeTickOutcome::Keep => slot.runtime = Some(runtime),
                 RuntimeTickOutcome::Exited { restart_fault } => {
+                    // Keep the fault owned until it is actually reported, including
+                    // when a later release or companion operation fails.
+                    slot.observed_exit_restart_fault = restart_fault;
                     let _ = self.continue_release_change_after_exit(agent_id, slot, now)?;
-                    post_exit_fault = restart_fault;
                 }
             }
         }
@@ -76,7 +77,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             slot.restart_pending = false;
         }
         self.tick_matrix_companion(agent_id, slot, now)?;
-        if let Some(error) = post_exit_fault {
+        if let Some(error) = slot.observed_exit_restart_fault.take() {
             return Err(error);
         }
         Ok(())
@@ -144,6 +145,16 @@ impl<D: ProcessDriver> Supervisor<D> {
         runtime: &mut AgentRuntime<D::Process>,
         now: Instant,
     ) -> Result<RuntimeTickOutcome, SupervisorError> {
+        // A failed registry/driver/cleanup attempt cannot leave stale readiness.
+        runtime.healthy = false;
+        if let Some(exit) = slot.observed_exit {
+            // The retained owner already proved this exact terminal outcome.
+            // Retry only durable cleanup, never a signal or another driver poll.
+            self.finalize_exit(agent_id, slot, runtime, exit)?;
+            return Ok(RuntimeTickOutcome::Exited {
+                restart_fault: slot.observed_exit_restart_fault.take(),
+            });
+        }
         let registry_generation = self.record(agent_id)?.lifecycle.generation;
         if registry_generation != runtime.generation && !runtime.fenced {
             self.kill_matrix_now(agent_id, slot)?;
@@ -184,8 +195,12 @@ impl<D: ProcessDriver> Supervisor<D> {
             } else {
                 None
             };
+            slot.observed_exit = Some(exit);
+            slot.observed_exit_restart_fault = restart_fault;
             self.finalize_exit(agent_id, slot, runtime, exit)?;
-            return Ok(RuntimeTickOutcome::Exited { restart_fault });
+            return Ok(RuntimeTickOutcome::Exited {
+                restart_fault: slot.observed_exit_restart_fault.take(),
+            });
         }
         if runtime.fenced {
             return Ok(RuntimeTickOutcome::Keep);
@@ -299,7 +314,9 @@ impl<D: ProcessDriver> Supervisor<D> {
             release_id: runtime.release_id.clone(),
             identity: runtime.identity.clone(),
         };
-        remove_lease(record.layout.run_root(), &lease)?;
+        slot.exit_lease_removal
+            .get_or_insert_with(|| ProcessLeaseRemoval::new(record.layout.run_root(), &lease))
+            .finish(record.layout.run_root(), &lease)?;
         let mut generation = runtime.generation;
         if !fenced {
             let target = match record.lifecycle.lifecycle {
@@ -331,6 +348,8 @@ impl<D: ProcessDriver> Supervisor<D> {
             );
         }
         slot.event(generation, SupervisorEventKind::Exited(exit));
+        slot.observed_exit = None;
+        slot.exit_lease_removal = None;
         Ok(())
     }
 
@@ -341,3 +360,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         }
     }
 }
+
+#[cfg(test)]
+#[path = "exit_finalization_tests.rs"]
+mod exit_finalization_tests;

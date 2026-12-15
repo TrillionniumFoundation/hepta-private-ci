@@ -23,6 +23,8 @@ EXPECTED_JOBS = frozenset(
         "cargo-deny",
         "codespell",
         "repo-checks",
+        "granite-v3-export",
+        "granite-v3-independent-review",
         "rust-ci",
         "sdk",
         "hepta-scoped",
@@ -30,7 +32,17 @@ EXPECTED_JOBS = frozenset(
         "lightweight",
     }
 )
-FULL_REPO_ONLY = frozenset({"bazel", "cargo-deny", "repo-checks", "rust-ci", "sdk"})
+FULL_REPO_ONLY = frozenset(
+    {
+        "bazel",
+        "cargo-deny",
+        "repo-checks",
+        "granite-v3-export",
+        "granite-v3-independent-review",
+        "rust-ci",
+        "sdk",
+    }
+)
 
 
 def allowed_skipped(

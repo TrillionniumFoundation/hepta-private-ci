@@ -1,0 +1,639 @@
+{
+  "schema": "ordinary-rust-lock-source-retention/v1",
+  "original_tip": "65276e747337fd5e390e276a89b529ee3e30dfa2",
+  "original_tree": "11f00ba2173e5cc52f52805ed456af79f3ae7b5c",
+  "original_parents": [
+    "4c3344ec5aa24c49a446714888af715223da09c2"
+  ],
+  "reviewed_current_base": "e119cff73a6e6808e86f957d667b24f5e9b9e4cf",
+  "reviewed_current_tree": "2b2776937cd2353fcbc960f2f05bde35eda34de7",
+  "composition_base_status": "Rebind to root's actual published batch after parent4c334; no uncreated canonical parent is named here.",
+  "original_path_versions": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "mode": "100644",
+      "before": {
+        "oid": "1e11abd5158c7fc458f947745cbba2521a00cbe6",
+        "bytes": 417849,
+        "sha256": "8b458776ce179b326a6f5aef718b302f80fa0af40143bef1d512f0980dd3e0b1"
+      },
+      "original_after": {
+        "oid": "30555bd419b51fc46f35453cbfc7ca63a067b54d",
+        "bytes": 413827,
+        "sha256": "b7b60ce1be0bd16c6e0533354530d4127c91f2be66015c480d35d3c94259ade1"
+      },
+      "retained_current": {
+        "oid": "3d4cc931237d5a8ac4d3971ba07809eeb05238b6",
+        "bytes": 420478,
+        "sha256": "9503879834aaad453df437f6c1ae2e4339eb74d8b4a60bf79e24c02ef17ecd1d"
+      },
+      "disposition": "Keep current active lock; original before/after remain exact native blobs reachable through original true parent history."
+    }
+  ],
+  "original_change_summary": {
+    "package_identities_added": 7,
+    "removed": 19,
+    "modified_tables": 4,
+    "package_counts": {
+      "parent": 1516,
+      "original_tip": 1504,
+      "reviewed_current": 1531
+    }
+  },
+  "capability_retention": {
+    "local_patches": {
+      "i18n-config": "third_party/i18n-config-0.4.8",
+      "secret-service": "third_party/secret-service-6.0.0",
+      "zbus-secret-service-keyring-store": "third_party/zbus-secret-service-keyring-store-1.0.1"
+    },
+    "all_7_new_package_identities_present_current": true,
+    "all_4_modified_package_identities_present_current": true,
+    "registry_checksum_scope": "Only the four newly introduced registry package identities have Cargo checksums; local source integrity comes from exact native source and the retained parent source index.",
+    "current_transitive_pins_preserved": true,
+    "async_lock_retention": "Current moka 0.12.13 requires async-lock 3.4.2; that old removed identity remains intentionally.",
+    "all_tip_and_current_dependency_strings_uniquely_resolved": true,
+    "current_manifest_and_lock_not_replaced": true
+  },
+  "resolved_final_package_differences": [
+    {
+      "identity": [
+        "i18n-config",
+        "0.4.8",
+        ""
+      ],
+      "tip_dependencies": [
+        "log",
+        "serde",
+        "serde_derive",
+        "thiserror 1.0.69",
+        "toml 1.1.8+spec-1.1.0",
+        "unic-langid"
+      ],
+      "current_dependencies": [
+        "log",
+        "serde",
+        "serde_derive",
+        "thiserror 1.0.69",
+        "toml 1.1.8+spec-1.1.0",
+        "unic-langid"
+      ],
+      "resolved_removed": [
+        [
+          "log",
+          "0.4.34",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ]
+      ],
+      "resolved_added": [
+        [
+          "log",
+          "0.4.29",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ]
+      ],
+      "registry_checksum_equal": null
+    },
+    {
+      "identity": [
+        "secret-service",
+        "6.0.0",
+        ""
+      ],
+      "tip_dependencies": [
+        "aes 0.9.3",
+        "cbc 0.2.1",
+        "futures-util",
+        "getrandom 0.4.3",
+        "hkdf 0.13.0",
+        "hybrid-array 0.4.15",
+        "num",
+        "serde",
+        "sha2 0.11.1",
+        "zbus",
+        "zruntime"
+      ],
+      "current_dependencies": [
+        "aes 0.9.3",
+        "cbc",
+        "futures-util",
+        "getrandom 0.4.3",
+        "hkdf 0.13.0",
+        "hybrid-array 0.4.15",
+        "num",
+        "serde",
+        "sha2 0.11.0",
+        "zbus",
+        "zruntime"
+      ],
+      "resolved_removed": [
+        [
+          "sha2",
+          "0.11.1",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ]
+      ],
+      "resolved_added": [
+        [
+          "sha2",
+          "0.11.0",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ]
+      ],
+      "registry_checksum_equal": null
+    },
+    {
+      "identity": [
+        "zbus",
+        "6.0.0",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      "tip_dependencies": [
+        "async-trait",
+        "bitflags 2.13.2",
+        "endi",
+        "futures-core",
+        "hex",
+        "libc",
+        "ordered-stream",
+        "rustix 1.1.5",
+        "serde",
+        "serde_repr",
+        "socket2",
+        "tokio",
+        "tracing",
+        "uds_windows",
+        "uuid",
+        "windows-sys 0.61.2",
+        "winnow 1.0.4",
+        "zbus_macros",
+        "zbus_utils",
+        "zcheapstr",
+        "zruntime"
+      ],
+      "current_dependencies": [
+        "async-trait",
+        "bitflags 2.13.2",
+        "endi",
+        "futures-core",
+        "hex",
+        "libc",
+        "ordered-stream",
+        "rustix 1.1.6",
+        "serde",
+        "serde_repr",
+        "socket2 0.6.5",
+        "tokio",
+        "tracing",
+        "uds_windows",
+        "uuid",
+        "windows-sys 0.61.2",
+        "winnow 1.0.4",
+        "zbus_macros",
+        "zbus_utils",
+        "zcheapstr",
+        "zruntime"
+      ],
+      "resolved_removed": [
+        [
+          "libc",
+          "0.2.191",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ],
+        [
+          "rustix",
+          "1.1.5",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ],
+        [
+          "serde_repr",
+          "0.1.21",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ],
+        [
+          "uds_windows",
+          "1.2.1",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ]
+      ],
+      "resolved_added": [
+        [
+          "libc",
+          "0.2.186",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ],
+        [
+          "rustix",
+          "1.1.6",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ],
+        [
+          "serde_repr",
+          "0.1.20",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ],
+        [
+          "uds_windows",
+          "1.1.0",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ]
+      ],
+      "registry_checksum_equal": true
+    },
+    {
+      "identity": [
+        "zbus-secret-service-keyring-store",
+        "1.0.1",
+        ""
+      ],
+      "tip_dependencies": [
+        "keyring-core",
+        "secret-service",
+        "zbus"
+      ],
+      "current_dependencies": [
+        "keyring-core",
+        "secret-service",
+        "zbus"
+      ],
+      "resolved_removed": [],
+      "resolved_added": [],
+      "registry_checksum_equal": null
+    },
+    {
+      "identity": [
+        "zbus_macros",
+        "6.0.0",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      "tip_dependencies": [
+        "proc-macro2",
+        "quote",
+        "syn 3.0.9",
+        "zbus_utils"
+      ],
+      "current_dependencies": [
+        "proc-macro2",
+        "quote",
+        "syn 3.0.3",
+        "zbus_utils"
+      ],
+      "resolved_removed": [
+        [
+          "proc-macro2",
+          "1.0.107",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ],
+        [
+          "quote",
+          "1.0.47",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ],
+        [
+          "syn",
+          "3.0.9",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ]
+      ],
+      "resolved_added": [
+        [
+          "proc-macro2",
+          "1.0.106",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ],
+        [
+          "quote",
+          "1.0.45",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ],
+        [
+          "syn",
+          "3.0.3",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ]
+      ],
+      "registry_checksum_equal": true
+    },
+    {
+      "identity": [
+        "zbus_utils",
+        "6.0.0",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      "tip_dependencies": [
+        "proc-macro2",
+        "quote",
+        "serde",
+        "syn 3.0.9",
+        "winnow 1.0.4"
+      ],
+      "current_dependencies": [
+        "proc-macro2",
+        "quote",
+        "serde",
+        "syn 3.0.3",
+        "winnow 1.0.4"
+      ],
+      "resolved_removed": [
+        [
+          "proc-macro2",
+          "1.0.107",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ],
+        [
+          "quote",
+          "1.0.47",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ],
+        [
+          "syn",
+          "3.0.9",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ]
+      ],
+      "resolved_added": [
+        [
+          "proc-macro2",
+          "1.0.106",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ],
+        [
+          "quote",
+          "1.0.45",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ],
+        [
+          "syn",
+          "3.0.3",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ]
+      ],
+      "registry_checksum_equal": true
+    },
+    {
+      "identity": [
+        "zruntime",
+        "0.2.0",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      "tip_dependencies": [
+        "futures-core",
+        "futures-io",
+        "rustix 1.1.5",
+        "socket2",
+        "tracing",
+        "windows-sys 0.61.2"
+      ],
+      "current_dependencies": [
+        "futures-core",
+        "futures-io",
+        "rustix 1.1.6",
+        "socket2 0.6.5",
+        "tracing",
+        "windows-sys 0.61.2"
+      ],
+      "resolved_removed": [
+        [
+          "rustix",
+          "1.1.5",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ]
+      ],
+      "resolved_added": [
+        [
+          "rustix",
+          "1.1.6",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ]
+      ],
+      "registry_checksum_equal": true
+    },
+    {
+      "identity": [
+        "enumflags2",
+        "0.7.12",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      "tip_dependencies": [
+        "enumflags2_derive"
+      ],
+      "current_dependencies": [
+        "enumflags2_derive"
+      ],
+      "resolved_removed": [],
+      "resolved_added": [],
+      "registry_checksum_equal": true
+    },
+    {
+      "identity": [
+        "futures-lite",
+        "2.6.1",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      "tip_dependencies": [
+        "futures-core",
+        "pin-project-lite"
+      ],
+      "current_dependencies": [
+        "futures-core",
+        "pin-project-lite"
+      ],
+      "resolved_removed": [],
+      "resolved_added": [],
+      "registry_checksum_equal": true
+    },
+    {
+      "identity": [
+        "tokio",
+        "1.53.3",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      "tip_dependencies": [
+        "bytes",
+        "libc",
+        "mio",
+        "parking_lot",
+        "pin-project-lite",
+        "signal-hook-registry",
+        "socket2",
+        "tokio-macros",
+        "tracing",
+        "windows-sys 0.61.2"
+      ],
+      "current_dependencies": [
+        "bytes",
+        "libc",
+        "mio",
+        "parking_lot",
+        "pin-project-lite",
+        "signal-hook-registry",
+        "socket2 0.6.5",
+        "tokio-macros",
+        "tracing",
+        "windows-sys 0.61.2"
+      ],
+      "resolved_removed": [
+        [
+          "libc",
+          "0.2.191",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ],
+        [
+          "mio",
+          "1.2.4",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ],
+        [
+          "tokio-macros",
+          "2.7.2",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ]
+      ],
+      "resolved_added": [
+        [
+          "libc",
+          "0.2.186",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ],
+        [
+          "mio",
+          "1.2.0",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ],
+        [
+          "tokio-macros",
+          "2.7.0",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ]
+      ],
+      "registry_checksum_equal": true
+    },
+    {
+      "identity": [
+        "toml",
+        "1.1.8+spec-1.1.0",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      "tip_dependencies": [
+        "indexmap 2.14.2",
+        "serde_core",
+        "serde_spanned",
+        "toml_datetime 1.1.2+spec-1.1.0",
+        "toml_parser",
+        "toml_writer",
+        "winnow 1.0.4"
+      ],
+      "current_dependencies": [
+        "indexmap 2.14.2",
+        "serde_core",
+        "serde_spanned",
+        "toml_datetime 1.1.2+spec-1.1.0",
+        "toml_parser",
+        "toml_writer",
+        "winnow 1.0.4"
+      ],
+      "resolved_removed": [],
+      "resolved_added": [],
+      "registry_checksum_equal": true
+    }
+  ],
+  "related_original_parent_source": {
+    "tip": "4c3344ec5aa24c49a446714888af715223da09c2",
+    "parent": "f768d30dbd79d5d56923770ba3becb8018230e27",
+    "retention_index": "qualification/main-consolidation/secret-service4c334-retention-7e588/SOURCE_RETENTION.json",
+    "retention_index_sha256": "72321025949b5e4d360096c263fdccbf933fe63deee688dbc6a9e92f8c5afca0",
+    "review_sha256": "61d01ba859046f2141712af346f193419d52487b0a386b5857744cff95ea94bd",
+    "50_original_paths_and_11_context_pins_rebound_exact": true,
+    "source_scope": "Reuse the accepted full parent review; child changes no source, feature, registration, test body or manifest."
+  },
+  "native_history": {
+    "full_original_ancestor_count": 33918,
+    "full_original_parent_graph_missing": 0,
+    "new_against_reviewed_e119": [
+      "4c3344ec5aa24c49a446714888af715223da09c2",
+      "65276e747337fd5e390e276a89b529ee3e30dfa2"
+    ],
+    "parent_is_in_root_pending_103": true,
+    "new_after_root_pending_103": [
+      "65276e747337fd5e390e276a89b529ee3e30dfa2"
+    ],
+    "four_guard_sizes": {
+      "actual": 784,
+      "pending": 101,
+      "preserved": 1213,
+      "conservative": 1825
+    },
+    "four_guard_intersections": {
+      "actual": [],
+      "pending": [],
+      "preserved": [],
+      "conservative": []
+    },
+    "guard_sha256": "100bdc5bcd546f45e150485b1debd6fdaa60b3bf1bc13ff18c26aa16daf9e221",
+    "frontier_pack_objects": 4,
+    "frontier_pack_sha256": "b547a6e14ffe6cb7a02f96cd3edbcf4f95530b10eff9d4529bb67219f54e13f8",
+    "pack_scope": "Exact original commit plus changed lock/root/codex tree, no synthetic integration commit."
+  },
+  "normal_merge_review": {
+    "base": "e119cff73a6e6808e86f957d667b24f5e9b9e4cf",
+    "normal_exit": 1,
+    "normal_tree": "1da32c113d1f580baaf28dc970c20ba944cfcf83",
+    "explicit_resolution_path_count": 28,
+    "resolved_active_tree": "2b2776937cd2353fcbc960f2f05bde35eda34de7",
+    "resolution_patch_sha256": "6fee04332eb9b7bc429ba2641347dc1f1bb4881c824e452afc0bf6f99b9def65",
+    "forward_and_inverse_exact": true,
+    "current_active_source_changes": 0,
+    "source_path_scope": "27 previously reviewed parent-source conflicts and one original lock delta are all explicitly resolved; see complete native resolution artifact."
+  },
+  "qualification_boundary": {
+    "dependency_solver_run": false,
+    "compiled": false,
+    "tests_executed": false,
+    "DBus_or_external_service_executed": false,
+    "formatter_executed": false,
+    "historical_claims_inherited": false,
+    "source_history_retention_only": true,
+    "note": "No platform, credential, encryption-strength, target behavior or new runtime qualification is asserted."
+  },
+  "actual_composition_rebind": {
+    "base": "b19a3cbca0eba6374c89c1e8c1691688abe78800",
+    "tree": "fa20758aebb550831dd400d6cea45a61be077d91",
+    "reviewed_base_preserved": "e119cff73a6e6808e86f957d667b24f5e9b9e4cf",
+    "new_original_commits": [
+      "65276e747337fd5e390e276a89b529ee3e30dfa2"
+    ],
+    "whole_original_ancestry": 33918,
+    "four_guard_intersections": {
+      "actual": [],
+      "pending": [],
+      "preserved": [],
+      "conservative": []
+    },
+    "current_lock_and_manifest": [
+      {
+        "path": "codex-rs/Cargo.lock",
+        "mode": "100644",
+        "oid": "3d4cc931237d5a8ac4d3971ba07809eeb05238b6",
+        "bytes": 420478,
+        "sha256": "9503879834aaad453df437f6c1ae2e4339eb74d8b4a60bf79e24c02ef17ecd1d",
+        "expected_oid": "3d4cc931237d5a8ac4d3971ba07809eeb05238b6",
+        "exact": true
+      },
+      {
+        "path": "codex-rs/Cargo.toml",
+        "mode": "100644",
+        "oid": "d37d4c8f7924e6122622fa3cece240bef9cbb094",
+        "bytes": 24322,
+        "sha256": "9029cbc073b50e777d5d978344507387e7f4bbcb094037859d4d294008c8ea17",
+        "expected_oid": "d37d4c8f7924e6122622fa3cece240bef9cbb094",
+        "exact": true
+      }
+    ],
+    "active_source_changes": 0,
+    "normal_merge_resolution": {
+      "path": "/Users/qianqi/hepta-private-ci-audit-7e588/repoaudit-652-and-719ops-currentb19-exact-rebind-v1/652-normal-resolution-to-current.patch",
+      "bytes": 3544,
+      "sha256": "dc6ecaaa1ec571d687d942fe3406353ceae1994c58aa5b4292f03848c68cf0e8"
+    },
+    "execution_qualification": "Not run; source/dependency/native evidence only."
+  }
+}

@@ -33,7 +33,7 @@ fn fixture() -> Result<(SnapshotRequestV1, OwnerSummaryV1, PlanningRequestV1), B
     };
     let summary = OwnerSummaryV1 {
         owner_id: owner.clone(),
-        revision: Revision::new(1)?,
+        revision: Revision::new(/*value*/ 1)?,
         objective_digest: digest,
         body_generation: generation,
         configuration_digest: digest,

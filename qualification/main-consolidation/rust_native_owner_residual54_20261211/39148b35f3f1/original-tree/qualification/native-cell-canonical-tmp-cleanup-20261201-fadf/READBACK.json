@@ -1,0 +1,467 @@
+{
+  "schema": "hepta.native-cell-owned-temp-cleanup.review.v1",
+  "prepared_utc": "2026-12-01 04:38:37 UTC",
+  "base_commit": "7f5aa0980be069c3e40881f2acc52d80ad6c4622",
+  "proposed_branch": "fix/native-cell-owned-tmp-cleanup-20261201-fadf",
+  "subject_commit": "343cbf11238db2a320bbbe7f34df92bd3614bf98",
+  "subject_tree": "ee7c94f5d564500bc80d6a2b6941c6611fbc2a13",
+  "original_runner_sha256": "45c1818501555979749acadb3c967ad751cbe91d3e894e08230442381cb2aad0",
+  "original_run": 46568550714,
+  "original_jobs": {
+    "macos": {
+      "id": 142373594280,
+      "job_conclusion": "failure",
+      "native_passed": 815,
+      "native_failed": 0,
+      "native_skipped": 6,
+      "native_body_seconds": 62.945,
+      "build_test_wall_seconds": 575.3438855420001,
+      "build_test_child_cpu_seconds": 1060.0476520000002,
+      "original_wrapper_seconds": 770.666615333,
+      "outer_wrapper_seconds": 773.109192,
+      "artifact_id": 15450541191,
+      "artifact_bytes": 89143,
+      "artifact_sha256": "7c50ccf1c702f2e11349262462467170b72c0cf3234531a41039b66d8a07bc9a",
+      "evidence": {
+        "native-cell-canonical-tmp/TEMP_RESULT.json": {
+          "cleaned": false,
+          "cleanup_error": "PermissionError(13, 'Permission denied')",
+          "diagnostics": {},
+          "elapsed_seconds": 773.109192,
+          "environment_keys": [
+            "TMPDIR",
+            "TMP",
+            "TEMP"
+          ],
+          "original_exception": {
+            "message": "[Errno 13] Permission denied: '/private/tmp/hc-nn36t6lk/.tmp26SEi9/fleet/releases/initial-3'",
+            "traceback": "Traceback (most recent call last):\n  File \"/Users/runner/work/hepta-private-ci/hepta-private-ci/qualification-tools/qualification/native-cell-canonical-tmp-20261201/run.py\", line 76, in run\n    with owner:\n         ^^^^^\n  File \"/Users/runner/work/hepta-private-ci/hepta-private-ci/qualification-tools/qualification/native-cell-canonical-tmp-20261201/short_tmp.py\", line 65, in __exit__\n    self.cleanup()\n    ~~~~~~~~~~~~^^\n  File \"/Users/runner/work/hepta-private-ci/hepta-private-ci/qualification-tools/qualification/native-cell-canonical-tmp-20261201/short_tmp.py\", line 55, in cleanup\n    shutil.rmtree(self.path)\n    ~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py\", line 859, in rmtree\n    _rmtree_impl(path, dir_fd, onexc)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py\", line 721, in _rmtree_safe_fd\n    _rmtree_safe_fd_step(stack, onexc)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py\", line 803, in _rmtree_safe_fd_step\n    onexc(func, path, err, direntry=orig_entry, dir_fd=parent_fd)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py\", line 796, in _rmtree_safe_fd_step\n    onexc(os.unlink, fullname, err, direntry=entry, dir_fd=topfd)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py\", line 792, in _rmtree_safe_fd_step\n    os.unlink(entry.name, dir_fd=topfd)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied: '/private/tmp/hc-nn36t6lk/.tmp26SEi9/fleet/releases/initial-3'\n",
+            "type": "PermissionError"
+          },
+          "original_runner_sha256": "45c1818501555979749acadb3c967ad751cbe91d3e894e08230442381cb2aad0",
+          "parent": {
+            "canonical": true,
+            "mode": "0o1777",
+            "path": "/private/tmp"
+          },
+          "preservation_errors": [],
+          "retries": 0,
+          "root_exists": true,
+          "scope": "valid test-environment prerequisite; no production path-rule change",
+          "subject": "343cbf11238db2a320bbbe7f34df92bd3614bf98",
+          "temporary_root": {
+            "device": 16777231,
+            "inode": 3598591,
+            "mode": "0o700",
+            "path": "/private/tmp/hc-nn36t6lk",
+            "path_bytes": 24,
+            "uid": 501
+          },
+          "test_deadlines": "unchanged original nextest configuration",
+          "test_threads": 2,
+          "wrapper_source": "7f5aa0980be069c3e40881f2acc52d80ad6c4622"
+        },
+        "native-cell-canonical-tmp/TEMP_SETUP.json": {
+          "environment_keys": [
+            "TMPDIR",
+            "TMP",
+            "TEMP"
+          ],
+          "original_runner_sha256": "45c1818501555979749acadb3c967ad751cbe91d3e894e08230442381cb2aad0",
+          "parent": {
+            "canonical": true,
+            "mode": "0o1777",
+            "path": "/private/tmp"
+          },
+          "retries": 0,
+          "scope": "valid test-environment prerequisite; no production path-rule change",
+          "subject": "343cbf11238db2a320bbbe7f34df92bd3614bf98",
+          "temporary_root": {
+            "device": 16777231,
+            "inode": 3598591,
+            "mode": "0o700",
+            "path": "/private/tmp/hc-nn36t6lk",
+            "path_bytes": 24,
+            "uid": 501
+          },
+          "test_deadlines": "unchanged original nextest configuration",
+          "test_threads": 2,
+          "wrapper_source": "7f5aa0980be069c3e40881f2acc52d80ad6c4622"
+        },
+        "native-cell-canonical-tmp/WRAPPER_SOURCE.json": {
+          "run.py": "90cdce202c7a34cde6fe7c7e590e8d581ea58f6b584a807821a46b0632461a77",
+          "short_tmp.py": "724149608972b996997546a118fdd0320684af742e7cc6bfbd2807dc3a087a73",
+          "test_short_tmp.py": "88784ee2e2bfe250656a7e7b8b5ac3ab705c9cec958b45ccfdccf71352782adf"
+        },
+        "native-cell-canonical-tmp/original/EXECUTION.json": {
+          "commands": [
+            {
+              "argv": [
+                "just",
+                "test",
+                "--locked",
+                "-p",
+                "codex-hepta-neuron",
+                "-p",
+                "codex-hepta-agentd",
+                "-p",
+                "codex-skills-extension",
+                "-p",
+                "codex-utils-pty",
+                "-p",
+                "codex-http-client",
+                "--test-threads",
+                "2",
+                "--retries",
+                "0"
+              ],
+              "child_cpu_seconds": 1060.0476520000002,
+              "exit_code": 0,
+              "name": "combined-original-packages",
+              "wall_seconds": 575.3438855420001
+            },
+            {
+              "argv": [
+                "just",
+                "fix",
+                "-p",
+                "codex-hepta-neuron",
+                "-p",
+                "codex-hepta-agentd",
+                "-p",
+                "codex-skills-extension",
+                "-p",
+                "codex-utils-pty",
+                "-p",
+                "codex-http-client"
+              ],
+              "child_cpu_seconds": 346.59773299999995,
+              "exit_code": 0,
+              "name": "scoped-fix",
+              "wall_seconds": 192.114373042
+            },
+            {
+              "argv": [
+                "just",
+                "fmt",
+                "--base",
+                "b738c187016371a60165fdf82ca2a57112f5082a"
+              ],
+              "child_cpu_seconds": 2.259666000000209,
+              "exit_code": 0,
+              "name": "final-format",
+              "wall_seconds": 2.84523183400006
+            },
+            {
+              "argv": [
+                "git",
+                "diff",
+                "--check"
+              ],
+              "child_cpu_seconds": 0.031236000000149033,
+              "exit_code": 0,
+              "name": "diff-check",
+              "wall_seconds": 0.01555162499994367
+            }
+          ],
+          "complete_wall_seconds": 770.666615333,
+          "original_exception": null,
+          "preservation_errors": [],
+          "scope": "complete original tests of five changed packages on the combined exact source; zero retries; no test-specific deadline changes; wrapper CPU is not a billable ownership proof",
+          "status": "completed"
+        },
+        "native-cell-canonical-tmp/original/SOURCE.json": {
+          "commit": "343cbf11238db2a320bbbe7f34df92bd3614bf98",
+          "tree": "ee7c94f5d564500bc80d6a2b6941c6611fbc2a13"
+        },
+        "native-cell-canonical-tmp/original/TOOLING_SOURCE.json": {
+          "changed_paths": [],
+          "files": {},
+          "policy": "Retain all actual changes, including outside roots, before failure propagation.",
+          "source_unchanged": true,
+          "tests_after_fix_or_format": false
+        }
+      },
+      "manifest_verification": [
+        {
+          "manifest": "native-cell-canonical-tmp/original/MANIFEST.json",
+          "entries": 14,
+          "exact": true,
+          "uncovered": []
+        }
+      ]
+    },
+    "linux": {
+      "id": 142373594640,
+      "job_conclusion": "failure",
+      "native_passed": 814,
+      "native_failed": 0,
+      "native_skipped": 6,
+      "native_body_seconds": 88.364,
+      "build_test_wall_seconds": 631.153504785,
+      "build_test_child_cpu_seconds": 1256.6447320000002,
+      "original_wrapper_seconds": 857.188728841,
+      "outer_wrapper_seconds": 857.199471689,
+      "artifact_id": 15450915389,
+      "artifact_bytes": 91148,
+      "artifact_sha256": "199d9dfa99e064e57d22ad74e7ddcde72241b75dc9fe99703fdc0059eee67b87",
+      "evidence": {
+        "native-cell-canonical-tmp/TEMP_RESULT.json": {
+          "cleaned": false,
+          "cleanup_error": "PermissionError(13, 'Permission denied')",
+          "diagnostics": {},
+          "elapsed_seconds": 857.199471689,
+          "environment_keys": [
+            "TMPDIR",
+            "TMP",
+            "TEMP"
+          ],
+          "original_exception": {
+            "message": "[Errno 13] Permission denied: 'release.json'",
+            "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/qualification-tools/qualification/native-cell-canonical-tmp-20261201/run.py\", line 76, in run\n    with owner:\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/qualification-tools/qualification/native-cell-canonical-tmp-20261201/short_tmp.py\", line 65, in __exit__\n    self.cleanup()\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/qualification-tools/qualification/native-cell-canonical-tmp-20261201/short_tmp.py\", line 55, in cleanup\n    shutil.rmtree(self.path)\n  File \"/usr/lib/python3.12/shutil.py\", line 785, in rmtree\n    _rmtree_safe_fd(fd, path, onexc)\n  File \"/usr/lib/python3.12/shutil.py\", line 686, in _rmtree_safe_fd\n    _rmtree_safe_fd(dirfd, fullname, onexc)\n  File \"/usr/lib/python3.12/shutil.py\", line 686, in _rmtree_safe_fd\n    _rmtree_safe_fd(dirfd, fullname, onexc)\n  File \"/usr/lib/python3.12/shutil.py\", line 686, in _rmtree_safe_fd\n    _rmtree_safe_fd(dirfd, fullname, onexc)\n  [Previous line repeated 1 more time]\n  File \"/usr/lib/python3.12/shutil.py\", line 717, in _rmtree_safe_fd\n    onexc(os.unlink, fullname, err)\n  File \"/usr/lib/python3.12/shutil.py\", line 715, in _rmtree_safe_fd\n    os.unlink(entry.name, dir_fd=topfd)\nPermissionError: [Errno 13] Permission denied: 'release.json'\n",
+            "type": "PermissionError"
+          },
+          "original_runner_sha256": "45c1818501555979749acadb3c967ad751cbe91d3e894e08230442381cb2aad0",
+          "parent": {
+            "canonical": true,
+            "mode": "0o1777",
+            "path": "/tmp"
+          },
+          "preservation_errors": [],
+          "retries": 0,
+          "root_exists": true,
+          "scope": "valid test-environment prerequisite; no production path-rule change",
+          "subject": "343cbf11238db2a320bbbe7f34df92bd3614bf98",
+          "temporary_root": {
+            "device": 66305,
+            "inode": 4739729,
+            "mode": "0o700",
+            "path": "/tmp/hc-ziiv6v07",
+            "path_bytes": 16,
+            "uid": 1001
+          },
+          "test_deadlines": "unchanged original nextest configuration",
+          "test_threads": 2,
+          "wrapper_source": "7f5aa0980be069c3e40881f2acc52d80ad6c4622"
+        },
+        "native-cell-canonical-tmp/TEMP_SETUP.json": {
+          "environment_keys": [
+            "TMPDIR",
+            "TMP",
+            "TEMP"
+          ],
+          "original_runner_sha256": "45c1818501555979749acadb3c967ad751cbe91d3e894e08230442381cb2aad0",
+          "parent": {
+            "canonical": true,
+            "mode": "0o1777",
+            "path": "/tmp"
+          },
+          "retries": 0,
+          "scope": "valid test-environment prerequisite; no production path-rule change",
+          "subject": "343cbf11238db2a320bbbe7f34df92bd3614bf98",
+          "temporary_root": {
+            "device": 66305,
+            "inode": 4739729,
+            "mode": "0o700",
+            "path": "/tmp/hc-ziiv6v07",
+            "path_bytes": 16,
+            "uid": 1001
+          },
+          "test_deadlines": "unchanged original nextest configuration",
+          "test_threads": 2,
+          "wrapper_source": "7f5aa0980be069c3e40881f2acc52d80ad6c4622"
+        },
+        "native-cell-canonical-tmp/WRAPPER_SOURCE.json": {
+          "run.py": "90cdce202c7a34cde6fe7c7e590e8d581ea58f6b584a807821a46b0632461a77",
+          "short_tmp.py": "724149608972b996997546a118fdd0320684af742e7cc6bfbd2807dc3a087a73",
+          "test_short_tmp.py": "88784ee2e2bfe250656a7e7b8b5ac3ab705c9cec958b45ccfdccf71352782adf"
+        },
+        "native-cell-canonical-tmp/original/EXECUTION.json": {
+          "commands": [
+            {
+              "argv": [
+                "just",
+                "test",
+                "--locked",
+                "-p",
+                "codex-hepta-neuron",
+                "-p",
+                "codex-hepta-agentd",
+                "-p",
+                "codex-skills-extension",
+                "-p",
+                "codex-utils-pty",
+                "-p",
+                "codex-http-client",
+                "--test-threads",
+                "2",
+                "--retries",
+                "0"
+              ],
+              "child_cpu_seconds": 1256.6447320000002,
+              "exit_code": 0,
+              "name": "combined-original-packages",
+              "wall_seconds": 631.153504785
+            },
+            {
+              "argv": [
+                "just",
+                "fix",
+                "-p",
+                "codex-hepta-neuron",
+                "-p",
+                "codex-hepta-agentd",
+                "-p",
+                "codex-skills-extension",
+                "-p",
+                "codex-utils-pty",
+                "-p",
+                "codex-http-client"
+              ],
+              "child_cpu_seconds": 418.28081999999995,
+              "exit_code": 0,
+              "name": "scoped-fix",
+              "wall_seconds": 223.601986506
+            },
+            {
+              "argv": [
+                "just",
+                "fmt",
+                "--base",
+                "b738c187016371a60165fdf82ca2a57112f5082a"
+              ],
+              "child_cpu_seconds": 2.275210999999956,
+              "exit_code": 0,
+              "name": "final-format",
+              "wall_seconds": 2.2700525039999775
+            },
+            {
+              "argv": [
+                "git",
+                "diff",
+                "--check"
+              ],
+              "child_cpu_seconds": 0.0324890000001119,
+              "exit_code": 0,
+              "name": "diff-check",
+              "wall_seconds": 0.019433890000073006
+            }
+          ],
+          "complete_wall_seconds": 857.188728841,
+          "original_exception": null,
+          "preservation_errors": [],
+          "scope": "complete original tests of five changed packages on the combined exact source; zero retries; no test-specific deadline changes; wrapper CPU is not a billable ownership proof",
+          "status": "completed"
+        },
+        "native-cell-canonical-tmp/original/SOURCE.json": {
+          "commit": "343cbf11238db2a320bbbe7f34df92bd3614bf98",
+          "tree": "ee7c94f5d564500bc80d6a2b6941c6611fbc2a13"
+        },
+        "native-cell-canonical-tmp/original/TOOLING_SOURCE.json": {
+          "changed_paths": [],
+          "files": {},
+          "policy": "Retain all actual changes, including outside roots, before failure propagation.",
+          "source_unchanged": true,
+          "tests_after_fix_or_format": false
+        }
+      },
+      "manifest_verification": [
+        {
+          "manifest": "native-cell-canonical-tmp/original/MANIFEST.json",
+          "entries": 14,
+          "exact": true,
+          "uncovered": []
+        }
+      ]
+    }
+  },
+  "local_validation": {
+    "environment": {
+      "uid": 1000,
+      "platform": "Linux",
+      "python": "3.12.14",
+      "fd_safe_rmtree": true
+    },
+    "command": "python3 -B -m unittest -v test_short_tmp.py",
+    "original_plus_same_regressions": {
+      "exit_code": 1,
+      "passed": 7,
+      "errors": 1,
+      "skipped": 0,
+      "unittest_seconds": 0.03,
+      "failure": "PermissionError during read-only release cleanup"
+    },
+    "corrected": {
+      "exit_code": 0,
+      "passed": 8,
+      "errors": 0,
+      "skipped": 0,
+      "unittest_seconds": 0.03
+    },
+    "exact_local_test_git_blob": "7476bb08ba8b4b19c0287538539e974a64b1cea4",
+    "original_implementation_git_blob": "62e1de07e15c6be5f1feaf020c81b305e2a9fa20",
+    "corrected_implementation_git_blob": "b27a62b197618c8a62842d8c993fe4433f97cde8",
+    "assertions": [
+      "Read-only release modes are unchanged throughout the original with-scope and cleanup removes the owned tree afterward.",
+      "External directory/file symlinks and a regular hard link retain external inode, mode and content.",
+      "An unreadable directory still raises PermissionError and is recorded as cleanup failure; the root remains.",
+      "All five original ownership, canonical-path, mode, inode, length and environment inheritance controls remain."
+    ],
+    "pipeline_control": {
+      "child_exit": 17,
+      "original_bash_e_pipeline_exit": 0,
+      "explicit_bash_pipefail_pipeline_exit": 17
+    },
+    "rust_sources_modified": false,
+    "full_native_tests_started_by_this_audit": false,
+    "local_just_fmt": "Not run in this isolated Python-only preparation; just is absent in the reset executor. The unchanged original Rust source and full original runner retain their own scoped fix/fmt phases in the required new two-platform qualification.",
+    "corrected_wrapper_full_platform_qualification": "NOT_RUN; root publishes and observes a new exact-wrapper source run"
+  },
+  "files": [
+    {
+      "path": ".github/workflows/hepta-native-cell-canonical-tmp.yml",
+      "old_git_blob": "c2cdeac72c3b7399262c349e0a4dfee6c0c4c544",
+      "new_git_blob": "d7b79dd7df8fb873fd2d12a9abebb9d725e38c35"
+    },
+    {
+      "path": "qualification/native-cell-canonical-tmp-20261201/short_tmp.py",
+      "old_git_blob": "62e1de07e15c6be5f1feaf020c81b305e2a9fa20",
+      "new_git_blob": "b27a62b197618c8a62842d8c993fe4433f97cde8"
+    },
+    {
+      "path": "qualification/native-cell-canonical-tmp-20261201/test_short_tmp.py",
+      "old_git_blob": "1a0856908c82b7324d70daa5fa56096d2dfa5629",
+      "new_git_blob": "7476bb08ba8b4b19c0287538539e974a64b1cea4"
+    },
+    {
+      "path": "qualification/native-cell-canonical-tmp-20261201/README.md",
+      "old_git_blob": "4ac7ab81476435c2db2d9be1c3dc17c76715126b",
+      "new_git_blob": "bcfb8017bd309f8c02e332fb3b484a8aceda5371"
+    }
+  ],
+  "review": {
+    "independent_reviewer": "chain_audit",
+    "read_only": true,
+    "tests_started_by_reviewer": false,
+    "result": "No newly introduced symlink/hardlink chmod escape identified in descriptor traversal. No P0/P1 objection to the bounded private-CI cleanup repair.",
+    "retained_boundary": "The existing final inspect_root-to-path-rmtree same-UID concurrent rename race is not closed; malicious same-UID process isolation is not claimed."
+  },
+  "scope": {
+    "product_readonly_fixture_semantics": "unchanged during original execution",
+    "packages": "same original five",
+    "test_threads": 2,
+    "retries": 0,
+    "deadlines": "unchanged",
+    "no_cleanup_error_suppression": true,
+    "permission_changes": "owner write/search on same-owner/same-device directory descriptors only",
+    "regular_files_chmodded": false,
+    "symlinks_followed": false
+  },
+  "native_performance_claim": false,
+  "training_speed_claim": false,
+  "model_data_changed": false,
+  "model_execution_started": false,
+  "final_data_accessed": false,
+  "final_experiment_started": false,
+  "authority": "DENY_ALL"
+}

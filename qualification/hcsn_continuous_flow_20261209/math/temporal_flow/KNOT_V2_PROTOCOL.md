@@ -1,0 +1,4 @@
+# Exact-prefix correction and replay
+
+The original KNOT_RESULT had zero-tolerance causal prefix failures of 2.7756e-17 and 5.5512e-17. Its tangent-enabled primal added a post-reduction correction to C. Its value-only path added that correction to coefficients before reduction. Preserve both original failures and all preset tolerances. Use a common coefficient-first reduction in a new implementation and rerun all knot checks, including the uncorrected side-gap control. At the same parameters and changed drive, separately evaluate all four mixed choices of derivative recording (on or off for each run), on both prescribed and feedback branches, under both the original and corrected implementations. Require zero prefix differences for all corrected combinations, positive next-step change, and report whether the original failures are specific to mixed variants.
+

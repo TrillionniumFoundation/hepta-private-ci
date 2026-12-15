@@ -61,6 +61,17 @@ mod historical_append;
 pub use historical_append::HistoricalAppendReceiptV1;
 pub use historical_append::HistoricalAppendStateV1;
 
+#[path = "feedback_projection.rs"]
+mod feedback_projection;
+pub use feedback_projection::FeedbackProjectionError;
+pub use feedback_projection::FeedbackReplayProfileV1;
+pub use feedback_projection::TerminalFeedbackProjectionV1;
+pub use feedback_projection::TerminalFeedbackSampleV1;
+
+#[path = "production_history.rs"]
+mod history;
+pub use history::DatasetHistoryReplayBoundsV1;
+
 const MAX_PRODUCTION_CANDIDATES: usize = 128;
 
 #[derive(Clone, Debug, Eq, PartialEq)]

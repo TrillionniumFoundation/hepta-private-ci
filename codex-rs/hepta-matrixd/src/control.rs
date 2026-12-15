@@ -332,7 +332,8 @@ impl MatrixdControlState {
 
 pub(crate) struct MatrixdControlServer {
     listener: UnixListener,
-    socket_path: PathBuf,
+    // Closing a listener does not establish ownership of its current pathname.
+    // The next startup checks liveness before reclaiming an abandoned socket.
     state: Arc<MatrixdControlState>,
     cancellation: CancellationToken,
     connections: Arc<Semaphore>,
@@ -349,7 +350,6 @@ impl MatrixdControlServer {
         set_owner_only(&socket_path).await?;
         Ok(Self {
             listener,
-            socket_path,
             state,
             cancellation,
             connections: Arc::new(Semaphore::new(CONNECTION_CAPACITY)),
@@ -371,19 +371,6 @@ impl MatrixdControlServer {
                 let _permit = permit;
                 let _ = timeout(IO_TIMEOUT, serve_connection(stream, state)).await;
             });
-        }
-    }
-}
-
-impl Drop for MatrixdControlServer {
-    fn drop(&mut self) {
-        if let Err(error) = std::fs::remove_file(&self.socket_path)
-            && error.kind() != ErrorKind::NotFound
-        {
-            eprintln!(
-                "failed to remove matrixd control socket {}: {error}",
-                self.socket_path.display()
-            );
         }
     }
 }
@@ -448,16 +435,25 @@ async fn prepare_socket(socket_path: &Path) -> Result<(), MatrixdControlError> {
         Err(error) => return Err(error.into()),
     }
     if codex_uds::is_stale_socket_path(socket_path).await? {
-        tokio::fs::remove_file(socket_path).await?;
-        Ok(())
+        match tokio::fs::remove_file(socket_path).await {
+            Ok(()) => Ok(()),
+            Err(error) if error.kind() == ErrorKind::NotFound => Ok(()),
+            Err(error) => Err(error.into()),
+        }
     } else {
-        Err(MatrixdControlError::Io(std::io::Error::new(
-            ErrorKind::AlreadyExists,
-            format!(
-                "matrixd control socket path is not stale: {}",
-                socket_path.display()
-            ),
-        )))
+        // A vanished entry leaves the subsequent bind to decide ownership.
+        // Inspect the entry itself so a dangling link is not treated as absent.
+        match tokio::fs::symlink_metadata(socket_path).await {
+            Err(error) if error.kind() == ErrorKind::NotFound => Ok(()),
+            Err(error) => Err(error.into()),
+            Ok(_) => Err(MatrixdControlError::Io(std::io::Error::new(
+                ErrorKind::AlreadyExists,
+                format!(
+                    "matrixd control socket path is not stale: {}",
+                    socket_path.display()
+                ),
+            ))),
+        }
     }
 }
 
@@ -590,9 +586,9 @@ mod tests {
                     .reconcile_server_request_resolved(
                         &request_id_json,
                         "thread-1",
-                        7,
+                        /*attached_agent_generation*/ 7,
                         "matrixd-incarnation-1",
-                        12,
+                        /*resolved_at_ms*/ 12,
                     )
                     .await
                     .map_err(|error| MatrixBridgeError::Protocol(error.to_string()))?;
@@ -726,7 +722,7 @@ mod tests {
 
         state
             .store
-            .record_turn_started("thread-1", "turn-1", 10)
+            .record_turn_started("thread-1", "turn-1", /*recorded_at_ms*/ 10)
             .await?;
         for request_id in [2, 3] {
             let mut request = fenced_request(MatrixdMethod::CancelTurn {
@@ -779,10 +775,10 @@ mod tests {
             .store
             .begin_pending_approval_resolution(
                 "approval-1",
-                7,
+                /*attached_agent_generation*/ 7,
                 "matrixd-incarnation-1",
                 LocalApprovalDecision::Accept,
-                11,
+                /*resolving_at_ms*/ 11,
             )
             .await?;
 
@@ -885,8 +881,8 @@ mod tests {
             }
             builder.tempdir_in(socket_tmp.canonicalize()?)?
         } else {
-            // Keep the default fixture on the caller's private filesystem when
-            // it fits. Retain the short fallback for Darwin or a deep TMPDIR.
+            // Prefer the caller's private filesystem when the real Linux
+            // socket fits. Preserve Darwin's short root and the Windows default.
             #[cfg(target_os = "linux")]
             {
                 let candidate = builder.tempdir()?;
@@ -903,12 +899,19 @@ mod tests {
                     builder.tempdir_in("/tmp")?
                 }
             }
-            #[cfg(not(target_os = "linux"))]
-            builder.tempdir_in("/tmp")?
+            #[cfg(target_os = "macos")]
+            {
+                builder.tempdir_in("/tmp")?
+            }
+            #[cfg(not(any(target_os = "linux", target_os = "macos")))]
+            {
+                builder.tempdir()?
+            }
         };
         let socket = layout(&temp, &agent_id()?)?
             .matrixd_control_socket()
             .to_path_buf();
+        #[cfg(unix)]
         if socket_tmp.is_some() && socket.as_os_str().as_encoded_bytes().len() >= 104 {
             return Err(format!(
                 "test socket exceeds the portable Unix socket limit; select a shorter HEPTA_TEST_SOCKET_TMPDIR: {}",
@@ -971,8 +974,8 @@ mod tests {
             ));
         }
 
-        connections.set_agentd_connected(true);
-        connections.set_matrix_sync_connected(true);
+        connections.set_agentd_connected(/*connected*/ true);
+        connections.set_matrix_sync_connected(/*connected*/ true);
         assert_eq!(connections.health().lifecycle, MatrixdLifecycle::Ready);
         connections.set_fenced();
         assert_eq!(connections.health().lifecycle, MatrixdLifecycle::Fenced);

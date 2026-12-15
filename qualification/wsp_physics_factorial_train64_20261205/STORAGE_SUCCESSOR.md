@@ -1,0 +1,11 @@
+# Storage-only successor after a real CI failure
+
+Initial draft PR 8028 head `e1ddc9c9115532b907518790973ee996291245d6` failed the existing blob-size policy. Workflow run `47460442634`, job `145484396980`, exited 1 because `source_inputs.tar.xz` was 624,624 bytes, above the unchanged 512,000-byte maximum. The actual checker step and initial job identity are retained in `storage_history/`; the initial commit remains in branch history. No allowlist or CI rule is modified.
+
+The original transport has 116 regular source/input members. This successor stores each natural member independently under `source_members/`, losslessly gzip-compressing only the large complete model/reference JSON files. Files are not split at arbitrary byte boundaries. All model and candidate scientific bytes remain identical, as do the 128 actual native responses' result records and 6,862,473-check independent result.
+
+`SOURCE_STORAGE_MAP.json` retains every original member SHA, exact tar header prefix, padding and ordering. `reconstruct_sources.py` rebuilds the entire original 4,167,680-byte tar, SHA `7cea1a0adf785fee4504efe6e286574d18ca507b106e3bb0e86a7e738c98ad63`. Recompression with the recorded XZ settings also reproduces the original 624,624 bytes, SHA `987341e46f6f062a20dd14dba396d7823ca6e739dc39f56c288d6879d125edb5`, on the checked runtime. Member/tar identity is verified separately from compressor-dependent XZ transport identity.
+
+The initial publication manifest and checksum verifier are preserved. The updated verifier checks the current publication manifest, reconstructs original source bytes, and executes the same exact aggregate arithmetic over unchanged results. This repair performs zero model calls, scientific optimizations, draws or changed acceptance decisions. It makes no claim that unrelated repository-wide CI has passed.
+
+The first local storage verifier rejected the original tar padding because it allowed at most 10,240 trailing zero bytes. The immutable tar actually has 10,752 bytes (EOF markers plus record padding). The initial verifier, manifest and failed receipt are retained; only that storage bound was corrected to 20,480 bytes. Every source-member and full-tar SHA remains exact. This was not a scientific execution or changed scientific gate.

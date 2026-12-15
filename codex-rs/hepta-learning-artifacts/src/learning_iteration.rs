@@ -1,8 +1,9 @@
 //! Bounded, replayable learning coordination over existing owner receipts.
 //!
-//! The deployed bundle remains immutable. Agentd's opt-in owner authenticates
-//! each observation and checkpoints before advancing. This authority-free core
-//! consumes IterationEnvelopeV1 without changing the code-candidate ledger.
+//! The deployed bundle remains immutable. A host must authenticate each
+//! observation and durably checkpoint advancement before using this core.
+//! This authority-free module consumes IterationEnvelopeV1 without changing
+//! the code-candidate ledger; this module does not wire an Agentd owner.
 
 use std::error::Error;
 use std::fmt;

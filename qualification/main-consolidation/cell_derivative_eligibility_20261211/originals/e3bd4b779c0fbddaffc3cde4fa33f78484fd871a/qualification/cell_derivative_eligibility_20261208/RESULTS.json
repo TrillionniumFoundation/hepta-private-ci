@@ -1,0 +1,6709 @@
+{
+  "source_commit": "60f4d38498221be8083edd5e7ab19b8c7fcc8de8",
+  "plan_sha256": "c706e6158a728198e4aa46c714d1fd4ba096b0bd02c49a6f0b76ca63b20ede4d",
+  "attempted": 11,
+  "completed": 11,
+  "passed_cases": 11,
+  "all_checks_passed": true,
+  "operator_attempts": {
+    "loss_and_grads": 11,
+    "forward": 4198,
+    "_step": 18456,
+    "_head": 4209
+  },
+  "operator_completions": {
+    "loss_and_grads": 11,
+    "forward": 4198,
+    "_step": 18456,
+    "_head": 4209
+  },
+  "optimizer_steps": 0,
+  "budget_checks": {
+    "parameter_coordinates": true,
+    "finite_difference_forward_calls": true,
+    "optimizer_not_invoked": true
+  },
+  "geometry": {
+    "completed": true,
+    "passed": true,
+    "gram": [
+      [
+        0.5625,
+        0.0
+      ],
+      [
+        0.0,
+        0.5625
+      ]
+    ],
+    "singular_values": [
+      0.75,
+      0.75
+    ],
+    "identical_parameters_inputs_eligibility": true,
+    "rank": 2,
+    "best_rank_one_relative_residual": 0.7071067811865476
+  },
+  "cases": [
+    {
+      "id": "diag_ssm_ordinary_17",
+      "attempted": true,
+      "completed": true,
+      "passed": true,
+      "parameter_digest": "4df18e871968ca24f1c0a631a77b1232082ba2ae7d36024451a8f02bb402f651",
+      "label_free_input_digest": "0a18aaecd835310527634e413f2f1b9cc4e723911b293e0fb16df79419d48658",
+      "eligibility_digest": "79f810ab3f7fb051b5098329a86a5affcfe1c00656d7e0a5e0da701f080d5931",
+      "checks": {
+        "source_loss_matches_independent": true,
+        "forward_loss_matches_stock": true,
+        "exact_full_gradient_matches_bptt": true,
+        "finite_difference_all_three_grids": true,
+        "unchanged_parameters": true,
+        "zero_optimizer_steps": true,
+        "diagonal_transport_positive": true,
+        "compressed_diag_positive": true,
+        "moderate_domain_all_actual_calls": true
+      },
+      "coordinates": [
+        [
+          "Wh",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            4,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            4,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            4,
+            2
+          ]
+        ],
+        [
+          "Wx",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wx",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wx",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wx",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wx",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wx",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          "Wy",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "bh",
+          [
+            0
+          ]
+        ],
+        [
+          "bh",
+          [
+            1
+          ]
+        ],
+        [
+          "bh",
+          [
+            2
+          ]
+        ],
+        [
+          "bx",
+          [
+            0
+          ]
+        ],
+        [
+          "bx",
+          [
+            1
+          ]
+        ],
+        [
+          "bx",
+          [
+            2
+          ]
+        ],
+        [
+          "by",
+          [
+            0
+          ]
+        ],
+        [
+          "by",
+          [
+            1
+          ]
+        ],
+        [
+          "by",
+          [
+            2
+          ]
+        ],
+        [
+          "by",
+          [
+            3
+          ]
+        ],
+        [
+          "decay",
+          [
+            0
+          ]
+        ],
+        [
+          "decay",
+          [
+            1
+          ]
+        ],
+        [
+          "decay",
+          [
+            2
+          ]
+        ]
+      ],
+      "encoder_columns": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        36,
+        37,
+        38,
+        43,
+        44,
+        45
+      ],
+      "head_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        39,
+        40,
+        41,
+        42
+      ],
+      "parameter_count": 46,
+      "loss": 1.4833528544594032,
+      "encoder_metrics": {
+        "exact": {
+          "finite": true,
+          "max_abs": 2.220446049250313e-16,
+          "relative_l2": 5.354500369163724e-16,
+          "cosine": 0.9999999999999999
+        },
+        "local": {
+          "finite": true,
+          "max_abs": 2.220446049250313e-16,
+          "relative_l2": 5.354500369163724e-16,
+          "cosine": 0.9999999999999999
+        },
+        "compressed": {
+          "finite": true,
+          "max_abs": 2.220446049250313e-16,
+          "relative_l2": 5.354500369163724e-16,
+          "cosine": 0.9999999999999999
+        }
+      },
+      "head_metrics": {
+        "finite": true,
+        "max_abs": 1.1102230246251565e-16,
+        "relative_l2": 1.2316769300536602e-16,
+        "cosine": 1.0
+      },
+      "finite_difference_metrics": [
+        {
+          "finite": true,
+          "max_abs": 3.24573001808659e-09,
+          "relative_l2": 3.3665294374546424e-09,
+          "cosine": 0.9999999999999999
+        },
+        {
+          "finite": true,
+          "max_abs": 3.678790605476934e-11,
+          "relative_l2": 7.174307863562793e-11,
+          "cosine": 0.9999999999999999
+        },
+        {
+          "finite": true,
+          "max_abs": 2.0429216695053154e-10,
+          "relative_l2": 5.868673357592709e-10,
+          "cosine": 1.0
+        }
+      ],
+      "logical_bytes": {
+        "bptt_cache_slots_including_aliases": 760,
+        "one_dense_sensitivity": 576,
+        "one_compressed_diag": 192
+      },
+      "wall_s_with_diagnostic_overhead": {
+        "bptt": 0.004129114000022582,
+        "forward_arms": 0.0015939500000285989,
+        "finite_difference": 0.09932087599997885
+      },
+      "actual_calls": {
+        "loss_and_grads": {
+          "attempted": 1,
+          "completed": 1
+        },
+        "forward": {
+          "attempted": 278,
+          "completed": 278
+        },
+        "_step": {
+          "attempted": 1395,
+          "completed": 1395
+        },
+        "_head": {
+          "attempted": 279,
+          "completed": 279
+        }
+      },
+      "domain": {
+        "sigmoid_max_abs": 3.8922094801404366,
+        "tanh_max_abs": 1.2566274887150133,
+        "logit_span": 1.3390215304433384,
+        "sigmoid_saturated": 0,
+        "tanh_saturated": 0
+      },
+      "observed_optimizer_steps": 0,
+      "completed_fd_forward_calls": 276,
+      "completed_fd_coordinates": 138,
+      "domain_margins": {
+        "sigmoid_max_abs": 16.107790519859563,
+        "tanh_max_abs": 6.743372511284987,
+        "logit_span": 18.66097846955666
+      }
+    },
+    {
+      "id": "diag_ssm_ordinary_29",
+      "attempted": true,
+      "completed": true,
+      "passed": true,
+      "parameter_digest": "aeca02ed6d151153148f3b6deb6b815ac0bce7c0ab48714696e34aa617dbacf6",
+      "label_free_input_digest": "4dd64b1443d9aaf4a06788ceddf03f9886b34a4ee6e3b45b1716c43a6331339a",
+      "eligibility_digest": "0d45324a8cd1890eea10d1cfe7939ca946785f829f997b0dd662b0b176e27a06",
+      "checks": {
+        "source_loss_matches_independent": true,
+        "forward_loss_matches_stock": true,
+        "exact_full_gradient_matches_bptt": true,
+        "finite_difference_all_three_grids": true,
+        "unchanged_parameters": true,
+        "zero_optimizer_steps": true,
+        "diagonal_transport_positive": true,
+        "compressed_diag_positive": true,
+        "moderate_domain_all_actual_calls": true
+      },
+      "coordinates": [
+        [
+          "Wh",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            4,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            4,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            4,
+            2
+          ]
+        ],
+        [
+          "Wx",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wx",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wx",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wx",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wx",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wx",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          "Wy",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "bh",
+          [
+            0
+          ]
+        ],
+        [
+          "bh",
+          [
+            1
+          ]
+        ],
+        [
+          "bh",
+          [
+            2
+          ]
+        ],
+        [
+          "bx",
+          [
+            0
+          ]
+        ],
+        [
+          "bx",
+          [
+            1
+          ]
+        ],
+        [
+          "bx",
+          [
+            2
+          ]
+        ],
+        [
+          "by",
+          [
+            0
+          ]
+        ],
+        [
+          "by",
+          [
+            1
+          ]
+        ],
+        [
+          "by",
+          [
+            2
+          ]
+        ],
+        [
+          "by",
+          [
+            3
+          ]
+        ],
+        [
+          "decay",
+          [
+            0
+          ]
+        ],
+        [
+          "decay",
+          [
+            1
+          ]
+        ],
+        [
+          "decay",
+          [
+            2
+          ]
+        ]
+      ],
+      "encoder_columns": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        36,
+        37,
+        38,
+        43,
+        44,
+        45
+      ],
+      "head_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        39,
+        40,
+        41,
+        42
+      ],
+      "parameter_count": 46,
+      "loss": 1.1865514451110784,
+      "encoder_metrics": {
+        "exact": {
+          "finite": true,
+          "max_abs": 5.551115123125783e-17,
+          "relative_l2": 2.8532690350466703e-16,
+          "cosine": 0.9999999999999999
+        },
+        "local": {
+          "finite": true,
+          "max_abs": 5.551115123125783e-17,
+          "relative_l2": 2.8532690350466703e-16,
+          "cosine": 0.9999999999999999
+        },
+        "compressed": {
+          "finite": true,
+          "max_abs": 5.551115123125783e-17,
+          "relative_l2": 2.8532690350466703e-16,
+          "cosine": 0.9999999999999999
+        }
+      },
+      "head_metrics": {
+        "finite": true,
+        "max_abs": 1.1102230246251565e-16,
+        "relative_l2": 1.2202062802294188e-16,
+        "cosine": 0.9999999999999998
+      },
+      "finite_difference_metrics": [
+        {
+          "finite": true,
+          "max_abs": 2.2697768109480876e-09,
+          "relative_l2": 2.505331599829859e-09,
+          "cosine": 1.0
+        },
+        {
+          "finite": true,
+          "max_abs": 1.688420236956034e-11,
+          "relative_l2": 4.6131953644953315e-11,
+          "cosine": 0.9999999999999998
+        },
+        {
+          "finite": true,
+          "max_abs": 1.9006628736162323e-10,
+          "relative_l2": 4.4357189315344606e-10,
+          "cosine": 0.9999999999999998
+        }
+      ],
+      "logical_bytes": {
+        "bptt_cache_slots_including_aliases": 760,
+        "one_dense_sensitivity": 576,
+        "one_compressed_diag": 192
+      },
+      "wall_s_with_diagnostic_overhead": {
+        "bptt": 0.0007350829999950292,
+        "forward_arms": 0.0012195140000130777,
+        "finite_difference": 0.09886015899996892
+      },
+      "actual_calls": {
+        "loss_and_grads": {
+          "attempted": 1,
+          "completed": 1
+        },
+        "forward": {
+          "attempted": 278,
+          "completed": 278
+        },
+        "_step": {
+          "attempted": 1395,
+          "completed": 1395
+        },
+        "_head": {
+          "attempted": 279,
+          "completed": 279
+        }
+      },
+      "domain": {
+        "sigmoid_max_abs": 3.8922094801404366,
+        "tanh_max_abs": 0.209138605903035,
+        "logit_span": 0.41077252587194246,
+        "sigmoid_saturated": 0,
+        "tanh_saturated": 0
+      },
+      "observed_optimizer_steps": 0,
+      "completed_fd_forward_calls": 276,
+      "completed_fd_coordinates": 138,
+      "domain_margins": {
+        "sigmoid_max_abs": 16.107790519859563,
+        "tanh_max_abs": 7.790861394096965,
+        "logit_span": 19.58922747412806
+      }
+    },
+    {
+      "id": "gru_ordinary_17",
+      "attempted": true,
+      "completed": true,
+      "passed": true,
+      "parameter_digest": "64ec9dbf9a34a00c59818beb1f06e745efcc6a92f5976a423a1bd5cb3469c51b",
+      "label_free_input_digest": "0a18aaecd835310527634e413f2f1b9cc4e723911b293e0fb16df79419d48658",
+      "eligibility_digest": "f495619e9242a64f385c87d380951c42ad1fff99d711ed8842058ff42eda2cfa",
+      "checks": {
+        "source_loss_matches_independent": true,
+        "forward_loss_matches_stock": true,
+        "exact_full_gradient_matches_bptt": true,
+        "finite_difference_all_three_grids": true,
+        "unchanged_parameters": true,
+        "zero_optimizer_steps": true,
+        "moderate_domain_all_actual_calls": true
+      },
+      "coordinates": [
+        [
+          "Un",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Un",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Un",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Un",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Un",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Un",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Un",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Un",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Un",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Ur",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Ur",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Ur",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Ur",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Ur",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Ur",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Ur",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Ur",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Ur",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Uz",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Uz",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Uz",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Uz",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Uz",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Uz",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Uz",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Uz",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Uz",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            4,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            4,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            4,
+            2
+          ]
+        ],
+        [
+          "Wn",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wn",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wn",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wn",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wn",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wn",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wr",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wr",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wr",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wr",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wr",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wr",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          "Wy",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "Wz",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wz",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wz",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wz",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wz",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wz",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "bh",
+          [
+            0
+          ]
+        ],
+        [
+          "bh",
+          [
+            1
+          ]
+        ],
+        [
+          "bh",
+          [
+            2
+          ]
+        ],
+        [
+          "bn",
+          [
+            0
+          ]
+        ],
+        [
+          "bn",
+          [
+            1
+          ]
+        ],
+        [
+          "bn",
+          [
+            2
+          ]
+        ],
+        [
+          "br",
+          [
+            0
+          ]
+        ],
+        [
+          "br",
+          [
+            1
+          ]
+        ],
+        [
+          "br",
+          [
+            2
+          ]
+        ],
+        [
+          "by",
+          [
+            0
+          ]
+        ],
+        [
+          "by",
+          [
+            1
+          ]
+        ],
+        [
+          "by",
+          [
+            2
+          ]
+        ],
+        [
+          "by",
+          [
+            3
+          ]
+        ],
+        [
+          "bz",
+          [
+            0
+          ]
+        ],
+        [
+          "bz",
+          [
+            1
+          ]
+        ],
+        [
+          "bz",
+          [
+            2
+          ]
+        ]
+      ],
+      "encoder_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        85,
+        86,
+        87
+      ],
+      "head_columns": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        72,
+        73,
+        74,
+        81,
+        82,
+        83,
+        84
+      ],
+      "parameter_count": 88,
+      "loss": 1.1455440792188725,
+      "encoder_metrics": {
+        "exact": {
+          "finite": true,
+          "max_abs": 5.551115123125783e-17,
+          "relative_l2": 2.2808398856541086e-16,
+          "cosine": 1.0000000000000002
+        },
+        "local": {
+          "finite": true,
+          "max_abs": 0.07068548987330196,
+          "relative_l2": 0.29048339904314097,
+          "cosine": 0.963830404708825
+        }
+      },
+      "head_metrics": {
+        "finite": true,
+        "max_abs": 5.551115123125783e-17,
+        "relative_l2": 1.358884353482364e-16,
+        "cosine": 1.0
+      },
+      "finite_difference_metrics": [
+        {
+          "finite": true,
+          "max_abs": 9.942915935035046e-10,
+          "relative_l2": 1.9593229978786655e-09,
+          "cosine": 1.0
+        },
+        {
+          "finite": true,
+          "max_abs": 1.9013395296130914e-11,
+          "relative_l2": 8.845570627096642e-11,
+          "cosine": 0.9999999999999998
+        },
+        {
+          "finite": true,
+          "max_abs": 1.948805330434164e-10,
+          "relative_l2": 8.955750409393687e-10,
+          "cosine": 1.0
+        }
+      ],
+      "logical_bytes": {
+        "bptt_cache_slots_including_aliases": 1120,
+        "one_dense_sensitivity": 2592,
+        "one_compressed_diag": null
+      },
+      "wall_s_with_diagnostic_overhead": {
+        "bptt": 0.0011250529999529135,
+        "forward_arms": 0.00197258299999703,
+        "finite_difference": 0.32441420200001403
+      },
+      "actual_calls": {
+        "loss_and_grads": {
+          "attempted": 1,
+          "completed": 1
+        },
+        "forward": {
+          "attempted": 530,
+          "completed": 530
+        },
+        "_step": {
+          "attempted": 2655,
+          "completed": 2655
+        },
+        "_head": {
+          "attempted": 531,
+          "completed": 531
+        }
+      },
+      "domain": {
+        "sigmoid_max_abs": 2.2357214012008693,
+        "tanh_max_abs": 0.38487448365236365,
+        "logit_span": 0.2822979610923553,
+        "sigmoid_saturated": 0,
+        "tanh_saturated": 0
+      },
+      "observed_optimizer_steps": 0,
+      "completed_fd_forward_calls": 528,
+      "completed_fd_coordinates": 264,
+      "domain_margins": {
+        "sigmoid_max_abs": 17.76427859879913,
+        "tanh_max_abs": 7.615125516347637,
+        "logit_span": 19.717702038907646
+      }
+    },
+    {
+      "id": "gru_ordinary_29",
+      "attempted": true,
+      "completed": true,
+      "passed": true,
+      "parameter_digest": "f264972540e585663ef2b0c680130a464000e89092b1ed4568fe23f095a47987",
+      "label_free_input_digest": "4dd64b1443d9aaf4a06788ceddf03f9886b34a4ee6e3b45b1716c43a6331339a",
+      "eligibility_digest": "ec277f5c2812baba80b24967bcc4eed294abd888e0312335b0f10e79a90ad39f",
+      "checks": {
+        "source_loss_matches_independent": true,
+        "forward_loss_matches_stock": true,
+        "exact_full_gradient_matches_bptt": true,
+        "finite_difference_all_three_grids": true,
+        "unchanged_parameters": true,
+        "zero_optimizer_steps": true,
+        "moderate_domain_all_actual_calls": true
+      },
+      "coordinates": [
+        [
+          "Un",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Un",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Un",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Un",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Un",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Un",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Un",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Un",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Un",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Ur",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Ur",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Ur",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Ur",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Ur",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Ur",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Ur",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Ur",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Ur",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Uz",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Uz",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Uz",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Uz",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Uz",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Uz",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Uz",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Uz",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Uz",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            4,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            4,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            4,
+            2
+          ]
+        ],
+        [
+          "Wn",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wn",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wn",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wn",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wn",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wn",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wr",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wr",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wr",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wr",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wr",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wr",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          "Wy",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "Wz",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wz",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wz",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wz",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wz",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wz",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "bh",
+          [
+            0
+          ]
+        ],
+        [
+          "bh",
+          [
+            1
+          ]
+        ],
+        [
+          "bh",
+          [
+            2
+          ]
+        ],
+        [
+          "bn",
+          [
+            0
+          ]
+        ],
+        [
+          "bn",
+          [
+            1
+          ]
+        ],
+        [
+          "bn",
+          [
+            2
+          ]
+        ],
+        [
+          "br",
+          [
+            0
+          ]
+        ],
+        [
+          "br",
+          [
+            1
+          ]
+        ],
+        [
+          "br",
+          [
+            2
+          ]
+        ],
+        [
+          "by",
+          [
+            0
+          ]
+        ],
+        [
+          "by",
+          [
+            1
+          ]
+        ],
+        [
+          "by",
+          [
+            2
+          ]
+        ],
+        [
+          "by",
+          [
+            3
+          ]
+        ],
+        [
+          "bz",
+          [
+            0
+          ]
+        ],
+        [
+          "bz",
+          [
+            1
+          ]
+        ],
+        [
+          "bz",
+          [
+            2
+          ]
+        ]
+      ],
+      "encoder_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        85,
+        86,
+        87
+      ],
+      "head_columns": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        72,
+        73,
+        74,
+        81,
+        82,
+        83,
+        84
+      ],
+      "parameter_count": 88,
+      "loss": 1.3064357793051486,
+      "encoder_metrics": {
+        "exact": {
+          "finite": true,
+          "max_abs": 2.0816681711721685e-17,
+          "relative_l2": 1.8262065832302258e-16,
+          "cosine": 1.0
+        },
+        "local": {
+          "finite": true,
+          "max_abs": 0.03353300222780942,
+          "relative_l2": 0.27954700065484256,
+          "cosine": 0.9604768806769999
+        }
+      },
+      "head_metrics": {
+        "finite": true,
+        "max_abs": 5.551115123125783e-17,
+        "relative_l2": 1.2638693459025046e-16,
+        "cosine": 1.0
+      },
+      "finite_difference_metrics": [
+        {
+          "finite": true,
+          "max_abs": 1.4461253305952937e-09,
+          "relative_l2": 1.953350302436512e-09,
+          "cosine": 0.9999999999999999
+        },
+        {
+          "finite": true,
+          "max_abs": 2.3062940446294533e-11,
+          "relative_l2": 9.319558642536683e-11,
+          "cosine": 1.0
+        },
+        {
+          "finite": true,
+          "max_abs": 1.9143585046170475e-10,
+          "relative_l2": 8.338418809306382e-10,
+          "cosine": 1.0000000000000002
+        }
+      ],
+      "logical_bytes": {
+        "bptt_cache_slots_including_aliases": 1120,
+        "one_dense_sensitivity": 2592,
+        "one_compressed_diag": null
+      },
+      "wall_s_with_diagnostic_overhead": {
+        "bptt": 0.001160256999980902,
+        "forward_arms": 0.002513261000046896,
+        "finite_difference": 0.3252941000000078
+      },
+      "actual_calls": {
+        "loss_and_grads": {
+          "attempted": 1,
+          "completed": 1
+        },
+        "forward": {
+          "attempted": 530,
+          "completed": 530
+        },
+        "_step": {
+          "attempted": 2655,
+          "completed": 2655
+        },
+        "_head": {
+          "attempted": 531,
+          "completed": 531
+        }
+      },
+      "domain": {
+        "sigmoid_max_abs": 1.4662929078687217,
+        "tanh_max_abs": 1.6423746923693345,
+        "logit_span": 0.4376747987638844,
+        "sigmoid_saturated": 0,
+        "tanh_saturated": 0
+      },
+      "observed_optimizer_steps": 0,
+      "completed_fd_forward_calls": 528,
+      "completed_fd_coordinates": 264,
+      "domain_margins": {
+        "sigmoid_max_abs": 18.53370709213128,
+        "tanh_max_abs": 6.3576253076306655,
+        "logit_span": 19.562325201236117
+      }
+    },
+    {
+      "id": "cfc_ordinary_17",
+      "attempted": true,
+      "completed": true,
+      "passed": true,
+      "parameter_digest": "c95aed52f96c72086cf9fa1e190e802d522719f0374fbdd8093f4d73abd6d06f",
+      "label_free_input_digest": "0a18aaecd835310527634e413f2f1b9cc4e723911b293e0fb16df79419d48658",
+      "eligibility_digest": "7dbd140e97fac678e0d04118ccdb7f68c975d50f6f0e4f78eaaab0efd28abc6a",
+      "checks": {
+        "source_loss_matches_independent": true,
+        "forward_loss_matches_stock": true,
+        "exact_full_gradient_matches_bptt": true,
+        "finite_difference_all_three_grids": true,
+        "unchanged_parameters": true,
+        "zero_optimizer_steps": true,
+        "moderate_domain_all_actual_calls": true
+      },
+      "coordinates": [
+        [
+          "Wf1",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wf1",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wf1",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wf1",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wf1",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wf1",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wf1",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Wf1",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Wf1",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Wf1",
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          "Wf1",
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          "Wf1",
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          "Wf1",
+          [
+            4,
+            0
+          ]
+        ],
+        [
+          "Wf1",
+          [
+            4,
+            1
+          ]
+        ],
+        [
+          "Wf1",
+          [
+            4,
+            2
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            4,
+            0
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            4,
+            1
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            4,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            4,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            4,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            4,
+            2
+          ]
+        ],
+        [
+          "Wta",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wta",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wta",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wta",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wta",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wta",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wta",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Wta",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Wta",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Wta",
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          "Wta",
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          "Wta",
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          "Wta",
+          [
+            4,
+            0
+          ]
+        ],
+        [
+          "Wta",
+          [
+            4,
+            1
+          ]
+        ],
+        [
+          "Wta",
+          [
+            4,
+            2
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            4,
+            0
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            4,
+            1
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            4,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          "Wy",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "bf1",
+          [
+            0
+          ]
+        ],
+        [
+          "bf1",
+          [
+            1
+          ]
+        ],
+        [
+          "bf1",
+          [
+            2
+          ]
+        ],
+        [
+          "bf2",
+          [
+            0
+          ]
+        ],
+        [
+          "bf2",
+          [
+            1
+          ]
+        ],
+        [
+          "bf2",
+          [
+            2
+          ]
+        ],
+        [
+          "bh",
+          [
+            0
+          ]
+        ],
+        [
+          "bh",
+          [
+            1
+          ]
+        ],
+        [
+          "bh",
+          [
+            2
+          ]
+        ],
+        [
+          "bta",
+          [
+            0
+          ]
+        ],
+        [
+          "bta",
+          [
+            1
+          ]
+        ],
+        [
+          "bta",
+          [
+            2
+          ]
+        ],
+        [
+          "btb",
+          [
+            0
+          ]
+        ],
+        [
+          "btb",
+          [
+            1
+          ]
+        ],
+        [
+          "btb",
+          [
+            2
+          ]
+        ],
+        [
+          "by",
+          [
+            0
+          ]
+        ],
+        [
+          "by",
+          [
+            1
+          ]
+        ],
+        [
+          "by",
+          [
+            2
+          ]
+        ],
+        [
+          "by",
+          [
+            3
+          ]
+        ]
+      ],
+      "encoder_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101
+      ],
+      "head_columns": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        93,
+        94,
+        95,
+        102,
+        103,
+        104,
+        105
+      ],
+      "parameter_count": 106,
+      "loss": 0.7712826209565933,
+      "encoder_metrics": {
+        "exact": {
+          "finite": true,
+          "max_abs": 2.7755575615628914e-17,
+          "relative_l2": 2.0873579347548662e-16,
+          "cosine": 1.0
+        },
+        "local": {
+          "finite": true,
+          "max_abs": 0.009701195560815522,
+          "relative_l2": 0.13730889104738075,
+          "cosine": 0.9906189360366394
+        }
+      },
+      "head_metrics": {
+        "finite": true,
+        "max_abs": 5.551115123125783e-17,
+        "relative_l2": 1.313105665546946e-16,
+        "cosine": 1.0000000000000002
+      },
+      "finite_difference_metrics": [
+        {
+          "finite": true,
+          "max_abs": 1.5679455511730112e-09,
+          "relative_l2": 3.0580203251000693e-09,
+          "cosine": 0.9999999999999998
+        },
+        {
+          "finite": true,
+          "max_abs": 1.1967954405278647e-11,
+          "relative_l2": 9.549390545722605e-11,
+          "cosine": 0.9999999999999998
+        },
+        {
+          "finite": true,
+          "max_abs": 1.6539375511520626e-10,
+          "relative_l2": 1.1412227054797115e-09,
+          "cosine": 1.0
+        }
+      ],
+      "logical_bytes": {
+        "bptt_cache_slots_including_aliases": 1200,
+        "one_dense_sensitivity": 3456,
+        "one_compressed_diag": null
+      },
+      "wall_s_with_diagnostic_overhead": {
+        "bptt": 0.0012043899999980567,
+        "forward_arms": 0.0019552840000187643,
+        "finite_difference": 0.4110927130000164
+      },
+      "actual_calls": {
+        "loss_and_grads": {
+          "attempted": 1,
+          "completed": 1
+        },
+        "forward": {
+          "attempted": 638,
+          "completed": 638
+        },
+        "_step": {
+          "attempted": 3195,
+          "completed": 3195
+        },
+        "_head": {
+          "attempted": 639,
+          "completed": 639
+        }
+      },
+      "domain": {
+        "sigmoid_max_abs": 0.8693090100763902,
+        "tanh_max_abs": 0.9064276223118579,
+        "logit_span": 1.4165056435319212,
+        "sigmoid_saturated": 0,
+        "tanh_saturated": 0
+      },
+      "observed_optimizer_steps": 0,
+      "completed_fd_forward_calls": 636,
+      "completed_fd_coordinates": 318,
+      "domain_margins": {
+        "sigmoid_max_abs": 19.13069098992361,
+        "tanh_max_abs": 7.093572377688142,
+        "logit_span": 18.58349435646808
+      }
+    },
+    {
+      "id": "cfc_ordinary_29",
+      "attempted": true,
+      "completed": true,
+      "passed": true,
+      "parameter_digest": "9db26fe03a323e7c26b3714438be0aa08710c5fd98e436397094b8d643570b0d",
+      "label_free_input_digest": "4dd64b1443d9aaf4a06788ceddf03f9886b34a4ee6e3b45b1716c43a6331339a",
+      "eligibility_digest": "a82abe6de89d8705385e1d658885e7a0a3ec6de189b341d5a9282ff71e683410",
+      "checks": {
+        "source_loss_matches_independent": true,
+        "forward_loss_matches_stock": true,
+        "exact_full_gradient_matches_bptt": true,
+        "finite_difference_all_three_grids": true,
+        "unchanged_parameters": true,
+        "zero_optimizer_steps": true,
+        "moderate_domain_all_actual_calls": true
+      },
+      "coordinates": [
+        [
+          "Wf1",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wf1",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wf1",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wf1",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wf1",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wf1",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wf1",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Wf1",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Wf1",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Wf1",
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          "Wf1",
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          "Wf1",
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          "Wf1",
+          [
+            4,
+            0
+          ]
+        ],
+        [
+          "Wf1",
+          [
+            4,
+            1
+          ]
+        ],
+        [
+          "Wf1",
+          [
+            4,
+            2
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            4,
+            0
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            4,
+            1
+          ]
+        ],
+        [
+          "Wf2",
+          [
+            4,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            4,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            4,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            4,
+            2
+          ]
+        ],
+        [
+          "Wta",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wta",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wta",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wta",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wta",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wta",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wta",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Wta",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Wta",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Wta",
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          "Wta",
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          "Wta",
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          "Wta",
+          [
+            4,
+            0
+          ]
+        ],
+        [
+          "Wta",
+          [
+            4,
+            1
+          ]
+        ],
+        [
+          "Wta",
+          [
+            4,
+            2
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            4,
+            0
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            4,
+            1
+          ]
+        ],
+        [
+          "Wtb",
+          [
+            4,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          "Wy",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "bf1",
+          [
+            0
+          ]
+        ],
+        [
+          "bf1",
+          [
+            1
+          ]
+        ],
+        [
+          "bf1",
+          [
+            2
+          ]
+        ],
+        [
+          "bf2",
+          [
+            0
+          ]
+        ],
+        [
+          "bf2",
+          [
+            1
+          ]
+        ],
+        [
+          "bf2",
+          [
+            2
+          ]
+        ],
+        [
+          "bh",
+          [
+            0
+          ]
+        ],
+        [
+          "bh",
+          [
+            1
+          ]
+        ],
+        [
+          "bh",
+          [
+            2
+          ]
+        ],
+        [
+          "bta",
+          [
+            0
+          ]
+        ],
+        [
+          "bta",
+          [
+            1
+          ]
+        ],
+        [
+          "bta",
+          [
+            2
+          ]
+        ],
+        [
+          "btb",
+          [
+            0
+          ]
+        ],
+        [
+          "btb",
+          [
+            1
+          ]
+        ],
+        [
+          "btb",
+          [
+            2
+          ]
+        ],
+        [
+          "by",
+          [
+            0
+          ]
+        ],
+        [
+          "by",
+          [
+            1
+          ]
+        ],
+        [
+          "by",
+          [
+            2
+          ]
+        ],
+        [
+          "by",
+          [
+            3
+          ]
+        ]
+      ],
+      "encoder_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101
+      ],
+      "head_columns": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        93,
+        94,
+        95,
+        102,
+        103,
+        104,
+        105
+      ],
+      "parameter_count": 106,
+      "loss": 1.0598773883690185,
+      "encoder_metrics": {
+        "exact": {
+          "finite": true,
+          "max_abs": 2.7755575615628914e-17,
+          "relative_l2": 2.4027397303641776e-16,
+          "cosine": 1.0
+        },
+        "local": {
+          "finite": true,
+          "max_abs": 0.0929159916032744,
+          "relative_l2": 0.5413413077087714,
+          "cosine": 0.9329082944544105
+        }
+      },
+      "head_metrics": {
+        "finite": true,
+        "max_abs": 5.551115123125783e-17,
+        "relative_l2": 1.5628677622849593e-16,
+        "cosine": 1.0
+      },
+      "finite_difference_metrics": [
+        {
+          "finite": true,
+          "max_abs": 7.675823032737839e-10,
+          "relative_l2": 1.836606151418598e-09,
+          "cosine": 1.0
+        },
+        {
+          "finite": true,
+          "max_abs": 2.1710855335754786e-11,
+          "relative_l2": 9.557212316410293e-11,
+          "cosine": 1.0
+        },
+        {
+          "finite": true,
+          "max_abs": 2.35588580111204e-10,
+          "relative_l2": 1.0043158973319865e-09,
+          "cosine": 1.0
+        }
+      ],
+      "logical_bytes": {
+        "bptt_cache_slots_including_aliases": 1200,
+        "one_dense_sensitivity": 3456,
+        "one_compressed_diag": null
+      },
+      "wall_s_with_diagnostic_overhead": {
+        "bptt": 0.0012525440000104027,
+        "forward_arms": 0.0018488099999558472,
+        "finite_difference": 0.39741953799995144
+      },
+      "actual_calls": {
+        "loss_and_grads": {
+          "attempted": 1,
+          "completed": 1
+        },
+        "forward": {
+          "attempted": 638,
+          "completed": 638
+        },
+        "_step": {
+          "attempted": 3195,
+          "completed": 3195
+        },
+        "_head": {
+          "attempted": 639,
+          "completed": 639
+        }
+      },
+      "domain": {
+        "sigmoid_max_abs": 1.3964055879283368,
+        "tanh_max_abs": 0.5932875382099582,
+        "logit_span": 0.3008884492108577,
+        "sigmoid_saturated": 0,
+        "tanh_saturated": 0
+      },
+      "observed_optimizer_steps": 0,
+      "completed_fd_forward_calls": 636,
+      "completed_fd_coordinates": 318,
+      "domain_margins": {
+        "sigmoid_max_abs": 18.603594412071665,
+        "tanh_max_abs": 7.4067124617900415,
+        "logit_span": 19.69911155078914
+      }
+    },
+    {
+      "id": "gru_diagonal_positive",
+      "attempted": true,
+      "completed": true,
+      "passed": true,
+      "parameter_digest": "5bccc09b47ffbac423486ea3c49dc9c6b1794a0460384fb5b290f072ae41a81a",
+      "label_free_input_digest": "0a18aaecd835310527634e413f2f1b9cc4e723911b293e0fb16df79419d48658",
+      "eligibility_digest": "c5e2e9c5d18a4d49513fc2250738301d3eddb065a65dd5ff42e9e5b15e85be4b",
+      "checks": {
+        "source_loss_matches_independent": true,
+        "forward_loss_matches_stock": true,
+        "exact_full_gradient_matches_bptt": true,
+        "finite_difference_all_three_grids": true,
+        "unchanged_parameters": true,
+        "zero_optimizer_steps": true,
+        "diagonal_transport_positive": true,
+        "moderate_domain_all_actual_calls": true
+      },
+      "coordinates": [
+        [
+          "Un",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Un",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Un",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Un",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Un",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Un",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Un",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Un",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Un",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Ur",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Ur",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Ur",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Ur",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Ur",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Ur",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Ur",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Ur",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Ur",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Uz",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Uz",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Uz",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Uz",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Uz",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Uz",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Uz",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Uz",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Uz",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          "Wh",
+          [
+            4,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            4,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            4,
+            2
+          ]
+        ],
+        [
+          "Wn",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wn",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wn",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wn",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wn",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wn",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wr",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wr",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wr",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wr",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wr",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wr",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          "Wy",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "Wz",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wz",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wz",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wz",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wz",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wz",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "bh",
+          [
+            0
+          ]
+        ],
+        [
+          "bh",
+          [
+            1
+          ]
+        ],
+        [
+          "bh",
+          [
+            2
+          ]
+        ],
+        [
+          "bn",
+          [
+            0
+          ]
+        ],
+        [
+          "bn",
+          [
+            1
+          ]
+        ],
+        [
+          "bn",
+          [
+            2
+          ]
+        ],
+        [
+          "br",
+          [
+            0
+          ]
+        ],
+        [
+          "br",
+          [
+            1
+          ]
+        ],
+        [
+          "br",
+          [
+            2
+          ]
+        ],
+        [
+          "by",
+          [
+            0
+          ]
+        ],
+        [
+          "by",
+          [
+            1
+          ]
+        ],
+        [
+          "by",
+          [
+            2
+          ]
+        ],
+        [
+          "by",
+          [
+            3
+          ]
+        ],
+        [
+          "bz",
+          [
+            0
+          ]
+        ],
+        [
+          "bz",
+          [
+            1
+          ]
+        ],
+        [
+          "bz",
+          [
+            2
+          ]
+        ]
+      ],
+      "encoder_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        85,
+        86,
+        87
+      ],
+      "head_columns": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        72,
+        73,
+        74,
+        81,
+        82,
+        83,
+        84
+      ],
+      "parameter_count": 88,
+      "loss": 1.1398456691477823,
+      "encoder_metrics": {
+        "exact": {
+          "finite": true,
+          "max_abs": 1.3877787807814457e-17,
+          "relative_l2": 7.416636604353018e-17,
+          "cosine": 1.0
+        },
+        "local": {
+          "finite": true,
+          "max_abs": 1.3877787807814457e-17,
+          "relative_l2": 7.416636604353018e-17,
+          "cosine": 1.0
+        }
+      },
+      "head_metrics": {
+        "finite": true,
+        "max_abs": 2.7755575615628914e-17,
+        "relative_l2": 6.56809232691819e-17,
+        "cosine": 1.0000000000000002
+      },
+      "finite_difference_metrics": [
+        {
+          "finite": true,
+          "max_abs": 1.0131001593194355e-09,
+          "relative_l2": 2.05636349066951e-09,
+          "cosine": 0.9999999999999998
+        },
+        {
+          "finite": true,
+          "max_abs": 1.819226128248197e-11,
+          "relative_l2": 9.962224478743085e-11,
+          "cosine": 1.0
+        },
+        {
+          "finite": true,
+          "max_abs": 1.8591271621140604e-10,
+          "relative_l2": 1.0208437771713213e-09,
+          "cosine": 0.9999999999999998
+        }
+      ],
+      "logical_bytes": {
+        "bptt_cache_slots_including_aliases": 1120,
+        "one_dense_sensitivity": 2592,
+        "one_compressed_diag": null
+      },
+      "wall_s_with_diagnostic_overhead": {
+        "bptt": 0.0012274549999915507,
+        "forward_arms": 0.0019839110000248183,
+        "finite_difference": 0.3372859009999729
+      },
+      "actual_calls": {
+        "loss_and_grads": {
+          "attempted": 1,
+          "completed": 1
+        },
+        "forward": {
+          "attempted": 530,
+          "completed": 530
+        },
+        "_step": {
+          "attempted": 2655,
+          "completed": 2655
+        },
+        "_head": {
+          "attempted": 531,
+          "completed": 531
+        }
+      },
+      "domain": {
+        "sigmoid_max_abs": 2.235102367811638,
+        "tanh_max_abs": 0.35620379208020303,
+        "logit_span": 0.30433141757094695,
+        "sigmoid_saturated": 0,
+        "tanh_saturated": 0
+      },
+      "observed_optimizer_steps": 0,
+      "completed_fd_forward_calls": 528,
+      "completed_fd_coordinates": 264,
+      "domain_margins": {
+        "sigmoid_max_abs": 17.76489763218836,
+        "tanh_max_abs": 7.643796207919797,
+        "logit_span": 19.695668582429054
+      }
+    },
+    {
+      "id": "gru_cross_two_step",
+      "attempted": true,
+      "completed": true,
+      "passed": true,
+      "parameter_digest": "b3735f2b3c48666d58a29f31e7461eb71d948cc4eb9296e8900dd2da07ddcb4b",
+      "label_free_input_digest": "ae2cc60d29de85c7ed46adf5bb27e89a62bdafc75e3f8822473568055af8b86e",
+      "eligibility_digest": "59c2745f826d8b29ef22290b3a6239ef9b9688edfa298bd96a949e17a7eec66e",
+      "checks": {
+        "source_loss_matches_independent": true,
+        "forward_loss_matches_stock": true,
+        "exact_full_gradient_matches_bptt": true,
+        "finite_difference_all_three_grids": true,
+        "unchanged_parameters": true,
+        "zero_optimizer_steps": true,
+        "analytic_cross_gradient_minus_quarter": true,
+        "analytic_local_missing_cross_term": true,
+        "analytic_teacher": true,
+        "moderate_domain_all_actual_calls": true
+      },
+      "coordinates": [
+        [
+          "Un",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Un",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Un",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Un",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Ur",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Ur",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Ur",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Ur",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Uz",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Uz",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Uz",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Uz",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Wn",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wn",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wr",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wr",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wz",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wz",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "bh",
+          [
+            0
+          ]
+        ],
+        [
+          "bh",
+          [
+            1
+          ]
+        ],
+        [
+          "bn",
+          [
+            0
+          ]
+        ],
+        [
+          "bn",
+          [
+            1
+          ]
+        ],
+        [
+          "br",
+          [
+            0
+          ]
+        ],
+        [
+          "br",
+          [
+            1
+          ]
+        ],
+        [
+          "by",
+          [
+            0
+          ]
+        ],
+        [
+          "by",
+          [
+            1
+          ]
+        ],
+        [
+          "by",
+          [
+            2
+          ]
+        ],
+        [
+          "bz",
+          [
+            0
+          ]
+        ],
+        [
+          "bz",
+          [
+            1
+          ]
+        ]
+      ],
+      "encoder_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        18,
+        19,
+        20,
+        21,
+        28,
+        29,
+        32,
+        33,
+        34,
+        35,
+        39,
+        40
+      ],
+      "head_columns": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        30,
+        31,
+        36,
+        37,
+        38
+      ],
+      "parameter_count": 41,
+      "loss": 1.0986122886681096,
+      "encoder_metrics": {
+        "exact": {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "cosine": 0.9999999999999998
+        },
+        "local": {
+          "finite": true,
+          "max_abs": 0.25,
+          "relative_l2": 0.31622776601683794,
+          "cosine": 0.9486832980505138
+        }
+      },
+      "head_metrics": {
+        "finite": true,
+        "max_abs": 1.1102230246251565e-16,
+        "relative_l2": 8.599750569898517e-17,
+        "cosine": 0.9999999999999999
+      },
+      "finite_difference_metrics": [
+        {
+          "finite": true,
+          "max_abs": 3.9075125357612706e-09,
+          "relative_l2": 3.4340859309413348e-09,
+          "cosine": 1.0
+        },
+        {
+          "finite": true,
+          "max_abs": 3.949562898952763e-11,
+          "relative_l2": 3.249774298767262e-11,
+          "cosine": 0.9999999999999998
+        },
+        {
+          "finite": true,
+          "max_abs": 1.1721112969098613e-10,
+          "relative_l2": 1.0320035011970106e-10,
+          "cosine": 1.0
+        }
+      ],
+      "logical_bytes": {
+        "bptt_cache_slots_including_aliases": 144,
+        "one_dense_sensitivity": 384,
+        "one_compressed_diag": null
+      },
+      "wall_s_with_diagnostic_overhead": {
+        "bptt": 0.0007507049999730953,
+        "forward_arms": 0.0007401880000088568,
+        "finite_difference": 0.07111764900002981
+      },
+      "actual_calls": {
+        "loss_and_grads": {
+          "attempted": 1,
+          "completed": 1
+        },
+        "forward": {
+          "attempted": 248,
+          "completed": 248
+        },
+        "_step": {
+          "attempted": 498,
+          "completed": 498
+        },
+        "_head": {
+          "attempted": 249,
+          "completed": 249
+        }
+      },
+      "domain": {
+        "sigmoid_max_abs": 0.0001,
+        "tanh_max_abs": 0.0001,
+        "logit_span": 0.00019999999933333336,
+        "sigmoid_saturated": 0,
+        "tanh_saturated": 0
+      },
+      "observed_optimizer_steps": 0,
+      "completed_fd_forward_calls": 246,
+      "completed_fd_coordinates": 123,
+      "domain_margins": {
+        "sigmoid_max_abs": 19.9999,
+        "tanh_max_abs": 7.9999,
+        "logit_span": 19.99980000000067
+      }
+    },
+    {
+      "id": "gru_cross_one_step",
+      "attempted": true,
+      "completed": true,
+      "passed": true,
+      "parameter_digest": "b3735f2b3c48666d58a29f31e7461eb71d948cc4eb9296e8900dd2da07ddcb4b",
+      "label_free_input_digest": "04ae04134c8318578c932394683055fea108f3f586ff5b055613752c5f03e6f5",
+      "eligibility_digest": "9c90ac80d35b1c4580614db9617be0a81f043a02e64cb31e9de769ef02bace8e",
+      "checks": {
+        "source_loss_matches_independent": true,
+        "forward_loss_matches_stock": true,
+        "exact_full_gradient_matches_bptt": true,
+        "finite_difference_all_three_grids": true,
+        "unchanged_parameters": true,
+        "zero_optimizer_steps": true,
+        "diagonal_transport_positive": true,
+        "moderate_domain_all_actual_calls": true
+      },
+      "coordinates": [
+        [
+          "Un",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Un",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Un",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Un",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Ur",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Ur",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Ur",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Ur",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Uz",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Uz",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Uz",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Uz",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Wn",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wn",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wr",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wr",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Wz",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wz",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "bh",
+          [
+            0
+          ]
+        ],
+        [
+          "bh",
+          [
+            1
+          ]
+        ],
+        [
+          "bn",
+          [
+            0
+          ]
+        ],
+        [
+          "bn",
+          [
+            1
+          ]
+        ],
+        [
+          "br",
+          [
+            0
+          ]
+        ],
+        [
+          "br",
+          [
+            1
+          ]
+        ],
+        [
+          "by",
+          [
+            0
+          ]
+        ],
+        [
+          "by",
+          [
+            1
+          ]
+        ],
+        [
+          "by",
+          [
+            2
+          ]
+        ],
+        [
+          "bz",
+          [
+            0
+          ]
+        ],
+        [
+          "bz",
+          [
+            1
+          ]
+        ]
+      ],
+      "encoder_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        18,
+        19,
+        20,
+        21,
+        28,
+        29,
+        32,
+        33,
+        34,
+        35,
+        39,
+        40
+      ],
+      "head_columns": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        30,
+        31,
+        36,
+        37,
+        38
+      ],
+      "parameter_count": 41,
+      "loss": 1.0986122886681096,
+      "encoder_metrics": {
+        "exact": {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "cosine": 1.0
+        },
+        "local": {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "cosine": 1.0
+        }
+      },
+      "head_metrics": {
+        "finite": true,
+        "max_abs": 1.1102230246251565e-16,
+        "relative_l2": 8.599750569898517e-17,
+        "cosine": 0.9999999999999999
+      },
+      "finite_difference_metrics": [
+        {
+          "finite": true,
+          "max_abs": 3.3318894310241376e-09,
+          "relative_l2": 2.8432280203633376e-09,
+          "cosine": 0.9999999999999999
+        },
+        {
+          "finite": true,
+          "max_abs": 2.6755597737349035e-11,
+          "relative_l2": 2.4270861294432564e-11,
+          "cosine": 1.0
+        },
+        {
+          "finite": true,
+          "max_abs": 6.988898348936345e-11,
+          "relative_l2": 8.647252147613562e-11,
+          "cosine": 0.9999999999999999
+        }
+      ],
+      "logical_bytes": {
+        "bptt_cache_slots_including_aliases": 72,
+        "one_dense_sensitivity": 384,
+        "one_compressed_diag": null
+      },
+      "wall_s_with_diagnostic_overhead": {
+        "bptt": 0.0005215369999973518,
+        "forward_arms": 0.0004966799999692739,
+        "finite_difference": 0.04583141699998805
+      },
+      "actual_calls": {
+        "loss_and_grads": {
+          "attempted": 1,
+          "completed": 1
+        },
+        "forward": {
+          "attempted": 248,
+          "completed": 248
+        },
+        "_step": {
+          "attempted": 249,
+          "completed": 249
+        },
+        "_head": {
+          "attempted": 249,
+          "completed": 249
+        }
+      },
+      "domain": {
+        "sigmoid_max_abs": 0.0001,
+        "tanh_max_abs": 0.0001,
+        "logit_span": 0.00019999999933333336,
+        "sigmoid_saturated": 0,
+        "tanh_saturated": 0
+      },
+      "observed_optimizer_steps": 0,
+      "completed_fd_forward_calls": 246,
+      "completed_fd_coordinates": 123,
+      "domain_margins": {
+        "sigmoid_max_abs": 19.9999,
+        "tanh_max_abs": 7.9999,
+        "logit_span": 19.99980000000067
+      }
+    },
+    {
+      "id": "diag_scalar_class0",
+      "attempted": true,
+      "completed": true,
+      "passed": true,
+      "parameter_digest": "83b8a2ee02b0f268f19dad2982cfb8d0e1287c4e031b13f03a116232d09bf031",
+      "label_free_input_digest": "ae2cc60d29de85c7ed46adf5bb27e89a62bdafc75e3f8822473568055af8b86e",
+      "eligibility_digest": "d9dd9730c473248c550fe4ce982fbebeaed48e8daa9ef11732fdc4f2cfee51a7",
+      "checks": {
+        "source_loss_matches_independent": true,
+        "forward_loss_matches_stock": true,
+        "exact_full_gradient_matches_bptt": true,
+        "finite_difference_all_three_grids": true,
+        "unchanged_parameters": true,
+        "zero_optimizer_steps": true,
+        "diagonal_transport_positive": true,
+        "compressed_diag_positive": true,
+        "moderate_domain_all_actual_calls": true
+      },
+      "coordinates": [
+        [
+          "Wh",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Wx",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wx",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "bh",
+          [
+            0
+          ]
+        ],
+        [
+          "bh",
+          [
+            1
+          ]
+        ],
+        [
+          "bx",
+          [
+            0
+          ]
+        ],
+        [
+          "bx",
+          [
+            1
+          ]
+        ],
+        [
+          "by",
+          [
+            0
+          ]
+        ],
+        [
+          "by",
+          [
+            1
+          ]
+        ],
+        [
+          "by",
+          [
+            2
+          ]
+        ],
+        [
+          "decay",
+          [
+            0
+          ]
+        ],
+        [
+          "decay",
+          [
+            1
+          ]
+        ]
+      ],
+      "encoder_columns": [
+        6,
+        7,
+        16,
+        17,
+        21,
+        22
+      ],
+      "head_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        18,
+        19,
+        20
+      ],
+      "parameter_count": 23,
+      "loss": 1.0986122886681096,
+      "encoder_metrics": {
+        "exact": {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "cosine": 1.0
+        },
+        "local": {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "cosine": 1.0
+        },
+        "compressed": {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "cosine": 1.0
+        }
+      },
+      "head_metrics": {
+        "finite": true,
+        "max_abs": 1.1102230246251565e-16,
+        "relative_l2": 8.599750569898517e-17,
+        "cosine": 0.9999999999999999
+      },
+      "finite_difference_metrics": [
+        {
+          "finite": true,
+          "max_abs": 3.9075125357612706e-09,
+          "relative_l2": 3.4423704139717622e-09,
+          "cosine": 1.0
+        },
+        {
+          "finite": true,
+          "max_abs": 3.949562898952763e-11,
+          "relative_l2": 3.233465741467392e-11,
+          "cosine": 1.0
+        },
+        {
+          "finite": true,
+          "max_abs": 1.1721112969098613e-10,
+          "relative_l2": 1.0198592119132691e-10,
+          "cosine": 1.0
+        }
+      ],
+      "logical_bytes": {
+        "bptt_cache_slots_including_aliases": 112,
+        "one_dense_sensitivity": 96,
+        "one_compressed_diag": 48
+      },
+      "wall_s_with_diagnostic_overhead": {
+        "bptt": 0.00044419199997491887,
+        "forward_arms": 0.0004977320000421059,
+        "finite_difference": 0.025767117000043527
+      },
+      "actual_calls": {
+        "loss_and_grads": {
+          "attempted": 1,
+          "completed": 1
+        },
+        "forward": {
+          "attempted": 140,
+          "completed": 140
+        },
+        "_step": {
+          "attempted": 282,
+          "completed": 282
+        },
+        "_head": {
+          "attempted": 141,
+          "completed": 141
+        }
+      },
+      "domain": {
+        "sigmoid_max_abs": 0.0001,
+        "tanh_max_abs": 0.0001,
+        "logit_span": 0.00019999999933333336,
+        "sigmoid_saturated": 0,
+        "tanh_saturated": 0
+      },
+      "observed_optimizer_steps": 0,
+      "completed_fd_forward_calls": 138,
+      "completed_fd_coordinates": 69,
+      "domain_margins": {
+        "sigmoid_max_abs": 19.9999,
+        "tanh_max_abs": 7.9999,
+        "logit_span": 19.99980000000067
+      }
+    },
+    {
+      "id": "diag_scalar_class1",
+      "attempted": true,
+      "completed": true,
+      "passed": true,
+      "parameter_digest": "83b8a2ee02b0f268f19dad2982cfb8d0e1287c4e031b13f03a116232d09bf031",
+      "label_free_input_digest": "ae2cc60d29de85c7ed46adf5bb27e89a62bdafc75e3f8822473568055af8b86e",
+      "eligibility_digest": "d9dd9730c473248c550fe4ce982fbebeaed48e8daa9ef11732fdc4f2cfee51a7",
+      "checks": {
+        "source_loss_matches_independent": true,
+        "forward_loss_matches_stock": true,
+        "exact_full_gradient_matches_bptt": true,
+        "finite_difference_all_three_grids": true,
+        "unchanged_parameters": true,
+        "zero_optimizer_steps": true,
+        "diagonal_transport_positive": true,
+        "compressed_diag_positive": true,
+        "moderate_domain_all_actual_calls": true
+      },
+      "coordinates": [
+        [
+          "Wh",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          "Wh",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "Wx",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wx",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          "Wy",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "bh",
+          [
+            0
+          ]
+        ],
+        [
+          "bh",
+          [
+            1
+          ]
+        ],
+        [
+          "bx",
+          [
+            0
+          ]
+        ],
+        [
+          "bx",
+          [
+            1
+          ]
+        ],
+        [
+          "by",
+          [
+            0
+          ]
+        ],
+        [
+          "by",
+          [
+            1
+          ]
+        ],
+        [
+          "by",
+          [
+            2
+          ]
+        ],
+        [
+          "decay",
+          [
+            0
+          ]
+        ],
+        [
+          "decay",
+          [
+            1
+          ]
+        ]
+      ],
+      "encoder_columns": [
+        6,
+        7,
+        16,
+        17,
+        21,
+        22
+      ],
+      "head_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        18,
+        19,
+        20
+      ],
+      "parameter_count": 23,
+      "loss": 1.0986122886681096,
+      "encoder_metrics": {
+        "exact": {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "cosine": 1.0
+        },
+        "local": {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "cosine": 1.0
+        },
+        "compressed": {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "cosine": 1.0
+        }
+      },
+      "head_metrics": {
+        "finite": true,
+        "max_abs": 1.1102230246251565e-16,
+        "relative_l2": 8.599750569898517e-17,
+        "cosine": 0.9999999999999999
+      },
+      "finite_difference_metrics": [
+        {
+          "finite": true,
+          "max_abs": 3.9075125357612706e-09,
+          "relative_l2": 3.4423704139717627e-09,
+          "cosine": 1.0
+        },
+        {
+          "finite": true,
+          "max_abs": 3.949562898952763e-11,
+          "relative_l2": 3.2334657414673926e-11,
+          "cosine": 1.0000000000000002
+        },
+        {
+          "finite": true,
+          "max_abs": 1.1721112969098613e-10,
+          "relative_l2": 1.0198592119132692e-10,
+          "cosine": 1.0000000000000002
+        }
+      ],
+      "logical_bytes": {
+        "bptt_cache_slots_including_aliases": 112,
+        "one_dense_sensitivity": 96,
+        "one_compressed_diag": 48
+      },
+      "wall_s_with_diagnostic_overhead": {
+        "bptt": 0.00043943600002194216,
+        "forward_arms": 0.000577458000009301,
+        "finite_difference": 0.02609452000001511
+      },
+      "actual_calls": {
+        "loss_and_grads": {
+          "attempted": 1,
+          "completed": 1
+        },
+        "forward": {
+          "attempted": 140,
+          "completed": 140
+        },
+        "_step": {
+          "attempted": 282,
+          "completed": 282
+        },
+        "_head": {
+          "attempted": 141,
+          "completed": 141
+        }
+      },
+      "domain": {
+        "sigmoid_max_abs": 0.0001,
+        "tanh_max_abs": 0.0001,
+        "logit_span": 0.00019999999933333336,
+        "sigmoid_saturated": 0,
+        "tanh_saturated": 0
+      },
+      "observed_optimizer_steps": 0,
+      "completed_fd_forward_calls": 138,
+      "completed_fd_coordinates": 69,
+      "domain_margins": {
+        "sigmoid_max_abs": 19.9999,
+        "tanh_max_abs": 7.9999,
+        "logit_span": 19.99980000000067
+      }
+    }
+  ],
+  "wall_s": 2.305577341000003,
+  "maxrss_native_units": 39296,
+  "environment": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "numpy": "2.4.6",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+  },
+  "scope": "fixed-parameter derivative checks; no learning advantage or registry qualification"
+}

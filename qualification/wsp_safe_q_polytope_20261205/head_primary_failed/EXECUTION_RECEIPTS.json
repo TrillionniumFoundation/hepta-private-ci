@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.original-head-ablation-primary-receipts.v1",
+  "local_preflight_error_before_any_H_call": "Transient functions store from the interrupted turn did not retain the previous staging helper; reconstructed the helper before any prepare submission. No H call occurred in that failed local script.",
+  "receipts": {
+    "head_ablation_prepare_start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import base64,hashlib,io,json,os,pathlib,runpy,sys,tarfile\\nspec=json.load(sys.stdin)\\nraw=base64.b64decode(spec['base64'],validate=True)\\nassert len(raw)==spec['bytes'] and hashlib.sha256(raw).hexdigest()==spec['sha256']\\nroot=pathlib.Path(spec['remote']);os.umask(0o077);root.mkdir(mode=0o700,exist_ok=False)\\nwith tarfile.open(fileobj=io.BytesIO(raw),mode='r:gz')as arc:\\n members=arc.getmembers()\\n assert len(members)==len(spec['files']) and {x.name for x in members}==set(spec['files'])\\n for member in members:\\n  assert member.isfile() and '/' not in member.name and member.name not in ('.','..')\\n  content=arc.extractfile(member).read()\\n  with (root/member.name).open('xb')as f:f.write(content);f.flush();os.fsync(f.fileno())\\nassert hashlib.sha256((root/'SOURCE_PLAN.json').read_bytes()).hexdigest()==spec['plan_sha256']\\nsys.path.insert(0,str(root));os.chdir(root);sys.argv=['ablation_once.py','--prepare']\\nrunpy.run_path(str(root/'ablation_once.py'),run_name='__main__')\\n\"\n    ],\n    \"created_unix_ms\": 1796433391731,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a243c63073-e37d-c953\",\n    \"idempotency_key\": \"wsp-safe-q-head-ablation-20261204-v1-prepare\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a243c63073-e37d-c953\",\n    \"request_digest\": \"225a4194446a1aa8841b8c9d51a88bd8bc35f2ca4f7a78dd67d432d888a888df\",\n    \"request_fingerprint\": 2475363050252278440,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a243c63073-e37d-c953\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a243c63073-e37d-c953\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "head_ablation_prepare_final_0": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a243c63073-e37d-c953\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22737461747573223a20225345414c45445f4245464f52455f414e595f4e41544956455f43414c4c222c2022706c616e223a207b2270617468223a20222f686f6d652f7169616e2d71692f2e6c6f63616c2f73746174652f7773702d736166652d712d686561642d61626c6174696f6e2d32303236313230342d76312f504c414e2e6a736f6e222c20226279746573223a2034303336362c2022736861323536223a202239306539303135653365386431626336643530366334663339306138343365613262366339396463303834323130643361623866646463333261383434386165227d2c202263616e6469646174655f70696e73223a205b7b2270617468223a20222f686f6d652f7169616e2d71692f2e6c6f63616c2f73746174652f7773702d736166652d712d686561642d61626c6174696f6e2d32303236313230342d76312f6d6f64656c732f776169745f6f6e6c792e6a736f6e222c20226279746573223a203338343433392c2022736861323536223a202236616230616165336636396130633064356536366235346634613962373663353235663333376466626566316233663562333730613538383533626639373435227d2c207b2270617468223a20222f686f6d652f7169616e2d71692f2e6c6f63616c2f73746174652f7773702d736166652d712d686561642d61626c6174696f6e2d32303236313230342d76312f6d6f64656c732f726561645f6f6e6c792e6a736f6e222c20226279746573223a203338343434332c2022736861323536223a202234353439613430636365646261396466626164373265656634363766613565633335393633376566353934323964373138663632393739616661373431613238227d2c207b2270617468223a20222f686f6d652f7169616e2d71692f2e6c6f63616c2f73746174652f7773702d736166652d712d686561642d61626c6174696f6e2d32303236313230342d76312f6d6f64656c732f7265706169725f6f6e6c792e6a736f6e222c20226279746573223a203338343433382c2022736861323536223a202233616465356565383832393338626137346665353335326230613030356331623731643636343934383133333638336161393263343863623666313839376637227d2c207b2270617468223a20222f686f6d652f7169616e2d71692f2e6c6f63616c2f73746174652f7773702d736166652d712d686561642d61626c6174696f6e2d32303236313230342d76312f6d6f64656c732f776974686f75745f776169742e6a736f6e222c20226279746573223a203338343434312c2022736861323536223a202265366535356364346363346232383337656232666334326665363033373432353631386230636564333161326161663838653230386434663839303437386362227d2c207b2270617468223a20222f686f6d652f7169616e2d71692f2e6c6f63616c2f73746174652f7773702d736166652d712d686561642d61626c6174696f6e2d32303236313230342d76312f6d6f64656c732f776974686f75745f726561642e6a736f6e222c20226279746573223a203338343433372c2022736861323536223a202231613938313636393138643139373930366535326366323563656161376235623131636666663663326536383636663236373363666163363936666333663163227d2c207b2270617468223a20222f686f6d652f7169616e2d71692f2e6c6f63616c2f73746174652f7773702d736166652d712d686561642d61626c6174696f6e2d32303236313230342d76312f6d6f64656c732f776974686f75745f7265706169722e6a736f6e222c20226279746573223a203338343434322c2022736861323536223a202233616634353438316439323832663563383663336566626438303735343561393866316362323438303336343436613862613933313837366366326139303761227d5d2c20226e65775f6e61746976655f63616c6c73223a20307d0a\",\n    \"eof\": true,\n    \"next_offset\": 1453,\n    \"offset\": 0,\n    \"size\": 1453,\n    \"text\": \"{\\\"status\\\": \\\"SEALED_BEFORE_ANY_NATIVE_CALL\\\", \\\"plan\\\": {\\\"path\\\": \\\"/home/qian-qi/.local/state/wsp-safe-q-head-ablation-20261204-v1/PLAN.json\\\", \\\"bytes\\\": 40366, \\\"sha256\\\": \\\"90e9015e3e8d1bc6d506c4f390a843ea2b6c99dc084210d3ab8fddc32a8448ae\\\"}, \\\"candidate_pins\\\": [{\\\"path\\\": \\\"/home/qian-qi/.local/state/wsp-safe-q-head-ablation-20261204-v1/models/wait_only.json\\\", \\\"bytes\\\": 384439, \\\"sha256\\\": \\\"6ab0aae3f69a0c0d5e66b54f4a9b76c525f337dfbef1b3f5b370a58853bf9745\\\"}, {\\\"path\\\": \\\"/home/qian-qi/.local/state/wsp-safe-q-head-ablation-20261204-v1/models/read_only.json\\\", \\\"bytes\\\": 384443, \\\"sha256\\\": \\\"4549a40ccedba9dfbad72eef467fa5ec359637ef59429d718f62979afa741a28\\\"}, {\\\"path\\\": \\\"/home/qian-qi/.local/state/wsp-safe-q-head-ablation-20261204-v1/models/repair_only.json\\\", \\\"bytes\\\": 384438, \\\"sha256\\\": \\\"3ade5ee882938ba74fe5352b0a005c1b71d664948133683aa92c48cb6f1897f7\\\"}, {\\\"path\\\": \\\"/home/qian-qi/.local/state/wsp-safe-q-head-ablation-20261204-v1/models/without_wait.json\\\", \\\"bytes\\\": 384441, \\\"sha256\\\": \\\"e6e55cd4cc4b2837eb2fc42fe6037425618b0ced31a2aaf88e208d4f890478cb\\\"}, {\\\"path\\\": \\\"/home/qian-qi/.local/state/wsp-safe-q-head-ablation-20261204-v1/models/without_read.json\\\", \\\"bytes\\\": 384437, \\\"sha256\\\": \\\"1a98166918d197906e52cf25ceaa7b5b11cfff6c2e6866f2673cfac696fc3f1c\\\"}, {\\\"path\\\": \\\"/home/qian-qi/.local/state/wsp-safe-q-head-ablation-20261204-v1/models/without_repair.json\\\", \\\"bytes\\\": 384442, \\\"sha256\\\": \\\"3af45481d9282f5c86c3efbd807545a98f1cb248036446a8ba931876cf2a907a\\\"}], \\\"new_native_calls\\\": 0}\\n\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "head_ablation_prepare_final_1": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1796433392960,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a243c63073-e37d-c953\",\n  \"launch_nonce\": \"ba44319792e6f2fd100106dffc03b6e4\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1453,\n      \"stored\": 1453\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "head_ablation_execute_start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import hashlib,os,pathlib,runpy,sys\\nroot=pathlib.Path('/home/qian-qi/.local/state/wsp-safe-q-head-ablation-20261204-v1')\\nraw=(root/'PLAN.json').read_bytes()\\nassert len(raw)==40366 and hashlib.sha256(raw).hexdigest()=='90e9015e3e8d1bc6d506c4f390a843ea2b6c99dc084210d3ab8fddc32a8448ae'\\nassert not(root/'output').exists()\\nsys.path.insert(0,str(root));os.chdir(root);sys.argv=['ablation_once.py']\\nrunpy.run_path(str(root/'ablation_once.py'),run_name='__main__')\\n\"\n    ],\n    \"created_unix_ms\": 1796433424837,\n    \"cwd\": null,\n    \"env_keys\": [\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\"\n    ],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a243c6b1c5-e37d-c960\",\n    \"idempotency_key\": \"wsp-safe-q-head-ablation-20261204-v1-once\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a243c6b1c5-e37d-c960\",\n    \"request_digest\": \"55ae7cef8caead13b1b7a14a7adb17e78f0f7981530656ca8925f26423de9e64\",\n    \"request_fingerprint\": 6174009507470814483,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a243c6b1c5-e37d-c960\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a243c6b1c5-e37d-c960\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "head_ablation_execute_observe_0": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1796433426411,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 2,\n  \"job_id\": \"1a243c6b1c5-e37d-c960\",\n  \"launch_nonce\": \"6407dd95085ce1c5e000c68f5ebe8e20\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 394,\n      \"stored\": 394\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "head_ablation_execute_observe_1": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a243c6b1c5-e37d-c960\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226d6574686f64223a2022776169745f6f6e6c79222c2022776f726c6473223a20322c20226e61746976655f63616c6c73223a20317d0a7b22737461747573223a20224641494c222c202272656365697074223a207b2270617468223a20222f686f6d652f7169616e2d71692f2e6c6f63616c2f73746174652f7773702d736166652d712d686561642d61626c6174696f6e2d32303236313230342d76312f6f75747075742f524553554c542e6a736f6e222c20226279746573223a2031333632302c2022736861323536223a202237366463376132333064346533373933326363623166623566623135396663323634626534616362333330353666363131633231303138323263616665343362227d2c20226e61746976655f63616c6c73223a20322c202273756d6d6172696573223a207b22776169745f6f6e6c79223a206e756c6c7d2c20226572726f72223a2022417373657274696f6e4572726f722829222c202277616c6c5f7365636f6e6473223a20302e363434333135313138303238333136367d0a\",\n    \"eof\": true,\n    \"next_offset\": 394,\n    \"offset\": 0,\n    \"size\": 394,\n    \"text\": \"{\\\"method\\\": \\\"wait_only\\\", \\\"worlds\\\": 2, \\\"native_calls\\\": 1}\\n{\\\"status\\\": \\\"FAIL\\\", \\\"receipt\\\": {\\\"path\\\": \\\"/home/qian-qi/.local/state/wsp-safe-q-head-ablation-20261204-v1/output/RESULT.json\\\", \\\"bytes\\\": 13620, \\\"sha256\\\": \\\"76dc7a230d4e37932ccb1fb5fb159fc264be4acb33056f611c2101822cafe43b\\\"}, \\\"native_calls\\\": 2, \\\"summaries\\\": {\\\"wait_only\\\": null}, \\\"error\\\": \\\"AssertionError()\\\", \\\"wall_seconds\\\": 0.6443151180283166}\\n\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  }
+}

@@ -28,7 +28,7 @@ async fn claim_waiter_uses_the_clock_after_the_preceding_writer() {
     let mut waiting = std::pin::pin!(store.claim_next(
         &operation.destination,
         &worker,
-        generation(1),
+        generation(/*value*/ 1),
         Duration::from_secs(30),
     ));
     poll_waiter(waiting.as_mut()).await;
@@ -62,7 +62,7 @@ async fn exact_claim_waiter_observes_current_eligibility() {
         &operation.scope_id,
         &operation.operation_id,
         &worker,
-        generation(1),
+        generation(/*value*/ 1),
         Duration::from_secs(30),
     ));
     poll_waiter(waiting.as_mut()).await;
@@ -88,6 +88,7 @@ async fn current_clock_still_rejects_a_future_durable_frontier() {
         .await
         .expect("open");
     let operation = intent(b"actual clock rollback");
+    let worker = stable_id("worker:rolled-back-clock");
     store.prepare_intent(&operation).await.expect("prepare");
     sqlx::query("UPDATE operation_ledger SET updated_at_ms = ?")
         .bind(now_millis().expect("current clock") + 60_000)
@@ -98,8 +99,20 @@ async fn current_clock_still_rejects_a_future_durable_frontier() {
         store
             .claim_next(
                 &operation.destination,
-                &stable_id("worker:rolled-back-clock"),
-                generation(1),
+                &worker,
+                generation(/*value*/ 1),
+                Duration::from_secs(30),
+            )
+            .await,
+        Err(DurableOperationError::ClockRollback)
+    ));
+    assert!(matches!(
+        store
+            .claim_operation(
+                &operation.scope_id,
+                &operation.operation_id,
+                &worker,
+                generation(/*value*/ 1),
                 Duration::from_secs(30),
             )
             .await,
@@ -116,12 +129,12 @@ async fn dispatch_waiter_rejects_a_lease_that_expired_behind_the_writer() {
         .expect("open");
     let operation = intent(b"expired while waiting");
     store.prepare_intent(&operation).await.expect("prepare");
-    let (authority, signed, _authority_dir) = authority_fixture(&operation, 29);
+    let (authority, signed, _authority_dir) = authority_fixture(&operation, /*nonce*/ 29);
     let claim = store
         .claim_next(
             &operation.destination,
             &stable_id("worker:dispatch-waiting"),
-            generation(1),
+            generation(/*value*/ 1),
             Duration::from_secs(30),
         )
         .await

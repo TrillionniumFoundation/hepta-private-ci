@@ -35,11 +35,11 @@ fn row(sample: u8, features: [i64; 2], targets: [i64; 2]) -> HeadTrainingRowV1 {
 fn swapped_actions_fail_exact_merge_but_explicit_permutation_equals_centralized() {
     let left = must(HeadStatisticsV1::from_rows(
         contract(&["add", "remove"]),
-        &[row(1, [1, 2], [3, -1])],
+        &[row(/*sample*/ 1, [1, 2], [3, -1])],
     ));
     let right = must(HeadStatisticsV1::from_rows(
         contract(&["remove", "add"]),
-        &[row(2, [-2, 1], [4, 2])],
+        &[row(/*sample*/ 2, [-2, 1], [4, 2])],
     ));
     assert_ne!(
         must(left.contract().digest()),
@@ -54,7 +54,10 @@ fn swapped_actions_fail_exact_merge_but_explicit_permutation_equals_centralized(
     let merged = must(left.merge_permuted(&right, &[1, 0]));
     let centralized = must(HeadStatisticsV1::from_rows(
         contract(&["add", "remove"]),
-        &[row(1, [1, 2], [3, -1]), row(2, [-2, 1], [2, 4])],
+        &[
+            row(/*sample*/ 1, [1, 2], [3, -1]),
+            row(/*sample*/ 2, [-2, 1], [2, 4]),
+        ],
     ));
     assert_eq!(merged, centralized);
     assert_eq!(merged.sample_count(), 2);
@@ -69,11 +72,11 @@ fn duplicate_unknown_partial_and_out_of_range_actions_are_rejected() {
     );
     let left = must(HeadStatisticsV1::from_rows(
         contract(&["add", "remove"]),
-        &[row(1, [1, 2], [1, 2])],
+        &[row(/*sample*/ 1, [1, 2], [1, 2])],
     ));
     let swapped = must(HeadStatisticsV1::from_rows(
         contract(&["remove", "add"]),
-        &[row(2, [1, 2], [2, 1])],
+        &[row(/*sample*/ 2, [1, 2], [2, 1])],
     ));
     for mapping in [vec![1, 1], vec![1, 2], vec![1], vec![0, 1]] {
         assert_eq!(
@@ -83,13 +86,13 @@ fn duplicate_unknown_partial_and_out_of_range_actions_are_rejected() {
     }
     let unknown = must(HeadStatisticsV1::from_rows(
         contract(&["unknown", "add"]),
-        &[row(2, [1, 2], [2, 1])],
+        &[row(/*sample*/ 2, [1, 2], [2, 1])],
     ));
     assert_eq!(
         left.merge_permuted(&unknown, &[1, 0]),
         Err(HeadLearningErrorV1::InvalidPermutation)
     );
-    let mut extra_row = row(2, [1, 2], [1, 2]);
+    let mut extra_row = row(/*sample*/ 2, [1, 2], [1, 2]);
     extra_row.targets_q24.push(Q24);
     let extra = must(HeadStatisticsV1::from_rows(
         contract(&["add", "remove", "extra"]),
@@ -106,7 +109,7 @@ fn semantic_pins_cannot_be_permuted_or_silently_changed() {
     let base = contract(&["add", "remove"]);
     let left = must(HeadStatisticsV1::from_rows(
         base.clone(),
-        &[row(1, [1, 2], [1, 2])],
+        &[row(/*sample*/ 1, [1, 2], [1, 2])],
     ));
     for field in 0..7 {
         let mut changed = base.clone();
@@ -122,7 +125,7 @@ fn semantic_pins_cannot_be_permuted_or_silently_changed() {
         }
         let right = must(HeadStatisticsV1::from_rows(
             changed,
-            &[row(2, [1, 2], [1, 2])],
+            &[row(/*sample*/ 2, [1, 2], [1, 2])],
         ));
         assert_eq!(
             left.merge_permuted(&right, &[0, 1]),
@@ -136,7 +139,7 @@ fn bounded_rows_reject_duplicates_and_out_of_range_values() {
     let schema = contract(&["add", "remove"]);
     let left = must(HeadStatisticsV1::from_rows(
         schema.clone(),
-        &[row(1, [1, 2], [1, 2])],
+        &[row(/*sample*/ 1, [1, 2], [1, 2])],
     ));
     assert_eq!(
         left.merge_exact(&left),
@@ -145,12 +148,15 @@ fn bounded_rows_reject_duplicates_and_out_of_range_values() {
     assert_eq!(
         HeadStatisticsV1::from_rows(
             schema.clone(),
-            &[row(1, [1, 2], [1, 2]), row(1, [2, 1], [1, 2])]
+            &[
+                row(/*sample*/ 1, [1, 2], [1, 2]),
+                row(/*sample*/ 1, [2, 1], [1, 2])
+            ]
         ),
         Err(HeadLearningErrorV1::DuplicateSample)
     );
     assert_eq!(
-        HeadStatisticsV1::from_rows(schema.clone(), &[row(2, [9, 1], [1, 2])]),
+        HeadStatisticsV1::from_rows(schema.clone(), &[row(/*sample*/ 2, [9, 1], [1, 2])]),
         Err(HeadLearningErrorV1::InvalidRow)
     );
     assert_eq!(
@@ -169,8 +175,8 @@ fn legacy_head_digest_and_bytes_are_unchanged_and_binding_is_checked() {
         &id,
         schema.generation,
         schema.encoder_digest,
-        2,
-        2,
+        /*input_width*/ 2,
+        /*action_width*/ 2,
         &weights,
         &bias,
         Q24,
@@ -185,8 +191,8 @@ fn legacy_head_digest_and_bytes_are_unchanged_and_binding_is_checked() {
         schema.generation,
         schema.encoder_digest,
         digest,
-        2,
-        2,
+        /*input_width*/ 2,
+        /*action_width*/ 2,
         weights.clone(),
         bias.clone(),
         Q24,
@@ -200,7 +206,7 @@ fn legacy_head_digest_and_bytes_are_unchanged_and_binding_is_checked() {
     );
     let stats = must(HeadStatisticsV1::from_rows(
         schema,
-        &[row(1, [1, 2], [1, 2])],
+        &[row(/*sample*/ 1, [1, 2], [1, 2])],
     ));
     assert_eq!(stats.sample_count(), 1);
     assert_eq!(head.head_digest(), digest);

@@ -1,0 +1,34 @@
+test_actual_child_inherits_same_canonical_private_root (test_short_tmp.ShortRootControls.test_actual_child_inherits_same_canonical_private_root) ... ok
+test_cleanup_preserves_external_symlink_and_hardlink_targets (test_short_tmp.ShortRootControls.test_cleanup_preserves_external_symlink_and_hardlink_targets) ... ok
+test_cleanup_preserves_unreadable_directory_error (test_short_tmp.ShortRootControls.test_cleanup_preserves_unreadable_directory_error) ... ok
+test_cleanup_removes_readonly_release_after_the_original_scope (test_short_tmp.ShortRootControls.test_cleanup_removes_readonly_release_after_the_original_scope) ... ERROR
+test_existing_foreign_owned_root_is_refused (test_short_tmp.ShortRootControls.test_existing_foreign_owned_root_is_refused) ... ok
+test_long_path_is_refused_before_child_execution (test_short_tmp.ShortRootControls.test_long_path_is_refused_before_child_execution) ... ok
+test_mode_and_replaced_root_prevent_cleanup (test_short_tmp.ShortRootControls.test_mode_and_replaced_root_prevent_cleanup) ... ok
+test_symlink_root_and_parent_are_refused (test_short_tmp.ShortRootControls.test_symlink_root_and_parent_are_refused) ... ok
+
+======================================================================
+ERROR: test_cleanup_removes_readonly_release_after_the_original_scope (test_short_tmp.ShortRootControls.test_cleanup_removes_readonly_release_after_the_original_scope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-cleanup-fadf/original/test_short_tmp.py", line 78, in test_cleanup_removes_readonly_release_after_the_original_scope
+    with owned:
+         ^^^^^
+  File "/tmp/hepta-cleanup-fadf/original/short_tmp.py", line 65, in __exit__
+    self.cleanup()
+  File "/tmp/hepta-cleanup-fadf/original/short_tmp.py", line 55, in cleanup
+    shutil.rmtree(self.path)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 759, in rmtree
+    _rmtree_safe_fd(stack, onexc)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 703, in _rmtree_safe_fd
+    onexc(func, path, err)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 700, in _rmtree_safe_fd
+    onexc(os.unlink, fullname, err)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 698, in _rmtree_safe_fd
+    os.unlink(entry.name, dir_fd=topfd)
+PermissionError: [Errno 13] Permission denied: '/tmp/hc-yy9k8iwy/fleet/releases/initial-3'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.030s
+
+FAILED (errors=1)

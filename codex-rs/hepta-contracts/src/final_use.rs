@@ -46,6 +46,8 @@ pub const HEPTA_PRIVILEGED_BOUNDARY_FINAL_USE_DELIVERY_WITNESS: &str =
 pub const HEPTA_PRIVILEGED_BOUNDARY_FINAL_USE_DISPATCH: &str = "dispatch_final_use";
 pub const HEPTA_PRIVILEGED_BOUNDARY_FINAL_USE_DISPATCH_WITNESS: &str =
     "dispatch_final_use_with_witness";
+pub const HEPTA_PRIVILEGED_BOUNDARY_FINAL_USE_EFFECT_WITNESS: &str =
+    "effect_final_use_with_witness";
 
 /// Exact operation identity signed by the authority owner. Digests must bind
 /// destination instance, resource, operation, payload and consumer identity.
@@ -637,6 +639,70 @@ impl FinalUseAuthority {
         Ok(result)
     }
 
+    /// Read this owner's already configured protected clock. This observation
+    /// grants no use and neither constructs nor replaces a trust source.
+    pub fn observe_authority_time_unix_ms(&self) -> Result<u64, FinalUseError> {
+        self.now_unix_ms()
+    }
+
+    fn with_verified_effect_witness<T>(
+        &self,
+        token: VerifiedUseToken,
+        expected: &FinalUseBinding,
+        consumer: impl FnOnce(&VerifiedUseTokenWitnessV1) -> T,
+    ) -> Result<(T, VerifiedUseTokenWitnessV1), FinalUseError> {
+        let (guard, witness) = self.enter_verified_effect_witness(token, expected)?;
+        let result = consumer(&witness);
+        drop(guard);
+        Ok((result, witness))
+    }
+
+    fn enter_verified_effect_witness(
+        &self,
+        token: VerifiedUseToken,
+        expected: &FinalUseBinding,
+    ) -> Result<(ActiveDispatchGuard, VerifiedUseTokenWitnessV1), FinalUseError> {
+        if !Arc::ptr_eq(&self.0, &token.owner) || &token.grant.binding != expected {
+            return Err(FinalUseError::BindingMismatch);
+        }
+        let state = self
+            .0
+            .state
+            .lock()
+            .map_err(|_| FinalUseError::Unavailable)?;
+        if state.failed {
+            return Err(FinalUseError::Unavailable);
+        }
+        let now_unix_ms = self.now_unix_ms()?;
+        self.0.validate_grant_live(
+            &token.grant,
+            token.control.as_ref(),
+            &state.head,
+            now_unix_ms,
+        )?;
+        // Complete all fallible witness construction before charging the
+        // existing active-effect fence. The same mutex protects both values.
+        let witness = VerifiedUseTokenWitnessV1::final_use(
+            self.0.signer_id.clone(),
+            token.grant.grant_id,
+            state.head.authority_epoch,
+            state.head.revision,
+            now_unix_ms,
+            VerifiedUseBoundaryV1::DispatchEntry,
+            final_use_binding_witness_sha256(expected)?,
+        );
+        self.0
+            .active_dispatches
+            .fetch_add(/*val*/ 1, Ordering::AcqRel);
+        drop(state);
+        Ok((
+            ActiveDispatchGuard {
+                owner: Arc::clone(&self.0),
+            },
+            witness,
+        ))
+    }
+
     /// Guard an async provider effect without holding the owner mutex over
     /// await. Revocation commits return `DispatchInProgress` while active;
     /// completion, panic or future cancellation releases the fence.
@@ -876,6 +942,20 @@ pub fn dispatch_final_use_with_witness<T>(
 ) -> Result<(T, VerifiedUseTokenWitnessV1), FinalUseError> {
     let _boundary = HEPTA_PRIVILEGED_BOUNDARY_FINAL_USE_DISPATCH_WITNESS;
     authority.with_dispatch_boundary_witness(token, expected, dispatch_boundary)
+}
+
+/// Actual synchronous effect fence with the witness from the same entry.
+/// This consumes the original opaque token and preserves the existing active
+/// dispatch guard, live-control validation, revocation refusal and Drop path.
+/// The witness is audit evidence; it cannot start another execution.
+pub fn effect_final_use_with_witness<T>(
+    authority: &FinalUseAuthority,
+    token: VerifiedUseToken,
+    expected: &FinalUseBinding,
+    consumer: impl FnOnce(&VerifiedUseTokenWitnessV1) -> T,
+) -> Result<(T, VerifiedUseTokenWitnessV1), FinalUseError> {
+    let _boundary = HEPTA_PRIVILEGED_BOUNDARY_FINAL_USE_EFFECT_WITNESS;
+    authority.with_verified_effect_witness(token, expected, consumer)
 }
 
 fn final_use_binding_witness_sha256(binding: &FinalUseBinding) -> Result<[u8; 32], FinalUseError> {
