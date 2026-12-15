@@ -59,7 +59,9 @@ evaluation digest is not proof of independent credentials or causal benefit.
 7. Explicit resume reuses completed original receipts. An original pending
    intent remains unknown and requires original host readback; it is never
    automatically reinvoked. A known partial consumer can be explicitly aborted,
-   retaining completed receipts and refusing later resumption.
+   retaining bounded references/hashes to completed original receipts and refusing
+   later resumption. Full originals remain in the existing intent journal; abort
+   does not duplicate potentially large outputs into another acknowledgment.
 8. A transaction-neutral finalizer can persist additional state in the same
    transaction as the consumer acknowledgment. This is the integration point for
    HIA eligibility state. The finalizer must not commit, roll back, or cause
@@ -145,3 +147,16 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B \
 bytes remain unchanged, preserves per-case databases and process/readback
 records, and emits a log, summary and complete artifact hashes. Results are
 reported from those actual receipts; the presence of this README is not a pass.
+
+## Additive bounded-abort correction
+
+After source commit `70844f06c91b2f6e370c6f0269e6e70fb74e18a0`, review identified
+that abort duplicated every completed output into its bounded acknowledgment.
+An admitted multi-step request could finish its individual operations, exceed
+the aggregate consumer receipt limit, and also exceed the original abort limit.
+The correction retains original-receipt references and hashes in a version-2
+abort acknowledgment. Historical version-1 acknowledgments are not rewritten.
+A focused check executes 64 real MEM calls with 128 inputs each, confirms that
+their original receipts exceed 262 KiB in total, and verifies a bounded abort
+whose references exactly match those retained originals. This is an additional
+mechanical recovery case; it does not change any learning confirmation protocol.

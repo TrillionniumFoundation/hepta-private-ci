@@ -474,6 +474,25 @@ class JointOwnerTests(unittest.TestCase):
         self.assertEqual(owner.db.execute("SELECT count(*) FROM hia_cell_resets_v1").fetchone()[0], 0)
         write(root / "verified-hia-stale-plan.json", {"source": source, "stale_trace": trace, "current_trace": current, "models_unchanged": True, "native_calls": native.native_calls})
 
+    def test_known_large_outputs_can_be_aborted_without_duplicating_payloads(self):
+        root = self.fixture()
+        owner, accepted, _ = self.adopted(root)
+        part, component, _, _ = create_inference_run(owner, root)[0]
+        steps = [(part, component, f"bulk:{index}", {"inputs": [[0.8, 0.0]] * 128}) for index in range(64)]
+        with self.assertRaisesRegex(CellError, "JSON"):
+            owner.consume(GROUP, "joint:large", accepted, steps)
+        rows = owner.db.execute("SELECT request,receipt FROM intents WHERE partition=? ORDER BY request", (part.digest,)).fetchall()
+        self.assertEqual(len(rows), 64)
+        self.assertGreater(sum(len(row["receipt"].encode()) for row in rows), 262144)
+        pending = owner.db.execute("SELECT request_digest,status FROM joint_consumers WHERE consumer_id='joint:large'").fetchone()
+        self.assertEqual(pending["status"], "pending")
+        aborted = owner.abort_consumer("joint:large", pending["request_digest"], "retain original outputs through bounded receipt references")
+        expected = {row["request"]: digest(json.loads(row["receipt"])) for row in rows}
+        self.assertEqual({entry["request_id"]: entry["receipt_digest"] for entry in aborted["known_step_receipts"]}, expected)
+        self.assertLess(len(json.dumps(aborted).encode()), 262144)
+        self.assertEqual(owner.db.execute("SELECT status FROM joint_consumers WHERE consumer_id='joint:large'").fetchone()[0], "aborted")
+        write(root / "verified-bounded-abort.json", aborted)
+
 
 if __name__ == "__main__":
     unittest.main()

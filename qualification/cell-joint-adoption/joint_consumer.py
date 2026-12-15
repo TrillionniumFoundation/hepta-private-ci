@@ -152,8 +152,12 @@ class JointConsumerMixin:
                 row = self.db.execute("SELECT status,receipt FROM intents WHERE partition=? AND request=?", (part.digest, step["request_id"])).fetchone()
                 if row and row["status"] != "committed":
                     raise PendingExecution("original operation outcome is unknown; host readback remains required")
-                known.append(json.loads(row["receipt"]) if row else None)
-            receipt = {"schema": "hepta.joint-consumer-abort.v1", "consumer_id": consumer_id, "request_digest": expected_request_digest, "reason": reason, "known_step_receipts": known, "status": "aborted"}
+                if row:
+                    original = json.loads(row["receipt"])
+                    known.append({"partition_digest": part.digest, "request_id": step["request_id"], "receipt_digest": digest(original), "identity_digest": original["identity_digest"], "status": original["status"]})
+                else:
+                    known.append(None)
+            receipt = {"schema": "hepta.joint-consumer-abort.v2", "consumer_id": consumer_id, "request_digest": expected_request_digest, "reason": reason, "known_step_receipts": known, "status": "aborted"}
             encoded = _bounded_json(receipt)
             self.db.execute("UPDATE joint_consumers SET status='aborted',receipt=? WHERE consumer_id=?", (encoded, consumer_id))
             self.db.commit()
