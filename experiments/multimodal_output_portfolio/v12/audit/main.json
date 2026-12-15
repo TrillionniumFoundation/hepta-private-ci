@@ -1,0 +1,488 @@
+{
+  "bin_string_in_text": {
+    "ndu-modality-portfolio": [
+      "qa/hepta-p0-p7-readiness/audit.py"
+    ]
+  },
+  "counts": {
+    "blob_bytes_with_repeats": 175995912,
+    "non_utf8_no_nul": 51,
+    "nul_bytes_present": 195,
+    "paths": 12578,
+    "rust_outside_test_paths": 4357,
+    "symlinks": 1,
+    "utf8_no_nul": 12332
+  },
+  "git_ls_tree_rz_sha256": "c33f84b55c5f34c7f30dce2e7cb9db6e374e1f37bf69ff19ce56c26b66709fc3",
+  "hepta_crate_count": 49,
+  "hepta_direct_dependencies": {
+    "codex-hepta-bellman-operator": [
+      "hepta-agentd"
+    ],
+    "codex-hepta-ndu": [
+      "hepta-agentd",
+      "hepta-control-plane",
+      "hepta-intelligence"
+    ],
+    "codex-hepta-neuron": [
+      "hepta-agentd",
+      "hepta-infer-worker-host",
+      "hepta-intelligence"
+    ]
+  },
+  "revision": "7f467abbd6d64bf4c939010d2f0863499f3fd09c",
+  "source_line_hits": {
+    "AgentdNeuronOwner": {
+      "codex-rs/hepta-agentd/src/lib.rs": [
+        244
+      ],
+      "codex-rs/hepta-agentd/src/neuron_runtime.rs": [
+        19,
+        28
+      ]
+    },
+    "CellCircuitRoutePolicyV1": {
+      "codex-rs/hepta-intelligence/src/cell_circuit_route.rs": [
+        28,
+        70
+      ],
+      "codex-rs/hepta-intelligence/src/lib.rs": [
+        59
+      ],
+      "qualification/cell_circuit_route_20261208/native_profile.rs": [
+        6,
+        33,
+        215,
+        226
+      ]
+    },
+    "FeedbackGenerationSessionV1": {
+      "codex-rs/hepta-ndu/src/feedback_generation.rs": [
+        88,
+        96
+      ],
+      "codex-rs/hepta-ndu/src/feedback_generation_protocol.rs": [
+        13,
+        34,
+        55
+      ],
+      "codex-rs/hepta-ndu/src/lib.rs": [
+        71
+      ]
+    },
+    "HeadStatisticsV1": {
+      "codex-rs/hepta-neuron/examples/head_contract_merge.rs": [
+        5,
+        51,
+        80
+      ],
+      "codex-rs/hepta-neuron/src/head_learning_contract.rs": [
+        112,
+        119
+      ],
+      "codex-rs/hepta-neuron/src/lib.rs": [
+        134
+      ]
+    },
+    "MultimodalStemProjectionV1": {
+      "codex-rs/hepta-neuron/src/lib.rs": [
+        162
+      ],
+      "codex-rs/hepta-neuron/src/multimodal_stem.rs": [
+        258,
+        266,
+        504
+      ]
+    },
+    "NeuronInferenceControlPort": {
+      "codex-rs/hepta-agentd/src/neuron_runtime.rs": [
+        13,
+        22,
+        31
+      ],
+      "codex-rs/hepta-intelligence/src/neuron_runtime.rs": [
+        9,
+        22
+      ],
+      "codex-rs/hepta-neuron/src/cell_inference.rs": [
+        11,
+        65,
+        94,
+        223
+      ],
+      "codex-rs/hepta-neuron/src/cell_test_support.rs": [
+        180,
+        263
+      ],
+      "codex-rs/hepta-neuron/src/inference_control.rs": [
+        21,
+        48,
+        52,
+        58
+      ],
+      "codex-rs/hepta-neuron/src/lib.rs": [
+        137
+      ],
+      "codex-rs/hepta-neuron/src/runtime.rs": [
+        320
+      ],
+      "research/rrsnn_v4/hepta/native_owner/src/model.rs": [
+        8,
+        80
+      ],
+      "research/rrsnn_v4/hepta/native_owner/src/repair.rs": [
+        10
+      ],
+      "research/rrsnn_v4/hepta/rr_bridge_native/src/main.rs": [
+        16,
+        414
+      ]
+    },
+    "SharedEncoderDriver": {
+      "codex-rs/hepta-neuron/src/lib.rs": [
+        245
+      ],
+      "codex-rs/hepta-neuron/src/shared_encoder.rs": [
+        148,
+        164
+      ],
+      "qualification/cell_circuit_route_20261208/native_profile.rs": [
+        11,
+        91
+      ],
+      "qualification/head_learning_contract_20261208/native_owner_probe.rs": [
+        255
+      ]
+    },
+    "compile_affine_weight_edit_v1": {
+      "codex-rs/hepta-neuron/src/lib.rs": [
+        274
+      ],
+      "codex-rs/hepta-neuron/src/weight_edit.rs": [
+        127
+      ]
+    },
+    "encode_for_cells": {
+      "codex-rs/hepta-neuron/src/shared_encoder.rs": [
+        204
+      ],
+      "qualification/cell_circuit_route_20261208/native_profile.rs": [
+        271
+      ],
+      "qualification/head_learning_contract_20261208/native_owner_probe.rs": [
+        296
+      ]
+    },
+    "estimate_conditional_moments": {
+      "codex-rs/hepta-ndu/src/conditional_moments.rs": [
+        41
+      ],
+      "codex-rs/hepta-ndu/src/lib.rs": [
+        47
+      ]
+    },
+    "evaluate_candidates_with_policy": {
+      "codex-rs/hepta-agentd/src/intelligence_product.rs": [
+        79,
+        399
+      ],
+      "codex-rs/hepta-control-plane/src/planner_ndu.rs": [
+        20,
+        142
+      ],
+      "codex-rs/hepta-intelligence/src/vertical.rs": [
+        35,
+        257
+      ],
+      "codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs": [
+        21,
+        66,
+        82
+      ],
+      "codex-rs/hepta-ndu/src/evaluator.rs": [
+        69,
+        77,
+        83
+      ],
+      "codex-rs/hepta-ndu/src/generation_rollout.rs": [
+        33,
+        257
+      ],
+      "codex-rs/hepta-ndu/src/lib.rs": [
+        64
+      ],
+      "codex-rs/hepta-ndu/src/owner.rs": [
+        25,
+        208
+      ]
+    },
+    "evaluate_generation_rollout_v1": {
+      "codex-rs/hepta-ndu/src/generation_rollout.rs": [
+        83
+      ],
+      "codex-rs/hepta-ndu/src/lib.rs": [
+        80
+      ]
+    },
+    "evaluate_prepared_plan_with_ndu": {
+      "codex-rs/hepta-control-plane/src/lib.rs": [
+        204
+      ],
+      "codex-rs/hepta-control-plane/src/planner_context.rs": [
+        34,
+        218
+      ],
+      "codex-rs/hepta-control-plane/src/planner_ndu.rs": [
+        86
+      ],
+      "codex-rs/hepta-control-plane/src/planner_weight.rs": [
+        24,
+        381
+      ]
+    },
+    "evaluate_recursive_utility": {
+      "codex-rs/hepta-ndu/src/bin/ndu-group-control.rs": [
+        7,
+        121
+      ],
+      "codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs": [
+        8,
+        86
+      ],
+      "codex-rs/hepta-ndu/src/lib.rs": [
+        176
+      ],
+      "codex-rs/hepta-ndu/src/recursive.rs": [
+        67
+      ]
+    },
+    "evaluate_selected": {
+      "codex-rs/hepta-intelligence/src/cell_circuit_route.rs": [
+        236
+      ],
+      "qualification/cell_circuit_route_20261208/native_driver.rs": [
+        158,
+        250
+      ]
+    },
+    "fit_terminal_cell_from_owner_v1": {
+      "codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs": [
+        7,
+        131
+      ],
+      "codex-rs/hepta-agentd/src/shared_terminal_cell.rs": [
+        16,
+        252
+      ],
+      "codex-rs/hepta-bellman-operator/src/lib.rs": [
+        26
+      ],
+      "codex-rs/hepta-bellman-operator/src/owner_terminal.rs": [
+        208
+      ]
+    },
+    "infer_cell_with_clock": {
+      "codex-rs/hepta-neuron/src/cell_inference.rs": [
+        91
+      ],
+      "codex-rs/hepta-neuron/src/lib.rs": [
+        78
+      ]
+    },
+    "information_pre_spend_v1": {
+      "codex-rs/hepta-ndu/src/information_action.rs": [
+        220
+      ],
+      "codex-rs/hepta-ndu/src/lib.rs": [
+        131
+      ]
+    },
+    "plan_observed_context": {
+      "codex-rs/hepta-agentd/src/cognitive_context_core.rs": [
+        17,
+        370
+      ],
+      "codex-rs/hepta-control-plane/src/authenticated_context.rs": [
+        18,
+        106
+      ],
+      "codex-rs/hepta-control-plane/src/lib.rs": [
+        178
+      ],
+      "codex-rs/hepta-control-plane/src/planner_context.rs": [
+        62
+      ]
+    },
+    "propose_cell_update": {
+      "codex-rs/hepta-neuron/src/cell_update.rs": [
+        68
+      ],
+      "codex-rs/hepta-neuron/src/lib.rs": [
+        114
+      ]
+    },
+    "run_feedback_generation_protocol": {
+      "codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs": [
+        6
+      ],
+      "codex-rs/hepta-ndu/src/feedback_generation_protocol.rs": [
+        137
+      ],
+      "codex-rs/hepta-ndu/src/lib.rs": [
+        74
+      ]
+    },
+    "run_neuron_tick_v1": {
+      "codex-rs/hepta-intelligence/src/lib.rs": [
+        139
+      ],
+      "codex-rs/hepta-intelligence/src/neuron_runtime.rs": [
+        15
+      ]
+    },
+    "solve_backward_regression": {
+      "codex-rs/hepta-ndu/src/covariance.rs": [
+        27
+      ],
+      "codex-rs/hepta-ndu/src/lib.rs": [
+        49
+      ]
+    },
+    "submit_parameter_plasticity_v1": {
+      "codex-rs/hepta-agentd/src/state.rs": [
+        245
+      ]
+    },
+    "submit_topology_plasticity_v1": {
+      "codex-rs/hepta-agentd/src/state.rs": [
+        262
+      ]
+    }
+  },
+  "suffix_top20": [
+    [
+      ".rs",
+      6864
+    ],
+    [
+      ".json",
+      859
+    ],
+    [
+      ".snap",
+      751
+    ],
+    [
+      ".ts",
+      714
+    ],
+    [
+      ".md",
+      621
+    ],
+    [
+      ".py",
+      532
+    ],
+    [
+      ".txt",
+      468
+    ],
+    [
+      ".toml",
+      272
+    ],
+    [
+      ".sql",
+      241
+    ],
+    [
+      ".bazel",
+      233
+    ],
+    [
+      "",
+      214
+    ],
+    [
+      ".golden",
+      157
+    ],
+    [
+      ".yml",
+      99
+    ],
+    [
+      ".gz",
+      51
+    ],
+    [
+      ".patch",
+      44
+    ],
+    [
+      ".sh",
+      43
+    ],
+    [
+      ".js",
+      43
+    ],
+    [
+      ".lock",
+      35
+    ],
+    [
+      ".stderr",
+      30
+    ],
+    [
+      ".log",
+      26
+    ]
+  ],
+  "top_level": {
+    "(root)": 33,
+    ".cargo": 1,
+    ".codex": 18,
+    ".devcontainer": 11,
+    ".g1": 6,
+    ".github": 159,
+    ".vscode": 3,
+    "apps": 93,
+    "bazel": 18,
+    "codex-cli": 7,
+    "codex-rs": 10359,
+    "docs": 244,
+    "evidence": 18,
+    "experiments": 37,
+    "external": 2,
+    "patches": 28,
+    "qa": 31,
+    "qualification": 689,
+    "research": 8,
+    "scratch": 1,
+    "scripts": 190,
+    "sdk": 118,
+    "third_party": 15,
+    "tools": 489
+  },
+  "topic_hits_utf8_by_suffix": {
+    "": 1,
+    ".bazel": 4,
+    ".ipynb": 1,
+    ".json": 135,
+    ".lock": 6,
+    ".log": 3,
+    ".md": 108,
+    ".py": 53,
+    ".rs": 166,
+    ".source": 1,
+    ".stderr": 4,
+    ".stdout": 1,
+    ".svg": 1,
+    ".toml": 11,
+    ".txt": 3,
+    ".yml": 5
+  }
+}
