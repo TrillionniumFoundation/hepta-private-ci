@@ -216,7 +216,22 @@ fn sync_parent(path: &Path) -> io::Result<()> {
         .parent()
         .filter(|parent| !parent.as_os_str().is_empty())
         .unwrap_or_else(|| Path::new("."));
-    File::open(parent)?.sync_all()
+    #[cfg(windows)]
+    let directory = {
+        use std::os::windows::fs::OpenOptionsExt;
+
+        // CreateFile needs backup semantics for a directory handle, and
+        // FlushFileBuffers (sync_all) requires write access on that handle.
+        const FILE_FLAG_BACKUP_SEMANTICS: u32 = 0x0200_0000;
+        fs::OpenOptions::new()
+            .read(/*read*/ true)
+            .write(/*write*/ true)
+            .custom_flags(FILE_FLAG_BACKUP_SEMANTICS)
+            .open(parent)?
+    };
+    #[cfg(not(windows))]
+    let directory = File::open(parent)?;
+    directory.sync_all()
 }
 
 enum SnapshotAccess {

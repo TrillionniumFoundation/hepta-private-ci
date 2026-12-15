@@ -83,7 +83,10 @@ fn registry_ready() -> RegistryReady {
     }
 }
 
-fn stored_files(root: &Path) -> BTreeMap<PathBuf, Vec<u8>> {
+fn stored_files(
+    root: &Path,
+    owner: &LearningArtifactOwnerHost,
+) -> BTreeMap<PathBuf, Vec<u8>> {
     let mut files = BTreeMap::new();
     let mut pending = vec![root.to_owned()];
     while let Some(directory) = pending.pop() {
@@ -101,7 +104,9 @@ fn stored_files(root: &Path) -> BTreeMap<PathBuf, Vec<u8>> {
                         .strip_prefix(root)
                         .fixture("store path")
                         .to_owned(),
-                    fs::read(entry.path()).fixture("store bytes"),
+                    owner
+                        .read_owned_store_file_for_test(&entry.path())
+                        .fixture("store bytes"),
                 );
             }
         }
@@ -127,7 +132,7 @@ fn owner_witness_rejects_advanced_withdrawal_before_any_store_write() {
             })
             .fixture("advance actual withdrawal registry");
         let before = fixture.transaction.snapshot();
-        let files = stored_files(fixture.directory.path());
+        let files = stored_files(fixture.directory.path(), &fixture.owner);
         let error = fixture
             .owner
             .ensure_witness_durable(
@@ -144,7 +149,7 @@ fn owner_witness_rejects_advanced_withdrawal_before_any_store_write() {
             ))
         ));
         assert_eq!(fixture.transaction.snapshot(), before);
-        assert_eq!(stored_files(fixture.directory.path()), files);
+        assert_eq!(stored_files(fixture.directory.path(), &fixture.owner), files);
         assert!(
             fixture
                 .owner
@@ -169,7 +174,7 @@ fn owner_witness_rejects_validly_signed_receipt_mismatches_before_writes() {
         }
         fixture.signed.signature = signer().sign(&fixture.signed.signing_bytes()).to_bytes();
         let before = fixture.transaction.snapshot();
-        let files = stored_files(fixture.directory.path());
+        let files = stored_files(fixture.directory.path(), &fixture.owner);
         let error = fixture
             .owner
             .ensure_witness_durable(
@@ -184,7 +189,7 @@ fn owner_witness_rejects_validly_signed_receipt_mismatches_before_writes() {
             ArtifactOwnerHostError::Publication(ArtifactPublicationError::WitnessReceiptMismatch)
         ));
         assert_eq!(fixture.transaction.snapshot(), before);
-        assert_eq!(stored_files(fixture.directory.path()), files);
+        assert_eq!(stored_files(fixture.directory.path(), &fixture.owner), files);
         assert!(
             fixture
                 .owner
@@ -203,7 +208,7 @@ fn owner_witness_io_failure_keeps_the_original_transaction_phase() {
     fs::remove_dir(root.join("witnesses")).fixture("remove empty witness directory");
     fs::write(root.join("witnesses"), b"blocked").fixture("block witness directory");
     let before = fixture.transaction.snapshot();
-    let files = stored_files(root);
+    let files = stored_files(root, &fixture.owner);
     fixture
         .owner
         .ensure_witness_durable(
@@ -214,7 +219,7 @@ fn owner_witness_io_failure_keeps_the_original_transaction_phase() {
         )
         .fixture_error("witness storage is unavailable");
     assert_eq!(fixture.transaction.snapshot(), before);
-    assert_eq!(stored_files(root), files);
+    assert_eq!(stored_files(root, &fixture.owner), files);
     assert!(
         fixture
             .owner
@@ -254,7 +259,7 @@ fn owner_witness_current_before_checkpoint_failure_reconciles_exactly() {
             .signed,
         fixture.signed,
     );
-    let heads = stored_files(&fixture.directory.path().join("heads"));
+    let heads = stored_files(&fixture.directory.path().join("heads"), &fixture.owner);
     drop(fixture.owner);
     // Remove only the deliberate test obstruction. Production recovery never
     // deletes a corrupt checkpoint or rolls CURRENT back to the predecessor.
@@ -293,6 +298,34 @@ fn owner_witness_current_before_checkpoint_failure_reconciles_exactly() {
         .acknowledge(&mut resumed, &fixture.withdrawals, /*now*/ 21)
         .fixture("acknowledge");
     assert_eq!(resumed.phase(), ArtifactPublicationPhaseV1::Acknowledged);
-    assert_eq!(stored_files(&fixture.directory.path().join("heads")), heads);
+    assert_eq!(stored_files(&fixture.directory.path().join("heads"), &reopened), heads);
     drop(reopened);
+}
+
+#[test]
+fn owned_store_snapshot_preserves_fence_bytes_cursor_and_exclusion() {
+    use std::io::Seek;
+    use std::io::SeekFrom;
+
+    let fixture = registry_ready();
+    let mut file = &fixture.owner.writer_fence;
+    file.write_all(b"held writer fence").fixture("write owned fence bytes");
+    file.seek(SeekFrom::Start(3)).fixture("set owned fence cursor");
+    let files = stored_files(fixture.directory.path(), &fixture.owner);
+    assert_eq!(
+        files.get(Path::new("writer/owner.lock")),
+        Some(&b"held writer fence".to_vec()),
+    );
+    assert_eq!(file.stream_position().fixture("retained fence cursor"), 3);
+    let key = signer();
+    let scope_digest = withdrawal_scope().digest();
+    assert!(matches!(
+        LearningArtifactOwnerHost::open(
+            fixture.directory.path(),
+            trust(&key, scope_digest),
+            lease(&key, scope_digest),
+            /*now*/ 20,
+        ),
+        Err(ArtifactOwnerHostError::WriterFenceBusy)
+    ));
 }
