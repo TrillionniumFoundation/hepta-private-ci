@@ -216,6 +216,46 @@ def display(value):
     return value
 
 
+
+def load_triplet(selection_path, audit_path, plan_path):
+    selection, s_sha = read_json(selection_path)
+    audit, a_sha = read_json(audit_path)
+    plan, p_sha = read_json(plan_path)
+    if selection.get("phase") != "selection" or audit.get("phase") != "audit":
+        raise ValueError("input artifacts have incorrect phases")
+    if selection.get("sources") != audit.get("sources") or not selection.get("sources"):
+        raise ValueError("selection and audit source manifests differ")
+    if selection.get("numpy") != audit.get("numpy"):
+        raise ValueError("selection and audit numerical engines differ")
+    python_versions = audit.get("execution_python_versions", [audit["python"]])
+    if (not isinstance(python_versions, list) or not python_versions
+            or any(not isinstance(v, str) or not v for v in python_versions)
+            or audit["python"] not in python_versions):
+        raise ValueError("audit omitted an executed interpreter version")
+    engine = digest(dict(sources=audit["sources"], python_versions=sorted(set(python_versions)),
+                         numpy=audit["numpy"]))
+    s, a = selection["result"], audit["result"]
+    if a.get("selection_sha256") != s_sha:
+        raise ValueError("audit is not bound to these exact sealed selection bytes")
+    if a.get("plan_sha256") != p_sha or plan.get("selection_sha256") != s_sha:
+        raise ValueError("audit is not bound to this exact randomization plan")
+    if plan.get("schema") != "cell-r12-randomized-audit-1" or plan.get("n_per_comparison") != 512:
+        raise ValueError("unexpected randomization plan schema or sample count")
+    if len(plan["trials"]) != len({r["episode_id"] for r in plan["trials"]}):
+        raise ValueError("duplicate randomization plan identity")
+    if any(type(r["seed"]) is not int or not 0 <= r["seed"] < 2**64 for r in plan["trials"]):
+        raise ValueError("invalid planned environment seed")
+    if (plan["task"], plan["replicate"]) != (s["task"], s["replicate"]):
+        raise ValueError("plan identity mismatch")
+    a["dispatch_plan"] = {r["episode_id"]: r for r in plan["trials"]}
+    metadata = dict(selection_sha256=s_sha, audit_sha256=a_sha, plan_sha256=p_sha,
+                    engine=engine, sources=audit["sources"], python=audit["python"], numpy=audit["numpy"],
+                    execution_python_versions=sorted(set(python_versions)),
+                    execution_id=audit.get("execution_id"),
+                    task=s["task"], replicate=s["replicate"], complete=audit.get("complete", False))
+    return s, a, metadata
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--selection", type=Path, required=True)
@@ -224,27 +264,9 @@ if __name__ == "__main__":
     parser.add_argument("--delivery", choices=("all", "drop_one_in_twenty", "positive_first"), default="all")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    selection, s_sha = read_json(args.selection)
-    audit, a_sha = read_json(args.audit)
-    plan, p_sha = read_json(args.plan)
-    if selection.get("sources") != audit.get("sources") or not selection.get("sources"):
-        raise ValueError("selection and audit source manifests differ")
-    if selection.get("numpy") != audit.get("numpy"):
-        raise ValueError("selection and audit numerical engines differ")
-    engine = digest(dict(sources=audit["sources"], python=audit["python"], numpy=audit["numpy"]))
-    s, a = selection["result"], audit["result"]
-    if a.get("selection_sha256") != s_sha:
-        raise ValueError("audit is not bound to these exact sealed selection bytes")
-    if a.get("plan_sha256") != p_sha or plan.get("selection_sha256") != s_sha:
-        raise ValueError("audit is not bound to this exact randomization plan")
-    if len(plan["trials"]) != len({r["episode_id"] for r in plan["trials"]}):
-        raise ValueError("duplicate randomization plan identity")
-    if (plan["task"], plan["replicate"]) != (s["task"], s["replicate"]):
-        raise ValueError("plan identity mismatch")
-    a["dispatch_plan"] = {r["episode_id"]: r for r in plan["trials"]}
-    books = build_books(s, a, engine, args.delivery)
-    result = {"selection_sha256": s_sha, "audit_sha256": a_sha, "plan_sha256": p_sha,
-              "delivery": args.delivery,
-              "comparisons": {"/".join(map(str, key)): summarize(b, src) for key, (b, src) in books.items()}}
+    s, a, metadata = load_triplet(args.selection, args.audit, args.plan)
+    books = build_books(s, a, metadata["engine"], args.delivery)
+    result = dict(metadata, delivery=args.delivery,
+                  comparisons={"/".join(map(str, key)): summarize(b, src) for key, (b, src) in books.items()})
     args.output.write_text(json.dumps(display(result), sort_keys=True, indent=2)+"\n")
     print("analyzed", len(books), "registered comparisons")

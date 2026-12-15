@@ -1,0 +1,77 @@
+{
+  "kind": "fixed_point_capacity_witness_not_reward_audit",
+  "passed": true,
+  "scale": 1048576,
+  "scope": "bridge quantization and integer host readout; no assertion of a fully HIA perceptual/readout pipeline",
+  "sources": {
+    "bridge.py": "cdbf503505c791f0e01b2131295748b11bf64947f71483b51444deeb80275c93",
+    "kernels.py": "98161059d1decb034ff3922fc772a20516e0662c584cc4545c51242f214d8f68",
+    "model.py": "d93afdecdb8fc7f08f49bc2c7f63814723ac9ab89b0a07fa2def541e12bb828d"
+  },
+  "witnesses": [
+    {
+      "action_values_q20": [
+        [
+          1048576,
+          1048293
+        ],
+        [
+          1048011,
+          1048293
+        ]
+      ],
+      "greedy_actions": [
+        0,
+        1
+      ],
+      "initial_state_seeds": [
+        7,
+        13
+      ],
+      "local_q20": [
+        1048576,
+        1048011
+      ],
+      "max_abs_weight_q20": 1048576,
+      "positive_margins_q20": [
+        283,
+        282
+      ],
+      "task": "CartPole-v1",
+      "threshold_q20": 1048293
+    },
+    {
+      "action_values_q20": [
+        [
+          1048576,
+          1048225,
+          -1048576
+        ],
+        [
+          1047874,
+          1048225,
+          -1048576
+        ]
+      ],
+      "greedy_actions": [
+        0,
+        1
+      ],
+      "initial_state_seeds": [
+        0,
+        6
+      ],
+      "local_q20": [
+        1048576,
+        1047874
+      ],
+      "max_abs_weight_q20": 1048576,
+      "positive_margins_q20": [
+        351,
+        351
+      ],
+      "task": "MountainCar-v0",
+      "threshold_q20": 1048225
+    }
+  ]
+}

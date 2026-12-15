@@ -1,0 +1,15 @@
+test_reject_late_nonfinite_gradient_and_preserve_empty_zero_semantics (test_gradient_norm.GradientNormTests.test_reject_late_nonfinite_gradient_and_preserve_empty_zero_semantics) ... FAIL
+
+======================================================================
+FAIL: test_reject_late_nonfinite_gradient_and_preserve_empty_zero_semantics (test_gradient_norm.GradientNormTests.test_reject_late_nonfinite_gradient_and_preserve_empty_zero_semantics)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b7480e105030/hepta-private-ci/research/cell-r12/numerics/test_gradient_norm.py", line 41, in test_reject_late_nonfinite_gradient_and_preserve_empty_zero_semantics
+    with self.assertRaises(FloatingPointError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: FloatingPointError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.088s
+
+FAILED (failures=1)

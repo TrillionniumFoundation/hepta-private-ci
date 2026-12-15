@@ -9,6 +9,7 @@ from fractions import Fraction as F
 from analyze import CONTROLS, MARGIN, NAMES, STRATA, build_books, combine, costs_for, forecast
 from bound import lower_gain, variance_gain
 from protocol import Book, Manifest, Receipt, digest
+from review_study import development_bill
 
 
 def must_fail(call):
@@ -89,6 +90,33 @@ def aggregation():
     return dict(programs=4, compared_terms=12, unresolved=4)
 
 
+
+def root_cost_checks():
+    conditions = {}
+    for i, name in enumerate(("adaptive",)+CONTROLS):
+        root = {} if name == "handwritten" else {"env_steps": 100, "value_madds": 1000}
+        own = 0 if name == "handwritten" else i+1
+        conditions[name] = dict(cost={"env_steps": root.get("env_steps", 0)+own,
+                                      "value_madds": root.get("value_madds", 0)},
+                                root_cost_included=root)
+    s = dict(task="CartPole-v1", conditions=conditions,
+             root_cost={"env_steps": 100, "value_madds": 1000},
+             physical_root_cost={"env_steps": 300, "value_madds": 3000})
+    bill = development_bill(s, "metered")
+    own = sum(i+1 for i, name in enumerate(("adaptive",)+CONTROLS) if name != "handwritten")
+    assert bill["actual_operation_counts"] == dict(env_steps=300+own, feature_coordinates=0,
+        value_madds=3000, trace_coordinates=0, weight_coordinates=0, birth_distance_coordinates=0)
+    assert bill["actual_shared_root_total"] == F(300+own, 10000)+F(3000, 10**8)
+    old = copy.deepcopy(s)
+    old.pop("physical_root_cost")
+    before = development_bill(old, "metered")
+    assert bill["actual_shared_root_total"]-before["actual_shared_root_total"] == F(200, 10000)+F(2000, 10**8)
+    bad = copy.deepcopy(s)
+    bad["conditions"]["adaptive"].pop("root_cost_included")
+    must_fail(lambda: development_bill(bad, "metered"))
+    return dict(physical_roots=3, included_logical_roots=11,
+                extra_actual_env_steps_retained=200, extra_actual_value_madds_retained=2000)
+
 def run():
     s, a = fixture()
     assert forecast(s, "fixed_author") == (F(1, 5), F(1, 5), "sealed development means")
@@ -127,7 +155,7 @@ def run():
     for invalid in malformed:
         must_fail(lambda: build_books(s, invalid, digest("fixture engine")))
     return dict(fixture_not_an_experiment=True, partial_comparisons=len(books),
-                declined_schema_changes=len(malformed), aggregation=aggregation())
+                declined_schema_changes=len(malformed), aggregation=aggregation(), roots=root_cost_checks())
 
 
 if __name__ == "__main__":

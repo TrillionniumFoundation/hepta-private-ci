@@ -1,0 +1,136 @@
+{
+  "algorithm_scope": "three arithmetic kernels; observation, environment and array transport remain host code",
+  "checks": {
+    "step_delta": {
+      "invalid": 18,
+      "valid": 25012
+    },
+    "td_error": {
+      "invalid": 30,
+      "valid": 25108
+    },
+    "update_pair": {
+      "invalid": 36,
+      "valid": 25144
+    }
+  },
+  "error_bound_q20_units": "strictly less than 6 for the same quantized inputs",
+  "invalid_vectors": 27,
+  "kernels": {
+    "step_delta": {
+      "bounds": {
+        "alpha": [
+          0,
+          1048576
+        ],
+        "error": [
+          -5242880,
+          5242880
+        ],
+        "norm": [
+          0,
+          605028352
+        ]
+      },
+      "native_sha256": "3c8da5d5959d02718256b4eb686d36e91598b2e33eb6c0dad05b05b80cf8545d",
+      "source_sha256": "02caefa2f881e1442482070c3c2b77a71c98dfa214e46de8aa7174d642eb1d2f"
+    },
+    "td_error": {
+      "bounds": {
+        "current": [
+          -629145600000,
+          629145600000
+        ],
+        "expected": [
+          -629145600000,
+          629145600000
+        ],
+        "gamma": [
+          0,
+          1048576
+        ],
+        "reward": [
+          -1048576,
+          1048576
+        ],
+        "terminal": [
+          0,
+          1
+        ]
+      },
+      "native_sha256": "a3f40b28268325c7042289ab47c057a7181c0e4d1b19c4bedaea0a3b7cf7a0c0",
+      "source_sha256": "2da3edf9954da41559fa4cbfe32c8e6f3898548dc191211da2ad2eb4534122ec"
+    },
+    "update_pair": {
+      "bounds": {
+        "decay": [
+          0,
+          1048576
+        ],
+        "e": [
+          0,
+          1048576
+        ],
+        "phi": [
+          0,
+          1048576
+        ],
+        "selected": [
+          0,
+          1
+        ],
+        "step": [
+          -5242880,
+          5242880
+        ],
+        "w": [
+          -1048576000,
+          1048576000
+        ]
+      },
+      "native_sha256": "60e64f6331194db8f5471fa9254387f25518f12c0efb3287ccfde2f6f4702fb2",
+      "source_sha256": "1dd94a3d8cb47c82b931436c6b286afd1e70cb2fab8216ab22caf8d6c239221b"
+    },
+    "update_pair_shift": {
+      "bounds": {
+        "decay": [
+          0,
+          1048576
+        ],
+        "e": [
+          0,
+          1048576
+        ],
+        "phi": [
+          0,
+          1048576
+        ],
+        "selected": [
+          0,
+          1
+        ],
+        "step": [
+          -5242880,
+          5242880
+        ],
+        "w": [
+          -1048576000,
+          1048576000
+        ]
+      },
+      "native_sha256": "7ae662bba3eb3e4b3155e33cfa3886a145676114c5941662bf1d86e1847804f5",
+      "source_sha256": "e82532cd1f7b4de19fa959af0de337628b70ec0fc2bf8e43583d64f968188c8f"
+    }
+  },
+  "max_weight_error_q20_units": "196780914361/34359738368",
+  "producer": {
+    "hia_sources.zip": "3f5d78a3210af662ee8bb63bea6c6305aab8f6fd5e7831deee024f126ab017cb",
+    "source_commit": "3442fe7b416365b0ed565705ebe89cb3679832d3",
+    "source_path": "research/cell-r10/hia/input",
+    "upstream.json": "76047893e34e1f7fb1f1240d6fefee2b9d1b23d6410da4a6e0c5f2ea828ec529"
+  },
+  "storage_rejections": 4,
+  "transport_mode": "array-admitted-shifts",
+  "transport_source_sha256": "a844a0239e89b54c3b00ed8a78e937100b092ea4525f661d969a023918f3afdc",
+  "vector_rounds": 288
+}

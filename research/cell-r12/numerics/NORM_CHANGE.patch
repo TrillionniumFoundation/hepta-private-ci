@@ -1,0 +1,28 @@
+--- upstream/scripts/hepta_pred1/models.py
++++ src/hepta_pred1/models.py
+@@ -296,13 +296,21 @@
+         loss, grads = self.loss_and_grads(
+             x, action, allowed_mask, sample_weights, **kwargs
+         )
+-        norm = np.sqrt(sum(np.sum(v**2) for v in grads.values()))
+-        if not np.isfinite(loss) or not np.isfinite(norm):
++        magnitudes = [float(np.max(np.abs(v), initial=0.0)) for v in grads.values()]
++        if not np.isfinite(loss) or not np.isfinite(magnitudes).all():
+             raise FloatingPointError("nonfinite optimization step")
+         if lr <= 0 or clip <= 0 or not np.isfinite([lr, clip]).all():
+             raise ValueError("learning rate and clip must be finite and positive")
+-        if norm == 0.0:
+-            return loss  # Missing-only batches must not consume Adam momentum.
++        largest = max(magnitudes, default=0.0)
++        if largest == 0.0:
++            return loss  # Only an exactly zero gradient skips Adam momentum.
++        # At least one scaled coordinate has magnitude one. Squaring tiny
++        # original gradients must not turn an informative batch into zero.
++        norm = largest * float(np.sqrt(sum(
++            float(np.sum((v / largest) ** 2)) for v in grads.values()
++        )))
++        if not np.isfinite(norm):
++            raise FloatingPointError("nonfinite optimization step")
+         scale = min(1.0, clip / max(norm, 1e-12))
+         self.steps += 1
+         for key, grad in grads.items():
