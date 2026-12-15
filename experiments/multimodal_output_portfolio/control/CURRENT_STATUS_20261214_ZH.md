@@ -24,6 +24,8 @@ encoder 初始化多模态生成状态，再以递归 NDU 控制 refinement、�
 
 此后已直接比较 fcc→816c5c27eaa994c0499932df0ee8d903637e74c7：10个可达提交净改两个compaction host/test文件228行，未改NDU或生成器。此项是源码增量审查，不是全Rust回归。PR元数据中的旧base_sha不是主线已回退的证据；本轮另行compare确认该旧值是816的祖先。
 
+2026-12-15又固定主线b71d226f55a5ce627ee138d9e7294d5f001570e6，较816严格前进53个可达提交、净15文件798增70删。已审全部净diff和新增Stem模块：实际增加shared Stem/Q24→Neuron纯构造边界、完整encoder pipeline digest、兼容索引退休/容量计数及收据/测试fixture改进；没有新增真实encoder执行、NDU训练或媒体质量结果。当前边界宽度≤512，768维CLIP/MUNI特征须另行明确投影与量化，不能直接视为已接通。本次28个blob逐字节核SHA，未跑Rust；主线CI尚未取得完整通过结论。[精确主线增量](neural/v2/runtime/MAIN_DELTA_B71_ZH.md)
+
 还直接审阅了 NDU 上游最新理论源及活跃训练分支，而不再只依赖旧摘要。UPA是有条件的价值逼近；当前NDU-RL稿已撤回超出一般RL的严格分离主张；真实Qwen LoRA更新已经存在，但单seed最终正确概率仍很低，强采用确认也没有证明主方法优于近oracle强基线。具体版本、读取范围、未重跑的实验数值与接合约束见 [上游审计](neural/v2/runtime/UPSTREAM_NDU_AUDIT_20261214_ZH.md)。
 
 ## 2. 已实际完成的新神经结果
@@ -178,6 +180,10 @@ law/eta的全导数也已独立90位检查。概率随参数变化必须加入�
 
 **自然媒体独立审计准备（未执行质量重放）。** 2026-12-15接续时，独立NumPy指标与调用账本审计器已冻结，六组纯定义fixtures通过；没有读取自然输出或新增神经执行。既有CLIP续传作业1a2764ec7c9-10ced-1af13仍等待权威回执，MCP读取超时不能当作失败、缺失或已完成。候选runner的两项记录增强未应用；若旧作业已经执行，将保留其原结果并用独立证据核查，不为补flag重复forward。[恢复与审计合同](real_backbone/muni_natural_quality/audit/RECOVERY_CONTRACT.md)
 
+**独立全产物审计driver（draft）。** 已冻结完整保存数组的非神经重放driver：先拒绝不完整manifest/result，再检查8图预处理、6组噪声及RNG终态、36plans、5baselines、120paired arrays、30summaries、执行账本和原权重hash。发布者独立核Git/SHA256并解析AST；尚缺权威`quality_metrics.py`字段映射、完整源身份及原科学回执，因此driver没有执行、没有宣称自然质量审计完成。候选runner v2仅保存在`audit/candidates/`，未替换ROG原runner。[准备状态](real_backbone/muni_natural_quality/audit/DRIVER_PREPARATION.md)
+
+**可见目标的支配边界（数学结论）。** 在原始目标feature可直接作为合法输出、目标raw范数为正、实数质量分量单调且额外计算成本非负的条件下，identity return逐项支配自然feature自重建生成；正价格与正额外费用时严格占优。因此该pilot可检查预训练组件是否保留输入identity，不能证明正预算NDU生成最优。零范数按原协议记undefined/失败，F64近并列仍需独审；未用尚无的自然forward确认假设。[支配证明与任务设计边界](real_backbone/muni_natural_quality/audit/ACCESSIBLE_TARGET_DOMINANCE.md)
+
 ## 6. HIA 的实际位置
 
 HIA已经在严格限定的整数/bool动作选择和查询预算核上完成直接机器码、真实native replay；其中四参数query guard取得限定Core/x86/ELF模型的全输入精化证明。该证明不自动升级另一个11参数signed selector，更不覆盖整个张量训练系统。
@@ -214,3 +220,5 @@ HIA是否能带来端到端优势仍须由相应tensor/GPU、内存、数值、�
 第二十五批的确切文件范围和未交付原件见 [出版收据](neural/v2/runtime/receipts/batch25_partial_publication.json)。原始1.55MB联合逐格分析、summary、partial、manifest与preflight仍在ROG待恢复读取；本次不冒称已完整入仓。研究继续推进，没有改写主线或合并未经验证的结论。
 
 随后第二十六批只追加自然媒体独立审计的准备源码、定义fixture收据与恢复合同；这不构成自然媒体科学完成。原joint五项交付缺口和本轮格式门仍按上述状态保留，待原ROG身份与原件恢复。
+
+第二十七批补入固定主线b71增量审计、Actions短数学后备的只读调查、自然feature支配论证、未应用的runner候选v2及未执行的全产物审计driver草稿。没有创建或dispatch Actions工作流；本地执行面恢复后继续原短参考路线，投影CPU语义预检的短CI仍仅为准备选项。ROG host_health仍返回MCP timeout，原joint五项原件与格式门仍开放。
