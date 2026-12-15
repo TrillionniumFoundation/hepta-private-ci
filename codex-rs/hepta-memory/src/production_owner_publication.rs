@@ -122,7 +122,9 @@ impl ProductionDurableWriter {
         Ok(observed)
     }
 
-    async fn require_protected_retirement_reader(&self) -> Result<(), ProductionWriterError> {
+    pub(super) async fn require_protected_retirement_reader(
+        &self,
+    ) -> Result<(), ProductionWriterError> {
         self.retirement_live_check()?;
         if !self.store.commit_gate.is_managed() {
             return Err(ProductionWriterError::Durability(
@@ -142,7 +144,7 @@ impl ProductionDurableWriter {
     /// Validate the retained live owner and complete current lease chains
     /// through the original physical reader. This grants no mutation permission
     /// and does not change either the managed or permanent fence.
-    async fn verify_readonly_authority(&self) -> Result<(), ProductionWriterError> {
+    pub(super) async fn verify_readonly_authority(&self) -> Result<(), ProductionWriterError> {
         self.retirement_live_check()?;
         // The existing authority helper checks out the coordinated writer pool,
         // which must invalidate Current. This observation checks the same
@@ -180,7 +182,7 @@ impl ProductionDurableWriter {
         Ok(())
     }
 
-    async fn observe_bound_current_transaction(
+    pub(super) async fn observe_bound_current_transaction(
         &self,
         transaction: &mut sqlx::Transaction<'_, sqlx::Sqlite>,
     ) -> Result<crate::CognitiveCheckpointReceipt, ProductionWriterError> {

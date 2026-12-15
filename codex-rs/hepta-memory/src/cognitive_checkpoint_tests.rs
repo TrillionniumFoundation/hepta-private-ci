@@ -426,3 +426,6 @@ mod observation_tests;
 
 #[path = "cognitive_checkpoint_owner_readback_tests.rs"]
 mod owner_readback_tests;
+
+#[path = "cognitive_checkpoint_notes_retirement_tests.rs"]
+mod notes_retirement_tests;

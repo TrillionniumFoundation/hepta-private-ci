@@ -94,9 +94,21 @@ pub use hos2_owner::Hos2RetirementObservation;
 pub use hos2_owner::Hos2RetirementPermit;
 pub use hos2_owner::ProductionRetainedHos2Terminal;
 
+#[path = "production_retirement_ack.rs"]
+mod retirement_ack;
+pub use retirement_ack::ProductionRetirementAck;
+pub(crate) use retirement_ack::RecordedRetirementAck;
+pub(crate) use terminal_journal::committed_terminal_observation_for_binding;
+
 #[path = "production_notes_owner.rs"]
 mod notes_owner;
+pub(crate) use notes_owner::NotesPreDispatchRejection;
 pub use notes_owner::NotesRetirementPermit;
+
+#[path = "production_calculator_owner.rs"]
+mod calculator_owner;
+pub(crate) use calculator_owner::CalculatorPreDispatchRejection;
+pub use calculator_owner::CalculatorRetirementPermit;
 
 #[path = "production_hos2_execution.rs"]
 mod hos2_execution;
@@ -1076,7 +1088,7 @@ impl ProductionDurableWriter {
     where
         T: FinalUseProductionOutboxTarget + ?Sized,
     {
-        self.verify_authority().await?;
+        self.verify_observation_authority().await?;
         if !(1..=256).contains(&limit) {
             return Err(ProductionWriterError::Invalid(
                 "reconcile batch limit must be 1..=256".to_string(),
@@ -1122,7 +1134,7 @@ impl ProductionDurableWriter {
                 break;
             }
             let request = self
-                .reconciliation_request(&operation_id, target.destination_id())
+                .observation_request(&operation_id, target.destination_id())
                 .await?;
             if request.topic == crate::HOS2_INSTALL_TOPIC_V1
                 && operation_claims::has_rejection_proof(
@@ -1160,6 +1172,13 @@ impl ProductionDurableWriter {
                             LocalReconcileOutcome::Committed,
                         )
                         .await?;
+                    } else if request.topic == crate::CALCULATOR_EVALUATE_TOPIC_V1 {
+                        self.settle_calculator_terminal(
+                            &request,
+                            &receipt,
+                            LocalReconcileOutcome::Committed,
+                        )
+                        .await?;
                     } else {
                         self.reconcile_terminal_observation(
                             &request,
@@ -1179,6 +1198,13 @@ impl ProductionDurableWriter {
                         .await?;
                     } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
                         self.settle_notes_terminal(
+                            &request,
+                            &reason,
+                            LocalReconcileOutcome::Rejected,
+                        )
+                        .await?;
+                    } else if request.topic == crate::CALCULATOR_EVALUATE_TOPIC_V1 {
+                        self.settle_calculator_terminal(
                             &request,
                             &reason,
                             LocalReconcileOutcome::Rejected,
@@ -1216,6 +1242,7 @@ impl ProductionDurableWriter {
         }
         // A failed ACK retains the durable source terminal result for a later retry.
         let _ = self.retry_notes_retirement(target).await;
+        let _ = self.retry_calculator_retirement(target).await;
         Ok(reconciled)
     }
 
@@ -1243,6 +1270,67 @@ impl ProductionDurableWriter {
         .bind(self.lease_id())
         .bind(occurrence_key)
         .fetch_optional(&self.store.pool)
+        .await
+        .map_err(|error| ProductionWriterError::Durability(error.to_string()))?
+        .ok_or_else(|| {
+            ProductionWriterError::Durability(
+                "indeterminate operation is missing its durable outbox row".to_string(),
+            )
+        })?;
+        let payload_sha256 =
+            Sha256Digest::parse(&payload_sha256).map_err(ProductionWriterError::Invalid)?;
+        let operation_digest = dispatch_operation_digest(
+            &self.authority.grant_digest,
+            self.lease_id(),
+            occurrence_key,
+            &topic,
+            &payload_sha256,
+            &operation.operation_semantic_sha256,
+            operation.expected_predecessor_sha256.as_ref(),
+        );
+        Ok(ProductionDispatchRequest {
+            schema_version: PRODUCTION_DURABLE_WRITER_SCHEMA_VERSION,
+            namespace: PRODUCTION_DURABLE_WRITER_NAMESPACE.to_string(),
+            lease_id: self.lease_id().to_string(),
+            occurrence_key: occurrence_key.to_string(),
+            topic,
+            payload_json,
+            payload_sha256,
+            idempotency_key: occurrence_key.to_string(),
+            operation_scope_sha256: operation.scope_sha256,
+            operation_subject_id: operation.subject_id,
+            operation_destination_id: operation.destination_id,
+            operation_semantic_sha256: operation.operation_semantic_sha256,
+            operation_policy_generation: operation.policy_generation,
+            expected_predecessor_sha256: operation.expected_predecessor_sha256,
+            operation_digest,
+        })
+    }
+
+    async fn observation_request(
+        &self,
+        occurrence_key: &str,
+        destination_id: &str,
+    ) -> Result<ProductionDispatchRequest, ProductionWriterError> {
+        let operation = self
+            .lease
+            .verify_operation_observation_binding(occurrence_key, destination_id)
+            .await
+            .map_err(|error| match error {
+                LocalLeaseOutboxError::StaleFence(_)
+                | LocalLeaseOutboxError::IllegalTransition(_)
+                | LocalLeaseOutboxError::CasConflict(_) => ProductionWriterError::StaleReceipt,
+                other => ProductionWriterError::Local(other),
+            })?;
+        let (topic, payload_json, payload_sha256): (String, String, String) = sqlx::query_as(
+            "SELECT topic, payload_json, payload_sha256
+                 FROM cognitive_local_outbox
+                 WHERE lease_id = ? AND occurrence_key = ?
+                 LIMIT 1",
+        )
+        .bind(self.lease_id())
+        .bind(occurrence_key)
+        .fetch_optional(self.store.observation_pool())
         .await
         .map_err(|error| ProductionWriterError::Durability(error.to_string()))?
         .ok_or_else(|| {
@@ -1677,7 +1765,8 @@ impl ProductionDurableWriter {
                 }
                 if self
                     .settle_pre_dispatch_rejection(
-                        &receipt.occurrence_key,
+                        &request,
+                        &dispatch_claim_event_id,
                         inherited_from_generation.is_some(),
                         format!("final-use claim rejected: {error}"),
                     )
@@ -1728,7 +1817,8 @@ impl ProductionDurableWriter {
                     operation_claims::record_rejection(&self.store, proof, now_unix_ms()?).await?;
                 } else {
                     self.settle_pre_dispatch_rejection(
-                        &receipt.occurrence_key,
+                        &request,
+                        &dispatch_claim_event_id,
                         inherited_from_generation.is_some(),
                         reason.clone(),
                     )
@@ -1766,7 +1856,8 @@ impl ProductionDurableWriter {
                 }
                 if self
                     .settle_pre_dispatch_rejection(
-                        &receipt.occurrence_key,
+                        &request,
+                        &dispatch_claim_event_id,
                         inherited_from_generation.is_some(),
                         format!("final-use entry rejected: {error}"),
                     )
@@ -1829,20 +1920,50 @@ impl ProductionDurableWriter {
                 .retire_notes_receipt(target, &receipt.request.occurrence_key)
                 .await;
         }
+        if let Ok(receipt) = &settled
+            && receipt.request.topic == crate::CALCULATOR_EVALUATE_TOPIC_V1
+            && receipt.state == LocalOutcomeState::Committed
+        {
+            let _ = self
+                .retire_calculator_receipt(target, &receipt.request.occurrence_key)
+                .await;
+        }
         settled
     }
 
     async fn settle_pre_dispatch_rejection(
         &self,
-        occurrence_key: &str,
+        request: &ProductionDispatchRequest,
+        dispatch_event_id: &str,
         inherited: bool,
         reason: String,
     ) -> Result<ProductionOutcomeReceipt, ProductionWriterError> {
-        if inherited {
-            self.reconcile(occurrence_key, LocalReconcileOutcome::Rejected)
+        if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+            self.verify_authority().await?;
+            let proof =
+                NotesPreDispatchRejection::at_rejected_entry(request, dispatch_event_id, reason);
+            Ok(self
+                .lease
+                .reject_notes_before_dispatch(&proof)
+                .await?
+                .into())
+        } else if request.topic == crate::CALCULATOR_EVALUATE_TOPIC_V1 {
+            self.verify_authority().await?;
+            let proof = CalculatorPreDispatchRejection::at_rejected_entry(
+                request,
+                dispatch_event_id,
+                reason,
+            );
+            Ok(self
+                .lease
+                .reject_calculator_before_dispatch(&proof)
+                .await?
+                .into())
+        } else if inherited {
+            self.reconcile(&request.occurrence_key, LocalReconcileOutcome::Rejected)
                 .await
         } else {
-            self.reject(occurrence_key, reason).await
+            self.reject(&request.occurrence_key, reason).await
         }
     }
 
@@ -1863,6 +1984,13 @@ impl ProductionDurableWriter {
                 } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
                     self.settle_notes_terminal(&request, &receipt, LocalReconcileOutcome::Committed)
                         .await?
+                } else if request.topic == crate::CALCULATOR_EVALUATE_TOPIC_V1 {
+                    self.settle_calculator_terminal(
+                        &request,
+                        &receipt,
+                        LocalReconcileOutcome::Committed,
+                    )
+                    .await?
                 } else {
                     self.reconcile_terminal_observation(
                         &request,
@@ -1887,6 +2015,13 @@ impl ProductionDurableWriter {
                 } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
                     self.settle_notes_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
                         .await?
+                } else if request.topic == crate::CALCULATOR_EVALUATE_TOPIC_V1 {
+                    self.settle_calculator_terminal(
+                        &request,
+                        &reason,
+                        LocalReconcileOutcome::Rejected,
+                    )
+                    .await?
                 } else {
                     self.reconcile_terminal_observation(
                         &request,
@@ -1961,6 +2096,13 @@ impl ProductionDurableWriter {
                         LocalReconcileOutcome::Committed,
                     )
                     .await
+                } else if request.topic == crate::CALCULATOR_EVALUATE_TOPIC_V1 {
+                    self.settle_calculator_terminal(
+                        &request,
+                        &target_receipt,
+                        LocalReconcileOutcome::Committed,
+                    )
+                    .await
                 } else {
                     self.apply(occurrence_key, target_receipt.clone()).await
                 };
@@ -1986,6 +2128,13 @@ impl ProductionDurableWriter {
                 } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
                     self.settle_notes_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
                         .await?
+                } else if request.topic == crate::CALCULATOR_EVALUATE_TOPIC_V1 {
+                    self.settle_calculator_terminal(
+                        &request,
+                        &reason,
+                        LocalReconcileOutcome::Rejected,
+                    )
+                    .await?
                 } else {
                     self.reject(occurrence_key, &reason).await?
                 };
@@ -2705,8 +2854,19 @@ pub trait FinalUseProductionOutboxTarget: ProductionOutboxTarget {
 
     /// Notes-only metadata retirement. A caller cannot construct this permit;
     /// the original writer derives it from its existing durable terminal event.
-    fn retire_notes_receipt(&self, _permit: &NotesRetirementPermit) -> Result<(), String> {
+    fn retire_notes_receipt(
+        &self,
+        _permit: &NotesRetirementPermit,
+    ) -> Result<ProductionRetirementAck, String> {
         Err("target does not provide Notes receipt retirement".to_string())
+    }
+
+    /// Calculator-only metadata retirement under the original writer's permit.
+    fn retire_calculator_receipt(
+        &self,
+        _permit: &CalculatorRetirementPermit,
+    ) -> Result<ProductionRetirementAck, String> {
+        Err("target does not provide Calculator receipt retirement".to_string())
     }
 
     fn observe_terminal<'a>(

@@ -88,9 +88,9 @@ enum RetainedCommittedObservationV1 {
     Committed { receipt: String },
 }
 
-pub(super) struct RetainedCommittedObservation {
-    pub(super) receipt: String,
-    pub(super) operation_digest: Sha256Digest,
+pub(crate) struct RetainedCommittedObservation {
+    pub(crate) receipt: String,
+    pub(crate) operation_digest: Sha256Digest,
 }
 
 /// Decode an existing committed event after its journal chain was verified.
@@ -99,6 +99,26 @@ pub(super) struct RetainedCommittedObservation {
 /// dispatch authorization.
 pub(super) fn committed_terminal_observation(
     request: &ProductionDispatchRequest,
+    payload: &str,
+) -> Result<RetainedCommittedObservation, ProductionWriterError> {
+    committed_terminal_observation_for_binding(
+        &request.lease_id,
+        &request.occurrence_key,
+        &request.operation_destination_id,
+        &request.operation_semantic_sha256,
+        &request.payload_sha256,
+        payload,
+    )
+}
+
+/// Decode the original committed envelope against a selected, verified immutable
+/// operation in the caller's snapshot. This constructs no dispatch authority.
+pub(crate) fn committed_terminal_observation_for_binding(
+    lease_id: &str,
+    operation_id: &str,
+    destination_id: &str,
+    operation_semantic_sha256: &Sha256Digest,
+    expected_payload_sha256: &Sha256Digest,
     payload: &str,
 ) -> Result<RetainedCommittedObservation, ProductionWriterError> {
     if payload.trim().is_empty() || payload.len() > 65_536 || payload.contains('\0') {
@@ -116,11 +136,11 @@ pub(super) fn committed_terminal_observation(
         Sha256Digest::parse(&retained.operation_digest).map_err(ProductionWriterError::Invalid)?;
     if retained.schema_version != 1
         || retained.namespace != "production_terminal_observation"
-        || retained.lease_id != request.lease_id
-        || retained.operation_id != request.occurrence_key
-        || retained.destination_id != request.operation_destination_id
-        || semantic != request.operation_semantic_sha256
-        || payload_sha256 != request.payload_sha256
+        || retained.lease_id != lease_id
+        || retained.operation_id != operation_id
+        || retained.destination_id != destination_id
+        || &semantic != operation_semantic_sha256
+        || &payload_sha256 != expected_payload_sha256
     {
         return Err(ProductionWriterError::Invalid(
             "retained terminal observation differs from the immutable operation".to_string(),
@@ -136,6 +156,77 @@ pub(super) fn committed_terminal_observation(
         receipt,
         operation_digest,
     })
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RetainedApplicationJournalV1 {
+    schema_version: u32,
+    namespace: String,
+    lease_id: String,
+    operation_id: String,
+    destination_id: String,
+    operation_semantic_sha256: String,
+    payload_sha256: String,
+    operation_digest: String,
+    observation: RetainedApplicationObservationV1,
+}
+
+#[derive(Deserialize)]
+#[serde(tag = "disposition", rename_all = "snake_case", deny_unknown_fields)]
+enum RetainedApplicationObservationV1 {
+    Committed { receipt: String },
+    NotApplied { reason: String },
+}
+
+/// The original retained application receipt lives inside the current typed
+/// terminal envelope. Other source refusals are never fabricated into receipts.
+pub(super) fn application_terminal_observation(
+    request: &ProductionDispatchRequest,
+    payload: &str,
+) -> Result<(LocalReconcileOutcome, String), ProductionWriterError> {
+    if payload.trim().is_empty() || payload.len() > 65_536 || payload.contains('\0') {
+        return Err(ProductionWriterError::Invalid(
+            "retained application observation exceeds the original event bounds".to_string(),
+        ));
+    }
+    let retained: RetainedApplicationJournalV1 = serde_json::from_str(payload)
+        .map_err(|error| ProductionWriterError::Invalid(error.to_string()))?;
+    let semantic = Sha256Digest::parse(&retained.operation_semantic_sha256)
+        .map_err(ProductionWriterError::Invalid)?;
+    let payload_sha256 =
+        Sha256Digest::parse(&retained.payload_sha256).map_err(ProductionWriterError::Invalid)?;
+    let historical_operation_digest =
+        Sha256Digest::parse(&retained.operation_digest).map_err(ProductionWriterError::Invalid)?;
+    if retained.schema_version != 1
+        || retained.namespace != "production_terminal_observation"
+        || retained.lease_id != request.lease_id
+        || retained.operation_id != request.occurrence_key
+        || retained.destination_id != request.operation_destination_id
+        || semantic != request.operation_semantic_sha256
+        || payload_sha256 != request.payload_sha256
+    {
+        return Err(ProductionWriterError::Invalid(
+            "retained application observation differs from the immutable operation".to_string(),
+        ));
+    }
+    // The decoded historical digest remains an observation binding; it is not
+    // compared with the recovered owner's fresh claim or issued as a grant.
+    let _historical_operation_digest = historical_operation_digest;
+    let (outcome, receipt) = match retained.observation {
+        RetainedApplicationObservationV1::Committed { receipt } => {
+            (LocalReconcileOutcome::Committed, receipt)
+        }
+        RetainedApplicationObservationV1::NotApplied { reason } => {
+            (LocalReconcileOutcome::Rejected, reason)
+        }
+    };
+    if receipt.trim().is_empty() || receipt.len() > 65_536 || receipt.contains('\0') {
+        return Err(ProductionWriterError::Invalid(
+            "retained application receipt exceeds the original observation bounds".to_string(),
+        ));
+    }
+    Ok((outcome, receipt))
 }
 
 impl ProductionDurableWriter {

@@ -4,6 +4,33 @@
 use super::*;
 use crate::production_notes::NotesTerminalReceipt;
 
+/// Non-serializable evidence created only by the original writer when FinalUse
+/// rejects synchronously before the target is entered. This is not an
+/// application receipt and cannot be supplied by a target or public caller.
+pub(crate) struct NotesPreDispatchRejection {
+    request: ProductionDispatchRequest,
+    dispatch_event_id: String,
+    reason: String,
+}
+
+impl NotesPreDispatchRejection {
+    pub(super) fn at_rejected_entry(
+        request: &ProductionDispatchRequest,
+        dispatch_event_id: &str,
+        reason: String,
+    ) -> Self {
+        Self {
+            request: request.clone(),
+            dispatch_event_id: dispatch_event_id.to_string(),
+            reason,
+        }
+    }
+
+    pub(crate) fn parts(&self) -> (&ProductionDispatchRequest, &str, &str) {
+        (&self.request, &self.dispatch_event_id, &self.reason)
+    }
+}
+
 /// Opaque, non-serializable permission to discard one exact application
 /// receipt. Only a live original writer can construct this after verifying the
 /// existing durable terminal event and its immutable operation binding.
@@ -22,6 +49,29 @@ impl NotesRetirementPermit {
 }
 
 impl ProductionDurableWriter {
+    /// Return the original application receipt from the current typed journal.
+    /// No permit, event, dispatch or retirement is created. A nonterminal
+    /// operation is None; a malformed or untyped terminal observation is an error.
+    pub async fn retained_notes_terminal_receipt(
+        &self,
+        operation_id: &str,
+    ) -> Result<Option<String>, ProductionWriterError> {
+        let Some((request, expected, receipt)) = self
+            .retained_application_terminal_observation(operation_id, crate::NOTES_REPLACE_TOPIC_V1)
+            .await?
+        else {
+            return Ok(None);
+        };
+        let checked = NotesTerminalReceipt::from_json(&request.payload_json, &receipt)
+            .map_err(ProductionWriterError::Invalid)?;
+        if checked.outcome() != expected {
+            return Err(ProductionWriterError::Invalid(
+                "terminal disposition mismatch".to_string(),
+            ));
+        }
+        Ok(Some(receipt))
+    }
+
     pub(super) async fn settle_notes_terminal(
         &self,
         request: &ProductionDispatchRequest,
@@ -70,9 +120,9 @@ impl ProductionDurableWriter {
         target: &T,
         operation_id: &str,
     ) -> Result<(), ProductionWriterError> {
-        self.verify_authority().await?;
+        self.verify_readonly_authority().await?;
         let mut request = self
-            .reconciliation_request(operation_id, target.destination_id())
+            .observation_request(operation_id, target.destination_id())
             .await?;
         if request.topic != crate::NOTES_REPLACE_TOPIC_V1 {
             return Err(ProductionWriterError::Invalid(
@@ -83,8 +133,7 @@ impl ProductionDurableWriter {
         // original event/outbox/operation chains and their recorded fences.
         let mut transaction = self
             .store
-            .pool
-            .begin()
+            .begin_checkpoint_barrier()
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
         self.lease
@@ -99,6 +148,7 @@ impl ProductionDurableWriter {
                ON o.lease_id = e.lease_id AND o.operation_id = e.occurrence_key
              WHERE e.lease_id = ? AND e.occurrence_key = ?
                AND o.destination_id = ? AND o.semantic_sha256 = ? AND o.payload_sha256 = ?
+               AND e.event_kind IN ('reconcile_committed', 'reconcile_rejected')
              ORDER BY e.event_sequence DESC LIMIT 1",
         )
         .bind(self.lease_id())
@@ -131,24 +181,33 @@ impl ProductionDurableWriter {
                 "Notes terminal event is not applied".to_string(),
             ));
         }
+        let already_recorded = self
+            .lease
+            .retained_application_retirement_ack_transaction(
+                &mut transaction,
+                operation_id,
+                crate::NOTES_REPLACE_TOPIC_V1,
+            )
+            .await?
+            .is_some();
+        // The actual bound whole-owner capability covers this exact SQLite cut.
+        // The barrier remains held through the synchronous metadata-only ACK.
+        self.acknowledge_bound_owner_transaction(&mut transaction)
+            .await?;
+        let permit = NotesRetirementPermit { request, receipt };
+        self.retirement_live_check()?;
+        let retired = target
+            .retire_notes_receipt(&permit)
+            .map_err(ProductionWriterError::Durability);
         transaction
-            .commit()
+            .rollback()
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
-        self.verify_authority().await?;
-        let permit = NotesRetirementPermit { request, receipt };
-        // Recheck the original verifier after all SQLite awaits and immediately
-        // before the synchronous metadata-only destination call.
-        self.authority
-            .validate_for_agent(self.store.owner_agent_id())?;
-        self.live_verifier
-            .as_ref()
-            .ok_or(ProductionWriterError::LiveVerifierRequired)?
-            .verify(&self.authority, self.store.owner_agent_id())
-            .map_err(ProductionWriterError::AuthorityRejected)?;
-        target
-            .retire_notes_receipt(&permit)
-            .map_err(ProductionWriterError::Durability)
+        self.retirement_live_check()?;
+        let acknowledgement = retired?;
+        acknowledgement.matches(permit.request(), permit.receipt())?;
+        self.finish_application_retirement(&acknowledgement, already_recorded)
+            .await
     }
 
     pub(super) async fn retry_notes_retirement<T: FinalUseProductionOutboxTarget + ?Sized>(
@@ -169,7 +228,7 @@ impl ProductionDurableWriter {
                AND e.event_kind = 'reconcile_committed'
              ORDER BY e.event_sequence DESC LIMIT 1",
         ).bind(self.lease_id()).bind(target.destination_id()).bind(crate::NOTES_REPLACE_TOPIC_V1)
-            .fetch_optional(&self.store.pool).await
+            .fetch_optional(self.store.observation_pool()).await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
         if let Some(operation_id) = latest {
             self.retire_notes_receipt(target, &operation_id).await?;
