@@ -1,4 +1,5 @@
 use super::*;
+use pretty_assertions::assert_eq;
 use std::fs;
 
 #[test]
@@ -63,5 +64,24 @@ fn an_unavailable_identity_is_an_error_on_either_side() -> io::Result<()> {
     let device = File::open(r"\\.\NUL")?;
     assert!(same_file_handles(&device, &regular).is_err());
     assert!(same_file_handles(&regular, &device).is_err());
+    Ok(())
+}
+
+#[test]
+fn handle_state_observes_physical_length_without_replacing_identity() -> io::Result<()> {
+    let directory = tempfile::tempdir()?;
+    let path = directory.path().join("state");
+    fs::write(&path, b"retained bytes")?;
+    let file = fs::OpenOptions::new().read(true).write(true).open(&path)?;
+    let before = windows_file_state(&file)?;
+    assert_eq!(windows_file_state(&File::open(&path)?)?, before);
+    file.set_len(/*size*/ 2)?;
+    file.sync_all()?;
+    let after = windows_file_state(&file)?;
+    assert_eq!(
+        (after.volume_serial_number, after.file_id, after.length),
+        (before.volume_serial_number, before.file_id, 2),
+    );
+    assert_ne!(before, after);
     Ok(())
 }
