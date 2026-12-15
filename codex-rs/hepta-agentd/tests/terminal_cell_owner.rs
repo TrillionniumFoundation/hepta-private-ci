@@ -387,7 +387,7 @@ async fn clean_agent_recall_replay_training_load_and_source_withdrawal() {
     use std::sync::Arc;
 
     let temp = tempfile::tempdir().unwrap();
-    let fleet = HeptaFleetRoot::parse(temp.path().to_path_buf())
+    let fleet = HeptaFleetRoot::parse(temp.path().canonicalize().unwrap())
         .unwrap()
         .layout();
     #[cfg(windows)]

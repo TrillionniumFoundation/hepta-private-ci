@@ -3,6 +3,8 @@
 use std::collections::BTreeMap;
 use std::collections::BTreeSet;
 use std::fs::OpenOptions;
+#[cfg(target_os = "linux")]
+use std::io::Read;
 use std::os::unix::fs::PermissionsExt;
 use std::path::Path;
 use std::path::PathBuf;
@@ -83,6 +85,12 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
 -> Result<()> {
     let scenario_started = Instant::now();
     observe_supervisord_phase(scenario_started, "case-entered");
+    // Keep real Darwin control socket names within the kernel limit.
+    #[cfg(target_os = "macos")]
+    let temp = tempfile::Builder::new()
+        .prefix("agentd-")
+        .tempdir_in("/tmp")?;
+    #[cfg(not(target_os = "macos"))]
     let temp = tempfile::tempdir()?;
     let root = temp.path().canonicalize()?;
     let fleet_root = HeptaFleetRoot::parse(root.join("fleet"))?;
@@ -772,7 +780,10 @@ fn require_pid(status: &SupervisordAgentStatus) -> Result<u64> {
         .context("active agent has no process identity")
 }
 
-struct DaemonChild(Child);
+struct DaemonChild {
+    child: Child,
+    log_path: PathBuf,
+}
 
 impl DaemonChild {
     fn spawn(fleet_root: &HeptaFleetRoot, log_path: &Path) -> Result<Self> {
@@ -791,28 +802,139 @@ impl DaemonChild {
             .stdout(Stdio::from(log.try_clone()?))
             .stderr(Stdio::from(log))
             .spawn()?;
-        Ok(Self(child))
+        Ok(Self {
+            child,
+            log_path: log_path.to_path_buf(),
+        })
     }
 
     fn try_wait(&mut self) -> Result<Option<std::process::ExitStatus>> {
-        Ok(self.0.try_wait()?)
+        Ok(self.child.try_wait()?)
     }
 
     fn kill(&mut self) -> Result<()> {
-        if self.0.try_wait()?.is_none() {
-            self.0.kill()?;
+        if self.child.try_wait()?.is_none() {
+            self.child.kill()?;
         }
-        self.0.wait()?;
+        self.child.wait()?;
         Ok(())
     }
 }
 
 impl Drop for DaemonChild {
     fn drop(&mut self) {
-        if self.0.try_wait().ok().flatten().is_none() {
-            let _ = self.0.kill();
-            let _ = self.0.wait();
+        let observed_exit = self.child.try_wait();
+        #[cfg(target_os = "linux")]
+        if matches!(&observed_exit, Ok(None)) {
+            // The unreaped Child still owns this PID, so observe only its tasks
+            // before the original cleanup removes the diagnostic state.
+            report_owned_daemon_tasks(self.child.id());
         }
+        if observed_exit.ok().flatten().is_none() {
+            let _ = self.child.kill();
+            let _ = self.child.wait();
+        }
+        // Reuse the existing 32-KiB tail limit. This observes only the
+        // test-owned log and never changes a failed snapshot into readiness.
+        eprintln!(
+            "SUPERVISORD_OWNED_LOG tail={:?}",
+            health_diagnostics::log_tail(&self.log_path)
+        );
+    }
+}
+
+#[cfg(target_os = "linux")]
+fn read_owned_proc_text(path: &Path, max_bytes: u64) -> std::io::Result<String> {
+    let mut bytes = Vec::new();
+    std::fs::File::open(path)?
+        .take(max_bytes)
+        .read_to_end(&mut bytes)?;
+    Ok(String::from_utf8_lossy(&bytes).into_owned())
+}
+
+#[cfg(target_os = "linux")]
+fn report_owned_daemon_tasks(process_id: u32) {
+    const MAX_TASKS: usize = 64;
+    const FIELDS: [&str; 10] = [
+        "Name",
+        "State",
+        "Tgid",
+        "Pid",
+        "PPid",
+        "Threads",
+        "VmRSS",
+        "VmSwap",
+        "voluntary_ctxt_switches",
+        "nonvoluntary_ctxt_switches",
+    ];
+    let task_root = PathBuf::from(format!("/proc/{process_id}/task"));
+    let entries = match std::fs::read_dir(&task_root) {
+        Ok(entries) => entries,
+        Err(error) => {
+            eprintln!(
+                "SUPERVISORD_OWNED_TASKS pid={process_id} read_error={:?} os_error={:?}",
+                error.kind(),
+                error.raw_os_error()
+            );
+            return;
+        }
+    };
+    let mut task_ids = Vec::new();
+    for entry in entries.take(MAX_TASKS + 1) {
+        match entry {
+            Ok(entry) => {
+                if let Some(task_id) = entry
+                    .file_name()
+                    .to_str()
+                    .and_then(|name| name.parse::<u32>().ok())
+                {
+                    task_ids.push(task_id);
+                }
+            }
+            Err(error) => eprintln!(
+                "SUPERVISORD_OWNED_TASKS pid={process_id} entry_error={:?} os_error={:?}",
+                error.kind(),
+                error.raw_os_error()
+            ),
+        }
+    }
+    let truncated = task_ids.len() > MAX_TASKS;
+    task_ids.sort_unstable();
+    task_ids.truncate(MAX_TASKS);
+    eprintln!(
+        "SUPERVISORD_OWNED_TASKS pid={process_id} sampled_tasks={} truncated={truncated}",
+        task_ids.len()
+    );
+    for task_id in task_ids {
+        let task = task_root.join(task_id.to_string());
+        let status = match read_owned_proc_text(&task.join("status"), 8 * 1024) {
+            Ok(text) => text
+                .lines()
+                .filter_map(|line| line.split_once(':'))
+                .filter(|(field, _)| FIELDS.contains(field))
+                .map(|(field, value)| {
+                    let value = value.trim().chars().take(128).collect::<String>();
+                    format!("{field}={value}")
+                })
+                .collect::<Vec<_>>()
+                .join("; "),
+            Err(error) => format!(
+                "read_error={:?} os_error={:?}",
+                error.kind(),
+                error.raw_os_error()
+            ),
+        };
+        let wait_channel = match read_owned_proc_text(&task.join("wchan"), 128) {
+            Ok(text) => text.trim().to_string(),
+            Err(error) => format!(
+                "read_error={:?} os_error={:?}",
+                error.kind(),
+                error.raw_os_error()
+            ),
+        };
+        eprintln!(
+            "SUPERVISORD_OWNED_TASK pid={process_id} tid={task_id} status={status:?} wchan={wait_channel:?}"
+        );
     }
 }
 

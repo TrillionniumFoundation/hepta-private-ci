@@ -563,6 +563,45 @@ async fn six_agent_fleet_lifecycle_keeps_peers_fair_and_isolated() -> Result<()>
             agent.agent_id
         );
     }
+
+    // All original final healthy assertions above must pass first. This extra
+    // observation cannot rescue an unhealthy snapshot: it adds one no-wait
+    // Supervisor tick and rejects any fault, peer restart or generation change.
+    let final_agent_ids: Vec<_> = agents.iter().map(|agent| agent.agent_id.clone()).collect();
+    let final_identities = peer_snapshots(&fleet, &final_agent_ids)?;
+    let cached_health_before: Vec<_> = final_agent_ids
+        .iter()
+        .map(|agent_id| {
+            fleet
+                .supervisor
+                .snapshot(agent_id)
+                .map(|snapshot| snapshot.healthy)
+        })
+        .collect();
+    let report = fleet.supervisor.tick(Instant::now());
+    ensure!(
+        report.faults.is_empty(),
+        "Supervisor fault at final fleet health boundary: {:?}",
+        report.faults
+    );
+    let observed_identities = peer_snapshots(&fleet, &final_agent_ids)?;
+    ensure!(
+        observed_identities == final_identities,
+        "final health observation changed a fleet process or generation: before={final_identities:?}; after={observed_identities:?}"
+    );
+    let cached_health_after: Vec<_> = final_agent_ids
+        .iter()
+        .map(|agent_id| {
+            fleet
+                .supervisor
+                .snapshot(agent_id)
+                .map(|snapshot| snapshot.healthy)
+        })
+        .collect();
+    eprintln!(
+        "FLEET_FINAL_PROBE_REFRESH cached_health_before={cached_health_before:?}; cached_health_after={cached_health_after:?}"
+    );
+
     Ok(())
 }
 
