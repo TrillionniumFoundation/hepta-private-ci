@@ -78,9 +78,9 @@ def authority_fields(source_index: dict[str, str], target: str) -> AuthorityFiel
                     fields[declaration.group(1), field.group(1)] = target
                 element = _iterable_element_type(field.group(2))
                 if element is not None:
-                    fields.iterable_elements[
-                        declaration.group(1), field.group(1)
-                    ] = element
+                    fields.iterable_elements[declaration.group(1), field.group(1)] = (
+                        element
+                    )
     return fields
 
 
