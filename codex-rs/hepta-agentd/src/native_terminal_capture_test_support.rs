@@ -27,7 +27,7 @@ use super::super::support::decision;
 use super::super::support::digest;
 use super::super::support::id;
 
-pub(super) struct Capture {
+pub(crate) struct Capture {
     pub fixture: Fixture,
     pub source: SharedExperienceUseV1,
     pub access: CognitiveAccess,
@@ -127,6 +127,25 @@ impl Capture {
             decision: request,
             evidence,
         };
+        let observation = Self::observe_terminal(&fixture, &original, || {
+            b"fixture physical output".to_vec()
+        }).await;
+        Self {
+            fixture,
+            source,
+            access,
+            grant,
+            original,
+            observation,
+        }
+    }
+
+    pub async fn observe_terminal(
+        fixture: &Fixture,
+        original: &NativeTerminalDecisionV1,
+        operation: impl FnOnce() -> Vec<u8>,
+    ) -> NativeTerminalObservationV1 {
+        let now = crate::authbus_ingress::now_ms().expect("clock");
         let generation = fixture
             .state
             .current_generation()
@@ -147,7 +166,7 @@ impl Capture {
             deadline_ms: now + 30_000,
         };
         let admitted = run_method(
-            &fixture,
+            fixture,
             crate::AgentdMethod::RunStart {
                 snapshot: snapshot.clone(),
             },
@@ -156,7 +175,7 @@ impl Capture {
         let context = digest("capture-context");
         let envelope = digest("capture-envelope");
         let attached = run_method(
-            &fixture,
+            fixture,
             crate::AgentdMethod::RunAttachContext {
                 expected_revision: admitted.revision,
                 attachment: crate::AgentContextAttachment {
@@ -176,15 +195,16 @@ impl Capture {
         )
         .await;
         let dispatched = run_method(
-            &fixture,
+            fixture,
             crate::AgentdMethod::RunMarkDispatched {
                 run_id: snapshot.run_id.clone(),
                 expected_revision: attached.revision,
             },
         )
         .await;
+        let output = operation();
         run_method(
-            &fixture,
+            fixture,
             crate::AgentdMethod::RunObserveTerminal {
                 run_id: snapshot.run_id,
                 expected_revision: dispatched.revision,
@@ -193,7 +213,7 @@ impl Capture {
             },
         )
         .await;
-        let observation = NativeTerminalObservationV1 {
+        NativeTerminalObservationV1 {
             agent_id: fixture.identity.agent_id.clone(),
             spawn_generation: fixture.identity.spawn_generation,
             run_id: original.decision.episode_id.clone(),
@@ -209,18 +229,10 @@ impl Capture {
             codex_request_digest: digest("capture.codex-request"),
             source_admission_digest: digest("capture.source-admission"),
             correlation_digest: digest("capture.exact-correlation"),
-            output_digest: digest("fixture physical output"),
-            output_tokens: Some(9),
+            output_digest: Digest32::of_bytes(&output),
+            output_tokens: None,
             physical_status: NativeTerminalPhysicalStatusV1::Completed,
             boundary: NativeTerminalBoundaryV1::Succeeded,
-        };
-        Self {
-            fixture,
-            source,
-            access,
-            grant,
-            original,
-            observation,
         }
     }
 

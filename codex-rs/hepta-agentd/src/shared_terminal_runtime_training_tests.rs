@@ -1,6 +1,9 @@
 //! Actual typed owner chain; all identities and records remain test fixtures.
 
 use std::fs::File;
+use std::io::BufRead;
+use std::io::BufReader;
+use std::path::Path;
 
 use codex_hepta_bellman_operator::TerminalCellProfileV1;
 use codex_hepta_bellman_operator::encode_tabular_payload_v1;
@@ -11,6 +14,8 @@ use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
 use codex_hepta_learning_ledger::LedgerEvent;
 use codex_hepta_learning_ledger::OutcomeTerminalityV1;
 use codex_hepta_learning_ledger::OutcomeWatermarkV1;
+use codex_hepta_learning_ledger::candidate_ids_digest_v2;
+use codex_hepta_learning_ledger::candidate_order_digest_v2;
 use codex_hepta_learning_ledger::dataset_freeze_signing_payload_v2;
 use codex_hepta_learning_ledger::decision_signing_payload_v2;
 use codex_hepta_learning_ledger::outcome_signing_payload_v2;
@@ -30,6 +35,7 @@ use codex_hepta_types::FixedQ32;
 use codex_hepta_types::Generation;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
+use pretty_assertions::assert_eq;
 
 use crate::DecisionReplayBindingV1;
 use crate::SharedTerminalCandidateV1;
@@ -40,7 +46,9 @@ use crate::SharedTerminalRuntimeReplyV1 as Reply;
 use crate::SharedTerminalRuntimeRequestV1 as Request;
 use crate::SignedDecisionReplayBindingV1;
 use crate::decision_replay_binding_payload_v1;
+use crate::native_terminal_outcome_relation_payload_v1;
 
+use super::capture::support::Capture;
 use super::support::Fixture;
 use super::support::WitnessMode;
 use super::support::decision;
@@ -107,12 +115,20 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         .grant_shared_experience(&access, &grant, first_revision)
         .await
         .expect("explicit fixture Replay grant");
+    let input = fixture.root.path().join("read-task.txt");
+    std::fs::write(&input, b"header\nanswer=42\n").expect("local controlled task");
     let mut predecessor = Digest32::ZERO;
-    for (name, selected, value) in [
-        ("native-read", "read", FixedQ32::ONE),
-        ("native-abstain", "abstain", FixedQ32::ZERO),
+    let mut pending = Vec::new();
+    for (name, selected) in [
+        ("native-read-all", "read-all-lines"),
+        ("native-read-first", "read-first-line"),
+        ("native-abstain", "abstain"),
     ] {
         let mut request = decision(name);
+        request.candidate_ids = vec![id("read-all-lines"), id("read-first-line"), id("abstain")];
+        request.completeness.candidate_count = 3;
+        request.completeness.candidates_digest = candidate_ids_digest_v2(&request.candidate_ids);
+        request.completeness.canonical_order_digest = candidate_order_digest_v2(&request.candidate_ids);
         request.selected_candidate_id = id(selected);
         let evidence = fixture.signing.sign(
             LearningEvidenceRoleV1::Generator,
@@ -123,45 +139,80 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
             .append_decision(
                 predecessor,
                 request.clone(),
-                evidence,
+                evidence.clone(),
                 crate::authbus_ingress::now_ms().expect("clock"),
             )
             .expect("original production sink");
+        let original = crate::NativeTerminalDecisionV1 {
+            predecessor,
+            decision: request,
+            evidence,
+        };
+        predecessor = appended.chain_digest;
+        let mut output = Vec::new();
+        let observation = Capture::observe_terminal(&fixture, &original, || {
+            output = read_action(&input, selected);
+            output.clone()
+        }).await;
+        let Reply::NativeTerminalPrepared(prepared) = fixture.handle.call(Request::PrepareNativeTerminal {
+            policy_id: source.policy_id().clone(),
+            observation: Box::new(observation),
+            decision: Box::new(original.clone()),
+        }).await.expect("capture actual terminal before releasing the run") else {
+            panic!("expected capture");
+        };
+        fixture.state.response(1, fixture.identity.spawn_generation, crate::AgentdMethod::RunReleaseClosed {
+            run_id: original.decision.episode_id.to_string(),
+            expected_revision: prepared.binding().run.terminal_revision,
+        }).await.expect("release actual terminal slot before the delayed result");
+        // The test Observer scores actual output only after the action terminates.
+        let value = if output.windows(b"answer=42".len()).any(|part| part == b"answer=42") {
+            FixedQ32::ONE
+        } else {
+            FixedQ32::ZERO
+        };
+        let observed = crate::authbus_ingress::now_ms().expect("clock");
         let outcome = AuthenticatedOutcomeV1 {
             record_id: id(&format!("{name}.outcome-record")),
             outcome_id: id(&format!("{name}.outcome")),
-            episode_id: request.episode_id,
+            episode_id: original.decision.episode_id,
             observer: fixture.signing.principals[1].clone(),
-            observed_at: Some(now - 20),
+            observed_at: Some(observed),
             value: Some(value),
             unit_profile_digest: digest("native-reward-units"),
-            support_digest: digest("native-observation-support"),
+            support_digest: prepared.binding().outcome_support_digest().expect("original terminal binding"),
             watermark: OutcomeWatermarkV1 {
-                latest_observable_at: now - 10,
+                latest_observable_at: observed,
                 expected_delay_profile_digest: digest("native-delay-profile"),
                 terminality: OutcomeTerminalityV1::Terminal,
                 censoring_reason: None,
                 correction_predecessor: None,
-                finalized_at: Some(now - 5),
+                finalized_at: Some(observed),
             },
         };
-        let evidence = fixture.signing.sign(
+        let outcome_evidence = fixture.signing.sign(
             LearningEvidenceRoleV1::Observer,
             &outcome_signing_payload_v2(&outcome),
         );
-        let Reply::Append(receipt) = fixture
-            .handle
-            .call(Request::Outcome {
-                predecessor: appended.chain_digest,
-                outcome: Box::new(outcome),
-                evidence: Box::new(evidence),
-            })
-            .await
-            .expect("native Outcome")
-        else {
-            panic!("expected append")
-        };
-        predecessor = receipt.chain_digest;
+        let relation_evidence = fixture.signing.sign(
+            LearningEvidenceRoleV1::Observer,
+            &native_terminal_outcome_relation_payload_v1(prepared.binding(), &outcome).expect("relation"),
+        );
+        pending.push((prepared, crate::SignedNativeTerminalOutcomeV1 {
+            outcome, outcome_evidence, relation_evidence,
+        }));
+    }
+    // Feedback arrives opposite to dispatch order, after all slots are released.
+    for (prepared, signed) in pending.into_iter().rev() {
+        let Reply::NativeTerminalPrepared(refreshed) = fixture.handle
+            .refresh_native_terminal(prepared.clone(), Box::new(signed.clone()))
+            .await.expect("retained original episode and refreshed CAS") else {
+                panic!("expected fresh intent");
+            };
+        assert_eq!(refreshed.binding(), prepared.binding());
+        assert!(matches!(fixture.handle.call(Request::CommitNativeTerminal {
+            prepared: refreshed, signed: Box::new(signed),
+        }).await.expect("signed delayed native Outcome"), Reply::Append(_)));
     }
     let Reply::Snapshot(snapshot) = fixture
         .handle
@@ -227,7 +278,7 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         objective_digest: digest("native-objective"),
         run_snapshot_digest: digest("native-run-snapshot"),
         unit_profile_digest: digest("native-reward-units"),
-        action_ids: vec![id("read"), id("abstain")],
+        action_ids: vec![id("read-all-lines"), id("read-first-line"), id("abstain")],
         minimum_samples_per_action: 1,
     };
     assert!(matches!(
@@ -302,7 +353,7 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         .call(Request::Predict {
             model: model.clone(),
             sensor: id("native-qualified-state"),
-            action: id("read"),
+            action: id("read-all-lines"),
         })
         .await
         .expect("native prediction")
@@ -314,6 +365,15 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         prediction.authority,
         codex_hepta_types::AuthorityPosture::DENY_ALL
     );
+    let Reply::Prediction(first_line) = fixture.handle.call(Request::Predict {
+        model: model.clone(), sensor: id("native-qualified-state"), action: id("read-first-line"),
+    }).await.expect("other observed action") else {
+        panic!("expected second prediction");
+    };
+    assert_eq!(first_line.value, FixedQ32::ZERO);
+    assert_eq!(first_line.authority, codex_hepta_types::AuthorityPosture::DENY_ALL);
+    let selected = if prediction.value > first_line.value { "read-all-lines" } else { "read-first-line" };
+    assert_eq!(read_action(&input, selected), b"header\nanswer=42\n");
     let mut other = Fixture::new(WitnessMode::Writable).await;
     other.state.mark_app_server_ready().expect("other ready");
     let other_task = other.start();
@@ -323,7 +383,7 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
             .call(Request::Predict {
                 model: model.clone(),
                 sensor: id("native-qualified-state"),
-                action: id("read"),
+                action: id("read-all-lines"),
             })
             .await,
         Err(Error::Binding("model runtime owner"))
@@ -344,7 +404,7 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
             .call(Request::Predict {
                 model: model.clone(),
                 sensor: id("native-qualified-state"),
-                action: id("read"),
+                action: id("read-all-lines"),
             })
             .await
             .is_err()
@@ -357,7 +417,7 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
             .call(Request::Predict {
                 model: model.clone(),
                 sensor: id("native-qualified-state"),
-                action: id("read"),
+                action: id("read-all-lines"),
             })
             .await,
         Err(Error::Binding("model is not resident"))
@@ -383,11 +443,25 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
             .call(Request::Predict {
                 model,
                 sensor: id("native-qualified-state"),
-                action: id("read"),
+                action: id("read-all-lines"),
             })
             .await,
         Err(Error::Closed)
     ));
+}
+
+fn read_action(input: &Path, action: &str) -> Vec<u8> {
+    match action {
+        "read-all-lines" => std::fs::read(input).expect("read actual file"),
+        "read-first-line" => {
+            let mut line = Vec::new();
+            BufReader::new(File::open(input).expect("open actual file"))
+                .read_until(b'\n', &mut line).expect("read actual first line");
+            line
+        }
+        "abstain" => Vec::new(),
+        _ => panic!("action outside the test allowlist"),
+    }
 }
 
 // Independent fixture head authority computes the declared genesis projection.

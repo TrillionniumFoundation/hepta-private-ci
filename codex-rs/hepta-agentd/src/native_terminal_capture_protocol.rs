@@ -155,6 +155,13 @@ pub struct PreparedNativeTerminalCaptureV1 {
     pub(super) decision: NativeTerminalDecisionV1,
     pub(super) predecessor: Digest32,
     pub(super) policy_id: Sha256Digest,
+    pub(super) lifecycle: NativeTerminalLifecycle,
+}
+
+#[derive(Clone, Copy)]
+pub(super) enum NativeTerminalLifecycle {
+    Live,
+    Retained,
 }
 
 impl PreparedNativeTerminalCaptureV1 {

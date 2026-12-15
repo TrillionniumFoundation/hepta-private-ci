@@ -199,8 +199,16 @@ pub struct SharedTerminalRuntimeModelV1 {
     pub(super) slot: Arc<()>,
 }
 
+pub(super) enum Operation {
+    Request(SharedTerminalRuntimeRequestV1),
+    RefreshNativeTerminal {
+        prepared: Box<super::PreparedNativeTerminalCaptureV1>,
+        signed: Box<super::SignedNativeTerminalOutcomeV1>,
+    },
+}
+
 pub(super) struct Command {
-    pub(super) request: SharedTerminalRuntimeRequestV1,
+    pub(super) request: Operation,
     pub(super) response:
         oneshot::Sender<Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1>>,
 }
@@ -248,6 +256,26 @@ impl SharedTerminalRuntimeHandleV1 {
                 "source relation count",
             ));
         }
+        self.submit(Operation::Request(request)).await
+    }
+
+    /// Recover this exact append first, or refresh its predecessor while keeping
+    /// the original terminal fact. A released run is eligible only in the same
+    /// live owner/generation, with current source and independent Observer trust.
+    /// Persist the returned preparation's new append intent before Commit.
+    pub async fn refresh_native_terminal(
+        &self,
+        prepared: Box<super::PreparedNativeTerminalCaptureV1>,
+        signed: Box<super::SignedNativeTerminalOutcomeV1>,
+    ) -> Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1> {
+        self.submit(Operation::RefreshNativeTerminal { prepared, signed })
+            .await
+    }
+
+    async fn submit(
+        &self,
+        request: Operation,
+    ) -> Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1> {
         let (response, receive) = oneshot::channel();
         self.sender
             .try_send(Command { request, response })
