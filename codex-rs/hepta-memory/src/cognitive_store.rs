@@ -380,7 +380,7 @@ impl CognitiveStore {
             .await
             .map_err(unavailable)?;
         MIGRATOR
-            .run(&mut *migration)
+            .run_direct(/*target*/ None, &mut *migration, /*skip*/ false)
             .await
             .map_err(classify_migrate_error)?;
         migration.commit().await.map_err(unavailable)?;
