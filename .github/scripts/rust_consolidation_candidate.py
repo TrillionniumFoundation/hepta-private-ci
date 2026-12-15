@@ -17,10 +17,13 @@ import time
 import xml.etree.ElementTree as ET
 
 TOOL_PATHS = {
+    ".github/workflows/blob-size-policy.yml",
+    "scripts/check_blob_size.py",
     ".github/workflows/rust-consolidation-candidate.yml",
     ".github/scripts/rust_consolidation_candidate.py",
     ".github/scripts/rust_consolidation_inventory.py",
     ".github/scripts/rust_consolidation_inventory_inputs.json",
+    ".github/scripts/rust_consolidation_inventory_inputs.json.gz",
 }
 PACKAGES = (
     "codex-hepta-agentd",

@@ -50,7 +50,17 @@ jobs:
             --base "$BASE_SHA" \
             --head "$HEAD_SHA" \
             --max-bytes 512000 \
-            --allowlist .github/blob-size-allowlist.txt
+            --allowlist .github/blob-size-allowlist.txt \
+            --report "$RUNNER_TEMP/blob-size-policy.json"
+
+      - name: Upload complete blob inventory
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: blob-size-policy-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/blob-size-policy.json
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Check for a clean worktree
         if: always() && !cancelled()
