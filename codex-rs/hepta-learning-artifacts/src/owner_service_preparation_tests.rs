@@ -502,7 +502,11 @@ fn original_registry_read_and_finish_refuse_pending_physical_withdrawal() {
     let head = signed(prepared.registry_durable());
     let before = files(&directory.0);
     let pending = directory.0.join("withdrawal.pending");
-    fs::write(&pending, b"unresolved original withdrawal").fixture("pending original frontier");
+    crate::test_support::write_private_artifact_fixture(
+        &pending,
+        b"unresolved original withdrawal",
+    )
+    .fixture("pending original frontier");
     assert!(matches!(
         service.read_original_registry_durable_with_clock(&context, &|| Ok(21)),
         Err(OriginalArtifactPreparationErrorV1::Owner(

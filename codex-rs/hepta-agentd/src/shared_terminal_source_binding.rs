@@ -214,6 +214,17 @@ pub fn verify_decision_replay_bindings_v1(
             LedgerEvent::Decision(_) => {
                 return Err(DecisionReplayBindingErrorV1::Binding("legacy Decision"));
             }
+            LedgerEvent::AuthenticatedInputReservationV1(_) => {
+                return Err(DecisionReplayBindingErrorV1::Binding(
+                    "input reservation is not a Decision source",
+                ));
+            }
+            LedgerEvent::AuthenticatedDecisionV3(_)
+            | LedgerEvent::AuthenticatedReservedOutcomeV3(_) => {
+                return Err(DecisionReplayBindingErrorV1::Binding(
+                    "reserved Decision requires its complete reservation source relation",
+                ));
+            }
             LedgerEvent::RetrievalAssignment(_)
             | LedgerEvent::Outcome(_)
             | LedgerEvent::Credit(_)

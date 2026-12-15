@@ -295,11 +295,15 @@ fn partial_stage_and_post_rename_lost_ack_require_the_original_writer() {
             Digest32::of_bytes(&before),
             Digest32::of_bytes(&target)
         );
-        fs::write(directory.0.join("withdrawal.pending"), pending).unwrap();
+        crate::test_support::write_private_artifact_fixture(
+            directory.0.join("withdrawal.pending"),
+            pending,
+        )
+        .unwrap();
         if after_rename {
             fs::write(directory.0.join("withdrawal.CURRENT"), &target).unwrap();
         } else {
-            fs::write(
+            crate::test_support::write_private_artifact_fixture(
                 directory.0.join("withdrawal.next"),
                 &target[..target.len() / 2],
             )
@@ -524,7 +528,7 @@ fn uncertain_original_frontier_reconciles_exact_target_before_a_longer_prefix() 
     );
 
     fs::remove_dir(directory.0.join("withdrawal.next")).unwrap();
-    fs::write(
+    crate::test_support::write_private_artifact_fixture(
         directory.0.join("withdrawal.next"),
         &target[..target.len() / 2],
     )

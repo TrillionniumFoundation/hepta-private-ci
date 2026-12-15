@@ -229,7 +229,11 @@ fn original_publication_readback_bounds_the_actual_transaction_scan() {
 fn original_publication_readback_refuses_pending_physical_withdrawal() {
     let fixture = OriginalPublicationReadbackFixture::fresh();
     let pending = fixture.directory.0.join("withdrawal.pending");
-    fs::write(&pending, b"unresolved original withdrawal").fixture("pending original frontier");
+    crate::test_support::write_private_artifact_fixture(
+        &pending,
+        b"unresolved original withdrawal",
+    )
+    .fixture("pending original frontier");
     let before = fixture.bytes();
     assert!(matches!(
         fixture.service.read_original_publication_current(

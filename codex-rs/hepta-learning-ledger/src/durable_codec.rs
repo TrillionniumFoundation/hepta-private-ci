@@ -27,6 +27,15 @@ pub(crate) const MAX_EVENT: usize = 64 * 1024;
 pub(crate) const FRAME_OVERHEAD: usize = 112;
 const DOMAIN: &[u8] = b"hepta.learning-ledger.event.v1";
 
+#[path = "input_reservation_codec.rs"]
+mod input_reservation_codec;
+
+#[path = "reserved_outcome_codec.rs"]
+mod reserved_outcome_codec;
+
+#[path = "reserved_decision_codec.rs"]
+mod reserved_decision_codec;
+
 pub(crate) fn encode_frame(record: &LedgerRecord) -> Result<Vec<u8>, DurableLedgerError> {
     let payload = crate::ledger::encode_event(&record.event);
     if payload.len() > MAX_EVENT {
@@ -286,6 +295,15 @@ pub(crate) fn decode_event(mut input: &[u8]) -> Result<LedgerEvent, DurableLedge
             context_delivery_observation_digest: reader.digest()?,
             support_digest: reader.digest()?,
         }),
+        10 => LedgerEvent::AuthenticatedInputReservationV1(
+            input_reservation_codec::decode_reservation(&mut reader)?,
+        ),
+        11 => LedgerEvent::AuthenticatedDecisionV3(
+            reserved_decision_codec::decode_reserved_decision(&mut reader)?,
+        ),
+        12 => LedgerEvent::AuthenticatedReservedOutcomeV3(
+            reserved_outcome_codec::decode_reserved_outcome(&mut reader)?,
+        ),
         _ => return Err(DurableLedgerError::Corrupt),
     };
     if !reader.0.is_empty() {
