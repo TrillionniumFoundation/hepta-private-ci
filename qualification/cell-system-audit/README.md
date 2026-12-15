@@ -1,0 +1,64 @@
+# Hepta Cell system: current source audit and research integration
+
+Audit date: 2026-12-14, America/New_York.
+
+## Fixed source and actual coverage
+
+The baseline is main commit `7f467abbd6d64bf4c939010d2f0863499f3fd09c`,
+tree `c1a92fcea5de36ea6e9cfb6a424f285c4981d42f`. The current research continuation
+is reviewed separately at `f63b4febf734fef99fd8b29e337b3e0ca1fe74a0`.
+New work in this directory is based on current main, preserving its more recent
+runtime, shared-feature, bundle-compatibility and learning-iteration changes.
+
+[INVENTORY.json](INVENTORY.json) records the complete baseline tree and every
+registered module implementation map. Reproduce it with:
+
+```sh
+python3 qualification/cell-system-audit/inventory.py \
+  --revision 7f467abbd6d64bf4c939010d2f0863499f3fd09c
+```
+
+| Checked object | Observed result |
+| --- | ---: |
+| Tracked paths | 12,578 |
+| Direct `codex-rs/hepta-*` crates | 49 |
+| Rust paths in those crates | 1,481 |
+| Registered modules and implementation maps | 40 each |
+| Cargo bindings | 51 |
+| Mapped operations / distinct source paths | 376 / 205 |
+| Missing mapped source paths, roots or Cargo manifests | 0 |
+
+The complete-tree inventory is a structural check. Focused implementation review
+covers cells, model binding, learning, evaluation, durable ownership and Agentd
+composition; this is not a claim that every line or every historical branch has
+been deeply reviewed or executed.
+
+The development documentation verifier returned `PASS_HEPTA_DEVELOPMENT_DOCS_V8`
+for this baseline. It reports 205 contracts, 58 protocols, 67 data domains and
+91 work packages. These are documentation counts, not deployed-capability scores.
+The registry/map production flags still disagree for `objective.compiler` and
+`cognitive.store`; the exact fields are preserved in the inventory, without
+rewriting either owner's capability claim.
+
+## Three classifications and two source lines
+
+The research execution responsibilities are PERC, MEM, PRED, CTRL, VERIFY, ACT
+and LEARN. Main's `CellRoleV1` has eleven finer semantic roles. HNMF's seven
+populations organize memory internally. Their counts are not interchangeable.
+
+The research continuation already contains a 410-parameter action-conditioned
+GRU experiment, Python-owner joint adoption, policy versions, actual successor
+consumption and native HIA head learning. Some of its aggregate audit prose
+predates those results. Conversely, current main has newer compatibility and
+learning coordination types absent from that research branch. Integrating the
+research mechanisms must preserve those main changes.
+
+The source audit supports continuing a shared-stem, stateful, locally adaptable
+Cell system. Neither seven role names, finite recovery tests nor the retained
+synthetic learning results establish recursive self-improvement. Existing
+same-kernel flat controls remain essential: they produced identical decisions
+to the modular controls in the retained complementarity studies.
+
+New research packages are independently scoped and must retain their exact
+source, protocol, inputs, execution and failure evidence. Their result reports
+distinguish new execution from historical evidence readback.
