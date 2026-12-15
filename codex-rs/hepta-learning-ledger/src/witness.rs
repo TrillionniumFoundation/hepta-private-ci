@@ -136,6 +136,21 @@ impl LedgerWitnessStore {
         }
     }
 
+    #[cfg(feature = "qualification-legacy-write")]
+    pub(crate) fn qualification_file_bytes(
+        &mut self,
+        maximum_bytes: u64,
+    ) -> Result<Vec<u8>, DurableLedgerError> {
+        if self.poisoned {
+            return Err(DurableLedgerError::Poisoned);
+        }
+        let bytes = self.file.qualification_bytes(maximum_bytes);
+        if matches!(&bytes, Err(DurableLedgerError::Io(_))) {
+            self.poisoned = true;
+        }
+        bytes
+    }
+
     #[cfg(test)]
     pub(crate) fn bytes_for_test(&mut self) -> std::io::Result<Vec<u8>> {
         self.file.bytes_for_test()
