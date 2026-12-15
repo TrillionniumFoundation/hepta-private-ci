@@ -149,6 +149,10 @@ jobs:
         with:
           name: hepta-native-repair-locks-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/native-repair-lock-input
+      - name: Qualify the complete maintained AWS login suite
+        if: runner.os == 'Linux' && github.event.pull_request.number == 8585
+        shell: bash
+        run: uv run --no-project --python 3.12 python scripts/qualify_aws_config_login.py --output "$RUNNER_TEMP/aws-login-qualification" --target-dir "$RUNNER_TEMP/aws-login-target"
       - name: Run original scoped native tests then fix and format
         shell: bash
         run: uv run --no-project --python 3.12 python .github/scripts/hepta_native_repair.py native --out "$RUNNER_TEMP/native-repair-${{ matrix.label }}" --prepared "$RUNNER_TEMP/native-repair-lock-input"
@@ -160,6 +164,7 @@ jobs:
           path: |
             ${{ runner.temp }}/native-repair-${{ matrix.label }}
             ${{ runner.temp }}/native-repair-disk-prepare.json
+            ${{ runner.temp }}/aws-login-qualification
           if-no-files-found: error
           retention-days: 14
 
