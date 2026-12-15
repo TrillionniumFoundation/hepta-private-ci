@@ -77,13 +77,29 @@ impl AgentdIntelligenceProductRunnerV1 {
         request: CanonicalIntelligenceRunRequestV1,
         inputs: AgentdIntelligenceOwnerInputsV1,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+        self.prepare_for_composition_with_evaluation(
+            composition,
+            request,
+            inputs,
+            AgentdEvaluationModeV1::Signed,
+        )
+        .await
+    }
+
+    pub(super) async fn prepare_for_composition_with_evaluation(
+        &self,
+        composition: &crate::RuntimeComposition,
+        request: CanonicalIntelligenceRunRequestV1,
+        inputs: AgentdIntelligenceOwnerInputsV1,
+        evaluation_mode: AgentdEvaluationModeV1,
+    ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
         let generation = composition.agentd_generation;
         let mut fence_bytes = b"hepta:agentd:objective-fence:v1\0".to_vec();
         fence_bytes.extend_from_slice(composition.agent_id.as_bytes());
         fence_bytes.extend_from_slice(&generation.to_be_bytes());
         fence_bytes.extend_from_slice(&generation.to_be_bytes());
         let fence = Digest32::of_bytes(&fence_bytes).to_string();
-        self.prepare_with_run_fence(request, inputs, generation, fence)
+        self.prepare_with_run_fence(request, inputs, generation, fence, evaluation_mode)
             .await
     }
 
@@ -100,6 +116,7 @@ impl AgentdIntelligenceProductRunnerV1 {
             inputs,
             record.snapshot.generation,
             record.snapshot.fence_digest.to_string(),
+            AgentdEvaluationModeV1::Signed,
         )
         .await
     }
@@ -110,6 +127,7 @@ impl AgentdIntelligenceProductRunnerV1 {
         mut inputs: AgentdIntelligenceOwnerInputsV1,
         generation: u64,
         fence_digest: String,
+        evaluation_mode: AgentdEvaluationModeV1,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
         let candidate_ids = request
             .legal_candidates
@@ -136,9 +154,20 @@ impl AgentdIntelligenceProductRunnerV1 {
             .ok_or(AgentdIntelligenceProductError::Clock)?;
         let authority_file = self.authority_file.clone();
         let authority_verifier = self.authority_verifier.clone();
-        let evaluation_session = match inputs.signed_evaluation.take() {
-            None => None,
-            Some(signed) => {
+        let evaluation_session = match (evaluation_mode, inputs.signed_evaluation.take()) {
+            (AgentdEvaluationModeV1::Signed, None) => None,
+            (AgentdEvaluationModeV1::Product(_), Some(_)) => {
+                return Err(AgentdIntelligenceProductError::Canonical(
+                    CanonicalIntelligenceError::PortFailure {
+                        stage: CanonicalStageV1::EvaluationAdmitted,
+                        class: CanonicalPortFailureClassV1::Rejected,
+                        evidence_digest: Digest32::of_bytes(
+                            b"hepta.agentd.product-evaluation.mixed-input.v1",
+                        ),
+                    },
+                ));
+            }
+            (mode, signed) => {
                 let trust = self
                     .evaluation_trust
                     .as_ref()
@@ -152,11 +181,27 @@ impl AgentdIntelligenceProductRunnerV1 {
                 let current_owner = oracle
                     .current(&owner_id)
                     .map_err(AgentdIntelligenceProductError::Canonical)?;
-                Some(AgentdEvaluationSessionV1 {
-                    run_id: request.run_id.clone(),
-                    current_owner,
-                    trust: std::sync::Arc::clone(trust),
-                    signed,
+                Some(match mode {
+                    AgentdEvaluationModeV1::Signed => {
+                        AgentdOwnerEvaluationSessionV1::Signed(Box::new(AgentdEvaluationSessionV1 {
+                            run_id: request.run_id.clone(),
+                            current_owner,
+                            trust: std::sync::Arc::clone(trust),
+                            signed: signed.ok_or(
+                                AgentdIntelligenceProductError::InvalidAuthorityVerifier,
+                            )?,
+                        }))
+                    }
+                    AgentdEvaluationModeV1::Product(product) => {
+                        AgentdOwnerEvaluationSessionV1::Product(Box::new(
+                            AgentdProductEvaluationSessionV1 {
+                                run_id: request.run_id.clone(),
+                                current_owner,
+                                trust: std::sync::Arc::clone(trust),
+                                product: *product,
+                            },
+                        ))
+                    }
                 })
             }
         };

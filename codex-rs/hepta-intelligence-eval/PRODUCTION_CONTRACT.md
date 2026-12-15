@@ -11,10 +11,11 @@ never selects, activates, promotes or releases a candidate. Every evaluation
 decision remains `AuthorityPosture::DENY_ALL`.
 
 `ProductEvaluationRunnerV1` is the composition that derives intervals from actual
-estimator receipts and invokes signature-verified V2/V3 admission. The current
-Agentd consumer also calls the public signed V2 function directly with a supplied
-bundle; it does not require a sealed product qualification receipt. These are
-different evidence paths, as detailed below. Asserted
+estimator receipts and invokes signature-verified V2/V3 admission. Agentd offers
+an explicit sealed-product preparation entry point in addition to its existing
+signed V2 supplied-bundle compatibility path. Callers must choose the new entry
+point to require product provenance; the old path is not silently upgraded.
+These are different evidence paths, as detailed below. Asserted
 `AuthenticatedPrincipalV1` values alone are not external authentication.
 
 ## API status
@@ -22,6 +23,7 @@ different evidence paths, as detailed below. Asserted
 | Surface | Status | Permitted use |
 |---|---|---|
 | `ProductEvaluationRunnerV1::qualify_and_persist` | **Production ingress** | Builds the exact bound bundle internally, runs signed V2/V3 verification and requires durable evidence publication |
+| `AgentdIntelligenceProductRunnerV1::prepare_product_qualified_for_composition` | **Explicit product consumer** | Requires a sealed receipt, its exact dataset snapshot and a fresh request-bound evaluator use-attestation; produces an advisory envelope through existing owner/currentness gates |
 | `evaluation_signing_payload_v2` / `longitudinal_evaluation_signing_payload_v3` | **Public signer contracts** | External signers attest exactly the runner-derived bundle/timing bytes |
 | `decide_with_signed_evidence_v2` | **Public signed-admission primitive** | Used by ProductRunner and current Agentd; verifies the supplied bundle and signatures but does not recompute its estimator inputs |
 | `decide_with_signed_longitudinal_evidence_v3` | **Crate-internal verification primitive** | Used by the product runner for signed observer/time admission |
@@ -121,7 +123,7 @@ ProductRunner path only.
 The repository's current signed consumer is
 `codex-rs/hepta-intelligence/src/evaluated_shadow.rs::run_evaluated_shadow_v1`. It now accepts only a sealed `ProductQualificationReceiptV1`, checks its trust digest against the current host verifier, binds its dataset/objective/snapshot set and requires the same evaluator to sign the candidate bytes against that terminal receipt. It no longer re-runs low-level V2 admission. This closes the repository-controlled product qualification spine without claiming runtime activation, target-host qualification or production longitudinal efficacy.
 
-### Current Agentd consumer boundary
+### Agentd compatibility and explicit product consumer boundaries
 
 `hepta-agentd/src/intelligence_evaluation.rs::AgentdEvaluationSessionV1::evaluate`
 binds the current evaluation owner and an evaluator use-attestation to the run,
@@ -129,10 +131,29 @@ objective, snapshot, context receipt, candidate set and selected candidate. It
 then calls public `decide_with_signed_evidence_v2` on `AgentdSignedEvaluationV1`'s
 supplied bundle. This authenticates an evaluator's assertion; it does not require
 `ProductQualificationReceiptV1`, join released rows to a frozen product cohort,
-or independently recompute the supplied statistical intervals. Migration of
-this consumer to a sealed qualification receipt remains an integration task.
+or independently recompute the supplied statistical intervals. This existing
+path and its `evaluation-use.v1` signing bytes remain unchanged.
 Its current signature checks must not be described as ProductRunner provenance
 or as proof of independence, simultaneous coverage, or cross-generation gains.
+
+`prepare_product_qualified_for_composition` instead accepts
+`AgentdProductEvaluationV1`. It validates the private qualification seal, binds
+the exact dataset/objective/single-snapshot set, checks the qualification against
+host-activated current learning trust, and verifies the same evaluator's fresh
+use-attestation against the current `learning.eval` owner key and authority epoch.
+The new `hepta.agentd.product-evaluation-use.v1` signer contract binds the run,
+objective, canonical snapshot, actual context receipt, candidate set, selected
+candidate and terminal qualification/publication identities. It never re-runs
+low-level admission over caller-replacement intervals. Supplying legacy signed
+evidence together with this new input is rejected, without fallback.
+
+Both entry points share the existing bounded worker, owner algorithms, stage
+budgets and final currentness fence. The new entry point produces an advisory
+prepared envelope; it does not itself admit a run, load a Cell, consume FinalUse
+or authorize an external effect. Existing ObjectiveStart/invocation providers
+continue to use their original signed path until explicitly migrated. Dataset
+row truth, independent control domains, target-host execution and forward gains
+remain separate evidence obligations.
 
 ## CI closure evidence
 
