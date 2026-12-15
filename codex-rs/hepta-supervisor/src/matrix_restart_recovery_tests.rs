@@ -218,3 +218,234 @@ fn missing_matrix_orphan_consumes_the_restored_budget_before_persisting()
     assert_eq!(control.matrix_spawn_count(&fleet.second), 1);
     Ok(())
 }
+
+#[cfg(unix)]
+#[test]
+fn empty_matrix_projection_requires_full_ack_before_skipping_repeat_requests()
+-> Result<(), SupervisorError> {
+    let fleet = TestFleet::new()?;
+    let control = FakeControl::default();
+    let now = Instant::now();
+    let (mut supervisor, _) =
+        Supervisor::recover(fleet.registry.clone(), control.driver(), config(), now)?;
+    let release = admitted_release(&fleet, &fleet.first, "empty-matrix-ack")?;
+    let mut slot = crate::runtime::AgentSlot::new(&config());
+    slot.active_release = Some(release.clone());
+    let record = supervisor.record(&fleet.first)?;
+    crate::restart_budget::claim_restart(
+        record.layout.run_root(),
+        config().restart_max_attempts,
+        config().restart_window,
+        config().restart_backoff_base,
+    )
+    .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+    let main_before = read_main_restart_budget(record.layout.run_root())?;
+    assert!(main_before.as_ref().is_some_and(|budget| budget.pending));
+
+    crate::durability::with_qualification_fault(
+        "restart_journal.directory_sync",
+        std::io::ErrorKind::Other,
+        || {
+            supervisor.start_matrix_companion(&fleet.first, &mut slot, now);
+            assert!(
+                crate::durability::check("restart_journal", "directory_sync").is_ok(),
+                "the initial publication must reach the injected directory ACK failure"
+            );
+        },
+    );
+    let empty = RestartBudgetJournal::new(
+        fleet.first.clone(),
+        release.release_id().clone(),
+        DurableRestartWindow::empty(),
+        DurableRestartWindow::empty(),
+    )?;
+    assert_eq!(read_restart_journal(record.layout.run_root())?, Some(empty));
+    let path = record
+        .layout
+        .run_root()
+        .join(crate::restart_journal::RESTART_JOURNAL_FILE);
+    let visible = std::fs::read(&path)?;
+
+    // Identical visible bytes still require BOTH existing synchronization
+    // boundaries until one complete request has returned success.
+    for operation in ["file_sync", "directory_sync"] {
+        crate::durability::with_qualification_fault(
+            format!("restart_journal.{operation}"),
+            std::io::ErrorKind::Other,
+            || {
+                supervisor.start_matrix_companion(&fleet.first, &mut slot, now);
+                assert!(
+                    crate::durability::check("restart_journal", operation).is_ok(),
+                    "a failed ACK must leave the unchanged projection retryable"
+                );
+            },
+        );
+        assert_eq!(std::fs::read(&path)?, visible);
+        assert_eq!(
+            read_main_restart_budget(record.layout.run_root())?,
+            main_before
+        );
+    }
+
+    supervisor.start_matrix_companion(&fleet.first, &mut slot, now);
+    for operation in ["file_sync", "directory_sync"] {
+        crate::durability::with_qualification_fault(
+            format!("restart_journal.{operation}"),
+            std::io::ErrorKind::Other,
+            || {
+                supervisor.start_matrix_companion(&fleet.first, &mut slot, now);
+                assert!(
+                    crate::durability::check("restart_journal", operation).is_err(),
+                    "an acknowledged unchanged empty projection must not issue another write"
+                );
+            },
+        );
+    }
+    assert_eq!(std::fs::read(&path)?, visible);
+    assert_eq!(
+        read_main_restart_budget(record.layout.run_root())?,
+        main_before
+    );
+    assert!(!slot.matrix.configured);
+    assert_eq!(control.matrix_spawn_count(&fleet.first), 0);
+    Ok(())
+}
+
+#[cfg(unix)]
+#[test]
+fn empty_matrix_projection_ack_is_scoped_to_release_and_configuration()
+-> Result<(), SupervisorError> {
+    let fleet = TestFleet::new()?;
+    let control = FakeControl::default();
+    let now = Instant::now();
+    let (mut supervisor, _) =
+        Supervisor::recover(fleet.registry.clone(), control.driver(), config(), now)?;
+    let first = admitted_release(&fleet, &fleet.first, "empty-matrix-release-a")?;
+    let second = admitted_release(&fleet, &fleet.first, "empty-matrix-release-b")?;
+    let mut slot = crate::runtime::AgentSlot::new(&config());
+    slot.active_release = Some(first);
+    supervisor.start_matrix_companion(&fleet.first, &mut slot, now);
+    slot.active_release = Some(second.clone());
+
+    crate::durability::with_qualification_fault(
+        "restart_journal.directory_sync",
+        std::io::ErrorKind::Other,
+        || {
+            supervisor.start_matrix_companion(&fleet.first, &mut slot, now);
+            assert!(
+                crate::durability::check("restart_journal", "directory_sync").is_ok(),
+                "a different release must obtain its own projection ACK"
+            );
+        },
+    );
+    let record = supervisor.record(&fleet.first)?;
+    assert_eq!(
+        read_restart_journal(record.layout.run_root())?
+            .expect("visible second release projection")
+            .release_id,
+        second.release_id().clone()
+    );
+    supervisor.start_matrix_companion(&fleet.first, &mut slot, now);
+
+    // A configured companion invalidates the empty projection ACK even when
+    // no main runtime exists yet, so this private entry cannot spawn Matrixd.
+    slot.active_release = Some(AgentRelease::with_matrixd(
+        "configured-matrix-release",
+        command()?,
+        AgentCommand::new(fake_program("matrixd"), Vec::new())?,
+    )?);
+    supervisor.start_matrix_companion(&fleet.first, &mut slot, now);
+    assert!(slot.matrix.configured);
+    slot.active_release = Some(second.clone());
+    crate::durability::with_qualification_fault(
+        "restart_journal.file_sync",
+        std::io::ErrorKind::Other,
+        || {
+            supervisor.start_matrix_companion(&fleet.first, &mut slot, now);
+            assert!(
+                crate::durability::check("restart_journal", "file_sync").is_ok(),
+                "returning from a configured companion must re-ACK empty bytes"
+            );
+        },
+    );
+    supervisor.start_matrix_companion(&fleet.first, &mut slot, now);
+
+    slot.active_release = None;
+    supervisor.start_matrix_companion(&fleet.first, &mut slot, now);
+    slot.active_release = Some(second);
+    crate::durability::with_qualification_fault(
+        "restart_journal.directory_sync",
+        std::io::ErrorKind::Other,
+        || {
+            supervisor.start_matrix_companion(&fleet.first, &mut slot, now);
+            assert!(
+                crate::durability::check("restart_journal", "directory_sync").is_ok(),
+                "an absent active release must not retain a previous projection ACK"
+            );
+        },
+    );
+    assert_eq!(control.matrix_spawn_count(&fleet.first), 0);
+    Ok(())
+}
+
+#[cfg(unix)]
+#[test]
+fn recovered_empty_matrix_projection_requires_a_new_owner_ack() -> Result<(), SupervisorError> {
+    let fleet = TestFleet::new()?;
+    let control = FakeControl::default();
+    let now = Instant::now();
+    let (mut supervisor, _) =
+        Supervisor::recover(fleet.registry.clone(), control.driver(), config(), now)?;
+    supervisor.start_release(
+        &fleet.first,
+        admitted_release(&fleet, &fleet.first, "empty-matrix-owner-recovery")?,
+        now,
+    )?;
+    control.set_healthy(&fleet.first);
+    assert_eq!(supervisor.tick(now), TickReport::default());
+    let record = supervisor.record(&fleet.first)?;
+    let path = record
+        .layout
+        .run_root()
+        .join(crate::restart_journal::RESTART_JOURNAL_FILE);
+    let before = std::fs::read(&path)?;
+    let main_before = read_main_restart_budget(record.layout.run_root())?;
+    drop(supervisor);
+
+    let (mut recovered, report) =
+        Supervisor::recover(fleet.registry.clone(), control.driver(), config(), now)?;
+    assert_eq!(report, TickReport::default());
+    for operation in ["file_sync", "directory_sync"] {
+        crate::durability::with_qualification_fault(
+            format!("restart_journal.{operation}"),
+            std::io::ErrorKind::Other,
+            || {
+                assert_eq!(recovered.tick(now), TickReport::default());
+                assert!(
+                    crate::durability::check("restart_journal", operation).is_ok(),
+                    "recovery must not infer a successful ACK from an old visible record"
+                );
+            },
+        );
+    }
+    assert_eq!(recovered.tick(now), TickReport::default());
+    crate::durability::with_qualification_fault(
+        "restart_journal.directory_sync",
+        std::io::ErrorKind::Other,
+        || {
+            assert_eq!(recovered.tick(now), TickReport::default());
+            assert!(
+                crate::durability::check("restart_journal", "directory_sync").is_err(),
+                "the recovered owner can stop redundant requests after its own complete ACK"
+            );
+        },
+    );
+    assert_eq!(std::fs::read(&path)?, before);
+    assert_eq!(
+        read_main_restart_budget(record.layout.run_root())?,
+        main_before
+    );
+    assert_eq!(control.spawn_count(&fleet.first), 1);
+    assert_eq!(control.matrix_spawn_count(&fleet.first), 0);
+    Ok(())
+}

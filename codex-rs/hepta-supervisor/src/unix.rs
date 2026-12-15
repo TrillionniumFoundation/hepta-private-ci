@@ -3,6 +3,7 @@ use std::io::BufReader;
 use std::io::Read;
 use std::io::Write;
 use std::net::Shutdown;
+use std::os::unix::ffi::OsStrExt;
 use std::path::PathBuf;
 use std::process::Child;
 use std::process::Command;
@@ -106,6 +107,19 @@ impl ProcessDriver for UnixProcessDriver {
         &mut self,
         spec: &SpawnSpec,
     ) -> Result<SpawnedProcess<Self::Process>, ProcessDriverError> {
+        // Check the raw inputs before Command converts them to C strings.
+        // Errors returned by Command::spawn remain indeterminate.
+        if spec.command.program.as_os_str().as_bytes().contains(&0)
+            || spec
+                .command
+                .args
+                .iter()
+                .any(|arg| arg.as_bytes().contains(&0))
+        {
+            return Err(ProcessDriverError::before_process_creation(
+                "child program or argument contains NUL",
+            ));
+        }
         let mut command = Command::new(&spec.command.program);
         command
             .args(&spec.command.args)

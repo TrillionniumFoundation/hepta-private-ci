@@ -25,6 +25,10 @@ mod process_deadline;
 mod process_exit_settlement;
 #[cfg(unix)]
 mod process_exit_witness;
+#[cfg(unix)]
+mod process_launch_settlement;
+#[cfg(unix)]
+mod process_launch_witness;
 #[cfg(feature = "production-authority")]
 mod production_caller;
 #[cfg(feature = "qualification")]

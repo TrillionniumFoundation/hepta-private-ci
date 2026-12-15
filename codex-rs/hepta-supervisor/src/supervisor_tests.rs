@@ -57,6 +57,10 @@ mod matrix_restart_recovery_tests;
 #[path = "process_exit_settlement_tests.rs"]
 mod process_exit_settlement_tests;
 
+#[cfg(unix)]
+#[path = "process_launch_tests.rs"]
+mod process_launch_tests;
+
 const FIRST_AGENT_ID: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
 const SECOND_AGENT_ID: &str = "019153a4-3088-7e03-a56a-9b1964f75dd3";
 
@@ -342,7 +346,9 @@ impl ProcessDriver for FakeDriver {
     ) -> Result<SpawnedProcess<Self::Process>, ProcessDriverError> {
         let mut world = self.world.lock().expect("fake world lock");
         if world.reject_spawn_programs.contains(&spec.command.program) {
-            return Err(ProcessDriverError::new("injected spawn failure"));
+            return Err(ProcessDriverError::before_process_creation(
+                "injected spawn failure",
+            ));
         }
         world.next_id += 1;
         let id = world.next_id;

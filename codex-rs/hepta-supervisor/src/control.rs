@@ -26,6 +26,11 @@ impl<D: ProcessDriver> Supervisor<D> {
     ) -> Result<(), SupervisorError> {
         #[cfg(unix)]
         crate::process_exit_settlement::require_no_pending_exit(agent_id, slot)?;
+        #[cfg(unix)]
+        crate::process_launch_witness::check_startable(
+            self.record(agent_id)?.layout.run_root(),
+            agent_id,
+        )?;
         if self.defer_agent_action_for_matrix(
             agent_id,
             slot,
@@ -76,6 +81,11 @@ impl<D: ProcessDriver> Supervisor<D> {
     ) -> Result<(), SupervisorError> {
         #[cfg(unix)]
         crate::process_exit_settlement::require_no_pending_exit(agent_id, slot)?;
+        #[cfg(unix)]
+        crate::process_launch_witness::check_startable(
+            self.record(agent_id)?.layout.run_root(),
+            agent_id,
+        )?;
         slot.restart_pending = false;
         if self.defer_agent_action_for_matrix(agent_id, slot, DeferredAgentActionKind::Stop, now)? {
             return Ok(());
@@ -104,6 +114,11 @@ impl<D: ProcessDriver> Supervisor<D> {
     ) -> Result<(), SupervisorError> {
         #[cfg(unix)]
         crate::process_exit_settlement::require_no_pending_exit(agent_id, slot)?;
+        #[cfg(unix)]
+        crate::process_launch_witness::check_startable(
+            self.record(agent_id)?.layout.run_root(),
+            agent_id,
+        )?;
         slot.restart_pending = false;
         slot.deferred_agent_action = None;
         self.kill_matrix_now(agent_id, slot)?;
@@ -129,6 +144,11 @@ impl<D: ProcessDriver> Supervisor<D> {
     ) -> Result<(), SupervisorError> {
         #[cfg(unix)]
         crate::process_exit_settlement::require_no_pending_exit(agent_id, slot)?;
+        #[cfg(unix)]
+        crate::process_launch_witness::check_startable(
+            self.record(agent_id)?.layout.run_root(),
+            agent_id,
+        )?;
         if slot.release_change.is_some() {
             return Err(SupervisorError::ReleaseChangePending(agent_id.clone()));
         }
