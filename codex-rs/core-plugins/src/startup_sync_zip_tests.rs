@@ -148,7 +148,7 @@ fn zipball_extraction_preserves_legacy_cp437_names() {
         .expect("find central-directory record");
     let flags = u16::from_le_bytes(archive[6..8].try_into().expect("local ZIP flags"));
     assert_eq!(flags & 0x800, 0, "legacy fixture must not declare UTF-8");
-    let name_offset = b"archive/plugin/caf".len();
+    let name_offset = b"archive/plugin/cafX".len() - 1;
     archive[30 + name_offset] = 0x82;
     archive[central + 46 + name_offset] = 0x82;
 
