@@ -24,6 +24,8 @@
 | [CONSTRAINED_REPORT_ZH.md](CONSTRAINED_REPORT_ZH.md) · [独立复核](CONSTRAINED_REVIEW_ZH.md) | 质量约束最优控制与保存策略 |
 | [DYNAMIC_RISK_BUDGET_ZH.md](DYNAMIC_RISK_BUDGET_ZH.md) | 动态失败预算与逐路径验证 |
 | [TRANSITION_ROBUSTNESS_ZH.md](TRANSITION_ROBUSTNESS_ZH.md) | 固定支持转移误差、稳健质量可达性与完整路径误差界 |
+| [ROBUST_POOL_ZH.md](ROBUST_POOL_ZH.md) · [独立证明](ROBUST_POOL_REVIEW_ZH.md) | 有限候选库的稳健质量修复、最优权重与代价 |
+| [MODEL_CALIBRATION_ZH.md](MODEL_CALIBRATION_ZH.md) | 转移置信集合、任意停止、独立 episode 校准与部署可用率 |
 | [GENERAL_NDU_SENSITIVITY_ZH.md](GENERAL_NDU_SENSITIVITY_ZH.md) | 条件矩、Z 求解、参数全导数与表示残差 |
 | [MONOTONE_NDU_RECURSION_ZH.md](MONOTONE_NDU_RECURSION_ZH.md) · [数值核验](MONOTONE_CE_REPORT_ZH.md) | 单调条件 CE 递归、完整导数及 528 对差分 |
 | [COVARIANCE_ADMISSION_ZH.md](COVARIANCE_ADMISSION_ZH.md) · [静态审阅](COVARIANCE_REVIEW_ZH.md) | 完整协方差的精确半正定准入；crate gate 尚未观察到结果 |
@@ -168,6 +170,33 @@ flowchart TD
 行极值通过有证明的概率质量转移求得，并与 **64 个独立小支持 LP** 对照，最大目标偏差 `1.11e-16`。固定策略及稳健质量动作表的前向见证误差最多 `4.45e-16`；原数据、全部不利半径和不可行情境保留在 `ROBUSTNESS_RESULTS.json`。本阶段没有重训或重解原约束 LP。
 
 稳健失败预算把每行动作后的平均分配改为该行不确定集内的最坏平均分配。另已证明同一完整策略、共同状态空间和逐行 TV 上界下，路径事件概率偏差最多 `epsilon=1-product(1-delta_k)`；名义成功率至少 `0.9+epsilon` 是充分条件。这个全支持理论界需要扩展状态上的策略已定义，不能自动补齐运行时漏支持处理。
+
+## 用有限策略组合修复质量约束
+
+诊断后新增了一个明确的修复方法：固定候选为原 expected、原 entropic 和该半径下的 robust-quality 控制器，episode 开始时抽选一个候选并公开 ID，之后执行整个候选。nature 在 ID 与后续状态/动作上可分别选择合法转移。在这个信息结构下，混合的最大失败率、最小期望收益和最大指数矩分别为 `sum(w*F)`、`sum(w*L)` 和 `sum(w*M)`。约束 `sum(w*F)<=0.1`，分别最大化 L 或最小化 M；固定 eta=2 的 CE 为 `-log(sum(w*M))/2`。
+
+单质量约束的 LP 存在至多两个候选支持的最优解。该最优性限定于当前完整策略及其初始随机化；中途切换候选、全部反馈策略以及变化 eta/discount 的新递归 profile 不在这个 LP 中。
+
+| TV 半径 | 可行 context /128 | 两种目标各修复的旧失效情境 | expected 平均修复代价 | CE 平均修复代价 |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 11 | 0 | 0 | 约 0 |
+| 0.001 | 11 | 8 | 0.0076810183 | 0.0055266878 |
+| 0.01 | 9 | 7 | 0.0762661712 | 0.0495918667 |
+| 0.05 | 0 | 0 | 无可行点 | 无可行点 |
+
+平均修复代价按该半径**全部可行情境**计算，比较同一半径下原对应候选与新组合的最坏效用；原候选即使违反质量要求仍明确作为成本基线。半径 0.001 下，需修复的八个情境均采用两候选组合，quality 候选权重为 1.957650%–33.546245%。对未扰动名义最优的总平均损失另为 expected 0.0089721932、CE 0.0067887790，没有把转移误差损失与修复代价混为一项。
+
+实际完成 **600 次候选评价、512 个 context×半径记录、1024 个独立小 LP**。枚举与 LP 目标差最多 `1.45e-15`，全部对偶/互补残差核验通过；初始失败预算超额残差最多 `6.94e-17`，路径预算违约为零。这是双精度数值核验。原 117 个不可行情境的旧候选标记 unavailable，未填零、删除或换用其他网络。
+
+完整 `ROBUST_POOL_RESULTS.json` 保留首轮 NumPy 整数 JSON 序列化失败及第二轮 complete；首轮未持久化的进度和时间没有补造。修复只改 JSON 标量处理，协议及模型不变。第二轮 wall 5.475 秒，本地 CPU 运行；没有重训或重求原 occupancy LP。新方法继续使用旧情境，属于诊断后的方法开发，没有新增泛化置信区间。
+
+## 从敏感度走向数据校准
+
+`MODEL_CALIBRATION_ZH.md` 推导已知有限 alphabet 下的 `P(TV(p,phat)>delta) <= (2^S-2) exp(-2*n*delta^2)`、所有条件行同时覆盖，以及用可求和置信预算处理任意停止。覆盖事件上可以数据自适应选择通过 robust 检验的控制器；状态字典、kernel、模型权重和质量标准必须保持所声明的版本。当前固定正支持接口不能直接接受经验频率零值并冒充全 alphabet 置信集合，仍需明确的支持/状态扩展。
+
+保守样本量很大：8192 行、S=16、总 alpha=0.05、半径 0.001 时，该界给出每行 11,548,485 个观测的充分条件；这不是必要下界或已采集量。另一条路线是先冻结有限候选，在独立完整 episodes 上直接同时估计 failure 上界、期望收益下界和指数矩上界，再优化保守 pool。它校准当前部署分布，不提供未来漂移的最坏极值。
+
+校准置信度、生成成功率与部署可用率须分开。只有相应的始终部署条件成立时，95% 校准覆盖与 90% 条件生成保证直接给出 85.5% 的无条件下界；若根据数据拒绝部署，应另计部署事件，不能把拒绝请求算成功。本阶段完成这些统计条件与直接算术，没有执行真实数据校准。
 
 ## 动态质量承诺与 HIA 执行
 
