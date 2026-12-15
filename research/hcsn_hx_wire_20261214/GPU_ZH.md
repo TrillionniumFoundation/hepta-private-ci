@@ -2,6 +2,10 @@
 
 下列训练任务均经 Colab 运行，设备报告为 Tesla T4，PyTorch 2.14.1+cu130。已收回 result.json 并核对 SHA-256，运行时的释放回执均为 released。一次计划阶段没有空闲账户，复查同一请求号后才得到资源。[Kaggle 检查](hia/compute_evaluation.json)中三个配置的状态均为 AUTH_INVALID，本表不计 Kaggle 结果。实机工作负载使用公开的 sklearn Digits、[UCI 双传感器序列](HAR_ZH.md)和合成序列。
 
+## 多长度与双传感器追加实验
+
+[同输入复测](CUDA.md)覆盖了批量 8 和 32、长度 64 至 4096 的八种形状与三个种子的完整拟合。该请求在执行阶段曾遇到资源占用，在相同请求号下完成并核对释放回执。对同一个模型，三种子训练的配对加速中位数为 5.88。注意力的对照范围见该文的逐形状表格。[两次同步传感器训练](HAR_ZH.md)则检验了真实的 128 步信号和时间统计读出。六份回收文件的散列见末表。
+
 ## 数值一致性和基线
 
 [首轮](colab_result.json)用 PyTorch 自动微分与独立 NumPy 反传核对参数、输入梯度和 logits。FP64 的参数梯度最大绝对差为 $1.67\times10^{-16}$，logits 最大差 $6.66\times10^{-16}$。FP32 对照的 logits 最大差 $4.75\times10^{-7}$。第 29 轮验证交叉熵最低，测试命中 303/360，训练及评估用时 8.764 秒。
@@ -47,3 +51,5 @@ Digits 种子 13 的端到端热运行从 8.095 秒缩短到 1.417 秒。两者�
 | [pack_compare.py](pack_compare.py) | 491ded8a231d81093fab152a81b536bd0a89004122795b2c699f9191b762fff3 | b9d55fcc4804d2ba2cf57976376c5357c034ee53bb0c656dd3f05429fface27b |
 | [pack_cuda.py](pack_cuda.py) | 957c45601b3f45b2e1d40fe3c6d9f00c25de38b9b85df86909f713ba17046284 | 200c114f93f12f97a0ab4a026af5ef42a876fcea32e245616f1de601bcb4f940 |
 | [pack_har.py](pack_har.py) | 9cf18d6196fdf90bc698d131c8f77048fe242c989864ec54aae22c3f83fcc55e | f16cbe2e4e35d9c10bdbcda3f6ba14f82be3ab68b4a825c9b395cc0b2a1933a2 |
+| [pack_sweep.py](pack_sweep.py) | 0bd3f86a1e624f43b9e34868290a9bb03e80ac7b58da7f940a29ce79b50af7ab | d534af1037d3114049f05f707de9a88be08eff393cf4be24f7e23c0f99c9ccbd |
+| [pack_moments.py](pack_moments.py) | e05665125f249a9c3dc5af135c18b6ae4dde840df424d3619b97645241e4b556 | 72de0e07dcfe4646b45ee35fc2f8935adb2449e60da9f98dd141fa63c63bbefa |
