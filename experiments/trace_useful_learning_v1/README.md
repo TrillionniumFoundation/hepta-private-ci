@@ -35,6 +35,13 @@ HIA 候选分别固定在 `84bd4e794cc0a95d8a3caed2eaee9ad65b16d360` 和
   新挑战后披露、跨尝试预算、重复曝光、NoUpdate 与 abort；16 项测试通过。
 - 执行真实 Rust→HIA 桥接：原 QRR1 内核的 14 项控制符合预期，包括 8 个实际拟合
   坐标的 Q72 整数一致性和错误残差声明拒绝。该实验覆盖 3 features+bias。
+- 随后实现独立 HRV1 HIA 内核，将 action-head 残差扩展到 1–64 features+bias、
+  1–16 actions。82 个案例中 21,735 个接受坐标均与任意精度参考一致，包含保存的
+  12-feature Rust 模型全部 39 个坐标；14 个不符合契约的控制正确拒绝。
+- 完成 20 seeds × 3 场景的有限树状 cell 分裂/剪枝：实际产生有效结构，也暴露了
+  搜索成本、强静态先验优势和严重遗忘。[结构实验](circuit_growth/evidence/RESULTS.md)。
+- 对遗忘做独立受控修正：新增可观察任务上下文并冻结旧分支，20/20 seed 的旧输出
+  字节保持不变；另一个新 cell 学会新任务。[保留实验](retention_probe/evidence/RESULTS.md)。
 
 Chain 对应材料位于
 [qualification/trajectory-useful-learning](https://github.com/TrillionniumFoundation/Trillionnium-Chain/tree/feature/chain-trace-useful-learning-20261214/qualification/trajectory-useful-learning)。
@@ -123,6 +130,13 @@ latent basis 或神经网络结构之间不能直接套用这个求和公式。
 `O(np²)`，求解 `O(p³+ap²)`；它不是原生 RLS。另有 Python 在线 RLS 实验与
 Sherman–Morrison 推导，单次更新 `O(p²+ap)`，且需计入 encoder forward、
 矩阵内存、定期数值校验和通信。维度很高时，闭式更新也可能比梯度步骤昂贵。
+
+“类神经算子”结构可以进一步解释这条路线。如果算子写成
+`T_theta(f)(x)=sum_pq theta_pq a_p(f) b_q(x)`，且输入函数特征 `a_p`、输出基
+`b_q` 固定，配合二次目标时可把系数拟合转化成上述线性问题。学习这些基函数，
+或同时优化带非线性的多层算子组合，则不再自动满足同一个凸二次目标。受保护
+表示的零空间编辑也有容量限制：保护集合满行秩时，精确保持它的非零线性编辑
+不存在。此时需要新增表示/模块或重新分配容量。[精确条件与证明](THEORY.md)。
 
 ### 数值结果可以怎样复核
 
@@ -276,7 +290,51 @@ bytes 与保留 byte-seconds。不能把这些数值直接加到准确率，也�
 
 native 约 0.020–0.021 s 是冷进程与 JSON 输入的端到端时间，不与 NumPy 单次
 kernel 时间直接比较。路由面板是 NumPy 实验；0/1/10/50 ms RTT 是公开声明的
-情景参数，没有测到真实 WAN 吞吐。专家图是预设的，这一轮没有完成结构学习。
+情景参数，没有测到真实 WAN 吞吐。该轮专家图是预设的；以下单独的后续实验
+才实现了有限候选类中的结构变化，两者没有混为同一次实验。
+
+### 后续：有限结构学习、遗忘及有条件的修正
+
+新实验固定最多四个 affine 叶子、八轮更新与训练生成的有限轴向阈值候选。
+每轮提案在新的 2,048 个合成用户组出现前冻结，以用户组配对差的经验 Bernstein
+下界决定结构是否改变，复杂度价固定为每个额外叶子 0.025。这个价是设计 proxy，
+实际 CPU、wall time、拟合次数、节点、边和调用量另行计量。
+
+| 场景 | 观测 | 含义 |
+|---|---|---|
+| 固定分段任务 | 20/20 生长到四叶；clipped risk 0.080201，对照 pooled 0.455787、强静态分区 0.0083569 | 受控结构学习有效，仍落后于正确分区先验 |
+| 分段转线性 | 20/20 最终回收到一叶；新任务 risk 0.00657736 | 新分布上的资源回收成立 |
+| 同一漂移场景的旧任务 | raw MSE 从 round4 的 0.183703 升至 2.259266，clipped risk 升至 1 | 回收与滚动 refit 没有保持旧能力；禁剪枝也严重遗忘 |
+| 线性/噪声控制 | 480 个 learner rounds 全部 NoUpdate | 此有限控制内未出现无收益生长 |
+
+正式结果包含 1,440 个 learner rounds、743 个实际 gate、282 次接受和 1,158 次
+NoUpdate。这里的 NoUpdate 只表示结构提案未被接受；每轮权重 rolling refit 本身
+未过 gate。因此统计保证只涉及 candidate 相对本轮 refit-parent 的复杂度目标，
+不能当作相对上一轮模型、强静态对照或旧任务的所有更新保证。每个 study 使用
+`alpha=0.05/(8*3)`，没有把它外推为全部 60 studies 的联合 95% 保证。
+
+搜索并非免费：跨三场景描述性均值中，adaptive 每 study 训练约 0.10724 s、
+291 次 ridge fit，强静态分区约 0.00876 s、32 次 fit；拒绝候选的成本计入。
+全部 60 个 study、开发阶段记录和压缩用户级结果均保留。
+
+![Finite cell growth and measured forgetting](circuit_growth/evidence/growth_and_retention.png)
+
+进一步修正直接保留真实 round4 旧树，给输入增加可见的 old/new task-context，
+以固定选择器调用旧树或新训练的一叶。新叶只用原训练角色第 7/8 轮的 384 行；
+独立终测使用新角色 101/102，既不拟合也不选参。
+
+- 20/20 旧分支摘要及旧输出字节完全相同，最大变化为 0。
+- 新任务 clipped/raw MSE 约 0.00649246；旧任务 raw MSE 约 0.182061，等于同一
+  新测试集上原旧树的值。保留的是原函数，包括其已有误差。
+- Head scalars 56→70、叶子 4→5、节点 7→9；需要额外容量和正确上下文。
+- 错换 context 时，旧/新任务 raw MSE 分别约 2.25889/2.07454；未知 context 拒绝。
+
+这一构造明确满足 `F(x,old)=F_old(E(x))`。若共享 encoder、路由或循环状态改变，
+不再能直接使用此恒等式。原构造中 old/new 具有同一输入分布、每个输出的目标
+相差幅度 1.5；在等概率且 context 不可见时，最优未截断 population MSE 为
+`1.5²/4+0.08²=0.5689`。修正通过提供缺失信息和保存旧函数解决这个特定冲突，
+没有实现自动任务识别。由此可以明确下一步目标：学习可靠的任务表示与路由，
+同时把完整候选相对实际已安装模型的旧任务保持纳入采用门槛。
 
 ## 8. HIA 的实际价值与边界
 
@@ -286,8 +344,11 @@ HIA 可用于表达可复核的形状、单位、范围、内存与任务资源�
 Python 任意精度结果逐位比较。
 
 原 QRR1 的范围只有四个坐标，不能截取 65 维 Gram 的部分块便宣称完成全维验证。
-扩维必须覆盖所有坐标、跨块非对角项、输入矩阵范围和累加溢出；源 namespace 与
-布局也要独立固定。语言能降低特定实现和复核成本，但不能增加轨迹中缺失的信息、
+本次后续 HRV1 已以独立 namespace 和布局覆盖完整 action×coordinate 残差。
+它验证完整矩阵、所有跨块非对角项、数值范围和累加；内存接口明确要求 input、
+output、scratch 存活、容量充足且两两不重叠。它没有验证矩阵来源或 PSD，训练
+目标误差界仍依赖合法 Gram 等条件。[全头验证记录](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/feature/chain-trace-useful-learning-20261214/qualification/trajectory-useful-learning/HIA_FULL_HEAD.md)。
+语言能降低特定实现和复核成本，但不能增加轨迹中缺失的信息、
 凭空保证泛化、自动选择图或使其他模型的权重空间变成兼容。
 
 ## 9. 尚未闭合的系统级条件与验收方式
@@ -330,6 +391,10 @@ Rust 工具链、构建设置、实际日志和 source hashes 在
   [结果](evidence/RESULTS.md)：20-seed 固定表示和路由实验。
 - [distributed/RESULTS.md](distributed/RESULTS.md)：两台真实机器的输入、精简 receipts
   和独立复算，复算命令默认不联系远端。
+- [circuit_growth](circuit_growth/README.md)：有限 cell 生长/剪枝、用户级统计证明、
+  完整 20×3 场景结果、成本与遗忘。
+- [retention_probe](retention_probe/README.md)：显式上下文、冻结旧分支的条件性保持
+  证明与 20-seed 修正实验，保留错误标签控制。
 - [REFERENCES.md](REFERENCES.md)：15 项一手来源、正式出版/作者稿的核查边界。
 - Chain 对应目录：有用更新参考 gate、16 项语义测试、主线/HIA 审计、真实 HIA 桥接。
 
