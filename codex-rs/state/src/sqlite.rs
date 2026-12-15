@@ -28,6 +28,13 @@ use std::str::FromStr;
 use std::time::Duration;
 use std::time::Instant;
 
+#[path = "sqlite_owner_pool.rs"]
+mod owner_pool;
+
+#[cfg(test)]
+#[path = "sqlite_pool_tests.rs"]
+mod pool_tests;
+
 fn durable_evidence_url_options(database_url: &str) -> Result<SqliteConnectOptions, Error> {
     Ok(SqliteConnectOptions::from_str(database_url)?
         .foreign_keys(true)
