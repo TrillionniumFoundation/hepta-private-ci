@@ -50,6 +50,8 @@ mod plasticity_runtime;
 mod production_writer_host;
 mod prompt_runtime;
 mod qualification_writer;
+#[cfg(unix)]
+mod read_action;
 mod runtime;
 mod runtime_tasks;
 mod shared_terminal_cell;
@@ -70,6 +72,22 @@ pub use hcsn_pen_model::HcsnPenModelErrorV1;
 pub use hcsn_pen_model::HcsnPenModelPredictionV1;
 pub use hcsn_pen_model::HcsnPenPhaseProfileV1;
 pub use hcsn_pen_model::PublishedHcsnPenPhaseModelV1;
+#[cfg(unix)]
+pub use read_action::ReadActionErrorV1;
+#[cfg(unix)]
+pub use read_action::ReadActionExecutionV1;
+#[cfg(unix)]
+pub use read_action::ReadActionKindV1;
+#[cfg(unix)]
+pub use read_action::ReadActionPhysicalStatusV1;
+#[cfg(unix)]
+pub use read_action::ReadActionProfileV1;
+#[cfg(unix)]
+pub use read_action::ReadActionProposalV1;
+#[cfg(unix)]
+pub use read_action::ReadActionReceiptV1;
+#[cfg(unix)]
+pub use read_action::ReadActionSourceStateV1;
 pub use shared_terminal_cell::AgentdSharedReplayHostV1;
 pub use shared_terminal_cell::PublishedSharedTerminalCandidateV1;
 pub use shared_terminal_cell::PublishedSharedTerminalModelV1;
