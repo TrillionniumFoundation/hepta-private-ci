@@ -1,0 +1,99 @@
+{
+  "schema": "hepta.resource-covariance.gate-attempts.v1",
+  "status": "LAUNCHED_RESULTS_NOT_YET_OBSERVED",
+  "operation": {
+    "host": "desktop",
+    "job_id": "1a2783fbe0c-10ced-1c97b",
+    "idempotency_key": "ndu-portfolio-3179-resource-covariance-gates-v1",
+    "request_digest": "70a28be505cb471de2fd5411b5a4e4728de63112dbd59fbe70bf1b4282103be1",
+    "launch_state": "launched",
+    "launch_ok": true,
+    "timeout_seconds": 1200
+  },
+  "input_bundle": {
+    "sha256": "3ba7c1c5f496a597580ae55911166eb0b51e409ebba3ad96aee2bb557c8ab5d2",
+    "bytes": 55025,
+    "files": [
+      {
+        "path": "codex-rs/hepta-prompt-optimizer/src/lib.rs",
+        "sha256": "dc2dab92a5bd535adc716100472408f712805490d03901976cfc74b75c4ca496"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-optimizer/src/resource_portfolio.rs",
+        "sha256": "79b44e81c6219d868283febe81e1c85895d25167d52f975e5c14cc9eab3d0354"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-optimizer/src/resource_covariance.rs",
+        "sha256": "d7d1a99a79c48f0a52bb6a367c9acbcf08da3f9c088a38f9649aa4bb3dd28ae6"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-optimizer/src/resource_covariance_tests.rs",
+        "sha256": "e7400974f43b79d0f1e879bcd717d3da1e7391cbd7ed14eb4d97e55cb740d1b2"
+      }
+    ]
+  },
+  "planned_gates": [
+    [
+      "just",
+      "fmt"
+    ],
+    [
+      "just",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "codex-hepta-prompt-optimizer"
+    ],
+    [
+      "just",
+      "fix",
+      "--locked",
+      "--offline",
+      "-p",
+      "codex-hepta-prompt-optimizer"
+    ]
+  ],
+  "observations": [
+    {
+      "kind": "process_start",
+      "observed": "launched",
+      "reused": false
+    },
+    {
+      "kind": "process_read",
+      "observed": "MCP request timed out",
+      "authoritative_exit_observed": false
+    },
+    {
+      "kind": "read_multiple_files",
+      "observed": "MCP request timed out",
+      "complete_results_received": false
+    },
+    {
+      "kind": "read_multiple_files_summary_only",
+      "observed": "MCP request timed out",
+      "complete_results_received": false
+    },
+    {
+      "kind": "view_task_result_via_returned_configured_ssh_alias",
+      "observed": "MCP request timed out",
+      "complete_results_received": false
+    },
+    {
+      "kind": "local_toolchain_recheck",
+      "rustc": false,
+      "cargo": false,
+      "rustfmt": false,
+      "just": false,
+      "workspace_free_bytes": 143011840,
+      "tmp_free_bytes": 255217664,
+      "consequence": "No local toolchain available; no large download attempted on nearly full disks."
+    }
+  ],
+  "notes": [
+    "Each gate result must be recovered from the original durable job or its task-owned files before claiming it passed.",
+    "The MCP read timeouts do not establish whether the command is running, succeeded, or failed.",
+    "No replacement execution was submitted under another idempotency key."
+  ]
+}
