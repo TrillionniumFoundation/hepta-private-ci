@@ -96,6 +96,21 @@ jobs:
         uses: ./.github/actions/setup-bazel-ci
         with:
           target: ${{ matrix.target }}
+      - name: Select the MSVC linker for native Rust
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          # Git Bash puts its unrelated link.exe ahead of MSVC in PATH.
+          # Bind Cargo to the x64 linker from the SDK environment prepared above.
+          if ([string]::IsNullOrWhiteSpace($env:VCToolsInstallDir)) {
+            throw "VCToolsInstallDir was not provided by the MSVC setup"
+          }
+          $linker = Join-Path $env:VCToolsInstallDir 'bin\Hostx64\x64\link.exe'
+          if (-not (Test-Path -LiteralPath $linker -PathType Leaf)) {
+            throw "MSVC x64 linker not found at $linker"
+          }
+          "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER=$linker" |
+            Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
       - name: Install native Linux prerequisites
         if: runner.os == 'Linux'
         shell: bash
