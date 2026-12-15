@@ -1,0 +1,145 @@
+{
+  "consecutive_same_hour_503": 1,
+  "continue_only_on": "503 after authoritative terminal confirmation and cache ingestion; any other source failure requires review",
+  "decoded_quotes": false,
+  "first_fit_day_reconstruction": {
+    "date": "2026-10-05",
+    "fitting_performed": false,
+    "five_clock_input_and_payment_hashes_match": true,
+    "npz_published": false,
+    "npz_sha256": "a5dd136d6089a41a917ca1e5ee6d90668ced35685ccb8451e313ebcb1e57cb22",
+    "raw_hours_verified": 11,
+    "receipt": "first_fit_day_reconstruction.json",
+    "receipt_sha256": "16dc9194e38f9c5cb8e7bc23f0d1820af74d14eef1baaf0c964240b909450d2d",
+    "stage0_complete": false,
+    "stage1_or_2_read": false
+  },
+  "last_503_path": "2026/09/06/13h_ticks.bi5",
+  "latest_authoritative_status": {
+    "at_unix_ms": 1797313134317,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 2,
+    "job_id": "1a278328d4f-10ced-1c91f",
+    "launch_nonce": "b9a8f31a497d76221a445dfb47fc4d6d",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 1715,
+        "stored": 1715
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "latest_authoritative_status_record": "v5_terminal.json",
+  "latest_job_id": "1a278328d4f-10ced-1c91f",
+  "latest_stdout_bundle_result": {
+    "bundle_bytes": 470853,
+    "bundle_path": "/home/alex/wsp-r21-october-recovery-ef7f2d66edc9/stage0_verified_32ace5b7aabd7a38.tar.gz",
+    "bundle_sha256": "19a42f11fd52b59a51300b716941961a0d12fab0e4b7fb9d8bce80fcd499bae5",
+    "complete": false,
+    "failure": {
+      "message": "HTTP Error 503: Service Unavailable",
+      "observed": "2026-12-15T05:38:54.250996+00:00",
+      "path": "2026/09/06/13h_ticks.bi5",
+      "redirects": [
+        {
+          "followed": true,
+          "from": "https://www.dukascopy.com/datafeed/EURUSD/2026/09/06/13h_ticks.bi5",
+          "https_upgrade": true,
+          "location": "http://datafeed.dukascopy.com/datafeed/EURUSD/2026/09/06/13h_ticks.bi5",
+          "provided_url": "http://datafeed.dukascopy.com/datafeed/EURUSD/2026/09/06/13h_ticks.bi5",
+          "status": 301,
+          "to": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/09/06/13h_ticks.bi5"
+        }
+      ],
+      "retry_after": null,
+      "status": 503,
+      "type": "HTTPError"
+    },
+    "receipt_path": "/home/alex/wsp-r21-october-recovery-ef7f2d66edc9/recovery_32ace5b7aabd7a38.json",
+    "receipt_sha256": "32ace5b7aabd7a38c7f8ad4a9583c835bf20004fc116c87f445e33c9950c6333",
+    "verified_hours": 19
+  },
+  "latest_tag": "v5",
+  "local_complete_member_recovery": {
+    "local_ready_count": 13,
+    "new_files": 6,
+    "receipt": "partial_members_v5.json",
+    "receipt_sha256": "aed439feed6cce9f465a6b16aea60f8fc622bad85a7eb7318bf7524f142867fa",
+    "whole_archive_sha256_verified": false,
+    "whole_container_complete": false
+  },
+  "manifest_sha256": "1c7a226f9767255bb128ebae5b8cb0faef2866eec4bd2b1b08abd116f32bc1ae",
+  "maximum_consecutive_same_hour_503": 3,
+  "minimum_503_cooldown_seconds": 120,
+  "new_identities_remaining": 8,
+  "newly_remote_verified_paths": [
+    "2026/09/05/12h_ticks.bi5",
+    "2026/09/05/13h_ticks.bi5",
+    "2026/09/05/14h_ticks.bi5",
+    "2026/09/05/15h_ticks.bi5",
+    "2026/09/06/05h_ticks.bi5",
+    "2026/09/06/06h_ticks.bi5",
+    "2026/09/06/07h_ticks.bi5",
+    "2026/09/06/08h_ticks.bi5",
+    "2026/09/06/09h_ticks.bi5",
+    "2026/09/06/10h_ticks.bi5",
+    "2026/09/06/11h_ticks.bi5",
+    "2026/09/06/12h_ticks.bi5"
+  ],
+  "next_idempotency_key": "wsp-r21-stage0-recover-ef7f2d66edc9-v6-after-v5-503-cooldown",
+  "origin_fallback": false,
+  "phase": "v5 terminal exit2 confirmed; last binary read timed out without new chunks; thirteen exact complete members local-ready; no v6",
+  "predecessor": {
+    "cooldown_checked_utc": "2026-12-15 05:34:45 UTC",
+    "exit_code": 2,
+    "failure_utc": "2026-12-15T05:28:25.359463+00:00",
+    "job_id": "1a2782b0995-10ced-1c8cb",
+    "minimum_observed_cooldown_seconds": 379,
+    "state": "failed",
+    "terminal_publication_confirmed": true
+  },
+  "primary_collector_resume_2": {
+    "cache_write_pause_released": true,
+    "collector_sha256": "075498d194ccb1c6f4a9663e8e52bf85e8be1c7313ac6f3bbc73553b9cac43a5",
+    "exit_code": 1,
+    "local_ready_count_after": 13,
+    "npz_published": false,
+    "receipt": "primary_resume_2_failure.json",
+    "receipt_sha256": "5955ff682a7f4a8c0b22a07fc45c6beb68533e77f12eca38f9f31d53be0f97de",
+    "remaining_hours_not_dispatched": 71,
+    "session_id": 62756
+  },
+  "schema": "hepta.wsp.r21.stage0.resume-state.v1",
+  "selection_or_final_accessed": false,
+  "source_fetch_paused_until": "last immutable archive chunks obtained and whole archive hash or original immutable footprint checked; preserve bounded attempts/cooldown rules",
+  "source_sha256": "18d0bf5e84716aa80e08a5deae24d468411b6eafc6d9afb7eefb60d778fb84bb",
+  "stage": 0,
+  "stop_immediately_on": [
+    401,
+    403,
+    429
+  ]
+}
