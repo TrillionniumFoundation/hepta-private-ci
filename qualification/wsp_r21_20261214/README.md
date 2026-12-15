@@ -50,6 +50,23 @@ on a separate research branch; it does not activate an edited trading model.
    single private native byte application/readback/reverse and its SHA binding
    to the separate model experiment. The preview and binding do not recompute
    the model forward or full effective-parent norms.
+10. [decoder_diagnostic](checkpoint/decoder_diagnostic/README_ZH.md) fits only on
+    the previously published B confusion matrix and evaluates fixed label
+    permutations and winner lookups. On the opened C/F, even the retrospective
+    best winner-only map cannot beat constant majority-class accuracy. This is
+    not a full-probability, hidden-state, NDU or fresh-holdout result.
+11. [profile_reachability](checkpoint/profile_reachability/SCOPE_AND_RESULTS_ZH.md)
+    records two executed joint-layer analytic diagnostics on four old training
+    snapshots without labels. A shared-input perturbation bound has positive
+    numerical slack on all four states with ACT fixed or relaxed. The result
+    concerns a specified real surrogate: binary64 arithmetic is not outward
+    rounded, and unconstrained LoRA factor gauges in the actual unmerged FP32
+    graph are not covered.
+12. The [independent replication review](literature/INDEPENDENT_REPLICATION_REVIEW.md)
+    distinguishes replaying a known edit from a new agent discovering one, with
+    an independently recounted public OpenWSP record. The [structured WSP review](literature/STRUCTURED_WSP_REVIEW.md)
+    examines explicit semantic parameter construction and interpretable
+    features, including supervised fitting, negative results and limitations.
 
 The finite-controller Runtime continuation is commit
 `1709dee22860b6f79de7fd03931922ccaeab6bca`, under `examples/wsp20/ternary`.
@@ -224,6 +241,15 @@ one new normal Colab request completed shard 7. All 64 checkpoints are now
 C-frozen as described above. The earlier 48/64 and control-outage records remain
 historical evidence, not the current state. No final-comparison result is claimed
 by this README while the formal F report is pending.
+
+The exact final reader request is prepared but has not been submitted. Its
+preflight identity remains unknown after control-channel timeouts. October v6
+has not started: the create-only 06/13 backfill and its file-info reconciliation
+also timed out, so the write's outcome remains unknown. Later MCP internal errors
+do not establish remote-host, SSH or workload failure. Resume by reconciling
+these original identities after the control channel returns, as recorded in
+[CONTROL_CHANNEL_FOLLOWUP.json](CONTROL_CHANNEL_FOLLOWUP.json) and
+[CONTINUATION_STATE.json](CONTINUATION_STATE.json).
 
 ## Run
 

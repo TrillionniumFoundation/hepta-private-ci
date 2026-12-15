@@ -10,6 +10,8 @@
 
 预测损失下降、动作改变、全日 NDU 改善和未来收益是不同层次的结论。已有研究在第一层有小幅改善，在后面几层仍失败或缺乏完整数据。定位应沿实际状态、事件语义和控制路径展开。[R20 PRICE 审计](../wsp_r20_20261214/chronology/PRICE_TRANSFER.md)、[R20 Neuron](../wsp_r20_20261214/neuron/README.md)
 
+本轮实际预算内的直接解与充分迭代APG逐字节相同，935行raw PRICE最高类别全部未变。固定表示、固定B3与其他层的附加精确预算族中，条件FP32分析排除了804个既有错误中的802个；这支持结束该固定族的重复拟合。另有四条无标签旧快照上的联合层实数替代模型诊断，以及基于已公开混淆矩阵的类别重排消融；两者都没有证明实际全模型不可修复或端到端收益已经提高。[预算实验](checkpoint/parent_budget/RESULTS_ZH.md)、[联合层范围](checkpoint/profile_reachability/SCOPE_AND_RESULTS_ZH.md)、[解码器消融](checkpoint/decoder_diagnostic/README_ZH.md)
+
 ## 2. 实际模型与训练状态
 
 本轮再次核对 GitHub 主线：CI `7f467abbd6d64bf4c939010d2f0863499f3fd09c`，Runtime `70ff5927b1605cef632ea5c15c2bd6847a2d4886`，Trader `ffec655e69c610e0c4af41c00e3565e84edeb940`。实验沿用冻结 CI R20 `400501833932358d7e0cc523370f11fe6945bd86` 与 Runtime R20 `6fa5bc7f8052848bf4fecc19539f465134bc6811`。
@@ -44,12 +46,17 @@
 | [FWSP v4](https://arxiv.org/html/2611.34612v4) | 分离规划与确定性解析参数编译 | 公开practice adapter不等于未知checkpoint通用求解；500题私有holdout当时未发布 |
 | [Representing Unseen Tokens](https://arxiv.org/abs/2612.17823) | 未训练嵌入行置零、频次收缩提供表示缺陷假说 | +0.93和+1.16 F1属于不同实验；预训练/子词模型无同样收益，部分控制不完全独立；不能直接抹掉稀有风险状态 |
 | [ALTER](https://arxiv.org/abs/2612.16706) | 先学新任务，再编辑保护旧任务 | 前段含LoRA梯度学习，不是全过程免训练 |
+| [Sim-to-Real Policy Repair](https://arxiv.org/html/2612.17806v1) | 用训练/部署轨迹定位观测与反馈链路的局部失配，直接改策略参数 | 论文使用100条训练期与20条部署期轨迹；16种情形的最好WSP结果优于20-episode PPO，不代表每个编辑器都成功。错误诊断也能降低表现 |
 | [Bench the Weights](https://arxiv.org/abs/2611.37936) | 多项局部修复组合后可能才见效 | 单步未改善不一定推翻定位，完整事务仍需独立验收 |
 | [Theta](https://weightspacelabs.ai/theta/) | 学习权重的潜空间表示，再重建、检索或优化模型 | 编码器经过大规模训练，潜空间refinement仍用梯度；官方六网络平均原始77.7%、重建55.0%、十步后65.3%，不能当成无损、免训练修复 |
 
 WeightCode官方提交仍为`297c24db4b63c09a78d3552ac5f90865eaf95c9a`，与R19/R20一致。本轮已恢复全部8片、64个梯度检查点并冻结完整C选择，正式新F比较在本报告中仍为pending。另原样回放了已发表的固定编辑程序，精确重现257个参数的修改；没有新增LLM发现或优化器训练。公开语法forward与旧F输入的交集、发现成本和有限候选范围均需计入解释，详见第13节。[文献增量](literature/README.md)、[C冻结](scan_audit/C_FREEZE.md)、[公共回放审查](scan_audit/PUBLIC_REPLAY_REVIEW.md)
 
 [REA](https://github.com/morluto/rea)面向软件行为和原生程序分析，不是神经权重优化算法。可借鉴其检查、证据、假说、变更、核验的组织方式；Hepta解析算子、状态契约、求解器和NDU评价仍需自己实现。
+
+补充核查的两份外部实验进一步区分了“重放已知编辑”和“Agent重新发现编辑”。OpenWSP固定版本中，已发布p50c的本地校准为253/500=50.6%，新Agent经历50次forward预算后的MATH结果为258/2000=12.9%；两者每题采样次数分别为1和4。本轮只对公开记录重新计数，不是重新执行该Agent。另一份case study报告已发布p50c为51.3%、固定其他采样条件的thinking-off为48.7%、使用4B教师数据的LoRA为45.0%；教师数据、参数族和发现预算并不相同，不能作为公平预算下WSP普遍胜过训练的证据。外部方法、统计与费用的边界见[一手复现审查](literature/INDEPENDENT_REPLICATION_REVIEW.md)。
+
+另外两项结构化WSP工作更适合为Hepta提供设计线索。[Interpretable WSP](https://arxiv.org/html/2611.18114v1)让Agent提出可解释特征与算法，但脑数据读出仍经过监督ridge、SVD和交叉验证；删除特征后重新拟合的消融有助于区分独有信息与相关特征分摊的贡献。[No Transformer, No Training](https://arxiv.org/html/2611.22055v1)把概念字典、IDF、关联矩阵和稀疏连接显式写成参数，说明语义键可以直接对应权重构造；同文对强预训练模型的干预并未复现这一优势，UltraBERT的相关实验从63.7降至约33.1/33.2。两文支持的Hepta设计推断是：把解析算子的参数、单位、事件条件、保护性质与确定的tensor切片绑定，再选择解析求解或受约束拟合。它们没有证明GPT能通用地阅读任意稠密权重并改出缺失能力。[结构化工作审查](literature/STRUCTURED_WSP_REVIEW.md)
 
 ## 4. 六个目标部件的定位顺序
 
@@ -80,7 +87,7 @@ First-Passage先后、Reset次数、剩余时权、Belief和路径缺失可以�
 
 满足`ΔW·Kp=0`和`ΔW·Kt=R`，并在没有额外秩或范数约束时给出符合保护条件的最小Frobenius范数解。理由是保护条件等价于ΔW=ΔW·P，剩余方程为ΔW·A=R，其最小范数解由伪逆给出。若一致性条件失败，不能宣称目标已精确达到；应报告残差并求解预先指定的带权最小二乘或改变可编辑子空间。
 
-这个结果保护的是已指定的激活子空间。它不保护未采样状态，也不自动保证端到端NDU、数值舍入或LoRA秩预算。当前scorer.3为单输出rank-1，可表达任意单行增量；scorer.1的4×768切片只有rank-2，必须检查`rank(B_source·A_source+ΔW)≤2`，只查增量秩仍不够。实际编译器必须检查秩、切片、dtype、更新scale、残差、旧能力和运行时前向。
+这个结果保护的是已指定的激活子空间。它不保护未采样状态，也不自动保证端到端NDU、数值舍入或LoRA秩预算。在未舍入的实数因子化、允许相应因子调整时，scorer.3的单输出rank-1可表达任意单行增量；只改A3时还要求固定B3非零。scorer.1的目标实数更新须满足`rank(B_source·A_source+ΔW)≤2`，只查增量秩仍不够；若固定B、只改A，还须满足`B·B†·ΔW=ΔW`的列空间约束。这个实数秩条件不等价于要求逐元素F32舍入后的有效矩阵仍为rank-2，也不自动保证实际FP32可实现性。实际编译器必须检查秩、切片、dtype、更新scale、残差、旧能力和运行时前向。
 
 ### 5.3 Continuation Q 的价值分布问题
 
@@ -231,6 +238,27 @@ m=1的direct/APG文件具有相同SHA b108884bf1d49f80108be2beb8125babba8a382217
 
 FP32结论还条件于RN-even、渐进下溢、有限值且无中间溢出，以及锁定CPU八lane的PRICE算术；渐进下溢和subnormal输入探测通过，RN-even仍作为假设，不能外推GPU/FMA/TF32。证明固定source隐藏表示、B3和其他层，只涉及raw PRICE argmax，不证明softmax各数值不变、ACT/ESCALATE不变、NDU不变或整个网络不可修复。它给出的研究决策是停止在这一固定预算族中反复拟合同一目标，并将新的结构或其他层修改另立协议。
 
+### 11.3 类别编号重排能否解释低命中率
+
+基于已发表的R18混淆矩阵新增了不执行模型的探索性诊断。只用B标签选择的最佳七类双射在C/F得到74/208、189/426；允许多对一的winner查表为77/208、205/426；固定B多数类为88/208、228/426。编号重排虽明显高于原始低命中率，仍不能胜过固定先验，也没有证明一个类别语义映射bug。
+
+更强的有限数据结论是：对源winner的任意固定确定性后处理，经验最优命中数恰为混淆矩阵逐列最大值之和。在C和F，该上界就是88和228，等于固定多数类。这个回顾性上界使用对应集合的已公开标签，只约束winner信息的经验0–1准确率；不评价完整概率、隐藏表示、NLL、ACT、Call/Put或NDU，也不证明统计独立。所有映射都没有写入checkpoint；原冻结实验不变。[源码、结果与推导](checkpoint/decoder_diagnostic/README_ZH.md)
+
+### 11.4 第一层、输出层和ACT预算联合考虑后的可达性
+
+进一步使用四条已经用于训练的缓存状态，每条七个类别，实际执行了两轮小型解析诊断。第一轮固定source ACT并扣除其现有预算消耗；第二轮允许ACT回到parent，以最小可能消耗为0放松raw PRICE的预算投影。两轮均保留第一层与输出层扰动的交叉项；没有拟合标签、运行优化器、编辑checkpoint或调用encoder/LayerNorm/Torch模型。缓存dot与112个解析GELU值仍属于解析头部运算，不能说成没有任何前向计算。
+
+| 联合预算范围 | scorer.1边际半径 | scorer.3边际半径 | 共享第一层扰动界为正的winner / 类对 | 最小winner slack |
+| --- | ---: | ---: | ---: | ---: |
+| source ACT固定 | 0.0489818223065 | 0.00208218787784 | 4/4，84/84 | 0.00967755542144 |
+| ACT可回parent，预算外包 | 0.0490011606301 | 0.00208218787784 | 4/4，84/84 | 0.00967752640083 |
+
+对应的朴素三角界均只有3/4、82/84。改进来自同一第一层扰动对不同类别输入的共同作用，不是找到一个更好候选。两轮实际解析用时约0.014394秒和0.012580秒，只表示这份小缓存的计算开销。
+
+这个结论的数学对象是明确限定的merged-operator实数替代模型。前四个hidden按解析GELU重建，其余764维是固定缓存常量；parent第一层四行的实际merged词未取得，采用条件性的中心误差padding。实例范数、平方根、GELU及slack都以binary64计算，没有向外舍入。实际RowLoRA执行base(x)+B(Ax)，有效矩阵预算不限制任意factor gauge的中间浮点误差。因此表中的4/4不能写成实际FP32全参数族的严格稳定计数，更不能写成四个错误不可修复：这四条快照没有标签。
+
+parent输出行前四项占全行平方范数约0.0206916%，显示当前四行mask与读出的低耦合尺度。这个比例不是因果重要性排名；联合界还使用激活、输入差异和跨层交叉项。当前结果支持先审查mask、表示和语义目标的连接，再立新协议检验其他可编辑结构，没有证明换mask必然提升。它不覆盖935行整体、ACT输出、未来状态或NDU。完整公式、原始执行结果、ACT量词、rank放松和数值边界见[联合诊断与范围说明](checkpoint/profile_reachability/SCOPE_AND_RESULTS_ZH.md)。
+
 ## 12. Agent控制接口、真实拒绝与m1字节恢复
 
 Runtime提交14058d6576df5813d504d92233dab473f72903e9新增宿主侧agent_preview接口，并承接1709dee的有限HIA控制器和640f0da的F32原生核。计划只提供数据，不包含新执行命令；独立批准的trust文档固定source、参考输入、validator代码、mask、预算和质量目标。Agent的claims不决定通过与否。宿主在私有Preview上下文中把实际candidate快照交给受信validator，再用精确整数和绑定指标重新判断。[Agent接口与资格](https://github.com/TrillionniumFoundation/hepta-runtime/tree/14058d6576df5813d504d92233dab473f72903e9/examples/wsp21/agent_preview)
@@ -277,6 +305,8 @@ m1的唯一一次预注册应用使用SHA b108884b…625b，768个A3词改变、
 
 **本报告尚未纳入本轮正式F比较，状态为pending。** C选择先冻结并发布，再由未修改的R20 read_final.py对全部八份参数归档、选定模型、原模型和本轮直接程序child进行使用时摘要核验与评价。C冻结证据本身不冒充这个最终reader的参数核验或F成绩；后续结果应附正式回执后更新。SCAN是一项公开组合泛化任务，不是交易模型或NDU收益实验。
 
+正式F包装器、输入清单、逐字请求与一次性开始标记机制已经提交。预检的原process_start与同身份调和均遇到控制接口超时，当前预检状态为UNKNOWN；正式evaluate请求是PREPARED_NOT_SUBMITTED，没有据此宣称评测正在运行。恢复时应先调和原预检身份，再执行已冻结请求。已有F_started标记时不得重启reader。[冻结请求与状态](scan_audit/final64/)、[控制通道回执](CONTROL_CHANNEL_FOLLOWUP.json)
+
 ## 14. 尚未完成的真实数据与系统边界
 
 October固定8/4/8实验的最新本地可用量为**21/88个fit原始小时，仍缺67个**。第四次原collector续取新增10月6日13、14小时，在下一小时失败后停止，协议阈值与来源保持不变；没有发布不完整stage0，也没有访问后续四日selection或八日final。[最新观察](october/recovery_evidence/post_resume_4_observation.json)、[第四次续取回执](october/recovery_evidence/primary_resume_4_result.json)
@@ -285,4 +315,6 @@ October固定8/4/8实验的最新本地可用量为**21/88个fit原始小时，�
 
 在完整八日输入和stage0守卫通过前，真实缺失支付敏感性、6,561策略的真实fit、四日veto、八日final和对应NDU对照均未生成。合成资格、固定控制族的穷举最优、checkpoint分类改进和字节恢复分别有证据，但都不能代替这组经济评价。
 
-当前可复核交付已经包括实机身份与来源审计、旧R18忠实重跑、实际预算内的同目标解析/梯度比较及有限参数族的不可修复界、三个版本的Runtime研究实现、预注册m1私有恢复，以及公共固定程序复现和完整SCAN C冻结。仍需分别完成正式SCAN F、October真实数据阶段、实际有效validator的完整接线与持久事务工程；六个Hepta Neuron部件的端到端收益改善也没有被统一证明。所有失败、未知和限定范围都保留，原训练与交易模型没有被替换。
+后续v6恢复尚未启动。在此之前向pocket4回填已核验的10月6日13时文件，create-only写入返回MCP超时，文件信息调和也超时，落地状态仍为UNKNOWN；14时文件没有继续回填。v5此前的FAILED_EXIT_2正式回执不因后续状态查询超时而失效。两次rog health在工作区重连前后均返回MCP -32603 Internal error，这只建立控制通道错误，不能据此说远端机器离线、SSH失败、远端作业失败或不存在。[v6前置失败](october/recovery_evidence/v6_preflight_control_failure.json)、[原回填身份调和](october/recovery_evidence/v6_backfill13_reconciliation.json)、[当前通道记录](CONTROL_CHANNEL_FOLLOWUP.json)
+
+当前可复核交付包括实机身份与来源审计、旧R18忠实重跑、实际预算内的同目标解析/梯度比较及有限参数族的不可修复界、联合层的限定实数替代模型诊断、解码器消融、三个版本的Runtime研究实现、预注册m1私有恢复，以及公共固定程序复现、外部公开记录重计数和完整SCAN C冻结。仍需分别完成正式SCAN F、October真实数据阶段、实际有效validator的完整接线与持久事务工程；六个Hepta Neuron部件的端到端收益改善也没有被统一证明。原训练与交易模型没有被替换。当前阻塞和原请求身份保存在[续接状态](CONTINUATION_STATE.json)，其中未启动与未知状态不能被当作后台工作已完成或仍在持续运行。
