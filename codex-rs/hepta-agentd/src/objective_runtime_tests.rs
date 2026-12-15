@@ -320,3 +320,6 @@ fn frozen_credit_preview_requires_a_final_admitting_disposition() {
         assert!(permits_frozen_credit_preview(admitted));
     }
 }
+
+#[path = "objective_history_tests.rs"]
+mod history;
