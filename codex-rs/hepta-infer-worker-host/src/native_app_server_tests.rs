@@ -211,12 +211,27 @@ fn output_is_observed_bounded_and_never_predeclares_success() {
             delta: text,
         })
     };
-    observe_for_test(&mut output,&mut output_agent_output, delta("unrelated", "discard".to_string())).unwrap();
-    observe_for_test(&mut output,&mut output_agent_output, delta("thread-a", "model output".to_string())).unwrap();
+    observe_for_test(
+        &mut output,
+        &mut output_agent_output,
+        delta("unrelated", "discard".to_string()),
+    )
+    .unwrap();
+    observe_for_test(
+        &mut output,
+        &mut output_agent_output,
+        delta("thread-a", "model output".to_string()),
+    )
+    .unwrap();
     assert_eq!(output.output, "model output");
     assert_eq!(output.status, NativeRunStatus::Indeterminate);
     assert!(
-        observe_for_test(&mut output,&mut output_agent_output, delta("thread-a", "x".repeat(MAX_OUTPUT_BYTES))).is_err()
+        observe_for_test(
+            &mut output,
+            &mut output_agent_output,
+            delta("thread-a", "x".repeat(MAX_OUTPUT_BYTES))
+        )
+        .is_err()
     );
     assert_eq!(output.output, "model output");
     assert!(!output.terminal_observed);
@@ -264,11 +279,20 @@ fn actual_usage_is_bound_monotonic_and_survives_terminal_failure() {
     };
     let mut output = output();
     let mut output_agent_output = AgentOutput::default();
-    observe_for_test(&mut output,&mut output_agent_output, usage("unrelated", 99)).unwrap();
+    observe_for_test(
+        &mut output,
+        &mut output_agent_output,
+        usage("unrelated", 99),
+    )
+    .unwrap();
     assert_eq!(output.observed_output_tokens, None);
-    observe_for_test(&mut output,&mut output_agent_output, usage("thread-a", 42)).unwrap();
-    assert!(observe_for_test(&mut output,&mut output_agent_output, usage("thread-a", -1)).is_err());
-    assert!(observe_for_test(&mut output,&mut output_agent_output, usage("thread-a", 41)).is_err());
+    observe_for_test(&mut output, &mut output_agent_output, usage("thread-a", 42)).unwrap();
+    assert!(
+        observe_for_test(&mut output, &mut output_agent_output, usage("thread-a", -1)).is_err()
+    );
+    assert!(
+        observe_for_test(&mut output, &mut output_agent_output, usage("thread-a", 41)).is_err()
+    );
     assert_eq!(output.observed_output_tokens, Some(42));
     let mut failed = terminal("thread-a", "turn-a", TurnStatus::Failed);
     if let ServerNotification::TurnCompleted(ref mut notification) = failed {
@@ -278,7 +302,7 @@ fn actual_usage_is_bound_monotonic_and_survives_terminal_failure() {
             additional_details: None,
         });
     }
-    assert!(observe_for_test(&mut output,&mut output_agent_output, failed).unwrap());
+    assert!(observe_for_test(&mut output, &mut output_agent_output, failed).unwrap());
     assert_eq!(output.status, NativeRunStatus::Failed);
     assert_eq!(output.boundary_status, NativeBoundaryStatus::Failed);
     assert_eq!(output.observed_output_tokens, Some(42));
