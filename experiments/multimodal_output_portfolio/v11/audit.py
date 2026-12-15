@@ -46,6 +46,13 @@ def check(files,before,blob):
                 distinct=len(set(x[0] for x in files.values())),packages=ref["packages"],
                 hepta_crates=ref["hepta_crates"],ndu=ref["depends_on_ndu"],neuron=ref["depends_on_neuron"])
 
+def full(repo):
+    # Use the original full content pass and require the recorded SHA256 manifest.
+    old.MAIN,old.ROOT,old.SEAL=COMMIT,TREE,"7746ab48235524024700d92986fb84906f437051e2bbc6b379f22bba55b6e317"
+    actual=old.main(repo)
+    assert actual==json.loads((HERE/"main.json").read_bytes())
+    return actual
+
 def git(repo):
     def cmd(*args):
         return subprocess.check_output(["git","-C",repo,*args])
@@ -60,4 +67,4 @@ def git(repo):
     return check(inventory(COMMIT),inventory(old.MAIN),lambda sign,p,sha:cmd("cat-file","blob",sha))
 
 if __name__=="__main__":
-    print(json.dumps(git(sys.argv[1]),ensure_ascii=False,sort_keys=True,indent=2))
+    print(json.dumps((full if "--full" in sys.argv else git)(sys.argv[1]),ensure_ascii=False,sort_keys=True,indent=2))
