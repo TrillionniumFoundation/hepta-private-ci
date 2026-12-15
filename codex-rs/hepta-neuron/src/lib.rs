@@ -477,6 +477,8 @@ pub use weight_edit::WeightOutputGroupV1;
 pub use weight_edit::WeightTargetV1;
 pub use weight_edit::compile_affine_weight_edit_v1;
 pub use witness::FileAnchorWitnessStore;
+#[cfg(target_os = "linux")]
+pub use witness::read_original_file as observe_original_file_anchor_v1;
 
 const MAX_FEATURES: usize = 4_096;
 

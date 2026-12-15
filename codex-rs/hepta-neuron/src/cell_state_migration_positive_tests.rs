@@ -26,20 +26,14 @@ use crate::sparse_tick;
 struct FixtureDir(PathBuf);
 
 impl FixtureDir {
-    fn new() -> Self {
-        let nonce = SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .expect("clock")
-            .as_nanos();
+    fn new() -> Result<Self, Box<dyn std::error::Error>> {
+        let nonce = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
         let path = std::env::temp_dir().join(format!(
             "hepta-cell-migration-{}-{nonce}",
             std::process::id()
         ));
-        DirBuilder::new()
-            .mode(0o700)
-            .create(&path)
-            .expect("exclusive private test directory");
-        Self(path)
+        DirBuilder::new().mode(0o700).create(&path)?;
+        Ok(Self(path))
     }
 }
 
@@ -49,8 +43,8 @@ impl Drop for FixtureDir {
     }
 }
 
-fn id(value: &str) -> types::StableId {
-    types::StableId::new(value).expect("valid test id")
+fn id(value: &str) -> Result<types::StableId, types::IdentityError> {
+    types::StableId::new(value)
 }
 
 fn digest(seed: u8) -> types::Digest32 {
@@ -72,11 +66,11 @@ fn transform(seed: u8, kind: types::CellStateTransformKindV1) -> types::CellStat
     }
 }
 
-fn contract() -> types::CellSplitV1 {
+fn contract() -> Result<types::CellSplitV1, types::IdentityError> {
     let children = vec![
         types::CellChildV1 {
-            child_cell_id: id("cell.a"),
-            child_generation: types::Generation::new(/*value*/ 8).expect("generation"),
+            child_cell_id: id("cell.a")?,
+            child_generation: types::Generation::new(/*value*/ 8)?,
             child_scope_digest: digest(/*seed*/ 10),
             lineage_digest: digest(/*seed*/ 17),
             child_definition_digest: digest(/*seed*/ 11),
@@ -88,8 +82,8 @@ fn contract() -> types::CellSplitV1 {
             route_mode: types::CellRouteModeV1::Exclusive,
         },
         types::CellChildV1 {
-            child_cell_id: id("cell.b"),
-            child_generation: types::Generation::new(/*value*/ 8).expect("generation"),
+            child_cell_id: id("cell.b")?,
+            child_generation: types::Generation::new(/*value*/ 8)?,
             child_scope_digest: digest(/*seed*/ 20),
             lineage_digest: digest(/*seed*/ 27),
             child_definition_digest: digest(/*seed*/ 21),
@@ -124,15 +118,15 @@ fn contract() -> types::CellSplitV1 {
             compatibility_digest: digest(110 + index as u8),
         })
         .collect();
-    types::CellSplitV1 {
-        split_id: id("split.1"),
-        proposer_id: id("proposer"),
-        evaluator_id: id("evaluator"),
-        parent_cell_id: id("cell.parent"),
-        organ_id: id("organ.retrieval"),
+    Ok(types::CellSplitV1 {
+        split_id: id("split.1")?,
+        proposer_id: id("proposer")?,
+        evaluator_id: id("evaluator")?,
+        parent_cell_id: id("cell.parent")?,
+        organ_id: id("organ.retrieval")?,
         parent_scope_digest: digest(/*seed*/ 1),
-        predecessor_generation: types::Generation::new(/*value*/ 7).expect("generation"),
-        successor_generation: types::Generation::new(/*value*/ 8).expect("generation"),
+        predecessor_generation: types::Generation::new(/*value*/ 7)?,
+        successor_generation: types::Generation::new(/*value*/ 8)?,
         parent_definition_digest: digest(/*seed*/ 2),
         parent_bundle_digest: digest(/*seed*/ 3),
         children,
@@ -182,9 +176,9 @@ fn contract() -> types::CellSplitV1 {
             rollback_digest: digest(/*seed*/ 137),
         },
         evaluation: types::CellSplitEvaluationBindingV1 {
-            no_change_baseline_id: id("baseline.no-change"),
-            evaluation_id: id("evaluation.1"),
-            evaluator_id: id("evaluator"),
+            no_change_baseline_id: id("baseline.no-change")?,
+            evaluation_id: id("evaluation.1")?,
+            evaluator_id: id("evaluator")?,
             evaluation_receipt_digest: digest(/*seed*/ 138),
             retention_receipt_digest: digest(/*seed*/ 139),
             negative_transfer_receipt_digest: digest(/*seed*/ 140),
@@ -192,7 +186,7 @@ fn contract() -> types::CellSplitV1 {
         },
         rollback_predecessor_digest: digest(/*seed*/ 142),
         evidence_digest: digest(/*seed*/ 143),
-    }
+    })
 }
 
 const Q: i64 = 1 << 24;
@@ -239,9 +233,10 @@ fn checkpoint() -> SparseCheckpoint {
 }
 
 #[test]
-fn pre_evaluation_migration_persists_and_acknowledges_all_children() {
+fn pre_evaluation_migration_persists_and_acknowledges_all_children()
+-> Result<(), Box<dyn std::error::Error>> {
     let checkpoint = checkpoint();
-    let mut contract = contract();
+    let mut contract = contract()?;
     contract.parent_scope_digest = types::Digest32::of_bytes(b"parent-scope");
     contract.evaluation.evaluation_receipt_digest = types::Digest32::ZERO;
     contract.evaluation.retention_receipt_digest = types::Digest32::ZERO;
@@ -265,12 +260,12 @@ fn pre_evaluation_migration_persists_and_acknowledges_all_children() {
         sequence: checkpoint.sequence(),
         checkpoint_digest: checkpoint.digest(),
     };
-    let operation = id("normal-migration");
+    let operation = id("normal-migration")?;
     let mut migration =
         CellStateMigrationV1::begin(operation.clone(), &contract, anchor, &checkpoint, &plan)
             .expect("begin acknowledged checkpoint migration");
     assert_eq!(migration.phase(), CellStateMigrationPhaseV1::Prepared);
-    let directory = FixtureDir::new();
+    let directory = FixtureDir::new()?;
     let mut receipts = Vec::new();
     for (index, child) in migration.children().iter().enumerate() {
         let path = directory.0.join(format!("child-{index}.q24"));
@@ -332,4 +327,5 @@ fn pre_evaluation_migration_persists_and_acknowledges_all_children() {
         contract.evaluation_subject_digest().expect("subject")
     );
     assert!(migration.parent_retirement_is_fenced());
+    Ok(())
 }
