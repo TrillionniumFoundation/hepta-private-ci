@@ -251,6 +251,8 @@ impl<D: ProcessDriver> Supervisor<D> {
         explicit_rollback: bool,
         authority: Option<(codex_hepta_contracts::Sha256Digest, u64)>,
     ) -> Result<(), SupervisorError> {
+        #[cfg(unix)]
+        crate::process_exit_settlement::require_no_pending_exit(agent_id, slot)?;
         if slot.release_change.is_some()
             || slot.restart_pending
             || slot

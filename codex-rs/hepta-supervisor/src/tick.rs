@@ -10,8 +10,11 @@ use crate::ProcessState;
 use crate::Supervisor;
 use crate::SupervisorError;
 use crate::SupervisorEventKind;
+#[cfg(not(unix))]
 use crate::lease::PROCESS_LEASE_SCHEMA_VERSION;
+#[cfg(not(unix))]
 use crate::lease::ProcessLease;
+#[cfg(not(unix))]
 use crate::lease::remove_lease;
 use crate::restart_budget::RestartBudgetError;
 use crate::runtime::AgentRuntime;
@@ -58,6 +61,8 @@ impl<D: ProcessDriver> Supervisor<D> {
                 .restart_not_before
                 .is_none_or(|eligible| now >= eligible)
         {
+            #[cfg(unix)]
+            crate::process_exit_witness::check_startable(self.record(agent_id)?.layout.run_root(), agent_id)?;
             let release = slot.active_release.clone().or_else(|| {
                 slot.last_command
                     .clone()
@@ -144,7 +149,12 @@ impl<D: ProcessDriver> Supervisor<D> {
         runtime: &mut AgentRuntime<D::Process>,
         now: Instant,
     ) -> Result<RuntimeTickOutcome, SupervisorError> {
-        let registry_generation = self.record(agent_id)?.lifecycle.generation;
+        #[cfg(unix)]
+        if runtime.pending_exit.is_some() {
+            return self.finish_pending_exit(agent_id, slot, runtime);
+        }
+        let observed_record = self.record(agent_id)?;
+        let registry_generation = observed_record.lifecycle.generation;
         if registry_generation != runtime.generation && !runtime.fenced {
             self.kill_matrix_now(agent_id, slot)?;
             runtime
@@ -184,8 +194,22 @@ impl<D: ProcessDriver> Supervisor<D> {
             } else {
                 None
             };
-            self.finalize_exit(agent_id, slot, runtime, exit)?;
-            return Ok(RuntimeTickOutcome::Exited { restart_fault });
+            #[cfg(unix)]
+            {
+                runtime.pending_exit = Some(crate::process_exit_settlement::PendingExit {
+                    expected: observed_record.lifecycle,
+                    exit,
+                    awaiting_health: matches!(runtime.phase, RuntimePhase::AwaitingHealth { .. }),
+                    already_fenced: runtime.fenced,
+                    restart_fault,
+                });
+                return self.finish_pending_exit(agent_id, slot, runtime);
+            }
+            #[cfg(not(unix))]
+            {
+                self.finalize_exit(agent_id, slot, runtime, exit)?;
+                return Ok(RuntimeTickOutcome::Exited { restart_fault });
+            }
         }
         if runtime.fenced {
             return Ok(RuntimeTickOutcome::Keep);
@@ -283,6 +307,21 @@ impl<D: ProcessDriver> Supervisor<D> {
         Ok(RuntimeTickOutcome::Keep)
     }
 
+    #[cfg(unix)]
+    fn finish_pending_exit(
+        &mut self,
+        agent_id: &AgentId,
+        slot: &mut AgentSlot<D::Process>,
+        runtime: &mut AgentRuntime<D::Process>,
+    ) -> Result<RuntimeTickOutcome, SupervisorError> {
+        self.settle_owned_exit(agent_id, slot, runtime)?;
+        let pending = runtime.pending_exit.take().ok_or_else(|| {
+            SupervisorError::Invalid("settled exit lost its original observation".to_owned())
+        })?;
+        Ok(RuntimeTickOutcome::Exited { restart_fault: pending.restart_fault })
+    }
+
+    #[cfg(not(unix))]
     fn finalize_exit(
         &mut self,
         agent_id: &AgentId,

@@ -25,6 +25,10 @@ pub(crate) fn is_new_empty_owner(
         return Ok(false);
     }
     let run_root = current.layout.run_root();
+    #[cfg(unix)]
+    if !matches!(crate::process_exit_witness::read(run_root), Ok(None)) {
+        return Ok(false);
+    }
     // Lease errors belong to the original process-fault path, which must still
     // hydrate durable fences. They never qualify as an empty owner.
     if !matches!(crate::lease::read_lease(run_root), Ok(None))

@@ -21,6 +21,10 @@ mod matrix;
 mod model;
 mod module_runtime;
 mod process_deadline;
+#[cfg(unix)]
+mod process_exit_settlement;
+#[cfg(unix)]
+mod process_exit_witness;
 #[cfg(feature = "production-authority")]
 mod production_caller;
 #[cfg(feature = "qualification")]
