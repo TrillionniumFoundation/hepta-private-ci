@@ -1,0 +1,39 @@
+{
+  "complete": true,
+  "scope": "AST-extracted engineering fixtures; no Torch and no scientific data",
+  "runner_sha256": "527c5e06ec502814a62fb5e3fce1537733879acb1e8cde706ff86da6da498f3e",
+  "verifier_sha256": "b66f2f316f5c1a614c461a6e234f5aaf0c501c8836b4a623de17bfef1b5b337e",
+  "finalization_cases": [
+    {
+      "case": "success",
+      "passed": true,
+      "complete": true,
+      "observed_seconds": 0.007,
+      "manifest_result_hash_consistent": true
+    },
+    {
+      "case": "hash_timeout",
+      "passed": true,
+      "complete": false,
+      "observed_seconds": 2.007999999999999,
+      "manifest_result_hash_consistent": true
+    },
+    {
+      "case": "manifest_write_timeout",
+      "passed": true,
+      "complete": false,
+      "observed_seconds": 4.008,
+      "manifest_result_hash_consistent": true
+    },
+    {
+      "case": "previous_failure",
+      "passed": true,
+      "complete": false,
+      "observed_seconds": 0.007,
+      "manifest_result_hash_consistent": true
+    }
+  ],
+  "heldout_construction_boundary_passed": true,
+  "torch_preflight_executed": false,
+  "scientific_training_executed": false
+}

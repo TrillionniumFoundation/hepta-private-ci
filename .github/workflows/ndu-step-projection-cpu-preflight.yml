@@ -1,0 +1,90 @@
+name: NDU step projection CPU preflight
+
+on:
+  push:
+    branches:
+      - research/ndu-step-projection-cpu-preflight-20261215-v1
+    paths:
+      - experiments/multimodal_output_portfolio/control/neural/step_projection/ci/ADMISSION_20261215_V1.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ndu-step-projection-cpu-20261215-v1
+  cancel-in-progress: false
+
+jobs:
+  cpu-engineering-preflight:
+    if: github.repository == 'TrillionniumFoundation/hepta-private-ci' && github.ref == 'refs/heads/research/ndu-step-projection-cpu-preflight-20261215-v1' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      CUDA_VISIBLE_DEVICES: ''
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Read the exact source commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          fetch-tags: false
+          lfs: false
+          submodules: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /experiments/multimodal_output_portfolio/control/neural/step_projection/
+            /experiments/multimodal_output_portfolio/control/neural/run_neural_portfolio.py
+            /experiments/multimodal_output_portfolio/control/neural/generator_repair/run_generator_repair.py
+      - name: Set the frozen CPython version
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12.16'
+          architecture: x64
+          check-latest: false
+      - name: Verify and materialize eight frozen source roles
+        shell: bash
+        run: |
+          python experiments/multimodal_output_portfolio/control/neural/step_projection/ci/cpu_job.py prepare \
+            --workspace "$GITHUB_WORKSPACE" --root "$RUNNER_TEMP/ndu-step-projection-ci" \
+            --admission experiments/multimodal_output_portfolio/control/neural/step_projection/ci/ADMISSION_20261215_V1.json \
+            --expected-admission-sha256 35e3f3405fef3b96ec2431eb70b22f74217a6dc8ab3a8a489d4feafbc93c6099
+      - name: Install exact official CPU wheels
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/ndu-step-projection-venv"
+          timeout --signal=TERM --kill-after=10s 240s \
+            "$RUNNER_TEMP/ndu-step-projection-venv/bin/python" -m pip --isolated \
+            install --no-input --disable-pip-version-check --no-cache-dir \
+            --only-binary=:all: --no-deps --require-hashes --retries 0 --timeout 30 \
+            --report "$RUNNER_TEMP/ndu-step-projection-ci/artifacts/install_report.json" \
+            -r "$RUNNER_TEMP/ndu-step-projection-ci/artifacts/requirements_cpu.lock" \
+            >"$RUNNER_TEMP/ndu-step-projection-ci/artifacts/install.stdout" \
+            2>"$RUNNER_TEMP/ndu-step-projection-ci/artifacts/install.stderr"
+          "$RUNNER_TEMP/ndu-step-projection-venv/bin/python" -m pip check >"$RUNNER_TEMP/ndu-step-projection-ci/artifacts/pip_check.txt" 2>&1
+          "$RUNNER_TEMP/ndu-step-projection-venv/bin/python" -m pip freeze --all >"$RUNNER_TEMP/ndu-step-projection-ci/artifacts/pip_freeze.txt"
+      - name: Execute one bounded CPU engineering preflight
+        shell: bash
+        run: |
+          "$RUNNER_TEMP/ndu-step-projection-venv/bin/python" experiments/multimodal_output_portfolio/control/neural/step_projection/ci/cpu_job.py execute \
+            --workspace "$GITHUB_WORKSPACE" --root "$RUNNER_TEMP/ndu-step-projection-ci" \
+            --admission experiments/multimodal_output_portfolio/control/neural/step_projection/ci/ADMISSION_20261215_V1.json \
+            --expected-admission-sha256 35e3f3405fef3b96ec2431eb70b22f74217a6dc8ab3a8a489d4feafbc93c6099
+      - name: Preserve raw receipts and exact source bytes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ndu-step-projection-cpu-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ndu-step-projection-ci/
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 6
+          overwrite: false
+          include-hidden-files: false
