@@ -31,9 +31,7 @@ def manifest_digest(manifest: dict[str, Any]) -> str:
 
 
 def git_output(*args: str) -> str:
-    return subprocess.check_output(
-        ["git", *args], cwd=ROOT, text=True, stderr=subprocess.STDOUT
-    ).strip()
+    return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
 
 
 def source_anchor(manifest: dict[str, Any]) -> dict[str, Any]:
