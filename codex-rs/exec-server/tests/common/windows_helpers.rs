@@ -16,7 +16,11 @@ use codex_utils_cargo_bin::find_resource;
 use codex_utils_cargo_bin::runfiles_available;
 use tempfile::TempDir;
 
-const HELPERS: [&str; 2] = ["codex-command-runner", "codex-windows-sandbox-setup"];
+const HELPERS: [&str; 3] = [
+    "codex-command-runner",
+    "codex-windows-sandbox-setup",
+    "codex-fs-helper",
+];
 
 fn helper_source(current_exe: &Path, name: &str) -> Result<PathBuf> {
     let variable = format!("CARGO_BIN_EXE_{name}");
@@ -62,7 +66,7 @@ fn helper_source(current_exe: &Path, name: &str) -> Result<PathBuf> {
         }
     }
     bail!(
-        "missing real Windows helper {file_name}; build the windows-sandbox-rs binaries or provide {variable}"
+        "missing real Windows helper {file_name}; build the exec-server and windows-sandbox-rs binaries or provide {variable}"
     )
 }
 
