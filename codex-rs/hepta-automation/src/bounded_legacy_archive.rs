@@ -75,27 +75,40 @@ pub(crate) async fn preserve_and_stage(
     owner: &AgentId,
     cut: i64,
 ) -> Result<(), AutomationError> {
-    (&mut **tx).execute(ARCHIVE_SQL).await.map_err(unavailable)?;
-    sqlx::query(
-        "INSERT INTO bounded_legacy_import_v1 VALUES (1, ?, ?, 20, 23)",
-    ).bind(owner.as_str()).bind(cut)
-        .execute(&mut **tx).await.map_err(unavailable)?;
-    require_zero(tx,
+    (&mut **tx)
+        .execute(ARCHIVE_SQL)
+        .await
+        .map_err(unavailable)?;
+    sqlx::query("INSERT INTO bounded_legacy_import_v1 VALUES (1, ?, ?, 20, 23)")
+        .bind(owner.as_str())
+        .bind(cut)
+        .execute(&mut **tx)
+        .await
+        .map_err(unavailable)?;
+    require_zero(
+        tx,
         "SELECT count(*) FROM (
            SELECT * FROM _sqlx_migrations EXCEPT SELECT * FROM bounded_legacy_migrations_v1
          )",
-    ).await?;
-    require_zero(tx,
+    )
+    .await?;
+    require_zero(
+        tx,
         "SELECT count(*) FROM (
            SELECT * FROM bounded_legacy_migrations_v1 EXCEPT SELECT * FROM _sqlx_migrations
          )",
-    ).await?;
-    (&mut **tx).execute(FREEZE_ARCHIVE_SQL).await.map_err(unavailable)?;
+    )
+    .await?;
+    (&mut **tx)
+        .execute(FREEZE_ARCHIVE_SQL)
+        .await
+        .map_err(unavailable)?;
     (&mut **tx).execute(STAGE_SQL).await.map_err(unavailable)?;
     if cut >= 21 {
-        sqlx::query(
-            "ALTER TABLE circuit_learning_outbox_v1 RENAME TO __bounded_legacy_outbox_v1",
-        ).execute(&mut **tx).await.map_err(unavailable)?;
+        sqlx::query("ALTER TABLE circuit_learning_outbox_v1 RENAME TO __bounded_legacy_outbox_v1")
+            .execute(&mut **tx)
+            .await
+            .map_err(unavailable)?;
     }
     Ok(())
 }
@@ -105,39 +118,52 @@ pub(crate) async fn apply_canonical(
     migrator: &Migrator,
 ) -> Result<(), AutomationError> {
     sqlx::query("DELETE FROM _sqlx_migrations WHERE version >= 20")
-        .execute(&mut **tx).await.map_err(unavailable)?;
+        .execute(&mut **tx)
+        .await
+        .map_err(unavailable)?;
     for version in 20..=23 {
-        let migration = migrator.iter()
+        let migration = migrator
+            .iter()
             .find(|migration| migration.version == version)
             .ok_or(AutomationError::Corrupt)?;
         if migration.no_tx {
             return Err(AutomationError::Corrupt);
         }
         let started = Instant::now();
-        (&mut **tx).execute(migration.sql.clone()).await.map_err(unavailable)?;
+        (&mut **tx)
+            .execute(migration.sql.clone())
+            .await
+            .map_err(unavailable)?;
         let execution_time = i64::try_from(started.elapsed().as_nanos()).unwrap_or(i64::MAX);
         sqlx::query(
             "INSERT INTO _sqlx_migrations
              (version, description, success, checksum, execution_time)
              VALUES (?, ?, 1, ?, ?)",
-        ).bind(migration.version)
-            .bind(&*migration.description)
-            .bind(&*migration.checksum)
-            .bind(execution_time)
-            .execute(&mut **tx).await.map_err(unavailable)?;
+        )
+        .bind(migration.version)
+        .bind(&*migration.description)
+        .bind(&*migration.checksum)
+        .bind(execution_time)
+        .execute(&mut **tx)
+        .await
+        .map_err(unavailable)?;
     }
-    require_zero(tx,
+    require_zero(
+        tx,
         "SELECT count(*) FROM (
            SELECT * FROM _sqlx_migrations WHERE version <= 19
            EXCEPT SELECT * FROM bounded_legacy_migrations_v1 WHERE version <= 19
          )",
-    ).await?;
-    require_zero(tx,
+    )
+    .await?;
+    require_zero(
+        tx,
         "SELECT count(*) FROM (
            SELECT * FROM bounded_legacy_migrations_v1 WHERE version <= 19
            EXCEPT SELECT * FROM _sqlx_migrations WHERE version <= 19
          )",
-    ).await?;
+    )
+    .await?;
     Ok(())
 }
 
@@ -176,7 +202,11 @@ pub(crate) async fn copy_and_compare(
 ) -> Result<(), AutomationError> {
     (&mut **tx).execute(COPY_SQL).await.map_err(unavailable)?;
     if cut >= 21 {
-        let sql = if cut == 21 { COPY_OUTBOX_21_SQL } else { COPY_OUTBOX_22_SQL };
+        let sql = if cut == 21 {
+            COPY_OUTBOX_21_SQL
+        } else {
+            COPY_OUTBOX_22_SQL
+        };
         (&mut **tx).execute(sql).await.map_err(unavailable)?;
     }
     for query in [
@@ -190,7 +220,13 @@ pub(crate) async fn copy_and_compare(
         require_zero(tx, query).await?;
     }
     match cut {
-        20 => require_zero(tx, "SELECT count(*) FROM bounded_circuit_learning_outbox_v1").await?,
+        20 => {
+            require_zero(
+                tx,
+                "SELECT count(*) FROM bounded_circuit_learning_outbox_v1",
+            )
+            .await?
+        }
         21 => {
             require_zero(tx, "SELECT count(*) FROM (SELECT *, 0 AS retired FROM __bounded_legacy_outbox_v1 EXCEPT SELECT * FROM bounded_circuit_learning_outbox_v1)").await?;
             require_zero(tx, "SELECT count(*) FROM (SELECT * FROM bounded_circuit_learning_outbox_v1 EXCEPT SELECT *, 0 AS retired FROM __bounded_legacy_outbox_v1)").await?;
@@ -216,9 +252,14 @@ pub(crate) async fn drop_staging(
 ) -> Result<(), AutomationError> {
     if cut >= 21 {
         sqlx::query("DROP TABLE __bounded_legacy_outbox_v1")
-            .execute(&mut **tx).await.map_err(unavailable)?;
+            .execute(&mut **tx)
+            .await
+            .map_err(unavailable)?;
     }
-    (&mut **tx).execute(DROP_STAGING_SQL).await.map_err(unavailable)?;
+    (&mut **tx)
+        .execute(DROP_STAGING_SQL)
+        .await
+        .map_err(unavailable)?;
     Ok(())
 }
 
@@ -227,7 +268,9 @@ async fn require_zero(
     query: &'static str,
 ) -> Result<(), AutomationError> {
     let count: i64 = sqlx::query_scalar(query)
-        .fetch_one(&mut **tx).await.map_err(unavailable)?;
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(unavailable)?;
     if count != 0 {
         return Err(AutomationError::Corrupt);
     }

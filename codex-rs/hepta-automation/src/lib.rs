@@ -283,11 +283,11 @@ pub use timer_lifecycle::TimerPhase;
 pub const AUTOMATION_SCHEMA_VERSION: u32 = 23;
 
 #[cfg(test)]
+#[path = "bounded_circuit_coexistence_tests.rs"]
+mod bounded_circuit_coexistence_tests;
+#[cfg(test)]
 #[path = "circuit_runtime_tests.rs"]
 mod circuit_runtime_tests;
 #[cfg(test)]
 #[path = "circuit_store_tests.rs"]
 mod circuit_store_tests;
-#[cfg(test)]
-#[path = "bounded_circuit_coexistence_tests.rs"]
-mod bounded_circuit_coexistence_tests;

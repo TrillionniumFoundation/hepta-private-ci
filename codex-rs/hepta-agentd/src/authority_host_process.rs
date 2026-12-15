@@ -129,4 +129,3 @@ pub(crate) fn owner_alive(owner: &OwnedFd, end: Instant) -> io::Result<()> {
     }
     Ok(())
 }
-

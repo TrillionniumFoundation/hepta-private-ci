@@ -25,10 +25,22 @@ use crate::bounded_legacy_schema;
 use crate::bounded_legacy_verify;
 
 pub(crate) const HISTORICAL_SQL: [(&str, &str); 4] = [
-    ("bounded circuit", include_str!("../legacy-migrations/0020_bounded_circuit.sql")),
-    ("circuit learning outbox", include_str!("../legacy-migrations/0021_circuit_learning_outbox.sql")),
-    ("circuit learning retirement", include_str!("../legacy-migrations/0022_circuit_learning_retirement.sql")),
-    ("effect dispatch recovery material", include_str!("../legacy-migrations/0023_effect_dispatch_recovery_material.sql")),
+    (
+        "bounded circuit",
+        include_str!("../legacy-migrations/0020_bounded_circuit.sql"),
+    ),
+    (
+        "circuit learning outbox",
+        include_str!("../legacy-migrations/0021_circuit_learning_outbox.sql"),
+    ),
+    (
+        "circuit learning retirement",
+        include_str!("../legacy-migrations/0022_circuit_learning_retirement.sql"),
+    ),
+    (
+        "effect dispatch recovery material",
+        include_str!("../legacy-migrations/0023_effect_dispatch_recovery_material.sql"),
+    ),
 ];
 
 pub(crate) fn unavailable(_: sqlx::Error) -> AutomationError {
@@ -106,7 +118,10 @@ pub(crate) async fn import_if_legacy(
     owner: &AgentId,
     migrator: &Migrator,
 ) -> Result<(), AutomationError> {
-    let mut tx = pool.begin_with("BEGIN IMMEDIATE").await.map_err(unavailable)?;
+    let mut tx = pool
+        .begin_with("BEGIN IMMEDIATE")
+        .await
+        .map_err(unavailable)?;
     let result = import_locked(pool, &mut tx, owner, migrator).await;
     match result {
         Ok(()) => tx.commit().await.map_err(unavailable),
@@ -184,10 +199,12 @@ async fn classify(
         let success: i64 = row.try_get("success").map_err(unavailable)?;
         let actual_checksum: Vec<u8> = row.try_get("checksum").map_err(unavailable)?;
         let expected = if version <= 19 {
-            migrator.iter()
+            migrator
+                .iter()
                 .find(|migration| migration.version == version)
                 .ok_or(AutomationError::Corrupt)?
-                .checksum.to_vec()
+                .checksum
+                .to_vec()
         } else {
             checksum(HISTORICAL_SQL[(version - 20) as usize].1)
         };

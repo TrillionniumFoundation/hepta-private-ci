@@ -7,17 +7,17 @@ use codex_hepta_contracts::Sha256Digest;
 
 use crate::BoundedCircuitDefinitionV2;
 use crate::CircuitActivationStatusV2 as Status;
-use crate::circuit_state::CircuitActivationV2;
 use crate::CircuitExitV2;
 use crate::CircuitJoinV2;
 use crate::CircuitNodeKindV2;
-use crate::circuit_state::CircuitRunV2;
 use crate::CircuitStopReasonV2 as Stop;
 use crate::TaskFlowError;
 use crate::circuit_budget::CircuitWorkSettlementV2;
 use crate::circuit_join::CircuitJoinEnvelopeV2;
 use crate::circuit_profile::hash;
 use crate::circuit_profile::invalid;
+use crate::circuit_state::CircuitActivationV2;
+use crate::circuit_state::CircuitRunV2;
 
 impl CircuitRunV2 {
     #[allow(

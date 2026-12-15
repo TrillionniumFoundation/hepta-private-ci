@@ -15,11 +15,11 @@ use crate::CircuitCommandReceiptV2;
 use crate::CircuitCommandStatusV2;
 use crate::CircuitCompletionV2;
 use crate::CircuitEventV2;
-use crate::circuit_state::CircuitRunV2;
 use crate::TaskFlowError;
 use crate::circuit_history::CircuitLedgerEventV2;
 use crate::circuit_profile::hash;
 use crate::circuit_profile::invalid;
+use crate::circuit_state::CircuitRunV2;
 
 const RECOVERY_MAINTENANCE_EVENTS: u64 = 64;
 

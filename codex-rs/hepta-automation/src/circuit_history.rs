@@ -10,13 +10,13 @@ use crate::CircuitActivationStatusV2;
 use crate::CircuitCompletionV2;
 use crate::CircuitDispatchV2;
 use crate::CircuitEventV2;
-use crate::circuit_state::CircuitRunV2;
 use crate::CircuitStartV2;
 use crate::CircuitStopReasonV2;
 use crate::TaskFlowError;
 use crate::TaskFlowFence;
 use crate::circuit_profile::digest;
 use crate::circuit_profile::invalid;
+use crate::circuit_state::CircuitRunV2;
 use crate::circuit_state::CircuitWriterV2;
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]

@@ -10,7 +10,6 @@ use crate::CircuitCommandReceiptV2;
 use crate::CircuitCommandStatusV2;
 use crate::CircuitCommandV2;
 use crate::CircuitLeaseClaimV2;
-use crate::circuit_state::CircuitRunV2;
 use crate::CircuitStartV2;
 use crate::TaskFlowError;
 use crate::TaskFlowFence;
@@ -23,6 +22,7 @@ use crate::circuit_journal::unavailable;
 use crate::circuit_profile::hash;
 use crate::circuit_profile::text;
 use crate::circuit_state::CircuitCommittedTraceV2;
+use crate::circuit_state::CircuitRunV2;
 
 impl AutomationStore {
     /// Register immutable bytes under the new explicit profile. Old versions

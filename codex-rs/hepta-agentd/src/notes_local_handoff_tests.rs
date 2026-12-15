@@ -201,7 +201,8 @@ impl ColdFixture {
         .await?;
         let host = Arc::new(host);
         let config = config.with_production_writer_host(host.clone())?;
-        let sender = config.original_objective_sender(protected, Duration::from_secs(/*secs*/ 2))?;
+        let sender =
+            config.original_objective_sender(protected, Duration::from_secs(/*secs*/ 2))?;
         let writer = host.writer();
         writer.admit("pending-handoff", "test", "{}").await?;
         writer.admit("unknown-handoff", "test", "{}").await?;
@@ -352,14 +353,22 @@ async fn notes_local_handoff_real_clock_preserves_unknown_with_distinct_spawn_an
         LocalOutcomeState::Indeterminate
     );
     let runtime = host.cognitive_runtime();
-    let store = runtime.available_store().ok_or("handoff fixture cognitive store missing")?;
+    let store = runtime
+        .available_store()
+        .ok_or("handoff fixture cognitive store missing")?;
     let head = store.inspect_local_lease_head(LEASE).await?;
     assert_eq!(head.disposition, LocalLeaseHeadDisposition::Active);
-    let lease = head.head.ok_or("handoff fixture local lease head missing")?;
+    let lease = head
+        .head
+        .ok_or("handoff fixture local lease head missing")?;
     assert_eq!(lease.generation, 2);
     assert_eq!(lease.lease_sequence, 3); // active 1 -> expiry rollback -> active 2
     assert_eq!(
-        peer.receipt.lock().unwrap_or_else(|_| panic!("handoff fixture receipt mutex poisoned")).head.phase,
+        peer.receipt
+            .lock()
+            .unwrap_or_else(|_| panic!("handoff fixture receipt mutex poisoned"))
+            .head
+            .phase,
         CognitiveCheckpointPhase::Dirty
     );
     let new_cut = writer.recovery_anchor().await?;
@@ -367,7 +376,11 @@ async fn notes_local_handoff_real_clock_preserves_unknown_with_distinct_spawn_an
     // A caller holding the public writer cannot invent a different process binding.
     assert!(
         writer
-            .objective_sender_for_spawn_generation(protected.clone(), Duration::from_secs(/*secs*/ 2), 4)
+            .objective_sender_for_spawn_generation(
+                protected.clone(),
+                Duration::from_secs(/*secs*/ 2),
+                4
+            )
             .is_err()
     );
     assert!(
@@ -384,7 +397,11 @@ async fn notes_local_handoff_real_clock_preserves_unknown_with_distinct_spawn_an
         "recovered owner checkpoint",
         expiry,
     )?;
-    let current = peer.receipt.lock().unwrap_or_else(|_| panic!("handoff fixture receipt mutex poisoned")).clone();
+    let current = peer
+        .receipt
+        .lock()
+        .unwrap_or_else(|_| panic!("handoff fixture receipt mutex poisoned"))
+        .clone();
     assert_eq!(current.head.phase, CognitiveCheckpointPhase::Current);
     assert_eq!(current.head.last_current, new_cut);
     at_phase(
@@ -392,7 +409,13 @@ async fn notes_local_handoff_real_clock_preserves_unknown_with_distinct_spawn_an
         "unchanged recovered owner checkpoint",
         expiry,
     )?;
-    assert_eq!(*peer.receipt.lock().unwrap_or_else(|_| panic!("handoff fixture receipt mutex poisoned")), current); // independent ReadHead, no mutation
+    assert_eq!(
+        *peer
+            .receipt
+            .lock()
+            .unwrap_or_else(|_| panic!("handoff fixture receipt mutex poisoned")),
+        current
+    ); // independent ReadHead, no mutation
     let recovered = sender.recover_pending(request(&owner, 1)?).await?;
     assert!(sender.mark_send_started(&recovered).await.is_err());
     assert!(matches!(
@@ -424,7 +447,13 @@ async fn notes_local_handoff_real_clock_preserves_unknown_with_distinct_spawn_an
         LocalOutcomeState::Indeterminate
     );
     // Verify the new request through the original complete recovery audit too.
-    let final_cut = peer.receipt.lock().unwrap_or_else(|_| panic!("handoff fixture receipt mutex poisoned")).head.last_current.clone();
+    let final_cut = peer
+        .receipt
+        .lock()
+        .unwrap_or_else(|_| panic!("handoff fixture receipt mutex poisoned"))
+        .head
+        .last_current
+        .clone();
     let layout = config.identity().layout.clone();
     let authority = writer.authority().clone();
     store.as_ref().clone().close().await;
@@ -466,7 +495,11 @@ async fn notes_local_handoff_before_expiry_refuses_and_consumes_current_into_dir
     assert!(matches!(rejected, Err(AgentdError::GenerationFenced(_))));
     assert_eq!(peer.calls.load(Ordering::SeqCst), 0);
     assert_eq!(
-        peer.receipt.lock().unwrap_or_else(|_| panic!("handoff fixture receipt mutex poisoned")).head.phase,
+        peer.receipt
+            .lock()
+            .unwrap_or_else(|_| panic!("handoff fixture receipt mutex poisoned"))
+            .head
+            .phase,
         CognitiveCheckpointPhase::Current
     );
     let result = AgentdProductionWriterHost::open_with_protected_recovery(
@@ -485,7 +518,11 @@ async fn notes_local_handoff_before_expiry_refuses_and_consumes_current_into_dir
         ))
     ));
     assert_eq!(
-        peer.receipt.lock().unwrap_or_else(|_| panic!("handoff fixture receipt mutex poisoned")).head.phase,
+        peer.receipt
+            .lock()
+            .unwrap_or_else(|_| panic!("handoff fixture receipt mutex poisoned"))
+            .head
+            .phase,
         CognitiveCheckpointPhase::Dirty
     );
     // This consumed Current cannot be reused or reconstructed from the local hash.

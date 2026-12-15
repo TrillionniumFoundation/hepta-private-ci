@@ -22,10 +22,7 @@ impl Drop for ChildFixture {
     }
 }
 
-fn observe(
-    wait_ready: WaitReady,
-    output: &[u8],
-) -> io::Result<(io::Result<()>, Duration)> {
+fn observe(wait_ready: WaitReady, output: &[u8]) -> io::Result<(io::Result<()>, Duration)> {
     let output = std::str::from_utf8(output).map_err(io::Error::other)?;
     // The fixed shell only writes this argument, then blocks on inherited stdin.
     // Keeping the parent stdin handle prevents premature child exit after READY.

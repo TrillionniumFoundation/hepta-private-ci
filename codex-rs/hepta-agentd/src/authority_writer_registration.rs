@@ -35,5 +35,4 @@ impl HostAuthorityWriterRegistration {
         }
         Ok(())
     }
-
 }

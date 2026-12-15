@@ -10,11 +10,11 @@ use serde::Serialize;
 
 use crate::AutomationStore;
 use crate::CircuitActivationStatusV2;
-use crate::circuit_state::CircuitRunV2;
 use crate::TaskFlowError;
 use crate::circuit_profile::digest;
 use crate::circuit_profile::invalid;
 use crate::circuit_profile::text;
+use crate::circuit_state::CircuitRunV2;
 
 /// Join nodes must declare this schema on their output. Every outgoing edge
 /// therefore checks the successor's input schema against this reference format.

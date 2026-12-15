@@ -9,7 +9,6 @@ use crate::CircuitActivationStatusV2 as Status;
 use crate::CircuitBudgetV2;
 use crate::CircuitDispatchV2;
 use crate::CircuitEventV2;
-use crate::circuit_state::CircuitRunV2;
 use crate::CircuitStartV2;
 use crate::CircuitStopReasonV2 as Stop;
 use crate::TaskFlowError;
@@ -19,6 +18,7 @@ use crate::circuit_profile::hash;
 use crate::circuit_profile::invalid;
 use crate::circuit_profile::text;
 use crate::circuit_state::CircuitInstanceV2;
+use crate::circuit_state::CircuitRunV2;
 use crate::circuit_state::CircuitWriterV2;
 
 impl CircuitRunV2 {

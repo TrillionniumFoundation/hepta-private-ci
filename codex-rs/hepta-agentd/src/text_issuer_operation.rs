@@ -8,4 +8,3 @@ pub enum TextIssuerOperation {
     Sign,
     Lookup,
 }
-

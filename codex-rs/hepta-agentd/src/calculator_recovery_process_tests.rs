@@ -30,7 +30,10 @@ fn calculator_recovery_process_rejects_unsafe_or_mismatched_executable_before_st
     selected.helper_sha256 = Sha256Digest::for_bytes(b"different executable");
     assert!(ProcessRecoveryChannel::prepare(selected).is_err());
     let selected = launch(directory.path())?;
-    std::fs::set_permissions(&selected.helper, std::fs::Permissions::from_mode(/*mode*/ 0o777))?;
+    std::fs::set_permissions(
+        &selected.helper,
+        std::fs::Permissions::from_mode(/*mode*/ 0o777),
+    )?;
     assert!(ProcessRecoveryChannel::prepare(selected).is_err());
     let mut selected = launch(directory.path())?;
     let link = directory.path().join("linked-helper");
@@ -77,10 +80,8 @@ fn calculator_helper_wait_ready_rejects_wrong_marker() -> io::Result<()> {
 }
 
 #[test]
-fn calculator_helper_wait_ready_incomplete_marker_keeps_original_total_budget()
--> io::Result<()> {
+fn calculator_helper_wait_ready_incomplete_marker_keeps_original_total_budget() -> io::Result<()> {
     crate::helper_readiness_test_support::incomplete_marker_keeps_original_total_budget(
-        wait_ready,
-        READY,
+        wait_ready, READY,
     )
 }

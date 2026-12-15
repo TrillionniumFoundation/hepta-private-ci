@@ -21,10 +21,22 @@ async fn unleased_owner(
         WorkspaceBinding::new(workspace.clone(), &fleet)?,
         ResourceBudget::local_default(),
     )?)?;
-    registry.compare_and_transition(&owner, /*expected_generation*/ 0, AgentLifecycle::Starting)?;
+    registry.compare_and_transition(
+        &owner,
+        /*expected_generation*/ 0,
+        AgentLifecycle::Starting,
+    )?;
     if spawn_generation == 3 {
-        registry.compare_and_transition(&owner, /*expected_generation*/ 1, AgentLifecycle::Failed)?;
-        registry.compare_and_transition(&owner, /*expected_generation*/ 2, AgentLifecycle::Starting)?;
+        registry.compare_and_transition(
+            &owner,
+            /*expected_generation*/ 1,
+            AgentLifecycle::Failed,
+        )?;
+        registry.compare_and_transition(
+            &owner,
+            /*expected_generation*/ 2,
+            AgentLifecycle::Starting,
+        )?;
     } else {
         assert_eq!(spawn_generation, 1);
     }
@@ -61,11 +73,7 @@ struct RevocableProcessVerifier {
 }
 
 impl ProductionAuthorityVerifier for RevocableProcessVerifier {
-    fn verify(
-        &self,
-        authority: &ProductionAuthorityLease,
-        owner: &AgentId,
-    ) -> Result<(), String> {
+    fn verify(&self, authority: &ProductionAuthorityLease, owner: &AgentId) -> Result<(), String> {
         self.original.verify(authority, owner)
     }
 
@@ -87,8 +95,8 @@ impl ProductionAuthorityVerifier for RevocableProcessVerifier {
 }
 
 #[tokio::test]
-async fn ordinary_writer_attachment_keeps_distinct_generation_fence()
--> Result<(), Box<dyn Error>> {
+async fn ordinary_writer_attachment_keeps_distinct_generation_fence() -> Result<(), Box<dyn Error>>
+{
     let (_directory, config, cut) = unleased_owner(/*spawn_generation*/ 3).await?;
     let grant = authority(&config.identity().agent_id, /*local*/ 1, now()? + 300)?;
     let peer = checkpoint(cut, &grant, /*local*/ 1)?;
@@ -150,8 +158,8 @@ async fn registered_writer_attachment_accepts_authenticated_distinct_generations
 }
 
 #[tokio::test]
-async fn registered_writer_attachment_rechecks_sender_after_factory()
--> Result<(), Box<dyn Error>> {
+async fn registered_writer_attachment_rechecks_sender_after_factory() -> Result<(), Box<dyn Error>>
+{
     let (_directory, config, cut) = unleased_owner(/*spawn_generation*/ 3).await?;
     let grant = authority(&config.identity().agent_id, /*local*/ 1, now()? + 300)?;
     let peer = checkpoint(cut, &grant, /*local*/ 1)?;
@@ -170,7 +178,9 @@ async fn registered_writer_attachment_rechecks_sender_after_factory()
     .await?;
     let host = Arc::new(host);
     let calls = peer.calls.load(Ordering::SeqCst);
-    verifier.sender_revoked.store(/*val*/ true, Ordering::SeqCst);
+    verifier
+        .sender_revoked
+        .store(/*val*/ true, Ordering::SeqCst);
     assert!(matches!(
         config
             .with_registered_production_writer_host(Arc::clone(&host))
@@ -191,8 +201,7 @@ async fn registered_writer_attachment_rechecks_sender_after_factory()
 
 #[cfg(feature = "qualification-cognitive-write")]
 #[tokio::test]
-async fn qualification_writer_cannot_enter_registered_attachment()
--> Result<(), Box<dyn Error>> {
+async fn qualification_writer_cannot_enter_registered_attachment() -> Result<(), Box<dyn Error>> {
     let (_directory, config, _cut) = unleased_owner(/*spawn_generation*/ 1).await?;
     let grant = authority(&config.identity().agent_id, /*local*/ 1, now()? + 300)?;
     let store = CognitiveStore::open(&config.identity().layout).await?;
@@ -231,11 +240,7 @@ struct RevocableRuntimeVerifier {
 }
 
 impl ProductionAuthorityVerifier for RevocableRuntimeVerifier {
-    fn verify(
-        &self,
-        authority: &ProductionAuthorityLease,
-        owner: &AgentId,
-    ) -> Result<(), String> {
+    fn verify(&self, authority: &ProductionAuthorityLease, owner: &AgentId) -> Result<(), String> {
         self.original.verify(authority, owner)?;
         if self.revoked.load(Ordering::SeqCst) {
             return Err("operation fixture authority was revoked".to_string());
@@ -307,7 +312,9 @@ async fn check_attachment_after_notes_recovery(
     };
     let target = Arc::new(ProductionNotesTarget::new(
         identity.clone(),
-        Arc::new(crate::AgentdNotesChannel::from_private_channels(effect, recovery)?),
+        Arc::new(crate::AgentdNotesChannel::from_private_channels(
+            effect, recovery,
+        )?),
     )?);
     let observer = crate::AgentdNotesDocumentObserver::new(target.document_observer());
     let final_use_path = directory.path().join("recovery-attachment-final-use");
@@ -362,7 +369,9 @@ async fn check_attachment_after_notes_recovery(
         match case {
             RecoveryAttachmentCase::KeepAuthority => {}
             RecoveryAttachmentCase::RevokeRuntimeAuthority => {
-                runtime_for_peer.revoked.store(/*val*/ true, Ordering::SeqCst);
+                runtime_for_peer
+                    .revoked
+                    .store(/*val*/ true, Ordering::SeqCst);
             }
             RecoveryAttachmentCase::RevokeOriginalSender => {
                 original_for_peer
@@ -441,8 +450,8 @@ async fn operation_attachment_rechecks_runtime_authority_after_recovery()
 }
 
 #[tokio::test]
-async fn operation_attachment_rechecks_original_sender_after_recovery()
--> Result<(), Box<dyn Error>> {
+async fn operation_attachment_rechecks_original_sender_after_recovery() -> Result<(), Box<dyn Error>>
+{
     check_attachment_after_notes_recovery(RecoveryAttachmentCase::RevokeOriginalSender).await
 }
 
@@ -463,23 +472,19 @@ struct OperationPairRuntimeVerifier {
 }
 
 impl ProductionAuthorityVerifier for OperationPairRuntimeVerifier {
-    fn verify(
-        &self,
-        authority: &ProductionAuthorityLease,
-        owner: &AgentId,
-    ) -> Result<(), String> {
+    fn verify(&self, authority: &ProductionAuthorityLease, owner: &AgentId) -> Result<(), String> {
         self.original.verify(authority, owner)?;
         self.calls.fetch_add(1, Ordering::SeqCst);
         if let Some(original) = &self.revoke_original {
-            original.sender_revoked.store(/*val*/ true, Ordering::SeqCst);
+            original
+                .sender_revoked
+                .store(/*val*/ true, Ordering::SeqCst);
         }
         Ok(())
     }
 }
 
-async fn check_atomic_operation_pair(
-    case: OperationPairCase,
-) -> Result<(), Box<dyn Error>> {
+async fn check_atomic_operation_pair(case: OperationPairCase) -> Result<(), Box<dyn Error>> {
     use codex_hepta_memory::NotesTargetIdentity;
     use codex_hepta_memory::ProductionNotesTarget;
     use std::io::Read as _;
@@ -530,7 +535,9 @@ async fn check_atomic_operation_pair(
             task_id: 1,
             incarnation: "8".repeat(32),
         },
-        Arc::new(crate::AgentdNotesChannel::from_private_channels(effect, recovery)?),
+        Arc::new(crate::AgentdNotesChannel::from_private_channels(
+            effect, recovery,
+        )?),
     )?);
     let final_use_path = directory.path().join("atomic-operation-pair-final-use");
     fs::create_dir(&final_use_path)?;

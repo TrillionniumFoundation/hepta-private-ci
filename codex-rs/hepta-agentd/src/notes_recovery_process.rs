@@ -28,9 +28,9 @@ use codex_hepta_memory::NotesTargetIdentity;
 use codex_hepta_types::StableId;
 
 use crate::AgentdError;
-use crate::calculator_deadline::Deadline;
 use crate::AgentdNotesRecoveryChannel;
 use crate::AgentdProductionWriterHost;
+use crate::calculator_deadline::Deadline;
 
 const READY: &[u8] = b"TRILL_NOTES_RECOVERY_READY_V1\n";
 const MAX_HELPER_BYTES: u64 = 128 * 1024 * 1024;
@@ -134,7 +134,9 @@ impl ProcessRecoveryChannel {
         executable.write_all(&bytes)?;
         // SAFETY: fd remains owned by executable. The bytes are immutable
         // before any child receives access to the executable.
-        if unsafe { libc::fchmod(fd, /*mode*/ 0o500) } != 0
+        if unsafe {
+            libc::fchmod(fd, /*mode*/ 0o500)
+        } != 0
             || unsafe {
                 libc::fcntl(
                     fd,
@@ -330,7 +332,13 @@ fn wait_ready(mut pipe: std::process::ChildStdout, child: &mut Child) -> io::Res
             revents: 0,
         };
         // SAFETY: one initialized pollfd remains live for this bounded poll.
-        let result = unsafe { libc::poll(&mut poll, /*nfds*/ 1, left.as_millis().min(/*other*/ 2000) as i32 + 1) };
+        let result = unsafe {
+            libc::poll(
+                &mut poll,
+                /*nfds*/ 1,
+                left.as_millis().min(/*other*/ 2000) as i32 + 1,
+            )
+        };
         if result < 0 {
             let error = io::Error::last_os_error();
             if error.kind() != io::ErrorKind::Interrupted {

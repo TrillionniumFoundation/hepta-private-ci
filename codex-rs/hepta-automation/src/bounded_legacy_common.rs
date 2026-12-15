@@ -1,15 +1,18 @@
 //! Existing common-row open checks at the historical schema-20 boundary.
 //! Called only while the import transaction holds BEGIN IMMEDIATE, before DDL.
 //! No bounded or neural rows are trusted here; those are checked after copy.
+use crate::AutomationError;
+use crate::TaskFlowError;
+use crate::bounded_legacy::unavailable;
+use crate::taskflow::verify_taskflow_store;
 use codex_hepta_contracts::AgentId;
 use sqlx::Row;
 use sqlx::SqlitePool;
-use crate::AutomationError;
-use crate::TaskFlowError;
-use crate::taskflow::verify_taskflow_store;
-use crate::bounded_legacy::unavailable;
 
-pub(crate) async fn verify(pool: &SqlitePool, owner_agent_id: &AgentId) -> Result<(), AutomationError> {
+pub(crate) async fn verify(
+    pool: &SqlitePool,
+    owner_agent_id: &AgentId,
+) -> Result<(), AutomationError> {
     let quick_check = sqlx::query_scalar::<_, String>("PRAGMA quick_check(1)")
         .fetch_all(pool)
         .await

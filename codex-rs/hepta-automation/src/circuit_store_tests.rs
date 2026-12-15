@@ -352,10 +352,12 @@ async fn corrupt_projection_and_removed_event_tail_are_never_recovered_as_succes
         );
         match fault {
             "projection" => {
-                sqlx::query("UPDATE bounded_circuit_v2_runs SET state_json = '{}' WHERE run_id = 'run-1'")
-                    .execute(store.taskflow_pool())
-                    .await
-                    .expect("projection corruption");
+                sqlx::query(
+                    "UPDATE bounded_circuit_v2_runs SET state_json = '{}' WHERE run_id = 'run-1'",
+                )
+                .execute(store.taskflow_pool())
+                .await
+                .expect("projection corruption");
             }
             "tail" => {
                 sqlx::query("DROP TRIGGER bounded_circuit_v2_event_no_delete")

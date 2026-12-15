@@ -44,4 +44,3 @@ pub(crate) fn validate_lane_paths(paths: &[&std::path::PathBuf], peer_gid: u32) 
     }
     Ok(())
 }
-
