@@ -134,8 +134,10 @@ def validate(args,temp):
         execute('ledger','portable.py','verify',*flags,'--result',ROOT/'ledger/portable_results')
         execute('activation','verify.py',*flags,'--ledger',ROOT/'ledger','--telecom',ROOT/'telecom',
                 '--result',ROOT/'activation/results')
+    execute('capacity','check.py',*([args.run] if args.run else []))
     execute('dual','check.py',*([args.run] if args.run else []))
     if args.deep and args.run and args.hepta and args.tau:
+        assert json.loads(execute('capacity','replay.py',args.run,args.tau,args.hepta))==read('capacity/replay.json')
         assert json.loads(execute('dual','factor.py',args.run,args.tau))==read('dual/factor.json')
         for variant,file in [('purge','purge_replay'),('packed','replay')]:
             assert json.loads(execute('dual','replay.py',args.run,args.tau,args.hepta,variant))==read('dual/'+file+'.json')
