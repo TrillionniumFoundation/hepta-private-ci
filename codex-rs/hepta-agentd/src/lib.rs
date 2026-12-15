@@ -9,6 +9,8 @@ mod authority_host_bootstrap;
 #[cfg(target_os = "linux")]
 mod authority_host_bootstrap_seal;
 #[cfg(target_os = "linux")]
+mod authority_host_fresh;
+#[cfg(target_os = "linux")]
 mod authority_host_receiver_identity;
 #[cfg(target_os = "linux")]
 mod authority_host_receiver_validation;
@@ -222,6 +224,8 @@ pub mod test_support;
 mod topology_plasticity_host;
 
 pub use authbus_ingress::authbus_text_claims;
+#[cfg(target_os = "linux")]
+pub use authority_host_fresh::FreshHostCognitiveState;
 pub use browser_servo::BrowserFinalUseInvocation;
 pub use browser_servo::BrowserServoCall;
 pub use browser_servo::BrowserServoError;
@@ -330,6 +334,10 @@ pub use config::HEPTA_AGENT_HOME_ENV;
 pub use config::HEPTA_AGENT_ID_ENV;
 pub use config::HEPTA_AGENT_RUN_ROOT_ENV;
 pub use config::HEPTA_COGNITIVE_RETRIEVAL_MODE_ENV;
+#[cfg(target_os = "linux")]
+pub use config::PreparedRootAgentdConfig;
+#[cfg(target_os = "linux")]
+pub use config::drop_root_native_owner_credentials;
 #[cfg(target_os = "linux")]
 pub use cpu_policy::CPU_POLICY_INTERVAL_NS;
 #[cfg(target_os = "linux")]
