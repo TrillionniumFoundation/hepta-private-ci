@@ -90,3 +90,58 @@ fn active_pointer_publication_replaces_private_file_and_resolves_each_generation
     }
     Ok(())
 }
+
+#[test]
+fn cognitive_open_guard_pins_private_root_until_last_owner_drops()
+-> Result<(), Box<dyn std::error::Error>> {
+    use super::super::CognitiveStoreOpenGuard;
+
+    let temporary = tempfile::tempdir()?;
+    let root = temporary.path().join("private-memory");
+    drop(create_private_state_directory(&root)?);
+    let root = root.canonicalize()?;
+    let moved = temporary.path().join("moved-memory");
+
+    let shared = CognitiveStoreOpenGuard::acquire_shared(&root)?;
+    assert!(std::fs::rename(&root, &moved).is_err());
+    assert!(CognitiveStoreOpenGuard::acquire_exclusive(&root).is_err());
+    let retained = std::sync::Arc::clone(&shared);
+    drop(shared);
+    assert!(std::fs::rename(&root, &moved).is_err());
+    drop(retained);
+
+    let exclusive = CognitiveStoreOpenGuard::acquire_exclusive(&root)?;
+    assert!(CognitiveStoreOpenGuard::acquire_shared(&root).is_err());
+    assert!(std::fs::rename(&root, &moved).is_err());
+    drop(exclusive);
+    std::fs::rename(&root, &moved)?;
+    assert!(!root.exists());
+    assert!(moved.is_dir());
+    Ok(())
+}
+
+#[test]
+fn cognitive_open_guard_rejects_hard_linked_lock_without_changing_bytes()
+-> Result<(), Box<dyn std::error::Error>> {
+    use super::super::COGNITIVE_STORE_LOCK_FILENAME;
+    use super::super::CognitiveStoreOpenGuard;
+
+    let temporary = tempfile::tempdir()?;
+    let root = temporary.path().join("private-memory");
+    let directory = create_private_state_directory(&root)?;
+    let root = root.canonicalize()?;
+    let mut file = create_private_state_child(&directory, COGNITIVE_STORE_LOCK_FILENAME)?;
+    file.write_all(b"existing lock bytes")?;
+    file.sync_all()?;
+    drop(file);
+    drop(directory);
+    let path = root.join(COGNITIVE_STORE_LOCK_FILENAME);
+    let other = root.join("linked-lock");
+    std::fs::hard_link(&path, &other)?;
+
+    assert!(CognitiveStoreOpenGuard::acquire_shared(&root).is_err());
+    assert!(CognitiveStoreOpenGuard::acquire_exclusive(&root).is_err());
+    assert_eq!(std::fs::read(&path)?, b"existing lock bytes");
+    assert_eq!(std::fs::read(&other)?, b"existing lock bytes");
+    Ok(())
+}
