@@ -1,0 +1,117 @@
+{
+  "binding": {
+    "duplicate_idempotent": true,
+    "late_after_close": true,
+    "rejected_without_mutation": 14,
+    "unique_results": 8
+  },
+  "counterexamples": {
+    "closed_loop": {
+      "child": [
+        [
+          "start",
+          1,
+          0
+        ],
+        [
+          "right",
+          0,
+          1
+        ]
+      ],
+      "full_difference": 1,
+      "one_step_difference": 0,
+      "parent": [
+        [
+          "start",
+          0,
+          0
+        ],
+        [
+          "left",
+          0,
+          0
+        ]
+      ]
+    },
+    "delay_selection": {
+      "all_dispatched_mean": {
+        "decimal": 0.0,
+        "exact": "0"
+      },
+      "complete_case_mean": {
+        "decimal": 1.0,
+        "exact": "1"
+      },
+      "true_difference": 0
+    },
+    "equivalent_programs": {
+      "equal": true,
+      "explored": 2,
+      "trace": null
+    },
+    "frozen_task": {
+      "old": {
+        "after": "576b4cdc8982a5cf4425b8114bd447d6af494ccc90493df1042bd08dcb133af2",
+        "before": "576b4cdc8982a5cf4425b8114bd447d6af494ccc90493df1042bd08dcb133af2",
+        "equal": true
+      }
+    },
+    "non_equivalence": {
+      "equal": false,
+      "explored": 3,
+      "left_output": [
+        0,
+        "query",
+        1
+      ],
+      "right_output": [
+        1,
+        "query",
+        1
+      ],
+      "trace": [
+        "positive",
+        "negative",
+        "ask"
+      ]
+    },
+    "shared_mutation": {
+      "old": {
+        "after": "9e9359bc2c4c20b05a0e095d97a7db6ba9703dc757f8334f89f0472654b72f3b",
+        "before": "576b4cdc8982a5cf4425b8114bd447d6af494ccc90493df1042bd08dcb133af2",
+        "equal": false
+      }
+    }
+  },
+  "estimator": {
+    "empirical_moment_checks": 170,
+    "missing_assignment_checks": 4096,
+    "payoff_resource_pairs": 81,
+    "rational_mgf_checks": 810
+  },
+  "lineage": {
+    "attempts": 2,
+    "duplicate_and_stale_rejected": true,
+    "external_aliasing_absent": true,
+    "old_task_mutation_rejected": true,
+    "successful_updates": 1
+  },
+  "optional": {
+    "alpha": {
+      "decimal": 0.025,
+      "exact": "1/40"
+    },
+    "error": {
+      "decimal": 0.0016352522635308933,
+      "exact": "21925148266426091998772602171320360198150167381780245288568701693414124794815886570479940116124184983188549810793947157585021643205870900890121052010161/13407807929942597099574024998205846127479365820592393377723561443721764030073546976801874298166903427690031858186486050853753882811946569946433649006084096"
+    },
+    "first_possible": 18,
+    "n": 512
+  },
+  "reservations": {
+    "receipts_never_create_capital": true,
+    "tables_assignments_orders": 3072,
+    "zero_capital_cannot_explore": true
+  }
+}
