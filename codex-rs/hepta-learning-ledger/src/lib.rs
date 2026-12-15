@@ -15,6 +15,7 @@ mod causal_v2;
 mod cell_split;
 mod checkpoint;
 mod dataset_receipt_v3;
+mod dataset_records;
 mod durable;
 mod durable_codec;
 mod durable_lock;
@@ -86,7 +87,17 @@ pub use dataset_receipt_v3::verify_dataset_snapshot_receipt_v3;
 pub use durable::DurableLedger;
 pub use durable::DurableLedgerError;
 pub use durable::LedgerAnchor;
+#[cfg(unix)]
+pub use durable::LedgerReadOnlyCutV1;
+#[cfg(unix)]
+pub use durable::LedgerReadOnlyObservationV1;
 pub use durable::LedgerRecovery;
+#[cfg(unix)]
+pub use durable::ReadOnlyLedgerViewV1;
+#[cfg(unix)]
+pub use durable::decode_readonly_ledger_data_v1;
+#[cfg(unix)]
+pub use durable::encode_readonly_ledger_data_v1;
 pub use durable::inspect_ledger;
 pub use error::LedgerError;
 pub use journal::DurableLearningJournal;
