@@ -23,7 +23,13 @@
 | [QUALITY_REPORT_ZH.md](QUALITY_REPORT_ZH.md) | 输出质量概率的可行性与不可行性 |
 | [CONSTRAINED_REPORT_ZH.md](CONSTRAINED_REPORT_ZH.md) · [独立复核](CONSTRAINED_REVIEW_ZH.md) | 质量约束最优控制与保存策略 |
 | [DYNAMIC_RISK_BUDGET_ZH.md](DYNAMIC_RISK_BUDGET_ZH.md) | 动态失败预算与逐路径验证 |
+| [TRANSITION_ROBUSTNESS_ZH.md](TRANSITION_ROBUSTNESS_ZH.md) | 固定支持转移误差、稳健质量可达性与完整路径误差界 |
+| [GENERAL_NDU_SENSITIVITY_ZH.md](GENERAL_NDU_SENSITIVITY_ZH.md) | 条件矩、Z 求解、参数全导数与表示残差 |
+| [MONOTONE_NDU_RECURSION_ZH.md](MONOTONE_NDU_RECURSION_ZH.md) · [数值核验](MONOTONE_CE_REPORT_ZH.md) | 单调条件 CE 递归、完整导数及 528 对差分 |
+| [COVARIANCE_ADMISSION_ZH.md](COVARIANCE_ADMISSION_ZH.md) · [静态审阅](COVARIANCE_REVIEW_ZH.md) | 完整协方差的精确半正定准入；crate gate 尚未观察到结果 |
 | [HIA 原生预算核](hia_reserve/README.md) | HIA 源、机器码和实际执行证据 |
+| [CI_OBSERVATIONS.md](CI_OBSERVATIONS.md) | 已观察的 CI、原作业回收状态和未确认事项 |
+| [INTEGRATION_REVIEW_ZH.md](INTEGRATION_REVIEW_ZH.md) | 实际调用者、动作/单位契约与尚缺的真实生成 collector |
 
 较大的完整结果以无损原件 [RISK_RESULTS.json.gz](RISK_RESULTS.json.gz) 和 [COST_RESULTS.json.gz](COST_RESULTS.json.gz) 保存，遵守每个 blob 的 512000-byte 限制，未改变限制或 allowlist。`RESULT_ARCHIVES.json` 记录原始 bytes 与压缩件的长度、SHA-256。解压后逐字节恢复原始记录，没有重新格式化、删样本或改变参数。
 
@@ -120,6 +126,18 @@ flowchart TD
 
 128 个梯度差分、完整路径指数矩恒等式通过；独立复核另执行 3,456 个 policy/context 回放、288 个初始策略回放和 28 个方向导数检查。该阶段实际 wall 42.685 秒，暖启动另使用此前 27.032 秒训练的参数。结果支持非线性梯度与递推正确性，尚不支持风险训练普遍优于期望训练。
 
+## 一般 NDU 的条件矩梯度
+
+仓库规定的条件回归满足 `Z Sigma = B`。当参数同时改变条件概率、未来效用和噪声坐标时，正确微分为 `dZ = (dB - Z dSigma) Sigma^-1`。只对 B 求导会漏掉条件协方差变化；目标中的显式 Sigma 也要单独求导。该式要求所选条件协方差可逆，奇异/正则化或离散投影 profile 须另定语义。
+
+冻结的 `ndu_moment_gradient.py` 对 **32 个情境、384 对参数差分**完成检查。独立完整方差目标的梯度最大偏差 `7.45e-12`，直接矩求解目标偏差 `8.04e-12`；漏掉 `-Z dSigma` 的负对照在 **32/32** 情境被发现。另有多行 VJP、噪声坐标变换与奇异表示边界检查，见 `MOMENT_GRADIENT_RESULTS.json`。这完成一个明确有限 profile 的导数推导和数值验证，没有训练新的生成器，也没有实现通用 NDU 自动微分后端。
+
+两个边界结果直接影响后续实现。四结果反例中可以同时出现 `Sigma=I`、`B=Z=0` 和非零未来效用残差：仅用 Z 无法表示完整 martingale innovation。另一反例中，显式 quadratic Euler 的未来效用偏导为 **-0.0366**，破坏单调性。一般递归求解因此还需要充分噪声表示及单调的离散方法；小回归残差不能代替这些条件。
+
+为处理这个具体单调性问题，另行注册 `T=c+exp(-beta*dt) CE_eta,p(u)`。对固定当前条件，未来效用偏导为非负的折扣倾斜概率，sup 范数 Lipschitz 常数为折扣 d；嵌套条件算子保持递归时间一致性。原反例的第一分支偏导变为 **+0.023916**。它改变有限 dt 的目标，沿路径变化的 eta 或 discount 一般也不能沿用旧 terminal exponential LP。
+
+该新 profile 的源码和协议在首次数值执行前推送到 GitHub。实际用 V8 JavaScript 完成 **24/24 情境、528 对中心差分**，完整梯度误差最多 `2.87e-11`，192 组排序及 192 组 Lipschitz 检查的违反量均为零。遗漏 eta 直接项或联合概率 score 的两项负对照各在 **24/24** 情境被检出。完整结果保存在 `MONOTONE_CE_RESULTS.json`，未进行训练或神经生成；这也不等于多步求解器或 PDE 收敛验证。
+
 ## 工作量前沿与质量约束
 
 成本复核包含 6,400 个 policy/context 检查和 368 个独立两支持 LP 检查。学习策略的随机化预期工作量前沿高于所比较的基线；但其凸包只使用 B=1 立即输出与 B=5 完整策略两个端点。在平均工作量 2 时，约 **74.44%** 请求立即输出零质量结果，其余执行 B=5 策略。因此该前沿不能直接用于承诺每个请求质量的服务。同 cap 的 B=2 下，学习策略比一步展望低 **0.011357**；原始数据全部保留。
@@ -134,6 +152,23 @@ flowchart TD
 
 图直接读取原始结果；[SVG](SUMMARY_FIGURE.svg)、[数据与哈希](SUMMARY_FIGURE.json) 和 [绘图程序](plot_summary.py) 一同保留。
 
+## 转移误差下的质量保证
+
+对原条件转移每一行，固定原正概率支持并容许 `TV(q,p)=L1(q-p)/2 <= delta`，各时间/增广状态/动作的不确定行可独立选择，nature 观察实际动作。半径是预设敏感度，不是数据估计的置信区间，也不覆盖新支持。源码、协议和理论先推送，再执行全部 128 个 context 及 22 个保存控制器。
+
+| 每行 TV 半径 | 稳健质量可行 context /128 | 原 expected 策略仍合格 /11 | 原 entropic 策略仍合格 /11 |
+| ---: | ---: | ---: | ---: |
+| 0 | 11 | 11 | 11 |
+| 0.001 | 11 | 3 | 3 |
+| 0.01 | 9 | 2 | 2 |
+| 0.05 | 0 | 0 | 0 |
+
+半径 0.001 时仍有 11 个稳健可行情境，原效用最优策略却各只剩 3 个满足质量约束，表明原策略所留余量不足。半径 0.05 时，在此歧义集合与五单位预算下，已没有能够保证成功率 0.9 的控制器。失败与收益各用自己的最坏转移，不把两个极值当成同一扰动的同时结果。
+
+行极值通过有证明的概率质量转移求得，并与 **64 个独立小支持 LP** 对照，最大目标偏差 `1.11e-16`。固定策略及稳健质量动作表的前向见证误差最多 `4.45e-16`；原数据、全部不利半径和不可行情境保留在 `ROBUSTNESS_RESULTS.json`。本阶段没有重训或重解原约束 LP。
+
+稳健失败预算把每行动作后的平均分配改为该行不确定集内的最坏平均分配。另已证明同一完整策略、共同状态空间和逐行 TV 上界下，路径事件概率偏差最多 `epsilon=1-product(1-delta_k)`；名义成功率至少 `0.9+epsilon` 是充分条件。这个全支持理论界需要扩展状态上的策略已定义，不能自动补齐运行时漏支持处理。
+
 ## 动态质量承诺与 HIA 执行
 
 失败预算应沿反馈分支更新。随机动作和后继均进入条件：`pi_emit * failure(x) + sum_a pi_a sum_x' K_a(x,x') b(a,x') <= b`。预算超鞅且终端预算支配失败指标，保证初始承诺；任何可行策略也能用条件失败概率构造此预算。
@@ -146,14 +181,19 @@ HIA 小核以 20 个 u32 参数检查当前输出及最多 16 个后继的预算
 
 ## 接口限制与验收标准
 
+另一个已实现的修复是 action covariance 准入：原测试的两项 variance=0.25、covariance=8 不能构成协方差矩阵。新增模块在原身份与 digest 检查后，对完整声明 profile 先做精确 Cauchy 检查，再用有界整数消元验证整体半正定性。它支持奇异矩阵，算术超界明确返回 `Arithmetic`；部分矩阵现在会更早被拒绝。静态证明与审阅已完成，相关 crate 的原始测试作业已启动但结果回收超时，故没有计作测试通过。该准入修复也不改变后续贪心组合的最优性范围。
+
 solver 拥有不可替换的模型，接受概率质量容差后归一化。既有 feedback owner 只支持一个固定成本 refinement，比较带 `1e-12` margin；solver 支持多个状态相关动作和成本，用严格 `>`。integration 使用共同支持的子集。一般调用必须保留动作身份和版本，不能丢弃 `Refine(index)` 的 index。
 
 MP1/feedback 的 tuple 顺序是 text/audio/image/video，rollout mask 位序是 text/image/audio/video，应按名称映射。caller 提供的 digest 不证明模型实际执行或输出质量，需连接 runtime receipt 与真实 artifact。
 
+新增只读集成复核没有发现已经发生的 audio/image 交换；它确认尚未找到负责这条转换的真实 collector。新 solver 当前调用者是数值 driver、单测和共同子集的 feedback integration。一般 `Refine(index)`、联合状态变化、物理资源单位及比较容差，还需由真实生成 runner 明确定义，不能把测试反馈摘要视为实际生成轨迹。
+
 | 未闭合目标 | 完成条件 |
 | --- | --- |
 | GitHub 主分支资格 | 原生 166 tests、differential、格式与 scoped fix 已通过；主分支 required CI 与合并资格单独核验 |
-| 一般递归 NDU 梯度 | 明确偏好递归及时间一致性，包含条件概率律与 Z 求解的正确导数 |
+| 一般递归 NDU | 条件矩全导数和特定单调 CE profile 已推导并验证；通用 profile 的噪声表示、多步稳定求解与实际自动微分后端待完成 |
+| 协方差修复资格 | 完整矩阵精确准入与静态审阅已提交；需追回 prompt-optimizer crate 的真实 fmt/test/fix 结果 |
 | 生成器权重更新 | encoder/共享生成器/decoder 实际更新，同初值、同数据、同总预算对照 |
 | 四模态生成 | 独立输入产出可读取的文字、声音、图片、视频，评价一致性、覆盖和同步 |
 | 状态与成本 | 独立校验状态充分性、缺失后继、真实耗时/内存/能耗、罕见失败及超支 |
