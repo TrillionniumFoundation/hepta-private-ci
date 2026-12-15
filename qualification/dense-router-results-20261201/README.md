@@ -43,6 +43,20 @@ The complete archives retain every candidate, all four interventions (intact, cu
 | `LOCAL_FULL_WITH_ELFS.zip` | 4,563,583 | `22d6ba01428dda77f2bcc121f3119ce5847fb0668fe2dc09650462e695ee7e8b` |
 | `CI_ORIGINAL_46542852977.zip` | 1,178,759 | `78a7b7036a4fac2f49d8a8821a92c788ea0c78db61b12f8f15a2bce301d1a2c0` |
 
+Both original ZIPs are tracked as ordered pieces of at most 500,000 bytes in
+corresponding `.zip.parts/` directories. The manifests bind all piece hashes and
+the complete original ZIP byte count, SHA-256 and Git blob identity. Restore to
+new paths outside this checkout before opening the archives:
+
+```bash
+python3 scripts/restore_blob_parts.py qualification/dense-router-results-20261201/LOCAL_FULL_WITH_ELFS.zip.parts/manifest.json --output /tmp/hepta-router-local-full.zip
+python3 scripts/restore_blob_parts.py qualification/dense-router-results-20261201/CI_ORIGINAL_46542852977.zip.parts/manifest.json --output /tmp/hepta-router-ci-original.zip
+```
+
+The restorer verifies all bytes before publishing either output and refuses to
+overwrite an existing destination. The existing 512,000-byte file policy and
+original Git history remain unchanged.
+
 The local archive has 1,048 files, with 1,047 outer manifest entries verified by rereading ZIP bytes. Its unmodified original execution contains 1,032 files, including a 1,031-entry manifest that was fully checked before packaging. It also preserves the three actual release ELFs, pre-tool and post-tool Rust source, final diff and preparation logs. The original CI ZIP has 1,032 files and all 1,031 manifest entries verified; its GitHub artifact ID is `15437419415`. Neither archive is regenerated from a summary.
 
 Actual local executable SHA-256:
