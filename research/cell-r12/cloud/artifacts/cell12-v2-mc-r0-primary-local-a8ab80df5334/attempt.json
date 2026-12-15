@@ -1,0 +1,136 @@
+{
+  "actual_numpy": "2.3.5",
+  "actual_provider": "chatgpt-cloud-linux",
+  "artifact_bytes": 31679,
+  "artifact_sha256": "2e2ec006b76c888fa1eaddb843f0fd4ef43ed4706c3f6de868782053b1b41a30",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "/workspace/scratch/b7480e105030/hepta-runtime-r12/research/cell-r12/cloud/jobs/mc-rep0-primary-local.py"
+  ],
+  "complete": true,
+  "conditions": [
+    "adaptive"
+  ],
+  "elapsed_seconds": 41.83523263499956,
+  "ended_utc": "2026-12-15T03:31:32.304276+00:00",
+  "execution_id": "e97e3dbc4a8640d494af7022e89b51a0",
+  "fallback_reason": "Runtime operator became unreachable; all h read/status calls returned internal errors",
+  "max_environment_steps": 78800,
+  "numeric_backend": {
+    "Build Dependencies": {
+      "blas": {
+        "detection method": "pkgconfig",
+        "found": true,
+        "include directory": "/opt/_internal/cpython-3.12.12/lib/python3.12/site-packages/scipy_openblas64/include",
+        "lib directory": "/opt/_internal/cpython-3.12.12/lib/python3.12/site-packages/scipy_openblas64/lib",
+        "name": "scipy-openblas",
+        "openblas configuration": "OpenBLAS 0.3.30  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=64",
+        "pc file directory": "/project/.openblas",
+        "version": "0.3.30"
+      },
+      "lapack": {
+        "detection method": "pkgconfig",
+        "found": true,
+        "include directory": "/opt/_internal/cpython-3.12.12/lib/python3.12/site-packages/scipy_openblas64/include",
+        "lib directory": "/opt/_internal/cpython-3.12.12/lib/python3.12/site-packages/scipy_openblas64/lib",
+        "name": "scipy-openblas",
+        "openblas configuration": "OpenBLAS 0.3.30  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=64",
+        "pc file directory": "/project/.openblas",
+        "version": "0.3.30"
+      }
+    },
+    "Compilers": {
+      "c": {
+        "commands": "cc",
+        "linker": "ld.bfd",
+        "name": "gcc",
+        "version": "14.2.1"
+      },
+      "c++": {
+        "commands": "c++",
+        "linker": "ld.bfd",
+        "name": "gcc",
+        "version": "14.2.1"
+      },
+      "cython": {
+        "commands": "cython",
+        "linker": "cython",
+        "name": "cython",
+        "version": "3.2.1"
+      }
+    },
+    "Machine Information": {
+      "build": {
+        "cpu": "x86_64",
+        "endian": "little",
+        "family": "x86_64",
+        "system": "linux"
+      },
+      "host": {
+        "cpu": "x86_64",
+        "endian": "little",
+        "family": "x86_64",
+        "system": "linux"
+      }
+    },
+    "Python Information": {
+      "path": "/tmp/build-env-aw1mwcap/bin/python",
+      "version": "3.12"
+    },
+    "SIMD Extensions": {
+      "baseline": [
+        "SSE",
+        "SSE2",
+        "SSE3"
+      ],
+      "found": [
+        "SSSE3",
+        "SSE41",
+        "POPCNT",
+        "SSE42",
+        "AVX",
+        "F16C",
+        "FMA3",
+        "AVX2",
+        "AVX512F",
+        "AVX512CD",
+        "AVX512_SKX",
+        "AVX512_CLX",
+        "AVX512_CNL",
+        "AVX512_ICL",
+        "AVX512_SPR"
+      ],
+      "not found": [
+        "AVX512_KNL",
+        "AVX512_KNM"
+      ]
+    }
+  },
+  "numpy": "2.3.5",
+  "operator_job_id": null,
+  "phase": "selection",
+  "pid": 9,
+  "previous_unknown_request_id": "cell-r12-v2-mc-r0-adaptive-a8ab80df5334",
+  "profile": "registered",
+  "provider": "chatgpt-cloud-linux",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "replicate": 0,
+  "request_id": "cell12-v2-mc-r0-primary-local-a8ab80df5334",
+  "returncode": 0,
+  "selection_rule": "unique primary specified before this execution and before any formal audit randomization; original Colab results cannot replace it",
+  "source": "/workspace/scratch/b7480e105030/hepta-runtime-r12/research/cell-r12/cloud/jobs/mc-rep0-primary-local.py",
+  "source_commit": "a0f96c976def6f9422d4b48d4d4085df5823a146",
+  "source_sha256": "a8ab80df5334f12b36784a4ad8239316beea226ea3db1c0e801ece7deb1ec73a",
+  "started_utc": "2026-12-15T03:30:50.468242+00:00",
+  "status": "terminated",
+  "task": "MountainCar-v0",
+  "thread_environment": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "timeout_seconds": 1800,
+  "working_directory": "/workspace/scratch/b7480e105030/hepta-runtime-r12/research/cell-r12/cloud/artifacts/cell12-v2-mc-r0-primary-local-a8ab80df5334"
+}
