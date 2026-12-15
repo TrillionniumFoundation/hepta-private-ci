@@ -73,6 +73,10 @@ fn authority(agent: AgentId, owner_epoch: u64, label: &str) -> ProductionAuthori
 
 async fn store(temp: &TempDir) -> CognitiveStore {
     let root = temp.path().join("fleet");
+    #[cfg(windows)]
+    let _fleet_directory =
+        codex_utils_path::open_private_state_directory(&root).expect("private fixture fleet root");
+    #[cfg(not(windows))]
     std::fs::create_dir_all(&root).expect("fleet root");
     let fleet = HeptaFleetRoot::parse(root.canonicalize().expect("canonical fleet"))
         .expect("typed fleet root");

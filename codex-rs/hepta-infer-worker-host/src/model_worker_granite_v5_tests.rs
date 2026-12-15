@@ -155,7 +155,7 @@ fn exported_tokens_are_executable_by_existing_sequence_reader_not_pooled() {
     let reader = evaluate_sequence_heads_v3(
         &SequenceReadFenceV3 {
             now_ms: expected.now_ms,
-            expected_identity: expected.identity.clone(),
+            expected_identity: expected.identity,
             expected_content_digest: imported.snapshot.content_digest(),
             maximum_attention_pairs: 12,
         },

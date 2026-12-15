@@ -911,6 +911,7 @@ mod tests {
         let socket = layout(&temp, &agent_id()?)?
             .matrixd_control_socket()
             .to_path_buf();
+        #[cfg(unix)]
         if socket_tmp.is_some() && socket.as_os_str().as_encoded_bytes().len() >= 104 {
             return Err(format!(
                 "test socket exceeds the portable Unix socket limit; select a shorter HEPTA_TEST_SOCKET_TMPDIR: {}",

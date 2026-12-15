@@ -1,10 +1,8 @@
 use super::*;
 
-use std::io::Seek;
-use std::io::SeekFrom;
-
 use ed25519_dalek::Signer;
 use pretty_assertions::assert_eq;
+use std::io::Seek;
 
 use super::tests::digest;
 use super::tests::id;
@@ -104,18 +102,11 @@ fn stored_files(root: &Path, owner: &LearningArtifactOwnerHost) -> BTreeMap<Path
                     .fixture("store path")
                     .to_owned();
                 let bytes = if relative == Path::new("writer").join("owner.lock") {
-                    // Windows denies a second handle access to this locked range.
-                    // Keep the fence held and include its real bytes in the snapshot.
-                    assert_eq!(fs::canonicalize(root).fixture("store root"), owner.root);
-                    let mut file = &owner.writer_fence;
-                    let position = file.stream_position().fixture("fence cursor");
-                    file.rewind().fixture("rewind held fence");
-                    let mut bytes = Vec::new();
-                    let result = file.read_to_end(&mut bytes);
-                    file.seek(SeekFrom::Start(position))
-                        .fixture("restore fence cursor");
-                    result.fixture("held fence bytes");
-                    bytes
+                    assert_eq!(
+                        root.canonicalize().fixture("canonical store root"),
+                        owner.root
+                    );
+                    stored_writer_fence(&entry.path(), owner)
                 } else {
                     fs::read(entry.path()).fixture("store bytes")
                 };
@@ -124,6 +115,37 @@ fn stored_files(root: &Path, owner: &LearningArtifactOwnerHost) -> BTreeMap<Path
         }
     }
     files
+}
+
+fn stored_writer_fence(path: &Path, owner: &LearningArtifactOwnerHost) -> Vec<u8> {
+    // Windows locks forbid reads through a second handle. Keep the real writer
+    // fence held and include its bytes through the same identity-bound handle.
+    let named = File::open(path).fixture("open named writer fence for identity");
+    #[cfg(windows)]
+    assert!(
+        codex_utils_path::same_file_handles(&owner.writer_fence, &named)
+            .fixture("compare writer fence identity")
+    );
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt as _;
+
+        let named = named.metadata().fixture("named writer fence metadata");
+        let held = owner
+            .writer_fence
+            .metadata()
+            .fixture("held writer fence metadata");
+        assert_eq!((named.dev(), named.ino()), (held.dev(), held.ino()));
+    }
+    let mut held = &owner.writer_fence;
+    let position = held.stream_position().fixture("writer fence cursor");
+    held.rewind().fixture("rewind writer fence");
+    let mut bytes = Vec::new();
+    let read = held.read_to_end(&mut bytes);
+    let restore = held.seek(std::io::SeekFrom::Start(position));
+    read.fixture("writer fence bytes");
+    restore.fixture("restore writer fence cursor");
+    bytes
 }
 
 #[test]

@@ -364,6 +364,7 @@ pub fn apply_action(workspace: &mut ChatWorkspace, action: PresentationAction) -
                 return ActionResult::Ignored;
             }
             workspace.tab = tab;
+            workspace.navigation_open = false;
             true
         }
         PresentationCommand::SetAppearance(appearance) => {

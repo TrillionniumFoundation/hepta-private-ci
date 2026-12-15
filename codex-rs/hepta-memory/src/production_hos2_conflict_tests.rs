@@ -64,7 +64,7 @@ async fn observed_conflict_uses_original_rollback_after_still_indeterminate_and_
     let mut file = OpenOptions::new()
         .write(true)
         .create_new(true)
-        .open(fixture.device.effect_path(1))?;
+        .open(fixture.device.effect_path(/*sequence*/ 1))?;
     file.write_all(&serde_json::to_vec(&record)?)?;
     file.sync_all()?;
     drop(file);
@@ -82,7 +82,7 @@ async fn observed_conflict_uses_original_rollback_after_still_indeterminate_and_
             .dispatch(&writer, &signed, &binding, queued)
             .await
     });
-    tokio::time::timeout(Duration::from_secs(5), target.returned.notified()).await?;
+    tokio::time::timeout(Duration::from_secs(/*secs*/ 5), target.returned.notified()).await?;
     // Exercise the actual public observer while dispatch already holds a
     // contradictory native result but has not appended its source event.
     // Without the original owner's use gate this call commits the older D.
@@ -111,7 +111,7 @@ async fn observed_conflict_uses_original_rollback_after_still_indeterminate_and_
         .reconcile(OPERATION, LocalReconcileOutcome::StillIndeterminate)
         .await?;
     target.release.notify_one();
-    let outcome = tokio::time::timeout(Duration::from_secs(5), task).await???;
+    let outcome = tokio::time::timeout(Duration::from_secs(/*secs*/ 5), task).await???;
     assert_eq!(
         (
             outcome.state,
@@ -256,7 +256,7 @@ async fn hold_native_conflict(
     let mut file = OpenOptions::new()
         .write(true)
         .create_new(true)
-        .open(fixture.device.effect_path(1))?;
+        .open(fixture.device.effect_path(/*sequence*/ 1))?;
     file.write_all(&serde_json::to_vec(&record)?)?;
     file.sync_all()?;
     drop(file);
@@ -276,7 +276,7 @@ async fn hold_native_conflict(
             .dispatch(&writer, &signed, &binding, queued)
             .await
     });
-    tokio::time::timeout(Duration::from_secs(5), target.returned.notified()).await?;
+    tokio::time::timeout(Duration::from_secs(/*secs*/ 5), target.returned.notified()).await?;
     Ok((target, task))
 }
 
@@ -286,7 +286,7 @@ async fn aborted_native_use_stops_the_live_original_owner_before_observation() -
     let fixture = Fixture::open(directory.path()).await?;
     let (_target, task) = hold_native_conflict(&fixture, /*nonce*/ 43).await?;
     task.abort();
-    let joined = tokio::time::timeout(Duration::from_secs(5), task).await?;
+    let joined = tokio::time::timeout(Duration::from_secs(/*secs*/ 5), task).await?;
     assert!(matches!(joined, Err(error) if error.is_cancelled()));
     let observer = fixture.writer.as_ref().clone();
     let error = fixture
@@ -336,7 +336,7 @@ async fn failed_conflict_append_keeps_the_live_original_owner_stopped() -> TestR
     .execute(&fixture.writer.store.pool)
     .await?;
     target.release.notify_one();
-    let result = tokio::time::timeout(Duration::from_secs(5), task).await??;
+    let result = tokio::time::timeout(Duration::from_secs(/*secs*/ 5), task).await??;
     let error = result
         .err()
         .ok_or("fixture unexpectedly persisted the native contradiction")?;
@@ -419,7 +419,7 @@ async fn known_request_rejection_disables_original_intent_at_dispatch_and_recove
             },
         };
         let before = serde_json::to_vec(&record)?;
-        let effect_path = fixture.device.effect_path(1);
+        let effect_path = fixture.device.effect_path(/*sequence*/ 1);
         let mut file = OpenOptions::new()
             .write(true)
             .create_new(true)
@@ -523,11 +523,15 @@ impl ProductionAuthorityVerifier for RetirementVerifier {
                 .ok_or_else(|| "missing authority-check notification".to_string())?
                 .send(())
                 .map_err(|_| "authority-check observer closed".to_string())?;
-            self.resume
-                .lock()
-                .map_err(|error| error.to_string())?
-                .recv_timeout(Duration::from_secs(5))
-                .map_err(|error| error.to_string())?;
+            // SQLx returns pooled connections in spawned tasks. Let Tokio run
+            // those tasks while this synchronous verifier waits for the test.
+            tokio::task::block_in_place(|| {
+                self.resume
+                    .lock()
+                    .map_err(|error| error.to_string())?
+                    .recv_timeout(Duration::from_secs(/*secs*/ 5))
+                    .map_err(|error| error.to_string())
+            })?;
         }
         Ok(())
     }
@@ -559,7 +563,7 @@ async fn retirement_rechecks_original_live_authority_after_sqlite_awaits() -> Te
     let target = fixture.target.clone();
     let retirement =
         tokio::spawn(async move { writer.retire_hos2_through(&target, &through).await });
-    tokio::time::timeout(Duration::from_secs(5), checked_rx).await??;
+    tokio::time::timeout(Duration::from_secs(/*secs*/ 5), checked_rx).await??;
     // The second issuer check has reached a deterministic rendezvous AFTER
     // hos2_durable_prefix's SQLite awaits but BEFORE verify_authority's
     // subsequent SQLite awaits and the native retirement effect. Revocation
@@ -573,7 +577,7 @@ async fn retirement_rechecks_original_live_authority_after_sqlite_awaits() -> Te
     );
     verifier.revoked.store(true, Ordering::SeqCst);
     resume_tx.send(())?;
-    let result = tokio::time::timeout(Duration::from_secs(5), retirement).await??;
+    let result = tokio::time::timeout(Duration::from_secs(/*secs*/ 5), retirement).await??;
     assert!(matches!(
         result,
         Err(ProductionWriterError::AuthorityRejected(_))

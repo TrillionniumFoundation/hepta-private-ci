@@ -56,3 +56,6 @@ core_test_support = { workspace = true }
 tokio = { workspace = true, features = ["process"] }
 
 codex-app-server-client = { workspace = true, features = ["test-support"] }
+
+[target.'cfg(windows)'.dev-dependencies]
+codex-utils-path = { workspace = true }

@@ -13,7 +13,7 @@ struct ChildOwner(Child);
 impl ChildOwner {
     fn kill_and_reap(&mut self) -> TestResult<ExitStatus> {
         self.0.kill()?;
-        let deadline = Instant::now() + Duration::from_secs(5);
+        let deadline = Instant::now() + Duration::from_secs(/*secs*/ 5);
         loop {
             if let Some(status) = self.0.try_wait()? {
                 return Ok(status);
@@ -21,7 +21,7 @@ impl ChildOwner {
             if Instant::now() >= deadline {
                 return Err("killed fixture child did not exit within 5s".into());
             }
-            std::thread::sleep(Duration::from_millis(10));
+            std::thread::sleep(Duration::from_millis(/*millis*/ 10));
         }
     }
 }
@@ -29,9 +29,9 @@ impl ChildOwner {
 impl Drop for ChildOwner {
     fn drop(&mut self) {
         let _ = self.0.kill();
-        let deadline = Instant::now() + Duration::from_secs(5);
+        let deadline = Instant::now() + Duration::from_secs(/*secs*/ 5);
         while matches!(self.0.try_wait(), Ok(None)) && Instant::now() < deadline {
-            std::thread::sleep(Duration::from_millis(10));
+            std::thread::sleep(Duration::from_millis(/*millis*/ 10));
         }
     }
 }
@@ -123,7 +123,7 @@ async fn killed_owner_recovers_proof_boundaries_without_resending_unknown_d() ->
                 .stderr(Stdio::from(stderr))
                 .spawn()?,
         );
-        let deadline = Instant::now() + Duration::from_secs(45);
+        let deadline = Instant::now() + Duration::from_secs(/*secs*/ 45);
         loop {
             if fs::read_to_string(root.join("ready")).ok().as_deref() == Some(phase) {
                 break;
@@ -142,7 +142,7 @@ async fn killed_owner_recovers_proof_boundaries_without_resending_unknown_d() ->
                 )
                 .into());
             }
-            tokio::time::sleep(Duration::from_millis(20)).await;
+            tokio::time::sleep(Duration::from_millis(/*millis*/ 20)).await;
         }
         assert!(
             !child.kill_and_reap()?.success(),

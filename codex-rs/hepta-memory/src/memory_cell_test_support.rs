@@ -6,7 +6,6 @@ use std::sync::atomic::Ordering;
 use codex_hepta_cognitive_types::hnmf::*;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::Sha256Digest;
-use codex_hepta_paths::HeptaFleetRoot;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 use tempfile::TempDir;
@@ -40,11 +39,9 @@ pub(super) struct Fixture {
 #[cfg(test)]
 pub(super) async fn fixture() -> Fixture {
     let temp = TempDir::new().unwrap();
-    let fleet = HeptaFleetRoot::parse(temp.path().to_path_buf()).unwrap();
     let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2cde").unwrap();
-    let store = CognitiveStore::open(&fleet.layout().agent(&owner))
-        .await
-        .unwrap();
+    let layout = crate::cognitive_test_support::layout(&temp, &owner);
+    let store = CognitiveStore::open(&layout).await.unwrap();
     let authority = ProductionAuthorityLease::from_verified_parts(
         owner.clone(),
         Sha256Digest::for_bytes(b"test-issued-grant"),

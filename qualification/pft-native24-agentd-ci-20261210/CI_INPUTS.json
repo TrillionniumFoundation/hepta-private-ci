@@ -1,0 +1,210 @@
+{
+  "actual_axis_payload_sha256": "8654c5ce56069eea8042e8e5a00df705f43e2dc9d38f1a9a16f1a9386d321ec9",
+  "actual_post_format_source_manifest_sha256": "dbfd8f8ea226675f10ecabd63d6674e965fa413572a3f9a45bb230090ec3c5ea",
+  "base_revision": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+  "branch": "research/native24-owner-adapter-20261210-local",
+  "counting_scope": "Ten native upper calls only when all four added tests pass without retry evidence and one successful prediction return log; retry/partial exact cost unknown; original suite cost retained.",
+  "fixed_tools": {
+    "cargo-nextest": "0.9.124",
+    "just": "1.58.0",
+    "rust": "1.96.0"
+  },
+  "junit_attribution": "Pinned Nextest workspace-relative codex-rs/target/nextest/local/junit.xml; preserve prior XML then reset only that task checkout report before actual test; require report mtime within command window and unique UUID matching original local-profile Nextest log; no invocation means no current-run report.",
+  "known_preexisting_lint_restoration": {
+    "base_revision": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+    "behavior": "keep original fix argv, logs and complete raw diff; permit only these exact whole-file before/after byte pairs; restore fixed-base original bytes and require complete final tracked diff equal to original post-test diff",
+    "existing_v7_v8_outcomes_rewritten": false,
+    "new_test_or_model_runs_in_v9_restoration": 0,
+    "other_source_or_mode_changes": "fail; no generalized revert or relaxed scope",
+    "paths": [
+      "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs",
+      "codex-rs/hepta-agentd/src/cognitive_context.rs"
+    ],
+    "posix_mode_binding": "capture exact pre-fix regular-file permissions; require unchanged postimage mode and preserve that same observed mode; Git index 100644 is not a full POSIX permission value",
+    "reviewed_patch_sha256": "a50c0a54a2cc9f2ed1573a0d878b37dd47b56683adedd34f07a7f8370c0d9d6b"
+  },
+  "new_inverse_jobs": 0,
+  "new_scientific_training_jobs": 0,
+  "original_commands": [
+    [
+      "just",
+      "fmt",
+      "--base",
+      "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+    ],
+    [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--locked",
+      "--success-output",
+      "final"
+    ],
+    [
+      "just",
+      "fix",
+      "-p",
+      "codex-hepta-agentd",
+      "--locked"
+    ]
+  ],
+  "prior_prefmt_source_freeze_sha256": "82eb56eb32b178537b6548e8626c3f89b73abc4981c9e9f4f2676b4e44600d78",
+  "production_scope": "bootstrap-fixed native.hcsn.native24-cyclic.v1 Replay host and selector; original native.terminal unchanged",
+  "protected_files": [
+    {
+      "bytes": 23462,
+      "path": "codex-rs/Cargo.toml",
+      "sha256": "f3a73c039bd5eabb86e4bd8cb526f06e196ba4d55aaed6f226522e6b825d8876",
+      "source_revision": "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+    },
+    {
+      "bytes": 421080,
+      "path": "codex-rs/Cargo.lock",
+      "sha256": "fb44c80635050e54d2afa5a6bef3412be804b7f83585c683f3c111cb45e0b1d2",
+      "source_revision": "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+    },
+    {
+      "bytes": 5086,
+      "path": "codex-rs/.config/nextest.toml",
+      "sha256": "21c130811b0127df646540429006b71dc802903e688e9a804efdd9f8e6d2ea85",
+      "source_revision": "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+    },
+    {
+      "bytes": 634,
+      "path": "codex-rs/.cargo/config.toml",
+      "sha256": "b8ae1cea341beb2d4a3c8fb81f97a96f4aee1fd53f769c57f140dfe949806a80",
+      "source_revision": "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+    },
+    {
+      "bytes": 78,
+      "path": "codex-rs/rust-toolchain.toml",
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+      "source_revision": "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+    },
+    {
+      "bytes": 164,
+      "path": "codex-rs/rustfmt.toml",
+      "sha256": "384d5d8a1366a86cd6fc01aecde2b0a5806a9e77073ff53abd97b4f6cad94d1c",
+      "source_revision": "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+    },
+    {
+      "bytes": 7838,
+      "path": "justfile",
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "source_revision": "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+    },
+    {
+      "bytes": 18117,
+      "path": "scripts/format.py",
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+      "source_revision": "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+    },
+    {
+      "bytes": 10206,
+      "path": "scripts/run-nextest.py",
+      "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+      "source_revision": "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+    },
+    {
+      "bytes": 2030,
+      "path": "scripts/just-shell.py",
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+      "source_revision": "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+    },
+    {
+      "bytes": 4764,
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "sha256": "1c28135ab6f032e422c83be5be66b5ab4d51ca22bca931e95f576813f70907e0",
+      "source_revision": "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+    },
+    {
+      "bytes": 495,
+      "path": "codex-rs/hepta-neuron/Cargo.toml",
+      "sha256": "1ebe7dcf2b82b8143aa298059afff3ea17ee76f7c6140aae41d099bed5031c48",
+      "source_revision": "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+    }
+  ],
+  "publication_execution_policy": "New validated branch does not trigger the unchanged original branch-filtered workflow. The helper retains the original reviewed push/branch guard; no GitHub pass is claimed. Any future Actions run needs separately authorized branch publication; current actual validation is the recorded ai395 execution chain.",
+  "research_scope": "Real public Memory grant, owner publication and independent selection APIs in fresh synthetic research namespace; fixed 248B candidate unchanged; no production authorization or adoption.",
+  "runtime_prerequisite_binding": "Cargo metadata package/target/source, compiler-artifact ELF path and SHA256, then CARGO_BIN_EXE_codex and HEPTA_COGNITIVE_TEST_CODEX_EXE; no shim.",
+  "runtime_prerequisite_command": [
+    "cargo",
+    "build",
+    "--locked",
+    "-p",
+    "codex-cli",
+    "--bin",
+    "codex",
+    "--message-format=json-render-diagnostics"
+  ],
+  "schema": "native24-agentd-ci-inputs-v3",
+  "source_files": [
+    {
+      "bytes": 13549,
+      "path": "codex-rs/hepta-agentd/src/hcsn_native24_model.rs",
+      "sha256": "8b270994208cbb5c7b0b7e2cb9b1e2c38adcaad082def4118551d9f8f6ad7021"
+    },
+    {
+      "bytes": 19386,
+      "path": "codex-rs/hepta-agentd/src/hcsn_native24_research_test_support.rs",
+      "sha256": "916713b1e1da538b985d09746457f4e3491818a0fe32ca9a86fd85030dae2ac7"
+    },
+    {
+      "bytes": 11538,
+      "path": "codex-rs/hepta-agentd/src/hcsn_native24_research_tests.rs",
+      "sha256": "2a4eea364c6dca127c6f4405b2ae2dbdbef7436d85a7116981ce2884e2296556"
+    },
+    {
+      "bytes": 5136,
+      "path": "codex-rs/hepta-agentd/src/hcsn_native24_runtime_tests.rs",
+      "sha256": "3c0e5a55a559f6512a7ea8f29d15a3dfe3141195d981fc438de3c287ea786d34"
+    },
+    {
+      "bytes": 16430,
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "sha256": "97dd0854e343a5f63fe8f7cc101a5c74ca2995eeb87b5148563fabb9a8c5dd74"
+    },
+    {
+      "bytes": 21686,
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+      "sha256": "798e6706c746eefac0c43e2305b9348bbd4af0e1f22f786cdcb73de967c543f8"
+    },
+    {
+      "bytes": 2455,
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_native24_runtime.rs",
+      "sha256": "ce4f5279503e7d406feaa3af5cff5ef519172469f576119fc2fd70f7008a555a"
+    },
+    {
+      "bytes": 21284,
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "sha256": "c1423fd22f9b07226450a8f985aba732df5b807977702c8452ab64708c1792d8"
+    },
+    {
+      "bytes": 10830,
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "sha256": "682a02cc281f5601af6e4a267628933e1cc28699b562e868e3fd32ea57a5af83"
+    },
+    {
+      "bytes": 3152,
+      "path": "codex-rs/hepta-neuron/examples/native24_cyclic_cold.rs",
+      "sha256": "5b9cf882ac2662b9210928a93b3a67e99fe18e2200f5bb5380aeeba750b30e4f"
+    },
+    {
+      "bytes": 8184,
+      "path": "codex-rs/hepta-neuron/src/hcsn_native24_cyclic.rs",
+      "sha256": "a62d20c2e8e08792a40c1f444158f4f0af06361afc5195cd4f0d41f954721012"
+    },
+    {
+      "bytes": 5290,
+      "path": "codex-rs/hepta-neuron/src/hcsn_native24_cyclic_tests.rs",
+      "sha256": "10e90ec985faf55aaa191479d90fb8c3d643d49af53a0b563244a40cc75c3d1f"
+    },
+    {
+      "bytes": 13653,
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "sha256": "63b854bf18d640632e882c622e33c5f4b1a37941a5fb069390467698f981e910"
+    }
+  ],
+  "supervision": "Actions execution step 120 minutes; total job 150 minutes, with always collection/upload. No promise of artifacts after provider hard kill."
+}

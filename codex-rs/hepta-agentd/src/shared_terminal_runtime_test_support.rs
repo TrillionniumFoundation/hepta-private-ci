@@ -109,6 +109,17 @@ impl Fixture {
         let canonical = root.path().canonicalize().expect("canonical root");
         let fleet_path = canonical.join("fleet");
         let fleet = HeptaFleetRoot::parse(fleet_path.clone()).expect("fleet root");
+        // The unregistered source is opened below through Memory's private
+        // ancestor contract. Prepare these fixture-owned ancestors before Fleet
+        // creates its ordinary directory layout.
+        #[cfg(windows)]
+        let _fleet_directory =
+            codex_utils_path::open_private_state_directory(fleet.layout().fleet_root().as_path())
+                .expect("private fixture fleet root");
+        #[cfg(windows)]
+        let _agents_directory =
+            codex_utils_path::open_private_state_directory(fleet.layout().agents_root())
+                .expect("private fixture agents root");
         let registry = FleetRegistry::initialize(fleet.clone()).expect("fleet");
         let workspace = canonical.join("workspace");
         std::fs::create_dir(&workspace).expect("workspace");
