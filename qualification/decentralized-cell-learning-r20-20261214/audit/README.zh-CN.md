@@ -55,4 +55,4 @@ python -B interface.py "$HEPTA" "$CHAIN" > "$tmp/interface.json"
 cmp interface.json "$tmp/interface.json"
 ~~~
 
-分支名如果含逗号，请用 CSV 读取器输出第二列。这里的执行依赖同一仓库相邻的 R13/audit 及 R15/audit。完整对象重读需要网络和存储。不要使用来自其他快照的续传缓存。两次通过 [HeptaRuntime](https://github.com/TrillionniumFoundation/hepta-runtime/tree/70ff5927b1605cef632ea5c15c2bd6847a2d4886/tools/cloud-compute) 的 evaluate 分别查询 Colab 和 Kaggle，均返回 [ACCOUNT_CONFIGURATION_UNAVAILABLE](runtime)。本轮计算均在当前 Linux 环境完成。没有复用历史云运行号。
+分支名如果含逗号，请用 CSV 读取器输出第二列。这里的执行依赖同一仓库相邻的 R13/audit 及 R15/audit。完整对象重读需要网络和存储。不要使用来自其他快照的续传缓存。三次通过 [HeptaRuntime](https://github.com/TrillionniumFoundation/hepta-runtime/tree/70ff5927b1605cef632ea5c15c2bd6847a2d4886/tools/cloud-compute) 的 evaluate 分别查询 Colab 和 Kaggle，均返回 [ACCOUNT_CONFIGURATION_UNAVAILABLE](runtime)。本轮计算均在当前 Linux 环境完成。没有复用历史云运行号。

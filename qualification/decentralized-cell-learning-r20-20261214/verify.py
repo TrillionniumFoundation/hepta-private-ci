@@ -84,6 +84,10 @@ assert source==(p/'merged.hia').read_bytes()
         ('frontier','check_archive.py'),('frontier','test_separate.py'),('slots','test_slots.py'),
         ('slots','check_archive.py'),('tariff','audit.py'),('growth','check.py'),('gates','test_gates.py')]:
         execute(folder,cmd)
+    execute('drift','check.py')
+    assert json.loads(execute('drift','value.py'))==read('drift/value.json')
+    assert read('sequence/stop.json')['conditional_bounds'][0][1]==10961
+    assert read('port/results.json')['totals']['provable_on_sample']==15607
     for cmd in ('check','test_split'):execute('split',cmd+'.py')
     for cmd in ('memory','online'):
         assert json.loads(execute('split',cmd+'.py'))==read('split/'+cmd+'.json')
@@ -118,6 +122,7 @@ def validate(args,temp):
     execute('bounds','learning_review.py','--telecom',ROOT/'telecom','--output',temp/'review.json')
     assert read(temp/'review.json')==read('bounds/LEARNING_REVIEW.json')
     if args.deep:
+        assert json.loads(execute('winner','winner.py'))==read('winner/results.json')
         assert json.loads(execute('organization','partition.py'))==read('organization/partition.json')
     if args.chain:
         flags=['--r17',R17,'--r19',R19,'--chain',args.chain]
@@ -153,6 +158,8 @@ def validate(args,temp):
                 '--telecom',ROOT/'telecom')
     if args.tau and args.hepta:
         if args.deep:
+            assert json.loads(execute('referral','evaluate.py',args.tau,args.hepta))==read('referral/results.json')
+            assert json.loads(execute('referral','fuse.py',args.tau,args.hepta))==read('referral/fusion.json')
             execute('expansion','specialize.py','--root',ROOT,'--tau',args.tau,'--hepta',args.hepta)
             for cmd,name in [('test','results'),('live','live')]:
                 assert json.loads(execute('replication',cmd+'.py',args.tau,args.hepta))==read('replication/'+name+'.json')
@@ -162,9 +169,15 @@ def validate(args,temp):
             assert (temp/'edge'/item).read_bytes()==(ROOT/'intent/native'/item).read_bytes()
     if args.experiments:
         if not args.tau or not args.hepta:raise ValueError('--experiments requires --tau and --hepta')
-        for cmd,name in [('train','results'),('recurrent','recurrent'),('stop','stop')]:
-            assert json.loads(execute('sequence',cmd+'.py',args.tau))==read('sequence/'+name+'.json')
-        assert json.loads(execute('port','port.py',args.tau,args.hepta))==read('port/results.json')
+        # Independent jobs, each with its own Python interpreter and temporary directory.
+        from concurrent.futures import ThreadPoolExecutor
+        def rerun(spec):
+            folder,cmd,name,paths=spec
+            assert json.loads(execute(folder,cmd+'.py',*paths))==read(folder+'/'+name+'.json')
+        jobs=[('sequence',cmd,name,[args.tau])for cmd,name in
+              [('train','results'),('recurrent','recurrent'),('stop','stop')]]
+        jobs.append(('port','port','results',[args.tau,args.hepta]))
+        with ThreadPoolExecutor(max_workers=4) as pool:list(pool.map(rerun,jobs))
     if args.inventory:
         assert json.loads(execute('audit','union.py',args.inventory))==read('audit/union.json')
     if args.archive:
