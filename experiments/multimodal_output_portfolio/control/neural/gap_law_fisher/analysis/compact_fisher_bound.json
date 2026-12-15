@@ -1,0 +1,375 @@
+{
+  "schema": "hepta-fixed-gap-compact-fisher-rational-envelope-v1",
+  "complete": true,
+  "analysis_source_sha256": "feaad19d22a4995475c61af97e745dfa4d099038f53090a70129e246699ffe87",
+  "scope": "exact algebra for a stated compact; no learned encoder or quality evaluation",
+  "physical_order": [
+    "v",
+    "mu",
+    "sigma",
+    "b",
+    "t"
+  ],
+  "compact_bounds": {
+    "b_min": {
+      "numerator": "4",
+      "denominator": "5",
+      "float_display_only": 0.8
+    },
+    "b_max": {
+      "numerator": "1",
+      "denominator": "1",
+      "float_display_only": 1.0
+    },
+    "initial_gap_min": {
+      "numerator": "1",
+      "denominator": "2",
+      "float_display_only": 0.5
+    },
+    "voltage_abs_max": {
+      "numerator": "3",
+      "denominator": "10",
+      "float_display_only": 0.3
+    },
+    "drift_abs_max": {
+      "numerator": "1",
+      "denominator": "1",
+      "float_display_only": 1.0
+    },
+    "sigma_min": {
+      "numerator": "3",
+      "denominator": "5",
+      "float_display_only": 0.6
+    },
+    "sigma_max": {
+      "numerator": "4",
+      "denominator": "5",
+      "float_display_only": 0.8
+    },
+    "t_min": {
+      "numerator": "7",
+      "denominator": "10",
+      "float_display_only": 0.7
+    },
+    "t_max": {
+      "numerator": "9",
+      "denominator": "10",
+      "float_display_only": 0.9
+    },
+    "brownian_amplitude_upper": {
+      "numerator": "4",
+      "denominator": "5",
+      "float_display_only": 0.8
+    }
+  },
+  "normalization": "B=sup_{0<=r<=1}|W_r|; A^2 >= sigma_max^2*t_max",
+  "A_squared_condition_passed": true,
+  "variance_min": {
+    "numerator": "63",
+    "denominator": "250",
+    "float_display_only": 0.252
+  },
+  "D": {
+    "numerator": "6",
+    "denominator": "5",
+    "float_display_only": 1.2
+  },
+  "barrier_log_image_bound": {
+    "numerator": "5",
+    "denominator": "2",
+    "float_display_only": 2.5
+  },
+  "brownian_moment_upper_order_0_to_4": [
+    {
+      "numerator": "1",
+      "denominator": "1",
+      "float_display_only": 1.0
+    },
+    {
+      "numerator": "8",
+      "denominator": "5",
+      "float_display_only": 1.6
+    },
+    {
+      "numerator": "2",
+      "denominator": "1",
+      "float_display_only": 2.0
+    },
+    {
+      "numerator": "16",
+      "denominator": "5",
+      "float_display_only": 3.2
+    },
+    {
+      "numerator": "6",
+      "denominator": "1",
+      "float_display_only": 6.0
+    }
+  ],
+  "pi_integral_lower_certificate": {
+    "numerator": "326120486919033086912119962142000742587271297298896128",
+    "denominator": "104326219460917277964091790659689347988584942875383375",
+    "float_display_only": 3.125968606973288
+  },
+  "pi_lower_exceeds_25_over_8": true,
+  "polynomial_rows": {
+    "v": {
+      "score_envelope_coefficients": [
+        {
+          "numerator": "442",
+          "denominator": "21",
+          "float_display_only": 21.047619047619047
+        },
+        {
+          "numerator": "1000",
+          "denominator": "63",
+          "float_display_only": 15.873015873015873
+        },
+        {
+          "numerator": "0",
+          "denominator": "1",
+          "float_display_only": 0.0
+        }
+      ],
+      "squared_polynomial_coefficients": [
+        {
+          "numerator": "195364",
+          "denominator": "441",
+          "float_display_only": 443.00226757369614
+        },
+        {
+          "numerator": "884000",
+          "denominator": "1323",
+          "float_display_only": 668.1783824640968
+        },
+        {
+          "numerator": "1000000",
+          "denominator": "3969",
+          "float_display_only": 251.95263290501387
+        },
+        {
+          "numerator": "0",
+          "denominator": "1",
+          "float_display_only": 0.0
+        },
+        {
+          "numerator": "0",
+          "denominator": "1",
+          "float_display_only": 0.0
+        }
+      ],
+      "second_moment_upper": {
+        "numerator": "1143068",
+        "denominator": "567",
+        "float_display_only": 2015.9929453262787
+      }
+    },
+    "sigma": {
+      "score_envelope_coefficients": [
+        {
+          "numerator": "2105",
+          "denominator": "21",
+          "float_display_only": 100.23809523809524
+        },
+        {
+          "numerator": "800",
+          "denominator": "7",
+          "float_display_only": 114.28571428571429
+        },
+        {
+          "numerator": "800",
+          "denominator": "21",
+          "float_display_only": 38.095238095238095
+        }
+      ],
+      "squared_polynomial_coefficients": [
+        {
+          "numerator": "4431025",
+          "denominator": "441",
+          "float_display_only": 10047.675736961452
+        },
+        {
+          "numerator": "3368000",
+          "denominator": "147",
+          "float_display_only": 22911.56462585034
+        },
+        {
+          "numerator": "1304000",
+          "denominator": "63",
+          "float_display_only": 20698.4126984127
+        },
+        {
+          "numerator": "1280000",
+          "denominator": "147",
+          "float_display_only": 8707.482993197278
+        },
+        {
+          "numerator": "640000",
+          "denominator": "441",
+          "float_display_only": 1451.2471655328798
+        }
+      ],
+      "second_moment_upper": {
+        "numerator": "54981425",
+        "denominator": "441",
+        "float_display_only": 124674.43310657596
+      }
+    },
+    "b": {
+      "score_envelope_coefficients": [
+        {
+          "numerator": "1805",
+          "denominator": "42",
+          "float_display_only": 42.976190476190474
+        },
+        {
+          "numerator": "1100",
+          "denominator": "21",
+          "float_display_only": 52.38095238095238
+        },
+        {
+          "numerator": "1000",
+          "denominator": "63",
+          "float_display_only": 15.873015873015873
+        }
+      ],
+      "squared_polynomial_coefficients": [
+        {
+          "numerator": "3258025",
+          "denominator": "1764",
+          "float_display_only": 1846.952947845805
+        },
+        {
+          "numerator": "1985500",
+          "denominator": "441",
+          "float_display_only": 4502.2675736961455
+        },
+        {
+          "numerator": "5435000",
+          "denominator": "1323",
+          "float_display_only": 4108.087679516251
+        },
+        {
+          "numerator": "2200000",
+          "denominator": "1323",
+          "float_display_only": 1662.8873771730914
+        },
+        {
+          "numerator": "1000000",
+          "denominator": "3969",
+          "float_display_only": 251.95263290501387
+        }
+      ],
+      "second_moment_upper": {
+        "numerator": "127535675",
+        "denominator": "5292",
+        "float_display_only": 24099.711829176114
+      }
+    },
+    "t": {
+      "score_envelope_coefficients": [
+        {
+          "numerator": "2105",
+          "denominator": "49",
+          "float_display_only": 42.95918367346939
+        },
+        {
+          "numerator": "23000",
+          "denominator": "441",
+          "float_display_only": 52.15419501133787
+        },
+        {
+          "numerator": "800",
+          "denominator": "49",
+          "float_display_only": 16.3265306122449
+        }
+      ],
+      "squared_polynomial_coefficients": [
+        {
+          "numerator": "4431025",
+          "denominator": "2401",
+          "float_display_only": 1845.4914618908788
+        },
+        {
+          "numerator": "96830000",
+          "denominator": "21609",
+          "float_display_only": 4481.003285668009
+        },
+        {
+          "numerator": "114544000",
+          "denominator": "27783",
+          "float_display_only": 4122.808911924558
+        },
+        {
+          "numerator": "36800000",
+          "denominator": "21609",
+          "float_display_only": 1702.9941228191958
+        },
+        {
+          "numerator": "640000",
+          "denominator": "2401",
+          "float_display_only": 266.5556018325698
+        }
+      ],
+      "second_moment_upper": {
+        "numerator": "4727761025",
+        "denominator": "194481",
+        "float_display_only": 24309.629346825655
+      }
+    }
+  },
+  "drift_fisher_uniform_upper": {
+    "numerator": "5",
+    "denominator": "2",
+    "float_display_only": 2.5
+  },
+  "uniform_fisher_spectral_upper": {
+    "numerator": "136216256131",
+    "denominator": "777924",
+    "float_display_only": 175102.267227904
+  },
+  "certificate_scope": "real-valued fixed-gap law on the entire stated K; no floating implementation error enclosure",
+  "conditional_q24_example": {
+    "condition": "both five-coordinate physical parameter vectors and their segment are in K; each coordinate error is at most 2^-25",
+    "not_assumed": "feature-space Q24 rounding alone does not establish this physical-coordinate error condition",
+    "q24_quantum": {
+      "numerator": "1",
+      "denominator": "16777216",
+      "float_display_only": 5.960464477539063e-08
+    },
+    "parameter_norm_squared_upper": {
+      "numerator": "5",
+      "denominator": "1125899906842624",
+      "float_display_only": 4.440892098500626e-15
+    },
+    "tv_squared_upper_before_cap": {
+      "numerator": "681081280655",
+      "denominator": "3503458236522565730304",
+      "float_display_only": 1.9440256874048601e-10
+    },
+    "sqrt_rational_upper_before_cap": {
+      "numerator": "13942833",
+      "denominator": "1000000000000",
+      "float_display_only": 1.3942833e-05
+    },
+    "tv_upper_after_cap": {
+      "numerator": "13942833",
+      "denominator": "1000000000000",
+      "float_display_only": 1.3942833e-05
+    },
+    "rational_square_check_passed": true,
+    "payoff_condition": "barrier, decoder or context changes require a separate epsilon reward bound"
+  },
+  "ledger": {
+    "new_random_draws": 0,
+    "reused_draws": 0,
+    "density_calls": 0,
+    "score_calls": 0,
+    "quadrature_points": 0,
+    "model_forward_calls": 0,
+    "training_updates": 0
+  },
+  "runtime_float_roundoff_enclosure": false,
+  "exact_arithmetic_scope": "rational constants and root upper bound; displayed floats are not certificates",
+  "elapsed_seconds_before_output_write": 0.0006290790006460156
+}
