@@ -11,6 +11,8 @@ use std::os::unix::fs::MetadataExt;
 use std::os::unix::fs::PermissionsExt;
 #[cfg(unix)]
 use std::os::unix::fs::symlink;
+#[cfg(windows)]
+use std::os::windows::fs::OpenOptionsExt;
 
 use super::*;
 use crate::CognitiveAccess;
@@ -393,11 +395,27 @@ async fn recovery_without_retained_descriptors_never_activates_a_writer() {
     let owner = agent_id(95);
     let (store, _, _) = seeded(&temp, &owner).await;
     let anchor = store.recovery_anchor().await.expect("current witness");
+    #[cfg(windows)]
+    let database = store.path().to_path_buf();
     store.pool.close().await;
     drop(store);
 
     let layout = layout(&temp, &owner);
     let before = capture_recovery_tree(layout.cognitive_root());
+    // Windows supports retained source handles. Deny a second handle so this
+    // fixture still exercises recovery with no obtainable source descriptor.
+    #[cfg(windows)]
+    let unavailable_source = {
+        const ERROR_SHARING_VIOLATION: i32 = 32;
+        let file = std::fs::OpenOptions::new()
+            .read(true)
+            .share_mode(0)
+            .open(&database)
+            .expect("hold source without file sharing");
+        let error = std::fs::File::open(&database).expect_err("source cannot be reopened");
+        assert_eq!(error.raw_os_error(), Some(ERROR_SHARING_VIOLATION));
+        file
+    };
     assert!(matches!(
         CognitiveStore::open_with_recovery(
             &layout,
@@ -409,6 +427,8 @@ async fn recovery_without_retained_descriptors_never_activates_a_writer() {
         Err(CognitiveRecoveryError::Indeterminate(message))
             if message == SqliteRecoveryError::Indeterminate.to_string()
     ));
+    #[cfg(windows)]
+    drop(unavailable_source);
     assert_eq!(capture_recovery_tree(layout.cognitive_root()), before);
 }
 
