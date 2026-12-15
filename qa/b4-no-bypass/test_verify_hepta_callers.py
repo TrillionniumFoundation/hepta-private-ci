@@ -106,6 +106,115 @@ class CallerProofTests(unittest.TestCase):
         with self.assertRaisesRegex(MODULE.VerificationFailure, "unexpected"):
             MODULE.verify(root, manifest)
 
+    def make_typed_fixture(self) -> Path:
+        root = self.make_fixture(method_pattern=True)
+        manifest = root / "CALLERS.toml"
+        text = "\n".join(
+            line for line in manifest.read_text().splitlines()
+            if not line.startswith("call_pattern =")
+        )
+        manifest.write_text(
+            text.replace('symbol = "Gate::enter"', 'symbol = "Gate::enter"\nreceiver_type = "Gate"') + "\n"
+        )
+        return root
+
+    def test_typed_iterable_owned_field_alias_remains_a_product_call(self) -> None:
+        root = self.make_typed_fixture()
+        extra = root / "codex-rs/extra/src"
+        extra.mkdir(parents=True)
+        (extra / "lib.rs").write_text(
+            "struct Batch { members: Vec<Gate> }\n"
+            "impl Batch { fn consume(self) { let entries = self.members; "
+            "for item in entries { item.enter(); } } }\n"
+        )
+        with self.assertRaisesRegex(MODULE.VerificationFailure, "unexpected"):
+            MODULE.verify(root, root / "CALLERS.toml")
+
+    def test_typed_iterable_borrowed_and_reference_views_remain_product_calls(self) -> None:
+        sources = [
+            "fn use_items(items: &Vec<Gate>) { for item in items { item.enter(); } }",
+            "fn use_items(items: &mut Vec<Gate>) { for item in items { item.enter(); } }",
+            "fn use_items(items: &[Gate]) { for item in items { item.enter(); } }",
+            "fn use_items(items: &mut [Gate]) { for item in items { item.enter(); } }",
+            "fn use_items(items: Vec<Gate>) { for item in items.iter() { item.enter(); } }",
+            "fn use_items(items: Vec<Gate>) { for item in items.iter_mut() { item.enter(); } }",
+            "fn use_items(items: Vec<Gate>) { for item in items.into_iter() { item.enter(); } }",
+            "fn use_items(items: std::vec::Vec<Gate>) { let view = &items; for item in view { item.enter(); } }",
+            "use Gate as Original; struct Batch { members: Vec<Original> } "
+            "impl Batch { fn use_items(&self) { for item in &self.members { item.enter(); } } }",
+        ]
+        for source in sources:
+            with self.subTest(source=source):
+                root = self.make_typed_fixture()
+                extra = root / "codex-rs/extra/src"
+                extra.mkdir(parents=True)
+                (extra / "lib.rs").write_text(source + "\n")
+                with self.assertRaisesRegex(MODULE.VerificationFailure, "unexpected"):
+                    MODULE.verify(root, root / "CALLERS.toml")
+
+    def test_typed_iterable_unrelated_element_does_not_inherit_authority(self) -> None:
+        root = self.make_typed_fixture()
+        extra = root / "codex-rs/extra/src"
+        extra.mkdir(parents=True)
+        (extra / "lib.rs").write_text(
+            "struct Other; fn use_items(item: &Gate, items: Vec<Other>) { "
+            "for item in items { item.enter(); } }\n"
+        )
+        receipt = MODULE.verify(root, root / "CALLERS.toml")
+        self.assertEqual(
+            receipt["boundaries"][0]["productCallers"], ["codex-rs/caller/src/lib.rs"]
+        )
+
+    def test_typed_iterable_unknown_or_nested_elements_fail_closed(self) -> None:
+        sources = [
+            "fn use_items(gate: &Gate) { for item in unknown_items() { item.enter(); } }",
+            "fn use_items(items: Vec<Option<Gate>>) { for item in items { item.enter(); } }",
+            "fn use_items(items: Vec<Vec<Gate>>) { for item in items { item.enter(); } }",
+        ]
+        for source in sources:
+            with self.subTest(source=source):
+                root = self.make_typed_fixture()
+                extra = root / "codex-rs/extra/src"
+                extra.mkdir(parents=True)
+                (extra / "lib.rs").write_text(source + "\n")
+                with self.assertRaisesRegex(MODULE.VerificationFailure, "unresolved possible"):
+                    MODULE.verify(root, root / "CALLERS.toml")
+
+    def test_typed_iterable_later_shadowing_keeps_source_order(self) -> None:
+        root = self.make_typed_fixture()
+        extra = root / "codex-rs/extra/src"
+        extra.mkdir(parents=True)
+        (extra / "lib.rs").write_text(
+            "fn use_items(items: Vec<Gate>) { for item in items { "
+            "let item = unknown_item(); item.enter(); } }\n"
+        )
+        with self.assertRaisesRegex(MODULE.VerificationFailure, "unresolved possible"):
+            MODULE.verify(root, root / "CALLERS.toml")
+
+    def test_typed_iterable_binding_is_limited_to_its_loop_body(self) -> None:
+        root = self.make_typed_fixture()
+        extra = root / "codex-rs/extra/src"
+        extra.mkdir(parents=True)
+        (extra / "lib.rs").write_text(
+            "struct Other; fn use_items(item: Other, items: Vec<Gate>) { "
+            "for item in items {} item.enter(); }\n"
+        )
+        receipt = MODULE.verify(root, root / "CALLERS.toml")
+        self.assertEqual(
+            receipt["boundaries"][0]["productCallers"], ["codex-rs/caller/src/lib.rs"]
+        )
+
+    def test_typed_iterable_unknown_sequence_shadows_unrelated_outer_binding(self) -> None:
+        root = self.make_typed_fixture()
+        extra = root / "codex-rs/extra/src"
+        extra.mkdir(parents=True)
+        (extra / "lib.rs").write_text(
+            "struct Other; fn use_items(item: Other, gate: &Gate) { "
+            "for item in unknown_items() { item.enter(); } }\n"
+        )
+        with self.assertRaisesRegex(MODULE.VerificationFailure, "unresolved possible"):
+            MODULE.verify(root, root / "CALLERS.toml")
+
     def test_cfg_test_callsite_does_not_manufacture_product_caller(self) -> None:
         root = self.make_fixture()
         extra = root / "codex-rs/extra/src"
