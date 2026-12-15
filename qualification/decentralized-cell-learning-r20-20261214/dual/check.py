@@ -34,6 +34,11 @@ for name,out,n in [('packed','replay',280),('purge','purge_replay',160)]:
                 op,w,source=restore(sys.argv[1],key.split('_')[0],v)
                 for k,x in [('device',op),('rows',w)]:
                     assert hashlib.sha256(x.astype('<i8').tobytes()).hexdigest()==res[k+'_sha256']
+p=read('panels')
+assert [r['score_dimension'] for r in p]==[273,210,174,153,144,141,135]
+assert all(r['score_dimension']==r['test_dimension']==3*r['rank'] for r in p)
+assert [p[-1][k] for k in ('win','loss','tie','range_leave_one_eval_task')]==[7,7,26,[-5,16]]
+assert sum(p[-1]['delta'])==6 and min(p[-1]['delta'])==-10 and max(p[-1]['delta'])==11
 q=read('purge')
 assert [r['train']for r in q['trail']]==[191,150,136,124,120,119,115]
 assert q['trail'][-1]['novel']==640 and q['trail'][-1]['deleted']==0

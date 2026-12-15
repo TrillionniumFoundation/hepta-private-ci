@@ -133,6 +133,7 @@ def validate(args,temp):
                 '--result',ROOT/'activation/results')
     execute('dual','check.py',*([args.run] if args.run else []))
     if args.deep and args.run and args.hepta and args.tau:
+        assert json.loads(execute('dual','factor.py',args.run,args.tau))==read('dual/factor.json')
         for variant,file in [('purge','purge_replay'),('packed','replay')]:
             assert json.loads(execute('dual','replay.py',args.run,args.tau,args.hepta,variant))==read('dual/'+file+'.json')
     if args.run:
@@ -145,6 +146,7 @@ def validate(args,temp):
     if args.tau:
         assert json.loads(execute('.','inputs.py',args.tau))['count']==28
         if args.deep:
+            assert json.loads(execute('dual','panels.py',args.tau))==read('dual/panels.json')
             execute('credit','panel.py','--root',ROOT,'--tau',args.tau)
             live=json.loads(execute('teaching','online.py',args.tau))
             frozen=read('teaching/online.json')
