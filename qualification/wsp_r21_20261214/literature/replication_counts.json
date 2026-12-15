@@ -1,0 +1,106 @@
+{
+  "formulas": {
+    "per_answer_binomial_standard_error": "sqrt(p * (1 - p) / answers)",
+    "percentage_points": "100 times the corresponding standard error",
+    "problem_standard_error": "sqrt(sum_i((q_i - mean(q))**2) / (N * (N - 1)))",
+    "q_i": "mean of the published correct flags for one problem"
+  },
+  "inputs": {
+    "calibration_p50c": {
+      "actual_git_blob_sha1": "98d22768aa6dae11740fa7d1fb49ad6328ad5927",
+      "actual_sha256": "62da68586520c812a86d65f9506751643786a19cd78f4400a23a3060e4307fd2",
+      "bytes": 148762,
+      "bytes_verified": 148762,
+      "git_blob_sha1": "98d22768aa6dae11740fa7d1fb49ad6328ad5927",
+      "pinned_identities_match": true,
+      "problems": 500,
+      "repository_path": "replications/exp8/results/calibration_p50c/samples.jsonl",
+      "samples_per_problem": 1,
+      "sha256": "62da68586520c812a86d65f9506751643786a19cd78f4400a23a3060e4307fd2",
+      "source_url": "https://github.com/openwsp/openwsp/blob/8d09276736034f6874bb40e7019247c9541a5551/replications/exp8/results/calibration_p50c/samples.jsonl"
+    },
+    "live": {
+      "actual_git_blob_sha1": "95fb942f5ffb1e2d8c274bae7f614dd86e363d56",
+      "actual_sha256": "c63cc8ba765236a85b62ac6b4bd063266a2b89d21d5141c9e49861a9bfb89f7f",
+      "bytes": 647664,
+      "bytes_verified": 647664,
+      "git_blob_sha1": "95fb942f5ffb1e2d8c274bae7f614dd86e363d56",
+      "pinned_identities_match": true,
+      "problems": 500,
+      "repository_path": "replications/exp8/results/live-runs/codex-20261103/math500/samples.jsonl",
+      "samples_per_problem": 4,
+      "sha256": "c63cc8ba765236a85b62ac6b4bd063266a2b89d21d5141c9e49861a9bfb89f7f",
+      "source_url": "https://github.com/openwsp/openwsp/blob/8d09276736034f6874bb40e7019247c9541a5551/replications/exp8/results/live-runs/codex-20261103/math500/samples.jsonl"
+    }
+  },
+  "results": {
+    "calibration_p50c": {
+      "accuracy": 0.506,
+      "accuracy_finished": 0.7333333333333333,
+      "answers": 500,
+      "binomial_per_answer_standard_error": 0.02235906974809104,
+      "binomial_per_answer_standard_error_percentage_points": 2.235906974809104,
+      "correct": 253,
+      "cut_count": 155,
+      "cut_share": 0.31,
+      "finished_correct": 253,
+      "finished_n": 345,
+      "mean_tokens": 21325.514,
+      "problem_cluster_standard_error": 0.022381462412439428,
+      "problem_cluster_standard_error_percentage_points": 2.2381462412439426,
+      "sample_indices": [
+        0
+      ],
+      "samples_per_problem": 1,
+      "total_tokens": 10662757,
+      "unique_problem_sample_pairs": 500,
+      "unique_problems": 500
+    },
+    "live": {
+      "accuracy": 0.129,
+      "accuracy_finished": 0.7968253968253968,
+      "answers": 2000,
+      "binomial_per_answer_standard_error": 0.007495298526409739,
+      "binomial_per_answer_standard_error_percentage_points": 0.7495298526409738,
+      "correct": 258,
+      "cut_count": 1685,
+      "cut_share": 0.8425,
+      "finished_correct": 251,
+      "finished_n": 315,
+      "mean_tokens": 29282.6405,
+      "problem_cluster_standard_error": 0.01079124190274721,
+      "problem_cluster_standard_error_percentage_points": 1.079124190274721,
+      "sample_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "samples_per_problem": 4,
+      "total_tokens": 58565281,
+      "unique_problem_sample_pairs": 2000,
+      "unique_problems": 500
+    }
+  },
+  "schema": "hepta.wsp.r21.external-replication-counts.v1",
+  "scope": {
+    "agent_editing_runs": 0,
+    "correct_flags_regraded": false,
+    "deterministic_recount_of_public_compact_records_only": true,
+    "editor_run_variance_estimated": false,
+    "full_generation_texts_read": false,
+    "model_inference_runs": 0,
+    "network_requests": 0,
+    "new_model_replication_claimed": false,
+    "paths_inside_records_opened": false,
+    "published_correct_flags_treated_as_input": true,
+    "sampling_unit_for_problem_standard_error": "problem",
+    "training_runs": 0
+  },
+  "script": {
+    "file": "replication_counts.py",
+    "sha256": "612ec2cdeec98a6225c967d853bcea29b59aa2f14fcd0112cfd645af9c558247"
+  },
+  "source_commit": "8d09276736034f6874bb40e7019247c9541a5551",
+  "source_repository": "openwsp/openwsp"
+}
