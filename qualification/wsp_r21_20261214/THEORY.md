@@ -4,6 +4,17 @@ This note separates an algebraic optimum, a permitted parameter image, and an
 improvement on future observations. Its formulas do not infer any of those from
 one of the others. The actual checkpoint/profile identities are in `checkpoint/`.
 
+The norm inequalities below use exact real values, with decimal limits 0.005
+and 0.0025 interpreted as the rationals 1/200 and 1/400. The frozen R21 WSP
+serialization contract additionally enforces these limits by exact dyadic
+integer comparison, then checks the actual trainer's F64 norm implementation.
+The two acceptance sets are not asserted to coincide at floating-point rounding
+boundaries. In particular, the geometric impossibility statements concern the
+WSP family with this extra exact admission rule; they have not been extended to
+every boundary point accepted by the trainer's floating-point check alone.
+All four actual candidates passed both checks. See
+[the precise budget scope](checkpoint/parent_budget/BUDGET_BOUNDARY_SCOPE.md).
+
 ## 1. The correct center of the edit constraint
 
 Let `w_s` be the source effective output row and `w_p` the configured-parent
@@ -100,6 +111,17 @@ The second term is required for an interior iterate. The derivation uses the
 unconstrained minimum of `f(v)+(mu/2)(||v||^2-r^2)` as a dual lower bound. Numerical
 reports must also account for how the residual, radius and factorization were
 evaluated; ordinary binary64 evaluation is not outward-rounded interval arithmetic.
+
+A second, generally looser bound valid also at `mu=0` is
+
+`f(u)-f* <= ||e|| (r+||u||) + (mu/2)(r^2-||u||^2)`.
+
+It follows directly from convexity of the Lagrangian and
+`||v-u||<=r+||u||` for a feasible minimizer `v`. A solver that intentionally uses
+an inset radius must use the **nominal** radius in a bound against the full-ball
+optimum. A bound evaluated at the continuous direct solution does not certify
+the optimality gap of the subsequently rounded F32 candidate; that candidate
+has its own coordinates, residual and feasibility check.
 
 ### Physical LoRA realization
 

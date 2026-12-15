@@ -1,4 +1,6 @@
-# 原 SCAN 分片恢复：停在身份查询之前
+# 原 SCAN 分片恢复：初次身份查询的历史记录
+
+此文件保存恢复初期的观察，不能作为当前作业状态。随后已经找回原请求身份，第6片原产物已确认存在，第7片的新请求已完成并正式收集；最新完整状态见 [cloud_recovery_followup.json](cloud_recovery_followup.json) 和 [README](README.md)。下面的“本轮”均指这次初始查询，当时没有提交新训练；后续的一次新Colab训练已另行记录。
 
 本轮通过正式 HeptaRuntime 主机、进程和文件接口做只读发现，没有提交新的 Colab/Kaggle SCAN 任务，没有读取 final。已知缺片仍为 6、7；短标签 `d174d20f`、`f9b56c50` 是源码摘要前缀，不能充当完整 request ID。
 

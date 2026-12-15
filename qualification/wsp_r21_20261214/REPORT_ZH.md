@@ -14,6 +14,8 @@
 
 本轮再次核对 GitHub 主线：CI `7f467abbd6d64bf4c939010d2f0863499f3fd09c`，Runtime `70ff5927b1605cef632ea5c15c2bd6847a2d4886`，Trader `ffec655e69c610e0c4af41c00e3565e84edeb940`。实验沿用冻结 CI R20 `400501833932358d7e0cc523370f11fe6945bd86` 与 Runtime R20 `6fa5bc7f8052848bf4fecc19539f465134bc6811`。
 
+随后复核发现 CI main 更新到 `b71d226f55a5ce627ee138d9e7294d5f001570e6`。相对上述快照新增14个提交，净差异只有四个原生测试临时目录/socket-root fixture文件；所查差异未改变 Hepta Neuron 实现和 WSP 实验。Runtime/Trader main仍为上述版本，实验原有身份不变。[主线复核](MAIN_REFRESH.json)
+
 12月14日23:42左右的只读快照核实：源 adapter 9,988B，SHA `94a8a227…ee0`；父 adapter 9,572B，SHA `52adec4b…7a73`；基座 643,835,514B，SHA `9d628fd9…f204`。完整摘要与重放命令见[checkpoint说明](checkpoint/README.md)。源/父字节已本地复核；基座在设备上全量计算摘要，未下载整个基座。
 
 源候选创建于11月4日17:17；readiness的最新权威报价来自11月3日23:59。观察到训练/评估 guard、feed和readiness服务，未观察到 `resident_train` worker。`HOLD_NEW_FUSION_WINDOW` 的原因是完整历史跨度不足、报价过期、endpoint/path覆盖不足。该快照不是机器全时段的训练日志。[实时摘要](checkpoint/pocket4_live_audit.json)
@@ -36,15 +38,16 @@
 
 | 工作 | 支持的方向 | Hepta迁移边界 |
 | --- | --- | --- |
-| [Sparks of WSP](https://rikiyat.github.io/blog/weight-space-programming/) | GPT定位Qwen3.5-0.8B循环方向，编辑约0.016%权重，MATH-500 7.9%→48.1% | 使用工具、练习题和前向预算；同文对不循环的Gemma 270M未获得确立提升。优先找阻塞已有能力的机制 |
+| [Sparks of WSP](https://rikiyat.github.io/blog/weight-space-programming/) | GPT定位Qwen3.5-0.8B循环方向，编辑约0.016%权重，在50次前向预算下MATH-500 7.9%→48.1% | 原件与编辑件采用相同采样设置；同文对不循环的Gemma 270M未获得确立提升。优先找阻塞已有能力的机制 |
 | [WeightCode v2](https://arxiv.org/abs/2611.25476v2) | 编写读取当前权重、重新构造编辑的程序；SCAN新组合达99.8% | 程序迁移不同于复制固定差分；语法先验、发现成本和旧能力保护应计入比较 |
 | [From Diagnosis to Repair](https://arxiv.org/abs/2612.14947) | GPT可提出有效修复策略 | 147项接受修复中146项在输出层；禁改偏置后与定向微调平均提升接近，不能推断已理解深层电路 |
 | [FWSP v4](https://arxiv.org/html/2611.34612v4) | 分离规划与确定性解析参数编译 | 公开practice adapter不等于未知checkpoint通用求解；500题私有holdout当时未发布 |
 | [Representing Unseen Tokens](https://arxiv.org/abs/2612.17823) | 未训练嵌入行置零、频次收缩提供表示缺陷假说 | +0.93和+1.16 F1属于不同实验；预训练/子词模型无同样收益，部分控制不完全独立；不能直接抹掉稀有风险状态 |
 | [ALTER](https://arxiv.org/abs/2612.16706) | 先学新任务，再编辑保护旧任务 | 前段含LoRA梯度学习，不是全过程免训练 |
 | [Bench the Weights](https://arxiv.org/abs/2611.37936) | 多项局部修复组合后可能才见效 | 单步未改善不一定推翻定位，完整事务仍需独立验收 |
+| [Theta](https://weightspacelabs.ai/theta/) | 学习权重的潜空间表示，再重建、检索或优化模型 | 编码器经过大规模训练，潜空间refinement仍用梯度；官方六网络平均原始77.7%、重建55.0%、十步后65.3%，不能当成无损、免训练修复 |
 
-WeightCode官方提交仍为`297c24db4b63c09a78d3552ac5f90865eaf95c9a`，与R19/R20一致。当前正式SCAN比较为48/64梯度候选、6/8片，final未开启；本轮新增的是归档重算和续接验证，未把再次回放原脚本写成新发现。[文献增量](literature/README.md)、[SCAN核验](scan_audit/README.md)
+WeightCode官方提交仍为`297c24db4b63c09a78d3552ac5f90865eaf95c9a`，与R19/R20一致。本轮已恢复全部8片、64个梯度检查点并冻结完整C选择，正式新F比较在本报告中仍为pending。另原样回放了已发表的固定编辑程序，精确重现257个参数的修改；没有新增LLM发现或优化器训练。公开语法forward与旧F输入的交集、发现成本和有限候选范围均需计入解释，详见第13节。[文献增量](literature/README.md)、[C冻结](scan_audit/C_FREEZE.md)、[公共回放审查](scan_audit/PUBLIC_REPLAY_REVIEW.md)
 
 [REA](https://github.com/morluto/rea)面向软件行为和原生程序分析，不是神经权重优化算法。可借鉴其检查、证据、假说、变更、核验的组织方式；Hepta解析算子、状态契约、求解器和NDU评价仍需自己实现。
 
@@ -145,9 +148,9 @@ host的`oracle.quantize`把binary64支付按精确比值乘10⁹后round-to-near
 
 本轮在 pocket4 启动了新的独立进程，重新运行冻结的 R18 直接求解、同目标迭代解和交叉熵训练代码。使用实际 source/parent/base 的相同身份，以及既有 935 行缓存。B 为 200 个有效拟合样本，C 为 208 个验证样本，F 为 426 个报告样本；这些数据在此前研究中已经打开，而且 C/F 共享一个历史日期。因此这是**旧数据上的忠实重跑与因果诊断**，不是新独立测试。[完整复现](checkpoint/r18_reproduction/README_ZH.md)
 
-新进程运行约 8.53 秒，峰值 RSS 约 187.3 MB。12 个直接编辑候选与 6 个 CE 候选的参数摘要全部重现；排除计时后的数值结果与既有结果逐项相同。source 文件和 base 身份保持不变。这里只比较 raw scorer；实际完整系统另有冻结校准器和控制逻辑，不从这个表推出 NDU 或交易收益。
+表中NLL按有效样本平均；原C选择使用按日期平均的NLL，冻结选择规则保持不变。新进程运行约 8.53 秒，峰值 RSS 约 187.3 MB。12 个直接编辑候选与 6 个 CE 候选的参数摘要全部重现；排除计时后的数值结果与既有结果逐项相同。source 文件和 base 身份保持不变。这里只比较 raw scorer；实际完整系统另有冻结校准器和控制逻辑，不从这个表推出 NDU 或交易收益。
 
-| 方法 | C 正确 / 208 | C NLL | F 正确 / 426 | F NLL |
+| 方法 | C 正确 / 208 | C 逐样本NLL | F 正确 / 426 | F 逐样本NLL |
 | --- | ---: | ---: | ---: | ---: |
 | 实际 source | 5 | 2.3044372 | 17 | 2.2894400 |
 | 固定 B 集 Jeffreys 先验 | 88 | 1.4453045 | 228 | 1.2947446 |
@@ -156,11 +159,11 @@ host的`oracle.quantize`把binary64支付按精确比值乘10⁹后round-to-near
 | 同目标 PCG 收敛检查 | 86 | 1.6115730 | 221 | 1.5063552 |
 | 按既定 C 规则选择的 CE | 85 | 1.5389410 | 207 | 1.4535162 |
 
-APG 的该臂没有收敛：拟合损失 1.6929384，直接解为 1.6310499。PCG 在 5,630 次迭代后与直接解的目标差约 −4.55×10⁻¹³，F32 argmax 差异为零。PCG 使用直接解的最终对偶乘子，因此它检验的是同一个问题的数值等价性，不是独立调参的算法胜负。CE 最优化的是另一目标，也不能把其 NLL 与平方目标差异解释成求解误差。
+APG 的该臂没有收敛：拟合损失 1.6929384，直接解为 1.6310499。PCG 在 5,630 次迭代后与直接解的同一正则化目标差约 −4.55×10⁻¹³，F32 argmax 差异为零。PCG 使用直接解的最终对偶乘子，因此它检验的是同一个问题的数值等价性，不是独立调参的算法胜负。CE 最优化的是另一目标，也不能把其 NLL 与平方目标差异解释成求解误差。
 
-本轮计时单独保留共享分解和各臂开销：直接法共享 SVD 约0.159秒、12臂约0.323秒；三臂PCG共享Gram约0.014秒、迭代约0.386秒；CE共享SVD约0.166秒、六臂优化约0.185秒。臂数、目标、初始化信息不同，不能直接相除宣传统一加速倍数。
+本轮计时单独保留共享分解和各臂开销：直接法共享 SVD 约0.159秒、12臂约0.323秒；derived阶段共享SVD约0.173秒，三臂PCG共享Gram约0.014秒、迭代约0.386秒；CE共享SVD约0.166秒、六臂优化约0.185秒。直接法12臂计时含落盘、读回、回滚和forward，PCG/CE为迭代计时，边界也不同。臂数、目标、初始化信息和计时范围不同，不能直接相除宣传统一加速倍数。
 
-**大幅编辑的质量提升没有通过实际预算检查。** 直接与 CE 候选的输出层相对配置父模型变化约307.366，而实际逐层限制是0.005，另有全局0.0025限制。它们也没有超过固定先验。真实预算内的解析解、梯度解与可达性诊断必须另行实施；不能把放大半径当作修复生产模型。[解析约束与边界](THEORY.md)
+**大幅编辑的质量提升没有通过实际预算检查。** 直接与 CE 候选的输出层相对配置父模型变化约307.366，而实际逐层限制是0.005，另有全局0.0025限制。它们也没有超过固定先验。本轮随后已另行完成真实预算内的解析解、梯度解与可达性诊断，结果见第11节；不能把本节放大半径的对照当作修复生产模型。[解析约束与边界](THEORY.md)
 
 ## 9. 实际 F32 参数的 HIA 预览与恢复
 
@@ -174,7 +177,9 @@ Runtime 新提交 `640f0daccf81c63fab67f50c76d4afd22a8eac39` 新增 `examples/ws
 
 ## 10. 面向 Agent 的子系统边界
 
-建议让 Agent 生成**由当前模型重新计算的编辑程序**，并保存可核验的诊断。复制一份过去的差分不能解决LoRA规范自由度、神经元置换、当前checkpoint变化或状态语义变化。当前实作已经覆盖固定策略族的原生评价与选择，以及实际F32候选的权限检查和恢复；解析分解、数据准备、模型前向和Agent规划仍由宿主承担。不能把这些部件称为全原生、通用的神经电路理解系统。
+建议让 Agent 生成**由当前模型重新计算的编辑程序**，并保存可核验的诊断。复制一份过去的差分不能解决LoRA规范自由度、神经元置换、当前checkpoint变化或状态语义变化。当前实作已经覆盖固定策略族的原生评价与选择、实际F32候选的权限检查和恢复，以及第12节的宿主Agent计划/受信validator接口；解析分解、数据准备、模型前向和Agent规划仍由宿主承担。不能把这些部件称为全原生、通用的神经电路理解系统。
+
+主线既有 `compile_affine_weight_edit_v1` 使用受约束行空间求解，限定width≤256、outputs≤16、rows≤512；实际scorer输入宽度是768。它接收调用方提供的checkpoint/encoder/state/decoder/objective摘要，未自行验证真实checkpoint或激活来源。因此它提供有用的数学后端，但还不能直接替代本轮实际768维头的完整接线、来源检查和运行时前向。[主线编译器](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/b71d226f55a5ce627ee138d9e7294d5f001570e6/codex-rs/hepta-neuron/src/weight_edit.rs)
 
 | 阶段 | 必须绑定或输出的内容 | 当前实作 |
 | --- | --- | --- |
@@ -186,3 +191,98 @@ Runtime 新提交 `640f0daccf81c63fab67f50c76d4afd22a8eac39` 新增 `examples/ws
 | 恢复 | before/candidate完整身份、异常恢复、未知状态拒绝 | HIA私有逆操作；生产持久事务尚需集成 |
 
 收益不足时，应按可被数据区分的原因继续：缺历史信息就改状态；事件定义错就修decoder；预算内没有改变动作的空间就调整可编辑层或模型结构；相同凸目标已经收敛就停止重复迭代；独立验证没有收益就保留原模型。NDU只能在已经明确定义的状态、分布、可行控制族和约束下提供优化目标，不能提供不存在的市场信息。
+
+## 11. 真实 parent 预算内的解析编辑与梯度对照
+
+原请求的前四次MCP响应超时均保留。第五次逐字复用同一幂等身份的调和取得正式成功回执：reused=true、retried_launch=false，既有job退出码为0，完整管线用时10.880485秒。这是一个已完成作业的恢复，不是五次训练；实际状态已从未知更新为完成。本目录20份预算文件和9份native预览文件已发布到CI e90539ac25501a2bceda8b2d5a508ed9d6e03991。[正式回执](checkpoint/parent_budget/COMPLETION_RECEIPT.json)
+
+### 11.1 约束与实际质量
+
+使用同一真实source/parent/base与已经打开的935行R18缓存，仅原B的200个有效标签参与拟合。固定m=1、4，各自比较SVD信赖域解与4,096步APG；只改model.scorer.3.A的768个F32元素，固定B3及其他所有字节。没有用C/F选目标或候选，也没有读取October数据。
+
+预算球心是configured-parent完整merged F32输出行。逐层与全局限制取交集，本例输出层半径0.0020821878778443555生效，全局剩余半径为0.04860812160162112。预先固定1e−4内缩，落盘后不调阈值。四候选同时通过精确整数预算和独立进程的实际pinned Torch norm_report；全部n/d和输出F32词与求解器一致。[实际结果](checkpoint/parent_budget/actual_result.json)
+
+| 对象 | C 逐样本NLL | F 逐样本NLL | C 正确 / 208 | F 正确 / 426 | 输出层 relative L2 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| source | 2.3044372068 | 2.2894400072 | 5 | 17 | 0.0046883841287 |
+| direct / APG，m=1 | 2.2944329946 | 2.2797912051 | 5 | 17 | 0.0049994982705 |
+| direct / APG，m=4 | 2.2944316645 | 2.2797903737 | 5 | 17 | 0.0049994992643 |
+
+m=1的direct/APG文件具有相同SHA b108884bf1d49f80108be2beb8125babba8a38221735f2cf22a723e7d2bf625b；m=4二者也相同，SHA为ccfaf6b5179f524ba78e304226002066bdda04192c33d303633aeccb93f5b765。四项实际文件都只改变768个A3词；全局relative L2约0.000333382，低于0.0025。每组是逐字节相同的参数，不仅是汇总指标接近。
+
+935行raw PRICE argmax全部不变。NLL和Brier可在argmax不变时改善，但本次没有分类命中提升，也没有动作或NDU提升证据。C/F是已开旧诊断，不能称作新独立测试。生产资格仍为false。
+
+共享SVD为0.236497秒；m=1/4解析核心分别约0.000562/0.000372秒，APG4096约0.030157/0.024163秒。完整solve为5.095705秒，其中类对几何为3.440371秒。共享分解、来源核对、写后复核和几何诊断不能从总体成本中删去；这些单次算术计时不是全流程统一加速比。两方法此处已收敛到相同参数，因此不能再把质量未提升归因于这个固定APG未收敛。[完整结果与时间口径](checkpoint/parent_budget/RESULTS_ZH.md)
+
+### 11.2 固定切片中哪些修复已被排除
+
+对每条固定source H的21个类别对，使用精确dyadic整数Cauchy判据；FP32扩展扣除两个logit的保守误差后，再用精确有理平方比较。F64显示端点不参与认证。
+
+| 范围 | 输入 / 有效标签 | real-affine argmax不可改 | 条件FP32 argmax不可改 | 当前错误标签 | 条件FP32下错误不可修复 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| B | 224 / 200 | 223 | 222 | 192 | 192 |
+| C | 229 / 208 | 229 | 227 | 203 | 202 |
+| F | 482 / 426 | 482 | 481 | 409 | 408 |
+| 合计 | 935 / 834 | 934 | 930 | 804 | 802 |
+
+精确real-affine族中804个原有错误全部不可修复：B的192个错误已被更严格的FP32判据覆盖，而C/F全部输入都real稳定。因此834个标签最多30个可正确。条件FP32结论排除802个错误，给出最多32/834≈3.8369%的上界。未被排除不等于存在可行权重能修复；30与32分别属于不同算术模型，不能互换。[计数推导](checkpoint/parent_budget/DERIVED_GEOMETRY.json)、[私有归档读回核验](checkpoint/parent_budget/GEOMETRY_ARTIFACT_READBACK.json)
+
+**预算范围另有精确边界。** 冻结LOCK.serialization明确要求附加的精确有理1/200与1/400准入，即逐层40000N≤D、全局160000ΣN≤ΣD。上述804/802及30/32结论只覆盖这个WSP附加精确准入族。实际trainer用F64 sum/div/sqrt和Python浮点阈值，其纯浮点接受集合的微小边界差未做向外覆盖证明，不能笼统扩展到所有仅被trainer接受的边界候选。四个实测候选均同时通过两套检查。[边界说明](checkpoint/parent_budget/BUDGET_BOUNDARY_SCOPE.md)
+
+FP32结论还条件于RN-even、渐进下溢、有限值且无中间溢出，以及锁定CPU八lane的PRICE算术；渐进下溢和subnormal输入探测通过，RN-even仍作为假设，不能外推GPU/FMA/TF32。证明固定source隐藏表示、B3和其他层，只涉及raw PRICE argmax，不证明softmax各数值不变、ACT/ESCALATE不变、NDU不变或整个网络不可修复。它给出的研究决策是停止在这一固定预算族中反复拟合同一目标，并将新的结构或其他层修改另立协议。
+
+## 12. Agent控制接口、真实拒绝与m1字节恢复
+
+Runtime提交14058d6576df5813d504d92233dab473f72903e9新增宿主侧agent_preview接口，并承接1709dee的有限HIA控制器和640f0da的F32原生核。计划只提供数据，不包含新执行命令；独立批准的trust文档固定source、参考输入、validator代码、mask、预算和质量目标。Agent的claims不决定通过与否。宿主在私有Preview上下文中把实际candidate快照交给受信validator，再用精确整数和绑定指标重新判断。[Agent接口与资格](https://github.com/TrillionniumFoundation/hepta-runtime/tree/14058d6576df5813d504d92233dab473f72903e9/examples/wsp21/agent_preview)
+
+17个宿主边界用例已通过，包括身份/输入失配、越权mask、降低质量目标、伪造通过声明、NaN、异常、源文件变动、模块缓存和运行路径变动、必要约束拒绝及部分证据不能批准。该组使用一ULP候选、原始参数范数及合成改词数目标，是控制协议测试；不能当作真实模型质量或完整effective-parent范数验收。原13类native-kernel资格保持冻结。
+
+三个执行范围须明确分开：
+
+| 执行 | 实际做了什么 | 未证明什么 |
+| --- | --- | --- |
+| R18真实必要层拒绝 | 一次原生应用真实m4_r128候选，受信callback读取当时私有快照，对4条已用训练H运行CPU FP32 final head，重算完整parent输出行范数并拒绝，随后原生恢复 | 未重跑encoder/LayerNorm；全局范数和质量字段为null；不是新测试或生产批准 |
+| 第11节真实budget管线 | 对935条旧缓存运行固定PRICE forward、四候选比较及独立实际Torch全profile复核 | 不是在m1原生Preview内同步执行的Agent validator |
+| 预注册m1 native预览与绑定 | 只对预先指定m1做一次私有字节应用、读回、逆向恢复；另把候选SHA和原budget结果、精确n/d绑定 | 未在预览或绑定中重算模型forward或从权重重算全范数；无端到端NDU验证 |
+
+R18的实际必要层relative L2为307.36590495910957，限值0.005。仅这一必要层失败就足以拒绝；不能把未测的global或quality补成通过。四条训练H的source边界最大误差9.5367431640625e−7只核对保存的final-head边界，不是整模型精确重放。[一次真实拒绝](https://github.com/TrillionniumFoundation/hepta-runtime/tree/14058d6576df5813d504d92233dab473f72903e9/examples/wsp21/agent_preview/r18_rejection)
+
+m1的唯一一次预注册应用使用SHA b108884b…625b，768个A3词改变、另外1,611个词及header受保护。应用后读回candidate完整SHA，逆向操作恢复source完整SHA；源文件未改变。native结果SHA为bc4165e4ab47cd2df8f1d569c55510cbf493cca7bccd902554f0506f7f4883b0。绑定程序只复核原budget报告的身份及已报告精确整数，不把另一个进程完成的模型评估写成原生Preview内重算。[native回执](checkpoint/budget_native_preview/actual_budget_result.json)、[独立绑定](checkpoint/budget_native_preview/actual_budget_binding.json)
+
+这推进了“可检查计划→私有参数快照→受信验证→拒绝/恢复”的接口。但通用电路发现、实际m1快照内的全profile与质量validator接线、持久事务和生产部署仍需各自的实现与证据，不能称为自主优化交易模型已经闭环。
+
+## 13. 公共WeightCode复现与完整SCAN C冻结
+
+### 13.1 已发表固定程序的真实回放
+
+本轮恢复固定官方源commit 297c24db4b63c09a78d3552ac5f90865eaf95c9a、HF快照与原SCAN文件，校验摘要后调用官方replay_session执行已发表的centroid_meanrow_floor.py。程序SHA为b003c6b9e7a03a3d367633b600cb2ca8cac11cde428ea12b55bdc60362fc5320。它改变803,975个标量中的257个，精确重现child 6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0；包含缓存输入核验的回放时间为81.717785秒。[正式回放](scan_audit/public_program_replay.json)
+
+这是本轮新执行的忠实复现，不是新LLM发现、不是新编辑程序，也没有运行优化器。程序对无标签公开grammar做forward，其中jump-free grammar包含公开old-F命令，并实际参与bias floor构造；其他打印诊断还可能包含new-F命令。因此“没有调用冻结F reader”不等于“没有任何F输入或forward”。该基准此前已公开并被作者与早期R18研究评估，不能把后续F称为新的独立未见测试。[独立来源与暴露审查](scan_audit/PUBLIC_REPLAY_REVIEW.md)
+
+### 13.2 64个检查点已经冻结，正式F结果待报
+
+第6片已有原完整产物；第7片由本轮唯一新增的正常Colab请求完成。原冻结collector导出与continuation verifier接受了全部8片、64个检查点，原48个候选身份保持一致。它们来自16条优化轨迹，不能写成64个独立随机种子。
+
+完整C选择已发布至CI提交8bc33a37。selection_64.json的SHA为0428edde92b08778a655dc505c83fea8c1e412ec6a8235af779f84c5aa2997b5；audit_64.json为b36e27da68c6d135eee05f2a60b10c914b03e329e2def5b762814d7e0a33ffde。旧能力阈值与tie order均未改变。[冻结记录](scan_audit/C_FREEZE.md)、[完整选择](scan_audit/selection_64.json)
+
+| C候选族 | 受保护选择 | 新任务正确 / 2569 | 旧任务正确 / 1000 |
+| --- | --- | ---: | ---: |
+| 65条experience，完整网络 | original | 0 | 997 |
+| 65条experience，257坐标 | lr=0.1，step=30 | 35 | 997 |
+| experience＋1024规则，完整网络 | original | 0 | 997 |
+| experience＋1024规则，257坐标 | lr=0.01，step=300 | 2482 | 997 |
+| 已发表直接程序 | 固定257坐标编辑 | 2565 | 997 |
+
+上述direct在记录的C新任务正确数、旧任务正确数和改动坐标三个量上支配这64个已测梯度检查点。这是有限网格的验证集结果；程序使用额外grammar知识与无标签forward，发现成本未计入，不能宣传任意优化器都失败或总算力上的普遍优越。
+
+**本报告尚未纳入本轮正式F比较，状态为pending。** C选择先冻结并发布，再由未修改的R20 read_final.py对全部八份参数归档、选定模型、原模型和本轮直接程序child进行使用时摘要核验与评价。C冻结证据本身不冒充这个最终reader的参数核验或F成绩；后续结果应附正式回执后更新。SCAN是一项公开组合泛化任务，不是交易模型或NDU收益实验。
+
+## 14. 尚未完成的真实数据与系统边界
+
+October固定8/4/8实验的最新本地可用量为**21/88个fit原始小时，仍缺67个**。第四次原collector续取新增10月6日13、14小时，在下一小时失败后停止，协议阈值与来源保持不变；没有发布不完整stage0，也没有访问后续四日selection或八日final。[最新观察](october/recovery_evidence/post_resume_4_observation.json)、[第四次续取回执](october/recovery_evidence/primary_resume_4_result.json)
+
+完整v5传输包后来经过八片与整包SHA复核，只导入白名单中摘要吻合的完整成员。首个fit日10月5日的11小时已通过原decoder重建，全部五clock输入/支付承诺和NPZ SHA与冻结记录一致。这是单日重建兼容性证据，没有据此拟合并选择策略，也不能替代八日输入。历史HTTP失败、空结果和工作区ENOSPC观察均保留，没有把存储错误改写成源站数据结论。[恢复记录](october/recovery_evidence/README.md)
+
+在完整八日输入和stage0守卫通过前，真实缺失支付敏感性、6,561策略的真实fit、四日veto、八日final和对应NDU对照均未生成。合成资格、固定控制族的穷举最优、checkpoint分类改进和字节恢复分别有证据，但都不能代替这组经济评价。
+
+当前可复核交付已经包括实机身份与来源审计、旧R18忠实重跑、实际预算内的同目标解析/梯度比较及有限参数族的不可修复界、三个版本的Runtime研究实现、预注册m1私有恢复，以及公共固定程序复现和完整SCAN C冻结。仍需分别完成正式SCAN F、October真实数据阶段、实际有效validator的完整接线与持久事务工程；六个Hepta Neuron部件的端到端收益改善也没有被统一证明。所有失败、未知和限定范围都保留，原训练与交易模型没有被替换。

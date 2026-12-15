@@ -44,3 +44,26 @@ Bench the Weights 的组合修复现象与本项目 SCAN 的 E/W/B 消融相呼�
 独立获取的 WeightCode 官方 HEAD 为 `297c24db4b63c09a78d3552ac5f90865eaf95c9a`，与 r19/r20 完全相同；SCAN 编辑程序摘要也与本项目已固定的 `b003c6b9e7a03a3d367633b600cb2ca8cac11cde428ea12b55bdc60362fc5320` 相同。因此重跑一次公开原程序不会弥补当前缺口。新增本地工作是 [r21 SCAN 续跑核验](../scan_audit/README.md)：确认 r20 已是 48 候选，固定当前结果，等待恢复原第 6、7 片的真实回执。
 
 这份补充未宣称新增 SCAN、Scalpel、FWSP 或完整机器人复现；也未查看 Hepta 的 stage1/stage2 或 SCAN final 样本。接下来的模型质量判断应以当前研究分支的预先冻结时间外评价为准，而不是从文献分数外推。
+
+## 12 月 12–14 日增量核对
+
+最后一轮只查新版本和发布变化，没有重复上述实验。搜索结果中的“今天抓取”不等于今天发表；以下日期来自原 arXiv 版本历史或作者仓库提交记录。
+
+| 一手记录 | 本轮确认的最新可见版本 / 提交 | 日期（UTC） |
+|---|---|---|
+| [FWSP 原始记录](https://arxiv.org/abs/2611.34612) | v4 | 12-07 |
+| [Diagnosis to Repair 原始记录](https://arxiv.org/abs/2612.14947) | v1 | 12-09 |
+| [Unseen Tokens 原始记录](https://arxiv.org/abs/2612.17823) | v1 | 12-11 |
+| [WeightCode 原始记录](https://arxiv.org/abs/2611.25476) | v2 | 11-26 |
+| [WeightCode 官方代码](https://github.com/Gen-Verse/WeightCode/commit/297c24db4b63c09a78d3552ac5f90865eaf95c9a) | `297c24db4b63c09a78d3552ac5f90865eaf95c9a` | 11-21 |
+| [Scalpel 官方代码](https://github.com/Adamonia/scalpel-weight-editing-for-patchrnn/commit/f55daf2536c54cd319319b40c2235e4f5cbf5a40) | `f55daf2536c54cd319319b40c2235e4f5cbf5a40` | 12-10 |
+| [ALTER 官方代码](https://github.com/lzrbit/ALTER/commit/770e482888011db216801645a3971f4627831254) | `770e482888011db216801645a3971f4627831254` | 12-10 |
+| [Diagnosis 官方代码](https://github.com/FabSchmeiss/FromDiagnosisToRepair/commit/76a4b00513e4d1abb55794efd6617ce3dbd22168) | `76a4b00513e4d1abb55794efd6617ce3dbd22168` | 12-08 |
+
+本次公开检索**没有核实到 12 月 12–14 日新发表且具有可验证原始方法/官方实现的直接 WSP 成果**；这不是穷尽证明。两个模型索引候选的作者页——[IWC-Qwen-27B](https://huggingface.co/oahosoh/IWC-Qwen-27B)、[weight-space-decoder](https://huggingface.co/yuyanghu06/weight-space-decoder)——及其公开元数据端点均无法由当前检索接口读取，因此未从索引摘要采纳其性能或方法主张。arXiv 的日期范围 API 也未能读取，不能把检索接口失败当成范围内零条文献。
+
+### 另补一条方法分类：Theta 属于已训练的权重表示模型
+
+本轮补查到 [Weight Space Labs 的 Theta](https://weightspacelabs.ai/theta/)，官网发布日期为 **12 月 8 日**，不是 12–14 日新增论文。其 [官方代码](https://github.com/weightspacelabs/theta/commit/c9470aa79ac184383f16e84f5997c61d884c8668) 最新可见提交为 12 月 11 日，新增 ImageNet ViT-S 潜空间 refinement 实验。它把权重编码进潜空间，再解码为网络；编码器/解码器经过大规模训练，refinement 和 latent optimization 使用梯度。因而不能把这条路线表述为 GPT 直接定位权重后完全免训练修复。
+
+[官方模型卡](https://huggingface.co/weightspacelabs/theta-3B) 报告六个网络原始平均 top-1 为 77.7%，Theta-3B 重建后为 55.0%，十步 refinement 后为 65.3%。这体现有损重建和优化的边界，不是保持原始功能的无损参数压缩或恢复。对 Hepta 的可研究用途是模型检索、权重表示与候选初始化；采用前仍要检验对实际架构、LoRA 对称性、解析语义和端到端 NDU 的保持。当前没有必要用它替换已能精确验证的解析编译和参数事务，也未下载或运行其模型。

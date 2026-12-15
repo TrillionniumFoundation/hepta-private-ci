@@ -1,4 +1,4 @@
-# WSP R21: continue the frozen comparison without reusing test outcomes
+# WSP R21: actual checkpoint repair, native previews and frozen comparisons
 
 This work continues CI commit `400501833932358d7e0cc523370f11fe6945bd86`
 and Runtime commit `6fa5bc7f8052848bf4fecc19539f465134bc6811`.
@@ -31,15 +31,114 @@ on a separate research branch; it does not activate an edited trading model.
    collection across retries. Detailed independent regression evidence is in
    `scan_audit/collector_review.md`.
 6. `literature/README.md` reviews the current primary WSP papers and code.
-   `scan_audit/` verifies the inherited 48/64-candidate SCAN comparison and
-   the exact conditions required to resume its missing two shards.
+   `scan_audit/` now verifies all eight shards and 64 SCAN checkpoints, preserves
+   the original 48 identities, and records the committed complete C selection.
+   These are 16 optimization trajectories, not 64 independent random seeds.
+   The new final comparison remains pending in this report.
+7. `checkpoint/r18_reproduction/` contains a new, faithful execution on the
+   actual source checkpoint and previously opened historical B/C/F. All 18
+   direct/CE candidate hashes and 36,750 deterministic numerical fields match.
+   The large edits improve raw classification but violate the real profile and
+   do not beat a fixed prior. They were not adopted.
+8. `checkpoint/parent_budget/` contains the completed actual parent-centered
+   layer/global-budget experiment: both fixed margins, direct versus APG4096,
+   exact class-pair geometry and independent actual Torch verification. Four
+   earlier MCP response timeouts remain in the record; the fifth identical
+   request recovered one succeeded existing job, with reused=true and no new
+   launch. The real results are now available and are separate from unit tests.
+9. `checkpoint/budget_native_preview/` records the preselected m=1 candidate's
+   single private native byte application/readback/reverse and its SHA binding
+   to the separate model experiment. The preview and binding do not recompute
+   the model forward or full effective-parent norms.
 
-The corresponding Runtime continuation is commit
+The finite-controller Runtime continuation is commit
 `1709dee22860b6f79de7fd03931922ccaeab6bca`, under `examples/wsp20/ternary`.
 It implements the previously locked finite HIA controller experiment and
 private parameter preview/restore. Native arithmetic, ABI and phase-separation
 evidence is separate from actual market quality and production adoption.
-The comprehensive Chinese discussion is in [REPORT_ZH.md](REPORT_ZH.md).
+Commit `640f0daccf81c63fab67f50c76d4afd22a8eac39` adds the actual F32 guarded
+copy and recovery module in `examples/wsp21/tensor_preview`, qualified on the
+real source and two reproduced candidates. Its 13 categories include 240 byte
+oracle cases and cancellation after an actual native write.
+Runtime commit 14058d6576df5813d504d92233dab473f72903e9 adds the host
+agent_preview trust/plan/validator interface and 17 boundary fixtures. Its
+synthetic one-ULP objective is not model quality. A separate one-shot R18 demo
+runs the actual private candidate's final head on four already-used training
+states, rejects its necessary output-layer budget and restores the source;
+global norm and quality remain unmeasured. This is Python orchestration with
+an HIA parameter kernel, not a general autonomous circuit-discovery system.
+The [published Agent interface](https://github.com/TrillionniumFoundation/hepta-runtime/tree/14058d6576df5813d504d92233dab473f72903e9/examples/wsp21/agent_preview)
+and [actual R18 refusal](https://github.com/TrillionniumFoundation/hepta-runtime/tree/14058d6576df5813d504d92233dab473f72903e9/examples/wsp21/agent_preview/r18_rejection)
+record their separate scopes. The comprehensive Chinese discussion is in
+[REPORT_ZH.md](REPORT_ZH.md).
+
+## Actual parent-budget result
+
+The 20 budget artifacts and nine native-preview artifacts were published in CI
+commit e90539ac25501a2bceda8b2d5a508ed9d6e03991. The model experiment reused 935
+already-open R18 hidden-state rows; only the original 200 labeled B rows were
+fit, and m=1 and m=4 were fixed before execution. C/F remain old diagnostics,
+not a new independent test. No October inputs were used.
+
+All four serialized candidates passed both the additional exact integer
+layer/global budget and the pinned trainer's actual norm_report. At each margin,
+the direct solution and 4,096-step projected-gradient solution produced
+byte-identical parameter files. Only 768 A3 F32 words changed; all other bytes
+and the source header were retained. Every one of the 935 raw PRICE argmax
+predictions stayed unchanged.
+
+| Model | C per-row NLL | F per-row NLL | C hits / 208 | F hits / 426 |
+| --- | ---: | ---: | ---: | ---: |
+| Source | 2.3044372068 | 2.2894400072 | 5 | 17 |
+| Direct / APG, m=1 | 2.2944329946 | 2.2797912051 | 5 | 17 |
+| Direct / APG, m=4 | 2.2944316645 | 2.2797903737 | 5 | 17 |
+
+The exact real-affine geometry excludes repair of all 804 currently wrong labels
+in this fixed slice family, giving at most 30 correct out of 834 valid labels.
+The conditional FP32 envelope excludes 802 errors, giving at most 32 correct.
+The latter assumes fixed source H, fixed B3 and all other parameters, RN-even,
+gradual underflow, finite/no-overflow and the locked CPU eight-lane PRICE formula.
+Unexcluded cases are not evidence that a repairing candidate exists.
+
+These bounds cover only the additional **exact rational WSP admission family**
+already required by LOCK.serialization: layer limits 1/200 and global 1/400.
+The trainer's F64 sum/division/sqrt and Python floating thresholds can have a
+slightly different acceptance boundary; no outward-coverage proof for its
+floating-only acceptance set was made. The four observed candidates passed both
+checks. See [results](checkpoint/parent_budget/RESULTS_ZH.md),
+[mathematics](checkpoint/parent_budget/MATHEMATICS.md) and
+[boundary scope](checkpoint/parent_budget/BUDGET_BOUNDARY_SCOPE.md).
+
+The preselected m=1 native preview made one byte application and one reverse,
+preserving the 1,611 protected words and restoring the original source SHA.
+Its model-forward and full-norm evidence comes from the separate original budget
+pipeline. The later binding checks identities and reported integers; it is not
+a full model validator rerun inside Preview. None of these results demonstrates
+ACT/ESCALATE, NDU or trading improvement, or authorizes production adoption.
+
+## Published WeightCode replay and complete SCAN C selection
+
+The official fixed program was replayed from source commit
+297c24db4b63c09a78d3552ac5f90865eaf95c9a. It changed 257 of 803,975 scalars and
+exactly reproduced child 6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0.
+The 81.717785-second measurement includes cached input verification. There was
+no new LLM discovery or optimizer run. Its unlabeled grammar forwards include
+public old-F command inputs in the bias-floor construction and may include
+new-F inputs in printed diagnostics. This public benchmark was already exposed
+to its authors and the earlier R18 study. See
+[replay receipt](scan_audit/public_program_replay.json) and
+[exposure review](scan_audit/PUBLIC_REPLAY_REVIEW.md).
+
+All 64 gradient checkpoints are now represented in the frozen C comparison,
+published in CI commit 8bc33a37. The selection SHA is
+0428edde92b08778a655dc505c83fea8c1e412ec6a8235af779f84c5aa2997b5.
+The fixed direct program scores 2,565/2,569 new C commands versus 2,482/2,569
+for the best protected gradient choice; both retain 997/1,000 old commands.
+This is a finite-grid C result, not a universal optimizer or total-compute claim.
+The official new F comparison remains pending here. Its unchanged final reader
+must verify all eight archives and the selected/direct/original identities at
+use time; the C freeze does not substitute for that verification.
+See [C freeze](scan_audit/C_FREEZE.md).
 
 ## Why missing targets matter
 
@@ -107,6 +206,24 @@ stopped with an immutable failure record. A single request for the same next
 hour on pocket4 returned HTTP 200 and matched the published digest. This is
 input recovery, not a new fitting or profitability result; the full phase
 receipts govern whether later dates may be used.
+
+The latest fixed-collector observation verifies 21 of 88 raw fitting hours
+locally, leaving 67 missing. The fourth continuation added the two committed
+hours for October 6 at 13 and 14 UTC and then stopped on the next failure.
+The full v5 transfer was eventually SHA-verified and only complete whitelisted
+members were imported. The first full fitting day reproduces all five clock
+commitments and its exact NPZ digest. Stage0 remains unpublished; selection and
+final stages remain unread, and no full real-market fit, veto, final or NDU
+result has been generated. The freeze and thresholds did not change. See
+[latest observation](october/recovery_evidence/post_resume_4_observation.json)
+and [recovery evidence](october/recovery_evidence/README.md).
+
+The original SCAN request identities, original collector exports and all eight
+archive identities have been recovered. Shard 6 reused collected artifacts;
+one new normal Colab request completed shard 7. All 64 checkpoints are now
+C-frozen as described above. The earlier 48/64 and control-outage records remain
+historical evidence, not the current state. No final-comparison result is claimed
+by this README while the formal F report is pending.
 
 ## Run
 
