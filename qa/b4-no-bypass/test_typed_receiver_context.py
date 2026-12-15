@@ -791,3 +791,210 @@ class TypedReceiverContextTests(unittest.TestCase):
             "fn read(&self) { let actual = P::Item::new(); actual.verify(); } }",
             "unresolved",
         )
+
+    def test_ledger_verifier_method_chain_is_a_distinct_receiver(self):
+        self.check_trait_verify(
+            "struct LearningEvidenceVerifierV1; struct LedgerWriter; "
+            "impl LedgerWriter { fn verifier(&self) -> &LearningEvidenceVerifierV1 { todo!() } } "
+            "fn read(ledger: &LedgerWriter) { ledger\n.verifier()\n.verify(role, evidence, payload, now); }",
+            "false",
+        )
+
+    def test_declared_method_chain_returns_actual_target(self):
+        self.check_trait_verify(
+            "struct Owner { approval: FinalUseApprovalVerifier } "
+            "impl Owner { fn approval(&self) -> &FinalUseApprovalVerifier { &self.approval } } "
+            "fn read(owner: &Owner) { owner.approval().verify(); }",
+            "true",
+        )
+
+    def test_declared_chain_handles_nested_arguments_without_using_their_types(self):
+        self.check_trait_verify(
+            "struct Owner; impl Owner { fn approval(&self, input: u8) -> &FinalUseApprovalVerifier { todo!() } } "
+            "fn read(owner: &Owner) { owner.approval(nested(other(1), (2))).verify(); }",
+            "true",
+        )
+
+    def test_unknown_or_ambiguous_method_chain_remains_unresolved(self):
+        for declaration in (
+            "",
+            "impl Owner { fn approval(&self) -> &FinalUseApprovalVerifier { todo!() } } "
+            "mod separate { struct Owner; struct Other; impl Owner { fn approval(&self) -> &Other { todo!() } } }",
+        ):
+            with self.subTest(declaration=declaration):
+                self.check_trait_verify(
+                    "struct Owner; "
+                    + declaration
+                    + " fn read(owner: &Owner) { owner.approval().verify(); }",
+                    "unresolved",
+                )
+
+    def test_method_chain_preserves_unknown_local_shadow(self):
+        self.check_trait_verify(
+            "struct Other; struct Owner; impl Owner { fn approval(&self) -> &Other { todo!() } } "
+            "fn read(owner: &Owner) { let owner = unknown(); owner.approval().verify(); }",
+            "unresolved",
+        )
+
+    def test_returned_field_cannot_use_a_same_named_unrelated_local(self):
+        for receiver in ("unknown().approval", "owners[0].approval", "owner?.approval"):
+            with self.subTest(receiver=receiver):
+                self.check_trait_verify(
+                    "struct Other; fn read(approval: &Other) { "
+                    + receiver
+                    + ".verify(); }",
+                    "unresolved",
+                )
+
+    def test_method_chain_field_uses_its_declared_owner(self):
+        self.check_trait_verify(
+            "struct Holder { approval: FinalUseApprovalVerifier } struct Owner; "
+            "impl Owner { fn holder(&self) -> &Holder { todo!() } } "
+            "fn read(owner: &Owner) { owner.holder().approval.verify(); }",
+            "true",
+        )
+
+    def test_associated_or_free_call_receiver_stays_unresolved(self):
+        for receiver in ("load()", "P::Item::new()", "<P as Ports>::Item::new()"):
+            with self.subTest(receiver=receiver):
+                self.check_trait_verify(
+                    "struct Other; fn load() -> Other { Other } trait Ports { type Item; } "
+                    "fn read<P: Ports<Item = FinalUseApprovalVerifier>>() { "
+                    + receiver
+                    + ".verify(); }",
+                    "unresolved",
+                )
+
+    def test_result_method_chain_keeps_actual_target_after_unwrap(self):
+        self.check_trait_verify(
+            "struct Owner; impl Owner { fn approval(&self) -> Result<FinalUseApprovalVerifier, Error> { todo!() } } "
+            "fn read(owner: &Owner) { owner.approval().unwrap().verify(); }",
+            "true",
+        )
+
+    def test_macro_receiver_cannot_resolve_to_same_named_unrelated_local(self):
+        self.check_trait_verify(
+            "struct Other; fn read(approval: &Other) { macro_rules! call { ($approval:ident) => { $approval.verify(); }; } }",
+            "unresolved",
+        )
+
+    def test_unknown_reference_conversions_are_not_receiver_preserving(self):
+        source = "struct FinalUseApprovalVerifier; impl FinalUseApprovalVerifier { fn verify(&self) {} } struct Other; trait Provider { fn as_ref(&self) -> &FinalUseApprovalVerifier { todo!() } } impl Provider for Other {} fn read(value: &Other) { value.as_ref().verify(); }"
+        for member in ("as_ref", "borrow", "deref"):
+            with self.subTest(member=member):
+                self.check_sources(
+                    {"fixture.rs": source.replace("as_ref", member)},
+                    "FinalUseApprovalVerifier",
+                    "verify",
+                    "unresolved",
+                )
+
+    def test_unknown_clone_result_is_not_receiver_preserving(self):
+        self.check_sources(
+            {
+                "fixture.rs": "struct FinalUseApprovalVerifier; impl FinalUseApprovalVerifier { fn verify(&self) {} } struct Other; trait Provider { fn clone(&self) -> FinalUseApprovalVerifier { todo!() } } impl Provider for Other {} fn read(value: &Other) { value.clone().verify(); }"
+            },
+            "FinalUseApprovalVerifier",
+            "verify",
+            "unresolved",
+        )
+
+    def test_await_does_not_resolve_as_a_raw_identifier_field(self):
+        self.check_sources(
+            {
+                "fixture.rs": "struct FinalUseApprovalVerifier; impl FinalUseApprovalVerifier { fn verify(&self) {} } struct Other; struct Wrong { value: Other } impl Wrong { fn approval(&self) -> &Other { &self.value } } struct Actual { gate: FinalUseApprovalVerifier } impl Actual { fn approval(&self) -> &FinalUseApprovalVerifier { &self.gate } } struct Owner { r#await: Wrong } impl std::future::Future for Owner { type Output = Actual; fn poll(self: std::pin::Pin<&mut Self>, _: &mut std::task::Context<'_>) -> std::task::Poll<Self::Output> { todo!() } } async fn read(owner: Owner) { owner.await.approval().verify(); }"
+            },
+            "FinalUseApprovalVerifier",
+            "verify",
+            "unresolved",
+        )
+        self.check_sources(
+            {
+                "fixture.rs": "struct FinalUseApprovalVerifier; impl FinalUseApprovalVerifier { fn verify(&self) {} } struct Other; struct Owner { r#await: Other } impl std::future::Future for Owner { type Output = FinalUseApprovalVerifier; fn poll(self: std::pin::Pin<&mut Self>, _: &mut std::task::Context<'_>) -> std::task::Poll<Self::Output> { todo!() } } async fn read(owner: Owner) { owner.await.verify(); }"
+            },
+            "FinalUseApprovalVerifier",
+            "verify",
+            "unresolved",
+        )
+
+    def test_method_then_await_does_not_resolve_as_a_raw_identifier_field(self):
+        self.check_sources(
+            {
+                "fixture.rs": "struct FinalUseApprovalVerifier; impl FinalUseApprovalVerifier { fn verify(&self) {} } struct Other; struct Awaitable { r#await: Other } impl std::future::Future for Awaitable { type Output = FinalUseApprovalVerifier; fn poll(self: std::pin::Pin<&mut Self>, _: &mut std::task::Context<'_>) -> std::task::Poll<Self::Output> { todo!() } } struct Owner; impl Owner { fn load(&self) -> Awaitable { todo!() } } async fn read(owner: Owner) { owner.load().await.verify(); }"
+            },
+            "FinalUseApprovalVerifier",
+            "verify",
+            "unresolved",
+        )
+
+    def test_cross_file_method_return_keeps_the_calling_owner_relevant(self):
+        target = "pub struct FinalUseApprovalVerifier; impl FinalUseApprovalVerifier { pub fn verify(&self) {} } "
+        for declaration, expected in (
+            (
+                "pub struct Owner; impl Owner { pub fn approval(&self) -> FinalUseApprovalVerifier { todo!() } }",
+                "true",
+            ),
+            (
+                "pub struct Owner; pub struct Holder; impl Owner { pub fn holder(&self) -> Holder { todo!() } } impl Holder { pub fn approval(&self) -> FinalUseApprovalVerifier { todo!() } }",
+                "true",
+            ),
+            (
+                "pub struct Owner; impl Owner { pub fn approval(&self) -> FinalUseApprovalVerifier { todo!() } } mod other { pub struct Owner; pub struct Other; impl Owner { pub fn approval(&self) -> Other { todo!() } } }",
+                "unresolved",
+            ),
+            (
+                "pub struct Owner; pub struct Other; impl Owner { pub fn approval(&self) -> Other { todo!() } }",
+                "false",
+            ),
+        ):
+            with self.subTest(declaration=declaration):
+                receiver = "owner.holder()" if "fn holder" in declaration else "owner"
+                self.check_sources(
+                    {
+                        "codex-rs/fixture/src/defs.rs": target + declaration,
+                        "codex-rs/fixture/src/call.rs": "use crate::defs::Owner; fn read(owner: &Owner) { "
+                        + receiver
+                        + ".approval().verify(); }",
+                    },
+                    "FinalUseApprovalVerifier",
+                    "verify",
+                    expected,
+                )
+
+    def test_cross_file_future_output_keeps_await_unresolved(self):
+        self.check_sources(
+            {
+                "defs.rs": "pub struct FinalUseApprovalVerifier; impl FinalUseApprovalVerifier { pub fn verify(&self) {} } pub struct Owner; impl std::future::Future for Owner { type Output = FinalUseApprovalVerifier; fn poll(self: std::pin::Pin<&mut Self>, _: &mut std::task::Context<'_>) -> std::task::Poll<Self::Output> { todo!() } }",
+                "call.rs": "use crate::defs::Owner; async fn read(owner: Owner) { owner.await.verify(); }",
+            },
+            "FinalUseApprovalVerifier",
+            "verify",
+            "unresolved",
+        )
+
+    def test_cross_file_returned_future_chains_remain_unresolved(self):
+        definitions = "pub struct FinalUseApprovalVerifier; impl FinalUseApprovalVerifier { pub fn verify(&self) {} } pub struct Pending; impl std::future::Future for Pending { type Output = FinalUseApprovalVerifier; fn poll(self: std::pin::Pin<&mut Self>, _: &mut std::task::Context<'_>) -> std::task::Poll<Self::Output> { todo!() } } pub struct Outer; impl std::future::Future for Outer { type Output = Pending; fn poll(self: std::pin::Pin<&mut Self>, _: &mut std::task::Context<'_>) -> std::task::Poll<Self::Output> { todo!() } } pub struct Owner; impl Owner { pub fn load(&self) -> Pending { todo!() } pub fn nested(&self) -> Outer { todo!() } } pub fn load() -> Pending { todo!() }"
+        for call in (
+            "use crate::defs::Owner; async fn read(owner: Owner) { owner.load().await.verify(); }",
+            "use crate::defs::Owner; async fn read(owner: Owner) { owner.nested().await.await.verify(); }",
+            "use crate::defs::Owner; async fn read(owner: Owner) { let pending = owner.load(); pending.await.verify(); }",
+            "use crate::defs::load; async fn read() { load().await.verify(); }",
+        ):
+            with self.subTest(call=call):
+                self.check_sources(
+                    {"defs.rs": definitions, "call.rs": call},
+                    "FinalUseApprovalVerifier",
+                    "verify",
+                    "unresolved",
+                )
+
+    def test_unrelated_future_output_does_not_inherit_nested_output(self):
+        self.check_sources(
+            {
+                "defs.rs": "pub struct FinalUseApprovalVerifier; impl FinalUseApprovalVerifier { pub fn verify(&self) {} } pub struct Other; impl Other { pub fn verify(&self) {} } pub struct Owner; impl std::future::Future for Owner { type Output = Other; fn poll(self: std::pin::Pin<&mut Self>, _: &mut std::task::Context<'_>) -> std::task::Poll<Self::Output> { struct Nested; impl std::future::Future for Nested { type Output = FinalUseApprovalVerifier; fn poll(self: std::pin::Pin<&mut Self>, _: &mut std::task::Context<'_>) -> std::task::Poll<Self::Output> { todo!() } } todo!() } }",
+                "call.rs": "use crate::defs::Owner; async fn read(owner: Owner) { owner.await.verify(); }",
+            },
+            "FinalUseApprovalVerifier",
+            "verify",
+            "false",
+        )

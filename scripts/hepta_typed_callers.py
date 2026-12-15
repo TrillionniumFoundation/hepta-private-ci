@@ -36,6 +36,8 @@ class AuthorityFields(dict[tuple[str, str], _RustType | None]):
         self.deref_owners: set[str] = set()
         self.declared_fields: list[tuple[str, _RustType | None]] = []
         self.declared_functions: list[tuple[str, _RustType | None]] = []
+        self.declared_methods: list[tuple[str, _RustType | None]] = []
+        self.declared_outputs: list[tuple[str, _RustType | None]] = []
 
 
 @lru_cache(maxsize=8192)
@@ -373,6 +375,25 @@ def authority_fields(source_index: dict[str, str], target: str) -> AuthorityFiel
     for raw in source_index.values():
         code = _normalize_aliases(raw, target, fields.aliases)
         imports = _standard_type_imports(code)
+        # Read the associated name before alias normalization can rewrite it.
+        # Outputs keep owners in scan scope; await still has unknown type.
+        for start, end, owner in _impl_contexts(raw):
+            brace = raw.find("{", start)
+            for associated in re.finditer(
+                r"\btype\s+Output\s*=\s*([^;]+);", raw[brace + 1 : end]
+            ):
+                position = brace + 1 + associated.start()
+                if _block_path(raw, position) != (*_block_path(raw, brace), brace):
+                    continue
+                name = _normalize_aliases(owner, target, fields.aliases)
+                annotation = _normalize_aliases(
+                    associated.group(1), target, fields.aliases
+                )
+                header = _normalize_aliases(raw[start:brace], target, fields.aliases)
+                value = _opaque_generics(
+                    _type(annotation, name, imports), _generic_names(header)
+                )
+                fields.declared_outputs.append((name, value))
         for declaration in re.finditer(r"\bstruct\s+(\w+)(?:\s*<[^{};]*>)?\s*\{", code):
             finish = _end(code, declaration.end() - 1, "{", "}")
             for field in _parts(code[declaration.end() : finish], types=True):
@@ -420,6 +441,7 @@ def authority_fields(source_index: dict[str, str], target: str) -> AuthorityFiel
             value = _opaque_generics(_type(annotation, owner, imports), generics)
             if owner:
                 _record_unique(fields.methods, (owner, match.group(1)), value)
+                fields.declared_methods.append((owner, value))
             else:
                 _record_unique(fields.functions, match.group(1), value)
                 fields.declared_functions.append((match.group(1), value))
@@ -427,7 +449,11 @@ def authority_fields(source_index: dict[str, str], target: str) -> AuthorityFiel
     while True:
         owners = {
             owner
-            for owner, value in fields.declared_fields
+            for owner, value in (
+                fields.declared_fields
+                + fields.declared_methods
+                + fields.declared_outputs
+            )
             if _contains(value, related)
         }
         if owners <= related:
@@ -451,6 +477,9 @@ def _receiver_type(
         _RustType(owner) if parts[0] == "self" and owner else bindings.get(parts[0])
     )
     for field in parts[1:]:
+        # Await is an expression, not a field spelled with the raw identifier.
+        if field == "await":
+            return None
         current = _deref(current)
         current = fields.get((current.name, field)) if current else None
     return current
@@ -563,6 +592,8 @@ def _expression_type(
         if part is None:
             return None
         member = part.group(1)
+        if member == "await":
+            return None
         offset += part.end()
         if offset >= len(expression) or expression[offset] != "(":
             current = _deref(current)
@@ -579,9 +610,8 @@ def _expression_type(
         ):
             current = fields.methods[receiver.name, member]
             continue
-        if member in {"clone", "borrow", "as_ref", "deref"} and not arguments:
-            current = receiver
-        elif (
+        # Conversion names alone do not prove that their result is the receiver.
+        if (
             member == "take"
             and receiver
             and receiver.name == "Option"
@@ -814,6 +844,42 @@ def _type_name_pattern(names: frozenset[str]) -> re.Pattern[str]:
     return re.compile("|".join(alternatives) or r"(?!)")
 
 
+def _method_receiver_expression(code: str, position: int) -> str | None:
+    """Read a variable/field receiver with explicitly declared method returns."""
+    finish = position
+    cursor = position
+    while True:
+        while cursor > 0 and code[cursor - 1].isspace():
+            cursor -= 1
+        called = cursor > 0 and code[cursor - 1] == ")"
+        if called:
+            depth = 1
+            cursor -= 1
+            while cursor > 0 and depth:
+                cursor -= 1
+                if code[cursor] == ")":
+                    depth += 1
+                elif code[cursor] == "(":
+                    depth -= 1
+            if depth:
+                return None
+        name = re.search(r"\b[A-Za-z_]\w*\s*$", code[:cursor])
+        if name is None:
+            return None
+        start = name.start()
+        cursor = start
+        while cursor > 0 and code[cursor - 1].isspace():
+            cursor -= 1
+        if cursor > 0 and code[cursor - 1] == ".":
+            cursor -= 1
+            continue
+        # Free/associated constructors, indexing, macro bindings and other
+        # unsupported bases cannot become an unrelated same-spelled local.
+        if called or (cursor > 0 and code[cursor - 1] in ":#$"):
+            return None
+        return code[start:finish].strip()
+
+
 def has_authority_call(
     code: str, target: str, method: str, fields: AuthorityFields
 ) -> bool:
@@ -827,11 +893,13 @@ def has_authority_call(
     for call in potential.finditer(code):
         owner = _impl_owner(code, call.start())
         bindings = _bindings(code, call.start(), target, owner, fields)
-        receiver = re.search(
-            r"\b(?:self|[A-Za-z_]\w*)(?:\s*\.\s*\w+)*\s*$", code[: call.start()]
-        )
+        receiver = _method_receiver_expression(code, call.start())
         resolved = (
-            _deref(_receiver_type(receiver.group(), bindings, owner, fields))
+            _deref(
+                _expression_type(receiver, bindings, owner, fields, target)
+                if "(" in receiver
+                else _receiver_type(receiver, bindings, owner, fields)
+            )
             if receiver
             else None
         )
