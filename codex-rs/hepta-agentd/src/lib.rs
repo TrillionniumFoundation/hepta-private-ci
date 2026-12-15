@@ -45,6 +45,7 @@ mod evidence_production;
 #[path = "evidence_production_unsupported.rs"]
 mod evidence_production;
 mod evidence_trust;
+mod hcsn_native24_model;
 mod hcsn_pen_model;
 mod intelligence_ingress;
 mod intelligence_product;
@@ -105,6 +106,10 @@ pub use cross_owner_terminal_relation::CrossOwnerTerminalReuseBindingV1;
 pub use cross_owner_terminal_relation::CrossOwnerTerminalReuseErrorV1;
 pub use cross_owner_terminal_relation::SignedCrossOwnerTerminalReuseV1;
 pub use cross_owner_terminal_relation::cross_owner_terminal_reuse_payload_v1;
+pub use hcsn_native24_model::HcsnNative24LoadV1;
+pub use hcsn_native24_model::HcsnNative24ModelErrorV1;
+pub use hcsn_native24_model::HcsnNative24ModelPredictionV1;
+pub use hcsn_native24_model::HcsnNative24ModelProfileV1;
 pub use hcsn_pen_model::HcsnPenModelErrorV1;
 pub use hcsn_pen_model::HcsnPenModelPredictionV1;
 pub use hcsn_pen_model::HcsnPenPhaseProfileV1;
@@ -482,3 +487,62 @@ pub use hos2_device::AgentdHos2Device;
 pub use hos2_device::AgentdHos2HistoryDevice;
 #[cfg(target_os = "linux")]
 pub use hos2_device::AgentdHos2Usage;
+
+#[cfg(target_os = "linux")]
+mod calculator_channel;
+#[cfg(target_os = "linux")]
+mod calculator_deadline;
+#[cfg(target_os = "linux")]
+mod calculator_recovery_process;
+#[cfg(unix)]
+mod notes_channel;
+#[cfg(target_os = "linux")]
+mod notes_document_observer;
+#[cfg(target_os = "linux")]
+mod notes_recovery_process;
+#[cfg(all(test, target_os = "linux"))]
+mod helper_readiness_test_support;
+
+#[cfg(target_os = "linux")]
+pub use calculator_channel::AgentdCalculatorChannel;
+#[cfg(target_os = "linux")]
+pub use calculator_channel::AgentdCalculatorRecoveryChannel;
+#[cfg(target_os = "linux")]
+pub use calculator_recovery_process::AgentdCalculatorPreviousRecoveryLaunch;
+#[cfg(unix)]
+pub use notes_channel::AgentdNotesChannel;
+#[cfg(unix)]
+pub use notes_channel::AgentdNotesRecoveryChannel;
+#[cfg(target_os = "linux")]
+pub use notes_document_observer::AgentdNotesDocumentObserver;
+#[cfg(target_os = "linux")]
+pub use notes_recovery_process::AgentdNotesPreviousRecoveryLaunch;
+
+#[cfg(target_os = "linux")]
+mod authority_host_registration;
+#[cfg(target_os = "linux")]
+mod authority_host_process;
+#[cfg(target_os = "linux")]
+mod authority_host_lane_paths;
+#[cfg(target_os = "linux")]
+mod authority_writer_registration;
+#[cfg(target_os = "linux")]
+mod text_issuer_operation;
+#[cfg(target_os = "linux")]
+pub use authority_host_registration::HostAuthorityRegisteredIdentity;
+#[cfg(target_os = "linux")]
+pub use authority_host_registration::HostAuthorityRegistration;
+#[cfg(target_os = "linux")]
+pub use authority_writer_registration::HostAuthorityWriterRegistration;
+#[cfg(target_os = "linux")]
+pub use text_issuer_operation::TextIssuerOperation;
+
+#[cfg(target_os = "linux")]
+mod production_authority;
+#[cfg(target_os = "linux")]
+pub use production_authority::AgentdFinalUseHostInputs;
+
+#[cfg(target_os = "linux")]
+mod notes_bootstrap;
+#[cfg(target_os = "linux")]
+pub use notes_bootstrap::AgentdNotesStartupRelease;

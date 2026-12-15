@@ -11,6 +11,17 @@ use std::fmt;
 use std::sync::Arc;
 use std::time::Duration;
 
+#[cfg(target_os = "linux")]
+#[path = "notes_runtime_recovery.rs"]
+mod notes_runtime_recovery;
+#[cfg(target_os = "linux")]
+use notes_runtime_recovery::NotesRuntimeRecovery;
+#[cfg(target_os = "linux")]
+#[path = "calculator_runtime_recovery.rs"]
+mod calculator_runtime_recovery;
+#[cfg(target_os = "linux")]
+use calculator_runtime_recovery::CalculatorRuntimeRecovery;
+
 use codex_hepta_cognitive_store::CognitiveAccess;
 use codex_hepta_cognitive_store::CognitiveRecoveryAnchor;
 use codex_hepta_cognitive_store::CognitiveRecoveryRequirement;
@@ -43,6 +54,8 @@ use crate::grant_provider_worker::GrantProviderWorker;
 
 #[path = "production_protected_host.rs"]
 mod protected_host;
+#[path = "production_writer_reconcile.rs"]
+mod reconcile;
 pub use protected_host::AgentdProtectedCheckpointInputs;
 
 /// Externally owned grant source. Agentd asks for a grant bound to the exact
@@ -66,6 +79,10 @@ pub struct AgentdProductionOperationRuntimeConfig {
     pub grants: Arc<dyn AgentdFinalUseGrantProvider>,
     pub reconcile_interval: Duration,
     additional_targets: Vec<(FinalUseAuthority, Arc<dyn FinalUseProductionOutboxTarget>)>,
+    #[cfg(target_os = "linux")]
+    notes_recovery: Option<NotesRuntimeRecovery>,
+    #[cfg(target_os = "linux")]
+    calculator_recovery: Option<CalculatorRuntimeRecovery>,
 }
 
 impl fmt::Debug for AgentdProductionOperationRuntimeConfig {
@@ -104,6 +121,10 @@ impl AgentdProductionOperationRuntimeConfig {
             grants,
             reconcile_interval,
             additional_targets: Vec::new(),
+            #[cfg(target_os = "linux")]
+            notes_recovery: None,
+            #[cfg(target_os = "linux")]
+            calculator_recovery: None,
         }
     }
 
@@ -158,27 +179,24 @@ impl AgentdProductionOperationRuntimeConfig {
         Ok(())
     }
 
-    /// Attach operation dispatch to the same independently recovered owner
-    /// used for semantic mutations. This never opens a second writer or falls
-    /// back to an unauthenticated legacy store after recovery failure.
-    pub(crate) async fn attach(
-        self,
-        recovered_host: Arc<AgentdProductionWriterHost>,
-    ) -> Result<(Arc<AgentdProductionWriterHost>, Duration), AgentdError> {
-        let Self {
-            authority,
-            verifier,
-            lease_id,
-            lease_generation,
-            final_use,
-            target,
-            grants,
-            reconcile_interval,
-            additional_targets,
-        } = self;
-        if recovered_host.writer.authority() != &authority
-            || recovered_host.writer.lease_id() != lease_id
-            || recovered_host.writer.generation() != lease_generation
+    /// Reuse the same owner check before accepting an inherited destination
+    /// and again at runtime attachment. This check cannot mint a writer.
+    pub(crate) async fn validate_recovered_host(
+        &self,
+        recovered_host: &AgentdProductionWriterHost,
+    ) -> Result<(), AgentdError> {
+        self.validate_recovered_owner(recovered_host)?;
+        recovered_host.writer.verify_current_authority().await?;
+        Ok(())
+    }
+
+    fn validate_recovered_owner(
+        &self,
+        recovered_host: &AgentdProductionWriterHost,
+    ) -> Result<(), AgentdError> {
+        if recovered_host.writer.authority() != &self.authority
+            || recovered_host.writer.lease_id() != self.lease_id
+            || recovered_host.writer.generation() != self.lease_generation
             || recovered_host.production_mutation().is_none()
         {
             return Err(AgentdError::GenerationFenced(
@@ -186,23 +204,75 @@ impl AgentdProductionOperationRuntimeConfig {
                     .to_string(),
             ));
         }
-        verifier
-            .verify(&authority, recovered_host.writer.owner_agent_id())
+        self.verifier
+            .verify(&self.authority, recovered_host.writer.owner_agent_id())
             .map_err(|reason| {
                 AgentdError::GenerationFenced(format!(
                     "production operation authority rejected: {reason}"
                 ))
             })?;
+        Ok(())
+    }
+
+    /// Revalidate the same recovered owner immediately before publication.
+    /// The caller must publish without a later await, metadata callback or
+    /// replacement of the original retained process verifier.
+    pub(crate) async fn validate_recovered_host_for_publication(
+        &self,
+        recovered_host: &AgentdProductionWriterHost,
+    ) -> Result<(), AgentdError> {
+        // Recovery may wait on a helper or an application response. The earlier
+        // checks cannot authorize publication after those waits. Keep the original
+        // runtime inputs and check the sole writer's live lease first.
         recovered_host.writer.verify_current_authority().await?;
+        self.validate_recovered_owner(recovered_host)?;
+        let original_verifier = recovered_host.registered_process_verifier.as_ref().ok_or_else(|| {
+            AgentdError::GenerationFenced(
+                "operation attachment requires the original factory verifier".to_string(),
+            )
+        })?;
+        // The original factory's process binding is the final check. No await
+        // separates it from publication, and no replacement verifier is accepted.
+        original_verifier
+            .verify_sender_process_binding(
+                recovered_host.writer.authority(),
+                recovered_host.writer.owner_agent_id(),
+                recovered_host.writer.lease_id(),
+                recovered_host.writer.generation(),
+                recovered_host.spawn_generation,
+            )
+            .map_err(AgentdError::GenerationFenced)?;
+        Ok(())
+    }
+
+    /// Attach operation dispatch to the same independently recovered owner
+    /// used for semantic mutations. This never opens a second writer or falls
+    /// back to an unauthenticated legacy store after recovery failure.
+    pub(crate) async fn attach(
+        mut self,
+        recovered_host: Arc<AgentdProductionWriterHost>,
+    ) -> Result<(Arc<AgentdProductionWriterHost>, Duration), AgentdError> {
+        self.validate_recovered_host(&recovered_host).await?;
         let mut host = recovered_host.as_ref().clone().attach_target(
-            final_use,
-            target,
-            Arc::clone(&grants),
+            self.final_use.clone(),
+            Arc::clone(&self.target),
+            Arc::clone(&self.grants),
         )?;
-        for (additional_final_use, additional_target) in additional_targets {
+        for (additional_final_use, additional_target) in
+            std::mem::take(&mut self.additional_targets)
+        {
             host = host.attach_additional_target(additional_final_use, additional_target)?;
         }
-        Ok((Arc::new(host), reconcile_interval))
+        #[cfg(target_os = "linux")]
+        if let Some(recovery) = self.notes_recovery.take() {
+            host = recovery.attach(host).await?;
+        }
+        #[cfg(target_os = "linux")]
+        if let Some(recovery) = self.calculator_recovery.take() {
+            host = recovery.attach(host).await?;
+        }
+        self.validate_recovered_host_for_publication(&host).await?;
+        Ok((Arc::new(host), self.reconcile_interval))
     }
 }
 
@@ -210,15 +280,27 @@ impl AgentdProductionOperationRuntimeConfig {
 /// mutate Agentd's runtime configuration; callers explicitly attach/use it.
 #[derive(Clone)]
 pub struct AgentdProductionWriterHost {
+    // Captured from the original configuration, independently of local lease CAS.
+    spawn_generation: u64,
     writer: Arc<ProductionDurableWriter>,
     dispatchers: BTreeMap<String, ProductionFinalUseOutboxDispatcher>,
     grants: Option<Arc<GrantProviderWorker>>,
+    previous_notes: Option<(
+        String,
+        Arc<codex_hepta_memory::ProductionNotesRecoveryTarget>,
+    )>,
+    previous_calculator: Option<(
+        String,
+        Arc<codex_hepta_memory::ProductionCalculatorRecoveryTarget>,
+    )>,
     // Private read-side clone of the exact recovered generation. Runtime
     // composition can reuse the same fenced owner without reopening by path or
     // exposing ProductionDurableWriter's crate-private raw-store handle.
     cognitive_runtime: codex_hepta_memory::CognitiveRuntime,
     mutation: Option<Arc<ProductionCognitiveMutationCapability>>,
     recovered_source_anchor: Option<CognitiveRecoveryAnchor>,
+    // Last: original resources retire before this additional original File reference.
+    registered_process_verifier: Option<Arc<dyn ProductionAuthorityVerifier>>,
 }
 
 impl fmt::Debug for AgentdProductionWriterHost {
@@ -238,6 +320,44 @@ impl fmt::Debug for AgentdProductionWriterHost {
 }
 
 impl AgentdProductionWriterHost {
+    pub(crate) fn spawn_generation(&self) -> u64 {
+        self.spawn_generation
+    }
+
+    /// Revalidate the original factory's registration without accepting a
+    /// replacement verifier or manufacturing a sender/checkpoint capability.
+    pub(crate) async fn verify_registered_attachment(
+        &self,
+        config: &AgentdConfig,
+    ) -> Result<(), AgentdError> {
+        if self.writer.owner_agent_id() != &config.identity().agent_id
+            || self.spawn_generation != config.identity().spawn_generation
+            || self.mutation.is_none()
+            || self.recovered_source_anchor.is_none()
+        {
+            return Err(AgentdError::GenerationFenced(
+                "registered writer differs from the recovered Agentd owner".to_string(),
+            ));
+        }
+        let verifier = self.registered_process_verifier.as_ref().ok_or_else(|| {
+            AgentdError::GenerationFenced(
+                "registered attachment requires the original factory verifier".to_string(),
+            )
+        })?;
+        self.writer.verify_current_authority().await?;
+        // This is the same File-custody verifier used before recovery I/O.
+        // Recheck after the lease await, immediately before configuration publish.
+        verifier
+            .verify_sender_process_binding(
+                self.writer.authority(),
+                self.writer.owner_agent_id(),
+                self.writer.lease_id(),
+                self.writer.generation(),
+                config.identity().spawn_generation,
+            )
+            .map_err(AgentdError::GenerationFenced)
+    }
+
     /// Open a production writer only from an independently authenticated exact
     /// current cut. No ordinary writable `CognitiveStore::open` fallback exists
     /// at this product boundary.
@@ -342,6 +462,7 @@ impl AgentdProductionWriterHost {
             .map_err(AgentdError::GenerationFenced)?;
         let mutation = Arc::new(writer.cognitive_mutation_capability()?);
         Ok(Self {
+            spawn_generation: config.identity().spawn_generation,
             writer,
             cognitive_runtime: codex_hepta_memory::CognitiveRuntime::Available(Arc::new(
                 runtime_store,
@@ -350,6 +471,9 @@ impl AgentdProductionWriterHost {
             recovered_source_anchor: Some(recovered_source_anchor),
             dispatchers: BTreeMap::new(),
             grants: None,
+            previous_notes: None,
+            previous_calculator: None,
+            registered_process_verifier: Some(verifier),
         })
     }
 
@@ -373,14 +497,18 @@ impl AgentdProductionWriterHost {
             ProductionDurableWriter::open(store, authority, verifier, lease_id, lease_generation)
                 .await?;
         Ok(Self {
+            spawn_generation: lease_generation,
             writer: Arc::new(writer),
             dispatchers: BTreeMap::new(),
             grants: None,
+            previous_notes: None,
+            previous_calculator: None,
             cognitive_runtime: codex_hepta_memory::CognitiveRuntime::Available(Arc::new(
                 runtime_store,
             )),
             mutation: None,
             recovered_source_anchor: None,
+            registered_process_verifier: None,
         })
     }
 
@@ -511,6 +639,10 @@ impl AgentdProductionWriterHost {
         !self.dispatchers.is_empty() && self.grants.is_some()
     }
 
+    pub(crate) fn has_destination(&self, destination: &str) -> bool {
+        self.dispatchers.contains_key(destination) && self.grants.is_some()
+    }
+
     pub fn destination_count(&self) -> usize {
         self.dispatchers.len()
     }
@@ -567,29 +699,56 @@ impl AgentdProductionWriterHost {
             .await?)
     }
 
-    /// Bounded observer-only reconciliation. This never invokes target
-    /// dispatch, so an acknowledgement-loss/restart cannot become a resend.
-    pub async fn reconcile(&self, limit: usize) -> Result<usize, AgentdError> {
-        if !(1..=256).contains(&limit) {
-            return Err(AgentdError::Protocol(
-                "production operation reconcile limit must be 1..=256".to_string(),
+    /// Discover one older pending receipt through the already attached current
+    /// Notes observer. The original writer validates every retained binding.
+    /// This adds no dispatcher or grant provider and never changes the current
+    /// destination used for new Notes intents. Call on the trusted worker.
+    #[cfg(target_os = "linux")]
+    pub async fn attach_previous_notes_recovery(
+        mut self,
+        observer: &crate::AgentdNotesDocumentObserver,
+    ) -> Result<Self, AgentdError> {
+        if self.previous_notes.is_some()
+            || !self.has_destination(&observer.target().destination_id())
+        {
+            return Err(AgentdError::Invalid(
+                "previous Notes recovery requires its fixed current target and a single attachment"
+                    .into(),
             ));
         }
-        if self.dispatchers.is_empty() {
-            return Err(AgentdError::Protocol(
-                "production final-use outbox dispatcher is not explicitly attached".to_string(),
+        self.previous_notes = observer
+            .previous_recovery_target(self.writer.as_ref())
+            .await?
+            .map(|previous| (observer.target().destination_id(), Arc::new(previous)));
+        Ok(self)
+    }
+
+    /// Trusted startup selects one exact old retained operation and a narrowed
+    /// recovery capability. A fresh document's `previous_receipt: null` is not
+    /// changed, and an already-retired application receipt can still receive
+    /// its original committed source owner's idempotent acknowledgement.
+    pub async fn attach_explicit_previous_notes_recovery(
+        mut self,
+        current: &codex_hepta_memory::NotesTargetIdentity,
+        previous: codex_hepta_memory::NotesTargetIdentity,
+        operation_id: &str,
+        channel: Arc<dyn codex_hepta_memory::NotesRecoveryChannel>,
+    ) -> Result<Self, AgentdError> {
+        current.validate().map_err(AgentdError::Invalid)?;
+        if self.previous_notes.is_some()
+            || previous == *current
+            || !self.has_destination(&current.destination_id())
+        {
+            return Err(AgentdError::Invalid(
+                "explicit Notes recovery requires a distinct old target and one fixed current destination".into(),
             ));
         }
-        let mut total = 0_usize;
-        for dispatcher in self.dispatchers.values() {
-            if total >= limit {
-                break;
-            }
-            total += dispatcher
-                .reconcile(self.writer.as_ref(), limit - total)
-                .await?;
-        }
-        Ok(total)
+        let recovery = self
+            .writer
+            .notes_recovery_target_for_retained_operation(previous, operation_id, channel)
+            .await?;
+        self.previous_notes = Some((current.destination_id(), Arc::new(recovery)));
+        Ok(self)
     }
 
     pub async fn dispatch(

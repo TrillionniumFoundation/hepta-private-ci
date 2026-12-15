@@ -51,11 +51,18 @@ impl AutomationStore {
     ) -> Result<Self, AutomationError> {
         create_private_directory(&root)?;
         let path = root.join(AUTOMATION_DB_FILENAME);
+        crate::bounded_legacy::reject_raw_recovery_file(&path).await?;
         let sqlite_home = AbsolutePathBuf::try_from(root).map_err(|_| AutomationError::Invalid)?;
         let pool = SqliteConfig::from_sqlite_home(sqlite_home)
             .open_durable_evidence_pool(&path)
             .await
             .map_err(unavailable)?;
+        if let Err(error) =
+            crate::bounded_legacy::import_if_legacy(&pool, &owner_agent_id, &MIGRATOR).await
+        {
+            pool.close().await;
+            return Err(error);
+        }
         if let Err(error) = reconcile_legacy_migration_ids(&pool).await {
             pool.close().await;
             return Err(error);

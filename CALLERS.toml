@@ -130,11 +130,12 @@ caller_markers = ["LearningArtifactOwnerHost::open_with_required_current_head", 
 [[boundary]]
 id = "learning_artifact_verified_current_view"
 symbol = "RevalidatingCandidate::with_current"
-call_pattern = '\bcandidate\s*\.\s*with_current\s*\('
+receiver_type = "RevalidatingCandidate"
 definition_path = "codex-rs/hepta-learning-artifacts/src/pinned.rs"
 definition_markers = ["pub struct VerifiedCurrentRegistryViewV1", "pub fn with_current", "with_verified_registry"]
-product_callers = ["codex-rs/hepta-agentd/src/cognitive_ranker.rs", "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs", "codex-rs/hepta-learning-artifacts/src/typed_candidate_v5.rs"]
-caller_markers = ["VerifiedCurrentRegistryViewV1", "with_current"]
+product_callers = ["codex-rs/hepta-agentd/src/cognitive_ranker.rs", "codex-rs/hepta-agentd/src/cross_owner_terminal_preview.rs", "codex-rs/hepta-agentd/src/hcsn_native24_model.rs", "codex-rs/hepta-agentd/src/hcsn_pen_model.rs", "codex-rs/hepta-agentd/src/shared_terminal_publication.rs", "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs", "codex-rs/hepta-learning-artifacts/src/typed_candidate_v5.rs"]
+# Explicit-view markers for the original callers remain in protected_file rows.
+caller_markers = ["RevalidatingCandidate", "with_current"]
 
 [[boundary]]
 id = "provider_effect_coordinator"
@@ -155,10 +156,11 @@ caller_markers = ["HttpProviderEffectAdapter::new", "HttpProviderEffectContractA
 [[boundary]]
 id = "final_use_open_state"
 symbol = "FinalUseAuthority::open_state_dir"
+call_pattern = 'FinalUseAuthority\s*::\s*open_state_dir(?:_with_clock|_with_trust|_with_recovered_trust|_with_issuer_keys)?\s*\('
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn open_state_dir(", "pub fn open_state_dir_with_issuer_keys(", "InvalidTrust", "Store::open"]
-product_callers = ["codex-rs/hepta-agentd/src/automation_effect_host.rs", "codex-rs/hepta-agentd/src/bin/hepta-agentd-browser.rs", "codex-rs/hepta-contracts/src/final_use_control.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs"]
-caller_markers = ["FinalUseAuthority", "verifying_key"]
+product_callers = ["codex-rs/hepta-agentd/src/automation_effect_host.rs", "codex-rs/hepta-agentd/src/bin/hepta-agentd-browser.rs", "codex-rs/hepta-agentd/src/production_authority.rs", "codex-rs/hepta-contracts/src/final_use_control.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs"]
+caller_markers = ["FinalUseAuthority"]
 
 [[boundary]]
 id = "final_use_claim"
@@ -274,11 +276,13 @@ caller_markers = []
 [[boundary]]
 id = "final_use_approval_verify"
 symbol = "FinalUseApprovalVerifier::verify"
-call_pattern = "approval_verifier\\s*\\.\\s*verify\\s*\\("
+receiver_type = "FinalUseApprovalVerifier"
+receiver_methods = ["verify", "verify_with_key_id"]
 definition_path = "codex-rs/hepta-contracts/src/final_use_control.rs"
 definition_markers = ["pub struct FinalUseApprovalVerifier", "pub fn verify(", "verify_strict"]
-product_callers = ["codex-rs/hepta-bao-adapter/src/final_use_host.rs"]
-caller_markers = ["approval_verifier", ".verify(grant, approval)", "BaoFinalUseHostError::Control"]
+product_callers = ["codex-rs/hepta-bao-adapter/src/final_use_host.rs", "codex-rs/hepta-contracts/src/final_use_controlled.rs"]
+# Original Bao-specific markers remain mandatory in its protected_file row.
+caller_markers = ["FinalUseApprovalVerifier", "verify"]
 
 [[boundary]]
 id = "final_use_revocation_feed_trust"
@@ -536,12 +540,12 @@ forbidden = ["impl Default for FinalUseAuthority", "pub fn permit_all"]
 
 [[protected_file]]
 path = "codex-rs/hepta-contracts/src/final_use_controlled.rs"
-required = ["open_control_profile_exact", "AntiRollbackViolation", "verify_feed", "apply_controlled_feed_locked"]
+required = ["open_control_profile_exact", "AntiRollbackViolation", "verify_feed", "apply_controlled_feed_locked", "approval: FinalUseApprovalVerifier", ".verify(&envelope.grant, &envelope.approval)", ".map_err(map_control_error)?"]
 forbidden = ["impl Default for FinalUseAuthority", "pub fn permit_all"]
 
 [[protected_file]]
 path = "codex-rs/hepta-contracts/src/final_use_control.rs"
-required = ["pub struct FinalUseApprovalVerifier", "pub struct FinalUseRevocationFeedVerifier", "pub struct FinalUseRevocationConvergenceVerifier", "pub struct FinalUseTrustKey", "pub fn new_with_keys(", "RevocationFeedStale", "verify_strict", "update_revocations", "missing_nodes"]
+required = ["pub struct FinalUseApprovalVerifier", "pub struct FinalUseRevocationFeedVerifier", "pub struct FinalUseRevocationConvergenceVerifier", "pub struct FinalUseTrustKey", "pub fn new_with_keys(", "RevocationFeedStale", "verify_strict", "update_revocations", "missing_nodes", "verifying_key"]
 forbidden = ["impl Default for FinalUseApprovalVerifier", "impl Default for FinalUseRevocationFeedVerifier", "permit_all"]
 
 [[protected_file]]
@@ -556,7 +560,7 @@ forbidden = ["impl Default for BaoClient", ".claim(grant, &binding)", ".with_ver
 
 [[protected_file]]
 path = "codex-rs/hepta-bao-adapter/src/final_use_host.rs"
-required = ["pub struct RegisteredBaoConsumer", "pub struct BaoFinalUseHost", "pub fn apply_revocation_update", "pub async fn consume_kv_v2", "StaleRevocationFeed", "AuthorityClock", "UnregisteredConsumer", "approval_verifier", "revocation_verifier"]
+required = ["pub struct RegisteredBaoConsumer", "pub struct BaoFinalUseHost", "pub fn apply_revocation_update", "pub async fn consume_kv_v2", "StaleRevocationFeed", "AuthorityClock", "UnregisteredConsumer", "approval_verifier", "revocation_verifier", ".verify(grant, approval)", "BaoFinalUseHostError::Control"]
 forbidden = ["impl Default for BaoFinalUseHost", "permit_all"]
 
 [authority]
@@ -727,3 +731,40 @@ forbidden = [
   "pub mod dev_native_record",
   "pub mod dev_native_record_host",
 ]
+
+# Keep the original explicit-view assertions at their exact existing callers.
+[[protected_file]]
+path = "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs"
+required = ["VerifiedCurrentRegistryViewV1"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-learning-artifacts/src/typed_candidate_v5.rs"
+required = ["VerifiedCurrentRegistryViewV1"]
+forbidden = []
+
+# This caller obtains its opaque current view from owner-backed admission.
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cross_owner_terminal_preview.rs"
+required = ["with_current_admission", "RevalidatingCandidate::new", "PinnedCandidateLoadError::Unavailable", "prediction.authority.grants_any()", "self.cache = Some(cache)"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/automation_effect_host.rs"
+required = ["verifying_key"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/bin/hepta-agentd-browser.rs"
+required = ["verifying_key"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs"
+required = ["verifying_key"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/production_authority.rs"
+required = ["pub struct AgentdFinalUseHostInputs", "pub state_directory: PathBuf", "pub signer_id: String", "pub issuer_keys: Vec<FinalUseIssuerTrustKey>", "pub revocations: FinalUseRevocations", "pub clock: Arc<dyn AuthorityClock>", "pub frontier_store: Arc<dyn AuthorityFrontierStore<FinalUseFrontier>>", "FinalUseAuthority::open_state_dir_with_issuer_keys", "&self.state_directory", "self.signer_id", "self.issuer_keys", "self.revocations", "self.clock", "self.frontier_store"]
+forbidden = ["FinalUseAuthority::open_state_dir(", "FinalUseAuthority::open_state_dir_with_clock(", "FinalUseAuthority::open_state_dir_with_trust(", "FinalUseAuthority::open_state_dir_with_recovered_trust("]

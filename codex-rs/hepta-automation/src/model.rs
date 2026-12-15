@@ -253,6 +253,10 @@ pub enum AutomationError {
     Corrupt,
     #[error("automation storage is unavailable")]
     Unavailable,
+    /// Historical raw recovery bytes require a stopped-writer clean migration.
+    /// Normal open never archives, renames, or deletes those payloads.
+    #[error("legacy raw recovery storage requires an explicit clean-database migration")]
+    LegacyRecoveryMigrationRequired,
     #[error("Agent turn queue rejected automation admission")]
     Dispatch,
     #[error("automation provider admission outcome is unknown")]

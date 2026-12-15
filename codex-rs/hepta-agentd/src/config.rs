@@ -740,3 +740,10 @@ mod tests;
 
 #[path = "owner_writer_custody.rs"]
 mod writer_custody;
+
+#[path = "config_registered_writer.rs"]
+mod registered_writer;
+
+#[cfg(target_os = "linux")]
+#[path = "config_production_pair.rs"]
+mod production_pair;

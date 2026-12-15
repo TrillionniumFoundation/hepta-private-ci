@@ -18,9 +18,14 @@ _HCSN_PEN_FIXTURES = [
 
 _HOS2_OWNER_FIXTURES = ["tests/fixtures/hos2_production_owner.json"]
 
+_NOTES_BOOTSTRAP_FIXTURES = [
+    "tests/fixtures/notes-bootstrap-v2.json",
+    "tests/fixtures/notes-model-v1.json",
+]
+
 codex_rust_crate(
     name = "hepta-agentd",
-    compile_data = _HCSN_PEN_FIXTURES + _HOS2_OWNER_FIXTURES,
+    compile_data = _HCSN_PEN_FIXTURES + _HOS2_OWNER_FIXTURES + _NOTES_BOOTSTRAP_FIXTURES,
     crate_name = "codex_hepta_agentd",
     extra_binaries_non_windows = [
         "//codex-rs/cli:codex",
@@ -58,7 +63,7 @@ rust_library(
     name = "hepta-agentd-cognitive-write-qualification-lib",
     testonly = True,
     srcs = glob(["src/**/*.rs"]),
-    compile_data = _HCSN_PEN_FIXTURES + _HOS2_OWNER_FIXTURES,
+    compile_data = _HCSN_PEN_FIXTURES + _HOS2_OWNER_FIXTURES + _NOTES_BOOTSTRAP_FIXTURES,
     crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
     crate_name = "codex_hepta_agentd",
     crate_root = "src/lib.rs",

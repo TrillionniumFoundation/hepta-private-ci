@@ -432,3 +432,7 @@ async fn sender_revoked_during_recovery_returns_no_host_and_keeps_checkpoint_dir
     );
     Ok(())
 }
+
+#[cfg(target_os = "linux")]
+#[path = "notes_local_handoff_tests.rs"]
+mod local_handoff;
