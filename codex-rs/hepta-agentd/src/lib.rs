@@ -37,6 +37,7 @@ mod event_buffer;
 mod evidence_frontier;
 mod evidence_host;
 mod evidence_trust;
+mod hcsn_native24_model;
 mod hcsn_pen_model;
 #[cfg(target_os = "linux")]
 mod hos2_device;
@@ -99,6 +100,10 @@ pub use cross_owner_terminal_relation::CrossOwnerTerminalReuseBindingV1;
 pub use cross_owner_terminal_relation::CrossOwnerTerminalReuseErrorV1;
 pub use cross_owner_terminal_relation::SignedCrossOwnerTerminalReuseV1;
 pub use cross_owner_terminal_relation::cross_owner_terminal_reuse_payload_v1;
+pub use hcsn_native24_model::HcsnNative24LoadV1;
+pub use hcsn_native24_model::HcsnNative24ModelErrorV1;
+pub use hcsn_native24_model::HcsnNative24ModelPredictionV1;
+pub use hcsn_native24_model::HcsnNative24ModelProfileV1;
 pub use hcsn_pen_model::HcsnPenModelErrorV1;
 pub use hcsn_pen_model::HcsnPenModelPredictionV1;
 pub use hcsn_pen_model::HcsnPenPhaseProfileV1;
