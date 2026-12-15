@@ -1,0 +1,112 @@
+{
+  "schema": "hepta.research.transition-robustness.protocol.v1",
+  "date": "2026-12-14",
+  "freeze_state": "written_and_hashed_before_first_execution",
+  "dependencies": {
+    "learned_control.py": "0ba27b6dcb1fe5bb9567c36ce8f5c62bd3567084d331b0ae58490391ad45a940",
+    "LEARNING_PROTOCOL.json": "b075fdb1665eee13a83247c47be94454fbe7a19a74bed67cbaff62cdd340bd2e",
+    "constrained_generation.py": "3b25d38fdd6b3cd99a9bd04ddb5477ee93c8a6f4d1cc8e33e2185a9619dac041",
+    "CONSTRAINED_RESULTS.json": "f14260050044e147c5b4212b80a29c4e7b5782e0d39f6f06fbb3e2209bb520ef",
+    "QUALITY_RESULTS.json": "d5966724a57194671a0d064930e60432f7e2fc1673185582b7cb3aef12ea5d0a"
+  },
+  "contexts": {
+    "count": 128,
+    "seed": 202612142,
+    "sha256": "dc7ecb46903907fe65d2f0223292faba818a352b4e5b4c033cedae189bd4d2de"
+  },
+  "deltas": [
+    0.0,
+    0.001,
+    0.01,
+    0.05
+  ],
+  "cap": 5,
+  "horizon": 4,
+  "quality_percent_threshold": 40,
+  "success_requirement": 0.9,
+  "uncertainty": "TV(q,p)=L1(q-p)/2<=delta; q has support contained in the original positive support, allowing removal to zero. Independent time/augmented-state/action rows; nature observes actual actions and may adapt to history. Not a single stationary parameter shared across rows. No omitted-support claim.",
+  "fixed_policies": "All 22 saved expected/entropic controllers unchanged; separately maximize failure probability and minimize expected full net return. These objectives may have different adversarial kernels. No retraining or original-LP reoptimization.",
+  "robust_reachability": "For every one of the 128 contexts and each delta: V0=integer quality success; Vh=max(emit success,max_a min_q q dot Vprev). Save deterministic action tables and verify their minimizing-kernel forward witnesses. This optimizes quality guarantee only.",
+  "waterfill": "For maximization transfer at most delta mass from lowest-value donors to a highest-value recipient; stop at exhausted mass/capacity or no improvement. Reverse values for minimization. Verify every row mass, nonnegativity and TV radius.",
+  "row_checks": {
+    "rows": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0
+      ],
+      [
+        15,
+        5,
+        1
+      ],
+      [
+        27,
+        7,
+        2
+      ],
+      [
+        37,
+        15,
+        3
+      ],
+      [
+        64,
+        0,
+        3
+      ],
+      [
+        104,
+        10,
+        0
+      ],
+      [
+        119,
+        14,
+        1
+      ]
+    ],
+    "objective": "v(s)=((7*s mod 17)-8)/8",
+    "directions": [
+      "min",
+      "max"
+    ],
+    "deltas": "all",
+    "solver": "scipy.optimize.linprog highs-ds",
+    "formulation": "q,t>=0; sum q=1; -t<=q-p<=t; sum t<=2delta",
+    "solver_options": {
+      "primal_feasibility_tolerance": 1e-09,
+      "dual_feasibility_tolerance": 1e-09
+    },
+    "tolerance": 1e-08
+  },
+  "checks": {
+    "numeric_tolerance": 1e-10,
+    "nominal_replay_tolerance": 1e-12,
+    "chance_tolerance": 1e-10,
+    "required": [
+      "delta0 controller replay",
+      "delta0 reachability replay and 11/117 counts",
+      "adversarial forward witnesses",
+      "monotonicity across delta",
+      "hard modeled budget",
+      "fixed-policy guarantee no larger than robust quality oracle",
+      "event-gap coupling bound"
+    ]
+  },
+  "full_support_theory": "Same complete policy and initial condition, matching policy randomness while histories agree: event difference<=1-product(1-delta_k)<=sum delta_k, at most H refinements with stopping absorbed. Nominal success>=0.9+bound is sufficient, not necessary. Undefined new-state runtime behavior is not supplied by this theorem.",
+  "additional_theory": "Rectangular robust failure-budget supermartingale sufficiency and worst-conditional-failure converse. For common R in [L,U], CE difference<=log(1+epsilon*(exp(eta*(U-L))-1))/eta. No new robust utility optimizer is claimed.",
+  "interpretation": "All deltas are set sensitivity levels, not data-estimated confidence radii. Same old contexts; no new generalization CI.",
+  "retention": "All deltas, all 128 context guarantees, all 22 fixed-policy evaluations, independent row checks, infeasible and failed/unknown records retained. Append attempts.",
+  "limits": {
+    "source_lines": 300,
+    "results_bytes": 512000,
+    "training_updates": 0,
+    "original_LP_resolves": 0
+  }
+}
