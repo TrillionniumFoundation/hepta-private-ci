@@ -1,6 +1,8 @@
 """One-use register for local simulation. Every vote here is a trusted process return."""
 from pathlib import Path
 from itertools import combinations, product
+from collections import namedtuple
+Frozen=namedtuple("Frozen","epoch member rows")
 from concurrent.futures import ProcessPoolExecutor
 import hashlib, sqlite3, tempfile, base64, lzma, json, multiprocessing
 D=Path(__file__).resolve().parent
@@ -58,11 +60,12 @@ def vote(path,epoch,member,rows,freeze=False,initial=None):
                 if db.execute('select v from votes where k=?',(k,)).fetchone()==(v,):
                     result[k]=v
         db.commit()
-        return (epoch,member,result)
+        return Frozen(epoch,member,result) if freeze else (epoch,member,result)
     finally:
         db.close()
 
 def decide(ballots,epoch,rows):
+    if any(isinstance(record,Frozen) for record in ballots):raise ValueError('expected ordinary ballots')
     seen={}
     for e,i,m in ballots:
         if e!=epoch or i not in MEMBERS or i in seen:
@@ -71,6 +74,7 @@ def decide(ballots,epoch,rows):
     return [(k,v) for k,v in rows if v and sum(m.get(k)==v for m in seen.values())>=Q]
 
 def inherit(ballots,epoch):
+    if any(not isinstance(record,Frozen) for record in ballots):raise ValueError('expected frozen state')
     voters={i for e,i,_ in ballots if i in MEMBERS and epoch==e}
     if len(voters)<Q or len(voters)!=len(ballots):raise ValueError('need distinct frozen members')
     # Union, not intersection. Even a single prior vote causes quarantine.
@@ -151,6 +155,12 @@ def exercise(tmp,pool):
     partial=panel(0,b[:1],(0,1))
     frozen=panel(0,(),(0,1,2),freeze=True)
     assert all(not z for _,_,z in panel(0,b,(0,1,2)))
+    try:inherit(first,0)
+    except ValueError:pass
+    else:raise AssertionError('ordinary votes cannot migrate')
+    try:decide(frozen,0,a)
+    except ValueError:pass
+    else:raise AssertionError('snapshots cannot vote')
     carried=inherit(frozen,0)
     assert len(carried)==642
     assert not decide(panel(1,other,initial=carried,subset=(0,1)),1,other)
