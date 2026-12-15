@@ -200,6 +200,22 @@ F(W)-F(W_*)=\operatorname{tr}(R(G+\lambda I)^{-1}R^\top)
 将路由策略压缩到单个学生还要计入蒸馏近似误差与闭环状态变化。
 该不等式给出可行机制，不保证任意模型集合都能取长补短。
 
+### 用户增长何时支持无 BP 扩展
+
+在固定的 d 维表示上，可以构造随独立用户数据增长的 cell 系统：以
+`K = m^d` 个网格叶节点表示局部条件均值，每个叶节点通过计数与目标和解析更新。
+在独立同分布、条件噪声方差有界和 Lipschitz 回归条件下，选择
+`m` 与 `n^(1/(d+2))` 同阶，可使精确算术下的期望 excess risk 以
+`O(n^(-2/(d+2)))` 趋零。固定强度的 sum-loss ridge、预先固定的有界先验
+也有一致性结论；mean-loss 下固定正则化一般不满足同一结论。
+[完整存在性构造与证明](SCALING_EXISTENCE.md) 给出有限样本界、空叶节点、
+多输出、容量、路由成本和固定精度的条件。
+
+该结论以给定表示下的最优条件均值为参照，缺失信息带来的不可约误差仍然存在。
+这一构造把新增独立信息与容量配置联系起来。它不保证逐个新增用户时实际误差
+单调下降；维度增加会降低速率，固定容量和 Q24 精度也限制渐近结论。
+网格路由由构造预先给定，实际有收益的结构发现仍需下面的候选与验证机制。
+
 ### 结构变化必须获得可测的边际收益
 
 一个可实施的生长过程是：用训练残差/不确定度提出专门化 cell；冻结 split/新边/
@@ -385,6 +401,8 @@ Rust 工具链、构建设置、实际日志和 source hashes 在
 后续确定性读取检查与重编译运行没有混为一次。当前源码可按相同工具链重新构建。
 
 - [THEORY.md](THEORY.md)：可观察轨迹、合并、RLS、残差误差界、路由、回路和评估推导。
+- [SCALING_EXISTENCE.md](SCALING_EXISTENCE.md)：增长 cell 的条件性一致性、维度代价、
+  sum-loss ridge、固定精度及与当前实现的边界。
 - [verify_algebra.py](verify_algebra.py) 与 [algebra_results.json](algebra_results.json)：
   32-seed 数值代数及精确 Fraction 控制。
 - [run_experiment.py](run_experiment.py)、[协议](evidence/protocol.json)、
