@@ -14,7 +14,7 @@ concurrency:
   group: rust-consolidation-candidate-${{ github.ref }}
   cancel-in-progress: false
 env:
-  EXPECTED_PRODUCT_SOURCE: b91375e401fd561147367a271a37bc19553be73b
+  EXPECTED_PRODUCT_SOURCE: aceedfe009905648eb10334fc3943a28be1aa406
   FORMAT_BASE: 7f467abbd6d64bf4c939010d2f0863499f3fd09c
   CARGO_BUILD_JOBS: '2'
   CARGO_INCREMENTAL: '0'
@@ -81,10 +81,12 @@ jobs:
       with:
         target: x86_64-unknown-linux-gnu
     - name: Generate and test the bound source candidate
-      run: python3 .github/scripts/rust_consolidation_candidate.py linux --checkout "$GITHUB_WORKSPACE" --out "$RUNNER_TEMP/consolidation-linux" --expected-source "$EXPECTED_PRODUCT_SOURCE" --format-base "$FORMAT_BASE"
+      run: python3 .github/scripts/rust_consolidation_candidate.py linux --checkout "$GITHUB_WORKSPACE" --out "$RUNNER_TEMP/consolidation-linux" --expected-source "$EXPECTED_PRODUCT_SOURCE"
+        --format-base "$FORMAT_BASE"
       timeout-minutes: 155
     - name: Preserve source and partial command evidence
-      run: python3 .github/scripts/rust_consolidation_candidate.py finalize --checkout "$GITHUB_WORKSPACE" --out "$RUNNER_TEMP/consolidation-linux" --expected-source "$EXPECTED_PRODUCT_SOURCE" --format-base "$FORMAT_BASE"
+      run: python3 .github/scripts/rust_consolidation_candidate.py finalize --checkout "$GITHUB_WORKSPACE" --out "$RUNNER_TEMP/consolidation-linux" --expected-source "$EXPECTED_PRODUCT_SOURCE"
+        --format-base "$FORMAT_BASE"
       id: finalize
       if: always()
       timeout-minutes: 8
@@ -134,11 +136,13 @@ jobs:
         name: rust-consolidation-linux-${{ github.run_id }}-${{ github.run_attempt }}
         path: ${{ runner.temp }}/consolidation-linux-input
     - name: Check candidate tree and run original UDS library tests
-      run: python .github/scripts/rust_consolidation_candidate.py windows --checkout "$env:GITHUB_WORKSPACE" --out "$env:RUNNER_TEMP/consolidation-windows" --expected-source "$env:EXPECTED_PRODUCT_SOURCE" --format-base "$env:FORMAT_BASE" --candidate "$env:RUNNER_TEMP/consolidation-linux-input"
+      run: python .github/scripts/rust_consolidation_candidate.py windows --checkout "$env:GITHUB_WORKSPACE" --out "$env:RUNNER_TEMP/consolidation-windows" --expected-source "$env:EXPECTED_PRODUCT_SOURCE"
+        --format-base "$env:FORMAT_BASE" --candidate "$env:RUNNER_TEMP/consolidation-linux-input"
       shell: pwsh
       timeout-minutes: 45
     - name: Preserve Windows source and JUnit
-      run: python .github/scripts/rust_consolidation_candidate.py finalize --checkout "$env:GITHUB_WORKSPACE" --out "$env:RUNNER_TEMP/consolidation-windows" --expected-source "$env:EXPECTED_PRODUCT_SOURCE" --format-base "$env:FORMAT_BASE"
+      run: python .github/scripts/rust_consolidation_candidate.py finalize --checkout "$env:GITHUB_WORKSPACE" --out "$env:RUNNER_TEMP/consolidation-windows" --expected-source "$env:EXPECTED_PRODUCT_SOURCE"
+        --format-base "$env:FORMAT_BASE"
       shell: pwsh
       if: always()
       timeout-minutes: 5
@@ -148,29 +152,5 @@ jobs:
       with:
         name: rust-consolidation-windows-${{ github.run_id }}-${{ github.run_attempt }}
         path: ${{ runner.temp }}/consolidation-windows
-        if-no-files-found: error
-        retention-days: 14
-  readonly_inventory:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 65
-    steps:
-    - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
-      with:
-        ref: ${{ github.sha }}
-        fetch-depth: 1
-        persist-credentials: false
-        sparse-checkout: .github/scripts
-    - name: Inventory frozen graph and tree metadata
-      run: python3 .github/scripts/rust_consolidation_inventory.py --inputs .github/scripts/rust_consolidation_inventory_inputs.json --inputs-sha256 6e09bbe93f001ad0845287abe0ca616ecb5d44db4e73dbfa4f23acbc669cd873 --repo "$RUNNER_TEMP/consolidation-graph.git" --out "$RUNNER_TEMP/consolidation-inventory" --main "$FORMAT_BASE" --stage "$EXPECTED_PRODUCT_SOURCE" --batch-size 16 --max-git-gib 6 --min-free-gib 6 --max-output-gib 0.25 --max-rss-gib 4 --time-budget-seconds 3000 --fetch-timeout-seconds 180
-      env:
-        GH_TOKEN: ${{ github.token }}
-      timeout-minutes: 52
-    - name: Upload inventory evidence
-      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-      if: always()
-      with:
-        name: rust-consolidation-inventory-${{ github.run_id }}-${{ github.run_attempt }}
-        path: ${{ runner.temp }}/consolidation-inventory
         if-no-files-found: error
         retention-days: 14
