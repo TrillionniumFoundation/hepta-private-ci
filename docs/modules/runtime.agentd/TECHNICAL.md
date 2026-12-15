@@ -171,6 +171,10 @@ async fn configure_notes(
 Pass the returned configuration to the existing `codex_hepta_agentd::run`
 entry with the host's existing `Arg0DispatchPaths`. Its startup validates that
 the operation authority, lease and generation match the exact recovered writer.
+This direct-stream composition supplies only the effect channel. Independent
+receipt recovery and retirement require the two-descriptor Session handoff
+below; a legacy single-stream channel cannot supply that capability.
+
 For a host already dispatching directly through `AgentdProductionWriterHost`,
 `attach_notes_target(identity, inherited_channel, final_use, grants).await`
 validates the recovered mutation capability and retained live verifier before
@@ -209,8 +213,13 @@ be converted to success or to permission to resend. Reconnection requires new
 trusted bootstrap and the original owner's recovery decision.
 
 The normal Agentd CLI has no Notes grant-provider loader. In the owning source
-roots, `AgentdFinalUseGrantProvider` is an injected production interface; its
-concrete signing implementation is confined to test fixtures. Therefore a
+roots, `AgentdFinalUseGrantProvider` is an injected production interface. The
+explicit Linux `AgentdUnixFinalUseGrantProvider` transports the original binding
+over a host-supplied authenticated descriptor; it owns no signing key and adds
+no CLI loader. See [the issuer transport contract](../../../codex-rs/hepta-agentd/FINAL_USE_ISSUER_PORT.md).
+The host retains one blocking-worker permit until its synchronous provider
+returns, even if the awaiting task is cancelled. Concrete fixture signing keys
+remain confined to tests. Therefore a
 deployment without an independently authenticated recovery cut, live source
 authority/verifier, existing FinalUse trust state, real external grant provider,
 or private Session channel remains blocked. Production FinalUse construction
@@ -231,6 +240,30 @@ The current Notes host uses `SignedFinalUseGrant` and the legacy
 revocation state. These Notes APIs do not supply a controlled envelope; they do
 not provide mandatory three-role production authorization or fall back to a
 weaker policy.
+
+#### Durable receipt recovery and metadata retirement
+
+The V2 bootstrap gives the owner a separate private recovery datagram lane.
+An uncertain effect stream remains disabled. Recovery queries the original
+operation and payload; it does not acquire a new grant or redispatch the effect.
+An unknown or absent receipt stays unresolved. A matching applied receipt is
+validated again against the immutable outbox while the existing writer commits
+its terminal event under the current lease and predecessor-fence checks.
+
+The complete receipt remains inside the current
+`production_terminal_observation` envelope, including destination, operation,
+payload and historical observation digest. The fair reconciliation cursor and
+the other destination owners retain their existing behavior. Receipt retirement
+reads and verifies the original event/outbox/operation chains in one SQLite
+snapshot, then repeats the current live-authority check after all database
+awaits. Its opaque permit authorizes only an exact metadata ACK. A recovered
+owner does not relabel the historical observation as its own dispatch.
+
+A lost metadata ACK does not erase a committed source result. The application
+keeps its receipt until it accepts the exact ACK; a later reconciliation pass
+may retry that metadata operation. This is neither document rollback nor
+permission to repeat a mutation. The independent lane has the same bounded I/O
+waiting contract, not a scheduler-level cancellation guarantee.
 
 Targeted qualification commands (from `codex-rs`) are:
 
@@ -257,12 +290,14 @@ recorded separately.
 The trusted parent can create a private `UnixDatagram::pair`, retain one end,
 and give the other as stdin to `trill-session --notes-bootstrap-stdin`. Session
 starts only its initial Build Notes task (task id 1) through this mode and sends
-one bounded `offer_notes_target` datagram with exactly one `SCM_RIGHTS` stream
-descriptor. Ordinary Session IPC never exports this endpoint. The source owner
-checks the datagram and effect descriptor types, anonymous addresses, strict
-schema, incarnation and derived destination; it receives the descriptor with
-`MSG_CMSG_CLOEXEC`. Every rejection closes all received descriptors. The shared
-offer/ACK fixture is `codex-rs/hepta-agentd/tests/fixtures/notes-bootstrap-v1.json`.
+one bounded schema-v2 `offer_notes_target` datagram with exactly two
+`SCM_RIGHTS` descriptors: the effect stream and the independent recovery
+datagram. Ordinary Session IPC never exports these endpoints. The source owner
+checks both descriptor types, anonymous addresses, strict schema, incarnation
+and derived destination; it receives them with `MSG_CMSG_CLOEXEC`. Every
+rejection closes all received descriptors. The shared offer/ACK fixture is
+`codex-rs/hepta-agentd/tests/fixtures/notes-bootstrap-v2.json`; the retained V1
+fixture does not provide a fallback or establish V2 companion compatibility.
 
 For an existing HOS2 or other primary destination, use the same runtime
 configuration and provider. The recovered writer must still be unregistered;
@@ -311,7 +346,7 @@ There is no replacement, second-offer, reconnect or automatic effect replay
 path. The source checks the remaining two-second handoff deadline around its bounded
 socket operations; synchronous owner verification is not a hard deadline.
 The companion protocol requires that a lost ACK cause Session to close its
-effect aliases and reap its own initial Notes child; this cleanup never asserts
+effect and recovery aliases and reap its own initial Notes child; this cleanup never asserts
 that a possibly entered operation was cancelled or did not apply.
 
 An additional ignored qualification test launches the selected real Session

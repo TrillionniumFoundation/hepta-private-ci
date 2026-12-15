@@ -43,6 +43,7 @@ pub(crate) use hos2_ordering::validate_hos2_predecessor;
 enum ReconciliationEvidence<'a> {
     General(LocalReconcileOutcome, &'a str),
     Hos2Terminal(&'a Hos2TerminalReceipt),
+    NotesTerminal(&'a crate::production_notes::NotesTerminalReceipt, &'a str),
     Hos2ProtocolConflict(&'a Hos2ProtocolConflict),
 }
 
@@ -2399,6 +2400,19 @@ impl LocalLeaseOutbox {
         .await
     }
 
+    pub(crate) async fn reconcile_notes_terminal(
+        &self,
+        occurrence_key: &str,
+        receipt: &crate::production_notes::NotesTerminalReceipt,
+        payload: &str,
+    ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
+        self.append_reconciliation(
+            occurrence_key.to_string(),
+            ReconciliationEvidence::NotesTerminal(receipt, payload),
+        )
+        .await
+    }
+
     pub(crate) async fn reconcile_hos2_terminal(
         &self,
         occurrence_key: &str,
@@ -2432,6 +2446,9 @@ impl LocalLeaseOutbox {
         let (outcome, payload) = match evidence {
             ReconciliationEvidence::General(outcome, payload) => {
                 (outcome, std::borrow::Cow::Borrowed(payload))
+            }
+            ReconciliationEvidence::NotesTerminal(receipt, payload) => {
+                (receipt.outcome(), std::borrow::Cow::Borrowed(payload))
             }
             ReconciliationEvidence::Hos2Terminal(receipt) => (
                 receipt.outcome(),
@@ -2513,6 +2530,11 @@ impl LocalLeaseOutbox {
                 ReconciliationEvidence::Hos2ProtocolConflict(conflict) => conflict
                     .matches(&occurrence_key, &outbox.payload_json)
                     .map_err(LocalLeaseOutboxError::Invalid)?,
+                ReconciliationEvidence::NotesTerminal(_, _) => {
+                    return Err(LocalLeaseOutboxError::Invalid(
+                        "Notes evidence targets HOS2".to_string(),
+                    ));
+                }
                 ReconciliationEvidence::General(LocalReconcileOutcome::StillIndeterminate, _) => {}
                 ReconciliationEvidence::General(
                     LocalReconcileOutcome::Committed | LocalReconcileOutcome::Rejected,
@@ -2524,6 +2546,15 @@ impl LocalLeaseOutbox {
                     ));
                 }
             }
+        } else if let ReconciliationEvidence::NotesTerminal(receipt, _) = evidence {
+            if outbox.topic != crate::NOTES_REPLACE_TOPIC_V1 {
+                return Err(LocalLeaseOutboxError::Invalid(
+                    "Notes evidence targets another outbox".to_string(),
+                ));
+            }
+            receipt
+                .matches(&outbox.payload_json)
+                .map_err(LocalLeaseOutboxError::Invalid)?;
         } else if !matches!(evidence, ReconciliationEvidence::General(_, _)) {
             return Err(LocalLeaseOutboxError::Invalid(
                 "HOS2 observation targets a different outbox".to_string(),

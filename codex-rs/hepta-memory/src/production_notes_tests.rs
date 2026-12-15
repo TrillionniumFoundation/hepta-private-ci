@@ -17,9 +17,45 @@ struct Fixture {
     application_response_utf8: String,
 }
 
-fn fixture() -> Fixture {
+fn fixture() -> Result<Fixture, serde_json::Error> {
     serde_json::from_str(include_str!("../tests/fixtures/notes-target-v1.json"))
-        .expect("shared Notes wire fixture")
+}
+
+#[test]
+fn exact_recovery_golden_binds_original_payload_and_full_terminal_receipt() -> TestResult {
+    let fixture = fixture()?;
+    let recovery: serde_json::Value =
+        serde_json::from_str(include_str!("../tests/fixtures/notes-recovery-v1.json"))?;
+    let receipt =
+        NotesTerminalReceipt::from_json(&fixture.request_utf8, &fixture.application_response_utf8)?;
+    assert_eq!(receipt.outcome(), crate::LocalReconcileOutcome::Committed);
+    let digest = Sha256Digest::for_bytes(receipt.as_str().as_bytes());
+    let target = identity();
+    let ack = serde_json::to_string(&NotesAcknowledge {
+        schema_version: 1,
+        action: "acknowledge_terminal",
+        target: &target,
+        operation_id: "fixture-notes-v1",
+        payload_sha256: &fixture.payload_sha256,
+        receipt_sha256: digest.as_str(),
+    })?;
+    assert_eq!(
+        ack,
+        recovery["acknowledge_utf8"].as_str().ok_or("golden ack")?
+    );
+    for key in ["released_utf8", "already_released_utf8"] {
+        let response: NotesRetirementResponse =
+            serde_json::from_str(recovery[key].as_str().ok_or("golden response")?)?;
+        assert_eq!(response.receipt_sha256, digest.as_str());
+        assert_eq!(response.target, target);
+    }
+    let mut wrong: serde_json::Value = serde_json::from_str(&fixture.application_response_utf8)?;
+    wrong["operation_id"] = serde_json::json!("another-operation");
+    assert!(
+        NotesTerminalReceipt::from_json(&fixture.request_utf8, &serde_json::to_string(&wrong)?)
+            .is_err()
+    );
+    Ok(())
 }
 
 fn identity() -> NotesTargetIdentity {
@@ -80,13 +116,17 @@ impl NotesPrivateChannel for Channel {
     fn exchange(&self, request: &[u8]) -> Result<Vec<u8>, String> {
         self.requests
             .lock()
-            .expect("fixture request lock")
+            .map_err(|_| "fixture request lock poisoned".to_string())?
             .push(request.to_vec());
         self.responses
             .lock()
-            .expect("fixture response lock")
+            .map_err(|_| "fixture response lock poisoned".to_string())?
             .pop_front()
             .unwrap_or_else(|| Err("fixture has no response".to_string()))
+    }
+
+    fn recovery_exchange(&self, request: &[u8]) -> Result<Vec<u8>, String> {
+        self.exchange(request)
     }
 
     fn invalidate(&self) {
@@ -97,7 +137,7 @@ impl NotesPrivateChannel for Channel {
 #[tokio::test]
 async fn golden_bytes_enter_synchronously_and_bind_scope_predecessor_and_model_receipt()
 -> TestResult {
-    let fixture = fixture();
+    let fixture = fixture()?;
     let request = request(fixture.request_utf8.clone())?;
     assert_eq!(request.payload_sha256.as_str(), fixture.payload_sha256);
     assert_eq!(
@@ -130,7 +170,7 @@ async fn golden_bytes_enter_synchronously_and_bind_scope_predecessor_and_model_r
 
 #[tokio::test]
 async fn mismatched_original_intent_is_rejected_before_private_channel_entry() -> TestResult {
-    let original = request(fixture().request_utf8)?;
+    let original = request(fixture()?.request_utf8)?;
     let changes: [fn(&mut ProductionDispatchRequest); 13] = [
         |request| request.expected_predecessor_sha256 = None,
         |request| {
@@ -171,7 +211,7 @@ async fn mismatched_original_intent_is_rejected_before_private_channel_entry() -
 
 #[test]
 fn duplicate_unknown_and_oversized_request_fields_are_not_accepted() -> TestResult {
-    let fixture = fixture();
+    let fixture = fixture()?;
     let duplicate = fixture
         .request_utf8
         .replacen("{", "{\"schema_version\":1,", 1);
@@ -210,7 +250,7 @@ fn duplicate_unknown_and_oversized_request_fields_are_not_accepted() -> TestResu
 
 #[tokio::test]
 async fn exact_json_whitespace_is_preserved_in_payload_and_receipt_identity() -> TestResult {
-    let fixture = fixture();
+    let fixture = fixture()?;
     let payload = format!(" {}\n", fixture.request_utf8);
     let request = request(payload.clone())?;
     let mut response: serde_json::Value = serde_json::from_str(&fixture.application_response_utf8)?;
@@ -230,7 +270,7 @@ async fn exact_json_whitespace_is_preserved_in_payload_and_receipt_identity() ->
 
 #[tokio::test]
 async fn lost_ack_bad_revision_bad_digest_and_unknown_never_infer_success() -> TestResult {
-    let fixture = fixture();
+    let fixture = fixture()?;
     let response: serde_json::Value = serde_json::from_str(&fixture.application_response_utf8)?;
     let mut bad_revision = response.clone();
     bad_revision["result"]["revision"] = serde_json::json!(2);
@@ -271,7 +311,7 @@ async fn lost_ack_bad_revision_bad_digest_and_unknown_never_infer_success() -> T
 #[tokio::test]
 async fn explicit_cas_refusal_is_not_applied_but_missing_observed_receipt_stays_unknown()
 -> TestResult {
-    let fixture = fixture();
+    let fixture = fixture()?;
     let mut response: serde_json::Value = serde_json::from_str(&fixture.application_response_utf8)?;
     response["result"] = serde_json::json!({"status":"not_applied","reason":"revision_conflict","current_revision":9});
     let refusal = serde_json::to_string(&response)?;
@@ -302,7 +342,7 @@ async fn explicit_cas_refusal_is_not_applied_but_missing_observed_receipt_stays_
 
 #[tokio::test]
 async fn terminal_observation_reads_only_the_original_operation_receipt() -> TestResult {
-    let fixture = fixture();
+    let fixture = fixture()?;
     let channel = Arc::new(Channel::new(vec![Ok(fixture
         .application_response_utf8
         .as_bytes()
