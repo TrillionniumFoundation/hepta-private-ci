@@ -2355,6 +2355,7 @@ dependencies = [
  "codex-sandboxing",
  "codex-shell-escalation",
  "codex-utils-absolute-path",
+ "codex-utils-cargo-bin",
  "codex-utils-home-dir",
  "codex-windows-sandbox",
  "dotenvy",
@@ -4456,9 +4457,11 @@ dependencies = [
 name = "codex-keyring-store"
 version = "0.0.0"
 dependencies = [
- "keyring",
+ "apple-native-keyring-store",
  "keyring-core",
  "tracing",
+ "windows-native-keyring-store",
+ "zbus-secret-service-keyring-store",
 ]
 
 [[package]]
@@ -4522,7 +4525,7 @@ dependencies = [
  "core_test_support",
  "http 1.5.0",
  "jsonwebtoken",
- "keyring",
+ "keyring-core",
  "once_cell",
  "os_info",
  "pretty_assertions",
@@ -5153,7 +5156,7 @@ dependencies = [
  "codex-git-utils",
  "codex-keyring-store",
  "i18n-config",
- "keyring",
+ "keyring-core",
  "pretty_assertions",
  "rand 0.9.3",
  "regex",
@@ -10338,18 +10341,6 @@ checksum = "2b8645470337db67b01a7f966decf7d0bafedbae74147d33e641c67a91df239f"
 dependencies = [
  "rand_core 0.6.4",
  "zeroize",
-]
-
-[[package]]
-name = "keyring"
-version = "4.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2270074a3d26bcac93c1dc5d2845eb4c089e8d761ccf6e0ea266a16004640627"
-dependencies = [
- "apple-native-keyring-store",
- "keyring-core",
- "windows-native-keyring-store",
- "zbus-secret-service-keyring-store",
 ]
 
 [[package]]
