@@ -25,7 +25,13 @@ use tempfile::TempDir;
 use super::*;
 
 fn fence() -> CompactFence {
-    CompactFence::new(3, 4, 1, "e19-owner-fence").expect("fence")
+    CompactFence::new(
+        /*authority_epoch*/ 3,
+        /*owner_epoch*/ 4,
+        /*generation*/ 1,
+        "e19-owner-fence",
+    )
+    .expect("fence")
 }
 
 fn checkpoint(fence: CompactFence) -> CompactCheckpoint {
@@ -34,9 +40,9 @@ fn checkpoint(fence: CompactFence) -> CompactCheckpoint {
         CompactLease::from_snapshot(
             CompactParentSnapshot::new(
                 "ctx:e19-owner",
-                1,
-                2,
-                3,
+                /*parent_event_start*/ 1,
+                /*parent_event_end*/ 2,
+                /*expected_parent_revision*/ 3,
                 Sha256Digest::for_bytes(b"state:e19-owner"),
                 fence,
             )
@@ -48,8 +54,14 @@ fn checkpoint(fence: CompactFence) -> CompactCheckpoint {
             Sha256Digest::for_bytes(b"model:e19-owner"),
             Sha256Digest::for_bytes(b"policy:e19-owner"),
         ),
-        CompactLossReport::new(Vec::new(), 0, Vec::new(), 0).expect("loss report"),
-        0,
+        CompactLossReport::new(
+            Vec::new(),
+            /*omitted_span_count*/ 0,
+            Vec::new(),
+            /*semantic_loss_score_ppm*/ 0,
+        )
+        .expect("loss report"),
+        /*checkpoint_revision*/ 0,
     )
     .expect("checkpoint")
 }
@@ -150,7 +162,7 @@ async fn explicit_owner_writes_bound_witness_and_replays_without_registration() 
             "turn:e19-owner",
             &turn_store,
             "operation:e19-owner",
-            0,
+            /*expected_revision*/ 0,
             &checkpoint,
             &lease,
             &executor,
@@ -204,7 +216,7 @@ async fn explicit_owner_writes_bound_witness_and_replays_without_registration() 
             &executor,
             "operation:e19-owner",
             &checkpoint,
-            0,
+            /*expected_revision*/ 0,
         )
         .await
         .expect("core replay"),
@@ -223,7 +235,13 @@ async fn explicit_owner_expires_bound_lease_and_fences_old_admission() {
     let store = CognitiveStore::open(&fleet.layout().agent(&owner_id))
         .await
         .expect("store");
-    let current_fence = CompactFence::new(7, 8, 1, "e21-owner-fence").expect("fence");
+    let current_fence = CompactFence::new(
+        /*authority_epoch*/ 7,
+        /*owner_epoch*/ 8,
+        /*generation*/ 1,
+        "e21-owner-fence",
+    )
+    .expect("fence");
     let checkpoint = checkpoint(current_fence.clone());
     let other_temp = TempDir::new().expect("other temp");
     let other_root = other_temp.path().join("fleet");
@@ -353,9 +371,9 @@ async fn explicit_owner_expires_bound_lease_and_fences_old_admission() {
         .acquire_local_lease_after_head_bound(
             "lease:e21-owner",
             terminal,
-            7,
-            8,
-            2,
+            /*authority_epoch*/ 7,
+            /*owner_epoch*/ 8,
+            /*generation*/ 2,
             "e21-owner-fence-2",
             next_expires_at,
         )
@@ -379,7 +397,11 @@ async fn explicit_owner_rejects_unbound_lease_expiry() {
         .await
         .expect("store");
     let lease = match store
-        .acquire_local_lease("lease:e21-unbound", 1, "e21-unbound-fence")
+        .acquire_local_lease(
+            "lease:e21-unbound",
+            /*generation*/ 1,
+            "e21-unbound-fence",
+        )
         .await
         .expect("unbound lease")
     {

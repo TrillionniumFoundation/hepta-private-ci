@@ -18,6 +18,7 @@ class AuthorityFields(dict[tuple[str, str], str]):
     def __init__(self, aliases: frozenset[str]):
         super().__init__()
         self.aliases = aliases
+        self.iterable_elements: dict[tuple[str, str], str] = {}
 
 
 def _end(code: str, start: int, opening: str, closing: str) -> int:
@@ -75,6 +76,11 @@ def authority_fields(source_index: dict[str, str], target: str) -> AuthorityFiel
                 type_name = _type(field.group(2), target)
                 if type_name == target:
                     fields[declaration.group(1), field.group(1)] = target
+                element = _iterable_element_type(field.group(2))
+                if element is not None:
+                    fields.iterable_elements[declaration.group(1), field.group(1)] = (
+                        element
+                    )
     return fields
 
 
@@ -86,6 +92,22 @@ def _type(raw: str, target: str) -> str | None:
         name for name in names if name not in {"mut", "pub", "crate", "self", "super"}
     ]
     return names[-1] if names else None
+
+
+def _iterable_element_type(raw: str) -> str | None:
+    """Recognize an explicit Vec or slice; nested/unknown element types stay opaque."""
+    reference = r"&\s*(?:'[A-Za-z_]\w*\s*)?(?:mut\s+)?"
+    raw = re.sub(rf"^{reference}", "", raw.strip())
+    vector = re.fullmatch(
+        r"(?:(?:std|alloc)::vec::)?Vec\s*<\s*(.+)\s*>", raw, re.DOTALL
+    )
+    slice_type = re.fullmatch(r"\[\s*([^\[\];]+)\s*\]", raw, re.DOTALL)
+    collection = vector or slice_type
+    if collection is None:
+        return None
+    element = re.sub(rf"^{reference}", "", collection.group(1).strip())
+    name = re.fullmatch(r"(?:::)?(?:[A-Za-z_]\w*::)*([A-Za-z_]\w*)", element)
+    return name.group(1) if name else None
 
 
 def _impl_owner(code: str, position: int) -> str | None:
@@ -130,24 +152,68 @@ def _receiver_type(
     return current
 
 
+def _iterable_receiver_type(
+    expression: str,
+    bindings: dict[str, str | None],
+    iterable_elements: dict[str, str | None],
+    owner: str | None,
+    fields: AuthorityFields,
+) -> str | None:
+    expression = re.sub(r"^\s*&\s*(?:mut\s+)?", "", expression)
+    expression = re.sub(
+        r"\.\s*(?:clone|iter|iter_mut|into_iter)\s*\(\s*\)\s*$", "", expression
+    )
+    if not re.fullmatch(r"\s*(?:self|[A-Za-z_]\w*)(?:\s*\.\s*\w+)*\s*", expression):
+        return None
+    parts = re.sub(r"\s+", "", expression).split(".")
+    if len(parts) == 1:
+        return iterable_elements.get(parts[0])
+    receiver = ".".join(parts[:-1])
+    container_owner = _receiver_type(receiver, bindings, owner, fields)
+    return fields.iterable_elements.get((container_owner, parts[-1]))
+
+
 def _bindings(
     code: str,
     position: int,
     target: str,
     owner: str | None,
-    fields: dict[tuple[str, str], str],
+    fields: AuthorityFields,
 ) -> dict[str, str | None]:
-    scope = code[_function_start(code, position) : position]
+    start = _function_start(code, position)
+    scope = code[start:position]
     bindings = {}
-    for parameter in re.finditer(r"\b(\w+)\s*:\s*([^,;={}]+)", scope):
-        bindings[parameter.group(1)] = _type(parameter.group(2), target)
-    for assignment in re.finditer(
+    iterable_elements = {}
+    for parameter in re.finditer(r"\b(\w+)\s*:\s*([^,;={})]+)", scope):
+        name, annotation = parameter.groups()
+        bindings[name] = _type(annotation, target)
+        iterable_elements[name] = _iterable_element_type(annotation)
+    assignments = re.finditer(
         r"\blet\s+(?:mut\s+)?(\w+)(?:\s*:\s*([^=;]+))?\s*=\s*([^;]+)", scope
-    ):
-        name, annotation, expression = assignment.groups()
+    )
+    loops = re.finditer(r"\bfor\s+(?:mut\s+)?(\w+)\s+in\s+([^{};]+)\s*\{", scope)
+    events = [(match.start(), "let", match) for match in assignments]
+    events.extend(
+        (match.start(), "for", match)
+        for match in loops
+        if _end(code, start + match.end() - 1, "{", "}") >= position
+    )
+    for _, kind, match in sorted(events, key=lambda event: event[0]):
+        if kind == "for":
+            name, expression = match.groups()
+            bindings[name] = _iterable_receiver_type(
+                expression, bindings, iterable_elements, owner, fields
+            )
+            iterable_elements[name] = None
+            continue
+        name, annotation, expression = match.groups()
         if annotation:
             bindings[name] = _type(annotation, target)
+            iterable_elements[name] = _iterable_element_type(annotation)
             continue
+        iterable_elements[name] = _iterable_receiver_type(
+            expression, bindings, iterable_elements, owner, fields
+        )
         constructor = re.match(
             r"(?:[A-Za-z_]\w*::)*([A-Za-z_]\w*)\s*::\s*\w+\s*\(", expression
         )

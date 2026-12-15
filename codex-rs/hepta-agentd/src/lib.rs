@@ -11,10 +11,13 @@ mod authbus_ingress;
 mod authbus_trust;
 mod automation;
 mod automation_effect_host;
+mod automation_effect_payload;
 mod automation_recovery;
 mod browser_servo;
 pub mod cell_split_owner;
 mod client;
+#[cfg(target_os = "linux")]
+mod cognitive_checkpoint_unix;
 mod cognitive_context;
 mod cognitive_ranker;
 mod cognitive_retrieval_context;
@@ -24,10 +27,23 @@ mod config;
 mod control;
 mod cross_owner_terminal;
 mod cross_owner_terminal_relation;
+#[cfg(unix)]
+mod dev_memory_owner;
+#[cfg(unix)]
+mod dev_native_record;
+mod dev_native_record_diagnostics;
+#[cfg(unix)]
+mod dev_native_record_host;
 mod error;
 mod event_buffer;
 mod evidence_frontier;
+mod evidence_frontier_signers;
 mod evidence_host;
+#[cfg(unix)]
+mod evidence_production;
+#[cfg(not(unix))]
+#[path = "evidence_production_unsupported.rs"]
+mod evidence_production;
 mod evidence_trust;
 mod hcsn_pen_model;
 mod intelligence_ingress;
@@ -36,6 +52,27 @@ mod intuition_policy;
 mod intuition_policy_service;
 mod intuition_policy_serving;
 mod lane_b_runtime;
+mod native_memory;
+mod native_memory_context_binding;
+#[cfg(test)]
+#[path = "native_memory_control_tests.rs"]
+mod native_memory_control_tests;
+mod native_memory_current;
+#[cfg(all(test, unix))]
+mod native_memory_current_test_support;
+#[cfg(all(test, unix))]
+#[path = "native_memory_current_tests.rs"]
+mod native_memory_current_tests;
+mod native_memory_factory_lifecycle;
+mod native_memory_model;
+mod native_memory_process;
+mod native_memory_registration;
+mod native_memory_shadow_namespace;
+#[cfg(test)]
+mod native_memory_test_support;
+mod native_memory_tick_binding;
+mod native_memory_tick_owner;
+mod native_memory_types;
 mod neuron_runtime;
 #[cfg(feature = "frozen-credit-preview")]
 mod objective_frozen_credit;
@@ -52,6 +89,8 @@ mod prompt_runtime;
 mod qualification_writer;
 mod runtime;
 mod runtime_tasks;
+mod shared_dense_cell;
+mod shared_dense_source;
 mod shared_terminal_cell;
 mod shared_terminal_clock;
 mod shared_terminal_publication;
@@ -70,6 +109,24 @@ pub use hcsn_pen_model::HcsnPenModelErrorV1;
 pub use hcsn_pen_model::HcsnPenModelPredictionV1;
 pub use hcsn_pen_model::HcsnPenPhaseProfileV1;
 pub use hcsn_pen_model::PublishedHcsnPenPhaseModelV1;
+pub use shared_dense_cell::AgentdSharedDenseReplayHostV1;
+pub use shared_dense_cell::SharedDenseCandidateV1;
+pub use shared_dense_cell::SharedDenseCellError;
+pub use shared_dense_cell::SharedDenseModelV1;
+pub use shared_dense_cell::SharedDensePredictionV1;
+pub use shared_dense_cell::SharedDenseTrainingSessionV1;
+pub use shared_dense_cell::SharedDenseUpdateAdmissionV1;
+pub use shared_dense_cell::shared_dense_parameter_scope_v1;
+pub use shared_dense_source::FrozenSharedDenseSourceV1;
+pub use shared_dense_source::SHARED_DENSE_PROJECTION_PROFILE_V1;
+pub use shared_dense_source::SHARED_DENSE_SOURCE_PROFILE_V1;
+pub use shared_dense_source::SharedDenseInputOriginV1;
+pub use shared_dense_source::SharedDenseRowRoleV1;
+pub use shared_dense_source::SharedDenseSampleV1;
+pub use shared_dense_source::SharedDenseSourceDocumentV1;
+pub use shared_dense_source::SharedDenseSourceError;
+pub use shared_dense_source::SharedDenseSourceRowV1;
+pub use shared_dense_source::freeze_shared_dense_source_v1;
 pub use shared_terminal_cell::AgentdSharedReplayHostV1;
 pub use shared_terminal_cell::PublishedSharedTerminalCandidateV1;
 pub use shared_terminal_cell::PublishedSharedTerminalModelV1;
@@ -185,6 +242,10 @@ pub use codex_hepta_automation::AutomationTaskId;
 pub use codex_hepta_automation::AutomationTimeZoneProfileV1;
 pub use codex_hepta_automation::AutomationTimezoneTransitionV1;
 pub use codex_hepta_memory::RetrievalExecutionContextV1;
+#[cfg(target_os = "linux")]
+pub use cognitive_checkpoint_unix::AgentdCognitiveCheckpointPeer;
+#[cfg(target_os = "linux")]
+pub use cognitive_checkpoint_unix::AgentdUnixCognitiveCheckpointTransport;
 pub use cognitive_ranker::CurrentCognitiveRegistry;
 pub use cognitive_ranker::PinnedCognitiveRanker;
 pub use cognitive_ranker::cognitive_action_id;
@@ -199,6 +260,14 @@ pub use config::HEPTA_AGENT_HOME_ENV;
 pub use config::HEPTA_AGENT_ID_ENV;
 pub use config::HEPTA_AGENT_RUN_ROOT_ENV;
 pub use config::HEPTA_COGNITIVE_RETRIEVAL_MODE_ENV;
+#[cfg(unix)]
+pub use dev_memory_owner::DevMemoryOwnerStartupV1;
+#[cfg(unix)]
+pub use dev_memory_owner::DevMemoryOwnerStatusV1;
+#[cfg(unix)]
+pub use dev_memory_owner::prepare_dev_memory_current_owner_v1;
+#[cfg(unix)]
+pub use dev_memory_owner::serve_dev_memory_current_owner_v1;
 pub use error::AgentdError;
 pub use evidence_frontier::EvidenceRecoveryFrontierV1;
 pub use evidence_frontier::evidence_recovery_frontier_signing_bytes;
@@ -241,6 +310,28 @@ pub use lane_b_runtime::RunReceipt;
 pub use lane_b_runtime::RunRecovery;
 pub use lane_b_runtime::RunSnapshot;
 pub use lane_b_runtime::RuntimeComposition;
+pub use native_memory::AgentdNativeMemoryCell;
+pub use native_memory_context_binding::NativeMemoryContextBindingV1;
+pub use native_memory_current::AgentdNativeMemoryContextHostV1;
+pub use native_memory_current::AgentdNativeMemoryCurrentContextV1;
+pub use native_memory_current::AgentdNativeMemoryPreparedReadV1;
+pub use native_memory_current::NativeMemoryClockObservationV1;
+pub use native_memory_current::NativeMemoryTickClockV1;
+pub use native_memory_current::native_memory_subject_digest_v1;
+pub use native_memory_registration::AgentdNativeMemoryHostV1;
+pub use native_memory_registration::AgentdNativeMemoryRegistrationV1;
+pub use native_memory_registration::NativeMemorySourceConfigV1;
+pub use native_memory_shadow_namespace::NativeMemoryShadowFilesV1;
+pub use native_memory_shadow_namespace::NativeMemoryShadowProfileV1;
+pub use native_memory_shadow_namespace::NativeMemoryShadowStartV1;
+pub use native_memory_tick_owner::AgentdNativeMemoryShadowOwner;
+pub use native_memory_tick_owner::NativeMemoryContextAuthorityV1;
+pub use native_memory_tick_owner::NativeMemoryShadowReadV1;
+pub use native_memory_tick_owner::NativeMemoryTickContextV1;
+pub use native_memory_types::NativeMemoryError;
+pub use native_memory_types::NativeMemoryExecutionV1;
+pub use native_memory_types::NativeMemoryModelConfigV1;
+pub use native_memory_types::NativeMemoryPinsV1;
 pub use neuron_runtime::AgentdNeuronOwner;
 pub use objective_input_replay::AgentdObjectiveReplayInputV1;
 pub use objective_input_replay::AgentdStoredObjectiveInputV1;
@@ -283,6 +374,7 @@ pub use plasticity_runtime::plasticity_runtime_channel_v1;
 pub use production_writer_host::AgentdFinalUseGrantProvider;
 pub use production_writer_host::AgentdProductionOperationRuntimeConfig;
 pub use production_writer_host::AgentdProductionWriterHost;
+pub use production_writer_host::AgentdProtectedCheckpointInputs;
 pub use prompt_runtime::AgentdPromptPipelineError;
 pub use prompt_runtime::AgentdPromptPipelineOwner;
 pub use prompt_runtime::AgentdPromptRuntimeError;
@@ -312,3 +404,81 @@ pub use shared_terminal_source_binding::DecisionReplayBindingV1;
 pub use shared_terminal_source_binding::SignedDecisionReplayBindingV1;
 pub use shared_terminal_source_binding::decision_replay_binding_payload_v1;
 pub use shared_terminal_source_binding::verify_decision_replay_bindings_v1;
+
+#[cfg(target_os = "linux")]
+mod authority_host_wire;
+#[cfg(target_os = "linux")]
+pub use authority_host_wire::HOST_AUTHORITY_OBSERVATION_V2;
+#[cfg(target_os = "linux")]
+pub use authority_host_wire::HOST_WRITER_AUTHORIZATION_V1;
+#[cfg(target_os = "linux")]
+pub use authority_host_wire::HostAuthorityObservationRequestV2;
+#[cfg(target_os = "linux")]
+pub use authority_host_wire::HostAuthorityObservationResponseV2;
+#[cfg(target_os = "linux")]
+pub use authority_host_wire::HostAuthorityWriterObservationV2;
+#[cfg(target_os = "linux")]
+pub use authority_host_wire::HostConsumerFrontierRequestV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_wire::HostConsumerFrontierResponseV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_wire::HostConsumerFrontierStatusV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_wire::HostSignedWriterAuthorizationV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_wire::HostWriterAuthorizationClaimsV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_wire::HostWriterAuthorizationReadRequestV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_wire::HostWriterAuthorizationReadResponseV1;
+#[cfg(target_os = "linux")]
+mod root_authority_session;
+#[cfg(target_os = "linux")]
+mod root_observation_cache;
+#[cfg(target_os = "linux")]
+mod root_observation_stream;
+#[cfg(target_os = "linux")]
+pub use root_authority_session::AgentdRootAuthoritySession;
+#[cfg(target_os = "linux")]
+mod root_writer_proof;
+#[cfg(target_os = "linux")]
+pub use root_observation_stream::AgentdRootAuthorityPeer;
+#[cfg(target_os = "linux")]
+pub use root_writer_proof::AgentdRootAuthorityError;
+#[cfg(target_os = "linux")]
+pub use root_writer_proof::AgentdRootWriterTrust;
+
+mod grant_provider_worker;
+
+#[cfg(target_os = "linux")]
+mod cpu_policy;
+#[cfg(target_os = "linux")]
+mod cpu_policy_consumer;
+#[cfg(target_os = "linux")]
+mod hos2_device;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::CPU_POLICY_INTERVAL_NS;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::CPU_POLICY_MAX_AGE_NS;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::CpuBudgetProposal;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::CpuDemandSample;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::CpuPolicy;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::CpuPolicyError;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::CpuPolicyKind;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::ObservedCpuDemand;
+#[cfg(target_os = "linux")]
+pub use cpu_policy_consumer::CpuPolicyConsumer;
+#[cfg(target_os = "linux")]
+pub use cpu_policy_consumer::CpuPolicySubmission;
+#[cfg(target_os = "linux")]
+pub use hos2_device::AgentdHos2Device;
+#[cfg(target_os = "linux")]
+pub use hos2_device::AgentdHos2HistoryDevice;
+#[cfg(target_os = "linux")]
+pub use hos2_device::AgentdHos2Usage;

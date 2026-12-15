@@ -621,7 +621,10 @@ fn invalid_replacement_identity_leaves_predecessor_routes_and_callbacks_unchange
         host.start_all().unwrap();
         let previous = route(&host);
         let before = events.lock().unwrap().clone();
-        let mut next = next_fixture(previous.generation.next().unwrap(), false);
+        let mut next = next_fixture(
+            previous.generation.next().unwrap(),
+            /*retire_health*/ false,
+        );
         let mut expected = previous.generation;
         match case {
             0 => expected = expected.next().unwrap(),
@@ -659,8 +662,11 @@ fn candidate_start_failure_does_not_publish_new_routes() {
         host.start_all().unwrap();
         let previous = route(&host);
         let before = original_events.lock().unwrap().clone();
-        let mut next = next_fixture(previous.generation.next().unwrap(), false);
-        lifecycle_driver(&mut next, true, cleanup_fails);
+        let mut next = next_fixture(
+            previous.generation.next().unwrap(),
+            /*retire_health*/ false,
+        );
+        lifecycle_driver(&mut next, /*start_fails*/ true, cleanup_fails);
         let events = Arc::clone(&next.events);
         assert_eq!(
             host.replace_read_only_generation(previous.generation, next.host().unwrap()),
@@ -699,13 +705,20 @@ fn candidate_start_failure_does_not_publish_new_routes() {
 fn predecessor_stop_failure_keeps_old_identity_and_denies_dispatch() {
     for cleanup_fails in [false, true] {
         let mut original = fixture();
-        lifecycle_driver(&mut original, false, true);
+        lifecycle_driver(
+            &mut original,
+            /*start_fails*/ false,
+            /*stop_fails*/ true,
+        );
         let original_events = Arc::clone(&original.events);
         let mut host = original.host().unwrap();
         host.start_all().unwrap();
         let previous = route(&host);
-        let mut next = next_fixture(previous.generation.next().unwrap(), false);
-        lifecycle_driver(&mut next, false, cleanup_fails);
+        let mut next = next_fixture(
+            previous.generation.next().unwrap(),
+            /*retire_health*/ false,
+        );
+        lifecycle_driver(&mut next, /*start_fails*/ false, cleanup_fails);
         let candidate_events = Arc::clone(&next.events);
         let fault = OrganFaultRecordV1 {
             organ: id("status"),
@@ -755,9 +768,12 @@ fn already_started_candidate_is_not_a_registered_successor() {
     let mut host = fixture().host().unwrap();
     host.start_all().unwrap();
     let previous = route(&host);
-    let mut next = next_fixture(previous.generation.next().unwrap(), false)
-        .host()
-        .unwrap();
+    let mut next = next_fixture(
+        previous.generation.next().unwrap(),
+        /*retire_health*/ false,
+    )
+    .host()
+    .unwrap();
     next.start_all().unwrap();
     assert!(matches!(
         host.replace_read_only_generation(previous.generation, next),
@@ -775,7 +791,10 @@ fn recovery_requires_inactive_predecessor_and_publishes_exact_successor() {
     host.start_all().unwrap();
     let previous = route(&host);
 
-    let active_candidate = next_fixture(previous.generation.next().unwrap(), false);
+    let active_candidate = next_fixture(
+        previous.generation.next().unwrap(),
+        /*retire_health*/ false,
+    );
     let active_events = Arc::clone(&active_candidate.events);
     assert!(matches!(
         host.recover_read_only_generation(previous.generation, active_candidate.host().unwrap()),
@@ -788,7 +807,7 @@ fn recovery_requires_inactive_predecessor_and_publishes_exact_successor() {
 
     host.stop_all().unwrap();
     let next_generation = previous.generation.next().unwrap();
-    let candidate = next_fixture(next_generation, false);
+    let candidate = next_fixture(next_generation, /*retire_health*/ false);
     let candidate_events = Arc::clone(&candidate.events);
     host.recover_read_only_generation(previous.generation, candidate.host().unwrap())
         .unwrap();
@@ -811,7 +830,10 @@ fn stopped_predecessor_does_not_start_a_candidate() {
     host.start_all().unwrap();
     let previous = route(&host);
     host.stop_all().unwrap();
-    let next = next_fixture(previous.generation.next().unwrap(), false);
+    let next = next_fixture(
+        previous.generation.next().unwrap(),
+        /*retire_health*/ false,
+    );
     let events = Arc::clone(&next.events);
     assert!(matches!(
         host.replace_read_only_generation(previous.generation, next.host().unwrap()),

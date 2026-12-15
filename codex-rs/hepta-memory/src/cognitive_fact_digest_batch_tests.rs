@@ -76,7 +76,7 @@ fn values(rows: &[SqliteRow], fields: &[&str]) -> Vec<(Vec<String>, i64)> {
 #[tokio::test]
 async fn paged_facts_match_original_queries_keep_snapshot_and_reject_old_revision_tamper() {
     let temp = TempDir::new().expect("fact batch directory");
-    let owner = agent_id(194);
+    let owner = agent_id(/*suffix*/ 194);
     let owner_layout = layout(&temp, &owner);
     let store = CognitiveStore::open(&owner_layout).await.expect("store");
     let access = CognitiveAccess::agent_private(owner.clone());
@@ -84,7 +84,7 @@ async fn paged_facts_match_original_queries_keep_snapshot_and_reject_old_revisio
     let mut receipt = store
         .remember_with_kg(
             &access,
-            &source(0, content),
+            &source(/*index*/ 0, content),
             &MemoryDraft {
                 stable_key: "fact-pages".to_string(),
                 revision: revision(content),
@@ -124,7 +124,7 @@ async fn paged_facts_match_original_queries_keep_snapshot_and_reject_old_revisio
     .await
     .expect("original header query");
     assert_eq!(expected.len(), 33);
-    let mut page = read_page(&mut transaction, &owner, None)
+    let mut page = read_page(&mut transaction, &owner, /*cursor*/ None)
         .await
         .expect("first page");
     assert_eq!(page.len(), 32);
@@ -134,7 +134,7 @@ async fn paged_facts_match_original_queries_keep_snapshot_and_reject_old_revisio
             &access,
             &receipt.memory.id.memory_id,
             receipt.memory.id.revision,
-            &source(33, content),
+            &source(/*index*/ 33, content),
             &revision(content),
             &facts(),
         )
@@ -210,7 +210,7 @@ async fn paged_facts_match_original_queries_keep_snapshot_and_reject_old_revisio
             &access,
             &receipt.memory.id.memory_id,
             receipt.memory.id.revision,
-            &source(34, reason),
+            &source(/*index*/ 34, reason),
             &ForgetMemoryDraft {
                 scope: CognitiveScope::AgentPrivate,
                 reason: reason.to_string(),

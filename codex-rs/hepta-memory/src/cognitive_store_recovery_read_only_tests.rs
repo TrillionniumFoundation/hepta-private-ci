@@ -4,14 +4,18 @@ use pretty_assertions::assert_eq;
 #[tokio::test]
 async fn cold_reopen_reads_canonical_snapshot_without_mutating_source() {
     let temp = TempDir::new().expect("temp");
-    let owner = agent_id(94);
+    let owner = agent_id(/*suffix*/ 94);
     let (store, access, _) = seeded(&temp, &owner).await;
     let anchor = store
         .recovery_anchor()
         .await
         .expect("independently retained cut");
     let expected = store
-        .lane_c_snapshot(&access, &CognitiveScope::AgentPrivate, 200)
+        .lane_c_snapshot(
+            &access,
+            &CognitiveScope::AgentPrivate,
+            /*now_unix_seconds*/ 200,
+        )
         .await
         .expect("canonical snapshot");
     let root = store.path().parent().expect("root").to_path_buf();
@@ -27,15 +31,23 @@ async fn cold_reopen_reads_canonical_snapshot_without_mutating_source() {
         assert_eq!(recovered.anchor(), &anchor);
         assert_eq!(
             recovered
-                .lane_c_snapshot(&access, &CognitiveScope::AgentPrivate, 200)
+                .lane_c_snapshot(
+                    &access,
+                    &CognitiveScope::AgentPrivate,
+                    /*now_unix_seconds*/ 200
+                )
                 .await
                 .expect("recovered canonical snapshot"),
             expected
         );
-        let stranger = CognitiveAccess::agent_private(agent_id(99));
+        let stranger = CognitiveAccess::agent_private(agent_id(/*suffix*/ 99));
         assert!(matches!(
             recovered
-                .lane_c_snapshot(&stranger, &CognitiveScope::AgentPrivate, 200)
+                .lane_c_snapshot(
+                    &stranger,
+                    &CognitiveScope::AgentPrivate,
+                    /*now_unix_seconds*/ 200
+                )
                 .await,
             Err(CognitiveStoreError::AccessDenied(_))
         ));
@@ -46,7 +58,7 @@ async fn cold_reopen_reads_canonical_snapshot_without_mutating_source() {
 #[tokio::test]
 async fn cold_recovery_rejects_revision_change_and_forgetting_rollback() {
     let temp = TempDir::new().expect("temp");
-    let owner = agent_id(95);
+    let owner = agent_id(/*suffix*/ 95);
     let (store, access, memory) = seeded(&temp, &owner).await;
     let old = store.recovery_anchor().await.expect("retained old cut");
     sqlx::query("PRAGMA wal_checkpoint(TRUNCATE)")
@@ -121,7 +133,7 @@ async fn cold_recovery_rejects_revision_change_and_forgetting_rollback() {
 #[tokio::test]
 async fn stable_inspection_metadata_cannot_authenticate_changed_content() {
     let temp = TempDir::new().expect("temp");
-    let owner = agent_id(96);
+    let owner = agent_id(/*suffix*/ 96);
     let (store, _, _) = seeded(&temp, &owner).await;
     let anchor = store.recovery_anchor().await.expect("independent cut");
     store.pool.close().await;
@@ -172,7 +184,7 @@ async fn stable_inspection_metadata_cannot_authenticate_changed_content() {
 #[tokio::test]
 async fn crash_reopen_refuses_pending_wal() {
     const CHILD_ROOT: &str = "HEPTA_COLD_RECOVERY_CRASH_FIXTURE";
-    let owner = agent_id(97);
+    let owner = agent_id(/*suffix*/ 97);
     if let Some(root) = std::env::var_os(CHILD_ROOT) {
         let layout = codex_hepta_paths::HeptaFleetRoot::parse(PathBuf::from(root))
             .expect("child fleet")

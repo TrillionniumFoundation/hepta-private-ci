@@ -71,7 +71,7 @@ fn fixture(items: &[CognitiveContextItem], scores: &[i64]) -> Fixture {
     let model = fit_tabular_operator_strict_v2(TabularOperatorPlanV1 {
         artifact_id: id("read-ranker"),
         producer_id: id("fixture-trainer"),
-        generation: Generation::new(1).unwrap(),
+        generation: Generation::new(/*value*/ 1).unwrap(),
         objective_digest: hash("read-ranking-task"),
         dataset_digest: hash("fixture-dataset"),
         sensor_core_digest: hash("exact-query-revision-v1"),
@@ -148,7 +148,7 @@ fn fixture(items: &[CognitiveContextItem], scores: &[i64]) -> Fixture {
     let ranker = Arc::new(
         PinnedCognitiveRanker::load(
             owner(),
-            1,
+            /*body_generation*/ 1,
             File::open(snapshot).unwrap(),
             File::open(payload).unwrap(),
             PinnedCandidateSpec {
@@ -175,7 +175,7 @@ fn current_loaded_model_changes_read_order_and_abstains_on_unseen_or_corrected_r
     let mut ranked = original.clone();
     fixture
         .ranker
-        .rank(&owner(), 1, "lemon", &mut ranked)
+        .rank(&owner(), /*generation*/ 1, "lemon", &mut ranked)
         .unwrap();
     assert_eq!(ranked, vec![original[1].clone(), original[0].clone()]);
     for query in ["unseen", "lemon"] {
@@ -186,21 +186,21 @@ fn current_loaded_model_changes_read_order_and_abstains_on_unseen_or_corrected_r
         let before = unknown.clone();
         fixture
             .ranker
-            .rank(&owner(), 1, query, &mut unknown)
+            .rank(&owner(), /*generation*/ 1, query, &mut unknown)
             .unwrap();
         assert_eq!(unknown, before);
     }
     assert!(
         fixture
             .ranker
-            .rank(&owner(), 2, "lemon", &mut ranked)
+            .rank(&owner(), /*generation*/ 2, "lemon", &mut ranked)
             .is_err()
     );
     let foreign = AgentId::parse("00000000-0000-4000-8000-000000000120").unwrap();
     assert!(
         fixture
             .ranker
-            .rank(&foreign, 1, "lemon", &mut ranked)
+            .rank(&foreign, /*generation*/ 1, "lemon", &mut ranked)
             .is_err()
     );
 }
@@ -237,7 +237,7 @@ fn missing_or_revoked_current_witness_closes_ranker_without_baseline_fallback() 
         assert!(
             fixture
                 .ranker
-                .rank(&owner(), 1, "lemon", &mut items)
+                .rank(&owner(), /*generation*/ 1, "lemon", &mut items)
                 .is_err()
         );
         assert_eq!(items, original);
@@ -245,7 +245,7 @@ fn missing_or_revoked_current_witness_closes_ranker_without_baseline_fallback() 
         assert!(
             fixture
                 .ranker
-                .rank(&owner(), 1, "lemon", &mut items)
+                .rank(&owner(), /*generation*/ 1, "lemon", &mut items)
                 .is_err()
         );
     }
@@ -259,7 +259,7 @@ fn new_generation_candidate_changes_behavior_and_explicit_predecessor_reload_res
     let mut ranked = original.clone();
     candidate
         .ranker
-        .rank(&owner(), 1, "lemon", &mut ranked)
+        .rank(&owner(), /*generation*/ 1, "lemon", &mut ranked)
         .unwrap();
     assert_eq!(ranked, vec![original[1].clone(), original[0].clone()]);
 
@@ -285,7 +285,7 @@ fn new_generation_candidate_changes_behavior_and_explicit_predecessor_reload_res
     assert!(
         candidate
             .ranker
-            .rank(&owner(), 1, "lemon", &mut ranked)
+            .rank(&owner(), /*generation*/ 1, "lemon", &mut ranked)
             .is_err(),
         "a revoked candidate must close rather than silently remain current"
     );
@@ -296,7 +296,7 @@ fn new_generation_candidate_changes_behavior_and_explicit_predecessor_reload_res
     let mut restored = original.clone();
     predecessor
         .ranker
-        .rank(&owner(), 1, "lemon", &mut restored)
+        .rank(&owner(), /*generation*/ 1, "lemon", &mut restored)
         .unwrap();
     assert_eq!(restored, original);
 }
@@ -361,15 +361,28 @@ async fn sqlite_read_consumer_uses_fitted_order_before_limit_and_rechecks_deleti
             .unwrap();
         memory_ids.push(memory.id.memory_id);
     }
-    let baseline = crate::cognitive_context::read(&store, &owner(), 1, "lemon", 4, None)
-        .await
-        .unwrap();
+    let baseline = crate::cognitive_context::read(
+        &store,
+        &owner(),
+        /*body_generation*/ 1,
+        "lemon",
+        /*limit*/ 4,
+        /*ranker*/ None,
+    )
+    .await
+    .unwrap();
     assert_eq!(baseline.items.len(), 2);
     let fixture = fixture(&baseline.items, &[0, 10]);
-    let ranked =
-        crate::cognitive_context::read(&store, &owner(), 1, "lemon", 1, Some(&fixture.ranker))
-            .await
-            .unwrap();
+    let ranked = crate::cognitive_context::read(
+        &store,
+        &owner(),
+        /*body_generation*/ 1,
+        "lemon",
+        /*limit*/ 1,
+        Some(&fixture.ranker),
+    )
+    .await
+    .unwrap();
     assert_eq!(ranked.items, vec![baseline.items[1].clone()]);
     assert!(ranked.plan.as_ref().unwrap().read_allowed);
     // The read owner, not the learned ranker, remains authoritative on deletion.
@@ -381,7 +394,7 @@ async fn sqlite_read_consumer_uses_fitted_order_before_limit_and_rechecks_deleti
         .forget_memory(
             &access,
             &selected_id,
-            1,
+            /*expected_revision*/ 1,
             &ForgetMemoryDraft {
                 scope,
                 reason: "withdrawn".to_string(),
@@ -391,10 +404,16 @@ async fn sqlite_read_consumer_uses_fitted_order_before_limit_and_rechecks_deleti
         )
         .await
         .unwrap();
-    let after =
-        crate::cognitive_context::read(&store, &owner(), 1, "lemon", 1, Some(&fixture.ranker))
-            .await
-            .unwrap();
+    let after = crate::cognitive_context::read(
+        &store,
+        &owner(),
+        /*body_generation*/ 1,
+        "lemon",
+        /*limit*/ 1,
+        Some(&fixture.ranker),
+    )
+    .await
+    .unwrap();
     assert_eq!(after.items, vec![baseline.items[0].clone()]);
 }
 
@@ -446,12 +465,16 @@ async fn running_socket_uses_launch_bound_model_and_isolates_ranker_revocation()
         )
         .unwrap();
     lifecycle
-        .compare_and_transition(&owner(), 0, AgentLifecycle::Starting)
+        .compare_and_transition(
+            &owner(),
+            /*expected_generation*/ 0,
+            AgentLifecycle::Starting,
+        )
         .unwrap();
     let config = crate::AgentdConfig::load(
         fleet_path,
         owner(),
-        1,
+        /*spawn_generation*/ 1,
         record.layout.home_root().to_path_buf(),
         record.layout.run_root().to_path_buf(),
         record.layout.home_root().to_path_buf(),
@@ -497,13 +520,27 @@ async fn running_socket_uses_launch_bound_model_and_isolates_ranker_revocation()
                 .unwrap(),
         );
     }
-    let baseline = crate::cognitive_context::read(&store, &owner(), 1, "lemon", 4, None)
-        .await
-        .unwrap();
+    let baseline = crate::cognitive_context::read(
+        &store,
+        &owner(),
+        /*body_generation*/ 1,
+        "lemon",
+        /*limit*/ 4,
+        /*ranker*/ None,
+    )
+    .await
+    .unwrap();
     assert_eq!(baseline.items.len(), 2);
-    let retained = crate::cognitive_context::read(&store, &owner(), 1, "orchard", 4, None)
-        .await
-        .unwrap();
+    let retained = crate::cognitive_context::read(
+        &store,
+        &owner(),
+        /*body_generation*/ 1,
+        "orchard",
+        /*limit*/ 4,
+        /*ranker*/ None,
+    )
+    .await
+    .unwrap();
     let mut fixture = fixture(&baseline.items, &[0, 10]);
     let config = config
         .with_cognitive_ranker(Arc::clone(&fixture.ranker))
@@ -511,13 +548,18 @@ async fn running_socket_uses_launch_bound_model_and_isolates_ranker_revocation()
     let attached_ranker = config.cognitive_ranker().unwrap();
     let (identity, registry, _writer_lock) = config.into_parts();
     let socket = identity.control_socket.clone();
-    let state = Arc::new(crate::AgentdState::new(identity, registry, 16).unwrap());
+    let state =
+        Arc::new(crate::AgentdState::new(identity, registry, /*event_capacity*/ 16).unwrap());
     state.attach_cognitive_store(Arc::clone(&store)).unwrap();
     state.mark_runtime_prerequisites_ready().unwrap();
     assert!(state.cognitive_ranker.set(attached_ranker).is_ok());
     // Running is lifecycle generation 2, while this body's identity is still 1.
     lifecycle
-        .compare_and_transition(&owner(), 1, AgentLifecycle::Running)
+        .compare_and_transition(
+            &owner(),
+            /*expected_generation*/ 1,
+            AgentLifecycle::Running,
+        )
         .unwrap();
     state.mark_app_server_ready().unwrap();
     let cancellation = CancellationToken::new();
@@ -527,11 +569,11 @@ async fn running_socket_uses_launch_bound_model_and_isolates_ranker_revocation()
             .await
             .unwrap();
     let task = tokio::spawn(server.run());
-    let client = crate::AgentdClient::new(socket.clone(), owner(), 1).unwrap();
+    let client = crate::AgentdClient::new(socket.clone(), owner(), /*spawn_generation*/ 1).unwrap();
     assert!(
-        crate::AgentdClient::new(socket, owner(), 2)
+        crate::AgentdClient::new(socket, owner(), /*spawn_generation*/ 2)
             .unwrap()
-            .cognitive_context("lemon".to_string(), 1)
+            .cognitive_context("lemon".to_string(), /*limit*/ 1)
             .await
             .is_err(),
         "lifecycle epoch must not become a substitute launch identity"
@@ -542,14 +584,14 @@ async fn running_socket_uses_launch_bound_model_and_isolates_ranker_revocation()
         capability.id == crate::COGNITIVE_CONTEXT_REVALIDATION_CAPABILITY && capability.major == 1
     }));
     let ranked = client
-        .cognitive_context("lemon".to_string(), 1)
+        .cognitive_context("lemon".to_string(), /*limit*/ 1)
         .await
         .unwrap();
     assert_eq!(ranked.items, vec![baseline.items[1].clone()]);
     assert!(ranked.plan.as_ref().unwrap().read_allowed);
     assert_eq!(
         client
-            .cognitive_context("orchard".to_string(), 4)
+            .cognitive_context("orchard".to_string(), /*limit*/ 4)
             .await
             .unwrap()
             .items,
@@ -564,7 +606,7 @@ async fn running_socket_uses_launch_bound_model_and_isolates_ranker_revocation()
         .forget_memory(
             &access,
             &selected.id.memory_id,
-            1,
+            /*expected_revision*/ 1,
             &ForgetMemoryDraft {
                 scope,
                 reason: "withdrawn".to_string(),
@@ -579,7 +621,7 @@ async fn running_socket_uses_launch_bound_model_and_isolates_ranker_revocation()
         "a committed tombstone must invalidate final-use context bindings"
     );
     let after_tombstone = client
-        .cognitive_context("lemon".to_string(), 1)
+        .cognitive_context("lemon".to_string(), /*limit*/ 1)
         .await
         .unwrap();
     assert_eq!(after_tombstone.items, vec![baseline.items[0].clone()]);
@@ -611,7 +653,7 @@ async fn running_socket_uses_launch_bound_model_and_isolates_ranker_revocation()
     for _ in 0..2 {
         assert!(
             client
-                .cognitive_context("lemon".to_string(), 1)
+                .cognitive_context("lemon".to_string(), /*limit*/ 1)
                 .await
                 .is_err(),
             "revocation closes the ranked read without baseline fallback"
@@ -619,8 +661,8 @@ async fn running_socket_uses_launch_bound_model_and_isolates_ranker_revocation()
     }
     let other_port = state
         .response(
-            100,
-            1,
+            /*request_id*/ 100,
+            /*spawn_generation*/ 1,
             crate::AgentdMethod::MemoryFederationList { limit: 4 },
         )
         .await

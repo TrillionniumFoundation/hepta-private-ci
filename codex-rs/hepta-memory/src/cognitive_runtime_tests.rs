@@ -1,6 +1,7 @@
 use std::sync::Arc;
 use std::time::Duration;
 
+use futures::StreamExt;
 use pretty_assertions::assert_eq;
 use tempfile::TempDir;
 
@@ -50,8 +51,8 @@ fn unavailable_runtime_exposes_only_a_stable_sanitized_code() {
 #[tokio::test]
 async fn product_v2_runtime_reads_only_explicit_grants_and_preserves_coverage() {
     let temp = TempDir::new().expect("temp dir");
-    let owner_id = agent_id(80);
-    let consumer_id = agent_id(81);
+    let owner_id = agent_id(/*suffix*/ 80);
+    let consumer_id = agent_id(/*suffix*/ 81);
     let owner_layout = layout(&temp, &owner_id);
     let consumer_layout = layout(&temp, &consumer_id);
     let owner = CognitiveStore::open(&owner_layout)
@@ -135,20 +136,23 @@ async fn product_v2_runtime_reads_only_explicit_grants_and_preserves_coverage() 
     assert_eq!(runtime.federation_consumer_agent_id(), Some(&consumer_id));
     let access = FederationConsumerAccess::new(consumer_id.clone(), consumer_workspace.clone());
     let (batch, coverage) = runtime
-        .retrieve_product_federated(&access, &RetrievalRequest::new("Canonical federation", 150))
+        .retrieve_product_federated(
+            &access,
+            &RetrievalRequest::new("Canonical federation", /*now_unix_seconds*/ 150),
+        )
         .await
         .expect("canonical product retrieval");
-    assert_eq!(coverage.requested_peers, 1);
-    assert_eq!(coverage.completed_peers, 1);
-    assert_eq!(coverage.failed_peers, 0);
-    assert_eq!(coverage.truncated_peers, 0);
-    assert_eq!(coverage.omitted_peer_candidates, 0);
-    assert_eq!(coverage.truncated_items, 0);
-    assert_eq!(coverage.failures.discovery_unavailable, 0);
-    assert_eq!(coverage.failures.deadline_or_cancelled, 0);
-    assert_eq!(coverage.failures.authority_rejected, 0);
-    assert_eq!(coverage.failures.integrity_rejected, 0);
-    assert_eq!(coverage.failures.transport_unavailable, 0);
+    assert_eq!(coverage.requested_peers, 1, "{coverage:?}");
+    assert_eq!(coverage.completed_peers, 1, "{coverage:?}");
+    assert_eq!(coverage.failed_peers, 0, "{coverage:?}");
+    assert_eq!(coverage.truncated_peers, 0, "{coverage:?}");
+    assert_eq!(coverage.omitted_peer_candidates, 0, "{coverage:?}");
+    assert_eq!(coverage.truncated_items, 0, "{coverage:?}");
+    assert_eq!(coverage.failures.discovery_unavailable, 0, "{coverage:?}");
+    assert_eq!(coverage.failures.deadline_or_cancelled, 0, "{coverage:?}");
+    assert_eq!(coverage.failures.authority_rejected, 0, "{coverage:?}");
+    assert_eq!(coverage.failures.integrity_rejected, 0, "{coverage:?}");
+    assert_eq!(coverage.failures.transport_unavailable, 0, "{coverage:?}");
     assert_eq!(batch.candidates.len(), 2);
     assert!(
         batch
@@ -175,7 +179,7 @@ async fn product_v2_runtime_reads_only_explicit_grants_and_preserves_coverage() 
         .map(|candidate| candidate.revalidation.clone())
         .collect::<Vec<_>>();
     let statuses = runtime
-        .revalidate_product_federated_batch(&access, &bindings, 150)
+        .revalidate_product_federated_batch(&access, &bindings, /*now_unix_seconds*/ 150)
         .await
         .expect("batch physical-send revalidation");
     assert_eq!(statuses.len(), bindings.len());
@@ -187,17 +191,21 @@ async fn product_v2_runtime_reads_only_explicit_grants_and_preserves_coverage() 
     let binding = bindings[0].clone();
     assert!(matches!(
         runtime
-            .revalidate_product_federated(&access, &binding, 150)
+            .revalidate_product_federated(&access, &binding, /*now_unix_seconds*/ 150)
             .await,
         Ok(FederatedRevalidationStatus::Current(_))
     ));
 
     owner
-        .revoke_federated_recall(&owner_access, &capability, 151)
+        .revoke_federated_recall(
+            &owner_access,
+            &capability,
+            /*revoked_at_unix_seconds*/ 151,
+        )
         .await
         .expect("revoke");
     let status = runtime
-        .revalidate_product_federated(&access, &binding, 152)
+        .revalidate_product_federated(&access, &binding, /*now_unix_seconds*/ 152)
         .await
         .expect("post-revoke physical-send revalidation");
     assert!(matches!(
@@ -207,7 +215,7 @@ async fn product_v2_runtime_reads_only_explicit_grants_and_preserves_coverage() 
         )
     ));
     let revoked_statuses = runtime
-        .revalidate_product_federated_batch(&access, &bindings, 152)
+        .revalidate_product_federated_batch(&access, &bindings, /*now_unix_seconds*/ 152)
         .await
         .expect("post-revoke batch physical-send revalidation");
     assert_eq!(revoked_statuses.len(), bindings.len());
@@ -221,7 +229,10 @@ async fn product_v2_runtime_reads_only_explicit_grants_and_preserves_coverage() 
         )
     }));
     let (revoked_batch, revoked_coverage) = runtime
-        .retrieve_product_federated(&access, &RetrievalRequest::new("Canonical federation", 152))
+        .retrieve_product_federated(
+            &access,
+            &RetrievalRequest::new("Canonical federation", /*now_unix_seconds*/ 152),
+        )
         .await
         .expect("revoked federation remains a bounded read result");
     assert!(revoked_batch.candidates.is_empty());
@@ -231,8 +242,8 @@ async fn product_v2_runtime_reads_only_explicit_grants_and_preserves_coverage() 
 #[tokio::test]
 async fn legacy_federation_is_not_admitted_to_product_attachment_api() {
     let temp = TempDir::new().expect("temp dir");
-    let owner_id = agent_id(86);
-    let consumer_id = agent_id(87);
+    let owner_id = agent_id(/*suffix*/ 86);
+    let consumer_id = agent_id(/*suffix*/ 87);
     let owner_layout = layout(&temp, &owner_id);
     let consumer_layout = layout(&temp, &consumer_id);
     let owner = CognitiveStore::open(&owner_layout)
@@ -258,9 +269,10 @@ async fn legacy_federation_is_not_admitted_to_product_attachment_api() {
         )
         .await
         .expect("grant");
-    let readers = FederatedMemoryReader::discover(&owner_layout, &consumer_id, 150)
-        .await
-        .expect("legacy discovery");
+    let readers =
+        FederatedMemoryReader::discover(&owner_layout, &consumer_id, /*now_unix_seconds*/ 150)
+            .await
+            .expect("legacy discovery");
     let federation =
         FederatedRecallSet::new(consumer_id.clone(), readers).expect("legacy recall set");
     let runtime = CognitiveRuntime::AvailableFederated {
@@ -273,7 +285,10 @@ async fn legacy_federation_is_not_admitted_to_product_attachment_api() {
     let access = FederationConsumerAccess::new(consumer_id, consumer_workspace);
     assert!(matches!(
         runtime
-            .retrieve_product_federated(&access, &RetrievalRequest::new("anything", 150))
+            .retrieve_product_federated(
+                &access,
+                &RetrievalRequest::new("anything", /*now_unix_seconds*/ 150)
+            )
             .await,
         Err(CognitiveStoreError::AccessDenied(_))
     ));
@@ -282,8 +297,8 @@ async fn legacy_federation_is_not_admitted_to_product_attachment_api() {
 #[tokio::test]
 async fn legacy_compatibility_helper_cannot_downgrade_product_v2_runtime() {
     let temp = TempDir::new().expect("temp dir");
-    let owner_id = agent_id(88);
-    let consumer_id = agent_id(89);
+    let owner_id = agent_id(/*suffix*/ 88);
+    let consumer_id = agent_id(/*suffix*/ 89);
     let owner_layout = layout(&temp, &owner_id);
     let consumer_layout = layout(&temp, &consumer_id);
     let owner = CognitiveStore::open(&owner_layout)
@@ -306,9 +321,10 @@ async fn legacy_compatibility_helper_cannot_downgrade_product_v2_runtime() {
         )
         .await
         .expect("grant");
-    let readers = FederatedMemoryReader::discover(&owner_layout, &consumer_id, 150)
-        .await
-        .expect("legacy discovery");
+    let readers =
+        FederatedMemoryReader::discover(&owner_layout, &consumer_id, /*now_unix_seconds*/ 150)
+            .await
+            .expect("legacy discovery");
     let legacy = FederatedRecallSet::new(consumer_id.clone(), readers).expect("legacy recall set");
 
     let runtime = CognitiveRuntime::from_open_result(Ok(consumer))
@@ -322,8 +338,8 @@ async fn legacy_compatibility_helper_cannot_downgrade_product_v2_runtime() {
 #[tokio::test]
 async fn product_v2_unobservable_owner_is_explicit_failed_discovery_coverage() {
     let temp = TempDir::new().expect("temp dir");
-    let owner_id = agent_id(84);
-    let consumer_id = agent_id(85);
+    let owner_id = agent_id(/*suffix*/ 84);
+    let consumer_id = agent_id(/*suffix*/ 85);
     let owner_layout = layout(&temp, &owner_id);
     let consumer_layout = layout(&temp, &consumer_id);
     std::fs::create_dir_all(owner_layout.cognitive_root()).expect("owner cognitive root");
@@ -340,25 +356,28 @@ async fn product_v2_unobservable_owner_is_explicit_failed_discovery_coverage() {
     let access =
         FederationConsumerAccess::new(consumer_id, workspace("runtime-v2-discovery-unavailable"));
     let (batch, coverage) = runtime
-        .retrieve_product_federated(&access, &RetrievalRequest::new("anything", 150))
+        .retrieve_product_federated(
+            &access,
+            &RetrievalRequest::new("anything", /*now_unix_seconds*/ 150),
+        )
         .await
         .expect("discovery failure must remain bounded coverage");
     assert!(batch.candidates.is_empty());
-    assert_eq!(coverage.requested_peers, 1);
-    assert_eq!(coverage.completed_peers, 0);
-    assert_eq!(coverage.failed_peers, 1);
-    assert_eq!(coverage.failures.discovery_unavailable, 1);
-    assert_eq!(coverage.failures.deadline_or_cancelled, 0);
-    assert_eq!(coverage.failures.authority_rejected, 0);
-    assert_eq!(coverage.failures.integrity_rejected, 0);
-    assert_eq!(coverage.failures.transport_unavailable, 0);
+    assert_eq!(coverage.requested_peers, 1, "{coverage:?}");
+    assert_eq!(coverage.completed_peers, 0, "{coverage:?}");
+    assert_eq!(coverage.failed_peers, 1, "{coverage:?}");
+    assert_eq!(coverage.failures.discovery_unavailable, 1, "{coverage:?}");
+    assert_eq!(coverage.failures.deadline_or_cancelled, 0, "{coverage:?}");
+    assert_eq!(coverage.failures.authority_rejected, 0, "{coverage:?}");
+    assert_eq!(coverage.failures.integrity_rejected, 0, "{coverage:?}");
+    assert_eq!(coverage.failures.transport_unavailable, 0, "{coverage:?}");
 }
 
 #[tokio::test]
 async fn product_v2_scope_mismatch_is_not_enrolled_or_dispatched() {
     let temp = TempDir::new().expect("temp dir");
-    let owner_id = agent_id(82);
-    let consumer_id = agent_id(83);
+    let owner_id = agent_id(/*suffix*/ 82);
+    let consumer_id = agent_id(/*suffix*/ 83);
     let owner_layout = layout(&temp, &owner_id);
     let consumer_layout = layout(&temp, &consumer_id);
     let owner = CognitiveStore::open(&owner_layout)
@@ -385,19 +404,22 @@ async fn product_v2_scope_mismatch_is_not_enrolled_or_dispatched() {
         .with_federation_sources(consumer_id.clone(), vec![owner_layout]);
     let wrong_access = FederationConsumerAccess::new(consumer_id, workspace("runtime-v2-wrong"));
     let (batch, coverage) = runtime
-        .retrieve_product_federated(&wrong_access, &RetrievalRequest::new("anything", 150))
+        .retrieve_product_federated(
+            &wrong_access,
+            &RetrievalRequest::new("anything", /*now_unix_seconds*/ 150),
+        )
         .await
         .expect("scope mismatch must not form a queried peer");
     assert!(batch.candidates.is_empty());
-    assert_eq!(coverage.requested_peers, 0);
-    assert_eq!(coverage.completed_peers, 0);
-    assert_eq!(coverage.failed_peers, 0);
+    assert_eq!(coverage.requested_peers, 0, "{coverage:?}");
+    assert_eq!(coverage.completed_peers, 0, "{coverage:?}");
+    assert_eq!(coverage.failed_peers, 0, "{coverage:?}");
 }
 
 #[tokio::test]
 async fn product_v2_composition_reports_omitted_owner_candidates() {
     let temp = TempDir::new().expect("temp dir");
-    let consumer_id = agent_id(200);
+    let consumer_id = agent_id(/*suffix*/ 200);
     let consumer_layout = layout(&temp, &consumer_id);
     let consumer = CognitiveStore::open(&consumer_layout)
         .await
@@ -423,40 +445,78 @@ async fn product_v2_composition_reports_omitted_owner_candidates() {
 
 #[tokio::test]
 async fn product_v2_reports_peer_truncation_before_aggregation() {
+    let fixture_started = std::time::Instant::now();
+    let phase = |owner: u8, name: &str, event: &str, started: std::time::Instant| {
+        eprintln!(
+            "memory_fanout_fixture owner={owner} phase={name} event={event} phase_ms={} total_ms={}",
+            started.elapsed().as_millis(),
+            fixture_started.elapsed().as_millis(),
+        );
+    };
     let temp = TempDir::new().expect("temp dir");
-    let consumer_id = agent_id(220);
+    let consumer_id = agent_id(/*suffix*/ 220);
     let consumer_layout = layout(&temp, &consumer_id);
+    let consumer_started = std::time::Instant::now();
+    phase(220, "open", "begin", consumer_started);
     let consumer = CognitiveStore::open(&consumer_layout)
         .await
         .expect("consumer store");
+    phase(220, "open", "end", consumer_started);
     let consumer_workspace = workspace("runtime-v2-peer-truncation");
-    let mut owner_layouts = Vec::new();
-    for raw_id in 1..=17 {
-        let owner_id = agent_id(raw_id);
-        let owner_layout = layout(&temp, &owner_id);
-        let owner = CognitiveStore::open(&owner_layout)
-            .await
-            .expect("owner store");
-        let owner_access = CognitiveAccess::agent_private(owner_id);
-        owner
-            .grant_federated_recall(
-                &owner_access,
-                &FederationGrantRequest {
-                    consumer_agent_id: consumer_id.clone(),
-                    scope: FederationGrantScope::new(
-                        CognitiveScope::AgentPrivate,
-                        consumer_workspace.clone(),
-                    ),
-                    effective_at_unix_seconds: 100,
-                    expires_at_unix_seconds: 1_000,
-                },
-            )
-            .await
-            .expect("grant");
-        // Finish fixture writes and release their SQLite workers before read-only discovery.
-        owner.close().await;
-        owner_layouts.push(owner_layout);
-    }
+    // Prepare four independent owner databases at a time. Ordered buffering
+    // keeps the original ID order; collection waits for every real close before
+    // discovery. No database is copied and no production or test budget changes.
+    let owner_layouts = futures::stream::iter(1_u8..=17)
+        .map(|raw_id| {
+            let owner_id = agent_id(raw_id);
+            let owner_layout = layout(&temp, &owner_id);
+            let consumer_id = consumer_id.clone();
+            let consumer_workspace = consumer_workspace.clone();
+            let phase = &phase;
+            async move {
+                let open_started = std::time::Instant::now();
+                phase(raw_id, "open", "begin", open_started);
+                let owner = CognitiveStore::open(&owner_layout)
+                    .await
+                    .expect("owner store");
+                phase(raw_id, "open", "end", open_started);
+                let owner_access = CognitiveAccess::agent_private(owner_id);
+                let grant_started = std::time::Instant::now();
+                phase(raw_id, "grant", "begin", grant_started);
+                owner
+                    .grant_federated_recall(
+                        &owner_access,
+                        &FederationGrantRequest {
+                            consumer_agent_id: consumer_id.clone(),
+                            scope: FederationGrantScope::new(
+                                CognitiveScope::AgentPrivate,
+                                consumer_workspace.clone(),
+                            ),
+                            effective_at_unix_seconds: 100,
+                            expires_at_unix_seconds: 1_000,
+                        },
+                    )
+                    .await
+                    .expect("grant");
+                phase(raw_id, "grant", "end", grant_started);
+                // Finish fixture writes and release their SQLite workers before read-only discovery.
+                let close_started = std::time::Instant::now();
+                phase(raw_id, "close", "begin", close_started);
+                owner.close().await;
+                phase(raw_id, "close", "end", close_started);
+                owner_layout
+            }
+        })
+        .buffered(4)
+        .collect::<Vec<_>>()
+        .await;
+    assert_eq!(
+        owner_layouts
+            .iter()
+            .map(|owner| owner.agent_id().clone())
+            .collect::<Vec<_>>(),
+        (1_u8..=17).map(agent_id).collect::<Vec<_>>(),
+    );
 
     // Request budgets are clamped to the installed host profile. Give this
     // fanout fixture its intended budget while retaining every default limit.
@@ -479,14 +539,17 @@ async fn product_v2_reports_peer_truncation_before_aggregation() {
     let access = FederationConsumerAccess::new(consumer_id, consumer_workspace);
     // Fanout and coverage are the invariants here, not completion within the
     // production latency budget under a busy native runner.
+    let retrieval_started = std::time::Instant::now();
+    phase(220, "retrieval", "begin", retrieval_started);
     let (batch, coverage) = runtime
         .retrieve_product_federated_with_budget(
             &access,
-            &RetrievalRequest::new("anything", 150),
+            &RetrievalRequest::new("anything", /*now_unix_seconds*/ 150),
             budget,
         )
         .await
         .expect("bounded product retrieval");
+    phase(220, "retrieval", "end", retrieval_started);
     assert!(batch.candidates.is_empty(), "{coverage:?}");
     assert_eq!(coverage.requested_peers, 16, "{coverage:?}");
     assert_eq!(coverage.completed_peers, 16, "{coverage:?}");

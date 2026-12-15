@@ -15,6 +15,7 @@ use crate::release_transaction::ReleaseTransactionPhase;
 use crate::release_transaction::read_release_transaction;
 use crate::release_transaction::write_release_transaction;
 use crate::runtime::AgentSlot;
+use crate::runtime::DeferredReleaseContinuation;
 use crate::runtime::ReleaseChange;
 use crate::runtime::ReleaseChangePhase;
 
@@ -251,6 +252,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         explicit_rollback: bool,
         authority: Option<(codex_hepta_contracts::Sha256Digest, u64)>,
     ) -> Result<(), SupervisorError> {
+        crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
         if slot.release_change.is_some()
             || slot.restart_pending
             || slot
@@ -297,6 +299,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             prior_previous,
             phase: ReleaseChangePhase::WaitingForTargetExit,
             explicit_rollback,
+            deferred_continuation: None,
         });
         if let Err(error) = self.drain_slot(agent_id, slot, now) {
             let _ = self.enter_unsigned_release_recovery(agent_id, slot);
@@ -416,9 +419,151 @@ impl<D: ProcessDriver> Supervisor<D> {
         slot: &mut AgentSlot<D::Process>,
         now: Instant,
     ) -> Result<bool, SupervisorError> {
+        let Some(change) = slot.release_change.as_mut() else {
+            return Ok(false);
+        };
+        // This continuation is armed only by an exact main exit or the
+        // existing durable recovery decision, never merely by an empty slot.
+        change.deferred_continuation = Some(DeferredReleaseContinuation::AfterExit);
+        self.resume_deferred_release(agent_id, slot, now)
+    }
+
+    pub(crate) fn resume_deferred_release(
+        &mut self,
+        agent_id: &AgentId,
+        slot: &mut AgentSlot<D::Process>,
+        now: Instant,
+    ) -> Result<bool, SupervisorError> {
+        let Some(continuation) = slot
+            .release_change
+            .as_ref()
+            .and_then(|change| change.deferred_continuation.clone())
+        else {
+            return Ok(false);
+        };
+        // A failed start may have crossed the spawn boundary before lease
+        // publication failed. Retain its identity and retry only the failure
+        // journal; an unresolved lease must not block this publication.
+        if let DeferredReleaseContinuation::RecoveredRollbackFailed { message } = &continuation {
+            return self.record_failed_recovered_rollback(agent_id, slot, message);
+        }
+        // A retained companion and an unresolved lease both prevent a new
+        // main lifetime. Waiting must not consume the transaction or be
+        // mistaken for a failed target/rollback spawn.
+        if !self.replacement_slot_is_clear(agent_id, slot)? {
+            return Ok(false);
+        }
+        match continuation {
+            DeferredReleaseContinuation::AfterExit => {
+                self.continue_release_change_after_owners_exit(agent_id, slot, now)
+            }
+            DeferredReleaseContinuation::RecoveredRollback => {
+                let Some(change) = slot.release_change.as_ref() else {
+                    return Err(SupervisorError::Invalid(
+                        "missing pending release before recovered rollback".to_string(),
+                    ));
+                };
+                let source = change.origin.clone();
+                let source = self.refresh_release_for_transition(agent_id, &source)?;
+                self.verify_release_binding_against_transaction(
+                    agent_id, slot, &source, /*target*/ false,
+                )?;
+                slot.active_release = None;
+                if let Err(error) = self.start_release_slot(agent_id, slot, source, now) {
+                    let message = crate::runtime::bounded_message(error.to_string());
+                    let Some(change) = slot.release_change.as_mut() else {
+                        return Err(SupervisorError::Invalid(
+                            "missing pending release after recovered rollback failure".to_string(),
+                        ));
+                    };
+                    change.deferred_continuation =
+                        Some(DeferredReleaseContinuation::RecoveredRollbackFailed {
+                            message: message.clone(),
+                        });
+                    if let Err(persist) =
+                        self.record_failed_recovered_rollback(agent_id, slot, &message)
+                    {
+                        let generation = slot.release_transaction.as_ref().map_or(
+                            /*default*/ 0,
+                            |transaction| transaction.expected_lifecycle_generation,
+                        );
+                        slot.event(
+                            generation,
+                            SupervisorEventKind::DriverFault(crate::runtime::bounded_message(
+                                format!("failed rollback recovery publication: {persist}"),
+                            )),
+                        );
+                    }
+                    return Err(error);
+                }
+                let Some(change) = slot.release_change.as_mut() else {
+                    return Err(SupervisorError::Invalid(
+                        "missing pending release after recovered rollback start".to_string(),
+                    ));
+                };
+                change.deferred_continuation = None;
+                Ok(true)
+            }
+            DeferredReleaseContinuation::RecoveredRollbackFailed { .. } => {
+                unreachable!("failure continuation handled before replacement admission")
+            }
+        }
+    }
+
+    fn record_failed_recovered_rollback(
+        &self,
+        agent_id: &AgentId,
+        slot: &mut AgentSlot<D::Process>,
+        message: &str,
+    ) -> Result<bool, SupervisorError> {
+        if slot
+            .release_transaction
+            .as_ref()
+            .is_some_and(|transaction| {
+                transaction.phase == ReleaseTransactionPhase::RecoveryRequired
+            })
+        {
+            return Ok(false);
+        }
+        let generation = self.record(agent_id)?.lifecycle.generation;
+        // Keep both the continuation and the original failure until this
+        // durable phase is acknowledged. Repeating this write is safe even
+        // when a prior rename succeeded but its directory sync failed.
+        self.advance_release_transaction(
+            agent_id,
+            slot,
+            ReleaseTransactionPhase::RecoveryRequired,
+        )?;
+        // Retain the failed change after publication: the ordinary restart
+        // and upgrade admission guards must remain closed until recovery.
+        let Some(change) = slot.release_change.as_ref() else {
+            return Err(SupervisorError::Invalid(
+                "missing failed recovered rollback after recovery publication".to_string(),
+            ));
+        };
+        let failed = change.target.identity().to_string();
+        let rollback = change.origin.identity().to_string();
+        slot.event(
+            generation,
+            SupervisorEventKind::AutomaticRollbackFailed { failed, rollback },
+        );
+        slot.event(
+            generation,
+            SupervisorEventKind::DriverFault(message.to_string()),
+        );
+        Ok(true)
+    }
+
+    fn continue_release_change_after_owners_exit(
+        &mut self,
+        agent_id: &AgentId,
+        slot: &mut AgentSlot<D::Process>,
+        now: Instant,
+    ) -> Result<bool, SupervisorError> {
         let Some(mut change) = slot.release_change.take() else {
             return Ok(false);
         };
+        change.deferred_continuation = None;
         match change.phase {
             ReleaseChangePhase::WaitingForTargetExit => {
                 let target = match self.refresh_release_for_transition(agent_id, &change.target) {
@@ -578,6 +723,7 @@ impl<D: ProcessDriver> Supervisor<D> {
                     prior_previous,
                     phase: ReleaseChangePhase::WaitingForTargetExit,
                     explicit_rollback,
+                    deferred_continuation: None,
                 });
                 match record.lifecycle.lifecycle {
                     AgentLifecycle::Running => {
@@ -602,27 +748,29 @@ impl<D: ProcessDriver> Supervisor<D> {
                     prior_previous,
                     phase: ReleaseChangePhase::TargetStarting,
                     explicit_rollback,
+                    deferred_continuation: None,
                 });
                 if slot.runtime.is_none() {
-                    let _ = self.start_automatic_rollback(agent_id, slot, now)?;
+                    let _ = self.continue_release_change_after_exit(agent_id, slot, now)?;
                 }
             }
             ReleaseTransactionPhase::AutomaticRollbackStarting => {
+                let resume_rollback = slot.runtime.is_none()
+                    && matches!(
+                        record.lifecycle.lifecycle,
+                        AgentLifecycle::Stopped | AgentLifecycle::Failed
+                    );
                 slot.release_change = Some(ReleaseChange {
-                    origin: source.clone(),
+                    origin: source,
                     target,
                     prior_previous,
                     phase: ReleaseChangePhase::AutomaticRollbackStarting,
                     explicit_rollback,
+                    deferred_continuation: resume_rollback
+                        .then_some(DeferredReleaseContinuation::RecoveredRollback),
                 });
-                if slot.runtime.is_none()
-                    && matches!(
-                        record.lifecycle.lifecycle,
-                        AgentLifecycle::Stopped | AgentLifecycle::Failed
-                    )
-                {
-                    slot.active_release = None;
-                    self.start_release_slot(agent_id, slot, source, now)?;
+                if resume_rollback {
+                    let _ = self.resume_deferred_release(agent_id, slot, now)?;
                 }
             }
             ReleaseTransactionPhase::Committed

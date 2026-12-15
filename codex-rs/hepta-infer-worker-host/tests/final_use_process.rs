@@ -27,10 +27,11 @@ type Result<T> = std::result::Result<T, Box<dyn StdError + Send + Sync>>;
 
 #[tokio::test]
 async fn linux_connected_peer_is_bound_before_and_after_grant_exchange() -> Result<()> {
-    // Bazel's scratch ancestors are not necessarily trusted by the issuer.
-    // Use the system sticky directory and retain the test's private child.
-    let directory = tempfile::tempdir_in("/tmp")?;
-    std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(0o700))?;
+    let socket_tmpdir = std::env::var_os("CODEX_BAZEL_LINUX_SOCKET_TMPDIR")
+        .map_or_else(|| PathBuf::from("/tmp"), PathBuf::from);
+    let directory = tempfile::Builder::new()
+        .permissions(std::fs::Permissions::from_mode(0o700))
+        .tempdir_in(socket_tmpdir)?;
     let socket = directory.path().join("process-bound.sock");
     let signer = SigningKey::from_bytes(&[45; 32]);
     let issuer = codex_utils_cargo_bin::cargo_bin("test_final_use_issuer")?;
@@ -88,7 +89,7 @@ async fn linux_connected_peer_is_bound_before_and_after_grant_exchange() -> Resu
                 revision: 1,
                 revoked_grant_ids: BTreeSet::new(),
             },
-            /*nonce*/ 11,
+            /*grant_sequence*/ 11,
             /*denial_reason*/ None,
         )
         .await

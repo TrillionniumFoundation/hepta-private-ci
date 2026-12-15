@@ -45,6 +45,7 @@ members = [
     "core-plugins",
     "diagnostics",
     "hooks",
+    "hepta-agent-loop",
     "hepta-agent-protocol",
     "hepta-agentd",
     "hepta-automation",
@@ -60,12 +61,14 @@ members = [
     "hepta-cognitive-types",
     "hepta-compact-engine",
     "hepta-context-compiler",
+    "hepta-cell-roles",
     "hepta-control-plane",
     "hepta-infer-core",
     "hepta-inferd",
     "hepta-intelligence",
     "hepta-kg",
     "hepta-memory-federation",
+    "hepta-memory-federation-wire",
     "hepta-memory-retrieval",
     "hepta-bellman-operator",
     "hepta-infer-worker-host",
@@ -81,6 +84,7 @@ members = [
     "hepta-objective",
     "hepta-fleet",
     "hepta-matrix-store",
+    "hepta-native-journal",
     "hepta-matrix-sdk",
     "hepta-supervisor",
     "hepta-memory",
@@ -98,6 +102,7 @@ members = [
     "http-client",
     "secrets",
     "exec",
+    "execution-core",
     "file-system",
     "exec-server-protocol",
     "exec-server",
@@ -161,6 +166,7 @@ members = [
     "utils/image",
     "utils/json-to-toml",
     "utils/home-dir",
+    "utils/windows-private-state",
     "utils/pty",
     "utils/readiness",
     "utils/redacted-string",
@@ -176,6 +182,7 @@ members = [
     "utils/path-utils",
     "utils/plugins",
     "utils/fuzzy-match",
+    "utils/stable-hash",
     "utils/stream-parser",
     "utils/template",
     "utils/time",
@@ -414,7 +421,7 @@ eventsource-stream = "0.2.3"
 flate2 = "1.1.8"
 futures = { version = "0.3", default-features = false }
 gethostname = "1.1.0"
-gix = { version = "0.83.0", default-features = false, features = ["sha1"] }
+gix = { version = "0.91.0", default-features = false, features = ["sha1"] }
 glob = "0.3"
 globset = "0.4"
 hmac = "0.12.1"
@@ -499,7 +506,7 @@ serde_json = "1"
 serde_path_to_error = "0.1.20"
 serde_with = { version = "3.21", default-features = false, features = ["std", "macros"] }
 serde-saphyr = "2.0.0"
-serial_test = "3.2.0"
+serial_test = "3.5.0"
 sha1 = "0.10.6"
 scopeguard = "1.2.0"
 sha2 = "0.10"
@@ -671,6 +678,15 @@ inherits = "test"
 opt-level = 0
 
 [patch.crates-io]
+# Preserve typed Windows OS errors for strict TLS classification.
+native-tls = { path = "third_party/native-tls-0.2.14-source-chain" }
+# Preserve legacy token IDs and dump formats with maintained implementations.
+bm25 = { path = "third_party/bm25-2.3.2-stable-hash" }
+paste = { path = "third_party/paste-compat" }
+starlark_map = { path = "third_party/starlark_map-0.14.2-stable-hash" }
+starlark_syntax = { path = "third_party/starlark_syntax-0.14.2-maintained" }
+syntect = { path = "third_party/syntect-5.3.0-maintained-codec" }
+wasm_evt_listener = { path = "third_party/wasm_evt_listener-0.1.0-maintained" }
 # Avoid loading bcrypt.dll inside the restricted Windows filesystem helper.
 getrandom = { path = "third_party/getrandom-0.2.17" }
 serde-saphyr = { path = "third_party/serde-saphyr-2.0.0" }

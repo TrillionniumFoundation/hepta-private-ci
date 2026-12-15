@@ -382,7 +382,7 @@ impl CircuitDefinitionV2 {
             source.route_policy_digest.clone(),
             source.parameter_bundle_digest.clone(),
             source.resource_profile_digest.clone(),
-            1,
+            /*max_rounds*/ 1,
             u32::try_from(source.nodes.len())
                 .unwrap_or(u32::MAX)
                 .saturating_mul(32)
@@ -1803,27 +1803,27 @@ mod tests {
     }
 
     fn v1() -> NeuralCircuitCandidateV1 {
-        NeuralCircuitCandidateV1::new(
-            "compat",
-            1,
-            None,
-            "observe",
-            vec![
+        NeuralCircuitCandidateV1::new(crate::NeuralCircuitCandidateInputV1 {
+            circuit_id: "compat".to_string(),
+            version: 1,
+            predecessor_digest: None,
+            entry_node: "observe".to_string(),
+            nodes: vec![
                 CircuitNodeV1::new("observe", CircuitNodeRoleV1::Observe),
                 CircuitNodeV1::new("decide", CircuitNodeRoleV1::Decide),
                 CircuitNodeV1::new("success", CircuitNodeRoleV1::ExitSuccess),
                 CircuitNodeV1::new("failure", CircuitNodeRoleV1::ExitFailure),
             ],
-            vec![
+            edges: vec![
                 CircuitEdgeV1::new("observe", "decide"),
                 CircuitEdgeV1::new("decide", "success"),
                 CircuitEdgeV1::new("decide", "failure"),
             ],
-            vec![],
-            digest("route"),
-            digest("parameters"),
-            digest("resources"),
-        )
+            capability_set: vec![],
+            route_policy_digest: digest("route"),
+            parameter_bundle_digest: digest("parameters"),
+            resource_profile_digest: digest("resources"),
+        })
         .expect("V1")
     }
 
@@ -1857,13 +1857,14 @@ mod tests {
         let edges = vec![
             CircuitEdgeV2::new("forward", "observe", "out", "decide", "in"),
             CircuitEdgeV2::new("exit", "decide", "out", "success", "in"),
-            CircuitEdgeV2::new("feedback", "decide", "out", "decide", "in").feedback(1),
+            CircuitEdgeV2::new("feedback", "decide", "out", "decide", "in")
+                .feedback(/*round_delay*/ 1),
         ];
         let definition = CircuitDefinitionV2::new(
             "feedback",
-            1,
-            None,
-            None,
+            /*version*/ 1,
+            /*predecessor_digest*/ None,
+            /*compatibility_source_digest*/ None,
             "observe",
             nodes,
             edges,
@@ -1871,8 +1872,8 @@ mod tests {
             digest("route"),
             digest("parameters"),
             digest("resources"),
-            8,
-            64,
+            /*max_rounds*/ 8,
+            /*max_activations*/ 64,
         )
         .expect("definition");
         let plan = definition.compile_plan().expect("plan");

@@ -1,0 +1,227 @@
+{
+  "status": "MEASURED",
+  "scope": "Eager synthetic forward/backward cost; no task training or speed acceptance gate.",
+  "device": "cuda",
+  "device_name": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "records": [
+    {
+      "spec": {
+        "spacing": 0.05,
+        "ages": 8,
+        "steps": 80,
+        "batch": 256
+      },
+      "implementation": "original",
+      "parameters": 166,
+      "forward_backward_wall_seconds": [
+        0.5917033570000001,
+        0.5521469340000067
+      ],
+      "median_forward_backward_seconds": 0.5719251455000034,
+      "peak_cuda_allocated_bytes": 265719296,
+      "ambient_cuda_allocated_bytes": 67237376,
+      "peak_minus_ambient_cuda_bytes": 198481920,
+      "all_parameter_gradients_finite": true,
+      "saved_tensor_accounting_untimed": {
+        "calls": 3136,
+        "payload_elements": 73827739,
+        "payload_bytes": 255499052,
+        "unique_saved_storage_bytes": 196753164
+      },
+      "loss": 2.3034191131591797
+    },
+    {
+      "spec": {
+        "spacing": 0.05,
+        "ages": 8,
+        "steps": 80,
+        "batch": 256
+      },
+      "implementation": "fast_age_queue",
+      "parameters": 166,
+      "forward_backward_wall_seconds": [
+        0.4051434020000215,
+        0.42394194399997787
+      ],
+      "median_forward_backward_seconds": 0.4145426729999997,
+      "peak_cuda_allocated_bytes": 251767296,
+      "ambient_cuda_allocated_bytes": 67237376,
+      "peak_minus_ambient_cuda_bytes": 184529920,
+      "all_parameter_gradients_finite": true,
+      "saved_tensor_accounting_untimed": {
+        "calls": 3290,
+        "payload_elements": 69020035,
+        "payload_bytes": 236268236,
+        "unique_saved_storage_bytes": 182695692
+      },
+      "loss": 2.3034191131591797
+    },
+    {
+      "spec": {
+        "spacing": 0.05,
+        "ages": 8,
+        "steps": 80,
+        "batch": 4
+      },
+      "implementation": "original",
+      "parameters": 166,
+      "forward_backward_wall_seconds": [
+        0.41084256900001037,
+        0.42938099100001637
+      ],
+      "median_forward_backward_seconds": 0.42011178000001337,
+      "peak_cuda_allocated_bytes": 70788096,
+      "ambient_cuda_allocated_bytes": 67237376,
+      "peak_minus_ambient_cuda_bytes": 3550720,
+      "all_parameter_gradients_finite": true,
+      "saved_tensor_accounting_untimed": {
+        "calls": 3136,
+        "payload_elements": 1173871,
+        "payload_bytes": 4073612,
+        "unique_saved_storage_bytes": 3076044
+      },
+      "loss": 2.2940073013305664
+    },
+    {
+      "spec": {
+        "spacing": 0.05,
+        "ages": 8,
+        "steps": 80,
+        "batch": 4
+      },
+      "implementation": "fast_age_queue",
+      "parameters": 166,
+      "forward_backward_wall_seconds": [
+        0.4155215339999927,
+        0.4060427880000077
+      ],
+      "median_forward_backward_seconds": 0.4107821610000002,
+      "peak_cuda_allocated_bytes": 70750720,
+      "ambient_cuda_allocated_bytes": 67237376,
+      "peak_minus_ambient_cuda_bytes": 3513344,
+      "all_parameter_gradients_finite": true,
+      "saved_tensor_accounting_untimed": {
+        "calls": 3290,
+        "payload_elements": 1097719,
+        "payload_bytes": 3769004,
+        "unique_saved_storage_bytes": 2856396
+      },
+      "loss": 2.2940073013305664
+    },
+    {
+      "spec": {
+        "spacing": 0.025,
+        "ages": 32,
+        "steps": 320,
+        "batch": 4
+      },
+      "implementation": "original",
+      "parameters": 166,
+      "forward_backward_wall_seconds": [
+        1.7020925200000079,
+        2.1180458960000124
+      ],
+      "median_forward_backward_seconds": 1.9100692080000101,
+      "peak_cuda_allocated_bytes": 94723584,
+      "ambient_cuda_allocated_bytes": 67237376,
+      "peak_minus_ambient_cuda_bytes": 27486208,
+      "all_parameter_gradients_finite": true,
+      "saved_tensor_accounting_untimed": {
+        "calls": 12496,
+        "payload_elements": 9824815,
+        "payload_bytes": 34368908,
+        "unique_saved_storage_bytes": 25861036
+      },
+      "loss": 2.2968692779541016
+    },
+    {
+      "spec": {
+        "spacing": 0.025,
+        "ages": 32,
+        "steps": 320,
+        "batch": 4
+      },
+      "implementation": "fast_age_queue",
+      "parameters": 166,
+      "forward_backward_wall_seconds": [
+        1.6700617250000107,
+        1.639463873000011
+      ],
+      "median_forward_backward_seconds": 1.6547627990000109,
+      "peak_cuda_allocated_bytes": 91464704,
+      "ambient_cuda_allocated_bytes": 67237376,
+      "peak_minus_ambient_cuda_bytes": 24227328,
+      "all_parameter_gradients_finite": true,
+      "saved_tensor_accounting_untimed": {
+        "calls": 13082,
+        "payload_elements": 8478575,
+        "payload_bytes": 28983948,
+        "unique_saved_storage_bytes": 21860780
+      },
+      "loss": 2.2968692779541016
+    },
+    {
+      "spec": {
+        "spacing": 0.0125,
+        "ages": 128,
+        "steps": 1280,
+        "batch": 4
+      },
+      "implementation": "original",
+      "parameters": 166,
+      "forward_backward_wall_seconds": [
+        7.5867179379999925,
+        7.66176259300002
+      ],
+      "median_forward_backward_seconds": 7.624240265500006,
+      "peak_cuda_allocated_bytes": 309331968,
+      "ambient_cuda_allocated_bytes": 67237376,
+      "peak_minus_ambient_cuda_bytes": 242094592,
+      "all_parameter_gradients_finite": true,
+      "saved_tensor_accounting_untimed": {
+        "calls": 49936,
+        "payload_elements": 88419631,
+        "payload_bytes": 314326412,
+        "unique_saved_storage_bytes": 235747884
+      },
+      "loss": 2.310466766357422
+    },
+    {
+      "spec": {
+        "spacing": 0.0125,
+        "ages": 128,
+        "steps": 1280,
+        "batch": 4
+      },
+      "implementation": "fast_age_queue",
+      "parameters": 166,
+      "forward_backward_wall_seconds": [
+        7.410434691999967,
+        7.160578645000044
+      ],
+      "median_forward_backward_seconds": 7.285506668500005,
+      "peak_cuda_allocated_bytes": 247793152,
+      "ambient_cuda_allocated_bytes": 67237376,
+      "peak_minus_ambient_cuda_bytes": 180555776,
+      "all_parameter_gradients_finite": true,
+      "saved_tensor_accounting_untimed": {
+        "calls": 52250,
+        "payload_elements": 66727759,
+        "payload_bytes": 227558924,
+        "unique_saved_storage_bytes": 171231148
+      },
+      "loss": 2.310466766357422
+    }
+  ],
+  "source_sha256": {
+    "profile_gpu.py": "b2a00f13bdb4b589e744c7d45fef9893f3bf02ba2fbbe37bc92539daa96a1cbd",
+    "neuron_fast.py": "38cc53f80a0ec3b8b8fbc4272aa076c9363351eca2247ead3ea5d367d41113fc",
+    "PROTOCOL.json": "001b76b1f9d20725bc3dfc8a79e25be25969c474fe86bc3b12d1326705779a4b"
+  },
+  "limits": [
+    "Payload bytes count repeated saved references; unique storage and CUDA peak are separate metrics.",
+    "Synthetic profiling is not a model-quality comparison or a measured end-to-end training speedup.",
+    "Original and fast are measured sequentially in the same runtime with the same data and parameters."
+  ]
+}

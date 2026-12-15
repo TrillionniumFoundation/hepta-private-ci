@@ -339,7 +339,7 @@ mod tests {
         PreparedThreadGuard::new(
             "thread:one".to_string(),
             "session:one".to_string(),
-            7,
+            /*connection_id*/ 7,
             metrics,
         )
         .unwrap()

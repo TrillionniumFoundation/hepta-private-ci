@@ -893,6 +893,10 @@ fn mutation_error(error: ProductionCognitiveMutationError) -> FunctionCallError 
             "hepta_cognitive_write_authority_rejected",
             "production cognitive mutation authority was rejected",
         ),
+        ProductionCognitiveMutationError::TransactionSettlementUnknown { .. } => typed_error(
+            "hepta_cognitive_transaction_settlement_unknown",
+            "cognitive mutation settlement is unknown; do not retry until original owner recovery confirms settlement",
+        ),
     }
 }
 
@@ -999,3 +1003,7 @@ fn bounded_bytes(value: &[u8], max_bytes: usize) -> String {
 #[cfg(test)]
 #[path = "tools_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "tools_settlement_tests.rs"]
+mod settlement_tests;

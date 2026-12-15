@@ -11,6 +11,8 @@ use std::os::unix::fs::MetadataExt;
 use std::os::unix::fs::PermissionsExt;
 #[cfg(unix)]
 use std::os::unix::fs::symlink;
+#[cfg(windows)]
+use std::os::windows::fs::OpenOptionsExt;
 
 use super::*;
 use crate::CognitiveAccess;
@@ -30,6 +32,10 @@ use crate::cognitive_test_support::source;
 #[cfg(unix)]
 #[path = "cognitive_store_recovery_read_only_tests.rs"]
 mod cold_read_only;
+
+#[cfg(unix)]
+#[path = "cognitive_store_bootstrap_crash_tests.rs"]
+mod bootstrap_crash;
 
 struct RecoveryVerifier;
 
@@ -51,8 +57,8 @@ fn recovery_authority(owner: &AgentId) -> crate::ProductionAuthorityLease {
     crate::ProductionAuthorityLease::from_verified_parts(
         owner.clone(),
         Sha256Digest::for_bytes(b"recovery-grant"),
-        7,
-        11,
+        /*authority_epoch*/ 7,
+        /*owner_epoch*/ 11,
         u64::MAX,
         crate::ProductionAuthorityToken::from_verified_bytes(b"recovery-fence".to_vec())
             .expect("valid recovery token"),
@@ -140,7 +146,7 @@ enum EntryPayload {
 #[tokio::test]
 async fn exact_current_cut_recovers_writable_generation_and_persists_activation() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(91);
+    let owner = agent_id(/*suffix*/ 91);
     let (store, access, _) = seeded(&temp, &owner).await;
     let anchor = store
         .recovery_anchor()
@@ -203,7 +209,7 @@ async fn exact_current_cut_recovers_writable_generation_and_persists_activation(
 #[tokio::test]
 async fn post_rename_publication_failure_is_indeterminate_and_retains_candidate() {
     let temp = TempDir::new().expect("temp");
-    let owner = agent_id(78);
+    let owner = agent_id(/*suffix*/ 78);
     let (store, _, _) = seeded(&temp, &owner).await;
     let anchor = store.recovery_anchor().await.expect("current cut");
     let authority = recovery_authority(&owner);
@@ -244,7 +250,7 @@ async fn post_rename_publication_failure_is_indeterminate_and_retains_candidate(
 #[tokio::test]
 async fn writable_recovery_requires_exclusive_store_fence() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(90);
+    let owner = agent_id(/*suffix*/ 90);
     let (store, _, _) = seeded(&temp, &owner).await;
     let anchor = store.recovery_anchor().await.expect("current witness");
     let authority = recovery_authority(&owner);
@@ -265,7 +271,7 @@ async fn writable_recovery_requires_exclusive_store_fence() {
 #[tokio::test]
 async fn predecessor_witness_is_rejected_and_current_witness_recovers() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(92);
+    let owner = agent_id(/*suffix*/ 92);
     let (store, access, memory) = seeded(&temp, &owner).await;
     let predecessor = store.recovery_anchor().await.expect("predecessor witness");
     store
@@ -321,7 +327,7 @@ async fn predecessor_witness_is_rejected_and_current_witness_recovers() {
 #[tokio::test]
 async fn revoked_owner_profile_and_witness_checks_precede_recovery_admission() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(93);
+    let owner = agent_id(/*suffix*/ 93);
     let (store, _, _) = seeded(&temp, &owner).await;
     let anchor = store.recovery_anchor().await.expect("current witness");
     let authority = recovery_authority(&owner);
@@ -337,7 +343,7 @@ async fn revoked_owner_profile_and_witness_checks_precede_recovery_admission() {
         Err(CognitiveRecoveryError::AccessDenied(_))
     ));
 
-    let wrong_layout = layout(&temp, &agent_id(94));
+    let wrong_layout = layout(&temp, &agent_id(/*suffix*/ 94));
     assert!(matches!(
         CognitiveStore::open_with_recovery(
             &wrong_layout,
@@ -389,11 +395,27 @@ async fn recovery_without_retained_descriptors_never_activates_a_writer() {
     let owner = agent_id(95);
     let (store, _, _) = seeded(&temp, &owner).await;
     let anchor = store.recovery_anchor().await.expect("current witness");
+    #[cfg(windows)]
+    let database = store.path().to_path_buf();
     store.pool.close().await;
     drop(store);
 
     let layout = layout(&temp, &owner);
     let before = capture_recovery_tree(layout.cognitive_root());
+    // Windows supports retained source handles. Deny a second handle so this
+    // fixture still exercises recovery with no obtainable source descriptor.
+    #[cfg(windows)]
+    let unavailable_source = {
+        const ERROR_SHARING_VIOLATION: i32 = 32;
+        let file = std::fs::OpenOptions::new()
+            .read(true)
+            .share_mode(0)
+            .open(&database)
+            .expect("hold source without file sharing");
+        let error = std::fs::File::open(&database).expect_err("source cannot be reopened");
+        assert_eq!(error.raw_os_error(), Some(ERROR_SHARING_VIOLATION));
+        file
+    };
     assert!(matches!(
         CognitiveStore::open_with_recovery(
             &layout,
@@ -405,6 +427,8 @@ async fn recovery_without_retained_descriptors_never_activates_a_writer() {
         Err(CognitiveRecoveryError::Indeterminate(message))
             if message == SqliteRecoveryError::Indeterminate.to_string()
     ));
+    #[cfg(windows)]
+    drop(unavailable_source);
     assert_eq!(capture_recovery_tree(layout.cognitive_root()), before);
 }
 
@@ -428,7 +452,7 @@ async fn hostile_file_identities_fail_closed_without_additional_mutation() {
     ];
     for attack in attacks {
         let temp = TempDir::new().expect("temp dir");
-        let owner = agent_id(95);
+        let owner = agent_id(/*suffix*/ 95);
         let (store, _, _) = seeded(&temp, &owner).await;
         let anchor = store.recovery_anchor().await.expect("current witness");
         let database = store.path().to_path_buf();
@@ -457,7 +481,7 @@ async fn hostile_file_identities_fail_closed_without_additional_mutation() {
 #[tokio::test]
 async fn byte_identical_rename_replacement_can_recover_only_with_current_witness() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(195);
+    let owner = agent_id(/*suffix*/ 195);
     let (store, _, _) = seeded(&temp, &owner).await;
     let anchor = store.recovery_anchor().await.expect("current witness");
     let database = store.path().to_path_buf();
@@ -488,7 +512,7 @@ async fn byte_identical_rename_replacement_can_recover_only_with_current_witness
 #[tokio::test]
 async fn recovery_bounds_large_rows_before_loading_payloads_and_rejects_unknown_tables() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(96);
+    let owner = agent_id(/*suffix*/ 96);
     let (store, _, _) = seeded(&temp, &owner).await;
     let oversized_text = "x".repeat((MAX_ROW_BYTES + 1) as usize);
     sqlx::query("UPDATE _sqlx_migrations SET description = ? WHERE version = 1")
@@ -506,7 +530,7 @@ async fn recovery_bounds_large_rows_before_loading_payloads_and_rejects_unknown_
     );
 
     let clean_temp = TempDir::new().expect("clean temp dir");
-    let (clean, _, _) = seeded(&clean_temp, &agent_id(97)).await;
+    let (clean, _, _) = seeded(&clean_temp, &agent_id(/*suffix*/ 97)).await;
     sqlx::query("CREATE TABLE unregistered_owner_state (value TEXT)")
         .execute(&clean.pool)
         .await
@@ -520,7 +544,7 @@ async fn recovery_bounds_large_rows_before_loading_payloads_and_rejects_unknown_
 #[tokio::test]
 async fn corrupt_physical_fts_cannot_obtain_a_witness_or_trigger_recovery_io() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(98);
+    let owner = agent_id(/*suffix*/ 98);
     let (store, _, _) = seeded(&temp, &owner).await;
     let anchor = store
         .recovery_anchor()
@@ -634,3 +658,7 @@ impl MetadataImage {
         }
     }
 }
+
+#[cfg(all(test, unix))]
+#[path = "cognitive_store_graceful_close_tests.rs"]
+mod graceful_close_tests;

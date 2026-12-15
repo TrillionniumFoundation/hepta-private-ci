@@ -25,8 +25,23 @@ use sqlx::sqlite::SqliteSynchronous;
 use std::path::Path;
 use std::path::PathBuf;
 use std::str::FromStr;
+use std::sync::Arc;
 use std::time::Duration;
 use std::time::Instant;
+
+fn durable_evidence_path_options(path: &Path) -> SqliteConnectOptions {
+    SqliteConnectOptions::new()
+        .filename(path)
+        .journal_mode(SqliteJournalMode::Wal)
+        .synchronous(SqliteSynchronous::Full)
+        .foreign_keys(true)
+        // REPLACE performs an implicit DELETE. Its delete triggers run only
+        // with recursive triggers enabled; do not depend on build defaults.
+        // Set this on connection creation so every pool reconnect is fenced.
+        .pragma("recursive_triggers", "ON")
+        .busy_timeout(Duration::from_secs(5))
+        .log_statements(LevelFilter::Off)
+}
 
 fn durable_evidence_url_options(database_url: &str) -> Result<SqliteConnectOptions, Error> {
     Ok(SqliteConnectOptions::from_str(database_url)?
@@ -134,6 +149,17 @@ impl SqliteConfig {
 
     pub fn new_for_testing(sqlite_home: AbsolutePathBuf) -> Self {
         Self::from_sqlite_home(sqlite_home)
+    }
+
+    /// Open a private in-memory SQLite pool for isolated schema test fixtures.
+    ///
+    /// The single connection preserves SQLite's per-connection in-memory state.
+    /// This never supplies durable storage or production authority.
+    pub async fn open_in_memory_pool_for_testing() -> Result<SqlitePool, Error> {
+        SqlitePoolOptions::new()
+            .max_connections(1)
+            .connect("sqlite::memory:")
+            .await
     }
 
     pub fn home(&self) -> &Path {
@@ -284,6 +310,34 @@ impl SqliteConfig {
         Ok(pool)
     }
 
+    /// Open a single in-memory database for fixture-level migration checks.
+    ///
+    /// Keep foreign keys enabled and the original single-connection pool.
+    /// This non-durable fixture pool must not hold production evidence.
+    pub async fn open_in_memory_test_pool() -> Result<SqlitePool, Error> {
+        SqlitePoolOptions::new()
+            .max_connections(1)
+            .connect_with(
+                SqliteConnectOptions::new()
+                    .in_memory(true)
+                    .foreign_keys(true)
+                    .log_statements(LevelFilter::Off),
+            )
+            .await
+    }
+
+    /// Open the compact owner's four-connection durable database from its URL.
+    ///
+    /// Preserve the compact URL parser and WAL/FULL/foreign-key profile. The
+    /// caller still owns migrations, authorization fences, and transactions.
+    pub async fn open_compaction_pool(database_url: &str) -> Result<SqlitePool, Error> {
+        let options = durable_evidence_url_options(database_url)?.create_if_missing(true);
+        SqlitePoolOptions::new()
+            .max_connections(4)
+            .connect_with(options)
+            .await
+    }
+
     /// Open a writable Codex SQLite database, creating it if necessary.
     pub async fn open_read_write_pool(&self, path: &Path) -> Result<SqlitePool, Error> {
         let options = SqliteConnectOptions::new()
@@ -306,20 +360,127 @@ impl SqliteConfig {
     /// not route authoritative corruption through the rebuildable state-DB
     /// recovery path.
     pub async fn open_durable_evidence_pool(&self, path: &Path) -> Result<SqlitePool, Error> {
-        let options = SqliteConnectOptions::new()
-            .filename(path)
-            .create_if_missing(true)
-            .journal_mode(SqliteJournalMode::Wal)
-            .synchronous(SqliteSynchronous::Full)
-            .foreign_keys(true)
-            // REPLACE performs an implicit DELETE. Its delete triggers run only
-            // with recursive triggers enabled; do not depend on build defaults.
-            // Set this on connection creation so every pool reconnect is fenced.
-            .pragma("recursive_triggers", "ON")
-            .busy_timeout(Duration::from_secs(5))
-            .log_statements(LevelFilter::Off);
+        let options = durable_evidence_path_options(path).create_if_missing(true);
         SqlitePoolOptions::new()
             .max_connections(5)
+            .connect_with(options)
+            .await
+    }
+
+    /// Open a FULL-durability pool whose every connection checks the same
+    /// owner-supplied guard at SQLite's commit boundary, including implicit
+    /// transactions and connections created after the pool was opened.
+    ///
+    /// Returning false rolls the transaction back. The callback must be bounded,
+    /// nonblocking, and must not access SQLite. This does not supply authority,
+    /// persist a recovery fence, or cover separately opened pools.
+    pub async fn open_durable_evidence_pool_guarded<F>(
+        &self,
+        path: &Path,
+        commit_allowed: F,
+    ) -> Result<SqlitePool, Error>
+    where
+        F: Fn() -> bool + Send + Sync + 'static,
+    {
+        self.open_coordinated_durable_evidence_pool(path, commit_allowed, || std::future::ready(()))
+            .await
+    }
+
+    /// Asynchronously coordinate both new and reused connections before owner
+    /// code receives them. The hook is still the final synchronous commit
+    /// boundary. Checkout may conservatively invalidate a recovery witness even
+    /// for a later read; it must never re-enter this pool or block an executor.
+    pub async fn open_coordinated_durable_evidence_pool<F, C, Fut>(
+        &self,
+        path: &Path,
+        commit_allowed: F,
+        before_checkout: C,
+    ) -> Result<SqlitePool, Error>
+    where
+        F: Fn() -> bool + Send + Sync + 'static,
+        C: Fn() -> Fut + Send + Sync + 'static,
+        Fut: std::future::Future<Output = ()> + Send + 'static,
+    {
+        let commit_allowed = Arc::new(commit_allowed);
+        let before_checkout = Arc::new(before_checkout);
+        let before_reuse = Arc::clone(&before_checkout);
+        let options = durable_evidence_path_options(path).create_if_missing(true);
+        SqlitePoolOptions::new()
+            .max_connections(5)
+            .after_connect(move |connection, _metadata| {
+                let commit_allowed = Arc::clone(&commit_allowed);
+                let before_checkout = Arc::clone(&before_checkout);
+                Box::pin(async move {
+                    connection
+                        .lock_handle()
+                        .await?
+                        .set_commit_hook(move || commit_allowed());
+                    before_checkout().await;
+                    Ok(())
+                })
+            })
+            .before_acquire(move |connection, _metadata| {
+                let before_checkout = Arc::clone(&before_reuse);
+                Box::pin(async move {
+                    // A refused commit hook can make SQLite roll back before SQLx
+                    // processes its queued rollback, leaving a stale depth. The
+                    // pool has drained that queue before reuse; discard the handle
+                    // before any owner checkout work instead of retrying a write.
+                    if connection.is_in_transaction() {
+                        return Ok(false);
+                    }
+                    before_checkout().await;
+                    Ok(true)
+                })
+            })
+            .connect_with(options)
+            .await
+    }
+
+    /// Open an existing evidence database for normal production runtime writes.
+    ///
+    /// This constructor never creates a database and never runs migrations. The
+    /// caller must first verify the complete migration ledger and schema through
+    /// a read-only connection. The installed authorizer is defense in depth on
+    /// top of the evidence schema's immutable-row triggers: application DML is
+    /// allowed, while control-plane mutations fail during statement preparation.
+    pub async fn open_existing_durable_evidence_runtime_pool(
+        &self,
+        path: &Path,
+    ) -> Result<SqlitePool, Error> {
+        if path.parent() != Some(self.home()) || path.file_name().is_none() {
+            return Err(Error::Protocol(
+                "evidence runtime database must be a direct child of the configured SQLite home"
+                    .to_string(),
+            ));
+        }
+        let options = durable_evidence_path_options(path)
+            .create_if_missing(false)
+            .pragma("trusted_schema", "OFF");
+        SqlitePoolOptions::new()
+            .max_connections(5)
+            .after_connect(|connection, _metadata| {
+                Box::pin(async move {
+                    let mut handle = connection.lock_handle().await?;
+                    // SAFETY: `lock_handle` excludes SQLx's worker for this
+                    // connection. The callback and user-data pointer are static,
+                    // retain no connection-owned references, allocate no SQLite
+                    // resources, and remain valid for the connection lifetime.
+                    let result = unsafe {
+                        libsqlite3_sys::sqlite3_set_authorizer(
+                            handle.as_raw_handle().as_ptr(),
+                            Some(crate::sqlite_evidence_runtime::evidence_runtime_authorizer),
+                            std::ptr::null_mut(),
+                        )
+                    };
+                    if result != libsqlite3_sys::SQLITE_OK {
+                        return Err(Error::Protocol(format!(
+                            "failed to install evidence SQLite authorizer: {result}"
+                        )));
+                    }
+                    Ok(())
+                })
+            })
             .connect_with(options)
             .await
     }
@@ -402,6 +563,33 @@ impl SqliteConfig {
     }
 
     /// Open an existing Codex SQLite database without creating or modifying it.
+    ///
+    /// A live original-owner observer uses READONLY file-open flags and a
+    /// permanently rejecting commit hook on every replacement connection.
+    /// BEGIN IMMEDIATE on READONLY does not exclude writers. Use the separate
+    /// lock-only barrier for checkpoint publication; roll back ordinary reads.
+    pub async fn open_durable_observation_pool(&self, path: &Path) -> Result<SqlitePool, Error> {
+        let options = SqliteConnectOptions::new()
+            .filename(path)
+            .create_if_missing(false)
+            .read_only(true)
+            .synchronous(SqliteSynchronous::Full)
+            .foreign_keys(true)
+            .busy_timeout(Duration::from_secs(5))
+            .log_statements(LevelFilter::Off);
+        SqlitePoolOptions::new()
+            .max_connections(5)
+            .after_connect(|connection, _metadata| {
+                Box::pin(async move {
+                    connection.lock_handle().await?.set_commit_hook(|| false);
+                    Ok(())
+                })
+            })
+            .connect_with(options)
+            .await
+    }
+
+    /// Open an existing Codex SQLite database without creating or modifying it.
     pub async fn open_read_only_pool(&self, path: &Path) -> Result<SqlitePool, Error> {
         let options = SqliteConnectOptions::new()
             .filename(path)
@@ -475,4 +663,71 @@ mod tests {
         }
         Ok(())
     }
+
+    #[tokio::test]
+    async fn runtime_evidence_pool_inherits_durable_connection_invariants() -> anyhow::Result<()> {
+        use sqlx::ConnectOptions;
+        use sqlx::Connection;
+
+        let home = unique_temp_dir();
+        std::fs::create_dir(&home)?;
+        let _cleanup = scopeguard::guard(home.clone(), |home| {
+            let _ = std::fs::remove_dir_all(home);
+        });
+        let config = SqliteConfig::new_for_testing(home.as_path().abs());
+        let path = home.join("evidence-runtime.sqlite3");
+        config
+            .open_durable_evidence_pool(&path)
+            .await?
+            .close()
+            .await;
+        let pool = config
+            .open_existing_durable_evidence_runtime_pool(&path)
+            .await?;
+
+        // Inspect the actual options retained by the runtime pool without
+        // changing the authorizer on any pooled connection. These settings
+        // must be applied to every newly created SQLite connection.
+        let options = pool.connect_options();
+        let mut configured = options.connect().await?;
+        let recursive_triggers: i64 = sqlx::query_scalar("PRAGMA recursive_triggers")
+            .fetch_one(&mut configured)
+            .await?;
+        let busy_timeout: i64 = sqlx::query_scalar("PRAGMA busy_timeout")
+            .fetch_one(&mut configured)
+            .await?;
+        assert_eq!(recursive_triggers, 1, "runtime pool recursive triggers");
+        assert_eq!(busy_timeout, 5_000, "runtime pool busy timeout");
+        configured.close().await?;
+
+        let mut first = pool.acquire().await?;
+        let mut second = pool.acquire().await?;
+        for connection in [&mut *first, &mut *second] {
+            for (query, expected) in [
+                ("PRAGMA foreign_keys", 1_i64),
+                ("PRAGMA synchronous", 2),
+                ("PRAGMA trusted_schema", 0),
+            ] {
+                let actual: i64 = sqlx::query_scalar(query)
+                    .fetch_one(&mut *connection)
+                    .await?;
+                assert_eq!(actual, expected, "runtime pool {query}");
+            }
+            let journal_mode: String = sqlx::query_scalar("PRAGMA journal_mode")
+                .fetch_one(&mut *connection)
+                .await?;
+            assert_eq!(journal_mode, "wal");
+        }
+        drop((first, second));
+        pool.close().await;
+        Ok(())
+    }
 }
+
+#[cfg(test)]
+#[path = "sqlite_pool_tests.rs"]
+mod pool_tests;
+
+#[cfg(test)]
+#[path = "sqlite_guarded_union_tests.rs"]
+mod guarded_union_tests;

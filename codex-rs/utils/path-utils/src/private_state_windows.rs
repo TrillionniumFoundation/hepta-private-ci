@@ -620,11 +620,26 @@ mod tests {
     #[test]
     fn malformed_ace_sid_bounds_fail_closed() {
         let offset = std::mem::offset_of!(ACCESS_ALLOWED_ACE, SidStart);
-        assert!(!sid_length_fits_ace(offset - 1, 0));
-        assert!(!sid_length_fits_ace(offset + 7, 0));
-        assert!(sid_length_fits_ace(offset + 8, 0));
-        assert!(!sid_length_fits_ace(offset + 8, 1));
-        assert!(sid_length_fits_ace(offset + 12, 1));
+        assert!(!sid_length_fits_ace(
+            offset - 1,
+            /*sub_authority_count*/ 0
+        ));
+        assert!(!sid_length_fits_ace(
+            offset + 7,
+            /*sub_authority_count*/ 0
+        ));
+        assert!(sid_length_fits_ace(
+            offset + 8,
+            /*sub_authority_count*/ 0
+        ));
+        assert!(!sid_length_fits_ace(
+            offset + 8,
+            /*sub_authority_count*/ 1
+        ));
+        assert!(sid_length_fits_ace(
+            offset + 12,
+            /*sub_authority_count*/ 1
+        ));
         assert!(!sid_length_fits_ace(offset + 12, u8::MAX));
     }
 
@@ -638,7 +653,9 @@ mod tests {
         assert!(ace_span_fits_acl(
             acl_start, allocated, first_ace, ace_header
         ));
-        assert!(ace_span_fits_acl(acl_start, allocated, first_ace, 32));
+        assert!(ace_span_fits_acl(
+            acl_start, allocated, first_ace, /*span*/ 32
+        ));
         assert!(!ace_span_fits_acl(
             acl_start, allocated, acl_start, ace_header
         ));
@@ -654,7 +671,12 @@ mod tests {
             first_ace,
             ace_header - 1
         ));
-        assert!(!ace_span_fits_acl(acl_start, allocated, first_ace + 1, 32));
+        assert!(!ace_span_fits_acl(
+            acl_start,
+            allocated,
+            first_ace + 1,
+            /*span*/ 32
+        ));
         assert!(!ace_span_fits_acl(
             acl_start,
             acl_header - 1,
@@ -663,11 +685,16 @@ mod tests {
         ));
         assert!(!ace_span_fits_acl(
             usize::MAX - 1,
-            32,
+            /*acl_bytes_in_use*/ 32,
             usize::MAX - 1,
             ace_header
         ));
-        assert!(!ace_span_fits_acl(acl_start, allocated, usize::MAX - 1, 32));
+        assert!(!ace_span_fits_acl(
+            acl_start,
+            allocated,
+            usize::MAX - 1,
+            /*span*/ 32
+        ));
     }
 
     #[test]

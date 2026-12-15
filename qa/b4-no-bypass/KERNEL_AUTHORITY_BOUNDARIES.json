@@ -265,7 +265,6 @@
       "allowedCallers": [
         "codex-rs/hepta-memory/src/production_writer.rs",
         "codex-rs/hepta-ndu/src/owner.rs",
-        "codex-rs/hepta-operations/src/durable_store.rs",
         "codex-rs/hepta-prompt-registry/src/admission.rs",
         "codex-rs/hepta-prompt-registry/src/durable.rs",
         "codex-rs/hepta-runtime/src/organs.rs"
@@ -311,6 +310,7 @@
       ],
       "allowedCallers": [
         "codex-rs/hepta-agentd/src/automation_effect_host.rs",
+        "codex-rs/hepta-agentd/src/root_authority_session.rs",
         "codex-rs/hepta-contracts/src/final_use_control.rs",
         "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs"
       ]
@@ -388,7 +388,8 @@
         "FinalUseRevocationFeedVerifier\\s*::\\s*apply\\s*\\("
       ],
       "allowedCallers": [
-        "codex-rs/hepta-bao-adapter/src/final_use_host.rs"
+        "codex-rs/hepta-bao-adapter/src/final_use_host.rs",
+        "codex-rs/hepta-ndu/src/owner_current.rs"
       ]
     },
     {
@@ -521,6 +522,7 @@
         "AuthorityLeaseVerifier\\s*::\\s*verify_use\\s*\\("
       ],
       "allowedCallers": [
+        "codex-rs/hepta-contracts/src/authority_host_issuer.rs",
         "codex-rs/hepta-fleet/src/authority_port.rs"
       ]
     },
@@ -551,7 +553,9 @@
         "\\.\\s*with_dispatch_boundary\\s*\\(",
         "AuthorityLeaseVerifier\\s*::\\s*with_dispatch_boundary\\s*\\("
       ],
-      "allowedCallers": []
+      "allowedCallers": [
+        "codex-rs/hepta-contracts/src/authority_host_issuer.rs"
+      ]
     },
     {
       "id": "authority_lease_dispatch_witness",
@@ -574,7 +578,8 @@
       ],
       "allowedCallers": [
         "codex-rs/hepta-automation/src/authorized_effect.rs",
-        "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs"
+        "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs",
+        "codex-rs/hepta-operations/src/durable_store.rs"
       ]
     },
     {

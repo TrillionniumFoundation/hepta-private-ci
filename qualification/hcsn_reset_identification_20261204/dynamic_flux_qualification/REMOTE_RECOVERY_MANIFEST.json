@@ -1,0 +1,613 @@
+{
+  "schema_version": 1,
+  "kind": "dynamic_flux_qualification_original_execution_and_artifact_manifest",
+  "generated_utc": "2026-12-05T04:51:15.445Z",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_git_commit": "455c8ae5244e643ff27816ff9225d86169d57de5",
+  "source_sha256": "35d722c1729cd5e4e44229004b1e2f023651331dce846684e8ad2d8e72343e3f",
+  "protocol_sha256": "1cc9e6e6d19f31a902c24565f90763f96b1e0dcc4dbf89f65df50fdb8dc6b5a1",
+  "frozen_source_seal_sha256": "a4b2b3f61389d34e687a31196f32af9c5ff5ba2a762ecc4cef134018b2e1981c",
+  "host": "rog",
+  "device": "cpu",
+  "scientific_execution_count": 1,
+  "training_steps": 0,
+  "new_gpu_allocations": 0,
+  "job_id": "1a24485d14d-e37d-d8ad",
+  "request_digest": "7b230819a1164a7c09c1424712f25a4f7818cbd252c33db8d76a3002d3b96ddf",
+  "process_start_created_utc": "2026-12-05T04:45:50.285Z",
+  "authoritative_terminal_utc": "2026-12-05T04:45:55.092Z",
+  "terminal_state": "succeeded",
+  "exit_code": 0,
+  "timed_out": false,
+  "output_complete": true,
+  "output_durable": true,
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/hcsn-dynamic-flux-gradient-20261204-v1/dynamic_flux_qualification/study.py"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/hcsn-dynamic-flux-gradient-20261204-v1/dynamic_flux_qualification",
+    "env": {
+      "CUDA_VISIBLE_DEVICES": "",
+      "HIP_VISIBLE_DEVICES": "",
+      "ROCR_VISIBLE_DEVICES": "",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "cpu_quota_percent": 100,
+    "timeout_seconds": 180,
+    "idempotency_key": "hcsn-dynamic-flux-gradient-science-20261204-v1"
+  },
+  "scientific_result": {
+    "device": "cpu",
+    "dtype": "float64",
+    "training_steps": 0,
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "source_seal": {
+      "sealed_utc": "2026-12-05 04:43:14 UTC",
+      "scientific_execution_performed": false,
+      "training_steps": 0,
+      "required_device": "cpu",
+      "budget_seconds": 180,
+      "pre_execution_review": "Independent equation/source review by hx_theory; no scientific execution or new outputs read.",
+      "sha256": {
+        "study.py": "35d722c1729cd5e4e44229004b1e2f023651331dce846684e8ad2d8e72343e3f",
+        "PROTOCOL.md": "1cc9e6e6d19f31a902c24565f90763f96b1e0dcc4dbf89f65df50fdb8dc6b5a1",
+        "../hx_reset_bridge/study.py": "3e362cceeda9164d729ad2f782f448cc783a1c5e258b0035973ef02b8d1cf7de",
+        "../hx_reset_bridge/native_source/contract-edit/contract_edit.py": "d78b0eb9a20e67d45e4e85728e8e003f3e7bc7b165d0527e68990243101cfc6b",
+        "../hx_reset_bridge/native_source/theory/he_xiong_reference.py": "0a82fa1bd8bd8802a5c351a9b8a2e3223b3a7ca9d50acd8f12cbd1ce9141b78d"
+      }
+    },
+    "source_seal_sha256": "a4b2b3f61389d34e687a31196f32af9c5ff5ba2a762ecc4cef134018b2e1981c",
+    "theta": [
+      -1,
+      1.5,
+      3,
+      -2,
+      12,
+      -6,
+      9,
+      15,
+      3,
+      -12,
+      -9,
+      6,
+      12,
+      6,
+      -3,
+      9,
+      -2,
+      4
+    ],
+    "main_loss": 0.01093153841903104,
+    "mass_error": 1.1102230246251565e-15,
+    "minimum_state": 2.847924238609846e-51,
+    "minimum_rate": 0,
+    "rate_derivative_max_abs": 1.47202644518174e-9,
+    "stationary_max_abs": 2.0816681711721685e-17,
+    "gradient_full": [
+      0.001606376182294796,
+      -0.0000830199700848961,
+      0.0001931465201855362,
+      -0.00002557521642039392,
+      0.000019494065440083728,
+      0.00034716092182132533,
+      0.0005698096840005852,
+      0.000025785505729880646,
+      0.00031830403150020375,
+      0.000650856849685322,
+      -9.825645437109579e-7,
+      -0.000018033807906601226,
+      -0.000029230570526106108,
+      -0.0000013038160909159702,
+      -0.00001669407248619942,
+      -0.0000328670672472043,
+      0.0006182196353658157,
+      -0.00009788411740177083
+    ],
+    "fd_gradient_primary": [
+      0.0016063761822636413,
+      -0.00008301996995245531,
+      0.00019314652032267898,
+      -0.000025575216415149593,
+      0.000019494065311639885,
+      0.00034716092204081783,
+      0.0005698096839593797,
+      0.00002578550575317584,
+      0.0003183040315091895,
+      0.0006508568496481348,
+      -9.825644551458845e-7,
+      -0.000018033807849815453,
+      -0.00002923057041206989,
+      -0.0000013038161435913187,
+      -0.000016694072400499915,
+      -0.00003286706762653524,
+      0.0006182196351720015,
+      -0.00009788411763425597
+    ],
+    "primary_gradient_max_abs": 3.793309389472574e-13,
+    "primary_gradient_max_tolerance_fraction": 0.0000036726017397276155,
+    "fd_max_abs_by_step": [
+      1.7398573901039605e-12,
+      3.793309389472574e-13,
+      4.170181060160553e-12
+    ],
+    "stop_feedback_gradient_max_abs_error": 0.00007335836111864295,
+    "stop_initial_gradient_max_abs_error": 0.0006182196351720015,
+    "refinement": [
+      {
+        "left_dt": 0.01,
+        "right_dt": 0.005,
+        "common_output_max_abs": 0.0003082506779008565,
+        "count_max_abs": 0.0016591320267322907,
+        "loss_abs": 0.000028788429583637837
+      },
+      {
+        "left_dt": 0.005,
+        "right_dt": 0.0025,
+        "common_output_max_abs": 0.00015497984389029051,
+        "count_max_abs": 0.0008322561670186523,
+        "loss_abs": 0.000014517299457913677
+      },
+      {
+        "left_dt": 0.01,
+        "right_dt": 0.0025,
+        "common_output_max_abs": 0.0004632277035935273,
+        "count_max_abs": 0.002491388193750943,
+        "loss_abs": 0.00004330572904155151
+      }
+    ],
+    "grid_diagnostics": [
+      {
+        "loss": 0.01093153841903104,
+        "mass_error": 1.1102230246251565e-15,
+        "minimum_state": 2.847924238609846e-51,
+        "minimum_rate": 0
+      },
+      {
+        "loss": 0.010960326848614678,
+        "mass_error": 2.6645352591003757e-15,
+        "minimum_state": 2.811805633108798e-51,
+        "minimum_rate": 0
+      },
+      {
+        "loss": 0.010974844148072592,
+        "mass_error": 7.882583474838611e-15,
+        "minimum_state": 2.794140235522847e-51,
+        "minimum_rate": 0
+      }
+    ],
+    "raw_equity_minimum": 0.0005926961995863868,
+    "reward_clip_count": 0,
+    "contract_error": 5.551115123125783e-16,
+    "warnings": [],
+    "arrays_bytes": 172135,
+    "arrays_sha256": "083f23ce64a41c715db983ef1a07f0fe2c1fafb1e812eaa487498ca99f50e512",
+    "gates": {
+      "mass": true,
+      "positivity": true,
+      "nonnegative_rates": true,
+      "bounded_finite_outputs": true,
+      "stationary_initialization": true,
+      "rate_derivatives": true,
+      "full_recurrent_gradient": true
+    },
+    "all_primary_gates_pass": true,
+    "main_seconds_before_results_json": 3.7181305889971554
+  },
+  "timing_scope": "main_seconds_before_results_json starts after imports and ends after arrays.npz write/hash but before results JSON serialization; it is not training time. Process-level lifecycle is recorded separately.",
+  "git_file_entries": [
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/results.json",
+      "blob_sha": "582bcc307a9ab20d539feb3b1b9e91f990092e6c",
+      "bytes": 4695,
+      "sha256": "bf3871a93b8ce7b8a282ae2c0716ce0d2a2703bd4c25a732a0e979c4aa1e1a38"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/arrays.npz",
+      "blob_sha": "195d0760d46ae7fd69aa2e42dd97542430618e35",
+      "bytes": 172135,
+      "sha256": "083f23ce64a41c715db983ef1a07f0fe2c1fafb1e812eaa487498ca99f50e512"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/INPUT_BINDING.json",
+      "blob_sha": "3eec8a39bb9915e9cbb171ac4b70ce45f7b0840d",
+      "bytes": 4433,
+      "sha256": "fbc96619a8aa88f861b67497dda9728a59a18d39cea9f111fd8953c02981875d"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/EXECUTION_REQUEST.json",
+      "blob_sha": "2c11f07c4808b55a45b7a72c3d57b98c070f7185",
+      "bytes": 666,
+      "sha256": "5b90daf7153bc5cd2f62339fcf63021269a8d9bdf3b8f502c6defa351760e460"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/MCP_STAGE_START_RAW.json",
+      "blob_sha": "9a0ca06a3a22b0349686d429ce4b82ee6a9a1f10",
+      "bytes": 417,
+      "sha256": "3d5c7a779aeabe40f9c9ea355c55cb24826c701b5a4a0248cda54e7d628dff09"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/MCP_STAGE_READ_RAW.json",
+      "blob_sha": "79556602bee930b866b02e15c9aadba5272e373b",
+      "bytes": 2287,
+      "sha256": "55d7ac080514bdb4dc6117cdc0679421e3cd6b09a5e8ad72704f7097de2a50c4"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/MCP_EXECUTION_START_RAW.json",
+      "blob_sha": "cf8a3a8e68755bd57f73ce4cbf6ea9cd2077d349",
+      "bytes": 1370,
+      "sha256": "970e8dc498839ccc35bd2b9748e8f894a0d05b02978615580bfc9ea2899d4d26"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/MCP_EXECUTION_STATUS_RAW.json",
+      "blob_sha": "8c7884856be4d08760e08b3556ed2b5eec30c37a",
+      "bytes": 729,
+      "sha256": "5637e80476d3384fb0fd6dd9b7371d5db553d7a5e6e0f002fa26792d20f50f01"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/MCP_EXECUTION_READ_RAW.json",
+      "blob_sha": "550d66f1ae8fc0997f310c937a08f8fc909ee071",
+      "bytes": 1260,
+      "sha256": "ad566ce43ae71c5749d4944a62869cbc3e1bfcc69766d16664e0f4106759ab70"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/MCP_BUNDLE_WRITE_RAW.json",
+      "blob_sha": "2b44f331dc3031d15aa61916fc5eb03f95bacc1f",
+      "bytes": 190,
+      "sha256": "7dcae0ab1056c854f8521a59b9c4d9d0f656fc54e4634960fa45456222b0a4b5"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/source_bundle.json",
+      "blob_sha": "63a03b6bd8cc90577aabdcf914ad1f5e5b4960a3",
+      "bytes": 74470,
+      "sha256": "0bdea1dd7c4eb18401ed16d2e72add0d1a656bedb2f3dbed9b6dba34d92a47a6"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/runtime_request.json",
+      "blob_sha": "9fc7bcdb518d46f52b8ef9bf8b1660a6d73b0ac5",
+      "bytes": 1143,
+      "sha256": "7018f57001b43e0d0964b2e3b2416668fbcfc6ee01fdae3ba12b4ffa4f4fef04"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/runtime_started.json",
+      "blob_sha": "54f00635b1f10300272203622b1f86b6e61ec1ca",
+      "bytes": 330,
+      "sha256": "46f41c253bbeb3ff126c65bfa35747c22e4db85b5185acb5bed7c8acef53af92"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/runtime_launch.json",
+      "blob_sha": "12a286d1359f6ea75bba37789eb7bd5805bfdaa0",
+      "bytes": 96,
+      "sha256": "d88801f24cf40d08965d75e4b0d59dd304f1d18237d9df93396992449e4e292c"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/runtime_exit.json",
+      "blob_sha": "25b28093ae050fa2aaa14cfbbf70c810b1707f53",
+      "bytes": 498,
+      "sha256": "f9f0760d101df503a1fb93115ea537431a3b4648d0d3994c725fabe88c10e04b"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/runtime_exit.witness.json",
+      "blob_sha": "56224cfa764a7d8467ae2fb96767e71ebd7cb757",
+      "bytes": 207,
+      "sha256": "3191f1b01a3a74cee5b5a2e5230de0fc4bc34f02d0099b136bd03a08fd7b63cd"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/runtime_stdout.log",
+      "blob_sha": "d019881333e037ed087c5f33b02035d908d76547",
+      "bytes": 306,
+      "sha256": "df59ea12a6bbe9dd44a2ad0bd287c3de82f5dbf02688194f096cfb2672dfd299"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/runtime_stderr.log",
+      "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/RAW_ARTIFACT_MANIFEST.json",
+      "blob_sha": "bb9f0352385c089580cbd054074633bcb2a15511",
+      "bytes": 9457,
+      "sha256": "734825cab765bb4cb2e7b969806148e112b6c9d86d2c2e3f9ea3d26684a73e3e"
+    }
+  ],
+  "verified_git_file_entries": 19,
+  "all_git_sha1_match_independent_remote_sha1": true,
+  "all_original_file_sha256_retained": true,
+  "transfer_receipts": [
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/results.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-dynamic-flux-gradient-20261204-v1/dynamic_flux_qualification/results.json",
+      "remote_version": "66306:47192717:4695:1796445955025062694:1796445955025062694",
+      "chunks": [
+        {
+          "offset": 0,
+          "bytes": 4695,
+          "sha256": "bf3871a93b8ce7b8a282ae2c0716ce0d2a2703bd4c25a732a0e979c4aa1e1a38"
+        }
+      ]
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/arrays.npz",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-dynamic-flux-gradient-20261204-v1/dynamic_flux_qualification/arrays.npz",
+      "remote_version": "66306:47192716:172135:1796445955023495595:1796445955023495595",
+      "chunks": [
+        {
+          "offset": 0,
+          "bytes": 60000,
+          "sha256": "3ae304bf2a6bf4bec5f1c86dc2a8a67255a0de96fb87f3ce404bfc806505c724"
+        },
+        {
+          "offset": 60000,
+          "bytes": 60000,
+          "sha256": "54c9bbde8dfa5b9e4ca65352ea8a59e208fed1b2659cd23d5467c7bdc2a4ebe5"
+        },
+        {
+          "offset": 120000,
+          "bytes": 52135,
+          "sha256": "17b3ad1792dc85f15ce374c84d88f04acbd5c48f1686a95038559be2a216a646"
+        }
+      ]
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/INPUT_BINDING.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-dynamic-flux-gradient-20261204-v1/INPUT_BINDING.json",
+      "remote_version": "66306:47192700:4433:1796445917210197492:1796445917210197492",
+      "chunks": [
+        {
+          "offset": 0,
+          "bytes": 4433,
+          "sha256": "fbc96619a8aa88f861b67497dda9728a59a18d39cea9f111fd8953c02981875d"
+        }
+      ]
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/EXECUTION_REQUEST.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-dynamic-flux-gradient-20261204-v1/EXECUTION_REQUEST.json",
+      "remote_version": "66306:47192710:666:1796445949149747098:1796445949151517451",
+      "chunks": [
+        {
+          "offset": 0,
+          "bytes": 666,
+          "sha256": "5b90daf7153bc5cd2f62339fcf63021269a8d9bdf3b8f502c6defa351760e460"
+        }
+      ]
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/MCP_STAGE_START_RAW.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-dynamic-flux-gradient-20261204-v1/control/MCP_STAGE_START_RAW.json",
+      "remote_version": "66306:47193835:417:1796446089706256104:1796446089706256104",
+      "chunks": [
+        {
+          "offset": 0,
+          "bytes": 417,
+          "sha256": "3d5c7a779aeabe40f9c9ea355c55cb24826c701b5a4a0248cda54e7d628dff09"
+        }
+      ]
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/MCP_STAGE_READ_RAW.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-dynamic-flux-gradient-20261204-v1/control/MCP_STAGE_READ_RAW.json",
+      "remote_version": "66306:47193836:2287:1796446089707054478:1796446089707054478",
+      "chunks": [
+        {
+          "offset": 0,
+          "bytes": 2287,
+          "sha256": "55d7ac080514bdb4dc6117cdc0679421e3cd6b09a5e8ad72704f7097de2a50c4"
+        }
+      ]
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/MCP_EXECUTION_START_RAW.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-dynamic-flux-gradient-20261204-v1/control/MCP_EXECUTION_START_RAW.json",
+      "remote_version": "66306:47193837:1370:1796446089707849276:1796446089707849276",
+      "chunks": [
+        {
+          "offset": 0,
+          "bytes": 1370,
+          "sha256": "970e8dc498839ccc35bd2b9748e8f894a0d05b02978615580bfc9ea2899d4d26"
+        }
+      ]
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/MCP_EXECUTION_STATUS_RAW.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-dynamic-flux-gradient-20261204-v1/control/MCP_EXECUTION_STATUS_RAW.json",
+      "remote_version": "66306:47193838:729:1796446089709065953:1796446089709065953",
+      "chunks": [
+        {
+          "offset": 0,
+          "bytes": 729,
+          "sha256": "5637e80476d3384fb0fd6dd9b7371d5db553d7a5e6e0f002fa26792d20f50f01"
+        }
+      ]
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/MCP_EXECUTION_READ_RAW.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-dynamic-flux-gradient-20261204-v1/control/MCP_EXECUTION_READ_RAW.json",
+      "remote_version": "66306:47193839:1260:1796446089709870720:1796446089709870720",
+      "chunks": [
+        {
+          "offset": 0,
+          "bytes": 1260,
+          "sha256": "ad566ce43ae71c5749d4944a62869cbc3e1bfcc69766d16664e0f4106759ab70"
+        }
+      ]
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/MCP_BUNDLE_WRITE_RAW.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-dynamic-flux-gradient-20261204-v1/control/MCP_BUNDLE_WRITE_RAW.json",
+      "remote_version": "66306:47193840:190:1796446089710612098:1796446089710612098",
+      "chunks": [
+        {
+          "offset": 0,
+          "bytes": 190,
+          "sha256": "7dcae0ab1056c854f8521a59b9c4d9d0f656fc54e4634960fa45456222b0a4b5"
+        }
+      ]
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/source_bundle.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn_dynamic_flux_gradient_bundle_20261204_v1.json",
+      "remote_version": "66306:45402070:74470:1796445899180462406:1796445899180702964",
+      "chunks": [
+        {
+          "offset": 0,
+          "bytes": 60000,
+          "sha256": "284271972c1cd57c6025d64a787662097b90a5cb4b071e2e3f98ed8aeea35df5"
+        },
+        {
+          "offset": 60000,
+          "bytes": 14470,
+          "sha256": "713939f557bd79c4308a0d018fd4379dd475d72c4b1273cc925ce8ddca10ff08"
+        }
+      ]
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/runtime_request.json",
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a24485d14d-e37d-d8ad/request.json",
+      "remote_version": "66306:55715917:1143:1796445951131935760:1796445951131935760",
+      "chunks": [
+        {
+          "offset": 0,
+          "bytes": 1143,
+          "sha256": "7018f57001b43e0d0964b2e3b2416668fbcfc6ee01fdae3ba12b4ffa4f4fef04"
+        }
+      ]
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/runtime_started.json",
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a24485d14d-e37d-d8ad/started.json",
+      "remote_version": "66306:55715922:330:1796445951180417556:1796445951180417556",
+      "chunks": [
+        {
+          "offset": 0,
+          "bytes": 330,
+          "sha256": "46f41c253bbeb3ff126c65bfa35747c22e4db85b5185acb5bed7c8acef53af92"
+        }
+      ]
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/runtime_launch.json",
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a24485d14d-e37d-d8ad/launch.json",
+      "remote_version": "66306:55715919:96:1796445951140816174:1796445951140816174",
+      "chunks": [
+        {
+          "offset": 0,
+          "bytes": 96,
+          "sha256": "d88801f24cf40d08965d75e4b0d59dd304f1d18237d9df93396992449e4e292c"
+        }
+      ]
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/runtime_exit.json",
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a24485d14d-e37d-d8ad/exit.json",
+      "remote_version": "66306:55715926:498:1796445955093105697:1796445955093105697",
+      "chunks": [
+        {
+          "offset": 0,
+          "bytes": 498,
+          "sha256": "f9f0760d101df503a1fb93115ea537431a3b4648d0d3994c725fabe88c10e04b"
+        }
+      ]
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/runtime_exit.witness.json",
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a24485d14d-e37d-d8ad/exit.witness.json",
+      "remote_version": "66306:55715927:207:1796445955095304934:1796445955095495327",
+      "chunks": [
+        {
+          "offset": 0,
+          "bytes": 207,
+          "sha256": "3191f1b01a3a74cee5b5a2e5230de0fc4bc34f02d0099b136bd03a08fd7b63cd"
+        }
+      ]
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/runtime_stdout.log",
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a24485d14d-e37d-d8ad/stdout.log",
+      "remote_version": "66306:55715923:306:1796445955025062694:1796445955025062694",
+      "chunks": [
+        {
+          "offset": 0,
+          "bytes": 306,
+          "sha256": "df59ea12a6bbe9dd44a2ad0bd287c3de82f5dbf02688194f096cfb2672dfd299"
+        }
+      ]
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/runtime_stderr.log",
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a24485d14d-e37d-d8ad/stderr.log",
+      "remote_version": "66306:55715924:0:1796445951180509900:1796445951180509900",
+      "chunks": []
+    },
+    {
+      "path": "qualification/hcsn_reset_identification_20261204/dynamic_flux_qualification/remote_execution/RAW_ARTIFACT_MANIFEST.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-dynamic-flux-gradient-20261204-v1/REMOTE_ARTIFACT_MANIFEST.json",
+      "remote_version": "66306:47193841:9457:1796446089713749030:1796446089713749030",
+      "chunks": [
+        {
+          "offset": 0,
+          "bytes": 9457,
+          "sha256": "734825cab765bb4cb2e7b969806148e112b6c9d86d2c2e3f9ea3d26684a73e3e"
+        }
+      ]
+    }
+  ],
+  "artifact_packaging_lifecycle": {
+    "scientific_execution": false,
+    "initial_unknown_receipt": {
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "effect_confirmed": false,
+      "host": "rog",
+      "operation": "start",
+      "outcome": "unknown",
+      "persistent_across_runtime_restart": true,
+      "reconcile_warning": "Terminal operation outcome is not confirmed. Inspect this existing session identity; do not repeat input or create a new terminal automatically.",
+      "result": "pty_outcome_unknown",
+      "session_id": "dpty-f12ebe9747f3d26abcea08761147b808431ac951264897f575b694a4f2753506"
+    },
+    "first_read_error": "remote helper on rog-ts failed with 1\nstdout:\n\nstderr:\nValueError: unknown terminal identity",
+    "reconciliation_same_session": true,
+    "reconciliation_receipt": {
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "host": "rog",
+      "persistent_across_runtime_restart": true,
+      "reused": false,
+      "session_id": "dpty-f12ebe9747f3d26abcea08761147b808431ac951264897f575b694a4f2753506",
+      "status": {
+        "boot": "dd08e59f-12c1-4844-83cb-0387fb415de1",
+        "bytes_seen": 362,
+        "bytes_stored": 362,
+        "capture_error": null,
+        "closed": false,
+        "created_unix_ms": 1796446089689,
+        "exit_code": 0,
+        "output_complete": true,
+        "owner_pid": 698086,
+        "pid": 698087,
+        "state": "exited"
+      }
+    },
+    "final_output_archive": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/terminals/dpty-f12ebe9747f3d26abcea08761147b808431ac951264897f575b694a4f2753506/output.log",
+    "final_exit_code": 0
+  },
+  "transfer_errors": [],
+  "scope_limits": [
+    "The fixed finite recurrence and its explicit reverse-mode gradient were qualified. This adjoint is BP.",
+    "No optimizer, dataset training, multimodal benchmark, global convergence certificate or Transformer/SNN advantage was measured.",
+    "Temporal refinement figures are retained diagnostics, not continuum convergence certificates.",
+    "ROG uses the existing system Python with NumPy and SciPy; no dependency was installed or shared environment changed.",
+    "The operator runtime permits job networking, but the frozen scientific code makes no network calls; this is not a network-isolation claim.",
+    "No Kaggle seed65029 resubmission or cloud-account mutation occurred."
+  ],
+  "branch_or_tree_updated": false
+}

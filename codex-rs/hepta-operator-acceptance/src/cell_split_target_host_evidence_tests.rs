@@ -88,8 +88,8 @@ fn complete_recorder() -> CellSplitTargetHostEvidenceV1 {
         "host.arm64.01",
         "nonce-production-1",
         ATTESTATION,
-        7,
-        8,
+        /*parent_generation*/ 7,
+        /*child_generation*/ 8,
         PARENT,
         CHILD,
     )
@@ -130,8 +130,8 @@ fn policy(host: &SigningKey, observer: &SigningKey) -> CellSplitTargetHostEviden
 #[test]
 fn signed_production_evidence_replays_and_measures_cpu_and_gpu() {
     let payload = complete_recorder();
-    let host = key(3);
-    let observer = key(7);
+    let host = key(/*seed*/ 3);
+    let observer = key(/*seed*/ 7);
     let envelope = payload
         .sign(
             "host-signer",
@@ -156,8 +156,8 @@ fn signed_production_evidence_replays_and_measures_cpu_and_gpu() {
 fn source_simulation_is_rejected_even_when_signed() {
     let mut payload = complete_recorder();
     payload.origin = SIMULATION_ORIGIN.to_string();
-    let host = key(11);
-    let observer = key(13);
+    let host = key(/*seed*/ 11);
+    let observer = key(/*seed*/ 13);
     let envelope = payload
         .sign(
             "host-signer",
@@ -171,8 +171,8 @@ fn source_simulation_is_rejected_even_when_signed() {
 #[test]
 fn tampered_json_fails_hash_chain_before_signature_acceptance() {
     let payload = complete_recorder();
-    let host = key(17);
-    let observer = key(19);
+    let host = key(/*seed*/ 17);
+    let observer = key(/*seed*/ 19);
     let envelope = payload
         .sign(
             "host-signer",
@@ -192,7 +192,7 @@ fn tampered_json_fails_hash_chain_before_signature_acceptance() {
 #[test]
 fn missing_observer_and_simulated_resource_are_rejected() {
     let payload = complete_recorder();
-    let host = key(23);
+    let host = key(/*seed*/ 23);
     let envelope = payload
         .sign("host-signer", &host, std::iter::empty())
         .expect("host-only envelope can be constructed");
@@ -214,8 +214,8 @@ fn route_restart_power_loss_rollback_tombstone_and_no_resurrection_are_required(
             .iter()
             .any(|event| event.event_kind == CellSplitTargetHostEventKindV1::PowerLossRecovered)
     );
-    let host = key(29);
-    let observer = key(31);
+    let host = key(/*seed*/ 29);
+    let observer = key(/*seed*/ 31);
     let envelope = payload
         .sign(
             "host-signer",
@@ -235,8 +235,8 @@ fn recorder_exposes_next_event_context_for_external_host_adapters() {
         "host.arm64.context",
         "nonce-context",
         ATTESTATION,
-        7,
-        8,
+        /*parent_generation*/ 7,
+        /*child_generation*/ 8,
         PARENT,
         CHILD,
     )

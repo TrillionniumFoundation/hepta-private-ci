@@ -10,6 +10,7 @@
 mod authenticated_context;
 #[path = "embodiment/cart.rs"]
 mod cart;
+mod cns_route_digest;
 mod control_runtime_owner;
 mod control_runtime_publication;
 mod execution_attempt;
@@ -56,6 +57,7 @@ pub use cart::CartSimulatorV1;
 pub use cart::CartStateV1;
 pub use cart::SyntheticCartObservationV1;
 pub use cart::SyntheticCartPlant;
+pub use cns_route_digest::cns_route_digest_v1;
 pub use control_runtime_owner::AuthenticatedGlobalStateSnapshotV1;
 pub use control_runtime_owner::AuthenticatedOwnerSummaryV1;
 pub use control_runtime_owner::ControlRuntimeOwnerErrorV1;
@@ -70,6 +72,7 @@ pub use control_runtime_owner::owner_summary_signing_bytes_v1;
 pub use control_runtime_publication::ControlRuntimeDecisionPublisherV1;
 pub use control_runtime_publication::ControlRuntimePublicationErrorV1;
 pub use control_runtime_publication::ControlRuntimePublicationHeadV1;
+pub use control_runtime_publication::ControlRuntimePublicationInputV1;
 pub use control_runtime_publication::ControlRuntimePublicationKindV1;
 pub use control_runtime_publication::ControlRuntimePublicationReceiptV1;
 pub use control_runtime_publication::ControlRuntimePublicationV1;

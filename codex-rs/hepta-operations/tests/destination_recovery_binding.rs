@@ -340,7 +340,7 @@ fn destination_crash_worker() {
 async fn process_loss_after_commit_reconciles_without_repeating_domain_effect() {
     let dir = tempfile::tempdir().expect("directory");
     let path = dir.path().join("owner.sqlite3");
-    run_crash_worker(&path, "after-commit", 73);
+    run_crash_worker(&path, "after-commit", /*expected*/ 73);
     let identity = operation(b"crash-test");
     // Each reopen is a new owner handle. The original process has terminated.
     for _ in 0..4 {
@@ -376,7 +376,7 @@ async fn process_loss_after_commit_reconciles_without_repeating_domain_effect() 
 async fn process_loss_before_commit_rolls_back_domain_and_receipt_together() {
     let dir = tempfile::tempdir().expect("directory");
     let path = dir.path().join("owner.sqlite3");
-    run_crash_worker(&path, "before-commit", 74);
+    run_crash_worker(&path, "before-commit", /*expected*/ 74);
     let store = DestinationDedupeStore::open_standalone(&path)
         .await
         .expect("recover owner");

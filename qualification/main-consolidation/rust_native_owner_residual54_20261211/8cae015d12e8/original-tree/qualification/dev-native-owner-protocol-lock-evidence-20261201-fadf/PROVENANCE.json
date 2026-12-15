@@ -1,0 +1,143 @@
+{
+  "schema": "hepta-dev-native-owner-protocol-lock-evidence-v1",
+  "original": {
+    "source": "eae8ee4a27bdfeafd2bec3c7417c35c46e44e033",
+    "product": "66f5a6f035308c2538fd99fe583629ce8c97aaba",
+    "run": 46717477827,
+    "job": 142893433558,
+    "artifact": 15526330963,
+    "zip": {
+      "bytes": 829133,
+      "git_blob": "8d2d22e2d3b1a3a813278321f7ed39849172eb2a",
+      "sha256": "c2b74317221c9debc7a650305a9ec3293283808cd8b0c1b394c20de35b7e2418"
+    },
+    "source_tree": "ab3cca8165c29cd89e82ccb7ed00c3935ed8814a",
+    "source_tree_entries": 12744,
+    "source_tree_truncated": false
+  },
+  "previously_completed_readback": {
+    "raw_git_blob": "cc8e5a954254c2298156f8f35e8afcee5d1c9322",
+    "archive_members": 289,
+    "manifest_files": 288,
+    "selected_raw_git_sources": 256,
+    "original_lock": {
+      "bytes": 1758055,
+      "git_blob": "14aa1e84d3f064cbfbec69b528b725740fe21b8c",
+      "sha256": "e266be1d437792d5713608df41f10d2fa8e58ba5f85681c00cf0a097222e432c"
+    },
+    "generated_lock": {
+      "bytes": 1758055,
+      "git_blob": "14aa1e84d3f064cbfbec69b528b725740fe21b8c",
+      "sha256": "e266be1d437792d5713608df41f10d2fa8e58ba5f85681c00cf0a097222e432c"
+    },
+    "generated_lock_changed": false,
+    "source_diff": "",
+    "queries": {
+      "composed-test-query": "//codex-rs/hepta-agentd:hepta-agentd-native_worker_dev_owner-test",
+      "protocol-library-query": "//codex-rs/hepta-agent-protocol:hepta-agent-protocol",
+      "worker-binary-query": "//codex-rs/hepta-infer-worker-host:hepta-infer-worker"
+    }
+  },
+  "actual_commands": [
+    {
+      "argv": ["just", "--version"],
+      "child_cpu_seconds": 0.0014300000000000007,
+      "exit_code": 0,
+      "name": "just-version",
+      "wall_seconds": 0.00163062400000058
+    },
+    {
+      "argv": ["bazel", "--version"],
+      "child_cpu_seconds": 0.296265,
+      "exit_code": 0,
+      "name": "bazel-version",
+      "wall_seconds": 0.3772647489999983
+    },
+    {
+      "argv": [
+        "just",
+        "fmt",
+        "--check",
+        "--base",
+        "5cb7302ff404aa8df0421d9109ffd6f11b8b4f64"
+      ],
+      "child_cpu_seconds": 1.3420569999999996,
+      "exit_code": 0,
+      "name": "source-fmt",
+      "wall_seconds": 1.2553309609999985
+    },
+    {
+      "argv": ["just", "bazel-lock-update"],
+      "child_cpu_seconds": 0.722236,
+      "exit_code": 0,
+      "name": "bazel-lock-update",
+      "wall_seconds": 24.238504121000005
+    },
+    {
+      "argv": ["just", "bazel-lock-check"],
+      "child_cpu_seconds": 0.7788240000000001,
+      "exit_code": 0,
+      "name": "bazel-lock-check",
+      "wall_seconds": 17.828941935000003
+    },
+    {
+      "argv": [
+        "bazel",
+        "query",
+        "//codex-rs/hepta-agent-protocol:hepta-agent-protocol",
+        "--output=label"
+      ],
+      "child_cpu_seconds": 0.027077999999999935,
+      "exit_code": 0,
+      "name": "protocol-library-query",
+      "wall_seconds": 4.4142720819999965
+    },
+    {
+      "argv": [
+        "bazel",
+        "query",
+        "//codex-rs/hepta-agentd:hepta-agentd-native_worker_dev_owner-test",
+        "--output=label"
+      ],
+      "child_cpu_seconds": 0.014473999999999876,
+      "exit_code": 0,
+      "name": "composed-test-query",
+      "wall_seconds": 0.3794971080000096
+    },
+    {
+      "argv": [
+        "bazel",
+        "query",
+        "//codex-rs/hepta-infer-worker-host:hepta-infer-worker",
+        "--output=label"
+      ],
+      "child_cpu_seconds": 0.01691100000000012,
+      "exit_code": 0,
+      "name": "worker-binary-query",
+      "wall_seconds": 0.18847445199999413
+    },
+    {
+      "argv": ["git", "diff", "--check"],
+      "child_cpu_seconds": 0.034775,
+      "exit_code": 0,
+      "name": "diff-check",
+      "wall_seconds": 0.01351299699999231
+    }
+  ],
+  "wrapper_wall_seconds": 48.926706874999994,
+  "cost_scope": "Actual waited-child command CPU and wrapper wall. Checkout/tool setup, independent remote service and detached Bazel-server accounting are not established; not full machine or learning cost.",
+  "native_tests_run": false,
+  "model_execution": false,
+  "privileged_owner_execution": false,
+  "current_custody": {
+    "old_reader_reexecuted": false,
+    "old_lock_reexecuted": false,
+    "old_archive_redownloaded": false,
+    "archive_git_object_reused": "8d2d22e2d3b1a3a813278321f7ed39849172eb2a",
+    "archive_local_materialization": "Not required or claimed for this custody stage; use the already verified immutable Git object.",
+    "text_originals": "Fetched by their fixed Git blob SHA and byte-hashed before lossless gzip packaging.",
+    "pending_read_note": "A single already issued h binary-read of the existing Mac archive first chunk naturally returned; no subsequent chunks or repeat archive verification were requested."
+  },
+  "validation_scope": "The original source formatter command was just fmt --check --base 5cb7302ff404aa8df0421d9109ffd6f11b8b4f64. Its success covers that command and changed-source scope, not an unfiltered whole-repository or native package pass.",
+  "subsequent_native_outcomes": "Not part of this dependency-lock result. D1 E0433 failure, D2 and D3 owner failures and later repair qualifications retain their separate actual source/run identities."
+}

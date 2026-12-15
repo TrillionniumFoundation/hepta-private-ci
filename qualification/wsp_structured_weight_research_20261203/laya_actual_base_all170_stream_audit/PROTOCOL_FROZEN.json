@@ -1,0 +1,44 @@
+{
+  "acceptance": "All original file bytes and tensors accounted for, immutable file version unchanged, full checkpoint SHA256 exactly equals original pinned upstream manifest, all exact histogram counts and shapes match. Nonfinite counts are findings, not silently excluded or converted to zero. Full resource snapshot gate must also pass for COMPLETE_ALL170_TENSORS.",
+  "checkpoint_bytes": 643835514,
+  "checkpoint_path": "/home/alex/.local/share/heptatrader/laya-runtime/base/e4e9ddf21a7b1903b7acffd8814ad4307bf63a67/model.safetensors",
+  "checkpoint_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+  "checkpoint_version": "66306:33440709:643835514:1791333288314559557:1791333288522579405",
+  "cost_scope": "Self CPU includes interpreter startup/imports/full scan; main wall from entry. Final bounded RESULT serialization/readback/fsync/stdout tail excluded explicitly. End-to-end external durable status retained.",
+  "fixed_resources": {
+    "RLIMIT_AS_bytes": 1073741824,
+    "alarm_seconds": 180,
+    "child_cpu_rule": "final equals initial; no subprocess calls",
+    "cpu_soft_hard_seconds": [
+      30,
+      35
+    ],
+    "cpu_success_snapshot_seconds": 25,
+    "main_entry_wall_success_snapshot_seconds": 150,
+    "minimum_free_output_bytes": 2147483648,
+    "nice": 10,
+    "physical_receipt_reserve_bytes": 1048576,
+    "process_timeout_seconds": 190,
+    "stream_chunk_bytes": 1048576,
+    "systemd_CPUQuota_percent": 25,
+    "systemd_MemoryMax_bytes": 268435456,
+    "thread_environment": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "header_sha256": "22ab94329063133fdd2944997b906bb6076d2cfd3e43eb05d7ea92187e9c3984",
+  "output_directory": "/home/alex/.local/state/hepta-compute/wsp-20a6-laya-base-stream-v1/actual_v1",
+  "preceding_observations": "Complete 17504-byte original header and interpreter/package metadata already read; no tensor payload inspected by this scan before freeze. Actual current small adapter has a separate earlier complete audit.",
+  "schema": "hepta.laya.actual-base.streaming-integer-weight-audit.protocol.v1",
+  "scope": "User-authorized read-only complete actual base checkpoint inspection. Integer bit histograms and exact finite-value moments; no model execution, model mutation, GPU or resident heavy-worker role. Separate from blocked ACT40 forward capture. No automatic retry. Partial per-tensor journal retained on failure. Full original source/protocol/receipts retained.",
+  "source": {
+    "bytes": 14855,
+    "sha256": "fe6a9548f86453cbffed9b173b8ea6e9732941df6f01f2490a5a107a5fd1ecc9"
+  },
+  "status": "FROZEN_BEFORE_WEIGHT_PAYLOAD_SCAN",
+  "tensor_count": 170,
+  "total_parameters": 321908998
+}

@@ -77,7 +77,7 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   build:
-    timeout-minutes: 30
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || 30 }}
     name: Build ${{ matrix.variant }} ${{ matrix.target }}
     needs: metadata
     # Metadata always runs; only relevant changes pay for the large matrix.
@@ -89,6 +89,9 @@ jobs:
     environment:
       name: bazel
       deployment: false
+    env:
+      # Both the build and staging rebuild use the same artifact configuration.
+      BAZEL_CONFIG: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && format('{0}-native', matrix.bazel_config) || matrix.bazel_config }}
     strategy:
       fail-fast: false
       matrix:
@@ -243,7 +246,7 @@ jobs:
             ./.github/scripts/run_bazel_with_buildbuddy.py \
               --noexperimental_remote_repo_contents_cache \
               "${bazel_args[@]}" \
-              "--config=${{ matrix.bazel_config }}"
+              "--config=${BAZEL_CONFIG}"
           }
 
           set +e
@@ -253,7 +256,8 @@ jobs:
           if [[ ${bazel_status} -eq 0 ]]; then
             exit 0
           fi
-          if [[ ${bazel_status} -ne 37 || "${RUNNER_OS}" != "macOS" || "${TARGET}" != "aarch64-apple-darwin" ]]; then
+          # Native failures stay terminal; keep the existing macOS ARM RBE retry.
+          if [[ ${bazel_status} -ne 37 || "${RUNNER_OS}" != "macOS" || "${TARGET}" != "aarch64-apple-darwin" || "${BAZEL_CONFIG}" == *-native ]]; then
             exit "${bazel_status}"
           fi
 
@@ -265,7 +269,6 @@ jobs:
 
       - name: Stage release pair
         env:
-          BAZEL_CONFIG: ${{ matrix.bazel_config }}
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
           PLATFORM: ${{ matrix.platform }}
           SANDBOX: ${{ matrix.sandbox }}
@@ -315,7 +318,7 @@ jobs:
             exit 1
           fi
 
-          cargo_args=(test -p codex-v8-poc)
+          cargo_args=(test -p codex-v8-poc --no-default-features)
           if [[ "${SANDBOX}" == "true" ]]; then
             cargo_args+=(--features sandbox)
           fi
@@ -342,7 +345,7 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   build-windows-source:
-    timeout-minutes: 30
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || 30 }}
     name: Build ptrcomp-sandbox ${{ matrix.target }} from source
     needs: metadata
     if: ${{ needs.metadata.outputs.windows_source_required == 'true' }}
@@ -359,6 +362,12 @@ jobs:
             target: aarch64-pc-windows-msvc
 
     steps:
+      - name: Enable Git long paths before checkout (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: git config --global core.longpaths true
+
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
         with:
           persist-credentials: false

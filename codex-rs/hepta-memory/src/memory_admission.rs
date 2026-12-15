@@ -345,7 +345,7 @@ mod tests {
     #[tokio::test]
     async fn admission_persists_provisional_without_kg_facts() {
         let temp = TempDir::new().expect("temp");
-        let owner = agent_id(101);
+        let owner = agent_id(/*suffix*/ 101);
         let store = crate::CognitiveStore::open(&layout(&temp, &owner))
             .await
             .expect("store");
@@ -376,7 +376,7 @@ mod tests {
     #[tokio::test]
     async fn verification_requires_explicit_content_bound_evidence_and_cas() {
         let temp = TempDir::new().expect("temp");
-        let owner = agent_id(102);
+        let owner = agent_id(/*suffix*/ 102);
         let store = crate::CognitiveStore::open(&layout(&temp, &owner))
             .await
             .expect("store");
@@ -408,11 +408,11 @@ mod tests {
             .verify_memory_candidate(
                 &CognitiveAccess::agent_private(owner.clone()),
                 &candidate.candidate_id,
-                1,
+                /*expected_revision*/ 1,
                 MemoryCandidateOrigin::ModelProposal,
                 &source,
                 content.to_string(),
-                101,
+                /*valid_from_unix_seconds*/ 101,
                 &bad,
                 &KgFactSetDraft::default(),
             )
@@ -425,11 +425,11 @@ mod tests {
             .verify_memory_candidate(
                 &CognitiveAccess::agent_private(owner.clone()),
                 &candidate.candidate_id,
-                1,
+                /*expected_revision*/ 1,
                 MemoryCandidateOrigin::ModelProposal,
                 &source,
                 content.to_string(),
-                101,
+                /*valid_from_unix_seconds*/ 101,
                 &evidence,
                 &KgFactSetDraft {
                     entities: vec![KgEntityFactDraft {
@@ -450,11 +450,11 @@ mod tests {
             .verify_memory_candidate(
                 &CognitiveAccess::agent_private(owner),
                 &candidate.candidate_id,
-                2,
+                /*expected_revision*/ 2,
                 MemoryCandidateOrigin::ModelProposal,
                 &source,
                 content.to_string(),
-                102,
+                /*valid_from_unix_seconds*/ 102,
                 &evidence,
                 &KgFactSetDraft::default(),
             )

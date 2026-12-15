@@ -1,0 +1,24 @@
+{
+  "recorded_at_utc": "2026-12-05T09:14:03.249261+00:00",
+  "reviewer": "/root/weight_editing",
+  "review_type": "independent source/protocol inspection before fitting",
+  "blocking_findings": [],
+  "reviewed_runner_sha256": "d211b62b39490462ffe2fd8e2089a37ca1078cf2ed5198bde24a4ded1b3fd4e6",
+  "final_protocol_sha256": "d722fb4664058e4e3cb5d13fb8eccc6d5fbd9ba8505b711509d742c5e91ca262",
+  "clarification_after_review": "Protocol now states training loss before/after quantization, actual FP32 validation loss; no computational source change.",
+  "checks": [
+    "sqrt(n*lambda) augmented solve implements mean-SSE penalty",
+    "intercept unpenalized",
+    "statistics from actual FP32 train features only, stored FP32",
+    "runtime normalization and readout accumulation FP32",
+    "first strict actual FP32 validation minimum",
+    "no fit-phase test array access",
+    "all twelve candidates sealed before fresh65421/23/29 generation",
+    "source/data identities and exclusive access marker",
+    "313 candidate scalar storage count"
+  ],
+  "preexecution_ast_and_import_check": "pass",
+  "data_generated_by_review": false,
+  "fit_performed_before_review": false,
+  "disk_available_bytes_before_fit": 3588841472
+}

@@ -506,8 +506,8 @@ fn hung_agent_is_stopped_and_killed_without_blocking_peer() -> Result<(), Superv
     supervisor.start(&fleet.first, command()?, now)?;
     supervisor.start(&fleet.second, command()?, now)?;
     control.set_healthy(&fleet.second);
-    control.push_logs(&fleet.first, 10);
-    control.push_logs(&fleet.second, 10);
+    control.push_logs(&fleet.first, /*count*/ 10);
+    control.push_logs(&fleet.second, /*count*/ 10);
 
     assert_eq!(supervisor.tick(now), TickReport::default());
     assert_eq!(
@@ -1128,9 +1128,9 @@ fn process_recovery_fault_does_not_hide_signed_recovery_required() -> Result<(),
         crate::H7H89ProductionTransition::Upgrade,
         release_id.to_string(),
         "recovery-signed-target",
-        0,
+        /*expected_control_revision*/ 0,
         record.lifecycle.generation,
-        1,
+        /*authority_epoch*/ 1,
         crate::signed_intent::SignedIntentStatus::Queued,
     )
     .expect("queued signed intent");
@@ -1239,14 +1239,15 @@ fn recovery_terminalizes_unsigned_target_from_exact_release_state_cas()
 
     let source_state = fleet.registry.compare_and_set_release_state(
         &fleet.first,
-        0,
+        /*expected_generation*/ 0,
         Some(source_id.clone()),
-        None,
+        /*previous*/ None,
     )?;
-    let starting =
-        fleet
-            .registry
-            .compare_and_transition(&fleet.first, 0, AgentLifecycle::Starting)?;
+    let starting = fleet.registry.compare_and_transition(
+        &fleet.first,
+        /*expected_generation*/ 0,
+        AgentLifecycle::Starting,
+    )?;
     let running = fleet.registry.compare_and_transition(
         &fleet.first,
         starting.generation,
@@ -1274,7 +1275,7 @@ fn recovery_terminalizes_unsigned_target_from_exact_release_state_cas()
         crate::release_transaction::ReleaseTransactionKind::Upgrade,
         source_id.to_string(),
         target_id.to_string(),
-        None,
+        /*rollback_predecessor*/ None,
         Some(
             fleet
                 .registry
@@ -1336,14 +1337,15 @@ fn recovery_required_unsigned_source_is_terminalized_as_aborted() -> Result<(), 
     fleet.registry.allow_release(&fleet.first, &target_id)?;
     let source_state = fleet.registry.compare_and_set_release_state(
         &fleet.first,
-        0,
+        /*expected_generation*/ 0,
         Some(source_id.clone()),
-        None,
+        /*previous*/ None,
     )?;
-    let starting =
-        fleet
-            .registry
-            .compare_and_transition(&fleet.first, 0, AgentLifecycle::Starting)?;
+    let starting = fleet.registry.compare_and_transition(
+        &fleet.first,
+        /*expected_generation*/ 0,
+        AgentLifecycle::Starting,
+    )?;
     let running = fleet.registry.compare_and_transition(
         &fleet.first,
         starting.generation,
@@ -1370,7 +1372,7 @@ fn recovery_required_unsigned_source_is_terminalized_as_aborted() -> Result<(), 
         crate::release_transaction::ReleaseTransactionKind::Upgrade,
         source_id.to_string(),
         target_id.to_string(),
-        None,
+        /*rollback_predecessor*/ None,
         Some(
             fleet
                 .registry
@@ -1613,7 +1615,7 @@ fn paired_companions_stop_before_agent_restart_and_fail_independently()
     )?;
     for agent_id in [&fleet.first, &fleet.second] {
         fleet.registry.allow_release(agent_id, &release_id)?;
-        write_matrix_binding(&fleet.registry, agent_id, 1)?;
+        write_matrix_binding(&fleet.registry, agent_id, /*revision*/ 1)?;
     }
     let paired =
         AgentRelease::try_from(fleet.registry.resolve_release(&fleet.first, &release_id)?)?;
@@ -1669,6 +1671,11 @@ fn paired_companions_stop_before_agent_restart_and_fail_independently()
     assert_eq!(control.counts(&fleet.first), (1, 1, 0));
     control.set_exit(&fleet.first);
     assert_eq!(supervisor.tick(now), TickReport::default());
+    // A healthy predecessor cannot clear the pending replacement's backoff.
+    assert_eq!(control.spawn_count(&fleet.first), 1);
+    assert_eq!(control.matrix_spawn_count(&fleet.first), 1);
+    let now = now + config().restart_backoff_base;
+    assert_eq!(supervisor.tick(now), TickReport::default());
     control.set_healthy(&fleet.first);
     assert_eq!(supervisor.tick(now), TickReport::default());
     assert_eq!(control.matrix_spawn_count(&fleet.first), 2);
@@ -1713,7 +1720,7 @@ fn ready_paired_supervisor(
     )?;
     for agent_id in [&fleet.first, &fleet.second] {
         fleet.registry.allow_release(agent_id, &release_id)?;
-        write_matrix_binding(&fleet.registry, agent_id, 1)?;
+        write_matrix_binding(&fleet.registry, agent_id, /*revision*/ 1)?;
     }
     let first_release =
         AgentRelease::try_from(fleet.registry.resolve_release(&fleet.first, &release_id)?)?;
@@ -1835,12 +1842,19 @@ fn stale_deferred_drain_is_generation_fenced_from_replacement_starting()
 -> Result<(), SupervisorError> {
     let (fleet, control, mut supervisor, now) =
         ready_paired_supervisor("paired-stale-drain-fence")?;
+    let peer_before = supervisor.snapshot(&fleet.second).expect("peer snapshot");
     let original = supervisor
         .snapshot(&fleet.first)
         .expect("original snapshot");
     let original_spawn_generation = original.spawn_generation.expect("spawn generation");
 
     supervisor.restart(&fleet.first, now)?;
+    let stale_action = supervisor
+        .slots
+        .get(&fleet.first)
+        .expect("agent slot")
+        .deferred_agent_action
+        .expect("original generation drain");
     control.set_exit(&fleet.first);
     assert_eq!(supervisor.tick(now), TickReport::default());
     assert_eq!(control.spawn_count(&fleet.first), 1);
@@ -1852,6 +1866,21 @@ fn stale_deferred_drain_is_generation_fenced_from_replacement_starting()
     );
     let now = now + config().restart_backoff_base;
     assert_eq!(supervisor.tick(now), TickReport::default());
+    let retained = supervisor.snapshot(&fleet.first).expect("retained Matrix");
+    assert!(!retained.active);
+    assert!(retained.matrix.active);
+    assert!(retained.restart_pending);
+    assert_eq!(control.spawn_count(&fleet.first), 1);
+
+    // A replacement cannot overlap the old companion's owned lifetime. Main
+    // polling precedes Matrix cleanup, so admission waits for the next tick.
+    control.set_matrix_exit(&fleet.first);
+    assert_eq!(supervisor.tick(now), TickReport::default());
+    let cleaned = supervisor.snapshot(&fleet.first).expect("cleaned pair");
+    assert!(!cleaned.active);
+    assert!(!cleaned.matrix.active);
+    assert_eq!(control.spawn_count(&fleet.first), 1);
+    assert_eq!(supervisor.tick(now), TickReport::default());
     let replacement = supervisor
         .snapshot(&fleet.first)
         .expect("replacement snapshot");
@@ -1861,15 +1890,40 @@ fn stale_deferred_drain_is_generation_fenced_from_replacement_starting()
     assert!(!replacement.restart_pending);
     assert_eq!(control.spawn_count(&fleet.first), 2);
 
-    control.set_matrix_exit(&fleet.first);
-    assert_eq!(supervisor.tick(now), TickReport::default());
-    let still_starting = supervisor
-        .snapshot(&fleet.first)
-        .expect("starting replacement snapshot");
-    assert!(still_starting.active);
-    assert!(!still_starting.healthy);
-    assert!(!still_starting.matrix.active);
-    assert_eq!(control.counts(&fleet.first), (0, 0, 0));
+    // Model a late delivery of the captured old-generation request after exact
+    // owner cleanup. Check both Starting and Running; the latter permits an
+    // ordinary drain. Neither case recreates an overlapping process lifetime.
+    for healthy in [false, true] {
+        if healthy {
+            control.set_healthy(&fleet.first);
+        }
+        supervisor
+            .slots
+            .get_mut(&fleet.first)
+            .expect("replacement slot")
+            .deferred_agent_action = Some(stale_action);
+        assert_eq!(supervisor.tick(now), TickReport::default());
+        let current = supervisor.snapshot(&fleet.first).expect("replacement");
+        assert!(current.active);
+        assert_eq!(current.healthy, healthy);
+        assert_eq!(current.process_system_id, replacement.process_system_id);
+        assert_eq!(current.spawn_generation, replacement.spawn_generation);
+        assert_eq!(control.counts(&fleet.first), (0, 0, 0));
+        assert_eq!(control.spawn_count(&fleet.first), 2);
+    }
+    let peer_after = supervisor.snapshot(&fleet.second).expect("peer snapshot");
+    assert_eq!(peer_after.process_system_id, peer_before.process_system_id);
+    assert_eq!(peer_after.spawn_generation, peer_before.spawn_generation);
+    assert_eq!(
+        peer_after.matrix.process_system_id,
+        peer_before.matrix.process_system_id
+    );
+    assert_eq!(
+        peer_after.matrix.attached_agent_generation,
+        peer_before.matrix.attached_agent_generation
+    );
+    assert_eq!(control.counts(&fleet.second), (0, 0, 0));
+    assert_eq!(control.matrix_counts(&fleet.second), (0, 0, 0));
     Ok(())
 }
 
@@ -1888,7 +1942,7 @@ fn live_but_unhealthy_matrix_is_bounded_and_restarted_without_peer_churn()
     )?;
     for agent_id in [&fleet.first, &fleet.second] {
         fleet.registry.allow_release(agent_id, &release_id)?;
-        write_matrix_binding(&fleet.registry, agent_id, 1)?;
+        write_matrix_binding(&fleet.registry, agent_id, /*revision*/ 1)?;
     }
     let first_release =
         AgentRelease::try_from(fleet.registry.resolve_release(&fleet.first, &release_id)?)?;
@@ -1966,14 +2020,15 @@ fn recovery_does_not_infer_signed_commit_from_matching_target_only() -> Result<(
     // control-revision, lifecycle-generation, or daemon authority epoch.
     fleet.registry.compare_and_set_release_state(
         &fleet.first,
-        0,
+        /*expected_generation*/ 0,
         Some(target.clone()),
         Some(source),
     )?;
-    let starting =
-        fleet
-            .registry
-            .compare_and_transition(&fleet.first, 0, AgentLifecycle::Starting)?;
+    let starting = fleet.registry.compare_and_transition(
+        &fleet.first,
+        /*expected_generation*/ 0,
+        AgentLifecycle::Starting,
+    )?;
     let running = fleet.registry.compare_and_transition(
         &fleet.first,
         starting.generation,
@@ -1993,9 +2048,9 @@ fn recovery_does_not_infer_signed_commit_from_matching_target_only() -> Result<(
         crate::H7H89ProductionTransition::Upgrade,
         "unrelated-source",
         target.to_string(),
-        7,
-        1,
-        999,
+        /*expected_control_revision*/ 7,
+        /*expected_lifecycle_generation*/ 1,
+        /*authority_epoch*/ 999,
         crate::signed_intent::SignedIntentStatus::Queued,
     )
     .expect("synthetic unresolved intent");
@@ -2035,14 +2090,15 @@ fn recovery_reconciles_terminal_release_transaction_into_signed_intent()
     }
     fleet.registry.compare_and_set_release_state(
         &fleet.first,
-        0,
+        /*expected_generation*/ 0,
         Some(target.clone()),
         Some(source.clone()),
     )?;
-    let starting =
-        fleet
-            .registry
-            .compare_and_transition(&fleet.first, 0, AgentLifecycle::Starting)?;
+    let starting = fleet.registry.compare_and_transition(
+        &fleet.first,
+        /*expected_generation*/ 0,
+        AgentLifecycle::Starting,
+    )?;
     fleet.registry.compare_and_transition(
         &fleet.first,
         starting.generation,
@@ -2061,9 +2117,9 @@ fn recovery_reconciles_terminal_release_transaction_into_signed_intent()
         crate::H7H89ProductionTransition::Upgrade,
         source.to_string(),
         target.to_string(),
-        4,
+        /*expected_control_revision*/ 4,
         record.lifecycle.generation,
-        999,
+        /*authority_epoch*/ 999,
         crate::signed_intent::SignedIntentStatus::Queued,
     )
     .expect("queued signed intent");
@@ -2075,7 +2131,7 @@ fn recovery_reconciles_terminal_release_transaction_into_signed_intent()
         crate::release_transaction::ReleaseTransactionKind::Upgrade,
         source.to_string(),
         target.to_string(),
-        None,
+        /*rollback_predecessor*/ None,
         Some(
             fleet
                 .registry
@@ -2090,7 +2146,7 @@ fn recovery_reconciles_terminal_release_transaction_into_signed_intent()
         record.lifecycle.generation,
     )
     .expect("release transaction")
-    .with_authority(grant, 999)
+    .with_authority(grant, /*authority_epoch*/ 999)
     .expect("bind grant")
     .with_phase(crate::release_transaction::ReleaseTransactionPhase::Committed)
     .expect("terminal release transaction");
@@ -2136,14 +2192,15 @@ fn recovery_reconciles_terminal_signed_rollback_to_target() -> Result<(), Superv
     }
     fleet.registry.compare_and_set_release_state(
         &fleet.first,
-        0,
+        /*expected_generation*/ 0,
         Some(target.clone()),
         Some(source.clone()),
     )?;
-    let starting =
-        fleet
-            .registry
-            .compare_and_transition(&fleet.first, 0, AgentLifecycle::Starting)?;
+    let starting = fleet.registry.compare_and_transition(
+        &fleet.first,
+        /*expected_generation*/ 0,
+        AgentLifecycle::Starting,
+    )?;
     fleet.registry.compare_and_transition(
         &fleet.first,
         starting.generation,
@@ -2162,9 +2219,9 @@ fn recovery_reconciles_terminal_signed_rollback_to_target() -> Result<(), Superv
         crate::H7H89ProductionTransition::Rollback,
         source.to_string(),
         target.to_string(),
-        4,
+        /*expected_control_revision*/ 4,
         record.lifecycle.generation,
-        999,
+        /*authority_epoch*/ 999,
         crate::signed_intent::SignedIntentStatus::Queued,
     )
     .expect("queued signed rollback");
@@ -2176,7 +2233,7 @@ fn recovery_reconciles_terminal_signed_rollback_to_target() -> Result<(), Superv
         crate::release_transaction::ReleaseTransactionKind::ExplicitRollback,
         source.to_string(),
         target.to_string(),
-        None,
+        /*rollback_predecessor*/ None,
         Some(
             fleet
                 .registry
@@ -2187,11 +2244,11 @@ fn recovery_reconciles_terminal_signed_rollback_to_target() -> Result<(), Superv
                 .registry
                 .resolve_release_binding(&fleet.first, &target)?,
         ),
-        0,
+        /*expected_release_state_generation*/ 0,
         record.lifecycle.generation,
     )
     .expect("rollback transaction")
-    .with_authority(grant, 999)
+    .with_authority(grant, /*authority_epoch*/ 999)
     .expect("bind rollback grant")
     .with_phase(crate::release_transaction::ReleaseTransactionPhase::RolledBack)
     .expect("terminal rollback transaction");
@@ -2236,13 +2293,17 @@ fn recovery_reconciles_signed_upgrade_automatic_rollback_to_source() -> Result<(
             .install_release(release_id.clone(), &source_program, Vec::new())?;
         fleet.registry.allow_release(&fleet.first, release_id)?;
     }
-    fleet
-        .registry
-        .compare_and_set_release_state(&fleet.first, 0, Some(source.clone()), None)?;
-    let starting =
-        fleet
-            .registry
-            .compare_and_transition(&fleet.first, 0, AgentLifecycle::Starting)?;
+    fleet.registry.compare_and_set_release_state(
+        &fleet.first,
+        /*expected_generation*/ 0,
+        Some(source.clone()),
+        /*previous*/ None,
+    )?;
+    let starting = fleet.registry.compare_and_transition(
+        &fleet.first,
+        /*expected_generation*/ 0,
+        AgentLifecycle::Starting,
+    )?;
     fleet.registry.compare_and_transition(
         &fleet.first,
         starting.generation,
@@ -2261,9 +2322,9 @@ fn recovery_reconciles_signed_upgrade_automatic_rollback_to_source() -> Result<(
         crate::H7H89ProductionTransition::Upgrade,
         source.to_string(),
         target.to_string(),
-        8,
+        /*expected_control_revision*/ 8,
         record.lifecycle.generation,
-        1001,
+        /*authority_epoch*/ 1001,
         crate::signed_intent::SignedIntentStatus::Queued,
     )
     .expect("queued signed upgrade");
@@ -2275,7 +2336,7 @@ fn recovery_reconciles_signed_upgrade_automatic_rollback_to_source() -> Result<(
         crate::release_transaction::ReleaseTransactionKind::Upgrade,
         source.to_string(),
         target.to_string(),
-        None,
+        /*rollback_predecessor*/ None,
         Some(
             fleet
                 .registry
@@ -2290,7 +2351,7 @@ fn recovery_reconciles_signed_upgrade_automatic_rollback_to_source() -> Result<(
         record.lifecycle.generation,
     )
     .expect("upgrade transaction")
-    .with_authority(grant, 1001)
+    .with_authority(grant, /*authority_epoch*/ 1001)
     .expect("bind upgrade grant")
     .with_phase(crate::release_transaction::ReleaseTransactionPhase::RolledBack)
     .expect("automatic rollback transaction");
@@ -2362,3 +2423,9 @@ fn finish_release_drain(
     control.set_exit(agent_id);
     assert_eq!(supervisor.tick(now), TickReport::default());
 }
+
+#[path = "signed_upgrade_admission_tests.rs"]
+mod signed_upgrade_admission_tests;
+
+#[path = "matrix_restart_recovery_tests.rs"]
+mod matrix_restart_recovery_tests;

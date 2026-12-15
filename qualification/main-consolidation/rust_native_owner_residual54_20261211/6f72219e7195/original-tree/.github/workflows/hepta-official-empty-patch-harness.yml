@@ -1,0 +1,59 @@
+name: Frozen empty-patch evaluator harness
+
+on:
+  pull_request:
+    types: [opened]
+    paths:
+      - "qualification/official-empty-patch-harness-20261201-fadf/**"
+      - ".github/workflows/hepta-official-empty-patch-harness.yml"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  qualify:
+    if: ${{ github.head_ref == 'qualify/official-empty-patch-harness-e1-fadf' && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONNOUSERSITE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout the exact reviewed source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 6
+          persist-credentials: false
+      - name: Set the original fixed Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: "3.12.8"
+      - name: Set the original formatter runtime
+        uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f
+        with:
+          node-version: "22.16.0"
+      - name: Install the existing formatter driver
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.59.0
+      - name: Execute the one frozen empty-patch harness
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python qualification/official-empty-patch-harness-20261201-fadf/run.py "$RUNNER_TEMP/official-empty-patch-e1"
+      - name: Retain complete and incomplete original outcomes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: official-empty-patch-e1-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/official-empty-patch-e1/evidence
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90

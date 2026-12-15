@@ -423,17 +423,17 @@ mod tests {
     fn proposal_is_deterministic_and_feature_order_is_contractual() {
         let first = input(
             vec![
-                NeuronFeature::new("freshness", 8_000).expect("feature"),
-                NeuronFeature::new("success", 9_000).expect("feature"),
+                NeuronFeature::new("freshness", /*value_bps*/ 8_000).expect("feature"),
+                NeuronFeature::new("success", /*value_bps*/ 9_000).expect("feature"),
             ],
-            7_000,
+            /*baseline_bps*/ 7_000,
         );
         let second = input(
             vec![
-                NeuronFeature::new("success", 9_000).expect("feature"),
-                NeuronFeature::new("freshness", 8_000).expect("feature"),
+                NeuronFeature::new("success", /*value_bps*/ 9_000).expect("feature"),
+                NeuronFeature::new("freshness", /*value_bps*/ 8_000).expect("feature"),
             ],
-            7_000,
+            /*baseline_bps*/ 7_000,
         );
         let first =
             shadow_neuron_propose(&first, NeuronParameter::RetrievalWeightBps).expect("proposal");
@@ -453,8 +453,8 @@ mod tests {
     #[test]
     fn no_change_is_an_explicit_abstain_and_never_an_execution_instruction() {
         let input = input(
-            vec![NeuronFeature::new("signal", 5_000).expect("feature")],
-            5_000,
+            vec![NeuronFeature::new("signal", /*value_bps*/ 5_000).expect("feature")],
+            /*baseline_bps*/ 5_000,
         );
         let decision =
             shadow_neuron_propose(&input, NeuronParameter::RetrievalWeightBps).expect("decision");
@@ -476,7 +476,7 @@ mod tests {
             authority_epoch: 1,
             sample_count: 1,
             baseline_bps: 1_000,
-            features: vec![NeuronFeature::new("signal", 9_000).expect("feature")],
+            features: vec![NeuronFeature::new("signal", /*value_bps*/ 9_000).expect("feature")],
         };
         let invalid = shadow_neuron_propose(&input, NeuronParameter::RetryBudgetBps)
             .expect_err("branch parameter cannot target workflow position");

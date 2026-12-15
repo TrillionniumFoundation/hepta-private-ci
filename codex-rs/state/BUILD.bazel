@@ -15,6 +15,7 @@ codex_rust_crate(
         # Windows runs database-heavy Rust tests serially within each shard.
         "state-unit-tests": 4,
     },
+    windows_unit_test_namespaces = ["sqlite_recovery::windows::tests::"],
 )
 
 # Caller evidence inspected by the Hepta contracts tests.

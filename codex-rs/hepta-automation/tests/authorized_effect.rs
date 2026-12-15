@@ -26,6 +26,7 @@ use codex_hepta_automation::AuthorizedEffectRecovery;
 use codex_hepta_automation::AuthorizedEffectRecoveryResult;
 use codex_hepta_automation::AuthorizedEffectRequest;
 use codex_hepta_automation::AuthorizedProviderEffectLookup;
+use codex_hepta_automation::AuthorizedTaskFlowEffectInput;
 use codex_hepta_automation::AutomationStore;
 use codex_hepta_automation::ProviderEffectTaskFlowDriver;
 use codex_hepta_automation::TaskFlowCommand;
@@ -100,7 +101,7 @@ impl Fixture {
 fn definition() -> TaskFlowDefinition {
     TaskFlowDefinition::new(
         "authorized-effect",
-        1,
+        /*version*/ 1,
         "effect",
         vec![
             TaskFlowNodeSpec::effect("effect", "matrix.send", "matrix-send-v1"),
@@ -121,8 +122,8 @@ fn fence() -> TaskFlowFence {
     TaskFlowFence::new(
         AgentId::parse(AGENT_ID).expect("agent id"),
         "authorized-effect-owner",
-        1,
-        1,
+        /*owner_epoch*/ 1,
+        /*generation*/ 1,
         "authorized-effect-fence",
     )
     .expect("fence")
@@ -248,7 +249,7 @@ async fn prepared_effect_store_for(
     let owner = fence();
     let definition = definition();
     store
-        .register_taskflow_definition(&definition, &owner, 10)
+        .register_taskflow_definition(&definition, &owner, /*registered_at_ms*/ 10)
         .await
         .expect("register definition");
     store
@@ -258,12 +259,17 @@ async fn prepared_effect_store_for(
             definition.version,
             definition.definition_digest(),
             "thread-authorized-effect",
-            10,
+            /*created_at_ms*/ 10,
         )
         .await
         .expect("create run");
     let claimed = store
-        .claim_taskflow_run("authorized-effect-run", &owner, 20, 1_000)
+        .claim_taskflow_run(
+            "authorized-effect-run",
+            &owner,
+            /*now_ms*/ 20,
+            /*lease_duration_ms*/ 1_000,
+        )
         .await
         .expect("claim run");
     let started = store
@@ -274,7 +280,7 @@ async fn prepared_effect_store_for(
                 owner.clone(),
                 claimed.revision,
                 TaskFlowTransition::Start,
-                21,
+                /*now_ms*/ 21,
             )
             .expect("start command"),
         )
@@ -292,7 +298,7 @@ async fn prepared_effect_store_for(
             &intent_digest,
             &effect.payload_digest,
             "authorized-effect-prepare",
-            22,
+            /*now_ms*/ 22,
         )
         .await
         .expect("prepare step");
@@ -305,7 +311,7 @@ async fn prepared_effect_store_for(
             &intent_digest,
             &effect.payload_digest,
             "authorized-effect-claim",
-            23,
+            /*now_ms*/ 23,
         )
         .await
         .expect("claim step");
@@ -565,13 +571,15 @@ async fn wire_payload_drift_rejects_before_dispatch_and_does_not_burn_grant() {
             .execute_authorized_taskflow_effect(
                 &authority,
                 &mut driver,
-                &effect,
-                b"different-provider-bytes",
-                &owner,
-                &signed,
-                &expected,
-                "authorized-effect-dispatch",
-                30,
+                AuthorizedTaskFlowEffectInput {
+                    intent: &effect,
+                    wire_payload: b"different-provider-bytes",
+                    fence: &owner,
+                    signed_grant: &signed,
+                    expected_binding: &expected,
+                    command_id: "authorized-effect-dispatch",
+                    now_ms: 30,
+                },
             )
             .await,
         Err(AuthorizedEffectError::BindingMismatch)
@@ -582,13 +590,15 @@ async fn wire_payload_drift_rejects_before_dispatch_and_does_not_burn_grant() {
         .execute_authorized_taskflow_effect(
             &authority,
             &mut driver,
-            &effect,
-            EFFECT_PAYLOAD,
-            &owner,
-            &signed,
-            &expected,
-            "authorized-effect-dispatch",
-            31,
+            AuthorizedTaskFlowEffectInput {
+                intent: &effect,
+                wire_payload: EFFECT_PAYLOAD,
+                fence: &owner,
+                signed_grant: &signed,
+                expected_binding: &expected,
+                command_id: "authorized-effect-dispatch",
+                now_ms: 31,
+            },
         )
         .await
         .expect("same grant remains usable after local wire mismatch");
@@ -621,13 +631,15 @@ async fn async_provider_effect_binds_exact_wire_bytes_before_burning_grant() {
             .execute_authorized_taskflow_effect_async(
                 &authority,
                 &mut driver,
-                &effect,
-                b"wrong-payload",
-                &owner,
-                &signed,
-                &expected,
-                "authorized-effect-async-dispatch",
-                30,
+                AuthorizedTaskFlowEffectInput {
+                    intent: &effect,
+                    wire_payload: b"wrong-payload",
+                    fence: &owner,
+                    signed_grant: &signed,
+                    expected_binding: &expected,
+                    command_id: "authorized-effect-async-dispatch",
+                    now_ms: 30,
+                },
             )
             .await,
         Err(AuthorizedEffectError::BindingMismatch)
@@ -642,13 +654,15 @@ async fn async_provider_effect_binds_exact_wire_bytes_before_burning_grant() {
         .execute_authorized_taskflow_effect_async(
             &authority,
             &mut driver,
-            &effect,
-            b"effect-payload",
-            &owner,
-            &signed,
-            &expected,
-            "authorized-effect-async-dispatch",
-            31,
+            AuthorizedTaskFlowEffectInput {
+                intent: &effect,
+                wire_payload: b"effect-payload",
+                fence: &owner,
+                signed_grant: &signed,
+                expected_binding: &expected,
+                command_id: "authorized-effect-async-dispatch",
+                now_ms: 31,
+            },
         )
         .await
         .expect("exact wire payload dispatch");
@@ -669,7 +683,7 @@ async fn async_provider_effect_binds_exact_wire_bytes_before_burning_grant() {
 }
 
 #[tokio::test]
-async fn async_provider_unknown_is_quarantined_and_lookup_not_found_is_proven_absent() {
+async fn async_provider_unknown_is_quarantined_and_lookup_not_found_remains_unresolved() {
     let fixture = Fixture::new();
     let (store, owner, effect, expected) = prepared_effect_store(&fixture).await;
     let (authority, signed, _authority_dir) = final_use(expected.clone(), "async-unknown");
@@ -687,13 +701,15 @@ async fn async_provider_unknown_is_quarantined_and_lookup_not_found_is_proven_ab
         .execute_authorized_taskflow_effect_async(
             &authority,
             &mut driver,
-            &effect,
-            b"effect-payload",
-            &owner,
-            &signed,
-            &expected,
-            "authorized-effect-async-unknown",
-            30,
+            AuthorizedTaskFlowEffectInput {
+                intent: &effect,
+                wire_payload: b"effect-payload",
+                fence: &owner,
+                signed_grant: &signed,
+                expected_binding: &expected,
+                command_id: "authorized-effect-async-unknown",
+                now_ms: 30,
+            },
         )
         .await
         .expect("unknown provider dispatch is durable");
@@ -712,7 +728,7 @@ async fn async_provider_unknown_is_quarantined_and_lookup_not_found_is_proven_ab
     );
 
     let pending = store
-        .pending_authorized_taskflow_effects(8)
+        .pending_authorized_taskflow_effects(/*limit*/ 8)
         .await
         .expect("pending provider effect");
     assert_eq!(pending.len(), 1);
@@ -728,7 +744,7 @@ async fn async_provider_unknown_is_quarantined_and_lookup_not_found_is_proven_ab
     );
     assert!(matches!(
         driver.lookup(&pending[0]).await,
-        AuthorizedProviderEffectLookup::ProvenAbsent { .. }
+        AuthorizedProviderEffectLookup::Unresolved
     ));
 }
 
@@ -746,13 +762,15 @@ async fn final_use_binding_drift_rejects_before_dispatch_and_does_not_burn_grant
             .execute_authorized_taskflow_effect(
                 &authority,
                 &mut driver,
-                &effect,
-                EFFECT_PAYLOAD,
-                &owner,
-                &signed,
-                &wrong,
-                "authorized-effect-dispatch",
-                30,
+                AuthorizedTaskFlowEffectInput {
+                    intent: &effect,
+                    wire_payload: EFFECT_PAYLOAD,
+                    fence: &owner,
+                    signed_grant: &signed,
+                    expected_binding: &wrong,
+                    command_id: "authorized-effect-dispatch",
+                    now_ms: 30,
+                },
             )
             .await,
         Err(AuthorizedEffectError::BindingMismatch)
@@ -763,13 +781,15 @@ async fn final_use_binding_drift_rejects_before_dispatch_and_does_not_burn_grant
         .execute_authorized_taskflow_effect(
             &authority,
             &mut driver,
-            &effect,
-            EFFECT_PAYLOAD,
-            &owner,
-            &signed,
-            &expected,
-            "authorized-effect-dispatch",
-            31,
+            AuthorizedTaskFlowEffectInput {
+                intent: &effect,
+                wire_payload: EFFECT_PAYLOAD,
+                fence: &owner,
+                signed_grant: &signed,
+                expected_binding: &expected,
+                command_id: "authorized-effect-dispatch",
+                now_ms: 31,
+            },
         )
         .await
         .expect("correct binding executes");
@@ -800,13 +820,15 @@ async fn successful_effect_is_at_most_once_for_one_durable_step_attempt() {
         .execute_authorized_taskflow_effect(
             &authority,
             &mut driver,
-            &effect,
-            EFFECT_PAYLOAD,
-            &owner,
-            &signed,
-            &expected,
-            "authorized-effect-dispatch",
-            30,
+            AuthorizedTaskFlowEffectInput {
+                intent: &effect,
+                wire_payload: EFFECT_PAYLOAD,
+                fence: &owner,
+                signed_grant: &signed,
+                expected_binding: &expected,
+                command_id: "authorized-effect-dispatch",
+                now_ms: 30,
+            },
         )
         .await
         .expect("first dispatch");
@@ -817,13 +839,15 @@ async fn successful_effect_is_at_most_once_for_one_durable_step_attempt() {
         .execute_authorized_taskflow_effect(
             &authority,
             &mut driver,
-            &effect,
-            EFFECT_PAYLOAD,
-            &owner,
-            &signed,
-            &expected,
-            "authorized-effect-dispatch",
-            31,
+            AuthorizedTaskFlowEffectInput {
+                intent: &effect,
+                wire_payload: EFFECT_PAYLOAD,
+                fence: &owner,
+                signed_grant: &signed,
+                expected_binding: &expected,
+                command_id: "authorized-effect-dispatch",
+                now_ms: 31,
+            },
         )
         .await;
     assert!(
@@ -855,13 +879,15 @@ async fn crash_after_provider_contact_before_observation_requires_recovery_witho
             .execute_authorized_taskflow_effect(
                 &crash_authority,
                 &mut driver,
-                &crash_effect,
-                EFFECT_PAYLOAD,
-                &crash_owner,
-                &crash_signed,
-                &crash_expected,
-                "authorized-effect-dispatch",
-                30,
+                AuthorizedTaskFlowEffectInput {
+                    intent: &crash_effect,
+                    wire_payload: EFFECT_PAYLOAD,
+                    fence: &crash_owner,
+                    signed_grant: &crash_signed,
+                    expected_binding: &crash_expected,
+                    command_id: "authorized-effect-dispatch",
+                    now_ms: 30,
+                },
             )
             .await
     })
@@ -874,7 +900,7 @@ async fn crash_after_provider_contact_before_observation_requires_recovery_witho
         .await
         .expect("reopen after provider-contact crash");
     let pending = reopened
-        .pending_authorized_taskflow_effects(8)
+        .pending_authorized_taskflow_effects(/*limit*/ 8)
         .await
         .expect("pending recovery scan");
     assert_eq!(pending.len(), 1);
@@ -888,13 +914,15 @@ async fn crash_after_provider_contact_before_observation_requires_recovery_witho
         .execute_authorized_taskflow_effect(
             &authority,
             &mut must_not_dispatch,
-            &effect,
-            EFFECT_PAYLOAD,
-            &owner,
-            &signed,
-            &expected,
-            "authorized-effect-dispatch",
-            31,
+            AuthorizedTaskFlowEffectInput {
+                intent: &effect,
+                wire_payload: EFFECT_PAYLOAD,
+                fence: &owner,
+                signed_grant: &signed,
+                expected_binding: &expected,
+                command_id: "authorized-effect-dispatch",
+                now_ms: 31,
+            },
         )
         .await;
     assert!(matches!(
@@ -913,7 +941,7 @@ async fn crash_after_provider_contact_before_observation_requires_recovery_witho
                 outcome: AuthorizedEffectOutcome::Succeeded,
                 receipt_digest: Sha256Digest::for_bytes(b"recovered-after-crash"),
             }),
-            32,
+            /*observed_at_ms*/ 32,
         )
         .await
         .expect("provider-owned recovery");
@@ -935,13 +963,15 @@ async fn indeterminate_effect_reopens_without_redispatch_then_reconciles_termina
         .execute_authorized_taskflow_effect(
             &authority,
             &mut ambiguous,
-            &effect,
-            EFFECT_PAYLOAD,
-            &owner,
-            &signed,
-            &expected,
-            "authorized-effect-dispatch",
-            30,
+            AuthorizedTaskFlowEffectInput {
+                intent: &effect,
+                wire_payload: EFFECT_PAYLOAD,
+                fence: &owner,
+                signed_grant: &signed,
+                expected_binding: &expected,
+                command_id: "authorized-effect-dispatch",
+                now_ms: 30,
+            },
         )
         .await
         .expect("ambiguous dispatch");
@@ -966,7 +996,7 @@ async fn indeterminate_effect_reopens_without_redispatch_then_reconciles_termina
         .await
         .expect("reopen store");
     let pending = reopened
-        .pending_authorized_taskflow_effects(8)
+        .pending_authorized_taskflow_effects(/*limit*/ 8)
         .await
         .expect("pending effects");
     assert_eq!(pending.len(), 1);
@@ -978,13 +1008,15 @@ async fn indeterminate_effect_reopens_without_redispatch_then_reconciles_termina
         .execute_authorized_taskflow_effect(
             &authority,
             &mut must_not_dispatch,
-            &effect,
-            EFFECT_PAYLOAD,
-            &owner,
-            &signed,
-            &expected,
-            "authorized-effect-dispatch",
-            31,
+            AuthorizedTaskFlowEffectInput {
+                intent: &effect,
+                wire_payload: EFFECT_PAYLOAD,
+                fence: &owner,
+                signed_grant: &signed,
+                expected_binding: &expected,
+                command_id: "authorized-effect-dispatch",
+                now_ms: 31,
+            },
         )
         .await;
     assert!(
@@ -1003,7 +1035,7 @@ async fn indeterminate_effect_reopens_without_redispatch_then_reconciles_termina
                 outcome: AuthorizedEffectOutcome::Succeeded,
                 receipt_digest: Sha256Digest::for_bytes(b"terminal-success"),
             }),
-            32,
+            /*observed_at_ms*/ 32,
         )
         .await
         .expect("terminal recovery");
@@ -1050,13 +1082,15 @@ async fn proven_pre_contact_failure_never_blindly_redispatches_same_attempt() {
             .execute_authorized_taskflow_effect(
                 &authority,
                 &mut driver,
-                &effect,
-                EFFECT_PAYLOAD,
-                &owner,
-                &signed,
-                &expected,
-                "authorized-effect-dispatch",
-                30,
+                AuthorizedTaskFlowEffectInput {
+                    intent: &effect,
+                    wire_payload: EFFECT_PAYLOAD,
+                    fence: &owner,
+                    signed_grant: &signed,
+                    expected_binding: &expected,
+                    command_id: "authorized-effect-dispatch",
+                    now_ms: 30,
+                },
             )
             .await,
         Err(AuthorizedEffectError::Driver(
@@ -1102,7 +1136,12 @@ async fn proven_pre_contact_failure_never_blindly_redispatches_same_attempt() {
         .expect("settled run");
     assert!(matches!(
         store
-            .claim_taskflow_run(&effect.run_id, &new_owner, 31, 1_000)
+            .claim_taskflow_run(
+                &effect.run_id,
+                &new_owner,
+                /*now_ms*/ 31,
+                /*lease_duration_ms*/ 1_000
+            )
             .await,
         Err(TaskFlowError::StaleFence)
     ));
@@ -1117,7 +1156,12 @@ async fn proven_pre_contact_failure_never_blindly_redispatches_same_attempt() {
     );
     new_owner.generation += 1;
     store
-        .claim_taskflow_run(&effect.run_id, &new_owner, 32, 1_000)
+        .claim_taskflow_run(
+            &effect.run_id,
+            &new_owner,
+            /*now_ms*/ 32,
+            /*lease_duration_ms*/ 1_000,
+        )
         .await
         .expect("claim with the next owner epoch");
     assert_eq!(
@@ -1136,13 +1180,15 @@ async fn proven_pre_contact_failure_never_blindly_redispatches_same_attempt() {
         .execute_authorized_taskflow_effect(
             &authority,
             &mut driver,
-            &effect,
-            EFFECT_PAYLOAD,
-            &owner,
-            &signed,
-            &expected,
-            "authorized-effect-dispatch",
-            33,
+            AuthorizedTaskFlowEffectInput {
+                intent: &effect,
+                wire_payload: EFFECT_PAYLOAD,
+                fence: &owner,
+                signed_grant: &signed,
+                expected_binding: &expected,
+                command_id: "authorized-effect-dispatch",
+                now_ms: 33,
+            },
         )
         .await;
     assert!(
@@ -1167,13 +1213,15 @@ async fn revocation_race_is_fenced_across_the_physical_provider_call() {
         .execute_authorized_taskflow_effect(
             &authority,
             &mut driver,
-            &effect,
-            EFFECT_PAYLOAD,
-            &owner,
-            &signed,
-            &expected,
-            "authorized-effect-dispatch",
-            30,
+            AuthorizedTaskFlowEffectInput {
+                intent: &effect,
+                wire_payload: EFFECT_PAYLOAD,
+                fence: &owner,
+                signed_grant: &signed,
+                expected_binding: &expected,
+                command_id: "authorized-effect-dispatch",
+                now_ms: 30,
+            },
         )
         .await
         .expect("dispatch under one final-use revocation fence");
@@ -1202,13 +1250,15 @@ async fn revocation_race_is_fenced_across_the_physical_provider_call() {
             .execute_authorized_taskflow_effect(
                 &authority,
                 &mut must_not_dispatch,
-                &effect,
-                EFFECT_PAYLOAD,
-                &owner,
-                &signed,
-                &expected,
-                "authorized-effect-dispatch",
-                31,
+                AuthorizedTaskFlowEffectInput {
+                    intent: &effect,
+                    wire_payload: EFFECT_PAYLOAD,
+                    fence: &owner,
+                    signed_grant: &signed,
+                    expected_binding: &expected,
+                    command_id: "authorized-effect-dispatch",
+                    now_ms: 31,
+                },
             )
             .await
             .is_err(),
@@ -1235,13 +1285,15 @@ async fn compensation_crash_preserves_intent_identity_and_requires_reconciliatio
         .execute_authorized_taskflow_effect(
             &authority,
             &mut ambiguous,
-            &compensation,
-            EFFECT_PAYLOAD,
-            &owner,
-            &signed,
-            &expected,
-            "compensation-dispatch",
-            30,
+            AuthorizedTaskFlowEffectInput {
+                intent: &compensation,
+                wire_payload: EFFECT_PAYLOAD,
+                fence: &owner,
+                signed_grant: &signed,
+                expected_binding: &expected,
+                command_id: "compensation-dispatch",
+                now_ms: 30,
+            },
         )
         .await
         .expect("ambiguous compensation dispatch");
@@ -1257,7 +1309,7 @@ async fn compensation_crash_preserves_intent_identity_and_requires_reconciliatio
         .await
         .expect("reopen after compensation crash");
     let pending = reopened
-        .pending_authorized_taskflow_effects(8)
+        .pending_authorized_taskflow_effects(/*limit*/ 8)
         .await
         .expect("pending compensation");
     assert_eq!(pending.len(), 1);
@@ -1274,7 +1326,7 @@ async fn compensation_crash_preserves_intent_identity_and_requires_reconciliatio
                 outcome: AuthorizedEffectOutcome::Failed,
                 receipt_digest: Sha256Digest::for_bytes(b"compensation-terminal-failure"),
             }),
-            31,
+            /*observed_at_ms*/ 31,
         )
         .await
         .expect("reconcile compensation after crash");
@@ -1294,17 +1346,221 @@ async fn compensation_crash_preserves_intent_identity_and_requires_reconciliatio
             .execute_authorized_taskflow_effect(
                 &authority,
                 &mut must_not_dispatch,
-                &compensation,
-                EFFECT_PAYLOAD,
-                &owner,
-                &signed,
-                &expected,
-                "compensation-dispatch",
-                32,
+                AuthorizedTaskFlowEffectInput {
+                    intent: &compensation,
+                    wire_payload: EFFECT_PAYLOAD,
+                    fence: &owner,
+                    signed_grant: &signed,
+                    expected_binding: &expected,
+                    command_id: "compensation-dispatch",
+                    now_ms: 32,
+                },
             )
             .await
             .is_err(),
         "reconciled compensation must never be replayed as a new effect"
     );
     assert_eq!(must_not_dispatch.calls, 0);
+}
+
+#[tokio::test]
+async fn async_inflight_provider_not_found_survives_reopen_and_late_commit_without_redispatch() {
+    struct InFlightProviderAdapter {
+        started: std::sync::Arc<tokio::sync::Notify>,
+        dispatch_calls: std::sync::Arc<AtomicUsize>,
+        committed: std::sync::Arc<std::sync::atomic::AtomicBool>,
+        ack: ProviderEffectAck,
+    }
+
+    impl ProviderEffectAdapter for InFlightProviderAdapter {
+        fn capability(&self) -> ProviderEffectIdempotencyCapability {
+            ProviderEffectIdempotencyCapability::KeyAndStatusLookup
+        }
+
+        fn dispatch<'a>(
+            &'a self,
+            _intent: &'a ProviderEffectIntent,
+        ) -> ProviderEffectFuture<'a, ProviderEffectDispatch> {
+            Box::pin(async {
+                ProviderEffectDispatch::NotDispatched {
+                    reason_code: "wire_payload_required".to_string(),
+                }
+            })
+        }
+
+        fn dispatch_with_payload<'a>(
+            &'a self,
+            intent: &'a ProviderEffectIntent,
+            wire_payload: &'a [u8],
+        ) -> ProviderEffectFuture<'a, ProviderEffectDispatch> {
+            Box::pin(async move {
+                assert_eq!(intent.key, self.ack.key);
+                assert_eq!(
+                    Sha256Digest::for_bytes(wire_payload),
+                    self.ack.payload_sha256
+                );
+                self.dispatch_calls.fetch_add(1, Ordering::SeqCst);
+                self.started.notify_one();
+                // Provider contact has happened. Dropping this local future
+                // cannot cancel the provider's independently completing work.
+                std::future::pending::<ProviderEffectDispatch>().await
+            })
+        }
+
+        fn lookup<'a>(
+            &'a self,
+            key: &'a ProviderEffectKey,
+        ) -> ProviderEffectFuture<'a, ProviderEffectLookup> {
+            Box::pin(async move {
+                assert_eq!(key, &self.ack.key);
+                if self.committed.load(Ordering::SeqCst) {
+                    ProviderEffectLookup::Ack(self.ack.clone())
+                } else {
+                    ProviderEffectLookup::NotFound
+                }
+            })
+        }
+
+        fn lookup_for_intent<'a>(
+            &'a self,
+            intent: &'a ProviderEffectIntent,
+        ) -> ProviderEffectFuture<'a, ProviderEffectLookup> {
+            assert_eq!(intent.payload_sha256, self.ack.payload_sha256);
+            self.lookup(&intent.key)
+        }
+    }
+
+    let fixture = Fixture::new();
+    let (store, owner, effect, expected) = prepared_effect_store(&fixture).await;
+    let (authority, signed, _authority_dir) = final_use(expected.clone(), "inflight-original");
+    let logical_id = format!("taskflow:{}:{}", effect.run_id, effect.step_id);
+    let key = ProviderEffectKey::for_logical_effect(&effect.destination_id, &logical_id)
+        .expect("provider effect key");
+    let started = std::sync::Arc::new(tokio::sync::Notify::new());
+    let dispatch_calls = std::sync::Arc::new(AtomicUsize::new(0));
+    let committed = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+    let adapter = InFlightProviderAdapter {
+        started: std::sync::Arc::clone(&started),
+        dispatch_calls: std::sync::Arc::clone(&dispatch_calls),
+        committed: std::sync::Arc::clone(&committed),
+        ack: ProviderEffectAck::new(
+            key.clone(),
+            effect.payload_digest.clone(),
+            Sha256Digest::for_bytes(b"late-provider-operation"),
+            ProviderEffectAckStatus::Completed,
+        ),
+    };
+    let mut driver =
+        ProviderEffectTaskFlowDriver::new(effect.destination_id.clone(), adapter).expect("driver");
+    {
+        let dispatch = store.execute_authorized_taskflow_effect_async(
+            &authority,
+            &mut driver,
+            AuthorizedTaskFlowEffectInput {
+                intent: &effect,
+                wire_payload: EFFECT_PAYLOAD,
+                fence: &owner,
+                signed_grant: &signed,
+                expected_binding: &expected,
+                command_id: "authorized-effect-inflight",
+                now_ms: 30,
+            },
+        );
+        tokio::pin!(dispatch);
+        tokio::select! {
+            _ = started.notified() => {}
+            result = &mut dispatch => panic!("in-flight dispatch settled early: {result:?}"),
+        }
+        // Cancellation drops only the local awaiter after the immutable
+        // provider-contact barrier was committed.
+    }
+    assert_eq!(dispatch_calls.load(Ordering::SeqCst), 1);
+    store.close().await;
+    drop(store);
+    let reopened = AutomationStore::open(&fixture.layout)
+        .await
+        .expect("reopen after cancelled provider wait");
+    let pending = reopened
+        .pending_authorized_taskflow_effects(/*limit*/ 8)
+        .await
+        .expect("retained provider-contact attempt");
+    assert_eq!(pending.len(), 1);
+    assert_eq!(pending[0].provider_effect_key.as_ref(), Some(&key));
+    assert_eq!(pending[0].attempt, effect.attempt);
+    assert_eq!(
+        driver.lookup(&pending[0]).await,
+        AuthorizedProviderEffectLookup::Unresolved,
+        "a temporarily absent status must not authorize another attempt",
+    );
+    let (retry_authority, retry_signed, _retry_authority_dir) =
+        final_use(expected.clone(), "inflight-unused-retry");
+    assert!(matches!(
+        reopened
+            .execute_authorized_taskflow_effect_async(
+                &retry_authority,
+                &mut driver,
+                AuthorizedTaskFlowEffectInput {
+                    intent: &effect,
+                    wire_payload: EFFECT_PAYLOAD,
+                    fence: &owner,
+                    signed_grant: &retry_signed,
+                    expected_binding: &expected,
+                    command_id: "authorized-effect-inflight",
+                    now_ms: 31,
+                },
+            )
+            .await,
+        Err(AuthorizedEffectError::RecoveryRequired)
+    ));
+    assert_eq!(dispatch_calls.load(Ordering::SeqCst), 1);
+    assert!(
+        retry_authority.claim(&retry_signed, &expected).is_ok(),
+        "an existing attempt does not consume a fresh final-use grant",
+    );
+    assert_eq!(
+        reopened
+            .taskflow_run(&effect.run_id)
+            .await
+            .expect("read unresolved run")
+            .expect("run")
+            .state,
+        TaskFlowRunState::Running,
+        "no provider absence proof was synthesized and no work was requeued",
+    );
+
+    committed.store(true, Ordering::SeqCst);
+    let AuthorizedProviderEffectLookup::Observed(receipt) = driver.lookup(&pending[0]).await else {
+        panic!("late provider completion must be discoverable by the original key");
+    };
+    assert!(matches!(
+        reopened
+            .recover_authorized_taskflow_effect(
+                &effect.run_id,
+                &effect.step_id,
+                effect.attempt,
+                &owner,
+                AuthorizedEffectRecovery::Observed(receipt),
+                /*observed_at_ms*/ 40,
+            )
+            .await
+            .expect("reconcile late provider completion"),
+        AuthorizedEffectRecoveryResult::Observed(_)
+    ));
+    assert_eq!(dispatch_calls.load(Ordering::SeqCst), 1);
+    assert!(
+        reopened
+            .pending_authorized_taskflow_effects(/*limit*/ 8)
+            .await
+            .expect("no unresolved provider attempt")
+            .is_empty()
+    );
+    assert_eq!(
+        reopened
+            .taskflow_run(&effect.run_id)
+            .await
+            .expect("read completed run")
+            .expect("run")
+            .state,
+        TaskFlowRunState::Succeeded,
+    );
 }

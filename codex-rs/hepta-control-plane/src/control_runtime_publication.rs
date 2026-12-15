@@ -70,6 +70,22 @@ impl Default for ControlRuntimePublicationHeadV1 {
     }
 }
 
+/// Inputs for a publication against an expected durable head.
+///
+/// `ControlRuntimePublicationV1::new` validates these inputs and computes the
+/// publication digest before returning a record.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct ControlRuntimePublicationInputV1 {
+    pub owner_id: StableId,
+    pub expected: ControlRuntimePublicationHeadV1,
+    pub policy_epoch: u64,
+    pub kind: ControlRuntimePublicationKindV1,
+    pub subject_digest: Digest32,
+    pub payload: Vec<u8>,
+    pub journal_head: PlannerJournalHeadV1,
+    pub occurred_at_micros: u64,
+}
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct ControlRuntimePublicationV1 {
     pub owner_id: StableId,
@@ -86,15 +102,18 @@ pub struct ControlRuntimePublicationV1 {
 
 impl ControlRuntimePublicationV1 {
     pub fn new(
-        owner_id: StableId,
-        expected: ControlRuntimePublicationHeadV1,
-        policy_epoch: u64,
-        kind: ControlRuntimePublicationKindV1,
-        subject_digest: Digest32,
-        payload: Vec<u8>,
-        journal_head: PlannerJournalHeadV1,
-        occurred_at_micros: u64,
+        input: ControlRuntimePublicationInputV1,
     ) -> Result<Self, ControlRuntimePublicationErrorV1> {
+        let ControlRuntimePublicationInputV1 {
+            owner_id,
+            expected,
+            policy_epoch,
+            kind,
+            subject_digest,
+            payload,
+            journal_head,
+            occurred_at_micros,
+        } = input;
         if policy_epoch == 0 {
             return Err(ControlRuntimePublicationErrorV1::InvalidPolicyEpoch);
         }
@@ -731,19 +750,19 @@ mod tests {
         expected: ControlRuntimePublicationHeadV1,
         payload: &[u8],
     ) -> ControlRuntimePublicationV1 {
-        ControlRuntimePublicationV1::new(
-            id("control.runtime"),
+        ControlRuntimePublicationV1::new(ControlRuntimePublicationInputV1 {
+            owner_id: id("control.runtime"),
             expected,
-            1,
-            ControlRuntimePublicationKindV1::DecisionCommitted,
-            Digest32::of_bytes(payload),
-            payload.to_vec(),
-            PlannerJournalHeadV1 {
+            policy_epoch: 1,
+            kind: ControlRuntimePublicationKindV1::DecisionCommitted,
+            subject_digest: Digest32::of_bytes(payload),
+            payload: payload.to_vec(),
+            journal_head: PlannerJournalHeadV1 {
                 sequence: 1,
                 entry_digest: digest("journal"),
             },
-            10,
-        )
+            occurred_at_micros: 10,
+        })
         .expect("record")
     }
 

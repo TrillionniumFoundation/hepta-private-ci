@@ -17,7 +17,6 @@ use codex_hepta_agentd::KernelEvidenceQueryV1;
 use codex_hepta_agentd::KernelEvidenceVerifyV1;
 use codex_hepta_agentd::evidence_recovery_frontier_signing_bytes;
 use codex_hepta_agentd::kernel_evidence_claims;
-use codex_hepta_authbus::IssuerRegistration;
 use codex_hepta_authbus::SignedMessage;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_evidence::EvidenceCandidateV1;
@@ -31,10 +30,9 @@ use codex_hepta_evidence::IndependentDecisionReceiptV1;
 use codex_hepta_evidence::IndependentDecisionRoleV1;
 use codex_hepta_evidence::IndependentDecisionV1;
 use codex_hepta_evidence::QualificationEvidenceEnvelopeV1;
+use codex_hepta_evidence::VerifiedEvidenceTrustSnapshot;
 use codex_hepta_evidence::evidence_set_digest;
 use codex_hepta_evidence::qualification_envelope_bytes;
-use codex_hepta_types::Generation;
-use codex_hepta_types::StableId;
 use codex_state::SqliteConfig;
 use codex_utils_absolute_path::AbsolutePathBuf;
 use ed25519_dalek::Signer;
@@ -117,7 +115,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         EvidenceClaimClassV1::ExactSource,
         EvidenceIssuerRoleV1::Architecture,
         observed,
-        None,
+        /*expires_unix_ms*/ None,
         json!({"exact_head": true, "tree_bound": true}),
     )?;
     let exact_request = signed_request(
@@ -177,7 +175,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         EvidenceClaimClassV1::RegistrySnapshot,
         EvidenceIssuerRoleV1::Security,
         observed,
-        None,
+        /*expires_unix_ms*/ None,
         json!({"must_not_commit": "wrong-role"}),
     )?;
     let wrong_role_rejection = control
@@ -201,7 +199,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         EvidenceClaimClassV1::RegistrySnapshot,
         EvidenceIssuerRoleV1::Architecture,
         observed,
-        None,
+        /*expires_unix_ms*/ None,
         json!({"must_not_commit": "replay"}),
     )?;
     let replay_rejection = control
@@ -225,7 +223,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         EvidenceClaimClassV1::RegistrySnapshot,
         EvidenceIssuerRoleV1::Architecture,
         observed,
-        None,
+        /*expires_unix_ms*/ None,
         json!({"must_not_commit": "expired"}),
     )?;
     let expired_rejection = control
@@ -250,7 +248,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         EvidenceClaimClassV1::RegistrySnapshot,
         EvidenceIssuerRoleV1::Architecture,
         observed,
-        None,
+        /*expires_unix_ms*/ None,
         json!({
             "registry_digest": Sha256Digest::for_bytes(b"kernel-evidence-registry-v1").as_str()
         }),
@@ -270,7 +268,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         EvidenceClaimClassV1::MandatoryTests,
         EvidenceIssuerRoleV1::Security,
         observed,
-        None,
+        /*expires_unix_ms*/ None,
         json!({
             "test_evidence_digest": Sha256Digest::for_bytes(b"kernel-evidence-tests-v1").as_str(),
             "passed": true
@@ -364,7 +362,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         EvidenceClaimClassV1::ProviderEffect,
         EvidenceIssuerRoleV1::TerminalObserver,
         observed,
-        None,
+        /*expires_unix_ms*/ None,
         json!({
             "provider_operation_digest": Sha256Digest::for_bytes(b"provider-operation").as_str(),
             "terminal_state": "completed"
@@ -441,7 +439,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         EvidenceClaimClassV1::RegistrySnapshot,
         EvidenceIssuerRoleV1::Architecture,
         observed,
-        None,
+        /*expires_unix_ms*/ None,
         json!({"must_not_commit": "stale-key"}),
     )?;
     let stale_key_rejection = control
@@ -489,7 +487,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         EvidenceClaimClassV1::RegistrySnapshot,
         EvidenceIssuerRoleV1::Architecture,
         observed,
-        None,
+        /*expires_unix_ms*/ None,
         json!({"must_not_commit": "revoked"}),
     )?;
     let revoked_rejection = control
@@ -548,10 +546,19 @@ async fn signed_recovery_frontier_allows_exact_current_database() -> Result<()> 
         EvidenceClaimClassV1::ExactSource,
         EvidenceIssuerRoleV1::Architecture,
         now_ms()?,
-        None,
+        /*expires_unix_ms*/ None,
         json!({"frontier": "current"}),
     )?;
-    append_direct_evidence(&store, ARCHITECTURE_ISSUER, &architecture_key, 1, &envelope).await?;
+    append_direct_evidence(
+        &store,
+        &trust_file,
+        &agent.agent_id.to_string(),
+        ARCHITECTURE_ISSUER,
+        &architecture_key,
+        /*sequence*/ 1,
+        &envelope,
+    )
+    .await?;
     let snapshot = store.recovery_snapshot().await?;
     store.close().await;
 
@@ -568,7 +575,7 @@ async fn signed_recovery_frontier_allows_exact_current_database() -> Result<()> 
         &frontier_file,
         &frontier_trust_file,
     )?;
-    let (control, _) = fleet.wait_ready(&agent, 1).await?;
+    let (control, _) = fleet.wait_ready(&agent, /*generation*/ 1).await?;
     ensure!(
         matches!(
             control
@@ -614,7 +621,13 @@ async fn signed_recovery_frontier_rejects_valid_older_database_image() -> Result
     )?);
     let old_store = HeptaEvidenceStore::open(&sqlite).await?;
     let database_path = old_store.path().to_path_buf();
+    let old_snapshot = old_store.recovery_snapshot().await?;
+    ensure!(
+        old_snapshot.qualification_max_seq == 0,
+        "rollback fixture did not start from an empty evidence frontier: {old_snapshot:?}"
+    );
     old_store.close().await;
+    let old_image_identity = sqlite_image_identity(&database_path)?;
 
     let external = tempfile::tempdir()?;
     let old_image = external.path().join("hepta-evidence-old.sqlite");
@@ -631,28 +644,55 @@ async fn signed_recovery_frontier_rejects_valid_older_database_image() -> Result
         EvidenceClaimClassV1::ExactSource,
         EvidenceIssuerRoleV1::Architecture,
         now_ms()?,
-        None,
+        /*expires_unix_ms*/ None,
         json!({"frontier": "newer"}),
     )?;
     append_direct_evidence(
         &current_store,
+        &trust_file,
+        &agent.agent_id.to_string(),
         ARCHITECTURE_ISSUER,
         &architecture_key,
-        1,
+        /*sequence*/ 1,
         &envelope,
     )
     .await?;
     let current_snapshot = current_store.recovery_snapshot().await?;
+    ensure!(
+        current_snapshot.qualification_max_seq == 1
+            && current_snapshot.qualification_frontier_sha256
+                != old_snapshot.qualification_frontier_sha256
+            && current_snapshot.authbus_replay_frontier_sha256
+                != old_snapshot.authbus_replay_frontier_sha256,
+        "rollback fixture append did not advance both frontiers: \
+         old={old_snapshot:?}; current={current_snapshot:?}"
+    );
     current_store.close().await;
+    let current_image_identity = sqlite_image_identity(&database_path)?;
 
     let canonical_external_root = external.path().canonicalize()?;
     let (frontier_file, frontier_trust_file) = write_recovery_frontier(
         &canonical_external_root,
         "store:kernel-evidence-recovery-old",
-        current_snapshot,
+        current_snapshot.clone(),
     )?;
 
     std::fs::copy(&old_image, &database_path)?;
+    let restored_before_read = sqlite_image_identity(&database_path)?;
+    eprintln!(
+        "rollback fixture images: old={old_image_identity}; \
+         current={current_image_identity}; restored={restored_before_read}"
+    );
+    let restored_store = HeptaEvidenceStore::open_existing_read_only(&sqlite).await?;
+    let restored_snapshot = restored_store.recovery_snapshot().await?;
+    restored_store.close().await;
+    let restored_after_read = sqlite_image_identity(&database_path)?;
+    ensure!(
+        restored_snapshot == old_snapshot,
+        "rollback fixture did not restore the old logical image: \
+         old={old_snapshot:?}; current={current_snapshot:?}; restored={restored_snapshot:?}; \
+         before_read={restored_before_read}; after_read={restored_after_read}"
+    );
     fleet.start_with_evidence_recovery(
         &agent,
         &trust_file,
@@ -660,7 +700,7 @@ async fn signed_recovery_frontier_rejects_valid_older_database_image() -> Result
         &frontier_trust_file,
     )?;
     let failure = fleet
-        .wait_ready(&agent, 1)
+        .wait_ready(&agent, /*generation*/ 1)
         .await
         .err()
         .context("older evidence database unexpectedly reached readiness")?;
@@ -669,6 +709,24 @@ async fn signed_recovery_frontier_rejects_valid_older_database_image() -> Result
         "older database failed without the recovery-required oracle: {failure:#}"
     );
     Ok(())
+}
+
+fn sqlite_image_identity(path: &Path) -> Result<serde_json::Value> {
+    let mut images = serde_json::Map::new();
+    for suffix in ["", "-wal", "-shm", "-journal"] {
+        let mut image_path = path.as_os_str().to_os_string();
+        image_path.push(suffix);
+        let identity = match std::fs::read(&image_path) {
+            Ok(bytes) => json!({
+                "bytes": bytes.len(),
+                "sha256": Sha256Digest::for_bytes(&bytes),
+            }),
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => serde_json::Value::Null,
+            Err(error) => return Err(error.into()),
+        };
+        images.insert(suffix.to_string(), identity);
+    }
+    Ok(serde_json::Value::Object(images))
 }
 
 fn base_evidence(
@@ -753,8 +811,14 @@ fn signed_request_with_expiry(
     envelope: &QualificationEvidenceEnvelopeV1,
 ) -> Result<KernelEvidenceAppendIngress> {
     let message_id = format!("message:kernel-evidence:{issuer_id}:{sequence}");
-    let claims =
-        kernel_evidence_claims(issuer_id, 1, &message_id, sequence, expires_at_ms, envelope)?;
+    let claims = kernel_evidence_claims(
+        issuer_id,
+        /*key_epoch*/ 1,
+        &message_id,
+        sequence,
+        expires_at_ms,
+        envelope,
+    )?;
     Ok(KernelEvidenceAppendIngress {
         issuer_id: issuer_id.to_string(),
         key_epoch: 1,
@@ -768,6 +832,8 @@ fn signed_request_with_expiry(
 
 async fn append_direct_evidence(
     store: &HeptaEvidenceStore,
+    trust_file: &Path,
+    agent_id: &str,
     issuer_id: &str,
     key: &SigningKey,
     sequence: u64,
@@ -775,7 +841,7 @@ async fn append_direct_evidence(
 ) -> Result<()> {
     let claims = kernel_evidence_claims(
         issuer_id,
-        1,
+        /*key_epoch*/ 1,
         &format!("message:recovery:{issuer_id}:{sequence}"),
         sequence,
         now_ms()?.saturating_add(120_000),
@@ -785,12 +851,10 @@ async fn append_direct_evidence(
         signature: key.sign(&claims.signing_bytes()).to_bytes(),
         claims,
     };
-    let issuer = IssuerRegistration {
-        issuer_id: StableId::new(issuer_id.to_string()).map_err(anyhow::Error::msg)?,
-        key_epoch: Generation::new(1).map_err(anyhow::Error::msg)?,
-        verifying_key: key.verifying_key(),
-        revoked: false,
-    };
+    let trust = VerifiedEvidenceTrustSnapshot::load_owner_registry(
+        store, trust_file, agent_id, /*independently_admitted_digest*/ None,
+    )?;
+    let issuer = trust.issuer_for(issuer_id, /*key_epoch*/ 1, envelope.issuer_role)?;
     store
         .qualification()
         .append_receipt(&issuer, &message, envelope)

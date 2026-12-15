@@ -28,7 +28,7 @@ fn intent(index: usize) -> OperationIntentV1 {
         expected_predecessor: None,
         destination: id("automation.taskflow"),
         payload_digest: Digest32::of_bytes(operation_id.as_bytes()),
-        owner_generation: generation(1),
+        owner_generation: generation(/*value*/ 1),
     }
 }
 
@@ -139,7 +139,7 @@ fn crash_intent() -> OperationIntentV1 {
         expected_predecessor: None,
         destination: id("automation.taskflow"),
         payload_digest: Digest32::of_bytes(b"child-process-crash-payload"),
-        owner_generation: generation(1),
+        owner_generation: generation(/*value*/ 1),
     }
 }
 
@@ -229,7 +229,7 @@ async fn child_process_crash_boundary_helper() {
         .claim_next(
             &operation.destination,
             &id("worker:child-crash"),
-            generation(1),
+            generation(/*value*/ 1),
             std::time::Duration::from_secs(30),
         )
         .await
@@ -334,7 +334,7 @@ async fn child_process_kill_matrix_preserves_durable_effect_semantics() {
                     .adopt_unsettled_generation(
                         &operation.scope_id,
                         &operation.operation_id,
-                        generation(2),
+                        generation(/*value*/ 2),
                     )
                     .await
                     .expect("adopt unknown effect");
@@ -344,7 +344,7 @@ async fn child_process_kill_matrix_preserves_durable_effect_semantics() {
                         .claim_next(
                             &operation.destination,
                             &id("worker:successor"),
-                            generation(2),
+                            generation(/*value*/ 2),
                             Duration::from_secs(1),
                         )
                         .await
@@ -360,7 +360,7 @@ async fn child_process_kill_matrix_preserves_durable_effect_semantics() {
                     .adopt_unsettled_generation(
                         &operation.scope_id,
                         &operation.operation_id,
-                        generation(2),
+                        generation(/*value*/ 2),
                     )
                     .await
                     .expect("adopt acknowledged unresolved effect");
@@ -370,7 +370,7 @@ async fn child_process_kill_matrix_preserves_durable_effect_semantics() {
                         .claim_next(
                             &operation.destination,
                             &id("worker:successor"),
-                            generation(2),
+                            generation(/*value*/ 2),
                             Duration::from_secs(1),
                         )
                         .await

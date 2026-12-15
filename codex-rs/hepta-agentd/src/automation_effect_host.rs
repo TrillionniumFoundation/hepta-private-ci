@@ -25,6 +25,7 @@ use codex_hepta_automation::AuthorizedEffectProviderReceipt;
 use codex_hepta_automation::AuthorizedEffectRecovery;
 use codex_hepta_automation::AuthorizedEffectRecoveryResult;
 use codex_hepta_automation::AuthorizedEffectRequest;
+use codex_hepta_automation::AuthorizedTaskFlowEffectInput;
 use codex_hepta_automation::AutomationStore;
 use codex_hepta_automation::TaskFlowFence;
 use codex_hepta_automation::TaskFlowStepObservation;
@@ -265,13 +266,15 @@ impl AgentdAutomationEffectHost {
             .execute_authorized_taskflow_effect(
                 &self.authority,
                 &mut driver,
-                intent,
-                wire_payload,
-                &fence,
-                signed_grant,
-                &binding,
-                command_id,
-                now_ms,
+                AuthorizedTaskFlowEffectInput {
+                    intent,
+                    wire_payload,
+                    fence: &fence,
+                    signed_grant,
+                    expected_binding: &binding,
+                    command_id,
+                    now_ms,
+                },
             )
             .await
             .map_err(|error| {
@@ -335,9 +338,7 @@ impl AgentdAutomationEffectHost {
                 AuthorizedEffectRecoveryResult::Observed(receipt)
                     if receipt.observation != Some(TaskFlowStepObservation::Indeterminate) =>
                 {
-                    return Ok(AgentdAutomationEffectReconcileOutcome::Observed(Box::new(
-                        receipt,
-                    )));
+                    return Ok(AgentdAutomationEffectReconcileOutcome::Observed(receipt));
                 }
                 AuthorizedEffectRecoveryResult::ProvenAbsent => {
                     return Ok(AgentdAutomationEffectReconcileOutcome::ProvenAbsent);
@@ -366,9 +367,9 @@ impl AgentdAutomationEffectHost {
                             "reconcile authorized effect terminal observation: {error}"
                         ))
                     })? {
-                    AuthorizedEffectRecoveryResult::Observed(receipt) => Ok(
-                        AgentdAutomationEffectReconcileOutcome::Observed(Box::new(receipt)),
-                    ),
+                    AuthorizedEffectRecoveryResult::Observed(receipt) => {
+                        Ok(AgentdAutomationEffectReconcileOutcome::Observed(receipt))
+                    }
                     AuthorizedEffectRecoveryResult::ProvenAbsent => Err(AgentdError::Protocol(
                         "status lookup cannot manufacture provider absence".to_string(),
                     )),
@@ -433,6 +434,11 @@ impl AgentdAutomationEffectHost {
         if Sha256Digest::for_bytes(wire_payload) != intent.payload_digest {
             return Err(AgentdError::Invalid(
                 "automation effect wire payload digest mismatch".to_string(),
+            ));
+        }
+        if crate::automation_effect_payload::requires_action_skill_host(wire_payload) {
+            return Err(AgentdError::Invalid(
+                "action skill invocation requires a registered goal-checking host".to_string(),
             ));
         }
         Ok(())
@@ -886,7 +892,7 @@ mod tests {
     fn definition() -> anyhow::Result<TaskFlowDefinition> {
         TaskFlowDefinition::new(
             "agentd-product-effect",
-            1,
+            /*version*/ 1,
             "effect",
             vec![
                 TaskFlowNodeSpec::effect("effect", "provider.deliver", "provider-key-v1"),
@@ -929,8 +935,8 @@ mod tests {
         let fence = TaskFlowFence::new(
             fixture.identity.agent_id.clone(),
             "agentd-product-effect-owner",
-            1,
-            1,
+            /*owner_epoch*/ 1,
+            /*generation*/ 1,
             "agentd-product-effect-fence",
         )
         .context("fence")?;
@@ -953,7 +959,12 @@ mod tests {
             .context("create run")?;
         let claimed = fixture
             .store
-            .claim_taskflow_run(&intent.run_id, &fence, now_ms + 1, 60_000)
+            .claim_taskflow_run(
+                &intent.run_id,
+                &fence,
+                now_ms + 1,
+                /*lease_duration_ms*/ 60_000,
+            )
             .await
             .context("claim run")?;
         fixture
@@ -1058,14 +1069,17 @@ mod tests {
         let file = root.join("config.json");
         fs::write(&file, b"data")?;
         fs::set_permissions(&file, fs::Permissions::from_mode(0o600))?;
-        assert_eq!(super::read_protected_file(&file, 4, "config")?, b"data");
-        assert!(super::read_protected_file(&file, 3, "config").is_err());
-        assert!(super::read_protected_file(&root, 4, "config").is_err());
+        assert_eq!(
+            super::read_protected_file(&file, /*max_bytes*/ 4, "config")?,
+            b"data"
+        );
+        assert!(super::read_protected_file(&file, /*max_bytes*/ 3, "config").is_err());
+        assert!(super::read_protected_file(&root, /*max_bytes*/ 4, "config").is_err());
         let link = root.join("link.json");
         std::os::unix::fs::symlink(&file, &link)?;
-        assert!(super::read_protected_file(&link, 4, "config").is_err());
+        assert!(super::read_protected_file(&link, /*max_bytes*/ 4, "config").is_err());
         fs::set_permissions(&file, fs::Permissions::from_mode(0o640))?;
-        assert!(super::read_protected_file(&file, 4, "config").is_err());
+        assert!(super::read_protected_file(&file, /*max_bytes*/ 4, "config").is_err());
         Ok(())
     }
 
@@ -1125,7 +1139,7 @@ mod tests {
         let statement = HttpProviderEffectContractAttestation::statement_for(
             "agentd-product-effect-contract",
             &contract_digest,
-            1,
+            /*authority_epoch*/ 1,
         );
         let contract_signature = contract_signer.sign(&statement).to_bytes();
         let revocations_file = fixture
@@ -1419,13 +1433,15 @@ mod tests {
                 .execute_authorized_taskflow_effect(
                     &host.authority,
                     &mut NoProviderContact,
-                    &absent,
-                    WIRE,
-                    &fence,
-                    &absent_grant,
-                    &binding,
-                    "settled-absent-dispatch",
-                    now_ms + 25,
+                    AuthorizedTaskFlowEffectInput {
+                        intent: &absent,
+                        wire_payload: WIRE,
+                        fence: &fence,
+                        signed_grant: &absent_grant,
+                        expected_binding: &binding,
+                        command_id: "settled-absent-dispatch",
+                        now_ms: now_ms + 25,
+                    },
                 )
                 .await,
             Err(AuthorizedEffectError::Driver(

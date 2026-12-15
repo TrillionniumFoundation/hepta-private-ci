@@ -9,6 +9,7 @@ codex_rust_crate(
         "fixtures/AUTHBUS_SOURCE_MANIFEST.v1.json",
     ],
     crate_name = "codex_hepta_contracts",
+    integration_compile_data_extra = ["//qualification/codex-exec-p2e:corpus.json"],
     # Exact G4/G5 caller files inspected by callers_manifest_tests.rs.
     test_data_extra = [
         "//codex-rs/app-server:src/request_processors/thread_delete.rs",
@@ -43,6 +44,10 @@ codex_rust_crate(
         "//codex-rs/state:src/runtime/queued_items.rs",
         "//codex-rs/state:src/runtime/queued_items_tests.rs",
         "//codex-rs/thread-store:src/store.rs",
+    ],
+    windows_unit_test_namespaces = [
+        "final_use::store::windows::tests::",
+        "authority_lease::windows::tests::",
     ],
 )
 

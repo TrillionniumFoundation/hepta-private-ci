@@ -14,6 +14,7 @@ use codex_hepta_automation::AuthorizedEffectOutcome;
 use codex_hepta_automation::AuthorizedEffectRecovery;
 use codex_hepta_automation::AuthorizedEffectRecoveryResult;
 use codex_hepta_automation::AuthorizedProviderEffectLookup;
+use codex_hepta_automation::AuthorizedTaskFlowEffectInput;
 use codex_hepta_automation::AutomationStore;
 use codex_hepta_automation::HCSN_SUPERVISOR_SCHEMA_VERSION;
 use codex_hepta_automation::HcsnJobEvidenceV1;
@@ -98,7 +99,14 @@ impl Fixture {
         .expect("authority");
         Self {
             layout: registry.register(manifest).expect("register agent").layout,
-            owner: TaskFlowFence::new(agent, "hcsn-owner", 1, 1, "hcsn-fence").expect("fence"),
+            owner: TaskFlowFence::new(
+                agent,
+                "hcsn-owner",
+                /*owner_epoch*/ 1,
+                /*generation*/ 1,
+                "hcsn-fence",
+            )
+            .expect("fence"),
             issuer,
             authority,
             _root: directory,
@@ -140,7 +148,7 @@ impl Fixture {
     ) -> AuthorizedEffectIntent {
         let definition = TaskFlowDefinition::new(
             run_id,
-            1,
+            /*version*/ 1,
             "effect",
             vec![
                 TaskFlowNodeSpec::effect("effect", action.operation_id(), "hcsn-supervisor-v1"),
@@ -156,7 +164,7 @@ impl Fixture {
         )
         .expect("definition");
         store
-            .register_taskflow_definition(&definition, &self.owner, 10)
+            .register_taskflow_definition(&definition, &self.owner, /*registered_at_ms*/ 10)
             .await
             .expect("definition");
         store
@@ -166,12 +174,17 @@ impl Fixture {
                 definition.version,
                 definition.definition_digest(),
                 "hcsn-thread",
-                10,
+                /*created_at_ms*/ 10,
             )
             .await
             .expect("run");
         let claimed = store
-            .claim_taskflow_run(run_id, &self.owner, 20, 1_000)
+            .claim_taskflow_run(
+                run_id,
+                &self.owner,
+                /*now_ms*/ 20,
+                /*lease_duration_ms*/ 1_000,
+            )
             .await
             .expect("claim run");
         store
@@ -182,7 +195,7 @@ impl Fixture {
                     self.owner.clone(),
                     claimed.revision,
                     TaskFlowTransition::Start,
-                    21,
+                    /*now_ms*/ 21,
                 )
                 .expect("start command"),
             )
@@ -207,12 +220,12 @@ impl Fixture {
             .prepare_taskflow_step(
                 run_id,
                 "effect",
-                1,
+                /*attempt*/ 1,
                 &self.owner,
                 &digest,
                 &effect.payload_digest,
                 &format!("{run_id}:prepare"),
-                22,
+                /*now_ms*/ 22,
             )
             .await
             .expect("prepare step");
@@ -220,12 +233,12 @@ impl Fixture {
             .claim_taskflow_step(
                 run_id,
                 "effect",
-                1,
+                /*attempt*/ 1,
                 &self.owner,
                 &digest,
                 &effect.payload_digest,
                 &format!("{run_id}:claim"),
-                23,
+                /*now_ms*/ 23,
             )
             .await
             .expect("claim step");
@@ -301,13 +314,15 @@ async fn signed_dispatch_reopens_without_relaunch_and_distinct_cancel_reconciles
             .execute_authorized_taskflow_effect(
                 &fixture.authority,
                 &mut training,
-                &effect,
-                PAYLOAD,
-                &fixture.owner,
-                &invalid,
-                &binding,
-                "training-dispatch",
-                30,
+                AuthorizedTaskFlowEffectInput {
+                    intent: &effect,
+                    wire_payload: PAYLOAD,
+                    fence: &fixture.owner,
+                    signed_grant: &invalid,
+                    expected_binding: &binding,
+                    command_id: "training-dispatch",
+                    now_ms: 30,
+                },
             )
             .await,
         Err(AuthorizedEffectError::FinalUse(_))
@@ -318,13 +333,15 @@ async fn signed_dispatch_reopens_without_relaunch_and_distinct_cancel_reconciles
         .execute_authorized_taskflow_effect(
             &fixture.authority,
             &mut training,
-            &effect,
-            PAYLOAD,
-            &fixture.owner,
-            &signed,
-            &binding,
-            "training-dispatch",
-            30,
+            AuthorizedTaskFlowEffectInput {
+                intent: &effect,
+                wire_payload: PAYLOAD,
+                fence: &fixture.owner,
+                signed_grant: &signed,
+                expected_binding: &binding,
+                command_id: "training-dispatch",
+                now_ms: 30,
+            },
         )
         .await
         .expect("authorized dispatch");
@@ -338,7 +355,7 @@ async fn signed_dispatch_reopens_without_relaunch_and_distinct_cancel_reconciles
         .await
         .expect("reopen");
     let pending = reopened
-        .pending_authorized_taskflow_effects(8)
+        .pending_authorized_taskflow_effects(/*limit*/ 8)
         .await
         .expect("pending");
     assert_eq!(pending.len(), 1);
@@ -347,13 +364,15 @@ async fn signed_dispatch_reopens_without_relaunch_and_distinct_cancel_reconciles
             .execute_authorized_taskflow_effect(
                 &fixture.authority,
                 &mut training,
-                &effect,
-                PAYLOAD,
-                &fixture.owner,
-                &signed,
-                &binding,
-                "training-dispatch",
-                31,
+                AuthorizedTaskFlowEffectInput {
+                    intent: &effect,
+                    wire_payload: PAYLOAD,
+                    fence: &fixture.owner,
+                    signed_grant: &signed,
+                    expected_binding: &binding,
+                    command_id: "training-dispatch",
+                    now_ms: 31,
+                },
             )
             .await
             .is_err()
@@ -391,13 +410,15 @@ async fn signed_dispatch_reopens_without_relaunch_and_distinct_cancel_reconciles
         .execute_authorized_taskflow_effect(
             &fixture.authority,
             &mut cancellation,
-            &cancel_effect,
-            &cancel_payload,
-            &fixture.owner,
-            &cancel_grant,
-            &cancel_effect.final_use_binding().expect("cancel binding"),
-            "cancel-dispatch",
-            32,
+            AuthorizedTaskFlowEffectInput {
+                intent: &cancel_effect,
+                wire_payload: &cancel_payload,
+                fence: &fixture.owner,
+                signed_grant: &cancel_grant,
+                expected_binding: &cancel_effect.final_use_binding().expect("cancel binding"),
+                command_id: "cancel-dispatch",
+                now_ms: 32,
+            },
         )
         .await
         .expect("authorized cancellation");
@@ -417,7 +438,7 @@ async fn signed_dispatch_reopens_without_relaunch_and_distinct_cancel_reconciles
             effect.attempt,
             &fixture.owner,
             AuthorizedEffectRecovery::Observed(terminal),
-            33,
+            /*observed_at_ms*/ 33,
         )
         .await
         .expect("recover original attempt");
@@ -427,7 +448,7 @@ async fn signed_dispatch_reopens_without_relaunch_and_distinct_cancel_reconciles
     ));
     assert!(
         reopened
-            .pending_authorized_taskflow_effects(8)
+            .pending_authorized_taskflow_effects(/*limit*/ 8)
             .await
             .expect("settled scan")
             .is_empty()

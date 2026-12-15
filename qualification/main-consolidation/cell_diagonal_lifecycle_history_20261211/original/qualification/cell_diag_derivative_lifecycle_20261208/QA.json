@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.diag-lifecycle.readback-qa.v1",
+  "all_checks_passed": true,
+  "frozen_files_verified": 19,
+  "result_artifacts_verified": 45,
+  "checks": [
+    {
+      "case": "diag_ssm_ordinary_17",
+      "coordinates": 46,
+      "archived_fd_grid_count": 3,
+      "max_abs_vs_archived_bptt": 1.1102230246251565e-16,
+      "max_abs_vs_archived_fd": 3.24573001808659e-09,
+      "proposal_bytes_equal": true,
+      "pending_ticket_bytes_equal": true
+    },
+    {
+      "case": "diag_ssm_ordinary_29",
+      "coordinates": 46,
+      "archived_fd_grid_count": 3,
+      "max_abs_vs_archived_bptt": 2.7755575615628914e-17,
+      "max_abs_vs_archived_fd": 2.2697768109480876e-09,
+      "proposal_bytes_equal": true,
+      "pending_ticket_bytes_equal": true
+    }
+  ],
+  "observed_worker_pids": [
+    2133,
+    2138
+  ],
+  "refusals_verified": 17,
+  "calls": {
+    "__init__": {
+      "attempted": 4,
+      "returned": 4,
+      "nonnull_returned": 0
+    },
+    "initial_state": {
+      "attempted": 8,
+      "returned": 8,
+      "nonnull_returned": 8
+    },
+    "_step": {
+      "attempted": 20,
+      "returned": 20,
+      "nonnull_returned": 20
+    },
+    "_head": {
+      "attempted": 4,
+      "returned": 4,
+      "nonnull_returned": 4
+    },
+    "_coarsened_loss_and_gradient": {
+      "attempted": 4,
+      "returned": 4,
+      "nonnull_returned": 4
+    },
+    "forward": {
+      "attempted": 0,
+      "returned": 0,
+      "nonnull_returned": 0
+    },
+    "loss_and_grads": {
+      "attempted": 0,
+      "returned": 0,
+      "nonnull_returned": 0
+    },
+    "fit_step": {
+      "attempted": 0,
+      "returned": 0,
+      "nonnull_returned": 0
+    }
+  },
+  "scope": "Independent byte/array/log inspection only; zero model import, construction, operator, backward, optimizer or finite-difference execution"
+}

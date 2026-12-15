@@ -1,0 +1,361 @@
+{
+  "actual_cloud_results_read": false,
+  "training_performed": false,
+  "checks": [
+    {
+      "name": "source_sha_exact",
+      "pass": true
+    },
+    {
+      "name": "original_protocol_sha",
+      "pass": true
+    },
+    {
+      "name": "original_module_sha_manifest",
+      "pass": true
+    },
+    {
+      "name": "embedded_module_identity.operators",
+      "pass": true
+    },
+    {
+      "name": "embedded_module_identity.preflight",
+      "pass": true
+    },
+    {
+      "name": "embedded_module_identity.experiment",
+      "pass": true
+    },
+    {
+      "name": "fixture_archive_identity.train_fixture.npz",
+      "pass": true
+    },
+    {
+      "name": "fixture_keys.train_fixture.npz",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.train_fixture.npz.train_raw",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.train_fixture.npz.train_label",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.train_fixture.npz.test_raw",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.train_fixture.npz.test_label",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.train_fixture.npz.fit_index",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.train_fixture.npz.val_index",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.train_fixture.npz.mean",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.train_fixture.npz.std",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.train_fixture.npz.native_coeff32",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.train_fixture.npz.inverse_coeff32",
+      "pass": true
+    },
+    {
+      "name": "fixture_archive_identity.gpu_math_fixture.npz",
+      "pass": true
+    },
+    {
+      "name": "fixture_keys.gpu_math_fixture.npz",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.gpu_math_fixture.npz.native_coeff32",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.gpu_math_fixture.npz.inverse_coeff32",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.gpu_math_fixture.npz.native_x",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.gpu_math_fixture.npz.native_gold",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.gpu_math_fixture.npz.inverse_z",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.gpu_math_fixture.npz.inverse_gold",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.gpu_math_fixture.npz.phase",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.gpu_math_fixture.npz.drive",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.gpu_math_fixture.npz.state",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.gpu_math_fixture.npz.exact_long",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.gpu_math_fixture.npz.exact_d_long",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.gpu_math_fixture.npz.price_long",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.gpu_math_fixture.npz.price_d_long",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.gpu_math_fixture.npz.exact_short",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.gpu_math_fixture.npz.exact_d_short",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.gpu_math_fixture.npz.price_short",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.gpu_math_fixture.npz.price_d_short",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.gpu_math_fixture.npz.plain_rk4_23",
+      "pass": true
+    },
+    {
+      "name": "fixture_array_identity.gpu_math_fixture.npz.native_rk4_23",
+      "pass": true
+    },
+    {
+      "name": "old_split_sizes",
+      "pass": true
+    },
+    {
+      "name": "old_split_disjoint_cover",
+      "pass": true
+    },
+    {
+      "name": "fit_only_mean_recomputed",
+      "pass": true
+    },
+    {
+      "name": "fit_only_std_recomputed",
+      "pass": true
+    },
+    {
+      "name": "valid_known_labels",
+      "pass": true
+    },
+    {
+      "name": "self_test.flow_value.long",
+      "pass": true,
+      "details": {
+        "max_error": 6.661338147750939e-16
+      }
+    },
+    {
+      "name": "self_test.flow_semigroup.long",
+      "pass": true
+    },
+    {
+      "name": "self_test.flow_value.short",
+      "pass": true,
+      "details": {
+        "max_error": 7.771561172376096e-16
+      }
+    },
+    {
+      "name": "self_test.flow_semigroup.short",
+      "pass": true
+    },
+    {
+      "name": "self_test.rk4_fixture.plain_rk4_23",
+      "pass": true,
+      "details": {
+        "max_error": 0.0
+      }
+    },
+    {
+      "name": "self_test.rk4_fixture.native_rk4_23",
+      "pass": true,
+      "details": {
+        "max_error": 6.240665983980875e-09
+      }
+    },
+    {
+      "name": "self_test.zero_head.plain_exact",
+      "pass": true
+    },
+    {
+      "name": "self_test.phase_norm.plain_exact",
+      "pass": true
+    },
+    {
+      "name": "self_test.parameter_count.plain_exact",
+      "pass": true
+    },
+    {
+      "name": "self_test.zero_head.plain_RK4",
+      "pass": true
+    },
+    {
+      "name": "self_test.phase_norm.plain_RK4",
+      "pass": true
+    },
+    {
+      "name": "self_test.parameter_count.plain_RK4",
+      "pass": true
+    },
+    {
+      "name": "self_test.zero_head.additive_native_RK4",
+      "pass": true
+    },
+    {
+      "name": "self_test.phase_norm.additive_native_RK4",
+      "pass": true
+    },
+    {
+      "name": "self_test.parameter_count.additive_native_RK4",
+      "pass": true
+    },
+    {
+      "name": "self_test.zero_head.price_conjugate_exact",
+      "pass": true
+    },
+    {
+      "name": "self_test.phase_norm.price_conjugate_exact",
+      "pass": true
+    },
+    {
+      "name": "self_test.parameter_count.price_conjugate_exact",
+      "pass": true
+    },
+    {
+      "name": "self_test.zero_head.plain_exact_short",
+      "pass": true
+    },
+    {
+      "name": "self_test.phase_norm.plain_exact_short",
+      "pass": true
+    },
+    {
+      "name": "self_test.parameter_count.plain_exact_short",
+      "pass": true
+    },
+    {
+      "name": "self_test.zero_head.plain_exact_even",
+      "pass": true
+    },
+    {
+      "name": "self_test.phase_norm.plain_exact_even",
+      "pass": true
+    },
+    {
+      "name": "self_test.parameter_count.plain_exact_even",
+      "pass": true
+    },
+    {
+      "name": "self_test.zero_head.tanh_tied_bias",
+      "pass": true
+    },
+    {
+      "name": "self_test.parameter_count.tanh_tied_bias",
+      "pass": true
+    },
+    {
+      "name": "self_test.zero_head.tanh_full_bias",
+      "pass": true
+    },
+    {
+      "name": "self_test.parameter_count.tanh_full_bias",
+      "pass": true
+    },
+    {
+      "name": "self_test.parameter_snapshot.parameter_names",
+      "pass": true
+    },
+    {
+      "name": "self_test.parameter_snapshot.parameter_bytes.input.weight",
+      "pass": true
+    },
+    {
+      "name": "self_test.parameter_snapshot.parameter_finite.input.weight",
+      "pass": true
+    },
+    {
+      "name": "self_test.parameter_snapshot.parameter_bytes.input.bias",
+      "pass": true
+    },
+    {
+      "name": "self_test.parameter_snapshot.parameter_finite.input.bias",
+      "pass": true
+    },
+    {
+      "name": "self_test.parameter_snapshot.parameter_bytes.recurrent.weight",
+      "pass": true
+    },
+    {
+      "name": "self_test.parameter_snapshot.parameter_finite.recurrent.weight",
+      "pass": true
+    },
+    {
+      "name": "self_test.parameter_snapshot.parameter_bytes.head.weight",
+      "pass": true
+    },
+    {
+      "name": "self_test.parameter_snapshot.parameter_finite.head.weight",
+      "pass": true
+    },
+    {
+      "name": "self_test.parameter_snapshot.parameter_bytes.head.bias",
+      "pass": true
+    },
+    {
+      "name": "self_test.parameter_snapshot.parameter_finite.head.bias",
+      "pass": true
+    },
+    {
+      "name": "self_test.parameter_snapshot_count",
+      "pass": true
+    },
+    {
+      "name": "self_test.corrupt_parameter_sha_rejected",
+      "pass": true
+    }
+  ],
+  "passed": true,
+  "validator_sha256": "2ff3a96c73f3f082bdd110866415d6e75f23174f79d2aa76e969b6b1b71605f3",
+  "forward_sha256": "5e1f0c505e4fdcf9cb0f78795836644a48fbd9d3cafcbc6c94bebf429197271f"
+}

@@ -75,8 +75,8 @@ fn production_authority(owner: AgentId) -> ProductionAuthorityLease {
     ProductionAuthorityLease::from_verified_parts(
         owner,
         Sha256Digest::for_bytes(b"real-target-production-grant"),
-        90,
-        100,
+        /*authority_epoch*/ 90,
+        /*owner_epoch*/ 100,
         unix_seconds() + 3_600,
         ProductionAuthorityToken::from_verified_bytes(b"real-target-production-token".to_vec())
             .expect("token"),
@@ -127,7 +127,7 @@ fn operation(
         StableId::new(COGNITIVE_SOURCE_DESTINATION_V1).expect("destination"),
         Digest32::of_bytes(payload.as_bytes()),
         scope_digest(draft),
-        Generation::new(1).expect("policy generation"),
+        Generation::new(/*value*/ 1).expect("policy generation"),
         predecessor,
     )
     .expect("operation intent")
@@ -253,6 +253,9 @@ impl crate::FinalUseProductionOutboxTarget for LostAckTarget {
                 CognitiveSourceTerminalObservation::Quarantined { reason } => {
                     ProductionTerminalObservation::Quarantined { reason }
                 }
+                CognitiveSourceTerminalObservation::Indeterminate { reason } => {
+                    ProductionTerminalObservation::Indeterminate { reason }
+                }
                 CognitiveSourceTerminalObservation::Unavailable { reason } => {
                     ProductionTerminalObservation::Unavailable { reason }
                 }
@@ -272,7 +275,13 @@ async fn destination_recomputes_full_semantics_and_deduplicates_exact_replay() {
 
     let operation_id = "operation:cognitive-dedupe";
     let (draft, payload) = source_payload(operation_id, b"stable-source-content");
-    let intent = operation(&owner, operation_id, &payload, &draft, None);
+    let intent = operation(
+        &owner,
+        operation_id,
+        &payload,
+        &draft,
+        /*predecessor*/ None,
+    );
     let request = direct_request(&intent, payload);
 
     let first = target.dispatch(request.clone()).await;
@@ -298,10 +307,10 @@ async fn destination_recomputes_full_semantics_and_deduplicates_exact_replay() {
 #[tokio::test]
 async fn predecessor_mismatch_is_deterministic_not_applied_inside_destination_transaction() {
     let temp = TempDir::new().expect("temp");
-    let store = store(&temp).await;
-    let owner = store.owner_agent_id().clone();
+    let database = store(&temp).await;
+    let owner = database.owner_agent_id().clone();
     let target =
-        CognitiveSourceOutboxTarget::new(store, CognitiveAccess::agent_private(owner.clone()))
+        CognitiveSourceOutboxTarget::new(database, CognitiveAccess::agent_private(owner.clone()))
             .expect("target");
 
     let operation_id = "operation:cognitive-predecessor-mismatch";
@@ -310,14 +319,43 @@ async fn predecessor_mismatch_is_deterministic_not_applied_inside_destination_tr
     let intent = operation(&owner, operation_id, &payload, &draft, Some(predecessor));
     let request = direct_request(&intent, payload);
 
-    assert!(matches!(
-        target.dispatch(request.clone()).await,
-        ProductionTargetOutcome::NotApplied { .. }
-    ));
+    let first = target.dispatch(request.clone()).await;
+    assert!(matches!(first, ProductionTargetOutcome::NotApplied { .. }));
+    drop(target);
+    let reopened =
+        CognitiveSourceOutboxTarget::new(store(&temp).await, CognitiveAccess::agent_private(owner))
+            .expect("reopened target");
     assert_eq!(
-        target.observe_terminal(&request).await,
+        reopened.observe_terminal(&request).await,
         CognitiveSourceTerminalObservation::NotApplied
     );
+    assert_eq!(reopened.dispatch(request).await, first);
+}
+
+#[tokio::test]
+async fn absent_destination_record_does_not_prove_an_operation_was_not_applied() {
+    let temp = TempDir::new().expect("temp");
+    let store = store(&temp).await;
+    let owner = store.owner_agent_id().clone();
+    let target =
+        CognitiveSourceOutboxTarget::new(store, CognitiveAccess::agent_private(owner.clone()))
+            .expect("target");
+
+    let operation_id = "operation:cognitive-not-yet-entered";
+    let (draft, payload) = source_payload(operation_id, b"not-yet-entered");
+    let intent = operation(
+        &owner,
+        operation_id,
+        &payload,
+        &draft,
+        /*predecessor*/ None,
+    );
+    let request = direct_request(&intent, payload);
+
+    assert!(matches!(
+        target.observe_terminal(&request).await,
+        CognitiveSourceTerminalObservation::Indeterminate { .. }
+    ));
 }
 
 #[tokio::test]
@@ -331,7 +369,7 @@ async fn full_durable_final_use_slice_reconciles_lost_ack_without_redispatch()
         production_authority(owner.clone()),
         &AllowVerifier,
         "production:h4:real-cognitive-source",
-        1,
+        /*generation*/ 1,
     )
     .await
     .expect("production writer");
@@ -350,7 +388,13 @@ async fn full_durable_final_use_slice_reconciles_lost_ack_without_redispatch()
     let (draft, payload) = source_payload(operation_id, b"durable-real-effect");
     let queued = writer
         .prepare_operation(
-            operation(&owner, operation_id, &payload, &draft, None),
+            operation(
+                &owner,
+                operation_id,
+                &payload,
+                &draft,
+                /*predecessor*/ None,
+            ),
             COGNITIVE_SOURCE_TOPIC_V1,
             &payload,
         )
@@ -375,7 +419,7 @@ async fn full_durable_final_use_slice_reconciles_lost_ack_without_redispatch()
 
     assert_eq!(
         dispatcher
-            .reconcile(&writer, 8)
+            .reconcile(&writer, /*limit*/ 8)
             .await
             .expect("observer-only reconciliation"),
         1
@@ -390,7 +434,7 @@ async fn full_durable_final_use_slice_reconciles_lost_ack_without_redispatch()
     );
     let retained = terminal_journal_tests::retained_journal(&store, operation_id).await?;
     assert_eq!(retained, expected);
-    assert_eq!(dispatcher.reconcile(&writer, 8).await?, 0);
+    assert_eq!(dispatcher.reconcile(&writer, /*limit*/ 8).await?, 0);
 
     drop(dispatcher);
     drop(real_target);
@@ -407,3 +451,127 @@ async fn full_durable_final_use_slice_reconciles_lost_ack_without_redispatch()
 
 #[path = "production_terminal_journal_tests.rs"]
 mod terminal_journal_tests;
+
+// This synthetic observer checks discovery order, not external effects.
+#[derive(Debug, Default)]
+struct UnavailablePrefixTarget {
+    observed: std::sync::Mutex<Vec<String>>,
+    dispatches: std::sync::atomic::AtomicUsize,
+}
+
+impl ProductionOutboxTarget for UnavailablePrefixTarget {
+    fn dispatch<'a>(&'a self, _request: ProductionDispatchRequest) -> ProductionDispatchFuture<'a> {
+        self.dispatches
+            .fetch_add(/*val*/ 1, std::sync::atomic::Ordering::SeqCst);
+        Box::pin(async {
+            ProductionTargetOutcome::Indeterminate {
+                reason: "synthetic target has no terminal observation yet".to_string(),
+            }
+        })
+    }
+}
+
+impl crate::FinalUseProductionOutboxTarget for UnavailablePrefixTarget {
+    fn destination_id(&self) -> &str {
+        COGNITIVE_SOURCE_DESTINATION_V1
+    }
+
+    fn observe_terminal<'a>(
+        &'a self,
+        request: &'a ProductionDispatchRequest,
+    ) -> ProductionTerminalObservationFuture<'a> {
+        Box::pin(async move {
+            let mut seen = self.observed.lock().expect("observer log");
+            let blocked = seen
+                .first()
+                .is_none_or(|first| first == &request.occurrence_key);
+            seen.push(request.occurrence_key.clone());
+            if blocked {
+                ProductionTerminalObservation::Unavailable {
+                    reason: "oldest observed identity remains unavailable".to_string(),
+                }
+            } else {
+                ProductionTerminalObservation::NotApplied {
+                    reason: "synthetic observer establishes no effect for the other identity"
+                        .to_string(),
+                }
+            }
+        })
+    }
+}
+
+#[tokio::test]
+async fn same_destination_unavailable_prefix_does_not_starve_later_operation() {
+    let temp = TempDir::new().expect("temp");
+    let store = store(&temp).await;
+    let owner = store.owner_agent_id().clone();
+    let writer = ProductionDurableWriter::open(
+        store,
+        production_authority(owner.clone()),
+        &AllowVerifier,
+        "production:h4:fairness-regression",
+        /*generation*/ 1,
+    )
+    .await
+    .expect("writer");
+    let target = Arc::new(UnavailablePrefixTarget::default());
+    let issuer = SigningKey::from_bytes(&[91; 32]);
+    let dispatcher =
+        ProductionFinalUseOutboxDispatcher::attach(final_use(&temp, &issuer), target.clone());
+    for operation_id in ["operation:fairness-a", "operation:fairness-b"] {
+        let (draft, payload) = source_payload(operation_id, operation_id.as_bytes());
+        let queued = writer
+            .prepare_operation(
+                operation(&owner, operation_id, &payload, &draft, None),
+                COGNITIVE_SOURCE_TOPIC_V1,
+                &payload,
+            )
+            .await
+            .expect("prepare immutable operation");
+        let binding = writer
+            .final_use_binding(&queued, COGNITIVE_SOURCE_DESTINATION_V1)
+            .await
+            .expect("binding");
+        let signed = signed_final_use(&issuer, binding.clone(), operation_id);
+        let receipt = dispatcher
+            .dispatch(&writer, &signed, &binding, queued)
+            .await
+            .expect("dispatch");
+        assert_eq!(receipt.state, LocalOutcomeState::Indeterminate);
+    }
+    assert_eq!(
+        dispatcher
+            .reconcile(&writer, /*limit*/ 1)
+            .await
+            .expect("first bounded pass"),
+        0
+    );
+    let second = dispatcher
+        .clone()
+        .reconcile(&writer, /*limit*/ 1)
+        .await
+        .expect("second bounded pass");
+    let seen = target.observed.lock().expect("observer log").clone();
+    assert_eq!(seen.len(), 2, "one observer call per pass");
+    assert_ne!(
+        seen[0], seen[1],
+        "unavailable prefix must not hide later identity"
+    );
+    assert_eq!(second, 1);
+    assert_eq!(
+        target.dispatches.load(std::sync::atomic::Ordering::SeqCst),
+        2,
+        "reconciliation must never dispatch"
+    );
+    assert_eq!(
+        writer.status(&seen[0]).await.expect("blocked status"),
+        LocalOutcomeState::Indeterminate
+    );
+    assert_eq!(
+        writer.status(&seen[1]).await.expect("later status"),
+        LocalOutcomeState::Rejected
+    );
+}
+
+#[path = "production_reconciliation_fairness_tests.rs"]
+mod reconciliation_fairness_tests;

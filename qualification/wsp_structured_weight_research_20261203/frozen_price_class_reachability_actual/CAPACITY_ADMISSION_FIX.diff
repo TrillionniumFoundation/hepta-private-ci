@@ -1,0 +1,107 @@
+--- before/certify.py
++++ after/certify.py
+@@ -231,14 +231,21 @@
+     args=ap.parse_args(); pp=Path(args.protocol); pr=pp.read_bytes()
+     need(sha(pr)==args.sha256,'frozen protocol SHA'); p=parse(pr)
+     need(p['status']=='APPROVED_FIXED_CALCULATION' and sys.flags.optimize==0,'single approved fixed calculation')
+-    out=Path(p['output']); out.mkdir(parents=True,exist_ok=False)
+-    need(out.resolve().stat().st_dev!=Path('/tmp').stat().st_dev and shutil.disk_usage(out).free>=2*1024**3,'work volume and2GiB free-space admission')
+-    reserve=out/'EMERGENCY_RECEIPT.reserve'; handle=reserve.open('xb'); os.posix_fallocate(handle.fileno(),0,1024**2); handle.close()
++    out=Path(p['output']); out_owned=False
++    reserve=out/'EMERGENCY_RECEIPT.reserve'; reserve_owned=False
++    result=None; error=None; members=[]; archive=None; archive_pin=None
+     resource.setrlimit(resource.RLIMIT_CPU,(6,7))
+     def expired(signum,frame): raise TimeoutError('18wall emergency alarm')
+-    signal.signal(signal.SIGALRM,expired); signal.alarm(18)
+-    result=None; error=None; members=[]; archive=None
++    signal.signal(signal.SIGALRM,expired)
++    signal.setitimer(signal.ITIMER_REAL,max(.001,18-(time.monotonic()-ENTRY_WALL)))
+     try:
++        out.mkdir(parents=True,exist_ok=False); out_owned=True
++        need(out.resolve().stat().st_dev!=Path('/tmp').stat().st_dev and shutil.disk_usage(out).free>=2*1024**3,'work volume and2GiB free-space admission')
++        with reserve.open('xb') as handle:
++            reserve_owned=True
++            os.posix_fallocate(handle.fileno(),0,1024**2)
++            handle.flush(); os.fsync(handle.fileno())
++        need(reserve.stat().st_size==1024**2 and reserve.stat().st_blocks*512>=1024**2,'allocated receipt reserve')
+         raw={}
+         for name,spec in p['inputs'].items():
+             b=Path(spec['path']).read_bytes(); need({'bytes':len(b),'sha256':sha(b)}=={k:spec[k] for k in ('bytes','sha256')},'input pin:'+name);raw[name]=b
+@@ -252,35 +259,57 @@
+         for name,spec in p['sources'].items():
+             need(pin(pp.parent/name)==spec,'unchanged source:'+name)
+     except BaseException as e:
+-        if reserve.exists(): reserve.unlink()
+         error={'type':type(e).__name__,'message':str(e),'traceback':traceback.format_exc(),'counts':dict(COUNTS)}
+-        write(out/'FAILURE.json',error)
++        if reserve_owned:
++            try:
++                reserve.unlink(); reserve_owned=False
++            except BaseException as release_error:
++                error['reserve_release_error']=str(release_error)
++        if out_owned:
++            try:
++                write(out/'FAILURE.json',error)
++            except BaseException as write_error:
++                error['failure_artifact_write_error']=str(write_error)
+     try:
+-        for f in sorted(out.iterdir()):
+-            if f.name==reserve.name: continue
+-            need(f.is_file() and not f.is_symlink(),'regular evidence file')
+-            members.append({'name':f.name,**pin(f)})
+-        write(out/'SCIENTIFIC_MANIFEST.json',{'files':members})
+-        archive=out/'RETAINED_OUTPUTS.zip'
+-        with zipfile.ZipFile(archive,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+-            for row in members: z.write(out/row['name'],row['name'])
+-        archive_pin=pin(archive)
++        if out_owned:
++            for f in sorted(out.iterdir()):
++                if f.name==reserve.name: continue
++                need(f.is_file() and not f.is_symlink(),'regular evidence file')
++                members.append({'name':f.name,**pin(f)})
++            write(out/'SCIENTIFIC_MANIFEST.json',{'files':members})
++            archive=out/'RETAINED_OUTPUTS.zip'
++            with zipfile.ZipFile(archive,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
++                for row in members: z.write(out/row['name'],row['name'])
++            archive_pin=pin(archive)
+     except BaseException as e:
+-        if reserve.exists(): reserve.unlink()
+         error=error or {'type':type(e).__name__,'message':str(e),'phase':'retention','traceback':traceback.format_exc()}
+-        archive_pin=pin(archive) if archive is not None and archive.exists() else None
+-    if reserve.exists(): reserve.unlink()
+-    final_result_pin=pin(out/'RESULT.json') if (out/'RESULT.json').exists() else None
++    if reserve_owned:
++        try:
++            reserve.unlink(); reserve_owned=False
++        except BaseException as e:
++            error=error or {'type':type(e).__name__,'message':str(e),'phase':'reserve_release'}
++    final_result_pin=None
++    try:
++        if out_owned and (out/'RESULT.json').exists(): final_result_pin=pin(out/'RESULT.json')
++    except BaseException as e:
++        error=error or {'type':type(e).__name__,'message':str(e),'phase':'final_result_hash'}
+     cpu=time.process_time(); wall=time.monotonic()-ENTRY_WALL
+-    passed=result is not None and error is None and cpu<=5 and wall<=15
+-    signal.alarm(0)
++    passed=result is not None and error is None and archive_pin is not None and cpu<=5 and wall<=15
++    signal.setitimer(signal.ITIMER_REAL,0)
+     receipt={'status':'COMPLETE_WITHIN_BUDGET' if passed else 'FAILED_RETAINED','error':error,
+              'CPU_seconds':cpu,'wall_seconds':wall,'counts':dict(COUNTS),'protocol_sha256':args.sha256,
+              'result':final_result_pin,'retained_archive':archive_pin,
+              'cost_scope':'Whole single process through scientific writes, all source/input/output hashes, ZIP and receipt reserve release; final small cost write/readback/print/exit excluded.',
+-             'children_created':0,'automatic_retries':0}
+-    write(out/'COMPLETE_COST.json',receipt)
+-    print(json.dumps({'status':receipt['status'],'CPU_seconds':cpu,'wall_seconds':wall,'error':error},sort_keys=True),flush=True)
++             'children_created':0,'automatic_retries':0,'output_directory_owned':out_owned}
++    if out_owned:
++        try:
++            write(out/'COMPLETE_COST.json',receipt)
++        except BaseException as e:
++            passed=False
++            receipt.update(status='FAILED_FINAL_RECEIPT_WRITE',final_receipt_error=str(e))
++    # A failed admission never mutates a pre-existing output directory. stdout
++    # retains the observed cost if a filesystem receipt cannot be written.
++    print(json.dumps(receipt,sort_keys=True,allow_nan=False),flush=True)
+     return 0 if passed else 1
+ 
+ if __name__=='__main__':

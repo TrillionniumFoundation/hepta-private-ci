@@ -45,6 +45,12 @@ use crate::MemoryFederationScopeKind;
 use crate::ObjectiveStartOutcome;
 use crate::SessionIngress;
 
+#[path = "client_dev_memory.rs"]
+mod dev_memory;
+
+#[path = "client_evidence.rs"]
+mod evidence;
+
 pub struct AgentdClient {
     socket_path: PathBuf,
     expected_agent_id: AgentId,
@@ -244,66 +250,6 @@ impl AgentdClient {
             AgentdPayload::AuthBusTextStatus(status) => Ok(status),
             payload => unexpected(payload),
         }
-    }
-
-    pub async fn append_kernel_evidence(
-        &self,
-        request: crate::KernelEvidenceAppendIngress,
-    ) -> Result<codex_hepta_evidence::EvidenceId, AgentdError> {
-        let result = match self
-            .send(AgentdRequest {
-                schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
-                request_id: self.request_id(),
-                spawn_generation: self.spawn_generation,
-                method: crate::AgentdMethod::KernelEvidenceAppend { request },
-            })
-            .await?
-            .payload
-        {
-            AgentdPayload::KernelEvidenceResult(result) => result,
-            payload => return unexpected(payload),
-        };
-        Ok(serde_json::from_str(&result.json)?)
-    }
-
-    pub async fn query_kernel_evidence(
-        &self,
-        request: crate::KernelEvidenceQueryV1,
-    ) -> Result<Vec<codex_hepta_evidence::EvidenceReferenceV1>, AgentdError> {
-        let result = match self
-            .send(AgentdRequest {
-                schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
-                request_id: self.request_id(),
-                spawn_generation: self.spawn_generation,
-                method: crate::AgentdMethod::KernelEvidenceQuery { request },
-            })
-            .await?
-            .payload
-        {
-            AgentdPayload::KernelEvidenceResult(result) => result,
-            payload => return unexpected(payload),
-        };
-        Ok(serde_json::from_str(&result.json)?)
-    }
-
-    pub async fn verify_kernel_evidence(
-        &self,
-        request: crate::KernelEvidenceVerifyV1,
-    ) -> Result<codex_hepta_evidence::EvidenceDispositionV1, AgentdError> {
-        let result = match self
-            .send(AgentdRequest {
-                schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
-                request_id: self.request_id(),
-                spawn_generation: self.spawn_generation,
-                method: crate::AgentdMethod::KernelEvidenceVerify { request },
-            })
-            .await?
-            .payload
-        {
-            AgentdPayload::KernelEvidenceResult(result) => result,
-            payload => return unexpected(payload),
-        };
-        Ok(serde_json::from_str(&result.json)?)
     }
 
     pub async fn events(&self, after_cursor: u64, limit: u16) -> Result<EventBatch, AgentdError> {
@@ -711,6 +657,38 @@ impl AgentdClient {
             .payload
         {
             AgentdPayload::MemoryFederationStatus { capability } => Ok(capability),
+            payload => unexpected(payload),
+        }
+    }
+
+    pub async fn memory_cell_read_start(
+        &self,
+        request: codex_hepta_agent_protocol::MemoryCellReadIngress,
+    ) -> Result<codex_hepta_agent_protocol::MemoryCellReadSnapshot, AgentdError> {
+        let request = AgentdRequest {
+            schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+            request_id: self.request_id(),
+            spawn_generation: self.spawn_generation,
+            method: crate::AgentdMethod::MemoryCellReadStart { request },
+        };
+        match self.send(request).await?.payload {
+            AgentdPayload::MemoryCellRead(snapshot) => Ok(snapshot),
+            payload => unexpected(payload),
+        }
+    }
+
+    pub async fn memory_cell_read_status(
+        &self,
+        invocation_id: String,
+    ) -> Result<codex_hepta_agent_protocol::MemoryCellReadSnapshot, AgentdError> {
+        let request = AgentdRequest {
+            schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+            request_id: self.request_id(),
+            spawn_generation: self.spawn_generation,
+            method: crate::AgentdMethod::MemoryCellReadStatus { invocation_id },
+        };
+        match self.send(request).await?.payload {
+            AgentdPayload::MemoryCellRead(snapshot) => Ok(snapshot),
             payload => unexpected(payload),
         }
     }

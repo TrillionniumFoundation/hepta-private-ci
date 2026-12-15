@@ -106,7 +106,7 @@ fn snapshot(
         observed_unix_ms,
         revocation_epoch,
         revoked,
-        true,
+        /*revocation_set_complete*/ true,
         predecessor,
     )
     .unwrap_or_else(|error| panic!("valid snapshot: {error}"))
@@ -114,7 +114,13 @@ fn snapshot(
 
 fn verified_snapshot() -> VerifiedAdmissionSnapshotV2 {
     verify_admission_snapshot_v2(
-        snapshot("snapshot:1", 10, 1, None, Vec::new()),
+        snapshot(
+            "snapshot:1",
+            /*observed_unix_ms*/ 10,
+            /*revocation_epoch*/ 1,
+            /*predecessor*/ None,
+            Vec::new(),
+        ),
         &AdmissionVerifier,
     )
     .unwrap_or_else(|error| panic!("verified snapshot: {error}"))
@@ -142,8 +148,8 @@ fn candidate(
             authority_domain_digest: digest("authority-domain"),
             contains_secret: false,
         },
-        1,
-        10_000,
+        /*issued_unix_ms*/ 1,
+        /*expires_unix_ms*/ 10_000,
     )
     .unwrap_or_else(|error| panic!("admission record: {error}"));
     let admission = verify_admission_v2(admission, snapshot, &AdmissionVerifier)
@@ -217,8 +223,8 @@ fn fixture() -> Fixture {
     .unwrap_or_else(|error| panic!("attachment: {error}"));
     let successor_raw = snapshot(
         "snapshot:2",
-        20,
-        2,
+        /*observed_unix_ms*/ 20,
+        /*revocation_epoch*/ 2,
         Some(predecessor.snapshot_digest()),
         Vec::new(),
     );
@@ -261,7 +267,7 @@ fn exact_request_proof(fixture: &Fixture) -> ProviderFinalRequestProofV2 {
     let segments = vec![
         segment(
             final_request,
-            0,
+            /*offset*/ 0,
             selected_start,
             ProviderRequestSegmentKindV2::TypedFraming {
                 framing_type: id("responses-json-prefix"),
@@ -304,7 +310,7 @@ fn exact_request_proof(fixture: &Fixture) -> ProviderFinalRequestProofV2 {
             provider: "provider-a".to_owned(),
             model: "model-a".to_owned(),
         },
-        30,
+        /*prepared_at_unix_ms*/ 30,
     )
     .unwrap_or_else(|error| panic!("provider request proof: {error}"))
 }
@@ -393,7 +399,12 @@ fn final_request_segment_map_rejects_gaps_duplicates_and_digest_tampering() {
     };
 
     let gap = vec![
-        segment(final_request, 0, selected_start - 1, framing.clone()),
+        segment(
+            final_request,
+            /*offset*/ 0,
+            selected_start - 1,
+            framing.clone(),
+        ),
         segment(
             final_request,
             selected_start,
@@ -413,9 +424,19 @@ fn final_request_segment_map_rejects_gaps_duplicates_and_digest_tampering() {
     );
 
     let duplicate = vec![
-        segment(final_request, 0, selected_start, framing),
-        segment(final_request, selected_start, 2, selected.clone()),
-        segment(final_request, selected_start + 2, 3, selected),
+        segment(final_request, /*offset*/ 0, selected_start, framing),
+        segment(
+            final_request,
+            selected_start,
+            /*length*/ 2,
+            selected.clone(),
+        ),
+        segment(
+            final_request,
+            selected_start + 2,
+            /*length*/ 3,
+            selected,
+        ),
         segment(
             final_request,
             suffix_start,
@@ -439,7 +460,13 @@ fn final_request_segment_map_rejects_gaps_duplicates_and_digest_tampering() {
 #[test]
 fn typed_snapshot_successor_rejects_reset_and_revocation_resurrection() {
     let predecessor = verified_snapshot();
-    let reset = snapshot("snapshot:reset", 20, 2, None, Vec::new());
+    let reset = snapshot(
+        "snapshot:reset",
+        /*observed_unix_ms*/ 20,
+        /*revocation_epoch*/ 2,
+        /*predecessor*/ None,
+        Vec::new(),
+    );
     assert!(
         verify_typed_admission_snapshot_successor_v2(reset, &predecessor, &AdmissionVerifier)
             .is_err()
@@ -448,9 +475,9 @@ fn typed_snapshot_successor_rejects_reset_and_revocation_resurrection() {
     let revoked = verify_admission_snapshot_v2(
         snapshot(
             "snapshot:revoked",
-            20,
-            2,
-            None,
+            /*observed_unix_ms*/ 20,
+            /*revocation_epoch*/ 2,
+            /*predecessor*/ None,
             vec![id("admission:item:developer")],
         ),
         &AdmissionVerifier,
@@ -458,8 +485,8 @@ fn typed_snapshot_successor_rejects_reset_and_revocation_resurrection() {
     .expect("verified revoked predecessor");
     let resurrection = snapshot(
         "snapshot:resurrection",
-        30,
-        3,
+        /*observed_unix_ms*/ 30,
+        /*revocation_epoch*/ 3,
         Some(revoked.snapshot_digest()),
         Vec::new(),
     );
@@ -503,7 +530,7 @@ fn exact_final_request_identity_is_durable_and_receipt_bound() {
         ProviderBoundTerminalV2::Completed {
             terminal_evidence_digest: digest("terminal-evidence"),
         },
-        40,
+        /*observed_at_unix_ms*/ 40,
     )
     .expect("terminal receipt");
     receipt

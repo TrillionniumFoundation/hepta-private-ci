@@ -4,10 +4,14 @@ Repository administration for the explicitly requested consolidation of
 `TrillionniumFoundation/hepta-private-ci`. The only development authority is
 `docs/DEVELOPMENT.md` on `main`; this directory is not a second development plan.
 
-The workflow attempts the default-branch change once with its own runtime token.
-A permission refusal is not bypassed. The live default and `main` are never deleted.
+The CLI reads the live default branch and never changes that setting. It requires
+exactly one expanded fetch URL and one expanded push URL for this repository,
+including Git's URL rewrite rules. It checks these before planning, applying,
+deleting, and each restoration attempt. Multiple or redirected write destinations
+are rejected; credentials and repository protections are never changed.
+The live default and `main` are never deleted.
 It freezes all branch heads, reports unmerged deltas and real Git merge previews,
-and verifies and uploads a full Git bundle before attempting any deletion.
+and creates and checks a local Git bundle before attempting any deletion.
 Only a frozen, unchanged head already retained by `main` is eligible. An explicit
 per-ref lease and an atomic push reject candidate-ref races or server protection failures.
 Unmerged, newly created, or advanced branches remain for content-level review.
@@ -43,8 +47,54 @@ or treats ancestry, a successful cleanup, or a CI job as source qualification.
 
 Run `python3 -m unittest -v test_hepta_branch_consolidation.py` in this directory.
 The CLI defaults to no action unless `plan` or `apply` is supplied; `apply` also
-requires the independently retained SHA-256 of `plan.json`. Backup artifact
-retention is 30 days. Preserve the bundle elsewhere before its artifact expires
-when a separate long-term backup is required. Historical objects also remain in
+requires the independently retained SHA-256 of `plan.json`. The CLI does not
+upload artifacts or configure their retention. Keep the verified bundle and
+receipts in durable storage before retirement. Historical objects also remain in
 `main` ancestry. A deleted name can be restored using the exact branch/SHA pair
 in `plan.json`; the bundle contains `refs/remotes/origin/<original-name>`.
+
+## Independent backup verification
+
+Planning rejects shallow repositories and restores the bundle into a newly
+created bare repository with an empty template. Restoration uses only the local
+bundle: inherited Git configuration and object-directory variables are removed,
+network protocols and lazy fetching are disabled, and alternates, promisor packs,
+and shallow state are refused. Every frozen remote ref must match exactly.
+
+The restored repository must pass full strict object verification. Its reachable
+object IDs must equal those reached from the same frozen heads in the source.
+The plan records the frozen-ref digest, object count and object-set digest only
+after these checks pass. The temporary restoration is then removed; retain the
+verified bundle itself in durable storage.
+
+Applying requires this independent restoration proof to match the frozen plan,
+as well as the unchanged bundle and independently retained plan digest. Old plans
+that only passed verification inside the source repository must be regenerated.
+
+## Optional unmerged previews
+
+`plan --skip-unmerged-previews` omits informational merge bases, path diffs and `merge-tree`
+previews for unmerged branches. The default still generates those previews when
+there is one merge base. The plan records `skipUnmergedPreviews` and marks each
+unmerged row `unmergedPreviewStatus: skipped_by_request` when the option is used.
+Skipped rows contain no merge-base, generated diff or merge-preview fields.
+
+Frozen heads, ancestry eligibility, HIA and explicit
+preservation, destination checks, and independently restored full backups remain
+mandatory. Application still uses exact ref leases and main-retention checks.
+The option is valid only for planning and cannot change an existing plan at apply.
+
+Planning reads frozen ref identities and commit trees in native Git batches,
+walks main's ancestry once, and reads each distinct root tree in bounded batches.
+This shortens the interval between the initial and final live-ref observations.
+The complete remote inventory and live default must still match before backup;
+concurrent changes abort planning and require a new frozen inventory.
+
+## Long Git stages
+
+Full history fetches, bundle creation and verification, complete object enumeration,
+independent restoration, and strict object checking each default to a 7,200-second
+timeout. Set `--long-git-timeout-seconds SECONDS` to a positive integer for a
+different per-command budget; the chosen value is recorded in the plan or receipt.
+An expired stage aborts without authorizing deletion. Atomic deletion and recovery
+pushes keep their existing 300-second timeout.
