@@ -54,9 +54,21 @@ mod shadow_advisory;
 mod shadow_model_runtime;
 mod shared_experience;
 
+pub use shared_experience::CurrentSharedOriginMetadataV1;
 pub use shared_experience::SharedExperienceGrantV1;
 pub use shared_experience::SharedExperiencePurposeV1;
 pub use shared_experience::SharedExperienceUseV1;
+pub use shared_experience::SharedOriginMetadataOutcomeV1;
+pub use shared_experience::SharedReplayConsumerBudgetV1;
+pub use shared_experience::SharedReplayConsumerEntryV1;
+pub use shared_experience::SharedReplayConsumerOutcomeV1;
+pub use shared_experience::SharedReplayOriginV1;
+pub use shared_experience::SharedReplayOwnerV1;
+pub use shared_experience::SharedReplaySourceEvidenceV1;
+pub use shared_experience::with_current_shared_origin_metadata_v1;
+#[cfg(unix)]
+pub use shared_experience::with_shared_replay_pair_v1;
+pub use shared_experience::with_shared_replay_sources_v1;
 
 pub use lane_c_snapshot::CognitiveOwnerFrontiers;
 pub use lane_c_snapshot::DURABLE_SQLITE_MEMORY_KIND;
@@ -682,3 +694,20 @@ mod retirement_migration_tests;
 #[cfg(test)]
 #[path = "cognitive_notes_fence_migration_tests.rs"]
 mod notes_fence_migration_tests;
+
+#[cfg(unix)]
+pub use shared_experience::SharedOriginOwnerV1;
+#[cfg(unix)]
+pub use shared_experience::SharedOriginReplayOutcomeV1;
+#[cfg(unix)]
+pub use shared_experience::with_shared_origin_replay_pair_v1;
+
+#[cfg(unix)]
+pub use shared_experience::SharedOriginsMetadataOutcomeV1;
+#[cfg(unix)]
+pub use shared_experience::with_current_shared_origins_metadata_v1;
+
+#[cfg(unix)]
+pub use shared_experience::SharedOriginsReplayOutcomeV1;
+#[cfg(unix)]
+pub use shared_experience::with_shared_origins_replay_v1;
