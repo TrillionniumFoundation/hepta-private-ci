@@ -64,7 +64,7 @@ impl MemoryRequestV1 {
         if self.schema != "hepta.memory.request.v1" {
             return Err(HnmfContractError::Invalid("memory request schema"));
         }
-        validate_text(&self.text, 8192, "query text")?;
+        validate_text(&self.text, /*maximum_bytes*/ 8192, "query text")?;
         if self.since > self.at
             || self.at >= 1_u64 << 53
             || !(1..=8).contains(&self.max_hops)
@@ -152,7 +152,7 @@ impl MemoryReadoutV1 {
                     self.reason
                         .as_deref()
                         .ok_or(HnmfContractError::Missing("failure reason"))?,
-                    1024,
+                    /*maximum_bytes*/ 1024,
                     "failure reason",
                 )?;
             }
