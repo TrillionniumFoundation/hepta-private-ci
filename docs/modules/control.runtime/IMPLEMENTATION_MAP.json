@@ -35,7 +35,8 @@
       "designOperation": "collect_snapshot",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "51f277c7a3529680c62f7eb482b790db46eb0a93"
     },
     {
       "operation": "prepare_plan",
@@ -63,7 +64,8 @@
       "designOperation": "prepare_plan",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "51f277c7a3529680c62f7eb482b790db46eb0a93"
     },
     {
       "operation": "bind_ndu_plan_evaluation_v1",
@@ -87,7 +89,8 @@
       "designOperation": "bind_ndu_plan_evaluation_v1",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "51f277c7a3529680c62f7eb482b790db46eb0a93"
     },
     {
       "operation": "finalize_plan",
@@ -121,7 +124,8 @@
       "designOperation": "finalize_plan",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "51f277c7a3529680c62f7eb482b790db46eb0a93"
     },
     {
       "operation": "request_execution_grants",
@@ -160,7 +164,8 @@
       "designOperation": "request_execution_grants",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "51f277c7a3529680c62f7eb482b790db46eb0a93"
     },
     {
       "operation": "PlannerJournalV1",
@@ -193,7 +198,8 @@
       "designOperation": "PlannerJournalV1",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "0f9e15ae12bb1bbe186946dcfa355d94dfe5be21"
     }
   ],
   "canonicalDomainContracts": [
@@ -251,5 +257,52 @@
     "independent semantic review",
     "product execution and target-host qualification",
     "operator acceptance, canary, promotion and release"
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceBaseRole": "integration_baseline",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "581e6341d37a75fe0ac667dc857b01e5dd4576b0",
+    "tree": "8d1a7366f541ea01ef0897760765e835b8a96619",
+    "interpretation": "Exact source identity observation only; historical build, behavior, deployment and acceptance results are not reissued."
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-control-plane"
+  ],
+  "sourceObjects": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "object": "fadc20e64f9a9fa4c4181b1db2c8d177b563717c"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "object": "53d37876c780e0d6252cd49e42fe1b65464597e1"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane",
+      "object": "0e265f1600197f78deecc05b28c920b72a8e886d"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner.rs",
+      "object": "51f277c7a3529680c62f7eb482b790db46eb0a93"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal.rs",
+      "object": "0f9e15ae12bb1bbe186946dcfa355d94dfe5be21"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+      "object": "1ceb026d14128abcabd0e5ac857ac6749d3a0a87"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+      "object": "3a7236dc33f68d079229ca4aded4db5a9fac18f2"
+    },
+    {
+      "path": "docs/modules/control.runtime/TECHNICAL.md",
+      "object": "97a38e4e3a9ece8b296ba98cebdca690bf5e2516"
+    }
   ]
 }

@@ -86,6 +86,15 @@ jobs:
     permissions:
       contents: read
       actions: read
+    # Only this repository selects native builds for its existing V8 matrix.
+    # Build and staging share one explicit configuration; other callers
+    # retain the matrix's original remote execution policy.
+    env:
+      BAZEL_CONFIG: >-
+        ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' &&
+            (matrix.bazel_config == 'ci-v8' && 'ci-v8-native' ||
+             matrix.bazel_config == 'ci-macos' && 'ci-macos-native') ||
+            matrix.bazel_config }}
     environment:
       name: bazel
       deployment: false
@@ -243,7 +252,7 @@ jobs:
             ./.github/scripts/run_bazel_with_buildbuddy.py \
               --noexperimental_remote_repo_contents_cache \
               "${bazel_args[@]}" \
-              "--config=${{ matrix.bazel_config }}"
+              "--config=${BAZEL_CONFIG}"
           }
 
           set +e
@@ -265,7 +274,6 @@ jobs:
 
       - name: Stage release pair
         env:
-          BAZEL_CONFIG: ${{ matrix.bazel_config }}
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
           PLATFORM: ${{ matrix.platform }}
           SANDBOX: ${{ matrix.sandbox }}
@@ -315,7 +323,7 @@ jobs:
             exit 1
           fi
 
-          cargo_args=(test -p codex-v8-poc)
+          cargo_args=(test -p codex-v8-poc --no-default-features)
           if [[ "${SANDBOX}" == "true" ]]; then
             cargo_args+=(--features sandbox)
           fi

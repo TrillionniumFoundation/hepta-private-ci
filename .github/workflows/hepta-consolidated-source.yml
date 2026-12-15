@@ -581,7 +581,10 @@ jobs:
           set -euo pipefail
           profile=development
           if [ "$FULL_QUALIFICATION" = true ]; then profile=qualification; fi
-          python3 scripts/hepta-gap-closure.py verify --profile "$profile"
+          python3 scripts/hepta-implementation-maps.py verify --profile "$profile" \
+            --module control.engineering \
+            --expected-sha "$(git rev-parse HEAD)" \
+            --expected-tree "$(git rev-parse HEAD^{tree})"
           python3 -m unittest discover -v \
             -s tools/hepta-engineering-control -p 'test_*.py'
       - name: Invoke v2 engineering product caller

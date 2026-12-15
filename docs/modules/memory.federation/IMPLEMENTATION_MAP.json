@@ -38,7 +38,8 @@
         "codex-rs/hepta-memory/src/cognitive_runtime.rs",
         "codex-rs/hepta-agentd/src/runtime.rs",
         "codex-rs/ext/hepta-memory/src/cognitive/federation.rs"
-      ]
+      ],
+      "sourceBlob": "69cd87406922c03a67aa51ae29ab8ac1ee2ccd5f"
     },
     {
       "operation": "observe_cancellation",
@@ -52,7 +53,8 @@
       "sourcePathExists": true,
       "designOperation": "observe_cancellation",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "69cd87406922c03a67aa51ae29ab8ac1ee2ccd5f"
     }
   ],
   "repositoryControlledGaps": [
@@ -150,8 +152,9 @@
   },
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
-    "tree": "e047970da52b7482c71818ad726d30b73178b95a"
+    "commit": "581e6341d37a75fe0ac667dc857b01e5dd4576b0",
+    "tree": "8d1a7366f541ea01ef0897760765e835b8a96619",
+    "interpretation": "Exact source identity observation only; historical build, behavior, deployment and acceptance results are not reissued."
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
@@ -172,12 +175,20 @@
   ],
   "sourceObjects": [
     {
+      "path": "codex-rs/Cargo.lock",
+      "object": "fadc20e64f9a9fa4c4181b1db2c8d177b563717c"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "object": "53d37876c780e0d6252cd49e42fe1b65464597e1"
+    },
+    {
       "path": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
       "object": "ebcccf3a6d5d32b451ef42b3ffa9086253c3de80"
     },
     {
       "path": "codex-rs/hepta-agentd/src/runtime.rs",
-      "object": "03c44e6e8dab34632e9a85ecbbf8be2d2ed4b0d3"
+      "object": "7eeadef3c7f8f13f7f42e4f5fb28ac4a5f4a9730"
     },
     {
       "path": "codex-rs/hepta-memory-federation",
@@ -202,6 +213,14 @@
     {
       "path": "docs/modules/memory.federation/TECHNICAL.md",
       "object": "cfe666c5e0d3fbc76b86382b6c3c738bd065a335"
+    }
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceBaseRole": "integration_baseline",
+  "sourceObservationHistory": [
+    {
+      "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+      "tree": "e047970da52b7482c71818ad726d30b73178b95a"
     }
   ]
 }

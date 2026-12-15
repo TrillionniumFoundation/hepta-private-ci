@@ -38,7 +38,8 @@
       "operation": "load_model",
       "nativeSymbol": "pub fn load_model(",
       "sourcePath": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "b4112130bad55a3b2c2e1f5b0f411f96bb40c6c7"
     },
     {
       "designOperation": "run",
@@ -81,7 +82,8 @@
       "operation": "run",
       "nativeSymbol": "pub async fn run(",
       "sourcePath": "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "3fa347b310b5f00655d8ae0f0d83679763de0732"
     },
     {
       "designOperation": "unload",
@@ -104,7 +106,8 @@
       "operation": "unload",
       "nativeSymbol": "pub fn unload_model(",
       "sourcePath": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "b4112130bad55a3b2c2e1f5b0f411f96bb40c6c7"
     }
   ],
   "repositoryControlledGaps": [
@@ -141,5 +144,64 @@
   "technicalGuide": "docs/modules/inference.worker/TECHNICAL.md",
   "sourceRoot": [
     "codex-rs/hepta-infer-worker-host"
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceBaseRole": "integration_baseline",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "581e6341d37a75fe0ac667dc857b01e5dd4576b0",
+    "tree": "8d1a7366f541ea01ef0897760765e835b8a96619",
+    "interpretation": "Exact source identity observation only; historical build, behavior, deployment and acceptance results are not reissued."
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-infer-worker-host"
+  ],
+  "sourceObjects": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "object": "fadc20e64f9a9fa4c4181b1db2c8d177b563717c"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "object": "53d37876c780e0d6252cd49e42fe1b65464597e1"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "object": "de71aa4a4b75b46cff0f95a9adfd69dd6704bab6"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host",
+      "object": "495c0329cd851894146f38a8c7a79dba814a7182"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "object": "b4112130bad55a3b2c2e1f5b0f411f96bb40c6c7"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_tests.rs",
+      "object": "15a14aa6490680759a0b010903e64abf859eccfc"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "object": "7426e0aa3db934c22224c98364634dadf6fee410"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+      "object": "fdfed42f1a5f418e4a0a9dd8e6e4ce754b820715"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
+      "object": "3fa347b310b5f00655d8ae0f0d83679763de0732"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_run_control_tests.rs",
+      "object": "c3ef8bf87075cf072660074fe8e91aedb75d5f5e"
+    },
+    {
+      "path": "docs/modules/inference.worker/TECHNICAL.md",
+      "object": "5363a2a62f99f631f24375dc9bfe1d9432d252b4"
+    }
   ]
 }

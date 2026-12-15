@@ -231,6 +231,13 @@ common:ci-windows-cross --extra_toolchains=//:windows_gnullvm_tests_on_msvc_host
 common:ci-v8 --config=ci
 common:ci-v8 --build_metadata=TAG_workflow=v8
 common:ci-v8 --build_metadata=TAG_os=linux
+# If the remote artifact proxy is unavailable, retain the pinned checksum locally.
+# This does not change remote execution or cache failure policy.
+common:ci-v8 --experimental_remote_downloader_local_fallback
+
+# Build the same pinned V8 targets on the architecture-matched CI runner.
+# The native alias keeps V8 flags and metadata without selecting an executor.
+common:ci-v8-native --config=ci-v8
 
 # Source-built Bazel V8 artifacts use the in-process sandbox by default. This
 # does not affect Cargo's default prebuilt rusty_v8 path.

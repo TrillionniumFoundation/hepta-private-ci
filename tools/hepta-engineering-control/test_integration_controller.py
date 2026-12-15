@@ -1,5 +1,6 @@
 import control_engineering_v2
 from dataclasses import replace
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -110,9 +111,7 @@ class IntegrationControllerTests(unittest.TestCase):
         )
         return replace(
             value,
-            signature=self.trust.sign(
-                value, value.issuer, value.signing_identity
-            ),
+            signature=self.trust.sign(value, value.issuer, value.signing_identity),
         )
 
     def plan(self, store):
@@ -151,7 +150,77 @@ class IntegrationControllerTests(unittest.TestCase):
         self.binding = integration_context_binding(store, "queue-a", "package-a")
         return queue
 
-    def test_signed_stage_receipt_is_bound_to_complete_owner_source_base_and_queue_context(self):
+    def test_queue_publication_requires_persisted_plan_projection(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            with EngineeringStore(Path(temporary) / "engineering.sqlite3") as store:
+                plan = self.plan(store)
+                revised = replace(plan, completion_frontier_digest="7" * 64)
+                with self.assertRaisesRegex(
+                    ValueError, "orchestration_generation_mismatch"
+                ):
+                    publish_integration_queue(
+                        store,
+                        revised,
+                        queue_generation_id="queue-a",
+                        base_commit=self.base_commit,
+                        base_tree=self.base_tree,
+                        now_ns=self.now + 1,
+                    )
+                self.assertEqual(
+                    store.connection.execute(
+                        "SELECT count(*) FROM integration_queue_generations"
+                    ).fetchone()[0],
+                    0,
+                )
+                queue = publish_integration_queue(
+                    store,
+                    plan,
+                    queue_generation_id="queue-a",
+                    base_commit=self.base_commit,
+                    base_tree=self.base_tree,
+                    now_ns=self.now + 1,
+                )
+                self.assertEqual(queue, integration_queue_generation(store, "queue-a"))
+                self.assertEqual(
+                    integration_queue_item(store, "queue-a", "package-a").state,
+                    "awaiting_candidate_evidence",
+                )
+
+    def test_queue_publication_checks_stored_plan_digest(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            with EngineeringStore(Path(temporary) / "engineering.sqlite3") as store:
+                plan = self.plan(store)
+                row = store.connection.execute(
+                    "SELECT plan_json FROM orchestration_generations WHERE generation_id=?",
+                    (plan.generation_id,),
+                ).fetchone()
+                stored = json.loads(row["plan_json"])
+                stored["completionFrontierDigest"] = "7" * 64
+                store.connection.execute(
+                    "UPDATE orchestration_generations SET plan_json=? WHERE generation_id=?",
+                    (json.dumps(stored).encode(), plan.generation_id),
+                )
+                with self.assertRaisesRegex(
+                    ValueError, "orchestration_generation_invalid"
+                ):
+                    publish_integration_queue(
+                        store,
+                        plan,
+                        queue_generation_id="queue-a",
+                        base_commit=self.base_commit,
+                        base_tree=self.base_tree,
+                        now_ns=self.now + 1,
+                    )
+                self.assertEqual(
+                    store.connection.execute(
+                        "SELECT count(*) FROM integration_queue_generations"
+                    ).fetchone()[0],
+                    0,
+                )
+
+    def test_signed_stage_receipt_is_bound_to_complete_owner_source_base_and_queue_context(
+        self,
+    ):
         with tempfile.TemporaryDirectory() as temporary:
             original_envelope = self.envelope
             original_base_commit = self.base_commit
@@ -175,7 +244,9 @@ class IntegrationControllerTests(unittest.TestCase):
             variants = (
                 (
                     "source",
-                    replace(original_envelope, source_commit="9" * 40, source_tree="8" * 40),
+                    replace(
+                        original_envelope, source_commit="9" * 40, source_tree="8" * 40
+                    ),
                     original_base_commit,
                     original_base_tree,
                     original_expected_value,
@@ -582,7 +653,9 @@ class IntegrationControllerTests(unittest.TestCase):
                     generation.revision,
                 )
                 self.assertEqual(store.audit_anchor(), anchor)
-                with self.assertRaisesRegex(ValueError, "integration_terminal_receipt_binding"):
+                with self.assertRaisesRegex(
+                    ValueError, "integration_terminal_receipt_binding"
+                ):
                     reconcile_integration_item(
                         store,
                         "queue-a",

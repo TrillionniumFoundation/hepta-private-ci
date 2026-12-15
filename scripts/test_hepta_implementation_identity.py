@@ -1,7 +1,7 @@
 """Canonical migration integrity, using the existing real-Git fixture.
 
 The old suite exercised a removed source_objects_v1 policy, a permissive
-historical-only verifier and unsupported scoped verify/generate signatures.
+historical-only verifier and a removed scoped generate signature.
 Source/checkout mutation coverage lives in test_hepta_implementation_maps and
 source_identity; these tests retain the additional migration safety properties.
 No test is skipped and no historical-only verification fallback is restored.
@@ -172,6 +172,25 @@ class MigrationIntegrityTests(unittest.TestCase):
         for strict in (True, False):
             with self.subTest(strict=strict), self.assertRaises(SystemExit):
                 self.subject.verify(require_current_source=strict)
+
+    def test_repeatable_module_option_scopes_verification(self):
+        with patch(
+            "sys.argv",
+            [
+                "hepta-implementation-maps.py",
+                "verify",
+                "--module",
+                "alpha",
+                "--module",
+                "alpha",
+            ],
+        ):
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                self.subject.main()
+        result = json.loads(output.getvalue())
+        self.assertEqual(result["selectedModules"], ["alpha"])
+        self.assertEqual((result["modules"], result["maps"]), (1, 1))
 
 
 if __name__ == "__main__":

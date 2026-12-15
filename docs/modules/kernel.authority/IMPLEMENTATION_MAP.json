@@ -34,7 +34,8 @@
       "sourcePathExists": true,
       "designOperation": "claim_deliver_dispatch_external_trust_and_epoch_issuer_rotation",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "989c4058e88a7966772a638f96b78b66c1ad1670"
     },
     {
       "operation": "store",
@@ -48,7 +49,8 @@
       "sourcePathExists": true,
       "designOperation": "store",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "6515ffb33977160ba63dbceaa452cdca3fcbeb8b"
     },
     {
       "operation": "authority_lease_registry",
@@ -62,7 +64,8 @@
       "sourcePathExists": true,
       "designOperation": "put_verify_revoke_prune_with_retired_revision_lineage_epoch_authority_lease",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "2de127a11228844d2ef0f446c84399830b1983cc"
     },
     {
       "operation": "final_use_approval_verifier",
@@ -76,7 +79,8 @@
       "sourcePathExists": true,
       "designOperation": "independent_final_use_approval_with_epoch_key_rotation",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "ec9fc7fa36aa2e827e37c4e4a5171e96bae7e621"
     },
     {
       "operation": "final_use_revocation_feed_verifier",
@@ -90,7 +94,8 @@
       "sourcePathExists": true,
       "designOperation": "authenticated_fresh_revocation_ingestion_with_epoch_key_rotation",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "ec9fc7fa36aa2e827e37c4e4a5171e96bae7e621"
     },
     {
       "operation": "authority_external_trust",
@@ -105,7 +110,8 @@
       "sourcePathExists": true,
       "designOperation": "trusted_time_and_external_anti_rollback_frontier",
       "mappingClass": "owner_native_interface",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "043ffd75a20c42935959a98d37f40e3d7229c407"
     },
     {
       "operation": "final_use_revocation_convergence",
@@ -119,7 +125,8 @@
       "sourcePathExists": true,
       "designOperation": "verify_enrolled_node_revocation_convergence",
       "mappingClass": "owner_native_verifier",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "ec9fc7fa36aa2e827e37c4e4a5171e96bae7e621"
     },
     {
       "operation": "verified_use_witness_v1",
@@ -134,7 +141,8 @@
       "sourcePathExists": true,
       "designOperation": "serialize_consumer_entry_or_dispatch_linearization_evidence",
       "mappingClass": "owner_native_evidence",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "bb5847d7f1beabab6e179f0beba349e3278efbf3"
     },
     {
       "operation": "verified_use_token_witness_v1",
@@ -148,7 +156,8 @@
       "sourcePathExists": true,
       "designOperation": "decision_and_audit_projection",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "bb5847d7f1beabab6e179f0beba349e3278efbf3"
     }
   ],
   "repositoryControlledGaps": [
@@ -221,12 +230,20 @@
       "object": "02af3824c63158480b820edef84cc728b8acdecf"
     },
     {
+      "path": "codex-rs/Cargo.lock",
+      "object": "fadc20e64f9a9fa4c4181b1db2c8d177b563717c"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "object": "53d37876c780e0d6252cd49e42fe1b65464597e1"
+    },
+    {
       "path": "codex-rs/hepta-agentd/src/bin/hepta-agentd-browser.rs",
       "object": "fdea3a28f6c97ea94085ff24bf81dd27aed3e36f"
     },
     {
       "path": "codex-rs/hepta-agentd/src/browser_servo.rs",
-      "object": "ddbe16856acb1aedc3f533cd080dae392d6e47a2"
+      "object": "ac8ec707bcde4aef9665a90cb8102f28a197398e"
     },
     {
       "path": "codex-rs/hepta-bao-adapter/src/final_use_host.rs",
@@ -280,5 +297,18 @@
       "path": "docs/modules/kernel.authority/TECHNICAL.md",
       "object": "26694ea19236ed2260858c9c8ddd2bab8c420934"
     }
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceBaseRole": "integration_baseline",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "581e6341d37a75fe0ac667dc857b01e5dd4576b0",
+    "tree": "8d1a7366f541ea01ef0897760765e835b8a96619",
+    "interpretation": "Exact source identity observation only; historical build, behavior, deployment and acceptance results are not reissued."
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-contracts"
   ]
 }

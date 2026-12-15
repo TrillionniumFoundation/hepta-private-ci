@@ -205,7 +205,7 @@ impl MatrixDurableStore {
         record: &OutboxRecord,
         now_ms: u64,
     ) -> Result<MatrixDispatchRecord, MatrixDurableError> {
-        self.prepare_outbox_dispatch_with_authority(record, None, now_ms)
+        self.prepare_outbox_dispatch_with_authority(record, /*authority*/ None, now_ms)
             .await
     }
 
@@ -378,7 +378,7 @@ impl MatrixDurableStore {
             "dispatch_started",
             &record.stable_txn_id,
             record.attempts,
-            None,
+            /*event_id*/ None,
             now_ms,
         )?;
         insert_observation_tx(
@@ -386,7 +386,7 @@ impl MatrixDurableStore {
             &record.stable_txn_id,
             "dispatch_started",
             record.attempts,
-            None,
+            /*event_id*/ None,
             &digest,
             now_ms,
         )
@@ -485,7 +485,7 @@ impl MatrixDurableStore {
             "transport_indeterminate",
             txn_id,
             expected_attempt,
-            None,
+            /*event_id*/ None,
             now_ms,
         )?;
         let mut transaction = self
@@ -504,7 +504,7 @@ impl MatrixDurableStore {
             txn_id,
             "transport_indeterminate",
             expected_attempt,
-            None,
+            /*event_id*/ None,
             &digest,
             now_ms,
         )
@@ -553,7 +553,7 @@ impl MatrixDurableStore {
             "transport_rejected",
             txn_id,
             expected_attempt,
-            None,
+            /*event_id*/ None,
             now_ms,
         )?;
         let mut transaction = self
@@ -580,7 +580,7 @@ impl MatrixDurableStore {
             txn_id,
             "transport_rejected",
             expected_attempt,
-            None,
+            /*event_id*/ None,
             &digest,
             now_ms,
         )
