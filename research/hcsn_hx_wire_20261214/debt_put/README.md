@@ -137,3 +137,7 @@ for p in A B; do for t in audio digits; do python3 -B train.py "$p" "$t" > "/tmp
 for mode in arc frozen tangent leak; do python3 -B arc.py "$mode" > "/tmp/stack_$mode.json"; done
 python3 -B summary.py
 ~~~
+
+## 静息点校准
+
+每种力实现都用同一实现重新求 .32 处的常数。旧的精确参考路径减去了插值表静息值，在高增益的延迟链上会放大静息偏差。修正后以相同种子重跑 arc 和 frozen 两组共六次双层训练，全部逐样本正确位图、下穿占比、精度、损失、钳制和边界范围不变。两组解析参考与查表的最大 logit 差分别从约 $1.44\times10^{-11}$、$1.22\times10^{-11}$ 降至 $5.52\times10^{-12}$、$4.81\times10^{-12}$ 以内。训练程序仍用原表。比较应让两个实现各自具有精确的静息状态。

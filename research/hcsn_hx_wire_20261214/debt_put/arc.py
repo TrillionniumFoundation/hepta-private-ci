@@ -43,7 +43,10 @@ def channels(x,m,exact=False):
     return E/D,p,B*mix(du,dv,m)/D**2,px,(.5*B*(u-v)-E*DB)/D**2
 
 C0,P0,CX,PX,CM=channels(.32,0.)
+EXACT_REST=channels(.32,0.,True)[:2]
 def layer(x,p,mode,exact=False):
+    # The analytic and interpolated equilibria must match their own force evaluator.
+    c0,p0=EXACT_REST if exact and mode in ("arc","frozen") else (C0,P0)
     n,t,d=x.shape
     h=len(p["b"])
     X=np.full((n,h),.32)
@@ -66,8 +69,8 @@ def layer(x,p,mode,exact=False):
             c,r,cx,rx,cm=C0,P0,0.,0.,0.
         else:
             raise ValueError(mode)
-        R=.65*(r-P0)
-        Y=X+.38*(-(X-.32)-.8*(c-C0)-R+a+.45*v)
+        R=.65*(r-p0)
+        Y=X+.38*(-(X-.32)-.8*(c-c0)-R+a+.45*v)
         a+=.152*(R-a)
         s=np.tanh(4*(Y-.32))
         wire[:,j+1]=.35*m+.65*s
