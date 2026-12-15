@@ -323,6 +323,37 @@ command succeeded.
 ## 10. Known open product items
 
 {open_items}
+
+## 16. V8.2 pre-coding implementation-readiness overlay
+
+This generated guide retains the repository-wide readiness overlay for `{manifest["module"]}`.
+The canonical [parallel development plan](../../readiness/PARALLEL_DEVELOPMENT.md) and
+[source baseline policy](../../readiness/SOURCE_BASELINE_AND_BRANCH_POLICY.md) define the
+module's lane, owned contracts, required fixtures, fallback and rollback. The
+[module execution dossier](../../../qualification/module-execution-dossiers/detail/context.compiler.md)
+records this module's current source composition and outstanding qualification requirements.
+
+These navigation bindings do not turn source presence into runtime acceptance. Ordinary authorized
+repository work does not require a separately issued runtime envelope; any actual runtime admission
+still checks its current source receipt, contract/readiness binding, expiry and authority delta.
+Activation, independent acceptance, promotion and release retain their separate evidence gates.
+
+## 17. Source implementation receipt
+
+- Canonical manifest: `docs/modules/context.compiler/MODULE_MANIFEST.json`.
+- Manifest SHA-256: `{digest}`.
+- Current source fingerprint SHA-256: `{source_anchor(manifest)["sha256"]}`.
+- [Contract map](CONTRACT_MAP.json): exact source objects, proof namespaces and product callers.
+- [Implementation map](IMPLEMENTATION_MAP.json): repository operation inventory and source observations.
+- Qualification workflow: `{manifest["qualification"]["workflow"]}`.
+- Expected immutable receipt artifact: `{manifest["qualification"]["receiptArtifact"]}`.
+
+This receipt is source navigation evidence. The generated maps and a workflow definition do not
+prove that the current candidate passed execution qualification. Product composition remains
+`{manifest["status"]["productComposition"]}`, V2 provider closure remains
+`{manifest["status"]["v2ProviderClosure"]}`, and current-head qualification remains
+`{manifest["status"]["currentHeadQualification"]}`. The source record grants no deployment,
+external-effect, activation or release authority.
 """
 
 

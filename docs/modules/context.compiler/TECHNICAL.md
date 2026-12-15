@@ -280,3 +280,34 @@ command succeeded.
 - Make ContextDeliveryReceiptV2 the sole durable terminal accounting path and reconcile Indeterminate attempts.
 - Feature-gate the V1 runtime path after strict-path product qualification.
 - Produce exact-head, synthetic-merge, target-host benchmark and independent security-review evidence.
+
+## 16. V8.2 pre-coding implementation-readiness overlay
+
+This generated guide retains the repository-wide readiness overlay for `context.compiler`.
+The canonical [parallel development plan](../../readiness/PARALLEL_DEVELOPMENT.md) and
+[source baseline policy](../../readiness/SOURCE_BASELINE_AND_BRANCH_POLICY.md) define the
+module's lane, owned contracts, required fixtures, fallback and rollback. The
+[module execution dossier](../../../qualification/module-execution-dossiers/detail/context.compiler.md)
+records this module's current source composition and outstanding qualification requirements.
+
+These navigation bindings do not turn source presence into runtime acceptance. Ordinary authorized
+repository work does not require a separately issued runtime envelope; any actual runtime admission
+still checks its current source receipt, contract/readiness binding, expiry and authority delta.
+Activation, independent acceptance, promotion and release retain their separate evidence gates.
+
+## 17. Source implementation receipt
+
+- Canonical manifest: `docs/modules/context.compiler/MODULE_MANIFEST.json`.
+- Manifest SHA-256: `62e32451fe28f69fd9b214a42fff42d53b19b1d5d13ddfbedee2d543cde4ee0d`.
+- Current source fingerprint SHA-256: `ccec4e94f69cec9de311d0f69667e2904a6d5e408cd4e42150f37a3084cba63f`.
+- [Contract map](CONTRACT_MAP.json): exact source objects, proof namespaces and product callers.
+- [Implementation map](IMPLEMENTATION_MAP.json): repository operation inventory and source observations.
+- Qualification workflow: `.github/workflows/context-compiler-qualification.yml`.
+- Expected immutable receipt artifact: `context-compiler-qualification-receipt`.
+
+This receipt is source navigation evidence. The generated maps and a workflow definition do not
+prove that the current candidate passed execution qualification. Product composition remains
+`partial`, V2 provider closure remains
+`incomplete`, and current-head qualification remains
+`absent`. The source record grants no deployment,
+external-effect, activation or release authority.
