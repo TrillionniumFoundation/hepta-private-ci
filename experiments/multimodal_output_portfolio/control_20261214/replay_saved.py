@@ -17,9 +17,10 @@ ORIGINAL_ROOT = "/workspace/scratch/3179aefbacba/hepta-private-ci/experiments/mu
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("profile", choices=("expected", "risk"))
+    parser.add_argument("profile", choices=("expected", "learning", "risk", "constrained"))
     profile = parser.parse_args().profile
-    stem = "LEARNING" if profile == "expected" else "RISK"
+    stem = {"expected": "LEARNING", "learning": "LEARNING", "risk": "RISK",
+            "constrained": "CONSTRAINED"}[profile]
     original_path = ROOT / f"{stem}_REPLAY.json"
     original_bytes = original_path.read_bytes()
     snapshot = json.loads(original_bytes)
@@ -47,7 +48,8 @@ def main():
         original_record_unchanged=True)
     target.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
     print(json.dumps(dict(profile=profile, status=result["status"], output=target.name,
-        maximum_metric_error=result["maximum_metric_error_vs_saved"],
+        maximum_metric_error=result.get("maximum_metric_error_vs_saved",
+                                        result.get("maximum_metric_or_flow_error")),
         training_updates=result["execution"]["training_updates"])))
 
 
