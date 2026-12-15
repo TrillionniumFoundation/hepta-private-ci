@@ -1,5 +1,4 @@
 """Historical PRICE circuit and same-day label-swap audit. No device or network I/O."""
-from __future__ import annotations
 
 import gzip
 import hashlib

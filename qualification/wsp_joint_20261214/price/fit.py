@@ -1,5 +1,4 @@
 """Physical proposals for two-layer PRICE. Direct edits use only forward probes and linear algebra."""
-from __future__ import annotations
 
 import numpy as np
 from numpy.linalg import norm
