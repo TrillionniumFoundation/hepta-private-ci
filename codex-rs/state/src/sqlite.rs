@@ -291,6 +291,24 @@ impl SqliteConfig {
         Ok(pool)
     }
 
+    /// Open a single in-memory database for fixture-level migration checks.
+    ///
+    /// Keep foreign keys enabled and the original single-connection pool.
+    /// Enable recursive triggers to preserve the current append-only constraints.
+    /// This non-durable fixture pool must not hold production evidence.
+    pub async fn open_in_memory_test_pool() -> Result<SqlitePool, Error> {
+        SqlitePoolOptions::new()
+            .max_connections(/*max*/ 1)
+            .connect_with(
+                SqliteConnectOptions::new()
+                    .in_memory(/*in_memory*/ true)
+                    .foreign_keys(/*on*/ true)
+                    .pragma(/*key*/ "recursive_triggers", /*value*/ "ON")
+                    .log_statements(LevelFilter::Off),
+            )
+            .await
+    }
+
     /// Open a writable Codex SQLite database, creating it if necessary.
     pub async fn open_read_write_pool(&self, path: &Path) -> Result<SqlitePool, Error> {
         let options = SqliteConnectOptions::new()

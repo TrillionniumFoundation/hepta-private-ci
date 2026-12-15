@@ -116,7 +116,7 @@ impl CognitiveCheckpointTransport for ProtocolPeer {
             head.owner_agent_id = AgentId::parse("fe4d9e62-67be-4ca8-bfed-8080d473e6a9")
                 .map_err(|_| ObjectiveSenderCheckpointError::Refused)?;
         }
-        Ok(serde_json::to_vec(&CognitiveCheckpointResponse {
+        serde_json::to_vec(&CognitiveCheckpointResponse {
             schema_version: 1,
             request_id: request.request_id,
             status: CognitiveCheckpointStatus::Ack,
@@ -124,7 +124,7 @@ impl CognitiveCheckpointTransport for ProtocolPeer {
             token: Some(current.token),
             head: Some(head),
         })
-        .map_err(|_| ObjectiveSenderCheckpointError::Unavailable)?)
+        .map_err(|_| ObjectiveSenderCheckpointError::Unavailable)
     }
 }
 

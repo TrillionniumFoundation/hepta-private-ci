@@ -4,6 +4,7 @@ use super::PRODUCTION_DURABLE_WRITER_JOURNAL_MODE;
 use super::PRODUCTION_DURABLE_WRITER_SYNCHRONOUS_FULL;
 use super::ProductionDurableWriter;
 use super::ProductionWriterError;
+#[cfg(test)]
 use crate::CognitiveRecoveryAnchor;
 use crate::CognitiveStoreError;
 use crate::ObjectiveSenderCheckpoint;
