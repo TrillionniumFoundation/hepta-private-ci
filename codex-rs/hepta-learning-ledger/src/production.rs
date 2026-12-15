@@ -72,6 +72,9 @@ pub use feedback_projection::TerminalFeedbackSampleV1;
 mod history;
 pub use history::DatasetHistoryReplayBoundsV1;
 
+#[path = "production_current.rs"]
+mod current;
+
 const MAX_PRODUCTION_CANDIDATES: usize = 128;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
