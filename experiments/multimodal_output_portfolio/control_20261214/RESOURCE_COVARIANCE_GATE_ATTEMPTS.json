@@ -89,11 +89,46 @@
       "workspace_free_bytes": 143011840,
       "tmp_free_bytes": 255217664,
       "consequence": "No local toolchain available; no large download attempted on nearly full disks."
+    },
+    {
+      "kind": "process_status",
+      "scope": "resource_covariance_gate",
+      "host": "desktop",
+      "job_id": "1a2783fbe0c-10ced-1c97b",
+      "observed": "MCP request timed out",
+      "authoritative_exit_observed": false,
+      "execution_resubmitted": false,
+      "phase": "post_offline_source_recovery_v1"
+    },
+    {
+      "kind": "hia_read",
+      "scope": "hia_shared_image_tail_collection",
+      "host": "x230",
+      "original_read_job_id": "1a2782ec89f-10ced-1c8ef",
+      "artifact_sha256": "921d8f18912868b240dbea128f224ca4e75ffafa302bfbee180d86efd2e0b84b",
+      "cursor": "page-284349c78f13ed05e92c0b1a260b832319350c5c90b4359db68ecfe8c215ba49",
+      "max_bytes": 16000,
+      "observed": "MCP request timed out",
+      "new_request_identity_created": false,
+      "phase": "post_offline_source_recovery_v1"
+    },
+    {
+      "kind": "hia_read",
+      "scope": "hia_raw_measurement_tail_collection",
+      "host": "x230",
+      "original_read_job_id": "1a278335abc-10ced-1c928",
+      "artifact_sha256": "c68331ec9e37d7aa188ae036cdaa155f07218e7bb7affa41d40430c041ec9468",
+      "cursor": "page-871a15fb7cb1187efde0ed8435ea192e8322bb4191f69c9e4ce06519608f5972",
+      "max_bytes": 65536,
+      "observed": "MCP request timed out",
+      "new_request_identity_created": false,
+      "phase": "post_offline_source_recovery_v1"
     }
   ],
   "notes": [
     "Each gate result must be recovered from the original durable job or its task-owned files before claiming it passed.",
     "The MCP read timeouts do not establish whether the command is running, succeeded, or failed.",
-    "No replacement execution was submitted under another idempotency key."
+    "No replacement execution was submitted under another idempotency key.",
+    "The separate 166-test PASS applies to codex-hepta-ndu; it is not a validation result for the new codex-hepta-prompt-optimizer covariance changes."
   ]
 }
