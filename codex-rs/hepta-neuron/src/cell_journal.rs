@@ -9,11 +9,14 @@ use std::io::Read;
 use std::io::Seek;
 use std::io::SeekFrom;
 use std::io::Write;
+use std::sync::Arc;
 
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
 use crate::AnchorWitnessStore;
+use crate::CellGenerationCurrentV1;
+use crate::CellGenerationOwnerBindingV1;
 use crate::JournalAnchor;
 use crate::cell_journal_codec::MAX_FRAME_BYTES;
 use crate::cell_journal_codec::apply_record;
@@ -38,6 +41,19 @@ pub use history::CellWitnessedHistoryV1;
 #[path = "cell_journal_readback.rs"]
 mod readback;
 pub use readback::CellOwnerJournalReadbackV1;
+
+#[cfg(target_os = "linux")]
+#[path = "cell_journal_image.rs"]
+mod image;
+#[cfg(target_os = "linux")]
+#[path = "cell_journal_observer.rs"]
+mod observer;
+#[cfg(target_os = "linux")]
+pub use observer::CellOriginalJournalFilesV1;
+#[cfg(target_os = "linux")]
+pub use observer::CellOriginalJournalObservationV1;
+#[cfg(target_os = "linux")]
+pub use observer::observe_original_guarded_cell_v1;
 
 const MAGIC: &[u8; 8] = b"HPTACJ03";
 const HEADER_BYTES: usize = 40;
@@ -64,6 +80,10 @@ pub struct CellOwnerJournalV1<W: AnchorWitnessStore> {
     max_records: usize,
     length: u64,
     healthy: bool,
+    current: Option<(
+        Arc<dyn CellGenerationCurrentV1>,
+        CellGenerationOwnerBindingV1,
+    )>,
 }
 
 impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
@@ -73,9 +93,46 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
         specs: Vec<CellJournalPartitionV1>,
         max_records: usize,
     ) -> Result<Self, CellExecutionError> {
+        Self::open_inner(file, witness, specs, max_records, /*current*/ None)
+    }
+
+    /// An original published task guards every read/admission/commit. The
+    /// distinct header binds that exact owner; ordinary open cannot bypass it.
+    pub fn open_guarded(
+        file: File,
+        witness: W,
+        specs: Vec<CellJournalPartitionV1>,
+        max_records: usize,
+        binding: CellGenerationOwnerBindingV1,
+        current: Arc<dyn CellGenerationCurrentV1>,
+    ) -> Result<Self, CellExecutionError> {
+        check_guarded_partition(&specs, &binding)?;
+        current
+            .check_current(&binding)
+            .map_err(|_| CellExecutionError::OwnerUnavailable)?;
+        Self::open_inner(file, witness, specs, max_records, Some((current, binding)))
+    }
+
+    fn open_inner(
+        file: File,
+        witness: W,
+        specs: Vec<CellJournalPartitionV1>,
+        max_records: usize,
+        current: Option<(
+            Arc<dyn CellGenerationCurrentV1>,
+            CellGenerationOwnerBindingV1,
+        )>,
+    ) -> Result<Self, CellExecutionError> {
         check_journal_limits(&specs, max_records)?;
         let owner = initial_owner(&specs)?;
-        let header = header(&specs)?;
+        let header = if let Some((guard, binding)) = &current {
+            guard
+                .check_current(binding)
+                .map_err(|_| CellExecutionError::OwnerUnavailable)?;
+            guarded_header(&specs, max_records, binding)?
+        } else {
+            header(&specs)?
+        };
         let mut file =
             LockedFile::acquire(file).map_err(|_| CellExecutionError::OwnerUnavailable)?;
         if file
@@ -108,6 +165,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
             max_records,
             length: 0,
             healthy: false,
+            current,
         };
         journal.recover()?;
         Ok(journal)
@@ -119,6 +177,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
     /// its exact receipt. No encoding or inference is repeated.
     pub fn recover(&mut self) -> Result<(), CellExecutionError> {
         self.healthy = false;
+        self.require_current()?;
         let expected = self
             .witness
             .current()
@@ -130,6 +189,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
             self.max_records,
             expected,
         )?;
+        self.require_current()?;
         // Validate the independent anchor before any file repair.
         if !replayed.complete {
             self.file
@@ -149,6 +209,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
         self.owner = replayed.owner;
         self.head = replayed.head;
         self.length = replayed.length;
+        self.require_current()?;
         self.healthy = true;
         Ok(())
     }
@@ -162,6 +223,9 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
         writer_epoch: u64,
     ) -> Result<(), CellExecutionError> {
         self.require_healthy()?;
+        if self.current.is_some() {
+            return Err(CellExecutionError::ScopeMismatch);
+        }
         let index = self.partition_index(scope)?;
         self.owner
             .check_reset(scope, source_frontier, writer_epoch)?;
@@ -186,11 +250,21 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
     }
 
     fn require_healthy(&self) -> Result<(), CellExecutionError> {
+        self.require_current()?;
         if self.healthy {
             Ok(())
         } else {
             Err(CellExecutionError::CommitUncertain)
         }
+    }
+
+    fn require_current(&self) -> Result<(), CellExecutionError> {
+        if let Some((current, binding)) = &self.current {
+            current
+                .check_current(binding)
+                .map_err(|_| CellExecutionError::OwnerUnavailable)?;
+        }
+        Ok(())
     }
 
     fn check_reserved_capacity(
@@ -246,9 +320,53 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
             .map_err(|_| CellExecutionError::CommitUncertain)?;
         self.head = Some(next);
         self.length += frame.len() as u64;
+        // Keep the owner fenced if CURRENT/withdrawal changed across fsync.
+        // The complete frame remains available to original guarded recovery.
+        self.require_current()
+            .map_err(|_| CellExecutionError::CommitUncertain)?;
         self.healthy = true;
         Ok(())
     }
+}
+
+fn check_guarded_partition(
+    specs: &[CellJournalPartitionV1],
+    binding: &CellGenerationOwnerBindingV1,
+) -> Result<(), CellExecutionError> {
+    let scope = binding.scope();
+    if specs.len() != 1
+        || specs.iter().any(|spec| {
+            spec.scope.agent_id.as_str() != scope.agent_id
+                || spec.scope.cell_id.as_str() != scope.cell_id
+                || spec.scope.run_id.as_str() != scope.run_id
+                || spec.scope.principal_digest.into_array() != scope.principal_digest
+                || spec.source_frontier.into_array() != binding.source_frontier()
+                || spec.writer_epoch != binding.writer_epoch()
+        })
+    {
+        return Err(CellExecutionError::ScopeMismatch);
+    }
+    Ok(())
+}
+
+fn guarded_header(
+    specs: &[CellJournalPartitionV1],
+    max_records: usize,
+    binding: &CellGenerationOwnerBindingV1,
+) -> Result<Vec<u8>, CellExecutionError> {
+    check_guarded_partition(specs, binding)?;
+    let ordinary = header(specs)?;
+    let digest = Digest32::of_parts(&[
+        b"hepta.cell.published-feature-journal.v1\0",
+        &ordinary,
+        &binding
+            .digest()
+            .map_err(|_| CellExecutionError::ScopeMismatch)?,
+        &(max_records as u64).to_be_bytes(),
+    ]);
+    let mut header = b"HPTACJ04".to_vec();
+    header.extend_from_slice(digest.as_array());
+    Ok(header)
 }
 
 fn check_journal_limits(
