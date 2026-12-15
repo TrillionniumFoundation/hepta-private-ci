@@ -16,7 +16,7 @@ fn id(raw: &str) -> StableId {
 }
 
 fn generation() -> Generation {
-    must(Generation::new(1))
+    must(Generation::new(/*value*/ 1))
 }
 
 fn projector(modality: &str, weight: i64) -> ModalityProjectorV1 {

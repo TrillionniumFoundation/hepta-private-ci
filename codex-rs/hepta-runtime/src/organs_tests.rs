@@ -434,7 +434,7 @@ fn governed_topology_requires_final_use_and_replaces_the_live_cns_generation() -
         .topology_snapshot()
         .map_err(|error| anyhow::anyhow!("{error}"))?;
 
-    let next = build_host_generation(root, state, Generation::new(2)?)?;
+    let next = build_host_generation(root, state, Generation::new(/*value*/ 2)?)?;
     let successor = RuntimeTopologySuccessorV1::new(next.host, next.route)
         .map_err(|error| anyhow::anyhow!("{error}"))?;
     let successor_snapshot = successor.snapshot();
@@ -497,7 +497,7 @@ fn topology_migration_owner_must_bind_exact_handoff_plan() -> Result<()> {
     let current = organs
         .topology_snapshot()
         .map_err(|error| anyhow::anyhow!("{error}"))?;
-    let next = build_host_generation(root, state, Generation::new(2)?)?;
+    let next = build_host_generation(root, state, Generation::new(/*value*/ 2)?)?;
     let successor = RuntimeTopologySuccessorV1::new(next.host, next.route)
         .map_err(|error| anyhow::anyhow!("{error}"))?;
     let successor_snapshot = successor.snapshot();
@@ -540,7 +540,7 @@ fn revoked_final_use_never_mutates_the_live_topology() -> Result<()> {
     let current = organs
         .topology_snapshot()
         .map_err(|error| anyhow::anyhow!("{error}"))?;
-    let next = build_host_generation(root, state, Generation::new(2)?)?;
+    let next = build_host_generation(root, state, Generation::new(/*value*/ 2)?)?;
     let successor = RuntimeTopologySuccessorV1::new(next.host, next.route)
         .map_err(|error| anyhow::anyhow!("{error}"))?;
     let successor_snapshot = successor.snapshot();
@@ -607,7 +607,11 @@ fn authenticated_canary_forces_live_fault_then_rolls_forward_to_reconciled_prede
         .topology_snapshot()
         .map_err(|error| anyhow::anyhow!("{error}"))?;
 
-    let next = build_host_generation(root.clone(), Arc::clone(&state), Generation::new(2)?)?;
+    let next = build_host_generation(
+        root.clone(),
+        Arc::clone(&state),
+        Generation::new(/*value*/ 2)?,
+    )?;
     let successor = RuntimeTopologySuccessorV1::new(next.host, next.route)
         .map_err(|error| anyhow::anyhow!("{error}"))?;
     let successor_snapshot = successor.snapshot();
@@ -673,7 +677,8 @@ fn authenticated_canary_forces_live_fault_then_rolls_forward_to_reconciled_prede
     let failed = organs
         .topology_snapshot()
         .map_err(|error| anyhow::anyhow!("{error}"))?;
-    let rollback_host = build_host_generation(root, Arc::clone(&state), Generation::new(3)?)?;
+    let rollback_host =
+        build_host_generation(root, Arc::clone(&state), Generation::new(/*value*/ 3)?)?;
     let rollback_successor =
         RuntimeTopologySuccessorV1::new(rollback_host.host, rollback_host.route)
             .map_err(|error| anyhow::anyhow!("{error}"))?;

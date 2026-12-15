@@ -73,7 +73,7 @@ fn ledger_credit_batch_enforces_conservation() {
         episode_id: id("episode-1"),
         outcome_id: id("outcome-1"),
         allocator: actor("allocator", "allocator-credential", "allocator-key"),
-        terminal_outcome: FixedQ32::from_raw(100),
+        terminal_outcome: FixedQ32::from_raw(/*raw*/ 100),
         allocations: vec![
             CreditAllocationV1 {
                 target_id: id("artifact-b"),
@@ -84,7 +84,7 @@ fn ledger_credit_batch_enforces_conservation() {
                 credit: FixedQ32::from_raw(60),
             },
         ],
-        conservation_residual: FixedQ32::from_raw(10),
+        conservation_residual: FixedQ32::from_raw(/*raw*/ 10),
         support_digest: digest("credit-support"),
         finalized: true,
     };
@@ -97,7 +97,7 @@ fn ledger_credit_batch_enforces_conservation() {
     assert!(!receipt.authority.grants_any());
 
     let mut invalid = batch;
-    invalid.conservation_residual = FixedQ32::from_raw(9);
+    invalid.conservation_residual = FixedQ32::from_raw(/*raw*/ 9);
     assert_eq!(
         finalize_credit_batch(invalid, 50),
         Err(CausalV2Error::CreditConservation)
