@@ -4,6 +4,21 @@
 //! Server execution path, and exposes a small local lifecycle/control socket.
 //! It does not implement a second runtime kernel or a fleet-wide message bus.
 
+#[cfg(target_os = "linux")]
+mod authority_host_bootstrap;
+#[cfg(target_os = "linux")]
+mod authority_host_bootstrap_seal;
+#[cfg(target_os = "linux")]
+mod authority_host_receiver_identity;
+#[cfg(target_os = "linux")]
+mod authority_host_receiver_validation;
+#[cfg(target_os = "linux")]
+mod root_authority_session;
+#[cfg(target_os = "linux")]
+mod root_production_handoff;
+#[cfg(target_os = "linux")]
+mod root_production_inputs;
+
 mod app_runtime;
 mod authbus_checkpoint;
 mod authbus_dispatch;
@@ -497,3 +512,44 @@ pub use shared_terminal_source_binding::DecisionReplayBindingV1;
 pub use shared_terminal_source_binding::SignedDecisionReplayBindingV1;
 pub use shared_terminal_source_binding::decision_replay_binding_payload_v1;
 pub use shared_terminal_source_binding::verify_decision_replay_bindings_v1;
+
+#[cfg(target_os = "linux")]
+pub use authority_host_bootstrap::HOST_AUTHORITY_BOOTSTRAP_BOUND;
+#[cfg(target_os = "linux")]
+pub use authority_host_bootstrap::HOST_AUTHORITY_BOOTSTRAP_V1;
+#[cfg(target_os = "linux")]
+pub use authority_host_bootstrap::HostAuthorityFiveLanePathsV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_bootstrap::HostAuthorityPublicBootstrapV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_bootstrap::HostAuthorityPublicConsumerV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_bootstrap::HostAuthorityPublicConsumersV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_bootstrap::HostAuthorityPublicIssuerKeyV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_bootstrap_seal::seal_host_authority_bootstrap;
+#[cfg(target_os = "linux")]
+pub use authority_host_receiver_identity::HostAuthorityRegisteredIdentity;
+#[cfg(target_os = "linux")]
+pub use authority_host_receiver_identity::HostAuthorityRegistration;
+#[cfg(target_os = "linux")]
+pub use authority_host_receiver_identity::HostAuthorityWriterRegistration;
+#[cfg(target_os = "linux")]
+pub use root_authority_session::AgentdRootAuthoritySession;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::RootProductionWriterDescriptor;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::receive_root_production_handoff;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::receive_root_production_writer_handoff;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::send_root_production_handoff;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::send_root_production_writer_handoff;
+#[cfg(target_os = "linux")]
+pub use root_production_inputs::AgentdRootProductionInputs;
+#[cfg(target_os = "linux")]
+pub use root_production_inputs::RootGenerationPublicationConnectionV1;
+#[cfg(target_os = "linux")]
+pub use root_production_inputs::receive_root_production_inputs;
