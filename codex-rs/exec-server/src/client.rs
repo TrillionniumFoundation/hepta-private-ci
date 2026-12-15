@@ -135,6 +135,9 @@ pub(crate) mod http_client;
 mod network_policy_audit;
 #[path = "client_recovery.rs"]
 mod recovery;
+#[cfg(all(test, not(windows)))]
+#[path = "client_stdio_initialization_phase_tests.rs"]
+pub(crate) mod stdio_initialization_phases;
 #[cfg(test)]
 pub(crate) use recovery::is_environment_offline_error;
 pub(crate) use recovery::is_retryable_recovery_error;
@@ -762,8 +765,12 @@ impl ExecServerClient {
             Ok(response)
         })
         .await
-        .map_err(|_| ExecServerError::InitializeTimedOut {
-            timeout: initialize_timeout,
+        .map_err(|_| {
+            #[cfg(all(test, not(windows)))]
+            rpc_client.observe_stdio_initialize_timeout();
+            ExecServerError::InitializeTimedOut {
+                timeout: initialize_timeout,
+            }
         })?
     }
 
@@ -2138,7 +2145,7 @@ mod tests {
     async fn connect_stdio_command_initializes_json_rpc_client() {
         let started = std::time::Instant::now();
         record_deadline_phase(started, "stdio", "connect-begin");
-        let result = ExecServerClient::connect_stdio_command(StdioExecServerConnectArgs {
+        let result = super::stdio_initialization_phases::observe(ExecServerClient::connect_stdio_command(StdioExecServerConnectArgs {
             command: StdioExecServerCommand {
                 program: "sh".to_string(),
                 args: vec![
@@ -2151,7 +2158,7 @@ mod tests {
             client_name: "stdio-test-client".to_string(),
             initialize_timeout: Duration::from_secs(1),
             resume_session_id: None,
-        })
+        }))
         .await;
         record_deadline_phase(
             started,
