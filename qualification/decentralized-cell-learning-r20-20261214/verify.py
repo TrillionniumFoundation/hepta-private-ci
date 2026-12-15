@@ -89,6 +89,8 @@ assert source==(p/'merged.hia').read_bytes()
     execute('drift','check.py')
     execute('referral','check.py')
     execute('lazy','check.py')
+    execute('portfolio','test.py')
+    assert json.loads(execute('portfolio','cross.py'))==read('portfolio/cross.json')
     execute('deadline','check.py',*(['--replay'] if args.deep else []))
     if args.deep:
         assert json.loads(execute('power','stream.py'))==read('power/stream.json')
@@ -96,7 +98,8 @@ assert source==(p/'merged.hia').read_bytes()
     execute('channel','test.py')
     assert json.loads(execute('channel','review.py'))==read('channel/review.json')
     assert sum(t['paths'] for t in read('channel/composed.json')['paired'].values())==18280
-    for cmd in ('test.py','check.py'):execute('arguments',cmd)
+    for folder in ('arguments','arrays'):
+        for cmd in ('test.py','check.py'):execute(folder,cmd)
     assert json.loads(execute('drift','value.py'))==read('drift/value.json')
     assert read('sequence/stop.json')['conditional_bounds'][0][1]==10961
     assert read('port/results.json')['totals']['provable_on_sample']==15607
@@ -204,7 +207,11 @@ def validate(args,temp):
         jobs.append(('port','port','results',[args.tau,args.hepta]))
         jobs.extend(('channel',cmd,name,[args.tau,args.hepta]) for cmd,name in
                     [('trees','results'),('balance','balanced'),('choose','chosen'),('compose','composed')])
-        with ThreadPoolExecutor(max_workers=4) as pool:list(pool.map(rerun,jobs))
+        jobs.extend(('arrays',cmd,name,[args.tau]) for cmd,name in
+                    [('run','results'),('sets','sets')])
+        # Keep memory-heavy sequence fits from crowding out fresh retraining.
+        workers=max(1,min(4,int(os.environ.get('R20_WORKERS','2'))))
+        with ThreadPoolExecutor(max_workers=workers) as pool:list(pool.map(rerun,jobs))
     if args.inventory:
         assert json.loads(execute('audit','union.py',args.inventory))==read('audit/union.json')
     if args.archive:
