@@ -1,0 +1,23 @@
+hia-asm.v1 hepta.hia.program.v6 winner
+exports(propose)
+fn propose(a:u32,b:u32,i:u32,j:u32) -> (u32) effects() entry(entry)
+block entry(a:u32,b:u32,i:u32,j:u32)
+  m:u32 = const() {"value":268435456}
+  h:u32 = const() {"value":15}
+  l:u32 = const() {"value":16}
+  t:u32 = const() {"value":26}
+  n:u32 = const() {"value":31}
+  first:bool = compare.le(b,a)
+  w:u32 = select(first,i,j)
+  ca:bool = compare.le(a,m)
+  cb:bool = compare.le(b,m)
+  ci:bool = compare.le(i,h)
+  cj:bool = compare.le(l,j)
+  ck:bool = compare.le(j,t)
+  p:u32 = select(ca,w,n)
+  q:u32 = select(cb,p,n)
+  r:u32 = select(ci,q,n)
+  s:u32 = select(cj,r,n)
+  y:u32 = select(ck,s,n)
+  ret(y)
+end

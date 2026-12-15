@@ -3,13 +3,13 @@ id,obligation,scope_status,prior_evidence,R20_folder,R20_result,original_require
 1,CHAIN-ENROLL-SPEC-ADMISSION,CLOSED_LOCAL,audit,audit,已查所有头。开发计量脚本不在 Chain 主线，独立候选未合入。,只涉及本地输入，不推导全网身份。
 2,CHAIN-PATCH-PUBLICATION,CLOSED_LOCAL,audit,audit,已查所有头。开发计量脚本不在 Chain 主线，独立候选未合入。,合并验收另列 3。
 3,CHAIN-PATCH-INTEGRATION,OPEN_INTEGRATION,consensus,audit,已查所有头。开发计量脚本不在 Chain 主线，独立候选未合入。,确认七项可达依赖变更，生成同版 Rust 组合向量及运行号，重跑全套 CI。
-4,CHAIN-CONDITIONAL-MIXTURE,QUALIFIED_COMPONENT,uniform,ledger,固定 V2 在声明条件下重算保留资本。任务内重复试次不增加有效共同组数。,真实条件期望、全局预算和独立保留样本同时成立。
-5,CHAIN-NATIVE-RETAINED-PANEL,QUALIFIED_COMPONENT,adoption,ledger,固定 V2 在声明条件下重算保留资本。任务内重复试次不增加有效共同组数。,未来时间窗、授权消费方和正式持有者联合签署。
-6,CHAIN-CLUSTER-CONDITIONAL-PREMISE,OPEN_PROTOCOL,chain,ledger,固定 V2 在声明条件下重算保留资本。任务内重复试次不增加有效共同组数。,共同来源归组，验证条件均值、缺失与试验选择规则。
+4,CHAIN-CONDITIONAL-MIXTURE,QUALIFIED_COMPONENT,uniform,credit,40 题单调排序上界和两比特配对已复核。新增组合仍有共同来源。,真实条件期望、全局预算和独立保留样本同时成立。
+5,CHAIN-NATIVE-RETAINED-PANEL,QUALIFIED_COMPONENT,adoption,credit,40 题单调排序上界和两比特配对已复核。新增组合仍有共同来源。,未来时间窗、授权消费方和正式持有者联合签署。
+6,CHAIN-CLUSTER-CONDITIONAL-PREMISE,OPEN_PROTOCOL,chain,credit,40 题单调排序上界和两比特配对已复核。新增组合仍有共同来源。,共同来源归组，验证条件均值、缺失与试验选择规则。
 7,CHAIN-DEPENDENCE-COUNTEREXAMPLE,CLOSED_LOCAL,audit,ledger,固定 V2 在声明条件下重算保留资本。任务内重复试次不增加有效共同组数。,保留共因反例与分簇试验。
-8,CHAIN-GLOBAL-RISK-OWNER,OPEN_PROTOCOL,chain,activation,本机并发提交与崩溃恢复可回读。上游费用无上界，拒绝授权，缺跨节点消费身份。,带未决预留和历史的跨主体交接，故障后同一用途至多一次。
+8,CHAIN-GLOBAL-RISK-OWNER,OPEN_PROTOCOL,chain,quorum,统一交接和唯一接收处下的至多一次有条件成立。跨网预算和成员身份仍需独立验证。,带未决预留和历史的跨主体交接，故障后同一用途至多一次。
 9,CHAIN-COMPLETE-COST-AUTHENTICITY,OPEN_PROTOCOL,adoption,activation,本机并发提交与崩溃恢复可回读。上游费用无上界，拒绝授权，缺跨节点消费身份。,对账重试、验证、编译、服务、撤回和通信实耗。
-10,CHAIN-UNIQUE-ADOPTION-REWARD,OPEN_PROTOCOL,online,activation,本机并发提交与崩溃恢复可回读。上游费用无上界，拒绝授权，缺跨节点消费身份。,跨实例采用唯一性、互斥预算及回退后一致性。
+10,CHAIN-UNIQUE-ADOPTION-REWARD,OPEN_PROTOCOL,online,quorum,统一交接和唯一接收处下的至多一次有条件成立。跨网预算和成员身份仍需独立验证。,跨实例采用唯一性、互斥预算及回退后一致性。
 11,CHAIN-TRAJECTORY-UTILITY-SETTLEMENT,OPEN_INTEGRATION,online,activation,本机并发提交与崩溃恢复可回读。上游费用无上界，拒绝授权，缺跨节点消费身份。,实际消费、独立核验、完整成本、预算与资格全部通过。
 12,adversarial-credit-tail,OPEN_PROTOCOL,consensus,audit,复核主线及候选边界。当前本机训练与计量实验没有补齐本项共识假设。,给出允许资源、并行分支和时段共同覆盖的信用上尾。
 13,all-legal-resource-cost,OPEN_PROTOCOL,consensus,audit,复核主线及候选边界。当前本机训练与计量实验没有补齐本项共识假设。,从物理单位和所有可用算法推导工作量下界。
@@ -30,25 +30,25 @@ id,obligation,scope_status,prior_evidence,R20_folder,R20_result,original_require
 28,BP-ORIGINAL-ARCHIVE-RECOVERY,CLOSED_LOCAL,audit,scan,固定执行包独立前向、逐样本摘要、有限语法及撤回复核。未跨独立硬件重建整套 BP。,保留历史归档及版本。
 29,BP-SCAN-INDEPENDENT-REVIEW,QUALIFIED_COMPONENT,transfer,scan,固定执行包独立前向、逐样本摘要、有限语法及撤回复核。未跨独立硬件重建整套 BP。,独立环境从原始 SCAN 档案重建全部比较和样本划分。
 30,WSP-REAL-MODEL-ADOPTION,OPEN_INTEGRATION,native,activation,本机模型身份、数值身份与当前性已核对。旧残差回执不可授权新对象。,在正式 Rust 持有者中加载、消费、撤回，跟踪全部衍生版本。
-31,WSP-GENERAL-BP-SUPERIORITY,OPEN_SCIENCE,retrieve,telecom,同支持强 BP 与直接求解都达到目标。拟合耗时优势在加入公用回放成本后接近消失。,跨任务、实权重、同质量及全成本，加入强 BP 和检索对照。
-32,CELL-TEACHER-ADAPTER,OPEN_INTEGRATION,bridge,stream,历史公开轨迹有序进入本机侧车，验证终局迟到、读写顺序及撤回。授权为模拟。,真实获许可宿主提交事件，认证来源、结果、撤回与版本。
-33,CELL-TERMINAL-NATIVE-PATH,QUALIFIED_COMPONENT,adapter,stream,历史公开轨迹有序进入本机侧车，验证终局迟到、读写顺序及撤回。授权为模拟。,在同一生产进程由预留直达持有者并复读。
+31,WSP-GENERAL-BP-SUPERIORITY,OPEN_SCIENCE,retrieve,match,有斜率先验的单偏置直接法优于读出 BP，开放七行的岭解落后。未证明通用优势。,跨任务、实权重、同质量及全成本，加入强 BP 和检索对照。
+32,CELL-TEACHER-ADAPTER,OPEN_INTEGRATION,bridge,host,主动接入 MCP 客户端、本机四片、撤回、终局恢复和 HIA 设备模拟已重放。缺实际宿主授权和线上观测。,真实获许可宿主提交事件，认证来源、结果、撤回与版本。
+33,CELL-TERMINAL-NATIVE-PATH,QUALIFIED_COMPONENT,adapter,host,主动接入 MCP 客户端、本机四片、撤回、终局恢复和 HIA 设备模拟已重放。缺实际宿主授权和线上观测。,在同一生产进程由预留直达持有者并复读。
 34,CELL-SEVEN-ROLE-REGISTRY,QUALIFIED_COMPONENT,induce,audit,七角色注册与所查状态分裂文件在本次冻结树中没有共存。,逐个移除角色且测量多代自发分化和端到端代价。
 35,CELL-FEEDBACK-PROJECTION,QUALIFIED_COMPONENT,online,stream,历史公开轨迹有序进入本机侧车，验证终局迟到、读写顺序及撤回。授权为模拟。,真实后续反馈和有覆盖的因果对照。
 36,CELL-ARTIFACT-EVALUATION-CONSUMER,OPEN_INTEGRATION,adapter,transfer,22 份微型检查点可从改写行复原，六份导出相同 HIA，缺正式消费者。,正式消费方加载所有受支持行并验证回退。
 37,CIRCUIT-NATIVE-SEMANTIC-PORT,QUALIFIED_COMPONENT,kernel,intent,首条话语与本机设备之间以受限码本通信，模拟测试可测错接损失。,验证不同服务的编码一致性、往返、时延与终局效用。
 38,CIRCUIT-SOFTMAX-GAIN-THEOREM,CLOSED_LOCAL,audit,graph,按账户折外重训，拆开费用、等待校准、选择性二跳和等参数集中读出。,原假设下成立。
 39,CIRCUIT-CLONE-MASS-THEOREM,CLOSED_LOCAL,audit,graph,按账户折外重训，拆开费用、等待校准、选择性二跳和等参数集中读出。,保持原克隆质量定理的条件。
-40,CIRCUIT-REAL-GAIN-ENFORCEMENT,OPEN_INTEGRATION,organize,graph,按账户折外重训，拆开费用、等待校准、选择性二跳和等参数集中读出。,正式执行强基线比较，核实用途、成本及告警闭环。
-41,HIA-EXACT-NATIVE-REFINEMENT,CLOSED_LOCAL,audit,telecom,本机 HIA 重编并穷举 21 位输入，历史 Rust 结果复核。未获得生产服务部署。,仅覆盖所测编译器、程序与指令域。
-42,CELL-ONLINE-COADAPTATION,OPEN_SCIENCE,parallel,organization,重复分化与换根对照提供可证伪条件。固定数据的稳定分裂不推出长期共适应。,开放任务长期漂移、节点变更和自主分化的重复试验。
+40,CIRCUIT-REAL-GAIN-ENFORCEMENT,OPEN_INTEGRATION,organize,tariff,核对额外读取、误发与位置费用的影响，未核实实际部署净值。,正式执行强基线比较，核实用途、成本及告警闭环。
+41,HIA-EXACT-NATIVE-REFINEMENT,CLOSED_LOCAL,audit,port,"分块动作由 HIA 裁决，全部 15,607 条首选经过量化误差界和本地进程复核。",仅覆盖所测编译器、程序与指令域。
+42,CELL-ONLINE-COADAPTATION,OPEN_SCIENCE,parallel,split,可在线更新门分数。20 折中有 19 折选出同一个词。未证实长期多组织共适应。,开放任务长期漂移、节点变更和自主分化的重复试验。
 43,CELL-END-TO-END-USER-BENEFIT,OPEN_SCIENCE,online,value,四来源的边际效用有零或负值，拆开样本量、清洗与来源增长。,授权未来用户窗口内验证成本后净值与分层保护。
 44,CELL-NEW-FOUNDATION-MODEL,OPEN_SCIENCE,sequence,shared,航空与零售的读出子空间未发现无损共享方向。未验证跨任务生成及开放能力增长。,切断教师与旧答检索后复验跨域、生成及长程目标。
 45,HIA-FORMAL-SERVICE-GATE,QUALIFIED_COMPONENT,native,telecom,本机 HIA 重编并穷举 21 位输入，历史 Rust 结果复核。未获得生产服务部署。,绑定工具链来源、服务快照、更新和正式回退。
-46,NETWORK-OBSERVATION-IDENTIFIABILITY,OPEN_SCIENCE,complement,bounds,有限任务的动作不变量与低阶投影碰撞成立，开放场景仍需补观测。,开放教师的覆盖、近似误差与可辨识行为边界。
+46,NETWORK-OBSERVATION-IDENTIFIABILITY,OPEN_SCIENCE,complement,sequence,有限任务的动作不变量与低阶投影碰撞成立，开放场景仍需补观测。,开放教师的覆盖、近似误差与可辨识行为边界。
 47,NETWORK-FIXED-FEATURE-AGGREGATION,OPEN_INTEGRATION,federated,telecom,四个本机持有者合并与撤回可复算。未测试独立网络的保密传播。,真实独立节点、保密统计、异步撤回与正式传播。
-48,NETWORK-FUNCTIONAL-GROWTH,OPEN_SCIENCE,scale,value,四来源的边际效用有零或负值，拆开样本量、清洗与来源增长。,真实用户、独立来源、计算预算和拓扑分离干预。
-49,RUNTIME-REMOTE-RECOVERY,QUALIFIED_COMPONENT,audit,audit/runtime,本轮两次对两类云端检查均返回 ACCOUNT_CONFIGURATION_UNAVAILABLE。,核实上轮运行归属，恢复可调度的执行端并回读本轮输出。
+48,NETWORK-FUNCTIONAL-GROWTH,OPEN_SCIENCE,scale,growth,固定 192 行提高账户覆盖有收益，同数据分片不改变解。真实用户规模律未闭合。,真实用户、独立来源、计算预算和拓扑分离干预。
+49,RUNTIME-REMOTE-RECOVERY,QUALIFIED_COMPONENT,audit,audit/runtime,本轮三次对两类云端检查均返回 ACCOUNT_CONFIGURATION_UNAVAILABLE。,核实上轮运行归属，恢复可调度的执行端并回读本轮输出。
 50,NETWORK-CONDITIONAL-GROWTH-THEOREM,CLOSED_LOCAL,audit,value,四来源的边际效用有零或负值，拆开样本量、清洗与来源增长。,仅覆盖既定分布与可保留的正确能力。
 51,HEPTA-RESEARCH-PUBLICATION,CLOSED_LOCAL,audit,audit,在原研究谱系的新分支发布，主线不变。,历史局部状态，不表示本轮已合并。
 52,WSP-Q24-NATIVE-MATERIALIZATION,CLOSED_LOCAL,audit,telecom,本机 HIA 重编并穷举 21 位输入，历史 Rust 结果复核。未获得生产服务部署。,继承原生局部验证，R12 未重编 Rust。

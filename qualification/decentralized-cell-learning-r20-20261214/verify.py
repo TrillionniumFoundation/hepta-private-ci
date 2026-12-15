@@ -84,6 +84,22 @@ assert source==(p/'merged.hia').read_bytes()
         ('frontier','check_archive.py'),('frontier','test_separate.py'),('slots','test_slots.py'),
         ('slots','check_archive.py'),('tariff','audit.py'),('growth','check.py'),('gates','test_gates.py')]:
         execute(folder,cmd)
+    for cmd in ('check','test_split'):execute('split',cmd+'.py')
+    for cmd in ('memory','online'):
+        assert json.loads(execute('split',cmd+'.py'))==read('split/'+cmd+'.json')
+    for cmd in ('check_archive','test_losses','test_adam','test_online','test_threshold'):
+        execute('match',cmd+'.py')
+    execute('match','report.py','--verify')
+    for cmd,name in [('experiment','results'),('recover','recovery')]:
+        assert json.loads(execute('quorum',cmd+'.py'))==read('quorum/'+name+'.json')
+    assert json.loads(execute('host','test.py'))==read('host/results.json')
+    s=read('sequence/results.json')
+    seq=s['methods']['joint/first']
+    assert s['checks']==3*s['rows']==46821 and seq['exact_first']==11298
+    assert s['unseen']==1165 and s['multiple']==4243
+    assert read('sequence/stop.json')['methods']['single']['sha']==seq['sha']
+    assert read('sequence/recurrent.json')['previous']['tools']==32152
+    execute('port','-c','import channel,port;channel.tests();port.check()')
     for cmd in ['analysis.py','ledger.py']:execute('gates',cmd,'--verify')
     assert json.loads(execute('intent','review.py'))==read('intent/evidence/review.json')
     assert read('organization/results.json')['design_sha256']==digest(ROOT/'organization/design.md')
@@ -105,6 +121,8 @@ def validate(args,temp):
         assert json.loads(execute('organization','partition.py'))==read('organization/partition.json')
     if args.chain:
         flags=['--r17',R17,'--r19',R19,'--chain',args.chain]
+        execute('expansion','analyze.py','--root',ROOT,'--chain',args.chain)
+        execute('credit','credit.py','--root',ROOT,'--chain',args.chain)
         execute('ledger','portable.py','verify',*flags,'--result',ROOT/'ledger/portable_results')
         execute('activation','verify.py',*flags,'--ledger',ROOT/'ledger','--telecom',ROOT/'telecom',
                 '--result',ROOT/'activation/results')
@@ -116,12 +134,37 @@ def validate(args,temp):
             execute('transfer','export.py',args.run,saved,temp/'export.json',args.hepta)
             assert read(temp/'export.json')==read('transfer/export.json')
     if args.tau:
+        if args.deep:
+            execute('credit','panel.py','--root',ROOT,'--tau',args.tau)
+            live=json.loads(execute('teaching','online.py',args.tau))
+            frozen=read('teaching/online.json')
+            for r in (live,frozen):
+                del r['header_ns']
+                for z in r['orders'].values():
+                    for t in ('eval_ns','reduce_ns'):del z['costs'][t]
+            assert live==frozen
+            fast=json.loads(execute('teaching','fast.py',args.tau))
+            original=read('teaching/fast.json')
+            for k in ('controls','independent_decisions','packed'):assert fast[k]==original[k]
+            for seed in original['orders']:
+                for metric in ('checked','skipped'):
+                    assert fast['orders'][seed]['filter'][metric]==original['orders'][seed]['filter'][metric]
         execute('use','verify.py',ROOT/'use/final_results','--tau',args.tau,'--intent',ROOT/'intent',
                 '--telecom',ROOT/'telecom')
     if args.tau and args.hepta:
+        if args.deep:
+            execute('expansion','specialize.py','--root',ROOT,'--tau',args.tau,'--hepta',args.hepta)
+            for cmd,name in [('test','results'),('live','live')]:
+                assert json.loads(execute('replication',cmd+'.py',args.tau,args.hepta))==read('replication/'+name+'.json')
+            assert json.loads(execute('host','device.py',args.tau,args.hepta))==read('host/merge.json')
         execute('intent','edge.py',args.tau,args.hepta,temp/'edge')
         for item in ('native.json','decoder.hia','sender.json'):
             assert (temp/'edge'/item).read_bytes()==(ROOT/'intent/native'/item).read_bytes()
+    if args.experiments:
+        if not args.tau or not args.hepta:raise ValueError('--experiments requires --tau and --hepta')
+        for cmd,name in [('train','results'),('recurrent','recurrent'),('stop','stop')]:
+            assert json.loads(execute('sequence',cmd+'.py',args.tau))==read('sequence/'+name+'.json')
+        assert json.loads(execute('port','port.py',args.tau,args.hepta))==read('port/results.json')
     if args.inventory:
         assert json.loads(execute('audit','union.py',args.inventory))==read('audit/union.json')
     if args.archive:
@@ -131,6 +174,7 @@ def validate(args,temp):
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--deep',action='store_true')
+    cli.add_argument('--experiments',action='store_true')
     for key in ('chain','run','hepta','tau','inventory','archive'):
         cli.add_argument('--'+key,type=lambda x:Path(x).resolve(strict=True))
     with tempfile.TemporaryDirectory() as work:

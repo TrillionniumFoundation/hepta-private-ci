@@ -1,4 +1,5 @@
 """Direct whole-sequence fitting and marginal composition, simulated tool IDs only."""
+if not __debug__:raise RuntimeError('assertions required')
 from pathlib import Path
 import sys, hashlib, gzip, json
 from collections import Counter, defaultdict
