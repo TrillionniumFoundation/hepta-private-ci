@@ -75,7 +75,7 @@ def layer(x,p,mode,exact=False):
         cross+=int(((X>0)&(Y<=0)).sum())
         X=Y
     return wire[:,1:],(wire,tape),cross/(n*t*h)
- 
+
 def reverse(x,p,cache,up):
     wire,tape=cache
     n,t,h=up.shape
