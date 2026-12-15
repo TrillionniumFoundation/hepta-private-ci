@@ -84,6 +84,8 @@ assert source==(p/'merged.hia').read_bytes()
         ('frontier','check_archive.py'),('frontier','test_separate.py'),('slots','test_slots.py'),
         ('slots','check_archive.py'),('tariff','audit.py'),('growth','check.py'),('gates','test_gates.py')]:
         execute(folder,cmd)
+    execute('select','test.py')
+    assert json.loads(execute('select','audit.py'))==read('select/results.json')
     execute('drift','check.py')
     execute('referral','check.py')
     assert json.loads(execute('drift','value.py'))==read('drift/value.json')
