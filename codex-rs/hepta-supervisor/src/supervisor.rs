@@ -107,6 +107,8 @@ impl<D: ProcessDriver> Supervisor<D> {
                 supervisor.recover_restart_budget(&agent_id, slot, now)?;
                 supervisor.recover_release_transaction(&agent_id, slot, now)?;
                 supervisor.recover_signed_intent(&agent_id, slot, &record)?;
+                #[cfg(unix)]
+                crate::process_exit_witness::check_startable(record.layout.run_root(), &agent_id)?;
                 Ok(process_fault)
             });
             match result {
@@ -284,6 +286,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             .slots
             .get(agent_id)
             .ok_or_else(|| SupervisorError::UnknownAgent(agent_id.clone()))?;
+        crate::process_exit_settlement::require_no_pending_exit(agent_id, slot)?;
         let runtime = slot
             .runtime
             .as_ref()
@@ -310,6 +313,7 @@ impl<D: ProcessDriver> Supervisor<D> {
     #[cfg(unix)]
     pub(crate) fn preflight_start(&self, agent_id: &AgentId) -> Result<(), SupervisorError> {
         let record = self.record(agent_id)?;
+        crate::process_exit_witness::check_startable(record.layout.run_root(), agent_id)?;
         let slot = self
             .slots
             .get(agent_id)
@@ -339,6 +343,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             .slots
             .get(agent_id)
             .ok_or_else(|| SupervisorError::UnknownAgent(agent_id.clone()))?;
+        crate::process_exit_settlement::require_no_pending_exit(agent_id, slot)?;
         let runtime = slot
             .runtime
             .as_ref()
@@ -406,6 +411,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             .slots
             .get(agent_id)
             .ok_or_else(|| SupervisorError::UnknownAgent(agent_id.clone()))?;
+        crate::process_exit_settlement::require_no_pending_exit(agent_id, slot)?;
         if slot.release_change.is_some() || slot.restart_pending {
             return Err(SupervisorError::ReleaseChangePending(agent_id.clone()));
         }
@@ -457,6 +463,8 @@ impl<D: ProcessDriver> Supervisor<D> {
         slot: &AgentSlot<D::Process>,
         target: &AgentRelease,
     ) -> Result<(), SupervisorError> {
+        #[cfg(unix)]
+        crate::process_exit_settlement::require_no_pending_exit(agent_id, slot)?;
         // Resolve again before consuming the caller's control revision so a
         // revoked/withdrawn predecessor remains a clean pre-dispatch rejection.
         // with_slot temporarily removes this same slot from the map, so signed

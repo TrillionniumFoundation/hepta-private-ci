@@ -113,6 +113,8 @@ impl<D: ProcessDriver> Supervisor<D> {
             return Err(SupervisorError::AlreadyActive(agent_id.clone()));
         }
         let record = self.record(agent_id)?;
+        #[cfg(unix)]
+        crate::process_exit_witness::acknowledge_startable(record.layout.run_root(), agent_id)?;
         if read_lease(record.layout.run_root())?.is_some() {
             return Err(SupervisorError::UnresolvedLease(agent_id.clone()));
         }
@@ -187,6 +189,8 @@ impl<D: ProcessDriver> Supervisor<D> {
             },
             healthy: false,
             fenced: false,
+            #[cfg(unix)]
+            pending_exit: None,
         });
         slot.event(starting.generation, SupervisorEventKind::Spawned);
         Ok(())
@@ -199,6 +203,10 @@ impl<D: ProcessDriver> Supervisor<D> {
         record: &AgentRecord,
         now: Instant,
     ) -> Result<(), SupervisorError> {
+        #[cfg(unix)]
+        if self.recover_observed_exit(agent_id, slot, record)? {
+            return Ok(());
+        }
         let Some(lease) = read_lease(record.layout.run_root())? else {
             if is_live_lifecycle(record.lifecycle.lifecycle) {
                 let generation = self.transition_without_runtime(
@@ -266,6 +274,8 @@ impl<D: ProcessDriver> Supervisor<D> {
                                         },
                                         healthy: false,
                                         fenced: true,
+                                        #[cfg(unix)]
+                                        pending_exit: None,
                                     });
                                     if is_live_lifecycle(record.lifecycle.lifecycle) {
                                         let failed = self.transition_without_runtime(
@@ -318,6 +328,8 @@ impl<D: ProcessDriver> Supervisor<D> {
                     phase,
                     healthy: false,
                     fenced: false,
+                    #[cfg(unix)]
+                    pending_exit: None,
                 });
                 slot.event(
                     record.lifecycle.generation,

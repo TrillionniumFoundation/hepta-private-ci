@@ -39,6 +39,8 @@ pub(crate) struct AgentRuntime<P> {
     pub phase: RuntimePhase,
     pub healthy: bool,
     pub fenced: bool,
+    #[cfg(unix)]
+    pub pending_exit: Option<crate::process_exit_settlement::PendingExit>,
 }
 
 #[derive(Clone, Copy, Debug)]
