@@ -71,12 +71,13 @@ fn windows_recovery_copies_exact_bundle_without_shm_or_source_writes_and_keeps_c
     let guard = fixture.config.bind_existing_recovery_database(&database)?;
     let shared = guard.clone();
     assert!(Arc::ptr_eq(&guard.inner, &shared.inner));
-    let objects = std::iter::once(&guard.inner.database).chain(
-        guard.inner.sidecars.iter().filter_map(|sidecar| match sidecar {
-            RetainedOptionalObject::Absent(_) => None,
-            RetainedOptionalObject::Present(object) => Some(object),
-        }),
-    );
+    let objects =
+        std::iter::once(&guard.inner.database).chain(guard.inner.sidecars.iter().filter_map(
+            |sidecar| match sidecar {
+                RetainedOptionalObject::Absent(_) => None,
+                RetainedOptionalObject::Present(object) => Some(object),
+            },
+        ));
     for object in objects {
         set_cursor(object, /*position*/ 3)?;
         let mut retained = &object.descriptor;
@@ -104,12 +105,14 @@ fn windows_recovery_copies_exact_bundle_without_shm_or_source_writes_and_keeps_c
     }
     // Candidate creation intentionally changes the parent's directory metadata.
     // Compare source handles and bytes, not the old parent snapshot after writes.
-    for object in std::iter::once(&guard.inner.database).chain(
-        guard.inner.sidecars.iter().filter_map(|sidecar| match sidecar {
-            RetainedOptionalObject::Absent(_) => None,
-            RetainedOptionalObject::Present(object) => Some(object),
-        }),
-    ) {
+    for object in
+        std::iter::once(&guard.inner.database).chain(guard.inner.sidecars.iter().filter_map(
+            |sidecar| match sidecar {
+                RetainedOptionalObject::Absent(_) => None,
+                RetainedOptionalObject::Present(object) => Some(object),
+            },
+        ))
+    {
         assert_eq!(windows_file_state(&object.descriptor)?, object.snapshot);
         assert_eq!(cursor(object)?, 3);
     }
@@ -140,7 +143,10 @@ fn windows_recovery_failed_eof_read_restores_the_shared_retained_cursor() -> any
                 scope.spawn(move || -> std::io::Result<()> {
                     for _ in 0..16 {
                         let mut bytes = [0_u8; 8];
-                        shared.inner.database.read_exact_at(&mut bytes, /*offset*/ 0)?;
+                        shared
+                            .inner
+                            .database
+                            .read_exact_at(&mut bytes, /*offset*/ 0)?;
                         assert_eq!(&bytes, b"retained");
                     }
                     Ok(())
@@ -166,8 +172,11 @@ fn windows_recovery_rejects_same_length_content_drift_and_new_sidecar() -> anyho
         assert_eq!(original.len(), changed.len());
         let database = fixture.write_private("source.sqlite3", original)?;
         let guard = fixture.config.bind_existing_recovery_database(&database)?;
-        let mut writer =
-            open_private_state_child(&fixture.directory, "source.sqlite3", PrivateFileAccess::Write)?;
+        let mut writer = open_private_state_child(
+            &fixture.directory,
+            "source.sqlite3",
+            PrivateFileAccess::Write,
+        )?;
         writer.write_all(changed)?;
         writer.sync_all()?;
         drop(writer);
@@ -193,7 +202,10 @@ fn windows_recovery_rejects_same_length_content_drift_and_new_sidecar() -> anyho
         let fixture = fixture()?;
         let database = fixture.write_private("source.sqlite3", b"original payload")?;
         let guard = fixture.config.bind_existing_recovery_database(&database)?;
-        assert!(matches!(&guard.inner.sidecars[0], RetainedOptionalObject::Absent(_)));
+        assert!(matches!(
+            &guard.inner.sidecars[0],
+            RetainedOptionalObject::Absent(_)
+        ));
         fixture.write_private("source.sqlite3-wal", b"new WAL evidence")?;
         assert_eq!(
             guard.inner.sidecars[0].revalidate(),
@@ -225,8 +237,11 @@ fn windows_recovery_rejects_identical_replacement_and_hardlinked_source() -> any
         let guard = fixture.config.bind_existing_recovery_database(&database)?;
         std::fs::rename(&database, fixture.config.home().join("saved.sqlite3"))?;
         fixture.write_private("source.sqlite3", bytes)?;
-        let replacement =
-            open_private_state_child(&fixture.directory, "source.sqlite3", PrivateFileAccess::Read)?;
+        let replacement = open_private_state_child(
+            &fixture.directory,
+            "source.sqlite3",
+            PrivateFileAccess::Read,
+        )?;
         assert!(!codex_utils_path::same_file_handles(
             &guard.inner.database.descriptor,
             &replacement
@@ -249,8 +264,14 @@ fn windows_recovery_rejects_identical_replacement_and_hardlinked_source() -> any
         let fixture = fixture()?;
         let database = fixture.write_private("source.sqlite3", b"single-link source")?;
         let guard = fixture.config.bind_existing_recovery_database(&database)?;
-        std::fs::hard_link(&database, fixture.config.home().join("source-alias.sqlite3"))?;
-        assert_eq!(windows_file_state(&guard.inner.database.descriptor)?.links, 2);
+        std::fs::hard_link(
+            &database,
+            fixture.config.home().join("source-alias.sqlite3"),
+        )?;
+        assert_eq!(
+            windows_file_state(&guard.inner.database.descriptor)?.links,
+            2
+        );
         assert_eq!(
             guard.inner.database.revalidate(),
             Err(SqliteRecoveryError::Indeterminate)
@@ -275,8 +296,11 @@ fn windows_recovery_rejects_identical_replacement_and_hardlinked_source() -> any
 fn windows_recovery_oversized_identity_guard_cannot_materialize() -> anyhow::Result<()> {
     let fixture = fixture()?;
     let database = fixture.write_private("source.sqlite3", b"")?;
-    let file =
-        open_private_state_child(&fixture.directory, "source.sqlite3", PrivateFileAccess::Write)?;
+    let file = open_private_state_child(
+        &fixture.directory,
+        "source.sqlite3",
+        PrivateFileAccess::Write,
+    )?;
     file.set_len(super::super::content::MAX_FILE_BYTES + 1)?;
     file.sync_all()?;
     drop(file);
@@ -326,7 +350,10 @@ async fn windows_cold_image_remains_read_only_after_source_deletion_and_real_rec
     let source = std::fs::read(&database)?;
     let guard = fixture.config.bind_existing_recovery_database(&database)?;
     set_cursor(&guard.inner.database, /*position*/ 3)?;
-    let pool = fixture.config.open_cold_image_read_only_pool(&guard).await?;
+    let pool = fixture
+        .config
+        .open_cold_image_read_only_pool(&guard)
+        .await?;
     let value: i64 = sqlx::query_scalar("SELECT value FROM retained_value")
         .fetch_one(&pool)
         .await?;

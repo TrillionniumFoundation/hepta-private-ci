@@ -139,12 +139,15 @@ impl SqliteConfig {
                         .map_err(super::indeterminate)?;
                     #[cfg(windows)]
                     let mut file = {
-                        let name = path.file_name().and_then(std::ffi::OsStr::to_str)
+                        let name = path
+                            .file_name()
+                            .and_then(std::ffi::OsStr::to_str)
                             .ok_or(SqliteRecoveryError::Indeterminate)?;
                         codex_utils_path::create_private_state_child(
                             &guard.inner.parent.descriptor,
                             name,
-                        ).map_err(super::indeterminate)?
+                        )
+                        .map_err(super::indeterminate)?
                     };
                     file.write_all(bytes).map_err(super::indeterminate)?;
                     file.sync_all().map_err(super::indeterminate)

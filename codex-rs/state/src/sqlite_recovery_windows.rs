@@ -35,7 +35,9 @@ impl RetainedObject {
         path: &Path,
         file_name: &OsStr,
     ) -> Result<Self, SqliteRecoveryError> {
-        let name = file_name.to_str().ok_or(SqliteRecoveryError::Indeterminate)?;
+        let name = file_name
+            .to_str()
+            .ok_or(SqliteRecoveryError::Indeterminate)?;
         let descriptor = open_private_state_child(parent, name, PrivateFileAccess::Read)
             .map_err(indeterminate)?;
         let snapshot = validated_snapshot(&descriptor, ObjectKind::PrivateFile)?;
@@ -55,10 +57,17 @@ impl RetainedObject {
                 open_existing_private_state_directory(&self.path).map_err(indeterminate)?
             }
             ObjectKind::PrivateFile => {
-                let parent = self.path.parent().ok_or(SqliteRecoveryError::Indeterminate)?;
-                let name = self.path.file_name().and_then(OsStr::to_str)
+                let parent = self
+                    .path
+                    .parent()
                     .ok_or(SqliteRecoveryError::Indeterminate)?;
-                let parent = open_existing_private_state_directory(parent).map_err(indeterminate)?;
+                let name = self
+                    .path
+                    .file_name()
+                    .and_then(OsStr::to_str)
+                    .ok_or(SqliteRecoveryError::Indeterminate)?;
+                let parent =
+                    open_existing_private_state_directory(parent).map_err(indeterminate)?;
                 open_private_state_child(&parent, name, PrivateFileAccess::Read)
                     .map_err(indeterminate)?
             }
@@ -74,11 +83,15 @@ impl RetainedObject {
     pub(super) fn read_exact_at(&self, buffer: &mut [u8], offset: u64) -> std::io::Result<()> {
         // Windows seek_read also changes the handle's file pointer. Cloned
         // guards share this mutex and descriptor; no raw handle escapes them.
-        let _cursor = self.read_cursor.lock()
+        let _cursor = self
+            .read_cursor
+            .lock()
             .map_err(|_| std::io::Error::other("recovery read cursor lock is poisoned"))?;
         let mut file = &self.descriptor;
         let original = file.stream_position()?;
-        let result = file.seek(SeekFrom::Start(offset)).and_then(|_| file.read_exact(buffer));
+        let result = file
+            .seek(SeekFrom::Start(offset))
+            .and_then(|_| file.read_exact(buffer));
         let restored = file.seek(SeekFrom::Start(original));
         match (result, restored) {
             (_, Err(error)) | (Err(error), Ok(_)) => Err(error),
@@ -89,7 +102,9 @@ impl RetainedObject {
 
 impl RetainedOptionalObject {
     pub(super) fn bind(parent: &File, path: PathBuf) -> Result<Self, SqliteRecoveryError> {
-        let name = path.file_name().and_then(OsStr::to_str)
+        let name = path
+            .file_name()
+            .and_then(OsStr::to_str)
             .ok_or(SqliteRecoveryError::Indeterminate)?;
         if !private_state_child_exists(parent, name).map_err(indeterminate)? {
             return Ok(Self::Absent(path));
@@ -101,9 +116,12 @@ impl RetainedOptionalObject {
         match self {
             Self::Absent(path) => {
                 let parent = path.parent().ok_or(SqliteRecoveryError::Indeterminate)?;
-                let name = path.file_name().and_then(OsStr::to_str)
+                let name = path
+                    .file_name()
+                    .and_then(OsStr::to_str)
                     .ok_or(SqliteRecoveryError::Indeterminate)?;
-                let parent = open_existing_private_state_directory(parent).map_err(indeterminate)?;
+                let parent =
+                    open_existing_private_state_directory(parent).map_err(indeterminate)?;
                 if private_state_child_exists(&parent, name).map_err(indeterminate)? {
                     return Err(SqliteRecoveryError::Indeterminate);
                 }
