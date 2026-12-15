@@ -316,13 +316,9 @@ impl LocalLeaseOutbox {
         digest.update(through.boot_id);
         digest.update(through.space_id);
         for (index, (source_lease, operation)) in pairs.iter().enumerate() {
-            let (payload, event_digest) = verified_terminal(
-                transaction,
-                &self.owner_agent_id,
-                source_lease,
-                operation,
-            )
-            .await?;
+            let (payload, event_digest) =
+                verified_terminal(transaction, &self.owner_agent_id, source_lease, operation)
+                    .await?;
             if payload.delivery.boot_id != through.boot_id
                 || payload.delivery.space_id != through.space_id
                 || payload
