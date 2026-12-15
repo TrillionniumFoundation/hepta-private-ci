@@ -34,7 +34,7 @@ fn head() -> CellHeadV1 {
     let bias = vec![0; 3];
     let head_digest = canonical_cell_head_digest_v1(
         &cell_id,
-        Generation::new(3).unwrap_or_else(|error| panic!("{error:?}")),
+        Generation::new(/*value*/ 3).unwrap_or_else(|error| panic!("{error:?}")),
         digest("encoder"),
         2,
         1,
@@ -44,7 +44,7 @@ fn head() -> CellHeadV1 {
     );
     must(CellHeadV1::new(
         cell_id,
-        Generation::new(3).unwrap_or_else(|error| panic!("{error:?}")),
+        Generation::new(/*value*/ 3).unwrap_or_else(|error| panic!("{error:?}")),
         digest("encoder"),
         head_digest,
         2,
