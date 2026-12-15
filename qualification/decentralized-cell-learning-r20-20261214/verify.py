@@ -131,6 +131,10 @@ def validate(args,temp):
         execute('ledger','portable.py','verify',*flags,'--result',ROOT/'ledger/portable_results')
         execute('activation','verify.py',*flags,'--ledger',ROOT/'ledger','--telecom',ROOT/'telecom',
                 '--result',ROOT/'activation/results')
+    execute('dual','check.py',*([args.run] if args.run else []))
+    if args.deep and args.run and args.hepta and args.tau:
+        for variant,file in [('purge','purge_replay'),('packed','replay')]:
+            assert json.loads(execute('dual','replay.py',args.run,args.tau,args.hepta,variant))==read('dual/'+file+'.json')
     if args.run:
         execute('transfer','rebuild.py',args.run,'--out',temp/'reconstructed')
         saved=temp/'reconstructed/compact'
@@ -139,6 +143,7 @@ def validate(args,temp):
             execute('transfer','export.py',args.run,saved,temp/'export.json',args.hepta)
             assert read(temp/'export.json')==read('transfer/export.json')
     if args.tau:
+        assert json.loads(execute('.','inputs.py',args.tau))['count']==28
         if args.deep:
             execute('credit','panel.py','--root',ROOT,'--tau',args.tau)
             live=json.loads(execute('teaching','online.py',args.tau))
