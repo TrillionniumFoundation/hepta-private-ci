@@ -42,7 +42,8 @@ def require(condition, message):
 
 def command(mode):
     result = ["just", "test", "--locked", "--manifest-path",
-              "../apps/hepta-control-ui/rust/Cargo.toml", "-p", PACKAGE]
+              "../apps/hepta-control-ui/rust/Cargo.toml", "--config-file",
+              "../apps/hepta-control-ui/rust/.config/nextest.toml", "-p", PACKAGE]
     if mode == "headless":
         result += ["--no-default-features", "--features", "native-presentation"]
     elif mode == "native":
