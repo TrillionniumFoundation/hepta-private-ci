@@ -38,6 +38,9 @@ use crate::production_hos2::Hos2TerminalReceipt;
 #[path = "local_retirement_ack.rs"]
 mod retirement_ack;
 
+#[path = "local_notes_fence.rs"]
+mod notes_fence;
+
 #[path = "local_retained_operation.rs"]
 mod retained_operation;
 
@@ -51,6 +54,7 @@ enum ReconciliationEvidence<'a> {
     Hos2Terminal(&'a Hos2TerminalReceipt),
     NotesTerminal(&'a crate::production_notes::NotesTerminalReceipt, &'a str),
     NotesPreDispatchRejected(&'a crate::production_writer::NotesPreDispatchRejection),
+    NotesFenceExcluded(&'a crate::production_notes::NotesFenceProof),
     CalculatorTerminal(
         &'a crate::production_calculator::CalculatorTerminalReceipt,
         &'a str,
@@ -2583,6 +2587,14 @@ impl LocalLeaseOutbox {
                 LocalReconcileOutcome::Rejected,
                 std::borrow::Cow::Borrowed(proof.parts().2),
             ),
+            ReconciliationEvidence::NotesFenceExcluded(proof) => (
+                LocalReconcileOutcome::Rejected,
+                std::borrow::Cow::Owned(
+                    proof
+                        .settlement_json()
+                        .map_err(LocalLeaseOutboxError::Invalid)?,
+                ),
+            ),
             ReconciliationEvidence::CalculatorPreDispatchRejected(proof) => (
                 LocalReconcileOutcome::Rejected,
                 std::borrow::Cow::Borrowed(proof.parts().2),
@@ -2612,6 +2624,11 @@ impl LocalLeaseOutbox {
                 match outcome {
                     LocalReconcileOutcome::Committed => {
                         ("reconcile_committed", LocalOutcomeState::Committed)
+                    }
+                    LocalReconcileOutcome::Rejected
+                        if matches!(evidence, ReconciliationEvidence::NotesFenceExcluded(_)) =>
+                    {
+                        ("notes_fence_excluded", LocalOutcomeState::Rejected)
                     }
                     LocalReconcileOutcome::Rejected => {
                         ("reconcile_rejected", LocalOutcomeState::Rejected)
@@ -2669,6 +2686,7 @@ impl LocalLeaseOutbox {
                     .map_err(LocalLeaseOutboxError::Invalid)?,
                 ReconciliationEvidence::NotesTerminal(_, _)
                 | ReconciliationEvidence::NotesPreDispatchRejected(_)
+                | ReconciliationEvidence::NotesFenceExcluded(_)
                 | ReconciliationEvidence::CalculatorTerminal(_, _)
                 | ReconciliationEvidence::CalculatorPreDispatchRejected(_) => {
                     return Err(LocalLeaseOutboxError::Invalid(
@@ -2686,7 +2704,7 @@ impl LocalLeaseOutbox {
                     ));
                 }
             }
-        } else if outbox.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+        } else if crate::production_notes::is_notes_topic(&outbox.topic) {
             match evidence {
                 ReconciliationEvidence::NotesTerminal(receipt, _) => receipt
                     .matches(&outbox.payload_json)
@@ -2702,6 +2720,16 @@ impl LocalLeaseOutbox {
                             "Notes pre-entry proof targets a different operation".to_string(),
                         ));
                     }
+                }
+                ReconciliationEvidence::NotesFenceExcluded(proof) => {
+                    notes_fence::verify_proof_in_transaction(
+                        &mut transaction,
+                        self,
+                        &occurrence_key,
+                        &outbox,
+                        proof,
+                    )
+                    .await?;
                 }
                 ReconciliationEvidence::General(LocalReconcileOutcome::StillIndeterminate, _) => {}
                 ReconciliationEvidence::General(
@@ -2752,7 +2780,8 @@ impl LocalLeaseOutbox {
                 ReconciliationEvidence::Hos2Terminal(_)
                 | ReconciliationEvidence::Hos2ProtocolConflict(_)
                 | ReconciliationEvidence::NotesTerminal(_, _)
-                | ReconciliationEvidence::NotesPreDispatchRejected(_) => {
+                | ReconciliationEvidence::NotesPreDispatchRejected(_)
+                | ReconciliationEvidence::NotesFenceExcluded(_) => {
                     return Err(LocalLeaseOutboxError::Invalid(
                         "another destination's evidence targets Calculator".into(),
                     ));
@@ -3043,7 +3072,7 @@ impl LocalLeaseOutbox {
         .await?
         .ok_or_else(|| corrupt("event admission has no paired outbox row"))?;
         ensure_current_occurrence_fence(self, &admission, &outbox)?;
-        if outbox.topic == crate::NOTES_REPLACE_TOPIC_V1
+        if crate::production_notes::is_notes_topic(&outbox.topic)
             && matches!(kind, "reconcile_committed" | "reconcile_rejected")
         {
             return Err(LocalLeaseOutboxError::AccessDenied(
@@ -3080,6 +3109,7 @@ impl LocalLeaseOutbox {
         if matches!(
             outbox.topic.as_str(),
             crate::NOTES_REPLACE_TOPIC_V1
+                | crate::NOTES_FENCE_TOPIC_V1
                 | crate::CALCULATOR_EVALUATE_TOPIC_V1
                 | crate::HOS2_INSTALL_TOPIC_V1
         ) && kind == "rolled_back"
@@ -4602,10 +4632,9 @@ async fn verify_event_chain(
             event_sha256,
         });
     }
-    if events
-        .iter()
-        .any(|event| event.kind == retirement_ack::RETIREMENT_ACK_KIND)
-    {
+    if events.iter().any(|event| {
+        event.kind == retirement_ack::RETIREMENT_ACK_KIND || event.kind == "notes_fence_excluded"
+    }) {
         let outboxes = verify_outbox_chain(transaction, lease_id, expected_owner).await?;
         verify_event_outbox_pairing(&events, &outboxes)?;
         retirement_ack::verify_retirement_pairing(
@@ -4616,6 +4645,8 @@ async fn verify_event_chain(
             &outboxes,
         )
         .await?;
+        notes_fence::verify_pairing(transaction, lease_id, expected_owner, &events, &outboxes)
+            .await?;
     }
     Ok(events)
 }
@@ -4681,6 +4712,9 @@ fn advance_outcome_state(
             Some(LocalOutcomeState::Queued | LocalOutcomeState::Indeterminate),
             "reconcile_rejected",
         ) => LocalOutcomeState::Rejected,
+        (Some(LocalOutcomeState::Indeterminate), "notes_fence_excluded") => {
+            LocalOutcomeState::Rejected
+        }
         (Some(LocalOutcomeState::Indeterminate), "reconcile_still_indeterminate") => {
             LocalOutcomeState::Indeterminate
         }

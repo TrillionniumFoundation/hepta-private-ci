@@ -658,3 +658,8 @@ async fn notes_queued_cancellation_remains_available_before_effect_boundary() ->
 
 #[path = "production_notes_previous_tests.rs"]
 mod previous_recovery_tests;
+
+#[path = "production_notes_cancellation_owner_tests.rs"]
+mod cancellation_tests;
+#[path = "production_notes_read_fence_tests.rs"]
+mod read_fence_tests;

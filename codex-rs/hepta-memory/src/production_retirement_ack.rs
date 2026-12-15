@@ -29,7 +29,9 @@ impl ProductionRetirementAck {
     ) -> Result<Self, String> {
         if !matches!(
             request.topic.as_str(),
-            crate::NOTES_REPLACE_TOPIC_V1 | crate::CALCULATOR_EVALUATE_TOPIC_V1
+            crate::NOTES_REPLACE_TOPIC_V1
+                | crate::NOTES_FENCE_TOPIC_V1
+                | crate::CALCULATOR_EVALUATE_TOPIC_V1
         ) || request.payload_sha256 != Sha256Digest::for_bytes(request.payload_json.as_bytes())
         {
             return Err("retirement ACK has invalid original application binding".into());
@@ -127,7 +129,7 @@ impl ProductionDurableWriter {
                ON o.lease_id = e.lease_id AND o.operation_id = e.occurrence_key
              WHERE e.lease_id = ? AND e.occurrence_key = ?
                AND o.destination_id = ? AND o.semantic_sha256 = ? AND o.payload_sha256 = ?
-               AND e.event_kind IN ('reconcile_committed', 'reconcile_rejected')
+               AND e.event_kind IN ('reconcile_committed', 'reconcile_rejected', 'notes_fence_excluded')
              ORDER BY e.event_sequence DESC LIMIT 1",
         )
         .bind(self.lease_id())
@@ -146,30 +148,46 @@ impl ProductionDurableWriter {
                 "terminal event digest mismatch".to_string(),
             ));
         }
-        let expected = match (retained.state, kind.as_str()) {
-            (LocalOutcomeState::Committed, "reconcile_committed") => {
-                LocalReconcileOutcome::Committed
+        let observation = if kind == "notes_fence_excluded" {
+            if topic != crate::NOTES_REPLACE_TOPIC_V1
+                || retained.state != LocalOutcomeState::Rejected
+            {
+                return Err(ProductionWriterError::Invalid(
+                    "Notes fence exclusion differs from the selected original".to_string(),
+                ));
             }
-            (LocalOutcomeState::Rejected, "reconcile_rejected") => LocalReconcileOutcome::Rejected,
-            _ => {
+            // Full-chain verification above rechecked the exact committed
+            // cancellation and both selected rows in this same snapshot.
+            None
+        } else {
+            let expected = match (retained.state, kind.as_str()) {
+                (LocalOutcomeState::Committed, "reconcile_committed") => {
+                    LocalReconcileOutcome::Committed
+                }
+                (LocalOutcomeState::Rejected, "reconcile_rejected") => {
+                    LocalReconcileOutcome::Rejected
+                }
+                _ => {
+                    return Err(ProductionWriterError::Invalid(
+                        "terminal disposition mismatch".to_string(),
+                    ));
+                }
+            };
+            let (outcome, receipt) =
+                terminal_journal::application_terminal_observation(&request, &event_payload)?;
+            if outcome != expected {
                 return Err(ProductionWriterError::Invalid(
                     "terminal disposition mismatch".to_string(),
                 ));
             }
+            Some((request, outcome, receipt))
         };
-        let (outcome, receipt) =
-            terminal_journal::application_terminal_observation(&request, &event_payload)?;
-        if outcome != expected {
-            return Err(ProductionWriterError::Invalid(
-                "terminal disposition mismatch".to_string(),
-            ));
-        }
         transaction
             .rollback()
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
         self.verify_readonly_authority().await?;
-        Ok(Some((request, outcome, receipt)))
+        Ok(observation)
     }
 
     /// Observe one original Notes ACK under the original SQLite barrier and
@@ -180,7 +198,20 @@ impl ProductionDurableWriter {
         &self,
         operation_id: &str,
     ) -> Result<bool, ProductionWriterError> {
-        self.retained_application_retirement_ack(operation_id, crate::NOTES_REPLACE_TOPIC_V1)
+        let original = self
+            .retained_operation(operation_id)
+            .await?
+            .ok_or_else(|| {
+                ProductionWriterError::Invalid(
+                    "Notes ACK observation has no original operation".to_string(),
+                )
+            })?;
+        if !crate::production_notes::is_notes_topic(&original.topic) {
+            return Err(ProductionWriterError::Invalid(
+                "not a Notes operation".to_string(),
+            ));
+        }
+        self.retained_application_retirement_ack(operation_id, &original.topic)
             .await
     }
 

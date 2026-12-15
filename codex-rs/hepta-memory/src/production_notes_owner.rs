@@ -56,8 +56,21 @@ impl ProductionDurableWriter {
         &self,
         operation_id: &str,
     ) -> Result<Option<String>, ProductionWriterError> {
+        let original = self
+            .retained_operation(operation_id)
+            .await?
+            .ok_or_else(|| {
+                ProductionWriterError::Invalid(
+                    "Notes observation has no original operation".to_string(),
+                )
+            })?;
+        if !crate::production_notes::is_notes_topic(&original.topic) {
+            return Err(ProductionWriterError::Invalid(
+                "not a Notes operation".to_string(),
+            ));
+        }
         let Some((request, expected, receipt)) = self
-            .retained_application_terminal_observation(operation_id, crate::NOTES_REPLACE_TOPIC_V1)
+            .retained_application_terminal_observation(operation_id, &original.topic)
             .await?
         else {
             return Ok(None);
@@ -79,7 +92,7 @@ impl ProductionDurableWriter {
         expected: LocalReconcileOutcome,
     ) -> Result<ProductionOutcomeReceipt, ProductionWriterError> {
         self.verify_authority().await?;
-        if request.topic != crate::NOTES_REPLACE_TOPIC_V1 {
+        if !crate::production_notes::is_notes_topic(&request.topic) {
             return Err(ProductionWriterError::Invalid(
                 "Notes evidence targets another topic".to_string(),
             ));
@@ -112,6 +125,28 @@ impl ProductionDurableWriter {
             .into())
     }
 
+    /// Settle an indeterminate replacement from a distinct, committed fence.
+    /// Both selected operations and the typed terminal are verified in one
+    /// source snapshot, then reverified under the actual append transaction.
+    /// The new event is source exclusion evidence, never an application receipt.
+    pub async fn settle_notes_original_from_fence(
+        &self,
+        original_operation_id: &str,
+        cancellation_operation_id: &str,
+    ) -> Result<ProductionOutcomeReceipt, ProductionWriterError> {
+        self.verify_authority().await?;
+        let proof = self
+            .lease
+            .observe_notes_fence_proof(original_operation_id, cancellation_operation_id)
+            .await?;
+        self.verify_authority().await?;
+        Ok(self
+            .lease
+            .reconcile_notes_fenced_original(&proof)
+            .await?
+            .into())
+    }
+
     /// Retry only receipt retirement, never application dispatch. Failure does
     /// not undo a durable source result; the application keeps its pending
     /// receipt until it accepts this exact ACK. A lost ACK is safely repeatable.
@@ -124,7 +159,7 @@ impl ProductionDurableWriter {
         let mut request = self
             .observation_request(operation_id, target.destination_id())
             .await?;
-        if request.topic != crate::NOTES_REPLACE_TOPIC_V1 {
+        if !crate::production_notes::is_notes_topic(&request.topic) {
             return Err(ProductionWriterError::Invalid(
                 "Notes retirement targets another topic".to_string(),
             ));
@@ -186,7 +221,7 @@ impl ProductionDurableWriter {
             .retained_application_retirement_ack_transaction(
                 &mut transaction,
                 operation_id,
-                crate::NOTES_REPLACE_TOPIC_V1,
+                &request.topic,
             )
             .await?
             .is_some();
@@ -224,10 +259,10 @@ impl ProductionDurableWriter {
             "SELECT e.occurrence_key FROM cognitive_local_events e
              JOIN cognitive_operation_ledger o ON o.lease_id = e.lease_id AND o.operation_id = e.occurrence_key
              JOIN cognitive_local_outbox b ON b.lease_id = e.lease_id AND b.occurrence_key = e.occurrence_key
-             WHERE e.lease_id = ? AND o.destination_id = ? AND b.topic = ?
+             WHERE e.lease_id = ? AND o.destination_id = ? AND b.topic IN (?, ?)
                AND e.event_kind = 'reconcile_committed'
              ORDER BY e.event_sequence DESC LIMIT 1",
-        ).bind(self.lease_id()).bind(target.destination_id()).bind(crate::NOTES_REPLACE_TOPIC_V1)
+        ).bind(self.lease_id()).bind(target.destination_id()).bind(crate::NOTES_REPLACE_TOPIC_V1).bind(crate::NOTES_FENCE_TOPIC_V1)
             .fetch_optional(self.store.observation_pool()).await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
         if let Some(operation_id) = latest {

@@ -449,6 +449,8 @@ pub use neuron_selected_artifact::NeuronModelArtifactOwnerContextV1;
 pub use neuron_selected_artifact::NeuronSelectedModelDescriptorV1;
 #[cfg(unix)]
 pub use notes_channel::AgentdNotesChannel;
+#[cfg(unix)]
+pub use notes_channel::AgentdNotesRecoveryChannel;
 pub use objective_input_replay::AgentdObjectiveReplayInputV1;
 pub use objective_input_replay::AgentdStoredObjectiveInputV1;
 pub use objective_input_replay::ObjectiveInputReplayErrorV1;

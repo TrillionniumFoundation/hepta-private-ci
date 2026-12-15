@@ -100,6 +100,7 @@ pub use production_hos2::Hos2InstallContradiction;
 pub use production_hos2::Hos2InstallOutcome;
 pub use production_hos2::Hos2ProtocolConflict;
 pub use production_hos2::ProductionHos2Target;
+pub use production_notes::NOTES_FENCE_TOPIC_V1;
 pub use production_notes::NOTES_REPLACE_TOPIC_V1;
 pub use production_notes::NOTES_REQUEST_MAX_BYTES;
 pub use production_notes::NOTES_RESPONSE_MAX_BYTES;
