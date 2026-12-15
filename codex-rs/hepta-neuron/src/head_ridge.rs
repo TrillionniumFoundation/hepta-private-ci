@@ -17,6 +17,7 @@ use codex_hepta_types::StableId;
 use crate::CellHeadV1;
 use crate::HeadCongruenceMomentsV1;
 use crate::HeadLearningContractV1;
+use crate::HeadPsdMomentSumV1;
 use crate::HeadSddMomentsV1;
 use crate::HeadStatisticsV1;
 use crate::MAX_CELL_HEAD_Q24_V1;
@@ -177,7 +178,28 @@ pub fn compile_head_congruence_ridge_v1(
     )
 }
 
-// Only the three checked concrete types above can reach this private view.
+/// Solve a sum of independently checked PSD declarations in common coordinates.
+/// Leaves may use different congruences; all retain their original coefficients.
+/// The mean objective and prior are applied once using the union sample count.
+pub fn compile_head_psd_sum_ridge_v1(
+    moments: &HeadPsdMomentSumV1,
+    prior: &CellHeadV1,
+    config: &HeadRidgeConfigV1,
+) -> Result<HeadRidgeSolutionV1, HeadRidgeErrorV1> {
+    compile_ridge_moments(
+        RidgeMoments {
+            contract: moments.contract(),
+            sample_count: moments.sample_count(),
+            gram_q48: moments.gram_q48(),
+            rhs_q48: moments.rhs_q48(),
+            digest: moments.digest(),
+        },
+        prior,
+        config,
+    )
+}
+
+// Only the four checked concrete types above can reach this private view.
 struct RidgeMoments<'a> {
     contract: &'a HeadLearningContractV1,
     sample_count: usize,
