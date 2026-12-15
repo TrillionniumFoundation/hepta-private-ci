@@ -38,7 +38,13 @@ struct Source {
 
 async fn source(owner_id: &str) -> Source {
     let root = tempfile::tempdir().unwrap();
-    let fleet = HeptaFleetRoot::parse(root.path().to_path_buf())
+    let fleet_root = root.path().join("fleet");
+    #[cfg(windows)]
+    let _fleet_directory =
+        codex_utils_path::open_private_state_directory(&fleet_root).expect("private fleet root");
+    #[cfg(not(windows))]
+    std::fs::create_dir(&fleet_root).expect("fleet root");
+    let fleet = HeptaFleetRoot::parse(fleet_root.canonicalize().expect("canonical fleet root"))
         .unwrap()
         .layout();
     let owner_id = AgentId::parse(owner_id).unwrap();
