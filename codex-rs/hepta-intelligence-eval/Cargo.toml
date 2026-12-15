@@ -12,6 +12,8 @@ doctest = false
 
 [features]
 default = []
+# Explicit bounded reads through the execution owner's held file.
+qualification-file-observation = []
 # Explicit compatibility escape hatch for trusted in-process fixtures only.
 # Production and qualification consumers must use signed admission APIs.
 trusted-inprocess-eval = []
