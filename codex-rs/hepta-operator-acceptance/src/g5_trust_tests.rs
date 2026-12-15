@@ -1,7 +1,5 @@
 use std::path::Path;
 use std::path::PathBuf;
-#[cfg(unix)]
-use std::process::Command;
 
 use pretty_assertions::assert_eq;
 use tempfile::TempDir;
@@ -27,7 +25,6 @@ use crate::durable::sha256;
 use crate::durable::write_private_new;
 use crate::test_support::private_tempdir;
 use crate::test_support::test_ssh_identity;
-#[cfg(unix)]
 use crate::trust::SSHSIG_NAMESPACE;
 
 #[test]
@@ -154,18 +151,7 @@ fn detached_signature_uses_the_supported_verifier_without_granting_authority() {
         trust: fixture.inputs(),
     })
     .expect("prepare challenge");
-    #[cfg(unix)]
     let signature_path = fixture.sign(&challenge_path);
-    #[cfg(not(unix))]
-    let signature_path = {
-        let signature_path = fixture.root.join("unsupported.sig");
-        write_private_new(
-            &signature_path,
-            crate::test_support::UNSUPPORTED_SSHSIG_TEST_ENVELOPE,
-        )
-        .expect("write a structurally valid test envelope");
-        signature_path
-    };
     let assessed = assess_g5_challenge(G5AssessRequest {
         assessment_path: None,
         challenge_path: &challenge_path,
@@ -176,16 +162,8 @@ fn detached_signature_uses_the_supported_verifier_without_granting_authority() {
         trust: fixture.inputs(),
     })
     .expect("assess independent signature");
-    #[cfg(unix)]
-    {
-        assert_eq!(assessed.status, "SIGNATURE_VERIFIED_NO_AUTHORITY");
-        assert!(assessed.signature_verified);
-    }
-    #[cfg(not(unix))]
-    {
-        assert_eq!(assessed.status, super::ASSESSMENT_STATUS_SIGNATURE_INVALID);
-        assert!(!assessed.signature_verified);
-    }
+    assert_eq!(assessed.status, "SIGNATURE_VERIFIED_NO_AUTHORITY");
+    assert!(assessed.signature_verified);
 }
 
 #[test]
@@ -278,7 +256,6 @@ fn read_assessment(path: &Path) -> (G5Assessment, Vec<u8>) {
 struct TrustFixture {
     _temporary: TempDir,
     allowed_signers: PathBuf,
-    #[cfg(unix)]
     key: PathBuf,
     policy: PathBuf,
     policy_sha256: String,
@@ -337,7 +314,6 @@ impl TrustFixture {
         Self {
             _temporary: temporary,
             allowed_signers,
-            #[cfg(unix)]
             key: identity.private_key,
             policy,
             policy_sha256,
@@ -373,9 +349,8 @@ impl TrustFixture {
         self.policy_sha256 = sha256(&policy_bytes);
     }
 
-    #[cfg(unix)]
     fn sign(&self, challenge: &Path) -> PathBuf {
-        let status = Command::new("/usr/bin/ssh-keygen")
+        let status = crate::test_support::ssh_keygen()
             .args(["-Y", "sign", "-f"])
             .arg(&self.key)
             .args(["-n", SSHSIG_NAMESPACE])
@@ -389,8 +364,9 @@ impl TrustFixture {
     }
 }
 
-#[cfg(unix)]
 fn set_private_permissions(path: &Path) {
+    #[cfg(windows)]
+    crate::test_support::retain_oracle_output(path);
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
@@ -399,9 +375,8 @@ fn set_private_permissions(path: &Path) {
     }
 }
 
-#[cfg(not(unix))]
 #[test]
-fn unsupported_g5_signature_never_verifies_or_mutates_the_challenge_tree() {
+fn malformed_g5_signature_never_verifies_or_mutates_the_challenge_tree() {
     use crate::AcceptanceError;
     use crate::test_support::capture_tree;
     use crate::trust::SSHSIG_NAMESPACE;
@@ -417,20 +392,20 @@ fn unsupported_g5_signature_never_verifies_or_mutates_the_challenge_tree() {
         trust: fixture.inputs(),
     })
     .expect("prepare unsigned challenge without authority");
-    let signature_path = fixture.root.join("unsupported.sig");
+    let signature_path = fixture.root.join("malformed.sig");
     let signature = b"-----BEGIN SSH SIGNATURE-----\nAAAA\n-----END SSH SIGNATURE-----\n";
     write_private_new(&signature_path, signature).expect("signature fixture");
     let before = capture_tree(&fixture.root);
-    let error = super::verify_sshsig_bytes(
+    let trust = super::load_g5_trust(fixture.inputs()).expect("load pinned G5 trust");
+    let error = crate::sshsig::verify_ed25519(
         b"statement",
         signature,
-        &std::fs::read(&fixture.allowed_signers).unwrap(),
-        "operator@example",
+        &trust.binding.key_fingerprint,
         SSHSIG_NAMESPACE,
     )
-    .expect_err("G5 verifier is explicitly Unix-only");
+    .expect_err("malformed G5 signature cannot verify");
     assert!(
-        matches!(error, AcceptanceError::Invalid(message) if message == "G5 SSHSIG verification requires Unix")
+        matches!(error, AcceptanceError::Invalid(message) if message == "SSHSIG magic is invalid")
     );
     let assessed = assess_g5_challenge(G5AssessRequest {
         assessment_path: None,
@@ -441,7 +416,7 @@ fn unsupported_g5_signature_never_verifies_or_mutates_the_challenge_tree() {
         signature: G5SignatureInput::Detached(&signature_path),
         trust: fixture.inputs(),
     })
-    .expect("unsupported verification must produce no verified signature");
+    .expect("malformed verification must produce no verified signature");
     assert_eq!(assessed.status, "SIGNATURE_INVALID");
     assert!(!assessed.signature_verified);
     assert_eq!(capture_tree(&fixture.root), before);
