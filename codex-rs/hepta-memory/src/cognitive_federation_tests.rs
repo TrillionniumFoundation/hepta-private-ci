@@ -445,7 +445,11 @@ async fn five_agents_keep_private_stores_and_only_explicit_consumers_federate() 
             .await
             .expect("set retrieval");
         if [1usize, 3usize].contains(&consumer_index) {
-            assert_eq!(batch.candidates.len(), 1);
+            assert_eq!(
+                batch.candidates.len(),
+                1,
+                "{batch:?}; consumer_index={consumer_index}"
+            );
             assert_eq!(batch.candidates[0].source_agent_id, ids[0]);
             assert_eq!(
                 batch.candidates[0].candidate.memory.content,

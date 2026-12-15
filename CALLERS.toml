@@ -80,7 +80,7 @@ id = "cognitive_store_recovery_open"
 symbol = "CognitiveStore::open_with_recovery"
 definition_path = "codex-rs/hepta-memory/src/cognitive_store_recovery.rs"
 definition_markers = ["pub async fn open_with_recovery", "ProductionAuthorityVerifier", "CognitiveStoreOpenGuard::acquire_exclusive"]
-product_callers = ["codex-rs/hepta-agentd/src/production_writer_host.rs", "codex-rs/hepta-agentd/src/dev_native_record_host.rs"]
+product_callers = ["codex-rs/hepta-agentd/src/production_writer_host.rs", "codex-rs/hepta-agentd/src/dev_native_record_host.rs", "codex-rs/hepta-agentd/src/production_protected_host.rs"]
 caller_markers = ["CognitiveStore::open_with_recovery", "ProductionAuthorityVerifier"]
 
 [[boundary]]
@@ -133,7 +133,7 @@ symbol = "RevalidatingCandidate::with_current"
 call_pattern = '\bcandidate\s*\.\s*with_current\s*\('
 definition_path = "codex-rs/hepta-learning-artifacts/src/pinned.rs"
 definition_markers = ["pub struct VerifiedCurrentRegistryViewV1", "pub fn with_current", "with_verified_registry"]
-product_callers = ["codex-rs/hepta-agentd/src/cognitive_ranker.rs", "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs"]
+product_callers = ["codex-rs/hepta-agentd/src/cognitive_ranker.rs", "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs", "codex-rs/hepta-learning-artifacts/src/typed_candidate_v5.rs"]
 caller_markers = ["VerifiedCurrentRegistryViewV1", "with_current"]
 
 [[boundary]]
@@ -418,11 +418,11 @@ caller_markers = []
 [[boundary]]
 id = "authority_lease_verify_use"
 symbol = "AuthorityLeaseVerifier::verify_use"
-call_pattern = '\bverifier\s*\.\s*verify_use\s*\('
+receiver_type = "AuthorityLeaseVerifier"
 definition_path = "codex-rs/hepta-contracts/src/authority_lease.rs"
 definition_markers = ["pub struct AuthorityLeaseVerifier", "pub fn verify_use(", "LeaseVerifiedUseToken"]
-product_callers = ["codex-rs/hepta-fleet/src/authority_port.rs"]
-caller_markers = ["AuthorityLeaseVerifier", ".verify_use(", "FleetAuthorityPort"]
+product_callers = ["codex-rs/hepta-contracts/src/authority_host_issuer.rs", "codex-rs/hepta-fleet/src/authority_port.rs"]
+caller_markers = ["AuthorityLeaseVerifier", ".verify_use("]
 
 [[boundary]]
 id = "authority_lease_delivery"
@@ -443,10 +443,12 @@ caller_markers = []
 [[boundary]]
 id = "authority_lease_dispatch_raw"
 symbol = "AuthorityLeaseVerifier::with_dispatch_boundary"
+receiver_type = "AuthorityLeaseVerifier"
+receiver_methods = ["with_dispatch_boundary", "with_dispatch_boundary_witness"]
 definition_path = "codex-rs/hepta-contracts/src/authority_lease.rs"
 definition_markers = ["pub fn with_dispatch_boundary", "with_dispatch_boundary_witness", "dispatch_boundary"]
-product_callers = []
-caller_markers = []
+product_callers = ["codex-rs/hepta-contracts/src/authority_host_issuer.rs"]
+caller_markers = ["AuthorityLeaseVerifier", ".with_dispatch_boundary(", "HostFinalUseIssuer"]
 
 [[boundary]]
 id = "authority_lease_dispatch_witness"
@@ -455,6 +457,17 @@ definition_path = "codex-rs/hepta-contracts/src/authority_lease.rs"
 definition_markers = ["pub fn dispatch_authority_lease_with_witness", "VerifiedUseTokenWitnessV1", "with_dispatch_boundary_witness"]
 product_callers = ["codex-rs/hepta-fleet/src/authority_port.rs"]
 caller_markers = ["dispatch_authority_lease_with_witness", "issue_with_witness", "FleetAuthorityPort"]
+
+# Preserve the original Fleet-specific verification markers at their exact file.
+[[protected_file]]
+path = "codex-rs/hepta-fleet/src/authority_port.rs"
+required = ["AuthorityLeaseVerifier", ".verify_use(", "FleetAuthorityPort"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-contracts/src/authority_host_issuer.rs"
+required = ["leases: &AuthorityLeaseVerifier", "lease.revision != lease_revision", ".verify_use(lease_id, lease_revision, &expected)", ".with_dispatch_boundary(token, &expected, ||", "lease.authority_epoch != self.authority_epoch", ".checked_add(GRANT_LIFETIME_MS)", ".min(lease.expires_at_unix_ms)", "self.clock.now_unix_ms().map_err(HostIssuerError::Trust)? >= expires", ".sign(&grant.signing_bytes().map_err(HostIssuerError::FinalUse)?)", "random_bytes"]
+forbidden = []
 
 [[protected_file]]
 path = "codex-rs/hepta-supervisor/src/main.rs"
@@ -638,6 +651,8 @@ forbidden = [
 [[protected_file]]
 path = "codex-rs/hepta-agentd/src/dev_memory_owner_client.rs"
 required = [
+  "impl ProductionAuthorityVerifier for DevMemoryOwnerTicketV1",
+  "LocalState::Pending(head) if head == &self.head",
   "OFlags::NOFOLLOW",
   "protected_ancestry(parent, pin.owner_uid)",
   "pin.client_uid != pin.owner_uid",

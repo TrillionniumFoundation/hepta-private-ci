@@ -371,7 +371,7 @@ fn encode_image(
             let mut encoder = PngEncoder::new_with_quality(
                 &mut buffer,
                 PngCompressionType::Fast,
-                PngFilterType::Paeth,
+                PngFilterType::Paeth, // codespell:ignore paeth
             );
             apply_image_metadata(&mut encoder, icc_profile, exif, target_format)?;
             encoder

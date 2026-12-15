@@ -1,4 +1,5 @@
 load("//:defs.bzl", "codex_rust_crate")
+load(":joint_generation.bzl", "joint_generation_binary")
 
 codex_rust_crate(
     name = "hepta-infer-worker-host",
@@ -16,3 +17,5 @@ exports_files(
     ["src/final_use_issuer_test_support.rs"],
     visibility = ["//codex-rs/hepta-agentd:__pkg__"],
 )
+
+joint_generation_binary()

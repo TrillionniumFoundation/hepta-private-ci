@@ -4108,7 +4108,9 @@ async fn shutdown_agent_tree_closes_live_descendants() {
 
 #[tokio::test]
 async fn shutdown_agent_tree_closes_descendants_when_started_at_child() {
-    let harness = AgentControlHarness::new().await;
+    let server = start_mock_server().await;
+    let (home, config) = test_config().await;
+    let harness = AgentControlHarness::new_with_tree_model(home, config, &server).await;
     let (parent_thread_id, _parent_thread) = harness.start_thread().await;
 
     let child_thread_id = harness
@@ -4401,7 +4403,9 @@ async fn resume_closed_child_reopens_open_descendants() {
 
 #[tokio::test]
 async fn resume_agent_from_rollout_reopens_open_descendants_after_manager_shutdown() {
-    let harness = AgentControlHarness::new().await;
+    let server = start_mock_server().await;
+    let (home, config) = test_config().await;
+    let harness = AgentControlHarness::new_with_tree_model(home, config, &server).await;
     let (parent_thread_id, parent_thread) = harness.start_thread().await;
 
     let child_thread_id = harness
@@ -4629,7 +4633,9 @@ async fn resume_agent_from_rollout_uses_edge_data_when_descendant_metadata_sourc
 
 #[tokio::test]
 async fn resume_agent_from_rollout_skips_descendants_when_parent_resume_fails() {
-    let harness = AgentControlHarness::new().await;
+    let server = start_mock_server().await;
+    let (home, config) = test_config().await;
+    let harness = AgentControlHarness::new_with_tree_model(home, config, &server).await;
     let (parent_thread_id, parent_thread) = harness.start_thread().await;
 
     let child_thread_id = harness

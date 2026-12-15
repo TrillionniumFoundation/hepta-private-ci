@@ -39,9 +39,16 @@ use codex_hepta_memory::ProductionFinalUseOutboxDispatcher;
 
 use crate::AgentdConfig;
 use crate::AgentdError;
+use crate::grant_provider_worker::GrantProviderWorker;
+
+#[path = "production_protected_host.rs"]
+mod protected_host;
+pub use protected_host::AgentdProtectedCheckpointInputs;
 
 /// Externally owned grant source. Agentd asks for a grant bound to the exact
 /// FinalUseBinding; it never receives or constructs the issuer signing key.
+/// Implementations must bound their synchronous work. The original host runs
+/// one request on a blocking worker, retaining that capacity across cancellation.
 pub trait AgentdFinalUseGrantProvider: Send + Sync {
     fn signed_grant(&self, binding: &FinalUseBinding) -> Result<SignedFinalUseGrant, AgentdError>;
 }
@@ -205,7 +212,7 @@ impl AgentdProductionOperationRuntimeConfig {
 pub struct AgentdProductionWriterHost {
     writer: Arc<ProductionDurableWriter>,
     dispatchers: BTreeMap<String, ProductionFinalUseOutboxDispatcher>,
-    grants: Option<Arc<dyn AgentdFinalUseGrantProvider>>,
+    grants: Option<Arc<GrantProviderWorker>>,
     // Private read-side clone of the exact recovered generation. Runtime
     // composition can reuse the same fenced owner without reopening by path or
     // exposing ProductionDurableWriter's crate-private raw-store handle.
@@ -265,6 +272,17 @@ impl AgentdProductionWriterHost {
         lease_id: impl Into<String>,
         lease_generation: u64,
     ) -> Result<Self, AgentdError> {
+        let lease_id = lease_id.into();
+        let verifier = config.retain_production_verifier(verifier);
+        verifier
+            .verify_sender_process_binding(
+                &authority,
+                &config.identity().agent_id,
+                &lease_id,
+                lease_generation,
+                config.identity().spawn_generation,
+            )
+            .map_err(AgentdError::GenerationFenced)?;
         let store = CognitiveStore::open_with_recovery(
             &config.identity().layout,
             requirement,
@@ -275,6 +293,28 @@ impl AgentdProductionWriterHost {
         .map_err(|error| {
             AgentdError::Protocol(format!("recover production cognitive store: {error}"))
         })?;
+        Self::from_recovered_store(
+            config,
+            store,
+            authority,
+            verifier,
+            lease_id,
+            lease_generation,
+        )
+        .await
+    }
+
+    // Both callers retain the original File-custody verifier before recovery.
+    // This private seam keeps the observed source anchor and sole writer on
+    // the same recovered store, then rechecks the authenticated sender binding.
+    async fn from_recovered_store(
+        config: &AgentdConfig,
+        store: CognitiveStore,
+        authority: ProductionAuthorityLease,
+        verifier: Arc<dyn ProductionAuthorityVerifier>,
+        lease_id: String,
+        lease_generation: u64,
+    ) -> Result<Self, AgentdError> {
         // Capture the actual recovered state before opening the writer appends
         // its host-bound lease. This is distinct from the subsequent live cut.
         let recovered_source_anchor = store.recovery_anchor().await.map_err(|error| {
@@ -285,12 +325,21 @@ impl AgentdProductionWriterHost {
             ProductionDurableWriter::open_with_live_verifier(
                 store,
                 authority,
-                verifier,
+                Arc::clone(&verifier),
                 lease_id,
                 lease_generation,
             )
             .await?,
         );
+        verifier
+            .verify_sender_process_binding(
+                writer.authority(),
+                writer.owner_agent_id(),
+                writer.lease_id(),
+                writer.generation(),
+                config.identity().spawn_generation,
+            )
+            .map_err(AgentdError::GenerationFenced)?;
         let mutation = Arc::new(writer.cognitive_mutation_capability()?);
         Ok(Self {
             writer,
@@ -436,7 +485,7 @@ impl AgentdProductionWriterHost {
             destination,
             ProductionFinalUseOutboxDispatcher::attach(final_use, target),
         );
-        self.grants = Some(grants);
+        self.grants = Some(Arc::new(GrantProviderWorker::new(grants)));
         Ok(self)
     }
 
@@ -512,7 +561,7 @@ impl AgentdProductionWriterHost {
             .writer
             .final_use_binding(&receipt, dispatcher.destination_id())
             .await?;
-        let signed = grants.signed_grant(&binding)?;
+        let signed = grants.signed_grant(&binding).await?;
         Ok(dispatcher
             .dispatch(self.writer.as_ref(), &signed, &binding, receipt)
             .await?)

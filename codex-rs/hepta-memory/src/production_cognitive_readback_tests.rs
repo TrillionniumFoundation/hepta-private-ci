@@ -467,3 +467,7 @@ async fn pending_or_forged_terminal_marker_cannot_substitute_for_the_domain_comm
 
 #[path = "production_cognitive_marker_tests.rs"]
 mod marker_tests;
+
+#[cfg(test)]
+#[path = "production_cognitive_marker_migration_tests.rs"]
+mod marker_migration_tests;

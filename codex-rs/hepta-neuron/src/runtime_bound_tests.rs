@@ -479,3 +479,6 @@ fn bound_first_commit_reconciliation_uses_independent_intent_without_reexecuting
     assert_eq!(checked(fs::read(fixture.0.join("journal"))), journal);
     assert_eq!(checked(fs::read(fixture.0.join("binding"))), record);
 }
+
+#[path = "runtime_local_checkpoint_binding_tests.rs"]
+mod local_checkpoint_binding_tests;

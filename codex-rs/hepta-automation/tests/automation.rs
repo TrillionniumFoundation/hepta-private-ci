@@ -1044,6 +1044,34 @@ async fn v1_store_migrates_atomically_to_dispatch_outcome_schema() {
     .execute(&pool)
     .await
     .expect("create legacy task");
+    assert_eq!(
+        sqlx::query_scalar::<_, i64>("SELECT version FROM _sqlx_migrations ORDER BY version")
+            .fetch_all(&pool)
+            .await
+            .expect("v1 migration ledger"),
+        vec![1],
+    );
+    let legacy_objects: Vec<String> = sqlx::query_scalar(
+        "SELECT type || ':' || name FROM sqlite_schema
+         WHERE name NOT LIKE 'sqlite_%' AND name != '_sqlx_migrations'
+         ORDER BY type, name",
+    )
+    .fetch_all(&pool)
+    .await
+    .expect("inspect released v1 schema");
+    assert_eq!(
+        legacy_objects,
+        vec![
+            "index:automation_due_idx",
+            "index:automation_recovery_idx",
+            "table:automation_meta",
+            "table:automation_runs",
+            "table:automation_tasks",
+            "trigger:automation_meta_no_delete",
+            "trigger:automation_meta_no_update",
+        ],
+        "the migration fixture must contain only v1 schema objects"
+    );
     pool.close().await;
 
     let migrated = AutomationStore::open(layout)
@@ -1096,6 +1124,24 @@ async fn v1_store_migrates_atomically_to_dispatch_outcome_schema() {
             .await
             .expect("read migrated schema version");
     assert_eq!(schema, i64::from(AUTOMATION_SCHEMA_VERSION));
+    let later_owner_objects: Vec<String> = sqlx::query_scalar(
+        "SELECT type || ':' || name FROM sqlite_schema
+         WHERE name IN ('automation_timer_lifecycle',
+                        'automation_timer_lifecycle_drain', 'destination_operation_dedupe')
+         ORDER BY type, name",
+    )
+    .fetch_all(&pool)
+    .await
+    .expect("inspect later owner schema after migration");
+    assert_eq!(
+        later_owner_objects,
+        vec![
+            "table:automation_timer_lifecycle",
+            "table:destination_operation_dedupe",
+            "trigger:automation_timer_lifecycle_drain",
+        ],
+        "the real migration must install both later owner tables and the drain trigger"
+    );
     let frozen_revision: Option<i64> = sqlx::query_scalar(
         "SELECT schedule_revision FROM automation_runs
          WHERE task_id = ? AND occurrence = ?",

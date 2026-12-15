@@ -59,6 +59,7 @@ mod journal;
 mod journal_lock;
 mod learned_cell_features;
 mod learned_cell_head;
+mod local_checkpoint_binding;
 mod memory_model;
 mod metrics;
 mod multimodal_stem;
@@ -73,6 +74,7 @@ mod runtime_types;
 mod shared_encoder;
 mod sparse;
 mod task_head_native;
+mod trained_cell_v5;
 mod weight_edit;
 mod weight_edit_barrier;
 mod witness;
@@ -305,6 +307,7 @@ pub use learned_cell_head::LearnedCellLogits770V1;
 pub use learned_cell_head::LearnedHeadError770V1;
 pub use learned_cell_head::LearnedHeadMode770V1;
 pub use learned_cell_head::LearnedHeadPins770V1;
+pub use local_checkpoint_binding::NeuronLocalCheckpointBindingV1;
 pub use memory_model::MAX_MEMORY_CELL_ARTIFACT_BYTES;
 pub use memory_model::MEMORY_CELL_Q12_PROFILE_V1;
 pub use memory_model::MemoryCellArtifactV1;
@@ -432,6 +435,19 @@ pub use task_head_native::LoadedTaskHeadV1;
 pub use task_head_native::TaskFeatureIdentityV1;
 pub use task_head_native::TaskHeadError;
 pub use task_head_native::TaskPredictionV1;
+pub use trained_cell_v5::MAX_TRAINED_CELL_BYTES_V5;
+pub use trained_cell_v5::MAX_TRAINED_CELLS_V5;
+pub use trained_cell_v5::TRAINED_CELL_CLASSES_V5;
+pub use trained_cell_v5::TRAINED_CELL_ENCODER_WIDTH_V5;
+pub use trained_cell_v5::TRAINED_CELL_WIDTH_V5;
+pub use trained_cell_v5::TrainedCellBundleV5;
+pub use trained_cell_v5::TrainedCellErrorV5;
+pub use trained_cell_v5::TrainedCellHeadV5;
+pub use trained_cell_v5::TrainedCellInputBindingV5;
+pub use trained_cell_v5::TrainedCellModeV5;
+pub use trained_cell_v5::TrainedCellOutputV5;
+pub use trained_cell_v5::trained_cell_compatibility_digest_v5;
+pub use trained_cell_v5::trained_cell_normalization_digest_v5;
 pub use weight_edit::AffineEditConstraintV1;
 pub use weight_edit::AffineEditGoalV1;
 pub use weight_edit::CompiledAffineEditV1;
@@ -446,6 +462,7 @@ pub use witness::FileAnchorWitnessStore;
 
 // Pure state split planning is independent of worker and journal ownership.
 mod cell_split;
+mod cell_state_migration;
 pub use cell_split::CellStateSplitChildV1;
 pub use cell_split::CellStateSplitChildV1 as NeuronCellStateSplitChildV1;
 pub use cell_split::CellStateSplitError;
@@ -453,6 +470,13 @@ pub use cell_split::CellStateSplitPlanV1;
 pub use cell_split::CellStateSplitPlanV1 as NeuronCellStateSplitPlanV1;
 pub use cell_split::MAX_CELL_SPLIT_CHILDREN_V1;
 pub use cell_split::canonical_partition_digest_v1;
+pub use cell_state_migration::CellStateBatchReceiptV1;
+pub use cell_state_migration::CellStateCasReceiptV1;
+pub use cell_state_migration::CellStateMigrationErrorV1;
+pub use cell_state_migration::CellStateMigrationPhaseV1;
+pub use cell_state_migration::CellStateMigrationReceiptV1;
+pub use cell_state_migration::CellStateMigrationV1;
+pub use cell_state_migration::encode_cell_state_v1;
 
 const MAX_FEATURES: usize = 4_096;
 
@@ -617,3 +641,11 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 #[cfg(test)]
 #[path = "lib_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "cell_state_migration_tests.rs"]
+mod cell_state_migration_tests;
+
+#[cfg(all(test, unix))]
+#[path = "cell_state_migration_positive_tests.rs"]
+mod cell_state_migration_positive_tests;

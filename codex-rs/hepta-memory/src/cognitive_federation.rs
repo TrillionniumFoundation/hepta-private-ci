@@ -33,6 +33,10 @@ pub const MAX_FEDERATION_CAPABILITY_REVISIONS: u64 = 1024;
 pub const MAX_FEDERATION_GRANT_LIFETIME_SECONDS: i64 = 31 * 24 * 60 * 60;
 pub const MAX_FEDERATION_SOURCES_PER_AGENT: usize = 16;
 const MAX_FEDERATION_OWNER_LAYOUTS_PER_AGENT: usize = 128;
+#[cfg(test)]
+#[path = "cognitive_federation_discovery_test_support.rs"]
+mod discovery_test_support;
+
 const FEDERATION_REFRESH_TIMEOUT: Duration = Duration::from_secs(2);
 
 const COGNITIVE_DB_FILENAME: &str = "cognitive_1.sqlite3";
@@ -303,7 +307,7 @@ impl CognitiveStore {
             &request.consumer_agent_id,
             &request.scope,
         );
-        let mut transaction = self.pool.begin().await.map_err(unavailable)?;
+        let mut transaction = self.begin_write_transaction().await?;
         let previous = sqlx::query(
             "SELECT e.*, e.owner_workspace_sha256 AS workspace_sha256
              FROM memory_federation_heads h JOIN memory_federation_events e
@@ -439,7 +443,7 @@ impl CognitiveStore {
                 "memory federation capability exhausted its revision bound".to_string(),
             ));
         }
-        let mut transaction = self.pool.begin().await.map_err(unavailable)?;
+        let mut transaction = self.begin_write_transaction().await?;
         let current = sqlx::query(
             "SELECT e.*, e.owner_workspace_sha256 AS workspace_sha256
              FROM memory_federation_heads h JOIN memory_federation_events e
@@ -573,9 +577,17 @@ impl FederatedMemoryReader {
             return Ok(Vec::new());
         }
         let database_path = owner_layout.cognitive_root().join(COGNITIVE_DB_FILENAME);
-        let pool = open_read_only_pool(&database_path).await?;
-        verify_read_only_store(&pool, owner_layout.agent_id()).await?;
-        let rows = sqlx::query(
+        #[cfg(test)]
+        let mut diagnostic = discovery_test_support::DiscoveryTrace::begin();
+        let pool_result = open_read_only_pool(&database_path).await;
+        #[cfg(test)]
+        diagnostic.record("verify_read_only_store", &pool_result);
+        let pool = pool_result?;
+        let verification_result = verify_read_only_store(&pool, owner_layout.agent_id()).await;
+        #[cfg(test)]
+        diagnostic.record("grant_query", &verification_result);
+        verification_result?;
+        let rows_result = sqlx::query(
             "SELECT e.*, e.owner_workspace_sha256 AS workspace_sha256
              FROM memory_federation_heads h JOIN memory_federation_events e
                ON e.capability_id = h.capability_id AND e.revision = h.revision
@@ -584,7 +596,10 @@ impl FederatedMemoryReader {
         .bind(consumer_agent_id.as_str())
         .fetch_all(&pool)
         .await
-        .map_err(unavailable)?;
+        .map_err(unavailable);
+        #[cfg(test)]
+        diagnostic.record("decode_grants", &rows_result);
+        let rows = rows_result?;
         let owner = Arc::new(CognitiveStore::from_read_only_pool(
             pool,
             owner_layout.agent_id().clone(),
@@ -616,6 +631,8 @@ impl FederatedMemoryReader {
                     .to_string(),
             ));
         }
+        #[cfg(test)]
+        diagnostic.complete();
         Ok(readers)
     }
 

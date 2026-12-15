@@ -638,3 +638,7 @@ impl MetadataImage {
         }
     }
 }
+
+#[cfg(all(test, unix))]
+#[path = "cognitive_store_graceful_close_tests.rs"]
+mod graceful_close_tests;

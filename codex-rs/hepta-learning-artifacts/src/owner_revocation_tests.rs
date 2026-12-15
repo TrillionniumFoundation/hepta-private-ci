@@ -168,7 +168,7 @@ fn durable_revocation_resumes_each_explicit_commit_boundary() {
     ] {
         let Fixture {
             directory,
-            owner,
+            mut owner,
             withdrawals,
             request,
             before,
@@ -330,7 +330,7 @@ fn revocation_requires_installed_matching_notice_before_any_checkpoint() {
 fn registry_durable_recovery_requires_the_actual_recorded_snapshot() {
     let Fixture {
         directory,
-        owner,
+        mut owner,
         withdrawals,
         request,
         before,

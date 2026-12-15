@@ -683,7 +683,7 @@ async fn async_provider_effect_binds_exact_wire_bytes_before_burning_grant() {
 }
 
 #[tokio::test]
-async fn async_provider_unknown_is_quarantined_and_lookup_not_found_is_proven_absent() {
+async fn async_provider_unknown_is_quarantined_and_lookup_not_found_remains_unresolved() {
     let fixture = Fixture::new();
     let (store, owner, effect, expected) = prepared_effect_store(&fixture).await;
     let (authority, signed, _authority_dir) = final_use(expected.clone(), "async-unknown");
@@ -744,7 +744,7 @@ async fn async_provider_unknown_is_quarantined_and_lookup_not_found_is_proven_ab
     );
     assert!(matches!(
         driver.lookup(&pending[0]).await,
-        AuthorizedProviderEffectLookup::ProvenAbsent { .. }
+        AuthorizedProviderEffectLookup::Unresolved
     ));
 }
 
@@ -1361,4 +1361,206 @@ async fn compensation_crash_preserves_intent_identity_and_requires_reconciliatio
         "reconciled compensation must never be replayed as a new effect"
     );
     assert_eq!(must_not_dispatch.calls, 0);
+}
+
+#[tokio::test]
+async fn async_inflight_provider_not_found_survives_reopen_and_late_commit_without_redispatch() {
+    struct InFlightProviderAdapter {
+        started: std::sync::Arc<tokio::sync::Notify>,
+        dispatch_calls: std::sync::Arc<AtomicUsize>,
+        committed: std::sync::Arc<std::sync::atomic::AtomicBool>,
+        ack: ProviderEffectAck,
+    }
+
+    impl ProviderEffectAdapter for InFlightProviderAdapter {
+        fn capability(&self) -> ProviderEffectIdempotencyCapability {
+            ProviderEffectIdempotencyCapability::KeyAndStatusLookup
+        }
+
+        fn dispatch<'a>(
+            &'a self,
+            _intent: &'a ProviderEffectIntent,
+        ) -> ProviderEffectFuture<'a, ProviderEffectDispatch> {
+            Box::pin(async {
+                ProviderEffectDispatch::NotDispatched {
+                    reason_code: "wire_payload_required".to_string(),
+                }
+            })
+        }
+
+        fn dispatch_with_payload<'a>(
+            &'a self,
+            intent: &'a ProviderEffectIntent,
+            wire_payload: &'a [u8],
+        ) -> ProviderEffectFuture<'a, ProviderEffectDispatch> {
+            Box::pin(async move {
+                assert_eq!(intent.key, self.ack.key);
+                assert_eq!(
+                    Sha256Digest::for_bytes(wire_payload),
+                    self.ack.payload_sha256
+                );
+                self.dispatch_calls.fetch_add(1, Ordering::SeqCst);
+                self.started.notify_one();
+                // Provider contact has happened. Dropping this local future
+                // cannot cancel the provider's independently completing work.
+                std::future::pending::<ProviderEffectDispatch>().await
+            })
+        }
+
+        fn lookup<'a>(
+            &'a self,
+            key: &'a ProviderEffectKey,
+        ) -> ProviderEffectFuture<'a, ProviderEffectLookup> {
+            Box::pin(async move {
+                assert_eq!(key, &self.ack.key);
+                if self.committed.load(Ordering::SeqCst) {
+                    ProviderEffectLookup::Ack(self.ack.clone())
+                } else {
+                    ProviderEffectLookup::NotFound
+                }
+            })
+        }
+
+        fn lookup_for_intent<'a>(
+            &'a self,
+            intent: &'a ProviderEffectIntent,
+        ) -> ProviderEffectFuture<'a, ProviderEffectLookup> {
+            assert_eq!(intent.payload_sha256, self.ack.payload_sha256);
+            self.lookup(&intent.key)
+        }
+    }
+
+    let fixture = Fixture::new();
+    let (store, owner, effect, expected) = prepared_effect_store(&fixture).await;
+    let (authority, signed, _authority_dir) = final_use(expected.clone(), "inflight-original");
+    let logical_id = format!("taskflow:{}:{}", effect.run_id, effect.step_id);
+    let key = ProviderEffectKey::for_logical_effect(&effect.destination_id, &logical_id)
+        .expect("provider effect key");
+    let started = std::sync::Arc::new(tokio::sync::Notify::new());
+    let dispatch_calls = std::sync::Arc::new(AtomicUsize::new(0));
+    let committed = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+    let adapter = InFlightProviderAdapter {
+        started: std::sync::Arc::clone(&started),
+        dispatch_calls: std::sync::Arc::clone(&dispatch_calls),
+        committed: std::sync::Arc::clone(&committed),
+        ack: ProviderEffectAck::new(
+            key.clone(),
+            effect.payload_digest.clone(),
+            Sha256Digest::for_bytes(b"late-provider-operation"),
+            ProviderEffectAckStatus::Completed,
+        ),
+    };
+    let mut driver =
+        ProviderEffectTaskFlowDriver::new(effect.destination_id.clone(), adapter).expect("driver");
+    {
+        let dispatch = store.execute_authorized_taskflow_effect_async(
+            &authority,
+            &mut driver,
+            AuthorizedTaskFlowEffectInput {
+                intent: &effect,
+                wire_payload: EFFECT_PAYLOAD,
+                fence: &owner,
+                signed_grant: &signed,
+                expected_binding: &expected,
+                command_id: "authorized-effect-inflight",
+                now_ms: 30,
+            },
+        );
+        tokio::pin!(dispatch);
+        tokio::select! {
+            _ = started.notified() => {}
+            result = &mut dispatch => panic!("in-flight dispatch settled early: {result:?}"),
+        }
+        // Cancellation drops only the local awaiter after the immutable
+        // provider-contact barrier was committed.
+    }
+    assert_eq!(dispatch_calls.load(Ordering::SeqCst), 1);
+    store.close().await;
+    drop(store);
+    let reopened = AutomationStore::open(&fixture.layout)
+        .await
+        .expect("reopen after cancelled provider wait");
+    let pending = reopened
+        .pending_authorized_taskflow_effects(/*limit*/ 8)
+        .await
+        .expect("retained provider-contact attempt");
+    assert_eq!(pending.len(), 1);
+    assert_eq!(pending[0].provider_effect_key.as_ref(), Some(&key));
+    assert_eq!(pending[0].attempt, effect.attempt);
+    assert_eq!(
+        driver.lookup(&pending[0]).await,
+        AuthorizedProviderEffectLookup::Unresolved,
+        "a temporarily absent status must not authorize another attempt",
+    );
+    let (retry_authority, retry_signed, _retry_authority_dir) =
+        final_use(expected.clone(), "inflight-unused-retry");
+    assert!(matches!(
+        reopened
+            .execute_authorized_taskflow_effect_async(
+                &retry_authority,
+                &mut driver,
+                AuthorizedTaskFlowEffectInput {
+                    intent: &effect,
+                    wire_payload: EFFECT_PAYLOAD,
+                    fence: &owner,
+                    signed_grant: &retry_signed,
+                    expected_binding: &expected,
+                    command_id: "authorized-effect-inflight",
+                    now_ms: 31,
+                },
+            )
+            .await,
+        Err(AuthorizedEffectError::RecoveryRequired)
+    ));
+    assert_eq!(dispatch_calls.load(Ordering::SeqCst), 1);
+    assert!(
+        retry_authority.claim(&retry_signed, &expected).is_ok(),
+        "an existing attempt does not consume a fresh final-use grant",
+    );
+    assert_eq!(
+        reopened
+            .taskflow_run(&effect.run_id)
+            .await
+            .expect("read unresolved run")
+            .expect("run")
+            .state,
+        TaskFlowRunState::Running,
+        "no provider absence proof was synthesized and no work was requeued",
+    );
+
+    committed.store(true, Ordering::SeqCst);
+    let AuthorizedProviderEffectLookup::Observed(receipt) = driver.lookup(&pending[0]).await else {
+        panic!("late provider completion must be discoverable by the original key");
+    };
+    assert!(matches!(
+        reopened
+            .recover_authorized_taskflow_effect(
+                &effect.run_id,
+                &effect.step_id,
+                effect.attempt,
+                &owner,
+                AuthorizedEffectRecovery::Observed(receipt),
+                /*observed_at_ms*/ 40,
+            )
+            .await
+            .expect("reconcile late provider completion"),
+        AuthorizedEffectRecoveryResult::Observed(_)
+    ));
+    assert_eq!(dispatch_calls.load(Ordering::SeqCst), 1);
+    assert!(
+        reopened
+            .pending_authorized_taskflow_effects(/*limit*/ 8)
+            .await
+            .expect("no unresolved provider attempt")
+            .is_empty()
+    );
+    assert_eq!(
+        reopened
+            .taskflow_run(&effect.run_id)
+            .await
+            .expect("read completed run")
+            .expect("run")
+            .state,
+        TaskFlowRunState::Succeeded,
+    );
 }

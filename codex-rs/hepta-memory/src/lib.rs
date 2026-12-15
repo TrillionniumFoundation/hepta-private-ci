@@ -22,6 +22,10 @@ mod cognitive_retrieval_adapter;
 mod cognitive_runtime;
 mod cognitive_store;
 mod compact_persistence;
+mod episodic_source;
+#[cfg(test)]
+#[path = "episodic_test_support.rs"]
+mod episodic_test_support;
 mod framing;
 mod h7_feedback;
 mod h7_runtime;
@@ -182,6 +186,12 @@ pub use compact_persistence::CompactPersistenceState;
 pub use compact_persistence::CompactReconcileOutcome;
 pub use compact_persistence::CompactRehydrationRecord;
 pub use compact_persistence::checkpoint_digest;
+pub use episodic_source::AdmittedEpisodicSnapshot;
+pub use episodic_source::EpisodicImportReceipt;
+pub use episodic_source::EpisodicMemoryBinding;
+pub use episodic_source::EpisodicRecordAdmission;
+pub use episodic_source::EpisodicSnapshotAdmission;
+pub use episodic_source::EpisodicSnapshotVerifier;
 pub use framing::workspace_binding_digest;
 pub use h7_feedback::H7_FEEDBACK_BPS_SCALE;
 pub use h7_feedback::H7_FEEDBACK_DEFAULT_WEIGHT_CAP_SCALED;
@@ -555,3 +565,120 @@ mod cognitive_test_support;
 #[cfg(test)]
 #[path = "lane_c_snapshot_tests.rs"]
 mod lane_c_snapshot_tests;
+
+mod cognitive_checkpoint;
+mod cognitive_checkpoint_wire;
+pub use cognitive_checkpoint::CognitiveCheckpointTransport;
+pub use cognitive_checkpoint::ProtectedCognitiveCheckpoint;
+pub use cognitive_checkpoint_wire::COGNITIVE_CHECKPOINT_FRAME_LIMIT;
+pub use cognitive_checkpoint_wire::CognitiveCheckpointCommand;
+pub use cognitive_checkpoint_wire::CognitiveCheckpointHead;
+pub use cognitive_checkpoint_wire::CognitiveCheckpointPeerLifetime;
+pub use cognitive_checkpoint_wire::CognitiveCheckpointPhase;
+pub use cognitive_checkpoint_wire::CognitiveCheckpointProposal;
+pub use cognitive_checkpoint_wire::CognitiveCheckpointReason;
+pub use cognitive_checkpoint_wire::CognitiveCheckpointReceipt;
+pub use cognitive_checkpoint_wire::CognitiveCheckpointRequest;
+pub use cognitive_checkpoint_wire::CognitiveCheckpointResponse;
+pub use cognitive_checkpoint_wire::CognitiveCheckpointRetainedProposal;
+pub use cognitive_checkpoint_wire::CognitiveCheckpointRetainedRequest;
+pub use cognitive_checkpoint_wire::CognitiveCheckpointStatus;
+pub use cognitive_checkpoint_wire::CognitiveCheckpointToken;
+pub use cognitive_checkpoint_wire::CognitiveCheckpointWriterBinding;
+
+mod production_android;
+mod production_android_wire;
+mod production_calculator;
+mod production_hos2;
+mod production_notes;
+
+pub use production_android::ANDROID_SET_TEXT_TOPIC_V1;
+pub use production_android::OriginalAndroidTextDevice;
+pub use production_android::ProductionAndroidTextTarget;
+pub use production_android::android_text_operation_intent;
+pub use production_android_wire::AndroidApplicationGeneration;
+pub use production_android_wire::AndroidCellGeneration;
+pub use production_android_wire::AndroidNativeTextNode;
+pub use production_android_wire::AndroidNativeTextObservation;
+pub use production_android_wire::AndroidNativeWindow;
+pub use production_android_wire::AndroidSetTextV1;
+pub use production_calculator::CALCULATOR_EVALUATE_TOPIC_V1;
+pub use production_calculator::CALCULATOR_REQUEST_MAX_BYTES;
+pub use production_calculator::CALCULATOR_RESPONSE_MAX_BYTES;
+pub use production_calculator::CalculatorOperator;
+pub use production_calculator::CalculatorPrivateChannel;
+pub use production_calculator::CalculatorRecoveryChannel;
+pub use production_calculator::CalculatorState;
+pub use production_calculator::CalculatorTargetIdentity;
+pub use production_calculator::CalculatorValueState;
+pub use production_calculator::ProductionCalculatorObserver;
+pub use production_calculator::ProductionCalculatorRecoveryTarget;
+pub use production_calculator::ProductionCalculatorTarget;
+pub use production_calculator::calculator_operation_intent;
+
+pub use production_hos2::HOS2_CPU_PERIOD_NS;
+pub use production_hos2::HOS2_DESTINATION_V1;
+pub use production_hos2::HOS2_INSTALL_TOPIC_V1;
+pub use production_hos2::Hos2DeliveryId;
+pub use production_hos2::Hos2DeliveryObservation;
+pub use production_hos2::Hos2Device;
+pub use production_hos2::Hos2InstallAdmission;
+pub use production_hos2::Hos2InstallBudgetV1;
+pub use production_hos2::Hos2InstallContradiction;
+pub use production_hos2::Hos2InstallOutcome;
+pub use production_hos2::Hos2ProtocolConflict;
+pub use production_hos2::ProductionHos2Target;
+pub use production_notes::NOTES_FENCE_TOPIC_V1;
+pub use production_notes::NOTES_REPLACE_TOPIC_V1;
+pub use production_notes::NOTES_REQUEST_MAX_BYTES;
+pub use production_notes::NOTES_RESPONSE_MAX_BYTES;
+pub use production_notes::NotesDocumentState;
+pub use production_notes::NotesPrivateChannel;
+pub use production_notes::NotesRecoveryChannel;
+pub use production_notes::NotesTargetIdentity;
+pub use production_notes::ProductionNotesObserver;
+pub use production_notes::ProductionNotesRecoveryTarget;
+pub use production_notes::ProductionNotesTarget;
+pub use production_notes::notes_operation_intent;
+pub use production_writer::CalculatorRetirementPermit;
+pub use production_writer::Hos2RetirementObservation;
+pub use production_writer::Hos2RetirementPermit;
+pub use production_writer::NotesRetirementPermit;
+pub use production_writer::ObjectiveSenderCheckpoint;
+pub use production_writer::ObjectiveSenderCheckpointError;
+pub use production_writer::ObjectiveSenderError;
+pub use production_writer::ObjectiveSenderIdentity;
+pub use production_writer::ObjectiveSenderInputError;
+pub use production_writer::ObjectiveSenderObservation;
+pub use production_writer::ObjectiveSenderObservationKind;
+pub use production_writer::ObjectiveSenderOrigin;
+pub use production_writer::ObjectiveSenderRequest;
+pub use production_writer::ObjectiveSenderRetainedCursor;
+pub use production_writer::ObjectiveSenderRetainedPage;
+pub use production_writer::ObjectiveSenderRetainedPosition;
+pub use production_writer::ObjectiveSenderSnapshot;
+pub use production_writer::ObjectiveSenderTicket;
+pub use production_writer::ObjectiveSenderWriterFence;
+pub use production_writer::OriginalDesktopThreadReference;
+pub use production_writer::OriginalNotesThreadReference;
+pub use production_writer::ProductionObjectiveSender;
+
+#[cfg(target_os = "linux")]
+pub use cognitive_store::CognitiveCheckpointImage;
+#[cfg(target_os = "linux")]
+pub use cognitive_store::InstalledRootCheckpointImage;
+#[cfg(any(test, feature = "qualification-lease-clock"))]
+pub use cognitive_store::QualificationLeaseClock;
+
+pub use production_writer::ProductionRetainedHos2Terminal;
+pub use production_writer::ProductionRetainedOperation;
+pub use production_writer::ProductionRetirementAck;
+pub use production_writer::decode_retained_memory_cell_source_claim_v1;
+
+#[cfg(test)]
+#[path = "cognitive_retirement_migration_tests.rs"]
+mod retirement_migration_tests;
+
+#[cfg(test)]
+#[path = "cognitive_notes_fence_migration_tests.rs"]
+mod notes_fence_migration_tests;

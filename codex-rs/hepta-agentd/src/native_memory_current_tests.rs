@@ -1,6 +1,7 @@
 use std::sync::atomic::Ordering;
 
-use std::assert_eq;
+use pretty_assertions::assert_eq;
+use pretty_assertions::assert_ne;
 
 use crate::NativeMemoryContextAuthorityV1;
 use crate::native_memory_current_test_support::digest;

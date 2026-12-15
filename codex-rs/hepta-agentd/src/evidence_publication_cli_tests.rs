@@ -1,19 +1,25 @@
 use super::*;
+use pretty_assertions::assert_eq;
+
+fn fixture_path(relative: &str) -> PathBuf {
+    std::env::current_dir()
+        .expect("absolute publication fixture parent")
+        .join(relative)
+}
 
 fn args() -> Vec<OsString> {
     [
-        "--evidence-mode=production",
-        "--evidence-publication-request-file",
-        "/owner/request.json",
-        "--evidence-production-config-file",
-        "/owner/production.json",
-        "--evidence-trust-file",
-        "/owner/issuer.json",
-        "--evidence-frontier-signer-trust-file",
-        "/external/signers.json",
+        OsString::from("--evidence-mode=production"),
+        OsString::from("--evidence-publication-request-file"),
+        fixture_path("owner/request.json").into_os_string(),
+        OsString::from("--evidence-production-config-file"),
+        fixture_path("owner/production.json").into_os_string(),
+        OsString::from("--evidence-trust-file"),
+        fixture_path("owner/issuer.json").into_os_string(),
+        OsString::from("--evidence-frontier-signer-trust-file"),
+        fixture_path("external/signers.json").into_os_string(),
     ]
     .into_iter()
-    .map(OsString::from)
     .collect()
 }
 
@@ -22,10 +28,10 @@ fn publication_cli_parses_all_four_distinct_production_roles() {
     assert_eq!(
         parse_publication_files(&args()).unwrap(),
         Some(PublicationFiles {
-            request: PathBuf::from("/owner/request.json"),
-            descriptor: PathBuf::from("/owner/production.json"),
-            issuer: PathBuf::from("/owner/issuer.json"),
-            signers: PathBuf::from("/external/signers.json"),
+            request: fixture_path("owner/request.json"),
+            descriptor: fixture_path("owner/production.json"),
+            issuer: fixture_path("owner/issuer.json"),
+            signers: fixture_path("external/signers.json"),
         })
     );
 }
