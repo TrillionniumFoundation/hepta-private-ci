@@ -19,7 +19,15 @@ pub use prepared_input_v2::NativeIntelligenceInputBindingV2;
 pub use prepared_input_v2::NativePreparedInputV2;
 pub use prepared_input_v2::NativeRunSnapshotV2;
 
+#[path = "native_checkpoint.rs"]
+mod checkpoint;
+use checkpoint::record_headroom;
+
 pub(super) const JOURNAL_PREFIX: &str = "native-v1|";
+pub(super) const CHECKPOINT_PREFIX: &str = "native-checkpoint-v2|";
+pub(super) const LEGACY_CHECKPOINT_PREFIX: &str = "native-checkpoint-v1|";
+const USAGE_HEADROOM_BYTES: u64 = 4 * 1024;
+const TERMINAL_HEADROOM_BYTES: u64 = super::MAX_JOURNAL_LINE_BYTES as u64 + 128 * 1024;
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -211,6 +219,10 @@ pub struct NativeDispatchRejection {
 #[serde(deny_unknown_fields)]
 pub struct NativeRunRecord {
     pub request: NativeRequest,
+    /// Explicit original input saved in the reservation event. Digest-only
+    /// historical records remain absent; no later caller can backfill them.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub prepared_input_v2: Option<NativePreparedInputV2>,
     pub revision: u64,
     pub state: NativeReservationState,
     pub dispatch: Option<NativeDispatch>,
@@ -239,6 +251,11 @@ enum Event {
         request: NativeRequest,
         maximum_in_flight: usize,
     },
+    ReservePreparedV2 {
+        request: NativeRequest,
+        maximum_in_flight: usize,
+        input: Box<NativePreparedInputV2>,
+    },
     Dispatch {
         request_id: String,
         dispatch: NativeDispatch,
@@ -266,19 +283,28 @@ enum Event {
         request_id: String,
         output: NativeRunOutput,
     },
+    // Immutable terminal bodies need not be journaled again for usage alone.
+    RefineUsage {
+        request_id: String,
+        expected_revision: u64,
+        observed_output_tokens: u64,
+    },
 }
 
 impl Event {
     fn request_id(&self) -> &str {
         match self {
-            Self::Reserve { request, .. } => &request.request_id,
+            Self::Reserve { request, .. } | Self::ReservePreparedV2 { request, .. } => {
+                &request.request_id
+            }
             Self::Dispatch { request_id, .. }
             | Self::Started { request_id, .. }
             | Self::RejectBeforeStart { request_id, .. }
             | Self::Cancel { request_id }
             | Self::Stop { request_id, .. }
             | Self::AbortBeforeEffect { request_id, .. }
-            | Self::Observe { request_id, .. } => request_id,
+            | Self::Observe { request_id, .. }
+            | Self::RefineUsage { request_id, .. } => request_id,
         }
     }
 }
@@ -290,6 +316,29 @@ impl DurableInferenceControl {
         &mut self,
         request: NativeRequest,
         maximum_in_flight: usize,
+    ) -> Result<NativeRunRecord, Error> {
+        self.reserve_native_with_input(request, maximum_in_flight, /*input*/ None)
+    }
+
+    /// Reserves using explicitly supplied original input whose format and
+    /// payload digest match the request. This preserves the existing local
+    /// admission checks; it does not establish current execution authority.
+    /// An existing digest-only reservation is returned without input backfill.
+    pub fn reserve_native_prepared_v2(
+        &mut self,
+        request: NativeRequest,
+        maximum_in_flight: usize,
+        input: NativePreparedInputV2,
+    ) -> Result<NativeRunRecord, Error> {
+        input.validate_request(&request)?;
+        self.reserve_native_with_input(request, maximum_in_flight, Some(input))
+    }
+
+    fn reserve_native_with_input(
+        &mut self,
+        request: NativeRequest,
+        maximum_in_flight: usize,
+        input: Option<NativePreparedInputV2>,
     ) -> Result<NativeRunRecord, Error> {
         if self.poisoned {
             return Err(Error::WriterUnavailable);
@@ -307,30 +356,43 @@ impl DurableInferenceControl {
             .is_some_and(|limit| limit != maximum_in_flight)
             || self.records.contains_key(&request.request_id)
             || self.neuron.records.contains_key(&request.request_id)
+            || self.generation.records.contains_key(&request.request_id)
         {
             return Err(Error::Conflict);
         }
         if let Some(record) = self.native.records.get(&request.request_id) {
-            return if record.request == request {
+            return if record.request == request
+                && !matches!(
+                    (&record.prepared_input_v2, &input),
+                    (Some(original), Some(retry)) if original != retry
+                ) {
                 Ok(record.clone())
             } else {
                 Err(Error::Conflict)
             };
         }
-        if self.records.len() + self.native.records.len() + self.neuron.records.len()
+        if self.records.len()
+            + self.native.records.len()
+            + self.neuron.records.len()
+            + self.generation.records.len()
             >= self.capacity
         {
             return Err(Error::CapacityExceeded);
         }
         self.ensure_native_dispatch_space()?;
         let id = request.request_id.clone();
-        self.commit_native(
-            &id,
-            Event::Reserve {
+        let event = match input {
+            Some(input) => Event::ReservePreparedV2 {
+                request,
+                maximum_in_flight,
+                input: Box::new(input),
+            },
+            None => Event::Reserve {
                 request,
                 maximum_in_flight,
             },
-        )
+        };
+        self.commit_native(&id, event)
     }
 
     /// Must commit before `turn/start`, including before awaiting its response.
@@ -484,7 +546,7 @@ impl DurableInferenceControl {
     pub fn settle_native(
         &mut self,
         request_id: &str,
-        output: NativeRunOutput,
+        mut output: NativeRunOutput,
     ) -> Result<NativeRunRecord, Error> {
         let record = self
             .native
@@ -493,6 +555,25 @@ impl DurableInferenceControl {
             .ok_or(Error::RequestNotFound)?;
         if record.observation.as_ref() == Some(&output) {
             return Ok(record.clone());
+        }
+        if let Some(previous) = &record.observation
+            && previous.terminal_observed
+            && let Some(tokens) = output.observed_output_tokens
+        {
+            // Compare every non-usage field without cloning the output body.
+            output.observed_output_tokens = previous.observed_output_tokens;
+            let usage_only = previous == &output;
+            output.observed_output_tokens = Some(tokens);
+            if usage_only {
+                return self.commit_native(
+                    request_id,
+                    Event::RefineUsage {
+                        request_id: request_id.to_string(),
+                        expected_revision: record.revision,
+                        observed_output_tokens: tokens,
+                    },
+                );
+            }
         }
         self.commit_native(
             request_id,
@@ -511,11 +592,13 @@ impl DurableInferenceControl {
         // This exclusive owner serializes active calls. Leave room for bounded
         // dispatch/cancel metadata and the next maximal observed output before
         // admitting a new external execution. This is not an archival policy.
+        let generation_reserved = self.generation.reserved_bytes()?;
         let committed_and_reserved = self
             .journal_bytes
             .checked_add(self.capture.pending_response_bytes())
             .and_then(|bytes| bytes.checked_add(self.material.pending_completion_bytes()))
             .and_then(|bytes| bytes.checked_add(self.neuron.pending_completion_bytes()))
+            .and_then(|bytes| bytes.checked_add(generation_reserved))
             .ok_or(Error::ArithmeticOverflow)?;
         if committed_and_reserved
             > super::MAX_JOURNAL_BYTES - 2 * super::MAX_JOURNAL_LINE_BYTES as u64
@@ -561,7 +644,18 @@ impl DurableInferenceControl {
         }
         let json =
             serde_json::to_string(&event).map_err(|_| Error::CorruptJournal("native encode"))?;
-        self.append(&format!("{JOURNAL_PREFIX}{json}\n"))?;
+        let previous_headroom = self
+            .native
+            .records
+            .get(request_id)
+            .map_or(/*default*/ 0, record_headroom);
+        let headroom_after = super::maintenance::replace_headroom(
+            self.reserved_headroom_bytes,
+            previous_headroom,
+            record_headroom(&updated),
+        )?;
+        self.append_preserving_headroom(&format!("{JOURNAL_PREFIX}{json}\n"), headroom_after)?;
+        self.reserved_headroom_bytes = headroom_after;
         self.native.maximum_in_flight = next.maximum_in_flight;
         self.native.active_reservations = next.active_reservations;
         self.native
@@ -579,6 +673,24 @@ impl NativeJournal {
     }
 
     fn apply(&mut self, event: Event) -> Result<(), Error> {
+        if let Event::ReservePreparedV2 {
+            request,
+            maximum_in_flight,
+            input,
+        } = event
+        {
+            input.validate_request(&request)?;
+            let request_id = request.request_id.clone();
+            self.apply(Event::Reserve {
+                request,
+                maximum_in_flight,
+            })?;
+            self.records
+                .get_mut(&request_id)
+                .ok_or(Error::RequestNotFound)?
+                .prepared_input_v2 = Some(*input);
+            return Ok(());
+        }
         if let Event::Reserve {
             request,
             maximum_in_flight,
@@ -615,6 +727,7 @@ impl NativeJournal {
                 request.request_id.clone(),
                 NativeRunRecord {
                     request,
+                    prepared_input_v2: None,
                     revision: 1,
                     state: NativeReservationState::Reserved,
                     dispatch: None,
@@ -629,19 +742,24 @@ impl NativeJournal {
             return Ok(());
         }
         let id = match &event {
-            Event::Reserve { .. } => return Err(Error::InvalidTransition),
+            Event::Reserve { .. } | Event::ReservePreparedV2 { .. } => {
+                return Err(Error::InvalidTransition);
+            }
             Event::Dispatch { request_id, .. }
             | Event::Started { request_id, .. }
             | Event::RejectBeforeStart { request_id, .. }
             | Event::Cancel { request_id }
             | Event::Stop { request_id, .. }
             | Event::AbortBeforeEffect { request_id, .. }
-            | Event::Observe { request_id, .. } => request_id,
+            | Event::Observe { request_id, .. }
+            | Event::RefineUsage { request_id, .. } => request_id,
         };
         let record = self.records.get_mut(id).ok_or(Error::RequestNotFound)?;
         let was_active = record.state != NativeReservationState::Released;
         match event {
-            Event::Reserve { .. } => return Err(Error::InvalidTransition),
+            Event::Reserve { .. } | Event::ReservePreparedV2 { .. } => {
+                return Err(Error::InvalidTransition);
+            }
             Event::Dispatch { dispatch, .. } => {
                 if record.state != NativeReservationState::Reserved {
                     return Err(Error::InvalidTransition);
@@ -808,6 +926,29 @@ impl NativeJournal {
                 }
                 record.pre_dispatch_stop = Some(reason);
                 record.state = NativeReservationState::Released;
+            }
+            Event::RefineUsage {
+                expected_revision,
+                observed_output_tokens,
+                ..
+            } => {
+                if record.state != NativeReservationState::Released
+                    || record.revision != expected_revision
+                {
+                    return Err(Error::Conflict);
+                }
+                let observation = record
+                    .observation
+                    .as_mut()
+                    .ok_or(Error::TerminalObservationMissing)?;
+                if !observation.terminal_observed
+                    || observation
+                        .observed_output_tokens
+                        .is_some_and(|previous| observed_output_tokens <= previous)
+                {
+                    return Err(Error::Conflict);
+                }
+                observation.observed_output_tokens = Some(observed_output_tokens);
             }
             Event::Observe { output, .. } => {
                 if record.dispatch_rejection.is_some() {

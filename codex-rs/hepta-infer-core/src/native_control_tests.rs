@@ -499,6 +499,19 @@ fn journal_byte_budget_rejects_before_append_and_replay_checks_actual_bytes() {
     start(&mut control, "r1");
     let mut observed = output(NativeRunStatus::Completed, Some(0));
     observed.output = "x".repeat(1024 * 1024);
+    // Usage-only events are compact, so retain the same append boundary case
+    // by filling the actual held file after the initial terminal observation.
+    control.settle_native("r1", observed.clone()).unwrap();
+    let padding = vec![b'\n'; 1024 * 1024];
+    let mut remaining = super::super::MAX_JOURNAL_BYTES - control.journal_bytes;
+    while remaining > 0 {
+        let count = remaining.min(padding.len() as u64) as usize;
+        control.file.write_all(&padding[..count]).unwrap();
+        remaining -= count as u64;
+    }
+    control.file.flush().unwrap();
+    control.file.sync_all().unwrap();
+    control.journal_bytes = control.file.metadata().unwrap().len();
     for tokens in 0..128 {
         observed.observed_output_tokens = Some(tokens);
         let before = control.native_record("r1").unwrap().clone();
@@ -756,3 +769,17 @@ fn native_incremental_slot_counter_replays_across_many_released_records() {
     }
     std::fs::remove_file(location).unwrap();
 }
+
+#[cfg(feature = "qualification-owned-file-read")]
+#[path = "native_prepared_input_v2_tests.rs"]
+mod prepared_input_v2;
+
+#[path = "native_incremental_tests.rs"]
+mod incremental;
+
+#[cfg(feature = "qualification-owned-file-read")]
+#[path = "native_usage_tests.rs"]
+mod usage;
+
+#[path = "native_maintenance_tests.rs"]
+mod maintenance;

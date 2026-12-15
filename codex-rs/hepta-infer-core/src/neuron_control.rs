@@ -64,7 +64,10 @@ impl DurableInferenceControl {
             };
         }
         binding.validate_time(now_ms)?;
-        if self.records.contains_key(&request_id) || self.native.records.contains_key(&request_id) {
+        if self.records.contains_key(&request_id)
+            || self.native.records.contains_key(&request_id)
+            || self.generation.records.contains_key(&request_id)
+        {
             return Err(Error::Conflict);
         }
         if self.records.values().any(|record| {
@@ -74,7 +77,10 @@ impl DurableInferenceControl {
         }) {
             return Err(Error::Conflict);
         }
-        if self.records.len() + self.native.records.len() + self.neuron.records.len()
+        if self.records.len()
+            + self.native.records.len()
+            + self.neuron.records.len()
+            + self.generation.records.len()
             >= self.capacity
         {
             return Err(Error::CapacityExceeded);

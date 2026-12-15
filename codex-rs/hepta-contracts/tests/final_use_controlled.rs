@@ -700,3 +700,35 @@ fn legacy_claim_preserves_frozen_c3_journal_frontier_and_witness_bytes() {
         FinalUseError::AlreadyClaimed
     );
 }
+
+#[test]
+fn grant_only_observation_apis_do_not_substitute_for_mandatory_control_evidence() {
+    let f = Fixture::new();
+    let envelope = f.keys.envelope(/*nonce*/ 19);
+    let binding = &envelope.grant.grant.binding;
+    assert_eq!(
+        f.authority.check_unclaimed_grant(&envelope.grant, binding),
+        Err(FinalUseError::ControlRequired)
+    );
+    f.assert_unclaimed();
+
+    // The complete current envelope can still consume exactly one nonce and
+    // cross the original dispatch boundary. Its audit witness carries no
+    // independent approval or fresh distributor evidence for another entry.
+    let token = f.authority.claim_controlled(&envelope, binding).unwrap();
+    let ((), witness) =
+        dispatch_final_use_with_witness(&f.authority, token, binding, |_| ()).unwrap();
+    let before = f.authority.current_external_frontier().unwrap();
+    let claims = std::fs::read(f.directory.path().join("authority.claims")).unwrap();
+    assert_eq!(
+        f.authority
+            .verify_retained_use(&envelope.grant, binding, &witness),
+        Err(FinalUseError::ControlRequired)
+    );
+    assert_eq!(f.authority.current_external_frontier().unwrap(), before);
+    assert_eq!(f.authority.capacity().unwrap().used_nonces, 1);
+    assert_eq!(
+        std::fs::read(f.directory.path().join("authority.claims")).unwrap(),
+        claims
+    );
+}
