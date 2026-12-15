@@ -23,15 +23,18 @@ def inject(s,k,indices):
         w.sync_tools()
     return w
 
-def training(s):
+def training(s,samples_only=False,groups=False):
     clean,report=reduce_train(s,records(s))
     base=[]
+    base_group=[]
+    new_group=[]
     new=[]
     n=Counter()
     for i,y in clean.items():
         k=s.groups['train'][i]
         goal=s.goal(k)
         base.append((tuple(features(goal,observe(s.reset(k))).values()),y))
+        base_group.append(i)
         for j in SETS[goal[0]]:
             w=inject(s,k,[j])
             z=tuple(features(goal,observe(w)).values())
@@ -40,7 +43,10 @@ def training(s):
             n['actions']+=sum(y)
             if s.score(w,k):
                 new.append((z,y))
+                new_group.append(i)
                 n['kept']+=1
+    if groups:return (*tuple(np.asarray(a,np.int64) for a in zip(*(base+new))),np.array(base_group+new_group))
+    if samples_only:return tuple(np.asarray(a,np.int64) for a in zip(*(base+new)))
     models={}
     for mode,samples in [('nominal',base),('augmented',base+new)]:
         x,y=map(lambda a:np.asarray(a,np.int64),zip(*samples))
