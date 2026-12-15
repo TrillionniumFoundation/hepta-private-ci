@@ -209,6 +209,22 @@ The period and amplitude estimates are numerical. At gains 1.8 and 5 the crossin
 
 For an isolated forward Euler update with step $h$, the characteristic matrix is $I+hJ$. The two-dimensional Schur inequalities reduce to $h^2\Delta>0$, $4+2hT+h^2\Delta>0$, and $T+h\Delta<0$. At $h=.38$ the second inequality holds for all $G\ge0$ and the third gives $G<1.18372$ for local stability with the analytic channels. A passive low-pass readout at rate $.65$ adds a triangular eigenvalue $.35$. Recurrent coupling, exogenous input and interpolation change the map. The continuous proof does not automatically apply to the trained discrete network.
 
+### A separate return proof for the sampled excitable neuron
+
+At $G=1.8$ and $h=.38$, use the exact Hermite polynomials on the encoder's positive grid of width $1/1024$ and the constant plateau on the negative half-line. The following result concerns the two state coordinates $(x,u)$ with no recurrent feedback. Allow an arbitrary additive perturbation bounded by $10^{-7}$ in each coordinate after every step. A single drive $v=10/57$ at the equilibrium gives the nominal first state $(.35,0)$ because $h\cdot .45\cdot 10/57=.03$. Use zero drive thereafter.
+
+[The sampled interval verifier](hx_sampled.py) proves that this initially perturbed state enters
+
+$$
+\mathcal R=[-.38,-.21]\times[-.30,-.05]
+$$
+
+after 35 further steps. Every path from this rectangle reaches $x>.4$ at offset 14, then lies in $\mathcal R$ again at a selected offset in $\{23,24,25\}$. Induction gives infinitely many sign changes. This is a return bound, which does not require an exact integer period.
+
+The verification uses monotonicity of each step. On an interval of width $w$ with endpoint values $y_0,y_1$ and slopes $s_0,s_1$, the derivative of the Hermite interpolant has quadratic Bernstein coefficients $s_0,3(y_1-y_0)/w-s_0-s_1,s_1$. The verifier checks all three coefficients of $\mathcal P'$ are nonpositive, and all three for $1-h(1+\beta\mathcal C'+G\mathcal P')$ are positive on each of the 1,012 relevant intervals. Hence the next $x$ increases with both arguments. The next $u$ decreases weakly with $x$ and increases with $u$. Opposite corners suffice for coordinate-wise enclosures. Add the perturbation box at every step. The verifier propagates an $8\times100$ cover of $\mathcal R$. It checks the entire reachable range remains within the verified table or the plateau. Of the 800 boxes, 218 are verified at offset 23, 385 at 24 and 197 at 25.
+
+Run `python3 hx_sampled.py --compare`. The return proof uses integer intervals, with no dependency on the floating-point encoder. The optional comparison interprets the locally built float64 spline coefficients as exact dyadic numbers. The sum of the absolute coefficient differences in normalized knot coordinates bounds the polynomial error on each interval. Here the maximum of those bounds across both channels was $1.686162\times10^{-14}$. This comparison concerns the stored polynomials before floating-point evaluation. The additive disturbance bound specifies how much total step error the proof can tolerate. Coupling or persistent stimuli beyond that bound call for a separate analysis.
+
 ## 7. Boundary propagation, gradients and exact local edits
 
 The barrier is homogeneous of degree one in $(P,C)$ and so is $E$ at fixed $x$. Scaling both by $e^b$ gives $B=B_0e^b$. The dimensionless channels are unchanged at fixed $x$, while at fixed $V$ the log margin shifts by $-b$. The sampled encoder transmits the filtered deviation $b_{t+1}=(1-\rho)b_t+\rho(x_{t+1}-d)$, encoded as $m_t^{\rm wire}=b_t/.25$. This use of the stationary solution as an instantaneous map defines a neural dynamical system. The exact moving-boundary hitting law for an arbitrary future barrier would require the future barrier path.
