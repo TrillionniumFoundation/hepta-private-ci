@@ -20,7 +20,7 @@ def main():
     data = args.selection.read_bytes()
     artifact = json.loads(data)
     selection = artifact["result"]
-    assert artifact["phase"] == "selection" and selection["profile"] == "registered"
+    assert artifact["phase"] == "selection" and artifact["complete"] and selection["profile"] == "registered"
     assert artifact["sources"] == source_manifest()
     assert set(selection["conditions"]) == set(CONDITIONS + LESIONS)
     assert selection["replicate"] in range(4)

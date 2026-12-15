@@ -1,16 +1,12 @@
 {
-  "schema": "cell-r12-plasticity-registration-1",
-  "stage": "PREAUDIT_SPECIFICATION",
-  "tasks": [
-    "CartPole-v1",
-    "MountainCar-v0"
-  ],
-  "replicates": [
-    0,
-    1,
-    2,
-    3
-  ],
+  "alpha_per_test": {
+    "denominator": 8800,
+    "numerator": 1
+  },
+  "attempt": 1,
+  "audit_episodes_per_task_replicate_comparison": 512,
+  "audit_randomness": "fresh explicit OS-backed coin and environment seed draws after ALL snapshot sets sealed",
+  "bounds": "credit module fixed-range and prediction-centered variance bounds, sharing 20 lambda allocations within each test",
   "conditions": [
     "adaptive",
     "fixed_author",
@@ -25,37 +21,6 @@
     "no_margin",
     "no_learning"
   ],
-  "primary_comparisons": [
-    "fixed_author",
-    "direct_search",
-    "fixed_dictionary"
-  ],
-  "audit_episodes_per_task_replicate_comparison": 512,
-  "registered_selection": {
-    "root_episodes": 10,
-    "generations": 4,
-    "candidates_per_generation": 4,
-    "training_episodes_per_candidate": 12,
-    "selection_episodes_per_candidate": 12
-  },
-  "audit_randomness": "fresh explicit OS-backed coin and environment seed draws after ALL snapshot sets sealed",
-  "minimum_net_improvement": {
-    "numerator": 1,
-    "denominator": 100
-  },
-  "attempt": 1,
-  "total_alpha": {
-    "numerator": 1,
-    "denominator": 40
-  },
-  "individual_tests": 176,
-  "four_snapshot_aggregate_tests": 44,
-  "total_tests": 220,
-  "alpha_per_test": {
-    "numerator": 1,
-    "denominator": 8800
-  },
-  "bounds": "credit module fixed-range and prediction-centered variance bounds, sharing 20 lambda allocations within each test",
   "costs": [
     {
       "name": "zero",
@@ -64,16 +29,15 @@
     {
       "name": "registered",
       "prices": {
+        "birth_distance_coordinates": "1/100000000",
         "env_steps": "1/10000",
         "feature_coordinates": "1/100000000",
-        "value_madds": "1/100000000",
         "trace_coordinates": "1/100000000",
-        "weight_coordinates": "1/100000000",
-        "birth_distance_coordinates": "1/100000000"
+        "value_madds": "1/100000000",
+        "weight_coordinates": "1/100000000"
       }
     }
   ],
-  "inference_scope": "fixed sealed programs + starting states + within-episode learning; aggregated estimand is equal mean of the four sealed pairs, not a population of training algorithms",
   "exclusions": [
     "No M4 reuse as audit",
     "No audit feedback inherited across episodes",
@@ -81,5 +45,76 @@
     "No real physical deployment claim",
     "No unexecuted-arm reward",
     "No audit source or snapshot changes"
-  ]
+  ],
+  "execution_adapter": {
+    "audit": "disjoint intervals of the one presealed original plan; default 256 trials per interval; missing remain in original denominator",
+    "default_condition_batches": [
+      [
+        "adaptive",
+        "fixed_author"
+      ],
+      [
+        "direct_search",
+        "fixed_dictionary"
+      ],
+      [
+        "handwritten",
+        "no_perception"
+      ],
+      [
+        "no_memory",
+        "no_specialist"
+      ],
+      [
+        "no_differentiation",
+        "no_author"
+      ],
+      [
+        "no_margin",
+        "no_learning"
+      ]
+    ],
+    "fees": "220 tests keep single logical episode utility; physical retry and unreported-tail costs are separately bounded research/execution overhead",
+    "reason": "Colab plan rejected 3600 seconds before any registered execution",
+    "recovery": "per-process execution_id; longest consistent checkpoint per physical execution; cross-execution replay must match stable receipt; count each logical trial once and all physical costs",
+    "root_repetition_is_charged": true,
+    "selection": "explicit disjoint condition subsets; same algorithm and seeds; complete 12-condition reassembly",
+    "sources_include_adapters": true
+  },
+  "four_snapshot_aggregate_tests": 44,
+  "individual_tests": 176,
+  "inference_scope": "fixed sealed programs + starting states + within-episode learning; aggregated estimand is equal mean of the four sealed pairs, not a population of training algorithms",
+  "minimum_net_improvement": {
+    "denominator": 100,
+    "numerator": 1
+  },
+  "primary_comparisons": [
+    "fixed_author",
+    "direct_search",
+    "fixed_dictionary"
+  ],
+  "registered_selection": {
+    "candidates_per_generation": 4,
+    "generations": 4,
+    "root_episodes": 10,
+    "selection_episodes_per_candidate": 12,
+    "training_episodes_per_candidate": 12
+  },
+  "replicates": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "schema": "cell-r12-plasticity-registration-2",
+  "stage": "PREAUDIT_SPECIFICATION",
+  "tasks": [
+    "CartPole-v1",
+    "MountainCar-v0"
+  ],
+  "total_alpha": {
+    "denominator": 40,
+    "numerator": 1
+  },
+  "total_tests": 220
 }

@@ -9,6 +9,7 @@ import math
 import pathlib
 import platform
 import time
+import uuid
 
 import numpy as np
 
@@ -27,7 +28,7 @@ def source_manifest():
         return injected
     folder = pathlib.Path(__file__).resolve().parent
     return {name: hashlib.sha256((folder / name).read_bytes()).hexdigest()
-            for name in ("model.py", "experiment.py")}
+            for name in ("model.py", "experiment.py", "prepare_audit.py", "payload.py", "merge.py")}
 
 
 def packed(value):
@@ -57,16 +58,23 @@ def run_block(snapshot, seeds, inherit, costs, epsilon):
     return state, scores
 
 
-def select(task, replicate, profile, include_lesions=False):
+def select(task, replicate, profile, include_lesions=False, conditions=None):
     root_episodes, generations, train_n, selection_n = PROFILES[profile]
     namespace = "R12/control/" + profile + "/v1"
     seed = lambda stage, g, i: seed_for(namespace, task, replicate, stage, g, i)
     initial = empty_snapshot(task)
     root_cost = {}
     initial, _ = run_block(initial, [seed("root", 0, i) for i in range(root_episodes)], True, root_cost, .1)
+    allowed = CONDITIONS + LESIONS
+    if conditions is None:
+        conditions = allowed if include_lesions else CONDITIONS
+    elif not conditions or len(set(conditions)) != len(conditions) or not set(conditions) <= set(allowed):
+        raise ValueError("condition subset must contain distinct registered conditions")
+    conditions = tuple(c for c in allowed if c in conditions)
     output = {"task": task, "replicate": replicate, "profile": profile,
-              "conditions": {}, "root_cost": root_cost, "selection_records": []}
-    conditions = CONDITIONS + LESIONS if include_lesions else CONDITIONS
+              "conditions": {}, "root_cost": root_cost, "physical_root_cost": root_cost,
+              "root_snapshot_digest": digest(initial), "condition_subset": list(conditions),
+              "seed_namespace": namespace, "selection_records": []}
     for condition in conditions:
         parent, costs = copy.deepcopy(initial), dict(root_cost)
         if condition == "handwritten":
@@ -74,6 +82,7 @@ def select(task, replicate, profile, include_lesions=False):
             parent["controller"] = "state_feedback"
             output["conditions"][condition] = {"snapshot_digest": digest(parent), "snapshot": packed(parent),
                 "cost": {"seconds": 0., "episodes": 0, "env_steps": 0}, "centers": 0,
+                "root_cost_included": {},
                 "program": {"controller": "state_feedback"}}
             continue
         if condition in LESIONS:
@@ -133,11 +142,12 @@ def select(task, replicate, profile, include_lesions=False):
                 "adopted": candidates[winner][0], "winner": winner, "selection_means": scores,
                 "successor_digest": digest(parent)})
         output["conditions"][condition] = {"snapshot_digest": digest(parent), "snapshot": packed(parent),
-            "cost": costs, "centers": len(parent["centers"]), "program": parent["program"]}
+            "cost": costs, "root_cost_included": dict(root_cost),
+            "centers": len(parent["centers"]), "program": parent["program"]}
     return output
 
 
-def audit(selection, plan, checkpoint=None):
+def audit(selection, plan, checkpoint=None, trial_start=0, trial_stop=None):
     """One randomized complete episode per comparison and trial; no unseen-arm credit."""
     if selection["profile"] != "registered":
         raise ValueError("development snapshots cannot enter the registered audit")
@@ -158,6 +168,9 @@ def audit(selection, plan, checkpoint=None):
         control = ordered_comparisons[k % len(ordered_comparisons)]
         if row["comparison"] != control or row["episode_id"] != f"{task}/{replicate}/{control}/{k // len(ordered_comparisons)}":
             raise ValueError("the predeclared interleaved trial order changed")
+    trial_stop = len(plan["trials"]) if trial_stop is None else trial_stop
+    if not 0 <= trial_start < trial_stop <= len(plan["trials"]):
+        raise ValueError("invalid trial interval")
     cache = {}
     for control, value in selection["conditions"].items():
         if control == "adaptive":
@@ -168,7 +181,11 @@ def audit(selection, plan, checkpoint=None):
             if digest(state) != selection["conditions"][name]["snapshot_digest"]:
                 raise ValueError("snapshot digest mismatch")
         cache[control] = snapshots
-    for trial in plan["trials"]:
+    if checkpoint is not None:
+        checkpoint({"task": task, "replicate": replicate, "n_per_comparison": plan["n_per_comparison"],
+                    "trial_interval": [trial_start, trial_stop], "plan_total_trials": len(plan["trials"]),
+                    "episode_operation_bounds": operation_bounds(task), "rows": []})
+    for trial in plan["trials"][trial_start:trial_stop]:
         control, coin, env_seed = trial["comparison"], trial["coin"], trial["seed"]
         snapshots = cache[control]
         result = execute_episode(snapshots[coin], task, env_seed)
@@ -179,8 +196,10 @@ def audit(selection, plan, checkpoint=None):
         rows.append(result)
         if checkpoint is not None and len(rows) % 64 == 0:
             checkpoint({"task": task, "replicate": replicate, "n_per_comparison": plan["n_per_comparison"],
+                        "trial_interval": [trial_start, trial_stop], "plan_total_trials": len(plan["trials"]),
                         "episode_operation_bounds": operation_bounds(task), "rows": rows})
     return {"task": task, "replicate": replicate, "n_per_comparison": plan["n_per_comparison"],
+            "trial_interval": [trial_start, trial_stop], "plan_total_trials": len(plan["trials"]),
             "episode_operation_bounds": operation_bounds(task), "rows": rows}
 
 
@@ -191,16 +210,22 @@ def main():
     parser.add_argument("--task", choices=TASKS, default="CartPole-v1")
     parser.add_argument("--replicate", type=int, default=0)
     parser.add_argument("--include-lesions", action="store_true")
+    parser.add_argument("--conditions", nargs="+", choices=CONDITIONS + LESIONS)
     parser.add_argument("--selection", type=pathlib.Path)
     parser.add_argument("--selection-sha256")
     parser.add_argument("--plan", type=pathlib.Path)
     parser.add_argument("--plan-sha256")
+    parser.add_argument("--trial-start", type=int, default=0)
+    parser.add_argument("--trial-stop", type=int)
     parser.add_argument("--artifact", type=pathlib.Path, default=pathlib.Path("result.json"))
     args = parser.parse_args()
     started = time.perf_counter()
     sources = source_manifest()
+    execution_id = uuid.uuid4().hex
     if args.phase == "selection":
-        result = select(args.task, args.replicate, args.profile, args.include_lesions)
+        if args.conditions is not None and args.include_lesions:
+            raise ValueError("use either an explicit condition subset or --include-lesions")
+        result = select(args.task, args.replicate, args.profile, args.include_lesions, args.conditions)
     else:
         data = args.selection.read_bytes()
         if hashlib.sha256(data).hexdigest() != args.selection_sha256:
@@ -217,17 +242,23 @@ def main():
         def checkpoint(partial):
             partial.update(selection_sha256=args.selection_sha256, plan_sha256=args.plan_sha256)
             record = {"phase": "audit", "complete": False, "sources": sources,
+                      "execution_id": execution_id,
                       "python": platform.python_version(), "numpy": np.__version__,
                       "elapsed_seconds": time.perf_counter() - started, "result": partial}
-            args.artifact.write_text(json.dumps(record, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n")
-        result = audit(selection["result"], plan, checkpoint)
+            temporary = args.artifact.with_name(args.artifact.name + "." + execution_id + ".tmp")
+            temporary.write_text(json.dumps(record, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n")
+            temporary.replace(args.artifact)
+        result = audit(selection["result"], plan, checkpoint, args.trial_start, args.trial_stop)
         result["selection_sha256"] = args.selection_sha256
         result["plan_sha256"] = args.plan_sha256
     if source_manifest() != sources:
         raise ValueError("source files changed during execution; this run cannot be sealed")
     artifact = {"phase": args.phase, "complete": True, "sources": sources, "python": platform.python_version(), "numpy": np.__version__,
+                "execution_id": execution_id,
                 "elapsed_seconds": time.perf_counter() - started, "result": result}
-    args.artifact.write_text(json.dumps(artifact, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n")
+    temporary = args.artifact.with_name(args.artifact.name + "." + execution_id + ".tmp")
+    temporary.write_text(json.dumps(artifact, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n")
+    temporary.replace(args.artifact)
     print(json.dumps({"phase": args.phase, "task": result["task"], "replicate": result["replicate"],
                       "elapsed_seconds": artifact["elapsed_seconds"], "artifact": str(args.artifact),
                       "artifact_sha256": hashlib.sha256(args.artifact.read_bytes()).hexdigest()}), flush=True)

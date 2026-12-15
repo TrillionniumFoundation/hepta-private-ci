@@ -13,7 +13,8 @@ def main():
     p.add_argument("arguments", nargs=argparse.REMAINDER)
     args = p.parse_args()
     folder = pathlib.Path(__file__).resolve().parent
-    sources = {name: (folder / name).read_text() for name in ("model.py", "experiment.py")}
+    sources = {name: (folder / name).read_text() for name in
+               ("model.py", "experiment.py", "prepare_audit.py", "payload.py", "merge.py")}
     hashes = {name: hashlib.sha256(text.encode()).hexdigest() for name, text in sources.items()}
     body = "import sys, types, pathlib, base64\n"
     for path in args.input:

@@ -1,5 +1,7 @@
 # R12：有动作后果的在线表征与更新程序
 
+v2 执行适配详见 `BATCHING.zh-CN.md`：Colab 在 plan 阶段拒绝整包时长请求，尚无正式选择或审核数据；改为显式条件子集和原随机计划区间，科学参数不变。
+
 本方案的冻结点在独立审核前。开发轨迹和选择轨迹不能称为盲测；公开标准环境、由本组生成的随机计划也不等于外部机构盲测。正式运行必须先保存本文件、源码摘要、全部待比较快照，再生成一次随机分派计划并远端封存。审核期不改程序、超参数、初始记忆、样本数和统计门槛。
 
 ## 1. 本轮解决什么问题
@@ -92,7 +94,7 @@ CartPole 的共同初始 bias 为 100，即 γ=.99 时每步最高奖励 1 的�
 
 代码给出每任务单 episode 的六项计数上界。D=577，动作数 A=2/3，时长 H=500/200，特征坐标最多 2Hd(8+64)，价值乘加最多 2HAD，迹坐标最多 H(A+1)D，权重坐标最多 HAD。出生距离坐标在 episode 内为零，候选构建另记。一个学习条件的选择预算为 10+4×4×(12+12)=394 段；每任务/replicate 共 11 个学习条件，根预训练物理执行一次、给每条件保守分摊全部根费用。手写条件零训练。
 
-八份选择任务物理环境步数上限为 11855200；审核为 45056 段，环境步数上限 15769600。上限不是期望耗时，不为达到它而延长已结束轨迹。云端分任务/replicate 运行，优先 HeptaRuntime 的 Colab/Kaggle CPU；无需 GPU。实际小规模开发已表明硬件/初态/轨迹长度影响墙钟时间，应以测得单步开销调整云 timeout，而不能改变已注册的统计样本。
+整包执行的八份选择任务物理环境步数上限为 11855200；v2 按六个两条件批次重做根预训练时上限为 11995200，额外部分单列并计费；审核为 45056 段，环境步数上限 15769600。上限不是期望耗时，不为达到它而延长已结束轨迹。云端分任务/replicate 运行，优先 HeptaRuntime 的 Colab/Kaggle CPU；无需 GPU。实际小规模开发已表明硬件/初态/轨迹长度影响墙钟时间，应以测得单步开销调整云 timeout，而不能改变已注册的统计样本。
 
 预定费用情景为每环境步 1/10000、其他每计数 1/100000000；这只是可复算的效用价格，不是云平台实测货币收费。候选生成和全部选择成本另列，若摊销到部署，必须公开预先选择的部署段数并同时给不摊销总成本。原生 HIA 只在独立数值与行为测试覆盖后声明；Python 浮点、Python 定点参考和 HIA 定点执行必须分列。
 
@@ -104,7 +106,7 @@ CartPole 的共同初始 bias 为 100，即 γ=.99 时每步最高奖励 1 的�
 
 `python experiment.py --phase selection --profile registered --include-lesions --task CartPole-v1 --replicate 0 --artifact selection.json` 生成一份选择产物。替换任务与 replicate 完成八份。
 
-`python payload.py payload-selection.py --phase selection --profile registered --include-lesions --task CartPole-v1 --replicate 0 --artifact result.json` 生成可送 HeptaRuntime 的单文件 payload，需 NumPy。payload 在发送时记录自身 SHA-256，不保存重复源码到正式研究结论中。
+`python payload.py payload-selection.py --phase selection --profile registered --conditions adaptive fixed_author --task CartPole-v1 --replicate 0 --artifact result.json` 生成一个两条件的 HeptaRuntime 单文件 payload，需 NumPy。按 `BATCHING.zh-CN.md` 完成全部条件并重组，不能把一个子集当完整选择结果。payload 在发送时记录自身 SHA-256，不保存重复源码到正式研究结论中。
 
 全部选择产物封存后，`python prepare_audit.py selection.json audit-plan.json` 生成随机计划。计划远端封存后，执行 `python experiment.py --phase audit --selection selection.json --selection-sha256 <实际摘要> --plan audit-plan.json --plan-sha256 <实际摘要> --artifact audit.json`。
 
