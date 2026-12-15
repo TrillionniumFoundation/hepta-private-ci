@@ -22,6 +22,8 @@ Hepta 有发展为 Cell 系统的工程基础：版本化参数与状态、单 w
 
 固定 main 的 GitHub 记录有 95 个 checks：46 success、24 failure、19 cancelled、6 skipped，包含聚合项和平台重复，不能当作 95 个独立实验。四个 scoped native shards 共 19,526 pass、60 skip，其中 cognitive-store 产品 writer 的真实集成测试通过；全局 Blocking CI 与 Postmerge CI 仍失败，不能称 main 全绿，也不能把未诊断失败泛称基础设施。它们是该固定 main 的历史运行，本轮新增研究提交没有冒用这批结果。
 
+进一步读取六份完整日志并核对 76 个固定源码 blobs 后，已将指定五个失败 job 的原因细分：Windows 参数注释 lint 为 163 个唯一源码位置，但其 job 明确 continue-on-error；Linux x86 一个 shard 确有 9 个重试后仍失败的测试，其中两个 Stop hook 用例把宿主 loopback URL 交给远程执行环境；Windows Bazel 的指定 job 是 aggregate，两个实际取消 shard 有大量缓存 UNAVAILABLE，且在既定约 60 分钟预算处尚未完成。ARM archive 是 shutdown/exit143，发起者未知；cargo-deny 步骤失败但完整日志三次传输失败，具体依赖/规则仍未知。其余 19 条 failure checks 未逐项诊断，也不等于 19 个独立根因。本次诊断没有将任何执行失败标为修复，详见 [完整日志与源码分析](CI_FAILURE_ANALYSIS.md)。
+
 main 不包含七类研究的 `scripts/hepta_cells/`、`scripts/hepta_pred1/`。其 51 份原始 Python 源固定在 `b98332e42a15986c576b7adbdaf6bd53a10c4d65` 并已核对。main 同时包含 f63 缺少的共享 feature、bundle、learning iteration 和运行时修复，不能用研究分支覆盖 main。
 
 | 层次 | 已有实质进展 | 仍需闭合 |
@@ -59,6 +61,18 @@ Communication 横跨职责。早期“PRED 118 参数且 action 全零”“CTRL
 **时序 family：小 GRU 作可微参考，简单递归作费用基线。** 先接动作条件预测、observe 与 counterfactual query、episode reset、optimizer checkpoint。随后同历史比较对角递归、稀疏门控、e-prop/GLE/COLA；方法名不保证信用正确。[S2–S4]
 
 检索、规则、数值和工具 wrapper 保留为确定性原语。新增亚型必须解释信息来源、时标、参数冲突、输出语义或故障隔离的具体需求。与“增参数但不拆分”“共享底座+私有 head”“拆分但同参数/同信息/同费用”比较后，未来任务上的净效用才决定是否增加。七职责可以对应更多实例，不必先建七个完整基础模型。
+
+### 分化数量如何由证据决定
+
+“干细胞”应固定的是可分化契约。共享底座参数、organ adapter、cell adapter、任务 head、快状态分别具有明确 owner 和版本；它们不必以同一频率更新。共享模型权重能够省内存，同一输入和同一 encoder 版本的 feature 才能直接复用；不同输入不能仅因共享模型而复用结果。PERC 的实时状态、MEM 的事实与来源、PRED 的递归隐状态、LEARN 的资格迹与 optimizer state 也应分别表达。
+
+两个初始 family 是当前工程起点，不是关于所有任务的最优数量定理。七类是职责分类，family 是可训练机制，instance 是运行中的状态实体。一个语义 family 可以承载多个 PERC/MEM/VERIFY 实例；一个时序 family 可以承载多个 PRED/CTRL 实例；确定性 VERIFY/ACT 不需要为了对称而增加可训练权重。
+
+将一个共享模型拆成两个私有模型后，若新假设类包含原共享解，最小训练损失不会增加。这是可行集合包含关系，既不保证未见任务收益，也没有支付新增参数、消息、评价和恢复费用。因此梯度冲突、任务标签或生物名称只能触发分化候选。最终接受应比较预先定义的未来净效用，例如
+
+`ΔJ = Δ任务质量 − λ·Δ端到端时延 − μ·Δ常驻内存 − ν·Δ通信量 − ρ·Δ全部改进成本`，
+
+并同时满足硬约束、保持指标和原 owner 的版本迁移规则。权重、单位、场景分布与确认次数必须先固定。更宽的单模型、相同私有参数但不拆对象、共享/不共享表示都应成为对应对照。split/merge 的参数和状态迁移费用需要计入，而不能只比较切分后的稳态吞吐。这样得到的是特定工作负载和预算下可复查的分化选择。
 
 ## 5. 框架重构边界
 

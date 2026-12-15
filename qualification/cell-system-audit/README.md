@@ -50,6 +50,11 @@ and 6 skipped checks. Four scoped native shards passed, including the actual
 cognitive-store product writer test; the overall Blocking CI and Postmerge CI
 did not pass. These counts include aggregate/platform duplicates, not independent
 experiments. Historical CI is not a new test of this research branch.
+The [root-failure analysis](CI_FAILURE_ANALYSIS.md) follows five selected failed
+checks and two cancelled Bazel shards into their logs and pinned source. It
+distinguishes actual source/test diagnostics, an opt-in lint's nonblocking scope,
+remote-fixture boundary errors, cache/budget evidence and unavailable root-cause
+logs. None of those execution failures is marked fixed by reading its evidence.
 
 ## Three classifications and two source lines
 
